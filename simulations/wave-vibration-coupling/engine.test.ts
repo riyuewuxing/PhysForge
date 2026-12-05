@@ -59,7 +59,7 @@ describe('W01 live and substituted equation layout',()=>{
   it('preserves stationary-node and traveling-slope equations with live substitutions',()=>{
     const standing=formulas({...baseParams,mode:'standing' as const});
     expect(standing.find(row=>row.id==='standing-wave')?.latex).toBe('y=2A\\sin(kx)\\cos(\\omega t)');
-    expect(standing.find(row=>row.id==='standing-nodes')?.latex).toContain('x_{\\rm node}=n\\lambda/2');
+    expect(standing.find(row=>row.id==='standing-nodes')?.latex).toContain('x_{\\rm node}&=n\\lambda/2');
     const traveling=formulas(baseParams);
     expect(traveling.find(row=>row.id==='traveling-wave')?.latex).toBe('y=A\\sin(\\omega t\\mp kx)');
     expect(traveling.find(row=>row.id==='slope-velocity')?.latex).toContain('v_y=-\\operatorname{sgn}(v_x)c\\frac{\\partial y}{\\partial x}');
