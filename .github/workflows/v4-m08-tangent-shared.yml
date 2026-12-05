@@ -1,13 +1,13 @@
 name: V4 M08 tangent classroom real layout clocks and calibration
 on:
   push:
-    branches: ['cloud/cloud/v4-dot-m08-tangent-shared']
+    branches: ['cloud/v4-dot-m08-tangent-shared']
     paths: ['.github/workflows/v4-m08-tangent-shared.yml']
 permissions:
   contents: read
   actions: read
 jobs:
-  m08-stock-recontact-native:
+  m08-tangent-native:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,7 +35,9 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - run: pnpm exec vitest run simulations/mech-spring-separation
+      - run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run simulations/mech-spring-separation
       - name: Build exact current Pages scope once, no deploy
         env:
           VITE_BASE_PATH: /PhysForge/
