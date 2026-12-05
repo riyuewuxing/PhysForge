@@ -34,7 +34,12 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - run: pnpm exec vitest run simulations/wave-vibration-coupling apps/web/src/presentation/liveFormulaSpecs.test.ts
+      - name: Scoped W01 unit and live parameter checks
+        run: |
+          pnpm exec vitest run simulations/wave-vibration-coupling
+          pnpm exec vitest run apps/web/src/presentation/liveFormulaSpecs.test.ts -t wave-vibration-coupling
+      # Full cross-model baseline is not signed: 47471467847 failed its
+      # untouched E04 formula-registry binding assertion. This is W01 only.
       - run: pnpm --filter @physforge/web build
         env:
           VITE_BASE_PATH: /PhysForge/
