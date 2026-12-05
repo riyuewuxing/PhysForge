@@ -11,7 +11,7 @@ function source(name:string){
   if(!preset)throw Error('Expected stock '+name);
   return resolvePluginParams(plugin.paramSchema,preset.params);
 }
-function font(width:number,height:number,dpr=1) {
+function font(width:number,height:number,dpr=1,label='q=0.000 C') {
   const p=source(id),s=createInitialState(p),calls:{text:string;font:string}[]=[];
   const no=()=>{};
   const c={font:'10px sans-serif',save:no,restore:no,setLineDash:no,beginPath:no,moveTo:no,lineTo:no,
@@ -20,7 +20,7 @@ function font(width:number,height:number,dpr=1) {
     fillText(text:string){calls.push({text,font:this.font});}};
   const v:Viewport={width,height,dpr,scale:1,offsetX:0,offsetY:0};
   plugin.renderCanvas?.(c as unknown as CanvasRenderingContext2D,s,p,v,layers);
-  return calls.find(x=>x.text==='q=0.000 C')?.font;
+  return calls.find(x=>x.text===label)?.font;
 }
 describe('actual exact-zero classroom annotations',()=>{
   it('retains physical truth and explicitly declines a measurable period without repeating the status',()=>{
@@ -36,6 +36,9 @@ describe('actual exact-zero classroom annotations',()=>{
     expect(font(1024,576)).toBe('11px sans-serif');
     expect(font(3840,2160)).toBe('20px sans-serif');
     expect(font(3840,2160,2)).toBe('20px sans-serif');
+    expect(font(3744,2044)).toBe('20px sans-serif');
+    expect(font(3840,1968)).toBe('20px sans-serif');
+    expect(font(3840,1968,1,'i=0.000 A')).toBe('19px sans-serif');
   });
   it('does not call an initially zero activated source or a different frequency stock no excitation',()=>{
     const a=source(id),p={...a,driveVoltAmpUm:2},pos=createInitialState(p);

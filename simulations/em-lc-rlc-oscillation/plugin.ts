@@ -230,7 +230,8 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
     const passiveNonOscillatoryStock=stockCriticalRate(s,p)!==null||stockOverdampedRates(s,p)!==null;
     const drivenClassroom=isSeriesResonanceClassroom(p)||isDetunedRlcClassroom(p);
-    const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom||isZeroExcitationClassroom(p))?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
+    const zeroExcitation=isZeroExcitationClassroom(p);
+    const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom||zeroExcitation)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
@@ -238,7 +239,12 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
         const a=m.toScreen(q.x,q.y);
         if(slot!==undefined){
           const isDrivenReference=drivenClassroom&&q.text.startsWith('参考 Iₘ=');
-          const fontPx=(isDrivenReference?12:11)+markBoost;
+          const baseFontPx=(isDrivenReference?12:11)+markBoost;
+          // A UHD full-width Story canvas loses height to its controls.
+          // Keep only the exact zero charge readout at the same 20px floor
+          // as the independently witnessed ordinary and direct UHD views.
+          const uhdZeroCharge=zeroExcitation&&v.width>=3840&&v.height>=1900&&q.text==='q=0.000 C';
+          const fontPx=uhdZeroCharge?Math.max(20,baseFontPx):baseFontPx;
           ctx.font=fontPx+'px sans-serif';
           const width=Math.min(ctx.measureText(q.text).width,m.len(slot)-3);
           // Keep the existing Y clearance above the ledger. On compact views,
