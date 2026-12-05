@@ -12,6 +12,29 @@ import {
 } from './engine.js';
 
 describe('M07 mech-conical-turntable verification', () => {
+  it('keeps the classroom equations correct while stacking long formula rows', () => {
+    const conePreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='conical-pendulum-steady');
+    expect(conePreset).toBeDefined();
+    const coneParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,conePreset!.params) as ConicalTurntableParams;
+    const coneState=createInitialState(coneParams);
+    const coneFormula=mechConicalTurntablePlugin.formatFormulas?.(coneState,coneParams)?.[0]?.latex??'';
+    expect(coneFormula).toContain('T\\cos\\theta=mg');
+    expect(coneFormula).toContain('r=L\\sin\\theta');
+    expect(coneFormula).toContain('T\\sin\\theta=m\\omega^2r');
+
+    const dualPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-friction-flip');
+    expect(dualPreset).toBeDefined();
+    const dualParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,dualPreset!.params) as ConicalTurntableParams;
+    const dualState=createInitialState(dualParams);
+    const dualFormulas=mechConicalTurntablePlugin.formatFormulas?.(dualState,dualParams)??[];
+    const feasibility=dualFormulas.find(formula=>formula.id==='static-feasibility')?.latex??'';
+    const threshold=dualFormulas.find(formula=>formula.id==='critical-omegas')?.latex??'';
+    expect(feasibility).toContain('Q_A-F_A');
+    expect(feasibility).toContain('Q_B-F_B');
+    expect(feasibility).toContain('Q_A+F_A');
+    expect(feasibility).toContain('Q_B+F_B');
+    expect(threshold).toContain('\\omega_3^2|D|=\\mu(m_A+m_B)g');
+  });
   it('keeps stock omega values representable in the native range, including A-dominant 1.72', () => {
     const range=mechConicalTurntablePlugin.paramSchema.find(f=>f.key==='omega');
     expect(range?.kind).toBe('number');
