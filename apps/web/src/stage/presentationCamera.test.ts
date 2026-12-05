@@ -188,7 +188,7 @@ describe('M10 closed Kepler presentation bounds & cutoff', () => {
 
 describe('N03 measured finite classroom framing',()=>{
   it.each(['cloud-chamber-recoil','half-life-mc','chain-fission'])('fills measured free lane for %s while preserving similarity and text margins',mode=>{
-    for(const [width,height,right,bottom] of [[972,509,730,475],[1920,1080,1550,950],[390,460,374,436],[3840,2160,3300,1970]]){
+    for(const [width,height,right,bottom] of [[972,509,730,475],[1920,1080,1550,950],[390,460,374,436],[3840,2160,3300,1970]] as const){
       const vp:Viewport={width,height,dpr:1,scale:.65,offsetX:0,offsetY:0};
       const safe={left:20,right,top:20,bottom};
       const content=[{x:1.65,y:.4,leftPx:-15,rightPx:65,topPx:-12,bottomPx:12}];
