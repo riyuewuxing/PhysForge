@@ -140,3 +140,10 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 
 ### 簇007 Turn1 中断恢复检查点：构建资源红线（2026-12-05）
 用户报告 Actions 额度达到九成，重申仅允许公开库构建。实时 repo metadata 核实本线 PhysForge 为 public；本线最近 run 47498857665 的 B3 回归失败于旧公式断言与已换行 KaTeX 表达不相容（25/26，通过新尺度断言和类型检查），尚未生成新 dist；后续需验证基线并保留公式语义断言，不能跳过测试。暂停新构建直到完成资源前置核查。另一路私库构建违规已发现，由其责任线负责停止、迁移、回归登记；本公开仓不保存其他私库详情。当前 Gemini 第二批任务文件提交 eee1da0aa1ca1e0a50e994c8284d8d588637f6fa，启动未观察。规则已追加 AGENTS.md §10，适用于所有协作线。未接触本地 MCP、未合并 main、未部署。此为原 Turn1 检查点，不是产品验收或新 Turn。
+
+
+### 簇007 Turn1 收尾（2026-12-05，用户明确要求）
+- B3 产品 c4666aef086dff2ac5311c0ffa147a7e0986cd66：光学可用lane的CSS像素比例控制TIR光束、圆环、标注和避让距离，取消高分辨率1.2倍上限；Canvas shadowBlur按实际backing DPR调整。未改物理引擎、坐标映射或预设。run47498857665 25/26失败于此前已分行的公式与旧字符串断言冲突；基线3ba3fe3的公式实现确有同样换行（源码核实，未单独执行旧SHA测试）。e94674c9fd5f1d13d827549a2f22a36a7fb0f0c9修正断言只消除精确LaTeX排版标记并保留完整数学关系、增加代入值和无临界角检查。
+- 公开仓实时核实 public，run47499156190 build成功，B3三文件26/26（engine13、v2-builder5、visualStyle8），web typecheck成功，M05及S04/camera门禁成功，实际首屏gzip328979字节<358400。新B3原生6环境16帧预期、历史六预设动态交互、全局矩阵正在/已经执行，收尾实际状态：build: completed/success；e08-classroom-type: completed/success；b1-callouts: completed/success；f01-classroom-type: completed/success；f01-visual-final: completed/success；layout (2): completed/success；layout (0): completed/success；layout (1): completed/success；layout (4): completed/success；layout (5): completed/success；layout (3): completed/success；layout (resize): completed/success；layout (gold): in_progress/未完成；layout (s04): completed/success；layout (b3-reference): completed/failure；layout (flagship): in_progress/未完成。仅按真实完成状态记录，不宣称未完成项目或截图已目视签收。下一轮先检查B3专项日志、真实截图和全局结论；如失败定位修正，不盲重跑。E10仅完成源码诊断，固定22px的三维矢量标注在4K相对过小，待按实际画面尺度修复；未修改E10。
+- Gemini第二批任务分支 assist/v4-reference-model-framing-gemini HEAD eee1da0aa1ca1e0a50e994c8284d8d588637f6fa，无新提交，启动/运行状态UNKNOWN，不重复派发，不覆盖。已有六模型任务书，协作者须遵守AGENTS §10及§11。上一批已合入，勿重做。
+- 用户报告Windows Hello PIN弹窗反复出现；本线仅使用云端连接器及公开仓runner，未调用本地MCP、未操作本地浏览器或凭据；无法据截图定位其他触发进程，禁止猜测归责。追加AGENTS §11，禁止触发系统/浏览器身份授权与重复尝试。纯文档提交不触发CI，不改系统安全设置。历史strict155/258不升签；四原图未一比一完成。未合并main/部署/发布。未采样完整有效工时，不估算。按用户要求收尾，独立远端运行可继续但本Chat不后台监控；恢复点为本记录及run47499156190。
