@@ -969,7 +969,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(!el)return [];
         const r=el.getBoundingClientRect(),style=getComputedStyle(el);
         if(style.display==='none'||style.visibility==='hidden'||r.width<=0||r.height<=0)return [];
-        return [{role,rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}}];
+        // A portrait docked formula is a bottom sibling, not a right inspector.
+        // A rounded one-pixel stage border can still overlap its top edge.
+        const actualRole=role==='panel'&&el.dataset.layout==='docked'&&
+          isStockS02Story(p,requestedStoryDeckRef.current)&&r.top>=box.top+box.height*.5&&
+          r.width>box.width*.5?'dock' as const:role;
+        return [{role:actualRole,rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}}];
       });
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());

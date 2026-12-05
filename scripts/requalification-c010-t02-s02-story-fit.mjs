@@ -33,7 +33,7 @@ try{
  const sel=page.getByTestId('story-deck-select'),hud=page.getByTestId('story-hud');await hud.waitFor();const opts=await sel.locator('option').evaluateAll(es=>es.map(e=>e.value));assert.deepEqual(opts,Object.keys(deckCases));
  for(const [deck,cases] of Object.entries(deckCases)){
   await sel.selectOption(deck);await page.waitForFunction(d=>document.querySelector('[data-testid=story-deck-select]')?.value===d,deck);
-  const buttons=hud.getByRole('button',{name:/第 \d+ 镜：/});assert.equal(await buttons.count(),cases.length);
+  const buttons=hud.getByRole('button',{name:/第 \d+ 镜：/});await buttons.nth(cases.length-1).waitFor({state:'visible',timeout:15000});assert.equal(await buttons.count(),cases.length);
   for(let i=0;i<cases.length;i++){
    const c=cases[i],row={deck,beat:i+1,device:c.device,expectedFlat:c.flat,status:'OPEN'};report.rows.push(row);
    try{
@@ -42,7 +42,7 @@ try{
     if(c.flat){await page.getByTestId('three-stage-container').waitFor({state:'detached',timeout:15000});await page.waitForFunction(d=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.deviceRendered??'null')?.device===d,c.device)}
     else {await page.getByTestId('three-stage-container').waitFor({state:'visible',timeout:15000});await page.waitForFunction(()=>{const s=document.querySelector('[data-testid=three-stage-container]');return Number(s?.dataset.morphT)===0&&Number(s?.dataset.cyclotronGaps)>0})}
     const play=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');if(await play.getAttribute('aria-label')==='暂停')await play.click();
-    await page.waitForFunction(flat=>{const el=document.querySelector(flat?'[data-testid=simulation-canvas]':'[data-testid=three-stage-container]');const f=JSON.parse(el?.dataset[flat?'deviceFraming':'s02SpatialBounds']??'null');return f?.automatic&&(!f.animating)},c.flat,{timeout:10000});
+    await page.waitForFunction(flat=>{const el=document.querySelector(flat?'[data-testid=simulation-canvas]':'[data-testid=three-stage-container]');const f=JSON.parse(el?.dataset[flat?'deviceFraming':'s02SpatialBounds']??'null');return f?.automatic&&(!f.animating)&&(!flat||(f.lane&&f.lane.right-f.lane.left>=150&&f.lane.bottom-f.lane.top>=110&&f.bounds.left>=f.lane.left-1&&f.bounds.right<=f.lane.right+1&&f.bounds.top>=f.lane.top-1&&f.bounds.bottom<=f.lane.bottom+1))},c.flat,{timeout:10000});
     await settle(page);const state=await (c.flat?page.getByTestId('simulation-canvas').evaluate(el=>JSON.parse(el.dataset.deviceRendered)):page.getByTestId('three-stage-container').evaluate(el=>({...el.dataset})));c.check(state);row.state=state;
     const getState=()=>c.flat?page.getByTestId('simulation-canvas').evaluate(el=>JSON.parse(el.dataset.deviceRendered)):page.getByTestId('three-stage-container').evaluate(el=>({...el.dataset}));
     await page.waitForTimeout(150);const after=await getState();if(c.flat)assert.deepEqual(after,state,'actual painted state advanced after pause');else assert.equal(after.cyclotronTime,state.cyclotronTime);
@@ -62,6 +62,22 @@ try{
     assert.ok(c.flat?row.layout.framing?.automatic:row.layout.spatial?.automatic&&row.layout.spatial.bounds.visible,'missing automatic camera evidence');
     const q=row.layout.body;assert.ok(q.left>=-1&&q.top>=-1&&q.right<=cfg.width+1&&q.bottom<=cfg.height+1,'apparatus clipped '+JSON.stringify(q));
     assert.deepEqual(row.layout.bodyMaskIntersections,[],'apparatus intersects actual UI');assert.deepEqual(row.layout.labelMaskIntersections,[],'spatial label intersects UI');
+    if(c.flat){
+      const f=row.layout.framing,l=f.lane,q=f.bounds;
+      assert.ok(l.right-l.left>=150&&l.bottom-l.top>=110,'invalid measured lane '+JSON.stringify(l));
+      assert.ok(q.left>=l.left-1&&q.right<=l.right+1&&q.top>=l.top-1&&q.bottom<=l.bottom+1,'device outside measured lane');
+      assert.ok(f.readout&&f.readout.right-f.readout.left>=150,'numerical readout has no real horizontal lane');
+    }
+    const formula=page.getByTestId('fullscreen-formula');
+    const scroll=await formula.evaluate(e=>({height:e.clientHeight,content:e.scrollHeight,top:e.scrollTop,width:e.clientWidth,scrollWidth:e.scrollWidth}));
+    assert.ok(scroll.scrollWidth<=scroll.width+1,'horizontal formula overflow');
+    if(scroll.content>scroll.height+1){
+      await formula.hover();await page.mouse.wheel(0,Math.ceil(scroll.content));
+      await page.waitForFunction(()=>{const e=document.querySelector('[data-testid=fullscreen-formula]');return e&&e.scrollTop>=e.scrollHeight-e.clientHeight-3},null,{timeout:5000});
+      const tail=deck+'-'+(i+1)+'-formula-tail.png';row.formulaScroll={...scroll,tail,tailSha256:hash(await page.screenshot({path:path.join(out,tail),animations:'disabled'})),actualTop:await formula.evaluate(e=>e.scrollTop)};
+      const afterScroll=await getState();if(c.flat)assert.deepEqual(afterScroll,state,'formula scroll changed physical state');else assert.equal(afterScroll.cyclotronTime,state.cyclotronTime);
+      await page.mouse.wheel(0,-Math.ceil(scroll.content));await page.waitForFunction(()=>document.querySelector('[data-testid=fullscreen-formula]')?.scrollTop<=1);
+    }
     row.status='SCOPED_PASS';
    }catch(e){row.status='FAIL';row.error=e.stack??String(e);try{await save(page,row,deck+'-'+(i+1)+'-failure')}catch{}}
    fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2))

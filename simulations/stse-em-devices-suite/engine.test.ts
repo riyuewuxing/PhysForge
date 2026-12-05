@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { stseEmDevicesSuitePlugin } from './plugin.js';
 import { emDevicesPresets } from './presets.js';
 import { getDeviceSchematic, deviceClassroomGeometry, deviceDiagramPoint, deeOutline, placeMhdLoadCaption, placeMhdDuctCaption } from './deviceGeometry.js';
-import { getCyclotronPlan,sampleCyclotron,cyclotronHistory,C_LIGHT,CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
-import { BEAM_LENGTH_M,RIGHT_X,SELECTOR_HALF_GAP,beamScale,sampleBeamFlight } from './particleFlight.js';
+import { getCyclotronPlan,sampleCyclotron,cyclotronHistory,cyclotronReadout,C_LIGHT,CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
+import { BEAM_LENGTH_M,RIGHT_X,SELECTOR_HALF_GAP,beamScale,sampleBeamFlight,flightReadout } from './particleFlight.js';
 import {
   computeCyclotronExitMetrics,
   computeHallVoltageV,
@@ -13,7 +13,7 @@ import {
   createInitialState,
   stepEmDevices,
   checkInvariants,
-  type EmDevicesParams
+  type EmDevicesParams, sensorReadout
 } from './engine.js';
 
 function getPreset(idx: number): EmDevicesParams {
@@ -284,4 +284,20 @@ it('separates MHD annotations at the measured compact layout without shrinking t
   const wide=placeMhdLoadCaption({x:327,y:157},load,{arrowY:145,loadTop:176,loadBottom:200,leadRight:246,upperTerminalLeft:372,gap:4});
   expect(wide.x).toBe(327);expect(wide.y-load.ascent).toBeGreaterThanOrEqual(149);
   expect(wide.y+load.descent).toBeLessThanOrEqual(172);
+});
+
+
+it('prints every stock S02 device with readable captions, preserved state and one physical scale',()=>{
+ for(const p of [...emDevicesPresets.map((_,i)=>getPreset(i)),{...getPreset(3),device:'mass-spectrometer' as const}]){
+   for(const state of [createInitialState(p),stepEmDevices(createInitialState(p),p,100).nextState]){
+     const ir=stseEmDevicesSuitePlugin.exportDiagramIR!(state,p);
+     expect([ir.width,ir.height]).toEqual([580,510]);
+     const labels=ir.primitives.filter(x=>x.kind==='text');
+     expect(labels.every(x=>(x.svgFontSize??0)>=14)).toBe(true);
+     const summary=state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(p,state.cyclotron):sensorReadout(state,p);
+     expect(labels.filter(x=>x.y<=-1.49).map(x=>x.text).join(' · ')).toBe(summary);
+     const trace=ir.primitives.filter(x=>x.kind==='trajectory').at(-1);
+     expect(trace?.points).toEqual(state.trail.slice(-121).map(v=>deviceDiagramPoint(v.x,v.y)));
+   }
+ }
 });

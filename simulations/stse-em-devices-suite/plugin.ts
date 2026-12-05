@@ -484,11 +484,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     }
     for (const p of diagram.fields) primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:'dot',radius:0.04});
     for (const cue of diagram.cues) primitives.push({kind:'arrow',x1:cue.x,y1:cue.y,x2:cue.x+cue.dx,y2:cue.y+cue.dy,label:cue.label});
-    for (const label of diagram.labels) primitives.push({kind:'text',...label,align:'middle'});
+    for (const label of diagram.labels) primitives.push({kind:'text',...label,align:'middle',svgFontSize:/^(RF|上 |下 )/.test(label.text)?14:16});
     if(state.cyclotron){
       const history=cyclotronHistory(params,state.cyclotron);
       for(const arc of history)primitives.push({kind:'trajectory',points:arc.points.map(v=>deviceDiagramPoint(v.x,v.y)),strokeWidth:0.6});
-      if(history.length)primitives.push({kind:'text',x:-0.25,y:-1.08,text:'细线：抽样历史圆弧；粗线：最近实际轨迹',align:'middle'});
+      if(history.length)primitives.push({kind:'text',x:-0.25,y:-1.08,text:'细线：抽样历史圆弧；粗线：最近实际轨迹',align:'middle',svgFontSize:14});
     }
     primitives.push({kind:'trajectory',points:state.trail.slice(-121).map(p=>deviceDiagramPoint(p.x,p.y)),strokeWidth:1.5});
     if(state.cyclotron){
@@ -497,9 +497,14 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     }
     const position=deviceDiagramPoint(state.particlePos.x,state.particlePos.y);
     primitives.push({kind:'circle',cx:position.x,cy:position.y,r:0.035,fill:true});
-    primitives.push({kind:'text',x:0,y:-1.38,text:state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):isSensorDevice(params.device)?sensorReadout(state,params):'归一化原理示意（不按 SI 尺度）',align:'middle'});
+    // Keep quantitative state and sign convention, but use two real text
+    // lines instead of shrinking the entire SVG to accommodate one caption.
+    const summary=state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):isSensorDevice(params.device)?sensorReadout(state,params):'归一化原理示意（不按 SI 尺度）';
+    const segments=summary.split(' · '),middle=Math.ceil(segments.length/2);
+    const lines=[segments.slice(0,middle).join(' · '),segments.slice(middle).join(' · ')].filter(Boolean);
+    lines.forEach((text,i)=>primitives.push({kind:'text',x:0,y:-1.49-i*.21,text,align:'middle',svgFontSize:16}));
     return {
-      width: 680, height: 400, viewBox: { minX: -2.2, minY: -1.6, maxX: 2.2, maxY: 1.6 },
+      width: 580, height: 510, viewBox: { minX: -2.05, minY: -1.88, maxX: 1.85, maxY: 1.6 },
       title: '现代电磁器件原理配图', primitives
     };
   },
