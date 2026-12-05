@@ -489,6 +489,11 @@ export const SingleFileApp: React.FC = () => {
         targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
       }
       if(regenSlice&&pm.mode==='regen-brake'&&frame)canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
+      // Read the same rendered snapshot used by Canvas, not the live integrator.
+      if(deviceScope&&frame){
+        const s=drawState as import('../../../simulations/stse-em-devices-suite/engine.js').EmDevicesState;
+        canvas.dataset.deviceRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm),particlePos:s.particlePos,flight:s.flight,cyclotron:s.cyclotron,mhdEmfV:s.mhdEmfV,mhdInternalOhm:s.mhdInternalOhm,mhdInternalLossWatt:s.mhdInternalLossWatt});
+      }
       if(nuclearSlice&&frame)canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(atomicSlice&&frame)canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(quantumSlice&&frame)canvas.dataset.quantumRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
