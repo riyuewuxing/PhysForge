@@ -29,7 +29,7 @@ const paramSchema: readonly ParamFieldSpec<WaveFdtdParams>[] = [
   { key: 'amplitude', kind: 'number', label: '波源振幅 A', unit: '', min: 0, max: 1.5, step: 0.1, defaultValue: 1.0 },
   { key: 'slitSepCells', kind: 'number', label: '双缝间距 d (网格)', unit: '格', min: 14, max: 52, step: 2, defaultValue: 30 },
   { key: 'slitWidthCells', kind: 'number', label: '缝宽 / 障碍半宽', unit: '格', min: 3, max: 20, step: 1, defaultValue: 5 },
-  { key: 'refractiveIndexN', kind: 'number', label: '右侧介质折射率 n', unit: '', min: 1, max: 2.5, step: 0.1, defaultValue: 1.6 }
+  { key: 'refractiveIndexN', kind: 'number', label: '右侧介质折射率 n', unit: '', min: 1, max: 2.5, step: 0.05, defaultValue: 1.6 }
 ];
 
 export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveFdtdParams, WaveFdtdState>({
