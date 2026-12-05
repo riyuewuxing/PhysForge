@@ -1,0 +1,63 @@
+name: V4 E07 actual synthetic continuous frames, independent controls, print and offline
+on:
+  push:
+    branches: ['cloud/v4-dot-e07-synthetic-files']
+    paths: ['.github/workflows/v4-e07-synthetic-files.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  left-wave-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install the already verified runner glyph coverage
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-e07-synthetic-sealed-dist
+          path: sealed
+          run-id: '47475471892'
+          github-token: ${{ github.token }}
+      - name: Verify exact compact build with its production identity
+        run: |
+          test "$(cat sealed/source.txt)" = "483e88e95db8e38846b59f82eace6ca5ce33f6e5"
+          git diff --quiet "483e88e95db8e38846b59f82eace6ca5ce33f6e5" HEAD -- apps packages simulations
+          (cd sealed && sha256sum -c SHA256SUMS)
+          mkdir -p apps/web
+          tar -C apps/web -xzf sealed/dist.tgz
+      - name: Capture true continuous frames and download both native formats
+        run: |
+          node --check scripts/dot-e07-synthetic-files.mjs
+          node scripts/dot-e07-synthetic-files.mjs
+        env:
+          DIST_SOURCE: '483e88e95db8e38846b59f82eace6ca5ce33f6e5'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e07-synthetic-files
+          path: artifacts/v4-e07-synthetic-files/
+          if-no-files-found: warn
+          retention-days: 30
