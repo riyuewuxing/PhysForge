@@ -141,7 +141,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const min = field.min ?? 0;
       const max = field.max ?? 100;
       const progress = max > min ? Math.max(0, Math.min(100, ((numberValue - min) / (max - min)) * 100)) : 0;
-      const effectiveStep = classroomCompressionStep(plugin.meta.id,field.key,params,numberValue,field.step);
+      const effectiveStep = classroomCompressionStep(plugin.meta.id==='mech-spring-separation',field.key,params,numberValue,field.step);
       const decimals = String(effectiveStep ?? '').split('.')[1]?.length ?? 1;
       const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
         params.device === 'hall-sensor' && field.key === 'hallThicknessM';

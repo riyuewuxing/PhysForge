@@ -1,0 +1,97 @@
+name: "V4 M11 damped stock: exact native angle worksheet and restored file isolation"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m11-damped-phase-spiral']
+    paths: ['.github/workflows/v4-m11-damped-luna-a-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual-damped-print-file-narrow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-damped-native-r1
+          path: native-damped-r1
+          run-id: '47466063940'
+          github-token: ${{ github.token }}
+      - name: Stock physical angle and all five unchanged worksheet/formula negatives
+        run: |
+          model=simulations/mech-shm-resonance
+          prev="$model/v4DampedStockProofOriginal.ts"
+          tst="$model/v4DampedStockProofOriginal.test.ts"
+          trap 'rm -f "$prev" "$tst"' EXIT
+          git show d8fa0e202561773359387b0a380b6a2f592f9e93:$model/plugin.ts > "$prev"
+          cat > "$tst" <<'EOF'
+          import {expect,it} from 'vitest';
+          import {resolvePluginParams} from '@physforge/sim-sdk';
+          import {renderDiagramToSvg} from '../../packages/export-studio/src/svgRenderer.js';
+          import {mechShmResonancePlugin as before} from './v4DampedStockProofOriginal.js';
+          import {mechShmResonancePlugin as now} from './plugin.js';
+          import {createInitialState,stepShmResonance} from './engine.js';
+          import {shmResonancePresets} from './presets.js';
+          it('keeps exact previous SVG bytes and formula rows for all other stocks and calibrated generic damping',()=>{
+            const target=shmResonancePresets.find(x=>x.id==='damped-phase-spiral')!;
+            const others=shmResonancePresets.filter(x=>x.id!==target.id);expect(others).toHaveLength(5);
+            for(const {id,params} of [...others,{...target,id:'custom-damped',params:{...target.params,dampingGamma:.3}}]){
+              const p=resolvePluginParams(now.paramSchema,params),s=createInitialState(p);
+              for(const x of [s,...[.55,1.05,2.075].map(t=>stepShmResonance(s,p,t).nextState)]){
+                expect(renderDiagramToSvg(now.exportDiagramIR!(x,p)),id).toBe(renderDiagramToSvg(before.exportDiagramIR!(x,p)));
+                expect(now.formatFormulas?.(x,p),id).toEqual(before.formatFormulas?.(x,p));
+              }
+            }
+            const p=resolvePluginParams(now.paramSchema,target.params),s=createInitialState(p);
+            for(const x of [s,...[.55,1.05,2.075].map(t=>stepShmResonance(s,p,t).nextState)]){
+              expect(now.formatFormulas?.(x,p)).toEqual(before.formatFormulas?.(x,p));
+            }
+          });
+          EOF
+          pnpm exec vitest run "$model/engine.test.ts" "$model/zeroPrint.test.ts" "$model/dampedPrint.test.ts" "$tst"
+      - name: Seal exact Pages once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: True SVG and true offline standalone only, no Story or long replay
+        run: |
+          node --check scripts/dot-m11-damped-print-file-r2.mjs
+          node scripts/dot-m11-damped-print-file-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-damped-native-r2
+          path: artifacts/v4-m11-damped-native-r2/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-damped-exact-dist-r2
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
