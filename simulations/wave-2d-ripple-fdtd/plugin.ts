@@ -87,7 +87,7 @@ export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveF
     }
     if(p.mode==='refraction-prism'){
       const n=Math.max(1,p.refractiveIndexN),theta=Math.atan(.35),r=Math.asin(Math.sin(theta)/n);
-      return [...common,{id:'refraction',label:'连续斜界面 Snell 理论参考（非实测角）',latex:'\\frac{\\sin\\theta_1}{\\sin\\theta_2}=\\frac{c_1}{c_2}=n',substitutedLatex:'\\begin{aligned}c_2&='+(c/n).toFixed(3)+'\\text{ m/s}\\\\\\lambda_2&='+(lambda/n).toFixed(3)+'\\text{ m}\\\\\\theta_2&='+(r*180/Math.PI).toFixed(2)+'^\\circ\\end{aligned}'}];
+      return [...common,{id:'refraction',label:'连续斜界面 Snell 理论参考（非实测角）',latex:'\\frac{\\sin\\theta_1}{\\sin\\theta_2}=\\frac{c_1}{c_2}=n',substitutedLatex:'\\begin{aligned}c_2&='+(c/n).toFixed(3)+'\\text{ m/s}\\\\\\lambda_{2,\\rm ideal}&='+(lambda/n).toFixed(3)+'\\text{ m}\\\\\\theta_{2,\\rm ideal}&='+(r*180/Math.PI).toFixed(2)+'^\\circ\\end{aligned}'}];
     }
     return [...common,{id:'diffraction',label:'开口/障碍尺度与波长比较',latex:'a/\\lambda',substitutedLatex:'a/\\lambda='+(s.geometry.widthCells/p.wavelengthCells).toFixed(3)}];
   }
