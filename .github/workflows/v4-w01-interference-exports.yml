@@ -1,4 +1,4 @@
-name: V4 W01 genuine thin phase contours and distinct reinforcement in three worksheets
+name: V4 W01 verified narrow phase strokes against unchanged other worksheet families
 on:
   push:
     branches: ['cloud/v4-dot-w01-interference-family']

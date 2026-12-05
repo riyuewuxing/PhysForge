@@ -29,13 +29,32 @@ describe('W01 stock slope worksheet only',()=>{
       expect(got.metadata?.t).toBe(String(q.t));
     }
   });
-  it('leaves each of the twelve other stock outputs and changed-probe/frequency variants on the exact old path',()=>{
-    const others=plugin.presets.filter(p=>p.id!==stockPreset.id);
-    expect(others).toHaveLength(12);
-    const params=[...others.map(p=>resolvePluginParams(plugin.paramSchema,p.params)),{...stock,probeX:1.1},{...stock,frequency:.9}];
+  it('keeps each untouched stock worksheet and changed-probe/frequency slope variants byte-identical',()=>{
+    const others=plugin.presets.filter(r=>r.id!==stockPreset.id&&r.params.mode!=='interference');
+    expect(others).toHaveLength(9);
+    const params=[...others.map(r=>resolvePluginParams(plugin.paramSchema,r.params)),{...stock,probeX:1.1},{...stock,frequency:.9}];
     for(const p of params)for(const t of [0,.05,1.25]){
       const q=stepWaveCoupling(createInitialState(p),p,t).nextState;
       expect(JSON.stringify(waveExport(q,p).primitives)).toBe(JSON.stringify(oldPrimitives(q,p)));
+    }
+  });
+  it('prints thinner phase contours for all three interference presets without altering path geometry, dashes or unrelated ink',()=>{
+    const interference=plugin.presets.filter(r=>r.params.mode==='interference');expect(interference).toHaveLength(3);
+    for(const preset of interference){
+      const p=resolvePluginParams(plugin.paramSchema,preset.params);
+      let changed=0;
+      for(const t of [0,.05,1.25]){
+        const s=stepWaveCoupling(createInitialState(p),p,t).nextState;
+        const marks=waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色'));
+        const print=waveExport(s,p).primitives;
+        expect(print).toHaveLength(marks.length);
+        for(const [i,m] of marks.entries()){
+          if(m.tone==='wave'&&m.primitive.kind==='polyline'){
+            expect(print[i]).toEqual({kind:'trajectory',points:m.primitive.points,strokeWidth:.58});changed++;
+          }else expect(print[i]).toEqual(m.primitive);
+        }
+      }
+      expect(changed).toBeGreaterThan(3);
     }
   });
 });
