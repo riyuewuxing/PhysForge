@@ -130,6 +130,10 @@ function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>):
   return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
 
+function isExactM11Damped(p:ParamRecord):boolean{
+  return p.mode==='damped-free'&&p.lengthL===1&&p.gravityG===9.8&&p.massM===1&&
+    p.initialAngleDeg===45&&p.dampingGamma===.25&&p.driveAccelAmp===0&&p.driveOmega===3;
+}
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
 function isM11StockComparisonBeat(
@@ -1140,11 +1144,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // real Canvas height; re-use the same full pendulum envelope in its lane.
     const m11Deck = p.meta.id === 'mech-shm-resonance' ? requestedStoryDeckRef.current : undefined;
     const m11Beat = m11Deck && m11Deck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
-    const m11StockView = m11Deck && m11Beat && pm.mode === 'pendulum-compare' &&
+    const m11DampedStory=m11Beat?.id==='damped-phase-spiral'&&m11Deck?.id===M11_STOCK_STORY&&
+      m11Beat.simAction==='reset-pause'&&!m11Beat.camera&&isExactM11Damped(pm);
+    const m11StockView = m11Deck && m11Beat &&
+      (m11DampedStory||(pm.mode==='pendulum-compare'&&isM11StockComparisonBeat(m11Deck,m11Beat,p.presets)))&&
       latestRef.current.presentationMode && latestRef.current.activeFrameId === 'ground' && scrub === null &&
       !showThreeRef.current && !storyCameraTweenRef.current && !userTransformedViewRef.current &&
-      (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0) &&
-      isM11StockComparisonBeat(m11Deck, m11Beat, p.presets);
+      (m11Beat.id !== 'zero-angle-equilibrium' || pm.initialAngleDeg === 0);
     const previousM11Story = m11StockStoryCameraRef.current;
     const applyM11StoryCamera = (camera: CameraTransform, zoomBase: number) => {
       cameraRef.current = camera;
@@ -1180,7 +1186,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const seeded = { ...v, ...original };
           // The compact repair already fits; the wider stationary beat
           // uses the full safe fit rather than leaving a tiny but nonclipped rig.
-          const fit = m11Beat.id === 'zero-angle-equilibrium' && v.height >= 800
+          const fit = m11DampedStory
+            ? fitPendulumPresentation(seeded,Number(pm.lengthL),'damped-free',safe)?.camera ?? null
+            : m11Beat.id === 'zero-angle-equilibrium' && v.height >= 800
             ? fitPendulumPresentation(seeded, Number(pm.lengthL), 'pendulum-compare', safe)?.camera ?? null
             : fitM11StockStoryViewport(seeded, Number(pm.lengthL), safe);
           const applied = fit ?? original;
@@ -2797,6 +2805,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
           const hovered = h.id === hoveredHandleIdRef.current;
           const showHandle = h.showWhenIdle !== false || hovered;
+          const dampedAngleInk=p.meta.id==='mech-shm-resonance'&&h.id==='initial-angle'&&isExactM11Damped(pm);
+          const angleCaptionPx=dampedAngleInk?Math.max(13,Math.round(13*classroomMarkScale(vp.width,vp.height))):0;
+          const angleClearance=dampedAngleInk ? .082*getPixelsPerMeter(vp)+12 : 0;
           const inboardCaption=h.id==='mass-ratio'?collisionMassCaption:null;
           // E04's shell handle shows the force magnitude, not the in-scene
           // arrow label. Match the scene typography and preserve its paper color.
@@ -2870,6 +2881,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.font = `bold ${hovered ? type.massHoverPx : type.massIdlePx}px sans-serif`;
               ctx.textAlign = 'left';
               ctx.textBaseline = 'alphabetic';
+            } else if(dampedAngleInk){
+              ctx.font='bold '+angleCaptionPx+'px sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';
             } else {
               ctx.font = 'bold '+Math.round((hovered?12:11)*hm)+'px sans-serif';
               if(inboardCaption){ctx.textAlign='left';ctx.textBaseline='alphabetic';}
@@ -2925,7 +2938,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const axisHandleLabel = magneticVelocityLabel || mirrorSpacingLabel;
             const turntableLengthLabel=p.meta.id==='mech-conical-turntable'&&h.id==='length';
             const lengthCaption=turntableLengthLabel?turntableLengthCaption(sPos.x,sPos.y,vp.width,vp.height,textWidth,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):null;
-            const labelX = lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
+            const labelX = dampedAngleInk
+              ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
+              : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - 10 - textWidth) : sPos.x + 10*hm;
             const labelY = lengthCaption?lengthCaption.y:inductionForceReadout
@@ -2933,6 +2948,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
                 : sPos.y + ((atwoodMassText ?? inclineMassText)?.massBaseline ?? (launchHandleLabel ? 22 : isPhotoelectricSample || springCompressionLabel ? -12*hm : 4*hm));
+            if(dampedAngleInk)ctx.fillStyle=currentTheme==='projector'?'#075985':'#bae6fd';
             if (inclineMassText && currentTheme === 'projector') ctx.fillStyle='#9d174d';
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
@@ -3765,7 +3781,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedAdditionalRipple=p.meta.id==='wave-2d-ripple-fdtd'&&pm.amplitude===1&&pm.slitWidthCells===5&&
           ((pm.mode==='double-slit'&&pm.waveSpeed===2&&pm.wavelengthCells===10&&pm.slitSepCells===30)||
            (pm.mode==='obstacle-diffraction'&&pm.waveSpeed===1&&pm.wavelengthCells===12&&pm.slitSepCells===28))&&latestRef.current.scrubTime==null;
-        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple) {
+        const alignedDampedPendulum=p.meta.id==='mech-shm-resonance'&&isExactM11Damped(pm)&&latestRef.current.scrubTime==null;
+        if(alignedKnotSweep||alignedCausalWave||alignedRefraction||alignedHalfWave||alignedStaticDipole||alignedSpringRecontact||alignedDampedOscillator||alignedOverdampedOscillator||alignedEarlySeparation||alignedSmallAnglePendulum||alignedCriticalOscillator||alignedTangentSpring||alignedDoubleRipple||alignedImmediateRelease||alignedAdditionalRipple||alignedDampedPendulum) {
           const previous=snapshotsRef.current.at(-1);
           const sample=previous?.t===simT?previous:{t:simT,state:cur,observables:p.engine.computeObservables(cur,pm)};
           syncUPlotData(true,sample);

@@ -1,0 +1,48 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-shm-resonance",
+  "preset": "damped-phase-spiral",
+  "source": "d60dc26e758a04ab31d92180fdce1ddec2655931",
+  "localReceipt": "1908a69f3f08d3dd26b4f1679a814e0d12d25fc7",
+  "evidence": [
+    {
+      "run": 47119412706,
+      "id": 15727461890,
+      "scope": "earlier verified state and reference",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47119412706/artifacts/15727461890"
+    },
+    {
+      "run": 47466063940,
+      "id": 15909632378,
+      "scope": "real 163 native frames, actual phase curve and dynamic energies; original exporter rejection not counted as file",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466063940/artifacts/15909632378"
+    },
+    {
+      "run": 47466505416,
+      "id": 15908962795,
+      "scope": "real fixed printed45° and near0.090°, actual sealed offline from UI scene with step, reset and no network",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466505416/artifacts/15908962795"
+    },
+    {
+      "run": 47466838990,
+      "id": 15910295784,
+      "scope": "actual composed 1024 and UHD Story with readable labels and 127 active sampled states",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466838990/artifacts/15910295784"
+    }
+  ],
+  "findings": {
+    "physics": "Exact free damped nonlinear pendulum, no drive. Real actual peaks45→9.61° and E0=2.870354J; actual E=.135186 and Q=2.735167J near last recorded phase, W=0, oscillator still moves.",
+    "visual": "Real Story3 1024 rod 219.44 CSSpx from 103.92 former. Compact and UHD related marks and rod/bob clear real title, formula and controls in held poses. Initial-angle label true13/20 CSS px, 12.44/14.36px clear of graphic silhouette.",
+    "time": "127 real advancing after-RAF states, E/Q time diff only machine FP 5.24e-14s, display residual .00049937J.",
+    "phase": "Real θ–ω Lab and trained hover t0, units rad and rad/s, 379 true locus segments. Finite convergence evidence not a terminal event.",
+    "export": "Real genuine printed arc at 45° equals rendered rod angle and microscopic near crossing not exaggerated; signed plain labels. Actual UI JSON turns into isolated HTML with policy gate, Step to .200s Q=.05617J, Reset and no HTTP."
+  },
+  "strictAfter": 130,
+  "notClaimed": [
+    "other M11 presets",
+    "external hardware",
+    "BYOK",
+    "L3",
+    "deploy/merge main"
+  ]
+}
