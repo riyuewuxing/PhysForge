@@ -209,7 +209,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       const barW=3.8/state.chainGenerations.length;
       for(const [i,g] of state.chainGenerations.entries()){
         primitives.push({kind:'rect',x:-1.8+i*barW+.05,y:-.9,width:barW-.1,height:g.neutrons/maxN*1.55});
-        primitives.push({kind:'text',...generationCaptionAnchor(i,state.chainGenerations.length),text:'G'+g.generation,align:'center'});
+        primitives.push({kind:'text',...generationCaptionAnchor(i,state.chainGenerations.length),text:'G'+g.generation,align:'middle'});
       }
       primitives.push({kind:'text',x:0,y:1.05,text:'抽象代际期望（非时间轨迹）',align:'middle'});
     }

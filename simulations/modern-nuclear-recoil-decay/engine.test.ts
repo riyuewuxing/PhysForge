@@ -176,6 +176,6 @@ it('centers abstract generation captions below the bar baseline at narrow and wi
   }
   const p=getPreset(3),st=createInitialState(p),ir=modernNuclearRecoilDecayPlugin.exportDiagramIR!(st,p);
   for(const [i,g] of st.chainGenerations.entries()){
-    expect(ir.primitives).toContainEqual({kind:'text',...generationCaptionAnchor(i,st.chainGenerations.length),text:'G'+g.generation,align:'center'});
+    expect(ir.primitives).toContainEqual({kind:'text',...generationCaptionAnchor(i,st.chainGenerations.length),text:'G'+g.generation,align:'middle'});
   }
 });
