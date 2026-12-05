@@ -1,0 +1,472 @@
+/* ==========================================================================
+   PhysForge V4 Secondary UI — Original Reference Design System Replica
+   Derived strictly from pixel/color measurements of docs/ui-benchmark/*.png
+   (see docs/ui-reference-replica/gemini-reference-measurements.json)
+   ========================================================================== */
+
+:root {
+  /* Measured Canvas & Composited Glass Surfaces */
+  --pf-ref-bg-deep: #0d0d0f;
+  --pf-ref-rail-bg: rgba(30, 29, 35, 0.92);       /* #1e1d23 */
+  --pf-ref-capsule-bg: rgba(39, 40, 45, 0.88);    /* #27282d */
+  --pf-ref-surface: rgba(45, 48, 55, 0.86);       /* #2d3037 / #2c2f36 */
+  --pf-ref-surface-elevated: rgba(55, 59, 67, 0.90); /* #373b43 */
+  --pf-ref-surface-recessed: rgba(23, 24, 29, 0.88);
+  --pf-ref-backdrop-scrim: rgba(8, 9, 12, 0.72);
+
+  /* Measured Hairline Borders & Glows */
+  --pf-ref-border: rgba(226, 232, 240, 0.14);
+  --pf-ref-border-strong: rgba(226, 232, 240, 0.24);
+  --pf-ref-border-cyan: rgba(84, 184, 198, 0.55);
+  --pf-ref-cyan-glow: 0 0 0 1px rgba(84, 184, 198, 0.35), 0 0 16px rgba(84, 184, 198, 0.18);
+  --pf-ref-shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --pf-ref-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --pf-ref-blur: blur(18px) saturate(135%);
+
+  /* Measured Semantic Accents */
+  --pf-ref-cyan: #54b8c6;
+  --pf-ref-cyan-soft: rgba(84, 184, 198, 0.16);
+  --pf-ref-blue: #4a99fb;
+  --pf-ref-blue-soft: rgba(74, 153, 251, 0.18);
+  --pf-ref-amber: #f1bb4e;
+  --pf-ref-amber-soft: rgba(241, 187, 78, 0.16);
+  --pf-ref-coral: #db685e;
+  --pf-ref-coral-soft: rgba(219, 104, 94, 0.16);
+  --pf-ref-emerald: #34d399;
+  --pf-ref-emerald-soft: rgba(52, 211, 153, 0.16);
+
+  /* Typography */
+  --pf-ref-text: #f1f5f9;
+  --pf-ref-text-secondary: #cbd5e1;
+  --pf-ref-text-muted: #94a3b8;
+  --pf-ref-ink-on-accent: #090d14;
+  --pf-ref-font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  --pf-ref-font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code", "Consolas", "Liberation Mono", ui-monospace, monospace;
+
+  /* Geometry & Radii */
+  --pf-ref-radius-shell: 14px;
+  --pf-ref-radius-card: 10px;
+  --pf-ref-radius-control: 8px;
+  --pf-ref-radius-pill: 9999px;
+}
+
+[data-theme="projector"] {
+  --pf-ref-bg-deep: #f8fafc;
+  --pf-ref-rail-bg: rgba(241, 245, 249, 0.96);
+  --pf-ref-capsule-bg: rgba(255, 255, 255, 0.96);
+  --pf-ref-surface: rgba(255, 255, 255, 0.96);
+  --pf-ref-surface-elevated: rgba(241, 245, 249, 0.98);
+  --pf-ref-surface-recessed: rgba(226, 232, 240, 0.72);
+  --pf-ref-backdrop-scrim: rgba(15, 23, 42, 0.36);
+
+  --pf-ref-border: rgba(15, 23, 42, 0.16);
+  --pf-ref-border-strong: rgba(15, 23, 42, 0.28);
+  --pf-ref-border-cyan: rgba(2, 132, 199, 0.55);
+  --pf-ref-cyan-glow: 0 0 0 1px rgba(2, 132, 199, 0.32), 0 4px 14px rgba(2, 132, 199, 0.14);
+  --pf-ref-shadow-modal: 0 20px 48px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --pf-ref-shadow-card: 0 6px 18px rgba(15, 23, 42, 0.08);
+
+  --pf-ref-cyan: #0284c7;
+  --pf-ref-cyan-soft: rgba(2, 132, 199, 0.12);
+  --pf-ref-blue: #2563eb;
+  --pf-ref-blue-soft: rgba(37, 99, 235, 0.12);
+  --pf-ref-amber: #d97706;
+  --pf-ref-amber-soft: rgba(217, 119, 6, 0.12);
+  --pf-ref-coral: #dc2626;
+  --pf-ref-coral-soft: rgba(220, 38, 38, 0.12);
+  --pf-ref-emerald: #059669;
+  --pf-ref-emerald-soft: rgba(5, 150, 105, 0.12);
+
+  --pf-ref-text: #0f172a;
+  --pf-ref-text-secondary: #334155;
+  --pf-ref-text-muted: #475569;
+  --pf-ref-ink-on-accent: #ffffff;
+}
+
+/* ---------- Modal & Drawer Backdrops ---------- */
+.pf-sec-backdrop {
+  background: var(--pf-ref-backdrop-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--pf-ref-font-sans);
+  color: var(--pf-ref-text);
+}
+
+/* ---------- Floating Glass Dialog & Side Drawer Shells ---------- */
+.pf-sec-modal-shell {
+  width: min(94vw, clamp(54rem, 68vw, 80rem));
+  max-height: min(88vh, calc(100dvh - 2rem));
+  background: linear-gradient(160deg, rgba(53, 57, 65, 0.90) 0%, var(--pf-ref-surface) 55%, rgba(36, 39, 45, 0.92) 100%);
+  backdrop-filter: var(--pf-ref-blur);
+  -webkit-backdrop-filter: var(--pf-ref-blur);
+  border: 1px solid var(--pf-ref-border-strong);
+  border-radius: var(--pf-ref-radius-shell);
+  box-shadow: var(--pf-ref-shadow-modal);
+  color: var(--pf-ref-text);
+  font-family: var(--pf-ref-font-sans);
+}
+
+.pf-sec-palette-shell {
+  width: min(94vw, clamp(42rem, 56vw, 66rem));
+  max-height: calc(100dvh - max(5.5rem, 9vh));
+  background: linear-gradient(160deg, rgba(53, 57, 65, 0.92) 0%, var(--pf-ref-surface) 55%, rgba(36, 39, 45, 0.94) 100%);
+  backdrop-filter: var(--pf-ref-blur);
+  -webkit-backdrop-filter: var(--pf-ref-blur);
+  border: 1px solid var(--pf-ref-border-strong);
+  border-radius: var(--pf-ref-radius-shell);
+  box-shadow: var(--pf-ref-shadow-modal);
+  color: var(--pf-ref-text);
+  font-family: var(--pf-ref-font-sans);
+}
+
+.pf-sec-drawer-shell {
+  width: min(100vw, clamp(34rem, 38vw, 50rem));
+  background: linear-gradient(165deg, rgba(49, 53, 61, 0.93) 0%, var(--pf-ref-surface) 50%, rgba(34, 37, 43, 0.95) 100%);
+  backdrop-filter: var(--pf-ref-blur);
+  -webkit-backdrop-filter: var(--pf-ref-blur);
+  border-left: 1px solid var(--pf-ref-border-strong);
+  box-shadow: var(--pf-ref-shadow-modal);
+  color: var(--pf-ref-text);
+  font-family: var(--pf-ref-font-sans);
+}
+
+[data-theme="projector"] .pf-sec-modal-shell,
+[data-theme="projector"] .pf-sec-palette-shell,
+[data-theme="projector"] .pf-sec-drawer-shell {
+  background: var(--pf-ref-surface);
+}
+
+/* ---------- Header, Tab Bar & Section Cards ---------- */
+.pf-sec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--pf-ref-border);
+  background: rgba(30, 32, 37, 0.45);
+}
+
+[data-theme="projector"] .pf-sec-header {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.pf-sec-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem; /* 15px reference title */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--pf-ref-text);
+}
+
+.pf-sec-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--pf-ref-border);
+  background: rgba(39, 40, 45, 0.52);
+}
+
+[data-theme="projector"] .pf-sec-toolbar {
+  background: rgba(248, 250, 252, 0.92);
+}
+
+.pf-sec-card {
+  background: var(--pf-ref-surface-elevated);
+  border: 1px solid var(--pf-ref-border);
+  border-radius: var(--pf-ref-radius-card);
+  box-shadow: var(--pf-ref-shadow-card);
+}
+
+.pf-sec-recessed {
+  background: var(--pf-ref-surface-recessed);
+  border: 1px solid var(--pf-ref-border);
+  border-radius: var(--pf-ref-radius-control);
+}
+
+.pf-sec-divider {
+  border-color: var(--pf-ref-border);
+}
+
+/* ---------- Reference Capsule Tabs & Controls ---------- */
+.pf-sec-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--pf-ref-radius-control);
+  border: 1px solid var(--pf-ref-border);
+  background: rgba(30, 29, 35, 0.55);
+  color: var(--pf-ref-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+[data-theme="projector"] .pf-sec-tab {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+.pf-sec-tab:hover:not(:disabled) {
+  border-color: var(--pf-ref-border-strong);
+  color: var(--pf-ref-text);
+  background: rgba(55, 59, 67, 0.75);
+}
+
+[data-theme="projector"] .pf-sec-tab:hover:not(:disabled) {
+  background: rgba(226, 232, 240, 0.9);
+}
+
+.pf-sec-tab-active {
+  background: var(--pf-ref-cyan);
+  border-color: var(--pf-ref-cyan);
+  color: var(--pf-ref-ink-on-accent);
+  box-shadow: var(--pf-ref-cyan-glow);
+}
+
+.pf-sec-tab-active:hover:not(:disabled) {
+  background: var(--pf-ref-cyan);
+  border-color: var(--pf-ref-cyan);
+  color: var(--pf-ref-ink-on-accent);
+}
+
+.pf-sec-tab-active-amber {
+  background: var(--pf-ref-amber);
+  border-color: var(--pf-ref-amber);
+  color: #0b0e13;
+  box-shadow: 0 0 0 1px rgba(241, 187, 78, 0.38), 0 0 14px rgba(241, 187, 78, 0.18);
+}
+
+.pf-sec-tab-active-amber:hover:not(:disabled) {
+  background: var(--pf-ref-amber);
+  border-color: var(--pf-ref-amber);
+  color: #0b0e13;
+}
+
+/* ---------- Buttons (Ghost, Primary Blue, Cyan Action, Amber, Danger) ---------- */
+.pf-sec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--pf-ref-radius-control);
+  border: 1px solid var(--pf-ref-border);
+  background: rgba(55, 59, 67, 0.65);
+  color: var(--pf-ref-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
+}
+
+[data-theme="projector"] .pf-sec-btn {
+  background: rgba(241, 245, 249, 0.95);
+}
+
+.pf-sec-btn:hover:not(:disabled) {
+  border-color: var(--pf-ref-border-cyan);
+  background: rgba(65, 70, 80, 0.85);
+}
+
+[data-theme="projector"] .pf-sec-btn:hover:not(:disabled) {
+  background: rgba(226, 232, 240, 0.95);
+}
+
+.pf-sec-btn:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+.pf-sec-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--pf-ref-radius-control);
+  border: 1px solid rgba(74, 153, 251, 0.75);
+  background: var(--pf-ref-blue);
+  color: var(--pf-ref-ink-on-accent);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(74, 153, 251, 0.28);
+  transition: filter 140ms ease, box-shadow 140ms ease;
+}
+
+.pf-sec-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.pf-sec-btn-primary:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+.pf-sec-btn-cyan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--pf-ref-radius-control);
+  border: 1px solid var(--pf-ref-cyan);
+  background: var(--pf-ref-cyan);
+  color: var(--pf-ref-ink-on-accent);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--pf-ref-cyan-glow);
+  transition: filter 140ms ease;
+}
+
+.pf-sec-btn-cyan:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.pf-sec-btn-cyan:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+.pf-sec-btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--pf-ref-radius-control);
+  border: 1px solid var(--pf-ref-amber);
+  background: var(--pf-ref-amber);
+  color: #0b0e13;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pf-sec-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: var(--pf-ref-radius-control);
+  border: 1px solid var(--pf-ref-coral);
+  background: var(--pf-ref-coral);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Form Inputs, Selects & Textareas ---------- */
+.pf-sec-input,
+.pf-sec-select,
+.pf-sec-textarea {
+  background: var(--pf-ref-surface-recessed);
+  border: 1px solid var(--pf-ref-border);
+  border-radius: var(--pf-ref-radius-control);
+  color: var(--pf-ref-text);
+  font-family: inherit;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.pf-sec-input:focus,
+.pf-sec-select:focus,
+.pf-sec-textarea:focus {
+  outline: none;
+  border-color: var(--pf-ref-cyan);
+  box-shadow: var(--pf-ref-cyan-glow);
+}
+
+.pf-sec-select option {
+  background: #1e1d23;
+  color: #f1f5f9;
+}
+
+[data-theme="projector"] .pf-sec-select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* ---------- Semantic Badges & Numeric Readouts ---------- */
+.pf-sec-mono {
+  font-family: var(--pf-ref-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-sec-badge-cyan {
+  background: var(--pf-ref-cyan-soft);
+  border: 1px solid var(--pf-ref-border-cyan);
+  color: var(--pf-ref-cyan);
+}
+
+.pf-sec-badge-amber {
+  background: var(--pf-ref-amber-soft);
+  border: 1px solid rgba(241, 187, 78, 0.42);
+  color: var(--pf-ref-amber);
+}
+
+.pf-sec-badge-emerald {
+  background: var(--pf-ref-emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: var(--pf-ref-emerald);
+}
+
+.pf-sec-badge-coral {
+  background: var(--pf-ref-coral-soft);
+  border: 1px solid rgba(219, 104, 94, 0.42);
+  color: var(--pf-ref-coral);
+}
+
+.pf-sec-palette-row {
+  border-bottom: 1px solid var(--pf-ref-border);
+  transition: background-color 120ms ease;
+}
+
+.pf-sec-palette-row:hover:not(:disabled) {
+  background: var(--pf-ref-cyan-soft);
+}
+
+/* ---------- Excalidraw Annotation Top Bar ---------- */
+.pf-sec-annotation-bar {
+  background: var(--pf-ref-capsule-bg);
+  backdrop-filter: var(--pf-ref-blur);
+  -webkit-backdrop-filter: var(--pf-ref-blur);
+  border-bottom: 1px solid var(--pf-ref-border-strong);
+  color: var(--pf-ref-text);
+  font-family: var(--pf-ref-font-sans);
+}
+
+/* ---------- Responsive Portrait & 4K Scaling ---------- */
+@media (max-width: 640px) {
+  .pf-sec-modal-shell,
+  .pf-sec-palette-shell {
+    width: 100vw;
+    max-height: 94dvh;
+    border-radius: 12px;
+  }
+
+  .pf-sec-drawer-shell {
+    width: 100vw;
+  }
+}
+
+@media (min-width: 2400px) {
+  .pf-sec-modal-shell,
+  .pf-sec-palette-shell,
+  .pf-sec-drawer-shell {
+    font-size: 1.0625rem;
+  }
+}
+
+@media print {
+  .pf-printable-drawer {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+  }
+}

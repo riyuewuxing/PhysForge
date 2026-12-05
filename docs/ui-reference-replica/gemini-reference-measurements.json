@@ -1,0 +1,2951 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-05T07:21:15.959Z",
+  "sourceDirectory": "docs/ui-benchmark",
+  "methodology": {
+    "decoder": "Lossless bit-exact Node.js PNG IHDR/IDAT zlib reconstructor (no lossy re-encoding)",
+    "colorSampling": "Channel-wise median over flat interior rectangular patches with luminance/saturation outlier exclusion to reject anti-aliased glyph edges, icons, and dynamic simulation particles.",
+    "edgeDetection": "Horizontal and vertical RGB gradient boundary scan around candidate panel perimeters.",
+    "fontProvenanceCaveat": "Exact font family cannot be uniquely recovered from flattened raster pixels; glyph bounding boxes, stroke weights, and local bundled font inventory are recorded transparently."
+  },
+  "images": {
+    "01_workbench_em.png": {
+      "path": "docs/ui-benchmark/01_workbench_em.png",
+      "sha256": "83765311be3176b4b781ee10fb7d80b4f461245d42b46663979490ec55bece0f",
+      "bytes": 408878,
+      "resolution": {
+        "width": 1024,
+        "height": 571,
+        "aspectRatio": 1.79335
+      },
+      "pngHeader": {
+        "width": 1024,
+        "height": 571,
+        "bitDepth": 8,
+        "colorType": 2,
+        "compression": 0,
+        "filter": 0,
+        "interlace": 0,
+        "iCCP": "ICC Profile",
+        "pHYs": {
+          "ppuX": 3779,
+          "ppuY": 3779,
+          "unit": 1
+        }
+      },
+      "backgroundSamples": {
+        "topLeftStage": {
+          "rectPx": {
+            "x0": 143,
+            "y0": 91,
+            "x1": 225,
+            "y1": 137,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3397,
+          "totalPixels": 3901,
+          "rgb": [
+            13,
+            13,
+            15
+          ],
+          "alpha": 255,
+          "hex": "#0d0d0f",
+          "luminance": 13.14,
+          "channelSpread": [
+            54,
+            55,
+            64
+          ]
+        },
+        "bottomLeftStage": {
+          "rectPx": {
+            "x0": 82,
+            "y0": 445,
+            "x1": 164,
+            "y1": 502,
+            "w": 83,
+            "h": 58
+          },
+          "sampledPixels": 4814,
+          "totalPixels": 4814,
+          "rgb": [
+            13,
+            13,
+            15
+          ],
+          "alpha": 255,
+          "hex": "#0d0d0f",
+          "luminance": 13.14,
+          "channelSpread": [
+            18,
+            18,
+            18
+          ]
+        },
+        "bottomRightStage": {
+          "rectPx": {
+            "x0": 696,
+            "y0": 491,
+            "x1": 778,
+            "y1": 537,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3901,
+          "totalPixels": 3901,
+          "rgb": [
+            13,
+            13,
+            15
+          ],
+          "alpha": 255,
+          "hex": "#0d0d0f",
+          "luminance": 13.14,
+          "channelSpread": [
+            21,
+            21,
+            21
+          ]
+        }
+      },
+      "regions": {
+        "leftRail": {
+          "px": {
+            "x": 0,
+            "y": 0,
+            "w": 51,
+            "h": 571
+          },
+          "norm": {
+            "x": 0,
+            "y": 0,
+            "w": 0.0498,
+            "h": 1,
+            "rightMarginPx": 973,
+            "bottomMarginPx": 0
+          },
+          "edgeDetection": {
+            "x": 51,
+            "gradientScore": 76.08,
+            "topPeaks": [
+              {
+                "x": 51,
+                "grad": 76.08
+              },
+              {
+                "x": 52,
+                "grad": 46.49
+              },
+              {
+                "x": 49,
+                "grad": 25.72
+              },
+              {
+                "x": 50,
+                "grad": 4.78
+              },
+              {
+                "x": 53,
+                "grad": 4.13
+              }
+            ]
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 6,
+              "y0": 274,
+              "x1": 45,
+              "y1": 320,
+              "w": 40,
+              "h": 47
+            },
+            "sampledPixels": 1799,
+            "totalPixels": 1880,
+            "rgb": [
+              30,
+              29,
+              35
+            ],
+            "alpha": 255,
+            "hex": "#1e1d23",
+            "luminance": 29.65,
+            "channelSpread": [
+              44,
+              46,
+              44
+            ]
+          },
+          "rightBorder": {
+            "rgb": [
+              29,
+              28,
+              33
+            ],
+            "hex": "#1d1c21"
+          },
+          "brandBadgeAccent": null
+        },
+        "topTransportCapsule": {
+          "px": {
+            "x": 413,
+            "y": 12,
+            "w": 174,
+            "h": 44
+          },
+          "norm": {
+            "x": 0.40332,
+            "y": 0.02102,
+            "w": 0.16992,
+            "h": 0.07706,
+            "rightMarginPx": 437,
+            "bottomMarginPx": 515
+          },
+          "edges": {
+            "top": {
+              "y": 12,
+              "gradientScore": 101.26,
+              "topPeaks": [
+                {
+                  "y": 12,
+                  "grad": 101.26
+                },
+                {
+                  "y": 13,
+                  "grad": 47.71
+                },
+                {
+                  "y": 11,
+                  "grad": 28.87
+                },
+                {
+                  "y": 14,
+                  "grad": 24.59
+                },
+                {
+                  "y": 26,
+                  "grad": 7.54
+                }
+              ]
+            },
+            "bottom": {
+              "y": 56,
+              "gradientScore": 125.18,
+              "topPeaks": [
+                {
+                  "y": 56,
+                  "grad": 125.18
+                },
+                {
+                  "y": 55,
+                  "grad": 60.87
+                },
+                {
+                  "y": 54,
+                  "grad": 36.92
+                },
+                {
+                  "y": 57,
+                  "grad": 26.76
+                },
+                {
+                  "y": 53,
+                  "grad": 6.4
+                }
+              ]
+            },
+            "left": {
+              "x": 413,
+              "gradientScore": 152.82,
+              "topPeaks": [
+                {
+                  "x": 413,
+                  "grad": 152.82
+                },
+                {
+                  "x": 414,
+                  "grad": 119.21
+                },
+                {
+                  "x": 424,
+                  "grad": 112.91
+                },
+                {
+                  "x": 431,
+                  "grad": 110.36
+                },
+                {
+                  "x": 434,
+                  "grad": 104.06
+                }
+              ]
+            },
+            "right": {
+              "x": 587,
+              "gradientScore": 84.45,
+              "topPeaks": [
+                {
+                  "x": 587,
+                  "grad": 84.45
+                },
+                {
+                  "x": 592,
+                  "grad": 77.97
+                },
+                {
+                  "x": 590,
+                  "grad": 76.64
+                },
+                {
+                  "x": 585,
+                  "grad": 76
+                },
+                {
+                  "x": 595,
+                  "grad": 59
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 503,
+              "y0": 16,
+              "x1": 521,
+              "y1": 52,
+              "w": 19,
+              "h": 37
+            },
+            "sampledPixels": 698,
+            "totalPixels": 703,
+            "rgb": [
+              39,
+              40,
+              45
+            ],
+            "alpha": 255,
+            "hex": "#27282d",
+            "luminance": 40.15,
+            "channelSpread": [
+              30,
+              30,
+              29
+            ]
+          },
+          "topBorder": {
+            "rgb": [
+              23,
+              22,
+              27
+            ],
+            "hex": "#17161b"
+          },
+          "primaryPlayButtonAccent": {
+            "count": 435,
+            "rgb": [
+              74,
+              153,
+              251
+            ],
+            "hex": "#4a99fb"
+          }
+        },
+        "rightInspector": {
+          "px": {
+            "x": 806,
+            "y": 70,
+            "w": 200,
+            "h": 397
+          },
+          "norm": {
+            "x": 0.78711,
+            "y": 0.12259,
+            "w": 0.19531,
+            "h": 0.69527,
+            "rightMarginPx": 18,
+            "bottomMarginPx": 104
+          },
+          "edges": {
+            "left": {
+              "x": 806,
+              "gradientScore": 184.31,
+              "topPeaks": [
+                {
+                  "x": 806,
+                  "grad": 184.31
+                },
+                {
+                  "x": 805,
+                  "grad": 82.52
+                },
+                {
+                  "x": 820,
+                  "grad": 76.25
+                },
+                {
+                  "x": 807,
+                  "grad": 63.32
+                },
+                {
+                  "x": 819,
+                  "grad": 58.12
+                }
+              ]
+            },
+            "right": {
+              "x": 1006,
+              "gradientScore": 173.06,
+              "topPeaks": [
+                {
+                  "x": 1006,
+                  "grad": 173.06
+                },
+                {
+                  "x": 1007,
+                  "grad": 145.9
+                },
+                {
+                  "x": 992,
+                  "grad": 45.57
+                },
+                {
+                  "x": 990,
+                  "grad": 36.72
+                },
+                {
+                  "x": 993,
+                  "grad": 35.27
+                }
+              ]
+            },
+            "top": {
+              "y": 70,
+              "gradientScore": 183.28,
+              "topPeaks": [
+                {
+                  "y": 70,
+                  "grad": 183.28
+                },
+                {
+                  "y": 53,
+                  "grad": 145.89
+                },
+                {
+                  "y": 71,
+                  "grad": 136.15
+                },
+                {
+                  "y": 83,
+                  "grad": 116.65
+                },
+                {
+                  "y": 85,
+                  "grad": 64.19
+                }
+              ]
+            },
+            "bottom": {
+              "y": 467,
+              "gradientScore": 182.76,
+              "topPeaks": [
+                {
+                  "y": 467,
+                  "grad": 182.76
+                },
+                {
+                  "y": 468,
+                  "grad": 181.61
+                },
+                {
+                  "y": 445,
+                  "grad": 155.45
+                },
+                {
+                  "y": 449,
+                  "grad": 142.29
+                },
+                {
+                  "y": 450,
+                  "grad": 105.2
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 820,
+              "y0": 209,
+              "x1": 992,
+              "y1": 249,
+              "w": 173,
+              "h": 41
+            },
+            "sampledPixels": 5858,
+            "totalPixels": 7093,
+            "rgb": [
+              45,
+              48,
+              55
+            ],
+            "alpha": 255,
+            "hex": "#2d3037",
+            "luminance": 47.87,
+            "channelSpread": [
+              34,
+              38,
+              44
+            ]
+          },
+          "leftBorder": {
+            "rgb": [
+              40,
+              41,
+              46
+            ],
+            "hex": "#28292e"
+          },
+          "topBorder": {
+            "rgb": [
+              21,
+              22,
+              26
+            ],
+            "hex": "#15161a"
+          },
+          "cornerRadiusEstimate": {
+            "corner": [
+              806,
+              70
+            ],
+            "estimatedRadiusPx": 7,
+            "diagonalTrace": [
+              {
+                "step": 0,
+                "hex": "#0c0b10",
+                "distFromBg": 2.4
+              },
+              {
+                "step": 1,
+                "hex": "#0c0b10",
+                "distFromBg": 2.4
+              },
+              {
+                "step": 2,
+                "hex": "#090a0e",
+                "distFromBg": 5.1
+              },
+              {
+                "step": 3,
+                "hex": "#1a1b1f",
+                "distFromBg": 24.9
+              },
+              {
+                "step": 4,
+                "hex": "#5b5c61",
+                "distFromBg": 138
+              },
+              {
+                "step": 5,
+                "hex": "#4d4e53",
+                "distFromBg": 113.8
+              },
+              {
+                "step": 6,
+                "hex": "#484b52",
+                "distFromBg": 108.7
+              },
+              {
+                "step": 7,
+                "hex": "#4d5057",
+                "distFromBg": 117.3
+              },
+              {
+                "step": 8,
+                "hex": "#50535a",
+                "distFromBg": 122.5
+              },
+              {
+                "step": 9,
+                "hex": "#4d5057",
+                "distFromBg": 117.3
+              },
+              {
+                "step": 10,
+                "hex": "#4b4e55",
+                "distFromBg": 113.9
+              },
+              {
+                "step": 11,
+                "hex": "#4b4e55",
+                "distFromBg": 113.9
+              },
+              {
+                "step": 12,
+                "hex": "#494c53",
+                "distFromBg": 110.4
+              },
+              {
+                "step": 13,
+                "hex": "#4a4d54",
+                "distFromBg": 112.2
+              }
+            ]
+          }
+        },
+        "bottomOscilloscopeDock": {
+          "px": {
+            "x": 278,
+            "y": 430,
+            "w": 369,
+            "h": 128
+          },
+          "norm": {
+            "x": 0.27148,
+            "y": 0.75306,
+            "w": 0.36035,
+            "h": 0.22417,
+            "rightMarginPx": 377,
+            "bottomMarginPx": 13
+          },
+          "edges": {
+            "top": {
+              "y": 430,
+              "gradientScore": 241.52,
+              "topPeaks": [
+                {
+                  "y": 430,
+                  "grad": 241.52
+                },
+                {
+                  "y": 431,
+                  "grad": 180.86
+                },
+                {
+                  "y": 432,
+                  "grad": 78.17
+                },
+                {
+                  "y": 433,
+                  "grad": 19.39
+                },
+                {
+                  "y": 442,
+                  "grad": 10.72
+                }
+              ]
+            },
+            "bottom": {
+              "y": 558,
+              "gradientScore": 181.71,
+              "topPeaks": [
+                {
+                  "y": 558,
+                  "grad": 181.71
+                },
+                {
+                  "y": 557,
+                  "grad": 163.69
+                },
+                {
+                  "y": 546,
+                  "grad": 40.63
+                },
+                {
+                  "y": 556,
+                  "grad": 34
+                },
+                {
+                  "y": 555,
+                  "grad": 20.41
+                }
+              ]
+            },
+            "left": {
+              "x": 278,
+              "gradientScore": 234.97,
+              "topPeaks": [
+                {
+                  "x": 278,
+                  "grad": 234.97
+                },
+                {
+                  "x": 279,
+                  "grad": 201.83
+                },
+                {
+                  "x": 280,
+                  "grad": 63.94
+                },
+                {
+                  "x": 292,
+                  "grad": 60.06
+                },
+                {
+                  "x": 314,
+                  "grad": 50.73
+                }
+              ]
+            },
+            "right": {
+              "x": 647,
+              "gradientScore": 198.11,
+              "topPeaks": [
+                {
+                  "x": 647,
+                  "grad": 198.11
+                },
+                {
+                  "x": 648,
+                  "grad": 112.33
+                },
+                {
+                  "x": 631,
+                  "grad": 110.4
+                },
+                {
+                  "x": 630,
+                  "grad": 81.33
+                },
+                {
+                  "x": 635,
+                  "grad": 78.95
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 294,
+              "y0": 442,
+              "x1": 358,
+              "y1": 464,
+              "w": 65,
+              "h": 23
+            },
+            "sampledPixels": 948,
+            "totalPixels": 1495,
+            "rgb": [
+              61,
+              62,
+              68
+            ],
+            "alpha": 255,
+            "hex": "#3d3e44",
+            "luminance": 62.22,
+            "channelSpread": [
+              18,
+              19,
+              23
+            ]
+          },
+          "topBorder": {
+            "rgb": [
+              11,
+              10,
+              16
+            ],
+            "hex": "#0b0a10"
+          }
+        }
+      },
+      "typographyGlyphProbes": {
+        "sceneTitle": {
+          "count": 576,
+          "bbox": {
+            "x0": 70,
+            "y0": 20,
+            "x1": 231,
+            "y1": 36,
+            "w": 162,
+            "h": 17
+          },
+          "peakPixel": {
+            "x": 200,
+            "y": 25,
+            "rgb": [
+              251,
+              251,
+              253
+            ],
+            "hex": "#fbfbfd",
+            "lum": 251.1444
+          },
+          "p90Pixel": {
+            "x": 168,
+            "y": 25,
+            "rgb": [
+              232,
+              232,
+              234
+            ],
+            "hex": "#e8e8ea",
+            "lum": 232.1444
+          }
+        },
+        "sceneSubtitle": {
+          "count": 45,
+          "bbox": {
+            "x0": 68,
+            "y0": 47,
+            "x1": 123,
+            "y1": 55,
+            "w": 56,
+            "h": 9
+          },
+          "peakPixel": {
+            "x": 69,
+            "y": 49,
+            "rgb": [
+              154,
+              155,
+              159
+            ],
+            "hex": "#9a9b9f",
+            "lum": 155.0762
+          },
+          "p90Pixel": {
+            "x": 119,
+            "y": 55,
+            "rgb": [
+              143,
+              142,
+              147
+            ],
+            "hex": "#8f8e93",
+            "lum": 142.5736
+          }
+        }
+      },
+      "controlSamples": {
+        "sliderActiveCyan": {
+          "count": 95,
+          "rgb": [
+            84,
+            184,
+            198
+          ],
+          "hex": "#54b8c6"
+        },
+        "stageCyanParticles": {
+          "count": 1920,
+          "rgb": [
+            99,
+            212,
+            239
+          ],
+          "hex": "#63d4ef"
+        },
+        "stageAmberVectors": {
+          "count": 3,
+          "rgb": [
+            241,
+            187,
+            78
+          ],
+          "hex": "#f1bb4e"
+        },
+        "stageCoralVectors": {
+          "count": 32,
+          "rgb": [
+            219,
+            104,
+            94
+          ],
+          "hex": "#db685e"
+        }
+      },
+      "overlayVerificationImage": "docs/ui-reference-replica/crops/overlay_01_workbench_em.png"
+    },
+    "02_optics_clean.png": {
+      "path": "docs/ui-benchmark/02_optics_clean.png",
+      "sha256": "4329c642ef84d56b3e604532f775c464b476c1f74732d535bfe947484636b5fc",
+      "bytes": 451446,
+      "resolution": {
+        "width": 1024,
+        "height": 571,
+        "aspectRatio": 1.79335
+      },
+      "pngHeader": {
+        "width": 1024,
+        "height": 571,
+        "bitDepth": 8,
+        "colorType": 2,
+        "compression": 0,
+        "filter": 0,
+        "interlace": 0,
+        "iCCP": "ICC Profile",
+        "pHYs": {
+          "ppuX": 3779,
+          "ppuY": 3779,
+          "unit": 1
+        }
+      },
+      "backgroundSamples": {
+        "topLeftStage": {
+          "rectPx": {
+            "x0": 143,
+            "y0": 91,
+            "x1": 225,
+            "y1": 137,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3123,
+          "totalPixels": 3901,
+          "rgb": [
+            31,
+            27,
+            22
+          ],
+          "alpha": 255,
+          "hex": "#1f1b16",
+          "luminance": 27.49,
+          "channelSpread": [
+            78,
+            52,
+            32
+          ]
+        },
+        "bottomLeftStage": {
+          "rectPx": {
+            "x0": 82,
+            "y0": 445,
+            "x1": 164,
+            "y1": 502,
+            "w": 83,
+            "h": 58
+          },
+          "sampledPixels": 4512,
+          "totalPixels": 4814,
+          "rgb": [
+            12,
+            13,
+            17
+          ],
+          "alpha": 255,
+          "hex": "#0c0d11",
+          "luminance": 13.08,
+          "channelSpread": [
+            55,
+            56,
+            61
+          ]
+        },
+        "bottomRightStage": {
+          "rectPx": {
+            "x0": 696,
+            "y0": 491,
+            "x1": 778,
+            "y1": 537,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3901,
+          "totalPixels": 3901,
+          "rgb": [
+            12,
+            13,
+            17
+          ],
+          "alpha": 255,
+          "hex": "#0c0d11",
+          "luminance": 13.08,
+          "channelSpread": [
+            20,
+            20,
+            20
+          ]
+        }
+      },
+      "regions": {
+        "leftRail": {
+          "px": {
+            "x": 0,
+            "y": 0,
+            "w": 51,
+            "h": 571
+          },
+          "norm": {
+            "x": 0,
+            "y": 0,
+            "w": 0.0498,
+            "h": 1,
+            "rightMarginPx": 973,
+            "bottomMarginPx": 0
+          },
+          "edgeDetection": {
+            "x": 51,
+            "gradientScore": 86.84,
+            "topPeaks": [
+              {
+                "x": 51,
+                "grad": 86.84
+              },
+              {
+                "x": 52,
+                "grad": 46.54
+              },
+              {
+                "x": 49,
+                "grad": 33.68
+              },
+              {
+                "x": 50,
+                "grad": 5.67
+              },
+              {
+                "x": 53,
+                "grad": 2.98
+              }
+            ]
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 6,
+              "y0": 274,
+              "x1": 45,
+              "y1": 320,
+              "w": 40,
+              "h": 47
+            },
+            "sampledPixels": 1811,
+            "totalPixels": 1880,
+            "rgb": [
+              30,
+              31,
+              36
+            ],
+            "alpha": 255,
+            "hex": "#1e1f24",
+            "luminance": 31.15,
+            "channelSpread": [
+              38,
+              38,
+              38
+            ]
+          },
+          "rightBorder": {
+            "rgb": [
+              29,
+              30,
+              35
+            ],
+            "hex": "#1d1e23"
+          },
+          "brandBadgeAccent": null
+        },
+        "topTransportCapsule": {
+          "px": {
+            "x": 413,
+            "y": 12,
+            "w": 174,
+            "h": 44
+          },
+          "norm": {
+            "x": 0.40332,
+            "y": 0.02102,
+            "w": 0.16992,
+            "h": 0.07706,
+            "rightMarginPx": 437,
+            "bottomMarginPx": 515
+          },
+          "edges": {
+            "top": {
+              "y": 12,
+              "gradientScore": 102.07,
+              "topPeaks": [
+                {
+                  "y": 12,
+                  "grad": 102.07
+                },
+                {
+                  "y": 13,
+                  "grad": 45.42
+                },
+                {
+                  "y": 11,
+                  "grad": 30.19
+                },
+                {
+                  "y": 14,
+                  "grad": 25.69
+                },
+                {
+                  "y": 26,
+                  "grad": 9.16
+                }
+              ]
+            },
+            "bottom": {
+              "y": 56,
+              "gradientScore": 117.43,
+              "topPeaks": [
+                {
+                  "y": 56,
+                  "grad": 117.43
+                },
+                {
+                  "y": 57,
+                  "grad": 43.03
+                },
+                {
+                  "y": 55,
+                  "grad": 41.24
+                },
+                {
+                  "y": 54,
+                  "grad": 33.7
+                },
+                {
+                  "y": 58,
+                  "grad": 4.5
+                }
+              ]
+            },
+            "left": {
+              "x": 413,
+              "gradientScore": 140.18,
+              "topPeaks": [
+                {
+                  "x": 413,
+                  "grad": 140.18
+                },
+                {
+                  "x": 424,
+                  "grad": 115.03
+                },
+                {
+                  "x": 431,
+                  "grad": 112.27
+                },
+                {
+                  "x": 414,
+                  "grad": 111.06
+                },
+                {
+                  "x": 434,
+                  "grad": 103.64
+                }
+              ]
+            },
+            "right": {
+              "x": 587,
+              "gradientScore": 71.27,
+              "topPeaks": [
+                {
+                  "x": 587,
+                  "grad": 71.27
+                },
+                {
+                  "x": 590,
+                  "grad": 65.73
+                },
+                {
+                  "x": 585,
+                  "grad": 65.36
+                },
+                {
+                  "x": 592,
+                  "grad": 64.85
+                },
+                {
+                  "x": 591,
+                  "grad": 54.03
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 503,
+              "y0": 16,
+              "x1": 521,
+              "y1": 52,
+              "w": 19,
+              "h": 37
+            },
+            "sampledPixels": 699,
+            "totalPixels": 703,
+            "rgb": [
+              36,
+              39,
+              46
+            ],
+            "alpha": 255,
+            "hex": "#24272e",
+            "luminance": 38.87,
+            "channelSpread": [
+              34,
+              32,
+              32
+            ]
+          },
+          "topBorder": {
+            "rgb": [
+              20,
+              23,
+              28
+            ],
+            "hex": "#14171c"
+          },
+          "primaryPlayButtonAccent": {
+            "count": 596,
+            "rgb": [
+              74,
+              156,
+              248
+            ],
+            "hex": "#4a9cf8"
+          }
+        },
+        "rightInspector": {
+          "px": {
+            "x": 806,
+            "y": 70,
+            "w": 200,
+            "h": 397
+          },
+          "norm": {
+            "x": 0.78711,
+            "y": 0.12259,
+            "w": 0.19531,
+            "h": 0.69527,
+            "rightMarginPx": 18,
+            "bottomMarginPx": 104
+          },
+          "edges": {
+            "left": {
+              "x": 806,
+              "gradientScore": 173.82,
+              "topPeaks": [
+                {
+                  "x": 806,
+                  "grad": 173.82
+                },
+                {
+                  "x": 775,
+                  "grad": 150.99
+                },
+                {
+                  "x": 807,
+                  "grad": 74.54
+                },
+                {
+                  "x": 776,
+                  "grad": 67.8
+                },
+                {
+                  "x": 820,
+                  "grad": 66.06
+                }
+              ]
+            },
+            "right": {
+              "x": 1006,
+              "gradientScore": 152.41,
+              "topPeaks": [
+                {
+                  "x": 1006,
+                  "grad": 152.41
+                },
+                {
+                  "x": 1007,
+                  "grad": 149.34
+                },
+                {
+                  "x": 992,
+                  "grad": 50.52
+                },
+                {
+                  "x": 993,
+                  "grad": 43.82
+                },
+                {
+                  "x": 991,
+                  "grad": 40.32
+                }
+              ]
+            },
+            "top": {
+              "y": 70,
+              "gradientScore": 176.88,
+              "topPeaks": [
+                {
+                  "y": 70,
+                  "grad": 176.88
+                },
+                {
+                  "y": 71,
+                  "grad": 136.43
+                },
+                {
+                  "y": 53,
+                  "grad": 136.25
+                },
+                {
+                  "y": 83,
+                  "grad": 109.81
+                },
+                {
+                  "y": 52,
+                  "grad": 65.35
+                }
+              ]
+            },
+            "bottom": {
+              "y": 467,
+              "gradientScore": 157.6,
+              "topPeaks": [
+                {
+                  "y": 467,
+                  "grad": 157.6
+                },
+                {
+                  "y": 468,
+                  "grad": 157.43
+                },
+                {
+                  "y": 445,
+                  "grad": 138.72
+                },
+                {
+                  "y": 449,
+                  "grad": 125.03
+                },
+                {
+                  "y": 450,
+                  "grad": 102.32
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 820,
+              "y0": 209,
+              "x1": 992,
+              "y1": 249,
+              "w": 173,
+              "h": 41
+            },
+            "sampledPixels": 5872,
+            "totalPixels": 7093,
+            "rgb": [
+              44,
+              47,
+              54
+            ],
+            "alpha": 255,
+            "hex": "#2c2f36",
+            "luminance": 46.87,
+            "channelSpread": [
+              33,
+              36,
+              41
+            ]
+          },
+          "leftBorder": {
+            "rgb": [
+              28,
+              31,
+              36
+            ],
+            "hex": "#1c1f24"
+          },
+          "topBorder": {
+            "rgb": [
+              21,
+              22,
+              27
+            ],
+            "hex": "#15161b"
+          },
+          "cornerRadiusEstimate": {
+            "corner": [
+              806,
+              70
+            ],
+            "estimatedRadiusPx": 0,
+            "diagonalTrace": [
+              {
+                "step": 0,
+                "hex": "#0c0d11",
+                "distFromBg": 24.1
+              },
+              {
+                "step": 1,
+                "hex": "#0c0d11",
+                "distFromBg": 24.1
+              },
+              {
+                "step": 2,
+                "hex": "#07080d",
+                "distFromBg": 31.9
+              },
+              {
+                "step": 3,
+                "hex": "#0d0e13",
+                "distFromBg": 22.4
+              },
+              {
+                "step": 4,
+                "hex": "#565960",
+                "distFromBg": 111.1
+              },
+              {
+                "step": 5,
+                "hex": "#45484f",
+                "distFromBg": 82
+              },
+              {
+                "step": 6,
+                "hex": "#4b4f58",
+                "distFromBg": 94.8
+              },
+              {
+                "step": 7,
+                "hex": "#494d56",
+                "distFromBg": 91.4
+              },
+              {
+                "step": 8,
+                "hex": "#535762",
+                "distFromBg": 109.9
+              },
+              {
+                "step": 9,
+                "hex": "#474b56",
+                "distFromBg": 89.4
+              },
+              {
+                "step": 10,
+                "hex": "#494d58",
+                "distFromBg": 92.8
+              },
+              {
+                "step": 11,
+                "hex": "#444853",
+                "distFromBg": 84.4
+              },
+              {
+                "step": 12,
+                "hex": "#4a4e57",
+                "distFromBg": 93.1
+              },
+              {
+                "step": 13,
+                "hex": "#444851",
+                "distFromBg": 82.9
+              }
+            ]
+          }
+        }
+      },
+      "typographyGlyphProbes": {
+        "sceneTitle": {
+          "count": 512,
+          "bbox": {
+            "x0": 69,
+            "y0": 20,
+            "x1": 269,
+            "y1": 36,
+            "w": 201,
+            "h": 17
+          },
+          "peakPixel": {
+            "x": 185,
+            "y": 26,
+            "rgb": [
+              250,
+              251,
+              253
+            ],
+            "hex": "#fafbfd",
+            "lum": 250.9318
+          },
+          "p90Pixel": {
+            "x": 101,
+            "y": 23,
+            "rgb": [
+              231,
+              232,
+              236
+            ],
+            "hex": "#e7e8ec",
+            "lum": 232.0762
+          }
+        },
+        "sceneSubtitle": {
+          "count": 17,
+          "bbox": {
+            "x0": 69,
+            "y0": 47,
+            "x1": 121,
+            "y1": 55,
+            "w": 53,
+            "h": 9
+          },
+          "peakPixel": {
+            "x": 69,
+            "y": 49,
+            "rgb": [
+              136,
+              137,
+              141
+            ],
+            "hex": "#88898d",
+            "lum": 137.0762
+          },
+          "p90Pixel": {
+            "x": 119,
+            "y": 55,
+            "rgb": [
+              135,
+              136,
+              140
+            ],
+            "hex": "#87888c",
+            "lum": 136.0762
+          }
+        }
+      },
+      "controlSamples": {
+        "sliderActiveCyan": {
+          "count": 329,
+          "rgb": [
+            88,
+            190,
+            209
+          ],
+          "hex": "#58bed1"
+        },
+        "stageCyanParticles": {
+          "count": 571,
+          "rgb": [
+            95,
+            235,
+            244
+          ],
+          "hex": "#5febf4"
+        },
+        "stageAmberVectors": null,
+        "stageCoralVectors": null
+      },
+      "overlayVerificationImage": "docs/ui-reference-replica/crops/overlay_02_optics_clean.png"
+    },
+    "03_circuit_mna.png": {
+      "path": "docs/ui-benchmark/03_circuit_mna.png",
+      "sha256": "f8c6b4b72d8cae7b48a91b3574258b5b00697965c5f090d7dc20fdf71535bbdf",
+      "bytes": 482993,
+      "resolution": {
+        "width": 1024,
+        "height": 571,
+        "aspectRatio": 1.79335
+      },
+      "pngHeader": {
+        "width": 1024,
+        "height": 571,
+        "bitDepth": 8,
+        "colorType": 2,
+        "compression": 0,
+        "filter": 0,
+        "interlace": 0,
+        "iCCP": "ICC Profile",
+        "pHYs": {
+          "ppuX": 3779,
+          "ppuY": 3779,
+          "unit": 1
+        }
+      },
+      "backgroundSamples": {
+        "topLeftStage": {
+          "rectPx": {
+            "x0": 143,
+            "y0": 91,
+            "x1": 225,
+            "y1": 137,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3901,
+          "totalPixels": 3901,
+          "rgb": [
+            11,
+            15,
+            18
+          ],
+          "alpha": 255,
+          "hex": "#0b0f12",
+          "luminance": 14.37,
+          "channelSpread": [
+            21,
+            19,
+            19
+          ]
+        },
+        "bottomLeftStage": {
+          "rectPx": {
+            "x0": 82,
+            "y0": 445,
+            "x1": 164,
+            "y1": 502,
+            "w": 83,
+            "h": 58
+          },
+          "sampledPixels": 2474,
+          "totalPixels": 4814,
+          "rgb": [
+            11,
+            15,
+            18
+          ],
+          "alpha": 255,
+          "hex": "#0b0f12",
+          "luminance": 14.37,
+          "channelSpread": [
+            56,
+            54,
+            66
+          ]
+        },
+        "bottomRightStage": {
+          "rectPx": {
+            "x0": 696,
+            "y0": 491,
+            "x1": 778,
+            "y1": 537,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3254,
+          "totalPixels": 3901,
+          "rgb": [
+            56,
+            57,
+            63
+          ],
+          "alpha": 255,
+          "hex": "#38393f",
+          "luminance": 57.22,
+          "channelSpread": [
+            64,
+            57,
+            59
+          ]
+        }
+      },
+      "regions": {
+        "leftRail": {
+          "px": {
+            "x": 0,
+            "y": 0,
+            "w": 51,
+            "h": 571
+          },
+          "norm": {
+            "x": 0,
+            "y": 0,
+            "w": 0.0498,
+            "h": 1,
+            "rightMarginPx": 973,
+            "bottomMarginPx": 0
+          },
+          "edgeDetection": {
+            "x": 51,
+            "gradientScore": 81.85,
+            "topPeaks": [
+              {
+                "x": 51,
+                "grad": 81.85
+              },
+              {
+                "x": 52,
+                "grad": 41.91
+              },
+              {
+                "x": 49,
+                "grad": 30.03
+              },
+              {
+                "x": 50,
+                "grad": 6.85
+              },
+              {
+                "x": 48,
+                "grad": 2.88
+              }
+            ]
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 6,
+              "y0": 274,
+              "x1": 45,
+              "y1": 320,
+              "w": 40,
+              "h": 47
+            },
+            "sampledPixels": 1814,
+            "totalPixels": 1880,
+            "rgb": [
+              30,
+              31,
+              36
+            ],
+            "alpha": 255,
+            "hex": "#1e1f24",
+            "luminance": 31.15,
+            "channelSpread": [
+              41,
+              41,
+              41
+            ]
+          },
+          "rightBorder": {
+            "rgb": [
+              29,
+              30,
+              35
+            ],
+            "hex": "#1d1e23"
+          },
+          "brandBadgeAccent": null
+        },
+        "topTransportCapsule": {
+          "px": {
+            "x": 413,
+            "y": 12,
+            "w": 174,
+            "h": 44
+          },
+          "norm": {
+            "x": 0.40332,
+            "y": 0.02102,
+            "w": 0.16992,
+            "h": 0.07706,
+            "rightMarginPx": 437,
+            "bottomMarginPx": 515
+          },
+          "edges": {
+            "top": {
+              "y": 12,
+              "gradientScore": 92.92,
+              "topPeaks": [
+                {
+                  "y": 12,
+                  "grad": 92.92
+                },
+                {
+                  "y": 13,
+                  "grad": 45.7
+                },
+                {
+                  "y": 11,
+                  "grad": 26.54
+                },
+                {
+                  "y": 14,
+                  "grad": 23.33
+                },
+                {
+                  "y": 26,
+                  "grad": 8.82
+                }
+              ]
+            },
+            "bottom": {
+              "y": 56,
+              "gradientScore": 114.06,
+              "topPeaks": [
+                {
+                  "y": 56,
+                  "grad": 114.06
+                },
+                {
+                  "y": 57,
+                  "grad": 42.84
+                },
+                {
+                  "y": 55,
+                  "grad": 41.26
+                },
+                {
+                  "y": 54,
+                  "grad": 29.94
+                },
+                {
+                  "y": 58,
+                  "grad": 5.24
+                }
+              ]
+            },
+            "left": {
+              "x": 413,
+              "gradientScore": 139,
+              "topPeaks": [
+                {
+                  "x": 413,
+                  "grad": 139
+                },
+                {
+                  "x": 431,
+                  "grad": 128.52
+                },
+                {
+                  "x": 424,
+                  "grad": 126.42
+                },
+                {
+                  "x": 428,
+                  "grad": 122.67
+                },
+                {
+                  "x": 434,
+                  "grad": 114.55
+                }
+              ]
+            },
+            "right": {
+              "x": 587,
+              "gradientScore": 75.36,
+              "topPeaks": [
+                {
+                  "x": 587,
+                  "grad": 75.36
+                },
+                {
+                  "x": 585,
+                  "grad": 66.91
+                },
+                {
+                  "x": 592,
+                  "grad": 65.21
+                },
+                {
+                  "x": 590,
+                  "grad": 62.55
+                },
+                {
+                  "x": 591,
+                  "grad": 57.67
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 503,
+              "y0": 16,
+              "x1": 521,
+              "y1": 52,
+              "w": 19,
+              "h": 37
+            },
+            "sampledPixels": 700,
+            "totalPixels": 703,
+            "rgb": [
+              34,
+              37,
+              42
+            ],
+            "alpha": 255,
+            "hex": "#22252a",
+            "luminance": 36.72,
+            "channelSpread": [
+              28,
+              28,
+              29
+            ]
+          },
+          "topBorder": {
+            "rgb": [
+              18,
+              21,
+              26
+            ],
+            "hex": "#12151a"
+          },
+          "primaryPlayButtonAccent": {
+            "count": 629,
+            "rgb": [
+              74,
+              151,
+              237
+            ],
+            "hex": "#4a97ed"
+          }
+        },
+        "rightInspector": {
+          "px": {
+            "x": 806,
+            "y": 70,
+            "w": 200,
+            "h": 375
+          },
+          "norm": {
+            "x": 0.78711,
+            "y": 0.12259,
+            "w": 0.19531,
+            "h": 0.65674,
+            "rightMarginPx": 18,
+            "bottomMarginPx": 126
+          },
+          "edges": {
+            "left": {
+              "x": 806,
+              "gradientScore": 162.83,
+              "topPeaks": [
+                {
+                  "x": 806,
+                  "grad": 162.83
+                },
+                {
+                  "x": 807,
+                  "grad": 68.73
+                },
+                {
+                  "x": 805,
+                  "grad": 65.85
+                },
+                {
+                  "x": 820,
+                  "grad": 58.92
+                },
+                {
+                  "x": 819,
+                  "grad": 48.87
+                }
+              ]
+            },
+            "right": {
+              "x": 1006,
+              "gradientScore": 150.1,
+              "topPeaks": [
+                {
+                  "x": 1006,
+                  "grad": 150.1
+                },
+                {
+                  "x": 1007,
+                  "grad": 147.89
+                },
+                {
+                  "x": 993,
+                  "grad": 48.56
+                },
+                {
+                  "x": 992,
+                  "grad": 46.92
+                },
+                {
+                  "x": 991,
+                  "grad": 31.52
+                }
+              ]
+            },
+            "top": {
+              "y": 70,
+              "gradientScore": 172.6,
+              "topPeaks": [
+                {
+                  "y": 70,
+                  "grad": 172.6
+                },
+                {
+                  "y": 53,
+                  "grad": 126.66
+                },
+                {
+                  "y": 71,
+                  "grad": 126.07
+                },
+                {
+                  "y": 83,
+                  "grad": 95.7
+                },
+                {
+                  "y": 52,
+                  "grad": 62.11
+                }
+              ]
+            },
+            "bottom": {
+              "y": 445,
+              "gradientScore": 367.88,
+              "topPeaks": [
+                {
+                  "y": 445,
+                  "grad": 367.88
+                },
+                {
+                  "y": 449,
+                  "grad": 340.17
+                },
+                {
+                  "y": 450,
+                  "grad": 284.66
+                },
+                {
+                  "y": 446,
+                  "grad": 226.37
+                },
+                {
+                  "y": 467,
+                  "grad": 164.2
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 820,
+              "y0": 201,
+              "x1": 992,
+              "y1": 239,
+              "w": 173,
+              "h": 39
+            },
+            "sampledPixels": 5225,
+            "totalPixels": 6747,
+            "rgb": [
+              44,
+              47,
+              52
+            ],
+            "alpha": 255,
+            "hex": "#2c2f34",
+            "luminance": 46.72,
+            "channelSpread": [
+              31,
+              35,
+              45
+            ]
+          },
+          "leftBorder": {
+            "rgb": [
+              31,
+              34,
+              39
+            ],
+            "hex": "#1f2227"
+          },
+          "topBorder": {
+            "rgb": [
+              20,
+              23,
+              28
+            ],
+            "hex": "#14171c"
+          },
+          "cornerRadiusEstimate": {
+            "corner": [
+              806,
+              70
+            ],
+            "estimatedRadiusPx": 5,
+            "diagonalTrace": [
+              {
+                "step": 0,
+                "hex": "#0a0e11",
+                "distFromBg": 1.7
+              },
+              {
+                "step": 1,
+                "hex": "#0a0e11",
+                "distFromBg": 1.7
+              },
+              {
+                "step": 2,
+                "hex": "#06090e",
+                "distFromBg": 8.8
+              },
+              {
+                "step": 3,
+                "hex": "#14171c",
+                "distFromBg": 15.7
+              },
+              {
+                "step": 4,
+                "hex": "#585b60",
+                "distFromBg": 133.4
+              },
+              {
+                "step": 5,
+                "hex": "#43464b",
+                "distFromBg": 97
+              },
+              {
+                "step": 6,
+                "hex": "#4c4f56",
+                "distFromBg": 113.8
+              },
+              {
+                "step": 7,
+                "hex": "#4a4d54",
+                "distFromBg": 110.3
+              },
+              {
+                "step": 8,
+                "hex": "#4c4f56",
+                "distFromBg": 113.8
+              },
+              {
+                "step": 9,
+                "hex": "#484b52",
+                "distFromBg": 106.9
+              },
+              {
+                "step": 10,
+                "hex": "#494c53",
+                "distFromBg": 108.6
+              },
+              {
+                "step": 11,
+                "hex": "#484b52",
+                "distFromBg": 106.9
+              },
+              {
+                "step": 12,
+                "hex": "#484b52",
+                "distFromBg": 106.9
+              },
+              {
+                "step": 13,
+                "hex": "#464950",
+                "distFromBg": 103.4
+              }
+            ]
+          }
+        },
+        "bottomOscilloscopeDock": {
+          "px": {
+            "x": 263,
+            "y": 420,
+            "w": 384,
+            "h": 138
+          },
+          "norm": {
+            "x": 0.25684,
+            "y": 0.73555,
+            "w": 0.375,
+            "h": 0.24168,
+            "rightMarginPx": 377,
+            "bottomMarginPx": 13
+          },
+          "edges": {
+            "top": {
+              "y": 420,
+              "gradientScore": 247.77,
+              "topPeaks": [
+                {
+                  "y": 420,
+                  "grad": 247.77
+                },
+                {
+                  "y": 421,
+                  "grad": 228.53
+                },
+                {
+                  "y": 425,
+                  "grad": 221.75
+                },
+                {
+                  "y": 426,
+                  "grad": 221.47
+                },
+                {
+                  "y": 443,
+                  "grad": 55.97
+                }
+              ]
+            },
+            "bottom": {
+              "y": 558,
+              "gradientScore": 81.71,
+              "topPeaks": [
+                {
+                  "y": 558,
+                  "grad": 81.71
+                },
+                {
+                  "y": 557,
+                  "grad": 31.66
+                },
+                {
+                  "y": 559,
+                  "grad": 30.96
+                },
+                {
+                  "y": 548,
+                  "grad": 24.31
+                },
+                {
+                  "y": 556,
+                  "grad": 22.35
+                }
+              ]
+            },
+            "left": {
+              "x": 263,
+              "gradientScore": 81.04,
+              "topPeaks": [
+                {
+                  "x": 263,
+                  "grad": 81.04
+                },
+                {
+                  "x": 265,
+                  "grad": 50.34
+                },
+                {
+                  "x": 264,
+                  "grad": 43.22
+                },
+                {
+                  "x": 307,
+                  "grad": 39.53
+                },
+                {
+                  "x": 305,
+                  "grad": 30.46
+                }
+              ]
+            },
+            "right": {
+              "x": 647,
+              "gradientScore": 157.94,
+              "topPeaks": [
+                {
+                  "x": 647,
+                  "grad": 157.94
+                },
+                {
+                  "x": 648,
+                  "grad": 75.76
+                },
+                {
+                  "x": 646,
+                  "grad": 59.92
+                },
+                {
+                  "x": 649,
+                  "grad": 29.41
+                },
+                {
+                  "x": 664,
+                  "grad": 23.01
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 279,
+              "y0": 432,
+              "x1": 343,
+              "y1": 454,
+              "w": 65,
+              "h": 23
+            },
+            "sampledPixels": 1495,
+            "totalPixels": 1495,
+            "rgb": [
+              16,
+              27,
+              33
+            ],
+            "alpha": 255,
+            "hex": "#101b21",
+            "luminance": 25.09,
+            "channelSpread": [
+              19,
+              38,
+              45
+            ]
+          },
+          "topBorder": {
+            "rgb": [
+              22,
+              85,
+              102
+            ],
+            "hex": "#165566"
+          }
+        }
+      },
+      "typographyGlyphProbes": {
+        "sceneTitle": {
+          "count": 587,
+          "bbox": {
+            "x0": 71,
+            "y0": 20,
+            "x1": 302,
+            "y1": 36,
+            "w": 232,
+            "h": 17
+          },
+          "peakPixel": {
+            "x": 190,
+            "y": 28,
+            "rgb": [
+              235,
+              239,
+              240
+            ],
+            "hex": "#ebeff0",
+            "lum": 238.2218
+          },
+          "p90Pixel": {
+            "x": 82,
+            "y": 31,
+            "rgb": [
+              210,
+              214,
+              215
+            ],
+            "hex": "#d2d6d7",
+            "lum": 213.2218
+          }
+        },
+        "sceneSubtitle": {
+          "count": 21,
+          "bbox": {
+            "x0": 69,
+            "y0": 47,
+            "x1": 119,
+            "y1": 55,
+            "w": 51,
+            "h": 9
+          },
+          "peakPixel": {
+            "x": 69,
+            "y": 49,
+            "rgb": [
+              154,
+              158,
+              161
+            ],
+            "hex": "#9a9ea1",
+            "lum": 157.3662
+          },
+          "p90Pixel": {
+            "x": 69,
+            "y": 50,
+            "rgb": [
+              128,
+              132,
+              135
+            ],
+            "hex": "#808487",
+            "lum": 131.3662
+          }
+        }
+      },
+      "controlSamples": {
+        "sliderActiveCyan": {
+          "count": 237,
+          "rgb": [
+            88,
+            183,
+            195
+          ],
+          "hex": "#58b7c3"
+        },
+        "stageCyanParticles": {
+          "count": 464,
+          "rgb": [
+            104,
+            209,
+            232
+          ],
+          "hex": "#68d1e8"
+        },
+        "stageAmberVectors": null,
+        "stageCoralVectors": null
+      },
+      "overlayVerificationImage": "docs/ui-reference-replica/crops/overlay_03_circuit_mna.png"
+    },
+    "04_fullscreen_3d.png": {
+      "path": "docs/ui-benchmark/04_fullscreen_3d.png",
+      "sha256": "69d6cb23b1ed524a522d0a1f813b91e760815cf34aec1bafaa3b365c15648387",
+      "bytes": 711094,
+      "resolution": {
+        "width": 1024,
+        "height": 571,
+        "aspectRatio": 1.79335
+      },
+      "pngHeader": {
+        "width": 1024,
+        "height": 571,
+        "bitDepth": 8,
+        "colorType": 2,
+        "compression": 0,
+        "filter": 0,
+        "interlace": 0,
+        "iCCP": "ICC Profile",
+        "pHYs": {
+          "ppuX": 3779,
+          "ppuY": 3779,
+          "unit": 1
+        }
+      },
+      "backgroundSamples": {
+        "topLeftStage": {
+          "rectPx": {
+            "x0": 143,
+            "y0": 91,
+            "x1": 225,
+            "y1": 137,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3901,
+          "totalPixels": 3901,
+          "rgb": [
+            10,
+            13,
+            20
+          ],
+          "alpha": 255,
+          "hex": "#0a0d14",
+          "luminance": 12.87,
+          "channelSpread": [
+            6,
+            6,
+            6
+          ]
+        },
+        "bottomLeftStage": {
+          "rectPx": {
+            "x0": 82,
+            "y0": 445,
+            "x1": 164,
+            "y1": 502,
+            "w": 83,
+            "h": 58
+          },
+          "sampledPixels": 4814,
+          "totalPixels": 4814,
+          "rgb": [
+            9,
+            10,
+            15
+          ],
+          "alpha": 255,
+          "hex": "#090a0f",
+          "luminance": 10.15,
+          "channelSpread": [
+            35,
+            34,
+            34
+          ]
+        },
+        "bottomRightStage": {
+          "rectPx": {
+            "x0": 696,
+            "y0": 491,
+            "x1": 778,
+            "y1": 537,
+            "w": 83,
+            "h": 47
+          },
+          "sampledPixels": 3901,
+          "totalPixels": 3901,
+          "rgb": [
+            8,
+            9,
+            14
+          ],
+          "alpha": 255,
+          "hex": "#08090e",
+          "luminance": 9.15,
+          "channelSpread": [
+            36,
+            36,
+            37
+          ]
+        }
+      },
+      "regions": {
+        "topRightFormulaLegendCard": {
+          "px": {
+            "x": 835,
+            "y": 15,
+            "w": 172,
+            "h": 196
+          },
+          "norm": {
+            "x": 0.81543,
+            "y": 0.02627,
+            "w": 0.16797,
+            "h": 0.34326,
+            "rightMarginPx": 17,
+            "bottomMarginPx": 360
+          },
+          "edges": {
+            "left": {
+              "x": 835,
+              "gradientScore": 229.5,
+              "topPeaks": [
+                {
+                  "x": 835,
+                  "grad": 229.5
+                },
+                {
+                  "x": 834,
+                  "grad": 129.83
+                },
+                {
+                  "x": 866,
+                  "grad": 89.67
+                },
+                {
+                  "x": 865,
+                  "grad": 85.9
+                },
+                {
+                  "x": 867,
+                  "grad": 82.76
+                }
+              ]
+            },
+            "right": {
+              "x": 1007,
+              "gradientScore": 209.85,
+              "topPeaks": [
+                {
+                  "x": 1007,
+                  "grad": 209.85
+                },
+                {
+                  "x": 1006,
+                  "grad": 207.68
+                },
+                {
+                  "x": 1005,
+                  "grad": 43.4
+                },
+                {
+                  "x": 1004,
+                  "grad": 39.06
+                },
+                {
+                  "x": 1008,
+                  "grad": 5.75
+                }
+              ]
+            },
+            "top": {
+              "y": 15,
+              "gradientScore": 215.32,
+              "topPeaks": [
+                {
+                  "y": 15,
+                  "grad": 215.32
+                },
+                {
+                  "y": 14,
+                  "grad": 135.19
+                },
+                {
+                  "y": 16,
+                  "grad": 52.88
+                },
+                {
+                  "y": 17,
+                  "grad": 23.96
+                },
+                {
+                  "y": 31,
+                  "grad": 9.92
+                }
+              ]
+            },
+            "bottom": {
+              "y": 211,
+              "gradientScore": 210.24,
+              "topPeaks": [
+                {
+                  "y": 211,
+                  "grad": 210.24
+                },
+                {
+                  "y": 210,
+                  "grad": 125.73
+                },
+                {
+                  "y": 212,
+                  "grad": 42.96
+                },
+                {
+                  "y": 209,
+                  "grad": 42.39
+                },
+                {
+                  "y": 191,
+                  "grad": 37.45
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 847,
+              "y0": 27,
+              "x1": 995,
+              "y1": 51,
+              "w": 149,
+              "h": 25
+            },
+            "sampledPixels": 1040,
+            "totalPixels": 3725,
+            "rgb": [
+              55,
+              59,
+              67
+            ],
+            "alpha": 255,
+            "hex": "#373b43",
+            "luminance": 58.73,
+            "channelSpread": [
+              25,
+              18,
+              25
+            ]
+          },
+          "leftBorder": {
+            "rgb": [
+              49,
+              52,
+              59
+            ],
+            "hex": "#31343b"
+          }
+        },
+        "bottomPresentationCapsule": {
+          "px": {
+            "x": 387,
+            "y": 497,
+            "w": 239,
+            "h": 61
+          },
+          "norm": {
+            "x": 0.37793,
+            "y": 0.8704,
+            "w": 0.2334,
+            "h": 0.10683,
+            "rightMarginPx": 398,
+            "bottomMarginPx": 13
+          },
+          "edges": {
+            "top": {
+              "y": 497,
+              "gradientScore": 103.7,
+              "topPeaks": [
+                {
+                  "y": 497,
+                  "grad": 103.7
+                },
+                {
+                  "y": 509,
+                  "grad": 102.39
+                },
+                {
+                  "y": 498,
+                  "grad": 96.62
+                },
+                {
+                  "y": 508,
+                  "grad": 91.93
+                },
+                {
+                  "y": 507,
+                  "grad": 86.82
+                }
+              ]
+            },
+            "bottom": {
+              "y": 558,
+              "gradientScore": 170.7,
+              "topPeaks": [
+                {
+                  "y": 558,
+                  "grad": 170.7
+                },
+                {
+                  "y": 557,
+                  "grad": 121.21
+                },
+                {
+                  "y": 556,
+                  "grad": 58.31
+                },
+                {
+                  "y": 551,
+                  "grad": 45.5
+                },
+                {
+                  "y": 552,
+                  "grad": 44.05
+                }
+              ]
+            },
+            "left": {
+              "x": 387,
+              "gradientScore": 91.78,
+              "topPeaks": [
+                {
+                  "x": 387,
+                  "grad": 91.78
+                },
+                {
+                  "x": 408,
+                  "grad": 90.56
+                },
+                {
+                  "x": 388,
+                  "grad": 90.3
+                },
+                {
+                  "x": 404,
+                  "grad": 88.96
+                },
+                {
+                  "x": 400,
+                  "grad": 85.62
+                }
+              ]
+            },
+            "right": {
+              "x": 626,
+              "gradientScore": 80.48,
+              "topPeaks": [
+                {
+                  "x": 626,
+                  "grad": 80.48
+                },
+                {
+                  "x": 609,
+                  "grad": 66.32
+                },
+                {
+                  "x": 641,
+                  "grad": 47.16
+                },
+                {
+                  "x": 642,
+                  "grad": 45.6
+                },
+                {
+                  "x": 610,
+                  "grad": 43.94
+                }
+              ]
+            }
+          },
+          "fillSample": {
+            "rectPx": {
+              "x0": 507,
+              "y0": 502,
+              "x1": 535,
+              "y1": 553,
+              "w": 29,
+              "h": 52
+            },
+            "sampledPixels": 376,
+            "totalPixels": 1508,
+            "rgb": [
+              41,
+              46,
+              52
+            ],
+            "alpha": 255,
+            "hex": "#292e34",
+            "luminance": 45.37,
+            "channelSpread": [
+              62,
+              54,
+              63
+            ]
+          }
+        }
+      },
+      "typographyGlyphProbes": {
+        "sceneTitle": {
+          "count": 741,
+          "bbox": {
+            "x0": 69,
+            "y0": 20,
+            "x1": 292,
+            "y1": 36,
+            "w": 224,
+            "h": 17
+          },
+          "peakPixel": {
+            "x": 238,
+            "y": 23,
+            "rgb": [
+              254,
+              255,
+              255
+            ],
+            "hex": "#feffff",
+            "lum": 254.7874
+          },
+          "p90Pixel": {
+            "x": 226,
+            "y": 31,
+            "rgb": [
+              233,
+              234,
+              238
+            ],
+            "hex": "#e9eaee",
+            "lum": 234.07619999999997
+          }
+        }
+      },
+      "controlSamples": {
+        "stageCyanParticles": {
+          "count": 2127,
+          "rgb": [
+            102,
+            191,
+            206
+          ],
+          "hex": "#66bfce"
+        },
+        "stageAmberVectors": {
+          "count": 22,
+          "rgb": [
+            205,
+            142,
+            75
+          ],
+          "hex": "#cd8e4b"
+        },
+        "stageCoralVectors": {
+          "count": 4,
+          "rgb": [
+            212,
+            101,
+            83
+          ],
+          "hex": "#d46553"
+        }
+      },
+      "overlayVerificationImage": "docs/ui-reference-replica/crops/overlay_04_fullscreen_3d.png"
+    }
+  },
+  "synthesizedDesignTokens": {
+    "canvasSurface": {
+      "deepBaseHex": "#0d0d0f",
+      "midFieldHex": "#0d0d0f",
+      "compositedRadialCss": "radial-gradient(circle at 46% 46%, #0d0d0f 0%, #0d0d0f 72%, #08080a 100%)"
+    },
+    "glassPanels": {
+      "leftRailCompositedHex": "#1e1d23",
+      "inspectorCompositedHex": "#2d3037",
+      "inspectorComposited02Hex": "#2c2f36",
+      "inspectorComposited03Hex": "#2c2f34",
+      "transportCapsuleCompositedHex": "#27282d",
+      "formulaCardCompositedHex": "#373b43",
+      "inferredGlassSurfaceRgba": "rgba(45, 48, 55, 0.84)",
+      "inferredElevatedCardRgba": "rgba(55, 59, 67, 0.86)",
+      "inferredRecessedInputRgba": "rgba(30, 29, 35, 0.88)",
+      "inferredCapsuleSurfaceRgba": "rgba(39, 40, 45, 0.86)",
+      "backdropFilter": "blur(16px) saturate(135%)"
+    },
+    "bordersAndGlow": {
+      "railRightBorderHex": "#1d1c21",
+      "inspectorLeftBorderHex": "#28292e",
+      "inspectorTopBorderHex": "#15161a",
+      "hairlineBorderRgba": "rgba(226, 232, 240, 0.12)",
+      "hairlineBorderStrongRgba": "rgba(226, 232, 240, 0.22)",
+      "activeCyanBorderRgba": "rgba(84, 184, 198, 0.55)",
+      "activeCyanGlowShadow": "0 0 0 1px rgba(84, 184, 198, 0.35), 0 0 16px rgba(84, 184, 198, 0.18)",
+      "floatingCardShadow": "0 18px 42px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08)"
+    },
+    "radii": {
+      "inspectorCardPx": 7,
+      "innerCardPx": 10,
+      "inputAndButtonPx": 8,
+      "pillCapsulePx": 9999
+    },
+    "accentsAndControls": {
+      "primaryCyanHex": "#54b8c6",
+      "playButtonCyanHex": "#4a99fb",
+      "amberAccentHex": "#f1bb4e",
+      "coralDangerHex": "#db685e",
+      "textPrimaryHex": "#f1f5f9",
+      "textSecondaryHex": "#cbd5e1",
+      "textMutedHex": "#94a3b8"
+    },
+    "proportionalLayout": {
+      "leftRailWidthNorm": 0.0498,
+      "rightInspectorWidthNorm": 0.19531,
+      "rightInspectorRightMarginNorm": null,
+      "transportCapsuleHeightNorm": 0.07706,
+      "bottomDockHeightNorm": 0.22417
+    }
+  },
+  "fontAudit": {
+    "localBundledAssets": [
+      {
+        "file": "apps/web/src/fonts/b4-classroom-han.css",
+        "bytes": 2649,
+        "sha256": "517aa5a8cd36d54e96a508fef3f19d130e71ffde286094f27d953d3bc991fe44"
+      },
+      {
+        "file": "apps/web/src/fonts/physforge-b4-classroom-han.woff2",
+        "bytes": 46940,
+        "sha256": "28f83810e55c3bf35034e991c3c208dd63f1117413bcd29ea2502962e3f78f1e"
+      }
+    ],
+    "systemOfflineSafeStack": {
+      "uiSans": "\"Inter\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+      "monoTabular": "\"JetBrains Mono\", \"SF Mono\", \"Cascadia Code\", \"Consolas\", \"Liberation Mono\", ui-monospace, monospace",
+      "mathDisplay": "\"KaTeX_Main\", \"KaTeX_Math\", \"Times New Roman\", serif"
+    },
+    "measuredTypographyScale": {
+      "drawerTitle": {
+        "px": 15,
+        "weight": 600,
+        "letterSpacing": "-0.01em",
+        "lineHeight": 1.3
+      },
+      "sectionHeader": {
+        "px": 11,
+        "weight": 600,
+        "letterSpacing": "0.06em",
+        "textTransform": "uppercase"
+      },
+      "bodyPrimary": {
+        "px": 13,
+        "weight": 400,
+        "lineHeight": 1.5
+      },
+      "controlLabel": {
+        "px": 12,
+        "weight": 500,
+        "lineHeight": 1.35
+      },
+      "tabularReadout": {
+        "px": 12,
+        "weight": 600,
+        "fontVariantNumeric": "tabular-nums"
+      },
+      "captionMuted": {
+        "px": 11,
+        "weight": 400,
+        "lineHeight": 1.4
+      }
+    }
+  },
+  "uncertaintiesAndCaveats": [
+    "Raster PNGs flatten translucent glass layers over dark radial canvas gradients; measured panel fills represent alpha-composited pixel values, with inferred RGBA glass alpha noted separately.",
+    "Exact font family (e.g., Inter / SF Pro / Noto Sans SC / PingFang SC / JetBrains Mono) cannot be uniquely proven from raster bitmaps; glyph pixel heights and aspect ratios are measured instead.",
+    "Original 4 concept PNGs depict main workbench & fullscreen 3D stages without open secondary drawers (AnalysisLabDrawer, ExportStudioDrawer, AiCopilotDrawer, TeachingPackDrawer, CommandPalette); secondary UI applies the exact measured glass, border, radius, typography, slider, button, and palette system as documented extrapolation."
+  ]
+}

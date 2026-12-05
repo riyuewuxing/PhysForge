@@ -11,9 +11,9 @@ interface Props {
   onDirty: (dirty: boolean) => void;
   onSave: (settings: BeatSettings) => void;
 }
-const field = 'bg-transparent border rounded px-2 py-1 min-w-0 w-full text-sm';
-const button = 'border rounded px-2 py-1 text-xs hover:bg-sky-500/10 disabled:opacity-40';
-const select = 'bg-slate-800 text-slate-100 rounded p-1 w-full';
+const field = 'pf-sec-input px-2 py-1 min-w-0 w-full text-sm';
+const button = 'pf-sec-btn px-2 py-1 text-xs';
+const select = 'pf-sec-select p-1 w-full';
 export const BeatAdvancedFields: React.FC<Props> = ({ segment, beat, busy, otherDirty, onDirty, onSave }) => {
   const [expanded, setExpanded] = useState(false);
   const [draft, setDraft] = useState(() => draftBeatSettings(beat));
@@ -44,7 +44,7 @@ export const BeatAdvancedFields: React.FC<Props> = ({ segment, beat, busy, other
     try { onSave(parseBeatSettings(draft, capabilities)); }
     catch (err) { setError(err instanceof Error ? err.message : String(err)); }
   };
-  return <details data-testid="beat-advanced" className="border rounded-lg p-2 text-xs" onToggle={event => setExpanded(event.currentTarget.open)}>
+  return <details data-testid="beat-advanced" className="pf-sec-recessed p-2 text-xs" onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary className="cursor-pointer">高级分镜 · 镜头 / 定格 / 公式</summary>
     {expanded && <div className="space-y-3 mt-2">
       {loading && <p>正在读取真实模型能力…</p>}
@@ -79,7 +79,7 @@ export const BeatAdvancedFields: React.FC<Props> = ({ segment, beat, busy, other
           <button type="button" className={button} disabled={busy || !dirty} onClick={()=>{setDraft(draftBeatSettings(beat));setError('');}}>放弃修改</button>
         </div>
       </>}
-      {error && <p role="alert" data-testid="advanced-error" className="text-rose-400">{error}</p>}
+      {error && <p role="alert" data-testid="advanced-error" style={{ color: 'var(--pf-ref-coral)' }}>{error}</p>}
     </div>}
   </details>;
 };

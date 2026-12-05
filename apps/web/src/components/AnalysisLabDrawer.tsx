@@ -26,6 +26,7 @@ import { sharedVaultStore } from '../lessons/workspaceVault.js';
 
 import type { RecordedTelemetryFrame } from './SimulationStage.js';
 import { FitResidualPanel } from './FitResidualPanel.js';
+import '../secondary-reference.css';
 
 interface AnalysisLabDrawerProps {
   readonly plugin: AnySimulationPlugin;
@@ -345,34 +346,29 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
   return (
     <div
       data-testid="analysis-lab-drawer"
-      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4"
+      className="pf-sec-backdrop fixed inset-0 z-40 flex items-center justify-center p-4"
     >
       <div
-        className="w-full max-w-4xl max-h-[88vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden"
-        style={{
-          borderColor: 'var(--pf-border)',
-          backgroundColor: 'var(--pf-surface)',
-          color: 'var(--pf-text)'
-        }}
+        className="pf-sec-modal-shell flex flex-col overflow-hidden"
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: 'var(--pf-border)' }}>
-          <div className="flex items-center gap-2 font-bold text-base">
-            <Activity className="w-5 h-5 text-sky-400" />
+        <div className="pf-sec-header">
+          <div className="pf-sec-title">
+            <Activity className="w-5 h-5" style={{ color: 'var(--pf-ref-cyan)' }} />
             <span>PhysForge 数据分析实验室（Analysis Lab）</span>
           </div>
           <button
             type="button"
             data-testid="btn-close-analysis-lab"
             onClick={onClose}
-            className="p-1.5 rounded-lg border cursor-pointer"
-            style={{ borderColor: 'var(--pf-border)' }}
+            className="pf-sec-btn p-1.5"
+            aria-label="关闭数据分析实验室"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab 切换 */}
-        <div className="flex flex-wrap gap-1.5 px-4 py-2 border-b" style={{ borderColor: 'var(--pf-border)' }}>
+        <div className="pf-sec-toolbar">
           {(
             [
               { id: 'phase', label: 'X-Y 相图与环路面积' },
@@ -388,10 +384,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
               data-testid={`tab-lab-${t.id}`}
               disabled={assetBusy}
               onClick={() => selectTab(t.id)}
-              className={`px-3 py-1.5 rounded-xl text-sm font-semibold border cursor-pointer ${
-                tab === t.id ? 'bg-sky-500 text-slate-950 border-sky-400' : ''
-              }`}
-              style={tab === t.id ? undefined : { borderColor: 'var(--pf-border)' }}
+              className={`pf-sec-tab ${tab === t.id ? 'pf-sec-tab-active' : ''}`}
             >
               {t.label}
             </button>
@@ -399,38 +392,38 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
         </div>
 
         <div className="p-4 overflow-y-auto flex-1 space-y-4">
-          <div className="space-y-1 text-xs">
-            {intentBaseline&&<div data-testid="lab-intent-baseline" className="rounded border p-2 text-xs break-words">{intentBaselineMatches?'来自当前独立验证的场景初态':'当前模型或参数已变化，不能继续使用原验证初态扫描。'} · {intentBaseline.modelId} v{intentBaseline.modelVersion}。未导入旧采样；扫参结果是新的仿真实验，不继承 AI 验证结论。</div>}
-            {assetBusy&&<div role="status">正在读取或保存本地实验证据…</div>}
-            {assetNotice&&<div data-testid="lab-asset-notice" data-experiment-id={lastSavedId??undefined} role="status" className="text-emerald-300 break-words">{assetNotice}</div>}
-            {assetError&&<div data-testid="lab-asset-error" role="alert" className="text-rose-400 break-words">{assetError}</div>}
+          <div className="space-y-1.5 text-xs">
+            {intentBaseline&&<div data-testid="lab-intent-baseline" className="pf-sec-recessed p-2 text-xs break-words">{intentBaselineMatches?'来自当前独立验证的场景初态':'当前模型或参数已变化，不能继续使用原验证初态扫描。'} · {intentBaseline.modelId} v{intentBaseline.modelVersion}。未导入旧采样；扫参结果是新的仿真实验，不继承 AI 验证结论。</div>}
+            {assetBusy&&<div role="status" style={{ color: 'var(--pf-ref-cyan)' }}>正在读取或保存本地实验证据…</div>}
+            {assetNotice&&<div data-testid="lab-asset-notice" data-experiment-id={lastSavedId??undefined} role="status" className="break-words font-medium" style={{ color: 'var(--pf-ref-emerald)' }}>{assetNotice}</div>}
+            {assetError&&<div data-testid="lab-asset-error" role="alert" className="break-words font-medium" style={{ color: 'var(--pf-ref-coral)' }}>{assetError}</div>}
             {(tab==='csv'||tab==='sweep'||tab==='fft')&&<label className="flex flex-wrap items-center gap-2">
-              <span>新快照标题（可选）</span>
+              <span style={{ color: 'var(--pf-ref-text-secondary)' }}>新快照标题（可选）</span>
               <input data-testid="lab-asset-title" value={assetTitle} disabled={assetBusy} maxLength={160} onChange={e=>setAssetTitle(e.target.value)}
-                className="rounded border bg-transparent px-2 py-1 flex-1 min-w-32" placeholder="留空使用默认标题"/>
+                className="pf-sec-input px-2.5 py-1 flex-1 min-w-32" placeholder="留空使用默认标题"/>
             </label>}
           </div>
           {tab==='saved'&&<section data-testid="lab-asset-list" className="space-y-3">
             <div className="flex justify-between items-center gap-2">
-              <div className="text-sm">不可覆盖的实验快照 · 打开时重新计算，不改变当前课堂</div>
+              <div className="text-sm font-medium">不可覆盖的实验快照 · 打开时重新计算，不改变当前课堂</div>
               <button type="button" data-testid="btn-lab-refresh-assets" disabled={assetBusy} onClick={()=>void refreshAssets()}
-                className="rounded-lg border px-3 py-1.5 text-xs cursor-pointer">刷新</button>
+                className="pf-sec-btn px-3 py-1.5 text-xs">刷新</button>
             </div>
-            <p className="text-xs text-slate-400">原始输入与证据均有 SHA-256；导入/备份在本地 Ctrl+K 资产库完成。哈希一致不代表物理或测量结论已验真。</p>
-            {!assetRecords.length&&<div className="text-sm text-slate-400">暂无已列出的实验资产，保存后可在此打开。</div>}
+            <p className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>原始输入与证据均有 SHA-256；导入/备份在本地 Ctrl+K 资产库完成。哈希一致不代表物理或测量结论已验真。</p>
+            {!assetRecords.length&&<div className="text-sm" style={{ color: 'var(--pf-ref-text-muted)' }}>暂无已列出的实验资产，保存后可在此打开。</div>}
             {assetRecords.map(record=>{
               const doc=record.payload.experiment;
               if(!doc)return null;
-              return <div key={doc.id} className="w-full rounded-lg border p-3 flex flex-wrap items-center gap-2">
+              return <div key={doc.id} className="pf-sec-card w-full p-3 flex flex-wrap items-center gap-2">
                 <button type="button" data-testid={'lab-asset-'+doc.id} disabled={assetBusy}
                   onClick={()=>void openSaved(doc.id)} className="flex-1 min-w-0 text-left cursor-pointer space-y-1">
                   <div className="font-semibold text-sm break-words">{doc.title}</div>
-                  <div className="text-xs text-slate-400">{formatEvidenceKind(doc.evidenceKind)} · {doc.modelId} · {doc.createdAt}</div>
-                  {doc.sourceIntent&&<div className="text-xs">含独立历史 AI 来源 · 待复算</div>}
-                  <div className="text-xs font-mono text-slate-400">输入 SHA-256: {doc.inputSha256.slice(0,16)}… · 待复算</div>
+                  <div className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>{formatEvidenceKind(doc.evidenceKind)} · {doc.modelId} · {doc.createdAt}</div>
+                  {doc.sourceIntent&&<div className="text-xs" style={{ color: 'var(--pf-ref-cyan)' }}>含独立历史 AI 来源 · 待复算</div>}
+                  <div className="pf-sec-mono text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>输入 SHA-256: {doc.inputSha256.slice(0,16)}… · 待复算</div>
                 </button>
                 <button type="button" data-testid={'lab-asset-backup-'+doc.id} disabled={assetBusy}
-                  onClick={()=>void backupAsset(doc.id,doc.title)} className="rounded-lg border px-3 py-1.5 text-xs cursor-pointer">
+                  onClick={()=>void backupAsset(doc.id,doc.title)} className="pf-sec-btn px-3 py-1.5 text-xs">
                   单条 ZIP 备份
                 </button>
               </div>;
@@ -445,8 +438,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <select
                     value={phaseXKey}
                     onChange={(e) => setPhaseXKey(e.target.value)}
-                    className="rounded border px-2 py-1"
-                    style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                    className="pf-sec-select px-2.5 py-1"
                   >
                     <option value="t">时间 t (s)</option>
                     {channels.map((ch) => (
@@ -461,8 +453,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <select
                     value={phaseYKey}
                     onChange={(e) => setPhaseYKey(e.target.value)}
-                    className="rounded border px-2 py-1"
-                    style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                    className="pf-sec-select px-2.5 py-1"
                   >
                     {channels.map((ch) => (
                       <option key={ch.key} value={ch.key}>
@@ -502,16 +493,16 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 <div className="flex items-center gap-2">
-                  <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                  <FileSpreadsheet className="w-4 h-4" style={{ color: 'var(--pf-ref-emerald)' }} />
                   <span>
                     识别方言:{' '}
-                    <code className="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300">
+                    <code className="pf-sec-badge-emerald pf-sec-mono px-1.5 py-0.5 rounded-[6px] text-xs">
                       {parsedCsv.ok ? parsedCsv.data.detectedDialect : '格式错误'}
                     </code>
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <label className="px-3 py-1 rounded-lg border cursor-pointer text-xs" style={{ borderColor: 'var(--pf-border)' }}>
+                  <label className="pf-sec-btn px-3 py-1 text-xs">
                     导入 CSV 文件
                     <input
                       type="file"
@@ -525,7 +516,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       }}
                     />
                   </label>
-                  <label className="px-3 py-1 rounded-lg border cursor-pointer text-xs" style={{borderColor:'var(--pf-border)'}}>
+                  <label className="pf-sec-btn px-3 py-1 text-xs">
                     打开拟合证据 JSON
                     <input type="file" accept=".json,application/json" className="hidden" data-testid="lab-csv-evidence-file"
                       onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void importEvidence(file);}}/>
@@ -533,27 +524,22 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <button
                     type="button"
                     data-testid="btn-lab-synthetic-csv" onClick={loadDemo}
-                    className="px-3 py-1 rounded-lg border text-xs cursor-pointer"
-                    style={{ borderColor: 'var(--pf-border)' }}
+                    className="pf-sec-btn px-3 py-1 text-xs"
                   >
                     载入合成阻尼振子样本
                   </button>
                 </div>
               </div>
 
-              <div data-testid="lab-csv-source" className="text-xs text-sky-300 break-all">{csvSourceLabel(csvInput.source)}</div>
-              {csvImportError&&<div role="alert" data-testid="lab-csv-import-error" className="text-xs text-rose-400">{csvImportError}</div>}
-              {csvReplayNotice&&<div data-testid="lab-csv-replay" role="status" className="text-xs text-emerald-300">已从原始 CSV 重新计算并核对证据；来源真实性仍未核实。</div>}
+              <div data-testid="lab-csv-source" className="text-xs break-all" style={{ color: 'var(--pf-ref-cyan)' }}>{csvSourceLabel(csvInput.source)}</div>
+              {csvImportError&&<div role="alert" data-testid="lab-csv-import-error" className="text-xs" style={{ color: 'var(--pf-ref-coral)' }}>{csvImportError}</div>}
+              {csvReplayNotice&&<div data-testid="lab-csv-replay" role="status" className="text-xs" style={{ color: 'var(--pf-ref-emerald)' }}>已从原始 CSV 重新计算并核对证据；来源真实性仍未核实。</div>}
               <textarea
                 data-testid="csv-input-textarea"
                 value={csvText}
                 onChange={(e) => editCsv(e.target.value)}
                 rows={4}
-                className="w-full rounded-xl border p-2.5 font-mono text-xs"
-                style={{
-                  borderColor: 'var(--pf-border)',
-                  backgroundColor: 'var(--pf-surface-elevated)'
-                }}
+                className="pf-sec-textarea pf-sec-mono w-full p-2.5 text-xs"
               />
 
               {parsedCsv.ok && (
@@ -563,8 +549,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     <select
                       data-testid="lab-csv-x" value={effectiveCsvX}
                       onChange={(e) => {setCsvReplayNotice(false);setCsvXCol(e.target.value);}}
-                      className="rounded border px-2 py-1"
-                      style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                      className="pf-sec-select px-2 py-1"
                     >
                       {parsedCsv.data.headers.map((h) => (
                         <option key={h} value={h}>
@@ -578,8 +563,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     <select
                       data-testid="lab-csv-y" value={effectiveCsvY}
                       onChange={(e) => {setCsvReplayNotice(false);setCsvYCol(e.target.value);}}
-                      className="rounded border px-2 py-1"
-                      style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                      className="pf-sec-select px-2 py-1"
                     >
                       {parsedCsv.data.headers.map((h) => (
                         <option key={h} value={h}>
@@ -594,8 +578,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       data-testid="select-fit-kind"
                       value={fitKind}
                       onChange={(e) => {setCsvReplayNotice(false);setFitKind(e.target.value as FitKind);}}
-                      className="rounded border px-2 py-1"
-                      style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                      className="pf-sec-select px-2 py-1"
                     >
                       <option value="linear">线性拟合 y = kx + b</option>
                       <option value="polynomial">二次多项式拟合</option>
@@ -606,29 +589,29 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                 </div>
               )}
 
-              {parsedCsv.ok&&<div data-testid="lab-csv-quality" className="text-xs text-slate-400">
+              {parsedCsv.ok&&<div data-testid="lab-csv-quality" className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>
                 原始数据记录 {parsedCsv.data.rawRowCount} · 无效或缺失单元格 {parsedCsv.data.issues.length} · 保留源单位，不自动换算
               </div>}
               {csvFit.ok ? (
                 <div className="space-y-2" data-testid="lab-csv-fit">
-                  <div className="rounded-xl border p-2.5 text-xs font-mono space-y-1" style={{ borderColor: 'var(--pf-border)' }}>
+                  <div className="pf-sec-card pf-sec-mono p-3 text-xs space-y-1">
                     <div>
-                      R² = <span className="text-emerald-400 font-bold">{csvFit.record.fit.rSquared===null?'未定义（Y 恒定）':csvFit.record.fit.rSquared.toFixed(6)}</span> · RMSE ={' '}
+                      R² = <span className="font-bold" style={{ color: 'var(--pf-ref-emerald)' }}>{csvFit.record.fit.rSquared===null?'未定义（Y 恒定）':csvFit.record.fit.rSquared.toFixed(6)}</span> · RMSE ={' '}
                       {csvFit.result.rmse.toExponential(3)}
                     </div>
-                    <div className="text-sky-300">{csvFit.result.formulaLatex}</div>
+                    <div style={{ color: 'var(--pf-ref-cyan)' }}>{csvFit.result.formulaLatex}</div>
                     <div data-testid="lab-fit-units">X: {csvFit.record.selection.x.unit??'未知'} · Y / RMSE: {csvFit.record.selection.y.unit??'未知'}</div>
                     <div data-testid="lab-fit-sample-count">拟合使用 {csvFit.record.fit.samples.length} 条 · 排除 {csvFit.record.excludedRecords.length} 条</div>
                     <div data-testid="lab-fit-parameters" className="flex flex-wrap gap-2">{csvFit.record.fit.params.map((value,i)=><span key={i}>{csvFit.record.fit.paramLabels[i]} = {value.toPrecision(6)} ({csvFit.record.fit.parameterUnits[i]??'单位未知'})</span>)}</div>
-                    {csvFit.record.fit.linearStandardErrors&&<div data-testid="lab-fit-standard-errors" className="text-slate-400">OLS 条件标准误（独立同方差残差假设）：k {csvFit.record.fit.linearStandardErrors.slope.toExponential(3)} · b {csvFit.record.fit.linearStandardErrors.intercept.toExponential(3)}；非仪器不确定度。</div>}
-                    <div className="flex flex-wrap gap-2">
+                    {csvFit.record.fit.linearStandardErrors&&<div data-testid="lab-fit-standard-errors" style={{ color: 'var(--pf-ref-text-muted)' }}>OLS 条件标准误（独立同方差残差假设）：k {csvFit.record.fit.linearStandardErrors.slope.toExponential(3)} · b {csvFit.record.fit.linearStandardErrors.intercept.toExponential(3)}；非仪器不确定度。</div>}
+                    <div className="flex flex-wrap gap-2 pt-1">
                       <button type="button" data-testid="btn-lab-export-csv-fit" onClick={()=>downloadExperiment(csvFit.record,'physforge-csv-fit.json')}
-                        className="rounded-lg border px-3 py-1.5 cursor-pointer">导出原始数据与拟合证据 JSON</button>
+                        className="pf-sec-btn px-3 py-1.5">导出原始数据与拟合证据 JSON</button>
                       <button type="button" data-testid="btn-lab-save-csv" disabled={assetBusy}
                         onClick={()=>void saveAsset(csvFit.record,'CSV 拟合 · '+csvFit.record.selection.y.header)}
-                        className="rounded-lg border px-3 py-1.5 cursor-pointer">保存实验快照</button>
+                        className="pf-sec-btn px-3 py-1.5">保存实验快照</button>
                       <button type="button" data-testid="btn-lab-report-csv" onClick={()=>downloadReport(csvFit.record,assetTitle.trim()||'CSV 拟合实验报告')}
-                        className="rounded-lg border px-3 py-1.5 cursor-pointer">导出可打印报告 HTML</button>
+                        className="pf-sec-btn px-3 py-1.5">导出可打印报告 HTML</button>
                     </div>
                   </div>
                   <PhaseXYPlotter
@@ -645,7 +628,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <FitResidualPanel record={csvFit.record} darkTheme={theme==='chalkboard'}/>
                 </div>
               ) : (
-                <div data-testid="lab-fit-error" role="alert" className="text-rose-400 text-sm">{csvFit.error}</div>
+                <div data-testid="lab-fit-error" role="alert" className="text-sm" style={{ color: 'var(--pf-ref-coral)' }}>{csvFit.error}</div>
               )}
             </div>
           )}
@@ -657,35 +640,34 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <label className="flex items-center gap-1.5">
                     <span>信号通道:</span>
                     <select data-testid="lab-fft-channel" value={fftChannel}
-                      onChange={e=>setFftChannel(e.target.value)} className="rounded border px-2 py-1"
-                      style={{backgroundColor:'var(--pf-surface-elevated)',borderColor:'var(--pf-border)'}}>
+                      onChange={e=>setFftChannel(e.target.value)} className="pf-sec-select px-2.5 py-1">
                       {channels.map(ch=><option key={ch.key} value={ch.key}>{ch.label}</option>)}
                     </select>
                   </label>
                   <label className="flex items-center gap-1.5">
                     <span>窗函数:</span>
                     <select data-testid="lab-fft-window" value={fftWindow} onChange={e=>setFftWindow(e.target.value as 'hann'|'rectangular')}
-                      className="rounded border px-2 py-1" style={{backgroundColor:'var(--pf-surface-elevated)',borderColor:'var(--pf-border)'}}>
+                      className="pf-sec-select px-2.5 py-1">
                       <option value="hann">Hann 窗</option><option value="rectangular">矩形窗</option>
                     </select>
                   </label>
                   <label className="flex items-center gap-1"><input type="checkbox" data-testid="lab-fft-remove-dc" checked={fftRemoveDc} onChange={e=>setFftRemoveDc(e.target.checked)}/>去均值</label>
                 </>}
                 {reopenedSpectrum&&<button type="button" data-testid="btn-lab-fft-current" onClick={()=>{setReopenedSpectrum(null);setFftImportError(null);}}
-                  className="rounded border px-2 py-1">返回当前仿真采样</button>}
-                <label className="rounded border px-2 py-1 cursor-pointer">打开 FFT 证据 JSON
+                  className="pf-sec-btn px-2.5 py-1">返回当前仿真采样</button>}
+                <label className="pf-sec-btn px-2.5 py-1 text-xs">打开 FFT 证据 JSON
                   <input type="file" accept=".json,application/json" data-testid="lab-fft-evidence-file" className="hidden" disabled={assetBusy}
                     onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void importSpectrum(file);}}/>
                 </label>
               </div>
-              {fftImportError&&<div role="alert" data-testid="lab-fft-import-error" className="text-rose-400 text-sm">{fftImportError}</div>}
+              {fftImportError&&<div role="alert" data-testid="lab-fft-import-error" className="text-sm" style={{ color: 'var(--pf-ref-coral)' }}>{fftImportError}</div>}
               {fftSpectrum&&fftEvidence ? (
                 <div className="space-y-3" data-testid="lab-fft-result">
                   <div data-testid="lab-fft-source" className="text-xs">
                     {reopenedSpectrum?'已从保存序列复算':'当前保留的仿真采样'}（非实测） · {fftEvidence.input.modelId} v{fftEvidence.input.modelVersion} · {fftEvidence.input.channel} [{fftEvidence.input.unit??'单位未知'}]
-                    <div className="text-slate-400">{fftEvidence.input.configuration==='constant-at-samples'?'采样点参数一致，不保证间隔内无变化':fftEvidence.input.configuration==='varied-at-samples'?'采样点参数曾变化':'历史配置未知'}</div>
+                    <div style={{ color: 'var(--pf-ref-text-muted)' }}>{fftEvidence.input.configuration==='constant-at-samples'?'采样点参数一致，不保证间隔内无变化':fftEvidence.input.configuration==='varied-at-samples'?'采样点参数曾变化':'历史配置未知'}</div>
                   </div>
-                  <dl data-testid="lab-fft-metadata" className="grid grid-cols-2 sm:grid-cols-3 gap-2 rounded-xl border p-3 text-xs font-mono">
+                  <dl data-testid="lab-fft-metadata" className="pf-sec-card pf-sec-mono grid grid-cols-2 sm:grid-cols-3 gap-2 p-3 text-xs">
                     {[
                       ['样本数 / FFT 长度',fftSpectrum.sampleCount+' / '+fftSpectrum.binCount],
                       ['采样间隔 Δt',fftSpectrum.dtSeconds.toPrecision(5)+' s'],
@@ -699,14 +681,14 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       ['去均值',fftSpectrum.removeDc?'是，移除 '+fftSpectrum.removedMean.toPrecision(5):'否'],
                       ['最大间隔偏差',(fftEvidence.maxRelativeIntervalDeviation*100).toPrecision(3)+'%（容差 1%）'],
                       ['参数记录段',String(fftEvidence.input.parameterRuns.length)]
-                    ].map(([label,value])=><div key={label}><dt className="text-slate-400">{label}</dt><dd className="break-words">{value}</dd></div>)}
+                    ].map(([label,value])=><div key={label}><dt style={{ color: 'var(--pf-ref-text-muted)' }}>{label}</dt><dd className="break-words">{value}</dd></div>)}
                   </dl>
-                  {fftEvidence.input.parameterRuns.length>0&&<details className="rounded border p-2 text-xs">
+                  {fftEvidence.input.parameterRuns.length>0&&<details className="pf-sec-recessed p-2 text-xs">
                     <summary className="cursor-pointer">实际采样参数记录（{fftEvidence.input.parameterRuns.length} 段；完整历史见 JSON）</summary>
-                    <pre className="whitespace-pre-wrap break-all max-h-36 overflow-auto">{JSON.stringify(fftEvidence.input.parameterRuns.slice(0,20),null,2)}{fftEvidence.input.parameterRuns.length>20?'\n…其余段见 JSON':''}</pre>
+                    <pre className="pf-sec-mono whitespace-pre-wrap break-all max-h-36 overflow-auto">{JSON.stringify(fftEvidence.input.parameterRuns.slice(0,20),null,2)}{fftEvidence.input.parameterRuns.length>20?'\n…其余段见 JSON':''}</pre>
                   </details>}
-                  <div className="flex flex-wrap gap-2 text-xs font-mono">
-                    {fftSpectrum.peaks.map((pk,idx)=><span key={pk.binIndex} className="px-2.5 py-1 rounded-lg border border-sky-400/50">
+                  <div className="pf-sec-mono flex flex-wrap gap-2 text-xs">
+                    {fftSpectrum.peaks.map((pk,idx)=><span key={pk.binIndex} className="pf-sec-badge-cyan px-2.5 py-1 rounded-[8px]">
                       峰值 #{idx+1}: {pk.frequency.toPrecision(6)} Hz（频点幅值 {pk.magnitude.toPrecision(6)} {fftEvidence.input.unit??'单位未知'}）
                     </span>)}
                     {!fftSpectrum.peaks.length&&<span>未检测到非直流局部峰值。</span>}
@@ -714,15 +696,15 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                   <PhaseXYPlotter points={fftSpectrum.frequencies.map((f,i)=>({x:f,y:fftSpectrum.magnitudes[i]!}))}
                     xLabel="频率 (Hz)" yLabel={'单边幅值 ('+(fftEvidence.input.unit??'未知')+')'} zeroBaseline nonnegativeSpectrum
                     title="完整频谱 · DC 至 Nyquist" testId="lab-fft-plot" darkTheme={theme==='chalkboard'} width={760} height={260}/>
-                  <p className="text-xs text-slate-400">单边幅值，非 RMS/PSD；零填充仅缩小频点间隔，不增加真实分辨能力。峰值插值不是独立测量。复算仅处理保存序列，不重演原仿真。</p>
+                  <p className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }}>单边幅值，非 RMS/PSD；零填充仅缩小频点间隔，不增加真实分辨能力。峰值插值不是独立测量。复算仅处理保存序列，不重演原仿真。</p>
                   <div className="flex flex-wrap gap-2 text-xs">
-                    <button type="button" data-testid="btn-lab-export-fft" onClick={()=>downloadExperiment(fftEvidence,'physforge-fft.json')} className="rounded-lg border px-3 py-1.5">导出 FFT 证据 JSON</button>
-                    <button type="button" data-testid="btn-lab-save-fft" disabled={assetBusy} onClick={()=>void saveAsset(fftEvidence,fftEvidence.input.modelId+' · '+fftEvidence.input.channel+' FFT')} className="rounded-lg border px-3 py-1.5">保存实验快照</button>
-                    <button type="button" data-testid="btn-lab-report-fft" onClick={()=>downloadReport(fftEvidence,assetTitle.trim()||'FFT 实验报告')} className="rounded-lg border px-3 py-1.5">导出可打印报告 HTML</button>
+                    <button type="button" data-testid="btn-lab-export-fft" onClick={()=>downloadExperiment(fftEvidence,'physforge-fft.json')} className="pf-sec-btn px-3 py-1.5">导出 FFT 证据 JSON</button>
+                    <button type="button" data-testid="btn-lab-save-fft" disabled={assetBusy} onClick={()=>void saveAsset(fftEvidence,fftEvidence.input.modelId+' · '+fftEvidence.input.channel+' FFT')} className="pf-sec-btn px-3 py-1.5">保存实验快照</button>
+                    <button type="button" data-testid="btn-lab-report-fft" onClick={()=>downloadReport(fftEvidence,assetTitle.trim()||'FFT 实验报告')} className="pf-sec-btn px-3 py-1.5">导出可打印报告 HTML</button>
                   </div>
                 </div>
               ) : (
-                <div data-testid="lab-fft-error" role="alert" className="text-sm text-amber-300">{fft.ok?'无频谱':fft.error}</div>
+                <div data-testid="lab-fft-error" role="alert" className="text-sm" style={{ color: 'var(--pf-ref-amber)' }}>{fft.ok?'无频谱':fft.error}</div>
               )}
             </div>
           )}
@@ -730,14 +712,13 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
           {tab === 'sweep' && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-3 text-sm">
-                <SlidersHorizontal className="w-4 h-4 text-sky-400" />
+                <SlidersHorizontal className="w-4 h-4" style={{ color: 'var(--pf-ref-cyan)' }} />
                 <label className="flex items-center gap-1">
                   <span>当前模型 {plugin.meta.id} · 新扫描参数:</span>
                   <select
                     data-testid="lab-sweep-param" disabled={sweepBusy} value={sweepParamKey}
                     onChange={(e) => setSweepParamKey(e.target.value)}
-                    className="rounded border px-2 py-1"
-                    style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                    className="pf-sec-select px-2.5 py-1"
                   >
                     {numericParams.map((f) => (
                       <option key={f.key} value={f.key}>
@@ -754,8 +735,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     max={25}
                     data-testid="lab-sweep-count" disabled={sweepBusy} value={sweepSteps}
                     onChange={(e) => setSweepSteps(Number(e.target.value))}
-                    className="w-16 rounded border px-2 py-1"
-                    style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                    className="pf-sec-input pf-sec-mono w-16 px-2 py-1"
                   />
                 </label>
                 <label className="flex items-center gap-1">
@@ -766,53 +746,52 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                     max={1200}
                     data-testid="lab-sweep-steps" disabled={sweepBusy} value={sweepSimSteps}
                     onChange={(e) => setSweepSimSteps(Number(e.target.value))}
-                    className="w-20 rounded border px-2 py-1"
-                    style={{ backgroundColor: 'var(--pf-surface-elevated)', borderColor: 'var(--pf-border)' }}
+                    className="pf-sec-input pf-sec-mono w-20 px-2 py-1"
                   />
                 </label>
                 <button
                   type="button"
                   data-testid="btn-lab-sweep-run" onClick={handleRunSweep}
                   disabled={assetBusy||sweepBusy||!validSweep}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold cursor-pointer disabled:opacity-50"
+                  className="pf-sec-btn-primary px-3.5 py-1.5 text-sm"
                 >
                   <Play className="w-4 h-4" />
                   <span>{sweepBusy ? 'Worker 计算中...' : '后台执行参数扫描'}</span>
                 </button>
                 <button type="button" data-testid="btn-lab-sweep-cancel" disabled={!sweepBusy} onClick={()=>sweepTask.cancel()}
-                  className="rounded-lg border px-3 py-1.5 cursor-pointer disabled:opacity-50">取消扫描</button>
-                <label className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">
+                  className="pf-sec-btn px-3 py-1.5">取消扫描</button>
+                <label className="pf-sec-btn px-3 py-1.5 text-xs">
                   打开扫描证据 JSON
                   <input type="file" accept=".json,application/json" data-testid="lab-sweep-evidence-file" className="hidden"
                     disabled={assetBusy||sweepBusy} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void importSweep(file);}}/>
                 </label>
               </div>
-              <div data-testid="lab-sweep-status" className="text-xs text-slate-400" role="status">{sweepState.status==='running'?'Worker 串行求值中':sweepState.status==='cancelled'?'已取消，未保存部分结果':sweepState.status==='success'?'扫描完成':sweepState.status==='error'?'扫描失败':'尚未运行'}</div>
-              {!validSweep&&<div className="text-xs text-amber-300">请选择有效参数及整数点数 3–25、步数 30–1200。</div>}
-              {sweepReplayDoc&&<div data-testid="lab-sweep-replay" className="text-xs text-sky-300" data-replay-status={sweepState.status}>
+              <div data-testid="lab-sweep-status" className="text-xs" style={{ color: 'var(--pf-ref-text-muted)' }} role="status">{sweepState.status==='running'?'Worker 串行求值中':sweepState.status==='cancelled'?'已取消，未保存部分结果':sweepState.status==='success'?'扫描完成':sweepState.status==='error'?'扫描失败':'尚未运行'}</div>
+              {!validSweep&&<div className="text-xs" style={{ color: 'var(--pf-ref-amber)' }}>请选择有效参数及整数点数 3–25、步数 30–1200。</div>}
+              {sweepReplayDoc&&<div data-testid="lab-sweep-replay" className="text-xs" style={{ color: 'var(--pf-ref-cyan)' }} data-replay-status={sweepState.status}>
                 {sweepState.status==='success'?'已按原始模型版本和参数重新计算并核对证据':sweepState.status==='running'?'正在 Worker 中复算原始实验':sweepState.status==='cancelled'?'复算取消':sweepState.status==='error'?'复算失败，未采用保存的派生结果':'等待复算'} · {sweepReplayDoc.title}（不改变当前课堂）
               </div>}
-              {sweepError && <div role="alert" data-testid="lab-sweep-error" className="text-rose-400 text-sm">{sweepError}</div>}
+              {sweepError && <div role="alert" data-testid="lab-sweep-error" className="text-sm" style={{ color: 'var(--pf-ref-coral)' }}>{sweepError}</div>}
               {sweepResult && (
                 <div className="space-y-2" data-testid="lab-sweep-result">
-                  {sweepSource&&<div data-testid="lab-sweep-source-intent" className="rounded border p-2 text-xs break-words space-y-1"><div>历史 AI 初态来源 · 新扫描不继承验证状态；保存快照及 ZIP 时一并保存完整源证据。</div><div>源证据 SHA-256：{sweepSource.evidenceSha256}</div><button type="button" data-testid="btn-lab-reopen-intent-source" disabled={assetBusy||!onOpenIntentSource} className="rounded border px-2 py-1" onClick={()=>onOpenIntentSource?.(sweepSource.evidenceJson)}>打开源条件（须重新确认及复算）</button></div>}
-                  <div className="text-xs text-emerald-300 font-mono">
+                  {sweepSource&&<div data-testid="lab-sweep-source-intent" className="pf-sec-recessed p-2 text-xs break-words space-y-1"><div>历史 AI 初态来源 · 新扫描不继承验证状态；保存快照及 ZIP 时一并保存完整源证据。</div><div className="pf-sec-mono">源证据 SHA-256：{sweepSource.evidenceSha256}</div><button type="button" data-testid="btn-lab-reopen-intent-source" disabled={assetBusy||!onOpenIntentSource} className="pf-sec-btn px-2 py-1" onClick={()=>onOpenIntentSource?.(sweepSource.evidenceJson)}>打开源条件（须重新确认及复算）</button></div>}
+                  <div className="pf-sec-mono text-xs font-medium" style={{ color: 'var(--pf-ref-emerald)' }}>
                     仿真生成 · {sweepResult.modelId} v{sweepResult.modelVersion} · {sweepResult.points.length} 组串行求值 · {sweepResult.durationMs.toFixed(1)} ms
                   </div>
-                  <div className="text-xs">请求 {sweepResult.requestedSteps} 步 / 每步 {sweepResult.dtSeconds.toPrecision(4)} s；静态解析点不推进时间。</div>
+                  <div className="text-xs" style={{ color: 'var(--pf-ref-text-secondary)' }}>请求 {sweepResult.requestedSteps} 步 / 每步 {sweepResult.dtSeconds.toPrecision(4)} s；静态解析点不推进时间。</div>
                   <div className="flex flex-wrap gap-2">
                     <button type="button" data-testid="btn-lab-export-sweep" onClick={()=>downloadExperiment(sweepResult,'physforge-sweep.json')}
-                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出扫描证据 JSON（不含来源封套）</button>
+                      className="pf-sec-btn px-3 py-1.5 text-xs">导出扫描证据 JSON（不含来源封套）</button>
                     <button type="button" data-testid="btn-lab-save-sweep" disabled={assetBusy}
                       onClick={()=>void saveAsset(sweepResult,sweepResult.modelId+' · '+sweepResult.paramKey+' 参数扫描')}
-                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">保存实验快照</button>
+                      className="pf-sec-btn px-3 py-1.5 text-xs">保存实验快照</button>
                     <button type="button" data-testid="btn-lab-report-sweep" onClick={()=>downloadReport(sweepResult,assetTitle.trim()||'参数扫描实验报告')}
-                      className="rounded-lg border px-3 py-1.5 cursor-pointer text-xs">导出可打印报告 HTML</button>
+                      className="pf-sec-btn px-3 py-1.5 text-xs">导出可打印报告 HTML</button>
                   </div>
-                  <div className="max-h-60 overflow-auto rounded-xl border text-xs font-mono" style={{ borderColor: 'var(--pf-border)' }}>
+                  <div className="pf-sec-card pf-sec-mono max-h-60 overflow-auto text-xs">
                     <table className="w-full text-left border-collapse">
                       <thead>
-                        <tr className="border-b bg-slate-900/50" style={{ borderColor: 'var(--pf-border)' }}>
+                        <tr className="border-b pf-sec-divider" style={{ background: 'rgba(30, 29, 35, 0.55)' }}>
                           <th className="p-2">{sweepResult.paramKey} ({sweepResult.paramUnit??'单位未知'})</th>
                           <th className="p-2">实际演化时间 (s)</th>
                           <th className="p-2">事件数</th>
@@ -821,7 +800,7 @@ export const AnalysisLabDrawer: React.FC<AnalysisLabDrawerProps> = ({
                       </thead>
                       <tbody>
                         {sweepResult.points.map((pt, i) => (
-                          <tr key={i} className="border-b" style={{ borderColor: 'var(--pf-border)' }}>
+                          <tr key={i} className="border-b pf-sec-divider">
                             <td className="p-2 font-bold">{pt.paramValue.toPrecision(6)}</td>
                             <td className="p-2">{pt.timeSemantics==='static-analytic'?'静态':pt.finalTime.toPrecision(6)}{pt.halted?' · 终止':''}</td>
                             <td className="p-2">{pt.eventCount}</td>

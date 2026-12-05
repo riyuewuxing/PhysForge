@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Camera, Check, Copy, Download, FileCode2, Film, Image as ImageIcon, Square, X } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
+import '../secondary-reference.css';
 import {
   copyDiagramPngToClipboard,
   createCanvasWebmRecorder,
@@ -154,41 +155,33 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   return (
     <div
       data-testid="export-studio-drawer"
-      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
+      className="pf-sec-backdrop fixed inset-0 z-40 flex items-center justify-center p-4"
     >
       <div
-        className="w-full max-w-4xl max-h-[88vh] flex flex-col rounded-2xl border shadow-2xl overflow-hidden"
-        style={{
-          borderColor: 'var(--pf-border)',
-          backgroundColor: 'var(--pf-surface)',
-          color: 'var(--pf-text)'
-        }}
+        className="pf-sec-modal-shell flex flex-col overflow-hidden"
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b" style={{ borderColor: 'var(--pf-border)' }}>
-          <div className="flex items-center gap-2 font-bold text-base">
-            <ImageIcon className="w-5 h-5 text-amber-400" />
+        <div className="pf-sec-header">
+          <div className="pf-sec-title">
+            <ImageIcon className="w-5 h-5" style={{ color: 'var(--pf-ref-amber)' }} />
             <span>试卷配图与多模态导出工坊（Export Studio）</span>
           </div>
           <button
             type="button"
             data-testid="btn-close-export-studio"
             onClick={onClose}
-            className="p-1.5 rounded-lg border cursor-pointer"
-            style={{ borderColor: 'var(--pf-border)' }}
+            className="pf-sec-btn p-1.5"
+            aria-label="关闭导出工坊"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b" style={{ borderColor: 'var(--pf-border)' }}>
+        <div className="pf-sec-toolbar">
           <button
             type="button"
             data-testid="tab-export-svg"
             onClick={() => setActiveTab('svg')}
-            className={`px-3 py-1.5 rounded-xl text-sm font-semibold border cursor-pointer ${
-              activeTab === 'svg' ? 'bg-amber-400 text-slate-950 border-amber-300' : ''
-            }`}
-            style={activeTab === 'svg' ? undefined : { borderColor: 'var(--pf-border)' }}
+            className={`pf-sec-tab ${activeTab === 'svg' ? 'pf-sec-tab-active-amber' : ''}`}
           >
             黑白试卷 SVG / 600DPI PNG
           </button>
@@ -196,10 +189,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
             type="button"
             data-testid="tab-export-tikz"
             onClick={() => setActiveTab('tikz')}
-            className={`px-3 py-1.5 rounded-xl text-sm font-semibold border cursor-pointer ${
-              activeTab === 'tikz' ? 'bg-amber-400 text-slate-950 border-amber-300' : ''
-            }`}
-            style={activeTab === 'tikz' ? undefined : { borderColor: 'var(--pf-border)' }}
+            className={`pf-sec-tab ${activeTab === 'tikz' ? 'pf-sec-tab-active-amber' : ''}`}
           >
             LaTeX TikZ 代码
           </button>
@@ -207,15 +197,12 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
             type="button"
             data-testid="tab-export-media"
             onClick={() => setActiveTab('media')}
-            className={`px-3 py-1.5 rounded-xl text-sm font-semibold border cursor-pointer ${
-              activeTab === 'media' ? 'bg-amber-400 text-slate-950 border-amber-300' : ''
-            }`}
-            style={activeTab === 'media' ? undefined : { borderColor: 'var(--pf-border)' }}
+            className={`pf-sec-tab ${activeTab === 'media' ? 'pf-sec-tab-active-amber' : ''}`}
           >
             WebM 录屏 / 频闪长图 / 切片 JSON
           </button>
           {statusText && (
-            <span className="ml-auto text-xs font-semibold text-emerald-400 inline-flex items-center gap-1">
+            <span className="ml-auto text-xs font-semibold inline-flex items-center gap-1" style={{ color: 'var(--pf-ref-emerald)' }}>
               <Check className="w-3.5 h-3.5" />
               {statusText}
             </span>
@@ -230,7 +217,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                   type="button"
                   data-testid="btn-download-svg"
                   onClick={handleDownloadSvg}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-sm cursor-pointer"
+                  className="pf-sec-btn-primary px-3 py-1.5 text-sm"
                 >
                   <Download className="w-4 h-4" />
                   <span>下载黑白矢量 SVG</span>
@@ -239,8 +226,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                   type="button"
                   data-testid="btn-download-png-600"
                   onClick={() => void handleDownloadPng(6)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
-                  style={{ borderColor: 'var(--pf-border)' }}
+                  className="pf-sec-btn px-3 py-1.5 text-sm"
                 >
                   <ImageIcon className="w-4 h-4" />
                   <span>下载 600 DPI PNG</span>
@@ -248,8 +234,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                 <button
                   type="button"
                   onClick={() => void handleCopyPng()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
-                  style={{ borderColor: 'var(--pf-border)' }}
+                  className="pf-sec-btn px-3 py-1.5 text-sm"
                 >
                   <Copy className="w-4 h-4" />
                   <span>复制 PNG 到 Word 剪贴板</span>
@@ -257,7 +242,8 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
               </div>
               <div
                 data-testid="svg-preview-box"
-                className="rounded-xl border bg-white p-3 flex items-center justify-center overflow-auto"
+                className="rounded-[10px] border bg-white p-3 flex items-center justify-center overflow-auto"
+                style={{ borderColor: 'var(--pf-ref-border-strong)' }}
               >
                 {/* Fit the complete intrinsic viewBox within the modal, without changing downloaded SVG bytes. */}
                 <div
@@ -276,7 +262,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                   type="button"
                   data-testid="btn-copy-tikz"
                   onClick={() => void handleCopyTikz()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-sm cursor-pointer"
+                  className="pf-sec-btn-primary px-3 py-1.5 text-sm"
                 >
                   <Copy className="w-4 h-4" />
                   <span>复制 TikZ 源码</span>
@@ -285,8 +271,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                   type="button"
                   data-testid="btn-download-tikz"
                   onClick={handleDownloadTikz}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
-                  style={{ borderColor: 'var(--pf-border)' }}
+                  className="pf-sec-btn px-3 py-1.5 text-sm"
                 >
                   <FileCode2 className="w-4 h-4" />
                   <span>下载 .tex 文件</span>
@@ -294,11 +279,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
               </div>
               <pre
                 data-testid="tikz-code-preview"
-                className="rounded-xl border p-3 font-mono text-xs overflow-auto max-h-96"
-                style={{
-                  borderColor: 'var(--pf-border)',
-                  backgroundColor: 'var(--pf-surface-elevated)'
-                }}
+                className="pf-sec-recessed pf-sec-mono p-3 text-xs overflow-auto max-h-96"
               >
                 {tikzOutput}
               </pre>
@@ -307,20 +288,20 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
 
           {activeTab === 'media' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="rounded-xl border p-4 space-y-2" style={{ borderColor: 'var(--pf-border)' }}>
-                <div className="font-bold text-sm flex items-center gap-1.5">
-                  <Film className="w-4 h-4 text-rose-400" />
+              <div className="pf-sec-card p-4 space-y-2.5">
+                <div className="font-semibold text-sm flex items-center gap-1.5">
+                  <Film className="w-4 h-4" style={{ color: 'var(--pf-ref-coral)' }} />
                   <span>60fps WebM 动画录屏</span>
                 </div>
-                <p className="text-xs" style={{ color: 'var(--pf-text-muted)' }}>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--pf-ref-text-muted)' }}>
                   直接录制当前高 DPR 仿真画布输出透明无水印 WebM 视频，适合嵌入 PPT 公开课。
                 </p>
                 <button
                   type="button"
                   data-testid="btn-toggle-webm-record"
                   onClick={() => void handleToggleRecord()}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-sm cursor-pointer ${
-                    recording ? 'bg-rose-500 text-white' : 'bg-sky-500 text-slate-950'
+                  className={`px-3 py-1.5 text-sm ${
+                    recording ? 'pf-sec-btn-danger' : 'pf-sec-btn-primary'
                   }`}
                 >
                   {recording ? <Square className="w-4 h-4" /> : <Film className="w-4 h-4" />}
@@ -328,12 +309,12 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                 </button>
               </div>
 
-              <div className="rounded-xl border p-4 space-y-2" style={{ borderColor: 'var(--pf-border)' }}>
-                <div className="font-bold text-sm flex items-center gap-1.5">
-                  <Camera className="w-4 h-4 text-emerald-400" />
+              <div className="pf-sec-card p-4 space-y-2.5">
+                <div className="font-semibold text-sm flex items-center gap-1.5">
+                  <Camera className="w-4 h-4" style={{ color: 'var(--pf-ref-cyan)' }} />
                   <span>多帧频闪合成长图 & 切片预设 JSON</span>
                 </div>
-                <p className="text-xs" style={{ color: 'var(--pf-text-muted)' }}>
+                <p className="text-xs leading-relaxed" style={{ color: 'var(--pf-ref-text-muted)' }}>
                   将已运行的多帧快照渐隐叠加生成白底频闪长图（当前已捕获 {snapshots.length} 帧），或导出切片预设文件。
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -341,7 +322,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                     type="button"
                     data-testid="btn-strobe-composite"
                     onClick={() => void handleStrobeComposite()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-400 text-slate-950 font-bold text-sm cursor-pointer"
+                    className="pf-sec-btn-cyan px-3 py-1.5 text-sm"
                   >
                     <Camera className="w-4 h-4" />
                     <span>生成频闪长图 PNG</span>
@@ -350,8 +331,7 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
                     type="button"
                     data-testid="btn-export-preset-json"
                     onClick={handleExportPresetJson}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
-                    style={{ borderColor: 'var(--pf-border)' }}
+                    className="pf-sec-btn px-3 py-1.5 text-sm"
                   >
                     <Download className="w-4 h-4" />
                     <span>导出切片预设 JSON</span>

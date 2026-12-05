@@ -1,0 +1,656 @@
+{
+  "generatedAtUtc": "2026-12-05T07:38:12.872Z",
+  "result": "PASS",
+  "externalRequestsBlocked": 0,
+  "pageErrors": [],
+  "viewports": {
+    "ref-1024x571": {
+      "label": "Original Reference Resolution (1024x571)",
+      "width": 1024,
+      "height": 571,
+      "drawers": {
+        "analysisLab": {
+          "found": true,
+          "viewport": {
+            "width": 1024,
+            "height": 571
+          },
+          "rect": {
+            "x": 80,
+            "y": 34,
+            "width": 864,
+            "height": 502,
+            "widthRatio": 0.8438,
+            "heightRatio": 0.88
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "commandPalette": {
+          "found": true,
+          "viewport": {
+            "width": 1024,
+            "height": 571
+          },
+          "rect": {
+            "x": 176,
+            "y": 34,
+            "width": 672,
+            "height": 483,
+            "widthRatio": 0.6563,
+            "heightRatio": 0.8459
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.92) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.94) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "exportStudio": {
+          "found": true,
+          "viewport": {
+            "width": 1024,
+            "height": 571
+          },
+          "rect": {
+            "x": 80,
+            "y": 34,
+            "width": 864,
+            "height": 502,
+            "widthRatio": 0.8438,
+            "heightRatio": 0.88
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "aiCopilot": {
+          "found": true,
+          "viewport": {
+            "width": 1024,
+            "height": 571
+          },
+          "rect": {
+            "x": 480,
+            "y": 0,
+            "width": 544,
+            "height": 571,
+            "widthRatio": 0.5313,
+            "heightRatio": 1
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(165deg, rgba(49, 53, 61, 0.93) 0%, rgba(45, 48, 55, 0.86) 50%, rgba(34, 37, 43, 0.95) 100%)",
+            "borderColor": "rgb(241, 245, 249) rgb(241, 245, 249) rgb(241, 245, 249) rgba(226, 232, 240, 0.24)",
+            "borderRadius": "0px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "teachingPack": {
+          "found": true,
+          "viewport": {
+            "width": 1024,
+            "height": 571
+          },
+          "rect": {
+            "x": 480,
+            "y": 0,
+            "width": 544,
+            "height": 571,
+            "widthRatio": 0.5313,
+            "heightRatio": 1
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(165deg, rgba(49, 53, 61, 0.93) 0%, rgba(45, 48, 55, 0.86) 50%, rgba(34, 37, 43, 0.95) 100%)",
+            "borderColor": "rgb(241, 245, 249) rgb(241, 245, 249) rgb(241, 245, 249) rgba(226, 232, 240, 0.24)",
+            "borderRadius": "0px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        }
+      }
+    },
+    "hd-1280x720": {
+      "label": "HD Desktop (1280x720)",
+      "width": 1280,
+      "height": 720,
+      "drawers": {
+        "analysisLab": {
+          "found": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "rect": {
+            "x": 205,
+            "y": 100,
+            "width": 870,
+            "height": 519,
+            "widthRatio": 0.68,
+            "heightRatio": 0.721
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "commandPalette": {
+          "found": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "rect": {
+            "x": 282,
+            "y": 43,
+            "width": 717,
+            "height": 632,
+            "widthRatio": 0.56,
+            "heightRatio": 0.8778
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.92) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.94) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "exportStudio": {
+          "found": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "rect": {
+            "x": 205,
+            "y": 63,
+            "width": 870,
+            "height": 593,
+            "widthRatio": 0.68,
+            "heightRatio": 0.8237
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "aiCopilot": {
+          "found": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "rect": {
+            "x": 736,
+            "y": 0,
+            "width": 544,
+            "height": 720,
+            "widthRatio": 0.425,
+            "heightRatio": 1
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(165deg, rgba(49, 53, 61, 0.93) 0%, rgba(45, 48, 55, 0.86) 50%, rgba(34, 37, 43, 0.95) 100%)",
+            "borderColor": "rgb(241, 245, 249) rgb(241, 245, 249) rgb(241, 245, 249) rgba(226, 232, 240, 0.24)",
+            "borderRadius": "0px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "teachingPack": {
+          "found": true,
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "rect": {
+            "x": 736,
+            "y": 0,
+            "width": 544,
+            "height": 720,
+            "widthRatio": 0.425,
+            "heightRatio": 1
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(165deg, rgba(49, 53, 61, 0.93) 0%, rgba(45, 48, 55, 0.86) 50%, rgba(34, 37, 43, 0.95) 100%)",
+            "borderColor": "rgb(241, 245, 249) rgb(241, 245, 249) rgb(241, 245, 249) rgba(226, 232, 240, 0.24)",
+            "borderRadius": "0px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        }
+      }
+    },
+    "fhd-1920x1080": {
+      "label": "Full HD Desktop (1920x1080)",
+      "width": 1920,
+      "height": 1080,
+      "drawers": {
+        "analysisLab": {
+          "found": true,
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "rect": {
+            "x": 320,
+            "y": 280,
+            "width": 1280,
+            "height": 519,
+            "widthRatio": 0.6667,
+            "heightRatio": 0.4806
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "commandPalette": {
+          "found": true,
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "rect": {
+            "x": 432,
+            "y": 65,
+            "width": 1056,
+            "height": 983,
+            "widthRatio": 0.55,
+            "heightRatio": 0.91
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.92) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.94) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "exportStudio": {
+          "found": true,
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "rect": {
+            "x": 320,
+            "y": 243,
+            "width": 1280,
+            "height": 593,
+            "widthRatio": 0.6667,
+            "heightRatio": 0.5492
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "aiCopilot": {
+          "found": true,
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "rect": {
+            "x": 1190,
+            "y": 0,
+            "width": 730,
+            "height": 1080,
+            "widthRatio": 0.38,
+            "heightRatio": 1
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(165deg, rgba(49, 53, 61, 0.93) 0%, rgba(45, 48, 55, 0.86) 50%, rgba(34, 37, 43, 0.95) 100%)",
+            "borderColor": "rgb(241, 245, 249) rgb(241, 245, 249) rgb(241, 245, 249) rgba(226, 232, 240, 0.24)",
+            "borderRadius": "0px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "teachingPack": {
+          "found": true,
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "rect": {
+            "x": 1190,
+            "y": 0,
+            "width": 730,
+            "height": 1080,
+            "widthRatio": 0.38,
+            "heightRatio": 1
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(165deg, rgba(49, 53, 61, 0.93) 0%, rgba(45, 48, 55, 0.86) 50%, rgba(34, 37, 43, 0.95) 100%)",
+            "borderColor": "rgb(241, 245, 249) rgb(241, 245, 249) rgb(241, 245, 249) rgba(226, 232, 240, 0.24)",
+            "borderRadius": "0px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        }
+      }
+    },
+    "qhd-2560x1440": {
+      "label": "2K QHD Desktop (2560x1440)",
+      "width": 2560,
+      "height": 1440,
+      "drawers": {
+        "analysisLab": {
+          "found": true,
+          "viewport": {
+            "width": 2560,
+            "height": 1440
+          },
+          "rect": {
+            "x": 640,
+            "y": 460,
+            "width": 1280,
+            "height": 519,
+            "widthRatio": 0.5,
+            "heightRatio": 0.3605
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "17px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "commandPalette": {
+          "found": true,
+          "viewport": {
+            "width": 2560,
+            "height": 1440
+          },
+          "rect": {
+            "x": 752,
+            "y": 86,
+            "width": 1056,
+            "height": 1310,
+            "widthRatio": 0.4125,
+            "heightRatio": 0.91
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "17px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.92) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.94) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        }
+      }
+    },
+    "uhd-3840x2160": {
+      "label": "4K UHD Desktop (3840x2160)",
+      "width": 3840,
+      "height": 2160,
+      "drawers": {
+        "analysisLab": {
+          "found": true,
+          "viewport": {
+            "width": 3840,
+            "height": 2160
+          },
+          "rect": {
+            "x": 1280,
+            "y": 820,
+            "width": 1280,
+            "height": 519,
+            "widthRatio": 0.3333,
+            "heightRatio": 0.2403
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "17px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "commandPalette": {
+          "found": true,
+          "viewport": {
+            "width": 3840,
+            "height": 2160
+          },
+          "rect": {
+            "x": 1392,
+            "y": 130,
+            "width": 1056,
+            "height": 1503,
+            "widthRatio": 0.275,
+            "heightRatio": 0.6956
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "17px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.92) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.94) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "14px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        }
+      }
+    },
+    "portrait-390x844": {
+      "label": "Narrow Portrait Viewport (390x844)",
+      "width": 390,
+      "height": 844,
+      "drawers": {
+        "analysisLab": {
+          "found": true,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "rect": {
+            "x": 16,
+            "y": 148,
+            "width": 358,
+            "height": 549,
+            "widthRatio": 0.9179,
+            "heightRatio": 0.6505
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.9) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.92) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "12px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        },
+        "commandPalette": {
+          "found": true,
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "rect": {
+            "x": 16,
+            "y": 51,
+            "width": 358,
+            "height": 793,
+            "widthRatio": 0.9179,
+            "heightRatio": 0.94
+          },
+          "computedStyle": {
+            "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+            "fontSize": "16px",
+            "color": "rgb(241, 245, 249)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "backgroundImage": "linear-gradient(160deg, rgba(53, 57, 65, 0.92) 0%, rgba(45, 48, 55, 0.86) 55%, rgba(36, 39, 45, 0.94) 100%)",
+            "borderColor": "rgba(226, 232, 240, 0.24)",
+            "borderRadius": "12px",
+            "backdropFilter": "none"
+          },
+          "clippedOrHorizontalOverflow": false
+        }
+      }
+    }
+  },
+  "projectorThemeAudit": {
+    "analysisLab": {
+      "found": true,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "rect": {
+        "x": 320,
+        "y": 280,
+        "width": 1280,
+        "height": 519,
+        "widthRatio": 0.6667,
+        "heightRatio": 0.4806
+      },
+      "computedStyle": {
+        "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(255, 255, 255, 0.96)",
+        "backgroundImage": "none",
+        "borderColor": "rgba(15, 23, 42, 0.28)",
+        "borderRadius": "14px",
+        "backdropFilter": "none"
+      },
+      "clippedOrHorizontalOverflow": false
+    },
+    "teachingPack": {
+      "found": true,
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "rect": {
+        "x": 1190,
+        "y": 0,
+        "width": 730,
+        "height": 1080,
+        "widthRatio": 0.38,
+        "heightRatio": 1
+      },
+      "computedStyle": {
+        "fontFamily": "Inter, \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei UI\", \"Noto Sans CJK SC\", system-ui, sans-serif",
+        "fontSize": "16px",
+        "color": "rgb(15, 23, 42)",
+        "backgroundColor": "rgba(255, 255, 255, 0.96)",
+        "backgroundImage": "none",
+        "borderColor": "rgb(15, 23, 42) rgb(15, 23, 42) rgb(15, 23, 42) rgba(15, 23, 42, 0.28)",
+        "borderRadius": "0px",
+        "backdropFilter": "none"
+      },
+      "clippedOrHorizontalOverflow": false
+    }
+  },
+  "interactionChecks": {
+    "analysisLabTabsAndSweep": "PASS",
+    "commandPaletteSearchAndLessonEditor": "PASS",
+    "exportStudioTabs": "PASS",
+    "aiCopilotOfflineAudit": "PASS"
+  }
+}

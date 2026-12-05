@@ -3,6 +3,7 @@ import { Excalidraw, exportToCanvas } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
 import type { ExcalidrawImperativeAPI } from '@excalidraw/excalidraw/types';
 import type { ClassroomTheme } from '../store/useClassroomStore.js';
+import '../secondary-reference.css';
 
 interface ExcalidrawOverlayProps {
   modelId: string;
@@ -65,11 +66,11 @@ export const ExcalidrawOverlay: React.FC<ExcalidrawOverlayProps> = ({
       className="pf-excalidraw-transparent absolute inset-0 z-30 flex flex-col"
     >
       {/* 批注层顶部控制条 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-900/90 border-b border-amber-400/40 text-slate-100">
-        <div className="flex items-center gap-2 text-sm font-semibold text-amber-300">
+      <div className="pf-sec-annotation-bar flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+        <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: 'var(--pf-ref-amber)' }}>
           <span>透明课堂板书批注层（离线资源）</span>
           {exportStatus && (
-            <span data-testid="png-export-status" className="text-emerald-400 text-xs">
+            <span data-testid="png-export-status" className="text-xs" style={{ color: 'var(--pf-ref-emerald)' }}>
               {exportStatus}
             </span>
           )}
@@ -79,7 +80,7 @@ export const ExcalidrawOverlay: React.FC<ExcalidrawOverlayProps> = ({
             type="button"
             onClick={() => api?.resetScene()}
             disabled={!api}
-            className="pf-touch-target px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="pf-touch-target pf-sec-btn px-3 py-1.5 text-sm"
           >
             清空板书
           </button>
@@ -88,14 +89,14 @@ export const ExcalidrawOverlay: React.FC<ExcalidrawOverlayProps> = ({
             data-testid="export-annotated-png"
             disabled={!api}
             onClick={() => void handleExportMergedPng()}
-            className="pf-touch-target px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold hover:bg-emerald-400 text-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="pf-touch-target pf-sec-btn-cyan px-3 py-1.5 text-sm"
           >
             合成导出 PNG
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="pf-touch-target px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 text-sm cursor-pointer"
+            className="pf-touch-target pf-sec-btn-amber px-3 py-1.5 text-sm"
           >
             退出板书
           </button>
