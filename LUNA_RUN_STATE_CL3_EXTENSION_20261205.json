@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "agent": "Luna 3 extension (Dot internal)",
+  "task_id": "PF-V4-NIGHT-CL3-CONTACT-ROLLING-20261205",
+  "branch": "assist/v4-dot-overnight-cl3-contact-rolling",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-05T17:34:21.878Z",
+  "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "completed": [
+    "Read AGENTS §8–11, queue, contract and handoff; verified visibility=public, common exact product and prior independent CL3 STOPPED."
+  ],
+  "last_evidence": [
+    {
+      "kind": "prior_line_stop",
+      "head": "5e76ae9e659f79960bb1b36ab66a7bb3a4d73979",
+      "last_green_run": 47545152757
+    },
+    {
+      "kind": "shared_build_available",
+      "run": 47538721018,
+      "artifact": 15940551496
+    }
+  ],
+  "remaining": [
+    "Isolated standalone rolling, three authorized presets",
+    "Collision seven generic presets: direct allowlisted isolation currently unverified (HOLD pending); no mixed source/bundle/offline/Story/evidence."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Parallel safe rolling preflight without touching any mixed collision entry. Only proceed with collision if positive isolation can be shown; otherwise report HOLD."
+}
