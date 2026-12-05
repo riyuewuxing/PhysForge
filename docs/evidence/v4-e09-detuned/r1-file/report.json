@@ -1,0 +1,36 @@
+{
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-detuned-driven",
+  "baseline": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "scope": "file",
+  "run": "47467863451",
+  "source": "029ed8c80b8c488886740dd65b0341a73581c352",
+  "product": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "seals": {},
+  "phases": {
+    "actual-disconnected-native-file": "RED_PRESERVE_ACTUAL"
+  },
+  "red": [
+    {
+      "name": "actual-disconnected-native-file",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'rlc-ac-resonance',\n    0.25,\n    0.1,\n    0.8,\n+   0.5,\n-   0,\n    10,\n    1\n  ]\n\n    at physical (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:32:9)\n    at open (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:175:26)\n    at async file (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:341:10)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:47:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:363:7"
+    }
+  ],
+  "holds": [],
+  "errors": [],
+  "network": [],
+  "photos": {
+    "stopped-actual-disconnected-native-file.png": {
+      "bytes": 170016,
+      "sha": "08ba1cd0f3ee82bf147f9a3ad9a073f9b98fe14b2eaea3b4d25d982bf4aa66c6",
+      "dimensions": {
+        "width": 1280,
+        "height": 760
+      },
+      "native": "native viewport"
+    }
+  },
+  "frames": {},
+  "browser": "159.0.8154.6",
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL"
+}

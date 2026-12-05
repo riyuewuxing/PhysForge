@@ -1,0 +1,42 @@
+{
+  "run": 47467863451,
+  "artifact": 15910720371,
+  "zipBytes": 1332600,
+  "zipSha256": "836c566eb325d557706eed03af3ebeb6b8d363dddaa19aaec03eed05c74b6441",
+  "crcValid": true,
+  "members": {
+    "em-lc-rlc-oscillation.html": {
+      "bytes": 2159640,
+      "sha256": "44c26ed982b9c64727280fb5f4ca237acbbf4dc4660fb2be0039d38a88908c08",
+      "gitBlob": "26f19bca0a134bd64ea74333b532dd0fa3357fbd"
+    },
+    "exact-change-paths.txt": {
+      "bytes": 95,
+      "sha256": "cb789c44b8dce03c915026a10aaa55696a963ca91b70b4e13fe05e0fa8b65144",
+      "gitBlob": "c782095e4d1a7bc1c5da466f6465ded4078dc276"
+    },
+    "export.log": {
+      "bytes": 155,
+      "sha256": "00c36a9c29a3dd6ae4eff44db99b223ee0c60ff87011b53918234e84d0cbc79c",
+      "gitBlob": "2e22acf4ef687b247b2aaf97ddf5cc6f9670a6ea"
+    },
+    "report.json": {
+      "bytes": 1685,
+      "sha256": "bba64c59238e0b43d111377048f07d723cc66cf8dfb6442074423551ddd0f85e",
+      "gitBlob": "996da9b66bb2b7f9760b59b6a4b46aab568ff040"
+    },
+    "source.txt": {
+      "bytes": 224,
+      "sha256": "a130ac0e00252bc8908c7d49c053d72485f06d03cadc9502549925399099a153",
+      "gitBlob": "aa18064ef840f607c564d38ebad63f075da859e1"
+    },
+    "stopped-actual-disconnected-native-file.png": {
+      "bytes": 170016,
+      "sha256": "08ba1cd0f3ee82bf147f9a3ad9a073f9b98fe14b2eaea3b4d25d982bf4aa66c6",
+      "gitBlob": "c71edb66f749065b8e4e284e8120d6010de706bd"
+    }
+  },
+  "localFileRetainedInOriginalActionsArtifactOnly": true,
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL",
+  "reason": "The real file opened and drew the driven preset but the probe compared a hidden, non-applicable free initial-charge parameter. The engine independently overrides reinitialization of q to zero for rlc-ac-resonance. Actual q/i/E0 and subsequent steps were not read back in this stopped run; no offline behavior pass."
+}

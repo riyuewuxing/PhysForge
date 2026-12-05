@@ -1,0 +1,4 @@
+product=8db53ff40ffd87d1fe312c8cb7d8cf50276f0836
+harness=029ed8c80b8c488886740dd65b0341a73581c352
+scope=file
+44c26ed982b9c64727280fb5f4ca237acbbf4dc4660fb2be0039d38a88908c08  artifacts/e09-detuned/em-lc-rlc-oscillation.html
