@@ -5,7 +5,7 @@ export const gridX=(i:number)=>(i-WALL_I)*DX;
 export const gridY=(j:number)=>(CENTER_J-j)*DX;
 const tank={minX:gridX(0)-DX/2,maxX:gridX(GRID_NX-1)+DX/2,minY:gridY(GRID_NY-1)-DX/2,maxY:gridY(0)+DX/2};
 const profile={minX:tank.maxX+.38,maxX:tank.maxX+2.45,minY:tank.minY,maxY:tank.maxY};
-export function rippleDiagramBounds(){return {minX:tank.minX-.52,maxX:profile.maxX+.35,minY:tank.minY-.7,maxY:tank.maxY+1.18};}
+export function rippleDiagramBounds(){return {minX:tank.minX-.52,maxX:profile.maxX+.35,minY:tank.minY-.7,maxY:tank.maxY+1.95};}
 type Tone='ink'|'axis'|'wall'|'sponge'|'source'|'screen'|'profile'|'medium'|'muted';
 type Mark={primitive:DiagramPrimitive;tone:Tone};
 const allLayers=new Set(['waveField','screenProfile']);
@@ -31,8 +31,8 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
       line(wallX-.18,yc+halfW,wallX+.18,yc+halfW,'source',true);
       line(wallX+sign*.12,yc-halfW,wallX+sign*.12,yc+halfW,'source');
     }
-    text(mid,tank.maxY+.95,'二维波动池 · 无效双缝请求','ink');
-    text(mid,tank.maxY+.32,'缝宽 '+g.requestedWidth+' 格 > 中心距 '+g.requestedSeparation+' 格 · 未启动求解','source');
+    text(mid,tank.maxY+1.45,'二维波动池 · 无效双缝请求','ink');
+    text(mid,tank.maxY+.60,'缝宽 '+g.requestedWidth+' 格 > 中心距 '+g.requestedSeparation+' 格 · 未启动求解','source');
     return out;
   }
   rect(gridX(SPONGE_CELLS)-DX/2,gridY(GRID_NY-SPONGE_CELLS-1)-DX/2,(GRID_NX-2*SPONGE_CELLS)*DX,(GRID_NY-2*SPONGE_CELLS)*DX,'sponge',true);
@@ -289,6 +289,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
     }
   }
   const stockDouble=stockDoubleSlitInk(p)||stockObstacleInk(p);
+  const invalidOverlap=!s.geometry.valid&&p.mode==='double-slit';
   const measuredLabels=p.mode==='single-slit'||stockRefractionInk(p)||stockDouble;
   const growth=singleSlitWideInkGrowth(v,measuredLabels||!s.geometry.valid&&p.mode==='double-slit'?'single-slit':p.mode);
   const labels:CanvasLabel[]=[];
@@ -323,7 +324,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
         compactProfileNotes.push({text:q.text,y:unit?unitY:a.y,unit});continue;
       }
       labels.push({id:measuredLabels&&q.text.startsWith('200 × 150 网格 ·')?'w02-grid-metadata':'w02-'+i,
-        x:a.x,y:a.y,text:q.text,color,font:`${bold?'bold ':''}${px}px system-ui`,...(growth?{height:px+3}:{})});}
+        x:a.x,y:a.y,text:q.text,color,font:`${bold?'bold ':''}${px}px system-ui`,...(invalidOverlap?{height:Math.max(16,px+3)}:growth?{height:px+3}:{})});}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.setLineDash(q.dashed?[5,5]:[]);if(q.hatch)ctx.fillRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));ctx.setLineDash([]);}
     else if(q.kind==='line'){
       const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);

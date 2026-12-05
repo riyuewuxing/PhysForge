@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {createWorldMapper,resolvePluginParams,type Viewport} from '@physforge/sim-sdk';
+import {createWorldMapper,resolveLabelBoxes,resolvePluginParams,type Viewport} from '@physforge/sim-sdk';
 import {wave2dRippleFdtdPlugin} from './plugin.js';
 import {createInitialState,stepWaveFdtd,DX,SPONGE_CELLS,WALL_I} from './engine.js';
 import {gridX,gridY,screenProfilePoints,rippleScene,fitRippleViewport,rippleBoundsFit,rippleDiagramBounds,fitSingleSlitLegend,rippleColor,renderRipple} from './diagram.js';
@@ -21,6 +21,7 @@ describe('W02 physical screen and mask mapping',()=>{
     expect(halted.nextState.t).toBe(0);
 
     const marks=rippleScene(initial,q),wallX=gridX(WALL_I),halfSeparation=g.requestedSeparation*DX/2,halfWidth=g.requestedWidth*DX/2;
+    const invalidMarks=marks.filter(({primitive})=>primitive.kind==='text');
     const invalidTexts=marks.flatMap(({primitive})=>primitive.kind==='text'?[primitive]:[]);
     const tankTop=gridY(0)+DX/2;
     expect(invalidTexts.map(({text})=>text)).toEqual([
@@ -28,6 +29,19 @@ describe('W02 physical screen and mask mapping',()=>{
       '缝宽 20 格 > 中心距 14 格 · 未启动求解'
     ]);
     expect(invalidTexts.every(({y})=>y>tankTop)).toBe(true);
+    const mobile:Viewport={width:342,height:756,dpr:1,scale:1,offsetX:0,offsetY:0};
+    const mobileSafe={left:30,right:316,top:28,bottom:519},mobileView=fitRippleViewport(mobile,mobileSafe)!;
+    const mobileMapper=createWorldMapper(mobileView);
+    const labelBoxes=invalidMarks.map(({primitive,tone},index)=>{
+      if(primitive.kind!=='text')throw new Error('invalid overlap status must remain text');
+      const point=mobileMapper.toScreen(primitive.x,primitive.y),font=tone==='ink'?'bold 13px system-ui':'11px system-ui';
+      return {id:'invalid-'+index,x:point.x,y:point.y,text:primitive.text,color:'#fff',font,height:16};
+    });
+    const resolved=resolveLabelBoxes(labelBoxes,(text,font)=>[...text].length*Number.parseFloat(font!.match(/([0-9.]+)px/)![1]!)*.9,342,756);
+    const status=resolved.find(({text})=>text.includes('未启动求解'))!;
+    const mobileTankTop=mobileMapper.toScreen(0,tankTop).y;
+    expect(status.y+status.height/2).toBeLessThan(mobileTankTop);
+    expect(resolved[0]!.y+resolved[0]!.height/2).toBeLessThan(status.y-status.height/2);
     const wall=marks.filter(({tone,primitive})=>tone==='wall'&&primitive.kind==='line');
     expect(wall).toHaveLength(1);
     expect(wall[0]!.primitive).toMatchObject({kind:'line',x1:wallX,x2:wallX,dashed:true});
