@@ -1,0 +1,44 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "exp-mechanics-error-lab",
+  "preset": "af-heavy-hanger-bend",
+  "prior": "ac20dbd1f04432c4b886b6af73a0096d32d081e3",
+  "modelBlobs": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "sha": "8f5965f88bed36a2116a534efab5455ac8b209b9"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/geometry.ts",
+      "sha": "79829e2931957851c6eac32643de1760d43f37c1"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/heavyHangerLesson.ts",
+      "sha": "bc01a958990c134214bd88272c695e9e078b2582"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/heavyHangerLesson.test.ts",
+      "sha": "1ed7ce1b7b02098e4fd41b11ba9fa4276ba6062e"
+    }
+  ],
+  "sourceStory": "8bd6b1d560ead527901f29675ca44248f4ffb896",
+  "agentReceipt": "https://github.com/riyuewuxing/PhysForge/blob/d1b1a151fdfc091094b7f28074aa7e46958acc8d/simulations/exp-mechanics-error-lab/V4_X01_HEAVY_HANGER_LUNA_A_RECEIPT.md",
+  "artifacts": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47475008716/artifacts/15913910823",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47475377638/artifacts/15913821225",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47475489898/artifacts/15913432614",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47475602052/artifacts/15913621979"
+  ],
+  "gates": {
+    "A": "Applied illustrative force F=mg, full accumulated inertia M+m, zero tilt/friction in classroom preset, not a real equipment statement.",
+    "B": "True Story3 1024/1920/UHD bodies 285.45/899.76/2280.85px and 12/12/16.14px minimum tape numerals. True final ordinary1024 has 5px row,3.1368px ruler and13.6294px paper clearance, no side panel intersection.",
+    "C": "Exact a=F/(M+F/g), small-m limit 1/M=2.50 kg⁻¹ and independent six-point empirical OLS k=1.047261... separated, neither improperly used to infer mass; six measurements/two curves unchanged.",
+    "D": "Seven real discrete simulated tape observations at t=0..0.6s, native step clock verified separately; no new point inferred from moving host clock.",
+    "E": "True .2→.5→0→.2 control, at .5kg a≈5.444 not 12.25 and tension≈2.178 not 4.9 in the ideal textbook model.",
+    "F": "Native ruler0→4→0 shifts readings but no geometry fit/dots; layer and screenshot restored; native actual SVG on final text layout without physics or output change.",
+    "G": "True offline files at 1024/1280; 1024 concavity 11.893px on 66.718px high graph 17.826%; true ruler 12px, no external HTTP. Original absolute-pixel probe red retained and separate geometric witness measured on exact artifacts."
+  },
+  "limits": [
+    "No projector/device/fontless qualification, no global L3 or publication."
+  ]
+}
