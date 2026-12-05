@@ -1,5 +1,5 @@
 {
-  "status": "ISOLATED_SCOPE_READY_NO_PRODUCT_CHANGE",
+  "status": "STOPPED",
   "base": "8a06c27611fed496e0e86027c5ef6eae22327d45",
   "branch": "cloud/v4-dot-luna-a-m11-forced-resonance-peak",
   "model": "mech-shm-resonance/forced-resonance-peak",
@@ -32,9 +32,25 @@
   ],
   "scope": "only actual stock linear-reference-versus-nonlinear finite-window, relied-upon controls, real generated Story4, worksheets and file; root owns shared and all other presets; no local device/main/Work/deploy/ledger",
   "open": [
-    "actual native drive slider precision/mapping",
-    "genuine continuous bounded clip and actual finite later window; signed instantaneous/cumulative drive and heat",
-    "native resonance curve, distinction between analytic response and actual",
-    "actual Story4, worksheet and file-origin"
-  ]
+    "Root-owned shared Story4 and true current Web three-clock/range gate, separately produced",
+    "Standalone world-scale theory card typography remains too small for visual acceptance, despite verified actual file controls/playback",
+    "Custom forced SVG not covered; exact preset-only file",
+    "Unclaimed hardware/BYOK/system-fontless and any generic F interaction with only dependency-based prior proof"
+  ],
+  "strictLedgerAdmission": false,
+  "stoppedScope": "M11 exact stock forced-resonance-peak only; do not start another package unless assigned",
+  "initialRecovery": "d67c5dca8915aafa416acfdbdfe575354293002e",
+  "finalModelProduct": "2587a524b9feab95980dfe01d4706aafd3640b79",
+  "candidateRunSource": "05aa128ba3893777eace585f9325220432337ffb",
+  "originalBeforeCommit": "3385b764039107ab6d1b0edb07c5d5eb47b1afb3",
+  "action": {
+    "run": 47467974049,
+    "job": 145509375613,
+    "raw": 15910416562,
+    "status": "completed",
+    "conclusion": "success",
+    "independentReadback": "five real web/svg/file scoped witnesses read, 13-entry CRC verified and actual visual crop checked"
+  },
+  "readback": "r2-native-readback.json",
+  "receipt": "../../V4_M11_FORCED_PEAK_LUNA_A_RECEIPT.md"
 }

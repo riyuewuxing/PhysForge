@@ -1,0 +1,926 @@
+{
+  "archive": {
+    "bytes": 3883031,
+    "sha256": "d66c9e83babe767ac265b7d80fa3ca8b8a7a0dc63cf269772968354cee67d838",
+    "entries": 13,
+    "crc": "all OK"
+  },
+  "files": {
+    "41-actual-forced-start-positive-worksheet-native.png": [
+      15716,
+      "2ec01cc84bda9d4d68a3d7e1b4f94496ed8eaf2354627a955b00247ac5d4719b",
+      [
+        780,
+        440
+      ]
+    ],
+    "41-actual-forced-start-positive-worksheet.svg": [
+      1817,
+      "de8916c062f4de0ee5fa12ca05b6e74cb343ba50fb52e9d1e29643faf2f2bfad",
+      null
+    ],
+    "42-actual-forced-t1-negative-worksheet-native.png": [
+      15750,
+      "87ee1376b10c14dc678a07ccb0bd6f3275a20f773361d8f1c82bd2ba6d5225c2",
+      [
+        780,
+        440
+      ]
+    ],
+    "42-actual-forced-t1-negative-worksheet.svg": [
+      1816,
+      "01870381333c3ff6ad94d025e0bd85ef29ebd9fa042d16db1ec3537ef37ccb56",
+      null
+    ],
+    "51-actual-1024-ordinary-ground.png": [
+      299423,
+      "8af8778efd2823ac6aae8b45cda396e0c62aa50784965fca439eb97cd3f29d39",
+      [
+        1024,
+        576
+      ]
+    ],
+    "52-actual-1280-ordinary-ground.png": [
+      417818,
+      "bd680ee452f81c7e8dff0ef59c1ab43547d9463d0cd38942f921d1987f3903f0",
+      [
+        1280,
+        720
+      ]
+    ],
+    "53-actual-UHD-direct-negative.png": [
+      1731939,
+      "19e6a4a567231a359699d5a0911199555e3243c5473fd44715551548a2c45251",
+      [
+        3840,
+        2160
+      ]
+    ],
+    "61-actual-file-origin-grid-3065.png": [
+      95038,
+      "8394c2dcf9ac0aa33d2d56c903334a4eae922d553125e856e36760740daaee38",
+      [
+        1280,
+        800
+      ]
+    ],
+    "62-actual-file-origin-grid-3070.png": [
+      95174,
+      "76a6bcb2cbf52323e57546d1eb6220cd4d3e0c467fbda636ec7c748eecafb57a",
+      [
+        1280,
+        800
+      ]
+    ],
+    "63-actual-file-origin-grid-restored.png": [
+      95372,
+      "177231341dc33929d5bb7f76d5d30c803c22dae0ef45bca86927fce12ad7c20c",
+      [
+        1280,
+        800
+      ]
+    ],
+    "forced-grid-real-file.html": [
+      2156948,
+      "0157b6a2d99603ac07f43e481e792b5b016bda6dd79d8fd25d23388629b8b3e6",
+      null
+    ],
+    "report.json": [
+      84598,
+      "1bb9abe0d4356ae0f076e9e2decb7793c2c908d691c4e3f003d06ddcb818bde8",
+      null
+    ],
+    "scoped-vitest.log": [
+      1000,
+      "5ae370fc1eb077202d9d5230121f4b97efb04fb889b99d3793c296fb4f8cab29",
+      null
+    ]
+  },
+  "source": "05aa128ba3893777eace585f9325220432337ffb",
+  "dist": {
+    "files": 646,
+    "manifest": "cbfa6752289d1114e165eebb23a4c40866b90ba68aa3528e5934b5028f2abb61",
+    "index": "f22f8586857864eefe20f116581d0771768c671e1a9b61cef2e917d62b1cb2f5"
+  },
+  "status": "WITNESSES_READY_FOR_READBACK_NOT_STRICT",
+  "holds": [],
+  "blobs": {
+    "apps/web/src/components/SimulationStage.tsx": "987825dadc5ea6e5b5cb059fc20000f136658640",
+    "apps/web/src/components/RightControlPanel.tsx": "3a97d48080f0b3adea0d223694f6b2bcf2006755",
+    "packages/sim-sdk/src/index.ts": "b467cb46a46aecccc4bcfe5fcb9af49791b8ca55",
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": "358ee9a48874dc8ee5ce5271daa6a68259b26892",
+    "simulations/mech-spring-separation/classroomCompression.ts": "46d33b6f781990c8d23dbfd14c3d2b3f179924c2",
+    "simulations/mech-shm-resonance/engine.ts": "716bf8e8ee0c98ee42a2ca418c539185c7780699",
+    "simulations/mech-shm-resonance/plugin.ts": "5b269d32a532432aaef5389a423aa3a6a2dfd72e",
+    "simulations/mech-shm-resonance/presets.ts": "a8cd62d11ea7a31cc1c644fda5d01702c74907c4"
+  },
+  "browser": "158.0.8127.88",
+  "phases": {
+    "true-signed-worksheet": {
+      "name": "true-signed-worksheet",
+      "status": "WITNESS_RECORDED",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "outside": [],
+      "input": 146,
+      "start": {
+        "download": {
+          "name": "mech-shm-resonance-diagram.svg",
+          "file": "41-actual-forced-start-positive-worksheet.svg",
+          "bytes": 1817,
+          "sha256": "de8916c062f4de0ee5fa12ca05b6e74cb343ba50fb52e9d1e29643faf2f2bfad"
+        },
+        "native": {
+          "file": "41-actual-forced-start-positive-worksheet-native.png",
+          "bytes": 15716,
+          "sha256": "2ec01cc84bda9d4d68a3d7e1b4f94496ed8eaf2354627a955b00247ac5d4719b"
+        },
+        "ink": {
+          "text": [
+            {
+              "t": "实际摆角 θ = 2.000°",
+              "x": 443.0820007324219,
+              "y": 121.16499328613281,
+              "w": 126.65628051757812,
+              "h": 16
+            },
+            {
+              "t": "L = 1.0 m；ω₀ = 3.130 rad/s",
+              "x": 443.0820007324219,
+              "y": 150.39999389648438,
+              "w": 160.03128051757812,
+              "h": 15
+            },
+            {
+              "t": "驱动 ωd = 3.065 rad/s",
+              "x": 443.0820007324219,
+              "y": 178.63499450683594,
+              "w": 124.82815551757812,
+              "h": 15
+            },
+            {
+              "t": "线性特解 A = 0.287 rad（非实测）",
+              "x": 443.0820007324219,
+              "y": 206.87100219726562,
+              "w": 206.60940551757812,
+              "h": 15
+            }
+          ],
+          "lines": [
+            {
+              "p": [
+                237.529,
+                163.529,
+                373.059,
+                163.529
+              ],
+              "dash": null
+            },
+            {
+              "p": [
+                305.294,
+                163.529,
+                305.294,
+                299.059
+              ],
+              "dash": "5,4"
+            },
+            {
+              "p": [
+                305.294,
+                163.529,
+                309.236,
+                276.402
+              ],
+              "dash": null
+            }
+          ],
+          "arcs": [
+            "M 305.294 203.059 A 39.529 39.529 0 0 0 306.674 203.035"
+          ],
+          "circles": [
+            [
+              309.236,
+              276.402,
+              11.294
+            ]
+          ]
+        },
+        "proof": {
+          "shift": [
+            -14.706000000000017,
+            0
+          ],
+          "arcAngleRad": 0.03491720541795435,
+          "rodAngleRad": 0.03491001821305762,
+          "stateAngleRad": 0.03490658503988659,
+          "chordPx": 1.3802086798741657,
+          "readableClearancePx": 70.02300073242185,
+          "labelGapsPx": [
+            13.235000610351562,
+            13.235000610351562,
+            13.236007690429688
+          ]
+        },
+        "stateAngle": 0.03490658503988659
+      },
+      "later": {
+        "download": {
+          "name": "mech-shm-resonance-diagram.svg",
+          "file": "42-actual-forced-t1-negative-worksheet.svg",
+          "bytes": 1816,
+          "sha256": "01870381333c3ff6ad94d025e0bd85ef29ebd9fa042d16db1ec3537ef37ccb56"
+        },
+        "native": {
+          "file": "42-actual-forced-t1-negative-worksheet-native.png",
+          "bytes": 15750,
+          "sha256": "87ee1376b10c14dc678a07ccb0bd6f3275a20f773361d8f1c82bd2ba6d5225c2"
+        },
+        "ink": {
+          "text": [
+            {
+              "t": "实际摆角 θ = -1.338°",
+              "x": 443.0820007324219,
+              "y": 121.16499328613281,
+              "w": 131.64065551757812,
+              "h": 16
+            },
+            {
+              "t": "L = 1.0 m；ω₀ = 3.130 rad/s",
+              "x": 443.0820007324219,
+              "y": 150.39999389648438,
+              "w": 160.03128051757812,
+              "h": 15
+            },
+            {
+              "t": "驱动 ωd = 3.065 rad/s",
+              "x": 443.0820007324219,
+              "y": 178.63499450683594,
+              "w": 124.82815551757812,
+              "h": 15
+            },
+            {
+              "t": "线性特解 A = 0.287 rad（非实测）",
+              "x": 443.0820007324219,
+              "y": 206.87100219726562,
+              "w": 206.60940551757812,
+              "h": 15
+            }
+          ],
+          "lines": [
+            {
+              "p": [
+                237.529,
+                163.529,
+                373.059,
+                163.529
+              ],
+              "dash": null
+            },
+            {
+              "p": [
+                305.294,
+                163.529,
+                305.294,
+                299.059
+              ],
+              "dash": "5,4"
+            },
+            {
+              "p": [
+                305.294,
+                163.529,
+                302.657,
+                276.44
+              ],
+              "dash": null
+            }
+          ],
+          "arcs": [
+            "M 305.294 203.059 A 39.529 39.529 0 0 1 304.371 203.048"
+          ],
+          "circles": [
+            [
+              302.657,
+              276.44,
+              11.294
+            ]
+          ]
+        },
+        "proof": {
+          "shift": [
+            -14.706000000000017,
+            0
+          ],
+          "arcAngleRad": -0.023351608694475508,
+          "rodAngleRad": -0.02335043276771482,
+          "stateAngleRad": -0.02334848948155136,
+          "chordPx": 0.9230655448016696,
+          "readableClearancePx": 70.02300073242185,
+          "labelGapsPx": [
+            13.235000610351562,
+            13.235000610351562,
+            13.236007690429688
+          ]
+        },
+        "stateAngle": -0.02334848948155136
+      }
+    },
+    "ordinary-ground-1024": {
+      "name": "ordinary-ground-1024",
+      "status": "WITNESS_RECORDED",
+      "viewport": {
+        "width": 1024,
+        "height": 576
+      },
+      "metric": {
+        "w": 198,
+        "h": -92,
+        "rod": 107.71200000000002,
+        "cssMin": 11,
+        "inkPairMin": 5,
+        "clearanceFullSweepPx": 16.000001791992133,
+        "normalScale": 1,
+        "error": 5.684341886080802e-14,
+        "maxLabelToAxisPx": 0.73211669921875
+      },
+      "appMode": "studio",
+      "native": {
+        "file": "51-actual-1024-ordinary-ground.png",
+        "bytes": 299423,
+        "sha256": "8af8778efd2823ac6aae8b45cda396e0c62aa50784965fca439eb97cd3f29d39"
+      },
+      "errors": [],
+      "outside": [],
+      "input": 2,
+      "caption": {
+        "canvas": [
+          49,
+          49,
+          976,
+          528
+        ],
+        "rod": [
+          [
+            429.44,
+            242.88
+          ],
+          [
+            433.1990945888198,
+            350.52638475988084
+          ]
+        ],
+        "card": [
+          47.11103820800781,
+          205.18080139160156,
+          285.1110382080078,
+          389.18080139160156
+        ],
+        "text": [
+          {
+            "text": "线性理论幅频响应",
+            "px": 13,
+            "rect": [
+              57.11103820800781,
+              213.18080139160156,
+              161.11114501953125,
+              228.18080139160156
+            ]
+          },
+          {
+            "text": "A/rad",
+            "px": 11,
+            "rect": [
+              52.11103820800781,
+              233.18080139160156,
+              79.27488708496094,
+              244.18080139160156
+            ]
+          },
+          {
+            "text": "0.29",
+            "px": 11,
+            "rect": [
+              50.11103820800781,
+              249.18080139160156,
+              71.37892150878906,
+              257.18080139160156
+            ]
+          },
+          {
+            "text": "0",
+            "px": 11,
+            "rect": [
+              68.11103820800781,
+              345.18080139160156,
+              74.11103820800781,
+              353.18080139160156
+            ]
+          },
+          {
+            "text": "6.3 ω/(rad/s)",
+            "px": 11,
+            "rect": [
+              213.5855255126953,
+              344.18080139160156,
+              277.39306640625,
+              356.18080139160156
+            ]
+          },
+          {
+            "text": "ω峰=3.065 rad/s",
+            "px": 11,
+            "rect": [
+              57.11103820800781,
+              364.18080139160156,
+              139.05545043945312,
+              376.18080139160156
+            ]
+          }
+        ],
+        "axes": [
+          [
+            72.11103820800781,
+            248.18080139160156
+          ],
+          [
+            72.11103820800781,
+            340.18080139160156
+          ],
+          [
+            270.1110382080078,
+            340.18080139160156
+          ]
+        ],
+        "marker": [
+          169.0397934583862,
+          248.18080494560684
+        ]
+      }
+    },
+    "ordinary-ground-1280": {
+      "name": "ordinary-ground-1280",
+      "status": "WITNESS_RECORDED",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "metric": {
+        "w": 198,
+        "h": -92,
+        "rod": 137.08800000000005,
+        "cssMin": 11,
+        "inkPairMin": 5,
+        "clearanceFullSweepPx": 15.9999966210936,
+        "normalScale": 1,
+        "error": 1.1368683772161603e-13,
+        "maxLabelToAxisPx": 0.73211669921875
+      },
+      "appMode": "studio",
+      "native": {
+        "file": "52-actual-1280-ordinary-ground.png",
+        "bytes": 417818,
+        "sha256": "bd680ee452f81c7e8dff0ef59c1ab43547d9463d0cd38942f921d1987f3903f0"
+      },
+      "errors": [],
+      "outside": [],
+      "input": 2,
+      "caption": {
+        "canvas": [
+          49,
+          49,
+          1232,
+          672
+        ],
+        "rod": [
+          [
+            542.0799999999999,
+            309.12
+          ],
+          [
+            546.8643022039524,
+            446.12448969439384
+          ]
+        ],
+        "card": [
+          128.02496337890625,
+          261.1391906738281,
+          366.02496337890625,
+          445.1391906738281
+        ],
+        "text": [
+          {
+            "text": "线性理论幅频响应",
+            "px": 13,
+            "rect": [
+              138.02496337890625,
+              269.1391906738281,
+              242.0250701904297,
+              284.1391906738281
+            ]
+          },
+          {
+            "text": "A/rad",
+            "px": 11,
+            "rect": [
+              133.02496337890625,
+              289.1391906738281,
+              160.18881225585938,
+              300.1391906738281
+            ]
+          },
+          {
+            "text": "0.29",
+            "px": 11,
+            "rect": [
+              131.02496337890625,
+              305.1391906738281,
+              152.2928466796875,
+              313.1391906738281
+            ]
+          },
+          {
+            "text": "0",
+            "px": 11,
+            "rect": [
+              149.02496337890625,
+              401.1391906738281,
+              155.02496337890625,
+              409.1391906738281
+            ]
+          },
+          {
+            "text": "6.3 ω/(rad/s)",
+            "px": 11,
+            "rect": [
+              294.49945068359375,
+              400.1391906738281,
+              358.30699157714844,
+              412.1391906738281
+            ]
+          },
+          {
+            "text": "ω峰=3.065 rad/s",
+            "px": 11,
+            "rect": [
+              138.02496337890625,
+              420.1391906738281,
+              219.96937561035156,
+              432.1391906738281
+            ]
+          }
+        ],
+        "axes": [
+          [
+            153.02496337890625,
+            304.1391906738281
+          ],
+          [
+            153.02496337890625,
+            396.1391906738281
+          ],
+          [
+            351.02496337890625,
+            396.1391906738281
+          ]
+        ],
+        "marker": [
+          249.95371862928462,
+          304.1391942278334
+        ]
+      }
+    },
+    "direct-UHD-unmodified-negative": {
+      "name": "direct-UHD-unmodified-negative",
+      "status": "WITNESS_RECORDED",
+      "viewport": {
+        "width": 3840,
+        "height": 2160
+      },
+      "metric": {
+        "w": 694.9419493675232,
+        "h": -322.9023199081421,
+        "rod": 795.5564345991562,
+        "cssMin": 38.60788607597351,
+        "inkPairMin": 17.549039125442505,
+        "clearanceFullSweepPx": 147.11128326005542,
+        "normalScale": 3.509807825088501,
+        "error": 2.2737367544323206e-13,
+        "maxLabelToAxisPx": 2.569588919795933
+      },
+      "appMode": "stage",
+      "native": {
+        "file": "53-actual-UHD-direct-negative.png",
+        "bytes": 1731939,
+        "sha256": "19e6a4a567231a359699d5a0911199555e3243c5473fd44715551548a2c45251"
+      },
+      "errors": [],
+      "outside": [],
+      "input": 5,
+      "caption": {
+        "canvas": [
+          1,
+          1,
+          3840,
+          2160
+        ],
+        "rod": [
+          [
+            1974.368769778481,
+            1053.5461497890296
+          ],
+          [
+            2002.1332889444277,
+            1848.6179529034434
+          ]
+        ],
+        "card": [
+          120.72227478027344,
+          775.1013793945312,
+          956.0565371513367,
+          1420.9060192108154
+        ],
+        "text": [
+          {
+            "text": "线性理论幅频响应",
+            "px": 45.62750172615051,
+            "rect": [
+              155.82035303115845,
+              803.1798419952393,
+              520.8407417282833,
+              855.8269593715668
+            ]
+          },
+          {
+            "text": "A/rad",
+            "px": 38.60788607597351,
+            "rect": [
+              138.27131390571594,
+              873.3759984970093,
+              233.6112032535675,
+              911.9838845729828
+            ]
+          },
+          {
+            "text": "0.29",
+            "px": 38.60788607597351,
+            "rect": [
+              131.25169825553894,
+              929.5329236984253,
+              205.89788148769003,
+              957.6113862991333
+            ]
+          },
+          {
+            "text": "0",
+            "px": 38.60788607597351,
+            "rect": [
+              194.42823910713196,
+              1266.4744749069214,
+              215.48708605766296,
+              1294.5529375076294
+            ]
+          },
+          {
+            "text": "6.3 ω/(rad/s)",
+            "px": 38.60788607597351,
+            "rect": [
+              705.0157329998619,
+              1262.9646670818329,
+              928.9679393277147,
+              1305.082360982895
+            ]
+          },
+          {
+            "text": "ω峰=3.065 rad/s",
+            "px": 38.60788607597351,
+            "rect": [
+              155.82035303115845,
+              1333.160823583603,
+              443.4294923033631,
+              1375.278517484665
+            ]
+          }
+        ],
+        "axes": [
+          [
+            208.46747040748596,
+            926.0231158733368
+          ],
+          [
+            208.46747040748596,
+            1248.9254357814789
+          ],
+          [
+            903.4094197750092,
+            1248.9254357814789
+          ]
+        ],
+        "marker": [
+          548.6687740613522,
+          926.0231283472124
+        ]
+      }
+    },
+    "true-file-origin-schema-grid-only": {
+      "name": "true-file-origin-schema-grid-only",
+      "status": "WITNESS_RECORDED",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": {
+        "file": "forced-grid-real-file.html",
+        "bytes": 2156948,
+        "sha256": "0157b6a2d99603ac07f43e481e792b5b016bda6dd79d8fd25d23388629b8b3e6",
+        "sceneSha256": "c8d8a944034b5eef6115f90f16a4b4174423f08b46715840c6a5f251a91bc2d3"
+      },
+      "errors": [],
+      "outside": [],
+      "input": [
+        [
+          "keydown",
+          "sf-param-driveOmega",
+          true,
+          "ArrowRight"
+        ],
+        [
+          "input",
+          "sf-param-driveOmega",
+          true,
+          null
+        ],
+        [
+          "change",
+          "sf-param-driveOmega",
+          true,
+          null
+        ],
+        [
+          "keydown",
+          "sf-param-driveOmega",
+          true,
+          "ArrowLeft"
+        ],
+        [
+          "input",
+          "sf-param-driveOmega",
+          true,
+          null
+        ],
+        [
+          "change",
+          "sf-param-driveOmega",
+          true,
+          null
+        ]
+      ],
+      "before": {
+        "attr": "3.065",
+        "value": "3.065",
+        "n": 3.065,
+        "step": "0.005",
+        "min": "0.5",
+        "max": "8",
+        "text": "驱动角频率 ωd3.065 rad/s",
+        "disabled": false,
+        "physical": 3.065,
+        "t": 0,
+        "image": null
+      },
+      "higher": {
+        "attr": "3.07",
+        "value": "3.07",
+        "n": 3.07,
+        "step": "0.005",
+        "min": "0.5",
+        "max": "8",
+        "text": "驱动角频率 ωd3.07 rad/s",
+        "disabled": false,
+        "physical": 3.07,
+        "t": 0,
+        "image": {
+          "file": "62-actual-file-origin-grid-3070.png",
+          "bytes": 95174,
+          "sha256": "76a6bcb2cbf52323e57546d1eb6220cd4d3e0c467fbda636ec7c748eecafb57a"
+        }
+      },
+      "restored": {
+        "attr": "3.065",
+        "value": "3.065",
+        "n": 3.065,
+        "step": "0.005",
+        "min": "0.5",
+        "max": "8",
+        "text": "驱动角频率 ωd3.065 rad/s",
+        "disabled": false,
+        "physical": 3.065,
+        "t": 0,
+        "image": {
+          "file": "63-actual-file-origin-grid-restored.png",
+          "bytes": 95372,
+          "sha256": "177231341dc33929d5bb7f76d5d30c803c22dae0ef45bca86927fce12ad7c20c"
+        }
+      }
+    }
+  },
+  "vitest": "\n\u001b[1m\u001b[30m\u001b[46m RUN \u001b[49m\u001b[39m\u001b[22m \u001b[36mv5.1.1 \u001b[39m\u001b[90m/home/runner/work/PhysForge/PhysForge\u001b[39m\n\n \u001b[32m✓\u001b[39m simulations/mech-shm-resonance/forcedPeakPrint.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m simulations/mech-shm-resonance/zeroPrint.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 19\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m simulations/mech-shm-resonance/dampedPrint.test.ts \u001b[2m(\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 18\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m simulations/mech-shm-resonance/engine.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 275\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m simulations/mech-shm-resonance/v4ForcedStockProofOriginal.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 50\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m21 passed\u001b[39m\u001b[22m\u001b[90m (21)\u001b[39m\n\u001b[2m   Start at \u001b[22m 02:31:07\n\u001b[2m   Duration \u001b[22m 739ms\u001b[2m (transform 52%, tests 29%, import 17%, worker 2%)\u001b[22m\n\n",
+  "retained": [
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/positive-start.svg",
+      "gitBlob": "1633b56fa74864bf9a2fe1a2b556a9b6665b69fd",
+      "sha256": "de8916c062f4de0ee5fa12ca05b6e74cb343ba50fb52e9d1e29643faf2f2bfad",
+      "bytes": 1817
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/negative-t1.svg",
+      "gitBlob": "09c8d9aa89a5de27fd44947155171e3d9453169d",
+      "sha256": "01870381333c3ff6ad94d025e0bd85ef29ebd9fa042d16db1ec3537ef37ccb56",
+      "bytes": 1816
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/positive-start-native.png",
+      "gitBlob": "34c1b97989a32e5ed3ee735a83084fb40bb1ea48",
+      "sha256": "2ec01cc84bda9d4d68a3d7e1b4f94496ed8eaf2354627a955b00247ac5d4719b",
+      "bytes": 15716
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/negative-t1-native.png",
+      "gitBlob": "c91e13e8e76083042de85c01d70a5b9dbc67eeca",
+      "sha256": "87ee1376b10c14dc678a07ccb0bd6f3275a20f773361d8f1c82bd2ba6d5225c2",
+      "bytes": 15750
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/ordinary-1024.png",
+      "gitBlob": "7cb13cb496c530bcc0aed9da42a3fad52ad76fa1",
+      "sha256": "8af8778efd2823ac6aae8b45cda396e0c62aa50784965fca439eb97cd3f29d39",
+      "bytes": 299423
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/ordinary-1280.png",
+      "gitBlob": "923fce3019b8232a7456b5af42ba7d7a4d7ff12a",
+      "sha256": "bd680ee452f81c7e8dff0ef59c1ab43547d9463d0cd38942f921d1987f3903f0",
+      "bytes": 417818
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/file-stock-3065.png",
+      "gitBlob": "7b4a984036697d81943df145e12a6615771023ba",
+      "sha256": "8394c2dcf9ac0aa33d2d56c903334a4eae922d553125e856e36760740daaee38",
+      "bytes": 95038
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/file-arrow-3070.png",
+      "gitBlob": "807178eb7fed28a537e701f557c891588aae726c",
+      "sha256": "76a6bcb2cbf52323e57546d1eb6220cd4d3e0c467fbda636ec7c748eecafb57a",
+      "bytes": 95174
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/file-restored-3065.png",
+      "gitBlob": "e21847d2807bd179401a70b4b6cc0b17340e2845",
+      "sha256": "177231341dc33929d5bb7f76d5d30c803c22dae0ef45bca86927fce12ad7c20c",
+      "bytes": 95372
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/forced-resonance-peak/r2-original/scoped-vitest.log",
+      "gitBlob": "e33d9b4de87a670bcbae7d21949407d1e57268d0",
+      "sha256": "5ae370fc1eb077202d9d5230121f4b97efb04fb889b99d3793c296fb4f8cab29",
+      "bytes": 1000
+    }
+  ],
+  "sourceCandidate": "2587a524b9feab95980dfe01d4706aafd3640b79",
+  "workflow": 47467974049,
+  "job": 145509375613,
+  "artifact": 15910416562,
+  "sealedDistArtifact": 15909129873,
+  "sealedDistZipSHA256": "56e79bd13a1f53ee3dda6cff62edb3fccf6ece1a571c9dc3edb625e5a9c996c6",
+  "formerDirectUhd": {
+    "workflow": 47466513476,
+    "artifact": 15909147792,
+    "rawSha256": "19e6a4a567231a359699d5a0911199555e3243c5473fd44715551548a2c45251",
+    "byteIdentical": true
+  },
+  "humanVisual": {
+    "scope": "same raw originals, viewed as overall contact and at native scale around original changes; not inferred from CI",
+    "compact": "Both office card and all reading/math axes visible. 1024 scope backing touches about 2–3 px at the outer card's bottom-right arc, below scale/frequency labels, without covering any caption/plot stroke.",
+    "uhd": "Native theory endpoints and physical rig readable; complete image is byte-exact to the previous direct fullscreen.",
+    "worksheets": "Native start and signed one-second worksheets read as physical angle; short angular arcs open to the physical rod, with no overlapping glyphs or schematic.",
+    "file": "Genuine 1280x800 standalone numeric field is readable and functional; the legacy world-anchored theory card remains very small at native size in this host, not covered by the ordinary Ground web fix.",
+    "priorMotionReviewed": [
+      "raw/0000.jpg",
+      "raw/0020.jpg",
+      "raw/0040.jpg",
+      "raw/0080.jpg",
+      "raw/0100.jpg",
+      "raw/0160.jpg"
+    ]
+  },
+  "holdsForStrict": [
+    "Only native ordinary web theory typography accepted here; no shared Story4/live chart publication proof is claimed by this packet.",
+    "The standalone theory card remains scaled down visually, even though its range and playback behave correctly; no fontless/hardware claim.",
+    "Only exact stock printing corrected; generic custom SVG angular path not fixed.",
+    "Common non-targeted workbench reference frame, pan/zoom and measuring/ruler paths are not newly certified by this packet; apply existing lineage only if demonstrated."
+  ]
+}
