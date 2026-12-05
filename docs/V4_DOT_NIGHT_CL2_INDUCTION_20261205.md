@@ -61,10 +61,10 @@ G 为精确产品+审计 SHA+run/artifact/hash/expiry，公开原图、适用 We
 
 - 98/98 scoped cases：七 stock × 12 尺寸/主题的工作台、真实直接全屏和 generated Story，再加七套互动和真断网文件。307原PNG、389实际绘制时刻、7次真实SVG下载、7份断网HTML真实启动/单步/复位、3原生WebM；目标 `engine.test.ts` 确认实际发现10断言且全通过。
 - 补齐原始 stock 中性而非旧调整 β：真实 η=0、β=0，114 个绘制时刻，读到 eventCount=1 和 t=1.732050807569792 s；前后真实帧括号 1.7291666666666619..1.7458333333333285 s，独立几何值 1.7320508075688776 s，速度仍（0, −0.6）m/s，电功不冒充有值。域外案真实到 t≈0.816667，实际观测点 B=0 而 E 仍有量；通过老师手柄 R=0.8→1.0 的真实按下/拖动，以及随动/地面参考系可见变化且物理 state 不变。纯磁场 case 无假感生箭头；整/槽及零阻尼保留实际机制和两组图形，没有设备性能推断。
-- 通过实际两相邻示波通道转换、停住时三个数据面实际同刻、uPlot Canvas 数字秒轴墨迹、纵轴单位归属、实际公式末行或本人已可见确认、真实图层像素开/关恢复。方向与能量对照仅限库存教学状态，旧源已锁定依赖的更长物理时序未机械重做。
+- 通过实际两相邻示波通道转换、停住时三个数据面实际同刻、uPlot Canvas 数字秒轴墨迹、纵轴单位归属、实际公式末行由滚动触达或由真实 DOM 度量确认原已全可见、真实图层像素开/关恢复。方向与能量对照仅限库存教学状态，旧源已锁定依赖的更长物理时序未机械重做。
 
 ## STOPPED 与 Sol 接手边界
 
 - 15个分配 stock 均有当前产品的实际证据。210/210独立 scoped cases、20真正发现且通过的目标断言、663原PNG、744实际不同绘制状态、15真实SVG、15真断网HTML、7原生WebM。PNG与 sample 并非一一对应，也不把绘制样本当编码帧数。以上报告 ID、SHA、expiry 由 GitHub 索引/作业日志回读；未宣称另验全 ZIP 每字节或逐图目测。
-- 所有只写四个独立路径：`scripts/v4-dot-overnight-cl2-induction.mjs`、`.github/workflows/v4-dot-overnight-cl2-induction.yml`、`LUNA_CL2_NIGHT_RUN_STATE.json` 和本报告。仅同一 CL1 封存 dist，零重复 Web build，目标文件切片按需构建，无生产代码、引擎、共享件、strict ledger、旧 CL2、CL4 或其它 lane 改动；无用户设备、私库、部署、main 或发布。未发现确证的本线低风险产品障碍，无必要为消耗额度重复有效证据。
+- 全线仅写四个独立路径：`scripts/v4-dot-overnight-cl2-induction.mjs`、`.github/workflows/v4-dot-overnight-cl2-induction.yml`、`LUNA_CL2_NIGHT_RUN_STATE.json` 和本报告。仅同一 CL1 封存 dist，零重复 Web build，目标文件切片按需构建，无生产代码、引擎、共享件、strict ledger、旧 CL2、CL4 或其它 lane 改动；无用户设备、私库、部署、main 或发布。未发现确证的本线低风险产品障碍，无必要为消耗额度重复有效证据。
 - 正式严格台账保留原来 15 个未签；独立原图目审、科学终仲、无系统 CJK 环境、真实设备、BYOK 及 L3 不在本线。Sol 可直接按原 artifact 清单与最新产品差异审核，无需重跑已有效的机械检查。
