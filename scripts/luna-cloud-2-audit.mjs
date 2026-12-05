@@ -198,6 +198,10 @@ async function auditInteractions(page, model, ids) {
   const result = { code: model.code, model: model.id, viewport: '1920x1080', parameterDrag: null, manualPanZoom: null, playback: null, lateScreenshot: null, issues: [] };
   try {
     await openPanel(page);
+    const preset = page.getByTestId('preset-select');
+    await preset.selectOption(ids[0]);
+    await page.waitForFunction((id) => document.querySelector('[data-testid="preset-select"]')?.value === id, ids[0], { timeout: 5000 });
+    await frames(page);
     const sliders = await page.locator('[data-testid^="param-slider-"]').evaluateAll((nodes) => nodes
       .filter((n) => n instanceof HTMLInputElement && n.type === 'range' && !n.disabled)
       .map((n) => ({ id: n.dataset.testid ?? '', key: n.id.replace(/^param-/, ''), min: n.min, max: n.max, value: n.value })));
@@ -234,7 +238,6 @@ async function auditInteractions(page, model, ids) {
     assert.ok(afterCanvas && afterCanvas.hash !== beforeCanvas.hash, 'parameter drag did not repaint canvas');
     result.parameterDrag.screenshot = await screenshot(page, model.code + '_' + slug(ids[0]) + '_1920x1080_studio-after-drag.png');
 
-    const preset = page.getByTestId('preset-select');
     await preset.selectOption(ids[1] ?? ids[0]);
     await frames(page);
     await preset.selectOption(ids[0]);
