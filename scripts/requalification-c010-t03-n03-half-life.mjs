@@ -262,15 +262,17 @@ try {
     report.images.push({ file, bytes: bytes.length, sha256: sha256(bytes), view, viewport: VIEW, state });
   }
 
-  async function takeSteps(steps) {
+  async function takeSteps(steps, variantHalfLife = null) {
     // Await each canvas paint from a real enabled 前移 button click. A fixed
     // simulated time is asserted outside this context, never assigned here.
-    return page.evaluate(async ({ steps, preset, marker }) => {
+    return page.evaluate(async ({ steps, preset, marker, variantHalfLife }) => {
       const element = document.querySelector('[data-testid=simulation-canvas]');
       const advance = document.querySelector('[data-testid=topbar] [data-testid=btn-step]');
       const playback = document.querySelector('[data-testid=topbar] [data-testid=btn-play-pause]');
       const selector = document.querySelector('[data-testid=preset-select]');
-      if (!element || !advance || advance.disabled || selector?.value !== preset ||
+      const start=window.__pfHalfLifeRead();
+      const validPreset=variantHalfLife===null?selector?.value===preset:start?.halfLifeS===variantHalfLife&&start?.seed===20261122&&start?.nucleiCountN0===1600;
+      if (!element || !advance || advance.disabled || !validPreset ||
           playback?.getAttribute('aria-label') !== '运行') throw Error('The approved paused preset/step control is not available.');
       const frames = [];
       for (let i = 0; i < steps; i++) {
@@ -298,7 +300,7 @@ try {
         frames.push(after);
       }
       return frames;
-    }, { steps, preset: CASE.preset, marker: CASE.marker });
+    }, { steps, preset: CASE.preset, marker: CASE.marker, variantHalfLife });
   }
 
   async function recordSteps(trace, steps) {
@@ -413,7 +415,7 @@ try {
   await page.waitForFunction(()=>window.__pfHalfLifeRead()?.halfLifeS===2.5&&window.__pfHalfLifeRead()?.t===0);
   const changed=await read();assert.equal(changed.remainingCount,1600);
   assert.equal(changed.seed,CASE.seed);
-  const changedFrames=await takeSteps(150);
+  const changedFrames=await takeSteps(150,2.5);
   for(const state of changedFrames){
     assert.equal(state.halfLifeS,2.5);assert.equal(state.remainingCount,independentCount(state));
     close(state.expectedRemainingCount,state.nucleiCountN0*2**(-state.t/state.halfLifeS),TOL.expectationCounts,'changed lifetime independent mean');
@@ -423,7 +425,7 @@ try {
   assert.equal(changedEnd.remainingCount,786);
   report.changedHalfLife={initial:changed,frames:changedFrames,end:changedEnd,readouts:await studioReadouts(changedEnd)};
   await capture('changed-half-life-studio',changedEnd,'studio');
-  await half.focus();await half.press('ArrowLeft');await waitZero();
+  await test('preset-select').selectOption(CASE.preset);await waitZero();
   assert.deepEqual(await read(),initial);
   // Continuous playback from reset; read all distinct painted frames, and
   // check both count channels against the independent threshold at every frame.
