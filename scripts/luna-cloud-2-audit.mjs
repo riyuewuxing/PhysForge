@@ -186,6 +186,12 @@ async function auditPreset(page, model, env, id, label, ids, external) {
     const base = model.code + '_' + slug(id) + '_' + env.tag + '_studio';
     row.screenshot = await screenshot(page, base + '.png');
     if (env.dpr === 2) row.cssScaleScreenshot = await screenshot(page, base + '_css-scale.png', true);
+    if (model.code === 'W01' && env.tag === '1024x571' && [
+      'transverse-slope-rule', 'standing-wave-nodes', 'interference-in-phase',
+      'doppler-moving-source', 'supersonic-mach-cone', 'doppler-sonic-boundary'
+    ].includes(id)) {
+      await emitReviewImage(page, model.code + ' ' + id + ' formula card ' + env.tag);
+    }
     if (env.dpr === 2 && (model.code === 'W01' || model.code === 'W02' || model.code === 'E07' || model.code === 'E08')) {
       await emitReviewImage(page, model.code + ' ' + id + ' studio ' + env.tag);
     }

@@ -39,6 +39,7 @@ describe('W01 live and substituted equation layout',()=>{
     expect(retarded?.latex).toContain('\\Delta y=y_P-y_S(\\tau)');
     expect(retarded?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
     expect(retarded?.latex).toContain('d(\\tau)\\ge0');
+    expect(retarded?.latex).toContain('\\tau\\ge0');
     expect(retarded?.latex).toContain('\\tau\\le t');
     expect(retarded?.substitutedLatex).toContain('N_{\\rm branch}');
     expect(doppler?.latex).toContain('\\beta&<1');
@@ -51,6 +52,7 @@ describe('W01 live and substituted equation layout',()=>{
     expect(live?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
     expect(sonic?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
     expect(sonic?.latex).toContain('d(\\tau)\\ge0');
+    expect(sonic?.latex).toContain('\\tau\\ge0');
     expect(sonic?.latex).toContain('\\beta=1');
   });
 
