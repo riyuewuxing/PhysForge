@@ -1,0 +1,4 @@
+product=83d5d1e797f0b2bdea6da2a3b7655faaa16115a9
+harness=8ed0097d4835166d0c40ae14674f04d50f6d9f87
+scope=file
+65c8be49aee217e5f01519d18b3c7f6288185fd100e6c87fdd8cd6f5cb159401  artifacts/e09-lossless-detuned-native/em-lc-rlc-oscillation.html

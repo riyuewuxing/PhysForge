@@ -1,0 +1,194 @@
+{
+  "run": 47474146741,
+  "fixture": "8ed0097d4835166d0c40ae14674f04d50f6d9f87",
+  "product": "83d5d1e797f0b2bdea6da2a3b7655faaa16115a9",
+  "sourceSealedRoot": {
+    "zip": "4867440d358af7c167707e3714859bf66a486fa890ea1bbcce911153d8c02b7f",
+    "sha": "60cfcd5d7c49b08ff1549349c3e01eacf228b1f7e46bebf6936117e4e6437303",
+    "source": "c5790ccce4768597af851488854016d0fa3e506d",
+    "parent": "",
+    "index": "ac0c545b017795221176fd2dbffef3210f99a61139b84fd1695dd1c6e05cb52e",
+    "sumfile": "60cfcd5d7c49b08ff1549349c3e01eacf228b1f7e46bebf6936117e4e6437303  dist.tgz",
+    "bytes": 20496699
+  },
+  "members": {
+    "file": {
+      "artifact": 15913043186,
+      "originalStatus": "ACTUAL_SCOPED_PASS",
+      "wholeArchive": {
+        "zipBytes": 1513583,
+        "zipSha256": "e898aa9ba992c898bbb824875d9703e9a3f7fc99676651654d56ca856e49d0ae",
+        "crcValid": true,
+        "members": {
+          "01-actual-file-detuned-zero.png": {
+            "bytes": 167191,
+            "sha256": "d4b4b5ef83593998434fa1676c2193f5b0364c146c50a8f975249803b616b280",
+            "gitBlob": "ac6709ada4dd2de237771bfb3f7b8dae3938b369"
+          },
+          "02-actual-file-detuned-finite.png": {
+            "bytes": 183441,
+            "sha256": "3c350f7563def8072aa9bfbdd1c5cc7017416eff21c7bb38d87abb6b25511346",
+            "gitBlob": "d4a746a5b7e69595f119173d2ea83793e179e758"
+          },
+          "em-lc-rlc-oscillation.html": {
+            "bytes": 2162897,
+            "sha256": "65c8be49aee217e5f01519d18b3c7f6288185fd100e6c87fdd8cd6f5cb159401",
+            "gitBlob": "ef274aad30d702b05a5aaab3de1c6fde5b15d194"
+          },
+          "exact-scope-paths.txt": {
+            "bytes": 184,
+            "sha256": "7090db3da8f08893b97fbfdae729bb1485a08f4bf1d310b389659c3bf8992c96",
+            "gitBlob": "3e1aba5a4e105fa7d184af57cd8981fcca21a8af"
+          },
+          "export.log": {
+            "bytes": 171,
+            "sha256": "ae144f19d0c08f80e74733ac1f6fef28fd72cba9d092a58fe3845dfcc6915a1a",
+            "gitBlob": "91a6266e40b95e69fadfd38138bb95dd0a4ee2ad"
+          },
+          "report.json": {
+            "bytes": 20222,
+            "sha256": "6b517e80c336ee525369053397c6a5fccffa5f25e6c1f96c707ed5eba93aa909",
+            "gitBlob": "f8a240ec3777698484e2a0bc812867d0af025395"
+          },
+          "source.txt": {
+            "bytes": 240,
+            "sha256": "173115c699dacb14793143cd30772b0dbeb816faa1e575fc8360663d1cd5c31e",
+            "gitBlob": "a9722da3665dad740e314fc14809a41775cfb3f3"
+          }
+        }
+      },
+      "archivedAsRawInGit": {
+        "01-actual-file-detuned-zero.png": "ac6709ada4dd2de237771bfb3f7b8dae3938b369",
+        "02-actual-file-detuned-finite.png": "d4a746a5b7e69595f119173d2ea83793e179e758",
+        "exact-scope-paths.txt": "3e1aba5a4e105fa7d184af57cd8981fcca21a8af",
+        "export.log": "91a6266e40b95e69fadfd38138bb95dd0a4ee2ad",
+        "report.json": "f8a240ec3777698484e2a0bc812867d0af025395",
+        "source.txt": "a9722da3665dad740e314fc14809a41775cfb3f3"
+      }
+    },
+    "web": {
+      "artifact": 15912704514,
+      "originalStatus": "ACTUAL_ERROR_PRESERVE_ORIGINALS",
+      "wholeArchive": {
+        "zipBytes": 9397757,
+        "zipSha256": "a59850907fdfbcd0dd67e94635e7a25fa8dbadb7a3b4a21c005bb936d3388775",
+        "crcValid": true,
+        "members": {
+          "01-actual-lossless-detuned-paused-zero.png": {
+            "bytes": 458573,
+            "sha256": "286c99431d81f1fa4b20421c7deee6bdc0b3c08bf115db8ea92a7eda55e15ae1",
+            "gitBlob": "b09f858209919454321d1de66f27d19f2e0ef450"
+          },
+          "02-actual-just-after-first-charge-node-held.png": {
+            "bytes": 467940,
+            "sha256": "f9d86d43183ddedda4314dddb4a45157c188a992942ec4804110235c2827c974",
+            "gitBlob": "3794d3e217ef3cb738e76761d0fc1a170973543f"
+          },
+          "03-finite-detuned-actual-separate-axes.png": {
+            "bytes": 479922,
+            "sha256": "bc2a9770b8947f54f8a372f3e0428dc9062e11f1fe867dd91fde0c6eb1d2a755",
+            "gitBlob": "726306056bce2a466cc1aa5f82c2f4f4a563a862"
+          },
+          "03-finite-detuned-actual-shared-axes.png": {
+            "bytes": 477811,
+            "sha256": "28220a541574cfedb9efda32f97e34ba6a822c3dc851a2c07ce3a51b2c6c4d51",
+            "gitBlob": "3c181839c0d94073444866f3f2316f10df77b525"
+          },
+          "04-actual-bounded-lossless-detuned-preview.png": {
+            "bytes": 31401,
+            "sha256": "07a765258ccbcdd083d3d066ef8d1d9d0dc20e3928a3391b90b9953b5f2e30ef",
+            "gitBlob": "eaf8b695fc90e2876e62e5e9ce032d18d409d8af"
+          },
+          "05-actual-lossless-frequency-rail-positive-reactance.png": {
+            "bytes": 462375,
+            "sha256": "ac8e372fcd086133c1fd25f9c5c671c9edc31bfd37350235ea93eddf0540e0a5",
+            "gitBlob": "67450dc57d67d4e67a092ed9e0de2905d63353a7"
+          },
+          "1024-actual-direct-lossless-detuned.png": {
+            "bytes": 303491,
+            "sha256": "c1f5ffbcb97442b7002bb7aed047f95f7d24c2bdc10a199e537d90e38a96d8eb",
+            "gitBlob": "fcdcef03ba56dc525df244dc6a0644911f06b141"
+          },
+          "1024-actual-generated-lossless-detuned-eighth.png": {
+            "bytes": 267670,
+            "sha256": "9357304049117576a5682a0a4ad42647c136f136469eddeb32aed2664d1ea42f",
+            "gitBlob": "28c32203117995952d59eea1066104274708dfab"
+          },
+          "1024-actual-ordinary-lossless-detuned.png": {
+            "bytes": 337037,
+            "sha256": "c0237ec087e07d652a9992d2edf1ec26cc7e9bdd5f78a60440b284b3a55f715c",
+            "gitBlob": "0b289d7415e71fdd89a45789ead31462e86e8d4b"
+          },
+          "3840-actual-generated-lossless-detuned-eighth.png": {
+            "bytes": 1707415,
+            "sha256": "76c1e232ca725a87c169b37ab1613f841f58ceb2e29caac533e66f0ea990c317",
+            "gitBlob": "2f1262bb2a2f763db0776cf3fe55b71ddf592e47"
+          },
+          "3840-actual-ordinary-lossless-detuned.png": {
+            "bytes": 2102224,
+            "sha256": "481fac4fb69dec8a49908c818a79f1c93289b499da4938f3686f063e10573c47",
+            "gitBlob": "e9387488b0165942de8424e35fac67382e2048bf"
+          },
+          "actual-bounded-lossless-detuned-worksheet.svg": {
+            "bytes": 9189,
+            "sha256": "e928a0969534a8e39e2968211d67ad08c138df8b898bb17864f54ca08a10f6f9",
+            "gitBlob": "1a63a0472a684c663aa47eac272ab4f052c624f3"
+          },
+          "actual-lossless-detuned-first-beat.webm": {
+            "bytes": 1868857,
+            "sha256": "9755f1297944cc6ecd198cc2b93ec88bba869824f9407254f0ce137dea472f17",
+            "gitBlob": "d9316b96954c4754a037f47c9aa1775ec4a861a9"
+          },
+          "exact-scope-paths.txt": {
+            "bytes": 184,
+            "sha256": "7090db3da8f08893b97fbfdae729bb1485a08f4bf1d310b389659c3bf8992c96",
+            "gitBlob": "3e1aba5a4e105fa7d184af57cd8981fcca21a8af"
+          },
+          "raw-lossless-detuned-actual-RAF.json": {
+            "bytes": 212393,
+            "sha256": "b8ee48d7836aba300a122a4b4a9f5b3b3c551933a820d4ced9523849f06aa693",
+            "gitBlob": "9d8590984bf8fce934386efc2d411973cec09117"
+          },
+          "report.json": {
+            "bytes": 232193,
+            "sha256": "4df003bb7711e1b613324dc07101f2f0cfbaab0ad64dd2cdc082362291143cf2",
+            "gitBlob": "49707272b3e6ce406ade356ad3cb6535e554606b"
+          },
+          "source.txt": {
+            "bytes": 556,
+            "sha256": "26a9270295380be1be2cf68a133f20aa25b7f02f0d1c444e4908224f2bfe7653",
+            "gitBlob": "03fc894dd1d5aa2fc22202af9a5fa1a076235ac7"
+          },
+          "stopped-actual-stock-frequency-rail-step-reset.png": {
+            "bytes": 459218,
+            "sha256": "7aea59623ee2ade1ff3233dc38e2cd2112e3b4aa2903d17c03753e245d72ec9f",
+            "gitBlob": "44df5fa5f59a6cb66ba6a1b1d34fafc8af2cd6ce"
+          }
+        }
+      },
+      "archivedAsRawInGit": {
+        "report.json": "49707272b3e6ce406ade356ad3cb6535e554606b",
+        "raw-lossless-detuned-actual-RAF.json": "9d8590984bf8fce934386efc2d411973cec09117",
+        "source.txt": "03fc894dd1d5aa2fc22202af9a5fa1a076235ac7",
+        "exact-scope-paths.txt": "3e1aba5a4e105fa7d184af57cd8981fcca21a8af",
+        "actual-lossless-detuned-first-beat.webm": "d9316b96954c4754a037f47c9aa1775ec4a861a9",
+        "1024-actual-generated-lossless-detuned-eighth.png": "28c32203117995952d59eea1066104274708dfab",
+        "actual-bounded-lossless-detuned-worksheet.svg": "1a63a0472a684c663aa47eac272ab4f052c624f3",
+        "3840-actual-ordinary-lossless-detuned.png": "e9387488b0165942de8424e35fac67382e2048bf",
+        "05-actual-lossless-frequency-rail-positive-reactance.png": "67450dc57d67d4e67a092ed9e0de2905d63353a7",
+        "stopped-actual-stock-frequency-rail-step-reset.png": "44df5fa5f59a6cb66ba6a1b1d34fafc8af2cd6ce"
+      },
+      "independentVideoPts": {
+        "durationBetweenFrames": 7.84,
+        "maxGap": 0.040000000000000036,
+        "n": 197,
+        "sizes": [
+          [
+            1280,
+            720
+          ]
+        ]
+      }
+    }
+  }
+}

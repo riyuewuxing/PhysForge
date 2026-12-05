@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530">
+  <title>串联 RLC 受迫振荡与参考响应</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="960" height="530" fill="#ffffff"/>
+  <text x="301.241" y="32.613" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">串联 RLC · 有向瞬时量</text>
+  <line x1="165.153" y1="98.35" x2="165.153" y2="200.993" stroke="#111827" stroke-width="1.5"/>
+  <line x1="165.153" y1="221.752" x2="165.153" y2="301.328" stroke="#111827" stroke-width="1.5"/>
+  <rect x="135.168" y="198.109" width="59.971" height="5.766" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="135.168" y="218.869" width="59.971" height="5.766" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="208.978" y="197.533" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">−</text>
+  <text x="208.978" y="225.212" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">+</text>
+  <line x1="165.153" y1="98.35" x2="437.328" y2="98.35" stroke="#111827" stroke-width="1.5"/>
+  <text x="301.241" y="71.825" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">R=0 · 理想导线</text>
+  <line x1="437.328" y1="98.35" x2="437.328" y2="121.416" stroke="#111827" stroke-width="1.5"/>
+  <line x1="437.328" y1="275.956" x2="437.328" y2="301.328" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="437.328,121.416 440.928,123.348 444.39,125.28 447.58,127.211 450.376,129.143 452.671,131.075 454.376,133.007 455.426,134.938 455.781,136.87 455.426,138.802 454.376,140.734 452.671,142.665 450.376,144.597 447.58,146.529 444.39,148.461 440.928,150.392 437.328,152.324 433.729,154.256 430.267,156.188 427.077,158.119 424.281,160.051 421.986,161.983 420.281,163.915 419.23,165.846 418.876,167.778 419.23,169.71 420.281,171.642 421.986,173.573 424.281,175.505 427.077,177.437 430.267,179.369 433.729,181.3 437.328,183.232 440.928,185.164 444.39,187.096 447.58,189.027 450.376,190.959 452.671,192.891 454.376,194.823 455.426,196.754 455.781,198.686 455.426,200.618 454.376,202.55 452.671,204.481 450.376,206.413 447.58,208.345 444.39,210.277 440.928,212.208 437.328,214.14 433.729,216.072 430.267,218.004 427.077,219.935 424.281,221.867 421.986,223.799 420.281,225.731 419.23,227.662 418.876,229.594 419.23,231.526 420.281,233.458 421.986,235.389 424.281,237.321 427.077,239.253 430.267,241.185 433.729,243.116 437.328,245.048 440.928,246.98 444.39,248.912 447.58,250.843 450.376,252.775 452.671,254.707 454.376,256.639 455.426,258.57 455.781,260.502 455.426,262.434 454.376,264.366 452.671,266.297 450.376,268.229 447.58,270.161 444.39,272.093 440.928,274.024 437.328,275.956" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <line x1="165.153" y1="301.328" x2="274.715" y2="301.328" stroke="#111827" stroke-width="1.5"/>
+  <line x1="327.766" y1="301.328" x2="437.328" y2="301.328" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="301.241" cy="301.328" r="26.526" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="283.204,301.328 284.105,300.25 285.007,299.197 285.909,298.197 286.811,297.275 287.713,296.452 288.615,295.749 289.517,295.184 290.418,294.769 291.32,294.517 292.222,294.432 293.124,294.517 294.026,294.769 294.928,295.184 295.83,295.749 296.732,296.452 297.633,297.275 298.535,298.197 299.437,299.197 300.339,300.25 301.241,301.328 302.143,302.407 303.045,303.46 303.946,304.459 304.848,305.382 305.75,306.205 306.652,306.908 307.554,307.473 308.456,307.888 309.358,308.14 310.26,308.225 311.161,308.14 312.063,307.888 312.965,307.473 313.867,306.908 314.769,306.205 315.671,305.382 316.573,304.459 317.475,303.46 318.376,302.407 319.278,301.328" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <text x="301.241" y="342.847" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">u源=8.348 V</text>
+  <line x1="247.036" y1="82.204" x2="196.292" y2="82.204" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="244.73" y="151.401" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">i=4.699 A</text>
+  <text x="255.109" y="183.693" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">q=-0.267 C</text>
+  <text x="255.109" y="215.985" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">uC=-2.674 V</text>
+  <text x="362.365" y="237.898" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">uL=11.022 V</text>
+  <text x="258.569" y="267.883" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">C=0.10 F</text>
+  <text x="370.438" y="267.883" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">L=0.25 H</text>
+  <rect x="157.08" y="363.606" width="74.049" height="13.839" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="231.129" y="363.606" width="571.79" height="13.839" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <rect x="157.08" y="363.606" width="645.839" height="13.839" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <line x1="802.92" y1="381.482" x2="802.92" y2="359.569" stroke="#111827" stroke-width="1.5"/>
+  <text x="480" y="413.197" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">储能 3.118 + 热 0.000 = 3.118 J · 初始+源功 3.118 J</text>
+  <text x="655.299" y="46.453" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">解析响应参考（非时域实测）</text>
+  <text x="655.299" y="93.737" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">无阻尼特解参考 · 非稳态吸引</text>
+  <text x="655.299" y="127.182" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">失谐特解有限，齐次振荡不会衰减</text>
+  <text x="655.299" y="154.861" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">特解 Iₘ=6.667 A</text>
+  <line x1="523.825" y1="245.971" x2="807.533" y2="245.971" stroke="#111827" stroke-width="1.5"/>
+  <line x1="601.095" y1="304.788" x2="601.095" y2="183.693" stroke="#111827" stroke-width="1.5"/>
+  <line x1="601.095" y1="245.971" x2="601.095" y2="226.134" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="601.095" y1="245.971" x2="601.095" y2="295.562" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <line x1="601.095" y1="245.971" x2="601.095" y2="275.726" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)" stroke-dasharray="5,4"/>
+  <line x1="601.095" y1="245.971" x2="601.095" y2="275.726" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="541.124" y="211.372" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">X_L=1.00</text>
+  <text x="541.124" y="282.876" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">X_C=2.50</text>
+  <text x="726.803" y="218.292" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">R=0.00 Ω</text>
+  <text x="726.803" y="272.496" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">|Z|=1.500 Ω</text>
+  <text x="658.759" y="323.241" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">参考 Iₘ=6.667 A · 非瞬时电流</text>
+  <line x1="180.146" y1="469.708" x2="779.854" y2="469.708" stroke="#111827" stroke-width="1.5"/>
+  <line x1="180.146" y1="473.745" x2="180.146" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <line x1="250.7" y1="473.745" x2="250.7" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <line x1="338.892" y1="473.745" x2="338.892" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <line x1="427.085" y1="473.745" x2="427.085" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <line x1="515.277" y1="473.745" x2="515.277" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <line x1="603.469" y1="473.745" x2="603.469" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <line x1="691.662" y1="473.745" x2="691.662" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <line x1="779.854" y1="473.745" x2="779.854" y2="465.672" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="233.061" cy="469.708" r="4.036" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <text x="272.409" y="442.029" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">ω=4.00 rad/s</text>
+</svg>
