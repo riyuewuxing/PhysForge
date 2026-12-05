@@ -1,0 +1,34 @@
+{
+  "status": "EXACT_SOURCE_NUMERICAL_EVIDENCE_REUSABLE_NOT_VISUAL_SIGNOFF",
+  "baseline": "ec1903268719b2f3cf4bea70be2df315543bfff0",
+  "olderSource": "60a74d5a08bdb2f0c4da1428985cd9b5c15abbda",
+  "sameExactEngineBlob": "f19a5556627191a86919b58d26f6f4892dac5b67",
+  "archive": {
+    "run": 47044327988,
+    "id": 15689869466,
+    "sha256": "c8c593d027f471c006966af7b04c097fb1480c59595d1c22691b9ff062e8c676",
+    "rawCRC": "verified"
+  },
+  "presetSourceComparison": "entire presets.ts blob changed elsewhere, but these two exact parameter blocks byte-identical after whitespace normalization",
+  "first": {
+    "id": "fdtd-obstacle-shadow-bend",
+    "period": 0.6,
+    "peakCell": 38,
+    "centerWindowMeasuredMagnitude": 0.17253349721431732,
+    "peakWindowMeasuredMagnitude": 0.8184431195259094,
+    "centerToPeakRatio": 0.21080694931403285,
+    "adjacentLateRelativeProfileDifference": 0.03457377853488276,
+    "scope": "A center shadow remains weaker than side maxima but nonzero. The measured plane has partial filling, not opaque no-wave behavior or zero mean. No current pixels or app interaction implied by old physics."
+  },
+  "second": {
+    "id": "fdtd-double-slit-fast",
+    "period": 0.25,
+    "peakCell": 75,
+    "sourceWavelengthM": 0.5,
+    "waveSpeedMps": 2,
+    "adjacentLateRelativeDifference": 0.06726733632057541,
+    "normalizedSpeedComparisonAgainstOrdinary": 0.01779589400853951,
+    "scope": "At equal cycle count, both true normal and fast finite receivers retain a central peak; old corresponding measured profiles differ by ~1.78%. This does not establish steady amplitude across all future time windows, or any extrapolation to physical actual hardware."
+  },
+  "boundary": "Fresh compiled native Story/controls/media/visual verification is separate. Do not regenerate the archived solver snapshots simply to re-earn numerical credit."
+}
