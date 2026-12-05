@@ -83,3 +83,9 @@
 - X02真实尺与校准、库存复位、切换图层/镜头/Story补证通过。T02 727 MD真实时点，多窗真实运行、四个P–V静态/非法拒绝案、18连续原生帧及交互证据。局部补采公开结果5/5和3/3，参照分线原字节档索引；原红保留。
 - Sol待处理：N02紧凑标题确实叠字、紧凑/UHD下探针刻度接近或被工具遮；S01手机θ₀被控制条挡、z_c贴公式；X02手机仪表小，T02初屏数值部分裁切/该手机用例外层未滚动但末式可见。未改共享宿主、引擎、正式台账或发布。
 - 截至CL1真实STOP，四内部夜班包均已交付；原CL2/3在真实STOP前仍保留所有权。出现可信STOP立即复用空位接其独立扩展，不创建重复旧包。
+
+## CL2 original: STOPPED; isolated induction successor released
+
+- External author checkpoint [edef92b4](https://github.com/riyuewuxing/PhysForge/blob/edef92b442749b62e03188489fdea426e4db6692/LUNA_CLOUD_2_RUN_STATE.json) reads STOPPED, owner-scope complete. Product (49b0824c789e96749bf39bea81fb8df27061104a); final test-inclusive source (3301b2f06c89f007c3ae298313b4dfe0bbe3b88b). Verified public [47544355115](https://github.com/riyuewuxing/PhysForge/actions/runs/47544355115) success and [15943365521](https://github.com/riyuewuxing/PhysForge/actions/runs/47544355115/artifacts/15943365521) available at handoff, ZIP SHA-256 `e8daace4799a2f5cc03341e5211802f26f16500af6dddbdc74df3b0fde9286c8`. Owner records 112 assertions, 160/160 studio, 32/32 direct speech, 32/32 Story, 4 interaction and one deliberate invalid W02 case. The owner reported manual review; this is not root strict acceptance.
+- For Sol: W01 shared Story lower formula rail initially scrolls out of view and E08 shared Story title clips at the top; hardware/GPU NOT_RUN. No strict ledger, integration or deployment changes.
+- The freed CL2 logical line has been assigned the independent model-local induction package (8 wireframe rotation presets, then 7 eddy vortex presets) to a completed internal Luna slot on planned `assist/v4-dot-overnight-cl2-induction`, using the shared exact candidate only for compatible baseline evidence. No old CL2 files or workload are being duplicated. CL3 is still externally owned, with no STOPPED evidence.
