@@ -22,7 +22,9 @@ try{
   const read=()=>t.evaluate(e=>JSON.parse(e.dataset.rippleRendered));
   const f=offline?p.locator('input[type=range]').filter({hasNot:p.locator('none')}).nth(3):p.getByTestId('param-slider-refractiveIndexN');
   const i=offline?p.locator('input[type=range]').and(p.locator('[min="1"][max="2.5"]')):f;
-  await i.scrollIntoViewIfNeeded();await p.evaluate(()=>document.fonts.ready);
+  const nested=await i.evaluate(el=>!!el.closest('details:not([open])'));
+  if(nested)await i.locator('xpath=ancestor::details[not(@open)][1]').locator('summary').click();
+  await i.waitFor({state:'visible'});await i.scrollIntoViewIfNeeded();await p.evaluate(()=>document.fonts.ready);
   const init=await read();assert.equal(init.refractiveIndexN,1.75);assert.equal(await i.inputValue(),'1.75');assert.equal(await i.getAttribute('step'),'0.05');
   const before=await snap('initial-n175'),affected={t:init.fieldTime,n:init.refractiveIndexN};
   await p.evaluate(()=>{window.__nProbe=[];for(const ev of ['pointerdown','keydown','input','change'])document.addEventListener(ev,e=>{const el=e.target;if(el instanceof HTMLInputElement&&el.type==='range')window.__nProbe.push({event:e.type,trusted:e.isTrusted,key:e.key,value:el.value,id:el.id,testid:el.dataset.testid});},true);});

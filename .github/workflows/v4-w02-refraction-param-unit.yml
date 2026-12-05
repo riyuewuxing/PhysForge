@@ -1,8 +1,11 @@
-name: V4 W02 true native range click, focus and keyboard
+name: V4 W02 open actual advanced controls before real range input
 on:
   push:
     branches: ['cloud/v4-dot-w02-refraction-composed']
     paths: ['.github/workflows/v4-w02-refraction-param-unit.yml']
+concurrency:
+  group: 'w02-param-native-only'
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
