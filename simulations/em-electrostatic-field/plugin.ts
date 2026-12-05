@@ -1,6 +1,7 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { electrostaticPresets } from './presets.js';
+import { pointChargePotentialProfile } from './potentialProfile.js';
 import {
   checkInvariants,
   computeObservables,
@@ -521,16 +522,16 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const profileLeft=compactStory&&crossing&&rightInsetX>home.x+20?rightInsetX:a.x;
       if (captionObstacles) avoid(profileLeft,profileTop,profileLeft+200*u,profileTop+114*u,3);
       ctx.save();ctx.translate(profileLeft,profileTop);ctx.scale(u,u);
-      const samples=Array.from({length:101},(_,i)=>evalPointChargePotentialAndField(-2.8+i*5.6/100,.25,params).phi);
+      const profile=pointChargePotentialProfile(params),samples=profile.samples;
       const max=Math.max(1,...samples.map(Math.abs));
       ctx.fillStyle=paper?'rgba(248,250,252,.96)':'rgba(15,23,42,.90)';ctx.strokeStyle=guide;ctx.lineWidth=1;
       ctx.beginPath();ctx.roundRect(0,0,200,114,8);ctx.fill();ctx.stroke();
-      ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText('φ* 剖面 · y=0.25 m',10,16);
+      ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText(profile.title,10,16);
       ctx.font='10px sans-serif';ctx.fillText(max.toFixed(2),6,32);ctx.fillText('−'+max.toFixed(2),6,94);
       ctx.strokeStyle=guide;ctx.beginPath();ctx.moveTo(32,27);ctx.lineTo(32,94);ctx.moveTo(32,60);ctx.lineTo(190,60);ctx.stroke();
       ctx.strokeStyle=gold;ctx.lineWidth=1.6;ctx.beginPath();
       samples.forEach((v,i)=>{const x=32+i*158/100,y=60-v/max*32;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
-      ctx.fillStyle=ink;ctx.fillText('−2.8',31,106);ctx.textAlign='right';ctx.fillText('2.8 x/m',190,106);ctx.restore();
+      ctx.fillStyle=ink;ctx.fillText('−2.8',31,106);ctx.textAlign='right';ctx.fillText('2.8 '+profile.axis+'/m',190,106);ctx.restore();
     }
 
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
