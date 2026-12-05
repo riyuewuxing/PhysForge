@@ -1,0 +1,42 @@
+runner=f27ff49508833461aa250aacadd6860afc6924d7
+combined-fixture=7e22af7eb1cca418ebd3c666ef681b05ee325a58
+model-commit=f4fd4afb0ef7736c2e1bcfda54e865e1fc0a2d3a
+model-blob=a85eb091de24ca4c7e2f843a5d764f55a57fdb06
+ simulations/em-lc-rlc-oscillation/plugin.ts | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+diff --git a/simulations/em-lc-rlc-oscillation/plugin.ts b/simulations/em-lc-rlc-oscillation/plugin.ts
+index e46beb7..a85eb09 100644
+--- a/simulations/em-lc-rlc-oscillation/plugin.ts
++++ b/simulations/em-lc-rlc-oscillation/plugin.ts
+@@ -168,7 +168,8 @@ export function lcScene(s:LcRlcState,p:LcRlcParams,layers:ReadonlySet<string>):M
+     label(.53,cy+.30,'X_L='+ref.xl.toFixed(2),'magnetic');label(.53,cy-.32,'X_C='+ref.xc.toFixed(2),'negative');
+     label(2.14,cy+.24,'R='+R.toFixed(2)+' Ω','wire');
+     label(2.14,cy-.23,'|Z|='+ref.zMag.toFixed(3)+' Ω','electric');
+-    label(1.55,-.91,ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold');
++    // Reserve the exact stock reference caption above the independent energy ledger.
++    label(1.55,-.91,ref.referenceCurrentPeak===undefined?(responseLabels[ref.responseKind]??'—'):'参考 Iₘ='+ref.referenceCurrentPeak.toFixed(3)+' A · 非瞬时电流','gold',series?2.72:undefined);
+   }
+   if(driven){
+     line(rail.left,rail.y,rail.right,rail.y,'gold');
+@@ -231,10 +232,17 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
+       if(q.kind==='text'){
+         const a=m.toScreen(q.x,q.y);
+         if(slot!==undefined){
+-          const fontPx=11+markBoost;
++          const isSeriesReference=isSeriesResonanceClassroom(p)&&q.text.startsWith('参考 Iₘ=');
++          const fontPx=(isSeriesReference?12:11)+markBoost;
+           ctx.font=fontPx+'px sans-serif';
+-          reserved.push({...a,width:Math.min(ctx.measureText(q.text).width,m.len(slot)-3)+6,height:fontPx+5});
+-          anchored.push({q,slot,color,fontPx});
++          const width=Math.min(ctx.measureText(q.text).width,m.len(slot)-3);
++          // Keep the existing Y clearance above the ledger. On compact views,
++          // clear the X_C label's measured width rather than displacing it.
++          const anchor=isSeriesReference&&m.len(1)>0
++            ?{...q,x:Math.max(q.x,.53+(.5*(ctx.measureText('X_C='+s.reference.xc.toFixed(2)).width+width)+8)/m.len(1))}
++            :q;
++          reserved.push({...m.toScreen(anchor.x,anchor.y),width:width+6,height:fontPx+5});
++          anchored.push({q:anchor,slot,color,fontPx});
+         }else{
+           const font=(tone==='ink'?'bold ':'')+((tone==='ink'?13:12)+markBoost)+'px sans-serif';
+           labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font});
+3840aba593fade419643aa61a74c78b196bdf5a0be56be757e223b8abfc3a1ac  apps/web/dist/index.html

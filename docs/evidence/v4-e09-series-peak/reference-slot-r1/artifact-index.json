@@ -1,0 +1,70 @@
+{
+  "scope": "E09 rlc-series-resonance-peak compact second Story caption addendum, R1 RED",
+  "exactFixture": "7e22af7eb1cca418ebd3c666ef681b05ee325a58",
+  "localProduct": "f4fd4afb0ef7736c2e1bcfda54e865e1fc0a2d3a",
+  "probe": "f27ff49508833461aa250aacadd6860afc6924d7",
+  "old": {
+    "run": 47464686128,
+    "artifact": 15908183646,
+    "exactZip": "484cf0b71e1152ec7c3d203d7aeaa198fbb3886da15b6dbfea0c3a4a77e3cd46"
+  },
+  "run": 47466568480,
+  "artifact": 15909042910,
+  "raw": {
+    "zipBytes": 1167738,
+    "zipSha256": "ab569f91f41187535d8e72b3ae97e2f1561f9ce7c38e38e6952723ceed2e7fa1",
+    "crcValid": true,
+    "members": {
+      "00-root-combined-native-held-before.png": {
+        "bytes": 273272,
+        "sha256": "984ce85d8b5e35c79268d1c5eb85aa324ad0cabc23d6a98580e63e300505454a",
+        "gitBlob": "65ce2a884e30707aac0a26bea51675e71307b972"
+      },
+      "02-native-detuned-no-local-slot-negative.png": {
+        "bytes": 338951,
+        "sha256": "828cda26b1bd32ae7e2675e815c9968c8776f6b290e414185e308e0ae72c011f",
+        "gitBlob": "8b934b12edb58d04f3205d15e65c61a94fa01a48"
+      },
+      "01-native-1024-story2-held-caption-clear.png": {
+        "bytes": 274880,
+        "sha256": "56ec0eb5006448342d395c13902494faa64bf15438464ee0149fdd9f4c3a3f0e",
+        "gitBlob": "c94e60563b345271ffcf07f7c16c024b4774bf0a"
+      },
+      "exact-fixture.txt": {
+        "bytes": 2913,
+        "sha256": "f56ac7c2457c9a0bd0a71812b782cf15d430896c792b3d38aa33d1c66a58e010",
+        "gitBlob": "3142a7bb891c57b8b21e4db8daa9004aec03bfcb"
+      },
+      "reference-caption-report.json": {
+        "bytes": 23832,
+        "sha256": "213e9d54d0450e96fdc0c7703d562fca064daecefcc6ae8dfac061b5a6f1feab",
+        "gitBlob": "b67ee528d006737bed3ce957d4731e620058143a"
+      },
+      "stopped-actual-1024-series-story-2-held-caption-and-neighbor-ink.png": {
+        "bytes": 274880,
+        "sha256": "56ec0eb5006448342d395c13902494faa64bf15438464ee0149fdd9f4c3a3f0e",
+        "gitBlob": "c94e60563b345271ffcf07f7c16c024b4774bf0a"
+      }
+    }
+  },
+  "result": "ACTUAL_RED_NOT_ACCEPTED",
+  "phases": {
+    "actual-1024-series-story-2-held-caption-and-neighbor-ink": "RED_PRESERVE_RAW",
+    "actual-adjacent-non-stock-detuned-label-remains-generic": "ACTUAL_SCOPE_PASS"
+  },
+  "redReason": "The new reservation displaced the original X_C anchor by -27 CSS px in the actual held native scene. Neither the tolerance nor the recorded result is relaxed.",
+  "unchanged": {
+    "otherNeighborAnchors": true,
+    "camera": true,
+    "energyLedger": true
+  },
+  "adjacentNegative": "R=.8 Ω, ω=4 rad/s, one generic reference label unchanged in treatment",
+  "notRepeated": [
+    "activity clocks repeat",
+    "long video",
+    "UHD",
+    "worksheet",
+    "offline",
+    "other presets"
+  ]
+}
