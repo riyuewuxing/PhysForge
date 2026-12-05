@@ -184,7 +184,7 @@ it('centers abstract generation captions below the bar baseline at narrow and wi
 it('fits the actual N03 standalone canvas without changing physical geometry',()=>{
   for(const i of [0,1,2,3])for(const [width,height] of [[660,440],[690,670],[925,670],[390,540],[1920,1080]] as const){
     const p=getPreset(i),camera=resolveInitialCameraTransform(modernNuclearRecoilDecayPlugin,p,width,height);
-    const box=i<2?[-2.02,2.02,-1.56,1.66]:i===2?[-1.92,2.24,-1.90,1.64]:[-1.92,2.22,-1.24,1.22];
+    const box=i<2?[-2.02,2.02,-1.56,1.66]:i===2?[-1.92,2.24,-1.40,1.64]:[-1.92,2.22,-1.24,1.22];
     const ppm=.24*Math.min(width,height)*camera.scale;
     const x=(v:number)=>.45*width+camera.offsetX+v*ppm,y=(v:number)=>.5*height+camera.offsetY-v*ppm;
     expect(x(box[0]!)).toBeGreaterThanOrEqual(.06*width-1e-8);expect(x(box[1]!)).toBeLessThanOrEqual(.94*width+1e-8);

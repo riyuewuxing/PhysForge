@@ -102,7 +102,7 @@ function computeN03DefaultView(params: NuclearRecoilDecayParams, viewport: { wid
   const bounds = params.mode === 'cloud-chamber-recoil'
     ? { minX: -2.02, maxX: 2.02, minY: -1.56, maxY: 1.66 }
     : params.mode === 'half-life-mc'
-      ? { minX: -1.92, maxX: 2.24, minY: -1.90, maxY: 1.64 }
+      ? { minX: -1.92, maxX: 2.24, minY: -1.40, maxY: 1.64 }
       : { minX: -1.92, maxX: 2.22, minY: -1.24, maxY: 1.22 };
   const ppm = Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY));
   const scale = ppm / base;
@@ -332,14 +332,18 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       ctx.lineTo(px0, py0);
       ctx.lineTo(px0 + pw, py0);
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(148,163,184,0.35)';
-      ctx.lineWidth = strokeScale;
-      ctx.beginPath();
-      const halfLifeRailA = m.toScreen(0.15, HALF_LIFE_RAIL_Y);
-      const halfLifeRailB = m.toScreen(2.1, HALF_LIFE_RAIL_Y);
-      ctx.moveTo(halfLifeRailA.x, halfLifeRailA.y);
-      ctx.lineTo(halfLifeRailB.x, halfLifeRailB.y);
-      ctx.stroke();
+      // The standalone exporter uses its parameter panel, not host-painted
+      // handles. Do not reserve or paint an inert rail in that canvas.
+      if (viewport.canvasControlHandles) {
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.lineWidth = strokeScale;
+        ctx.beginPath();
+        const halfLifeRailA = m.toScreen(0.15, HALF_LIFE_RAIL_Y);
+        const halfLifeRailB = m.toScreen(2.1, HALF_LIFE_RAIL_Y);
+        ctx.moveTo(halfLifeRailA.x, halfLifeRailA.y);
+        ctx.lineTo(halfLifeRailB.x, halfLifeRailB.y);
+        ctx.stroke();
+      }
 
       const plot=halfLifePlot(state);
       const drawPoly = (points: readonly {x:number;y:number}[], col:string, dash:boolean) => {

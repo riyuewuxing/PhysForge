@@ -2930,7 +2930,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                return {left:project(base.lane.left),right:project(base.lane.right)};
              }
              return native;})():undefined;
-        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
+        p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, canvasControlHandles: !masked, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
           ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
           ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
             ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),

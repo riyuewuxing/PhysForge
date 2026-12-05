@@ -124,6 +124,8 @@ export interface TelemetryChannelSpec {
  * 主画布视口与坐标映射信息
  */
 export interface Viewport {
+  /** True when the host paints and supports the plugin's interactive Canvas handles. */
+  canvasControlHandles?: boolean;
   /** Optional presentation palette, never a physics-engine parameter. */
   theme?: 'chalkboard' | 'projector';
   /** Optional observation-frame identity for plugins with frame-dependent history. */
