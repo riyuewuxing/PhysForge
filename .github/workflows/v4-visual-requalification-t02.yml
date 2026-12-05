@@ -12,6 +12,9 @@ on:
       - 'simulations/em-induction-double-rod/visualStyle.ts'
       - 'simulations/circuit-dc-capacitor-mna/dividerView.ts'
       - 'simulations/optics-ray-studio/plugin.ts'
+      - 'simulations/optics-ray-studio/visualStyle.ts'
+      - 'simulations/optics-ray-studio/visualStyle.test.ts'
+      - 'scripts/ui-reference-b3-ink.mjs'
       - 'simulations/optics-ray-studio/sceneGeometry.ts'
       - 'simulations/stse-gravity-assist-rendezvous/**'
       - 'simulations/mech-vertical-circular/**'
@@ -74,6 +77,8 @@ jobs:
             console.log(name+': '+f.assertionResults.length+' tests passed');
           }
           JS
+      - name: B3 optical solver, actual render semantics and proportional ink contracts
+        run: pnpm exec vitest run simulations/optics-ray-studio
       - name: Build one fresh /PhysForge/ candidate from the pushed branch
         env:
           VITE_BASE_PATH: /PhysForge/
@@ -145,7 +150,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [0,1,2,3,4,5,resize,s04,gold,flagship]
+        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -197,6 +202,10 @@ jobs:
             PHYSFORGE_S04_OUT=artifacts/requalification-t02/s04 node scripts/requalification-s04.mjs
           elif [ "$SHARD" = flagship ]; then
             PHYSFORGE_FLAGSHIP_OUT=artifacts/requalification-t02/flagship node scripts/requalification-flagship.mjs
+          elif [ "$SHARD" = b3-reference ]; then
+            node --check scripts/ui-reference-b3-ink.mjs
+            node scripts/ui-reference-b3-ink.mjs
+            node scripts/requalification-b3-visual-closure.mjs
           elif [ "$SHARD" = gold ]; then
             PHYSFORGE_VISUAL_PHASE=online PHYSFORGE_VISUAL_FOCUS=P0 node scripts/visual-audit.mjs
           else
@@ -209,6 +218,7 @@ jobs:
           path: |
             artifacts/requalification-t02/
             artifacts/ui-audit/
+            artifacts/requalification-b3-visual-closure/
           if-no-files-found: warn
           compression-level: 0
           retention-days: 14
