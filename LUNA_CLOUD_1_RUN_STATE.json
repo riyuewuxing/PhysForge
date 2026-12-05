@@ -65,13 +65,23 @@
         15941251152,
         15941291065
       ]
+    },
+    {
+      "model": "N02",
+      "path": "docs/ui-reference-replica/LUNA_CLOUD_1_N02_INTEGRATED_EVIDENCE_20261205.json",
+      "product": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "publicArtifacts": [
+        15941325744,
+        15940483790
+      ]
     }
   ],
   "completed": [
     "Original CL1 STOPPED state independently read at a5f9b211f42a3aea17f0ad629d0dd1290865f037. Candidate includes only 11 model-owned paths over Sol ffe5306a81e191f675165b313a7c6b5c41eb90fd.",
     "Shared candidate web dist built once at exact product SHA and hash manifest; uploaded 15940551496, informed CL4/CL5/CL6.",
     "Scoped 13 actually discovered test files / 103 tests passed; web typecheck and web build passed.",
-    "N01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately."
+    "N01 transferable primary online and isolated file evidence independently verified; remaining validation listed separately.",
+    "N02 transferable primary online and isolated file evidence independently verified; remaining validation listed separately."
   ],
   "remaining": [
     "Check targeted actual layer restoration, S01 stock grid and single-frame drawn ink; keep visual defects open and route shared problems to Sol.",

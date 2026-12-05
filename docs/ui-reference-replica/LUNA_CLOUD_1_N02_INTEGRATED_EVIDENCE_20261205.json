@@ -1,0 +1,220 @@
+{
+  "model": "modern-rutherford-bohr",
+  "coveredStock": 3,
+  "online": [
+    {
+      "id": 15941325744,
+      "run": 47539599572,
+      "zipSha256": "c0fcb85f58e7707e87a9af27cd5df232a054b5dc8fa2135c1f6db8c296e6273d",
+      "sha256Manifest": "1e30b15724d82192ac072f9cba4877ef3a593efa88148c385c1ec1ea7c58fe1e",
+      "archiveCrc": "PASS",
+      "referencedSha256": "PASS",
+      "memberCount": 112,
+      "rows": 9,
+      "rawPng": 26,
+      "cdpJpeg": 82,
+      "actualRenderedStates": 181,
+      "svgs": [
+        {
+          "file": "N02-rutherford-gold-foil-scatter-hd--native.svg",
+          "sha256": "9bca644703b7b902284e756101c5214125f92ed0d71c3d48796013371435e906"
+        }
+      ],
+      "html": null,
+      "browser": "158.0.8127.88",
+      "traceEvents": [],
+      "actualTailScrollCases": [],
+      "failures": [
+        {
+          "row": "N02-rutherford-gold-foil-scatter-hd",
+          "errors": [
+            "real-layer-roundtrip: AssertionError [ERR_ASSERTION]: actual canvas was not restored by layer reset"
+          ]
+        }
+      ],
+      "index": [
+        {
+          "row": "N02-rutherford-gold-foil-scatter-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "native-playback": "PASS",
+            "real-layer-roundtrip": "FAIL",
+            "camera-roundtrip": "PASS",
+            "native-svg-download": "PASS",
+            "speech-formula": "PASS",
+            "stock-story-navigation": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 8,
+          "trace": 181,
+          "offline": null
+        },
+        {
+          "row": "N02-bohr-balmer-ensemble-vs-single-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N02-bohr-photon-vs-electron-excitation-hd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "static-transport": "PASS",
+            "one-real-control-roundtrip": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 3,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N02-rutherford-gold-foil-scatter-desktop",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N02-rutherford-gold-foil-scatter-qhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N02-bohr-balmer-ensemble-vs-single-uhd",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N02-bohr-photon-vs-electron-excitation-compact",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N02-bohr-photon-vs-electron-excitation-phone",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        },
+        {
+          "row": "N02-bohr-balmer-ensemble-vs-single-projector",
+          "checks": {
+            "open-actual-ui": "PASS",
+            "speech-formula": "PASS",
+            "direct-speech": "PASS"
+          },
+          "rawPng": 2,
+          "trace": 0,
+          "offline": null
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "id": 15940483790,
+    "run": 47539715404,
+    "zipSha256": "b63995ce4ce386ecd7a6ec118af872a3f67f48fd51d12d238216d99f86472fab",
+    "sha256Manifest": "9bea62ef7f69e521aedae1f85a2a7fbbca1e3b069ddce8174e34c60109b25ad3",
+    "archiveCrc": "PASS",
+    "referencedSha256": "PASS",
+    "memberCount": 4,
+    "rows": 1,
+    "rawPng": 2,
+    "cdpJpeg": 0,
+    "actualRenderedStates": 0,
+    "svgs": [],
+    "html": {
+      "file": "modern-rutherford-bohr.html",
+      "bytes": 2161351,
+      "gzip": 1167231,
+      "sha256": "592e81bada6b5913e6c9363c35773ae9d98a85813de1ef64adad3e50c93bc488"
+    },
+    "browser": "158.0.8127.88",
+    "traceEvents": [],
+    "actualTailScrollCases": [],
+    "failures": [],
+    "index": [
+      {
+        "row": "N02-standalone",
+        "checks": {
+          "motion": {
+            "oneStep": 0.016666666666666666,
+            "runPause": 0.21666666666666692,
+            "reset": 0
+          },
+          "population": {
+            "from": 15,
+            "to": 5
+          }
+        },
+        "rawPng": 2,
+        "trace": 0,
+        "offline": {
+          "motion": {
+            "oneStep": 0.016666666666666666,
+            "runPause": 0.21666666666666692,
+            "reset": 0
+          },
+          "population": {
+            "from": 15,
+            "to": 5
+          }
+        }
+      }
+    ]
+  },
+  "abcd": {
+    "A": "All three stock seeds real 1280 studio/direct stage; scattering progresses to true 3 s demo end.",
+    "B": "Selected compact/phone/projector and 1920/2560/3840. No all-combinations claim.",
+    "C": "Analytical angle and distance, invariant drift bounds, 181 actual states/82 CDP frames; actual Bohr population/probe interventions. Distinguish demo clock from microscopic time.",
+    "D": "Continuous scattering traces verified with full demo interval, no reset/paused advance. Bohr static by contract.",
+    "E": "Representative actual screenshots viewed. In 1024 direct speech for bohr-photon-vs-electron-excitation, top text enters title and bottom rail/handle approaches/enters transport; mark as a shared-stage investigation, not signed.",
+    "F": "Workstation control step/play/pause/reset and 2D zoom/pan, story 2/3, SVG, offline one step and 15→5. Initial layer screenshot equality FAIL; targeted same-canvas recheck.",
+    "G": "No changed physics."
+  },
+  "visuallyReviewed": [
+    "Rutherford 1280 late/paused, Bohr 1024 speech, 390 DPR2 speech, UHD ensemble."
+  ],
+  "residual": "Shared stage title/dock and safe-lane candidate for Sol; preserve source/physics. Verify exact clipping from native crops and corrected frame-local receipts.",
+  "candidate": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "exactDistArtifact": 15940551496,
+  "runJobs": "Initial online jobs retain audit failures; standalone 4/4 checks and each fast branch package decoded on readback.",
+  "initialBrowserHarness": "926c63ed87896a9a2de995c888f4d503056d5928",
+  "offlineHarness": "0201ec2dcb4984bc7cae56528fa86759f6f51022",
+  "evidenceBoundary": "No strict signature, no shared/physics changes, no physical hardware or L3; tests and automated geometry never replace eye review. All source/build/browser/export work used the allowlisted public GitHub repository and standard runner. Public artifact ZIP and referenced files were independently re-read without generating substitute originals.",
+  "knownAuditIssue": "Initial draw observer did not clear on the host's full-canvas fillRect, and visually included old paints; numerical label overlaps in those initial reports are not a single-frame measurement. Locator screenshot restore initially mixed visible overlays and the canvas; preserve FAIL and use raw backing RGBA/actual geometry to resolve. Follow-up run 47540189770 was intentionally blocked before browser by audit closure rejection of the newly added offline-only file, which is individually allowlisted at 86a224cfd1309ce5ab0a38986d819fea9d5104f0."
+}
