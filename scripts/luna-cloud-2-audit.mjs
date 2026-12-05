@@ -107,6 +107,7 @@ async function metrics(page) {
       panel: box('[data-testid="right-control-panel"]'), scope: box('[data-testid="floating-scope-dock"]'),
       formulaCount: document.querySelectorAll('[data-testid="formula-card"], [data-testid="fullscreen-formula"]').length,
       katexCount: document.querySelectorAll('.katex').length,
+      katexErrorCount: document.querySelectorAll('.katex-error').length,
       katexFontLoaded: document.fonts.check('16px KaTeX_Main'),
       formulaOverflowCount: [...document.querySelectorAll('[data-testid="formula-card"] .pf-right-formula, [data-testid="fullscreen-formula"] .pf-right-formula')].filter((n) => n.scrollWidth > n.clientWidth + 2).length,
       zoom: document.querySelector('[data-testid="viewport-zoom-badge"]')?.textContent?.trim() ?? null
@@ -117,6 +118,10 @@ async function screenshot(page, name, cssScale = false) {
   await page.evaluate(async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame); });
   const bytes = await page.screenshot({ path: path.join(OUT, name), animations: 'disabled', timeout: 30000, ...(cssScale ? { scale: 'css' } : {}) });
   return { file: name, sha256: sha256(bytes), bytes: bytes.length };
+}
+async function emitReviewImage(page, label) {
+  const bytes = await page.screenshot({ type: 'jpeg', quality: 68, scale: 'css', animations: 'disabled', timeout: 30000 });
+  console.log('CL2_REVIEW_IMAGE', JSON.stringify({ label, width: await page.evaluate(() => innerWidth), height: await page.evaluate(() => innerHeight), imageBase64: bytes.toString('base64') }));
 }
 async function toolsMenu(page) {
   const button = page.getByTestId('btn-tools-menu');
@@ -171,10 +176,15 @@ async function auditPreset(page, model, env, id, label, ids, external) {
     assert.equal(row.canvas.appMode, 'studio', 'workbench mode not active');
     assert.ok(row.canvas.canvas && row.canvas.backing?.width && row.canvas.backing?.height, 'canvas or backing store is empty');
     if (row.canvas.katexCount && !row.canvas.katexFontLoaded) row.issues.push('KaTeX formula font did not load in browser');
+    if (row.canvas.katexErrorCount) row.issues.push('KaTeX rendered an invalid formula');
     if (row.canvas.formulaOverflowCount) row.issues.push('formula card horizontal overflow');
     const base = model.code + '_' + slug(id) + '_' + env.tag + '_studio';
     row.screenshot = await screenshot(page, base + '.png');
     if (env.dpr === 2) row.cssScaleScreenshot = await screenshot(page, base + '_css-scale.png', true);
+    if (env.dpr === 2 && (model.code === 'W02' || model.code === 'E07' || model.code === 'E08' || (model.code === 'W01' && id === ids[0]))) {
+      await emitReviewImage(page, model.code + ' ' + id + ' studio ' + env.tag);
+    }
+    if (row.issues.length) console.log('CL2_ROW_ISSUES', JSON.stringify({ code: row.code, preset: row.preset, viewport: row.viewport, issues: row.issues, metrics: row.canvas }));
   } catch (error) { addIssue(row, error); }
   return row;
 }
@@ -304,6 +314,7 @@ async function auditW02InvalidConfiguration(page) {
     assert.equal(result.timeAfter, 0, 'invalid physical configuration advanced the simulation clock');
     await closePanel(page);
     result.screenshot = await screenshot(page, 'W02_fdtd-overlap-invalid_390x844-dpr2_interaction.png', true);
+    await emitReviewImage(page, 'W02 fdtd-overlap-invalid post-fix mobile interaction');
   } catch (error) { addIssue(result, error); }
   return result;
 }
@@ -331,6 +342,7 @@ async function auditStory(page, model, ids, labels) {
         assert.equal(row.canvas.appMode, 'story', 'Story mode not active');
         assert.ok(row.canvas.canvas, 'Story canvas missing');
         row.screenshot = await screenshot(page, model.code + '_' + slug(ids[i]) + '_1920x1080_story.png');
+        if (i === 0) await emitReviewImage(page, model.code + ' ' + ids[i] + ' Story 1920x1080');
         if (i + 1 < ids.length) await page.getByTestId('btn-story-next').click();
       } catch (error) { addIssue(row, error); }
       rows.push(row);
@@ -411,6 +423,7 @@ try {
               stage.playControlVisible = await play.isVisible();
               assert.equal(stage.playControlVisible, true, 'direct speech play/pause control missing');
               stage.screenshot = await screenshot(page, model.code + '_' + slug(id) + '_1920x1080_direct-stage.png');
+              if (id === ids[0]) await emitReviewImage(page, model.code + ' ' + id + ' direct speech 1920x1080');
               await page.getByTestId('btn-exit-fullscreen-speech').click();
               await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.dataset.appMode === 'studio', undefined, { timeout: 7000 });
             } catch (error) { addIssue(stage, error); }
@@ -450,6 +463,14 @@ finally {
     story: report.storyRows.filter((r) => r.issues.length).length,
     interaction: report.interactionRows.filter((r) => r.issues.length).length
   };
+  const failedRows = {
+    studio: report.studioRows.filter((r) => r.issues.length).map(({ code, preset, viewport, issues, canvas }) => ({ code, preset, viewport, issues, canvas })),
+    directSpeech: report.directSpeechRows.filter((r) => r.issues.length).map(({ code, preset, issues }) => ({ code, preset, issues })),
+    story: report.storyRows.filter((r) => r.issues.length).map(({ code, preset, issues }) => ({ code, preset, issues })),
+    interaction: report.interactionRows.filter((r) => r.issues.length).map(({ code, issues }) => ({ code, issues })),
+    invalidConfiguration: report.invalidConfigurationRows.filter((r) => r.issues.length).map(({ code, requested, timeBefore, timeAfter, issues }) => ({ code, requested, timeBefore, timeAfter, issues }))
+  };
+  console.log('CL2_FAILED_ROWS', JSON.stringify(failedRows));
   const total = report.modelInventory.reduce((n, m) => n + m.count, 0);
   const browserIssues = report.studioRows.reduce((n, r) => n + r.externalRequests.length + r.pageErrors.length + r.consoleErrors.length + r.failedResponses.length, 0);
   const summary = [
