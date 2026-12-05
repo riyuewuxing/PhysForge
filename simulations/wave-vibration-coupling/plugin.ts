@@ -127,6 +127,20 @@ const paramSchema: readonly ParamFieldSpec<WaveCouplingParams>[] = [
 
 
 const liveFormulas: readonly LiveFormulaSpec[] = [{
+  id:'mach-envelope-wave',
+  title:'马赫半顶角 · 几何包络',
+  latex:'\\sin\\alpha=1/\\beta\\quad(\\beta>1)',
+  readOnly:true,
+  bindings:[],
+  when:{mode:['doppler'],sourceSpeedRatio:[1.15,1.2]}
+},{
+  id:'sonic-arrival-wave',
+  title:'声速边界 · 迟滞方程',
+  latex:'c(t-\\tau)=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|\\quad(\\beta=1)',
+  readOnly:true,
+  bindings:[],
+  when:{mode:['doppler'],sourceSpeedRatio:[1]}
+},{
   id:'retarded-wave',
   title:'因果到达 · 单支发射时间',
   latex:'c(t-\\tau)=|\\mathbf{r}_P-\\mathbf{r}_S(\\tau)|',

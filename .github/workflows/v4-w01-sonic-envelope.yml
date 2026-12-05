@@ -58,3 +58,5 @@ jobs:
           path: artifacts/v4-w01-sonic-envelope/
           if-no-files-found: warn
           retention-days: 30
+
+# R3 production delta: scoped camera, same-clock witness and native labels for exact three stocks.

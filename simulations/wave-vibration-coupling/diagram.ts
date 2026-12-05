@@ -284,7 +284,10 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
   const stockDopplerWide=p.mode==='doppler'&&
     ((p.sourceSpeedRatio===.55&&p.amplitude===.45&&p.frequency===1.8&&p.wavelength===1&&p.probeX===2&&p.probeY===0)||
-     (p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1))&&
+     (p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1)||
+     (p.probeY===0&&((p.sourceSpeedRatio===1.15&&p.amplitude===.45&&p.frequency===2&&p.wavelength===.9&&p.probeX===2)||
+     (p.sourceSpeedRatio===1&&p.amplitude===.45&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0)||
+     (p.sourceSpeedRatio===1.2&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0))))&&
     ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
   const wideFactor=stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide?1+Math.min(.87,Math.max(0,(v.height-740)/1410)):1;
   const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):wideFactor;

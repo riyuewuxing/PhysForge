@@ -83,10 +83,17 @@ function stockStandingBeat(p:Record<string,unknown>):string|null{
   if(p.amplitude===.45&&p.frequency===1.2&&p.probeX===.5)return 'standing-wave-nodes';
   return p.amplitude===.6&&p.frequency===1&&p.probeX===1?'standing-wave-node':null;
 }
-function stockSubsonicDopplerBeat(p:Record<string,unknown>):string|null{
+function stockDopplerBeat(p:Record<string,unknown>):string|null{
   if(p.mode!=='doppler')return null;
   if(p.sourceSpeedRatio===.55&&p.amplitude===.45&&p.frequency===1.8&&p.wavelength===1&&p.probeX===2&&p.probeY===0)return 'doppler-moving-source';
-  return p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1?'doppler-offaxis':null;
+  if(p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1)return 'doppler-offaxis';
+  if(p.probeY!==0)return null;
+  if(p.sourceSpeedRatio===1.15&&p.amplitude===.45&&p.frequency===2&&p.wavelength===.9&&p.probeX===2)return 'supersonic-mach-cone';
+  if(p.frequency===1.5&&p.wavelength===2&&p.probeX===0){
+    if(p.sourceSpeedRatio===1&&p.amplitude===.45)return 'doppler-sonic-boundary';
+    if(p.sourceSpeedRatio===1.2&&p.amplitude===.5)return 'doppler-two-branches';
+  }
+  return null;
 }
 import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/engine.js';
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
@@ -1940,7 +1947,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const waveStandingStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockStandingBeat(pm)&&
       waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
-    const waveDopplerStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockSubsonicDopplerBeat(pm)&&
+    const waveDopplerStory=waveDeck?.id==='wave-vibration-coupling:presets'&&waveBeat!=null&&waveBeat.id===stockDopplerBeat(pm)&&
       waveBeat.simAction==='reset-pause'&&!waveBeat.camera&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
     const waveBoundedStory=waveCausalStory||waveInterferenceStory||waveStandingStory||waveDopplerStory;
@@ -3818,7 +3825,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (pm.mode==='hemisphere-suspension'&&pm.mass===2&&pm.sweepAngleDeg===35&&pm.radiusM===1&&pm.anchorHeightM===.6)||
             (pm.mode==='fixed-rod'&&pm.mass===2&&pm.sweepAngleDeg===60&&pm.baseAngleDeg===30&&pm.pullForceN===8&&pm.rodLengthM===1.2))&&
           pm.autoSweep===true&&latestRef.current.scrubTime==null;
-        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null||stockSubsonicDopplerBeat(pm)!==null)&&latestRef.current.scrubTime==null;
+        const alignedCausalWave=p.meta.id==='wave-vibration-coupling'&&(isStockCausalWaveTeaching(pm)||stockInterferenceBeat(pm)!==null||stockStandingBeat(pm)!==null||stockDopplerBeat(pm)!==null)&&latestRef.current.scrubTime==null;
         const alignedRefraction=p.meta.id==='wave-2d-ripple-fdtd'&&pm.mode==='refraction-prism'&&
           pm.waveSpeed===1&&pm.refractiveIndexN===1.75&&pm.wavelengthCells===11&&pm.amplitude===1&&latestRef.current.scrubTime==null;
         const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&

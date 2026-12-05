@@ -99,7 +99,8 @@ try{
     await pick(p,id);
     const full=tid(p,'btn-fullscreen-speech');if(!await full.isVisible())await tid(p,'btn-tools-menu').click();
     await full.click();await tid(p,'btn-toggle-story').click();await tid(p,'story-hud').getByRole('button',{name:caption}).click();
-    r.formula=(await tid(p,'fullscreen-formula').innerText().catch(()=>''));
+    r.formula=(await tid(p,'fullscreen-formula').innerText());
+    assert.ok((await tid(p,'fullscreen-formula').locator('.katex').count())>=2,'causal/angle equation and editable wave relation both render');
     await ready(p);const x=await read(p);assert.equal(x.s.t,0);check(x.s);
     assert.equal((await tid(p,'story-progress').innerText()).trim(),n+'/13');
     r.story={...x,glyphs:ink(x),original:await original(p,width+'-'+id+'-story-initial.png')};
