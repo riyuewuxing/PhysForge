@@ -1,0 +1,56 @@
+name: V4 E01 exact composed static dipole document and classroom
+on:
+  push:
+    branches: ['cloud/v4-dot-e01-dipole-exact-composed']
+    paths: ['.github/workflows/v4-e01-dipole-exact-composed.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  e01-static-dipole-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify exact runner CJK font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Validate the exact static dipole layout
+        run: pnpm exec vitest run simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts
+      - name: Build the isolated exact Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Generate and inspect exact physical dipole surfaces
+        run: |
+          mkdir -p artifacts/e01-dipole-exact-composed
+          node apps/singlefile-exporter/export.mjs --model em-electrostatic-field --preset dipole-opposite-charges --out artifacts/e01-dipole-exact-composed/stock.html
+          node --check scripts/dot-e01-dipole-exact-composed.mjs
+          node scripts/dot-e01-dipole-exact-composed.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e01-dipole-exact-composed
+          path: artifacts/e01-dipole-exact-composed/
+          if-no-files-found: warn
+          retention-days: 30
