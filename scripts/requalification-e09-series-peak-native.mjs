@@ -28,6 +28,9 @@ const notes=(p,query)=>p.locator(query).evaluateAll(c=>c.flatMap(v=>[...v.queryS
 function physical(s,w=W0){
  assert.ok(s);assert.deepEqual([s.mode,s.inductanceH,s.capacitanceF,s.resistanceR,s.initialChargeC,s.driveVoltAmpUm,s.responseKind],['rlc-ac-resonance',.25,.1,2,0,10,1]);
  close(s.driveOmega,w,1e-12,'same actual drive omega');
+ // The raw stock uses 1/sqrt(L*C), which differs from sqrt(40) by one
+ // representable value. Once identified, reason from the actual frequency.
+ w=s.driveOmega;
  const xl=.25*w,xc=1/(.1*w),dx=xl-xc,Z=Math.hypot(2,dx),im=10/Z,phase=Math.atan2(dx,2);
  for(const [k,x] of Object.entries({reactanceL:xl,reactanceC:xc,impedanceR:2,impedanceMag:Z,referenceCurrentPeak:im,referencePhaseRad:phase,naturalPeriod:T0}))
   close(s[k],x,1e-11,'actual theoretical frequency relation '+k);
@@ -44,6 +47,8 @@ function physical(s,w=W0){
 function verifyFormula(a,o){
  assert.ok(a.includes('|Z|=\\sqrt{R^2+(X_L-X_C)^2}'),'promised impedance card');
  assert.ok(a.some(x=>x.includes('|Z|='+o.reference.Z.toFixed(3)+'\\,\\Omega')&&x.includes('I_m='+o.reference.im.toFixed(3)+'\\,\\mathrm A')),'actual predicted peak, not the instantaneous sample');
+ if(scope!=='baseline')assert.ok(a.some(x=>x.startsWith('X_L-X_C='+o.reference.dx.toFixed(3)+'\\,\\Omega')),
+  'new stock card must use the actual, signed net reactance in Ohms');
  assert.ok(a.includes('u_L+Ri+q/C=u_s')&&a.includes('E_C+E_L+Q_{\\rm heat}=E_0+W_s'));
  assert.ok(a.some(x=>x.startsWith('i='+o.s.currentI.toFixed(3)+'\\,\\mathrm A')),'real signed i in separate card');
 }
@@ -125,7 +130,7 @@ function dims(d){
 }
 function coverage(d,key,{expectedFull=true}={}){
  const {k,map}=dims(d),state=d.state,refs=physical(state,state.driveOmega).reference;
- const labels=d.labels.filter(x=>/^(i=|q=|uC=|uL=|u源=|Iₘ\(ω\)|参考 Iₘ|X_L=|X_C=|\|Z\|=|R=|ω=|串联 RLC|解析响应参考)/.test(x.s));
+ const labels=d.labels.filter(x=>/^(i=|q=|uC=|uL=|u源=|Iₘ\(ω\)|参考 Iₘ|X_L=|X_C=|\|Z\|=|R=|ω=|ω₀=|串联 RLC|解析响应参考)/.test(x.s));
  const h=labels.find(x=>x.s.startsWith('q='));
  const mainRects={circuit:box(map(-2.995,1.18),map(-.19,-1.15)),
    response:box(map(.33,1.33),map(2.94,-1.02)),
@@ -140,7 +145,23 @@ function coverage(d,key,{expectedFull=true}={}){
   measuredR:has([at,horizontal],'#38bdf8'),measuredZ:has([at,resultant],'#fbbf24'),measuredNet:has([horizontal,resultant],'#fbbf24')};
  const arc= circle(-1.55,-.72,.23),fraction=(state.driveOmega-1)/34,railX=-2.6+5.2*fraction;
  const marker=circle(.36+2.52*fraction,.52+.64*refs.im/5,.045),rail=circle(railX,-2.18,.035);
- const fits={key,stateT:state.t,view:d.view,canvas:d.canvas,overlays:d.overlays,vectors,groups:mainRects,
+ const label=labels.find(x=>x.s.startsWith('Iₘ(ω)')),omegaLabel=labels.find(x=>x.s.startsWith('ω₀=')),
+  curve=d.traces.find(t=>t.kind>=171),railAtAnalytic=map(.36+2.52*(state.inductanceH===.25&&state.capacitanceF===.1?(1/Math.sqrt(.25*.1)-1)/34:0),.52);
+ let clearance=null;
+ if(label&&curve){
+  const yy=[];
+  for(let i=1;i<curve.points.length;i++){
+   const u=curve.points[i-1],v=curve.points[i],a=Math.max(label.left,u.x),b=Math.min(label.right,v.x);
+   if(a<=b&&v.x>u.x)for(const x of [a,b])yy.push(u.y+(v.y-u.y)*(x-u.x)/(v.x-u.x));
+  }
+  if(yy.length)clearance=Math.min(...yy)-label.bottom;
+ }
+ const ray=d.traces.find(t=>t.kind===2&&t.color==='#fbbf24'&&
+  t.points.every(x=>Math.abs(x.x-railAtAnalytic.x)<.8)&&t.points.some(x=>Math.abs(x.y-railAtAnalytic.y)<.8));
+ const plotText={inkClearanceAboveActualCurveCSS:clearance,captionInk:label?[label.left,label.top,label.right,label.bottom]:null,
+   peakRayX:ray?.points[0].x??null,analyticLabelX:omegaLabel?.at.x??null,analyticInk:omegaLabel?[omegaLabel.left,omegaLabel.top,omegaLabel.right,omegaLabel.bottom]:null,
+   leftTickInk:d.labels.find(t=>t.s==='1')??null};
+ const fits={key,stateT:state.t,view:d.view,canvas:d.canvas,overlays:d.overlays,vectors,groups:mainRects,plotText,
   circuitSource:arc,selectedResponsePoint:marker,railDot:rail,coil:d.traces.some(t=>t.kind===81),curve:d.traces.find(t=>t.kind>=171)?.kind,
   labels,qInk:h?{font:h.font,height:h.bottom-h.top,left:h.left,right:h.right}:null,
   groupHits:Object.entries(mainRects).flatMap(([name,q])=>d.overlays.filter(z=>ix(q,z)).map(z=>[name,z.id])),
@@ -150,6 +171,11 @@ function coverage(d,key,{expectedFull=true}={}){
   assert.ok(fits.coil&&arc&&rail&&marker&&fits.curve&&refsDrawn,'actual phasor, measured circuit, rail and point geometry '+JSON.stringify({...fits,labels:[]}));
   assert.equal(vectors.measuredNet,Math.abs(refs.dx)>1e-10,'net reactance vector only when actual nonzero');
   assert.ok(h&&labels.some(x=>x.s.includes('非瞬时电流')),'keep analytic reference separated from actual current');
+  if(scope!=='baseline'){
+   assert.ok(clearance!==null&&clearance>=1.5,'actual caption separated from true resonance curve '+JSON.stringify(plotText));
+   close(plotText.analyticLabelX,plotText.peakRayX,.6,'actual label attached to true peak independent of current selection');
+   if(plotText.leftTickInk&&omegaLabel)assert.ok(!ix(omegaLabel,plotText.leftTickInk),'separate actual 1 and omega0 tick ink');
+  }
  }
  return fits;
 }
@@ -218,7 +244,11 @@ async function motion(p){
  const a=await notes(p,'[data-testid=formula-card]');verifyFormula(a,start);
  const d=await painted(p);
  report.motion={initial:{...start,formula:a,appearance:coverage(d,'real initial exact stock'),current:currentArrow(d),original:await photo(p,'01-true-resonant-initial-zero-current')}};
- assert.equal(start.s.currentI,0);assert.equal(start.reference.im,5);assert.equal(start.reference.dx,0);assert.equal(start.reference.particularI,5);
+ assert.equal(start.s.currentI,0);
+ close(start.reference.dx,0,1e-12,'observed reactance cancellation');
+ close(start.s.reactanceL-start.s.reactanceC,0,1e-12,'native reactance cancellation');
+ close(start.reference.im,5,1e-12,'resonance reference is not the actual initial i');
+ close(start.reference.particularI,5,1e-12,'real stock phase zero');
  await p.evaluate(()=>{
   const c=document.querySelector('[data-testid=simulation-canvas]'),w={frames:[],rafFrames:[],clicks:[],t:0,rt:0};
   window.__peakNative=w;
@@ -333,21 +363,23 @@ async function drag(p){
  await p.mouse.move(x(at),y(at));await settle(p);
  report.drag={before,exactPointerPage:[x(at),y(at)],targetPage:[x(goal),y(goal)],hover:await photo(p,'07-actual-stock-frequency-handle-hover')};
  await p.mouse.down();await p.mouse.move(x(goal),y(goal),{steps:9});await p.mouse.up();
- await p.waitForFunction(n=>Math.abs(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.lcRendered??'null')?.driveOmega-n)<1e-12,n);
+ await p.waitForFunction(n=>Math.abs(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.lcRendered??'null')?.driveOmega-n)<=.110000001,n);
  await settle(p);
- const o=physical(await read(p),n),v=await painted(p),a=await notes(p,'[data-testid=formula-card]');verifyFormula(a,o);
+ const changed=await read(p),w=changed.driveOmega;
+ close(w,n,.110000001,'actual drag landing within the native 0.1 rad/s rail quantum');
+ const o=physical(changed,w),v=await painted(p),a=await notes(p,'[data-testid=formula-card]');verifyFormula(a,o);
  report.drag.detuned={...o,formula:a,appearance:coverage(v,'visible real inductive detune'),events:await p.evaluate(()=>window.__peakPointer),png:await photo(p,'08-native-inductive-detuned-frequency')};
  assert.ok(report.drag.detuned.events.some(x=>x.k==='pointerdown'&&x.trusted)&&report.drag.detuned.events.some(x=>x.k==='pointermove'&&x.buttons===1&&x.trusted)&&report.drag.detuned.events.some(x=>x.k==='pointerup'&&x.trusted));
  assert.ok(o.reference.dx>1&&o.reference.Z>2&&o.reference.im<5&&o.reference.phase>0&&o.s.t===0&&o.s.currentI===0);
  const toolbar=p.locator('[data-testid=topbar]');
- await toolbar.getByTestId('btn-step').click();await settle(p);const evolved=physical(await read(p),n);
+ await toolbar.getByTestId('btn-step').click();await settle(p);const evolved=physical(await read(p),w);
  close(evolved.s.t,1/60,1e-9,'real Step after actual drag');
  await toolbar.getByTestId('btn-reset').click();await settle(p);assert.deepEqual(await read(p),o.s);
  const select=by(p,'preset-select');
  if(await select.inputValue()===preset)await select.selectOption('rlc-detuned-driven');
  await select.selectOption(preset);await settle(p);
- const returned=physical(await read(p));assert.equal(returned.s.t,0);assert.equal(returned.reference.dx,0);
- assert.equal(returned.reference.im,5);report.drag.heldStep=evolved;report.drag.resetExact=true;report.drag.returned=returned;
+ const returned=physical(await read(p));assert.equal(returned.s.t,0);close(returned.reference.dx,0,1e-12,'real preset restores resonance');
+ close(returned.reference.im,5,1e-12,'real preset restores reference peak');report.drag.heldStep=evolved;report.drag.resetExact=true;report.drag.returned=returned;
 }
 async function views(viewport,withStory){
  const {p,c}=await context(viewport);const label=String(viewport.width);
@@ -363,12 +395,17 @@ async function views(viewport,withStory){
    for(const v of [row.workbench,row.direct]){
     if(v.facts.groupHits.length||v.facts.inkHits.length)report.holds.push({kind:'actual ordinary/direct host overlap to inspect',mode:v.facts.key,photo:v.png,groups:v.facts.groupHits,ink:v.facts.inkHits});
     if(scope==='baseline'&&viewport.width===3840&&Number.parseInt(v.facts.qInk.font)<20)report.holds.push({kind:'actual 4K primary classroom q smaller than accepted class minimum',mode:v.facts.key,photo:v.png,ink:v.facts.qInk});
+    if(scope!=='baseline')assert.equal(parseInt(v.facts.qInk.font,10),viewport.width===3840?20:11);
    }
    assert.equal(await by(p,'btn-view-3d-fullscreen').count(),0);
   });
   if(withStory&&await by(p,'btn-toggle-story').isVisible())await phase('actual-generated-series-beat-two',p,async()=>{
    await by(p,'btn-toggle-story').click();const h=by(p,'story-hud');await h.waitFor();
-   const beat=h.getByRole('button',{name:/第 2 镜/});assert.ok(await beat.isVisible());
+   report.storyNavigation={};
+   await h.locator('button').first().waitFor({state:'visible',timeout:8500});
+   report.storyNavigation.buttons=await h.locator('button').evaluateAll(xs=>xs.map(x=>({label:x.getAttribute('aria-label'),title:x.title,text:x.textContent})));
+   const beat=h.getByRole('button',{name:/第\s*2\s*镜/});
+   await beat.waitFor({state:'visible',timeout:9000});
    await beat.click();await p.waitForFunction(()=>{const s=JSON.parse(document.querySelector('canvas[data-lc-rendered]')?.dataset.lcRendered??'null');return s?.mode==='rlc-ac-resonance'&&s.resistanceR===2&&Math.abs(s.driveOmega-Math.sqrt(40))<1e-12;});
    await settle(p);const d=await painted(p),o=physical(d.state),a=await notes(p,'[data-testid=fullscreen-formula]');verifyFormula(a,o);
    const x=report.story={authored:false,caption:await by(p,'story-caption').innerText(),progress:await by(p,'story-progress').innerText(),appearance:coverage(d,'actual generated series beat'),formula:a,png:await photo(p,'1024-actual-generated-series-beat-two')};
@@ -408,7 +445,7 @@ try {
  if(scope==='file'){
   const {p,c}=await context({width:1280,height:760},{offline:true});
   try{await phase('actual-file-only',p,()=>file(p));}finally{await c.close();}
- }else if(scope==='baseline'){
+ }else if(scope==='baseline'||scope==='web'){
   const {p,c}=await context({width:1280,height:720},{record:true});const v=p.video();
   try{
    await phase('short-original-resonant-start-and-polarity-evolution',p,()=>motion(p));

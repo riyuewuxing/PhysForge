@@ -1,4 +1,4 @@
-name: V4 Dot E09 exact resonance existing-build original proof
+name: V4 Dot Luna-B E09 actual series resonant circuit, frequency pointer and exact file
 on:
   push:
     branches: ['cloud/v4-dot-luna-b-e09-series-resonance-peak']
@@ -9,46 +9,70 @@ permissions:
   contents: read
   actions: read
 env:
-  PHYSFORGE_PRODUCT_SHA: '12c78dde6e5345226d0404c6bc5ef986f9f8b80b'
-  PHYSFORGE_E09_SCOPE: baseline
+  VITE_BASE_PATH: /PhysForge/
+  PHYSFORGE_PRODUCT_SHA: 'e68ea18ff46fed4c22b6830b650922d51bcaf62c'
 jobs:
-  exact-model-resonance-existing-web:
+  current-web-native:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 17
+    env:
+      PHYSFORGE_E09_SCOPE: web
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Refuse production changes, pin exact baseline relevant closure
+      - name: Pin exact isolated resonant model render/physics, Stage unchanged sources
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "e46beb720074da1af95a10f747f9e073f1034425"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.ts)" = "fd5e87b0dafe3a708b41c7908325074fdb8fd047"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.test.ts)" = "45848d37676687544921b11e8b77383cd2ed8d1d"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts)" = "129458fd8c1ab6d0f96ffb52b16e8486efc32fb3"
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = "d6dd4dd818f3a06285af92322ddc55a7f4a0dc3e"
-          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "06f2a1fad4f4434e2377597d141d07f44c6d7b56"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = "a8f99131f3406ce4553772c87db94c72e5d14386"
           test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
-          test "$(git rev-parse HEAD:packages/physics-core/src/integrators/index.ts)" = "4a757f50ff702a9ac848de6d7c960b6388e71890"
-          test "$(git rev-parse HEAD:packages/export-studio/src/svgRenderer.ts)" = "d3b6115240e8019d0ccc101fe49027a8eeb483ce"
-          test "$(git merge-base "223b39c77224acc493ff40a553df4af1166c082f" HEAD)" = "223b39c77224acc493ff40a553df4af1166c082f"
-          git diff --name-only "223b39c77224acc493ff40a553df4af1166c082f" HEAD | while IFS= read -r f; do case "$f" in
-            .github/workflows/v4-dot-e09-series-peak-native.yml|scripts/requalification-e09-series-peak-native.mjs|docs/v4-luna-b-e09-series-47109686651-old-readback.json) ;;
-            *) echo "Unexpected extra delta $f" >&2; exit 1 ;;
-          esac; done
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e09-series-peak-native.yml|scripts/requalification-e09-series-peak-native.mjs) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
       - uses: pnpm/action-setup@v4
         with: {version: 10}
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: pnpm}
       - run: pnpm install --frozen-lockfile
-      - name: Use the existing audited Web bytes, not a repeat build
-        uses: actions/download-artifact@v4
+      - name: Web types and one exact build, no replay of old numeric suite
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e09-series-peak
+          pnpm --filter @physforge/simulations typecheck | tee artifacts/e09-series-peak/simulations-typecheck.txt
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.test.ts simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts | tee artifacts/e09-series-peak/targeted-unit.txt
+          pnpm --filter @physforge/web typecheck | tee artifacts/e09-series-peak/web-typecheck.txt
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const root='apps/web/dist', h=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,f),h(fs.readFileSync(f))]];
+          });
+          const rows=walk(root);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify({source:process.env.PHYSFORGE_PRODUCT_SHA,harness:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,
+            files:rows.length,indexSha256:h(fs.readFileSync(path.join(root,'index.html'))),distSha256:h(JSON.stringify(rows))},null,2)+'\n');
+          JS
+      - uses: actions/upload-artifact@v4
         with:
-          name: v4-e09-rlc-critical-exact-web-dist
-          repository: riyuewuxing/PhysForge
-          run-id: 47462306001
-          github-token: ${{ github.token }}
-          path: apps/web/dist
+          name: v4-e09-series-peak-exact-web-dist
+          path: apps/web/dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
       - name: Recover pinned runner CJK
         uses: actions/download-artifact@v4
         with:
@@ -72,13 +96,80 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends ffmpeg
           fi
-      - name: Actual release, vector, frequency pointer, axes and UHD model text
+      - name: Actual release, vector plot, frequency drag, worksheet and affected views
         run: node scripts/requalification-e09-series-peak-native.mjs
         timeout-minutes: 6
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-e09-series-peak-baseline-${{ github.sha }}
+          name: v4-e09-series-peak-actual-web-${{ github.sha }}
+          path: artifacts/e09-series-peak/
+          if-no-files-found: error
+          retention-days: 30
+  disconnected-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    env:
+      PHYSFORGE_E09_SCOPE: file
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin exact isolated resonant model render/physics, Stage unchanged sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "e46beb720074da1af95a10f747f9e073f1034425"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.ts)" = "fd5e87b0dafe3a708b41c7908325074fdb8fd047"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.test.ts)" = "45848d37676687544921b11e8b77383cd2ed8d1d"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts)" = "129458fd8c1ab6d0f96ffb52b16e8486efc32fb3"
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = "d6dd4dd818f3a06285af92322ddc55a7f4a0dc3e"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = "a8f99131f3406ce4553772c87db94c72e5d14386"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = "569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9"
+          test "$(git merge-base "$PHYSFORGE_PRODUCT_SHA" HEAD)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --name-only "$PHYSFORGE_PRODUCT_SHA" HEAD | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e09-series-peak-native.yml|scripts/requalification-e09-series-peak-native.mjs) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Export only actual selected resonant stock file
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/e09-series-peak
+          pnpm --filter @physforge/singlefile-exporter typecheck | tee artifacts/e09-series-peak/singlefile-typecheck.txt
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-series-resonance-peak --out artifacts/e09-series-peak/em-lc-rlc-oscillation.html 2>&1 | tee artifacts/e09-series-peak/export.log
+          test -s artifacts/e09-series-peak/em-lc-rlc-oscillation.html
+      - name: Recover pinned runner CJK
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Native Chromium and runner-only CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          mkdir -p artifacts/e09-series-peak
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' | tee artifacts/e09-series-peak/font.txt
+          pnpm exec playwright install --with-deps chromium
+      - name: Open real file offline, only native stock step and reset
+        run: node scripts/requalification-e09-series-peak-native.mjs
+        timeout-minutes: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-series-peak-actual-file-${{ github.sha }}
           path: artifacts/e09-series-peak/
           if-no-files-found: error
           retention-days: 30
