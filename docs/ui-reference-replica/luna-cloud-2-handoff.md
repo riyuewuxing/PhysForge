@@ -7,7 +7,7 @@ Status: **RUNNING** · Task: `PF-V4-CL2-WAVE-EM-20261205`
 - Repository: `riyuewuxing/PhysForge` (GitHub metadata verified `public`).
 - Branch: `assist/v4-cloud-luna-2-wave-em`.
 - Shared integration baseline: `e293743fb2869f61a14ada5e40f74e7d6767a572`.
-- Current branch head: `d74291e14dcabd2f37f572e0e5f9b6157d83dd4a` (W01 targeted run 47537776997 is in progress; acceptance pending). Latest accepted E08 product SHA: `f40d4264ff9d87148a01015baad5f0bf475e0246`.
+- Current branch head: `46e766f1fdde3785f8ff1f6ae4911865e297a38c` (W01 accepted on run 47540684257). Latest accepted model product SHA: `46e766f1fdde3785f8ff1f6ae4911865e297a38c`.
 - Product sources stay inside the owned model directories: W01 `wave-vibration-coupling`, W02 `wave-2d-ripple-fdtd`, E07 `em-ac-generator-rms`, and E08 `em-transformer-grid`.
 - The isolated workflow runs only on this branch, checks the public repository guard, uses `ubuntu-latest`, and keeps generated screenshots/reports in Actions artifacts. It does not deploy or publish the application.
 
@@ -27,7 +27,7 @@ Test, build, browser, and screenshot evidence will be tied to actual source SHA 
 
 | Model | Product change | Targeted tests | Five-environment visuals | Dynamic / Story / direct speech | Status |
 |---|---|---|---|---|---|
-| W01 | Retarded-time and signed-interference equations stacked; assertion coverage added for Doppler conditions, standing nodes, traveling slope, and live formulas | Corrected source `d74291e14dcabd2f37f572e0e5f9b6157d83dd4a`, public run 47537776997 in progress. Earlier candidate `985da2e` run 47537374009 failed at the targeted test step before build/audit. | Pending corrected run and manual review of all 13 390×844 DPR2 captures | Pending corrected run | RUNNING |
+| W01 | Retarded-time coordinate equations in gathered rows; Doppler arrival state separated from the receiver point | 34 assertions PASS, including 6 diagram tests; public run 47540684257 | 65/65 rows across 13 presets and five environments PASS; zero formula overflow | 13/13 direct speech and Story; dynamic drag, playback, pause, reset, pan and zoom PASS | PASS |
 | W02 | B invalid-overlap label/physical-request-boundary patch; stacked formula layout and presentation regression coverage | 31 assertions PASS | 30/30 workbench rows PASS; formula and layout issues 0 | 6/6 direct speech, 6/6 Story, dynamic drag plus live ripple pixels PASS; invalid 20/14 configuration remained at t=0 | PASS |
 | E07 | C-owned formula and engine coverage; responsive portrait stack places generator above the readable voltage/power plot | 28 assertions PASS | 30/30 workbench rows PASS; all six 390×844 DPR2 captures manually reviewed, portrait labels/readouts separated | 6/6 direct speech, 6/6 Story, interaction row PASS | PASS |
 | E08 | Portrait adjustment rail reserved as a fixed label obstacle; full control value and range retained with unambiguous guidance | 19 model assertions PASS | 35/35 workbench rows PASS; all seven 390×844 DPR2 preset captures manually reviewed | 7/7 direct speech, 7/7 Story, 1 parameter interaction PASS | PASS |
@@ -38,10 +38,12 @@ E07 acceptance is tied to product SHA `0604fa7be70309f3658ef1ad520cd138c3dd810b`
 
 E08 acceptance is tied to product SHA `f40d4264ff9d87148a01015baad5f0bf475e0246`, public Actions run `47537142281`, and artifact `15939488515`. The first genuine phone screenshots showed the adjustment track crossing its guidance. The portrait renderer now reserves the track as a fixed label obstacle; its actual hit row, displayed model parameter and full range remain intact. All seven 390×844 DPR2 presets were manually reviewed after the correction, as were direct speech and Story. All 19 model assertions, 35/35 workbench rows, 7/7 direct-speech rows, 7/7 Story rows, and the interaction row passed with zero invalid configurations, browser issues or errors. The Story shared host title remains clipped at the top edge; the model-owned content is visible and the host is outside this branch's allowed files.
 
-W01 source changes are in candidate SHA `d74291e14dcabd2f37f572e0e5f9b6157d83dd4a`. The first run `47537374009` failed during the model test step before build/browser audit; its corrected assertion has been pushed and run `47537776997` is in progress. No W01 acceptance is claimed yet.
+W01 acceptance is tied to product SHA `46e766f1fdde3785f8ff1f6ae4911865e297a38c`, public Actions run `47540684257`, and artifact `15941735413`. The run passed 34 assertions, all 65 workbench rows for 13 presets over five environments, 13 direct-speech rows, 13 Story rows, and the live interaction; browser issues, formula overflow, and errors were zero. Manually reviewed the direct-speech and Story screenshots and every one of the 13 390×844 DPR2 preset captures. The mobile review found and corrected an arrival-status label crossing the receiver marker; the new phone captures show the text clearly separated. The retarded-distance equation is written as Δx and Δy coordinate definitions with a gathered squared-distance relation and nonnegative distance. No font-size reduction or physical-value substitution was used.
+
+Earlier W01 runs remain recorded as failures: `985da2e` failed its test gate; `d74291e` passed tests/build but had 40 formula-overflow rows; `0f1127a` and `66aabec` each had 20 retarded-formula overflows; `5b39e1d` failed a stale test expectation after moving to gathered. These runs are not acceptance evidence. The passing product SHA is `46e766f1fdde3785f8ff1f6ae4911865e297a38c`.
 
 ## Remaining
 
-1. Finish corrected W01 tests and review all 13 phone captures, direct speech, Story, five environments, and live interaction.
-2. Run the final four-model matrix on final product code; manually review captured screens and scientific-correctness evidence.
-3. Update `LUNA_CLOUD_2_RUN_STATE.json` after each accepted model and finish with `STOPPED`, actual final product SHA, evidence IDs, and any host-scope visual remainder.
+1. Add the explicit lower bound (0\le\tau\) beside the existing (\tau\le t) retarded-time condition and capture four 1024×571 formula screenshots for manual review.
+2. Run the final four-model matrix on the final product source, including the W02 invalid 20/14 request boundary; manually review the applicable screenshots and report.
+3. Finish `LUNA_CLOUD_2_RUN_STATE.json` with `STOPPED`, actual final product SHA, evidence IDs, and remaining host-scope items.

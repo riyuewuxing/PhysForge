@@ -4,8 +4,8 @@
   "branch": "assist/v4-cloud-luna-2-wave-em",
   "task_id": "PF-V4-CL2-WAVE-EM-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T15:43:11Z",
-  "latest_product_sha": "d74291e14dcabd2f37f572e0e5f9b6157d83dd4a",
+  "updated_at_utc": "2026-12-05T16:18:41Z",
+  "latest_product_sha": "46e766f1fdde3785f8ff1f6ae4911865e297a38c",
   "last_evidence": [
     "Repository riyuewuxing/PhysForge was read from GitHub and verified public; the isolated branch was created at the shared integration baseline e293743fb2869f61a14ada5e40f74e7d6767a572.",
     "B branch HEAD cd0045963d66f92439571f983775176950c7732f and product 75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e were verified STOPPED from its handoff and state file.",
@@ -15,18 +15,21 @@
     "E07 product SHA 0604fa7be70309f3658ef1ad520cd138c3dd810b passed public Actions run 47527852405 (artifact 15935374527): 28 model assertions, 30 workbench rows, 6 direct-speech rows, 6 Story rows, and 1 interaction row; zero browser issues/errors. Manually reviewed the direct-speech, Story, and all six 390x844 DPR2 preset captures after portrait layout repair.",
     "E08 product SHA f40d4264ff9d87148a01015baad5f0bf475e0246 passed public Actions run 47537142281 (artifact 15939488515): 19 model assertions, 35 workbench rows, 7 direct-speech rows, 7 Story rows, and 1 parameter-interaction row; zero invalid configurations, failed rows, browser issues, or errors. The run used the public ubuntu-latest runner and built the exact /PhysForge/ output.",
     "Manually reviewed all seven E08 390x844 DPR2 screenshots, the direct-speech screen, and Story screen from run 47537142281. The portrait rail no longer crosses its slider guidance; full values and 13px labels remain visible. Story's shared host title is cropped at the viewport top and remains an out-of-scope host issue.",
-    "W01 candidate SHA 985da2ea2acd67dd1d36859fd90f81fdf3643c3d failed its targeted public Actions test step in run 47537374009 before build and browser audit. A corrected W01 test expectation was committed as d74291e14dcabd2f37f572e0e5f9b6157d83dd4a; run 47537776997 is in progress. Do not count either W01 run as accepted until the corrected run and manual screenshot review finish."
+    "W01 run 47537374009 failed its targeted-test gate; corrected assertion commit d74291e14dcabd2f37f572e0e5f9b6157d83dd4a passed tests/build in run 47537776997 but its browser audit found 40 formula-overflow rows. Commit 0f1127aeb363f56b3d9a5fef01fcc6c89b35762b passed tests/build but run 47538907214 found 20 retarded-formula overflow rows. Commit 66aabec40749c1517d2470acb01c5d3040711b00 run 47539360266 kept the same 20 aligned-column overflows. Commit 5b39e1d14b0969607a9cafadd94239d736dad984 run 47539942596 stopped at the targeted-test gate because one assertion still expected aligned after the formula switched to gathered.",
+    "W01 product SHA 46e766f1fdde3785f8ff1f6ae4911865e297a38c passed public Actions run 47540684257 (artifact 15941735413): 34 model assertions, 65/65 workbench rows across 13 presets and five environments, 13/13 direct-speech rows, 13/13 Story rows, and one dynamic-interaction row; failed rows, formula overflow, browser issues, and runtime errors were all zero.",
+    "Manually reviewed all 13 W01 390x844 DPR2 captures, direct-speech and Story captures from run 47540684257. The first phone review found the Doppler arrival-state text crossed the receiver marker; the model-owned label lane was moved and re-reviewed on the passing run. Formula cards retain full equations and values without font reduction. Story numerical readouts remain available in the host's scrollable formula pane."
   ],
   "completed": [
     "W02: invalid 20-cell-width / 14-cell-separation request remains unchanged, displays the warning above the tank, and does not start solving; all six presets pass the five-environment workbench, direct-speech, Story, formula-overflow, and real dynamic-interaction checks. Product SHA 91b7efd4271042f20911dffae7dcf179bcf6791f; Actions run 47525907585; artifact 15935034438.",
     "E07: portrait generator is vertically composed with the coil apparatus above the separate voltage/power plot; waveform, readout, labels and duty rail no longer collide in reviewed phone captures, with full numerical values and font sizes preserved. All six presets pass five-environment workbench, direct-speech, Story, engine tests, and interaction. Product SHA 0604fa7be70309f3658ef1ad520cd138c3dd810b; Actions run 47527852405; artifact 15935374527.",
-    "E08: a portrait-only rail obstacle prevents the generic label placer from drawing slider guidance across the adjustment line; guidance names the active control and full range, while the apparatus keeps its dynamic R₀/k₁ readout and the real handle hit row. All seven presets pass five-environment workbench, direct-speech, Story, formula/layout tests, and parameter interaction. Product SHA f40d4264ff9d87148a01015baad5f0bf475e0246; Actions run 47537142281; artifact 15939488515. Manually reviewed seven phone captures. Story host-title top crop remains outside this model's allowed files."
+    "E08: a portrait-only rail obstacle prevents the generic label placer from drawing slider guidance across the adjustment line; guidance names the active control and full range, while the apparatus keeps its dynamic R₀/k₁ readout and the real handle hit row. All seven presets pass five-environment workbench, direct-speech, Story, formula/layout tests, and parameter interaction. Product SHA f40d4264ff9d87148a01015baad5f0bf475e0246; Actions run 47537142281; artifact 15939488515. Manually reviewed seven phone captures. Story host-title top crop remains outside this model's allowed files.",
+    "W01: Doppler distance equations use a gathered coordinate form, and the receiver arrival text sits off the physical marker. Product SHA 46e766f1fdde3785f8ff1f6ae4911865e297a38c; Actions run 47540684257; artifact 15941735413. Manually reviewed all 13 phone presets plus direct speech and Story."
   ],
   "remaining": [
-    "Complete W01 formula/test gate, inspect all 13 portrait presets, and verify direct speech, Story, five environments, and dynamic interaction.",
-    "Run a final four-model matrix on the final product code, including scientific correctness and W02 invalid-configuration evidence, then manually review the applicable screenshots and record report/artifact identities."
+    "Add the nonnegative lower bound for retarded emission time (0 ≤ τ ≤ t) and capture W01 narrow-workbench formula screenshots for the transverse, standing, interference, and Doppler layouts for manual review.",
+    "Run and manually review the final four-model matrix on the final product source, including the unchanged W02 invalid-configuration boundary; record final report/artifact identities and stop."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Finish corrected W01 Actions run 47537776997; inspect its full preset screenshot set and real interaction before acceptance."
+  "next_action": "Finish the W01 retarded-time lower-bound and formula screenshot capture, then run the final [CL2:ALL] public acceptance matrix."
 }
