@@ -951,6 +951,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
+    const measuredLaneModels=['builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
+    const readMeasuredObstacles=():LaneObstacle[]=>{
+      const cur=latestRef.current,box=canvas.getBoundingClientRect();
+      const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
+        ? [['panel','fullscreen-formula'],['dock','fullscreen-controls'],['title','fullscreen-title']]
+        : [['panel','right-control-panel'],['dock','floating-scope-dock']];
+      return ids.flatMap(([role,id])=>{
+        const el=document.querySelector<HTMLElement>('[data-testid="'+id+'"]');
+        if(!el)return [];
+        const r=el.getBoundingClientRect(),style=getComputedStyle(el);
+        if(style.display==='none'||style.visibility==='hidden'||r.width<=0||r.height<=0)return [];
+        return [{role,rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}}];
+      });
+    };
+    const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const workbenchAutomatic=['builder-circuit-mna','builder-optics-ray'].includes(p.meta.id)&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(workbenchAutomatic&&drawState!==null){
@@ -1396,10 +1411,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const hud=projectileStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():undefined;
       const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?(projectileStockStory?Math.min(v.width-26,panel.left-box.left-16):panel.left-box.left-16):v.width-300):v.width-26;
       const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?(projectileStockStory?Math.min(v.height-18,dock.top-box.top-14):dock.top-box.top-14):v.height-180):v.height-76;
-      const safe=projectileStockStory?{left:30,right,top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)}:{left:30,right,top:cur.presentationMode?90:28,bottom};
+      const safe=projectileStockStory?{left:30,right,top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)}:actualLane();
       // Quantized overlay geometry catches HUD reflow after beat changes without
       // jittering the camera for subpixel font/layout changes.
-      const key=JSON.stringify([pp.mode,pp.v0,pp.inclineDeg,pp.troughRadius,pp.launchAngleDeg,pp.dragCoeff,pp.mass,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,projectileStockStory?projectileBeat?.id:null,...(projectileStockStory?[Math.round(safe.top),Math.round(safe.right),Math.round(safe.bottom)]:[])]);
+      const key=JSON.stringify([pp.mode,pp.v0,pp.inclineDeg,pp.troughRadius,pp.launchAngleDeg,pp.dragCoeff,pp.mass,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,projectileStockStory?projectileBeat?.id:null,...([safe.left,safe.top,safe.right,safe.bottom].map(Math.round))]);
       const fresh=projectileSafeRef.current?.key!==key;
       if(fresh)projectileSafeRef.current={key,safe};
       const lane=projectileSafeRef.current!.safe;
@@ -1533,7 +1548,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const hud=document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect();
           safe={left:30,right:Math.min(right,v.width-26),top:Math.max(28,title?title.bottom-box.top+16:90),bottom:Math.min(bottom,hud?hud.top-box.top-14:v.height-18)};
           key=JSON.stringify([baseKey,Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]);
-        }else safe={left:30,right,top:cur.presentationMode?90:28,bottom};
+        }else safe=actualLane();
       }
       if(safe){
         const fresh=verticalSafeRef.current?.key!==key;
@@ -1659,12 +1674,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const key=JSON.stringify([cur.resetNonce,pp.mode,pp.mass1,pp.mass2,pp.radius1,pp.radius2,pp.impactParamB,pp.blockLength,pp.v10,pp.v20,pp.restitutionE,pp.dragForceF,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       const fresh=collisionSafeRef.current?.key!==key;
       if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        collisionSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        collisionSafeRef.current={key,safe:actualLane()};
       }
       const safe=collisionSafeRef.current!.safe;
       if(fresh||!model.collisionBoundsFit(ss,pp,v,safe)){
@@ -1678,12 +1688,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const model=p as unknown as RollingStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as RigidRollingParams;
       const key=JSON.stringify([cur.resetNonce,pp.scenario,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       if(rollingFitKeyRef.current!==key){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?Math.min(v.height-175,dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const next=model.fitRollingViewport(pp,v,{left:30,right,top:cur.presentationMode?90:28,bottom});
+        const next=model.fitRollingViewport(pp,v,actualLane());
         if(next){rollingFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
@@ -1761,21 +1766,6 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
-    const measuredLaneModels=['builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field'];
-    const readMeasuredObstacles=():LaneObstacle[]=>{
-      const cur=latestRef.current,box=canvas.getBoundingClientRect();
-      const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
-        ? [['panel','fullscreen-formula'],['dock','fullscreen-controls'],['title','fullscreen-title']]
-        : [['panel','right-control-panel'],['dock','floating-scope-dock']];
-      return ids.flatMap(([role,id])=>{
-        const el=document.querySelector<HTMLElement>('[data-testid="'+id+'"]');
-        if(!el)return [];
-        const r=el.getBoundingClientRect(),style=getComputedStyle(el);
-        if(style.display==='none'||style.visibility==='hidden'||r.width<=0||r.height<=0)return [];
-        return [{role,rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}}];
-      });
-    };
-    const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const b5Automatic=p.meta.id==='builder-custom-ode-lab'&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current&&scrub===null;
     if(b5Automatic&&drawState!==null){
@@ -2851,7 +2841,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // The built-in Story may have a compact title/formula lane. The
         // apparatus camera and the text resolver need the same real host
         // occlusions; fitting physical bounds alone cannot constrain text.
-        const hostLabelObstacles=verticalBuiltinStory?(()=>{
+        const verticalHostObstacles=verticalBuiltinStory?(()=>{
           const b=canvas.getBoundingClientRect();
           return Array.from(document.querySelectorAll('[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
             .filter(el=>el.getClientRects().length).map(el=>{
@@ -2860,8 +2850,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               const top=Math.max(0,r.top-b.top-6),bottom=Math.min(vp.height,r.bottom-b.top+6);
               return {x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top};
             }).filter(r=>r.width>0&&r.height>0);
-        })():undefined;
-        (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme,hostLabelObstacles},layerSet,showFbd,showFbd&&showFbdComp);
+        })():hostLabelObstacles;
+        (p as unknown as VerticalStagePlugin).renderVerticalCanvas(ctx,drawState as VerticalCircularState,pm as VerticalCircularParams,{...vp,theme:currentTheme,hostLabelObstacles:verticalHostObstacles},layerSet,showFbd,showFbd&&showFbdComp);
       } else if(p.meta.id==='mech-conical-turntable'&&showFbd&&!masked){
         (p as unknown as TurntableStagePlugin).renderTurntableCanvas(ctx,drawState as ConicalTurntableState,pm as ConicalTurntableParams,{...vp,theme:currentTheme,...(m07HandleLayout>1?{hostLabelObstacles}:{})},layerSet,true,showFbdComp);
       } else {
@@ -3225,6 +3215,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     else delete canvas.dataset.b3View;
     if(p.meta.id==='mech-kinematics-chase'&&frame&&drawState!==null){canvas.dataset.chaseRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.chaseViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:chaseStockStory,safe:chaseSafeRef.current?.safe});canvas.dataset.chaseAutoFit=String(chaseAutomatic);}
     if(p.meta.id==='mech-dynamic-equilibrium'&&frame&&drawState!==null){const layers=readDisplayedLayers();canvas.dataset.equilibriumRendered=JSON.stringify({t:frame.t,...p.engine.computeObservables(drawState,pm)});canvas.dataset.equilibriumView=layers.has('angle-curve')?'angle-curve':layers.has('aux-circle')?'aux-circle':layers.has('triangle')?'triangle':'none';canvas.dataset.equilibriumViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
+    // Exact canvas pose and simulation time for measured mechanics evidence.
+    if(frame&&drawState!==null&&['mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'].includes(p.meta.id)){
+      const automatic=projectileAutomatic||verticalAutomatic||collisionAutomatic||rollingAutomatic;
+      canvas.dataset.measuredMechanics=JSON.stringify({model:p.meta.id,t:frame.t,physics:p.engine.computeObservables(drawState,pm),
+        width:vp.width,height:vp.height,dpr:vp.dpr,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,automatic,lane:actualLane()});
+    }
     if(p.meta.id==='mech-projectile-coupling'&&frame&&drawState!==null){canvas.dataset.projectileRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.projectileViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.projectileAutoFit=String(projectileAutomatic);}
     if(p.meta.id==='em-induction-double-rod'&&frame&&drawState!==null){const model=p as unknown as InductionStagePlugin,ss=drawState as InductionState,pp=pm as InductionParams;
       canvas.dataset.inductionRendered=JSON.stringify({t:frame.t,rodMode:pp.rodMode,x1:ss.x1,x2:ss.x2,v1:ss.v1,v2:ss.v2,current:ss.current,railWidth:pp.railWidth,railWidth2:pp.railWidth2,magneticB:pp.magneticB});

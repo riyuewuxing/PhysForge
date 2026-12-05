@@ -16,6 +16,10 @@ on:
       - 'simulations/optics-ray-studio/visualStyle.test.ts'
       - 'scripts/ui-reference-b3-ink.mjs'
       - 'scripts/ui-reference-e10-labels.mjs'
+      - 'scripts/ui-reference-measured-mechanics.mjs'
+      - 'simulations/mech-projectile-coupling/**'
+      - 'simulations/comp-rigid-rolling-slip/**'
+      - 'simulations/mech-collision-recoil/**'
       - 'simulations/optics-ray-studio/sceneGeometry.ts'
       - 'simulations/stse-gravity-assist-rendezvous/**'
       - 'simulations/mech-vertical-circular/**'
@@ -83,6 +87,17 @@ jobs:
         run: pnpm exec vitest run simulations/optics-ray-studio apps/web/src/stage/spatialMaterials.test.ts
       - name: Integrated six-model and measured lane gates
         run: pnpm exec vitest run simulations/builder-custom-ode-lab simulations/comp-chaos-normal-coriolis simulations/comp-relativity-quantum-tunneling simulations/exp-electrical-error-lab simulations/thermo-piston-gas-laws simulations/thermo-cycles-kinetic-md simulations/em-ac-field-oscilloscope simulations/em-wireframe-rotation simulations/em-eddy-vortex-field apps/web/src/stage/measuredDiagramLane.test.ts
+      - name: Four mechanics model physics and exact M04 projection gates
+        run: pnpm exec vitest run simulations/mech-projectile-coupling simulations/comp-rigid-rolling-slip simulations/mech-collision-recoil simulations/mech-vertical-circular
+      - name: Diagnose existing M04 generic coordinate audit without altering its thresholds
+        run: |
+          mkdir -p artifacts/requalification-t02/build
+          set +e
+          pnpm exec vitest run simulations/coordinate-alignment.test.ts -t mech-projectile-coupling 2>&1 | tee artifacts/requalification-t02/build/m04-generic-coordinate.log
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "M04 generic audit exit=$status" | tee -a artifacts/requalification-t02/build/m04-generic-coordinate.log
+          # The exact rendered primitive gate above remains mandatory. Preserve the legacy result separately.
       - name: Build one fresh /PhysForge/ candidate from the pushed branch
         env:
           VITE_BASE_PATH: /PhysForge/
@@ -154,7 +169,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference,e10-reference,gemini-b5,gemini-c02,gemini-c03,gemini-x02,gemini-t01,gemini-t02,p1-e03,p1-e05,p1-e06]
+        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference,e10-reference,gemini-b5,gemini-c02,gemini-c03,gemini-x02,gemini-t01,gemini-t02,p1-e03,p1-e05,p1-e06,mechanics-m04,mechanics-c01,mechanics-m09,mechanics-m06]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -217,6 +232,13 @@ jobs:
             MODEL="${SHARD#gemini-}"
             node --check scripts/ui-reference-gemini-integrated-audit.mjs
             node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$SHARD" --models="${MODEL^^}" --all-presets
+          elif [[ "$SHARD" == mechanics-* ]]; then
+            MODEL="${SHARD#mechanics-}"
+            node --check scripts/ui-reference-measured-mechanics.mjs
+            node scripts/ui-reference-measured-mechanics.mjs --tag="$SHARD" --models="${MODEL^^}" --all-presets
+            if [ "$MODEL" = m04 ]; then node scripts/requalification-m04-classroom-boundaries.mjs; fi
+            if [ "$MODEL" = m06 ]; then node scripts/requalification-m06-loop-branches.mjs; fi
+            if [ "$MODEL" = m09 ]; then node scripts/requalification-m09-spheres.mjs; fi
           elif [ "$SHARD" = p1-e03 ]; then
             node scripts/requalification-e03-visual-closure.mjs
           elif [ "$SHARD" = p1-e05 ]; then
@@ -237,6 +259,10 @@ jobs:
             artifacts/ui-audit/
             artifacts/requalification-b3-visual-closure/
             artifacts/ui-reference-gemini-model-audit/
+            artifacts/ui-reference-measured-mechanics/
+            artifacts/requalification-m04-classroom-boundaries/
+            artifacts/requalification-m06-loop-branches/
+            artifacts/requalification-m09-spheres/
             artifacts/requalification-e03-visual-closure/
             artifacts/requalification-e05-remaining-events/
             artifacts/requalification-e06-boundary/
