@@ -429,7 +429,7 @@ async function verifyFormulaRows(page, selector, model, firstScreen=false) {
   assert.ok(rows.length>=(model==='M11'?3:1),'missing actual formula rows '+model);
   for(const r of rows){
     const reference=Math.min(viewport.width/1024,viewport.height/571);
-    const min=firstScreen&&model==='M11'?(r.readout?16:22)*reference:model==='S02'&&selector.includes('fullscreen-formula')&&viewport.width<500&&!r.readout?14:10.9;
+    const min=firstScreen&&model==='M11'?(r.readout?16:22)*reference:['S02','N03'].includes(model)&&selector.includes('fullscreen-formula')&&viewport.width<500&&!r.readout?14:10.9;
     assert.ok((r.latex||(r.live&&r.text))&&!r.error&&r.fontSize>=min&&r.scrollWidth<=r.clientWidth+1&&r.inkLeft!==null&&r.inkRight!==null&&r.inkLeft>=-1&&r.inkRight<=r.clientWidth+1,model+' formula overflow or illegibility '+JSON.stringify(r));
     if(firstScreen)assert.ok(r.inkTop>=card.top-1&&r.inkBottom<=card.bottom+1,model+' ink outside first screen '+JSON.stringify({r,card}));
   }
@@ -493,7 +493,7 @@ try {
           const actualOptions=await select.locator('option[value]:not([value=""])').evaluateAll(es=>es.map(e=>e.value));
           assert.deepEqual([...actualOptions].sort(),[...mod.presets].sort(),'stock preset inventory mismatch '+mod.code);
           row.selectedPreset=await select.inputValue();row.actualTheme=await page.locator('html').getAttribute('data-theme');
-          if(['M11','S02'].includes(mod.code))row.formulaStudio=await verifyFormulaRows(page,'[data-testid="right-control-panel"]',mod.code);
+          if(['M11','S02','N03'].includes(mod.code))row.formulaStudio=await verifyFormulaRows(page,'[data-testid="right-control-panel"]',mod.code);
           if(vp.width<900)await page.getByTestId('btn-close-parameter-panel').click();
           const basePrefix = `${mod.code}_${presetId}_${vp.tag}`;
           row.frames.studio = await captureFrame(page, `${basePrefix}__studio`, vp.theme);
@@ -571,7 +571,12 @@ try {
               }
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
               if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
-              if(['M11','S02'].includes(mod.code))row.formulaFullscreen=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,vp.width>=1000&&vp.height>=500);
+              if(['M11','S02','N03'].includes(mod.code))row.formulaFullscreen=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,mod.code!=='N03'&&vp.width>=1000&&vp.height>=500);
+              if(mod.code==='S02'&&presetId.startsWith('cyclotron')){
+                const tokens=await page.getByTestId('fullscreen-formula').locator('.pf-live-var[data-param]').evaluateAll(es=>es.map(e=>e.getAttribute('data-param')));
+                for(const key of ['bFieldT','cyclotronRadiusM','cyclotronVoltageV'])assert.ok(tokens.includes(key),'missing interactive cyclotron parameter '+key);
+                row.cyclotronLiveTokens=tokens;
+              }
               if(measured){
                 row.measuredFullscreen=verifyMeasuredLane(row.frames.fullscreen,mod.id);
                 assert.equal(row.measuredFullscreen.t,row.measuredStudio.t,'fullscreen changed paused physical time');
@@ -588,6 +593,7 @@ try {
               if(batchA&&!row.batchAStatic&&vp.tag==='1920x1080'){
                 await batchAPlay(page,row,mod);
                 row.frames.fullscreenLate=await captureFrame(page,`${basePrefix}__fullscreen_late`,vp.theme);
+                if(['M11','S02','N03'].includes(mod.code))row.formulaLate=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,mod.code!=='N03'&&vp.width>=1000&&vp.height>=500);
                 row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
                 if(mod.code==='M11')row.pendulumLate=verifyPendulumFraming(row.frames.fullscreenLate);
                 if(mod.code==='N03')row.nuclearLate=verifyFiniteFraming(row.frames.fullscreenLate,'nuclearFraming');
