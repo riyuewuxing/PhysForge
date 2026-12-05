@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom';
 import uPlot from 'uplot';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
-import {measuredDiagramLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
+import {measuredDiagramLane,measuredFiniteDiagramLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
 import type {CustomOdeParams,CustomOdeState} from '../../../../simulations/builder-custom-ode-lab/engine.js';
 type B5StagePlugin=typeof import('../../../../simulations/builder-custom-ode-lab/plugin.js').builderCustomOdeLabPlugin;
 import type {EmDevicesParams,EmDevicesState} from '../../../../simulations/stse-em-devices-suite/engine.js';
@@ -968,10 +968,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       });
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
+    const finiteLane=()=>measuredFiniteDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode);
     const deviceDirect=p.meta.id==='stse-em-devices-suite'&&!requestedStoryDeckRef.current&&!showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     const deviceAutomatic=deviceDirect&&!userTransformedViewRef.current&&!dragModeRef.current;
-    const deviceReadoutArea=deviceDirect?(()=>{const l=actualLane();return {left:l.left,right:l.right,top:l.top};})():undefined;
-    const deviceSafe=deviceReadoutArea?(()=>{const l=actualLane(),mark=classroomMarkScale(viewportRef.current.width,viewportRef.current.height);return {...l,top:l.top+2*Math.round(14*mark)+16};})():undefined;
+    const deviceLane=deviceDirect?finiteLane():undefined;
+    const compactDeviceHandles=Boolean(deviceLane&&pm.device==='velocity-selector'&&viewportRef.current.width<600&&deviceLane.right-deviceLane.left>=150&&deviceLane.bottom-deviceLane.top>=220);
+    const deviceReadoutArea=deviceLane?{left:deviceLane.left,right:deviceLane.right,top:deviceLane.top}:undefined;
+    const deviceSafe=deviceLane?(()=>{const l=deviceLane,mark=classroomMarkScale(viewportRef.current.width,viewportRef.current.height);return {...l,top:l.top+2*Math.round(14*mark)+16,bottom:l.bottom-(compactDeviceHandles?42*mark:0)};})():undefined;
     const deviceFrame=deviceDirect?(p as unknown as S02StagePlugin).deviceClassroomGeometry(pm as EmDevicesParams):undefined;
     if(deviceAutomatic&&drawState!==null&&deviceFrame&&deviceSafe){
       const v=viewportRef.current,cur=latestRef.current,safe=deviceSafe;
@@ -984,7 +987,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           return {x:q.x,y:q.y,leftPx:q.kind==='cue'?-4*mark:-w/2-4*mark,rightPx:q.kind==='cue'?w+14*mark:w/2+4*mark,topPx:-22*mark,bottomPx:22*mark};
         });
         ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
-        for(const handle of handles){const w=ctx.measureText(handle.label).width,side=handle.id==='device-e-field';content.push({x:handle.position.x,y:handle.position.y,leftPx:side?-w-18*hm:-16*hm,rightPx:side?16*hm:w+18*hm,topPx:-16*hm,bottomPx:16*hm});}
+        for(const handle of handles){const w=ctx.measureText(handle.label).width,side=handle.id==='device-e-field';content.push({x:handle.position.x,y:handle.position.y,leftPx:compactDeviceHandles?-16*hm:side?-w-18*hm:-16*hm,rightPx:compactDeviceHandles?16*hm:side?16*hm:w+18*hm,topPx:-16*hm,bottomPx:16*hm});}
         ctx.restore();
         const fit=fitAtomicCamera({...v,scale:4},deviceFrame.bounds,content,safe);
         if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
@@ -992,7 +995,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const nuclearAutomatic=p.meta.id==='modern-nuclear-recoil-decay'&&!userTransformedViewRef.current&&!showThreeRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(nuclearAutomatic&&drawState!==null){
-      const v=viewportRef.current,safe=actualLane(),cur=latestRef.current;
+      const v=viewportRef.current,safe=finiteLane(),cur=latestRef.current;
       const key=JSON.stringify(['N03',pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
       if(key!==workbenchFitKeyRef.current){
         const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
@@ -3145,6 +3148,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.textBaseline = 'middle';
             ctx.fillText(h.label, inboardCaption?.hover.textX ?? labelX + 7*hm, labelCenterY);
             ctx.textBaseline = 'alphabetic';
+          } else if(showHandle&&compactDeviceHandles&&deviceSafe&&deviceLane&&(h.id==='device-e-field'||h.id==='device-b-field')){
+            // Both adjustable fields retain their full value/unit below the
+            // compact apparatus instead of reserving two wide side gutters.
+            // Only the idle caption moves; the real draggable rail and hover
+            // tooltip retain their original positions and full text.
+            const mark=classroomMarkScale(vp.width,vp.height);
+            ctx.textAlign='center';ctx.textBaseline='alphabetic';
+            ctx.fillStyle=currentTheme==='projector'?(h.id==='device-e-field'?'#92400e':'#075985'):(h.color??'#7dd3fc');
+            ctx.fillText(h.label,(deviceLane.left+deviceLane.right)/2,deviceSafe.bottom+(h.id==='device-e-field'?16:34)*mark,deviceLane.right-deviceLane.left-8);
+            ctx.textAlign='left';
           } else if (showHandle && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
             const isPhotoelectricSample = plugin.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point';
@@ -3291,7 +3304,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm)});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
-    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:actualLane()});}else delete canvas.dataset.nuclearFraming;
+    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:finiteLane()});}else delete canvas.dataset.nuclearFraming;
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-photoelectric-compton'&&frame&&drawState!==null){
       const s=drawState as PhotoelectricComptonState;canvas.dataset.quantumRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(s,pm)});

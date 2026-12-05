@@ -37,21 +37,21 @@ jobs:
         run: |
           mkdir -p artifacts/t03-device-build
           node --check scripts/ui-reference-gemini-integrated-audit.mjs
-          pnpm exec vitest run simulations/stse-em-devices-suite apps/web/src/stage/measuredDiagramLane.test.ts apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/t03-device-build/tests.json
+          pnpm exec vitest run simulations/stse-em-devices-suite simulations/modern-nuclear-recoil-decay apps/web/src/stage/measuredDiagramLane.test.ts apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/t03-device-build/tests.json
           node --input-type=module <<'JS'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const r=JSON.parse(fs.readFileSync('artifacts/t03-device-build/tests.json','utf8'));
-          for(const name of ['simulations/stse-em-devices-suite/engine.test.ts','apps/web/src/stage/measuredDiagramLane.test.ts','apps/web/src/stage/presentationCamera.test.ts']){
+          for(const name of ['simulations/stse-em-devices-suite/engine.test.ts','simulations/modern-nuclear-recoil-decay/engine.test.ts','apps/web/src/stage/measuredDiagramLane.test.ts','apps/web/src/stage/presentationCamera.test.ts']){
             const t=r.testResults.find(x=>x.name.endsWith('/'+name));assert.ok(t&&t.status==='passed'&&t.assertionResults.length&&t.assertionResults.every(x=>x.status==='passed'),name);console.log(name,t.assertionResults.length)
           }
           JS
-          pnpm exec vitest run simulations/coordinate-alignment.test.ts -t 'stse-em-devices-suite' --reporter=json --outputFile=artifacts/t03-device-build/coordinate.json
+          pnpm exec vitest run simulations/coordinate-alignment.test.ts -t 'stse-em-devices-suite|modern-nuclear-recoil-decay' --reporter=json --outputFile=artifacts/t03-device-build/coordinate.json
           node --input-type=module <<'JS'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const r=JSON.parse(fs.readFileSync('artifacts/t03-device-build/coordinate.json','utf8'));
           const passed=r.testResults.flatMap(t=>t.assertionResults).filter(t=>t.status==='passed');
-          assert.equal(passed.length,1);
-          for(const id of ['stse-em-devices-suite'])assert.ok(passed.some(t=>t.fullName.includes(id)),id);
+          assert.equal(passed.length,2);
+          for(const id of ['stse-em-devices-suite','modern-nuclear-recoil-decay'])assert.ok(passed.some(t=>t.fullName.includes(id)),id);
           JS
       - run: pnpm --filter @physforge/web typecheck
       - run: pnpm --filter @physforge/web build
@@ -89,7 +89,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        model: [S02]
+        model: [S02,N03]
     env:
       PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
       MODEL: ${{ matrix.model }}
@@ -125,7 +125,7 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
       - name: Actual preset inventory, theme, DPR, fullscreen and rendered time
         run: |
-          node scripts/ui-reference-gemini-integrated-audit.mjs --tag=t03-S02 --models=S02 --all-presets
+          node scripts/ui-reference-gemini-integrated-audit.mjs --tag=t03-$MODEL --models="$MODEL" --all-presets
       - uses: actions/upload-artifact@v4
         if: always()
         with:

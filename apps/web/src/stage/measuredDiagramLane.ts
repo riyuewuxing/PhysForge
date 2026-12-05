@@ -13,3 +13,17 @@ export function measuredDiagramLane(w:number,h:number,os:readonly LaneObstacle[]
  }
  return safe;
 }
+
+/** A compact presentation header card is not a full-height inspector.
+ * Only opt-in finite diagrams in portrait presentation may use the space
+ * below it. Tall inspectors and every existing measured camera retain the
+ * original lane contract. All bounds remain disjoint from real overlays. */
+export function measuredFiniteDiagramLane(w:number,h:number,os:readonly LaneObstacle[],presentation:boolean):LaneRect{
+  if(!presentation||w>=h)return measuredDiagramLane(w,h,os);
+  const visible=intersectingLaneObstacles(w,h,os);
+  const edge=Math.max(12,Math.min(w,h)*.035);
+  const headerBottom=Math.max(edge,...visible.filter(o=>o.role==='title').map(o=>o.rect.bottom));
+  return measuredDiagramLane(w,h,visible.map(o=>
+    o.role==='panel'&&o.rect.top<=headerBottom+edge&&o.rect.bottom<=h*.4
+      ?{...o,role:'title' as const}:o));
+}
