@@ -4,25 +4,26 @@
   "branch": "assist/v4-cloud-luna-2-wave-em",
   "task_id": "PF-V4-CL2-WAVE-EM-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T13:40:39Z",
-  "latest_product_sha": "91b7efd4271042f20911dffae7dcf179bcf6791f",
+  "updated_at_utc": "2026-12-05T14:03:34Z",
+  "latest_product_sha": "0604fa7be70309f3658ef1ad520cd138c3dd810b",
   "last_evidence": [
     "Repository riyuewuxing/PhysForge was read from GitHub and verified public; the isolated branch was created at the shared integration baseline e293743fb2869f61a14ada5e40f74e7d6767a572.",
     "B branch HEAD cd0045963d66f92439571f983775176950c7732f and product 75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e were verified STOPPED from its handoff and state file.",
     "C branch HEAD b8f32333c002dad85f1138575b146d6319141db6 and product dee1a0cab220f786abf4c81dba12774c330458d5 were verified STOPPED from its handoff and state file.",
     "W02 product SHA 91b7efd4271042f20911dffae7dcf179bcf6791f passed public Actions run 47525907585 (artifact 15935034438): 31 model assertions, 30 workbench rows, 6 direct-speech rows, 6 Story rows, 1 dynamic-interaction row, and 1 invalid-configuration row; all browser issues/errors were zero.",
-    "Manually reviewed the W02 390x844 DPR2 post-fix invalid-overlap interaction screenshot from run 47525907585: the warning is above the tank, the requested 20-cell width and 14-cell separation remain visible in the audit record, and the simulation time remains t=0.00 s. Direct-speech and Story screenshots were also reviewed."
+    "Manually reviewed the W02 390x844 DPR2 post-fix invalid-overlap interaction screenshot from run 47525907585: the warning is above the tank, the requested 20-cell width and 14-cell separation remain visible in the audit record, and the simulation time remains t=0.00 s. Direct-speech and Story screenshots were also reviewed.",
+    "E07 product SHA 0604fa7be70309f3658ef1ad520cd138c3dd810b passed public Actions run 47527852405 (artifact 15935374527): 28 model assertions, 30 workbench rows, 6 direct-speech rows, 6 Story rows, and 1 interaction row; zero browser issues/errors. Manually reviewed the direct-speech, Story, and all six 390x844 DPR2 preset captures after portrait layout repair."
   ],
   "completed": [
-    "W02: invalid 20-cell-width / 14-cell-separation request remains unchanged, displays the warning above the tank, and does not start solving; all six presets pass the five-environment workbench, direct-speech, Story, formula-overflow, and real dynamic-interaction checks. Product SHA 91b7efd4271042f20911dffae7dcf179bcf6791f; Actions run 47525907585; artifact 15935034438."
+    "W02: invalid 20-cell-width / 14-cell-separation request remains unchanged, displays the warning above the tank, and does not start solving; all six presets pass the five-environment workbench, direct-speech, Story, formula-overflow, and real dynamic-interaction checks. Product SHA 91b7efd4271042f20911dffae7dcf179bcf6791f; Actions run 47525907585; artifact 15935034438.",
+    "E07: portrait generator is vertically composed with the coil apparatus above the separate voltage/power plot; waveform, readout, labels and duty rail no longer collide in reviewed phone captures, with full numerical values and font sizes preserved. All six presets pass five-environment workbench, direct-speech, Story, engine tests, and interaction. Product SHA 0604fa7be70309f3658ef1ad520cd138c3dd810b; Actions run 47527852405; artifact 15935374527."
   ],
   "remaining": [
-    "Repair and verify the E07 portrait waveform/readout/label collisions.",
     "Repair and verify the E08 portrait grid and multi-tap label/value collisions.",
     "Complete W01/W02 dynamic interaction and all-preset acceptance plus applicable scientific correctness checks for all four models.",
     "Run a final four-model matrix on the final product code and record report and screenshot artifact identities before stopping."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Port E07's owned model changes, inspect real portrait screenshots, and fix waveform/readout/label collisions without shrinking text or changing physical values."
+  "next_action": "Port E08's owned model changes, inspect all portrait preset screenshots, and fix grid and multi-tap label/value collisions without shrinking text or changing physical values."
 }
