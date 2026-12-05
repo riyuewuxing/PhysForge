@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {resolvePluginParams,type DiagramPrimitive} from '@physforge/sim-sdk';
-import {springDiagram} from './diagram.js';
+import {springCoordinates,springDiagram} from './diagram.js';
 import {createInitialState,stepSpringSeparation,computeObservables} from './engine.js';
 import {mechSpringSeparationPlugin as plugin} from './plugin.js';
 import {springSepPresets} from './presets.js';
@@ -52,6 +52,11 @@ describe('M08 exact tangent: mathematical zero still coupled, visible near-turn 
     expect(actual.viewBox).toEqual(old.bounds);
     expect(withoutCaptions(actual.primitives)).toEqual(withoutCaptions(old.items.map(q=>q.primitive)));
     expect(actual.primitives.flatMap(q=>q.kind==='mathLabel'?[q.text]:[])).toEqual(['F弹','F₂₁','F₁₂']);
+    const arrow=old.items.flatMap(q=>q.primitive.kind==='arrow'&&q.primitive.label==='F₁₂'?[q.primitive]:[])[0]!;
+    const contact=actual.primitives.flatMap(q=>q.kind==='mathLabel'&&q.text==='F₁₂'?[q]:[])[0]!;
+    const delta=springCoordinates(p).point(.12,.16);
+    expect(contact.x-arrow.x2).toBeCloseTo(delta.x,12);
+    expect(contact.y-arrow.y2).toBeCloseTo(delta.y,12);
   });
   it('puts true nonzero near-turn force, true sign and distinct theoretical equality in a geometry-free lane',()=>{
     const s=at(1).nextState,original=springDiagram(s,p),actual=plugin.exportDiagramIR!(s,p);

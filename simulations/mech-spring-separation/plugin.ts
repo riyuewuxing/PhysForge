@@ -110,7 +110,7 @@ const recontactStock=springSepPresets.find(scene=>scene.id==='spring-recontact')
 function isClassroomRecontactStock(p:SpringSepParams):boolean {
   return recontactStock!==undefined&&Object.entries(recontactStock).every(([key,value])=>p[key as keyof SpringSepParams]===value);
 }
-function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParams):DiagramPrimitive[] {
+function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParams,tangentInitial=false):DiagramPrimitive[] {
   const {point}=springCoordinates(p);
   const at=(x:number,y:number,s:number,h:number)=>{
     const q=point(s,h);
@@ -125,7 +125,9 @@ function inclineStockWorksheetLabels(primitive:DiagramPrimitive,p:SpringSepParam
     // Force captions occupy disjoint slots in the local slope basis.
     // The arrowheads, force origins and every endpoint remain unchanged.
     const offset=primitive.label==='F弹'?[.045,.20]:
-      primitive.label==='F₁₂'?[.22,.08]:
+      // In this stock's deeper initial compression the contact caption
+      // would cross the s=0 dashed construction normal. Only move the text.
+      primitive.label==='F₁₂'?(tangentInitial?[.12,.16]:[.22,.08]):
       primitive.label==='F₂₁'?[-.015,.195]:null;
     if(offset&&primitive.label){
       const {label,...arrow}=primitive;
@@ -198,7 +200,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
       }
       if(s.t===0){
         return {width:960,height:540,viewBox:d.bounds,title:'弹簧连接体 · 真实斜面与接触几何',
-          primitives:ink.flatMap(q=>inclineStockWorksheetLabels(q,p))};
+          primitives:ink.flatMap(q=>inclineStockWorksheetLabels(q,p,true))};
       }
     }
     if(isClassroomEarlyPullStock(p)){
