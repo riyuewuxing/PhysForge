@@ -73,8 +73,9 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
       {ink:'#e2e8f0',grid:'#475569',gas:'#67e8f9',pollen:'#fbbf24',heat:'#fb7185',work:'#fbbf24',cool:'#38bdf8',adiabat:'#4ade80',sample:'#38bdf8',theory:'#fbbf24',alert:'#fb7185'};
     const labels:Array<()=>void>=[];
     const line=(x1:number,y1:number,x2:number,y2:number,width:number)=>{
-      ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(mapper.toX(x1),mapper.toY(y1));ctx.lineTo(mapper.toX(x2),mapper.toY(y2));ctx.stroke();
+      ctx.lineWidth=width*Math.max(1,mapper.ppm/140);ctx.beginPath();ctx.moveTo(mapper.toX(x1),mapper.toY(y1));ctx.lineTo(mapper.toX(x2),mapper.toY(y2));ctx.stroke();
     };
+    const strokeScale=Math.max(1,mapper.ppm/140);
     ctx.save();
     const g=thermalGeometry(s,p);
     g.marks.forEach(({primitive:v,tone,textSlot})=>{
@@ -85,20 +86,24 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
       }
       const color=palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
-        labels.push(()=>drawAnchoredDiagramText(ctx,mapper,v,textSlot??{widthWorld:2},color));
+        const baseFontPx=mapper.ppm<95?10:Math.min(26,Math.max(12,Math.round(mapper.ppm*0.088)));
+        const maxBySlot=textSlot?.widthWorld?Math.max(10,Math.floor(mapper.len(textSlot.widthWorld)/Math.max(3,v.text.length*0.58))):baseFontPx;
+        const resolvedSlot={widthWorld:2,...textSlot,fontPx:textSlot?.fontPx??Math.min(baseFontPx,maxBySlot)};
+        labels.push(()=>drawAnchoredDiagramText(ctx,mapper,v,resolvedSlot,color));
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4,4]:[]);line(v.x1,v.y1,v.x2,v.y2,tone==='theory'?2:1.2);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
         line(v.x1,v.y1,v.x2,v.y2,2);
         const a=mapper.toScreen(v.x1,v.y1),b=mapper.toScreen(v.x2,v.y2),theta=Math.atan2(b.y-a.y,b.x-a.x);
-        ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-7*Math.cos(theta-.5),b.y-7*Math.sin(theta-.5));ctx.lineTo(b.x-7*Math.cos(theta+.5),b.y-7*Math.sin(theta+.5));ctx.closePath();ctx.fill();
+        const head=7*strokeScale;
+        ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-head*Math.cos(theta-.5),b.y-head*Math.sin(theta-.5));ctx.lineTo(b.x-head*Math.cos(theta+.5),b.y-head*Math.sin(theta+.5));ctx.closePath();ctx.fill();
       }else if(v.kind==='rect'){
         const a=mapper.toScreen(v.x,v.y+v.height),w=mapper.len(v.width),h=mapper.len(v.height);
-        ctx.globalAlpha=tone==='sample'?.65:.14;ctx.fillRect(a.x,a.y,w,h);ctx.globalAlpha=1;ctx.lineWidth=1.2;ctx.strokeRect(a.x,a.y,w,h);
+        ctx.globalAlpha=tone==='sample'?.65:.14;ctx.fillRect(a.x,a.y,w,h);ctx.globalAlpha=1;ctx.lineWidth=1.2*strokeScale;ctx.strokeRect(a.x,a.y,w,h);
       }else if(v.kind==='circle'){
         const q=mapper.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,mapper.len(v.r),0,Math.PI*2);ctx.fill();
       }else if(v.kind==='trajectory'||v.kind==='polyline'){
-        ctx.setLineDash(v.dashed?[4,4]:[]);ctx.lineWidth=v.kind==='trajectory'?1.4:2.5;ctx.beginPath();
+        ctx.setLineDash(v.dashed?[4,4]:[]);ctx.lineWidth=(v.kind==='trajectory'?1.4:2.5)*strokeScale;ctx.beginPath();
         v.points.forEach((q,j)=>{const a=mapper.toScreen(q.x,q.y);if(j===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y);});
         if(v.kind==='polyline'&&v.closed)ctx.closePath();ctx.stroke();ctx.setLineDash([]);
       }

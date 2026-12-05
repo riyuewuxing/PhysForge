@@ -368,7 +368,7 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
       label('ac-field',center,2.58*g.dy,(p.mode==='ac-square-wave'?'方波':'正弦')+' · a(t)='+a.toFixed(3)+' m/s²',ink,'bold 14px sans-serif');
       label('axis',center,-2.02*g.dy,'x 轴实际位移 · 竖向分道仅为示意',muted);
     }
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,obstacles);ctx.restore();
+    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,[...obstacles,...(viewport.hostLabelObstacles??[])]);ctx.restore();
   },
   formatFormulas:(state,p)=>{
     const o=computeObservables(state,p);

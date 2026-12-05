@@ -1,4 +1,15 @@
-import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type AnyParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import {
+  classroomMarkScale,
+  createWorldMapper,
+  defineSimulationPlugin,
+  resolveAndDrawLabels,
+  type CanvasLabel,
+  type Viewport,
+  type DiagramPrimitive,
+  type ParamFieldSpec,
+  type AnyParamFieldSpec,
+  type TelemetryChannelSpec
+} from '@physforge/sim-sdk';
 import { customOdePresets } from './presets.js';
 import {
   checkInvariants,
@@ -82,13 +93,100 @@ function modeFields(p:CustomOdeParams):readonly AnyParamFieldSpec[]{
 function axisNames(p:CustomOdeParams):[string,string]{
   return p.template==='kepler-2d'?['x (m)','y (m)']:p.template==='lagrangian-pendulum'?['θ (rad)','ω (rad/s)']:['x (m)','v (m/s)'];
 }
-function phaseExtent(p:CustomOdeParams):number{
-  if(p.template==='kepler-2d')return Math.max(2.8,Math.abs(p.initialPos)*1.4);
-  if(p.template==='harmonic-custom')return Math.max(3,Math.hypot(p.initialVel,Math.sqrt(p.stiffness/p.mass)*p.initialPos)*1.2);
-  if(p.template==='lagrangian-pendulum')return Math.max(3,Math.sqrt(p.initialVel**2+2*9.8/pendulumLength(p)*(1-Math.cos(p.initialPos)))*1.25);
-  return Math.max(4,Math.abs(p.initialPos)*2,Math.abs(p.initialVel)*1.5);
+interface PhaseBounds {
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
 }
-export const builderCustomOdeLabPlugin = defineSimulationPlugin<CustomOdeParams, CustomOdeState>({
+// Initial display estimate, not a finite bound for forced or arbitrary ODEs.
+function phaseBounds(p: CustomOdeParams): PhaseBounds {
+  const m = Math.max(0.1, p.mass);
+  const k = Math.max(0.5, p.stiffness);
+  if (p.template === 'kepler-2d') {
+    const r0 = Math.max(0.4, Math.abs(p.initialPos));
+    const v0 = Math.abs(p.initialVel);
+    const eps = 0.5 * v0 * v0 - k / r0;
+    if (eps < -1e-3) {
+      const a = -k / (2 * eps);
+      const r2 = 2 * a - r0;
+      if(r2>=KEPLER_CORE_RADIUS&&Math.max(r0,r2)<=20*r0){
+      const b = Math.sqrt(r0 * r2);
+      const rMax = Math.max(r0, r2);
+      const pad = Math.max(0.24, rMax * 0.14);
+      return {
+        minX: -r2 - pad,
+        maxX: r0 + pad,
+        minY: -b - pad,
+        maxY: b + pad
+      };
+      }
+    }
+    const rMax = Math.max(2.4, r0 * 1.55);
+    return { minX: -rMax, maxX: rMax, minY: -rMax, maxY: rMax };
+  }
+  if (p.template === 'harmonic-custom') {
+    const w0 = Math.sqrt(k / m);
+    const xFree = Math.hypot(p.initialPos, p.initialVel / w0);
+    const denom = Math.hypot(w0 * w0 - p.driveOmega * p.driveOmega, (p.damping * p.driveOmega) / m);
+    const xForced = p.driveAmp > 0 ? (p.driveAmp / m) / Math.max(denom, 0.35 * w0 * w0) : 0;
+    const xMax = Math.max(0.9, (xFree + xForced) * 1.15);
+    const vMax = Math.max(1.4, (w0 * xFree + p.driveOmega * xForced) * 1.15);
+    return { minX: -xMax, maxX: xMax, minY: -vMax, maxY: vMax };
+  }
+  if (p.template === 'lagrangian-pendulum') {
+    const L = pendulumLength(p);
+    const w0 = Math.sqrt(9.8 / L);
+    const energySpeed = Math.sqrt(p.initialVel * p.initialVel + (2 * 9.8 / L) * (1 - Math.cos(p.initialPos)));
+    const wForced = p.driveAmp > 0 ? p.driveAmp / Math.max(0.6, w0) : 0;
+    const vMax = Math.max(1.8, (energySpeed + wForced) * 1.18);
+    const xMax = Math.max(1.1, Math.min(Math.PI * 1.15, Math.max(Math.abs(p.initialPos), vMax / w0) * 1.15));
+    return { minX: -xMax, maxX: xMax, minY: -vMax, maxY: vMax };
+  }
+  const wEff = Math.sqrt(k / m);
+  const xBase = Math.max(1.35, Math.abs(p.initialPos) * 1.45 + (p.driveAmp > 0 ? 0.45 * p.driveAmp / Math.max(1, k / m) : 0));
+  const vBase = Math.max(2.6, Math.abs(p.initialVel) * 1.35 + wEff * xBase * 0.85);
+  return { minX: -xBase, maxX: xBase, minY: -vBase, maxY: vBase };
+}
+function phaseExtent(p: CustomOdeParams): number {
+  const b = phaseBounds(p);
+  return Math.max(Math.abs(b.minX), Math.abs(b.maxX), Math.abs(b.minY), Math.abs(b.maxY));
+}
+export type B5SafeRect={left:number;right:number;top:number;bottom:number};
+export function b5DisplayBounds(p:CustomOdeParams,s?:CustomOdeState):PhaseBounds{
+  const b=phaseBounds(p);
+  if(s)for(const q of [...s.trail,{x:s.x,y:p.template==='kepler-2d'?s.y:s.vx}]){
+    if(!Number.isFinite(q.x)||!Number.isFinite(q.y))continue;
+    b.minX=Math.min(b.minX,q.x);b.maxX=Math.max(b.maxX,q.x);
+    b.minY=Math.min(b.minY,q.y);b.maxY=Math.max(b.maxY,q.y);
+  }
+  return b;
+}
+export function fitB5Viewport(p:CustomOdeParams,s:CustomOdeState|undefined,v:Viewport,safe:B5SafeRect):Viewport|null{
+  const b=b5DisplayBounds(p,s),w=safe.right-safe.left,h=safe.bottom-safe.top;
+  if(w<120||h<100)return null;
+  const base=.24*Math.min(v.width,v.height),pad=Math.max(12,Math.min(w,h)*.045);
+  const ppm=Math.min((w-2*pad)/Math.max(.4,b.maxX-b.minX),(h-2*pad)/Math.max(.4,b.maxY-b.minY));
+  if(!(ppm>0&&base>0&&Number.isFinite(ppm)))return null;
+  return {...v,scale:ppm/base,offsetX:(safe.left+safe.right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,offsetY:(safe.top+safe.bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
+}
+export function b5BoundsFit(p:CustomOdeParams,s:CustomOdeState,v:Viewport,safe:B5SafeRect){
+  const b=b5DisplayBounds(p,s),m=createWorldMapper(v);
+  return m.toX(b.minX)>=safe.left+4&&m.toX(b.maxX)<=safe.right-4&&m.toY(b.maxY)>=safe.top+4&&m.toY(b.minY)<=safe.bottom-4;
+}
+function computeB5DefaultView(p:CustomOdeParams,v:{width:number;height:number}){
+  const vp={...v,scale:1,dpr:1,offsetX:0,offsetY:0};
+  const next=fitB5Viewport(p,undefined,vp,{left:24,right:v.width-24,top:24,bottom:v.height-24})??vp;
+  return {scale:next.scale,offsetRatioX:next.offsetX/Math.max(1,v.width),offsetRatioY:next.offsetY/Math.max(1,v.height)};
+}
+function niceTickStep(span: number): number {
+  const raw = Math.max(1e-4, span / 5);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+  return step * mag;
+}
+export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<CustomOdeParams, CustomOdeState>({
   meta: {
     id: 'builder-custom-ode-lab',
     title: '通用微分方程与拉格朗日实验室 (B5)',
@@ -97,7 +195,11 @@ export const builderCustomOdeLabPlugin = defineSimulationPlugin<CustomOdeParams,
     difficulty: '压轴专题',
     version: '2.0.0'
   },
-  defaultView: { scale:(p,{width,height})=>Math.max(.12,Math.min(.9,Math.max(100,Math.min(width*.6,height-140)) / (2*phaseExtent(p)*.24*Math.min(width,height)))), offsetRatioX: -0.05,offsetRatioY:-.04 },
+  defaultView: {
+    scale: (p, vp) => computeB5DefaultView(p, vp).scale,
+    offsetRatioX: (p, vp) => computeB5DefaultView(p, vp).offsetRatioX,
+    offsetRatioY: (p, vp) => computeB5DefaultView(p, vp).offsetRatioY
+  },
   paramSchema,
   getParamFields:modeFields,
   getTelemetryChannels:modeChannels,
@@ -165,35 +267,153 @@ export const builderCustomOdeLabPlugin = defineSimulationPlugin<CustomOdeParams,
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
     const m = createWorldMapper(viewport);
+    const paper = viewport.theme === 'projector';
+    const mark = classroomMarkScale(viewport.width, viewport.height);
     const toScr = (wx: number, wy: number) => {
       const point = m.toScreen(wx, wy);
       return { sx: point.x, sy: point.y };
     };
+    const bounds = b5DisplayBounds(params,state);
+    const labels: CanvasLabel[] = [];
+    const axisFontPx = Math.round(12 * mark);
+    const tickFontPx = Math.round(10.5 * mark);
+    const axisFont = `600 ${axisFontPx}px system-ui, -apple-system, sans-serif`;
+    const tickFont = `500 ${tickFontPx}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+    const inkColor = paper ? '#1e293b' : '#e2e8f0';
+    const mutedColor = paper ? '#64748b' : '#94a3b8';
+    const gridColor = paper ? 'rgba(100, 116, 139, 0.16)' : 'rgba(148, 163, 184, 0.12)';
+    const axisStroke = paper ? 'rgba(51, 65, 85, 0.55)' : 'rgba(148, 163, 184, 0.48)';
+    const labelBg = paper ? 'rgba(248, 250, 252, 0.82)' : 'rgba(15, 23, 42, 0.72)';
 
     if (activeLayers.has('axes')) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-      ctx.setLineDash([5, 4]);
+      const xStep = niceTickStep(bounds.maxX - bounds.minX);
+      const yStep = niceTickStep(bounds.maxY - bounds.minY);
+      const xStart = Math.ceil(bounds.minX / xStep) * xStep;
+      const yStart = Math.ceil(bounds.minY / yStep) * yStep;
+
+      // Subtle reference grid lines inside phase/orbit bounds
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      const extent=phaseExtent(params);
-      const left = toScr(-extent, 0);
-      const right = toScr(extent, 0);
-      const bottom = toScr(0, -extent);
-      const top = toScr(0, extent);
+      for (let gx = xStart; gx <= bounds.maxX + 1e-6; gx += xStep) {
+        if (Math.abs(gx) < 1e-6) continue;
+        const pTop = toScr(gx, bounds.maxY);
+        const pBot = toScr(gx, bounds.minY);
+        ctx.moveTo(pTop.sx, pTop.sy);
+        ctx.lineTo(pBot.sx, pBot.sy);
+      }
+      for (let gy = yStart; gy <= bounds.maxY + 1e-6; gy += yStep) {
+        if (Math.abs(gy) < 1e-6) continue;
+        const pLeft = toScr(bounds.minX, gy);
+        const pRight = toScr(bounds.maxX, gy);
+        ctx.moveTo(pLeft.sx, pLeft.sy);
+        ctx.lineTo(pRight.sx, pRight.sy);
+      }
+      ctx.stroke();
+
+      // Primary coordinate axes with arrowheads
+      const left = toScr(bounds.minX, 0);
+      const right = toScr(bounds.maxX, 0);
+      const bottom = toScr(0, bounds.minY);
+      const top = toScr(0, bounds.maxY);
+      ctx.strokeStyle = axisStroke;
+      ctx.lineWidth = Math.max(1.2, 1.3 * mark);
+      ctx.beginPath();
       ctx.moveTo(left.sx, left.sy);
       ctx.lineTo(right.sx, right.sy);
       ctx.moveTo(bottom.sx, bottom.sy);
       ctx.lineTo(top.sx, top.sy);
       ctx.stroke();
-      ctx.setLineDash([]);ctx.fillStyle=viewport.theme==='projector'?'#334155':'#cbd5e1';ctx.font='12px system-ui';
-      const [xl,yl]=axisNames(params);ctx.textAlign='right';ctx.fillText(xl,right.sx-4,right.sy-7);ctx.textAlign='left';ctx.fillText(yl,top.sx+7,top.sy+14);
+
+      // Axis arrows
+      const arrowSize = 6 * mark;
+      ctx.fillStyle = axisStroke;
+      ctx.beginPath();
+      ctx.moveTo(right.sx + 2, right.sy);
+      ctx.lineTo(right.sx - arrowSize, right.sy - arrowSize * 0.55);
+      ctx.lineTo(right.sx - arrowSize, right.sy + arrowSize * 0.55);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(top.sx, top.sy - 2);
+      ctx.lineTo(top.sx - arrowSize * 0.55, top.sy + arrowSize);
+      ctx.lineTo(top.sx + arrowSize * 0.55, top.sy + arrowSize);
+      ctx.closePath();
+      ctx.fill();
+
+      // Tick marks & numeric labels along axes
+      const fmtTick = (v: number) => (Math.abs(v) >= 10 ? v.toFixed(0) : Number(v.toFixed(2)).toString());
+      for (let gx = xStart; gx <= bounds.maxX + 1e-6; gx += xStep) {
+        if (Math.abs(gx) < 1e-6) continue;
+        const pt = toScr(gx, 0);
+        if (m.len(xStep) < 28 * mark) continue;
+        ctx.beginPath();
+        ctx.moveTo(pt.sx, pt.sy - 3 * mark);
+        ctx.lineTo(pt.sx, pt.sy + 3 * mark);
+        ctx.stroke();
+        labels.push({
+          id: `tick-x-${gx.toFixed(3)}`,
+          x: pt.sx,
+          y: pt.sy + 12 * mark,
+          text: fmtTick(gx),
+          color: mutedColor,
+          font: tickFont
+        });
+      }
+      for (let gy = yStart; gy <= bounds.maxY + 1e-6; gy += yStep) {
+        if (Math.abs(gy) < 1e-6) continue;
+        const pt = toScr(0, gy);
+        if (m.len(yStep) < 24 * mark) continue;
+        ctx.beginPath();
+        ctx.moveTo(pt.sx - 3 * mark, pt.sy);
+        ctx.lineTo(pt.sx + 3 * mark, pt.sy);
+        ctx.stroke();
+        labels.push({
+          id: `tick-y-${gy.toFixed(3)}`,
+          x: pt.sx - 16 * mark,
+          y: pt.sy,
+          text: fmtTick(gy),
+          color: mutedColor,
+          font: tickFont
+        });
+      }
+
+      const [xl, yl] = axisNames(params);
+      labels.push(
+        {
+          id: 'axis-x-title',
+          x: right.sx - 18 * mark,
+          y: right.sy - 14 * mark,
+          text: xl,
+          color: inkColor,
+          font: axisFont,
+          bgColor: labelBg
+        },
+        {
+          id: 'axis-y-title',
+          x: top.sx + 28 * mark,
+          y: top.sy + 12 * mark,
+          text: yl,
+          color: inkColor,
+          font: axisFont,
+          bgColor: labelBg
+        }
+      );
       ctx.restore();
     }
 
     if (activeLayers.has('trajectory') && state.trail.length >= 2) {
       ctx.save();
-      ctx.strokeStyle = viewport.theme==='projector'?'#0369a1':'#38bdf8';
-      ctx.lineWidth = 2.2;
+      const trajColor = paper ? '#0284c7' : '#38bdf8';
+      ctx.strokeStyle = trajColor;
+      ctx.lineWidth = Math.max(2, 2.2 * mark);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (!paper) {
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.35)';
+        ctx.shadowBlur = 8 * mark;
+      }
       ctx.beginPath();
       state.trail.forEach((pt, idx) => {
         const p = toScr(pt.x, pt.y);
@@ -208,21 +428,68 @@ export const builderCustomOdeLabPlugin = defineSimulationPlugin<CustomOdeParams,
       params.template === 'kepler-2d' ? toScr(state.x, state.y) : toScr(state.x, state.vx);
     ctx.save();
     if (params.template === 'kepler-2d') {
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
       const origin = m.toScreen(0, 0);
-      ctx.arc(origin.x, origin.y, m.len(KEPLER_CORE_RADIUS), 0, Math.PI * 2);
+      const coreR = m.len(KEPLER_CORE_RADIUS);
+      if (!paper) {
+        const glow = ctx.createRadialGradient(origin.x, origin.y, coreR * 0.2, origin.x, origin.y, coreR * 2.4);
+        glow.addColorStop(0, 'rgba(251, 191, 36, 0.55)');
+        glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(origin.x, origin.y, coreR * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = paper ? '#d97706' : '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, coreR, 0, Math.PI * 2);
       ctx.fill();
+      if (activeLayers.has('axes')) {
+        labels.push({
+          id: 'kepler-center-label',
+          x: origin.x,
+          y: origin.y + coreR + 13 * mark,
+          text: `中心体 (R=${KEPLER_CORE_RADIUS}m)`,
+          color: paper ? '#92400e' : '#fcd34d',
+          font: tickFont,
+          bgColor: labelBg
+        });
+      }
     }
-    ctx.fillStyle = viewport.theme==='projector'?'#be185d':'#f472b6';
+    const pointR = 6.5 * mark;
+    const dotFill = paper ? '#be185d' : '#f472b6';
+    if (!paper) {
+      ctx.shadowColor = 'rgba(244, 114, 182, 0.65)';
+      ctx.shadowBlur = 12 * mark;
+    }
+    ctx.fillStyle = dotFill;
     ctx.beginPath();
-    ctx.arc(cur.sx, cur.sy, 7, 0, Math.PI * 2);
+    ctx.arc(cur.sx, cur.sy, pointR, 0, Math.PI * 2);
     ctx.fill();
+    ctx.shadowBlur = 0;
     ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = Math.max(1.5, 1.6 * mark);
     ctx.stroke();
+
+    // Live state badge for the moving phase/orbital point
+    const stateTag =
+      params.template === 'kepler-2d'
+        ? `(${state.x.toFixed(2)}, ${state.y.toFixed(2)})`
+        : params.template === 'lagrangian-pendulum'
+          ? `θ=${state.x.toFixed(2)}, ω=${state.vx.toFixed(2)}`
+          : `x=${state.x.toFixed(2)}, v=${state.vx.toFixed(2)}`;
+    labels.push({
+      id: 'phase-point-readout',
+      x: cur.sx + pointR + 48 * mark,
+      y: cur.sy - pointR - 10 * mark,
+      text: stateTag,
+      color: paper ? '#9d174d' : '#f9a8d4',
+      font: tickFont,
+      bgColor: labelBg
+    });
     ctx.restore();
+
+    resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, viewport.hostLabelObstacles ?? []);
   }
-});
+}),{b5DisplayBounds,fitB5Viewport,b5BoundsFit});
 
 export default builderCustomOdeLabPlugin;

@@ -81,6 +81,8 @@ jobs:
           JS
       - name: B3 optical solver, actual render semantics and proportional ink contracts
         run: pnpm exec vitest run simulations/optics-ray-studio apps/web/src/stage/spatialMaterials.test.ts
+      - name: Integrated six-model and measured lane gates
+        run: pnpm exec vitest run simulations/builder-custom-ode-lab simulations/comp-chaos-normal-coriolis simulations/comp-relativity-quantum-tunneling simulations/exp-electrical-error-lab simulations/thermo-piston-gas-laws simulations/thermo-cycles-kinetic-md simulations/em-ac-field-oscilloscope simulations/em-wireframe-rotation simulations/em-eddy-vortex-field apps/web/src/stage/measuredDiagramLane.test.ts
       - name: Build one fresh /PhysForge/ candidate from the pushed branch
         env:
           VITE_BASE_PATH: /PhysForge/
@@ -152,7 +154,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference,e10-reference]
+        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference,e10-reference,gemini-b5,gemini-c02,gemini-c03,gemini-x02,gemini-t01,gemini-t02,p1-e03,p1-e05,p1-e06]
     env:
       SHARD: ${{ matrix.shard }}
     steps:
@@ -211,6 +213,16 @@ jobs:
           elif [ "$SHARD" = e10-reference ]; then
             node --check scripts/ui-reference-e10-labels.mjs
             node scripts/ui-reference-e10-labels.mjs
+          elif [[ "$SHARD" == gemini-* ]]; then
+            MODEL="${SHARD#gemini-}"
+            node --check scripts/ui-reference-gemini-integrated-audit.mjs
+            node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$SHARD" --models="${MODEL^^}" --all-presets
+          elif [ "$SHARD" = p1-e03 ]; then
+            node scripts/requalification-e03-visual-closure.mjs
+          elif [ "$SHARD" = p1-e05 ]; then
+            node scripts/requalification-e05-remaining-events.mjs
+          elif [ "$SHARD" = p1-e06 ]; then
+            node scripts/requalification-e06-boundary.mjs
           elif [ "$SHARD" = gold ]; then
             PHYSFORGE_VISUAL_PHASE=online PHYSFORGE_VISUAL_FOCUS=P0 node scripts/visual-audit.mjs
           else
@@ -224,6 +236,10 @@ jobs:
             artifacts/requalification-t02/
             artifacts/ui-audit/
             artifacts/requalification-b3-visual-closure/
+            artifacts/ui-reference-gemini-model-audit/
+            artifacts/requalification-e03-visual-closure/
+            artifacts/requalification-e05-remaining-events/
+            artifacts/requalification-e06-boundary/
           if-no-files-found: warn
           compression-level: 0
           retention-days: 14
