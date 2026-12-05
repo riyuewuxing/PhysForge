@@ -1,0 +1,70 @@
+name: "V4 X01: actual ordinary 1024, direct UHD and new printed intercept"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-f-mechanics-under-compensated']
+    paths: ['.github/workflows/v4-x01-under-compensated-web-delta.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-x01-web-delta-no-story-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify runner-only CJK and install regular
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-under-compensated-r1
+          path: native-x01-r1
+          run-id: '47471640394'
+          github-token: ${{ github.token }}
+      - name: Exact model and untouched STEM worksheet boundaries
+        run: |
+          mkdir -p artifacts/v4-x01-under-compensated-web-delta
+          set -o pipefail
+          pnpm exec vitest run simulations/exp-mechanics-error-lab/engine.test.ts simulations/exp-mechanics-error-lab/underCompensatedLesson.test.ts 2>&1 | tee artifacts/v4-x01-under-compensated-web-delta/scoped-vitest.log
+      - name: Seal one Web Pages build for actual endpoint and exports
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: True compact workbench, direct UHD and actual SVG, no Story or input replay
+        run: |
+          node --check scripts/dot-x01-under-compensated-web-delta.mjs
+          node scripts/dot-x01-under-compensated-web-delta.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-under-compensated-web-delta
+          path: artifacts/v4-x01-under-compensated-web-delta/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-under-compensated-web-sealed-delta
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
