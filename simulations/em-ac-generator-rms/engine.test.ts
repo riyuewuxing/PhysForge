@@ -21,7 +21,7 @@ describe('em-ac-generator-rms Simpson RMS & waveform tests (E07)', () => {
     const sine=emAcGeneratorRmsPlugin.formatFormulas?.(sineState,sineParams)??[];
     const emf=sine.find(formula=>formula.id==='ac-rms-eq')?.latex??'';
     expect(emf).toContain('\\Phi=BS\\cos\\theta');
-    expect(emf).toContain('\\theta=k\\pi\\Rightarrow\\Phi=\\pm BS');
+    expect(emf).toContain('\\theta=k\\pi:\\Phi=\\pm BS');
     expect(emf).toContain('e=0');
 
     const halfParams=getPreset(1);
