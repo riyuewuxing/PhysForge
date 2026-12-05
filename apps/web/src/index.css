@@ -1304,3 +1304,9 @@ input[type="range"].pf-slider::-moz-range-thumb {
   #root [data-testid="btn-close-parameter-panel"] { min-height:44px; }
   #root [data-testid="btn-close-parameter-panel"] { min-width:44px; }
 }
+
+/* Use native horizontal scrolling for the rare expression too long at the
+   minimum readable size. The live variable elements and their pointer input
+   remain the same DOM nodes. */
+.pf-live-formula-markup.overflow-x-auto { max-width:100%; }
+[data-testid="fullscreen-formula"] .pf-live-formula-markup .katex-display { overflow:visible; }

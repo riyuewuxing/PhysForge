@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useReferenceFormulaFit } from '../components/useReferenceFormulaFit.js';
 import type { AnyParamFieldSpec, LiveFormulaSpec, ParamRecord } from '@physforge/sim-sdk';
 import { attachFormulaScrubber, formatLiveFormulaValue, renderInteractiveLatex, resolveLiveFormulaBinding, type ScrubVisualState } from './liveFormulaEngine.js';
 
@@ -102,6 +103,7 @@ const FormulaTile: React.FC<Omit<Props, 'specs'> & { spec: LiveFormulaSpec }> = 
       }
     });
   }, [spec]);
+  useReferenceFormulaFit(markup);
   useLayoutEffect(() => {
     if (activeVisual.current) paintHud(activeVisual.current);
   }, [props.showPaintedSelector, props.paintedSelector]);
@@ -109,7 +111,7 @@ const FormulaTile: React.FC<Omit<Props, 'specs'> & { spec: LiveFormulaSpec }> = 
   return <div data-formula-id={spec.id} data-highlighted={props.highlightedId === spec.id ? "true" : undefined}
     className={`pf-live-formula-tile ${props.highlightedId === spec.id ? 'rounded-lg ring-2 ring-amber-300 bg-amber-400/10' : ''}`}>
     {spec.title && <div className="mb-1 text-xs text-slate-400">{spec.title}</div>}
-    <div ref={markup} data-testid={`live-formula-${spec.id}`} className="pf-live-formula-markup" />
+    <div ref={markup} data-testid={`live-formula-${spec.id}`} className="pf-live-formula-markup overflow-x-auto" />
     {createPortal(<div ref={hud} hidden className="pf-live-formula-hud" data-testid="live-formula-hud" aria-hidden="true">
       <div ref={hudText} className="whitespace-nowrap" />
       <div ref={appliedText} hidden className="mt-0.5 whitespace-nowrap text-slate-300" data-testid="live-formula-painted-value" />

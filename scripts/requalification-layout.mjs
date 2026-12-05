@@ -122,14 +122,32 @@ function check(row,phase,m) {
   if(phase==='studio'){
     if(m.referenceCount!==3||!b['right-control-panel']||!b['topbar']||!b['left-catalog-rail'])
       row.issues.push('studio: common shell elements missing');
-    if(b['topbar']&&((m.large&&b['topbar'].h<58)||(!m.large&&m.viewport.w>600&&Math.abs(b['topbar'].h-48)>1)))
-      row.issues.push('studio: header geometry violated');
-    if(b['right-control-panel']&&((m.large&&b['right-control-panel'].w<303)||(!m.large&&m.viewport.w>=1024&&Math.abs(b['right-control-panel'].w-272)>1)))
-      row.issues.push('studio: inspector geometry violated');
-    if(!m.large&&m.viewport.w>=1024&&b['left-catalog-rail']&&Math.abs(b['left-catalog-rail'].w-48)>1)
-      row.issues.push('studio: collapsed rail changed at benchmark size');
-    const stageMin=(!m.actualScope&&['builder-optics-ray','builder-circuit-mna'].includes(row.model)) ? .85 : .72;
-    if(m.viewport.w>=1024&&m.canvasArea+0.002<stageMin)row.issues.push('studio: canvas area below '+stageMin);
+    // The user explicitly replaced the historical 48/272px shell spec
+    // with the immutable 1024x571 original reference proportions. Preserve
+    // all functional, clipping and reachability assertions below; replace
+    // only obsolete dimensional expectations with independently computed ones.
+    const ref=m.viewport.w>=1000&&m.viewport.h>=500&&m.viewport.w>m.viewport.h;
+    if(ref){
+      const u=Math.min(m.viewport.w/1024,m.viewport.h/571),w=m.viewport.w,h=m.viewport.h;
+      const rail=52*w/1024,inspector=200*w/1024,header=62*u,transport=208*w/1024;
+      for(const [id,dimension,target] of [['topbar','h',header],['left-catalog-rail','w',rail],['right-control-panel','w',inspector],['topbar-transport','w',transport]]){
+        if(!b[id]||Math.abs(b[id][dimension]-target)>2)row.issues.push('studio: reference geometry '+id);
+      }
+      const expectedArea=(w-rail)*(h-header)/(w*h);
+      if(m.canvasArea+0.006<expectedArea)row.issues.push('studio: stage area smaller than measured reference shell '+expectedArea.toFixed(4));
+      if(b['left-catalog-rail']&&Math.abs(b['left-catalog-rail'].y)>1)row.issues.push('studio: reference rail top');
+      if(intersects(b['stage-tool-dock'],b['floating-scope-dock']))row.issues.push('studio: scope and tools overlap');
+      if(intersects(b['topbar-transport'],b['topbar-actions']))row.issues.push('studio: transport and actions overlap');
+    }else{
+      if(b['topbar']&&((m.large&&b['topbar'].h<58)||(!m.large&&m.viewport.w>600&&Math.abs(b['topbar'].h-48)>1)))
+        row.issues.push('studio: header geometry violated');
+      if(b['right-control-panel']&&((m.large&&b['right-control-panel'].w<303)||(!m.large&&m.viewport.w>=1024&&Math.abs(b['right-control-panel'].w-272)>1)))
+        row.issues.push('studio: inspector geometry violated');
+      if(!m.large&&m.viewport.w>=1024&&b['left-catalog-rail']&&Math.abs(b['left-catalog-rail'].w-48)>1)
+        row.issues.push('studio: collapsed rail changed at benchmark size');
+      const stageMin=(!m.actualScope&&['builder-optics-ray','builder-circuit-mna'].includes(row.model)) ? .85 : .72;
+      if(m.viewport.w>=1024&&m.canvasArea+0.002<stageMin)row.issues.push('studio: canvas area below '+stageMin);
+    }
     if(intersects(b['floating-scope-dock'],b['right-control-panel'])) row.issues.push('studio: scope and inspector overlap');
   }
   if(phase==='fullscreen'){

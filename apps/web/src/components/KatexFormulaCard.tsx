@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef } from 'react';
+import { useReferenceFormulaFit } from './useReferenceFormulaFit.js';
 import katex from 'katex';
 import type { FormulaDisplayItem } from '@physforge/sim-sdk';
 
@@ -19,7 +20,9 @@ function renderLatex(latex: string): string {
 /** Numeric values are a separate subtree. Updating telemetry cannot replace live scrub tokens. */
 const StageReadoutLine = React.memo(({ id, latex }: { id: string; latex: string }) => {
   const html = useMemo(() => renderLatex(latex), [latex]);
-  return <div data-readout-id={id} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
+  const row = useRef<HTMLDivElement>(null);
+  useReferenceFormulaFit(row);
+  return <div ref={row} data-readout-id={id} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
     dangerouslySetInnerHTML={{ __html: html }} />;
 });
 export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[] }> = ({ items }) => {
@@ -43,6 +46,8 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
   showSubstituted = true,
   highlightedId
 }) => {
+  const card = useRef<HTMLDivElement>(null);
+  useReferenceFormulaFit(card);
   const rendered = useMemo(
     () =>
       items.map((item) => ({
@@ -57,6 +62,7 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
 
   return (
     <div
+      ref={card}
       className={compact ? 'space-y-2 text-center' : 'space-y-2.5'}
       style={{
         ...(compact ? {} : {

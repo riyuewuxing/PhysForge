@@ -66,7 +66,8 @@ try {
     const base=await raw(page);
     assert.ok(base.sample && base.count>12 && base.t>0);
     const time=await readDisplayedTime(page);
-    for(const [width,height,axis] of [[1280,720,'uplot-default'],[1920,1080,'15'],[1680,840,'uplot-default'],[2560,1440,'20'],[3840,2160,'26'],[1280,720,'uplot-default']]){
+    for(const [width,height] of [[1280,720],[1920,1080],[1680,840],[2560,1440],[3840,2160],[1280,720]]){
+      const u=Math.min(width/1024,height/571),axis=String(Math.round(11*u));
       await page.setViewportSize({width,height});
       await page.waitForFunction(a=>document.querySelector('[data-testid=uplot-container]')?.dataset.scopeAxisCssPx===a,axis);
       await settled(page);
@@ -81,8 +82,8 @@ try {
         return {panel:panel.width,header:header.height,dpr:devicePixelRatio,stageRatio:cover.width*cover.height/(innerWidth*innerHeight),mark};
       });
       assert.equal(style.dpr,dpr);
-      if(width===1280){assert.equal(style.panel,272);assert.equal(style.header,48);}
-      if(width===3840){assert.ok(style.panel/width>.16&&style.panel/width<.18);assert.ok(style.header/height>.05);assert.ok(style.stageRatio>.86);}
+      assert.ok(approx(style.panel,200*width/1024,2)&&approx(style.header,62*u,2),JSON.stringify(style));
+      assert.ok(style.stageRatio+0.006>=(width-52*width/1024)*(height-62*u)/(width*height),JSON.stringify(style));
       if (axis!=='uplot-default') {
         const paintedPx=Number(style.mark?.font.match(/([0-9.]+)px/)?.[1]);
         assert.ok(approx(paintedPx/dpr,Number(axis),1),JSON.stringify(style.mark));
