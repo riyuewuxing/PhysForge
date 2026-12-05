@@ -249,3 +249,27 @@ describe('PF-V4-H-M04-04 diagram identity, units, and tight bounds', () => {
     expect(formulas[0]?.substitutedLatex).toContain('\\mathrm J');
   });
 });
+
+it('bounds the vacuum trough only up to the modeled rim and retains the whole isotropic wall/flight',()=>{
+  const p:ProjectileCouplingParams={mode:'semicircle-trough',v0:14,launchAngleDeg:30,inclineDeg:30,troughRadius:.5,dragCoeff:0,mass:1};
+  const b=projectileBounds(p),s=stepProjectileCoupling(createInitialState(p),p,4).nextState;
+  const tr=2*p.troughRadius/(p.v0*Math.cos(Math.PI/6)),yt=p.v0*Math.sin(Math.PI/6)*tr-4.9*tr*tr;
+  expect(s.termination).toBe('escaped');expect(s.y).toBeCloseTo(yt,7);
+  const span=Math.max(2*p.troughRadius,yt+p.troughRadius);
+  expect(b.maxY).toBeCloseTo(yt+.18*span,10);
+  expect(b.maxY).toBeLessThan(p.v0**2*Math.sin(Math.PI/6)**2/19.6);
+  expect(projectileBounds({...p,dragCoeff:.1}).maxY).toBeGreaterThan(b.maxY);
+  for(const v0 of [1,4,8,14])for(const launchAngleDeg of [0,30,60,85])for(const troughRadius of [.5,1,5]){
+    const q={...p,v0,launchAngleDeg,troughRadius},bounds=projectileBounds(q);
+    const state=stepProjectileCoupling(createInitialState(q),q,10).nextState;
+    for(const pt of state.trail){
+      expect(pt.x).toBeGreaterThanOrEqual(bounds.minX);expect(pt.x).toBeLessThanOrEqual(bounds.maxX);
+      expect(pt.y).toBeGreaterThanOrEqual(bounds.minY);expect(pt.y).toBeLessThanOrEqual(bounds.maxY);
+    }
+    const v={width:972,height:509,dpr:1,scale:1,offsetX:0,offsetY:0},safe={left:25,right:780,top:20,bottom:470};
+    const fit=fitProjectileViewport(q,state,v,safe)!;
+    expect(projectileBoundsFit(q,state,fit,safe)).toBe(true);
+    expect(bounds.minY).toBeLessThan(-troughRadius);
+    expect(bounds.maxX).toBeGreaterThan(2*troughRadius);
+  }
+});

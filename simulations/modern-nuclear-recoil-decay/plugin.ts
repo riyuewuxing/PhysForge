@@ -219,10 +219,10 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     ctx.save();
     const mark = classroomMarkScale(viewport.width, viewport.height);
     const strokeScale = Math.max(1, mark * 0.85);
-    const titlePx = Math.round(14 * mark);
-    const bodyPx = Math.round(13 * mark);
-    const smallPx = Math.round(12 * mark);
-    const tickPx = Math.round(11 * mark);
+    const titlePx = Math.round(15 * mark);
+    const bodyPx = Math.round(14 * mark);
+    const smallPx = Math.round(13 * mark);
+    const tickPx = Math.round(12 * mark);
     const hostObstacles = viewport.hostLabelObstacles ?? [];
     const labels: CanvasLabel[] = [];
 
@@ -342,15 +342,16 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       for(const tick of plot.ticksX){const a=m.toScreen(tick.x,-.9),b=m.toScreen(tick.x,-.95),p=m.toScreen(tick.x,-1.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='center';ctx.fillText(tick.text,p.x,p.y);}
       for(const tick of plot.ticksY){const a=m.toScreen(.1,tick.y),b=m.toScreen(.15,tick.y),p=m.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4*mark);}
       const yl=m.toScreen(.15,1.04),xl=m.toScreen(2.1,-1.3);ctx.textAlign='center';ctx.fillText('N/N₀',yl.x,yl.y);ctx.textAlign='right';ctx.fillText('t / s',xl.x,xl.y);
-      labels.push({id:'half-life-grid-legend',...m.toScreen(-1.05,1.15),text:'绿色：未衰变；灰色：已衰变',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
-      labels.push({id:'half-life-legend',...m.toScreen(1.05,1.53),text:'样本阶梯 / 理论期望（虚线）',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
+      labels.push({id:'half-life-grid-legend',...m.toScreen(-1.05,1.16),text:'绿：未衰变 · 灰：已衰变',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
+      labels.push({id:'half-life-legend',...m.toScreen(1.15,1.16),text:'样本 / 理论（虚线）',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
 
-      labels.push({ id: 'half-life-summary', ...m.toScreen(1.05, 1.28), text: `N(t) = ${state.remainingCount} / ${n} (${((100 * state.remainingCount) / n).toFixed(1)}%) | t / T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
+      labels.push({ id: 'half-life-summary', ...m.toScreen(.12, 1.56), text: `N(t) = ${state.remainingCount}/${n} · t/T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
       resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
       ctx.restore();
       return;
     }
 
+    const chainPaper=viewport.theme==='projector';
     const bx0 = -1.8;
     const by0 = -0.9;
     const bw = 3.8;
@@ -360,9 +361,9 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     state.chainGenerations.forEach((g, idx) => {
       const h = (g.neutrons / maxN) * bh;
       const barTopLeft = m.toScreen(bx0 + idx * barW + 0.05, by0 + h);
-      ctx.fillStyle = state.kEff > 1.02 ? '#ef4444' : state.kEff < 0.98 ? '#38bdf8' : '#4ade80';
+      ctx.fillStyle = state.kEff > 1.02 ? (chainPaper?'#b91c1c':'#ef4444') : state.kEff < 0.98 ? (chainPaper?'#0369a1':'#38bdf8') : (chainPaper?'#15803d':'#4ade80');
       ctx.fillRect(barTopLeft.x, barTopLeft.y, m.len(Math.max(0.04, barW - 0.1)), m.len(h));
-      ctx.fillStyle = '#e2e8f0';
+      ctx.fillStyle = chainPaper?'#334155':'#e2e8f0';
       ctx.font = `${smallPx}px ui-sans-serif, system-ui`;
       const label = m.toScreen(bx0 + idx * barW + 0.05, by0 - 0.04);
       ctx.fillText(`G${g.generation}`, label.x, label.y);
@@ -376,7 +377,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     ctx.lineTo(rodRailBottom.x, rodRailBottom.y);
     ctx.stroke();
     const regime = state.kEff > 1.02 ? '期望增长' : state.kEff < 0.98 ? '期望下降' : '期望近似不变';
-    labels.push({ id: 'chain-reaction-summary', ...m.toScreen(0, 1.05), text: `抽象代际期望（非时间仿真） → ${regime}`, color: '#e2e8f0', font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
+    labels.push({ id: 'chain-reaction-summary', ...m.toScreen(0, 1.05), text: `抽象代际期望（非时间仿真） → ${regime}`, color: chainPaper?'#1e293b':'#e2e8f0', font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
     ctx.restore();
   },

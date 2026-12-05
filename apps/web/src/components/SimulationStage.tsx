@@ -145,7 +145,7 @@ import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
 import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from '../stage/presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
@@ -951,7 +951,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
-    const measuredLaneModels=['builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
+    const measuredLaneModels=['modern-nuclear-recoil-decay','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
     const readMeasuredObstacles=():LaneObstacle[]=>{
       const cur=latestRef.current,box=canvas.getBoundingClientRect();
       const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
@@ -966,6 +966,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       });
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
+    const nuclearAutomatic=p.meta.id==='modern-nuclear-recoil-decay'&&!userTransformedViewRef.current&&!showThreeRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if(nuclearAutomatic&&drawState!==null){
+      const v=viewportRef.current,safe=actualLane(),cur=latestRef.current;
+      const key=JSON.stringify(['N03',pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
+      if(key!==workbenchFitKeyRef.current){
+        const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
+        const hm=classroomHandleMark(p.meta.id,v);ctx.save();ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
+        const content=handles.map(h=>({x:h.position.x,y:h.position.y,leftPx:-16*hm,rightPx:16*hm+ctx.measureText(h.label).width,topPx:-16*hm,bottomPx:16*hm}));ctx.restore();
+        const fit=fitNuclearClassroom(v,pm.mode,safe,content);
+        if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
+      }
+    }
     const workbenchAutomatic=['builder-circuit-mna','builder-optics-ray'].includes(p.meta.id)&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(workbenchAutomatic&&drawState!==null){
@@ -1016,7 +1028,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     // Opt-in finite workbench diagrams. Retain natural scale when possible;
     // neither this fit nor the measured handle margins owns manual/story/replay cameras.
-    const finiteWorkbenchAutomatic=!latestRef.current.presentationMode&&!showThreeRef.current&&
+    const finiteWorkbenchAutomatic=p.meta.id!=='modern-nuclear-recoil-decay'&&!latestRef.current.presentationMode&&!showThreeRef.current&&
       !userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(finiteWorkbenchAutomatic&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current;
@@ -3255,7 +3267,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
-    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
+    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:actualLane()});}else delete canvas.dataset.nuclearFraming;
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-photoelectric-compton'&&frame&&drawState!==null){
       const s=drawState as PhotoelectricComptonState;canvas.dataset.quantumRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(s,pm)});
@@ -4300,7 +4312,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   };
                   dragModeRef.current = null;
                   hoveredHandleIdRef.current = null;
-                  if(autoFrameStage||plugin.meta.id==='builder-custom-ode-lab'||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+                  if(autoFrameStage||nuclearStage||plugin.meta.id==='builder-custom-ode-lab'||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
                   canvas.style.cursor = 'grabbing';
                   return;
                 }
@@ -4326,7 +4338,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               // Like OrbitControls' start, pointer-down establishes camera
               // ownership before the first movement; a resize/fit cannot race
               // the teacher between gesture start and its first delta.
-              if(autoFrameStage||plugin.meta.id==='builder-custom-ode-lab'||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
+              if(autoFrameStage||nuclearStage||plugin.meta.id==='builder-custom-ode-lab'||chaseStage||cradleStage||inductionStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||shmStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10HohmannStage||m10KeplerStage||m10BinaryStage||waveOpticsStage||(atomicStage&&!atomicStaticStage)){userTransformedViewRef.current=true;renderFrameToCanvas();}
               canvas.style.cursor = 'grabbing';
             }}
             onPointerMove={(e) => {

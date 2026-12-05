@@ -29,7 +29,13 @@ export function projectileBounds(p:ProjectileCouplingParams,s?:ProjectileCouplin
   if(p.mode==='incline-flat'){
     maxX=2*range*Math.tan(theta(p));minY=-maxX*Math.tan(theta(p));maxY=0;
   }else if(p.mode==='semicircle-trough'){
-    maxX=2*R;minY=-R;maxY=p.v0*p.v0*Math.sin(a)**2/(2*g);
+    maxX=2*R;minY=-R;
+    const vy=p.v0*Math.sin(a),vx=p.v0*Math.cos(a);
+    // In vacuum the domain ends at the right rim (or earlier impact).
+    // Do not allocate an unreachable apex beyond that physical domain.
+    // Drag may delay reaching the rim; keep its conservative vacuum apex.
+    const peakTime=p.dragCoeff===0&&vx>0?Math.min(vy/g,2*R/vx):vy/g;
+    maxY=Math.max(0,vy*peakTime-.5*g*peakTime*peakTime);
   }else{maxX=range;minY=0;maxY=range/2;}
   if(s){
     maxX=Math.max(maxX,s.x);minY=Math.min(minY,s.y);maxY=Math.max(maxY,s.y);

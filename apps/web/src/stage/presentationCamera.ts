@@ -132,3 +132,17 @@ export function resolveCanvasReadoutLane(
   }
   return {left,right,top};
 }
+
+/** N03 has three distinct finite teaching diagrams. These bounds include
+ * real traces, inset, graph axes, rail and caption anchors, not a fixed UI gutter. */
+export function nuclearClassroomBounds(mode:unknown):AtomicCameraWorldBounds{
+  if(mode==='cloud-chamber-recoil')return {minX:-2.02,maxX:2.02,minY:-1.58,maxY:1.66};
+  if(mode==='half-life-mc')return {minX:-1.92,maxX:2.24,minY:-1.40,maxY:1.72};
+  return {minX:-1.92,maxX:2.22,minY:-1.24,maxY:1.22};
+}
+export function fitNuclearClassroom(viewport:Viewport,mode:unknown,safe:Parameters<typeof fitAtomicCamera>[3],
+  content:Parameters<typeof fitAtomicCamera>[2]=[]){
+  if(safe.right-safe.left<160||safe.bottom-safe.top<140)return null;
+  // The old plugin default is a fallback, not a maximum camera scale.
+  return fitAtomicCamera({...viewport,scale:4},nuclearClassroomBounds(mode),content,safe);
+}

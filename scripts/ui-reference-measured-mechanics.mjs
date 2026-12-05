@@ -289,7 +289,7 @@ try {
             const before=await read(),cx=b.x+Math.max(36,before.lane.left+20),cy=b.y+Math.max(40,before.lane.top+20);
             await page.mouse.move(cx,cy);await page.mouse.wheel(0,-180);await settle();
             const zoom=await read();assert.ok(zoom.scale>before.scale,'wheel must modify real camera scale');
-            await page.mouse.down();await page.mouse.move(cx+35,cy+24,{steps:5});await page.mouse.up();await settle();
+            await page.mouse.down({button:'middle'});await page.mouse.move(cx+35,cy+24,{steps:5});await page.mouse.up({button:'middle'});await settle();
             const pan=await read();assert.ok(Math.abs(pan.offsetX-zoom.offsetX)>20,'pan must move actual camera');
             assert.equal(pan.automatic,false);assert.deepEqual(pan.physics,initial.physics);assert.equal(pan.t,0);
             row.manual={before,zoom,pan};await page.getByTestId('btn-reset-view').click();await settle();

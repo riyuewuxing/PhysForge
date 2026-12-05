@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { worldToScreen, screenToWorld } from './ViewportController.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from './presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from './presentationCamera.js';
 import { equilibriumGeometry } from '../../../../simulations/mech-dynamic-equilibrium/plugin.js';
 import { angleRange, createInitialState, type EquilibriumParams } from '../../../../simulations/mech-dynamic-equilibrium/engine.js';
 import { equilibriumPresets } from '../../../../simulations/mech-dynamic-equilibrium/presets.js';
@@ -183,5 +183,26 @@ describe('M10 closed Kepler presentation bounds & cutoff', () => {
     const vp: Viewport = { width: 1280, height: 720, dpr: 2, scale: 0.67, offsetX: 64, offsetY: 0 };
     expect(presentationDiagramBounds('astro-orbital-mechanics', params)).toBeNull();
     expect(fitPresentationDiagram('astro-orbital-mechanics', params, vp)).toBeNull();
+  });
+});
+
+describe('N03 measured finite classroom framing',()=>{
+  it.each(['cloud-chamber-recoil','half-life-mc','chain-fission'])('fills measured free lane for %s while preserving similarity and text margins',mode=>{
+    for(const [width,height,right,bottom] of [[972,509,730,475],[1920,1080,1550,950],[390,460,374,436],[3840,2160,3300,1970]]){
+      const vp:Viewport={width,height,dpr:1,scale:.65,offsetX:0,offsetY:0};
+      const safe={left:20,right,top:20,bottom};
+      const content=[{x:1.65,y:.4,leftPx:-15,rightPx:65,topPx:-12,bottomPx:12}];
+      const f=fitNuclearClassroom(vp,mode,safe,content)!;
+      expect(f).not.toBeNull();
+      const b=nuclearClassroomBounds(mode),a=worldToScreen(b.minX,b.maxY,f.camera),z=worldToScreen(b.maxX,b.minY,f.camera);
+      expect(a.x).toBeGreaterThanOrEqual(safe.left-1e-6);expect(a.y).toBeGreaterThanOrEqual(safe.top-1e-6);
+      expect(z.x).toBeLessThanOrEqual(safe.right+1e-6);expect(z.y).toBeLessThanOrEqual(safe.bottom+1e-6);
+      expect((z.x-a.x)/(b.maxX-b.minX)).toBeCloseTo((z.y-a.y)/(b.maxY-b.minY),8);
+      expect(f.camera.scale).toBeGreaterThan(vp.scale);
+      const h=worldToScreen(1.65,.4,f.camera),back=screenToWorld(h.x,h.y,f.camera);
+      expect(back.x).toBeCloseTo(1.65,9);expect(back.y).toBeCloseTo(.4,9);
+      expect(f.contentBounds.right).toBeLessThanOrEqual(safe.right+1e-6);
+    }
+    expect(fitNuclearClassroom({width:390,height:460,dpr:1,scale:1,offsetX:0,offsetY:0},mode,{left:20,right:100,top:20,bottom:440})).toBeNull();
   });
 });
