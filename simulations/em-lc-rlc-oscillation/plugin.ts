@@ -237,14 +237,21 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     const drivenClassroom=isSeriesResonanceClassroom(p)||isDetunedRlcClassroom(p);
     const zeroExcitation=isZeroExcitationClassroom(p),losslessResonance=isLosslessResonanceClassroom(p),losslessDetuned=isLosslessDetunedClassroom(p);
     const markBoost=classroomBoost+((passiveNonOscillatoryStock||drivenClassroom||zeroExcitation||losslessResonance||losslessDetuned)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0);
+    // The generic collision resolver can migrate compact right-hand text onto
+    // its own thin impedance axes, the energy border, or the drive rail.
+    // Retain the authored right-hand lanes only for this exact compact lesson.
+    const pxPerMetre=m.len(1),compactLosslessDetuned=losslessDetuned&&v.width<=1250&&pxPerMetre>0&&pxPerMetre<=96;
     lcScene(s,p,layers).forEach(({primitive:q,tone,solid,glow,slot},i)=>{
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wire'||tone==='magnetic'?2.5:1.8;
       ctx.shadowBlur=glow&&!paper?6:0;ctx.shadowColor=color;
       if(q.kind==='text'){
         const a=m.toScreen(q.x,q.y);
-        if(slot!==undefined){
+        const compactSlot=compactLosslessDetuned&&q.x>=.33&&q.y>-1.02&&q.y<=1.5
+          ?(q.x<1?1.08:q.x>1.9?1.32:3.04):undefined;
+        const widthWorld=slot??compactSlot;
+        if(widthWorld!==undefined){
           const isDrivenReference=drivenClassroom&&q.text.startsWith('参考 Iₘ=');
-          const baseFontPx=(isDrivenReference?12:11)+markBoost;
+          const baseFontPx=(compactSlot!==undefined?(tone==='ink'?13:12):isDrivenReference?12:11)+markBoost;
           // A UHD full-width Story canvas loses height to its controls.
           // Keep only the exact zero charge readout at the same 20px floor
           // as the independently witnessed ordinary and direct UHD views.
@@ -253,15 +260,19 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
           const uhdLosslessDetunedCharge=losslessDetuned&&v.width>=3840&&v.height>=1900&&q.text.startsWith('q=');
           const fontPx=uhdZeroCharge||uhdLosslessCharge||uhdLosslessDetunedCharge?Math.max(20,baseFontPx):baseFontPx;
           ctx.font=fontPx+'px sans-serif';
-          const width=Math.min(ctx.measureText(q.text).width,m.len(slot)-3);
+          const width=Math.min(ctx.measureText(q.text).width,m.len(widthWorld)-3);
           // Keep the existing Y clearance above the ledger. On compact views,
           // clear the X_C label's measured width plus the two layout boxes'
           // half-padding (6 + 3 CSS px), without relocating that label.
-          const anchor=isDrivenReference&&m.len(1)>0
-            ?{...q,x:Math.max(q.x,.53+(.5*(ctx.measureText('X_C='+s.reference.xc.toFixed(2)).width+width)+12)/m.len(1))}
-            :q;
+          const anchor=compactSlot!==undefined&&q.x<1
+            // The two reactance labels retain their heights, but their ink
+            // must leave the vertical line at x=1.05 clear as fit shrinks.
+            ?{...q,x:Math.min(q.x,1.05-(width/2+6)/pxPerMetre)}
+            :isDrivenReference&&m.len(1)>0
+              ?{...q,x:Math.max(q.x,.53+(.5*(ctx.measureText('X_C='+s.reference.xc.toFixed(2)).width+width)+12)/m.len(1))}
+              :q;
           reserved.push({...m.toScreen(anchor.x,anchor.y),width:width+6,height:fontPx+5});
-          anchored.push({q:anchor,slot,color,fontPx});
+          anchored.push({q:anchor,slot:widthWorld,color,fontPx});
         }else{
           const font=(tone==='ink'?'bold ':'')+((tone==='ink'?13:12)+markBoost)+'px sans-serif';
           labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font});

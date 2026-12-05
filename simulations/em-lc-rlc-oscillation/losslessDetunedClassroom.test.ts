@@ -49,6 +49,27 @@ describe('lossless detuned time response is not its bounded periodic particular 
     expect(font(1024,528,presetParams(id),2)).toBe('11px sans-serif');
     expect(font(3744,2044)).toBe('20px sans-serif');expect(font(3840,1968)).toBe('20px sans-serif');
   });
+  it('anchors all narrow reference captions to their physical lanes without changing the export scene',()=>{
+    const p=presetParams(id),s=createInitialState(p),none=()=>{},calls:{txt:string;x:number;y:number;maxWidth?:number}[]=[];
+    const c={font:'',save:none,restore:none,setLineDash:none,beginPath:none,closePath:none,moveTo:none,lineTo:none,
+      fill:none,stroke:none,arc:none,fillRect:none,strokeRect:none,
+      createLinearGradient:()=>({addColorStop:none}),measureText:(s:string)=>({width:s.length*6}),
+      fillText(txt:string,x:number,y:number,maxWidth?:number){calls.push({txt,x,y,maxWidth});}};
+    const v:Viewport={width:976,height:528,dpr:1,scale:.5433747450170808,offsetX:-86.7,offsetY:-100.38686131386862};
+    const k=.24*Math.min(v.width,v.height)*v.scale,py=.5*v.height+v.offsetY,px=.45*v.width+v.offsetX;
+    plugin.renderCanvas?.(c as unknown as CanvasRenderingContext2D,s,p,v,layers);
+    const find=(txt:string)=>{const x=calls.find(z=>z.txt.startsWith(txt));if(!x)throw Error(txt);return x;};
+    expect(find('自然频率').y).toBeCloseTo(py-.55*k,8);
+    expect(find('X_L=').y).toBeCloseTo(py-.06*k,8);
+    expect(find('X_C=').y).toBeCloseTo(py+.56*k,8);
+    expect(find('|Z|=').y).toBeCloseTo(py+.47*k,8);
+    expect(find('特解 6.667 A').y).toBeCloseTo(py+.91*k,8);
+    expect(px+1.05*k-(find('X_C=').x+'X_C=2.50'.length*3)).toBeGreaterThanOrEqual(6);
+    expect(find('自然频率').maxWidth).toBeGreaterThan(120);
+    const print=plugin.exportDiagramIR?.(s,p);
+    expect(print?.primitives.find(x=>x.kind==='text'&&x.text.startsWith('特解 6.667 A'))).toMatchObject({x:1.55,y:-.91});
+    expect(print?.primitives.some(x=>x.kind==='line'&&x.y1===-.24&&x.y2===-.24)).toBe(true);
+  });
   it('leaves all other stock keys and the real edited frequency outside this dedicated UI',()=>{
     const p=presetParams(id);
     for(const q of [...lcRlcPresets.filter(x=>x.id!==id).map(x=>presetParams(x.id)),{...p,driveOmega:computeLcNaturalOmega(p)},
