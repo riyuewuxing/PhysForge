@@ -4,7 +4,7 @@
   "branch": "assist/v4-dot-overnight-cl5-geometry",
   "task_id": "PF-V4-NIGHT-CL5-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:02:12.034Z",
+  "updated_at_utc": "2026-12-05T16:07:03.150Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_status": "INTEGRATED_CANDIDATE_UNVERIFIED",
   "last_evidence": [
@@ -21,19 +21,44 @@
       "run_id": 47539362061,
       "artifact_id": 15941026366,
       "zip_sha256": "6a9a64e3c5e07270c8bb97ad480aa5c3738e736fc8baa2ebe635b5b3fc1fef35"
+    },
+    {
+      "status": "SCOPED_E10_NATIVE_BROWSER_COVERAGE_WITH_VISUAL_HOLD",
+      "audit_sha": "e9ba85766dfdca133b2d78ce34a35e72edeaa7c5",
+      "run_id": 47539645304,
+      "artifact_ids": [
+        15940114714,
+        15941086895
+      ],
+      "png_count": 62,
+      "webm_frames": 299,
+      "actual_motion_samples": 292,
+      "pending_visual": "Late helical-pitch B CSS2D label lies beyond the stage and under the formula; shared host issue, no code edit."
+    },
+    {
+      "status": "B1_CANVAS_OBSERVER_FALSE_TIMEOUT",
+      "audit_sha": "e9ba85766dfdca133b2d78ce34a35e72edeaa7c5",
+      "run_id": 47539645304,
+      "artifact_ids": [
+        15940946524,
+        15940459012,
+        15940867025
+      ]
     }
   ],
   "completed": [
     "Verified exact existing branch at the authorised candidate; no branch recreation.",
     "Verified riyuewuxing/PhysForge visibility=public; standard CI and deploy push gates both limited to main.",
     "Indexed old model numerical/visual receipts, exact source trees and A–G candidate gaps; previous host artifacts not reused as current.",
-    "Exact shared producer ZIP was independently streamed; SHA256 and CRC matched. Binary preflight failed before first browser only because the guard read stamp.run instead of stamp.runId."
+    "Exact shared producer ZIP was independently streamed; SHA256 and CRC matched. Binary preflight failed before first browser only because the guard read stamp.run instead of stamp.runId.",
+    "Exact candidate E10 native workbench/direct 9 stock and 12 viewport rows executed; 62 PNG + VP9 verified independently. E10 initial/paused SVG downloads passed online with separate offline probe still open."
   ],
   "remaining": [
-    "em-3d-magnetic-fields: scoped evidence gap audit (9 presets)",
-    "builder-composite-em-field: scoped evidence gap audit (5 presets)"
+    "E10: Story last projection, offline file:// and Sol shared-host late label defect",
+    "B1: scoped evidence gap audit (5 presets) after correcting the Canvas2D observer",
+    "Sol final visual arbitration / hardware NOT_RUN; no strict lift"
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Archive preflight rerun with producer's exact runId field and stronger provenance checks. Failed attempt preserved; no Web rebuild."
+  "next_action": "Retry only the missing Canvas2D-dependent scopes from exact shared dist. Keep verified E10 matrix/SVG and the actual visual defect."
 }

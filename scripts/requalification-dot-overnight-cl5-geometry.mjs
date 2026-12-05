@@ -134,7 +134,12 @@ async function configurePage(tag,row,{video=false,offline=false}={}){
     const C=CanvasRenderingContext2D.prototype;
     const update=(ctx,key,args)=>{
       if(!['simulation-canvas','sf-canvas'].includes(ctx.canvas?.dataset?.testid))return;
-      if(key==='clearRect'){
+      const [x,y,w,h]=args, transform=key==='fillRect'?ctx.getTransform():null;
+      const backgrounds=key==='clearRect'||(key==='fillRect'&&x===0&&y===0&&w>0&&h>0
+        &&Math.abs(w*transform.a-ctx.canvas.width)<=2&&Math.abs(h*transform.d-ctx.canvas.height)<=2);
+      // The candidate paints an opaque full-canvas background rather than
+      // clearRect in both hosts; this is just a per-paint observation boundary.
+      if(backgrounds){
         current={seq:++seq,text:[],stats:{}};window.pfCl5Paint=current;
       }
       if(!current)return;
@@ -805,7 +810,9 @@ async function actualOffline(page,row,e){
 async function nativeRow(e){
   const row={key:e[0],preset:e[0],status:'INCOMPLETE',parts:{}};
   report.rows.push(row);
-  for(const phase of ['svg','file']){
+  const phases=code==='E10'&&process.env.PHYSFORGE_CL5_E10_FILE_ONLY==='1'?['file']:['svg','file'];
+  row.nativeCoverage=phases;
+  for(const phase of phases){
     const p={key:e[0],status:'INCOMPLETE'};row.parts[phase]=p;
     let ctx;
     try{

@@ -19,9 +19,11 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        shard: [e10-core, b1-core, e10-views, b1-views, e10-story, b1-story, e10-native, b1-native]
+        shard: [b1-core, b1-views, e10-story, b1-story, e10-native, b1-native]
     env:
       SHARD: ${{ matrix.shard }}
+      # Do not repeat E10's verified online SVGs; only recheck its missing file:// work.
+      PHYSFORGE_CL5_E10_FILE_ONLY: '1'
       PHYSFORGE_CL5_EXACT_ZIP: artifacts/cl5-exact-input.zip
     steps:
       - uses: actions/checkout@v4
