@@ -164,14 +164,18 @@ const formulaTailScrollCandidate = (page, hostTestId) => page.evaluate((testId) 
         const direction = clippedBottom ? 1 : -1;
         const maxScroll = element.scrollHeight - element.clientHeight;
         const canScroll = direction > 0 ? element.scrollTop < maxScroll - .5 : element.scrollTop > .5;
+        if (canScroll && !element.dataset.luna3ScrollRef) {
+          const ordinal = document.querySelectorAll('[data-luna3-scroll-ref]').length;
+          element.dataset.luna3ScrollRef = `${testId}-scroll-${ordinal}`;
+        }
         const candidate = {
-        elementTestId: element.dataset.testid ?? null, initialScrollTop: element.scrollTop,
-        scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
-        left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
-        inkTop, inkBottom, rowText: ink.textContent ?? row.textContent?.trim() ?? '',
-        direction, wheelDelta: clippedBottom ? inkBottom - rect.bottom + 4 : inkTop - rect.top - 4
+          elementTestId: element.dataset.testid ?? null, scrollRef: canScroll ? element.dataset.luna3ScrollRef : null,
+          initialScrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight,
+          left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom,
+          inkTop, inkBottom, rowText: ink.textContent ?? row.textContent?.trim() ?? '',
+          direction, wheelDelta: clippedBottom ? inkBottom - rect.bottom + 4 : inkTop - rect.top - 4
         };
-        return canScroll && candidate.elementTestId ? candidate : { ...candidate, blocked: true };
+        return canScroll ? candidate : { ...candidate, blocked: true };
       }
     }
     element = element.parentElement;
@@ -203,22 +207,22 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
     await page.mouse.move(pointerX, pointerY);
     await page.mouse.wheel(0, current.direction * Math.max(4, Math.ceil(Math.abs(current.wheelDelta))));
     await settle(page);
-    const moved = await page.evaluate((testId) => {
-      const element = document.querySelector(`[data-testid="${testId}"]`);
+    const moved = await page.evaluate((scrollRef) => {
+      const element = document.querySelector(`[data-luna3-scroll-ref="${scrollRef}"]`);
       return element ? { scrollTop: element.scrollTop, scrollHeight: element.scrollHeight, clientHeight: element.clientHeight } : null;
-    }, current.elementTestId);
+    }, current.scrollRef);
     assert.ok(moved && (current.direction > 0 ? moved.scrollTop > current.initialScrollTop + .5 : moved.scrollTop < current.initialScrollTop - .5),
       `${model.code}/${preset}/${mode} formula did not respond to a real wheel gesture: ${JSON.stringify({ current, moved })}`);
-    originalScrollTops.set(current.elementTestId, current.initialScrollTop);
-    scrollSteps.push({ scrollerTestId: current.elementTestId, direction: current.direction,
+    if (!originalScrollTops.has(current.scrollRef)) originalScrollTops.set(current.scrollRef, current.initialScrollTop);
+    scrollSteps.push({ scrollerTestId: current.elementTestId, scrollerRef: current.scrollRef, direction: current.direction,
       delta: current.wheelDelta, scrollTop: moved.scrollTop });
-    lastScrollerTestId = current.elementTestId;
+    lastScrollerTestId = current.scrollRef;
     current = await formulaTailScrollCandidate(page, hostTestId);
   }
   assert.equal(current, null,
     `${model.code}/${preset}/${mode} scrolling did not expose every clipped tail formula row: ${JSON.stringify(current)}`);
-  scrollInfo = await target.evaluate((host, scrollerTestId) => {
-    const element = scrollerTestId ? document.querySelector(`[data-testid="${scrollerTestId}"]`) : host.closest('[data-testid="right-control-panel"],[data-testid="fullscreen-formula"],[data-testid="stage-formula-values"]');
+  scrollInfo = await target.evaluate((host, scrollerRef) => {
+    const element = scrollerRef ? document.querySelector(`[data-luna3-scroll-ref="${scrollerRef}"]`) : host.closest('[data-testid="right-control-panel"],[data-testid="fullscreen-formula"],[data-testid="stage-formula-values"]');
     const rect = element?.getBoundingClientRect();
     const rows = [...host.querySelectorAll('.pf-katex-row, .pf-live-formula-markup')].filter(row => row.getClientRects().length);
     const row = rows.at(-1), ink = row?.querySelector('.katex-html'), range = document.createRange();
@@ -242,13 +246,13 @@ const exerciseFormulaScroll = async (page, model, preset, viewport, mode, hostTe
     `${model.code}/${preset}/${mode} formula scrolling mutated physical parameters`);
   const photo = captureTailPhoto ? await takePhoto(page, model, preset, viewport, `${mode}-formula-scroll-end`) : null;
   await target.evaluate((host, priorScrollTops) => {
-    for (const [testId, prior] of priorScrollTops) {
-      const element = document.querySelector(`[data-testid="${testId}"]`);
-      if (element) element.scrollTop = prior;
+    for (const [scrollRef, prior] of priorScrollTops) {
+      const element = document.querySelector(`[data-luna3-scroll-ref="${scrollRef}"]`);
+      if (element) { element.scrollTop = prior; delete element.dataset.luna3ScrollRef; }
     }
   }, [...originalScrollTops]);
   await settle(page);
-  return { overflow: true, mode, hostTestId, scrollerTestId: candidate.elementTestId,
+  return { overflow: true, mode, hostTestId, scrollerTestId: candidate.elementTestId, scrollerRef: candidate.scrollRef,
     initialScrollTop: candidate.initialScrollTop, wheelSteps: scrollSteps,
     finalScrollTop: scrollInfo.scrollTop,
     clientHeight: candidate.clientHeight, scrollHeight: candidate.scrollHeight,
