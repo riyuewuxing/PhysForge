@@ -4,7 +4,7 @@
   "branch": "assist/v4-dot-overnight-cl6-teaching",
   "task_id": "PF-V4-NIGHT-CL6-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:11:50.721Z",
+  "updated_at_utc": "2026-12-05T16:15:01.660Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_state": "UNVERIFIED_SHARED_CANDIDATE",
   "last_evidence": [
@@ -94,6 +94,15 @@
       "archive_zip_sha256": "9d9a380ab02eee0f308f5ed8cb48a3cf55b0aa6a820e10d0a6819f49f90d1905",
       "receipt": "docs/v4-night-cl6-b5-media.json",
       "conclusion": "success"
+    },
+    {
+      "scope": "C02 legend first patch",
+      "run_id": 47540592897,
+      "job_id": 145737745731,
+      "artifact_id": 15941471102,
+      "archive_zip_sha256": "7c26beaad1703c4076b0a39746f0fe403d80e038a4a1e557e0ecbd37b21fff90",
+      "receipt": "docs/v4-night-cl6-c02-legend-first-attempt.json",
+      "conclusion": "failed_confirmed_radius_caption_overlap"
     }
   ],
   "completed": [
@@ -118,9 +127,9 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Verify the one-file C02 viewport legend candidate on a fresh exact public web build; preserve old positive/broken portrait witness, unchanged full-width markers/paths and visible quantitative lines. Shared title layout remains Sol-owned.",
+  "next_action": "Retain real negative control and red first patch; only reserve the measured local radius label ink below the two measured C02 portrait readouts. Verify corrected 390 initial/later and unchanged wide render with a separate exact public product build.",
   "watchdog": {
-    "check_after_utc": "2026-12-05T16:21:50.721Z",
-    "on_dependency_or_queue_delay": "retain exact B5 media and C02 primary raw evidence; no broader model or general build retry"
+    "check_after_utc": "2026-12-05T16:25:01.660Z",
+    "on_dependency_or_queue_delay": "retain both negative controls, hand remaining C02 exact proof to Sol if this targeted fix still cannot be verified"
   }
 }

@@ -122,6 +122,10 @@ function wraps(s,caption){
       if(a)assert.ok(!box(absolute,a),'legend collides with '+event);
     }
   }
+  const radii=s.capture.labels.filter(l=>/^r=/.test(l.text));
+  assert.equal(radii.length,2,'missing one of the independently painted radius labels');
+  const clearance=Math.min(...legends.map(l=>l.top))-Math.max(...radii.map(l=>l.bottom));
+  assert.ok(clearance>=3.5,'less than 3.5 CSS px actual ink clearance below the radius labels '+clearance);
   assert.ok(legends[1].top-legends[0].bottom>=1,'wrapped lines overlap');
   return legends;
 }
@@ -184,6 +188,7 @@ try{
         caseResult.nativeCrops=[await crop(browser,a,baseline,beforeDir,a.photo,'portrait-before'),
           await crop(browser,b,source,out,b.original.file,'portrait-after')];
         caseResult.legend=wraps(b,originalLegend.text);
+        caseResult.radiusLabels=b.capture.labels.filter(l=>/^r=/.test(l.text));
         const run=p.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
         await run.click();await p.waitForFunction(()=>{
           const c=document.querySelector('[data-testid=simulation-canvas]'),a=JSON.parse(c?.dataset.advancedMechanicsRendered??'null');
@@ -198,7 +203,9 @@ try{
       }
       assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
       console.log('CL6_C02_CHECK '+JSON.stringify({label,image:b.original,legend:caseResult.legend??b.capture.labels.filter(isLegend),
-        late:caseResult.afterTurn?{time:caseResult.afterTurn.render.t,labels:caseResult.lateLegend,image:caseResult.afterTurn.original}:null}));
+        radiusLabels:caseResult.radiusLabels??null,
+        late:caseResult.afterTurn?{time:caseResult.afterTurn.render.t,labels:caseResult.lateLegend,
+          radiusLabels:caseResult.afterTurn.capture.labels.filter(l=>/^r=/.test(l.text)),image:caseResult.afterTurn.original}:null}));
     }catch(e){findings.push({viewport:label,error:String(e.stack??e)});}
     finally{await context.close();}
   }

@@ -1,0 +1,93 @@
+{
+  "task": "PF-V4-NIGHT-CL6-20261205",
+  "source": "da82aed65561834669a1e2627f4867eedcdb48bb",
+  "run_id": 47540592897,
+  "job_id": 145737745731,
+  "artifact_id": 15941471102,
+  "zip_sha256": "7c26beaad1703c4076b0a39746f0fe403d80e038a4a1e557e0ecbd37b21fff90",
+  "progression": {
+    "tests": 22,
+    "web_typecheck": "PASS",
+    "build": "PASS",
+    "wide_widths_first_frame_checks": [
+      "1920x1080",
+      "3840x2160"
+    ],
+    "product_report": {
+      "source": "da82aed65561834669a1e2627f4867eedcdb48bb",
+      "baseline": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "prov": {
+        "source": "da82aed65561834669a1e2627f4867eedcdb48bb",
+        "tree": "99a676a4bd751ec20e903926045a4ee7a8f27e46",
+        "siteBase": "/PhysForge/",
+        "distFiles": 651,
+        "distSha256": "1cec26efa8e3f9d2f2cd537dcccb74093d37b63e46dba44cb8acf5ce6aca913e",
+        "indexSha256": "d743c69891fef6498016bcb3fae43ce0bd498c96806996d6521653e4250dac22",
+        "node": "v22.23.5",
+        "lockfileSha256": "f653e70518d9bb0ef005a746b57797024e80da68c172101625e02fcf505831d9"
+      },
+      "checks": 3,
+      "findings": [
+        {
+          "viewport": "390x844",
+          "error": [
+            "AssertionError [ERR_ASSERTION]: legend touches other real painted text r=0 m",
+            "    at wraps (file:///home/runner/work/PhysForge/PhysForge/scripts/v4-night-cl6-c02-legend.mjs:119:68)",
+            "    at file:///home/runner/work/PhysForge/PhysForge/scripts/v4-night-cl6-c02-legend.mjs:186:27"
+          ]
+        }
+      ],
+      "reportSha256": "ebe6bf272c8e8b63715908af23bed90d9c83dd8d7aad21fc7c96e40f20dd99b5"
+    },
+    "wide": [
+      {
+        "label": "1920x1080",
+        "image": {
+          "file": "1920x1080-after.png",
+          "sha256": "3a54ca7ef30391647fbd0d96689bf6af4df03fa5e96d65edea32d1ec1eaca886"
+        },
+        "legend": [
+          {
+            "text": "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m",
+            "font": "500 16px system-ui, sans-serif",
+            "color": "#e2e8f0",
+            "at": {
+              "x": 783.2265625,
+              "y": 881.4081565457413
+            },
+            "left": 567.5934906005859,
+            "right": 999.2736968994141,
+            "top": 871.5644065457413,
+            "bottom": 888.5644065457413
+          }
+        ],
+        "late": null
+      },
+      {
+        "label": "3840x2160",
+        "image": {
+          "file": "3840x2160-after.png",
+          "sha256": "79993ce361eecce46eb2beadec5bd40353ba7f29396d79451190303a82d65c21"
+        },
+        "legend": [
+          {
+            "text": "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m",
+            "font": "500 23px system-ui, sans-serif",
+            "color": "#e2e8f0",
+            "at": {
+              "x": 1566.9453125,
+              "y": 1765.5112854889592
+            },
+            "left": 1257.53564453125,
+            "right": 1876.9501953125,
+            "top": 1751.4800354889592,
+            "bottom": 1774.4800354889592
+          }
+        ],
+        "late": null
+      }
+    ]
+  },
+  "review": "Before and after crops visually checked at native size. Original single line was clipped at left. First wrap preserved the label but its first line still overlaps the two adjacent r=0 m readouts. This is a real fail, not a changed gate or merely an image-sheet artifact.",
+  "reminder": "Exclusively model-local laid-out text. No engine/view/camera/host/print modifications. Treat first patch as non-final."
+}

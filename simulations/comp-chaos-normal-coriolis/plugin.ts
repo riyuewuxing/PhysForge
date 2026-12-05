@@ -192,9 +192,12 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     const m=createWorldMapper(vp),paper=vp.theme==='projector',mark=classroomMarkScale(vp.width,vp.height);
     const colors:Record<Role,string>=paper?{ink:'#172033',muted:'#64748b',main:'#0369a1',shadow:'#be123c',green:'#166534',warm:'#92400e'}:{ink:'#e2e8f0',muted:'#94a3b8',main:'#38bdf8',shadow:'#fb7185',green:'#4ade80',warm:'#fbbf24'};
     const trace=(points:readonly {x:number;y:number}[])=>{if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const z=m.toScreen(p.x,p.y);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y);});ctx.stroke();};
+    let coriolisRadiusInkBottom=-Infinity;
     const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=Math.round(11*mark))=>{
       const a=m.toScreen(x,y);
       ctx.save();ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';
+      if(p.mode==='coriolis-disk'&&vp.width<430&&t.startsWith('r='))
+        coriolisRadiusInkBottom=Math.max(coriolisRadiusInkBottom,a.y+ctx.measureText(t).actualBoundingBoxDescent);
       if(p.mode==='coriolis-disk'&&vp.width<430&&align==='center'&&t.startsWith('同一长度比例 · 参考圆半径 ')){
         const ink=ctx.measureText(t);
         if(a.x-ink.actualBoundingBoxLeft<4||a.x+ink.actualBoundingBoxRight>vp.width-4){
@@ -204,7 +207,10 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
           const left=4+Math.max(...metrics.map(g=>g.actualBoundingBoxLeft));
           const right=vp.width-4-Math.max(...metrics.map(g=>g.actualBoundingBoxRight));
           const bx=Math.max(left,Math.min(right,a.x)),lead=Math.ceil(1.32*size);
-          const tailY=Math.min(a.y+lead*(lines.length-1),vp.height-4-Math.max(...metrics.map(g=>g.actualBoundingBoxDescent)));
+          // The per-frame radius labels are painted just above this
+          // caption. Reserve their measured ink rather than moving the rings.
+          const firstY=Math.max(a.y,coriolisRadiusInkBottom+4+metrics[0]!.actualBoundingBoxAscent);
+          const tailY=Math.min(firstY+lead*(lines.length-1),vp.height-4-Math.max(...metrics.map(g=>g.actualBoundingBoxDescent)));
           lines.forEach((line,i)=>ctx.fillText(line,bx,tailY-lead*(lines.length-1-i)));
           ctx.restore();return;
         }
