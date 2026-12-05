@@ -4,10 +4,17 @@
   "branch": "assist/v4-dot-overnight-cl6-teaching",
   "task_id": "PF-V4-NIGHT-CL6-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T15:52:09.830Z",
+  "updated_at_utc": "2026-12-05T16:00:34.941Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_state": "UNVERIFIED_SHARED_CANDIDATE",
-  "last_evidence": [],
+  "last_evidence": [
+    {
+      "kind": "shared_dist",
+      "run_id": 47538721018,
+      "artifact_id": 15940551496,
+      "zip_sha256": "75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24"
+    }
+  ],
   "completed": [],
   "remaining": [
     {
@@ -30,9 +37,9 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Read the existing scope-specific evidence and exact product dependency differences. Prepare closed-allowlist browser probes; wait for CL1's same-source public dist before running them. No duplicate build.",
+  "next_action": "Run the branch-specific exact-dist browser evidence matrix on public ubuntu-latest. Preserve raw captures and failure reports per model; four scoped jobs, no product rebuild.",
   "watchdog": {
-    "check_after_utc": "2026-12-05T16:07:09.830Z",
-    "on_dependency_or_queue_delay": "continue allowed source/receipt review; do not claim a public runner started or duplicate the product build; checkpoint any true blocker"
+    "check_after_utc": "2026-12-05T16:11:34.941Z",
+    "on_dependency_or_queue_delay": "check actual job; keep failures, retry only a known independent harness issue at most once per class; no quota-resume automation"
   }
 }

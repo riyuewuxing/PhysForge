@@ -1,0 +1,100 @@
+name: V4 night CL6 exact teaching browser evidence
+on:
+  push:
+    branches: ['assist/v4-dot-overnight-cl6-teaching']
+    paths:
+      - 'scripts/v4-night-cl6-teaching.mjs'
+      - '.github/workflows/v4-night-cl6-teaching.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: physforge-v4-night-cl6
+  cancel-in-progress: false
+
+jobs:
+  evidence:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        scope: [B5, C02, C03, CIV]
+    env:
+      SCOPE: ${{ matrix.scope }}
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Verify shared CL1 archive SHA256 and extract once per browser job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/cl1-exact.zip"
+          gh api 'repos/riyuewuxing/PhysForge/actions/artifacts/15940551496/zip' > "$zip"
+          printf '%s  %s\n' 75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24 "$zip" | sha256sum -c -
+          unzip -tq "$zip"
+          mkdir -p apps/web/dist
+          unzip -q "$zip" -d apps/web/dist
+          test -s apps/web/dist/t02-build-provenance.json
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify the runner font image and Chromium before opening the browser
+        run: |
+          set -euo pipefail
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "CL6_CJK_FONT=$(fc-match -f '%{family}' 'sans:lang=zh-cn')" >> "$GITHUB_ENV"
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Exact-source scoped browser, print and applicable file checks
+        run: |
+          set -euo pipefail
+          node --check scripts/v4-night-cl6-teaching.mjs
+          node scripts/v4-night-cl6-teaching.mjs "$SCOPE"
+      - name: Preserve real video probe details and member SHA256, including genuine failures
+        if: always()
+        run: |
+          set -euo pipefail
+          out="artifacts/v4-night-cl6-$SCOPE"
+          mkdir -p "$out"
+          for video in "$out"/*-motion.webm; do
+            [ -f "$video" ] || break
+            ffprobe -v error -select_streams v:0 -count_frames -show_entries 'stream=codec_name,width,height,nb_read_frames,r_frame_rate,avg_frame_rate:format=duration,size' -of json "$video" > "$video.ffprobe.json"
+            python3 -c 'import json,sys; s=json.load(open(sys.argv[1]))["streams"][0]; assert s["codec_name"]=="vp8" and int(s["nb_read_frames"])>=25, s; print("CL6_VIDEO",sys.argv[1],s)' "$video.ffprobe.json"
+          done
+          (cd "$out"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-night-cl6-${{ matrix.scope }}
+          path: artifacts/v4-night-cl6-${{ matrix.scope }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
