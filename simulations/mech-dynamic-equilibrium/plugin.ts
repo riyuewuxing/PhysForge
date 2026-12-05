@@ -40,7 +40,12 @@ function usesStockDeadKnotWorksheet(s:EquilibriumState,p:EquilibriumParams):bool
   return s.mode==='dead-knot-rotate'&&stockDeadKnotParams!==undefined&&Object.entries(stockDeadKnotParams)
     .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
 }
-function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishHingedForces:boolean):DiagramPrimitive[] {
+const stockSphereParams=equilibriumPresets.find(p=>p.id==='hemisphere-suspended-rope')?.params;
+function usesStockSphereWorksheet(s:EquilibriumState,p:EquilibriumParams):boolean {
+  return s.mode==='hemisphere-suspension'&&stockSphereParams!==undefined&&Object.entries(stockSphereParams)
+    .every(([key,value])=>p[key as keyof EquilibriumParams]===value);
+}
+function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishForceCurves:boolean):DiagramPrimitive[] {
   const dx=-3.55,dy=-3.25;
   // The plot stays left of the auxiliary circle. Keep both force samples
   // and all axis coordinates unchanged.
@@ -50,7 +55,7 @@ function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishHingedForc
     if(d.kind==='text')return {...d,x:d.x+dx};
     return d;
   });
-  if(!distinguishHingedForces)return shifted;
+  if(!distinguishForceCurves)return shifted;
   // The monochrome renderer restarts a dash on each primitive. One path
   // per connected run preserves actual gaps and makes the tension dash
   // visible across the existing 1° sampling edges.
@@ -78,8 +83,8 @@ function worksheetAnglePlot(items:readonly AnalysisItem[], distinguishHingedForc
   finish();
   const swatch=(x1:number,x2:number,dashed:boolean):DiagramPrimitive=>
     ({kind:'line',x1:x1+dx,x2:x2+dx,y1:1.055+dy,y2:1.055+dy,dashed,strokeWidth:dashed?dash:solid});
-  // Match the existing |C| / N and T / N legend text without adding
-  // a caption over any sampled value or current-angle mark.
+  // Match the existing |C| / N or N / N, and T / N legend text
+  // without covering sampled values or the current-angle mark.
   result.push(swatch(2.04,2.31,false),swatch(2.96,3.23,true));
   return result;
 }
@@ -89,6 +94,22 @@ const shift = (p: Point, d: Point, scale: number): Point => ({ x: p.x + d.x * sc
 const isSupport = (s: EquilibriumState) => s.mode === 'hemisphere-similar' || s.mode === 'hemisphere-suspension';
 const name1 = (s: EquilibriumState) => isSupport(s) ? 'N' : s.mode==='hinged-rod'?'|C|':s.mode==='fixed-rod'?'R':'T₁';
 const name2 = (s: EquilibriumState) => s.mode === 'hemisphere-similar' ? 'F' : s.rod||s.sphere?'T':'T₂';
+function hemisphereAngleTeachingBound(s:EquilibriumState):string|undefined {
+  if(s.mode!=='hemisphere-suspension'||!s.sphere||s.minPullForceN===undefined)return undefined;
+  const {radius:R,height:h}=s.sphere, H=R+h;
+  const [lo,hi]=angleRange(s.mode,{radiusM:R,anchorHeightM:h});
+  const theta=lo*Math.PI/180;
+  const Tmin=s.gravity.mag*Math.hypot(R*Math.sin(theta),H-R*Math.cos(theta))/H;
+  // Four digits distinguish the reachable 1° value from the one-sided
+  // numerical limit even for wide h/R in the existing slider domain.
+  const n=(v:number)=>v.toFixed(4)+'\\,\\mathrm N';
+  return '\\begin{gathered}'+[
+    '(1+h/R)\\cos\\theta\\ge1',
+    'T_{\\min,['+lo+'^\\circ,'+hi+'^\\circ]}='+n(Tmin),
+    '\\lim_{\\theta\\to0^+}T='+n(s.minPullForceN),
+    '\\theta=0^\\circ:\\ N+T=mg\\ (\\text{分配不唯一})'
+  ].join('\\\\')+'\\end{gathered}';
+}
 const statusLabel = (s: EquilibriumState) => s.status === 'infeasible' ? '无平衡解：绳不可受压' :
   s.status === 'singular' ? '奇异构型：无有限解' : '近奇异：无法可靠求解';
 type ColoredArrow = { from: Point; to: Point; force: Force; color: string; label: string; id: string };
@@ -213,9 +234,20 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     const g=equilibriumGeometry(s);
     const moveDeadKnotCaptions=usesStockDeadKnotWorksheet(s,p);
     const moveRopeCaptions=usesStockActivePulleyWorksheet(s,p)||moveDeadKnotCaptions;
-    const primitives:DiagramPrimitive[]=[...g.structure,...[...g.arrows,...g.triangle].flatMap((a):DiagramPrimitive[]=>{
+    const sphereWorksheet=usesStockSphereWorksheet(s,p);
+    // In this sheet the offset radius legend had moved across the vertical OS
+    // construction. Reserve its right side; leave the actual OP radius, OS
+    // and PS ink exactly where the geometric construction puts them.
+    const structure=sphereWorksheet?g.structure.map(d=>
+      d.kind==='text'&&d.text.startsWith('R=')?{...d,x:.37}:d):g.structure;
+    const primitives:DiagramPrimitive[]=[...structure,...[...g.arrows,...g.triangle].flatMap((a):DiagramPrimitive[]=>{
       const arrow={kind:'arrow' as const,x1:a.from.x,y1:a.from.y,x2:a.to.x,y2:a.to.y};
       const label=a.label+'='+a.force.mag.toFixed(2)+'N';
+      if(sphereWorksheet&&a.id==='f2'){
+        // The taut rope and its tip stay in place. The T text stays left
+        // and above the actual tip, not astride the OS construction.
+        return [arrow,{kind:'mathLabel',x:a.to.x-.10,y:a.to.y+.15,text:label,align:'end'}];
+      }
       if(!moveRopeCaptions||(a.id!=='f1'&&a.id!=='f2'))return [{...arrow,label}];
       // The two ropes extend past their force arrow tips. Moving only the
       // captions outward and below those tips keeps them off the actual rope ink.
@@ -230,7 +262,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     // teaching sheet without pretending that they are extra forces.
     const aux=auxiliaryItems(s),curve=anglePlotItems(s,p);
     if(s.mode==='dead-knot-rotate'||s.mode==='hinged-rod')primitives.push(...shiftedAnalysis(aux,-3.25));
-    primitives.push(...worksheetAnglePlot(curve,usesStockHingedWorksheet(s,p)));
+    primitives.push(...worksheetAnglePlot(curve,usesStockHingedWorksheet(s,p)||sphereWorksheet));
     if(moveDeadKnotCaptions){
       // Identify each force at its actual last finite curve sample, outside
       // the graph. The two black worksheet curves may cross; the rope/physics
@@ -259,6 +291,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
         n(s.gravity.mag*Math.tan(inclineRange[0]*Math.PI/180)),
       'F\\to0\\,\\mathrm N\\;(\\theta\\to0^\\circ,\\;\\text{角域外})'
     ):undefined;
+    const hemisphereBound=hemisphereAngleTeachingBound(s);
     const first=s.rod?.axialForceN!==undefined?'C='+n(s.rod.axialForceN):s.mode==='fixed-rod'?'|R|='+n(s.force1.mag):isSupport(s)?'N='+n(s.force1.mag):'T_1='+n(s.force1.mag);
     const second=(s.mode==='hemisphere-similar'?'F=':s.rod||s.sphere?'T=':'T_2=')+n(s.force2.mag);
     return [
@@ -267,8 +300,8 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
         pair(first,second):
         '\\text{无可靠有限平衡解}'},
       ...(s.minPullForceN!==undefined?[{id:'eq-bound',
-         label:inclineBound?'可选角域最小 / 区间外理论极限':'理论拉力下界'+(s.mode==='active-pulley-knot'?'（竖直绳极限不在滑块范围内）':s.sphere?'（球顶连续极限）':''),
-         latex:inclineBound??'F_{2,\\min}='+s.minPullForceN.toFixed(2)+'\\,\\mathrm N'}]:[]),
+         label:hemisphereBound?'切线可行域 / 可达最小 / 球顶分配不唯一':inclineBound?'可选角域最小 / 区间外理论极限':'理论拉力下界'+(s.mode==='active-pulley-knot'?'（竖直绳极限不在滑块范围内）':s.sphere?'（球顶连续极限）':''),
+         latex:hemisphereBound??inclineBound??'F_{2,\\min}='+s.minPullForceN.toFixed(2)+'\\,\\mathrm N'}]:[]),
       ...(s.mode==='fixed-rod'?[{id:'eq-moment',label:'固定支座力矩（逆时针为正）',latex:'M_O=L(R_y\\cos\\alpha-R_x\\sin\\alpha)',...(s.rod?.supportMomentNm!==undefined?{substitutedLatex:'M_O='+s.rod.supportMomentNm.toFixed(3)+'\\,\\mathrm{N\\cdot m}'}:{})}]:[])
     ];
   },
