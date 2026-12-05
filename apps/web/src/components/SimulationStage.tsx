@@ -140,6 +140,12 @@ function isExactE09SeriesPeak(p:ParamRecord):boolean{
     p.initialChargeC===0&&p.driveVoltAmpUm===10&&typeof p.driveOmega==='number'&&
     Math.abs(p.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
 }
+function isExactE09DetunedDrive(p:ParamRecord):boolean{
+  // Driven startup ignores the hidden free-release charge. The engine
+  // initializes the physical q and i to zero in both relevant hosts.
+  return p.mode==='rlc-ac-resonance'&&p.inductanceH===.25&&p.capacitanceF===.1&&p.resistanceR===.8&&
+    p.driveVoltAmpUm===10&&p.driveOmega===4;
+}
 const M11_STOCK_STORY = 'mech-shm-resonance:presets';
 
 function isM11StockComparisonBeat(
@@ -1806,7 +1812,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         pm.resistanceR===3&&pm.initialChargeC===.5)||
        (lcBeat?.id==='rlc-critical-decay'&&pm.mode==='rlc-damped'&&pm.inductanceH===.25&&pm.capacitanceF===.25&&
         pm.resistanceR===2&&pm.initialChargeC===.5)||
-       (lcBeat?.id==='rlc-series-resonance-peak'&&isExactE09SeriesPeak(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
+       (lcBeat?.id==='rlc-series-resonance-peak'&&isExactE09SeriesPeak(pm))||
+       (lcBeat?.id==='rlc-detuned-driven'&&isExactE09DetunedDrive(pm)))&&lcBeat.simAction==='reset-pause'&&!lcBeat.camera&&
       latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
       !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
     const oldLcStockCamera=lcStockStoryCameraRef.current;
