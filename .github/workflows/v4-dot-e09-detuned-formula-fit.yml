@@ -1,0 +1,101 @@
+name: V4 E09 detuned exact three-row native formula fit
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-detuned-driven']
+    paths:
+      - '.github/workflows/v4-dot-e09-detuned-formula-fit.yml'
+      - 'scripts/requalification-e09-detuned-formula-fit.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [web, file]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_FORMULA_PRODUCT: 5c02de95171ff212da0a180e27182c21ace0d3b9
+      PHYSFORGE_FORMULA_MODE: ${{ matrix.scope }}
+      PHYSFORGE_FORMULA_OUT: ${{ github.workspace }}/artifacts/e09-detuned-narrow-formula
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d517926bb278114170809f0f9e85ba781c89b53a
+          path: fixture
+          persist-credentials: false
+      - name: Combine only the two final detuned formula paths with root's exact shared proof fixture
+        run: |
+          set -euxo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C fixture rev-parse HEAD)" = "d517926bb278114170809f0f9e85ba781c89b53a"
+          test "$(git -C fixture rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = "32d643d223b288931bc82868e4d930a62ad204bd"
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = "94b4623e7fddfcfa67c2ce123cacae1fefdaf740"
+          test "$(git -C fixture rev-parse HEAD:simulations/em-lc-rlc-oscillation/detunedClassroom.ts)" = "230bec473fe86daa68c99816375020a3c5f32931"
+          mkdir -p "$PHYSFORGE_FORMULA_OUT"
+          printf 'fixture=%s\nproduct=%s\nrunner=%s\n' 'd517926bb278114170809f0f9e85ba781c89b53a' "$PHYSFORGE_FORMULA_PRODUCT" "$GITHUB_SHA" > "$PHYSFORGE_FORMULA_OUT/source.txt"
+          pin(){
+            test "$(git -C worker rev-parse "HEAD:$1")" = "$2"
+            cp "worker/$1" "fixture/$1"
+            test "$(git -C fixture hash-object "$1")" = "$2"
+          }
+          pin 'simulations/em-lc-rlc-oscillation/detunedClassroom.ts' 'ea72c08d4cc9475f50bf50dd9632fc6fe3cbb600'
+          pin 'simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts' '234423be5881c636fbd8decd2c18410b49e2d018'
+          git -C fixture diff --name-only | tee -a "$PHYSFORGE_FORMULA_OUT/source.txt"
+          test "$(git -C fixture diff --name-only | wc -l)" = 2
+          cp "worker/scripts/requalification-e09-detuned-formula-fit.mjs" "fixture/scripts/requalification-e09-detuned-formula-fit.mjs"
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: fixture/pnpm-lock.yaml
+      - working-directory: fixture
+        run: pnpm install --frozen-lockfile
+      - name: Exact detuned formatting and signed series negative tests
+        if: matrix.scope == 'web'
+        working-directory: fixture
+        run: |
+          set -o pipefail
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts simulations/em-lc-rlc-oscillation/seriesResonanceClassroom.test.ts | tee "$PHYSFORGE_FORMULA_OUT/targeted-unit.txt"
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+          sha256sum apps/web/dist/index.html >> "$PHYSFORGE_FORMULA_OUT/source.txt"
+      - name: Build only the actual stock standalone with its new formula rows
+        if: matrix.scope == 'file'
+        working-directory: fixture
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-detuned-driven --out "$PHYSFORGE_FORMULA_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_FORMULA_OUT/export.log"
+          sha256sum "$PHYSFORGE_FORMULA_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_FORMULA_OUT/source.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install genuine Chromium, not a fake renderer
+        working-directory: fixture
+        run: |
+          (cd ../artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 ../artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - name: Native fit measurement only; no video or repeated clock sweep
+        working-directory: fixture
+        run: node scripts/requalification-e09-detuned-formula-fit.mjs
+        timeout-minutes: 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-detuned-narrow-${{ matrix.scope }}
+          path: artifacts/e09-detuned-narrow-formula/
+          if-no-files-found: error
+          retention-days: 30
