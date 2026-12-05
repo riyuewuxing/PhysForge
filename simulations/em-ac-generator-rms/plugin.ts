@@ -257,7 +257,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
        :p.waveform==='full-wave'?'理想全波整流 · T 为源参考周期'
          :p.waveform==='half-wave'?'理想半波整流 · 正半导通、负半截止':isGeneratorLoad(p)?'理想源与负载有效值':'独立教学波形 · 热量等效',
       latex:p.waveform==='sine'&&p.magneticB>0
-        ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\\\theta=k\\pi\\Rightarrow|\\Phi|=BS\\\\e=0\\end{gathered}'
+        ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\\\theta=k\\pi\\Rightarrow\\Phi=\\pm BS\\\\e=0\\end{gathered}'
         :p.waveform==='full-wave'
           ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|'+
             (p.freqHz>0&&s.uPeakV>0?'\\\\T_u=\\tfrac{T}{2}':'')+'\\end{gathered}'
