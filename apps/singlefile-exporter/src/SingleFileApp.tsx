@@ -479,6 +479,8 @@ export const SingleFileApp: React.FC = () => {
         const standaloneHan = mechanicsSlice ? b4StandaloneHanRef.current : undefined;
         const sceneViewport = standaloneHan
           ? { ...vp, b4StatusFontFamily: standaloneHan, b4SubjectFontFamily: standaloneHan }
+          // Reuse the known slice capability; never retain a foreign model slug in HTML.
+          : shmSlice&&!masked ? { ...vp, standaloneTeachingCanvas: true as const }
           : measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')
             ? { ...vp, theme: th } : vp;
         targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);

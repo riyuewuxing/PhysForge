@@ -1,0 +1,17 @@
+{
+  "status": "IN_PROGRESS_ISOLATED",
+  "base": "a6ec4b2277d163d5d8abcd67fc3fa660c4bbe4ec",
+  "scope": "only stock M11 forced-resonance-peak file-origin theory card readability, not old print/frequency reruns",
+  "preimages": {
+    "model": "d0e2022e1397c72ad44e38165b0ff6b0e90b7758",
+    "singlefile": "358ee9a48874dc8ee5ce5271daa6a68259b26892"
+  },
+  "originalVisual": {
+    "run": 47467974049,
+    "artifact": 15910416562,
+    "original": "61-actual-file-origin-grid-3065.png",
+    "sha256": "8394c2dcf9ac0aa33d2d56c903334a4eae922d553125e856e36760740daaee38"
+  },
+  "expected": "true offline 1280 and compact + one real non-target control, unchanged bundle isolation",
+  "strictLedgerAdmission": false
+}
