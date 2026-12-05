@@ -1,0 +1,40 @@
+{
+  "status": "ISOLATED_SCOPE_READY_NO_PRODUCT_CHANGE",
+  "base": "8a06c27611fed496e0e86027c5ef6eae22327d45",
+  "branch": "cloud/v4-dot-luna-a-m11-forced-resonance-peak",
+  "model": "mech-shm-resonance/forced-resonance-peak",
+  "knownSource": {
+    "plugin": "ddee3dd0285ce2e6e844cdeb37c92423da57f5b8",
+    "engine": "716bf8e8ee0c98ee42a2ca418c539185c7780699",
+    "stage": "623b2bf75f7ad0d93c05366cfd648c31521b45ba"
+  },
+  "trueParams": {
+    "mode": "forced-resonance",
+    "lengthL": 1,
+    "gravityG": 9.8,
+    "massM": 1,
+    "initialAngleDeg": 2,
+    "dampingGamma": 0.45,
+    "driveAccelAmp": 0.8,
+    "driveOmega": 3.065
+  },
+  "reuse": [
+    {
+      "run": 47466513476,
+      "artifact": 15909147792,
+      "kind": "exact base direct native four-size held geometry; not Story or linear/actual identification"
+    },
+    {
+      "run": 47119412706,
+      "artifact": 15727461890,
+      "kind": "archived intact directional trace and signed work; no native video"
+    }
+  ],
+  "scope": "only actual stock linear-reference-versus-nonlinear finite-window, relied-upon controls, real generated Story4, worksheets and file; root owns shared and all other presets; no local device/main/Work/deploy/ledger",
+  "open": [
+    "actual native drive slider precision/mapping",
+    "genuine continuous bounded clip and actual finite later window; signed instantaneous/cumulative drive and heat",
+    "native resonance curve, distinction between analytic response and actual",
+    "actual Story4, worksheet and file-origin"
+  ]
+}
