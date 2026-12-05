@@ -1,0 +1,80 @@
+name: "V4 X01 over-compensated: exact stock model delta, print and offline"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-f-mechanics-over-compensated']
+    paths: ['.github/workflows/v4-x01-over-compensated-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-native-model-and-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify regular runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-x01-over-compensated-r1
+          path: native-x01-over-r1
+          run-id: '47474008123'
+          github-token: ${{ github.token }}
+      - name: Exact related tests detected, no root-wide replay
+        run: |
+          mkdir -p artifacts/v4-x01-over-compensated-r2
+          pnpm exec vitest run simulations/exp-mechanics-error-lab --reporter=default --reporter=json --outputFile=artifacts/v4-x01-over-compensated-r2/x01-tests.json
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const r=JSON.parse(fs.readFileSync("artifacts/v4-x01-over-compensated-r2/x01-tests.json"));assert.equal(r.success,true);for(const [n,min] of [["engine.test.ts",1],["overCompensatedLesson.test.ts",4],["underCompensatedLesson.test.ts",2]]){const s=r.testResults.find(q=>q.name.endsWith("/"+n));assert.ok(s?.assertionResults?.length>=min,n);assert.ok(s.assertionResults.every(q=>q.status==="passed"),n);};console.log(JSON.stringify(r.testResults.map(x=>[x.name,x.assertionResults.length])))'
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Build the exact Pages candidate once
+        run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Seal candidate Pages bits for non-repeated scoped readback
+        run: |
+          mkdir -p artifacts/v4-x01-over-sealed
+          tar -C apps/web -czf artifacts/v4-x01-over-sealed/dist.tgz dist
+          (cd artifacts/v4-x01-over-sealed && sha256sum dist.tgz > SHA256SUMS)
+          printf '%s\n' "$GITHUB_SHA" > artifacts/v4-x01-over-sealed/source.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v4-x01-over-compensated-sealed
+          path: artifacts/v4-x01-over-sealed/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Export intact real user's portable file through production gate
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --preset-file native-x01-over-r1/actual-user-scene-x01-over.json --out artifacts/v4-x01-over-compensated-r2/x01-over-actual-user.html 2>&1 | tee artifacts/v4-x01-over-compensated-r2/export-file.log
+      - name: Native actual stock model visual, worksheet and true file origin
+        run: |
+          node --check scripts/dot-x01-over-compensated-r2.mjs
+          node scripts/dot-x01-over-compensated-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-x01-over-compensated-r2
+          path: artifacts/v4-x01-over-compensated-r2/
+          if-no-files-found: warn
+          retention-days: 30

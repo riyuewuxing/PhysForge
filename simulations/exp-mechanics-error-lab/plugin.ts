@@ -1,5 +1,6 @@
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { mechanicsErrorPresets } from './presets.js';
+import { exactOverCompensatedLesson, overCompensatedIntercepts } from './overCompensatedLesson.js';
 import { afGeometry, graphItems, tapeGeometry, tapeY, type GraphRole } from './geometry.js';
 import {
   checkInvariants,
@@ -151,7 +152,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const ink=projector?'#172033':'#e2e8f0';
     const labels:CanvasLabel[]=[];
     const compact=viewport.width<600;
-    const lesson=exactUnderLesson(params);
+    const overLesson=exactOverCompensatedLesson(params);
+    const lesson=exactUnderLesson(params)||overLesson;
     const legible=lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:10;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
@@ -191,7 +193,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const rightCsvY=rightTop+2*(legible+4);
     const rightReadTop=(state.csvOverlayPoints.length?rightCsvY:rightTop+legible+4)+legible+6;
     const shortTapeNote='预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm';
-    const fineSummary='a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+underIntercepts(state);
+    const lessonIntercepts=overLesson?overCompensatedIntercepts(state):underIntercepts(state);
+    const fineSummary='a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+lessonIntercepts;
     const shortYTitleRight=edgeX-m.len(.06)-3*legible-8;
     const noteY=tapeTop-16;
     const shortSummaryY=noteY-legible-4;
@@ -323,12 +326,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const mid=viewport.width/2;
       compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65);
       compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51);
-      if(!state.syntheticTapeOnly)compactText('summary-intercept',lesson?underIntercepts(state):'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
+      if(!state.syntheticTapeOnly)compactText('summary-intercept',lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
       if(compactGraph){
         const yAxis=toScreen(-1.75,.52);
         compactText('axis-y','a / (m/s²)',yAxis.x,yAxis.y-10,ink,10,'left');
         compactText('axis-x','F=mg / N',mid,graphBottom+19,ink,10);
-        const legend=[['实线：理论',projector?'#075985':'#38bdf8'],['虚线：OLS 拟合',projector?'#6d28d9':'#c4b5fd'],['圆点：纸带测点',projector?'#92400e':'#fbbf24']] as const;
+        const legend=[['实线：理论',projector?'#075985':'#38bdf8'],['虚线：OLS 拟合',projector?'#6d28d9':'#c4b5fd'],[overLesson?'圆点：模拟逐差':'圆点：纸带测点',projector?'#92400e':'#fbbf24']] as const;
         legend.forEach(([text,color],i)=>compactText('legend-'+i,text,viewport.width*(i+.5)/3,graphBottom+33,color,10));
         if(state.csvOverlayPoints.length)compactText('legend-csv','方点：CSV 教学示例（非已核实实测）',mid,graphBottom+47,projector?'#be123c':'#f43f5e',10);
       }
