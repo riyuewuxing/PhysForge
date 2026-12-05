@@ -352,6 +352,21 @@ function verifyFiniteFraming(frame,key,automatic=true){
   }
   return d;
 }
+function verifyDeviceChrome(frame){
+  const d=verifyFiniteFraming(frame,'deviceFraming');
+  assert.ok(d.readout&&d.lane.right-d.lane.left>=150&&d.lane.bottom-d.lane.top>=110,'no usable device lane');
+  const c=frame.geom.canvas,sx=d.width/c.w,sy=d.height/c.h;
+  const obstructions=frame.geom.masks.filter(x=>['fullscreen-title','fullscreen-formula','fullscreen-controls'].includes(x.id)).map(x=>({
+    id:x.id,left:(x.x-c.x)*sx,right:(x.right-c.x)*sx,top:(x.y-c.y)*sy,bottom:(x.bottom-c.y)*sy
+  }));
+  const readout={left:d.readout.left,right:d.readout.right,top:d.readout.top,bottom:d.lane.top};
+  const disjoint=(a,b)=>a.right<=b.left-1||a.left>=b.right+1||a.bottom<=b.top-1||a.top>=b.bottom+1;
+  for(const b of obstructions){
+    assert.ok(disjoint(d.bounds,b),'device envelope intersects live chrome '+JSON.stringify({bounds:d.bounds,b}));
+    assert.ok(disjoint(readout,b),'device readout intersects live chrome '+JSON.stringify({readout,b}));
+  }
+  return {framing:d,readout,obstructions};
+}
 function batchAFrame(frame,model){
   const d=JSON.parse(frame.geom.dataset[model.snapshot]??'null');
   assert.ok(d&&Number.isFinite(d[model.clock]),'missing '+model.snapshot+' clock');
@@ -573,6 +588,13 @@ try {
               if(mod.code==='S02'){
                 await page.getByTestId('fullscreen-formula').getByTestId('live-formula-card').waitFor({state:'visible'});
                 await page.getByTestId('live-formula-card').locator('.pf-live-formula-markup .katex-html').first().waitFor({state:'attached'});
+                if(vp.tag==='390x844')await page.waitForFunction(()=>{
+                  const c=document.querySelector('[data-testid="simulation-canvas"]'),p=document.querySelector('[data-testid="fullscreen-formula"]');
+                  if(!c||!p)return false;
+                  const d=JSON.parse(c.dataset.deviceFraming??'null');
+                  const box=c.getBoundingClientRect();
+                  return d?.readout&&d.readout.top>=(p.getBoundingClientRect().bottom-box.top)*d.height/box.height+8;
+                },null,{timeout:4000});
               }
               row.frames.fullscreen = await captureFrame(page, `${basePrefix}__fullscreen`, vp.theme);
               if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
@@ -591,7 +613,7 @@ try {
                 row.batchAFullscreen=batchAFrame(row.frames.fullscreen,mod);
                 if(mod.code==='M11')row.pendulumFull=verifyPendulumFraming(row.frames.fullscreen);
                 if(mod.code==='N03')row.nuclearFull=verifyFiniteFraming(row.frames.fullscreen,'nuclearFraming');
-                if(mod.code==='S02')row.deviceFull=verifyFiniteFraming(row.frames.fullscreen,'deviceFraming');
+                if(mod.code==='S02')row.deviceFull=verifyDeviceChrome(row.frames.fullscreen);
                 assert.equal(row.batchAFullscreen.time,row.batchAStudio.time,'fullscreen reset physical/demo clock');
                 assertBatchAState(row.frames.studio,row.frames.fullscreen,mod,'fullscreen modified physical state');
               }
@@ -602,7 +624,7 @@ try {
                 row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
                 if(mod.code==='M11')row.pendulumLate=verifyPendulumFraming(row.frames.fullscreenLate);
                 if(mod.code==='N03')row.nuclearLate=verifyFiniteFraming(row.frames.fullscreenLate,'nuclearFraming');
-                if(mod.code==='S02')row.deviceLate=verifyFiniteFraming(row.frames.fullscreenLate,'deviceFraming');
+                if(mod.code==='S02')row.deviceLate=verifyDeviceChrome(row.frames.fullscreenLate);
                 assert.ok(row.batchALate.time>row.batchAFullscreen.time,'rendered clock did not advance');
                 await page.waitForTimeout(180);
                 const paused=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-'+mod.snapshot.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())));
