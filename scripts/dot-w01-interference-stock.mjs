@@ -7,7 +7,7 @@ import {launchBrowser,startDistServer} from './visual-audit.mjs';
 const model='wave-vibration-coupling',targets=[
  ['interference-in-phase',3,/双波源同相/],
  ['interference-anti-phase-misconception',4,/反相波源中垂线/],
- ['interference-causal-two-arrivals',10,/两次到达/],
+ ['interference-causal-two-arrivals',10,/两次抵达/],
 ];
 const out='artifacts/v4-w01-interference-stock';fs.mkdirSync(out,{recursive:true});
 const report={source:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,phases:[],failure:[],priorReport:[47084489600,15707998390]};
@@ -62,7 +62,7 @@ try{
   for(const [id,n,caption] of targets){
    const p=await ctx.newPage(),r={id,width,errors:[],outside:[]};report.phases.push(r);
    p.on('pageerror',e=>r.errors.push(String(e)));p.on('request',q=>{if(/^https?:/.test(q.url())&&!q.url().startsWith(h.origin+'/'))r.outside.push(q.url())});
-   await p.addInitScript(init);
+   p.setDefaultTimeout(9000);await p.addInitScript(init);
    try{
     await p.goto(h.origin+'/PhysForge/?model='+model);await pick(p,id);
     r.ordinary=await read(p);check(r.ordinary.s);
@@ -81,7 +81,10 @@ try{
      },Boolean(r.ordinary.s.causalFront));
      await play.click();await ready(p);r.native.forEach(q=>check(q.s));
      r.activeCounts=[...new Set(r.native.map(q=>q.s.activeCount))];
-     r.clock=r.native.filter(q=>q.dom!==null&&q.plot!==null).map(q=>[q.s.t,q.dom,q.plot]);
+     r.clock=r.native.filter(q=>q.s.t>0).map(q=>[q.s.t,q.dom,q.plot]);
+     r.maxLag=Math.max(...r.clock.flatMap(t=>[Math.abs(t[0]-t[1]),Math.abs(t[0]-t[2])]));
+     assert.ok(r.clock.length>=38&&r.maxLag<1e-9,'actual interference Canvas, DOM and chart clocks must coincide');
+     assert.deepEqual(r.activeCounts,r.ordinary.s.causalFront?[0,1,2]:[2]);
     }
     await pick(p,id);
     const full=tid(p,'btn-fullscreen-speech');if(!await full.isVisible())await tid(p,'btn-tools-menu').click();
@@ -92,6 +95,10 @@ try{
     const sp=tid(p,'fullscreen-controls').getByTestId('btn-play-pause');
     await sp.click();await settleState(p,x.s.phaseDiffDeg,x.s.causalFront?1.53:.33);await sp.click();await ready(p);
     const y=await read(p);check(y.s);r.storyHeld={...y,glyphs:ink(y),original:await original(p,width+'-'+id+'-story-held.png')};
+    for(const item of [r.story,r.storyHeld]){
+     assert.ok(item.glyphs.length>=6,'all actual labels drawn');
+     assert.ok(item.glyphs.every(q=>Object.values(q.chrome).every(i=>i<.01)),'actual interference labels must clear title, formula and controls');
+    }
     assert.deepEqual(r.errors,[]);assert.deepEqual(r.outside,[]);
    } catch(e){r.error=String(e.stack||e);report.failure.push({id,width,error:r.error});r.failureImage=await original(p,width+'-'+id+'-failure.png').catch(()=>null);}
    finally{await p.close();save();}
