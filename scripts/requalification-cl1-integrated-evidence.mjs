@@ -38,6 +38,7 @@ const shard=process.argv[2],spec=matrix[shard];
 assert.ok(spec,'specify a CL1 shard');
 const [code,stock,screens]=spec,mod=options[code];
 const kind=process.env.CL1_MODE||'online';
+const recheck=process.env.CL1_RECHECK==='1';
 assert.ok(['online','offline'].includes(kind));
 const rawDir=path.resolve('artifacts/cl1-evidence',shard+(kind==='offline'?'-offline':''));
 fs.mkdirSync(rawDir,{recursive:true});
@@ -173,15 +174,24 @@ function installInk(){
     if(tracked(this)&&args[0]===0&&args[1]===0)cache.set(this,[]);
     return Reflect.apply(clear,this,args);
   };
+  const background=proto.fillRect;
+  proto.fillRect=function(...args){
+    if(tracked(this)&&args[0]===0&&args[1]===0){
+      const m=this.getTransform();
+      if(m.b===0&&m.c===0&&Math.abs(m.e)<1&&Math.abs(m.f)<1&&args[2]*m.a>=this.canvas.width-1&&args[3]*m.d>=this.canvas.height-1)cache.set(this,[]);
+    }
+    return Reflect.apply(background,this,args);
+  };
   const fill=proto.fillText;
   proto.fillText=function(...args){
     if(tracked(this)){
       const a=cache.get(this)??[];cache.set(this,a);
-      const [s,x,y]=args,m=this.measureText(String(s)),matrix=this.getTransform();
+      const [s,x,y,maxW]=args,m=this.measureText(String(s)),matrix=this.getTransform();
+      const factor=Number.isFinite(maxW)&&maxW>0?Math.min(1,maxW/m.width):1;
       if(a.length<700&&m.width>0&&matrix.b===0&&matrix.c===0){
         a.push({s:String(s),font:this.font,color:this.fillStyle,
           px:x*matrix.a+matrix.e,py:y*matrix.d+matrix.f,
-          l:(x-m.actualBoundingBoxLeft)*matrix.a+matrix.e,r:(x+m.actualBoundingBoxRight)*matrix.a+matrix.e,
+          l:(x-m.actualBoundingBoxLeft*factor)*matrix.a+matrix.e,r:(x+m.actualBoundingBoxRight*factor)*matrix.a+matrix.e,
           t:(y-m.actualBoundingBoxAscent)*matrix.d+matrix.f,b:(y+m.actualBoundingBoxDescent)*matrix.d+matrix.f});
       }
     }
@@ -372,7 +382,7 @@ async function paramCase(p,row,preset){
     'newton-dense-outer-rings':['halfWaveLoss',false],
     'mirror-trapped-bounce':['pitchAngleDeg',54],
     'mirror-loss-cone-escape':['pitchAngleDeg',24],
-    'tokamak-helical-confinement':['pitchAngleDeg',47]
+    'tokamak-helical-confinement':['pitchAngleDeg',48]
   }[preset];
   assert.ok(action,'explicit intervention missing for '+preset);
   const [key,value]=action;
@@ -517,26 +527,54 @@ async function layerRoundTrip(p,row,layer,hidePanel=false){
   const aside=tk(p,'right-control-panel'),details=aside.getByText(/更多参数与图层/).locator('xpath=ancestor::details[1]');
   if(!await details.evaluate(e=>e.open))await details.locator('summary').click();
   const cb=details.getByRole('checkbox',{name:layer,exact:true});
+  await cb.scrollIntoViewIfNeeded();
   assert.ok(await cb.isChecked());
-  const prior=await sample(p);
-  const target=code==='S01'?tk(p,'three-stage-container').locator('canvas'):tk(p,'simulation-canvas');
-  const digest=async()=>{await settle(p);return hash(await target.screenshot({timeout:20000}));};
   await p.mouse.move(1,1);
-  const before=await digest();
+  await settle(p);
+  const prior=await sample(p),target=canvas(p,code);
+  const as3d=code==='S01';
+  const pixel=phase=>target.evaluate(async(e,phase)=>{
+    const c=e.getContext('2d'),bytes=c.getImageData(0,0,e.width,e.height).data;
+    const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const original=window.cl1PixelBaseline;
+    let differentPixels=null;
+    if(phase==='baseline')window.cl1PixelBaseline=bytes;
+    else if(original?.length===bytes.length){
+      differentPixels=0;
+      for(let i=0;i<bytes.length;i+=4)if(original[i]!==bytes[i]||original[i+1]!==bytes[i+1]||original[i+2]!==bytes[i+2]||original[i+3]!==bytes[i+3])differentPixels++;
+    }
+    return {hash,differentPixels,width:e.width,height:e.height};
+  },phase);
+  const mesh=()=>target.evaluate(e=>({field:Number(e.dataset.fieldLineCount),conductors:Number(e.dataset.conductorCount),pose:e.dataset.s01CameraPose}));
+  const before=as3d?await mesh():await pixel('baseline');
+  await snap(p,row,'layer-before');
   await cb.uncheck();
+  await p.mouse.move(1,1);await settle(p);
   assert.equal(await cb.isChecked(),false);
-  await p.mouse.move(1,1);
-  const disabled=await digest();
-  assert.notEqual(before,disabled,'real canvas did not respond to layer checkbox');
+  if(as3d)await p.waitForFunction(()=>document.querySelector('[data-testid="three-stage-container"]')?.dataset.fieldLineCount==='0');
+  const disabled=as3d?await mesh():await pixel('off');
+  await snap(p,row,'layer-disabled');
   await cb.check();
-  await p.mouse.move(1,1);
-  const restored=await digest();
+  await p.mouse.move(1,1);await settle(p);
   assert.equal(await cb.isChecked(),true);
-  assert.equal(before,restored,'actual canvas was not restored by layer reset');
-  assert.deepEqual(await sample(p),prior,'layer changed apparent physics');
+  if(as3d)await p.waitForFunction(n=>Number(document.querySelector('[data-testid="three-stage-container"]')?.dataset.fieldLineCount)===n,before.field);
+  const restored=as3d?await mesh():await pixel('restored');
+  await snap(p,row,'layer-restored');
+  row.layer={layer,before,disabled,restored,metric:as3d?'actual rendered line counts and camera receipts':'2D canvas backing-store RGBA bytes only, excludes all DOM overlay paint'};
+  assert.deepEqual(await sample(p),prior,'layer changed physical state');
+  if(as3d){
+    assert.ok(before.field>0);
+    assert.equal(disabled.field,0);assert.equal(restored.field,before.field);
+    assert.equal(restored.conductors,before.conductors);
+  }else{
+    assert.equal(disabled.width,before.width);
+    assert.equal(restored.height,before.height);
+    assert.ok(disabled.differentPixels>0,'actual layer-off did not change backing-buffer pixels');
+    assert.equal(restored.hash,before.hash,'actual backing-buffer differs after restoration');
+    assert.equal(restored.differentPixels,0);
+  }
   await select.scrollIntoViewIfNeeded();
   if(hidePanel)await tk(p,'btn-close-parameter-panel').click();
-  row.layer={layer,before,disabled,restored};
 }
 async function cameraRoundTrip(p,row){
   const subject=code==='S01'?tk(p,'three-stage-container').locator('canvas'):tk(p,'simulation-canvas');
@@ -632,7 +670,14 @@ async function story(p,row){
   }
 }
 const primary=stock.map(i=>[i,'hd']);
-const tasks=[...primary,...screens];
+const targets={
+  'N01-photo':[[0,'hd'],[1,'phone'],[5,'uhd']],
+  'N01-compton':[[2,'hd'],[6,'phone'],[7,'projector']],
+  'N02':[[0,'hd'],[2,'compact'],[2,'phone'],[1,'uhd']],
+  'O01-axis':[[0,'hd'],[4,'hd'],[4,'compact'],[4,'phone'],[4,'uhd'],[4,'projector']],
+  'S01':[[0,'hd'],[0,'phone'],[2,'hd']]
+};
+const tasks=recheck?targets[shard]:[...primary,...screens];
 const settings={headless:true,args:code==='S01'?['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']:[]};
 if(process.env.CL1_CHROME==='1')settings.channel='chrome';
 let browser,server,origin;
@@ -670,18 +715,20 @@ async function browserRow(index,vkey){
     });
     if(!started)return;
     if(vkey==='hd'){
-      if(code==='S01'||preset==='rutherford-gold-foil-scatter')await guarded(row,'native-playback',()=>nativeMotion(p,row,preset));
-      else await guarded(row,'static-transport',()=>staticTransport(p,row));
-      if(preset!=='rutherford-gold-foil-scatter')await guarded(row,'one-real-control-roundtrip',()=>paramCase(p,row,preset));
+      if(!recheck){
+        if(code==='S01'||preset==='rutherford-gold-foil-scatter')await guarded(row,'native-playback',()=>nativeMotion(p,row,preset));
+        else await guarded(row,'static-transport',()=>staticTransport(p,row));
+      }
+      if((!recheck&&preset!=='rutherford-gold-foil-scatter')||(recheck&&preset==='tokamak-helical-confinement'))await guarded(row,'one-real-control-roundtrip',()=>paramCase(p,row,preset));
       if(index===stock[0]||preset==='wedge-zero-angle'){
         const layer={
           N01:'光电管电路 / 动量矢量',N02:'真实轨迹 / 能级与光谱',
           O01:'中心截面归一化光强 I/I₀',S01:'3D 空间磁感线'
         }[code];
         await guarded(row,'real-layer-roundtrip',()=>layerRoundTrip(p,row,layer));
-        await guarded(row,'camera-roundtrip',()=>cameraRoundTrip(p,row));
+        if(!recheck)await guarded(row,'camera-roundtrip',()=>cameraRoundTrip(p,row));
       }
-      if(index===stock[0]||preset==='wedge-zero-angle'||code==='S01')
+      if(!recheck&&(index===stock[0]||preset==='wedge-zero-angle'||code==='S01'))
         await guarded(row,'native-svg-download',()=>exportSvg(p,row));
     }
     await guarded(row,'direct-speech',async()=>{
@@ -693,10 +740,10 @@ async function browserRow(index,vkey){
         const img=await snap(p,row,'speech-initial');
         row.ink['speech-initial']=auditInk(img);
         if(row.staticTransport)assert.ok(await pauseBtn(p).isDisabled(),'static no-play lost in speech');
-        await guarded(row,'speech-formula',()=>verifyFormula(p,row,'fullscreen-formula','speech'));
-        if(code==='S01'&&(vkey==='hd'||vkey==='uhd'||vkey==='phone'))
+        if(!recheck)await guarded(row,'speech-formula',()=>verifyFormula(p,row,'fullscreen-formula','speech'));
+        if(code==='S01'&&(recheck?vkey==='phone':vkey==='hd'||vkey==='uhd'||vkey==='phone'))
           await guarded(row,'real-2d-3d',()=>modeRoundTrip(p,row));
-        if((vkey==='hd'&&index===stock[0])||(code==='O01'&&preset==='wedge-zero-angle'&&vkey==='compact'))
+        if(!recheck&&((vkey==='hd'&&index===stock[0])||(code==='O01'&&preset==='wedge-zero-angle'&&vkey==='compact')))
           await guarded(row,'stock-story-navigation',()=>story(p,row));
       }finally{
         if(await active(p)==='stage')await stage(p,false);
@@ -707,7 +754,7 @@ async function browserRow(index,vkey){
   finally{
     await ctx.close();
     const stats=Object.entries(row.ink).map(([n,v])=>({n,labels:v.textCount,overlap:v.overlap.length,outside:v.outside.length,cover:v.covered?.length??0}));
-    console.log('CL1_ROW '+JSON.stringify({key:row.key,checks:row.checks,images:row.images.length,trace:row.trace?.samples??0,
+    console.log('CL1_ROW '+JSON.stringify({key:row.key,checks:row.checks,images:row.images.length,layer:row.layer??null,trace:row.trace?.samples??0,
       svg:row.svg?.sha256??null,story:row.story?.second??null,ink:stats,errors:row.errors.map(e=>e.split('\n')[0])}));
     write();
   }

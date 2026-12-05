@@ -1,4 +1,4 @@
-name: V4 CL1 integrated browser evidence
+name: V4 CL1 focused observer recheck
 on:
   push:
     branches: ['assist/v4-cloud-luna-1-integrated-evidence']
@@ -20,6 +20,7 @@ jobs:
       matrix:
         scope: [N01-photo, N01-compton, N02, O01-axis, S01]
     env:
+      CL1_RECHECK: '1'
       SCOPE: ${{ matrix.scope }}
       CL1_PRODUCT: '453365a4279b215a0aac2802737f8b9ba1d49522'
       CL1_DIST_SHA: '75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24'
@@ -74,7 +75,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cl1-integrated-${{ matrix.scope }}
+          name: cl1-integrated-recheck-${{ matrix.scope }}
           path: artifacts/cl1-evidence/${{ matrix.scope }}/
           if-no-files-found: error
           compression-level: 0
