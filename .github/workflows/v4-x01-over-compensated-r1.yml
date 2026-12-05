@@ -48,9 +48,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: v4-integrated-e09-x01-w01-l1-dist
-          path: apps/web/dist
+          path: shared-x01-baseline
           run-id: '47473822381'
           github-token: ${{ github.token }}
+      - name: Verify shared producer seal and extract its Pages tar
+        run: |
+          test "$(cat shared-x01-baseline/source.txt)" = c5790ccce4768597af851488854016d0fa3e506d
+          (cd shared-x01-baseline && sha256sum -c SHA256SUMS)
+          tar -C apps/web -xzf shared-x01-baseline/dist.tgz
+          test -s apps/web/dist/index.html
       - name: Native exact stock, ruler/mass/Step and actual worksheet
         run: |
           node --check scripts/dot-x01-over-compensated-r1.mjs
