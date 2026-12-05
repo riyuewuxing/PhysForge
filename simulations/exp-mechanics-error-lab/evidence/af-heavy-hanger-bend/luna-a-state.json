@@ -1,5 +1,5 @@
 {
-  "status": "R3_ONLY_EXACT_COMPACT_HEADER_PENDING",
+  "status": "STOPPED",
   "scope": "X01 af-heavy-hanger-bend only",
   "base": "2e96fd19b93e132e29917cfe2e1f111ab02bc58b",
   "strictLedgerAdmission": false,
@@ -13,7 +13,7 @@
     "actualStory": "6px reads/true 233.906×163.066 chart with no DOM overlap; root owns camera",
     "nativeControl": "m=.2→.5→0→.2 kg, layer backing pixels restored exact, ruler 0→4→0 cm, real Step curve stable and plot at 1/60, actual prepatch SVG and fixture"
   },
-  "next": "One true 1024 workbench header witness and real existing compact-file readback. Root owns Story3; don't re-run all unaffected proof.",
+  "next": "None in Luna A. Root owns joining these scoped product results and accepting the ledger; no new package started.",
   "r2ModelCandidate": "e3d424e7893abf5270b5185b520025d3074c75fa",
   "r2Blobs": [
     [
@@ -182,6 +182,36 @@
       "len": 475,
       "sha": "8b64ffb1aadc0867091afe9ef937f4bcd94287d9",
       "sha256": "089b9de54957fcf48bc2fa4a8ff544213152629da73e3804eb9010673ef3c446"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/before-final-header-1024-workbench.png",
+      "len": 322430,
+      "sha": "1975fc2b42f188d039eb4c9d094d3315e62bb308",
+      "sha256": "183017a7ba1ff2f8bf43c91dfbff76937aab1937fbc3974184cf94ba902255ca"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/after-file-compact-original.png",
+      "len": 117375,
+      "sha": "4643583a8b497699848d67f1070d75e76dae0b1d",
+      "sha256": "b1d750af32a94066a990b98e4c18f6d2ac08168b6d6f6f21f3e3ed84242d51e0"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/after-worksheet-actual.svg",
+      "len": 7184,
+      "sha": "260130dbf5aa73b64d06ff14bb5153fab0e2949d",
+      "sha256": "18a5b9733546c35db5aa7ca3e32f2ce754efec0bcdcda035cfae6722d631df31"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/after-worksheet-760x460-original.png",
+      "len": 30188,
+      "sha": "6873b5ebaaeb9ee74e92ba4333a7ab26495946fb",
+      "sha256": "826bec38d2f5f8e759290ce917430b91c53cc7af2bb198950eb83fbc6faf2390"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-heavy-hanger-bend/after-heavy-1024-workbench-original.png",
+      "len": 325909,
+      "sha": "9a83aa2e55819de07f0f46f4df8f3bb39462a801",
+      "sha256": "41e5f3c696f7a972400dd1d8bc86e246c86edc0490134c8629bbb49939a3c3b0"
     }
   ],
   "rootBuild": {
@@ -199,5 +229,450 @@
       "1024 file witness captured real page and exact canvas but used over-rigid fixed-pixel sag check before next assertions; normalized true geometry readback pending"
     ],
     "exactNeighborEvidence": "35 local tests, zero common edits, actual controls/1280 file/worksheet and 1024 direct/UHD artifacts preserved"
-  }
+  },
+  "finalProduct": "cf2b11294f4d87c060b8ce80ec9b45e66901e3db",
+  "finalBlobs": {
+    "plugin": "8f5965f88bed36a2116a534efab5455ac8b209b9",
+    "geometry": "79829e2931957851c6eac32643de1760d43f37c1",
+    "modelHelper": "bc01a958990c134214bd88272c695e9e078b2582",
+    "test": "1ed7ce1b7b02098e4fd41b11ba9fa4276ba6062e"
+  },
+  "exactCompactFileReadback": {
+    "file": {
+      "file": "51-file-real-1024.png",
+      "bytes": 117375,
+      "sha256": "b1d750af32a94066a990b98e4c18f6d2ac08168b6d6f6f21f3e3ed84242d51e0"
+    },
+    "actualFileOrigin": "file:",
+    "networkRequests": [],
+    "graphicsInnerHeight": 66.71808000000001,
+    "sagCssPx": 11.893193914756296,
+    "independentExpectedSagCssPx": 11.893193914756292,
+    "sagRatio": 0.17826043427443194,
+    "theoryObservedPaintMaxResidual": 2.842170943040401e-14,
+    "sixObservedMarksMaxResidual": 2.842170943040401e-14,
+    "rulerTexts": [
+      "0",
+      "20",
+      "40",
+      "60"
+    ],
+    "minRulerGap": 20.18262567934778,
+    "rulerPaperGap": 2,
+    "paperSevenFont": 12,
+    "twoHeaderInkBoxes": [
+      [
+        118.41598510742188,
+        127.28844000000001,
+        587.3725891113281,
+        141.28844
+      ],
+      [
+        127.43699645996094,
+        142.03844,
+        578.7524566650391,
+        156.03844
+      ]
+    ],
+    "axisClearance": 7.875
+  },
+  "candidateHost": {
+    "source": "c89760c0034cc66833324b1fcc97c8b67a832bba",
+    "artifact": [
+      47475230298,
+      15914320697
+    ],
+    "archive": "cf4e86b362748854aef137bd9fa940a7d56475ba365df0bbef57470769ae6adf",
+    "manifest": "daa805fc2c7ec0f73a497dc86809e621688186609e05f6e7f2b1e76ca75c73a4"
+  },
+  "r2Actual": {
+    "run": 47475377638,
+    "artifact": 15913821225,
+    "zip": "8e5f4863d4f5c8d2411e2ca10a24e018b4cc730e6590cdf7f417dc06cde74ddf",
+    "strict": false,
+    "failedKinds": [
+      "R2 1024 normal has actual heading ink over white paper",
+      "1024 file witness captured real page and exact canvas but used over-rigid fixed-pixel sag check before next assertions; normalized true geometry readback pending"
+    ],
+    "exactNeighborEvidence": "35 local tests, zero common edits, actual controls/1280 file/worksheet and 1024 direct/UHD artifacts preserved",
+    "file": {
+      "bytes": 2159530,
+      "sha256": "adc213395ca45ee027030c8844d8fa35bccc8c8332e3a374d53727e09244c6f8",
+      "realUserScene": "089b9de54957fcf48bc2fa4a8ff544213152629da73e3804eb9010673ef3c446",
+      "presetId": null
+    },
+    "tests": [
+      35,
+      true,
+      [
+        [
+          "engine.test.ts",
+          18,
+          "passed"
+        ],
+        [
+          "heavyHangerLesson.test.ts",
+          4,
+          "passed"
+        ],
+        [
+          "overCompensatedLesson.test.ts",
+          4,
+          "passed"
+        ],
+        [
+          "parallel-luna-csv-reference.test.ts",
+          4,
+          "passed"
+        ],
+        [
+          "parallel-luna-reference.test.ts",
+          3,
+          "passed"
+        ],
+        [
+          "underCompensatedLesson.test.ts",
+          2,
+          "passed"
+        ]
+      ]
+    ],
+    "afterSvg": {
+      "name": "exp-mechanics-error-lab-diagram.svg",
+      "file": "41-actual-heavy-classroom.svg",
+      "bytes": 7184,
+      "sha256": "18a5b9733546c35db5aa7ca3e32f2ce754efec0bcdcda035cfae6722d631df31"
+    },
+    "svgGeometryAndPriorTextExact": true,
+    "viewsExcludingFailingCompactWorkbench": [
+      {
+        "original": "02-native-1024-direct.png",
+        "sha": "109b8b3bef2d95eddb81cbd664e8f3fb8899b787ce26123a782db893210daf24",
+        "canvasH": 438,
+        "rulerGap": 56.054216,
+        "lineGap": 5,
+        "rulerLabels": 4
+      },
+      {
+        "original": "01-native-3840-workbench.png",
+        "sha": "41d9ed25a9f7f806a67d70736bd3fe9b0e8318094cd3e6501b8926377bb1809a",
+        "canvasH": 2044,
+        "rulerGap": 259.0576955,
+        "lineGap": 5,
+        "rulerLabels": 4
+      },
+      {
+        "original": "02-native-3840-direct.png",
+        "sha": "2ef7bf70df061ea1cc96a4127d52aae69be34577a71796df272fa17c540306d4",
+        "canvasH": 1937,
+        "rulerGap": 393.54209650000007,
+        "lineGap": 5,
+        "rulerLabels": 4
+      },
+      {
+        "original": "51-file-real-1024.png",
+        "sha": "b1d750af32a94066a990b98e4c18f6d2ac08168b6d6f6f21f3e3ed84242d51e0",
+        "canvasH": 220,
+        "rulerGap": null,
+        "lineGap": 0.75,
+        "rulerLabels": 0
+      },
+      {
+        "original": "51-file-real-1280.png",
+        "sha": "771210f786494abfb085a0d88785c55881af6b04dd14ef344345a1938c189e46",
+        "canvasH": 431,
+        "rulerGap": 39.080352000000005,
+        "lineGap": 5,
+        "rulerLabels": 4
+      }
+    ]
+  },
+  "r3Actual": {
+    "run": 47475602052,
+    "artifact": 15913621979,
+    "zip": "abca8e54f6739f1ea878b8fe787f50934610befd45c4a34a3a749332438cdf81",
+    "source": "cf2b11294f4d87c060b8ce80ec9b45e66901e3db",
+    "dist": {
+      "files": 646,
+      "manifest": "e5eca619ec14ddafb40670f3008e2489ad0e9838a073a9a87b9467fd6f07cf37",
+      "index": "9c90ae8786d6c39f044a38a957c878bd294a77f9d8108868a6154233b9b81d6e"
+    },
+    "checks": {
+      "rightPanel": [
+        740,
+        70,
+        1012,
+        564
+      ],
+      "nativeInkGap": 5,
+      "nativeRulerGap": 3.136764705882655,
+      "nativePaperGap": 13.629411764706163,
+      "bodyAndSevenReadingsUnchanged": true
+    },
+    "actualOldCollisionRectArea": 4768.02541755227
+  },
+  "rootStory": {
+    "run": 47475489898,
+    "artifact": 15913432614,
+    "zip": "a757c3bfb025433b629e9eccf9a6dc529cacb86de93a483195edecd83897999d",
+    "source": "8bd6b1d560ead527901f29675ca44248f4ffb896",
+    "stage": "4c1cf8d24a27abe2dc9508792e320535f3ff8f39",
+    "olderModelBlob": "2ed60a2467243f2d8a290bcbfd314f01bbd92944",
+    "r3Guard": "All actual caption-to-ruler gaps pass old 4 px; old default starts with 5 px row gap and keeps identical layout relative to both bodies.",
+    "native": [
+      {
+        "key": "generated-Story3-1024",
+        "status": "WITNESSED",
+        "error": null,
+        "original": {
+          "file": "actual-Story3-1024.png",
+          "bytes": 219407,
+          "sha256": "adc0832532a97721a64e6960ac3fb53822126e3d33a947b0d7adb03c9780b718"
+        },
+        "paperLegibility": {
+          "paper": [
+            205.27459016393487,
+            137.00000000000034,
+            490.725409836065,
+            174.51639344262315
+          ],
+          "summary": [
+            {
+              "t": "精确 a=F/(M+F/g) · m≪M 才 a≈F/M · 六点 OLS k=1.047 ≠ 1/M=2.50 kg⁻¹",
+              "px": 13,
+              "rect": [
+                111.41598510742188,
+                83,
+                580.3725891113281,
+                97
+              ]
+            }
+          ],
+          "caption": [
+            {
+              "t": "预先正向 · 50 Hz 每5点取样 · T=0.10 s · x/cm · a 真/逐差=3.2667/3.2667 m/s²",
+              "px": 12,
+              "rect": [
+                120.43699645996094,
+                102,
+                571.7524566650391,
+                116
+              ]
+            }
+          ],
+          "summaryToPaper": 40.00000000000034,
+          "captionToPaper": 21.00000000000034
+        },
+        "progress": "3/4",
+        "paperGlyph": 12,
+        "overlap": {
+          "fullscreen-title": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-formula": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-controls": {
+            "apparatus": 0,
+            "text": []
+          },
+          "story-hud": {
+            "apparatus": 0,
+            "text": []
+          },
+          "sf-parameter-panel": {
+            "apparatus": 0,
+            "text": []
+          }
+        },
+        "body": [
+          285.45081967213014,
+          198.99999999999935
+        ],
+        "canvas": [
+          1,
+          77,
+          691,
+          434
+        ],
+        "rulerInkBefore": 127.04713114754134,
+        "actualNormalMarginAboveRuler": 11.047131147541336,
+        "oldSummaryGap": 5,
+        "actualAxisCaptionClear": 4,
+        "sameOnExit": true
+      },
+      {
+        "key": "generated-Story3-1920",
+        "status": "WITNESSED",
+        "error": null,
+        "original": {
+          "file": "actual-Story3-1920.png",
+          "bytes": 526062,
+          "sha256": "f7846ca5c7dc97632abf0c508e8c146cd8c931788deb561ae427a5a97519c4d5"
+        },
+        "paperLegibility": {
+          "paper": [
+            284.1209016393461,
+            178.52125000000132,
+            1183.8790983606539,
+            296.77518442623034
+          ],
+          "summary": [
+            {
+              "t": "精确 a=F/(M+F/g) · m≪M 才 a≈F/M · 六点 OLS k=1.047 ≠ 1/M=2.50 kg⁻¹",
+              "px": 13,
+              "rect": [
+                497.4159851074219,
+                99.78125,
+                966.3725891113281,
+                113.78125
+              ]
+            }
+          ],
+          "caption": [
+            {
+              "t": "预先正向 · 50 Hz 每5点取样 · T=0.10 s · x/cm · a 真/逐差=3.2667/3.2667 m/s²",
+              "px": 12,
+              "rect": [
+                506.43699645996094,
+                118.78125,
+                957.7524566650391,
+                132.78125
+              ]
+            }
+          ],
+          "summaryToPaper": 64.74000000000132,
+          "captionToPaper": 45.74000000000132
+        },
+        "progress": "3/4",
+        "paperGlyph": 12,
+        "overlap": {
+          "fullscreen-title": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-formula": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-controls": {
+            "apparatus": 0,
+            "text": []
+          },
+          "story-hud": {
+            "apparatus": 0,
+            "text": []
+          },
+          "sf-parameter-panel": {
+            "apparatus": 0,
+            "text": []
+          }
+        },
+        "body": [
+          899.7581967213077,
+          627.2599999999975
+        ],
+        "canvas": [
+          1,
+          93.78125,
+          1463,
+          915.78125
+        ],
+        "rulerInkBefore": 159.79256147541116,
+        "actualNormalMarginAboveRuler": 27.011311475411162,
+        "oldSummaryGap": 5,
+        "actualAxisCaptionClear": 8.014057377049085,
+        "sameOnExit": true
+      },
+      {
+        "key": "generated-Story3-3840",
+        "status": "WITNESSED",
+        "error": null,
+        "original": {
+          "file": "actual-Story3-3840.png",
+          "bytes": 1323255,
+          "sha256": "fd22f16dd907e6df46f025ff72ecdce37df10fbaf8b4d0be89b2d111a257e938"
+        },
+        "paperLegibility": {
+          "paper": [
+            352.0755635245939,
+            230.65625000000284,
+            2632.924436475406,
+            530.4249590163954
+          ],
+          "summary": [
+            {
+              "t": "精确 a=F/(M+F/g) · m≪M 才 a≈F/M · 六点 OLS k=1.047 ≠ 1/M=2.50 kg⁻¹",
+              "px": 16.14,
+              "rect": [
+                1199.5257263183594,
+                128.65625,
+                1781.0101013183594,
+                145.65625
+              ]
+            }
+          ],
+          "caption": [
+            {
+              "t": "预先正向 · 50 Hz 每5点取样 · T=0.10 s · x/cm · a 真/逐差=3.2667/3.2667 m/s²",
+              "px": 16.14,
+              "rect": [
+                1187.4005737304688,
+                150.65625,
+                1793.13525390625,
+                167.65625
+              ]
+            }
+          ],
+          "summaryToPaper": 85.00000000000284,
+          "captionToPaper": 63.00000000000284
+        },
+        "progress": "3/4",
+        "paperGlyph": 16.14,
+        "overlap": {
+          "fullscreen-title": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-formula": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-controls": {
+            "apparatus": 0,
+            "text": []
+          },
+          "story-hud": {
+            "apparatus": 0,
+            "text": []
+          },
+          "sf-parameter-panel": {
+            "apparatus": 0,
+            "text": []
+          }
+        },
+        "body": [
+          2280.8488729508117,
+          1590.0774999999949
+        ],
+        "canvas": [
+          1,
+          122.65625,
+          2980,
+          1968.65625
+        ],
+        "rulerInkBefore": 190.26800717213405,
+        "actualNormalMarginAboveRuler": 22.61175717213405,
+        "oldSummaryGap": 5,
+        "actualAxisCaptionClear": 28.646598360655844,
+        "sameOnExit": true
+      }
+    ]
+  },
+  "open": [
+    "No cloud-global strict ledger decision or release; Sol authority outside this packet.",
+    "No device, printer hardware, system without CJK, full theme/DPR/resolution sweep, or global L3."
+  ]
 }

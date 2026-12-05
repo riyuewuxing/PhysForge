@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <title>a-F 实验：精确理论、拟合与测点</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="760" height="460" fill="#ffffff"/>
+  <line x1="122.772" y1="333.648" x2="670.517" y2="333.648" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="678.517" y="347.648" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">F=mg / N</text>
+  <line x1="122.772" y1="333.648" x2="122.772" y2="70.367" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="130.772" y="64.367" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">a / (m/s²)</text>
+  <line x1="122.772" y1="337.431" x2="122.772" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="122.772" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0</text>
+  <line x1="228.689" y1="337.431" x2="228.689" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="228.689" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">1</text>
+  <line x1="334.607" y1="337.431" x2="334.607" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="334.607" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">2</text>
+  <line x1="440.524" y1="337.431" x2="440.524" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="440.524" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">3</text>
+  <line x1="546.442" y1="337.431" x2="546.442" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="546.442" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">4</text>
+  <line x1="652.36" y1="337.431" x2="652.36" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="652.36" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">5</text>
+  <line x1="118.989" y1="333.648" x2="126.554" y2="333.648" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="333.648" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">0</text>
+  <line x1="118.989" y1="292.794" x2="126.554" y2="292.794" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="292.794" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">1</text>
+  <line x1="118.989" y1="251.94" x2="126.554" y2="251.94" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="251.94" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">2</text>
+  <line x1="118.989" y1="211.086" x2="126.554" y2="211.086" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="211.086" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">3</text>
+  <line x1="118.989" y1="170.232" x2="126.554" y2="170.232" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="170.232" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">4</text>
+  <line x1="118.989" y1="129.378" x2="126.554" y2="129.378" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="129.378" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">5</text>
+  <line x1="118.989" y1="88.524" x2="126.554" y2="88.524" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="88.524" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">6</text>
+  <polyline points="122.772,333.648 129.391,327.365 136.011,321.276 142.631,315.372 149.251,309.645 155.871,304.087 162.491,298.691 169.11,293.45 175.73,288.357 182.35,283.406 188.97,278.592 195.59,273.908 202.21,269.349 208.83,264.911 215.449,260.588 222.069,256.377 228.689,252.272 235.309,248.271 241.929,244.369 248.549,240.562 255.169,236.847 261.788,233.221 268.408,229.681 275.028,226.223 281.648,222.845 288.268,219.544 294.888,216.317 301.507,213.163 308.127,210.077 314.747,207.06 321.367,204.107 327.987,201.217 334.607,198.388 341.227,195.619 347.846,192.906 354.466,190.249 361.086,187.646 367.706,185.096 374.326,182.595 380.946,180.144 387.566,177.741 394.185,175.384 400.805,173.072 407.425,170.804 414.045,168.578 420.665,166.394 427.285,164.25 433.904,162.145 440.524,160.078 447.144,158.048 453.764,156.054 460.384,154.095 467.004,152.17 473.624,150.278 480.243,148.419 486.863,146.592 493.483,144.795 500.103,143.028 506.723,141.291 513.343,139.582 519.963,137.901 526.582,136.247 533.202,134.619 539.822,133.018 546.442,131.442 553.062,129.89 559.682,128.363 566.301,126.859 572.921,125.378 579.541,123.92 586.161,122.483 592.781,121.068 599.401,119.674 606.021,118.301 612.64,116.948 619.26,115.614 625.88,114.3 632.5,113.004 639.12,111.727 645.74,110.468 652.36,109.226" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="122.772,304.513 641.768,94.867" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="143.531" cy="314.583" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="174.671" cy="289.163" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="226.571" cy="253.574" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="330.37" cy="200.192" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="486.069" cy="146.809" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="641.768" cy="111.221" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <line x1="131.85" y1="372.989" x2="174.217" y2="372.989" stroke="#111827" stroke-width="1.5"/>
+  <text x="184.809" y="372.989" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">精确理论曲线</text>
+  <line x1="333.094" y1="372.989" x2="375.461" y2="372.989" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="386.052" y="372.989" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">OLS 直线拟合</text>
+  <circle cx="541.903" cy="372.989" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <text x="554.007" y="372.989" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">纸带测点</text>
+  <text x="387.566" y="46.157" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">精确 a=F/(M+F/g) · m≪M 才 a≈F/M · 六点 OLS k=1.047 ≠ 1/M=2.50 kg⁻¹ · 圆点为模拟逐差</text>
+</svg>
