@@ -1,0 +1,45 @@
+{
+  "state": "RECOVERY_CHECKPOINT_NO_PRODUCT_CHANGE_NO_NEW_RUN",
+  "scope": "only mech-shm-resonance/damped-phase-spiral; stable textbook pendulum without drive; no Stage, shared files, ledger, signed neighbor rows, local user device, release or Work",
+  "base": "ec1903268719b2f3cf4bea70be2df315543bfff0",
+  "verifiedPreWriteHead": "ec1903268719b2f3cf4bea70be2df315543bfff0",
+  "sourceBlobs": {
+    "plugin": "ddee3dd0285ce2e6e844cdeb37c92423da57f5b8",
+    "engine": "716bf8e8ee0c98ee42a2ca418c539185c7780699",
+    "presets": "a8cd62d11ea7a31cc1c644fda5d01702c74907c4",
+    "stage": "78eab1d659cc99bd12e428705a1d2be935153bd6"
+  },
+  "archivedNative": {
+    "run": 47464359519,
+    "artifact": 15906934344,
+    "zip": "d67a7fc1a514a9cd11f340f26c7a895658e857608fcc833c480b4f6d7038a654",
+    "report": "5f080281622a41187cd749323f42fe479305290bbbe0eea29045ecf1bb610838",
+    "source": "ec1903268719b2f3cf4bea70be2df315543bfff0",
+    "scope": "four direct held fullscreen originals, not Story; real rods 368.056/598.069/831.641/1281.668 CSS px"
+  },
+  "archivedTrace": {
+    "run": 47119412706,
+    "artifact": 15727461890,
+    "zip": "b09b6b9c01f98432bd8e9fed31e3c3dd834956675458e577482e805a89b9a7a2",
+    "report": "23e925c866206440678aa4d5bc659e58a7528cd414e31f93a23f044f83cafeee",
+    "sealedProduct": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "points": 319,
+    "tMax": 5.295833333333193,
+    "energyInitialJ": 2.870353544371834,
+    "energyFinalJ": 0.2232284150739326,
+    "heatFinalJ": 2.647125129396464,
+    "driveWorkJ": 0,
+    "rawContinuousPixelsAbsent": true
+  },
+  "oldVideoNotUsableForThisRow": [
+    47250543868,
+    "2° and 60° only"
+  ],
+  "actualLastState": "previous turn interrupted before any new harness source or new run; edge prerequisites read; nothing can be called strict",
+  "next": [
+    "narrow actual 1024 generated Story3 and stable Web Canvas/formula/uPlot same-RAF E/Q witness",
+    "actual thetaRad–omega selectors and displayed phase trace with trusted hover via Analysis Lab",
+    "single native real 6.4s stock clip because historical archive has no CDP/video; no periodicity of damped trajectory claimed",
+    "actual stock worksheet and true file-origin only where missing; shared deficits to root"
+  ]
+}
