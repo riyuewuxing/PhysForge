@@ -1,6 +1,7 @@
 # E09 ideal LC: zero-source, zero-excitation classroom packet
 
 **SAVE + STOPPED.** Single target `em-lc-rlc-oscillation/lc-zero-excitation`.
+Local stage after the initial independent packet: see the exact terminal UHD addendum below.
 Isolated from canonical `eca9440a574fa95316139003d9ca2c34b44c6615`. Model-only candidate `c20fc1d9c87314b2c3fed71df6be13dd52209adc`,
 plugin blob `2ac15977d8ea8634e50bd81eaa1fbb97f6e51fc9` and helper `84a1ed0b22f0232728566c1fa0196edd8cc6acb8`.
 Combined fixture for the new local visuals `68be5d62b892f046f82bcfdb962f05afdecbc769` plus just
@@ -107,3 +108,43 @@ amplitude and phase are absent.
 The archived R1 and R2 originals and exact reports have independent
 ZIP CRC/hashes and byte-checked Git blobs. No open run in this isolated
 lane; canonical qualification remains with the root integrator.
+
+## Later independent one-glyph UHD ninth-beat addendum (terminal)
+
+Root's [real combined Stage/axes run 47471103061](https://github.com/riyuewuxing/PhysForge/actions/runs/47471103061)
+from exact `93f9e9e7851c5b24a280894ff5ec7e8c6d9dc2c7` restores all 28 observed active
+Canvas/readout/chart timestamps with zero lag, true signed A/V ticks −1/0/1
+on each independent axis and a J/J left scale 0/.5/1, and actual automatic
+Story 9 at 1024/UHD. That combined result revealed one real residual: UHD
+Story has a 3840×1968 Canvas, so q=0 printed 19px (actual ink height 17px)
+despite the already-correct observed ordinary/direct UHD 20px. The root
+source ZIP 15911302887 CRC13/13 retains that exact preimage.
+
+The root standalone original art15911392340 was independently read:
+actual -1/0/1 on both A/V axes, only true zero data, all three clocks
+1/15s, no HTTP/page errors. Its original regex/assertion **red is retained**
+and not called all-green. Earlier true exact Reset evidence is reused.
+
+Final local q-only child `11f547d25f2b92c12379cf782456e24774ca8cd4`, plugin blob `cb33bb49540d889de13a70f35aecd39125f6803f`:
+only the exact zero-case charge glyph has a 20px floor in the full-width
+UHD Canvas. The previously tested ordinary canvas is 3744px across and
+not selected; the full direct 20px remains unchanged; the other
+17/19px-style measurements do not change. Direct target unit includes
+q=20 and same-beat i=19 for a 3840×1968 scene.
+
+[Only true UHD Story 9 replay 47471666315](https://github.com/riyuewuxing/PhysForge/actions/runs/47471666315),
+artifact 15912315702 CRC5/5 ZIP `e6eefd58dd7e6a7283009795a21acef0a4214966519330888ac5cc397f29314c`, used the prior exact
+combined fixture above plus the single production plugin delta. Actual
+q verifies **20px, ink 18px**, exactly same anchor
+(644.5662067,730.4114964) CSS Canvas px, uncompressed and out of
+every host rectangle, with the same state and automatic Camera pose.
+All 18 other native annotation strings/fonts/positions/ink boxes are
+byte-equivalent. Independent full original 3840×2160 raster comparison
+shows 725 changed pixels inside the single q region, difference bbox
+[600,723,692,741), **zero differing pixels anywhere outside**.
+[Before original](evidence/v4-e09-zero-excitation/r3-uhd-story9/00-original-root-uhd-nineteen.png) ·
+[After original](evidence/v4-e09-zero-excitation/r3-uhd-story9/01-actual-uhd-story9-zero-charge-twenty.png) ·
+[Exact archive index](evidence/v4-e09-zero-excitation/r3-uhd-story9/artifact-index.json).
+No repeated ordinary/direct, shared timing/axes, true video/controls,
+SVG, or actual file testing. **SAVE + STOPPED** on this isolated model
+lane; root owns integration and ledger.

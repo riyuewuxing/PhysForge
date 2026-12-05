@@ -1,0 +1,227 @@
+{
+  "status": "EXACT_UHD_NINTH_CHARGE_ONLY_PASS",
+  "source": "93f9e9e7851c5b24a280894ff5ec7e8c6d9dc2c7",
+  "finalModel": "11f547d25f2b92c12379cf782456e24774ca8cd4",
+  "modelBlob": "cb33bb49540d889de13a70f35aecd39125f6803f",
+  "run": 47471666315,
+  "artifact": 15912315702,
+  "raw": {
+    "zipBytes": 3371817,
+    "zipSha256": "e6eefd58dd7e6a7283009795a21acef0a4214966519330888ac5cc397f29314c",
+    "crcValid": true,
+    "members": {
+      "01-actual-uhd-story9-zero-charge-twenty.png": {
+        "bytes": 1724486,
+        "sha256": "00977ca3710da59108706c6ea98505fb2050c78b43b71f4967e7685d15bcd39d",
+        "gitBlob": "0797056dfcfaecc348302436901fc9eb3c150496"
+      },
+      "local-test.txt": {
+        "bytes": 502,
+        "sha256": "deee9f58dfea44961fbb80dddb37c1130b0b6f19e93125a9d363dad27d4edc5c",
+        "gitBlob": "3ce7ee27d19b66e0e7d9b8cf75f103cf2789b09d"
+      },
+      "00-original-root-uhd-nineteen.png": {
+        "bytes": 1723974,
+        "sha256": "bf0441c828c99075e12190e5611e7ea87f1ddaf6fdb0dfa810b9e2cf5e7027f1",
+        "gitBlob": "b7c6ffd3c9f8335a60246692f57dfdaf619b0bb7"
+      },
+      "report.json": {
+        "bytes": 19787,
+        "sha256": "11673f9ded76ba5cb821bddc7769039cb14b3640efda5d0c6acae4dde0a91f8c",
+        "gitBlob": "213ba3e51840bd26e5a6bd3707b1f6bfd278bb35"
+      },
+      "source.txt": {
+        "bytes": 2421,
+        "sha256": "6b5354712325f14477698688834040da26cdc68a265614f973b56fe81822127a",
+        "gitBlob": "146c2611ad0732eed6680a6656c2e83656ee9061"
+      }
+    }
+  },
+  "sourceOfBefore": {
+    "run": 47471103061,
+    "artifact": 15911302887,
+    "zip": "sha256:2de99aca1de6f143e82ec4b65234ce06fc055de236f5c4b24b1d646488c82752",
+    "source": "93f9e9e7851c5b24a280894ff5ec7e8c6d9dc2c7"
+  },
+  "native": {
+    "old": {
+      "s": "q=0.000 C",
+      "font": "19px sans-serif",
+      "at": {
+        "x": 644.5662066605838,
+        "y": 730.4114963503648
+      },
+      "ink": [
+        600.4617144730838,
+        722.6458713503648,
+        687.9495074418338,
+        739.6458713503648
+      ],
+      "factor": 1,
+      "maxWidth": 583.755246350365
+    },
+    "new": {
+      "s": "q=0.000 C",
+      "font": "20px sans-serif",
+      "at": {
+        "x": 644.5662066605838,
+        "y": 730.4114963503648
+      },
+      "ink": [
+        598.1404254105838,
+        721.9271213503648,
+        690.5486285355838,
+        739.9271213503648
+      ],
+      "factor": 1,
+      "maxWidth": 583.755246350365
+    },
+    "view": {
+      "bounds": {
+        "minX": -3.15,
+        "maxX": 3.15,
+        "minY": -2.46,
+        "maxY": 1.65
+      },
+      "width": 3840,
+      "height": 1968,
+      "scale": 0.9202098488632394,
+      "offsetX": -235.8984375,
+      "offsetY": -123.19844890510956,
+      "safe": {
+        "left": 30,
+        "right": 2954.203125,
+        "top": 121.65625,
+        "bottom": 1952
+      },
+      "automatic": true,
+      "stockStory": true
+    },
+    "identicalOtherAnnotations": 18,
+    "exactOtherInk": true,
+    "exactState": true,
+    "correctedPhysicalDisclosures": [
+      "no measured period",
+      "no real current or charge"
+    ]
+  },
+  "independentOriginalPngDifference": {
+    "beforeSize": [
+      3840,
+      2160
+    ],
+    "afterSize": [
+      3840,
+      2160
+    ],
+    "bbox": [
+      600,
+      723,
+      692,
+      741
+    ],
+    "differingPixels": 725,
+    "insideOneChargeRegion": 725,
+    "outsideOneChargeRegion": 0,
+    "region": [
+      597,
+      721,
+      693,
+      742
+    ]
+  },
+  "validatedSharedFile": {
+    "status": "ACTUAL_RED_WITH_PRESERVED_ORIGINALS",
+    "red": [
+      {
+        "name": "true-disconnected-zero-with-four-Steps-and-reset",
+        "error": "AssertionError [ERR_ASSERTION]: both actual file-origin signed rails measured\n    at sf (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-e09-zero-shared.mjs:354:9)\n    at async phase (file:///home/runner/work/PhysForge/PhysForge/scripts/dot-e09-zero-shared.mjs:46:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/dot-e09-zero-shared.mjs:363:7"
+      }
+    ],
+    "holds": [],
+    "size": 1653627,
+    "zipSha": "ee6ce219c955f576195a0499519eb8c88f22d604fb5e01769fefea850509d9da",
+    "members": 7,
+    "time": {
+      "t": 0.06666666666666667,
+      "readout": "0.06666666666666667",
+      "plot": "0.06666666666666667",
+      "n": "5",
+      "title": "零驱动 · 退化无激发",
+      "measurement": {
+        "chargeQ": "0.000 C",
+        "currentI": "0.000 A",
+        "energyElectricJ": "0.000 J",
+        "energyMagneticJ": "0.000 J",
+        "sourceWorkJ": "0.000 J",
+        "jouleHeatJ": "0.000 J",
+        "uDriveV": "0.000 V",
+        "measuredPeriod": "—",
+        "naturalPeriod": "0.993 s",
+        "referenceCurrentPeak": null
+      }
+    },
+    "net": [],
+    "errors": [],
+    "rails": [
+      [
+        "-1",
+        {
+          "x": 35,
+          "y": 100
+        },
+        "#f472b6"
+      ],
+      [
+        "0",
+        {
+          "x": 35,
+          "y": 59
+        },
+        "#f472b6"
+      ],
+      [
+        "1",
+        {
+          "x": 35,
+          "y": 17
+        },
+        "#f472b6"
+      ],
+      [
+        "-1",
+        {
+          "x": 887,
+          "y": 100
+        },
+        "#38bdf8"
+      ],
+      [
+        "0",
+        {
+          "x": 887,
+          "y": 59
+        },
+        "#38bdf8"
+      ],
+      [
+        "1",
+        {
+          "x": 887,
+          "y": 17
+        },
+        "#38bdf8"
+      ]
+    ]
+  },
+  "noReplay": [
+    "ordinary",
+    "direct",
+    "active",
+    "new scopes",
+    "old physical input",
+    "old video",
+    "SVG",
+    "true file"
+  ]
+}
