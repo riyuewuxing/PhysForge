@@ -211,22 +211,24 @@ async function auditInteractions(page, model, ids) {
     const beforeValue = await control.inputValue(), label = page.getByTestId('param-value-' + slider.key);
     const beforeLabel = await label.innerText(), beforeCanvas = await fingerprint(page);
     assert.ok(beforeCanvas, 'canvas fingerprint missing before drag');
-    await page.mouse.move(box.x + box.width * 0.18, box.y + box.height / 2);
+    const startFraction = Math.max(0.1, Math.min(0.9, (Number(beforeValue) - Number(slider.min)) / (Number(slider.max) - Number(slider.min))));
+    const targetFraction = startFraction < 0.5 ? 0.82 : 0.18;
+    result.parameterDrag = { slider: slider.id, before: beforeValue, beforeLabel, startFraction, targetFraction, gesture: 'mouse down/move/up on actual range thumb' };
+    await page.mouse.move(box.x + box.width * startFraction, box.y + box.height / 2);
     await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.82, box.y + box.height / 2, { steps: 10 });
+    await page.mouse.move(box.x + box.width * targetFraction, box.y + box.height / 2, { steps: 10 });
     await page.mouse.up();
+    result.parameterDrag.observedImmediately = await control.inputValue();
     await page.waitForFunction(({ id, value }) => {
       const n = document.querySelector('[data-testid="' + id + '"]');
       return n instanceof HTMLInputElement && n.value !== value;
     }, { id: slider.id, value: beforeValue }, { timeout: 7000 });
     await frames(page);
     const afterValue = await control.inputValue(), afterLabel = await label.innerText(), afterCanvas = await fingerprint(page);
-    result.parameterDrag = {
-      slider: slider.id, before: beforeValue, after: afterValue, beforeLabel, afterLabel,
-      beforeCanvasHash: beforeCanvas.hash, afterCanvasHash: afterCanvas?.hash ?? null,
-      canvasChanged: Boolean(afterCanvas && afterCanvas.hash !== beforeCanvas.hash),
-      gesture: 'mouse down/move/up on actual range input'
-    };
+    Object.assign(result.parameterDrag, {
+      after: afterValue, afterLabel, beforeCanvasHash: beforeCanvas.hash, afterCanvasHash: afterCanvas?.hash ?? null,
+      canvasChanged: Boolean(afterCanvas && afterCanvas.hash !== beforeCanvas.hash)
+    });
     assert.notEqual(afterValue, beforeValue, 'real drag did not change parameter');
     assert.notEqual(afterLabel, beforeLabel, 'displayed parameter did not synchronize');
     assert.ok(afterCanvas && afterCanvas.hash !== beforeCanvas.hash, 'parameter drag did not repaint canvas');
