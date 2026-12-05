@@ -232,10 +232,17 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
       if(q.kind==='text'){
         const a=m.toScreen(q.x,q.y);
         if(slot!==undefined){
-          const fontPx=(isSeriesResonanceClassroom(p)&&q.text.startsWith('参考 Iₘ=')?12:11)+markBoost;
+          const isSeriesReference=isSeriesResonanceClassroom(p)&&q.text.startsWith('参考 Iₘ=');
+          const fontPx=(isSeriesReference?12:11)+markBoost;
           ctx.font=fontPx+'px sans-serif';
-          reserved.push({...a,width:Math.min(ctx.measureText(q.text).width,m.len(slot)-3)+6,height:fontPx+5});
-          anchored.push({q,slot,color,fontPx});
+          const width=Math.min(ctx.measureText(q.text).width,m.len(slot)-3);
+          // Keep the existing Y clearance above the ledger. On compact views,
+          // clear the X_C label's measured width rather than displacing it.
+          const anchor=isSeriesReference&&m.len(1)>0
+            ?{...q,x:Math.max(q.x,.53+(.5*(ctx.measureText('X_C='+s.reference.xc.toFixed(2)).width+width)+8)/m.len(1))}
+            :q;
+          reserved.push({...m.toScreen(anchor.x,anchor.y),width:width+6,height:fontPx+5});
+          anchored.push({q:anchor,slot,color,fontPx});
         }else{
           const font=(tone==='ink'?'bold ':'')+((tone==='ink'?13:12)+markBoost)+'px sans-serif';
           labels.push({id:'e09-'+i,x:a.x,y:a.y,text:q.text,color,font});
