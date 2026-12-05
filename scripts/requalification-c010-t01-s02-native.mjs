@@ -26,7 +26,7 @@ async function photo(page,r,name,state){await settle(page);const file=name+'.png
 async function read(page){await page.waitForFunction(()=>!!document.querySelector('[data-testid=sf-canvas]')?.dataset.deviceRendered);await settle(page);return JSON.parse(await page.getByTestId('sf-canvas').getAttribute('data-device-rendered'))}
 async function waitState(page,fn){await page.waitForFunction(fn,null,{timeout:20000});return read(page)}
 function physics(s){
- const q=Math.abs(s.chargeC),m=s.massKg,B=s.bFieldT,v=s.particleSpeedMps;
+ const q=Math.abs(s.chargeC),m=s.massKg,B=s.bFieldT,v=s.inputSpeedMps;
  if(s.device==='hall-sensor')near(s.hallVoltageMv,(s.carrierType==='hole'?1:-1)*1000*s.hallCurrentA*B/(s.hallDensityPerM3*1.602176634e-19*s.hallThicknessM));
  if(s.device==='mhd-generator'){const emf=B*s.mhdDuctWidthM*v,r=s.mhdPlasmaResOhmM*s.mhdDuctWidthM/s.mhdDuctAreaM2,I=emf/(r+s.mhdLoadOhm);near(s.mhdEmfV,emf);near(s.mhdInternalOhm,r);near(s.mhdLoadCurrentA,I);near(s.mhdTerminalVoltageV,I*s.mhdLoadOhm);near(s.mhdOutputWatt,I*I*s.mhdLoadOhm);near(emf*I,s.mhdInternalLossWatt+s.mhdOutputWatt)}
  if(s.device==='em-flowmeter'){near(s.flowVoltageMv,1000*B*s.flowDiameterM*v);near(s.flowRateM3ps,Math.PI*s.flowDiameterM**2*v/4)}

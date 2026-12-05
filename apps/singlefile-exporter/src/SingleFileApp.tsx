@@ -492,7 +492,7 @@ export const SingleFileApp: React.FC = () => {
       // Read the same rendered snapshot used by Canvas, not the live integrator.
       if(deviceScope&&frame){
         const s=drawState as import('../../../simulations/stse-em-devices-suite/engine.js').EmDevicesState;
-        canvas.dataset.deviceRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm),particlePos:s.particlePos,flight:s.flight,cyclotron:s.cyclotron,mhdEmfV:s.mhdEmfV,mhdInternalOhm:s.mhdInternalOhm,mhdInternalLossWatt:s.mhdInternalLossWatt});
+        canvas.dataset.deviceRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm),inputSpeedMps:pm.particleSpeedMps,particlePos:s.particlePos,flight:s.flight,cyclotron:s.cyclotron,mhdEmfV:s.mhdEmfV,mhdInternalOhm:s.mhdInternalOhm,mhdInternalLossWatt:s.mhdInternalLossWatt});
       }
       if(nuclearSlice&&frame)canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(atomicSlice&&frame)canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
