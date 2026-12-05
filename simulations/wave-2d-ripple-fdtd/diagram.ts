@@ -78,7 +78,10 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   return out;
 }
 function stockDoubleSlitInk(p:WaveFdtdParams):boolean{
-  return p.mode==='double-slit'&&p.waveSpeed===1&&p.wavelengthCells===10&&p.slitWidthCells===5&&p.slitSepCells===30&&p.amplitude===1;
+  return p.mode==='double-slit'&&(p.waveSpeed===1||p.waveSpeed===2)&&p.wavelengthCells===10&&p.slitWidthCells===5&&p.slitSepCells===30&&p.amplitude===1;
+}
+function stockObstacleInk(p:WaveFdtdParams):boolean{
+  return p.mode==='obstacle-diffraction'&&p.waveSpeed===1&&p.wavelengthCells===12&&p.slitWidthCells===5&&p.slitSepCells===28&&p.amplitude===1;
 }
 function stockRefractionInk(p:WaveFdtdParams):boolean{
   return p.mode==='refraction-prism'&&p.waveSpeed===1&&p.refractiveIndexN===1.75&&p.wavelengthCells===11&&p.amplitude===1;
@@ -92,6 +95,8 @@ export function rippleExport(s:WaveFdtdState,p:WaveFdtdParams):DiagramIR{
     printable.push({tone:'ink',primitive:{kind:'text',x:tank.minX+.2,y:tank.maxY+.16,align:'start',
       text:'S1 '+y(upper!.centerJ)+' m · S2 '+y(lower!.centerJ)+' m · d='+(s.geometry.separationCells*DX).toFixed(2)+' m'}});
   }
+  if(stockObstacleInk(p))printable.push({tone:'ink',primitive:{kind:'text',x:tank.minX+.2,y:tank.maxY+.16,align:'start',
+    text:'障碍物总宽 a='+(s.geometry.widthCells*DX).toFixed(2)+' m · λ='+(p.wavelengthCells*DX).toFixed(2)+' m'}});
   const primitives=printable.map(({primitive:m}):DiagramPrimitive=>
     !s.geometry.valid&&p.mode==='double-slit'&&m.kind==='text'
       ? {...m,kind:'mathLabel',fontSize:m.y===.69?32:30}
@@ -277,7 +282,7 @@ export function renderRipple(ctx:CanvasRenderingContext2D,s:WaveFdtdState,p:Wave
       }
     }
   }
-  const stockDouble=stockDoubleSlitInk(p);
+  const stockDouble=stockDoubleSlitInk(p)||stockObstacleInk(p);
   const measuredLabels=p.mode==='single-slit'||stockRefractionInk(p)||stockDouble;
   const growth=singleSlitWideInkGrowth(v,measuredLabels||!s.geometry.valid&&p.mode==='double-slit'?'single-slit':p.mode);
   const labels:CanvasLabel[]=[];

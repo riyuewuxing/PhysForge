@@ -1,0 +1,52 @@
+{
+  "preset": "fdtd-double-slit-fast",
+  "model": "wave-2d-ripple-fdtd",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "latexClaim": "Wave speed 2 m/s, geometry wavelength .50m, source4Hz and physical period .25s; distance1.50m. Finite received profile differs from ideal paraxial expectation, not asserted the same.",
+  "physical": "Exact old normalized cycle comparison 1.78% relative profile drift vs ordinary in recorded interval only; center j75 and real measured onset, absolute amplitude not guaranteed stationary.",
+  "layout": "Actual compact fifth Story with no remaining panel obstruction, real UHD frame and legible signed ramp labels close to paint but not obscuring.",
+  "motion": "84 true changing native frames and 74 truly advancing three-clock samples, lag zero, not synthetic interpolation.",
+  "export": "Actual 118point finite SVG with true signed slit anchors, speed 2→1.9 causes f=3.8Hz as measured, actual isolated file N=163 at 5.34583s, real Step/Reset and 0 HTTP.",
+  "coverageAfter": 129,
+  "source": "a524389532326c810de9d646d5991bca62e353d8",
+  "evidence": [
+    {
+      "run": 47044327988,
+      "id": 15689869466,
+      "scope": "old sealed precise physical data, same engine and exact preset parameter blocks",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466"
+    },
+    {
+      "run": 47465009074,
+      "id": 15908719279,
+      "scope": "current 1024 and UHD third/fifth actual stock Story and real receivers",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47465009074/artifacts/15908719279"
+    },
+    {
+      "run": 47465061942,
+      "id": 15907784377,
+      "scope": "qualified actual Web motion, scope movement, parameter, vector and layer originals only; this run's file gate red retained",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47465061942/artifacts/15907784377"
+    },
+    {
+      "run": 47466004244,
+      "id": 15909446517,
+      "scope": "existing single-model audit after precision helper correction, real offline 3/3",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466004244/artifacts/15909446517"
+    },
+    {
+      "run": 47466209454,
+      "id": 15909940686,
+      "scope": "composed actual two file receivers after startup with zero requests and synchronized held clocks",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466209454/artifacts/15909940686"
+    }
+  ],
+  "notClaimed": [
+    "whole field steady amplitude",
+    "energy flux",
+    "device hardware",
+    "BYOK",
+    "global L3",
+    "main merge or deploy"
+  ]
+}

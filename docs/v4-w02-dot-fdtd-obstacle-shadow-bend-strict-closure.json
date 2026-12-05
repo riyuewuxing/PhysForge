@@ -1,0 +1,52 @@
+{
+  "preset": "fdtd-obstacle-shadow-bend",
+  "model": "wave-2d-ripple-fdtd",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "latexClaim": "a/λ=0.55m/0.60m≈0.917, where half-width parameter 5 cells resolves actual full obstacle 11 cells and not ten",
+  "physical": "The central receiver is weaker but not zero after onset. Exact historical late measured ratio ≈0.211. Current real file center .2096365 vs peak .7944781 (natural two side maxima), finite interval, no flux or global steady statement.",
+  "layout": "Actual 1024 third Story profile clearance 119.16px and true3840 original, signed legend; visibly fixed real specimen.",
+  "motion": "75 native frames, 69 truly changing meter/chart/Canvas consistent states; no data synthesis.",
+  "export": "118 drawn receiver coordinates and signed/legible width-to-wavelength row; trusted actual width5→6 (11→13 actual cells), real layers and offline Step and reset; no requests. Final file held N=146 at10.1458s.",
+  "coverageAfter": 128,
+  "source": "a524389532326c810de9d646d5991bca62e353d8",
+  "evidence": [
+    {
+      "run": 47044327988,
+      "id": 15689869466,
+      "scope": "old sealed precise physical data, same engine and exact preset parameter blocks",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466"
+    },
+    {
+      "run": 47465009074,
+      "id": 15908719279,
+      "scope": "current 1024 and UHD third/fifth actual stock Story and real receivers",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47465009074/artifacts/15908719279"
+    },
+    {
+      "run": 47465061942,
+      "id": 15907784377,
+      "scope": "qualified actual Web motion, scope movement, parameter, vector and layer originals only; this run's file gate red retained",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47465061942/artifacts/15907784377"
+    },
+    {
+      "run": 47466004244,
+      "id": 15909446517,
+      "scope": "existing single-model audit after precision helper correction, real offline 3/3",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466004244/artifacts/15909446517"
+    },
+    {
+      "run": 47466209454,
+      "id": 15909940686,
+      "scope": "composed actual two file receivers after startup with zero requests and synchronized held clocks",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47466209454/artifacts/15909940686"
+    }
+  ],
+  "notClaimed": [
+    "whole field steady amplitude",
+    "energy flux",
+    "device hardware",
+    "BYOK",
+    "global L3",
+    "main merge or deploy"
+  ]
+}
