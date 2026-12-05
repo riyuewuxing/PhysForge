@@ -1,0 +1,97 @@
+name: V4 M08 exact spring recontact local formula and print variants
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m08-spring-recontact']
+    paths: ['.github/workflows/v4-m08-spring-recontact-luna-a-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-stock-recontact-local-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m08-stock-recontact-native-r1
+          path: native-recontact-r1
+          run-id: '47458253371'
+          github-token: ${{ github.token }}
+      - name: Model-local and exact other-stock real SVG tests
+        run: |
+          model=simulations/mech-spring-separation
+          original="$model/v4RecontactProofOriginal.ts"
+          probe="$model/v4RecontactProofOriginal.test.ts"
+          trap 'rm -f "$original" "$probe"' EXIT
+          git show d72d7d4369921b1ed0c73b94ba66b052bcc10eda:$model/plugin.ts > "$original"
+          cat > "$probe" <<'EOF'
+          import { expect,it } from 'vitest';
+          import { resolvePluginParams } from '@physforge/sim-sdk';
+          import { renderDiagramToSvg } from '../../packages/export-studio/src/svgRenderer.js';
+          import before from './v4RecontactProofOriginal.js';
+          import after from './plugin.js';
+          import { createInitialState,stepSpringSeparation } from './engine.js';
+          import { springSepPresets } from './presets.js';
+
+          it('keeps every other stock figure and formula byte-exact across stable and event phases',()=>{
+            const opts={monochrome:true,showForceLabels:true,showTrajectory:true,showVelocityVectors:true};
+            const target=springSepPresets.find(x=>x.id==='spring-recontact')!;
+            const signed=springSepPresets.filter(x=>x.id!==target.id);
+            expect(signed).toHaveLength(5);
+            for(const {id,params} of [...signed,{...target,id:'changed-recontact-custom',params:{...target.params,initialComp:1.3}}]){
+              const p=resolvePluginParams(after.paramSchema,params);
+              const initial=createInitialState(p);
+              for(const s of [initial,stepSpringSeparation(initial,p,.96).nextState,stepSpringSeparation(initial,p,2.05).nextState]){
+                expect(renderDiagramToSvg(after.exportDiagramIR!(s,p,opts)),id).toBe(renderDiagramToSvg(before.exportDiagramIR!(s,p,opts)));
+                expect(after.formatFormulas?.(s,p),id).toEqual(before.formatFormulas?.(s,p));
+              }
+            }
+          });
+          EOF
+          pnpm exec vitest run "$model/engine.test.ts" "$model/classroomHandle.test.ts" "$model/horizontalStockPrintFormula.test.ts" "$model/inclineStockPrint.test.ts" "$model/springRecontactStockLayout.test.ts" "$probe"
+      - name: Build exact current Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Read only affected substitution and actual SVG / file formatting
+        run: |
+          node --check scripts/dot-m08-spring-recontact-local-layout.mjs
+          node scripts/dot-m08-spring-recontact-local-layout.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-stock-recontact-native-r2
+          path: artifacts/v4-m08-recontact-local-layout/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-stock-recontact-exact-dist-r2
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
