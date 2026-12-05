@@ -1,0 +1,49 @@
+name: V4 W01 actual causal subsonic receiver and off-axis story witnesses
+on:
+  push:
+    branches: ['cloud/v4-dot-w01-subsonic-foils']
+    paths: ['.github/workflows/v4-w01-subsonic-foils.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  left-wave-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Install the already verified runner glyph coverage
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - run: pnpm exec vitest run simulations/wave-vibration-coupling
+      - run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Read three measured native Story beats and reused directional physics
+        run: node scripts/dot-w01-subsonic-foils.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-w01-subsonic-foils
+          path: artifacts/v4-w01-subsonic-foils/
+          if-no-files-found: warn
+          retention-days: 30
