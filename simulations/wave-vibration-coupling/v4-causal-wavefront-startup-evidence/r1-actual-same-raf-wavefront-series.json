@@ -1,0 +1,4118 @@
+[
+  {
+    "ms": 3594.4,
+    "wall": 1796428490886.9,
+    "s": {
+      "t": 0.9666666666666645,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 0.9666666666666645,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 1.933333333333329,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 245.84521900272784
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 660.2800687285219,
+        "y": 306.740206185567
+      },
+      {
+        "x": 660.2800687285219,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 302.7347079037796,
+      "y": 408.09896907216495
+    },
+    "graphN": 233,
+    "dom": {
+      "t": 0.8791666666666648,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 0.9666666666666645,
+      "n": 59,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3611.1,
+    "wall": 1796428490903.6,
+    "s": {
+      "t": 0.9833333333333311,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 0.9833333333333311,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 1.9666666666666621,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 239.5963956715292
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 663.3797250859102,
+        "y": 306.740206185567
+      },
+      {
+        "x": 663.3797250859102,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 305.6018900343638,
+      "y": 408.09896907216495
+    },
+    "graphN": 237,
+    "dom": {
+      "t": 0.9833333333333311,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 0.9666666666666645,
+      "n": 59,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3627.7,
+    "wall": 1796428490920.2,
+    "s": {
+      "t": 0.9999999999999977,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 0.9999999999999977,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 1.9999999999999953,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 233.27835051546478
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 666.4793814432985,
+        "y": 306.740206185567
+      },
+      {
+        "x": 666.4793814432985,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 308.46907216494805,
+      "y": 408.09896907216495
+    },
+    "graphN": 241,
+    "dom": {
+      "t": 0.9833333333333311,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 0.9666666666666645,
+      "n": 59,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3644.4,
+    "wall": 1796428490936.9,
+    "s": {
+      "t": 1.0166666666666644,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.0166666666666644,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.0333333333333288,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 226.96030535940034
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 669.5790378006868,
+        "y": 306.740206185567
+      },
+      {
+        "x": 669.5790378006868,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 311.3362542955322,
+      "y": 408.09896907216495
+    },
+    "graphN": 245,
+    "dom": {
+      "t": 0.9833333333333311,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0166666666666644,
+      "n": 62,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3661,
+    "wall": 1796428490953.5,
+    "s": {
+      "t": 1.0291666666666643,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.0291666666666643,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.0583333333333287,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 222.26343416535695
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 671.9037800687281,
+        "y": 306.740206185567
+      },
+      {
+        "x": 671.9037800687281,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 313.4866408934704,
+      "y": 408.09896907216495
+    },
+    "graphN": 248,
+    "dom": {
+      "t": 0.9833333333333311,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0166666666666644,
+      "n": 62,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3677.6,
+    "wall": 1796428490970.1,
+    "s": {
+      "t": 1.045833333333331,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.045833333333331,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.091666666666662,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 216.11152612372152
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 675.0034364261164,
+        "y": 306.740206185567
+      },
+      {
+        "x": 675.0034364261164,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 316.3538230240546,
+      "y": 408.09896907216495
+    },
+    "graphN": 252,
+    "dom": {
+      "t": 0.9833333333333311,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0166666666666644,
+      "n": 62,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3694.4,
+    "wall": 1796428490986.9,
+    "s": {
+      "t": 1.0666666666666642,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.0666666666666642,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.1333333333333284,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 208.69384599635737
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 678.8780068728518,
+        "y": 306.740206185567
+      },
+      {
+        "x": 678.8780068728518,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 319.9378006872848,
+      "y": 408.09896907216495
+    },
+    "graphN": 257,
+    "dom": {
+      "t": 0.9833333333333311,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0166666666666644,
+      "n": 62,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3711,
+    "wall": 1796428491003.5,
+    "s": {
+      "t": 1.0791666666666642,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.0791666666666642,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.1583333333333283,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 204.43730091338142
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 681.202749140893,
+        "y": 306.740206185567
+      },
+      {
+        "x": 681.202749140893,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 322.08818728522294,
+      "y": 408.09896907216495
+    },
+    "graphN": 260,
+    "dom": {
+      "t": 1.0791666666666642,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0666666666666642,
+      "n": 65,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3727.7,
+    "wall": 1796428491020.2,
+    "s": {
+      "t": 1.0999999999999974,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.0999999999999974,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.199999999999995,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 197.7506707815392
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 685.0773195876284,
+        "y": 306.740206185567
+      },
+      {
+        "x": 685.0773195876284,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 325.67216494845314,
+      "y": 408.09896907216495
+    },
+    "graphN": 265,
+    "dom": {
+      "t": 1.0791666666666642,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0666666666666642,
+      "n": 65,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3744.4,
+    "wall": 1796428491036.9,
+    "s": {
+      "t": 1.116666666666664,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.116666666666664,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.233333333333328,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 192.83388922595964
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 688.1769759450167,
+        "y": 306.740206185567
+      },
+      {
+        "x": 688.1769759450167,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 328.5393470790373,
+      "y": 408.09896907216495
+    },
+    "graphN": 269,
+    "dom": {
+      "t": 1.0791666666666642,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0666666666666642,
+      "n": 65,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3761,
+    "wall": 1796428491053.5,
+    "s": {
+      "t": 1.129166666666664,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.129166666666664,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.258333333333328,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 189.43433054386622
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 690.501718213058,
+        "y": 306.740206185567
+      },
+      {
+        "x": 690.501718213058,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 330.68973367697544,
+      "y": 408.09896907216495
+    },
+    "graphN": 272,
+    "dom": {
+      "t": 1.0791666666666642,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.0666666666666642,
+      "n": 65,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3777.7,
+    "wall": 1796428491070.2,
+    "s": {
+      "t": 1.1499999999999972,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.1499999999999972,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.2999999999999945,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 184.37869445339936
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 694.3762886597933,
+        "y": 306.740206185567
+      },
+      {
+        "x": 694.3762886597933,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 334.2737113402057,
+      "y": 408.09896907216495
+    },
+    "graphN": 277,
+    "dom": {
+      "t": 1.0791666666666642,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.1499999999999972,
+      "n": 70,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3794.4,
+    "wall": 1796428491086.9,
+    "s": {
+      "t": 1.1666666666666639,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.1666666666666639,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.3333333333333277,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 180.93291811971017
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 697.4759450171816,
+        "y": 306.740206185567
+      },
+      {
+        "x": 697.4759450171816,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 337.1408934707899,
+      "y": 408.09896907216495
+    },
+    "graphN": 281,
+    "dom": {
+      "t": 1.0791666666666642,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.1499999999999972,
+      "n": 70,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3811.1,
+    "wall": 1796428491103.6,
+    "s": {
+      "t": 1.1833333333333305,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.1833333333333305,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.366666666666661,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 178.06064929733478
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 700.5756013745699,
+        "y": 306.740206185567
+      },
+      {
+        "x": 700.5756013745699,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 340.00807560137406,
+      "y": 408.09896907216495
+    },
+    "graphN": 285,
+    "dom": {
+      "t": 1.1833333333333305,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.1499999999999972,
+      "n": 70,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3827.6,
+    "wall": 1796428491120.1,
+    "s": {
+      "t": 1.1958333333333304,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.1958333333333304,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.391666666666661,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 176.30198904872773
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 702.9003436426112,
+        "y": 306.740206185567
+      },
+      {
+        "x": 702.9003436426112,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 342.1584621993122,
+      "y": 408.09896907216495
+    },
+    "graphN": 288,
+    "dom": {
+      "t": 1.1833333333333305,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.1833333333333305,
+      "n": 72,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3844.4,
+    "wall": 1796428491136.9,
+    "s": {
+      "t": 1.2166666666666637,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.2166666666666637,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.4333333333333274,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 174.1558826484301
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "front": [
+      {
+        "x": 706.7749140893466,
+        "y": 306.740206185567
+      },
+      {
+        "x": 706.7749140893466,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 345.74243986254237,
+      "y": 408.09896907216495
+    },
+    "graphN": 293,
+    "dom": {
+      "t": 1.1833333333333305,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.1833333333333305,
+      "n": 72,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3861,
+    "wall": 1796428491153.5,
+    "s": {
+      "t": 1.2291666666666636,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.2291666666666636,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.4583333333333273,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 173.35215234809652
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 229.7989908240841
+    },
+    "front": [
+      {
+        "x": 709.0996563573877,
+        "y": 306.740206185567
+      },
+      {
+        "x": 709.0996563573877,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 347.8928264604806,
+      "y": 408.09896907216495
+    },
+    "graphN": 296,
+    "dom": {
+      "t": 1.1833333333333305,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.1833333333333305,
+      "n": 72,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3877.7,
+    "wall": 1796428491170.2,
+    "s": {
+      "t": 1.249999999999997,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.249999999999997,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.499999999999994,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 172.83505154639172
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 221.95240569674223
+    },
+    "front": [
+      {
+        "x": 712.9742268041232,
+        "y": 306.740206185567
+      },
+      {
+        "x": 712.9742268041232,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 351.47680412371074,
+      "y": 408.09896907216495
+    },
+    "graphN": 301,
+    "dom": {
+      "t": 1.1833333333333305,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.249999999999997,
+      "n": 76,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3894.4,
+    "wall": 1796428491186.9,
+    "s": {
+      "t": 1.2666666666666635,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.2666666666666635,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.533333333333327,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 173.16616626243092
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 215.8083152011821
+    },
+    "front": [
+      {
+        "x": 716.0738831615115,
+        "y": 306.740206185567
+      },
+      {
+        "x": 716.0738831615115,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 354.343986254295,
+      "y": 408.09896907216495
+    },
+    "graphN": 305,
+    "dom": {
+      "t": 1.1833333333333305,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.249999999999997,
+      "n": 76,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3911,
+    "wall": 1796428491203.5,
+    "s": {
+      "t": 1.2791666666666635,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.2791666666666635,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.558333333333327,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 173.84718017476814
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 211.32224779110336
+    },
+    "front": [
+      {
+        "x": 718.3986254295527,
+        "y": 306.740206185567
+      },
+      {
+        "x": 718.3986254295527,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 356.4943728522331,
+      "y": 408.09896907216495
+    },
+    "graphN": 308,
+    "dom": {
+      "t": 1.2791666666666635,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.249999999999997,
+      "n": 76,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3927.7,
+    "wall": 1796428491220.2,
+    "s": {
+      "t": 1.2999999999999967,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.2999999999999967,
+        "y": 0
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0,
+      "probeVy": 0,
+      "probeAy": 0,
+      "analyticalAmplitude": 0,
+      "spatialSlope": 0,
+      "frontX": 2.5999999999999934,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 175.79335716455125
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 233.2783505154639
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 204.15956916228598
+    },
+    "front": [
+      {
+        "x": 722.2731958762881,
+        "y": 306.740206185567
+      },
+      {
+        "x": 722.2731958762881,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 360.07835051546334,
+      "y": 408.09896907216495
+    },
+    "graphN": 313,
+    "dom": {
+      "t": 1.2791666666666635,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.249999999999997,
+      "n": 76,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3944.3,
+    "wall": 1796428491236.8,
+    "s": {
+      "t": 1.3124999999999967,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.3124999999999967,
+        "y": 0.050998412223085474
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.050998412223085474,
+      "probeVy": 4.071480623460022,
+      "probeAy": -2.013336614902135,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -2.035740311730011,
+      "frontX": 2.6249999999999933,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 177.43602372047707
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 228.5360239355439
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 200.0936001863613
+    },
+    "front": [
+      {
+        "x": 724.5979381443293,
+        "y": 306.740206185567
+      },
+      {
+        "x": 724.5979381443293,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 362.22873711340145,
+      "y": 404.7282692568988
+    },
+    "graphN": 316,
+    "dom": {
+      "t": 1.2791666666666635,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.2999999999999967,
+      "n": 79,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3961,
+    "wall": 1796428491253.5,
+    "s": {
+      "t": 1.3291666666666633,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.3291666666666633,
+        "y": 0.11845309156988205
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.11845309156988205,
+      "probeVy": 4.015682312471756,
+      "probeAy": -4.676340615522995,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -2.0078411562358784,
+      "frontX": 2.6583333333333266,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 180.1597450356993
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 222.26343416535727
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 194.994721069946
+    },
+    "front": [
+      {
+        "x": 727.6975945017176,
+        "y": 306.740206185567
+      },
+      {
+        "x": 727.6975945017176,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 365.09591924398563,
+      "y": 400.2699054510123
+    },
+    "graphN": 320,
+    "dom": {
+      "t": 1.2791666666666635,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.2999999999999967,
+      "n": 79,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3977.6,
+    "wall": 1796428491270.1,
+    "s": {
+      "t": 1.3458333333333299,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.3458333333333299,
+        "y": 0.184609974057536
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.184609974057536,
+      "probeVy": 3.9158873457325023,
+      "probeAy": -7.2881096497729985,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.957943672866251,
+      "frontX": 2.6916666666666598,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 183.46544490834071
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 216.1115261237218
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 190.31528540910028
+    },
+    "front": [
+      {
+        "x": 730.7972508591059,
+        "y": 306.740206185567
+      },
+      {
+        "x": 730.7972508591059,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 367.9631013745698,
+      "y": 395.89731850449607
+    },
+    "graphN": 324,
+    "dom": {
+      "t": 1.2791666666666635,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.2999999999999967,
+      "n": 79,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 3994.3,
+    "wall": 1796428491286.8,
+    "s": {
+      "t": 1.3624999999999965,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.3624999999999965,
+        "y": 0.24874423103729495
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.24874423103729495,
+      "probeVy": 3.773189097781295,
+      "probeAy": -9.820028629565098,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.8865945488906477,
+      "frontX": 2.724999999999993,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 187.3169053988343
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 210.14770140251125
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 186.10656208015922
+    },
+    "front": [
+      {
+        "x": 733.8969072164942,
+        "y": 306.740206185567
+      },
+      {
+        "x": 733.8969072164942,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 370.83028350515406,
+      "y": 391.65841539495864
+    },
+    "graphN": 328,
+    "dom": {
+      "t": 1.2791666666666635,
+      "y": 0,
+      "vy": 0,
+      "ay": 0,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.2999999999999967,
+      "n": 79,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.000\\\\v_{y,P}&=0.000\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4011,
+    "wall": 1796428491303.5,
+    "s": {
+      "t": 1.379166666666663,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.379166666666663,
+        "y": 0.3101531941687325
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.3101531941687325,
+      "probeVy": 3.589151000484215,
+      "probeAy": -12.244357320718578,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.794575500242107,
+      "frontX": 2.758333333333326,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 191.6719291000765
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 204.43730091338168
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 182.41466273664673
+    },
+    "front": [
+      {
+        "x": 736.9965635738826,
+        "y": 306.740206185567
+      },
+      {
+        "x": 736.9965635738826,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 373.69746563573824,
+      "y": 387.59963843191576
+    },
+    "graphN": 332,
+    "dom": {
+      "t": 1.379166666666663,
+      "y": 0.31,
+      "vy": 3.589,
+      "ay": -12.244,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.3666666666666631,
+      "n": 83,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-1.795\\\\v_{y,P}&=3.589\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4027.7,
+    "wall": 1796428491320.2,
+    "s": {
+      "t": 1.3999999999999964,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.3999999999999964,
+        "y": 0.3820604139900954
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.3820604139900954,
+      "probeVy": 3.3040824000049747,
+      "probeAy": -15.08314057359467,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.652041200002487,
+      "frontX": 2.7999999999999927,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 197.75067078153728
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 197.7506707815395
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 178.58761846795647
+    },
+    "front": [
+      {
+        "x": 740.8711340206179,
+        "y": 306.740206185567
+      },
+      {
+        "x": 740.8711340206179,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 377.2814432989684,
+      "y": 382.846987476668
+    },
+    "graphN": 337,
+    "dom": {
+      "t": 1.379166666666663,
+      "y": 0.31,
+      "vy": 3.589,
+      "ay": -12.244,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.3666666666666631,
+      "n": 83,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-1.795\\\\v_{y,P}&=3.589\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4044.4,
+    "wall": 1796428491336.9,
+    "s": {
+      "t": 1.416666666666663,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.416666666666663,
+        "y": 0.4349348941332465
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.4349348941332465,
+      "probeVy": 3.03505582155503,
+      "probeAy": -17.170541381299294,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.5175279107775137,
+      "frontX": 2.833333333333326,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 203.0567010309266
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 192.8338892259599
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 176.19712722987308
+    },
+    "front": [
+      {
+        "x": 743.9707903780062,
+        "y": 306.740206185567
+      },
+      {
+        "x": 743.9707903780062,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 380.14862542955257,
+      "y": 379.35229043254833
+    },
+    "graphN": 341,
+    "dom": {
+      "t": 1.379166666666663,
+      "y": 0.31,
+      "vy": 3.589,
+      "ay": -12.244,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.3666666666666631,
+      "n": 83,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-1.795\\\\v_{y,P}&=3.589\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4061,
+    "wall": 1796428491353.5,
+    "s": {
+      "t": 1.429166666666663,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.429166666666663,
+        "y": 0.4714933411579763
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.4714933411579763,
+      "probeVy": 2.8112885814838124,
+      "probeAy": -18.613811019908358,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.4056442907419062,
+      "frontX": 2.858333333333326,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 207.25683958157563
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 189.43433054386645
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 174.81349655128932
+    },
+    "front": [
+      {
+        "x": 746.2955326460474,
+        "y": 306.740206185567
+      },
+      {
+        "x": 746.2955326460474,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 382.2990120274908,
+      "y": 376.9359887231219
+    },
+    "graphN": 344,
+    "dom": {
+      "t": 1.379166666666663,
+      "y": 0.31,
+      "vy": 3.589,
+      "ay": -12.244,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.416666666666663,
+      "n": 86,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-1.795\\\\v_{y,P}&=3.589\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4077.7,
+    "wall": 1796428491370.2,
+    "s": {
+      "t": 1.4499999999999962,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.4499999999999962,
+        "y": 0.5258610463437066
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.5258610463437066,
+      "probeVy": 2.400556379637674,
+      "probeAy": -20.760161989421203,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.200278189818838,
+      "frontX": 2.8999999999999924,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 214.60034393793342
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 184.3786944533996
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 173.31166501230135
+    },
+    "front": [
+      {
+        "x": 750.1701030927828,
+        "y": 306.740206185567
+      },
+      {
+        "x": 750.1701030927828,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 385.882989690721,
+      "y": 373.3425981480516
+    },
+    "graphN": 349,
+    "dom": {
+      "t": 1.379166666666663,
+      "y": 0.31,
+      "vy": 3.589,
+      "ay": -12.244,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.416666666666663,
+      "n": 86,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-1.795\\\\v_{y,P}&=3.589\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4094.3,
+    "wall": 1796428491386.8,
+    "s": {
+      "t": 1.4624999999999961,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.4624999999999961,
+        "y": 0.5542161068301515
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.5542161068301515,
+      "probeVy": 2.1339209481497727,
+      "probeAy": -21.879574908501894,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -1.066960474074886,
+      "frontX": 2.9249999999999923,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 219.1681425949761
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 181.7419661483714
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 172.9021511659585
+    },
+    "front": [
+      {
+        "x": 752.494845360824,
+        "y": 306.740206185567
+      },
+      {
+        "x": 752.494845360824,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 388.0333762886591,
+      "y": 371.4684927989392
+    },
+    "graphN": 352,
+    "dom": {
+      "t": 1.379166666666663,
+      "y": 0.31,
+      "vy": 3.589,
+      "ay": -12.244,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.416666666666663,
+      "n": 86,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-1.795\\\\v_{y,P}&=3.589\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4111,
+    "wall": 1796428491403.5,
+    "s": {
+      "t": 1.4791666666666627,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.4791666666666627,
+        "y": 0.5866804348274024
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.5866804348274024,
+      "probeVy": 1.7582376487284634,
+      "probeAy": -23.161215206422195,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -0.8791188243642297,
+      "frontX": 2.9583333333333255,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 225.3889168558113
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 178.72311832842087
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 172.9352776205355
+    },
+    "front": [
+      {
+        "x": 755.5945017182123,
+        "y": 306.740206185567
+      },
+      {
+        "x": 755.5945017182123,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 390.9005584192433,
+      "y": 369.32278865614364
+    },
+    "graphN": 356,
+    "dom": {
+      "t": 1.4791666666666627,
+      "y": 0.587,
+      "vy": 1.758,
+      "ay": -23.161,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.416666666666663,
+      "n": 86,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-0.879\\\\v_{y,P}&=1.758\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4127.6,
+    "wall": 1796428491420.1,
+    "s": {
+      "t": 1.4958333333333294,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.4958333333333294,
+        "y": 0.6127169692099105
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6127169692099105,
+      "probeVy": 1.3632907296928034,
+      "probeAy": -24.18909638374506,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -0.6816453648464013,
+      "frontX": 2.9916666666666587,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 231.69612940279163
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 176.30198904872785
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 173.6295354093491
+    },
+    "front": [
+      {
+        "x": 758.6941580756006,
+        "y": 306.740206185567
+      },
+      {
+        "x": 758.6941580756006,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 393.76774054982747,
+      "y": 367.60192446042333
+    },
+    "graphN": 360,
+    "dom": {
+      "t": 1.4791666666666627,
+      "y": 0.587,
+      "vy": 1.758,
+      "ay": -23.161,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.4833333333333294,
+      "n": 90,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-0.879\\\\v_{y,P}&=1.758\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4144.4,
+    "wall": 1796428491436.9,
+    "s": {
+      "t": 1.5166666666666626,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.5166666666666626,
+        "y": 0.6357959404769702
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6357959404769702,
+      "probeVy": 0.8491259926091601,
+      "probeAy": -25.10021764930501,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -0.4245629963045805,
+      "frontX": 3.033333333333325,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 239.59639567152678
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 174.15588264843015
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 175.41480191721078
+    },
+    "front": [
+      {
+        "x": 762.5687285223361,
+        "y": 306.740206185567
+      },
+      {
+        "x": 762.5687285223361,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 397.3517182130577,
+      "y": 366.07653806513486
+    },
+    "graphN": 365,
+    "dom": {
+      "t": 1.4791666666666627,
+      "y": 0.587,
+      "vy": 1.758,
+      "ay": -23.161,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.4833333333333294,
+      "n": 90,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-0.879\\\\v_{y,P}&=1.758\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4161,
+    "wall": 1796428491453.5,
+    "s": {
+      "t": 1.5291666666666626,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.5291666666666626,
+        "y": 0.6444391598929746
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6444391598929746,
+      "probeVy": 0.533078164553538,
+      "probeAy": -25.44143827485612,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -0.2665390822767681,
+      "frontX": 3.058333333333325,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 244.2932668655702
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 173.35215234809655
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 176.96385909964818
+    },
+    "front": [
+      {
+        "x": 764.8934707903773,
+        "y": 306.740206185567
+      },
+      {
+        "x": 764.8934707903773,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 399.50210481099583,
+      "y": 365.5052712978208
+    },
+    "graphN": 368,
+    "dom": {
+      "t": 1.4791666666666627,
+      "y": 0.587,
+      "vy": 1.758,
+      "ay": -23.161,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.4833333333333294,
+      "n": 90,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-0.879\\\\v_{y,P}&=1.758\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4177.6,
+    "wall": 1796428491470.1,
+    "s": {
+      "t": 1.5458333333333292,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.5458333333333292,
+        "y": 0.6497772612341118
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6497772612341118,
+      "probeVy": 0.1069085010467461,
+      "probeAy": -25.652178068815918,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": -0.05345425052337396,
+      "frontX": 3.0916666666666583,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 250.4451749072056
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 172.85576395534338
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 179.56739345303058
+    },
+    "front": [
+      {
+        "x": 767.9931271477656,
+        "y": 306.740206185567
+      },
+      {
+        "x": 767.9931271477656,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 402.36928694158,
+      "y": 365.15245370174085
+    },
+    "graphN": 372,
+    "dom": {
+      "t": 1.4791666666666627,
+      "y": 0.587,
+      "vy": 1.758,
+      "ay": -23.161,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.4833333333333294,
+      "n": 90,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-0.879\\\\v_{y,P}&=1.758\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4194.3,
+    "wall": 1796428491486.8,
+    "s": {
+      "t": 1.5624999999999958,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.5624999999999958,
+        "y": 0.6479962669265346
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6479962669265346,
+      "probeVy": -0.32043247436955513,
+      "probeAy": -25.5818672317904,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 0.16021623718477893,
+      "frontX": 3.1249999999999916,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 256.40899962841627
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 173.02137806518203
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 182.75939629172936
+    },
+    "front": [
+      {
+        "x": 771.0927835051539,
+        "y": 306.740206185567
+      },
+      {
+        "x": 771.0927835051539,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 405.23646907216425,
+      "y": 365.27016711519536
+    },
+    "graphN": 376,
+    "dom": {
+      "t": 1.4791666666666627,
+      "y": 0.587,
+      "vy": 1.758,
+      "ay": -23.161,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.5499999999999958,
+      "n": 94,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=-0.879\\\\v_{y,P}&=1.758\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4211,
+    "wall": 1796428491503.5,
+    "s": {
+      "t": 1.5791666666666624,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.5791666666666624,
+        "y": 0.6391156899165737
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6391156899165737,
+      "probeVy": -0.7442627245418584,
+      "probeAy": -25.23127610402351,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 0.37213136227092874,
+      "frontX": 3.1583333333333248,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 262.11940011754575
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 173.84718017476808
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 186.5048953646742
+    },
+    "front": [
+      {
+        "x": 774.1924398625422,
+        "y": 306.740206185567
+      },
+      {
+        "x": 774.1924398625422,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 408.10365120274844,
+      "y": 365.85712184539346
+    },
+    "graphN": 380,
+    "dom": {
+      "t": 1.5791666666666624,
+      "y": 0.639,
+      "vy": -0.744,
+      "ay": -25.231,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.5499999999999958,
+      "n": 94,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.372\\\\v_{y,P}&=-0.744\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4227.7,
+    "wall": 1796428491520.2,
+    "s": {
+      "t": 1.5999999999999956,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.5999999999999956,
+        "y": 0.6181867355918553
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6181867355918553,
+      "probeVy": -1.2620471751714462,
+      "probeAy": -24.405034105169754,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 0.6310235875857247,
+      "frontX": 3.1999999999999913,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 268.8060302493881
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 175.7933571645512
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 191.9020651334019
+    },
+    "front": [
+      {
+        "x": 778.0670103092775,
+        "y": 306.740206185567
+      },
+      {
+        "x": 778.0670103092775,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 411.6876288659786,
+      "y": 367.24040456736236
+    },
+    "graphN": 385,
+    "dom": {
+      "t": 1.5791666666666624,
+      "y": 0.639,
+      "vy": -0.744,
+      "ay": -25.231,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.5499999999999958,
+      "n": 94,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.372\\\\v_{y,P}&=-0.744\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4244.3,
+    "wall": 1796428491536.8,
+    "s": {
+      "t": 1.6124999999999956,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.6124999999999956,
+        "y": 0.6005216961323434
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.6005216961323434,
+      "probeVy": -1.5629060976991944,
+      "probeAy": -23.70764630038969,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 0.7814530488495972,
+      "frontX": 3.224999999999991,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 272.5331330655643
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 177.43602372047695
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 195.48662171034678
+    },
+    "front": [
+      {
+        "x": 780.3917525773188,
+        "y": 306.740206185567
+      },
+      {
+        "x": 780.3917525773188,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 413.83801546391675,
+      "y": 368.407961411728
+    },
+    "graphN": 388,
+    "dom": {
+      "t": 1.5791666666666624,
+      "y": 0.639,
+      "vy": -0.744,
+      "ay": -25.231,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.5999999999999956,
+      "n": 97,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.372\\\\v_{y,P}&=-0.744\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4261,
+    "wall": 1796428491553.5,
+    "s": {
+      "t": 1.6291666666666622,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.6291666666666622,
+        "y": 0.5712311232302864
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.5712311232302864,
+      "probeVy": -1.948749992575777,
+      "probeAy": -22.551300831491407,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 0.9743749962878901,
+      "frontX": 3.2583333333333244,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 277.1223704870611
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 180.15974503569916
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 200.6244433096843
+    },
+    "front": [
+      {
+        "x": 783.4914089347071,
+        "y": 306.740206185567
+      },
+      {
+        "x": 783.4914089347071,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 416.70519759450093,
+      "y": 370.3438987157783
+    },
+    "graphN": 392,
+    "dom": {
+      "t": 1.5791666666666624,
+      "y": 0.639,
+      "vy": -0.744,
+      "ay": -25.231,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.5999999999999956,
+      "n": 97,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.372\\\\v_{y,P}&=-0.744\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4277.7,
+    "wall": 1796428491570.2,
+    "s": {
+      "t": 1.6499999999999955,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.6499999999999955,
+        "y": 0.5258610463437269
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.5258610463437269,
+      "probeVy": -2.4005563796374982,
+      "probeAy": -20.760161989422006,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.2002781898187498,
+      "frontX": 3.299999999999991,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 282.178006577528
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 184.37869445339777
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 207.542845500555
+    },
+    "front": [
+      {
+        "x": 787.3659793814425,
+        "y": 306.740206185567
+      },
+      {
+        "x": 787.3659793814425,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 420.2891752577312,
+      "y": 373.34259814805023
+    },
+    "graphN": 397,
+    "dom": {
+      "t": 1.5791666666666624,
+      "y": 0.639,
+      "vy": -0.744,
+      "ay": -25.231,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.5999999999999956,
+      "n": 97,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.372\\\\v_{y,P}&=-0.744\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4294.4,
+    "wall": 1796428491586.9,
+    "s": {
+      "t": 1.666666666666662,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.666666666666662,
+        "y": 0.48304413656031897
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.48304413656031897,
+      "probeVy": -2.7327765363977057,
+      "probeAy": -19.06981814446453,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.3663882681988522,
+      "frontX": 3.333333333333324,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 285.6237829112173
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 188.36022565181366
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 213.40056546568593
+    },
+    "front": [
+      {
+        "x": 790.4656357388308,
+        "y": 306.740206185567
+      },
+      {
+        "x": 790.4656357388308,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 423.15635738831537,
+      "y": 376.172548015232
+    },
+    "graphN": 401,
+    "dom": {
+      "t": 1.5791666666666624,
+      "y": 0.639,
+      "vy": -0.744,
+      "ay": -25.231,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.5999999999999956,
+      "n": 97,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=0.372\\\\v_{y,P}&=-0.744\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4311,
+    "wall": 1796428491603.5,
+    "s": {
+      "t": 1.679166666666662,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.679166666666662,
+        "y": 0.4474304742009541
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.4474304742009541,
+      "probeVy": -2.9624800335967922,
+      "probeAy": -17.663847109420942,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.4812400167983968,
+      "frontX": 3.358333333333324,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 287.83358270250676
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 191.67192910007628
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 217.94038320514562
+    },
+    "front": [
+      {
+        "x": 792.7903780068721,
+        "y": 306.740206185567
+      },
+      {
+        "x": 792.7903780068721,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 425.3067439862535,
+      "y": 378.5264049276894
+    },
+    "graphN": 404,
+    "dom": {
+      "t": 1.679166666666662,
+      "y": 0.447,
+      "vy": -2.962,
+      "ay": -17.664,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.666666666666662,
+      "n": 101,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=1.481\\\\v_{y,P}&=-2.962\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4327.7,
+    "wall": 1796428491620.2,
+    "s": {
+      "t": 1.6999999999999953,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.6999999999999953,
+        "y": 0.3820604139901232
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.3820604139901232,
+      "probeVy": -3.304082400004847,
+      "probeAy": -15.083140573595768,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.652041200002423,
+      "frontX": 3.3999999999999906,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 290.7633438663756
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 197.75067078153702
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 225.7027964083744
+    },
+    "front": [
+      {
+        "x": 796.6649484536074,
+        "y": 306.740206185567
+      },
+      {
+        "x": 796.6649484536074,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 428.89072164948374,
+      "y": 382.84698747666613
+    },
+    "graphN": 409,
+    "dom": {
+      "t": 1.679166666666662,
+      "y": 0.447,
+      "vy": -2.962,
+      "ay": -17.664,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.666666666666662,
+      "n": 101,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=1.481\\\\v_{y,P}&=-2.962\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4344.4,
+    "wall": 1796428491636.9,
+    "s": {
+      "t": 1.716666666666662,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.716666666666662,
+        "y": 0.325000000000017
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.325000000000017,
+      "probeVy": -3.5369087602566633,
+      "probeAy": -12.830485721416837,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.7684543801283321,
+      "frontX": 3.433333333333324,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 292.40081838249756
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 203.0567010309263
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 232.0125215693166
+    },
+    "front": [
+      {
+        "x": 799.7646048109957,
+        "y": 306.740206185567
+      },
+      {
+        "x": 799.7646048109957,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 431.7579037800679,
+      "y": 386.6183505154628
+    },
+    "graphN": 413,
+    "dom": {
+      "t": 1.679166666666662,
+      "y": 0.447,
+      "vy": -2.962,
+      "ay": -17.664,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.666666666666662,
+      "n": 101,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=1.481\\\\v_{y,P}&=-2.962\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4361,
+    "wall": 1796428491653.5,
+    "s": {
+      "t": 1.7291666666666619,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.7291666666666619,
+        "y": 0.27983221292540983
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.27983221292540983,
+      "probeVy": -3.6862218881172555,
+      "probeAy": -11.047332961020796,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.8431109440586273,
+      "frontX": 3.4583333333333237,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 293.20454868283116
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 207.25683958157535
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 236.75771020684303
+    },
+    "front": [
+      {
+        "x": 802.089347079037,
+        "y": 306.740206185567
+      },
+      {
+        "x": 802.089347079037,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 433.90829037800603,
+      "y": 389.60367976223176
+    },
+    "graphN": 416,
+    "dom": {
+      "t": 1.679166666666662,
+      "y": 0.447,
+      "vy": -2.962,
+      "ay": -17.664,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.716666666666662,
+      "n": 104,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=1.481\\\\v_{y,P}&=-2.962\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4377.7,
+    "wall": 1796428491670.2,
+    "s": {
+      "t": 1.7499999999999951,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.7499999999999951,
+        "y": 0.2008610463437351
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.2008610463437351,
+      "probeVy": -3.8841818141639832,
+      "probeAy": -7.929676268006166,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.942090907081992,
+      "frontX": 3.4999999999999902,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 293.7216494845361
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 214.60034393793313
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 244.60429533418488
+    },
+    "front": [
+      {
+        "x": 805.9639175257723,
+        "y": 306.740206185567
+      },
+      {
+        "x": 805.9639175257723,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 437.49226804123623,
+      "y": 394.82321670475073
+    },
+    "graphN": 421,
+    "dom": {
+      "t": 1.679166666666662,
+      "y": 0.447,
+      "vy": -2.962,
+      "ay": -17.664,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.716666666666662,
+      "n": 104,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=1.481\\\\v_{y,P}&=-2.962\\text{ m/s}\\end{aligned}"
+  },
+  {
+    "ms": 4394.3,
+    "wall": 1796428491686.8,
+    "s": {
+      "t": 1.762499999999995,
+      "mode": "transverse",
+      "amplitude": 0.65,
+      "frequency": 1,
+      "wavelength": 2,
+      "direction": "right",
+      "causalFront": true,
+      "probeX": 2.6,
+      "receiverY": 1,
+      "sourceSeparation": 4,
+      "phaseDiffDeg": 0,
+      "sourceSpeedRatio": 0.45,
+      "retardedTimes": [],
+      "wavefronts": [],
+      "historyLast": {
+        "x": 1.762499999999995,
+        "y": 0.15173948650635824
+      },
+      "waveSpeed": 2,
+      "probeSampleDefined": 1,
+      "probeY": 0.15173948650635824,
+      "probeVy": -3.971227258040913,
+      "probeAy": -5.99043481536877,
+      "analyticalAmplitude": 0.65,
+      "spatialSlope": 1.9856136290204562,
+      "frontX": 3.52499999999999,
+      "arrivalTime": 1.3
+    },
+    "x0": 480.49999999999994,
+    "y0": 233.2783505154639,
+    "ppm": 92.98969072164948,
+    "rect": [
+      49,
+      49,
+      1232,
+      672
+    ],
+    "source": {
+      "x": 480.5,
+      "y": 293.5353229657458
+    },
+    "probe": {
+      "x": 722.2731958762887,
+      "y": 219.16814259497582
+    },
+    "ghost": {
+      "x": 722.2731958762887,
+      "y": 249.22770816440013
+    },
+    "front": [
+      {
+        "x": 808.2886597938136,
+        "y": 306.740206185567
+      },
+      {
+        "x": 808.2886597938136,
+        "y": 159.8164948453608
+      }
+    ],
+    "graphLast": {
+      "x": 439.64265463917445,
+      "y": 398.06986744252566
+    },
+    "graphN": 424,
+    "dom": {
+      "t": 1.679166666666662,
+      "y": 0.447,
+      "vy": -2.962,
+      "ay": -17.664,
+      "arrival": 1.3
+    },
+    "plot": {
+      "t": 1.716666666666662,
+      "n": 104,
+      "a": "probeY",
+      "b": "probeVy",
+      "ink": true
+    },
+    "formula": "\\begin{aligned}\\partial_x y&=1.481\\\\v_{y,P}&=-2.962\\text{ m/s}\\end{aligned}"
+  }
+]

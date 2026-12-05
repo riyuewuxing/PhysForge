@@ -1,0 +1,744 @@
+{
+  "base": "8fc895c63c59537380f2cbe0ea21b0a20397cf39",
+  "head": "ee34527276e439f1346db36c434ef878e6bc64c2",
+  "stock": "causal-wavefront-startup",
+  "params": {
+    "mode": "transverse",
+    "amplitude": 0.65,
+    "frequency": 1,
+    "wavelength": 2,
+    "direction": "right",
+    "causalFront": true,
+    "probeX": 2.6
+  },
+  "run": "47453274406",
+  "phases": [
+    {
+      "name": "real-1024-direct-exact-front-side",
+      "viewport": {
+        "width": 1024,
+        "height": 576
+      },
+      "errors": [],
+      "outside": [],
+      "frames": [
+        {
+          "file": {
+            "name": "01-actual-direct-1024-front-tag-left.png",
+            "bytes": 284609,
+            "sha": "ee20ee5a413fbced1f0278d5abc362839bbbaf9efbec46fb5878f859aff6cd97"
+          },
+          "s": {
+            "t": 0,
+            "mode": "transverse",
+            "amplitude": 0.65,
+            "frequency": 1,
+            "wavelength": 2,
+            "direction": "right",
+            "causalFront": true,
+            "probeX": 2.6,
+            "receiverY": 1,
+            "sourceSeparation": 4,
+            "phaseDiffDeg": 0,
+            "sourceSpeedRatio": 0.45,
+            "retardedTimes": [],
+            "wavefronts": [],
+            "historyLast": {
+              "x": 0,
+              "y": 0
+            },
+            "waveSpeed": 2,
+            "probeSampleDefined": 1,
+            "probeY": 0,
+            "probeVy": 0,
+            "probeAy": 0,
+            "analyticalAmplitude": 0,
+            "spatialSlope": 0,
+            "frontX": 0,
+            "arrivalTime": 1.3
+          },
+          "shape": {
+            "t": 0,
+            "source": {
+              "x": 8.493844197592004e-16,
+              "y": 0
+            },
+            "probe": {
+              "x": 2.6000000000000014,
+              "y": 0
+            },
+            "actualProbe": {
+              "p": {
+                "x": 520.5,
+                "y": 264.75
+              },
+              "r": 4.35,
+              "ink": "#f472b6"
+            },
+            "front": [
+              {
+                "x": 346.5,
+                "y": 317.61923076923074
+              },
+              {
+                "x": 346.5,
+                "y": 211.88076923076923
+              }
+            ],
+            "graphRect": {
+              "left": 98.88461538461539,
+              "right": 594.1153846153845,
+              "top": 353.7576923076923,
+              "bottom": 427.3730769230769
+            },
+            "ghost": {
+              "x": 2.6000000000000014,
+              "y": 0
+            },
+            "safe": {
+              "rect": {
+                "left": 1,
+                "top": 1,
+                "right": 1025,
+                "bottom": 577,
+                "width": 1024,
+                "height": 576
+              },
+              "boxes": {
+                "fullscreen-title": {
+                  "left": 68,
+                  "top": 24,
+                  "right": 513.234375,
+                  "bottom": 76,
+                  "width": 445.234375,
+                  "height": 52
+                },
+                "fullscreen-formula": {
+                  "left": 680,
+                  "top": 24,
+                  "right": 1000,
+                  "bottom": 343.03125,
+                  "width": 320,
+                  "height": 319.03125
+                },
+                "fullscreen-controls": {
+                  "left": 330.96875,
+                  "top": 498,
+                  "right": 693.03125,
+                  "bottom": 552,
+                  "width": 362.0625,
+                  "height": 54
+                },
+                "story-hud": null,
+                "right-control-panel": null,
+                "floating-scope-dock": null
+              }
+            },
+            "waveEdge": [
+              {
+                "x": 78.80769230769232,
+                "y": 264.75
+              },
+              {
+                "x": 614.1923076923076,
+                "y": 264.75
+              }
+            ],
+            "labels": [
+              {
+                "text": "探针 P(x=2.6 m) · y=0.00 m",
+                "font": "12px sans-serif",
+                "ink": "#f472b6",
+                "box": {
+                  "left": 270.0534362792969,
+                  "right": 422.83448791503906,
+                  "top": 138.85865384615386,
+                  "bottom": 153.85865384615386
+                }
+              },
+              {
+                "text": "固定质点 P：实际采样 yP(t)",
+                "font": "12px sans-serif",
+                "ink": "#f472b6",
+                "box": {
+                  "left": 273.77144622802734,
+                  "right": 419.17252349853516,
+                  "top": 331.5971153846154,
+                  "bottom": 346.5971153846154
+                }
+              },
+              {
+                "text": "波前",
+                "font": "11px system-ui",
+                "ink": "#f8cc87",
+                "box": {
+                  "left": 314.5001525878906,
+                  "right": 336.5000762939453,
+                  "top": 189.0016826923077,
+                  "bottom": 202.0016826923077
+                }
+              },
+              {
+                "text": "空间波形 y(x,t) · t=0.00 s",
+                "font": "bold 13px system-ui",
+                "ink": "#e2e8f0",
+                "box": {
+                  "left": 260.5717468261719,
+                  "right": 432.6904602050781,
+                  "top": 167.78653846153844,
+                  "bottom": 182.78653846153844
+                }
+              },
+              {
+                "text": "传播 +x · 虚线 t+Δt",
+                "font": "11px system-ui",
+                "ink": "#9aadc3",
+                "box": {
+                  "left": 174.75003990760217,
+                  "right": 278.0138948880709,
+                  "top": 194.37091346153846,
+                  "bottom": 207.37091346153846
+                }
+              }
+            ],
+            "worldProjection": {
+              "ppm": 66.9230769230769,
+              "xZero": 346.49999999999994,
+              "yZero": 264.75
+            }
+          },
+          "overlap": {},
+          "dom": {
+            "t": null,
+            "y": null,
+            "vy": null,
+            "ay": null,
+            "arrival": null
+          },
+          "chart": {
+            "t": null,
+            "n": null,
+            "draws": false
+          },
+          "css": [
+            1024,
+            576,
+            1
+          ],
+          "fit": {
+            "bounds": {
+              "minX": -4.55,
+              "maxX": 4.55,
+              "minY": -2.75,
+              "maxY": 2.1
+            },
+            "width": 1024,
+            "height": 576,
+            "scale": 0.48410790598290593,
+            "offsetX": -114.30000000000001,
+            "offsetY": -23.249999999999996,
+            "safe": {
+              "left": 30,
+              "right": 663,
+              "top": 90,
+              "bottom": 483
+            },
+            "automatic": true
+          },
+          "spaceStroke": 403,
+          "graphStroke": 0
+        }
+      ],
+      "pair": {
+        "before": {
+          "front": {
+            "text": "波前",
+            "box": {
+              "left": 336.5000762939453,
+              "right": 358.5,
+              "top": 132.0016826923077,
+              "bottom": 145.0016826923077
+            }
+          },
+          "probe": {
+            "text": "探针 P(x=2.6 m) · y=0.00 m",
+            "box": {
+              "left": 271.0534362792969,
+              "right": 423.83448791503906,
+              "top": 139.85865384615386,
+              "bottom": 154.85865384615386
+            }
+          },
+          "gap": 0,
+          "overlap": 113.14624223342294,
+          "neighbors": [
+            {
+              "name": "探针 P(x=2.6 m) · y=0.00 m",
+              "overlap": 113.14624223342294,
+              "gap": 0
+            },
+            {
+              "name": "固定质点 P：实际采样 yP(t)",
+              "overlap": 0,
+              "gap": 187.5954326923077
+            },
+            {
+              "name": "空间波形 y(x,t) · t=0.00 s",
+              "overlap": 0,
+              "gap": 23.784855769230745
+            },
+            {
+              "name": "传播 +x · 虚线 t+Δt",
+              "overlap": 0,
+              "gap": 76.4311484992416
+            }
+          ]
+        },
+        "after": {
+          "front": {
+            "text": "波前",
+            "box": {
+              "left": 315.5001525878906,
+              "right": 337.5000762939453,
+              "top": 190.0016826923077,
+              "bottom": 203.0016826923077
+            }
+          },
+          "probe": {
+            "text": "探针 P(x=2.6 m) · y=0.00 m",
+            "box": {
+              "left": 271.0534362792969,
+              "right": 423.83448791503906,
+              "top": 139.85865384615386,
+              "bottom": 154.85865384615386
+            }
+          },
+          "gap": 35.14302884615384,
+          "overlap": 0,
+          "neighbors": [
+            {
+              "name": "探针 P(x=2.6 m) · y=0.00 m",
+              "overlap": 0,
+              "gap": 35.14302884615384
+            },
+            {
+              "name": "固定质点 P：实际采样 yP(t)",
+              "overlap": 0,
+              "gap": 129.5954326923077
+            },
+            {
+              "name": "空间波形 y(x,t) · t=0.00 s",
+              "overlap": 0,
+              "gap": 6.215144230769255
+            },
+            {
+              "name": "传播 +x · 虚线 t+Δt",
+              "overlap": 0,
+              "gap": 36.4862576998197
+            }
+          ]
+        }
+      },
+      "stroke": {
+        "lineX": 347.5,
+        "strokeTop": 212.88076923076923,
+        "bound": {
+          "left": 315.5001525878906,
+          "right": 337.5000762939453,
+          "top": 190.0016826923077,
+          "bottom": 203.0016826923077
+        },
+        "edgeGap": 9.999923706054688,
+        "headGap": 9.879086538461536
+      },
+      "actionStatus": "ACTUAL_RAW_RECORDED_NOT_VISUAL_SIGNOFF",
+      "input": [
+        {
+          "k": "input",
+          "id": "preset-select",
+          "trust": false,
+          "xy": [
+            null,
+            null
+          ],
+          "value": "causal-wavefront-startup"
+        },
+        {
+          "k": "change",
+          "id": "preset-select",
+          "trust": false,
+          "xy": [
+            null,
+            null
+          ],
+          "value": "causal-wavefront-startup"
+        },
+        {
+          "k": "pointerdown",
+          "id": "btn-fullscreen-speech",
+          "trust": true,
+          "xy": [
+            959.989990234375,
+            23.5
+          ],
+          "value": ""
+        },
+        {
+          "k": "pointerup",
+          "id": "btn-fullscreen-speech",
+          "trust": true,
+          "xy": [
+            959.989990234375,
+            23.5
+          ],
+          "value": ""
+        },
+        {
+          "k": "click",
+          "id": "btn-fullscreen-speech",
+          "trust": true,
+          "xy": [
+            959,
+            23
+          ],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "actual-file-origin-new-caption-existing-exact-input",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "errors": [],
+      "outside": [],
+      "html": {
+        "name": "w01-causal-front-side-stock.html",
+        "bytes": 2169472,
+        "sha": "55cbe6e7c0c1e09d95c7049f462419bf3fe0155f54d8534283b008a87ccd6189"
+      },
+      "frames": [
+        {
+          "file": {
+            "name": "02-actual-offline-front-tag-left.png",
+            "bytes": 147422,
+            "sha": "b7e5e6908d6e41ffac7e420b64dde8e520a233e77662401c289937d29544a22a"
+          },
+          "s": {
+            "t": 0,
+            "mode": "transverse",
+            "amplitude": 0.65,
+            "frequency": 1,
+            "wavelength": 2,
+            "direction": "right",
+            "causalFront": true,
+            "probeX": 2.6,
+            "receiverY": 1,
+            "sourceSeparation": 4,
+            "phaseDiffDeg": 0,
+            "sourceSpeedRatio": 0.45,
+            "retardedTimes": [],
+            "wavefronts": [],
+            "historyLast": {
+              "x": 0,
+              "y": 0
+            },
+            "waveSpeed": 2,
+            "probeSampleDefined": 1,
+            "probeY": 0,
+            "probeVy": 0,
+            "probeAy": 0,
+            "analyticalAmplitude": 0,
+            "spatialSlope": 0,
+            "frontX": 0,
+            "arrivalTime": 1.3
+          },
+          "shape": {
+            "t": 0,
+            "source": {
+              "x": 0,
+              "y": 0
+            },
+            "probe": {
+              "x": 2.599999999999999,
+              "y": 0
+            },
+            "actualProbe": {
+              "p": {
+                "x": 688.1855670103093,
+                "y": 214.22680412371133
+              },
+              "r": 5.454639175257732,
+              "ink": "#f472b6"
+            },
+            "front": [
+              {
+                "x": 470,
+                "y": 280.52164948453606
+              },
+              {
+                "x": 470,
+                "y": 147.93195876288658
+              }
+            ],
+            "graphRect": {
+              "left": 159.50515463917523,
+              "right": 780.4948453608248,
+              "top": 325.83711340206185,
+              "bottom": 418.1463917525773
+            },
+            "ghost": {
+              "x": 2.599999999999999,
+              "y": 0
+            },
+            "safe": {
+              "rect": {
+                "left": 11,
+                "top": 72,
+                "right": 951,
+                "bottom": 555,
+                "width": 940,
+                "height": 483
+              },
+              "boxes": {
+                "fullscreen-title": null,
+                "fullscreen-formula": null,
+                "fullscreen-controls": null,
+                "story-hud": null,
+                "right-control-panel": null,
+                "floating-scope-dock": null
+              }
+            },
+            "waveEdge": [
+              {
+                "x": 134.3298969072165,
+                "y": 214.22680412371133
+              },
+              {
+                "x": 805.6701030927835,
+                "y": 214.22680412371133
+              }
+            ],
+            "labels": [
+              {
+                "text": "探针 P(x=2.6 m) · y=0.00 m",
+                "font": "12px sans-serif",
+                "ink": "#f472b6",
+                "box": {
+                  "left": 393.5534362792969,
+                  "right": 546.3344879150391,
+                  "top": 58.25528350515464,
+                  "bottom": 73.25528350515464
+                }
+              },
+              {
+                "text": "固定质点 P：实际采样 yP(t)",
+                "font": "12px sans-serif",
+                "ink": "#f472b6",
+                "box": {
+                  "left": 397.27144622802734,
+                  "right": 542.6725234985352,
+                  "top": 299.93775773195875,
+                  "bottom": 314.93775773195875
+                }
+              },
+              {
+                "text": "波前",
+                "font": "11px system-ui",
+                "ink": "#f8cc87",
+                "box": {
+                  "left": 438.0001525878906,
+                  "right": 460.0000762939453,
+                  "top": 120.29442654639172,
+                  "bottom": 133.29442654639172
+                }
+              },
+              {
+                "text": "空间波形 y(x,t) · t=0.00 s",
+                "font": "bold 13px system-ui",
+                "ink": "#e2e8f0",
+                "box": {
+                  "left": 384.0717468261719,
+                  "right": 556.1904602050781,
+                  "top": 94.83067010309277,
+                  "bottom": 109.83067010309277
+                }
+              },
+              {
+                "text": "传播 +x · 虚线 t+Δt",
+                "font": "11px system-ui",
+                "ink": "#9aadc3",
+                "box": {
+                  "left": 267.66003197738803,
+                  "right": 370.9238869578568,
+                  "top": 128.04288015463916,
+                  "bottom": 141.04288015463916
+                }
+              }
+            ],
+            "worldProjection": {
+              "ppm": 83.91752577319588,
+              "xZero": 470,
+              "yZero": 214.22680412371133
+            }
+          },
+          "overlap": {},
+          "dom": {
+            "t": 0,
+            "y": 0,
+            "vy": 0,
+            "ay": 0,
+            "arrival": 1.3
+          },
+          "chart": {
+            "t": null,
+            "n": null,
+            "draws": false
+          },
+          "css": [
+            1280,
+            800,
+            1
+          ],
+          "fit": {
+            "bounds": {
+              "minX": -4.55,
+              "maxX": 4.55,
+              "minY": -2.75,
+              "maxY": 2.1
+            },
+            "width": 940,
+            "height": 483,
+            "scale": 0.7239262057729112,
+            "offsetX": 47,
+            "offsetY": -27.273195876288657,
+            "safe": {
+              "left": 26,
+              "right": 914,
+              "top": 28,
+              "bottom": 455
+            }
+          },
+          "spaceStroke": 403,
+          "graphStroke": 0
+        }
+      ],
+      "pair": {
+        "before": {
+          "front": {
+            "text": "波前",
+            "box": {
+              "left": 470.0000762939453,
+              "right": 492,
+              "top": 134.29442654639172,
+              "bottom": 147.29442654639172
+            }
+          },
+          "probe": {
+            "text": "探针 P(x=2.6 m) · y=0.00 m",
+            "box": {
+              "left": 404.5534362792969,
+              "right": 557.3344879150391,
+              "top": 130.25528350515464,
+              "bottom": 145.25528350515464
+            }
+          },
+          "gap": 0,
+          "overlap": 241.1380168457628,
+          "neighbors": [
+            {
+              "name": "探针 P(x=2.6 m) · y=0.00 m",
+              "overlap": 241.1380168457628,
+              "gap": 0
+            },
+            {
+              "name": "固定质点 P：实际采样 yP(t)",
+              "overlap": 0,
+              "gap": 224.64333118556704
+            },
+            {
+              "name": "空间波形 y(x,t) · t=0.00 s",
+              "overlap": 0,
+              "gap": 19.536243556701038
+            },
+            {
+              "name": "传播 +x · 虚线 t+Δt",
+              "overlap": 0,
+              "gap": 102.6635986415241
+            }
+          ]
+        },
+        "after": {
+          "front": {
+            "text": "波前",
+            "box": {
+              "left": 449.0001525878906,
+              "right": 471.0000762939453,
+              "top": 192.29442654639172,
+              "bottom": 205.29442654639172
+            }
+          },
+          "probe": {
+            "text": "探针 P(x=2.6 m) · y=0.00 m",
+            "box": {
+              "left": 404.5534362792969,
+              "right": 557.3344879150391,
+              "top": 130.25528350515464,
+              "bottom": 145.25528350515464
+            }
+          },
+          "gap": 47.03914304123708,
+          "overlap": 0,
+          "neighbors": [
+            {
+              "name": "探针 P(x=2.6 m) · y=0.00 m",
+              "overlap": 0,
+              "gap": 47.03914304123708
+            },
+            {
+              "name": "固定质点 P：实际采样 yP(t)",
+              "overlap": 0,
+              "gap": 166.64333118556704
+            },
+            {
+              "name": "空间波形 y(x,t) · t=0.00 s",
+              "overlap": 0,
+              "gap": 10.463756443298962
+            },
+            {
+              "name": "传播 +x · 虚线 t+Δt",
+              "overlap": 0,
+              "gap": 67.07626563003384
+            }
+          ]
+        }
+      },
+      "stroke": {
+        "lineX": 481,
+        "strokeTop": 219.93195876288658,
+        "bound": {
+          "left": 449.0001525878906,
+          "right": 471.0000762939453,
+          "top": 192.29442654639172,
+          "bottom": 205.29442654639172
+        },
+        "edgeGap": 9.999923706054688,
+        "headGap": 14.637532216494861
+      },
+      "actionStatus": "ACTUAL_RAW_RECORDED_NOT_VISUAL_SIGNOFF",
+      "input": []
+    }
+  ],
+  "failure": [],
+  "boundary": "Ideal rightward transverse wave from stationary x=0. Only this stock preset and its trusted probe displacement; no other mode.",
+  "dist": {
+    "files": 646,
+    "sha": "e8aa6088c14f2ef5c28841f01667bb1296098ec16052123126aa7bab5f623f0f",
+    "index": "bed19606664d9a3c71983b23c606582832c340337377a8cbf16f6a6532fba6d2"
+  },
+  "stage": "4b8da432bd030c2f43720052de49e7503b7a50c2",
+  "diagram": "6920d5aca76f0348a41f4e9b70ef24c7fadd8a71",
+  "browser": "158.0.8127.88",
+  "status": "ACTUAL_NATIVE_CURVE_SCOPED_AWAITS_VISUAL"
+}
