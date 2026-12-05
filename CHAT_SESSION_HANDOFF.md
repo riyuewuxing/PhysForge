@@ -308,3 +308,7 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 
 - 源码定位：SimulationStage.tsx 的 deviceDirect 排除所有 requestedStoryDeck，因而两套 S02 authored deck 不进入 measuredDeviceLane/deviceSafe/deviceFrame；presentationReadoutArea 回退固定左68/顶88；暂停后 DOM resize effect 同样只允许 S02 direct。修复须保留 applyCameraKeyframe/completeFlatMorph 的作者镜头语义与教师手动镜头所有权，按原厂 deck/beat 明确范围；2D 与 3D 各设实际几何门禁，不能以 null bounds/空 intersections 签字。当前未提交未经验证的相机变更。
 - 收尾最新远端：CL1 1e0906cd RUNNING（13:25:12Z，自报N01阶段完成），CL2 0fb9ee39 RUNNING（13:40:39Z，自报W02阶段通过），CL3 0f4571e6271fb57f0827c4a01a0333097ee8818a RUNNING（13:43:56Z），自报 run47525201234 的 M02/M03/M07 动态/物理检查已通过、M07 90图公式剪切已修，仍有M02滚动验收与M07手机竖屏复验，非STOPPED。三线不重派、不接管、不合并；其自报证据尚未由Sol独立签收。严格155/258、物理255/258。当前已完成N03/S02原生专项及S02分镜真实审计包；恢复产品候选 a0b5c43fa0cc563ac5504a78f93cd413ae136719，审计后裔 495b0930bd8b099c3d79413edcaa7fe6182c522d；下一独立工作包优先S02 authored Story真实净空、3D取景及原生SVG字可读性，再根据实际STOPPED交付集成。本轮公开标准runner，无私库、本地MCP、设备访问、main合并/部署；未完整采样有效工时，不估算。Chat回复结束后不后台监控。
+
+
+### 簇010 Turn2 — S02 原厂分镜真实取景（开工检查点）
+- 基于495b0930，候选7774a893a6ab900a6f503f750dd8bfdc75750361，分支 cloud/v4-c010-t02-s02-story-fit。原厂deck按对象身份限定；S02 dock真实公式区/标题，flat自动fit，作者3D方向完成后按实际固定mesh包络fit，用户orbit start释放自动所有权。审计强化真实非空2D/3D投影及DOM交集断言、五环境50镜；新增stock对象身份防回归测试。待公开CI实证，未签收。开工三Luna仍RUNNING，沿用独占模型边界。禁止私库runner、本地MCP/主线部署。
