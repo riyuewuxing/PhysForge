@@ -148,6 +148,8 @@ const tagArg = process.argv.find((a) => a.startsWith('--tag='))?.split('=')[1] ?
 const modelFilter = process.argv.find((a) => a.startsWith('--models='))?.split('=')[1]?.split(',').filter(Boolean) ?? null;
 const vpFilter = process.argv.find((a) => a.startsWith('--vp='))?.split('=')[1]?.split(',').filter(Boolean) ?? null;
 const fullPresets = process.argv.includes('--all-presets');
+const explicitPresets=process.argv.find(a=>a.startsWith('--presets='))?.split('=')[1]?.split(',').filter(Boolean)??null;
+assert.ok(!explicitPresets||!fullPresets,'select explicit or all presets, not both');
 
 const outDir = path.resolve('artifacts/ui-reference-gemini-model-audit', tagArg);
 fs.mkdirSync(outDir, { recursive: true });
@@ -162,7 +164,7 @@ if(process.env.GITHUB_ACTIONS==='true'){
   assert.equal(build.source,expected,'wrong product source');
   if(expected!==sourceSha){
     assert.equal(git('merge-base',expected,sourceSha),expected);
-    const allow=new Set(['scripts/ui-reference-gemini-integrated-audit.mjs','.github/workflows/v4-batch-a-camera-recheck.yml']);
+    const allow=new Set(['scripts/ui-reference-gemini-integrated-audit.mjs','.github/workflows/v4-batch-a-camera-recheck.yml','.github/workflows/v4-c009-t02-s02-token-recheck.yml']);
     const diff=git('diff','--name-only',expected,sourceSha).split('\n').filter(Boolean);
     assert.ok(diff.every(p=>allow.has(p)),'replay contains non-harness changes: '+diff.join(','));
   }
@@ -451,9 +453,12 @@ try {
   const activeViewports = vpFilter ? VIEWPORTS.filter((v) => vpFilter.includes(v.tag)) : VIEWPORTS;
   assert.ok(models.length&&activeViewports.length,'empty model/viewport selection');
   if(modelFilter)assert.ok(modelFilter.every(id=>models.some(m=>m.code===id||m.id===id)),'unknown requested model');
-  report.expectedRows=models.reduce((n,m)=>n+(fullPresets?m.presets.length:1)*activeViewports.length,0);
+  if(explicitPresets)assert.ok(explicitPresets.every(id=>models.some(m=>m.presets.includes(id))),'unknown explicit preset');
+  const selectedPresets=m=>explicitPresets?m.presets.filter(id=>explicitPresets.includes(id)):fullPresets?m.presets:[m.presets[0]];
+  report.expectedRows=models.reduce((n,m)=>n+selectedPresets(m).length*activeViewports.length,0);
+  assert.ok(report.expectedRows>0,'empty explicit preset matrix');
   for (const mod of models) {
-    const presetList = fullPresets ? mod.presets : [mod.presets[0]];
+    const presetList = selectedPresets(mod);
     for (const presetId of presetList) {
       for (const vp of activeViewports) {
         const row = { code: mod.code, model: mod.id, preset: presetId, viewport: vp.tag, theme: vp.theme, frames: {}, issues: [] };
@@ -573,7 +578,7 @@ try {
               if(vp.tag==="390x844"&&["M11","N03","S02"].includes(mod.code))row.titleReadability=await verifyDirectPortraitTitle(page);
               if(['M11','S02','N03'].includes(mod.code))row.formulaFullscreen=await verifyFormulaRows(page,'[data-testid="fullscreen-formula"]',mod.code,mod.code!=='N03'&&vp.width>=1000&&vp.height>=500);
               if(mod.code==='S02'&&presetId.startsWith('cyclotron')){
-                const tokens=await page.getByTestId('fullscreen-formula').locator('.pf-live-var[data-param]').evaluateAll(es=>es.map(e=>e.getAttribute('data-param')));
+                const tokens=await page.getByTestId('fullscreen-formula').locator('.pf-live-var[data-param], .pf-live-var [data-param]').evaluateAll(es=>es.map(e=>e.getAttribute('data-param')));
                 for(const key of ['bFieldT','cyclotronRadiusM','cyclotronVoltageV'])assert.ok(tokens.includes(key),'missing interactive cyclotron parameter '+key);
                 row.cyclotronLiveTokens=tokens;
               }
