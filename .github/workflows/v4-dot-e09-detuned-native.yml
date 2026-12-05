@@ -1,0 +1,95 @@
+name: V4 E09 detuned real short release, native diagram and disconnected file
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-detuned-driven']
+    paths:
+      - '.github/workflows/v4-dot-e09-detuned-native.yml'
+      - 'scripts/requalification-e09-detuned-native.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  actual:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [web, file]
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      PHYSFORGE_E09_PRODUCT: 8db53ff40ffd87d1fe312c8cb7d8cf50276f0836
+      PHYSFORGE_E09_SCOPE: ${{ matrix.scope }}
+      PHYSFORGE_E09_OUT: artifacts/e09-detuned
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Seal actual product and allow only this exact independent probe
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PHYSFORGE_E09_PRODUCT" HEAD)" = "$PHYSFORGE_E09_PRODUCT"
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = '3893cd8485420c892ed1c17d0ef9f6062651e76b'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/engine.ts)" = 'a8f99131f3406ce4553772c87db94c72e5d14386'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/presets.ts)" = '569c2fdee8f9cb03ce15b6c9f376a499a18ee0c9'
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = '12854d2e27c10b1852a1da15310617fcf1a8f66b'
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = '358ee9a48874dc8ee5ce5271daa6a68259b26892'
+          mkdir -p "$PHYSFORGE_E09_OUT"
+          git diff --name-only "$PHYSFORGE_E09_PRODUCT" HEAD | tee "$PHYSFORGE_E09_OUT/exact-change-paths.txt" | while IFS= read -r f; do
+            case "$f" in
+              .github/workflows/v4-dot-e09-detuned-native.yml|scripts/requalification-e09-detuned-native.mjs) ;;
+              *) echo "Unexpected production delta: $f" >&2; exit 1 ;;
+            esac
+          done
+          printf 'product=%s\nharness=%s\nscope=%s\n' "$PHYSFORGE_E09_PRODUCT" "$GITHUB_SHA" "$PHYSFORGE_E09_SCOPE" > "$PHYSFORGE_E09_OUT/source.txt"
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - name: Install exact lockfile
+        run: pnpm install --frozen-lockfile
+      - name: One exact unmodified baseline web build
+        if: matrix.scope == 'web'
+        run: |
+          set -o pipefail
+          VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+          sha256sum apps/web/dist/index.html >> "$PHYSFORGE_E09_OUT/source.txt"
+      - name: Build only the chosen detuned target standalone
+        if: matrix.scope == 'file'
+        run: |
+          set -o pipefail
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-detuned-driven --out "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" 2>&1 | tee "$PHYSFORGE_E09_OUT/export.log"
+          sha256sum "$PHYSFORGE_E09_OUT/em-lc-rlc-oscillation.html" >> "$PHYSFORGE_E09_OUT/source.txt"
+      - name: Recover the pinned previously witnessed runner font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Genuine Chromium and CJK
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - name: Browser video sidecar and independent decoder
+        if: matrix.scope == 'web'
+        run: |
+          pnpm exec playwright install ffmpeg
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Actual scoped visit preserving native partials if red
+        run: node scripts/requalification-e09-detuned-native.mjs
+        timeout-minutes: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-detuned-baseline-${{ matrix.scope }}
+          path: artifacts/e09-detuned/
+          if-no-files-found: error
+          retention-days: 30
