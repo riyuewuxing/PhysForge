@@ -1,4 +1,4 @@
-name: V4 M08 exact early pull: compressed release, native controls and Story
+name: "V4 M08 exact early pull: compressed release, native controls and Story"
 on:
   push:
     branches: ['cloud/v4-dot-luna-a-m08-external-pull-early-sep']
