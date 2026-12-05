@@ -1,0 +1,99 @@
+name: "V4 M11 forced stock: native signed print, Ground card and offline input grid"
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-a-m11-forced-resonance-peak']
+    paths: ['.github/workflows/v4-m11-forced-luna-a-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  forced-signed-worksheet-ground-and-file-grid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install runner-only CJK
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-m11-forced-native-r1
+          path: native-forced-r1
+          run-id: '47467142601'
+          github-token: ${{ github.token }}
+      - name: Scoped physics/print/range and exact non-target worksheet/formula negatives
+        run: |
+          mkdir -p artifacts/v4-m11-forced-native-r2/
+          model=simulations/mech-shm-resonance
+          prev="$model/v4ForcedStockProofOriginal.ts"
+          tst="$model/v4ForcedStockProofOriginal.test.ts"
+          trap 'rm -f "$prev" "$tst"' EXIT
+          git show b2cb182af395944c9f66f481a8c11a053736a3c7:$model/plugin.ts > "$prev"
+          cat > "$tst" <<'EOF'
+          import {expect,it} from 'vitest';
+          import {resolvePluginParams} from '@physforge/sim-sdk';
+          import {renderDiagramToSvg} from '../../packages/export-studio/src/svgRenderer.js';
+          import {mechShmResonancePlugin as before} from './v4ForcedStockProofOriginal.js';
+          import {mechShmResonancePlugin as now} from './plugin.js';
+          import {createInitialState,stepShmResonance} from './engine.js';
+          import {shmResonancePresets} from './presets.js';
+          it('leaves the five other stock worksheets and calibrated custom forced exact; all formula content stays byte-matched',()=>{
+            const target=shmResonancePresets.find(x=>x.id==='forced-resonance-peak')!;
+            const others=shmResonancePresets.filter(x=>x.id!==target.id);expect(others).toHaveLength(5);
+            for(const {id,params} of [...others,{...target,id:'custom-forced',params:{...target.params,driveOmega:3.15}}]){
+              const p=resolvePluginParams(now.paramSchema,params),s=createInitialState(p);
+              for(const x of [s,...[.55,1.05,2.075].map(t=>stepShmResonance(s,p,t).nextState)]){
+                expect(renderDiagramToSvg(now.exportDiagramIR!(x,p)),id).toBe(renderDiagramToSvg(before.exportDiagramIR!(x,p)));
+                expect(JSON.stringify(now.formatFormulas?.(x,p)),id).toBe(JSON.stringify(before.formatFormulas?.(x,p)));
+              }
+            }
+            const p=resolvePluginParams(now.paramSchema,target.params),s=createInitialState(p);
+            for(const x of [s,...[.55,1.05,2.075].map(t=>stepShmResonance(s,p,t).nextState)]){
+              expect(JSON.stringify(now.formatFormulas?.(x,p))).toBe(JSON.stringify(before.formatFormulas?.(x,p)));
+            }
+          });
+          EOF
+          set -o pipefail
+          pnpm exec vitest run "$model/engine.test.ts" "$model/zeroPrint.test.ts" "$model/dampedPrint.test.ts" "$model/forcedPeakPrint.test.ts" "$tst" | tee artifacts/v4-m11-forced-native-r2/scoped-vitest.log
+      - name: Seal exact Pages once, never publish
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Verify true compact Ground, direct UHD, signed SVG and file-origin native grid
+        run: |
+          node --check scripts/dot-m11-forced-ground-print-r2.mjs
+          node scripts/dot-m11-forced-ground-print-r2.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-forced-native-r2
+          path: artifacts/v4-m11-forced-native-r2/
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-forced-exact-dist-r2
+          path: apps/web/dist/
+          if-no-files-found: ignore
+          retention-days: 15
