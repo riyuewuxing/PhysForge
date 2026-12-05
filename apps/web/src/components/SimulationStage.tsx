@@ -3900,7 +3900,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const alignedHalfWave=p.meta.id==='em-ac-generator-rms'&&pm.waveform==='half-wave'&&pm.turnsN===10&&pm.magneticB===.5&&
           pm.coilAreaS===.2&&pm.freqHz===2&&pm.loadR===10&&pm.dcOffsetV===0&&pm.dutyCycleD===.5&&latestRef.current.scrubTime==null;
         const alignedStaticDipole=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
-          pm.q1MicroC===3&&pm.q2MicroC===-3&&pm.x1===-1.2&&pm.x2===1.2&&pm.startY===.9&&latestRef.current.scrubTime==null;
+          pm.q1MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&((pm.q2MicroC===-3&&pm.startY===.9)||(pm.q2MicroC===3&&pm.startY===1))&&latestRef.current.scrubTime==null;
         const alignedSpringRecontact=p.meta.id==='mech-spring-separation'&&pm.mass1===1&&pm.mass2===2&&pm.springK===30&&
           pm.inclineDeg===30&&pm.initialComp===1.2&&pm.externalForce===0&&latestRef.current.scrubTime==null;
         const alignedDampedOscillator=p.meta.id==='em-lc-rlc-oscillation'&&pm.mode==='rlc-damped'&&

@@ -15,9 +15,18 @@ async function phase(name,options,task){
  const ctx=await browser.newContext({locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block',...options});
  // Observe the actual Canvas ink without replacing the drawing implementation.
  await ctx.addInitScript(()=>{
-  const data=new WeakMap();window.__e01Ink=data;
-  const clear=CanvasRenderingContext2D.prototype.clearRect,fill=CanvasRenderingContext2D.prototype.fillText;
-  CanvasRenderingContext2D.prototype.clearRect=function(...a){data.set(this.canvas,[]);return clear.apply(this,a)};
+  const data=new WeakMap(),geom=new WeakMap();window.__e01Ink=data;window.__e01Geom=geom;
+  const proto=CanvasRenderingContext2D.prototype;
+  const tx=(c,x,y)=>{const m=c.getTransform(),r=c.canvas.getBoundingClientRect();return [(m.a*x+m.c*y+m.e)*r.width/c.canvas.width,(m.b*x+m.d*y+m.f)*r.height/c.canvas.height]};
+  const get=c=>{if(!geom.has(c.canvas))geom.set(c.canvas,{sources:[]});return geom.get(c.canvas)};
+  const clear=proto.clearRect,fill=proto.fillText,arc=proto.arc,rr=proto.roundRect;
+  proto.clearRect=function(...a){data.set(this.canvas,[]);geom.set(this.canvas,{sources:[]});return clear.apply(this,a)};
+  proto.arc=function(x,y,r,...a){const color=this.fillStyle,p=tx(this,x,y),radius=tx(this,x+r,y)[0]-p[0];
+   if(['#4ade80','#166534'].includes(color))get(this).trial={p,r:radius};
+   if(['#fb7185','#be123c','#38bdf8','#0369a1'].includes(color))get(this).sources.push({p,r:radius,color});
+   return arc.call(this,x,y,r,...a);
+  };
+  proto.roundRect=function(x,y,w,h,...a){if(w===200&&h===114)get(this).profile=[...tx(this,x,y),...tx(this,x+w,y+h)];return rr.call(this,x,y,w,h,...a)};
   CanvasRenderingContext2D.prototype.fillText=function(t,x,y,...a){
    const list=data.get(this.canvas)||[],m=this.measureText(String(t)),z=this.getTransform();
    list.push({text:String(t),x,y,transform:[z.a,z.b,z.c,z.d,z.e,z.f],width:m.width});
@@ -34,7 +43,16 @@ async function phase(name,options,task){
    },{id,title,axis});
    await p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
    const ink=await p.getByTestId(id).evaluate(e=>(window.__e01Ink.get(e)||[]).filter(z=>/φ\* 中垂线|φ\* 剖面|2.8 [xy]\/m/.test(z.text)).slice(-4));
-   const b=await p.screenshot({path:path.join(out,file+'.png')});row.photos.push({file:file+'.png',sha256:hash(b),ink});
+   const b=await p.screenshot({path:path.join(out,file+'.png')});
+   const geometry=await p.getByTestId(id).evaluate(e=>{const v=window.__e01Geom.get(e),r=e.getBoundingClientRect();return {...v,stage:[r.width,r.height],signs:(window.__e01Ink.get(e)||[]).filter(z=>z.text==='+'||/^q[₁₂]=/.test(z.text))}});
+   row.photos.push({file:file+'.png',sha256:hash(b),ink,geometry});
+   if(axis==='y'){
+    const {profile,trial,stage,signs}=geometry;assert.ok(profile&&trial,'native inset and trial are actually painted');
+    const [l,t,r,bottom]=profile,[x,y]=trial.p;
+    assert.ok(l>=0&&t>=0&&r<=stage[0]+.01&&bottom<=stage[1]+.01,'whole inset within actual Canvas '+JSON.stringify(geometry));
+    assert.ok(Math.hypot(Math.max(l-x,x-r,0),Math.max(t-y,y-bottom,0))-trial.r>=3,'inset must not cover trial particle '+JSON.stringify(geometry));
+    assert.ok(signs.filter(z=>z.text==='+').length>=2&&signs.some(z=>z.text==='q₁=+3 μC')&&signs.some(z=>z.text==='q₂=+3 μC'),'both native source signs and values');
+   }
  };
  try{await task(p,snap);assert.deepEqual(row.errors,[]);assert.deepEqual(row.external,[]);row.status='NATIVE_SCOPED_PASS'}
  catch(e){row.status='HOLD';row.error=String(e.stack||e);report.holds.push(name);try{await p.screenshot({path:path.join(out,name+'-hold.png')})}catch{}}
@@ -42,7 +60,7 @@ async function phase(name,options,task){
 }
 try{
  browser=await launchBrowser();report.browser=browser.version();const site=await startDistServer();origin=site.origin;server=site.server;
- for(const [width,height] of [[1280,720],[3840,2160]])await phase('web-'+width,{viewport:{width,height}},async(p,snap)=>{
+ for(const [width,height] of [[1024,576],[1280,720],[3840,2160]])await phase('web-'+width,{viewport:{width,height}},async(p,snap)=>{
   await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
   await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
   await p.getByTestId('preset-select').waitFor();
@@ -50,6 +68,36 @@ try{
   await snap('equal-workbench-'+width,'φ* 中垂线 · x=0.00 m','y');
   await p.getByTestId('btn-fullscreen-speech').click();
   await snap('equal-direct-'+width,'φ* 中垂线 · x=0.00 m','y');
+ });
+ await phase('equal-live',{viewport:{width:1280,height:720}},async(p,snap)=>{
+  await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
+  await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
+  await p.getByTestId('preset-select').waitFor();await selectPreset(p,'equal-same-sign-charges',true);
+  const scope=p.getByTestId('btn-expand-oscilloscope');if(await scope.isVisible())await scope.click();
+  const play=p.getByTestId('topbar-transport').getByTestId('btn-play-pause');
+  const cdp=await p.context().newCDPSession(p),frames=[];
+  cdp.on('Page.screencastFrame',async({sessionId,data,metadata})=>{await cdp.send('Page.screencastFrameAck',{sessionId}).catch(()=>{});const b=Buffer.from(data,'base64'),file='live-'+String(frames.length+1).padStart(3,'0')+'.jpg';fs.writeFileSync(path.join(out,file),b);frames.push({file,sha256:hash(b),timestamp:metadata.timestamp})});
+  await snap('equal-live-before','φ* 中垂线 · x=0.00 m','y');
+  await cdp.send('Page.startScreencast',{format:'jpeg',quality:90,maxWidth:1280,maxHeight:720,everyNthFrame:1});await play.click();
+  const rows=await p.evaluate(()=>new Promise((ok,no)=>{
+   const rows=[],end=performance.now()+7000;
+   const read=k=>document.querySelector('[data-testid="'+k+'"]');
+   function tick(ms){
+    const cv=read('simulation-canvas'),g=window.__e01Geom.get(cv),v=JSON.parse(cv?.dataset.electroRendered||'null');
+    if(v&&g?.trial&&g?.profile&&(!rows.length||v.t>rows.at(-1).v.t)){
+     const [l,t,r,b]=g.profile,[x,y]=g.trial.p;
+     rows.push({v,gap:Math.hypot(Math.max(l-x,x-r,0),Math.max(t-y,y-b,0))-g.trial.r,profile:g.profile,dom:Number(read('electro-readouts')?.dataset.sampleTime),plot:Number(read('uplot-container')?.dataset.lastSampleT)});
+    }
+    if(rows.length>=48)ok(rows);else if(ms>end)no(new Error('48 active physical samples were not observed'));else requestAnimationFrame(tick);
+   }requestAnimationFrame(tick);
+  }));
+  await play.click();await cdp.send('Page.stopScreencast');await cdp.detach();
+  report.live={rows,frames};fs.writeFileSync(path.join(out,'live-raw.json'),JSON.stringify(report.live));
+  await snap('equal-live-after','φ* 中垂线 · x=0.00 m','y');
+  assert.ok(new Set(frames.map(f=>f.sha256)).size>=20,'actual native frames');
+  assert.ok(rows.every(r=>r.gap>=3&&JSON.stringify(r.profile)===JSON.stringify(rows[0].profile)),'stable inset and moving trial gap');
+  assert.ok(rows.every(r=>Number.isFinite(r.dom)&&Number.isFinite(r.plot)&&Math.abs(r.v.t-r.dom)<1e-8&&Math.abs(r.v.t-r.plot)<1e-8),'all three clocks must agree');
+  for(const {v} of rows){const x=v.px,y=v.py;assert.ok(Number.isFinite(x)&&Number.isFinite(y));let phi=0,ex=0,ey=0;for(const a of [-1.2,1.2]){const dx=x-a,d=Math.sqrt(dx*dx+y*y+.0001);phi+=3/d;ex+=3*dx/d**3;ey+=3*y/d**3}assert.ok(Math.abs(v.phi-phi)<1e-8&&Math.abs(v.Ex-ex)<1e-8&&Math.abs(v.Ey-ey)<1e-8,'independent softened field oracle')}
  });
  await phase('opposite-regression',{viewport:{width:1280,height:720}},async(p,snap)=>{
   await p.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
