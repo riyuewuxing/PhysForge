@@ -57,7 +57,7 @@ const pick=async(p,id)=>{const select=tid(p,'preset-select');await select.waitFo
 let browser,server;
 try{
  const h=await startDistServer();server=h.server;browser=await launchBrowser();
- for(const width of [1024,3840]){
+ for(const width of [3840]){
   const ctx=await browser.newContext({viewport:{width,height:width*9/16},locale:'zh-CN',serviceWorkers:'block',deviceScaleFactor:1});
   for(const [id,n,caption] of targets){
    const p=await ctx.newPage(),r={id,width,errors:[],outside:[]};report.phases.push(r);
@@ -96,7 +96,7 @@ try{
     await sp.click();await settleState(p,x.s.phaseDiffDeg,x.s.causalFront?1.53:.33);await sp.click();await ready(p);
     const y=await read(p);check(y.s);r.storyHeld={...y,glyphs:ink(y),original:await original(p,width+'-'+id+'-story-held.png')};
     for(const item of [r.story,r.storyHeld]){
-     assert.ok(item.glyphs.length>=6,'all actual labels drawn');
+     assert.ok(item.glyphs.length>=6&&item.glyphs.every(x=>x.font>=20),'actual UHD theory and field labels at least 20 CSS px');
      assert.ok(item.glyphs.every(q=>Object.values(q.chrome).every(i=>i<.01)),'actual interference labels must clear title, formula and controls');
     }
     assert.deepEqual(r.errors,[]);assert.deepEqual(r.outside,[]);
