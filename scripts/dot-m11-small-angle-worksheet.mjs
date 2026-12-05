@@ -17,24 +17,9 @@ try{
  const scope=id('btn-expand-oscilloscope');if(await scope.isVisible())await scope.click();
  const values=id('btn-toggle-formula-values');if(await values.getAttribute('aria-pressed')!=='true')await values.click();
  await settle();const play=id('topbar-transport').getByTestId('btn-play-pause');
- cdp=await c.newCDPSession(p);let pending=[];
- cdp.on('Page.screencastFrame',f=>{
-  pending.push(cdp.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{}));
-  const png=Buffer.from(f.data,'base64'),name=String(r.captures.length).padStart(3,'0')+'.png';
-  fs.writeFileSync(path.join(dir,'raw-cdp',name),png);r.captures.push({name,sha256:sha(png),time:f.metadata.timestamp,width:png.readUInt32BE(16),height:png.readUInt32BE(20)});
- });
- await cdp.send('Page.startScreencast',{format:'png',maxWidth:1280,maxHeight:720,everyNthFrame:1});
  await play.click();
- r.actual=await p.evaluate(()=>new Promise((yes,no)=>{
-  const q=k=>document.querySelector('[data-testid="'+k+'"]'),out=[];const ttl=performance.now()+6500;let last=-1;
-  function frame(ms){const s=JSON.parse(q('simulation-canvas')?.dataset.shmRendered??'null');if(s&&s.t>last){last=s.t;out.push({t:last,theta:s.thetaRad,linear:s.thetaLinearRad,dom:Number(q('shm-readouts')?.dataset.sampleTime),plot:Number(q('uplot-container')?.dataset.lastSampleT)});}
-   if(last>=2.1)yes(out);else if(ms>ttl)no(Error('actual motion did not cover one full small-angle cycle'));else requestAnimationFrame(frame);}
-  requestAnimationFrame(frame);
- }));
- await play.click();await cdp.send('Page.stopScreencast');await Promise.all(pending);
- assert.ok(r.actual.length>=80&&new Set(r.captures.map(z=>z.sha256)).size>=38&&r.captures.every(z=>z.width===1280&&z.height===720));
- assert.ok(r.actual.some(x=>x.theta<-.034)&&r.actual.some(x=>x.t>1.8&&x.theta>.032));
- r.maxLag=Math.max(...r.actual.flatMap(x=>[Math.abs(x.t-x.dom),Math.abs(x.t-x.plot)]));assert.ok(r.maxLag<1e-10);await settle();
+ await p.waitForFunction(()=>{const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.shmRendered??'null');return s?.t>=.91&&s.thetaDeg<0;});
+ await play.click();await settle();
  const current=await id('simulation-canvas').evaluate(el=>JSON.parse(el.dataset.shmRendered));
  r.held=current;
  if(await id('btn-export-studio').isVisible())await id('btn-export-studio').click();
@@ -46,12 +31,18 @@ try{
  r.svg={sha256:sha(bytes),bytes:bytes.length,native:await native.evaluate(()=>{
   const e=document.querySelector('svg');
   return {vb:e?.getAttribute('viewBox'),lines:[...e.querySelectorAll('line')].map(l=>['x1','y1','x2','y2'].map(k=>+l.getAttribute(k))),
-   texts:[...e.querySelectorAll('text')].map(t=>t.textContent),arcs:[...e.querySelectorAll('path')].map(x=>x.getAttribute('d'))};
+   texts:[...e.querySelectorAll('text')].map(t=>{const b=t.getBBox();return {text:t.textContent,box:{l:b.x,r:b.x+b.width,t:b.y,b:b.y+b.height}};}),arcs:[...e.querySelectorAll('path')].map(x=>x.getAttribute('d'))};
  })};
  const png=await native.screenshot({path:path.join(dir,'actual-small-angle-held-svg-original.png')});r.photos.push(sha(png));await native.close();
- assert.equal(r.svg.native.vb,'0 0 640 440');assert.ok(r.svg.native.lines.length>=4&&r.svg.native.arcs.some(x=>/\bA\b/.test(x)));
- assert.ok(r.svg.native.texts.some(x=>x.includes('1.0')));r.trusted=await p.evaluate(()=>window.nativeEvents);
+ assert.equal(r.svg.native.vb,'0 0 640 440');assert.equal(r.svg.native.lines.length,5);
+ assert.equal(r.svg.native.arcs.filter(x=>/\bA\b/.test(x)).length,0,'no invented minimum-size angle arc');
+ const signed=current.thetaDeg.toFixed(3),lin=current.thetaLinearDeg.toFixed(3);
+ assert.ok(r.svg.native.texts.some(x=>x.text==='实线：θ = '+signed+'°')&&r.svg.native.texts.some(x=>x.text==='虚线参考：θlin = '+lin+'°')&&r.svg.native.texts.some(x=>x.text.includes('1.0 m · ω₀ = 3.130 rad/s')));
+ assert.ok(r.svg.native.texts.every(x=>x.box.l>340&&x.box.r<640));
+ const actual=r.svg.native.lines[3],ref=r.svg.native.lines[4],angle=(x)=>Math.atan2(x[2]-x[0],x[3]-x[1])*180/Math.PI;
+ assert.ok(Math.abs(angle(actual)-current.thetaDeg)<.0005&&Math.abs(angle(ref)-current.thetaLinearDeg)<.0005);
+ r.trusted=await p.evaluate(()=>window.nativeEvents);
  assert.ok(r.trusted.some(x=>x[0]==='btn-download-svg'&&x[1]));assert.deepEqual(r.errors,[]);
- r.status='ACTUAL_DISPLACEMENT_AND_WORKSHEET_RECORDED';
+ r.status='ACTUAL_SIGNED_SMALL_ANGLE_WORKSHEET_FIXED';
 }catch(e){r.status='HOLD';r.failure=String(e.stack??e);process.exitCode=1;try{await p?.screenshot({path:path.join(dir,'first-unexpected.png')});}catch{}}
 finally{await c?.close();await b?.close();if(h)await new Promise(a=>h.server.close(a));fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(r,null,2));}

@@ -1,4 +1,4 @@
-name: V4 M11 exact two degree original film and real exported worksheet
+name: V4 M11 preserve the real angle in the printed worksheet
 on:
   push:
     branches: ['cloud/v4-dot-m11-small-angle-worksheet']
@@ -43,7 +43,7 @@ jobs:
         env:
           VITE_BASE_PATH: /PhysForge/
         run: pnpm --filter @physforge/web build
-      - name: Capture actual live painted phase, then download actual SVG on a trusted click
+      - name: Download authentic signed-angle worksheet only; retain the prior original motion
         run: |
           node --check scripts/dot-m11-small-angle-worksheet.mjs
           node scripts/dot-m11-small-angle-worksheet.mjs

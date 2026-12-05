@@ -163,6 +163,27 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
     const zeroWorksheet = !!stock && Object.entries(stock).every(([key, value]) =>
       params[key as keyof ShmResonanceParams] === value) &&
       state.theta === 0 && state.thetaLinear === 0 && state.omega === 0 && state.omegaLinear === 0;
+    const smallStock=shmResonancePresets.find(p=>p.id==='small-angle-pendulum-reference')?.params;
+    const smallWorksheet=!!smallStock&&Object.entries(smallStock).every(([key,value])=>
+      params[key as keyof ShmResonanceParams]===value);
+    if(smallWorksheet){
+      const lx=L*Math.sin(state.thetaLinear),ly=-L*Math.cos(state.thetaLinear);
+      const fmt=(angle:number)=>{const v=radToDeg(angle);return (Math.abs(v)<.0005?0:v).toFixed(3);};
+      const labelX=.31;
+      // The general SVG angle dimension enlarges a narrow arc for labeling.
+      // That would misrepresent this demonstration. Preserve both real rod
+      // endpoints and label the signed angles directly without an enlarged arc.
+      return {width:640,height:440,viewBox:{minX:-1.8,minY:-2.2,maxX:1.8,maxY:.4},
+        title:'小角单摆（2° 初角）· 实线与线性参考',primitives:[
+          {kind:'line',x1:-.6,y1:0,x2:.6,y2:0,strokeWidth:2},
+          {kind:'line',x1:0,y1:0,x2:0,y2:-L-.2,dashed:true},
+          {kind:'line',x1:0,y1:0,x2:bx,y2:by},{kind:'circle',cx:bx,cy:by,r:.1},
+          {kind:'line',x1:0,y1:0,x2:lx,y2:ly,dashed:true},{kind:'circle',cx:lx,cy:ly,r:.08,dashed:true},
+          {kind:'text',x:labelX,y:-.27,text:'实线：θ = '+fmt(state.theta)+'°',align:'start'},
+          {kind:'text',x:labelX,y:-.43,text:'虚线参考：θlin = '+fmt(state.thetaLinear)+'°',align:'start'},
+          {kind:'text',x:labelX,y:-.59,text:'L = 1.0 m · ω₀ = '+computeNaturalOmega(params).toFixed(3)+' rad/s',align:'start'}
+        ]};
+    }
     const primitives: DiagramPrimitive[] = [
       { kind: 'line', x1: -0.6, y1: 0, x2: 0.6, y2: 0, strokeWidth: 2 },
       { kind: 'line', x1: 0, y1: 0, x2: 0, y2: -L - 0.2, dashed: true },
