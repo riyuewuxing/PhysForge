@@ -167,8 +167,11 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#f472b6',labels:CanvasLabel[]=[];
-    // Scale classroom CSS ink for the physical generator modes, not for the independent waveforms or geometry.
-    const classroomBoost=isGeneratorLoad(p)?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
+    // Scale CSS ink for signed generator stock and exact synthetic classroom controls without changing graph geometry.
+    const stockSyntheticInk=p.turnsN===10&&p.magneticB===.5&&p.coilAreaS===.2&&p.freqHz===2&&p.loadR===10&&
+      ((p.waveform==='duty-square'&&p.dcOffsetV===0)||(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)||
+       (p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5));
+    const classroomBoost=isGeneratorLoad(p)||stockSyntheticInk?Math.round(16*(classroomMarkScale(v.width,v.height)-1)):0;
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{
       const q=m.toScreen(x,y),readable=font.replace(/([0-9]+)px/,(_m,n)=>String(Number(n)+classroomBoost)+'px');
       labels.push({id,x:q.x,y:q.y,text,color,font:readable});
@@ -223,7 +226,11 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
       for(const [q,c] of [[up,blue],[pp,rose]] as const){const pt=m.toScreen(q.x,q.y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,2*Math.PI);ctx.fill();}
       label('wave-title',mid,1.28,waveName[p.waveform]+(isGeneratorLoad(p)?' · 负载':' · 幅值按 NBSω 标定'),ink,'bold 14px sans-serif');
       const rectified=p.waveform==='half-wave'||p.waveform==='full-wave';
-      const voltageRange=rectified?'0–'+s.loadPeakAbsV.toFixed(1):'±'+us.toFixed(1);
+      const amplitude=Math.abs(s.uPeakV);
+      const voltageRange=rectified?'0–'+s.loadPeakAbsV.toFixed(1):
+        stockSyntheticInk&&p.waveform==='duty-square'?(p.dutyCycleD<=0?'0':p.dutyCycleD>=1?amplitude.toFixed(1):'0–'+amplitude.toFixed(1)):
+        stockSyntheticInk&&p.waveform==='dc-plus-sine'?(p.dcOffsetV-amplitude).toFixed(1).replace('-','−')+' 至 '+(p.dcOffsetV+amplitude).toFixed(1):
+        '±'+us.toFixed(1);
       label('wave-voltage',mid,1.02,'u / V · '+voltageRange+' · Urms='+s.uRmsV.toFixed(2),blue);
       const powerPeak=p.waveform==='half-wave'?s.loadPeakAbsV**2/Math.max(.1,p.loadR):ps;
       label('wave-power',mid,-.12,'p / W · 0–'+powerPeak.toFixed(1)+' · Pavg='+s.pAvgW.toFixed(2),rose);
