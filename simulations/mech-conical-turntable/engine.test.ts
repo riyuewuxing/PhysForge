@@ -51,6 +51,14 @@ describe('M07 mech-conical-turntable verification', () => {
     const balancedThreshold=mechConicalTurntablePlugin.formatFormulas?.(balancedState,balancedParams)?.find(formula=>formula.id==='critical-omegas')?.latex??'';
     expect(balancedThreshold).toContain('D=0');
     expect(balancedThreshold).toContain('无有限失稳阈值');
+    const breakoutPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-breakout');
+    expect(breakoutPreset).toBeDefined();
+    const breakoutParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,breakoutPreset!.params) as ConicalTurntableParams;
+    const breakoutState=createInitialState(breakoutParams);
+    const ledger=mechConicalTurntablePlugin.formatFormulas?.(breakoutState,breakoutParams)?.find(formula=>formula.id==='kinetic-ledger');
+    expect(ledger?.label).toBe('ΔK / (W_d−Q)（J）');
+    expect(ledger?.latex).toBe('K-K_0=W_d-Q');
+    expect(ledger?.substitutedLatex).toContain('\\;');
   });
   it('keeps stock omega values representable in the native range, including A-dominant 1.72', () => {
     const range=mechConicalTurntablePlugin.paramSchema.find(f=>f.key==='omega');
