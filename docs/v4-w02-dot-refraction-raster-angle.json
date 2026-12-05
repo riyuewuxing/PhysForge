@@ -50,13 +50,68 @@
     "interpretation": "Bending to the normal and shortening observed in actual raster, not exact continuum agreement or a whole-field steady-state claim."
   },
   "next": {
-    "stage": "9716dd5114308c40a72e5818db1fd881ab012c7d",
+    "stage": "c8f2519d7c76ee12d421c0d48ee1b651b48eff1d",
     "pending": [
       "Native continuous screen arrival and first true mean",
       "Real synchronized layers, formula, readouts and charts",
       "Stock offline controls and genuine print",
       "Narrow and wide/fullscreen visual acceptance"
     ],
-    "strictIncrement": 0
+    "strictIncrement": 0,
+    "visualRun": 47453882162
+  },
+  "nativeContinuity": {
+    "source": "895ce9c965ac2262fb21cc0f381fce1be6fd2bef",
+    "run": 47453669900,
+    "artifact": 15904585518,
+    "sha256": "8fb56f175a063a454916058ab9915f4edf40f3bfea60382fe49f76c4f9caa3ab",
+    "nativeWebmSHA256": "4575d53f308a679d2dcc16c913e05074d283171ddbeb1d4d91511957217c8130",
+    "actualFrameTraceSHA256": "2c323d74b3037df3693d28ffc16184e50d4b33214ef7ebb2241533539385b00d",
+    "nativeViewport": [
+      1280,
+      720
+    ],
+    "decodedFrames": 511,
+    "fieldPaints": 983,
+    "maxFieldGapSeconds": 0.05000000000000071,
+    "firstMean": {
+      "threshold": 15.693625534801145,
+      "observed": 15.695833333333333,
+      "actualN": 1
+    },
+    "pauseAndStep": true,
+    "noCodecErrors": true,
+    "red": "LIVE readout and chart lags max 133.333ms / 112.5ms. Holding final state is aligned, not a live pass.",
+    "priorRecorderFailure": {
+      "run": 47453379874,
+      "artifact": 15903167028,
+      "beforeBrowser": "playwright-locked ffmpeg binary not installed"
+    },
+    "liveCorrectionCandidate": "fca7291ff05533dd4d4d122395a8c7d752c3f150"
+  },
+  "nativeFilePrintRed": {
+    "source": "a07bcf555761340e00bc6f3c0db0ef929eac6b4e",
+    "run": 47453540524,
+    "artifact": 15902962627,
+    "sha256": "13712ff52cd9ecf41f235e959621efed57dcd401feeaf342d7f12be50770b665",
+    "originalFileSHA256": "01a93dd7ec1505d9aabcc8bc00df7a535813a582134ecf7c6b49485694cd717c",
+    "realFile": {
+      "bytes": 2162459,
+      "n": 253,
+      "relativeTime": 16.745833333333334,
+      "externalRequests": 0,
+      "reset": true
+    },
+    "print": {
+      "sha256": "6aeae155c4b25b7efb2a9388ef621e93a382a5418002338a25af3295eab39e74",
+      "trueContourSegments": 12656,
+      "actualProfilePoints": 118,
+      "actualInterfacePoints": 300
+    },
+    "actualVisualRed": [
+      "1024 Story fourth frame is visibly cropped by title and formula panel",
+      "1024 file after receiver starts: metadata sits on boundary/over adjacent notes and two displacement legend signs are pushed away",
+      "UHD actual 11px annotation text too small"
+    ]
   }
 }
