@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2.0",
+  "modelId": "mech-shm-resonance",
+  "title": "简谐振动、非线性单摆与受迫共振 (M11)",
+  "params": {
+    "mode": "damped-free",
+    "lengthL": 1,
+    "gravityG": 9.8,
+    "massM": 1,
+    "initialAngleDeg": 45,
+    "dampingGamma": 0.25,
+    "driveAccelAmp": 0,
+    "driveOmega": 3
+  },
+  "visibleLayers": [
+    "pendulum",
+    "referenceCircle",
+    "resonanceCurve"
+  ]
+}

@@ -1,0 +1,944 @@
+{
+  "source": "95669caccf7f38baea134e68d0c8f11199292dbf",
+  "base": "d8fa0e202561773359387b0a380b6a2f592f9e93",
+  "staged": "95cc00d7ad34806c2897b5a4f13da8948cf2b9ee",
+  "run": "47466505416",
+  "scope": "only exact damped arc/labels and actual stock file-origin after preserved root isolation repair; no live/Story/phase replay",
+  "reusedDirected": [
+    47119412706,
+    15727461890
+  ],
+  "reusedNative": [
+    47464359519,
+    15906934344
+  ],
+  "phases": [
+    {
+      "name": "scoped-true-svg-geometry-worksheet",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "errors": [],
+      "outside": [],
+      "start": {
+        "download": {
+          "name": "mech-shm-resonance-diagram.svg",
+          "file": "41-actual-damped-start-true-45-degree-worksheet.svg",
+          "bytes": 1481,
+          "sha256": "3a633dcd77fd351cc61ee43ce8d7baf85366ea58afe7febe8eed7408fd7a8795"
+        },
+        "native": {
+          "file": "41-actual-damped-start-true-45-degree-worksheet-native.png",
+          "bytes": 9483,
+          "sha256": "1ff52ca99af55b964e421197bddb846d6ca5a36a0b166b306ed73bfe40306bc2"
+        },
+        "ink": {
+          "text": [
+            {
+              "t": "实际摆角 θ = 45.000°",
+              "x": 458.2770080566406,
+              "y": 111,
+              "w": 134.15621948242188,
+              "h": 16
+            },
+            {
+              "t": "L = 1.0 m；ω₀ = 3.130 rad/s",
+              "x": 458.2770080566406,
+              "y": 144.49200439453125,
+              "w": 160.03121948242188,
+              "h": 15
+            }
+          ],
+          "lines": [
+            {
+              "p": [
+                217.538,
+                87.077,
+                394.769,
+                87.077
+              ],
+              "dash": null
+            },
+            {
+              "p": [
+                306.154,
+                87.077,
+                306.154,
+                264.308
+              ],
+              "dash": "5,4"
+            },
+            {
+              "p": [
+                306.154,
+                87.077,
+                410.588,
+                191.511
+              ],
+              "dash": null
+            }
+          ],
+          "arcs": [
+            "M 306.154 138.769 A 51.692 51.692 0 0 0 342.706 123.629"
+          ],
+          "circles": [
+            [
+              410.588,
+              191.511,
+              14.769
+            ]
+          ]
+        },
+        "state": {
+          "t": 0,
+          "mode": "damped-free",
+          "lengthL": 1,
+          "initialAngleDeg": 45,
+          "gravityG": 9.8,
+          "massM": 1,
+          "dampingGamma": 0.25,
+          "driveAccelAmp": 0,
+          "driveOmega": 3,
+          "thetaRad": 0.7853981633974483,
+          "thetaDeg": 45,
+          "omega": 0,
+          "thetaLinearRad": 0.7853981633974483,
+          "thetaLinearDeg": 45,
+          "kineticEnergy": 0,
+          "potentialEnergy": 2.870353544371834,
+          "mechanicalEnergy": 2.870353544371834,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "dissipationPowerW": 0,
+          "drivePowerW": 0,
+          "tensionN": 6.929646455628166,
+          "measuredPeriod": 0,
+          "w0": 3.1304951684997055
+        },
+        "proof": {
+          "shift": [
+            -13.846000000000004,
+            0
+          ],
+          "arcAngleRad": 0.7853981633974485,
+          "rodAngleRad": 0.7853981633974484,
+          "stateAngleRad": 0.7853981633974483,
+          "chordPx": 39.56347183956435,
+          "readableClearancePx": 32.9200080566406
+        }
+      },
+      "near": {
+        "download": {
+          "name": "mech-shm-resonance-diagram.svg",
+          "file": "42-actual-damped-near-crossing-true-small-angle-worksheet.svg",
+          "bytes": 1480,
+          "sha256": "4acebbbbb46568be106fc21b8d127ea6d8ad20867b90f6e8ee37ca22921686b1"
+        },
+        "native": {
+          "file": "42-actual-damped-near-crossing-true-small-angle-worksheet-native.png",
+          "bytes": 8774,
+          "sha256": "5a9684e33be00aa6f5e352bb008ea88a0744bc8463938bd416fde5beaeaa8896"
+        },
+        "ink": {
+          "text": [
+            {
+              "t": "实际摆角 θ = 0.090°",
+              "x": 458.2770080566406,
+              "y": 111,
+              "w": 126.65621948242188,
+              "h": 16
+            },
+            {
+              "t": "L = 1.0 m；ω₀ = 3.130 rad/s",
+              "x": 458.2770080566406,
+              "y": 144.49200439453125,
+              "w": 160.03121948242188,
+              "h": 15
+            }
+          ],
+          "lines": [
+            {
+              "p": [
+                217.538,
+                87.077,
+                394.769,
+                87.077
+              ],
+              "dash": null
+            },
+            {
+              "p": [
+                306.154,
+                87.077,
+                306.154,
+                264.308
+              ],
+              "dash": "5,4"
+            },
+            {
+              "p": [
+                306.154,
+                87.077,
+                306.386,
+                234.769
+              ],
+              "dash": null
+            }
+          ],
+          "arcs": [
+            "M 306.154 138.769 A 51.692 51.692 0 0 0 306.235 138.769"
+          ],
+          "circles": [
+            [
+              306.386,
+              234.769,
+              14.769
+            ]
+          ]
+        },
+        "state": {
+          "t": 0.5499999999999987,
+          "mode": "damped-free",
+          "lengthL": 1,
+          "initialAngleDeg": 45,
+          "gravityG": 9.8,
+          "massM": 1,
+          "dampingGamma": 0.25,
+          "driveAccelAmp": 0,
+          "driveOmega": 3,
+          "thetaRad": 0.0015740499988900342,
+          "thetaDeg": 0.09018642167897087,
+          "omega": -2.0944240944502215,
+          "thetaLinearRad": -0.04496840433633869,
+          "thetaLinearDeg": -2.5764997799099967,
+          "kineticEnergy": 2.193306143706815,
+          "potentialEnergy": 0.000012140401148852399,
+          "mechanicalEnergy": 2.193318284107964,
+          "heatLostJ": 0.6770352602950119,
+          "driveWorkJ": 0,
+          "energyResidual": 3.114175584073564e-11,
+          "dissipationPowerW": 2.193306143706815,
+          "drivePowerW": 0,
+          "tensionN": 14.186600147012483,
+          "measuredPeriod": 0,
+          "w0": 3.1304951684997055
+        },
+        "proof": {
+          "shift": [
+            -13.846000000000004,
+            0
+          ],
+          "arcAngleRad": 0.0015669723304214335,
+          "rodAngleRad": 0.001570835313884114,
+          "stateAngleRad": 0.0015740499988900342,
+          "chordPx": 0.08100000000001728,
+          "readableClearancePx": 137.1220080566406
+        }
+      },
+      "status": "WITNESS_RECORDED",
+      "input": [
+        [
+          "change",
+          "preset-select",
+          false
+        ],
+        [
+          "click",
+          "btn-export-studio",
+          true
+        ],
+        [
+          "click",
+          "tab-export-svg",
+          true
+        ],
+        [
+          "click",
+          "btn-download-svg",
+          true
+        ],
+        [
+          "click",
+          "btn-close-export-studio",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "keydown",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-step",
+          true
+        ],
+        [
+          "click",
+          "btn-export-studio",
+          true
+        ],
+        [
+          "click",
+          "tab-export-svg",
+          true
+        ],
+        [
+          "click",
+          "btn-download-svg",
+          true
+        ],
+        [
+          "click",
+          "btn-close-export-studio",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "true-file-after-exact-root-isolation-fix",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "errors": [],
+      "outside": [],
+      "file": {
+        "file": "damped-real-file.html",
+        "bytes": 2155513,
+        "sha256": "bd52738f66848d4b5b701e2ec84f8376b6c1a52c12eb7e57497d67c6c2d77eab",
+        "scene": "2134abb50a338fa68a848bb2ce293f3e6323e36537712456cd145076c6a93ae6"
+      },
+      "initial": {
+        "s": {
+          "t": 0,
+          "mode": "damped-free",
+          "lengthL": 1,
+          "initialAngleDeg": 45,
+          "gravityG": 9.8,
+          "massM": 1,
+          "dampingGamma": 0.25,
+          "driveAccelAmp": 0,
+          "driveOmega": 3,
+          "thetaRad": 0.7853981633974483,
+          "thetaDeg": 45,
+          "omega": 0,
+          "thetaLinearRad": 0.7853981633974483,
+          "thetaLinearDeg": 45,
+          "kineticEnergy": 0,
+          "potentialEnergy": 2.870353544371834,
+          "mechanicalEnergy": 2.870353544371834,
+          "heatLostJ": 0,
+          "driveWorkJ": 0,
+          "energyResidual": 0,
+          "dissipationPowerW": 0,
+          "drivePowerW": 0,
+          "tensionN": 6.929646455628166,
+          "measuredPeriod": 0,
+          "w0": 3.1304951684997055
+        },
+        "dom": 0,
+        "plot": null,
+        "n": null,
+        "channels": [
+          null,
+          null
+        ],
+        "plotCanvas": false,
+        "E": "2.870 J",
+        "Q": "0.000 J",
+        "W": null,
+        "omega": "0.000 rad/s",
+        "theta": "45.000 °",
+        "formulas": [
+          {
+            "a": [
+              "E+Q=E_0"
+            ],
+            "width": 273,
+            "scroll": 273
+          },
+          {
+            "a": [
+              "E=2.870,\\quad Q=0.000,\\quad W=0.000\\,\\mathrm J"
+            ],
+            "width": 273,
+            "scroll": 273
+          }
+        ],
+        "boxes": {
+          "fullscreen-title": null,
+          "fullscreen-formula": null,
+          "fullscreen-controls": null,
+          "story-hud": null
+        },
+        "original": {
+          "file": "43-actual-file-origin-damped-start.png",
+          "bytes": 121910,
+          "sha256": "553472288968f2503f57ff910dd2fb72c5caca58b8fa0affb4437a58315799b4"
+        }
+      },
+      "open": {
+        "s": {
+          "t": 0.1999999999999999,
+          "mode": "damped-free",
+          "lengthL": 1,
+          "initialAngleDeg": 45,
+          "gravityG": 9.8,
+          "massM": 1,
+          "dampingGamma": 0.25,
+          "driveAccelAmp": 0,
+          "driveOmega": 3,
+          "thetaRad": 0.6544390108489029,
+          "thetaDeg": 37.49659327035843,
+          "omega": -1.2565025444482367,
+          "thetaLinearRad": 0.641235541855907,
+          "thetaLinearDeg": 36.74009022212792,
+          "kineticEnergy": 0.7893993221024466,
+          "potentialEnergy": 2.02478255679474,
+          "mechanicalEnergy": 2.8141818788971866,
+          "heatLostJ": 0.056171665472865735,
+          "driveWorkJ": 0,
+          "energyResidual": 1.7816859099184512e-12,
+          "dissipationPowerW": 0.7893993221024466,
+          "drivePowerW": 0,
+          "tensionN": 9.354016087410153,
+          "measuredPeriod": 0,
+          "w0": 3.1304951684997055
+        },
+        "dom": 0.2000000000000002,
+        "plot": null,
+        "n": null,
+        "channels": [
+          null,
+          null
+        ],
+        "plotCanvas": false,
+        "E": "2.814 J",
+        "Q": "0.056 J",
+        "W": null,
+        "omega": "-1.257 rad/s",
+        "theta": "37.497 °",
+        "formulas": [
+          {
+            "a": [
+              "E+Q=E_0"
+            ],
+            "width": 273,
+            "scroll": 273
+          },
+          {
+            "a": [
+              "E=2.814,\\quad Q=0.056,\\quad W=0.000\\,\\mathrm J"
+            ],
+            "width": 273,
+            "scroll": 273
+          }
+        ],
+        "boxes": {
+          "fullscreen-title": null,
+          "fullscreen-formula": null,
+          "fullscreen-controls": null,
+          "story-hud": null
+        },
+        "original": {
+          "file": "44-actual-file-origin-heat-increases-no-drive.png",
+          "bytes": 129741,
+          "sha256": "2c24a3760b9c8746305eead559be6726bc9836bbff0f7dc010107d8c9f46b5ad"
+        }
+      },
+      "reset": {
+        "t": 0,
+        "mode": "damped-free",
+        "lengthL": 1,
+        "initialAngleDeg": 45,
+        "gravityG": 9.8,
+        "massM": 1,
+        "dampingGamma": 0.25,
+        "driveAccelAmp": 0,
+        "driveOmega": 3,
+        "thetaRad": 0.7853981633974483,
+        "thetaDeg": 45,
+        "omega": 0,
+        "thetaLinearRad": 0.7853981633974483,
+        "thetaLinearDeg": 45,
+        "kineticEnergy": 0,
+        "potentialEnergy": 2.870353544371834,
+        "mechanicalEnergy": 2.870353544371834,
+        "heatLostJ": 0,
+        "driveWorkJ": 0,
+        "energyResidual": 0,
+        "dissipationPowerW": 0,
+        "drivePowerW": 0,
+        "tensionN": 6.929646455628166,
+        "measuredPeriod": 0,
+        "w0": 3.1304951684997055
+      },
+      "status": "WITNESS_RECORDED",
+      "input": [
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "keydown",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ],
+        [
+          "click",
+          "singlefile-shell",
+          true
+        ]
+      ]
+    }
+  ],
+  "holds": [],
+  "blobs": {
+    "apps/web/src/components/RightControlPanel.tsx": "e51c499d958129e4ed2a994c936a895b1e42509f",
+    "apps/singlefile-exporter/src/SingleFileApp.tsx": "358ee9a48874dc8ee5ce5271daa6a68259b26892",
+    "simulations/mech-spring-separation/classroomCompression.ts": "46d33b6f781990c8d23dbfd14c3d2b3f179924c2",
+    "simulations/mech-shm-resonance/engine.ts": "716bf8e8ee0c98ee42a2ca418c539185c7780699",
+    "simulations/mech-shm-resonance/plugin.ts": "ddaa3496fcd103ba637a8a31251687a12c82a9b2",
+    "simulations/mech-shm-resonance/presets.ts": "a8cd62d11ea7a31cc1c644fda5d01702c74907c4"
+  },
+  "dist": {
+    "files": 646,
+    "manifest": "7cec72c91e21e62f46b3aaab96054267e286f97c8d16a282981ee10a514135dc",
+    "index": "f2ccf68c6a8c1ca2db8d3a366840b4f1dc046db069005158d6a94f1e2fc0cef3"
+  },
+  "browser": "158.0.8127.88",
+  "status": "WITNESSES_READY_FOR_READBACK_NOT_STRICT"
+}
