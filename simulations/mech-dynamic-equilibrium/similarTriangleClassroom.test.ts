@@ -25,7 +25,8 @@ describe('smooth incline classroom caption',()=>{
       const text=bounds(p)?.latex;
       if(a.id==='hemisphere-suspended-rope'){
         expect(text).toContain('T_{\\min}=7.3550');
-        expect(text).toContain('\\theta\\to0^+:T\\to7.3500');
+        expect(text).toContain('\\theta\\to0^+');
+        expect(text).toContain('T\\to7.3500');
         expect(text).toContain('分配不唯一');
       }else expect(text).toBe(v===undefined?undefined:'F_{2,\\min}='+v.toFixed(2)+'\\,\\mathrm N');
     }

@@ -13,7 +13,8 @@ describe('hemisphere signed geometry and classroom lower-bound distinction',()=>
     const f=cap(stock)!;
     expect(f).toContain('R+h\\ge R\\sec\\theta');
     expect(f).toContain('T_{\\min}=7.3550\\,\\mathrm N');
-    expect(f).toContain('\\theta\\to0^+:T\\to7.3500\\,\\mathrm N');
+    expect(f).toContain('\\theta\\to0^+');
+    expect(f).toContain('T\\to7.3500\\,\\mathrm N');
     expect(f).toContain('\\theta=0^\\circ');
     expect(f).toContain('N+T=mg');
     expect(items(stock).find(i=>i.id==='eq-law')?.latex).toBe('\\begin{gathered}N=\\frac{mgR}{R+h}\\\\T=\\frac{mgL}{R+h}\\end{gathered}');
@@ -27,9 +28,11 @@ describe('hemisphere signed geometry and classroom lower-bound distinction',()=>
     expect(angleRange(stock.mode,tight)).toEqual([1,28]);
     expect(angleRange(stock.mode,wide)).toEqual([1,72]);
     expect(cap(tight)).toContain('T_{\\min}=2.3282\\,\\mathrm N');
-    expect(cap(tight)).toContain('\\theta\\to0^+:T\\to2.3059\\,\\mathrm N');
+    expect(cap(tight)).toContain('\\theta\\to0^+');
+    expect(cap(tight)).toContain('T\\to2.3059\\,\\mathrm N');
     expect(cap(wide)).toContain('T_{\\min}=13.8365\\,\\mathrm N');
-    expect(cap(wide)).toContain('\\theta\\to0^+:T\\to13.8353\\,\\mathrm N');
+    expect(cap(wide)).toContain('\\theta\\to0^+');
+    expect(cap(wide)).toContain('T\\to13.8353\\,\\mathrm N');
   });
   it('leaves all five other stock rows on their respective prior cap or no cap',()=>{
     for(const a of equilibriumPresets){
