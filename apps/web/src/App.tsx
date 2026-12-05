@@ -31,13 +31,18 @@ import type { StoryCameraCapture } from './presentation/storyCamera.js';
 import { SimulationStage, type RecordedTelemetryFrame, type StoryNavigation } from './components/SimulationStage.js';
 import { LeftCatalogSidebar } from './components/LeftCatalogSidebar.js';
 import { RightControlPanel } from './components/RightControlPanel.js';
-import { TeachingPackDrawer } from './components/TeachingPackDrawer.js';
 import type { MeasureToolKind } from './stage/RulerToolboxOverlay.js';
 import { KatexFormulaCard, StageFormulaReadouts } from './components/KatexFormulaCard.js';
 import { buildPresenterWindowUrl, PresenterSyncBridge, commandMatchesStage, type StageSnapshotPayload } from './presentation/presenterSync.js';
 
 const LazyExcalidrawOverlay = React.lazy(() =>
   import('./components/ExcalidrawOverlay.js').then((m) => ({ default: m.ExcalidrawOverlay }))
+);
+
+// Teaching packs contain eager JSON imports, but are only needed when the
+// teacher opens the drawer. Preserve the full offline pack in the PWA cache.
+const LazyTeachingPackDrawer = React.lazy(() =>
+  import('./components/TeachingPackDrawer.js').then((m) => ({ default: m.TeachingPackDrawer }))
 );
 
 const LazyAnalysisLabDrawer = React.lazy(() =>
@@ -992,7 +997,8 @@ const ClassroomApp: React.FC = () => {
       </main>
 
       {teachingPackOpen && (
-        <TeachingPackDrawer
+        <Suspense fallback={<div role="status" className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/70 text-sky-300 font-semibold">正在按需加载教研导学案...</div>}>
+        <LazyTeachingPackDrawer
           modelId={plugin.meta.id}
           onLoadPreset={(presetId, enablePoeMask) => {
             store.applyPreset(presetId);
@@ -1004,6 +1010,7 @@ const ClassroomApp: React.FC = () => {
           }}
           onClose={() => setTeachingPackOpen(false)}
         />
+        </Suspense>
       )}
 
       {analysisLabOpen && (
