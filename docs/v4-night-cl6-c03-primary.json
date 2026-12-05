@@ -1,0 +1,178 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "C03",
+  "provenance": {
+    "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+    "audit_sha": "1c7ca29accf95b4f0bccb7376683cfb0730d761a",
+    "run_id": 47539473835,
+    "job_id": 145734261435,
+    "repository": "riyuewuxing/PhysForge",
+    "runner": "public ubuntu-latest",
+    "archive_id": 15941101589,
+    "archive_zip_sha256": "b6239dcaf33e60c8b3a2a67628dd30e18595a18e87ef1487796aa75438b8a9b3",
+    "archive_size": 24102451,
+    "report_sha256": "adc2942f16a05bd9059575945cf40156820a88023384be449807c6bf287fa4d3"
+  },
+  "observed": {
+    "rows": 14,
+    "original_pngs": 36,
+    "primary_job_conclusion": "FAILURE",
+    "verified_subresults": [
+      {
+        "preset": "tdse-sub-barrier-tunneling",
+        "control": {
+          "key": "waveMomentumK0",
+          "before": 2,
+          "requested": 2.1,
+          "renderBefore": 2,
+          "renderChanged": 2.1,
+          "renderRestored": 2
+        },
+        "dynamic": {
+          "sampleCount": 550,
+          "modelTime": [
+            0,
+            18.27916666666595
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null,
+          "occupations": {
+            "atStart": {
+              "t": 0,
+              "totalNorm": 0.9999999999999994,
+              "normDrift": 5.551115123125783e-16,
+              "reflectionProb": 0.99999996300855,
+              "transmissionProb": 2.171989800923278e-9,
+              "middleProb": 3.4819460017326076e-8,
+              "energyExpectation": 1.9858804446438632,
+              "energyDrift": 0,
+              "boundaryProb": 1.561495312330719e-17,
+              "maxBoundaryProb": 1.561495312330719e-17
+            },
+            "atEnd": {
+              "t": 18.27916666666595,
+              "totalNorm": 1.0000000000015445,
+              "normDrift": 1.5445422718585178e-12,
+              "reflectionProb": 0.8713097602644947,
+              "transmissionProb": 0.12868319961841784,
+              "middleProb": 0.000007040118632301644,
+              "energyExpectation": 1.985880444646927,
+              "energyDrift": 3.063771458755582e-12,
+              "boundaryProb": 5.8215563437997014e-9,
+              "maxBoundaryProb": 5.8215563437997014e-9
+            },
+            "meaning": "finite-region occupation, not asymptotic transmission or resonance"
+          }
+        },
+        "svg_sha256": "f73b6f5eead67934813aa82528fe43b7b2020d686aa040a65ea6321be53228d9"
+      },
+      {
+        "preset": "tdse-double-barrier-resonance",
+        "control": {
+          "key": "waveMomentumK0",
+          "before": 2,
+          "requested": 2.1,
+          "renderBefore": 2,
+          "renderChanged": 2.1,
+          "renderRestored": 2
+        },
+        "dynamic": {
+          "sampleCount": 562,
+          "modelTime": [
+            0,
+            18.112499999999294
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null,
+          "occupations": {
+            "atStart": {
+              "t": 0,
+              "totalNorm": 0.9999999999999994,
+              "normDrift": 5.551115123125783e-16,
+              "reflectionProb": 0.9999987517438248,
+              "transmissionProb": 3.008043751600924e-11,
+              "middleProb": 0.0000012482260947493592,
+              "energyExpectation": 1.9858827657845888,
+              "energyDrift": 0,
+              "boundaryProb": 1.561495312330719e-17,
+              "maxBoundaryProb": 1.561495312330719e-17
+            },
+            "atEnd": {
+              "t": 18.112499999999294,
+              "totalNorm": 1.0000000000014773,
+              "normDrift": 1.4772627565662333e-12,
+              "reflectionProb": 0.7009018951181225,
+              "transmissionProb": 0.1580085276246769,
+              "middleProb": 0.14108957725867854,
+              "energyExpectation": 1.9858827657875306,
+              "energyDrift": 2.94186897065174e-12,
+              "boundaryProb": 1.2788330005874844e-7,
+              "maxBoundaryProb": 1.2788330005874844e-7
+            },
+            "meaning": "finite-region occupation, not asymptotic transmission or resonance"
+          }
+        },
+        "svg_sha256": "7b91ac99352c641291202a0c032f2176eac0674637507732d5db5cf889037a95"
+      },
+      {
+        "preset": "minkowski-lorentz-twins",
+        "control": {
+          "key": "lorentzBeta",
+          "before": 0.6,
+          "requested": 0.65,
+          "renderBefore": 0.6,
+          "renderChanged": 0.65,
+          "renderRestored": 0.6
+        },
+        "dynamic": {
+          "status": "STATIC",
+          "playDisabled": true,
+          "transportLabel": "运行",
+          "restoredTime": 0
+        },
+        "svg_sha256": "6c1c8ea8bbbc7ee59c0f916db80830506b65cce63b5a7354d828d251cbd8f11e"
+      }
+    ],
+    "extras": [
+      {
+        "id": "story",
+        "status": "SCOPED_STOCK_DECK_OBSERVED",
+        "beats": [
+          "tdse-sub-barrier-tunneling",
+          "tdse-double-barrier-resonance",
+          "minkowski-lorentz-twins"
+        ],
+        "checks": {
+          "page": [],
+          "response": [],
+          "external": []
+        }
+      },
+      {
+        "id": "offline",
+        "status": "SCOPED_FILE_PLAY_PAUSE_RESET_NO_HTTP",
+        "html": {
+          "file": "tdse-double-barrier-resonance-file.html",
+          "sha256": "765ce01be11a7af86c9f5e7b7ace06ab0139289a80daa0564606754794eff4ce",
+          "bytes": 2153777
+        },
+        "paused": {
+          "time": 0.5124999999999994,
+          "photo": "tdse-double-barrier-resonance-file-paused.png"
+        },
+        "checks": {
+          "page": [],
+          "response": [],
+          "external": []
+        }
+      }
+    ],
+    "scope_exclusions": []
+  },
+  "limitations": [
+    "Primary audit was red; each geometry-dependent row hit a faulty instrumentation prerequisite. Full-surface fillRect starts the actual render, not clearRect. Product unchanged.",
+    "The media files are stored as original Actions artifacts; ffprobe was actually unavailable on the first runner, and member hashes/decoded frame count are pending independent re-read. Do not treat existence of a WebM as verified full decode.",
+    "Formula-tail, actual visual occupancy and label overlap are not signed; no strict ledger updates."
+  ],
+  "next": "Reuse the raw videos, traces, offline files and SVGs; independently verify archive hash and member hashes, inspect raws and capture only missing geometry/KaTeX evidence on the same CL1 dist."
+}

@@ -1,0 +1,131 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "C02",
+  "provenance": {
+    "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+    "audit_sha": "1c7ca29accf95b4f0bccb7376683cfb0730d761a",
+    "run_id": 47539473835,
+    "job_id": 145734261215,
+    "repository": "riyuewuxing/PhysForge",
+    "runner": "public ubuntu-latest",
+    "archive_id": 15940827863,
+    "archive_zip_sha256": "0259436ce7b409eda0339e9eaaafc684e817de6fe5126c3303207cf324baad0c",
+    "archive_size": 20899487,
+    "report_sha256": "246837053744193525d8f97631fe0b4bcfa5f8631b05d2cbf6cb1b2bd80b8939"
+  },
+  "observed": {
+    "rows": 13,
+    "original_pngs": 35,
+    "primary_job_conclusion": "FAILURE",
+    "verified_subresults": [
+      {
+        "preset": "chaos-double-pendulum",
+        "control": {
+          "key": "theta1Deg",
+          "before": 135,
+          "requested": 140,
+          "renderBefore": 135,
+          "renderChanged": 140,
+          "renderRestored": 135
+        },
+        "dynamic": {
+          "sampleCount": 257,
+          "modelTime": [
+            0,
+            7.712499999999882
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null,
+          "sectionPoints": 1,
+          "chaos": "finite observation; no Lyapunov estimate"
+        },
+        "svg_sha256": "9c058d00c3b1150bd73bc54330e4d64ee441013f2b43e8f0f6e138ac1fb06d23"
+      },
+      {
+        "preset": "coupled-normal-modes-beat",
+        "control": {
+          "key": "springKw",
+          "before": 25,
+          "requested": 30,
+          "renderBefore": 25,
+          "renderChanged": 30,
+          "renderRestored": 25
+        },
+        "dynamic": {
+          "sampleCount": 155,
+          "modelTime": [
+            0,
+            3.9458333333334243
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null,
+          "beatPeriodS": 3.6782407461071136
+        },
+        "svg_sha256": "5b588ea743cf6b669c462f85ac4e9022e8d1bb50d14ee9de3b1dee5486c55f78"
+      },
+      {
+        "preset": "coriolis-rotating-disk",
+        "control": {
+          "key": "diskOmegaRadps",
+          "before": 1.2,
+          "requested": 1.4,
+          "renderBefore": 1.2,
+          "renderChanged": 1.4,
+          "renderRestored": 1.2
+        },
+        "dynamic": {
+          "sampleCount": 209,
+          "modelTime": [
+            0,
+            5.429166666666679
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null,
+          "fullTurnS": 5.235987755982989
+        },
+        "svg_sha256": "f1fd5c24e0221751bd705b0a1b7797b274e6e5e7f6177f132669035b6d6710ca"
+      }
+    ],
+    "extras": [
+      {
+        "id": "story",
+        "status": "SCOPED_STOCK_DECK_OBSERVED",
+        "beats": [
+          "chaos-double-pendulum",
+          "coupled-normal-modes-beat",
+          "coriolis-rotating-disk"
+        ],
+        "checks": {
+          "page": [],
+          "response": [],
+          "external": []
+        }
+      },
+      {
+        "id": "offline",
+        "status": "SCOPED_FILE_PLAY_PAUSE_RESET_NO_HTTP",
+        "html": {
+          "file": "coriolis-rotating-disk-file.html",
+          "sha256": "6c6241c7a7cfae938e9f142f53d010338bf5c0f280ca4525ed610f3682d7acb8",
+          "bytes": 2161284
+        },
+        "paused": {
+          "time": 0.49999999999999944,
+          "photo": "coriolis-rotating-disk-file-paused.png"
+        },
+        "checks": {
+          "page": [],
+          "response": [],
+          "external": []
+        }
+      }
+    ],
+    "scope_exclusions": []
+  },
+  "limitations": [
+    "Primary audit was red; each geometry-dependent row hit a faulty instrumentation prerequisite. Full-surface fillRect starts the actual render, not clearRect. Product unchanged.",
+    "The media files are stored as original Actions artifacts; ffprobe was actually unavailable on the first runner, and member hashes/decoded frame count are pending independent re-read. Do not treat existence of a WebM as verified full decode.",
+    "Formula-tail, actual visual occupancy and label overlap are not signed; no strict ledger updates."
+  ],
+  "next": "Reuse the raw videos, traces, offline files and SVGs; independently verify archive hash and member hashes, inspect raws and capture only missing geometry/KaTeX evidence on the same CL1 dist."
+}

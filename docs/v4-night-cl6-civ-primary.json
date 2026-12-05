@@ -1,0 +1,143 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "CIV",
+  "provenance": {
+    "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+    "audit_sha": "1c7ca29accf95b4f0bccb7376683cfb0730d761a",
+    "run_id": 47539473835,
+    "job_id": 145734261411,
+    "repository": "riyuewuxing/PhysForge",
+    "runner": "public ubuntu-latest",
+    "archive_id": 15940388200,
+    "archive_zip_sha256": "67264a72a079b3a4d78026c885e76b9809f5de20ec641aa5016d7eecc889de41",
+    "archive_size": 12068582,
+    "report_sha256": "d14d94b01988da478e47e951f90e9ff2156872e782eae364726a2e85d350af24"
+  },
+  "observed": {
+    "rows": 10,
+    "original_pngs": 22,
+    "primary_job_conclusion": "FAILURE",
+    "verified_subresults": [
+      {
+        "preset": "ev-pure-em-regen-brake",
+        "control": {
+          "key": "v0Mps",
+          "before": 25,
+          "requested": 26,
+          "renderBefore": 25,
+          "renderChanged": 26,
+          "renderRestored": 25
+        },
+        "dynamic": {
+          "sampleCount": 335,
+          "modelTime": [
+            0,
+            8.162499999999858
+          ],
+          "maxGap": 0.050000000000000044,
+          "boundary": null
+        },
+        "svg_sha256": "0e774f191864ae1c3a9b921fb6d02cd764ef89c78eb03dbf903ec9784de05da7"
+      },
+      {
+        "preset": "ev-blended-regen-mech",
+        "control": {
+          "key": "v0Mps",
+          "before": 20,
+          "requested": 21,
+          "renderBefore": 20,
+          "renderChanged": 21,
+          "renderRestored": 20
+        },
+        "dynamic": {
+          "sampleCount": 378,
+          "modelTime": [
+            0,
+            7.229166666666576
+          ],
+          "maxGap": 0.03750000000000009,
+          "boundary": {
+            "before": {
+              "mode": "regen-brake",
+              "v0Mps": 20,
+              "loadResOhm": 0.32,
+              "mechBrakeN": 1200,
+              "aeroDragCoeff": 0.35,
+              "outerTime": 6.16249999999997,
+              "energyInitialKj": 240,
+              "energyJouleKj": 37.43948089132024,
+              "energyDragMechKj": 52.80258813296917,
+              "loadTransferFraction": 0.6239913481886706,
+              "t": 6.16249999999997,
+              "x": 42.06861797213464,
+              "v": 0.0035143585349516207,
+              "currentA": 0.10982370421723815,
+              "energyKineticKj": 0.000007410429547312381,
+              "energyRegenKj": 149.75792356528095,
+              "ledgerResidualJ": 1.1641532182693481e-10,
+              "wallMs": 6204.29999999993
+            },
+            "at": {
+              "mode": "regen-brake",
+              "v0Mps": 20,
+              "loadResOhm": 0.32,
+              "mechBrakeN": 1200,
+              "aeroDragCoeff": 0.35,
+              "outerTime": 6.179166666666636,
+              "energyInitialKj": 240,
+              "energyJouleKj": 37.439480892449595,
+              "energyDragMechKj": 52.80259553775188,
+              "loadTransferFraction": 0.6239913482074932,
+              "t": 6.179166666666636,
+              "x": 42.0686241427869,
+              "v": 0,
+              "currentA": 0,
+              "energyKineticKj": 0,
+              "energyRegenKj": 149.75792356979838,
+              "ledgerResidualJ": 1.4551915228366852e-10,
+              "wallMs": 6220.99999999993
+            },
+            "after": {
+              "mode": "regen-brake",
+              "v0Mps": 20,
+              "loadResOhm": 0.32,
+              "mechBrakeN": 1200,
+              "aeroDragCoeff": 0.35,
+              "outerTime": 7.229166666666576,
+              "energyInitialKj": 240,
+              "energyJouleKj": 37.439480892449595,
+              "energyDragMechKj": 52.80259553775188,
+              "loadTransferFraction": 0.6239913482074932,
+              "t": 7.229166666666576,
+              "x": 42.0686241427869,
+              "v": 0,
+              "currentA": 0,
+              "energyKineticKj": 0,
+              "energyRegenKj": 149.75792356979838,
+              "ledgerResidualJ": 1.4551915228366852e-10,
+              "wallMs": 7509
+            }
+          }
+        },
+        "svg_sha256": "65ec676e71acab4fca94519d2c5fecfdeb18d01df909bf3256a6e077eb6dd768"
+      }
+    ],
+    "extras": [],
+    "scope_exclusions": [
+      [
+        "story",
+        "OUT_OF_SCOPE_MIXED_DECK"
+      ],
+      [
+        "offline",
+        "OUT_OF_SCOPE_MIXED_EXECUTABLE"
+      ]
+    ]
+  },
+  "limitations": [
+    "Primary audit was red; each geometry-dependent row hit a faulty instrumentation prerequisite. Full-surface fillRect starts the actual render, not clearRect. Product unchanged.",
+    "The media files are stored as original Actions artifacts; ffprobe was actually unavailable on the first runner, and member hashes/decoded frame count are pending independent re-read. Do not treat existence of a WebM as verified full decode.",
+    "Formula-tail, actual visual occupancy and label overlap are not signed; no strict ledger updates."
+  ],
+  "next": "Reuse the raw videos, traces, offline files and SVGs; independently verify archive hash and member hashes, inspect raws and capture only missing geometry/KaTeX evidence on the same CL1 dist."
+}

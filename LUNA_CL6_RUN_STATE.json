@@ -4,7 +4,7 @@
   "branch": "assist/v4-dot-overnight-cl6-teaching",
   "task_id": "PF-V4-NIGHT-CL6-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T16:00:34.941Z",
+  "updated_at_utc": "2026-12-05T16:04:39.076Z",
   "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "product_state": "UNVERIFIED_SHARED_CANDIDATE",
   "last_evidence": [
@@ -13,6 +13,42 @@
       "run_id": 47538721018,
       "artifact_id": 15940551496,
       "zip_sha256": "75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24"
+    },
+    {
+      "scope": "C02",
+      "run_id": 47539473835,
+      "job_id": 145734261215,
+      "artifact_id": 15940827863,
+      "archive_zip_sha256": "0259436ce7b409eda0339e9eaaafc684e817de6fe5126c3303207cf324baad0c",
+      "receipt": "docs/v4-night-cl6-c02-primary.json",
+      "conclusion": "red_primary_audit_valid_subresults"
+    },
+    {
+      "scope": "CIV",
+      "run_id": 47539473835,
+      "job_id": 145734261411,
+      "artifact_id": 15940388200,
+      "archive_zip_sha256": "67264a72a079b3a4d78026c885e76b9809f5de20ec641aa5016d7eecc889de41",
+      "receipt": "docs/v4-night-cl6-civ-primary.json",
+      "conclusion": "red_primary_audit_valid_subresults"
+    },
+    {
+      "scope": "C03",
+      "run_id": 47539473835,
+      "job_id": 145734261435,
+      "artifact_id": 15941101589,
+      "archive_zip_sha256": "b6239dcaf33e60c8b3a2a67628dd30e18595a18e87ef1487796aa75438b8a9b3",
+      "receipt": "docs/v4-night-cl6-c03-primary.json",
+      "conclusion": "red_primary_audit_valid_subresults"
+    },
+    {
+      "scope": "B5",
+      "run_id": 47539473835,
+      "job_id": 145734261441,
+      "artifact_id": 15940827818,
+      "archive_zip_sha256": "4683dc05d226483dee82fc27ad1f9885b4e5cd9c6fa96cbc497b8248c362f1f1",
+      "receipt": "docs/v4-night-cl6-b5-primary.json",
+      "conclusion": "red_primary_audit_valid_subresults"
     }
   ],
   "completed": [],
@@ -37,9 +73,9 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Run the branch-specific exact-dist browser evidence matrix on public ubuntu-latest. Preserve raw captures and failure reports per model; four scoped jobs, no product rebuild.",
+  "next_action": "Correct probe-only paint boundary, independently read four primary evidence ZIPs and verify member bytes/VP8 decoding; capture missing geometry/KaTeX only. Do not repeat previous scientific traces, SVG downloads, or standalone builds.",
   "watchdog": {
-    "check_after_utc": "2026-12-05T16:11:34.941Z",
-    "on_dependency_or_queue_delay": "check actual job; keep failures, retry only a known independent harness issue at most once per class; no quota-resume automation"
+    "check_after_utc": "2026-12-05T16:16:39.076Z",
+    "on_dependency_or_queue_delay": "retain primary evidence and exact failures; do not restart whole matrices for isolated gaps"
   }
 }

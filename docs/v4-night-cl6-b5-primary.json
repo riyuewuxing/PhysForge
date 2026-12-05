@@ -1,0 +1,152 @@
+{
+  "task_id": "PF-V4-NIGHT-CL6-20261205",
+  "scope": "B5",
+  "provenance": {
+    "product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+    "audit_sha": "1c7ca29accf95b4f0bccb7376683cfb0730d761a",
+    "run_id": 47539473835,
+    "job_id": 145734261441,
+    "repository": "riyuewuxing/PhysForge",
+    "runner": "public ubuntu-latest",
+    "archive_id": 15940827818,
+    "archive_zip_sha256": "4683dc05d226483dee82fc27ad1f9885b4e5cd9c6fa96cbc497b8248c362f1f1",
+    "archive_size": 22216477,
+    "report_sha256": "060fe98da51a2ac79c7db6db261d683be888734b09861db42a11f29e27cea90a"
+  },
+  "observed": {
+    "rows": 16,
+    "original_pngs": 44,
+    "primary_job_conclusion": "FAILURE",
+    "verified_subresults": [
+      {
+        "preset": "harmonic-undamped",
+        "control": {
+          "key": "initialPos",
+          "before": 1.5,
+          "requested": 1.6,
+          "renderBefore": 1.5,
+          "renderChanged": 1.6,
+          "renderRestored": 1.5
+        },
+        "dynamic": {
+          "sampleCount": 58,
+          "modelTime": [
+            0,
+            1.9458333333333278
+          ],
+          "maxGap": 0.04999999999999982,
+          "boundary": null,
+          "harmonicPeriodS": 1.5707963267948966
+        },
+        "svg_sha256": "715b6e299a10fcd4fe0073ac639a68d52e5efc081221f942035b534e09eb8a8b"
+      },
+      {
+        "preset": "nonlinear-duffing-expr",
+        "control": {
+          "key": "initialPos",
+          "before": 1,
+          "requested": 1.1,
+          "renderBefore": 1,
+          "renderChanged": 1.1,
+          "renderRestored": 1
+        },
+        "dynamic": {
+          "sampleCount": 137,
+          "modelTime": [
+            0,
+            5.029166666666701
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null,
+          "forcedOracle": "visible excursion only; independent differential checks in historical B5 receipt"
+        },
+        "svg_sha256": "1825c8ecf553df58b85ad4a7b5da5c02c397fe7ea137db0bbf6a0355abc88e47"
+      },
+      {
+        "preset": "kepler-elliptical-orbit",
+        "control": {
+          "key": "initialPos",
+          "before": 1.4,
+          "requested": 1.5,
+          "renderBefore": 1.4,
+          "renderChanged": 1.5,
+          "renderRestored": 1.4
+        },
+        "dynamic": {
+          "sampleCount": 98,
+          "modelTime": [
+            0,
+            3.329166666666727
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null
+        },
+        "svg_sha256": "3a9c156303c6a31826b3fe3dc444d5658b1cf07928a65528df48583822cba68d"
+      },
+      {
+        "preset": "lagrangian-driven-pendulum",
+        "control": {
+          "key": "initialPos",
+          "before": 1.1,
+          "requested": 1.2,
+          "renderBefore": 1.1,
+          "renderChanged": 1.2,
+          "renderRestored": 1.1
+        },
+        "dynamic": {
+          "sampleCount": 127,
+          "modelTime": [
+            0,
+            4.662500000000056
+          ],
+          "maxGap": 0.05000000000000249,
+          "boundary": null,
+          "forcedOracle": "visible excursion only; independent differential checks in historical B5 receipt"
+        },
+        "svg_sha256": "fb36418901b9cc0477215470b0ce6e4b2512ddd661732db1dc1610dea9eecc97"
+      }
+    ],
+    "extras": [
+      {
+        "id": "story",
+        "status": "SCOPED_STOCK_DECK_OBSERVED",
+        "beats": [
+          "harmonic-undamped",
+          "nonlinear-duffing-expr",
+          "kepler-elliptical-orbit",
+          "lagrangian-driven-pendulum"
+        ],
+        "checks": {
+          "page": [],
+          "response": [],
+          "external": []
+        }
+      },
+      {
+        "id": "offline",
+        "status": "SCOPED_FILE_PLAY_PAUSE_RESET_NO_HTTP",
+        "html": {
+          "file": "nonlinear-duffing-expr-file.html",
+          "sha256": "c2adff7634bdf62110b10278bb81dc5426476965e6a286109700d9b23efd8cf1",
+          "bytes": 2160205
+        },
+        "paused": {
+          "time": 0.5124999999999994,
+          "photo": "nonlinear-duffing-expr-file-paused.png"
+        },
+        "checks": {
+          "page": [],
+          "response": [],
+          "external": []
+        }
+      }
+    ],
+    "scope_exclusions": []
+  },
+  "limitations": [
+    "Primary audit was red; each geometry-dependent row hit a faulty instrumentation prerequisite. Full-surface fillRect starts the actual render, not clearRect. Product unchanged.",
+    "The media files are stored as original Actions artifacts; ffprobe was actually unavailable on the first runner, and member hashes/decoded frame count are pending independent re-read. Do not treat existence of a WebM as verified full decode.",
+    "Formula-tail, actual visual occupancy and label overlap are not signed; no strict ledger updates."
+  ],
+  "next": "Reuse the raw videos, traces, offline files and SVGs; independently verify archive hash and member hashes, inspect raws and capture only missing geometry/KaTeX evidence on the same CL1 dist."
+}

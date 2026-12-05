@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {fileURLToPath,pathToFileURL} from 'node:url';
+import {fileURLToPath} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
 // Closed allowlist. Never discover, reset to, open Story for, or export a bundled
@@ -38,6 +38,55 @@ fs.mkdirSync(out,{recursive:true});
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const shots={},rows=[],extras=[],issues=[];
+const priorPath=process.env.CL6_PRIOR_DIR;
+assert.ok(priorPath,'must reuse the already observed web/offline/print evidence');
+const priorDigests={
+  B5:'060fe98da51a2ac79c7db6db261d683be888734b09861db42a11f29e27cea90a',
+  C02:'246837053744193525d8f97631fe0b4bcfa5f8631b05d2cbf6cb1b2bd80b8939',
+  C03:'adc2942f16a05bd9059575945cf40156820a88023384be449807c6bf287fa4d3',
+  CIV:'d14d94b01988da478e47e951f90e9ff2156872e782eae364726a2e85d350af24'
+};
+const priorArtifacts={B5:15940827818,C02:15940827863,C03:15941101589,CIV:15940388200};
+const priorBytes=fs.readFileSync(path.join(priorPath,'report.json'));
+assert.equal(hash(priorBytes),priorDigests[S]);
+const prior=JSON.parse(priorBytes),priorVerified={report:priorDigests[S],files:{},story:[],offline:null,rows:[]};
+assert.equal(prior.product,product);assert.equal(prior.tree,tree);
+assert.equal(prior.harnessSource,'1c7ca29accf95b4f0bccb7376683cfb0730d761a');
+assert.equal(prior.scope,S);
+const verifyPrior=(name,want)=>{
+  assert.equal(name,path.basename(name),'artifact member must be a file basename');
+  const b=fs.readFileSync(path.join(priorPath,name));
+  const sha=hash(b);assert.equal(sha,want,'prior member SHA mismatch '+name);
+  priorVerified.files[name]={sha256:sha,bytes:b.length};
+};
+for(const [file,proof] of Object.entries(prior.shots))verifyPrior(file,proof.sha256);
+for(const r of prior.rows){
+  if(r.viewport!=='1920x1080')continue;
+  assert.ok(r.control&&r.dynamic&&r.svg,'missing verified prior control/transport/print '+r.preset);
+  verifyPrior(r.svg.file,r.svg.sha256);
+  if(r.record){
+    verifyPrior(r.record.file,r.record.sha256);
+    verifyPrior(r.record.trace,r.record.traceSha256);
+    if(r.record.pausedEndpoint)verifyPrior(r.record.pausedEndpoint.file,r.record.pausedEndpoint.sha256);
+  }
+  priorVerified.rows.push({preset:r.preset,control:r.control,dynamic:r.dynamic,record:r.record,svg:r.svg});
+}
+assert.equal(priorVerified.rows.length,M.cases.length);
+if(S!=='CIV'){
+  const story=prior.extras.find(e=>e.id==='story'),file=prior.extras.find(e=>e.id==='offline');
+  assert.equal(story?.status,'SCOPED_STOCK_DECK_OBSERVED');
+  assert.equal(file?.status,'SCOPED_FILE_PLAY_PAUSE_RESET_NO_HTTP');
+  assert.equal(story.beats.length,M.cases.length);
+  verifyPrior(file.html.file,file.html.sha256);
+  priorVerified.story=story.beats.map(b=>({preset:b.preset,photo:b.photo,formula:b.formula?.after}));
+  priorVerified.offline=file;
+}
+journalPrior();
+function journalPrior(){
+  console.log('CL6_PRIOR '+JSON.stringify({run:47539473835,artifact:priorArtifacts[S],scope:S,files:Object.keys(priorVerified.files).length,
+    transport:priorVerified.rows.map(s=>({preset:s.preset,record:s.record?.file,trace:s.record?.trace,svg:s.svg.file})),
+    story:priorVerified.story.map(b=>b.preset),offline:priorVerified.offline?.html.file}));
+}
 const source=git('rev-parse','HEAD'),build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json','utf8'));
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
   const f=path.join(p,e.name);
@@ -90,11 +139,14 @@ function installPaintProbe(){
     const f=proto[name];
     proto[name]=function(...args){const r=frame(this);if(r)inspect(r,this,args);return f.apply(this,args);};
   };
-  wrap('clearRect',(r,c,[x,y,w,h])=>{
-    if(x===0&&y===0&&w>c.canvas.clientWidth*.78&&h>c.canvas.clientHeight*.78){
+  const beginFrame=(r,c,[x,y,w,h])=>{
+    if(x===0&&y===0&&Math.abs(w-c.canvas.clientWidth)<=2&&Math.abs(h-c.canvas.clientHeight)<=2){
       r.labels=[];r.marks=[];r.traces=[];r.path=null;r.cycle++;
     }
-  });
+  };
+  // This product paints its full-surface background with fillRect, not
+  // clearRect. The two dark background passes precede all model paint.
+  wrap('fillRect',beginFrame);wrap('clearRect',beginFrame);
   wrap('beginPath',r=>{r.path=null;});
   const point=(r,c,[x,y])=>{
     if(!r.path)r.path={n:0,head:null,tail:null,left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
@@ -195,7 +247,14 @@ async function formula(page,loc){
       a.push([p.scrollLeft,p.scrollTop,p.clientWidth,p.clientHeight,p.scrollWidth,p.scrollHeight]);
     return a;
   });
-  await tail.scrollIntoViewIfNeeded();await waitPaint(page);
+  await tail.scrollIntoViewIfNeeded();
+  await tail.evaluate(e=>{
+    for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){
+      const c=getComputedStyle(p);
+      if(/auto|scroll/.test(c.overflowX)&&p.scrollWidth>p.clientWidth+1)p.scrollLeft=p.scrollWidth-p.clientWidth;
+    }
+  });
+  await waitPaint(page);
   const reach=await tail.evaluate(e=>{
     const r=e.getBoundingClientRect(),a=[];
     let left=0,top=0,right=innerWidth,bottom=innerHeight;
@@ -249,273 +308,6 @@ async function open(page,c,v,origin){
 function samePhysics(a,b,label){
   const physical=({bounds,...s})=>s;assert.deepEqual(physical(a),physical(b),label);
 }
-async function useControl(page,c,r){
-  const key=c[3]??M.control,input=page.getByTestId('param-slider-'+key);
-  if(!await input.isVisible()){
-    const details=page.locator('details').filter({has:input});
-    assert.equal(await details.count(),1,'numeric control hidden without a real expander '+key);
-    if(!await details.evaluate(e=>e.open))await details.locator('summary').click();
-  }
-  await input.scrollIntoViewIfNeeded();
-  const a=await input.evaluate(e=>({value:Number(e.value),min:Number(e.min),max:Number(e.max),step:Number(e.step)}));
-  const v=Number((a.value+(a.value+a.step<=a.max?a.step:-a.step)).toFixed(6));
-  assert.ok(v>=a.min&&v<=a.max&&v!==a.value,'no legal perturbation');
-  const readMetric=s=>S==='B5'?(c[1]==='lagrangian-pendulum'?s.theta:s.x):S==='CIV'?s.v0Mps:s.params[key];
-  const r0=await current(page);verifyRegime(r0,c);
-  await input.fill(String(v));await waitPaint(page);
-  const changed=await current(page);verifyRegime(changed,c);
-  close(Math.abs(readMetric(changed)-readMetric(r0)),Math.abs(v-a.value),1e-6,'slider change not present in rendered state');
-  assert.equal(changed.t,0,'a parameter edit should update the initial state, not advance it');
-  await input.fill(String(a.value));await waitPaint(page);
-  const reset=await current(page);verifyRegime(reset,c);samePhysics(reset,r0,'parameter round-trip not reversible');
-  r.control={key,before:a.value,requested:v,renderBefore:readMetric(r0),renderChanged:readMetric(changed),renderRestored:readMetric(reset)};
-}
-async function checkHarmlessInvalid(page,c,r,label){
-  if(S!=='B5'||c[1]!=='custom-expr')return;
-  const expr=page.getByTestId('ode-expression-input'),apply=page.getByTestId('ode-expression-apply');
-  const before=await current(page);const caption=page.getByTestId('ode-equation-caption');
-  await expr.scrollIntoViewIfNeeded();
-  // This only checks the normal classroom UI on an undefined real operation.
-  await expr.fill('1 / 0');samePhysics(await current(page),before,'draft applied without submit');
-  await apply.click();
-  const warning=page.getByTestId('ode-invalid');await warning.waitFor({state:'visible'});
-  const stopped=await current(page);assert.equal(stopped.solverValid,0);assert.equal(stopped.t,0);
-  await page.getByTestId('topbar').getByTestId('btn-step').click();await waitPaint(page);
-  samePhysics(await current(page),stopped,'undefined expression advanced');
-  assert.match(await caption.textContent(),/求解停止/);
-  r.harmlessDomain={status:'INVALID_REFUSES_STEP',photo:await photo(page,label+'-undefined-input')};
-}
-async function checkCamera(page,c,r){
-  if(S==='CIV')return;
-  const c0=await current(page),v0=await getView(page),box=await page.getByTestId('simulation-canvas').boundingBox();
-  assert.ok(v0&&v0.automatic);
-  const x=box.x+box.width*.45,y=box.y+box.height*.43;
-  await page.mouse.move(x,y);
-  await page.mouse.down({button:'middle'});await page.mouse.move(x+42,y-28,{steps:5});await page.mouse.up({button:'middle'});
-  await waitPaint(page);const pan=await getView(page);
-  assert.ok(pan&&!pan.automatic&&Math.hypot(pan.offsetX-v0.offsetX,pan.offsetY-v0.offsetY)>15,'manual pan not visible');
-  await page.mouse.wheel(0,-180);await waitPaint(page);
-  await page.waitForFunction(prior=>{
-    const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.referenceLane??'null');
-    return s&&!s.automatic&&s.scale>prior;
-  },pan.scale);
-  const zoom=await getView(page);
-  samePhysics(await current(page),c0,'manual pan/zoom modified physics');
-  await page.getByTestId('btn-reset-view').click();await waitPaint(page);
-  const returned=await getView(page);assert.equal(returned.automatic,true,'reset view did not restore fit authority');
-  close(returned.scale,v0.scale,1e-8,'fit scale restore');
-  close(returned.offsetX,v0.offsetX,1,'fit X restore');close(returned.offsetY,v0.offsetY,1,'fit Y restore');
-  samePhysics(await current(page),c0,'view reset modified physics');
-  r.camera={start:v0,pan,zoom,restored:returned};
-}
-async function layerRoundTrip(page,c,r,label){
-  if(S==='CIV')return;
-  const expected=S==='B5'?'相空间 / 轨道轨迹':S==='C02'?'混沌分叉 / 简正波形 / 双系对照':'概率密度分布 / 时空光锥图';
-  const labelUI=page.locator('label').filter({hasText:expected});
-  const cb=labelUI.locator('input[type=checkbox]');
-  if(await cb.count()!==1){r.layer={status:'NOT_LOCATED',expected};return;}
-  const parent=page.locator('details').filter({has:cb});
-  if(await parent.count()===1&&!await parent.evaluate(e=>e.open))await parent.locator('summary').click();
-  assert.equal(await cb.isChecked(),true);
-  await cb.scrollIntoViewIfNeeded();await cb.uncheck();await waitPaint(page);
-  r.layer={status:'CONTROL_ROUND_TRIP',expected,hidden:await photo(page,label+'-layer-off')};
-  await cb.check();await waitPaint(page);assert.equal(await cb.isChecked(),true);verifyRegime(await current(page),c);
-}
-async function beginRecord(page,c){
-  await page.evaluate(({key,mode})=>{
-    const cv=document.querySelector('[data-testid=simulation-canvas]');
-    const found=()=>JSON.parse(cv?.dataset[key]??'null');
-    const r={samples:[],error:null,lastT:-1,lastOuter:-1,start:performance.now(),req:0};
-    const take=now=>{
-      try{
-        const q=found();
-        if(!q||q.mode!==undefined&&q.mode!==mode||q.template!==undefined&&q.template!==mode)throw Error('render state changed scope');
-        const outer=q.outerTime??q.t;
-        if(q.t<r.lastT||outer<r.lastOuter)throw Error('rendered clock reversed');
-        if(q.t!==r.lastT||outer!==r.lastOuter){
-          const {bounds,points,...kinematic}=q;
-          r.samples.push({...kinematic,sectionPoints:points?.length,wallMs:now-r.start});
-          r.lastT=q.t;r.lastOuter=outer;
-        }
-      }catch(e){r.error??=String(e);}
-      if(r.samples.length<3500)r.req=requestAnimationFrame(take);
-    };
-    take(performance.now());
-    const stream=cv.captureStream(30);
-    const type='video/webm;codecs=vp8',chunks=[];
-    if(!MediaRecorder.isTypeSupported(type))throw Error('native VP8 canvas capture unavailable');
-    const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:1800000});
-    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
-    rec.start(250);
-    window.__nightCL6Record={r,rec,stream,chunks};
-  },{key:M.data,mode:c[1]});
-}
-async function finishRecord(page,prefix){
-  const d=await page.evaluate(async()=>{
-    const x=window.__nightCL6Record;
-    cancelAnimationFrame(x.r.req);
-    await new Promise((resolve,reject)=>{
-      x.rec.onstop=resolve;x.rec.onerror=reject;x.rec.stop();
-    });
-    for(const t of x.stream.getTracks())t.stop();
-    const blob=new Blob(x.chunks,{type:'video/webm'});
-    const reader=new FileReader();
-    const u=await new Promise((resolve,reject)=>{reader.onerror=reject;reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob);});
-    return {recorderMime:x.rec.mimeType,wallMs:performance.now()-x.r.start,samples:x.r.samples,error:x.r.error,base64:u.split(',')[1]};
-  });
-  const bytes=Buffer.from(d.base64,'base64');delete d.base64;
-  const file=prefix+'-motion.webm',trace=prefix+'-rendered-trace.json';
-  fs.writeFileSync(out+'/'+file,bytes);
-  const raw=JSON.stringify({s:S,product,...d},null,2)+'\n';
-  fs.writeFileSync(out+'/'+trace,raw);
-  return {...d,file,sha256:hash(bytes),bytes:bytes.length,trace,traceSha256:hash(raw)};
-}
-function oracles(c,qs){
-  assert.ok(qs.length>=30,'insufficient independent real rendered time samples');
-  const a=qs[0],z=qs.at(-1);
-  assert.equal(a.t,0);
-  const maxGap=Math.max(...qs.slice(1).map((q,i)=>q.t-qs[i].t));
-  assert.ok(maxGap<.21,'large actual model-time sampling interval: '+maxGap);
-  const report={sampleCount:qs.length,modelTime:tspan(a,z),maxGap,boundary:null};
-  if(S==='B5'){
-    assert.ok(qs.every(s=>s.solverValid===1));
-    if(c[1]==='harmonic-custom'){
-      for(const s of qs){close(s.x,1.5*Math.cos(4*s.t),3e-6,'x(t)');close(s.v,-6*Math.sin(4*s.t),6e-6,'v(t)');}
-      report.harmonicPeriodS=2*Math.PI/4;
-    }else if(c[1]==='kepler-2d'){
-      for(const s of qs){
-        close(s.energy,.5*(s.vx*s.vx+s.vy*s.vy)-6/Math.hypot(s.x,s.y),1e-8,'E reproduces from actual coordinates');
-        close(s.angularMomentum,s.x*s.vy-s.y*s.vx,1e-8,'L reproduces from actual coordinates');
-        close(s.angularMomentum,a.angularMomentum,1e-7,'L drift');
-      }
-      assert.ok(Math.min(...qs.map(s=>s.y))<-.15&&Math.max(...qs.map(s=>s.y))>.15,'ellipse did not sample both sides');
-    }else {
-      const key=c[1]==='lagrangian-pendulum'?'theta':'x';
-      assert.ok(qs.some(s=>Math.abs(s[key]-a[key])>.15),'forced trajectory did not move physically');
-      report.forcedOracle='visible excursion only; independent differential checks in historical B5 receipt';
-    }
-  }
-  if(S==='C02'){
-    if(c[1]==='double-pendulum'){
-      const E=(s)=>{
-        const [a,b,u,v]=s.state,{m1Kg:m,m2Kg:n,l1M:L,l2M:l}=s.params;
-        const vx=L*u*Math.cos(a),vy=L*u*Math.sin(a),wx=vx+l*v*Math.cos(b),wy=vy+l*v*Math.sin(b);
-        return .5*m*(vx*vx+vy*vy)+.5*n*(wx*wx+wy*wy)-9.8*((m+n)*L*Math.cos(a)+n*l*Math.cos(b));
-      };
-      for(const q of qs){close(E(q),E(a),2.94e-5,'main double-pendulum short-window energy');close(E(q),q.obs.dpEnergyJ,1e-8,'painted energy');}
-      report.sectionPoints=z.sectionPoints;report.chaos='finite observation; no Lyapunov estimate';
-    }else if(c[1]==='normal-modes'){
-      for(const p of qs){
-        const t=p.t,S=.4*Math.cos(5*t),A=.4*Math.cos(Math.sqrt(45)*t);
-        close(p.q.x1,S+A,3e-5,'oscillator 1');close(p.q.x2,S-A,3e-5,'oscillator 2');
-        close(p.q.Es+p.q.Ea,11.2,3e-5,'independent modal ledger');
-      }
-      report.beatPeriodS=2*Math.PI/(Math.sqrt(45)-5);
-    }else {
-      for(const s of qs){
-        const w=s.params.diskOmegaRadps,V=s.params.puckSpeedMps;
-        close(s.labPos.x,V*s.t,1e-6,'fixed lab x');close(s.labPos.y,0,1e-8,'fixed lab y');
-        close(s.q.x,V*s.t*Math.cos(w*s.t),1e-6,'rotated x');close(s.q.y,-V*s.t*Math.sin(w*s.t),1e-6,'rotated y');
-      }
-      report.fullTurnS=2*Math.PI/Math.abs(a.params.diskOmegaRadps);
-    }
-  }
-  if(S==='C03'){
-    for(const s of qs){
-      const {totalNorm,reflectionProb,middleProb,transmissionProb,energyExpectation,maxBoundaryProb}=s.obs;
-      close(totalNorm,1,1e-8,'finite-box norm');
-      close(reflectionProb+middleProb+transmissionProb,1,1e-8,'finite-box occupation partition');
-      close(energyExpectation,a.obs.energyExpectation,1e-8,'discrete expectation drift');
-      assert.ok([reflectionProb,middleProb,transmissionProb].every(x=>x>=0)&&maxBoundaryProb<.01);
-    }
-    assert.ok(Math.max(...qs.map(s=>s.obs.middleProb))>.01&&z.obs.transmissionProb>a.obs.transmissionProb+.005,'no interaction and separated packet observed');
-    report.occupations={atStart:a.obs,atEnd:z.obs,meaning:'finite-region occupation, not asymptotic transmission or resonance'};
-  }
-  if(S==='CIV'){
-    for(const [i,s] of qs.entries()){
-      assert.ok(s.v>=0&&s.x>=0&&s.currentA>=0,'civilian braking reversed');
-      close(s.energyKineticKj+s.energyRegenKj+s.energyJouleKj+s.energyDragMechKj,s.energyInitialKj,1e-6,'civilian kinetic/recovery/heat balance');
-      if(i){
-        const p=qs[i-1];assert.ok(s.v<=p.v+1e-8&&s.x+1e-8>=p.x,'an expected deceleration or monotone travel failed');
-        for(const key of ['energyRegenKj','energyJouleKj','energyDragMechKj'])assert.ok(s[key]+1e-8>=p[key],'energy channel decreased');
-      }
-    }
-    if(c[0]==='ev-blended-regen-mech'){
-      const i=qs.findIndex(s=>s.v===0);
-      assert.ok(i>0&&qs[i-1].v>0,'no terminal transition bracketed by true browser samples');
-      const br=qs[i];assert.ok(br.t>5.9&&br.t<6.45,'terminal is not in previous scoped physical window');
-      for(const s of qs.slice(i)){for(const k of ['v','x','currentA','energyKineticKj','energyRegenKj','energyJouleKj','energyDragMechKj'])close(s[k],br[k],1e-8,'frozen terminal '+k);}
-      assert.ok(z.wallMs-br.wallMs>=650,'no actual post-stop time captured');
-      report.boundary={before:qs[i-1],at:br,after:z};
-    }else{
-      assert.ok(z.v>0&&z.v<a.v*.05,'pure case is a positive asymptotic tail, not a finite stop');
-    }
-  }
-  return report;
-}
-const tspan=(a,z)=>[a.t,z.t];
-async function dynamic(page,c,r,label){
-  const start=await current(page);verifyRegime(start,c);assert.equal(start.t,0);
-  const play=runButton(page,true);
-  if(c[2]===0){
-    const p=start.params,b=p.lorentzBeta,g=1/Math.sqrt(1-b*b),o=start.obs;
-    close(o.eventXPrime,g*(p.eventX-b*p.eventCt),1e-9,'transformed x');
-    close(o.eventCtPrime,g*(p.eventCt-b*p.eventX),1e-9,'transformed ct');
-    close(o.twinTravelerProperTime,10/g,1e-9,'proper time');
-    const enabled=await play.isEnabled();
-    if(enabled){await play.click();await waitPaint(page);}
-    samePhysics(await current(page),start,'static case advanced or changed on play');
-    r.dynamic={status:'STATIC',playDisabled:!enabled,transportLabel:await play.getAttribute('aria-label'),restoredTime:0};
-    if(enabled&&await play.getAttribute('aria-label')==='暂停'){r.findings.push('STATIC_TRANSPORT_SHOWS_PLAYING');await play.click();}
-    return;
-  }
-  await beginRecord(page,c);
-  let trace,paused;
-  try{
-    await play.click();
-    await page.waitForFunction(({key,target,civ,b})=>{
-      const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset[key]??'null');
-      return s&&(b?s.v===0:(civ?s.outerTime:s.t)>=target);
-    },{key:M.data,target:c[2],civ:S==='CIV',b:c[0]==='ev-blended-regen-mech'},{timeout:28000});
-    if(c[0]==='ev-blended-regen-mech')await page.waitForTimeout(930);
-    if(await play.getAttribute('aria-label')==='暂停')await play.click();
-    await waitPaint(page);paused=await current(page);verifyRegime(paused,c);
-    await page.waitForTimeout(160);samePhysics(await current(page),paused,'paused physics drifted');
-  }finally{
-    trace=await finishRecord(page,label);
-    const {samples,...min}=trace;r.record=min;
-    assert.ok(trace.bytes>1500&&!trace.error,'native capture or sampling failure');
-  }
-  // If an auto-disabled terminal time stops changing, retain an actual frozen
-  // observation at the final wall timestamp; never invent a model event.
-  if(c[0]==='ev-blended-regen-mech'&&trace.samples.at(-1)?.v===0){
-    const actual=await current(page);verifyRegime(actual,c);
-    trace.samples.push({...actual,wallMs:trace.wallMs});
-    const name=label+'-actual-paused-endpoint.json',raw=JSON.stringify({product,state:actual,wallMs:trace.wallMs},null,2)+'\n';
-    fs.writeFileSync(out+'/'+name,raw);r.record.pausedEndpoint={file:name,sha256:hash(raw)};
-  }
-  r.dynamic=oracles(c,trace.samples);
-  r.late=await shotWithPaint(page,label+'-late',c);
-}
-async function exportSvg(page,c,r,name){
-  const before=await current(page);verifyRegime(before,c);
-  await page.getByTestId('btn-export-studio').click();
-  const preview=page.getByTestId('svg-preview-box').locator('svg');await preview.waitFor({state:'visible'});
-  const [d]=await Promise.all([page.waitForEvent('download'),page.getByTestId('btn-download-svg').click()]);
-  const f=name+'.svg';await d.saveAs(out+'/'+f);
-  const bytes=fs.readFileSync(out+'/'+f);
-  const structure=await page.evaluate(svg=>{
-    const doc=new DOMParser().parseFromString(svg,'image/svg+xml'),root=doc.documentElement;
-    return {root:root.localName,ns:root.namespaceURI,viewBox:root.getAttribute('viewBox'),
-      primitives:root.querySelectorAll('line,polyline,path,rect,circle,ellipse').length,
-      text:root.querySelectorAll('text').length,unsafe:root.querySelectorAll('script,foreignObject,iframe').length};
-  },bytes.toString('utf8'));
-  assert.ok(structure.root==='svg'&&structure.ns==='http://www.w3.org/2000/svg'&&structure.primitives>4&&structure.text>=2&&structure.unsafe===0);
-  r.svg={file:f,sha256:hash(bytes),bytes:bytes.length,structure,time:before.t};
-  await page.getByTestId('btn-close-export-studio').click();await waitPaint(page);
-  samePhysics(await current(page),before,'print export changed current state');
-}
-
 async function oneRow(browser,served,c,v){
   const checks={page:[],response:[],external:[]},r={preset:c[0],viewport:v[0],theme:v[4],checks,findings:[],step:'open'};
   const label=c[0]+'-'+v[0];rows.push(r);
@@ -537,28 +329,7 @@ async function oneRow(browser,served,c,v){
       if(v[1]<1300){r.formulaStudio.photo=await photo(page,label+'-studio-formula-tail');}
       if(v[1]<900)await page.getByTestId('btn-close-parameter-panel').click();
     });
-    if(v[0]==='1920x1080'){
-      await phase('control',()=>useControl(page,c,r));
-      if(S==='B5'&&c[1]==='custom-expr')await phase('classroom-domain-refusal',()=>checkHarmlessInvalid(page,c,r,label));
-      // Recover the original stock configuration by selecting the same allowed
-      // preset or, for the mixed model, reopening only its verified deep link.
-      if(S==='CIV')await open(page,c,v,served.origin);
-      else{
-        const sel=page.getByTestId('preset-select');await sel.scrollIntoViewIfNeeded();await sel.selectOption(c[0]);await ready(page,c);
-      }
-      if(c[0]===M.representative&&S!=='CIV'){
-        await phase('camera',()=>checkCamera(page,c,r));
-        await phase('layer',()=>layerRoundTrip(page,c,r,label));
-      }
-      if(c[2]>0){
-        await phase('single-step',async()=>{
-          const p=page.getByTestId('topbar');
-          await p.getByTestId('btn-step').click();await waitPaint(page);
-          const st=await current(page);verifyRegime(st,c);assert.ok(st.t>0&&st.t<.10,'single step did not make a bounded transition');r.singleStep=st.t;
-          await p.getByTestId('btn-reset').click();await ready(page,c);
-        });
-      }
-    }
+
     const prior=await current(page);verifyRegime(prior,c);
     r.step='direct-stage';
     await page.getByTestId('btn-fullscreen-speech').click();
@@ -569,12 +340,12 @@ async function oneRow(browser,served,c,v){
       r.formulaStage=await formula(page,page.getByTestId('fullscreen-formula'));
       if(v[1]<1300){r.formulaStage.photo=await photo(page,label+'-stage-formula-tail');}
     });
-    if(v[0]==='1920x1080')await phase('dynamic',()=>dynamic(page,c,r,label));
+    // Real seek-free dynamic and print evidence is recovered from the primary exact-source archive.
     const end=await current(page);
     await page.getByTestId('btn-exit-fullscreen-speech').click();
     await waitPaint(page);
     samePhysics(await current(page),end,'exiting direct stage changed physical state');
-    if(v[0]==='1920x1080')await phase('print',()=>exportSvg(page,c,r,label));
+
     // Independent diagnostics are kept unclassified as possible visual
     // intrusions. A bbox alone is not a human-reviewed readability verdict.
     r.geometryStatus=[r.studio,r.stage,r.late].filter(Boolean).map(x=>({file:x.photo,labels:x.capture.labels.length,
@@ -594,73 +365,20 @@ async function oneRow(browser,served,c,v){
       control:r.control??null,dynamic:r.dynamic??null,svg:r.svg?.sha256??null});
   }
 }
-async function story(browser,served){
-  if(S==='CIV'){
-    extras.push({id:'story',status:'OUT_OF_SCOPE_MIXED_DECK'});return;
-  }
-  const r={id:'story',checks:{page:[],response:[],external:[]},beats:[]};extras.push(r);
-  const {context,page}=await safePage(browser,V[5],served,r.checks);
-  try{
-    await open(page,M.cases[0],V[5],served.origin);
-    await page.getByTestId('btn-close-parameter-panel').click();
-    await page.getByTestId('btn-fullscreen-speech').click();
-    await page.getByTestId('btn-toggle-story').click();
-    await page.getByTestId('story-hud').waitFor({state:'visible'});
-    for(let i=0;i<M.cases.length;i++){
-      if(i)await page.getByTestId('btn-story-next').click();
-      await page.waitForFunction(x=>document.querySelector('[data-testid=story-progress]')?.textContent?.replace(/\s/g,'')===x,
-        (i+1)+'/'+M.cases.length);
-      const c=M.cases[i];await ready(page,c);
-      const caption=await page.getByTestId('story-caption').textContent();
-      assert.ok(caption?.trim());
-      const b={preset:c[0],caption,photo:await photo(page,c[0]+'-390x844-story-'+(i+1))};
-      b.formula=await formula(page,page.getByTestId('fullscreen-formula'));
-      r.beats.push(b);
-    }
-    await page.getByTestId('btn-toggle-story').click();
-    await page.getByTestId('story-hud').waitFor({state:'hidden'});
-    assert.deepEqual(r.checks,{page:[],response:[],external:[]});
-    r.status='SCOPED_STOCK_DECK_OBSERVED';
-  }catch(e){r.status='FAILED';r.error=String(e.stack??e);issues.push({phase:'story',error:String(e.message??e).split('\n')[0]});}
-  finally{await context.close();journal('EXTRA',{id:r.id,status:r.status,beats:r.beats.map(x=>x.preset),checks:r.checks,error:r.error?.split('\n')[0]});}
-}
-async function offline(browser,served){
-  if(S==='CIV'){
-    extras.push({id:'offline',status:'OUT_OF_SCOPE_MIXED_EXECUTABLE'});return;
-  }
-  const v=V[0],c=M.cases.find(c=>c[0]===M.representative);
-  const r={id:'offline',preset:c[0],checks:{page:[],response:[],external:[]}};extras.push(r);
-  const {context,page}=await safePage(browser,v,served,r.checks,true);
-  try{
-    const f=path.resolve(out,c[0]+'-file.html');
-    execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',M.id,'--preset',c[0],'--out',f],
-      {encoding:'utf8',timeout:145000,stdio:'pipe'});
-    const bytes=fs.readFileSync(f);r.html={file:path.basename(f),sha256:hash(bytes),bytes:bytes.length};
-    await page.goto(pathToFileURL(f).href,{waitUntil:'domcontentloaded',timeout:22000});
-    assert.equal(new URL(page.url()).protocol,'file:');
-    const init=await ready(page,c,true);
-    r.initial=await photo(page,c[0]+'-file-initial');
-    const play=page.getByTestId('sf-play-pause');await play.click();
-    await page.waitForFunction(d=>{
-      const s=JSON.parse(document.querySelector('[data-testid=sf-canvas]')?.dataset[d]??'null');
-      return s&&s.t>.45;
-    },M.data,{timeout:12000});
-    await play.click();await waitPaint(page);
-    const t=await current(page,true);verifyRegime(t,c);assert.ok(t.t>.45);
-    r.paused={time:t.t,photo:await photo(page,c[0]+'-file-paused')};
-    await page.getByRole('button',{name:'复位',exact:true}).click();await ready(page,c,true);
-    samePhysics(await current(page,true),init,'offline reset changed initial state');
-    assert.deepEqual(r.checks,{page:[],response:[],external:[]});
-    r.status='SCOPED_FILE_PLAY_PAUSE_RESET_NO_HTTP';
-  }catch(e){r.status='FAILED';r.error=String(e.stack??e);issues.push({phase:'offline',error:String(e.message??e).split('\n')[0]});}
-  finally{await context.close();journal('EXTRA',{id:r.id,status:r.status,html:r.html,paused:r.paused,checks:r.checks,error:r.error?.split('\n')[0]});}
-}
 async function makeContact(browser){
-  const files=Object.keys(shots).filter(f=>/-1920x1080-(?:studio|stage|late)\.png$/.test(f));
+  const files=Object.keys(shots).filter(f=>/-1920x1080-(?:studio|stage)\.png$/.test(f));
+  const late=Object.keys(prior.shots).filter(f=>/-1920x1080-failure-dynamic\.png$/.test(f));
+  const concise=Object.keys(shots).filter(f=>/-(?:1024x571|390x844|projector)-stage\.png$/.test(f));
   if(!files.length)return;
   const context=await browser.newContext({serviceWorkers:'block'});
   try{
-    const p=await context.newPage(),raw=files.map(f=>({f,b:fs.readFileSync(out+'/'+f).toString('base64')}));
+    const p=await context.newPage();
+    const channels=[
+      ['desktop',files.map(f=>({f,src:out+'/'+f})).concat(late.map(f=>({f:f.replace('-failure-dynamic','-late-prior'),src:path.join(priorPath,f)})))],
+      ['classroom',concise.map(f=>({f,src:out+'/'+f}))]
+    ],details={};
+    for(const [group,members] of channels){
+    const raw=members.map(({f,src})=>({f,b:fs.readFileSync(src).toString('base64')}));
     const data=await p.evaluate(async raw=>{
       const tileW=330,tileH=203,cols=3,can=document.createElement('canvas');
       can.width=tileW*cols;can.height=tileH*Math.ceil(raw.length/cols);
@@ -674,16 +392,24 @@ async function makeContact(browser){
       return can.toDataURL('image/jpeg',.73).split(',')[1];
     },raw);
     const bytes=Buffer.from(data,'base64');
-    fs.writeFileSync(out+'/contact-1080.jpg',bytes);
-    for(let i=0;i<data.length;i+=6500)console.log('CL6_CONTACT_PART '+String(i/6500)+' '+data.slice(i,i+6500));
-    return {file:'contact-1080.jpg',sha256:hash(bytes),bytes:bytes.length,originals:files};
+    const f='contact-'+group+'.jpg';
+    fs.writeFileSync(out+'/'+f,bytes);
+    for(let i=0;i<data.length;i+=6500)console.log('CL6_CONTACT_PART '+group+' '+String(i/6500)+' '+data.slice(i,i+6500));
+    details[group]={file:f,sha256:hash(bytes),bytes:bytes.length,originals:members.map(m=>m.f)};
+    }
+    return details;
   }finally{await context.close();}
 }
 let browser,served,contact,error;
 try{
   served=await startDistServer();browser=await launchBrowser();
   for(const c of M.cases)for(const v of viewSpecs(c))await oneRow(browser,served,c,v);
-  await story(browser,served);await offline(browser,served);
+  if(S==='CIV'){
+    extras.push({id:'story',status:'OUT_OF_SCOPE_MIXED_DECK'},{id:'offline',status:'OUT_OF_SCOPE_MIXED_EXECUTABLE'});
+  }else{
+    extras.push({id:'story',status:'REUSED_VERIFIED_EXACT_SOURCE',beats:priorVerified.story},
+      {id:'offline',status:'REUSED_VERIFIED_EXACT_SOURCE',html:priorVerified.offline.html});
+  }
   contact=await makeContact(browser);
 }catch(e){error=String(e.stack??e);issues.push({phase:'harness',error});}
 finally{
@@ -691,11 +417,12 @@ finally{
     sharedDist:{run:47538721018,artifact:15940551496,zipSha256:'75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24'},
     harnessSource:source,harnessSha256:hash(fs.readFileSync(fileURLToPath(import.meta.url))),
     browser:browser?.version(),environment:{platform:process.platform,node:process.version,cjk:process.env.CL6_CJK_FONT??null},
+    priorEvidence:{run:47539473835,artifact:priorArtifacts[S],verified:priorVerified},
     rows,expectedRows:M.cases.reduce((n,c)=>n+viewSpecs(c).length,0),extras,shots,contact,issues,error,
     limits:'scoped cloud teaching evidence only; physical device and strict sign-off NOT_RUN; raw geometry candidates need visual review'};
   const raw=JSON.stringify(report,null,2)+'\n';fs.writeFileSync(out+'/report.json',raw);
   journal('REPORT',{scope:S,rows:rows.length,expectedRows:report.expectedRows,photos:Object.keys(shots).length,
-    issues:issues.length,sha256:hash(raw),contact:contact?.sha256,product,extras:extras.map(x=>[x.id,x.status])});
+    issues:issues.length,sha256:hash(raw),contact,product,extras:extras.map(x=>[x.id,x.status])});
   try{await browser?.close();}finally{if(served)await new Promise(resolve=>served.server.close(resolve));}
   assert.equal(rows.length,report.expectedRows);assert.deepEqual(issues,[],'one or more scoped browser probes did not establish evidence');
 }

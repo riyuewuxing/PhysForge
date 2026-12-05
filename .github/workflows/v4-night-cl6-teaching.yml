@@ -27,6 +27,7 @@ jobs:
     env:
       SCOPE: ${{ matrix.scope }}
       CI: 'true'
+      CL6_PRIOR_DIR: artifacts/cl6-primary-readback
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +53,24 @@ jobs:
           mkdir -p apps/web/dist
           unzip -q "$zip" -d apps/web/dist
           test -s apps/web/dist/t02-build-provenance.json
+      - name: Retrieve independently the already scoped primary evidence, no repeated dynamic/offline build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$SCOPE" in
+            B5) id=15940827818; sum=4683dc05d226483dee82fc27ad1f9885b4e5cd9c6fa96cbc497b8248c362f1f1 ;;
+            C02) id=15940827863; sum=0259436ce7b409eda0339e9eaaafc684e817de6fe5126c3303207cf324baad0c ;;
+            C03) id=15941101589; sum=b6239dcaf33e60c8b3a2a67628dd30e18595a18e87ef1487796aa75438b8a9b3 ;;
+            CIV) id=15940388200; sum=67264a72a079b3a4d78026c885e76b9809f5de20ec641aa5016d7eecc889de41 ;;
+            *) echo 'Unknown isolated evidence scope'; exit 2 ;;
+          esac
+          zip="$RUNNER_TEMP/cl6-primary.zip"
+          gh api "repos/riyuewuxing/PhysForge/actions/artifacts/$id/zip" > "$zip"
+          printf '%s  %s\n' "$sum" "$zip" | sha256sum -c -
+          unzip -tq "$zip"
+          mkdir -p "$CL6_PRIOR_DIR"
+          unzip -q "$zip" -d "$CL6_PRIOR_DIR"
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
@@ -73,27 +92,40 @@ jobs:
           else
             pnpm exec playwright install --with-deps chromium
           fi
-      - name: Exact-source scoped browser, print and applicable file checks
+      - name: Exact-source browser geometry and KaTeX gap checks, preserving original interaction proofs
         run: |
           set -euo pipefail
           node --check scripts/v4-night-cl6-teaching.mjs
           node scripts/v4-night-cl6-teaching.mjs "$SCOPE"
-      - name: Preserve real video probe details and member SHA256, including genuine failures
+      - name: Decode primary raw WebM without rerecording and independently preserve member hashes
         if: always()
         run: |
           set -euo pipefail
           out="artifacts/v4-night-cl6-$SCOPE"
           mkdir -p "$out"
-          for video in "$out"/*-motion.webm; do
-            [ -f "$video" ] || break
-            ffprobe -v error -select_streams v:0 -count_frames -show_entries 'stream=codec_name,width,height,nb_read_frames,r_frame_rate,avg_frame_rate:format=duration,size' -of json "$video" > "$video.ffprobe.json"
-            python3 -c 'import json,sys; s=json.load(open(sys.argv[1]))["streams"][0]; assert s["codec_name"]=="vp8" and int(s["nb_read_frames"])>=25, s; print("CL6_VIDEO",sys.argv[1],s)' "$video.ffprobe.json"
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version
+          n=0
+          for video in "$CL6_PRIOR_DIR"/*-motion.webm; do
+            test -s "$video"
+            json="$out/$(basename "$video").ffprobe.json"
+            ffprobe -v error -select_streams v:0 -count_frames -show_entries 'stream=codec_name,width,height,nb_read_frames,r_frame_rate,avg_frame_rate:format=duration,size' -of json "$video" > "$json"
+            python3 -c 'import json,sys; s=json.load(open(sys.argv[1]))["streams"][0]; assert s["codec_name"]=="vp8" and int(s["nb_read_frames"])>=25, s; print("CL6_VIDEO",sys.argv[1],s)' "$json"
+            n=$((n+1))
           done
+          case "$SCOPE" in
+            B5) test "$n" -eq 4 ;;
+            C02) test "$n" -eq 3 ;;
+            C03|CIV) test "$n" -eq 2 ;;
+          esac
           (cd "$out"; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS; sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: v4-night-cl6-${{ matrix.scope }}
+          name: v4-night-cl6-geometry-${{ matrix.scope }}
           path: artifacts/v4-night-cl6-${{ matrix.scope }}/
           if-no-files-found: error
           compression-level: 0
