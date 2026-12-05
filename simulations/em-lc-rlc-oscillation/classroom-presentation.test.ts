@@ -10,8 +10,8 @@ function params(id: string) {
   return resolvePluginParams(plugin.paramSchema,preset.params);
 }
 
-function nativeLabelCalls(id: string, width: number, height: number, dpr = 1, initialCharge?:number) {
-  const base=params(id),p=initialCharge===undefined?base:{...base,initialChargeC:initialCharge},s=createInitialState(p);
+function nativeLabelCalls(id: string, width: number, height: number, dpr = 1, initialCharge?:number, driveOmega?:number) {
+  const base=params(id),p={...base,initialChargeC:initialCharge??base.initialChargeC,driveOmega:driveOmega??base.driveOmega},s=createInitialState(p);
   const calls:{text:string;font:string;x:number;y:number;maxWidth?:number}[]=[];
   const noop=()=>{};
   // The real render method is called; this spy records semantic slot text/font.
@@ -47,8 +47,9 @@ describe('E09 ideal LC presentation (not a repeated solver matrix)',()=>{
     });
     // Exact critical q0=.5 gained its own visual lesson. Its non-stock q0 negative stays fixed.
     const nonStockCharge=id==='rlc-critical-decay' ? .6 : undefined;
-    const font=id==='rlc-detuned-driven' ? '20px sans-serif' : '11px sans-serif';
+    const font=id==='rlc-detuned-driven'||id==='lc-lossless-detuned' ? '20px sans-serif' : '11px sans-serif';
     expect(nativeLabelCalls(id,3840,2160,1,nonStockCharge).find(x=>x.text.startsWith('i='))?.font).toBe(font);
+    if(id==='lc-lossless-detuned')expect(nativeLabelCalls(id,3840,2160,1,undefined,8).find(x=>x.text.startsWith('i='))?.font).toBe('11px sans-serif');
   });
 
   it('makes the real ideal circuit labels legible only on large teaching surfaces, independent of DPR',()=>{
