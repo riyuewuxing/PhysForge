@@ -1,5 +1,5 @@
 {
-  "status": "IN_PROGRESS_NATIVE_READBACK",
+  "status": "STOPPED",
   "base": "4eabf58af0b96f688224936eafdaae53ac5619e9",
   "branch": "cloud/v4-dot-luna-a-m11-undamped-resonance",
   "scope": "exact undamped-resonance only, root owns Stage/clock/host",
@@ -22,5 +22,32 @@
       "usage": "actual negative file with old exact undamped from true UI; unchanged across forced only diff"
     }
   ],
-  "strictLedgerAdmission": false
+  "strictLedgerAdmission": false,
+  "finalPlugin": "9c8d44f8e84a35fde0d2ebe785fffa009cb54333",
+  "localPhysicalScope": "exact undamped-resonance only",
+  "r1": {
+    "source": "cdc00e2dd08bc18948ff41d61b4b026469522e82",
+    "run": 47470169298,
+    "artifact": 15911301577,
+    "archive": "a2421fbd33c0aa4bf7500c687a3fae428903bbb298317948c4aa71e28e833dab"
+  },
+  "r2": {
+    "source": "8b96283487626c8c5292d152e75dfd0eed02426c",
+    "run": 47470667335,
+    "artifact": 15911742112,
+    "archive": "0dd42c9c85f43d1733c03250c5267e31a46e02c80725fd287f1f95f70480fc0e"
+  },
+  "r3": {
+    "source": "e7c35560b60eb4427b45740c8a974a61bebbed81",
+    "run": 47471018621,
+    "artifact": 15911712967,
+    "archive": "ff0da54d38146d810f469e2753b88586bb3bbd3f8d30bda9168af4ee03f4edc6"
+  },
+  "nativeRoot": {
+    "source": "53622a96d5e33d7bd4cfeefc55b9075739a5e601",
+    "run": 47470509104,
+    "artifact": 15911331891
+  },
+  "stopBoundary": "Same exact stock complete as scoped candidate; root adjudicates strict tally and any general nonlocal device/controls; do not start another package.",
+  "receipt": "../../V4_M11_UNDAMPED_LUNA_A_RECEIPT.md"
 }

@@ -1,0 +1,540 @@
+{
+  "archive": {
+    "bytes": 246102,
+    "sha256": "ff0da54d38146d810f469e2753b88586bb3bbd3f8d30bda9168af4ee03f4edc6",
+    "entries": 3,
+    "crc": null
+  },
+  "files": {
+    "caption-tests.log": [
+      477,
+      "3e64a92e79b2e414d0dc8cc01e4a550f89b7cd83dd9b8484a81a7045f47841ed",
+      null
+    ],
+    "81-true-1024-Story6-undamped-rod-caption.png": [
+      243465,
+      "e463498fb968311ae71a9ad5cbb9f58c1db88c45b428022cfcdb489c6bc7106b",
+      [
+        1024,
+        576
+      ]
+    ],
+    "report.json": [
+      13580,
+      "e666498b8ca82af0c23cd859a0c0df60628eaa290cb477ebd63e79c5aa743c33",
+      null
+    ]
+  },
+  "source": "e7c35560b60eb4427b45740c8a974a61bebbed81",
+  "candidate": {
+    "now": {
+      "s": {
+        "t": 0,
+        "mode": "forced-resonance",
+        "lengthL": 1,
+        "initialAngleDeg": 0,
+        "gravityG": 9,
+        "massM": 1,
+        "dampingGamma": 0,
+        "driveAccelAmp": 0.8,
+        "driveOmega": 3,
+        "thetaRad": 0,
+        "thetaDeg": 0,
+        "omega": 0,
+        "thetaLinearRad": 0,
+        "thetaLinearDeg": 0,
+        "kineticEnergy": 0,
+        "potentialEnergy": 0,
+        "mechanicalEnergy": 0,
+        "heatLostJ": 0,
+        "driveWorkJ": 0,
+        "energyResidual": 0,
+        "dissipationPowerW": 0,
+        "drivePowerW": 0,
+        "tensionN": 9,
+        "linearResponseDefined": 0,
+        "measuredPeriod": 0,
+        "w0": 3
+      },
+      "rig": {
+        "rod": [
+          [
+            467.5,
+            246.33333333333334
+          ],
+          [
+            467.5,
+            379.66666666666595
+          ]
+        ],
+        "ghost": [
+          [
+            467.5,
+            246.33333333333334
+          ],
+          [
+            467.5,
+            379.66666666666595
+          ]
+        ],
+        "caption": {
+          "text": "理想刚性杆 · 无阻受迫摆",
+          "px": 13,
+          "rect": [
+            393.0879135131836,
+            218.33333333333334,
+            541.9120712280273,
+            233.33333333333334
+          ]
+        }
+      },
+      "card": {
+        "rect": [
+          24,
+          159,
+          262,
+          343
+        ],
+        "text": [
+          {
+            "text": "线性理论幅频响应",
+            "px": 13,
+            "rect": [
+              34,
+              167,
+              138.00010681152344,
+              182
+            ]
+          },
+          {
+            "text": "γ = 0，ωd = ω₀ = 3.000 rad/s",
+            "px": 12,
+            "rect": [
+              34,
+              197,
+              188.16357421875,
+              210
+            ]
+          },
+          {
+            "text": "线性模型：无有限周期特解",
+            "px": 12,
+            "rect": [
+              34,
+              219,
+              178.00100708007812,
+              233
+            ]
+          },
+          {
+            "text": "θlin = (0.8/6) t sin(3t)",
+            "px": 12,
+            "rect": [
+              34,
+              245,
+              147.5688018798828,
+              258
+            ]
+          },
+          {
+            "text": "实际摆角由非线性方程积分",
+            "px": 12,
+            "rect": [
+              34,
+              268,
+              178.00100708007812,
+              282
+            ]
+          }
+        ],
+        "axes": null,
+        "vertices": null,
+        "marker": null
+      },
+      "mode": "story",
+      "dom": null,
+      "chart": null,
+      "chartN": null,
+      "plot": false,
+      "channels": [
+        null,
+        null
+      ],
+      "E": null,
+      "Q": null,
+      "W": null,
+      "boxes": {
+        "simulation-canvas": [
+          1,
+          1,
+          1025,
+          434
+        ],
+        "sf-canvas": null,
+        "sf-parameter-panel": null,
+        "fullscreen-title": [
+          68,
+          24,
+          502.984375,
+          76
+        ],
+        "fullscreen-formula": [
+          680,
+          24,
+          1000,
+          366.359375
+        ],
+        "fullscreen-controls": [
+          303.953125,
+          518,
+          720.03125,
+          572
+        ],
+        "story-hud": [
+          373.65625,
+          437.25,
+          650.34375,
+          514
+        ]
+      },
+      "selectedOffline": [],
+      "offline": false,
+      "formulas": [
+        {
+          "annotations": [
+            "\\omega_0=\\sqrt{g/L},\\quad T_0=2\\pi/\\omega_0"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            41,
+            983,
+            73
+          ]
+        },
+        {
+          "annotations": [
+            "\\ddot\\theta+2\\gamma\\dot\\theta+\\omega_0^2\\sin\\theta=a_d\\cos(\\omega_dt)"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            81,
+            983,
+            113
+          ]
+        },
+        {
+          "annotations": [
+            "A(\\omega_d)=\\frac{a_d}{\\sqrt{(\\omega_0^2-\\omega_d^2)^2+(2\\gamma\\omega_d)^2}}"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            121,
+            983,
+            159.921875
+          ]
+        },
+        {
+          "annotations": [
+            "E+Q-W=E_0"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            167.921875,
+            983,
+            199.921875
+          ]
+        },
+        {
+          "annotations": [
+            "\\omega_0=3.000\\,\\mathrm{rad/s},\\quad T_0=2.0944\\,\\mathrm s"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            236.921875,
+            983,
+            262.03125
+          ]
+        },
+        {
+          "annotations": [
+            "\\theta=0.00^\\circ,\\quad \\theta_{\\rm lin}=0.00^\\circ"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            266.03125,
+            983,
+            291.140625
+          ]
+        },
+        {
+          "annotations": [
+            "\\gamma=0\\colon\\ \\text{no attracting steady state}"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            295.140625,
+            983,
+            320.25
+          ]
+        },
+        {
+          "annotations": [
+            "E=0.000,\\quad Q=0.000,\\quad W=0.000\\,\\mathrm J"
+          ],
+          "width": 286,
+          "scroll": 286,
+          "rect": [
+            697,
+            324.25,
+            983,
+            349.359375
+          ]
+        }
+      ]
+    },
+    "measure": {
+      "rod": 133.3333333333326,
+      "bobD": 15.999999999999911,
+      "caption": [
+        394.0879135131836,
+        219.33333333333334,
+        542.9120712280273,
+        234.33333333333334
+      ],
+      "card": [
+        25,
+        160,
+        263,
+        344
+      ],
+      "body": [
+        460.50000000000006,
+        239.3333333333334,
+        476.49999999999994,
+        388.6666666666659
+      ],
+      "cardMin": 12,
+      "cardInks": [
+        {
+          "label": "线性理论幅频响应",
+          "rect": [
+            35,
+            168,
+            139.00010681152344,
+            183
+          ],
+          "px": 13
+        },
+        {
+          "label": "γ = 0，ωd = ω₀ = 3.000 rad/s",
+          "rect": [
+            35,
+            198,
+            189.16357421875,
+            211
+          ],
+          "px": 12
+        },
+        {
+          "label": "线性模型：无有限周期特解",
+          "rect": [
+            35,
+            220,
+            179.00100708007812,
+            234
+          ],
+          "px": 12
+        },
+        {
+          "label": "θlin = (0.8/6) t sin(3t)",
+          "rect": [
+            35,
+            246,
+            148.5688018798828,
+            259
+          ],
+          "px": 12
+        },
+        {
+          "label": "实际摆角由非线性方程积分",
+          "rect": [
+            35,
+            269,
+            179.00100708007812,
+            283
+          ],
+          "px": 12
+        }
+      ],
+      "overlaps": {
+        "fullscreen-title": [
+          0,
+          0,
+          0
+        ],
+        "fullscreen-formula": [
+          0,
+          0,
+          0
+        ],
+        "fullscreen-controls": [
+          0,
+          0,
+          0
+        ],
+        "story-hud": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "original": {
+      "file": "81-true-1024-Story6-undamped-rod-caption.png",
+      "sha256": "e463498fb968311ae71a9ad5cbb9f58c1db88c45b428022cfcdb489c6bc7106b",
+      "bytes": 243465
+    }
+  },
+  "prior": {
+    "original": {
+      "file": "initial-1024-actual-Story6.png",
+      "sha256": "25830fa9da98b2cd12883854740c9ed574292c229de97b6bf57c180f08bc6387",
+      "bytes": 243455
+    },
+    "measure": {
+      "rod": 133.3333333333326,
+      "bobD": 15.999999999999911,
+      "caption": [
+        394.0879135131836,
+        219.33333333333334,
+        542.9120712280273,
+        234.33333333333334
+      ],
+      "card": [
+        25,
+        160,
+        263,
+        344
+      ],
+      "body": [
+        460.50000000000006,
+        239.3333333333334,
+        476.49999999999994,
+        388.6666666666659
+      ],
+      "cardMin": 12,
+      "cardInks": [
+        {
+          "label": "线性理论幅频响应",
+          "rect": [
+            35,
+            168,
+            139.00010681152344,
+            183
+          ],
+          "px": 13
+        },
+        {
+          "label": "γ = 0，ωd = ω₀ = 3.000 rad/s",
+          "rect": [
+            35,
+            198,
+            189.16357421875,
+            211
+          ],
+          "px": 12
+        },
+        {
+          "label": "线性模型：无有限周期特解",
+          "rect": [
+            35,
+            220,
+            179.00100708007812,
+            234
+          ],
+          "px": 12
+        },
+        {
+          "label": "实际摆角由非线性方程积分",
+          "rect": [
+            35,
+            269,
+            179.00100708007812,
+            283
+          ],
+          "px": 12
+        }
+      ],
+      "overlaps": {
+        "fullscreen-title": [
+          0,
+          0,
+          0
+        ],
+        "fullscreen-formula": [
+          0,
+          0,
+          0
+        ],
+        "fullscreen-controls": [
+          0,
+          0,
+          0
+        ],
+        "story-hud": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "rootRun": 47470509104,
+    "artifact": 15911331891
+  },
+  "status": "ACTUAL_CAPTION_SNAPSHOT_READY_FOR_REVIEW",
+  "errors": [],
+  "outside": [],
+  "productHolds": [],
+  "stops": [],
+  "progress": "6/6",
+  "dist": {
+    "files": 646,
+    "manifest": "5e8b0dc0a554a9138711c3108a58ffa5eec7a3350811f368ee44d02f05e63fc6",
+    "index": "6f440e0fc4fb3bac16c68661fa14c1f31980763766b4e4a623e6594fed664a46"
+  },
+  "log": "\n RUN  v5.1.1 /home/runner/work/PhysForge/PhysForge\n\n ✓ simulations/mech-shm-resonance/undampedPrint.test.ts (3 tests) 9ms\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  03:03:23\n   Duration  303ms (transform 81%, import 14%, tests 4%, worker 1%)\n\n",
+  "run": 47471018621,
+  "job": 145519314669,
+  "artifact": 15911712967,
+  "independentManualViewed": true,
+  "r2NativePreserved": 15911742112,
+  "retained": [
+    {
+      "path": "simulations/mech-shm-resonance/evidence/undamped-resonance/r3-native-original/81-true-1024-Story6-undamped-rod-caption.png",
+      "gitBlob": "eeaff33efe1abc1ae0c6b9f8cb354912f9054303",
+      "sha256": "e463498fb968311ae71a9ad5cbb9f58c1db88c45b428022cfcdb489c6bc7106b",
+      "bytes": 243465
+    },
+    {
+      "path": "simulations/mech-shm-resonance/evidence/undamped-resonance/r3-native-original/caption-tests.log",
+      "gitBlob": "684ba980b2a6f9feffad3d88f073134a10e392dd",
+      "sha256": "3e64a92e79b2e414d0dc8cc01e4a550f89b7cd83dd9b8484a81a7045f47841ed",
+      "bytes": 477
+    }
+  ],
+  "exactCaptionScope": "Only exact preset by all-parameter fingerprint. No replay of solver clocks, worksheets, controls or file modes."
+}
