@@ -1,0 +1,23 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/runner/work/PhysForge/PhysForge[39m
+
+ [31m❯[39m simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 21[2mms[22m[39m
+   [31m❯[39m E09 critical stock presentation and neighboring physical boundaries [2m(8)[22m
+[31m     [31m×[31m shows the repeated real root with its polynomial/exponential initial-condition term, not a period[39m[32m 9[2mms[22m[39m
+     [32m✓[39m leaves rlc-overdamped-decay outside the repeated-root formula, caption and title[32m 2[2mms[22m[39m
+     [32m✓[39m leaves rlc-damped-decay outside the repeated-root formula, caption and title[32m 1[2mms[22m[39m
+     [32m✓[39m leaves rlc-series-resonance-peak outside the repeated-root formula, caption and title[32m 3[2mms[22m[39m
+     [32m✓[39m leaves lc-free-energy-exchange outside the repeated-root formula, caption and title[32m 0[2mms[22m[39m
+     [32m✓[39m changes to the existing distinct roots presentation only on the genuine 2 -> 2.2 Ω transition[32m 0[2mms[22m[39m
+     [32m✓[39m dismisses nonstock initial charge/current or actual applied voltage[32m 0[2mms[22m[39m
+     [32m✓[39m keeps the compact label and boosts it in the existing UHD slot[32m 3[2mms[22m[39m
+ [32m✓[39m simulations/em-lc-rlc-oscillation/overdampedClassroom.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m23 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 01:34:00
+[2m   Duration [22m 463ms[2m (transform 72%, import 17%, tests 9%, worker 2%)[22m
+
+
+::error file=/home/runner/work/PhysForge/PhysForge/simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts,title=simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts > E09 critical stock presentation and neighboring physical boundaries > shows the repeated real root with its polynomial/exponential initial-condition term%2C not a period,line=44,column=24::AssertionError: expected -0.5362560367661555 to be close to -0.5362560368285115, received difference is 6.23560092449793e-11, but expected 5e-11%0A ❯ simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts:44:24%0A%0A

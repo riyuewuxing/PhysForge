@@ -1,0 +1,119 @@
+{
+  "status": "PREBROWSER_GATE_RED_PRESERVED_AND_EXPLAINED",
+  "run": 47462120418,
+  "artifact": 15907825877,
+  "archive": {
+    "sha": "f84b4413c4138c2b9d9b592d89295bb3b6f501ace7fd6679a2bbe7f8d01abec7",
+    "archiveBytes": 1238,
+    "crc": true,
+    "members": {
+      "simulations-typecheck.txt": {
+        "bytes": 108,
+        "sha256": "67aa5c8573d2b87a32be1099337cbcf508f7099a8400691c1ca144a212873273",
+        "gitSha1": "182f4b4b113caba7c5f654451ed1d38ee10cc7cd"
+      },
+      "targeted-unit.txt": {
+        "bytes": 2562,
+        "sha256": "838e0196df7609df5db2a77863d5ac75c953af785690ddadccb58a7a001e5d2c",
+        "gitSha1": "fc4725d1d59f59837b663139abab996d7d2a6a7b"
+      }
+    }
+  },
+  "redLogExtract": [
+    "2026-12-05T01:33:48.9688286Z  * [new branch]        audit/h86-failed-parent-replay -> origin/audit/h86-failed-parent-replay",
+    "2026-12-05T01:34:01.0591972Z  \u001b[31m❯\u001b[39m simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m | \u001b[22m\u001b[31m1 failed\u001b[39m\u001b[2m)\u001b[22m\u001b[32m 21\u001b[2mms\u001b[22m\u001b[39m",
+    "2026-12-05T01:34:01.0594350Z    \u001b[31m❯\u001b[39m E09 critical stock presentation and neighboring physical boundaries \u001b[2m(8)\u001b[22m",
+    "2026-12-05T01:34:01.0758478Z \u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Tests 1 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m",
+    "2026-12-05T01:34:01.0764545Z \u001b[41m\u001b[1m FAIL \u001b[22m\u001b[49m simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts\u001b[2m > \u001b[22mE09 critical stock presentation and neighboring physical boundaries\u001b[2m > \u001b[22mshows the repeated real root with its polynomial/exponential initial-condition term, not a period",
+    "2026-12-05T01:34:01.0769124Z \u001b[31m\u001b[1mAssertionError\u001b[22m: expected -0.5362560367661555 to be close to -0.5362560368285115, received difference is 6.23560092449793e-11, but expected 5e-11\u001b[39m",
+    "2026-12-05T01:34:01.0771104Z \u001b[36m \u001b[2m❯\u001b[22m simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts:\u001b[2m44:24\u001b[22m\u001b[39m",
+    "2026-12-05T01:34:01.0826274Z \u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m",
+    "2026-12-05T01:34:01.0827610Z \u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m23 passed\u001b[39m\u001b[22m\u001b[90m (24)\u001b[39m",
+    "2026-12-05T01:34:01.0876219Z ##[error]AssertionError: expected -0.5362560367661555 to be close to -0.5362560368285115, received difference is 6.23560092449793e-11, but expected 5e-11",
+    " ❯ simulations/em-lc-rlc-oscillation/criticalClassroom.test.ts:44:24"
+  ],
+  "source": "afaed1c303917474be350382eb1bcc6d753e1038",
+  "exactStageBehavior": "apps/web/src/components/SimulationStage.tsx: FIXED_DT=1/240; Step useEffect calls plugin.engine.step four times per accepted click before refreshing native clocks.",
+  "independentPureNumericPartitionAttributed": [
+    {
+      "n": 1,
+      "dt": 0.1,
+      "nRK4": 50,
+      "q": 0.4692240322083327,
+      "i": -0.5362560367436258,
+      "errorI": 8.48857650836976e-11,
+      "nativeAbsI": 6.519296213980397e-11,
+      "nativeAbsQ": 1.2761014467344012e-11
+    },
+    {
+      "n": 6,
+      "dt": 0.016666666666666666,
+      "nRK4": 54,
+      "q": 0.46922403221274284,
+      "i": -0.5362560367661555,
+      "errorI": 6.23560092449793e-11,
+      "nativeAbsI": 4.2663206301085665e-11,
+      "nativeAbsQ": 8.350875546625502e-12
+    },
+    {
+      "n": 12,
+      "dt": 0.008333333333333333,
+      "nRK4": 60,
+      "q": 0.4692240322169465,
+      "i": -0.5362560367876306,
+      "errorI": 4.08809652796549e-11,
+      "nativeAbsI": 2.1188162335761263e-11,
+      "nativeAbsQ": 4.147238108487272e-12
+    },
+    {
+      "n": 24,
+      "dt": 0.004166666666666667,
+      "nRK4": 72,
+      "q": 0.4692240322210937,
+      "i": -0.5362560368088187,
+      "errorI": 1.969280294389364e-11,
+      "nativeAbsI": 0,
+      "nativeAbsQ": 0
+    },
+    {
+      "n": 48,
+      "dt": 0.0020833333333333333,
+      "nRK4": 96,
+      "q": 0.4692240322237297,
+      "i": -0.5362560368222894,
+      "errorI": 6.222133919209227e-12,
+      "nativeAbsI": 1.3470669024684412e-11,
+      "nativeAbsQ": 2.636002527367509e-12
+    }
+  ],
+  "sameOriginalAssertionToleranceA": 5e-11,
+  "validatedDomRealFile": {
+    "t": 0.09999999999999999,
+    "mode": "rlc-damped",
+    "inductanceH": 0.25,
+    "capacitanceF": 0.25,
+    "resistanceR": 2,
+    "initialChargeC": 0.5,
+    "driveVoltAmpUm": 10,
+    "driveOmega": 6.325,
+    "chargeQ": 0.4692240322210937,
+    "currentI": -0.5362560368088187,
+    "energyElectricJ": 0.440342384827644,
+    "energyMagneticJ": 0.03594631712673764,
+    "initialEnergyJ": 0.5,
+    "totalEmEnergyJ": 0.4762887019543816,
+    "jouleHeatJ": 0.023711298082413772,
+    "sourceWorkJ": 0,
+    "energyResidualJ": 3.6795344549034326e-11,
+    "uCapV": 1.8768961288843748,
+    "uResV": -1.0725120736176375,
+    "uIndV": -0.8043840552667374,
+    "uDriveV": 0,
+    "lossPowerW": 0.5751410740278022,
+    "drivePowerW": 0,
+    "naturalPeriod": 1.5707963267948966,
+    "dampingRegime": 2,
+    "responseKind": 0
+  },
+  "note": "The 1×.1 and 6×1/60 partitions reproduce the exact two CI residuals. The actual 24×1/240 outer calls (72 RK4 inner subdivisions) reproduce archived file q and i bit-for-bit. The test-only correction changes neither the tolerance nor production and no file was repeated."
+}
