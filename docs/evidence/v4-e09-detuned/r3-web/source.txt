@@ -1,0 +1,9 @@
+combined=a8616ec11668f7e79dbece83b242918169eaf474
+product=9d5fa110b6b860181af468667b5c5464bf1bc1af
+harness=3e649e2925044a4055e7505779c8837c4c2ca7e9
+scope=web
+9fdbdf6a1e38cd85e3386b87c200194f7e80f577 simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts
+94b4623e7fddfcfa67c2ce123cacae1fefdaf740 simulations/em-lc-rlc-oscillation/plugin.ts
+230bec473fe86daa68c99816375020a3c5f32931 simulations/em-lc-rlc-oscillation/detunedClassroom.ts
+74edde9763c8a2ad830d7255886ef4d462217570 simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts
+5dc4aa664c5d9c123449101b46db9eab437e51346bc886d79e552a8fb3ae2611  apps/web/dist/index.html

@@ -1,0 +1,4 @@
+ M simulations/em-lc-rlc-oscillation/classroom-presentation.test.ts
+ M simulations/em-lc-rlc-oscillation/plugin.ts
+?? simulations/em-lc-rlc-oscillation/detunedClassroom.test.ts
+?? simulations/em-lc-rlc-oscillation/detunedClassroom.ts

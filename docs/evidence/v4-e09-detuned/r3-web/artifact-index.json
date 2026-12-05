@@ -1,0 +1,120 @@
+{
+  "run": 47469114447,
+  "artifact": 15910468824,
+  "zipBytes": 9017855,
+  "zipSha256": "34a640eed53d288d715e12e19be8acf67b86fa6e3372d853240c5bf88ca935cc",
+  "crcValid": true,
+  "members": {
+    "01-detuned-trusted-paused-start.png": {
+      "bytes": 461860,
+      "sha256": "1a3d1605b83b3dcce9674b52f37abd2b1dc5df9bb504b6ba688d677911f65974",
+      "gitBlob": "38522a83f27d2280c5f4bee21f43e85eeb0f2087"
+    },
+    "02-actual-detuned-paused-after-reversal.png": {
+      "bytes": 470362,
+      "sha256": "d2a2a5a52e948b8f355f79686c98bf8e6787530a4180e1fff92dceb39858cd75",
+      "gitBlob": "74ce7aea18deb06b464c10e2de8ec8fdf040ed68"
+    },
+    "03-detuned-native-separate-axes.png": {
+      "bytes": 470362,
+      "sha256": "d2a2a5a52e948b8f355f79686c98bf8e6787530a4180e1fff92dceb39858cd75",
+      "gitBlob": "74ce7aea18deb06b464c10e2de8ec8fdf040ed68"
+    },
+    "03-detuned-native-shared-axes.png": {
+      "bytes": 468482,
+      "sha256": "1abb0d990129618ef6fff0d9fefc67dc3171f2bc43239f4cd0d786e23c4f6f9d",
+      "gitBlob": "fb2fe223828750f046756451c4259e9a41c4d8d1"
+    },
+    "04-detuned-true-worksheet.png": {
+      "bytes": 32366,
+      "sha256": "f4a9bdab3df179f56aa59e634382f7ec56d8c42920778b677d9389ad543f31b3",
+      "gitBlob": "8917d1557a7d7387cd3f2e2f1fdc543962de6385"
+    },
+    "05-detuned-true-frequency-handle-to-inductive.png": {
+      "bytes": 477509,
+      "sha256": "1efc43a047aa87048be1edba2283f5484cda6dcd06a3c540d33cbe5206bfffa2",
+      "gitBlob": "e54d7f2f855a672393b037a65ecc90a5494b5b56"
+    },
+    "1024-detuned-actual-generated-beat-six.png": {
+      "bytes": 268863,
+      "sha256": "2b975fd5cbb8a4ebe0563321b0efbb2782fa8435a2771cf0c7464431540798ef",
+      "gitBlob": "70d22f9573583e1400b20df0c33bb1b295f6550b"
+    },
+    "1024-detuned-direct-fullscreen.png": {
+      "bytes": 304887,
+      "sha256": "e21c06f20f02152396d2725b69bf80cc4a251f1486794862b05573df95ea7cf4",
+      "gitBlob": "bd8cd03bb18ba84e0b2977773299da2f7cbb47f7"
+    },
+    "1024-detuned-ordinary.png": {
+      "bytes": 337904,
+      "sha256": "b1d98c4344673e1eb860014133da83ca00451809c960ab1ef199e5fd557d6854",
+      "gitBlob": "2ee04da7f7dc8140a65c4ab332b7a4751f52fc2c"
+    },
+    "3840-detuned-direct-fullscreen.png": {
+      "bytes": 1898298,
+      "sha256": "4cee04fa3ca414bd24c7103bde295ebca9aef37b439acae5e1dc716935be804b",
+      "gitBlob": "4152f73778c7c296cab44bd18958560bf8fb961f"
+    },
+    "3840-detuned-ordinary.png": {
+      "bytes": 2207463,
+      "sha256": "912d7dc084d21116c81f1f7733383c2324408b05fb39b568bb69df2391941f9a",
+      "gitBlob": "31c083966c3d31d0d914709649fa56ea9e361232"
+    },
+    "actual-playback-rendered-states.json": {
+      "bytes": 73672,
+      "sha256": "cdfa4d14f9f9af9d4aa2ed4be21977203d1fbe32d485b52f46e8f9305c0c3755",
+      "gitBlob": "560f30a074476bcba0fc9697435cad607fdc3899"
+    },
+    "detuned-actual-held-worksheet.svg": {
+      "bytes": 13031,
+      "sha256": "fc057a128feb3b37dcd87ed0606f9dc8559d051ca772f13bba55c9f5fe24ad77",
+      "gitBlob": "e1dc9f82b743986654751d7b41c0f85878abb159"
+    },
+    "detuned-real-native-start-and-reversal.webm": {
+      "bytes": 1647236,
+      "sha256": "13ac21fb725d991852663061e50c3f544ec0caa1ae73c8d498d9b31977674c5e",
+      "gitBlob": "78082cdc8392df8e0d97d88c5f7a909fe6054613"
+    },
+    "exact-combined-paths.txt": {
+      "bytes": 234,
+      "sha256": "1893809e313669053b3cd34cfbd07554adbe3eb7c751f3f99bac63163bdf6c90",
+      "gitBlob": "d01c5bf0f5c507b5e3c98b22e0da4269444521af"
+    },
+    "report.json": {
+      "bytes": 196417,
+      "sha256": "4d0c5b48179ab89b2256b313ce994957f9449a1d589a61696da3da432b43b707",
+      "gitBlob": "ba6f7c17c17d34ad51030dcf2da0b0699da32c8b"
+    },
+    "source.txt": {
+      "bytes": 635,
+      "sha256": "a74631868044b32bbf9b88ef481d078ab13f1f347e869b9f0550a3589085b853",
+      "gitBlob": "c8cd73d83846aafceb3c286a8a66b026fdfb3d6b"
+    },
+    "vitest.json": {
+      "bytes": 28056,
+      "sha256": "e28fd0c6556eb37a7f457480485e13ca4a4816f602eb295dd4b2a54b47516878",
+      "gitBlob": "a5af43c7cd1672be76b7eafe06dbaa212232e054"
+    }
+  },
+  "gitArchiveMembers": [
+    "exact-combined-paths.txt",
+    "source.txt",
+    "detuned-actual-held-worksheet.svg",
+    "vitest.json",
+    "04-detuned-true-worksheet.png",
+    "actual-playback-rendered-states.json",
+    "report.json",
+    "1024-detuned-actual-generated-beat-six.png",
+    "1024-detuned-direct-fullscreen.png",
+    "1024-detuned-ordinary.png",
+    "01-detuned-trusted-paused-start.png",
+    "03-detuned-native-shared-axes.png",
+    "02-actual-detuned-paused-after-reversal.png",
+    "03-detuned-native-separate-axes.png",
+    "05-detuned-true-frequency-handle-to-inductive.png",
+    "detuned-real-native-start-and-reversal.webm",
+    "3840-detuned-direct-fullscreen.png",
+    "3840-detuned-ordinary.png"
+  ],
+  "generatedHtmlAvailableInActionsOnly": false
+}
