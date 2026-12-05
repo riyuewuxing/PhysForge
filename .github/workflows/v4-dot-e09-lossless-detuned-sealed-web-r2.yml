@@ -1,0 +1,78 @@
+name: V4 E09 lossless-detuned local formula, genuine frequency control and worksheet on sealed combined Web
+on:
+  push:
+    branches: ['cloud/v4-dot-luna-b-e09-lossless-detuned']
+    paths:
+      - '.github/workflows/v4-dot-e09-lossless-detuned-sealed-web-r2.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PHYSFORGE_LD_PRODUCT: b080b3d69f1537ba22490643392522a80c8e2b64
+      PHYSFORGE_LD_BUILT_PARENT: 812f7a698bab7e44a7fd6e9873e6df230b5675fa
+      PHYSFORGE_LD_SCOPE: web
+      PHYSFORGE_LD_DIST_TAR: 37f3934732623d4dc05d45750dce25a9380b08e5fcaef5f7bd87ffe4cfa35529
+      PHYSFORGE_LD_DIST_INDEX: 0a274f28b38190496d38200dc0b394c463cf931f90acd7a4e779e1b796cf900e
+      PHYSFORGE_LD_OUT: artifacts/e09-lossless-detuned-sealed-web
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.sha }}', fetch-depth: 0, persist-credentials: false}
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: v4-e09-lossless-detuned-sealed-dist
+          repository: riyuewuxing/PhysForge
+          run-id: '47474581006'
+          github-token: ${{ github.token }}
+          path: artifacts/ld-final-sealed-dist
+      - name: Independently verify sealed producer commit and functional model dependencies, no Web rebuild
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if ! git cat-file -e "$PHYSFORGE_LD_PRODUCT^{commit}"; then
+            git fetch --no-tags origin "$PHYSFORGE_LD_PRODUCT"
+          fi
+          test "$(git rev-parse "$PHYSFORGE_LD_PRODUCT^")" = "$PHYSFORGE_LD_BUILT_PARENT"
+          test "$(cat artifacts/ld-final-sealed-dist/source.txt)" = "$PHYSFORGE_LD_PRODUCT"
+          test "$(cat artifacts/ld-final-sealed-dist/parent.txt)" = "$PHYSFORGE_LD_BUILT_PARENT"
+          for f in engine.ts presets.ts plugin.ts losslessDetunedClassroom.ts classroom-presentation.test.ts ; do
+            test "$(git rev-parse "HEAD:simulations/em-lc-rlc-oscillation/$f")" = "$(git rev-parse "$PHYSFORGE_LD_PRODUCT:simulations/em-lc-rlc-oscillation/$f")"
+          done
+          test "$(git rev-parse "$PHYSFORGE_LD_PRODUCT:apps/web/src/components/SimulationStage.tsx")" = '100dc10583220adf06126bcd944bb999ee3e7ad6'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/plugin.ts)" = 'e9f6978b713dee916a1df2180595b817f3a1fcd3'
+          test "$(git rev-parse HEAD:simulations/em-lc-rlc-oscillation/losslessDetunedClassroom.ts)" = 'e08b2eb741cf15ce4752b0800e00c2900464ba71'
+          (cd artifacts/ld-final-sealed-dist; sha256sum -c SHA256SUMS; printf '%s  dist.tgz\n' "$PHYSFORGE_LD_DIST_TAR" | sha256sum -c -)
+          tar -xzf artifacts/ld-final-sealed-dist/dist.tgz -C apps/web
+          printf '%s  apps/web/dist/index.html\n' "$PHYSFORGE_LD_DIST_INDEX" | sha256sum -c -
+          mkdir -p "$PHYSFORGE_LD_OUT"
+          printf 'built=%s\nsourceGitParent=%s\nrunnerHarness=%s\nsourceDistRun=47474581006\nsourceDistArtifact=15913207218\nsourceArchiveSHA256=316a9796b72e5ed62dcb195f1244f006bae6d3c90b90c14d80b798030bff4e01\n' "$PHYSFORGE_LD_PRODUCT" "$PHYSFORGE_LD_BUILT_PARENT" "$GITHUB_SHA" > "$PHYSFORGE_LD_OUT/source.txt"
+          sha256sum artifacts/ld-final-sealed-dist/dist.tgz apps/web/dist/index.html >> "$PHYSFORGE_LD_OUT/source.txt"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verified classroom font and genuine Chromium only
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          pnpm exec playwright install --with-deps chromium
+      - run: node scripts/requalification-e09-lossless-detuned-local-r2.mjs
+        timeout-minutes: 6
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-e09-lossless-detuned-local-r2-web
+          path: artifacts/e09-lossless-detuned-sealed-web/
+          if-no-files-found: error
+          retention-days: 30
