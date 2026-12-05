@@ -4,18 +4,19 @@
   "branch": "assist/v4-cloud-luna-2-wave-em",
   "task_id": "PF-V4-CL2-WAVE-EM-20261205",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-05T12:53:30Z",
-  "latest_product_sha": "e293743fb2869f61a14ada5e40f74e7d6767a572",
+  "updated_at_utc": "2026-12-05T13:40:39Z",
+  "latest_product_sha": "91b7efd4271042f20911dffae7dcf179bcf6791f",
   "last_evidence": [
     "Repository riyuewuxing/PhysForge was read from GitHub and verified public; the isolated branch was created at the shared integration baseline e293743fb2869f61a14ada5e40f74e7d6767a572.",
     "B branch HEAD cd0045963d66f92439571f983775176950c7732f and product 75eaaedf99d332a9c2bd5f5a1fe02bb7aadc362e were verified STOPPED from its handoff and state file.",
     "C branch HEAD b8f32333c002dad85f1138575b146d6319141db6 and product dee1a0cab220f786abf4c81dba12774c330458d5 were verified STOPPED from its handoff and state file.",
-    "The dedicated workflow is scoped to this branch, uses the public ubuntu-latest runner with a repository/private guard, and stores screenshots and reports as Actions artifacts. No product acceptance run has completed yet."
+    "W02 product SHA 91b7efd4271042f20911dffae7dcf179bcf6791f passed public Actions run 47525907585 (artifact 15935034438): 31 model assertions, 30 workbench rows, 6 direct-speech rows, 6 Story rows, 1 dynamic-interaction row, and 1 invalid-configuration row; all browser issues/errors were zero.",
+    "Manually reviewed the W02 390x844 DPR2 post-fix invalid-overlap interaction screenshot from run 47525907585: the warning is above the tank, the requested 20-cell width and 14-cell separation remain visible in the audit record, and the simulation time remains t=0.00 s. Direct-speech and Story screenshots were also reviewed."
   ],
-  "completed": [],
+  "completed": [
+    "W02: invalid 20-cell-width / 14-cell-separation request remains unchanged, displays the warning above the tank, and does not start solving; all six presets pass the five-environment workbench, direct-speech, Story, formula-overflow, and real dynamic-interaction checks. Product SHA 91b7efd4271042f20911dffae7dcf179bcf6791f; Actions run 47525907585; artifact 15935034438."
+  ],
   "remaining": [
-    "Capture and manually review the e293 baseline for all W01, W02, E07, and E08 presets across the five required environments, direct speech, applicable Story views, and real interactions.",
-    "Port and visually reverify the W02 invalid-overlap presentation while proving the requested 20-cell width and 14-cell separation remain unchanged and solving stays halted.",
     "Repair and verify the E07 portrait waveform/readout/label collisions.",
     "Repair and verify the E08 portrait grid and multi-tap label/value collisions.",
     "Complete W01/W02 dynamic interaction and all-preset acceptance plus applicable scientific correctness checks for all four models.",
@@ -23,5 +24,5 @@
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Push the isolated audit harness to the authorized public repository, verify the baseline Actions result, then port model-owned changes and fix only observed defects in W01/W02/E07/E08."
+  "next_action": "Port E07's owned model changes, inspect real portrait screenshots, and fix waveform/readout/label collisions without shrinking text or changing physical values."
 }
