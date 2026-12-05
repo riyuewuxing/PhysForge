@@ -168,7 +168,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     };
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
     const compactTape=activeLayers.has('tape'),compactGraph=!state.syntheticTapeOnly&&activeLayers.has('afCurve');
-    const edgeX=toScreen(-1.75,0).x,plotWidth=m.len(3.5),plotMid=edgeX+plotWidth/2;
+    const edgeX=toScreen(-1.75,0).x,plotWidth=m.len(3.5);
     const labelText=(idx:number,reading:number)=>'x'+idx+'='+reading.toFixed(2);
     const lessonTape=lesson&&compactTape?tapeGeometry(state,params):undefined;
     const widths=(items:readonly string[])=>{
@@ -177,18 +177,60 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     };
     const legendT=['实线：理论','虚线：OLS','圆点：模拟逐差'] as const;
     const readWidth=lessonTape?widths(lessonTape.dots.map(x=>labelText(x.index,x.reading))):0;
-    const legendTop=graphBottom+m.len(.085)+legible+6;
-    const csvTop=legendTop+legible+4;
-    const readTop=(state.csvOverlayPoints.length?csvTop:legendTop)+legible+6;
+    const standardLegendY=graphBottom+m.len(.085)+legible+6;
+    const standardCsvY=standardLegendY+legible+4;
+    const legendWide=lesson&&!compact&&compactGraph?widths(legendT):0;
+    const csvWide=lesson&&state.csvOverlayPoints.length?widths(['方点：CSV 教学样例（非实测）']):0;
+    const normalFooter=lesson&&!compact&&compactGraph&&legendWide+6<=plotWidth/3&&
+      (!state.csvOverlayPoints.length||csvWide+8<=plotWidth)&&
+      (state.csvOverlayPoints.length?standardCsvY:standardLegendY)+legible<=viewport.height-8;
     const readStep=legible+5;
-    const stockLegend=lesson&&!compact&&compactGraph&&
-      widths(legendT)+6<=plotWidth/3&&
-      (!state.csvOverlayPoints.length||widths(['方点：CSV 教学样例（非实测）'])+8<=plotWidth)&&
-      (state.csvOverlayPoints.length?csvTop:legendTop)+legible<=viewport.height-8;
-    // When seven physical cells cannot fit 12px labels, use a verified single
-    // readout band under the graph. The paper itself and its hit targets stay put.
+    const rightX=edgeX+plotWidth+m.len(.12)+26+legible;
+    const rightWidth=viewport.width-rightX-12;
+    const rightTop=Math.max(66,tapeTop+22);
+    const rightCsvY=rightTop+2*(legible+4);
+    const rightReadTop=(state.csvOverlayPoints.length?rightCsvY:rightTop+legible+4)+legible+6;
+    const shortTapeNote='预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm';
+    const fineSummary='a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+underIntercepts(state);
+    const noteY=tapeTop-16;
+    const shortSummaryY=noteY-legible-4;
+    const summaryCss=Math.max(13,legible);
+    // The generic label resolver is intentionally not used for these two
+    // texts when their true ink fits above the paper and the ruler's ticks.
+    // Otherwise it can place white summary glyphs on the white tape.
+    const pinnedHead=(()=>{
+      if(!lesson||compact||!lessonTape||viewport.height<300)return null;
+      const measure=(value:string,size:number)=>{
+        ctx.save();ctx.font=size+'px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+        const b=ctx.measureText(value);ctx.restore();
+        return {a:Number.isFinite(b.actualBoundingBoxAscent)?b.actualBoundingBoxAscent:size*.58,
+          d:Number.isFinite(b.actualBoundingBoxDescent)?b.actualBoundingBoxDescent:size*.52,w:b.width};
+      };
+      const h=measure(fineSummary,summaryCss),n=measure(shortTapeNote,legible);
+      const rulerAsc=Math.max(0,...lessonTape.ticks.filter(x=>x.major).map(x=>
+        measure(Number(x.reading.toPrecision(5)).toString()+' cm',legible).a));
+      const summaryY=6+h.a,noteY=summaryY+h.d+5+n.a;
+      return Math.max(h.w,n.w)+24<=viewport.width&&noteY+n.d+4<=tapeTop-m.len(.05)-rulerAsc
+        ?{summaryY,noteY}:null;
+    })();
+    // A real short standalone canvas can have less than 80px below a
+    // 145px-wide chart despite ample unused width at its right edge.
+    // Only use this side slot when the readings stay within the viewport.
+    const rightReadCols=rightWidth/4>=readWidth+6?4:3;
+    const rightLastReadY=rightReadTop+(Math.ceil((lessonTape?.dots.length??0)/rightReadCols)-1)*readStep;
+    const shortSide=lesson&&!compact&&compactGraph&&!!lessonTape&&!normalFooter&&viewport.height<300&&
+      shortSummaryY>=10&&rightWidth/2>=legendWide+8&&rightWidth/rightReadCols>=readWidth+6&&
+      (!state.csvOverlayPoints.length||rightWidth>=csvWide+8)&&
+      rightLastReadY+legible/2<=viewport.height-9;
+    const stockLegend=normalFooter||shortSide;
+    const legendTop=shortSide?rightTop:standardLegendY,csvTop=shortSide?rightCsvY:standardCsvY;
+    const readTop=shortSide?rightReadTop:(state.csvOverlayPoints.length?csvTop:legendTop)+legible+6;
+    const bandX=shortSide?rightX:edgeX,bandW=shortSide?rightWidth:plotWidth;
+    const bandMid=bandX+bandW/2,legendCols=shortSide?2:3,readingCols=shortSide?rightReadCols:4;
+    // When seven physical cells cannot fit 12px labels, use a verified
+    // readout band. The paper itself and its hit targets stay put.
     const readAsBand=!!lessonTape&&stockLegend&&readWidth+6>plotWidth/7&&
-      readWidth+6<=plotWidth/4&&readTop+readStep+legible/2<=viewport.height-9;
+      readWidth+6<=bandW/readingCols&&readTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;
     const put=(id:string,x:number,y:number,text:string,color=ink,font='11px ui-sans-serif, system-ui')=>{
       const q=toScreen(x,y),r=lesson&&font==='11px ui-sans-serif, system-ui'?legible+'px ui-sans-serif, system-ui':font;
       labels.push({id,x:q.x,y:q.y,text,color,font:r});
@@ -225,7 +267,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       }
       ctx.strokeStyle='#d97706';ctx.lineWidth=2;line(g.zeroX,tapeY+.14,g.zeroX,tapeY-.32);
       if(compact)compactText('tape-note','50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
-      else put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
+      else if(!shortSide&&!pinnedHead)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
     }
     if(state.syntheticTapeOnly){
       put('tape-law',0,.23,'x(t) = 0.15t + ½at² · SI',ink,'bold 16px ui-sans-serif, system-ui');
@@ -259,14 +301,15 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     }
     if(stockLegend){
       const legColors=projector?['#075985','#6d28d9','#92400e']:['#38bdf8','#c4b5fd','#fbbf24'];
-      legendT.forEach((text,i)=>compactText('under-legend-'+i,text,edgeX+plotWidth*(i+.5)/3,legendTop,legColors[i],legible));
-      if(state.csvOverlayPoints.length)compactText('under-csv','方点：CSV 教学样例（非实测）',plotMid,csvTop,
+      legendT.forEach((text,i)=>compactText('under-legend-'+i,text,bandX+bandW*((i%legendCols)+.5)/legendCols,
+        legendTop+Math.floor(i/legendCols)*(legible+4),legColors[i],legible));
+      if(state.csvOverlayPoints.length)compactText('under-csv','方点：CSV 教学样例（非实测）',bandMid,csvTop,
         projector?'#be123c':'#f43f5e',legible);
     }
     if(readAsBand&&lessonTape){
       for(const d of lessonTape.dots){
-        const row=Math.floor(d.index/4),col=d.index%4;
-        compactText('under-reading-'+d.index,labelText(d.index,d.reading),edgeX+plotWidth*(col+.5)/4,readTop+row*readStep,ink,legible);
+        const row=Math.floor(d.index/readingCols),col=d.index%readingCols;
+        compactText('under-reading-'+d.index,labelText(d.index,d.reading),bandX+bandW*(col+.5)/readingCols,readTop+row*readStep,ink,legible);
       }
     }
     if(compact){
@@ -289,9 +332,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           compactText('reading-'+d.index,labelText(d.index,d.reading),viewport.width*(col+.5)/4,rowTop+row*14,ink,lesson?legible:11);
         }
       }
+    }else if(shortSide||pinnedHead){
+      compactText('under-pinned-summary',fineSummary,viewport.width/2,pinnedHead?.summaryY??shortSummaryY,ink,summaryCss);
+      compactText('under-pinned-note',shortTapeNote,viewport.width/2,pinnedHead?.noteY??noteY,ink,legible);
     }else{
     labels.push({id:'mechanics-error-summary',x:viewport.width*.45,y:26,text:state.syntheticTapeOnly?'合成纸带 · 指定 a='+state.aTrueMps2.toFixed(4)+' m/s²':
-      lesson?'a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+underIntercepts(state):
+      lesson?fineSummary:
       'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',
       color:ink,font:lesson?'bold '+Math.max(13,legible)+'px ui-sans-serif, system-ui':'bold 13px ui-sans-serif, system-ui'});
     }

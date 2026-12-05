@@ -165,6 +165,12 @@ async function story(p,r){
  const hud=tid(p,'story-hud');await hud.getByRole('button',{name:/未平衡摩擦力/}).click();await wait(p,{m:.04,t:0});await settle(p);
  r.progress=(await tid(p,'story-progress').innerText()).trim();assert.equal(r.progress,'1/4');
  r.initial=await shot(p,'actual-Story1-'+p.viewportSize().width+'.png');save();
+ const raw=r.initial.snapshot.paint,paper=raw.paper;
+ const summary=raw.labels.filter(x=>x.t.startsWith('a 真/逐差='));
+ const caption=raw.labels.filter(x=>x.t.startsWith('预先正向运动 · 恒阻力'));
+ r.paperLegibility={paper,summary,caption,summaryToPaper:paper[1]-summary[0]?.rect[3],captionToPaper:paper[1]-caption[0]?.rect[3]};
+ assert.ok(summary.length===1&&caption.length===1&&summary[0].t.includes('未采')&&summary[0].t.includes('OLS'),'show distinct theory and measured-dataset extrapolation, not a paper mark');
+ assert.ok(summary[0].rect[3]+3<=caption[0].rect[1]&&r.paperLegibility.captionToPaper>=4,'both rows clear each other and the true white paper tape');
  const a=r.initial.visual;
  const minimum=p.viewportSize().width===1024?280:.44*(a.captureCanvas[2]-a.captureCanvas[0]);
  assert.ok(a.graphSized[0]>=minimum&&a.graphSized[1]>.50*(a.captureCanvas[3]-a.captureCanvas[1]),'main apparatus stays materially larger than the original observed compact 234px, without spending its recovered text lane');
@@ -210,7 +216,7 @@ try{
  const a=walk(dist).sort().map(n=>[n,sha(fs.readFileSync(path.join(dist,n)))]);
  report.dist={files:a.length,manifest:sha(JSON.stringify(a)),index:sha(fs.readFileSync(path.join(dist,'index.html')))};
  const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();report.browser=browser.version();save();
- for(const width of [1024,3840])await phase('generated-Story1-'+width,width,width*9/16,story);
+ for(const width of [1024,1920,3840])await phase('generated-Story1-'+width,width,width*9/16,story);
 }catch(e){report.stops.push('init');report.error=String(e.stack??e);}
 finally{
  report.status=report.stops.length?'ACTUAL_BASELINE_WITH_FIRST_STOP':'ACTUAL_NATIVE_BASELINE_NOT_STRICT';

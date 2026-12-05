@@ -1,4 +1,4 @@
-name: V4 true X01 paper legend and readout gutters at 1024 and UHD
+name: V4 real X01 summary and explanatory ink above the white paper at three sizes
 on:
   push:
     branches: ['cloud/v4-dot-x01-undercompensated-story']
