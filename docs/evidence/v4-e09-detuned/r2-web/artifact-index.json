@@ -1,0 +1,61 @@
+{
+  "run": 47468196347,
+  "artifact": 15909378954,
+  "zipBytes": 6537966,
+  "zipSha256": "b231eb5f631967cea5a342285d3da5ef85c666ed93e34581a2c3661f9d9d5bf5",
+  "crcValid": true,
+  "members": {
+    "1024-detuned-direct-fullscreen.png": {
+      "bytes": 305353,
+      "sha256": "72702321bb201cf4e5e49a5e6fe82ab23546e1ed6d04beb4a23fcb879f3d9980",
+      "gitBlob": "d7a5811f89628e7ffde635f0bbadc712b43fd316"
+    },
+    "1024-detuned-actual-generated-beat-six.png": {
+      "bytes": 269317,
+      "sha256": "231f4de548faa8f14ae55dccc095d310556efe328a4891270bc1b606ee21c14d",
+      "gitBlob": "b6a3658e8b87be59454527a792affeed5635e2b2"
+    },
+    "3840-detuned-direct-fullscreen.png": {
+      "bytes": 1836932,
+      "sha256": "ed1f998f956758d4412c212e509fd59ffee294711b85434bebad5ab6f83f047a",
+      "gitBlob": "76fd908a894ea46fa0b68b6233f3f68d9f003f90"
+    },
+    "1024-detuned-ordinary.png": {
+      "bytes": 337677,
+      "sha256": "83c81501691efe983cfcc4832ed56e718e8248726ca629e2046feab810f2010c",
+      "gitBlob": "05d483986ea1f79f38aa6c9051907da58de644f1"
+    },
+    "3840-detuned-ordinary.png": {
+      "bytes": 2155613,
+      "sha256": "20810ab23ba7d6545c4740672991e33dc8d1f355f61e87fb7c7629e466f19df8",
+      "gitBlob": "a2e58be7a8a07e8825e90b6687c34a30dc63b795"
+    },
+    "detuned-real-native-start-and-reversal.webm": {
+      "bytes": 1228004,
+      "sha256": "2e0a4b9b967783c7ef15e0ac58368f4c735842a1264dc98a693c9a5c4d55935f",
+      "gitBlob": "f18571d30e1df1b0cd0e136cc4e37391ff935948"
+    },
+    "exact-change-paths.txt": {
+      "bytes": 795,
+      "sha256": "6a800f2b7aee0119a9f5d7e176cdea209761aa5ed227b09f902ca2e6947f2e45",
+      "gitBlob": "c7df0d136a4b0357995bec9ccfb5ccff2ec6ea41"
+    },
+    "report.json": {
+      "bytes": 117066,
+      "sha256": "f11588d2a155c811e00c48d4e143f1c15e401163298d2285a0a7b8f3998352e1",
+      "gitBlob": "9a53e59d0cd575bc1482457ba6ae7f609f8b7d76"
+    },
+    "source.txt": {
+      "bytes": 199,
+      "sha256": "c0b8878998a99b72847eab10c254d85ac3cd77b0c44477fcea98db7c4c908d70",
+      "gitBlob": "272bfb09fb1b12d8f0d5e49e1490b2306e6b5ff2"
+    },
+    "stopped-true-native-short-release-and-current-reversal.png": {
+      "bytes": 465793,
+      "sha256": "a192ba69aff5e9790643a0c066199f1c479381a4888b156439922634f84ad084",
+      "gitBlob": "357b15dfd8ff58a8c3adacde6632476499e89137"
+    }
+  },
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL",
+  "summary": "True compact/UHD ordinary/direct and true sixth Story were obtained. A real product scene occlusion is recorded. The recorder video shows startup only; native motion was not reached because the probe waited on a correctly hidden empty plot."
+}

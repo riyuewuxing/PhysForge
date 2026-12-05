@@ -1,0 +1,4000 @@
+{
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-detuned-driven",
+  "baseline": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "scope": "web",
+  "run": "47468196347",
+  "source": "f23e9619df6c9520ec920a16c71de8ffac81746b",
+  "product": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "seals": {
+    "distIndex": "1a617c92934751a0267c4ee439a9257d60ab1bf649d4e379d397112a893f5327"
+  },
+  "phases": {
+    "true-native-short-release-and-current-reversal": "RED_PRESERVE_ACTUAL",
+    "decode-actual-browser-video": "ACTUAL_SCOPE_ASSERTED",
+    "native-ordinary-and-direct-1024": "ACTUAL_SCOPE_ASSERTED",
+    "actual-generated-story-beat-six": "ACTUAL_SCOPE_ASSERTED",
+    "native-ordinary-and-direct-3840": "ACTUAL_SCOPE_ASSERTED"
+  },
+  "red": [
+    {
+      "name": "true-native-short-release-and-current-reversal",
+      "error": "locator.waitFor: Timeout 10500ms exceeded.\nCall log:\n  - waiting for getByTestId('uplot-container') to be visible\n    25 × locator resolved to hidden <div class=\"w-full\" data-scope-max=\"100\" data-sample-count=\"1\" data-last-sample-t=\"0\" data-testid=\"uplot-container\" data-plot-channel-b=\"uDriveV\" data-plot-channel-a=\"currentI\" data-scope-plot-size=\"384x104\" data-scope-time-type=\"elapsed\" data-scope-axis-css-px=\"uplot-default\">…</div>\n\n    at expandScope (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:183:140)\n    at async motion (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:194:2)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:383:91\n    at async phase (/home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:50:6)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/requalification-e09-detuned-native.mjs:383:4"
+    }
+  ],
+  "holds": [
+    {
+      "kind": "model-detuned-caption-curve-clearance",
+      "frame": "1024-detuned-ordinary.png",
+      "curveGap": -25.049726277372244,
+      "ink": {
+        "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+        "x": 464.0474452554745,
+        "y": 102.47688564476883,
+        "at": {
+          "x": 464.0474452554745,
+          "y": 102.47688564476883
+        },
+        "left": 399.5171718179745,
+        "right": 529.5738124429745,
+        "top": 95.78938564476883,
+        "bottom": 108.78938564476883,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      }
+    },
+    {
+      "kind": "model-detuned-omega-zero-label-detached-from-analytic-peak",
+      "frame": "1024-detuned-ordinary.png",
+      "dx": 54.76542241125401,
+      "omegaLabel": {
+        "s": "ω₀=6.32",
+        "x": 459.22749391727496,
+        "y": 136.07055961070557,
+        "at": {
+          "x": 459.22749391727496,
+          "y": 136.07055961070557
+        },
+        "left": 436.87104860477496,
+        "right": 481.91011110477496,
+        "top": 130.38305961070557,
+        "bottom": 140.38305961070557,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "peak": {
+        "x": 404.46207150602095,
+        "y": 127.80778588807785
+      }
+    },
+    {
+      "kind": "model-detuned-caption-curve-clearance",
+      "frame": "1024-detuned-direct-fullscreen.png",
+      "curveGap": -11.071195966718903,
+      "ink": {
+        "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+        "x": 484.06204379562047,
+        "y": 170.4184914841849,
+        "at": {
+          "x": 484.06204379562047,
+          "y": 170.4184914841849
+        },
+        "left": 419.53177035812047,
+        "right": 549.5884109831204,
+        "top": 163.7309914841849,
+        "bottom": 176.7309914841849,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      }
+    },
+    {
+      "kind": "model-detuned-omega-zero-label-detached-from-analytic-peak",
+      "frame": "1024-detuned-direct-fullscreen.png",
+      "dx": 67.53757039409066,
+      "omegaLabel": {
+        "s": "ω₀=6.32",
+        "x": 478.11800486618006,
+        "y": 218.1435523114355,
+        "at": {
+          "x": 478.11800486618006,
+          "y": 218.1435523114355
+        },
+        "left": 455.76155955368006,
+        "right": 500.80062205368006,
+        "top": 212.4560523114355,
+        "bottom": 222.4560523114355,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "peak": {
+        "x": 410.5804344720894,
+        "y": 207.9537712895377
+      }
+    },
+    {
+      "kind": "shared-native-visible-host-overlap",
+      "frame": "1024-detuned-actual-generated-beat-six.png",
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 1024,
+        "height": 433,
+        "scale": 0.7983869306166639,
+        "offsetX": 51.19999999999999,
+        "offsetY": -33.602189781021906,
+        "safe": {
+          "left": 30,
+          "right": 663,
+          "top": 90,
+          "bottom": 417
+        },
+        "automatic": false,
+        "stockStory": false
+      },
+      "overlays": [
+        {
+          "id": "fullscreen-formula",
+          "left": 679,
+          "right": 999,
+          "top": 23,
+          "bottom": 289.328125
+        },
+        {
+          "id": "fullscreen-title",
+          "left": 67,
+          "right": 458.65625,
+          "top": 23,
+          "bottom": 75
+        },
+        {
+          "id": "fullscreen-controls",
+          "left": 329.96875,
+          "right": 692.03125,
+          "top": 517,
+          "bottom": 571
+        },
+        {
+          "id": "story-hud",
+          "left": 369.203125,
+          "right": 652.78125,
+          "top": 436.25,
+          "bottom": 513
+        }
+      ],
+      "inkHits": [
+        {
+          "label": "解析响应参考（非时域实测）",
+          "ink": [
+            552.6119221411193,
+            50.85306417274937,
+            714.6119221411193,
+            65.85306417274937
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "Iₘ(ω) · 峰值标尺 12.50 A",
+          "ink": [
+            581.8784856865876,
+            97.01079683698295,
+            711.9351263115876,
+            110.01079683698295
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "R=0.80 Ω",
+          "ink": [
+            663.8853192480232,
+            177.2103102189781,
+            715.2486004980232,
+            186.2103102189781
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "|Z|=1.700 Ω",
+          "ink": [
+            659.0991864355232,
+            216.20544403892944,
+            721.0347333105232,
+            228.20544403892944
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "参考 Iₘ=5.882 A · 非瞬时电流",
+          "ink": [
+            562.2474576110097,
+            250.71152676399024,
+            718.9544888610097,
+            263.71152676399026
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "串联 RLC · 有向瞬时量",
+          "ink": [
+            328.48056973274026,
+            42.3499847931873,
+            439.31748379524026,
+            54.3499847931873
+          ],
+          "overlay": "fullscreen-title"
+        },
+        {
+          "label": "R=0.80 Ω",
+          "ink": [
+            359.87095059211526,
+            70.8998631386861,
+            406.70395840461526,
+            78.8998631386861
+          ],
+          "overlay": "fullscreen-title"
+        }
+      ],
+      "hostHits": [
+        [
+          "response",
+          "fullscreen-formula"
+        ],
+        [
+          "ledger",
+          "fullscreen-formula"
+        ]
+      ]
+    },
+    {
+      "kind": "model-detuned-caption-curve-clearance",
+      "frame": "1024-detuned-actual-generated-beat-six.png",
+      "curveGap": -14.16069043905837,
+      "ink": {
+        "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+        "x": 646.4087591240876,
+        "y": 103.69829683698295,
+        "at": {
+          "x": 646.4087591240876,
+          "y": 103.69829683698295
+        },
+        "left": 581.8784856865876,
+        "right": 711.9351263115876,
+        "top": 97.01079683698295,
+        "bottom": 110.01079683698295,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      }
+    },
+    {
+      "kind": "model-detuned-omega-zero-label-detached-from-analytic-peak",
+      "frame": "1024-detuned-actual-generated-beat-six.png",
+      "dx": 65.98943124465586,
+      "omegaLabel": {
+        "s": "ω₀=6.32",
+        "x": 640.6009732360097,
+        "y": 149.7104622871046,
+        "at": {
+          "x": 640.6009732360097,
+          "y": 149.7104622871046
+        },
+        "left": 618.2445279235097,
+        "right": 663.2835904235097,
+        "top": 144.0229622871046,
+        "bottom": 154.0229622871046,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "peak": {
+        "x": 574.6115419913539,
+        "y": 139.75425790754258
+      }
+    },
+    {
+      "kind": "model-detuned-signed-reactance-missing",
+      "frame": "1024-detuned-actual-generated-beat-six.png",
+      "expected": -1.5
+    },
+    {
+      "kind": "model-detuned-reference-phase-missing",
+      "frame": "1024-detuned-actual-generated-beat-six.png",
+      "expected": -1.0808390005411683
+    },
+    {
+      "kind": "model-detuned-omega-zero-label-detached-from-analytic-peak",
+      "frame": "3840-detuned-ordinary.png",
+      "dx": 319.4095293955843,
+      "omegaLabel": {
+        "s": "ω₀=6.32",
+        "x": 2174.9065161192216,
+        "y": 551.99114203163,
+        "at": {
+          "x": 2174.9065161192216,
+          "y": 551.99114203163
+        },
+        "left": 2152.5500708067216,
+        "right": 2197.5891333067216,
+        "top": 546.30364203163,
+        "bottom": 556.30364203163,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "peak": {
+        "x": 1855.4969867236373,
+        "y": 503.79999239659355
+      }
+    },
+    {
+      "kind": "model-detuned-omega-zero-label-detached-from-analytic-peak",
+      "frame": "3840-detuned-direct-fullscreen.png",
+      "dx": 360.5872518377373,
+      "omegaLabel": {
+        "s": "ω₀=6.32",
+        "x": 2194.8182043650795,
+        "y": 694.1032118055555,
+        "at": {
+          "x": 2194.8182043650795,
+          "y": 694.1032118055555
+        },
+        "left": 2172.4617590525795,
+        "right": 2217.5008215525795,
+        "top": 688.4157118055555,
+        "bottom": 698.4157118055555,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "peak": {
+        "x": 1834.2309525273422,
+        "y": 639.6993427579365
+      }
+    },
+    {
+      "kind": "model-detuned-UHD-classroom-text",
+      "frame": "3840-detuned-direct-fullscreen.png",
+      "qInk": {
+        "s": "q=0.000 C",
+        "x": 608.0386904761905,
+        "y": 739.4397693452381,
+        "at": {
+          "x": 608.0386904761905,
+          "y": 739.4397693452381
+        },
+        "left": 582.5045107886905,
+        "right": 633.6290225074405,
+        "top": 734.4710193452381,
+        "bottom": 744.4710193452381,
+        "font": "11px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": 609.0435267857143
+      }
+    }
+  ],
+  "errors": [],
+  "network": [],
+  "photos": {
+    "stopped-true-native-short-release-and-current-reversal.png": {
+      "bytes": 465793,
+      "sha": "a192ba69aff5e9790643a0c066199f1c479381a4888b156439922634f84ad084",
+      "dimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "native": "native viewport"
+    },
+    "1024-detuned-ordinary.png": {
+      "bytes": 337677,
+      "sha": "83c81501691efe983cfcc4832ed56e718e8248726ca629e2046feab810f2010c",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "native": "native viewport"
+    },
+    "1024-detuned-direct-fullscreen.png": {
+      "bytes": 305353,
+      "sha": "72702321bb201cf4e5e49a5e6fe82ab23546e1ed6d04beb4a23fcb879f3d9980",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "native": "native viewport"
+    },
+    "1024-detuned-actual-generated-beat-six.png": {
+      "bytes": 269317,
+      "sha": "231f4de548faa8f14ae55dccc095d310556efe328a4891270bc1b606ee21c14d",
+      "dimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "native": "native viewport"
+    },
+    "3840-detuned-ordinary.png": {
+      "bytes": 2155613,
+      "sha": "20810ab23ba7d6545c4740672991e33dc8d1f355f61e87fb7c7629e466f19df8",
+      "dimensions": {
+        "width": 3840,
+        "height": 2160
+      },
+      "native": "native viewport"
+    },
+    "3840-detuned-direct-fullscreen.png": {
+      "bytes": 1836932,
+      "sha": "ed1f998f956758d4412c212e509fd59ffee294711b85434bebad5ab6f83f047a",
+      "dimensions": {
+        "width": 3840,
+        "height": 2160
+      },
+      "native": "native viewport"
+    }
+  },
+  "frames": {
+    "1024": {
+      "ordinary": {
+        "appearance": {
+          "frame": "1024-detuned-ordinary.png",
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 976,
+            "height": 528,
+            "scale": 0.5433747450170808,
+            "offsetX": -86.69999999999999,
+            "offsetY": -100.38686131386862,
+            "safe": {
+              "left": 30,
+              "right": 675,
+              "top": 28,
+              "bottom": 355
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 49,
+            "y": 49,
+            "width": 976,
+            "height": 528,
+            "back": [
+              976,
+              528
+            ]
+          },
+          "overlays": [
+            {
+              "id": "right-control-panel",
+              "left": 691,
+              "right": 963,
+              "top": 21,
+              "bottom": 515
+            },
+            {
+              "id": "floating-scope-dock",
+              "left": 282,
+              "right": 692,
+              "top": 369,
+              "bottom": 515
+            }
+          ],
+          "groups": {
+            "circuit": {
+              "left": 146.27493917274936,
+              "top": 82.3625304136253,
+              "right": 339.4172749391727,
+              "bottom": 242.79805352798053
+            },
+            "response": {
+              "left": 375.2226277372263,
+              "top": 72.0340632603406,
+              "right": 554.9379562043796,
+              "bottom": 233.84671532846716
+            },
+            "ledger": {
+              "left": 159.70194647201944,
+              "top": 250.37226277372264,
+              "right": 545.2980535279805,
+              "bottom": 258.6350364963504
+            },
+            "rail": {
+              "left": 173.47323600973232,
+              "top": 294.4403892944039,
+              "right": 531.5267639902677,
+              "bottom": 317.16301703163015
+            }
+          },
+          "inkHits": [],
+          "hostHits": [],
+          "paths": {
+            "r": true,
+            "net": true,
+            "z": true
+          },
+          "vector": {
+            "base": {
+              "x": 424.7992700729927,
+              "y": 180.13868613138686
+            },
+            "re": {
+              "x": 434.2739172749392,
+              "y": 180.13868613138686
+            },
+            "z": {
+              "x": 434.2739172749392,
+              "y": 197.9036496350365
+            }
+          },
+          "selectedPoint": {
+            "x": 392.59875483039934,
+            "y": 107.06984399599253
+          },
+          "analyticPeak": {
+            "x": 404.46207150602095,
+            "y": 127.80778588807785
+          },
+          "curveN": 172,
+          "curveGap": -25.049726277372244,
+          "captionText": "Iₘ(ω) · 峰值标尺 12.50 A",
+          "peakLabelInk": {
+            "s": "ω₀=6.32",
+            "x": 459.22749391727496,
+            "y": 136.07055961070557,
+            "at": {
+              "x": 459.22749391727496,
+              "y": 136.07055961070557
+            },
+            "left": 436.87104860477496,
+            "right": 481.91011110477496,
+            "top": 130.38305961070557,
+            "bottom": 140.38305961070557,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "peakAnchoringError": 54.76542241125401,
+          "referenceInk": {
+            "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+            "x": 459.22749391727496,
+            "y": 226.27250608272507,
+            "at": {
+              "x": 459.22749391727496,
+              "y": 226.27250608272507
+            },
+            "left": 380.87397829227496,
+            "right": 537.581009542275,
+            "top": 218.58500608272507,
+            "bottom": 231.58500608272507,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "xCInk": {
+            "s": "X_C=2.50",
+            "x": 388.9939172749392,
+            "y": 202.1727493917275,
+            "at": {
+              "x": 388.9939172749392,
+              "y": 202.1727493917275
+            },
+            "left": 362.1404016499392,
+            "right": 416.1736047749392,
+            "top": 196.4852493917275,
+            "bottom": 208.4852493917275,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "internalReferenceIntersections": [],
+          "referenceLedgerHit": false,
+          "qInk": {
+            "s": "q=0.000 C",
+            "x": 218.22992700729927,
+            "y": 142.95620437956202,
+            "at": {
+              "x": 218.22992700729927,
+              "y": 142.95620437956202
+            },
+            "left": 192.69574731979927,
+            "right": 243.82025903854927,
+            "top": 137.98745437956202,
+            "bottom": 147.98745437956202,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 89.95620437956207
+          },
+          "allLabels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 457.161800486618,
+              "y": 61.017031630170294,
+              "at": {
+                "x": 457.161800486618,
+                "y": 61.017031630170294
+              },
+              "left": 371.661800486618,
+              "right": 533.661800486618,
+              "top": 52.595156630170294,
+              "bottom": 67.5951566301703,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+              "x": 464.0474452554745,
+              "y": 102.47688564476883,
+              "at": {
+                "x": 464.0474452554745,
+                "y": 102.47688564476883
+              },
+              "left": 399.5171718179745,
+              "right": 529.5738124429745,
+              "top": 95.78938564476883,
+              "bottom": 108.78938564476883,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "ω₀=6.32",
+              "x": 459.22749391727496,
+              "y": 136.07055961070557,
+              "at": {
+                "x": 459.22749391727496,
+                "y": 136.07055961070557
+              },
+              "left": 436.87104860477496,
+              "right": 481.91011110477496,
+              "top": 130.38305961070557,
+              "bottom": 140.38305961070557,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.00",
+              "x": 388.9939172749392,
+              "y": 159.4817518248175,
+              "at": {
+                "x": 388.9939172749392,
+                "y": 159.4817518248175
+              },
+              "left": 363.1364953999392,
+              "right": 415.1775110249392,
+              "top": 153.7942518248175,
+              "bottom": 165.7942518248175,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=2.50",
+              "x": 388.9939172749392,
+              "y": 202.1727493917275,
+              "at": {
+                "x": 388.9939172749392,
+                "y": 202.1727493917275
+              },
+              "left": 362.1404016499392,
+              "right": 416.1736047749392,
+              "top": 196.4852493917275,
+              "bottom": 208.4852493917275,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 499.852798053528,
+              "y": 163.61313868613138,
+              "at": {
+                "x": 499.852798053528,
+                "y": 163.61313868613138
+              },
+              "left": 474.185805866028,
+              "right": 525.549087116028,
+              "top": 157.92563868613138,
+              "bottom": 166.92563868613138,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=1.700 Ω",
+              "x": 499.852798053528,
+              "y": 195.9756690997567,
+              "at": {
+                "x": 499.852798053528,
+                "y": 195.9756690997567
+              },
+              "left": 469.399673053528,
+              "right": 531.335219928528,
+              "top": 190.2881690997567,
+              "bottom": 202.2881690997567,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+              "x": 459.22749391727496,
+              "y": 226.27250608272507,
+              "at": {
+                "x": 459.22749391727496,
+                "y": 226.27250608272507
+              },
+              "left": 380.87397829227496,
+              "right": 537.581009542275,
+              "top": 218.58500608272507,
+              "bottom": 231.58500608272507,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 245.77250608272504,
+              "y": 52.75425790754255,
+              "at": {
+                "x": 245.77250608272504,
+                "y": 52.75425790754255
+              },
+              "left": 190.85404905147504,
+              "right": 301.69096311397504,
+              "top": 45.78550790754255,
+              "bottom": 57.78550790754255,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 193.2408759124088
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 245.77250608272504,
+              "y": 74.78832116788318,
+              "at": {
+                "x": 245.77250608272504,
+                "y": 74.78832116788318
+              },
+              "left": 222.24442991085004,
+              "right": 269.07743772335004,
+              "top": 69.81957116788318,
+              "bottom": 77.81957116788318,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 103.72749391727496
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 245.77250608272504,
+              "y": 237.97810218978103,
+              "at": {
+                "x": 245.77250608272504,
+                "y": 237.97810218978103
+              },
+              "left": 211.98295530147504,
+              "right": 280.22514280147504,
+              "top": 232.00935218978103,
+              "bottom": 243.00935218978103,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 182.91240875912413
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 212.03284671532845,
+              "y": 123.67639902676399,
+              "at": {
+                "x": 212.03284671532845,
+                "y": 123.67639902676399
+              },
+              "left": 188.63904788720345,
+              "right": 236.08973148095345,
+              "top": 118.70764902676399,
+              "bottom": 126.70764902676397,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 86.51338199513384
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 218.22992700729927,
+              "y": 142.95620437956202,
+              "at": {
+                "x": 218.22992700729927,
+                "y": 142.95620437956202
+              },
+              "left": 192.69574731979927,
+              "right": 243.82025903854927,
+              "top": 137.98745437956202,
+              "bottom": 147.98745437956202,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 89.95620437956207
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 218.22992700729927,
+              "y": 162.2360097323601,
+              "at": {
+                "x": 218.22992700729927,
+                "y": 162.2360097323601
+              },
+              "left": 189.02729028854927,
+              "right": 248.09564966354927,
+              "top": 157.2672597323601,
+              "bottom": 165.2672597323601,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 89.95620437956207
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 282.2664233576642,
+              "y": 175.31873479318733,
+              "at": {
+                "x": 282.2664233576642,
+                "y": 175.31873479318733
+              },
+              "left": 250.91803468578922,
+              "right": 314.2778979670392,
+              "top": 170.34998479318733,
+              "bottom": 178.34998479318733,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 76.18491484184915
+            },
+            {
+              "s": "ω=4.00 rad/s",
+              "x": 228.55839416058393,
+              "y": 297.1946472019465,
+              "at": {
+                "x": 228.55839416058393,
+                "y": 297.1946472019465
+              },
+              "left": 196.59232970745893,
+              "right": 261.02445861370893,
+              "top": 292.2258972019465,
+              "bottom": 300.2258972019465,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 134.71289537712897
+            }
+          ],
+          "arrows": [
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 164.52189781021895,
+                  "y": 92.00243309002431
+                },
+                {
+                  "x": 164.52189781021895,
+                  "y": 153.28467153284672
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 164.52189781021895,
+                  "y": 165.6788321167883
+                },
+                {
+                  "x": 164.52189781021895,
+                  "y": 213.1897810218978
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 164.52189781021895,
+                  "y": 92.00243309002431
+                },
+                {
+                  "x": 222.3613138686131,
+                  "y": 92.00243309002431
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 269.18369829683695,
+                  "y": 92.00243309002431
+                },
+                {
+                  "x": 327.02311435523114,
+                  "y": 92.00243309002431
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 327.02311435523114,
+                  "y": 92.00243309002431
+                },
+                {
+                  "x": 327.02311435523114,
+                  "y": 105.77372262773721
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 327.02311435523114,
+                  "y": 198.0413625304136
+                },
+                {
+                  "x": 327.02311435523114,
+                  "y": 213.1897810218978
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 164.52189781021895,
+                  "y": 213.1897810218978
+                },
+                {
+                  "x": 229.9355231143552,
+                  "y": 213.1897810218978
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 261.6094890510949,
+                  "y": 213.1897810218978
+                },
+                {
+                  "x": 327.02311435523114,
+                  "y": 213.1897810218978
+                }
+              ]
+            },
+            {
+              "color": "#e2e8f0",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 159.70194647201944,
+                  "y": 261.0450121654501
+                },
+                {
+                  "x": 159.70194647201944,
+                  "y": 247.96228710462287
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 377.2883211678832,
+                  "y": 127.80778588807783
+                },
+                {
+                  "x": 550.8065693430657,
+                  "y": 127.80778588807783
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 377.2883211678832,
+                  "y": 127.80778588807783
+                },
+                {
+                  "x": 377.2883211678832,
+                  "y": 83.73965936739658
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 377.2883211678832,
+                  "y": 83.73965936739658
+                },
+                {
+                  "x": 550.8065693430657,
+                  "y": 83.73965936739658
+                }
+              ]
+            },
+            {
+              "color": "#fbbf24",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 404.462071506021,
+                  "y": 127.80778588807783
+                },
+                {
+                  "x": 404.462071506021,
+                  "y": 83.73965936739658
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 378.6654501216545,
+                  "y": 180.13868613138686
+                },
+                {
+                  "x": 548.0523114355232,
+                  "y": 180.13868613138686
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 424.7992700729927,
+                  "y": 215.25547445255475
+                },
+                {
+                  "x": 424.7992700729927,
+                  "y": 142.95620437956202
+                }
+              ]
+            },
+            {
+              "color": "#4ade80",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 424.7992700729927,
+                  "y": 180.13868613138686
+                },
+                {
+                  "x": 424.7992700729927,
+                  "y": 168.29537712895376
+                }
+              ]
+            }
+          ]
+        },
+        "frame": "1024-detuned-ordinary.png"
+      },
+      "direct": {
+        "appearance": {
+          "frame": "1024-detuned-direct-fullscreen.png",
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 1024,
+            "height": 576,
+            "scale": 0.6142566684689557,
+            "offsetX": -114.30000000000001,
+            "offsetY": -35.8905109489051,
+            "safe": {
+              "left": 30,
+              "right": 663,
+              "top": 90,
+              "bottom": 483
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "width": 1024,
+            "height": 576,
+            "back": [
+              1024,
+              576
+            ]
+          },
+          "overlays": [
+            {
+              "id": "fullscreen-formula",
+              "left": 679,
+              "right": 999,
+              "top": 23,
+              "bottom": 289.328125
+            },
+            {
+              "id": "fullscreen-title",
+              "left": 67,
+              "right": 458.65625,
+              "top": 23,
+              "bottom": 75
+            },
+            {
+              "id": "fullscreen-controls",
+              "left": 329.96875,
+              "right": 692.03125,
+              "top": 497,
+              "bottom": 551
+            }
+          ],
+          "groups": {
+            "circuit": {
+              "left": 92.18004866180044,
+              "top": 151.90997566909977,
+              "right": 330.3661800486618,
+              "bottom": 349.7615571776156
+            },
+            "response": {
+              "left": 374.521897810219,
+              "top": 139.17274939172748,
+              "right": 596.1496350364964,
+              "bottom": 338.7226277372263
+            },
+            "ledger": {
+              "left": 108.7384428223844,
+              "top": 359.10218978102193,
+              "right": 584.2615571776156,
+              "bottom": 369.2919708029197
+            },
+            "rail": {
+              "left": 125.72141119221408,
+              "top": 413.44768856447695,
+              "right": 567.2785888077859,
+              "bottom": 441.4695863746959
+            }
+          },
+          "inkHits": [],
+          "hostHits": [],
+          "paths": {
+            "r": true,
+            "net": true,
+            "z": true
+          },
+          "vector": {
+            "base": {
+              "x": 435.66058394160586,
+              "y": 272.4890510948905
+            },
+            "re": {
+              "x": 447.34486618004865,
+              "y": 272.4890510948905
+            },
+            "z": {
+              "x": 447.34486618004865,
+              "y": 294.39708029197084
+            }
+          },
+          "selectedPoint": {
+            "x": 395.95040790038644,
+            "y": 182.379418920853
+          },
+          "analyticPeak": {
+            "x": 410.5804344720894,
+            "y": 207.9537712895377
+          },
+          "curveN": 172,
+          "curveGap": -11.071195966718903,
+          "captionText": "Iₘ(ω) · 峰值标尺 12.50 A",
+          "peakLabelInk": {
+            "s": "ω₀=6.32",
+            "x": 478.11800486618006,
+            "y": 218.1435523114355,
+            "at": {
+              "x": 478.11800486618006,
+              "y": 218.1435523114355
+            },
+            "left": 455.76155955368006,
+            "right": 500.80062205368006,
+            "top": 212.4560523114355,
+            "bottom": 222.4560523114355,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "peakAnchoringError": 67.53757039409066,
+          "referenceInk": {
+            "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+            "x": 478.11800486618006,
+            "y": 329.38199513381994,
+            "at": {
+              "x": 478.11800486618006,
+              "y": 329.38199513381994
+            },
+            "left": 399.76448924118006,
+            "right": 556.4715204911801,
+            "top": 321.69449513381994,
+            "bottom": 334.69449513381994,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "xCInk": {
+            "s": "X_C=2.50",
+            "x": 391.5048661800487,
+            "y": 299.661800486618,
+            "at": {
+              "x": 391.5048661800487,
+              "y": 299.661800486618
+            },
+            "left": 364.6513505550487,
+            "right": 418.6845536800487,
+            "top": 293.974300486618,
+            "bottom": 305.974300486618,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "internalReferenceIntersections": [],
+          "referenceLedgerHit": false,
+          "qInk": {
+            "s": "q=0.000 C",
+            "x": 180.91605839416056,
+            "y": 226.63503649635038,
+            "at": {
+              "x": 180.91605839416056,
+              "y": 226.63503649635038
+            },
+            "left": 155.38187870666056,
+            "right": 206.50639042541056,
+            "top": 221.66628649635038,
+            "bottom": 231.66628649635038,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 111.6350364963504
+          },
+          "allLabels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 475.57055961070563,
+              "y": 125.58637469586374,
+              "at": {
+                "x": 475.57055961070563,
+                "y": 125.58637469586375
+              },
+              "left": 390.07055961070563,
+              "right": 552.0705596107057,
+              "top": 117.16449969586375,
+              "bottom": 132.16449969586375,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+              "x": 484.06204379562047,
+              "y": 170.4184914841849,
+              "at": {
+                "x": 484.06204379562047,
+                "y": 170.4184914841849
+              },
+              "left": 419.53177035812047,
+              "right": 549.5884109831204,
+              "top": 163.7309914841849,
+              "bottom": 176.7309914841849,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "ω₀=6.32",
+              "x": 478.11800486618006,
+              "y": 218.1435523114355,
+              "at": {
+                "x": 478.11800486618006,
+                "y": 218.1435523114355
+              },
+              "left": 455.76155955368006,
+              "right": 500.80062205368006,
+              "top": 212.4560523114355,
+              "bottom": 222.4560523114355,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.00",
+              "x": 391.5048661800487,
+              "y": 247.01459854014598,
+              "at": {
+                "x": 391.5048661800487,
+                "y": 247.01459854014598
+              },
+              "left": 365.6474443050487,
+              "right": 417.6884599300487,
+              "top": 241.32709854014598,
+              "bottom": 253.32709854014598,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=2.50",
+              "x": 391.5048661800487,
+              "y": 299.661800486618,
+              "at": {
+                "x": 391.5048661800487,
+                "y": 299.661800486618
+              },
+              "left": 364.6513505550487,
+              "right": 418.6845536800487,
+              "top": 293.974300486618,
+              "bottom": 305.974300486618,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 528.2177615571777,
+              "y": 252.1094890510949,
+              "at": {
+                "x": 528.2177615571777,
+                "y": 252.1094890510949
+              },
+              "left": 502.5507693696777,
+              "right": 553.9140506196777,
+              "top": 246.4219890510949,
+              "bottom": 255.4219890510949,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=1.700 Ω",
+              "x": 528.2177615571777,
+              "y": 292.01946472019466,
+              "at": {
+                "x": 528.2177615571777,
+                "y": 292.01946472019466
+              },
+              "left": 497.7646365571777,
+              "right": 559.7001834321777,
+              "top": 286.33196472019466,
+              "bottom": 298.33196472019466,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+              "x": 478.11800486618006,
+              "y": 329.38199513381994,
+              "at": {
+                "x": 478.11800486618006,
+                "y": 329.38199513381994
+              },
+              "left": 399.76448924118006,
+              "right": 556.4715204911801,
+              "top": 321.69449513381994,
+              "bottom": 334.69449513381994,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 214.88199513381994,
+              "y": 115.39659367396592,
+              "at": {
+                "x": 214.88199513381994,
+                "y": 115.39659367396592
+              },
+              "left": 159.96353810256994,
+              "right": 270.80045216506994,
+              "top": 108.42784367396592,
+              "bottom": 120.42784367396592,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 239.00729927007305
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 214.88199513381994,
+              "y": 142.56934306569343,
+              "at": {
+                "x": 214.88199513381994,
+                "y": 142.56934306569343
+              },
+              "left": 191.35391896194494,
+              "right": 238.18692677444494,
+              "top": 137.60059306569343,
+              "bottom": 145.60059306569343,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 128.61800486618006
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 214.88199513381994,
+              "y": 343.8175182481752,
+              "at": {
+                "x": 214.88199513381994,
+                "y": 343.8175182481752
+              },
+              "left": 181.09244435256994,
+              "right": 249.33463185256994,
+              "top": 337.8487682481752,
+              "bottom": 348.8487682481752,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 226.2700729927008
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 173.2737226277372,
+              "y": 202.8588807785888,
+              "at": {
+                "x": 173.2737226277372,
+                "y": 202.8588807785888
+              },
+              "left": 149.8799237996122,
+              "right": 197.3306073933622,
+              "top": 197.8901307785888,
+              "bottom": 205.8901307785888,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 107.38929440389296
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 180.91605839416056,
+              "y": 226.63503649635038,
+              "at": {
+                "x": 180.91605839416056,
+                "y": 226.63503649635038
+              },
+              "left": 155.38187870666056,
+              "right": 206.50639042541056,
+              "top": 221.66628649635038,
+              "bottom": 231.66628649635038,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 111.6350364963504
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 180.91605839416056,
+              "y": 250.41119221411194,
+              "at": {
+                "x": 180.91605839416056,
+                "y": 250.41119221411196
+              },
+              "left": 151.71342167541056,
+              "right": 210.78178105041056,
+              "top": 245.44244221411196,
+              "bottom": 253.44244221411196,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 111.6350364963504
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 259.8868613138686,
+              "y": 266.54501216545015,
+              "at": {
+                "x": 259.8868613138686,
+                "y": 266.54501216545015
+              },
+              "left": 228.53847264199362,
+              "right": 291.8983359232436,
+              "top": 261.57626216545015,
+              "bottom": 269.57626216545015,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 94.65206812652069
+            },
+            {
+              "s": "ω=4.00 rad/s",
+              "x": 193.65328467153282,
+              "y": 416.8442822384429,
+              "at": {
+                "x": 193.65328467153282,
+                "y": 416.8442822384429
+              },
+              "left": 161.68722021840782,
+              "right": 226.11934912465782,
+              "top": 411.8755322384429,
+              "bottom": 419.8755322384429,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 166.82968369829686
+            }
+          ],
+          "arrows": [
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 114.68248175182478,
+                  "y": 163.79805352798053
+                },
+                {
+                  "x": 114.68248175182478,
+                  "y": 239.3722627737226
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 114.68248175182478,
+                  "y": 254.65693430656933
+                },
+                {
+                  "x": 114.68248175182478,
+                  "y": 313.24817518248176
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 114.68248175182478,
+                  "y": 163.79805352798053
+                },
+                {
+                  "x": 186.01094890510944,
+                  "y": 163.79805352798053
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 243.75304136253038,
+                  "y": 163.79805352798053
+                },
+                {
+                  "x": 315.0815085158151,
+                  "y": 163.79805352798053
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 315.0815085158151,
+                  "y": 163.79805352798053
+                },
+                {
+                  "x": 315.0815085158151,
+                  "y": 180.7810218978102
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 315.0815085158151,
+                  "y": 294.5669099756691
+                },
+                {
+                  "x": 315.0815085158151,
+                  "y": 313.24817518248176
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 114.68248175182478,
+                  "y": 313.24817518248176
+                },
+                {
+                  "x": 195.35158150851578,
+                  "y": 313.24817518248176
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 234.41240875912405,
+                  "y": 313.24817518248176
+                },
+                {
+                  "x": 315.0815085158151,
+                  "y": 313.24817518248176
+                }
+              ]
+            },
+            {
+              "color": "#e2e8f0",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 108.7384428223844,
+                  "y": 372.2639902676399
+                },
+                {
+                  "x": 108.7384428223844,
+                  "y": 356.1301703163017
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 377.06934306569343,
+                  "y": 207.9537712895377
+                },
+                {
+                  "x": 591.0547445255474,
+                  "y": 207.9537712895377
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 377.06934306569343,
+                  "y": 207.9537712895377
+                },
+                {
+                  "x": 377.06934306569343,
+                  "y": 153.60827250608273
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 377.06934306569343,
+                  "y": 153.60827250608273
+                },
+                {
+                  "x": 591.0547445255474,
+                  "y": 153.60827250608273
+                }
+              ]
+            },
+            {
+              "color": "#fbbf24",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 410.5804344720894,
+                  "y": 207.9537712895377
+                },
+                {
+                  "x": 410.5804344720894,
+                  "y": 153.60827250608273
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 378.7676399026764,
+                  "y": 272.4890510948905
+                },
+                {
+                  "x": 587.6581508515815,
+                  "y": 272.4890510948905
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 435.66058394160586,
+                  "y": 315.79562043795625
+                },
+                {
+                  "x": 435.66058394160586,
+                  "y": 226.63503649635038
+                }
+              ]
+            },
+            {
+              "color": "#4ade80",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 435.66058394160586,
+                  "y": 272.4890510948905
+                },
+                {
+                  "x": 435.66058394160586,
+                  "y": 257.883698296837
+                }
+              ]
+            }
+          ]
+        },
+        "frame": "1024-detuned-direct-fullscreen.png"
+      }
+    },
+    "3840": {
+      "ordinary": {
+        "appearance": {
+          "frame": "3840-detuned-ordinary.png",
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 3744,
+            "height": 2044,
+            "scale": 0.8186417841350787,
+            "offsetX": -132.36249999999995,
+            "offsetY": -309.3716925182482,
+            "safe": {
+              "left": 30,
+              "right": 3074.875,
+              "top": 28,
+              "bottom": 1722.546875
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 97,
+            "y": 116.1875,
+            "width": 3744,
+            "height": 2044,
+            "back": [
+              3744,
+              2044
+            ]
+          },
+          "overlays": [
+            {
+              "id": "right-control-panel",
+              "left": 3090.875,
+              "right": 3731,
+              "top": 21,
+              "bottom": 1782.8125
+            },
+            {
+              "id": "floating-scope-dock",
+              "left": 1275.8046875,
+              "right": 2466.1953125,
+              "top": 1736.546875,
+              "bottom": 2031.8125
+            }
+          ],
+          "groups": {
+            "circuit": {
+              "left": 349.66672369221374,
+              "top": 238.74866940389285,
+              "right": 1476.1348464111923,
+              "bottom": 1174.4601581508516
+            },
+            "response": {
+              "left": 1684.9631614963505,
+              "top": 178.50973236009713,
+              "right": 2733.1206660583944,
+              "bottom": 1122.2530793795622
+            },
+            "ledger": {
+              "left": 427.97734184914816,
+              "top": 1218.6353786496352,
+              "right": 2676.897658150852,
+              "bottom": 1266.8265282846714
+            },
+            "rail": {
+              "left": 508.29592457420904,
+              "top": 1475.65484336983,
+              "right": 2596.579075425791,
+              "bottom": 1608.1805048661802
+            }
+          },
+          "inkHits": [],
+          "hostHits": [],
+          "paths": {
+            "r": true,
+            "net": true,
+            "z": true
+          },
+          "vector": {
+            "base": {
+              "x": 1974.1100593065694,
+              "y": 809.0106067518248
+            },
+            "re": {
+              "x": 2029.3692442214112,
+              "y": 809.0106067518248
+            },
+            "z": {
+              "x": 2029.3692442214112,
+              "y": 912.6215784671533
+            }
+          },
+          "selectedPoint": {
+            "x": 1786.3063144053242,
+            "y": 382.8496560576784
+          },
+          "analyticPeak": {
+            "x": 1855.4969867236373,
+            "y": 503.79999239659355
+          },
+          "curveN": 172,
+          "curveGap": 238.79573394216527,
+          "captionText": "Iₘ(ω) · 峰值标尺 12.50 A",
+          "peakLabelInk": {
+            "s": "ω₀=6.32",
+            "x": 2174.9065161192216,
+            "y": 551.99114203163,
+            "at": {
+              "x": 2174.9065161192216,
+              "y": 551.99114203163
+            },
+            "left": 2152.5500708067216,
+            "right": 2197.5891333067216,
+            "top": 546.30364203163,
+            "bottom": 556.30364203163,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "peakAnchoringError": 319.4095293955843,
+          "referenceInk": {
+            "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+            "x": 2174.9065161192216,
+            "y": 1078.0778588807786,
+            "at": {
+              "x": 2174.9065161192216,
+              "y": 1078.0778588807786
+            },
+            "left": 2096.5530004942216,
+            "right": 2253.2600317442216,
+            "top": 1070.3903588807786,
+            "bottom": 1083.3903588807786,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "xCInk": {
+            "s": "X_C=2.50",
+            "x": 1765.2817442214114,
+            "y": 937.5203391119221,
+            "at": {
+              "x": 1765.2817442214114,
+              "y": 937.5203391119221
+            },
+            "left": 1738.4282285964114,
+            "right": 1792.4614317214114,
+            "top": 931.8328391119221,
+            "bottom": 943.8328391119221,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "internalReferenceIntersections": [],
+          "referenceLedgerHit": false,
+          "qInk": {
+            "s": "q=0.000 C",
+            "x": 769.3313184306568,
+            "y": 592.1504333941605,
+            "at": {
+              "x": 769.3313184306568,
+              "y": 592.1504333941605
+            },
+            "left": 743.7971387431568,
+            "right": 794.9216504619068,
+            "top": 587.1816833941605,
+            "bottom": 597.1816833941605,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 539.1504333941607
+          },
+          "allLabels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 2162.8587287104624,
+              "y": 114.25486618004845,
+              "at": {
+                "x": 2162.8587287104624,
+                "y": 114.25486618004845
+              },
+              "left": 2077.3587287104624,
+              "right": 2239.3587287104624,
+              "top": 105.83299118004845,
+              "bottom": 120.83299118004845,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+              "x": 2203.018020072993,
+              "y": 198.58937804136235,
+              "at": {
+                "x": 2203.018020072993,
+                "y": 198.58937804136235
+              },
+              "left": 2138.487746635493,
+              "right": 2268.544387260493,
+              "top": 191.90187804136235,
+              "bottom": 204.90187804136235,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "ω₀=6.32",
+              "x": 2174.9065161192216,
+              "y": 551.99114203163,
+              "at": {
+                "x": 2174.9065161192216,
+                "y": 551.99114203163
+              },
+              "left": 2152.5500708067216,
+              "right": 2197.5891333067216,
+              "top": 546.30364203163,
+              "bottom": 556.30364203163,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.00",
+              "x": 1765.2817442214114,
+              "y": 688.5327326642335,
+              "at": {
+                "x": 1765.2817442214114,
+                "y": 688.5327326642335
+              },
+              "left": 1739.4243223464114,
+              "right": 1791.4653379714114,
+              "top": 682.8452326642335,
+              "bottom": 694.8452326642335,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=2.50",
+              "x": 1765.2817442214114,
+              "y": 937.5203391119221,
+              "at": {
+                "x": 1765.2817442214114,
+                "y": 937.5203391119221
+              },
+              "left": 1738.4282285964114,
+              "right": 1792.4614317214114,
+              "top": 931.8328391119221,
+              "bottom": 943.8328391119221,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 2411.8463351581513,
+              "y": 712.6283074817518,
+              "at": {
+                "x": 2411.8463351581513,
+                "y": 712.6283074817518
+              },
+              "left": 2386.1793429706513,
+              "right": 2437.5426242206513,
+              "top": 706.9408074817518,
+              "bottom": 715.9408074817518,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=1.700 Ω",
+              "x": 2411.8463351581513,
+              "y": 901.3769768856448,
+              "at": {
+                "x": 2411.8463351581513,
+                "y": 901.3769768856448
+              },
+              "left": 2381.3932101581513,
+              "right": 2443.3287570331513,
+              "top": 895.6894768856448,
+              "bottom": 907.6894768856448,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+              "x": 2174.9065161192216,
+              "y": 1078.0778588807786,
+              "at": {
+                "x": 2174.9065161192216,
+                "y": 1078.0778588807786
+              },
+              "left": 2096.5530004942216,
+              "right": 2253.2600317442216,
+              "top": 1070.3903588807786,
+              "bottom": 1083.3903588807786,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 929.9684838807784,
+              "y": 66.06371654501197,
+              "at": {
+                "x": 929.9684838807784,
+                "y": 66.06371654501197
+              },
+              "left": 875.0500268495284,
+              "right": 985.8869409120284,
+              "top": 59.09496654501197,
+              "bottom": 71.09496654501197,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 1141.539803832117
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 929.9684838807784,
+              "y": 194.57344890510933,
+              "at": {
+                "x": 929.9684838807784,
+                "y": 194.57344890510933
+              },
+              "left": 906.4404077089034,
+              "right": 953.2734155214034,
+              "top": 189.60469890510933,
+              "bottom": 197.60469890510933,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 619.4690161192216
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 929.9684838807784,
+              "y": 1146.3486541970804,
+              "at": {
+                "x": 929.9684838807784,
+                "y": 1146.3486541970804
+              },
+              "left": 896.1789330995284,
+              "right": 964.4211205995284,
+              "top": 1140.3799041970804,
+              "bottom": 1151.3799041970804,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 1081.3008667883214
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 733.1879562043794,
+              "y": 479.70441757907537,
+              "at": {
+                "x": 733.1879562043794,
+                "y": 479.70441757907537
+              },
+              "left": 709.7941573762544,
+              "right": 757.2448409700044,
+              "top": 474.73566757907537,
+              "bottom": 482.73566757907537,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 519.0707877128955
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 769.3313184306568,
+              "y": 592.1504333941605,
+              "at": {
+                "x": 769.3313184306568,
+                "y": 592.1504333941605
+              },
+              "left": 743.7971387431568,
+              "right": 794.9216504619068,
+              "top": 587.1816833941605,
+              "bottom": 597.1816833941605,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 539.1504333941607
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 769.3313184306568,
+              "y": 704.5964492092457,
+              "at": {
+                "x": 769.3313184306568,
+                "y": 704.5964492092457
+              },
+              "left": 740.1286817119068,
+              "right": 799.1970410869068,
+              "top": 699.6276992092457,
+              "bottom": 707.6276992092457,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 539.1504333941607
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 1142.8127281021898,
+              "y": 780.8991027980535,
+              "at": {
+                "x": 1142.8127281021898,
+                "y": 780.8991027980535
+              },
+              "left": 1111.4643394303148,
+              "right": 1174.8242027115648,
+              "top": 775.9303527980535,
+              "bottom": 783.9303527980535,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 458.8318506690998
+            },
+            {
+              "s": "ω=4.00 rad/s",
+              "x": 829.5702554744524,
+              "y": 1491.718559914842,
+              "at": {
+                "x": 829.5702554744524,
+                "y": 1491.718559914842
+              },
+              "left": 797.6041910213274,
+              "right": 862.0363199275774,
+              "top": 1486.749809914842,
+              "bottom": 1494.749809914842,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 800.1858272506084
+            }
+          ],
+          "arrows": [
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 456.0888458029194,
+                  "y": 294.97167731143537
+                },
+                {
+                  "x": 456.0888458029194,
+                  "y": 652.3893704379561
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 456.0888458029194,
+                  "y": 724.676094890511
+                },
+                {
+                  "x": 456.0888458029194,
+                  "y": 1001.7752052919708
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 456.0888458029194,
+                  "y": 294.97167731143537
+                },
+                {
+                  "x": 793.426893248175,
+                  "y": 294.97167731143537
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1066.5100745133818,
+                  "y": 294.97167731143537
+                },
+                {
+                  "x": 1403.8481219586374,
+                  "y": 294.97167731143537
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1403.8481219586374,
+                  "y": 294.97167731143537
+                },
+                {
+                  "x": 1403.8481219586374,
+                  "y": 375.29026003649625
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1403.8481219586374,
+                  "y": 913.4247642944039
+                },
+                {
+                  "x": 1403.8481219586374,
+                  "y": 1001.7752052919708
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 456.0888458029194,
+                  "y": 1001.7752052919708
+                },
+                {
+                  "x": 837.6021137469585,
+                  "y": 1001.7752052919708
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1022.3348540145984,
+                  "y": 1001.7752052919708
+                },
+                {
+                  "x": 1403.8481219586374,
+                  "y": 1001.7752052919708
+                }
+              ]
+            },
+            {
+              "color": "#e2e8f0",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 427.97734184914816,
+                  "y": 1280.8822802615573
+                },
+                {
+                  "x": 427.97734184914816,
+                  "y": 1204.5796266727493
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1697.0109489051094,
+                  "y": 503.79999239659355
+                },
+                {
+                  "x": 2709.025091240876,
+                  "y": 503.79999239659355
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1697.0109489051094,
+                  "y": 503.79999239659355
+                },
+                {
+                  "x": 1697.0109489051094,
+                  "y": 246.78052767639895
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1697.0109489051094,
+                  "y": 246.78052767639895
+                },
+                {
+                  "x": 2709.025091240876,
+                  "y": 246.78052767639895
+                }
+              ]
+            },
+            {
+              "color": "#fbbf24",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1855.4969867236373,
+                  "y": 503.79999239659355
+                },
+                {
+                  "x": 1855.4969867236373,
+                  "y": 246.78052767639895
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1705.0428071776155,
+                  "y": 809.0106067518248
+                },
+                {
+                  "x": 2692.961374695864,
+                  "y": 809.0106067518248
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1974.1100593065694,
+                  "y": 1013.82299270073
+                },
+                {
+                  "x": 1974.1100593065694,
+                  "y": 592.1504333941605
+                }
+              ]
+            },
+            {
+              "color": "#4ade80",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1974.1100593065694,
+                  "y": 809.0106067518248
+                },
+                {
+                  "x": 1974.1100593065694,
+                  "y": 739.9366256082725
+                }
+              ]
+            }
+          ]
+        },
+        "frame": "3840-detuned-ordinary.png"
+      },
+      "direct": {
+        "appearance": {
+          "frame": "3840-detuned-direct-fullscreen.png",
+          "view": {
+            "bounds": {
+              "minX": -3.15,
+              "maxX": 3.15,
+              "minY": -2.46,
+              "maxY": 1.65
+            },
+            "width": 3840,
+            "height": 2160,
+            "scale": 0.8745477920463454,
+            "offsetX": -235.8984375,
+            "offsetY": -204.5505580357143,
+            "safe": {
+              "left": 30,
+              "right": 2954.203125,
+              "top": 90,
+              "bottom": 2028.125
+            },
+            "automatic": true,
+            "stockStory": false
+          },
+          "canvas": {
+            "x": 1,
+            "y": 1,
+            "width": 3840,
+            "height": 2160,
+            "back": [
+              3840,
+              2160
+            ]
+          },
+          "overlays": [
+            {
+              "id": "fullscreen-formula",
+              "left": 2970.203125,
+              "right": 3815,
+              "top": 23,
+              "bottom": 528.5625
+            },
+            {
+              "id": "fullscreen-title",
+              "left": 67,
+              "right": 837.546875,
+              "top": 23,
+              "bottom": 120.65625
+            },
+            {
+              "id": "fullscreen-controls",
+              "left": 1579.9375,
+              "right": 2258.0625,
+              "top": 2042.125,
+              "bottom": 2135
+            }
+          ],
+          "groups": {
+            "circuit": {
+              "left": 134.2716641865079,
+              "top": 340.4780629960318,
+              "right": 1405.9621031746033,
+              "bottom": 1396.819853670635
+            },
+            "response": {
+              "left": 1641.7122023809525,
+              "top": 272.4732266865078,
+              "right": 2824.9963541666666,
+              "bottom": 1337.8823288690476
+            },
+            "ledger": {
+              "left": 222.6779513888889,
+              "top": 1446.6900669642857,
+              "right": 2761.5251736111113,
+              "bottom": 1501.0939360119046
+            },
+            "rail": {
+              "left": 313.351066468254,
+              "top": 1736.844035218254,
+              "right": 2670.852058531746,
+              "bottom": 1886.4546750992063
+            }
+          },
+          "inkHits": [],
+          "hostHits": [],
+          "paths": {
+            "r": true,
+            "net": true,
+            "z": true
+          },
+          "vector": {
+            "base": {
+              "x": 1968.1354166666667,
+              "y": 984.2571800595238
+            },
+            "re": {
+              "x": 2030.5185198412698,
+              "y": 984.2571800595238
+            },
+            "z": {
+              "x": 2030.5185198412698,
+              "y": 1101.2254985119048
+            }
+          },
+          "selectedPoint": {
+            "x": 1756.1203387605042,
+            "y": 503.1562988737161
+          },
+          "analyticPeak": {
+            "x": 1834.2309525273422,
+            "y": 639.6993427579365
+          },
+          "curveN": 172,
+          "curveGap": 271.7470277842093,
+          "captionText": "Iₘ(ω) · 峰值标尺 12.50 A",
+          "peakLabelInk": {
+            "s": "ω₀=6.32",
+            "x": 2194.8182043650795,
+            "y": 694.1032118055555,
+            "at": {
+              "x": 2194.8182043650795,
+              "y": 694.1032118055555
+            },
+            "left": 2172.4617590525795,
+            "right": 2217.5008215525795,
+            "top": 688.4157118055555,
+            "bottom": 698.4157118055555,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "peakAnchoringError": 360.5872518377373,
+          "referenceInk": {
+            "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+            "x": 2194.8182043650795,
+            "y": 1288.0121155753968,
+            "at": {
+              "x": 2194.8182043650795,
+              "y": 1288.0121155753968
+            },
+            "left": 2116.4646887400795,
+            "right": 2273.1717199900795,
+            "top": 1280.3246155753968,
+            "bottom": 1293.3246155753968,
+            "font": "12px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "xCInk": {
+            "s": "X_C=2.50",
+            "x": 1732.3853174603175,
+            "y": 1129.334164186508,
+            "at": {
+              "x": 1732.3853174603175,
+              "y": 1129.334164186508
+            },
+            "left": 1705.5318018353175,
+            "right": 1759.5650049603175,
+            "top": 1123.646664186508,
+            "bottom": 1135.646664186508,
+            "font": "12px sans-serif",
+            "color": "#38bdf8",
+            "factor": 1,
+            "maxWidth": null
+          },
+          "internalReferenceIntersections": [],
+          "referenceLedgerHit": false,
+          "qInk": {
+            "s": "q=0.000 C",
+            "x": 608.0386904761905,
+            "y": 739.4397693452381,
+            "at": {
+              "x": 608.0386904761905,
+              "y": 739.4397693452381
+            },
+            "left": 582.5045107886905,
+            "right": 633.6290225074405,
+            "top": 734.4710193452381,
+            "bottom": 744.4710193452381,
+            "font": "11px sans-serif",
+            "color": "#fbbf24",
+            "factor": 1,
+            "maxWidth": 609.0435267857143
+          },
+          "allLabels": [
+            {
+              "s": "解析响应参考（非时域实测）",
+              "x": 2181.2172371031747,
+              "y": 199.93473462301586,
+              "at": {
+                "x": 2181.2172371031747,
+                "y": 199.93473462301586
+              },
+              "left": 2095.7172371031747,
+              "right": 2257.7172371031747,
+              "top": 191.51285962301586,
+              "bottom": 206.51285962301586,
+              "font": "bold 13px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+              "x": 2226.553794642857,
+              "y": 295.14150545634914,
+              "at": {
+                "x": 2226.553794642857,
+                "y": 295.14150545634914
+              },
+              "left": 2162.023521205357,
+              "right": 2292.080161830357,
+              "top": 288.45400545634914,
+              "bottom": 301.45400545634914,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "ω₀=6.32",
+              "x": 2194.8182043650795,
+              "y": 694.1032118055555,
+              "at": {
+                "x": 2194.8182043650795,
+                "y": 694.1032118055555
+              },
+              "left": 2172.4617590525795,
+              "right": 2217.5008215525795,
+              "top": 688.4157118055555,
+              "bottom": 698.4157118055555,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_L=1.00",
+              "x": 1732.3853174603175,
+              "y": 848.2475074404762,
+              "at": {
+                "x": 1732.3853174603175,
+                "y": 848.2475074404762
+              },
+              "left": 1706.5278955853175,
+              "right": 1758.5689112103175,
+              "top": 842.5600074404762,
+              "bottom": 854.5600074404762,
+              "font": "12px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "X_C=2.50",
+              "x": 1732.3853174603175,
+              "y": 1129.334164186508,
+              "at": {
+                "x": 1732.3853174603175,
+                "y": 1129.334164186508
+              },
+              "left": 1705.5318018353175,
+              "right": 1759.5650049603175,
+              "top": 1123.646664186508,
+              "bottom": 1135.646664186508,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 2462.3038938492064,
+              "y": 875.4494419642857,
+              "at": {
+                "x": 2462.303893849206,
+                "y": 875.4494419642857
+              },
+              "left": 2436.636901661706,
+              "right": 2488.000182911706,
+              "top": 869.7619419642857,
+              "bottom": 878.7619419642857,
+              "font": "12px sans-serif",
+              "color": "#38bdf8",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "|Z|=1.700 Ω",
+              "x": 2462.3038938492064,
+              "y": 1088.5312624007936,
+              "at": {
+                "x": 2462.303893849206,
+                "y": 1088.5312624007936
+              },
+              "left": 2431.850768849206,
+              "right": 2493.786315724206,
+              "top": 1082.8437624007936,
+              "bottom": 1094.8437624007936,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+              "x": 2194.8182043650795,
+              "y": 1288.0121155753968,
+              "at": {
+                "x": 2194.8182043650795,
+                "y": 1288.0121155753968
+              },
+              "left": 2116.4646887400795,
+              "right": 2273.1717199900795,
+              "top": 1280.3246155753968,
+              "bottom": 1293.3246155753968,
+              "font": "12px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": null
+            },
+            {
+              "s": "串联 RLC · 有向瞬时量",
+              "x": 789.3849206349206,
+              "y": 145.53086557539677,
+              "at": {
+                "x": 789.3849206349206,
+                "y": 145.53086557539677
+              },
+              "left": 734.4664636036706,
+              "right": 845.3033776661706,
+              "top": 138.56211557539677,
+              "bottom": 150.56211557539677,
+              "font": "11px sans-serif",
+              "color": "#e2e8f0",
+              "factor": 1,
+              "maxWidth": 1289.0918898809525
+            },
+            {
+              "s": "R=0.80 Ω",
+              "x": 789.3849206349206,
+              "y": 290.6078497023809,
+              "at": {
+                "x": 789.3849206349206,
+                "y": 290.6078497023809
+              },
+              "left": 765.8568444630456,
+              "right": 812.6898522755456,
+              "top": 285.6390997023809,
+              "bottom": 293.6390997023809,
+              "font": "11px sans-serif",
+              "color": "#fb7185",
+              "factor": 1,
+              "maxWidth": 699.7166418650794
+            },
+            {
+              "s": "u源=10.000 V",
+              "x": 789.3849206349206,
+              "y": 1365.0842633928573,
+              "at": {
+                "x": 789.3849206349206,
+                "y": 1365.0842633928573
+              },
+              "left": 755.5953698536706,
+              "right": 823.8375573536706,
+              "top": 1359.1155133928573,
+              "bottom": 1370.1155133928573,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 1221.0870535714287
+            },
+            {
+              "s": "i=0.000 A",
+              "x": 567.2357886904762,
+              "y": 612.497408234127,
+              "at": {
+                "x": 567.2357886904762,
+                "y": 612.497408234127
+              },
+              "left": 543.8419898623512,
+              "right": 591.2926734561012,
+              "top": 607.528658234127,
+              "bottom": 615.528658234127,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 586.375248015873
+            },
+            {
+              "s": "q=0.000 C",
+              "x": 608.0386904761905,
+              "y": 739.4397693452381,
+              "at": {
+                "x": 608.0386904761905,
+                "y": 739.4397693452381
+              },
+              "left": 582.5045107886905,
+              "right": 633.6290225074405,
+              "top": 734.4710193452381,
+              "bottom": 744.4710193452381,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 609.0435267857143
+            },
+            {
+              "s": "uC=0.000 V",
+              "x": 608.0386904761905,
+              "y": 866.3821304563492,
+              "at": {
+                "x": 608.0386904761905,
+                "y": 866.3821304563492
+              },
+              "left": 578.8360537574405,
+              "right": 637.9044131324405,
+              "top": 861.4133804563492,
+              "bottom": 869.4133804563492,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 609.0435267857143
+            },
+            {
+              "s": "uL=10.000 V",
+              "x": 1029.668675595238,
+              "y": 952.521589781746,
+              "at": {
+                "x": 1029.668675595238,
+                "y": 952.521589781746
+              },
+              "left": 998.320286923363,
+              "right": 1061.680150204613,
+              "top": 947.552839781746,
+              "bottom": 955.552839781746,
+              "font": "11px sans-serif",
+              "color": "#4ade80",
+              "factor": 1,
+              "maxWidth": 518.3704117063492
+            },
+            {
+              "s": "ω=4.00 rad/s",
+              "x": 676.0435267857142,
+              "y": 1754.9786582341271,
+              "at": {
+                "x": 676.0435267857142,
+                "y": 1754.9786582341271
+              },
+              "left": 644.0774623325892,
+              "right": 708.5095912388392,
+              "top": 1750.0099082341271,
+              "bottom": 1758.0099082341271,
+              "font": "11px sans-serif",
+              "color": "#fbbf24",
+              "factor": 1,
+              "maxWidth": 903.7311507936508
+            }
+          ],
+          "arrows": [
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 254.41354166666653,
+                  "y": 403.94924355158724
+                },
+                {
+                  "x": 254.41354166666653,
+                  "y": 807.4446056547619
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 254.41354166666653,
+                  "y": 889.0504092261905
+                },
+                {
+                  "x": 254.41354166666653,
+                  "y": 1201.87265625
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 254.41354166666653,
+                  "y": 403.94924355158724
+                },
+                {
+                  "x": 635.2406249999999,
+                  "y": 403.94924355158724
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 943.5292162698413,
+                  "y": 403.94924355158724
+                },
+                {
+                  "x": 1324.3562996031746,
+                  "y": 403.94924355158724
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1324.3562996031746,
+                  "y": 403.94924355158724
+                },
+                {
+                  "x": 1324.3562996031746,
+                  "y": 494.62235863095236
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1324.3562996031746,
+                  "y": 1102.1322296626984
+                },
+                {
+                  "x": 1324.3562996031746,
+                  "y": 1201.87265625
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 254.41354166666653,
+                  "y": 1201.87265625
+                },
+                {
+                  "x": 685.1108382936508,
+                  "y": 1201.87265625
+                }
+              ]
+            },
+            {
+              "color": "#38bdf8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 893.6590029761904,
+                  "y": 1201.87265625
+                },
+                {
+                  "x": 1324.3562996031746,
+                  "y": 1201.87265625
+                }
+              ]
+            },
+            {
+              "color": "#e2e8f0",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 222.67795138888894,
+                  "y": 1516.9617311507936
+                },
+                {
+                  "x": 222.67795138888894,
+                  "y": 1430.822271825397
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1655.3131696428572,
+                  "y": 639.6993427579365
+                },
+                {
+                  "x": 2797.794419642857,
+                  "y": 639.6993427579365
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1655.3131696428572,
+                  "y": 639.6993427579365
+                },
+                {
+                  "x": 1655.3131696428572,
+                  "y": 349.5453745039682
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1655.3131696428572,
+                  "y": 349.5453745039682
+                },
+                {
+                  "x": 2797.794419642857,
+                  "y": 349.5453745039682
+                }
+              ]
+            },
+            {
+              "color": "#fbbf24",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1834.2309525273422,
+                  "y": 639.6993427579365
+                },
+                {
+                  "x": 1834.2309525273422,
+                  "y": 349.5453745039682
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1664.3804811507937,
+                  "y": 984.2571800595238
+                },
+                {
+                  "x": 2779.659796626984,
+                  "y": 984.2571800595238
+                }
+              ]
+            },
+            {
+              "color": "#94a3b8",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1968.1354166666667,
+                  "y": 1215.4736235119049
+                },
+                {
+                  "x": 1968.1354166666667,
+                  "y": 739.4397693452381
+                }
+              ]
+            },
+            {
+              "color": "#4ade80",
+              "kind": 2,
+              "points": [
+                {
+                  "x": 1968.1354166666667,
+                  "y": 984.2571800595238
+                },
+                {
+                  "x": 1968.1354166666667,
+                  "y": 906.2783010912699
+                }
+              ]
+            }
+          ]
+        },
+        "frame": "3840-detuned-direct-fullscreen.png"
+      }
+    }
+  },
+  "browser": "159.0.8154.6",
+  "video": {
+    "n": "detuned-real-native-start-and-reversal.webm",
+    "bytes": 1228004,
+    "sha": "2e0a4b9b967783c7ef15e0ac58368f4c735842a1264dc98a693c9a5c4d55935f",
+    "stream": {
+      "codec_name": "vp9",
+      "width": 1280,
+      "height": 720,
+      "nb_read_frames": "276"
+    },
+    "duration": 11.04
+  },
+  "story": {
+    "beat": "rlc-detuned-driven",
+    "progress": "6/9",
+    "caption": "有阻受迫 · 失谐响应",
+    "t": 0,
+    "frame": "1024-detuned-actual-generated-beat-six.png",
+    "view": {
+      "frame": "1024-detuned-actual-generated-beat-six.png",
+      "view": {
+        "bounds": {
+          "minX": -3.15,
+          "maxX": 3.15,
+          "minY": -2.46,
+          "maxY": 1.65
+        },
+        "width": 1024,
+        "height": 433,
+        "scale": 0.7983869306166639,
+        "offsetX": 51.19999999999999,
+        "offsetY": -33.602189781021906,
+        "safe": {
+          "left": 30,
+          "right": 663,
+          "top": 90,
+          "bottom": 417
+        },
+        "automatic": false,
+        "stockStory": false
+      },
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "width": 1024,
+        "height": 433,
+        "back": [
+          1024,
+          433
+        ]
+      },
+      "overlays": [
+        {
+          "id": "fullscreen-formula",
+          "left": 679,
+          "right": 999,
+          "top": 23,
+          "bottom": 289.328125
+        },
+        {
+          "id": "fullscreen-title",
+          "left": 67,
+          "right": 458.65625,
+          "top": 23,
+          "bottom": 75
+        },
+        {
+          "id": "fullscreen-controls",
+          "left": 329.96875,
+          "right": 692.03125,
+          "top": 517,
+          "bottom": 571
+        },
+        {
+          "id": "story-hud",
+          "left": 369.203125,
+          "right": 652.78125,
+          "top": 436.25,
+          "bottom": 513
+        }
+      ],
+      "groups": {
+        "circuit": {
+          "left": 263.50973236009725,
+          "top": 84.99513381995132,
+          "right": 496.2360097323601,
+          "bottom": 278.31143552311437
+        },
+        "response": {
+          "left": 539.3795620437957,
+          "top": 72.54987834549875,
+          "right": 755.9270072992701,
+          "bottom": 267.5255474452555
+        },
+        "ledger": {
+          "left": 279.68856447688563,
+          "top": 287.4379562043796,
+          "right": 744.3114355231144,
+          "bottom": 297.3941605839416
+        },
+        "rail": {
+          "left": 296.28223844282235,
+          "top": 340.5377128953771,
+          "right": 727.7177615571777,
+          "bottom": 367.9172749391728
+        }
+      },
+      "inkHits": [
+        {
+          "label": "解析响应参考（非时域实测）",
+          "ink": [
+            552.6119221411193,
+            50.85306417274937,
+            714.6119221411193,
+            65.85306417274937
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "Iₘ(ω) · 峰值标尺 12.50 A",
+          "ink": [
+            581.8784856865876,
+            97.01079683698295,
+            711.9351263115876,
+            110.01079683698295
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "R=0.80 Ω",
+          "ink": [
+            663.8853192480232,
+            177.2103102189781,
+            715.2486004980232,
+            186.2103102189781
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "|Z|=1.700 Ω",
+          "ink": [
+            659.0991864355232,
+            216.20544403892944,
+            721.0347333105232,
+            228.20544403892944
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "参考 Iₘ=5.882 A · 非瞬时电流",
+          "ink": [
+            562.2474576110097,
+            250.71152676399024,
+            718.9544888610097,
+            263.71152676399026
+          ],
+          "overlay": "fullscreen-formula"
+        },
+        {
+          "label": "串联 RLC · 有向瞬时量",
+          "ink": [
+            328.48056973274026,
+            42.3499847931873,
+            439.31748379524026,
+            54.3499847931873
+          ],
+          "overlay": "fullscreen-title"
+        },
+        {
+          "label": "R=0.80 Ω",
+          "ink": [
+            359.87095059211526,
+            70.8998631386861,
+            406.70395840461526,
+            78.8998631386861
+          ],
+          "overlay": "fullscreen-title"
+        }
+      ],
+      "hostHits": [
+        [
+          "response",
+          "fullscreen-formula"
+        ],
+        [
+          "ledger",
+          "fullscreen-formula"
+        ]
+      ],
+      "paths": {
+        "r": true,
+        "net": true,
+        "z": true
+      },
+      "vector": {
+        "base": {
+          "x": 599.1167883211679,
+          "y": 202.81021897810217
+        },
+        "re": {
+          "x": 610.5332360097324,
+          "y": 202.81021897810217
+        },
+        "z": {
+          "x": 610.5332360097324,
+          "y": 224.2160583941606
+        }
+      },
+      "selectedPoint": {
+        "x": 560.3168741949335,
+        "y": 114.76613711177899
+      },
+      "analyticPeak": {
+        "x": 574.6115419913539,
+        "y": 139.75425790754258
+      },
+      "curveN": 172,
+      "curveGap": -14.16069043905837,
+      "captionText": "Iₘ(ω) · 峰值标尺 12.50 A",
+      "peakLabelInk": {
+        "s": "ω₀=6.32",
+        "x": 640.6009732360097,
+        "y": 149.7104622871046,
+        "at": {
+          "x": 640.6009732360097,
+          "y": 149.7104622871046
+        },
+        "left": 618.2445279235097,
+        "right": 663.2835904235097,
+        "top": 144.0229622871046,
+        "bottom": 154.0229622871046,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "peakAnchoringError": 65.98943124465586,
+      "referenceInk": {
+        "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+        "x": 640.6009732360097,
+        "y": 258.39902676399026,
+        "at": {
+          "x": 640.6009732360097,
+          "y": 258.39902676399026
+        },
+        "left": 562.2474576110097,
+        "right": 718.9544888610097,
+        "top": 250.71152676399024,
+        "bottom": 263.71152676399026,
+        "font": "12px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "xCInk": {
+        "s": "X_C=2.50",
+        "x": 555.9732360097323,
+        "y": 229.36009732360097,
+        "at": {
+          "x": 555.9732360097323,
+          "y": 229.36009732360094
+        },
+        "left": 529.1197203847323,
+        "right": 583.1529235097323,
+        "top": 223.67259732360094,
+        "bottom": 235.67259732360094,
+        "font": "12px sans-serif",
+        "color": "#38bdf8",
+        "factor": 1,
+        "maxWidth": null
+      },
+      "internalReferenceIntersections": [],
+      "referenceLedgerHit": false,
+      "qInk": {
+        "s": "q=0.000 C",
+        "x": 350.2116788321168,
+        "y": 158.007299270073,
+        "at": {
+          "x": 350.2116788321168,
+          "y": 158.007299270073
+        },
+        "left": 324.6774991446168,
+        "right": 375.8020108633668,
+        "top": 153.038549270073,
+        "bottom": 163.038549270073,
+        "font": "11px sans-serif",
+        "color": "#fbbf24",
+        "factor": 1,
+        "maxWidth": 109.00729927007302
+      },
+      "allLabels": [
+        {
+          "s": "解析响应参考（非时域实测）",
+          "x": 638.1119221411193,
+          "y": 59.27493917274937,
+          "at": {
+            "x": 638.1119221411193,
+            "y": 59.27493917274937
+          },
+          "left": 552.6119221411193,
+          "right": 714.6119221411193,
+          "top": 50.85306417274937,
+          "bottom": 65.85306417274937,
+          "font": "bold 13px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "Iₘ(ω) · 峰值标尺 12.50 A",
+          "x": 646.4087591240876,
+          "y": 103.69829683698295,
+          "at": {
+            "x": 646.4087591240876,
+            "y": 103.69829683698295
+          },
+          "left": 581.8784856865876,
+          "right": 711.9351263115876,
+          "top": 97.01079683698295,
+          "bottom": 110.01079683698295,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "ω₀=6.32",
+          "x": 640.6009732360097,
+          "y": 149.7104622871046,
+          "at": {
+            "x": 640.6009732360097,
+            "y": 149.7104622871046
+          },
+          "left": 618.2445279235097,
+          "right": 663.2835904235097,
+          "top": 144.0229622871046,
+          "bottom": 154.0229622871046,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "X_L=1.00",
+          "x": 555.9732360097323,
+          "y": 177.91970802919707,
+          "at": {
+            "x": 555.9732360097323,
+            "y": 177.91970802919707
+          },
+          "left": 530.1158141347323,
+          "right": 582.1568297597323,
+          "top": 172.23220802919707,
+          "bottom": 184.23220802919707,
+          "font": "12px sans-serif",
+          "color": "#4ade80",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "X_C=2.50",
+          "x": 555.9732360097323,
+          "y": 229.36009732360097,
+          "at": {
+            "x": 555.9732360097323,
+            "y": 229.36009732360094
+          },
+          "left": 529.1197203847323,
+          "right": 583.1529235097323,
+          "top": 223.67259732360094,
+          "bottom": 235.67259732360094,
+          "font": "12px sans-serif",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "R=0.80 Ω",
+          "x": 689.5523114355232,
+          "y": 182.8978102189781,
+          "at": {
+            "x": 689.5523114355232,
+            "y": 182.8978102189781
+          },
+          "left": 663.8853192480232,
+          "right": 715.2486004980232,
+          "top": 177.2103102189781,
+          "bottom": 186.2103102189781,
+          "font": "12px sans-serif",
+          "color": "#38bdf8",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "|Z|=1.700 Ω",
+          "x": 689.5523114355232,
+          "y": 221.89294403892944,
+          "at": {
+            "x": 689.5523114355232,
+            "y": 221.89294403892944
+          },
+          "left": 659.0991864355232,
+          "right": 721.0347333105232,
+          "top": 216.20544403892944,
+          "bottom": 228.20544403892944,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "参考 Iₘ=5.882 A · 非瞬时电流",
+          "x": 640.6009732360097,
+          "y": 258.39902676399026,
+          "at": {
+            "x": 640.6009732360097,
+            "y": 258.39902676399026
+          },
+          "left": 562.2474576110097,
+          "right": 718.9544888610097,
+          "top": 250.71152676399024,
+          "bottom": 263.71152676399026,
+          "font": "12px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": null
+        },
+        {
+          "s": "串联 RLC · 有向瞬时量",
+          "x": 383.39902676399026,
+          "y": 49.3187347931873,
+          "at": {
+            "x": 383.39902676399026,
+            "y": 49.3187347931873
+          },
+          "left": 328.48056973274026,
+          "right": 439.31748379524026,
+          "top": 42.3499847931873,
+          "bottom": 54.3499847931873,
+          "font": "11px sans-serif",
+          "color": "#e2e8f0",
+          "factor": 1,
+          "maxWidth": 233.4598540145986
+        },
+        {
+          "s": "R=0.80 Ω",
+          "x": 383.39902676399026,
+          "y": 75.8686131386861,
+          "at": {
+            "x": 383.39902676399026,
+            "y": 75.8686131386861
+          },
+          "left": 359.87095059211526,
+          "right": 406.70395840461526,
+          "top": 70.8998631386861,
+          "bottom": 78.8998631386861,
+          "font": "11px sans-serif",
+          "color": "#fb7185",
+          "factor": 1,
+          "maxWidth": 125.60097323600976
+        },
+        {
+          "s": "u源=10.000 V",
+          "x": 383.39902676399026,
+          "y": 272.5036496350365,
+          "at": {
+            "x": 383.39902676399026,
+            "y": 272.5036496350365
+          },
+          "left": 349.60947598274026,
+          "right": 417.85166348274026,
+          "top": 266.5348996350365,
+          "bottom": 277.5348996350365,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 221.01459854014604
+        },
+        {
+          "s": "i=0.000 A",
+          "x": 342.7445255474452,
+          "y": 134.77615571776155,
+          "at": {
+            "x": 342.7445255474452,
+            "y": 134.77615571776155
+          },
+          "left": 319.3507267193202,
+          "right": 366.8014103130702,
+          "top": 129.80740571776155,
+          "bottom": 137.80740571776155,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 104.85888077858883
+        },
+        {
+          "s": "q=0.000 C",
+          "x": 350.2116788321168,
+          "y": 158.007299270073,
+          "at": {
+            "x": 350.2116788321168,
+            "y": 158.007299270073
+          },
+          "left": 324.6774991446168,
+          "right": 375.8020108633668,
+          "top": 153.038549270073,
+          "bottom": 163.038549270073,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 109.00729927007302
+        },
+        {
+          "s": "uC=0.000 V",
+          "x": 350.2116788321168,
+          "y": 181.23844282238443,
+          "at": {
+            "x": 350.2116788321168,
+            "y": 181.23844282238443
+          },
+          "left": 321.0090421133668,
+          "right": 380.0774014883668,
+          "top": 176.26969282238443,
+          "bottom": 184.26969282238443,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 109.00729927007302
+        },
+        {
+          "s": "uL=10.000 V",
+          "x": 427.3722627737226,
+          "y": 197.00243309002434,
+          "at": {
+            "x": 427.3722627737226,
+            "y": 197.00243309002434
+          },
+          "left": 396.0238741018476,
+          "right": 459.3837373830976,
+          "top": 192.03368309002434,
+          "bottom": 200.03368309002434,
+          "font": "11px sans-serif",
+          "color": "#4ade80",
+          "factor": 1,
+          "maxWidth": 92.41362530413626
+        },
+        {
+          "s": "ω=4.00 rad/s",
+          "x": 362.6569343065693,
+          "y": 343.8564476885645,
+          "at": {
+            "x": 362.6569343065693,
+            "y": 343.8564476885646
+          },
+          "left": 330.6908698534443,
+          "right": 395.1229987596943,
+          "top": 338.8876976885646,
+          "bottom": 346.8876976885646,
+          "font": "11px sans-serif",
+          "color": "#fbbf24",
+          "factor": 1,
+          "maxWidth": 162.93673965936742
+        }
+      ],
+      "arrows": [
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 285.49635036496346,
+              "y": 96.61070559610704
+            },
+            {
+              "x": 285.49635036496346,
+              "y": 170.45255474452554
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 285.49635036496346,
+              "y": 185.3868613138686
+            },
+            {
+              "x": 285.49635036496346,
+              "y": 242.63503649635035
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 285.49635036496346,
+              "y": 96.61070559610704
+            },
+            {
+              "x": 355.1897810218978,
+              "y": 96.61070559610704
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 411.6082725060827,
+              "y": 96.61070559610704
+            },
+            {
+              "x": 481.301703163017,
+              "y": 96.61070559610704
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 481.301703163017,
+              "y": 96.61070559610704
+            },
+            {
+              "x": 481.301703163017,
+              "y": 113.20437956204378
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 481.301703163017,
+              "y": 224.3819951338199
+            },
+            {
+              "x": 481.301703163017,
+              "y": 242.63503649635035
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 285.49635036496346,
+              "y": 242.63503649635035
+            },
+            {
+              "x": 364.316301703163,
+              "y": 242.63503649635035
+            }
+          ]
+        },
+        {
+          "color": "#38bdf8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 402.4817518248175,
+              "y": 242.63503649635035
+            },
+            {
+              "x": 481.301703163017,
+              "y": 242.63503649635035
+            }
+          ]
+        },
+        {
+          "color": "#e2e8f0",
+          "kind": 2,
+          "points": [
+            {
+              "x": 279.68856447688563,
+              "y": 300.2980535279805
+            },
+            {
+              "x": 279.68856447688563,
+              "y": 284.53406326034064
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 541.8686131386861,
+              "y": 139.75425790754258
+            },
+            {
+              "x": 750.948905109489,
+              "y": 139.75425790754258
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 541.8686131386861,
+              "y": 139.75425790754258
+            },
+            {
+              "x": 541.8686131386861,
+              "y": 86.65450121654499
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 541.8686131386861,
+              "y": 86.65450121654499
+            },
+            {
+              "x": 750.948905109489,
+              "y": 86.65450121654499
+            }
+          ]
+        },
+        {
+          "color": "#fbbf24",
+          "kind": 2,
+          "points": [
+            {
+              "x": 574.6115419913539,
+              "y": 139.75425790754258
+            },
+            {
+              "x": 574.6115419913539,
+              "y": 86.65450121654499
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 543.5279805352798,
+              "y": 202.81021897810217
+            },
+            {
+              "x": 747.6301703163017,
+              "y": 202.81021897810217
+            }
+          ]
+        },
+        {
+          "color": "#94a3b8",
+          "kind": 2,
+          "points": [
+            {
+              "x": 599.1167883211679,
+              "y": 245.12408759124088
+            },
+            {
+              "x": 599.1167883211679,
+              "y": 158.007299270073
+            }
+          ]
+        },
+        {
+          "color": "#4ade80",
+          "kind": 2,
+          "points": [
+            {
+              "x": 599.1167883211679,
+              "y": 202.81021897810217
+            },
+            {
+              "x": 599.1167883211679,
+              "y": 188.53965936739658
+            }
+          ]
+        }
+      ]
+    },
+    "formula": [
+      "|Z|=\\sqrt{R^2+(X_L-X_C)^2}",
+      "u_L+Ri+q/C=u_s",
+      "E_C+E_L+Q_{\\rm heat}=E_0+W_s",
+      "|Z|=1.700\\,\\Omega,\\;I_m=5.882\\,\\mathrm A",
+      "i=0.000\\,\\mathrm A,\\;q=0.000\\,\\mathrm C",
+      "Q_{\\rm heat}=0.000\\,\\mathrm J,\\;W_s=0.000\\,\\mathrm J"
+    ],
+    "returned": true
+  },
+  "status": "RED_PRESERVE_ACTUAL_PARTIAL"
+}

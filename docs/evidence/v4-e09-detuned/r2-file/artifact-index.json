@@ -1,0 +1,41 @@
+{
+  "run": 47468196347,
+  "artifact": 15909823359,
+  "zipBytes": 1533234,
+  "zipSha256": "f0478e974c738758c641d0d1a547e983e5717ebd277c3758b986f97437702f5f",
+  "crcValid": true,
+  "members": {
+    "em-lc-rlc-oscillation.html": {
+      "bytes": 2159640,
+      "sha256": "44c26ed982b9c64727280fb5f4ca237acbbf4dc4660fb2be0039d38a88908c08",
+      "gitBlob": "26f19bca0a134bd64ea74333b532dd0fa3357fbd"
+    },
+    "exact-change-paths.txt": {
+      "bytes": 795,
+      "sha256": "6a800f2b7aee0119a9f5d7e176cdea209761aa5ed227b09f902ca2e6947f2e45",
+      "gitBlob": "c7df0d136a4b0357995bec9ccfb5ccff2ec6ea41"
+    },
+    "file-actual-disconnected-detuned-zero.png": {
+      "bytes": 174849,
+      "sha256": "50474dad9ecd899705ded5db233523ae04f902487940c0e00d1f4224c62e901b",
+      "gitBlob": "2f820825a187415d97069944abe7d010cf50828d"
+    },
+    "file-actual-disconnected-six-trusted-steps.png": {
+      "bytes": 195118,
+      "sha256": "674d899ace1d0b652ae4bd69c6789f7fa271ca7a000211a38267f2b1fc6d3ad8",
+      "gitBlob": "7f2506fd5057216025df15d8820319d652a59e73"
+    },
+    "report.json": {
+      "bytes": 26050,
+      "sha256": "c7fcfcbf7b1fd62d4be984cef22ddd0124bfcb204839e807309542ed0300d30a",
+      "gitBlob": "dfa59af4332b91514419458dac27b6038cc215b2"
+    },
+    "source.txt": {
+      "bytes": 224,
+      "sha256": "0fc016af4b383bbe2913d389d60186ac6e34607919bba174aee95430ff648339",
+      "gitBlob": "989570adc4a3bf589d6a352bea7ed13f219fb4ce"
+    }
+  },
+  "status": "ACTUAL_HOLDS_PRESERVED",
+  "summary": "Exact generated HTML replayed offline; six actual steps and Reset passed with all three held clocks. Exact scoped formula and layout remained red."
+}
