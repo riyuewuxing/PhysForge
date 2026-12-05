@@ -17,3 +17,15 @@
 | 6 | PF-V4-NIGHT-CL6-20261205，`assist/v4-dot-overnight-cl6-teaching` 从精确453365a新建，同一内部线恢复，未有功能交付。 | 自由 ODE→混沌/正常模/科里奥利→相对论与量子教学→民用再生制动。 |
 
 外部会话控制在已有连接器不可见；持续读其公开状态文件、实际分支与工件，不用CI代替会话终态。四内部均同一 Luna Max 标准速，无重复新派。各模型收到真实提交后按预设标注 A–G 缺项、原图/原始run、artifact ID、源SHA/哈希、改动路径、失败与剩余，供 Sol 直接接手。当前无新增签收、无新验收结论。
+
+## 15:53 UTC · 同源封存已交三条独立线
+- 公共标准 runner [47538721018](https://github.com/riyuewuxing/PhysForge/actions/runs/47538721018) 的构建封存 [15940551496](https://github.com/riyuewuxing/PhysForge/actions/runs/47538721018/artifacts/15940551496) 已见并未过期。产品 `453365a4279b215a0aac2802737f8b9ba1d49522`，tree `c2bab72df4534813d8b895f149c7de039f3c5151`，外ZIP SHA256 `75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24`，651文件manifest `d5c1cb1fd21c32a8d0ada0f47158894ab8ff3e0002eb1aebdf19c6384b1899ee`，入口 `ba7e63025936c24260b669d82b0cc0bf9bb6dba7e367523c123bf0f1ad59d2a9`。已将此真实同源工件给4/5/6线；不以封存成功当科学/视觉签收。
+- 旧CL2仓库证据：[W01 真红截图档 15940251762](https://github.com/riyuewuxing/PhysForge/actions/runs/47537776997/artifacts/15940251762)，ZIP SHA256 `5659afc669000d16202d244c52d6d3ae51700f3dc1b9ad6bf19475de51c70ac8`。测试和构建通过后才在浏览器发现真实公式横溢（1024工作台多行，示例实际173/154和185/154 CSS px）；保留红，不模糊为CI偶发/已过。旧CL2未STOPPED，绝不接管其文件。旧CL3同理。
+- 当前只观察的远端检查点（外部自报不等执行器直接验证）：
+- `assist/v4-cloud-luna-2-wave-em`: `4731ac6d74de74842c323db9ddcb2e972b0e9765` · RUNNING · 2026-12-05T15:43:11Z
+- `assist/v4-cloud-luna-3-mechanics`: `42ed20fb63b5e45cb4bbb102bb1292aaabd2e826` · RUNNING · 2026-12-05 15:30:23
+- `assist/v4-cloud-luna-1-integrated-evidence`: `cf172f3299dfed188c4ce087ab5a2c8f38f69fed` · RUNNING · 2026-12-05T15:51:31Z
+- `assist/v4-dot-overnight-cl4-electrostatic`: `453365a4279b215a0aac2802737f8b9ba1d49522` · REMOTE STATUS NOT YET WRITTEN
+- `assist/v4-dot-overnight-cl5-geometry`: `43ff8d9357970b4e459b7472bfe3c75f933f3027` · RUNNING · 2026-12-05T15:51:59.499Z
+- `assist/v4-dot-overnight-cl6-teaching`: `20bf3d00bfb9be9c975156412988b51fc8471c7a` · RUNNING · 2026-12-05T15:52:09.830Z
+- 夜班继续授权仅及此次调度：实际短窗口耗尽后先保存并等待自然恢复，恢复时核实仍有周容量、任务尚未完成并无新停止指令；周用尽、本轮任务池结束或 Sol 接手时留档停止。与其他项目无关，不把账号状态写进公开仓。
