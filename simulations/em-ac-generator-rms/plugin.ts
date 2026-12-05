@@ -257,22 +257,22 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
        :p.waveform==='full-wave'?'理想全波整流 · T 为源参考周期'
          :p.waveform==='half-wave'?'理想半波整流 · 正半导通、负半截止':isGeneratorLoad(p)?'理想源与负载有效值':'独立教学波形 · 热量等效',
       latex:p.waveform==='sine'&&p.magneticB>0
-        ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\\\theta=k\\pi:\\;|\\Phi|=BS,\\ e=0\\end{gathered}'
+        ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\\\theta=k\\pi:\\Phi=\\pm BS\\\\e=0\\end{gathered}'
         :p.waveform==='full-wave'
           ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|'+
-            (p.freqHz>0&&s.uPeakV>0?',\\quad T_u=\\tfrac{T}{2}':'')+'\\end{gathered}'
+            (p.freqHz>0&&s.uPeakV>0?'\\\\T_u=\\tfrac{T}{2}':'')+'\\end{gathered}'
           :p.waveform==='half-wave'
             ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e)'+
-              (p.freqHz>0&&s.uPeakV>0?',\\quad T_u=T':'')+'\\end{gathered}'
-            :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega\\;\\text{(幅值标定)}',
-      substitutedLatex:(isGeneratorLoad(p)?'e='+classroomEmfText(s,p)+'\\,\\mathrm V,\\;E_m=':'A=')+s.uPeakV.toFixed(2)+'\\,\\mathrm V'},
+              (p.freqHz>0&&s.uPeakV>0?'\\\\T_u=T':'')+'\\end{gathered}'
+            :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega',
+      substitutedLatex:'\\begin{gathered}'+(isGeneratorLoad(p)?'e='+classroomEmfText(s,p)+'\\,\\mathrm V\\\\E_m=':'A=')+s.uPeakV.toFixed(2)+'\\,\\mathrm V\\end{gathered}'},
     {id:'ac-rms-heat',label:'纯电阻负载 · 一参考周期热效应',
-      latex:p.freqHz>0?'\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}'+
-        (p.waveform==='half-wave'?'=\\frac{E_m}{2}':'')+'\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}':'f=0,\\quad U_{\\rm rms}=|u|,\\quad P=u^2/R',
-      substitutedLatex:'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V,\\;P_{\\rm avg}='+s.pAvgW.toFixed(2)+'\\,\\mathrm W'},
+      latex:p.freqHz>0?'\\begin{gathered}\\langle u^2\\rangle=\\frac1T\\int_0^T u^2dt\\\\U_{\\rm rms}=\\sqrt{\\langle u^2\\rangle}'+
+        (p.waveform==='half-wave'?'\\\\U_{\\rm rms}=\\frac{E_m}{2}':'')+'\\\\P_{\\rm avg}=\\frac{U_{\\rm rms}^2}{R}\\end{gathered}':'\\begin{gathered}f=0\\\\U_{\\rm rms}=|u|\\\\P=u^2/R\\end{gathered}',
+      substitutedLatex:'\\begin{gathered}U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V\\\\P_{\\rm avg}='+s.pAvgW.toFixed(2)+'\\,\\mathrm W\\end{gathered}'},
     {id:'ac-rms-load',label:'实际累计热量（非平均功率乘任意时刻）',
       latex:'\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}',
-      substitutedLatex:'u='+s.uInstV.toFixed(2)+'\\,\\mathrm V,\\;Q='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J'}
+      substitutedLatex:'\\begin{gathered}u='+s.uInstV.toFixed(2)+'\\,\\mathrm V\\\\Q='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J\\end{gathered}'}
   ]
 }),{generatorDiagramBounds,fitGeneratorViewport,generatorBoundsFit});
 export default emAcGeneratorRmsPlugin;
