@@ -6,16 +6,19 @@ const out='artifacts/w01-sonic-handle-ink';fs.mkdirSync(out,{recursive:true});
 const cases=[['supersonic-mach-cone',/超音速波源与马赫锥/],['doppler-sonic-boundary',/声速边界.*前方周期接收无定义/],['doppler-two-branches',/超声速.*双传播分支/],['doppler-moving-source',/运动波源多普勒效应/]];
 let server,browser;const rows=[];
 function paint(){
- const P=CanvasRenderingContext2D.prototype,B=P.beginPath,A=P.arc,F=P.fill,X=P.fillText,S=P.clearRect;
+ const P=CanvasRenderingContext2D.prototype,B=P.beginPath,A=P.arc,F=P.fill,X=P.fillText,S=P.clearRect,R=P.fillRect;
  const map=new WeakMap(),last=new WeakMap();window.nativeProbeInk=()=>{const c=document.querySelector('[data-testid="simulation-canvas"]');return {...map.get(c),state:JSON.parse(c?.dataset.waveRendered??'null')};};
  const match=c=>c.canvas.dataset.testid==='simulation-canvas';
+ const get=c=>{let d=map.get(c.canvas);if(!d){d={points:[],texts:[]};map.set(c.canvas,d);}return d;};
+ const full=(c,x,y,w,h)=>{if(!match(c)||x!==0||y!==0)return false;const b=c.canvas.getBoundingClientRect();return w>=Math.min(c.canvas.width,b.width)-1&&h>=Math.min(c.canvas.height,b.height)-1;};
  const scr=(c,x,y)=>{const b=c.canvas.getBoundingClientRect(),m=c.getTransform();return [b.left+(x*m.a+y*m.c+m.e)*b.width/c.canvas.width,b.top+(x*m.b+y*m.d+m.f)*b.height/c.canvas.height];};
- P.clearRect=function(...r){if(match(this))map.set(this.canvas,{points:[],texts:[]});return S.apply(this,r);};
+ P.clearRect=function(...r){if(full(this,...r))map.set(this.canvas,{points:[],texts:[]});return S.apply(this,r);};
+ P.fillRect=function(...r){if(full(this,...r))map.set(this.canvas,{points:[],texts:[]});return R.apply(this,r);};
  P.beginPath=function(){if(match(this))last.delete(this.canvas);return B.call(this);};
  P.arc=function(x,y,r,...z){if(match(this))last.set(this.canvas,{xy:scr(this,x,y),r});return A.call(this,x,y,r,...z);};
- P.fill=function(...z){const a=last.get(this.canvas);if(match(this)&&a&&String(this.fillStyle).toLowerCase()==='#4ade80')map.get(this.canvas)?.points.push(a);return F.apply(this,z);};
+ P.fill=function(...z){const a=last.get(this.canvas);if(match(this)&&a&&String(this.fillStyle).toLowerCase()==='#4ade80')get(this).points.push(a);return F.apply(this,z);};
  P.fillText=function(t,x,y,...z){if(match(this)&&/^(P ·|探针 Px=)/.test(t)){const a=this.measureText(t),[px,py]=scr(this,x,y),m=this.getTransform(),b=this.canvas.getBoundingClientRect(),sx=Math.abs(m.a)*b.width/this.canvas.width,sy=Math.abs(m.d)*b.height/this.canvas.height;
-   map.get(this.canvas)?.texts.push({t,x:px,y:py,l:px-a.actualBoundingBoxLeft*sx,r:px+a.actualBoundingBoxRight*sx,top:py-a.actualBoundingBoxAscent*sy,b:py+a.actualBoundingBoxDescent*sy});}return X.call(this,t,x,y,...z);};
+   get(this).texts.push({t,x:px,y:py,l:px-a.actualBoundingBoxLeft*sx,r:px+a.actualBoundingBoxRight*sx,top:py-a.actualBoundingBoxAscent*sy,b:py+a.actualBoundingBoxDescent*sy});}return X.call(this,t,x,y,...z);};
 }
 const tid=(p,id)=>p.getByTestId(id),read=p=>p.evaluate(()=>window.nativeProbeInk());
 const settle=p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
@@ -35,7 +38,7 @@ try{
     const bt=tid(p,'fullscreen-controls').getByTestId('btn-play-pause');await bt.click();
     await p.waitForFunction(()=>{const s=window.nativeProbeInk().state;return s?.t>=(s.probeX+2)/s.waveSpeed+.23;});await bt.click();await settle(p);
     e.idle=await read(p);await p.screenshot({path:path.join(out,width+'-'+id+'-idle.png')});
-    const marker=e.idle.points.at(-1),tag=e.idle.texts.find(x=>x.t.startsWith('P ·'));
+    const marker=e.idle.points?.at(-1),tag=e.idle.texts?.find(x=>x.t.startsWith('P ·'));
     assert.ok(marker&&tag,'preserve native receiver and physical status label');
     if(id==='doppler-moving-source'){assert.ok(e.idle.texts.some(x=>x.t.startsWith('探针 Px=')),'unmodified subsonic control');continue;}
     assert.ok(!e.idle.texts.some(x=>x.t.startsWith('探针 Px=')));

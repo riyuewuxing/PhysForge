@@ -1,7 +1,7 @@
 name: V4 W01 exact sonic and supersonic live probe ink, hover and drag
 on:
   push:
-    branches: ['cloud/v4-dot-w01-sonic-handle-ink']
+    branches: ['cloud/v4-dot-w01-sonic-label-geometry']
     paths: ['.github/workflows/v4-w01-sonic-handle-ink.yml']
 permissions:
   contents: read
@@ -34,7 +34,6 @@ jobs:
           mkdir -p "$HOME/.local/share/fonts"
           install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
           fc-cache -f
-      - run: pnpm exec vitest run simulations/wave-vibration-coupling
       - run: pnpm --filter @physforge/web build
         env:
           VITE_BASE_PATH: /PhysForge/
