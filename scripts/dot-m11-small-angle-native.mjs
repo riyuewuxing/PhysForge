@@ -141,7 +141,8 @@ async function storySmall(p,row){
  await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.shmRendered??'null')?.t>=.55);
  await play.click();await settle(p);const later=await snap(p);row.runningGeometry=checkFrame(later,{angle:2});await shot(p,row.name+'-actual-paused-post-zero-story.png');
  for(const g of [row.initialGeometry,row.runningGeometry])
-   assert.equal(g.intersects.some(x=>!['topbar'].includes(x.id)),false,JSON.stringify(g.intersects));
+   {assert.equal(g.intersects.some(x=>!['topbar'].includes(x.id)),false,JSON.stringify(g.intersects));
+    assert.ok(g.markCss.card>=12.9&&g.markCss.A>=11.9&&g.markCss.X>=11.9,JSON.stringify(g.markCss));}
 }
 async function rawClock(p,r){
  const open=test(p,'btn-expand-oscilloscope');if(await open.isVisible())await open.click();

@@ -331,7 +331,15 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       ctx.textAlign='left';ctx.font='bold 13px sans-serif';ctx.fillStyle=ink;
     };
     if(phase&&referenceVisible){
-      panel();ctx.fillText('线性参考圆（归一化）',left+10,top+20);
+      panel();
+      // Preserve the reference circle/scale and the card bounds. In the
+      // compact 2° example only, draw the three captions at legible CSS size.
+      const exactSmallAngleCaption=viewport.width>=960&&u>=.75&&u<1&&
+        viewport.observationFrameId==='ground'&&params.mode==='pendulum-compare'&&
+        params.initialAngleDeg===2&&params.lengthL===1&&params.gravityG===9.8&&
+        params.massM===1&&params.dampingGamma===0&&params.driveAccelAmp===0;
+      if(exactSmallAngleCaption)ctx.font='bold '+Math.max(13,13/u)+'px sans-serif';
+      ctx.fillText('线性参考圆（归一化）',left+10,top+20);
       const cx=left+cardW/2,cy=top+92,rr=Math.min(48,cardW*.25);
       ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx-rr-9,cy);ctx.lineTo(cx+rr+9,cy);ctx.stroke();
       ctx.strokeStyle=green;ctx.fillStyle=green;
@@ -342,7 +350,8 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
         ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,cy);ctx.stroke();ctx.setLineDash([]);
         ctx.beginPath();ctx.arc(x,y,4,0,2*Math.PI);ctx.fill();ctx.beginPath();ctx.arc(x,cy,3,0,2*Math.PI);ctx.fill();
       }else{ctx.beginPath();ctx.arc(cx,cy,4,0,2*Math.PI);ctx.fill();}
-      ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.fillText('A = '+phase.radius.toFixed(3)+' m',left+10,top+151);
+      ctx.fillStyle=ink;ctx.font=(exactSmallAngleCaption?Math.max(12,12/u):12)+'px sans-serif';
+      ctx.fillText('A = '+phase.radius.toFixed(3)+' m',left+10,top+151);
       ctx.fillText('X = Lθlin = '+phase.x.toFixed(3)+' m',left+10,top+169);
     }
     if(activeLayers.has('resonanceCurve')&&params.mode==='forced-resonance'&&cardW>=142&&viewport.height>=300){

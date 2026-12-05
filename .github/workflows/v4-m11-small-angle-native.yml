@@ -1,4 +1,4 @@
-name: V4 M11 exact 2 degree reference pendulum actual classroom and clocks
+name: V4 M11 small-angle compact type and independent offline controls
 on:
   push:
     branches: ['cloud/v4-dot-m11-small-angle-native']
@@ -45,6 +45,7 @@ jobs:
         run: |
           node --check scripts/dot-m11-small-angle-native.mjs
           node scripts/dot-m11-small-angle-native.mjs
+          node scripts/dot-m11-small-angle-file.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
