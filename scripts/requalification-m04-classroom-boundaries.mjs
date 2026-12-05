@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {launchBrowser,selectPreset,startDistServer} from './visual-audit.mjs';
+import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
 const model='mech-projectile-coupling',out='artifacts/requalification-m04-classroom-boundaries',dist='apps/web/dist';
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -29,14 +29,34 @@ let browser;
 try{
  browser=await launchBrowser();const page=await browser.newPage({viewport:{width:1920,height:1080},locale:'zh-CN',serviceWorkers:'block'});
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))outside.push(r.url());});
- await page.goto(origin+'/PhysForge/?model='+model);
+ await page.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
+ // App hydration and preset inventory are asynchronous, especially on loaded
+ // public runners. A count immediately after navigation is not a readiness gate.
+ await page.waitForFunction(({model,ids})=>{
+   const shell=document.querySelector('[data-testid="app-shell"]');
+   const select=document.querySelector('[data-testid="preset-select"]');
+   const actual=Array.from(select?.querySelectorAll('option[value]:not([value=""])')??[],o=>o.value);
+   return shell?.dataset.modelId===model&&ids.every(id=>actual.includes(id));
+ },{model,ids:cases.map(([id])=>id)},{timeout:20000});
+ const select=page.getByTestId('preset-select');
+ if(!await select.isVisible()){
+   await page.getByTestId('btn-tools-menu').click();
+   await page.getByTestId('btn-tools-parameter-panel').click();
+ }
+ await select.waitFor({state:'visible'});
+ assert.deepEqual((await select.locator('option[value]:not([value=""])').evaluateAll(es=>es.map(e=>e.value))).sort(),cases.map(([id])=>id).sort(),'M04 stock inventory mismatch');
  const canvas=page.getByTestId('simulation-canvas');
  const visible=id=>page.locator('[data-testid="'+id+'"]:visible');
  const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
  const read=()=>canvas.evaluate(c=>JSON.parse(c.dataset.projectileRendered||'null'));
  const pic=async(id,tag)=>{const f=id+'-'+tag+'.png';photos[f]=digest(await page.screenshot({path:out+'/'+f}));return f;};
  for(const [id,type] of cases){
-  await selectPreset(page,id,true);await settle();const first=await read();assert.equal(first.t,0);
+  await select.selectOption(id);assert.equal(await select.inputValue(),id);
+  await page.waitForFunction(()=>{
+    const rendered=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.projectileRendered||'null');
+    return rendered&&rendered.t===0&&rendered.terminal===0;
+  },null,{timeout:12000});
+  await settle();const first=await read();assert.equal(first.t,0);assert.equal(first.terminal,0);
   // A short flight at full playback speed can yield too few rendered samples
   // under shared CI load. Sample the same physics at a slower UI playback rate.
   const rate=type==='rim'?'0.25':'1';

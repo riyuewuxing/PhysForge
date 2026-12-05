@@ -31,13 +31,13 @@ jobs:
         with:
           name: requalification-t02-dist
           path: apps/web/dist
-          run-id: 47503335634
+          run-id: 47505311002
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
           path: artifacts/runner-fonts
-          run-id: 47503335634
+          run-id: 47505311002
           github-token: ${{ github.token }}
       - run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
@@ -46,7 +46,7 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
       - name: Verify full real rendered impact and escape traces
         env:
-          PHYSFORGE_PRODUCT_SHA: a4b9e264a7e45f3752cabf5b8ce54d6f68f3592f
+          PHYSFORGE_PRODUCT_SHA: 3f25bcc4a90debef081dfbb1f82d0e8c4996352a
         run: node scripts/requalification-m04-classroom-boundaries.mjs
       - uses: actions/upload-artifact@v4
         if: always()
