@@ -192,6 +192,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const rightReadTop=(state.csvOverlayPoints.length?rightCsvY:rightTop+legible+4)+legible+6;
     const shortTapeNote='预先正向运动 · 恒阻力 · 50 Hz 每5点取样 · T=0.10 s · x/cm';
     const fineSummary='a 真/逐差='+state.aTrueMps2.toFixed(4)+'/'+state.aDiffMeasuredMps2.toFixed(4)+' m/s² · '+underIntercepts(state);
+    const shortYTitleRight=edgeX-m.len(.06)-3*legible-8;
     const noteY=tapeTop-16;
     const shortSummaryY=noteY-legible-4;
     const summaryCss=Math.max(13,legible);
@@ -219,7 +220,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const rightReadCols=rightWidth/4>=readWidth+6?4:3;
     const rightLastReadY=rightReadTop+(Math.ceil((lessonTape?.dots.length??0)/rightReadCols)-1)*readStep;
     const shortSide=lesson&&!compact&&compactGraph&&!!lessonTape&&!normalFooter&&viewport.height<300&&
-      shortSummaryY>=10&&rightWidth/2>=legendWide+8&&rightWidth/rightReadCols>=readWidth+6&&
+      shortSummaryY>=10&&shortYTitleRight-widths(['a / (m/s²)'])>=12&&
+      rightWidth/2>=legendWide+8&&rightWidth/rightReadCols>=readWidth+6&&
       (!state.csvOverlayPoints.length||rightWidth>=csvWide+8)&&
       rightLastReadY+legible/2<=viewport.height-9;
     const stockLegend=normalFooter||shortSide;
@@ -284,7 +286,10 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           if(p.kind==='arrow'){
             const a=toScreen(p.x1,p.y1),b=toScreen(p.x2,p.y2),angle=Math.atan2(b.y-a.y,b.x-a.x);
             ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-7*Math.cos(angle-.45),b.y-7*Math.sin(angle-.45));ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-7*Math.cos(angle+.45),b.y-7*Math.sin(angle+.45));ctx.stroke();
-            if(p.label&&!compact)put('axis-'+idx,p.x2,p.y2+.055,p.label,color);
+            if(p.label&&shortSide){
+              if(p.label.startsWith('a /'))compactText('under-short-axis-y',p.label,shortYTitleRight,b.y,color,legible,'right');
+              else compactText('under-short-axis-x',p.label,b.x,b.y-legible-2,color,legible,'right');
+            }else if(p.label&&!compact)put('axis-'+idx,p.x2,p.y2+.055,p.label,color);
           }
         }else if(p.kind==='polyline'){
           ctx.beginPath();p.points.forEach((v,i)=>{const q=toScreen(v.x,v.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();
@@ -294,7 +299,9 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           const a=toScreen(p.x,p.y+p.height);ctx.strokeRect(a.x,a.y,m.len(p.width),m.len(p.height));
          }else if(p.kind==='text'){
           if(compact){const q=toScreen(p.x,p.y);compactText('graph-tick-'+idx,p.text,q.x,q.y,color,10,p.align==='end'?'right':p.align==='start'?'left':'center');}
-          else anchored(p.x,p.y,p.text,p.align==='end'?'right':p.align==='start'?'left':'center',legible,color);
+          else if(shortSide&&role==='tick'&&p.align==='middle'){
+            const q=toScreen(p.x,p.y);compactText('under-short-force-tick-'+idx,p.text,q.x,q.y+8,color,legible);
+          }else anchored(p.x,p.y,p.text,p.align==='end'?'right':p.align==='start'?'left':'center',legible,color);
         }
       });
       ctx.setLineDash([]);

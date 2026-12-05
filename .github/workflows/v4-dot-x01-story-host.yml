@@ -1,4 +1,4 @@
-name: V4 real X01 summary and explanatory ink above the white paper at three sizes
+name: V4 true compact paper header on its own row, materially same apparatus
 on:
   push:
     branches: ['cloud/v4-dot-x01-undercompensated-story']

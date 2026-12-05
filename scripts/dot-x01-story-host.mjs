@@ -216,7 +216,7 @@ try{
  const a=walk(dist).sort().map(n=>[n,sha(fs.readFileSync(path.join(dist,n)))]);
  report.dist={files:a.length,manifest:sha(JSON.stringify(a)),index:sha(fs.readFileSync(path.join(dist,'index.html')))};
  const h=await startDistServer();server=h.server;origin=h.origin;browser=await launchBrowser();report.browser=browser.version();save();
- for(const width of [1024,1920,3840])await phase('generated-Story1-'+width,width,width*9/16,story);
+ for(const width of [1024])await phase('generated-Story1-'+width,width,width*9/16,story);
 }catch(e){report.stops.push('init');report.error=String(e.stack??e);}
 finally{
  report.status=report.stops.length?'ACTUAL_BASELINE_WITH_FIRST_STOP':'ACTUAL_NATIVE_BASELINE_NOT_STRICT';

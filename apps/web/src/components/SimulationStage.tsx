@@ -1847,8 +1847,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const read=(id:string)=>document.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
       const title=read('fullscreen-title'),panel=read('fullscreen-formula'),hud=read('story-hud'),controls=read('fullscreen-controls');
       const mark=classroomMarkScale(vp.width,vp.height);
-      const upperPad=50+Math.min(58,Math.max(0,(vp.width-690)*.045));
-      const lowerPad=Math.max(108,110*mark);
+      const compactX01=vp.width<800;
+      const upperPad=compactX01?60:50+Math.min(58,Math.max(0,(vp.width-690)*.045));
+      const lowerPad=compactX01?98:Math.max(108,110*mark);
       const right=Math.min(vp.width-20,panel&&panel.left>box.left?panel.left-box.left-15:vp.width-20);
       const bottom=Math.min(vp.height-lowerPad,hud?.height?hud.top-box.top-14:vp.height-lowerPad,controls?.height?controls.top-box.top-14:vp.height-lowerPad);
       const top=Math.max(upperPad,title?.height?title.bottom-box.top+12:upperPad);
