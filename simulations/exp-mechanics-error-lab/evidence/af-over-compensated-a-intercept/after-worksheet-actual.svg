@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+  <title>a-F 实验：精确理论、拟合与测点</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="760" height="460" fill="#ffffff"/>
+  <line x1="122.772" y1="333.648" x2="670.517" y2="333.648" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="678.517" y="347.648" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">F=mg / N</text>
+  <line x1="122.772" y1="333.648" x2="122.772" y2="70.367" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="130.772" y="64.367" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">a / (m/s²)</text>
+  <line x1="122.772" y1="337.431" x2="122.772" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="122.772" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0</text>
+  <line x1="211.036" y1="337.431" x2="211.036" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="211.036" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.1</text>
+  <line x1="299.301" y1="337.431" x2="299.301" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="299.301" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.2</text>
+  <line x1="387.566" y1="337.431" x2="387.566" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="387.566" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.3</text>
+  <line x1="475.83" y1="337.431" x2="475.83" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="475.83" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.4</text>
+  <line x1="564.095" y1="337.431" x2="564.095" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="564.095" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.5</text>
+  <line x1="652.36" y1="337.431" x2="652.36" y2="329.865" stroke="#111827" stroke-width="1.5"/>
+  <text x="652.36" y="346.509" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.6</text>
+  <line x1="118.989" y1="333.648" x2="126.554" y2="333.648" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="333.648" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">0</text>
+  <line x1="118.989" y1="272.367" x2="126.554" y2="272.367" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="272.367" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">0.5</text>
+  <line x1="118.989" y1="211.086" x2="126.554" y2="211.086" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="211.086" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">1</text>
+  <line x1="118.989" y1="149.805" x2="126.554" y2="149.805" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="149.805" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">1.5</text>
+  <line x1="118.989" y1="88.524" x2="126.554" y2="88.524" stroke="#111827" stroke-width="1.5"/>
+  <text x="113.693" y="88.524" text-anchor="end" font-size="12" font-family="Times New Roman, serif" fill="#111827">2</text>
+  <polyline points="122.772,265.183 129.391,263.02 136.011,260.866 142.631,258.719 149.251,256.581 155.871,254.451 162.491,252.329 169.11,250.214 175.73,248.108 182.35,246.01 188.97,243.92 195.59,241.837 202.21,239.762 208.83,237.695 215.449,235.636 222.069,233.584 228.689,231.54 235.309,229.504 241.929,227.475 248.549,225.454 255.169,223.44 261.788,221.433 268.408,219.434 275.028,217.442 281.648,215.458 288.268,213.48 294.888,211.51 301.507,209.547 308.127,207.591 314.747,205.643 321.367,203.701 327.987,201.766 334.607,199.839 341.227,197.918 347.846,196.004 354.466,194.097 361.086,192.197 367.706,190.303 374.326,188.417 380.946,186.537 387.566,184.664 394.185,182.797 400.805,180.937 407.425,179.084 414.045,177.237 420.665,175.397 427.285,173.563 433.904,171.735 440.524,169.914 447.144,168.1 453.764,166.291 460.384,164.489 467.004,162.694 473.624,160.904 480.243,159.121 486.863,157.344 493.483,155.573 500.103,153.808 506.723,152.049 513.343,150.296 519.963,148.55 526.582,146.809 533.202,145.074 539.822,143.345 546.442,141.622 553.062,139.905 559.682,138.194 566.301,136.489 572.921,134.789 579.541,133.095 586.161,131.407 592.781,129.724 599.401,128.047 606.021,126.376 612.64,124.71 619.26,123.05 625.88,121.396 632.5,119.747 639.12,118.103 645.74,116.465 652.36,114.833" fill="none" stroke="#111827" stroke-width="1.5"/>
+  <polyline points="122.772,259.055 641.768,115.951" fill="none" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <circle cx="209.271" cy="236.364" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="295.77" cy="211.197" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="382.27" cy="186.797" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="468.769" cy="162.085" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="555.268" cy="139.89" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <circle cx="641.768" cy="117.136" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <line x1="131.85" y1="372.989" x2="174.217" y2="372.989" stroke="#111827" stroke-width="1.5"/>
+  <text x="184.809" y="372.989" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">精确理论曲线</text>
+  <line x1="333.094" y1="372.989" x2="375.461" y2="372.989" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="386.052" y="372.989" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">OLS 直线拟合</text>
+  <circle cx="541.903" cy="372.989" r="3.783" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+  <text x="554.007" y="372.989" text-anchor="start" font-size="12" font-family="Times New Roman, serif" fill="#111827">纸带测点</text>
+  <text x="387.566" y="46.157" text-anchor="middle" font-size="13" font-family="Times New Roman, serif" fill="#111827">理论 a₀=+0.5586 m/s²（F=0 未采点） · OLS 外推 a=+0.6086 m/s² · 六圆点为模拟逐差</text>
+</svg>

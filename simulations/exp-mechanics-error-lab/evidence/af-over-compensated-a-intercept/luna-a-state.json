@@ -1,5 +1,5 @@
 {
-  "status": "R3_NARROW_INK_PENDING",
+  "status": "STOPPED",
   "model": "exp-mechanics-error-lab",
   "preset": "af-over-compensated-a-intercept",
   "base": "4a716e089860c2135a6d8e115dbb1d4e555f8bd4",
@@ -46,6 +46,36 @@
       "len": 481,
       "sha": "97988936491e969d70442ab3086a31002b6bbb90",
       "sha256": "f6f9dae159c5edb13b10c57e753ce1530976913f6edd15c2ff5ee754078d2766"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/before-compact-file-ruler-original.png",
+      "len": 119490,
+      "sha": "f8d7f563570059f8dcfa292c7a355aa05f147742",
+      "sha256": "f83ab686891d641c2a3ae46d4f61ebcffb8a5b2385edf02c2734422e0ca1e0ff"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/after-worksheet-actual.svg",
+      "len": 6969,
+      "sha": "699ead8c0ab737a5f88b3e43cc9e0609ca95f5fc",
+      "sha256": "825d6e62d8e7bab36f1a75eb28fb47e84fb62ee19a1ae75a6742f6b6b3d1acf8"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/after-worksheet-760x460-original.png",
+      "len": 28033,
+      "sha": "2f5b9fd9cab42266cb182e74a7ef5686240c6043",
+      "sha256": "c8263fd5251d0b881194db7ab435be7117765a12ee896f11a18ae5de8424d5c1"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/after-compact-file-ruler-original.png",
+      "len": 118612,
+      "sha": "1e8cab7ea278404c31c31d54c9cf9c108e7c2af2",
+      "sha256": "15f851e8e9d82ab373a6a0701ad753bc54395e80fb347b1dc3b5ba0b0ac386a1"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/evidence/af-over-compensated-a-intercept/after-web-direct-1024-original.png",
+      "len": 226780,
+      "sha": "f899b7419eb19d0b03652263a2e41198a575e017",
+      "sha256": "757b947db5173380771df235bc5d483391b7f74be12ff18485ef967abe7d15db"
     }
   ],
   "firstProbeOnlyStop": {
@@ -53,7 +83,7 @@
     "artifact": 15913360761,
     "reason": "Shared artifact was wrapped dist.tgz and had not been extracted; stopped before browser. Actual same exact seal corrected in R1."
   },
-  "next": "Repair only affected exact-stock label anchors; keep before evidence and world state fixed. Shared Story fit root, no reload of SVG/file controls/UHD.",
+  "next": "None in this subagent; root can integrate scoped product/evidence and authorize any subsequent package.",
   "r2Readback": {
     "actual": [
       47474211734,
@@ -66,5 +96,189 @@
     "testCount": 31,
     "harnessFirstStop": "Comparison used old style-legend paths as physical curves; fullscreen exit next line not reached in R2 (R1 passed).",
     "actualInkHolds": "5 ruler numeric+cm strings overlap by 2.56–7.38 CSS px on compact real file; 0.6 and F=mg/ N have 0.52/0.70 vertical box overlap at 1024 native direct/1280 actual file."
-  }
+  },
+  "productSource": "24b16546aba7d5c731de1135952559032e3e5dfe",
+  "canonicalBase": "4a716e089860c2135a6d8e115dbb1d4e555f8bd4",
+  "changedBlobs": {
+    "plugin.ts": "a0f40fbd18388b434c291499ff9b68d360a7b8a3",
+    "geometry.ts": "018ebe2a9530579e4aab8632465cc38e03060fc6",
+    "overCompensatedLesson.ts": "7be3c17b9234875a2a176c3a1f6661eed7986baa",
+    "overCompensatedLesson.test.ts": "ef4e026db9a8ae79338a9438952031691713c09c"
+  },
+  "r3": {
+    "run": 47474506338,
+    "artifact": 15912649720,
+    "zip": "bc198905be4a6c81b584e38dd73d0e088798c5b61bc12c9545b9f44e1c9d3e29",
+    "seal": [
+      47474506338,
+      15913755221
+    ],
+    "dist": {
+      "files": 646,
+      "manifest": "96542d6e02bc51301222987ede3c8ebb29ce671de4a17c8f1485c56deb39ed49",
+      "index": "5a54f11c27d646198da1c0b5e14fb9e67429f41a0e4aba50942314ef6b31d682"
+    },
+    "file": {
+      "bytes": 2158800,
+      "sha256": "10a337bd53145fd7dffd82ae2aa98315d555b1ef3c008f0d97683d0a00a0dc5a",
+      "fixture": "f6f9dae159c5edb13b10c57e753ce1530976913f6edd15c2ff5ee754078d2766"
+    },
+    "shortRuler": {
+      "minHorizontalPx": 14.666869478990009,
+      "minPaperVerticalPx": 2,
+      "minGlyphPx": 12,
+      "previousMinHorizontalPx": -7.380005521009991
+    },
+    "axis": {
+      "allThreeCssClear": 4,
+      "compactRealFullExitNativeExact": true
+    },
+    "outside": 0,
+    "actualErrors": 0
+  },
+  "rootStory": {
+    "oldWide": {
+      "run": 47474284598,
+      "artifact": 15913371192,
+      "head": "4eee1346a2962ffd1b161dd833e2949baee22729",
+      "zip": "8ec34eb26736e210b7411b9dcd47e400b19fdd9f34fe2ba76012578cf7744dfc",
+      "labelGuardInactive": [
+        1920,
+        3840
+      ]
+    },
+    "sameFinal1024": {
+      "run": 47474567583,
+      "artifact": 15912999205,
+      "zip": "85378ad67e098d12f233cef8bbad7d7560c397c44a2742666d4b0ae93e2a0cff",
+      "source": "6feb89ae12c8b1149f6c8dc13167081bbc3ce3fc",
+      "blobs": {
+        "simulations/exp-mechanics-error-lab/engine.ts": "cc25a8ac0a2cff64a3c2811b90aaedc7a150f247",
+        "simulations/exp-mechanics-error-lab/geometry.ts": "018ebe2a9530579e4aab8632465cc38e03060fc6",
+        "simulations/exp-mechanics-error-lab/plugin.ts": "a0f40fbd18388b434c291499ff9b68d360a7b8a3",
+        "simulations/exp-mechanics-error-lab/presets.ts": "24f0766836160077886ee757713c97a3c09e9261",
+        "apps/web/src/components/SimulationStage.tsx": "5b3836ea27d0b6b644b153a288888ad88e7c06e0",
+        "apps/singlefile-exporter/src/SingleFileApp.tsx": "ffbeb331cdcdcca1493f277d31f008803569443f"
+      },
+      "dist": {
+        "files": 646,
+        "manifest": "b8d6f95ed67e63b7c061614b41593c797b4cb980b8d49ffcc732179ec295c76d",
+        "index": "6431833aebebbc2e3678e01a15e55fbf943490c51890d1bd539fc8922f23f584"
+      },
+      "original": {
+        "file": "actual-Story2-1024.png",
+        "bytes": 220557,
+        "sha256": "6c6dce73efb41c7856936ffe7551f8356989f6b4ff4f4d4c2eafecbceb2eaff2"
+      },
+      "visual": {
+        "nativeSheetPxMin": 12,
+        "wholeLabelPxMin": 11,
+        "nativeSweepPointError": 1.1718571004216928e-13,
+        "graph": [
+          205.2745901639349,
+          137.0000000000003,
+          490.72540983606507,
+          335.99999999999966
+        ],
+        "overlap": {
+          "fullscreen-title": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-formula": {
+            "apparatus": 0,
+            "text": []
+          },
+          "fullscreen-controls": {
+            "apparatus": 0,
+            "text": []
+          },
+          "story-hud": {
+            "apparatus": 0,
+            "text": []
+          },
+          "sf-parameter-panel": {
+            "apparatus": 0,
+            "text": []
+          }
+        },
+        "overflow": [],
+        "labelCount": 32,
+        "ppm": 81.55737704918003,
+        "graphSized": [
+          285.45081967213014,
+          198.99999999999935
+        ],
+        "captureCanvas": [
+          1,
+          77,
+          691,
+          434
+        ]
+      },
+      "rowKeys": [
+        "label",
+        "viewport",
+        "errors",
+        "outside",
+        "progress",
+        "initial",
+        "paperLegibility",
+        "axisCandidates",
+        "exit",
+        "status",
+        "events"
+      ],
+      "exactAxis": [
+        [
+          "F=mg / N",
+          [
+            473.05624039446667,
+            319.99999999999966,
+            527.9917872694666,
+            331.99999999999966
+          ]
+        ],
+        [
+          "0.6",
+          [
+            481.183417648565,
+            337.05737704918,
+            499.632636398565,
+            346.05737704918
+          ]
+        ]
+      ],
+      "axisMinToAxisPx": 4,
+      "axisMinToTickGlyphPx": 5.057377049180346
+    }
+  },
+  "oldVersusNewCurvesReadback": [
+    {
+      "before": "01-native-1024-workbench.png",
+      "after": "01-current-1024-workbench.png",
+      "physicalCurves": 2,
+      "actualSimulationDots": 6,
+      "allPhysicalCoordsExact": true,
+      "interceptResidualCssPx": [
+        5.684341886080802e-14,
+        5.684341886080802e-14
+      ]
+    },
+    {
+      "before": "32-native-3840-direct.png",
+      "after": "02-current-3840-direct.png",
+      "physicalCurves": 2,
+      "actualSimulationDots": 6,
+      "allPhysicalCoordsExact": true,
+      "interceptResidualCssPx": [
+        0,
+        0
+      ]
+    }
+  ],
+  "open": [
+    "Global ledger authority and Sol signoff outside lane",
+    "System without CJK/device/projector/printer hardware, all themes/DPR/parameter permutations and global L3 not tested."
+  ]
 }
