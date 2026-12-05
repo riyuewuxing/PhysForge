@@ -192,6 +192,15 @@ async function auditPreset(page, model, env, id, label, ids, external) {
     ].includes(id)) {
       await emitReviewImage(page, model.code + ' ' + id + ' formula card ' + env.tag);
     }
+    if (model.code === 'W01' && env.tag === '1024x571' &&
+      ['doppler-moving-source', 'supersonic-mach-cone', 'doppler-sonic-boundary'].includes(id)) {
+      const formulaScroll = page.locator('[data-testid="right-control-panel"] .pf-parameter-scroll');
+      await formulaScroll.evaluate((node) => { node.scrollTop = node.scrollHeight; });
+      await frames(page);
+      await emitReviewImage(page, model.code + ' ' + id + ' formula card lower ' + env.tag);
+      await formulaScroll.evaluate((node) => { node.scrollTop = 0; });
+      await frames(page);
+    }
     if (env.dpr === 2 && (model.code === 'W01' || model.code === 'W02' || model.code === 'E07' || model.code === 'E08')) {
       await emitReviewImage(page, model.code + ' ' + id + ' studio ' + env.tag);
     }
