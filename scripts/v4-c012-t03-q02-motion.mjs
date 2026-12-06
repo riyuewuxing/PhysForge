@@ -104,3 +104,5 @@ try{
  }
  assert.equal(rows.length,15);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.ok(rows.every(r=>r.status==='PASS_SCOPED'),JSON.stringify(rows.filter(r=>r.status!=='PASS_SCOPED').map(r=>({preset:r.preset,errors:r.errors}))));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
+
+// Requalification: sampled motion, not a claim of continuous-frame proof.
