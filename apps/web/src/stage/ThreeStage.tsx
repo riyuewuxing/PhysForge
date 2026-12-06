@@ -1137,7 +1137,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           lastE10ModeNonce=request.nonce;
           if(b1Policy.allowed){b1AutoFit=true;magneticSceneFitKey='';lastMagneticShapeLayout='';lastMagneticProjectionKey='';dirty=true;}
         }
-        const layoutViewportKey=JSON.stringify([container.clientWidth,container.clientHeight,b1Policy.presentation,b1Policy.scopeCollapsed]);
+        // A mobile inspector can unmount without resizing the stage. Invalidate
+        // its measured obstacle immediately rather than carry the old panel
+        // into the next painted frame (the interval still handles animation).
+        const panelMounted=!!document.querySelector(b1Policy.presentation?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
+        const layoutViewportKey=JSON.stringify([container.clientWidth,container.clientHeight,b1Policy.presentation,b1Policy.scopeCollapsed,panelMounted]);
         if(layoutViewportKey!==magneticLayoutViewportKey||now-magneticLayoutAt>=150||magneticLayoutKey===''){
           magneticLayoutViewportKey=layoutViewportKey;
           magneticLayoutAt=now;
