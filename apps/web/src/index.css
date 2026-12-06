@@ -1557,3 +1557,12 @@ input[type="range"].pf-slider::-moz-range-thumb {
     max-width:calc(100% - min(184px, 46vw) - 108px) !important;
   }
 }
+
+/* S01: keep the measured scope chart at its established readable minimum
+   on landscape workbenches. The magnetic model's free-canvas reserve
+   already includes the expanded scope; do not alter other model docks. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="app-shell"][data-model-id="stse-tokamak-magnetic-mirror"] .pf-hero-scope-chart {
+    min-height: 152px;
+  }
+}
