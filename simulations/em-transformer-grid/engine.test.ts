@@ -219,6 +219,12 @@ describe('E08 portrait workbench composition',()=>{
     for(const fragment of ['U₀=','P发=','U送=','I线=','压降=','线损=','U受=','U用户=','P用户='])
       expect(values.some(row=>row.includes(fragment))).toBe(true);
     expect(values).toContain('拖动滑轨调节升压比 k₁（5–40）');
+    const marks=transformerScene(validState,valid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text');
+    const find=(prefix:string)=>marks.find(mark=>mark.kind==='text'&&mark.text.startsWith(prefix))!;
+    const order=['恒送端功率','发电机','U₀=','升压变压器','U送=','输电线','压降=','受端','U受=','P用户=','功率分配','P发=','线损=','k=10 基准线损','拖动滑轨'];
+    for(let i=1;i<order.length;i++)expect(find(order[i-1]!).y-find(order[i]!).y).toBeGreaterThanOrEqual(.70);
+    expect(find('发电机').x).toBeGreaterThan(0);
+    expect(find('功率分配').x).toBeLessThan(0);
 
     const invalid={...getPreset(4),sourceU0:100,stepUpRatioK1:5,genPowerKw:200,lineResistanceR:50},invalidState=createInitialState(invalid);
     const invalidValues=transformerScene(invalidState,invalid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text').map(mark=>mark.kind==='text'?mark.text:'').join('\n');

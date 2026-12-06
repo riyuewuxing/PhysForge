@@ -36,7 +36,7 @@ const installPaint = () => {
       return original.apply(this,a);
     };
   }
-  for (const op of ['fillRect', 'stroke', 'fill', 'fillText']) {
+  for (const op of ['fillRect', 'strokeRect', 'stroke', 'fill', 'fillText']) {
     const original = proto[op];
     proto[op] = function (...a) {
       if (isCanvas(this.canvas)) {
@@ -53,14 +53,19 @@ const installPaint = () => {
           b: Math.max(...ps.map(p => p[1]))
         });
         if (op === 'fillRect' && a[0] === 0 && a[1] === 0 && Math.abs(a[2] * m.a - c.width) < 2 && Math.abs(a[3] * m.d - c.height) < 2) {
-          paints.set(c, { texts: [], arrows: [], structures: [], pendingPill: null, panelBox:null, strokeCount: 0, fillCount: 0 });
+          paints.set(c, { texts: [], arrows: [], structures: [], pendingPill: null, panelBox:null, diagramStrokes:[], strokeCount: 0, fillCount: 0 });
         }
         const p = paints.get(c);
         if (p) {
           const q=paths.get(this);
+          if(op==='strokeRect'){
+            const [x,y,w,h]=a;
+            p.diagramStrokes.push({points:[point(x,y),point(x+w,y),point(x+w,y+h),point(x,y+h),point(x,y)],pad:this.lineWidth*Math.hypot(m.a,m.b)*sx/2,color:String(this.strokeStyle)});
+          }
           if (op === 'stroke'){
             p.strokeCount += 1;
             const col=String(this.strokeStyle).toLowerCase();
+            if(q&&!q.curved&&q.moves===1&&q.points.length>=2&&new Set(['#0369a1','#38bdf8','#166534','#4ade80','#be123c','#fb7185','#475569','#94a3b8','#92400e','#fbbf24','#64748b']).has(col))p.diagramStrokes.push({points:q.closed?[...q.points,q.points[0]]:q.points.slice(),pad:this.lineWidth*Math.hypot(m.a,m.b)*sx/2,color:col});
             if(q&&!q.curved&&q.moves===1&&q.points.length>=2&&(['#334155','#cbd5e1'].includes(col)||(q.points.length>2&&vectorColors.has(col)))){
               p.structures.push({points:q.closed?[...q.points,q.points[0]]:q.points.slice(),pad:Math.max(1,this.lineWidth*Math.hypot(m.a,m.b)*sx/2),kind:'structure'});
             }
@@ -183,6 +188,26 @@ try{
         if(group.some(q=>!q))row.issues.push('missing semantic group member');
         else for(let k=1;k<group.length;k++)if(group[k].u-group[k-1].b<2)row.issues.push('semantic group order/clearance '+order[k-1]+' / '+order[k]);
         for(const q of texts)if(!q.font.includes('13px')&&!q.font.includes('15px'))row.issues.push('unexpected reduced type '+q.t+' '+q.font);
+      }
+      if(![0,2,6].includes(i)){
+        const order=['恒送端功率','发电机','U₀=','升压变压器','U送=','输电线',i===4?'无无源受端':'压降=',...(i===4?['请求 ']:[]),'受端',...(i===4?[]:['U受=','P用户=','功率分配',...(i===5?['零输入功率','P发=']:['P发=','线损='])]),'拖动滑轨'];
+        const group=order.map(prefix=>texts.find(q=>q.t.startsWith(prefix)));
+        if(group.some(q=>!q))row.issues.push('missing grid semantic group member');
+        else for(let k=1;k<group.length;k++)if(group[k].u-group[k-1].b<2)row.issues.push('grid semantic group order/clearance '+order[k-1]+' / '+order[k]);
+      }
+      const hits=(a,b,q,pad)=>{
+        const dx=b[0]-a[0],dy=b[1]-a[1];let lo=0,hi=1;
+        for(const [v,w] of [[-dx,a[0]-q.l+pad],[dx,q.r+pad-a[0]],[-dy,a[1]-q.u+pad],[dy,q.b+pad-a[1]]]){
+          if(Math.abs(v)<1e-10){if(w<0)return false;continue;}
+          const k=w/v;if(v<0)lo=Math.max(lo,k);else hi=Math.min(hi,k);
+          if(lo>hi)return false;
+        }
+        return true;
+      };
+      if(!p.paint.diagramStrokes?.length)row.issues.push('missing actual topology strokes');
+      else for(const q of texts){
+        const hit=p.paint.diagramStrokes.find(s=>s.points.slice(1).some((b,k)=>hits(s.points[k],b,q,s.pad)));
+        if(hit)row.issues.push('actual topology stroke crosses teaching glyph '+q.t+' '+hit.color);
       }
       if(p.state.t!==0)row.issues.push('steady analytic model unexpectedly advanced time');
       const overlap=(a,b)=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>2&&Math.min(a.b,b.b)-Math.max(a.u,b.u)>2;
