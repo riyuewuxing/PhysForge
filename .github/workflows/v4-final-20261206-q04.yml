@@ -74,7 +74,7 @@ jobs:
             simulations/builder-custom-ode-lab/framing.test.ts \
             simulations/builder-custom-ode-lab/q04-final-visual.test.ts \
             simulations/comp-chaos-normal-coriolis/engine.test.ts \
-            simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts \\
+            simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts \
             simulations/thermo-cycles-kinetic-md/engine.test.ts \
             simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts \
             simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts \
