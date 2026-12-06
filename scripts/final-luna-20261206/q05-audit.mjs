@@ -184,22 +184,45 @@ async function exerciseN01Control(page,preset,row){
   await slider.waitFor({state:'visible'});
   const before=Number(await slider.inputValue()),beforeState=(await renderData(page,'simulation-canvas')).state;
   assert.equal(Number(beforeState[key]),before,preset+' input and rendered parameter disagree before pointer drag');
-  const min=Number(await slider.getAttribute('min')),max=Number(await slider.getAttribute('max')),rect=await slider.boundingBox();
+  const min=Number(await slider.getAttribute('min')),max=Number(await slider.getAttribute('max')),step=Number(await slider.getAttribute('step')||0),rect=await slider.boundingBox();
   assert.ok(rect&&max>min,'missing real range-control bounds');
   const ratio=Math.max(.04,Math.min(.96,(before-min)/(max-min)));
-  const startX=rect.x+rect.width*ratio,startY=rect.y+rect.height/2;
-  const direction=before>=max-Number(await slider.getAttribute('step')||0)?-1:1;
-  const endX=Math.max(rect.x+2,Math.min(rect.x+rect.width-2,startX+direction*Math.min(14,rect.width*.06)));
-  assert.ok(await page.evaluate(([x,y,id])=>{const e=document.elementFromPoint(x,y);return !!e&&(e===document.querySelector('[data-testid="'+id+'"]')||e.closest('[data-testid="'+id+'"]'));},[startX,startY,testid]),'pointer misses actual '+testid);
-  await page.mouse.move(startX,startY);await page.mouse.down();await page.mouse.move(endX,startY,{steps:6});await page.mouse.up();await page.waitForTimeout(120);await settle(page);
+  const requestedX=rect.x+rect.width*ratio,requestedY=rect.y+rect.height/2;
+  const probe=await page.evaluate(([id,wantX,y])=>{
+    const target=document.querySelector('[data-testid="'+id+'"]');
+    if(!target)return {found:false,reason:'target-not-in-dom',wantX,y};
+    const r=target.getBoundingClientRect(),matches=e=>Boolean(e&&(e===target||target.contains(e)||e.closest('[data-testid="'+id+'"]')));
+    const xs=Array.from({length:Math.max(3,Math.ceil(r.width/6))},(_,i)=>r.left+2+(r.width-4)*i/Math.max(2,Math.ceil(r.width/6)-1));
+    const hits=xs.map(x=>({x,e:document.elementFromPoint(x,y)})).filter(v=>matches(v.e)).sort((a,b)=>Math.abs(a.x-wantX)-Math.abs(b.x-wantX));
+    const e=document.elementFromPoint(wantX,y);
+    const describe=q=>q?{tag:q.tagName,testid:q.getAttribute('data-testid'),className:String(q.className).slice(0,180),html:q.outerHTML.slice(0,260)}:null;
+    const style=getComputedStyle(target);
+    return {found:hits.length>0,x:hits[0]?.x??null,y,wantX,wantHit:describe(e),actualHit:describe(hits[0]?.e??null),
+      targetRect:{x:r.x,y:r.y,width:r.width,height:r.height},targetStyle:{pointerEvents:style.pointerEvents,zIndex:style.zIndex,display:style.display,visibility:style.visibility},
+      targetHtml:target.outerHTML.slice(0,400),candidateCount:hits.length};
+  },[testid,requestedX,requestedY]);
+  if(!probe.found){
+    const file=path.join(ROOT,'n01',preset,'control-pointer-diagnostic.png');fs.mkdirSync(path.dirname(file),{recursive:true});
+    const bytes=await page.screenshot({path:file,animations:'disabled'});
+    row.control={key,before,changed:null,restored:before,actual_pointer_drag:false,actual_canvas_hit:false,
+      stock_preset_restore:true,status:'HOLD_POINTER_TARGET_NOT_HIT',hit_probe:probe,
+      diagnostic_screenshot:{file:path.relative(path.resolve('artifacts/final-luna-20261206'),file).replaceAll(path.sep,'/'),sha256:sha(bytes)}};
+    row.holds.push({gate:'F',reason:'No coordinate within the visible range input bounds hit the real input according to document.elementFromPoint; original page screenshot and hit details preserved.',hit_probe:probe});
+    return;
+  }
+  const startX=probe.x,startY=probe.y,direction=before>=max-step?-1:1;
+  const endX=Math.max(rect.x+2,Math.min(rect.x+rect.width-2,startX+direction*Math.max(18,Math.min(26,rect.width*.08))));
+  await page.mouse.move(startX,startY);await page.mouse.down();await page.mouse.move(endX,startY,{steps:8});await page.mouse.up();await page.waitForTimeout(120);await settle(page);
   const changed=Number(await slider.inputValue()),changedState=(await renderData(page,'simulation-canvas')).state;
-  assert.notEqual(changed,before,preset+' actual pointer drag did not change range control');
-  assert.equal(Number(changedState[key]),changed,preset+' changed parameter not reflected in actual rendered frame');
+  const changedOk=Number.isFinite(changed)&&changed!==before,stateMatch=Number(changedState[key])===changed;
   await chooseWebPreset(page,preset);
   const restored=Number(await slider.inputValue()),restoredState=(await renderData(page,'simulation-canvas')).state;
-  assert.equal(restored,before,preset+' preset selection did not restore stock control value');
-  assert.equal(Number(restoredState[key]),before,preset+' stock parameter not restored in actual rendered frame');
-  row.control={key,before,changed,restored,actual_pointer_drag:true,actual_canvas_hit:true,stock_preset_restore:true};
+  const restoreOk=restored===before&&Number(restoredState[key])===before;
+  const ok=changedOk&&stateMatch&&restoreOk;
+  row.control={key,before,changed,restored,actual_pointer_drag:changedOk,actual_canvas_hit:true,
+    changed_state_matches_input:stateMatch,stock_preset_restore:restoreOk,status:ok?'PASS':'HOLD_POINTER_ROUNDTRIP',
+    hit_probe:probe};
+  if(!ok)row.holds.push({gate:'F',reason:'Actual range pointer roundtrip did not satisfy every change/state/restore check.',control:row.control});
 }
 async function exportSvg(page,preset,row){
   await page.getByTestId('btn-export-studio').click();await page.getByTestId('svg-preview-box').waitFor({state:'visible'});
@@ -377,15 +400,38 @@ async function runX02Phone(browser,origin,rows){
     }
     if(id===XPRESETS[3]){
       const initial=await c.evaluate(el=>JSON.parse(el.dataset.electricalErrorRendered||'null'));
+      row.pointer_drags=[];
       for(const item of [['caliperHandle','targetV','pxPerCaliperMm','targetM'],['microHandle','targetM','pxPerMicroMm','targetV']]){
         const [handle,key,scaleKey,other]=item,before=await c.evaluate(el=>JSON.parse(el.dataset.electricalErrorRendered||'null')),rect=await c.boundingBox();
-        assert.ok(rect&&before[handle]);const point=[rect.x+before[handle].x,rect.y+before[handle].y];
-        assert.ok(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.dataset.testid==='simulation-canvas',point),'pointer missed actual X02 canvas handle '+handle);
-        await page.mouse.move(point[0],point[1]);await page.mouse.down();await page.mouse.move(point[0]+before[scaleKey]*2.4,point[1],{steps:8});await page.mouse.up();await settle(page);
-        const after=await c.evaluate(el=>JSON.parse(el.dataset.electricalErrorRendered||'null'));
-        assert.ok(after[key]>before[key]+2&&after[key]<before[key]+3,'actual phone pointer drag did not move the measurement');
-        near(after[other],before[other]);checkXInstrument(after);
-        row.pointer_drags??=[];row.pointer_drags.push({handle,fromMm:before[key],toMm:after[key],actualPointer:true});
+        if(!rect||!before[handle]){
+          const q={handle,verified:false,reason:'missing canvas bounds or handle'};
+          row.pointer_drags.push(q);row.holds.push({gate:'F',pointer_drag:q});continue;
+        }
+        const point=[rect.x+before[handle].x,rect.y+before[handle].y];
+        const probe=await page.evaluate(([x,y])=>{
+          const e=document.elementFromPoint(x,y),canvas=document.querySelector('[data-testid="simulation-canvas"]');
+          return {hit:Boolean(e&&canvas&&(e===canvas||canvas.contains(e)),actual:e?{tag:e.tagName,testid:e.getAttribute('data-testid'),className:String(e.className).slice(0,160)}:null,
+            canvasRect:canvas?(()=>{const r=canvas.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};})():null};
+        },point);
+        if(!probe.hit){
+          const q={handle,fromMm:before[key],actualPointer:false,verified:false,point,probe};
+          row.pointer_drags.push(q);row.holds.push({gate:'F',reason:'hit-test point did not resolve to Canvas',pointer_drag:q});continue;
+        }
+        let after,actionError=null;
+        try{
+          await page.mouse.move(point[0],point[1]);await page.mouse.down();
+          await page.mouse.move(point[0]+before[scaleKey]*2.4,point[1],{steps:8});await page.mouse.up();await settle(page);
+          after=await c.evaluate(el=>JSON.parse(el.dataset.electricalErrorRendered||'null'));
+        }catch(e){actionError=String(e?.stack??e);try{await page.mouse.up();}catch{}}
+        const moved=Boolean(after&&after[key]>before[key]+2&&after[key]<before[key]+3);
+        const otherUnchanged=Boolean(after&&Math.abs(after[other]-before[other])<=1e-8*Math.max(1,Math.abs(before[other])));
+        let readoutsValid=false,readoutError=null;
+        if(after){try{checkXInstrument(after);readoutsValid=true;}catch(e){readoutError=String(e?.message??e);}}
+        const verified=moved&&otherUnchanged&&readoutsValid&&!actionError;
+        const q={handle,fromMm:before[key],toMm:after?.[key]??null,actualPointer:true,verified,probe,
+          otherUnchanged,readoutsValid,...(actionError?{actionError}:{}),...(readoutError?{readoutError}:{})};
+        row.pointer_drags.push(q);
+        if(!verified)row.holds.push({gate:'F',reason:'phone handle pointer drag failed one or more measured state/readout checks',pointer_drag:q});
       }
       await ensureParameters(page);
       await setXControl(page,'targetVernierMm',12.991);await setXControl(page,'targetMicrometerMm',5.996);
@@ -397,7 +443,12 @@ async function runX02Phone(browser,origin,rows){
       assert.deepEqual([restored.instrument.vernierReadoutMm,restored.instrument.microReadoutMm],[23.46,5.73]);
       row.static_parameter_reset={calibrated:[12.991,5.996],calibratedReadout:[13,6],stock:[23.46,5.73],stockReadout:[23.46,5.73],
         initialTime:initial.t,restoredTime:restored.t};
-    }
+      row.phone_pointer_roundtrip={status:row.pointer_drags.length===2&&row.pointer_drags.every(x=>x.verified)?'PASS':'HOLD',
+        attempted:row.pointer_drags.length,verified:row.pointer_drags.filter(x=>x.verified).length};
+      row.F=row.phone_pointer_roundtrip.status==='PASS'
+        ?'PASS_REUSED_EXACT_P04_CONTROLS_LAYER_CAMERA_AND_DRAG; Q05_PHONE_CALIPER_MICROMETER_POINTER_ROUNDTRIP_PASS'
+        :'HOLD_Q05_PHONE_CALIPER_MICROMETER_POINTER_ROUNDTRIP';
+    }else row.F='PASS_REUSED_EXACT_P04_CONTROLS_LAYER_CAMERA_AND_DRAG';
     if(events.issues.length||events.external.length)row.holds.push({browser_issues:events.issues,external_requests:events.external});
   }
   assert.equal(events.issues.length,0,'X02 phone browser issues: '+JSON.stringify(events.issues));
@@ -475,7 +526,7 @@ async function main(){
       const bad=row.holds.some(h=>h.problems||h.findings||h.actual_canvas_glyph_findings);
       row.C=bad?'HOLD_ACTUAL_CANVAS_LABEL_COLLISION_OR_CLIP':'PASS_MEASURED_CANVAS_INK_AND_MATCHED_THEME_ANCHORS';
       row.E=row.svg?'PASS_ACTUAL_EXPORT_STUDIO_SVG':'HOLD_SVG_NOT_VERIFIED';
-      row.F=row.control&&row.control.restored===row.control.before?'PASS_REAL_CONTROL_ROUNDTRIP':'HOLD_CONTROL_NOT_VERIFIED';
+      row.F=row.control?.status==='PASS'?'PASS_REAL_CONTROL_ROUNDTRIP':'HOLD_REAL_POINTER_ROUNDTRIP_NOT_VERIFIED';
       row.G=row.file_url?'PASS_REAL_FILE_URL_OFFLINE':'HOLD_FILE_URL_NOT_VERIFIED';
       if(row.B.includes('PENDING'))report.holds.push({model:MODEL_N,preset_id:id,gate:'B',reason:'original PNGs preserved for parent visual inspection; machine glyph boxes are supplementary, not visual sign-off'});
     }
