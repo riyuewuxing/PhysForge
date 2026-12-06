@@ -202,7 +202,11 @@ async function instrumentPhone(browser,origin){
   assert.equal(outside.length,0,'instrument text is clipped by the canvas');
   const overlaps=noTextOverlap(photo.ink);
   row.checks.textOverlaps=overlaps;
-  assert.equal(overlaps.length,0,'instrument canvas text bounds overlap');
+  if(overlaps.length){
+    row.status='FAIL';report.rows.push(row);save();
+    console.log('P04_X02_PHONE_TEXT_OVERLAPS '+JSON.stringify(overlaps.slice(0,80)));
+  }
+  assert.equal(overlaps.length,0,'instrument canvas text bounds overlap: '+JSON.stringify(overlaps.slice(0,40)));
   const first=await marker(page);
   for(const [handle,key,scaleKey,other] of [['caliperHandle','targetV','pxPerCaliperMm','targetM'],['microHandle','targetM','pxPerMicroMm','targetV']]){
     const before=await marker(page),rect=await canvas.boundingBox();assert.ok(rect);

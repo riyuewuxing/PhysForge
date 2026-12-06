@@ -75,6 +75,12 @@ describe('X02 responsive instrument presentation (P04-X02)', () => {
     expect(target.primitive.y).toBe(0.18);
     expect(desktopReadout.primitive.y).toBe(0.41);
     expect(desktopTarget.primitive.y).toBe(0.25);
+    const compactZoomLabel = compactText.find((item) => item.primitive.kind === 'text' && item.primitive.text.startsWith('第 '));
+    const desktopZoomLabel = fullText.find((item) => item.primitive.kind === 'text' && item.primitive.text.startsWith('第 '));
+    if (!compactZoomLabel || compactZoomLabel.primitive.kind !== 'text'
+      || !desktopZoomLabel || desktopZoomLabel.primitive.kind !== 'text') throw new Error('local magnification labels missing');
+    expect(compactZoomLabel.primitive.y).toBe(-0.40);
+    expect(desktopZoomLabel.primitive.y).toBe(-0.26);
     expect(compactText.some((item) => item.primitive.kind === 'text' && item.primitive.text.includes('最小分度 0.02 mm'))).toBe(true);
     expect(compactText.some((item) => item.primitive.kind === 'text' && item.primitive.text.includes('未模拟估读、零误差或机械间隙'))).toBe(true);
     expect(compactText.some((item) => item.textSize === 'scale')).toBe(true);

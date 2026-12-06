@@ -4,35 +4,39 @@
   "task_id": "PF-V4-LUNA-P04-X02",
   "branch": "assist/v4-fixed-20261206-p04-x02",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:04:13Z",
+  "updated_at_utc": "2026-12-06T04:07:27Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": null,
+  "latest_product_sha": "f574529fea40412e6db38011fe3e34f4b87fe600",
   "last_evidence": [
     {
       "run_id": 47540958581,
       "artifact_id": 15940664440,
       "source_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-      "valid_for": "baseline phone pointer-drag/calibration-versus-stock restore only; old small phone instruments are the assigned red item"
+      "valid_for": "baseline pointer-drag, instrument readout and calibrated-vs-stock restore only; does not prove new phone visuals"
     },
     {
-      "run_id": 47540707920,
-      "artifact_id": 15941103769,
-      "source_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-      "valid_for": "retain earlier initial failure; do not rewrite as pass"
+      "run_id": 47606396255,
+      "artifact_id": 15969775383,
+      "source_sha": "f574529fea40412e6db38011fe3e34f4b87fe600",
+      "artifact_digest": "sha256:769037c5c0a590fa93aadfe224051f7973f6d82d78fd291ee62a9a4714747335",
+      "valid_for": "first exact public build: 3 affected test files passed 25 assertions total; @physforge/web typecheck, web build, standalone export passed; phone browser gate failed actual Canvas text overlap; keep as failure, not strict pass"
     }
   ],
   "completed": [
-    "Read current P04 mission, AGENTS.md §§8–11, visual acceptance contract, execution status protocol, and X02 baseline evidence",
-    "Verified public repo visibility/push permission, exact source base and dedicated branch"
+    "Read fixed mission, AGENTS.md §§8–11, visual acceptance contract, execution status protocol, and X02 old evidence",
+    "Verified public visibility, public runner scope, exact baseline and P04-only branch",
+    "Implemented initial compact phone camera/font/label patch without touching physics, measurement constants, engine, presets or shared files",
+    "Run 47606396255 verified 19 engine + 2 reference + 4 new presentation tests; web typecheck, fresh public web build, and fresh standalone build passed",
+    "Captured first exact phone DPR2 browser evidence; actual text bounding boxes found a P04 layout overlap and are being corrected"
   ],
   "remaining": [
-    "Implement phone-sized model-local scale/font/label placement without changing measurement geometry, physics, or readout semantics",
-    "Add direct regression tests plus unique public-branch browser workflow",
-    "Run exact file-discovery tests, affected web typecheck, exact web + standalone builds and genuine browser verification: phone DPR2, both drags, calibrated and stock restores, four stock presets/oracles, layer/camera, SVG/PDF and file:// offline",
-    "Capture artifact/run identities and bundle/member hashes, update final STOPPED record and handoff with remaining issues honestly separated from strict acceptance"
+    "Move the compact local magnification label farther from its sibling while preserving full labels and true scale spacing",
+    "Re-run exact tests and public web/standalone builds plus real phone screenshot/text-box/no-overlap gate",
+    "Complete phone drags, calibrated versus stock restore, four stock preset readout/wiring oracles, layer/camera, SVG/PDF and file:// offline browser checks",
+    "Seal and read back final run/artifact IDs, source/artifact/member SHA256, update truthful STOPPED handoff; strict model acceptance remains Sol-owned"
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Code and commit the fixed P04-X02-only implementation; wait for its public GitHub Actions run and fix only P04-X02 failures.",
+  "next_action": "Correct the observed phone label overlap, rerun the one public task workflow, review the returned text-overlap diagnostics and complete all remaining X02 browser checks.",
   "handoff": "docs/ui-reference-replica/fixed-luna-20261206/P04-X02-handoff.md"
 }

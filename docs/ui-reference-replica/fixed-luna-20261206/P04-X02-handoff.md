@@ -1,18 +1,21 @@
-# P04-X02 handoff · RUNNING
+# P04-X02 handoff · RUNNING / first browser gate red
 
 Task: PF-V4-LUNA-P04-X02  
 Branch: `assist/v4-fixed-20261206-p04-x02`  
-Source base: `453365a4279b215a0aac2802737f8b9ba1d49522`  
-Last observed: 2026-12-06T04:04:13Z UTC.
+Initial product SHA: `f574529fea40412e6db38011fe3e34f4b87fe600`  
+Last observed: 2026-12-06T04:07:27Z UTC.
 
 ## Scope and baseline
-Only `simulations/exp-electrical-error-lab/{geometry.ts,plugin.ts,direct tests}` plus unique P04-X02 workflow/audit/state/report paths. The actual red item is small mobile caliper/micrometer body and scale text. Reusable old run 47540958581/artifact 15940664440 already proved both real pointer drags and distinct calibration/stock restore at the baseline; that old screenshot cannot prove the new layout.
+Only `simulations/exp-electrical-error-lab/{geometry.ts,plugin.ts,direct tests}` plus unique P04-X02 workflow/audit/state/report paths. No shared SDK/host, engine, preset, other-model code, main, merge, release, deployment, private runner, user device or local MCP work.
 
-No strict acceptance is claimed. No shared SDK/host/engine/preset, other-model, main, merge, release, deployment, private/local runner or device work is authorized.
+The actual red item is mobile caliper/micrometer instrument and scale readability. Baseline run 47540958581/artifact 15940664440 proves both pointer drags and distinct restore semantics only for the old product SHA; it is not evidence for this fix.
 
-## Current work
-A phone-only model-local camera fit and CSS-pixel instrument font/scale-label sizing are being added. Tick spacing and quantization formulas remain unchanged. The compact label positions reserve more space for the readout and true-proportion close-up. Actual browser proof is pending; do not treat this code as accepted until run results and the PNG text boxes are checked.
+## Exact-source public validation
+Run 47606396255 used standard public `ubuntu-latest` on source f574529:
+- per-file test discovery passed: engine.test.ts 19; parallel-luna-reference.test.ts 2; P04 direct presentation test 4; 25 assertions total.
+- `@physforge/web` typecheck, exact web build, and fresh X02 standalone build passed.
+- Real Chromium gate captured the 390×844/DPR2 canvas but detected an actual text-box overlap. Preserve this red result; no phone visual acceptance is claimed yet.
+- Uploaded failure artifact 15969775383 (outer GitHub digest `sha256:769037c5c0a590fa93aadfe224051f7973f6d82d78fd291ee62a9a4714747335`, nonexpired at check).
 
-## Reused baseline evidence
-- Focused X02 browser run 47540958581, artifact 15940664440, source `453365a...`: six images, both pointer drags; calibrated restore `[12.991, 5.996] → [13, 6]`; stock restore `[23.46, 5.73]`.
-- Earlier run 47540707920/artifact 15941103769 contains the original wrong restore expectation; retain as failure history.
+## Remaining
+Move the mobile local-magnification text farther apart without shrinking or hiding it, rerun the same exact public workflow, inspect emitted pairwise box diagnostics/screenshots, then complete pointer drag/calibration-vs-stock restore, four stock presets and readout/wiring oracles, layer/camera, SVG/PDF, and actual file:// offline checks. Do not sign strict or close the package until all applicable items have evidence.

@@ -138,7 +138,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       line(x,-.32+lowerZoomShift,x,-.16+lowerZoomShift,i===j?'selected':'ink');text(x,-.40+lowerZoomShift,String(i),'muted','middle','detail');
     }
     line(zc,-.08+zoomShift,zc,-.15+zoomShift,'selected',true);
-    text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,-.26+lowerZoomShift,'第 '+j+' 格对齐','selected','start','detail');
+    text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,compact?-.40:-.26,'第 '+j+' 格对齐','selected','start','detail');
     // Sleeve: only exposed half-mm graduations are visible, with alternating sides.
     const xEnd=microX(v.microReadoutMm),y=MICRO_RULER_Y,half=v.microFixedHalfMmCount,div=v.microThimbleDiv;
     rect(MICRO_ZERO_X-.06,y-.19,Math.max(.06,xEnd-MICRO_ZERO_X+.06),.38);
