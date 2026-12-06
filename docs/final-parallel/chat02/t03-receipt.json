@@ -1,0 +1,92 @@
+{
+  "turn": 3,
+  "status": "PARTIAL_NOT_STRICT",
+  "product": "aef999519156d0e0055ae2a03f8981a7302e95cf",
+  "run": 47671406666,
+  "tests": {
+    "passed": 114,
+    "total": 114,
+    "typecheck": "PASS",
+    "build": "PASS",
+    "jobs": "8/8"
+  },
+  "dist_tree_sha256": "2fd71da74e33d6575cdb0b232de074a8f406457d44d4dff9aed6f10c9aace480",
+  "index_sha256": "d41b425c2dd60034a278b01e11e374c7aed68bd2740c02f243422a64f154bfbf",
+  "gzip_bytes": 337070,
+  "artifacts": [
+    [
+      "qhd",
+      15997610085,
+      "bda325aef9e7c3866bd3f773ab2e78b3131c715cbbd3f1ed40a1fe955d34602b"
+    ],
+    [
+      "fhd",
+      15997290660,
+      "1ee486e18dbee5863e01f8ba7e58687e67f0f13f5aa45673614f904de061a510"
+    ],
+    [
+      "uhd",
+      15997141653,
+      "ab0cdbf1b753d5f2d3765e9d88a8185cf3ce895d1ddd2ecfa4c7e0ef1c0a51f8"
+    ],
+    [
+      "phone",
+      15996663378,
+      "c7e64df99272022c406c0067a49b248d73fa3acd50b5e7b55253e66964412249"
+    ],
+    [
+      "hd",
+      15996337986,
+      "5a15e12fdf0ee8d2544c0f5cdb500d3f4027c47b86a125171d88f171470d6e62"
+    ],
+    [
+      "compact",
+      15996104762,
+      "19c44bd57bcc60f6a0e6b2392f405eda54dec87ccdac4fe976f18822567b790e"
+    ],
+    [
+      "native",
+      15995864336,
+      "b5d2b9bf938b9ee93fe73a3b66f6e885e881a2dfb886e24ca134e974b44b18d9"
+    ],
+    [
+      "dist",
+      15996308973,
+      "0bbdff0ab36013978f59a787bd80ca4c0e050be811ba141c3212a7ae3f74e506"
+    ],
+    [
+      "build",
+      15996219284,
+      "4d98ee9c2d09487b8eb464438c37b331888612eea81247689160e70696e953a7"
+    ]
+  ],
+  "verification": {
+    "crc": "PASS",
+    "png_hashes": 108,
+    "native_file_hashes": 18,
+    "online_risk": "18/18 scoped",
+    "native": "6/6 initial/late scoped",
+    "late": {
+      "trapped": {
+        "t": 4.066666666666756,
+        "reflections": 2
+      },
+      "escape": {
+        "t": 1.2666666666666635,
+        "escaped": true
+      },
+      "torus": {
+        "t": 5.4666666666666766,
+        "escaped": false
+      }
+    }
+  },
+  "remaining": [
+    "S01 phone actual original: formula overlays right, apparatus too small, handle annotation crosses field line. Automated passes not strict B.",
+    "S01 Story and online F complete coverage outstanding.",
+    "N01 stopped current phone -7 tick occluded by actual voltage marker; previous glyph checks missed non-text occlusion.",
+    "N02 Rutherford phone ledger grouping/readability remains.",
+    "26 other presets untouched. Strict 0/41."
+  ],
+  "guard": "Only public repo Actions; no local MCP, no deploy, merge, force push or reassignment."
+}
