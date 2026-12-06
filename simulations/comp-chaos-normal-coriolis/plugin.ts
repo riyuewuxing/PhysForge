@@ -258,7 +258,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     ];
     if(p.mode==='normal-modes'){const q=normalQuantities(s,p);return [
       {id:'nm-sym',label:'同相频率',latex:'\\omega_1=\\sqrt{k_w/m}',substitutedLatex:'\\omega_1='+q.w1.toFixed(4)+'\\ \\mathrm{rad/s}'},
-      {id:'nm-anti',label:'反相频率',latex:'\\omega_2=\\sqrt{(k_w+2k_c)/m}',substitutedLatex:'\\omega_2='+q.w2.toFixed(4)+'\\ \\mathrm{rad/s}'},
+      {id:'nm-anti',label:'反相频率',latex:'\\begin{aligned}k_a&=k_w+2k_c\\\\\\omega_2&=\\sqrt{k_a/m}\\end{aligned}',substitutedLatex:'\\omega_2='+q.w2.toFixed(4)+'\\ \\mathrm{rad/s}'},
       {id:'nm-energy',label:'机械能（包含耦合弹簧势能）',latex:'\\begin{aligned}E&=\\tfrac12m(v_1^2+v_2^2)\\\\&+\\tfrac12k_w(x_1^2+x_2^2)\\\\&+\\tfrac12k_c(x_1-x_2)^2\\end{aligned}',substitutedLatex:'E='+q.E.toFixed(4)+'\\ \\mathrm J'},
       {id:'nm-mode-energy',label:'独立模能量',latex:'E=E_s+E_a',substitutedLatex:'E_s='+q.Es.toFixed(3)+'\\ \\mathrm J,\\ E_a='+q.Ea.toFixed(3)+'\\ \\mathrm J'}
     ];}
