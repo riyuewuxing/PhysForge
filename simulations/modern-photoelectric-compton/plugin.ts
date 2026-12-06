@@ -129,7 +129,7 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
     if(p.mode==='compton'){
       const v=comptonMomentumVectors(s.compton,p.scatterAngleDeg);
       return [{id:'compton-scatter-angle',label:'θ='+p.scatterAngleDeg.toFixed(0)+'°',position:{x:COMPTON_ORIGIN.x+v.scattered.x+a.x,y:v.scattered.y+a.y},origin:{x:COMPTON_ORIGIN.x+a.x,y:COMPTON_ORIGIN.y+a.y},handleKind:'angle',color:'#c084fc',
-        onDrag:world=>({scatterAngleDeg:Math.max(0,Math.min(180,Math.round(Math.atan2(world.y-a.y,world.x-a.x-COMPTON_ORIGIN.x)*180/Math.PI/5)*5))})}];
+        onDrag:world=>({scatterAngleDeg:Math.max(0,Math.min(180,Math.round(Math.atan2(Math.max(0,world.y-a.y),world.x-a.x-COMPTON_ORIGIN.x)*180/Math.PI/5)*5))})}];
     }
     return [{id:'anode-voltage-point',label:'U_AK='+p.anodeVoltageV.toFixed(1)+' V',position:{x:graphX(p.anodeVoltageV)+g.x,y:graphY(s.photoelectric.currentMa)+g.y},handleKind:'point',color:'#fbbf24',
       onDrag:world=>({anodeVoltageV:Math.max(IV_PLOT.uMin,Math.min(IV_PLOT.uMax,Math.round(graphV(world.x-g.x)*10)/10))})},
