@@ -1,6 +1,6 @@
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js';
-import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
+import { quantumViewBounds, quantumPortrait } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
 import { B4_SPRING_CLASSROOM_ENVELOPE, b4AtwoodCompactPresentationLayout } from '../../../../simulations/mech-free-sandbox/classroomView.js';
@@ -11,10 +11,10 @@ const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
  * E01's field curves can continue outside the diagram; reserve the entire potential inset
  * and the central charge/plate construction, rather than clipping the inset itself.
  */
-export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
+export function presentationDiagramBounds(id: string, p: ParamRecord, viewport?:Pick<Viewport,'width'|'height'>): AtomicCameraWorldBounds | null {
   switch (id) {
     case 'builder-mechanics-lab': return p.scenario==='spring-oscillator'?B4_SPRING_CLASSROOM_ENVELOPE:null;
-    case 'modern-photoelectric-compton': return QUANTUM_BOUNDS;
+    case 'modern-photoelectric-compton': return quantumViewBounds(p.mode,viewport);
     case 'thermo-cycles-kinetic-md': return THERMAL_BOUNDS;
     case 'thermo-piston-gas-laws': return F01_TEACHING_BOUNDS;
     case 'modern-rutherford-bohr': return p.mode==='rutherford'?RUTHERFORD_BOUNDS:null;
@@ -82,14 +82,14 @@ export function fitWorkbenchDiagram(viewport:Viewport,bounds:AtomicCameraWorldBo
 export function fitDenseWorkbenchDiagram(id: string, p: ParamRecord, viewport: Viewport,
   panelLeft: number, dockTop: number) {
   if (id !== 'modern-photoelectric-compton' && id !== 'thermo-cycles-kinetic-md') return null;
-  const bounds = presentationDiagramBounds(id, p);
+  const bounds = presentationDiagramBounds(id, p, viewport);
   if (!bounds || !Number.isFinite(panelLeft) || !Number.isFinite(dockTop)) return null;
   const safe = {
     left: 24, right: Math.min(viewport.width, panelLeft) - 32,
     top: 24, bottom: Math.min(viewport.height, dockTop) - 32
   };
   if (safe.right - safe.left < 180 || safe.bottom - safe.top < 140) return null;
-  return fitAtomicCamera(viewport, bounds, [], safe);
+  return fitAtomicCamera(id==='modern-photoelectric-compton'&&quantumPortrait(viewport)?{...viewport,scale:4}:viewport, bounds, [], safe);
 }
 
 /** The shell reserves the title, formula and controls outside these canvases.
@@ -101,13 +101,13 @@ export function fitPresentationDiagram(id: string, p: ParamRecord, viewport: Vie
     const compact = b4AtwoodCompactPresentationLayout(viewport.width, viewport.height);
     return compact ? fitAtomicCamera({ ...viewport, scale: compact.scale }, compact.apparatus, compact.labels, compact.safe) : null;
   }
-  const bounds = presentationDiagramBounds(id, p);
+  const bounds = presentationDiagramBounds(id, p, viewport);
   if (!bounds) return null;
   const f01Wide=id==='thermo-piston-gas-laws'&&viewport.width>=750&&viewport.height>=420;
   const margin = f01Wide ? 20 : 24;
   // The complete apparatus envelope is known. On a wide classroom stage,
   // fit it to available space rather than capping at the smaller initial view.
-  return fitAtomicCamera(f01Wide ? {...viewport,scale:Math.max(2.2,viewport.scale)} : viewport, bounds, [], {
+  return fitAtomicCamera(id==='modern-photoelectric-compton'&&quantumPortrait(viewport)?{...viewport,scale:4}:f01Wide ? {...viewport,scale:Math.max(2.2,viewport.scale)} : viewport, bounds, [], {
     left: margin, right: viewport.width - margin,
     top: margin, bottom: viewport.height - margin
   });

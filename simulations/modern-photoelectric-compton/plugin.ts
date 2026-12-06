@@ -2,6 +2,7 @@ import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, typ
 import { photoelectricComptonPresets } from './presets.js';
 import {quantumGeometry,QUANTUM_BOUNDS,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
+import {quantumPanelOffset,quantumInitialCamera} from './sceneBounds.js';
 import {
   checkInvariants,
   computeObservables,
@@ -60,7 +61,7 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
   },
   paramSchema,
   presets:photoelectricComptonPresets,
-  defaultView:{offsetRatioX:-.05},
+  defaultView:{scale:(p,v)=>quantumInitialCamera(p.mode,v).scale,offsetRatioX:(p,v)=>quantumInitialCamera(p.mode,v).offsetRatioX,offsetRatioY:(p,v)=>quantumInitialCamera(p.mode,v).offsetRatioY},
   getParamFields:p=>{
     const keys=p.mode==='compton'?['mode','xrayWavelengthNm','scatterAngleDeg']:['mode','cathodeMetal','wavelengthNm','intensityRel','anodeVoltageV',...(p.cathodeMetal==='custom'?['customWorkFunctionEv']:[]),'freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
@@ -84,27 +85,30 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
   },
   exportDiagramIR:(s,p)=>({width:1080,height:780,viewBox:QUANTUM_BOUNDS,title:p.mode==='photoelectric'?'光电管电路、伏安曲线与最大初动能频率图':'康普顿动量闭合与能量账本',primitives:quantumGeometry(s,p).marks.map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,viewport,layers)=>{
-    const m=createWorldMapper(viewport),paper=viewport.theme==='projector';
+    const base=createWorldMapper(viewport),paper=viewport.theme==='projector';
+    const panelMapper=(layer:'apparatus'|'characteristic')=>{const q=quantumPanelOffset(p.mode,layer,viewport);return createWorldMapper({...viewport,offsetX:viewport.offsetX+q.x*base.ppm,offsetY:viewport.offsetY-q.y*base.ppm});};
+    const panelMaps={apparatus:panelMapper('apparatus'),characteristic:panelMapper('characteristic')};
     const mark=n01TeachingMarkScale(viewport.width,viewport.height);
     const strokeScale=Math.max(1,mark*0.85);
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',beam:p.wavelengthNm<380?'#7e22ce':s.beamHex,cathode:'#1d4ed8',anode:'#b91c1c',electron:'#0369a1',current:'#0369a1',reference:'#475569',active:'#92400e',incident:'#0369a1',scattered:'#7e22ce',recoil:'#92400e',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#64748b',beam:s.beamHex,cathode:'#60a5fa',anode:'#fb7185',electron:'#67e8f9',current:'#22d3ee',reference:'#94a3b8',active:'#fbbf24',incident:'#38bdf8',scattered:'#c084fc',recoil:'#fbbf24',alert:'#fb7185'};
     const labels:Array<()=>void>=[];ctx.save();
-    const line=(x1:number,y1:number,x2:number,y2:number,w:number)=>{
+    const line=(m:ReturnType<typeof createWorldMapper>,x1:number,y1:number,x2:number,y2:number,w:number)=>{
       ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(m.toX(x1),m.toY(y1));ctx.lineTo(m.toX(x2),m.toY(y2));ctx.stroke();
     };
     quantumGeometry(s,p).marks.forEach(({primitive:v,tone,layer,textSlot})=>{
       if(!layers.has(layer))return;
+      const m=panelMaps[layer];
       const color=palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
         const baseSlot=textSlot??{widthWorld:2};
         const fontPx=baseSlot.fontPx??n01TeachingLabelFontPx(viewport.width,viewport.height,m.ppm);
         labels.push(()=>drawAnchoredDiagramText(ctx,m,v,{...baseSlot,fontPx},color));
       }else if(v.kind==='line'){
-        ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);line(v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1.1:1.8)*strokeScale);ctx.setLineDash([]);
+        ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);line(m,v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1.1:1.8)*strokeScale);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
         const a=m.toScreen(v.x1,v.y1),b=m.toScreen(v.x2,v.y2),theta=Math.atan2(b.y-a.y,b.x-a.x),l=Math.hypot(b.x-a.x,b.y-a.y);
-        if(l>0){line(v.x1,v.y1,v.x2,v.y2,2*strokeScale);const tip=Math.min(8*strokeScale,l*.32);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(theta-.48),b.y-tip*Math.sin(theta-.48));ctx.lineTo(b.x-tip*Math.cos(theta+.48),b.y-tip*Math.sin(theta+.48));ctx.closePath();ctx.fill();}
+        if(l>0){line(m,v.x1,v.y1,v.x2,v.y2,2*strokeScale);const tip=Math.min(8*strokeScale,l*.32);ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(theta-.48),b.y-tip*Math.sin(theta-.48));ctx.lineTo(b.x-tip*Math.cos(theta+.48),b.y-tip*Math.sin(theta+.48));ctx.closePath();ctx.fill();}
       }else if(v.kind==='circle'){
         const q=m.toScreen(v.cx,v.cy);ctx.beginPath();ctx.arc(q.x,q.y,Math.max(2*mark,m.len(v.r)),0,Math.PI*2);ctx.lineWidth=1.7*strokeScale;if(v.fill)ctx.fill();else ctx.stroke();
       }else if(v.kind==='rect'){
@@ -120,16 +124,17 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
     });
     for(const draw of labels)draw();ctx.restore();
   },
-  getControlHandles:(s,p)=>{
+  getControlHandles:(s,p,viewport)=>{
+    const a=quantumPanelOffset(p.mode,'apparatus',viewport),g=quantumPanelOffset(p.mode,'characteristic',viewport);
     if(p.mode==='compton'){
       const v=comptonMomentumVectors(s.compton,p.scatterAngleDeg);
-      return [{id:'compton-scatter-angle',label:'θ='+p.scatterAngleDeg.toFixed(0)+'°',position:{x:COMPTON_ORIGIN.x+v.scattered.x,y:v.scattered.y},origin:COMPTON_ORIGIN,handleKind:'angle',color:'#c084fc',
-        onDrag:world=>({scatterAngleDeg:Math.max(0,Math.min(180,Math.round(Math.atan2(world.y,world.x-COMPTON_ORIGIN.x)*180/Math.PI/5)*5))})}];
+      return [{id:'compton-scatter-angle',label:'θ='+p.scatterAngleDeg.toFixed(0)+'°',position:{x:COMPTON_ORIGIN.x+v.scattered.x+a.x,y:v.scattered.y+a.y},origin:{x:COMPTON_ORIGIN.x+a.x,y:COMPTON_ORIGIN.y+a.y},handleKind:'angle',color:'#c084fc',
+        onDrag:world=>({scatterAngleDeg:Math.max(0,Math.min(180,Math.round(Math.atan2(world.y-a.y,world.x-a.x-COMPTON_ORIGIN.x)*180/Math.PI/5)*5))})}];
     }
-    return [{id:'anode-voltage-point',label:'U_AK='+p.anodeVoltageV.toFixed(1)+' V',position:{x:graphX(p.anodeVoltageV),y:graphY(s.photoelectric.currentMa)},handleKind:'point',color:'#fbbf24',
-      onDrag:world=>({anodeVoltageV:Math.max(IV_PLOT.uMin,Math.min(IV_PLOT.uMax,Math.round(graphV(world.x)*10)/10))})},
-      {id:'incident-wavelength',label:'λ='+p.wavelengthNm.toFixed(0)+' nm',position:{x:-2.28,y:-.15+(750-p.wavelengthNm)/550*.80},handleKind:'point',color:s.beamHex,
-        onDrag:world=>({wavelengthNm:Math.max(200,Math.min(750,Math.round((750-(world.y+.15)/.8*550)/5)*5))})}];
+    return [{id:'anode-voltage-point',label:'U_AK='+p.anodeVoltageV.toFixed(1)+' V',position:{x:graphX(p.anodeVoltageV)+g.x,y:graphY(s.photoelectric.currentMa)+g.y},handleKind:'point',color:'#fbbf24',
+      onDrag:world=>({anodeVoltageV:Math.max(IV_PLOT.uMin,Math.min(IV_PLOT.uMax,Math.round(graphV(world.x-g.x)*10)/10))})},
+      {id:'incident-wavelength',label:'λ='+p.wavelengthNm.toFixed(0)+' nm',position:{x:-2.28+a.x,y:-.15+(750-p.wavelengthNm)/550*.80+a.y},handleKind:'point',color:s.beamHex,
+        onDrag:world=>({wavelengthNm:Math.max(200,Math.min(750,Math.round((750-(world.y-a.y+.15)/.8*550)/5)*5))})}];
   },
   formatFormulas:(s,p)=>{
     if(p.mode==='compton'){

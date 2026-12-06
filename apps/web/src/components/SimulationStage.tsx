@@ -2710,7 +2710,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (canvas.dataset.m11FollowCardLayout && (drawState === null || p.meta.id !== 'mech-shm-resonance' || pm.mode !== 'pendulum-compare' ||
         latestRef.current.activeFrameId !== 'shm-bob' || latestRef.current.presentationMode)) delete canvas.dataset.m11FollowCardLayout;
     let atwoodHud: ReturnType<typeof b4AtwoodStudioHudLanes> | undefined;
-    const presentationBounds=latestRef.current.presentationMode?presentationDiagramBounds(p.meta.id,pm):null;
+    const presentationBounds=latestRef.current.presentationMode?presentationDiagramBounds(p.meta.id,pm,vp):null;
     if(presentationBounds){
       const a=worldToScreen(presentationBounds.minX,presentationBounds.maxY,vp),b=worldToScreen(presentationBounds.maxX,presentationBounds.minY,vp);
       canvas.dataset.presentationFit=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,left:a.x,top:a.y,right:b.x,bottom:b.y,manual:userTransformedViewRef.current});
@@ -3371,6 +3371,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-photoelectric-compton'&&frame&&drawState!==null){
       const s=drawState as PhotoelectricComptonState;canvas.dataset.quantumRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(s,pm)});
+      canvas.dataset.quantumView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:presentationDiagramBounds(p.meta.id,pm,vp)});
     }
     if(p.meta.id==='thermo-cycles-kinetic-md'&&frame&&drawState!==null){
       const s=drawState as ThermoCycleMdState;
