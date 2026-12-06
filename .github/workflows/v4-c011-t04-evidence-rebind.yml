@@ -1,0 +1,72 @@
+name: V4 C011 T04 exact-dist Q01 same-frame and Q02 motion rebind
+on:
+  push:
+    branches: ['cloud/v4-c011-t04-evidence-rebind']
+    paths: ['.github/workflows/v4-c011-t04-evidence-rebind.yml','scripts/v4-c011-t04-q01-same-frame-audit.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [q01, q02-e05, q02-e06]
+    env:
+      PHYSFORGE_PRODUCT_SHA: '63d95d1fd4a092f28a3440ec4a2bcab11328f068'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          test "$(git rev-parse HEAD^)" = "$PHYSFORGE_PRODUCT_SHA"
+          git diff --exit-code 8ba0e911bfd9e97118f001b5d30ea30cf5d02fc7 "$PHYSFORGE_PRODUCT_SHA" -- simulations/em-wireframe-rotation/engine.ts simulations/em-wireframe-rotation/presets.ts simulations/em-eddy-vortex-field/engine.ts simulations/em-eddy-vortex-field/presets.ts
+          cp scripts/v4-c011-t04-q01-same-frame-audit.mjs /tmp/q01-same-frame.mjs
+          git checkout --detach "$PHYSFORGE_PRODUCT_SHA"
+          cp /tmp/q01-same-frame.mjs scripts/v4-c011-t04-q01-same-frame-audit.mjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c011-t04-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47621483876
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          case "${{ matrix.mode }}" in
+            q01) node --check scripts/v4-c011-t04-q01-same-frame-audit.mjs; node scripts/v4-c011-t04-q01-same-frame-audit.mjs;;
+            q02-e05) node scripts/requalification-q02-e05-flux.mjs; node scripts/requalification-q02-e05-remaining-events.mjs;;
+            q02-e06) node scripts/requalification-q02-e06-eddy-work.mjs; node scripts/requalification-q02-e06-boundary.mjs;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c011-t04-rebind-${{ matrix.mode }}
+          path: |
+            artifacts/c011-t04-q01/
+            artifacts/requalification-q02-*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
