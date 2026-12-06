@@ -11,7 +11,7 @@ const phase=process.env.PHASE;
 assert.ok(phase==='base'||phase==='product','PHASE must be base or product');
 const sourceSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const branch=process.env.GITHUB_REF_NAME||execFileSync('git',['branch','--show-current'],{encoding:'utf8'}).trim();
-assert.equal(branch,'cloud/v4-c011-t01-fixed-luna-integration');
+assert.equal(branch,'cloud/v4-c011-t02-electrical-integration');
 const dist=path.resolve('apps/web/dist');
 const out=path.resolve('artifacts/ui-audit/p03-n01');
 fs.mkdirSync(out,{recursive:true});

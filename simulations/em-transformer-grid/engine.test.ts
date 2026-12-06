@@ -204,6 +204,12 @@ describe('E08 portrait workbench composition',()=>{
       expect(text).toContain('拖动滑轨调节 R₀（0–30 Ω）');
       const readoutY=marks.filter((mark)=>mark.kind==='text'&&/^(U₀=|I₁=|U₂=|I₂=|U₃=|I₃=|P₀=|P₂=)/.test(mark.text)).map(mark=>mark.kind==='text'?mark.y:0);
       expect(new Set(readoutY).size).toBe(readoutY.length);
+      const find=(prefix:string)=>marks.find(mark=>mark.kind==='text'&&mark.text.startsWith(prefix))!;
+      const ordered=['原边','U₀=','I₁=','副边 2','U₂=','I₂=','N=','副边 3','U₃=','I₃=','功率账本','P₀=','P₂=','I₁²R₀=','基准：'];
+      for(let i=1;i<ordered.length;i++)expect(find(ordered[i-1]!).y-find(ordered[i]!).y).toBeGreaterThanOrEqual(.70);
+      expect(find('U₁=').x-find('U₀=').x).toBeGreaterThan(3.8);
+      expect(find('拖动滑轨').x-find('基准：').x).toBeGreaterThan(6);
+      expect(find('拖动滑轨').y-emTransformerGridPlugin.getControlHandles!(s,p)[0]!.position.y).toBeGreaterThan(.6);
     }
   });
 
@@ -213,6 +219,12 @@ describe('E08 portrait workbench composition',()=>{
     for(const fragment of ['U₀=','P发=','U送=','I线=','压降=','线损=','U受=','U用户=','P用户='])
       expect(values.some(row=>row.includes(fragment))).toBe(true);
     expect(values).toContain('拖动滑轨调节升压比 k₁（5–40）');
+    const marks=transformerScene(validState,valid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text');
+    const find=(prefix:string)=>marks.find(mark=>mark.kind==='text'&&mark.text.startsWith(prefix))!;
+    const order=['恒送端功率','发电机','U₀=','升压变压器','U送=','输电线','压降=','受端','U受=','P用户=','功率分配','P发=','线损=','k=10 基准线损','拖动滑轨'];
+    for(let i=1;i<order.length;i++)expect(find(order[i-1]!).y-find(order[i]!).y).toBeGreaterThanOrEqual(.70);
+    expect(find('发电机').x).toBeGreaterThan(0);
+    expect(find('功率分配').x).toBeLessThan(0);
 
     const invalid={...getPreset(4),sourceU0:100,stepUpRatioK1:5,genPowerKw:200,lineResistanceR:50},invalidState=createInitialState(invalid);
     const invalidValues=transformerScene(invalidState,invalid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text').map(mark=>mark.kind==='text'?mark.text:'').join('\n');

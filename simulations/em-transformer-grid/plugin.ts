@@ -53,17 +53,17 @@ type Tone='ink'|'muted'|'source'|'load'|'heat'|'gold'|'core';
 type Mark={primitive:DiagramPrimitive;tone:Tone;solid?:boolean};
 type SafeRect={left:number;right:number;top:number;bottom:number};
 const bounds={minX:-3.15,maxX:3.15,minY:-2.45,maxY:1.72};
-const portraitBounds={minX:-2.7,maxX:2.7,minY:-2.7,maxY:11.2};
+const portraitBounds={minX:-6.0,maxX:6.0,minY:-2.7,maxY:11.2};
 const rail={left:-2.25,right:2.25,y:-2.22};
 const pos=(p:TransformerGridParams)=>rail.left+(rail.right-rail.left)*(p.mode==='long-distance-grid'?(p.stepUpRatioK1-5)/35:p.primaryR0/30);
 const power=(w:number,grid:boolean)=>grid?(w/1000).toFixed(2)+' kW':w.toFixed(1)+' W';
-const isPortrait=(v:Viewport)=>v.width<900&&v.height>v.width*1.15;
+const isPortrait=(v:Viewport)=>v.width<900&&(v.height>v.width*1.15||(v.width<=500&&v.height>=.8*v.width));
 const activeBounds=(v:Viewport,p?:TransformerGridParams)=>isPortrait(v)&&p?portraitBounds:bounds;
-export function transformerDiagramBounds(v?:Viewport,p?:TransformerGridParams){return v&&activeBounds(v,p)===portraitBounds?portraitBounds:bounds;}
+export function transformerDiagramBounds(v?:Viewport,p?:TransformerGridParams){return v?activeBounds(v,p):bounds;}
 export function fitTransformerViewport(v:Viewport,safe:SafeRect,p?:TransformerGridParams):Viewport|null{
   const w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<160||h<140)return null;
-  const b=activeBounds(v,p),portrait=b===portraitBounds;
+  const b=activeBounds(v,p),portrait=b!==bounds;
   const ppm=Math.min((w-(portrait?36:70))/(b.maxX-b.minX),(h-(portrait?36:54))/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-.45*v.width,
@@ -105,100 +105,113 @@ function transformerPortraitScene(s:TransformerGridState,p:TransformerGridParams
   };
   if(layers.has('topology')){
     if(!grid){
+      // Two spatial lanes: the coupled circuit at left, and its three
+      // ordered measurement groups at right. The ledger is a distinct row
+      // stack below the apparatus; no generic label relocation is permitted.
       label(0,10.78,'理想多副线圈 · 有效值稳态','ink');
-      label(1.35,9.72,'原边 · n₁='+p.n1Ratio+' · R₀='+p.primaryR0+' Ω','source');
-      // A shared magnetic core couples three electrically isolated winding loops.
-      rect(-1.10,2.02,.12,6.95,'core',true);rect(-.86,2.02,.12,6.95,'core',true);
-      sine(-2.12,8.48,.25,'source');
-      line(-2.12,8.73,-2.12,8.96,'source');line(-2.12,8.96,-1.78,8.96,'source');
-      rect(-1.78,8.86,.32,.20,'heat');line(-1.46,8.96,-1.04,8.96,'source');
-      coil(-1.04,8.96,7.96,p.n1Ratio,-1,'source');line(-1.04,7.96,-2.12,7.96,'source');line(-2.12,7.96,-2.12,8.23,'source');
-      label(1.35,8.80,'U₀='+value(c.uSourceV,'V'),'source');
-      label(1.35,8.35,'U₁='+value(c.u1,'V')+trend(c.u1,s.baseline.u1),'source');
-      label(1.35,7.90,'I₁='+value(c.i1,'A',2)+trend(c.i1,s.baseline.i1),'source');
-      label(1.35,7.45,'P₁='+power(c.pTransformerInW,false),'source');
+      label(2.0,9.65,'原边 · n₁='+p.n1Ratio+' · R₀='+p.primaryR0+' Ω','source');
+      const left=-5.3,pri=-3.16,sx=-2.45,right=-1.18;
+      const pt=9.10,pb=7.65;
+      // Shared magnetic core, not an electrical connection.
+      rect(-3.00,2.13,.13,7.08,'core',true);rect(-2.74,2.13,.13,7.08,'core',true);
+      sine(left,8.36,.39,'source');
+      line(left,8.75,left,pt,'source');line(left,pt,-4.80,pt,'source');
+      rect(-4.80,pt-.14,.65,.28,'heat');line(-4.15,pt,pri,pt,'source');
+      coil(pri,pt,pb,p.n1Ratio,-1,'source');line(pri,pb,left,pb,'source');line(left,pb,left,7.97,'source');
+      label(-.25,8.85,'U₀='+value(c.uSourceV,'V'),'source');
+      label(3.85,8.85,'U₁='+value(c.u1,'V')+trend(c.u1,s.baseline.u1),'source');
+      label(-.25,8.05,'I₁='+value(c.i1,'A',2)+trend(c.i1,s.baseline.i1),'source');
+      label(3.85,8.05,'P₁='+power(c.pTransformerInW,false),'source');
 
-      const t2=6.30,b2=5.45,right=-.35,sx=-.70;
-      label(1.35,6.90,'副边 2 · '+(p.parallelUsersCount>0?p.parallelUsersCount+' 户并联':'0 户 · 开路'),'load');
+      const t2=6.40,b2=4.82;
+      label(2.0,7.00,'副边 2 · '+(p.parallelUsersCount>0?p.parallelUsersCount+' 户并联':'0 户 · 开路'),'load');
       coil(sx,t2,b2,p.n2Ratio,1,'load');
-      if(p.parallelUsersCount>0){
-        line(sx,t2,right,t2,'load');line(right,t2,right,5.96,'load');rect(right-.18,5.70,.36,.26,'load');line(right,5.70,right,b2,'load');line(right,b2,sx,b2,'load');
-      }else{
-        line(sx,t2,-.98,t2,'load');dot(-.98,t2,'load');dot(-.62,t2,'load');line(-.98,t2,-.62,t2+.13,'gold');
+      if(p.parallelUsersCount>0)line(sx,t2,right,t2,'load');
+      else{
+        const a=sx+.37,b=sx+.84;
+        line(sx,t2,a,t2,'load');dot(a,t2,'load');dot(b,t2,'load');line(a,t2,b,t2+.23,'gold');line(b,t2,right,t2,'load');
       }
-      label(1.35,5.05,'U₂='+value(c.u2,'V')+trend(c.u2,s.baseline.u2)+' · n₂='+p.n2Ratio,'load');
-      label(1.35,4.60,'I₂='+value(c.i2,'A',2)+trend(c.i2,s.baseline.i2),'load');
-      label(1.35,4.15,p.parallelUsersCount>0?'N='+p.parallelUsersCount+' · R₂/N='+(p.loadR2/p.parallelUsersCount).toFixed(1)+' Ω':'N=0 · R₂ 开路','load');
+      line(right,t2,right,5.84,'load');rect(right-.15,5.36,.30,.48,'load');line(right,5.36,right,b2,'load');line(right,b2,sx,b2,'load');
+      label(2.0,6.20,'U₂='+value(c.u2,'V')+trend(c.u2,s.baseline.u2)+' · n₂='+p.n2Ratio,'load');
+      label(2.0,5.45,'I₂='+value(c.i2,'A',2)+trend(c.i2,s.baseline.i2),'load');
+      label(2.0,4.70,p.parallelUsersCount>0?'N='+p.parallelUsersCount+' · R₂/N='+(p.loadR2/p.parallelUsersCount).toFixed(1)+' Ω':'N=0 · R₂ 开路','load');
 
-      const t3=2.90,b3=2.00;
-      label(1.35,3.55,'副边 3 · S '+(p.branch3Closed?'闭合':'断开')+' · R₃='+p.loadR3+' Ω','load');
-      coil(sx,t3,b3,p.n3Ratio,1,'load');line(sx,t3,right,t3,'load');dot(right,t3,'load');dot(right+.36,t3,'load');
-      line(right,t3,right+.36,t3+(p.branch3Closed?0:.15),p.branch3Closed?'load':'gold');
-      line(right+.36,t3,.10,t3,'load');line(.10,t3,.10,b3,'load');rect(-.08,(t3+b3)/2-.13,.36,.26,'load');line(.10,b3,sx,b3,'load');
-      label(1.35,1.57,'U₃='+value(c.u3,'V')+trend(c.u3,s.baseline.u3)+' · n₃='+p.n3Ratio,'load');
-      label(1.35,1.14,'I₃='+value(c.i3,'A',2)+trend(c.i3,s.baseline.i3),'load');
+      const t3=3.25,b3=2.14;
+      label(1.93,3.85,'副边 3 · S '+(p.branch3Closed?'闭合':'断开')+' · R₃='+p.loadR3+' Ω','load');
+      coil(sx,t3,b3,p.n3Ratio,1,'load');
+      const a=sx+.37,b=sx+.84;
+      line(sx,t3,a,t3,'load');dot(a,t3,'load');dot(b,t3,'load');
+      line(a,t3,b,t3+(p.branch3Closed?0:.22),p.branch3Closed?'load':'gold');
+      line(b,t3,right,t3,'load');line(right,t3,right,2.99,'load');rect(right-.15,2.52,.30,.47,'load');line(right,2.52,right,b3,'load');line(right,b3,sx,b3,'load');
+      label(2.0,3.10,'U₃='+value(c.u3,'V')+trend(c.u3,s.baseline.u3)+' · n₃='+p.n3Ratio,'load');
+      label(2.0,2.35,'I₃='+value(c.i3,'A',2)+trend(c.i3,s.baseline.i3),'load');
 
       if(layers.has('powerWaterfall')){
-        label(0,.48,'功率账本','ink');
-        label(0,.10,'P₀='+power(c.pInW,false)+' · P₁='+power(c.pTransformerInW,false),'ink');
-        const barLeft=-2.30,barWidth=4.60,barY=-.20,barH=.13;
+        label(-3.72,1.50,'功率账本','ink');
+        const barLeft=-1.80,barWidth=7.15,barY=1.38,barH=.24;
         if(c.pInW>0){const userW=barWidth*c.pUserW/c.pInW,lossW=barWidth*c.pLineLossW/c.pInW;
           if(userW>0)rect(barLeft,barY,userW,barH,'load',true);
           if(lossW>0)rect(barLeft+userW,barY,lossW,barH,'heat',true);
         }
         rect(barLeft,barY,barWidth,barH,'muted');
-        label(0,-.52,'P₂='+power(c.p2W,false)+' · P₃='+power(c.p3W,false),'load');
-        label(0,-.92,'I₁²R₀='+power(c.pLineLossW,false)+' · η='+(c.efficiencyDefined===1?(c.efficiency*100).toFixed(2)+'%':'未定义'),'gold');
+        label(0,.72,'P₀='+power(c.pInW,false)+' · P₁='+power(c.pTransformerInW,false),'ink');
+        label(0,-.03,'P₂='+power(c.p2W,false)+' · P₃='+power(c.p3W,false),'load');
+        label(0,-.78,'I₁²R₀='+power(c.pLineLossW,false)+' · η='+(c.efficiencyDefined===1?(c.efficiency*100).toFixed(2)+'%':'未定义'),'gold');
       }
-      label(0,-1.38,'基准：'+p.baselineParallelUsers+' 户 · S 断开','muted');
-      label(0,-1.77,'拖动滑轨调节 R₀（0–30 Ω）','muted');
+      label(-3.1,-1.53,'基准：'+p.baselineParallelUsers+' 户 · S 断开','muted');
+      label(3.1,-1.53,'拖动滑轨调节 R₀（0–30 Ω）','muted');
       railMark();
     }else{
       const valid=c.operatingPointValid===1,sendV=c.uSourceV*p.stepUpRatioK1;
+      const iconX=-3.72,textX=1.78;
+      const transformerIcon=(y:number,up:boolean)=>{
+        rect(iconX-.17,y-.55,.12,1.10,'core',true);rect(iconX+.05,y-.55,.12,1.10,'core',true);
+        coil(iconX-.34,y+.52,y-.52,up?2:5,-1,'source');
+        coil(iconX+.34,y+.52,y-.52,up?5:2,1,'load');
+      };
       label(0,10.78,'恒送端功率 · 高压输电链','ink');
-      label(0,10.08,'发电机','source');sine(0,9.48,.24,'source');
-      label(0,9.00,'U₀='+value(c.uSourceV,'V')+' · '+(valid?'P发=':'P请求=')+power(valid?c.pInW:c.requestedPowerW,true),'source');
-      arrow(-2.20,8.78,-2.20,8.48,'source',!valid);
+      label(textX,9.65,'发电机','source');sine(iconX,9.05,.55,'source');
+      label(textX,8.85,'U₀='+value(c.uSourceV,'V')+' · '+(valid?'P发=':'P请求=')+power(valid?c.pInW:c.requestedPowerW,true),'source');
+      arrow(iconX,8.33,iconX,7.91,'source',!valid);
 
-      label(0,8.22,'升压变压器 · k₁='+p.stepUpRatioK1,'source');
-      rect(-.12,7.43,.10,.62,'core',true);rect(.12,7.43,.10,.62,'core',true);
-      coil(-.34,8.02,7.46,2,-1,'source');coil(.34,8.02,7.46,5,1,'load');
-      label(0,7.08,'U送='+value(sendV,'V',0)+(valid?' · I线='+value(c.lineCurrentA,'A',2):''),'source');
-      arrow(-2.20,6.86,-2.20,6.57,valid?'source':'muted',!valid);
+      label(textX,7.65,'升压变压器 · k₁='+p.stepUpRatioK1,'source');
+      transformerIcon(7.15,true);
+      label(textX,6.85,'U送='+value(sendV,'V',0)+(valid?' · I线='+value(c.lineCurrentA,'A',2):''),'source');
+      arrow(iconX,6.45,iconX,5.95,valid?'source':'muted',!valid);
 
-      label(0,6.24,'输电线 · R线='+p.lineResistanceR+' Ω','heat');
-      rect(-.42,5.67,.84,.28,'heat');line(-.42,5.81,-.90,5.81,'source');line(.42,5.81,.90,5.81,'load');
+      label(textX,5.75,'输电线 · R线='+p.lineResistanceR+' Ω','heat');
+      rect(iconX-.62,5.15,.95,.30,'heat');line(iconX-.62,5.30,iconX-.96,5.30,'source');line(iconX+.33,5.30,iconX+.76,5.30,'load');
       if(valid){
-        label(0,5.23,'压降='+value(c.voltageDropV,'V',0)+' · 线损='+power(c.pLineLossW,true),'heat');
+        label(textX,4.95,'压降='+value(c.voltageDropV,'V',0)+' · 线损='+power(c.pLineLossW,true),'heat');
       }else{
-        label(0,5.23,'无无源受端工作点','heat');
-        label(0,4.83,'请求 '+power(c.requestedPowerW,true)+' · 上限 '+power(c.maxPowerW,true),'gold');
+        label(textX,4.95,'无无源受端工作点','heat');
+        label(textX,4.17,'请求 '+power(c.requestedPowerW,true)+' · 上限 '+power(c.maxPowerW,true),'gold');
       }
-      arrow(-2.20,4.60,-2.20,4.32,valid?'load':'muted',!valid);
+      arrow(iconX,4.85,iconX,3.95,valid?'load':'muted',!valid);
 
-      label(0,3.98,valid?'受端降压变压器':'受端 · 未建立工作点',valid?'load':'muted');
-      rect(-.12,3.22,.10,.58,'core',true);rect(.12,3.22,.10,.58,'core',true);
-      coil(-.34,3.78,3.24,5,-1,'source');coil(.34,3.78,3.24,2,1,'load');
+      label(textX,valid?3.55:3.32,valid?'受端降压变压器':'受端 · 未建立工作点',valid?'load':'muted');
+      transformerIcon(2.87,false);
       if(valid){
-        label(0,2.84,'U受='+value(c.u2,'V',0)+' · U用户='+(c.u3>0?value(c.u3,'V',0):'无母线'),'load');
-        label(0,2.44,'P用户='+power(c.pUserW,true),'load');
+        label(textX,2.75,'U受='+value(c.u2,'V',0)+' · U用户='+(c.u3>0?value(c.u3,'V',0):'无母线'),'load');
+        label(textX,2.00,'P用户='+power(c.pUserW,true),'load');
       }
 
-      if(layers.has('powerWaterfall')){
-        if(valid&&c.pInW>0){
-          label(0,1.76,'功率分配','ink');
-          label(0,1.40,'P发='+power(c.pInW,true)+' · P用户='+power(c.pUserW,true),'ink');
-          const barLeft=-2.30,barWidth=4.60,barY=1.10,barH=.13,userW=barWidth*c.pUserW/c.pInW,lossW=barWidth*c.pLineLossW/c.pInW;
-          if(userW>0)rect(barLeft,barY,userW,barH,'load',true);if(lossW>0)rect(barLeft+userW,barY,lossW,barH,'heat',true);rect(barLeft,barY,barWidth,barH,'muted');
-          label(0,.76,'线损='+power(c.pLineLossW,true)+' · η='+(c.efficiency*100).toFixed(2)+'%','gold');
-          if(c.powerLimitDefined===1&&s.baseline.operatingPointValid===1)label(0,.38,'k=10 基准线损 '+power(s.baseline.pLineLossW,true),'muted');
-        }else if(valid){
-          label(0,1.52,'零输入功率 · 效率未定义','muted');
-          label(0,1.08,'P发=0.00 kW · P用户=0.00 kW','muted');
-          rect(-2.30,.70,4.60,.13,'muted');
+      if(layers.has('powerWaterfall')&&valid){
+        const barLeft=-1.80,barWidth=7.15,barY=1.08,barH=.24;
+        label(-3.72,1.20,'功率分配','ink');
+        if(c.pInW>0){
+          const userW=barWidth*c.pUserW/c.pInW,lossW=barWidth*c.pLineLossW/c.pInW;
+          if(userW>0)rect(barLeft,barY,userW,barH,'load',true);if(lossW>0)rect(barLeft+userW,barY,lossW,barH,'heat',true);
+          label(0,.45,'P发='+power(c.pInW,true)+' · P用户='+power(c.pUserW,true),'ink');
+          label(0,-.30,'线损='+power(c.pLineLossW,true)+' · η='+(c.efficiency*100).toFixed(2)+'%','gold');
+          if(c.powerLimitDefined===1&&s.baseline.operatingPointValid===1)label(0,-1.05,'k=10 基准线损 '+power(s.baseline.pLineLossW,true),'muted');
+        }else{
+          label(0,.45,'零输入功率 · 效率未定义','muted');
+          label(0,-.30,'P发=0.00 kW · P用户=0.00 kW','muted');
         }
+        rect(barLeft,barY,barWidth,barH,'muted');
       }
-      label(0,-1.62,'拖动滑轨调节升压比 k₁（5–40）','muted');
+      label(0,-1.76,'拖动滑轨调节升压比 k₁（5–40）','muted');
       railMark();
     }
   }
@@ -356,7 +369,15 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
         if(portrait){
           const heading=q.y>10.5||q.text.startsWith('副边')||q.text.startsWith('发电机')||q.text.startsWith('升压变压器')||q.text.startsWith('输电线')||q.text.startsWith('受端')||q.text.startsWith('功率账本')||q.text.startsWith('功率分配')||q.text.startsWith('无无源受端');
           const a=m.toScreen(q.x,q.y);
-          labels.push({id:'e08-portrait-'+index,x:a.x,y:a.y,text:q.text,color,height:15,font:(heading?'600 15px':'13px')+' sans-serif'});
+          {
+            // Authored world anchors are separated into circuit, readout and
+            // ledger lanes. Paint at the requested CSS type size without
+            // shrinking or moving a value to an unrelated circuit.
+            ctx.font=(heading?'600 15px':'13px')+' sans-serif';
+            ctx.textAlign='center';ctx.textBaseline='alphabetic';
+            const glyph=ctx.measureText(q.text);
+            ctx.fillText(q.text,a.x,a.y+(glyph.actualBoundingBoxAscent-glyph.actualBoundingBoxDescent)/2);
+          }
           return;
         }
         const heading=q.y>=1.50||q.text.startsWith('无无源受端')||q.text.startsWith('电源 ');

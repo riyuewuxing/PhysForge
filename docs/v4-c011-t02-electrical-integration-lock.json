@@ -1,0 +1,30 @@
+{
+  "parent": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "common": "6b0a8a4433677fd947f71b750bc174237539ef8a",
+  "e07": {
+    "sha": "cdf13addc5e76e69a3e15b5cf4613514a2ae2293",
+    "run": 47615260607,
+    "artifact": 15972658093
+  },
+  "e08": {
+    "sha": "14890683d329ba98a8216673dd91aaa34e86d647",
+    "run": 47615616346,
+    "artifact": 15973167157,
+    "status": "20/28; corrected open switch and invalid domain label spacing in unified candidate"
+  },
+  "previousFixedBlobs": {
+    "simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts": "138fb1694208ffc38ed838ca59b0877c8ce7db1b",
+    "simulations/em-capacitor-millikan/layout.ts": "7a5fdb37735af95bc9d8a41c4e0e5d03f5e8ee51",
+    "simulations/em-capacitor-millikan/plugin.ts": "88c3a9d31171ee7e0163f4978533b6b880c30a5e",
+    "simulations/comp-relativity-quantum-tunneling/engine.test.ts": "ec4bdd729909d3c9de935bcaacf77465f3ddec00",
+    "simulations/comp-relativity-quantum-tunneling/geometry.ts": "d84b387ed98bfb78b39a55399878f13b9be04f88",
+    "simulations/comp-relativity-quantum-tunneling/plugin.ts": "a67a372b0d6e24c60f0b70f704454555f5f2fa21",
+    "simulations/modern-photoelectric-compton/classroomLabels.test.ts": "73ec059e06a40779c5bf4d31ab4f75c953670748",
+    "simulations/modern-photoelectric-compton/plugin.ts": "21281adbc20f8e3d57c6d107c02e432cf9184b3e",
+    "simulations/modern-photoelectric-compton/sceneGeometry.ts": "cfec59d7b973c46ddf723376d6c621e488c7fc74",
+    "simulations/comp-rigid-rolling-slip/geometry.test.ts": "73bd31bbf332a6fec46532f1668f0a8355478fea",
+    "simulations/comp-rigid-rolling-slip/geometry.ts": "b7fb79212c756eda017996f2162c3c9a45cfee3e",
+    "simulations/comp-rigid-rolling-slip/plugin.ts": "cdda30a97b7634485cb8037e35421d4efd1da775"
+  },
+  "scope": "public exact candidate, not strict signoff"
+}

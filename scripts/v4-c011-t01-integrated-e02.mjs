@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
 const REPOSITORY = 'riyuewuxing/PhysForge';
-const BRANCH = 'cloud/v4-c011-t01-fixed-luna-integration';
+const BRANCH = 'cloud/v4-c011-t02-electrical-integration';
 const BASE_PRODUCT = '453365a4279b215a0aac2802737f8b9ba1d49522';
 const MODEL = 'em-capacitor-millikan';
 const OFFLINE_PRESET = 'capacitor-reference-double-gap';

@@ -11,7 +11,7 @@ import {chromium} from 'playwright';
 const model='comp-rigid-rolling-slip', caseIds=['solid-sphere-slip-to-roll','bowling-backspin-return','four-rigid-bodies-incline-race'];
 const base='453365a4279b215a0aac2802737f8b9ba1d49522';
 const baseTree='c2bab72df4534813d8b895f149c7de039f3c5151';
-const branch='cloud/v4-c011-t01-fixed-luna-integration';
+const branch='cloud/v4-c011-t02-electrical-integration';
 const shard=process.argv[2];
 assert.ok(['motion','views','native'].includes(shard));
 const out=path.resolve('artifacts/p05-c01',shard), dist=path.resolve('apps/web/dist');
