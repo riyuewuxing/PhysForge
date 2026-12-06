@@ -5,7 +5,10 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,selectPreset,startDistServer} from '../../../scripts/visual-audit.mjs';
 const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qhd:[2560,1440],uhd:[3840,2160]};
-const mode='phone',native=false,group=process.argv[2],out='artifacts/chat02-session02-p04-phone-'+group;
+const group=process.argv[2],mode=process.argv[3]??'phone',native=mode==='native';
+assert.ok(['r02','r03','s02'].includes(group),'isolated fixture scope');
+assert.ok(mode==='phone'||(native&&group!=='s02'),'only P04 has native export in this fixture');
+const out='artifacts/chat02-session02-p04-phone-'+group+(native?'-native':'');
 const groups={
  c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
  c02:['builder-custom-ode-lab','harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum'],
@@ -36,8 +39,11 @@ function probe(){
  proto.fillRect=function(x,y,w,h,...a){const c=this.canvas,m=this.getTransform();if(c.dataset.testid==='simulation-canvas'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<3&&Math.abs(h*m.d-c.height)<3)frames.set(c,[]);return fill.call(this,x,y,w,h,...a)};
  proto.fillText=function(t,x,y,...a){const c=this.canvas,p=frames.get(c),m=this.getTransform();if(p){const b=c.getBoundingClientRect(),q=this.measureText(t),s=Number.isFinite(a[0])?Math.min(1,a[0]/Math.max(q.width,1e-9)):1,map=(x,y)=>[(m.a*x+m.c*y+m.e)*b.width/c.width,(m.b*x+m.d*y+m.f)*b.height/c.height];const l=map(x-q.actualBoundingBoxLeft*s,y-q.actualBoundingBoxAscent),r=map(x+q.actualBoundingBoxRight*s,y+q.actualBoundingBoxDescent);p.push({text:String(t),font:this.font,left:l[0],top:l[1],right:r[0],bottom:r[1]});}return txt.call(this,t,x,y,...a)};
  window.__restFrame=()=>{
-  const c=document.querySelector('[data-testid=simulation-canvas]'),s=document.querySelector('[data-testid=three-stage-container]'),e=s?.getClientRects().length?s:c;
-  if(!e?.getClientRects().length)return null;
+  const visible=selector=>[...document.querySelectorAll(selector)].find(node=>{
+    const rect=node.getBoundingClientRect();return rect.width>0&&rect.height>0&&getComputedStyle(node).visibility==='visible';
+  });
+  const c=visible('[data-testid=simulation-canvas]'),s=visible('[data-testid=three-stage-container]'),e=s??c;
+  if(!e)return null;
   const data={...e.dataset},raw=Object.entries(data).filter(([k])=>/Rendered$|^b1Render|^b1Time|^device/.test(k));
   const r=e.getBoundingClientRect(),masks=['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','stage-tool-dock','right-control-panel','floating-scope-dock'].flatMap(id=>{const x=document.querySelector('[data-testid='+id+']');if(!x||!x.getClientRects().length)return [];const q=x.getBoundingClientRect();return [{id,left:q.left-r.left,right:q.right-r.left,top:q.top-r.top,bottom:q.bottom-r.top}];});
   const formula=[...document.querySelectorAll('[data-testid="formula-card"] .katex-display,[data-testid="fullscreen-formula"] .katex-display')].filter(x=>x.getClientRects().length).map(x=>({width:x.clientWidth,scrollWidth:x.scrollWidth,text:x.textContent}));
@@ -46,7 +52,15 @@ function probe(){
 }
 const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
 async function snap(page,row,tag){
- await settle(page);const frame=await page.evaluate(()=>window.__restFrame());assert.ok(frame&&frame.width>0&&frame.height>0);
+ if(tag!=='HOLD')await page.waitForFunction(()=>{const frame=window.__restFrame();return frame?.width>0&&frame?.height>0&&frame.raw.length>0;},null,{timeout:8000});
+ await settle(page);const frame=await page.evaluate(()=>window.__restFrame());
+ if(tag==='HOLD'&&!(frame?.width>0&&frame?.height>0)){
+  const name=row.id+'--unavailable-stage.png',buf=await page.screenshot({path:path.join(out,name)});
+  row.files.push({name,sha256:hash(buf)});
+  row.stageUnavailable=await page.evaluate(()=>[...document.querySelectorAll('[data-testid=simulation-canvas],[data-testid=three-stage-container],[data-testid=story-hud]')].map(e=>({id:e.dataset.testid,rect:e.getBoundingClientRect().toJSON(),visibility:getComputedStyle(e).visibility,dataset:{...e.dataset}})));
+  save();return;
+ }
+ assert.ok(frame?.width>0&&frame?.height>0);
  const name=row.id+'--'+tag+'.png',buf=await page.screenshot({path:path.join(out,name),animations:'disabled'});
  const issues=[];if(!frame.raw.length)issues.push({type:'same-frame-observation-missing'});
  for(const t of frame.texts){if(t.right-t.left<1||t.bottom-t.top<1)continue;if(t.left< -1||t.right>frame.width+1||t.top< -1||t.bottom>frame.height+1)issues.push({type:'glyph-clip',t});for(const m of frame.masks)if(overlap(t,m))issues.push({type:'glyph-mask',t,mask:m.id});}

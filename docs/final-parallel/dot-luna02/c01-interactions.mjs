@@ -130,9 +130,23 @@ try{
     const beforePan=await read2d();
     const rect=await canvas.boundingBox();
     assert.ok(rect&&beforePan.view,'2D viewport diagnostics missing');
-    const px=rect.x+rect.width*.88,py=rect.y+rect.height*.13;
+    // Use an actually exposed canvas point, not potentially covered chrome.
+    const hit=await canvas.evaluate(el=>{
+      const box=el.getBoundingClientRect(), tried=[];
+      for(const y of [.58,.43,.69,.34,.24])for(const x of [.59,.46,.66,.38,.74]){
+        const px=Math.round(box.x+box.width*x),py=Math.round(box.y+box.height*y);
+        const start=document.elementFromPoint(px,py),end=document.elementFromPoint(px+38,py+24);
+        tried.push({px,py,start:start?.dataset.testid??start?.localName,end:end?.dataset.testid??end?.localName});
+        if(start===el&&end===el)return {px,py,tried,exposed:true};
+      }
+      return {tried,exposed:false};
+    });
+    row.panHitTest=hit;await snap(spec.id+'-before-pan');
+    assert.ok(hit.exposed,'no physically exposed start/end for C01 pan');
+    const {px,py}=hit;
     await page.mouse.move(px,py);await page.mouse.down();
     await page.mouse.move(px+38,py+24,{steps:6});await page.mouse.up();
+    row.panImmediate=await read2d();await snap(spec.id+'-after-pan');
     await page.waitForFunction(()=>document.querySelector('[data-testid="simulation-canvas"]')?.dataset.b1AutoFit==='false');
     const afterPan=await read2d();
     assert.ok(Math.abs(afterPan.view.offsetX-beforePan.view.offsetX)>10||Math.abs(afterPan.view.offsetY-beforePan.view.offsetY)>10,'real canvas pan did not change viewport');
