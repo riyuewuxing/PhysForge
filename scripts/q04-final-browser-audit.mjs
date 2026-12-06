@@ -192,7 +192,7 @@ try{
     signoff:'EVIDENCE_CAPTURED_NOT_STRICT_SIGNED; full-resolution images require independent human visual review.'
   };
   fs.writeFileSync(path.join(OUT,'Q04-browser-results.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({taskId:report.taskId,productBase:BASE,sourceCommit:source,browser:report.browser,presets:{B5:B5_IDS.length,F11:F11_IDS.length,T02:T02_IDS.length},screenshots:screenshots.length,errors,external,offlineModels:Object.keys(offline)}));
+  console.log(JSON.stringify({taskId:report.taskId,productBase:BASE,sourceCommit:source,browser:report.browser,presets:{B5:B5_IDS.length,F11:F11_IDS.length,T02:T02_IDS.length},mobile:online.mobile.map(({model,preset,status,available,file,geometry})=>({model,preset,status:status??'CAPTURED',available,file,geometry})),screenshots,errors,external,offlineModels:Object.keys(offline)},null,2));
 } finally{
   await browser.close();
   await new Promise(resolve=>serverResult.server.close(resolve));
