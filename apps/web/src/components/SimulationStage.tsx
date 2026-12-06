@@ -149,7 +149,7 @@ import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonan
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { halfLifeRail, halfLifePortrait } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
+import { fitE01DeflectionDiagram, fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
@@ -648,6 +648,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const capDistanceStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const b5SafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const acSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const electroTubeFitRef=useRef<{key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const wireSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const eddySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const generatorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -700,7 +701,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     m03StockStoryCameraRef.current = null;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;x01ReferenceLaneRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
-    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;b5SafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
+    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;electroTubeFitRef.current=null;b5SafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
     cameraRef.current = initialCamera;
     viewportRef.current = {
       ...viewportRef.current,
@@ -984,6 +985,37 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const q02Lane=()=>{const v=viewportRef.current;return latestRef.current.presentationMode&&v.width<=500?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();};
+    // The direct E01 tube has a finite apparatus, unlike its open field curves.
+    // Refit only that mode in the real uncovered lane; authored Story/manual
+    // views and the historical dipole presentation keep their own camera.
+    const electroTubeDirect=p.meta.id==='em-electrostatic-field'&&pm.mode==='deflection-tube'&&
+      !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+      !showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    const priorTubeFit=electroTubeFitRef.current;
+    if(priorTubeFit&&(!electroTubeDirect||cameraRef.current!==priorTubeFit.applied)){
+      electroTubeFitRef.current=null;
+      if(p.meta.id==='em-electrostatic-field'&&cameraRef.current===priorTubeFit.applied&&
+        !userTransformedViewRef.current&&!dragModeRef.current&&!storyCameraTweenRef.current&&!requestedStoryDeckRef.current){
+        cameraRef.current=priorTubeFit.original;viewportRef.current={...viewportRef.current,...priorTubeFit.original};
+        baseScaleRef.current=priorTubeFit.zoomBase;setOverlayViewport(viewportRef.current);setZoomPercent(100);
+      }
+    }
+    if(electroTubeDirect&&drawState!==null){
+      const v=viewportRef.current,cur=latestRef.current,os=readMeasuredObstacles(),box=canvas.getBoundingClientRect();
+      const tool=canvas.ownerDocument.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
+      if(tool&&tool.width>0&&tool.height>0)os.push({role:'dock',rect:{left:tool.left-box.left,right:tool.right-box.left,top:tool.top-box.top,bottom:tool.bottom-box.top}});
+      const safe=v.width<=500?measuredInductionPortraitLane(v.width,v.height,os):measuredDiagramLane(v.width,v.height,os);
+      const key=JSON.stringify([v.width,v.height,cur.resetNonce,cur.presentationMode,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
+      const old=electroTubeFitRef.current;
+      if(old?.key!==key){
+        const fit=fitE01DeflectionDiagram(v,safe);
+        if(fit){
+          electroTubeFitRef.current={key,original:old?.original??cameraRef.current,applied:fit.camera,zoomBase:old?.zoomBase??baseScaleRef.current};
+          cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;
+          setOverlayViewport(fit.camera);setZoomPercent(100);
+        }
+      }
+    }
     const finiteLane=()=>measuredFiniteDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode);
     const deviceStockStory=isStockS02Story(p,requestedStoryDeckRef.current);
     const deviceDirect=p.meta.id==='stse-em-devices-suite'&&(!requestedStoryDeckRef.current||deviceStockStory)&&!showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
@@ -3425,7 +3457,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       ctx.save();const layout=model.capacitorLayout(drawState as CapacitorMillikanState,pm as CapacitorMillikanParams,vp,readDisplayedLayers(),(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
       canvas.dataset.capacitorView=JSON.stringify({scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,boxes:layout.boxes,automatic:capacitorAutomatic,stockStory:capDistanceStockStory,safe:capacitorSafeRef.current?.safe});
       canvas.dataset.capacitorRendered=JSON.stringify({t:frame.t,switchMode:pm.switchMode,groundMode:pm.groundMode,sourceVoltageU0:pm.sourceVoltageU0,distanceMm:pm.distanceMm,areaRatioS:pm.areaRatioS,dielectricEr:pm.dielectricEr,oilDropEnabled:pm.oilDropEnabled,dropChargeSteps:pm.dropChargeSteps,...p.engine.computeObservables(drawState,pm)});}
-    if(p.meta.id==='em-electrostatic-field'&&frame&&drawState!==null)canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...p.engine.computeObservables(drawState,pm)});
+    if(p.meta.id==='em-electrostatic-field'&&frame&&drawState!==null){canvas.dataset.electroView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null){const b=pendulumDirectBounds(Number(pm.lengthL),String(pm.mode),Number(pm.initialAngleDeg)),l=worldToScreen(b.minX,b.maxY,vp),r=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.pendulumFraming=JSON.stringify({automatic:pendulumAutomatic,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,bounds:{left:l.x,top:l.y,right:r.x,bottom:r.y},lane:pendulumLane()});}else delete canvas.dataset.pendulumFraming;
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null)canvas.dataset.shmRendered=JSON.stringify({t:frame.t,mode:pm.mode,lengthL:pm.lengthL,initialAngleDeg:pm.initialAngleDeg,gravityG:pm.gravityG,massM:pm.massM,dampingGamma:pm.dampingGamma,driveAccelAmp:pm.driveAccelAmp,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
     if(p.meta.id==='mech-collision-recoil'&&frame&&drawState!==null){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...p.engine.computeObservables(drawState,pm)});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.collisionAutoFit=String(collisionAutomatic);}
@@ -3814,7 +3846,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   useEffect(()=>{if(cradleStage){cradleSafeRef.current=null;renderFrameToCanvas();}else if(chaseStage){chaseSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='mech-constrained-velocity'){constrainedFitKeyRef.current='';renderFrameToCanvas();}else if(plugin.meta.id==='mech-projectile-coupling'){projectileSafeRef.current=null;renderFrameToCanvas();}else if(inductionStage){inductionSafeRef.current=null;renderFrameToCanvas();}else if(contactStage){contactSafeRef.current=null;renderFrameToCanvas();}else if(verticalStage){verticalSafeRef.current=null;renderFrameToCanvas();}else if(turntableStage){turntableSafeRef.current=null;renderFrameToCanvas();}else if(springStage){springSafeRef.current=null;renderFrameToCanvas();}else if(collisionStage){collisionSafeRef.current=null;renderFrameToCanvas();}else if(rollingStage){rollingFitKeyRef.current='';renderFrameToCanvas();}else if(advancedStage){advancedSafeRef.current=null;renderFrameToCanvas();}else if(relativityStage){relativityFitKeyRef.current='';renderFrameToCanvas();}else if(capacitorStage){capacitorSafeRef.current=null;renderFrameToCanvas();}else if(plugin.meta.id==='builder-custom-ode-lab'){b5SafeRef.current=null;renderFrameToCanvas();}else if(acStage){acSafeRef.current=null;renderFrameToCanvas();}else if(wireStage){wireSafeRef.current=null;renderFrameToCanvas();}else if(eddyStage){eddySafeRef.current=null;renderFrameToCanvas();}else if(generatorStage){generatorSafeRef.current=null;renderFrameToCanvas();}else if(lcStage){lcSafeRef.current=null;renderFrameToCanvas();}else if(waveStage){waveSafeRef.current=null;renderFrameToCanvas();}else if(rippleStage){rippleSafeRef.current=null;renderFrameToCanvas();}else if(transformerStage){transformerSafeRef.current=null;renderFrameToCanvas();}else if(orbitCompareStage){orbitCompareSafeRef.current=null;renderFrameToCanvas();}},[orbitCompareStage,chaseStage,cradleStage,inductionStage,contactStage,verticalStage,turntableStage,springStage,collisionStage,rollingStage,advancedStage,relativityStage,capacitorStage,acStage,wireStage,eddyStage,generatorStage,lcStage,waveStage,rippleStage,transformerStage,plugin.meta.id,rightSidebarOpen,oscilloscopeCollapsed,presentationMode]);
 
   useEffect(()=>{if(['builder-circuit-mna','builder-optics-ray'].includes(plugin.meta.id)){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[plugin.meta.id,rightSidebarOpen,presentationMode]);
-  useEffect(()=>{if(thermalCycleStage||quantumStaticStage||shmStage||plugin.meta.id==='stse-em-devices-suite'||workbenchDiagramBounds(plugin.meta.id,params)||plugin.meta.id==='astro-orbital-mechanics'||plugin.meta.id==='builder-circuit-mna'){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,plugin.meta.id,params.mode,params.device,params.scenario,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
+  useEffect(()=>{if(thermalCycleStage||quantumStaticStage||shmStage||electroStage||plugin.meta.id==='stse-em-devices-suite'||workbenchDiagramBounds(plugin.meta.id,params)||plugin.meta.id==='astro-orbital-mechanics'||plugin.meta.id==='builder-circuit-mna'){workbenchFitKeyRef.current='';renderFrameToCanvas();}},[thermalCycleStage,quantumStaticStage,electroStage,plugin.meta.id,params.mode,params.device,params.scenario,rightSidebarOpen,presentationMode,oscilloscopeCollapsed]);
   useEffect(()=>{
     if(inductionStage&&!presentationMode&&window.matchMedia('(max-height: 440px)').matches&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'){
       // A mutually exclusive instrument can free substantial vertical space.
