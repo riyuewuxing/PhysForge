@@ -61,9 +61,18 @@ try{
     },[id,model],{timeout:10000});
     await settle();
   };
+  const toggleTheme=async()=>{
+    const menu=page.getByTestId('tools-menu');
+    if(!(await menu.isVisible())){
+      await page.getByTestId('btn-tools-menu').click();
+      await menu.waitFor({state:'visible'});
+    }
+    await page.getByTestId('btn-theme').click();
+    await settle();
+  };
   const checkTheme=async()=>{
     const before=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pf-bg').trim());
-    await page.getByTestId('btn-theme').click();await settle();
+    await toggleTheme();
     const after=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pf-bg').trim());
     if(!before||!after||before===after)throw Error('theme toggle did not change rendered theme '+before+'/'+after);
     return {before,after};
@@ -78,7 +87,7 @@ try{
       await save(model+'--'+id+'--1024x571--theme-a',{model,preset:id,themeToken:a});
       const pair=await checkTheme();
       await save(model+'--'+id+'--1024x571--theme-b',{model,preset:id,themeTokens:pair});
-      await page.getByTestId('btn-theme').click();await settle();
+      await toggleTheme();
     }
   }
   // Mobile touch viewport at DPR 2: every assigned preset gets a real standalone render.
@@ -139,7 +148,7 @@ try{
         await save(base+'--theme-a',{model,preset:id});
         const pair=await checkTheme();
         await save(base+'--theme-b',{model,preset:id,themeTokens:pair});
-        await page.getByTestId('btn-theme').click();await settle();
+        await toggleTheme();
       }
     }
   }
