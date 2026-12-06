@@ -1,4 +1,4 @@
-name: V4 Dot C01 4K caption and live-state R12
+name: V4 Dot C01 4K live-state lane R13
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -89,7 +89,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-r12-c01-hud-evidence
+          name: dot-r13-c01-live-lane-evidence
           path: |
             artifacts/dot-p04-isolated-build/
             artifacts/chat02-session02-p04-phone-c01-uhd/
