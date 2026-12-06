@@ -31,7 +31,7 @@ const expectedWire={
   'disk-reverse-drive':{mode:'faraday-disk',B:2,omega:-3},
   'circle-gradient-flux':{mode:'wireframe-gravity-fall',shape:'circle',profile:'linear-gradient',B:1,omega:1}
 };
-assert.equal(manifest.source,process.env.PHYSFORGE_PRODUCT_SHA);
+assert.equal(manifest.source,process.env.GITHUB_SHA);
 assert.equal(manifest.files.length,2);
 const errors=[],httpRequests=[],photos={},rows={};
 let browser;
