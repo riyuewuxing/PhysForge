@@ -81,6 +81,17 @@ function resolveSliceCamera(params:ParamRecord,width:number,height:number){
   if(opticalSlice)return (targetPlugin as unknown as OpticsSlicePlugin).resolveOpticsSliceCamera(params as OpticsParams,width,height);
   if(inductionScope)return (targetPlugin as unknown as InductionSlicePlugin).resolveInductionSliceCamera(params as InductionParams,width,height);
   if(magneticSlice)return (targetPlugin as unknown as MagneticSlicePlugin).resolveMagneticSliceCamera(params as Magnetic3dParams,width,height);
+  if(electroSlice&&params.mode==='deflection-tube'){
+    // Same finite apparatus as the Web direct view: beam axis [-1.6,2.7],
+    // plates at y=±1 and fixed-pixel label bands. The isolated canvas has
+    // no floating instruments, so use its own real dimensions.
+    const marginX=20,marginY=24;
+    const ppm=Math.min((width-2*marginX-16)/4.3,(height-2*marginY-64)/2);
+    if(Number.isFinite(ppm)&&ppm>0){
+      return {scale:ppm/Math.max(1,.24*Math.min(width,height)),
+        offsetX:width/2-.45*width-.55*ppm,offsetY:0};
+    }
+  }
   if(deviceScope){
     // The standalone canvas already excludes its parameter panel and scope.
     // Fit the actual schematic/path geometry, with fixed-pixel clearance for
@@ -576,7 +587,7 @@ export const SingleFileApp: React.FC = () => {
         ctx.save();const layout=model.capacitorLayout(drawState as CapacitorMillikanState,pm as CapacitorMillikanParams,vp,layerSet,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
         canvas.dataset.capacitorView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,boxes:layout.boxes,safe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}});
         canvas.dataset.capacitorRendered=JSON.stringify({t:frame.t,switchMode:pm.switchMode,groundMode:pm.groundMode,sourceVoltageU0:pm.sourceVoltageU0,distanceMm:pm.distanceMm,areaRatioS:pm.areaRatioS,dielectricEr:pm.dielectricEr,oilDropEnabled:pm.oilDropEnabled,dropChargeSteps:pm.dropChargeSteps,...frame.observables});}
-      if(electroSlice&&frame)canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...frame.observables});
+      if(electroSlice&&frame){canvas.dataset.electroView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...frame.observables});}
       if(shmSlice&&frame)canvas.dataset.shmRendered=JSON.stringify({t:frame.t,mode:pm.mode,lengthL:pm.lengthL,initialAngleDeg:pm.initialAngleDeg,gravityG:pm.gravityG,massM:pm.massM,dampingGamma:pm.dampingGamma,driveAccelAmp:pm.driveAccelAmp,driveOmega:pm.driveOmega,...frame.observables});
       if(collisionSlice&&frame){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...frame.observables});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
       if(equilibriumSlice&&frame){canvas.dataset.equilibriumRendered=JSON.stringify({t:frame.t,...frame.observables});canvas.dataset.equilibriumView=layerSet.has('angle-curve')?'angle-curve':layerSet.has('aux-circle')?'aux-circle':layerSet.has('triangle')?'triangle':'none';}
@@ -1040,10 +1051,10 @@ export const SingleFileApp: React.FC = () => {
       </header>
 
       <main data-layout={tabletPortrait?'tablet-portrait':compactLayout?'compact':'side'} className={`relative flex-1 flex min-h-0 overflow-hidden ${tabletPortrait?'flex-col':''}`}>
-        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||capacitorSlice?'min-h-0':''} ${capacitorSlice?'overflow-y-auto':''}`}>
+        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice?'overflow-y-auto':''}`}>
           <div
             ref={stageBoxRef}
-            className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
+            className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className="block w-full h-full" />
