@@ -359,8 +359,39 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       else text(480,84,'φA='+params.phiA+' V · φB='+params.phiB+' V · φC='+params.phiC+' V');
       // Maintain the original physical line, contour, arrow and trajectory
       // coordinates. Text only is moved to dedicated margins when necessary.
+      // Contour samples are tiny segments. SVG restarts its dash pattern
+      // on each line, making the old contour look solid. Chain only shared
+      // endpoints within the same contour level; never bridge disconnected
+      // components or alter the sampled geometry.
+      if(!tube){
+        type P={x:number;y:number};
+        const key=(p:P)=>p.x.toFixed(8)+','+p.y.toFixed(8);
+        for(const contour of contoursFor(params)){
+          const edges=contour.segments,adj=new Map<string,number[]>();
+          edges.forEach((edge,i)=>{for(const endpoint of [edge.a,edge.b]){
+            const k=key(endpoint);const list=adj.get(k)??[];list.push(i);adj.set(k,list);
+          }});
+          const seen=new Set<number>();
+          const trace=(i:number,start:P)=>{
+            const chain:P[]=[start];let current=start,j=i;
+            while(!seen.has(j)){
+              seen.add(j);const edge=edges[j]!;
+              current=key(edge.a)===key(current)?edge.b:edge.a;chain.push(current);
+              const links=adj.get(key(current))??[];
+              if(links.length!==2)break;
+              const next=links.find(k=>!seen.has(k));if(next===undefined)break;j=next;
+            }
+            items.push({kind:'polyline',points:chain,dashed:true});
+          };
+          edges.forEach((edge,i)=>{if(seen.has(i))return;
+            if(adj.get(key(edge.a))?.length!==2)trace(i,edge.a);
+            else if(adj.get(key(edge.b))?.length!==2)trace(i,edge.b);
+          });
+          edges.forEach((edge,i)=>{if(!seen.has(i))trace(i,edge.a);});
+        }
+      }
       for(const item of primitives){
-        if(item.kind==='mathLabel')continue;
+        if(item.kind==='mathLabel'||(!tube&&item.kind==='line'&&item.dashed))continue;
         if(item.kind==='text'){
           if(dipole||item.text.startsWith('E = 0'))continue;
           items.push({...item,svgFontSize:18});

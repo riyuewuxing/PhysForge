@@ -50,6 +50,11 @@ try{
     if(state.terminal)assert.ok(has('首次触板'));
     if(state.testChargeRatio===0)assert.ok(has('中性粒子'));
    }
+   if(state.mode!=='deflection-tube'&&(state.mode==='dipole-point-charges'||state.Ex!==0||state.Ey!==0)){
+    const contours=elems.filter(e=>e.tag==='polyline'&&e.attrs['stroke-dasharray']==='5,4');
+    assert.ok(contours.some(e=>e.attrs.points.split(' ').length>10),'continuous dashed equipotential path');
+    assert.ok(!elems.some(e=>e.tag==='line'&&e.attrs['stroke-dasharray']),'no per-segment dash restarts');
+   }
    if(state.mode==='uniform-three-point'){
     assert.ok(has('Eₓ='+state.Ex.toFixed(3))&&has('Eᵧ='+state.Ey.toFixed(3)));
     if(state.Ex===0&&state.Ey===0)assert.ok(has('全平面等势')&&!elems.some(e=>e.attrs['marker-end']));
