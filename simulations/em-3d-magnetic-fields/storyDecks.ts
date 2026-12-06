@@ -35,6 +35,9 @@ export const magnetic3dStoryDecks: readonly StoryDeck[] = [{
       // preceding spatial beat. Keep the unbounded physical model available
       // in free-play, but don't leave the authored projected subject offscreen.
       autoFreeze: { observableKey: 'z', operator: '>=', threshold: 0.8, badgeText: '同一轴向位置 0.8 m · 对比侧投影' },
-      layerOverrides: { visibleLayerIds: layers, showFbd: true, referenceFrameId: 'ground', highlightFormulaId: 'uniform-gyro-frequency' } }
+      // The native handednessTriad already draws the true projected v, B
+      // and a_L. Do not duplicate a_L with the generic FBD or clip its long
+      // formula at the portrait boundary. Teachers may opt into FBD manually.
+      layerOverrides: { visibleLayerIds: layers, showFbd: false, referenceFrameId: 'ground', highlightFormulaId: 'uniform-gyro-frequency' } }
   ]
 }];
