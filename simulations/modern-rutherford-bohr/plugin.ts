@@ -1,6 +1,6 @@
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { rutherfordBohrPresets } from './presets.js';
-import {atomicCanvasText,atomicGeometry,atomicNativeDiagram,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint} from './sceneGeometry.js';
+import {atomicCanvasText,atomicGeometry,atomicNativeDiagram,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint,rutherfordPortrait,rutherfordPortraitLayout} from './sceneGeometry.js';
 import {
   NUCLEAR_SCALE,
   solveBohrTransitions,
@@ -119,6 +119,10 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',path:'#0369a1',sample:'#be123c',nucleus:'#92400e',force:'#be123c',velocity:'#166534',energy:'#075985',uv:'#7e22ce',ir:'#9a3412',visible:'#0369a1',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#64748b',path:'#38bdf8',sample:'#fb7185',nucleus:'#fbbf24',force:'#fb7185',velocity:'#4ade80',energy:'#67e8f9',uv:'#c084fc',ir:'#fb923c',visible:'#38bdf8',alert:'#fb7185'};
     const labels:CanvasLabel[]=[];ctx.save();
+    const portrait=s.mode==='rutherford'&&rutherfordPortrait(viewport.width,viewport.height);
+    const layout=portrait?rutherfordPortraitLayout(viewport.width,viewport.height,viewport.hostLabelObstacles):null;
+    const ledger:{text:string;color:string}[]=[];
+    const fixed:{text:string;color:string;x:number;y:number;align?:'left'|'center'|'right'}[]=[];
     const drawLine=(x1:number,y1:number,x2:number,y2:number,w:number)=>{
       ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(m.toX(x1),m.toY(y1));ctx.lineTo(m.toX(x2),m.toY(y2));ctx.stroke();
     };
@@ -126,6 +130,14 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
       const color=hex&&tone==='visible'?hex:palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
         const text=atomicCanvasText(v.text,viewport.width);
+        if(layout){
+          if(v.x===1.60){ledger.push({text,color});return;}
+          if(v.text.startsWith('固定重靶核')){fixed.push({text,color,x:viewport.width/2,y:13});return;}
+          if(v.text.startsWith('实线：')){fixed.push({text,color,x:viewport.width/2,y:31});return;}
+          if(v.text.startsWith('绘图标尺：')){fixed.push({text,color,x:viewport.width/2,y:layout.captionY});return;}
+          if(v.text==='b 调节轨'){fixed.push({text,color,x:m.toX(IMPACT_RAIL_X),y:layout.captionY-17});return;}
+          if(v.x===IMPACT_RAIL_X-.09){fixed.push({text,color,x:m.toX(IMPACT_RAIL_X)-12,y:m.toY(v.y),align:'right'});return;}
+        }
         const q=m.toScreen(v.x,v.y);ctx.font=labelFont;const w=ctx.measureText(text).width;
         labels.push({id:'atomic-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelPx+6});
       }else if(v.kind==='line'){
@@ -154,7 +166,18 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
       const width=ctx.measureText(label).width;
       handleObstacles.push({x:point.x+10+width/2,y:point.y+2,width:width+24,height:30});
     }
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,[...(viewport.hostLabelObstacles??[]),...handleObstacles]);ctx.restore();
+    if(layout){
+      // Native ledger order is preserved: analytic/numerical comparisons on
+      // the left, instantaneous dynamics on the right, scope note beneath.
+      ledger.forEach((v,i)=>{
+        const x=i===0||i===12?viewport.width/2:i<=6?viewport.width*.25:viewport.width*.75;
+        const y=i===0?layout.headingY:i===12?layout.bottom-4:layout.rowY(i<=6?i-1:i-7);
+        fixed.push({...v,x,y});
+      });
+      ctx.font=labelFont;ctx.textBaseline='middle';
+      for(const v of fixed){ctx.textAlign=v.align??'center';ctx.fillStyle=v.color;ctx.fillText(v.text,v.x,v.y);}
+    }
+    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,[...(viewport.hostLabelObstacles??[]),...handleObstacles,...fixed.map(v=>({x:v.x,y:v.y,width:ctx.measureText(v.text).width,height:labelPx+4}))]);ctx.restore();
   },
   getControlHandles:(_s,p)=>p.mode==='rutherford'?[{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_X,y:p.impactParamFm/65},origin:{x:IMPACT_RAIL_X,y:0},handleKind:'point',color:'#38bdf8',
     onDrag:world=>({impactParamFm:Math.max(-80,Math.min(80,Math.round(world.y*65/5)*5))})}]:
