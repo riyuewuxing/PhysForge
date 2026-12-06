@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "task_id": "PF-V4-FINAL-Q01-20261206",
+  "agent": "GPT-6 Luna subagent",
+  "branch": "assist/v4-final-20261206-q01",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T05:17:00Z",
+  "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
+  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "last_evidence": [
+    "Authoritative fixed assignment read at bd892637dd08478aad3342d5dda9a44a50481a45: docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md",
+    "Frozen AGENTS.md, execution-status protocol, model visual contracts, visual requalification plan, C011 final receipt, ledger, and handoff read at 848ab0c1949b7070136aa2d3128ef063e465d0c1",
+    "Repository visibility independently verified public; assist/v4-final-20261206-q01 absent immediately before creation and created from exact product base"
+  ],
+  "completed": [
+    "Confirmed Q01 whitelist is six un-signed E02 presets and eight un-signed E01 presets; the other three strict-signed presets are regression-only, not reassessed."
+  ],
+  "remaining": [
+    "Map all reusable exact-source evidence and run actual browser capture/interaction across the Q01 whitelist.",
+    "Build only on the verified public standard runner after checking the exact workflow and source paths.",
+    "Complete actual A-G matrix rows, make only scoped model-local fixes where justified, run direct tests and required verification.",
+    "Verify artifact and workflow receipts, then write final STOPPED handoff and state."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Inspect Q01 model render/layout/tests and reusable source-equal evidence; implement uniquely named Q01 audit/workflow without touching shared engine, presets, host, ledger, main, or release."
+}
