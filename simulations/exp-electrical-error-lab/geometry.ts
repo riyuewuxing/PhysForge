@@ -167,7 +167,13 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
   return items;
 }
 export function electricalDiagram(s:ElectricalErrorState,q:ElectricalErrorParams):DiagramIR {
-  return {width:840,height:690,viewBox:{minX:-2.25,minY:-2.0,maxX:2.25,maxY:1.76},
-    title:({ 'emf-inner-outer':'测电源电动势和内阻','bulb-iv-curve':'小灯泡伏安特性','half-bias-rg':'半偏法测表头内阻','caliper-micrometer':'游标卡尺与螺旋测微器'} as const)[q.mode],
-    primitives:electricalItems(s,q).map(i=>i.primitive)};
+  const title=({ 'emf-inner-outer':'测电源电动势和内阻','bulb-iv-curve':'小灯泡伏安特性','half-bias-rg':'半偏法测表头内阻','caliper-micrometer':'游标卡尺与螺旋测微器'} as const)[q.mode];
+  const subtitle=({'emf-inner-outer':'有限内阻 · MNA 计算测点与拟合','bulb-iv-curve':'非线性灯丝模型 · 扫描与当前工作点','half-bias-rg':'有限 R₁ · 闭合支路后调至半偏','caliper-micrometer':'理想量化读数 · 局部刻度按比例放大'} as const)[q.mode];
+  // Print-only hierarchy. Keep every circuit endpoint, graph point and
+  // instrument graduation at the same world coordinate as the source model.
+  const primitives:DiagramPrimitive[]=electricalItems(s,q).map(({primitive:p,role,textSize})=>p.kind==='text'?{...p,
+    svgFontSize:textSize==='scale'||textSize==='detail'?14:role==='selected'?18:15}:p);
+  primitives.push({kind:'text',x:0,y:1.99,text:title,align:'middle',svgFontSize:25},
+    {kind:'text',x:0,y:1.76,text:subtitle,align:'middle',svgFontSize:17});
+  return {width:960,height:920,viewBox:{minX:-2.25,minY:-2.05,maxX:2.25,maxY:2.17},title,primitives};
 }
