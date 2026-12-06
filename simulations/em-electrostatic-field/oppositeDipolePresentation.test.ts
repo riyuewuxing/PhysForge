@@ -48,10 +48,13 @@ describe('E01 opposite-charge source presentation',()=>{
   });
   it('puts two explicitly positive equal-stock print marks above the true sources',()=>{
     const p=parameters('equal-same-sign-charges'),ir=worksheet(p);
-    const marks=ir.primitives.filter(x=>x.kind==='mathLabel');
-    expect(marks.map(x=>[x.x,x.text,x.fontSize])).toEqual([[-1.2,'+3 μC',14],[1.2,'+3 μC',14]]);
-    expect(marks.every(x=>x.y>ir.viewBox.maxY)).toBe(true);
-    expect(ir.primitives.slice(0,2)).toEqual([
+    const marks=ir.primitives.filter(x=>x.kind==='text'&&x.text==='+3 μC');
+    expect(marks.map(x=>[x.x,x.text,x.svgFontSize])).toEqual([[-1.2,'+3 μC',18],[1.2,'+3 μC',18]]);
+    // New dedicated worksheet rail is inside the expanded print viewBox,
+    // but above every actual field line and contour.
+    const fieldTop=Math.max(...ir.primitives.flatMap(x=>x.kind==='polyline'?x.points.map(q=>q.y):x.kind==='line'&&x.dashed?[x.y1,x.y2]:[]));
+    expect(marks.every(x=>x.y>fieldTop&&x.y<ir.viewBox.maxY)).toBe(true);
+    expect(ir.primitives.filter(x=>x.kind==='circle'&&x.r===.10)).toEqual([
       {kind:'circle',cx:-1.2,cy:0,r:.10},{kind:'circle',cx:1.2,cy:0,r:.10}
     ]);
     const moved=worksheet({...p,x1:-1.5});
