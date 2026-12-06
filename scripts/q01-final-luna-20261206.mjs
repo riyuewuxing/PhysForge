@@ -315,7 +315,8 @@ async function exportOfflineModels(browser){
       await page.goto(pathToFileURL(html).href,{waitUntil:'domcontentloaded'});
       assert.equal(new URL(page.url()).protocol,'file:');
       await page.getByTestId('sf-canvas').waitFor({state:'visible'});
-      await page.getByTestId('sf-toggle-parameters').click();
+      const parameterToggle=page.getByTestId('sf-toggle-parameters');
+      if(await parameterToggle.getAttribute('aria-expanded')!=='true')await parameterToggle.click();
       await page.waitForFunction(()=>document.querySelector('[data-testid="sf-parameter-panel"]')?.hidden===false);
       const rows=CASES.filter(x=>x.model===model),perPreset=[];
       const layerInputs=page.locator('[data-testid^="sf-layer-"]');
