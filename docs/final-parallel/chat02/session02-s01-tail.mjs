@@ -42,9 +42,10 @@ for(const id of ids){
  await p.goto(site.origin+'/PhysForge/?model='+model,{waitUntil:'networkidle'});await p.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);
  await show(p);await selectPreset(p,id,true);await hide(p);await ready(p);
  await changeStage(p,'three-stage-container');const initial=(await read(p)).state;assert.equal(initial.t,0);row.initial=initial;
- // 3D layer and camera checks already preserved in run 47684007027; only unresolved tail here.\n await changeStage(p,'simulation-canvas');assert.deepEqual((await read(p)).state,initial);
+ // 3D layer and camera checks already preserved in run 47684007027; only unresolved tail here.
+ await changeStage(p,'simulation-canvas');assert.deepEqual((await read(p)).state,initial);
  const key=id.startsWith('mirror')?'coilHalfSpanM':'majorRadiusM';await show(p);await more(p);const slider=p.getByTestId('param-slider-'+key);const start=Number(await slider.inputValue());assert.ok(Number.isFinite(start));await hide(p);
- const canvas=p.getByTestId('simulation-canvas');await p.waitForFunction(()=>!!window.__handle()?.rail,null,{timeout:8000});const h=await p.evaluate(()=>window.__handle()),rect=await canvas.boundingBox();const dx=(h.h.x-h.rail.a.x)/start*.3;
+ const canvas=p.getByTestId('simulation-canvas');assert.equal((await read(p)).stage,'simulation-canvas','flat stage must be active before probing actual handle');await p.waitForFunction(()=>!!window.__handle()?.rail,null,{timeout:8000});const h=await p.evaluate(()=>window.__handle()),rect=await canvas.boundingBox();const dx=(h.h.x-h.rail.a.x)/start*.3;
  assert.ok(Math.abs(dx)>2);await p.mouse.move(rect.x+h.h.x,rect.y+h.h.y);await p.mouse.down();await p.mouse.move(rect.x+h.h.x+dx,rect.y+h.h.y,{steps:8});await p.mouse.up();await settle(p);
  await show(p);await more(p);const moved=Number(await slider.inputValue());assert.ok(Math.abs(moved-start)>=.1-1e-6,JSON.stringify({start,moved,h,dx}));await hide(p);await shot(p,row,'drag-2d');
  await show(p);await selectPreset(p,id,true);await hide(p);await ready(p);assert.deepEqual((await read(p)).state,initial);row.checks.push({drag:key,start,moved,presetRestore:true});await shot(p,row,'drag-restored');
