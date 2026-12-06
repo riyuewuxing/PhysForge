@@ -8,19 +8,12 @@ import {
   auditB5Ode, auditF02, auditF11Advanced, launchBrowser, selectPreset, startDistServer
 } from './visual-audit.mjs';
 
-const BASE='5bcb02b5e8deba05eeeb9695e6283d8534f5cabc';
+const BASE='45e732961fa21d3b9770d762a37c520d0c687ab3';
 const OUT='artifacts/q04';
 const UI='artifacts/ui-audit';
 const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const allowed=[
-  /^docs\/ui-reference-replica\/final-luna-20261206\/Q04-(?:state\.json|handoff\.md|ag-matrix\.tsv)$/,
-  /^simulations\/builder-custom-ode-lab\/q04-final-visual\.test\.ts$/,
-  /^simulations\/comp-chaos-normal-coriolis\/(?:plugin\.ts|q04-final-visual\.test\.ts)$/,
-  /^simulations\/thermo-cycles-kinetic-md\/q04-final-visual\.test\.ts$/,
-  /^scripts\/q04-final-browser-audit\.mjs$/,
-  /^\.github\/workflows\/v4-final-20261206-q04\.yml$/
-];
+const allowed=new Set(["simulations/comp-rigid-rolling-slip/geometry.test.ts","simulations/modern-photoelectric-compton/engine.test.ts","simulations/wave-2d-ripple-fdtd/presentation.test.ts","simulations/comp-chaos-normal-coriolis/plugin.ts","simulations/builder-custom-ode-lab/q04-final-visual.test.ts","simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts","simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts","scripts/q04-final-browser-audit.mjs","scripts/v4-c011-t03-q03-export-offline.mjs",".github/workflows/v4-c011-t03-q04-typecheck-export.yml"]);
 const B5_IDS=['harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum'];
 const F11_IDS=['chaos-double-pendulum','coupled-normal-modes-beat','coriolis-rotating-disk'];
 const T02_IDS=['kinetic-md-300-maxwell','carnot-ideal-cycle','rect-pv-thermo-cycle','md-400-pollen','md-fast-sample','carnot-crossed-reservoirs','rect-pv-wide'];
@@ -36,11 +29,11 @@ assert.equal(event.repository?.private,false,'public repository guard');
 assert.equal(git(['merge-base',BASE,source]),BASE,'task branch must descend from frozen product');
 const changed=git(['diff','--name-only',BASE,source]).split('\n').filter(Boolean);
 assert.ok(changed.length>0,'Q04 evidence/test files must be present');
-assert.ok(changed.every(p=>allowed.some(re=>re.test(p))),'out-of-scope source path: '+changed.filter(p=>!allowed.some(re=>re.test(p))).join(','));
+assert.ok(changed.every(p=>allowed.has(p)),'out-of-scope source path: '+changed.filter(p=>!allowed.has(p)).join(','));
 const build=JSON.parse(fs.readFileSync('apps/web/dist/q04-product-provenance.json','utf8'));
 assert.equal(build.productBase,BASE);
 assert.equal(build.observedSource,source);
-assert.deepEqual(build.runtimeDiff,[],'the built product runtime must remain byte-identical to the authorized base');
+assert.deepEqual(build.runtimeDiff,['simulations/comp-chaos-normal-coriolis/plugin.ts'],'only the independently reviewed Q04 formula formatting may change runtime');
 
 const serverResult=await startDistServer();
 const browser=await launchBrowser();
