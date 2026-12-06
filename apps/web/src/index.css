@@ -1566,3 +1566,8 @@ input[type="range"].pf-slider::-moz-range-thumb {
     min-height: 152px;
   }
 }
+
+/* C01: separate-axis sampled curves require the same real plot height as S01. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="app-shell"][data-model-id="builder-composite-em-field"] .pf-hero-scope-chart { min-height: 152px; }
+}
