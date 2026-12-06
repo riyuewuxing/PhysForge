@@ -269,7 +269,8 @@ async function doubleGapOfflineCase(browser) {
     assert.deepEqual(reset, initial, 'offline reset must restore exact initial state');
     const resetShot = await screenshot(page, 'double-gap-offline-1024x571-reset');
 
-    await T(page, 'sf-toggle-parameters').click();
+    const parameterToggle = T(page, 'sf-toggle-parameters');
+    if (await parameterToggle.getAttribute('aria-expanded') !== 'true') await parameterToggle.click();
     await T(page, 'sf-capacitor-layers').waitFor({ state: 'visible' });
     const plates = T(page, 'sf-layer-plates'), electrometer = T(page, 'sf-layer-electrometer');
     assert.equal(await plates.isChecked(), true);
