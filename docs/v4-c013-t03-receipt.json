@@ -183,9 +183,25 @@
     "remainingRegression": {
       "probe": "b8f5d80cf6b32d22150f4d9fbe48d6d951da43fa",
       "run": 47639686696,
-      "status": "IN_PROGRESS",
+      "status": "HOLD_FIXTURE_RETRY_COMMITTED",
       "source": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
-      "scope": "1024/1280/2560/UHD, both themes, all eight stock beats, actual wheel then neighbor manual ownership"
+      "scope": "1024/1280/2560/UHD, both themes, all eight stock beats, actual wheel then neighbor manual ownership",
+      "red": {
+        "run": 47639686696,
+        "reason": "manual camera intentionally persisted across exit/reentry; second theme wrongly required auto after first manual wheel. First theme 32 beat geometry passes; manual state carried across neighbors; no product change justified by this red.",
+        "artifacts": [
+          {
+            "id": 15983582202,
+            "sha": "c27c44f501592b14fbe3013de63c2814c454857f4f35c7c839e1aeea4f2575a4"
+          },
+          {
+            "id": 15983173582,
+            "sha": "70f0a8d9a05f19fcc13f1a007506207e80dfee7696a9dbf6b21a4e6cff60fa82"
+          }
+        ],
+        "imagesVerified": 76
+      },
+      "retry": "febe3f2a06ce2fc98848092130537f1703111dd7"
     }
   },
   "verifiedPassingImages": 628,
