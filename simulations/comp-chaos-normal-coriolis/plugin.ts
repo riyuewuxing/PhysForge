@@ -25,14 +25,14 @@ const paramSchema: readonly ParamFieldSpec<ChaosNormalCoriolisParams>[] = [
       { value: 'coriolis-disk', label: '旋转圆盘非惯性科里奥利力' }
     ]
   },
-  { key: 'm1Kg', kind: 'number', label: '质点 1 质量 m₁', unit: 'kg', defaultValue: 1.0, min: 0.5, max: 3.0, step: 0.2 },
-  { key: 'm2Kg', kind: 'number', label: '质点 2 质量 m₂', unit: 'kg', defaultValue: 1.0, min: 0.5, max: 3.0, step: 0.2 },
+  { key: 'm1Kg', kind: 'number', label: '质点 1 质量 m₁', unit: 'kg', defaultValue: 1.0, min: 0.5, max: 3.0, step: 0.1 },
+  { key: 'm2Kg', kind: 'number', label: '质点 2 质量 m₂', unit: 'kg', defaultValue: 1.0, min: 0.5, max: 3.0, step: 0.1 },
   { key: 'l1M', kind: 'number', label: '上杆长 L₁', unit: 'm', defaultValue: 1.0, min: 0.5, max: 1.8, step: 0.1 },
   { key: 'l2M', kind: 'number', label: '下杆长 L₂', unit: 'm', defaultValue: 1.0, min: 0.5, max: 1.8, step: 0.1 },
-  { key: 'theta1Deg', kind: 'number', label: '初角 θ₁', unit: '°', defaultValue: 135, min: 10, max: 175, step: 5 },
-  { key: 'theta2Deg', kind: 'number', label: '初角 θ₂', unit: '°', defaultValue: 135, min: 10, max: 175, step: 5 },
+  { key: 'theta1Deg', kind: 'number', label: '初角 θ₁', unit: '°', defaultValue: 135, min: 10, max: 175, step: 0.1 },
+  { key: 'theta2Deg', kind: 'number', label: '初角 θ₂', unit: '°', defaultValue: 135, min: 10, max: 175, step: 0.1 },
   { key: 'springKw', kind: 'number', label: '边墙弹簧 k_w', unit: 'N/m', defaultValue: 25, min: 5, max: 60, step: 5 },
-  { key: 'springKc', kind: 'number', label: '耦合弹簧 k_c', unit: 'N/m', defaultValue: 10, min: 1, max: 40, step: 2 },
+  { key: 'springKc', kind: 'number', label: '耦合弹簧 k_c', unit: 'N/m', defaultValue: 10, min: 1, max: 40, step: 1 },
   {
     key: 'normalExcite',
     kind: 'select',
