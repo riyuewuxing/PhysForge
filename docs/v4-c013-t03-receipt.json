@@ -2,7 +2,7 @@
   "session": "013",
   "turn": 3,
   "date": "2026-12-06",
-  "status": "IN_PROGRESS_FINAL_REGRESSION",
+  "status": "SCOPED_REPAIR_VERIFIED",
   "candidate": {
     "branch": "cloud/v4-c013-t03-e02-story-fit",
     "sha": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
@@ -183,7 +183,7 @@
     "remainingRegression": {
       "probe": "b8f5d80cf6b32d22150f4d9fbe48d6d951da43fa",
       "run": 47639686696,
-      "status": "HOLD_FIXTURE_RETRY_COMMITTED",
+      "status": "PASS_SCOPED",
       "source": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
       "scope": "1024/1280/2560/UHD, both themes, all eight stock beats, actual wheel then neighbor manual ownership",
       "red": {
@@ -201,12 +201,54 @@
         ],
         "imagesVerified": 76
       },
-      "retry": "febe3f2a06ce2fc98848092130537f1703111dd7"
+      "retry": "febe3f2a06ce2fc98848092130537f1703111dd7",
+      "retryRun": 47639976163,
+      "jobsPassed": 2,
+      "storyBeats": 64,
+      "manualCases": 4,
+      "imagesVerified": 68,
+      "plateWidthCssPx": {
+        "1024": [
+          187.5,
+          429.31
+        ],
+        "1280": [
+          324.57,
+          580.39
+        ],
+        "2560": [
+          905.23,
+          1347.73
+        ],
+        "3840": [
+          1395.12,
+          2050.58
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15983657426,
+          "sha": "6691b541eba3049d0751b2432712e424c311e91ee4e4bb2cfe3a09b7f70fd8b0"
+        },
+        {
+          "id": 15983627545,
+          "sha": "41c83afd2c48e600d28e4798654ddd578c229ac125033ba05d6e6bb6394c9934"
+        }
+      ],
+      "actualOriginalReview": "1024 double-gap projector Story actual plate, labels, needle and formula disjoint; physical scene modest size, formula card needs scroll; not complete B"
     }
   },
-  "verifiedPassingImages": 628,
+  "verifiedPassingImages": 696,
   "parallel": "six Luna STOPPED, no redelegation",
   "safety": "public repository Actions only; no main/deploy/private CI/user device",
   "effectiveTime": "not sampled",
-  "next": "Complete running E02 exact-dist remaining regression; then per-preset dependency closure and remaining visual/continuous Story and export gates; Q03/Q04/Q05/Q06 nonexcluded remainder."
+  "next": "Use e8d26346 as integrated product candidate, not audit branch. Finish Q01/Q02 per-preset strict dependency closure and remaining visual/manual/continuous Story and export gates; then Q03/Q04/Q05/Q06 remaining nonexcluded gates. No repeated equivalent evidence or new Luna dispatch.",
+  "allPassingBrowserArtifacts": {
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "zipCrc": "PASS",
+    "imageSha": "696/696",
+    "countSemantics": "includes repeat regression images across candidates, not distinct presets"
+  },
+  "stopReason": "This turn's E01 offline, E05 fall-readout and E02 Story repair/regression bundle complete and durable; broader strict requalification open. All this turn's workflows completed, no Chat background task."
 }
