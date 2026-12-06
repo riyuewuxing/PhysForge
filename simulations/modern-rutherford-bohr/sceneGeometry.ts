@@ -1,4 +1,4 @@
-import type {DiagramPrimitive} from '@physforge/sim-sdk';
+import type {DiagramIR,DiagramPrimitive} from '@physforge/sim-sdk';
 import {bohrEnergyEv,NUCLEAR_SCALE,PHOTON_INPUT_TOLERANCE_EV,RUTHERFORD_DEMO_DURATION_S,type RutherfordBohrParams,type RutherfordBohrState,type RutherfordTrajectoryResult} from './engine.js';
 type Tone='ink'|'grid'|'path'|'sample'|'nucleus'|'force'|'velocity'|'energy'|'uv'|'ir'|'visible'|'alert';
 export interface AtomicMark{primitive:DiagramPrimitive;tone:Tone;hex?:string}
@@ -124,4 +124,36 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
   text(PROBE_RAIL.x,PROBE_RAIL.y-.16,'5');text(PROBE_RAIL.x+PROBE_RAIL.w,PROBE_RAIL.y-.16,'15 eV');
   text(1.29,-4.20,'探针与左侧发光初始 n 独立');
   return {marks};
+}
+
+/** Print layout retains both physical scales: the energy axis remains
+ * linear and each spectrum retains its original wavelength mapping. A
+ * rigid horizontal translation separates the independent right panel. */
+export function atomicNativeDiagram(s:RutherfordBohrState,p:RutherfordBohrParams):DiagramIR{
+ const bohr=s.mode==='bohr',dx=bohr?.75:0;
+ const width=1280,height=bohr?1440:860;
+ const viewBox=bohr?{minX:-3.15,maxX:4.20,minY:-4.55,maxY:3.60}:{minX:-3.30,maxX:3.20,minY:-1.84,maxY:2.02};
+ const primitives:DiagramPrimitive[]=[];
+ for(const m of atomicGeometry(s,p).marks){
+   const q=m.primitive;
+   if(q.kind==='text'){
+     let value=q.text,y=q.y;
+     if(value.startsWith('绘图标尺：'))y=-1.68;
+     if(value.startsWith('UV / IR'))value='黑白谱图仅标波长，不表示颜色或强度';
+     const tick=/^(?:-?\d+(?:\.\d+)?(?: eV)?|\d+k|n=\d+\s|E\/eV)/.test(value);
+     const heading=/^(固定重靶核|独立数值与解析核验|氢原子能级|实际选中谱线)/.test(value);
+     primitives.push({...q,text:value,y,x:q.x+(bohr&&q.x>=.4?dx:0),svgFontSize:tick?17:heading?23:20});
+   }else if((q.kind==='line'||q.kind==='arrow')&&bohr&&q.x1>=.4&&q.x2>=.4){
+     primitives.push({...q,x1:q.x1+dx,x2:q.x2+dx});
+   }else primitives.push(q);
+ }
+ // Unlike the interactive rail, a printed rail needs an explicit marker
+ // at the actually selected value; the numeric ledger is unchanged.
+ if(bohr){
+   const x=PROBE_RAIL.x+dx+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w;
+   primitives.push({kind:'circle',cx:x,cy:PROBE_RAIL.y,r:.036,fill:true});
+ }else{
+   primitives.push({kind:'circle',cx:IMPACT_RAIL_X,cy:p.impactParamFm/65,r:.032,fill:true});
+ }
+ return {width,height,viewBox,title:bohr?'氢原子能级与实际选中谱线':'真实核尺度散射轨迹与数值账本',primitives};
 }
