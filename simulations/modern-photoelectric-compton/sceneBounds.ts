@@ -1,5 +1,5 @@
 // Shared authored diagram bounds, with no runtime engine dependency.
-export const QUANTUM_BOUNDS={minX:-2.42,minY:-2.12,maxX:2.42,maxY:1.66};
+export const QUANTUM_BOUNDS={minX:-2.42,minY:-2.12,maxX:2.42,maxY:1.86};
 
 // View-only translation; canonical SVG and physical graph coordinates never change.
 type QuantumViewport={width:number;height:number};
