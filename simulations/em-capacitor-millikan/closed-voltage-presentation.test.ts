@@ -58,4 +58,28 @@ describe('closed constant-voltage distance-study presentation',()=>{
     const notStock={...p,areaRatioS:.6};
     expect(print(notStock).find(t=>t.kind==='text'&&t.text.startsWith('P '))).toMatchObject({x:capacitorGeometry(notStock).probeX-.1,align:'end'});
   });
+  it('reflows the double-gap caption stack into the offline 684×220 stage without shrinking text',()=>{
+    const p=preset('capacitor-reference-double-gap') as CapacitorMillikanParams;
+    const safe={left:30,right:654,top:28,bottom:192},v=viewport(684,220),s=createInitialState(p);
+    const fit=fitCapacitorViewport(p,v,safe);
+    expect(fit).not.toBeNull();
+    const l=capacitorLayout(s,p,fit!,layers);
+    expect(capacitorBoundsFit(s,p,fit!,safe)).toBe(true);
+    expect(l.labels.every(x=>x.font.includes('13px'))).toBe(true);
+    const labelBoxes=l.boxes.filter(b=>l.labels.some(x=>x.id===b.id));
+    expect(labelBoxes.every(b=>b.left>=safe.left&&b.right<=safe.right&&b.top>=safe.top&&b.bottom<=safe.bottom)).toBe(true);
+    for(const [i,a] of labelBoxes.entries())for(const b of labelBoxes.slice(i+1)){
+      const overlapX=Math.min(a.right,b.right)-Math.max(a.left,b.left);
+      const overlapY=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+      expect(overlapX>0&&overlapY>0, a.id+' overlaps '+b.id).toBe(false);
+    }
+  });
+  it('places capacitor polarity glyphs outside each plate on narrow portrait, without changing electrical state',()=>{
+    const p=stock,s=createInitialState(p),phone=capacitorLayout(s,p,viewport(390,844),layers),desktop=capacitorLayout(s,p,viewport(1280,720),layers);
+    expect(phone.plateGlyphDirection).toBe(-1);
+    expect(desktop.plateGlyphDirection).toBe(1);
+    expect(phone.glyphOffset).toBeGreaterThan(0);
+    expect([p.sourceVoltageU0,p.groundMode,p.switchMode]).toEqual([200,'bottom','closed-const-u']);
+    expect(computeCapacitorMetrics(p).fieldEy).toBeLessThan(0);
+  });
 });

@@ -218,7 +218,7 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
       const count=Math.max(2,Math.min(6,Math.floor(mapper.len(g.right-g.left)/21)));
       if(polarity)for(let i=0;i<count;i++){
         const x=g.left+(i+1)*(g.right-g.left)/(count+1),pt=mapper.toScreen(x,y);
-        pt.y+=top?layout.glyphOffset:-layout.glyphOffset;
+        pt.y+=(top?1:-1)*layout.plateGlyphDirection*layout.glyphOffset;
         ctx.fillStyle=c;ctx.font=layout.glyphFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(polarity>0?'+':'−',pt.x,pt.y);
       }
     };
