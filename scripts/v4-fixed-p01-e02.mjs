@@ -197,11 +197,11 @@ async function phoneSignCase(browser, origin) {
       const evidence = await screenshot(page, 'phone-adjacent-' + presetId);
       if (oilDropExpected) {
         assert.ok(Number.isFinite(adjacentInitial.dropChargeC) && Number.isFinite(adjacentInitial.dropMassKg));
-        assert.equal(adjacentInitial.terminal, null);
+        assert.equal(adjacentInitial.terminal, 0);
         assert.ok(Math.abs(adjacentStepped.dropYFrac - adjacentInitial.dropYFrac) < 1e-7, 'equilibrium oil-drop height must remain static under one real step');
         assert.ok(Math.abs(adjacentStepped.dropVy) < 1e-7, 'equilibrium oil-drop velocity must remain zero under one real step');
       } else {
-        assert.equal(adjacentInitial.terminal, null);
+        assert.equal(adjacentInitial.terminal, 0);
         assert.equal(adjacentInitial.dropChargeC, undefined, 'top-ground static branch must remain oil-drop-disabled');
       }
       await T(page, 'btn-reset').click();
@@ -289,6 +289,15 @@ async function doubleGapOfflineCase(browser) {
     assert.ok(overlap, 'settled offline overlap caption paint matching the visible compact canvas was not found: ' + JSON.stringify({stage,current,recent:relevant.slice(-5)}));
     assert.ok(overlap.box[0] >= 0 && overlap.box[2] <= stage.width && overlap.box[1] >= 0 && overlap.box[3] <= stage.height,
       'actual offline overlap caption ink is clipped by the canvas: ' + JSON.stringify({stage, view, overlap}));
+    const currentPaint = paint.filter((x) => x.connected && x.canvasSize?.[0] === current.width && x.canvasSize?.[1] === current.height &&
+      Math.abs(x.rect?.[0]-current.rect[0]) < 1 && Math.abs(x.rect?.[1]-current.rect[1]) < 1);
+    const clippedInk = currentPaint.filter((x) => x.box && (x.box[0] < 0 || x.box[1] < 0 || x.box[2] > stage.width || x.box[3] > stage.height));
+    assert.deepEqual(clippedInk, [], 'any actual settled-canvas text/glyph ink must remain inside the 684x220 canvas');
+    const boxesOutsideSafe = view.boxes.filter((b) => b.left < view.safe.left || b.right > view.safe.right || b.top < view.safe.top || b.bottom > view.safe.bottom);
+    assert.deepEqual(boxesOutsideSafe, [], 'plate, text, probe, meter, and ground geometry must remain in the standalone safe rect');
+    for (const prefix of ['上板 φ=', '正对 400 cm²', '下板 φ=', 'Eᵧ=']) {
+      assert.ok(currentPaint.some((x) => x.text.startsWith(prefix)), 'settled standalone canvas omitted required label ' + prefix);
+    }
     const stepButton = page.getByRole('button', { name: '单步', exact: true });
     const resetButton = page.getByRole('button', { name: '复位', exact: true });
     await stepButton.click();
