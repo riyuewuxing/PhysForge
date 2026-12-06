@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
 import {launchBrowser} from './visual-audit.mjs';
 
 const out='artifacts/requalification-q02-offline';
