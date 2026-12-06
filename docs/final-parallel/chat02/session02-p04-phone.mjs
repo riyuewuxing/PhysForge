@@ -99,6 +99,11 @@ async function snap(page,row,tag){
  }
  if(mode==='uhd'&&tag.includes('classroom')){
    assert.ok(frame.width>=3000&&frame.height>=1500,'4K presentation canvas is unexpectedly small');
+   if(group==='c01'){
+     const entries=frame.texts.filter(t=>t.text.includes('出纸面')||t.text.includes('入纸面')||/^t=/.test(t.text));
+     assert.equal(entries.length,2,'field convention and state HUD missing');
+     for(const t of entries)assert.ok(t.bottom-t.top>=20,'4K physical HUD under 20 px: '+JSON.stringify(t));
+   }
  }
  if(mode==='phone'&&(tag.includes('classroom')||tag.includes('story'))){const layout=await page.getByTestId('fullscreen-formula').getAttribute('data-layout');const expectedLayout=group==='s02'&&tag.includes('classroom')?'overlay':'docked';assert.equal(layout,expectedLayout);assert.ok(frame.width>=350,'portrait stage width '+frame.width);}
  row.captures.push({name,sha256:hash(buf),frame,issues});save();
@@ -147,7 +152,18 @@ try{
     }
     row.status=row.exports.some(e=>e.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';
    }
-   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');if(mode==='uhd'){await page.getByTestId('btn-exit-fullscreen-speech').click();continue;}await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud');const beats=hud.getByRole('button',{name:/第 \d+ 镜：/});const deck=(key==='s02'?deviceStory[id]:null);if(deck){const picker=page.getByTestId('story-deck-select');await picker.selectOption(deck[0]);assert.equal(await picker.inputValue(),deck[0]);}await beats.first().waitFor();const index=deck?deck[1]:ids.indexOf(id),total=deck?5:ids.length;const target=beats.nth(index);if(deck)assert.equal(await target.getAttribute('aria-label'),`第 ${index+1} 镜：${deck[2]}`);await target.click();await page.waitForFunction(progress=>document.querySelector('[data-testid=story-progress]')?.textContent===progress,`${index+1}/${total}`);await snap(page,row,t+'-story');await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();}
+   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');if(mode==='uhd'){
+     if(key==='c01'){
+       const play=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
+       await play.click();
+       await page.waitForFunction(()=>Number(document.querySelector('[data-testid=simulation-canvas]')?.dataset.b1Time)>=1.4);
+       if(await play.getAttribute('aria-label')==='暂停')await play.click();
+       await snap(page,row,t+'-classroom-late');
+       await page.getByTestId('fullscreen-controls').getByTestId('btn-reset').click();
+       await page.waitForFunction(()=>Number(document.querySelector('[data-testid=simulation-canvas]')?.dataset.b1Time)===0);
+     }
+     await page.getByTestId('btn-exit-fullscreen-speech').click();continue;
+   }await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud');const beats=hud.getByRole('button',{name:/第 \d+ 镜：/});const deck=(key==='s02'?deviceStory[id]:null);if(deck){const picker=page.getByTestId('story-deck-select');await picker.selectOption(deck[0]);assert.equal(await picker.inputValue(),deck[0]);}await beats.first().waitFor();const index=deck?deck[1]:ids.indexOf(id),total=deck?5:ids.length;const target=beats.nth(index);if(deck)assert.equal(await target.getAttribute('aria-label'),`第 ${index+1} 镜：${deck[2]}`);await target.click();await page.waitForFunction(progress=>document.querySelector('[data-testid=story-progress]')?.textContent===progress,`${index+1}/${total}`);await snap(page,row,t+'-story');await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();}
    row.status=row.captures.some(x=>x.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';}
   }catch(e){row.errors.push(String(e.stack??e));await snap(page,row,'HOLD').catch(()=>{});}finally{await ctx.close();save();}
  }

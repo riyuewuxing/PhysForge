@@ -1,4 +1,4 @@
-name: V4 Dot isolated native export and 4K R11
+name: V4 Dot C01 4K caption and live-state R12
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -84,20 +84,14 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/chat02/session02-p04-phone.mjs
           status=0
-          for group in c01 s02; do
-            node docs/final-parallel/chat02/session02-p04-phone.mjs "$group" native || status=1
-          done
-          for group in r02 r03 c01 s02; do
-            node docs/final-parallel/chat02/session02-p04-phone.mjs "$group" uhd || status=1
-          done
+          node docs/final-parallel/chat02/session02-p04-phone.mjs c01 uhd || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-r11-isolated-native-uhd-evidence
+          name: dot-r12-c01-hud-evidence
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/chat02-session02-p04-phone-*-native/
-            artifacts/chat02-session02-p04-phone-*-uhd/
+            artifacts/chat02-session02-p04-phone-c01-uhd/
           if-no-files-found: error
           retention-days: 14

@@ -1,0 +1,9 @@
+# R11 4K and native SVG audit, with C01 readability follow-up
+
+Exact source `4a3aba20b73fbcbf2c6ce7686e94d85c1777fe84`; [public run 47703250682](https://github.com/riyuewuxing/PhysForge/actions/runs/47703250682); [artifact 16009314103](https://github.com/riyuewuxing/PhysForge/actions/runs/47703250682/artifacts/16009314103); SHA-256 `ee95eb331ee41a86830b4b4fc4c7c56f8fdb5c8b4e582f3526c75740c15b4f2e`. CRC and 134 referenced file digests independently verified. No browser errors or external HTTP(S) attempts.
+
+- 17 presets produced 68 actual 3840×2160 originals in workbench and fullscreen classroom, both themes. No automated overlaps or layout flags. Reviewed all 68 compositions in four contact sheets. This is not original-size review of every label, nor actual device/projector proof.
+- C01 five and S02 six presets produced 22 real native SVGs (66 files including previews and captured rasterizations), at initial and paused later states. No detected SVG text smaller than 16 nominal units or overlaps. Verified pause preservation and reset snapshots. Printer and model-specific long physical terminal events remain separate.
+- Found genuine C01 4K issue despite a green run: core condition/state glyphs are only 13–15 CSS pixels high in actual UHD classroom. On other authored models the comparable principal labels reach 23–50 px. R12 changes only C01's UHD HTML canvas legend to a larger font and measures the same rectangles used to draw it. Does not change solver, velocity/point coordinates, SVG primitives or smaller viewport styling. Rechecks both themes including a real running elapsed state and no glyph overlap, emphasizing the field convention and numerical state readout. Other R11 results remain usable at their recorded revision, but neither test constitutes strict signing.
+
+No formal ledger or protected branch updates, no merge or release.
