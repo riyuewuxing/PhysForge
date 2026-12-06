@@ -1,3 +1,12 @@
+# Session02 Turn 1 最新恢复点
+
+- **严格签收 22/41，剩余 19。** 仍是 Turn 1。P01–P03 已完成；P04 六项未签收，P05 七项和 P06 六项尚待闭环。台账 647092ea；最新已验证产品 7e3d88cf。
+- P04 红证据 public run47688153818，artifact16003373047/16004445060，59 张图 SHA 全匹配，4 项真实参数控件不一致，2 项 scoped pass，原图发现手机布局拥挤。修复 d74e575b/3038a6f2/ede28c1e 已提交，尚未验证。
+- **当前复验入口 run47688482781，source 8852a3bf**，最后状态 in_progress。旧 run47688468624 因脚本路径写错已被替代，勿当最终证据。先核查新 run 的 build/online/offline 与原图，保存新产品 SHA，按 A–G 逐项签收。具体红绿依据在 session02-turn01-receipt.json / REGRESSIONS.md。仍需 P05/P06，无跨线合并或部署授权。
+- 此处为增量检查点，非 Turn 完成；普通 Chat 不在回复结束后自主执行。公开 Actions 是已启动的独立运行。
+
+---
+
 # Session02 Turn 1 当前恢复点（2026-12-07）
 
 - 严格签收 **22/41**，P01–P03 完成：N01 9、N02 3、S01 3、R01 3、C02 4。台账提交 647092eac0f31fc42f1497f3b5508d86f9abf007；逐模型 closure JSON 和 session02-turn01-receipt.json 为签收依据。
