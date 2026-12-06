@@ -15,7 +15,7 @@ assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(bui
 assert.equal(build.distSha256,'400722c61f51cc3e5040eee10d9d6b45eb076c5a0b6e593296c025a4a86ddcbb');
 assert.equal(git('merge-base',source,'389d9f22118f8bb25e094aa40e64db9af19dfde5'),'389d9f22118f8bb25e094aa40e64db9af19dfde5');
 assert.equal(source,process.env.GITHUB_SHA);
-assert.ok(git('diff','--name-only','389d9f22118f8bb25e094aa40e64db9af19dfde5',source).split('\n').filter(Boolean).every(p=>p==='scripts/v4-c013-t02-q02-camera-story.mjs'||p==='.github/workflows/v4-c013-t02-q02-camera-story.yml'));
+assert.ok(git('diff','--name-only','389d9f22118f8bb25e094aa40e64db9af19dfde5',source).split('\n').filter(Boolean).every(p=>p==='scripts/v4-c013-t02-q02-camera-story.mjs'||(p==='.github/workflows/v4-c013-t02-q02-camera-story.yml'||p==='.github/workflows/v4-c013-t02-q02-story-retry.yml')));
 fs.mkdirSync(out,{recursive:true});
 const groups={'em-wireframe-rotation':['dual-opposite-field-2x-emf','triangle-loop-linear-emf','rotating-rod-cutting','faraday-copper-disk','wireframe-offgrid-flux','disk-driven-power','disk-reverse-drive','circle-gradient-flux'],'em-eddy-vortex-field':['betatron-vortex-acceleration','eddy-solid-vs-slotted-pendulum','outer-region-1overr-decay','vortex-negative-charge','vortex-neutral-crossing','vortex-zero-ramp','eddy-zero-damping']};
 function install(){
@@ -135,6 +135,8 @@ try{
  await hidePanel(page);await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-toggle-story').click();
  const hud=page.getByTestId('story-hud');await hud.waitFor();
  const beats=hud.getByRole('button',{name:/第 \d+ 镜：/});
+ await page.getByTestId('story-progress').waitFor({state:'visible'});
+ await beats.first().waitFor({state:'visible'});
  assert.equal(await beats.count(),options.length,'stock Story must expose all presets');
  row.inventory=options;
  for(let i=0;i<options.length;i++){
