@@ -44,7 +44,7 @@ async function snap(page,row,tag){
  for(const t of frame.texts){if(t.right-t.left<1||t.bottom-t.top<1)continue;if(t.left< -1||t.right>frame.width+1||t.top< -1||t.bottom>frame.height+1)issues.push({type:'glyph-clip',t});for(const m of frame.masks)if(overlap(t,m))issues.push({type:'glyph-mask',t,mask:m.id});}
  for(const f of frame.formula)if(f.width>0&&f.scrollWidth>f.width+2)issues.push({type:'formula-overflow',f});
  for(let i=0;i<frame.texts.length;i++)for(let j=i+1;j<frame.texts.length;j++){const a=frame.texts[i],b=frame.texts[j];if(a.right-a.left>1&&b.right-b.left>1&&a.bottom-a.top>1&&b.bottom-b.top>1&&overlap(a,b))issues.push({type:'actual-glyph-pair',a,b});}
- if(tag.includes('classroom')||tag.includes('story')){const layout=await page.getByTestId('fullscreen-formula').getAttribute('data-layout');assert.equal(layout,'docked');assert.ok(frame.width>=350,'portrait stage width '+frame.width);}
+ if(tag.includes('classroom')||tag.includes('story')){const layout=await page.getByTestId('fullscreen-formula').getAttribute('data-layout');const expectedLayout=group==='s02'&&tag.includes('classroom')?'overlay':'docked';assert.equal(layout,expectedLayout);assert.ok(frame.width>=350,'portrait stage width '+frame.width);}
  row.captures.push({name,sha256:hash(buf),frame,issues});save();
 }
 async function theme(page,t){if(await page.locator('html').getAttribute('data-theme')!==t){await page.getByTestId('btn-tools-menu').click();await page.getByTestId('btn-theme').click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,t);if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();}await settle(page);}

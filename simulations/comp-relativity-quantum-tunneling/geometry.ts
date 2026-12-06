@@ -15,7 +15,7 @@ export function relativityBounds(p:Params,v?:Pick<Viewport,'width'>):DiagramIR['
   if(compactViewport(v)){
     return p.mode==='tdse-tunneling'
       ?{minX:-5.4,minY:-7.20,maxX:5.4,maxY:4.85}
-      :{minX:-5.18,minY:-13.0,maxX:.98,maxY:4.25};
+      :{minX:-5.18,minY:-13.38,maxX:.98,maxY:4.25};
   }
   return p.mode==='tdse-tunneling'?{minX:-4.4,minY:-2.65,maxX:4.1,maxY:2.66}:{minX:-4.55,minY:-2.66,maxX:4.55,maxY:2.66};
 }
@@ -53,7 +53,7 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
   if(p.mode==='tdse-tunneling'){
     const support=potentialSupport(s.potential),density=Array.from(s.psiRe,(v,j)=>v*v+s.psiIm[j]!**2);
     const densityMax=Math.max(.10,...density)*1.10,ampMax=Math.max(.20,...Array.from(s.psiRe,Math.abs),...Array.from(s.psiIm,Math.abs))*1.10;
-    const db=compact?1.45:1.15,dt=compact?2.55:2.05,wb=compact?.35:.22,wa=compact?.70:.48;
+    const db=compact?1.58:1.15,dt=compact?2.55:2.05,wb=compact?.62:.22,wa=compact?.66:.48;
     const xAt=(j:number)=>qx(TDSE_X_MIN+j*TDSE_DX);
     if(compact){
       text(0,4.45,'一维含时薛定谔演化');
@@ -80,9 +80,9 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
       text(QLEFT,3.08,'概率密度 |ψ|²（独立纵轴）','main','start');
       const yLabelX=QLEFT-.24;
       text(yLabelX,dt,fmt(densityMax,4),'muted','end');text(yLabelX,db,'0','muted','end');
-      text(QRIGHT-.05,1.28,'波函数：Re ψ 实线 · Im ψ 虚线','main','end');
+      text(QRIGHT-.05,1.44,'波函数：Re ψ 实线 · Im ψ 虚线','main','end');
       text(yLabelX,wb+wa,fmt(ampMax,4),'muted','end');text(yLabelX,wb,'0','muted','end');text(yLabelX,wb-wa,'−'+fmt(ampMax,4),'muted','end');
-      text(QRIGHT+1.55,.55,'V(x) 独立轴','warm','end');
+      text(QRIGHT+1.55,-.42,'V(x) 独立轴','warm','end');
       for(const [y,value] of [[VB+.5,'+5'],[VB,'0'],[VB-.5,'−5']] as const){
         line(pt(QLEFT-.06,y),pt(QLEFT,y),'warm');text(yLabelX,y,value,'muted','end');
       }
@@ -162,12 +162,12 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
     text(turn.x+(beta>=0?.10:-.10),turn.y+.08,'A（折返）','main',beta>=0?'start':'end');
     if(compact){
       text(C,-4.60,'留守（实线） 远行（虚线）','ink');
-      text(C,-5.35,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
-      text(C,-6.10,'留守 cτ='+fmt(s.twinStayProperTime,3)+' · 远行 cτ='+fmt(s.twinTravelerProperTime,3),'green');
-      text(C,B-.50,'瞬时反向，忽略加速段；c=1 约化单位','muted');
-      text(C,B-1.25,'O(0,0) · A('+fmt(5*beta,2)+',5) · B(0,10)','ink');
-      text(C,B-2.00,'每段惯性运动长度/时间单位相同','muted');
-      text(C,B-2.75,'两条世界线比较的是相同出发/重逢事件','muted');
+      text(C,-5.46,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
+      text(C,-6.38,'留守 cτ='+fmt(s.twinStayProperTime,3)+' · 远行 cτ='+fmt(s.twinTravelerProperTime,3),'green');
+      text(C,B-.72,'瞬时反向，忽略加速段；c=1 约化单位','muted');
+      text(C,B-1.56,'O(0,0) · A('+fmt(5*beta,2)+',5) · B(0,10)','ink');
+      text(C,B-2.40,'每段惯性运动长度/时间单位相同','muted');
+      text(C,B-3.24,'两条世界线比较的是相同出发/重逢事件','muted');
     }else{
       text(C,1.98,'留守（实线） 远行（虚线）','ink');
       text(C,1.78,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));

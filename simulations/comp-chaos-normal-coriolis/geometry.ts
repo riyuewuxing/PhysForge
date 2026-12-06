@@ -40,7 +40,7 @@ export function fitAdvancedViewport(s:State,p:Params,v:Viewport,safe:{left:numbe
   if(!Number.isFinite(ppm)||ppm<=0||base<=0)return null;
   return {...v,scale:ppm/base,offsetX:(safe.left+safe.right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,offsetY:(safe.top+safe.bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
 }
-export function advancedItems(s:State,p:Params):Item[]{
+export function advancedItems(s:State,p:Params,v?:Pick<Viewport,'width'>):Item[]{
   const out:Item[]=[];
   const add=(primitive:DiagramPrimitive,role:Role='ink')=>out.push({primitive,role});
   const line=(a:Point,b:Point,role:Role='ink',dashed=false)=>add({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,dashed},role);
@@ -49,7 +49,8 @@ export function advancedItems(s:State,p:Params):Item[]{
   const trajectory=(points:Point[],role:Role,dashed=false)=>{if(points.length>1)add({kind:'trajectory',points,dashed},role);};
   if(p.mode==='double-pendulum'){
     const r=p.l1M+p.l2M,pivot=pt(0,0),main=pendulumBobs(s.dpState,p),shadow=pendulumBobs(s.dpShadow,p);
-    label(0,r+1.12,'双摆 · 绝对角相对铅直向下 · 相邻初角差 10⁻⁴ rad');
+    const captionCenter=v && v.width<=500?(bounds.minX+bounds.maxX)/2:0;
+    label(captionCenter,r+1.12,'双摆 · 绝对角相对铅直向下 · 相邻初角差 10⁻⁴ rad');
     label(0,r+.40,'主摆实线 · 邻近摆虚线','muted');
     for(const [b,role,dashed] of [[shadow,'shadow',true],[main,'main',false]] as const){
       line(pivot,b[0],role,dashed);line(b[0],b[1],role,dashed);
@@ -70,7 +71,7 @@ export function advancedItems(s:State,p:Params):Item[]{
     label(plotCenter,y0-.98,'截面点 '+s.poincarePts.length+' / 120','muted');
     const obs=computeObservables(s,p);
     label(0,-r-.18,'L₁='+fmt(p.l1M)+' m  L₂='+fmt(p.l2M)+' m','ink');
-    label(0,-r-.88,'主值角距 '+obs.dpDivergenceRad!.toExponential(2)+' rad；主轨能量最大相对漂移 '+s.dpMaxRelDrift.toExponential(2),'ink');
+    label(captionCenter,-r-.88,'主值角距 '+obs.dpDivergenceRad!.toExponential(2)+' rad；主轨能量最大相对漂移 '+s.dpMaxRelDrift.toExponential(2),'ink');
   }else if(p.mode==='normal-modes'){
     const q=normalQuantities(s,p),[a,b]=normalCenters(s,p),half=.16;
     label(0,1.55,'等质量双振子 · 同一位移比例 · 真实时间波形');

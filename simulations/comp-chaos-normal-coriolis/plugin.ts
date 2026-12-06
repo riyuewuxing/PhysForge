@@ -219,7 +219,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     };
     const strokeScale=Math.max(1,mark*0.85);
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-    for(const {role,primitive:d} of advancedItems(s,p)){
+    for(const {role,primitive:d} of advancedItems(s,p,viewport)){
       ctx.strokeStyle=colors[role];ctx.fillStyle=colors[role];ctx.lineWidth=(role==='muted'?1:2)*strokeScale;
       ctx.setLineDash('dashed' in d&&d.dashed?[4,4]:[]);
       if(d.kind==='line')trace([{x:d.x1,y:d.y1},{x:d.x2,y:d.y2}]);

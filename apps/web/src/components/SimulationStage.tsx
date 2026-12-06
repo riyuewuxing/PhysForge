@@ -3397,7 +3397,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const halfLifeControl=p.meta.id==='modern-nuclear-recoil-decay'&&h.id==='half-life-slider';
           const deviceFieldHandle=p.meta.id==='stse-em-devices-suite'&&(h.id==='device-b-field'||h.id==='device-e-field');
           const compactFusionHandle=p.meta.id==='stse-tokamak-magnetic-mirror'&&vp.width<=500&&latestRef.current.presentationMode;
-          const labelOutsideLeft = compactFusionHandle || (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
+          const pendulumSecondLabel = p.meta.id==='comp-chaos-normal-coriolis' && vp.width<=500 && h.id==='double-pendulum-bob2';
+          const labelOutsideLeft = pendulumSecondLabel || compactFusionHandle || (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.

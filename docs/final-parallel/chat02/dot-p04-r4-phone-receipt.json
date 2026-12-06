@@ -1,0 +1,29 @@
+{
+  "run": 47692806489,
+  "artifact": 16005697082,
+  "artifactSHA256": "2f5df06a4dedcebbcc2d2ea94cd9b32d92ec9d1051eda1e8e1701b05e6460357",
+  "source": "0313a5b05613aac3cc8ce3d50238b4560328cc36",
+  "totalFocusedTestsPassed": 67,
+  "fixtureBuild": "PASS",
+  "entryGzipBytes": 338010,
+  "originals": {
+    "P04": {
+      "checked": 36,
+      "flagged": 20,
+      "flagsOfAllKinds": 34,
+      "rowsWithoutPhoneFlags": 2
+    },
+    "P06": {
+      "checked": 12,
+      "hold": "Common phone harness asked for the stock Story dock while in direct presentation. This is a harness applicability mismatch; remaining actual masks, clipping, interaction and print gates still open."
+    }
+  },
+  "changes": [
+    "center two lengthy compact double-pendulum annotations and move idle second-angle handle text outside the plot without moving drag target",
+    "separate TDSE wave and potential scales vertically while retaining all value labels and desktop default primitives",
+    "widen compact Minkowski footer/readout spacing without touching event geometry or desktop/print",
+    "apply documented S02 direct-overlay/stock-Story-docked distinction while retaining all real glyph, obstacle, and formula checks",
+    "reuse same isolated product build for the C01 scoped interaction entry"
+  ],
+  "strictDelta": 0
+}

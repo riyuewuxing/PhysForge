@@ -1,4 +1,4 @@
-name: V4 Dot isolated R02 R03 and device recheck R4
+name: V4 Dot isolated R02 R03 S02 C01 recheck R5
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -89,6 +89,8 @@ jobs:
           node docs/final-parallel/chat02/session02-p04-phone.mjs r02 || status=1
           node docs/final-parallel/chat02/session02-p04-phone.mjs r03 || status=1
           node docs/final-parallel/chat02/session02-p04-phone.mjs s02 || status=1
+          node --check docs/final-parallel/dot-luna02/c01-interactions.mjs
+          node docs/final-parallel/dot-luna02/c01-interactions.mjs || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -99,5 +101,6 @@ jobs:
             artifacts/chat02-session02-p04-phone-r02/
             artifacts/chat02-session02-p04-phone-r03/
             artifacts/chat02-session02-p04-phone-s02/
+            artifacts/c01-interactions/
           if-no-files-found: error
           retention-days: 14

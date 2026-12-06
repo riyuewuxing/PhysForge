@@ -40,7 +40,11 @@ describe('Q04 C03 phone canvas glyph spacing', () => {
       expect(density.y).toBeGreaterThan(2.55);
       expect(amplitude.x).toBeGreaterThan(0);
       expect(xAxis.y).toBeLessThan(firstTick.y - .5);
-      expect(label(labels, 'V(x) 独立轴').y - label(labels, '+5').y).toBeGreaterThan(.8);
+      const potential = label(labels, 'V(x) 独立轴');
+      const topPotentialTick = label(labels, '+5');
+      expect(potential.x - topPotentialTick.x).toBeGreaterThan(7);
+      expect(potential.y).toBeGreaterThan(topPotentialTick.y);
+      expect(potential.y).toBeLessThan(-.2);
       const bounds = relativityBounds(params, phone);
       expect(bounds.maxY).toBeGreaterThan(title.y);
       expect(bounds.minY).toBeLessThan(label(labels, '边缘占据历史峰值').y - .1);
