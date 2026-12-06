@@ -26,7 +26,6 @@ export function rollingScene(s:RigidRollingState,p:RigidRollingParams){
   const raceExtent=Math.max(8,...Object.values(s.inclinePositions));
   const bodies:RollingBodyGeometry[]=race?SHAPES.map((shape,i)=>{
     const x=i%2===0?-RACE_COLUMN_X:RACE_COLUMN_X,y=i<2?1.02:-1.03;
-      const labelX=x+(i%2===0?.04:-.04);
     const base=pt(x,y),L=.78,c=SHAPE_INERTIA_COEFF[shape];
     const dist=s.inclinePositions[shape],along=-L+2*L*dist/raceExtent;
     const contact=pt(base.x+along*tangent.x,base.y+along*tangent.y);
@@ -63,6 +62,7 @@ export function rollingItems(s:RigidRollingState,p:RigidRollingParams):RollingIt
     text(0,2.08,'静摩擦充足·四轨同尺·图标半径示意','muted');
     sc.bodies.forEach((b,i)=>{
       const x=i%2===0?-RACE_COLUMN_X:RACE_COLUMN_X,y=i<2?1.02:-1.03;
+      const labelX=x+(i%2===0?.04:-.04);
       const c=SHAPE_INERTIA_COEFF[b.shape],a=CLASSROOM_GRAVITY*Math.sin(q.theta)/(1+c);
       // Keep symmetric cards with distinct, generous glyph rows at phone scale.
       text(labelX,y+.88,names[b.shape],b.shape===p.shape?'velocity':'ink');

@@ -4,9 +4,9 @@
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:20:19Z",
+  "updated_at_utc": "2026-12-06T04:21:33Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "30ba219ea60d68aca48c784b966a765da8b39ad8",
+  "latest_product_sha": "04028f6e39249e18118d24a981db473147b3d7a7",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -101,6 +101,19 @@
       "observed_viewport_bug": "Phone race left label clipping only; next correction retains track centers ±1.35 and shifts label cards inward 0.04 world units in each lane",
       "shared_hold": "Phone presentation title 335px > 134px available on phone sphere row; Sol-owned shared host",
       "stop_status": "not complete"
+    },
+    {
+      "kind": "exact_source_label_inset_test_guard",
+      "run": 47607753307,
+      "source_sha": "04028f6e39249e18118d24a981db473147b3d7a7",
+      "artifact_id": 15969634105,
+      "artifact_zip_sha256": "3364dcdecafd90456156129d967d04e51ef4ad8ee9ed3e0ef7c640ed3d13342c",
+      "targeted_tests": "FAIL: 3 failures due ReferenceError labelX is not defined",
+      "cause": "test-detected author bug: labelX was mistakenly declared in rollingScene rather than rollingItems",
+      "web_typecheck": "NOT_RUN",
+      "build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "failure_type": "implementation placement error; no product/physics conclusion"
     }
   ],
   "completed": [
@@ -111,15 +124,16 @@
     "Third exact-source run passed all targeted tests, typecheck and Pages-base build; all three direct C01 stocks passed workbench/direct/motion oracles, with an observed cropped explanatory race note on 390×844.",
     "Fourth exact-source public run passed targeted tests, typecheck, Pages-base build, CJK font check, three scoped exports, and all three direct/motion oracles; browser glyph-box readback found a phone-only overlap in race rows, so the task remains open.",
     "Fifth exact-source public run confirmed that the vertical gaps and inter-lane label separation cleared the earlier phone collision set; it surfaced a bounded 2.46px left-canvas overflow on two μ/a labels, so spacing is being adjusted slightly inward.",
-    "Sixth exact-source public run cleared all phone race text overlaps and reduced the measured canvas overflow from 2.46px to 1.21px; remaining correction is a small symmetric inward text-card inset, not track or physics geometry."
+    "Sixth exact-source public run cleared all phone race text overlaps and reduced the measured canvas overflow from 2.46px to 1.21px; remaining correction is a small symmetric inward text-card inset, not track or physics geometry.",
+    "A direct regression run caught the label-inset declaration in the wrong function before typecheck/build/browser; this local code placement error is corrected in the next commit and is preserved as a failed attempt."
   ],
   "remaining": [
-    "Keep race track centers ±1.35 and inset the four text rows symmetrically by 0.04 world units toward the shared center gap; physics, rails, common scale, and motion remain unchanged.",
-    "Run exact-source targeted tests, typecheck, public build, only three C01 routes, continuous animation/direct oracles, and true file:// offline checks; require no glyph boxes outside/overlapping before stopping.",
-    "Retain separate Sol-owned phone presentation-title HOLD; do not modify the shared host.",
-    "Do not claim strict acceptance or broad scope; truthful RUNNING/STOPPED state only."
+    "Run the targeted test/build/browser set after moving labelX into rollingItems, preserving the lane-center and row-gap fixes.",
+    "For only three allowed C01 stocks, verify actual mobile glyph bounding boxes fully inside canvas and nonoverlapping; verify continuous animation/direct analytic readbacks, pause/step/reset, SVG, and offline file://.",
+    "Keep the 335px versus 134px phone title as a Sol-owned shared-shell HOLD; no shared changes.",
+    "Do not claim strict acceptance."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Inset the four race text rows by 0.04 world units toward the center gap without moving tracks, then run one final exact-source scoped verification and inspect retained artifacts."
+  "next_action": "Fix the labelX declaration scope in geometry.ts, rerun tests/typecheck/public build and the three C01 browser/offline routes, then update the STOPPED handoff only after the phone race is clear."
 }
