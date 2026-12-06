@@ -15,7 +15,7 @@ const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
 assert.equal(build.distSha256,sha(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,sha(fs.readFileSync(dist+'/index.html')));
 assert.equal(git(['merge-base',build.source,source]),build.source);
-assert.ok(git(['diff','--name-only',build.source,source]).split('\\n').filter(Boolean).every(s=>/^(scripts\\/|docs\\/|\\.github\\/workflows\\/|simulations\\/em-(?:wireframe-rotation|eddy-vortex-field)\\/q02-final\\.test\\.ts$)/.test(s)));
+assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>/^(scripts\/|docs\/|\.github\/workflows\/|simulations\/em-(?:wireframe-rotation|eddy-vortex-field)\/q02-final\.test\.ts$)/.test(s)));
 assert.equal(build.source,productSha);
 fs.mkdirSync(out,{recursive:true});
 const assigned={
