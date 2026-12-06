@@ -1217,6 +1217,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if(!rect||rect.width<=0||rect.height<=0||rect.left>=canvasRect.right||rect.right<=canvasRect.left||rect.top>=canvasRect.bottom||rect.bottom<=canvasRect.top)continue;
           const top=rect.top-canvasRect.top;
           if(top>rh*.4)safe.bottom=Math.min(safe.bottom,top-12);
+          else if(!b1Policy.presentation&&(id==='mirror-loss-cone'||id==='s01-torus-status')){
+            // Narrow workbench docks the essential status above the field,
+            // not underneath the real sampled-scope overlay. Fit to both lanes.
+            safe.top=Math.max(safe.top,rect.bottom-canvasRect.top+12);
+          }
         }
         const key=JSON.stringify([fusionGeometryKey(fp),rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,[...frameLayers],safe]);
         const fresh=key!==b1FramingKey;
@@ -1475,6 +1480,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     <div
       ref={containerRef}
       data-testid="three-stage-container"
+      data-s01-workbench={plugin.meta.id==='stse-tokamak-magnetic-mirror'&&!presentationMode?'true':undefined}
       data-sim-time={magnetic3dState?.t}
       data-trail-points={magnetic3dState?.trail.length}
       data-speed={speed}
