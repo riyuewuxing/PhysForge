@@ -1843,8 +1843,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       capBeat.simAction==='reset-pause'&&!capBeat.camera&&
       pm.oilDropEnabled===false&&latestRef.current.presentationMode&&
       latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current;
+    // Only the six remaining generated stock beats may borrow the automatic fit.
+    // Explicit authored cameras, manual transforms and non-ground frames retain ownership.
+    const capGeneratedStockStory=capDistanceStockStory||(
+      !!capDeck&&capDeck.id==='em-capacitor-millikan:presets'&&!!capBeat&&
+      ['millikan-oil-drop-balance','top-plate-grounded-potential','millikan-free-fall','millikan-rise-contact','capacitor-reversed-polarity','capacitor-reference-double-gap'].includes(capBeat.id)&&
+      capBeat.simAction==='reset-pause'&&!capBeat.camera&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null);
     const oldCapStory=capDistanceStockStoryCameraRef.current;
-    if(oldCapStory&&(!capDistanceStockStory||cameraRef.current!==oldCapStory.applied)){
+    if(oldCapStory&&(!capGeneratedStockStory||cameraRef.current!==oldCapStory.applied)){
       capDistanceStockStoryCameraRef.current=null;
       if(p.meta.id==='em-capacitor-millikan'&&cameraRef.current===oldCapStory.applied&&
           !userTransformedViewRef.current&&!storyCameraTweenRef.current){
@@ -1854,14 +1861,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
     const capacitorAutomatic=p.meta.id==='em-capacitor-millikan'&&!userTransformedViewRef.current&&
-      (!requestedStoryDeckRef.current||capDistanceStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||capGeneratedStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(capacitorAutomatic&&drawState!==null){
       const model=p as unknown as CapacitorStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as CapacitorMillikanParams;
       const portrait=v.width<=500&&v.height>=.90*v.width;
       const portraitSafe=portrait?(()=>{
         const box=canvas.getBoundingClientRect(),os=readMeasuredObstacles();
-        for(const id of ['stage-tool-dock',...(capDistanceStockStory?['story-hud']:[])]){
+        for(const id of ['stage-tool-dock',...(capGeneratedStockStory?['story-hud']:[])]){
           const el=document.querySelector<HTMLElement>('[data-testid="'+id+'"]'),r=el?.getBoundingClientRect();
           if(r&&r.width>0&&r.height>0&&getComputedStyle(el!).visibility!=='hidden')os.push({role:'dock',rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}});
         }
@@ -1869,21 +1876,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       })():null;
       const capTitleRect=cur.presentationMode?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
       const capTitleBottom=capTitleRect?.height?Math.ceil(capTitleRect.bottom-canvas.getBoundingClientRect().top+12):0;
-      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,capDistanceStockStory,capTitleBottom,portraitSafe?Object.values(portraitSafe).map(Math.round):null]);
-      if(capacitorSafeRef.current?.key!==key){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
         const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const hud=capDistanceStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
-        const bottom=capDistanceStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+        const hud=capGeneratedStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+        const bottom=capGeneratedStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
         const top=cur.presentationMode?Math.max(90,capTitleBottom):28;
         const safe=portraitSafe??{left:30,right,top,bottom};
+      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,capGeneratedStockStory,capGeneratedStockStory?capBeat?.id:null,capTitleBottom,Object.values(safe).map(Math.round)]);
+      if(capacitorSafeRef.current?.key!==key){
         capacitorSafeRef.current={key,safe};
         ctx.save();const next=model.fitCapacitorViewport(pp,v,safe,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
         if(next){
-          if(capDistanceStockStory){const owner=capDistanceStockStoryCameraRef.current;capDistanceStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          if(capGeneratedStockStory){const owner=capDistanceStockStoryCameraRef.current;capDistanceStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
@@ -3455,7 +3462,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-capacitor-millikan'&&frame&&drawState!==null){
       const model=p as unknown as CapacitorStagePlugin;
       ctx.save();const layout=model.capacitorLayout(drawState as CapacitorMillikanState,pm as CapacitorMillikanParams,vp,readDisplayedLayers(),(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
-      canvas.dataset.capacitorView=JSON.stringify({scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,boxes:layout.boxes,automatic:capacitorAutomatic,stockStory:capDistanceStockStory,safe:capacitorSafeRef.current?.safe});
+      canvas.dataset.capacitorView=JSON.stringify({scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,boxes:layout.boxes,automatic:capacitorAutomatic,stockStory:capGeneratedStockStory,safe:capacitorSafeRef.current?.safe});
       canvas.dataset.capacitorRendered=JSON.stringify({t:frame.t,switchMode:pm.switchMode,groundMode:pm.groundMode,sourceVoltageU0:pm.sourceVoltageU0,distanceMm:pm.distanceMm,areaRatioS:pm.areaRatioS,dielectricEr:pm.dielectricEr,oilDropEnabled:pm.oilDropEnabled,dropChargeSteps:pm.dropChargeSteps,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='em-electrostatic-field'&&frame&&drawState!==null){canvas.dataset.electroView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null){const b=pendulumDirectBounds(Number(pm.lengthL),String(pm.mode),Number(pm.initialAngleDeg)),l=worldToScreen(b.minX,b.maxY,vp),r=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.pendulumFraming=JSON.stringify({automatic:pendulumAutomatic,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,bounds:{left:l.x,top:l.y,right:r.x,bottom:r.y},lane:pendulumLane()});}else delete canvas.dataset.pendulumFraming;
