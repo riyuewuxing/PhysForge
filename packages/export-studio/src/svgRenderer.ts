@@ -191,7 +191,7 @@ export function renderDiagramToSvg(ir: DiagramIR, options: SvgRenderOptions = {}
         const lx = x2 + (x2 >= x1 ? 8 : -8);
         const ly = y2 + (y2 >= y1 ? 14 : -6);
         elements.push(
-          `<text x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${x2 >= x1 ? 'start' : 'end'}" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="${stroke}">${escapeXml(prim.label)}</text>`
+          `<text x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${x2 >= x1 ? 'start' : 'end'}" font-size="${prim.svgLabelFontSize ?? 13}" font-family="Times New Roman, serif" font-style="italic" fill="${stroke}">${escapeXml(prim.label)}</text>`
         );
       }
     } else if (prim.kind === 'circle') {
@@ -285,7 +285,7 @@ export function renderDiagramToSvg(ir: DiagramIR, options: SvgRenderOptions = {}
       );
       if (prim.label) {
         elements.push(
-          `<text x="${fmt(cx)}" y="${fmt(cy + 4)}" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="${stroke}">${escapeXml(prim.label)}</text>`
+          `<text x="${fmt(cx)}" y="${fmt(cy + 4)}" text-anchor="middle" font-size="${prim.svgLabelFontSize ?? 12}" font-family="Times New Roman, serif" fill="${stroke}">${escapeXml(prim.label)}</text>`
         );
       }
     } else if (prim.kind === 'polyline' || prim.kind === 'trajectory') {
