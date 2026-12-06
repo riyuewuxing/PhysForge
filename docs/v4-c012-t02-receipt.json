@@ -1,0 +1,84 @@
+{
+  "cluster": 12,
+  "turn": 2,
+  "strict": {
+    "passed": 155,
+    "total": 258,
+    "pending": 103,
+    "outOfScope": 1
+  },
+  "product": {
+    "branch": "cloud/v4-c012-t02-n03-portrait",
+    "sha": "33ef55bf266565405bf5f5a44399f76bb95977db",
+    "head": "7fa9613034e8343cd916c24e249bc85eae2993d1"
+  },
+  "domain": {
+    "product": "91b007fb88f0a8139f0c771706110f918eed9fd4",
+    "probe": "4810a7235574ebd50efcbd604c31859099156bd7",
+    "run": 47626306021,
+    "domain": 12,
+    "body": 12,
+    "samples": 4915,
+    "overlaps": 0,
+    "images": 24,
+    "artifacts": [
+      15978045872,
+      15977816160,
+      15977478437
+    ],
+    "scope": "paused, closed inspector studio/direct classroom, three sizes dual themes; not full strict"
+  },
+  "n03": {
+    "run": 47626925344,
+    "tests": 71,
+    "frames": 754,
+    "drags": 6,
+    "images": 50,
+    "artifacts": [
+      15977534549,
+      15977718594,
+      15977274225,
+      15977718528,
+      15977698966
+    ],
+    "redRun": 47626822856,
+    "redArtifact": 15977663719,
+    "phoneGraphCss": {
+      "classroom": [
+        168.175,
+        218.311
+      ],
+      "studio": [
+        146.493,
+        208.519
+      ]
+    }
+  },
+  "supplement": {
+    "run": 47627324826,
+    "commit": "b2332789b4e4a05c3f26965a164f06547c4c747e",
+    "storyImages": 20,
+    "offlineCanvasCss": [
+      370,
+      310
+    ],
+    "offlineInkWidthRatio": 0.819,
+    "artifacts": [
+      15977878992,
+      15977619406
+    ]
+  },
+  "regression": {
+    "duplicateRun": 47627324699,
+    "status": "completed/success 5/5",
+    "fix": "7fa9613034e8343cd916c24e249bc85eae2993d1",
+    "reason": "script wildcard triggered duplicate public CI",
+    "credit": false
+  },
+  "luna": "six previously STOPPED; not reassigned",
+  "elapsed": null,
+  "privateCI": false,
+  "localDevice": false,
+  "mainMerged": false,
+  "deployed": false
+}
