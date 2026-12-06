@@ -82,11 +82,42 @@
     }
   },
   "remaining": [
-    "S01 phone actual original: formula overlays right, apparatus too small, handle annotation crosses field line. Automated passes not strict B.",
+    "S01 initial phone formula/field/handle issue repaired and scoped recheck 6/6; full risk-original review still pending",
     "S01 Story and online F complete coverage outstanding.",
     "N01 stopped current phone -7 tick occluded by actual voltage marker; previous glyph checks missed non-text occlusion.",
     "N02 Rutherford phone ledger grouping/readability remains.",
     "26 other presets untouched. Strict 0/41."
   ],
-  "guard": "Only public repo Actions; no local MCP, no deploy, merge, force push or reassignment."
+  "guard": "Only public repo Actions; no local MCP, no deploy, merge, force push or reassignment.",
+  "portrait": {
+    "product": "5404fff08edc57075b889bf98ecd0a73b82f3cdc",
+    "run": 47672481802,
+    "tests": "114/114",
+    "jobs": "3/3",
+    "dist": {
+      "artifact": 15996878034,
+      "zip": "a3f8b0f384ae4993d51bf8dc07567853aaf8300bcbbdd5941eb61865990bd058",
+      "tree": "54ae533b68d68b407db51d2fe1fc2b844120cefe4b63edee642319bef6afd5d4",
+      "index": "3bf026e42bca643c1d5728513ce6b3d02660e6648ff82d22c578174ca3df22e3",
+      "gzip": 337088
+    },
+    "artifacts": [
+      [
+        "phone",
+        15997012560,
+        "31ce4be221e2b2e6e56778c1c9e0d66b0559419ade941eb0e7a442f6ef4cf1cf"
+      ],
+      [
+        "compact",
+        15997158540,
+        "917082e5c4586ba0acb63ea88f0c18cd3ac85a9ffe7cb58e1163ede03ec89ef5"
+      ],
+      [
+        "build",
+        15996513710,
+        "bf5601af76a7fa7307e0409e2717e926d36ab13b7d0b3e6b30a5bab624e3244f"
+      ]
+    ],
+    "verified": "CRC, 36/36 screenshot SHA; actual original phone trapped projector 2D and torus chalkboard 3D reviewed: docked formula and full-width primary field, readable status, no handle caption over field in inspected 2D. Other original review and Story/F remain."
+  }
 }
