@@ -198,8 +198,8 @@ async function phoneSignCase(browser, origin) {
       if (oilDropExpected) {
         assert.ok(Number.isFinite(adjacentInitial.dropChargeC) && Number.isFinite(adjacentInitial.dropMassKg));
         assert.equal(adjacentInitial.terminal, 0);
-        assert.ok(Math.abs(adjacentStepped.dropYFrac - adjacentInitial.dropYFrac) < 1e-7, 'equilibrium oil-drop height must remain static under one real step');
-        assert.ok(Math.abs(adjacentStepped.dropVy) < 1e-7, 'equilibrium oil-drop velocity must remain zero under one real step');
+        assert.ok(Math.abs(adjacentStepped.dropHeightMm - adjacentInitial.dropHeightMm) < 1e-7, 'equilibrium oil-drop height must remain static under one real step: ' + JSON.stringify({initial:adjacentInitial.dropHeightMm,stepped:adjacentStepped.dropHeightMm}));
+        assert.ok(Math.abs(adjacentStepped.dropVyMmS) < 1e-7, 'equilibrium oil-drop velocity must remain zero under one real step: ' + JSON.stringify({velocity:adjacentStepped.dropVyMmS}));
       } else {
         assert.equal(adjacentInitial.terminal, 0);
         assert.equal(adjacentInitial.dropChargeC, undefined, 'top-ground static branch must remain oil-drop-disabled');
@@ -212,11 +212,11 @@ async function phoneSignCase(browser, origin) {
       assert.deepEqual(await readCanvasState(page, 'simulation-canvas'), adjacentInitial, presetId + ' reset must be exact');
       result.adjacentInfluence.push({
         presetId, oilDropExpected, fieldEy:adjacentInitial.fieldEy, chargeNC:adjacentInitial.chargeNC,
-        dropYFrac:adjacentInitial.dropYFrac ?? null, dropVy:adjacentInitial.dropVy ?? null,
+        dropHeightMm:adjacentInitial.dropHeightMm ?? null, dropVyMmS:adjacentInitial.dropVyMmS ?? null,
         actualSigns:{positive:plusY.length,negative:minusY.length,positiveY:[Math.min(...plusY),Math.max(...plusY)],
           negativeY:[Math.min(...minusY),Math.max(...minusY)]},
-        outwardOrderPassed:chargeOrderPass, oneStepState:{t:adjacentStepped.t,dropYFrac:adjacentStepped.dropYFrac??null,
-          dropVy:adjacentStepped.dropVy??null}, resetExactly:true, screenshot:evidence
+        outwardOrderPassed:chargeOrderPass, oneStepState:{t:adjacentStepped.t,dropHeightMm:adjacentStepped.dropHeightMm??null,
+          dropVyMmS:adjacentStepped.dropVyMmS??null}, resetExactly:true, screenshot:evidence
       });
     }
     return result;
