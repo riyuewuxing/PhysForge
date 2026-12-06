@@ -1058,7 +1058,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           if (morph.getMorphT() === 0 && !morph.isAnimating) {
             morph.syncFromOrbitPosition(camera.position, controls.target, camera.fov);
           }
-          if(isBoundedStage||isTokamak3d||isMag3d)b1AutoFit=false;
+          if(isBoundedStage||isTokamak3d||isMag3d)b1AutoFit=isTokamak3d&&b1PolicyRef.current.allowed;
           cancelFusionOrbitSettle();
           if(isInductionStage){
             // An explicit authored keyframe owns the camera. Auto-fit is reserved for un-authored openings.
@@ -1210,11 +1210,18 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       const fp=frameParams as TokamakMirrorParams;
       const fusionPoints=fusion?fusionFramePoints(fusion,fp,frameLayers):null;
       if(fusionPoints&&morph&&morph.getMorphT()===0&&!morph.isAnimating){
-        const key=JSON.stringify([fusionGeometryKey(fp),rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,[...frameLayers]]);
+        const safe=fusionLessonSafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
+        const canvasRect=container.getBoundingClientRect();
+        for(const id of ['floating-scope-dock','mirror-loss-cone','s01-torus-status','fullscreen-controls']){
+          const el=document.querySelector<HTMLElement>('[data-testid="'+id+'"]'),rect=el?.getBoundingClientRect();
+          if(!rect||rect.width<=0||rect.height<=0||rect.left>=canvasRect.right||rect.right<=canvasRect.left||rect.top>=canvasRect.bottom||rect.bottom<=canvasRect.top)continue;
+          const top=rect.top-canvasRect.top;
+          if(top>rh*.4)safe.bottom=Math.min(safe.bottom,top-12);
+        }
+        const key=JSON.stringify([fusionGeometryKey(fp),rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,[...frameLayers],safe]);
         const fresh=key!==b1FramingKey;
         if(fresh)b1FramingKey=key;
         if(b1AutoFit&&b1Policy.allowed){
-          const safe=fusionLessonSafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
           // Check every actual rendered frame; a final paused frame cannot
           // be left outside merely because the previous fit was <250 ms ago.
           if(fresh||!fusionScreenFits(projectFusionFrame(fusionPoints,camera,rw,rh),safe)){
