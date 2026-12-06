@@ -243,3 +243,17 @@ describe('N02 responsive Bohr canvas framing',()=>{
     }
   });
 });
+
+describe('final chat02 Bohr caption safe region',()=>{
+  it('keeps the population interpretation below the ground level and all true transition arrows',()=>{
+    for(const idx of [1,2])for(const populationMode of ['ensemble','single-atom'] as const){
+      const p={...getPreset(idx),populationMode};
+      const marks=atomicGeometry(createInitialState(p),p).marks;
+      const label=marks.find(m=>m.primitive.kind==='text'&&/^(群体：全部允许|单原子：一种逐级)/.test(m.primitive.text))?.primitive;
+      expect(label?.kind).toBe('text');
+      if(label?.kind!=='text')throw Error('missing population interpretation');
+      expect(label.y).toBeLessThan(-1.3);
+      for(const m of marks)if(m.primitive.kind==='arrow')expect(Math.min(m.primitive.y1,m.primitive.y2)-label.y).toBeGreaterThan(.3);
+    }
+  });
+});
