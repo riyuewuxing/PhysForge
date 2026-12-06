@@ -80,5 +80,24 @@
       "cause": "S01 undefined observable type"
     }
   ],
-  "next": "Observe exact candidate workflow; fix any failures, inspect actual native and visual originals, no strict promotion before complete A-G. Other 26 pending."
+  "next": "Observe exact candidate workflow; fix any failures, inspect actual native and visual originals, no strict promotion before complete A-G. Other 26 pending.",
+  "build": {
+    "run": 47669175497,
+    "source": "d244d253466f64122db63addaaaef29c20e833cb",
+    "tests": 111,
+    "passed": 111,
+    "failed": 0,
+    "typecheck": "PASS",
+    "webBuild": "PASS",
+    "distArtifact": 15996520351,
+    "buildArtifact": 15995782580,
+    "distZipSha256": "eaa2fc4b2857ab3ade510ffba10c19f0236a87daf3b8d0f56fd1acb5ad0dbf56",
+    "buildZipSha256": "f9ec41841b6dfeac7cb50b3888547f16c4b132babb3017b02d2020c86ec6eefa",
+    "distSha256": "8d6f1b47de2025e5910a704a52e9faa7166838ed1276bcf710ba6d69cf06f4b1",
+    "indexSha256": "5d84890f278dd2c3e052405deb4f48cc143bb268955821e20883593789784dc3",
+    "entryGzipBytes": 336864,
+    "crc": "PASS",
+    "independentTreeHash": "PASS",
+    "visual": "RUNNING_AS_OBSERVED"
+  }
 }
