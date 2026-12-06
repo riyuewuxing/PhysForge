@@ -211,7 +211,7 @@ const ClassroomApp: React.FC = () => {
   const portraitTransformerLayout = portraitViewport && plugin.meta.id === 'em-transformer-grid';
   // The narrow induction/vortex presentation needs a full-width stage, not a right-side formula overlay.
   const portraitInductionLayout = portraitViewport && ['em-wireframe-rotation','em-eddy-vortex-field'].includes(plugin.meta.id);
-  const portraitRollingLayout=portraitViewport&&plugin.meta.id==='comp-rigid-rolling-slip';
+  const portraitRollingLayout=portraitViewport&&['comp-rigid-rolling-slip','builder-custom-ode-lab'].includes(plugin.meta.id);
   const portraitFusionLayout=portraitViewport&&plugin.meta.id==='stse-tokamak-magnetic-mirror';
   const portraitChaosLayout=portraitViewport&&plugin.meta.id==='comp-chaos-normal-coriolis'&&store.params.mode==='double-pendulum';
   const portraitRutherfordLayout=portraitViewport&&plugin.meta.id==='modern-rutherford-bohr'&&store.params.mode==='rutherford';
