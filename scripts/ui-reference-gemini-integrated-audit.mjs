@@ -449,6 +449,31 @@ function verifyFiniteFraming(frame,key,automatic=true){
   if(automatic&&key==='nuclearFraming')frame.nuclearGlyphs=verifyNuclearPaint(frame,d);
   return d;
 }
+function verifyDeviceTeachingInk(frame,d){
+  const all=frame.geom.nuclearPaint;assert.ok(all?.length,'no actual device teaching ink');
+  const mark=Math.max(1,Math.min(2.2,d.width/1200,d.height/680));
+  // Readouts and field handles have known identities. Geometry/other label
+  // overlap is still checked by the prior full MHD and lane gates.
+  const summary=all.find(q=>/^(速度选择器 v_sel|质谱仪偏转半径|当前 K=|霍尔电压 U_H|磁流体发电机 · P_R|电磁流量计 · 开路测量)/.test(q.text));
+  const detail=all.find(q=>q.text.startsWith('真实洛伦兹轨迹 · ')||q.text.includes(' 次过缝 · t=')||q.text.endsWith('示意慢放'));
+  const handles=all.filter(q=>/^(B=\d|E=\d)/.test(q.text));
+  assert.ok(summary&&detail&&handles.length,'missing native summary/detail/field handle ink '+JSON.stringify(all));
+  assert.ok(summary.size>=Math.round(14*mark)&&detail.size>=Math.round(11.5*mark),'summary and detail fonts did not scale');
+  for(const q of handles)assert.ok(q.size>=Math.round(11*mark),'field handle did not scale '+JSON.stringify(q));
+  const labels=[summary,detail,...handles],c=frame.geom.canvas;
+  const gap=(a,b)=>Math.max(b.left-a.right,a.left-b.right,b.top-a.bottom,a.top-b.bottom);
+  for(const q of labels){
+    assert.ok(q.left>=-1&&q.top>=-1&&q.right<=c.w+1&&q.bottom<=c.h+1,'device glyph clipped '+JSON.stringify(q));
+    // Legacy compact readout fitting is unchanged. Larger text must be
+    // genuinely painted at its selected size, not squeezed by maxWidth.
+    if(d.width>=2000&&d.height>=1100)assert.ok(q.factor===1,'large-screen ink unexpectedly compressed '+JSON.stringify(q));
+    const screen={left:q.left+c.x,right:q.right+c.x,top:q.top+c.y,bottom:q.bottom+c.y};
+    for(const m of frame.geom.masks){const b={left:m.x,right:m.right,top:m.y,bottom:m.bottom};assert.ok(gap(screen,b)>=-1,'device teaching ink under chrome '+JSON.stringify({q,id:m.id,gap:gap(screen,b)}))}
+  }
+  let minGap=Infinity;
+  for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const clearance=gap(labels[i],labels[j]);minGap=Math.min(minGap,clearance);assert.ok(clearance>=-1,'device teaching ink overlap '+JSON.stringify({a:labels[i],b:labels[j],clearance}))}
+  return {mark,labels,minGap};
+}
 function verifyDeviceChrome(frame){
   const d=verifyFiniteFraming(frame,'deviceFraming');
   assert.ok(d.readout&&d.lane.right-d.lane.left>=150&&d.lane.bottom-d.lane.top>=110,'no usable device lane');
@@ -583,7 +608,7 @@ try {
         });
         const page = await ctx.newPage();
         if(mod.code==='S02'&&presetId==='mhd-peak-power')await page.addInitScript(installMhdPaintProbe);
-        if(mod.code==='N03')await page.addInitScript(installNuclearPaintProbe);
+        if(['N03','S02'].includes(mod.code))await page.addInitScript(installNuclearPaintProbe);
         page.setDefaultTimeout(12000);
         page.on('pageerror', (e) => row.issues.push('pageerror:' + e.message));
         page.on('request', (r) => {
@@ -624,7 +649,7 @@ try {
             row.batchAStudio=batchAFrame(row.frames.studio,mod);
             if(mod.code==='M11')row.pendulumStudio=verifyPendulumFraming(row.frames.studio);
             if(mod.code==='N03')row.nuclearStudio=verifyFiniteFraming(row.frames.studio,'nuclearFraming');
-            if(mod.code==='S02')row.deviceStudio=verifyFiniteFraming(row.frames.studio,'deviceFraming');
+            if(mod.code==='S02'){row.deviceStudio=verifyFiniteFraming(row.frames.studio,'deviceFraming');row.deviceStudioInk=verifyDeviceTeachingInk(row.frames.studio,row.deviceStudio);}
             assert.equal(row.batchAStudio.time,0,'selected preset is not at initial time');
             row.batchAStatic=mod.staticPresets?.includes(presetId)??false;
           }
@@ -723,7 +748,7 @@ try {
                 row.batchAFullscreen=batchAFrame(row.frames.fullscreen,mod);
                 if(mod.code==='M11')row.pendulumFull=verifyPendulumFraming(row.frames.fullscreen);
                 if(mod.code==='N03')row.nuclearFull=verifyFiniteFraming(row.frames.fullscreen,'nuclearFraming');
-                if(mod.code==='S02')row.deviceFull=verifyDeviceChrome(row.frames.fullscreen);
+                if(mod.code==='S02'){row.deviceFull=verifyDeviceChrome(row.frames.fullscreen);row.deviceFullInk=verifyDeviceTeachingInk(row.frames.fullscreen,row.deviceFull.framing);}
                 assert.equal(row.batchAFullscreen.time,row.batchAStudio.time,'fullscreen reset physical/demo clock');
                 assertBatchAState(row.frames.studio,row.frames.fullscreen,mod,'fullscreen modified physical state');
               }
@@ -735,7 +760,7 @@ try {
                 row.batchALate=batchAFrame(row.frames.fullscreenLate,mod);
                 if(mod.code==='M11')row.pendulumLate=verifyPendulumFraming(row.frames.fullscreenLate);
                 if(mod.code==='N03')row.nuclearLate=verifyFiniteFraming(row.frames.fullscreenLate,'nuclearFraming');
-                if(mod.code==='S02')row.deviceLate=verifyDeviceChrome(row.frames.fullscreenLate);
+                if(mod.code==='S02'){row.deviceLate=verifyDeviceChrome(row.frames.fullscreenLate);row.deviceLateInk=verifyDeviceTeachingInk(row.frames.fullscreenLate,row.deviceLate.framing);}
                 assert.ok(row.batchALate.time>row.batchAFullscreen.time,'rendered clock did not advance');
                 await page.waitForTimeout(180);
                 const paused=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-'+mod.snapshot.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())));

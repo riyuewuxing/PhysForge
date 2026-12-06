@@ -1,9 +1,9 @@
 import { emDevicesStoryDecks } from './storyDecks.js';
 import { flightReadout } from './particleFlight.js';
 import { cyclotronReadout, cyclotronHistory, CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
-import { deviceDiagramPoint, getDeviceSchematic, deeOutline, deviceCueColor, deviceClassroomGeometry, placeMhdLoadCaption, placeMhdDuctCaption } from './deviceGeometry.js';
+import { deviceTeachingMark, deviceDiagramPoint, getDeviceSchematic, deeOutline, deviceCueColor, deviceClassroomGeometry, placeMhdLoadCaption, placeMhdDuctCaption } from './deviceGeometry.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { emDevicesPresets } from './presets.js';
 import {
   checkInvariants,
@@ -512,7 +512,8 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     if (!activeLayers.has('main')) return;
     ctx.save();
     const m = createWorldMapper(viewport);
-    const mark = classroomMarkScale(viewport.width, viewport.height);
+    // Screen-space classroom ink follows the real canvas, not its DPR or the world coordinates.
+    const mark = deviceTeachingMark(viewport.width, viewport.height);
     const strokeScale = Math.max(1, mark * 0.85);
     const bodyPx = Math.round(12 * mark);
     const terminalPx = Math.round(14 * mark);
@@ -788,6 +789,6 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         substitutedLatex: `\\begin{aligned}Q&=${scientificLatex(state.flowRateM3ps)}\\text{ m}^3/\\text{s},\\\\U&=${scientificLatex(state.flowVoltageV)}\\text{ V}\\end{aligned}` }];
     }
   }
-}), { deviceClassroomGeometry, storyDecks: emDevicesStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 3.4, sceneDepthRadius: 4, default3DAzimuthRad: 0.6, default3DPolarRad: 0.9 } });
+}), { deviceClassroomGeometry, deviceTeachingMark, storyDecks: emDevicesStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 3.4, sceneDepthRadius: 4, default3DAzimuthRad: 0.6, default3DPolarRad: 0.9 } });
 
 export default stseEmDevicesSuitePlugin;

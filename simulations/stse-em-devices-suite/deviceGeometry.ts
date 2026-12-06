@@ -2,6 +2,12 @@ import { computeHallVoltageV, computeMhdMetrics, sensorDisplayVelocity, type EmD
 import { CYCL_DISPLAY_RADIUS, CYCL_GAP_HALF } from './cyclotronFlight.js';
 import { RIGHT_X,SPECTROMETER_DEPTH,SPECTROMETER_SLIT_HALF } from './particleFlight.js';
 
+/** Screen-space ink; fixed world lengths and particle trajectories are unchanged. */
+export function deviceTeachingMark(width:number,height:number):number{
+  if(!Number.isFinite(width)||!Number.isFinite(height))return 1;
+  return Math.max(1,Math.min(2.2,width/1200,height/680));
+}
+
 /** Display geometry only: all lengths are schematic normalized coordinates, not SI device dimensions. */
 export interface DevicePart {
   readonly id: string;

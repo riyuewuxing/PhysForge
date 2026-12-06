@@ -165,6 +165,7 @@ const LazyThreeStage = React.lazy(() =>
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>,handleId?:string):number {
   // N03 controls are screen-space semantic markers, not world lengths.
   if(modelId==='modern-nuclear-recoil-decay'&&handleId)return Math.max(1,Math.min(2.5,vp.width/1000,vp.height/600));
+  if(modelId==='stse-em-devices-suite')return Math.max(1,Math.min(2.2,vp.width/1200,vp.height/680));
   if(modelId==='mech-conical-turntable')return turntableHandleScale(vp.width,vp.height);
   return modelId==='mech-vertical-circular'||modelId==='mech-block-conveyor'||modelId==='mech-projectile-coupling'||modelId==='mech-dynamic-equilibrium'||modelId==='mech-spring-separation'?Math.max(1,Math.min(3,vp.width/1280,vp.height/720)):1;
 }
@@ -987,13 +988,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const deviceLane=deviceDirect?measuredDeviceLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode):undefined;
     const compactDeviceHandles=Boolean(deviceLane&&pm.device==='velocity-selector'&&viewportRef.current.width<600&&deviceLane.right-deviceLane.left>=150&&deviceLane.bottom-deviceLane.top>=220);
     const deviceReadoutArea=deviceLane?{left:deviceLane.left,right:deviceLane.right,top:deviceLane.top}:undefined;
-    const deviceSafe=deviceLane?(()=>{const l=deviceLane,mark=classroomMarkScale(viewportRef.current.width,viewportRef.current.height);return {...l,top:l.top+2*Math.round(14*mark)+16,bottom:l.bottom-(compactDeviceHandles?42*mark:0)};})():undefined;
+    const deviceSafe=deviceLane?(()=>{const l=deviceLane,mark=(p as unknown as S02StagePlugin).deviceTeachingMark(viewportRef.current.width,viewportRef.current.height);return {...l,top:l.top+2*Math.round(14*mark)+16,bottom:l.bottom-(compactDeviceHandles?42*mark:0)};})():undefined;
     const deviceFrame=deviceDirect?(p as unknown as S02StagePlugin).deviceClassroomGeometry(pm as EmDevicesParams):undefined;
     if(deviceAutomatic&&drawState!==null&&deviceFrame&&deviceSafe){
       const v=viewportRef.current,cur=latestRef.current,safe=deviceSafe;
       const key=JSON.stringify(['S02',pm.device,pm.carrierType,pm.bFieldT,pm.eFieldVPerM,pm.bDeflectT,pm.hallCurrentA,pm.particleSpeedMps,cur.resetNonce,v.width,v.height,cur.presentationMode,...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
       if(key!==workbenchFitKeyRef.current&&safe.right-safe.left>=150&&safe.bottom-safe.top>=110){
-        const mark=classroomMarkScale(v.width,v.height),hm=classroomHandleMark(p.meta.id,v),handles=(p as unknown as S02StagePlugin).getControlHandles?.(drawState as EmDevicesState,pm as EmDevicesParams)??[];
+        const mark=(p as unknown as S02StagePlugin).deviceTeachingMark(v.width,v.height),hm=classroomHandleMark(p.meta.id,v),handles=(p as unknown as S02StagePlugin).getControlHandles?.(drawState as EmDevicesState,pm as EmDevicesParams)??[];
         ctx.save();ctx.font=Math.round(14*mark)+'px system-ui,sans-serif';
         const content:AtomicCameraContent[]=deviceFrame.captions.map(q=>{
           const w=ctx.measureText(q.text).width;
@@ -3138,6 +3139,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const sonicStockProbe = p.meta.id === 'wave-vibration-coupling' && h.id === 'wave-probe' &&
             Number(pm.sourceSpeedRatio) >= 1 && stockDopplerBeat(pm) !== null && readDisplayedLayers().has('probeParticle');
           const halfLifeControl=p.meta.id==='modern-nuclear-recoil-decay'&&h.id==='half-life-slider';
+          const deviceFieldHandle=p.meta.id==='stse-em-devices-suite'&&(h.id==='device-b-field'||h.id==='device-e-field');
           const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>1.125);
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
@@ -3158,7 +3160,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           );
           if (showHandle && hovered) {
             const labelWidth = inboardCaption?.hover.width ?? (ctx.measureText(h.label).width + 14*hm);
-            const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - (halfLifeControl?14*hm:14) : sPos.x + 14*hm;
+            const preferredLabelX = sonicStockProbe ? sPos.x - labelWidth - 14*hm : labelOutsideLeft ? sPos.x - labelWidth - (halfLifeControl||deviceFieldHandle?14*hm:14) : sPos.x + 14*hm;
             const labelX = inboardCaption?.hover.left ?? Math.max(6*hm, Math.min(vp.width - labelWidth - 6*hm, preferredLabelX));
             const labelHeight = inboardCaption?.hover.height ?? inductionForceReadout?.hoverHeight ?? (atwoodMassText ?? inclineMassText)?.massHoverHeight ?? 22*hm;
             const labelCenterY = halfLifeControl ? Math.max(labelHeight/2+6,Math.min(vp.height-labelHeight/2-6,sPos.y)) : inboardCaption ? inboardCaption.hover.centerY : inductionForceReadout
@@ -3174,7 +3176,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.roundRect(labelX, labelCenterY - labelHeight / 2, labelWidth, labelHeight, 6*hm);
             ctx.fill();
             ctx.fillStyle = h.color ?? '#7dd3fc';
-            if(halfLifeControl)ctx.textAlign='left';
+            if(halfLifeControl||deviceFieldHandle)ctx.textAlign='left';
             ctx.textBaseline = 'middle';
             ctx.fillText(h.label, inboardCaption?.hover.textX ?? labelX + 7*hm, labelCenterY);
             ctx.textBaseline = 'alphabetic';
@@ -3206,7 +3208,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
               : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
-              labelOutsideLeft ? Math.max(6, sPos.x - (halfLifeControl?10*hm:10) - textWidth) : sPos.x + 10*hm;
+              labelOutsideLeft ? Math.max(6, sPos.x - (halfLifeControl||deviceFieldHandle?10*hm:10) - textWidth) : sPos.x + 10*hm;
             const labelY = lengthCaption?lengthCaption.y:inductionForceReadout
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
@@ -3217,7 +3219,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             if (magneticVelocityLabel && currentTheme === 'projector') ctx.fillStyle='#075985';
             if (mirrorSpacingLabel && currentTheme === 'projector') ctx.fillStyle='#92400e';
             if (turntableLengthLabel && hm>1 && currentTheme==='projector') ctx.fillStyle='#92400e';
-            if(halfLifeControl){ctx.textAlign='left';ctx.textBaseline='alphabetic';if(currentTheme==='projector')ctx.fillStyle='#92400e';}
+            if(halfLifeControl||deviceFieldHandle){ctx.textAlign='left';ctx.textBaseline='alphabetic';if(halfLifeControl&&currentTheme==='projector')ctx.fillStyle='#92400e';}
             ctx.fillText(h.label, inboardCaption?.idle.x ?? labelX, inboardCaption?.idle.y ?? labelY);
           }
         }

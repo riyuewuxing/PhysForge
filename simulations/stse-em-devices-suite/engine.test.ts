@@ -301,3 +301,13 @@ it('prints every stock S02 device with readable captions, preserved state and on
    }
  }
 });
+
+import {deviceTeachingMark} from './deviceGeometry.js';
+it('uses responsive device classroom ink without changing narrow canvas marks',()=>{
+  expect(deviceTeachingMark(390,844)).toBe(1);
+  expect(deviceTeachingMark(1024,571)).toBe(1);
+  expect(deviceTeachingMark(1920,1080)).toBeCloseTo(1080/680,12);
+  expect(deviceTeachingMark(2560,1440)).toBeCloseTo(1440/680,12);
+  expect(deviceTeachingMark(3840,2160)).toBe(2.2);
+  expect(deviceTeachingMark(NaN,2160)).toBe(1);
+});
