@@ -136,16 +136,23 @@ async function openWeb(page,model,origin){
   await settle(page);
 }
 async function selectReadyPreset(page,preset,force=true){
-  try{
-    await page.waitForFunction(p=>[...(document.querySelector('[data-testid="preset-select"]')?.options||[])].some(o=>o.value===p),preset,{timeout:20000});
-  }catch(error){
-    const diagnostic=await page.evaluate(()=>{const s=document.querySelector('[data-testid="preset-select"]'),a=document.querySelector('[data-testid="app-shell"]'),c=document.querySelector('[data-testid="simulation-canvas"]');return{
-      url:location.href,model:a?.dataset.modelId,selectFound:!!s,options:[...(s?.options||[])].map(o=>({value:o.value,text:o.textContent})).slice(0,40),
-      canvasStateKeys:c?[...c.dataset.keys?.()||[]]:null,bodyText:document.body.innerText.slice(0,400)
-    };});
-    throw new Error(`Q01 target preset not registered: ${preset}; diagnostic=${JSON.stringify(diagnostic)}; ${error.message}`);
+  const picker=page.getByTestId('preset-select');
+  let openedForSetup=false;
+  if(!await picker.isVisible()){
+    const menu=page.getByTestId('tools-menu');
+    if(!await menu.isVisible())await page.getByTestId('btn-tools-menu').click();
+    const panelToggle=page.getByTestId('btn-tools-parameter-panel');
+    await panelToggle.waitFor({state:'visible'});
+    const wasOpen=await panelToggle.getAttribute('aria-expanded')==='true';
+    if(!wasOpen){await panelToggle.click();openedForSetup=true;}
+    await picker.waitFor({state:'visible'});
   }
-  return selectPreset(page,preset,force);
+  await selectPreset(page,preset,force);
+  if(openedForSetup){
+    await page.getByTestId('btn-close-parameter-panel').click();
+    await page.waitForFunction(()=>!document.querySelector('[data-testid="right-control-panel"]'));
+  }
+  return preset;
 }
 async function shot(page,name){
   const file=path.join(OUT,'images',name+'.png');
