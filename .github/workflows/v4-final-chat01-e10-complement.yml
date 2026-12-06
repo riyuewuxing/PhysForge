@@ -2,7 +2,7 @@ name: V4 final chat01 E10 authored Story complement
 on:
   push:
     branches: ['cloud/v4-final-chat01']
-    paths: ['.github/workflows/v4-final-chat01-e10-complement.yml','docs/final-parallel/chat01/e10-story-controls.mjs']
+    paths: ['.github/workflows/v4-final-chat01-e10-complement.yml']
 permissions:
   contents: read
   actions: read
@@ -34,7 +34,7 @@ jobs:
         with:
           name: chat01-e10-dist
           repository: riyuewuxing/PhysForge
-          run-id: 47671901034
+          run-id: 47673618276
           github-token: ${{ github.token }}
           path: apps/web/dist
       - uses: actions/download-artifact@v4
@@ -49,7 +49,7 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node docs/final-parallel/chat01/e10-story-controls.mjs ${{ matrix.mode }} ${{ matrix.theme }}
+          node docs/final-parallel/chat01/e10-story-r3-controls.mjs ${{ matrix.mode }} ${{ matrix.theme }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
