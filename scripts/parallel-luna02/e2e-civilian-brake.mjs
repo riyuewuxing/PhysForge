@@ -136,7 +136,6 @@ async function main() {
     basePath: BASE_PATH,
     scope: { modelId: MODEL_ID, presets: ALLOWED_PRESETS },
     cases: rows,
-    assertions: 8,
     externalRequests: externalRequests.length,
     browserErrors: browserErrors.length,
   }, null, 2));
