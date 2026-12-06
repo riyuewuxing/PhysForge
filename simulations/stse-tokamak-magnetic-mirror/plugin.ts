@@ -344,9 +344,9 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     label(55,params.mode==='magnetic-mirror'?'磁镜：轴向投影':'托卡马克：XY 投影',30);
     label(93,'线圈及室壁为位形示意 · 虚线为磁感线 · 实心点为粒子',22);
     label(130,'速度箭头为投影分量，不代表磁场方向',20);
-    label(686,'t = '+state.t.toFixed(3)+' s    |B| = '+obs.bMagT.toFixed(3)+' T    θ₀ = '+params.pitchAngleDeg+'°');
-    label(724,'v∥ = '+obs.vParallel.toFixed(3)+' m/s    v⊥ = '+obs.vPerp.toFixed(3)+' m/s');
-    label(762,'μ/m = '+obs.muCurrent.toExponential(3)+' J/(kg·T)    最大相对波动 = '+(100*obs.maxMuRelDev).toFixed(3)+'%');
+    label(686,'t = '+state.t.toFixed(3)+' s    |B| = '+obs.bMagT!.toFixed(3)+' T    θ₀ = '+params.pitchAngleDeg+'°');
+    label(724,'v∥ = '+obs.vParallel!.toFixed(3)+' m/s    v⊥ = '+obs.vPerp!.toFixed(3)+' m/s');
+    label(762,'μ/m = '+obs.muCurrent!.toExponential(3)+' J/(kg·T)    最大相对波动 = '+(100*obs.maxMuRelDev!).toFixed(3)+'%');
     label(800,fusionStatus(state,params),20);
     label(838,'单粒子磁约束模型；不代表真实等离子体或稳态聚变',20);
     const tl=world(28,28),br=world(1172,872);
