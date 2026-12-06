@@ -83,5 +83,36 @@
   "parallel": "Six Luna historical STOPPED, no redispatch; local processes not observed",
   "restrictions": "public repo only; no private Actions, local MCP, user device, main, deploy",
   "effectiveTime": "not sampled",
-  "next": "Q01 remaining E01 eight and E02 six, inspect existing C013 receipts and close actual missing gates; then Q03-Q06."
+  "next": "Q01 remaining E01 eight and E02 six, inspect existing C013 receipts and close actual missing gates; then Q03-Q06.",
+  "q01": {
+    "priorNativeArtifacts": [
+      {
+        "id": 15980470421,
+        "sha": "e83d3ad065aca9557eb5f0cb8ed5577665c82d31b3d4636f434516a52037b366",
+        "members": 42,
+        "svg": 8
+      },
+      {
+        "id": 15980111815,
+        "sha": "cf9113bb37c6189c2d59667629819164b4e580277dd853a3cc7216840449c7de",
+        "members": 32,
+        "svg": 6
+      }
+    ],
+    "all74MemberHashesAndCrc": "PASS",
+    "finding": "Old 720x440/820x500 exports use small labels, sparse state context; actual previews inspected, functional PASS not teaching quality.",
+    "e02Pending": {
+      "branch": "cloud/v4-c015-t01-e02-native-worksheet",
+      "source": "6f00e7146cde3a3d06a128941838ccaeabd28589",
+      "initialFailure": {
+        "run": 47658978815,
+        "source": "608c91079e8b0bb74da1cb4027f03e27a1ab90f6",
+        "cause": "four TS2345 number|undefined observables passed to formatter"
+      },
+      "repair": "derive typed capacitance, charge, drop height and velocity from state/metrics",
+      "run": 47659064060,
+      "status": "IN_PROGRESS_LAST_OBSERVED_NOT_ACCEPTED",
+      "scope": "Six outstanding exact stock native IR worksheets; preserve the two existing signed comparison families and nonstock legacy. Real uniform plate/gap/overlap, probe and oil-drop positions; signed readout rails, field direction, terminal context. New original browser audit and tests."
+    }
+  }
 }
