@@ -49,7 +49,7 @@ const checkSemantics=(preset,labels)=>{
   const all=labels.map(x=>x.text).join('\n');
   if(preset.startsWith('photoelectric-')){
     for(const need of ['I–U','10¹⁴ Hz','h/e','W₀','hν'])assert.ok(all.includes(need),preset+': missing photoelectric teaching label '+need);
-    assert.ok(/mA\\s*\\/\\s*V/.test(all),preset+': missing photoelectric current/voltage units');
+    assert.ok(/mA\s*\/\s*V/.test(all),preset+': missing photoelectric current/voltage units');
   }else{
     for(const need of ['pγ','p′γ','Eγ','Δλ'])assert.ok(all.includes(need),preset+': missing Compton teaching label '+need);
     assert.ok(all.includes('θ =')||all.includes('θ='),preset+': missing Compton teaching angle');
