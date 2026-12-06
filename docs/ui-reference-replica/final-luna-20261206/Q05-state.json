@@ -4,7 +4,7 @@
   "agent": "fixed-luna-Q05",
   "branch": "assist/v4-final-20261206-q05",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:49:15Z",
+  "updated_at_utc": "2026-12-06T05:51:00Z",
   "base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "product_sha_tested": null,
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -62,7 +62,7 @@
     "First N01 sodium workbench/speech screenshots, Export Studio SVG, print PDFs, layer toggle and camera roundtrip captured in failed-run artifacts; manual visual review not yet done"
   ],
   "remaining": [
-    "rerun exact scoped tests/build/browser after the one-line Q05 diagnostic syntax fix",
+    "rerun public exact tests/build/browser using event-payload public preflight (remove external unauthenticated GitHub API dependency)",
     "complete current-source captures and controls for all 13 assigned rows; record any real pointer/layout holds rather than aborting",
     "finalize A-G matrix, artifact/member hashes, visual manual-review holds and STOPPED completeness"
   ],
@@ -139,6 +139,16 @@
       "evidence": "Public Actions artifact 15972548749, 2,180,298 bytes, SHA256 10b17652eedffc702b0a815e071c8439283c1c988b2c77f22e5d5c31da7fd734; job log pinpoints scripts/final-luna-20261206/q05-audit.mjs:413 and SyntaxError: missing ) after argument list.",
       "correction": "Corrected only the Q05 script diagnostic expression; product source unchanged. Fresh runner execution required.",
       "provenance": "Preserved as harness failure; no browser evidence credited."
+    },
+    {
+      "run_id": 47614897015,
+      "source_sha": "89e9c118cb2707ae617dcf8c37f7638c413dbf5b",
+      "conclusion": "failure",
+      "failed_step": "Verify public repository and standard hosted Linux runner",
+      "product_build_and_browser": "NOT_RUN",
+      "evidence": "Public Actions job failed the optional anonymous GET /repos/riyuewuxing/PhysForge preflight with HTTP 403 before dependency install; no artifact was uploaded. The connected GitHub app independently confirmed the repository remains public (private=false); the run did not reach tests or browser.",
+      "correction": "The preflight no longer depends on an unauthenticated external REST request that can be rate-limited. It now reads GITHUB_EVENT_PATH and checks the push event repository.full_name/private plus GITHUB_REPOSITORY, RUNNER_OS and ref. The job-level public-only condition remains in place.",
+      "provenance": "Preserved as external preflight failure; no code/test/browser pass credited."
     }
   ]
 }

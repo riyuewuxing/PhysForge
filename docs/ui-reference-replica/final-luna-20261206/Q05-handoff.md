@@ -41,3 +41,7 @@ Public Actions run **47614297943**, source `5cf2640106050c46c758d3e359541cfc54ca
 
 ## Preserved red attempt 6
 Public Actions run **47614708972**, source `5377be571c14761dffb793020ed501a477c10bf8`, passed all seven test files (53 assertions), web typecheck, exact public web build, and N01 standalone build. The audit script failed to parse before Chromium launch because of a missing closing parenthesis in the newly added X02 hit-test diagnostic helper at line 413. Artifact **15972548749** (2,180,298 bytes; SHA256 `10b17652eedffc702b0a815e071c8439283c1c988b2c77f22e5d5c31da7fd734`) preserves the test/build outputs. This is a Q05 harness syntax error, not product code. I corrected the expression; browser audit must be rerun.
+
+
+## Preserved red attempt 7
+Public Actions run **47614897015**, source `89e9c118cb2707ae617dcf8c37f7638c413dbf5b`, failed at the public-runner preflight before dependency installation, test, or browser steps. The anonymous REST request to `GET /repos/riyuewuxing/PhysForge` returned HTTP 403; there is no workflow artifact for this run. The connected GitHub app independently confirms the repo remains public (`private=false`). This was a rate-limit/network dependency of the preflight, not a privacy change. I replaced the external request with checks against the push event payload (`repository.full_name`, `repository.private`) and the runner/ref environment; the job's public-only condition remains. Fresh public run required.

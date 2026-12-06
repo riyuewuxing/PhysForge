@@ -23,11 +23,12 @@ jobs:
       - name: Verify public repository and standard hosted Linux runner
         run: |
           node --input-type=module <<'JS'
-          const r=await fetch('https://api.github.com/repos/riyuewuxing/PhysForge',{headers:{Accept:'application/vnd.github+json'}});
-          const j=await r.json();
-          if(!r.ok||j.private!==false||(j.visibility&&j.visibility!=='public'))throw new Error(JSON.stringify({status:r.status,private:j.private,visibility:j.visibility}));
-          if(process.env.RUNNER_OS!=='Linux'||process.env.GITHUB_REF_NAME!=='assist/v4-final-20261206-q05')throw new Error('Unexpected runner/ref');
-          console.log(JSON.stringify({repository:j.full_name,private:j.private,visibility:j.visibility,runner:process.env.RUNNER_OS,ref:process.env.GITHUB_REF_NAME,sha:process.env.GITHUB_SHA}));
+          import fs from 'node:fs';
+          const event=JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
+          const j=event.repository;
+          if(!j||j.full_name!=='riyuewuxing/PhysForge'||j.private!==false)throw new Error(JSON.stringify({repository:j?.full_name,private:j?.private}));
+          if(process.env.GITHUB_REPOSITORY!=='riyuewuxing/PhysForge'||process.env.RUNNER_OS!=='Linux'||process.env.GITHUB_REF_NAME!=='assist/v4-final-20261206-q05')throw new Error('Unexpected repository/runner/ref');
+          console.log(JSON.stringify({repository:j.full_name,private:j.private,visibility:'public (push event payload)',runner:process.env.RUNNER_OS,ref:process.env.GITHUB_REF_NAME,sha:process.env.GITHUB_SHA}));
           JS
       - uses: pnpm/action-setup@v4
         with:
