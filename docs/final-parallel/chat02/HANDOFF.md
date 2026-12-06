@@ -1,10 +1,32 @@
-# Chat02 Turn 2 可恢复检查点（已收尾）
-- 授权边界不变：固定交接 acba4b8fd3f1a577b977931c44519d78164930d4，固定产品 1c5cc8c1af52b80a4991894d48f4083a08fdcf32；独立分支 cloud/v4-final-chat02。41项以 qualification.tsv 为准，railgun-capacitor-pulse 禁止领取，会话一模型禁止修改。
-- 当前 Web 验证产品 d244d253466f64122db63addaaaef29c20e833cb；全仓 typecheck、111/111 定向测试、Web build 通过，run 47669175497，dist artifact 15996520351，tree 8d6f1b47de2025e5910a704a52e9faa7166838ed1276bcf710ba6d69cf06f4b1。下载独立复算完整树哈希。后续 Web 未改，离线宿主单独修改 mirrorScope，离线 source bcbca6b0d5f3ff3061dedad5c099a32e2954d77e 通过 run 47669542635。不要混称全产品严格验收。
-- N01九、N02三：六尺寸双主题及生成分镜自动视觉 84/84（含2套分镜记录/尺寸），原生 SVG 12/12 局部门禁，控制12/12（实际图层像素、状态不变、相机缩放/复位），真实桌面及手机 file:// 功能。代表实图抽查而非全部人工签收。原始物理/拖拽证据见 t01-receipt.json；继承前核查依赖。
-- S01三：独立物理 oracle 保留；桌面/手机 file:// 动态事件、图层、复位6/6；在线风险视口14/18局部通过，手机3项及UHD托卡马克1项 HOLD；S01原生SVG 0/3有效采证（超时）。不得以观察脚本失败替代产品诊断。真实手机二维 HUD 被公式/控制条遮挡；UHD 包围盒与标题相交，需看实图。
-- 严格0/41；15项已积累定向证据、26未重新绑定；全部 HOLD。不要重复已有效验收工作，也不降低 A–G。
-- 下一 Turn 3：优先 S01 手机二维 HUD 实测可用区及 UHD 标题遮挡、原生导出正确渲染器选择、动态 Story 和在线 F；闭合 N01/N02 剩余人工实图/各门禁。之后 S02六、S03仅两民用再生制动、C01五、C02四、三套复合模型九。原始截图、SVG、报告、哈希与红历史集中 t02-receipt.json、REGRESSIONS.md。
-- 集成提醒：除 Turn1 共享 index.css 与 singlefile quantumSlice guard，本轮新增 SimulationStage.tsx N01/N02 专属分镜/取景 guard 和 singlefile mirrorScope 专属图层/同帧观测量。三方最小合并并验精确集成产物，不直接合并会话一、不改其他模型。审计CI/文档与产品补丁分离。
-- 用户明确要求收尾。六Luna先前 STOPPED，未重派；会话一独立，未重新观测。所有本轮已知 Actions 终态（成功或失败），无私库 Actions、local MCP、main、部署、强推、用户设备操作。无 Chat 后台施工，有效工时未采样。
-- 本轮证据检查点 4c40da0cc4015dc868b35633692ad0e92019183b；本交接文档随后单独提交。原始浏览器产物保留14天至12月20日，及时归档。
+# Chat02 Turn 3 可恢复检查点（未收尾）
+- 固定授权：交接 acba4b8fd3f1a577b977931c44519d78164930d4，产品 1c5cc8c1af52b80a4991894d48f4083a08fdcf32；分支 cloud/v4-final-chat02；41项，以 qualification.tsv 为准；只允许会话二，排除 railgun-capacitor-pulse，仅民用再生制动两个预设。
+- 最近完成的精确产品 b747ca034d63ecd897777dac9ffad664b3d38f0f，run47676243551，251/251 定向测试（20个实际非空测试文件）、全仓 typecheck、Web build；9/10 jobs。tree e67e6ff7be6f7f8ad2f14fff3ed95df46632a956efcbf0b87e0fcedd10604d35。下载10个证据ZIP独立验证CRC和服务端摘要，299个报告成员SHA全部相符。dist artifact 15999066464；构建产物树由各实际浏览器脚本复算。全部具体ID和摘要见 t03-receipt.json。
+- N01/N02：上一候选198b8a0e的三尺寸风险矩阵42/42，S01动态分镜12/12；232张截图哈希；本批N01/N02手机14/14记录、在线控制12/12，实际Rutherford 3秒完整时间线及晚态SVG，桌面/手机离线真实用例通过。旧FHD/QHD/UHD实际N01最小PPM184.598/256.334/399.573均>142.857新偏移触发阈值，旧大屏取景证据可以按差异复用，不重复跑。N02 portrait guard只针对宽<=500高>=300且高>=.85宽。仍需逐预设原图/物理锚点与A–G严格核销，不能直接将 scoped PASS 计为 strict。
+- S01：6尺寸风险18/18，原生初/晚6/6，手机独立停靠修复，手机/HD原厂动态Story双主题、退出恢复实际通过；独立oracle和离线6条事件保存。在线所有必要图层、相机、实际拖动/单步仍待明确绑定。
+- C01五、C02四、R01三、R02三、S03两、S02六的定向物理审计已有成功证据；S03仅两民用预设。R03先修TDSE和Lorentz式子后仍出现lorentz-twin宽260>218，已按等价微分积分两行修正 b8f3b4a39ca991f88fb142fd519ea53de991b06c；不能提前宣布复验通过。
+- 当前 0/41 strict HOLD；38行有关联成功的本施工线定向物理证据（不是逐行A-G签收）；R03三行部分通过待修复复验。其余26行视觉及原生和离线主要缺口正在采证。已启动公开仓 run47677015183（六尺寸双主题工作台/直讲、原生初态、R03修复复验），run47677189831（七组真实文件桌面/手机）；查询状态如下：
+- build: completed/success
+- visual (uhd): in_progress/pending
+- visual (fhd): in_progress/pending
+- visual (compact): completed/success
+- visual (phone): in_progress/pending
+- visual (native-c01): completed/success
+- visual (native-r03): completed/success
+- visual (native-r01): completed/success
+- visual (qhd): in_progress/pending
+- visual (native-c02): completed/success
+- visual (native-r02): completed/success
+- visual (native-s03): completed/success
+- visual (native-s02): completed/success
+- visual (r03-repair): completed/success
+- visual (hd): in_progress/pending
+- offline (s03): completed/success
+- offline (r01): completed/success
+- offline (r02): in_progress/pending
+- offline (c01): completed/success
+- offline (c02): completed/success
+- offline (r03): in_progress/pending
+- offline (s02): completed/success
+- 下一个可执行步骤：收取当前两运行的真实产物，校验ZIP与报告SHA、读红项；定位模型特定实际遮挡/公式/原生标签/离线状态问题，修复并复验。补适用Story、晚态SVG、真实F交互；原图复核及逐条独立科学验收后才签A–G。不要重复已有证据；红历史保留。先核销 N01/N02 和 S01 15项中已足证的单元，再其余26项。审计脚本与产品改动分离，集成仅按最小差异合并，禁止替其他会话签收。
+- 当前仅公开仓Actions，未使用私库、local MCP、用户设备、main、部署、强推、跨会话合并或新Luna；会话一状态未重新观测。无 Chat 后台施工；公开仓 Actions 是已启动的独立CI，等待下一次实际观测。有效工时未采样，不虚构。
+- 本轮已知证据持久化 1630eae9cc2afb5f1e0a6ca8cf9228c66c412841；本交接随后提交。运行产物保留14天，需及时归档。
