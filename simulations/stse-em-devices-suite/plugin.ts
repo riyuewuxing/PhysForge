@@ -488,7 +488,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     if(state.cyclotron){
       const history=cyclotronHistory(params,state.cyclotron);
       for(const arc of history)primitives.push({kind:'trajectory',points:arc.points.map(v=>deviceDiagramPoint(v.x,v.y)),strokeWidth:0.6});
-      if(history.length)primitives.push({kind:'text',x:-0.25,y:-1.08,text:'细线：抽样历史圆弧；粗线：最近实际轨迹',align:'middle',svgFontSize:14});
+      if(history.length)primitives.push({kind:'text',x:-0.25,y:-1.08,text:'细线：抽样历史圆弧；粗线：最近实际轨迹',align:'middle',svgFontSize:16});
     }
     primitives.push({kind:'trajectory',points:state.trail.slice(-121).map(p=>deviceDiagramPoint(p.x,p.y)),strokeWidth:1.5});
     if(state.cyclotron){
