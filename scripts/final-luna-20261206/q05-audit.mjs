@@ -410,7 +410,7 @@ async function runX02Phone(browser,origin,rows){
         const point=[rect.x+before[handle].x,rect.y+before[handle].y];
         const probe=await page.evaluate(([x,y])=>{
           const e=document.elementFromPoint(x,y),canvas=document.querySelector('[data-testid="simulation-canvas"]');
-          return {hit:Boolean(e&&canvas&&(e===canvas||canvas.contains(e)),actual:e?{tag:e.tagName,testid:e.getAttribute('data-testid'),className:String(e.className).slice(0,160)}:null,
+          return {hit:Boolean(e&&canvas&&(e===canvas||canvas.contains(e))),actual:e?{tag:e.tagName,testid:e.getAttribute('data-testid'),className:String(e.className).slice(0,160)}:null,
             canvasRect:canvas?(()=>{const r=canvas.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};})():null};
         },point);
         if(!probe.hit){

@@ -4,7 +4,7 @@
   "agent": "fixed-luna-Q05",
   "branch": "assist/v4-final-20261206-q05",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:46:10Z",
+  "updated_at_utc": "2026-12-06T05:49:15Z",
   "base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "product_sha_tested": null,
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -62,9 +62,9 @@
     "First N01 sodium workbench/speech screenshots, Export Studio SVG, print PDFs, layer toggle and camera roundtrip captured in failed-run artifacts; manual visual review not yet done"
   ],
   "remaining": [
-    "complete robust real pointer target handling/diagnostic and rerun exact browser audit",
-    "capture all 13 unique rows for required current-source views, controls, SVG/print/file:// evidence",
-    "finalize per-row A-G dispositions and evidence/member hashes; preserve any true layout/interaction/manual-review holds"
+    "rerun exact scoped tests/build/browser after the one-line Q05 diagnostic syntax fix",
+    "complete current-source captures and controls for all 13 assigned rows; record any real pointer/layout holds rather than aborting",
+    "finalize A-G matrix, artifact/member hashes, visual manual-review holds and STOPPED completeness"
   ],
   "holds": [],
   "all_assigned_tasks_done": false,
@@ -128,6 +128,17 @@
       "evidence": "Public Actions artifact 15972961839, 4,540,399 bytes, SHA256 01e83d116182295ddd2b78186f3f78d429f08bf7fb5d1e2eb62bfbcaea090c3d; job log records `pointer misses actual param-slider-intensityRel` before drag.",
       "correction": "The Q05 script over-aborted on a single computed hit test. It now scans visible slider coordinates; if the real input remains unhit it will preserve a full-page diagnostic and mark gate F HOLD, then continue the fixed row matrix rather than abort. No product code was changed.",
       "provenance": "Preserved as failed attempt; partial artifacts are diagnostics only, no final A–G pass credited."
+    },
+    {
+      "run_id": 47614708972,
+      "source_sha": "5377be571c14761dffb793020ed501a477c10bf8",
+      "conclusion": "failure",
+      "failed_step": "Run exact-source browser/layout/control/SVG/file URL audit",
+      "product_build_and_browser": "targeted_tests_typecheck_web_build_standalone_build=PASS; browser audit did not start",
+      "test_summary": "All seven targeted test files/53 assertions passed; public web typecheck, exact build and standalone N01 build passed. Node rejected the Q05 audit script before browser launch due to a missing closing parenthesis in the newly added X02 pointer diagnostic helper.",
+      "evidence": "Public Actions artifact 15972548749, 2,180,298 bytes, SHA256 10b17652eedffc702b0a815e071c8439283c1c988b2c77f22e5d5c31da7fd734; job log pinpoints scripts/final-luna-20261206/q05-audit.mjs:413 and SyntaxError: missing ) after argument list.",
+      "correction": "Corrected only the Q05 script diagnostic expression; product source unchanged. Fresh runner execution required.",
+      "provenance": "Preserved as harness failure; no browser evidence credited."
     }
   ]
 }
