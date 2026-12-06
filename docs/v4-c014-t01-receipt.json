@@ -1,7 +1,7 @@
 {
   "session": "014",
   "turn": 1,
-  "status": "IN_PROGRESS_SCOPED_CONTINUOUS_VERIFIED",
+  "status": "SCOPED_REPAIR_INTEGRATED_VERIFIED",
   "date": "2026-12-06",
   "verifiedProduct": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
   "strict": {
@@ -63,8 +63,28 @@
       "candidate": "56cf154ddd21165d5545f58292a6bbfea9cf48bf",
       "productCommit": "ab57cf3058ed9feadee1f584d3f806f019b0ba31",
       "run": 47642091040,
-      "status": "build success, browser jobs in progress at checkpoint",
-      "scope": "Neutral moving follow readout ahead of trail; actual trail-segment/glyph rectangle intersection assertions; other seven E06 stock cases regression."
+      "status": "3/3 success, 18/18 tests, independent original review",
+      "scope": "Neutral moving follow readout ahead of trail; actual trail-segment/glyph rectangle intersection assertions; other seven E06 stock cases regression.",
+      "tests": 18,
+      "samples": 632,
+      "images": 60,
+      "distArtifact": 15984537101,
+      "distSha256": "e35612b300e37d2439f432cef82d1b6cc795f0837403fc216d85bf5e945273ce",
+      "artifacts": [
+        {
+          "id": 15984791287,
+          "sha256": "454160ea1ca465ab480eaaba2e54cfd77b22da48964db1c8af84047e99df9b10"
+        },
+        {
+          "id": 15984034636,
+          "sha256": "dce2b7ead36065249955d7fc82e4c7c6f919ca62d3b4adcbcc8c3ecf5768f864"
+        },
+        {
+          "id": 15984347963,
+          "sha256": "618798860289d6f888cf496a0f0dae73c069470b7e11e161b07cadede7b5dc23"
+        }
+      ],
+      "visual": "actual four neutral late classroom originals, both themes and viewports, now clear"
     },
     {
       "model": "E05",
@@ -72,12 +92,108 @@
       "candidate": "ee5a44fcae9c0208f8d193153af3497ca3b231a2",
       "productCommit": "8138ab1102d8ff6483633c5442512769f68307e5",
       "run": 47642259668,
-      "status": "in progress at checkpoint",
-      "scope": "Two scalar header rows outside physical rotor and load; actual circle/glyph clearance, preserve full numeric readouts, both themes."
+      "status": "3/3 success, 16/16 tests, independent original review",
+      "scope": "Two scalar header rows outside physical rotor and load; actual circle/glyph clearance, preserve full numeric readouts, both themes.",
+      "tests": 16,
+      "samples": 186,
+      "images": 48,
+      "distArtifact": 15984398031,
+      "distSha256": "7f4df6502a8c8c633c5ce955b136ba650f393ea2efe0ee0103f83c108171f25e",
+      "artifacts": [
+        {
+          "id": 15984637279,
+          "sha256": "385768797e3db4789a343373a5506d4c110d9d907b38b8d5e8ccdc632cdbb0eb"
+        },
+        {
+          "id": 15984448154,
+          "sha256": "285bfad1db38b8a6507876a691582c3295ee3ea95f1508f0a916989ec74c0de8"
+        },
+        {
+          "id": 15984154312,
+          "sha256": "85714f3ef518fd42f36b8bf564ddadbfdf1a4db581db9add9b345c9ff437fa39"
+        }
+      ],
+      "visual": "actual desktop/mobile dual-theme 4-rotor classroom contact sheets reviewed; dedicated header clear, not full B"
     }
   ],
-  "next": "Check both existing public runs to terminal state, independently verify ZIP/image hashes and actual screenshots, repair only observed failure. Integrate two model-local patches on common product base after both verified, then remaining Q01/Q02 A-G closure, without repeating equivalent coverage.",
+  "next": "Use 256efd58 integrated candidate, not audit branch. Finalize Q02 per-preset A–G evidence closure with current visual high-risk compact/large/Story and retained equivalent late-state SVG/interaction proofs, without repeating existing independent physics; then Q01 and Q03–Q06 remaining authorized gates.",
   "parallel": "Six Luna previously confirmed STOPPED; no redelegation; actual local processes not observed.",
   "safety": "Only public PhysForge standard Actions, no user device, no private Actions, main/deploy untouched.",
-  "effectiveTime": "not sampled; do not estimate"
+  "effectiveTime": "not sampled; do not estimate",
+  "integration": {
+    "branch": "cloud/v4-c014-t01-q02-label-integration",
+    "source": "256efd5829f67937ad570ab9ea46f18f039eda13",
+    "base": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
+    "run": 47642787801,
+    "jobs": "5/5 completed success",
+    "tests": 34,
+    "testFiles": 7,
+    "webSamples": 821,
+    "webImages": 108,
+    "offlineCases": 30,
+    "offlineImages": 30,
+    "errors": 0,
+    "external": 0,
+    "entryGzipBytes": 335106,
+    "distArtifact": 15984299469,
+    "distSha256": "c7376403c3f2d1997e46924dc6f22c3ec760da209a969a0d690fb93b92422c07",
+    "indexSha256": "098b1aaffc11e401d8a07cd1628dd8137e777320e68040a0c92e1a1744d53bf9",
+    "htmlArtifact": 15984538457,
+    "html": [
+      {
+        "model": "em-eddy-vortex-field",
+        "sha256": "8c3d934f5f3b04b0ac05a9f760eacf5267165437f7e76b4b3ada5b31d53642b1"
+      },
+      {
+        "model": "em-wireframe-rotation",
+        "sha256": "adf276891e9f9b6c7a76ffaa54abdb2a52d12438c15ddce81a3f8d2696225bfe"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15984633501,
+        "sha256": "cfc191577c65cd3aa60b6e57e1c97c18b725868213c9aaf9dde6a3eeb27a3c29"
+      },
+      {
+        "id": 15984064187,
+        "sha256": "baacf5b51479a0e71ca116acbf9b06a134029e558a7d62c0635c42afebfcfece"
+      },
+      {
+        "id": 15984578790,
+        "sha256": "dad26943d8e4a5767836e93b07784ce18c01b2572e7fb1140e638f61f8742d87"
+      },
+      {
+        "id": 15984957047,
+        "sha256": "830911535eb7f8e8f98e293d4fc661e36dd299788cdc57a8746fd369ba1584d2"
+      },
+      {
+        "id": 15984538436,
+        "sha256": "b132aa34735f2f611dafa0a025819d6d03fd9ab8f15e14231cd7440a0448165f"
+      }
+    ],
+    "limitations": "First phone offline captures parameter overlay open; functional/Canvas geometry only, not uncovered visual. Corrected by exact same HTML below."
+  },
+  "cleanOffline": {
+    "branch": "cloud/v4-c014-t01-q02-offline-clean",
+    "audit": "05c736ee9a662c6fb75e7dff520944fb468b69e3",
+    "source": "256efd5829f67937ad570ab9ea46f18f039eda13",
+    "run": 47643169301,
+    "status": "1/1 completed success",
+    "artifact": 15984054574,
+    "sha256": "f8373c5dc2e297cfd8c91b1eec3c55eafb3d3cf64635617d2076b8cdab1a1b4d",
+    "images": 15,
+    "rows": 15,
+    "uncoveredCanvasProbeHits": 135,
+    "crc": "PASS",
+    "manifest": "all checked",
+    "errors": 0,
+    "httpRequests": 0,
+    "actualOriginals": "phone clean neutral late t=9.0625 and rotating rod, both directly viewed; no overlay or reported glyph crossing",
+    "htmlUnchanged": true
+  },
+  "latestVerifiedCandidate": "256efd5829f67937ad570ab9ea46f18f039eda13",
+  "imageHashesVerified": 381,
+  "sampleCount": 2891,
+  "countSemantics": "Images and samples include separate candidates and repeat regression, not distinct presets or encoded full video frames.",
+  "stopReason": "Turn1 scoped continuous-motion evidence and observed E05/E06 label defects repaired, independently verified, integrated and actual clean phone standalone proof complete. Global strict acceptance remains open. All five runs recorded here complete; no Chat background task."
 }
