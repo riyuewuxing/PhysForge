@@ -43,7 +43,7 @@ const plan=[
     {preset,w:390,h:844,dpr:2,kind:'phone'}
   ])
 ];
-const initInstrumentation='(()=>{const proto=CanvasRenderingContext2D.prototype;const fill=proto.fillText,stroke=proto.stroke;const box=(ctx,text,x,y)=>{const c=ctx.canvas;if(!c||c.getAttribute("data-testid")!=="simulation-canvas")return;const r=c.getBoundingClientRect(),t=ctx.getTransform(),m=ctx.measureText(String(text));if(!c.width||!c.height)return;const sx=t.a*r.width/c.width,sy=t.d*r.height/c.height;const px=(t.a*x+t.c*y+t.e)*r.width/c.width;const py=(t.b*x+t.d*y+t.f)*r.height/c.height;const left=px-(m.actualBoundingBoxLeft||0)*sx;const right=px+(m.actualBoundingBoxRight||m.width||0)*sx;const top=py-(m.actualBoundingBoxAscent||0)*sy;const bottom=py+(m.actualBoundingBoxDescent||0)*sy;const row={text:String(text),font:ctx.font,fontPx:Number((ctx.font.match(/([0-9]+(?:\\.[0-9]+)?)px/)||[])[1]||0),x:Number(px.toFixed(3)),y:Number(py.toFixed(3)),left:Number(left.toFixed(3)),right:Number(right.toFixed(3)),top:Number(top.toFixed(3)),bottom:Number(bottom.toFixed(3)),align:ctx.textAlign,color:String(ctx.fillStyle)};const key=[row.text,row.font,row.x,row.y,row.color].join("|");const rows=window.__p03N01Ink||(window.__p03N01Ink=[]);if(!rows.some(q=>q.key===key))rows.push({...row,key});};proto.fillText=function(text,x,y,...rest){box(this,text,x,y);return fill.call(this,text,x,y,...rest);};proto.stroke=function(...args){const c=this.canvas;if(c&&c.getAttribute("data-testid")==="simulation-canvas"){const rows=window.__p03N01Stroke||(window.__p03N01Stroke=[]);const value=Number(this.lineWidth);if(Number.isFinite(value)&&!rows.includes(value))rows.push(value);}return stroke.apply(this,args);};})();';
+const initInstrumentation='(()=>{const proto=CanvasRenderingContext2D.prototype;const fill=proto.fillText,stroke=proto.stroke;const box=(ctx,text,x,y)=>{const c=ctx.canvas;if(!c||c.getAttribute("data-testid")!=="simulation-canvas")return;const r=c.getBoundingClientRect(),t=ctx.getTransform(),m=ctx.measureText(String(text));if(!c.width||!c.height)return;const sx=t.a*r.width/c.width,sy=t.d*r.height/c.height;const px=r.x+(t.a*x+t.c*y+t.e)*r.width/c.width;const py=r.y+(t.b*x+t.d*y+t.f)*r.height/c.height;const left=px-(m.actualBoundingBoxLeft||0)*sx;const right=px+(m.actualBoundingBoxRight||m.width||0)*sx;const top=py-(m.actualBoundingBoxAscent||0)*sy;const bottom=py+(m.actualBoundingBoxDescent||0)*sy;const row={text:String(text),font:ctx.font,fontPx:Number((ctx.font.match(/([0-9]+(?:\\.[0-9]+)?)px/)||[])[1]||0),x:Number(px.toFixed(3)),y:Number(py.toFixed(3)),left:Number(left.toFixed(3)),right:Number(right.toFixed(3)),top:Number(top.toFixed(3)),bottom:Number(bottom.toFixed(3)),align:ctx.textAlign,color:String(ctx.fillStyle)};const key=[row.text,row.font,row.x,row.y,row.color].join("|");const rows=window.__p03N01Ink||(window.__p03N01Ink=[]);if(!rows.some(q=>q.key===key))rows.push({...row,key});};proto.fillText=function(text,x,y,...rest){box(this,text,x,y);return fill.call(this,text,x,y,...rest);};proto.stroke=function(...args){const c=this.canvas;if(c&&c.getAttribute("data-testid")==="simulation-canvas"){const rows=window.__p03N01Stroke||(window.__p03N01Stroke=[]);const value=Number(this.lineWidth);if(Number.isFinite(value)&&!rows.includes(value))rows.push(value);}return stroke.apply(this,args);};})();';
 const labelsOf=r=>r.labels.map(v=>[v.text,v.x,v.y].join('\u0000')).sort();
 const checkSemantics=(preset,labels)=>{
   const all=labels.map(x=>x.text).join('\n');
@@ -84,6 +84,8 @@ async function forceCanvasRedraw(page,item){
   // viewport used for screenshots.
   await page.setViewportSize({width:item.w+1,height:item.h});
   await settle(page);
+  // Retain only the final exact-size render, not the transient +1px frame.
+  await page.evaluate(()=>{window.__p03N01Ink=[];window.__p03N01Stroke=[];});
   await page.setViewportSize({width:item.w,height:item.h});
   await settle(page);
   const dimensions=await page.evaluate(()=>({width:innerWidth,height:innerHeight}));
@@ -137,13 +139,28 @@ async function run(){
         await page.addInitScript(initInstrumentation);
         await page.goto(url.href,{waitUntil:'domcontentloaded'});
         await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='modern-photoelectric-compton');
-        await page.locator('[data-testid="preset-select"]').waitFor({state:'attached'});
+        let openedMobileInspector=false;
+        const presetSelect=page.locator('[data-testid="preset-select"]');
+        if(await presetSelect.count()===0){
+          // Portrait workbench keeps the right inspector unmounted until the
+          // user opens it from the tools menu. Use that real UI path to choose
+          // the stock case, then close the inspector before measuring the
+          // full-width phone canvas.
+          await page.getByTestId('btn-tools-menu').click();
+          await page.getByTestId('btn-tools-parameter-panel').click();
+          await presetSelect.waitFor({state:'attached'});
+          openedMobileInspector=true;
+        }else await presetSelect.waitFor({state:'attached'});
         // Discard first-route paint from the application's prior/default scene.
         // selectPreset + an exact-size viewport round-trip then records only this
         // stock preset at the requested CSS viewport.
         await page.evaluate(()=>{window.__p03N01Ink=[];window.__p03N01Stroke=[];});
         await selectPreset(page,item.preset,true);
         assert.equal(await page.getByTestId('preset-select').inputValue(),item.preset);
+        if(openedMobileInspector){
+          await page.getByTestId('btn-close-parameter-panel').click();
+          await page.waitForFunction(()=>!document.querySelector('[data-testid="right-control-panel"]'));
+        }
         await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]');return !!c&&c.width>0&&c.height>0&&c.getBoundingClientRect().width>0;});
         await settle(page);
         // Reset and redraw the real target scene before reading its canvas
