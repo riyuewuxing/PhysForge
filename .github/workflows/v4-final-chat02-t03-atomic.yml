@@ -1,4 +1,4 @@
-name: V4 final chat02 T03 atomic portrait and marker recheck
+name: V4 final chat02 T03 atomic and S01 stock Story repair
 on:
   push:
     branches: ['cloud/v4-final-chat02']
@@ -61,7 +61,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [phone, compact, hd]
+        size: [phone, compact, hd, story-phone, story-hd]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,13 +93,15 @@ jobs:
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/chat02/t03-atomic.mjs
-          node docs/final-parallel/chat02/t03-atomic.mjs '${{ matrix.size }}'
+          size='${{ matrix.size }}'
+          if [[ "$size" = story-* ]]; then node docs/final-parallel/chat02/t03-story.mjs "${size#story-}"; else node docs/final-parallel/chat02/t03-atomic.mjs "$size"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: chat02-t03-atomic-${{ matrix.size }}
           path: |
             artifacts/chat02-t03-atomic-${{ matrix.size }}/
+            artifacts/chat02-t03-story-*/
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
