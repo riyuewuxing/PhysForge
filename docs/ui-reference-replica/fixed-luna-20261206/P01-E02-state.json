@@ -1,0 +1,282 @@
+{
+  "schema": "physforge.fixed-luna-task-state/v1",
+  "task_id": "P01-E02",
+  "status": "STOPPED",
+  "all_assigned_tasks_done": true,
+  "scoped_result": "PASS_SCOPED",
+  "strict_acceptance_signed": false,
+  "hold": null,
+  "repository": "riyuewuxing/PhysForge",
+  "branch": "assist/v4-fixed-20261206-p01-e02",
+  "authorization": {
+    "task_brief_path": "docs/ui-reference-replica/DOT_FIXED_LUNA_BATCH_01_20261206.md",
+    "task_brief_sha": "f12bec3e3d9c2e734b5aa605e33096075c3e74f3",
+    "isolated_product_base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+    "old_evidence_ref": "f7d9e25de0570094e674b6ae2f20bcf3928c075e",
+    "old_artifacts": [
+      {
+        "run_id": 47540248473,
+        "artifact_id": 15941470824,
+        "sha256": "3a6a661bc72d614b7dc813f910c6fce8159e9cbd7feb33bd9d1c1fdd45630582",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47540248473/artifacts/15941470824"
+      },
+      {
+        "run_id": 47540248473,
+        "artifact_id": 15941208060,
+        "sha256": "6221efaed1352fc7b7912a99b0c0b1c8384a390b430077670f24aa87eb4e3100",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47540248473/artifacts/15941208060"
+      },
+      {
+        "run_id": 47540846250,
+        "artifact_id": 15940709162,
+        "sha256": "ccdcc8e8283a7e8e54eee86ae5177b48a02e805e0866460c40ab91c4e596deb6",
+        "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47540846250/artifacts/15940709162"
+      }
+    ]
+  },
+  "source_shas": {
+    "product_patch_commit_sha": "4b132b7675913ac6bfb3e74bf3aaaea149bd0127",
+    "tested_source_sha": "219d0c9f3148e56ae2e2dfd29dcfe5e0c090f359",
+    "audit_source_sha": "219d0c9f3148e56ae2e2dfd29dcfe5e0c090f359"
+  },
+  "product_files": [
+    "simulations/em-capacitor-millikan/layout.ts",
+    "simulations/em-capacitor-millikan/plugin.ts",
+    "simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts"
+  ],
+  "audit_files": [
+    ".github/workflows/v4-fixed-p01-e02.yml",
+    "scripts/v4-fixed-p01-e02.mjs",
+    "docs/ui-reference-replica/FIXED_P01_E02_20261206.md",
+    "docs/ui-reference-replica/fixed-luna-20261206/P01-E02-state.json",
+    "docs/ui-reference-replica/fixed-luna-20261206/P01-E02-handoff.md"
+  ],
+  "correction_summary": {
+    "compact_canvas": "For a short landscape canvas (<=760x260 CSS px), locally reduce two-row annotation spacing and compact row clearance without shrinking the existing type; keep the world spacing, d, values, units, charge, field, and electrical state unchanged.",
+    "phone_glyphs": "Only at narrow portrait aspect, flip the sign glyph's outward offset relative to each plate so the true upper/lower plates carry readable signs in physical order. Keep charge sign and field direction unchanged."
+  },
+  "checks": {
+    "runner": "public GitHub Actions ubuntu-latest; standard Chromium; no private/local runner",
+    "run_id": 47608702603,
+    "job_id": 145953161942,
+    "browser": "158.0.8127.88",
+    "workflow_conclusion": "success",
+    "owned_surface_typescript": "PASS",
+    "direct_tests": {
+      "files": [
+        "closed-voltage-presentation.test.ts",
+        "distance-study-presentation.test.ts",
+        "engine.test.ts",
+        "parallel-luna-formulas.test.ts"
+      ],
+      "test_files_passed": 4,
+      "tests_passed": 19
+    },
+    "web_build": "PASS: pnpm --filter @physforge/web build",
+    "browser_result": "PASS_SCOPED"
+  },
+  "offline_double_gap": {
+    "viewport_css": [
+      1024,
+      571
+    ],
+    "file_protocol": "file:",
+    "navigator_on_line": false,
+    "external_http_requests": 0,
+    "rendered_canvas_css_and_backing": [
+      684,
+      220
+    ],
+    "measured_caption": "正对 400 cm² · εr=1",
+    "actual_canvas_ink_bbox_css": [
+      231.43926826483363,
+      61.57812500871863,
+      344.28008857733363,
+      74.57812500871863
+    ],
+    "canvas_all_text_and_glyph_ink_inside": true,
+    "all_14_geometry_boxes_inside_safe_rect": true,
+    "old_red": "Prior actual caption box y=-13.9825..0.0175; settled corrected box y=61.5781..74.5781.",
+    "step": "One real single-step produced t=1/60 s; distance 40mm, open-const-q, voltage 400V, charge 3.5416751251200003nC, fieldEy -9999.999999999998V/m and voltage/potential observables preserved.",
+    "reset_exact": true,
+    "layer_controls": {
+      "plates_hidden_then_restored": true,
+      "electrometer_hidden_then_restored": true,
+      "physical_state_unchanged": true
+    },
+    "standalone_safe_rect_css": [
+      26,
+      28,
+      658,
+      192
+    ]
+  },
+  "phone_polarity": {
+    "viewport_css_dpr": [
+      390,
+      844,
+      2
+    ],
+    "preset": "closed-switch-const-u",
+    "theme": "projector",
+    "initial_state": {
+      "t": 0,
+      "sourceVoltageU0": 200,
+      "voltageV": 200,
+      "fieldEy": -12500,
+      "chargeNC": 9.407574551100002,
+      "switchMode": "closed-const-u",
+      "groundMode": "bottom"
+    },
+    "actual_canvas_glyphs": {
+      "positive_count": 6,
+      "negative_count": 6,
+      "max_positive_y_css": 324.0352,
+      "min_negative_y_css": 431.9648,
+      "outward_order_passed": true
+    },
+    "one_step_exact_reset": true
+  },
+  "adjacent_branch_checks": [
+    {
+      "preset": "millikan-oil-drop-balance",
+      "mode": "phone projector; oil-drop-enabled static equilibrium",
+      "fieldEy_Vm": -10000,
+      "capacitor_charge_nC": 3.5416751251200003,
+      "actual_signs": {
+        "positive_count": 6,
+        "negative_count": 6,
+        "max_positive_y_css": 312.544,
+        "min_negative_y_css": 443.456,
+        "physical_order_passed": true
+      },
+      "real_one_step": {
+        "t_s": 0.016666666666666666,
+        "drop_height_mm": 10,
+        "drop_velocity_mm_s": 0
+      },
+      "reset_exact": true
+    },
+    {
+      "preset": "top-plate-grounded-potential",
+      "mode": "phone projector; oil-drop-disabled static-potential branch",
+      "fieldEy_Vm": -9999.999999999998,
+      "capacitor_charge_nC": 3.5416751251200003,
+      "actual_signs": {
+        "positive_count": 6,
+        "negative_count": 6,
+        "max_positive_y_css": 301.0528,
+        "min_negative_y_css": 454.9472,
+        "physical_order_passed": true
+      },
+      "real_one_step_and_exact_reset": true
+    }
+  ],
+  "desktop_and_export": {
+    "viewports": [
+      [
+        1024,
+        571
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "projector_theme": true,
+    "external_http_requests": 0,
+    "svg": {
+      "parsed": true,
+      "viewBox": "0 0 820 500",
+      "text_count": 4,
+      "line_count": 8,
+      "primitive_count": 15
+    }
+  },
+  "failed_or_superseded_attempts": [
+    {
+      "run_id": 47606792839,
+      "classification": "audit captured a bootstrap 300x150 canvas paint rather than the settled 684x220 canvas; exact-size current-canvas observation added; no product regression established by this run."
+    },
+    {
+      "run_id": 47607316021,
+      "classification": "browser audit clicked an already-expanded desktop parameter panel closed before checking layer controls; aria-expanded guarded."
+    },
+    {
+      "run_id": 47607552363,
+      "classification": "paint observer omitted meter text, so meter-restore assertion was invalid; observer filter extended."
+    },
+    {
+      "run_id": 47607783733,
+      "classification": "oil-drop audit expected null where the exposed observable encodes no contact as 0; assertion corrected to actual serialized state."
+    },
+    {
+      "run_id": 47607928598,
+      "classification": "oil-drop-disabled static preset omits terminal observable; assertion corrected to undefined."
+    }
+  ],
+  "final_artifact": {
+    "run_id": 47608702603,
+    "run_url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47608702603",
+    "artifact_id": 15970925066,
+    "artifact_name": "physforge-fixed-p01-e02-219d0c9f3148e56ae2e2dfd29dcfe5e0c090f359",
+    "artifact_url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47608702603/artifacts/15970925066",
+    "archive_bytes": 3508180,
+    "archive_sha256": "c8d92de45fe4a678f60d78ddeb5ca3f591d71f9ff7dbd664566dd0bca54993f2",
+    "expires_at": "2026-12-20T04:33:52Z",
+    "report_json_sha256": "e451b6fbe396022af10b7db1434b52d7df1f8cb2430b3bbccd383aa8f13b6b3a",
+    "sha256sums_file_sha256": "9e9c7bcb60821dd57e93de866096126715f56d04fc18629e3c1e3e5765cd1a6e",
+    "members": [
+      {
+        "path": "web-double-gap-1024x571.png",
+        "sha256": "1d8c1f88ef64d7926698d73f095fc628414ef83173c4d08a580c90878acf2ec3"
+      },
+      {
+        "path": "double-gap-offline-1024x571-step.png",
+        "sha256": "1f3b89b517aa0b3669d568c324a2ab18ceb4b0e2f24e50a80b4664483b6d6a29"
+      },
+      {
+        "path": "web-double-gap-1280x720.png",
+        "sha256": "3f4f8319936d11f56936a238a6070ef87aa7bdf5cb9573912b78db9bebe210a1"
+      },
+      {
+        "path": "phone-adjacent-top-plate-grounded-potential.png",
+        "sha256": "4724ea565a3e024d434a268a132b7fd767c823a00caefd40f22313b2c94f6075"
+      },
+      {
+        "path": "double-gap-web-export.svg",
+        "sha256": "4e3843cfb6bf37eef0c8d685b4b6907931f154f2497650648c28a026c64a45f9"
+      },
+      {
+        "path": "capacitor-reference-double-gap.html",
+        "sha256": "6b46a248431d935f16dcf3844981dc4eb0fa1b6f52ed85189ce0555d38bc36c9"
+      },
+      {
+        "path": "double-gap-offline-1024x571-layers-restored.png",
+        "sha256": "9788dcb5b395e105ee601a43a9c4e58498680f5f581ac385db86683234e0a1ba"
+      },
+      {
+        "path": "double-gap-offline-1024x571-reset.png",
+        "sha256": "97bf2faec26c2d2fb32ce3ea15cf66976e90283f0e7b0743d1a3341177f1439d"
+      },
+      {
+        "path": "double-gap-offline-1024x571-settled-start.png",
+        "sha256": "97bf2faec26c2d2fb32ce3ea15cf66976e90283f0e7b0743d1a3341177f1439d"
+      },
+      {
+        "path": "phone-390x844-projector-polarity.png",
+        "sha256": "d77e067ae4bc6da190b8bf53d1608a52590b58ff5af7d67a067a88d8b34be323"
+      },
+      {
+        "path": "phone-adjacent-millikan-oil-drop-balance.png",
+        "sha256": "e14a5ade42f5d0bbc5aba145d683eba235bccafcdc69f64e115cf64a89e6b5d2"
+      }
+    ]
+  },
+  "out_of_scope": [
+    "65 generated-Story shared camera/formula-card HOLDs remain owned by Sol; no shared SimulationStage/App/Story changes.",
+    "No global strict acceptance ledger mutation or whole-app acceptance claim.",
+    "Repo-global TS had unrelated existing type errors in modern-photoelectric-compton/engine.test.ts; final workflow correctly typechecked this owned model surface and the web app build passed.",
+    "No real capacitor/high-voltage apparatus, lab procedure, local machine, private artifact, merge, deployment, or publication."
+  ]
+}
