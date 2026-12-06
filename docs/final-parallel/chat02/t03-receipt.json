@@ -437,10 +437,11 @@
     "hold": "R03 lorentz-twin formula overflow 260px vs 218px; fix b8f3b4a39ca991f88fb142fd519ea53de991b06c pending focused rerun."
   },
   "latestQueue": {
-    "b1Hud": {
-      "source": "e941da448e1569ae1422ba735ecb4eb9f20640da",
-      "run": 47677895313,
-      "scope": "C01 only 5 stock x six viewports; HUD occlusion and decorative E crop fix 572f4942bc9c8d5594f99195c6fb20be602e7a52; awaiting exact-source recheck."
+    "portraitNative": {
+      "source": "6eb21277e828c03ad6fab24d44a07c6df069f134",
+      "run": 47678962773,
+      "status": "in_progress",
+      "scope": "three phone groups and seven native groups initial+actual late; static Minkowski N/A documented."
     }
   },
   "strict": {
@@ -609,5 +610,56 @@
       "nativeLate": "remaining 26 initial only; dynamic late pending",
       "controls": "remaining 26 and S01 online F incomplete"
     }
+  },
+  "b1HudRepair": {
+    "source": "e941da448e1569ae1422ba735ecb4eb9f20640da",
+    "run": 47677895313,
+    "build": {
+      "testCount": 30,
+      "passed": 30,
+      "distTree": "783b808c440284ae8196e5282a001736b679c5df066398d5a8b750ad08210b2f",
+      "index": "0b019bf4240e103a5f12c261598a3294c1f8a98ac86b5ae244f4ed391fcf2d58",
+      "gzip": 337647
+    },
+    "artifacts": [
+      [
+        "phone",
+        16000056214,
+        "08e21bcbb5fe688ddea4576ed60885fcdec3e6379440f956eb3df90a421fe5a1"
+      ],
+      [
+        "fhd",
+        15999821447,
+        "e024ec6534ba25e1b602ad69454e10de4e9146263f64d837ca42e7e893529b3f"
+      ],
+      [
+        "compact",
+        15999812122,
+        "43e0a3cc8a6df711157cf8c1238b93e16bf9cbfe26633778da51a31d780c1e19"
+      ],
+      [
+        "qhd",
+        15999622830,
+        "90d75942f028e50e8f3e8385bfdc45beee99860055cfddda58681fbdaf50cc1e"
+      ],
+      [
+        "hd",
+        15999577894,
+        "ae4076aa776385ddf27b0702b2669d1f6e8d59b7bc59844319825b76710c52fc"
+      ],
+      [
+        "uhd",
+        15999069088,
+        "c0ece520eec7d89fa3ac42dc23b49256f0192e1073e1bde7fcd6d1f6f35c9e37"
+      ]
+    ],
+    "scope": "30/30 risk rows, 120/120 actual PNG member hashes independently verified, all capture issues arrays empty, crossed EB phone projector original reviewed; not full strict."
+  },
+  "portraitNativeFirst": {
+    "source": "0dab32ee9a2c88493e228e6f68aff61755a242fb",
+    "run": 47678703145,
+    "tests": "133/134",
+    "artifact": 15999624066,
+    "hold": "q04-final-visual.test.ts expects mathLabel axes; changed primitive kind, restored via original mathLabel fontSize:16 at e5e35723; no tests weakened."
   }
 }
