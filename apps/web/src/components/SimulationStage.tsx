@@ -3387,7 +3387,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,compactFusionHandle?sPos.x-textWidth-10:sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - (halfLifeControl||deviceFieldHandle?10*hm:10) - textWidth) : sPos.x + 10*hm;
-            const labelY = lengthCaption?lengthCaption.y:inductionForceReadout
+            const labelY = compactFusionHandle&&fusionModel&&fusionPoints
+              ? Math.max(14,Math.min(vp.height-6,fusionModel.fusionFlatScreenBounds(fusionPoints,vp).bottom+16))
+              : lengthCaption?lengthCaption.y:inductionForceReadout
               ? sPos.y - inductionForceReadout.bottomRise - Math.max(0, textMetrics.actualBoundingBoxDescent ?? inductionForceReadout.fontSize / 4)
               : axisHandleLabel
                 ? Math.max(14, Math.min(vp.height-6, sPos.y+22 <= vp.height-6 ? sPos.y+22 : sPos.y-14))
