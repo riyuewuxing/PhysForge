@@ -112,7 +112,7 @@ export function fusionSafeRect(width:number,height:number,presentation:boolean,s
 export function fusionLessonSafeRect(width:number,height:number,presentation:boolean,scope=true):FusionSafeRect{
   // The portrait S01 host docks formula, controls and title outside the canvas.
   // Keep the actual loss-cone card inside a dedicated bottom lane.
-  if(presentation&&width<=500)return {left:12,right:width-12,top:12,bottom:Math.max(13,height-126)};
+  if(presentation&&width<=500)return {left:12,right:width-12,top:12,bottom:Math.max(13,height-170)};
   const safe=fusionSafeRect(width,height,presentation,scope);
   return presentation?{...safe,top:Math.max(safe.top,Math.min(100*Math.max(1,height/900),height*.17))}:safe;
 }
