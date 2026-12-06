@@ -3,10 +3,10 @@
   "agent": "Internal Luna subagent · fixed package P05-C01",
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:27:03Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T04:31:24Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "3e13ef203a47e339f4188ce1c27cb8c22f3d62ba",
+  "latest_product_sha": "d01fb4af1ddba054514182ca4aed9febb6f11694",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -142,6 +142,48 @@
       "failure": "P05 audit encoded prior radius formula .22/max(.14,R*1.18), while product now intentionally uses shared .30/max(.25,R*1.67)",
       "browser": "NOT_RUN after motion assertion",
       "status": "STILL RUNNING; updating only the owned audit oracle, not weakening 8px gate"
+    },
+    {
+      "kind": "final_exact_source_C01_browser_motion_and_offline_evidence",
+      "run": 47608304604,
+      "source_sha": "d01fb4af1ddba054514182ca4aed9febb6f11694",
+      "artifact_id": 15970067584,
+      "artifact_zip_sha256": "5be91552ac89d64eb20a6f2c96edc675fc1675ff0bfe3958615c7600af505d72",
+      "tests": "2 targeted files, 27/27 passed",
+      "web_typecheck": "PASS",
+      "build": "PASS with VITE_BASE_PATH=/PhysForge/",
+      "motion": {
+        "status": "SCOPED_PASS_NOT_STRICT",
+        "rows": 3,
+        "failed": [],
+        "sampled_frames": {
+          "solid-sphere-slip-to-roll": 52,
+          "bowling-backspin-return": 102,
+          "four-rigid-bodies-incline-race": 142
+        },
+        "report_sha256": "4baa5b714cced4019180b977f4847ed17bb83fd4a135341a207b5a54dc99a430",
+        "manifest_sha256": "2d947b7f938794c0f1eeb2e25ff8cdb798f29245205165fce6e3dd694844af9b"
+      },
+      "views": {
+        "status": "SCOPED_WITH_OPEN_VISUAL_DIAGNOSTICS",
+        "rows": 9,
+        "failed": [],
+        "phone_model_text": "in-canvas and non-overlapping",
+        "phone_race_symbols": "all 4 satisfy unchanged >=8px visual-radius gate",
+        "remaining_diagnostic": "shared presentation title 335px > 134px available in phone sphere and phone race rows; Sol-owned shared-host HOLD",
+        "report_sha256": "f0c20ddbfd3c59e5399c52b773a5a45cdce53063ca20c230cf1fab1133734f8d",
+        "manifest_sha256": "96556e02a856930f9fdd5fbda4531fa6c8cab7789c36e781ae07029503521f09"
+      },
+      "native": {
+        "status": "SCOPED_PASS_NOT_STRICT",
+        "rows": 6,
+        "description": "3 actual C01 stock SVG exports and 3 actual offline file:// loads",
+        "failed": [],
+        "report_sha256": "35ee881f179e08fd5cfe04671f1f986c83b5d55d838cfcd73bc3e0d3e57a2389",
+        "manifest_sha256": "d1c1bfaaf6b7a66429e03ea16bc0a1fd8561e521a1ccc20a24dc7b0e5735d79b"
+      },
+      "scope_result": "ASSIGNED_P05_C01_SCOPE_COMPLETE",
+      "strict_signoff": "NOT_CLAIMED"
     }
   ],
   "completed": [
@@ -155,14 +197,14 @@
     "Sixth exact-source public run cleared all phone race text overlaps and reduced the measured canvas overflow from 2.46px to 1.21px; remaining correction is a small symmetric inward text-card inset, not track or physics geometry.",
     "A direct regression run caught the label-inset declaration in the wrong function before typecheck/build/browser; this local code placement error is corrected in the next commit and is preserved as a failed attempt.",
     "Seventh exact-source public run verified the inward text inset: no phone race text collision or out-of-bounds remained; it exposed that the four common race icons measure only 5.88 CSS px on phone, below the unchanged 8px visual gate. The gate is not relaxed; common schematic icon radius is being increased.",
-    "Eighth exact-source run reached the C01 motion audit after targeted tests/typecheck/build passed; the stale owned audit script asserted the old display-radius formula and rejected the intended enlarged common icon. The production icon gate was not exercised yet and will remain unchanged."
+    "Eighth exact-source run reached the C01 motion audit after targeted tests/typecheck/build passed; the stale owned audit script asserted the old display-radius formula and rejected the intended enlarged common icon. The production icon gate was not exercised yet and will remain unchanged.",
+    "Final exact-source C01 run 47608304604 passed targeted regression (27/27), Web typecheck, Pages-base build, all three stock motion/analytic checks (52/102/142 observed frames), all nine viewport rows with no failures, and all six SVG/offline-file rows. Text glyphs are in bounds/nonoverlapping; shared icons satisfy the existing ≥8px visibility check. Only remaining note is the out-of-scope shared phone title clipping, preserved as Sol-owned HOLD."
   ],
   "remaining": [
-    "Synchronize the P05 owned audit’s independent exact radius oracle to the new production formula (.30/max(.25,R*1.67)) while preserving the browser's >=8px glyph radius threshold.",
-    "Rerun all targeted C01 tests, typecheck, Pages-base build, all three exact stock motion rows and allowed browser views; confirm four icon radii identical and at least 8px on phone, all text in-bounds/nonoverlapping.",
-    "Verify SVG and true offline file:// for only the three allowed presets; preserve shared phone title HOLD."
+    "Shared phone presentation title is 335px while 134px are available on phone sphere/race rows; this shared-host issue is out of P05-C01 file ownership and remains a Sol-owned HOLD.",
+    "No formal strict signoff/ledger update is claimed in this fixed subtask."
   ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Update the P05 audit's old formula to reflect the explicitly intended shared icon sizing (without changing any required visibility threshold) and rerun exact-source C01 suite."
+  "all_assigned_tasks_done": true,
+  "stop_reason": "P05-C01 assigned scope complete on exact-source evidence; stop here. Shared title issue is outside this isolated package's ownership.",
+  "next_action": "STOPPED: return exact commit, run/artifact/ZIP hash, successful scoped checks and the Sol-owned title HOLD to the parent."
 }
