@@ -6,19 +6,17 @@ import {execFileSync} from 'node:child_process';
 import {launchBrowser,selectPreset,startDistServer} from '../../../scripts/visual-audit.mjs';
 const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qhd:[2560,1440],uhd:[3840,2160]};
 const group=process.argv[2],mode=process.argv[3]??'phone',native=mode==='native';
-assert.ok(['r02','r03','s02'].includes(group),'isolated fixture scope');
-assert.ok(mode==='phone'||(native&&group!=='s02'),'only P04 has native export in this fixture');
+assert.ok(['r02','r03','c01','s02'].includes(group),'isolated fixture scope');
+assert.ok(['phone','native','uhd'].includes(mode),'unsupported fixture mode');
+assert.ok(group!=='c01'||mode!=='phone','C01 authored beats use the independent Story audit');
 const targetId=process.argv[4];
 assert.ok(!targetId||(group==='s02'&&mode==='phone'&&targetId==='cyclotron-gap-classroom'),'unsupported narrowed case');
-const out='artifacts/chat02-session02-p04-phone-'+group+(native?'-native':'');
+const out='artifacts/chat02-session02-p04-phone-'+group+(mode==='phone'?'':'-'+mode);
 const groups={
  c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
- c02:['builder-custom-ode-lab','harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum'],
- r01:['comp-rigid-rolling-slip','solid-sphere-slip-to-roll','bowling-backspin-return','four-rigid-bodies-incline-race'],
  r02:['comp-chaos-normal-coriolis','chaos-double-pendulum','coupled-normal-modes-beat','coriolis-rotating-disk'],
  r03:['comp-relativity-quantum-tunneling','tdse-sub-barrier-tunneling','tdse-double-barrier-resonance','minkowski-lorentz-twins'],
  s02:['stse-em-devices-suite','cyclotron-classic-vs-rel','hall-electron-vs-hole','mhd-peak-power','velocity-selector-spectrometer','cyclotron-gap-classroom','flowmeter-open-circuit'],
- s03:['stse-em-launch-regen-brake','ev-pure-em-regen-brake','ev-blended-regen-mech']
 };
 const deviceStory={
  'cyclotron-classic-vs-rel':['s02-particle-devices',4,'相对论失谐对照'],
@@ -99,7 +97,10 @@ async function snap(page,row,tag){
   assert.ok(Number.isFinite(d.time)&&d.time>=0&&Number.isInteger(d.gaps)&&d.gaps>=0&&Number.isFinite(d.energy)&&d.energy>=0,'invalid 3D readout');
   assert.ok(d.readout.includes('过缝')&&d.readout.includes('t='),'visible spatial readout missing');
  }
- if(tag.includes('classroom')||tag.includes('story')){const layout=await page.getByTestId('fullscreen-formula').getAttribute('data-layout');const expectedLayout=group==='s02'&&tag.includes('classroom')?'overlay':'docked';assert.equal(layout,expectedLayout);assert.ok(frame.width>=350,'portrait stage width '+frame.width);}
+ if(mode==='uhd'&&tag.includes('classroom')){
+   assert.ok(frame.width>=3000&&frame.height>=1500,'4K presentation canvas is unexpectedly small');
+ }
+ if(mode==='phone'&&(tag.includes('classroom')||tag.includes('story'))){const layout=await page.getByTestId('fullscreen-formula').getAttribute('data-layout');const expectedLayout=group==='s02'&&tag.includes('classroom')?'overlay':'docked';assert.equal(layout,expectedLayout);assert.ok(frame.width>=350,'portrait stage width '+frame.width);}
  row.captures.push({name,sha256:hash(buf),frame,issues});save();
 }
 async function theme(page,t){if(await page.locator('html').getAttribute('data-theme')!==t){await page.getByTestId('btn-tools-menu').click();await page.getByTestId('btn-theme').click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,t);if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();}await settle(page);}
@@ -124,7 +125,7 @@ try{
   page.on('pageerror',e=>report.errors.push({id,message:e.message}));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))report.external.push(r.url());});
   try{await open(page,model,id);
    if(native){
-    const keyName={c01:'b1Time',c02:'odeRendered',r01:'rigidRollingRendered',r02:'advancedMechanicsRendered',r03:'relativityQuantumRendered',s02:'deviceRendered',s03:'regenRendered'}[key];
+    const keyName={c01:'b1Time',r02:'advancedMechanicsRendered',r03:'relativityQuantumRendered',s02:'deviceRendered'}[key];
     const read=()=>page.getByTestId('simulation-canvas').evaluate((c,k)=>{const raw=c.dataset[k];return raw==null?null:JSON.parse(raw);},keyName);
     const time=s=>typeof s==='number'?s:s?.outerTime??s?.t??s?.demoTime;
     await page.waitForFunction(k=>{const c=document.querySelector('[data-testid=simulation-canvas]');return c?.dataset[k]!=null;},keyName);
@@ -137,7 +138,7 @@ try{
       // Use actual uninterrupted play and pause; representative full events
       // and independent oracles remain in the original physical receipts.
       await play.click();
-      const target=key==='c01'?1.8:key==='r03'?2:key==='r01'?2:key==='s03'?2:1;
+      const target=key==='c01'?1.8:key==='r03'?2:1;
       await page.waitForFunction(({keyName,target})=>{const raw=document.querySelector('[data-testid=simulation-canvas]')?.dataset[keyName];if(!raw)return false;const s=JSON.parse(raw);return (typeof s==='number'?s:s.outerTime??s.t??s.demoTime)>=target;},{keyName,target},{timeout:35000});
       if(await play.getAttribute('aria-label')==='暂停')await play.click();await settle(page);
       row.late=await read();assert.ok(time(row.late)>=target);await exportSvg(page,ctx,row,'late');assert.deepEqual(await read(),row.late,'late export changed paused state');
@@ -146,7 +147,7 @@ try{
     }
     row.status=row.exports.some(e=>e.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';
    }
-   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud');const beats=hud.getByRole('button',{name:/第 \d+ 镜：/});const deck=(key==='s02'?deviceStory[id]:null);if(deck){const picker=page.getByTestId('story-deck-select');await picker.selectOption(deck[0]);assert.equal(await picker.inputValue(),deck[0]);}await beats.first().waitFor();const index=deck?deck[1]:ids.indexOf(id),total=deck?5:ids.length;const target=beats.nth(index);if(deck)assert.equal(await target.getAttribute('aria-label'),`第 ${index+1} 镜：${deck[2]}`);await target.click();await page.waitForFunction(progress=>document.querySelector('[data-testid=story-progress]')?.textContent===progress,`${index+1}/${total}`);await snap(page,row,t+'-story');await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();}
+   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');if(mode==='uhd'){await page.getByTestId('btn-exit-fullscreen-speech').click();continue;}await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud');const beats=hud.getByRole('button',{name:/第 \d+ 镜：/});const deck=(key==='s02'?deviceStory[id]:null);if(deck){const picker=page.getByTestId('story-deck-select');await picker.selectOption(deck[0]);assert.equal(await picker.inputValue(),deck[0]);}await beats.first().waitFor();const index=deck?deck[1]:ids.indexOf(id),total=deck?5:ids.length;const target=beats.nth(index);if(deck)assert.equal(await target.getAttribute('aria-label'),`第 ${index+1} 镜：${deck[2]}`);await target.click();await page.waitForFunction(progress=>document.querySelector('[data-testid=story-progress]')?.textContent===progress,`${index+1}/${total}`);await snap(page,row,t+'-story');await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();}
    row.status=row.captures.some(x=>x.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';}
   }catch(e){row.errors.push(String(e.stack??e));await snap(page,row,'HOLD').catch(()=>{});}finally{await ctx.close();save();}
  }

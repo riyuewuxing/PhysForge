@@ -1,4 +1,4 @@
-name: V4 Dot isolated standalones R10
+name: V4 Dot isolated native export and 4K R11
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -56,7 +56,7 @@ jobs:
           mkdir -p artifacts/dot-p04-isolated-build
           git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/dot-p04-isolated-build/fixture-only-registry.diff
       - run: pnpm install --frozen-lockfile
-      - name: Build isolated web fixture for a confirmed S02 contrast problem
+      - name: Build isolated web fixture for native and 4K
         run: |
           pnpm --filter @physforge/web build
           node --input-type=module <<'JS'
@@ -76,26 +76,28 @@ jobs:
           run-id: 47505311002
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Run only current-source offline file acceptance
+      - name: Capture the missing native and 4K evidence
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node --check docs/final-parallel/chat02/dot-r10-isolated-offline.mjs
+          node --check docs/final-parallel/chat02/session02-p04-phone.mjs
           status=0
-          node docs/final-parallel/chat02/session02-p04-phone.mjs s02 phone cyclotron-gap-classroom || status=1
+          for group in c01 s02; do
+            node docs/final-parallel/chat02/session02-p04-phone.mjs "$group" native || status=1
+          done
           for group in r02 r03 c01 s02; do
-            node docs/final-parallel/chat02/dot-r10-isolated-offline.mjs "$group" || status=1
+            node docs/final-parallel/chat02/session02-p04-phone.mjs "$group" uhd || status=1
           done
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-r10-isolated-offline-evidence
+          name: dot-r11-isolated-native-uhd-evidence
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/dot-r10-offline-*/
-            artifacts/chat02-session02-p04-phone-s02/
+            artifacts/chat02-session02-p04-phone-*-native/
+            artifacts/chat02-session02-p04-phone-*-uhd/
           if-no-files-found: error
           retention-days: 14
