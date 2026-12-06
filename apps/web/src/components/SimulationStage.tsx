@@ -1,4 +1,6 @@
 import { isStockS02Story } from '../presentation/storyCamera.js';
+import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
+type E10StagePlugin=typeof import('../../../../simulations/em-3d-magnetic-fields/plugin.js').em3dMagneticFieldsPlugin;
 import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -3444,6 +3446,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='mech-vertical-circular'&&frame&&drawState!==null){canvas.dataset.verticalRendered=JSON.stringify({t:frame.t,mode:pm.trackMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.verticalViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.verticalAutoFit=String(verticalAutomatic);}
     if(p.meta.id==='mech-conical-turntable'&&frame&&drawState!==null){canvas.dataset.turntableRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.turntableViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.turntableAutoFit=String(turntableAutomatic);}
     if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:springHorizontalStory,inclineStockStory:springInclineStory,recontactStockStory:springRecontactStory,earlyStockStory:springEarlyStory,tangentStockStory:springTangentStory,immediateStockStory:springImmediateStory,safe:springSafeRef.current?.safe});canvas.dataset.springAutoFit=String(springAutomatic);}
+    if(p.meta.id==='em-3d-magnetic-fields'&&frame&&drawState!==null){
+      const s=drawState as Magnetic3dState,pp=pm as Magnetic3dParams,point=worldToScreen(s.position.z,s.position.y,vp);
+      canvas.dataset.magneticRendered=JSON.stringify({t:s.t,geometryType:pp.geometryType,uniformBz:pp.uniformBz,qOverM:pp.qOverM,currentI:pp.currentI,vPerp:pp.vPerp,vParallel:pp.vParallel,radiusR:pp.radiusR,position:s.position,velocity:s.velocity,B:s.fieldDefined?s.bAtParticle:null,a:s.fieldDefined?s.lorentzForce:null,fieldDefined:s.fieldDefined,domainHalted:s.domainHalted,trailCount:s.trail.length});
+      canvas.dataset.e10FlatProjection=JSON.stringify({point,radiusPx:Math.max(.033,.04*Math.max(.2,pp.radiusR))*getPixelsPerMeter(vp),width:vp.width,height:vp.height});
+    }else{delete canvas.dataset.magneticRendered;delete canvas.dataset.e10FlatProjection;}
     if(p.meta.id==='em-wireframe-rotation'&&frame&&drawState!==null){
       const model=p as unknown as WireStagePlugin,st=drawState as WireframeState,b=model.wireDiagramBounds(st,pm as WireframeParams);
       canvas.dataset.wireRendered=JSON.stringify({t:frame.t,mode:pm.mode,loopShape:pm.loopShape,fieldProfile:pm.fieldProfile,magneticB:pm.magneticB,loopSizeL:pm.loopSizeL,omegaRadS:pm.omegaRadS,eventCount:st.events.length,...p.engine.computeObservables(drawState,pm)});
@@ -3731,7 +3738,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const spec = isSimulationPluginV3(currentPlugin) ? currentPlugin.spatial3D : undefined;
           const duration = storyCameraDuration(camera.durationMs);
           let view = camera.view2D && validStoryView2D(camera.view2D) ? camera.view2D : undefined;
-          const spatialView = camera.view3D && validStoryView3D(camera.view3D) ? camera.view3D : undefined;
+          let spatialView = camera.view3D && validStoryView3D(camera.view3D) ? camera.view3D : undefined;
+          const stockE10=currentPlugin.meta.id==='em-3d-magnetic-fields'&&storyDeck.id==='e10-field-and-helix'&&
+            !!(currentPlugin as unknown as E10StagePlugin).storyDecks.includes(storyDeck);
+          // Preserve the authored azimuth and polar angle. Only the exact
+          // stock portrait coil/circle beats need a lower subject to clear the
+          // measured title + vector legend, not a general camera override.
+          const e10StageWidth=stageBoxRef.current?.clientWidth??viewportRef.current.width;
+          if(stockE10&&spatialView?.morphT===0&&e10StageWidth<600&&latestRef.current.params.vParallel===0){
+            spatialView={...spatialView,target:[spatialView.target[0],spatialView.target[1]+.65,spatialView.target[2]]};
+          }
           const stockDevice=isStockS02Story(currentPlugin,requestedStoryDeckRef.current);
           s02FlatMorphPendingRef.current=!!(stockDevice&&spatialView?.morphT===1&&showThreeRef.current);
           if(stockDevice&&spatialView?.morphT===1&&!showThreeRef.current){
