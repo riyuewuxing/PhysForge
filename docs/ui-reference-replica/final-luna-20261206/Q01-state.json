@@ -4,14 +4,17 @@
   "agent": "GPT-6 Luna subagent",
   "branch": "assist/v4-final-20261206-q01",
   "status": "STOPPED",
-  "updated_at_utc": "2026-12-06T06:02:13Z",
+  "updated_at_utc": "2026-12-06T06:03:30Z",
   "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
   "latest_product_sha": "04ec25aae8700ec1ece6d29d00a23bd5b013ea5e",
   "last_evidence": [
     "Authoritative fixed assignment read at bd892637dd08478aad3342d5dda9a44a50481a45: docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md",
     "Frozen AGENTS.md, execution-status protocol, model visual contracts, visual requalification plan, C011 final receipt, ledger, and handoff read at 848ab0c1949b7070136aa2d3128ef063e465d0c1",
-    "Repository visibility independently verified public; assist/v4-final-20261206-q01 absent immediately before creation and created from exact product base"
+    "Repository visibility independently verified public; assist/v4-final-20261206-q01 absent immediately before creation and created from exact product base",
+    "Parent directed finalization with B/C manual-review HOLD wherever this subagent lacked original-image inspection; no rerun or inferred visual sign-off.",
+    "Base-to-record-commit compare verified ahead 16, merge base exact product base, and only the unique Q01 workflow, script, and three Q01 record files changed.",
+    "Final Q01 handoff commit before this state refresh: 8b01ea3415d82679dbbbbb488aab957ff27a4dc4."
   ],
   "completed": [
     "Verified task whitelist of six E02 and eight E01 unsigned presets; three pre-existing strict-signed presets remained regression-only.",
@@ -120,5 +123,18 @@
     "docs/ui-reference-replica/final-luna-20261206/Q01-handoff.md",
     "docs/ui-reference-replica/final-luna-20261206/Q01-ag-matrix.tsv"
   ],
-  "product_model_source_files_changed": []
+  "product_model_source_files_changed": [],
+  "final_branch_pre_state_commit": "8b01ea3415d82679dbbbbb488aab957ff27a4dc4",
+  "diff_from_product_base": {
+    "ahead_by": 16,
+    "merge_base": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+    "changed_paths": [
+      ".github/workflows/v4-final-luna-q01-20261206.yml",
+      "scripts/q01-final-luna-20261206.mjs",
+      "docs/ui-reference-replica/final-luna-20261206/Q01-state.json",
+      "docs/ui-reference-replica/final-luna-20261206/Q01-handoff.md",
+      "docs/ui-reference-replica/final-luna-20261206/Q01-ag-matrix.tsv"
+    ],
+    "model_product_source_paths_changed": []
+  }
 }
