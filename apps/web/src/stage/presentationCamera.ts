@@ -6,6 +6,18 @@ import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
 import { B4_SPRING_CLASSROOM_ENVELOPE, b4AtwoodCompactPresentationLayout } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 import { closedKeplerOrbitBounds } from '../../../../simulations/astro-orbital-mechanics/orbitGuide.js';
+// E01 finite teaching apparatus: actual dotted beam axis, two physical plates.
+// Fixed pixel caption clearance is supplied separately, not inflated world bounds.
+const E01_TUBE_BOUNDS={minX:-1.6,maxX:2.7,minY:-1,maxY:1};
+export function fitE01DeflectionDiagram(viewport:Viewport,safe:Parameters<typeof fitAtomicCamera>[3]){
+  if(safe.right-safe.left<180||safe.bottom-safe.top<145)return null;
+  return fitAtomicCamera({...viewport,scale:4},E01_TUBE_BOUNDS,[
+    {x:-1.6,y:0,leftPx:-8,rightPx:0,topPx:-8,bottomPx:8},
+    {x:2.7,y:0,leftPx:0,rightPx:8,topPx:-8,bottomPx:8},
+    {x:0,y:1,leftPx:-42,rightPx:42,topPx:-32,bottomPx:4},
+    {x:0,y:-1,leftPx:-42,rightPx:42,topPx:-4,bottomPx:32}
+  ],safe);
+}
 const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
@@ -23,7 +35,7 @@ export function presentationDiagramBounds(id: string, p: ParamRecord, viewport?:
     case 'em-electrostatic-field':
       return p.mode === 'dipole-point-charges'
         ? { minX: -3.1, maxX: 3.1, minY: -2.15, maxY: 2.15 }
-        : { minX: -2.8, maxX: 2.8, minY: -1.65, maxY: 1.65 };
+        : p.mode === 'deflection-tube' ? E01_TUBE_BOUNDS : { minX: -2.8, maxX: 2.8, minY: -1.65, maxY: 1.65 };
     case 'stse-em-launch-regen-brake':
       return p.mode === 'regen-brake'
         ? { minX: -2.35, maxX: 2.35, minY: -1.4, maxY: 1.65 }
