@@ -1,0 +1,69 @@
+name: V4 C013 T01 Q02 late-state SVG and standalone rebind
+on:
+  push:
+    branches: ['cloud/v4-c013-t01-q02-native']
+    paths: ['.github/workflows/v4-c013-t01-q02-native.yml','scripts/v4-c013-t01-q02-export.mjs','scripts/v4-c013-t01-q02-offline.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [export, offline]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c012-t03-e02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47629842685
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          test "$(node -p "require('./apps/web/dist/t02-build-provenance.json').source")" = 'b362cdf3e272d6f33216b005ee18f0029df274ca'
+          node --check scripts/v4-c013-t01-q02-${{ matrix.mode }}.mjs
+          if [ '${{ matrix.mode }}' = offline ]; then
+            mkdir -p artifacts/c013-t01-q02-offline
+            for model in em-eddy-vortex-field em-wireframe-rotation; do
+              node apps/singlefile-exporter/export.mjs --model "$model" --out "artifacts/c013-t01-q02-offline/$model.html"
+            done
+            node --input-type=module -e "import fs from 'node:fs';import {createHash} from 'node:crypto';const dir='artifacts/c013-t01-q02-offline';fs.writeFileSync(dir+'/provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,files:['em-eddy-vortex-field','em-wireframe-rotation'].map(model=>({model,sha256:createHash('sha256').update(fs.readFileSync(dir+'/'+model+'.html')).digest('hex')}))},null,2))"
+          fi
+          node scripts/v4-c013-t01-q02-${{ matrix.mode }}.mjs
+          (cd artifacts/c013-t01-q02-${{ matrix.mode }}; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c013-t01-q02-${{ matrix.mode }}
+          path: artifacts/c013-t01-q02-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
