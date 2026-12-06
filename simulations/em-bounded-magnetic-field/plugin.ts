@@ -512,8 +512,8 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
       minY=Math.min(minY,end.y-.3);maxY=Math.max(maxY,end.y+.3);
       if(Math.hypot(v.x,v.y)>1e-9)primitives.push({kind:'arrow',x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,label:'v'});
     }
-    primitives.push({kind:'text',x:minX+.15,y:maxY+.12,text:b1FieldCaption(params),align:'start'});
-    primitives.push({kind:'text',x:minX+.15,y:minY-.12,text:b1StateCaption(state,params),align:'start'});
+    primitives.push({kind:'text',x:minX+.15,y:maxY+.12,text:b1FieldCaption(params),align:'start',svgFontSize:16});
+    primitives.push({kind:'text',x:minX+.15,y:minY-.12,text:b1StateCaption(state,params),align:'start',svgFontSize:16});
     return {width:720,height:460,viewBox:{minX:minX-.1,minY:minY-.35,maxX:maxX+.1,maxY:maxY+.35},title:'有界磁场与复合场动态圆试卷配图',primitives};
   },
   renderMode: 'hybrid',
