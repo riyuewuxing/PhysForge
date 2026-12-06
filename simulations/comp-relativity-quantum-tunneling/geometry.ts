@@ -167,5 +167,5 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
 }
 export function relativityDiagram(s:State,p:Params):DiagramIR{
   const b=relativityBounds(p),width=1120,height=Math.round(width*(b.maxY-b.minY)/(b.maxX-b.minX));
-  return {width,height,viewBox:b,title:p.mode==='tdse-tunneling'?'量子波包：概率密度、波函数、势能与分区':'洛伦兹时空图与双生子世界线',primitives:relativityItems(s,p).map(i=>i.primitive)};
+  return {width,height,viewBox:b,title:p.mode==='tdse-tunneling'?'量子波包：概率密度、波函数、势能与分区':'洛伦兹时空图与双生子世界线',primitives:relativityItems(s,p).map(({primitive:d})=>d.kind==='text'?{...d,svgFontSize:16}:d)};
 }
