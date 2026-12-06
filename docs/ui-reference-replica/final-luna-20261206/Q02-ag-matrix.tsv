@@ -1,0 +1,16 @@
+model	preset	A_physics	B_visual	C_render_sync	D_timeline_controls	E_export	F_interaction	G_offline	defect_owner	next_step
+em-eddy-vortex-field	betatron-vortex-acceleration	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-eddy-vortex-field	eddy-solid-vs-slotted-pendulum	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-eddy-vortex-field	outer-region-1overr-decay	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-eddy-vortex-field	vortex-negative-charge	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-eddy-vortex-field	vortex-neutral-crossing	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-eddy-vortex-field	vortex-zero-ramp	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-eddy-vortex-field	eddy-zero-damping	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	dual-opposite-field-2x-emf	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	triangle-loop-linear-emf	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	rotating-rod-cutting	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	faraday-copper-disk	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	wireframe-offgrid-flux	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	disk-driven-power	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	disk-reverse-drive	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending
+em-wireframe-rotation	circle-gradient-flux	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	PENDING	none	Q02 exact-source browser audit pending

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "agent": "Luna",
+  "task_id": "PF-V4-Q02-FINAL-20261206",
+  "branch": "assist/v4-final-20261206-q02",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T05:18:14Z",
+  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "last_evidence": [
+    "task:docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md@bd892637dd08478aad3342d5dda9a44a50481a45",
+    "frozen-docs:848ab0c1949b7070136aa2d3128ef063e465d0c1",
+    "repo visibility=public; branch was absent on two successive searches before creation"
+  ],
+  "completed": [
+    "Verified repo public and created only the assigned branch from exact product SHA."
+  ],
+  "remaining": [
+    "Direct tests and exact-source public-runner build/browser evidence for 15 assigned presets, including four missing full timelines.",
+    "Populate A-G evidence rows and final receipt; stop only after all assigned rows are completed or explicitly held."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Add Q02-only direct tests and public-runner audit workflow; no shared/engine/preset/ledger/main/deploy changes."
+}
