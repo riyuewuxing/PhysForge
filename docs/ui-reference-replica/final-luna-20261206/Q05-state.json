@@ -4,7 +4,7 @@
   "agent": "fixed-luna-Q05",
   "branch": "assist/v4-final-20261206-q05",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:37:30Z",
+  "updated_at_utc": "2026-12-06T05:38:00Z",
   "base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "product_sha_tested": null,
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -57,8 +57,9 @@
   },
   "completed": [],
   "remaining": [
-    "rerun exact scoped tests with a per-file failure receipt",
-    "continue only if exact-source tests pass: typecheck/build/browser evidence and final A-G matrix"
+    "rerun the exact scoped suite after resolving each sparse stock preset through the plugin parameter schema; retain per-file JSON receipt",
+    "if targeted tests pass, continue exact-source typecheck, public web build, N01 standalone build, Chromium layout/control/SVG/file:// audit",
+    "finalize per-row A-G dispositions, evidence/member hashes and truthful manual-review holds"
   ],
   "holds": [],
   "all_assigned_tasks_done": false,
@@ -79,6 +80,17 @@
       "evidence": "The reporter JSON was written to the hosted runner temp path; the first workflow exited before copying a per-file receipt, so no audit artifact was produced. The GitHub job log preserves the failed run.",
       "correction": "Review found an algebra error in the new half-bias independent oracle. For R1 in series with Rg and shunt R2 adjusted to half the initial meter current, R2=Rg*R1/(Rg+R1). The Q05 oracle/browser check were corrected; product model code unchanged.",
       "provenance": "Preserved as a failed attempt; no pass credited."
+    },
+    {
+      "run_id": 47613898868,
+      "source_sha": "1b50d13ce79513b739b6f29ae5873033fd2f8169",
+      "conclusion": "failure",
+      "failed_step": "Run scoped X02 and N01 direct/physics tests with per-file receipt",
+      "product_build_and_browser": "NOT_RUN",
+      "test_summary": "6/7 test files passed; 48 assertions passed and 1 failed in the new N01 direct oracle. Existing X02 files (19 engine, 2 parallel-reference, 4 presentation), X02 new oracle, N01 engine (16), and N01 labels (6) passed.",
+      "evidence": "Artifact 15972582058, 24869 bytes, SHA256 29a8a8e69f823adcdb5b7a1b87fb514d6be67a547407db29e787429b747b0371; workflow job log and targeted-tests.json preserve the red result.",
+      "correction": "The new N01 test passed sparse preset.params directly into createInitialState although presets omit fields normally completed by plugin schema defaults; this left Compton xrayWavelengthNm undefined and the engine correctly rejected it. No product code failure. The Q05 test now resolves each preset via resolvePluginParams(modernPhotoelectricComptonPlugin.paramSchema, preset.params) and uses incident momentum as the tolerance scale for 10^-23 kg·m/s vector equations.",
+      "provenance": "Preserved as failed attempt; no test/build/browser pass credited. Exact-source test rerun required."
     }
   ]
 }
