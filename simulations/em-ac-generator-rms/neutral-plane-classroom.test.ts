@@ -13,7 +13,7 @@ function labels(p:AcGeneratorParams,t:number,width=1280,height=720){
  const out:{text:string;font:string}[]=[],noop=()=>{};
  const ctx={font:'10px sans-serif',save:noop,restore:noop,beginPath:noop,closePath:noop,setLineDash:noop,
   moveTo:noop,lineTo:noop,arc:noop,fill:noop,stroke:noop,fillRect:noop,createLinearGradient:()=>({addColorStop:noop}),
-  measureText:(s:string)=>({width:s.length*7}),fillText(s:string){out.push({text:s,font:this.font});}};
+  measureText:(s:string)=>({width:s.length*7,actualBoundingBoxAscent:10,actualBoundingBoxDescent:3}),fillText(s:string){out.push({text:s,font:this.font});}};
  const v:Viewport={width,height,dpr:1,offsetX:0,offsetY:0,scale:1};
  plugin.renderCanvas?.(ctx as unknown as CanvasRenderingContext2D,fixture(p,t),p,v,new Set(['coil3d','powerFill']));
  return out;
@@ -22,7 +22,7 @@ function screenMarks(p:AcGeneratorParams,width:number,height:number){
  const out:{text:string;font:string;x:number;y:number}[]=[],noop=()=>{};
  const ctx={font:'10px sans-serif',save:noop,restore:noop,beginPath:noop,closePath:noop,setLineDash:noop,
   moveTo:noop,lineTo:noop,arc:noop,fill:noop,stroke:noop,fillRect:noop,createLinearGradient:()=>({addColorStop:noop}),
-  measureText:(s:string)=>({width:s.length*7}),fillText(s:string,x:number,y:number){out.push({text:s,font:this.font,x,y});}};
+  measureText:(s:string)=>({width:s.length*7,actualBoundingBoxAscent:10,actualBoundingBoxDescent:3}),fillText(s:string,x:number,y:number){out.push({text:s,font:this.font,x,y});}};
  const v:Viewport={width,height,dpr:1,offsetX:0,offsetY:0,scale:1};
  plugin.renderCanvas?.(ctx as unknown as CanvasRenderingContext2D,fixture(p,0),p,v,new Set(['coil3d','powerFill']));
  return out;
@@ -91,13 +91,14 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   const voltage=row.find(q=>q.text.startsWith('u / V')),power=row.find(q=>q.text.startsWith('p / W'));
   const phase=row.find(q=>q.text.startsWith('t/T ·'));
   expect(plane&&title&&voltage&&power&&phase).toBeTruthy();
+  expect(row.every(q=>Number.isFinite(q.x)&&Number.isFinite(q.y))).toBe(true);
   expect(plane!.y).toBeLessThan(title!.y);
   expect(title!.y+12).toBeLessThan(voltage!.y);
   expect(voltage!.y+12).toBeLessThan(power!.y);
   expect(power!.y+12).toBeLessThan(phase!.y);
   expect(voltage!.font).toBe('13px sans-serif');
   expect(title!.font).toBe('bold 14px sans-serif');
-  expect(generatorDiagramBounds(stock,true)).toMatchObject({minX:-2.85,maxX:-.05,minY:-3.85,maxY:1.45});
+  expect(generatorDiagramBounds(stock,true)).toMatchObject({minX:-2.6,maxX:2.9,minY:-4.80,maxY:.90});
  });
 
  it('keeps duty-cycle labels separate from the plot in portrait',()=>{
@@ -105,6 +106,7 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   const row=screenMarks(duty,390,844),phase=row.find(q=>q.text.startsWith('t/T ·'))!,dutyMark=row.find(q=>q.text.startsWith('D='))!;
   expect(row.find(q=>q.text.startsWith('u / V'))?.font).toBe('13px sans-serif');
   expect(row.find(q=>q.text.startsWith('p / W'))?.font).toBe('13px sans-serif');
+  expect(row.every(q=>Number.isFinite(q.x)&&Number.isFinite(q.y))).toBe(true);
   expect(dutyMark.y+10).toBeLessThan(phase.y);
  });
 

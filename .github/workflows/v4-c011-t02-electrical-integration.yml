@@ -58,7 +58,9 @@ jobs:
           for(const p of ["apps/web/src/presentation/triMode.test.ts","apps/web/src/stage/measuredDiagramLane.test.ts","apps/web/src/stage/presentationCamera.test.ts","simulations/mech-constrained-velocity/engine.test.ts","simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts","simulations/em-capacitor-millikan/distance-study-presentation.test.ts","simulations/em-capacitor-millikan/engine.test.ts","simulations/em-capacitor-millikan/parallel-luna-formulas.test.ts","simulations/comp-relativity-quantum-tunneling/engine.test.ts","simulations/modern-photoelectric-compton/classroomLabels.test.ts","simulations/modern-photoelectric-compton/engine.test.ts","simulations/comp-rigid-rolling-slip/engine.test.ts","simulations/comp-rigid-rolling-slip/geometry.test.ts","simulations/em-ac-generator-rms/engine.test.ts","simulations/em-ac-generator-rms/full-wave-classroom.test.ts","simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts","simulations/em-transformer-grid/engine.test.ts"]){const t=r.testResults.find(x=>x.name.endsWith('/'+p));assert.ok(t&&t.status==='passed'&&t.assertionResults.length&&t.assertionResults.every(x=>x.status==='passed'),p);console.log(p,t.assertionResults.length);}
           JS
       - run: pnpm --filter @physforge/web typecheck
-      - run: pnpm --filter @physforge/web build
+      - name: Build verified integrated product
+        id: web_build
+        run: pnpm --filter @physforge/web build
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
@@ -78,24 +80,24 @@ jobs:
       - name: Recheck E07 real wave strokes and portrait semantic labels
         run: node scripts/v4-c011-t01-e07-portrait-audit.mjs
       - name: Recheck E08 real topology and ordered power ledger on integrated source
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         run: node scripts/v4-c011-t01-e08-portrait-audit.mjs
       - name: Recheck shared title on integrated source
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         run: node scripts/v4-c011-t01-portrait-title-audit.mjs
       - name: Recheck M03 full semantic portrait lane on integrated source
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         run: node scripts/v4-c011-t01-m03-portrait-audit.mjs
       - name: Recheck E02 real browser and standalone export
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         run: node scripts/v4-c011-t01-integrated-e02.mjs
       - name: Recheck C03 motion, canvas and Story
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         run: |
           node scripts/v4-c011-t01-integrated-c03.mjs
           (cd artifacts/fixed-p02-c03 && sha256sum -c SHA256SUMS)
       - name: Restore verified N01 exact-base report and images from isolated successful evidence
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: P03-N01-public-evidence-2807be05d3e0e0cbfe80ff84b6ff1c663a5616fc
@@ -104,7 +106,7 @@ jobs:
           github-token: ${{ github.token }}
           path: artifacts/n01-isolated-evidence
       - name: Recheck N01 full original paired viewport gates on integrated source
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         env:
           PHASE: product
         run: |
@@ -113,7 +115,7 @@ jobs:
           cp artifacts/n01-isolated-evidence/base-report.json artifacts/n01-isolated-evidence/base-*.png artifacts/ui-audit/p03-n01/
           node scripts/fixed-luna-20261206/c011-integrated-n01.mjs
       - name: Export only authorized C01 stocks and repeat isolated physical/render gates
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
         run: |
           mkdir -p artifacts/p05-c01/native
           for p in solid-sphere-slip-to-roll bowling-backspin-return four-rigid-bodies-incline-race; do
