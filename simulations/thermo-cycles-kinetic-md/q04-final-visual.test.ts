@@ -107,12 +107,12 @@ it.each(Q04_IDS)('keeps authored numeric ticks and axis captions in separate row
   const labels=thermalGeometry(state,params).marks.flatMap(m=>m.primitive.kind==='text'?[m.primitive]:[]);
   if(params.mode==='kinetic-md-box') {
     const caption=labels.find(p=>p.text.startsWith('速率 v*'))!;
-    const ticks=labels.filter(p=>p.y>caption.y&&p.y<-.8&&/^\\d+(\\.\\d+)?$/.test(p.text));
+    const ticks=labels.filter(p=>p.y>caption.y&&p.y<-.8&&/^[0-9]+([.][0-9]+)?$/.test(p.text));
     expect(ticks).toHaveLength(5);
     for(const t of ticks)expect(t.y-caption.y).toBeGreaterThanOrEqual(.22);
   } else if(state.cycle.valid) {
     const caption=labels.find(p=>p.text.startsWith('V / L'))!;
-    const ticks=labels.filter(p=>p.y<-.85&&p.y>caption.y&&/^\\d+(\\.\\d+)?$/.test(p.text));
+    const ticks=labels.filter(p=>p.y<-.85&&p.y>caption.y&&/^[0-9]+([.][0-9]+)?$/.test(p.text));
     expect(ticks).toHaveLength(5);
     for(const t of ticks)expect(t.y-caption.y).toBeGreaterThanOrEqual(.22);
     const corners=labels.filter(p=>/^[ABCD]$/.test(p.text));
