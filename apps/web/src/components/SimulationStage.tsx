@@ -651,7 +651,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const electroTubeFitRef=useRef<{key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const wireSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const eddySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
-  const eddyZeroRampStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
+  const eddyStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const generatorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const generatorStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -1941,16 +1941,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const eddyDeck=p.meta.id==='em-eddy-vortex-field'?requestedStoryDeckRef.current:null;
     const eddyBeat=eddyDeck&&eddyDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
-    // Only the generated, reset-paused, physically confined stock orbit may
-    // borrow the measured automatic camera. Authored/manual views own theirs.
-    const eddyZeroRampStory=!!eddyDeck&&eddyDeck.id==='em-eddy-vortex-field:presets'&&
-      eddyBeat?.id==='vortex-zero-ramp'&&eddyBeat.simAction==='reset-pause'&&!eddyBeat.camera&&
-      pm.mode==='betatron-vortex'&&pm.bDotRate===0&&pm.bField0===2&&pm.particleChargeRatio===1&&
-      pm.cylinderRadiusR===1.8&&pm.particleInitRadius===.3&&latestRef.current.presentationMode&&
+    // All seven exact generated E06 stock beats may use the measured lane.
+    // An authored camera, manual transform, non-ground view or scrub owns its camera.
+    const eddyPreset=eddyBeat&&['betatron-vortex-acceleration','eddy-solid-vs-slotted-pendulum','outer-region-1overr-decay','vortex-negative-charge','vortex-neutral-crossing','vortex-zero-ramp','eddy-zero-damping'].includes(eddyBeat.id)
+      ?p.presets.find(x=>x.id===eddyBeat.id):null;
+    const eddyStockStory=!!eddyDeck&&eddyDeck.id==='em-eddy-vortex-field:presets'&&!!eddyPreset&&
+      eddyBeat?.simAction==='reset-pause'&&!eddyBeat.camera&&
+      Object.entries(eddyPreset.params).every(([key,value])=>pm[key]===value)&&latestRef.current.presentationMode&&
       latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
-    const oldEddyStory=eddyZeroRampStoryCameraRef.current;
-    if(oldEddyStory&&(!eddyZeroRampStory||cameraRef.current!==oldEddyStory.applied)){
-      eddyZeroRampStoryCameraRef.current=null;
+    const oldEddyStory=eddyStockStoryCameraRef.current;
+    if(oldEddyStory&&(!eddyStockStory||cameraRef.current!==oldEddyStory.applied)){
+      eddyStockStoryCameraRef.current=null;
       if(p.meta.id==='em-eddy-vortex-field'&&cameraRef.current===oldEddyStory.applied&&
           !userTransformedViewRef.current&&!storyCameraTweenRef.current){
         cameraRef.current=oldEddyStory.original;baseScaleRef.current=oldEddyStory.zoomBase;
@@ -1959,11 +1960,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
     const eddyAutomatic=p.meta.id==='em-eddy-vortex-field'&&!userTransformedViewRef.current&&
-      (!requestedStoryDeckRef.current||eddyZeroRampStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||eddyStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(eddyAutomatic&&drawState!==null){
       const model=p as unknown as EddyStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as EddyVortexParams,ss=drawState as EddyVortexState;
       const portraitLane=v.width<=500?q02Lane():null;
-      const storySafe=eddyZeroRampStory?(()=>{
+      const storySafe=eddyStockStory?(()=>{
         const box=canvas.getBoundingClientRect(),os=readMeasuredObstacles();
         const hud=document.querySelector<HTMLElement>('[data-testid="story-hud"]'),r=hud?.getBoundingClientRect();
         if(r&&r.width>0&&r.height>0&&getComputedStyle(hud!).visibility!=='hidden')os.push({role:'dock',rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}});
@@ -1978,14 +1979,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
         return safe;
       })():null;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.cylinderRadiusR,pp.pendulumLengthL,pp.particleInitRadius,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,portraitLane&&Object.values(portraitLane).map(x=>Math.round(x*4)/4),eddyZeroRampStory,storySafe&&Object.values(storySafe).map(x=>Math.round(x*4)/4)]);
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.cylinderRadiusR,pp.pendulumLengthL,pp.particleInitRadius,pp.bDotRate,pp.bField0,pp.particleChargeRatio,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,portraitLane&&Object.values(portraitLane).map(x=>Math.round(x*4)/4),eddyStockStory,eddyStockStory?eddyBeat?.id:null,storySafe&&Object.values(storySafe).map(x=>Math.round(x*4)/4)]);
       const fresh=eddySafeRef.current?.key!==key;
       if(fresh){eddySafeRef.current={key,safe:storySafe??portraitLane??actualLane()};}
       const safe=eddySafeRef.current!.safe;
       if(fresh||!model.eddyBoundsFit(ss,pp,v,safe)){
         const next=model.fitEddyViewport(ss,pp,v,safe);
         if(next){
-          if(eddyZeroRampStory){const owner=eddyZeroRampStoryCameraRef.current;eddyZeroRampStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          if(eddyStockStory){const owner=eddyStockStoryCameraRef.current;eddyStockStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
           cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
         }
       }
@@ -3440,7 +3441,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-eddy-vortex-field'&&frame&&drawState!==null){
       const model=p as unknown as EddyStagePlugin,st=drawState as EddyVortexState,b=model.eddyDiagramBounds(st,pm as EddyVortexParams,vp);
       canvas.dataset.eddyRendered=JSON.stringify({t:frame.t,mode:pm.mode,cylinderRadiusR:pm.cylinderRadiusR,bDotRate:pm.bDotRate,particleChargeRatio:pm.particleChargeRatio,pendulumLengthL:pm.pendulumLengthL,eventCount:st.events.length,eventTime:st.events.at(-1)?.time,...p.engine.computeObservables(drawState,pm)});
-      canvas.dataset.eddyView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:eddySafeRef.current?.safe,stockStory:eddyZeroRampStory,automatic:eddyAutomatic});
+      canvas.dataset.eddyView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:eddySafeRef.current?.safe,stockStory:eddyStockStory,automatic:eddyAutomatic});
     }
     if(p.meta.id==='em-ac-generator-rms'&&frame&&drawState!==null){
       const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams,vp.width/Math.max(1,vp.height)<.82||(vp.width<=500&&vp.height>=.8*vp.width));

@@ -264,8 +264,11 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
             ctx.fillRect(a.x,a.y,w,h*.3);ctx.strokeRect(a.x,a.y,w,h*.3);
             for(let i=0;i<4;i++){const x=a.x+i*w*.255;ctx.fillRect(x,a.y+h*.3,w*.21,h*.7);ctx.strokeRect(x,a.y+h*.3,w*.21,h*.7);}
           }
-          label('type-'+side,px,portrait?py+.56*L:.91*L,solid?'整块铜板':'开槽铜板',col,'bold 15px sans-serif');
-          label('angle-'+side,px,portrait?py+.30*L:.7*L,'θ='+(th*180/Math.PI).toFixed(1)+'° · γ='+(solid?p.solidDampingGamma:p.slottedDampingGamma).toFixed(2)+' s⁻¹',ink);
+          // Both readout rows are strictly above the real pivot in landscape
+          // (including short portrait-host Story). A generic label solver
+          // could otherwise move the angle caption down across the rod.
+          label('type-'+side,px,portrait?py+.56*L:py,solid?'整块铜板':'开槽铜板',col,'bold 15px sans-serif',portrait?0:-42*mark);
+          label('angle-'+side,px,portrait?py+.30*L:py,'θ='+(th*180/Math.PI).toFixed(1)+'° · γ='+(solid?p.solidDampingGamma:p.slottedDampingGamma).toFixed(2)+' s⁻¹',ink,'13px sans-serif',portrait?0:-16*mark);
           // The lowest possible copper edge is py-1.15L; the pole-gap arc reaches
           // py-1.185L. Reserve two scalar rows below both, independent of angle.
           label('heat-'+side,px,portrait?py-1.64*L:py-1.185*L,'Q/m='+(solid?o.solidHeatSpecific!:o.slottedHeatSpecific!).toFixed(3)+' J/kg',gold,'13px sans-serif',portrait?0:36*mark);
@@ -273,13 +276,13 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       }
       // Narrow comparison has deliberately allocated title/readout bands.
       // Generic label relocation can move a lower readout across the actual rod.
-      if(portrait){
-        ctx.textAlign='center';ctx.textBaseline='middle';
-        for(const item of labels){
-          ctx.font=item.font??'13px sans-serif';ctx.fillStyle=item.color;
-          ctx.fillText(item.text,item.x,item.y);
-        }
-      }else resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);
+      // The fit allocates the readout bands. Keep both columns/rows
+      // fixed relative to their own physical pivots; never push text through a rod.
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const item of labels){
+        ctx.font=item.font??'13px sans-serif';ctx.fillStyle=item.color;
+        ctx.fillText(item.text,item.x,item.y);
+      }
       ctx.restore();return;
     }
     const R=rFor(p),c=m.toScreen(0,0),r=m.len(R),follow=Math.hypot(s.px,s.py)>4*R;
