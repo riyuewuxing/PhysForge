@@ -210,10 +210,12 @@ async function doubleGapOfflineCase(browser) {
     await page.waitForTimeout(100);
     const paint = await page.evaluate(() => window.__p01Paint);
     const overlap = paint.find((x) => x.text.startsWith('正对 400 cm²'));
+    const view = await canvas.evaluate((c) => JSON.parse(c.dataset.capacitorView || 'null'));
+    const startShot = await screenshot(page, 'double-gap-offline-1024x571-start');
+    console.log('P01_E02_OFFLINE_CROP_DIAGNOSTIC ' + JSON.stringify({stage, view, overlap, paintCount: paint.length, screenshot: startShot}));
     assert.ok(overlap, 'actual compact overlap caption was not painted');
     assert.ok(overlap.box[0] >= 0 && overlap.box[2] <= stage.width && overlap.box[1] >= 0 && overlap.box[3] <= stage.height,
-      'actual offline overlap caption ink is clipped by the canvas');
-    const startShot = await screenshot(page, 'double-gap-offline-1024x571-start');
+      'actual offline overlap caption ink is clipped by the canvas: ' + JSON.stringify({stage, view, overlap}));
     const stepButton = page.getByRole('button', { name: '单步', exact: true });
     const resetButton = page.getByRole('button', { name: '复位', exact: true });
     await stepButton.click();
