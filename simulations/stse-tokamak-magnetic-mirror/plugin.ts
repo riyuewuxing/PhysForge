@@ -339,7 +339,7 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     const scale=Math.min(1000/(maxX-minX+.2),480/(maxY-minY+.2));
     const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
     const world=(x:number,y:number)=>({x:cx+(x-600)/scale,y:cy+(395-y)/scale});
-    const label=(y:number,text:string,fontSize=22)=>primitives.push({kind:'text',...world(600,y),text,align:'center',fontSize});
+    const label=(y:number,text:string,fontSize=22)=>primitives.push({kind:'text',...world(600,y),text,align:'middle',svgFontSize:fontSize});
     const obs=computeObservables(state,params);
     label(55,params.mode==='magnetic-mirror'?'磁镜：轴向投影':'托卡马克：XY 投影',30);
     label(93,'线圈及室壁为位形示意 · 虚线为磁感线 · 实心点为粒子',22);
