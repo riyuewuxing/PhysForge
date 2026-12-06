@@ -1,6 +1,6 @@
 import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { photoelectricComptonPresets } from './presets.js';
-import {quantumGeometry,QUANTUM_BOUNDS,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx} from './sceneGeometry.js';
+import {quantumGeometry,quantumNativeDiagram,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
 import {quantumPanelOffset,quantumInitialCamera,resolveQuantumSliceCamera} from './sceneBounds.js';
 import {
@@ -83,7 +83,7 @@ export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPl
     exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'modern-photoelectric-compton',title:'光电效应与康普顿散射',params}),
     importScene:dsl=>dsl.params as Partial<PhotoelectricComptonParams>
   },
-  exportDiagramIR:(s,p)=>({width:1080,height:780,viewBox:QUANTUM_BOUNDS,title:p.mode==='photoelectric'?'光电管电路、伏安曲线与最大初动能频率图':'康普顿动量闭合与能量账本',primitives:quantumGeometry(s,p).marks.map(m=>m.primitive)}),
+  exportDiagramIR:quantumNativeDiagram,
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     const base=createWorldMapper(viewport),paper=viewport.theme==='projector';
     const panelMapper=(layer:'apparatus'|'characteristic')=>{const q=quantumPanelOffset(p.mode,layer,viewport);return createWorldMapper({...viewport,offsetX:viewport.offsetX+q.x*base.ppm,offsetY:viewport.offsetY-q.y*base.ppm});};
