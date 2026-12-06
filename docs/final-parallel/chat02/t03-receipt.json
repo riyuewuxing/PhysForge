@@ -1,6 +1,6 @@
 {
   "turn": 3,
-  "status": "PARTIAL_NOT_STRICT",
+  "status": "OPEN_T03_RESUMABLE",
   "product": "aef999519156d0e0055ae2a03f8981a7302e95cf",
   "run": 47671406666,
   "tests": {
@@ -82,11 +82,10 @@
     }
   },
   "remaining": [
-    "S01 initial phone formula/field/handle issue repaired and scoped recheck 6/6; full risk-original review still pending",
-    "S01 Story and online F complete coverage outstanding.",
-    "N01 stopped current phone -7 tick occluded by actual voltage marker; previous glyph checks missed non-text occlusion.",
-    "N02 Rutherford phone ledger grouping/readability remains.",
-    "26 other presets untouched. Strict 0/41."
+    "N01/N02: full manual risk originals, native Rutherford late and controls complete, latest N02 portrait default changed after build so offline and phone recheck pending.",
+    "S01 repaired stock Story online; complete F (layer/drag/step) and native/previous source equivalence need explicit closure.",
+    "Seven remaining model groups have scoped physics jobs; C02, R02, S03 PASS; C01/R01/R03/S02 HOLD preserved. Four stock presets not yet exercised.",
+    "Strict 0/41."
   ],
   "guard": "Only public repo Actions; no local MCP, no deploy, merge, force push or reassignment.",
   "portrait": {
@@ -119,5 +118,163 @@
       ]
     ],
     "verified": "CRC, 36/36 screenshot SHA; actual original phone trapped projector 2D and torus chalkboard 3D reviewed: docked formula and full-width primary field, readable status, no handle caption over field in inspected 2D. Other original review and Story/F remain."
+  },
+  "atomicFirst": {
+    "product": "1d542cfe097ff8a123c07496bf9a4c5a22983306",
+    "run": 47674037351,
+    "tests": "117/117",
+    "jobs": "2/4",
+    "dist": {
+      "artifact": 15998121434,
+      "tree": "1783886c853d70c1816717f98726cf382935f308dd9759a44e95cffbed8351ae",
+      "index": "3efd28f0b72d872a08cff4c5dece4b89afd59d1f7ec740a9d579d36ad900a0d0",
+      "gzip": 337477
+    },
+    "visualArtifacts": [
+      [
+        "phone",
+        15997309606,
+        "190562072089ecd3ce188e59b7025d465560c8741ac379ae61aa0f847345c208",
+        "PASS"
+      ],
+      [
+        "compact",
+        15997842094,
+        "00c465e71ed6ba1115df021dd6fdd5b2144166444443c6d539207c88919d1bff",
+        "HOLD"
+      ],
+      [
+        "hd",
+        15997507924,
+        "acb63421a9326368738b235e3cdd9fbb471e009b6484bfecea8e273af1755c30",
+        "HOLD"
+      ]
+    ],
+    "verification": "CRC & 216/216 screenshot hashes; six actual sample circle versus -7 glyph intersections in two landscape sizes. Phone original Rutherford reviewed: separate physical drawing and ordered ledger, no scope/caption overlap observed."
+  },
+  "storyFirst": {
+    "source": "5404fff08edc57075b889bf98ecd0a73b82f3cdc",
+    "run": 47674182228,
+    "status": "HOLD",
+    "artifacts": [
+      [
+        "phone",
+        15997409210,
+        "eb4e3df7f63342ea2cc3018fdd39dea66e6f42b35b9f27db35978e751520cc64"
+      ],
+      [
+        "hd",
+        15998491116,
+        "1875f7a0d768c2466ca4e5e5e3671845f1adb47307a4c81272f4fd7883389dbe"
+      ]
+    ],
+    "verification": "16/16 screenshot SHA and CRC; all actual event checks passed, visual holds for phone loss-cone card, FBD label and exit scope/crop."
+  },
+  "atomicStoryRepaired": {
+    "product": "198b8a0e76b8c21d6a933d782d0063a5a11d8512",
+    "run": 47675185083,
+    "tests": "117/117",
+    "jobs": "6/6",
+    "dist": {
+      "artifact": 15998077540,
+      "zip": "7f4a37cd431a744700d128be96987ce5d45a5028cd8d6519f8e1c41dfe3abf14",
+      "tree": "8cac1038289ae9a347083dae18e990cd6cd9f28098d4630eea0a7cdd36659972",
+      "index": "89931a13099896c99cfa34c9de8e7d936b286a07021ce2c67beedd50e55646ac",
+      "gzip": 337643
+    },
+    "artifacts": [
+      [
+        "phone",
+        15998602846,
+        "7f4b8485386ffec089523bcee9daf2d898ca3f6f8f63f5008c4c268f00721df7"
+      ],
+      [
+        "compact",
+        15998013750,
+        "301f37e2e8f6a53bd867bebddabafa38da9f06001b36837a2a87f958067465dc"
+      ],
+      [
+        "hd",
+        15998353844,
+        "44c20cbc1358491a568bd2423de08cc0354038711fabdd11586337d174d2ad60"
+      ],
+      [
+        "story-phone",
+        15999080143,
+        "257acc5ca23079e3f0ef818d5b4c446b85c02518652c5432ac1d94a6fac61bb2"
+      ],
+      [
+        "story-hd",
+        15997289824,
+        "35848b74b8e232db57091cd6553d51dec6b86c71d124c6ef3069a099a19874ef"
+      ],
+      [
+        "build",
+        15998666092,
+        "ee454a241324f1e15e73bb43fa1068e087b0fb479fdb53412545deb5ca3b7354"
+      ]
+    ],
+    "verification": "42/42 N01/N02 preset+stock Story rows, 4/4 authored S01 Story records (12 actual event/finite beats + 4 exit reset), 232 PNG SHA and CRC; zero page errors and external requests. Scope not full A–G."
+  },
+  "remainingPhysicalFirst": {
+    "source": "1d542cfe097ff8a123c07496bf9a4c5a22983306",
+    "run": 47675338593,
+    "jobs": "3/7 success",
+    "artifacts": [
+      [
+        "c02",
+        15998996196,
+        "796a4a25228002dc92cc28487884ce9fb4fc1dcb36b7d36a776968813c17390d",
+        5,
+        "PASS"
+      ],
+      [
+        "r02",
+        15999085112,
+        "590e574a707f92e318468a65ef9ab35627845fe6b8cb87c283842c09ade37eb1",
+        13,
+        "PASS"
+      ],
+      [
+        "s03",
+        15998257070,
+        "de38c4945e2a348a1d4de3fec29358188b33d9c64802cfeeec6ed65949304126",
+        9,
+        "PASS"
+      ],
+      [
+        "c01",
+        15998901022,
+        "6d12b3f13ba125108b43ca209eb63fd0509b9db210d05e10dc7a70301fcb2c54",
+        4,
+        "HOLD",
+        "sampled chart below original height requirement"
+      ],
+      [
+        "r01",
+        15997833391,
+        "81fd515b6022b5e85879ce398e058a96fe26b125600d27c51aec1b642a174f55",
+        1,
+        "HOLD",
+        "rolling-momentum formula 265px content in 218px card"
+      ],
+      [
+        "r03",
+        15998831426,
+        "a3db3e152eb799ce95c26f509686ad3d70c262ad8010fc94b5d115a19ad75515",
+        1,
+        "HOLD",
+        "TDSE equation 229 and density 281 > 218px"
+      ],
+      [
+        "s02",
+        15998298943,
+        "84882ee55818101530eb4cb2034454ad1442da83103eedfd2c2247a7e9f39e05",
+        10,
+        "HOLD",
+        "20s watchdog at classic cyclotron terminal; screenshot actually shows 829 gaps at wall; do not infer numeric check executed"
+      ]
+    ],
+    "verification": "43 PNG/SVG report member hashes and ZIP digests/CRC; no page errors/network. S03 two civilian braking cases only. C02 3 named presets (custom expression harmonic subcase is not stock harmonic preset), R02 3, S03 2 now scoped pass."
   }
 }
