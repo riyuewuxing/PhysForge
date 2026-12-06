@@ -1,0 +1,61 @@
+{
+  "kind": "P04_CAMERA_FIT_MEASURED_INPUT_ARITHMETIC_REPLAY",
+  "source": "6e61eee1d7682977518639d9de970ad7fbfc3006",
+  "originalRun": 47688482781,
+  "geometryBlobs": [
+    "227cc3aa3003db47849f4c17c6c9ea58c9325057",
+    "75480e5b1bf9c6273c8d3385026e19e6e57d977e"
+  ],
+  "laneBlob": "f4c03b3a90eba20c96c0278174067b75e142962d",
+  "results": [
+    {
+      "case": "chaos-double-pendulum",
+      "diagramWidthFactor": 1.599,
+      "diagramHeightFactor": 1.599,
+      "samePhysicalScaleXY": true,
+      "cameraLaneContainment": true,
+      "onlyArithmeticReplay": true
+    },
+    {
+      "case": "coupled-normal-modes-beat",
+      "diagramWidthFactor": 1.263,
+      "diagramHeightFactor": 1.263,
+      "samePhysicalScaleXY": true,
+      "cameraLaneContainment": true,
+      "onlyArithmeticReplay": true
+    },
+    {
+      "case": "coriolis-rotating-disk",
+      "diagramWidthFactor": 1.226,
+      "diagramHeightFactor": 1.226,
+      "samePhysicalScaleXY": true,
+      "cameraLaneContainment": true,
+      "onlyArithmeticReplay": true
+    },
+    {
+      "case": "tdse-sub-barrier-tunneling",
+      "diagramWidthFactor": 2.206,
+      "diagramHeightFactor": 2.206,
+      "samePhysicalScaleXY": true,
+      "cameraLaneContainment": true,
+      "onlyArithmeticReplay": true
+    },
+    {
+      "case": "tdse-double-barrier-resonance",
+      "diagramWidthFactor": 2.032,
+      "diagramHeightFactor": 2.032,
+      "samePhysicalScaleXY": true,
+      "cameraLaneContainment": true,
+      "onlyArithmeticReplay": true
+    },
+    {
+      "case": "minkowski-lorentz-twins",
+      "diagramWidthFactor": 1.494,
+      "diagramHeightFactor": 1.494,
+      "samePhysicalScaleXY": true,
+      "cameraLaneContainment": true,
+      "onlyArithmeticReplay": true
+    }
+  ],
+  "limits": "Actual old-run chalkboard Story canvas/mask rectangles replayed through the exact measured-lane and model fit functions, with arithmetic world mapping and the observed t=0 Coriolis values. This is not a new rendered image, animation or phone acceptance. It verifies the candidate arithmetic camera margin and leaves A–G states unchanged."
+}
