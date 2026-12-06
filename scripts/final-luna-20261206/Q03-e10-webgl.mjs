@@ -32,7 +32,7 @@ const cases=[
  ['finite-wire-reverse','straight-wire',[.16,.4,.84],{r:1,I:-2.5,q:1.2,v:1,z:.5}]
 ];
 const near=(a,b,e=3e-6)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=e*Math.max(1,Math.abs(b)),JSON.stringify({a,b,e}));
-const xyz=['x','y','z'],photos={},reports={},renderEvidence={},errors=[],outside=[];
+const xyz=['x','y','z'],photos={},reports={},renderEvidence={},errors=[],outside=[],rowHolds=[];
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const vec=q=>xyz.map(k=>q[k]);
 const angles=Array.from({length:768},(_,i)=>{const a=2*Math.PI*(i+.5)/768;return [Math.cos(a),Math.sin(a)];});
@@ -135,8 +135,14 @@ try{
     // Preserve and report whole-domain bounds, but require the active subject envelope
     // to fit its real safe frame; full-domain bounds are required in domain mode.
     assertInsideBounds(active,frame.safe,id+':'+key+':'+(bodyMode?'body':'domain'));
-    if(Number.isFinite(frame.overlaps))assert.equal(frame.overlaps,0,id+':overlay overlaps');
-    if(Number.isFinite(frame.fitOverlaps))assert.equal(frame.fitOverlaps,0,id+':fit overlay overlaps');
+    if(Number.isFinite(frame.overlaps)&&frame.overlaps>0){
+      const hold={id,metric:'whole-domain-overlay-overlap',count:frame.overlaps,mode:frame.mode??'domain',overlays:frame.overlays??[]};
+      rowHolds.push(hold);console.warn('Q03_REAL_HOLD',JSON.stringify(hold));
+    }
+    if(Number.isFinite(frame.fitOverlaps)&&frame.fitOverlaps>0){
+      const hold={id,metric:'active-fit-overlay-overlap',count:frame.fitOverlaps,mode:frame.mode??'domain',overlays:frame.overlays??[]};
+      rowHolds.push(hold);console.warn('Q03_REAL_HOLD',JSON.stringify(hold));
+    }
     out[key]={...frame,activeEnvelope:active,activeEnvelopeMode:bodyMode?'body':'domain',
       fullDomainInsideSafe:frame.bounds.left>=frame.safe.left+20&&frame.bounds.right<=frame.safe.right-20&&frame.bounds.top>=frame.safe.top+20&&frame.bounds.bottom<=frame.safe.bottom-20};
    }
@@ -226,8 +232,13 @@ try{
   const fullscreenMetrics=await frameMetrics(),fullscreenBounds=checkFrameMetrics(id,fullscreenMetrics);
   await shot('full');
   await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();
-  reports[id]={start,points,trace,maxRelativeFieldError,actualRenderer,initialFrame,initialBounds,resetMetrics,resetBounds,fullscreenMetrics,fullscreenBounds};console.log(id,trace.length,maxRelativeFieldError);
+  reports[id]={start,points,trace,maxRelativeFieldError,actualRenderer,initialFrame,initialBounds,resetMetrics,resetBounds,fullscreenMetrics,fullscreenBounds};
+  const rowRenderEvidence=Object.fromEntries(Object.entries(renderEvidence).filter(([name])=>name.startsWith(id+'-')));
+  console.log('Q03_E10_ROW',JSON.stringify({id,traceCount:trace.length,maxRelativeFieldError,actualRenderer,start,initialFrame,initialBounds,resetMetrics,resetBounds,fullscreenMetrics,fullscreenBounds,renderEvidence:rowRenderEvidence}));
  }
  assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
- fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,reports,photos,renderEvidence,errors,outside,browser:browser.version()},null,2)+'\n');
-}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
+}finally{
+ fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,reports,photos,renderEvidence,errors,outside,rowHolds,completedIds:Object.keys(reports),browser:browser?.version()},null,2)+'\n');
+ await browser?.close();await new Promise(resolve=>server.close(resolve));
+}
+if(rowHolds.length){console.error('Q03_E10_HOLDS',JSON.stringify(rowHolds));process.exitCode=1;}

@@ -103,6 +103,7 @@ jobs:
         timeout-minutes: 12
         run: node scripts/final-luna-20261206/Q03-e10-webgl.mjs
       - name: Export all 14 exact presets and exercise SVG plus file-only offline playback
+        if: always()
         timeout-minutes: 28
         run: node scripts/final-luna-20261206/Q03-export-offline.mjs
       - uses: actions/upload-artifact@v4
