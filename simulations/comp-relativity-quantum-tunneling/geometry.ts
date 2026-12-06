@@ -14,7 +14,7 @@ const compactViewport=(v?:Pick<Viewport,'width'>)=>Boolean(v&&v.width<480);
 export function relativityBounds(p:Params,v?:Pick<Viewport,'width'>):DiagramIR['viewBox']{
   if(compactViewport(v)){
     return p.mode==='tdse-tunneling'
-      ?{minX:-5.4,minY:-5.3,maxX:4.1,maxY:2.95}
+      ?{minX:-5.4,minY:-6.70,maxX:4.1,maxY:2.95}
       :{minX:-4.75,minY:-8.95,maxX:.65,maxY:2.95};
   }
   return p.mode==='tdse-tunneling'?{minX:-4.4,minY:-2.65,maxX:4.1,maxY:2.66}:{minX:-4.55,minY:-2.66,maxX:4.55,maxY:2.66};
@@ -86,12 +86,12 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
     text(0,compact?-2.06:-1.92,'x（约化长度）','muted');
     const E0=.5*p.waveMomentumK0**2;
     if(compact){
-      text(0,-2.36,'中心 E₀='+fmt(E0)+' · ⟨H离散⟩='+fmt(s.energyExpectation,5));
-      text(0,-2.80,'σ='+fmt(p.packetSigma)+' · 势场外缘 '+fmt(support.left,2)+' / '+fmt(support.right,2));
-      text(0,-3.24,'左区 '+fmt(100*s.reflectionProb,2)+'% · 中区 '+fmt(100*s.middleProb,2)+'%','green');
-      text(0,-3.68,'右区 '+fmt(100*s.transmissionProb,2)+'%（占据概率，非即时 R/T）','green');
-      text(0,-4.12,'有限盒反射边界；波包有动量展宽','muted');
-      text(0,-4.56,'边缘占据历史峰值 '+s.maxBoundaryProb.toExponential(2),'muted');
+      text(0,-2.70,'中心 E₀='+fmt(E0)+' · ⟨H离散⟩='+fmt(s.energyExpectation,5));
+      text(0,-3.38,'σ='+fmt(p.packetSigma)+' · 势场外缘 '+fmt(support.left,2)+' / '+fmt(support.right,2));
+      text(0,-4.06,'左区 '+fmt(100*s.reflectionProb,2)+'% · 中区 '+fmt(100*s.middleProb,2)+'%','green');
+      text(0,-4.74,'右区 '+fmt(100*s.transmissionProb,2)+'%（占据概率，非即时 R/T）','green');
+      text(0,-5.42,'有限盒反射边界；波包有动量展宽','muted');
+      text(0,-6.10,'边缘占据历史峰值 '+s.maxBoundaryProb.toExponential(2),'muted');
     }else{
       text(0,-2.12,'中心 E₀='+fmt(E0)+' · ⟨H离散⟩='+fmt(s.energyExpectation,5)+' · σ='+fmt(p.packetSigma)+' · 势场外缘 '+fmt(support.left,2)+' / '+fmt(support.right,2));
       text(0,-2.32,'左区 '+fmt(100*s.reflectionProb,2)+'%   中区 '+fmt(100*s.middleProb,2)+'%   右区 '+fmt(100*s.transmissionProb,2)+'%（占据概率，非即时 R/T）','green');

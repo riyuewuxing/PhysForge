@@ -111,7 +111,7 @@ function verifyBaseline(render,expected,label){
 function verifyMobileCaptions(result,expected,label){
   const labels=result.paint.labels;
   if(expected.mode==='tdse-tunneling'){
-    const heads=['中心 E₀=','σ=','左区 ','右区 ','有限盒反射边界','边缘占据历史峰值 '];
+    const heads=['x（约化长度）','中心 E₀=','σ=','左区 ','右区 ','有限盒反射边界','边缘占据历史峰值 '];
     noOverlap(labels,heads,label+' TDSE');
     const all=labels.map(x=>x.text).join(' | ');
     for(const x of ['⟨H离散⟩=','势场外缘','占据概率，非即时 R/T','波包有动量展宽'])assert.ok(all.includes(x),label+' lost semantic value '+x);
