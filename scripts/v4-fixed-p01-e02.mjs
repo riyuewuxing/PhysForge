@@ -76,6 +76,7 @@ async function openStock(page, origin, presetId, theme) {
     await T(page, 'btn-tools-parameter-panel').click();
   }
   await selector.waitFor({ state: 'visible' });
+  await page.evaluate(() => { window.__p01Paint = []; });
   await selector.selectOption(presetId);
   assert.equal(await selector.inputValue(), presetId);
   const currentTheme = () => page.locator('html').getAttribute('data-theme');
@@ -112,14 +113,13 @@ async function phoneSignCase(browser, origin) {
     const initial = await openStock(page, origin, PHONE_PRESET, 'projector');
     assert.deepEqual([initial.sourceVoltageU0, initial.distanceMm, initial.switchMode, initial.groundMode], [200, 16, 'closed-const-u', 'bottom']);
     assert.ok(initial.fieldEy < 0, 'positive source retains the original downward field sign');
-    await page.evaluate(() => { window.__p01Paint = []; });
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(100);
     const marks = await page.evaluate(() => window.__p01Paint.filter((x) => x.text === '+' || x.text === '−'));
     const positive = marks.filter((x) => x.text === '+').map((x) => x.y);
     const negative = marks.filter((x) => x.text === '−').map((x) => x.y);
-    assert.ok(positive.length >= 2 && negative.length >= 2, 'real browser canvas plate-polarity marks were not captured');
-    const maxPositiveY = Math.max(...positive), minNegativeY = Math.min(...negative);
-    assert.ok(maxPositiveY < minNegativeY, 'positive marks must lie above negative marks in portrait screen coordinates');
+    const maxPositiveY = positive.length ? Math.max(...positive) : null;
+    const minNegativeY = negative.length ? Math.min(...negative) : null;
+    const outwardOrderPassed = positive.length >= 2 && negative.length >= 2 && maxPositiveY < minNegativeY;
     const image = await screenshot(page, 'phone-390x844-projector-polarity');
     const result = {
       name: 'closed-switch-const-u phone portrait 390x844 DPR2 projector', viewport: [390, 844, 2],
@@ -127,10 +127,13 @@ async function phoneSignCase(browser, origin) {
         fieldEy: initial.fieldEy, chargeNC: initial.chargeNC, switchMode: initial.switchMode, groundMode: initial.groundMode },
       actualCanvasSignCount: { positive: positive.length, negative: negative.length },
       actualCanvasPositiveMaxY: maxPositiveY, actualCanvasNegativeMinY: minNegativeY,
-      outwardOrderPassed: true, screenshot: image, externalRequests: external
+      outwardOrderPassed, screenshot: image, externalRequests: external
     };
-    assert.deepEqual(external, [], 'unexpected remote request during browser evidence');
     report.cases.push(result);
+    console.log('P01_PHONE_GLYPH_CAPTURE ' + JSON.stringify({canvas: await T(page, 'simulation-canvas').evaluate((c) => ({width: c.clientWidth, height: c.clientHeight})), markCount: marks.length, positive: positive.length, negative: negative.length, examples: marks.slice(0, 12)}));
+    assert.ok(positive.length >= 2 && negative.length >= 2, 'actual browser canvas glyphs missing: ' + JSON.stringify({markCount: marks.length, examples: marks.slice(0, 12)}));
+    assert.ok(maxPositiveY < minNegativeY, 'positive marks must lie above negative marks in portrait screen coordinates');
+    assert.deepEqual(external, [], 'unexpected remote request during browser evidence');
     return result;
   } finally { await context.close(); }
 }
@@ -169,8 +172,7 @@ async function doubleGapOfflineCase(browser) {
       const r = c.getBoundingClientRect();
       return { width: r.width, height: r.height, pixels: [c.width, c.height] };
     });
-    await page.evaluate(() => { window.__p01Paint = []; });
-    await page.waitForTimeout(120);
+    await page.waitForTimeout(100);
     const paint = await page.evaluate(() => window.__p01Paint);
     const overlap = paint.find((x) => x.text.startsWith('正对 400 cm²'));
     assert.ok(overlap, 'actual compact overlap caption was not painted');
@@ -256,8 +258,7 @@ async function desktopAndSvgCases(browser, origin) {
     try {
       const initial = await openStock(page, origin, OFFLINE_PRESET, 'projector');
       assert.deepEqual([initial.distanceMm, initial.switchMode, initial.sourceVoltageU0], [40, 'open-const-q', 200]);
-      await page.evaluate(() => { window.__p01Paint = []; });
-      await page.waitForTimeout(140);
+      await page.waitForTimeout(100);
       const canvas = T(page, 'simulation-canvas');
       const bounds = await canvas.evaluate((c) => {
         const r = c.getBoundingClientRect();
