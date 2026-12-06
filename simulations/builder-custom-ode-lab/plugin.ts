@@ -260,8 +260,8 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
     const primitives:DiagramPrimitive[]=[
       {kind:'line',x1:-extent,y1:0,x2:extent,y2:0,dashed:true},
       {kind:'line',x1:0,y1:-extent,x2:0,y2:extent,dashed:true},
-      {kind:'mathLabel',x:extent*.88,y:-extent*.12,text:xLabel,align:'end'},
-      {kind:'mathLabel',x:extent*.08,y:extent*.88,text:yLabel,align:'start'}
+      {kind:'text',svgFontSize:16,x:extent*.88,y:-extent*.12,text:xLabel,align:'end'},
+      {kind:'text',svgFontSize:16,x:extent*.08,y:extent*.88,text:yLabel,align:'start'}
     ];
     if(params.template==='kepler-2d')primitives.push({kind:'circle',cx:0,cy:0,r:KEPLER_CORE_RADIUS,fill:true});
     if(params.template!=='kepler-2d'){
@@ -270,12 +270,12 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
       const stepX=niceTickStep(2*extent),stepY=niceTickStep(2*extent*factor);
       for(let x=Math.ceil(-extent/stepX)*stepX;x<extent*.80;x+=stepX){
         if(Math.abs(x)<1e-6)continue;
-        primitives.push({kind:'line',x1:x,y1:-extent*.025,x2:x,y2:extent*.025},{kind:'mathLabel',x,y:-extent*.10,text:String(Number(x.toPrecision(5))),align:'middle'});
+        primitives.push({kind:'line',x1:x,y1:-extent*.025,x2:x,y2:extent*.025},{kind:'text',svgFontSize:16,x,y:-extent*.10,text:String(Number(x.toPrecision(5))),align:'middle'});
       }
       for(let y=Math.ceil(-extent*factor/stepY)*stepY;y<extent*.80*factor;y+=stepY){
         if(Math.abs(y)<1e-6)continue;
         const py=y/factor;
-        primitives.push({kind:'line',x1:-extent*.025,y1:py,x2:extent*.025,y2:py},{kind:'mathLabel',x:-extent*.05,y:py,text:String(Number(y.toPrecision(5))),align:'end'});
+        primitives.push({kind:'line',x1:-extent*.025,y1:py,x2:extent*.025,y2:py},{kind:'text',svgFontSize:16,x:-extent*.05,y:py,text:String(Number(y.toPrecision(5))),align:'end'});
       }
     }
     if(state.trail.length>=2)primitives.push({kind:'trajectory',points:state.trail.map(q=>b5ChartPoint(params,q.x,q.y))});
