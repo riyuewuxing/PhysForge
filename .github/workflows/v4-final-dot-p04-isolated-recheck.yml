@@ -1,4 +1,4 @@
-name: V4 Dot isolated R02 R03 S02 C01 recheck R5
+name: V4 Dot isolated R02 R03 S02 C01 recheck R6
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
