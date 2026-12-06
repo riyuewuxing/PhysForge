@@ -1,7 +1,7 @@
 {
   "cluster": "011",
   "turn": 3,
-  "status": "IN_PROGRESS",
+  "status": "CHECKPOINT_Q02_INTEGRATION",
   "base": "45e732961fa21d3b9770d762a37c520d0c687ab3",
   "strict": {
     "passed": 155,
@@ -23,21 +23,93 @@
     "full_typecheck": "PASS",
     "build": "PASS",
     "q04": "PASS",
-    "q03": "IN_PROGRESS",
-    "previous_red": 47618513416
+    "q03": "PASS_SCOPED_AFTER_REBIND",
+    "previous_red": 47618513416,
+    "run_conclusion": "FAILURE_Q03_SELECTOR_ONLY"
   },
   "s02": {
     "source": "8804c556d97c3d77b1fd87bc82bf289b094ddb3a",
     "run": 47619140854,
     "build": "PASS",
     "browser": "IN_PROGRESS",
-    "dist": 15975130801
+    "dist": 15975130801,
+    "status": "SCOPED_PASS",
+    "tests": 79,
+    "coordinate": 1,
+    "browser_jobs": 5,
+    "png_verified": 82,
+    "artifacts": [
+      15974319778,
+      15974568389,
+      15974797571,
+      15974638204,
+      15975105819,
+      15975120672
+    ]
   },
   "n03": {
-    "status": "HOLD",
+    "status": "SCOPED_PASS_NOT_STRICT",
     "historical_artifacts": [
       15970070499,
       15969359966
-    ]
-  }
+    ],
+    "rebind_run": 47619756043,
+    "source": "8804c556d97c3d77b1fd87bc82bf289b094ddb3a",
+    "browser_jobs_pass": 5,
+    "artifacts": [
+      15975365842,
+      15975311561,
+      15974743648,
+      15974694058,
+      15974159281
+    ],
+    "png": 75,
+    "report_png_hash_verified": 72,
+    "half_report_media_verified": 10,
+    "visual_hold": "phone diagram still relatively small"
+  },
+  "q03": {
+    "source": "7e4c8c65225a481527911475710ef00a110e9cc0",
+    "run": 47618649186,
+    "artifact": 15974104276,
+    "sha256": "8f12eca96de9fea846fe12c0cea77a432e683ce71dc23a68a5f7aa552ea0abe1",
+    "svg_downloads_pass": 14,
+    "initial_offline_holds": 14,
+    "reason": "audit used 重置 while actual label is 复位",
+    "rebind": {
+      "source": "8804c556d97c3d77b1fd87bc82bf289b094ddb3a",
+      "audit_commit": "dfe7708ca7f9d01269c93dfd32bbd7f072cad915",
+      "run": 47619852416,
+      "artifact": 15975415717,
+      "sha256": "f543459b4c499ed1cdb7a7dde7cc1344c13f7ef09cfa3de5fb057aa211289d9c",
+      "offline_pass": 14,
+      "holds": 0,
+      "png_hash_verified": 42
+    },
+    "visual_hold": "finite-solenoid contextual overlay"
+  },
+  "q02": {
+    "state": "STOPPED",
+    "source": "3586d534aac90a2bfce6576f4205d1322b612849",
+    "run": 47618988708,
+    "artifact": 15974533737,
+    "sha256": "76031118220ae0d126f62188ae371a18f1c796fb6233899b27af227f74201687",
+    "direct_tests": 8,
+    "visual_png_verified": 65,
+    "archive_members": 211,
+    "strict": false,
+    "holds": [
+      "B: phone captures panel open; narrow and UHD diagram size/contrast",
+      "C: primitive mapping",
+      "F: drag/layer/follow"
+    ],
+    "integration": {
+      "source": "8ba0e911bfd9e97118f001b5d30ea30cf5d02fc7",
+      "run": 47620000085,
+      "full_typecheck": "PASS",
+      "build": "PASS",
+      "status": "IN_PROGRESS"
+    }
+  },
+  "all_six_luna_stopped": true
 }
