@@ -1,0 +1,63 @@
+name: PhysForge Q06 fixed batch 2026-12-06
+
+on:
+  push:
+    branches: ['assist/v4-final-20261206-q06']
+    paths:
+      - '.github/workflows/v4-final-20261206-q06.yml'
+      - 'scripts/v4-final-20261206-q06-*'
+      - 'simulations/comp-relativity-quantum-tunneling/**'
+      - 'simulations/comp-rigid-rolling-slip/**'
+      - 'simulations/modern-rutherford-bohr/**'
+      - 'docs/ui-reference-replica/final-luna-20261206/Q06-*'
+      - 'LUNA_RUN_STATE_Q06.json'
+
+permissions:
+  contents: read
+
+jobs:
+  q06-scoped-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run only the three authorized model suites
+        run: |
+          mkdir -p artifacts/q06
+          pnpm exec vitest run --reporter=json --outputFile="$RUNNER_TEMP/q06-vitest.json" \
+            simulations/comp-relativity-quantum-tunneling/engine.test.ts \
+            simulations/comp-rigid-rolling-slip/engine.test.ts \
+            simulations/comp-rigid-rolling-slip/geometry.test.ts \
+            simulations/modern-rutherford-bohr/engine.test.ts \
+            scripts/v4-final-20261206-q06-physics.test.ts
+      - name: Verify exact test discovery and create source-bound receipt
+        run: node scripts/v4-final-20261206-q06-verify.mjs "$RUNNER_TEMP/q06-vitest.json" artifacts/q06/Q06-tests.json
+      - name: Record runner font lookup
+        run: |
+          if command -v fc-match >/dev/null; then fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' > artifacts/q06/Q06-cjk-font.txt; else echo 'NOT_AVAILABLE' > artifacts/q06/Q06-cjk-font.txt; fi
+      - name: Install Chromium on the public standard runner
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Capture only Q06 authorized model canvases in a real browser
+        run: node scripts/v4-final-20261206-q06-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physforge-q06-fixed-20261206-${{ github.sha }}
+          path: |
+            artifacts/q06/
+            ${{ runner.temp }}/q06-vitest.json
+          if-no-files-found: warn
+          retention-days: 14
