@@ -55,6 +55,10 @@ describe('open-switch distance-study presentation',()=>{
     expect(fields.every(a=>a.x1===a.x2&&a.y1>a.y2)).toBe(true);
     expect(g.probeX).toBeGreaterThan(fields[0]!.x1);
     expect(g.probeX).toBeLessThan(fields[1]!.x1);
-    expect(print(doubleGap).find(a=>a.kind==='text'&&a.text.startsWith('P '))).toMatchObject({x:capacitorGeometry(doubleGap).probeX-.1,align:'end'});
+    // The outstanding double-gap stock worksheet now has a distinct physical
+    // probe and a reserved numeric rail; the signed open-family contract above is unchanged.
+    const dg=capacitorGeometry(doubleGap),newPrint=print(doubleGap);
+    expect(newPrint.find(a=>a.kind==='circle')).toMatchObject({cx:dg.probeX,cy:-dg.halfD+2*dg.halfD*doubleGap.probeFracP,r:.035,fill:false});
+    expect(newPrint.find(a=>a.kind==='text'&&a.text.startsWith('P '))).toMatchObject({align:'start',svgFontSize:20});
   });
 });

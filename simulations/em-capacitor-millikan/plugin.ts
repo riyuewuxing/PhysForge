@@ -172,6 +172,44 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
   },
   exportDiagramIR:(state,p)=>{
     const m=computeCapacitorMetrics(p),g=capacitorGeometry(p),d=g.halfD;
+    // The six outstanding stock worksheets get a full teaching print plate.
+    // Keep both already signed distance-comparison families and other inputs unchanged.
+    const nativeStock=capacitorMillikanPresets.slice(2).some(spec=>
+      Object.entries(spec.params).every(([key,value])=>p[key as keyof CapacitorMillikanParams]===value));
+    if(nativeStock){
+      const width=960,height=680,primitives:DiagramPrimitive[]=[],o=computeObservables(state,p);
+      const cx=(g.topRight-1.5)/2,dx=g.topRight+1.5;
+      const scale=Math.min(760/Math.max(.01,dx),310/Math.max(.01,2*d));
+      const world=(x:number,y:number)=>({x:cx+(x-480)/scale,y:(310-y)/scale});
+      const lo=world(28,652),hi=world(932,28),viewBox={minX:lo.x,minY:lo.y,maxX:hi.x,maxY:hi.y};
+      const text=(x:number,y:number,value:string,align:'start'|'middle'|'end'='middle',font=22)=>
+        primitives.push({kind:'text',...world(x,y),text:value,align,svgFontSize:font});
+      const row=(y:number,left:string,right:string)=>{text(48,y,left,'start',20);text(490,y,right,'start',20);};
+      const line=(x1:number,y1:number,x2:number,y2:number,strokeWidth=3)=>primitives.push({kind:'line',x1,y1,x2,y2,strokeWidth});
+      const num=(v:number,n=2)=>v.toFixed(n);
+      text(480,48,p.oilDropEnabled?'密立根油滴 · 当前物理状态':'平行板电容器 · 当前物理状态','middle',26);
+      text(480,82,(p.switchMode==='open-const-q'?'开关断开 · Q 恒定':'开关闭合 · U 恒定')+' · d='+p.distanceMm+' mm · εr='+num(p.dielectricEr));
+      text(480,112,'上板 φ='+num(m.phiTopV,1)+' V'+(p.groundMode==='top'?'（接地）':''));
+      // One uniform transform: plate lengths, lateral shift, gap, overlap and
+      // both marker coordinates are the real shared capacitor geometry.
+      if(p.dielectricEr>1)primitives.push({kind:'rect',x:g.left,y:-d,width:g.right-g.left,height:2*d,hatch:true});
+      if(m.fieldEy!==0)for(const f of [.08,.39,.51,.80,.92]){
+        const x=g.left+f*(g.right-g.left),sign=Math.sign(m.fieldEy);
+        primitives.push({kind:'arrow',x1:x,y1:-.68*d*sign,x2:x,y2:.68*d*sign});
+      }
+      line(g.topLeft,d,g.topRight,d,4);line(-1.5,-d,1.5,-d,4);
+      primitives.push({kind:'circle',cx:g.probeX,cy:-d+p.probeFracP*2*d,r:.035,fill:false});
+      if(p.oilDropEnabled)primitives.push({kind:'circle',cx:g.dropX,cy:-d+2*d*state.dropYFrac,r:.055,fill:true});
+      text(480,510,'下板 φ='+num(m.phiBottomV,1)+' V'+(p.groundMode==='bottom'?'（接地）':p.groundMode==='none'?' · 中面零势':''));
+      text(480,537,p.oilDropEnabled?'空心 P：探针 · 实心点：油滴 · 图中箭头为 E 方向':'空心 P：探针 · 图中箭头为 E 方向');
+      const a=world(48,552),b=world(912,552);line(a.x,a.y,b.x,b.y,1);
+      row(580,'P '+num(m.phiPV,1)+' V · U='+num(m.voltageV,1)+' V','Eᵧ='+m.fieldEy.toExponential(2)+' V/m');
+      row(609,'C='+num(o.capacitancePF)+' pF · Q='+num(o.chargeNC)+' nC','正对 S='+num(m.area*1e4,1)+' cm²');
+      if(p.oilDropEnabled)text(480,638,'q=−'+o.dropChargeSteps+'e · h='+num(o.dropHeightMm,3)+' mm · vᵧ='+num(o.dropVyMmS,3)+' mm/s');
+      else text(480,638,'参考 d₀='+p.refDistanceMm+' mm · U₀='+num(p.sourceVoltageU0,1)+' V');
+      text(480,664,'t='+num(state.t,5)+' s · '+(state.terminal==='top'?'首次触上板 · 碰撞前停止':state.terminal==='bottom'?'首次触下板 · 碰撞前停止':p.oilDropEnabled?'油滴当前运动状态':'电容器当前参数状态'),'middle',18);
+      return {width,height,viewBox,title:'平行板电容器与油滴 · 当前物理状态',primitives};
+    }
     // In this comparison P sits between two field strokes. Center its caption there.
     const centerProbeLabel=isOpenDistanceStudy(p)||isClosedVoltageStudy(p);
     const primitives:DiagramPrimitive[]=[
