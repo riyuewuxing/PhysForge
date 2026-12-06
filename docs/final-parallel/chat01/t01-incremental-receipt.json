@@ -1,0 +1,124 @@
+{
+  "turn": 1,
+  "scope": 41,
+  "strictAccepted": 0,
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "fixedLedger": "acba4b8fd3f1a577b977931c44519d78164930d4",
+  "productCandidate": "99c197dd20dcff05cde6115a7f555bb7ac22001e",
+  "e01": {
+    "source": "30da3694542b45c903855afb106c733a64549674",
+    "live": {
+      "run": 47664532519,
+      "passedJobs": 5,
+      "tests": "97/97",
+      "distTreeSha256": "bff0d927bd3bc31a191ec7afd40ee84f5a11d33a0b9b7b215df3b560de02eada",
+      "entryGzipBytes": 335784,
+      "artifacts": [
+        {
+          "id": 15994530495,
+          "sha256": "855b0549a6e4ba1677fb35aa33daf50df110dfe085bb5cd0137172b40fb06ae0"
+        },
+        {
+          "id": 15994366791,
+          "sha256": "d27f6476f849eb9167c86bf790a90b1fd0b9bb75094f656a873846c455cd009c",
+          "images": 52
+        },
+        {
+          "id": 15994341768,
+          "sha256": "cce71fabb65ff10b1c0b47f6f0b577238456cdd3e7fe542387601f558c31b3d2",
+          "images": 16
+        },
+        {
+          "id": 15994072567,
+          "sha256": "858270d4b2428987642b8f770fff20f0a76880c71ad2f0536a0e25e3fefcba93",
+          "images": 16
+        },
+        {
+          "id": 15993807885,
+          "sha256": "c1d511ac6ef2a767395886ad183e780a0e4c2f655cd5445aeb7b57a07558370b",
+          "images": 16
+        }
+      ],
+      "verification": "ZIP CRC and all report image SHA checked independently; actual phone equal-charge and uniform projector originals inspected; dash resolved; uniform glyph/particle collision discovered."
+    },
+    "closure": {
+      "run": 47664934470,
+      "passedJobs": 6,
+      "totalJobs": 7,
+      "offline": {
+        "artifact": 15994501726,
+        "sha256": "123b42580a260aeda41f8a7a37c73bd3786f23a6460734c49e7ebf33182ac86a",
+        "htmlSha256": "ca5c61a59073ed6b73e2e070af0fbff3008961345258903c5d2c73ff02eae7ee",
+        "combinations": 48,
+        "images": 104,
+        "manifestVerified": true,
+        "errors": 0,
+        "external": 0
+      },
+      "story": [
+        {
+          "size": "phone",
+          "artifact": 15993569768,
+          "sha256": "5febd46dee07b1364c2f16b78cee1c6ff80a9c5d08a6d654ca819bee882214cc",
+          "images": 10,
+          "status": "HOLD",
+          "reason": "equal-same-sign-charges initial particle x=-13.7856 CSS px, off canvas; projector not executed"
+        },
+        {
+          "size": "compact",
+          "artifact": 15994196249,
+          "sha256": "f5622629d3f52cad037a9cef0c442c091684863191987ee182af42492fcab280",
+          "images": 18
+        },
+        {
+          "size": "mid",
+          "artifact": 15993792397,
+          "sha256": "aeba635e0ecb9790e44c60b4dc410297dc222b2d817b3e597dce6450fb9c79c4",
+          "images": 18
+        },
+        {
+          "size": "desktop",
+          "artifact": 15993788330,
+          "sha256": "077552d617bf09158f5b7fdd4408757262860da1cabe8f98f205bb9f867c42b9",
+          "images": 18
+        },
+        {
+          "size": "large",
+          "artifact": 15993494757,
+          "sha256": "e611d899b88b2026a88ded8029259e83c2f7dd2f826948d10523b0b31de91864",
+          "images": 18
+        },
+        {
+          "size": "uhd",
+          "artifact": 15994362193,
+          "sha256": "bfecc87336566e609de44af98eb18834e9def8190e98dcf5e476ced08e8f5b6c",
+          "images": 18
+        }
+      ],
+      "verification": "all 7 ZIP CRC+digest, 204 report images SHA independently checked; scoped technical PASS does not sign visual B."
+    },
+    "fixes": [
+      {
+        "sha": "69654145e284d8ea61e688bf460e26776a294472",
+        "defect": "Canvas path restarts every segment; connected contours cached and traced once; geometry unchanged; signed opposite branch unchanged"
+      },
+      {
+        "sha": "6c982e0bb4070eb67b6da0d7737dd79f972fabb8",
+        "defect": "phone Story equal charge marker outside",
+        "guard": "E01 exact generated stock reset-pause, <=500 CSS px, no authored camera/manual/tween/non-ground"
+      },
+      {
+        "sha": "99c197dd20dcff05cde6115a7f555bb7ac22001e",
+        "defect": "uniform caption overlaps real particle",
+        "guard": "uniform-three-point only, marker reservations and large-screen font scale"
+      }
+    ],
+    "pendingRun": 47665635059,
+    "signoff": "HOLD until new candidate verified, all A-G proven per preset"
+  },
+  "chat02": {
+    "ahead": 11,
+    "observation": "branch commits observed, no delivery receipt observed; process status UNKNOWN; no integration"
+  },
+  "constraints": "No local MCP, private Actions, main, deploy, force push or new Luna. Shared SimulationStage.tsx modification strictly E01-guarded; integration must merge with chat02 changes. Public repo CI only."
+}
