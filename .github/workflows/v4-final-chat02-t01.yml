@@ -1,4 +1,4 @@
-name: V4 final chat02 T01 exact build and scoped browser
+name: V4 final chat02 T01 exact repair build and scoped browser
 on:
   push:
     branches: ['cloud/v4-final-chat02']
@@ -28,7 +28,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: |
           mkdir -p artifacts/c012-n01-build
-          node --check scripts/v4-c012-n01-portrait-audit.mjs
+          node --check docs/final-parallel/chat02/t01-n01-repair.mjs
           node --check docs/final-parallel/chat02/t01-browser.mjs
           pnpm typecheck
           pnpm exec vitest run simulations/modern-photoelectric-compton simulations/modern-rutherford-bohr simulations/stse-tokamak-magnetic-mirror apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/c012-n01-build/tests.json
@@ -92,7 +92,7 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          if [ '${{ matrix.mode }}' = 'physics' ]; then node docs/final-parallel/chat02/t01-browser.mjs; else node scripts/v4-c012-n01-portrait-audit.mjs '${{ matrix.mode }}'; fi
+          if [ '${{ matrix.mode }}' = 'physics' ]; then node docs/final-parallel/chat02/t01-browser.mjs; else node docs/final-parallel/chat02/t01-n01-repair.mjs '${{ matrix.mode }}'; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
