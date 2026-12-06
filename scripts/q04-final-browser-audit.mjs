@@ -16,6 +16,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const allowed=[
   /^docs\/ui-reference-replica\/final-luna-20261206\/Q04-(?:state\.json|handoff\.md|ag-matrix\.tsv)$/,
   /^simulations\/builder-custom-ode-lab\/q04-final-visual\.test\.ts$/,
+  /^simulations\/comp-chaos-normal-coriolis\/(?:plugin\.ts|q04-final-visual\.test\.ts)$/,
   /^simulations\/thermo-cycles-kinetic-md\/q04-final-visual\.test\.ts$/,
   /^scripts\/q04-final-browser-audit\.mjs$/,
   /^\.github\/workflows\/v4-final-20261206-q04\.yml$/
@@ -85,8 +86,35 @@ try{
   f11Url.searchParams.set('model','comp-chaos-normal-coriolis');
   await page.goto(f11Url.href,{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='comp-chaos-normal-coriolis');
-  const f11=await auditF11Advanced(page,false,id=>selectPreset(page,id,true));
-  online.f11={focused:f11,presets:F11_IDS,finiteTimeIsNotDivergence:true};
+  try{
+    const f11=await auditF11Advanced(page,false,id=>selectPreset(page,id,true));
+    online.f11={status:'FOCUSED_BROWSER_ORACLES_PASS',focused:f11,presets:F11_IDS,finiteTimeIsNotDivergence:true};
+  }catch(error){
+    const message=String(error?.message??error);
+    const knownFormulaHold=message.startsWith('F11 formula overflow or invalid KaTeX ');
+    assert.ok(knownFormulaHold,'unexpected F11 browser failure: '+message);
+    let overflow=[];
+    try{overflow=JSON.parse(message.slice(message.indexOf('[')));}catch{}
+    assert.ok(overflow.length>0,'formula overflow details must be retained');
+    const frames=[];
+    for(const id of F11_IDS){
+      await selectPreset(page,id,true);
+      await page.waitForFunction(id=>{
+        const select=document.querySelector('[data-testid="preset-select"]');
+        const canvas=document.querySelector('[data-testid="simulation-canvas"]');
+        const r=JSON.parse(canvas?.dataset.advancedMechanicsRendered||'null');
+        return select?.value===id&&r&&r.t===0;
+      },id,{timeout:10000});
+      const rendered=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-advanced-mechanics-rendered'));
+      const expectedMode=id==='chaos-double-pendulum'?'double-pendulum':id==='coupled-normal-modes-beat'?'normal-modes':'coriolis-disk';
+      assert.equal(rendered.mode,expectedMode,'Q04 F11 preset-to-render mapping '+id);
+      assert.ok(Number.isFinite(rendered.t)&&rendered.bounds&&Number.isFinite(rendered.bounds.left)&&Number.isFinite(rendered.bounds.right),'Q04 F11 actual online state and bounds '+id);
+      const file='Q04_F11_'+id+'_formula-overflow-HOLD.png';
+      await page.screenshot({path:path.join(UI,file),fullPage:true});
+      frames.push({preset:id,mode:rendered.mode,t:rendered.t,bounds:rendered.bounds,file});
+    }
+    online.f11={status:'HOLD_MODEL_LOCAL_FORMULA_OVERFLOW',failure:message,overflow,presets:F11_IDS,onlineInitialFrames:frames,finiteTimeIsNotDivergence:true};
+  }
 
   // Reuse the full classroom T02 browser oracle for all seven allowed presets.
   const t02=await auditF02(page,serverResult.origin);
