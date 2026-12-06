@@ -1,9 +1,9 @@
 {
   "session": "014",
   "turn": 3,
-  "status": "E05_STRICT_CLOSED_E06_VISUAL_REPAIR_RUNNING",
+  "status": "E05_STRICT_CLOSED_E06_STORY_VERIFIED_OFFLINE_RUNNING",
   "base": "a9871de7ddaef763817803c3d1d9a5c715b89208",
-  "latestVerifiedCandidate": "c818a0f17eb9f834f91442ebc2c3f42b1a29f265",
+  "latestVerifiedCandidate": "0374bcd4b0514f91bf698754a353edce8ea388be",
   "strict": {
     "was": 155,
     "accepted": 163,
@@ -105,10 +105,63 @@
     "candidate": "0374bcd4b0514f91bf698754a353edce8ea388be",
     "branch": "cloud/v4-c014-t03-e06-stock-story",
     "run": 47652339190,
-    "status": "RUNNING",
-    "scope": "seven exact generated E06 stock beats measured auto fit; fixed readout lanes above real pivots, no generic displacement; no E05, physical engine, preset or export changes; actual rod-glyph segment gate and compact ring size check"
+    "status": "7/7 success",
+    "scope": "seven exact generated E06 stock beats measured auto fit; fixed readout lanes above real pivots, no generic displacement; no E05, physical engine, preset or export changes; actual rod-glyph segment gate and compact ring size check",
+    "tests": 20,
+    "testFiles": 5,
+    "distArtifact": 15989260394,
+    "distSha256": "a87e492fcca51750ed3380668077a472dbd7cb078ea61dd134dd82b843b02f5f",
+    "indexSha256": "0c1c1a6081010e67e78cad08f0690109ccfec3573da20b90f5d88bb39b49d222",
+    "entryGzipBytes": 335702,
+    "checks": 144,
+    "story": 84,
+    "dampingDirect": 60,
+    "manualCamera": 6,
+    "images": 156,
+    "errors": 0,
+    "external": 0,
+    "actualOriginalReview": "1024 projector outer-region ~148 to 197.8 CSS px; phone chalkboard dual pendulum labels physically separate from rods; actual originals reviewed",
+    "artifacts": [
+      {
+        "mode": "hd",
+        "id": 15989190688,
+        "sha256": "f64dbf36ebcb230e321f9642a144059e9d45ee0f71736c9309ffbdf811876e1a"
+      },
+      {
+        "mode": "qhd",
+        "id": 15988848319,
+        "sha256": "aee69cf4f2ec0daaa73adc18d22305b2e6b3d105b35738dc9fc034803d96d491"
+      },
+      {
+        "mode": "phone",
+        "id": 15988843207,
+        "sha256": "7e155695e954456bc0e930156818d7d541c2bddcf6761b4760873a7ef44257a1"
+      },
+      {
+        "mode": "compact",
+        "id": 15988798251,
+        "sha256": "e8b158e040c1d7d8bcf5826c50786d0611602539b38dab4443627f2eeb630877"
+      },
+      {
+        "mode": "fhd",
+        "id": 15988737520,
+        "sha256": "8435cce059d121b3ceb5a0a16fd30acefd1eda1eb497494ce0f4727bb7d73fc8"
+      },
+      {
+        "mode": "uhd",
+        "id": 15988274400,
+        "sha256": "cb0c696e89cbb67542cbf33e87462dad85c837fbb4eee4921db4e534278823df"
+      }
+    ],
+    "verified": "all 6 ZIP CRC/digest and 156 PNG hashes independently checked"
   },
   "parallel": "Six Luna prior STOPPED, no new dispatch; current physical local process state not observed",
   "safety": "public repository only; no private CI, local MCP, user device, main merge/deploy",
-  "next": "verify current E06 run, address actual issues and finalize scoped evidence; strict E06 remains HOLD until independent closure"
+  "next": "verify pending E06 damping offline, assess seven-preset dependency closure",
+  "e06DampingOffline": {
+    "source": "29bede450693be068eca811d83b933d316db3f3b",
+    "run": 47653040582,
+    "status": "standalone success; two audits running",
+    "scope": "only affected two damping stock presets on desktop/phone file:// at t>3.8, actual rod-glyph geometry, exact reset, no external"
+  }
 }
