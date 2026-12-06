@@ -34,8 +34,9 @@ const ekY=(k:number)=>EK_PLOT.y+k/EK_PLOT.kMax*EK_PLOT.height;
 /** Compact I-U label rows reserve actual screen-space ink around the
  * sample handle. Only label baselines move; the graph and tick anchors do not. */
 export function quantumIVLabelY(y:number,ppm:number):number{
- if(ppm>=95||ppm<40)return y;
- const tick=Math.max(.105,11.5/ppm),caption=Math.max(.272,tick+12/ppm),heading=Math.max(.64,caption+12/ppm);
+ if(!Number.isFinite(ppm)||ppm<40)return y;
+ const compact=ppm<95,clearance=compact?11.5:15,step=compact?12:14;
+ const tick=Math.max(.105,clearance/ppm),caption=Math.max(.272,tick+step/ppm),heading=Math.max(.64,caption+step/ppm);
  if(Math.abs(y-(IV_PLOT.y-.105))<1e-8)return IV_PLOT.y-tick;
  if(Math.abs(y+.012)<1e-8)return IV_PLOT.y-caption;
  if(Math.abs(y+.38)<1e-8)return IV_PLOT.y-heading;
