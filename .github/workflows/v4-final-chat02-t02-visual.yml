@@ -1,4 +1,4 @@
-name: V4 final chat02 T02 exact-dist risk matrix
+name: V4 final chat02 T02 corrected print and risk matrix
 on:
   push:
     branches: ['cloud/v4-final-chat02']
