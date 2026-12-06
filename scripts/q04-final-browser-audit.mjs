@@ -77,6 +77,7 @@ try{
   await page.screenshot({path:path.join(UI,'Q04_B5_harmonic_running.png')});
   const b5=await auditB5Ode(page,serverResult.origin);
   online.b5={harmonicInitial:h0,harmonicPaused:h1,focused:b5,presets:B5_IDS};
+  online.b5.svg=await captureSvg(page,'B5_kepler',['x (m)','y (m)']);
 
   // Reuse the source-bound F11 browser oracle: independently checks the finite
   // double-pendulum section, exact normal-mode beat, and signed Coriolis frames.
@@ -90,6 +91,10 @@ try{
   // Reuse the full classroom T02 browser oracle for all seven allowed presets.
   const t02=await auditF02(page,serverResult.origin);
   online.t02={focused:t02,presets:T02_IDS};
+  await selectPreset(page,'rect-pv-thermo-cycle',true);
+  online.t02.rectangleSvg=await captureSvg(page,'T02_rectangle',['P / kPa','V / L','逐段热量']);
+  await selectPreset(page,'kinetic-md-300-maxwell',true);
+  online.t02.mdSvg=await captureSvg(page,'T02_md_snapshot',['实测速率分布','实测柱']);
 
   // Representative small-phone view captures for each family; direct B5 tests
   // cover the complete preset list in 1024x571, 1280x720 and 390x844 fits.
@@ -154,6 +159,25 @@ try{
 } finally{
   await browser.close();
   await new Promise(resolve=>serverResult.server.close(resolve));
+}
+
+async function captureSvg(page,name,needles){
+  await page.getByTestId('btn-export-studio').click();
+  const preview=page.getByTestId('svg-preview-box');
+  await preview.waitFor({state:'visible',timeout:10000});
+  const pending=page.waitForEvent('download');
+  await page.getByTestId('btn-download-svg').click();
+  const download=await pending;
+  const file=path.join(UI,'Q04_'+name+'.svg');
+  await download.saveAs(file);
+  const text=fs.readFileSync(file,'utf8');
+  assert.ok(text.includes('<svg'),'real SVG file '+name);
+  for(const needle of needles)assert.ok(text.includes(needle),name+' missing '+needle);
+  assert.ok(!/NaN|Infinity/.test(text),name+' must not contain nonfinite labels');
+  await preview.screenshot({path:path.join(UI,'Q04_'+name+'_svg-preview.png')});
+  await page.getByTestId('btn-close-export-studio').click();
+  const bytes=fs.readFileSync(file);
+  return {file:path.basename(file),bytes:bytes.length,sha256:hash(bytes),labels:needles};
 }
 
 async function runOfflineSmoke(browser,errors,external,origin){
