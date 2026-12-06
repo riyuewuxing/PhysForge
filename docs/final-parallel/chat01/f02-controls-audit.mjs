@@ -136,10 +136,10 @@ try{
  await page.getByTestId('btn-fullscreen-speech').click();await settle();await page.mouse.move(5,5);await settle();
  const s=await read(),g=await page.evaluate(()=>window.__f02Handles()),k=g.knobs.at(-1);assert.ok(k,'actual painted handle missing');
  const md=s.mode==='kinetic-md-box',valid=s.cycle.valid;
- const candidates=g.rails.filter(l=>['#475569','#94a3b8'].includes(l.color)&&(md?Math.abs(l.a.x-l.b.x)<.5&&Math.abs(l.a.x-k.x)<2&&k.y>=Math.min(l.a.y,l.b.y)-2&&k.y<=Math.max(l.a.y,l.b.y)+2:Math.abs(l.a.y-l.b.y)<.5&&Math.abs(l.a.y-k.y)<2&&k.x>=Math.min(l.a.x,l.b.x)-2&&k.x<=Math.max(l.a.x,l.b.x)+2));
+ const candidates=g.rails.filter(l=>(md||valid?['#475569','#94a3b8'].includes(l.color):['#fb7185','#b91c1c'].includes(l.color))&&(md?Math.abs(l.a.x-l.b.x)<.5&&Math.abs(l.a.x-k.x)<2&&k.y>=Math.min(l.a.y,l.b.y)-2&&k.y<=Math.max(l.a.y,l.b.y)+2:Math.abs(l.a.y-l.b.y)<.5&&Math.abs(l.a.y-k.y)<2&&k.x>=Math.min(l.a.x,l.b.x)-2&&k.x<=Math.max(l.a.x,l.b.x)+2));
  const rail=candidates.sort((a,b)=>Math.hypot(b.b.x-b.a.x,b.b.y-b.a.y)-Math.hypot(a.b.x-a.a.x,a.b.y-a.a.y))[0];assert.ok(rail,'painted control rail missing '+JSON.stringify({k,candidates}));
- const ppm=md?Math.abs(rail.b.y-rail.a.y)/1.55:Math.abs(rail.b.x-rail.a.x)/(valid?1.6:3);
- const target=md?1.5:valid?750:850,delta=md?-(target-s.mdSpeedScale)/1.5*1.55*ppm:valid?(target-s.tHotK)/500*1.6*ppm:(target-s.tHotK)/1000*3*ppm;
+ const ppm=md?Math.abs(rail.b.y-rail.a.y)/1.55:Math.abs(rail.b.x-rail.a.x)/(valid?1.6:3*s.tHotK/1000);
+ const target=md?1.5:valid?750:450,delta=md?-(target-s.mdSpeedScale)/1.5*1.55*ppm:valid?(target-s.tHotK)/500*1.6*ppm:(target-s.tHotK)/1000*3*ppm;
  const rect=await cv.boundingBox(),x=rect.x+k.x,y=rect.y+k.y;
  await page.mouse.move(x,y);await page.waitForFunction(()=>document.querySelector('[data-testid=simulation-canvas]')?.style.cursor==='pointer');await page.mouse.down();await page.mouse.move(x+(md?0:delta),y+(md?delta:0),{steps:12});await page.mouse.up();await page.mouse.move(5,5);await settle();const q=await read();verify(q);assert.equal(md?q.mdSpeedScale:q.tHotK,target);assert.equal(q.t,0);row.drag={before:s,after:q,k,rail,target};await shot(row,'drag');await page.getByTestId('btn-exit-fullscreen-speech').click();
  }
