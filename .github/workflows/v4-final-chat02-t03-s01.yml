@@ -1,4 +1,4 @@
-name: V4 final chat02 T03 corrected print and risk matrix
+name: V4 final chat02 T03 docked portrait verification
 on:
   push:
     branches: ['cloud/v4-final-chat02']
@@ -62,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [phone, compact, hd, fhd, qhd, uhd, native]
+        size: [phone, compact]
     steps:
       - uses: actions/checkout@v4
         with:
