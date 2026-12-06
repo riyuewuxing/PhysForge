@@ -15,7 +15,7 @@ assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(bui
 
 assert.equal(git('merge-base',source,'c818a0f17eb9f834f91442ebc2c3f42b1a29f265'),'c818a0f17eb9f834f91442ebc2c3f42b1a29f265');
 assert.equal(source,process.env.GITHUB_SHA);
-assert.ok(git('diff','--name-only','c818a0f17eb9f834f91442ebc2c3f42b1a29f265',source).split('\n').filter(Boolean).every(p=>p==='scripts/v4-c014-t03-e06-stock-story.mjs'||p==='.github/workflows/v4-c014-t03-e06-stock-story.yml'||p==='apps/web/src/components/SimulationStage.tsx'||p==='simulations/em-eddy-vortex-field/plugin.ts'));
+assert.ok(git('diff','--name-only','c818a0f17eb9f834f91442ebc2c3f42b1a29f265',source).split('\n').filter(Boolean).every(p=>p==='scripts/v4-c014-t03-e06-stock-story.mjs'||p==='.github/workflows/v4-c014-t03-e06-stock-story.yml'||p==='apps/web/src/components/SimulationStage.tsx'||p==='simulations/em-eddy-vortex-field/plugin.ts'||p==='simulations/em-eddy-vortex-field/c014-confined-fit.test.ts'||p==='scripts/v4-c014-t03-e06-damping-offline.mjs'||p==='.github/workflows/v4-c014-t03-e06-damping-offline.yml'));
 fs.mkdirSync(out,{recursive:true});
 const groups={'em-eddy-vortex-field':['betatron-vortex-acceleration','eddy-solid-vs-slotted-pendulum','outer-region-1overr-decay','vortex-negative-charge','vortex-neutral-crossing','vortex-zero-ramp','eddy-zero-damping']};
 function install(){

@@ -71,7 +71,7 @@ function inspect(f,id){
   for(const t of captions){const r=rect(t);assert.ok(r.left>=-1&&r.top>=-1&&r.right<=v.width+1&&r.bottom<=v.height+1,'caption clipped '+t.text);
    for(const rod of rods){const p=rod.width/2+1;assert.ok(!crosses(rod.points[0],rod.points[1],{left:r.left-p,right:r.right+p,top:r.top-p,bottom:r.bottom+p}),'rod crosses caption '+t.text)}
   }
-  for(let i=0;i<captions.length;i++)for(let j=i+1;j<captions.length;j++){const a=rect(captions[i]),b=rect(captions[j]);assert.ok(!(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1),'caption overlap')}
+  for(let i=0;i<captions.length;i++)for(let j=i+1;j<captions.length;j++){const a=rect(captions[i]),b=rect(captions[j]);assert.ok(!(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1),'caption overlap '+JSON.stringify({first:captions[i].text,a,second:captions[j].text,b,viewport:v}))}
   return {kind:'damping-rod-glyph',rods,captions:captions.map(t=>({text:t.text,rect:rect(t)}))};
  }
  if(id==='vortex-neutral-crossing'){
@@ -165,7 +165,8 @@ try{
       await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
       const cover=await canvas.evaluate(c=>{const b=c.getBoundingClientRect(),hits=[];for(const x of [.1,.5,.9])for(const y of [.1,.5,.9]){const el=document.elementFromPoint(b.left+b.width*x,b.top+b.height*y);hits.push({x,y,testid:el?.getAttribute('data-testid'),onCanvas:el===c});}return hits});
       assert.ok(cover.every(h=>h.onCanvas),'actual canvas is covered: '+JSON.stringify(cover));
-      const state=await read(),visual=inspect(await page.evaluate(()=>window.__sfPaint()),id),image=await page.screenshot({path:out+'/'+model+'--'+id+'--offline.png',fullPage:true});
+      const state=await read(),frame=await page.evaluate(()=>window.__sfPaint()),image=await page.screenshot({path:out+'/'+model+'--'+id+'--offline.png',fullPage:true});
+      let visual;try{visual=inspect(frame,id)}catch(error){fs.writeFileSync(out+'/'+id+'--failure.json',JSON.stringify({source:manifest.source,mode,id,state,rect,frame,error:String(error)},null,2)+'\n');throw error;}
       assert.ok(image.length>5000,id+' offline screenshot');
       const key=model+'--'+id,expected=await preset.getAttribute('aria-pressed');
       assert.equal(expected,'true');

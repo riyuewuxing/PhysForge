@@ -1,7 +1,7 @@
 name: V4 C014 T03 E06 damping standalone final
 on:
   push:
-    branches: ['cloud/v4-c014-t03-e06-damping-offline']
+    branches: ['cloud/v4-c015-t01-e06-damping-label-gap']
     paths: ['.github/workflows/v4-c014-t03-e06-damping-offline.yml','scripts/v4-c014-t03-e06-damping-offline.mjs']
 permissions:
   contents: read

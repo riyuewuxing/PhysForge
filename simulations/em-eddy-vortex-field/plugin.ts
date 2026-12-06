@@ -64,6 +64,19 @@ const lFor=(p:EddyVortexParams)=>Math.max(.4,p.pendulumLengthL);
 const bob=(side:number,th:number,L:number)=>({x:side*1.4*L+L*Math.sin(th),y:.5*L-L*Math.cos(th)});
 // Diagram-only placement: preserve both physical pendulum lengths and angles.
 export function eddyPortrait(v?:Pick<Viewport,'width'|'height'>){return !!v&&v.width<=500&&v.height>=1.25*v.width;}
+// Keep the two apparatus columns legible on a short, narrow Canvas (e.g. 370x334
+// standalone). Move only paired caption anchors outwards as much as necessary;
+// the two pivots, physical geometry, typography and vertical lanes stay fixed.
+export function eddyCompactCaptionPair(width:number,left:{x:number,l:number,r:number},right:{x:number,l:number,r:number}):[number,number]{
+  const original:[number,number]=[left.x,right.x],inset=4,gap=4;
+  if(![width,left.x,left.l,left.r,right.x,right.l,right.r].every(Number.isFinite)||left.x<0||right.x>width||right.x<left.x)return original;
+  const separation=left.r+right.l+gap;
+  if(right.x-left.x>=separation)return original;
+  const min=Math.max(inset+left.l,right.x-separation),max=Math.min(width-inset-right.r-separation,left.x);
+  if(min>max)return original; // Insufficient space: retain anchors; the real visual gate must report a HOLD.
+  const x=Math.max(min,Math.min(max,(left.x+right.x-separation)/2));
+  return [x,x+separation];
+}
 export function eddyPivot(side:number,L:number,v?:Pick<Viewport,'width'|'height'>){
   return eddyPortrait(v)?{x:0,y:(side<0?1.75:-.95)*L}:{x:side*1.4*L,y:.5*L};
 }
@@ -279,6 +292,18 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       // The fit allocates the readout bands. Keep both columns/rows
       // fixed relative to their own physical pivots; never push text through a rod.
       ctx.textAlign='center';ctx.textBaseline='middle';
+      if(!portrait&&v.width<=500){
+        for(const row of ['type','angle','gap','heat']){
+          const a=labels.find(item=>item.id===row+'--1'),b=labels.find(item=>item.id===row+'-1');
+          if(!a||!b)continue;
+          const measure=(item:CanvasLabel)=>{
+            ctx.font=item.font??'13px sans-serif';
+            const m=ctx.measureText(item.text);
+            return {x:item.x,l:Number.isFinite(m.actualBoundingBoxLeft)?m.actualBoundingBoxLeft:m.width/2,r:Number.isFinite(m.actualBoundingBoxRight)?m.actualBoundingBoxRight:m.width/2};
+          };
+          [a.x,b.x]=eddyCompactCaptionPair(v.width,measure(a),measure(b));
+        }
+      }
       for(const item of labels){
         ctx.font=item.font??'13px sans-serif';ctx.fillStyle=item.color;
         ctx.fillText(item.text,item.x,item.y);

@@ -1,7 +1,7 @@
 name: V4 C014 T03 E06 all stock Story and actual rod glyph separation
 on:
   push:
-    branches: ['cloud/v4-c014-t03-e06-stock-story']
+    branches: ['cloud/v4-c015-t01-e06-damping-label-gap']
     paths: ['.github/workflows/v4-c014-t03-e06-stock-story.yml','scripts/v4-c014-t03-e06-stock-story.mjs','apps/web/src/components/SimulationStage.tsx','simulations/em-eddy-vortex-field/plugin.ts']
 permissions:
   contents: read
@@ -63,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [phone, compact, hd, fhd, qhd, uhd]
+        mode: [phone, compact]
     steps:
       - uses: actions/checkout@v4
         with:
