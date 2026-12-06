@@ -1,0 +1,101 @@
+{
+  "session": "014",
+  "turn": 2,
+  "status": "SCOPED_VISUAL_REPAIR_VERIFIED_FINAL_REGRESSION_RUNNING",
+  "base": "256efd5829f67937ad570ab9ea46f18f039eda13",
+  "strict": {
+    "accepted": 155,
+    "total": 258,
+    "pending": 103,
+    "delta": 0
+  },
+  "initial": {
+    "run": 47645033941,
+    "source": "c0d8a59f4bb3fcd8baf19ba894d250f215d027ff",
+    "directCases": 360,
+    "directIssues": 0,
+    "images": 372,
+    "storyLocatorError": "overescaped digit class",
+    "artifacts": [
+      15985727584,
+      15985956627,
+      15986021381,
+      15986145648,
+      15986155236,
+      15985772546
+    ]
+  },
+  "story": {
+    "run": 47645320092,
+    "source": "2a87f6f38ee10f1d45e4c8619e9f45434398ed7c",
+    "cases": 180,
+    "clean": 178,
+    "images": 181,
+    "artifacts": [
+      15985788129,
+      15985892339,
+      15985957011,
+      15985402904,
+      15985589161,
+      15985723173
+    ],
+    "hold": "UHD vortex-zero-ramp two themes: actual glyph clipping and overlap"
+  },
+  "repair": {
+    "product": "597ee2ecdec91e5c37c08981d211b1233e6e5bf4",
+    "candidate": "7419e95274a43bcedf755c9a4b266a6fdea5c709",
+    "branch": "cloud/v4-c014-t02-e06-readout-clearance",
+    "run": 47645965398,
+    "jobs": "7/7 success",
+    "tests": 18,
+    "files": 4,
+    "images": 252,
+    "visualCases": 252,
+    "distArtifact": 15986630262,
+    "distSha256": "dd7208b31c54b4da1f30e3ab5f42d9af0dad6a33589cb984d2a048195fc4db4f",
+    "entryGzipBytes": 335108,
+    "buildArtifact": 15985794072,
+    "artifacts": [
+      {
+        "id": 15985244385,
+        "sha256": "5729d87cb10ea3481bb133afca2ad0bcec3ea0458d92ff1bfb35cf59c1e85229"
+      },
+      {
+        "id": 15986600535,
+        "sha256": "0b69e6ce594184e1f30fee1c973c1188432c464de1d19b8201546ab7404594be"
+      },
+      {
+        "id": 15986093046,
+        "sha256": "2fbcc91a52ff3ebb27cc7ed4541d1ec756e6614501749948cd90474be31ebad6"
+      },
+      {
+        "id": 15986262056,
+        "sha256": "88a18594e41eff4d41bd4bc918b51a0359f9886cee80a28d42f07a2c294f176d"
+      },
+      {
+        "id": 15986335896,
+        "sha256": "e0e4877a9d757a8f537f3ca335b7e7076e2389757d794ea26e36817b643028b7"
+      },
+      {
+        "id": 15986162418,
+        "sha256": "233f4918629b208017681db35db62e08f2f9650a62fb7fc63a47eb948353a761"
+      }
+    ],
+    "redRun": 47645859884,
+    "redCause": "syntax check caught duplicate local observer paths; fixed name and full ancestry checkout",
+    "actualReviewed": "1024 dual-pendulum chalkboard original; 3840 zero-ramp Story chalkboard/projector originals",
+    "scope": "actual arc/readout separation, unchanged physics and diagram IR, not full visual acceptance"
+  },
+  "finalRegression": {
+    "run": 47646531826,
+    "branch": "cloud/v4-c014-t02-e06-final-regression",
+    "audit": "8cdadcd979d7a4bbbbea626a966b214644198331",
+    "status": "RUNNING",
+    "scope": "E06 only: reuse fixed dist, standalone HTML rebuilt once; all seven stock presets desktop/phone motion and actual offline, no Web rebuild"
+  },
+  "imageHashesVerified": 805,
+  "limitations": "Counts include red HOLD and repeated candidates; not unique presets. No strict signature. All original direct and Story ZIP CRC/digest/image hashes verified; selected risk originals viewed.",
+  "parallel": "Six Luna stopped per preceding handoff; no new dispatch",
+  "safety": "Public PhysForge Actions only; no user device, main, deploy, or private CI",
+  "next": "Check final regression terminal results and fix any real failure; update gate matrix; continue remaining Q02/Q01 strict evidence."
+}
