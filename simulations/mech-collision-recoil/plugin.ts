@@ -52,7 +52,7 @@ function collisionNativeWorksheet(s:CollisionRecoilState,p:CollisionRecoilParams
   const u={x:P.x-O.x,y:P.y-O.y},w={x:S.x-P.x,y:S.y-P.y};
   const collinear=Math.abs(u.x*w.y-u.y*w.x)<=1e-11*Math.max(1,Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y));
   const text=(x:number,y:number,value:string,size=18)=>{primitives.push({kind:'text',x,y,text:value,align:'middle',svgFontSize:size});b.minX=Math.min(b.minX,x);b.maxX=Math.max(b.maxX,x);b.minY=Math.min(b.minY,y);b.maxY=Math.max(b.maxY,y);};
-  const arrow=(x1:number,y1:number,x2:number,y2:number,label:string,dashed=false)=>{if(Math.hypot(x2-x1,y2-y1)>1e-11){primitives.push({kind:'arrow',x1,y1,x2,y2,dashed});b.minX=Math.min(b.minX,x1,x2);b.maxX=Math.max(b.maxX,x1,x2);b.minY=Math.min(b.minY,y1,y2);b.maxY=Math.max(b.maxY,y1,y2);return true;}return false;};
+  const arrow=(x1:number,y1:number,x2:number,y2:number,dashed=false)=>{if(Math.hypot(x2-x1,y2-y1)>1e-11){primitives.push({kind:'arrow',x1,y1,x2,y2,dashed});b.minX=Math.min(b.minX,x1,x2);b.maxX=Math.max(b.maxX,x1,x2);b.minY=Math.min(b.minY,y1,y2);b.maxY=Math.max(b.maxY,y1,y2);return true;}return false;};
   const centroid={x:(O.x+P.x+S.x)/3,y:(O.y+P.y+S.y)/3};
   const outside=(a:{x:number;y:number},z:{x:number;y:number},label:string,side:number)=>{
     const x=(a.x+z.x)/2,y=(a.y+z.y)/2,dx=z.x-a.x,dy=z.y-a.y,n=Math.hypot(dx,dy);
@@ -61,12 +61,12 @@ function collisionNativeWorksheet(s:CollisionRecoilState,p:CollisionRecoilParams
     const nx=-dy/n,ny=dx/n,sign=(x-centroid.x)*nx+(y-centroid.y)*ny>=0?1:-1;
     text(x+sign*nx*.52*row,y+sign*ny*.52*row,label,19);
   };
-  if(arrow(O.x,O.y,P.x,P.y,'p₁'))outside(O,P,'p₁',-1);
-  if(arrow(P.x,P.y,S.x,S.y,'p₂'))outside(P,S,'p₂',1);
+  if(arrow(O.x,O.y,P.x,P.y))outside(O,P,'p₁',-1);
+  if(arrow(P.x,P.y,S.x,S.y))outside(P,S,'p₂',1);
   // In collinear cases a dashed translated copy avoids painting the
   // resultant over the component arrows; its direction and length are exact.
   const shift=collinear?1.45*row:0;
-  if(arrow(O.x,O.y+shift,S.x,S.y+shift,'p总',true)){
+  if(arrow(O.x,O.y+shift,S.x,S.y+shift,true)){
     if(collinear)text((O.x+S.x)/2,(O.y+S.y)/2+shift+.5*row,'p总（平移）',19);
     else outside(O,S,'p总',1);
   }else{primitives.push({kind:'circle',cx:O.x,cy:O.y+1.45*row,r:.045,fill:true});text(O.x,O.y+2*row,'p总 = 0',19);}
