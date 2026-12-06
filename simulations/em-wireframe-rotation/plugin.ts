@@ -312,11 +312,11 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
     resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();
   },
   formatFormulas:(s,p)=>p.mode==='wireframe-gravity-fall'?[
-    {id:'wireframe-emf',label:'平动磁通梯度与感应电动势',latex:'\\begin{gathered}G=d\\Phi/dy,\\quad\\mathcal E=-Gv\\\\I=\\mathcal E/R\\end{gathered}',substitutedLatex:'\\begin{gathered}\\Phi='+s.fluxWb.toFixed(3)+'\\,\\mathrm{Wb}\\\\\\mathcal E='+s.emfV.toFixed(3)+'\\,\\mathrm V\\end{gathered}'},
-    {id:'wire-force',label:'安培力机械功率为负',latex:'\\begin{gathered}F_y=GI=-G^2v/R\\\\F_yv=-I^2R\\end{gathered}',substitutedLatex:'F_y='+s.ampereForceN.toFixed(3)+'\\,\\mathrm N'}
+    {id:'wireframe-emf',label:'平动磁通梯度与感应电动势',latex:'\\begin{gathered}G=d\\Phi/dy\\\\\\mathcal E=-Gv\\\\I=\\mathcal E/R\\end{gathered}',substitutedLatex:'\\begin{gathered}\\Phi='+s.fluxWb.toFixed(3)+'\\,\\mathrm{Wb}\\\\\\mathcal E='+s.emfV.toFixed(3)+'\\,\\mathrm V\\end{gathered}'},
+    {id:'wire-force',label:'安培力机械功率为负',latex:'\\begin{gathered}F_y=GI\\\\F_y=-G^2v/R\\\\F_yv=-I^2R\\end{gathered}',substitutedLatex:'F_y='+s.ampereForceN.toFixed(3)+'\\,\\mathrm N'}
   ]:[
     {id:'rot-emf',label:'轴心到外缘运动电动势',latex:'\\begin{gathered}\\mathcal E=\\frac12 B\\omega L^2\\\\I=\\mathcal E/R\\end{gathered}',substitutedLatex:'\\mathcal E='+s.emfV.toFixed(3)+'\\,\\mathrm V'},
-    {id:'rot-power',label:'恒速外部驱动与制动力矩',latex:'\\begin{gathered}\\tau=-\\frac12 BIL^2\\\\P_{\\rm drive}=-\\tau\\omega=I^2R\\end{gathered}',substitutedLatex:'\\begin{gathered}\\tau='+s.emTorqueNm.toFixed(3)+'\\,\\mathrm{N\\cdot m}\\\\P='+s.drivePowerW.toFixed(3)+'\\,\\mathrm W\\end{gathered}'},
+    {id:'rot-power',label:'恒速外部驱动与制动力矩',latex:'\\begin{aligned}\\tau&=-\\frac12 BIL^2\\\\P_{\\rm drive}&=-\\tau\\omega\\\\&=I^2R\\end{aligned}',substitutedLatex:'\\begin{aligned}\\tau&='+s.emTorqueNm.toFixed(3)+'\\\\&\\,\\mathrm{N\\cdot m}\\\\P&='+s.drivePowerW.toFixed(3)+'\\\\&\\,\\mathrm W\\end{aligned}'},
     ...(p.mode==='faraday-disk'?[{id:'disk-flux',label:'盘面实际磁通不变',latex:'\\Phi_{\\rm disk}=B\\pi L^2',substitutedLatex:'\\Phi='+s.fluxWb.toFixed(3)+'\\,\\mathrm{Wb}'}]:[])
   ]
 }), {liveFormulas,fitWireViewport,wireBoundsFit,wireDiagramBounds});
