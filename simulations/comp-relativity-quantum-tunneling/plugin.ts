@@ -36,10 +36,10 @@ const paramSchema: readonly ParamFieldSpec<RelativityQuantumParams>[] = [
       { value: 'potential-well', label: '负方势阱 (-V₀)' }
     ]
   },
-  { key: 'barrierHeightV0', kind: 'number', label: '势垒高度 |V₀|', defaultValue: 2.45, min: 0.5, max: 5.0, step: 0.1 },
+  { key: 'barrierHeightV0', kind: 'number', label: '势垒高度 |V₀|', defaultValue: 2.45, min: 0.5, max: 5.0, step: 0.05 },
   { key: 'barrierWidth', kind: 'number', label: '势场宽度参数 w', defaultValue: 1.4, min: 0.6, max: 4.0, step: 0.2 },
   { key: 'waveMomentumK0', kind: 'number', label: '波包中心波矢 k₀', defaultValue: 2.0, min: 1.0, max: 3.5, step: 0.1 },
-  { key: 'packetSigma', kind: 'number', label: '高斯波包宽度 σ', defaultValue: 3.2, min: 1.5, max: 6.0, step: 0.2 },
+  { key: 'packetSigma', kind: 'number', label: '高斯波包宽度 σ', defaultValue: 3.2, min: 1.5, max: 6.0, step: 0.1 },
   { key: 'lorentzBeta', kind: 'number', label: '有向相对速度 β = v/c', defaultValue: 0.6, min: -0.95, max: 0.95, step: 0.05 },
   { key: 'eventX', kind: 'number', label: '时空事件坐标 x', defaultValue: 3.0, min: -6.0, max: 6.0, step: 0.5 },
   { key: 'eventCt', kind: 'number', label: '时空事件时间 ct', defaultValue: 5.0, min: -6.0, max: 8.0, step: 0.5 }
