@@ -4,9 +4,9 @@
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:10:06Z",
+  "updated_at_utc": "2026-12-06T04:14:30Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "727eff5c77474799a03d7d1379b03b8f95a8b96b",
+  "latest_product_sha": "c99ef871ce811958d199a68d623fe6863aff3826",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -56,6 +56,21 @@
       "motion": "3/3 direct stock, all sampled-state independent oracles PASS",
       "views": "8/9 rows PASS; phone race note overflows model canvas",
       "shared_hold": "phone presentation title 335px > 134px available"
+    },
+    {
+      "kind": "exact_source_phone_glyph_overlap_recheck",
+      "run": 47606880951,
+      "source_sha": "c99ef871ce811958d199a68d623fe6863aff3826",
+      "artifact_id": 15969418703,
+      "artifact_zip_sha256": "fafdac3def87499be0e7eec57fd9b2d176e5506cc4feb53da60c1ae3f7550171",
+      "targeted_tests": "2 files, all passed",
+      "web_typecheck": "PASS",
+      "build": "PASS with VITE_BASE_PATH=/PhysForge/",
+      "motion": "3/3 direct stocks and sampled-state analytic oracles PASS",
+      "views": "8/9 rows PASS; phone race contains real glyph-box collisions between adjacent labels",
+      "details": "phone race failures: name/c row vertical overlap about 0.52px; s/a vertical overlap about 1.35px; adjacent a rows overlap about 6.55px",
+      "shared_hold": "phone presentation title 335px > 134px available on phone sphere; Sol-owned shared host",
+      "stop_status": "not complete"
     }
   ],
   "completed": [
@@ -63,14 +78,16 @@
     "Verified repository visibility is public; task branch existed at and matched exact authorized base 453365a4279b215a0aac2802737f8b9ba1d49522.",
     "First exact-source public run executed the scoped test files; 25/26 tests passed and exposed one author-written test string mismatch (expected c=0.400 while fmt emits c=0.4), not a product or physics failure.",
     "Corrected the test formatter expectation; second public runner passed 26/26 targeted tests, Web typecheck, full build and the three authorized offline exports.",
-    "Third exact-source run passed all targeted tests, typecheck and Pages-base build; all three direct C01 stocks passed workbench/direct/motion oracles, with an observed cropped explanatory race note on 390×844."
+    "Third exact-source run passed all targeted tests, typecheck and Pages-base build; all three direct C01 stocks passed workbench/direct/motion oracles, with an observed cropped explanatory race note on 390×844.",
+    "Fourth exact-source public run passed targeted tests, typecheck, Pages-base build, CJK font check, three scoped exports, and all three direct/motion oracles; browser glyph-box readback found a phone-only overlap in race rows, so the task remains open."
   ],
   "remaining": [
-    "Shorten the phone-overflowing race note without removing static-friction sufficiency, common displacement scale, or schematic-icon-radius meaning; verify native glyph boxes remain inside 390×844.",
-    "Rerun targeted tests, web typecheck, exact public build, only the three allowed C01 routes, continuous motion, pause/step/reset, SVG and true offline file:// evidence.",
-    "Keep shared presentation-title clipping as a Sol-owned HOLD; no shared-shell changes."
+    "Increase the symmetric race lane spacing while preserving equal rail length/slope, common display scale, actual motion, and margins; separate name/c and s/a label rows without changing physics.",
+    "Rerun the public exact-source targeted tests, typecheck, build, three allowed C01 browser routes, motion/pause/step/reset, SVG, and true file:// exports; inspect the new full run artifact.",
+    "Keep the phone presentation-title truncation on the single sphere row as Sol-owned shared-shell HOLD; do not alter shared presentation code.",
+    "Do not claim strict/signoff status; report only scoped outcomes and preserve any remaining visual issue."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Correct the model-owned race note, keep a strict overflowing-text regression assertion, then inspect the exact-source public Actions artifacts and update final STOPPED report."
+  "next_action": "Fix verified phone race glyph overlaps with symmetric lane spacing and larger vertical label-row gaps, then rerun and preserve exact-source artifact evidence."
 }

@@ -9,7 +9,7 @@ const pt=(x:number,y:number):Point=>({x,y});
 const fmt=(n:number,d=2)=>Number(n.toFixed(d)).toString();
 export const SPEED_SCALE=.030;
 export const V_LANE=1.24,W_LANE=.91,U_LANE=.58;
-const RACE_COLUMN_X=1.20;
+const RACE_COLUMN_X=1.38;
 const RACE_ICON_MIN=.14;
 const RACE_ICON_SCALE=1.18;
 export const SHAPES:readonly RigidBodyShape[]=['solid-sphere','solid-cylinder','hollow-sphere','thin-ring'];
@@ -63,11 +63,11 @@ export function rollingItems(s:RigidRollingState,p:RigidRollingParams):RollingIt
     sc.bodies.forEach((b,i)=>{
       const x=i%2===0?-RACE_COLUMN_X:RACE_COLUMN_X,y=i<2?1.02:-1.03;
       const c=SHAPE_INERTIA_COEFF[b.shape],a=CLASSROOM_GRAVITY*Math.sin(q.theta)/(1+c);
-      // Keep the four cards symmetric and give the long CJK labels separate rows on narrow stages.
-      text(x,y+.82,names[b.shape],b.shape===p.shape?'velocity':'ink');
-      text(x,y+.64,'c='+fmt(c,3)+(b.shape===p.shape?' · 选中':''),b.shape===p.shape?'velocity':'muted');
-      text(x,y-.69,'s='+fmt(b.distance)+' m · v='+fmt(b.velocity)+' m/s','ink');
-      text(x,y-.85,'a='+fmt(a)+' m/s² · μₛ≥'+fmt(c/(1+c)*Math.tan(q.theta),3),'muted');
+      // Keep symmetric cards with distinct, generous glyph rows at phone scale.
+      text(x,y+.88,names[b.shape],b.shape===p.shape?'velocity':'ink');
+      text(x,y+.55,'c='+fmt(c,3)+(b.shape===p.shape?' · 选中':''),b.shape===p.shape?'velocity':'muted');
+      text(x,y-.58,'s='+fmt(b.distance)+' m · v='+fmt(b.velocity)+' m/s','ink');
+      text(x,y-.92,'a='+fmt(a)+' m/s² · μₛ≥'+fmt(c/(1+c)*Math.tan(q.theta),3),'muted');
     });
     text(0,-2.19,'共同位移范围 0—'+fmt(sc.raceExtent)+' m  ·  t='+fmt(s.t,3)+' s','muted');
   }else{

@@ -58,10 +58,34 @@ describe('C01 race presentation geometry', () => {
     ));
     for (const angle of angles) expect(angle).toBeCloseTo(angles[0]!, 12);
     const columns = scene.bodies.map(body => (body.trackStart.x + body.trackEnd.x) / 2).sort((a, b) => a - b);
-    for (const column of columns.slice(0, 2)) expect(column).toBeCloseTo(-1.2, 12);
-    for (const column of columns.slice(2)) expect(column).toBeCloseTo(1.2, 12);
+    for (const column of columns.slice(0, 2)) expect(column).toBeCloseTo(-1.38, 12);
+    for (const column of columns.slice(2)) expect(column).toBeCloseTo(1.38, 12);
     expect(new Set(scene.bodies.map(body => body.radius)).size).toBe(1);
     for (const body of scene.bodies) expect(body.radius / p.radiusM).toBeGreaterThan(1);
+  });
+
+
+  it('separates each lane’s name, inertia, motion, and friction glyph rows on phone canvas', () => {
+    const p = race.params;
+    const state = createInitialState(p);
+    const textRows = rollingItems(state, p).flatMap(({ primitive }) =>
+      primitive.kind === 'text' ? [primitive] : []
+    );
+    const names = new Set(['实心球', '实心圆柱', '空心薄球壳', '薄圆环']);
+    const ys = (pick: (text: string) => boolean) =>
+      textRows.filter(row => pick(row.text)).map(row => row.y).sort((a, b) => b - a);
+    const nameYs = ys(text => names.has(text));
+    const inertiaYs = ys(text => text.startsWith('c='));
+    const motionYs = ys(text => text.startsWith('s='));
+    const frictionYs = ys(text => text.startsWith('a='));
+    expect(nameYs).toHaveLength(4);
+    expect(inertiaYs).toHaveLength(4);
+    expect(motionYs).toHaveLength(4);
+    expect(frictionYs).toHaveLength(4);
+    for (let i = 0; i < 4; i++) {
+      expect(nameYs[i]! - inertiaYs[i]!).toBeGreaterThan(0.3);
+      expect(motionYs[i]! - frictionYs[i]!).toBeGreaterThan(0.3);
+    }
   });
 
   it('retains the independent rigid-body race oracle and signed contact kinematics at real samples', () => {
