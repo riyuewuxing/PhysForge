@@ -1,0 +1,87 @@
+{
+  "kind": "PF_V4_C015_T01_INCREMENTAL_CHECKPOINT",
+  "session": 15,
+  "turn": 1,
+  "status": "Q02_CLOSED_NEXT_Q01",
+  "product": "e9d3971d18b947cfc9a8e45dc27befe14cd219f1",
+  "productBranch": "cloud/v4-c015-t01-e06-damping-label-gap",
+  "baseline": "0374bcd4b0514f91bf698754a353edce8ea388be",
+  "recoveredPrior": {
+    "E05Strict": 8,
+    "strictBefore": 163,
+    "storyRun": 47652339190,
+    "storyJobs": "7/7 success",
+    "images": 156
+  },
+  "diagnostic": {
+    "originalRun": 47653040582,
+    "result": "2/3; phone failed caption overlap",
+    "reproductionRun": 47657425507,
+    "source": "59cb23cf201d488dbf09e62dcb5494467fe38b53",
+    "artifact": 15990747648,
+    "zipSha256": "3cf357bdf00a931e2ca4b2986aaf63bf1ad839c90728dbe41d75e84f8e9377f9",
+    "overlapCssPx": 4.30815,
+    "viewport": "370x334",
+    "method": "same prior HTML, no rebuild, actual screenshot and glyph pair before assertion"
+  },
+  "repair": {
+    "scope": "actual measured glyph extents, pair outward with 4px gap and inset; no font/semantics/physics/camera/export change",
+    "tests": "22/22 in five actual test files",
+    "onlineRun": 47657646402,
+    "offlineRun": 47657646392,
+    "jobs": "3/3 each success",
+    "typecheck": "PASS",
+    "webBuild": "PASS",
+    "onlineChecks": 48,
+    "onlineImages": 52,
+    "offlineCases": 4,
+    "offlineImages": 4,
+    "offlineHits": "36/36",
+    "errors": 0,
+    "http": 0,
+    "exactReset": true,
+    "phoneGapCssPx": 4,
+    "entryGzipBytes": 335702,
+    "distTreeSha256": "191f26d7c3ae64de62609091627ab51098235bd9f2e712f7fe3d6959ecefacdc",
+    "htmlSha256": "25209a4a6204c36486787a96670a30e26a555b0b7ea6dceca1cea337bf76c5d0",
+    "artifacts": [
+      {
+        "id": 15991560229,
+        "sha": "7150de3691c203855352b060871da24035a1b8026e923a715e533776d6bac92b"
+      },
+      {
+        "id": 15991366221,
+        "sha": "75d369107b3da0fffc51e2dab1bb8a4d7a59260ebeed6094557d0de6cd554ee9",
+        "note": "official ZIP digest, not independently downloaded dist"
+      },
+      {
+        "id": 15991301068,
+        "sha": "d52439b930cf0a1d78d85717523098d98af289cc84832d0fd74cdc84cd0ac330"
+      },
+      {
+        "id": 15990209787,
+        "sha": "4524192601809424626c3d728807397151232319869173c8e5743e082599d362"
+      },
+      {
+        "id": 15990604560,
+        "sha": "c3d584648f7796bee4ba90503882ab028326616ec27617c8fe51657e454204fb"
+      },
+      {
+        "id": 15990584721,
+        "sha": "a96e3288d08813c412a0f47604ef7004a5a88fdddb460be59f1fd5cfcb7149bb"
+      }
+    ]
+  },
+  "closure": "docs/v4-c015-t01-e06-strict-cloud-closure.json",
+  "strictCount": {
+    "was": 163,
+    "now": 170,
+    "total": 258,
+    "pending": 88,
+    "excluded": 1
+  },
+  "parallel": "Six Luna historical STOPPED, no redispatch; local processes not observed",
+  "restrictions": "public repo only; no private Actions, local MCP, user device, main, deploy",
+  "effectiveTime": "not sampled",
+  "next": "Q01 remaining E01 eight and E02 six, inspect existing C013 receipts and close actual missing gates; then Q03-Q06."
+}
