@@ -41,6 +41,7 @@ jobs:
         run: |
           mkdir -p artifacts/final-luna-20261206/q05
           receipt="$RUNNER_TEMP/q05-vitest.json"
+          set +e
           pnpm exec vitest run \
             simulations/exp-electrical-error-lab/engine.test.ts \
             simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts \
@@ -49,9 +50,11 @@ jobs:
             simulations/modern-photoelectric-compton/engine.test.ts \
             simulations/modern-photoelectric-compton/classroomLabels.test.ts \
             simulations/modern-photoelectric-compton/q05-direct.test.ts \
-            --reporter=json --outputFile="$receipt"
+            --reporter=default --reporter=json --outputFile="$receipt"
+          vitest_status=$?
+          set -e
+          if [ -f "$receipt" ]; then cp "$receipt" artifacts/final-luna-20261206/q05/targeted-tests.json; fi
           node --input-type=module - "$receipt" <<'JS'
-          import assert from 'node:assert/strict';
           import fs from 'node:fs';
           const files=[
             'simulations/exp-electrical-error-lab/engine.test.ts',
@@ -62,15 +65,17 @@ jobs:
             'simulations/modern-photoelectric-compton/classroomLabels.test.ts',
             'simulations/modern-photoelectric-compton/q05-direct.test.ts'
           ];
-          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
-          assert.equal(r.testResults.length,files.length);
+          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8')),bad=[];
           for(const f of files){
             const t=r.testResults.find(x=>x.name.endsWith('/'+f));
-            assert.ok(t&&t.status==='passed'&&t.assertionResults.length>0&&t.assertionResults.every(x=>x.status==='passed'),f);
-            console.log('Q05_TEST',f,t.assertionResults.length);
+            const failures=(t?.assertionResults??[]).filter(x=>x.status!=='passed').map(x=>({name:x.fullName,messages:x.failureMessages}));
+            console.log('Q05_TEST_DETAIL '+JSON.stringify({file:f,status:t?.status??'missing',assertions:t?.assertionResults?.length??0,failures}));
+            if(!t||t.status!=='passed'||!t.assertionResults.length||failures.length)bad.push(f);
           }
-          fs.copyFileSync(process.argv[2],'artifacts/final-luna-20261206/q05/targeted-tests.json');
+          if(r.testResults.length!==files.length)bad.push('unexpected-file-count:'+r.testResults.length);
+          if(bad.length){console.error('Q05_TEST_FAILURES '+JSON.stringify(bad));process.exit(1);}
           JS
+          if [ "$vitest_status" -ne 0 ]; then exit "$vitest_status"; fi
       - name: Typecheck affected web application
         run: pnpm --filter @physforge/web typecheck
       - name: Build exact public web source once

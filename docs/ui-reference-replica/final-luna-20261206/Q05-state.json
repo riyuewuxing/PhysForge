@@ -4,7 +4,7 @@
   "agent": "fixed-luna-Q05",
   "branch": "assist/v4-final-20261206-q05",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:32:11Z",
+  "updated_at_utc": "2026-12-06T05:37:30Z",
   "base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "product_sha_tested": null,
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -57,10 +57,8 @@
   },
   "completed": [],
   "remaining": [
-    "add Q05 direct independent oracle tests",
-    "public standard runner targeted test/typecheck/build",
-    "current-source N01 and X02 phone render/control checks",
-    "actual SVG, standalone file://, artifact evidence and final A-G matrix"
+    "rerun exact scoped tests with a per-file failure receipt",
+    "continue only if exact-source tests pass: typecheck/build/browser evidence and final A-G matrix"
   ],
   "holds": [],
   "all_assigned_tasks_done": false,
@@ -70,5 +68,17 @@
     "job_timeout_minutes": 45,
     "browser_audit_timeout_minutes": 30,
     "scope": "only fixed Q05; no shared/engine/presets/main/auth/private/local/release"
-  }
+  },
+  "failed_attempts": [
+    {
+      "run_id": 47613707898,
+      "source_sha": "227ce491c56429ebf5dacc221223635d74bbd557",
+      "conclusion": "failure",
+      "failed_step": "Run scoped X02 and N01 direct/physics tests with per-file receipt",
+      "product_build_and_browser": "NOT_RUN",
+      "evidence": "The reporter JSON was written to the hosted runner temp path; the first workflow exited before copying a per-file receipt, so no audit artifact was produced. The GitHub job log preserves the failed run.",
+      "correction": "Review found an algebra error in the new half-bias independent oracle. For R1 in series with Rg and shunt R2 adjusted to half the initial meter current, R2=Rg*R1/(Rg+R1). The Q05 oracle/browser check were corrected; product model code unchanged.",
+      "provenance": "Preserved as a failed attempt; no pass credited."
+    }
+  ]
 }

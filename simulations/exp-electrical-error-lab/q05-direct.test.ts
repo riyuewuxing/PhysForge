@@ -25,7 +25,7 @@ describe('Q05 independent X02 stock-row oracle',()=>{
       }else if(id==='half-bias-rg-bias'){
         const q=solveHalfBiasViaMna(p.halfBiasSupplyV,p.rgTrueOhm);
         expect(q.rgMeasuredOhm).toBeLessThan(q.rgTrueOhm);
-        expect(q.rgMeasuredOhm).toBeCloseTo(q.rgTrueOhm*q.rSeriesR1Ohm/(2*q.rSeriesR1Ohm+q.rgTrueOhm),8);
+        expect(q.rgMeasuredOhm).toBeCloseTo(q.rgTrueOhm*q.rSeriesR1Ohm/(q.rSeriesR1Ohm+q.rgTrueOhm),8);
         expect(q).toEqual(s.halfBias);
       }else if(id==='bulb-divider-vs-limit'){
         const q=solveBulbOperatingPoint(p);

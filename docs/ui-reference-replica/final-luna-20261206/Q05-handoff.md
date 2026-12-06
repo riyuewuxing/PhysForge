@@ -20,3 +20,6 @@ Q05-specific direct independent oracles, one exact-source public Actions workflo
 - A/B/C can remain HOLD for manual visual inspection or a real measured layout defect. Preserve original screenshots, do not soften thresholds or claim pass.
 - Keep product model files unchanged unless a Q05-local rendering defect is demonstrated; any fix must stay inside the two assigned model directories and remain in scope.
 - STOPPED/all_assigned_tasks_done=true only after all 13 rows have evidence disposition and final report/hash ledger. Overall strict acceptance remains NOT_CLAIMED. No merge, main update, release or deployment.
+
+## Preserved red attempt
+Public Actions run **47613707898**, source `227ce491c56429ebf5dacc221223635d74bbd557`, failed in the scoped Vitest step before typecheck, exact-source builds, or browser evidence. The JSON reporter was generated in the runner temp directory but the first workflow exited before copying it to the artifact, so no Q05 artifact exists for that attempt; the GitHub job log preserves it. No product model code changed. Review found that my new half-bias oracle used the wrong denominator. The correct circuit relation is `R2=Rg*R1/(Rg+R1)`; both the direct test and browser oracle now use that formula. The workflow was also changed to emit default test failures and preserve per-file JSON before a failing exit.

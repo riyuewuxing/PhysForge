@@ -335,7 +335,7 @@ function checkXEmf(s){
   return {wiring:s.emfWiring,true:[s.E,s.r],measured:[s.emf.eFittedV,s.emf.rFittedOhm],curvePoints:s.emf.uiCurve.length};
 }
 function checkXHalf(s){
-  const q=s.half;near(q.rgMeasuredOhm,q.rgTrueOhm*q.rSeriesR1Ohm/(2*q.rSeriesR1Ohm+q.rgTrueOhm));
+  const q=s.half;near(q.rgMeasuredOhm,q.rgTrueOhm*q.rSeriesR1Ohm/(q.rSeriesR1Ohm+q.rgTrueOhm));
   assert.ok(q.rgMeasuredOhm<q.rgTrueOhm);
   return {rgTrueOhm:q.rgTrueOhm,rgMeasuredOhm:q.rgMeasuredOhm,r1Ohm:q.rSeriesR1Ohm,biasRelativeErr:q.biasRelativeErr};
 }
