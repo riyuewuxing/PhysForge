@@ -455,6 +455,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const stockCaptions = usesStockChargeCaptions(params);
     const uniformCaptions = params.mode==='uniform-three-point';
     const uniformFont = viewport.height>=1700?Math.max(20,Math.round(13*classroomMarkScale(viewport.width,viewport.height))):13;
+    const tubeInkScale = params.mode==='deflection-tube'&&viewport.height>=900?Math.max(1,classroomMarkScale(viewport.width,viewport.height)):1;
+    const tubeFont=Math.round(13*tubeInkScale);
     const captionFont = stockCaptions && viewport.height >= 1700
       ? Math.max(20, Math.round(14 * classroomMarkScale(viewport.width, viewport.height)))
       : 12;
@@ -477,6 +479,10 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))]  : undefined;
     const uniformObstacles:LabelObstacle[] = uniformCaptions ? [...(viewport.hostLabelObstacles??[]),...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : [];
     const reserveUniformPoint=(x:number,y:number,r:number)=>{if(uniformCaptions)uniformObstacles.push({x,y,width:2*(r+4),height:2*(r+4)});};
+    const reserveUniformSegment=(a:{x:number;y:number},b:{x:number;y:number},r:number)=>{
+      const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/6));
+      for(let i=0;i<=n;i++)reserveUniformPoint(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,r);
+    };
     if(uniformCaptions&&activeLayers.has('particle')){const p=m.toScreen(state.px,state.py);reserveUniformPoint(p.x,p.y,Math.max(3,m.len(.04)));}
     // Only retain geometry within the label resolver's search radius. These
     // are obstacles for text placement, not changes to the sampled field.
@@ -588,8 +594,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         if(eMag>0){
           const a=m.toScreen(0,0),b=m.toScreen(1.1*sol.Ex/eMag,1.1*sol.Ey/eMag);
           arrow(a.x,a.y,b.x,b.y,blue,3);
-          reserveUniformPoint(b.x,b.y,6);
-          labels.push({id:'uniform-field-vector',x:b.x,y:b.y-uniformFont-7,text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:uniformFont+'px sans-serif',height:uniformFont+6});
+          reserveUniformSegment(a,b,3);reserveUniformPoint(b.x,b.y,8);
+          labels.push({id:'uniform-field-vector',x:b.x,y:b.y+(b.y>=a.y?1:-1)*(uniformFont+9),text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:uniformFont+'px sans-serif',height:uniformFont+6});
         }else{
           const a=m.toScreen(0,1.5);labels.push({id:'zero-uniform',x:a.x,y:a.y,text:'E = 0 · 全平面等势',color:gold,font:'bold '+(uniformFont+1)+'px sans-serif',height:uniformFont+7});
         }
@@ -622,13 +628,13 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           ctx.fillStyle=paper?'rgba(3,105,161,.07)':'rgba(56,189,248,.09)';ctx.fillRect(left.x,left.y,right.x-left.x,right.y-left.y);
           for(let i=0;i<5;i++){
             const x=-.8+i*.4,a=m.toScreen(x,-.60*sign),b=m.toScreen(x,.60*sign);
-            arrow(a.x,a.y,b.x,b.y,blue,1.4);
+            arrow(a.x,a.y,b.x,b.y,blue,1.4*tubeInkScale);
           }
         }
         for(const y of [-1,1]){
           const a=m.toScreen(-1,y),b=m.toScreen(1,y),c=y===sign?blue:y===-sign?gold:guide;
-          ctx.strokeStyle=c;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-          const mid=m.toScreen(0,y);labels.push({id:'plate-'+y,x:mid.x,y:mid.y+(y>0?-15:15),text:sign===0?'0 V':y===sign?'− 极板':'+ 极板',color:c,font:'bold 13px sans-serif'});
+          ctx.strokeStyle=c;ctx.lineWidth=5*tubeInkScale;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+          const mid=m.toScreen(0,y);labels.push({id:'plate-'+y,x:mid.x,y:mid.y+(y>0?-1:1)*(tubeFont+5),text:sign===0?'0 V':y===sign?'− 极板':'+ 极板',color:c,font:'bold '+tubeFont+'px sans-serif',height:tubeFont+4});
         }
         const axisA=m.toScreen(-1.6,0),axisB=m.toScreen(2.7,0);
         ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(axisA.x,axisA.y);ctx.lineTo(axisB.x,axisB.y);ctx.stroke();ctx.setLineDash([]);
