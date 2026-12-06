@@ -87,7 +87,7 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
     }
     const xAxisY=VB-.78;
     for(const x of [-50,-25,0,25,50]){const u=qx(x);line(pt(u,xAxisY+.06),pt(u,xAxisY),'muted');text(u,xAxisY-.18,fmt(x),'muted');}
-    text(0,xAxisY-.58,'x（约化长度）','muted');
+    text(0,xAxisY-.82,'x（约化长度）','muted');
     const E0=.5*p.waveMomentumK0**2;
     if(compact){
       text(0,-3.20,'中心 E₀='+fmt(E0)+' · ⟨H离散⟩='+fmt(s.energyExpectation,5));
