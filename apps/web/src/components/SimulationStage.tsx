@@ -986,18 +986,22 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const q02Lane=()=>{const v=viewportRef.current;return latestRef.current.presentationMode&&v.width<=500?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();};
-    // E01: only the exact generated equal-charge reset-pause beat may borrow
-    // the phone fit. Authored cameras, signed opposite stock and manual views retain ownership.
+    // E01: exact generated equal-charge/deflection reset-pause beats may borrow
+    // the measured direct fit. Authored cameras, signed opposite stock and manual views retain ownership.
     const electroEqualStock=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
       viewportRef.current.width<=500&&pm.q1MicroC===3&&pm.q2MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&
       pm.testChargeRatio===-.4&&pm.v0x===2&&pm.v0y===-.3&&pm.startY===1;
-    const electroDeck=electroEqualStock?requestedStoryDeckRef.current:null;
+    const electroDeck=p.meta.id==='em-electrostatic-field'?requestedStoryDeckRef.current:null;
     const electroBeat=electroDeck&&electroDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const electroEqualStory=!!electroDeck&&electroDeck.id==='em-electrostatic-field:presets'&&
       electroBeat?.id==='equal-same-sign-charges'&&electroBeat.simAction==='reset-pause'&&!electroBeat.camera&&latestRef.current.presentationMode;
+    const electroTubePreset=electroBeat&&['deflection-capacitor-tube','deflection-plate-contact','deflection-negative-charge','deflection-neutral'].includes(electroBeat.id)?p.presets.find(x=>x.id===electroBeat.id):null;
+    const electroTubeStory=!!electroDeck&&electroDeck.id==='em-electrostatic-field:presets'&&!!electroBeat&&!!electroTubePreset&&
+      electroBeat.simAction==='reset-pause'&&!electroBeat.camera&&latestRef.current.presentationMode&&pm.mode==='deflection-tube'&&
+      Object.entries(electroTubePreset.params).every(([key,value])=>pm[key]===value);
     const electroEqualPhone=electroEqualStock&&(!latestRef.current.presentationMode||electroEqualStory);
     const electroTubeDirect=p.meta.id==='em-electrostatic-field'&&(pm.mode==='deflection-tube'||electroEqualPhone)&&
-      (!requestedStoryDeckRef.current||electroEqualStory)&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+      (!requestedStoryDeckRef.current||electroEqualStory||electroTubeStory)&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
       !showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     const priorTubeFit=electroTubeFitRef.current;
     if(priorTubeFit&&(!electroTubeDirect||cameraRef.current!==priorTubeFit.applied)){
@@ -1013,7 +1017,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const tool=canvas.ownerDocument.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
       if(tool&&tool.width>0&&tool.height>0)os.push({role:'dock',rect:{left:tool.left-box.left,right:tool.right-box.left,top:tool.top-box.top,bottom:tool.bottom-box.top}});
       const safe=v.width<=500?measuredInductionPortraitLane(v.width,v.height,os):measuredDiagramLane(v.width,v.height,os);
-      const key=JSON.stringify([pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,electroEqualStory,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
+      const key=JSON.stringify([pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,electroEqualStory,electroTubeStory?electroBeat?.id:null,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
       const old=electroTubeFitRef.current;
       if(old?.key!==key){
         const fit=electroEqualPhone?fitE01EqualStockPhone(v,safe):fitE01DeflectionDiagram(v,safe);
