@@ -110,11 +110,11 @@ describe('Q02 E05 assigned classroom presets',()=>{
     for(const id of ['rotating-rod-cutting','faraday-copper-disk','disk-driven-power','disk-reverse-drive'] as const){
       const p=preset(id),s=createInitialState(p),initial=computeObservables(s,p),next=stepWireframeRotation(s,p,0.8).nextState,o=computeObservables(next,p);
       const c=0.5*p.magneticB*p.loopSizeL**2,emf=c*p.omegaRadS,current=emf/p.resistanceR,power=emf*current;
-      close(initial.emfV,emf,10);close(initial.currentA,current,10);
-      close(initial.drivePowerW,power,10);close(o.emfV,emf,10);
-      close(o.currentA,current,10);close(o.emTorqueNm,-c*current,10);
-      close(o.drivePowerW,power,10);close(o.driveWorkJ,power*0.8,8);
-      close(o.jouleHeatJ,power*0.8,8);close(o.energyResidualJ!,0,12);
+      close(initial.emfV!,emf,10);close(initial.currentA!,current,10);
+      close(initial.drivePowerW!,power,10);close(o.emfV!,emf,10);
+      close(o.currentA!,current,10);close(o.emTorqueNm!,-c*current,10);
+      close(o.drivePowerW!,power,10);close(o.driveWorkJ!,power*0.8,8);
+      close(o.jouleHeatJ!,power*0.8,8);close(o.energyResidualJ!,0,12);
       if(p.mode==='faraday-disk')close(o.fluxWb!,p.magneticB*Math.PI*p.loopSizeL**2,10);
       else expect('fluxWb' in o).toBe(false);
     }
