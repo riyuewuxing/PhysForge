@@ -346,7 +346,7 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
       const fmt=(v:number)=>Math.abs(v)<1e-10?'0':Number(v.toPrecision(4)).toString();
       const uniform=p.geometryType==='uniform-helix';
       text(bottom-row*.8,uniform?'Bz='+fmt(p.uniformBz)+' T   ·   q/m='+fmt(p.qOverM)+' C/kg':'I='+fmt(p.currentI)+' A   ·   q/m='+fmt(p.qOverM)+' × 10⁶ C/kg',21);
-      text(bottom-row*1.9,'t='+s.t.toFixed(5)+' s   ·   |v|='+fmt(obs.speed!)+' m/s   ·   v∥(z)='+fmt(s.velocity.z)+' m/s',20);
+      text(bottom-row*1.9,'t='+s.t.toFixed(5)+' s   ·   |v|='+fmt(obs.speed!)+' m/s   ·   v_z='+fmt(s.velocity.z)+' m/s',20);
       text(bottom-row*3.0,s.fieldDefined?'|B|='+fmt(obs.bMagT!)+' T   ·   |a洛|='+fmt(Math.hypot(s.lorentzForce.x,s.lorentzForce.y,s.lorentzForce.z))+' m/s²':'理想丝线奇异点：磁场未定义，停止积分',20);
       text(bottom-row*4.1,'虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面',18);
       viewBox.minX-=span*.04;viewBox.maxX+=span*.04;viewBox.maxY+=row*3.3;viewBox.minY-=row*4.6;
