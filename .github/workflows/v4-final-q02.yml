@@ -7,8 +7,6 @@ on:
       - 'simulations/em-eddy-vortex-field/q02-final.test.ts'
       - 'simulations/em-wireframe-rotation/q02-final.test.ts'
       - 'scripts/requalification-q02-*.mjs'
-      - 'docs/ui-reference-replica/final-luna-20261206/Q02-*'
-      - 'LUNA_RUN_STATE_Q02.json'
 permissions:
   contents: read
 jobs:
