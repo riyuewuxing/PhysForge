@@ -76,8 +76,18 @@ try{
   assert.ok(Math.abs(h1.v+1.5*omega*Math.sin(omega*h1.t))<1e-6,'harmonic analytic velocity');
   assert.ok(Math.abs(.5*h1.v*h1.v+8*h1.x*h1.x-18)<1e-5,'harmonic energy through actual browser time');
   await page.screenshot({path:path.join(UI,'Q04_B5_harmonic_running.png')});
+  await selectPreset(page,'nonlinear-duffing-expr',true);
+  await page.waitForFunction(()=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.odeRendered||'null');return s?.template==='custom-expr'&&s.t===0&&s.solverValid===1;});
+  const duffingInitial=await readOde();
+  await play.click();
+  await page.waitForFunction(()=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.odeRendered||'null');return s?.t>=.35&&s.solverValid===1;},null,{timeout:12000});
+  await play.click();
+  const duffingPaused=await readOde();
+  assert.ok(duffingPaused.t>=.35&&Number.isFinite(duffingPaused.x)&&Number.isFinite(duffingPaused.v)&&duffingPaused.solverValid===1,'Q04 stock Duffing actual browser state');
+  await page.screenshot({path:path.join(UI,'Q04_B5_duffing_stock_running.png')});
+  const defaultDuffing={initial:duffingInitial,paused:duffingPaused};
   const b5=await auditB5Ode(page,serverResult.origin);
-  online.b5={harmonicInitial:h0,harmonicPaused:h1,focused:b5,presets:B5_IDS};
+  online.b5={harmonicInitial:h0,harmonicPaused:h1,defaultDuffing,focused:b5,presets:B5_IDS};
   // The Lagrangian preset is driven, so verify real browser-time advance and
   // finite state rather than demanding conservation of an unforced Hamiltonian.
   await selectPreset(page,'lagrangian-driven-pendulum',true);

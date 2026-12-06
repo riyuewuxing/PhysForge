@@ -251,7 +251,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     const scientific=(v:number)=>{if(v===0)return '0';const [m,e]=v.toExponential(3).split('e');return m+'\\times 10^{'+Number(e)+'}';};
     if(p.mode==='double-pendulum')return [
       {id:'dp-energy',label:'双摆机械能（铅直向下为角度零点）',latex:'E=T+U',substitutedLatex:'E='+s.dpCurrentEnergy.toFixed(4)+'\\ \\mathrm J'},
-      {id:'dp-kinetic',label:'动能与耦合项',latex:'\\begin{aligned}\\omega_i&=\\dot\\theta_i,\\quad i=1,2\\\\M_1&=m_1+m_2,\\quad c_{12}=\\cos(\\theta_1-\\theta_2)\\\\T&=\\tfrac12M_1L_1^2\\omega_1^2\\\\&+\\tfrac12m_2L_2^2\\omega_2^2\\\\&+m_2L_1L_2\\omega_1\\omega_2c_{12}\\end{aligned}'},
+      {id:'dp-kinetic',label:'动能与耦合项',latex:'\\begin{aligned}\\omega_i&=\\dot\\theta_i,\\quad i=1,2\\\\M_1&=m_1+m_2\\\\c_{12}&=\\cos(\\theta_1-\\theta_2)\\\\T&=\\tfrac12M_1L_1^2\\omega_1^2\\\\&+\\tfrac12m_2L_2^2\\omega_2^2\\\\&+m_2L_1L_2\\omega_1\\omega_2c_{12}\\end{aligned}'},
       {id:'dp-potential',label:'重力势能（固定支点为零）',latex:'\\begin{aligned}U&=-m_1gL_1\\cos\\theta_1\\\\&-m_2gL_1\\cos\\theta_1\\\\&-m_2gL_2\\cos\\theta_2\\end{aligned}'},
       {id:'dp-section',label:'真实事件定位截面',latex:'\\theta_1=2k\\pi,\\quad\\dot\\theta_1>0',substitutedLatex:'N='+s.poincarePts.length},
       {id:'dp-separation',label:'两主值角差的欧氏距离，不是李雅普诺夫指数',latex:'d=\\sqrt{\\Delta\\theta_1^2+\\Delta\\theta_2^2}',substitutedLatex:'d='+scientific(computeObservables(s,p).dpDivergenceRad!)+'\\ \\mathrm{rad}'}
