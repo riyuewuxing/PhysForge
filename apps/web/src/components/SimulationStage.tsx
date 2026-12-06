@@ -1930,7 +1930,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(fresh||!model.generatorBoundsFit(pp,v,safe)||!model.generatorBoundsFit(pp,shifted,safe)){
         let next=model.fitGeneratorViewport(pp,v,safe);
         if(next&&shift){
-          const bounds=model.generatorDiagramBounds(pp),left=bounds.minX+Math.min(0,shift),right=bounds.maxX+Math.max(0,shift);
+          const bounds=model.generatorDiagramBounds(pp,v.width/Math.max(1,v.height)<.82),left=bounds.minX+Math.min(0,shift),right=bounds.maxX+Math.max(0,shift);
           const ppm=Math.min(getPixelsPerMeter(next),(safe.right-safe.left-54)/(right-left));
           next={...next,scale:ppm/(.24*Math.min(v.width,v.height)),
             offsetX:(safe.left+safe.right)/2-(left+right)*ppm/2-.45*v.width,
@@ -2210,8 +2210,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         transformerSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
       }
       const safe=transformerSafeRef.current!.safe;
-      if(fresh||!model.transformerBoundsFit(v,safe)){
-        const next=model.fitTransformerViewport(v,safe);
+      if(fresh||!model.transformerBoundsFit(v,safe,pp)){
+        const next=model.fitTransformerViewport(v,safe,pp);
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
@@ -3312,7 +3312,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.eddyView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:eddySafeRef.current?.safe});
     }
     if(p.meta.id==='em-ac-generator-rms'&&frame&&drawState!==null){
-      const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams);
+      const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams,vp.width/Math.max(1,vp.height)<.82);
       canvas.dataset.generatorRendered=JSON.stringify({t:frame.t,waveform:pm.waveform,freqHz:pm.freqHz,dutyCycleD:pm.dutyCycleD,loadR:pm.loadR,...p.engine.computeObservables(drawState,pm)});
       canvas.dataset.generatorView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:generatorSafeRef.current?.safe,stockStory:generatorStockStory,automatic:generatorAutomatic});
     }
@@ -3354,7 +3354,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.waveOpticsRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='em-transformer-grid'&&frame&&drawState!==null){
-      const model=p as unknown as TransformerStagePlugin,b=model.transformerDiagramBounds();
+      const model=p as unknown as TransformerStagePlugin,b=model.transformerDiagramBounds(vp,pm as TransformerGridParams);
       canvas.dataset.transformerRendered=JSON.stringify({t:frame.t,mode:pm.mode,sourceU0:pm.sourceU0,primaryR0:pm.primaryR0,n1Ratio:pm.n1Ratio,n2Ratio:pm.n2Ratio,n3Ratio:pm.n3Ratio,loadR2:pm.loadR2,loadR3:pm.loadR3,parallelUsersCount:pm.parallelUsersCount,branch3Closed:pm.branch3Closed,genPowerKw:pm.genPowerKw,stepUpRatioK1:pm.stepUpRatioK1,lineResistanceR:pm.lineResistanceR,...p.engine.computeObservables(drawState,pm)});
       canvas.dataset.transformerView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:transformerSafeRef.current?.safe});
     }

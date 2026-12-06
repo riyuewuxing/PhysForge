@@ -1,7 +1,7 @@
 import { resolvePluginParams, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { createInitialState, stepAcGeneratorRms, type AcGeneratorParams } from './engine.js';
-import { emAcGeneratorRmsPlugin as plugin } from './plugin.js';
+import { emAcGeneratorRmsPlugin as plugin, generatorDiagramBounds } from './plugin.js';
 import { acGeneratorPresets } from './presets.js';
 
 const stock=resolvePluginParams(plugin.paramSchema,acGeneratorPresets[0]!.params);
@@ -18,6 +18,15 @@ function labels(p:AcGeneratorParams,t:number,width=1280,height=720){
  plugin.renderCanvas?.(ctx as unknown as CanvasRenderingContext2D,fixture(p,t),p,v,new Set(['coil3d','powerFill']));
  return out;
 }
+function screenMarks(p:AcGeneratorParams,width:number,height:number){
+ const out:{text:string;font:string;x:number;y:number}[]=[],noop=()=>{};
+ const ctx={font:'10px sans-serif',save:noop,restore:noop,beginPath:noop,closePath:noop,setLineDash:noop,
+  moveTo:noop,lineTo:noop,arc:noop,fill:noop,stroke:noop,fillRect:noop,createLinearGradient:()=>({addColorStop:noop}),
+  measureText:(s:string)=>({width:s.length*7}),fillText(s:string,x:number,y:number){out.push({text:s,font:this.font,x,y});}};
+ const v:Viewport={width,height,dpr:1,offsetX:0,offsetY:0,scale:1};
+ plugin.renderCanvas?.(ctx as unknown as CanvasRenderingContext2D,fixture(p,0),p,v,new Set(['coil3d','powerFill']));
+ return out;
+}
 describe('stock sine neutral-plane teaching readouts',()=>{
  it.each([0,.25])('calls only the exact intended phase neutral at %s seconds',t=>{
   const real=fixture(stock,t);
@@ -26,7 +35,8 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(labels(stock,t)).toContainEqual({text:'中性面 · 线圈平面 ⟂ B · e=0',font:'13px sans-serif'});
   const first=plugin.formatFormulas?.(real,stock).find(x=>x.id==='ac-rms-eq');
   expect(first?.label).toBe('θ：从 B 到线圈法线的有向角');
-  expect(first?.latex).toContain('\\theta=k\\pi:\\;|\\Phi|=BS,\\ e=0');
+  expect(first?.latex).toContain('\\theta=k\\pi:\\Phi=\\pm BS');
+  expect(first?.latex).toContain('e=0');
   expect(first?.substitutedLatex).toContain('e=0.00');
  });
  it('does not round an off-neutral pose into an exact maximum or a falsely-zero induction',()=>{
@@ -45,7 +55,7 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   expect(labels({...isolated,freqHz:3},0,3840,2160).find(x=>x.text.startsWith('u / V'))?.font).toBe('13px sans-serif');
   expect(marks.some(x=>x.text==='N'||x.text==='S')).toBe(false);
   expect(marks.some(x=>x.text.includes('中性面'))).toBe(false);
-  expect(plugin.formatFormulas?.(fixture(isolated,0),isolated).find(x=>x.id==='ac-rms-eq')?.latex).toBe('A=NBS\\omega\\;\\text{(幅值标定)}');
+  expect(plugin.formatFormulas?.(fixture(isolated,0),isolated).find(x=>x.id==='ac-rms-eq')?.latex).toBe('A=NBS\\omega');
  });
  it('labels realized square and DC-shifted voltage bounds without changing the voltage zero axis',()=>{
   const d=resolvePluginParams(plugin.paramSchema,acGeneratorPresets.find(q=>q.id==='duty-square-wave-rms')!.params);
@@ -73,6 +83,29 @@ describe('stock sine neutral-plane teaching readouts',()=>{
   const altered={...isolated,freqHz:3};
   const other=plugin.exportDiagramIR?.(fixture(altered,0),altered);
   expect(other?.primitives.find(p=>p.kind==='mathLabel')).toMatchObject({text:expect.stringContaining('U_{\\rm rms}=')});
+ });
+
+ it('stacks the physical generator and complete RMS plot in portrait while retaining full size labels',()=>{
+  const row=screenMarks(stock,390,844);
+  const plane=row.find(q=>q.text.startsWith('中性面')),title=row.find(q=>q.text==='正弦交流 · 负载');
+  const voltage=row.find(q=>q.text.startsWith('u / V')),power=row.find(q=>q.text.startsWith('p / W'));
+  const phase=row.find(q=>q.text.startsWith('t/T ·'));
+  expect(plane&&title&&voltage&&power&&phase).toBeTruthy();
+  expect(plane!.y).toBeLessThan(title!.y);
+  expect(title!.y+12).toBeLessThan(voltage!.y);
+  expect(voltage!.y+12).toBeLessThan(power!.y);
+  expect(power!.y+12).toBeLessThan(phase!.y);
+  expect(voltage!.font).toBe('13px sans-serif');
+  expect(title!.font).toBe('bold 14px sans-serif');
+  expect(generatorDiagramBounds(stock,true)).toMatchObject({minX:-2.85,maxX:-.05,minY:-3.85,maxY:1.45});
+ });
+
+ it('keeps duty-cycle labels separate from the plot in portrait',()=>{
+  const duty=resolvePluginParams(plugin.paramSchema,acGeneratorPresets.find(q=>q.id==='duty-square-wave-rms')!.params);
+  const row=screenMarks(duty,390,844),phase=row.find(q=>q.text.startsWith('t/T ·'))!,dutyMark=row.find(q=>q.text.startsWith('D='))!;
+  expect(row.find(q=>q.text.startsWith('u / V'))?.font).toBe('13px sans-serif');
+  expect(row.find(q=>q.text.startsWith('p / W'))?.font).toBe('13px sans-serif');
+  expect(dutyMark.y+10).toBeLessThan(phase.y);
  });
 
 });

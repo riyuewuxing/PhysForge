@@ -12,6 +12,55 @@ import {
 } from './engine.js';
 
 describe('M07 mech-conical-turntable verification', () => {
+  it('keeps the classroom equations correct while stacking long formula rows', () => {
+    const conePreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='conical-pendulum-steady');
+    expect(conePreset).toBeDefined();
+    const coneParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,conePreset!.params) as ConicalTurntableParams;
+    const coneState=createInitialState(coneParams);
+    const coneFormula=mechConicalTurntablePlugin.formatFormulas?.(coneState,coneParams)?.[0]?.latex??'';
+    expect(coneFormula).toContain('T\\cos\\theta=mg');
+    expect(coneFormula).toContain('r=L\\sin\\theta');
+    expect(coneFormula).toContain('T\\sin\\theta=m\\omega^2r');
+
+    const dualPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-friction-flip');
+    expect(dualPreset).toBeDefined();
+    expect(mechConicalTurntablePlugin.meta.title).toBe('圆盘与摆');
+    const dualParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,dualPreset!.params) as ConicalTurntableParams;
+    const dualState=createInitialState(dualParams);
+    const dualFormulas=mechConicalTurntablePlugin.formatFormulas?.(dualState,dualParams)??[];
+    const feasibility=dualFormulas.find(formula=>formula.id==='static-feasibility')?.latex??'';
+    expect(feasibility).toContain('T_{\\min}\\!=\\!\\max(0,Q_A\\!-\\!F_A,Q_B\\!-\\!F_B)');
+    const threshold=dualFormulas.find(formula=>formula.id==='critical-omegas')?.latex??'';
+    expect(feasibility).toContain('T_{\\max}\\!=\\!\\min(Q_A\\!+\\!F_A,Q_B\\!+\\!F_B)');
+    expect(feasibility).toContain('\\scriptstyle');
+    expect(threshold).toContain('D=m_Br_B-m_Ar_A');
+    expect(threshold).toContain('r_D=\\frac{|D|}{m_A+m_B}');
+    expect(threshold).toContain('\\omega_3=\\sqrt{\\mu g/r_D}');
+    const sampled=dualFormulas.find(formula=>formula.id==='critical-omegas')?.substitutedLatex??'';
+    const feasibilityValues=dualFormulas.find(formula=>formula.id==='static-feasibility')?.substitutedLatex??'';
+    expect(feasibilityValues).toContain('2.790');
+    expect(feasibilityValues).toContain('4.674');
+    expect(dualFormulas.find(formula=>formula.id==='static-feasibility')?.label).toContain('下界 / 上界（N）');
+    expect(sampled).toContain('1.400');
+    expect(sampled).toContain('1.565');
+    expect(sampled).toContain('1.917');
+    expect(dualFormulas.find(formula=>formula.id==='critical-omegas')?.label).toBe('ω₁ / ω₂ / ω₃（rad/s）');
+    const balancedPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-balanced');
+    expect(balancedPreset).toBeDefined();
+    const balancedParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,balancedPreset!.params) as ConicalTurntableParams;
+    const balancedState=createInitialState(balancedParams);
+    const balancedThreshold=mechConicalTurntablePlugin.formatFormulas?.(balancedState,balancedParams)?.find(formula=>formula.id==='critical-omegas')?.latex??'';
+    expect(balancedThreshold).toContain('m_Br_B=m_Ar_A');
+    expect(balancedThreshold).toContain('无有限失稳阈值');
+    const breakoutPreset=mechConicalTurntablePlugin.presets.find(p=>p.id==='turntable-breakout');
+    expect(breakoutPreset).toBeDefined();
+    const breakoutParams=resolvePluginParams(mechConicalTurntablePlugin.paramSchema,breakoutPreset!.params) as ConicalTurntableParams;
+    const breakoutState=createInitialState(breakoutParams);
+    const ledger=mechConicalTurntablePlugin.formatFormulas?.(breakoutState,breakoutParams)?.find(formula=>formula.id==='kinetic-ledger');
+    expect(ledger?.label).toBe('ΔK / (W_d−Q)（J）');
+    expect(ledger?.latex).toBe('K-K_0=W_d-Q');
+    expect(ledger?.substitutedLatex).toContain('\\;');
+  });
   it('keeps stock omega values representable in the native range, including A-dominant 1.72', () => {
     const range=mechConicalTurntablePlugin.paramSchema.find(f=>f.key==='omega');
     expect(range?.kind).toBe('number');
@@ -158,7 +207,7 @@ describe('H26 dynamic and energetic checks',()=>{
 });
 
 import { staticFeasibility } from './engine.js';
-import { turntableDiagram,staticForceSweep,fitTurntableViewport,turntableBoundsFit } from './diagram.js';
+import { turntableDiagram,staticForceSweep,fitTurntableViewport,turntableBoundsFit,turntablePortraitLayout,turntableInitialView } from './diagram.js';
 describe('H26 M07 linked diagrams and parameter-domain contracts',()=>{
   const p:ConicalTurntableParams={mode:'turntable-dual',omega:1.7,massA:1,massB:2,radiusA:.6,radiusB:1.5,mu:.3,pendulumLength:1.5};
   it('samples only the real piecewise-linear feasible domain and includes all three thresholds',()=>{
@@ -215,6 +264,24 @@ describe('H26 M07 linked diagrams and parameter-domain contracts',()=>{
     expect(d.items.some(i=>i.role==='top-bob')).toBe(true);
     expect(d.items.some(i=>i.role==='disk')).toBe(false);
   });
+});
+
+it('stacks the disk and force sweep inside the portrait formula-safe viewport',()=>{
+  const params:ConicalTurntableParams={mode:'turntable-dual',omega:4,massA:2.5,massB:1,radiusA:.6,radiusB:1.5,mu:.3,pendulumLength:1.5};
+  const state=createInitialState(params),before=structuredClone(state),viewport={width:390,height:844,dpr:1,scale:1,offsetX:0,offsetY:0};
+  const layout=turntablePortraitLayout(params,viewport);
+  expect(layout).toMatchObject({bodyOffsetY:0,plotOffsetX:-2.51*diskRadius(params),plotOffsetY:-3.8*diskRadius(params)});
+  expect(turntableDiagram(state,params).items.find(item=>item.role==='block-a')?.primitive)
+    .toMatchObject({kind:'block',cx:state.a.x,cy:state.a.y});
+  const safe={left:30,right:200,top:90,bottom:760},fit=fitTurntableViewport(state,params,viewport,safe);
+  expect(fit).not.toBeNull();
+  expect(turntableBoundsFit(state,params,fit!,safe)).toBe(true);
+  const initial=turntableInitialView(state,params,viewport),storyViewport={...viewport,scale:initial.scale,
+    offsetX:initial.offsetRatioX*viewport.width,offsetY:initial.offsetRatioY*viewport.height};
+  const storySafe={left:28,right:Math.min(viewport.width-28,viewport.width*.52),top:96,bottom:viewport.height-170};
+  expect(turntableBoundsFit(state,params,storyViewport,storySafe)).toBe(true);
+  expect(turntablePortraitLayout(params,{width:1024,height:571})).toBeNull();
+  expect(state).toEqual(before);
 });
 
 it('uses exact Coulomb onset and near-critical motion without low-speed drag regularization',()=>{

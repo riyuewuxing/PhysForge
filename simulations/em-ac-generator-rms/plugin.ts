@@ -39,17 +39,34 @@ const paramSchema: readonly ParamFieldSpec<AcGeneratorParams>[] = [
 
 type Point={x:number;y:number};
 type WavePoint={phase:number;voltage:number};
+type GeneratorLayout={
+  centerX:number;centerY:number;graph:{left:number;right:number};
+  voltageCenter:number;voltageHalf:number;powerBase:number;powerHeight:number;railY:number;
+  titleY:number;voltageY:number;powerY:number;phaseTickY:number;phaseAxisY:number;
+};
 const centerX=-1.45, cameraSin=.4, cameraCos=Math.sqrt(1-cameraSin**2);
-const graph=(p:AcGeneratorParams)=>isGeneratorLoad(p)?{left:.08,right:2.48}:{left:-2.25,right:2.25};
+const graph=(p:AcGeneratorParams,layout?:GeneratorLayout)=>layout?.graph??(isGeneratorLoad(p)?{left:.08,right:2.48}:{left:-2.25,right:2.25});
 const voltageCenter=.49,voltageHalf=.36,powerBase=-.78,powerHeight=.47,railY=-1.12;
+function generatorLayout(p:AcGeneratorParams,width:number,height:number):GeneratorLayout{
+  const portrait=width/Math.max(1,height)<.82;
+  if(!portrait)return {centerX,centerY:0,graph:graph(p),
+    voltageCenter,voltageHalf,powerBase,powerHeight,railY,titleY:1.28,voltageY:1.02,powerY:-.12,phaseTickY:-.94,phaseAxisY:p.waveform==='duty-square'?-1.33:-1.08};
+  if(isGeneratorLoad(p))return {centerX,centerY:0,
+    graph:{left:centerX-1.18,right:centerX+1.18},voltageCenter:-2.05,voltageHalf:.5,powerBase:-3.2,powerHeight:.35,railY,
+    titleY:-1,voltageY:-1.25,powerY:-2.64,phaseTickY:-3.4,phaseAxisY:-3.64};
+  return {centerX,centerY:0,graph:graph(p),
+    voltageCenter:.95,voltageHalf:.7,powerBase:-.82,powerHeight:.66,railY,
+    titleY:2.22,voltageY:1.94,powerY:.04,phaseTickY:p.waveform==='duty-square'?-1.28:-1.08,
+    phaseAxisY:p.waveform==='duty-square'?-1.55:-1.34};
+}
 // Physical source cards use e=0 only at the actual neutral phase (roundoff tolerance).
 const classroomNeutralPhase=(s:AcGeneratorState,p:AcGeneratorParams)=>isGeneratorLoad(p)&&p.magneticB>0&&Math.abs(Math.sin(s.angleRad))<1e-10;
 const classroomEmfText=(s:AcGeneratorState,p:AcGeneratorParams)=>(classroomNeutralPhase(s,p)?0:s.sourceEmfV).toFixed(2);
-const phaseX=(p:AcGeneratorParams,f:number)=>{const g=graph(p);return g.left+(g.right-g.left)*f;};
+const phaseX=(p:AcGeneratorParams,f:number,layout?:GeneratorLayout)=>{const g=graph(p,layout);return g.left+(g.right-g.left)*f;};
 const uScale=(s:AcGeneratorState)=>Math.max(1,s.loadPeakAbsV);
 const pScale=(s:AcGeneratorState,p:AcGeneratorParams)=>Math.max(.1,uScale(s)**2/Math.max(.1,p.loadR));
-const uPoint=(w:WavePoint,s:AcGeneratorState,p:AcGeneratorParams):Point=>({x:phaseX(p,w.phase),y:voltageCenter+voltageHalf*w.voltage/uScale(s)});
-const pPoint=(w:WavePoint,s:AcGeneratorState,p:AcGeneratorParams):Point=>({x:phaseX(p,w.phase),y:powerBase+powerHeight*w.voltage**2/(Math.max(.1,p.loadR)*pScale(s,p))});
+const uPoint=(w:WavePoint,s:AcGeneratorState,p:AcGeneratorParams,layout?:GeneratorLayout):Point=>({x:phaseX(p,w.phase,layout),y:(layout?.voltageCenter??voltageCenter)+(layout?.voltageHalf??voltageHalf)*w.voltage/uScale(s)});
+const pPoint=(w:WavePoint,s:AcGeneratorState,p:AcGeneratorParams,layout?:GeneratorLayout):Point=>({x:phaseX(p,w.phase,layout),y:(layout?.powerBase??powerBase)+(layout?.powerHeight??powerHeight)*w.voltage**2/(Math.max(.1,p.loadR)*pScale(s,p))});
 
 /** A one-period graph with explicit one-sided endpoints, never a diagonal across an ideal jump. */
 export function waveformSegments(s:AcGeneratorState,p:AcGeneratorParams):WavePoint[][]{
@@ -69,20 +86,22 @@ export function waveformSegments(s:AcGeneratorState,p:AcGeneratorParams):WavePoi
     });
   });
 }
-function coilGeometry(s:AcGeneratorState){
+function coilGeometry(s:AcGeneratorState,cx=centerX,cy=0){
   // B along +x, coil normal (cosθ,0,sinθ), horizontal side (-sinθ,0,cosθ).
   // Orthographic oblique camera horizontal axis (cosα,0,sinα); vertical axis +y.
   const h=.55*(-Math.sin(s.angleRad)*cameraCos+Math.cos(s.angleRad)*cameraSin);
-  return {a:{x:centerX-h,y:0},b:{x:centerX+h,y:0},corners:[
-    {x:centerX-h,y:.52},{x:centerX+h,y:.52},{x:centerX+h,y:-.52},{x:centerX-h,y:-.52}
+  return {a:{x:cx-h,y:cy},b:{x:cx+h,y:cy},corners:[
+    {x:cx-h,y:cy+.52},{x:cx+h,y:cy+.52},{x:cx+h,y:cy-.52},{x:cx-h,y:cy-.52}
   ]};
 }
 export interface GeneratorSafeRect{left:number;right:number;top:number;bottom:number}
-export function generatorDiagramBounds(p:AcGeneratorParams){
+export function generatorDiagramBounds(p:AcGeneratorParams,portrait=false){
+  if(portrait&&isGeneratorLoad(p))return {minX:-2.85,maxX:-.05,minY:-3.85,maxY:1.45};
+  if(portrait)return {minX:-2.35,maxX:2.35,minY:-1.8,maxY:2.48};
   return {minX:isGeneratorLoad(p)?-2.55:-2.43,maxX:2.6,minY:p.waveform==='duty-square'?-1.35:-1.2,maxY:1.18};
 }
 export function fitGeneratorViewport(p:AcGeneratorParams,v:Viewport,safe:GeneratorSafeRect):Viewport|null{
-  const b=generatorDiagramBounds(p),w=safe.right-safe.left,h=safe.bottom-safe.top;
+  const w=safe.right-safe.left,h=safe.bottom-safe.top,b=generatorDiagramBounds(p,v.width/Math.max(1,v.height)<.82);
   if(w<170||h<140)return null;
   const ppm=Math.min((w-54)/(b.maxX-b.minX),(h-44)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
@@ -91,7 +110,7 @@ export function fitGeneratorViewport(p:AcGeneratorParams,v:Viewport,safe:Generat
     offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function generatorBoundsFit(p:AcGeneratorParams,v:Viewport,safe:GeneratorSafeRect){
-  const b=generatorDiagramBounds(p),m=createWorldMapper(v);
+  const b=generatorDiagramBounds(p,v.width/Math.max(1,v.height)<.82),m=createWorldMapper(v);
   return m.toX(b.minX)>=safe.left+12&&m.toX(b.maxX)<=safe.right-12&&m.toY(b.maxY)>=safe.top+10&&m.toY(b.minY)<=safe.bottom-10;
 }
 function initialView(p:AcGeneratorParams,v:{width:number;height:number}){
@@ -168,7 +187,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
     return {width:900,height:520,viewBox:generatorDiagramBounds(p),title:'负载电压与热功率 · '+waveName[p.waveform],primitives};
   },
   renderCanvas:(ctx,s,p,v,layers)=>{
-    const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
+    const layout=generatorLayout(p,v.width,v.height),m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#f472b6',labels:CanvasLabel[]=[];
     // Scale CSS ink for signed generator stock and exact synthetic classroom controls without changing graph geometry.
     const stockSyntheticInk=isStockSyntheticClassroom(p);
@@ -187,21 +206,22 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
     const rect=(x:number,y:number,w:number,h:number,c:string)=>{const a=m.toScreen(x,y+h),b=m.toScreen(x+w,y);ctx.fillStyle=c;ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);};
     ctx.save();
     if(layers.has('coil3d')&&isGeneratorLoad(p)){
-      for(const [x,c,name] of [[-2.34,'#fb7185','N'],[-.8,'#38bdf8','S']] as const){
-        const a=m.toScreen(x,.64),b=m.toScreen(x+.28,-.64);
+      for(const [dx,c,name] of [[-.89,'#fb7185','N'],[.65,'#38bdf8','S']] as const){
+        const x=layout.centerX+dx,y=layout.centerY,a=m.toScreen(x,y+.64),b=m.toScreen(x+.28,y-.64);
         const g=ctx.createLinearGradient(a.x,a.y,b.x,b.y);g.addColorStop(0,paper?'#e2e8f0':c);g.addColorStop(.42,paper?'#cbd5e1':'#334155');g.addColorStop(1,paper?'#94a3b8':'#0f172a');
         ctx.fillStyle=g;ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
-        label('pole-'+name,x+.14,0,name,ink,'bold 15px sans-serif');
+        label('pole-'+name,x+.14,y,name,ink,'bold 15px sans-serif');
       }
-      for(const y of [-.64,.72]){
-        line([{x:-2.02,y},{x:-.84,y}],blue,1.4);
-        line([{x:-.94,y:y+.05},{x:-.84,y},{x:-.94,y:y-.05}],blue,1.4);
+      for(const dy of [-.64,.72]){
+        const y=layout.centerY+dy;
+        line([{x:layout.centerX-.57,y},{x:layout.centerX+.61,y}],blue,1.4);
+        line([{x:layout.centerX+.51,y:y+.05},{x:layout.centerX+.61,y},{x:layout.centerX+.51,y:y-.05}],blue,1.4);
       }
-      line([{x:centerX,y:-.66},{x:centerX,y:.71}],muted,1.4);
-      const c=coilGeometry(s);path(c.corners,true);ctx.strokeStyle=paper?'#92400e':'#f59e0b';ctx.lineWidth=5;ctx.stroke();
+      line([{x:layout.centerX,y:layout.centerY-.66},{x:layout.centerX,y:layout.centerY+.71}],muted,1.4);
+      const c=coilGeometry(s,layout.centerX,layout.centerY);path(c.corners,true);ctx.strokeStyle=paper?'#92400e':'#f59e0b';ctx.lineWidth=5;ctx.stroke();
       path(c.corners,true);ctx.strokeStyle=paper?'#78350f':'#fde68a';ctx.lineWidth=1.8;ctx.stroke();
-      label('generator-field',centerX,.92,'B →  ·  线圈斜投影',blue);
-      label('generator-source',centerX,-.79,'源 e = '+classroomEmfText(s,p)+' V',gold);
+      label('generator-field',layout.centerX,layout.centerY+.92,'B →  ·  线圈斜投影',blue);
+      label('generator-source',layout.centerX,layout.centerY-.79,'源 e = '+classroomEmfText(s,p)+' V',gold);
       const phaseReading='θ='+(s.referencePhase*360).toFixed(0)+'° · Φ='+s.fluxWb.toFixed(3)+' Wb';
       const exact=classroomNeutralPhase(s,p);
       const plane=isGeneratorLoad(p)
@@ -209,46 +229,46 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
           :exact?'中性面 · 线圈平面 ⟂ B · e=0'
             :s.atNeutralPlane?'近中性面 · |Φ|≈BS · e≈0':phaseReading
         :s.atNeutralPlane?'中性面附近 · |Φ| 最大、e≈0':phaseReading;
-      label('generator-plane',centerX,1.14,plane,s.atNeutralPlane?gold:muted);
+      label('generator-plane',layout.centerX,layout.centerY+1.14,plane,s.atNeutralPlane?gold:muted);
     }
     if(layers.has('powerFill')){
-      const g=graph(p),mid=(g.left+g.right)/2,us=uScale(s),ps=pScale(s,p);
-      const avgY=powerBase+powerHeight*s.pAvgW/ps;
-      rect(g.left,powerBase,g.right-g.left,avgY-powerBase,paper?'rgba(180,110,0,.12)':'rgba(251,191,36,.12)');
+      const g=graph(p,layout),mid=(g.left+g.right)/2,us=uScale(s),ps=pScale(s,p);
+      const avgY=layout.powerBase+layout.powerHeight*s.pAvgW/ps;
+      rect(g.left,layout.powerBase,g.right-g.left,avgY-layout.powerBase,paper?'rgba(180,110,0,.12)':'rgba(251,191,36,.12)');
       for(const segment of waveformSegments(s,p)){
-        const pp=segment.map(w=>pPoint(w,s,p));
-        path([{x:pp[0]!.x,y:powerBase},...pp,{x:pp.at(-1)!.x,y:powerBase}],true);
+        const pp=segment.map(w=>pPoint(w,s,p,layout));
+        path([{x:pp[0]!.x,y:layout.powerBase},...pp,{x:pp.at(-1)!.x,y:layout.powerBase}],true);
         ctx.fillStyle=paper?'rgba(190,18,60,.13)':'rgba(244,114,182,.17)';ctx.fill();
-        line(segment.map(w=>uPoint(w,s,p)),blue,2.3);line(pp,rose,2.3);
+        line(segment.map(w=>uPoint(w,s,p,layout)),blue,2.3);line(pp,rose,2.3);
       }
-      line([{x:g.left,y:voltageCenter},{x:g.right,y:voltageCenter}],muted);
-      line([{x:g.left,y:voltageCenter-voltageHalf},{x:g.left,y:voltageCenter+voltageHalf}],muted);
-      line([{x:g.left,y:powerBase},{x:g.right,y:powerBase}],muted);
-      line([{x:g.left,y:powerBase},{x:g.left,y:powerBase+powerHeight}],muted);
+      line([{x:g.left,y:layout.voltageCenter},{x:g.right,y:layout.voltageCenter}],muted);
+      line([{x:g.left,y:layout.voltageCenter-layout.voltageHalf},{x:g.left,y:layout.voltageCenter+layout.voltageHalf}],muted);
+      line([{x:g.left,y:layout.powerBase},{x:g.right,y:layout.powerBase}],muted);
+      line([{x:g.left,y:layout.powerBase},{x:g.left,y:layout.powerBase+layout.powerHeight}],muted);
       ctx.setLineDash([5,4]);line([{x:g.left,y:avgY},{x:g.right,y:avgY}],gold,1.8);ctx.setLineDash([]);
-      const x=phaseX(p,s.referencePhase),up=uPoint({phase:s.referencePhase,voltage:s.uInstV},s,p),pp=pPoint({phase:s.referencePhase,voltage:s.uInstV},s,p);
-      ctx.setLineDash([3,4]);line([{x,y:powerBase},{x,y:voltageCenter+voltageHalf}],muted);ctx.setLineDash([]);
+      const x=phaseX(p,s.referencePhase,layout),up=uPoint({phase:s.referencePhase,voltage:s.uInstV},s,p,layout),pp=pPoint({phase:s.referencePhase,voltage:s.uInstV},s,p,layout);
+      ctx.setLineDash([3,4]);line([{x,y:layout.powerBase},{x,y:layout.voltageCenter+layout.voltageHalf}],muted);ctx.setLineDash([]);
       for(const [q,c] of [[up,blue],[pp,rose]] as const){const pt=m.toScreen(q.x,q.y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,2*Math.PI);ctx.fill();}
-      label('wave-title',mid,1.28,waveName[p.waveform]+(isGeneratorLoad(p)?' · 负载':' · 幅值按 NBSω 标定'),ink,'bold 14px sans-serif');
+      label('wave-title',mid,layout.titleY,waveName[p.waveform]+(isGeneratorLoad(p)?' · 负载':' · 幅值按 NBSω 标定'),ink,'bold 14px sans-serif');
       const rectified=p.waveform==='half-wave'||p.waveform==='full-wave';
       const amplitude=Math.abs(s.uPeakV);
       const voltageRange=rectified?'0–'+s.loadPeakAbsV.toFixed(1):
         stockSyntheticInk&&p.waveform==='duty-square'?(p.dutyCycleD<=0?'0':p.dutyCycleD>=1?amplitude.toFixed(1):'0–'+amplitude.toFixed(1)):
         stockSyntheticInk&&p.waveform==='dc-plus-sine'?(p.dcOffsetV-amplitude).toFixed(1).replace('-','−')+' 至 '+(p.dcOffsetV+amplitude).toFixed(1):
         '±'+us.toFixed(1);
-      label('wave-voltage',mid,1.02,'u / V · '+voltageRange+' · Urms='+s.uRmsV.toFixed(2),blue);
+      label('wave-voltage',mid,layout.voltageY,'u / V · '+voltageRange+' · Urms='+s.uRmsV.toFixed(2),blue);
       const powerPeak=p.waveform==='half-wave'?s.loadPeakAbsV**2/Math.max(.1,p.loadR):ps;
-      label('wave-power',mid,-.12,'p / W · 0–'+powerPeak.toFixed(1)+' · Pavg='+s.pAvgW.toFixed(2),rose);
-      for(const f of [0,.5,1])label('phase-'+f,phaseX(p,f),-.94,f===0?'0':f===.5?'½':'1',muted,'11px sans-serif');
+      label('wave-power',mid,layout.powerY,'p / W · 0–'+powerPeak.toFixed(1)+' · Pavg='+s.pAvgW.toFixed(2),rose);
+      for(const f of [0,.5,1])label('phase-'+f,phaseX(p,f,layout),layout.phaseTickY,f===0?'0':f===.5?'½':'1',muted,'11px sans-serif');
       const phaseCaption=p.freqHz>0?'t/T · '+(rectified?'源 ':'')+'T='+(1/p.freqHz).toFixed(2)+' s'+
         (s.uPeakV>0?(p.waveform==='half-wave'?' · Tᵤ=T':p.waveform==='full-wave'?' · Tᵤ='+(1/(2*p.freqHz)).toFixed(2)+' s':''):''):'f=0 · 无有限周期';
-      label('phase-axis',mid,p.waveform==='duty-square'?-1.33:-1.08,phaseCaption,muted,'11px sans-serif');
+      label('phase-axis',mid,layout.phaseAxisY,phaseCaption,muted,'11px sans-serif');
     }
     if(p.waveform==='duty-square'){
-      const g=graph(p);line([{x:g.left,y:railY},{x:g.right,y:railY}],gold,2);
-      for(const f of [0,.25,.5,.75,1]){const x=phaseX(p,f);line([{x,y:railY-.035},{x,y:railY+.035}],gold);}
-      const x=phaseX(p,p.dutyCycleD),q=m.toScreen(x,railY);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(q.x,q.y,4.5,0,2*Math.PI);ctx.fill();
-      label('duty-rail',x,railY+.1,'D='+Math.round(100*p.dutyCycleD)+'%',gold);
+      const g=graph(p,layout);line([{x:g.left,y:layout.railY},{x:g.right,y:layout.railY}],gold,2);
+      for(const f of [0,.25,.5,.75,1]){const x=phaseX(p,f,layout);line([{x,y:layout.railY-.035},{x,y:layout.railY+.035}],gold);}
+      const x=phaseX(p,p.dutyCycleD,layout),q=m.toScreen(x,layout.railY);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(q.x,q.y,4.5,0,2*Math.PI);ctx.fill();
+      label('duty-rail',x,layout.railY+.1,'D='+Math.round(100*p.dutyCycleD)+'%',gold);
     }
     resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
   },
@@ -257,22 +277,22 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
        :p.waveform==='full-wave'?'理想全波整流 · T 为源参考周期'
          :p.waveform==='half-wave'?'理想半波整流 · 正半导通、负半截止':isGeneratorLoad(p)?'理想源与负载有效值':'独立教学波形 · 热量等效',
       latex:p.waveform==='sine'&&p.magneticB>0
-        ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\\\theta=k\\pi:\\;|\\Phi|=BS,\\ e=0\\end{gathered}'
+        ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\\\theta=k\\pi:\\Phi=\\pm BS\\\\e=0\\end{gathered}'
         :p.waveform==='full-wave'
           ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\left|e\\right|'+
-            (p.freqHz>0&&s.uPeakV>0?',\\quad T_u=\\tfrac{T}{2}':'')+'\\end{gathered}'
+            (p.freqHz>0&&s.uPeakV>0?'\\\\T_u=\\tfrac{T}{2}':'')+'\\end{gathered}'
           :p.waveform==='half-wave'
             ?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\\\u=\\max(0,e)'+
-              (p.freqHz>0&&s.uPeakV>0?',\\quad T_u=T':'')+'\\end{gathered}'
-            :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega\\;\\text{(幅值标定)}',
-      substitutedLatex:(isGeneratorLoad(p)?'e='+classroomEmfText(s,p)+'\\,\\mathrm V,\\;E_m=':'A=')+s.uPeakV.toFixed(2)+'\\,\\mathrm V'},
+              (p.freqHz>0&&s.uPeakV>0?'\\\\T_u=T':'')+'\\end{gathered}'
+            :isGeneratorLoad(p)?'\\begin{gathered}\\Phi=BS\\cos\\theta\\\\e=NBS\\omega\\sin\\theta\\end{gathered}':'A=NBS\\omega',
+      substitutedLatex:'\\begin{gathered}'+(isGeneratorLoad(p)?'e='+classroomEmfText(s,p)+'\\,\\mathrm V\\\\E_m=':'A=')+s.uPeakV.toFixed(2)+'\\,\\mathrm V\\end{gathered}'},
     {id:'ac-rms-heat',label:'纯电阻负载 · 一参考周期热效应',
-      latex:p.freqHz>0?'\\begin{aligned}U_{\\rm rms}&=\\sqrt{\\frac1T\\int_0^T u^2dt}'+
-        (p.waveform==='half-wave'?'=\\frac{E_m}{2}':'')+'\\\\P_{\\rm avg}&=\\frac{U_{\\rm rms}^2}{R}\\end{aligned}':'f=0,\\quad U_{\\rm rms}=|u|,\\quad P=u^2/R',
-      substitutedLatex:'U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V,\\;P_{\\rm avg}='+s.pAvgW.toFixed(2)+'\\,\\mathrm W'},
+      latex:p.freqHz>0?'\\begin{gathered}\\langle u^2\\rangle=\\frac1T\\int_0^T u^2dt\\\\U_{\\rm rms}=\\sqrt{\\langle u^2\\rangle}'+
+        (p.waveform==='half-wave'?'\\\\U_{\\rm rms}=\\frac{E_m}{2}':'')+'\\\\P_{\\rm avg}=\\frac{U_{\\rm rms}^2}{R}\\end{gathered}':'\\begin{gathered}f=0\\\\U_{\\rm rms}=|u|\\\\P=u^2/R\\end{gathered}',
+      substitutedLatex:'\\begin{gathered}U_{\\rm rms}='+s.uRmsV.toFixed(2)+'\\,\\mathrm V\\\\P_{\\rm avg}='+s.pAvgW.toFixed(2)+'\\,\\mathrm W\\end{gathered}'},
     {id:'ac-rms-load',label:'实际累计热量（非平均功率乘任意时刻）',
       latex:'\\begin{gathered}i=u/R\\\\Q(t)=\\int_0^t\\frac{u^2(\\tau)}R\\,d\\tau\\end{gathered}',
-      substitutedLatex:'u='+s.uInstV.toFixed(2)+'\\,\\mathrm V,\\;Q='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J'}
+      substitutedLatex:'\\begin{gathered}u='+s.uInstV.toFixed(2)+'\\,\\mathrm V\\\\Q='+s.jouleHeatJ.toFixed(3)+'\\,\\mathrm J\\end{gathered}'}
   ]
 }),{generatorDiagramBounds,fitGeneratorViewport,generatorBoundsFit});
 export default emAcGeneratorRmsPlugin;
