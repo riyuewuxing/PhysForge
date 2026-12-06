@@ -21,7 +21,9 @@ describe('Q04 C02 compact formula layout', () => {
     expect(kinetic.label).toBe('动能与耦合项');
     expect(kinetic.latex).toContain('\\omega_i&=\\dot\\theta_i');
     expect(kinetic.latex).toContain('M_1&=m_1+m_2');
-    expect(kinetic.latex).toContain('c_{12}&=\\cos(\\theta_1-\\theta_2)');
+    expect(kinetic.latex).toContain('\\delta&=\\theta_1-\\theta_2');
+    expect(kinetic.latex).toContain('c_{12}&=\\cos\\delta');
+    expect(kinetic.latex).toContain('i&=1,2');
     expect(kinetic.latex).toContain('u_i&=L_i\\omega_i');
     expect(kinetic.latex).toContain('\\tfrac12M_1u_1^2');
     expect(kinetic.latex).toContain('\\tfrac12m_2u_2^2');
