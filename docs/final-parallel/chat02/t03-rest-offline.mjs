@@ -1,0 +1,56 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {pathToFileURL} from 'node:url';
+import {launchBrowser,auditF06Braking,auditF10Rolling,auditF11Advanced,auditF12Relativity} from '../../../scripts/visual-audit.mjs';
+const groups={
+ c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
+ c02:['builder-custom-ode-lab','harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum'],
+ r01:['comp-rigid-rolling-slip','solid-sphere-slip-to-roll','bowling-backspin-return','four-rigid-bodies-incline-race'],
+ r02:['comp-chaos-normal-coriolis','chaos-double-pendulum','coupled-normal-modes-beat','coriolis-rotating-disk'],
+ r03:['comp-relativity-quantum-tunneling','tdse-sub-barrier-tunneling','tdse-double-barrier-resonance','minkowski-lorentz-twins'],
+ s02:['stse-em-devices-suite','cyclotron-classic-vs-rel','hall-electron-vs-hole','mhd-peak-power','velocity-selector-spectrometer','cyclotron-gap-classroom','flowmeter-open-circuit'],
+ s03:['stse-em-launch-regen-brake','ev-pure-em-regen-brake','ev-blended-regen-mech']
+};
+const key=process.argv[2],[model,...ids]=groups[key],out=path.resolve('artifacts/ui-audit'),hash=b=>createHash('sha256').update(b).digest('hex');
+fs.mkdirSync(out,{recursive:true});const file=path.join(out,model+'.html'),source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+const report={source,key,model,rows:[],audits:[],errors:[],network:[],files:[],status:'RUNNING'};
+const save=()=>{report.files=fs.readdirSync(out).filter(n=>/\.(png|svg|html)$/.test(n)).sort().map(name=>({name,sha256:hash(fs.readFileSync(path.join(out,name)))}));fs.writeFileSync(out+'/report.json',JSON.stringify(report));};
+const browser=await launchBrowser();
+try{
+ execFileSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',ids[0],'--out',file],{stdio:'inherit'});
+ report.htmlBytes=fs.statSync(file).size;report.htmlSha256=hash(fs.readFileSync(file));
+ for(const [size,viewport] of [['desktop',{width:1440,height:900}],['phone',{width:390,height:844}]]){
+ const context=await browser.newContext({viewport,offline:true,serviceWorkers:'block',acceptDownloads:true}),page=await context.newPage();
+ page.setDefaultTimeout(15000);page.on('pageerror',e=>report.errors.push({size,message:e.message}));page.on('request',r=>{if(/^https?:/.test(r.url()))report.network.push(r.url());});
+ try{
+ await page.goto(pathToFileURL(file).href);await page.getByTestId('sf-canvas').waitFor();
+ const show=async()=>{if(!await page.getByTestId('sf-parameter-panel').isVisible())await page.getByTestId('sf-toggle-parameters').click();};
+ const hide=async()=>{if(await page.getByTestId('sf-parameter-panel').isVisible())await page.getByTestId('sf-toggle-parameters').click();await page.getByTestId('sf-parameter-panel').waitFor({state:'hidden'});};
+ const select=async id=>{assert.ok(ids.includes(id),'scope violation '+id);await show();if(key==='s03'){await page.getByTestId('sf-f06-presets').selectOption(id);assert.equal(await page.getByTestId('sf-f06-presets').inputValue(),id);}else{const p=page.locator('[data-preset-id="'+id+'"]');await p.click();await p.waitFor();assert.equal(await p.getAttribute('aria-pressed'),'true');}};
+ const state=()=>page.evaluate(()=>{const c=document.querySelector('[data-testid=sf-canvas]'),t=Number(document.querySelector('[data-testid=sf-summary-clock]')?.dataset.sampleTime);return {t,data:Object.fromEntries(Object.entries(c?.dataset||{}).filter(([k])=>/Rendered$|^b1Render|^b1Time/.test(k))),width:c?.width,height:c?.height};});
+ const atZero=()=>page.waitForFunction(()=>Number(document.querySelector('[data-testid=sf-summary-clock]')?.dataset.sampleTime)===0);
+ const shot=async(id,tag)=>page.screenshot({path:path.join(out,size+'-'+id+'-'+tag+'.png')});
+ for(const id of ids){
+ const row={id,size,status:'HOLD',checks:[]};report.rows.push(row);
+ try{
+ await select(id);await atZero();await hide();await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+ const initial=await state();assert.ok(initial.width>0&&initial.height>0);row.initial=initial;await shot(id,'initial');
+ const play=page.getByTestId('sf-play-pause');
+ if(await play.isEnabled()){
+ await play.click();await page.waitForFunction(()=>Number(document.querySelector('[data-testid=sf-summary-clock]')?.dataset.sampleTime)>.15,{},{timeout:10000});
+ if((await play.textContent()).includes('暂停'))await play.click();await page.waitForTimeout(100);const late=await state();row.late=late;assert.ok(late.t>.15);await shot(id,'late');
+ await page.getByRole('button',{name:'复位',exact:true}).click();await atZero();await page.waitForTimeout(100);const reset=await state();assert.equal(reset.t,0);row.reset=reset;row.checks.push('actual play/pause/reset');
+ }else{assert.equal(id,'minkowski-lorentz-twins','unexpected disabled play');row.checks.push('intentional static control');}
+ row.status='PASS_SCOPED';
+ }catch(e){row.error=String(e.stack??e);await shot(id,'HOLD').catch(()=>{});}finally{save();}
+ }
+ const audit={s03:auditF06Braking,r01:auditF10Rolling,r02:auditF11Advanced,r03:auditF12Relativity}[key];
+ if(audit){try{await show();const result=await audit(page,true,select);report.audits.push({size,status:'PASS_SCOPED',result});}catch(e){report.audits.push({size,status:'HOLD',error:String(e.stack??e)});}}
+ }finally{await context.close();save();}
+ }
+ report.status=report.rows.every(r=>r.status==='PASS_SCOPED')&&report.audits.every(a=>a.status==='PASS_SCOPED')&&!report.errors.length&&!report.network.length?'PASS_SCOPED':'HOLD';
+ assert.equal(report.status,'PASS_SCOPED');
+}finally{await browser.close();save();}
