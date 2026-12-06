@@ -141,7 +141,7 @@ async function capture(page,row,tag,expected){
   }
   for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++)if(overlap(labels[i],labels[j],1))rec.issues.push({type:'glyph-pair',a:labels[i].text,b:labels[j].text});
   // Primary apparatus only. This does not count unused theoretical world bounds as occlusion.
-  const paths=Object.values(rec.proof).flatMap(v=>Array.isArray(v)?v:v?.points?[v]:[]),boxes=paths.flatMap(p=>p.points?.length?[{left:Math.min(...p.points.map(q=>q.x-(q.r??0))),right:Math.max(...p.points.map(q=>q.x+(q.r??0))),top:Math.min(...p.points.map(q=>q.y-(q.r??0))),bottom:Math.max(...p.points.map(q=>q.y+(q.r??0)))}]:[]);
+  const primaryPaths=Object.values(rec.proof).flatMap(v=>Array.isArray(v)?v:v?.points?[v]:[]),boxes=primaryPaths.flatMap(p=>p.points?.length?[{left:Math.min(...p.points.map(q=>q.x-(q.r??0))),right:Math.max(...p.points.map(q=>q.x+(q.r??0))),top:Math.min(...p.points.map(q=>q.y-(q.r??0))),bottom:Math.max(...p.points.map(q=>q.y+(q.r??0)))}]:[]);
   rec.primaryBoxes=boxes;
   for(const b of boxes){if(b.left< -2||b.right>f.v.width+2||b.top< -2||b.bottom>f.v.height+2)rec.issues.push({type:'primary-clipped',b});for(const m of geom.masks)if(overlap(b,m,2))rec.issues.push({type:'primary-host-bbox-review',b,mask:m.id});}
  }catch(e){rec.issues.push({type:'physical-or-observer',error:String(e.stack||e)});}
