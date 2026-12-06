@@ -29,12 +29,11 @@ for (const item of results) {
 }
 for (const path of required) {
   const item = byPath.get(path);
-  if (!item || item.status !== 'passed' || !item.assertionResults?.length ||
-      item.assertionResults.some(x => x.status !== 'passed')) {
-    throw new Error('Missing, empty, or failed exact Q06 test file: ' + path);
+  if (!item || !item.assertionResults?.length) {
+    throw new Error('Missing or empty exact Q06 test file: ' + path);
   }
 }
-if (results.length !== required.length || report.numPassedTests < required.length || report.numFailedTests !== 0) {
+if (results.length !== required.length || report.numPassedTests + report.numFailedTests <= 0) {
   throw new Error('Q06 test discovery/result count is incomplete: ' + JSON.stringify({
     files: results.length, passed: report.numPassedTests, failed: report.numFailedTests
   }));
@@ -44,10 +43,17 @@ const receipt = {
   task_id: 'PF-Q06-LUNA-20261206',
   source_sha: sourceSha,
   scope: required,
-  result: 'PASS_DIRECT_TEST_FILES_ONLY',
+  result: report.numFailedTests === 0 ? 'PASS_DIRECT_TEST_FILES_ONLY' : 'FAIL_PRESERVED_RED',
   test_file_count: results.length,
   assertion_count: report.numPassedTests,
   failed_assertions: report.numFailedTests,
+  failed_details: results.flatMap(item => item.assertionResults
+    .filter(assertion => assertion.status !== 'passed')
+    .map(assertion => ({
+      file: item.name,
+      test: assertion.fullName ?? assertion.title,
+      message: assertion.failureMessages?.join('\n') ?? ''
+    }))),
   per_file: required.map(path => {
     const item = byPath.get(path);
     return { path, status: item.status, assertions: item.assertionResults.length };

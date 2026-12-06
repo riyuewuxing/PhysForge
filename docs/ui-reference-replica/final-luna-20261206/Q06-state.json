@@ -4,7 +4,7 @@
   "agent": "Luna-Q06",
   "branch": "assist/v4-final-20261206-q06",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:25:04Z",
+  "updated_at_utc": "2026-12-06T05:27:14Z",
   "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -31,17 +31,15 @@
     "Recorded exact authorized scope and existing evidence references.",
     "Added a Q06-only Actions workflow on the public standard runner: four allowed existing direct test files plus nine per-preset oracle assertions; no product-source edits.",
     "Added a model-canvas-only Chromium harness scoped to the exact nine C03/C01/N02 presets, 4 viewport sizes × 2 themes; execution is pending.",
-    "Committed a task-only scoped test/browser harness and Q06 A–G checkpoint documents; the public Actions run has not yet executed."
+    "Committed a task-only scoped test/browser harness and Q06 A–G checkpoint documents; the public Actions run has not yet executed.",
+    "Public Actions run 47612993582 started on exact scoped source SHA 2f73eec and reached the test step; the JSON-only Vitest reporter exited 1, preserving a real red result. Artifact 15971559913 uploaded. The artifact was not readable from this read-only execution workspace."
   ],
   "remaining": [
-    "Wait for the exact public runner result and inspect every required test file discovery, assertion count, browser errors, screenshot hashes, and artifact receipt.",
-    "Review actual raw screenshot evidence if the artifact can be inspected without scope expansion; if not, record the visual-review limitation and do not claim full A–G acceptance.",
-    "Record actual product defects only if evidenced, and fix only the three authorized model-local renderer/layout sources; do not change engine, presets, or shared host.",
-    "Keep both mixed-mode EV entries HOLD unless safe isolation can be proven without reading or executing other modes.",
-    "Keep the three NOT_QUALIFIED magnetic demos on scientific HOLD; no source, device, design, optimization, or parameter exploration.",
-    "Finalize exactly one truthful A–G row for each of the 14 assigned presets and STOP."
+    "Rerun exact same scoped suite with runner-side diagnostic output and retain failures red; continue only to collect independent authorized model-canvas evidence.",
+    "Verify exact source/run artifact; if any assertions fail, record exact failures and do not fix outside three model-local renderers/layout files.",
+    "Update A–G from verified evidence only; preserve EV and magnetism holds and stop at exact scope."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Wait for exact push-triggered standard-runner workflow; inspect test discovery, assertions, browser metrics, raw artifact, then update rows from verified evidence."
+  "next_action": "Commit task-only diagnostics and failure-preserving test flow, then inspect the exact second public Actions run and artifact."
 }

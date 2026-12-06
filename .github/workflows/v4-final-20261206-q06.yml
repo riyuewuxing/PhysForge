@@ -35,6 +35,8 @@ jobs:
       - name: Install workspace dependencies
         run: pnpm install --frozen-lockfile
       - name: Run only the three authorized model suites
+        id: tests
+        continue-on-error: true
         run: |
           mkdir -p artifacts/q06
           pnpm exec vitest run --reporter=json --outputFile="$RUNNER_TEMP/q06-vitest.json" \
@@ -43,7 +45,11 @@ jobs:
             simulations/comp-rigid-rolling-slip/geometry.test.ts \
             simulations/modern-rutherford-bohr/engine.test.ts \
             scripts/v4-final-20261206-q06-physics.test.ts
+      - name: Print any scoped test failures
+        if: always()
+        run: node scripts/v4-final-20261206-q06-diagnostics.mjs "$RUNNER_TEMP/q06-vitest.json"
       - name: Verify exact test discovery and create source-bound receipt
+        if: always()
         run: node scripts/v4-final-20261206-q06-verify.mjs "$RUNNER_TEMP/q06-vitest.json" artifacts/q06/Q06-tests.json
       - name: Record runner font lookup
         run: |
@@ -61,3 +67,10 @@ jobs:
             ${{ runner.temp }}/q06-vitest.json
           if-no-files-found: warn
           retention-days: 14
+      - name: Keep the original physics-test failure red
+        if: always()
+        run: |
+          if [ "${{ steps.tests.outcome }}" != "success" ]; then
+            echo "Scoped Vitest failed. See Q06-tests.json and scoped failure log; failure is preserved."
+            exit 1
+          fi
