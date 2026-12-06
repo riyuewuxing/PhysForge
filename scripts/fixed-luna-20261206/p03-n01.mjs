@@ -222,7 +222,7 @@ async function run(){
     await new Promise((resolve,reject)=>served.server.close(e=>e?reject(e):resolve()));
   }
   const report={schema_version:1,task_id:taskId,phase,branch,actualSourceSha:phase==='base'?baseSha:sourceSha,checkedOutSourceSha:sourceSha,expectedBaseSha:baseSha,
-    priorDistBuild:baseBuild,runner:{os:process.env.RUNNER_OS??'unknown',runId:process.env.GITHUB_RUN_ID??null},
+    priorDistBuild:baseBuild,runner:{os:process.env.RUNNER_OS??'unknown',runId:process.env.GITHUB_RUN_ID??null,cjkFontMatch:process.env.CJK_FONT_MATCH??null},
     browserVersion:browser?.version?.()??null,planCount:plan.length,rows};
   if(phase==='base'){
     fs.writeFileSync(path.join(out,'base-report.json'),JSON.stringify(report,null,2));
