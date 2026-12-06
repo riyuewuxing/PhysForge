@@ -111,7 +111,7 @@ import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/en
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
 import type {TransformerGridParams} from '../../../../simulations/em-transformer-grid/engine.js';
 type TransformerStagePlugin=typeof import('../../../../simulations/em-transformer-grid/plugin.js').emTransformerGridPlugin;
-import { ATOMIC_BOUNDS, atomicGeometry, PROBE_RAIL, RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
+import { ATOMIC_BOUNDS, atomicGeometry, atomicCanvasText, PROBE_RAIL, RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
 import type { RutherfordBohrParams, RutherfordBohrState } from '../../../../simulations/modern-rutherford-bohr/engine.js';
 import type {PhotoelectricComptonState} from '../../../../simulations/modern-photoelectric-compton/engine.js';
 import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kinetic-md/engine.js';
@@ -676,6 +676,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const o01NewtonPresentationRef=useRef<{key:string;original:CameraTransform;baseScale:number;applied:CameraTransform}|null>(null);
   const rutherfordFitKeyRef=useRef('');
   const atomicFitKeyRef=useRef('');
+  const quantumAtomicStockRef=useRef<{model:string;key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const b1FitAtRef=useRef(-Infinity);
   const m11StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number; theoryCard?: Viewport['m11ForcedStoryTheoryCard'] } | null>(null);
   const m03StockStoryCameraRef = useRef<{ key: string; original: CameraTransform; applied: CameraTransform; zoomBase: number } | null>(null);
@@ -702,7 +703,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     m03StockStoryCameraRef.current = null;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;x01ReferenceLaneRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
-    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;electroTubeFitRef.current=null;b5SafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';
+    cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;electroTubeFitRef.current=null;b5SafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';quantumAtomicStockRef.current=null;
     cameraRef.current = initialCamera;
     viewportRef.current = {
       ...viewportRef.current,
@@ -965,7 +966,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
-    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nuclear-recoil-decay','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
+    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nuclear-recoil-decay','modern-rutherford-bohr','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
     const readMeasuredObstacles=():LaneObstacle[]=>{
       const cur=latestRef.current,box=canvas.getBoundingClientRect();
       const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
@@ -2604,26 +2605,66 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+    // N01/N02 only: fit actual generated preset Story (no authored camera).
+    // Preserve teacher-authored cameras, reference frames and manual takeover.
+    const qaModel=p.meta.id==='modern-photoelectric-compton'||p.meta.id==='modern-rutherford-bohr';
+    const qaDeck=qaModel?requestedStoryDeckRef.current:null;
+    const qaBeat=qaDeck&&qaDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const qaStock=qaModel&&!!qaBeat&&qaDeck?.modelId===p.meta.id&&qaDeck.id===p.meta.id+':presets'&&
+      qaDeck.beats.length===p.presets.length&&qaDeck.beats.every((beat,i)=>beat.id===p.presets[i]?.id&&
+        beat.title===p.presets[i]?.name&&beat.caption===beat.title&&!beat.camera&&beat.simAction==='reset-pause'&&beat.paramTweenMs===0)&&
+      latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&
+      !userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null&&!dragModeRef.current;
+    const qaPrior=quantumAtomicStockRef.current;
+    if(qaPrior&&(!qaStock||cameraRef.current!==qaPrior.applied||qaPrior.model!==p.meta.id)){
+      quantumAtomicStockRef.current=null;
+      if(qaPrior.model===p.meta.id&&cameraRef.current===qaPrior.applied&&!userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=qaPrior.original;baseScaleRef.current=qaPrior.zoomBase;
+        viewportRef.current={...viewportRef.current,...qaPrior.original};setOverlayViewport(viewportRef.current);setZoomPercent(100);
+      }
+    }
+    const qaLane=()=>{
+      const v=viewportRef.current,box=canvas.getBoundingClientRect(),os=readMeasuredObstacles();
+      if(qaStock){
+        const hud=document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect();
+        if(hud&&hud.width>0&&hud.height>0)os.push({role:'dock',rect:{left:hud.left-box.left,right:hud.right-box.left,top:hud.top-box.top,bottom:hud.bottom-box.top}});
+      }
+      // A bottom-docked formula is not an inspector at x=0.
+      const corrected=os.map(o=>o.role==='panel'&&o.docked&&o.rect.top>=v.height*.5&&o.rect.right-o.rect.left>=v.width*.5?{...o,role:'dock' as const}:o);
+      return measuredFiniteDiagramLane(v.width,v.height,corrected,latestRef.current.presentationMode);
+    };
+    const rememberQaStock=(next:CameraTransform,key:string)=>{
+      if(qaStock){const prior=quantumAtomicStockRef.current;quantumAtomicStockRef.current={model:p.meta.id,key,original:prior?.original??cameraRef.current,applied:next,zoomBase:prior?.zoomBase??baseScaleRef.current};}
+    };
+    if(p.meta.id==='modern-photoelectric-compton'&&qaStock&&drawState!==null){
+      const v=viewportRef.current,safe=qaLane(),bounds=presentationDiagramBounds(p.meta.id,pm,v);
+      const key=JSON.stringify([qaBeat?.id,pm.mode,v.width,v.height,v.dpr,safe]);
+      if(bounds&&quantumAtomicStockRef.current?.key!==key){
+        const fit=fitAtomicCamera({...v,scale:4},bounds,[],safe);
+        if(fit){rememberQaStock(fit.camera,key);cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
+      }
+    }
     // F04's static Bohr lesson has fixed-pixel labels and a draggable probe
     // rail. Fit the full diagram and handle into the uncovered stage while
     // leaving manual, story, replay, and non-ground-frame views teacher-owned.
     const bohrAutomatic=p.meta.id==='modern-rutherford-bohr'&&pm.mode==='bohr'&&
-      !latestRef.current.presentationMode&&!showThreeRef.current&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+      (!requestedStoryDeckRef.current||qaStock)&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(bohrAutomatic&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current,box=canvas.getBoundingClientRect();
       const panel=document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect();
       const dock=document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
       const panelEdge=cur.rightSidebarOpen?Math.min(v.width-284,panel&&panel.width>0?panel.left-box.left:v.width-284):v.width;
       const dockEdge=Math.min(v.height-84,dock&&dock.height>0?dock.top-box.top:v.height);
-      const safe:AtomicCameraSafeRect={left:24,right:Math.floor(panelEdge)-16,top:24,bottom:Math.floor(dockEdge)-12};
+      const safe:AtomicCameraSafeRect=cur.presentationMode?qaLane():{left:24,right:Math.floor(panelEdge)-16,top:24,bottom:Math.floor(dockEdge)-12};
       const state=drawState as RutherfordBohrState,params=pm as RutherfordBohrParams;
       const content:AtomicCameraContent[]=[];
       ctx.save();
-      ctx.font='12px sans-serif';
+      const labelPx=Math.round(12*classroomMarkScale(v.width,v.height));
+      ctx.font=labelPx+'px sans-serif';
       for(const {primitive} of atomicGeometry(state,params).marks){
         if(primitive.kind!=='text')continue;
-        const metrics=ctx.measureText(primitive.text),width=metrics.width,height=Math.max(12,metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent);
+        const metrics=ctx.measureText(atomicCanvasText(primitive.text,v.width)),width=metrics.width,height=Math.max(labelPx+4,metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent);
         const align=primitive.align??'middle';
         content.push({x:primitive.x,y:primitive.y,leftPx:align==='start'?0:align==='end'?-width:-width/2,
           rightPx:align==='start'?width:align==='end'?0:width/2,topPx:-height/2,bottomPx:height/2});
@@ -2641,10 +2682,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       ctx.restore();
       const initial=resolveInitialCameraTransform(atomicPlugin,params,v.width,v.height);
-      const fitted=fitAtomicCamera({...v,scale:initial.scale},ATOMIC_BOUNDS,content,safe);
+      const fitted=fitAtomicCamera({...v,scale:cur.presentationMode?4:initial.scale},ATOMIC_BOUNDS,content,safe);
       const key=JSON.stringify([cur.resetNonce,v.width,v.height,v.dpr,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.presentationMode,safe,content]);
       if(atomicFitKeyRef.current!==key){
-        if(fitted){cameraRef.current=fitted.camera;viewportRef.current=fitted.camera;baseScaleRef.current=fitted.camera.scale;setOverlayViewport(fitted.camera);setZoomPercent(100);}
+        if(fitted){rememberQaStock(fitted.camera,key);cameraRef.current=fitted.camera;viewportRef.current=fitted.camera;baseScaleRef.current=fitted.camera.scale;setOverlayViewport(fitted.camera);setZoomPercent(100);}
         atomicFitKeyRef.current=key;
       }
       canvas.dataset.atomicFit=JSON.stringify({automatic:true,status:fitted?'fit':'unavailable',safe,scale:fitted?.camera.scale??null,contentBounds:fitted?.contentBounds??null});
