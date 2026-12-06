@@ -273,15 +273,18 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
           rodObstacles.push({x:c.x+dx*(a+b)/2,y:c.y+dy*(a+b)/2,width:Math.abs(dx)*(b-a)+2*pad,height:Math.abs(dy)*(b-a)+2*pad});
         }
         // A dedicated scalar row outside the swept circle stays meaningful at every angle.
-        label('rod-L',-.64*L,1.04*L,(p.mode==='faraday-disk'?'半径 L=':'杆长 L=')+L.toFixed(2)+' m',ink);
+        // Scalar readouts are drawn in a separate screen-space band below.
         if(s.currentA!==0){const a=s.currentA>0?.2:.68,b=s.currentA>0?.68:.2;arrow(x*a,y*a,x*b,y*b,rose);}
         // A fixed brush/load loop is a circuit schematic; no rotating return wire is implied.
         const bx=1.38*L,by=.72*L;
         line(0,0,bx,0,muted,1,true);line(bx,0,bx,by,muted,1,true);line(bx,by,1.92*L,by,muted,1,true);
         line(1.92*L,by,1.92*L,-by,muted,1,true);line(1.92*L,-by,bx,-by,muted,1,true);line(bx,-by,L,0,muted,1,true);
         const a=m.toScreen(1.78*L,.18*L),b=m.toScreen(2.06*L,-.18*L);ctx.fillStyle=paper?'#f8fafc':'#1e293b';ctx.strokeStyle=muted;ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
-        label('load',2.07*L,0,'R='+p.resistanceR.toFixed(1)+'Ω · 示意',ink);
-        label('rotation',0,1.34*L,'恒速驱动 · ω='+p.omegaRadS.toFixed(2)+' rad/s',ink,'bold 14px sans-serif');
+        // Both scalar readouts share a dedicated band above the entire
+        // apparatus, instead of touching a field marker or covering the load.
+        const titleX=m.toX(.45*L),top=c.y-r;
+        labels.push({id:'rod-L-load',x:titleX,y:top-13*mark,text:(p.mode==='faraday-disk'?'半径 L=':'杆长 L=')+L.toFixed(2)+' m · 负载 R='+p.resistanceR.toFixed(1)+'Ω（示意）',color:ink,font:Math.round(13*mark)+'px sans-serif'});
+        labels.push({id:'rotation',x:titleX,y:top-37*mark,text:'恒速驱动 · ω='+p.omegaRadS.toFixed(2)+' rad/s',color:ink,font:'bold '+Math.round(14*mark)+'px sans-serif'});
         label('rotation-emf',0,-1.25*L,'ℰ='+s.emfV.toFixed(3)+' V · τ='+s.emTorqueNm.toFixed(3)+' N·m',gold);
         label('rotation-work',0,-1.5*L,'P驱动='+s.drivePowerW.toFixed(3)+' W',muted);
       }
