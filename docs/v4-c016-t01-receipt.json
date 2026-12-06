@@ -5,13 +5,13 @@
   "status": "ACTIVE_TURN_RECOVERABLE",
   "date": "2026-12-06",
   "strict": {
-    "passed": 170,
+    "passed": 176,
     "total": 258,
-    "pending": 88,
+    "pending": 82,
     "excluded": 1
   },
   "baseline": "6f00e7146cde3a3d06a128941838ccaeabd28589",
-  "latestVerifiedProduct": "31d7a81222279f622248cd1edbcce9ee47234ec4",
+  "latestVerifiedProduct": "7d895ea59e27bd848d9701768b84a440bb142869",
   "e01": {
     "branch": "cloud/v4-c016-t01-e01-native-worksheet",
     "verifiedRun": 47660488472,
@@ -55,8 +55,17 @@
     "visualReview": "All sixteen native originals reviewed as 4 contact sheets. Found legacy dashed short segments restart the dash and appear solid, despite green automated geometry. Connected chains per contour-level with exact edge preservation regression, native SVG actual path assertion.",
     "candidate": "7d895ea59e27bd848d9701768b84a440bb142869",
     "candidateRun": 47661022498,
-    "candidateRunLastObserved": "build completed success; audit running",
-    "strict": "HOLD pending revised native review and other A-G closure"
+    "candidateRunLastObserved": "2/2 success, 31/31 tests, 16 native SVG and 32 PNG, 48/48 member SHA, actual dashed paths visually verified",
+    "strict": "E native PASS, remaining full A-G dependency closure HOLD",
+    "candidateEvidence": {
+      "nativeArtifact": 15992726066,
+      "nativeZipSha256": "4b0ed100c63b84ba4539cc656e2e0bd4eb6e0e0b6a287012ec8288b79e9b1dbb",
+      "buildArtifact": 15992124609,
+      "buildZipSha256": "a5d5ed5d37ea8847e2cd5186ef0505a6b82d5fdc9868eab999277e2669307c55",
+      "distArtifact": 15992915433,
+      "distTreeSha256": "4eb3f58b2c16eaa90f20132ec7f50efdb03c606ef2861a5ea02088463b37a981",
+      "entryGzipBytes": 335701
+    }
   },
   "e02": {
     "source": "6f00e7146cde3a3d06a128941838ccaeabd28589",
@@ -67,10 +76,32 @@
     "sourceEquivalence": "E02 engine/presets and standalone host/presentationCamera identical to e8d26346. Shared Stage diff only E06 guarded refs and camera branch. E02 export-only native IR six guard; prior two signed families unchanged. Prior receipts C012 T3 and C013 T1/T3 provide physical oracle, actual paint, 16 pointer drags, six viewports, 96 story beats, 24 file URI cases and scroll evidence; rebind F/G current all eight rather than promote scoped evidence.",
     "closureBranch": "cloud/v4-c016-t01-e02-closure",
     "closureAudit": "e8783fd7b3f1762d71a31c5a8d8d99c1ba2b83cf",
-    "closure": "Current exact 7d895ea Web artifact, actual online all layers and current offline geometry/step/reset/layers/motion audit scheduled by public push; result not observed"
+    "closure": "Current exact 7d895ea Web artifact, actual online all layers and current offline geometry/step/reset/layers/motion audit scheduled by public push; result not observed",
+    "strict": "6/6 NEW STRICT, E02 all 8 signed",
+    "closureEvidence": {
+      "nativeRun": 47659064060,
+      "nativeArtifact": 15992041393,
+      "nativeZipSha256": "0f494c366ebf8e5f34c50228dd0bb73fb6a337605d28e601c33a2f464c97518a",
+      "nativeMemberHashes": 27,
+      "offlineRun": 47661289633,
+      "offlineAudit": "e8783fd7b3f1762d71a31c5a8d8d99c1ba2b83cf",
+      "offlineArtifact": 15991939450,
+      "offlineZipSha256": "e5405ebbce582f53a9483ecdf845e46a912dbbb9d58edd86133314cceed1f419",
+      "offlineMemberHashes": 29,
+      "offlineHtmlSha256": "24e2578bae11346d348838fada359fceccd713fe319dd64106b3ce5c2c2c2363",
+      "onlineRun": 47661551762,
+      "onlineAudit": "5d4a3a4c5ebb2a23a2d3d2c30e0ac8003448376c",
+      "onlineArtifact": 15991924839,
+      "onlineZipSha256": "6eae2e10eab841f31a23416095dbd91a66b18cc4412ea9fbe0f3aceebac11218",
+      "onlineMemberHashes": 9,
+      "distArtifact": 15992915433,
+      "distTreeSha256": "4eb3f58b2c16eaa90f20132ec7f50efdb03c606ef2861a5ea02088463b37a981",
+      "errors": 0,
+      "external": 0
+    }
   },
   "parallel": "All six historical Luna STOPPED; not redispatched",
   "safety": "public repository runners only; no private CI, user local device, main or deployment",
   "effectiveTime": null,
-  "next": "Check both current runs, inspect actual SVG/native and F/G artifacts, fix failures, then A-G signed closure only if justified; continue Q01 E01 B/C/F residuals then Q03–Q06."
+  "next": "E01 remaining 8 direct actual visual B/C/F risk closure and full A-G dependency reconciliation, then Q03–Q06."
 }
