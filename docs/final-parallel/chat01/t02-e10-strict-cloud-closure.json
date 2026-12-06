@@ -1,0 +1,760 @@
+{
+  "kind": "PF_V4_FINAL_CHAT01_E10_STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "Nine exact assigned E10 stock presets; risk-scoped cloud model review, not release, physical-device or all frame qualification.",
+  "fixedLedger": "acba4b8fd3f1a577b977931c44519d78164930d4",
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "product": "55419e3a097503383f784789f11e9b1ca19cbd02",
+  "presets": [
+    "helmholtz-uniform-core-3d",
+    "single-loop-biot-savart",
+    "finite-solenoid-3d",
+    "uniform-3d-helical-pitch",
+    "uniform-negative-charge",
+    "uniform-negative-field",
+    "uniform-zero-field",
+    "uniform-parallel-only",
+    "finite-wire-reverse"
+  ],
+  "strictCount": {
+    "chat01": {
+      "was": 8,
+      "now": 17,
+      "total": 41,
+      "pending": 24
+    },
+    "globalBase": 176,
+    "globalChat01Candidate": 193,
+    "total": 258,
+    "excluded": 1,
+    "globalOfficialLedgerModified": false
+  },
+  "sourceDependency": {
+    "engineBlob": "63abd781e78423ba7d718c91cabe807105805ed5",
+    "presetsBlob": "9a96f1632662e0e3310340f3448e90c4dbc53493",
+    "baseR3": "cc5138d2a64fa150b4ea0468875141fde49ede03",
+    "r4": "479caf66b5991f257ee096f45e2b080c5312f788",
+    "r3ToFinal": "Only E10 fourth authored Story showFbd false and exact stock idle particle-vperp handle guard change E10 product behavior after R3. M09-only portrait App and plugin edits do not affect E10. Engine/presets/native renderer and offline physical drawing unchanged; Story metadata not used by offline playback."
+  },
+  "gateCoverage": {
+    "A": "Historical 276 independently sampled actual states run 47117238924 artifact 15726087703; unchanged engine/presets. R3 118 actual dynamic state samples independently compared to analytic uniform motion, finite wire and high-resolution independent Biot-Savart quadrature, speed, v cross B and magnetic work. Final 113/113 tests including 43 E10, 43 E01, 27 M09.",
+    "B": "R3 actual 108/108 stock × viewport × theme direct rows, both workbench and classroom (216). 48/48 actual author four-beat Story rows at all 12 viewport/theme combinations. Original risk screens and phone/UHD direct sheets reviewed. R4 and final R5 fourth beat 12/12 each. R5 original phone and UHD evidence: true B arrowhead unobstructed and one acceleration arrow, no duplicate FBD/idle handle, captions inside stage. No physical projector claim.",
+    "C": "Actual WebGL particle projection, host masks, label bounding boxes, occlusion ring, signed field lines, zero-field and parallel-entry absence of force, coil/body and domain sample cloud (960 body / 4915 whole) with zero overlaps on explicit phone toggle. R5 Canvas fillText and exact frozen z=.800000000000006; actual state compared to independent solution.",
+    "D": "118 actual R3 dynamic state samples plus unchanged historical 276. Third/fourth authored beats freeze at same actual physical z threshold; real 3D-2D-3D dynamic and reset 4/4 phone/desktop dual theme. Discrete samples only.",
+    "E": "R3 actual 9 native SVG downloads, SHA checked, actual text bbox inside native viewBox and visual native contact sheet reviewed. Physical signed projection preserved. No printer hardware claim.",
+    "F": "R3 actual 21 applicable WebGL layer hide/restore checks, pixel and state verification; actual manual orbit/pan/zoom/reset, 8 phone body/domain toggle checks plus two initial cases, 48 authored beats and real roundtrip 4/4. Original wrong workbench locator failed after layer/manual proofs; real fullscreen-control complement passed.",
+    "G": "R3 54/54 actual file:// cases across three sizes and two themes, 117 screenshots, no page errors/external requests, physical independent checks/step/reset/scope/layers. Final product changes after R3 limited to web-specific Story/host and M09, no E10 offline behavior change."
+  },
+  "redHistory": [
+    {
+      "id": 47671345016,
+      "success": 2,
+      "total": 14,
+      "buildArtifact": 15997255049,
+      "distArtifact": 15995734582,
+      "offlineArtifact": 15996886887,
+      "offlineCases": 54,
+      "offlinePng": 117,
+      "tests": 43,
+      "nativeActualArtifact": 15996882012,
+      "nativeDownloads": 9,
+      "nativePreviewBboxPass": 9,
+      "dynamicSampleCount": 117,
+      "red": "All 12 online jobs fail due erroneous nine-beat generated Story assumption; actual authored four beats. Phone B label clips; solenoid stale panel metadata; Story title overlaps fixed legend."
+    },
+    {
+      "id": 47671901034,
+      "success": 2,
+      "total": 14,
+      "buildArtifact": 15995889881,
+      "distArtifact": 15995864706,
+      "offlineArtifact": 15997740347,
+      "red": "Still original Story audit locator; inspect actual row reports separately."
+    },
+    {
+      "id": 47672355229,
+      "reason": "Story and old source binding red, superseded by exact R3 actual four beats."
+    },
+    {
+      "id": 47673700081,
+      "reason": "Wrong source/locator; not credited."
+    },
+    {
+      "id": 47673618276,
+      "reason": "Original 9 generated beat selector remains red; 108 direct rows, all native downloads and offline independently verified."
+    },
+    {
+      "id": 47673846477,
+      "reason": "11/12 jobs; desktop chalkboard wrong workbench 3D control locator after successful actual layer/camera checks; supplemented actual fullscreen control."
+    },
+    {
+      "id": 47674542836,
+      "reason": "R4 13/13 green yet human review saw idle parameter handle obscuring B arrowhead; R5 fixes and verifies."
+    }
+  ],
+  "runs": [
+    {
+      "id": 47673618276,
+      "jobs": [
+        {
+          "name": "offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, projector)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (large, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (compact, projector)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (large, projector)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (desktop, projector)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (uhd, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (phone, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (mid, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (mid, projector)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (desktop, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (compact, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (uhd, projector)",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15998445269,
+          "name": "chat01-e10-desktop-projector",
+          "digest": "sha256:1534caabb5e7e56cf10c15d549d6d9a53cab279caaab9659d4feba128383b0f8",
+          "size": 6460338
+        },
+        {
+          "id": 15998205307,
+          "name": "chat01-e10-mid-projector",
+          "digest": "sha256:1c7190e6ec46067eb8c414e7c9fb864dbbce6bf94e85681d59cae4f6ffb96751",
+          "size": 3847944
+        },
+        {
+          "id": 15998170447,
+          "name": "chat01-e10-phone-chalkboard",
+          "digest": "sha256:b964f936b1e8f14618bdb18a2dce70e9dc9a0e3e4e2ab54d7d28f12d5eb57267",
+          "size": 6727890
+        },
+        {
+          "id": 15998110676,
+          "name": "chat01-e10-large-chalkboard",
+          "digest": "sha256:c31710d1ebc356a647f25c436e9fecd3544bacf28c405055cc991773ec4c48f9",
+          "size": 11653511
+        },
+        {
+          "id": 15998055827,
+          "name": "chat01-e10-compact-projector",
+          "digest": "sha256:b8aff72245025f71b948ded1a22d6cab786a5de7703e5f636549c1f5f22a354d",
+          "size": 2925611
+        },
+        {
+          "id": 15997967683,
+          "name": "chat01-e10-mid-chalkboard",
+          "digest": "sha256:369d2971fdcfac5b81582d638744a9c626831a209dbd746fb35f164f42ace616",
+          "size": 4664673
+        },
+        {
+          "id": 15997931384,
+          "name": "chat01-e10-large-projector",
+          "digest": "sha256:2b8fc641a7e9908be029c9b5d42287a7b487c0821352fece269161ba658caa21",
+          "size": 9095829
+        },
+        {
+          "id": 15997777698,
+          "name": "chat01-e10-desktop-chalkboard",
+          "digest": "sha256:567ddc900a5f28463eaa168fad790b73bc3e77e422a69e3441f46152b7302bd6",
+          "size": 12507149
+        },
+        {
+          "id": 15997736799,
+          "name": "chat01-e10-offline",
+          "digest": "sha256:d836e56309802a98d8611cd613e2cb41cace197287c018863d8ebe99dd53bae0",
+          "size": 16144040
+        },
+        {
+          "id": 15997697065,
+          "name": "chat01-e10-phone-projector",
+          "digest": "sha256:b9bc62fc7842beb0d9a8785917d41b0d5edb42893d48e977e50fec8b87ab588e",
+          "size": 4685544
+        },
+        {
+          "id": 15997643204,
+          "name": "chat01-e10-uhd-projector",
+          "digest": "sha256:6d5f29c29e172158205a1e51bfe633f2a9f40fe0a6fe4cda0369cf50e3e29526",
+          "size": 15354383
+        },
+        {
+          "id": 15997439591,
+          "name": "chat01-e10-build",
+          "digest": "sha256:57e7a56bb6b505ad706720e685cba6c381c614ed6d7ce17463de9c9be34f00bd",
+          "size": 3060
+        },
+        {
+          "id": 15997373598,
+          "name": "chat01-e10-uhd-chalkboard",
+          "digest": "sha256:32984da388ee8a4607f1446aa1ac25109a78554806a41468e3ff3e3f43b6e670",
+          "size": 20259066
+        },
+        {
+          "id": 15997332794,
+          "name": "chat01-e10-compact-chalkboard",
+          "digest": "sha256:d922788135ad185780037300aadcf3e92cc2da29d13f300109223d9d38a4c143",
+          "size": 3474390
+        },
+        {
+          "id": 15997224022,
+          "name": "chat01-e10-dist",
+          "digest": "sha256:d050a02905257150be526430601e3dc384b9d3a1a1dbc92f31bf4f2241631288",
+          "size": 20754300
+        }
+      ]
+    },
+    {
+      "id": 47673846477,
+      "jobs": [
+        {
+          "name": "audit (mid, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (mid, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15998410102,
+          "name": "chat01-e10-story-uhd-chalkboard",
+          "digest": "sha256:b33d94ad84473d6b13770434776f6cfa7dd5104e90bf721130342c679193343d",
+          "size": 4463765
+        },
+        {
+          "id": 15998385365,
+          "name": "chat01-e10-story-phone-projector",
+          "digest": "sha256:e695119eda1382d6755df780c2468feb153eccbf1c7f10bfe678b8650b4c2b6f",
+          "size": 2952017
+        },
+        {
+          "id": 15998230456,
+          "name": "chat01-e10-story-compact-chalkboard",
+          "digest": "sha256:e3e88d7abcf28597ba7ec6f561e336306de7ca56b3d9241675d7376bd5d232a6",
+          "size": 801015
+        },
+        {
+          "id": 15998066487,
+          "name": "chat01-e10-story-desktop-chalkboard",
+          "digest": "sha256:60eaa18a1069a51ddf714fe702653a2334b59ff61273c951c44e79ffbeec32de",
+          "size": 5724153
+        },
+        {
+          "id": 15997821901,
+          "name": "chat01-e10-story-phone-chalkboard",
+          "digest": "sha256:a8d2d20788566c3814cc069a9f34205c60f223e1a7e88f3bde5b8ca5a8a40e4b",
+          "size": 4296374
+        },
+        {
+          "id": 15997806914,
+          "name": "chat01-e10-story-desktop-projector",
+          "digest": "sha256:b9eece63d30bf0804cc5935fabcfbea7d1025b90e60c9c6f7965ce63defd326e",
+          "size": 1173216
+        },
+        {
+          "id": 15997692222,
+          "name": "chat01-e10-story-uhd-projector",
+          "digest": "sha256:527ddafa326df95519e94570ba50e43897e5407f1c2dc394125805de664a5b6d",
+          "size": 2518364
+        },
+        {
+          "id": 15997672947,
+          "name": "chat01-e10-story-mid-projector",
+          "digest": "sha256:c026479a08f26bfed49d6651c7807eb3456bfbfe05a4854a467fdd2f0c1112f3",
+          "size": 755749
+        },
+        {
+          "id": 15997619479,
+          "name": "chat01-e10-story-mid-chalkboard",
+          "digest": "sha256:94a1b41919ea530b5f2f3aebaa5124a9c06ae0d0a8dcfd111106df6a4f7a3150",
+          "size": 1085035
+        },
+        {
+          "id": 15997254362,
+          "name": "chat01-e10-story-large-projector",
+          "digest": "sha256:aa72921116d24ae2de327ba6d9a1857cd4a15883c57c3608e20bcf4d83ba6e12",
+          "size": 1561173
+        },
+        {
+          "id": 15997114550,
+          "name": "chat01-e10-story-compact-projector",
+          "digest": "sha256:34199b82fb19b4de7ca3ca0e273efe204701b4cf3d18c70758c45336f917b5b5",
+          "size": 582991
+        },
+        {
+          "id": 15997109949,
+          "name": "chat01-e10-story-large-chalkboard",
+          "digest": "sha256:beb516b7dd9c7ed1978d8e716a6734ca2e3b401e5690dad151077837f7ef3c07",
+          "size": 2613723
+        }
+      ]
+    },
+    {
+      "id": 47674183860,
+      "jobs": [
+        {
+          "name": "audit",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15998710263,
+          "name": "chat01-e10-morph",
+          "digest": "sha256:6c96c24fb056a7113709131e5c9e0ceb7a3d215a011c6a864558d513853dea8d",
+          "size": 4726596
+        }
+      ]
+    },
+    {
+      "id": 47674542836,
+      "jobs": [
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (mid, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (mid, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15998815846,
+          "name": "chat01-e10-r4-uhd-projector",
+          "digest": "sha256:db839b070a9c196b98cf03a5048254ecedf013a4f7556b6460f80bb30d0ada06",
+          "size": 288652
+        },
+        {
+          "id": 15998766101,
+          "name": "chat01-e10-r4-mid-projector",
+          "digest": "sha256:e3f7530cdc4fe600cbcfc58eca4d633b11de6c97796d9204a1af45038af0a741",
+          "size": 111754
+        },
+        {
+          "id": 15998750967,
+          "name": "chat01-e10-r4-phone-chalkboard",
+          "digest": "sha256:a1416c07ec6c5430488f4925b59599a876bb6a305389df455fe7facda86f4ecc",
+          "size": 457368
+        },
+        {
+          "id": 15998681177,
+          "name": "chat01-e10-r4-large-projector",
+          "digest": "sha256:4cde52192d6b3550ce9f387613f38af6fcd98c005fc5b08b3e2d32c74593d690",
+          "size": 196644
+        },
+        {
+          "id": 15998660288,
+          "name": "chat01-e10-r4-build",
+          "digest": "sha256:b42a9b424d3bd2a1a5b50be8ec50b05e8d9e9bc9f0ceaa2441efc1f6ca75d0bf",
+          "size": 5313
+        },
+        {
+          "id": 15998476951,
+          "name": "chat01-e10-r4-desktop-projector",
+          "digest": "sha256:dc3ee9df73af7c239a62f9ca7dfc34e8b56f103316c13d69cfcabc50a19eeb59",
+          "size": 159245
+        },
+        {
+          "id": 15998457150,
+          "name": "chat01-e10-r4-mid-chalkboard",
+          "digest": "sha256:75f94b560ed31308a284cacafc7c305f5e77f203d7ee9efba97b8baa2d7bf12f",
+          "size": 301122
+        },
+        {
+          "id": 15998442195,
+          "name": "chat01-e10-r4-large-chalkboard",
+          "digest": "sha256:e21c59807e429a4884e1264ac2a0d2564f84392fc2e16b09d030d24974dd5b80",
+          "size": 780175
+        },
+        {
+          "id": 15998415984,
+          "name": "chat01-e10-r4-phone-projector",
+          "digest": "sha256:848a18a8259d48ce5b0dadeb0f46e2f843146bcff78b24674ff867fb4b15e1ad",
+          "size": 166923
+        },
+        {
+          "id": 15998391542,
+          "name": "chat01-e10-r4-compact-projector",
+          "digest": "sha256:8504f4440758c12f23d75c414126fa6fbb76829c9ba6e296da104da1a18f2072",
+          "size": 86939
+        },
+        {
+          "id": 15997954414,
+          "name": "chat01-e10-r4-uhd-chalkboard",
+          "digest": "sha256:61522db9c31df186e042ab47be3a3dff9b206c00f136f9adb31fb636209dae6e",
+          "size": 1338537
+        },
+        {
+          "id": 15997862667,
+          "name": "chat01-e10-r4-compact-chalkboard",
+          "digest": "sha256:8552304a76a2fffea22df3ab64e14b49b24aecb14d31ec58eb60993096d48bb8",
+          "size": 215964
+        },
+        {
+          "id": 15997762634,
+          "name": "chat01-e10-r4-dist",
+          "digest": "sha256:ca0f3c0d527c1ef13d0b7e2aa88265081671a564b2f0c27dc387587f681286b3",
+          "size": 20754463
+        },
+        {
+          "id": 15997283862,
+          "name": "chat01-e10-r4-desktop-chalkboard",
+          "digest": "sha256:fdfabb2fddd33a6de43e7906799e3096722696b14edd6037dd7b6739b87dbb7c",
+          "size": 533838
+        }
+      ]
+    },
+    {
+      "id": 47675263484,
+      "jobs": [
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (mid, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (mid, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15999001174,
+          "name": "chat01-e10-r5-large-chalkboard",
+          "digest": "sha256:63fe4225dc0075152d0a4b30205dfec3cb15691f390ff31be9f11626f852893e",
+          "size": 777738
+        },
+        {
+          "id": 15998772466,
+          "name": "chat01-e10-r5-large-projector",
+          "digest": "sha256:39bb85bac9cf08a98832593a33d562b818a681327eb0cc7e081e041e6242b959",
+          "size": 194740
+        },
+        {
+          "id": 15998756591,
+          "name": "chat01-e10-r5-dist",
+          "digest": "sha256:38dfbf5b779348738ae073505952a8105e9c212779375777c474842c30cb3c73",
+          "size": 20757802
+        },
+        {
+          "id": 15998702640,
+          "name": "chat01-e10-r5-mid-chalkboard",
+          "digest": "sha256:c7fdbff88e81bd284434fa662c79e48545687bcc91256413086bcf797b6b59dc",
+          "size": 299163
+        },
+        {
+          "id": 15998573241,
+          "name": "chat01-e10-r5-uhd-projector",
+          "digest": "sha256:8406f4de930b417368dd05575ad816bf8bcece28fdfef6d363519f8f1c141bad",
+          "size": 286595
+        },
+        {
+          "id": 15998431916,
+          "name": "chat01-e10-r5-phone-projector",
+          "digest": "sha256:52423fad2177efd28542838f04230159fe1cd954591fed2f2b4c1ec8468d75d4",
+          "size": 163684
+        },
+        {
+          "id": 15998303770,
+          "name": "chat01-e10-r5-build",
+          "digest": "sha256:aa8567387f762b0d59ffc5ede198750fb82e60aff1b27ff5c628a488e2123fd6",
+          "size": 6665
+        },
+        {
+          "id": 15998261957,
+          "name": "chat01-e10-r5-desktop-projector",
+          "digest": "sha256:9a28d5e63985903ce3e222b04cf9e7ffa1d68634341ac15a0039edd4f9a3b9b9",
+          "size": 157458
+        },
+        {
+          "id": 15998187175,
+          "name": "chat01-e10-r5-phone-chalkboard",
+          "digest": "sha256:678c5d80ae9f12645c983335092b9ad2a9db90dfe8a8c9d45b25d4e20b46a642",
+          "size": 453825
+        },
+        {
+          "id": 15997858565,
+          "name": "chat01-e10-r5-uhd-chalkboard",
+          "digest": "sha256:45c9bdd786f741da548a8ea682f997c3f86d2de8ec2c50c62ee896946219c01a",
+          "size": 1335459
+        },
+        {
+          "id": 15997823649,
+          "name": "chat01-e10-r5-mid-projector",
+          "digest": "sha256:ca8211c35a7e2d19a7b13214a89fd017802b77f9776ced6b7935494d52b133f8",
+          "size": 110016
+        },
+        {
+          "id": 15997823636,
+          "name": "chat01-e10-r5-desktop-chalkboard",
+          "digest": "sha256:5adf1c89dde4c5dc9723093e293c99bdc25b0d06be3a5192c057980fe4312be3",
+          "size": 532086
+        },
+        {
+          "id": 15997693844,
+          "name": "chat01-e10-r5-compact-projector",
+          "digest": "sha256:c09cac1b8e9100688634c32876febd67c8b723740f97f094d3fd932756ef5d34",
+          "size": 85141
+        },
+        {
+          "id": 15997529257,
+          "name": "chat01-e10-r5-compact-chalkboard",
+          "digest": "sha256:93c89d37bb7bf7f7fbe07d8935dd1e59cae8f13e7a9b197859a357badadefde6",
+          "size": 213735
+        }
+      ]
+    }
+  ],
+  "historical": {
+    "domainBodyArtifacts": [
+      15978045872,
+      15977816160,
+      15977478437
+    ],
+    "traceArtifact": 15726087703,
+    "traceRun": 47117238924,
+    "samples": 276,
+    "engineBlob": "63abd781e78423ba7d718c91cabe807105805ed5",
+    "presetsBlob": "9a96f1632662e0e3310340f3448e90c4dbc53493"
+  },
+  "independentVerification": {
+    "r3AndR4AndMorphPNG": 460,
+    "finalR5PNG": 12,
+    "totalCurrentReportPNG": 472,
+    "zipCrc": "verified downloaded report artifacts",
+    "finalDist": {
+      "artifact": 15998756591,
+      "tree": "1e383d358a60602d2580d84ad617cdadcb028dc1ca8526557c4d52677f613b20",
+      "files": 651,
+      "entryGzipBytes": 336410,
+      "independentTreeHashEqual": true
+    },
+    "testAssertions": 113
+  },
+  "limitations": "Risk-scoped cloud acceptance only; finite viewports and selected actual states, no claim physical device, all video frames, arbitrary custom Story or full release. E10 final product includes M09 unqualified work; no signature for M09. No global ledger change."
+}
