@@ -38,6 +38,14 @@ const report = {
 function observeCanvasPaint() {
   window.__p01Paint = [];
   const proto = CanvasRenderingContext2D.prototype;
+  const frameByCanvas = new WeakMap();
+  const originalClearRect = proto.clearRect;
+  proto.clearRect = function (x, y, width, height) {
+    const c = this.canvas;
+    if (c && ['simulation-canvas', 'sf-canvas'].includes(c.dataset.testid) && x === 0 && y === 0)
+      frameByCanvas.set(c, (frameByCanvas.get(c) || 0) + 1);
+    return originalClearRect.apply(this, arguments);
+  };
   const original = proto.fillText;
   proto.fillText = function (text, x, y, maxWidth) {
     const canvas = this.canvas;
@@ -50,7 +58,7 @@ function observeCanvasPaint() {
       const cy = (t.b * x + t.d * y + t.f) * r.height / canvas.height;
       const m = this.measureText(value);
       if (window.__p01Paint.length >= 3000) window.__p01Paint.shift();
-      window.__p01Paint.push({ text: value, x: cx, y: cy,
+      window.__p01Paint.push({ frame: frameByCanvas.get(canvas) || 0, text: value, x: cx, y: cy,
         box: [cx - m.actualBoundingBoxLeft * Math.abs(sx), cy - m.actualBoundingBoxAscent * Math.abs(sy),
           cx + m.actualBoundingBoxRight * Math.abs(sx), cy + m.actualBoundingBoxDescent * Math.abs(sy)],
         font: this.font });
@@ -115,24 +123,33 @@ async function phoneSignCase(browser, origin) {
     assert.ok(initial.fieldEy < 0, 'positive source retains the original downward field sign');
     await page.waitForTimeout(100);
     const marks = await page.evaluate(() => window.__p01Paint.filter((x) => x.text === '+' || x.text === '−'));
-    const positive = marks.filter((x) => x.text === '+').map((x) => x.y);
-    const negative = marks.filter((x) => x.text === '−').map((x) => x.y);
-    const maxPositiveY = positive.length ? Math.max(...positive) : null;
-    const minNegativeY = negative.length ? Math.min(...negative) : null;
-    const outwardOrderPassed = positive.length >= 2 && negative.length >= 2 && maxPositiveY < minNegativeY;
+    const byFrame = new Map();
+    for (const mark of marks) {
+      const group = byFrame.get(mark.frame) || { positive: [], negative: [] };
+      group[mark.text === '+' ? 'positive' : 'negative'].push(mark.y);
+      byFrame.set(mark.frame, group);
+    }
+    const frameOrders = [...byFrame.entries()].map(([frame, group]) => ({
+      frame, positiveCount: group.positive.length, negativeCount: group.negative.length,
+      maxPositiveY: group.positive.length ? Math.max(...group.positive) : null,
+      minNegativeY: group.negative.length ? Math.min(...group.negative) : null
+    })).filter((x) => x.positiveCount && x.negativeCount);
+    const validFrames = frameOrders.filter((x) => x.positiveCount >= 2 && x.negativeCount >= 2);
+    const outwardOrderPassed = validFrames.length > 0 && validFrames.every((x) => x.maxPositiveY < x.minNegativeY);
+    const maxPositiveY = validFrames.length ? Math.max(...validFrames.map((x) => x.maxPositiveY)) : null;
+    const minNegativeY = validFrames.length ? Math.min(...validFrames.map((x) => x.minNegativeY)) : null;
     const image = await screenshot(page, 'phone-390x844-projector-polarity');
     const result = {
       name: 'closed-switch-const-u phone portrait 390x844 DPR2 projector', viewport: [390, 844, 2],
       initialPhysicalState: { t: initial.t, sourceVoltageU0: initial.sourceVoltageU0, voltageV: initial.voltageV,
         fieldEy: initial.fieldEy, chargeNC: initial.chargeNC, switchMode: initial.switchMode, groundMode: initial.groundMode },
-      actualCanvasSignCount: { positive: positive.length, negative: negative.length },
+      actualCanvasSignCount: { positive: marks.filter((x) => x.text === '+').length, negative: marks.filter((x) => x.text === '−').length, renderedFrames: frameOrders.length, validatedFrames: validFrames.length },
       actualCanvasPositiveMaxY: maxPositiveY, actualCanvasNegativeMinY: minNegativeY,
       outwardOrderPassed, screenshot: image, externalRequests: external
     };
     report.cases.push(result);
-    console.log('P01_PHONE_GLYPH_CAPTURE ' + JSON.stringify({canvas: await T(page, 'simulation-canvas').evaluate((c) => ({width: c.clientWidth, height: c.clientHeight})), markCount: marks.length, positive: positive.length, negative: negative.length, examples: marks.slice(0, 12)}));
-    assert.ok(positive.length >= 2 && negative.length >= 2, 'actual browser canvas glyphs missing: ' + JSON.stringify({markCount: marks.length, examples: marks.slice(0, 12)}));
-    assert.ok(maxPositiveY < minNegativeY, 'positive marks must lie above negative marks in portrait screen coordinates');
+    console.log('P01_PHONE_GLYPH_CAPTURE ' + JSON.stringify({canvas: await T(page, 'simulation-canvas').evaluate((c) => ({width: c.clientWidth, height: c.clientHeight})), markCount: marks.length, frames: frameOrders, validFrames: validFrames.length, examples: marks.slice(0, 12)}));
+    assert.ok(outwardOrderPassed, 'actual browser canvas glyph order failed by rendered frame: ' + JSON.stringify({markCount: marks.length, frames: frameOrders, examples: marks.slice(0, 12)}));
     assert.deepEqual(external, [], 'unexpected remote request during browser evidence');
     return result;
   } finally { await context.close(); }
