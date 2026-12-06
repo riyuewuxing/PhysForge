@@ -8,6 +8,8 @@ const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qh
 const group=process.argv[2],mode=process.argv[3]??'phone',native=mode==='native';
 assert.ok(['r02','r03','s02'].includes(group),'isolated fixture scope');
 assert.ok(mode==='phone'||(native&&group!=='s02'),'only P04 has native export in this fixture');
+const targetId=process.argv[4];
+assert.ok(!targetId||(group==='s02'&&mode==='phone'&&targetId==='cyclotron-gap-classroom'),'unsupported narrowed case');
 const out='artifacts/chat02-session02-p04-phone-'+group+(native?'-native':'');
 const groups={
  c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
@@ -44,15 +46,21 @@ function probe(){
   });
   const c=visible('[data-testid=simulation-canvas]'),s=visible('[data-testid=three-stage-container]'),e=s??c;
   if(!e)return null;
-  const data={...e.dataset},raw=Object.entries(data).filter(([k])=>/Rendered$|^b1Render|^b1Time|^device/.test(k));
+  const data={...e.dataset},raw=Object.entries(data).filter(([k])=>/Rendered$|^b1Render|^b1Time|^device|^cyclotron|^s02SpatialBounds/.test(k));
   const r=e.getBoundingClientRect(),masks=['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','stage-tool-dock','right-control-panel','floating-scope-dock'].flatMap(id=>{const x=document.querySelector('[data-testid='+id+']');if(!x||!x.getClientRects().length)return [];const q=x.getBoundingClientRect();return [{id,left:q.left-r.left,right:q.right-r.left,top:q.top-r.top,bottom:q.bottom-r.top}];});
   const formula=[...document.querySelectorAll('[data-testid="formula-card"] .katex-display,[data-testid="fullscreen-formula"] .katex-display')].filter(x=>x.getClientRects().length).map(x=>({width:x.clientWidth,scrollWidth:x.scrollWidth,text:x.textContent}));
-  return {raw,stage:e.dataset.testid,width:r.width,height:r.height,texts:frames.get(c)||[],masks,formula};
+  const spatial=e===s&&data.cyclotronStatus!==undefined?{
+    time:Number(data.cyclotronTime),gaps:Number(data.cyclotronGaps),energy:Number(data.cyclotronEnergy),
+    status:data.cyclotronStatus,fit:JSON.parse(data.s02SpatialBounds||'null'),
+    readout:e.querySelector('[data-testid=s02-spatial-readout]')?.textContent??'',
+    canvas:[...e.querySelectorAll('canvas')].some(c=>c.width>0&&c.height>0)
+  }:null;
+  return {raw,spatial,stage:e.dataset.testid,width:r.width,height:r.height,texts:frames.get(c)||[],masks,formula};
  };
 }
 const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
 async function snap(page,row,tag){
- if(tag!=='HOLD')await page.waitForFunction(()=>{const frame=window.__restFrame();return frame?.width>0&&frame?.height>0&&frame.raw.length>0;},null,{timeout:8000});
+ if(tag!=='HOLD')await page.waitForFunction(()=>{const frame=window.__restFrame();return frame?.width>0&&frame?.height>0&&frame.raw.length>0&&(!frame.spatial||frame.spatial.canvas&&frame.spatial.fit?.bounds&&!frame.spatial.fit.animating);},null,{timeout:8000});
  await settle(page);const frame=await page.evaluate(()=>window.__restFrame());
  if(tag==='HOLD'&&!(frame?.width>0&&frame?.height>0)){
   const name=row.id+'--unavailable-stage.png',buf=await page.screenshot({path:path.join(out,name)});
@@ -66,6 +74,12 @@ async function snap(page,row,tag){
  for(const t of frame.texts){if(t.right-t.left<1||t.bottom-t.top<1)continue;if(t.left< -1||t.right>frame.width+1||t.top< -1||t.bottom>frame.height+1)issues.push({type:'glyph-clip',t});for(const m of frame.masks)if(overlap(t,m))issues.push({type:'glyph-mask',t,mask:m.id});}
  for(const f of frame.formula)if(f.width>0&&f.scrollWidth>f.width+2)issues.push({type:'formula-overflow',f});
  for(let i=0;i<frame.texts.length;i++)for(let j=i+1;j<frame.texts.length;j++){const a=frame.texts[i],b=frame.texts[j];if(a.right-a.left>1&&b.right-b.left>1&&a.bottom-a.top>1&&b.bottom-b.top>1&&overlap(a,b))issues.push({type:'actual-glyph-pair',a,b});}
+ if(group==='s02'&&row.id==='cyclotron-gap-classroom'&&tag.includes('story')){
+  const d=frame.spatial;
+  assert.ok(frame.stage==='three-stage-container'&&d?.canvas&&d.fit?.bounds,'authored 3D beat did not provide a rendered apparatus');
+  assert.ok(Number.isFinite(d.time)&&d.time>=0&&Number.isInteger(d.gaps)&&d.gaps>=0&&Number.isFinite(d.energy)&&d.energy>=0,'invalid 3D readout');
+  assert.ok(d.readout.includes('过缝')&&d.readout.includes('t='),'visible spatial readout missing');
+ }
  if(tag.includes('classroom')||tag.includes('story')){const layout=await page.getByTestId('fullscreen-formula').getAttribute('data-layout');const expectedLayout=group==='s02'&&tag.includes('classroom')?'overlay':'docked';assert.equal(layout,expectedLayout);assert.ok(frame.width>=350,'portrait stage width '+frame.width);}
  row.captures.push({name,sha256:hash(buf),frame,issues});save();
 }
@@ -85,7 +99,7 @@ async function exportSvg(page,ctx,row,tag){
 }
 try{
  for(const [key,[model,...ids]] of Object.entries(groups)){if(group&&key!==group)continue;
- for(const id of ids){
+ for(const id of ids){if(targetId&&id!==targetId)continue;
   const row={model,id,captures:[],files:[],exports:[],errors:[],status:'HOLD'};report.rows.push(row);
   const [width,height]=native?[1440,900]:sizes[mode];const ctx=await browser.newContext({viewport:{width,height},locale:'zh-CN',deviceScaleFactor:mode==='phone'?2:1,acceptDownloads:true,serviceWorkers:'block'});await ctx.addInitScript(probe);const page=await ctx.newPage();page.setDefaultTimeout(15000);
   page.on('pageerror',e=>report.errors.push({id,message:e.message}));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))report.external.push(r.url());});

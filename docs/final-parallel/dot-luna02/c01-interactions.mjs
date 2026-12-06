@@ -165,6 +165,7 @@ try{
     if(await detail.count())await detail.click();
     const slider=page.getByTestId('param-slider-initialSpeed');
     await slider.waitFor({state:'visible'});
+    await slider.scrollIntoViewIfNeeded();
     const old=Number(await slider.inputValue()),min=Number(await slider.getAttribute('min')),max=Number(await slider.getAttribute('max'));
     const box=await slider.boundingBox();
     assert.ok(box&&max>min);
@@ -173,8 +174,16 @@ try{
     const pad=8;
     const x0=box.x+pad+(box.width-2*pad)*oldFraction;
     const x1=box.x+pad+(box.width-2*pad)*newFraction;
-    await page.mouse.move(x0,box.y+box.height/2);await page.mouse.down();
-    await page.mouse.move(x1,box.y+box.height/2,{steps:8});await page.mouse.up();
+    const y=box.y+box.height/2;
+    const hitSlider=await slider.evaluate((el,{x0,x1,y})=>{
+      const a=document.elementFromPoint(x0,y),b=document.elementFromPoint(x1,y);
+      return {start:a?.dataset.testid??a?.localName,end:b?.dataset.testid??b?.localName,unobstructed:a===el&&b===el,enabled:!el.disabled,step:el.step};
+    },{x0,x1,y});
+    row.sliderHitTest=hitSlider;await snap(spec.id+'-before-parameter-drag');
+    assert.ok(hitSlider.unobstructed&&hitSlider.enabled,'drag must target an exposed enabled native range');
+    await page.mouse.move(x0,y);await page.mouse.down();
+    await page.mouse.move(x1,y,{steps:8});await page.mouse.up();
+    row.sliderAfterPointer=await slider.inputValue();await snap(spec.id+'-after-parameter-drag');
     await page.waitForFunction(oldValue=>Number(document.querySelector('[data-testid="param-slider-initialSpeed"]')?.value)!==oldValue,old,{timeout:5000});
     const newValue=Number(await slider.inputValue()),newText=await page.getByTestId('param-value-initialSpeed').textContent();
     assert.notEqual(newValue,old,'real slider drag did not update model parameter');

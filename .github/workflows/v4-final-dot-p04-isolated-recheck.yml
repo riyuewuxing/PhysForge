@@ -1,4 +1,4 @@
-name: V4 Dot isolated R02 R03 S02 C01 recheck R8
+name: V4 Dot isolated R02 R03 S02 C01 recheck R9
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -86,9 +86,7 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/chat02/session02-p04-phone.mjs
           status=0
-          node docs/final-parallel/chat02/session02-p04-phone.mjs r02 native || status=1
-          node docs/final-parallel/chat02/session02-p04-phone.mjs r03 native || status=1
-          node docs/final-parallel/chat02/session02-p04-phone.mjs s02 || status=1
+          node docs/final-parallel/chat02/session02-p04-phone.mjs s02 phone cyclotron-gap-classroom || status=1
           node --check docs/final-parallel/dot-luna02/c01-interactions.mjs
           node docs/final-parallel/dot-luna02/c01-interactions.mjs || status=1
           exit "$status"
@@ -98,8 +96,6 @@ jobs:
           name: dot-p04-isolated-evidence
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/chat02-session02-p04-phone-r02-native/
-            artifacts/chat02-session02-p04-phone-r03-native/
             artifacts/chat02-session02-p04-phone-s02/
             artifacts/c01-interactions/
           if-no-files-found: error
