@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {measuredDiagramLane,intersectingLaneObstacles,measuredFiniteDiagramLane,measuredDeviceLane} from './measuredDiagramLane.js';
+import {measuredDiagramLane,intersectingLaneObstacles,measuredFiniteDiagramLane,measuredDeviceLane,measuredInductionPortraitLane} from './measuredDiagramLane.js';
 describe('measured diagram lane',()=>{
  it('does not reserve docked siblings twice',()=>{
   const outside=[{role:'panel' as const,rect:{left:800,right:1000,top:0,bottom:500}},{role:'dock' as const,rect:{left:0,right:800,top:500,bottom:550}}];
@@ -37,5 +37,17 @@ describe('S02 live formula card lane',()=>{
   expect(measuredDeviceLane(844,390,os,true)).toEqual(measuredFiniteDiagramLane(844,390,os,true));
   const tooTall=os.map(o=>o.role==='panel'?{...o,rect:{...o.rect,bottom:650}}:o);
   expect(measuredDeviceLane(390,844,tooTall,true)).toEqual(measuredFiniteDiagramLane(390,844,tooTall,true));
+ });
+});
+
+describe('Q02 portrait bottom formula lane',()=>{
+ it('keeps horizontal lane positive on a real fractional-pixel sibling overlap',()=>{
+ const os=[{role:'panel' as const,docked:true,rect:{left:7,right:383,top:517.75,bottom:669}}];
+ const old=measuredDiagramLane(390,518,os),next=measuredInductionPortraitLane(390,518,os);
+ expect(old.right).toBeLessThan(0);expect(next.left).toBeCloseTo(13.65);expect(next.right).toBeCloseTo(376.35);expect(next.bottom).toBeCloseTo(504.1);
+ });
+ it('does not recategorize a real inspector or landscape layout',()=>{
+ const os=[{role:'panel' as const,docked:false,rect:{left:205,right:390,top:0,bottom:500}}];expect(measuredInductionPortraitLane(390,518,os)).toEqual(measuredDiagramLane(390,518,os));
+ expect(measuredInductionPortraitLane(1024,571,os)).toEqual(measuredDiagramLane(1024,571,os));
  });
 });

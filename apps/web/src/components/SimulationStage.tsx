@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom';
 import uPlot from 'uplot';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
-import {measuredDiagramLane,measuredFiniteDiagramLane,measuredDeviceLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
+import {measuredDiagramLane,measuredFiniteDiagramLane,measuredDeviceLane,measuredInductionPortraitLane,intersectingLaneObstacles,type LaneObstacle} from '../stage/measuredDiagramLane.js';
 import type {CustomOdeParams,CustomOdeState} from '../../../../simulations/builder-custom-ode-lab/engine.js';
 type B5StagePlugin=typeof import('../../../../simulations/builder-custom-ode-lab/plugin.js').builderCustomOdeLabPlugin;
 import type {EmDevicesParams,EmDevicesState} from '../../../../simulations/stse-em-devices-suite/engine.js';
@@ -978,10 +978,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const actualRole=role==='panel'&&el.dataset.layout==='docked'&&
           isStockS02Story(p,requestedStoryDeckRef.current)&&r.top>=box.top+box.height*.5&&
           r.width>box.width*.5?'dock' as const:role;
-        return [{role:actualRole,rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}}];
+        return [{role:actualRole,docked:el.dataset.layout==='docked',rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}}];
       });
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
+    const q02Lane=()=>{const v=viewportRef.current;return latestRef.current.presentationMode&&v.width<=500?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();};
     const finiteLane=()=>measuredFiniteDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode);
     const deviceStockStory=isStockS02Story(p,requestedStoryDeckRef.current);
     const deviceDirect=p.meta.id==='stse-em-devices-suite'&&(!requestedStoryDeckRef.current||deviceStockStory)&&!showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
@@ -1860,10 +1861,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(wireAutomatic&&drawState!==null){
       const model=p as unknown as WireStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as WireframeParams,ss=drawState as WireframeState;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.loopSizeL,pp.zoneHeightH,pp.fieldProfile,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const portraitLane=v.width<=500?q02Lane():null;
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.loopSizeL,pp.zoneHeightH,pp.fieldProfile,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,portraitLane&&Object.values(portraitLane).map(x=>Math.round(x*4)/4)]);
       const fresh=wireSafeRef.current?.key!==key;
       if(fresh){
-        wireSafeRef.current={key,safe:actualLane()};
+        wireSafeRef.current={key,safe:portraitLane??actualLane()};
       }
       const safe=wireSafeRef.current!.safe;
       if(fresh||!model.wireBoundsFit(ss,pp,v,safe)){
@@ -1875,10 +1877,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(eddyAutomatic&&drawState!==null){
       const model=p as unknown as EddyStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as EddyVortexParams,ss=drawState as EddyVortexState;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.cylinderRadiusR,pp.pendulumLengthL,pp.particleInitRadius,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const portraitLane=v.width<=500?q02Lane():null;
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.cylinderRadiusR,pp.pendulumLengthL,pp.particleInitRadius,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,portraitLane&&Object.values(portraitLane).map(x=>Math.round(x*4)/4)]);
       const fresh=eddySafeRef.current?.key!==key;
       if(fresh){
-        eddySafeRef.current={key,safe:actualLane()};
+        eddySafeRef.current={key,safe:portraitLane??actualLane()};
       }
       const safe=eddySafeRef.current!.safe;
       if(fresh||!model.eddyBoundsFit(ss,pp,v,safe)){

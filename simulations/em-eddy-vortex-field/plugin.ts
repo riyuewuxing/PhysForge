@@ -73,7 +73,7 @@ export function eddyDiagramBounds(s:EddyVortexState,p:EddyVortexParams){
 export function fitEddyViewport(s:EddyVortexState,p:EddyVortexParams,v:Viewport,safe:EddySafeRect):Viewport|null{
   const b=eddyDiagramBounds(s,p),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<140||h<120)return null;
-  const ppm=Math.min((w-86)/(b.maxX-b.minX),(h-70)/(b.maxY-b.minY));
+  const ppm=Math.min((w-(v.width<=500?52:86))/(b.maxX-b.minX),(h-70)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
     offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};

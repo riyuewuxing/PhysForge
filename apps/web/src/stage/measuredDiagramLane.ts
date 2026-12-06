@@ -1,5 +1,5 @@
 export type LaneRect={left:number;right:number;top:number;bottom:number};
-export type LaneObstacle={role:'panel'|'dock'|'title';rect:LaneRect};
+export type LaneObstacle={role:'panel'|'dock'|'title';rect:LaneRect;docked?:boolean};
 export function intersectingLaneObstacles(w:number,h:number,os:readonly LaneObstacle[]){
  return os.filter(({rect:r})=>r.right>0&&r.left<w&&r.bottom>0&&r.top<h&&r.right>r.left&&r.bottom>r.top);
 }
@@ -39,4 +39,11 @@ export function measuredDeviceLane(w:number,h:number,os:readonly LaneObstacle[],
  const below=measuredDiagramLane(w,h,visible.map(o=>
    o.role==='panel'&&o.rect.top<=titleBottom+edge?{...o,role:'title' as const}:o));
  return below.right-below.left>=220&&below.bottom-below.top>=200?below:ordinary;
+}
+
+/** Q02 docked formulas at a portrait stage's lower edge reserve height only.
+ * A real side inspector (even if wide) still reserves width. */
+export function measuredInductionPortraitLane(w:number,h:number,os:readonly LaneObstacle[]):LaneRect{
+ if(w>500)return measuredDiagramLane(w,h,os);
+ return measuredDiagramLane(w,h,os.map(o=>o.role==='panel'&&o.docked&&o.rect.top>=h*.5&&o.rect.right-o.rect.left>=w*.5?{...o,role:'dock' as const}:o));
 }
