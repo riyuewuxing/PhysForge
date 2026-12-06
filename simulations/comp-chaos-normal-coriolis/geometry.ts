@@ -28,7 +28,7 @@ export function advancedBounds(s:State,p:Params):DiagramIR['viewBox']{
   }
   if(p.mode==='normal-modes')return {minX:-3.1,minY:-3.16,maxX:3.1,maxY:1.80};
   const {r,right}=coriolisFrames(s,p),pad=Math.max(.39,.09*r),u=Math.max(.18,.05*r);
-  return {minX:-right.x-r-pad,minY:-r-5.6*u,maxX:right.x+r+pad,maxY:r+3.5*u};
+  return {minX:-right.x-r-pad,minY:-r-6.2*u,maxX:right.x+r+pad,maxY:r+3.5*u};
 }
 export function advancedViewBounds(s:State,p:Params,v:Viewport){
   const b=advancedBounds(s,p),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
