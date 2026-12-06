@@ -986,21 +986,24 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const q02Lane=()=>{const v=viewportRef.current;return latestRef.current.presentationMode&&v.width<=500?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();};
-    // The direct tube and exact equal-charge phone workbench have finite
-    // critical teaching anchors. Keep authored Story/manual and the signed
-    // opposite-charge scene on their established independent cameras.
-    const electroEqualPhone=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
-      viewportRef.current.width<=500&&!latestRef.current.presentationMode&&
-      pm.q1MicroC===3&&pm.q2MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&
+    // E01: only the exact generated equal-charge reset-pause beat may borrow
+    // the phone fit. Authored cameras, signed opposite stock and manual views retain ownership.
+    const electroEqualStock=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
+      viewportRef.current.width<=500&&pm.q1MicroC===3&&pm.q2MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&
       pm.testChargeRatio===-.4&&pm.v0x===2&&pm.v0y===-.3&&pm.startY===1;
+    const electroDeck=electroEqualStock?requestedStoryDeckRef.current:null;
+    const electroBeat=electroDeck&&electroDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const electroEqualStory=!!electroDeck&&electroDeck.id==='em-electrostatic-field:presets'&&
+      electroBeat?.id==='equal-same-sign-charges'&&electroBeat.simAction==='reset-pause'&&!electroBeat.camera&&latestRef.current.presentationMode;
+    const electroEqualPhone=electroEqualStock&&(!latestRef.current.presentationMode||electroEqualStory);
     const electroTubeDirect=p.meta.id==='em-electrostatic-field'&&(pm.mode==='deflection-tube'||electroEqualPhone)&&
-      !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+      (!requestedStoryDeckRef.current||electroEqualStory)&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
       !showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     const priorTubeFit=electroTubeFitRef.current;
     if(priorTubeFit&&(!electroTubeDirect||cameraRef.current!==priorTubeFit.applied)){
       electroTubeFitRef.current=null;
       if(p.meta.id==='em-electrostatic-field'&&cameraRef.current===priorTubeFit.applied&&
-        !userTransformedViewRef.current&&!dragModeRef.current&&!storyCameraTweenRef.current&&!requestedStoryDeckRef.current){
+        !userTransformedViewRef.current&&!dragModeRef.current&&!storyCameraTweenRef.current){
         cameraRef.current=priorTubeFit.original;viewportRef.current={...viewportRef.current,...priorTubeFit.original};
         baseScaleRef.current=priorTubeFit.zoomBase;setOverlayViewport(viewportRef.current);setZoomPercent(100);
       }
@@ -1010,7 +1013,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const tool=canvas.ownerDocument.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
       if(tool&&tool.width>0&&tool.height>0)os.push({role:'dock',rect:{left:tool.left-box.left,right:tool.right-box.left,top:tool.top-box.top,bottom:tool.bottom-box.top}});
       const safe=v.width<=500?measuredInductionPortraitLane(v.width,v.height,os):measuredDiagramLane(v.width,v.height,os);
-      const key=JSON.stringify([pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
+      const key=JSON.stringify([pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,electroEqualStory,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
       const old=electroTubeFitRef.current;
       if(old?.key!==key){
         const fit=electroEqualPhone?fitE01EqualStockPhone(v,safe):fitE01DeflectionDiagram(v,safe);
