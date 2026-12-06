@@ -1,4 +1,5 @@
-import type {DiagramPrimitive,AnchoredDiagramTextSlot} from '@physforge/sim-sdk';
+import {QUANTUM_BOUNDS} from './sceneBounds.js';
+import type {DiagramIR,DiagramPrimitive,AnchoredDiagramTextSlot} from '@physforge/sim-sdk';
 import {H_OVER_E,computePhotocurrentMa,solvePhotoelectric,type ComptonSolution,type PhotoelectricComptonState,type PhotoelectricComptonParams} from './engine.js';
 
 type Tone='ink'|'grid'|'beam'|'cathode'|'anode'|'electron'|'current'|'reference'|'active'|'incident'|'scattered'|'recoil'|'alert';
@@ -150,4 +151,38 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  else if(curves.currentFreq14<=q.fMax){const X=ekX(curves.currentFreq14);line(X,q.y,X,q.y+.10,'alert',true);text(X,q.y+.16,'未过阈','alert');}
  text(1.21,-1.98,'ν / 10¹⁴ Hz · 阈上斜率 h/e');
  return {marks,curves};
+}
+
+/** Native monochrome worksheet. Keep the same world positions and sampled
+ * curves, not a screen capture. Only typography and print ink change. */
+export function quantumNativeDiagram(s:PhotoelectricComptonState,p:PhotoelectricComptonParams):DiagramIR{
+ const width=1200,height=1000;
+ const primitives:DiagramPrimitive[]=[];
+ for(const m of quantumGeometry(s,p).marks){
+   const q=m.primitive;
+   if(q.kind==='text'){
+     if(q.text.startsWith('I–U 经验伏安曲线')){
+       primitives.push({...q,y:1.79,text:'I–U 经验伏安曲线（mA / V）',svgFontSize:23});
+       primitives.push({...q,y:1.64,text:'光强改电流，ν 决定遏止电压',svgFontSize:18});
+     }else{
+       const tick=/^-?\d+(?:\.\d+)?$/.test(q.text)||/^(−Uc|ν₀|θ|pγ|p′γ|pe|K|A)$/.test(q.text);
+       const heading=/^(真空光电管|康普顿散射|光子与电子能量账本|最大初动能–频率)/.test(q.text);
+       primitives.push({...q,svgFontSize:tick?16:heading?23:18});
+     }
+   }else if(q.kind==='arrow'){
+     // The explicit anchored vector labels already exist. The SVG renderer
+     // would add another endpoint label from q.label, colliding at 0°/180°.
+     const {label:_label,...arrow}=q;primitives.push(arrow);
+   }else if(q.kind==='line'&&m.tone==='grid'){
+     primitives.push({...q,strokeWidth:.8});
+   }else if(q.kind==='polyline'&&m.tone==='current'){
+     primitives.push({...q,kind:'trajectory',strokeWidth:2.8});
+   }else if(q.kind==='rect'&&p.mode==='compton'&&m.tone==='recoil'){
+     primitives.push({...q,hatch:true});
+   }else primitives.push(q);
+ }
+ if(p.mode==='compton'){
+   primitives.push({kind:'text',x:1.64,y:-1.29,text:s.compton.recoilAngleDefined?'能量条：斜线为电子动能':'正向散射：电子反冲动能为零',align:'middle',svgFontSize:18});
+ }
+ return {width,height,viewBox:QUANTUM_BOUNDS,title:p.mode==='photoelectric'?'光电管电路、伏安曲线与最大初动能频率图':'康普顿动量闭合与能量账本',primitives};
 }
