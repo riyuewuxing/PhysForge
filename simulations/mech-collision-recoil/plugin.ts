@@ -61,7 +61,8 @@ function collisionNativeWorksheet(s:CollisionRecoilState,p:CollisionRecoilParams
     const nx=-dy/n,ny=dx/n,sign=(x-centroid.x)*nx+(y-centroid.y)*ny>=0?1:-1;
     text(x+sign*nx*.52*row,y+sign*ny*.52*row,label,19);
   };
-  if(arrow(O.x,O.y,P.x,P.y))outside(O,P,'p₁',-1);
+  const O1={...O,y:O.y-(collinear?.9*row:0)},P1={...P,y:P.y-(collinear?.9*row:0)};
+  if(arrow(O1.x,O1.y,P1.x,P1.y))outside(O1,P1,'p₁',-1);
   if(arrow(P.x,P.y,S.x,S.y))outside(P,S,'p₂',1);
   // In collinear cases a dashed translated copy avoids painting the
   // resultant over the component arrows; its direction and length are exact.
@@ -72,7 +73,7 @@ function collisionNativeWorksheet(s:CollisionRecoilState,p:CollisionRecoilParams
   }else{primitives.push({kind:'circle',cx:O.x,cy:O.y+1.45*row,r:.045,fill:true});text(O.x,O.y+2*row,'p总 = 0',19);}
   const top=b.maxY,bottom=b.minY;
   text(mid,top+2.45*row,stock.name,25);
-  text(mid,top+1.2*row,'动量矢量 · 地面惯性系 · 分量与合量同一标尺',20);
+  text(mid,top+1.2*row,collinear?'动量矢量 · 共线分轨平移 · 地面系同一标尺':'动量矢量 · 地面惯性系 · 分量与合量同一标尺',20);
   const o=computeObservables(s,p),fmt=(v:number)=>Math.abs(v)<1e-10?'0':Number(v.toPrecision(5)).toString();
   text(mid,bottom-.8*row,'t='+s.t.toFixed(5)+' s   ·   m₁='+fmt(p.mass1)+' kg   ·   m₂='+fmt(p.mass2)+' kg',20);
   text(mid,bottom-1.9*row,'p₁=('+fmt(o.px1!)+', '+fmt(o.py1!)+')   ·   p₂=('+fmt(o.px2!)+', '+fmt(o.py2!)+') kg·m/s',20);
