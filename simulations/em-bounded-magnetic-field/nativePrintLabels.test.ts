@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {renderDiagramToSvg} from '@physforge/export-studio';
+import {renderDiagramToSvg} from '../../packages/export-studio/src/svgRenderer.js';
 import type {DiagramIR} from '@physforge/sim-sdk';
 describe('native SVG optional attached label size',()=>{
  it('keeps default arrow/block SVG and geometry when not opted in',()=>{
