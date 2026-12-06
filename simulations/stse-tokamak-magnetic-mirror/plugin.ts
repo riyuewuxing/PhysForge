@@ -108,6 +108,24 @@ export function fusionSafeRect(width:number,height:number,presentation:boolean,s
   const bottomReserve=Math.min((presentation?158:scope?245:112)*overlayScaleY,height*.41);
   return {left,right:width-rightReserve,top:Math.min(presentation?100:38,height*.17),bottom:height-bottomReserve};
 }
+/** S01 title scales with classroom size. Keep E10's shared legacy fit unchanged. */
+export function fusionLessonSafeRect(width:number,height:number,presentation:boolean,scope=true):FusionSafeRect{
+  const safe=fusionSafeRect(width,height,presentation,scope);
+  return presentation?{...safe,top:Math.max(safe.top,Math.min(100*Math.max(1,height/900),height*.17))}:safe;
+}
+/** Reserve four actual HUD baselines above the lowest overlapping host dock. */
+export function fusionHudBaseline(width:number,height:number,mark:number,obstacles:readonly {x:number;y:number;width:number;height:number}[]=[]):number{
+  const step=Math.round(18*mark);
+  let y=height-Math.max(112,step*7+6);
+  // The HUD is left aligned. Only obstacles intersecting its own lane
+  // and lower half can constrain the footer; the title is not a footer.
+  for(const o of obstacles){
+    const top=o.y-o.height/2,left=o.x-o.width/2,right=o.x+o.width/2;
+    if(top>height*.5&&left<Math.min(width-8,300*mark)&&right>12*mark)
+      y=Math.min(y,top-2*step-10*mark);
+  }
+  return Math.min(y,height-2*step-12*mark);
+}
 export function fusionScreenFits(b:FusionScreenBounds,safe:FusionSafeRect,margin=18):boolean{
   return b.visible&&b.left>=safe.left+margin&&b.right<=safe.right-margin&&b.top>=safe.top+margin&&b.bottom<=safe.bottom-margin;
 }
@@ -431,7 +449,7 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     // HUD is a screen-space readout away from title, formula card and scene.
     ctx.fillStyle=paper?'#334155':'#cbd5e1';ctx.font=`600 ${hudPx}px system-ui,sans-serif`;ctx.textAlign='left';
     const leftX=Math.round(12*mark);
-    const y=viewport.height-Math.max(112,hudStep*7+6);
+    const y=fusionHudBaseline(viewport.width,viewport.height,mark,viewport.hostLabelObstacles);
     ctx.fillText(params.mode==='magnetic-mirror'?'轴向 z · 线圈为位形示意':'XY 投影 · 非真实等离子体模拟',leftX,y);
     ctx.fillText(fusionStatus(state,params),leftX,y+hudStep);
     ctx.fillText(params.mode==='magnetic-mirror'?'θ₀='+params.pitchAngleDeg+'° · θc≈'+computeMirrorLossConeDeg(params).toFixed(1)+'°':'q*='+params.safetyFactorQ.toFixed(2)+' · ρ='+fusionMinorRadius(state.position,params).toFixed(3)+' m',leftX,y+hudStep*2);
@@ -507,6 +525,6 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
       substitutedLatex: `\\begin{aligned}\\theta_c&=${computeMirrorLossConeDeg(params).toFixed(2)}^\\circ,\\quad N_{\\rm ref}=${state.reflectionCount}\\\\z&=${state.position.z.toFixed(3)}\\,\\mathrm{m},\\quad\\varepsilon_\\mu=${(state.maxMuRelDev * 100).toFixed(2)}\\%\\end{aligned}`
     }];
   }
-}), { fusionFramePoints,fusionSafeRect,fusionScreenFits,fusionFlatScreenBounds,fitFusionFlatViewport,storyDecks: fusionStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xy' as const, defaultVisibleHeight: 5.2, sceneDepthRadius: 7, default3DAzimuthRad: 0.5, default3DPolarRad: 1.05 } });
+}), { fusionFramePoints,fusionSafeRect,fusionLessonSafeRect,fusionScreenFits,fusionFlatScreenBounds,fitFusionFlatViewport,storyDecks: fusionStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xy' as const, defaultVisibleHeight: 5.2, sceneDepthRadius: 7, default3DAzimuthRad: 0.5, default3DPolarRad: 1.05 } });
 
 export default stseTokamakMagneticMirrorPlugin;
