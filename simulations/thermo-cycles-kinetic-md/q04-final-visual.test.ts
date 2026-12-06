@@ -98,3 +98,25 @@ it.each(Q04_IDS)('shares exact print metadata and geometry at real states: %s', 
     for (const mark of marks) if (mark.primitive.kind !== 'text') expect(mark.primitive).not.toHaveProperty('svgFontSize');
   }
 });
+
+// Axis gutters must remain separate from the real thermodynamic state labels.
+it.each(Q04_IDS)('keeps authored numeric ticks and axis captions in separate rows: %s', id => {
+  const preset=thermoCycleMdPresets.find(p=>p.id===id)!;
+  const params=resolvePluginParams<ThermoCycleMdParams>(thermoCyclesKineticMdPlugin.paramSchema,preset.params);
+  const state=createInitialState(params);
+  const labels=thermalGeometry(state,params).marks.flatMap(m=>m.primitive.kind==='text'?[m.primitive]:[]);
+  if(params.mode==='kinetic-md-box') {
+    const caption=labels.find(p=>p.text.startsWith('速率 v*'))!;
+    const ticks=labels.filter(p=>p.y>caption.y&&p.y<-.8&&/^\\d+(\\.\\d+)?$/.test(p.text));
+    expect(ticks).toHaveLength(5);
+    for(const t of ticks)expect(t.y-caption.y).toBeGreaterThanOrEqual(.22);
+  } else if(state.cycle.valid) {
+    const caption=labels.find(p=>p.text.startsWith('V / L'))!;
+    const ticks=labels.filter(p=>p.y<-.85&&p.y>caption.y&&/^\\d+(\\.\\d+)?$/.test(p.text));
+    expect(ticks).toHaveLength(5);
+    for(const t of ticks)expect(t.y-caption.y).toBeGreaterThanOrEqual(.22);
+    const corners=labels.filter(p=>/^[ABCD]$/.test(p.text));
+    expect(corners).toHaveLength(4);
+    expect(corners.every(p=>p.y>=-.75)).toBe(true);
+  } else expect(labels.some(p=>p.text.includes('不生成 P–V 路径或效率'))).toBe(true);
+});

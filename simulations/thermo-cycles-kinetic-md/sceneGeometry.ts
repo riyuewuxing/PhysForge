@@ -35,7 +35,8 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
     line(MD_SPEED_RAIL.x,MD_SPEED_RAIL.y0,MD_SPEED_RAIL.x,MD_SPEED_RAIL.y1,'grid');
     circle(MD_SPEED_RAIL.x,mdSpeedRailY(p.mdSpeedScale),.035,'work');
     const stats=computeSpeedStatistics(s.particles),top=stats.bins.at(-1)!.hi;
-    const hx=.32,hy=-.95,hw=1.92,hh=1.75;
+    // Reserve distinct numeric tick, axis caption and statistics baselines.
+    const hx=.32,hy=-.80,hw=1.92,hh=1.60;
     const ymax=niceMax(Math.max(.01,...stats.bins.map(b=>Math.max(b.fraction,b.expectedFraction)))*1.05);
     const mx=(v:number)=>hx+hw*v/top,my=(v:number)=>hy+hh*v/ymax;
     text(hx+hw/2,1.36,'实测速率分布 · N='+stats.count);text(hx+hw/2,1.18,'样本拟合二维参考，非显著性检验','ink','middle',{widthWorld:2.20,compactText:'二维样本拟合（非显著性检验）'});
@@ -43,16 +44,16 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
     for(let i=0;i<=4;i++){
       const q=ymax*i/4,Y=my(q);line(hx-.035,Y,hx,Y);text(hx-.07,Y,(q*100).toFixed(0)+'%','ink','end',{widthWorld:.34});
       if(i>0)line(hx,Y,hx+hw,Y,'grid',true);
-      const v=top*i/4,X=mx(v);line(X,hy,X,hy-.035);text(X,hy-.12,num(v),'ink','middle',{widthWorld:.44});
+      const v=top*i/4,X=mx(v);line(X,hy,X,hy-.035);text(X,hy-.19,num(v),'ink','middle',{widthWorld:.44});
     }
-    text(hx+hw/2,-1.2,'速率 v*（约化）');text(hx-.07,1.00,'每箱比例','ink','end',{widthWorld:.34,compactText:'比例'});
+    text(hx+hw/2,-1.23,'速率 v*（约化）');text(hx-.07,1.00,'每箱比例','ink','end',{widthWorld:.34,compactText:'比例'});
     for(const b of stats.bins){
       const lo=mx(b.lo)+.006,hi=mx(b.hi)-.006;
       push({kind:'rect',x:lo,y:hy,width:Math.max(.001,hi-lo),height:Math.max(0,my(b.fraction)-hy)},'sample');
       line(lo,my(b.expectedFraction),hi,my(b.expectedFraction),'theory',true);
     }
     text(hx+hw/2,.98,'实测柱 · 拟合期望虚线','theory','middle',{widthWorld:1.92,compactText:'实测柱 · 拟合虚线'});
-    text(hx+hw/2,-1.37,'D='+stats.cdfDistance.toFixed(3)+' · 理论尾部 '+(stats.theoreticalTail*100).toFixed(3)+'%');
+    text(hx+hw/2,-1.47,'D='+stats.cdfDistance.toFixed(3)+' · 理论尾部 '+(stats.theoreticalTail*100).toFixed(3)+'%');
     return {marks,stats};
   }
   const c=s.cycle;
@@ -69,7 +70,7 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
     text(0,-1.20,'保留请求参数 · 不生成 P–V 路径或效率','alert','middle',{widthWorld:4.4});
     return {marks,stats:null};
   }
-  const all=c.segments.flatMap(q=>q.points),x0=-2.16,x1=.10,y0=-1.02,y1=1.04;
+  const all=c.segments.flatMap(q=>q.points),x0=-2.16,x1=.10,y0=-.85,y1=1.04;
   const vmax=niceMax(Math.max(...all.map(q=>q.vL))*1.05),pmax=niceMax(Math.max(...all.map(q=>q.pKPa))*1.05);
   const mx=(v:number)=>x0+(x1-x0)*v/vmax,my=(v:number)=>y0+(y1-y0)*v/pmax;
   const map=(q:{vL:number;pKPa:number})=>P(mx(q.vL),my(q.pKPa));
@@ -77,12 +78,12 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
   text(x0,1.19,'P / kPa','ink','start');line(x0,y0,x1,y0);line(x0,y0,x0,y1);
   for(let i=0;i<=4;i++){
     const v=vmax*i/4,X=mx(v),pv=pmax*i/4,Y=my(pv);
-    line(X,y0,X,y0-.035);text(X,y0-.13,num(v),'ink','middle',{widthWorld:.50});line(x0-.035,Y,x0,Y);text(x0-.075,Y,num(pv),'ink','end',{widthWorld:.50});
+    line(X,y0,X,y0-.035);text(X,y0-.19,num(v),'ink','middle',{widthWorld:.50});line(x0-.035,Y,x0,Y);text(x0-.075,Y,num(pv),'ink','end',{widthWorld:.50});
     if(i>0){line(x0,Y,x1,Y,'grid',true);}
   }
   text((x0+x1)/2,-1.27,'V / L  ·  顺时针净功为正');
   if(p.mode==='cycle-carnot'){
-    text((x0+x1)/2,-1.45,'T_H = '+num(p.tHotK)+' K','heat','middle',{widthWorld:2.12});
+    text((x0+x1)/2,-1.49,'T_H = '+num(p.tHotK)+' K','heat','middle',{widthWorld:2.12});
     line(CARNOT_T_RAIL.x0,CARNOT_T_RAIL.y,CARNOT_T_RAIL.x1,CARNOT_T_RAIL.y,'grid');
     circle(carnotRailX(p.tHotK),CARNOT_T_RAIL.y,.035,'heat');
   }
@@ -97,14 +98,14 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
       push({kind:'arrow',x1:q.x-u*.06,y1:q.y-v*.06,x2:q.x+u*.06,y2:q.y+v*.06},tone);
     }
     const corner=points[0]!;
-    circle(corner.x,corner.y,.024,tone);text(corner.x+(i===0||i===3?-.06:.07),corner.y+(i===0||i===1 ? .09 : -.10),'ABCD'[i]!,tone,i===0||i===3?'end':'start',{widthWorld:.30});
+    circle(corner.x,corner.y,.024,tone);text(corner.x+(i===0||i===3?-.06:.07),Math.max(y0+.10,corner.y+(i===0||i===1 ? .09 : -.10)),'ABCD'[i]!,tone,i===0||i===3?'end':'start',{widthWorld:.30});
   });
   const x=[.51,1.10,1.65,2.21],top=1.02;
   // Every cell is tied to its own row and column. The text slot may compress
   // typography, but never relocate, truncate, round further or reorder a value.
   const cell:AnchoredDiagramTextSlot={widthWorld:.52};
-  text(1.36,1.38,'逐段热量、功、内能（J）');
-  text(1.36,1.19,'Q>0 吸热 · W>0 对外做功','ink','middle',{widthWorld:2.10,compactText:'Q>0吸热 · W>0对外功'});
+  text(1.36,1.43,'逐段热量、功、内能（J）');
+  text(1.36,1.22,'Q>0 吸热 · W>0 对外做功','ink','middle',{widthWorld:2.10,compactText:'Q>0吸热 · W>0对外功'});
   for(const [i,h] of ['段','Q','W','ΔU'].entries())text(x[i]!,top,h,'ink','middle',cell);
   line(.38,.90,2.39,.90,'grid');
   c.segments.forEach((seg,i)=>{

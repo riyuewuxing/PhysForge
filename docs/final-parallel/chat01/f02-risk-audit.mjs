@@ -77,7 +77,7 @@ function paintHook(){
  const wrap=(n,f)=>{const o=P[n];P[n]=function(...a){if(active(this))f(this,a);return Reflect.apply(o,this,a);};};
  const map=(c,x,y)=>{const t=c.getTransform(),r=c.canvas.getBoundingClientRect();return {x:(t.a*x+t.c*y+t.e)*r.width/c.canvas.width,y:(t.b*x+t.d*y+t.f)*r.height/c.canvas.height};};
  for(const n of ['clearRect','fillRect'])wrap(n,(c,[x,y,w,h])=>{const t=c.getTransform();if(Math.abs(x)<1&&Math.abs(y)<1&&Math.abs(w*t.a-c.canvas.width)<3&&Math.abs(h*t.d-c.canvas.height)<3)frames.set(c.canvas,[]);});
- wrap('fillText',(c,[text,x,y])=>{const a=frames.get(c.canvas);if(a){const m=c.measureText(text);a.push({text:String(text),a:map(c,x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent),b:map(c,x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent),font:c.font});}});
+ wrap('fillText',(c,[text,x,y,maxWidth])=>{const a=frames.get(c.canvas);if(a){const m=c.measureText(text),scale=Number.isFinite(maxWidth)&&m.width>0?Math.min(1,maxWidth/m.width):1;a.push({text:String(text),a:map(c,x-m.actualBoundingBoxLeft*scale,y-m.actualBoundingBoxAscent),b:map(c,x+m.actualBoundingBoxRight*scale,y+m.actualBoundingBoxDescent),font:c.font,maxWidth});}});
  window.__f02Ink=()=>frames.get(document.querySelector('[data-testid=simulation-canvas]'))||[];
 }
 fs.mkdirSync(out,{recursive:true});const site=await startDistServer(),browser=await launchBrowser(),report={source,build,mode,theme,rows:[],errors:[],external:[],status:'RUNNING'};
@@ -95,10 +95,12 @@ const physics=s=>s;
 async function capture(row,tag){
  await settle();const s=await read();verify(s);
  const g=await cv.evaluate(n=>({rect:n.getBoundingClientRect().toJSON(),ink:window.__f02Ink(),masks:['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','right-control-panel','floating-scope-dock','stage-tool-dock'].flatMap(id=>{const e=document.querySelector('[data-testid="'+id+'"]');if(!e)return[];const r=e.getBoundingClientRect(),st=getComputedStyle(e);return r.width>0&&r.height>0&&st.visibility!=='hidden'?[{id,...r.toJSON()}]:[];})}));
- const issues=[],important=g.ink.filter(t=>!(/^[\d.−-]+$/.test(t.text)));
+ const issues=[],important=g.ink;
  for(const t of important){const l=g.rect.left+t.a.x,r=g.rect.left+t.b.x,top=g.rect.top+t.a.y,b=g.rect.top+t.b.y;
   if(t.a.x<-.5||t.b.x>g.rect.width+.5||t.a.y<-.5||t.b.y>g.rect.height+.5)issues.push({kind:'text-clip',text:t.text,a:t.a,b:t.b});
   if(g.masks.some(m=>l<m.right-1&&r>m.left+1&&top<m.bottom-1&&b>m.top+1))issues.push({kind:'text-mask',text:t.text});}
+ // Inspect all measured text, including numeric ticks. Subpixel contact is not an ink intersection.
+ for(let i=0;i<important.length;i++)for(let j=i+1;j<important.length;j++){const a=important[i],b=important[j],w=Math.min(a.b.x,b.b.x)-Math.max(a.a.x,b.a.x),h=Math.min(a.b.y,b.b.y)-Math.max(a.a.y,b.a.y);if(w>.5&&h>.5)issues.push({kind:'text-overlap',a:a.text,b:b.text,w,h});}
  assert.ok(important.length>=5,'missing actual thermal diagram ink');
  row.checks.push({tag,state:s,geom:g,issues});await shot(row,tag);return s;
 }
