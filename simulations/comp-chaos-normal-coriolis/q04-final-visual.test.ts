@@ -20,10 +20,11 @@ describe('Q04 C02 compact formula layout', () => {
 
     expect(kinetic.label).toBe('动能与耦合项');
     expect(kinetic.latex).toContain('\\omega_i&=\\dot\\theta_i');
-    expect(kinetic.latex).toContain('\\tfrac12(m_1+m_2)L_1^2\\omega_1^2');
+    expect(kinetic.latex).toContain('M_1&=m_1+m_2');
+    expect(kinetic.latex).toContain('c_{12}=\\cos(\\theta_1-\\theta_2)');
+    expect(kinetic.latex).toContain('\\tfrac12M_1L_1^2\\omega_1^2');
     expect(kinetic.latex).toContain('\\tfrac12m_2L_2^2\\omega_2^2');
-    expect(kinetic.latex).toContain('m_2L_1L_2\\omega_1\\omega_2');
-    expect(kinetic.latex).toContain('\\cos(\\theta_1-\\theta_2)');
+    expect(kinetic.latex).toContain('m_2L_1L_2\\omega_1\\omega_2c_{12}');
 
     expect(potential.label).toBe('重力势能（固定支点为零）');
     expect(potential.latex).toContain('-m_1gL_1\\cos\\theta_1');
