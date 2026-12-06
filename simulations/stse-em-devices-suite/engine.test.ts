@@ -308,6 +308,9 @@ it('uses responsive device classroom ink without changing narrow canvas marks',(
   expect(deviceTeachingMark(1024,571)).toBe(1);
   expect(deviceTeachingMark(1920,1080)).toBeCloseTo(1080/680,12);
   expect(deviceTeachingMark(2560,1440)).toBeCloseTo(1440/680,12);
-  expect(deviceTeachingMark(3840,2160)).toBe(2.2);
+  expect(deviceTeachingMark(3840,2160)).toBeCloseTo(2160/680,12);
+  expect(deviceTeachingMark(3645,1927)).toBeCloseTo(1927/680,12);
+  expect(deviceTeachingMark(7680,4320)).toBe(3.2);
+  expect(deviceTeachingMark(390,1927)).toBe(1);
   expect(deviceTeachingMark(NaN,2160)).toBe(1);
 });
