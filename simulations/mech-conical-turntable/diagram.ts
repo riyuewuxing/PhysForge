@@ -4,6 +4,7 @@ import { computeCriticalOmegas,diskRadius,staticFeasibility,type ConicalTurntabl
 type Point={x:number;y:number};
 type Bounds={minX:number;maxX:number;minY:number;maxY:number};
 export type TurntableSafeRect={left:number;right:number;top:number;bottom:number};
+export type TurntablePortraitLayout={bodyOffsetY:number;plotOffsetX:number;plotOffsetY:number;bounds:Bounds};
 export type TurntableRole='disk'|'rim'|'guide'|'rope'|'block-a'|'block-b'|'friction-a'|'friction-b'|'tension'|'velocity'|'ink'|'event'|'plot-axis'|'plot-limit'|'gravity'|'net'|'bob'|'orbit'|'top-bob'|'pivot';
 type Item={primitive:DiagramPrimitive;role:TurntableRole;layer:'turntable'|'forces'|'construction'|'sweep'|'always'};
 export function turntableForceVectors(s:ConicalTurntableState,p:ConicalTurntableParams):ForceVectorItem[]{
@@ -40,19 +41,34 @@ function bounds(p:ConicalTurntableParams):Bounds{
   }
   const L=p.pendulumLength;return {minX:-1.35*L,maxX:3.7*L,minY:1.1-1.43*L,maxY:1.1+1.02*L};
 }
+export function turntablePortraitLayout(p:ConicalTurntableParams,v:{width:number;height:number}):TurntablePortraitLayout|null{
+  if(p.mode!=='turntable-dual'||v.width>520||v.height<=v.width*1.25)return null;
+  const R=diskRadius(p);
+  // Keep the disk apparatus at its physical world coordinates so the host's
+  // radius handles stay anchored to the displayed blocks. Stack only the
+  // presentation-only force sweep below it in a portrait viewport.
+  return {bodyOffsetY:0,plotOffsetX:-2.51*R,plotOffsetY:-3.8*R,
+    bounds:{minX:-1.35*R,maxX:1.35*R,minY:-5*R,maxY:1.65*R}};
+}
+const boundsForViewport=(p:ConicalTurntableParams,v:Viewport)=>turntablePortraitLayout(p,v)?.bounds??bounds(p);
 export function turntableBoundsFit(_s:ConicalTurntableState,p:ConicalTurntableParams,v:Viewport,safe:TurntableSafeRect){
-  const b=bounds(p),ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
+  const b=boundsForViewport(p,v),ppm=.24*Math.min(v.width,v.height)*v.scale,ox=.45*v.width+v.offsetX,oy=.5*v.height+v.offsetY;
   return ox+b.minX*ppm>=safe.left&&ox+b.maxX*ppm<=safe.right&&oy-b.maxY*ppm>=safe.top&&oy-b.minY*ppm<=safe.bottom;
 }
 export function fitTurntableViewport(_s:ConicalTurntableState,p:ConicalTurntableParams,v:Viewport,safe:TurntableSafeRect):Viewport|null{
   if(safe.right-safe.left<70||safe.bottom-safe.top<70)return null;
-  const b=bounds(p),ppm=.93*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  const b=boundsForViewport(p,v),ppm=.93*Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function turntableInitialView(s:ConicalTurntableState,p:ConicalTurntableParams,v:{width:number;height:number}){
+  const portrait=!!turntablePortraitLayout(p,v);
+  // The Story fallback reuses this model-owned camera without the automatic
+  // workbench/presentation refit. Reserve the right formula lane up front so
+  // portrait Story beats do not zoom the sweep underneath that panel.
+  const right=portrait?Math.min(v.width-28,v.width*.52):v.width>=1200?v.width-300:v.width-28;
   const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0};
-  const f=fitTurntableViewport(s,p,full,{left:28,right:v.width>=1200?v.width-300:v.width-28,top:30,bottom:v.height>=650?v.height-170:v.height-28})??full;
+  const f=fitTurntableViewport(s,p,full,{left:28,right,top:portrait?96:30,bottom:v.height>=650?v.height-170:v.height-28})??full;
   return {scale:f.scale,offsetRatioX:f.offsetX/v.width,offsetRatioY:f.offsetY/v.height};
 }
 export function turntableDiagram(s:ConicalTurntableState,p:ConicalTurntableParams,opts?:DiagramExportOptions){

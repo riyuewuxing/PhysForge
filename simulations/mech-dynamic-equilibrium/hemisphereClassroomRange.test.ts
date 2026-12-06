@@ -11,10 +11,12 @@ describe('hemisphere signed geometry and classroom lower-bound distinction',()=>
   it('shows h/R contact criterion, true legal minimum, and the excluded nonunique pole',()=>{
     expect(angleRange(stock.mode,stock)).toEqual([1,51]);
     const f=cap(stock)!;
-    expect(f).toContain('(1+h/R)\\cos\\theta\\ge1');
-    expect(f).toContain('T_{\\min,[1^\\circ,51^\\circ]}=7.3550\\,\\mathrm N');
-    expect(f).toContain('\\lim_{\\theta\\to0^+}T=7.3500\\,\\mathrm N');
-    expect(f).toContain('\\theta=0^\\circ:\\ N+T=mg\\ (\\text{分配不唯一})');
+    expect(f).toContain('R+h\\ge R\\sec\\theta');
+    expect(f).toContain('T_{\\min}=7.3550\\,\\mathrm N');
+    expect(f).toContain('\\theta\\to0^+');
+    expect(f).toContain('T\\to7.3500\\,\\mathrm N');
+    expect(f).toContain('\\theta=0^\\circ');
+    expect(f).toContain('N+T=mg');
     expect(items(stock).find(i=>i.id==='eq-law')?.latex).toBe('\\begin{gathered}N=\\frac{mgR}{R+h}\\\\T=\\frac{mgL}{R+h}\\end{gathered}');
     const nearPole=before({...stock,sweepAngleDeg:0});
     expect(nearPole.activeAngleDeg).toBe(1);
@@ -25,17 +27,19 @@ describe('hemisphere signed geometry and classroom lower-bound distinction',()=>
     const tight={...stock,radiusM:1.5,anchorHeightM:.2},wide={...stock,radiusM:.5,anchorHeightM:1.2};
     expect(angleRange(stock.mode,tight)).toEqual([1,28]);
     expect(angleRange(stock.mode,wide)).toEqual([1,72]);
-    expect(cap(tight)).toContain('T_{\\min,[1^\\circ,28^\\circ]}=2.3282\\,\\mathrm N');
-    expect(cap(tight)).toContain('\\lim_{\\theta\\to0^+}T=2.3059\\,\\mathrm N');
-    expect(cap(wide)).toContain('T_{\\min,[1^\\circ,72^\\circ]}=13.8365\\,\\mathrm N');
-    expect(cap(wide)).toContain('\\lim_{\\theta\\to0^+}T=13.8353\\,\\mathrm N');
+    expect(cap(tight)).toContain('T_{\\min}=2.3282\\,\\mathrm N');
+    expect(cap(tight)).toContain('\\theta\\to0^+');
+    expect(cap(tight)).toContain('T\\to2.3059\\,\\mathrm N');
+    expect(cap(wide)).toContain('T_{\\min}=13.8365\\,\\mathrm N');
+    expect(cap(wide)).toContain('\\theta\\to0^+');
+    expect(cap(wide)).toContain('T\\to13.8353\\,\\mathrm N');
   });
   it('leaves all five other stock rows on their respective prior cap or no cap',()=>{
     for(const a of equilibriumPresets){
       if(a.id==='hemisphere-suspended-rope')continue;
       const p=a.params as EquilibriumParams,s=before(p);
       if(a.id==='similar-triangle-support'){
-        expect(cap(p)).toBe('\\begin{gathered}F_{\\min,[10^\\circ,75^\\circ]}=3.46\\,\\mathrm N\\\\F\\to0\\,\\mathrm N\\;(\\theta\\to0^\\circ,\\;\\text{角域外})\\end{gathered}');
+        expect(cap(p)).toBe('\\begin{aligned}\\theta&\\in[10^\\circ,75^\\circ]\\\\F_{\\min}&=3.46\\,\\mathrm N\\\\\\lim_{\\theta\\to0^+}F&=0\\\\&\\text{角域外}\\end{aligned}');
       }else expect(cap(p)).toBe(s.minPullForceN===undefined?undefined:'F_{2,\\min}='+s.minPullForceN.toFixed(2)+'\\,\\mathrm N');
     }
   });

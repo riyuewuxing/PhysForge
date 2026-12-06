@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { waveVibrationCouplingPlugin } from './plugin.js';
 import {
   checkInvariants,
   computeDopplerFrequencies,
@@ -26,6 +27,70 @@ const baseParams: WaveCouplingParams = {
   phaseDiffDeg: 0,
   sourceSpeedRatio: 0.4
 };
+
+describe('W01 live and substituted equation layout',()=>{
+  const formulas=(params:WaveCouplingParams)=>waveVibrationCouplingPlugin.formatFormulas?.(createInitialState(params),params)??[];
+
+  it('stacks the retarded-distance relation and keeps each Doppler branch condition explicit',()=>{
+    const q={...baseParams,mode:'doppler' as const,sourceSpeedRatio:.55};
+    const rows=formulas(q),retarded=rows.find(row=>row.id==='retarded-wave'),doppler=rows.find(row=>row.id==='doppler-formula');
+    expect(retarded?.latex).toContain('c(t-\\tau)=d(\\tau)');
+    expect(retarded?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
+    expect(retarded?.latex).toContain('\\Delta y=y_P-y_S(\\tau)');
+    expect(retarded?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
+    expect(retarded?.latex).toContain('d(\\tau)\\ge0');
+    expect(retarded?.latex).toContain('0\\le\\tau\\le t');
+    expect(retarded?.substitutedLatex).toContain('N_{\\rm branch}');
+    expect(doppler?.latex).toContain('\\beta&<1');
+    expect(doppler?.latex).toContain('f_{\\rm front}&=\\frac{f}{1-\\beta}');
+    expect(doppler?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+
+    const sonic=formulas({...q,sourceSpeedRatio:1}).find(row=>row.id==='doppler-formula');
+    expect(sonic?.latex).toContain('\\beta&=1');
+    expect(sonic?.latex).toContain('f_{\\rm front}&=\\text{未定义}');
+    expect(sonic?.latex).not.toContain('\\frac{f}{1-\\beta}');
+    expect(sonic?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+    const supersonic=formulas({...q,sourceSpeedRatio:1.15});
+    const supersonicFrequency=supersonic.find(row=>row.id==='doppler-formula');
+    expect(supersonicFrequency?.latex).toContain('\\beta&>1');
+    expect(supersonicFrequency?.latex).not.toContain('f_{\\rm front}');
+    expect(supersonicFrequency?.latex).toContain('f_{\\rm back}&=\\frac{f}{1+\\beta}');
+    expect(supersonic.find(row=>row.id==='mach-envelope')?.latex).toContain('\\beta&>1');
+    expect(supersonic.find(row=>row.id==='mach-envelope')?.latex).toContain('\\sin\\alpha&=1/\\beta');
+
+    const live=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='retarded-wave');
+    const sonicLive=waveVibrationCouplingPlugin.liveFormulas?.find(row=>row.id==='sonic-arrival-wave');
+    expect(live?.latex).toContain('\\begin{gathered}');
+    expect(live?.latex).toContain('\\Delta x=x_P-x_S(\\tau)');
+    expect(sonicLive?.latex).toContain('d(\\tau)^2=\\Delta x^2+\\Delta y^2');
+    expect(sonicLive?.latex).toContain('d(\\tau)\\ge0');
+    expect(sonicLive?.latex).toContain('0\\le\\tau\\le t');
+    expect(sonicLive?.latex).toContain('\\beta=1');
+  });
+
+  it('stacks signed interference phase rows and retains the two-arrivals amplitude condition',()=>{
+    const q={...baseParams,mode:'interference' as const,phaseDiffDeg:180,causalFront:true};
+    const rows=formulas(q),path=rows.find(row=>row.id==='interference-delta');
+    expect(path?.latex).toContain('\\Delta r&=r_2-r_1');
+    expect(path?.latex).toContain('\\Delta\\phi&=\\phi_0-k\\Delta r');
+    expect(rows.find(row=>row.id==='interference-amplitude')?.latex).toContain('A_{\\rm net}&=2A');
+    expect(rows.find(row=>row.id==='interference-amplitude')?.latex).toContain('&\\times|\\cos(\\Delta\\phi/2)|');
+    expect(path?.label).toContain('两源到齐后');
+  });
+
+  it('preserves stationary-node and traveling-slope equations with live substitutions',()=>{
+    const standing=formulas({...baseParams,mode:'standing' as const});
+    expect(standing.find(row=>row.id==='standing-wave')?.latex).toContain('y&=2A\\sin(kx)');
+    expect(standing.find(row=>row.id==='standing-wave')?.latex).toContain('&\\times\\cos(\\omega t)');
+    expect(standing.find(row=>row.id==='standing-nodes')?.latex).toContain('x_{\\rm node}&=n\\lambda/2');
+    expect(standing.find(row=>row.id==='standing-nodes')?.latex).toContain('x_{\\rm antinode}&=(2n+1)');
+    expect(standing.find(row=>row.id==='standing-nodes')?.latex).toContain('&\\times\\lambda/4');
+    const traveling=formulas(baseParams);
+    expect(traveling.find(row=>row.id==='traveling-wave')?.latex).toBe('y=A\\sin(\\omega t\\mp kx)');
+    expect(traveling.find(row=>row.id==='slope-velocity')?.latex).toContain('v_y=-\\operatorname{sgn}(v_x)c\\frac{\\partial y}{\\partial x}');
+    expect(traveling.find(row=>row.id==='traveling-wave')?.substitutedLatex).toContain('\\text{ m/s}');
+  });
+});
 
 describe('wave-vibration-coupling engine', () => {
   it('satisfies wave speed v = lambda * f and partial time derivative v_y = dy/dt (< 1e-4)', () => {
