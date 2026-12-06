@@ -173,7 +173,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#fb7185',green=paper?'#166534':'#4ade80',labels:CanvasLabel[]=[];
     const mark=eddyTeachingMark(v.width,v.height),stroke=Math.max(1,.85*mark);
-    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{const q=m.toScreen(x,y);labels.push({id,x:q.x,y:q.y,text,color,font:font.replace(/(\d+(?:\.\d+)?)px/,(_,n)=>Math.round(Number(n)*mark)+'px')});};
+    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif',screenDy=0)=>{const q=m.toScreen(x,y);labels.push({id,x:q.x,y:q.y+screenDy,text,color,height:22*mark,font:font.replace(/(\d+(?:\.\d+)?)px/,(_,n)=>Math.round(Number(n)*mark)+'px')});};
     const line=(x1:number,y1:number,x2:number,y2:number,c:string,w=1.5)=>{
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w*stroke;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
@@ -193,7 +193,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           ctx.save();ctx.strokeStyle=paper?'rgba(3,105,161,.18)':'rgba(56,189,248,.16)';ctx.lineWidth=m.len(.37*L);
           ctx.beginPath();ctx.arc(q.x,q.y,r,a,z);ctx.stroke();ctx.strokeStyle=blue;ctx.lineWidth=1.2*stroke;ctx.setLineDash([4,4]);
           ctx.beginPath();ctx.arc(q.x,q.y,r,a,z);ctx.stroke();ctx.restore();
-          label('gap-'+side,px,portrait?py-1.40*L:-.83*L,'等效阻尼极区 · f='+dampingOverlap(th).toFixed(2),muted);
+          label('gap-'+side,px,portrait?py-1.40*L:py-1.185*L,'等效阻尼极区 · f='+dampingOverlap(th).toFixed(2),muted,'13px sans-serif',portrait?0:12*mark);
         }
         if(layers.has('particle')){
           dot(px,py,.035*L,ink);line(px,py,b.x,b.y,muted,2.5);
@@ -208,7 +208,9 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           }
           label('type-'+side,px,portrait?py+.56*L:.91*L,solid?'整块铜板':'开槽铜板',col,'bold 15px sans-serif');
           label('angle-'+side,px,portrait?py+.30*L:.7*L,'θ='+(th*180/Math.PI).toFixed(1)+'° · γ='+(solid?p.solidDampingGamma:p.slottedDampingGamma).toFixed(2)+' s⁻¹',ink);
-          label('heat-'+side,portrait?px:b.x,portrait?py-1.64*L:b.y-.21*L,'Q/m='+(solid?o.solidHeatSpecific!:o.slottedHeatSpecific!).toFixed(3)+' J/kg',gold);
+          // The lowest possible copper edge is py-1.15L; the pole-gap arc reaches
+          // py-1.185L. Reserve two scalar rows below both, independent of angle.
+          label('heat-'+side,px,portrait?py-1.64*L:py-1.185*L,'Q/m='+(solid?o.solidHeatSpecific!:o.slottedHeatSpecific!).toFixed(3)+' J/kg',gold,'13px sans-serif',portrait?0:36*mark);
         }
       }
       // Narrow comparison has deliberately allocated title/readout bands.
@@ -223,6 +225,8 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       ctx.restore();return;
     }
     const R=rFor(p),c=m.toScreen(0,0),r=m.len(R),follow=Math.hypot(s.px,s.py)>4*R;
+    // With zero ramp only the real cylinder is drawn, not the outer E rings.
+    const zeroCore=p.bDotRate===0&&!follow&&Math.hypot(s.px,s.py)<=R;
     if(layers.has('vortexRings')&&!follow){
       const grad=ctx.createRadialGradient(c.x-r*.25,c.y-r*.25,0,c.x,c.y,r);grad.addColorStop(0,paper?'rgba(3,105,161,.05)':'rgba(56,189,248,.20)');grad.addColorStop(1,paper?'rgba(3,105,161,.10)':'rgba(56,189,248,.04)');
       ctx.fillStyle=grad;ctx.strokeStyle=blue;ctx.lineWidth=2*stroke;ctx.beginPath();ctx.arc(c.x,c.y,r,0,2*Math.PI);ctx.fill();ctx.stroke();
@@ -237,8 +241,8 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
         const dir=-Math.sign(p.bDotRate),a=Math.PI/5,b=a+dir*.15;
         arrow(R*f*Math.cos(a),R*f*Math.sin(a),R*f*Math.cos(b),R*f*Math.sin(b),gold);
       }
-      label('core',0,1.85*R,'柱内 B='+s.bCurrent.toFixed(3)+' T · R='+R.toFixed(2)+' m',ink,'bold 14px sans-serif');
-      label('ramp',0,-1.85*R,'dB/dt='+p.bDotRate.toFixed(2)+' T/s · '+(p.bDotRate===0?'E=0':p.bDotRate>0?'E 顺时针':'E 逆时针'),gold);
+      label('core',0,zeroCore?R:1.85*R,'柱内 B='+s.bCurrent.toFixed(3)+' T · R='+R.toFixed(2)+' m',ink,'bold 14px sans-serif',zeroCore?-16*mark:0);
+      label('ramp',0,zeroCore?-R:-1.85*R,'dB/dt='+p.bDotRate.toFixed(2)+' T/s · '+(p.bDotRate===0?'E=0':p.bDotRate>0?'E 顺时针':'E 逆时针'),gold,'13px sans-serif',zeroCore?16*mark:0);
     }
     if(layers.has('particle')){
       if(s.trail.length>1){
@@ -253,7 +257,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       // Keep both full captions ahead of that trail (world y is up).
       const followSide=follow&&p.particleChargeRatio===0&&s.vy<0?-1:1;
       const readoutY=follow?s.py+followSide*.50*R:Math.min(-2.38*R,s.py-.90*R);
-      label('particle',follow?s.px:0,readoutY,'粒子处 |E|='+mag.toFixed(3)+' V/m · '+(s.particleInCore?'柱内':'柱外'),green);
+      label('particle',follow?s.px:0,zeroCore?-R:readoutY,'粒子处 |E|='+mag.toFixed(3)+' V/m · '+(s.particleInCore?'柱内':'柱外'),green,'13px sans-serif',zeroCore?40*mark:0);
       if(follow)label('follow',s.px,s.py+followSide*R,p.bDotRate===0?'磁区在视窗外，局部 B=E=0':'磁区在视窗外，B局部=0，感生电场仍存在',muted);
       if(s.boundaryAmbiguous)label('ambiguous',s.px,s.py-.24*R,'理想突变边界切向不适定 · 暂停',rose);
     }
