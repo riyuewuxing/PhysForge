@@ -1,0 +1,122 @@
+{
+  "session": "02",
+  "actual_turn": 1,
+  "product": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+  "status": "STRICT_SIGNED",
+  "model": "stse-tokamak-magnetic-mirror",
+  "sourceBinding": "56037d63 to ed410cf9 only guarded S01 non-presentation portrait status-card relocation and safe-top fitting, no physics/native/offline changes. Earlier six-risk source binding: 70/108 unchanged, 38 affected actual recaptures run47685714315; six phone workbench originals superseded by repaired run47686285505. Subsequent C02-only numeric grid edits do not affect S01.",
+  "evidence": {
+    "oracle": {
+      "run": 47665912422,
+      "receipt": "t01-receipt.json"
+    },
+    "historicalRisk": {
+      "run": 47671406666,
+      "artifacts": [
+        15997012560,
+        15997158540,
+        15996337986,
+        15997290660,
+        15997610085,
+        15997141653
+      ],
+      "frames": 108
+    },
+    "story": {
+      "run": 47675185083,
+      "artifacts": [
+        15999080143,
+        15997289824
+      ],
+      "frames": 16
+    },
+    "native": {
+      "run": 47671406666,
+      "artifact": 15995864336,
+      "files": 18
+    },
+    "offline": {
+      "run": 47676243551,
+      "artifact": 15998448960,
+      "desktopAndPhone": true
+    },
+    "controls": {
+      "run": 47684007027,
+      "artifact": 16001983057,
+      "verifiedFrames": 39,
+      "scope": "3D layers/orbit/zoom/reset only; selector tail failure retained"
+    },
+    "tail": {
+      "run": 47685330355,
+      "artifact": 16002552247,
+      "sha256": "be6a6d73468f99c0f0bc48ceae072679d800c4b12936ea061822457d5414e4b7",
+      "verifiedFrames": 15,
+      "errors": 0,
+      "external": 0
+    },
+    "affectedRisk": {
+      "run": 47685714315,
+      "artifacts": [
+        16003225449,
+        16002842845,
+        16002787071,
+        16002757986,
+        16002234774,
+        16001729673
+      ],
+      "verifiedFrames": 38,
+      "limitation": "Automated primary bbox passed but actual phone originals revealed covered status cards; six phone frames superseded."
+    },
+    "repair": {
+      "run": 47686285505,
+      "artifact": 16003301595,
+      "sha256": "af8d76fe443331750fc12e77c58810027941773387b482ce4ff542981fee3731",
+      "buildArtifact": 16002868825,
+      "distArtifact": 16003271557,
+      "distSha256": "e7e044952b7928cb4d29d531a2e1c1288ae0e335bae4fc46c72fd365eb8df974",
+      "entryGzipBytes": 337754,
+      "tests": "17/17",
+      "verifiedFrames": 27,
+      "errors": 0,
+      "external": 0,
+      "originalsInspected": [
+        "stse-tokamak-magnetic-mirror--mirror-trapped-bounce--projector-expanded-late.png",
+        "stse-tokamak-magnetic-mirror--mirror-loss-cone-escape--projector-expanded-late.png",
+        "stse-tokamak-magnetic-mirror--tokamak-helical-confinement--projector-expanded-late.png"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "mirror-trapped-bounce",
+      "A": "PASS independent oracle T01; actual event/finite-state consistency",
+      "B": "PASS six risk viewports, phone/HD authored story, actual repaired phone originals inspected; status, primary and scope separated",
+      "C": "PASS actual 3D primary bounds and event state/ledger, 2D/3D and native/offline binding",
+      "D": "PASS reflection at 1.1956478244625002s; local vParallel residual 3.10e-12; actual step/pause/reset",
+      "E": "PASS native initial/late actual SVG/preview originals; unchanged native geometry",
+      "F": "PASS 3D layers/orbit/zoom/reset; real 2D parameter drag/restore; authored story; scope collapse/reexpand preserving state; event pin applicable only to mirror event rows",
+      "G": "PASS actual file:// desktop/phone events/controls/layers/reset, unchanged SingleFile source"
+    },
+    {
+      "id": "mirror-loss-cone-escape",
+      "A": "PASS independent oracle T01; actual event/finite-state consistency",
+      "B": "PASS six risk viewports, phone/HD authored story, actual repaired phone originals inspected; status, primary and scope separated",
+      "C": "PASS actual 3D primary bounds and event state/ledger, 2D/3D and native/offline binding",
+      "D": "PASS first throat crossing at .8483354081835037s, z=1.5000000000586267; actual step/pause/reset",
+      "E": "PASS native initial/late actual SVG/preview originals; unchanged native geometry",
+      "F": "PASS 3D layers/orbit/zoom/reset; real 2D parameter drag/restore; authored story; scope collapse/reexpand preserving state; event pin applicable only to mirror event rows",
+      "G": "PASS actual file:// desktop/phone events/controls/layers/reset, unchanged SingleFile source"
+    },
+    {
+      "id": "tokamak-helical-confinement",
+      "A": "PASS independent oracle T01; actual event/finite-state consistency",
+      "B": "PASS six risk viewports, phone/HD authored story, actual repaired phone originals inspected; status, primary and scope separated",
+      "C": "PASS actual 3D primary bounds and event state/ledger, 2D/3D and native/offline binding",
+      "D": "PASS finite t=5.495833333333342s, no escape, actual step/pause/reset; no infinite confinement claim",
+      "E": "PASS native initial/late actual SVG/preview originals; unchanged native geometry",
+      "F": "PASS 3D layers/orbit/zoom/reset; real 2D parameter drag/restore; authored story; scope collapse/reexpand preserving state; event pin applicable only to mirror event rows",
+      "G": "PASS actual file:// desktop/phone events/controls/layers/reset, unchanged SingleFile source"
+    }
+  ],
+  "limitations": "Desktop/mobile browser viewport evidence, not physical-device acceptance. Torus finite single-particle teaching model; no assertion of indefinite confinement."
+}
