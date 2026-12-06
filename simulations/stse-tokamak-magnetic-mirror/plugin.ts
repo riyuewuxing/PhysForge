@@ -110,6 +110,9 @@ export function fusionSafeRect(width:number,height:number,presentation:boolean,s
 }
 /** S01 title scales with classroom size. Keep E10's shared legacy fit unchanged. */
 export function fusionLessonSafeRect(width:number,height:number,presentation:boolean,scope=true):FusionSafeRect{
+  // The portrait S01 host docks formula, controls and title outside the canvas.
+  // Keep the actual loss-cone card inside a dedicated bottom lane.
+  if(presentation&&width<=500)return {left:12,right:width-12,top:12,bottom:Math.max(13,height-126)};
   const safe=fusionSafeRect(width,height,presentation,scope);
   return presentation?{...safe,top:Math.max(safe.top,Math.min(100*Math.max(1,height/900),height*.17))}:safe;
 }
