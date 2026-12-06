@@ -3,26 +3,122 @@
   "task_id": "PF-V4-FINAL-Q01-20261206",
   "agent": "GPT-6 Luna subagent",
   "branch": "assist/v4-final-20261206-q01",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:17:00Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T06:02:13Z",
   "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
-  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "latest_product_sha": "04ec25aae8700ec1ece6d29d00a23bd5b013ea5e",
   "last_evidence": [
     "Authoritative fixed assignment read at bd892637dd08478aad3342d5dda9a44a50481a45: docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md",
     "Frozen AGENTS.md, execution-status protocol, model visual contracts, visual requalification plan, C011 final receipt, ledger, and handoff read at 848ab0c1949b7070136aa2d3128ef063e465d0c1",
     "Repository visibility independently verified public; assist/v4-final-20261206-q01 absent immediately before creation and created from exact product base"
   ],
   "completed": [
-    "Confirmed Q01 whitelist is six un-signed E02 presets and eight un-signed E01 presets; the other three strict-signed presets are regression-only, not reassessed."
+    "Verified task whitelist of six E02 and eight E01 unsigned presets; three pre-existing strict-signed presets remained regression-only.",
+    "Ran public standard runner workflow 47615196047 on source 04ec25aae8700ec1ece6d29d00a23bd5b013ea5e; all jobs passed.",
+    "Seven scoped direct test files passed 41 assertions total; web typecheck and exactly one exact-source web build passed.",
+    "Both exact-source E01 and E02 physics/event oracle audits passed; no shared engine/preset/product code changed.",
+    "Actual Chromium capture covered 14 unique rows, six viewports, both themes, and applicable fullscreen modes: 280 screenshots; actual Canvas text instrumentation and fullscreen state invariance passed.",
+    "All 14 actual pointer-slider interactions changed rendered state and exact preset restoration passed; all 14 SVG exports passed; both standalone files passed offline file:// controls/layers/reset checks for all 14 assigned presets with no external requests.",
+    "Uploaded exact-source full evidence and separately packaged original-scale 1280x720 review screenshots; hashes recorded below.",
+    "Updated the Q01 A-G matrix and handoff with remaining manual review holds; no strict ledger sign-off claimed."
   ],
   "remaining": [
-    "Map all reusable exact-source evidence and run actual browser capture/interaction across the Q01 whitelist.",
-    "Build only on the verified public standard runner after checking the exact workflow and source paths.",
-    "Complete actual A-G matrix rows, make only scoped model-local fixes where justified, run direct tests and required verification.",
-    "Verify artifact and workflow receipts, then write final STOPPED handoff and state."
+    "B and C remain HOLD for manual original-scale visual/readout-alignment review by the parent; this subagent could not materialize the artifact in its read-only environment.",
+    "Strict/global visual ledger remains unchanged and unsigned; no merge, main update, release, or deployment."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Inspect Q01 model render/layout/tests and reusable source-equal evidence; implement uniquely named Q01 audit/workflow without touching shared engine, presets, host, ledger, main, or release."
+  "stop_reason": "STOPPED_PARTIAL: machine evidence completed, but B/C require manual original-scale visual inspection before any strict sign-off.",
+  "next_action": "Parent may inspect the original-scale screenshot review artifact; do not resume Q01 automatically or make a strict ledger change.",
+  "workflow": {
+    "run_id": 47615196047,
+    "job_id": 145968273412,
+    "workflow": "V4 final Luna Q01 14-preset browser evidence",
+    "conclusion": "success",
+    "tested_source_sha": "04ec25aae8700ec1ece6d29d00a23bd5b013ea5e",
+    "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+    "runner": "public ubuntu-latest standard runner",
+    "tests": {
+      "passed_assertions": 41,
+      "files": [
+        [
+          "simulations/em-capacitor-millikan/engine.test.ts",
+          11
+        ],
+        [
+          "simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts",
+          4
+        ],
+        [
+          "simulations/em-capacitor-millikan/distance-study-presentation.test.ts",
+          2
+        ],
+        [
+          "simulations/em-capacitor-millikan/parallel-luna-formulas.test.ts",
+          2
+        ],
+        [
+          "simulations/em-electrostatic-field/engine.test.ts",
+          13
+        ],
+        [
+          "simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts",
+          6
+        ],
+        [
+          "simulations/em-electrostatic-field/potentialProfile.test.ts",
+          3
+        ]
+      ],
+      "typecheck": "PASS",
+      "exact_source_build": "PASS",
+      "e01_event_oracle": "PASS",
+      "e02_event_oracle": "PASS"
+    },
+    "browser": {
+      "status": "PASS_SCOPED",
+      "unique_assigned_rows": 14,
+      "viewports": 6,
+      "themes": 2,
+      "screenshots": 280,
+      "pointer_interactions": 14,
+      "svg_exports": 14,
+      "offline_html_models": 2,
+      "offline_preset_roundtrips": 14,
+      "page_errors": 0,
+      "external_http_requests": 0,
+      "strict_review": "NOT_SIGNED"
+    },
+    "artifacts": [
+      {
+        "name": "Q01-public-evidence-04ec25aae8700ec1ece6d29d00a23bd5b013ea5e",
+        "id": 15973790465,
+        "bytes": 210237817,
+        "sha256": "cc992d03e0001e0f10d3215fed681d57707e63762d87f2a6eba22ea6565ad13e"
+      },
+      {
+        "name": "Q01-original-scale-visual-review-04ec25aae8700ec1ece6d29d00a23bd5b013ea5e",
+        "id": 15972869477,
+        "bytes": 13123424,
+        "sha256": "d9e65dd4a079ca3d9044c20b6f92cae644436b9aea36b5c92b664e89c0315189"
+      }
+    ],
+    "manual_review": {
+      "status": "HOLD",
+      "required_fields": [
+        "B_original_visual_and_readability",
+        "C_render_readout_consistency"
+      ],
+      "rows": 14,
+      "reason": "The read-only attached subagent workspace cannot materialize/render the 13.1MB screenshot review ZIP; the parent requested these fields remain HOLD rather than infer visual approval."
+    }
+  },
+  "changed_files": [
+    ".github/workflows/v4-final-luna-q01-20261206.yml",
+    "scripts/q01-final-luna-20261206.mjs",
+    "docs/ui-reference-replica/final-luna-20261206/Q01-state.json",
+    "docs/ui-reference-replica/final-luna-20261206/Q01-handoff.md",
+    "docs/ui-reference-replica/final-luna-20261206/Q01-ag-matrix.tsv"
+  ],
+  "product_model_source_files_changed": []
 }
