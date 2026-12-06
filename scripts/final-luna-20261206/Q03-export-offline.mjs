@@ -43,7 +43,7 @@ try{
    execFileSync('pnpm',['export:singlefile','--','--model='+model,'--out='+path.resolve(file)],{cwd:root,stdio:'inherit',env:process.env});
    assert.ok(fs.existsSync(file)&&fs.statSync(file).size>20000,JSON.stringify({model,file}));
    const html=fs.readFileSync(file,'utf8');
-   assert.ok(/<html[\\s>]/i.test(html)&&/<script[\\s>]/i.test(html)&&/<canvas[\\s>]/i.test(html));
+   assert.ok(/<html[\s>]/i.test(html)&&/<script[\s>]/i.test(html)&&/<canvas[\s>]/i.test(html));
    assert.ok(!/<script[^>]+src=['"]https?:|<link[^>]+href=['"]https?:|<img[^>]+src=['"]https?:/i.test(html),model+' external reference in standalone HTML');
    const bytes=fs.statSync(file).size,sha256=digest(fs.readFileSync(file));
    modelBuilds.set(model,{model,path:file,bytes,sha256});
@@ -68,14 +68,14 @@ try{
   await preview.waitFor({state:'visible'});
   const svgText=await preview.evaluate(el=>el.outerHTML);
   assert.ok(svgText.includes('<svg')&&/viewBox=['"][^'"]+['"]/.test(svgText)&&svgText.includes('</svg>'),model+'/'+preset+' actual SVG preview');
-  assert.ok(!/<script|https?:\\/\\//i.test(svgText),model+'/'+preset+' SVG must remain self-contained');
+  assert.ok(!/<script|https?:\/\//i.test(svgText),model+'/'+preset+' SVG must remain self-contained');
   const downloadPromise=page.waitForEvent('download');
   await page.getByTestId('btn-download-svg').click();
   const download=await downloadPromise,filename=model+'-'+preset+'.svg',dest=path.join(out,'svg',filename);
   fs.mkdirSync(path.dirname(dest),{recursive:true});await download.saveAs(dest);
   const bytes=fs.readFileSync(dest,'utf8');
   assert.ok(bytes.includes('<svg')&&bytes.includes('</svg>')&&/viewBox=['"][^'"]+['"]/.test(bytes),model+'/'+preset+' actual downloaded SVG');
-  assert.ok(!/<script|https?:\\/\\//i.test(bytes),model+'/'+preset+' downloaded SVG contains external or active content');
+  assert.ok(!/<script|https?:\/\//i.test(bytes),model+'/'+preset+' downloaded SVG contains external or active content');
   downloads.push({model,preset,path:dest,bytes:Buffer.byteLength(bytes),sha256:digest(Buffer.from(bytes)),viewBox:bytes.match(/viewBox=['"]([^'"]+)/)?.[1]??null});
   await page.getByTestId('btn-close-export-studio').click();
  }
@@ -92,7 +92,7 @@ try{
   const net=[];
   p.on('pageerror',e=>pageErrors.push(e.message));
   p.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url());});
-  await p.route(/^https?:\\/\\//,route=>route.abort());
+  await p.route(/^https?:\/\//,route=>route.abort());
   await p.goto(fileURL,{waitUntil:'load',timeout:30000});
   await p.waitForFunction(()=>!!document.querySelector('[data-testid=app-shell]')&&!!document.querySelector('[data-testid=simulation-canvas]'),null,{timeout:20000});
   await selectPreset(p,x.preset,true);
@@ -115,7 +115,7 @@ try{
  }
  assert.equal(exports.length,14);assert.equal(downloads.length,14);assert.equal(offline.length,14);
  assert.deepEqual(pageErrors,[]);
- fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({source,product,assigned,modelBuilds:[...modelBuilds.values()],exports,downloads,offline,pageErrors,external},null,2)+'\\n');
+ fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({source,product,assigned,modelBuilds:[...modelBuilds.values()],exports,downloads,offline,pageErrors,external},null,2)+'\n');
  console.log(JSON.stringify({exports:exports.length,svg:downloads.length,offline:offline.length}));
 }finally{
  await browser?.close();

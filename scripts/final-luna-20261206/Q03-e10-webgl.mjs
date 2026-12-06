@@ -105,12 +105,13 @@ try{
  assert.ok(await page.getByTestId('three-vector-legend').isVisible(),'E10 vector legend is missing');
  assert.ok(await page.getByTestId('e10-focus-legend').isVisible(),'E10 view legend is missing');
  const frameMetrics=async()=>stage.evaluate(n=>{
-  const q=JSON.parse(n.dataset.e10SolenoidBounds||n.dataset.e10WireBounds||'null');
+  const frameKey=n.dataset.e10SolenoidBounds?'e10SolenoidBounds':n.dataset.e10WireBounds?'e10WireBounds':null;
+  const q=JSON.parse(frameKey?n.dataset[frameKey]:'null');
   const sr=n.getBoundingClientRect(),c=n.querySelector('canvas'),cr=c?.getBoundingClientRect();
   const ids=['e10-legend-stack','three-vector-legend','e10-focus-legend'];
   const legends=Object.fromEntries(ids.map(id=>{const x=n.querySelector('[data-testid="'+id+'"]'),r=x?.getBoundingClientRect();
     return [id,r&&{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height,visible:!!(r.width&&r.height)}];}));
-  return {frame:q,stage:{left:sr.left,top:sr.top,right:sr.right,bottom:sr.bottom,width:sr.width,height:sr.height},
+  return {frame:q,frameKey,stage:{left:sr.left,top:sr.top,right:sr.right,bottom:sr.bottom,width:sr.width,height:sr.height},
     canvas:cr&&{left:cr.left,top:cr.top,right:cr.right,bottom:cr.bottom,width:cr.width,height:cr.height},
     legends,autoFit:n.dataset.e10AutoFit??null};
  });
@@ -124,28 +125,26 @@ try{
   renderEvidence[filename]=info;return info;
  };
  const checkFrameMetrics=(id,m)=>{
-  const out={};
-  for(const key of ['e10SolenoidBounds','e10WireBounds']){
-   const frame=m.frame;
-   if(frame&&frame.bounds){
-    const bodyMode=key==='e10SolenoidBounds'&&frame.mode==='body';
-    assert.ok(!bodyMode||frame.body,JSON.stringify({id,mode:frame.mode,body:frame.body}));
-    const active=bodyMode?frame.body:frame.bounds;
-    // E10 finite-solenoid defaults to the explicitly labeled conductor close-up.
-    // Preserve and report whole-domain bounds, but require the active subject envelope
-    // to fit its real safe frame; full-domain bounds are required in domain mode.
-    assertInsideBounds(active,frame.safe,id+':'+key+':'+(bodyMode?'body':'domain'));
-    if(Number.isFinite(frame.overlaps)&&frame.overlaps>0){
-      const hold={id,metric:'whole-domain-overlay-overlap',count:frame.overlaps,mode:frame.mode??'domain',overlays:frame.overlays??[]};
-      rowHolds.push(hold);console.warn('Q03_REAL_HOLD',JSON.stringify(hold));
-    }
-    if(Number.isFinite(frame.fitOverlaps)&&frame.fitOverlaps>0){
-      const hold={id,metric:'active-fit-overlay-overlap',count:frame.fitOverlaps,mode:frame.mode??'domain',overlays:frame.overlays??[]};
-      rowHolds.push(hold);console.warn('Q03_REAL_HOLD',JSON.stringify(hold));
-    }
-    out[key]={...frame,activeEnvelope:active,activeEnvelopeMode:bodyMode?'body':'domain',
-      fullDomainInsideSafe:frame.bounds.left>=frame.safe.left+20&&frame.bounds.right<=frame.safe.right-20&&frame.bounds.top>=frame.safe.top+20&&frame.bounds.bottom<=frame.safe.bottom-20};
+  const out={},frame=m.frame,key=m.frameKey;
+  if(frame&&frame.bounds){
+   assert.ok(key==='e10SolenoidBounds'||key==='e10WireBounds',JSON.stringify({id,key,frame}));
+   const bodyMode=key==='e10SolenoidBounds'&&frame.mode==='body';
+   assert.ok(!bodyMode||frame.body,JSON.stringify({id,mode:frame.mode,body:frame.body}));
+   const active=bodyMode?frame.body:frame.bounds;
+   // E10 finite-solenoid defaults to the explicitly labeled conductor close-up.
+   // Preserve and report whole-domain bounds, but require the active subject envelope
+   // to fit its real safe frame; full-domain bounds are required in domain mode.
+   assertInsideBounds(active,frame.safe,id+':'+key+':'+(bodyMode?'body':'domain'));
+   if(Number.isFinite(frame.overlaps)&&frame.overlaps>0){
+    const hold={id,metric:'whole-domain-overlay-overlap',count:frame.overlaps,mode:frame.mode??'domain',overlays:frame.overlays??[]};
+    rowHolds.push(hold);console.warn('Q03_REAL_HOLD',JSON.stringify(hold));
    }
+   if(Number.isFinite(frame.fitOverlaps)&&frame.fitOverlaps>0){
+    const hold={id,metric:'active-fit-overlay-overlap',count:frame.fitOverlaps,mode:frame.mode??'domain',overlays:frame.overlays??[]};
+    rowHolds.push(hold);console.warn('Q03_REAL_HOLD',JSON.stringify(hold));
+   }
+   out[key]={...frame,activeEnvelope:active,activeEnvelopeMode:bodyMode?'body':'domain',
+    fullDomainInsideSafe:frame.bounds.left>=frame.safe.left+20&&frame.bounds.right<=frame.safe.right-20&&frame.bounds.top>=frame.safe.top+20&&frame.bounds.bottom<=frame.safe.bottom-20};
   }
   const sb=m.stage,cb=m.canvas;assert.ok(cb&&cb.width>200&&cb.height>150);
   for(const [name,r] of Object.entries(m.legends)){if(name==='e10-legend-stack'&&id!=='finite-solenoid-3d')continue;assert.ok(r?.visible,JSON.stringify({id,name,r}));assert.ok(r.left>=sb.left-1&&r.top>=sb.top-1&&r.right<=sb.right+1&&r.bottom<=sb.bottom+1,JSON.stringify({id,name,r,sb}));}
