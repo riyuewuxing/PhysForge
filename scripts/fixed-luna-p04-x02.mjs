@@ -73,10 +73,15 @@ async function choose(page,id){
   assert.equal(await select.inputValue(),id);
 }
 async function setControl(page,key,value,offline=false){
+  if(!offline&&!await testId(page,'preset-select').isVisible()){
+    await testId(page,'btn-tools-menu').click();
+    await testId(page,'btn-tools-parameter-panel').click();
+  }
   const control=offline?testId(page,'sf-param-'+key):page.locator('#param-'+key);
   if(!offline){
     const details=control.locator('xpath=ancestor::details[1]');
     if(await details.count()&&!await details.evaluate(el=>el.open))await details.locator('summary').click();
+    await control.waitFor({state:'visible'});
   }
   if(typeof value==='number'){
     await control.fill(String(value));
