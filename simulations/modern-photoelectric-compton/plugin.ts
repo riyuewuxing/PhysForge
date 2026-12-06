@@ -1,6 +1,6 @@
 import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { photoelectricComptonPresets } from './presets.js';
-import {quantumGeometry,quantumNativeDiagram,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx} from './sceneGeometry.js';
+import {quantumGeometry,quantumNativeDiagram,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx,quantumIVLabelY} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
 import {quantumPanelOffset,quantumInitialCamera,resolveQuantumSliceCamera} from './sceneBounds.js';
 import {
@@ -103,7 +103,8 @@ export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPl
       if(v.kind==='text'){
         const baseSlot=textSlot??{widthWorld:2};
         const fontPx=baseSlot.fontPx??n01TeachingLabelFontPx(viewport.width,viewport.height,m.ppm);
-        labels.push(()=>drawAnchoredDiagramText(ctx,m,v,{...baseSlot,fontPx},color));
+        const label=p.mode==='photoelectric'&&layer==='characteristic'?{...v,y:quantumIVLabelY(v.y,m.ppm)}:v;
+        labels.push(()=>drawAnchoredDiagramText(ctx,m,label,{...baseSlot,fontPx},color));
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);line(m,v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1.1:1.8)*strokeScale);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
