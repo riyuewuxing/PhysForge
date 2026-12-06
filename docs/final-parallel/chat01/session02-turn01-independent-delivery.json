@@ -1,0 +1,47 @@
+{
+  "kind": "PF_V4_FINAL_CHAT01_INDEPENDENT_DELIVERY",
+  "status": "41_OF_41_STRICT_CLOUD_MODEL_REVIEW_PASS_INDEPENDENT_NOT_INTEGRATED",
+  "product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+  "onlineProduct": "d544ca3ab748fe62765f20bb20a72a079696c8c9",
+  "branch": "cloud/v4-final-chat01",
+  "fixedLedger": "acba4b8fd3f1a577b977931c44519d78164930d4",
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "modelCounts": {
+    "em-electrostatic-field": 8,
+    "em-3d-magnetic-fields": 9,
+    "mech-collision-recoil": 9,
+    "exp-electrical-error-lab": 4,
+    "modern-nuclear-recoil-decay": 4,
+    "thermo-cycles-kinetic-md": 7
+  },
+  "receipts": [
+    "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+    "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+    "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json",
+    "docs/final-parallel/chat01/t02-x02-strict-cloud-closure.json",
+    "docs/final-parallel/chat01/t02-n03-strict-cloud-closure.json",
+    "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json"
+  ],
+  "ledger": "docs/final-parallel/chat01/qualification-ledger.tsv",
+  "strict": 41,
+  "hold": 0,
+  "globalOfficial": 176,
+  "globalCandidateContribution": 41,
+  "total": 258,
+  "excluded": 1,
+  "chat02": {
+    "head": "8bf006ff921b8a913140ddeba1e3306bdec59a9d",
+    "strict": 12,
+    "hold": 29,
+    "keys": 41,
+    "intersection": 0,
+    "independentDeliveryObserved": false
+  },
+  "dependencyReview": "Five prior signed model directories unchanged after their exact signature products. Shared Web hosts changes are exact model guards; latest F02 standalone-only guards are capability-scoped. Final 209 targeted tests, 21 required files, whole-repo typecheck and product Web build at online product; final offline typecheck and actual file build at product. No full release gate claimed. Revalidate final shared host merges and optional SDK/renderer from chat02; do not overwrite model-specific conditions.",
+  "integrationGate": "WAIT_FOR_CHAT02_41_OF_41_INDEPENDENT_DELIVERY; no merge performed. Preserve four common host files and model-specific ownership. Recheck 82 keys vs frozen ledger, 176 prior signatures, L2/L3 and actual risk matrix on integration candidate.",
+  "limits": [
+    "Cloud browser model qualification only",
+    "No physical hardware/actual print/custom Story exhaustive coverage/full release seal",
+    "No main, deploy, force push, private Actions, local MCP or new agents"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "kind": "PF_V4_FINAL_CHAT01_F02_STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "fixedLedger": "acba4b8fd3f1a577b977931c44519d78164930d4",
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "onlineProduct": "d544ca3ab748fe62765f20bb20a72a079696c8c9",
+  "currentProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+  "scope": [
+    "kinetic-md-300-maxwell",
+    "carnot-ideal-cycle",
+    "rect-pv-thermo-cycle",
+    "md-400-pollen",
+    "md-fast-sample",
+    "carnot-crossed-reservoirs",
+    "rect-pv-wide"
+  ],
+  "online": {
+    "run": 47683877735,
+    "jobs": 15,
+    "passedTests": 209,
+    "requiredFiles": 21,
+    "distTree": "db6077d3459972fb10a10586177613f5efe98db42664ac869f879683cf266850",
+    "distFiles": 651,
+    "entryGzipBytes": 336679,
+    "zipCrcAndDigestChecked": 16,
+    "reportMemberHashes": 307,
+    "realPaintChecks": 261,
+    "mdTraceSamples": 176,
+    "workbench": 84,
+    "classroom": 84,
+    "stockStory": 84,
+    "lateMD": 9,
+    "actualSVG": 10,
+    "controls": {
+      "phone": 7,
+      "desktop": 7,
+      "layerRestores": 24,
+      "cameras": 2,
+      "drags": 6
+    },
+    "artifacts": [
+      {
+        "id": 16002600173,
+        "name": "chat01-f02-final-phone-chalkboard",
+        "digest": "sha256:376787ca2a2d19c1297607810584ca1be500a53521bc881edc651bfc743d0a9b"
+      },
+      {
+        "id": 16002540291,
+        "name": "chat01-f02-final-compact-chalkboard",
+        "digest": "sha256:50b48d077b201d73d493a9e20d84086e26022e48a01649589a3fb261bec50c16"
+      },
+      {
+        "id": 16002520343,
+        "name": "chat01-f02-final-phone-projector",
+        "digest": "sha256:220424409103d1525976fde921c7faef7f4f667f2cc94976607ccbbf85bc10db"
+      },
+      {
+        "id": 16002371568,
+        "name": "chat01-f02-final-large-projector",
+        "digest": "sha256:3af4cf8377f9e5c18c663262c0d53fc9765fce4a5be671faec73dc4c00810720"
+      },
+      {
+        "id": 16002047279,
+        "name": "chat01-f02-final-large-chalkboard",
+        "digest": "sha256:eb9ed217d73cab0c17ae44c34f5d0c2fe17a0dfee2c04c3c9cb1a3019e39c878"
+      },
+      {
+        "id": 16001994367,
+        "name": "chat01-f02-final-uhd-projector",
+        "digest": "sha256:42f9398837dccb795847aafc8192f12c965e097e683d5946480724a1721e2efc"
+      },
+      {
+        "id": 16001977905,
+        "name": "chat01-f02-final-build",
+        "digest": "sha256:6a9ce5b4549eed5ae5a3df1246d06e70993fc135d26db8256c7d236e11f1ea26"
+      },
+      {
+        "id": 16001823330,
+        "name": "chat01-f02-final-controls-desktop-chalkboard",
+        "digest": "sha256:ff439adef1c7bf7f27955204aa25a40efb9c46203afc0a2d246044bf2890d78e"
+      },
+      {
+        "id": 16001794655,
+        "name": "chat01-f02-final-uhd-chalkboard",
+        "digest": "sha256:5a360234a1a123ec46396c97b6485685fe3eeab8324f7e815a956581e4c0b72a"
+      },
+      {
+        "id": 16001782684,
+        "name": "chat01-f02-final-mid-chalkboard",
+        "digest": "sha256:84285d03fb276d475da3e734d3200741dc62525ec7d105020bb57f6a06beb7d5"
+      },
+      {
+        "id": 16001764650,
+        "name": "chat01-f02-final-dist",
+        "digest": "sha256:34ca05c69573000d2b3b946ab14677ccae7805b710dfdb0d23e66748336a4f3f"
+      },
+      {
+        "id": 16001723517,
+        "name": "chat01-f02-final-mid-projector",
+        "digest": "sha256:32cc5cd5910860fa1fe81ad44b1338d5bd267396501a1a1d5798b85e59194a10"
+      },
+      {
+        "id": 16001633585,
+        "name": "chat01-f02-final-compact-projector",
+        "digest": "sha256:32f3a66226fec7555774e423df950509401669a62218ff47dc8834a2208bf309"
+      },
+      {
+        "id": 16001578013,
+        "name": "chat01-f02-final-desktop-projector",
+        "digest": "sha256:4fe5d110874e7b1ce789addaf2b25ef8233859ee462d31370ee9b9f54c3470ea"
+      },
+      {
+        "id": 16001498040,
+        "name": "chat01-f02-final-controls-phone-chalkboard",
+        "digest": "sha256:64a0afd6e5722043ceb24f34e896580d109c4a1540d501920dc4eb04d5eb23f4"
+      },
+      {
+        "id": 16001288735,
+        "name": "chat01-f02-final-desktop-chalkboard",
+        "digest": "sha256:210d1fc2930d4980cb1593d1b9c351b2314fe0d6a3e0e3734321c7d047500d0f"
+      }
+    ]
+  },
+  "review": {
+    "actualPhoneStory": "All seven stock beat crops, both themes, from 16002600173 and 16002520343; no C/tick collision; valid cycles closed and signed ledger; invalid request retains 400/450 without a fabricated loop; MD count and distributions visibly distinct.",
+    "native": "All 10 actual preview PNGs in 16001288735 examined. Native downloaded SVG member hashes and measured bbox checks pass, 14px text and 18px heading; real initial and late MD snapshots differ.",
+    "limits": "Scoped stock presets and browser viewports only, not every frame, physical hardware, arbitrary custom Story, full-release or actual printing."
+  },
+  "offline": {
+    "previousR4": {
+      "run": 47683712325,
+      "artifact": 16001734477,
+      "functional": 42,
+      "visual": "manual original inspection found pressure ticks clipped and ledger at edge"
+    },
+    "redR1": {
+      "run": 47684187122,
+      "artifact": 16001269061,
+      "digest": "1a9bb8837b3154845ea3fdd4d21b0f6f47751e5df86dd6cecca4437cab14a626",
+      "pass": 36,
+      "hold": 6,
+      "reason": "1024x571 compact MD (actual canvas 684x220), 3 presets x 2 themes, text row overlap; valid cycle corrected"
+    },
+    "R2": {
+      "product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+      "run": 47684428243,
+      "status": "PASS_SCOPED",
+      "artifact": 16001269382,
+      "digest": "sha256:9acdb4bcac2d3ce343e9fadbec467e35fd0a2606b140d7e28f5d8de59dff1e86",
+      "htmlSha256": "13452c43a5e12e8c5f3df2b03b23d6c91743558466127d26acfd4d2b9794e678",
+      "rows": 42,
+      "measuredInkChecks": 60,
+      "PNGHashes": 60,
+      "layerRestores": 72,
+      "networkErrors": 0,
+      "pageErrors": 0,
+      "typecheck": "PASS",
+      "manualReview": "390 valid PV three presets x two themes and 1024 compact MD three presets x two themes actual initial screenshots, all original risk regions now inside canvas and separate."
+    }
+  },
+  "sourceDependency": "Online candidate to current product: only runtime change is 18 lines in SingleFileApp.tsx, guarded F02 valid static PV or short landscape MD. No Web renderer, physical engine, presets, native IR or controls changes; online/native evidence reused. Integration must preserve both lines' host guards.",
+  "strictCount": {
+    "chat01": 41,
+    "hold": 0,
+    "globalOfficial": 176,
+    "total": 258,
+    "excluded": 1,
+    "chat02Observed": 12,
+    "chat02Head": "8bf006ff921b8a913140ddeba1e3306bdec59a9d",
+    "globalOfficialLedgerModified": false
+  },
+  "product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+  "gateCoverage": {
+    "A": "Seven fixed presets independent analytic PV integration and MD gas-speed statistical oracle; engine and preset untouched, historical 15710798604 true motion windows, 209 tests including full shared primitive equality; static crossed reservoirs correctly invalid.",
+    "B": "84 direct workbench,84 classroom and84 stock Story on six viewports and dual themes, all measured ink bounds, mask and pair collisions checked including numeric ticks; actual seven phone Story originals both themes reviewed.",
+    "C": "Real gas circles/trajectory and statistical histogram; PV A–B–C–D path, pressure/volume ticks, signed heat-work ledger, invalid request only. Native actual first and evolved snapshots, shared exact authored geometry and original risk crops.",
+    "D": "176 actual online MD trace samples, nine late state checks, historical real MD windows; 42 offline cases verify actual step/play/pause/reset and static disabled playback. No fabricated time for analytic cycles.",
+    "E": "10 actual native SVG downloads,7 initial+3 evolved MD, actual SVG bounding boxes/font hierarchy 14/18px, collision and clipping clear, state unchanged; all 10 preview PNGs reviewed.",
+    "F": "84 stock Story beats,24 actual online layer restores,2 camera pan/zoom/reset,6 real drag checks including invalid→equal→valid→restore;72 offline layer restores. Static invalid PV path/ledger N/A; exact applicability.",
+    "G": "42 true offline file:// records across three viewports dual themes,60 real image hashes,60 measured ink checks,72 restores, zero external/page errors. Exact offline source product; R5 online unchanged by model-specific standalone camera."
+  }
+}
