@@ -437,11 +437,11 @@
     "hold": "R03 lorentz-twin formula overflow 260px vs 218px; fix b8f3b4a39ca991f88fb142fd519ea53de991b06c pending focused rerun."
   },
   "latestQueue": {
-    "portraitNative": {
-      "source": "6eb21277e828c03ad6fab24d44a07c6df069f134",
-      "run": 47678962773,
+    "nativeAttachedLabels": {
+      "source": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "run": 47679693241,
       "status": "in_progress",
-      "scope": "three phone groups and seven native groups initial+actual late; static Minkowski N/A documented."
+      "scope": "Remaining native attached labels for C01/R01/R02/S02/S03; SDK opt-in arrow/block font, C01 footer, civilian-only resolver guard. Must recheck actual overlap; old defaults guarded."
     }
   },
   "strict": {
@@ -661,5 +661,92 @@
     "tests": "133/134",
     "artifact": 15999624066,
     "hold": "q04-final-visual.test.ts expects mathLabel axes; changed primitive kind, restored via original mathLabel fontSize:16 at e5e35723; no tests weakened."
+  },
+  "portraitNative": {
+    "source": "6eb21277e828c03ad6fab24d44a07c6df069f134",
+    "run": 47678962773,
+    "jobs": "11/11 capture success",
+    "build": {
+      "tests": "134/134",
+      "files": 13,
+      "tree": "4530473715e78c687d0ec5852f9330439edd9483c12c12357e4e169af04330a7",
+      "index": "bbc82fbc08110abd39c90f7ca086a2c00a48480fd903bd9f7981bb95c708d061",
+      "gzip": 337752
+    },
+    "artifacts": [
+      {
+        "id": 16000640115,
+        "name": "chat02-t03-pn-build",
+        "digest": "sha256:733b172f63d8512543d422fea5f0669cdaf418943c6ebfdc22d4136babdd9f7c"
+      },
+      {
+        "id": 16000600173,
+        "name": "chat02-t03-pn-native-c01",
+        "digest": "sha256:b1a8b8f3d289448aa965fddfcce5043ac01d98ff1a6700c82301e2ae15ab5d1b"
+      },
+      {
+        "id": 16000590565,
+        "name": "chat02-t03-pn-native-r02",
+        "digest": "sha256:84e721b2401ac7bddb6ee5faaa0259c844f34790a4175e125d1e65b5005c7110"
+      },
+      {
+        "id": 16000530520,
+        "name": "chat02-t03-pn-phone-r03",
+        "digest": "sha256:1f871c7829a39ecaa3260ae4a6f1615bb3548cfad5342ed6175fa5c870fbf676"
+      },
+      {
+        "id": 16000500835,
+        "name": "chat02-t03-pn-dist",
+        "digest": "sha256:0c9da311dac5ecb93bed11d5fa4eb97359b7a829658d9273e40d1f6216d79805"
+      },
+      {
+        "id": 16000311548,
+        "name": "chat02-t03-pn-phone-r02",
+        "digest": "sha256:923c921e01e36ccb58532948f1d8f2e96007047b2371157a4d28272894067d54"
+      },
+      {
+        "id": 16000241290,
+        "name": "chat02-t03-pn-native-s03",
+        "digest": "sha256:ddb51b04235d4194c3b69408ba9d5e902992799c7e980407bd752b2fe50074f5"
+      },
+      {
+        "id": 16000166291,
+        "name": "chat02-t03-pn-native-s02",
+        "digest": "sha256:8ad124a147eedeb1fb4c5ec0e0919e981e7090d62db5f5eca0f91d5c0dab28ae"
+      },
+      {
+        "id": 15999837170,
+        "name": "chat02-t03-pn-phone-c02",
+        "digest": "sha256:d1fd65d9d88ee75c39a6a495f3a3f133ef7dda6bb39297a95a2e674b1d83d97a"
+      },
+      {
+        "id": 15999624818,
+        "name": "chat02-t03-pn-native-c02",
+        "digest": "sha256:6b8e4eb553a7398e53bf9e8248e8b272b97a09cd68fd64ee85ab56efc0af0719"
+      },
+      {
+        "id": 15999557737,
+        "name": "chat02-t03-pn-native-r03",
+        "digest": "sha256:706e138a6f37492c7e82130b334f2e4b453f78fb10c68df9d5ac56fa712b595d"
+      },
+      {
+        "id": 15999034417,
+        "name": "chat02-t03-pn-native-r01",
+        "digest": "sha256:7cdc14c41c97a4ff813ab5a47c51ee37f21efee10fe47f82e48bf210476ec2b7"
+      }
+    ],
+    "verified": "11 ZIP digests/CRC, 193 PNG/SVG members; 10/10 phone rows no glyph issues; 26 initial + 25 late native (Minkowski analytic static N/A), actual pause-state preservation and reset; 10/26 native rows no recorded issues, remaining 16 flagged (mostly attached labels; C01 two late label overlaps).",
+    "nativeClean": [
+      "harmonic-undamped",
+      "nonlinear-duffing-expr",
+      "kepler-elliptical-orbit",
+      "lagrangian-driven-pendulum",
+      "chaos-double-pendulum",
+      "coriolis-rotating-disk",
+      "tdse-sub-barrier-tunneling",
+      "tdse-double-barrier-resonance",
+      "minkowski-lorentz-twins",
+      "four-rigid-bodies-incline-race"
+    ]
   }
 }
