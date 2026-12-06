@@ -207,12 +207,13 @@ const ClassroomApp: React.FC = () => {
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
   const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium', 'mech-constrained-velocity'].includes(plugin.meta.id);
-  const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const portraitGeneratorLayout = portraitViewport && plugin.meta.id === 'em-ac-generator-rms';
+  const densePresentationLayout = portraitGeneratorLayout || portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // A portrait title must keep every authored word, including generated and
   // authored Story decks. The existing formula lane and camera own their
   // geometry; wrapping changes neither physical state nor desktop typography.
   const wrapPortraitTitle = portraitViewport;
-  const reservePresentationTitle = s02StockStory || portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const reservePresentationTitle = s02StockStory || portraitGeneratorLayout || portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
   // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
   const dockTurntableStorySweep = wideLandscapeViewport && store.appMode === 'story' &&

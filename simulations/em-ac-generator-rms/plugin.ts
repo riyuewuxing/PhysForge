@@ -48,7 +48,7 @@ const centerX=-1.45, cameraSin=.4, cameraCos=Math.sqrt(1-cameraSin**2);
 const graph=(p:AcGeneratorParams,layout?:GeneratorLayout)=>layout?.graph??(isGeneratorLoad(p)?{left:.08,right:2.48}:{left:-2.25,right:2.25});
 const voltageCenter=.49,voltageHalf=.36,powerBase=-.78,powerHeight=.47,railY=-1.12;
 function generatorLayout(p:AcGeneratorParams,width:number,height:number):GeneratorLayout{
-  const portrait=width/Math.max(1,height)<.82;
+  const portrait=width/Math.max(1,height)<.82||(width<=500&&height>=.8*width);
   if(!portrait)return {centerX,centerY:0,graph:graph(p),
     voltageCenter,voltageHalf,powerBase,powerHeight,railY,titleY:1.28,voltageY:1.02,powerY:-.12,phaseTickY:-.94,phaseAxisY:p.waveform==='duty-square'?-1.33:-1.08};
   if(isGeneratorLoad(p))return {centerX,centerY:0,
@@ -101,7 +101,7 @@ export function generatorDiagramBounds(p:AcGeneratorParams,portrait=false){
   return {minX:isGeneratorLoad(p)?-2.55:-2.43,maxX:2.6,minY:p.waveform==='duty-square'?-1.35:-1.2,maxY:1.18};
 }
 export function fitGeneratorViewport(p:AcGeneratorParams,v:Viewport,safe:GeneratorSafeRect):Viewport|null{
-  const w=safe.right-safe.left,h=safe.bottom-safe.top,b=generatorDiagramBounds(p,v.width/Math.max(1,v.height)<.82);
+  const w=safe.right-safe.left,h=safe.bottom-safe.top,b=generatorDiagramBounds(p,v.width/Math.max(1,v.height)<.82||(v.width<=500&&v.height>=.8*v.width));
   if(w<170||h<140)return null;
   const ppm=Math.min((w-54)/(b.maxX-b.minX),(h-44)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
@@ -110,7 +110,7 @@ export function fitGeneratorViewport(p:AcGeneratorParams,v:Viewport,safe:Generat
     offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function generatorBoundsFit(p:AcGeneratorParams,v:Viewport,safe:GeneratorSafeRect){
-  const b=generatorDiagramBounds(p,v.width/Math.max(1,v.height)<.82),m=createWorldMapper(v);
+  const b=generatorDiagramBounds(p,v.width/Math.max(1,v.height)<.82||(v.width<=500&&v.height>=.8*v.width)),m=createWorldMapper(v);
   return m.toX(b.minX)>=safe.left+12&&m.toX(b.maxX)<=safe.right-12&&m.toY(b.maxY)>=safe.top+10&&m.toY(b.minY)<=safe.bottom-10;
 }
 function initialView(p:AcGeneratorParams,v:{width:number;height:number}){

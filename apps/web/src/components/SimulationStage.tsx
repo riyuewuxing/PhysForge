@@ -1914,20 +1914,19 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       (latestRef.current.activeFrameId==='ground'||generatorCoilRoom)&&!dragModeRef.current;
     if(generatorAutomatic&&drawState!==null){
       const model=p as unknown as GeneratorStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as AcGeneratorParams;
-      const key=JSON.stringify([cur.resetNonce,pp.waveform,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,generatorStockStory,generatorCoilRoom]);
+      const box=canvas.getBoundingClientRect();
+      const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+      const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+      const portraitDock=cur.presentationMode&&v.width<=500&&!!panel&&panel.top>=box.bottom-2;
+      const right=portraitDock?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
+      const directBottom=portraitDock?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+      const hud=generatorStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
+      const title=generatorStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+      const bottom=portraitDock?directBottom:generatorStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
+      const top=portraitDock?24:cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+      const key=JSON.stringify([cur.resetNonce,pp.waveform,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,generatorStockStory,generatorCoilRoom,portraitDock,portraitDock?[right,top,bottom].map(x=>Math.round(x*10)/10):null]);
       const fresh=generatorSafeRef.current?.key!==key;
-      if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const hud=generatorStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
-        const title=generatorStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
-        const bottom=generatorStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
-        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
-        generatorSafeRef.current={key,safe:{left:30,right,top,bottom}};
-      }
+      if(fresh)generatorSafeRef.current={key,safe:{left:30,right,top,bottom}};
       const safe=generatorSafeRef.current!.safe;
       // Ground and coil share one genuine base camera. Reserve both
       // effective coordinate ranges, rather than cancelling reference motion.
@@ -1937,7 +1936,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(fresh||!model.generatorBoundsFit(pp,v,safe)||!model.generatorBoundsFit(pp,shifted,safe)){
         let next=model.fitGeneratorViewport(pp,v,safe);
         if(next&&shift){
-          const bounds=model.generatorDiagramBounds(pp,v.width/Math.max(1,v.height)<.82),left=bounds.minX+Math.min(0,shift),right=bounds.maxX+Math.max(0,shift);
+          const bounds=model.generatorDiagramBounds(pp,v.width/Math.max(1,v.height)<.82||(v.width<=500&&v.height>=.8*v.width)),left=bounds.minX+Math.min(0,shift),right=bounds.maxX+Math.max(0,shift);
           const ppm=Math.min(getPixelsPerMeter(next),(safe.right-safe.left-54)/(right-left));
           next={...next,scale:ppm/(.24*Math.min(v.width,v.height)),
             offsetX:(safe.left+safe.right)/2-(left+right)*ppm/2-.45*v.width,
@@ -3319,7 +3318,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.eddyView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:eddySafeRef.current?.safe});
     }
     if(p.meta.id==='em-ac-generator-rms'&&frame&&drawState!==null){
-      const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams,vp.width/Math.max(1,vp.height)<.82);
+      const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams,vp.width/Math.max(1,vp.height)<.82||(vp.width<=500&&vp.height>=.8*vp.width));
       canvas.dataset.generatorRendered=JSON.stringify({t:frame.t,waveform:pm.waveform,freqHz:pm.freqHz,dutyCycleD:pm.dutyCycleD,loadR:pm.loadR,...p.engine.computeObservables(drawState,pm)});
       canvas.dataset.generatorView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:generatorSafeRef.current?.safe,stockStory:generatorStockStory,automatic:generatorAutomatic});
     }
