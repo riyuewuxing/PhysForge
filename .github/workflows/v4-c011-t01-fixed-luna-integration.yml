@@ -3,6 +3,7 @@ on:
   push:
     branches: ['cloud/v4-c011-t01-fixed-luna-integration']
     paths:
+      - 'apps/web/src/App.tsx'
       - 'simulations/em-capacitor-millikan/**'
       - 'simulations/comp-relativity-quantum-tunneling/**'
       - 'simulations/modern-photoelectric-compton/**'
