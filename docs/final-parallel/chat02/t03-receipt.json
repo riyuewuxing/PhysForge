@@ -748,5 +748,52 @@
       "minkowski-lorentz-twins",
       "four-rigid-bodies-incline-race"
     ]
+  },
+  "nativeLabels": {
+    "source": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+    "run": 47679693241,
+    "jobs": "6/6",
+    "tests": "135/135",
+    "index": "d5b2d3a16b809c1bf40fb1620cc0783319fa45e5c3cb3bbc7769ac043543881e",
+    "tree": "3c394adfcd2490d1059a6383eba0e034de7789ef207bc85cc512beefb28d3dae",
+    "gzip": 337750,
+    "artifacts": [
+      {
+        "id": 16000835224,
+        "name": "chat02-t03-nl-native-r01",
+        "digest": "sha256:1121621cf4bfb822771b13a8519505857751d794dcab8e21f5fd463f4d0fe24a"
+      },
+      {
+        "id": 16000582289,
+        "name": "chat02-t03-nl-native-s03",
+        "digest": "sha256:730fb73d67de4e29a04f4f328b1a26f26cc71f3b84292c0e1a64bcc0e1498c38"
+      },
+      {
+        "id": 16000561556,
+        "name": "chat02-t03-nl-native-s02",
+        "digest": "sha256:5f167ff7c53cfe8e7a452f0906a727d1170c3ad2af0bdd340b062c118170451e"
+      },
+      {
+        "id": 16000531800,
+        "name": "chat02-t03-nl-native-c01",
+        "digest": "sha256:caf9985a6840cec67e70dfc1470e289f056225090d3c676164793f95f7d938d0"
+      },
+      {
+        "id": 16000208174,
+        "name": "chat02-t03-nl-native-r02",
+        "digest": "sha256:0e279f1dfdd93fcef2bd0cc226cf7f240dcb6e6f48e1952608c4782ed59e34e7"
+      },
+      {
+        "id": 16000002575,
+        "name": "chat02-t03-nl-dist",
+        "digest": "sha256:5195c00d8dfd28e1ccf13114ebdf77f557c19795d1010e866b12f45451714716"
+      },
+      {
+        "id": 15999892847,
+        "name": "chat02-t03-nl-build",
+        "digest": "sha256:699e0cd0d1b60cecefbeb51ca370caeecba8fc7dda093856334a2a1f0e0321f7"
+      }
+    ],
+    "verified": "6 evidence ZIP CRC/digest, 114 report member SHA, 19 initial+19 late captures, all issues arrays empty. Combined with prior C02/R03 evidence, 26/26 native glyph/size gates; still not full visual signoff."
   }
 }
