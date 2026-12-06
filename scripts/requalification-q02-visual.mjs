@@ -99,6 +99,7 @@ try{
     await phone.goto(origin+'/PhysForge/?model='+model,{waitUntil:'networkidle'});
     await phone.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,model);
     for(const id of ids){
+      await phone.waitForFunction(id=>[...document.querySelectorAll('[data-testid="preset-select"] option')].some(o=>o.value===id),id,{timeout:10000});
       await selectPreset(phone,id,true);
       await phone.waitForFunction(([id,model])=>{
         const sel=document.querySelector('[data-testid="preset-select"]'),c=document.querySelector('[data-testid="simulation-canvas"]');
