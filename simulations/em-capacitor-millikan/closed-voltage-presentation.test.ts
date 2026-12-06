@@ -1,6 +1,6 @@
 import type { Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { capacitorGeometry, createInitialState, type CapacitorMillikanParams } from './engine.js';
+import { capacitorGeometry, computeCapacitorMetrics, createInitialState, type CapacitorMillikanParams } from './engine.js';
 import { capacitorBoundsFit, capacitorLayout, fitCapacitorViewport, isClosedVoltageStudy } from './layout.js';
 import { emCapacitorMillikanPlugin } from './plugin.js';
 import { capacitorMillikanPresets } from './presets.js';
