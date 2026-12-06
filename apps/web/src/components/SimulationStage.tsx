@@ -3314,6 +3314,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (p.meta.id === 'wave-vibration-coupling' && h.id === 'wave-probe' && ['transverse','standing'].includes(String(pm.mode)) && readDisplayedLayers().has('probeParticle')) ||
             (p.meta.id === 'mech-conical-turntable' && ['radius-a','radius-b'].includes(h.id) && readDisplayedLayers().has('turntable')) ||
             (p.meta.id === 'mech-collision-recoil' && h.id === 'impact-b' && readDisplayedLayers().has('construction')) ||
+            (p.meta.id === 'exp-electrical-error-lab' && pm.mode==='caliper-micrometer' && vp.width<=600 && ['vernier-jaw','micrometer-thimble'].includes(h.id) && readDisplayedLayers().has('main')) ||
             (p.meta.id === 'wave-2d-ripple-fdtd' && h.id === 'slit-sep' && readDisplayedLayers().has('waveField')) ||
             (p.meta.id === 'optics-wave-interference' && h.id === 'wavelength-tune')
           );
