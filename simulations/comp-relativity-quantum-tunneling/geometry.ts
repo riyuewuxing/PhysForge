@@ -84,10 +84,10 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
       text(yLabelX,wb+wa,fmt(ampMax,4),'muted','end');text(yLabelX,wb,'0','muted','end');text(yLabelX,wb-wa,'−'+fmt(ampMax,4),'muted','end');
       text(QRIGHT+1.55,.55,'V(x) 独立轴','warm','end');
       for(const [y,value] of [[VB+.5,'+5'],[VB,'0'],[VB-.5,'−5']] as const){
-        line(pt(QRIGHT,y),pt(QRIGHT+.06,y),'warm');text(QRIGHT+.14,y,value,'muted','start');
+        line(pt(QLEFT-.06,y),pt(QLEFT,y),'warm');text(yLabelX,y,value,'muted','end');
       }
       const xAxisY=VB-.78;
-      for(const x of [-50,-25,0,25,50]){const u=qx(x);line(pt(u,xAxisY+.06),pt(u,xAxisY),'muted');text(u,xAxisY-.18,fmt(x),'muted');}
+      for(const x of [-50,-25,0,25,50]){const u=qx(x);line(pt(u,xAxisY+.06),pt(u,xAxisY),'muted');text(u,xAxisY-.18,fmt(x),'muted',x===-50?'start':x===50?'end':'middle');}
       text(0,xAxisY-.82,'x（约化长度）','muted');
     }else{
       text(QLEFT,2.22,'概率密度 |ψ|²（独立纵轴）','main','start');

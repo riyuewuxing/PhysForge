@@ -1,0 +1,13 @@
+{
+  "run": 47692476321,
+  "job": 146217868121,
+  "artifact": 16005901438,
+  "artifactSHA256": "82dbe0f03ff0107ba8c2afbc56a8377426fd084716591c67d921110df712c2e1",
+  "source": "af1fafda1bfa6ce3b84d6ddb8501c91358c8dc47",
+  "tests": {
+    "passed": 45,
+    "total": 46
+  },
+  "failedGuard": "Phone TDSE axis tick values must remain in the same left-gutter ordering as desktop.",
+  "resolution": "Restore the three potential ordinate readings to the left gutter and use inward text alignment for the endpoint abscissa ticks at ±50, keeping physical tick geometry and existing regression assertions."
+}
