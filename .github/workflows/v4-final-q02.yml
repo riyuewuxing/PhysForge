@@ -161,6 +161,9 @@ jobs:
       - name: Verify every assigned single-file preset offline from file URLs
         timeout-minutes: 7
         run: node scripts/requalification-q02-offline.mjs
+      - name: Export every assigned preset from the exact-source SVG studio
+        timeout-minutes: 7
+        run: node scripts/requalification-q02-export.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
