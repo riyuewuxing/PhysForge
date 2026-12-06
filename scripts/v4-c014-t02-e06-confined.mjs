@@ -4,18 +4,18 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,selectPreset,startDistServer} from './visual-audit.mjs';
-const root='apps/web/dist',mode=process.argv[2],out='artifacts/c014-t02-e06-confined-'+mode;
+const root='apps/web/dist',mode=process.argv[2],out='artifacts/c014-t02-e06-confined-rebind-'+mode;
 const hash=b=>createHash('sha256').update(b).digest('hex'),git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim(),source=git('rev-parse','HEAD');
 const build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
-assert.equal(build.source,source);
+assert.equal(build.source,'c4ba53154967fb7a47f9935db13f7412b2bfccd1');assert.equal(build.distSha256,'c25a62e1323d1ca970ab2f75bdc7c55f74dc763d79716c5aee1449dcee534265');
 assert.equal(git('merge-base',source,build.source),build.source);
 assert.ok(git('diff','--name-only',build.source,source).split('\n').filter(Boolean).every(p=>p.startsWith('scripts/')||p.startsWith('.github/workflows/')||p==='apps/singlefile-exporter/src/SingleFileApp.tsx'));
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
 assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
 
-assert.equal(git('merge-base',source,'256efd5829f67937ad570ab9ea46f18f039eda13'),'256efd5829f67937ad570ab9ea46f18f039eda13');
+assert.equal(git('merge-base',source,'c4ba53154967fb7a47f9935db13f7412b2bfccd1'),'c4ba53154967fb7a47f9935db13f7412b2bfccd1');
 assert.equal(source,process.env.GITHUB_SHA);
-assert.ok(git('diff','--name-only','256efd5829f67937ad570ab9ea46f18f039eda13',source).split('\n').filter(Boolean).every(p=>p==='scripts/v4-c014-t02-e06-confined.mjs'||p==='scripts/v4-c014-t02-e06-confined-offline.mjs'||p==='.github/workflows/v4-c014-t02-e06-confined.yml'||p==='simulations/em-eddy-vortex-field/plugin.ts'||p==='simulations/em-eddy-vortex-field/c014-confined-fit.test.ts'));
+assert.ok(git('diff','--name-only','c4ba53154967fb7a47f9935db13f7412b2bfccd1',source).split('\n').filter(Boolean).every(p=>p==='scripts/v4-c014-t02-e06-confined.mjs'||p==='.github/workflows/v4-c014-t02-e06-confined-rebind.yml'));
 fs.mkdirSync(out,{recursive:true});
 const groups={'em-eddy-vortex-field':['betatron-vortex-acceleration','eddy-solid-vs-slotted-pendulum','outer-region-1overr-decay','vortex-negative-charge','vortex-neutral-crossing','vortex-zero-ramp','eddy-zero-damping']};
 function install(){
