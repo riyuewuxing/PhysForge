@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {fileURLToPath} from 'node:url';
 import {launchBrowser} from './visual-audit.mjs';
 
 const out='artifacts/requalification-q02-offline';
@@ -26,7 +25,7 @@ const expectedWire={
   'triangle-loop-linear-emf':{mode:'wireframe-gravity-fall',shape:'triangle',profile:'single-zone',B:1.8,omega:4},
   'rotating-rod-cutting':{mode:'rotating-rod',shape:'square',profile:'single-zone',B:1.5,omega:4},
   'faraday-copper-disk':{mode:'faraday-disk',shape:'circle',profile:'single-zone',B:1.2,omega:5},
-  'wireframe-offgrid-flux':{mode:'wireframe-gravity-fall',shape:'square',profile:'single-zone',B:2,omega:0},
+  'wireframe-offgrid-flux':{mode:'wireframe-gravity-fall',shape:'square',profile:'single-zone',B:2,omega:4},
   'disk-driven-power':{mode:'faraday-disk',B:2,omega:3},
   'disk-reverse-drive':{mode:'faraday-disk',B:2,omega:-3},
   'circle-gradient-flux':{mode:'wireframe-gravity-fall',shape:'circle',profile:'linear-gradient',B:1,omega:1}
@@ -91,7 +90,7 @@ try{
       await play.click();
       await page.waitForFunction(model=>{
         const c=document.querySelector('[data-testid="sf-canvas"]'),key=model==='em-eddy-vortex-field'?'eddyRendered':'wireRendered',
-          s=JSON.parse(c?.dataset[key]||'null'),r=Number(document.querySelector('[data-testid="sf-'+(model==='em-eddy-vortex-field'?'eddy':'wire')+'-summary-clock"]')?.dataset.sampleTime),
+          s=JSON.parse(c?.dataset[key]||'null'),r=Number(document.querySelector('[data-testid="sf-summary-clock"]')?.dataset.sampleTime),
           p=Number(document.querySelector('[data-testid="sf-uplot"]')?.dataset.lastSampleT);
         return s&&Number.isFinite(r)&&Number.isFinite(p)&&Math.abs(s.t-r)<1e-9&&Math.abs(s.t-p)<1e-9;
       },model,{timeout:6000});
