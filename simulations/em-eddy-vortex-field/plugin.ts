@@ -70,28 +70,51 @@ export function eddyPivot(side:number,L:number,v?:Pick<Viewport,'width'|'height'
 export function eddyDisplayBob(side:number,th:number,L:number,v?:Pick<Viewport,'width'|'height'>){
   const q=eddyPivot(side,L,v);return {x:q.x+L*Math.sin(th),y:q.y-L*Math.cos(th)};
 }
+// A constant-B orbit can use the actual cylinder envelope only when the
+// complete Larmor circle is strictly inside it. Neutral, grazing, escaping,
+// ramped and prior-outside trajectories retain the original broad envelope.
+export function eddyConfinedStaticMagneticOrbit(s:EddyVortexState,p:EddyVortexParams){
+  if(p.mode!=='betatron-vortex'||p.bDotRate!==0||!s.particleInCore||s.boundaryAmbiguous)return false;
+  const R=rFor(p),w=p.particleChargeRatio*p.bField0;
+  if(!Number.isFinite(w)||Math.abs(w)<1e-12)return false;
+  const rho=Math.hypot(s.vx,s.vy)/Math.abs(w),cx=s.px+s.vy/w,cy=s.py-s.vx/w;
+  return Math.hypot(cx,cy)+rho<R-1e-8*Math.max(1,R)&&
+    s.trail.every(q=>Math.hypot(q.x,q.y)<=R);
+}
+function confinedReadoutMargins(v:Pick<Viewport,'width'|'height'>){
+  const mark=eddyTeachingMark(v.width,v.height);
+  return {top:30*mark+4,bottom:54*mark+4};
+}
 export function eddyDiagramBounds(s:EddyVortexState,p:EddyVortexParams,v?:Pick<Viewport,'width'|'height'>){
   if(p.mode==='eddy-damping-compare'){
     const L=lFor(p);return eddyPortrait(v)?{minX:-1.25*L,maxX:1.25*L,minY:-2.72*L,maxY:2.46*L}:{minX:-2.8*L,maxX:2.8*L,minY:-.93*L,maxY:1.1*L};
   }
   const R=rFor(p),r=Math.hypot(s.px,s.py),follow=r>4*R;
+  // The optional viewport distinguishes Canvas framing from the historical SVG IR.
+  if(v&&eddyConfinedStaticMagneticOrbit(s,p))return {minX:-R,maxX:R,minY:-R,maxY:R};
   if(follow)return {minX:s.px-1.45*R,maxX:s.px+1.45*R,minY:s.py-1.45*R,maxY:s.py+1.45*R};
   return {minX:Math.min(-1.98*R,s.px-.35*R),maxX:Math.max(1.98*R,s.px+.35*R),minY:Math.min(-2.65*R,s.py-1.20*R),maxY:Math.max(1.98*R,s.py+.35*R)};
 }
 export function fitEddyViewport(s:EddyVortexState,p:EddyVortexParams,v:Viewport,safe:EddySafeRect):Viewport|null{
   const b=eddyDiagramBounds(s,p,v),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<140||h<120)return null;
-  const ppm=Math.min((w-(v.width<=500?52:86))/(b.maxX-b.minX),(h-70)/(b.maxY-b.minY));
+  const confined=eddyConfinedStaticMagneticOrbit(s,p),margins=confined?confinedReadoutMargins(v):{top:35,bottom:35};
+  const ppm=Math.min((w-(v.width<=500?52:86))/(b.maxX-b.minX),(h-margins.top-margins.bottom)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
-    offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
+    offsetY:(safe.top+safe.bottom+margins.top-margins.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function eddyBoundsFit(s:EddyVortexState,p:EddyVortexParams,v:Viewport,safe:EddySafeRect){
   const b=eddyDiagramBounds(s,p,v),m=createWorldMapper(v);
-  return m.toX(b.minX)>=safe.left+22&&m.toX(b.maxX)<=safe.right-22&&m.toY(b.maxY)>=safe.top+20&&m.toY(b.minY)<=safe.bottom-20;
+  const confined=eddyConfinedStaticMagneticOrbit(s,p),margins=confined?confinedReadoutMargins(v):{top:22,bottom:22};
+  return m.toX(b.minX)>=safe.left+22&&m.toX(b.maxX)<=safe.right-22&&m.toY(b.maxY)>=safe.top+margins.top-2&&m.toY(b.minY)<=safe.bottom-margins.bottom+2;
 }
 function initialView(p:EddyVortexParams,v:{width:number;height:number}){
-  const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0},q=fitEddyViewport(createInitialState(p),p,full,{left:30,right:v.width-30,top:25,bottom:v.height-25})??full;
+  const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0},s=createInitialState(p);
+  // Generated Story uses the default camera; reserve the existing title
+  // rail conservatively before the measured direct-view lane takes over.
+  const top=eddyConfinedStaticMagneticOrbit(s,p)?Math.max(25,.13*v.height):25;
+  const q=fitEddyViewport(s,p,full,{left:30,right:v.width-30,top,bottom:v.height-25})??full;
   return {scale:q.scale,offsetRatioX:q.offsetX/v.width,offsetRatioY:q.offsetY/v.height};
 }
 
