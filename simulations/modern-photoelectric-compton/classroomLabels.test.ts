@@ -102,6 +102,12 @@ describe('N01 compact sampled point clearance',()=>{
    expect((b-c)*ppm).toBeGreaterThanOrEqual(11.99);
    expect(quantumIVLabelY(1.70,ppm)).toBe(1.70);
   }
-  expect(quantumIVLabelY(IV_PLOT.y-.105,150)).toBe(IV_PLOT.y-.105);
+  for(const ppm of [95,100,110,125,150,240]){
+   const a=quantumIVLabelY(IV_PLOT.y-.105,ppm),b=quantumIVLabelY(-.012,ppm),c=quantumIVLabelY(-.38,ppm);
+   expect((IV_PLOT.y-a)*ppm).toBeGreaterThanOrEqual(14.99);
+   expect((a-b)*ppm).toBeGreaterThanOrEqual(13.99);
+   expect((b-c)*ppm).toBeGreaterThanOrEqual(13.99);
+  }
+  expect(quantumIVLabelY(IV_PLOT.y-.105,240)).toBe(IV_PLOT.y-.105);
  });
 });
