@@ -1,0 +1,117 @@
+name: V4 fixed Luna Q03 B1 timeline and E10 WebGL qualification
+on:
+  push:
+    branches: ['assist/v4-final-20261206-q03']
+    paths:
+      - '.github/workflows/v4-final-20261206-q03.yml'
+      - 'scripts/final-luna-20261206/Q03-*.mjs'
+      - 'docs/ui-reference-replica/final-luna-20261206/Q03-state.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-final-20261206-q03
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-final-20261206-q03'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PHYSFORGE_PRODUCT_SHA: 5bcb02b5e8deba05eeeb9695e6283d8534f5cabc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Verify public source, branch ownership and no product-scope drift
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REPOSITORY}" = "riyuewuxing/PhysForge"
+          test "${GITHUB_REF}" = "refs/heads/assist/v4-final-20261206-q03"
+          test "$(git rev-parse "${PHYSFORGE_PRODUCT_SHA}")" = "${PHYSFORGE_PRODUCT_SHA}"
+          test "$(git merge-base "${PHYSFORGE_PRODUCT_SHA}" "${GITHUB_SHA}")" = "${PHYSFORGE_PRODUCT_SHA}"
+          git diff --quiet "${PHYSFORGE_PRODUCT_SHA}" "${GITHUB_SHA}" -- apps/web simulations
+          git diff --name-only "${PHYSFORGE_PRODUCT_SHA}" "${GITHUB_SHA}" | while IFS= read -r path; do
+            case "$path" in
+              .github/workflows/v4-final-20261206-q03.yml|scripts/final-luna-20261206/Q03-*.mjs|docs/ui-reference-replica/final-luna-20261206/Q03-*) ;;
+              *) echo "Out-of-scope path since pinned product base: $path"; exit 1 ;;
+            esac
+          done
+          mkdir -p artifacts/q03
+          printf '{"repository":"%s","visibility":"public","runner":"ubuntu-latest","productBase":"%s","workflowSource":"%s","runId":"%s"}\n' "${GITHUB_REPOSITORY}" "${PHYSFORGE_PRODUCT_SHA}" "${GITHUB_SHA}" "${GITHUB_RUN_ID}" > artifacts/q03/source-lock.json
+      - run: pnpm install --frozen-lockfile
+      - name: Run exact model-local rendering and layout tests; assert files were discovered
+        run: |
+          pnpm exec vitest run \
+            simulations/em-bounded-magnetic-field/eventCallouts.test.ts \
+            simulations/em-bounded-magnetic-field/backgroundSymbolOcclusion.test.ts \
+            simulations/em-bounded-magnetic-field/v2-builder.test.ts \
+            simulations/em-3d-magnetic-fields/plugin.test.ts \
+            --reporter=json --outputFile=artifacts/q03/model-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/q03/model-tests.json','utf8'));
+          const required=['simulations/em-bounded-magnetic-field/eventCallouts.test.ts','simulations/em-bounded-magnetic-field/backgroundSymbolOcclusion.test.ts','simulations/em-bounded-magnetic-field/v2-builder.test.ts','simulations/em-3d-magnetic-fields/plugin.test.ts'];
+          for(const p of required){const t=r.testResults.find(x=>x.name.endsWith('/'+p));assert.ok(t&&t.status==='passed'&&t.assertionResults.length>0&&t.assertionResults.every(x=>x.status==='passed'),p);console.log('DISCOVERED_PASS',p,t.assertionResults.length);}
+          JS
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm --filter @physforge/web build
+      - name: Record freshly built dist provenance for exact pinned product source
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const hash=b=>createHash('sha256').update(b).digest('hex'),dist='apps/web/dist';
+          assert.equal(execFileSync('git',['merge-base',process.env.PHYSFORGE_PRODUCT_SHA,process.env.GITHUB_SHA],{encoding:'utf8'}).trim(),process.env.PHYSFORGE_PRODUCT_SHA);
+          assert.equal(execFileSync('git',['diff','--quiet',process.env.PHYSFORGE_PRODUCT_SHA,process.env.GITHUB_SHA,'--','apps/web','simulations']).status,undefined);
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const f=path.join(p,e.name);return e.isDirectory()?walk(f):e.name==='t02-build-provenance.json'?[]:[[path.relative(dist,f),hash(fs.readFileSync(f))]];});
+          const proof={source:process.env.PHYSFORGE_PRODUCT_SHA,workflowSource:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,distSha256:hash(JSON.stringify(walk(dist))),indexSha256:hash(fs.readFileSync(dist+'/index.html'))};
+          fs.writeFileSync(dist+'/t02-build-provenance.json',JSON.stringify(proof,null,2)+'\n');
+          fs.writeFileSync('artifacts/q03/build-provenance.json',JSON.stringify(proof,null,2)+'\n');
+          JS
+      - name: Install verified public-runner CJK font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify font bytes and configure standard runner Chromium
+        run: |
+          set -euo pipefail
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}|%{file}\n' 'sans-serif:lang=zh-cn'
+          if command -v google-chrome >/dev/null; then chrome="$(command -v google-chrome)"; else pnpm exec playwright install --with-deps chromium; chrome="$(node -e 'console.log(require("playwright").chromium.executablePath())')"; fi
+          printf '#!/usr/bin/env sh\nexec "%s" --use-angle=swiftshader --enable-unsafe-swiftshader "$@"\n' "$chrome" > "$RUNNER_TEMP/q03-chromium"
+          chmod +x "$RUNNER_TEMP/q03-chromium"
+          echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$RUNNER_TEMP/q03-chromium" >> "$GITHUB_ENV"
+      - name: Capture all three B1 rendered timelines and event endpoints
+        timeout-minutes: 8
+        run: node scripts/final-luna-20261206/Q03-b1-timeline.mjs
+      - name: Verify all nine E10 scenes use the real WebGL renderer and fit their frame
+        timeout-minutes: 12
+        run: node scripts/final-luna-20261206/Q03-e10-webgl.mjs
+      - name: Export all 14 exact presets and exercise SVG plus file-only offline playback
+        timeout-minutes: 28
+        run: node scripts/final-luna-20261206/Q03-export-offline.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q03-final-luna-evidence
+          path: |
+            artifacts/q03/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
