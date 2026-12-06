@@ -153,44 +153,75 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-eddy-vortex-field',title:'感生涡旋电场与电磁阻尼',params:p}),
     importScene:dsl=>dsl.params as Partial<EddyVortexParams>},
   exportDiagramIR:(s,p)=>{
-    const primitives:DiagramPrimitive[]=[];
-    if(p.mode==='eddy-damping-compare'){
-      const L=lFor(p);
-      for(const side of [-1,1]){
-        const th=side<0?s.solidTheta:s.slottedTheta,b=bob(side,th,L),px=side*1.4*L;
-        primitives.push({kind:'line',x1:px,y1:.5*L,x2:b.x,y2:b.y,strokeWidth:2},
+    const primitives:DiagramPrimitive[]=[],damping=p.mode==='eddy-damping-compare',R=rFor(p),L=lFor(p),o=computeObservables(s,p);
+    const mag=o.eVortexMag??0,follow=!damping&&Math.hypot(s.px,s.py)>7*R;
+    // For the stock exit case, show the real cylinder, the actual trajectory
+    // and the exact crossing marker in one common physical scale. Very long
+    // histories use an explicitly labelled local window, never a fake origin.
+    const trail=follow?s.trail.filter(q=>Math.hypot(q.x-s.px,q.y-s.py)<=2*R):s.trail;
+    const a=p.bDotRate===0?R:1.65*R;
+    const bounds=damping?{minX:-2.65*L,maxX:2.65*L,minY:-.72*L,maxY:.65*L}:follow?{
+      minX:s.px-1.8*R,maxX:s.px+1.8*R,minY:s.py-2.2*R,maxY:s.py+2.2*R}:{
+      minX:Math.min(-a,s.px-.4*R,...trail.map(q=>q.x-.04*R)),maxX:Math.max(a,s.px+.4*R,...trail.map(q=>q.x+.04*R)),
+      minY:Math.min(-a,s.py-.4*R,...trail.map(q=>q.y-.04*R)),maxY:Math.max(a,s.py+.4*R,...trail.map(q=>q.y+.04*R))};
+    // Print-only framing: fixed-size labels in reserved rows, one uniform world
+    // scale for all apparatus coordinates. The canvas camera and physics are untouched.
+    const width=960,height=680,dx=Math.max(.01,bounds.maxX-bounds.minX),dy=Math.max(.01,bounds.maxY-bounds.minY);
+    const scale=Math.min(780/dx,380/dy),cx=(bounds.minX+bounds.maxX)/2,cy=(bounds.minY+bounds.maxY)/2;
+    const world=(x:number,y:number)=>({x:cx+(x-480)/scale,y:cy+(310-y)/scale});
+    const lo=world(28,652),hi=world(932,28),viewBox={minX:lo.x,minY:lo.y,maxX:hi.x,maxY:hi.y};
+    const text=(x:number,y:number,value:string,align:'start'|'middle'|'end'='middle',font=22)=>primitives.push({kind:'text',...world(x,y),text:value,align,svgFontSize:font});
+    const row=(y:number,left:string,right:string)=>{text(48,y,left,'start',20);text(490,y,right,'start',20);};
+    const rule=(y:number)=>{const a=world(48,y),b=world(912,y);primitives.push({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,strokeWidth:1});};
 
-          {kind:'text',x:px,y:.83*L,text:side<0?'整块铜板':'开槽铜板',align:'middle'});
-        if(side<0)primitives.push({kind:'rect',x:b.x-.22*L,y:b.y-.15*L,width:.44*L,height:.3*L});
+    const num=(v:number,n=3)=>v.toFixed(n);
+    if(damping){
+      text(480,48,'整块与开槽铜板 · 等效电磁阻尼','middle',26);
+      text(480,82,'相同摆长 L='+num(L,2)+' m · 虚线为等效阻尼极区（非真实磁极）');
+      for(const side of [-1,1]){
+        const solid=side<0,th=solid?s.solidTheta:s.slottedTheta,b=bob(side,th,L),px=side*1.4*L;
+        primitives.push({kind:'line',x1:px,y1:.5*L,x2:b.x,y2:b.y,strokeWidth:2},{kind:'circle',cx:px,cy:.5*L,r:.025*L,fill:true});
+        if(solid)primitives.push({kind:'rect',x:b.x-.22*L,y:b.y-.15*L,width:.44*L,height:.3*L});
         else{
           const points=[{x:b.x-.22*L,y:b.y+.15*L},{x:b.x+.22*L,y:b.y+.15*L},{x:b.x+.22*L,y:b.y-.15*L}];
-          for(let i=0;i<3;i++){
-            const x=b.x+(.22-.105*(i+1))*L;
-            points.push({x:x+.018*L,y:b.y-.15*L},{x:x+.018*L,y:b.y+.055*L},{x:x-.018*L,y:b.y+.055*L},{x:x-.018*L,y:b.y-.15*L});
-          }
-          points.push({x:b.x-.22*L,y:b.y-.15*L},{x:b.x-.22*L,y:b.y+.15*L});
-          primitives.push({kind:'polyline',points});
+          for(let i=0;i<3;i++){const x=b.x+(.22-.105*(i+1))*L;points.push({x:x+.018*L,y:b.y-.15*L},{x:x+.018*L,y:b.y+.055*L},{x:x-.018*L,y:b.y+.055*L},{x:x-.018*L,y:b.y-.15*L});}
+          points.push({x:b.x-.22*L,y:b.y-.15*L},{x:b.x-.22*L,y:b.y+.15*L});primitives.push({kind:'polyline',points});
         }
-        const pts=Array.from({length:25},(_,i)=>bob(side,-.45+.9*i/24,L));
-        primitives.push({kind:'polyline',points:pts,dashed:true});
+        const pts=Array.from({length:25},(_,i)=>bob(side,-.45+.9*i/24,L));primitives.push({kind:'polyline',points:pts,dashed:true});
       }
+      text(245,525,'整块铜板');text(715,525,'开槽铜板');rule(542);
+      row(570,'θ='+num(o.solidAngleDeg!,1)+'° · γ='+num(p.solidDampingGamma,2)+' s⁻¹','θ='+num(o.slottedAngleDeg!,1)+'° · γ='+num(p.slottedDampingGamma,2)+' s⁻¹');
+      row(600,'Q/m='+num(o.solidHeatSpecific!)+' J/kg','Q/m='+num(o.slottedHeatSpecific!)+' J/kg');
+      row(630,'机械能/m='+num(o.solidEnergySpecific!)+' J/kg','机械能/m='+num(o.slottedEnergySpecific!)+' J/kg');
+      text(480,655,'t='+num(s.t)+' s · 机械能与耗散热之和守恒','middle',18);
     }else{
-      const R=rFor(p),follow=Math.hypot(s.px,s.py)>4*R;
+      text(480,48,'柱对称磁场与试探粒子 · 当前物理状态','middle',26);
+      text(480,82,'柱内 B='+num(s.bCurrent)+' T · R='+num(R,2)+' m · dB/dt='+num(p.bDotRate,2)+' T/s');
       if(!follow){
-        primitives.push({kind:'circle',cx:0,cy:0,r:R,dashed:true});
+        primitives.push({kind:'circle',cx:0,cy:0,r:R});
+        if(s.bCurrent!==0)for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+          const x=i*.38*R,y=j*.38*R;if(Math.hypot(x,y)>.86*R||Math.hypot(x-s.px,y-s.py)<.18*R)continue;
+          primitives.push({kind:'fieldSymbol',x,y,symbol:s.bCurrent>0?'dot':'cross'});
+        }
         if(p.bDotRate!==0)for(const f of [.5,1.35]){
           primitives.push({kind:'circle',cx:0,cy:0,r:R*f,dashed:true});
-          const x=R*f,dir=-Math.sign(p.bDotRate);
-          primitives.push({kind:'arrow',x1:x,y1:0,x2:x,y2:dir*.15*R});
+          const dir=-Math.sign(p.bDotRate),t=Math.PI/5,z=t+dir*.2;
+          primitives.push({kind:'arrow',x1:R*f*Math.cos(t),y1:R*f*Math.sin(t),x2:R*f*Math.cos(z),y2:R*f*Math.sin(z)});
         }
       }
-      primitives.push({kind:'circle',cx:s.px,cy:s.py,r:.04*R,fill:true},
-        {kind:'trajectory',points:s.trail.map(v=>({x:v.x,y:v.y})),strokeWidth:1.5});
-      const e=evalVortexField(s.px,s.py,R,p.bDotRate),mag=Math.hypot(e.Ex,e.Ey);
-      if(mag>0)primitives.push({kind:'arrow',x1:s.px,y1:s.py,x2:s.px+e.Ex/mag*.35*R,y2:s.py+e.Ey/mag*.35*R},
-        {kind:'text',x:s.px,y:s.py+.18*R,text:'E（方向）'});
+      primitives.push({kind:'trajectory',points:trail,strokeWidth:2},{kind:'circle',cx:s.px,cy:s.py,r:.04*R,fill:true});
+      const event=s.events.filter(e=>e.id.startsWith('vortex-boundary-exit-')&&e.position).at(-1);
+      if(event?.position&&!follow)primitives.push({kind:'circle',cx:event.position.x,cy:event.position.y,r:.055*R});
+      const e=evalVortexField(s.px,s.py,R,p.bDotRate);
+      if(mag>0)primitives.push({kind:'arrow',x1:s.px,y1:s.py,x2:s.px+e.Ex/mag*.35*R,y2:s.py+e.Ey/mag*.35*R});
+      const local=s.particleInCore?'柱内':'柱外';
+      text(480,525,follow?'磁区在视窗外；局部轨迹截取，r 保持真实值':p.bDotRate===0?'实圆：磁区边界 · 无感生电场环 · ⊙/⊗：有向 B':'实圆：磁区边界 · 虚圆及箭头：感生电场方向');
+      rule(542);
+      row(570,'r='+num(o.particleRadius!)+' m · '+local,'局部 B='+num(o.bLocal!)+' T · |E|='+num(mag)+' V/m');
+      row(600,'q/m='+num(p.particleChargeRatio,2)+' C/kg','v='+num(o.particleSpeed!)+' m/s · K/m='+num(o.specificKineticEnergy!)+' J/kg');
+      text(480,630,'t='+num(s.t)+' s · '+(s.boundaryAmbiguous?'理想边界不适定，已暂停':event?'最近出界 t='+num(event.time)+' s'+(follow?'（事件不在视窗）':'（空心点）'):p.particleChargeRatio===0?'中性粒子：不受电磁力':p.bDotRate===0?'磁力不做功':'感生电场可做功'));
     }
-    return {width:820,height:500,viewBox:eddyDiagramBounds(s,p),title:p.mode==='betatron-vortex'?'柱对称感生电场':'整块与开槽铜板等效阻尼',primitives};
+    return {width,height,viewBox,title:damping?'整块与开槽铜板等效阻尼':'柱对称感生电场',primitives};
   },
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',

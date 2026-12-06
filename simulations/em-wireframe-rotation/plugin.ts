@@ -200,29 +200,78 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
   },
   exportDiagramIR:(s,p)=>{
     const L=p.loopSizeL,H=p.zoneHeightH,primitives:DiagramPrimitive[]=[];
-    if(p.mode==='wireframe-gravity-fall'){
-      const low=p.fieldProfile==='single-zone'?-H:-2*H;
-      if(s.centerY>=low-2.5*L){
-        if(p.fieldProfile==='linear-gradient')primitives.push({kind:'rect',x:-1.5,y:-2*H,width:3,height:2*H,dashed:true,hatch:true},
-          {kind:'text',x:-1.4,y:-H,text:'梯度 B(y)'});
-        else{
-          primitives.push({kind:'rect',x:-1.5,y:-H,width:3,height:H,dashed:true,hatch:true},
-            {kind:'text',x:-1.4,y:-H/2,text:'B='+p.magneticB.toFixed(1)+' T'});
-          if(p.fieldProfile==='dual-opposite')primitives.push({kind:'rect',x:-1.5,y:-2*H,width:3,height:H,dashed:true,hatch:true},
-            {kind:'text',x:-1.4,y:-1.5*H,text:'−B'});
+    const fall=p.mode==='wireframe-gravity-fall',low=p.fieldProfile==='single-zone'?-H:-2*H,follow=fall&&s.centerY<low-2.5*L;
+    const half=L/2;
+    const bounds=fall?(follow?{minX:-.85*L,maxX:1.15*L,minY:s.centerY-.65*L,maxY:s.centerY+.65*L}:{
+      minX:-1.5,maxX:1.5,minY:Math.min(low,s.centerY-half),maxY:Math.max(0,s.centerY+half)}):{minX:-L,maxX:2.15*L,minY:-L,maxY:L};
+    // Print-only framing: fixed-size labels in reserved rows, one uniform world
+    // scale for all apparatus coordinates. The canvas camera and physics are untouched.
+    const width=960,height=680,dx=Math.max(.01,bounds.maxX-bounds.minX),dy=Math.max(.01,bounds.maxY-bounds.minY);
+    const scale=Math.min(780/dx,380/dy),cx=(bounds.minX+bounds.maxX)/2,cy=(bounds.minY+bounds.maxY)/2;
+    const world=(x:number,y:number)=>({x:cx+(x-480)/scale,y:cy+(310-y)/scale});
+    const lo=world(28,652),hi=world(932,28),viewBox={minX:lo.x,minY:lo.y,maxX:hi.x,maxY:hi.y};
+    const text=(x:number,y:number,value:string,align:'start'|'middle'|'end'='middle',font=22)=>primitives.push({kind:'text',...world(x,y),text:value,align,svgFontSize:font});
+    const row=(y:number,left:string,right:string)=>{text(48,y,left,'start',20);text(490,y,right,'start',20);};
+    const rule=(y:number)=>{const a=world(48,y),b=world(912,y);primitives.push({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,strokeWidth:1});};
+
+    const arrow=(x1:number,y1:number,x2:number,y2:number)=>primitives.push({kind:'arrow',x1,y1,x2,y2});
+    const line=(x1:number,y1:number,x2:number,y2:number,dashed=false,strokeWidth=2)=>primitives.push({kind:'line',x1,y1,x2,y2,dashed,strokeWidth});
+    const num=(v:number,n=3)=>v.toFixed(n);
+    if(fall){
+      text(480,48,'闭合线框穿越磁场 · 当前物理状态','middle',26);
+      const field=p.fieldProfile==='dual-opposite'?'双区 B₁='+num(p.magneticB,2)+' T，B₂='+num(-p.magneticB,2)+' T':p.fieldProfile==='linear-gradient'?'梯度区 B(y)=B₀(1−y/2H)，B₀='+num(p.magneticB,2)+' T':'单区 B='+num(p.magneticB,2)+' T';
+      text(480,82,field+' · H='+num(H,2)+' m');
+      if(!follow){
+        const zones=p.fieldProfile==='dual-opposite'?[[0,-H],[-H,-2*H]]:[[0,low]];
+        for(const [top,bottom] of zones){
+          primitives.push({kind:'rect',x:-1.5,y:bottom!,width:3,height:top!-bottom!,dashed:true});
+          const nr=p.fieldProfile==='linear-gradient'?5:3;
+          for(let j=0;j<nr;j++)for(let i=0;i<7;i++){
+            const x=-1.5+(i+.5)*3/7,y=top!+(bottom!-top!)*(j+.5)/nr,B=fieldAtWorldY(y,p);
+            // Do not place a field glyph across the actual moving conductor.
+            if(Math.abs(x)<half+.09&&Math.abs(y-s.centerY)<half+.09)continue;
+            if(B!==0)primitives.push({kind:'fieldSymbol',x,y,symbol:B>0?'dot':'cross'});
+          }
         }
       }
-      if(p.loopShape==='circle')primitives.push({kind:'circle',cx:0,cy:s.centerY,r:L/2});
+      if(p.loopShape==='circle')primitives.push({kind:'circle',cx:0,cy:s.centerY,r:half});
       else primitives.push({kind:'polyline',points:outline(s.centerY,L,p.loopShape)});
-      primitives.push({kind:'text',x:0,y:s.centerY+.72*L,text:'y='+s.centerY.toFixed(3)+'m',align:'middle'});
+      primitives.push({kind:'circle',cx:0,cy:s.centerY,r:.025*L,fill:true});
+      if(s.currentA!==0){
+        const dir=Math.sign(s.currentA);
+        if(p.loopShape==='square')arrow(-half,s.centerY+half*.35*dir,-half,s.centerY-half*.35*dir);
+        else if(p.loopShape==='triangle'){const a=dir>0?.38:.72,b=dir>0?.72:.38;arrow(-half*a,s.centerY+half-L*a,-half*b,s.centerY+half-L*b);}
+        else{const a=Math.PI-.32*dir,b=Math.PI+.32*dir;arrow(half*Math.cos(a),s.centerY+half*Math.sin(a),half*Math.cos(b),s.centerY+half*Math.sin(b));}
+      }
+      if(s.vy!==0)arrow(half+.16*L,s.centerY,half+.16*L,s.centerY+Math.sign(s.vy)*half*.72);
+      text(480,525,follow?'磁区已在上方；图示随线框移动，y 保持真实坐标':'⊙：B>0（出纸面）　⊗：B<0（入纸面）');
+      rule(542);
+      row(570,'y='+num(s.centerY)+'m · vᵧ='+num(s.vy)+' m/s','Φ='+num(s.fluxWb)+' Wb · ℰ='+num(s.emfV)+' V');
+      row(600,'I='+num(s.currentA)+' A · Fᵧ='+num(s.ampereForceN)+' N','Q='+num(s.jouleHeatJ)+' J · R='+num(p.resistanceR,2)+' Ω');
+      text(480,634,'t='+num(s.t)+' s · '+(s.currentA>0?'I>0：逆时针':s.currentA<0?'I<0：顺时针':'I=0：无感应电流')+' · L='+num(L,2)+' m');
     }else{
-      if(p.mode==='faraday-disk')primitives.push({kind:'circle',cx:0,cy:0,r:L});
-      else primitives.push({kind:'circle',cx:0,cy:0,r:L,dashed:true});
-      primitives.push({kind:'circle',cx:0,cy:0,r:.035,fill:true},{kind:'line',x1:0,y1:0,x2:L*Math.cos(s.angleRad),y2:L*Math.sin(s.angleRad),strokeWidth:3},
-        {kind:'text',x:0,y:L*1.2,text:'B='+p.magneticB.toFixed(1)+'T · ω='+p.omegaRadS.toFixed(1)+'rad/s',align:'middle'},
-        {kind:'text',x:0,y:-L*1.2,text:'ℰ='+s.emfV.toFixed(3)+'V · τ='+s.emTorqueNm.toFixed(3)+'N·m',align:'middle'});
+      const disk=p.mode==='faraday-disk',x=L*Math.cos(s.angleRad),y=L*Math.sin(s.angleRad);
+      text(480,48,disk?'法拉第铜盘 · 恒速驱动':'旋转导体棒 · 恒速驱动','middle',26);
+      text(480,82,'B='+num(p.magneticB,2)+' T · ω='+num(p.omegaRadS,2)+' rad/s · '+(disk?'半径':'杆长')+' L='+num(L,2)+' m');
+      primitives.push({kind:'circle',cx:0,cy:0,r:L,dashed:!disk});
+      if(p.magneticB!==0)for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+        const fx=i*.4*L,fy=j*.4*L;if(Math.hypot(fx,fy)>.88*L||Math.abs(fx*Math.sin(s.angleRad)-fy*Math.cos(s.angleRad))<.09*L)continue;
+        primitives.push({kind:'fieldSymbol',x:fx,y:fy,symbol:p.magneticB>0?'dot':'cross'});
+      }
+      line(0,0,x,y,false,4);primitives.push({kind:'circle',cx:0,cy:0,r:.035*L,fill:true},{kind:'circle',cx:x,cy:y,r:.035*L,fill:true});
+      if(s.currentA!==0){const a=s.currentA>0?.2:.7,b=s.currentA>0?.7:.2;arrow(a*x,a*y,b*x,b*y);}
+      // Dashed schematic fixed brushes and external load, not a rotating return conductor.
+      const bx=1.38*L,rx=1.92*L,by=.72*L;
+      line(0,0,bx,0,true,1);line(bx,0,bx,by,true,1);line(bx,by,rx,by,true,1);
+      line(rx,by,rx,.20*L,true,1);line(rx,-.20*L,rx,-by,true,1);line(rx,-by,bx,-by,true,1);line(bx,-by,L,0,true,1);
+      primitives.push({kind:'rect',x:rx-.14*L,y:-.20*L,width:.28*L,height:.4*L});
+      text(480,525,'虚线为固定电刷与负载示意 · R='+num(p.resistanceR,2)+' Ω · '+(s.currentA>0?'电流由轴心向外缘':s.currentA<0?'电流由外缘向轴心':'I=0'));
+      rule(542);
+      row(570,'ℰ='+num(s.emfV)+'V · I='+num(s.currentA)+' A','τ='+num(s.emTorqueNm)+'N·m · P='+num(s.drivePowerW)+' W');
+      row(600,'驱动功='+num(s.driveWorkJ)+' J · Q='+num(s.jouleHeatJ)+' J',disk?'盘面磁通 Φ='+num(s.fluxWb)+' Wb':'扫过磁通='+num(s.sweptFluxWb)+' Wb');
+      text(480,634,'t='+num(s.t)+' s · '+(disk?'盘面磁通与扫过磁通不同':'扫过磁通不是闭合盘面磁通')+' · ⊙出纸面 / ⊗入纸面');
     }
-    return {width:820,height:500,viewBox:wireDiagramBounds(s,p),title:'线框电磁感应 · 当前物理状态',primitives};
+    return {width,height,viewBox,title:'线框电磁感应 · 当前物理状态',primitives};
   },
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',gold=paper?'#92400e':'#fbbf24',
