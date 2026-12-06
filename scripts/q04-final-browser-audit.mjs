@@ -240,13 +240,20 @@ async function runOfflineSmoke(browser,errors,external,origin){
         await page.locator('[data-preset-id="'+id+'"]').click();
         await page.waitForFunction(id=>{const s=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.odeRendered||'null');return s?.t===0&&!!s?.template;},id,{timeout:10000});
         const s=JSON.parse(await canvas.getAttribute('data-ode-rendered'));
-        assert.ok([s.x,s.y,s.vx,s.vy,s.t].every(Number.isFinite),'B5 offline finite '+id);
+        const fields=id==='kepler-elliptical-orbit'?['x','y','vx','vy']:id==='lagrangian-driven-pendulum'?['theta','omega']:['x','v'];
+        const expectedTemplate=id==='harmonic-undamped'?'harmonic-custom':id==='kepler-elliptical-orbit'?'kepler-2d':id==='lagrangian-driven-pendulum'?'lagrangian-pendulum':'custom-expr';
+        assert.equal(s.template,expectedTemplate,'B5 offline template '+id);
+        assert.ok([...fields,'t'].every(key=>Number.isFinite(s[key])),'B5 offline finite '+id);
         if(id==='harmonic-undamped'){
+          assert.ok(Math.abs(s.x-1.5)<1e-12&&Math.abs(s.v)<1e-12,'B5 offline harmonic initial state');
           await page.getByTestId('sf-play-pause').click();
           await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.odeRendered||'null')?.t>.3,null,{timeout:12000});
           await page.getByTestId('sf-play-pause').click();
-          const dynamic=JSON.parse(await canvas.getAttribute('data-ode-rendered'));
-          assert.ok(dynamic.t>.3&&Number.isFinite(dynamic.energy),'B5 actual offline time advance');
+          const dynamic=JSON.parse(await canvas.getAttribute('data-ode-rendered')),omega=4;
+          assert.ok(dynamic.t>.3&&Number.isFinite(dynamic.kineticEnergy),'B5 actual offline time advance');
+          assert.ok(Math.abs(dynamic.x-1.5*Math.cos(omega*dynamic.t))<1e-6,'B5 offline harmonic analytic position');
+          assert.ok(Math.abs(dynamic.v+1.5*omega*Math.sin(omega*dynamic.t))<1e-6,'B5 offline harmonic analytic velocity');
+          assert.ok(Math.abs(.5*dynamic.v*dynamic.v+8*dynamic.x*dynamic.x-18)<1e-5,'B5 offline harmonic energy');
         }
         await page.screenshot({path:path.join(UI,'Q04_B5_offline_'+id+'.png')});
       }
