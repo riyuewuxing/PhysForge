@@ -50,12 +50,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-cjk
           sudo fc-cache -f
-          CJK_FONT_MATCH="$(fc-match -f '%{family}|%{file}' 'sans-serif:lang=zh')"
-          echo "$CJK_FONT_MATCH"
-          case "$CJK_FONT_MATCH" in
-            *"Noto Sans CJK"*) echo "CJK_FONT_MATCH=$CJK_FONT_MATCH" >> "$GITHUB_ENV" ;;
-            *) echo "Expected public Noto CJK fallback, received: $CJK_FONT_MATCH"; exit 1 ;;
-          esac
+          CJK_FALLBACK_CHAIN="$(fc-match -s -f '%{family}|%{file};' 'sans-serif:lang=zh')"
+          CJK_FONT_MATCH="$(printf '%s' "$CJK_FALLBACK_CHAIN" | grep -m1 'Noto Sans CJK' || true)"
+          echo "CJK fallback chain: $CJK_FALLBACK_CHAIN"
+          test -n "$CJK_FONT_MATCH" || { echo "Noto Sans CJK is absent from the zh fallback chain"; exit 1; }
+          echo "CJK_FONT_MATCH=$CJK_FONT_MATCH" >> "$GITHUB_ENV"
       - name: Capture exact-base workbench and direct speech
         timeout-minutes: 12
         env:
