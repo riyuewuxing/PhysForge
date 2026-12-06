@@ -1,0 +1,85 @@
+name: V4 C014 T03 Q02 print-only source standalone rebind
+on:
+  push:
+    branches: ['cloud/v4-c014-t03-q02-print-offline']
+    paths: ['.github/workflows/v4-c014-t03-q02-print-offline.yml','scripts/v4-c014-t03-q02-print-offline.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  standalone:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          node --check scripts/v4-c014-t03-q02-print-offline.mjs
+          mkdir -p artifacts/c014-t03-q02-print-html
+          for model in em-eddy-vortex-field em-wireframe-rotation; do node apps/singlefile-exporter/export.mjs --model "$model" --out "artifacts/c014-t03-q02-print-html/$model.html"; done
+          node --input-type=module -e "import fs from 'node:fs';import {createHash} from 'node:crypto';const dir='artifacts/c014-t03-q02-print-html';fs.writeFileSync(dir+'/provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,files:['em-eddy-vortex-field','em-wireframe-rotation'].map(model=>({model,sha256:createHash('sha256').update(fs.readFileSync(dir+'/'+model+'.html')).digest('hex')}))}))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c014-t03-q02-print-html
+          path: artifacts/c014-t03-q02-print-html
+          retention-days: 14
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    needs: standalone
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c014-t03-q02-print-html
+          path: artifacts/c014-t03-q02-print-offline-${{ matrix.mode }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node scripts/v4-c014-t03-q02-print-offline.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c014-t03-q02-print-offline-${{ matrix.mode }}
+          path: artifacts/c014-t03-q02-print-offline-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
