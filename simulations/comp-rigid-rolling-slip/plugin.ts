@@ -80,7 +80,9 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
   defaultView: {
     scale:(p,v)=>{
       const base=Math.max(1,Math.min(v.width,v.height)*.24),usable=v.width-(v.width>=900?300:0);
-      return Math.max(.1,Math.min(1.18,(usable-28)/(4.8*base),(v.height-94)/((p.scenario==='incline-race'?4.98:3.8)*base)));
+      const race=p.scenario==='incline-race';
+      const frameWidth=race?4.68:4.8,frameHeight=race?4.92:3.8;
+      return Math.max(.1,Math.min(1.18,(usable-28)/(frameWidth*base),(v.height-94)/(frameHeight*base)));
     },
     offsetRatioX:(_p,v)=>(v.width-(v.width>=900?300:0))/(2*Math.max(1,v.width))-.45,
     offsetRatioY:-.01

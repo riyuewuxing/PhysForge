@@ -3,7 +3,24 @@ import { anchoredDiagramTextLayout, createWorldMapper, resolvePluginParams } fro
 import { createInitialState } from './engine.js';
 import { modernPhotoelectricComptonPlugin } from './plugin.js';
 import { photoelectricComptonPresets } from './presets.js';
-import { quantumGeometry, IV_PLOT, EK_PLOT, graphX, graphY } from './sceneGeometry.js';
+import { quantumGeometry, IV_PLOT, EK_PLOT, graphX, graphY, n01TeachingMarkScale, n01TeachingLabelFontPx } from './sceneGeometry.js';
+
+describe('N01 responsive teaching-ink scale',()=>{
+  it('uses canvas CSS pixels for UHD marks while preserving compact and phone font sizes',()=>{
+    expect(n01TeachingMarkScale(1280,720)).toBe(1);
+    expect(n01TeachingMarkScale(1024,571)).toBe(1);
+    expect(n01TeachingMarkScale(390,844)).toBe(1);
+    expect(n01TeachingMarkScale(3840,2160)).toBeCloseTo(1.92,10);
+    expect(n01TeachingMarkScale(2905,1801)).toBeCloseTo(1.6525,3);
+    expect(n01TeachingLabelFontPx(1280,720,120)).toBe(12);
+    expect(n01TeachingLabelFontPx(1024,571,110)).toBe(12);
+    expect(n01TeachingLabelFontPx(390,844,70)).toBe(10);
+    expect(n01TeachingLabelFontPx(3840,2160,420)).toBe(23);
+    expect(n01TeachingLabelFontPx(2905,1801,420)).toBe(20);
+    expect(n01TeachingMarkScale(3840,2160)).toBeGreaterThan(n01TeachingMarkScale(1920,1080));
+    expect(n01TeachingMarkScale(Number.NaN,2160)).toBe(1);
+  });
+});
 
 describe('N01 physically anchored classroom labels',()=>{
   const narrow=createWorldMapper({width:390,height:460,dpr:1,scale:.75,offsetX:19.5,offsetY:0});

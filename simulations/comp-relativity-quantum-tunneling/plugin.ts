@@ -101,9 +101,9 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
   getParamFields:p=>paramSchema.filter(f=>fields[p.mode].includes(f.key)),
   getTelemetryChannels:p=>channels.filter(c=>keys[p.mode].includes(c.key)),
   defaultView:{
-    scale:(p,v)=>{const b=relativityBounds(p),base=Math.max(1,.24*Math.min(v.width,v.height)),w=v.width-(v.width>=900?300:0);return Math.max(.035,Math.min((w-48)/(b.maxX-b.minX)/base,(v.height-210)/(b.maxY-b.minY)/base));},
-    offsetRatioX:(p,v)=>{const b=relativityBounds(p),w=v.width-(v.width>=900?300:0),ppm=Math.max(.035*.24*Math.min(v.width,v.height),Math.min((w-48)/(b.maxX-b.minX),(v.height-210)/(b.maxY-b.minY)));return (w/2-.45*v.width-(b.minX+b.maxX)*ppm/2)/Math.max(1,v.width);},
-    offsetRatioY:-.075
+    scale:(p,v)=>{const b=relativityBounds(p,v),base=Math.max(1,.24*Math.min(v.width,v.height)),w=v.width-(v.width>=900?300:0);return Math.max(.035,Math.min((w-48)/(b.maxX-b.minX)/base,(v.height-210)/(b.maxY-b.minY)/base));},
+    offsetRatioX:(p,v)=>{const b=relativityBounds(p,v),w=v.width-(v.width>=900?300:0),ppm=Math.max(.035*.24*Math.min(v.width,v.height),Math.min((w-48)/(b.maxX-b.minX),(v.height-210)/(b.maxY-b.minY)));return (w/2-.45*v.width-(b.maxX+b.minX)*ppm/2)/Math.max(1,v.width);},
+    offsetRatioY:(p,v)=>{const b=relativityBounds(p,v),w=v.width-(v.width>=900?300:0),ppm=Math.max(.035*.24*Math.min(v.width,v.height),Math.min((w-48)/(b.maxX-b.minX),(v.height-210)/(b.maxY-b.minY)));return ((b.minY+b.maxY)*.5*ppm)/Math.max(1,v.height)-.075;}
   },
   sceneSerializer: {
     exportScene: (_s, params) => ({
@@ -122,7 +122,7 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
     const colors=paper?{ink:'#172033',muted:'#64748b',main:'#0369a1',imag:'#6d28d9',green:'#166534',warm:'#92400e'}:{ink:'#e2e8f0',muted:'#94a3b8',main:'#38bdf8',imag:'#c4b5fd',green:'#4ade80',warm:'#fbbf24'};
     const trace=(points:readonly {x:number;y:number}[])=>{if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const q=m.toScreen(p.x,p.y);if(i)ctx.lineTo(q.x,q.y);else ctx.moveTo(q.x,q.y);});ctx.stroke();};
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-    for(const {role,primitive:d} of relativityItems(s,p)){
+    for(const {role,primitive:d} of relativityItems(s,p,vp)){
       ctx.strokeStyle=colors[role];ctx.fillStyle=colors[role];ctx.lineWidth=(role==='muted'?1:1.8)*strokeScale;
       ctx.setLineDash('dashed' in d&&d.dashed?[4,4]:[]);
       if(d.kind==='line'||d.kind==='arrow'){

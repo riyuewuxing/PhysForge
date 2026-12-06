@@ -1,0 +1,127 @@
+name: V4 C011 fixed Luna integrated product recheck
+on:
+  push:
+    branches: ['cloud/v4-c011-t01-fixed-luna-integration']
+    paths:
+      - 'simulations/em-capacitor-millikan/**'
+      - 'simulations/comp-relativity-quantum-tunneling/**'
+      - 'simulations/modern-photoelectric-compton/**'
+      - 'simulations/comp-rigid-rolling-slip/**'
+      - 'scripts/v4-c011-t01-integrated-*.mjs'
+      - 'scripts/fixed-luna-20261206/c011-integrated-n01.mjs'
+      - '.github/workflows/v4-c011-t01-fixed-luna-integration.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-c011-t01-fixed-luna-integration
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify exact twelve approved product blobs and run targeted regression tests
+        run: |
+          mkdir -p artifacts/c011-integrated
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
+          const approved={"simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts":"138fb1694208ffc38ed838ca59b0877c8ce7db1b","simulations/em-capacitor-millikan/layout.ts":"7a5fdb37735af95bc9d8a41c4e0e5d03f5e8ee51","simulations/em-capacitor-millikan/plugin.ts":"88c3a9d31171ee7e0163f4978533b6b880c30a5e","simulations/comp-relativity-quantum-tunneling/engine.test.ts":"ec4bdd729909d3c9de935bcaacf77465f3ddec00","simulations/comp-relativity-quantum-tunneling/geometry.ts":"d84b387ed98bfb78b39a55399878f13b9be04f88","simulations/comp-relativity-quantum-tunneling/plugin.ts":"a67a372b0d6e24c60f0b70f704454555f5f2fa21","simulations/modern-photoelectric-compton/classroomLabels.test.ts":"73ec059e06a40779c5bf4d31ab4f75c953670748","simulations/modern-photoelectric-compton/plugin.ts":"21281adbc20f8e3d57c6d107c02e432cf9184b3e","simulations/modern-photoelectric-compton/sceneGeometry.ts":"cfec59d7b973c46ddf723376d6c621e488c7fc74","simulations/comp-rigid-rolling-slip/geometry.test.ts":"73bd31bbf332a6fec46532f1668f0a8355478fea","simulations/comp-rigid-rolling-slip/geometry.ts":"b7fb79212c756eda017996f2162c3c9a45cfee3e","simulations/comp-rigid-rolling-slip/plugin.ts":"cdda30a97b7634485cb8037e35421d4efd1da775"};
+          for(const [p,sha] of Object.entries(approved))assert.equal(execFileSync('git',['rev-parse','HEAD:'+p],{encoding:'utf8'}).trim(),sha,p);
+          JS
+          pnpm exec vitest run apps/web/src/presentation/triMode.test.ts apps/web/src/stage/measuredDiagramLane.test.ts apps/web/src/stage/presentationCamera.test.ts simulations/mech-constrained-velocity/engine.test.ts simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts simulations/em-capacitor-millikan/distance-study-presentation.test.ts simulations/em-capacitor-millikan/engine.test.ts simulations/em-capacitor-millikan/parallel-luna-formulas.test.ts simulations/comp-relativity-quantum-tunneling/engine.test.ts simulations/modern-photoelectric-compton/classroomLabels.test.ts simulations/modern-photoelectric-compton/engine.test.ts simulations/comp-rigid-rolling-slip/engine.test.ts simulations/comp-rigid-rolling-slip/geometry.test.ts --reporter=json --outputFile=artifacts/c011-integrated/tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/c011-integrated/tests.json','utf8'));
+          for(const p of ["apps/web/src/presentation/triMode.test.ts","apps/web/src/stage/measuredDiagramLane.test.ts","apps/web/src/stage/presentationCamera.test.ts","simulations/mech-constrained-velocity/engine.test.ts","simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts","simulations/em-capacitor-millikan/distance-study-presentation.test.ts","simulations/em-capacitor-millikan/engine.test.ts","simulations/em-capacitor-millikan/parallel-luna-formulas.test.ts","simulations/comp-relativity-quantum-tunneling/engine.test.ts","simulations/modern-photoelectric-compton/classroomLabels.test.ts","simulations/modern-photoelectric-compton/engine.test.ts","simulations/comp-rigid-rolling-slip/engine.test.ts","simulations/comp-rigid-rolling-slip/geometry.test.ts"]){const t=r.testResults.find(x=>x.name.endsWith('/'+p));assert.ok(t&&t.status==='passed'&&t.assertionResults.length&&t.assertionResults.every(x=>x.status==='passed'),p);console.log(p,t.assertionResults.length);}
+          JS
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify CJK font and prepare actual browser and video probe
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "CJK_FONT_MATCH=$(fc-match -f '%{family}|%{file}' 'sans-serif:lang=zh')" >> "$GITHUB_ENV"
+          if command -v google-chrome >/dev/null; then google-chrome --version; echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"; else pnpm exec playwright install --with-deps chromium; fi
+          pnpm exec playwright install ffmpeg
+          if ! command -v ffprobe >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - name: Recheck shared title on integrated source
+        run: node scripts/v4-c011-t01-portrait-title-audit.mjs
+      - name: Recheck M03 full semantic portrait lane on integrated source
+        if: '!cancelled()'
+        run: node scripts/v4-c011-t01-m03-portrait-audit.mjs
+      - name: Recheck E02 real browser and standalone export
+        if: '!cancelled()'
+        run: node scripts/v4-c011-t01-integrated-e02.mjs
+      - name: Recheck C03 motion, canvas and Story
+        if: '!cancelled()'
+        run: |
+          node scripts/v4-c011-t01-integrated-c03.mjs
+          (cd artifacts/fixed-p02-c03 && sha256sum -c SHA256SUMS)
+      - name: Restore verified N01 exact-base report and images from isolated successful evidence
+        if: '!cancelled()'
+        uses: actions/download-artifact@v4
+        with:
+          name: P03-N01-public-evidence-2807be05d3e0e0cbfe80ff84b6ff1c663a5616fc
+          repository: riyuewuxing/PhysForge
+          run-id: 47608695767
+          github-token: ${{ github.token }}
+          path: artifacts/n01-isolated-evidence
+      - name: Recheck N01 full original paired viewport gates on integrated source
+        if: '!cancelled()'
+        env:
+          PHASE: product
+        run: |
+          mkdir -p artifacts/ui-audit/p03-n01
+          echo 'd64dd37bcfbafccd0f5547ef0e3de9f18727d299e83c9e523c8f85272192b58a  artifacts/n01-isolated-evidence/base-report.json' | sha256sum -c -
+          cp artifacts/n01-isolated-evidence/base-report.json artifacts/n01-isolated-evidence/base-*.png artifacts/ui-audit/p03-n01/
+          node scripts/fixed-luna-20261206/c011-integrated-n01.mjs
+      - name: Export only authorized C01 stocks and repeat isolated physical/render gates
+        if: '!cancelled()'
+        run: |
+          mkdir -p artifacts/p05-c01/native
+          for p in solid-sphere-slip-to-roll bowling-backspin-return four-rigid-bodies-incline-race; do
+            node apps/singlefile-exporter/export.mjs --model=comp-rigid-rolling-slip --preset="$p" --out="$PWD/artifacts/p05-c01/native/$p.html"
+          done
+          for scope in motion views native; do
+            node scripts/v4-c011-t01-integrated-c01.mjs "$scope"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c011-t01-integrated-evidence
+          path: |
+            artifacts/c011-integrated/
+            artifacts/c011-t01-shared-title/
+            artifacts/c011-t01-m03-portrait/
+            artifacts/v4-fixed-p01-e02/
+            artifacts/fixed-p02-c03/
+            artifacts/ui-audit/p03-n01/
+            artifacts/p05-c01/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14

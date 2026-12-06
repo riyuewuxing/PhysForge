@@ -1,0 +1,62 @@
+{
+  "scope": "candidate only; no strict signoff",
+  "parent": "6b0a8a4433677fd947f71b750bc174237539ef8a",
+  "originalFixedBase": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "models": [
+    {
+      "id": "E02",
+      "folder": "em-capacitor-millikan",
+      "source": "219d0c9f3148e56ae2e2dfd29dcfe5e0c090f359",
+      "files": [
+        "closed-voltage-presentation.test.ts",
+        "layout.ts",
+        "plugin.ts"
+      ]
+    },
+    {
+      "id": "C03",
+      "folder": "comp-relativity-quantum-tunneling",
+      "source": "d485dce133828b2373d21a2613d4ffabded1b85d",
+      "files": [
+        "engine.test.ts",
+        "geometry.ts",
+        "plugin.ts"
+      ]
+    },
+    {
+      "id": "N01",
+      "folder": "modern-photoelectric-compton",
+      "source": "2807be05d3e0e0cbfe80ff84b6ff1c663a5616fc",
+      "files": [
+        "classroomLabels.test.ts",
+        "plugin.ts",
+        "sceneGeometry.ts"
+      ]
+    },
+    {
+      "id": "C01",
+      "folder": "comp-rigid-rolling-slip",
+      "source": "d01fb4af1ddba054514182ca4aed9febb6f11694",
+      "files": [
+        "geometry.test.ts",
+        "geometry.ts",
+        "plugin.ts"
+      ]
+    }
+  ],
+  "blobs": {
+    "simulations/em-capacitor-millikan/closed-voltage-presentation.test.ts": "138fb1694208ffc38ed838ca59b0877c8ce7db1b",
+    "simulations/em-capacitor-millikan/layout.ts": "7a5fdb37735af95bc9d8a41c4e0e5d03f5e8ee51",
+    "simulations/em-capacitor-millikan/plugin.ts": "88c3a9d31171ee7e0163f4978533b6b880c30a5e",
+    "simulations/comp-relativity-quantum-tunneling/engine.test.ts": "ec4bdd729909d3c9de935bcaacf77465f3ddec00",
+    "simulations/comp-relativity-quantum-tunneling/geometry.ts": "d84b387ed98bfb78b39a55399878f13b9be04f88",
+    "simulations/comp-relativity-quantum-tunneling/plugin.ts": "a67a372b0d6e24c60f0b70f704454555f5f2fa21",
+    "simulations/modern-photoelectric-compton/classroomLabels.test.ts": "73ec059e06a40779c5bf4d31ab4f75c953670748",
+    "simulations/modern-photoelectric-compton/plugin.ts": "21281adbc20f8e3d57c6d107c02e432cf9184b3e",
+    "simulations/modern-photoelectric-compton/sceneGeometry.ts": "cfec59d7b973c46ddf723376d6c621e488c7fc74",
+    "simulations/comp-rigid-rolling-slip/geometry.test.ts": "73bd31bbf332a6fec46532f1668f0a8355478fea",
+    "simulations/comp-rigid-rolling-slip/geometry.ts": "b7fb79212c756eda017996f2162c3c9a45cfee3e",
+    "simulations/comp-rigid-rolling-slip/plugin.ts": "cdda30a97b7634485cb8037e35421d4efd1da775"
+  },
+  "auditAdaptations": "E02/N01 branch metadata only; C01 exact blob and owned-directory delta guard replaces isolation-only diff guard; original numerical/visual checks retained; N01 base report reused after independent SHA verification."
+}

@@ -1,5 +1,7 @@
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
+import type { Viewport } from '@physforge/sim-sdk';
+import { relativityBounds, relativityItems } from './geometry.js';
 import { compRelativityQuantumTunnelingPlugin } from './plugin.js';
 import { relativityQuantumPresets } from './presets.js';
 import {
@@ -48,6 +50,52 @@ describe('comp-relativity-quantum-tunneling invariants (C03)', () => {
     const p = getPreset(2);
     const st = createInitialState(p);
     expect(stepRelativityQuantum(st, p, 0).nextState.t).toBe(0);
+  });
+});
+
+describe('C03 compact presentation regression',()=>{
+  const phone:Viewport={width:390,height:844,dpr:2,scale:1,offsetX:0,offsetY:0,theme:'chalkboard'};
+  const texts=(p:RelativityQuantumParams,s:ReturnType<typeof createInitialState>,v?:Viewport)=>
+    relativityItems(s,p,v).flatMap(i=>i.primitive.kind==='text'?[i.primitive]:[]);
+  it('reflows the two TDSE teaching captions and retains every axis tick/value on phone',()=>{
+    for(const index of [0,1]){
+      const p=getPreset(index),s=createInitialState(p),phoneLabels=texts(p,s,phone),desktopLabels=texts(p,s);
+      const phoneTicks=phoneLabels.filter(q=>q.x< -3.65).map(q=>q.text);
+      const desktopTicks=desktopLabels.filter(q=>q.x< -3.65).map(q=>q.text);
+      expect(phoneTicks).toEqual(desktopTicks);
+      const words=phoneLabels.map(q=>q.text);
+      expect(words).toContain('一维含时薛定谔演化');
+      expect(words).toContain('512 节点 · ℏ=m=1（约化单位）');
+      expect(words.some(x=>x.startsWith('中心 E₀='))).toBe(true);
+      expect(words.some(x=>x.startsWith('σ='))).toBe(true);
+      expect(words.some(x=>x.startsWith('右区 '))).toBe(true);
+      expect(words.some(x=>x.startsWith('边缘占据历史峰值 '))).toBe(true);
+      const bounds=relativityBounds(p,phone),desktop=relativityBounds(p);
+      expect(bounds.minX).toBeLessThan(desktop.minX);
+      expect(bounds.minY).toBeLessThan(desktop.minY);
+      const noteYs=phoneLabels.filter(q=>q.y<=-2.1).map(q=>q.y);
+      for(let i=1;i<noteYs.length;i++)expect(noteYs[i-1]!-noteYs[i]!).toBeGreaterThanOrEqual(.43);
+    }
+  });
+  it('stacks the phone proper-time panel without changing the Lorentz geometry or its static status',()=>{
+    const p=getPreset(2),s=createInitialState(p),phoneLabels=texts(p,s,phone),desktopLabels=texts(p,s);
+    const phrases=['理想折返 · 同出发与重逢事件','留守（实线） 远行（虚线）',
+      '瞬时反向，忽略加速段；c=1 约化单位','每段惯性运动长度/时间单位相同',
+      '两条世界线比较的是相同出发/重逢事件'];
+    for(const phrase of phrases)expect(phoneLabels.some(q=>q.text===phrase)).toBe(true);
+    expect(phoneLabels.map(q=>q.text)).toContain(desktopLabels.find(q=>q.text.startsWith('E=('))?.text);
+    const bounds=relativityBounds(p,phone);
+    expect(bounds.minY).toBeLessThan(-8);
+    expect(bounds.maxX).toBeLessThan(1);
+    const semantics=compRelativityQuantumTunnelingPlugin.timeSemantics;
+    expect(typeof semantics==='function'?semantics(p):semantics).toBe('static-analytic');
+    expect(stepRelativityQuantum(s,p,2).nextState.t).toBe(0);
+  });
+  it('keeps the normal desktop bounds and complete desktop captions unchanged',()=>{
+    const p=getPreset(2),s=createInitialState(p),labels=texts(p,s),b=relativityBounds(p);
+    expect(b).toEqual({minX:-4.55,minY:-2.66,maxX:4.55,maxY:2.66});
+    expect(labels.some(q=>q.text==='理想折返 · 同出发与重逢事件'&&q.x===2.44&&q.y===2.46)).toBe(true);
+    expect(labels.some(q=>q.text==='两条世界线比较的是相同出发/重逢事件'&&q.y===-2.30)).toBe(true);
   });
 });
 

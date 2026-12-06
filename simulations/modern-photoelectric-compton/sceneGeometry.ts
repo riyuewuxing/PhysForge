@@ -4,6 +4,25 @@ import {H_OVER_E,computePhotocurrentMa,solvePhotoelectric,type ComptonSolution,t
 type Tone='ink'|'grid'|'beam'|'cathode'|'anode'|'electron'|'current'|'reference'|'active'|'incident'|'scattered'|'recoil'|'alert';
 export interface QuantumMark {primitive:DiagramPrimitive;tone:Tone;layer:'apparatus'|'characteristic';textSlot?:AnchoredDiagramTextSlot}
 export { QUANTUM_BOUNDS } from './sceneBounds.js';
+
+/**
+ * N01 teaching ink is screen-space information, not a world-length scale.
+ * A conservative canvas-density ramp keeps 1280/compact and phone canvases
+ * unchanged while making dense apparatus and vector labels readable on UHD
+ * classroom canvases. Inputs are the renderer's CSS-pixel canvas dimensions;
+ * device-pixel ratio is intentionally not part of this contract.
+ */
+export function n01TeachingMarkScale(cssWidth:number,cssHeight:number):number{
+ if(!Number.isFinite(cssWidth)||!Number.isFinite(cssHeight)||cssWidth<=0||cssHeight<=0)return 1;
+ const density=Math.min(cssWidth/1600,cssHeight/850);
+ return 1+Math.min(.92,Math.max(0,(density-1)*.8));
+}
+
+/** Preserve the legacy compact fallback, then scale the canvas-only teaching labels. */
+export function n01TeachingLabelFontPx(cssWidth:number,cssHeight:number,pixelsPerMeter:number):number{
+ if(!Number.isFinite(pixelsPerMeter)||pixelsPerMeter<95)return 10;
+ return Math.round(12*n01TeachingMarkScale(cssWidth,cssHeight));
+}
 export const IV_PLOT={x:.18,y:.26,width:2.06,height:.98,uMin:-7,uMax:6,iMax:7.5};
 export const EK_PLOT={x:.18,y:-1.58,width:2.06,height:.91,fMax:16,kMax:6};
 export const graphX=(u:number)=>IV_PLOT.x+(u-IV_PLOT.uMin)/(IV_PLOT.uMax-IV_PLOT.uMin)*IV_PLOT.width;
