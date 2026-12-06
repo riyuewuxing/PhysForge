@@ -98,6 +98,13 @@ try{
   for(const [model,ids] of Object.entries(assigned)){
     await phone.goto(origin+'/PhysForge/?model='+model,{waitUntil:'networkidle'});
     await phone.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,model);
+    const phonePicker=phone.getByTestId('preset-select');
+    if(await phonePicker.count()===0){
+      await phone.getByTestId('btn-tools-menu').click();
+      await phone.getByTestId('tools-menu').waitFor({state:'visible'});
+      await phone.getByTestId('btn-tools-parameter-panel').click();
+      await phonePicker.waitFor({state:'visible',timeout:10000});
+    }
     for(const id of ids){
       await phone.waitForFunction(id=>[...document.querySelectorAll('[data-testid="preset-select"] option')].some(o=>o.value===id),id,{timeout:10000});
       await selectPreset(phone,id,true);
