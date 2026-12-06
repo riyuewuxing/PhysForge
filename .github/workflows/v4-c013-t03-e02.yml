@@ -1,7 +1,7 @@
 name: V4 C013 T03 E02 stock Story camera fit
 on:
   push:
-    branches: ['cloud/v4-c013-t03-e02-fall-readouts']
+    branches: ['cloud/v4-c013-t03-e02-story-fit']
     paths: ['.github/workflows/v4-c013-t03-e02.yml','scripts/v4-c013-t03-e02.mjs','apps/web/src/components/SimulationStage.tsx']
 permissions:
   contents: read
