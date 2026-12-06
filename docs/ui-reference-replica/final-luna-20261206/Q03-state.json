@@ -4,19 +4,36 @@
   "task_id": "PF-V4-FINAL-Q03-20261206",
   "branch": "assist/v4-final-20261206-q03",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:16:21Z",
+  "updated_at_utc": "2026-12-06T05:32:29Z",
   "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
-  "last_evidence": [],
+  "last_evidence": [
+    {
+      "run_id": 47612843480,
+      "workflow_source": "577dcfe1fe6883f70c01458ea3918a71df519475",
+      "artifact_id": 15972450806,
+      "artifact_zip_sha256": "dcbe4f7871f7587c1eb48830bfd8a4a8a316ea00a5728a12edbf7ed09dbeb01e",
+      "note": "B1 3-row timeline PASS; E10 initial test stopped on whole-domain bounds although finite-solenoid active body-mode bounds require separate interpretation; 2 E10 cases captured."
+    },
+    {
+      "run_id": 47613250212,
+      "workflow_source": "de6d1b28ab2a697995cc22355d2d6378dc6d267a",
+      "artifact_id": 15972735218,
+      "artifact_zip_sha256": "c87f1ffb9dd219e935220ac854e8d9cd81b51d9b63b2b724ff5d512d7fd8391b",
+      "note": "B1 3-row timeline PASS; finite-solenoid body envelope fits, but 2 full-domain rendered-field points overlap an overlay safe region; hold retained, other E10 rows not yet reached."
+    }
+  ],
   "completed": [
-    "Verified repository visibility=public and exact product base SHA.",
-    "Confirmed the assigned branch did not exist, then created it exactly at the pinned product base."
+    "Verified repository is public and exact product base is 5bcb02b5e8deba05eeeb9695e6283d8534f5cabc; isolated branch remains rooted there with no product/source changes.",
+    "Public ubuntu-latest workflow has passed source/path guard, focused model-local tests (all 4 files discovered/nonzero assertions), typecheck, exact build and dist provenance.",
+    "Both public-runner attempts passed the three B1 continuous rendered timeline/event endpoint audits.",
+    "Finite-solenoid E10 active body-mode projected envelope was separated from whole-domain envelope; body fits, while whole-domain overlay-overlap count 2 is preserved as a genuine HOLD pending full-row evidence and root/shared-stage adjudication."
   ],
   "remaining": [
-    "Run real continuous-time browser evidence for B1 halfspace-rotating-circles, circle-scaling-circles, and misconception-lorentz-work.",
-    "Run real WebGL browser verification for all nine E10 assigned presets, including view bounds, legend visibility, camera changes, zero field, and sign controls.",
-    "Produce the exact 14-row A-G matrix, evidence report/hashes, and a final verified STOPPED state with any real holds."
+    "Finish all nine E10 rows without waiving any remaining true renderer/view/legend holds.",
+    "Complete the 14-row A-G matrix and evidence handoff with exact source/run/artifact/member hashes.",
+    "Record final STOPPED state only after the current public Actions run and evidence readback."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Build a Q03-only audit workflow on GitHub Actions ubuntu-latest using exact source SHA; do not touch shared 3D infrastructure or frozen strict ledger."
+  "next_action": "Monitor public run 47613537522: it is configured to retain all E10 row results/partial report and run export/SVG/file:// evidence despite a real E10 hold; do not touch shared 3D stage, engine, presets, strict ledger, main, or releases."
 }
