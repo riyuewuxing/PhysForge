@@ -4,9 +4,9 @@
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:21:33Z",
+  "updated_at_utc": "2026-12-06T04:24:16Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "04028f6e39249e18118d24a981db473147b3d7a7",
+  "latest_product_sha": "b4bbf02f1bfff8d8c9c5ede46c163610efbe5a7c",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -114,6 +114,20 @@
       "build": "NOT_RUN",
       "browser": "NOT_RUN",
       "failure_type": "implementation placement error; no product/physics conclusion"
+    },
+    {
+      "kind": "exact_source_phone_race_icon_visibility_check",
+      "run": 47607862756,
+      "source_sha": "b4bbf02f1bfff8d8c9c5ede46c163610efbe5a7c",
+      "artifact_id": 15970196286,
+      "artifact_zip_sha256": "eb9fb6df0f27fe48bf6eec93dc19489d8b3b12490dfc41f65f2ea31d8ae1949f",
+      "targeted_tests": "2 files, all passed",
+      "web_typecheck": "PASS",
+      "build": "PASS with VITE_BASE_PATH=/PhysForge/",
+      "motion": "3/3 direct stocks and sampled-state analytic oracles PASS",
+      "views": "8/9 rows PASS; phone race passes text glyph bounds/overlap, fails the existing minimum visible body icon threshold (4 circles measured 5.88 CSS px; required >=8)",
+      "shared_hold": "Phone presentation title 335px > 134px available on phone sphere row; Sol-owned shared host",
+      "stop_status": "not complete"
     }
   ],
   "completed": [
@@ -125,15 +139,16 @@
     "Fourth exact-source public run passed targeted tests, typecheck, Pages-base build, CJK font check, three scoped exports, and all three direct/motion oracles; browser glyph-box readback found a phone-only overlap in race rows, so the task remains open.",
     "Fifth exact-source public run confirmed that the vertical gaps and inter-lane label separation cleared the earlier phone collision set; it surfaced a bounded 2.46px left-canvas overflow on two μ/a labels, so spacing is being adjusted slightly inward.",
     "Sixth exact-source public run cleared all phone race text overlaps and reduced the measured canvas overflow from 2.46px to 1.21px; remaining correction is a small symmetric inward text-card inset, not track or physics geometry.",
-    "A direct regression run caught the label-inset declaration in the wrong function before typecheck/build/browser; this local code placement error is corrected in the next commit and is preserved as a failed attempt."
+    "A direct regression run caught the label-inset declaration in the wrong function before typecheck/build/browser; this local code placement error is corrected in the next commit and is preserved as a failed attempt.",
+    "Seventh exact-source public run verified the inward text inset: no phone race text collision or out-of-bounds remained; it exposed that the four common race icons measure only 5.88 CSS px on phone, below the unchanged 8px visual gate. The gate is not relaxed; common schematic icon radius is being increased."
   ],
   "remaining": [
-    "Run the targeted test/build/browser set after moving labelX into rollingItems, preserving the lane-center and row-gap fixes.",
-    "For only three allowed C01 stocks, verify actual mobile glyph bounding boxes fully inside canvas and nonoverlapping; verify continuous animation/direct analytic readbacks, pause/step/reset, SVG, and offline file://.",
-    "Keep the 335px versus 134px phone title as a Sol-owned shared-shell HOLD; no shared changes.",
-    "Do not claim strict acceptance."
+    "Enlarge all four identical display-only race icons enough to satisfy ≥8 CSS px at phone scale; preserve shared equal-radius representation, parameter/system physics, motion and phone/desktop geometry.",
+    "Rerun targeted tests, typecheck, exact-source Pages build, all three scoped C01 stocks, view/motion states, SVG and actual offline file://; require no canvas text overflow/overlap and visible circles ≥8px.",
+    "Retain separate Sol-owned title overflow HOLD; no shared shell changes.",
+    "No strict signoff or formal ledger update."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Fix the labelX declaration scope in geometry.ts, rerun tests/typecheck/public build and the three C01 browser/offline routes, then update the STOPPED handoff only after the phone race is clear."
+  "next_action": "Raise common schematic icon radius from the current 5.88px measured phone size to safely above the 8px threshold, then run the complete fixed-C01 exact-source workflow."
 }

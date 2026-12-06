@@ -10,8 +10,8 @@ const fmt=(n:number,d=2)=>Number(n.toFixed(d)).toString();
 export const SPEED_SCALE=.030;
 export const V_LANE=1.24,W_LANE=.91,U_LANE=.58;
 const RACE_COLUMN_X=1.35;
-const RACE_ICON_MIN=.14;
-const RACE_ICON_SCALE=1.18;
+const RACE_ICON_MIN=.25;
+const RACE_ICON_SCALE=1.67;
 export const SHAPES:readonly RigidBodyShape[]=['solid-sphere','solid-cylinder','hollow-sphere','thin-ring'];
 const names:Record<RigidBodyShape,string>={'solid-sphere':'实心球','solid-cylinder':'实心圆柱','hollow-sphere':'空心薄球壳','thin-ring':'薄圆环'};
 
@@ -30,7 +30,7 @@ export function rollingScene(s:RigidRollingState,p:RigidRollingParams){
     const dist=s.inclinePositions[shape],along=-L+2*L*dist/raceExtent;
     const contact=pt(base.x+along*tangent.x,base.y+along*tangent.y);
     // All four icons use the same schematic radius; this is intentionally not the physical body's R.
-    const radius=Math.min(.22,Math.max(RACE_ICON_MIN,R*RACE_ICON_SCALE));
+    const radius=Math.min(.30,Math.max(RACE_ICON_MIN,R*RACE_ICON_SCALE));
     return {shape,contact,center:pt(contact.x+radius*normal.x,contact.y+radius*normal.y),
       radius,angle:-dist/R,trackStart:pt(base.x-L*tangent.x,base.y-L*tangent.y),trackEnd:pt(base.x+L*tangent.x,base.y+L*tangent.y),
       distance:dist,velocity:CLASSROOM_GRAVITY*Math.sin(theta)*s.t/(1+c)};

@@ -16,7 +16,7 @@ describe('C01 race presentation geometry', () => {
     const scene = rollingScene(state, p);
 
     expect(scene.bodies).toHaveLength(4);
-    const expectedRadius = Math.min(0.22, Math.max(0.14, p.radiusM * 1.18));
+    const expectedRadius = Math.min(0.30, Math.max(0.25, p.radiusM * 1.67));
     for (const body of scene.bodies) {
       expect(body.radius).toBeCloseTo(expectedRadius, 12);
       expect(body.shape).toBeDefined();
