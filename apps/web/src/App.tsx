@@ -206,7 +206,7 @@ const ClassroomApp: React.FC = () => {
   };
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
-  const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium', 'mech-constrained-velocity'].includes(plugin.meta.id);
+  const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium', 'mech-constrained-velocity', 'mech-collision-recoil'].includes(plugin.meta.id);
   const portraitGeneratorLayout = portraitViewport && plugin.meta.id === 'em-ac-generator-rms';
   const portraitTransformerLayout = portraitViewport && plugin.meta.id === 'em-transformer-grid';
   // The narrow induction/vortex presentation needs a full-width stage, not a right-side formula overlay.
