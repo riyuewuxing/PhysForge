@@ -59,10 +59,10 @@ try{
     await play.click();await syncPaused();
     const final=await read(),trace=await stopTrace();
     assert.ok(trace.length>=Math.floor(duration*20),id+' trace samples '+trace.length);
-    await page.screenshot({path:out+'/'+id+'-late-1280x720.png'});
+    photos[id+'-late-1280x720.png']=digest(await page.screenshot({path:out+'/'+id+'-late-1280x720.png'}));
     await page.getByTestId('btn-fullscreen-speech').click();
     await page.getByTestId('fullscreen-controls').waitFor({state:'visible'});
-    await page.screenshot({path:out+'/'+id+'-late-classroom-1280x720.png'});
+    photos[id+'-late-classroom-1280x720.png']=digest(await page.screenshot({path:out+'/'+id+'-late-classroom-1280x720.png'}));
     await page.getByTestId('btn-exit-fullscreen-speech').click();
     return {final,trace};
   };
