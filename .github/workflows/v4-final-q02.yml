@@ -6,6 +6,7 @@ on:
       - '.github/workflows/v4-final-q02.yml'
       - 'simulations/em-eddy-vortex-field/q02-final.test.ts'
       - 'simulations/em-wireframe-rotation/q02-final.test.ts'
+      - 'simulations/em-wireframe-rotation/plugin.ts'
       - 'scripts/requalification-q02-*.mjs'
 permissions:
   contents: read
