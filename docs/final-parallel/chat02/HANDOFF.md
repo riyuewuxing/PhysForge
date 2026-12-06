@@ -4,29 +4,6 @@
 - N01/N02：上一候选198b8a0e的三尺寸风险矩阵42/42，S01动态分镜12/12；232张截图哈希；本批N01/N02手机14/14记录、在线控制12/12，实际Rutherford 3秒完整时间线及晚态SVG，桌面/手机离线真实用例通过。旧FHD/QHD/UHD实际N01最小PPM184.598/256.334/399.573均>142.857新偏移触发阈值，旧大屏取景证据可以按差异复用，不重复跑。N02 portrait guard只针对宽<=500高>=300且高>=.85宽。仍需逐预设原图/物理锚点与A–G严格核销，不能直接将 scoped PASS 计为 strict。
 - S01：6尺寸风险18/18，原生初/晚6/6，手机独立停靠修复，手机/HD原厂动态Story双主题、退出恢复实际通过；独立oracle和离线6条事件保存。在线所有必要图层、相机、实际拖动/单步仍待明确绑定。
 - C01五、C02四、R01三、R02三、S03两、S02六的定向物理审计已有成功证据；S03仅两民用预设。R03先修TDSE和Lorentz式子后仍出现lorentz-twin宽260>218，已按等价微分积分两行修正 b8f3b4a39ca991f88fb142fd519ea53de991b06c；不能提前宣布复验通过。
-- 当前 0/41 strict HOLD；38行有关联成功的本施工线定向物理证据（不是逐行A-G签收）；R03三行部分通过待修复复验。其余26行视觉及原生和离线主要缺口正在采证。已启动公开仓 run47677015183（六尺寸双主题工作台/直讲、原生初态、R03修复复验），run47677189831（七组真实文件桌面/手机）；查询状态如下：
-- build: completed/success
-- visual (uhd): in_progress/pending
-- visual (fhd): in_progress/pending
-- visual (compact): completed/success
-- visual (phone): in_progress/pending
-- visual (native-c01): completed/success
-- visual (native-r03): completed/success
-- visual (native-r01): completed/success
-- visual (qhd): in_progress/pending
-- visual (native-c02): completed/success
-- visual (native-r02): completed/success
-- visual (native-s03): completed/success
-- visual (native-s02): completed/success
-- visual (r03-repair): completed/success
-- visual (hd): in_progress/pending
-- offline (s03): completed/success
-- offline (r01): completed/success
-- offline (r02): in_progress/pending
-- offline (c01): completed/success
-- offline (c02): completed/success
-- offline (r03): in_progress/pending
-- offline (s02): completed/success
-- 下一个可执行步骤：收取当前两运行的真实产物，校验ZIP与报告SHA、读红项；定位模型特定实际遮挡/公式/原生标签/离线状态问题，修复并复验。补适用Story、晚态SVG、真实F交互；原图复核及逐条独立科学验收后才签A–G。不要重复已有证据；红历史保留。先核销 N01/N02 和 S01 15项中已足证的单元，再其余26项。审计脚本与产品改动分离，集成仅按最小差异合并，禁止替其他会话签收。
-- 当前仅公开仓Actions，未使用私库、local MCP、用户设备、main、部署、强推、跨会话合并或新Luna；会话一状态未重新观测。无 Chat 后台施工；公开仓 Actions 是已启动的独立CI，等待下一次实际观测。有效工时未采样，不虚构。
-- 本轮已知证据持久化 1630eae9cc2afb5f1e0a6ca8cf9228c66c412841；本交接随后提交。运行产物保留14天，需及时归档。
+- 41/41 行均有关联的本施工线定向物理成功证据，0/41严格签收。R03 双生子公式修复 b8f3b4a3 已通过 run47677015183；余26六尺寸双主题工作台/直讲共156行624图、初态原生26、真实file桌面/手机52行全部完成采证，15/15、7/7 jobs成功（采证非严格验收）。22证据ZIP CRC与摘要、853报告成员SHA核对通过。25视觉风险行存在明确遮挡/裁切：C01五项，C02 harmonic phone，R02 chaos phone，R03 Minkowski phone；26原生图均有12–14px标签需审，动态晚态/适用Story/在线F尚未闭合。S03仅民用两个预设。
+- 已提交B1图例避让实修572f4942bc9c8d5594f99195c6fb20be602e7a52，精确候选e941da448e1569ae1422ba735ecb4eb9f20640da，公开仓run47677895313待复验。先收取它，确认C01真实HUD与物理轨迹同帧，再定向修C02/R02/R03手机、原生可读性和晚态导出、适用Story及F；逐预设核销，禁止直接签收自动采证。N01/N02/S01旧证据按最小影响和依赖闭包复用。所有已知红证据与源/运行/哈希见 t03-receipt.json、REGRESSIONS.md。
+- 当前仅公开仓Actions，无私库、local MCP、用户设备、main、部署、强推、跨会话合并或新Luna。会话一状态未重新观测。无 Chat 后台施工；已提交的公开CI为独立运行。有效工时未采样，不虚构。Turn 3仍未收尾。
