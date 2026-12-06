@@ -3,15 +3,65 @@
   "agent": "Q04-worker",
   "branch": "assist/v4-final-20261206-q04",
   "task_id": "PF-V4-FIXED-BATCH-02-Q04",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:17:49Z",
-  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
-  "last_evidence": [],
-  "completed": [],
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T06:24:47Z",
+  "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "latest_product_sha": "9a580568b0c077dd44320415840ec0b5fb8fd242",
+  "last_evidence": [
+    {
+      "kind": "public_github_actions",
+      "run_id": 47617435898,
+      "artifact_id": 15974365955,
+      "artifact_sha256": "df6f1c88ee04b965a0fa7098bbd31a528848e34d1679b184690bf69e11f97159",
+      "artifact_url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47617435898/artifacts/15974365955",
+      "source_commit": "9a580568b0c077dd44320415840ec0b5fb8fd242",
+      "conclusion": "success",
+      "screenshot_png_count": 59
+    },
+    {
+      "kind": "q04_direct_tests",
+      "discovered_files": 8,
+      "assertions": 70,
+      "status": "all_passed"
+    },
+    {
+      "kind": "typecheck",
+      "q04_error_count": 0,
+      "repository_baseline_errors": 29,
+      "baseline_error_paths": [
+        "simulations/comp-rigid-rolling-slip/geometry.test.ts",
+        "simulations/modern-photoelectric-compton/engine.test.ts",
+        "simulations/wave-2d-ripple-fdtd/presentation.test.ts"
+      ]
+    },
+    {
+      "kind": "build_provenance",
+      "product_base": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+      "source_commit": "9a580568b0c077dd44320415840ec0b5fb8fd242",
+      "dist_sha256": "4d1529026e60997da23a590e6eb80b330a2a8531345f4ed44d91b9593d27b2d5",
+      "index_sha256": "152753a9fcfb02a11bd1212abb8287a52407b06a341e7469bf473e00561bfcac",
+      "entry": "index-8BqpIm5P.js",
+      "entry_sha256": "56f09d4586a1a9e8858921ceaad8bbc18475a31a81714f57f5a2860b9633fa43",
+      "entry_gzip_bytes": 183506,
+      "files": 651
+    }
+  ],
+  "completed": [
+    "Read fixed-batch Q04 task at bd892637dd08478aad3342d5dda9a44a50481a45 and the required contract/ledger/handoff docs at frozen SHA 848ab0c1949b7070136aa2d3128ef063e465d0c1.",
+    "Handled exactly 14 preset rows across builder-custom-ode-lab (4), comp-chaos-normal-coriolis (3), and thermo-cycles-kinetic-md (7); no other models.",
+    "Reused frozen focused A oracles from B5 run 47144603602/artifact 15746121863, F11 run 47075610061/artifact 15704227645, and T02 run 47091081071/artifact 15710798604.",
+    "Added Q04-only direct tests and a public standard-runner audit; 8 discovered files / 70 assertions passed on exact source 9a580568b0c077dd44320415840ec0b5fb8fd242.",
+    "Final browser run had no Q04_F11_AUDIT_HOLD, no browser/console errors, no external requests; file:// smoke passed for B5/F11/T02; all 14 presets selected; 59 screenshot PNGs recorded with member SHA-256.",
+    "Resolved F11 model-local formula overflows by shortening the double-pendulum angle/coupling definitions and the normal-mode anti-frequency formula; final live formula audit passed.",
+    "Only allowlisted Q04 files changed; no shared engine/presets, strict ledger, main, merge, release, private repo, local machine, or credentials were touched."
+  ],
   "remaining": [
-    "14 Q04 presets across builder-custom-ode-lab, comp-chaos-normal-coriolis, thermo-cycles-kinetic-md; model-local A-G review, direct tests, current-source public-runner browser evidence, unique Q04 audit/receipt"
+    "B is not strict-signed: independent human review of full-resolution original screenshots is still required. Current capture is mainly 1440x900 with one representative 390x844 DPR2 screen per model family; required cross-size 1024x571/1280x720/1920x1080/2560x1440/3840x2160 and both-theme coverage is incomplete.",
+    "Dynamic samples are reported precisely in Q04-ag-matrix.tsv; some ODE/F11 samples are shorter than a full cycle and remain partial while historical A oracles are reused.",
+    "Full repository pnpm typecheck still reports 29 baseline errors outside Q04; q04ErrorCount is 0. Do not repair unrelated model files under this assignment.",
+    "Strict ledger update, integration/merge, and final acceptance remain with the authorized parent/Sol; Q04 STOPPED does not mean strict visual acceptance."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Add Q04-only audit/test harness and run the authorized public standard runner; preserve baseline product scope."
+  "stop_reason": "Stopped the fixed Q04 worker package after the latest scoped source passed its authorized public-runner tests/build/browser audit. The independent human visual review and strict acceptance gate remain outstanding, so the package is not reported fully complete or strict-signed.",
+  "next_action": "Root/Sol should inspect the artifact's actual original screenshots against the required viewport/theme risk matrix, resolve any visual defects only within authorized ownership, and keep the strict ledger unchanged until its separate signoff."
 }
