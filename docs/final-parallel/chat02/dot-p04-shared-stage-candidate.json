@@ -1,0 +1,185 @@
+{
+  "status": "CANDIDATE_UNTESTED_IN_REAL_BROWSER",
+  "base": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "publicRun": 47688482781,
+  "originalFailedProduct": "8852a3bf0095e6b59c8e0e036f1107c37e8c083c",
+  "artifacts": [
+    16004272401,
+    16003503101
+  ],
+  "archiveSha256": [
+    "65030f817c9694810fea19b71880b0fe16401c45cb504d2b9d3035b1ba6606c8",
+    "4b6223a2360988606294a5888319e04bc8684ba002bb00455f2ee0e8776f1605"
+  ],
+  "aggregate": {
+    "verifiedPhonePng": 36,
+    "flaggedPhonePng": 28,
+    "glyphPairFlags": 152,
+    "strictAdded": 0
+  },
+  "rows": [
+    {
+      "case": "tdse-sub-barrier-tunneling",
+      "status": "HOLD_OBSERVED",
+      "checkedPng": 6,
+      "flaggedPng": 6,
+      "issues": {
+        "actual-glyph-pair": 36
+      },
+      "worstFrame": "tdse-sub-barrier-tunneling--chalkboard-story.png",
+      "topPairs": [
+        [
+          "一维含时薛定谔演化",
+          "512 节点 · ℏ=m=1（约化单位）"
+        ],
+        [
+          "512 节点 · ℏ=m=1（约化单位）",
+          "概率密度 |ψ|²（独立纵轴）"
+        ],
+        [
+          "0",
+          "0.3872"
+        ],
+        [
+          "0.3872",
+          "0"
+        ]
+      ]
+    },
+    {
+      "case": "tdse-double-barrier-resonance",
+      "status": "HOLD_OBSERVED",
+      "checkedPng": 6,
+      "flaggedPng": 6,
+      "issues": {
+        "actual-glyph-pair": 30
+      },
+      "worstFrame": "tdse-double-barrier-resonance--chalkboard-story.png",
+      "topPairs": [
+        [
+          "一维含时薛定谔演化",
+          "512 节点 · ℏ=m=1（约化单位）"
+        ],
+        [
+          "512 节点 · ℏ=m=1（约化单位）",
+          "概率密度 |ψ|²（独立纵轴）"
+        ],
+        [
+          "0",
+          "0.3872"
+        ],
+        [
+          "0.3872",
+          "0"
+        ]
+      ]
+    },
+    {
+      "case": "minkowski-lorentz-twins",
+      "status": "HOLD_OBSERVED",
+      "checkedPng": 6,
+      "flaggedPng": 6,
+      "issues": {
+        "actual-glyph-pair": 42
+      },
+      "worstFrame": "minkowski-lorentz-twins--chalkboard-story.png",
+      "topPairs": [
+        [
+          "闵可夫斯基图 · x 与 ct 等比例",
+          "理想折返 · 同出发与重逢事件"
+        ],
+        [
+          "理想折返 · 同出发与重逢事件",
+          "ct"
+        ],
+        [
+          "理想折返 · 同出发与重逢事件",
+          "ct′"
+        ],
+        [
+          "ct",
+          "ct′"
+        ]
+      ]
+    },
+    {
+      "case": "chaos-double-pendulum",
+      "status": "HOLD_OBSERVED",
+      "checkedPng": 6,
+      "flaggedPng": 6,
+      "issues": {
+        "actual-glyph-pair": 38
+      },
+      "worstFrame": "chaos-double-pendulum--chalkboard-story.png",
+      "topPairs": [
+        [
+          "双摆 · 绝对角相对铅直向下 · 相邻初角差 10⁻⁴ rad",
+          "主摆实线 · 邻近摆虚线"
+        ],
+        [
+          "庞加莱截面 θ₁=2πk，ω₁>0",
+          "1"
+        ],
+        [
+          "庞加莱截面 θ₁=2πk，ω₁>0",
+          "ω₂ / rad·s⁻¹"
+        ],
+        [
+          "庞加莱截面 θ₁=2πk，ω₁>0",
+          "θ₂=135.0°"
+        ]
+      ]
+    },
+    {
+      "case": "coupled-normal-modes-beat",
+      "status": "HOLD_OBSERVED",
+      "checkedPng": 6,
+      "flaggedPng": 2,
+      "issues": {
+        "actual-glyph-pair": 2
+      },
+      "worstFrame": "coupled-normal-modes-beat--chalkboard-story.png",
+      "topPairs": [
+        [
+          "K=0 J · U墙=8 J · U耦合=3.2 J",
+          "E同相=4 J · E反相=7.2 J · E总=11.2 J"
+        ]
+      ]
+    },
+    {
+      "case": "coriolis-rotating-disk",
+      "status": "HOLD_OBSERVED",
+      "checkedPng": 6,
+      "flaggedPng": 2,
+      "issues": {
+        "actual-glyph-pair": 4
+      },
+      "worstFrame": "coriolis-rotating-disk--chalkboard-story.png",
+      "topPairs": [
+        [
+          "r=0 m",
+          "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m"
+        ],
+        [
+          "r=0 m",
+          "同一长度比例 · 参考圆半径 1 m · 双系位置偏差 0.00e+0 m"
+        ]
+      ]
+    }
+  ],
+  "manuallyViewedOriginals": [
+    "tdse-sub-barrier-tunneling--chalkboard-story.png",
+    "minkowski-lorentz-twins--chalkboard-story.png",
+    "chaos-double-pendulum--chalkboard-story.png"
+  ],
+  "candidate": "Separate measured camera lane only for generated portrait R02/R03 2D Story, with authored/manual/tween/replay/drag guards. Model paint spacing belongs to the isolated P04 worker.",
+  "checks": {
+    "typescript59ParseDiagnostics": 0,
+    "syntheticStockGuardCases": 19,
+    "realBrowser": "NOT_RUN",
+    "dynamicControls": "NOT_RUN",
+    "native": "NOT_RUN",
+    "offline": "NOT_RUN"
+  },
+  "workflow": "Read static public-workflow trigger metadata for this branch: none matching push/create. No new Actions."
+}
