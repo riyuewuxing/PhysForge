@@ -227,6 +227,7 @@ async function dragOneControl(page,row,origin){
   const slider=page.getByTestId('param-slider-'+key);
   if(!await slider.isVisible()&&(await summary.getAttribute('open'))===null)await summary.locator('summary').click();
   await slider.waitFor({state:'visible'});
+  await slider.scrollIntoViewIfNeeded();
   const spec=await slider.evaluate(el=>({value:Number(el.value),min:Number(el.min),max:Number(el.max),box:(()=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};})()}));
   const target=spec.value===spec.min?spec.max:spec.min;
   const ratio=(target-spec.min)/(spec.max-spec.min);
@@ -234,9 +235,16 @@ async function dragOneControl(page,row,origin){
   const x1=spec.box.x+8+(spec.box.width-16)*ratio;
   const y=spec.box.y+spec.box.height/2;
   await page.mouse.move(x0,y);await page.mouse.down();await page.mouse.move(x1,y,{steps:8});await page.mouse.up();
-  await page.waitForFunction(([attr,k,old])=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[attr]||'null');return s&&s[k]!==old;},[attrOf(row.model),key,before[key]]);
+  try{
+    await page.waitForFunction(([attr,k,old])=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[attr]||'null');return s&&s[k]!==old;},[attrOf(row.model),key,before[key]]);
+  }catch(error){
+    const diagnostic={row:keyOf(row),key,before:before[key],after:await readState(page,row.model),
+      slider:await slider.evaluate(el=>({value:el.value,min:el.min,max:el.max,rect:(()=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};})()}))};
+    throw new Error('Q01 parameter pointer did not alter rendered state '+JSON.stringify(diagnostic)+'; '+error.message);
+  }
   const after=await readState(page,row.model);
   assert.notEqual(after[key],before[key],'real slider drag did not alter rendered parameter '+key+' '+keyOf(row));
+  console.log('Q01 pointer control',keyOf(row),before[key],'->',after[key]);
   const alternate=CASES.find(x=>x.model===row.model&&x.preset!==row.preset);
   await selectReadyPreset(page,alternate.preset,true);await selectReadyPreset(page,row.preset,true);await settle(page);
   const restored=await readState(page,row.model);
