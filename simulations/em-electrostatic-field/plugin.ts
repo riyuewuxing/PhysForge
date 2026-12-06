@@ -176,6 +176,37 @@ function contoursFor(p:ElectrostaticParams){
   if(contourCache?.key!==key)contourCache={key,value:extractElectrostaticIsolines(p)};
   return contourCache.value;
 }
+// Canvas dash phase restarts at every moveTo. Join only adjacent sampled
+// edges within a single potential level. Cache immutable contour topology;
+// the physics and the previously signed native SVG branch remain untouched.
+type ContourPoint = {x:number;y:number};
+type ContourSegment = {a:ContourPoint;b:ContourPoint};
+const contourChainsCache = new WeakMap<readonly ContourSegment[], readonly (readonly ContourPoint[])[]>();
+export function liveEquipotentialChains(edges: readonly ContourSegment[]): readonly (readonly ContourPoint[])[] {
+  const cached=contourChainsCache.get(edges);if(cached)return cached;
+  const key=(p:ContourPoint)=>p.x.toFixed(8)+','+p.y.toFixed(8);
+  const adj=new Map<string,number[]>(),seen=new Set<number>(),chains:ContourPoint[][]=[];
+  edges.forEach((edge,i)=>{for(const p of [edge.a,edge.b]){
+    const k=key(p),links=adj.get(k)??[];links.push(i);adj.set(k,links);
+  }});
+  const trace=(i:number,start:ContourPoint)=>{
+    let current=start,j=i;const chain=[start];
+    while(!seen.has(j)){
+      seen.add(j);const edge=edges[j]!;
+      current=key(edge.a)===key(current)?edge.b:edge.a;chain.push(current);
+      const links=adj.get(key(current))??[];
+      if(links.length!==2)break;
+      const next=links.find(n=>!seen.has(n));if(next===undefined)break;j=next;
+    }
+    chains.push(chain);
+  };
+  edges.forEach((edge,i)=>{if(seen.has(i))return;
+    if(adj.get(key(edge.a))?.length!==2)trace(i,edge.a);
+    else if(adj.get(key(edge.b))?.length!==2)trace(i,edge.b);
+  });
+  edges.forEach((edge,i)=>{if(!seen.has(i))trace(i,edge.a);});
+  contourChainsCache.set(edges,chains);return chains;
+}
 function linesFor(p:ElectrostaticParams){
   const key=fieldKey(p);
   if(lineCache?.key!==key)lineCache={key,value:traceFieldLines(p)};
@@ -469,10 +500,26 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const contours = contoursFor(params);
       ctx.strokeStyle = paper?'rgba(146,64,14,.65)':'rgba(251,191,36,.55)';
       ctx.lineWidth = 1.2;
-      ctx.setLineDash([4, 3]);
+      // Limit the visual change to the outstanding equal-charge / uniform
+      // families. The signed opposite-charge family retains its paint path.
+      const continuous = isEqualStockPair(params) || params.mode==='uniform-three-point';
+      ctx.setLineDash(continuous ? [5, 4] : [4, 3]);
       for (const c of contours) {
         ctx.beginPath();
-        for (const seg of c.segments) {
+        if(continuous){
+          for(const chain of liveEquipotentialChains(c.segments)){
+            const first=m.toScreen(chain[0]!.x,chain[0]!.y);
+            ctx.moveTo(first.x,first.y);
+            for(let i=1;i<chain.length;i++){
+              const p=chain[i]!,b=m.toScreen(p.x,p.y);ctx.lineTo(b.x,b.y);
+            }
+          }
+          // Retain exactly the previous caption obstacle samples.
+          if(captionObstacles)for(const seg of c.segments){
+            const a=m.toScreen(seg.a.x,seg.a.y),b=m.toScreen(seg.b.x,seg.b.y);
+            avoid(a.x,a.y,b.x,b.y,3.1);
+          }
+        }else for (const seg of c.segments) {
           const a = m.toScreen(seg.a.x, seg.a.y);
           const b = m.toScreen(seg.b.x, seg.b.y);
           ctx.moveTo(a.x, a.y);
