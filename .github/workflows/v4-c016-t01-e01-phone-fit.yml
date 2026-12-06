@@ -1,7 +1,7 @@
 name: V4 C016 T01 E01 equal-stock phone camera fit
 on:
   push:
-    branches: ['cloud/v4-c016-t01-e01-phone-fit-worksheet']
+    branches: ['cloud/v4-c016-t01-e01-phone-fit']
     paths: ['.github/workflows/v4-c016-t01-e01-phone-fit.yml','scripts/v4-c016-t01-e01-phone-fit.mjs','apps/web/src/components/SimulationStage.tsx','apps/web/src/stage/presentationCamera.ts','apps/web/src/stage/e01-deflection-camera.test.ts']
 permissions:
   contents: read
