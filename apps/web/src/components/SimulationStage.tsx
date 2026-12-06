@@ -111,7 +111,7 @@ import type {WaveFdtdState} from '../../../../simulations/wave-2d-ripple-fdtd/en
 type RippleStagePlugin=typeof import('../../../../simulations/wave-2d-ripple-fdtd/plugin.js').wave2dRippleFdtdPlugin;
 import type {TransformerGridParams} from '../../../../simulations/em-transformer-grid/engine.js';
 type TransformerStagePlugin=typeof import('../../../../simulations/em-transformer-grid/plugin.js').emTransformerGridPlugin;
-import { ATOMIC_BOUNDS, atomicGeometry, atomicCanvasText, PROBE_RAIL, RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
+import { ATOMIC_BOUNDS, atomicGeometry, atomicCanvasText, PROBE_RAIL, RUTHERFORD_BOUNDS, RUTHERFORD_PORTRAIT_BODY, rutherfordPortrait, rutherfordPortraitLayout } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
 import type { RutherfordBohrParams, RutherfordBohrState } from '../../../../simulations/modern-rutherford-bohr/engine.js';
 import type {PhotoelectricComptonState} from '../../../../simulations/modern-photoelectric-compton/engine.js';
 import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kinetic-md/engine.js';
@@ -2693,7 +2693,24 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // F04 scattering has a finite reference circle, physical trajectory,
     // rail and numerical ledger. Reserve the normal workbench's actual panel
     // and dock; never fit the teacher's manual/replay/story/reference view.
-    const rutherfordAutomatic=p.meta.id==='modern-rutherford-bohr'&&pm.mode==='rutherford'&&
+    const rutherfordPortraitAutomatic=p.meta.id==='modern-rutherford-bohr'&&pm.mode==='rutherford'&&
+      rutherfordPortrait(viewportRef.current.width,viewportRef.current.height)&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+      (!requestedStoryDeckRef.current||qaStock)&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if(rutherfordPortraitAutomatic&&drawState!==null){
+      const v=viewportRef.current,cur=latestRef.current;
+      const obstacles=intersectingLaneObstacles(v.width,v.height,readMeasuredObstacles()).map(({rect:r})=>{
+        const left=Math.max(0,r.left),right=Math.min(v.width,r.right),top=Math.max(0,r.top),bottom=Math.min(v.height,r.bottom);
+        return {x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top};
+      });
+      const {safe}=rutherfordPortraitLayout(v.width,v.height,obstacles);
+      const key=JSON.stringify(['portrait',qaBeat?.id,cur.resetNonce,v.width,v.height,cur.presentationMode,safe]);
+      if(rutherfordFitKeyRef.current!==key&&safe.bottom-safe.top>=80){
+        const fit=fitAtomicCamera({...v,scale:4},RUTHERFORD_PORTRAIT_BODY,[],safe);
+        if(fit){rememberQaStock(fit.camera,key);cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);rutherfordFitKeyRef.current=key;}
+      }
+    }
+    const rutherfordAutomatic=!rutherfordPortraitAutomatic&&p.meta.id==='modern-rutherford-bohr'&&pm.mode==='rutherford'&&
       !latestRef.current.presentationMode&&!showThreeRef.current&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(rutherfordAutomatic&&drawState!==null){
