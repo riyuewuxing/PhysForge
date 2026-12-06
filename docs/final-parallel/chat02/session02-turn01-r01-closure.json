@@ -1,0 +1,90 @@
+{
+  "session": "02",
+  "actual_turn": 1,
+  "product": "5b26af37634ceab9ecf271815c9c57d146400815",
+  "status": "STRICT_SIGNED",
+  "model": "comp-rigid-rolling-slip",
+  "sourceBinding": "Old physical, native, offline and landscape controls unchanged: R01 fixes only portrait presentation dock and narrow idle duplicate captions (actual handle positions/hover retained). Subsequent bf6f1ac C02 guard only extends docking to C02.",
+  "evidence": {
+    "risk": {
+      "run": 47677015183,
+      "artifacts": [
+        15999496199,
+        15998719648,
+        15999795677,
+        15998274299,
+        15999013261,
+        15999761280
+      ]
+    },
+    "controls": {
+      "run": 47685959267,
+      "artifact": 16002773441,
+      "sha256": "bb2bd8c7268d106ae707644c3b720a77229d83eeb83b2da94a300dd07ef9ee5d",
+      "verifiedFrames": 38,
+      "rows": "3 dynamic controls + phone/HD Story all PASS_SCOPED"
+    },
+    "native": {
+      "run": 47679693241,
+      "artifact": 16000835224,
+      "verifiedFiles": 18
+    },
+    "offline": {
+      "run": 47677189831,
+      "artifact": 15999900057,
+      "desktopAndPhoneRows": 6
+    },
+    "repair": {
+      "run": 47687175110,
+      "artifact": 16003801652,
+      "sha256": "8e56f5949356d80e927dae3ec908a8a943d16cd37304746e1eb64df6670fbc9c",
+      "verifiedFrames": 18,
+      "buildArtifact": 16002894018,
+      "tests": "46/46 (R01+C02)",
+      "distSha256": "7c94a4e215741a0aab91f7122eeead2eab72c960ff3bb8f875593c1a44a3d1d5",
+      "originalsInspected": [
+        "solid-sphere-slip-to-roll--projector-classroom.png",
+        "bowling-backspin-return--projector-story.png",
+        "four-rigid-bodies-incline-race--projector-classroom.png"
+      ],
+      "nativeOriginalsInspected": [
+        "solid-sphere-slip-to-roll--late-native.png",
+        "bowling-backspin-return--late-native.png",
+        "four-rigid-bodies-incline-race--late-native.png"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "solid-sphere-slip-to-roll",
+      "A": "PASS independent slip lock t=.81633s, v=5m/s, total 49J=25+10+14",
+      "B": "PASS six risk dual-theme, corrected full-width phone direct/story actual originals; label pair/clip/mask checks zero, formula horizontally complete in scrollable lower dock",
+      "C": "PASS actual canvas circle coordinate/radius and physical observables; late native contact geometry/energy ledger",
+      "D": "PASS representative real dynamics and one step/pause/reset; slip lock or race motion",
+      "E": "PASS real SVG preview/download/native initial+late, actual late original reviewed",
+      "F": "PASS real layer/camera/pan/zoom/reset/stock story; applicable two velocity handles dragged, race incline parameter instead (no race handle)",
+      "G": "PASS real desktop/phone file:// controls/clock, independent audit and no network/errors"
+    },
+    {
+      "id": "bowling-backspin-return",
+      "A": "PASS signed backspin lock 1.78814s; reversed v=-1.257m/s, contact u=0, angular momentum conserved",
+      "B": "PASS six risk dual-theme, corrected full-width phone direct/story actual originals; label pair/clip/mask checks zero, formula horizontally complete in scrollable lower dock",
+      "C": "PASS actual canvas circle coordinate/radius and physical observables; late native contact geometry/energy ledger",
+      "D": "PASS representative real dynamics and one step/pause/reset; slip lock or race motion",
+      "E": "PASS real SVG preview/download/native initial+late, actual late original reviewed",
+      "F": "PASS real layer/camera/pan/zoom/reset/stock story; applicable two velocity handles dragged, race incline parameter instead (no race handle)",
+      "G": "PASS real desktop/phone file:// controls/clock, independent audit and no network/errors"
+    },
+    {
+      "id": "four-rigid-bodies-incline-race",
+      "A": "PASS independent a=g sin(theta)/(1+c), equal track scales, ordering sphere/cylinder/shell/ring",
+      "B": "PASS six risk dual-theme, corrected full-width phone direct/story actual originals; label pair/clip/mask checks zero, formula horizontally complete in scrollable lower dock",
+      "C": "PASS actual canvas circle coordinate/radius and physical observables; late native contact geometry/energy ledger",
+      "D": "PASS representative real dynamics and one step/pause/reset; slip lock or race motion",
+      "E": "PASS real SVG preview/download/native initial+late, actual late original reviewed",
+      "F": "PASS real layer/camera/pan/zoom/reset/stock story; applicable two velocity handles dragged, race incline parameter instead (no race handle)",
+      "G": "PASS real desktop/phone file:// controls/clock, independent audit and no network/errors"
+    }
+  ],
+  "limitations": "Browser viewport evidence, not physical-device acceptance. Formula lower dock intentionally scrolls vertically."
+}
