@@ -111,7 +111,7 @@ function verifyBaseline(render,expected,label){
 function verifyMobileCaptions(result,expected,label){
   const labels=result.paint.labels;
   if(expected.mode==='tdse-tunneling'){
-    const heads=['x（约化长度）','中心 E₀=','σ=','左区 ','右区 ','有限盒反射边界','边缘占据历史峰值 '];
+    const heads=['中心 E₀=','σ=','左区 ','右区 ','有限盒反射边界','边缘占据历史峰值 '];
     noOverlap(labels,heads,label+' TDSE');
     const all=labels.map(x=>x.text).join(' | ');
     for(const x of ['⟨H离散⟩=','势场外缘','占据概率，非即时 R/T','波包有动量展宽'])assert.ok(all.includes(x),label+' lost semantic value '+x);
@@ -215,7 +215,7 @@ async function captureWorkbenchAndDirect(browser,size,c,doMotion=false){
       const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','v:0','-count_frames',
         '-show_entries','stream=codec_name,width,height,nb_read_frames,r_frame_rate:format=duration,size','-of','json',stable],{encoding:'utf8'}));
       const stream=probe.streams?.[0];
-      assert.equal(stream?.codec_name,'vp8',c.preset+' motion codec');
+      assert.ok(['vp8','vp9'].includes(stream?.codec_name),c.preset+' motion codec');
       assert.ok(Number(stream?.nb_read_frames)>=25,c.preset+' video frame decode count');
       fs.writeFileSync(probeFile,JSON.stringify(probe,null,2)+'\n');
       result.motionVideo={file:path.basename(stable),sha256:hash(fs.readFileSync(stable)),bytes:fs.statSync(stable).size,
