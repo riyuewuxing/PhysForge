@@ -1,0 +1,76 @@
+{
+  "kind": "PF_V4_C016_T01_INCREMENTAL_CHECKPOINT",
+  "cluster": 16,
+  "turn": 1,
+  "status": "ACTIVE_TURN_RECOVERABLE",
+  "date": "2026-12-06",
+  "strict": {
+    "passed": 170,
+    "total": 258,
+    "pending": 88,
+    "excluded": 1
+  },
+  "baseline": "6f00e7146cde3a3d06a128941838ccaeabd28589",
+  "latestVerifiedProduct": "31d7a81222279f622248cd1edbcce9ee47234ec4",
+  "e01": {
+    "branch": "cloud/v4-c016-t01-e01-native-worksheet",
+    "verifiedRun": 47660488472,
+    "verifiedSource": "31d7a81222279f622248cd1edbcce9ee47234ec4",
+    "tests": "31/31 in 4 test files, including 9 new worksheet tests",
+    "jobs": "2/2",
+    "typecheck": "PASS",
+    "webBuild": "PASS",
+    "distSha256": "fcb1698c018d8f583ba48c783dfce4d71c5702846a6fd6337cbbef2045401c39",
+    "entryGzipBytes": 335695,
+    "artifacts": [
+      {
+        "id": 15992830212,
+        "sha256": "0c9dc54cec3ff1318f19d95b4f7c01c33942fdaf3d98fd986387302bffeafafa",
+        "members": 49,
+        "svg": 16,
+        "png": 32,
+        "hashes": "48/48",
+        "crc": "PASS"
+      },
+      {
+        "id": 15991409537,
+        "sha256": "e995f0acb10e411ae51bac3db159e614fa34025fa388dfeaf474343613747025"
+      },
+      {
+        "id": 15991399471,
+        "sha256": "ce92b29e7ac2f5b75bfc2ba95c53a515310a839c7eb9aca5d945177bac8d3af1",
+        "note": "official ZIP digest"
+      }
+    ],
+    "redRuns": [
+      {
+        "run": 47660172729,
+        "cause": "same-sign positive labels removed by new native branch, old regression exposed; repaired preserving physical source columns"
+      },
+      {
+        "run": 47660339071,
+        "cause": "test filter type narrowing TS2339, fixed"
+      }
+    ],
+    "visualReview": "All sixteen native originals reviewed as 4 contact sheets. Found legacy dashed short segments restart the dash and appear solid, despite green automated geometry. Connected chains per contour-level with exact edge preservation regression, native SVG actual path assertion.",
+    "candidate": "7d895ea59e27bd848d9701768b84a440bb142869",
+    "candidateRun": 47661022498,
+    "candidateRunLastObserved": "build completed success; audit running",
+    "strict": "HOLD pending revised native review and other A-G closure"
+  },
+  "e02": {
+    "source": "6f00e7146cde3a3d06a128941838ccaeabd28589",
+    "nativeRun": 47659064060,
+    "nativeArtifact": 15992041393,
+    "nativeSha256": "0f494c366ebf8e5f34c50228dd0bb73fb6a337605d28e601c33a2f464c97518a",
+    "native": "9 SVG + 18 PNG member SHA 27/27 CRC PASS, all nine native originals contact-sheet reviewed",
+    "sourceEquivalence": "E02 engine/presets and standalone host/presentationCamera identical to e8d26346. Shared Stage diff only E06 guarded refs and camera branch. E02 export-only native IR six guard; prior two signed families unchanged. Prior receipts C012 T3 and C013 T1/T3 provide physical oracle, actual paint, 16 pointer drags, six viewports, 96 story beats, 24 file URI cases and scroll evidence; rebind F/G current all eight rather than promote scoped evidence.",
+    "closureBranch": "cloud/v4-c016-t01-e02-closure",
+    "closureAudit": "e8783fd7b3f1762d71a31c5a8d8d99c1ba2b83cf",
+    "closure": "Current exact 7d895ea Web artifact, actual online all layers and current offline geometry/step/reset/layers/motion audit scheduled by public push; result not observed"
+  },
+  "parallel": "All six historical Luna STOPPED; not redispatched",
+  "safety": "public repository runners only; no private CI, user local device, main or deployment",
+  "effectiveTime": null,
+  "next": "Check both current runs, inspect actual SVG/native and F/G artifacts, fix failures, then A-G signed closure only if justified; continue Q01 E01 B/C/F residuals then Q03–Q06."
+}
