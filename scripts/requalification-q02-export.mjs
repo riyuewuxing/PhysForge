@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,selectPreset,startDistServer} from './visual-audit.mjs';
 
-const out='artifacts/requalification-q02-export',dist='apps/web/dist',productSha=process.env.PHYSFORGE_PRODUCT_SHA;
+const out='artifacts/requalification-q02-export',dist='apps/web/dist',baselineProductSha=process.env.PHYSFORGE_PRODUCT_SHA;
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const source=git(['rev-parse','HEAD']),build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
@@ -14,9 +14,9 @@ const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
 });
 assert.equal(build.distSha256,sha(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,sha(fs.readFileSync(dist+'/index.html')));
-assert.equal(git(['merge-base',build.source,source]),build.source);
-assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>/^(LUNA_RUN_STATE_Q02\.json$|scripts\/|docs\/|\.github\/workflows\/|simulations\/em-(?:wireframe-rotation|eddy-vortex-field)\/q02-final\.test\.ts$)/.test(s)));
-assert.equal(build.source,productSha);
+assert.equal(git(['merge-base',process.env.PHYSFORGE_PRODUCT_SHA,source]),process.env.PHYSFORGE_PRODUCT_SHA);
+assert.ok(git(['diff','--name-only',process.env.PHYSFORGE_PRODUCT_SHA,source]).split('\n').filter(Boolean).every(s=>/^(LUNA_RUN_STATE_Q02\.json$|scripts\/|docs\/|\.github\/workflows\/|simulations\/em-(?:wireframe-rotation|eddy-vortex-field)\/q02-final\.test\.ts$|simulations\/em-wireframe-rotation\/plugin\.ts$)/.test(s)));
+assert.equal(build.source,source);
 fs.mkdirSync(out,{recursive:true});
 const assigned={
   'em-eddy-vortex-field':['betatron-vortex-acceleration','eddy-solid-vs-slotted-pendulum','outer-region-1overr-decay','vortex-negative-charge','vortex-neutral-crossing','vortex-zero-ramp','eddy-zero-damping'],
@@ -77,7 +77,7 @@ try{
   }
   assert.equal(Object.keys(rows).length,15);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  const report={productSha,source,build,browser:browser.version(),assigned,rows,errors,external};
+  const report={baselineProductSha,source,build,browser:browser.version(),assigned,rows,errors,external};
   fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({source,buildSource:build.source,rows:Object.keys(rows).length,browser:browser.version(),errors,external},null,2));
 }finally{

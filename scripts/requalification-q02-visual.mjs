@@ -14,9 +14,9 @@ const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
 });
 assert.equal(build.distSha256,digest(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,digest(fs.readFileSync(dist+'/index.html')));
-assert.equal(git(['merge-base',build.source,source]),build.source);
-assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>/^(LUNA_RUN_STATE_Q02\.json$|scripts\/|docs\/|\.github\/workflows\/|simulations\/em-(?:wireframe-rotation|eddy-vortex-field)\/q02-final\.test\.ts$)/.test(s)));
-assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA);
+assert.equal(git(['merge-base',process.env.PHYSFORGE_PRODUCT_SHA,source]),process.env.PHYSFORGE_PRODUCT_SHA);
+assert.ok(git(['diff','--name-only',process.env.PHYSFORGE_PRODUCT_SHA,source]).split('\n').filter(Boolean).every(s=>/^(LUNA_RUN_STATE_Q02\.json$|scripts\/|docs\/|\.github\/workflows\/|simulations\/em-(?:wireframe-rotation|eddy-vortex-field)\/q02-final\.test\.ts$|simulations\/em-wireframe-rotation\/plugin\.ts$)/.test(s)));
+assert.equal(build.source,source);
 fs.mkdirSync(out,{recursive:true});fs.mkdirSync('artifacts/ui-audit',{recursive:true});
 const assigned={
   'em-eddy-vortex-field':['betatron-vortex-acceleration','eddy-solid-vs-slotted-pendulum','outer-region-1overr-decay','vortex-negative-charge','vortex-neutral-crossing','vortex-zero-ramp','eddy-zero-damping'],

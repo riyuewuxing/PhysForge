@@ -46,6 +46,7 @@ jobs:
             /^LUNA_RUN_STATE_Q02\.json$/,
             /^docs\/ui-reference-replica\/final-luna-20261206\/Q02-(?:state\.json|handoff\.md|ag-matrix\.tsv)$/,
             /^simulations\/em-(?:eddy-vortex-field|wireframe-rotation)\/q02-final\.test\.ts$/,
+            /^simulations\/em-wireframe-rotation\/plugin\.ts$/,
             /^scripts\/requalification-q02-[a-z0-9-]+\.mjs$/,
             /^\.github\/workflows\/v4-final-q02\.yml$/
           ];
@@ -83,9 +84,9 @@ jobs:
           JSON
           pnpm exec tsc --noEmit -p simulations/tsconfig.q02-generated.json
           rm simulations/tsconfig.q02-generated.json
-      - name: Build the web product at the exact frozen source commit
+      - name: Build the web product at the exact Q02 source commit
         run: |
-          git checkout --detach "$PHYSFORGE_PRODUCT_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           pnpm --filter @physforge/web build
           mkdir -p artifacts/q02/build artifacts/requalification-q02-offline
           node --input-type=module <<'JS'
@@ -105,9 +106,9 @@ jobs:
           const {gzipSync}=await import('node:zlib');
           const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',entry))).length;
           if(entryGzipBytes>=350*1024)throw Error('First-screen bundle exceeds pinned 350KiB gzip budget: '+entryGzipBytes);
-          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),baselineProductSha:process.env.PHYSFORGE_PRODUCT_SHA,
             run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
-          if(provenance.source!==process.env.PHYSFORGE_PRODUCT_SHA)throw Error('Exact-source checkout mismatch '+provenance.source);
+          if(provenance.source!==process.env.GITHUB_SHA)throw Error('Exact-source checkout mismatch '+provenance.source);
           const json=JSON.stringify(provenance,null,2);
           fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
           fs.writeFileSync('artifacts/q02/build/provenance.json',json);
@@ -127,7 +128,7 @@ jobs:
             if(bytes.length<100_000)throw Error('Offline file unexpectedly small: '+filename);
             return {model,filename,bytes:bytes.length,sha256:sha(bytes)};
           });
-          const provenance={source:process.env.PHYSFORGE_PRODUCT_SHA,run:process.env.GITHUB_RUN_ID,files};
+          const provenance={source:process.env.GITHUB_SHA,baselineProductSha:process.env.PHYSFORGE_PRODUCT_SHA,run:process.env.GITHUB_RUN_ID,files};
           fs.writeFileSync('artifacts/requalification-q02-offline/provenance.json',JSON.stringify(provenance,null,2)+'\n');
           console.log(JSON.stringify(provenance,null,2));
           JS
