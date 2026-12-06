@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "agent": "Luna-Q03",
+  "task_id": "PF-V4-FINAL-Q03-20261206",
+  "branch": "assist/v4-final-20261206-q03",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T05:16:21Z",
+  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "last_evidence": [],
+  "completed": [
+    "Verified repository visibility=public and exact product base SHA.",
+    "Confirmed the assigned branch did not exist, then created it exactly at the pinned product base."
+  ],
+  "remaining": [
+    "Run real continuous-time browser evidence for B1 halfspace-rotating-circles, circle-scaling-circles, and misconception-lorentz-work.",
+    "Run real WebGL browser verification for all nine E10 assigned presets, including view bounds, legend visibility, camera changes, zero field, and sign controls.",
+    "Produce the exact 14-row A-G matrix, evidence report/hashes, and a final verified STOPPED state with any real holds."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Build a Q03-only audit workflow on GitHub Actions ubuntu-latest using exact source SHA; do not touch shared 3D infrastructure or frozen strict ledger."
+}
