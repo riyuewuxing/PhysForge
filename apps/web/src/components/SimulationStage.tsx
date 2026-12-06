@@ -3195,7 +3195,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const hm=classroomHandleMark(p.meta.id,vp,h.id);
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
           const hovered = h.id === hoveredHandleIdRef.current;
-          const showHandle = h.showWhenIdle !== false || hovered;
+          // The stock E10 projection is a fixed comparison of the actual
+          // v, B and a_L directions. Its vPerp parameter rail happens to end
+          // exactly on the B arrowhead. Keep the same hit target and hover
+          // control, but don't paint the idle rail over that teaching vector.
+          const deck=requestedStoryDeckRef.current;
+          const e10ProjectionHandle=p.meta.id==='em-3d-magnetic-fields'&&h.id==='particle-vperp'&&
+            deck?.id==='e10-field-and-helix'&&(p as unknown as E10StagePlugin).storyDecks.includes(deck)&&
+            pm.geometryType==='uniform-helix'&&pm.qOverM===1&&pm.uniformBz===2&&pm.vPerp===1.5&&pm.vParallel===1;
+          const showHandle = (h.showWhenIdle !== false && !e10ProjectionHandle) || hovered;
           const dampedAngleInk=p.meta.id==='mech-shm-resonance'&&h.id==='initial-angle'&&isExactM11Damped(pm);
           const angleCaptionPx=dampedAngleInk?Math.max(13,Math.round(13*classroomMarkScale(vp.width,vp.height))):0;
           const angleClearance=dampedAngleInk ? .082*getPixelsPerMeter(vp)+12 : 0;
