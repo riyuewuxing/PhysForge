@@ -336,6 +336,7 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     const geometry=fusionDisplayGeometry(params),project=(p:Point3)=>fusionDisplayPoint(p,params.mode);
     const points:Point3[]=[];
     const primitives:DiagramPrimitive[]=[];
+    const annotations:{point:Point3;text:string}[]=[];
     for(const seg of geometry.segments){const a=project(seg.a),b=project(seg.b);points.push(a,b);primitives.push({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,strokeWidth:1.2});}
     for(const line of geometry.lines){
       const p=line.map(project);points.push(...p);primitives.push({kind:'polyline',points:p,dashed:true});
@@ -345,12 +346,14 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     primitives.push({kind:'circle',cx:particle.x,cy:particle.y,r:.045,fill:true});
     for(const vector of fusionVelocityVectors(state,params)){
       points.push(vector.a,vector.b);
-      if(Math.hypot(vector.b.x-vector.a.x,vector.b.y-vector.a.y)>1e-8)
-        primitives.push({kind:'arrow',x1:vector.a.x,y1:vector.a.y,x2:vector.b.x,y2:vector.b.y,label:vector.id==='v'?'v':vector.id==='parallel'?'v∥':'v⊥'});
+      if(Math.hypot(vector.b.x-vector.a.x,vector.b.y-vector.a.y)>1e-8){
+        primitives.push({kind:'arrow',x1:vector.a.x,y1:vector.a.y,x2:vector.b.x,y2:vector.b.y});
+        annotations.push({point:{x:(vector.a.x+vector.b.x)/2,y:(vector.a.y+vector.b.y)/2,z:0},text:vector.id==='v'?'v':vector.id==='parallel'?'v∥':'v⊥'});
+      }
     }
     for(const ev of fusionEventPoints(state,params)){
       points.push(ev.point);primitives.push({kind:'circle',cx:ev.point.x,cy:ev.point.y,r:.065});
-      primitives.push({kind:'text',x:ev.point.x+.1,y:ev.point.y+.13,text:ev.id==='fusion-escape'?'首次越界':'反射点',align:'start'});
+      annotations.push({point:ev.point,text:ev.id==='fusion-escape'?'首次越界':'反射点'});
     }
     const minX=Math.min(-1,...points.map(p=>p.x)),maxX=Math.max(1,...points.map(p=>p.x)),
       minY=Math.min(-.8,...points.map(p=>p.y)),maxY=Math.max(.8,...points.map(p=>p.y));
@@ -358,6 +361,30 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
     const world=(x:number,y:number)=>({x:cx+(x-600)/scale,y:cy+(395-y)/scale});
     const label=(y:number,text:string,fontSize=22)=>primitives.push({kind:'text',...world(600,y),text,align:'middle',svgFontSize:fontSize});
+    // Explicit >=18px labels avoid the renderer's fixed 13px arrow captions.
+    // Keep every actual arrow and event coordinate unchanged. Leaders only
+    // indicate the mark's identity, not any additional physical vector.
+    const occupied:{l:number;r:number;t:number;b:number}[]=[];
+    for(const a of annotations){
+      const ax=600+(a.point.x-cx)*scale,ay=395-(a.point.y-cy)*scale;
+      const w=Math.max(30,[...a.text].length*19),h=22;
+      const candidates=[[24,-32],[-24-w,-32],[24,42],[-24-w,42],[24,-64],[-24-w,64],[44,75],[-44-w,-75]];
+      let chosen:{x:number;y:number;box:{l:number;r:number;t:number;b:number}}|undefined;
+      for(const [dx,dy] of candidates){
+        const x=ax+dx!,y=ay+dy!,box={l:x-3,r:x+w+3,t:y-h,b:y+5};
+        if(box.l<36||box.r>1164||box.t<145||box.b>650||occupied.some(o=>box.l<o.r&&box.r>o.l&&box.t<o.b&&box.b>o.t))continue;
+        chosen={x,y,box};break;
+      }
+      if(!chosen){
+        const x=1020,y=170+occupied.length*35;
+        chosen={x,y,box:{l:x-3,r:x+w+3,t:y-h,b:y+5}};
+      }
+      occupied.push(chosen.box);
+      const t=world(chosen.x,chosen.y);
+      const leader=world(chosen.x+(chosen.x<ax?w:0),chosen.y-7);
+      primitives.push({kind:'line',x1:a.point.x,y1:a.point.y,x2:leader.x,y2:leader.y,strokeWidth:.7});
+      primitives.push({kind:'text',...t,text:a.text,align:'start',svgFontSize:18});
+    }
     const obs=computeObservables(state,params);
     label(55,params.mode==='magnetic-mirror'?'磁镜：轴向投影':'托卡马克：XY 投影',30);
     label(93,'线圈及室壁为位形示意 · 虚线为磁感线 · 实心点为粒子',22);
@@ -365,7 +392,7 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     label(686,'t = '+state.t.toFixed(3)+' s    |B| = '+obs.bMagT!.toFixed(3)+' T    θ₀ = '+params.pitchAngleDeg+'°');
     label(724,'v∥ = '+obs.vParallel!.toFixed(3)+' m/s    v⊥ = '+obs.vPerp!.toFixed(3)+' m/s');
     label(762,'μ/m = '+obs.muCurrent!.toExponential(3)+' J/(kg·T)    最大相对波动 = '+(100*obs.maxMuRelDev!).toFixed(3)+'%');
-    label(800,fusionStatus(state,params),20);
+    label(800,fusionStatus(state,params)+(state.lastReflection?' · 最近反射 '+state.lastReflection.time.toFixed(3)+' s':''),20);
     label(838,'单粒子磁约束模型；不代表真实等离子体或稳态聚变',20);
     const tl=world(28,28),br=world(1172,872);
     return {width:1200,height:900,viewBox:{minX:tl.x,maxX:br.x,minY:br.y,maxY:tl.y},title:'S01 磁镜/托卡马克真实二维投影',primitives};
