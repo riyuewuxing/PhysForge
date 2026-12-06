@@ -322,7 +322,37 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
     importScene: (dsl) => dsl.params as Partial<Magnetic3dParams>
   },
   exportDiagramIR:(s,p)=>{
-    const viewBox=magneticProjectionBounds(s,p),primitives=magneticProjectionScene(s,p,new Set(['conductors','fieldLines3d','handednessTriad'])).map(m=>m.primitive);
+    const viewBox=magneticProjectionBounds(s,p),marks=magneticProjectionScene(s,p,new Set(['conductors','fieldLines3d','handednessTriad']));
+    // All nine stock lessons use a monochrome teaching worksheet. Retain
+    // custom parameter exports, including paired wires, on their legacy path.
+    const stock=magnetic3dPresets.find(spec=>Object.entries(spec.params).every(([key,value])=>p[key as keyof Magnetic3dParams]===value));
+    if(stock){
+      const primitives:DiagramPrimitive[]=marks.map(({primitive:q,tone})=>{
+        if(q.kind==='polyline'&&tone==='field')return {...q,dashed:true};
+        if(q.kind==='polyline'&&tone==='trail')return {kind:'trajectory',points:q.points,strokeWidth:3};
+        if(q.kind==='polyline'&&tone==='wire')return {kind:'trajectory',points:q.points,strokeWidth:2.5};
+        if(q.kind==='text')return {...q,svgFontSize:18};
+        return q;
+      });
+      // Maintain the exact projected coordinates and one isotropic scale.
+      // Reserve text strips outside the sampled geometry, not over the field.
+      const span=Math.max(viewBox.maxX-viewBox.minX,viewBox.maxY-viewBox.minY,1);
+      const cx=(viewBox.minX+viewBox.maxX)/2;
+      const row=span*.061,top=viewBox.maxY,bottom=viewBox.minY;
+      const text=(y:number,value:string,size=20)=>primitives.push({kind:'text',x:cx,y,text:value,align:'middle',svgFontSize:size});
+      text(top+row*2.7,'空间磁场 · '+stock.name.split('（')[0]!,25);
+      text(top+row*1.4,'z-y 侧投影（横向 z，纵向 y，-x 出纸面） · 矢量长度仅示意',19);
+      const obs=computeObservables(s);
+      const fmt=(v:number)=>Math.abs(v)<1e-10?'0':Number(v.toPrecision(4)).toString();
+      const uniform=p.geometryType==='uniform-helix';
+      text(bottom-row*.8,uniform?'Bz='+fmt(p.uniformBz)+' T   ·   q/m='+fmt(p.qOverM)+' C/kg':'I='+fmt(p.currentI)+' A   ·   q/m='+fmt(p.qOverM)+' × 10⁶ C/kg',21);
+      text(bottom-row*1.9,'t='+s.t.toFixed(5)+' s   ·   |v|='+fmt(obs.speed!)+' m/s   ·   v∥(z)='+fmt(s.velocity.z)+' m/s',20);
+      text(bottom-row*3.0,s.fieldDefined?'|B|='+fmt(obs.bMagT!)+' T   ·   |a洛|='+fmt(Math.hypot(s.lorentzForce.x,s.lorentzForce.y,s.lorentzForce.z))+' m/s²':'理想丝线奇异点：磁场未定义，停止积分',20);
+      text(bottom-row*4.1,'虚线：磁感线   粗实线：导体 / 已走轨迹   箭头：方向   ⊙ / ⊗：出 / 入纸面',18);
+      viewBox.minX-=span*.04;viewBox.maxX+=span*.04;viewBox.maxY+=row*3.3;viewBox.minY-=row*4.6;
+      return {width:960,height:680,viewBox,title:'空间磁场二维侧投影（矢量长度仅示意）',primitives};
+    }
+    const primitives=marks.map(m=>m.primitive);
     const caption=p.geometryType==='uniform-helix'?'Bz='+p.uniformBz.toFixed(2)+' T · q/m='+p.qOverM.toFixed(2)+' C/kg':'I='+p.currentI.toFixed(2)+' A · z-y 侧投影';
     primitives.push({kind:'text',x:(viewBox.minX+viewBox.maxX)/2,y:viewBox.maxY+.08,text:caption,align:'middle'});
     viewBox.maxY+=.35;
