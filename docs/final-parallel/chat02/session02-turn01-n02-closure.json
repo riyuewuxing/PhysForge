@@ -1,0 +1,97 @@
+{
+  "session": "02",
+  "actual_turn": 1,
+  "product": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+  "status": "STRICT_SIGNED",
+  "model": "modern-rutherford-bohr",
+  "sourceBinding": "d244d253 to 56037d63 plugin/sceneGeometry differences only Rutherford portrait camera, fixed ledger and label obstacles; no physics or native geometry change. Six-view historical state equality verified, portrait affected scope replaced by exact product phone run. Earlier Bohr visuals unaffected. b747ca controls/late/offline source retained after model/host guarded diff review.",
+  "evidence": {
+    "historicalSixRisk": {
+      "run": [
+        47675185083,
+        47669175497
+      ],
+      "artifacts": [
+        15998602846,
+        15998013750,
+        15998353844,
+        15995719557,
+        15995886950,
+        15996172327
+      ],
+      "verifiedFrames": 108,
+      "allPresetAndStoryStatesEqual": true
+    },
+    "exactProduct": {
+      "run": 47683157388,
+      "bohr": {
+        "artifact": 16001901165,
+        "sha256": "b4d160f6ec0937e3289f7260340f77160b7bc6d02cb5629766ad50a8e0e617cd",
+        "verifiedFrames": 15
+      },
+      "rutherford": {
+        "artifact": 16001651689,
+        "sha256": "8af5a46aef2ceb6d004f177701852f981bab93268a0aaa12259dde33f566e911",
+        "verifiedFrames": 6
+      }
+    },
+    "native": {
+      "artifact": 15995743109,
+      "verifiedFiles": 9
+    },
+    "late": {
+      "artifact": 15998862887,
+      "verifiedFiles": 4
+    },
+    "controls": {
+      "artifact": 15998842168,
+      "verifiedFiles": 21
+    },
+    "clock": {
+      "run": 47680254131,
+      "artifact": 16000866765
+    },
+    "offline": {
+      "artifact": 15998448960,
+      "desktopAndPhone": true,
+      "bytes": 2165062,
+      "htmlSha256": "fdf3e50253029f5294c96b1757aafc24ae38a50c3497bfe30dbde7598b771395",
+      "statesEqual": true,
+      "network": 0,
+      "errors": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "rutherford-gold-foil-scatter",
+      "A": "PASS independent angle 84.6079988338deg vs RK45 84.6079988297deg; closest 56.5542210363fm, energy drift 5.398e-12, angular momentum drift 2.729e-12",
+      "B": "PASS 6 risk scoped original captures; latest portrait classroom/story original explicitly inspected, ordered ledger and complete scattering geometry",
+      "C": "PASS actual drawn geometry and values consistent across viewport/story/native/offline; t3 endpoint radius180fm",
+      "D": "PASS real full t0–3 timeline plus exact product two manual steps, pause stable and reset",
+      "E": "PASS native initial and actual late t3 printed original explicitly inspected, scope note and ledger intact",
+      "F": "PASS actual layer toggle, pan zoom reset, impact handle25→40→25, story state",
+      "G": "PASS file:// desktop/phone actual state, controls, no errors/network"
+    },
+    {
+      "id": "bohr-balmer-ensemble-vs-single",
+      "A": "PASS independent E=-13.6/n², n6 ensemble15/single5, n8 ensemble28/single7, 10.2 resonant /10.22 rejected",
+      "B": "PASS six risk originals and actual phone projector classroom, n8 boundary screenshot inspected",
+      "C": "PASS state, level/spectral counts and displayed values, glyph masks, native/offline equality",
+      "D": "PASS actual n/population/resonance boundary transitions and exact restore; static clock disabled, dynamic cycle not applicable",
+      "E": "PASS native printed n6 ensemble initial original inspected; static no dynamic late",
+      "F": "PASS layer pan zoom reset, actual energy handle and boundary controls/story",
+      "G": "PASS file:// desktop/phone actual state/controls no network/errors"
+    },
+    {
+      "id": "bohr-photon-vs-electron-excitation",
+      "A": "PASS independent 12.5eV photon rejected vs electron n3 remaining .411111eV; 10.2 resonance,14.6 ionization,8eV rejected",
+      "B": "PASS six risk originals; phone projector classroom and actual photon-rejected boundary screenshot inspected",
+      "C": "PASS displayed independent probe, spectral lines, actual state/geometry consistent across story/native/offline",
+      "D": "PASS actual probe kind/energy boundaries and exact restore, clock disabled static",
+      "E": "PASS native initial SVG+preview+PNG glyph/structure checks; static no dynamic late",
+      "F": "PASS actual layer pan zoom reset, energy handle and boundary controls/story",
+      "G": "PASS actual file:// desktop/phone state/controls no errors/network"
+    }
+  ],
+  "limitations": "Real browser desktop/mobile viewport evidence, not physical-device acceptance. All applicable A–G signed; static dynamic late N/A by physics contract."
+}
