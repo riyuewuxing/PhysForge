@@ -6,8 +6,8 @@
   "verifiedProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
   "publicRepoVerified": true,
   "assigned": 41,
-  "strict": 0,
-  "priority": "P01",
+  "strict": 9,
+  "priority": "P02",
   "sourceComparison": "14 descendant commits after product; only workflow, audit script and docs changes",
   "parallelObservation": {
     "chat01": "d04ef22cba05987e86a9b6005b6b392232b9a009",
@@ -22,5 +22,29 @@
     "15998602846: photoelectric-sodium-violet projector-classroom original; tube, photon, electron, cutoff and I-U/energy graphs visible; live readout panel bottom needs scroll/overflow verification before B",
     "15998353844: photoelectric-sodium-violet projector-workbench original; tube, threshold plot, sample and reference curve visible"
   ],
-  "next": "Reuse archive evidence, target missing boundary controls on exact current dist, bind individual A-G. No cross-line writes, no private CI, no local MCP."
+  "next": "Complete N02 original review and A-G row binding, then S01 controls and per-row closure.",
+  "completed": [
+    "P01 N01 9/9 A-G strict signed; qualification commit5cc5e76ed9470767cbfeedb252b35c35c5fc1468"
+  ],
+  "n01": {
+    "receipt": "session02-turn01-n01-closure.json",
+    "commit": "959603d09e8fd6dc9299c9691374074a68a97b41"
+  },
+  "n02": {
+    "run": 47683157388,
+    "conclusion": "success",
+    "phone": {
+      "artifact": 16001651689,
+      "sha256": "8af5a46aef2ceb6d004f177701852f981bab93268a0aaa12259dde33f566e911",
+      "rows": 1,
+      "hashes": 6
+    },
+    "hd": {
+      "artifact": 16001901165,
+      "sha256": "b4d160f6ec0937e3289f7260340f77160b7bc6d02cb5629766ad50a8e0e617cd",
+      "rows": 2,
+      "hashes": 15
+    },
+    "status": "targeted gate passed, final visual/source/row receipt pending"
+  }
 }
