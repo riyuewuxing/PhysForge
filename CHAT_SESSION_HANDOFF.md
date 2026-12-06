@@ -4,7 +4,7 @@
 权威详细证据：[V4_CHAT_REMAINING_PROGRESS.md](docs/V4_CHAT_REMAINING_PROGRESS.md)；当前分工：[V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md](docs/V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md)；状态协议：[V4_AGENT_EXECUTION_STATUS_PROTOCOL.md](docs/V4_AGENT_EXECUTION_STATUS_PROTOCOL.md)；工程宪法：[AGENTS.md](AGENTS.md)。
 
 ## 会话簇机制
-- 当前会话登记为会话簇 004。每个真正的新 Chat 施工会话首次读取本文件并接手时登记下一簇（002、003……），从 Turn 1 开始；不是要求自动创建其他会话。当前会话内继续则沿用簇号递增 Turn；中断恢复沿用同一 Turn，不能虚增。用户决定何时换会话，通常约 5–6 Turn，不设强制退出轮次。
+- 当前会话登记为会话簇 011。每个真正的新 Chat 施工会话首次读取本文件并接手时登记下一簇（002、003……），从 Turn 1 开始；不是要求自动创建其他会话。当前会话内继续则沿用簇号递增 Turn；中断恢复沿用同一 Turn，不能虚增。用户决定何时换会话，通常约 5–6 Turn，不设强制退出轮次。
 - 每轮开工：核实实际分支 HEAD、工作区/任务归属、最新分工及防回归记录；读上一轮检查点；按状态协议检查 Hydrogen、Luna 各线真实进度。施工中在证据检查节点及结束前再次检查；阶段提交不是停工，不在 RUNNING 或 UNKNOWN 时重复派发、覆盖或中断原任务。
 - 可靠确认某线 STOPPED 且已有交付后，审查成果、剩余缺口与互斥边界；若仍有授权范围内的独立任务，及时持久化新任务并给用户可复制提示词；不能直接启动本地会话时如实记录“待用户发送/待启动确认”。若无任务则保留空闲。Sol 不等待 Agent，继续自身实质施工。
 - 每轮结束更新本总账及滚动详细记录，保存会话簇/Turn、已完成/未验收/剩余、产品 SHA 和文档检查点、实际测试与产物、时长实测或缺样、并行线观察状态、下一可执行步骤、真实停止原因；不得把文档更新当产品验收。规则补充/分派作为既有检查点附录，不虚构新产品施工 Turn。依用户最新 V3.0，全程采用最大有效工作量、真实看门狗与可恢复增量；无强制凑时长。
@@ -391,3 +391,10 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 - Turn5 P04独立集成复验完成：7e8c73c48a265f5bcc9f7dad04333c2d14823132 / run47607847548 1/1 success，25定向、web typecheck/build、真实离线构建；art15970380896 ZIP SHA83a122170f42f5986dc0172017382acfaef3611f4ec216a5a72497ad32d27eb7，16成员全部SHA及内外ZIP CRC独立核对，bundle receipt JSON修复并校验，4真实报告行、4stock、2真实拖拽、校准/库存恢复、layer/camera、SVG/PDF/实际file://。实际手机全屏原图仍有共享标题截断，未升strict。最终统一候选7e8c73c，前版精确证据按真实来源保留，X02变更只含3模型文件及独立审计，无冒充全量新产品回归。
 - 本轮末次实查P01 HEAD007496887c92047383514761db2865ea3cd3f2f4无状态文件，47608092485 in_progress，前run47607928598失败；P02 d485dce133828b2373d21a2613d4ffabded1b85d无状态，47608049490 in_progress，前run47607689513失败；P03 b07a5429c26a737bc732bb81c21261c9a21e77a5旧RUNNING04:04:28Z，最新47607811616失败，无STOPPED；P04 9fd0a765 STOPPED、done=true，已经本轮独立验证集成；P05 3e13ef203a47e339f4188ce1c27cb8c22f3d62ba RUNNING04:24:16Z，47608082556 in_progress，仍修手机图标尺寸。五固定任务不续派，不把CI当Luna进程实时观测。
 - Turn5收尾：S02大屏/实拖/轨迹、夜班无冲突源迁移和定向复验、N03手机字形、P04独立集成均有完成检查点。仍103 strict未签、历史focused255/258。下一执行包：读取五线最新状态，独立验收STOPPED产品并核对与7e8c73c冲突；共享手机标题、M03语义保留、E07/E08手机主体尺度、N03/S02 A–G完整签收与其他未签模型分批处理。其他四固定任务未完成/未确认停止，暂不覆盖、不重派。未完整采样工时，不估算；不宣称后台Chat持续施工。
+
+
+## 会话簇011（2026-12-06）
+### 簇011 Turn1 · 接手共享演说窄屏标题（开工）
+- 上轮文档检查点451875507605424f57403a40f96d9be129fb8463；统一产品7e8c73c48a265f5bcc9f7dad04333c2d14823132，P04独立集成成功，strict155/258、focused255/258保持。
+- 本次独立核查公开仓；P01 ff10e8be310e9ab649dcf8d5b67d825464adead6/run47608259844 in_progress，无STOPPED；P02 d485dce133828b2373d21a2613d4ffabded1b85d/run47608049490 success但无STOPPED；P03 a11a75fe027e8e51b957dafbfbf3323ce435a5c0/run47608190938 in_progress、旧RUNNING；P04 9fd0a76532fb93653570de475177ab45f9578785 STOPPED且已集成；P05 d01fb4af1ddba054514182ca4aed9febb6f11694/run47608304604 in_progress、RUNNING。无重派。
+- 优先处理Sol独占共享标题：已有手机标题实际335px/134px可用的溢出报告；保留完整模型与教学语义，不缩短标题，不覆盖五模型局部施工。拟隔离公开候选cloud/v4-c011-t01-shared-portrait-title；真实浏览器复验前不升strict。不调用用户本地、私库或凭据；完整有效工时缺样。
