@@ -141,6 +141,11 @@ async function open(page,size,c){
     await page.waitForFunction(t=>document.documentElement.dataset.theme===t,size.theme);
     if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
   }
+  const select=page.getByTestId('preset-select');
+  if(!await select.isVisible()){
+    await page.getByTestId('btn-tools-menu').click();
+    await page.getByTestId('btn-tools-parameter-panel').click();
+  }
   await page.waitForFunction(id=>document.querySelector('[data-testid="preset-select"]')?.value===id,c.preset);
   if(size.width<900&&await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();
   const initial=await current(page);assert.equal(initial.mode,c.mode);assert.equal(initial.params.potentialShape,c.shape??initial.params.potentialShape);
