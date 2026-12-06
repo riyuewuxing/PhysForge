@@ -1,0 +1,167 @@
+name: V4 C014 T01 integrated Q02 labels and standalone
+on:
+  push:
+    branches: ['cloud/v4-c014-t01-q02-label-integration']
+    paths: ['.github/workflows/v4-c014-t01-q02-label-integration.yml','scripts/v4-c014-t01-e06-trail.mjs','scripts/v4-c014-t01-e05-rotor.mjs','scripts/v4-c014-t01-q02-offline.mjs','simulations/em-eddy-vortex-field/plugin.ts','simulations/em-wireframe-rotation/plugin.ts']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          mkdir -p artifacts/c014-t01-q02-label-build
+          node --check scripts/v4-c014-t01-e06-trail.mjs
+          node --check scripts/v4-c014-t01-e05-rotor.mjs
+          node --check scripts/v4-c014-t01-q02-offline.mjs
+          pnpm typecheck
+          pnpm exec vitest run simulations/em-eddy-vortex-field simulations/em-wireframe-rotation --reporter=json --outputFile=artifacts/c014-t01-q02-label-build/tests.json
+          pnpm --filter @physforge/web build
+      - name: Bind exact product provenance
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
+          const root='apps/web/dist',hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          const html=fs.readFileSync(root+'/index.html'),js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];assert.ok(js);
+          const entryGzipBytes=gzipSync(fs.readFileSync(root+'/assets/'+js)).length;assert.ok(entryGzipBytes<350*1024);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(provenance));fs.writeFileSync('artifacts/c014-t01-q02-label-build/provenance.json',JSON.stringify(provenance));console.log(provenance);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c014-t01-q02-label-dist
+          path: apps/web/dist
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c014-t01-q02-label-build
+          path: artifacts/c014-t01-q02-label-build/
+      - name: Export each standalone model exactly once
+        run: |
+          mkdir -p artifacts/c014-t01-q02-html
+          for model in em-eddy-vortex-field em-wireframe-rotation; do
+            node apps/singlefile-exporter/export.mjs --model "$model" --out "artifacts/c014-t01-q02-html/$model.html"
+          done
+          node --input-type=module -e "import fs from 'node:fs';import {createHash} from 'node:crypto';const dir='artifacts/c014-t01-q02-html';fs.writeFileSync(dir+'/provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,files:['em-eddy-vortex-field','em-wireframe-rotation'].map(model=>({model,sha256:createHash('sha256').update(fs.readFileSync(dir+'/'+model+'.html')).digest('hex')}))},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c014-t01-q02-label-html
+          path: artifacts/c014-t01-q02-html/
+          retention-days: 14
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c014-t01-q02-label-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node scripts/v4-c014-t01-e06-trail.mjs ${{ matrix.mode }}
+          node scripts/v4-c014-t01-e05-rotor.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c014-t01-q02-label-web-${{ matrix.mode }}
+          path: |
+            artifacts/c014-t01-e06-trail-${{ matrix.mode }}/
+            artifacts/c014-t01-e05-rotor-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  offline:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c014-t01-q02-label-html
+          path: artifacts/c014-t01-q02-offline-${{ matrix.mode }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node scripts/v4-c014-t01-q02-offline.mjs ${{ matrix.mode }}
+          (cd artifacts/c014-t01-q02-offline-${{ matrix.mode }}; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c014-t01-q02-label-offline-${{ matrix.mode }}
+          path: artifacts/c014-t01-q02-offline-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
