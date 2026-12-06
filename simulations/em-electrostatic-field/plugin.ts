@@ -453,6 +453,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const m = createWorldMapper(viewport);
     const labels: CanvasLabel[] = [];
     const stockCaptions = usesStockChargeCaptions(params);
+    const uniformCaptions = params.mode==='uniform-three-point';
+    const uniformFont = viewport.height>=1700?Math.max(20,Math.round(13*classroomMarkScale(viewport.width,viewport.height))):13;
     const captionFont = stockCaptions && viewport.height >= 1700
       ? Math.max(20, Math.round(14 * classroomMarkScale(viewport.width, viewport.height)))
       : 12;
@@ -462,7 +464,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     // Host chrome can overlap a full-size backing canvas in workbench mode.
     // Read actual bounds only for this preset; the standalone canvas has no
     // floating chrome. Never use guessed breakpoint panel widths.
-    const hostRects = isEqualStockPair(params) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
+    const hostRects = (isEqualStockPair(params)||uniformCaptions) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
       const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
       if(!b.width||!b.height)return [];
       return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
@@ -472,7 +474,10 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         }).filter(r=>r.right>0&&r.left<viewport.width&&r.bottom>0&&r.top<viewport.height);
     })() : [];
     const captionObstacles: LabelObstacle[] | undefined = stockCaptions
-      ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : undefined;
+      ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))]  : undefined;
+    const uniformObstacles:LabelObstacle[] = uniformCaptions ? [...(viewport.hostLabelObstacles??[]),...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : [];
+    const reserveUniformPoint=(x:number,y:number,r:number)=>{if(uniformCaptions)uniformObstacles.push({x,y,width:2*(r+4),height:2*(r+4)});};
+    if(uniformCaptions&&activeLayers.has('particle')){const p=m.toScreen(state.px,state.py);reserveUniformPoint(p.x,p.y,Math.max(3,m.len(.04)));}
     // Only retain geometry within the label resolver's search radius. These
     // are obstacles for text placement, not changes to the sampled field.
     const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;
@@ -576,15 +581,17 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           const start=m.toScreen(sol.construction.start.x,sol.construction.start.y),end=m.toScreen(sol.construction.end.x,sol.construction.end.y);
           ctx.strokeStyle=gold;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();
           ctx.fillStyle=gold;ctx.beginPath();ctx.arc(end.x,end.y,3,0,Math.PI*2);ctx.fill();
-          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+15,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:'12px sans-serif'});
+          reserveUniformPoint(end.x,end.y,3);
+          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+uniformFont+7,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:uniformFont+'px sans-serif',height:uniformFont+6});
         }
         const eMag=Math.hypot(sol.Ex,sol.Ey);
         if(eMag>0){
           const a=m.toScreen(0,0),b=m.toScreen(1.1*sol.Ex/eMag,1.1*sol.Ey/eMag);
           arrow(a.x,a.y,b.x,b.y,blue,3);
-          labels.push({id:'uniform-field-vector',x:b.x,y:b.y-12,text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:'13px sans-serif'});
+          reserveUniformPoint(b.x,b.y,6);
+          labels.push({id:'uniform-field-vector',x:b.x,y:b.y-uniformFont-7,text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:uniformFont+'px sans-serif',height:uniformFont+6});
         }else{
-          const a=m.toScreen(0,1.5);labels.push({id:'zero-uniform',x:a.x,y:a.y,text:'E = 0 · 全平面等势',color:gold,font:'bold 14px sans-serif'});
+          const a=m.toScreen(0,1.5);labels.push({id:'zero-uniform',x:a.x,y:a.y,text:'E = 0 · 全平面等势',color:gold,font:'bold '+(uniformFont+1)+'px sans-serif',height:uniformFont+7});
         }
         for (const pt of pts) {
           const point = m.toScreen(pt.x, pt.y);
@@ -592,7 +599,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           ctx.beginPath();
           ctx.arc(point.x, point.y, Math.max(3,m.len(0.025)), 0, Math.PI * 2);
           ctx.fill();
-          labels.push({ id: `uniform-point-${pt.name[0]}`, x: point.x, y: point.y - m.len(0.1), text: pt.name, color: ink, font: '12px sans-serif' });
+          reserveUniformPoint(point.x,point.y,Math.max(3,m.len(.025)));
+          labels.push({ id: `uniform-point-${pt.name[0]}`, x: point.x, y: point.y - Math.max(m.len(.1),uniformFont+6), text: pt.name, color: ink, font: uniformFont+'px sans-serif',height:uniformFont+6 });
         }
       } else {
         // Parallel plates
@@ -786,7 +794,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       }
       ctx.restore();
     } else {
-      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
+      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);
     }
     ctx.restore();
   },
