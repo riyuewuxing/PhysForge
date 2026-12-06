@@ -1,7 +1,7 @@
-name: V4 C011 T04 Q02 teaching ink and clean portrait
+name: V4 C012 T01 E05 painted conductor clearance
 on:
   push:
-    branches: ['cloud/v4-c011-t04-q02-portrait-ink']
+    branches: ['cloud/v4-c012-t01-rod-ink']
     paths: ['.github/workflows/v4-c011-t04-q02-portrait-ink.yml','scripts/v4-c011-t04-clean-portrait-audit.mjs','apps/web/src/App.tsx','apps/web/src/components/SimulationStage.tsx','apps/web/src/stage/measuredDiagramLane*','simulations/em-wireframe-rotation/**','simulations/em-eddy-vortex-field/**']
 permissions:
   contents: read
