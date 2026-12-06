@@ -57,7 +57,7 @@ jobs:
         run: |
           for f in scripts/requalification-q02-*.mjs; do node --check "$f"; done
           mkdir -p artifacts/q02/build
-          pnpm exec vitest run simulations/em-eddy-vortex-field/q02-final.test.ts simulations/em-wireframe-rotation/q02-final.test.ts --reporter=json --outputFile=artifacts/q02/build/direct-tests.json
+          pnpm exec vitest run simulations/em-eddy-vortex-field/q02-final.test.ts simulations/em-wireframe-rotation/q02-final.test.ts --reporter=verbose --reporter=json --outputFile=artifacts/q02/build/direct-tests.json
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import fs from 'node:fs';
