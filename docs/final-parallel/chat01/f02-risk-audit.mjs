@@ -109,17 +109,17 @@ async function exportNative(row,tag){
  const state=await read();await page.getByTestId('btn-export-studio').click();const preview=page.getByTestId('svg-preview-box');await preview.waitFor();await settle();await shot(row,'native-'+tag,preview);
  const dp=page.waitForEvent('download');await page.getByTestId('btn-download-svg').click();const dl=await dp,file=row.id+'-native-'+tag+'.svg';await dl.saveAs(out+'/'+file);const xml=fs.readFileSync(out+'/'+file,'utf8');assert.ok(xml.includes('<svg')&&xml.includes('<text')&&!/NaN|Infinity|<script\b/.test(xml));const native={file,sha256:hash(xml),state,tag};
  const svg=await preview.locator('svg').evaluate(e=>{const v=e.viewBox.baseVal;return {v:{x:v.x,y:v.y,w:v.width,h:v.height},texts:[...e.querySelectorAll('text')].map(t=>{const b=t.getBBox();return {text:t.textContent,x:b.x,y:b.y,w:b.width,h:b.height,size:Number(t.getAttribute('font-size'))};}),circleCount:e.querySelectorAll('circle').length};});native.svg=svg;assert.ok(svg.texts.length>4);assert.ok(svg.texts.every(t=>t.size>=14)&&svg.texts.some(t=>t.size>=18),'print hierarchy missing');for(let i=0;i<svg.texts.length;i++)for(let j=i+1;j<svg.texts.length;j++){const a=svg.texts[i],b=svg.texts[j];assert.ok(a.x+a.w<=b.x+1||b.x+b.w<=a.x+1||a.y+a.h<=b.y+1||b.y+b.h<=a.y+1,'native label overlap '+JSON.stringify({a,b}));}assert.deepEqual(svg.texts.filter(t=>t.x<svg.v.x-1||t.y<svg.v.y-1||t.x+t.w>svg.v.x+svg.v.w+1||t.y+t.h>svg.v.y+svg.v.h+1),[],'native label clipping');
- await page.getByTestId('btn-close-export-studio').click();row.native.push(native);
+ await page.getByTestId('btn-close-export-studio').click();assert.deepEqual(await read(),state,'native export changed state');row.native.push(native);
 }
 try{
 for(const id of ids){const row={id,status:'HOLD',images:[],checks:[],errors:[]};report.rows.push(row);
-try{await open();const init=await choose(id);await hide();await capture(row,'workbench');await page.getByTestId('btn-fullscreen-speech').click();await settle();assert.deepEqual(await capture(row,'classroom'),init);
+try{await open();const init=await choose(id);if(mode==='desktop'&&theme==='chalkboard'){row.native=[];await exportNative(row,'initial');}await hide();await capture(row,'workbench');await page.getByTestId('btn-fullscreen-speech').click();await settle();assert.deepEqual(await capture(row,'classroom'),init);
 const play=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
 if(init.mode==='kinetic-md-box'&&((mode==='phone')||(mode==='desktop'&&theme==='chalkboard'))){
  await play.click();const trace=await page.evaluate(async()=>{const a=[],deadline=performance.now()+26000;while(performance.now()<deadline){const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.thermalRendered||'null');if(s&&(!a.length||s.t>a.at(-1).t+1e-8)){a.push(s);if(s.t>=1.2)break;}await new Promise(r=>setTimeout(r,45));}return a;});if(await play.getAttribute('aria-label')==='暂停')await play.click();await settle();assert.ok(trace.length>=4&&trace.at(-1).t>=1.2);for(const s of trace)verify(s);row.trace=trace;await capture(row,'dynamic');
 }else if(init.mode!=='kinetic-md-box')assert.ok(await play.isDisabled());
 await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();
-if(mode==='desktop'&&theme==='chalkboard'){row.native=[];await exportNative(row,'actual');}
+if(mode==='desktop'&&theme==='chalkboard'&&init.mode==='kinetic-md-box'){await exportNative(row,'late');}
 row.status=row.checks.some(c=>c.issues.length)?'HOLD_VISUAL':'PASS_SCOPED';
 }catch(e){row.errors.push(String(e.stack||e));await shot(row,'HOLD').catch(()=>{});}fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));}
 const row={id:'stock-story',status:'HOLD',images:[],checks:[],errors:[]};report.rows.push(row);
