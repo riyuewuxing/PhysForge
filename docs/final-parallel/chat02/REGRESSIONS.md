@@ -37,3 +37,8 @@
 - New optional svgLabelFontSize only arrow/block, renderer default remains 13/12, explicit geometry regression. resolvePluginDiagramIR opts in four scoped model groups and only civilian regen-brake mode, no change to mixed model source. C01 footer separate and S02 history caption. Exact candidate56037d63/run47679693241 pending. No relaxation of old print gate.
 
 - 47679693241 完成：6/6 jobs、135/135 tests、114/114 产物成员 SHA；19 个受影响预设均初态及晚态原生下载成功，issues 全空。保留 47678703145 原始失败，未削弱字号/碰撞门禁。共享导出字段默认值不变，已实际运行默认/显式字号几何回归。
+
+## Session02 actual Turn 1 — N01 zero-recoil audit degeneracy
+- Red: run47682157823, artifact16000873854. Six rows pass; three HOLD only when theta=0. Generic >5 line-stroke count incorrectly assumes nonzero recoil vector/angle construction. No product bug established. Preserve red artifact/report and six successful row proofs.
+- Fix: script commit151060e468657b7b735b3bbe9d2f5b251ec00c7e, retry workflow9dbb59a8055fef2c1b334021b350ea02d2f17ffb. At theta=0 require p_e=0, recoil angle undefined and both actual incident/outgoing endpoints; retain nondegenerate stroke gate and independent energy/momentum/DOM/restore checks. Rerun only three affected rows, not all nine.
+- Green: run47682479567, artifact16002110558, CRC+SHA and all12 capture hashes verified, 3/3; exact unchanged public dist56037d63. Prevent recurrence by defining geometry gates using physical state and degeneracy (not arbitrary counts) while requiring actual rendered primitive anchors. N01 strict receipt session02-turn01-n01-closure.json and ledger5cc5e76.
