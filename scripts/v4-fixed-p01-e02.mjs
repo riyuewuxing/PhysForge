@@ -60,7 +60,9 @@ function observeCanvasPaint() {
       if (window.__p01Paint.length >= 3000) window.__p01Paint.shift();
       window.__p01Paint.push({ frame: frameByCanvas.get(canvas) || 0, text: value, raw: [x, y],
         matrix: [t.a, t.b, t.c, t.d, t.e, t.f], canvasSize: [canvas.width, canvas.height],
-        rect: [r.width, r.height], x: cx, y: cy,
+        rect: [r.width, r.height], connected: canvas.isConnected,
+        css: [getComputedStyle(canvas).width, getComputedStyle(canvas).height, getComputedStyle(canvas).display, getComputedStyle(canvas).visibility],
+        x: cx, y: cy,
         box: [cx - m.actualBoundingBoxLeft * Math.abs(sx), cy - m.actualBoundingBoxAscent * Math.abs(sy),
           cx + m.actualBoundingBoxRight * Math.abs(sx), cy + m.actualBoundingBoxDescent * Math.abs(sy)],
         font: this.font });
@@ -209,13 +211,36 @@ async function doubleGapOfflineCase(browser) {
       const r = c.getBoundingClientRect();
       return { width: r.width, height: r.height, pixels: [c.width, c.height] };
     });
-    await page.waitForTimeout(100);
+    // Force a real interaction and return to t=0 so the observed paint is from the settled compact offline canvas,
+    // not an initial canvas from the export bootstrap.
+    const refreshStepButton = page.getByRole('button', { name: '单步', exact: true });
+    const refreshResetButton = page.getByRole('button', { name: '复位', exact: true });
+    await refreshStepButton.click();
+    await page.waitForFunction(() => {
+      const s = JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.capacitorRendered || 'null');
+      return s && Math.abs(s.t - 1 / 60) < 1e-8;
+    });
+    await settle(page);
+    await refreshResetButton.click();
+    await page.waitForFunction(() => {
+      const s = JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.capacitorRendered || 'null');
+      return s && s.t === 0;
+    });
+    await settle(page);
+    const current = await canvas.evaluate((c) => {
+      const r = c.getBoundingClientRect(), css = getComputedStyle(c);
+      return {width:c.width,height:c.height,rect:[r.width,r.height],connected:c.isConnected,css:[css.width,css.height,css.display,css.visibility]};
+    });
     const paint = await page.evaluate(() => window.__p01Paint);
-    const overlap = paint.find((x) => x.text.startsWith('正对 400 cm²'));
+    const relevant = paint.filter((x) => x.text.startsWith('正对 400 cm²'));
+    const candidates = relevant.filter((x) => x.connected && x.canvasSize?.[0] === current.width && x.canvasSize?.[1] === current.height &&
+      Math.abs(x.rect?.[0]-current.rect[0]) < 1 && Math.abs(x.rect?.[1]-current.rect[1]) < 1);
+    const overlap = candidates.at(-1);
     const view = await canvas.evaluate((c) => JSON.parse(c.dataset.capacitorView || 'null'));
-    const startShot = await screenshot(page, 'double-gap-offline-1024x571-start');
-    console.log('P01_E02_OFFLINE_CROP_DIAGNOSTIC ' + JSON.stringify({stage, view, overlap, paintCount: paint.length, screenshot: startShot}));
-    assert.ok(overlap, 'actual compact overlap caption was not painted');
+    const startShot = await screenshot(page, 'double-gap-offline-1024x571-settled-start');
+    console.log('P01_E02_OFFLINE_CROP_DIAGNOSTIC ' + JSON.stringify({stage, current, view, overlap, relevantCount: relevant.length,
+      candidateCount: candidates.length, recent: relevant.slice(-5), screenshot: startShot}));
+    assert.ok(overlap, 'settled offline overlap caption paint matching the visible compact canvas was not found: ' + JSON.stringify({stage,current,recent:relevant.slice(-5)}));
     assert.ok(overlap.box[0] >= 0 && overlap.box[2] <= stage.width && overlap.box[1] >= 0 && overlap.box[3] <= stage.height,
       'actual offline overlap caption ink is clipped by the canvas: ' + JSON.stringify({stage, view, overlap}));
     const stepButton = page.getByRole('button', { name: '单步', exact: true });
