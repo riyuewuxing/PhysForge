@@ -450,6 +450,8 @@ try {
   const sumLines = files.map((name) => sha256(fs.readFileSync(path.join(OUT, name))) + '  ' + name).sort();
   fs.writeFileSync(path.join(OUT, 'SHA256SUMS'), sumLines.join('\n') + '\n');
   console.log('P01_E02_SHA256SUMS ' + sumLines.join(' | '));
+  console.log('P01_E02_REPORT_SHA256 ' + sha256(fs.readFileSync(path.join(OUT, 'report.json'))));
+  console.log('P01_E02_MANIFEST_SHA256 ' + sha256(fs.readFileSync(path.join(OUT, 'SHA256SUMS'))));
   console.log('P01_E02_CASE_EVIDENCE ' + JSON.stringify(report.cases));
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (summaryPath) fs.appendFileSync(summaryPath,
