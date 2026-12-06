@@ -3,8 +3,8 @@
   "task_id": "PF-Q06-LUNA-20261206",
   "agent": "Luna-Q06",
   "branch": "assist/v4-final-20261206-q06",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:33:07Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T05:36:45Z",
   "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -26,23 +26,20 @@
     ]
   },
   "completed": [
-    "Confirmed public repository visibility and branch absence; created isolated branch from exact product base.",
-    "Read frozen mission and required protocol/visual-contract/requalification/final-receipt sources; extracted only the 14 Q06 ledger rows.",
-    "Recorded exact authorized scope and existing evidence references.",
-    "Added a Q06-only Actions workflow on the public standard runner: four allowed existing direct test files plus nine per-preset oracle assertions; no product-source edits.",
-    "Added a model-canvas-only Chromium harness scoped to the exact nine C03/C01/N02 presets, 4 viewport sizes × 2 themes; execution is pending.",
-    "Committed a task-only scoped test/browser harness and Q06 A–G checkpoint documents; the public Actions run has not yet executed.",
-    "Public Actions run 47612993582 started on exact scoped source SHA 2f73eec and reached the test step; the JSON-only Vitest reporter exited 1, preserving a real red result. Artifact 15971559913 uploaded. The artifact was not readable from this read-only execution workspace.",
-    "Second public run 47613161510 confirmed dependency install and ran Vitest; runner diagnostic reported 5 files, 60 passed assertions, 0 failed assertions. Exact verifier then flagged the custom script test file as missing/empty and the command exit remained red; artifact uploaded. The cause must be resolved from per-file status evidence.",
-    "Third public run 47613282922 completed a browser capture of 72 whitelisted C03/C01/N02 Canvas PNGs at four viewport sizes × two themes, with 0 external requests and 0 console errors. Existing model test suites passed 60 assertions / 17 suites; one Q06 custom test file failed collection with 0 assertions (1 failed suite), so the exact oracle file remains unexecuted. The run was preserved RED. Artifact 15972227486 uploaded (SHA256 digest f56f4760cfcf9580a7239d6a764c4890268d7b577b0d21039a507238bab6dbd4).",
-    "Fourth public run 47613526703 confirmed the exact collection failure: Cannot find package @physforge/sim-sdk imported from the task-local scripts file. All 4 existing authorized model test files passed (60 assertions; 17 suites). The only fix is in the task-only test harness: use the package's direct relative source import to make the same helper resolve outside a workspace package."
+    "Established isolated public task branch from exact product base; no product model/shared files changed.",
+    "Executed the exact 9 allowed per-preset physical oracles and four existing target-model test files on public Actions source SHA 2a7d8e7c9d25684d15ea79a80e19b473282a7fae: 5 test files, 19 suites, 69 assertions passed, 0 failures.",
+    "Rendered only the nine allowed Canvas plugins/presets in Chromium on public ubuntu-latest across 390x844 DPR2, 1280x720, 1920x1080, 3840x2160 and chalkboard/projector: 72 PNGs; 0 external requests and 0 console errors.",
+    "Artifact 15972576625 uploaded; ZIP SHA256 1129caa1ba636812f6345a865279ac891fa48d6df42f3c8ca80e37fa4bf04077; browser JSON records each screenshot SHA256/member and pixel/primitive metrics.",
+    "Filled all 14 unique Q06 A–G matrix rows; nine allowed rows have direct A oracle PASS, B/C/D held below full acceptance, E/F/G NOT_RUN; two mixed EV rows and three unqualified magnetism rows remain HOLD.",
+    "Preserved all earlier red test-runner evidence and corrected only the task-local helper import; no strict qualification ledger changed."
   ],
   "remaining": [
-    "Rerun exact scoped tests after the task-only relative-import correction; print exact result details.",
-    "When tests truly pass, run the same allowed Canvas capture; otherwise preserve red and record the exact error.",
-    "Update matrix A–G accurately from verified tests and visual evidence; preserve five holds; stop."
+    "Human review of raw 72 PNGs, physical coordinate/readout correlation, real Workbench/Story cycle and controls, exports, and file:// offline proof remain uncompleted; raw artifact visual readback was blocked by this subagent's read-only environment.",
+    "EV two-row isolation remains unverified and no mixed-mode source/runtime/export was accessed.",
+    "Three classroom magnetic-demo rows remain NOT_QUALIFIED pending Sol's independent scientific review."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Commit the task-only test-helper import correction and verify exact public-run test+browser outcomes."
+  "stop_reason": "STOPPED_PARTIAL: the fixed 14-row scope is fully recorded, and all safe direct oracle/browser-capture work was executed. Full A–G acceptance remains incomplete: raw screenshot human review and real coordinate/control/export/offline evidence were not obtained, and five restricted rows were deliberately held. No further Q06 source or mode access is authorized from this subagent; handoff to Root/Sol for remaining safe review.",
+  "next_action": "Root/Sol may inspect artifact 15972576625 in a writable review environment, perform only the still-authorized local A–G checks, and retain all five explicit holds unless isolation/science review is independently resolved.",
+  "measurement_source_sha": "2a7d8e7c9d25684d15ea79a80e19b473282a7fae"
 }
