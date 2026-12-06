@@ -1,0 +1,76 @@
+{
+  "kind": "P04_HISTORICAL_EVENT_NATIVE_OFFLINE_REUSE_AUDIT",
+  "status": "REVIEWED_SCOPED_NOT_STRICT",
+  "chat02Base": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "priorEventProduct": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+  "oldToNewChangedScopes": [
+    "R02 geometry.ts/plugin.ts and dedicated test",
+    "R03 geometry.ts/plugin.ts and engine.test.ts"
+  ],
+  "enginesAndPhysicsCoreByteUnchanged": true,
+  "previousHistoricEvents": [
+    {
+      "run": 47075610061,
+      "archive": 15704227645,
+      "sha256": "8d405628dc08ab6135ceb85e8c84961b1ea8e794874d7764d05b1b8969315465",
+      "results": {
+        "poincareEventTimes": [
+          7.529167,
+          15.029167,
+          30.020833
+        ],
+        "poincareSamples": [
+          1,
+          4,
+          13
+        ],
+        "beatTheory": 3.6782407461071136,
+        "beatCaptured": 3.679167,
+        "coriolisRotationTheory": 5.235987755982989,
+        "coriolisCaptured": 5.245833
+      }
+    },
+    {
+      "run": 47076053013,
+      "archive": 15702699332,
+      "sha256": "6c28e730b35ed9015cb12bde079430ce83cd3bfa4a0808ade990043d08e44aff",
+      "results": {
+        "singleInteractionT": 8.029167,
+        "singleSeparationT": 18.025,
+        "singleRight": 0.12868290251339617,
+        "doubleSeparationT": 18.041667,
+        "doubleMiddle": 0.14233344803590509,
+        "lorentzStaticVariants": 3
+      }
+    }
+  ],
+  "native": {
+    "scope": "historical; don't use the early browser native exports to claim full representative late events or current independent signoff",
+    "artifacts": [
+      16000208174,
+      15999557737
+    ],
+    "svgCount": 11,
+    "minNumericTextUserUnits": 16,
+    "observedNativeTimeR02": 1.05,
+    "observedNativeTimeR03": 2.05,
+    "visuallyRead": [
+      "minkowski-lorentz-twins--initial-native.png",
+      "tdse-double-barrier-resonance--late-native.png",
+      "chaos-double-pendulum--late-native.png"
+    ]
+  },
+  "offline": {
+    "scope": "scoped G; affected geometry must be replayed on new source; shared web camera is outside standalone use",
+    "run": 47688482781,
+    "artifacts": [
+      16003848840,
+      16002854665
+    ],
+    "rows": 12,
+    "htmlHashesVerified": true,
+    "errors": 0,
+    "externalRequests": 0
+  },
+  "strictDelta": 0
+}
