@@ -9,7 +9,7 @@ import {launchBrowser} from './visual-audit.mjs';
 const mode=process.argv[2],out='artifacts/c014-t03-e06-damping-offline-'+mode;assert.ok(['desktop','phone'].includes(mode));
 const manifest=JSON.parse(fs.readFileSync(out+'/provenance.json','utf8'));
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const assigned={'em-eddy-vortex-field':['eddy-solid-vs-slotted-pendulum','eddy-zero-damping']};
+const assigned={'em-eddy-vortex-field':['eddy-solid-vs-slotted-pendulum','eddy-zero-damping','vortex-neutral-crossing']};
 const expectedEddy={
   'betatron-vortex-acceleration':{mode:'betatron-vortex',R:1.2,beta:1.5,q:1.6},
   'eddy-solid-vs-slotted-pendulum':{mode:'eddy-damping-compare',L:1},
@@ -71,7 +71,7 @@ function inspect(f,id){
   for(const t of captions){const r=rect(t);assert.ok(r.left>=-1&&r.top>=-1&&r.right<=v.width+1&&r.bottom<=v.height+1,'caption clipped '+t.text);
    for(const rod of rods){const p=rod.width/2+1;assert.ok(!crosses(rod.points[0],rod.points[1],{left:r.left-p,right:r.right+p,top:r.top-p,bottom:r.bottom+p}),'rod crosses caption '+t.text)}
   }
-  for(let i=0;i<captions.length;i++)for(let j=i+1;j<captions.length;j++){const a=rect(captions[i]),b=rect(captions[j]);assert.ok(!(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1),'caption overlap')}
+  for(let i=0;i<captions.length;i++)for(let j=i+1;j<captions.length;j++){const a=rect(captions[i]),b=rect(captions[j]);assert.ok(!(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1),'caption overlap '+JSON.stringify({a:captions[i].text,b:captions[j].text,ar:a,br:b,view:v}))}
   return {kind:'damping-rod-glyph',rods,captions:captions.map(t=>({text:t.text,rect:rect(t)}))};
  }
  if(id==='vortex-neutral-crossing'){
@@ -153,7 +153,7 @@ try{
       await play.click();
       await page.waitForFunction(({model,id})=>{
         const c=document.querySelector('[data-testid="sf-canvas"]'),s=JSON.parse(c?.dataset[model==='em-eddy-vortex-field'?'eddyRendered':'wireRendered']||'null');
-        return s?.t>(3.8);
+        return s?.t>(id==='vortex-neutral-crossing'?9:3.8);
       },{model,id},{timeout:45000});
       await play.click();
       await page.waitForFunction(model=>{
@@ -165,7 +165,9 @@ try{
       await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
       const cover=await canvas.evaluate(c=>{const b=c.getBoundingClientRect(),hits=[];for(const x of [.1,.5,.9])for(const y of [.1,.5,.9]){const el=document.elementFromPoint(b.left+b.width*x,b.top+b.height*y);hits.push({x,y,testid:el?.getAttribute('data-testid'),onCanvas:el===c});}return hits});
       assert.ok(cover.every(h=>h.onCanvas),'actual canvas is covered: '+JSON.stringify(cover));
-      const state=await read(),visual=inspect(await page.evaluate(()=>window.__sfPaint()),id),image=await page.screenshot({path:out+'/'+model+'--'+id+'--offline.png',fullPage:true});
+      const state=await read(),paint=await page.evaluate(()=>window.__sfPaint());
+      if(mode==='phone'&&state.mode==='eddy-damping-compare')assert.ok(paint.v.height>=1.25*paint.v.width,'portrait layout required');
+      const visual=inspect(paint,id),image=await page.screenshot({path:out+'/'+model+'--'+id+'--offline.png',fullPage:true});
       assert.ok(image.length>5000,id+' offline screenshot');
       const key=model+'--'+id,expected=await preset.getAttribute('aria-pressed');
       assert.equal(expected,'true');
@@ -178,6 +180,6 @@ try{
     await page.close();
   }
   assert.deepEqual(errors,[]);assert.deepEqual(httpRequests,[]);
-  assert.equal(Object.keys(rows).length,2);
+  assert.equal(Object.keys(rows).length,3);
   fs.writeFileSync(out+'/offline-report.json',JSON.stringify({source:manifest.source,auditSource:process.env.GITHUB_SHA,files:manifest.files,rows,photos,errors,httpRequests},null,2)+'\n');
 }finally{await browser?.close();}

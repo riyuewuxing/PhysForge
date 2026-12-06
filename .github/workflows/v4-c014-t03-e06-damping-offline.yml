@@ -1,8 +1,8 @@
-name: V4 C014 T03 E06 damping standalone final
+name: V4 C014 T03 E06 damping portrait standalone final
 on:
   push:
-    branches: ['cloud/v4-c014-t03-e06-damping-offline']
-    paths: ['.github/workflows/v4-c014-t03-e06-damping-offline.yml','scripts/v4-c014-t03-e06-damping-offline.mjs']
+    branches: ['cloud/v4-c014-t03-e06-damping-portrait']
+    paths: ['.github/workflows/v4-c014-t03-e06-damping-offline.yml','scripts/v4-c014-t03-e06-damping-offline.mjs','apps/singlefile-exporter/src/SingleFileApp.tsx']
 permissions:
   contents: read
   actions: read
@@ -27,6 +27,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: |
           node --check scripts/v4-c014-t03-e06-damping-offline.mjs
+          pnpm typecheck
           mkdir -p artifacts/c014-t03-e06-damping-html
           for model in em-eddy-vortex-field; do node apps/singlefile-exporter/export.mjs --model "$model" --out "artifacts/c014-t03-e06-damping-html/$model.html"; done
           node --input-type=module -e "import fs from 'node:fs';import {createHash} from 'node:crypto';const dir='artifacts/c014-t03-e06-damping-html';fs.writeFileSync(dir+'/provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,files:['em-eddy-vortex-field'].map(model=>({model,sha256:createHash('sha256').update(fs.readFileSync(dir+'/'+model+'.html')).digest('hex')}))}))"

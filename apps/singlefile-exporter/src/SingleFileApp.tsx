@@ -1060,10 +1060,10 @@ export const SingleFileApp: React.FC = () => {
       </header>
 
       <main data-layout={tabletPortrait?'tablet-portrait':compactLayout?'compact':'side'} className={`relative flex-1 flex min-h-0 overflow-hidden ${tabletPortrait?'flex-col':''}`}>
-        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice?'overflow-y-auto':''}`}>
+        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||capacitorSlice||electroSlice||(eddySlice&&params.mode==='eddy-damping-compare'&&compactLayout)?'min-h-0':''} ${capacitorSlice||electroSlice||(eddySlice&&params.mode==='eddy-damping-compare'&&compactLayout)?'overflow-y-auto':''}`}>
           <div
             ref={stageBoxRef}
-            className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
+            className={`relative flex-1 rounded-xl overflow-hidden border ${eddySlice&&params.mode==='eddy-damping-compare'&&compactLayout?'shrink-0 min-h-[620px]':capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className="block w-full h-full" />
