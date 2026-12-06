@@ -77,6 +77,20 @@ async function settle(page){
   await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
   await page.waitForTimeout(100);
 }
+async function forceCanvasRedraw(page,item){
+  // The model is static-analytic and correctly does not repaint on every RAF.
+  // A one-CSS-pixel viewport excursion and exact restoration invokes the real
+  // ResizeObserver/render path without changing the stock parameters or final
+  // viewport used for screenshots.
+  await page.setViewportSize({width:item.w+1,height:item.h});
+  await settle(page);
+  await page.setViewportSize({width:item.w,height:item.h});
+  await settle(page);
+  const dimensions=await page.evaluate(()=>({width:innerWidth,height:innerHeight}));
+  assert.deepEqual(dimensions,{width:item.w,height:item.h},'browser viewport did not return to the requested exact CSS dimensions');
+  const count=await page.evaluate(()=>window.__p03N01Ink?.length??0);
+  assert.ok(count>0,'exact-size viewport redraw produced no instrumented canvas labels');
+}
 async function actualControlRoundTrip(page,preset){
   const spec=preset==='photoelectric-high-energy-stopped'?{id:'param-slider-anodeVoltageV',direction:'ArrowRight'}:
     preset==='photoelectric-same-frequency-bright'?{id:'param-slider-intensityRel',direction:'ArrowLeft'}:
@@ -123,20 +137,29 @@ async function run(){
         await page.addInitScript(initInstrumentation);
         await page.goto(url.href,{waitUntil:'domcontentloaded'});
         await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='modern-photoelectric-compton');
-        await page.getByTestId('preset-select').waitFor();
+        await page.locator('[data-testid="preset-select"]').waitFor({state:'attached'});
+        // Discard first-route paint from the application's prior/default scene.
+        // selectPreset + an exact-size viewport round-trip then records only this
+        // stock preset at the requested CSS viewport.
+        await page.evaluate(()=>{window.__p03N01Ink=[];window.__p03N01Stroke=[];});
         await selectPreset(page,item.preset,true);
         assert.equal(await page.getByTestId('preset-select').inputValue(),item.preset);
         await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]');return !!c&&c.width>0&&c.height>0&&c.getBoundingClientRect().width>0;});
         await settle(page);
+        // Reset and redraw the real target scene before reading its canvas
+        // glyphs. Static-analytic models intentionally do not repaint each RAF.
+        await page.evaluate(()=>{window.__p03N01Ink=[];window.__p03N01Stroke=[];});
+        await forceCanvasRedraw(page,item);
         row.controlRoundTrip=(item.kind==='desktop'||item.kind==='uhd')?await actualControlRoundTrip(page,item.preset):null;
         for(const mode of ['workbench','speech']){
           if(mode==='speech'){
+            await page.evaluate(()=>{window.__p03N01Ink=[];window.__p03N01Stroke=[];});
             await page.getByTestId('btn-fullscreen-speech').click();
             await page.getByTestId('btn-exit-fullscreen-speech').waitFor();
-            await settle(page);
+          }else{
+            await page.evaluate(()=>{window.__p03N01Ink=[];window.__p03N01Stroke=[];});
           }
-          await page.evaluate(()=>{window.__p03N01Ink=[];window.__p03N01Stroke=[];});
-          await settle(page);
+          await forceCanvasRedraw(page,item);
           const data=await page.evaluate(()=>{
             const c=document.querySelector('[data-testid="simulation-canvas"]');
             const r=c.getBoundingClientRect();
