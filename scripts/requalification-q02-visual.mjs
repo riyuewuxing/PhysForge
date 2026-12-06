@@ -15,7 +15,7 @@ const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
 assert.equal(build.distSha256,digest(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,digest(fs.readFileSync(dist+'/index.html')));
 assert.equal(git(['merge-base',build.source,source]),build.source);
-assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>/^(scripts\/|docs\/|\.github\/workflows\/|simulations\/em-(?:wireframe-rotation|eddy-vortex-field)\/q02-final\.test\.ts$)/.test(s)));
+assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(s=>/^(LUNA_RUN_STATE_Q02\.json$|scripts\/|docs\/|\.github\/workflows\/|simulations\/em-(?:wireframe-rotation|eddy-vortex-field)\/q02-final\.test\.ts$)/.test(s)));
 assert.equal(build.source,process.env.PHYSFORGE_PRODUCT_SHA);
 fs.mkdirSync(out,{recursive:true});fs.mkdirSync('artifacts/ui-audit',{recursive:true});
 const assigned={
