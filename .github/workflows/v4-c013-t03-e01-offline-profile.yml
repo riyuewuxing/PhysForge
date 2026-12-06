@@ -1,0 +1,53 @@
+name: V4 C013 T03 E01 profile rail and signed preset regression
+on:
+  push:
+    branches: ['cloud/v4-c013-t03-e01-offline-profile']
+    paths: ['.github/workflows/v4-c013-t03-e01-offline-profile.yml','scripts/v4-c013-t03-e01-offline-profile.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          pnpm typecheck
+          pnpm exec vitest run simulations/em-electrostatic-field apps/web/src/stage/e01-deflection-camera.test.ts --reporter=json --outputFile=artifacts/c013-t03-e01-offline-profile-tests.json
+          node --check scripts/v4-c013-t03-e01-offline-profile.mjs
+          node scripts/v4-c013-t03-e01-offline-profile.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c013-t03-e01-offline-profile
+          path: |
+            artifacts/c013-t03-e01-offline-profile/
+            artifacts/c013-t03-e01-offline-profile-tests.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
