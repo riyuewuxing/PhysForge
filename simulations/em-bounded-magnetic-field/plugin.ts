@@ -749,7 +749,8 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
         for(const {x,y} of b1FieldSampleWindow(state,params).electricCenters){
           const base=toScreen(x,y-.35*sgn);
           const tip=toScreen(x,y+.35*sgn);
-          if (!backgroundSymbolVisible(electricMarkBounds(base.sx,base.sy,tip.sy), viewport.backgroundSymbolOcclusions)) continue;
+          const mark=electricMarkBounds(base.sx,base.sy,tip.sy);
+          if(mark.left<0||mark.top<0||mark.right>viewport.width||mark.bottom>viewport.height||!backgroundSymbolVisible(mark, viewport.backgroundSymbolOcclusions)) continue;
           drawArrow(ctx, base.sx, base.sy, tip.sx, tip.sy, paper?'#92400e':'rgba(251, 191, 36, 0.78)', 'E');
         }
       }
@@ -853,6 +854,21 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
       }
     }
 
+    // The host supplies measured actual chrome, not guessed screen fractions.
+    // Use one shared lane for the legend and event callout exclusions.
+    ctx.save();
+    ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='left';
+    const decompositionLegend=params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0;
+    const hudWidth=Math.ceil(Math.max(ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width,decompositionLegend?71+ctx.measureText('v_rot 圆周分量').width:0))+4;
+    ctx.restore();
+    const obstacles=viewport.backgroundSymbolOcclusions??[];
+    const preferredY=viewport.height-102;
+    const xs=[12,...obstacles.map(r=>r.right+10)];
+    const ys=[preferredY,...obstacles.map(r=>r.top-27)];
+    const candidates=xs.flatMap(x=>ys.map(y=>({x,y,box:{left:x-3,right:x+hudWidth,top:y-(decompositionLegend?32:16),bottom:y+21}})))
+      .filter(({box})=>box.left>=0&&box.right<=viewport.width&&box.top>=0&&box.bottom<=viewport.height&&backgroundSymbolVisible(box,obstacles))
+      .sort((a,b)=>Math.hypot(a.x-12,a.y-preferredY)-Math.hypot(b.x-12,b.y-preferredY));
+    const hud=candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-32,bottom:preferredY+21}};
     // 5. 临界出入界钉点
     if(!activeLayers.has('eventPins')&&'dataset' in ctx.canvas)delete ctx.canvas.dataset.b1EventCallouts;
     if (activeLayers.has('eventPins')) {
@@ -882,9 +898,7 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
         const pins=state.particles.flatMap(track=>[track.state.position,
           ...(track.entryPoint?[track.entryPoint]:[]),...(track.exitPoint?[track.exitPoint]:[])]).map(onScreen);
         const traces=activeLayers.has('trajectory')?state.particles.map(track=>track.trail.map(onScreen)):[];
-        const lane={left:8,right:Math.min(viewport.width-8,Math.max(
-          ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width)+24),
-          top:viewport.height-124,bottom:viewport.height-71};
+        const lane=hud.box;
         const labels=events.map(e=>({...e,width:Math.ceil(ctx.measureText(e.text).width)+16}));
         const callouts=layoutB1EventCallouts(labels,traces,[...pins,...events.map(e=>e.anchor)],
           [...viewport.backgroundSymbolOcclusions??[],lane],viewport.width,viewport.height,fontSize+10);
@@ -909,12 +923,12 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     // Keep the coordinate/field convention outside the central trajectory and controls.
     ctx.save();ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='left';
     ctx.fillStyle=paper?'#334155':'#cbd5e1';
-    const y=viewport.height-102;
-    ctx.fillText(b1FieldCaption(params),12,y);
-    ctx.fillText(b1StateCaption(state,params),12,y+17);
+    const {x,y}=hud;
+    ctx.fillText(b1FieldCaption(params),x,y);
+    ctx.fillText(b1StateCaption(state,params),x,y+17);
     if(params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0){
-      ctx.fillStyle=paper?'#92400e':'#fbbf24';ctx.fillText('v_d 漂移',12,y-17);
-      ctx.fillStyle=paper?'#be185d':'#f472b6';ctx.fillText('v_rot 圆周分量',83,y-17);
+      ctx.fillStyle=paper?'#92400e':'#fbbf24';ctx.fillText('v_d 漂移',x,y-17);
+      ctx.fillStyle=paper?'#be185d':'#f472b6';ctx.fillText('v_rot 圆周分量',x+71,y-17);
     }
     ctx.restore();
   }
