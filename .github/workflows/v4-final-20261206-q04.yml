@@ -1,0 +1,168 @@
+name: V4 fixed-batch 02 Q04 public evidence
+
+on:
+  push:
+    branches: ['assist/v4-final-20261206-q04']
+    paths:
+      - '.github/workflows/v4-final-20261206-q04.yml'
+      - 'scripts/q04-final-browser-audit.mjs'
+      - 'simulations/builder-custom-ode-lab/**'
+      - 'simulations/comp-chaos-normal-coriolis/**'
+      - 'simulations/thermo-cycles-kinetic-md/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: v4-fixed-batch-02-q04
+  cancel-in-progress: false
+
+jobs:
+  q04:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PHYSFORGE_PRODUCT_SHA: 5bcb02b5e8deba05eeeb9695e6283d8534f5cabc
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - name: Checkout exact Q04 audit source without a write token
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Confirm baseline ancestry and Q04-only diff
+        run: |
+          node --input-type=module <<'JS'
+          import {execFileSync} from 'node:child_process';
+          import assert from 'node:assert/strict';
+          const base=process.env.PHYSFORGE_PRODUCT_SHA;
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          assert.equal(execFileSync('git',['merge-base',base,source],{encoding:'utf8'}).trim(),base);
+          const changed=execFileSync('git',['diff','--name-only',base,source],{encoding:'utf8'}).trim().split('\\n').filter(Boolean);
+          const allowed=[
+            /^docs\\/ui-reference-replica\\/final-luna-20261206\\/Q04-(?:state\\.json|handoff\\.md|ag-matrix\\.tsv)$/,
+            /^simulations\\/builder-custom-ode-lab\\/q04-final-visual\\.test\\.ts$/,
+            /^simulations\\/thermo-cycles-kinetic-md\\/q04-final-visual\\.test\\.ts$/,
+            /^scripts\\/q04-final-browser-audit\\.mjs$/,
+            /^\\.github\\/workflows\\/v4-final-20261206-q04\\.yml$/
+          ];
+          assert.ok(changed.length>0);
+          const outside=changed.filter(p=>!allowed.some(re=>re.test(p)));
+          assert.deepEqual(outside,[],'Q04 task crossed its authorized file boundary');
+          console.log(JSON.stringify({productBase:base,source,changed,outside}));
+          JS
+      - run: pnpm install --frozen-lockfile
+      - name: Run exactly discovered Q04 direct model tests
+        run: |
+          mkdir -p artifacts/q04 artifacts/ui-audit
+          pnpm exec vitest run \
+            simulations/builder-custom-ode-lab/engine.test.ts \
+            simulations/builder-custom-ode-lab/framing.test.ts \
+            simulations/builder-custom-ode-lab/q04-final-visual.test.ts \
+            simulations/comp-chaos-normal-coriolis/engine.test.ts \
+            simulations/thermo-cycles-kinetic-md/engine.test.ts \
+            simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts \
+            simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts \
+            --reporter=json --outputFile=artifacts/q04/tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/q04/tests.json','utf8'));
+          const required=[
+            'simulations/builder-custom-ode-lab/engine.test.ts',
+            'simulations/builder-custom-ode-lab/framing.test.ts',
+            'simulations/builder-custom-ode-lab/q04-final-visual.test.ts',
+            'simulations/comp-chaos-normal-coriolis/engine.test.ts',
+            'simulations/thermo-cycles-kinetic-md/engine.test.ts',
+            'simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts',
+            'simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts'
+          ];
+          const rows=[];
+          for(const name of required){
+            const hits=r.testResults.filter(t=>t.name.replaceAll('\\\\','/').endsWith(name));
+            assert.equal(hits.length,1,'exactly one discovered result for '+name);
+            const t=hits[0];
+            assert.equal(t.status,'passed',name);
+            assert.ok(t.assertionResults.length>0,'nonzero assertion count for '+name);
+            assert.ok(t.assertionResults.every(a=>a.status==='passed'),'all assertions pass in '+name);
+            rows.push({file:name,assertions:t.assertionResults.length});
+          }
+          fs.writeFileSync('artifacts/q04/test-discovery.json',JSON.stringify({results:rows,totalAssertions:rows.reduce((n,r)=>n+r.assertions,0)},null,2));
+          console.log(JSON.stringify(rows));
+          JS
+      - name: Type-check frozen product and Q04 tests
+        run: pnpm typecheck
+      - name: Build once on the public standard runner
+        run: pnpm build
+      - name: Bind runtime-identical product and exact dist provenance
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {execFileSync} from 'node:child_process';
+          import {createHash} from 'node:crypto';
+          import {gzipSync} from 'node:zlib';
+          import assert from 'node:assert/strict';
+          const root='apps/web/dist',base=process.env.PHYSFORGE_PRODUCT_SHA;
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          const changed=execFileSync('git',['diff','--name-only',base,source],{encoding:'utf8'}).trim().split('\\n').filter(Boolean);
+          const allowed=[
+            /^docs\\/ui-reference-replica\\/final-luna-20261206\\/Q04-(?:state\\.json|handoff\\.md|ag-matrix\\.tsv)$/,
+            /^simulations\\/builder-custom-ode-lab\\/q04-final-visual\\.test\\.ts$/,
+            /^simulations\\/thermo-cycles-kinetic-md\\/q04-final-visual\\.test\\.ts$/,
+            /^scripts\\/q04-final-browser-audit\\.mjs$/,
+            /^\\.github\\/workflows\\/v4-final-20261206-q04\\.yml$/
+          ];
+          const runtimeDiff=changed.filter(p=>!allowed.some(re=>re.test(p)));
+          assert.deepEqual(runtimeDiff,[],'runtime product must stay identical to the exact baseline');
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(d,e.name);return e.isDirectory()?walk(f):[[path.relative(root,f),hash(fs.readFileSync(f))]];
+          });
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*assets\\/(index-[^"]+\\.js)"/)?.[1];
+          assert.ok(js,'built app entry');
+          const files=walk(root),entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          assert.ok(entryGzipBytes<350*1024,'entry gzip budget');
+          const provenance={productBase:base,observedSource:source,runtimeDiff,distSha256:hash(JSON.stringify(files)),indexSha256:hash(html),entry:js,entrySha256:hash(fs.readFileSync(path.join(root,'assets',js))),entryGzipBytes,files:files.length};
+          fs.writeFileSync(path.join(root,'q04-product-provenance.json'),JSON.stringify(provenance,null,2));
+          fs.writeFileSync('artifacts/q04/build-provenance.json',JSON.stringify(provenance,null,2));
+          console.log(JSON.stringify(provenance));
+          JS
+      - name: Verify and install existing public CJK runner font
+        uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          echo "CJK_FONT_MATCH=$(fc-match -f '%{family}|%{file}' 'sans-serif:lang=zh')" >> "$GITHUB_ENV"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Run actual Q04 online and file URL browser audits
+        timeout-minutes: 15
+        run: node scripts/q04-final-browser-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q04-final-evidence-${{ github.sha }}
+          path: |
+            artifacts/q04/
+            artifacts/ui-audit/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
