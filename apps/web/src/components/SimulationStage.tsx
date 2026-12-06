@@ -651,6 +651,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const electroTubeFitRef=useRef<{key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const wireSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const eddySafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const eddyZeroRampStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const generatorSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const generatorStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const lcSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -1938,20 +1939,55 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
       }
     }
+    const eddyDeck=p.meta.id==='em-eddy-vortex-field'?requestedStoryDeckRef.current:null;
+    const eddyBeat=eddyDeck&&eddyDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    // Only the generated, reset-paused, physically confined stock orbit may
+    // borrow the measured automatic camera. Authored/manual views own theirs.
+    const eddyZeroRampStory=!!eddyDeck&&eddyDeck.id==='em-eddy-vortex-field:presets'&&
+      eddyBeat?.id==='vortex-zero-ramp'&&eddyBeat.simAction==='reset-pause'&&!eddyBeat.camera&&
+      pm.mode==='betatron-vortex'&&pm.bDotRate===0&&pm.bField0===2&&pm.particleChargeRatio===1&&
+      pm.cylinderRadiusR===1.8&&pm.particleInitRadius===.3&&latestRef.current.presentationMode&&
+      latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&scrub===null;
+    const oldEddyStory=eddyZeroRampStoryCameraRef.current;
+    if(oldEddyStory&&(!eddyZeroRampStory||cameraRef.current!==oldEddyStory.applied)){
+      eddyZeroRampStoryCameraRef.current=null;
+      if(p.meta.id==='em-eddy-vortex-field'&&cameraRef.current===oldEddyStory.applied&&
+          !userTransformedViewRef.current&&!storyCameraTweenRef.current){
+        cameraRef.current=oldEddyStory.original;baseScaleRef.current=oldEddyStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...oldEddyStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*oldEddyStory.original.scale/Math.max(1e-6,oldEddyStory.zoomBase)));
+      }
+    }
     const eddyAutomatic=p.meta.id==='em-eddy-vortex-field'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||eddyZeroRampStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(eddyAutomatic&&drawState!==null){
       const model=p as unknown as EddyStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as EddyVortexParams,ss=drawState as EddyVortexState;
       const portraitLane=v.width<=500?q02Lane():null;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.cylinderRadiusR,pp.pendulumLengthL,pp.particleInitRadius,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,portraitLane&&Object.values(portraitLane).map(x=>Math.round(x*4)/4)]);
+      const storySafe=eddyZeroRampStory?(()=>{
+        const box=canvas.getBoundingClientRect(),os=readMeasuredObstacles();
+        const hud=document.querySelector<HTMLElement>('[data-testid="story-hud"]'),r=hud?.getBoundingClientRect();
+        if(r&&r.width>0&&r.height>0&&getComputedStyle(hud!).visibility!=='hidden')os.push({role:'dock',rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}});
+        if(v.width<=500)return measuredInductionPortraitLane(v.width,v.height,os);
+        // Actual rectangles only; keep a positive CSS clearance rather than
+        // sacrificing a second oversized margin on an already docked Story.
+        const pad=Math.max(12,.02*Math.min(v.width,v.height)),safe={left:pad,right:v.width-pad,top:pad,bottom:v.height-pad};
+        for(const {role,rect} of intersectingLaneObstacles(v.width,v.height,os)){
+          if(role==='panel')safe.right=Math.min(safe.right,rect.left-pad);
+          else if(role==='dock')safe.bottom=Math.min(safe.bottom,rect.top-pad);
+          else safe.top=Math.max(safe.top,rect.bottom+pad);
+        }
+        return safe;
+      })():null;
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.cylinderRadiusR,pp.pendulumLengthL,pp.particleInitRadius,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,portraitLane&&Object.values(portraitLane).map(x=>Math.round(x*4)/4),eddyZeroRampStory,storySafe&&Object.values(storySafe).map(x=>Math.round(x*4)/4)]);
       const fresh=eddySafeRef.current?.key!==key;
-      if(fresh){
-        eddySafeRef.current={key,safe:portraitLane??actualLane()};
-      }
+      if(fresh){eddySafeRef.current={key,safe:storySafe??portraitLane??actualLane()};}
       const safe=eddySafeRef.current!.safe;
       if(fresh||!model.eddyBoundsFit(ss,pp,v,safe)){
         const next=model.fitEddyViewport(ss,pp,v,safe);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+        if(next){
+          if(eddyZeroRampStory){const owner=eddyZeroRampStoryCameraRef.current;eddyZeroRampStoryCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+        }
       }
     }
     const generatorDeck=p.meta.id==='em-ac-generator-rms'?requestedStoryDeckRef.current:null;
