@@ -62,16 +62,24 @@ export interface EddySafeRect{left:number;right:number;top:number;bottom:number}
 const rFor=(p:EddyVortexParams)=>Math.max(.2,p.cylinderRadiusR);
 const lFor=(p:EddyVortexParams)=>Math.max(.4,p.pendulumLengthL);
 const bob=(side:number,th:number,L:number)=>({x:side*1.4*L+L*Math.sin(th),y:.5*L-L*Math.cos(th)});
-export function eddyDiagramBounds(s:EddyVortexState,p:EddyVortexParams){
+// Diagram-only placement: preserve both physical pendulum lengths and angles.
+export function eddyPortrait(v?:Pick<Viewport,'width'|'height'>){return !!v&&v.width<=500&&v.height>=1.25*v.width;}
+export function eddyPivot(side:number,L:number,v?:Pick<Viewport,'width'|'height'>){
+  return eddyPortrait(v)?{x:0,y:(side<0?1.75:-.95)*L}:{x:side*1.4*L,y:.5*L};
+}
+export function eddyDisplayBob(side:number,th:number,L:number,v?:Pick<Viewport,'width'|'height'>){
+  const q=eddyPivot(side,L,v);return {x:q.x+L*Math.sin(th),y:q.y-L*Math.cos(th)};
+}
+export function eddyDiagramBounds(s:EddyVortexState,p:EddyVortexParams,v?:Pick<Viewport,'width'|'height'>){
   if(p.mode==='eddy-damping-compare'){
-    const L=lFor(p);return {minX:-2.8*L,maxX:2.8*L,minY:-.93*L,maxY:1.1*L};
+    const L=lFor(p);return eddyPortrait(v)?{minX:-1.25*L,maxX:1.25*L,minY:-2.72*L,maxY:2.46*L}:{minX:-2.8*L,maxX:2.8*L,minY:-.93*L,maxY:1.1*L};
   }
   const R=rFor(p),r=Math.hypot(s.px,s.py),follow=r>4*R;
   if(follow)return {minX:s.px-1.45*R,maxX:s.px+1.45*R,minY:s.py-1.45*R,maxY:s.py+1.45*R};
   return {minX:Math.min(-1.98*R,s.px-.35*R),maxX:Math.max(1.98*R,s.px+.35*R),minY:Math.min(-2.65*R,s.py-1.20*R),maxY:Math.max(1.98*R,s.py+.35*R)};
 }
 export function fitEddyViewport(s:EddyVortexState,p:EddyVortexParams,v:Viewport,safe:EddySafeRect):Viewport|null{
-  const b=eddyDiagramBounds(s,p),w=safe.right-safe.left,h=safe.bottom-safe.top;
+  const b=eddyDiagramBounds(s,p,v),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<140||h<120)return null;
   const ppm=Math.min((w-(v.width<=500?52:86))/(b.maxX-b.minX),(h-70)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
@@ -79,7 +87,7 @@ export function fitEddyViewport(s:EddyVortexState,p:EddyVortexParams,v:Viewport,
     offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function eddyBoundsFit(s:EddyVortexState,p:EddyVortexParams,v:Viewport,safe:EddySafeRect){
-  const b=eddyDiagramBounds(s,p),m=createWorldMapper(v);
+  const b=eddyDiagramBounds(s,p,v),m=createWorldMapper(v);
   return m.toX(b.minX)>=safe.left+22&&m.toX(b.maxX)<=safe.right-22&&m.toY(b.maxY)>=safe.top+20&&m.toY(b.minY)<=safe.bottom-20;
 }
 function initialView(p:EddyVortexParams,v:{width:number;height:number}){
@@ -111,13 +119,13 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
   },
   referenceFrames:[{id:'eddy-probe',label:'试探粒子随动（仅涡旋）',
     getOrigin:(s,p)=>p.mode==='betatron-vortex'?{x:s.px,y:s.py}:{x:0,y:0},getVelocity:(s,p)=>p.mode==='betatron-vortex'?{x:s.vx,y:s.vy}:{x:0,y:0}}],
-  getControlHandles:(_s,p)=>{
+  getControlHandles:(_s,p,v)=>{
     if(p.mode==='betatron-vortex')return [
       {id:'cyl-radius',label:'R='+p.cylinderRadiusR.toFixed(1)+'m',position:{x:p.cylinderRadiusR,y:0},handleKind:'radius',color:'#38bdf8',showWhenIdle:false,
         onDrag:wp=>({cylinderRadiusR:Number(Math.max(.4,Math.min(1.8,Math.hypot(wp.x,wp.y))).toFixed(1))})}];
-    const L=lFor(p),point=bob(-1,p.initialAngleDeg*Math.PI/180,L);
+    const L=lFor(p),pivot=eddyPivot(-1,L,v),point=eddyDisplayBob(-1,p.initialAngleDeg*Math.PI/180,L,v);
     return [{id:'pendulum-angle',label:'初角='+p.initialAngleDeg+'°',position:point,handleKind:'angle',color:'#fbbf24',showWhenIdle:false,
-      onDrag:wp=>({initialAngleDeg:Math.round(Math.max(-60,Math.min(60,Math.atan2(wp.x+1.4*L,.5*L-wp.y)*180/Math.PI))/5)*5})}];
+      onDrag:wp=>({initialAngleDeg:Math.round(Math.max(-60,Math.min(60,Math.atan2(wp.x-pivot.x,pivot.y-wp.y)*180/Math.PI))/5)*5})}];
   },
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-eddy-vortex-field',title:'感生涡旋电场与电磁阻尼',params:p}),
     importScene:dsl=>dsl.params as Partial<EddyVortexParams>},
@@ -176,19 +184,19 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
     const dot=(x:number,y:number,r:number,c:string)=>{const q=m.toScreen(x,y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,Math.max(3*mark,m.len(r)),0,2*Math.PI);ctx.fill();};
     ctx.save();
     if(p.mode==='eddy-damping-compare'){
-      const L=lFor(p),o=computeObservables(s,p);
+      const L=lFor(p),o=computeObservables(s,p),portrait=eddyPortrait(v);
       for(const side of [-1,1]){
-        const solid=side<0,th=solid?s.solidTheta:s.slottedTheta,b=bob(side,th,L),px=side*1.4*L,col=solid?rose:green;
+        const solid=side<0,th=solid?s.solidTheta:s.slottedTheta,b=eddyDisplayBob(side,th,L,v),pivot=eddyPivot(side,L,v),px=pivot.x,py=pivot.y,col=solid?rose:green;
         if(layers.has('vortexRings')){
           // Angular overlap is explicitly a phenomenological pole-gap region.
-          const q=m.toScreen(px,.5*L),r=m.len(L),a=Math.PI/2-.45,z=Math.PI/2+.45;
+          const q=m.toScreen(px,py),r=m.len(L),a=Math.PI/2-.45,z=Math.PI/2+.45;
           ctx.save();ctx.strokeStyle=paper?'rgba(3,105,161,.18)':'rgba(56,189,248,.16)';ctx.lineWidth=m.len(.37*L);
           ctx.beginPath();ctx.arc(q.x,q.y,r,a,z);ctx.stroke();ctx.strokeStyle=blue;ctx.lineWidth=1.2*stroke;ctx.setLineDash([4,4]);
           ctx.beginPath();ctx.arc(q.x,q.y,r,a,z);ctx.stroke();ctx.restore();
-          label('gap-'+side,px,-.83*L,'等效阻尼极区 · f='+dampingOverlap(th).toFixed(2),muted);
+          label('gap-'+side,px,portrait?py-1.40*L:-.83*L,'等效阻尼极区 · f='+dampingOverlap(th).toFixed(2),muted);
         }
         if(layers.has('particle')){
-          dot(px,.5*L,.035*L,ink);line(px,.5*L,b.x,b.y,muted,2.5);
+          dot(px,py,.035*L,ink);line(px,py,b.x,b.y,muted,2.5);
           const a=m.toScreen(b.x-.22*L,b.y+.15*L),c=m.toScreen(b.x+.22*L,b.y-.15*L),w=c.x-a.x,h=c.y-a.y;
           const grad=ctx.createLinearGradient(a.x,a.y,c.x,c.y);grad.addColorStop(0,paper?'#fde68a':'#fbd38d');grad.addColorStop(.45,paper?'#b45309':'#c08446');grad.addColorStop(1,paper?'#92400e':'#5e351e');
           ctx.fillStyle=grad;ctx.strokeStyle=col;ctx.lineWidth=1.3*stroke;
@@ -198,9 +206,9 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
             ctx.fillRect(a.x,a.y,w,h*.3);ctx.strokeRect(a.x,a.y,w,h*.3);
             for(let i=0;i<4;i++){const x=a.x+i*w*.255;ctx.fillRect(x,a.y+h*.3,w*.21,h*.7);ctx.strokeRect(x,a.y+h*.3,w*.21,h*.7);}
           }
-          label('type-'+side,px,.91*L,solid?'整块铜板':'开槽铜板',col,'bold 15px sans-serif');
-          label('angle-'+side,px,.7*L,'θ='+(th*180/Math.PI).toFixed(1)+'° · γ='+(solid?p.solidDampingGamma:p.slottedDampingGamma).toFixed(2)+' s⁻¹',ink);
-          label('heat-'+side,b.x,b.y-.21*L,'Q/m='+(solid?o.solidHeatSpecific!:o.slottedHeatSpecific!).toFixed(3)+' J/kg',gold);
+          label('type-'+side,px,portrait?py+.56*L:.91*L,solid?'整块铜板':'开槽铜板',col,'bold 15px sans-serif');
+          label('angle-'+side,px,portrait?py+.30*L:.7*L,'θ='+(th*180/Math.PI).toFixed(1)+'° · γ='+(solid?p.solidDampingGamma:p.slottedDampingGamma).toFixed(2)+' s⁻¹',ink);
+          label('heat-'+side,portrait?px:b.x,portrait?py-1.64*L:b.y-.21*L,'Q/m='+(solid?o.solidHeatSpecific!:o.slottedHeatSpecific!).toFixed(3)+' J/kg',gold);
         }
       }
       resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();return;

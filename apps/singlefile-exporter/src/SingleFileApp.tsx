@@ -538,7 +538,7 @@ export const SingleFileApp: React.FC = () => {
       if(eddySlice&&frame){
         const model=targetPlugin as unknown as EddySlicePlugin,st=drawState as EddyVortexState;
         canvas.dataset.eddyRendered=JSON.stringify({t:frame.t,mode:pm.mode,cylinderRadiusR:pm.cylinderRadiusR,bDotRate:pm.bDotRate,particleChargeRatio:pm.particleChargeRatio,pendulumLengthL:pm.pendulumLengthL,eventCount:st.events.length,eventTime:st.events.at(-1)?.time,...frame.observables});
-        canvas.dataset.eddyView=JSON.stringify({bounds:model.eddyDiagramBounds(st,pm as EddyVortexParams),width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+        canvas.dataset.eddyView=JSON.stringify({bounds:model.eddyDiagramBounds(st,pm as EddyVortexParams,vp),width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       }
       if(generatorSlice&&frame){
         const model=targetPlugin as unknown as GeneratorSlicePlugin;

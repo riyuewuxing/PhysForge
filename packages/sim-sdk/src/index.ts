@@ -386,7 +386,7 @@ export interface SimulationPluginV2<TParams extends ParamRecord = ParamRecord, T
   extends SimulationPlugin<TParams, TState> {
   defaultView?: PluginDefaultViewSpec<TParams>;
   renderMode?: 'canvas2d' | 'three3d' | 'hybrid';
-  getControlHandles?: (state: TState, params: TParams) => ControlHandle[];
+  getControlHandles?: (state: TState, params: TParams, viewport?: Viewport) => ControlHandle[];
   getForceVectors?: (state: TState, params: TParams, activeLayers?: ReadonlySet<string>) => ForceVectorItem[];
   referenceFrames?: readonly ReferenceFrameSpec<TParams, TState>[];
   sceneSerializer?: {

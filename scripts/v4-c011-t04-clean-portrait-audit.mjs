@@ -42,7 +42,7 @@ try{
  const page=await context.newPage();page.setDefaultTimeout(10000);
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
  const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
- const rects=()=>page.evaluate(()=>{const c=document.querySelector('[data-testid=simulation-canvas]'),b=c.getBoundingClientRect();const rect=e=>{const r=e.getBoundingClientRect();return {id:e.dataset.testid,l:r.left-b.left,r:r.right-b.left,u:r.top-b.top,b:r.bottom-b.top};};return {width:b.width,height:b.height,left:b.left,top:b.top,view:JSON.parse(c.dataset.wireView??c.dataset.eddyView??'null'),texts:window.pfPortraitPaint(),strokes:c.dataset.wireRendered?window.pfPortraitStrokes():[],overlays:[...document.querySelectorAll('[data-testid=right-control-panel],[data-testid=fullscreen-formula],[data-testid=fullscreen-title],[data-testid=fullscreen-controls],[data-testid=floating-scope-dock]')].filter(e=>e.getClientRects().length).map(rect)};});
+ const rects=()=>page.evaluate(()=>{const c=document.querySelector('[data-testid=simulation-canvas]'),b=c.getBoundingClientRect();const rect=e=>{const r=e.getBoundingClientRect();return {id:e.dataset.testid,l:r.left-b.left,r:r.right-b.left,u:r.top-b.top,b:r.bottom-b.top};};return {width:b.width,height:b.height,left:b.left,top:b.top,view:JSON.parse(c.dataset.wireView??c.dataset.eddyView??'null'),texts:window.pfPortraitPaint(),strokes:c.dataset.wireRendered||c.dataset.eddyRendered?window.pfPortraitStrokes():[],overlays:[...document.querySelectorAll('[data-testid=right-control-panel],[data-testid=fullscreen-formula],[data-testid=fullscreen-title],[data-testid=fullscreen-controls],[data-testid=floating-scope-dock]')].filter(e=>e.getClientRects().length).map(rect)};});
  const read=key=>page.getByTestId('simulation-canvas').evaluate((c,key)=>{if(c.dataset[key])return JSON.parse(c.dataset[key]);const k=Object.keys(c.dataset).find(k=>k.endsWith('Rendered'));return k?JSON.parse(c.dataset[k]):null;},key);
  for(const [model,ids] of Object.entries(groups)){
    const q02=model.startsWith('em-');if(mode!=='phone'&&!q02)continue;
@@ -79,6 +79,18 @@ try{
            const overlap=m.texts.flatMap(t=>m.overlays.filter(o=>hit(t,o)).map(o=>({text:t.text,overlay:o.id})));
            if(overlap.length)row.issues.push({tag,kind:'glyph-host-overlap',overlap});
            if(mode==='uhd'&&!m.texts.some(t=>Number(t.font.match(/([0-9.]+)px/)?.[1])>=24))row.issues.push({tag,kind:'UHD-teaching-font-not-scaled'});
+           if(model==='em-eddy-vortex-field'&&mode==='phone'&&['eddy-solid-vs-slotted-pendulum','eddy-zero-damping'].includes(preset)){
+             const rods=m.strokes.filter(s=>['#94a3b8','#475569'].includes(s.color)&&Math.abs(s.width-2.5)<.1);
+             assert.equal(rods.length,2,'two real pendulum rods');
+             const [top,bottom]=rods.sort((a,b)=>a.y1-b.y1),len=s=>Math.hypot(s.x2-s.x1,s.y2-s.y1);
+             assert.ok(Math.abs(top.x1-bottom.x1)<1,'portrait pivots share x');
+             assert.ok(top.y1+len(top)*2<bottom.y1,'separate vertical comparison bands');
+             assert.ok(Math.abs(len(top)-len(bottom))<.5&&len(top)>65,'equal, readable physical pendulum lengths');
+             const glyphs=m.texts.filter(t=>/^(整块铜板|开槽铜板|θ=|等效阻尼极区|Q\/m=)/.test(t.text));
+             assert.equal(glyphs.length,8,'both complete teaching readouts');
+             for(const rod of rods)for(const glyph of glyphs)assert.ok(!segmentHitsRect(rod,glyph,rod.width/2+2),'pendulum glyph intersects rod '+JSON.stringify({rod,glyph}));
+             row.captures.at(-1).geometry.pendulumPortrait={rods,glyphs};
+           }
            if(model==='em-wireframe-rotation'&&['rotating-rod-cutting','faraday-copper-disk','disk-driven-power','disk-reverse-drive'].includes(preset)){
              const lengths=m.texts.filter(t=>/^(杆长|半径) L=/.test(t.text));
              const mark=Math.max(1,Math.min(3.2,m.width/1200,m.height/680)),expected=5*Math.max(1,.85*mark);

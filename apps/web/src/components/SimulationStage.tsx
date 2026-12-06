@@ -3074,7 +3074,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
       // V2 画布直操手柄渲染
       if (!masked && v2.getControlHandles) {
-        const handles = v2.getControlHandles(drawState, pm);
+        const handles = v2.getControlHandles(drawState, pm, vp);
         ctx.save();
         for (const h of handles) {
           const hm=classroomHandleMark(p.meta.id,vp,h.id);
@@ -3337,7 +3337,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.wireView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:wireSafeRef.current?.safe});
     }
     if(p.meta.id==='em-eddy-vortex-field'&&frame&&drawState!==null){
-      const model=p as unknown as EddyStagePlugin,st=drawState as EddyVortexState,b=model.eddyDiagramBounds(st,pm as EddyVortexParams);
+      const model=p as unknown as EddyStagePlugin,st=drawState as EddyVortexState,b=model.eddyDiagramBounds(st,pm as EddyVortexParams,vp);
       canvas.dataset.eddyRendered=JSON.stringify({t:frame.t,mode:pm.mode,cylinderRadiusR:pm.cylinderRadiusR,bDotRate:pm.bDotRate,particleChargeRatio:pm.particleChargeRatio,pendulumLengthL:pm.pendulumLengthL,eventCount:st.events.length,eventTime:st.events.at(-1)?.time,...p.engine.computeObservables(drawState,pm)});
       canvas.dataset.eddyView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:eddySafeRef.current?.safe});
     }
@@ -4475,7 +4475,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               const state = readDisplayedFrame(plugin.meta.id)?.state ?? null;
               const { effectiveVp } = computeEffectiveViewport(viewportRef.current, state);
               if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0) {
-                const handles = v2.getControlHandles(state, latestRef.current.params);
+                const handles = v2.getControlHandles(state, latestRef.current.params, effectiveVp);
                 for (const h of handles) {
                   const hs = worldToScreen(h.position.x, h.position.y, effectiveVp);
                   if (Math.hypot(hs.x - sx, hs.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp,h.id)) {
@@ -4543,7 +4543,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 const { effectiveVp } = computeEffectiveViewport(viewportRef.current, state);
                 let nearestId: string | null = null;
                 if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles) {
-                  nearestId = v2.getControlHandles(state, latestRef.current.params)
+                  nearestId = v2.getControlHandles(state, latestRef.current.params, effectiveVp)
                     .find((handle) => {
                       const handleScreen = worldToScreen(handle.position.x, handle.position.y, effectiveVp);
                       return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id);
