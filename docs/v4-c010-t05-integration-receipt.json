@@ -106,8 +106,25 @@
     },
     {
       "run": 47607847548,
-      "status": "PENDING_AT_CHECKPOINT",
-      "source": "7e8c73c48a265f5bcc9f7dad04333c2d14823132"
+      "status": "SUCCESS_SCOPED",
+      "source": "7e8c73c48a265f5bcc9f7dad04333c2d14823132",
+      "passedJobs": 1,
+      "jobs": 1,
+      "tests": 25,
+      "artifact": 15970380896,
+      "archiveSha256": "83a122170f42f5986dc0172017382acfaef3611f4ec216a5a72497ad32d27eb7",
+      "memberCount": 16,
+      "outerCRC": true,
+      "innerCRC": true,
+      "allMemberSHA256": true,
+      "reportStatus": "PASS",
+      "reportRows": 4,
+      "issues": [],
+      "pointerDrags": 2,
+      "stockPresets": 4,
+      "realFileOffline": true,
+      "receiptJsonValid": true,
+      "visualHold": "shared fullscreen title still truncated in actual phone image"
     }
   ],
   "decisions": [
@@ -119,5 +136,44 @@
     "overall N03/S02 A–G strict final signature, user hardware, shared phone titles, E07/E08 mobile density; M03 retained pending semantic-preserving review",
     "five fixed Luna scopes independently owned; no autonomous new tasks",
     "all source and tests on public standard runners; no main merge/deploy/publish"
+  ],
+  "finalProduct": "7e8c73c48a265f5bcc9f7dad04333c2d14823132",
+  "finalProductStatus": "integrated scoped X02 success; prior combined model evidence retained under exact source identities, not overall strict",
+  "parallelAtStop": [
+    {
+      "id": "P01-E02",
+      "head": "007496887c92047383514761db2865ea3cd3f2f4",
+      "state": "UNKNOWN",
+      "run": 47608092485,
+      "runStatus": "in_progress"
+    },
+    {
+      "id": "P02-C03",
+      "head": "d485dce133828b2373d21a2613d4ffabded1b85d",
+      "state": "UNKNOWN",
+      "run": 47608049490,
+      "runStatus": "in_progress"
+    },
+    {
+      "id": "P03-N01",
+      "head": "b07a5429c26a737bc732bb81c21261c9a21e77a5",
+      "state": "RUNNING_STALE_04:04:28Z",
+      "run": 47607811616,
+      "runStatus": "failure"
+    },
+    {
+      "id": "P04-X02",
+      "head": "9fd0a76532fb93653570de475177ab45f9578785",
+      "state": "STOPPED",
+      "done": true,
+      "integrated": true
+    },
+    {
+      "id": "P05-C01",
+      "head": "3e13ef203a47e339f4188ce1c27cb8c22f3d62ba",
+      "state": "RUNNING",
+      "run": 47608082556,
+      "runStatus": "in_progress"
+    }
   ]
 }
