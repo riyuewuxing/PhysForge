@@ -1,0 +1,43 @@
+{
+  "cluster": "011",
+  "turn": 3,
+  "status": "IN_PROGRESS",
+  "base": "45e732961fa21d3b9770d762a37c520d0c687ab3",
+  "strict": {
+    "passed": 155,
+    "total": 258
+  },
+  "q04": {
+    "state": "STOPPED",
+    "all_assigned_tasks_done": false,
+    "source": "9a580568b0c077dd44320415840ec0b5fb8fd242",
+    "run": 47617435898,
+    "artifact": 15974365955,
+    "sha256": "df6f1c88ee04b965a0fa7098bbd31a528848e34d1679b184690bf69e11f97159",
+    "tests": 70,
+    "png": 59
+  },
+  "integration": {
+    "source": "7e4c8c65225a481527911475710ef00a110e9cc0",
+    "run": 47618649186,
+    "full_typecheck": "PASS",
+    "build": "PASS",
+    "q04": "PASS",
+    "q03": "IN_PROGRESS",
+    "previous_red": 47618513416
+  },
+  "s02": {
+    "source": "8804c556d97c3d77b1fd87bc82bf289b094ddb3a",
+    "run": 47619140854,
+    "build": "PASS",
+    "browser": "IN_PROGRESS",
+    "dist": 15975130801
+  },
+  "n03": {
+    "status": "HOLD",
+    "historical_artifacts": [
+      15970070499,
+      15969359966
+    ]
+  }
+}
