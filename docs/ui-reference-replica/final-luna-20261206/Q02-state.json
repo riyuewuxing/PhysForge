@@ -3,23 +3,159 @@
   "agent": "Luna",
   "task_id": "PF-V4-Q02-FINAL-20261206",
   "branch": "assist/v4-final-20261206-q02",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:18:14Z",
-  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T06:45:11Z",
+  "baseline_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "latest_product_sha": "3586d534aac90a2bfce6576f4205d1322b612849",
+  "fixed_scope": {
+    "models": [
+      "em-eddy-vortex-field",
+      "em-wireframe-rotation"
+    ],
+    "preset_count": 15,
+    "historical_timeline_gaps": [
+      "outer-region-1overr-decay",
+      "vortex-neutral-crossing",
+      "dual-opposite-field-2x-emf",
+      "circle-gradient-flux"
+    ],
+    "exclusions": [
+      "no engine.ts or presets.ts changes",
+      "no shared host/SDK/CSS/3D changes",
+      "no global strict ledger changes",
+      "no main merge/deployment/tag/release",
+      "public repository standard GitHub runner only",
+      "classroom/non-operational physics only"
+    ]
+  },
   "last_evidence": [
-    "task:docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md@bd892637dd08478aad3342d5dda9a44a50481a45",
+    "docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md@bd892637dd08478aad3342d5dda9a44a50481a45",
     "frozen-docs:848ab0c1949b7070136aa2d3128ef063e465d0c1",
-    "repo visibility=public; branch was absent on two successive searches before creation"
+    "run:https://github.com/riyuewuxing/PhysForge/actions/runs/47618988708",
+    "artifact:https://github.com/riyuewuxing/PhysForge/actions/runs/47618988708/artifacts/15974533737",
+    "artifact-zip-sha256:76031118220ae0d126f62188ae371a18f1c796fb6233899b27af227f74201687",
+    "branch-source:3586d534aac90a2bfce6576f4205d1322b612849"
   ],
   "completed": [
-    "Verified repo public and created only the assigned branch from exact product SHA."
+    "Repository visibility verified public; fixed branch created from exact product baseline 5bcb02b5e8deba05eeeb9695e6283d8534f5cabc.",
+    "Independent E05 and E06 direct physics suites each passed 4 assertions; web typecheck and exact-source build passed.",
+    "Completed full real-browser timeline traces for all 15 assigned presets, including the four prior FULL_TIMELINE_PENDING cases.",
+    "At actual browser controls, every preset passed run/pause, single-step to t>0, and reset restoring the exact initial rendered state.",
+    "Generated 65 real screenshot originals across 1024x571 two-theme, 390x844 DPR2, 1920x1080 classroom, 2560x1440, and 3840x2160 views; geometry/hash reports are retained in artifact.",
+    "All 15 presets passed standalone file:// run, state/readout/scope time alignment, and zero external HTTP-request checks.",
+    "All 15 presets passed actual late-paused-state SVG Export Studio preview and download validation; SVG and preview SHA256 values are recorded in report.",
+    "Four Q02-local narrow panel formula clips in em-wireframe-rotation were fixed by formula reflow without changing equation terms, physical values, units, or font-size; final exact-source workflow green."
   ],
+  "A_G_status": {
+    "A": "PASS",
+    "B": "HOLD",
+    "C": "HOLD",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "HOLD",
+    "G": "PASS"
+  },
+  "verification": {
+    "direct_tests": {
+      "simulations/em-eddy-vortex-field/q02-final.test.ts": "4 assertions passed",
+      "simulations/em-wireframe-rotation/q02-final.test.ts": "4 assertions passed"
+    },
+    "web_typecheck": "PASS",
+    "exact_source_build": "PASS",
+    "timeline_coverage": {
+      "E05": {
+        "preset_count": 8,
+        "reports": [
+          "artifacts/requalification-q02-e05-flux/report.json",
+          "artifacts/requalification-q02-e05-remaining-events/report.json"
+        ]
+      },
+      "E06": {
+        "preset_count": 7,
+        "reports": [
+          "artifacts/requalification-q02-e06-eddy-work/report.json",
+          "artifacts/requalification-q02-e06-boundary/report.json"
+        ]
+      }
+    },
+    "controls": {
+      "preset_count": 15,
+      "run_pause": "PASS",
+      "single_step": "PASS",
+      "reset_exact_initial_state": "PASS"
+    },
+    "screenshots": {
+      "view_1024x571_both_themes": 30,
+      "view_390x844_dpr2": 15,
+      "view_1920x1080_fullscreen_classroom": 4,
+      "view_2560x1440_both_themes": 8,
+      "view_3840x2160_both_themes": 8,
+      "total": 65,
+      "report": "artifacts/requalification-q02-visual/report.json"
+    },
+    "offline": {
+      "preset_count": 15,
+      "file_protocol": "PASS",
+      "external_http_requests": 0,
+      "report": "artifacts/requalification-q02-offline/offline-report.json"
+    },
+    "svg_export": {
+      "preset_count": 15,
+      "timing": "actual paused rendered states at t>=0.2s",
+      "report": "artifacts/requalification-q02-export/report.json"
+    }
+  },
+  "local_product_change": {
+    "files": [
+      "simulations/em-wireframe-rotation/plugin.ts"
+    ],
+    "summary": "Reflowed wireframe-emf, wire-force, and rot-power symbolic/numeric formula content in narrow parameter cards; terms, signs, units, and point size preserved. No shared/engine/preset edits."
+  },
+  "holds": [
+    {
+      "gate": "B_visual",
+      "status": "HOLD",
+      "reason": "Original screenshots and hash/geometry reports were produced, but a person did not manually inspect every original raster for subject envelope, glyph legibility, or overlays."
+    },
+    {
+      "gate": "C_render_sync",
+      "status": "HOLD",
+      "reason": "Live rendered state, readout/scope timestamps, and canvas DOM/backing-buffer geometry were checked; exact canvas primitive-to-physical-coordinate pixel mapping was not measured."
+    },
+    {
+      "gate": "F_interaction",
+      "status": "HOLD",
+      "reason": "Panel/formula reachability and state-preserving navigation were exercised, but parameter/handle drag-and-restore, visible-layer toggles, and E06 follow-camera behavior were not tested. 3D camera/storyboard interaction is not in this two-model scope."
+    }
+  ],
+  "global_ledger_modified": false,
+  "strict_acceptance_claimed": false,
   "remaining": [
-    "Direct tests and exact-source public-runner build/browser evidence for 15 assigned presets, including four missing full timelines.",
-    "Populate A-G evidence rows and final receipt; stop only after all assigned rows are completed or explicitly held."
+    "Manual inspection of original raster screenshots for B.",
+    "Coordinate-level primitive-to-readout mapping for C.",
+    "Model-local drag/layer/follow-camera interaction tests for F."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Add Q02-only direct tests and public-runner audit workflow; no shared/engine/preset/ledger/main/deploy changes.",
-  "scope": "Q02: 15 presets in em-eddy-vortex-field and em-wireframe-rotation only."
+  "stop_reason": "STOPPED after fixed Q02 evidence run; B/C/F remain explicit holds, so this is not a strict model sign-off.",
+  "next_action": "No extra Q02 work or other package is started here. Parent/Sol may review the linked artifact and choose a separately authorized follow-up.",
+  "scope": "Q02: 15 presets in em-eddy-vortex-field and em-wireframe-rotation only.",
+  "evidence": {
+    "source": "docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md@bd892637dd08478aad3342d5dda9a44a50481a45",
+    "frozen_docs": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
+    "baseline_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+    "tested_exact_source_sha": "3586d534aac90a2bfce6576f4205d1322b612849",
+    "branch": "assist/v4-final-20261206-q02",
+    "final_run_id": 47618988708,
+    "final_run_url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47618988708",
+    "artifact_id": 15974533737,
+    "artifact_url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47618988708/artifacts/15974533737",
+    "artifact_name": "v4-Q02-final-exact-source-evidence",
+    "artifact_bytes": 72062358,
+    "artifact_zip_sha256": "76031118220ae0d126f62188ae371a18f1c796fb6233899b27af227f74201687",
+    "artifact_expires_at": "2026-12-20T06:43:34Z",
+    "final_run_conclusion": "success"
+  },
+  "gate_summary": "A/D/E/G PASS; B/C/F HOLD.",
+  "no_merge_or_publish": true,
+  "tested_workflow_commit": "3586d534aac90a2bfce6576f4205d1322b612849"
 }
