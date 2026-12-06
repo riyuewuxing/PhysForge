@@ -106,14 +106,18 @@ export function wireDiagramBounds(s:WireframeState,p:WireframeParams){
 export function fitWireViewport(s:WireframeState,p:WireframeParams,v:Viewport,safe:WireSafeRect):Viewport|null{
   const b=wireDiagramBounds(s,p),w=safe.right-safe.left,h=safe.bottom-safe.top;
   if(w<140||h<120)return null;
-  const ppm=Math.min((w-(v.width<=500?60:100))/(b.maxX-b.minX),(h-70)/(b.maxY-b.minY));
+  // Falling-loop readouts occupy two real screen-space bands. At large
+  // projection sizes their font grows, so their clearance must grow too.
+  const vertical=p.mode==='wireframe-gravity-fall'?Math.max(70,2*(30*wireTeachingMark(v.width,v.height)+4)):70;
+  const ppm=Math.min((w-(v.width<=500?60:100))/(b.maxX-b.minX),(h-vertical)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0)return null;
   return {...v,scale:ppm/(.24*Math.min(v.width,v.height)),offsetX:(safe.left+safe.right)/2-(b.minX+b.maxX)*ppm/2-.45*v.width,
     offsetY:(safe.top+safe.bottom)/2+(b.minY+b.maxY)*ppm/2-.5*v.height};
 }
 export function wireBoundsFit(s:WireframeState,p:WireframeParams,v:Viewport,safe:WireSafeRect){
   const b=wireDiagramBounds(s,p),m=createWorldMapper(v);
-  return m.toX(b.minX)>=safe.left+25&&m.toX(b.maxX)<=safe.right-25&&m.toY(b.maxY)>=safe.top+20&&m.toY(b.minY)<=safe.bottom-20;
+  const vertical=p.mode==='wireframe-gravity-fall'?Math.max(20,28*wireTeachingMark(v.width,v.height)):20;
+  return m.toX(b.minX)>=safe.left+25&&m.toX(b.maxX)<=safe.right-25&&m.toY(b.maxY)>=safe.top+vertical&&m.toY(b.minY)<=safe.bottom-vertical;
 }
 function initialView(p:WireframeParams,v:{width:number;height:number}){
   const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0},q=fitWireViewport(createInitialState(p),p,full,{left:30,right:v.width-30,top:25,bottom:v.height-25})??full;
@@ -322,11 +326,20 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
         }
       }
       if(s.vy!==0)arrow(half+.16,cy,half+.16,cy+Math.sign(s.vy)*half*.72,blue);
-      label('loop-y',0,cy+half+.16,'y='+cy.toFixed(3)+' m · vᵧ='+s.vy.toFixed(3)+' m/s',ink);
-      label('loop-emf',0,cy-half-.18,'Φ='+s.fluxWb.toFixed(3)+' Wb · ℰ='+s.emfV.toFixed(3)+' V',gold);
+      // Readouts report the same frame but are not spatial annotations on
+      // the conductor. Place them outside the actual field/loop envelope,
+      // not in the region that the conductor crosses during the motion.
+      const bounds=wireDiagramBounds(s,p),top=m.toY(bounds.maxY),bottom=m.toY(bounds.minY),mid=(m.toX(bounds.minX)+m.toX(bounds.maxX))/2;
+      const readout=(id:string,y:number,text:string,color:string)=>labels.push({id,x:mid,y,text,color,font:Math.round(13*mark)+'px sans-serif',height:22*mark});
+      readout('loop-y',top-16*mark,'y='+cy.toFixed(3)+' m · vᵧ='+s.vy.toFixed(3)+' m/s',ink);
+      readout('loop-emf',bottom+16*mark,'Φ='+s.fluxWb.toFixed(3)+' Wb · ℰ='+s.emfV.toFixed(3)+' V',gold);
       if(follow)label('off-field',0,cy+L,'磁区已在上方 · 实际 y 连续推进',muted);
+      // Keep field annotations out of the moving loop and its velocity
+      // arrow; the physical line, centre and arrows are never relocated.
+      const a=m.toScreen(-half,cy+half),b=m.toScreen(half+.16,cy-half),pad=5*mark;
+      rodObstacles.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:b.x-a.x+2*pad,height:b.y-a.y+2*pad});
     }
-    resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();
+    resolveAndDrawLabels(ctx,labels.map(l=>({...l,height:22*mark})),v.width,v.height,rodObstacles);ctx.restore();
   },
   formatFormulas:(s,p)=>p.mode==='wireframe-gravity-fall'?[
     {id:'wireframe-emf',label:'平动磁通梯度与感应电动势',latex:'\\begin{gathered}G=d\\Phi/dy\\\\\\mathcal E=-Gv\\\\I=\\mathcal E/R\\end{gathered}',substitutedLatex:'\\begin{gathered}\\Phi='+s.fluxWb.toFixed(3)+'\\,\\mathrm{Wb}\\\\\\mathcal E='+s.emfV.toFixed(3)+'\\,\\mathrm V\\end{gathered}'},
