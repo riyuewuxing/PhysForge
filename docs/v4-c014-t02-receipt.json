@@ -1,7 +1,7 @@
 {
   "session": "014",
   "turn": 2,
-  "status": "Q02_CONFINED_STORY_AND_FINAL_POINTER_VERIFIED_LATE_SVG_RUNNING",
+  "status": "TURN_SCOPED_COMPLETE_STRICT_HOLD",
   "base": "256efd5829f67937ad570ab9ea46f18f039eda13",
   "strict": {
     "accepted": 155,
@@ -111,11 +111,11 @@
     "errors": 0,
     "http": 0
   },
-  "imageHashesVerified": 1375,
-  "limitations": "Counts include red HOLD and repeated candidates; not unique presets. No strict signature. All original direct and Story ZIP CRC/digest/image hashes verified; selected risk originals viewed.",
+  "imageHashesVerified": 1390,
+  "limitations": "Counts include red HOLD and repeated candidates; not unique presets. No strict signature. All original direct and Story ZIP CRC/digest/image hashes verified; selected risk originals viewed. Late SVG functional PASS does not establish visual parity; no strict promotion. Effective work duration not sampled.",
   "parallel": "Six Luna stopped per preceding handoff; no new dispatch",
   "safety": "Public PhysForge Actions only; no user device, main, deploy, or private CI",
-  "next": "Verify actual late SVG results; decide strict closure per real A-G and preserved dependencies. No further speculative product expansion.",
+  "next": "Turn3: close Q02 native SVG teaching semantics and per-preset strict dependency closure using existing evidence (do not rerun unchanged motion/interaction/offline); advance Q01/Q03–Q06 independent remaining gates. No new agent dispatch.",
   "interaction": {
     "branch": "cloud/v4-c014-t02-q02-final-interaction",
     "source": "adf889ad4d2c821725c62c761579bb2848ed54d6",
@@ -291,13 +291,36 @@
     }
   },
   "lateSvg": {
-    "run": 47649546944,
-    "source": "9f942af5fe76b99c4a257e943852e5cd04a9fc18",
+    "run": 47649953013,
+    "source": "8c0c4d9d6cf54ada4bdbb323901553fada74ce2c",
     "product": "a9871de7ddaef763817803c3d1d9a5c715b89208",
-    "status": "RUNNING",
+    "status": "2/2 success after audit-only repair; functional native export PASS; teaching quality HOLD",
     "previousArtifact": 15980645373,
     "previousLimitation": "prior exports ~0.2s; not all physical representative late states",
-    "scope": "8 E05 and 7 E06 actual downloaded SVG at same representative late targets as previously verified uninterrupted physical intervals; parse actual SVG and compare actual paused state"
+    "scope": "8 E05 and 7 E06 actual downloaded SVG at same representative late targets as previously verified uninterrupted physical intervals; parse actual SVG and compare actual paused state",
+    "failedRun": 47649546944,
+    "failedCause": "Three-clock check timed out after closing parameter/readout panel; font/build integrity passed; no SVG evidence generated. Kept panel mounted, same thresholds, added timeout snapshot.",
+    "cases": 15,
+    "svg": 15,
+    "preview": 15,
+    "timeRange": [
+      1.4458333333333295,
+      9.04583333333314
+    ],
+    "artifacts": [
+      {
+        "id": 15988370200,
+        "sha256": "7e04cfcd80323fc9ce3e9799d04678e6e6af901380ad5fdce25b145485d6df67"
+      },
+      {
+        "id": 15986944677,
+        "sha256": "081893a60a34cbedd06abec95aee00e975d68112f661f86c2c72b4ad24b25ed6"
+      }
+    ],
+    "errors": 0,
+    "external": 0,
+    "verified": "ZIP CRC, official digest, all 15 SVG and 15 preview SHA, actual downloaded DOM geometry/labels and paused state unchanged; preview originals reviewed",
+    "hold": "SVG remains schematic with sparse readouts and small glyphs, especially neutral crossing without explanatory field-exit context; no claim of teaching visual parity or print acceptance."
   },
   "latestVerifiedCandidate": "a9871de7ddaef763817803c3d1d9a5c715b89208"
 }
