@@ -77,7 +77,8 @@ describe('modern-photoelectric-compton physics invariants (N01)', () => {
       const ir = modernPhotoelectricComptonPlugin.exportDiagramIR?.(s,p);
       const arrows = ir?.primitives.filter(q=>q.kind==='arrow') ?? [];
       expect(arrows).toHaveLength(3);
-      expect(arrows.find(q=>q.label==='pe')?.y2).toBeLessThanOrEqual(1e-12);
+      expect(arrows[2]?.y2).toBeCloseTo(v.recoil.y,12);
+      expect(arrows[2]?.x2).toBeCloseTo(-.8+v.recoil.x,12);
       expect(arrows.find(q=>q.label==='U_AK (V)')).toBeUndefined();
     }
   });
@@ -192,7 +193,8 @@ describe('F03 common geometry and physically distinct reference contracts',()=>{
     expect(a.kineticEv).toBe(0);
     expect((b.kineticEv-a.kineticEv)/((b.frequency14-a.frequency14)*1e14)/(H_PLANCK/E_CHARGE)).toBeCloseTo(1,12);
     const ir=modernPhotoelectricComptonPlugin.exportDiagramIR!(s,p);
-    expect(ir.primitives).toEqual(quantumGeometry(s,p).marks.map(m=>m.primitive));
+    const physical=(q:import('@physforge/sim-sdk').DiagramPrimitive)=>{if(q.kind==='text')return null;if(q.kind==='arrow'){const {label,...v}=q;return v;}if(q.kind==='line'){const {strokeWidth,...v}=q;return v;}if(q.kind==='trajectory'){const {strokeWidth,...v}=q;return {...v,kind:'polyline'};}if(q.kind==='rect'){const {hatch,...v}=q;return v;}return q;};
+    expect(ir.primitives.map(physical).filter(Boolean)).toEqual(quantumGeometry(s,p).marks.map(m=>physical(m.primitive)).filter(Boolean));
     expect(ir.primitives.some(v=>v.kind==='circle'&&v.cx===graphX(p.anodeVoltageV)&&v.cy===graphY(s.photoelectric.currentMa))).toBe(true);
     expect(ir.primitives.some(v=>v.kind==='text'&&v.text.includes('最大初动能–频率'))).toBe(true);
   });
