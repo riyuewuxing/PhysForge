@@ -1,0 +1,103 @@
+{
+  "kind": "PHYSFORGE_V4_DOT_FINAL_TAKEOVER_PREFLIGHT",
+  "status": "READBACK_AND_SYNTHETIC_SHARED_HOST_DRAFTS_ONLY_NOT_INTEGRATED",
+  "checkedAt": "2026-12-06T19:15:00Z",
+  "refs": {
+    "frozenQualification": "acba4b8fd3f1a577b977931c44519d78164930d4",
+    "commonProduct": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+    "chat01Handoff": "f3d60564a0ed007d251425aae66bd02fdfd4dcde",
+    "chat01Product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+    "chat02Handoff": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+    "missionBlob": "96d93bdb26155a74f14c2d0fc8802396eca92929"
+  },
+  "ledger": {
+    "frozenRows": 259,
+    "strictFrozen": 176,
+    "excludedCount": 1,
+    "frozenPending": 82,
+    "chat01Signed": 41,
+    "chat02": {
+      "HOLD": 19,
+      "STRICT_SIGNED": 22
+    },
+    "holdsByModel": {
+      "builder-composite-em-field": 5,
+      "comp-chaos-normal-coriolis": 3,
+      "comp-relativity-quantum-tunneling": 3,
+      "stse-em-devices-suite": 6,
+      "stse-em-launch-regen-brake": 2
+    },
+    "duplicateKeys": 0,
+    "intersection": 0,
+    "missing": 0,
+    "outOfScope": 0,
+    "notAnIntegrationOrAnAcceptance": true
+  },
+  "sharedHosts": [
+    {
+      "file": "apps/web/src/App.tsx",
+      "baseBlob": "8ff1441b6d2594f33f18b6ec7ac2a72e92515b93",
+      "chat01Blob": "95631b4f2b28f4781f54f847dd3a56926802d717",
+      "chat02Blob": "45c276f284737f0ab11eca85844b56c365fc62ff",
+      "textConflicts": 1,
+      "textMergeSha256": null
+    },
+    {
+      "file": "apps/web/src/components/SimulationStage.tsx",
+      "baseBlob": "9a1825083c31fb8a6f75c8adfbb6dbd703d10fc8",
+      "chat01Blob": "c0a15af8a092961d94b2236f5886fbebc53cf091",
+      "chat02Blob": "8f3f87ddfa3c49adb81bdc396458cabe787d0647",
+      "textConflicts": 0,
+      "textMergeSha256": "12ea651b75b4927c85e867beff8b682db10d79132f0df1561993b15820cfc474"
+    },
+    {
+      "file": "apps/web/src/stage/ThreeStage.tsx",
+      "baseBlob": "76f3f7aa5979b3b22e72256c545bf011c20e15fa",
+      "chat01Blob": "11169a504df31c4417bdf6d161bc399f2234c58e",
+      "chat02Blob": "33a790d8f0b037814e79327a640cedc5024f5acd",
+      "textConflicts": 0,
+      "textMergeSha256": "4bf46bb649586d0d45471274d49a209ff340bff8e0b4cd85667a3ee4c312ee39"
+    },
+    {
+      "file": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "baseBlob": "85224dc8899e6d504fd74e962fae4238d184e4dc",
+      "chat01Blob": "7685dd5de75fb323fc20434c16d00297291d8a38",
+      "chat02Blob": "cb56b8acb6d9b5118e0d193e15d439e15679d2e8",
+      "textConflicts": 1,
+      "textMergeSha256": null
+    }
+  ],
+  "partialP04": {
+    "run": 47688482781,
+    "source": "8852a3bf0095e6b59c8e0e036f1107c37e8c083c",
+    "build": "PASS",
+    "offline": "PASS_BOTH_JOBS",
+    "online": "FAIL_BOTH_JOBS",
+    "strictDelta": 0
+  },
+  "resolutionDrafts": [
+    {
+      "path": "apps/web/src/App.tsx",
+      "intent": "Add the Chat01 electrical-only portrait guard and preserve all three Chat02 portrait guards with all existing common branches.",
+      "sha256": "baf24e30830c724878052b88f4b432493b30a28f546286a8923bdbda42b505eb",
+      "staticCases": 96
+    },
+    {
+      "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "intent": "Retain the electrical and mirror layer visibility predicates and their separate existing test IDs; do not change layer callbacks or other product paths.",
+      "sha256": "5290c97e083fabe6dba1fbcc86ea30b591d535f5005af058aa531f5bc4e5c314",
+      "staticCases": 6
+    }
+  ],
+  "parallel": {
+    "P04": "started; R02/R03, 6 scoped presets",
+    "C01": "started; 5 scoped presets",
+    "P06": "started; 6 scoped presets",
+    "S03": "started; 2 civilian-only presets and integration preparation; excluded content not exercised"
+  },
+  "limits": [
+    "Both shared-host drafts passed synthetic selector assertions evaluated from their actual merged source expressions. No browser, full test, or integrated product claims.",
+    "Chat02 must independently close 41/41 and provide exact receipts before the final integration branch is created. Recompute merge vs actual final Chat02 HEAD, review shared dependency closure, and run actual browser checks.",
+    "No frozen signature or product code changed; no new workflow, main merge, deploy, or release."
+  ]
+}
