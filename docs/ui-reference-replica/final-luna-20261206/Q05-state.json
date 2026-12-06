@@ -3,10 +3,10 @@
   "task_id": "Q05",
   "agent": "fixed-luna-Q05",
   "branch": "assist/v4-final-20261206-q05",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:51:00Z",
+  "status": "STOPPED_WITH_HOLDS",
+  "updated_at_utc": "2026-12-06T05:58:11Z",
   "base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
-  "product_sha_tested": null,
+  "product_sha_tested": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
   "assignment_source": "docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md@bd892637dd08478aad3342d5dda9a44a50481a45",
   "assigned_models": {
@@ -56,18 +56,110 @@
     "export_studio": "39ce46586a6b83dded92be45231c0133735e76f6"
   },
   "completed": [
-    "P03/P04 exact-source equivalence verified against assignment baseline",
-    "Public Actions scoped suite: all 7 files/53 assertions passed (runs 47614045741, 47614074873, 47614297943)",
-    "Public Actions affected web typecheck, exact web build, and N01 standalone build passed (runs 47614045741, 47614074873, 47614297943)",
-    "First N01 sodium workbench/speech screenshots, Export Studio SVG, print PDFs, layer toggle and camera roundtrip captured in failed-run artifacts; manual visual review not yet done"
+    "P03/P04 exact-source equivalence verified against the assigned product baseline; all in-scope product/model source files remained unchanged.",
+    "Public ubuntu-latest Q05 workflow run 47615303221 at exact source b465914c6aff2cf27c5e2569ec0daae31753bf72 passed the public-event/ref preflight, all 7 scoped Vitest files (49 tests), affected web typecheck, exact-source web build, and N01 single-file build.",
+    "Full Chromium audit completed: all 13 stock rows have A–G dispositions; N01 produced 9 actual Export Studio SVGs, 9 standalone file:// views, and 9 real control roundtrips; X02 produced 4 current-host 390x844 DPR2 two-theme phone row captures and verified caliper/micrometer pointer roundtrip plus calibrated and stock restore.",
+    "Final browser audit reported COMPLETE_WITH_HOLDS, 13 rows, 13 total holds (one B manual visual review per row; no additional machine/browser/network/pointer hold), 0 browser errors and 0 external network requests; all original PNG/SVG/PDF/HTML/source receipts preserved in the Actions artifact.",
+    "Evidence: GitHub Actions artifact 15972598454 (64,345,327 bytes; SHA256 f8098c3a351bd417a74149e7de1226fe266d22fbeeb3eb1e445a3c65467fae78); inner Q05-evidence.zip 30,508,142 bytes, SHA256 a9f54abebc30ff618df6c177a67784c4d50f13b5e9f59129c9a680e88686697e."
   ],
   "remaining": [
-    "rerun public exact tests/build/browser using event-payload public preflight (remove external unauthenticated GitHub API dependency)",
-    "complete current-source captures and controls for all 13 assigned rows; record any real pointer/layout holds rather than aborting",
-    "finalize A-G matrix, artifact/member hashes, visual manual-review holds and STOPPED completeness"
+    "Parent visual review of the 13 original PNG sets to discharge the explicit B holds; machine glyph-box/anchor checks are supplemental and do not replace human review.",
+    "Do not merge, change main, deploy, publish, or claim overall strict acceptance; those remain outside this assignment."
   ],
-  "holds": [],
-  "all_assigned_tasks_done": false,
+  "holds": [
+    {
+      "model_id": "exp-electrical-error-lab",
+      "preset_id": "emf-voltmeter-across-source",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original current-host phone images are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "exp-electrical-error-lab",
+      "preset_id": "half-bias-rg-bias",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original current-host phone images are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "exp-electrical-error-lab",
+      "preset_id": "bulb-divider-vs-limit",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original current-host phone images are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "exp-electrical-error-lab",
+      "preset_id": "caliper-micrometer-drill",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original current-host phone images are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "photoelectric-sodium-violet",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "photoelectric-red-below-cutoff",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "compton-molybdenum-90deg",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "photoelectric-shutter-closed",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "photoelectric-same-frequency-bright",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "photoelectric-high-energy-stopped",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "compton-forward-zero",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "compton-backscatter",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    },
+    {
+      "model_id": "modern-photoelectric-compton",
+      "preset_id": "compton-short-xray",
+      "gate": "B",
+      "status": "HOLD_MANUAL_VISUAL_REVIEW",
+      "reason": "Original desktop/compact/phone/UHD and file:// captures are preserved in artifact 15972598454; parent visual review remains pending."
+    }
+  ],
+  "all_assigned_tasks_done": true,
   "strict_acceptance": "NOT_CLAIMED",
   "watchdog": {
     "runner": "public ubuntu-latest",
@@ -149,6 +241,33 @@
       "evidence": "Public Actions job failed the optional anonymous GET /repos/riyuewuxing/PhysForge preflight with HTTP 403 before dependency install; no artifact was uploaded. The connected GitHub app independently confirmed the repository remains public (private=false); the run did not reach tests or browser.",
       "correction": "The preflight no longer depends on an unauthenticated external REST request that can be rate-limited. It now reads GITHUB_EVENT_PATH and checks the push event repository.full_name/private plus GITHUB_REPOSITORY, RUNNER_OS and ref. The job-level public-only condition remains in place.",
       "provenance": "Preserved as external preflight failure; no code/test/browser pass credited."
+    },
+    {
+      "run_id": 47614988377,
+      "source_sha": "453328216e025f6664638ae8ceb3c61eea13bb8b",
+      "conclusion": "failure",
+      "failed_step": "Run exact-source browser/layout/control/SVG/file URL audit",
+      "product_build_and_browser": "7 scoped test files, 49 tests, affected typecheck, exact web build, and N01 standalone build passed; browser audit failed on first X02 phone screenshot",
+      "evidence": "Public Actions artifact 15972554478 (29,903,300 bytes; SHA256 05ecee5b8f21242a2ac58b5453dd193a219d78ef3db5d2bdbbb470f81906b1c2).",
+      "correction": "The Q05 shared renderData helper only read dataset.quantumRendered, so shot() falsely rejected an otherwise valid X02 screenshot, despite runX02Phone reading dataset.electricalErrorRendered correctly. Fixed only the Q05 audit helper to accept either model-specific render-state property in commit b465914c6aff2cf27c5e2569ec0daae31753bf72; no product/model code changed.",
+      "provenance": "Preserved as harness failure; no row-level X02 visual evidence/pass credited from this partial run. Corrected script verified by successful fresh exact-source run 47615303221."
     }
-  ]
+  ],
+  "tested_source_sha": "b465914c6aff2cf27c5e2569ec0daae31753bf72",
+  "run_receipt": {
+    "run_id": 47615303221,
+    "run_number": 9,
+    "source_sha": "b465914c6aff2cf27c5e2569ec0daae31753bf72",
+    "runner": "public ubuntu-latest",
+    "artifact_id": 15972598454,
+    "artifact_bytes": 64345327,
+    "artifact_sha256": "f8098c3a351bd417a74149e7de1226fe266d22fbeeb3eb1e445a3c65467fae78",
+    "inner_bundle": "Q05-evidence.zip",
+    "inner_bundle_bytes": 30508142,
+    "inner_bundle_sha256": "a9f54abebc30ff618df6c177a67784c4d50f13b5e9f59129c9a680e88686697e",
+    "outcome": "success",
+    "rows": 13,
+    "manual_visual_holds": 13,
+    "extra_holds": 0
+  }
 }
