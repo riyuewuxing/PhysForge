@@ -2,7 +2,7 @@ name: V4 C016 T01 E01 teaching-grade native diagrams
 on:
   push:
     branches: ['cloud/v4-c016-t01-e01-native-worksheet']
-    paths: ['.github/workflows/v4-c016-t01-e01-native.yml','scripts/v4-c016-t01-e01-native.mjs','simulations/em-electrostatic-field/plugin.ts','simulations/em-electrostatic-field/native-worksheet.test.ts']
+    paths: ['.github/workflows/v4-c016-t01-e01-native.yml','scripts/v4-c016-t01-e01-native.mjs','simulations/em-electrostatic-field/plugin.ts','simulations/em-electrostatic-field/native-worksheet.test.ts','simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts']
 permissions:
   contents: read
   actions: read
