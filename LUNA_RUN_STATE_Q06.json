@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "task_id": "PF-Q06-LUNA-20261206",
+  "agent": "Luna-Q06",
+  "branch": "assist/v4-final-20261206-q06",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T05:17:54Z",
+  "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
+  "scope": {
+    "assigned_preset_rows": 14,
+    "allowed_render_test_models": [
+      "comp-relativity-quantum-tunneling",
+      "comp-rigid-rolling-slip",
+      "modern-rutherford-bohr"
+    ],
+    "mixed_civilian_rows": [
+      "ev-pure-em-regen-brake",
+      "ev-blended-regen-mech"
+    ],
+    "scientific_hold_rows": [
+      "mirror-trapped-bounce",
+      "mirror-loss-cone-escape",
+      "tokamak-helical-confinement"
+    ]
+  },
+  "completed": [
+    "Confirmed public repository visibility and branch absence; created isolated branch from exact product base.",
+    "Read frozen mission and required protocol/visual-contract/requalification/final-receipt sources; extracted only the 14 Q06 ledger rows.",
+    "Recorded exact authorized scope and existing evidence references."
+  ],
+  "remaining": [
+    "Run only scoped direct tests and, if safely feasible, model-local browser evidence for the nine authorized C03/C01/N02 presets.",
+    "Resolve any model-local defects without shared/engine/preset changes; otherwise record accurate HOLD/NOT_RUN.",
+    "Keep two mixed-mode EV presets HOLD unless safe isolation is proven without accessing other modes.",
+    "Keep three NOT_QUALIFIED magnetic demos on scientific HOLD; no engineering/parameter work.",
+    "Finalize one A–G row per 14 presets and stop."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Create a task-only public Actions workflow for exact tests; inspect exact output and preserve truthful per-row evidence."
+}
