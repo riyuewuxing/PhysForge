@@ -1,5 +1,6 @@
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js';
+import { halfLifeViewBounds } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
 import { quantumViewBounds, quantumPortrait } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
@@ -135,14 +136,14 @@ export function resolveCanvasReadoutLane(
 
 /** N03 has three distinct finite teaching diagrams. These bounds include
  * real traces, inset, graph axes, rail and caption anchors, not a fixed UI gutter. */
-export function nuclearClassroomBounds(mode:unknown):AtomicCameraWorldBounds{
+export function nuclearClassroomBounds(mode:unknown,viewport?:Pick<Viewport,'width'|'height'>):AtomicCameraWorldBounds{
   if(mode==='cloud-chamber-recoil')return {minX:-2.02,maxX:2.02,minY:-1.58,maxY:1.66};
-  if(mode==='half-life-mc')return {minX:-1.92,maxX:2.24,minY:-1.90,maxY:1.72};
+  if(mode==='half-life-mc')return halfLifeViewBounds(viewport);
   return {minX:-1.92,maxX:2.22,minY:-1.24,maxY:1.22};
 }
 export function fitNuclearClassroom(viewport:Viewport,mode:unknown,safe:Parameters<typeof fitAtomicCamera>[3],
   content:Parameters<typeof fitAtomicCamera>[2]=[]){
   if(safe.right-safe.left<160||safe.bottom-safe.top<140)return null;
   // The old plugin default is a fallback, not a maximum camera scale.
-  return fitAtomicCamera({...viewport,scale:4},nuclearClassroomBounds(mode),content,safe);
+  return fitAtomicCamera({...viewport,scale:4},nuclearClassroomBounds(mode,viewport),content,safe);
 }

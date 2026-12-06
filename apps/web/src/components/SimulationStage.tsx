@@ -148,6 +148,7 @@ import { nextW01SlopeLineage } from '../stage/w01SlopeLineage.js';
 import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonance/diagramGeometry.js';
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
+import { halfLifeRail, halfLifePortrait } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
 import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
@@ -1015,23 +1016,32 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const nuclearBeat=nuclearDeck&&nuclearDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const nuclearStockStory=Boolean(nuclearDeck?.id==='modern-nuclear-recoil-decay:presets'&&nuclearBeat&&
       p.presets.some(preset=>preset.id===nuclearBeat.id)&&nuclearBeat.simAction==='reset-pause'&&!nuclearBeat.camera);
-    const nuclearLane=()=>nuclearStockStory?measuredDeviceLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles(),latestRef.current.presentationMode):finiteLane();
+    const nuclearLane=()=>{
+      const v=viewportRef.current,os=readMeasuredObstacles(),pres=latestRef.current.presentationMode;
+      if(pm.mode==='half-life-mc'&&halfLifePortrait(v)){
+        const lane=measuredInductionPortraitLane(v.width,v.height,os);
+        const dock=document.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect(),box=canvas.getBoundingClientRect();
+        return dock&&dock.width>0&&dock.top<box.bottom&&dock.bottom>box.top?{...lane,bottom:Math.min(lane.bottom,dock.top-box.top-12)}:lane;
+      }
+      return nuclearStockStory?measuredDeviceLane(v.width,v.height,os,pres):finiteLane();
+    };
     const nuclearAutomatic=p.meta.id==='modern-nuclear-recoil-decay'&&!userTransformedViewRef.current&&!showThreeRef.current&&
       (!requestedStoryDeckRef.current||nuclearStockStory)&&!storyCameraTweenRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     if(nuclearAutomatic&&drawState!==null){
       const v=viewportRef.current,safe=nuclearLane(),cur=latestRef.current;
       const key=JSON.stringify(['N03',pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,nuclearStockStory?nuclearBeat?.id:null,...[safe.left,safe.right,safe.top,safe.bottom].map(Math.round)]);
       if(key!==workbenchFitKeyRef.current){
-        const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm)??[];
+        const handles=(p as SimulationPluginV2<ParamRecord,unknown>).getControlHandles?.(drawState,pm,v)??[];
         ctx.save();
         const content=handles.flatMap(h=>{
           const hm=classroomHandleMark(p.meta.id,v,h.id);ctx.font='bold '+Math.round(12*hm)+'px sans-serif';
           const w=ctx.measureText(h.label).width;
           if(h.id==='half-life-slider'){
             // Fit the whole rail, including captions on either side of its midpoint.
-            return [{x:.15,y:h.position.y,leftPx:-16*hm,rightPx:16*hm,topPx:-16*hm,bottomPx:16*hm},
-              {x:2.1,y:h.position.y,leftPx:-16*hm,rightPx:16*hm,topPx:-16*hm,bottomPx:16*hm},
-              {x:1.125,y:h.position.y,leftPx:-w-24*hm,rightPx:w+24*hm,topPx:-16*hm,bottomPx:16*hm}];
+            const rail=halfLifeRail(v);
+            return [{x:rail.left,y:rail.y,leftPx:-16*hm,rightPx:16*hm,topPx:-16*hm,bottomPx:16*hm},
+              {x:rail.right,y:rail.y,leftPx:-16*hm,rightPx:16*hm,topPx:-16*hm,bottomPx:16*hm},
+              {x:(rail.left+rail.right)/2,y:rail.y,leftPx:-w-24*hm,rightPx:w+24*hm,topPx:-16*hm,bottomPx:16*hm}];
           }
           return [{x:h.position.x,y:h.position.y,leftPx:-16*hm,rightPx:16*hm+w,topPx:-16*hm,bottomPx:16*hm}];
         });ctx.restore();
@@ -3176,7 +3186,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             Number(pm.sourceSpeedRatio) >= 1 && stockDopplerBeat(pm) !== null && readDisplayedLayers().has('probeParticle');
           const halfLifeControl=p.meta.id==='modern-nuclear-recoil-decay'&&h.id==='half-life-slider';
           const deviceFieldHandle=p.meta.id==='stse-em-devices-suite'&&(h.id==='device-b-field'||h.id==='device-e-field');
-          const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>1.125);
+          const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
@@ -3373,7 +3383,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm)});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
-    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:nuclearLane(),stockStory:nuclearStockStory});}else delete canvas.dataset.nuclearFraming;
+    if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode,vp),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:nuclearLane(),stockStory:nuclearStockStory});}else delete canvas.dataset.nuclearFraming;
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-photoelectric-compton'&&frame&&drawState!==null){
       const s=drawState as PhotoelectricComptonState;canvas.dataset.quantumRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(s,pm)});

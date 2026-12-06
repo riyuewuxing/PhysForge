@@ -9,8 +9,7 @@ import {
   type NuclearRecoilDecayState
 } from './engine.js';
 
-// Separate parameter-control row from the physical time axis; x mapping is unchanged.
-const HALF_LIFE_RAIL_Y = -1.70;
+import {halfLifePortrait,halfLifeGraphOffset,halfLifeGridLayout,halfLifeViewBounds,HALF_LIFE_RAIL_Y,halfLifeRail} from './portraitLayout.js';
 
 const paramSchema: readonly ParamFieldSpec<NuclearRecoilDecayParams>[] = [
   {
@@ -102,7 +101,7 @@ function computeN03DefaultView(params: NuclearRecoilDecayParams, viewport: { wid
   const bounds = params.mode === 'cloud-chamber-recoil'
     ? { minX: -2.02, maxX: 2.02, minY: -1.56, maxY: 1.66 }
     : params.mode === 'half-life-mc'
-      ? { minX: -1.92, maxX: 2.24, minY: -1.40, maxY: 1.64 }
+      ? (halfLifePortrait(viewport)?halfLifeViewBounds(viewport):{ minX: -1.92, maxX: 2.24, minY: -1.40, maxY: 1.64 })
       : { minX: -1.92, maxX: 2.22, minY: -1.24, maxY: 1.22 };
   const ppm = Math.min(availW / (bounds.maxX - bounds.minX), availH / (bounds.maxY - bounds.minY));
   const scale = ppm / base;
@@ -314,11 +313,9 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       const projector=viewport.theme==='projector';
       const ink=projector?'#1e293b':'#e2e8f0';
       const muted=projector?'#475569':'#94a3b8';
-      const n = state.decayedFlags.length;
-      const cols = Math.ceil(Math.sqrt(n));
-      const cell = 1.6 / cols;
-      const gx0 = -1.8;
-      const gy0 = 0.9;
+      const n = state.decayedFlags.length,portrait=halfLifePortrait(viewport);
+      const {cols,cell,x:gx0,y:gy0}=halfLifeGridLayout(n,viewport);
+      const shift=halfLifeGraphOffset(viewport),graph=createWorldMapper({...viewport,offsetX:viewport.offsetX+shift.x*m.ppm,offsetY:viewport.offsetY-shift.y*m.ppm});
 
       for (let i = 0; i < n; i++) {
         const r = Math.floor(i / cols);
@@ -328,8 +325,8 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         ctx.fillRect(point.x, point.y, m.len(cell * 0.78), m.len(cell * 0.78));
       }
 
-      const graphTopLeft = m.toScreen(0.15, 0.9);
-      const graphBottomRight = m.toScreen(2.1, -0.9);
+      const graphTopLeft = graph.toScreen(0.15, 0.9);
+      const graphBottomRight = graph.toScreen(2.1, -0.9);
       const px0 = graphTopLeft.x;
       const py0 = graphBottomRight.y;
       const pw = graphBottomRight.x - px0;
@@ -347,8 +344,8 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         ctx.strokeStyle = 'rgba(148,163,184,0.35)';
         ctx.lineWidth = strokeScale;
         ctx.beginPath();
-        const halfLifeRailA = m.toScreen(0.15, HALF_LIFE_RAIL_Y);
-        const halfLifeRailB = m.toScreen(2.1, HALF_LIFE_RAIL_Y);
+        const halfLifeRailA = graph.toScreen(0.15, HALF_LIFE_RAIL_Y);
+        const halfLifeRailB = graph.toScreen(2.1, HALF_LIFE_RAIL_Y);
         ctx.moveTo(halfLifeRailA.x, halfLifeRailA.y);
         ctx.lineTo(halfLifeRailB.x, halfLifeRailB.y);
         ctx.stroke();
@@ -358,25 +355,25 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       const drawPoly = (points: readonly {x:number;y:number}[], col:string, dash:boolean) => {
         ctx.strokeStyle=col;ctx.lineWidth=2.5*strokeScale;ctx.setLineDash(dash?[5*strokeScale,4*strokeScale]:[]);
         ctx.beginPath();
-        points.forEach((d,i)=>{const p=m.toScreen(d.x,d.y);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+        points.forEach((d,i)=>{const p=graph.toScreen(d.x,d.y);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
         ctx.stroke();ctx.setLineDash([]);
       };
       drawPoly(plot.expected,projector?'#b45309':'#f59e0b',true);
       drawPoly(plot.sample,projector?'#0369a1':'#38bdf8',false);
-      const cursor=m.toScreen(plot.cursor.x,plot.cursor.y);
+      const cursor=graph.toScreen(plot.cursor.x,plot.cursor.y);
       ctx.fillStyle=projector?'#0369a1':'#38bdf8';ctx.beginPath();ctx.arc(cursor.x,cursor.y,Math.max(3*mark,m.len(.025)),0,2*Math.PI);ctx.fill();
       // Axis ticks have fixed anchors; the graph and exported diagram use the same tick coordinates.
       ctx.font=`${tickPx}px ui-sans-serif, system-ui`;ctx.fillStyle=muted;ctx.strokeStyle=muted;ctx.lineWidth=strokeScale;
-      for(const tick of plot.ticksX){const a=m.toScreen(tick.x,-.9),b=m.toScreen(tick.x,-.95),p=m.toScreen(tick.x,-1.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='center';ctx.fillText(tick.text,p.x,p.y);}
-      for(const tick of plot.ticksY){const a=m.toScreen(.1,tick.y),b=m.toScreen(.15,tick.y),p=m.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4*mark);}
-      const yl=m.toScreen(.15,1.04),xl=m.toScreen(2.1,-1.3);ctx.textAlign='center';ctx.fillText('N/N₀',yl.x,yl.y);ctx.textAlign='right';ctx.fillText('t / s',xl.x,xl.y);
-      const gridLegendAnchor=m.toScreen(-1.05,1.16);
+      for(const tick of plot.ticksX){const a=graph.toScreen(tick.x,-.9),b=graph.toScreen(tick.x,-.95),p=graph.toScreen(tick.x,-1.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='center';ctx.fillText(tick.text,p.x,p.y);}
+      for(const tick of plot.ticksY){const a=graph.toScreen(.1,tick.y),b=graph.toScreen(.15,tick.y),p=graph.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4*mark);}
+      const yl=graph.toScreen(.15,1.04),xl=graph.toScreen(2.1,-1.3);ctx.textAlign='center';ctx.fillText('N/N₀',yl.x,yl.y);ctx.textAlign='right';ctx.fillText('t / s',xl.x,xl.y);
+      const gridLegendAnchor=portrait?m.toScreen(0,1.77):m.toScreen(-1.05,1.16);
       // Keep the unscaled grid legend clear of the anchored ordinate label.
       const yAxisObstacle={x:yl.x,y:yl.y-tickPx*.35,width:ctx.measureText('N/N₀').width+8,height:tickPx+8};
       labels.push({id:'half-life-grid-legend',...gridLegendAnchor,text:'绿：未衰变 · 灰：已衰变',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
-      labels.push({id:'half-life-legend',...m.toScreen(1.15,1.16),text:'样本 / 理论（虚线）',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
+      labels.push({id:'half-life-legend',...(portrait?m.toScreen(.25,.62):m.toScreen(1.15,1.16)),text:'样本 / 理论（虚线）',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
 
-      labels.push({ id: 'half-life-summary', ...m.toScreen(.12, 1.56), text: `N(t) = ${state.remainingCount}/${n} · t/T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
+      labels.push({ id: 'half-life-summary', ...(portrait?m.toScreen(0,2.07):m.toScreen(.12, 1.56)), text: `N(t) = ${state.remainingCount}/${n} · t/T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
       resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, [...hostObstacles,yAxisObstacle]);
       ctx.restore();
       return;
@@ -417,7 +414,7 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
     ctx.restore();
   },
-  getControlHandles: (state, params) => {
+  getControlHandles: (state, params, viewport) => {
     if (params.mode === 'cloud-chamber-recoil') {
       return [
         {
@@ -437,11 +434,11 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
         {
           id: 'half-life-slider',
           label: `T₁/₂=${params.halfLifeS.toFixed(1)} s`,
-          position: { x: 0.15 + (params.halfLifeS / 6) * 1.95, y: HALF_LIFE_RAIL_Y },
+          position: { x: halfLifeRail(viewport).left + (params.halfLifeS / 6) * 1.95, y: halfLifeRail(viewport).y },
           handleKind: 'point',
           color: '#fbbf24',
           onDrag: (world) => ({
-            halfLifeS: Number(Math.max(0.5, Math.min(6, Math.round((((world.x - 0.15) / 1.95) * 6) * 2) / 2)).toFixed(1))
+            halfLifeS: Number(Math.max(0.5, Math.min(6, Math.round((((world.x - halfLifeRail(viewport).left) / 1.95) * 6) * 2) / 2)).toFixed(1))
           })
         }
       ];
