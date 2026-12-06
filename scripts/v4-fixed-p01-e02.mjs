@@ -51,7 +51,7 @@ function observeCanvasPaint() {
     const canvas = this.canvas;
     const value = String(text);
     if (canvas && ['simulation-canvas', 'sf-canvas'].includes(canvas.dataset.testid) &&
-        (value === '+' || value === '−' || value.startsWith('正对 ') || value.startsWith('上板 ') || value.startsWith('下板 ') || value.startsWith('Eᵧ='))) {
+        (value === '+' || value === '−' || value.startsWith('正对 ') || value.startsWith('上板 ') || value.startsWith('下板 ') || value.startsWith('Eᵧ=') || value.includes('静电计') || value.includes('参考 Q 恒定') || value.includes('电源 U 恒定'))) {
       const r = canvas.getBoundingClientRect(), t = this.getTransform();
       const sx = (r.width / canvas.width) * t.a, sy = (r.height / canvas.height) * t.d;
       const cx = (t.a * x + t.c * y + t.e) * r.width / canvas.width;
@@ -173,6 +173,52 @@ async function phoneSignCase(browser, origin) {
     const reset = await readCanvasState(page, 'simulation-canvas');
     assert.deepEqual(reset, initial, 'phone state must reset exactly after the visual sign check');
     result.resetExactlyToInitial = true;
+    result.adjacentInfluence = [];
+    for (const [presetId, oilDropExpected] of [['millikan-oil-drop-balance', true], ['top-plate-grounded-potential', false]]) {
+      const adjacentInitial = await openStock(page, origin, presetId, 'projector');
+      assert.equal(await T(page, 'preset-select').inputValue(), presetId);
+      assert.ok(Number.isFinite(adjacentInitial.fieldEy) && adjacentInitial.fieldEy !== 0);
+      await page.evaluate(() => { window.__p01Paint = []; });
+      await T(page, 'btn-step').click();
+      await page.waitForFunction(() => {
+        const state = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorRendered || 'null');
+        return state && Math.abs(state.t - 1 / 60) < 1e-8;
+      });
+      await settle(page);
+      const adjacentStepped = await readCanvasState(page, 'simulation-canvas');
+      const adjacentMarks = await page.evaluate(() => window.__p01Paint.filter((x) => x.text === '+' || x.text === '−'));
+      const plusY = adjacentMarks.filter(x => x.text === '+').map(x => x.y);
+      const minusY = adjacentMarks.filter(x => x.text === '−').map(x => x.y);
+      assert.ok(plusY.length >= 2 && minusY.length >= 2, presetId + ' must render actual signs on both plates');
+      const chargeOrderPass = adjacentInitial.fieldEy < 0
+        ? Math.max(...plusY) < Math.min(...minusY)
+        : Math.max(...minusY) < Math.min(...plusY);
+      assert.ok(chargeOrderPass, presetId + ' must retain signed physical plate polarity after the compact glyph adjustment');
+      const evidence = await screenshot(page, 'phone-adjacent-' + presetId);
+      if (oilDropExpected) {
+        assert.ok(Number.isFinite(adjacentInitial.dropChargeC) && Number.isFinite(adjacentInitial.dropMassKg));
+        assert.equal(adjacentInitial.terminal, null);
+        assert.ok(Math.abs(adjacentStepped.dropYFrac - adjacentInitial.dropYFrac) < 1e-7, 'equilibrium oil-drop height must remain static under one real step');
+        assert.ok(Math.abs(adjacentStepped.dropVy) < 1e-7, 'equilibrium oil-drop velocity must remain zero under one real step');
+      } else {
+        assert.equal(adjacentInitial.terminal, null);
+        assert.equal(adjacentInitial.dropChargeC, undefined, 'top-ground static branch must remain oil-drop-disabled');
+      }
+      await T(page, 'btn-reset').click();
+      await page.waitForFunction(() => {
+        const state = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorRendered || 'null');
+        return state && state.t === 0;
+      });
+      assert.deepEqual(await readCanvasState(page, 'simulation-canvas'), adjacentInitial, presetId + ' reset must be exact');
+      result.adjacentInfluence.push({
+        presetId, oilDropExpected, fieldEy:adjacentInitial.fieldEy, chargeNC:adjacentInitial.chargeNC,
+        dropYFrac:adjacentInitial.dropYFrac ?? null, dropVy:adjacentInitial.dropVy ?? null,
+        actualSigns:{positive:plusY.length,negative:minusY.length,positiveY:[Math.min(...plusY),Math.max(...plusY)],
+          negativeY:[Math.min(...minusY),Math.max(...minusY)]},
+        outwardOrderPassed:chargeOrderPass, oneStepState:{t:adjacentStepped.t,dropYFrac:adjacentStepped.dropYFrac??null,
+          dropVy:adjacentStepped.dropVy??null}, resetExactly:true, screenshot:evidence
+      });
+    }
     return result;
   } finally { await context.close(); }
 }
