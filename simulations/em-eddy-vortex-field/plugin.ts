@@ -158,7 +158,11 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
     // For the stock exit case, show the real cylinder, the actual trajectory
     // and the exact crossing marker in one common physical scale. Very long
     // histories use an explicitly labelled local window, never a fake origin.
-    const trail=follow?s.trail.filter(q=>Math.hypot(q.x-s.px,q.y-s.py)<=2*R):s.trail;
+    let first=s.trail.length;
+    // Retain a contiguous suffix only: a point filter could invent chords
+    // between separate visits to the local window.
+    if(follow)while(first>0&&Math.hypot(s.trail[first-1]!.x-s.px,s.trail[first-1]!.y-s.py)<=2*R)first--;
+    const trail=follow?s.trail.slice(first):s.trail;
     const a=p.bDotRate===0?R:1.65*R;
     const bounds=damping?{minX:-2.65*L,maxX:2.65*L,minY:-.72*L,maxY:.65*L}:follow?{
       minX:s.px-1.8*R,maxX:s.px+1.8*R,minY:s.py-2.2*R,maxY:s.py+2.2*R}:{

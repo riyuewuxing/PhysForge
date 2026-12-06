@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,selectPreset,startDistServer} from './visual-audit.mjs';
 
-const mode=process.argv[2],out='artifacts/c014-t03-q02-print-'+mode,dist='apps/web/dist',baselineProductSha='a9871de7ddaef763817803c3d1d9a5c715b89208';assert.ok(['wire','eddy'].includes(mode));
+const mode=process.argv[2],out='artifacts/c014-t03-q02-print-eddy-final-'+mode,dist='apps/web/dist',baselineProductSha='a9871de7ddaef763817803c3d1d9a5c715b89208';assert.ok(['wire','eddy'].includes(mode));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const source=git(['rev-parse','HEAD']),build=JSON.parse(fs.readFileSync(dist+'/t02-build-provenance.json','utf8'));
@@ -15,7 +15,7 @@ const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-
 assert.equal(build.distSha256,sha(JSON.stringify(walk(dist))));
 assert.equal(build.indexSha256,sha(fs.readFileSync(dist+'/index.html')));
 assert.equal(git(['merge-base',baselineProductSha,source]),baselineProductSha);
-assert.ok(git(['diff','--name-only',baselineProductSha,source]).split('\n').filter(Boolean).every(s=>['scripts/v4-c014-t03-q02-print.mjs','.github/workflows/v4-c014-t03-q02-print.yml','simulations/em-wireframe-rotation/plugin.ts','simulations/em-eddy-vortex-field/plugin.ts'].includes(s)));
+assert.ok(git(['diff','--name-only',baselineProductSha,source]).split('\n').filter(Boolean).every(s=>['scripts/v4-c014-t03-q02-print.mjs','.github/workflows/v4-c014-t03-q02-print.yml','.github/workflows/v4-c014-t03-q02-print-eddy-final.yml','simulations/em-wireframe-rotation/plugin.ts','simulations/em-eddy-vortex-field/plugin.ts'].includes(s)));
 assert.equal(build.source,source);
 assert.equal(build.run,process.env.GITHUB_RUN_ID);
 
@@ -98,8 +98,8 @@ try{
           assert.ok(near(Math.hypot(Number(rods[0].attrs.x2)-Number(rods[0].attrs.x1),Number(rods[0].attrs.y2)-Number(rods[0].attrs.y1)),Math.hypot(Number(rods[1].attrs.x2)-Number(rods[1].attrs.x1),Number(rods[1].attrs.y2)-Number(rods[1].attrs.y1)),.004),'equal physical rod lengths');
         }else{
           assert.ok(has('局部 B='+state.bLocal.toFixed(3)+' T')&&has('|E|='+state.eVortexMag.toFixed(3)+' V/m')&&has('r='+state.particleRadius.toFixed(3)+' m'));
-          const core=circles.find(e=>e.attrs.fill==='none'&&Number(e.attrs.r)>15),particle=circles.find(e=>e.attrs.fill==='#111827');
-          assert.ok(core&&particle,'actual cylinder and particle');const R=Number(core.attrs.r),ppm=R/state.cylinderRadiusR;
+          const core=circles.find(e=>e.attrs.fill==='none'&&Number(e.attrs.r)>15),particle=circles.find(e=>e.attrs.fill==='#111827'&&e.attrs['stroke-width']==='1.5');
+          assert.ok(core&&particle,'actual cylinder and particle');const R=Number(core.attrs.r),ppm=R/state.cylinderRadiusR;assert.ok(near(Number(particle.attrs.r),.04*R,.004),'actual particle radius');
           assert.ok(near(Number(particle.attrs.cx),Number(core.attrs.cx)+ppm*state.px,.004)&&near(Number(particle.attrs.cy),Number(core.attrs.cy)-ppm*state.py,.004),'same-state particle center');
           if(phase==='late')assert.ok(polys.length>0,'actual trajectory');
           if(state.bDotRate===0)assert.ok(has('无感生电场环')&&!circles.some(e=>e.attrs['stroke-dasharray']),'no fictitious induced rings');
