@@ -41,6 +41,8 @@ console.log(JSON.stringify({
     path: item.name,
     status: item.status,
     assertions: item.assertionResults?.length ?? 0,
+    message: item.message ?? null,
+    failureMessages: item.failureMessages ?? [],
     failed: (item.assertionResults ?? []).filter(x => x.status !== 'passed').map(x => ({
       test: x.fullName ?? x.title, status: x.status, message: x.failureMessages?.join('\\n') ?? ''
     }))

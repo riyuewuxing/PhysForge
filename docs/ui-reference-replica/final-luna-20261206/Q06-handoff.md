@@ -1,10 +1,10 @@
 # Q06 fixed final batch — RUNNING checkpoint
 
-- Fixed scope: `PF-Q06-LUNA-20261206`, 14 rows only, branch `assist/v4-final-20261206-q06`, exact product base `5bcb02b5e8deba05eeeb9695e6283d8534f5cabc`. Repository is public; runner `ubuntu-latest`.
-- Frozen mission SHA `bd892637dd08478aad3342d5dda9a44a50481a45`; required frozen docs SHA `848ab0c1949b7070136aa2d3128ef063e465d0c1`.
-- Product source remains unchanged. Only this task’s workflow, test harness, and receipts are modified. Shared host/engine/presets, EV mixed sources, magnetism sources, or disallowed modes not accessed.
-- Exactly 9 C03/C01/N02 presets are allowed for direct tests/Canvas-only rendering. Two EV rows remain HOLD because mixed-mode isolation is not verified. Three magnetic demos stay NOT_QUALIFIED/HOLD.
-- Run 1 `47612993582` on source `2f73eecdad4d82a3f2eb60505ce2bd8bec2e2bc6`: dependency install succeeded; Vitest exit 1; test artifact `15971559913` uploaded. Readback is blocked by this execution workspace being read-only.
-- Run 2 `47613161510` on source `8b2a4c7a10934a1a7d3cd3dd1298ac9bfbb3cf39`: dependency install succeeded; scoped diagnostic saw 5 test results, 60 passed assertions, 0 failed assertions. The verifier nevertheless flagged exact custom test file missing/empty, preventing browser execution; workflow preserved a red result and uploaded artifact.
-- A third diagnostic revision now records per-file status, normalized paths, aggregate file/suite counts and assertion counts. Current test rows remain provisional until file discovery/status is verified.
-- No strict ledger change. Current checkpoint `2026-12-06T05:28:55Z`; STOPPED false. Next: resolve only harness/report-path verification and run permitted browser capture; keep final A–G grounded and stop at the 14 fixed rows.
+- Fixed task: `PF-Q06-LUNA-20261206`, exactly 14 rows on `assist/v4-final-20261206-q06`; product base `5bcb02b5e8deba05eeeb9695e6283d8534f5cabc`, public repo, public standard runner.
+- Mission SHA `bd892637dd08478aad3342d5dda9a44a50481a45`; required frozen docs `848ab0c1949b7070136aa2d3128ef063e465d0c1`.
+- No product model or shared source changed. No mixed EV code/runtime/export, magnetism source/design, or disallowed modes accessed.
+- Allowed model-local tests/renderers are only C03, C01, N02. EV 2 rows remain HOLD because mixed-mode isolation is unverified. Magnetism 3 rows remain scientific HOLD/NOT_QUALIFIED.
+- First two workflow runs: `47612993582` (JSON reporter did not expose details) and `47613161510` (revealed that all 4 existing model test files passed but task-local Q06 physics file had a failed suite with no test assertions).
+- Third workflow run `47613282922`, source `89147a5acc4001021b55801d233515432b172361`: 17 existing suites / 60 assertions passed, 0 failed assertions, but the new exact-preset Q06 test file failed collection with 0 assertions (therefore 1 failed test suite; red preserved). Canvas-only render step passed: 72 raw PNGs for nine exact allowed presets × four viewports × two themes; 0 console errors and 0 external requests. Artifact `15972227486`, ZIP digest `f56f4760cfcf9580a7239d6a764c4890268d7b577b0d21039a507238bab6dbd4`. Artifact could not be read back in this read-only environment.
+- A new diagnostic emits exact per-file statuses but omitted Vitest's test-suite-level collection message. A tiny follow-up now prints that message and skips duplicate rendering when the test file remains red; no product scope changes.
+- Matrix still needs final honest A–G statuses from verified evidence. No strict ledger edits. Checkpoint `2026-12-06T05:31:50Z`; STOPPED false.

@@ -52,11 +52,14 @@ jobs:
         if: always()
         run: node scripts/v4-final-20261206-q06-verify.mjs "$RUNNER_TEMP/q06-vitest.json" artifacts/q06/Q06-tests.json
       - name: Record runner font lookup
+        if: steps.tests.outcome == 'success'
         run: |
           if command -v fc-match >/dev/null; then fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn' > artifacts/q06/Q06-cjk-font.txt; else echo 'NOT_AVAILABLE' > artifacts/q06/Q06-cjk-font.txt; fi
       - name: Install Chromium on the public standard runner
+        if: steps.tests.outcome == 'success'
         run: pnpm exec playwright install --with-deps chromium
       - name: Capture only Q06 authorized model canvases in a real browser
+        if: steps.tests.outcome == 'success'
         run: node scripts/v4-final-20261206-q06-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
