@@ -1,6 +1,7 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
 import { electrostaticPresets } from './presets.js';
+import { electroFiniteTeachingMark } from './presentationMarks.js';
 import { pointChargePotentialProfile } from './potentialProfile.js';
 import {
   checkInvariants,
@@ -421,6 +422,10 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
     const m = createWorldMapper(viewport);
     const labels: CanvasLabel[] = [];
+    const finiteMarks=params.mode!=='dipole-point-charges';
+    const mark=finiteMarks?electroFiniteTeachingMark(viewport.width,viewport.height):1;
+    const font=(size:number,bold=false)=>(bold?'bold ':'')+Math.round(size*mark)+'px sans-serif';
+    const labelHeight=(size:number)=>Math.max(22,Math.round(size*mark)+6);
     const stockCaptions = usesStockChargeCaptions(params);
     const captionFont = stockCaptions && viewport.height >= 1700
       ? Math.max(20, Math.round(14 * classroomMarkScale(viewport.width, viewport.height)))
@@ -431,7 +436,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     // Host chrome can overlap a full-size backing canvas in workbench mode.
     // Read actual bounds only for this preset; the standalone canvas has no
     // floating chrome. Never use guessed breakpoint panel widths.
-    const hostRects = isEqualStockPair(params) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
+    const hostRects = (isEqualStockPair(params)||finiteMarks) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
       const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
       if(!b.width||!b.height)return [];
       return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
@@ -442,6 +447,12 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     })() : [];
     const captionObstacles: LabelObstacle[] | undefined = stockCaptions
       ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : undefined;
+    // Finite classroom constructions also reserve actual marker and host ink.
+    // Do not change either source coordinates or the analytic field vector.
+    const finiteObstacles:LabelObstacle[]=finiteMarks
+      ? [...(viewport.hostLabelObstacles??[]),...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))]
+      : [];
+    const avoidMarker=(x:number,y:number,r:number)=>{if(finiteMarks)finiteObstacles.push({x,y,width:2*(r+4),height:2*(r+4)});};
     // Only retain geometry within the label resolver's search radius. These
     // are obstacles for text placement, not changes to the sampled field.
     const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;
@@ -528,24 +539,27 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         if(sol.construction){
           const start=m.toScreen(sol.construction.start.x,sol.construction.start.y),end=m.toScreen(sol.construction.end.x,sol.construction.end.y);
           ctx.strokeStyle=gold;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();
-          ctx.fillStyle=gold;ctx.beginPath();ctx.arc(end.x,end.y,3,0,Math.PI*2);ctx.fill();
-          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+15,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:'12px sans-serif'});
+          ctx.fillStyle=gold;ctx.beginPath();ctx.arc(end.x,end.y,Math.max(3,3*mark),0,Math.PI*2);ctx.fill();
+          avoidMarker(end.x,end.y,Math.max(3,3*mark));
+          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+15*mark,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:font(12),height:labelHeight(12)});
         }
         const eMag=Math.hypot(sol.Ex,sol.Ey);
         if(eMag>0){
           const a=m.toScreen(0,0),b=m.toScreen(1.1*sol.Ex/eMag,1.1*sol.Ey/eMag);
           arrow(a.x,a.y,b.x,b.y,blue,3);
-          labels.push({id:'uniform-field-vector',x:b.x,y:b.y-12,text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:'13px sans-serif'});
+          avoidMarker(b.x,b.y,9);
+          labels.push({id:'uniform-field-vector',x:b.x,y:b.y-15*mark,text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:font(13),height:labelHeight(13)});
         }else{
-          const a=m.toScreen(0,1.5);labels.push({id:'zero-uniform',x:a.x,y:a.y,text:'E = 0 · 全平面等势',color:gold,font:'bold 14px sans-serif'});
+          const a=m.toScreen(0,1.5);labels.push({id:'zero-uniform',x:a.x,y:a.y,text:'E = 0 · 全平面等势',color:gold,font:font(14,true),height:labelHeight(14)});
         }
         for (const pt of pts) {
           const point = m.toScreen(pt.x, pt.y);
           ctx.fillStyle=ink;
           ctx.beginPath();
-          ctx.arc(point.x, point.y, Math.max(3,m.len(0.025)), 0, Math.PI * 2);
-          ctx.fill();
-          labels.push({ id: `uniform-point-${pt.name[0]}`, x: point.x, y: point.y - m.len(0.1), text: pt.name, color: ink, font: '12px sans-serif' });
+          const r=Math.max(3,m.len(0.025));
+          ctx.arc(point.x,point.y,r,0,Math.PI*2);ctx.fill();
+          avoidMarker(point.x,point.y,r);
+          labels.push({id:`uniform-point-${pt.name[0]}`,x:point.x,y:point.y-Math.max(m.len(.1),r+labelHeight(12)/2+5),text:pt.name,color:ink,font:font(12),height:labelHeight(12)});
         }
       } else {
         // Parallel plates
@@ -573,7 +587,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         for(const y of [-1,1]){
           const a=m.toScreen(-1,y),b=m.toScreen(1,y),c=y===sign?blue:y===-sign?gold:guide;
           ctx.strokeStyle=c;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-          const mid=m.toScreen(0,y);labels.push({id:'plate-'+y,x:mid.x,y:mid.y+(y>0?-15:15),text:sign===0?'0 V':y===sign?'− 极板':'+ 极板',color:c,font:'bold 13px sans-serif'});
+          const mid=m.toScreen(0,y);labels.push({id:'plate-'+y,x:mid.x,y:mid.y+(y>0?-1:1)*Math.max(15,Math.round(15*mark)),text:sign===0?'0 V':y===sign?'− 极板':'+ 极板',color:c,font:font(13,true),height:labelHeight(13)});
         }
         const axisA=m.toScreen(-1.6,0),axisB=m.toScreen(2.7,0);
         ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(axisA.x,axisA.y);ctx.lineTo(axisB.x,axisB.y);ctx.stroke();ctx.setLineDash([]);
@@ -613,8 +627,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const particle = m.toScreen(state.px, state.py);
       ctx.fillStyle = green;
       ctx.beginPath();
-      ctx.arc(particle.x, particle.y, Math.max(3,m.len(0.04)), 0, Math.PI * 2);
-      ctx.fill();
+      const r=Math.max(3,m.len(.04));
+      ctx.arc(particle.x,particle.y,r,0,Math.PI*2);ctx.fill();
+      avoidMarker(particle.x,particle.y,r);
     }
 
     if (activeLayers.has('profileCurve') && params.mode === 'dipole-point-charges') {
@@ -739,7 +754,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       }
       ctx.restore();
     } else {
-      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
+      resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,finiteMarks?finiteObstacles:captionObstacles);
     }
     ctx.restore();
   },

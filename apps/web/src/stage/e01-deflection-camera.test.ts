@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest';
+import {electroFiniteTeachingMark} from '../../../../simulations/em-electrostatic-field/presentationMarks.js';
 import {fitE01DeflectionDiagram,fitE01EqualStockPhone} from './presentationCamera.js';
 import {worldToScreen,screenToWorld} from './ViewportController.js';
 describe('E01 finite deflection apparatus fit',()=>{
@@ -45,4 +46,11 @@ describe('E01 exact equal-positive stock phone fit',()=>{
   expect(fitE01EqualStockPhone({...v,width:1024},safe)).toBeNull();
   expect(fitE01EqualStockPhone(v,{...safe,right:150})).toBeNull();
  });
+});
+
+it('finite label marks grow with actual display size, not zoom or device pixel ratio',()=>{
+ expect(electroFiniteTeachingMark(390,459)).toBe(1);
+ expect(electroFiniteTeachingMark(1024,571)).toBe(1);
+ expect(electroFiniteTeachingMark(2900,1800)).toBeGreaterThan(2);
+ expect(electroFiniteTeachingMark(7680,4320)).toBe(2.5);
 });

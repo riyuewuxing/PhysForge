@@ -1,5 +1,6 @@
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js';
+import { electroFiniteTeachingMark } from '../../../../simulations/em-electrostatic-field/presentationMarks.js';
 import { halfLifeViewBounds } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
 import { quantumViewBounds, quantumPortrait } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
@@ -11,11 +12,12 @@ import { closedKeplerOrbitBounds } from '../../../../simulations/astro-orbital-m
 const E01_TUBE_BOUNDS={minX:-1.6,maxX:2.7,minY:-1,maxY:1};
 export function fitE01DeflectionDiagram(viewport:Viewport,safe:Parameters<typeof fitAtomicCamera>[3]){
   if(safe.right-safe.left<180||safe.bottom-safe.top<145)return null;
+  const mark=electroFiniteTeachingMark(viewport.width,viewport.height);
   return fitAtomicCamera({...viewport,scale:4},E01_TUBE_BOUNDS,[
     {x:-1.6,y:0,leftPx:-8,rightPx:0,topPx:-8,bottomPx:8},
     {x:2.7,y:0,leftPx:0,rightPx:8,topPx:-8,bottomPx:8},
-    {x:0,y:1,leftPx:-42,rightPx:42,topPx:-32,bottomPx:4},
-    {x:0,y:-1,leftPx:-42,rightPx:42,topPx:-4,bottomPx:32}
+    {x:0,y:1,leftPx:-42*mark,rightPx:42*mark,topPx:-32*mark,bottomPx:4},
+    {x:0,y:-1,leftPx:-42*mark,rightPx:42*mark,topPx:-4,bottomPx:32*mark}
   ],safe);
 }
 // The exact equal-positive stock's initial trial particle starts at x=-2.2.
