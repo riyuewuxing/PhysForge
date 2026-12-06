@@ -1,0 +1,61 @@
+name: V4 C013 T02 E01 camera and stock Story regression
+on:
+  push:
+    branches: ['cloud/v4-c013-t02-e01-camera-story']
+    paths: ['.github/workflows/v4-c013-t02-e01-camera-story.yml','scripts/v4-c013-t02-e01-camera-story.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [camera-desktop, camera-phone, story-desktop, story-phone]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c013-t02-e01-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47634758962
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          test "$(node -p "require('./apps/web/dist/t02-build-provenance.json').source")" = '4b28ed3a13ae34f7dc28e815db209a9494741ab7'
+          node --check scripts/v4-c013-t02-e01-camera-story.mjs
+          node scripts/v4-c013-t02-e01-camera-story.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c013-t02-e01-interaction-${{ matrix.mode }}
+          path: artifacts/c013-t02-e01-interaction-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
