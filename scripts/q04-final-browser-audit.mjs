@@ -139,6 +139,15 @@ try{
     const url=new URL(serverResult.origin);url.searchParams.set('model',model);
     await mobile.goto(url.href,{waitUntil:'networkidle'});
     await mobile.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
+    const optionReady=await mobile.waitForFunction(id=>{
+      const select=document.querySelector('[data-testid="preset-select"]');
+      return [...(select?.options??[])].some(option=>option.value===id);
+    },preset,{timeout:12000}).then(()=>true).catch(()=>false);
+    if(!optionReady){
+      const available=await mobile.locator('[data-testid="preset-select"] option').evaluateAll(options=>options.map(option=>option.value).filter(Boolean));
+      mobileRows.push({model,requestedPreset:preset,status:'HOLD_PRESET_OPTION_UNAVAILABLE',available});
+      continue;
+    }
     await selectPreset(mobile,preset,true);
     const canvas=mobile.getByTestId('simulation-canvas');
     await canvas.waitFor({state:'visible'});
