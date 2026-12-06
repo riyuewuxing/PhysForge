@@ -1,3 +1,12 @@
+# Chat02 新会话接手入口（2026-12-07）
+**本段为最新、优先于下方历史记录。** 用户要求换新会话；旧会话关闭，旧任务包T03不再是Turn编号。新会话实际Turn 1开始，读取 [CHAT02_RESUME_PLAN_V2.md](./CHAT02_RESUME_PLAN_V2.md)。沿用 cloud/v4-final-chat02 最新HEAD，不重新创建分支。
+- 41项定向物理已有通过证据、严格0/41；最新真实产品56037d63b0362f2b55cbd8b2a153ba0c0892d1c4，run47679693241。其余已知运行结束。
+- 最新run47680254131已成功，12/12时钟门禁、13/13图哈希；artifact16000866765，ZIP digest 991d6f208548f51f8623cbf3d19b41437525cb930f85439fb00cd88304739737。11静态禁用且状态稳定，Rutherford实际两步及复位通过；receipt和ledger已更新。不要重跑。
+- 新工作顺序P01 N01 9 → P02 N02+S01 6 → P03 C02+R01 7 → P04 R02+R03 6 → P05 C01+S03 7 → P06 S02 6。按证据缺口逐行闭环，达到完整A–G即签；提前完成继续下一包，未完成按实际Turn+1。不要承诺6轮必完。
+- 本次只收取已有CI和制定交接，没有开启新产品施工/新运行/代理。既有产物和旧红证据保留。下方历史状态仅供追溯。
+
+---
+
 # Chat02 Turn 3 可恢复检查点（未收尾）
 - 固定授权：交接 acba4b8fd3f1a577b977931c44519d78164930d4，产品 1c5cc8c1af52b80a4991894d48f4083a08fdcf32；分支 cloud/v4-final-chat02；41项，以 qualification.tsv 为准；只允许会话二，排除 railgun-capacitor-pulse，仅民用再生制动两个预设。
 - 最近完成的精确产品 b747ca034d63ecd897777dac9ffad664b3d38f0f，run47676243551，251/251 定向测试（20个实际非空测试文件）、全仓 typecheck、Web build；9/10 jobs。tree e67e6ff7be6f7f8ad2f14fff3ed95df46632a956efcbf0b87e0fcedd10604d35。下载10个证据ZIP独立验证CRC和服务端摘要，299个报告成员SHA全部相符。dist artifact 15999066464；构建产物树由各实际浏览器脚本复算。全部具体ID和摘要见 t03-receipt.json。
