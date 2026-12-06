@@ -1,7 +1,7 @@
 {
   "cluster": "011",
   "turn": 4,
-  "status": "IN_PROGRESS",
+  "status": "TURN_COMPLETED_SCOPED",
   "base": "8ba0e911bfd9e97118f001b5d30ea30cf5d02fc7",
   "strict": {
     "passed": 155,
@@ -68,7 +68,37 @@
     "source": "63d95d1fd4a092f28a3440ec4a2bcab11328f068",
     "audit": "d82d8ea3b03566f0483a065920d328027b255377",
     "run": 47621922191,
-    "status": "IN_PROGRESS"
+    "status": "PASS_SCOPED",
+    "jobs": 3,
+    "q01": {
+      "artifact": 15975543891,
+      "sha256": "5e711916595cbc581e73f78e8e83bf85b12c20b368c4ea95a1564af719e151ff",
+      "presets": 14,
+      "images": 42,
+      "hashVerified": 42,
+      "errors": 0,
+      "external": 0,
+      "scope": "exact current frame, model ID, numeric labels, actual capacitor plate roundRect and potential anchors; not complete all primitive/readout C"
+    },
+    "q02e05": {
+      "artifact": 15975672178,
+      "sha256": "ac62299ba5be52e6acf2bcef7689c5e3f1cceb2be9bc8955d82016a5d09f4e7f",
+      "presets": 8,
+      "images": 38,
+      "hashVerified": 38
+    },
+    "q02e06": {
+      "artifact": 15975698384,
+      "sha256": "f62dcb4170a2d500a614a0e8ea34b373f716c324bb0cb9da4dd4b13b02ac595e",
+      "presets": 7,
+      "images": 24,
+      "hashVerified": 24
+    }
   },
-  "luna": "all 6 STOPPED; no new dispatch"
+  "luna": "all 6 STOPPED; no new dispatch",
+  "latest_verified_candidate": "63d95d1fd4a092f28a3440ec4a2bcab11328f068",
+  "next": [
+    "Fix E05 rod length glyph on rod using actual stroke clearance, E06 damping comparison phone layout and B/C/F evidence. N01 phone stacked diagram and real control anchor mapping remains a distinct product issue; use prior verified current candidate as baseline. Q01 same-frame subset proved, retain other B/C holds and complete original-size visual review before ledger promotion.",
+    "Complete other existing authorized Q03/Q04/Q05/Q06 and Sol-retained model gaps, strict A–G dependency closure. No new Luna dispatch."
+  ]
 }
