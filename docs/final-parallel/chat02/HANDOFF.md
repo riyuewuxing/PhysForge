@@ -1,3 +1,11 @@
+# Chat02 新会话实际 Turn 1 增量检查点（2026-12-07）
+- 最新严格 **12/41**：N01 9/9、N02 3/3；qualification.tsv 已正式签收，分别绑定 session02-turn01-n01-closure.json (959603d09e8fd6dc9299c9691374074a68a97b41) 与 session02-turn01-n02-closure.json (193810744c80ea0c7c92a603df4d90a2a07699ec)。全部41/41已有定向物理；不重复通过项。精确产品56037d63b0362f2b55cbd8b2a153ba0c0892d1c4未改，既有公共构建树摘要经新门禁独立复算。
+- S01 仍HOLD三项：六风险尺寸108张、Story16张、原生18成员已核验。在线公共run47684007027 artifact16001983057 CRC与digest、39个截图哈希相符；三项各3类图层、3D orbit/zoom/reset通过且状态不变。后半段测试因 btn-view-3d 隐藏在工具菜单中超时；不是产品判定。脚本已修正，只重跑后半段（实际2D拖动、参数复位、单步、暂停、真实事件标记），公共run47684292935，commit e1bd1eb634a01e806769ab8906f4a58e0c8be3b2。最后查询 in_progress。不能提前签收。
+- 下一可执行：取S01尾段真实结果及artifact，逐行核销；确认源差异影响域，特别 S01 phone/Story取景及导出；完成即签收。其余26项按P03→P06逐项复用已有证据。详细进度见 session02-turn01-receipt.json。仅公共仓Actions，无私库Actions、本地MCP、会话一写入、合并、部署。
+- 本检查点仅增量持久化，非宣布Turn结束，实际会话仍Turn 1。
+
+---
+
 # Chat02 新会话接手入口（2026-12-07）
 **本段为最新、优先于下方历史记录。** 用户要求换新会话；旧会话关闭，旧任务包T03不再是Turn编号。新会话实际Turn 1开始，读取 [CHAT02_RESUME_PLAN_V2.md](./CHAT02_RESUME_PLAN_V2.md)。沿用 cloud/v4-final-chat02 最新HEAD，不重新创建分支。
 - 41项定向物理已有通过证据、严格0/41；最新真实产品56037d63b0362f2b55cbd8b2a153ba0c0892d1c4，run47679693241。其余已知运行结束。
