@@ -3292,7 +3292,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.strokeStyle = '#ffffff';
             ctx.lineWidth = 2*hm;
             ctx.beginPath();
-            ctx.arc(sPos.x, sPos.y, (hovered ? 9 : 7)*hm, 0, Math.PI * 2);
+            const compactQuantumSample=p.meta.id==='modern-photoelectric-compton'&&h.id==='anode-voltage-point'&&getPixelsPerMeter(vp)<95&&getPixelsPerMeter(vp)>=40;
+            // Keep the 14px pointer hit radius; the sampled point itself is smaller in the dense graph.
+            ctx.arc(sPos.x, sPos.y, (compactQuantumSample&&!hovered?4: hovered ? 9 : 7)*hm, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
             if (inductionForceReadout) {
