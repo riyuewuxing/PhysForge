@@ -36,7 +36,7 @@ function independentCircleFlux(y:number,p:ReturnType<typeof preset>){
   const r=p.loopSizeL/2,loY=Math.max(y-r,-2*p.zoneHeightH),hiY=Math.min(y+r,0);
   if(hiY<=loY)return 0;
   // Integrate after y_world=y+r sin(theta), making the circular chord density smooth at both ends.
-  const lo=Math.asin((loY-y)/r),hi=Math.asin((hiY-y)/r),n=256,h=(hi-lo)/n;
+  const lo=Math.asin(Math.max(-1,Math.min(1,(loY-y)/r))),hi=Math.asin(Math.max(-1,Math.min(1,(hiY-y)/r))),n=256,h=(hi-lo)/n;
   const density=(theta:number)=>2*r*r*Math.cos(theta)**2*p.magneticB*(1-(y+r*Math.sin(theta))/(2*p.zoneHeightH));
   let sum=density(lo)+density(hi);
   for(let i=1;i<n;i++)sum+=(i%2?4:2)*density(lo+h*i);
