@@ -1,4 +1,4 @@
-name: V4 Dot P04 isolated portrait recheck
+name: V4 Dot P04 isolated portrait recheck R2
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']

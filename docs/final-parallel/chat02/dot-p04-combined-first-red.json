@@ -1,0 +1,17 @@
+{
+  "run": 47691952934,
+  "job": 146216224930,
+  "artifact": 16005581781,
+  "artifactSHA256": "6124335e8ac1a3b30c7001bb48849c20d71bd1793aa297e29928b442f2a4af9b",
+  "source": "3498571a35072d23feccecc2f7dcfa60d9a563e9",
+  "tests": {
+    "passed": 43,
+    "total": 46
+  },
+  "failedGuards": [
+    "phone worldline teaching copy lost",
+    "desktop Lorentz layout and complete captions changed",
+    "native twin note moved below its axis"
+  ],
+  "resolution": "Restore the desktop/print default layout and full original teaching captions; preserve wider portrait glyph lanes and strengthen tests for independent boost and endpoints lines. No original guard changed. Browser did not start in this run."
+}
