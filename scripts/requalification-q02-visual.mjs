@@ -24,7 +24,7 @@ const assigned={
 };
 const pending=new Set(['outer-region-1overr-decay','vortex-neutral-crossing','dual-opposite-field-2x-emf','circle-gradient-flux']);
 const {server,origin}=await startDistServer();
-const errors=[],external=[],photos={},layouts={},auditReports={};
+const errors=[],external=[],photos={},layouts={},auditReports={},controlCycles={};
 let browser,phoneContext;
 try{
   browser=await launchBrowser();
@@ -61,6 +61,28 @@ try{
     },[id,model],{timeout:10000});
     await settle();
   };
+  const checkStepAndReset=async(model,id)=>{
+    const key=model==='em-eddy-vortex-field'?'eddyRendered':'wireRendered';
+    const read=()=>page.evaluate(key=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key]||'null'),key);
+    const initial=await read();
+    if(!initial||initial.t!==0)throw Error('step/reset starts from nonzero preset state '+model+'/'+id);
+    const step=page.getByTestId('btn-step'),reset=page.getByTestId('btn-reset');
+    if(!(await step.isVisible())||await step.isDisabled()||!(await reset.isVisible()))throw Error('single-step/reset control unavailable '+model+'/'+id);
+    await step.click();
+    await page.waitForFunction(([id,key])=>{
+      const state=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key]||'null');
+      return state&&state.t>0&&state.t<0.1&&document.querySelector('[data-testid="preset-select"]')?.value===id;
+    },[id,key],{timeout:5000});
+    const stepped=await read();
+    await reset.click();
+    await page.waitForFunction(([id,key])=>{
+      const state=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key]||'null');
+      return state?.t===0&&document.querySelector('[data-testid="preset-select"]')?.value===id;
+    },[id,key],{timeout:5000});
+    const restored=await read();
+    if(JSON.stringify(restored)!==JSON.stringify(initial))throw Error('reset failed to restore exact initial rendered state '+model+'/'+id);
+    return {preset:id,initialT:initial.t,stepT:stepped.t,resetT:restored.t,restoredExactState:true};
+  };
   const toggleTheme=async()=>{
     const menu=page.getByTestId('tools-menu');
     if(!(await menu.isVisible())){
@@ -83,6 +105,7 @@ try{
     await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,model);
     for(const id of ids){
       await checkPreset(model,id);
+      controlCycles[model+'--'+id]=await checkStepAndReset(model,id);
       const a=await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pf-bg').trim());
       await save(model+'--'+id+'--1024x571--theme-a',{model,preset:id,themeToken:a});
       const pair=await checkTheme();
@@ -166,7 +189,7 @@ try{
   assert.equal(Object.keys(layouts).filter(k=>k.includes('2560x1440')).length,8);
   assert.equal(Object.keys(layouts).filter(k=>k.includes('3840x2160')).length,8);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
-  fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,browser:browser.version(),assigned,photos,layouts,auditReports,errors,external},null,2)+'\n');
+  fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,browser:browser.version(),assigned,controlCycles,photos,layouts,auditReports,errors,external},null,2)+'\n');
   await phoneContext.close();phoneContext=null;await context.close();
 }finally{
   await phoneContext?.close();await browser?.close();
