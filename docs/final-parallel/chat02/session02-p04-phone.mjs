@@ -62,6 +62,25 @@ const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bot
 async function snap(page,row,tag){
  if(tag!=='HOLD')await page.waitForFunction(()=>{const frame=window.__restFrame();return frame?.width>0&&frame?.height>0&&frame.raw.length>0&&(!frame.spatial||frame.spatial.canvas&&frame.spatial.fit?.bounds&&!frame.spatial.fit.animating);},null,{timeout:8000});
  await settle(page);const frame=await page.evaluate(()=>window.__restFrame());
+ if(tag==='projector-story'&&row.id==='cyclotron-gap-classroom'){
+   const colors=await page.evaluate(()=>{
+     const fg=e=>getComputedStyle(e).color;
+     const bg=e=>getComputedStyle(e).backgroundColor;
+     const title=document.querySelector('[data-testid=fullscreen-title]');
+     const select=document.querySelector('[data-testid=story-deck-select]');
+     const effectiveBg=e=>{for(let n=e;n;n=n.parentElement){
+       const col=bg(n);if(col!=='transparent'&&col!=='rgba(0, 0, 0, 0)'&&!col.startsWith('rgba('))return col;
+     }return bg(document.body);};
+     const l=x=>{const rgb=x.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];};
+     const contrast=(a,b)=>{const v=[l(a),l(b)].sort((x,y)=>x-y);return (v[1]+.05)/(v[0]+.05);};
+     return [title.children[0],title.children[1],select].map((el,i)=>{
+       const a=fg(el),b=effectiveBg(el);return {key:['title','caption','deck-select'][i],foreground:a,background:b,ratio:contrast(a,b)};
+     });
+   });
+   row.projectorContrast=colors;save();
+   for(const v of colors)assert.ok(v.ratio>=4.5,'projector contrast below 4.5:1 for '+v.key+' '+JSON.stringify(v));
+ }
+
  if(tag==='HOLD'&&!(frame?.width>0&&frame?.height>0)){
   const name=row.id+'--unavailable-stage.png',buf=await page.screenshot({path:path.join(out,name)});
   row.files.push({name,sha256:hash(buf)});

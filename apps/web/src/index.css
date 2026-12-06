@@ -1583,3 +1583,23 @@ input[type="range"].pf-slider::-moz-range-thumb {
     overflow-wrap: anywhere;
   }
 }
+
+/* The S02 portrait lesson puts its title outside the dark 3D WebGL panel.
+   Use the light-shell ink there, not the light ink of an overlaid 3D title. */
+@media (orientation: portrait) {
+  [data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"]
+    [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) {
+    color: var(--pf-text);
+    filter: none;
+  }
+  [data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"]
+    [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) > div:nth-child(2) {
+    color: var(--pf-text-muted);
+  }
+  [data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"]
+    [data-testid="fullscreen-controls"] [data-testid="story-deck-select"] {
+    background-color: #f8fafc;
+    color: #1e293b;
+    outline: 1px solid #64748b;
+  }
+}

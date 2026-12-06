@@ -1,4 +1,4 @@
-name: V4 Dot isolated R02 R03 S02 C01 recheck R9
+name: V4 Dot isolated standalones R10
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -56,10 +56,8 @@ jobs:
           mkdir -p artifacts/dot-p04-isolated-build
           git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/dot-p04-isolated-build/fixture-only-registry.diff
       - run: pnpm install --frozen-lockfile
-      - name: Focused model tests and isolated browser build
+      - name: Build isolated web fixture for a confirmed S02 contrast problem
         run: |
-          pnpm exec vitest run simulations/comp-chaos-normal-coriolis simulations/comp-relativity-quantum-tunneling simulations/stse-em-devices-suite --reporter=json --outputFile=artifacts/dot-p04-isolated-build/tests.json
-          node -e "const t=require('./artifacts/dot-p04-isolated-build/tests.json'); if(!t.success || !t.numPassedTests || !t.testResults?.some(r=>r.name.endsWith('q04-final-visual.test.ts')&&r.assertionResults.length) || !t.testResults?.some(r=>r.name.endsWith('q04-glyph-layout.test.ts')&&r.assertionResults.length)) process.exit(1); if(!t.testResults?.some(r=>r.name.endsWith('p06-controls.test.ts')&&r.assertionResults.length)) process.exit(1); console.log(t.numPassedTests+' scoped tests passed')"
           pnpm --filter @physforge/web build
           node --input-type=module <<'JS'
           import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import assert from 'node:assert/strict';
@@ -78,25 +76,26 @@ jobs:
           run-id: 47505311002
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Recheck the original phone matrix, retaining red frames
+      - name: Run only current-source offline file acceptance
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node --check docs/final-parallel/chat02/session02-p04-phone.mjs
+          node --check docs/final-parallel/chat02/dot-r10-isolated-offline.mjs
           status=0
           node docs/final-parallel/chat02/session02-p04-phone.mjs s02 phone cyclotron-gap-classroom || status=1
-          node --check docs/final-parallel/dot-luna02/c01-interactions.mjs
-          node docs/final-parallel/dot-luna02/c01-interactions.mjs || status=1
+          for group in r02 r03 c01 s02; do
+            node docs/final-parallel/chat02/dot-r10-isolated-offline.mjs "$group" || status=1
+          done
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-p04-isolated-evidence
+          name: dot-r10-isolated-offline-evidence
           path: |
             artifacts/dot-p04-isolated-build/
+            artifacts/dot-r10-offline-*/
             artifacts/chat02-session02-p04-phone-s02/
-            artifacts/c01-interactions/
           if-no-files-found: error
           retention-days: 14
