@@ -8,6 +8,7 @@ import {
   stepTokamakMirror,
   traceTokamakMirrorLines,
   fusionSurfaceWinding,
+  fusionMinorRadius,
   fusionParallelVelocity,
   TOKAMAK_MINOR_RADIUS_M,
   FUSION_TRAIL_CAP,
@@ -181,5 +182,41 @@ describe('stse-tokamak-magnetic-mirror physics invariants (S01)', () => {
     }
     const keDrift = Math.abs(st.currentKineticJ - st.initialKineticJ) / st.initialKineticJ;
     expect(keDrift).toBeLessThan(1e-8);
+  });
+});
+
+describe('final chat02 independent finite-time oracle and mode scope',()=>{
+  it('shows only parameters that affect the selected field configuration',()=>{
+    const plugin=stseTokamakMagneticMirrorPlugin;
+    const keys=(i:number)=>plugin.getParamFields!(getPreset(i)).map(f=>f.key);
+    expect(keys(0)).toEqual(['mode','b0Tesla','mirrorLengthM','coilHalfSpanM','pitchAngleDeg','speed0','qOverM']);
+    expect(keys(1)).toEqual(keys(0));
+    expect(keys(2)).toEqual(['mode','b0Tesla','pitchAngleDeg','speed0','qOverM','majorRadiusM','safetyFactorQ']);
+  });
+  it('matches independent Lorentz crossing time and preserves energy after escape',()=>{
+    const p=getPreset(1),out=stepTokamakMirror(createInitialState(p),p,2);
+    const hits=out.events.filter(e=>e.id==='fusion-escape');
+    expect(hits).toHaveLength(1);
+    expect(Math.abs(hits[0]!.time-.8483333391240708)).toBeLessThan(.005);
+    expect(hits[0]!.metrics!.bracketWidth).toBeLessThan(1e-7);
+    expect(out.nextState.reflectionCount).toBe(0);
+    expect(Math.abs(out.nextState.currentKineticJ/out.nextState.initialKineticJ-1)).toBeLessThan(1e-8);
+    expect(out.nextState.maxMuRelDev).toBeLessThan(.05);
+  });
+  it('matches the finite five-second toroidal confinement oracle without asserting perpetual trapping',()=>{
+    const p=getPreset(2);
+    let st=createInitialState(p),maxRho=fusionMinorRadius(st.position,p);
+    for(let i=0;i<250;i++){
+      const out=stepTokamakMirror(st,p,.02);
+      expect(out.events.filter(e=>e.id==='fusion-escape')).toHaveLength(0);
+      st=out.nextState;
+      maxRho=Math.max(maxRho,fusionMinorRadius(st.position,p));
+    }
+    expect(st.t).toBeCloseTo(5,10);
+    expect(st.escaped).toBe(false);
+    // Independent RK45 peak rho = .3504314 m, chamber radius .55 m.
+    expect(Math.abs(maxRho-.350431396689584)).toBeLessThan(.025);
+    expect(st.maxMuRelDev).toBeLessThan(.05);
+    expect(Math.abs(st.currentKineticJ/st.initialKineticJ-1)).toBeLessThan(1e-8);
   });
 });
