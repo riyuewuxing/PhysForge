@@ -34,7 +34,7 @@ const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim();
 assert.equal(git('rev-parse','HEAD'),process.env.GITHUB_SHA);
 assert.equal(git('merge-base',manifest.source,'HEAD'),manifest.source);
 assert.equal(manifest.files.length,1);
-assert.equal(manifest.files.length,2);
+
 // Inspect real per-frame Canvas strokes and glyph bounds, not a parallel mock diagram.
 function install(){
  const proto=CanvasRenderingContext2D.prototype,frames=new WeakMap(),paths=new WeakMap(),active=c=>c.canvas.dataset.testid==='sf-canvas';

@@ -1,0 +1,96 @@
+name: V4 C014 T02 E06 final motion and offline regression
+on:
+  push:
+    branches: ['cloud/v4-c014-t02-e06-final-regression']
+    paths: ['.github/workflows/v4-c014-t02-e06-final-regression.yml','scripts/v4-c014-t02-e06-motion.mjs','scripts/v4-c014-t02-e06-offline.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  standalone:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          node --check scripts/v4-c014-t02-e06-motion.mjs
+          node --check scripts/v4-c014-t02-e06-offline.mjs
+          mkdir -p artifacts/c014-t02-e06-html
+          node apps/singlefile-exporter/export.mjs --model em-eddy-vortex-field --out artifacts/c014-t02-e06-html/em-eddy-vortex-field.html
+          node --input-type=module -e "import fs from 'node:fs';import {createHash} from 'node:crypto';const model='em-eddy-vortex-field',dir='artifacts/c014-t02-e06-html';fs.writeFileSync(dir+'/provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,files:[{model,sha256:createHash('sha256').update(fs.readFileSync(dir+'/'+model+'.html')).digest('hex')}]}))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c014-t02-e06-html
+          path: artifacts/c014-t02-e06-html
+          retention-days: 14
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    needs: standalone
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop, phone]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c014-t02-e06-clearance-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47645965398
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: c014-t02-e06-html
+          path: artifacts/c014-t02-e06-offline-${{ matrix.mode }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node scripts/v4-c014-t02-e06-motion.mjs ${{ matrix.mode }}
+          node scripts/v4-c014-t02-e06-offline.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c014-t02-e06-final-${{ matrix.mode }}
+          path: |
+            artifacts/c014-t02-e06-motion-${{ matrix.mode }}/
+            artifacts/c014-t02-e06-offline-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
