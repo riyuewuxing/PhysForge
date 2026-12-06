@@ -2,7 +2,7 @@
   "session": 13,
   "turn": 1,
   "date": "2026-12-06",
-  "status": "SCOPED_CHECKPOINT",
+  "status": "SCOPED_COMPLETE",
   "strict": {
     "passed": 155,
     "total": 258,
@@ -95,8 +95,21 @@
     "scrollProbe": {
       "run": 47632579127,
       "source": "04cdc6d59ba09adafa425a4c99a49f1d469b140e",
-      "status": "in_progress",
-      "purpose": "same exact HTML, projector and real plot scroll access; container file:// blocked by administrator, no bypass"
+      "status": "PASS_SCOPED",
+      "purpose": "same exact HTML, projector and real plot scroll access; container file:// blocked by administrator, no bypass",
+      "artifact": 15980432591,
+      "zipSha256": "fa73283b93c8a79c92d387d97a0818b35c47dcaa277beef55be1798caea36a19",
+      "htmlSha256": "6cbb89a1ba86d00deb826cf3d01ec57673fb89269cd48f5e4aa13fbe30e0d4da",
+      "rows": 24,
+      "png": 48,
+      "zipMembers": 49,
+      "scrollCssPx": {
+        "1024x571": 119,
+        "1280x720": 0,
+        "390x844": 91
+      },
+      "errors": 0,
+      "external": 0
     }
   },
   "q02": {
@@ -133,7 +146,6 @@
   "agents": "All six Luna STOPPED; no redelegation",
   "safety": "public runner only; no private repo actions, user device, main, deployment; no effective wall-time estimate",
   "next": [
-    "finish E02 scroll/projector evidence",
     "Q02 manual camera/story and final visual geometry",
     "Q01 E01 compact/mobile teaching diagram sizing and final B/C/E/G visual signoff",
     "Q03/Q04/Q05/Q06 remaining audit gates"
