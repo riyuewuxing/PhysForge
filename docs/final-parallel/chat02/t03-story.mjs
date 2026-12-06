@@ -7,8 +7,7 @@ import {launchBrowser,selectPreset,startDistServer} from '../../../scripts/visua
 const root='apps/web/dist',mode=process.argv[2],out='artifacts/chat02-t03-story-'+mode;
 const hash=b=>createHash('sha256').update(b).digest('hex'),git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim(),source=git('rev-parse','HEAD');
 const build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
-assert.equal(build.source,'5404fff08edc57075b889bf98ecd0a73b82f3cdc');
-assert.equal(build.distSha256,'54ae533b68d68b407db51d2fe1fc2b844120cefe4b63edee642319bef6afd5d4');
+assert.equal(build.source,source);
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
 assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
 const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qhd:[2560,1440],uhd:[3840,2160]};
