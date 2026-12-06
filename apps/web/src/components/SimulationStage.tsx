@@ -1381,7 +1381,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // lane. Authored cameras and a teacher's manual view still take precedence.
     const constrainedDeck = p.meta.id === 'mech-constrained-velocity' ? requestedStoryDeckRef.current : undefined;
     const constrainedBeat = constrainedDeck && constrainedDeck === storyOwnerRef.current ? storyRunnerRef.current?.getCurrentBeat() : null;
+    // Portrait stock beats use the full-width docked diagram lane. Never override an authored camera.
+    const constrainedPortraitStock = viewportRef.current.height > viewportRef.current.width &&
+      constrainedBeat?.id && p.presets.some(preset => preset.id === constrainedBeat.id);
     const constrainedStockVariant =
+      constrainedPortraitStock ? constrainedBeat!.id :
       constrainedBeat?.id === 'ladder-sliding-wall' && pm.mode === 'ladder-wall' &&
       Number(pm.heightOrLength) === 3 && Number(pm.initialAngleDeg) === 55 ? 'ladder' :
       constrainedBeat?.id === 'wedge-vertical-rod' && pm.mode === 'wedge-rod' &&
@@ -1419,8 +1423,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const read=(id:string)=>shell?.querySelector('[data-testid="'+id+'"]')?.getBoundingClientRect();
       const title=read('fullscreen-title'), panel=read('fullscreen-formula'), controls=read('fullscreen-controls'), hud=read('story-hud');
       if(title&&panel&&controls&&hud&&box.width>0&&box.height>0){
+        const portraitDocked=panel.top>=box.bottom-2;
         const safe={left:28,top:Math.max(24,title.bottom-box.top+18),
-          right:Math.min(v.width-28,panel.left-box.left-20),
+          right:portraitDocked?v.width-28:Math.min(v.width-28,panel.left-box.left-20),
           bottom:Math.min(v.height-22,controls.top-box.top-16,hud.top-box.top-16)};
         const key=JSON.stringify([constrainedStockVariant,v.width,v.height,v.dpr,...Object.values(safe).map(Math.round)]);
         const prior=m03StockStoryCameraRef.current;
@@ -1439,14 +1444,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(constrainedAutomatic&&drawState!==null){
       const model=p as unknown as ConstrainedStagePlugin,cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([pm.mode,pm.heightOrLength,pm.initialAngleDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const box=canvas.getBoundingClientRect();
+      const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+      const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+      const portraitDocked=cur.presentationMode&&panel&&panel.top>=box.bottom-2;
+      const right=portraitDocked?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
+      const bottom=portraitDocked?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+      const safe={left:30,right,top:portraitDocked?24:cur.presentationMode?90:28,bottom};
+      const key=JSON.stringify([pm.mode,pm.heightOrLength,pm.initialAngleDeg,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,...(cur.presentationMode&&v.width<v.height?Object.values(safe).map(Math.round):[])]);
       if(key!==constrainedFitKeyRef.current){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        const next=model.fitConstrainedViewport(pm as ConstrainedVelocityParams,v,{left:30,right,top:cur.presentationMode?90:28,bottom});
+        const next=model.fitConstrainedViewport(pm as ConstrainedVelocityParams,v,safe);
         if(next){constrainedFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }

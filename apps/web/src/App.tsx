@@ -206,7 +206,7 @@ const ClassroomApp: React.FC = () => {
   };
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
-  const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium'].includes(plugin.meta.id);
+  const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium', 'mech-constrained-velocity'].includes(plugin.meta.id);
   const densePresentationLayout = portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // A portrait title must keep every authored word, including generated and
   // authored Story decks. The existing formula lane and camera own their

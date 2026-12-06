@@ -1,0 +1,71 @@
+name: V4 C011 M03 semantic portrait layout
+on:
+  push:
+    branches: ['cloud/v4-c011-t01-m03-portrait-layout']
+    paths:
+      - 'apps/web/src/App.tsx'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'scripts/v4-c011-t01-m03-portrait-audit.mjs'
+      - '.github/workflows/v4-c011-t01-m03-portrait-layout.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v4-c011-t01-m03-portrait-layout
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Directly affected presentation and measured-lane tests
+        run: |
+          mkdir -p artifacts/c011-t01-m03-portrait
+          node --check scripts/v4-c011-t01-m03-portrait-audit.mjs
+          pnpm exec vitest run apps/web/src/presentation/triMode.test.ts apps/web/src/stage/measuredDiagramLane.test.ts apps/web/src/stage/presentationCamera.test.ts simulations/mech-constrained-velocity/engine.test.ts --reporter=json --outputFile=artifacts/c011-t01-m03-portrait/tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/c011-t01-m03-portrait/tests.json','utf8'));
+          for(const p of ['apps/web/src/presentation/triMode.test.ts','apps/web/src/stage/measuredDiagramLane.test.ts','apps/web/src/stage/presentationCamera.test.ts','simulations/mech-constrained-velocity/engine.test.ts']){
+            const t=r.testResults.find(x=>x.name.endsWith('/'+p));assert.ok(t&&t.status==='passed'&&t.assertionResults.length&&t.assertionResults.every(x=>x.status==='passed'),p);console.log(p,t.assertionResults.length);
+          }
+          JS
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Exact-source actual paint and full teaching semantics
+        run: node scripts/v4-c011-t01-m03-portrait-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c011-t01-m03-portrait-evidence
+          path: artifacts/c011-t01-m03-portrait/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
