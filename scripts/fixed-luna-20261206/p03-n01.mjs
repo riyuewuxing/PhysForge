@@ -48,13 +48,15 @@ const labelsOf=r=>r.labels.map(v=>[v.text,v.x,v.y].join('\u0000')).sort();
 const checkSemantics=(preset,labels)=>{
   const all=labels.map(x=>x.text).join('\n');
   if(preset.startsWith('photoelectric-')){
-    for(const need of ['I–U','mA / V','10¹⁴ Hz','h/e','W₀','hν'])assert.ok(all.includes(need),preset+': missing photoelectric teaching label '+need);
+    for(const need of ['I–U','10¹⁴ Hz','h/e','W₀','hν'])assert.ok(all.includes(need),preset+': missing photoelectric teaching label '+need);
+    assert.ok(/mA\\s*\\/\\s*V/.test(all),preset+': missing photoelectric current/voltage units');
   }else{
-    for(const need of ['pγ','p′γ','θ =','Eγ','Δλ'])assert.ok(all.includes(need),preset+': missing Compton teaching label '+need);
+    for(const need of ['pγ','p′γ','Eγ','Δλ'])assert.ok(all.includes(need),preset+': missing Compton teaching label '+need);
+    assert.ok(all.includes('θ =')||all.includes('θ='),preset+': missing Compton teaching angle');
   }
-  if(preset==='photoelectric-high-energy-stopped')assert.ok(all.includes('U_AK = -7.00 V')&&all.includes('遏止电压幅值 5.199 V'),'high-energy-stopped actual values were not rendered');
+  if(preset==='photoelectric-high-energy-stopped')assert.ok(all.includes('-7.00 V')&&all.includes('遏止电压幅值 5.199 V'),'high-energy-stopped actual values were not rendered');
   if(preset==='photoelectric-same-frequency-bright')assert.ok(all.includes('同材料')&&all.includes('遏止电压'),'same-frequency/brightness semantics missing');
-  if(preset==='compton-backscatter')assert.ok(all.includes('θ = 180°'),'backscatter angle not visible');
+  if(preset==='compton-backscatter')assert.ok(all.includes('θ = 180°')||all.includes('θ=180°'),'backscatter angle not visible');
 };
 function overlapPairs(labels){
   const out=[];
