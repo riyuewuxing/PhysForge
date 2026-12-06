@@ -29,8 +29,8 @@ for (const item of results) {
 }
 for (const path of required) {
   const item = byPath.get(path);
-  if (!item || !item.assertionResults?.length) {
-    throw new Error('Missing or empty exact Q06 test file: ' + path);
+  if (!item) {
+    throw new Error('Missing exact Q06 test file: ' + path);
   }
 }
 if (results.length !== required.length || report.numPassedTests + report.numFailedTests <= 0) {
@@ -39,12 +39,18 @@ if (results.length !== required.length || report.numPassedTests + report.numFail
   }));
 }
 const sourceSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const allFilesPassed = required.every(path => byPath.get(path)?.status === 'passed');
+const allTestsPassed = allFilesPassed &&
+  report.numFailedTests === 0 &&
+  (report.numFailedTestSuites ?? 0) === 0;
 const receipt = {
   task_id: 'PF-Q06-LUNA-20261206',
   source_sha: sourceSha,
   scope: required,
-  result: report.numFailedTests === 0 ? 'PASS_DIRECT_TEST_FILES_ONLY' : 'FAIL_PRESERVED_RED',
+  result: allTestsPassed ? 'PASS_DIRECT_TEST_FILES_ONLY' : 'FAIL_PRESERVED_RED',
   test_file_count: results.length,
+  test_files_passed: report.numPassedTestSuites ?? null,
+  test_files_failed: report.numFailedTestSuites ?? null,
   assertion_count: report.numPassedTests,
   failed_assertions: report.numFailedTests,
   failed_details: results.flatMap(item => item.assertionResults
@@ -56,7 +62,8 @@ const receipt = {
     }))),
   per_file: required.map(path => {
     const item = byPath.get(path);
-    return { path, status: item.status, assertions: item.assertionResults.length };
+    return { path, status: item.status, assertions: item.assertionResults?.length ?? 0,
+      failed_assertions: item.assertionResults?.filter(x => x.status !== 'passed').length ?? 0 };
   }),
   note: 'No shared host, engine, presets, mixed-mode EV source, or magnetic-demo source was tested or modified by this workflow.'
 };

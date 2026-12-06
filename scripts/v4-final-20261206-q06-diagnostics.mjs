@@ -32,7 +32,18 @@ for (const item of results) {
 console.log(JSON.stringify({
   task_id: 'PF-Q06-LUNA-20261206',
   scoped_test_files: results.length,
+  report_keys: Object.keys(report).sort(),
+  passed_suites: report.numPassedTestSuites ?? null,
+  failed_suites: report.numFailedTestSuites ?? null,
   passed_assertions: report.numPassedTests ?? null,
   failed_assertions: report.numFailedTests ?? null,
-  result: report.numFailedTests === 0 ? 'PASS' : 'FAIL_PRESERVED_RED'
+  per_file: results.map(item => ({
+    path: item.name,
+    status: item.status,
+    assertions: item.assertionResults?.length ?? 0,
+    failed: (item.assertionResults ?? []).filter(x => x.status !== 'passed').map(x => ({
+      test: x.fullName ?? x.title, status: x.status, message: x.failureMessages?.join('\\n') ?? ''
+    }))
+  })),
+  result: report.numFailedTests === 0 && (report.numFailedTestSuites ?? 0) === 0 ? 'PASS' : 'FAIL_PRESERVED_RED'
 }));
