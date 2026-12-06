@@ -8,9 +8,7 @@ const mode=process.argv[2],theme=process.argv[3],root='apps/web/dist',out='artif
 const sizes={phone:{width:390,height:844},compact:{width:1024,height:571},mid:{width:1280,height:720},desktop:{width:1920,height:1080},large:{width:2560,height:1440},uhd:{width:3840,height:2160}};
 const cfg=sizes[mode];assert.ok(cfg&&['chalkboard','projector'].includes(theme));
 const hash=b=>createHash('sha256').update(b).digest('hex'),source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));assert.equal(source,process.env.GITHUB_SHA);assert.equal(build.source,'6111401d702e450f10e18d212e1effbf4513f5d0');
-assert.equal(execFileSync('git',['merge-base',build.source,source],{encoding:'utf8'}).trim(),build.source);
-assert.ok(execFileSync('git',['diff','--name-only',build.source,source],{encoding:'utf8'}).trim().split('\n').every(p=>p.startsWith('docs/final-parallel/chat01/')||p==='.github/workflows/v4-final-chat01-e10-complement.yml'));
+const build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));assert.equal(source,process.env.GITHUB_SHA);assert.equal(build.source,source);
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
 assert.equal(hash(JSON.stringify(walk(root))),build.distSha256);
 const model='em-3d-magnetic-fields';
@@ -130,18 +128,54 @@ try{
   try{
    await beats.nth(i).click();
    await page.waitForFunction(i=>document.querySelector('[data-testid=story-progress]')?.textContent===(i+1)+'/4',i);
-   await page.waitForFunction(i=>{const s=JSON.parse(document.querySelector('[data-testid=three-stage-container]')?.dataset.magneticRendered||'null');return s&&s.qOverM===1&&s.vPerp===1.5&&s.vParallel===(i<2?0:1)&&s.geometryType===(i===0?'single-loop':'uniform-helix')&&(i===0?s.t===0&&s.currentI===2.5:s.uniformBz===2&&s.t>=(i===1?Math.PI:i===2?2:.5));},i,{timeout:60000});
-   if(i===1||i===2){await page.waitForFunction(()=>document.querySelector('[data-testid=fullscreen-controls] [data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行');}
-   if(i===3)await page.waitForFunction(()=>Number(document.querySelector('[data-testid=three-stage-container]')?.dataset.morphT)>.999);
-   await settle();await page.waitForTimeout(220);const state=await capture(row,'authored');
+   await page.waitForFunction(i=>{const n=document.querySelector(i===3?'[data-testid=simulation-canvas]':'[data-testid=three-stage-container]'),s=JSON.parse(n?.dataset.magneticRendered||'null');return s&&s.qOverM===1&&s.vPerp===1.5&&s.vParallel===(i<2?0:1)&&s.geometryType===(i===0?'single-loop':'uniform-helix')&&(i===0?s.t===0&&s.currentI===2.5:s.uniformBz===2&&(i===1?s.t>=Math.PI:s.position.z>=.8));},i,{timeout:25000});
+   if(i>0)await page.waitForFunction(()=>document.querySelector('[data-testid=fullscreen-controls] [data-testid=btn-play-pause]')?.getAttribute('aria-label')==='运行');
+   await settle();await page.waitForTimeout(220);
+   let state;
+   if(i!==3)state=await capture(row,'authored');
+   else {
+     const cv=page.getByTestId('simulation-canvas');await cv.waitFor();assert.equal(await stage.count(),0,'actual flat morph must unmount ThreeStage');
+     state=JSON.parse(await cv.getAttribute('data-magnetic-rendered'));verify(state);
+     const g=await cv.evaluate(n=>({projection:JSON.parse(n.dataset.e10FlatProjection),canvas:n.getBoundingClientRect().toJSON(),masks:['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud'].flatMap(id=>{const e=document.querySelector('[data-testid="'+id+'"]');return e?[{id,...e.getBoundingClientRect().toJSON()}]:[]})}));
+     const {point,radiusPx,width,height}=g.projection;const r=Math.max(radiusPx,4),x=g.canvas.left+point.x,y=g.canvas.top+point.y;
+     const issues=[];if(point.x<r||point.x>width-r||point.y<r||point.y>height-r)issues.push('flat actual particle clipped');
+     if(g.masks.some(m=>x+r>m.left&&x-r<m.right&&y+r>m.top&&y-r<m.bottom))issues.push('flat actual particle hidden by host');
+     row.checks.push({tag:'actual-flat',state,geom:g,issues});await photo(row,'authored');
+   }
    if(i===1)assert.ok(state.t<Math.PI+.2,'circle event freeze overshoot');
-   if(i===2)assert.ok(state.position.z>=.8&&state.position.z<1,'helix event freeze overshoot');
+   if(i>=2)assert.ok(state.position.z>=.8&&state.position.z<.82,'helix event freeze overshoot');
+   if(i===3){const prior=report.rows[2].checks[0]?.state;assert.ok(prior,'spatial comparison missing');assert.deepEqual(state,prior,'same physical endpoint in both projections');}
    row.status=row.checks.some(c=>c.issues.length)?'HOLD_VISUAL':'PASS_SCOPED';
   }catch(e){row.errors.push(String(e.stack||e));await photo(row,'HOLD').catch(()=>{});}
   fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
  }
  await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();
- assert.equal(report.rows.length,4);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
+ // Only the previously red phone solenoid and explicit camera switching
+ // need another direct profile. All other direct profiles are in R2.
+ if(mode==='phone'){
+  const row={id:'finite-solenoid-close-body-domain',checks:[],images:[],errors:[],status:'HOLD'};report.rows.push(row);
+  try{
+   await page.goto(site.origin+'/PhysForge/?model='+model,{waitUntil:'networkidle'});await stage.waitFor();await setTheme();await ensurePanel();await selectPreset(page,'finite-solenoid-3d',true);
+   await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=three-stage-container]')?.dataset.magneticRendered||'null')?.geometryType==='finite-solenoid');
+   await hide();assert.equal(await page.getByTestId('right-control-panel').count(),0);
+   await page.waitForFunction(()=>{const d=JSON.parse(document.querySelector('[data-testid=three-stage-container]')?.dataset.e10SolenoidBounds||'null');return d&&d.fitOverlaps===0&&d.mode==='body';});
+   const before=await capture(row,'workbench-closed');
+   for(const view of ['workbench','classroom']){
+    if(view==='classroom'){await page.getByTestId('btn-fullscreen-speech').click();await stage.waitFor();}
+    for(const focus of ['body','domain']){
+     await page.getByTestId('e10-frame-'+focus).click();
+     await page.waitForFunction(f=>{const n=document.querySelector('[data-testid=three-stage-container]'),d=JSON.parse(n?.dataset.e10SolenoidBounds||'null');return d?.mode===f&&n.dataset.e10AutoFit==='true'&&document.querySelector('[data-testid=e10-frame-'+f+']')?.getAttribute('aria-pressed')==='true';},focus);
+     await settle();await page.waitForTimeout(200);assert.deepEqual(await capture(row,view+'-'+focus),before);
+     const d=row.checks.at(-1).geom.solenoid,fit=focus==='domain'?d.bounds:d.body;
+     assert.equal(d.fitSamples,focus==='domain'?d.samples:d.bodySamples);assert.equal(d.fitOverlaps,0);
+     assert.ok(fit.visible&&fit.left>=0&&fit.right<=d.viewport.width&&fit.top>=0&&fit.bottom<=d.viewport.height);
+     if(focus==='domain')assert.equal(d.overlaps,0);
+    }
+   }
+   row.status=row.checks.some(c=>c.issues.length)?'HOLD_VISUAL':'PASS_SCOPED';
+  }catch(e){row.errors.push(String(e.stack||e));await photo(row,'HOLD').catch(()=>{});}
+ }
+ assert.equal(report.rows.length,mode==='phone'?5:4);assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);
  assert.ok(report.rows.every(r=>r.status==='PASS_SCOPED'),JSON.stringify(report.rows.map(r=>({id:r.id,status:r.status,errors:r.errors,issues:r.checks.flatMap(c=>c.issues)}))));
  report.status='PASS_SCOPED';
 }finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await context.close();await browser.close();await new Promise(r=>site.server.close(r));}
