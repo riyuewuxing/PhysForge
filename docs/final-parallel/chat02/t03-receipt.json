@@ -276,5 +276,186 @@
       ]
     ],
     "verification": "43 PNG/SVG report member hashes and ZIP digests/CRC; no page errors/network. S03 two civilian braking cases only. C02 3 named presets (custom expression harmonic subcase is not stock harmonic preset), R02 3, S03 2 now scoped pass."
+  },
+  "closure": {
+    "source": "b747ca034d63ecd897777dac9ffad664b3d38f0f",
+    "run": 47676243551,
+    "build": {
+      "testFiles": 20,
+      "allFilesNonempty": true,
+      "tests": 251,
+      "passed": 251,
+      "distTreeSha256": "e67e6ff7be6f7f8ad2f14fff3ed95df46632a956efcbf0b87e0fcedd10604d35",
+      "indexSha256": "1c1b4e761f98539fbf479fd0e4ea3426390272e0dc7597920ab53b0266d3d615",
+      "gzipBytes": 337642
+    },
+    "jobs": [
+      {
+        "name": "offline",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166635308
+      },
+      {
+        "name": "build",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166635508
+      },
+      {
+        "name": "visual (phone)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166948814
+      },
+      {
+        "name": "visual (r03)",
+        "status": "completed",
+        "conclusion": "failure",
+        "id": 146166948823
+      },
+      {
+        "name": "visual (c01)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166948826
+      },
+      {
+        "name": "visual (controls)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166948834
+      },
+      {
+        "name": "visual (r01)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166948836
+      },
+      {
+        "name": "visual (missing)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166948850
+      },
+      {
+        "name": "visual (s02)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166948876
+      },
+      {
+        "name": "visual (late)",
+        "status": "completed",
+        "conclusion": "success",
+        "id": 146166948897
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "chat02-t03-closure-missing",
+        "id": 15999365737,
+        "bytes": 2511728,
+        "digest": "sha256:d20fa6e4f46b31d489c4af393dcdc8a5172a2ded0bb9ed399e8cd8567981bea8"
+      },
+      {
+        "name": "chat02-t03-closure-r03",
+        "id": 15999200979,
+        "bytes": 2883377,
+        "digest": "sha256:3a09ae7df53ec0fe61947077219e4648fab966e91c38459dbb791060ff3f7915"
+      },
+      {
+        "name": "chat02-t03-closure-build",
+        "id": 15999156090,
+        "bytes": 14947,
+        "digest": "sha256:1906475e6101b1c7bb47dd84cb0db6a633302cf5aee54891de32fe86b33d1460"
+      },
+      {
+        "name": "chat02-t03-closure-dist",
+        "id": 15999066464,
+        "bytes": 20758376,
+        "digest": "sha256:b875742edaebd43372ddbac416016f2bc8337bd18337aabfa9657171cdfea2df"
+      },
+      {
+        "name": "chat02-t03-closure-late",
+        "id": 15998862887,
+        "bytes": 710434,
+        "digest": "sha256:b7a6a9c6826c44b150c03ad1b0f53ee76fc25c9fd2af985521c6731f9cea86d8"
+      },
+      {
+        "name": "chat02-t03-closure-controls",
+        "id": 15998842168,
+        "bytes": 25718863,
+        "digest": "sha256:4fab5aceffd442b8d9763247edfd247b8bf7f6caf9caa3d959fc2ef3b9a795f6"
+      },
+      {
+        "name": "chat02-t03-closure-s02",
+        "id": 15998699698,
+        "bytes": 10207153,
+        "digest": "sha256:05597a4d043fa5f563e157d9069db2ab8590c98c0e0b74e94a7cc1078717e5c6"
+      },
+      {
+        "name": "chat02-t03-closure-phone",
+        "id": 15998644784,
+        "bytes": 19850441,
+        "digest": "sha256:21d82da8af4895c5e8cf32432ce6c20b5ff30ee29eaab5bf97e813b835329dd0"
+      },
+      {
+        "name": "chat02-t03-closure-r01",
+        "id": 15998503880,
+        "bytes": 4929052,
+        "digest": "sha256:9a289ebcb83791950ab58f53b1bedee8be59d89ed7a167b2095f7aa856c8556e"
+      },
+      {
+        "name": "chat02-t03-offline",
+        "id": 15998448960,
+        "bytes": 11504923,
+        "digest": "sha256:741f7604465a5db9fcdf04dde54a61b255a728e3efdaaa5e93fb4660bbb52f2f"
+      },
+      {
+        "name": "chat02-t03-closure-c01",
+        "id": 15998083951,
+        "bytes": 4428423,
+        "digest": "sha256:80915616b4ed4ad40e6f87fdde07853a2c19a199426c2f59a69d362650395ca7"
+      }
+    ],
+    "verified": {
+      "downloadedZipCRC": 10,
+      "zipDigestMatch": 10,
+      "reportFileSha256": 299,
+      "reportFileMismatch": 0,
+      "distZip": "server digest only; browser harness recomputed exact tree",
+      "atomicPhone": 14,
+      "controls": 12,
+      "rutherfordTimeline": 1,
+      "offlineRows": 30,
+      "missingStock": 4,
+      "c01": 2,
+      "r01": 3,
+      "s02": "eight device/subcase focused legacy audit"
+    },
+    "hold": "R03 lorentz-twin formula overflow 260px vs 218px; fix b8f3b4a39ca991f88fb142fd519ea53de991b06c pending focused rerun."
+  },
+  "latestQueue": {
+    "visual": {
+      "source": "5a310a2025dbdcafab8a745fa6f3495d366ac976",
+      "run": 47677015183,
+      "scope": "26 stock direct workbench/classroom dual-theme six risk sizes; native initial; R03 repair; no strict signoff from capture alone"
+    },
+    "offline": [
+      {
+        "source": "75ea6a534bdafbe42233be281ffdfb9cfdb15400",
+        "run": 47677189831,
+        "status": "in_progress",
+        "conclusion": null,
+        "scope": "remaining seven model groups actual file protocol desktop/phone; scoped civilian whitelist"
+      }
+    ]
+  },
+  "strict": {
+    "signed": 0,
+    "assigned": 41,
+    "scopedPhysicsGroupsCovered": 38,
+    "scopeNote": "38 associated rows have successful scoped physical evidence; R03 3 retain HOLD until repair; no A-G strict closure"
   }
 }
