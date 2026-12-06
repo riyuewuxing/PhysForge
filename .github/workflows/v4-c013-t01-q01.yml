@@ -1,0 +1,61 @@
+name: V4 C013 T01 Q01 exact-build visual and export rebind
+on:
+  push:
+    branches: ['cloud/v4-c013-t01-q01-rebind']
+    paths: ['.github/workflows/v4-c013-t01-q01.yml','scripts/v4-c013-t01-q01.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [e01-visual, e01-export, e02-export]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c012-t03-e02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47629842685
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          test "$(node -p "require('./apps/web/dist/t02-build-provenance.json').source")" = 'b362cdf3e272d6f33216b005ee18f0029df274ca'
+          node --check scripts/v4-c013-t01-q01.mjs
+          node scripts/v4-c013-t01-q01.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c013-t01-q01-${{ matrix.mode }}
+          path: artifacts/c013-t01-q01-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
