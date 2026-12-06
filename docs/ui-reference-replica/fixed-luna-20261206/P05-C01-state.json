@@ -4,9 +4,9 @@
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:24:16Z",
+  "updated_at_utc": "2026-12-06T04:27:03Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "b4bbf02f1bfff8d8c9c5ede46c163610efbe5a7c",
+  "latest_product_sha": "3e13ef203a47e339f4188ce1c27cb8c22f3d62ba",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -128,6 +128,20 @@
       "views": "8/9 rows PASS; phone race passes text glyph bounds/overlap, fails the existing minimum visible body icon threshold (4 circles measured 5.88 CSS px; required >=8)",
       "shared_hold": "Phone presentation title 335px > 134px available on phone sphere row; Sol-owned shared host",
       "stop_status": "not complete"
+    },
+    {
+      "kind": "exact_source_shared_icon_radius_independent_oracle_recheck",
+      "run": 47608082556,
+      "source_sha": "3e13ef203a47e339f4188ce1c27cb8c22f3d62ba",
+      "artifact_id": 15970500922,
+      "artifact_zip_sha256": "c32f062ef8dd6d30243b91fb3a315cf285c1193bd561a9ab5b602063cc1bda4d",
+      "tests": "PASS before view",
+      "web_typecheck": "PASS",
+      "build": "PASS with VITE_BASE_PATH=/PhysForge/",
+      "motion": "sphere/backspin passed; race paused at exact-radius expectation in P05 audit",
+      "failure": "P05 audit encoded prior radius formula .22/max(.14,R*1.18), while product now intentionally uses shared .30/max(.25,R*1.67)",
+      "browser": "NOT_RUN after motion assertion",
+      "status": "STILL RUNNING; updating only the owned audit oracle, not weakening 8px gate"
     }
   ],
   "completed": [
@@ -140,15 +154,15 @@
     "Fifth exact-source public run confirmed that the vertical gaps and inter-lane label separation cleared the earlier phone collision set; it surfaced a bounded 2.46px left-canvas overflow on two μ/a labels, so spacing is being adjusted slightly inward.",
     "Sixth exact-source public run cleared all phone race text overlaps and reduced the measured canvas overflow from 2.46px to 1.21px; remaining correction is a small symmetric inward text-card inset, not track or physics geometry.",
     "A direct regression run caught the label-inset declaration in the wrong function before typecheck/build/browser; this local code placement error is corrected in the next commit and is preserved as a failed attempt.",
-    "Seventh exact-source public run verified the inward text inset: no phone race text collision or out-of-bounds remained; it exposed that the four common race icons measure only 5.88 CSS px on phone, below the unchanged 8px visual gate. The gate is not relaxed; common schematic icon radius is being increased."
+    "Seventh exact-source public run verified the inward text inset: no phone race text collision or out-of-bounds remained; it exposed that the four common race icons measure only 5.88 CSS px on phone, below the unchanged 8px visual gate. The gate is not relaxed; common schematic icon radius is being increased.",
+    "Eighth exact-source run reached the C01 motion audit after targeted tests/typecheck/build passed; the stale owned audit script asserted the old display-radius formula and rejected the intended enlarged common icon. The production icon gate was not exercised yet and will remain unchanged."
   ],
   "remaining": [
-    "Enlarge all four identical display-only race icons enough to satisfy ≥8 CSS px at phone scale; preserve shared equal-radius representation, parameter/system physics, motion and phone/desktop geometry.",
-    "Rerun targeted tests, typecheck, exact-source Pages build, all three scoped C01 stocks, view/motion states, SVG and actual offline file://; require no canvas text overflow/overlap and visible circles ≥8px.",
-    "Retain separate Sol-owned title overflow HOLD; no shared shell changes.",
-    "No strict signoff or formal ledger update."
+    "Synchronize the P05 owned audit’s independent exact radius oracle to the new production formula (.30/max(.25,R*1.67)) while preserving the browser's >=8px glyph radius threshold.",
+    "Rerun all targeted C01 tests, typecheck, Pages-base build, all three exact stock motion rows and allowed browser views; confirm four icon radii identical and at least 8px on phone, all text in-bounds/nonoverlapping.",
+    "Verify SVG and true offline file:// for only the three allowed presets; preserve shared phone title HOLD."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Raise common schematic icon radius from the current 5.88px measured phone size to safely above the 8px threshold, then run the complete fixed-C01 exact-source workflow."
+  "next_action": "Update the P05 audit's old formula to reflect the explicitly intended shared icon sizing (without changing any required visibility threshold) and rerun exact-source C01 suite."
 }

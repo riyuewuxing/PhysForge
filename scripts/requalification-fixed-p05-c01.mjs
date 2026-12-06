@@ -210,7 +210,7 @@ function metrics(id,s){
    eq(body.distance,.5*ba*s.t*s.t,1e-7,body.shape+' distance oracle');
    eq(body.velocity,ba*s.t,1e-7,body.shape+' speed oracle');
    eq(body.angle,-body.distance/s.R,1e-7,body.shape+' rolling angle');
-   eq(body.radius,Math.min(.22,Math.max(.14,s.R*1.18)),1e-9,body.shape+' schematic glyph radius');
+   eq(body.radius,Math.min(.30,Math.max(.25,s.R*1.67)),1e-9,body.shape+' schematic glyph radius');
   }
   return;
  }
