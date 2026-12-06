@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {launchBrowser,selectPreset,startDistServer} from './visual-audit.mjs';
 const root='apps/web/dist',out='artifacts/c013-t03-e02-'+process.argv[2],mode=process.argv[2],hash=b=>createHash('sha256').update(b).digest('hex');
 const git=a=>execFileSync('git',a,{encoding:'utf8'}).trim();const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
-assert.equal(build.source,'2f1a8ab957ca50627e92710e91d8a639fe52bf98');assert.equal(git(['merge-base',build.source,source]),build.source);assert.ok(git(['diff','--name-only',build.source,source]).split('\n').filter(Boolean).every(p=>p==='scripts/v4-c013-t03-e02.mjs'||p==='.github/workflows/v4-c013-t03-e02.yml'));assert.equal(source,process.env.GITHUB_SHA);
+assert.equal(build.source,source);assert.equal(source,process.env.GITHUB_SHA);
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
 assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
 fs.mkdirSync(out,{recursive:true});
@@ -69,7 +69,7 @@ async function open(page){await page.goto(site.origin+'/PhysForge/?model=em-capa
 async function capture(page,row,tag,cfg,story=false){
  await settle(page);const f=await read(page),file=row.width+'-'+row.preset+'-'+tag+'.png';
  row.images.push({file,sha256:hash(await page.screenshot({path:out+'/'+file,animations:'disabled'}))});
- const proof=check(f,cfg.width===390,!story);
+ const proof=check(f,cfg.width===390,true);if(story){assert.equal(f.v.stockStory,true,'generated beat did not own fit');assert.equal(f.v.automatic,true);}
  // Check actual plate stroke and meter circle, not just the Canvas outer box.
  const actual=[...['top','bottom'].map(k=>({id:k,left:proof[k].a.x-2,right:proof[k].b.x+2,top:proof[k].a.y-2,bottom:proof[k].b.y+2})),{id:'meter',left:proof.meter.x-proof.meter.r-2,right:proof.meter.x+proof.meter.r+2,top:proof.meter.y-proof.meter.r-2,bottom:proof.meter.y+proof.meter.r+2}];
  for(const a of actual){if(a.left< -1||a.right>f.stage.width+1||a.top< -1||a.bottom>f.stage.height+1)proof.issues.push({type:'actual-geometry-clipped',a});for(const o of f.overlays)if(overlap(a,o,-1))proof.issues.push({type:'actual-geometry-host',a,o});}
@@ -104,20 +104,20 @@ try{
    await open(page);const menu=page.getByTestId('preset-select'),options=await menu.locator('option').evaluateAll(es=>es.filter(e=>e.value).map(e=>({id:e.value,title:e.textContent.trim()})));
    assert.equal(options.length,8);assert.ok(ids.every(id=>options.some(o=>o.id===id)));
    const expected={};for(const option of options){await selectPreset(page,option.id,true);await settle(page);expected[option.id]=(await read(page)).s;}
-   row.inventory=options;await hidePanel(page);await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-toggle-story').click();
+   row.inventory=options;await hidePanel(page);
+   for(const theme of ['chalkboard','projector']){
+    await setTheme(page,theme);await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-toggle-story').click();
    const hud=page.getByTestId('story-hud'),beats=hud.getByRole('button',{name:/第 \d+ 镜：/});
    await page.getByTestId('story-progress').waitFor({state:'visible'});await beats.first().waitFor({state:'visible'});assert.equal(await beats.count(),8);
    // Keep a per-beat failure record and continue independent scenes instead of
    // letting one visual HOLD mask all remaining stock beats.
-   for(const theme of ['chalkboard','projector']){
-    await setTheme(page,theme);
     for(let i=0;i<options.length;i++){
      const option=options[i];await beats.nth(i).click();await page.waitForFunction(({i,s})=>document.querySelector('[data-testid=story-progress]')?.textContent===(i+1)+'/8'&&JSON.stringify(window.__capPaint?.()?.s)===JSON.stringify(s),{i,s:expected[option.id]});
      await settle(page);assert.deepEqual((await read(page)).s,expected[option.id]);assert.ok((await page.getByTestId('story-caption').textContent())?.trim());
      try{await capture(page,row,theme+'-beat-'+i+'-'+option.id,cfg,true)}catch(e){row.errors.push(option.id+' '+theme+' '+String(e.message))}
     }
+   await beats.first().click();await page.waitForFunction(s=>JSON.stringify(window.__capPaint?.()?.s)===JSON.stringify(s),expected[options[0].id]);await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();row.returned=true;await settle(page);
    }
-   await beats.first().click();await page.waitForFunction(s=>JSON.stringify(window.__capPaint?.()?.s)===JSON.stringify(s),expected[options[0].id]);await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();row.returned=true;
    assert.deepEqual(row.errors,[],'one or more actual Story visuals held');
   });
  }
