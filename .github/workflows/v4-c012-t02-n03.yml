@@ -2,7 +2,7 @@ name: V4 C012 T02 N03 portrait native motion
 on:
   push:
     branches: ['cloud/v4-c012-t02-n03-portrait']
-    paths: ['.github/workflows/v4-c012-t02-n03.yml','scripts/v4-c012-t02-n03-*.mjs','simulations/modern-nuclear-recoil-decay/**','apps/web/src/stage/presentationCamera*','apps/web/src/components/SimulationStage.tsx','apps/web/src/App.tsx']
+    paths: ['.github/workflows/v4-c012-t02-n03.yml','scripts/v4-c012-t02-n03-motion.mjs','scripts/v4-c012-t02-n03-pointer.mjs','simulations/modern-nuclear-recoil-decay/**','apps/web/src/stage/presentationCamera*','apps/web/src/components/SimulationStage.tsx','apps/web/src/App.tsx']
 permissions:
   contents: read
   actions: read
