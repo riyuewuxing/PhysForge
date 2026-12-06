@@ -50,7 +50,15 @@ describe('N01 physically anchored classroom labels',()=>{
         expect(m.textSlot).toBeDefined();const a=anchoredDiagramTextLayout(narrow,m.primitive,m.textSlot!);
         expect(a.maxWidth).toBeGreaterThan(0);expect(Number.isFinite(a.x+a.y)).toBe(true);
       }
-      expect(modernPhotoelectricComptonPlugin.exportDiagramIR!(s,p).primitives).toEqual(g.marks.map(m=>m.primitive));
+      const physical=(q:import('@physforge/sim-sdk').DiagramPrimitive)=>{if(q.kind==='text')return null;if(q.kind==='arrow'){const {label,...v}=q;return v;}if(q.kind==='line'){const {strokeWidth,...v}=q;return v;}if(q.kind==='trajectory'){const {strokeWidth,...v}=q;return {...v,kind:'polyline'};}if(q.kind==='rect'){const {hatch,...v}=q;return v;}return q;};
+      const ir=modernPhotoelectricComptonPlugin.exportDiagramIR!(s,p);
+      expect(ir.primitives.map(physical).filter(Boolean)).toEqual(g.marks.map(m=>physical(m.primitive)).filter(Boolean));
+      expect(ir.primitives.filter(q=>q.kind==='text').every(q=>(q.svgFontSize??0)>=16)).toBe(true);
+      expect(ir.width).toBe(1200);expect(ir.height).toBe(1000);
+      if(p.mode==='compton'){
+        expect(ir.primitives.filter(q=>q.kind==='arrow').every(q=>q.label===undefined)).toBe(true);
+        expect(ir.primitives.some(q=>q.kind==='rect'&&q.hatch)).toBe(s.compton.recoilAngleDefined);
+      }
     }
   });
   it('separates antiparallel momentum labels and states the energy-axis unit in the title',()=>{
