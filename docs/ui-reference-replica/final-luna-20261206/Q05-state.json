@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "task_id": "Q05",
+  "agent": "fixed-luna-Q05",
+  "branch": "assist/v4-final-20261206-q05",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T05:32:11Z",
+  "base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "product_sha_tested": null,
+  "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
+  "assignment_source": "docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md@bd892637dd08478aad3342d5dda9a44a50481a45",
+  "assigned_models": {
+    "exp-electrical-error-lab": [
+      "emf-voltmeter-across-source",
+      "half-bias-rg-bias",
+      "bulb-divider-vs-limit",
+      "caliper-micrometer-drill"
+    ],
+    "modern-photoelectric-compton": [
+      "photoelectric-sodium-violet",
+      "photoelectric-red-below-cutoff",
+      "compton-molybdenum-90deg",
+      "photoelectric-shutter-closed",
+      "photoelectric-same-frequency-bright",
+      "photoelectric-high-energy-stopped",
+      "compton-forward-zero",
+      "compton-backscatter",
+      "compton-short-xray"
+    ]
+  },
+  "preflight": {
+    "branch_rechecked_at_base": true,
+    "public_repository": true,
+    "product_code_source_equivalence_checked": true,
+    "p03": {
+      "run_id": 47608695767,
+      "artifact_id": 15970840797,
+      "tested_product_sha": "2807be05d3e0e0cbfe80ff84b6ff1c663a5616fc"
+    },
+    "p04": {
+      "run_id": 47607108079,
+      "artifact_id": 15969701773,
+      "tested_product_sha": "d38b749f2752716ff4f7436027cff2d82fd240e5"
+    },
+    "shared_host_delta_after_p04": [
+      "apps/web/src/components/SimulationStage.tsx"
+    ]
+  },
+  "verified_source_equivalence": {
+    "x02_plugin": "d176350ad50240f0a887f78d2ede3e5dba57567e",
+    "x02_geometry": "577d735a0a8b8c38d26e9ed6d3e3ec298205f980",
+    "n01_plugin": "21281adbc20f8e3d57c6d107c02e432cf9184b3e",
+    "n01_sceneGeometry": "cfec59d7b973c46ddf723376d6c621e488c7fc74",
+    "singlefile_exporter": "95ebdc93b3b0e132f4d81fb29feed30c2842331a",
+    "singlefile_app": "91194dc5e9c3fc80cafe41c15d6a341094186def",
+    "export_studio": "39ce46586a6b83dded92be45231c0133735e76f6"
+  },
+  "completed": [],
+  "remaining": [
+    "add Q05 direct independent oracle tests",
+    "public standard runner targeted test/typecheck/build",
+    "current-source N01 and X02 phone render/control checks",
+    "actual SVG, standalone file://, artifact evidence and final A-G matrix"
+  ],
+  "holds": [],
+  "all_assigned_tasks_done": false,
+  "strict_acceptance": "NOT_CLAIMED",
+  "watchdog": {
+    "runner": "public ubuntu-latest",
+    "job_timeout_minutes": 45,
+    "browser_audit_timeout_minutes": 30,
+    "scope": "only fixed Q05; no shared/engine/presets/main/auth/private/local/release"
+  }
+}

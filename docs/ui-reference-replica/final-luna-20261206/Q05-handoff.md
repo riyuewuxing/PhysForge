@@ -1,0 +1,22 @@
+# Q05 fixed final-batch handoff (RUNNING)
+Task ID: Q05  
+Branch: `assist/v4-final-20261206-q05`  
+Product base: `5bcb02b5e8deba05eeeb9695e6283d8534f5cabc`  
+Frozen evidence/docs baseline: `848ab0c1949b7070136aa2d3128ef063e465d0c1`  
+Assignment: `docs/ui-reference-replica/DOT_FIXED_LUNA_FINAL_BATCH_02_20261206.md@bd892637dd08478aad3342d5dda9a44a50481a45`
+
+## Scope
+Only the fixed 13 stock rows: four in `exp-electrical-error-lab` and nine in `modern-photoelectric-compton`. No other model or package is authorized.
+
+## Preflight and reuse
+The branch was rechecked at the exact product base. P03 N01 source blobs match its tested product `2807be05d3e0e0cbfe80ff84b6ff1c663a5616fc` (run 47608695767/artifact 15970840797). P04 X02 local model/presentation/test sources and SingleFile/ExportStudio sources match its tested product `d38b749f2752716ff4f7436027cff2d82fd240e5` (run 47607108079/artifact 15969701773). Reuse prior proven X02 physics/control/layer/camera/SVG/print/file:// evidence and P03 N01 renderer/geometry evidence, but do not treat focused receipts as strict A–G signoff. The shared SimulationStage has changed since P04, so Q05 refreshes the four X02 phone rows on current source.
+
+## Current state
+Q05-specific direct independent oracles, one exact-source public Actions workflow and branch-local audit script are being added. The scoped runner is intended to capture N01 both themes, workbench/direct-speech anchors, static controls, all nine real Export Studio SVGs, representative print PDFs and all-nine offline `file://` single-file views; it also captures all four X02 current-host phone rows and rechecks actual caliper/micrometer pointer drag plus calibrated-vs-stock restore.
+
+## Required final boundaries
+- Preserve exact source/test/run/artifact/member hashes and every original PNG/SVG/PDF/file output.
+- A–G is reported per assigned row; N01 D is static-analytic (real parameters and return to stock, not fabricated time); hardware/native device/Windows-specific fonts stay NOT_RUN.
+- A/B/C can remain HOLD for manual visual inspection or a real measured layout defect. Preserve original screenshots, do not soften thresholds or claim pass.
+- Keep product model files unchanged unless a Q05-local rendering defect is demonstrated; any fix must stay inside the two assigned model directories and remain in scope.
+- STOPPED/all_assigned_tasks_done=true only after all 13 rows have evidence disposition and final report/hash ledger. Overall strict acceptance remains NOT_CLAIMED. No merge, main update, release or deployment.

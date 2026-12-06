@@ -1,0 +1,97 @@
+name: Q05 fixed final-batch exact-source audit
+on:
+  push:
+    branches: ['assist/v4-final-20261206-q05']
+    paths:
+      - '.github/workflows/final-luna-20261206-q05.yml'
+      - 'scripts/final-luna-20261206/q05-audit.mjs'
+      - 'simulations/modern-photoelectric-compton/q05-direct.test.ts'
+      - 'simulations/exp-electrical-error-lab/q05-direct.test.ts'
+permissions:
+  contents: read
+jobs:
+  q05:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/assist/v4-final-20261206-q05'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify public repository and standard hosted Linux runner
+        run: |
+          node --input-type=module <<'JS'
+          const r=await fetch('https://api.github.com/repos/riyuewuxing/PhysForge',{headers:{Accept:'application/vnd.github+json'}});
+          const j=await r.json();
+          if(!r.ok||j.private!==false||(j.visibility&&j.visibility!=='public'))throw new Error(JSON.stringify({status:r.status,private:j.private,visibility:j.visibility}));
+          if(process.env.RUNNER_OS!=='Linux'||process.env.GITHUB_REF_NAME!=='assist/v4-final-20261206-q05')throw new Error('Unexpected runner/ref');
+          console.log(JSON.stringify({repository:j.full_name,private:j.private,visibility:j.visibility,runner:process.env.RUNNER_OS,ref:process.env.GITHUB_REF_NAME,sha:process.env.GITHUB_SHA}));
+          JS
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install exact locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run scoped X02 and N01 direct/physics tests with per-file receipt
+        run: |
+          mkdir -p artifacts/final-luna-20261206/q05
+          receipt="$RUNNER_TEMP/q05-vitest.json"
+          pnpm exec vitest run \
+            simulations/exp-electrical-error-lab/engine.test.ts \
+            simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts \
+            simulations/exp-electrical-error-lab/instrument-presentation.test.ts \
+            simulations/exp-electrical-error-lab/q05-direct.test.ts \
+            simulations/modern-photoelectric-compton/engine.test.ts \
+            simulations/modern-photoelectric-compton/classroomLabels.test.ts \
+            simulations/modern-photoelectric-compton/q05-direct.test.ts \
+            --reporter=json --outputFile="$receipt"
+          node --input-type=module - "$receipt" <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const files=[
+            'simulations/exp-electrical-error-lab/engine.test.ts',
+            'simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts',
+            'simulations/exp-electrical-error-lab/instrument-presentation.test.ts',
+            'simulations/exp-electrical-error-lab/q05-direct.test.ts',
+            'simulations/modern-photoelectric-compton/engine.test.ts',
+            'simulations/modern-photoelectric-compton/classroomLabels.test.ts',
+            'simulations/modern-photoelectric-compton/q05-direct.test.ts'
+          ];
+          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          assert.equal(r.testResults.length,files.length);
+          for(const f of files){
+            const t=r.testResults.find(x=>x.name.endsWith('/'+f));
+            assert.ok(t&&t.status==='passed'&&t.assertionResults.length>0&&t.assertionResults.every(x=>x.status==='passed'),f);
+            console.log('Q05_TEST',f,t.assertionResults.length);
+          }
+          fs.copyFileSync(process.argv[2],'artifacts/final-luna-20261206/q05/targeted-tests.json');
+          JS
+      - name: Typecheck affected web application
+        run: pnpm --filter @physforge/web typecheck
+      - name: Build exact public web source once
+        run: pnpm --filter @physforge/web build
+      - name: Build assigned N01 standalone HTML from exact source
+        run: pnpm --filter @physforge/singlefile-exporter run export -- --model=modern-photoelectric-compton --preset=photoelectric-sodium-violet --out=../../artifacts/final-luna-20261206/q05/modern-photoelectric-compton.html
+      - name: Install public Chromium and Noto CJK for real glyph evidence
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          sudo fc-cache -f
+          fc-match -s -f '%{family}|%{file};' 'sans-serif:lang=zh' | head -c 3000
+      - name: Run exact-source browser/layout/control/SVG/file URL audit
+        timeout-minutes: 30
+        run: node scripts/final-luna-20261206/q05-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Q05-public-exact-source-evidence
+          path: artifacts/final-luna-20261206/**
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
