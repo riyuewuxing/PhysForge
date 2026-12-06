@@ -177,12 +177,15 @@ async function captureVisualRow(browser,origin,row){
     page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))result.externalRequests.push(r.url());});
     try{
       await openWeb(page,row.model,origin);
+      await selectReadyPreset(page,row.preset,true);
+      await page.waitForFunction(key=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key]||'null');return s&&s.t===0;},attrOf(row.model));
+      await settle(page);
+      const selectedState=await readState(page,row.model);
       for(const theme of THEMES){
         await setTheme(page,theme);
-        await selectReadyPreset(page,row.preset,true);
-        await page.waitForFunction(key=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key]||'null');return s&&s.t===0;},attrOf(row.model));
         await settle(page);
         const state=await readState(page,row.model);
+        assert.deepEqual(state,selectedState,'theme switch changed selected preset physics state '+keyOf(row));
         const filePrefix=row.model+'__'+row.preset+'__'+v.name+'__'+theme;
         const bench=await shot(page,filePrefix+'__workbench');
         assert.ok(bench.layout.canvasVisible,'visible stage canvas missing for '+filePrefix);
