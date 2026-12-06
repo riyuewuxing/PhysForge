@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "agent": "Luna-4",
+  "task_id": "PF-V4-LUNA-P04-X02",
+  "branch": "assist/v4-fixed-20261206-p04-x02",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T04:04:13Z",
+  "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "latest_product_sha": null,
+  "last_evidence": [
+    {
+      "run_id": 47540958581,
+      "artifact_id": 15940664440,
+      "source_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "valid_for": "baseline phone pointer-drag/calibration-versus-stock restore only; old small phone instruments are the assigned red item"
+    },
+    {
+      "run_id": 47540707920,
+      "artifact_id": 15941103769,
+      "source_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "valid_for": "retain earlier initial failure; do not rewrite as pass"
+    }
+  ],
+  "completed": [
+    "Read current P04 mission, AGENTS.md §§8–11, visual acceptance contract, execution status protocol, and X02 baseline evidence",
+    "Verified public repo visibility/push permission, exact source base and dedicated branch"
+  ],
+  "remaining": [
+    "Implement phone-sized model-local scale/font/label placement without changing measurement geometry, physics, or readout semantics",
+    "Add direct regression tests plus unique public-branch browser workflow",
+    "Run exact file-discovery tests, affected web typecheck, exact web + standalone builds and genuine browser verification: phone DPR2, both drags, calibrated and stock restores, four stock presets/oracles, layer/camera, SVG/PDF and file:// offline",
+    "Capture artifact/run identities and bundle/member hashes, update final STOPPED record and handoff with remaining issues honestly separated from strict acceptance"
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Code and commit the fixed P04-X02-only implementation; wait for its public GitHub Actions run and fix only P04-X02 failures.",
+  "handoff": "docs/ui-reference-replica/fixed-luna-20261206/P04-X02-handoff.md"
+}

@@ -2,22 +2,24 @@ import type { DiagramIR, DiagramPrimitive } from '@physforge/sim-sdk';
 import type { ElectricalErrorParams, ElectricalErrorState } from './engine.js';
 
 export type Role='ink'|'muted'|'reference'|'fit'|'measured'|'selected';
-type Item={role:Role; primitive:DiagramPrimitive};
+type TextSize='regular'|'scale'|'detail';
+type Item={role:Role; primitive:DiagramPrimitive; textSize?:TextSize};
 type Point={x:number;y:number};
 const pt=(x:number,y:number):Point=>({x,y});
 export const CALIPER_ZERO_X=-1.85, CALIPER_MM_WORLD=.034, CALIPER_RULER_Y=.76;
-export const MICRO_ZERO_X=-1.85, MICRO_MM_WORLD=.082, MICRO_RULER_Y=-.94;
+export const MICRO_ZERO_X=-1.85, MICRO_MM_WORLD=.082, MICRO_RULER_Y=-1.04;
 export const caliperX=(mm:number)=>CALIPER_ZERO_X+mm*CALIPER_MM_WORLD;
 export const microX=(mm:number)=>MICRO_ZERO_X+mm*MICRO_MM_WORLD;
 const fmt=(n:number,d=3)=>Number(n.toFixed(d)).toString();
 const nice=(max:number)=>{const raw=Math.max(1e-9,max/5),p=10**Math.floor(Math.log10(raw)),v=raw/p;return (v<=1?1:v<=2?2:v<=5?5:10)*p;};
 type Element=Extract<DiagramPrimitive,{kind:'circuitElement'}>['element'];
 
-export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams):Item[]{
+export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,viewportWidth?:number):Item[]{
   const items:Item[]=[];
+  const compact=viewportWidth!==undefined&&viewportWidth<=600;
   const add=(primitive:DiagramPrimitive,role:Role='ink')=>items.push({role,primitive});
   const line=(x1:number,y1:number,x2:number,y2:number,role:Role='ink',dashed=false,strokeWidth?:number)=>{if(Math.hypot(x2-x1,y2-y1)>1e-12)add({kind:'line',x1,y1,x2,y2,dashed,...(strokeWidth===undefined?{}:{strokeWidth})},role);};
-  const text=(x:number,y:number,value:string,role:Role='ink',align:'start'|'middle'|'end'='middle')=>add({kind:'text',x,y,text:value,align},role);
+  const text=(x:number,y:number,value:string,role:Role='ink',align:'start'|'middle'|'end'='middle',textSize:TextSize='regular')=>items.push({role,primitive:{kind:'text',x,y,text:value,align},textSize});
   const dot=(x:number,y:number,role:Role='selected',r=.022)=>add({kind:'circle',cx:x,cy:y,r,fill:true},role);
   const element=(e:Element,a:Point,b:Point)=>add({kind:'circuitElement',element:e,x1:a.x,y1:a.y,x2:b.x,y2:b.y});
   const rect=(x:number,y:number,width:number,height:number,role:Role='muted')=>add({kind:'rect',x,y,width,height},role);
@@ -114,29 +116,29 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams):
     for(let i=0;i<=100;i++){
       const x=caliperX(i);
       line(x,mainY,x,mainY-(i%10===0?.13:i%5===0?.10:.06),i===v.vernierMainMm+j?'selected':'ink',false,i===v.vernierMainMm+j?2:1);
-      if(i%10===0)text(x,mainY+.14,String(i),'muted');
+      if(i%10===0)text(x,mainY+.14,String(i),'muted','middle','scale');
     }
     for(let i=0;i<=N;i++){
       const x=origin+i*(N-1)/N*CALIPER_MM_WORLD;
       line(x,vernierY,x,vernierY+(i%5===0?.12:.065),i===j?'selected':'ink',false,i===j?2:1);
-      if(i%(N===50?10:N===20?5:2)===0)text(x,vernierY-.15,String(i),'muted');
+      if(i%(N===50?10:N===20?5:2)===0)text(x,vernierY-(compact?.17:.15),String(i),'muted','middle','scale');
     }
     dot(coinc,.90,'selected',.014);
     text(0,1.46,'游标 '+N+' 分度 · 主尺/mm · 最小分度 '+fmt(1/N)+' mm');
-    text(0,.41,'主尺 '+v.vernierMainMm+' mm + 第 '+j+' 格 × '+fmt(1/N)+' = '+v.vernierReadoutMm.toFixed(2)+' mm','selected');
-    text(0,.25,'待测 '+fmt(q.targetVernierMm)+' mm；量化差 '+fmt(v.vernierQuantErrorMm,5)+' mm','muted');
+    text(0,compact?.35:.41,'主尺 '+v.vernierMainMm+' mm + 第 '+j+' 格 × '+fmt(1/N)+' = '+v.vernierReadoutMm.toFixed(2)+' mm','selected');
+    text(0,compact?.18:.25,'待测 '+fmt(q.targetVernierMm)+' mm；量化差 '+fmt(v.vernierQuantErrorMm,5)+' mm','muted');
     // True-proportion local magnification of the corresponding three graduations.
-    const k=v.vernierMainMm+j,zoom=.38,zc=-.5;
+    const k=v.vernierMainMm+j,zoom=.38,zc=-.5,zoomShift=compact?-.12:0,lowerZoomShift=compact?-.06:0;
     for(let i=Math.max(0,k-2);i<=Math.min(100,k+2);i++){
-      const x=zc+(i-k)*zoom;line(x,.08,x,-.07,i===k?'selected':'ink');
-      text(x,.14,String(i),'muted');
+      const x=zc+(i-k)*zoom;line(x,.08+zoomShift,x,-.07+zoomShift,i===k?'selected':'ink');
+      text(x,.14+zoomShift,String(i),'muted','middle','detail');
     }
     for(let i=Math.max(0,j-2);i<=Math.min(N,j+2);i++){
       const x=zc+(v.vernierReadoutMm+i*(N-1)/N-k)*zoom;
-      line(x,-.32,x,-.16,i===j?'selected':'ink');text(x,-.40,String(i),'muted');
+      line(x,-.32+lowerZoomShift,x,-.16+lowerZoomShift,i===j?'selected':'ink');text(x,-.40+lowerZoomShift,String(i),'muted','middle','detail');
     }
-    line(zc,-.08,zc,-.15,'selected',true);
-    text(.65,-.09,'局部放大','muted','start');text(.65,-.26,'第 '+j+' 格对齐','selected','start');
+    line(zc,-.08+zoomShift,zc,-.15+zoomShift,'selected',true);
+    text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,-.26+lowerZoomShift,'第 '+j+' 格对齐','selected','start','detail');
     // Sleeve: only exposed half-mm graduations are visible, with alternating sides.
     const xEnd=microX(v.microReadoutMm),y=MICRO_RULER_Y,half=v.microFixedHalfMmCount,div=v.microThimbleDiv;
     rect(MICRO_ZERO_X-.06,y-.19,Math.max(.06,xEnd-MICRO_ZERO_X+.06),.38);
@@ -144,7 +146,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams):
     for(let i=0;i<=half;i++){
       const x=microX(i*.5),up=i%2===0;
       line(x,y,x,y+(up?.15:-.13),i===half?'selected':'ink');
-      if(up&&i%10===0)text(x,y+.23,fmt(i*.5),'muted');
+      if(up&&i%10===0)text(x,y+.23,fmt(i*.5),'muted','middle','scale');
     }
     rect(xEnd,y-.29,.53,.58);
     line(xEnd,y-.29,xEnd,y+.29,'selected');
@@ -154,13 +156,13 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams):
     for(let i=-5;i<=5;i++){
       const n=(div+i+50)%50,yy=y+i*.064;
       line(tx-.10,yy,tx+(i===0?.20:.10),yy,i===0?'selected':'ink',false,i===0?2:1);
-      if(i===0||n%5===0)text(tx+.26,yy,String(n),i===0?'selected':'muted','start');
+      if(i===0||n%5===0)text(tx+.26,yy,String(n),i===0?'selected':'muted','start','scale');
     }
     line(xEnd,y,tx-.12,y,'selected',true);
-    text(0,-.57,'螺旋测微器 · 固定尺 0.5 mm · 可动尺50格（局部展开）');
+    text(0,-.65,'螺旋测微器 · 固定尺 0.5 mm · 可动尺50格（局部展开）');
     text(0,-1.43,fmt(half*.5,2)+' mm + '+div+' × 0.01 mm = '+v.microReadoutMm.toFixed(2)+' mm','selected');
     text(0,-1.62,'待测 '+fmt(q.targetMicrometerMm)+' mm；量化差 '+fmt(v.microQuantErrorMm,5)+' mm','muted');
-    text(0,-1.80,'示数按最小分度量化；未模拟估读、零误差或机械间隙','muted');
+    text(0,-1.80,'示数按最小分度量化；未模拟估读、零误差或机械间隙','muted','middle','detail');
   }
   return items;
 }
