@@ -1,8 +1,8 @@
 {
   "turn": 2,
-  "status": "IN_PROGRESS",
+  "status": "CLOSED_PARTIAL_USER_REQUEST",
   "baseline": "fb89abb64a7439a6df610865c0efc0e46de30ce2",
-  "lastVerifiedProduct": "fb89abb64a7439a6df610865c0efc0e46de30ce2",
+  "lastVerifiedProduct": "d244d253466f64122db63addaaaef29c20e833cb",
   "candidate": "d244d253466f64122db63addaaaef29c20e833cb",
   "strict": 0,
   "total": 41,
@@ -80,7 +80,7 @@
       "cause": "S01 undefined observable type"
     }
   ],
-  "next": "Observe exact candidate workflow; fix any failures, inspect actual native and visual originals, no strict promotion before complete A-G. Other 26 pending.",
+  "next": "Turn 3: repair S01 phone flat HUD and UHD title intersection; fix native capture selection and review actual SVG; dynamic Story and online F; N01/N02 close remaining human review and A-G requirements; then remaining 26 fixed rows. Reuse existing valid scoped evidence; no strict promotion before complete A-G.",
   "build": {
     "run": 47669175497,
     "source": "d244d253466f64122db63addaaaef29c20e833cb",
@@ -233,5 +233,7 @@
       "S01 native state selection still failed, needs targeted fix",
       "custom dynamic S01 Story and comprehensive online F"
     ]
-  }
+  },
+  "lastVerifiedProductScope": "Web typecheck/build/scoped evidence only; not strict acceptance. Later singlefile-only source separately verified by offline run.",
+  "stopReason": "Explicit user request to close current turn; all observed T02 workflows terminal; no new work initiated during closure."
 }
