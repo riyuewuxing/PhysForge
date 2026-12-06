@@ -60,7 +60,7 @@ jobs:
       - name: Exact public web build
         run: pnpm --filter @physforge/web build
       - name: Build the assigned standalone model slice
-        run: pnpm --filter @physforge/singlefile-exporter run export -- --model=exp-electrical-error-lab --preset=caliper-micrometer-drill --out=artifacts/fixed-luna-20261206/P04-X02/exp-electrical-error-lab.html
+        run: pnpm --filter @physforge/singlefile-exporter run export -- --model=exp-electrical-error-lab --preset=caliper-micrometer-drill --out=../../artifacts/fixed-luna-20261206/P04-X02/exp-electrical-error-lab.html
       - name: Install public Chromium and CJK fallback for actual browser capture
         run: |
           pnpm exec playwright install --with-deps chromium
