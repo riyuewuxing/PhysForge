@@ -171,5 +171,67 @@
     "S01": "6 real desktop and phone event/layer/reset records",
     "errors": 0,
     "external": 0
+  },
+  "controls": {
+    "run": 47670205863,
+    "artifact": 15996027166,
+    "sha256": "199046a7c4a11f04cfab7b795805e185bce5476a9351ebe59d4b5b2404d2a13f",
+    "rows": 12,
+    "passed": 12,
+    "images": 78,
+    "errors": 0,
+    "external": 0,
+    "verified": "CRC and all PNG hashes; layers change actual pixels, physical state preserved, zoom/reset and preset re-selection"
+  },
+  "s01Recheck": {
+    "run": 47670052195,
+    "rows": 18,
+    "passed": 14,
+    "images": 108,
+    "artifacts": [
+      [
+        "compact",
+        15996631229,
+        3
+      ],
+      [
+        "hd",
+        15995219597,
+        3
+      ],
+      [
+        "fhd",
+        15996042861,
+        3
+      ],
+      [
+        "qhd",
+        15995983275,
+        3
+      ],
+      [
+        "uhd",
+        15996307019,
+        2
+      ],
+      [
+        "phone",
+        15995679470,
+        0
+      ]
+    ],
+    "native": {
+      "artifact": 15996178558,
+      "rows": 3,
+      "passed": 0,
+      "reason": "wait timeout; native capture must explicitly select 3D and read its data-s01-rendered attribute"
+    },
+    "verified": "CRC and all 108 image hashes; zero page errors/external",
+    "remaining": [
+      "phone flat HUD overlaps actual fullscreen controls/formula",
+      "UHD tokamak primary bounding box intersects fullscreen title; inspect actual geometry",
+      "S01 native state selection still failed, needs targeted fix",
+      "custom dynamic S01 Story and comprehensive online F"
+    ]
   }
 }
