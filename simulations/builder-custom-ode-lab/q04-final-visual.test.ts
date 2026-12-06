@@ -25,7 +25,7 @@ describe('Q04 B5 initial-state and phase-chart visual contract', () => {
         expect(fitted, preset.id + ' should have a valid fit for ' + viewport.width + 'x' + viewport.height).not.toBeNull();
         const mapper = createWorldMapper(fitted!);
         expect(b5BoundsFit(params, state, fitted!, safe), preset.id + ' physical phase bounds should remain in frame').toBe(true);
-        const center = mapper.toScreen(state.x, state.template === 'kepler-2d' ? state.y : state.vx);
+        const center = mapper.toScreen(state.x, params.template === 'kepler-2d' ? state.y : state.vx);
         expect(Number.isFinite(center.x) && Number.isFinite(center.y), preset.id + ' actual state point should map to finite screen coordinates').toBe(true);
       }
     }
