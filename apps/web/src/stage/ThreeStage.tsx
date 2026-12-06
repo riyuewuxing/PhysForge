@@ -16,7 +16,7 @@ import { b1FieldCaption,b1StateCaption,b1FrameBounds,b1SafeRect } from '../../..
 import type { BoundedMagneticParams,BoundedMagneticState } from '../../../../simulations/em-bounded-magnetic-field/engine.js';
 import { createRemainingFlagshipScene } from './remainingFlagshipScenes.js';
 import { magnetic3dDisplayPoint, magnetic3dDefaultVisibleHeight } from '@physforge/simulations/em-3d-magnetic-fields';
-import { fusionDisplayPoint,fusionDisplayGeometry,fusionGeometryKey,fusionVelocityVectors,fusionEventPoints,fusionStatus,fusionFramePoints,fusionSafeRect,fusionScreenFits } from '@physforge/simulations/stse-tokamak-magnetic-mirror';
+import { fusionDisplayPoint,fusionDisplayGeometry,fusionGeometryKey,fusionVelocityVectors,fusionEventPoints,fusionStatus,fusionFramePoints,fusionSafeRect,fusionLessonSafeRect,fusionScreenFits } from '@physforge/simulations/stse-tokamak-magnetic-mirror';
 import { orbitRenderSnapshot } from '@physforge/simulations/astro-orbital-mechanics';
 import type { AstroOrbitalState,AstroOrbitalParams } from '../../../../simulations/astro-orbital-mechanics/engine.js';
 import type { EmDevicesState } from '../../../../simulations/stse-em-devices-suite/engine.js';
@@ -1214,7 +1214,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         const fresh=key!==b1FramingKey;
         if(fresh)b1FramingKey=key;
         if(b1AutoFit&&b1Policy.allowed){
-          const safe=fusionSafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
+          const safe=fusionLessonSafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
           // Check every actual rendered frame; a final paused frame cannot
           // be left outside merely because the previous fit was <250 ms ago.
           if(fresh||!fusionScreenFits(projectFusionFrame(fusionPoints,camera,rw,rh),safe)){
