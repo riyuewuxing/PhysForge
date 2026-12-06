@@ -3,45 +3,70 @@
   "agent": "Luna-Q03",
   "task_id": "PF-V4-FINAL-Q03-20261206",
   "branch": "assist/v4-final-20261206-q03",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:35:14Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T05:50:12Z",
   "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "latest_task_code_sha": "bbda96f233dea3a03a2595c6124e731e0125bfdd",
+  "source_document_sha": "bd892637dd08478aad3342d5dda9a44a50481a45",
+  "frozen_document_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
   "last_evidence": [
     {
       "run_id": 47612843480,
       "workflow_source": "577dcfe1fe6883f70c01458ea3918a71df519475",
       "artifact_id": 15972450806,
       "artifact_zip_sha256": "dcbe4f7871f7587c1eb48830bfd8a4a8a316ea00a5728a12edbf7ed09dbeb01e",
-      "note": "B1 3-row timeline PASS; E10 initial test stopped on whole-domain bounds although finite-solenoid active body-mode bounds require separate interpretation; 2 E10 cases captured."
+      "conclusion": "failure",
+      "note": "B1 3-row timeline PASS; E10 stopped on an overly broad finite-solenoid whole-domain bound check; two E10 cases captured."
     },
     {
       "run_id": 47613250212,
       "workflow_source": "de6d1b28ab2a697995cc22355d2d6378dc6d267a",
       "artifact_id": 15972735218,
       "artifact_zip_sha256": "c87f1ffb9dd219e935220ac854e8d9cd81b51d9b63b2b724ff5d512d7fd8391b",
-      "note": "B1 3-row timeline PASS; finite-solenoid body envelope fits, but 2 full-domain rendered-field points overlap an overlay safe region; hold retained, other E10 rows not yet reached."
+      "conclusion": "failure",
+      "note": "B1 PASS; finite-solenoid active body fits but whole-domain field sample/overlay overlaps=2; retained HOLD."
     },
     {
       "run_id": 47613537522,
       "workflow_source": "7e1debf311b1ccdfd65b5c2e806d0b83667473d8",
       "artifact_id": 15971609457,
       "artifact_zip_sha256": "11d0945871c1532c565693502479d55e9591abd1a1228fdff009d1546a0788c9",
-      "note": "B1 three timelines PASS; E10 rendered two complete rows and captured finite-solenoid whole-domain overlay overlap=2 with active body fit; audit then stopped on duplicate-key harness check; file:// export stopped on invalid regex before exports."
+      "conclusion": "failure",
+      "note": "B1 PASS; E10 stopped by duplicate-key audit harness; first two E10 rows captured; export regex harness error."
+    },
+    {
+      "run_id": 47613819957,
+      "workflow_source": "c42c1ac6835cf9680c9b073df22eb9c7b631f654",
+      "artifact_id": 15972347102,
+      "artifact_zip_sha256": "c95bcec8e322f4404fb6dae6bd17bdea1c14071fdaf054fa53bd9c78056222c2",
+      "conclusion": "failure",
+      "note": "B1 PASS; all nine E10 rows recorded; finite-solenoid whole-domain overlap 2/3/2 initial/reset/fullscreen; export stopped on harness-only static `<canvas>` assumption at line 46."
+    },
+    {
+      "run_id": 47614405828,
+      "workflow_source": "bbda96f233dea3a03a2595c6124e731e0125bfdd",
+      "artifact_id": 15972623295,
+      "artifact_zip_sha256": "1ba70615c1546af08dbb50bdc6391e3f9718441251bb65ef7b755442795ea072",
+      "conclusion": "failure",
+      "note": "One bounded retry: B1 PASS; all nine E10 WebGL rows and physics checks ran; finite-solenoid overlap remains. Both singlefile model HTMLs emitted (2115.9 KB each), then broad https:// SVG self-containment assertion aborted before SVG downloads or file:// playback."
     }
   ],
   "completed": [
-    "Verified public repository, exact product SHA 5bcb02b5e8deba05eeeb9695e6283d8534f5cabc and isolated Q03 branch; all Q03 commits are docs/scripts/workflow only.",
-    "The fresh public runner repeatedly passed scope/path guard, four discovered model-local test files, web typecheck, exact build and build provenance.",
-    "All three B1 continuous time/event-endpoint audits passed on three real public Actions runs.",
-    "E10 true WebGL2 canvas/trace/oracle and camera checks passed for Helmholtz and single-loop; finite-solenoid active body envelope fits, but 2 full-domain field sample points overlap the legend safe region, preserved as HOLD.",
-    "Run 4 isolated a second E10 harness error (one envelope object checked twice under both dataset-key names) and an export-script regex syntax defect; corrected without changing product code."
+    "Verified public repository/isolated Q03 branch, exact product base 5bcb02b5e8deba05eeeb9695e6283d8534f5cabc and required pinned mission/frozen documents.",
+    "Workflow scope guard verified no apps/web or simulations changes; only Q03 audit scripts/workflow/receipts are in scope. No shared 3D, engine, presets, strict ledger, main, merge, or release edits.",
+    "On two public ubuntu-latest runs, 4 exact model-local test files were discovered and passed (23 assertions total); web typecheck, exact pinned-source build/provenance and verified public CJK font check passed.",
+    "Three B1 FULL_TIMELINE_PENDING scenes passed continuous rendered timeline/event-endpoint and independent energy/speed oracle checks on runs 47613819957 and 47614405828.",
+    "All nine E10 scenes were tested on run 47614405828 with a live WebGL2 context, real pixels, independent field/helix oracles, sample/readout checks, camera drag/reset and fullscreen state-preservation checks; row-level details and PNG SHA256 values are in Q03-ag-matrix.tsv.",
+    "Wrote the 14-preset A-G disposition matrix; unresolved/partial states are explicit and strict signoff remains NOT_SIGNED."
   ],
   "remaining": [
-    "Run bounded public workflow commit c42c1ac6835cf9680c9b073df22eb9c7b631f654 through all nine E10 rows and SVG/file:// offline evidence.",
-    "Create exact 14-row A-G matrix and task handoff with artifact/member SHA references.",
-    "After readback, set task status STOPPED and document any remaining shared-stage or visual-coverage holds."
+    "Finite-solenoid-3d has a retained whole-domain overlay collision: 2 initial, 3 after reset, 2 fullscreen; body-mode active envelope fits. Shared overlay/layout remediation is outside this Q03 worker's allowed scope.",
+    "Original screenshots were not manually inspected; B remains HOLD and the wider viewport/theme matrix is not run.",
+    "Run 47614405828's export step built both standalone HTML model files but its broad `https?://` SVG guard failed before identifying whether the sole match was the required SVG namespace or an external reference. No SVG download was completed, so E is HOLD.",
+    "No file:// playback/no-external request test was reached; G is NOT_RUN.",
+    "The single bounded retry has been used. No further Actions retry was started."
   ],
   "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Monitor public run triggered from c42c1ac6835cf9680c9b073df22eb9c7b631f654; its E10 audit now records actual dataset key and treats full-domain overlap as a hold while continuing, and the standalone regex checks are repaired. No product, shared stage, engine/preset, strict-ledger, main, or release edits."
+  "stop_reason": "Stopped after the authorized single bounded retry completed with E/G still unresolved; preserve HOLD/NOT_RUN rather than infer export or offline acceptance.",
+  "next_action": "Root/Sol can review the evidence and decide whether any further retry is separately authorized. Otherwise leave Q03 STOPPED with the documented holds; do not sign strict acceptance."
 }
