@@ -35,7 +35,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     const map=(x:number,y:number)=>pt(l+x/xm*(r-l),b+y/ym*(t-b));
     add({kind:'arrow',x1:l,y1:b,x2:r+.11,y2:b});
     add({kind:'arrow',x1:l,y1:b,x2:l,y2:t+.10});
-    text(r+.08,b-.17,xLabel,'ink','end');text(l,t+.16,yLabel,'ink','start');
+    text(r+.08,b-.17,xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
     for(let i=0;i<=Math.round(xm/dx);i++){
       const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);text(p.x,b-.085,fmt(i*dx),'muted');
     }
@@ -54,7 +54,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     element('voltmeter',pt(vx,T),pt(vx,B));text(vx+.15,.58,'R_V='+fmt(q.rVoltmeterOhm)+' Ω','ink','start');
     dot(vx,T,'ink');dot(vx,B,'ink');
     const e=s.emfSummary;
-    text(0,.04,'真值 E='+fmt(q.emfVolts)+' V  r='+fmt(q.rInternalOhm)+' Ω    拟合 E='+fmt(e.eFittedV,4)+' V  r='+fmt(e.rFittedOhm,4)+' Ω','selected');
+    text(0,compact?.14:.04,'真值 E='+fmt(q.emfVolts)+' V  r='+fmt(q.rInternalOhm)+' Ω    拟合 E='+fmt(e.eFittedV,4)+' V  r='+fmt(e.rFittedOhm,4)+' Ω','selected');
     const xmax=Math.max(.1,...e.uiCurve.map(p=>p.currentA))*1.1;
     const a=axes(xmax,Math.max(q.emfVolts,e.eFittedV),'I / A','U / V');
     const end=Math.min(a.xm,e.eFittedV/e.rFittedOhm);
@@ -82,7 +82,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       text(0,T+.16,'R串='+fmt(rs)+' Ω');element('lamp',pt(R,T),pt(R,B));text(R-.15,.83,'L','ink','end');
     }
     const o=s.bulbOperatingPoint,pts=s.bulbCurve;
-    text(0,.04,'滑片 '+fmt(100*f,1)+'%   U='+fmt(o.voltageV,4)+' V   I='+fmt(o.currentA,4)+' A   P='+fmt(o.voltageV*o.currentA,4)+' W','selected');
+    text(0,compact?.14:.04,'滑片 '+fmt(100*f,1)+'%   U='+fmt(o.voltageV,4)+' V   I='+fmt(o.currentA,4)+' A   P='+fmt(o.voltageV*o.currentA,4)+' W','selected');
     const a=axes(Math.max(q.emfVolts,...pts.map(p=>p.voltageV)),Math.max(.01,...pts.map(p=>p.currentA)),'U / V','I / A');
     // The current sweep is a control-accessible locus, not a fabricated interpolation measurement.
     add({kind:'polyline',points:pts.map(p=>a.map(p.voltageV,p.currentA))},'fit');
@@ -159,7 +159,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       if(i===0||n%5===0)text(tx+.26,yy,String(n),i===0?'selected':'muted','start','scale');
     }
     line(xEnd,y,tx-.12,y,'selected',true);
-    text(0,-.65,'螺旋测微器 · 固定尺 0.5 mm · 可动尺50格（局部展开）');
+    text(0,-.65,compact?'测微器 · 固定尺0.5 mm · 可动尺50格（局部展开）':'螺旋测微器 · 固定尺 0.5 mm · 可动尺50格（局部展开）');
     text(0,-1.43,fmt(half*.5,2)+' mm + '+div+' × 0.01 mm = '+v.microReadoutMm.toFixed(2)+' mm','selected');
     text(0,-1.62,'待测 '+fmt(q.targetMicrometerMm)+' mm；量化差 '+fmt(v.microQuantErrorMm,5)+' mm','muted');
     text(0,-1.80,'示数按最小分度量化；未模拟估读、零误差或机械间隙','muted','middle','detail');
