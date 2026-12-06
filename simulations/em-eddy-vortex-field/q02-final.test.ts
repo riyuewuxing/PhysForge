@@ -13,14 +13,21 @@ const ids = [
   'vortex-zero-ramp',
   'eddy-zero-damping'
 ] as const;
+const eddyDefaults: EddyVortexParams = {
+  mode: 'betatron-vortex', cylinderRadiusR: 1.2, bDotRate: 1.5, bField0: 1.0,
+  particleChargeRatio: 1.6, particleInitRadius: 0.9, pendulumLengthL: 1.0,
+  solidDampingGamma: 2.2, slottedDampingGamma: 0.06, initialAngleDeg: 35
+};
 function completeParams(p: Partial<EddyVortexParams>): EddyVortexParams {
-  const modes = p.mode === 'betatron-vortex' || p.mode === 'eddy-damping-compare';
-  const numbers = [p.cylinderRadiusR, p.bDotRate, p.bField0, p.particleChargeRatio,
-    p.particleInitRadius, p.pendulumLengthL, p.solidDampingGamma, p.slottedDampingGamma, p.initialAngleDeg];
-  if (!modes || numbers.some(v => typeof v !== 'number' || !Number.isFinite(v))) {
-    throw new Error('assigned E06 preset has incomplete/non-finite classroom parameters');
+  // Match the plugin parameter-schema defaults before applying partial preset overrides.
+  const merged = { ...eddyDefaults, ...p } as EddyVortexParams;
+  const modes = merged.mode === 'betatron-vortex' || merged.mode === 'eddy-damping-compare';
+  const numbers = [merged.cylinderRadiusR, merged.bDotRate, merged.bField0, merged.particleChargeRatio,
+    merged.particleInitRadius, merged.pendulumLengthL, merged.solidDampingGamma, merged.slottedDampingGamma, merged.initialAngleDeg];
+  if (!modes || numbers.some(v => !Number.isFinite(v))) {
+    throw new Error('assigned E06 preset has incomplete/non-finite classroom parameters after schema defaults');
   }
-  return p as EddyVortexParams;
+  return merged;
 }
 const preset = (id: typeof ids[number]): EddyVortexParams => {
   const value = byId.get(id);

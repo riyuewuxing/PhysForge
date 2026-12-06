@@ -14,15 +14,22 @@ const ids=[
   'disk-reverse-drive',
   'circle-gradient-flux'
 ] as const;
+const wireDefaults: WireframeParams = {
+  mode: 'wireframe-gravity-fall', loopShape: 'square', fieldProfile: 'dual-opposite',
+  magneticB: 1.5, loopSizeL: 0.8, zoneHeightH: 1.0, massM: 0.5, resistanceR: 1.0,
+  initialVy: 2.0, omegaRadS: 4.0, gravityEnabled: true
+};
 function completeParams(p: Partial<WireframeParams>): WireframeParams {
-  const modes = p.mode === 'wireframe-gravity-fall' || p.mode === 'rotating-rod' || p.mode === 'faraday-disk';
-  const shapes = p.loopShape === 'square' || p.loopShape === 'triangle' || p.loopShape === 'circle';
-  const profiles = p.fieldProfile === 'single-zone' || p.fieldProfile === 'dual-opposite' || p.fieldProfile === 'linear-gradient';
-  const numbers = [p.magneticB, p.loopSizeL, p.zoneHeightH, p.massM, p.resistanceR, p.initialVy, p.omegaRadS];
-  if (!modes || !shapes || !profiles || numbers.some(v => typeof v !== 'number' || !Number.isFinite(v)) || typeof p.gravityEnabled !== 'boolean') {
-    throw new Error('assigned E05 preset has incomplete/non-finite classroom parameters');
+  // Match the plugin parameter-schema defaults before applying partial preset overrides.
+  const merged = { ...wireDefaults, ...p } as WireframeParams;
+  const modes = merged.mode === 'wireframe-gravity-fall' || merged.mode === 'rotating-rod' || merged.mode === 'faraday-disk';
+  const shapes = merged.loopShape === 'square' || merged.loopShape === 'triangle' || merged.loopShape === 'circle';
+  const profiles = merged.fieldProfile === 'single-zone' || merged.fieldProfile === 'dual-opposite' || merged.fieldProfile === 'linear-gradient';
+  const numbers = [merged.magneticB, merged.loopSizeL, merged.zoneHeightH, merged.massM, merged.resistanceR, merged.initialVy, merged.omegaRadS];
+  if (!modes || !shapes || !profiles || numbers.some(v => !Number.isFinite(v)) || typeof merged.gravityEnabled !== 'boolean') {
+    throw new Error('assigned E05 preset has incomplete/non-finite classroom parameters after schema defaults');
   }
-  return p as WireframeParams;
+  return merged;
 }
 const preset=(id:typeof ids[number]): WireframeParams=>{
   const value=byId.get(id);
