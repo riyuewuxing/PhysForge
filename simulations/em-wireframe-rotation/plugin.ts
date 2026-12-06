@@ -224,6 +224,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',gold=paper?'#92400e':'#fbbf24',
       blue=paper?'#0369a1':'#38bdf8',rose=paper?'#be123c':'#fb7185',labels:CanvasLabel[]=[];
     const mark=wireTeachingMark(v.width,v.height),stroke=Math.max(1,.85*mark);
+    const rodObstacles=[...(v.hostLabelObstacles??[])];
     const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{const pt=m.toScreen(x,y);labels.push({id,x:pt.x,y:pt.y,text,color,font:font.replace(/(\d+(?:\.\d+)?)px/,(_,n)=>Math.round(Number(n)*mark)+'px')});};
     const line=(x1:number,y1:number,x2:number,y2:number,color:string,w=1.6,dash=false)=>{
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w*stroke;ctx.setLineDash(dash?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
@@ -258,7 +259,17 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
         const x=L*Math.cos(s.angleRad),y=L*Math.sin(s.angleRad);
         ctx.save();if(!paper){ctx.shadowColor=gold;ctx.shadowBlur=8;}line(0,0,x,y,gold,5);ctx.restore();
         circle(0,0,L*.035,ink,true);circle(x,y,L*.04,ink,true);
-        label('rod-L',x*.52,y*.52,'L='+L.toFixed(2)+'m',ink);
+        // Reserve the actual conductor stroke, not an oversized diagonal bounding box.
+        // The length is a scalar readout; its position must not imply a separate conductor.
+        const tip=m.toScreen(x,y),dx=tip.x-c.x,dy=tip.y-c.y;
+        const n=Math.hypot(dx,dy),pad=2.5*stroke+3*mark;
+        const parts=Math.max(1,Math.ceil(n/(8*mark)));
+        for(let j=0;j<parts;j++){
+          const a=j/parts,b=(j+1)/parts;
+          rodObstacles.push({x:c.x+dx*(a+b)/2,y:c.y+dy*(a+b)/2,width:Math.abs(dx)*(b-a)+2*pad,height:Math.abs(dy)*(b-a)+2*pad});
+        }
+        // A dedicated scalar row outside the swept circle stays meaningful at every angle.
+        label('rod-L',-.64*L,1.04*L,(p.mode==='faraday-disk'?'半径 L=':'杆长 L=')+L.toFixed(2)+' m',ink);
         if(s.currentA!==0){const a=s.currentA>0?.2:.68,b=s.currentA>0?.68:.2;arrow(x*a,y*a,x*b,y*b,rose);}
         // A fixed brush/load loop is a circuit schematic; no rotating return wire is implied.
         const bx=1.38*L,by=.72*L;
@@ -270,7 +281,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
         label('rotation-emf',0,-1.25*L,'ℰ='+s.emfV.toFixed(3)+' V · τ='+s.emTorqueNm.toFixed(3)+' N·m',gold);
         label('rotation-work',0,-1.5*L,'P驱动='+s.drivePowerW.toFixed(3)+' W',muted);
       }
-      resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();return;
+      resolveAndDrawLabels(ctx,labels.map(l=>({...l,height:22*mark})),v.width,v.height,rodObstacles);ctx.restore();return;
     }
     const low=p.fieldProfile==='single-zone'?-H:-2*H,follow=s.centerY<low-2.5*L;
     if(layers.has('fields')&&!follow){
