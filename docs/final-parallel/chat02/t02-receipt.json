@@ -1,0 +1,84 @@
+{
+  "turn": 2,
+  "status": "IN_PROGRESS",
+  "baseline": "fb89abb64a7439a6df610865c0efc0e46de30ce2",
+  "lastVerifiedProduct": "fb89abb64a7439a6df610865c0efc0e46de30ce2",
+  "candidate": "d244d253466f64122db63addaaaef29c20e833cb",
+  "strict": 0,
+  "total": 41,
+  "diagnostic": {
+    "run": 47667748658,
+    "rows": 102,
+    "passScoped": 70,
+    "captures": 514,
+    "errors": 0,
+    "external": 0,
+    "zipCrcAndCaptureHashes": "verified",
+    "artifacts": [
+      [
+        "compact",
+        15995157871,
+        "dba9034e97a2cdd64433f5371127d0ccb0abc5d488852c13a541aac52d187336",
+        90,
+        13
+      ],
+      [
+        "phone",
+        15994953795,
+        "091f3e0f2df702d1bb30bef8490f605aa292dfe52b27b4feb007a8497d8b0edd",
+        86,
+        12
+      ],
+      [
+        "hd",
+        15994593743,
+        "1f1d1de08cade6f4e2cef84d1f14aeff646a3ab118f7b44a23a52a876cb9bd3b",
+        86,
+        12
+      ],
+      [
+        "fhd",
+        15995382877,
+        "e0c9d28fc0945ee60f0be0d7d08e31b2c11e9954c0e890af8d6b23d35528c832",
+        84,
+        11
+      ],
+      [
+        "qhd",
+        15994688446,
+        "58176fdfb4035ca2e2047bd43a1f7a56ee3bde582c2c7ed8c67846ef326f2793",
+        84,
+        11
+      ],
+      [
+        "uhd",
+        15995840440,
+        "86892400e49f4726b27d7e5b41a83244e953fdd323d58598912b6d57fdef5657",
+        84,
+        11
+      ]
+    ],
+    "findings": [
+      "N01 short phone stock Story crops horizontal diagram",
+      "N02 desktop title and stock Story overlaps; phone Rutherford handle/tick and scope collisions",
+      "S01 3D transition observer sometimes captures before painted state; bbox flags need original review"
+    ]
+  },
+  "changes": [
+    "N01 print local typography, hatch, physical marks regression",
+    "N02 print local independent spectrum panel offset and physical rail point",
+    "S01 print ledger preserving projected world geometry",
+    "N01/N02 exact generated stock Story measured lane; N02 direct Bohr measured lane, Rutherford handle text obstacle; shared host guarded"
+  ],
+  "redBuilds": [
+    {
+      "run": 47669012589,
+      "cause": "S01 align and undefined observable type"
+    },
+    {
+      "run": 47669109815,
+      "cause": "S01 undefined observable type"
+    }
+  ],
+  "next": "Observe exact candidate workflow; fix any failures, inspect actual native and visual originals, no strict promotion before complete A-G. Other 26 pending."
+}
