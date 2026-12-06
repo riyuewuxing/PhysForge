@@ -280,14 +280,14 @@ export interface ReferenceFrameSpec<TParams extends ParamRecord = ParamRecord, T
  */
 export type DiagramPrimitive =
   | { kind: 'line'; x1: number; y1: number; x2: number; y2: number; dashed?: boolean; strokeWidth?: number }
-  | { kind: 'arrow'; x1: number; y1: number; x2: number; y2: number; label?: string; dashed?: boolean }
+  | { kind: 'arrow'; x1: number; y1: number; x2: number; y2: number; label?: string; dashed?: boolean; svgLabelFontSize?: number }
   | { kind: 'circle'; cx: number; cy: number; r: number; fill?: boolean; dashed?: boolean }
   | { kind: 'arc'; cx: number; cy: number; r: number; startAngle: number; endAngle: number; dashed?: boolean }
   | { kind: 'arcAngle'; cx: number; cy: number; r: number; startAngle: number; endAngle: number; label?: string; dashed?: boolean }
   | { kind: 'rect'; x: number; y: number; width: number; height: number; hatch?: boolean; dashed?: boolean }
   | { kind: 'hatchedGround'; x1: number; y1: number; x2: number; y2: number; depth?: number }
   | { kind: 'spring'; x1: number; y1: number; x2: number; y2: number; coils?: number; amplitude?: number }
-  | { kind: 'block'; cx: number; cy: number; width: number; height: number; angleDeg?: number; label?: string }
+  | { kind: 'block'; cx: number; cy: number; width: number; height: number; angleDeg?: number; label?: string; svgLabelFontSize?: number }
   | { kind: 'polyline'; points: readonly { x: number; y: number }[]; dashed?: boolean; closed?: boolean }
   | { kind: 'trajectory'; points: readonly { x: number; y: number }[]; dashed?: boolean; strokeWidth?: number }
   | { kind: 'text'; x: number; y: number; text: string; align?: 'start' | 'middle' | 'end'; /** Optional SVG/PNG print font in SVG user units; legacy text defaults to 12. */ svgFontSize?: number }
