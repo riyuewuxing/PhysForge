@@ -484,7 +484,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     }
     for (const p of diagram.fields) primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:'dot',radius:0.04});
     for (const cue of diagram.cues) primitives.push({kind:'arrow',x1:cue.x,y1:cue.y,x2:cue.x+cue.dx,y2:cue.y+cue.dy,label:cue.label});
-    for (const label of diagram.labels) primitives.push({kind:'text',...label,align:'middle',svgFontSize:/^(RF|上 |下 )/.test(label.text)?14:16});
+    for (const label of diagram.labels) primitives.push({kind:'text',...label,align:'middle',svgFontSize:16});
     if(state.cyclotron){
       const history=cyclotronHistory(params,state.cyclotron);
       for(const arc of history)primitives.push({kind:'trajectory',points:arc.points.map(v=>deviceDiagramPoint(v.x,v.y)),strokeWidth:0.6});
