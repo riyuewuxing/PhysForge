@@ -3359,6 +3359,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             // P has a separate causal-status label above the dot. Keep coordinates
             // available on hover without the idle green line over the envelope.
             sonicStockProbe ||
+            (p.meta.id === 'comp-rigid-rolling-slip' && vp.width<=500 && ['initial-velocity','initial-omega'].includes(h.id) && readDisplayedLayers().has('main')) ||
             (p.meta.id === 'modern-photoelectric-compton' && ['anode-voltage-point','incident-wavelength','compton-scatter-angle'].includes(h.id) && readDisplayedLayers().has('apparatus')) ||
             (p.meta.id === 'thermo-cycles-kinetic-md' && ['md-speed-scale','carnot-t-hot'].includes(h.id) && readDisplayedLayers().has('mainView')) ||
             (p.meta.id === 'thermo-piston-gas-laws' && h.id === 'thermo-control') ||
