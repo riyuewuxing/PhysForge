@@ -1806,10 +1806,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(collisionAutomatic&&drawState!==null){
       const model=p as unknown as CollisionStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as CollisionRecoilParams,ss=drawState as CollisionRecoilState;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.mass1,pp.mass2,pp.radius1,pp.radius2,pp.impactParamB,pp.blockLength,pp.v10,pp.v20,pp.restitutionE,pp.dragForceF,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      // The portrait formula is a bottom-docked sibling, not a full-height
+      // side inspector. A one-pixel boundary intersection must not destroy
+      // the entire usable width. Re-read the actual lane when its geometry
+      // changes, including lazy formula sizing and fullscreen transitions.
+      const measuredSafe=cur.presentationMode&&v.width<=500
+        ?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.mass1,pp.mass2,pp.radius1,pp.radius2,pp.impactParamB,pp.blockLength,pp.v10,pp.v20,pp.restitutionE,pp.dragForceF,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,measuredSafe]);
       const fresh=collisionSafeRef.current?.key!==key;
       if(fresh){
-        collisionSafeRef.current={key,safe:actualLane()};
+        collisionSafeRef.current={key,safe:measuredSafe};
       }
       const safe=collisionSafeRef.current!.safe;
       if(fresh||!model.collisionBoundsFit(ss,pp,v,safe)){
@@ -3530,7 +3536,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-electrostatic-field'&&frame&&drawState!==null){canvas.dataset.electroView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null){const b=pendulumDirectBounds(Number(pm.lengthL),String(pm.mode),Number(pm.initialAngleDeg)),l=worldToScreen(b.minX,b.maxY,vp),r=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.pendulumFraming=JSON.stringify({automatic:pendulumAutomatic,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,bounds:{left:l.x,top:l.y,right:r.x,bottom:r.y},lane:pendulumLane()});}else delete canvas.dataset.pendulumFraming;
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null)canvas.dataset.shmRendered=JSON.stringify({t:frame.t,mode:pm.mode,lengthL:pm.lengthL,initialAngleDeg:pm.initialAngleDeg,gravityG:pm.gravityG,massM:pm.massM,dampingGamma:pm.dampingGamma,driveAccelAmp:pm.driveAccelAmp,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
-    if(p.meta.id==='mech-collision-recoil'&&frame&&drawState!==null){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...p.engine.computeObservables(drawState,pm)});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.collisionAutoFit=String(collisionAutomatic);}
+    if(p.meta.id==='mech-collision-recoil'&&frame&&drawState!==null){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...p.engine.computeObservables(drawState,pm)});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.collisionAutoFit=String(collisionAutomatic);canvas.dataset.collisionSafe=JSON.stringify(collisionSafeRef.current?.safe??null);canvas.dataset.collisionBoundsFit=String(collisionAutomatic&&!!collisionSafeRef.current&& (p as unknown as CollisionStagePlugin).collisionBoundsFit(drawState as CollisionRecoilState,pm as CollisionRecoilParams,vp,collisionSafeRef.current.safe));}
     if(p.meta.id==='mech-constrained-velocity'&&frame&&drawState!==null){canvas.dataset.constrainedRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.constrainedViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.constrainedAutoFit=String(constrainedAutomatic);}
     if(frame&&drawState!==null&&(p.meta.id==='comp-chaos-normal-coriolis'||p.meta.id==='comp-relativity-quantum-tunneling')){
       const advanced=p.meta.id==='comp-chaos-normal-coriolis';
