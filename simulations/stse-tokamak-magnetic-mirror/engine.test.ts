@@ -1,6 +1,6 @@
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { stseTokamakMagneticMirrorPlugin,fusionVelocityVectors,fusionEventPoints,fusionSafeRect } from './plugin.js';
+import { stseTokamakMagneticMirrorPlugin,fusionVelocityVectors,fusionEventPoints,fusionSafeRect,fusionLessonSafeRect,fusionHudBaseline } from './plugin.js';
 import { tokamakMirrorPresets } from './presets.js';
 import {
   createInitialState,
@@ -218,5 +218,34 @@ describe('final chat02 independent finite-time oracle and mode scope',()=>{
     expect(Math.abs(maxRho-.350431396689584)).toBeLessThan(.025);
     expect(st.maxMuRelDev).toBeLessThan(.05);
     expect(Math.abs(st.currentKineticJ/st.initialKineticJ-1)).toBeLessThan(1e-8);
+  });
+});
+
+describe('final chat02 S01 lesson-specific visual layout',()=>{
+  it('reserves the enlarged UHD title without changing the legacy E10 helper',()=>{
+    const legacy=fusionSafeRect(3840,2160,true);
+    const safe=fusionLessonSafeRect(3840,2160,true);
+    expect(legacy.top).toBe(100);
+    expect(safe.top).toBeGreaterThan(211.2);
+    expect(fusionLessonSafeRect(390,844,true)).toEqual(fusionSafeRect(390,844,true));
+    expect(fusionLessonSafeRect(3840,2160,false)).toEqual(fusionSafeRect(3840,2160,false));
+  });
+  it('leaves every phone HUD baseline above the actual control bar',()=>{
+    const y=fusionHudBaseline(390,844,1,[{x:194,y:778,width:355,height:82}]);
+    expect(y+36).toBeLessThan(737-8);
+    expect(y).toBeGreaterThan(500);
+  });
+  it('uses actual vector and event anchors with explicit legible native labels',()=>{
+    for(let i=0;i<3;i++){
+      const p=getPreset(i);
+      for(const state of [createInitialState(p),stepTokamakMirror(createInitialState(p),p,2).nextState]){
+        const ir=stseTokamakMagneticMirrorPlugin.exportDiagramIR!(state,p);
+        const arrows=ir.primitives.filter(q=>q.kind==='arrow');
+        const vectors=fusionVelocityVectors(state,p).filter(v=>Math.hypot(v.b.x-v.a.x,v.b.y-v.a.y)>1e-8);
+        expect(arrows.map(q=>[q.x1,q.y1,q.x2,q.y2])).toEqual(vectors.map(v=>[v.a.x,v.a.y,v.b.x,v.b.y]));
+        expect(arrows.every(q=>q.label===undefined)).toBe(true);
+        expect(ir.primitives.filter(q=>q.kind==='text').every(q=>(q.svgFontSize??0)>=18)).toBe(true);
+      }
+    }
   });
 });
