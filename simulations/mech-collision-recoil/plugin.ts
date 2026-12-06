@@ -1,4 +1,4 @@
-import { classroomMarkScale,createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale,createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type DiagramPrimitive,type DiagramExportOptions,type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { collisionRecoilPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepCollisionRecoil,type CollisionRecoilParams,type CollisionRecoilState } from './engine.js';
 import { collisionDiagram,collisionForceVectors,collisionInitialView,fitCollisionViewport,collisionBoundsFit,type CollisionRole } from './diagram.js';
@@ -39,6 +39,49 @@ const depth:TelemetryChannelSpec={key:'penetrationDist',label:'实际穿行深�
 const vx1:TelemetryChannelSpec={key:'vx1',label:'物体1 x速度',unit:'m/s',color:'#38bdf8'};
 const vx2:TelemetryChannelSpec={key:'vx2',label:'物体2 x速度',unit:'m/s',color:'#f472b6'};
 const all=[px,py,ek,heat,relPos,relSpeed,cm,depth,vx1,vx2];
+
+/** Print-only worksheet for the nine exact stock lessons. World-space bodies,
+ * contact history, centers and velocity/force vectors remain unchanged.
+ * Momentum is a separate free-vector construction with one common scale. */
+function collisionNativeWorksheet(s:CollisionRecoilState,p:CollisionRecoilParams,opts?:DiagramExportOptions){
+  const d=collisionDiagram(s,p,opts),stock=collisionRecoilPresets.find(spec=>Object.entries(spec.params).every(([key,value])=>p[key as keyof CollisionRecoilParams]===value));
+  if(!stock)return {width:960,height:600,viewBox:d.bounds,title:'实际几何与动量矢量图',primitives:d.items.map(i=>i.primitive)};
+  const primitives:DiagramPrimitive[]=d.items.filter(i=>i.layer!=='momentumTriangle').map(({primitive:q})=>q.kind==='text'?{...q,svgFontSize:18}:q);
+  const b={...d.bounds},span=Math.max(1,b.maxX-b.minX,b.maxY-b.minY),row=span*.057,mid=(b.minX+b.maxX)/2;
+  const {origin:O,joint:P,end:S}=d.momentum;
+  const u={x:P.x-O.x,y:P.y-O.y},w={x:S.x-P.x,y:S.y-P.y};
+  const collinear=Math.abs(u.x*w.y-u.y*w.x)<=1e-11*Math.max(1,Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y));
+  const text=(x:number,y:number,value:string,size=18)=>{primitives.push({kind:'text',x,y,text:value,align:'middle',svgFontSize:size});b.minX=Math.min(b.minX,x);b.maxX=Math.max(b.maxX,x);b.minY=Math.min(b.minY,y);b.maxY=Math.max(b.maxY,y);};
+  const arrow=(x1:number,y1:number,x2:number,y2:number,label:string,dashed=false)=>{if(Math.hypot(x2-x1,y2-y1)>1e-11){primitives.push({kind:'arrow',x1,y1,x2,y2,dashed});b.minX=Math.min(b.minX,x1,x2);b.maxX=Math.max(b.maxX,x1,x2);b.minY=Math.min(b.minY,y1,y2);b.maxY=Math.max(b.maxY,y1,y2);return true;}return false;};
+  const centroid={x:(O.x+P.x+S.x)/3,y:(O.y+P.y+S.y)/3};
+  const outside=(a:{x:number;y:number},z:{x:number;y:number},label:string,side:number)=>{
+    const x=(a.x+z.x)/2,y=(a.y+z.y)/2,dx=z.x-a.x,dy=z.y-a.y,n=Math.hypot(dx,dy);
+    if(n<1e-11)return;
+    if(collinear){text(x,y+side*.6*row,label,19);return;}
+    const nx=-dy/n,ny=dx/n,sign=(x-centroid.x)*nx+(y-centroid.y)*ny>=0?1:-1;
+    text(x+sign*nx*.52*row,y+sign*ny*.52*row,label,19);
+  };
+  if(arrow(O.x,O.y,P.x,P.y,'p₁'))outside(O,P,'p₁',-1);
+  if(arrow(P.x,P.y,S.x,S.y,'p₂'))outside(P,S,'p₂',1);
+  // In collinear cases a dashed translated copy avoids painting the
+  // resultant over the component arrows; its direction and length are exact.
+  const shift=collinear?1.45*row:0;
+  if(arrow(O.x,O.y+shift,S.x,S.y+shift,'p总',true)){
+    if(collinear)text((O.x+S.x)/2,(O.y+S.y)/2+shift+.5*row,'p总（平移）',19);
+    else outside(O,S,'p总',1);
+  }else{primitives.push({kind:'circle',cx:O.x,cy:O.y+1.45*row,r:.045,fill:true});text(O.x,O.y+2*row,'p总 = 0',19);}
+  const top=b.maxY,bottom=b.minY;
+  text(mid,top+2.45*row,stock.name,25);
+  text(mid,top+1.2*row,'动量矢量 · 地面惯性系 · 分量与合量同一标尺',20);
+  const o=computeObservables(s,p),fmt=(v:number)=>Math.abs(v)<1e-10?'0':Number(v.toPrecision(5)).toString();
+  text(mid,bottom-.8*row,'t='+s.t.toFixed(5)+' s   ·   m₁='+fmt(p.mass1)+' kg   ·   m₂='+fmt(p.mass2)+' kg',20);
+  text(mid,bottom-1.9*row,'p₁=('+fmt(o.px1!)+', '+fmt(o.py1!)+')   ·   p₂=('+fmt(o.px2!)+', '+fmt(o.py2!)+') kg·m/s',20);
+  text(mid,bottom-3*row,'p总=('+fmt(o.px!)+', '+fmt(o.py!)+') kg·m/s   ·   K='+fmt(o.ek!)+' J',20);
+  text(mid,bottom-4.1*row,p.mode==='boat-recoil'?'x_cm='+fmt(o.xCm!)+' m   ·   内部驱动：机械动能不守恒':p.mode==='bullet-block'?'d='+fmt(s.penetrationDist)+' m   ·   Q=f d='+fmt(s.heatLostJ)+' J':'Q='+fmt(s.heatLostJ)+' J   ·   '+(s.impact?'Jₙ='+fmt(s.impact.impulse)+' N·s':'尚无碰撞冲量'),20);
+  b.minX-=.045*span;b.maxX+=.045*span;b.minY-=.55*row;b.maxY+=.65*row;
+  return {width:960,height:760,viewBox:b,title:'实际几何与动量矢量图',primitives};
+}
+
 export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<CollisionRecoilParams,CollisionRecoilState>({
   meta:{id:'mech-collision-recoil',title:'碰撞、斜碰与反冲动量模型 (M09)',textbookRef:'人教版 选择性必修一 第一章',curriculumTags:['物理观念','科学思维','科学探究'],difficulty:'压轴专题',version:'2.0.0'},
   defaultView:{minScale:.00001,scale:(p,v)=>collisionInitialView(createInitialState(p),p,v).scale,offsetRatioX:(p,v)=>collisionInitialView(createInitialState(p),p,v).offsetRatioX,offsetRatioY:(p,v)=>collisionInitialView(createInitialState(p),p,v).offsetRatioY},
@@ -51,7 +94,7 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
   referenceFrames:[{id:'cm',label:'质心平移参考系',description:'真实二维质心平移；动量矢量图仍标明地面惯性系。',getOrigin:(s,p)=>({x:(p.mass1*s.x1+p.mass2*s.x2)/(p.mass1+p.mass2),y:(p.mass1*s.y1+p.mass2*s.y2)/(p.mass1+p.mass2)}),getVelocity:(s,p)=>({x:s.pInitX/(p.mass1+p.mass2),y:s.pInitY/(p.mass1+p.mass2)})}],
   getControlHandles:(s,p)=>p.mode==='collision-2d-oblique'&&s.t===0?[{id:'impact-b',label:'b='+p.impactParamB.toFixed(2)+'m',position:{x:s.x1,y:s.y1},handleKind:'point',color:'#4ade80',onDrag:wp=>({impactParamB:Number(Math.max(-1.2,Math.min(1.2,wp.y)).toFixed(2))})}]:[],
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-collision-recoil',title:'碰撞与反冲',params}),importScene:dsl=>dsl.params as Partial<CollisionRecoilParams>},
-  exportDiagramIR:(s,p,opts)=>{const d=collisionDiagram(s,p,opts);return {width:960,height:600,viewBox:d.bounds,title:'实际几何与动量矢量图',primitives:d.items.map(i=>i.primitive)};},
+  exportDiagramIR:collisionNativeWorksheet,
   formatFormulas:(s,p)=>{
     const o=computeObservables(s,p);
     const common={id:'momentum',label:'地面系总动量',latex:'\\mathbf p=\\mathbf p_1+\\mathbf p_2',substitutedLatex:'p_x='+o.px!.toFixed(3)+',\\quad p_y='+o.py!.toFixed(3)+'\\,\\mathrm{kg\\cdot m/s}'};
