@@ -1,0 +1,41 @@
+{
+  "schema": "physforge-no-system-cjk-baseline-experiment-v1",
+  "status": "COLD_FONT_NEGATIVE_OBSERVED_OFFLINE_GATE_NOT_PASS",
+  "strict": false,
+  "actionRun": 47227616441,
+  "harness": "a43da1404d2bce4ba70ab6d8e8e18067128c1fc3",
+  "product": "c031350ffbe67957265386a2b4aafe30667e57b3",
+  "root": {
+    "job": 144685980715,
+    "archive": 15785225825,
+    "sha256": "2537f1ccd0948ed52a397fb61c6a00d9805ec647ba7994d1f1d19353184543ec",
+    "distSha256": "12f596d67b1186f0760a2ae194bc37e098db30997bf1da6ac34bb76b952ed788"
+  },
+  "pages": {
+    "job": 144685980404,
+    "archive": 15784133576,
+    "sha256": "59a7e3a07f1dcf6a1edf4e519146170ba18365eceffee082d01851e8f81be3c6",
+    "distSha256": "5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e"
+  },
+  "coldOriginals": {
+    "page": [
+      "1280x720",
+      "2ca1f657d1270f9f50131b82e087ac2573d2927f15590c6e180418cf38aadadf"
+    ],
+    "canvas": [
+      "944x582",
+      "36d2f37455e203e8629973f618e80aded5aed34f7d988c3f1a8281e0586dd431"
+    ],
+    "review": "Two bases report identical original hashes; inspected original has missing Chinese glyph boxes in both DOM and Canvas, while math and mechanics remain visible.",
+    "systemHanMapped": "0/16 checked codepoints"
+  },
+  "offline": {
+    "freshBrowser": true,
+    "originStopped": true,
+    "documentCdpFromServiceWorker": true,
+    "navigatorOnlineUnexpectedlyTrue": true,
+    "offlineFrameCaptured": false,
+    "blockingGatePreserved": true
+  },
+  "limits": "Negative control only. Product served with no approved embedded font, not a proof of positive remediation, standalone delivery, external display, or strict model qualification."
+}

@@ -1,7 +1,8 @@
+import { layoutB1EventCallouts } from './eventCallouts.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { magneticStoryDecks } from './storyDecks.js';
 import { backgroundSymbolVisible, electricMarkBounds, magneticMarkBounds } from './backgroundSymbolOcclusion.js';
-import { defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type Viewport, createWorldMapper } from '@physforge/sim-sdk';
+import { defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type Viewport, createWorldMapper, classroomMarkScale } from '@physforge/sim-sdk';
 import {
   checkInvariants,
   computeLarmorCircleForTrack,
@@ -853,6 +854,7 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     }
 
     // 5. 临界出入界钉点
+    if(!activeLayers.has('eventPins')&&'dataset' in ctx.canvas)delete ctx.canvas.dataset.b1EventCallouts;
     if (activeLayers.has('eventPins')) {
       // Each track carries its own solver-reported entry/exit point; primary event labels remain below.
       for(const track of state.particles){
@@ -863,19 +865,44 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
           ctx.beginPath();ctx.arc(p.sx,p.sy,exit?7:5,0,Math.PI*2);ctx.stroke();ctx.restore();
         }
       }
-      for (const ev of state.events) {
-        if (!ev.position) continue;
-        const s = toScreen(ev.position.x, ev.position.y);
+      const events=state.events.flatMap(ev=>{
+        if(!ev.position)return [];
+        const p=toScreen(ev.position.x,ev.position.y);
+        return [{text:ev.label,anchor:{x:p.sx,y:p.sy}}];
+      });
+      if(events.length===0){
+        if('dataset' in ctx.canvas)delete ctx.canvas.dataset.b1EventCallouts;
+      }else{
+        const color=paper?'#78350f':'#fde68a',fill=paper?'#fffbeb':'#2b2119';
+        const fontSize=Math.round(13*classroomMarkScale(viewport.width,viewport.height));
         ctx.save();
-        ctx.fillStyle = paper?'#92400e':'#fbbf24';
-        ctx.strokeStyle = paper?'#ffffff':'#0f172a';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(s.sx, s.sy, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.font = 'bold 13px system-ui, sans-serif';
-        ctx.fillText(ev.label, s.sx + 9, s.sy - 8);
+        ctx.font=`700 ${fontSize}px system-ui, sans-serif`;
+        ctx.textAlign='left';ctx.textBaseline='middle';
+        const onScreen=(p:{x:number;y:number})=>{const s=toScreen(p.x,p.y);return {x:s.sx,y:s.sy};};
+        const pins=state.particles.flatMap(track=>[track.state.position,
+          ...(track.entryPoint?[track.entryPoint]:[]),...(track.exitPoint?[track.exitPoint]:[])]).map(onScreen);
+        const traces=activeLayers.has('trajectory')?state.particles.map(track=>track.trail.map(onScreen)):[];
+        const lane={left:8,right:Math.min(viewport.width-8,Math.max(
+          ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width)+24),
+          top:viewport.height-124,bottom:viewport.height-71};
+        const labels=events.map(e=>({...e,width:Math.ceil(ctx.measureText(e.text).width)+16}));
+        const callouts=layoutB1EventCallouts(labels,traces,[...pins,...events.map(e=>e.anchor)],
+          [...viewport.backgroundSymbolOcclusions??[],lane],viewport.width,viewport.height,fontSize+10);
+        for(const {text,anchor,box,stemEnd} of callouts){
+          ctx.lineWidth=1;ctx.strokeStyle=color;
+          ctx.beginPath();ctx.moveTo(anchor.x,anchor.y);ctx.lineTo(stemEnd.x,stemEnd.y);ctx.stroke();
+          ctx.fillStyle=fill;
+          ctx.fillRect(box.left,box.top,box.right-box.left,box.bottom-box.top);
+          ctx.strokeRect(box.left,box.top,box.right-box.left,box.bottom-box.top);
+          ctx.fillStyle=color;
+          ctx.fillText(text,box.left+8,(box.top+box.bottom)/2);
+        }
+        // The physical event marker always remains the original solver location.
+        for(const {anchor} of events){
+          ctx.strokeStyle=paper?'#fff':'#0f172a';ctx.fillStyle=color;ctx.lineWidth=2;
+          ctx.beginPath();ctx.arc(anchor.x,anchor.y,6,0,Math.PI*2);ctx.fill();ctx.stroke();
+        }
+        if('dataset' in ctx.canvas)ctx.canvas.dataset.b1EventCallouts=JSON.stringify({pins:events.map(e=>e.anchor),callouts});
         ctx.restore();
       }
     }

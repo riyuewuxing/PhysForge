@@ -1,0 +1,27 @@
+{
+  "status": "FOCUSED_S04_FIRST_PERIOD_PROGRADE_ORACLE_PASS_VISUAL_PENDING",
+  "strict": false,
+  "run": 46929339903,
+  "job": 143633781673,
+  "artifact": 15634405448,
+  "exactDist": "4e162163e5795369091c52d694781bf72ba5bb23a5c5cad43c41381fd92ff9e9",
+  "reportSha256": "abc1d9260cf24db0d9bbeec4beeb552fdc4ce1a0a3348e1f95ccec1fb36e9f93",
+  "source": "2539b1da23b061f1fe024266c958a5d56309767d",
+  "lineage": "Exact same S04 engine, presets, spec and engine test blobs as recorded in paired flyby oracle, renderer labels later changed.",
+  "timeTU": {
+    "lastAbsent": 6.258333333331701,
+    "firstHeld": 6.291666666665013,
+    "firstReferencePeriod": 6.283185307179586,
+    "laterIndependentCurrentAt": 6.458333333331528
+  },
+  "physics": {
+    "finiteStartSpeed": 1.06,
+    "referencePhaseOffset": 0.08,
+    "analyticalProgradePhaseLag1Period": 1.4450309994061596,
+    "heldNativeLag1Period": 1.4450313737251257,
+    "actualLaterCurrentLag": 1.462766103417354,
+    "sameHeldCount": 6,
+    "method": "Kepler equation from periapsis, mean motion a^(-3/2), a=(2-v²)^(-1), e=v²−1. Independently compare target unwrapped phase T+0.08 minus chaser true angle. Verified four original hashes and actual held-field bracket."
+  },
+  "limits": "One named prograde case; no retrograde browser proof or raw-angle pair at the exact instant; not whole S04 or strict visual. Exclude startup flyby row from rendezvous trace."
+}

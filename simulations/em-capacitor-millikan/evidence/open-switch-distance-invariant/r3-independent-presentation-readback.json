@@ -1,0 +1,448 @@
+{
+  "schema": "physforge-native-evidence-readback/v1",
+  "status": "STOPPED_SCOPED_NOT_STRICT",
+  "model": "em-capacitor-millikan",
+  "preset": "open-switch-distance-invariant",
+  "canonicalBaseline": "0878d2027268ed48af62b5ac67c501d8a53dea0e",
+  "production": "626fae7b46bcbc849bffca1af70d1a996a480f3c",
+  "proofCommit": "fabced3d1f6d69688dbff433ae7de981ae3b929a",
+  "nativeBrowser": "159.0.8154.6",
+  "build": {
+    "run": 47433185004,
+    "artifact": 15891669894,
+    "bytes": 20623772,
+    "sha256": "a63e6b3a05e242e98ab70582a8642628a699622bfbb3746800266108f1262bf3",
+    "crc": 648,
+    "build": {
+      "source": "626fae7b46bcbc849bffca1af70d1a996a480f3c",
+      "harness": "fabced3d1f6d69688dbff433ae7de981ae3b929a",
+      "run": "47433185004",
+      "files": 647,
+      "indexSha256": "61fc9e9d256648ed487a3205d457a9b5df5a75ddd15c1b6e702fb0900a347ea3",
+      "distSha256": "e77db097757c3ac78ff961fd6921db2931ce69061f1774c947536cd02de79ac1"
+    }
+  },
+  "archive": {
+    "run": 47433185004,
+    "artifact": 15893626864,
+    "bytes": 2032577,
+    "sha256": "eef2482cf048e073e4f755444ce3ab6b0d5072670bfc00e2641dbb303c69f279",
+    "crc": 12,
+    "reportSHA256": "9d163b3c57cac65de9a3d002f3c0132ff5c778eb592ae09b0385d95d444a00f8",
+    "rawPhases": {
+      "4K-projector": "SCOPED_ASSERTED_PENDING_VISUAL",
+      "compact": "SCOPED_ASSERTED_PENDING_VISUAL",
+      "downloaded-print-target-d24": "RED"
+    },
+    "rawWorkflowConclusion": "failure",
+    "redExplanation": "Native R3 archived valid product and print. Historical descendant query inside SVG also selected an unchanged nonphysical <defs> hatch; historical red is retained. Separate exact raw equivalence and live browser bbox readback applies only to the completed print capture; the post-export close was not executed in R3."
+  },
+  "audited4K": {
+    "workbench": {
+      "paintedLabels": [
+        {
+          "text": "280 V",
+          "font": 20,
+          "box": [
+            2899.8218844122075,
+            1057.7256222244823,
+            2958.9859469122075,
+            1071.7256222244823
+          ]
+        },
+        {
+          "text": "上板 φ=280.0 V",
+          "font": 21,
+          "box": [
+            1339.0539669326881,
+            226.315776484321,
+            1487.5598263076881,
+            248.315776484321
+          ]
+        },
+        {
+          "text": "正对 400 cm² · εr=1",
+          "font": 21,
+          "box": [
+            1322.4838985733131,
+            196.315776484321,
+            1504.4575313858131,
+            217.315776484321
+          ]
+        },
+        {
+          "text": "下板 φ=0.0 V",
+          "font": 21,
+          "box": [
+            1350.7331661514381,
+            1671.6884376271023,
+            1475.8806270889381,
+            1693.6884376271023
+          ]
+        },
+        {
+          "text": "Eᵧ=-1.00e+4 V/m",
+          "font": 21,
+          "box": [
+            1334.9734005264381,
+            1704.6884376271023,
+            1493.1540645889381,
+            1724.6884376271023
+          ]
+        },
+        {
+          "text": "d=28 mm",
+          "font": 21,
+          "box": [
+            142.00000007144308,
+            952.0021070557116,
+            229.62890632144308,
+            967.0021070557116
+          ]
+        },
+        {
+          "text": "● P · 112.0 V",
+          "font": 21,
+          "box": [
+            1353.5996212295631,
+            170.315776484321,
+            1475.0141720108131,
+            184.315776484321
+          ]
+        },
+        {
+          "text": "静电计 · 指针示意",
+          "font": 21,
+          "box": [
+            2846.0933687872075,
+            1196.9526835095612,
+            3011.7554781622075,
+            1217.9526835095612
+          ]
+        },
+        {
+          "text": "参考 Q 恒定",
+          "font": 21,
+          "box": [
+            2871.9227144903325,
+            1225.9526835095612,
+            2984.9261324590825,
+            1248.9526835095612
+          ]
+        }
+      ],
+      "plateGlyphCount": 12,
+      "plateWidthPx": 2020.152145181026,
+      "platePairHeightPx": 1407.3726611427812,
+      "physicalWidthOverSafe": 0.6634597956175626,
+      "physicalHeightOverSafe": 0.8305303806616628,
+      "topGlyphRowGapPx": [
+        12,
+        9
+      ],
+      "stageChromeContacts": [],
+      "overlayContacts": [],
+      "labelInkContacts": [],
+      "polarityInkContacts": [],
+      "visible": true,
+      "scale": 1.3726843778409883,
+      "offsetX": -367.98968541106206,
+      "offsetY": -176.98226794428842,
+      "safe": {
+        "left": 30,
+        "right": 3074.875,
+        "top": 28,
+        "bottom": 1722.546875
+      },
+      "canvas": {
+        "x": 97,
+        "y": 116.1875,
+        "w": 3744,
+        "h": 2044,
+        "back": [
+          3744,
+          2044
+        ]
+      }
+    },
+    "fullscreen": {
+      "paintedLabels": [
+        {
+          "text": "280 V",
+          "font": 21,
+          "box": [
+            2691.4497728246088,
+            1126.3112003331808,
+            2754.0220384496088,
+            1142.3112003331808
+          ]
+        },
+        {
+          "text": "上板 φ=280.0 V",
+          "font": 22,
+          "box": [
+            1193.5600800603227,
+            329.56284856134835,
+            1349.4233613103227,
+            353.56284856134835
+          ]
+        },
+        {
+          "text": "正对 400 cm² · εr=1",
+          "font": 22,
+          "box": [
+            1176.1533417790727,
+            297.56284856134835,
+            1367.2685761540727,
+            319.56284856134835
+          ]
+        },
+        {
+          "text": "下板 φ=0.0 V",
+          "font": 22,
+          "box": [
+            1205.7954316228227,
+            1716.6642710294104,
+            1337.1880097478227,
+            1740.6642710294104
+          ]
+        },
+        {
+          "text": "Eᵧ=-1.00e+4 V/m",
+          "font": 22,
+          "box": [
+            1189.1899628728227,
+            1751.6642710294104,
+            1354.1411347478227,
+            1772.6642710294104
+          ]
+        },
+        {
+          "text": "d=28 mm",
+          "font": 22,
+          "box": [
+            46.0000002080244,
+            1026.1135597953794,
+            136.9921877080244,
+            1042.1135597953794
+          ]
+        },
+        {
+          "text": "● P · 112.0 V",
+          "font": 22,
+          "box": [
+            1208.7031464665727,
+            269.56284856134835,
+            1336.2802949040727,
+            284.56284856134835
+          ]
+        },
+        {
+          "text": "静电计 · 指针示意",
+          "font": 22,
+          "box": [
+            2635.2820482152338,
+            1262.2592457471217,
+            2808.8328294652338,
+            1285.2592457471217
+          ]
+        },
+        {
+          "text": "参考 Q 恒定",
+          "font": 22,
+          "box": [
+            2662.3889818089838,
+            1293.2592457471217,
+            2780.7258958714838,
+            1318.2592457471217
+          ]
+        }
+      ],
+      "plateGlyphCount": 12,
+      "plateWidthPx": 1933.6384054565488,
+      "platePairHeightPx": 1347.101422468062,
+      "physicalWidthOverSafe": 0.6612531082144127,
+      "physicalHeightOverSafe": 0.6950539425826828,
+      "topGlyphRowGapPx": [
+        13,
+        10
+      ],
+      "stageChromeContacts": [],
+      "overlayContacts": [],
+      "labelInkContacts": [],
+      "polarityInkContacts": [],
+      "visible": true,
+      "scale": 1.243337452068254,
+      "offsetX": -457.17136525217757,
+      "offsetY": -44.9489402046205,
+      "safe": {
+        "left": 30,
+        "right": 2954.203125,
+        "top": 90,
+        "bottom": 2028.125
+      },
+      "canvas": {
+        "x": 1,
+        "y": 1,
+        "w": 3840,
+        "h": 2160,
+        "back": [
+          3840,
+          2160
+        ]
+      }
+    }
+  },
+  "compactExactOriginalMetrics": {
+    "workbench": "compact-workbench.png",
+    "fullscreen": "compact-fullscreen.png"
+  },
+  "printed": {
+    "oldRawSha256": "3eeff2406be7e6bc7c8d7e5c27be0d2a0c6a1036f0b71e45abb444fd0b7fe0b3",
+    "newRawSha256": "e172dd75e7d4b45e40f95c59e9d0c6dbb1a3c3734e8eac29d16a5d2e6fa85685",
+    "candidateNativeReportSha256": "9d163b3c57cac65de9a3d002f3c0132ff5c778eb592ae09b0385d95d444a00f8",
+    "meaning": "R3 raw workflow remains RED because its historical runner compared 8 descendant line nodes to 7 visible direct-child physical nodes. Here is independent archived exact readback, no rendering or deployment.",
+    "before": {
+      "x": "271.25",
+      "y": "252.498",
+      "text-anchor": "end"
+    },
+    "after": {
+      "x": "285.125",
+      "y": "252.498",
+      "text-anchor": "middle"
+    },
+    "bbox": [
+      264.2908630371094,
+      242.3966064453125,
+      306.12872314453125,
+      255.0233678817749
+    ],
+    "verifiedClearancesSvgViewBoxPx": [
+      13.852863037109387,
+      13.684276855468738,
+      13.430632118225105
+    ],
+    "viewBox": "0 0 820 500",
+    "dot": {
+      "cx": "285.125",
+      "cy": "273.31",
+      "r": "4.856",
+      "fill": "#111827",
+      "stroke": "#111827",
+      "stroke-width": "1.5"
+    },
+    "arrows": [
+      {
+        "x1": "250.438",
+        "y1": "170.746",
+        "x2": "250.438",
+        "y2": "329.254",
+        "stroke": "#111827",
+        "stroke-width": "1.8",
+        "marker-end": "url(#pf-arrow)"
+      },
+      {
+        "x1": "319.813",
+        "y1": "170.746",
+        "x2": "319.813",
+        "y2": "329.254",
+        "stroke": "#111827",
+        "stroke-width": "1.8",
+        "marker-end": "url(#pf-arrow)"
+      },
+      {
+        "x1": "389.188",
+        "y1": "170.746",
+        "x2": "389.188",
+        "y2": "329.254",
+        "stroke": "#111827",
+        "stroke-width": "1.8",
+        "marker-end": "url(#pf-arrow)"
+      },
+      {
+        "x1": "458.563",
+        "y1": "170.746",
+        "x2": "458.563",
+        "y2": "329.254",
+        "stroke": "#111827",
+        "stroke-width": "1.8",
+        "marker-end": "url(#pf-arrow)"
+      },
+      {
+        "x1": "527.938",
+        "y1": "170.746",
+        "x2": "527.938",
+        "y2": "329.254",
+        "stroke": "#111827",
+        "stroke-width": "1.8",
+        "marker-end": "url(#pf-arrow)"
+      }
+    ],
+    "definitionLine": {
+      "x1": "0",
+      "y1": "0",
+      "x2": "0",
+      "y2": "8",
+      "stroke": "#111827",
+      "stroke-width": "0.9",
+      "stroke-opacity": "0.35"
+    },
+    "nativeRawEqualsPreview": true,
+    "completeCanonicalXmlAfterTwoAttributeTransplant": true,
+    "recordedRun": 47433185004
+  },
+  "durableR3": [
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/open-switch-distance-invariant/r3-4k-projector-workbench.png",
+      "sha": "02c34f97c21869bef51a2f119afa7cd29cc44676",
+      "type": "blob",
+      "mode": "100644",
+      "from": "4K-projector-workbench.png",
+      "bytes": 800883,
+      "rawSha": "631417b225975c729b82c24df94a998193b27f0105c30c919f47e8bb638e86d3"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/open-switch-distance-invariant/r3-4k-projector-ordinary-fullscreen.png",
+      "sha": "bd5f4d9b2fc278de628404942472ec3e82c1688e",
+      "type": "blob",
+      "mode": "100644",
+      "from": "4K-projector-fullscreen.png",
+      "bytes": 595778,
+      "rawSha": "5f8013bb3765540b2475082334657ba934c822546781edeffd107618a351db25"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/open-switch-distance-invariant/r3-printed-held-d24.svg",
+      "sha": "1e869cf91572cd794daa8493e514760809d6487a",
+      "type": "blob",
+      "mode": "100644",
+      "from": "open-stock-d24-native-probe-clear.svg",
+      "bytes": 2144,
+      "rawSha": "e172dd75e7d4b45e40f95c59e9d0c6dbb1a3c3734e8eac29d16a5d2e6fa85685"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/open-switch-distance-invariant/r3-printed-held-d24-preview.png",
+      "sha": "97f4fd76702511cdd66318b43830a9fb81e5fad7",
+      "type": "blob",
+      "mode": "100644",
+      "from": "target-d24-printed-probe-preview.png",
+      "bytes": 7424,
+      "rawSha": "a05bde471fc319d2e04533a619e0f2756a85a0f6fc4ef182e5c6ebb2abbbcc3d"
+    },
+    {
+      "path": "simulations/em-capacitor-millikan/evidence/open-switch-distance-invariant/r3-original-native-red-report.json",
+      "sha": "d451d52c8e562adf623b01a657b95e479924d5dc",
+      "type": "blob",
+      "mode": "100644",
+      "from": "report.json",
+      "bytes": 211457,
+      "rawSha": "9d163b3c57cac65de9a3d002f3c0132ff5c778eb592ae09b0385d95d444a00f8"
+    }
+  ],
+  "independentLimits": [
+    "Not a full A–G/strict acceptance.",
+    "Modern full integrated dependency with root separately-owned generated Story fit awaits root disposition.",
+    "No new file build after this high-density/printed changes; exact original file only.",
+    "No new force/play/zoom or non-stock F paths; no physical hardware or field-fringe claims."
+  ]
+}

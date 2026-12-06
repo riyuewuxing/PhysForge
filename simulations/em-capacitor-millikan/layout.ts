@@ -1,30 +1,45 @@
-import {createWorldMapper,type Viewport} from '@physforge/sim-sdk';
+import {classroomMarkScale,createWorldMapper,type Viewport} from '@physforge/sim-sdk';
 import {capacitorGeometry,computeCapacitorMetrics,createInitialState,type CapacitorMillikanParams,type CapacitorMillikanState} from './engine.js';
+import {capacitorMillikanPresets} from './presets.js';
 export interface CapSafeRect {left:number;right:number;top:number;bottom:number}
 export interface CapBox extends CapSafeRect {id:string}
 export interface CapLabel {id:string;x:number;y:number;text:string;role:'ink'|'muted'|'rose'|'gold'|'green';font:string}
 type Measure=(text:string,font:string)=>number;
-const FONT='13px sans-serif',BOLD='bold 13px sans-serif';
-export const estimateCapLabel:Measure=(text)=>Array.from(text).reduce((w,c)=>w+(c.codePointAt(0)!>255?13:8),0);
+const distanceStudyPreset=capacitorMillikanPresets.find(x=>x.id==='open-switch-distance-invariant')!.params;
+const closedVoltageStudyPreset=capacitorMillikanPresets.find(x=>x.id==='closed-switch-const-u')!.params;
+const comparisonKeys=['switchMode','groundMode','sourceVoltageU0','refDistanceMm','refAreaRatioS','refDielectricEr',
+  'areaRatioS','dielectricEr','probeFracP','oilDropEnabled'] as const;
+export const isOpenDistanceStudy=(p:CapacitorMillikanParams)=>comparisonKeys.every(k=>p[k]===distanceStudyPreset[k]);
+// The stock constant-voltage distance comparison also keeps all reference/geometry inputs except d fixed.
+export const isClosedVoltageStudy=(p:CapacitorMillikanParams)=>comparisonKeys.every(k=>p[k]===closedVoltageStudyPreset[k]);
+export const estimateCapLabel:Measure=(text,font)=>Array.from(text).reduce((w,c)=>w+(c.codePointAt(0)!>255?13:8),0)
+  *((Number(font.match(/([0-9]+)px/)?.[1])||13)/13);
 const allLayers=new Set(['plates','oilDrop','electrometer']);
 export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanParams,v:Viewport,layers:ReadonlySet<string>,measure:Measure=estimateCapLabel){
   const m=computeCapacitorMetrics(p),g=capacitorGeometry(p),d=g.halfD,mapper=createWorldMapper(v);
   const px=mapper.toX,py=mapper.toY,top=py(d),bottom=py(-d),plateHeight=Math.max(7,mapper.len(.065));
+  // A large classroom view has spare physical space for readable text.
+  // Do not change the already verified desktop span or the unrelated experiments.
+  const boost=(isOpenDistanceStudy(p)||isClosedVoltageStudy(p))?Math.max(0,Math.min(9,Math.round(30*(classroomMarkScale(v.width,v.height)-1.26)))):0;
+  const FONT=(13+boost)+'px sans-serif',BOLD='bold '+FONT;
+  const glyphFont='bold '+(12+boost)+'px sans-serif',meterValueFont='bold '+(12+boost)+'px monospace';
+  const labelHalfHeight=9+Math.ceil(boost*.6),firstRow=15+Math.ceil(boost/2);
+  const rowSpacing=Math.max(21+boost,2*labelHalfHeight+2);
   const r=Math.max(27,mapper.len(.34)),meter={x:Math.max(px(g.topRight+.75),px(g.topRight)+r+24),y:py(0),r};
   const labels:CapLabel[]=[],boxes:CapBox[]=[];
   const box=(id:string,left:number,right:number,top:number,bottom:number)=>boxes.push({id,left,right,top,bottom});
   const label=(id:string,x:number,y:number,text:string,role:CapLabel['role']='ink',font=FONT)=>{
     labels.push({id,x,y,text,role,font});
-    const w=measure(text,font)+6;box(id,x-w/2,x+w/2,y-9,y+9);
+    const w=measure(text,font)+6;box(id,x-w/2,x+w/2,y-labelHalfHeight,y+labelHalfHeight);
   };
   const center=px((g.topLeft+g.topRight)/2);
   if(layers.has('plates')){
     box('top-plate',px(g.topLeft)-2,px(g.topRight)+2,top-plateHeight-2,top+2);
     box('bottom-plate',px(-1.5)-2,px(1.5)+2,bottom-2,bottom+plateHeight+2);
-    label('top-potential',center,top-plateHeight-15,'上板 φ='+m.phiTopV.toFixed(1)+' V','ink',BOLD);
-    label('overlap',center,top-plateHeight-36,'正对 '+(m.area*1e4).toFixed(0)+' cm² · εr='+p.dielectricEr,'muted');
-    label('bottom-potential',px(0),bottom+plateHeight+15,'下板 φ='+m.phiBottomV.toFixed(1)+' V'+(p.groundMode==='none'?' · 中面零势':''),'ink',BOLD);
-    label('field-label',px(0),bottom+plateHeight+36,m.fieldEy===0?'Eᵧ=0':'Eᵧ='+m.fieldEy.toExponential(2)+' V/m','green');
+    label('top-potential',center,top-plateHeight-firstRow,'上板 φ='+m.phiTopV.toFixed(1)+' V','ink',BOLD);
+    label('overlap',center,top-plateHeight-firstRow-rowSpacing,'正对 '+(m.area*1e4).toFixed(0)+' cm² · εr='+p.dielectricEr,'muted');
+    label('bottom-potential',px(0),bottom+plateHeight+firstRow,'下板 φ='+m.phiBottomV.toFixed(1)+' V'+(p.groundMode==='none'?' · 中面零势':''),'ink',BOLD);
+    label('field-label',px(0),bottom+plateHeight+firstRow+rowSpacing,m.fieldEy===0?'Eᵧ=0':'Eᵧ='+m.fieldEy.toExponential(2)+' V/m','green');
     const gap='d='+p.distanceMm+' mm';
     label('gap',px(-1.74)-measure(gap,FONT)/2-12,(top+bottom)/2,gap,'muted');
     box('gap-line',px(-1.80),px(-1.68),top,bottom);
@@ -36,10 +51,10 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
   const probe={x:px(g.probeX),y:py(-d+2*d*p.probeFracP)},drop={x:px(g.dropX),y:py(-d+2*d*s.dropYFrac)};
   if(layers.has('oilDrop')){
     box('probe-dot',probe.x-5,probe.x+5,probe.y-5,probe.y+5);
-    label('probe',center,top-plateHeight-57,'● P · '+m.phiPV.toFixed(1)+' V','rose',BOLD);
+    label('probe',center,top-plateHeight-firstRow-2*rowSpacing,'● P · '+m.phiPV.toFixed(1)+' V','rose',BOLD);
     if(p.oilDropEnabled){
       const r=Math.max(5,mapper.len(.045));box('drop-dot',drop.x-r,drop.x+r,drop.y-r,drop.y+r);
-      label('drop',px(0),bottom+plateHeight+57,s.terminal?'● 油滴 · 触板停止':'● 油滴 q=−'+Math.round(p.dropChargeSteps)+'e','gold',BOLD);
+      label('drop',px(0),bottom+plateHeight+firstRow+2*rowSpacing,s.terminal?'● 油滴 · 触板停止':'● 油滴 q=−'+Math.round(p.dropChargeSteps)+'e','gold',BOLD);
     }
   }
   if(layers.has('electrometer')){
@@ -47,10 +62,10 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
     const right=Math.max(px(g.topRight),...boxes.map(b=>b.right));
     meter.x=Math.max(meter.x,right+Math.max(r+2,meterLabelHalf)+12);
     box('meter',meter.x-r-2,meter.x+r+2,meter.y-r-2,meter.y+r+2);
-    label('meter-title',meter.x,meter.y+r+15,'静电计 · 指针示意','muted');
-    label('mode',meter.x,meter.y+r+36,p.switchMode==='open-const-q'?'参考 Q 恒定':'电源 U 恒定','gold',BOLD);
+    label('meter-title',meter.x,meter.y+r+firstRow,'静电计 · 指针示意','muted');
+    label('mode',meter.x,meter.y+r+firstRow+rowSpacing,p.switchMode==='open-const-q'?'参考 Q 恒定':'电源 U 恒定','gold',BOLD);
   }
-  return {labels,boxes,meter,probe,drop,plateHeight};
+  return {labels,boxes,meter,probe,drop,plateHeight,glyphFont,meterValueFont,glyphOffset:8+Math.ceil(boost/2)};
 }
 export function capacitorContentBounds(layout:ReturnType<typeof capacitorLayout>):CapSafeRect{
   return {left:Math.min(...layout.boxes.map(b=>b.left))-10,right:Math.max(...layout.boxes.map(b=>b.right))+10,

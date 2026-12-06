@@ -1,0 +1,1567 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47057569600/artifacts/15694189901",
+  "archiveSha256": "550181ba64fae71de3cbcbed5eb39a3f86914e6006bb2a218f3748ab38cd8798",
+  "reportSha256": "ea9feb580c35c3f4c1c12ff1c9bd0a2fbd8cdaef7a432f14fe61f8d02caa1d52",
+  "scope": "18 Chromium composition samples, three 2D fullscreen presets, two palettes; not full timeline, 3D or physical projector qualification",
+  "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.36",
+  "rows": [
+    {
+      "id": "halfspace-rotating-circles",
+      "width": 1024,
+      "height": 768,
+      "theme": "chalkboard",
+      "png": "halfspace-rotating-circles-1024x768-chalkboard.png",
+      "sha256": "7fd092ca49fa70fe841ce72f8a1aa5ab5dac89d648c913b26cc1aa56dfbb38d6",
+      "metrics": {
+        "width": 1024,
+        "height": 768,
+        "t": 0.912499999999998,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "top": 23,
+            "right": 999,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 265.609375,
+            "top": 689,
+            "right": 756.390625,
+            "bottom": 743
+          }
+        ],
+        "pins": [
+          {
+            "x": 371,
+            "y": 319.8761026365619
+          },
+          {
+            "x": 370.9999999848886,
+            "y": 536.6181962263997
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 371,
+              "y": 319.8761026365619
+            },
+            "width": 95,
+            "box": {
+              "left": 263,
+              "right": 358,
+              "top": 308.3761026365619,
+              "bottom": 331.3761026365619
+            },
+            "stemEnd": {
+              "x": 358,
+              "y": 319.8761026365619
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 370.9999999848886,
+              "y": 536.6181962263997
+            },
+            "width": 95,
+            "box": {
+              "left": 262.9999999848886,
+              "right": 357.9999999848886,
+              "top": 500.61819622639973,
+              "bottom": 523.6181962263997
+            },
+            "stemEnd": {
+              "x": 357.9999999848886,
+              "y": 523.6181962263997
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "circle-scaling-circles",
+      "width": 1024,
+      "height": 768,
+      "theme": "chalkboard",
+      "png": "circle-scaling-circles-1024x768-chalkboard.png",
+      "sha256": "66a7fa26b1a7437a1548e78ef49ed3b3febe2fa50b5934174df85ed6c535585a",
+      "metrics": {
+        "width": 1024,
+        "height": 768,
+        "t": 1.2791666666666635,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "top": 23,
+            "right": 999,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 265.609375,
+            "top": 689,
+            "right": 756.390625,
+            "bottom": 743
+          }
+        ],
+        "pins": [
+          {
+            "x": 318.33477322250246,
+            "y": 286.8358531317493
+          },
+          {
+            "x": 365.4259431511999,
+            "y": 387.745502992254
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 318.33477322250246,
+              "y": 286.8358531317493
+            },
+            "width": 95,
+            "box": {
+              "left": 270.83477322250246,
+              "right": 365.83477322250246,
+              "top": 250.83585313174927,
+              "bottom": 273.8358531317493
+            },
+            "stemEnd": {
+              "x": 318.33477322250246,
+              "y": 273.8358531317493
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 365.4259431511999,
+              "y": 387.745502992254
+            },
+            "width": 95,
+            "box": {
+              "left": 257.4259431511999,
+              "right": 352.4259431511999,
+              "top": 351.745502992254,
+              "bottom": 374.745502992254
+            },
+            "stemEnd": {
+              "x": 352.4259431511999,
+              "y": 374.745502992254
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "misconception-lorentz-work",
+      "width": 1024,
+      "height": 768,
+      "theme": "chalkboard",
+      "png": "misconception-lorentz-work-1024x768-chalkboard.png",
+      "sha256": "a2e0fef10afe174536cee5c8cd96655abdd413c41b7bc7f03e6f3f18328d48ad",
+      "metrics": {
+        "width": 1024,
+        "height": 768,
+        "t": 1.129166666666664,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "top": 23,
+            "right": 999,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 265.609375,
+            "top": 689,
+            "right": 756.390625,
+            "bottom": 743
+          }
+        ],
+        "pins": [
+          {
+            "x": 261.22033899267126,
+            "y": 368.61810416865023
+          },
+          {
+            "x": 418.5467983295021,
+            "y": 585.6440678140993
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 261.22033899267126,
+              "y": 368.61810416865023
+            },
+            "width": 95,
+            "box": {
+              "left": 213.72033899267126,
+              "right": 308.72033899267126,
+              "top": 332.61810416865023,
+              "bottom": 355.61810416865023
+            },
+            "stemEnd": {
+              "x": 261.22033899267126,
+              "y": 355.61810416865023
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 418.5467983295021,
+              "y": 585.6440678140993
+            },
+            "width": 95,
+            "box": {
+              "left": 431.5467983295021,
+              "right": 526.546798329502,
+              "top": 574.1440678140993,
+              "bottom": 597.1440678140993
+            },
+            "stemEnd": {
+              "x": 431.5467983295021,
+              "y": 585.6440678140993
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "halfspace-rotating-circles",
+      "width": 1024,
+      "height": 768,
+      "theme": "projector",
+      "png": "halfspace-rotating-circles-1024x768-projector.png",
+      "sha256": "842af1c9350b3bfcb3b45a2f0b7b15128a068386e413c85c4e65f6b2fe34e389",
+      "metrics": {
+        "width": 1024,
+        "height": 768,
+        "t": 0.912499999999998,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "top": 23,
+            "right": 999,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 265.609375,
+            "top": 689,
+            "right": 756.390625,
+            "bottom": 743
+          }
+        ],
+        "pins": [
+          {
+            "x": 371,
+            "y": 319.8761026365619
+          },
+          {
+            "x": 370.9999999848886,
+            "y": 536.6181962263997
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 371,
+              "y": 319.8761026365619
+            },
+            "width": 95,
+            "box": {
+              "left": 263,
+              "right": 358,
+              "top": 308.3761026365619,
+              "bottom": 331.3761026365619
+            },
+            "stemEnd": {
+              "x": 358,
+              "y": 319.8761026365619
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 370.9999999848886,
+              "y": 536.6181962263997
+            },
+            "width": 95,
+            "box": {
+              "left": 262.9999999848886,
+              "right": 357.9999999848886,
+              "top": 500.61819622639973,
+              "bottom": 523.6181962263997
+            },
+            "stemEnd": {
+              "x": 357.9999999848886,
+              "y": 523.6181962263997
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "circle-scaling-circles",
+      "width": 1024,
+      "height": 768,
+      "theme": "projector",
+      "png": "circle-scaling-circles-1024x768-projector.png",
+      "sha256": "d5df3faa6f863bff92d57c046a3d2408e6fd947568d2f8ed25382b6099a65c4e",
+      "metrics": {
+        "width": 1024,
+        "height": 768,
+        "t": 1.2791666666666635,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "top": 23,
+            "right": 999,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 265.609375,
+            "top": 689,
+            "right": 756.390625,
+            "bottom": 743
+          }
+        ],
+        "pins": [
+          {
+            "x": 318.33477322250246,
+            "y": 286.8358531317492
+          },
+          {
+            "x": 365.42594315119993,
+            "y": 387.7455029922539
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 318.33477322250246,
+              "y": 286.8358531317492
+            },
+            "width": 95,
+            "box": {
+              "left": 270.83477322250246,
+              "right": 365.83477322250246,
+              "top": 250.83585313174922,
+              "bottom": 273.8358531317492
+            },
+            "stemEnd": {
+              "x": 318.33477322250246,
+              "y": 273.8358531317492
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 365.42594315119993,
+              "y": 387.7455029922539
+            },
+            "width": 95,
+            "box": {
+              "left": 257.42594315119993,
+              "right": 352.42594315119993,
+              "top": 351.7455029922539,
+              "bottom": 374.7455029922539
+            },
+            "stemEnd": {
+              "x": 352.42594315119993,
+              "y": 374.7455029922539
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "misconception-lorentz-work",
+      "width": 1024,
+      "height": 768,
+      "theme": "projector",
+      "png": "misconception-lorentz-work-1024x768-projector.png",
+      "sha256": "41f772f7af713f2c757a1d80980fc7de4ec350b11a81dcb367063779440224d0",
+      "metrics": {
+        "width": 1024,
+        "height": 768,
+        "t": 1.129166666666664,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 679,
+            "top": 23,
+            "right": 999,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 265.609375,
+            "top": 689,
+            "right": 756.390625,
+            "bottom": 743
+          }
+        ],
+        "pins": [
+          {
+            "x": 261.22033899267126,
+            "y": 368.61810416865023
+          },
+          {
+            "x": 418.5467983295021,
+            "y": 585.6440678140993
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 261.22033899267126,
+              "y": 368.61810416865023
+            },
+            "width": 95,
+            "box": {
+              "left": 213.72033899267126,
+              "right": 308.72033899267126,
+              "top": 332.61810416865023,
+              "bottom": 355.61810416865023
+            },
+            "stemEnd": {
+              "x": 261.22033899267126,
+              "y": 355.61810416865023
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 418.5467983295021,
+              "y": 585.6440678140993
+            },
+            "width": 95,
+            "box": {
+              "left": 431.5467983295021,
+              "right": 526.546798329502,
+              "top": 574.1440678140993,
+              "bottom": 597.1440678140993
+            },
+            "stemEnd": {
+              "x": 431.5467983295021,
+              "y": 585.6440678140993
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "halfspace-rotating-circles",
+      "width": 1440,
+      "height": 900,
+      "theme": "chalkboard",
+      "png": "halfspace-rotating-circles-1440x900-chalkboard.png",
+      "sha256": "f44763f21cc3cff2be438cb0931580af7b6ef341be1ca9dfb044fbee3add668c",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "t": 0.912499999999998,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 1095,
+            "top": 23,
+            "right": 1415,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 473.609375,
+            "top": 821,
+            "right": 964.390625,
+            "bottom": 875
+          }
+        ],
+        "pins": [
+          {
+            "x": 579.0000000000001,
+            "y": 370.51320017204654
+          },
+          {
+            "x": 578.999999980962,
+            "y": 643.5741054820785
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 579.0000000000001,
+              "y": 370.51320017204654
+            },
+            "width": 95,
+            "box": {
+              "left": 471.0000000000001,
+              "right": 566.0000000000001,
+              "top": 359.01320017204654,
+              "bottom": 382.01320017204654
+            },
+            "stemEnd": {
+              "x": 566.0000000000001,
+              "y": 370.51320017204654
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 578.999999980962,
+              "y": 643.5741054820785
+            },
+            "width": 95,
+            "box": {
+              "left": 470.999999980962,
+              "right": 565.999999980962,
+              "top": 607.5741054820785,
+              "bottom": 630.5741054820785
+            },
+            "stemEnd": {
+              "x": 565.999999980962,
+              "y": 630.5741054820785
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "circle-scaling-circles",
+      "width": 1440,
+      "height": 900,
+      "theme": "chalkboard",
+      "png": "circle-scaling-circles-1440x900-chalkboard.png",
+      "sha256": "f723c93a458b2701078f3fa7a73b64ddb212c8e8f1ca3fa2cb9d3e3308b4bded",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "t": 1.2791666666666635,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 1095,
+            "top": 23,
+            "right": 1415,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 473.609375,
+            "top": 821,
+            "right": 964.390625,
+            "bottom": 875
+          }
+        ],
+        "pins": [
+          {
+            "x": 512.6501079968534,
+            "y": 328.887688984881
+          },
+          {
+            "x": 571.97756617474,
+            "y": 456.0179565256743
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 512.6501079968534,
+              "y": 328.887688984881
+            },
+            "width": 95,
+            "box": {
+              "left": 465.1501079968534,
+              "right": 560.1501079968534,
+              "top": 292.887688984881,
+              "bottom": 315.887688984881
+            },
+            "stemEnd": {
+              "x": 512.6501079968534,
+              "y": 315.887688984881
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 571.97756617474,
+              "y": 456.0179565256743
+            },
+            "width": 95,
+            "box": {
+              "left": 463.97756617474,
+              "right": 558.97756617474,
+              "top": 420.0179565256743,
+              "bottom": 443.0179565256743
+            },
+            "stemEnd": {
+              "x": 558.97756617474,
+              "y": 443.0179565256743
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "misconception-lorentz-work",
+      "width": 1440,
+      "height": 900,
+      "theme": "chalkboard",
+      "png": "misconception-lorentz-work-1440x900-chalkboard.png",
+      "sha256": "d5b7f97fa34b56ed52b4dbcedf0cfe46d9936e9a7157f843f785c585adba776c",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "t": 1.129166666666664,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 1095,
+            "top": 23,
+            "right": 1415,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 473.609375,
+            "top": 821,
+            "right": 964.390625,
+            "bottom": 875
+          }
+        ],
+        "pins": [
+          {
+            "x": 440.69491526635755,
+            "y": 431.9204461967247
+          },
+          {
+            "x": 638.9014782103965,
+            "y": 705.3389830728811
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 440.69491526635755,
+              "y": 431.9204461967247
+            },
+            "width": 95,
+            "box": {
+              "left": 393.19491526635755,
+              "right": 488.19491526635755,
+              "top": 395.9204461967247,
+              "bottom": 418.9204461967247
+            },
+            "stemEnd": {
+              "x": 440.69491526635755,
+              "y": 418.9204461967247
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 638.9014782103965,
+              "y": 705.3389830728811
+            },
+            "width": 95,
+            "box": {
+              "left": 530.9014782103965,
+              "right": 625.9014782103965,
+              "top": 669.3389830728811,
+              "bottom": 692.3389830728811
+            },
+            "stemEnd": {
+              "x": 625.9014782103965,
+              "y": 692.3389830728811
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "halfspace-rotating-circles",
+      "width": 1440,
+      "height": 900,
+      "theme": "projector",
+      "png": "halfspace-rotating-circles-1440x900-projector.png",
+      "sha256": "add8ccaeaee3f467b889d6198344dd80bc949ede46fbfb6ffbdb1f40ad154bb6",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "t": 0.912499999999998,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 1095,
+            "top": 23,
+            "right": 1415,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 473.609375,
+            "top": 821,
+            "right": 964.390625,
+            "bottom": 875
+          }
+        ],
+        "pins": [
+          {
+            "x": 579.0000000000001,
+            "y": 370.5132001720465
+          },
+          {
+            "x": 578.999999980962,
+            "y": 643.5741054820784
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 579.0000000000001,
+              "y": 370.5132001720465
+            },
+            "width": 95,
+            "box": {
+              "left": 471.0000000000001,
+              "right": 566.0000000000001,
+              "top": 359.0132001720465,
+              "bottom": 382.0132001720465
+            },
+            "stemEnd": {
+              "x": 566.0000000000001,
+              "y": 370.5132001720465
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 578.999999980962,
+              "y": 643.5741054820784
+            },
+            "width": 95,
+            "box": {
+              "left": 470.999999980962,
+              "right": 565.999999980962,
+              "top": 607.5741054820784,
+              "bottom": 630.5741054820784
+            },
+            "stemEnd": {
+              "x": 565.999999980962,
+              "y": 630.5741054820784
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "circle-scaling-circles",
+      "width": 1440,
+      "height": 900,
+      "theme": "projector",
+      "png": "circle-scaling-circles-1440x900-projector.png",
+      "sha256": "4d120177a34c0a565c9c1ddfdc048c47198683cc378b3daa458256d223208f49",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "t": 1.2791666666666635,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 1095,
+            "top": 23,
+            "right": 1415,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 473.609375,
+            "top": 821,
+            "right": 964.390625,
+            "bottom": 875
+          }
+        ],
+        "pins": [
+          {
+            "x": 512.6501079968534,
+            "y": 328.8876889848809
+          },
+          {
+            "x": 571.97756617474,
+            "y": 456.0179565256742
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 512.6501079968534,
+              "y": 328.8876889848809
+            },
+            "width": 95,
+            "box": {
+              "left": 465.1501079968534,
+              "right": 560.1501079968534,
+              "top": 292.8876889848809,
+              "bottom": 315.8876889848809
+            },
+            "stemEnd": {
+              "x": 512.6501079968534,
+              "y": 315.8876889848809
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 571.97756617474,
+              "y": 456.0179565256742
+            },
+            "width": 95,
+            "box": {
+              "left": 463.97756617474,
+              "right": 558.97756617474,
+              "top": 420.0179565256742,
+              "bottom": 443.0179565256742
+            },
+            "stemEnd": {
+              "x": 558.97756617474,
+              "y": 443.0179565256742
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "misconception-lorentz-work",
+      "width": 1440,
+      "height": 900,
+      "theme": "projector",
+      "png": "misconception-lorentz-work-1440x900-projector.png",
+      "sha256": "5b13ca854245fc8e3ca2fff6611ec97f36afd17a4ff29088501c7ca99fb4b45c",
+      "metrics": {
+        "width": 1440,
+        "height": 900,
+        "t": 1.129166666666664,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 410.09375,
+            "bottom": 75
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 1095,
+            "top": 23,
+            "right": 1415,
+            "bottom": 208.796875
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 473.609375,
+            "top": 821,
+            "right": 964.390625,
+            "bottom": 875
+          }
+        ],
+        "pins": [
+          {
+            "x": 440.69491526635755,
+            "y": 431.9204461967247
+          },
+          {
+            "x": 638.9014782103965,
+            "y": 705.3389830728811
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 440.69491526635755,
+              "y": 431.9204461967247
+            },
+            "width": 95,
+            "box": {
+              "left": 393.19491526635755,
+              "right": 488.19491526635755,
+              "top": 395.9204461967247,
+              "bottom": 418.9204461967247
+            },
+            "stemEnd": {
+              "x": 440.69491526635755,
+              "y": 418.9204461967247
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 638.9014782103965,
+              "y": 705.3389830728811
+            },
+            "width": 95,
+            "box": {
+              "left": 530.9014782103965,
+              "right": 625.9014782103965,
+              "top": 669.3389830728811,
+              "bottom": 692.3389830728811
+            },
+            "stemEnd": {
+              "x": 625.9014782103965,
+              "y": 692.3389830728811
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "halfspace-rotating-circles",
+      "width": 3840,
+      "height": 2160,
+      "theme": "chalkboard",
+      "png": "halfspace-rotating-circles-3840x2160-chalkboard.png",
+      "sha256": "764cbd04e7adbcd216a34280127e214662acf3a4a5765c50a9664e846120063e",
+      "metrics": {
+        "width": 3840,
+        "height": 2160,
+        "t": 0.9166666666666646,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 742,
+            "bottom": 120.65625
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 2970.203125,
+            "top": 23,
+            "right": 3815,
+            "bottom": 335.953125
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 1458.7421875,
+            "top": 2042.125,
+            "right": 2379.2578125,
+            "bottom": 2135
+          }
+        ],
+        "pins": [
+          {
+            "x": 1779,
+            "y": 853.8673130107634
+          },
+          {
+            "x": 1778.9999999434808,
+            "y": 1664.5168756499206
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 1779,
+              "y": 853.8673130107634
+            },
+            "width": 136,
+            "box": {
+              "left": 1630,
+              "right": 1766,
+              "top": 866.8673130107634,
+              "bottom": 896.8673130107634
+            },
+            "stemEnd": {
+              "x": 1766,
+              "y": 866.8673130107634
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 1778.9999999434808,
+              "y": 1664.5168756499206
+            },
+            "width": 136,
+            "box": {
+              "left": 1629.9999999434808,
+              "right": 1765.9999999434808,
+              "top": 1621.5168756499206,
+              "bottom": 1651.5168756499206
+            },
+            "stemEnd": {
+              "x": 1765.9999999434808,
+              "y": 1651.5168756499206
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "circle-scaling-circles",
+      "width": 3840,
+      "height": 2160,
+      "theme": "chalkboard",
+      "png": "circle-scaling-circles-3840x2160-chalkboard.png",
+      "sha256": "1fa88fcfe8d0f7c2ca5f9e7280c7882582daf92ce71d2a4520c7a0df52574810",
+      "metrics": {
+        "width": 3840,
+        "height": 2160,
+        "t": 1.2666666666666635,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 742,
+            "bottom": 120.65625
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 2970.203125,
+            "top": 23,
+            "right": 3815,
+            "bottom": 335.953125
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 1458.7421875,
+            "top": 2042.125,
+            "right": 2379.2578125,
+            "bottom": 2135
+          }
+        ],
+        "pins": [
+          {
+            "x": 1582.0237581156584,
+            "y": 730.2915766738656
+          },
+          {
+            "x": 1758.1521495812592,
+            "y": 1107.709558435596
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 1582.0237581156584,
+              "y": 730.2915766738656
+            },
+            "width": 136,
+            "box": {
+              "left": 1514.0237581156584,
+              "right": 1650.0237581156584,
+              "top": 687.2915766738656,
+              "bottom": 717.2915766738656
+            },
+            "stemEnd": {
+              "x": 1582.0237581156584,
+              "y": 717.2915766738656
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 1758.1521495812592,
+              "y": 1107.709558435596
+            },
+            "width": 136,
+            "box": {
+              "left": 1609.1521495812592,
+              "right": 1745.1521495812592,
+              "top": 1064.709558435596,
+              "bottom": 1094.709558435596
+            },
+            "stemEnd": {
+              "x": 1745.1521495812592,
+              "y": 1094.709558435596
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "misconception-lorentz-work",
+      "width": 3840,
+      "height": 2160,
+      "theme": "chalkboard",
+      "png": "misconception-lorentz-work-3840x2160-chalkboard.png",
+      "sha256": "2f2053e2a2550a5275e1636851aa054d998151aa995bb50893f425e04d1ba244",
+      "metrics": {
+        "width": 3840,
+        "height": 2160,
+        "t": 1.1666666666666639,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 742,
+            "bottom": 120.65625
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 2970.203125,
+            "top": 23,
+            "right": 3815,
+            "bottom": 335.953125
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 1458.7421875,
+            "top": 2042.125,
+            "right": 2379.2578125,
+            "bottom": 2135
+          }
+        ],
+        "pins": [
+          {
+            "x": 1422.2394079537416,
+            "y": 916.7071184123308
+          },
+          {
+            "x": 1933.5170003832025,
+            "y": 1621.9954256370302
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 1422.2394079537416,
+              "y": 916.7071184123308
+            },
+            "width": 136,
+            "box": {
+              "left": 1273.2394079537416,
+              "right": 1409.2394079537416,
+              "top": 873.7071184123308,
+              "bottom": 903.7071184123308
+            },
+            "stemEnd": {
+              "x": 1409.2394079537416,
+              "y": 903.7071184123308
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 1933.5170003832025,
+              "y": 1621.9954256370302
+            },
+            "width": 136,
+            "box": {
+              "left": 1784.5170003832025,
+              "right": 1920.5170003832025,
+              "top": 1578.9954256370302,
+              "bottom": 1608.9954256370302
+            },
+            "stemEnd": {
+              "x": 1920.5170003832025,
+              "y": 1608.9954256370302
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "halfspace-rotating-circles",
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "png": "halfspace-rotating-circles-3840x2160-projector.png",
+      "sha256": "c0f0d7eb435098934c107f6de533a412d8b472c9e4a10ad506697dcaf099e9a8",
+      "metrics": {
+        "width": 3840,
+        "height": 2160,
+        "t": 0.9291666666666646,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 742,
+            "bottom": 120.65625
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 2970.203125,
+            "top": 23,
+            "right": 3815,
+            "bottom": 335.953125
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 1458.7421875,
+            "top": 2042.125,
+            "right": 2379.2578125,
+            "bottom": 2135
+          }
+        ],
+        "pins": [
+          {
+            "x": 1779,
+            "y": 853.8673130107636
+          },
+          {
+            "x": 1778.9999999434808,
+            "y": 1664.5168756499215
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 1779,
+              "y": 853.8673130107636
+            },
+            "width": 136,
+            "box": {
+              "left": 1630,
+              "right": 1766,
+              "top": 866.8673130107636,
+              "bottom": 896.8673130107636
+            },
+            "stemEnd": {
+              "x": 1766,
+              "y": 866.8673130107636
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 1778.9999999434808,
+              "y": 1664.5168756499215
+            },
+            "width": 136,
+            "box": {
+              "left": 1629.9999999434808,
+              "right": 1765.9999999434808,
+              "top": 1621.5168756499215,
+              "bottom": 1651.5168756499215
+            },
+            "stemEnd": {
+              "x": 1765.9999999434808,
+              "y": 1651.5168756499215
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "circle-scaling-circles",
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "png": "circle-scaling-circles-3840x2160-projector.png",
+      "sha256": "e4b0782ed51ffff91e503c61996f41cd01608087a0ce1d72fd3f444b1cb11e20",
+      "metrics": {
+        "width": 3840,
+        "height": 2160,
+        "t": 1.29583333333333,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 742,
+            "bottom": 120.65625
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 2970.203125,
+            "top": 23,
+            "right": 3815,
+            "bottom": 335.953125
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 1458.7421875,
+            "top": 2042.125,
+            "right": 2379.2578125,
+            "bottom": 2135
+          }
+        ],
+        "pins": [
+          {
+            "x": 1582.023758115658,
+            "y": 730.2915766738661
+          },
+          {
+            "x": 1758.152149581259,
+            "y": 1107.7095584355968
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 1582.023758115658,
+              "y": 730.2915766738661
+            },
+            "width": 136,
+            "box": {
+              "left": 1514.023758115658,
+              "right": 1650.023758115658,
+              "top": 687.2915766738661,
+              "bottom": 717.2915766738661
+            },
+            "stemEnd": {
+              "x": 1582.023758115658,
+              "y": 717.2915766738661
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 1758.152149581259,
+              "y": 1107.7095584355968
+            },
+            "width": 136,
+            "box": {
+              "left": 1609.152149581259,
+              "right": 1745.152149581259,
+              "top": 1064.7095584355968,
+              "bottom": 1094.7095584355968
+            },
+            "stemEnd": {
+              "x": 1745.152149581259,
+              "y": 1094.7095584355968
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "misconception-lorentz-work",
+      "width": 3840,
+      "height": 2160,
+      "theme": "projector",
+      "png": "misconception-lorentz-work-3840x2160-projector.png",
+      "sha256": "b84678eb12b30519fd79966bdff81910f93107eaebec081ade4fdd5a6319bba6",
+      "metrics": {
+        "width": 3840,
+        "height": 2160,
+        "t": 1.129166666666664,
+        "reserved": [
+          {
+            "id": "fullscreen-title",
+            "left": 67,
+            "top": 23,
+            "right": 742,
+            "bottom": 120.65625
+          },
+          {
+            "id": "fullscreen-formula",
+            "left": 2970.203125,
+            "top": 23,
+            "right": 3815,
+            "bottom": 335.953125
+          },
+          {
+            "id": "fullscreen-controls",
+            "left": 1458.7421875,
+            "top": 2042.125,
+            "right": 2379.2578125,
+            "bottom": 2135
+          }
+        ],
+        "pins": [
+          {
+            "x": 1398.9480000333056,
+            "y": 1039.0583671151348
+          },
+          {
+            "x": 1943.6047695113034,
+            "y": 1790.3920000605467
+          }
+        ],
+        "callouts": [
+          {
+            "text": "进入磁场边界",
+            "anchor": {
+              "x": 1398.9480000333056,
+              "y": 1039.0583671151348
+            },
+            "width": 136,
+            "box": {
+              "left": 1249.9480000333056,
+              "right": 1385.9480000333056,
+              "top": 996.0583671151348,
+              "bottom": 1026.0583671151348
+            },
+            "stemEnd": {
+              "x": 1385.9480000333056,
+              "y": 1026.0583671151348
+            },
+            "trackHits": 0
+          },
+          {
+            "text": "穿出磁场边界",
+            "anchor": {
+              "x": 1943.6047695113034,
+              "y": 1790.3920000605467
+            },
+            "width": 136,
+            "box": {
+              "left": 1794.6047695113034,
+              "right": 1930.6047695113034,
+              "top": 1747.3920000605467,
+              "bottom": 1777.3920000605467
+            },
+            "stemEnd": {
+              "x": 1930.6047695113034,
+              "y": 1777.3920000605467
+            },
+            "trackHits": 0
+          }
+        ]
+      }
+    }
+  ],
+  "pageErrors": [],
+  "external": []
+}

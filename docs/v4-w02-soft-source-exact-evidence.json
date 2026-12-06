@@ -1,0 +1,171 @@
+{
+  "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466",
+  "archiveSHA256": "c8c593d027f471c006966af7b04c097fb1480c59595d1c22691b9ff062e8c676",
+  "priorFailureArtifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15686799405",
+  "groups": {
+    "requalification-fdtd-all": {
+      "reportSHA256": "68c6847a98d4137bfcf37d939700f5ae6a07224815f2b4c0602c164741b09e2d",
+      "periods": [
+        4,
+        8,
+        12,
+        16
+      ],
+      "images": {
+        "fdtd-double-slit-interference-after-4-periods.png": "dc818d1a196046a0c41b386cfb375ee89dcb405da67f69f8de4542e2509ea41f",
+        "fdtd-double-slit-interference-after-8-periods.png": "47b2b5e5993590b197907216ae302ca4071413f7bbd41c5c29619b615bb5e8b1",
+        "fdtd-double-slit-interference-after-12-periods.png": "ac428b279a4768ca7752c731068d72bf33b6e6a72eaaf555618ac6c92c872bff",
+        "fdtd-double-slit-interference-after-16-periods.png": "f83783439c946c8cc8e32e481a9386ad0575c0c25349b1404a8abd4c00bc3bfb",
+        "fdtd-single-slit-diffraction-after-4-periods.png": "485eda34e40d882b45bd5ad47bd5012879414f7a4411db4b163bcf56a7487830",
+        "fdtd-single-slit-diffraction-after-8-periods.png": "880fa2e1f487748af8a2d7352bd40b97678c46dfe67f03378715cfa48b2d1134",
+        "fdtd-single-slit-diffraction-after-12-periods.png": "eaccc46ba285458163cbbe7362b002cf142da41bc394bffae330c20f86829a3f",
+        "fdtd-single-slit-diffraction-after-16-periods.png": "18b643b6f20959a4c555ec784a7566ad8c8b03d30381731f335897db66c7f954",
+        "fdtd-obstacle-shadow-bend-after-4-periods.png": "4b90cd0a227c635f84249b655a9a2585d3db5efd82b45c212ca2891f5b63dd32",
+        "fdtd-obstacle-shadow-bend-after-8-periods.png": "a3721eb8618dea80e69bfd114832e440d4df0149c0f7b3446bd554bae5315cba",
+        "fdtd-obstacle-shadow-bend-after-12-periods.png": "6b3a0f5cbf48f1a4da0c9bc3c968256cdb0b2f1d5a99fd2d491390c81c04cd1b",
+        "fdtd-obstacle-shadow-bend-after-16-periods.png": "ee96e57257f258c9b745b160c146a0054634b000ee7978326c1f3f5efb78b413",
+        "fdtd-refraction-snell-after-4-periods.png": "c624f17c1505810a2b2f0e92f6f46965995ce7b16979c4d6f0ffa7c39b8814fa",
+        "fdtd-refraction-snell-after-8-periods.png": "857ada4f63ab2583ef1920db80643d2f644ea7b6f12b916a2f95cc5f3a3d3ac4",
+        "fdtd-refraction-snell-after-12-periods.png": "ffcb9e37971c1864c11e8c1b675fdc0f9d9cfece5a673f39912cf25756487072",
+        "fdtd-refraction-snell-after-16-periods.png": "b72f9f3752eba14904eacf7658d176c32f13a325d3dfe026e631a3b28b376887",
+        "fdtd-double-slit-fast-after-4-periods.png": "84f9df05afb2e9916187c89e19e34c440c8e936dcb0049e813050ce61a1c8c90",
+        "fdtd-double-slit-fast-after-8-periods.png": "dcd649be14242ecd1d2abc1719374fd761957b3e1850793e411d58429b93e42e",
+        "fdtd-double-slit-fast-after-12-periods.png": "181861aa6391fc14a665ddbc772d8ae82dd8679c5c4a1d45ad5fc8efd651d084",
+        "fdtd-double-slit-fast-after-16-periods.png": "8bc15592c8eee2bb5e2e5f7b5e99805424b9d9f91390f719a151cedf659ddbe3"
+      },
+      "measurements": {
+        "fdtd-double-slit-interference": {
+          "repeatability": {
+            "earlier": 0.562365639936377,
+            "later": 0.0767199570004868
+          },
+          "intervalCenter": [
+            0.09667441256703571,
+            0.21730544785968958,
+            0.21779310802618662
+          ],
+          "sampleTimes": [
+            11.354166666666666,
+            13.341666666666667,
+            15.341666666666667,
+            17.404166666666665
+          ]
+        },
+        "fdtd-single-slit-diffraction": {
+          "repeatability": {
+            "earlier": 0.020752168029730365,
+            "later": 0.023682682866651015
+          },
+          "intervalCenter": [
+            0.035347081939208096,
+            0.03446081438671152,
+            0.035329699867738866
+          ],
+          "sampleTimes": [
+            11.966666666666667,
+            14.383333333333333,
+            16.741666666666667,
+            19.170833333333334
+          ]
+        },
+        "fdtd-obstacle-shadow-bend": {
+          "repeatability": {
+            "earlier": 0.051941402936448576,
+            "later": 0.03457377853488276
+          },
+          "intervalCenter": [
+            0.152450455310257,
+            0.1582654880720796,
+            0.17297198732100388
+          ],
+          "sampleTimes": [
+            11.9625,
+            14.341666666666667,
+            16.770833333333332,
+            19.141666666666666
+          ]
+        },
+        "fdtd-refraction-snell": {
+          "repeatability": {
+            "earlier": 0.010995292400647115,
+            "later": 0.011238440081590967
+          },
+          "intervalCenter": [
+            0.1658300061456182,
+            0.16715402762359538,
+            0.16929949828413096
+          ],
+          "sampleTimes": [
+            17.9125,
+            20.1125,
+            22.304166666666667,
+            24.529166666666665
+          ]
+        },
+        "fdtd-double-slit-fast": {
+          "repeatability": {
+            "earlier": 0.5688807386607521,
+            "later": 0.06726733632057541
+          },
+          "intervalCenter": [
+            0.09697139970958232,
+            0.22213498599609072,
+            0.22173941013764362
+          ],
+          "sampleTimes": [
+            5.691666666666666,
+            6.691666666666666,
+            7.6875,
+            8.708333333333334
+          ]
+        },
+        "normalizedSpeedComparison": {
+          "peakSlow": 75,
+          "peakFast": 75,
+          "lateIntervalDrift": 0.01779589400853951
+        }
+      }
+    },
+    "requalification-fdtd-late": {
+      "reportSHA256": "3aab997b54afb333e204a67c9481ab30804d5537b5882d0d498e941b0d4fab38",
+      "periods": [
+        20,
+        28,
+        36,
+        44
+      ],
+      "images": {
+        "fdtd-single-slit-diffraction-after-20-periods.png": "106c01be75f90511cab5d6c1dee8f81d0948883254e0b07f58008b440ae2b462",
+        "fdtd-single-slit-diffraction-after-28-periods.png": "41b7af9f2876f200e42af0c1eebd2ed98bb16d1309946af22bc6ebc2e547e7d5",
+        "fdtd-single-slit-diffraction-after-36-periods.png": "ba3602efe8cb27d9db1aae779130ec4ebec72decdd2c6e8772ee253fc4a2c052",
+        "fdtd-single-slit-diffraction-after-44-periods.png": "749118a5fc427cc18f72bb53e0ef0a597b9142f803747bbf5e39ae28f45dad2e"
+      },
+      "measurements": {
+        "fdtd-single-slit-diffraction": {
+          "repeatability": {
+            "earlier": 0.0015155427765578744,
+            "later": 0.002211732084738214
+          },
+          "intervalCenter": [
+            0.03490501835294392,
+            0.03482647447843585,
+            0.034919727952919456
+          ],
+          "sampleTimes": [
+            21.570833333333333,
+            26.3625,
+            31.145833333333332,
+            35.94166666666666
+          ]
+        }
+      }
+    }
+  },
+  "build": {
+    "source": "60a74d5a08bdb2f0c4da1428985cd9b5c15abbda",
+    "run": "47044327988",
+    "indexSha256": "6aa52ac78a78841b7c12bc8e5d88cbd196f375c35f08c1d56e79dadcae6eb131",
+    "distSha256": "a38e8581ce9a27bf0381d1019ca08fc1521fdfefa457df91764a1c1dc5fa769b",
+    "entryGzipBytes": 332096
+  }
+}

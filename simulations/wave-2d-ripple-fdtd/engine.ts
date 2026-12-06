@@ -65,8 +65,19 @@ export function stepWaveFdtd(s:WaveFdtdState,p:WaveFdtdParams,dt:number):StepRes
   const c=Math.max(.2,p.waveSpeed),omega=2*Math.PI*c/(Math.max(4,p.wavelengthCells)*DX),intensity=new Float32Array(s.screenIntensity);
   let count=s.screenAverageSamples,first=s.averageFirstTime;
   const impose=(time:number)=>{const val=p.amplitude*Math.sin(omega*time);for(let j=s.geometry.sourceFirstJ;j<=s.geometry.sourceLastJ;j++)solver!.injectSource(SOURCE_I,j,val);};
+  // A hard prescribed-displacement sheet reflects a returning perturbation.
+  // For the single slit, use a transparent additive drive in the same medium.
+  // For a homogeneous 1D stencil the sheet radiates amplitude A at this
+  // stencil's numerical wavenumber: sin(ωh/2)=C·sin(kΔx/2).
+  const softSource=p.mode==='single-slit',courant=c*h/DX;
+  const kd=softSource?2*Math.asin(Math.min(1,Math.sin(omega*h/2)/courant)):0;
+  const softGain=2*courant*courant*Math.sin(kd);
   for(let k=s.stepsRun+1;k<=n;k++){
-    impose((k-1)*h);solver.step();impose(k*h);
+    if(softSource){
+      solver.step();
+      const increment=p.amplitude*softGain*Math.sin(omega*(k-1)*h);
+      for(let j=s.geometry.sourceFirstJ;j<=s.geometry.sourceLastJ;j++){const index=j*GRID_NX+SOURCE_I;solver.uCurr[index]=solver.uCurr[index]!+increment;}
+    }else{impose((k-1)*h);solver.step();impose(k*h);}
     if(k*h>=s.averageStartTime){
       count++;if(first===undefined)first=k*h;
       for(let j=0;j<GRID_NY;j++){const u=solver.uCurr[j*GRID_NX+SCREEN_I]!;intensity[j]=intensity[j]!+(u*u-intensity[j]!)/count;}

@@ -1,0 +1,180 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390",
+  "archiveSha256": "aee05394f7bb75e652cf8c2d9c1d7fcd278d879c89278232702dca3643778501",
+  "reportSha256": "4203a981dc3b24067a3ac7fb39c8dd53ab58d8d929368e9b95bdfbf7afd622d9",
+  "scope": "real browser signed wave and velocity samples, causal arrivals and retarded branches; targeted evidence only, not full visual qualification",
+  "source": "5615590d67f79462ed9c1f1a47ddb4f626effb48",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.36",
+  "frameCount": 1374,
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": {
+    "transverse-slope-rule": {
+      "mode": "transverse",
+      "window": [
+        0,
+        1.5791666666666624
+      ],
+      "frameCount": 96,
+      "arrivalCounts": []
+    },
+    "causal-wavefront-startup": {
+      "mode": "transverse",
+      "window": [
+        0,
+        2.562500000000022
+      ],
+      "frameCount": 155,
+      "arrivalCounts": []
+    },
+    "causal-wavefront-left": {
+      "mode": "transverse",
+      "window": [
+        0,
+        2.4625000000000172
+      ],
+      "frameCount": 148,
+      "arrivalCounts": []
+    },
+    "standing-wave-nodes": {
+      "mode": "standing",
+      "window": [
+        0,
+        1.0499999999999976
+      ],
+      "frameCount": 64,
+      "arrivalCounts": []
+    },
+    "standing-wave-node": {
+      "mode": "standing",
+      "window": [
+        0,
+        1.2624999999999968
+      ],
+      "frameCount": 77,
+      "arrivalCounts": []
+    },
+    "interference-in-phase": {
+      "mode": "interference",
+      "window": [
+        0,
+        0.8458333333333315
+      ],
+      "frameCount": 37,
+      "arrivalCounts": [
+        2
+      ]
+    },
+    "interference-anti-phase-misconception": {
+      "mode": "interference",
+      "window": [
+        0,
+        0.8499999999999982
+      ],
+      "frameCount": 41,
+      "arrivalCounts": [
+        2
+      ]
+    },
+    "interference-causal-two-arrivals": {
+      "mode": "interference",
+      "window": [
+        0,
+        1.679166666666662
+      ],
+      "frameCount": 99,
+      "arrivalCounts": [
+        0,
+        1,
+        2
+      ]
+    },
+    "doppler-moving-source": {
+      "mode": "doppler",
+      "window": [
+        0,
+        2.929166666666707
+      ],
+      "frameCount": 177,
+      "arrivalCounts": [
+        0,
+        1
+      ]
+    },
+    "doppler-offaxis": {
+      "mode": "doppler",
+      "window": [
+        0,
+        2.0291666666666623
+      ],
+      "frameCount": 123,
+      "arrivalCounts": [
+        0,
+        1
+      ]
+    },
+    "doppler-sonic-boundary": {
+      "mode": "doppler",
+      "window": [
+        0,
+        1.512499999999996
+      ],
+      "frameCount": 92,
+      "arrivalCounts": [
+        0,
+        1
+      ]
+    },
+    "doppler-two-branches": {
+      "mode": "doppler",
+      "window": [
+        0,
+        1.512499999999996
+      ],
+      "frameCount": 92,
+      "arrivalCounts": [
+        0,
+        2,
+        1
+      ]
+    },
+    "supersonic-mach-cone": {
+      "mode": "doppler",
+      "window": [
+        0,
+        2.862500000000037
+      ],
+      "frameCount": 173,
+      "arrivalCounts": [
+        0,
+        2,
+        1
+      ]
+    }
+  },
+  "photos": {
+    "transverse-slope-rule.png": "41566c5229f8291ed30b43fb9e3b11afc2e7323ae713006c004412129fb12483",
+    "causal-wavefront-startup.png": "a24032fa04625330f84a51bd25f5bdbfc47bdc0ab0a4f8f108bd0c721cd7b9e1",
+    "causal-wavefront-left.png": "1273b1a4cb73becb473696b6cd17be20e62ad94a1e02fedae5549802946f2bd4",
+    "standing-wave-nodes.png": "2fa986b3ba8b577df7d569623b0a28c7eb3b64c0054f17991b8f9ad94d4c9165",
+    "standing-wave-node.png": "7150a0561b028364728f4f9fe2bcfd78fe2aea1626c5aeb624fe386802dae92c",
+    "interference-in-phase.png": "0ef919377e85a5e4342a3b2c809d2282e82b0371cd37ba068e8ac3e2cb2cccd9",
+    "interference-anti-phase-misconception.png": "d949e01f0dbd7567cd1ecd02931d30fa6d282a39c213fc6400fc09bf1f9e2130",
+    "interference-causal-two-arrivals.png": "b9d10c5bed3b0acf433c0ed8295105c87c72812c1d5aa96cc982d6d15bbf1f13",
+    "doppler-moving-source.png": "9ee1778abe4c443a7f3ed2920b7071b7b611accc7086ce0a05fdcaa4f412ed46",
+    "doppler-offaxis.png": "837ed3777dbd17368213adc459a7ae667f14e2a155224de31407055d46a8cf49",
+    "doppler-sonic-boundary.png": "0f6ba03c9b9bba166e0decda6d0a8af2c1f79d2e6dfb8284cad4b3232751b817",
+    "doppler-two-branches.png": "1bb8d57351034e98feb6c47571b70ca2380557dd9e3280072a31e2945db0a1ef",
+    "supersonic-mach-cone.png": "d4be2d776c3f6238cd33b355f7474e38d9e3b2d0a563082ec06eb52872b31123"
+  },
+  "external": []
+}

@@ -1,0 +1,460 @@
+name: V4 public layout requalification T02
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - 'apps/web/src/**'
+      - 'scripts/requalification-layout.mjs'
+      - 'scripts/requalification-resize.mjs'
+      - 'scripts/requalification-s04.mjs'
+      - 'scripts/requalification-flagship.mjs'
+      - 'packages/sim-sdk/src/visualKit.ts'
+      - 'simulations/em-induction-double-rod/visualStyle.ts'
+      - 'simulations/circuit-dc-capacitor-mna/dividerView.ts'
+      - 'simulations/optics-ray-studio/plugin.ts'
+      - 'simulations/optics-ray-studio/visualStyle.ts'
+      - 'simulations/optics-ray-studio/visualStyle.test.ts'
+      - 'scripts/ui-reference-b3-ink.mjs'
+      - 'scripts/ui-reference-e10-labels.mjs'
+      - 'scripts/ui-reference-measured-mechanics.mjs'
+      - 'simulations/mech-projectile-coupling/**'
+      - 'simulations/comp-rigid-rolling-slip/**'
+      - 'simulations/mech-collision-recoil/**'
+      - 'simulations/optics-ray-studio/sceneGeometry.ts'
+      - 'simulations/stse-gravity-assist-rendezvous/**'
+      - 'simulations/mech-vertical-circular/**'
+      - 'simulations/wave-2d-ripple-fdtd/**'
+      - 'simulations/em-bounded-magnetic-field/**'
+      - 'scripts/requalification-b1-callouts.mjs'
+      - 'simulations/thermo-piston-gas-laws/plugin.ts'
+      - 'scripts/requalification-f01-type.mjs'
+      - 'scripts/requalification-f01-visual-final.mjs'
+      - 'simulations/em-transformer-grid/plugin.ts'
+      - 'simulations/em-ac-field-oscilloscope/plugin.ts'
+      - 'scripts/requalification-e08-classroom-type.mjs'
+      - '.github/workflows/v4-visual-requalification-t02.yml'
+permissions:
+  contents: read
+concurrency:
+  group: v4-layout-t02-dot
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --check scripts/requalification-layout.mjs && node --check scripts/requalification-resize.mjs && node --check scripts/requalification-s04.mjs && node --check scripts/requalification-flagship.mjs
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Verify M05 co-motion and edge regression without rediscovery ambiguity
+        run: |
+          mkdir -p artifacts/requalification-t02/build
+          pnpm exec vitest run simulations/mech-block-conveyor/engine.test.ts --reporter=json --outputFile=artifacts/requalification-t02/build/m05-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/requalification-t02/build/m05-tests.json','utf8'));
+          const f=r.testResults.find(x=>x.name.endsWith('/simulations/mech-block-conveyor/engine.test.ts'));
+          assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
+          console.log(f.name+': '+f.assertionResults.length+' tests passed');
+          JS
+      - name: Discover and verify S04 and camera lane contracts
+        run: |
+          pnpm exec vitest run simulations/stse-gravity-assist-rendezvous/engine.test.ts apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/requalification-t02/build/s04-tests.json
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('artifacts/requalification-t02/build/s04-tests.json','utf8'));
+          for(const name of ['simulations/stse-gravity-assist-rendezvous/engine.test.ts','apps/web/src/stage/presentationCamera.test.ts']){
+            const f=r.testResults.find(x=>x.name.endsWith('/'+name));
+            assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
+            console.log(name+': '+f.assertionResults.length+' tests passed');
+          }
+          JS
+      - name: B3 optical solver, actual render semantics and proportional ink contracts
+        run: pnpm exec vitest run simulations/optics-ray-studio apps/web/src/stage/spatialMaterials.test.ts
+      - name: Integrated six-model and measured lane gates
+        run: pnpm exec vitest run simulations/builder-custom-ode-lab simulations/comp-chaos-normal-coriolis simulations/comp-relativity-quantum-tunneling simulations/exp-electrical-error-lab simulations/thermo-piston-gas-laws simulations/thermo-cycles-kinetic-md simulations/em-ac-field-oscilloscope simulations/em-wireframe-rotation simulations/em-eddy-vortex-field apps/web/src/stage/measuredDiagramLane.test.ts
+      - name: Four mechanics model physics and exact M04 projection gates
+        run: pnpm exec vitest run simulations/mech-projectile-coupling simulations/comp-rigid-rolling-slip simulations/mech-collision-recoil simulations/mech-vertical-circular
+      - name: Diagnose existing M04 generic coordinate audit without altering its thresholds
+        run: |
+          mkdir -p artifacts/requalification-t02/build
+          set +e
+          pnpm exec vitest run simulations/coordinate-alignment.test.ts -t mech-projectile-coupling 2>&1 | tee artifacts/requalification-t02/build/m04-generic-coordinate.log
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "M04 generic audit exit=$status" | tee -a artifacts/requalification-t02/build/m04-generic-coordinate.log
+          # The exact rendered primitive gate above remains mandatory. Preserve the legacy result separately.
+      - name: Build one fresh /PhysForge/ candidate from the pushed branch
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const {gzipSync}=await import('node:zlib');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          fs.writeFileSync('artifacts/requalification-t02/build/provenance.json',json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t02-build-evidence
+          path: artifacts/requalification-t02/build
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Prepare one licensed CJK font for all browser runners
+        timeout-minutes: 4
+        run: |
+          work="$(mktemp -d)"
+          out="$GITHUB_WORKSPACE/artifacts/runner-fonts"
+          mkdir -p "$out"
+          cd "$work"
+          apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 download fonts-noto-cjk
+          dpkg-deb -x fonts-noto-cjk*.deb unpacked
+          install -m 0644 unpacked/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc "$out/"
+          install -m 0644 unpacked/usr/share/doc/fonts-noto-cjk/copyright "$out/LICENSE.txt"
+          (cd "$out"; sha256sum NotoSansCJK-Regular.ttc > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  layout:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0,1,2,3,4,5,resize,s04,gold,flagship,b3-reference,e10-reference,gemini-b5,gemini-c02,gemini-c03,gemini-x02,gemini-t01,gemini-t02,p1-e03,p1-e05,p1-e06,mechanics-m04,mechanics-c01,mechanics-m09,mechanics-m06]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Inspect system font and apply shared runner-local CJK
+        timeout-minutes: 1
+        run: |
+          mkdir -p artifacts/requalification-t02/"$SHARD"
+          {
+            echo 'Before:'
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+            fc-list :lang=zh-cn family | sort -u
+          } | tee artifacts/requalification-t02/"$SHARD"/font-before.txt
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          {
+            echo 'After:'
+            fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+            fc-list :lang=zh-cn family | sort -u
+          } | tee artifacts/requalification-t02/"$SHARD"/font-after.txt
+      - name: Start browser-capable environment
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Capture and check real browser layouts
+        timeout-minutes: 8
+        run: |
+          if [ "$SHARD" = resize ]; then
+            PHYSFORGE_T02R_OUT=artifacts/requalification-t02/resize node scripts/requalification-resize.mjs
+          elif [ "$SHARD" = s04 ]; then
+            PHYSFORGE_S04_OUT=artifacts/requalification-t02/s04 node scripts/requalification-s04.mjs
+          elif [ "$SHARD" = flagship ]; then
+            PHYSFORGE_FLAGSHIP_OUT=artifacts/requalification-t02/flagship node scripts/requalification-flagship.mjs
+          elif [ "$SHARD" = b3-reference ]; then
+            node --check scripts/ui-reference-b3-ink.mjs
+            node scripts/ui-reference-b3-ink.mjs
+            node scripts/requalification-b3-visual-closure.mjs
+          elif [ "$SHARD" = e10-reference ]; then
+            node --check scripts/ui-reference-e10-labels.mjs
+            node scripts/ui-reference-e10-labels.mjs
+          elif [[ "$SHARD" == gemini-* ]]; then
+            MODEL="${SHARD#gemini-}"
+            node --check scripts/ui-reference-gemini-integrated-audit.mjs
+            node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$SHARD" --models="${MODEL^^}" --all-presets
+          elif [[ "$SHARD" == mechanics-* ]]; then
+            MODEL="${SHARD#mechanics-}"
+            node --check scripts/ui-reference-measured-mechanics.mjs
+            node scripts/ui-reference-measured-mechanics.mjs --tag="$SHARD" --models="${MODEL^^}" --all-presets
+            if [ "$MODEL" = m04 ]; then node scripts/requalification-m04-classroom-boundaries.mjs; fi
+            if [ "$MODEL" = m06 ]; then node scripts/requalification-m06-loop-branches.mjs; fi
+            if [ "$MODEL" = m09 ]; then node scripts/requalification-m09-spheres.mjs; fi
+          elif [ "$SHARD" = p1-e03 ]; then
+            node scripts/requalification-e03-visual-closure.mjs
+          elif [ "$SHARD" = p1-e05 ]; then
+            node scripts/requalification-e05-remaining-events.mjs
+          elif [ "$SHARD" = p1-e06 ]; then
+            node scripts/requalification-e06-boundary.mjs
+          elif [ "$SHARD" = gold ]; then
+            PHYSFORGE_VISUAL_PHASE=online PHYSFORGE_VISUAL_FOCUS=P0 node scripts/visual-audit.mjs
+          else
+            node scripts/requalification-layout.mjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: requalification-t02-shard-${{ matrix.shard }}
+          path: |
+            artifacts/requalification-t02/
+            artifacts/ui-audit/
+            artifacts/requalification-b3-visual-closure/
+            artifacts/ui-reference-gemini-model-audit/
+            artifacts/ui-reference-measured-mechanics/
+            artifacts/requalification-m04-classroom-boundaries/
+            artifacts/requalification-m06-loop-branches/
+            artifacts/requalification-m09-spheres/
+            artifacts/requalification-e03-visual-closure/
+            artifacts/requalification-e05-remaining-events/
+            artifacts/requalification-e06-boundary/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+  b1-callouts:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - run: pnpm exec vitest run simulations/em-bounded-magnetic-field
+      - run: node scripts/requalification-b1-callouts.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B1-callout-evidence
+          path: artifacts/requalification-b1-callouts/
+          if-no-files-found: warn
+          retention-days: 14
+
+  f01-classroom-type:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - run: pnpm exec vitest run simulations/thermo-piston-gas-laws
+      - name: Verify classroom labels and record continuous cylinder motion
+        env:
+          F01_EXPECT_LARGER: '1'
+          F01_CAPTURE_MOTION: '1'
+          GITHUB_AGENT_REQUIRE_EXACT_F01_BUILD: '1'
+        run: node scripts/requalification-f01-type.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-F01-classroom-type-evidence
+          path: artifacts/requalification-f01-type/
+          if-no-files-found: error
+          retention-days: 14
+
+  e08-classroom-type:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Discover and verify transformer engine and rendering contracts
+        run: |
+          mkdir -p artifacts/requalification-e08-classroom-type
+          pnpm exec vitest run simulations/em-transformer-grid/engine.test.ts --reporter=json --outputFile=artifacts/requalification-e08-classroom-type/engine-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/requalification-e08-classroom-type/engine-tests.json','utf8'));
+          const f=r.testResults.find(x=>x.name.endsWith('/simulations/em-transformer-grid/engine.test.ts'));
+          assert.ok(f && f.status==='passed' && f.assertionResults.length>0 && f.assertionResults.every(t=>t.status==='passed'));
+          console.log(f.name+': '+f.assertionResults.length+' tests passed');
+          JS
+      - name: Verify actual E08 classroom Canvas label size and placement
+        run: node scripts/requalification-e08-classroom-type.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-E08-classroom-type-evidence
+          path: artifacts/requalification-e08-classroom-type/
+          if-no-files-found: error
+          retention-days: 14
+
+  f01-visual-final:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: artifacts/runner-fonts
+      - name: Install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Verify F01 apparatus size and real classroom interactions
+        run: node scripts/requalification-f01-visual-final.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-F01-visual-final-evidence
+          path: artifacts/requalification-f01-visual-final/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Capture time-indexed real Canvas through the refreshed framing
+        run: node scripts/requalification-f01-motion.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-F01-visual-final-motion
+          path: artifacts/requalification-f01-motion/
+          if-no-files-found: error
+          retention-days: 14

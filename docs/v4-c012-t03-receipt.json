@@ -1,0 +1,160 @@
+{
+  "cluster": 12,
+  "turn": 3,
+  "date": "2026-12-06",
+  "scope": "Q02 actual paint/interaction and sampled motion; Q01 E02 portrait nondegenerate fit and UHD title occlusion repair, exact-build physical/native regressions",
+  "product": {
+    "branch": "cloud/v4-c012-t03-e02-portrait",
+    "sha": "b362cdf3e272d6f33216b005ee18f0029df274ca",
+    "distArtifact": 15978818959,
+    "buildRun": 47629842685,
+    "indexSha256": "ed414943a48d1dffc74e07eb0b1ac9067e9700c8569b2a363433b24e78ca8522",
+    "distSha256": "400722c61f51cc3e5040eee10d9d6b45eb076c5a0b6e593296c025a4a86ddcbb",
+    "entryGzipBytes": 334608
+  },
+  "strict": {
+    "passed": 155,
+    "total": 258,
+    "pending": 103,
+    "outOfScope": 1,
+    "added": 0
+  },
+  "q02": {
+    "cf": {
+      "source": "33ef55bf266565405bf5f5a44399f76bb95977db",
+      "audit": "b24d47cbc3c18d15b66eb9ec771eaf1275b700d3",
+      "run": 47628733539,
+      "rows": 30,
+      "paintChecks": 120,
+      "pointerDrags": 60,
+      "layerRestores": 30,
+      "verifiedImages": 120,
+      "artifacts": [
+        {
+          "id": 15979026793,
+          "sha256": "3b06d1a051f2555f116802c072b0320400c3da5f906e32d89e8e34aa1e8a114e"
+        },
+        {
+          "id": 15978792376,
+          "sha256": "9825897aa623ddad6fcd641b5d0083cdb985f8219d3729c7aabb87041b48f6b7"
+        }
+      ]
+    },
+    "motion": {
+      "source": "b362cdf3e272d6f33216b005ee18f0029df274ca",
+      "audit": "61c3941c3afd2e00c86b9eb61c094cfd72462db6",
+      "branch": "cloud/v4-c012-t03-q02-motion",
+      "run": 47630480832,
+      "rows": 30,
+      "motionSamples": 90,
+      "resetChecks": 30,
+      "lateClassroomChecks": 30,
+      "verifiedImages": 180,
+      "errors": 0,
+      "external": 0,
+      "artifacts": [
+        {
+          "id": 15979930612,
+          "sha256": "058e9831799386b304accf2a5f7b5e04b76e8100045de19526aba4641cd3672a"
+        },
+        {
+          "id": 15979627180,
+          "sha256": "f6851cb53241a11ef748518a420e5c7bd47892b6b9e0e4250215f5eda40dd514"
+        }
+      ],
+      "redRuns": [
+        47630161287,
+        47630225006
+      ],
+      "redArtifacts": [
+        15979174033,
+        15979044612
+      ],
+      "redCause": "Closed selector reset test and incorrect camera-follow expectation for no-gravity damped asymptotic stop; repeat trigger before eventual run listing appeared created duplicate public jobs, no cancel endpoint; corrected actual reset and physically appropriate camera assertions, no product changes"
+    }
+  },
+  "e02": {
+    "oldPhoneArtifact": 15975543891,
+    "oldStudioWidthPx": 0.02,
+    "oldTypicalClassroomWidthPx": 40.52,
+    "newTypicalStudioWidthPx": 186.7,
+    "newTypicalClassroomWidthPx": 224.58,
+    "newStudioRangePx": [
+      123.56,
+      186.7
+    ],
+    "newClassroomRangePx": [
+      148.88,
+      224.58
+    ],
+    "repairCommits": [
+      "c49128640318a626ba0bd2be5dc835dfddfcf4b1",
+      "b362cdf3e272d6f33216b005ee18f0029df274ca"
+    ],
+    "redRuns": [
+      47629285744,
+      47629431237
+    ],
+    "testsPassed": 81,
+    "testsTotal": 81,
+    "jobs": 4,
+    "phonePresets": 8,
+    "uhdPresets": 8,
+    "storyConfigurations": 7,
+    "pointerDrags": 16,
+    "verifiedImages": 80,
+    "artifacts": [
+      {
+        "id": 15979630515,
+        "sha256": "be3db2bac1047dc240e9ed482a77a32af39750aabfa2a2dba831d701c53a4197"
+      },
+      {
+        "id": 15979202026,
+        "sha256": "fe7421f6fa36daf3245af07b2fdbae140a500fdb6f36b46145989ab442976811"
+      },
+      {
+        "id": 15978754658,
+        "sha256": "09814e13b7d89b6e34266b7018d5e3dcecd3d3500f87a08224ac1d0bc2192a88"
+      },
+      {
+        "id": 15978574958,
+        "sha256": "e4fee3486f19fe950d26ea2f3e2817ac081127ef90124aca7af7d4c0ab26c2ed"
+      }
+    ],
+    "native": {
+      "audit": "83cf65064b5466df5f2c35428d2bc62c020588c2",
+      "run": 47630375247,
+      "eventsPresets": 8,
+      "traceSamples": 84,
+      "eventImages": 24,
+      "offlineManifestMembers": 11,
+      "offlineReportCases": 5,
+      "artifacts": [
+        {
+          "id": 15979159467,
+          "sha256": "7c7fb25e37912c08628359b03bb857e60ee8139856e9762fcdaff914a82d760b"
+        },
+        {
+          "id": 15979412018,
+          "sha256": "b15fc3d5bd84d4fbdb4a27c9ece49457afcac8cbb797c205195679a168b33f4c"
+        }
+      ]
+    }
+  },
+  "remaining": [
+    "Q02 full A-G: sampled motion is not continuous proof; visual readability/late-label balance, manual camera and complete current-product export/Story inheritance must be reconciled",
+    "Q01 E01 eight pending and E02 six pending; E02 all-eight standalone current candidate and full visual B not signed",
+    "Q03 E10 remaining complete A-G, Q04, Q05/N03 residual and other pending rows",
+    "Do not promote scoped pass to strict without full matrix"
+  ],
+  "parallel": {
+    "sixLuna": "STOPPED previously; not re-dispatched"
+  },
+  "boundaries": {
+    "privateActions": false,
+    "userLocalDevice": false,
+    "mainMerge": false,
+    "deployment": false,
+    "effectiveWorkTime": null
+  }
+}

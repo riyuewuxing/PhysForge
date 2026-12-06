@@ -1,0 +1,46 @@
+{
+  "cluster": 11,
+  "turn": 1,
+  "verifiedProduct": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "integration": {
+    "run": 47610270573,
+    "artifact": 15971550758,
+    "status": "success",
+    "tests": 168,
+    "zipSha256": "c8726a00c1cb75c3f81f5e2382e2b7b3feed2fb32e13b3195b1e7174f7a65f99",
+    "members": 251,
+    "png": 212
+  },
+  "regression": {
+    "run": 47609771547,
+    "reason": "N01 reserved portrait title line height changes physical screen anchors by -2 CSS px",
+    "fixed": "preserve established reserved title line height; original N01 gate passed"
+  },
+  "luna": {
+    "stopped": 5,
+    "integrated": 5
+  },
+  "E07": {
+    "sha": "3a3698a4c5598ab14cc8f38bc2da975f4ebeec20",
+    "run": 47610371332,
+    "artifact": 15970649715,
+    "status": "scoped_pass_not_integrated",
+    "tests": 78,
+    "images": 24
+  },
+  "E08": {
+    "sha": "c358a2c3a8973229974eaba06bcd5da411a85210",
+    "run": 47610542955,
+    "artifact": 15971500721,
+    "status": "failed",
+    "tests": 86,
+    "images": 28,
+    "failedRows": 2,
+    "issue": "multi-tap-dual-secondary Story in both themes: ledger/slider hint collision and poor semantic grouping"
+  },
+  "strict": {
+    "passed": 155,
+    "total": 258
+  },
+  "focusedHistorical": 255
+}

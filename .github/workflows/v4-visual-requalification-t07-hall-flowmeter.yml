@@ -1,0 +1,64 @@
+name: V4 Hall thickness mm and unchanged carrier reversal
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-visual-requalification-t07-hall-flowmeter.yml'
+      - 'scripts/requalification-hall-flowmeter-directional.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mechanics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      V4_ONLY_PRESET: hall-electron-vs-hole
+      PHYSFORGE_DIST_SHA256: 3b12d7e1538c742e87dc2a62b38b9b0f792ba73a3c5a06a2153924f94c389ab6
+      PHYSFORGE_PRODUCT_SHA: 654f896c5a1fe67cb209222b582a87d549ca19fa
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47201815271
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47201815271
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Use available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Measure actual Hall display-to-SI units and unchanged carrier reversal
+        timeout-minutes: 14
+        run: node scripts/requalification-hall-flowmeter-directional.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-Hall-thickness-mm-browser-evidence
+          path: artifacts/requalification-hall-flowmeter-directional/
+          if-no-files-found: error
+          retention-days: 14

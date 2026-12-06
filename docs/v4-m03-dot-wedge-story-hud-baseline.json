@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "review": "ACTUAL_REPRODUCIBLE_4K_STORY_BLOCKER_NOT_STRICT",
+  "run": 47393701770,
+  "artifact": 15872386425,
+  "rawSha256": "af6d521a596cb34432f7f4e9c9af5c22fd6a12ffc6a0812ef77022f1758bddd0",
+  "projector3840": {
+    "imageSha256": "37e77e6ebc7cd3bd9c0a617219bd620b76decc333092040080a2064064159166",
+    "panelTop": -137.15650116951383,
+    "canvasTop": 1,
+    "panelRight": 3236.0020298790214,
+    "formulaLeft": 2971.203125,
+    "missingHeading": true,
+    "formulaObscuresUpperCyanAndMagenta": true
+  },
+  "chalkboard1280": {
+    "imageSha256": "48a23b5b48aacfdf54032e10612a6580615560e274261e5f4a3c75f78680c667",
+    "panelTop": 2.033493990974364,
+    "canvasTop": 1
+  },
+  "status": "PATCH_CANDIDATE_UNDER_NATIVE_REVIEW",
+  "patchCandidate": "8d891f41582f891460d59cac88dca513a3d3d5d6",
+  "patchActivation": null,
+  "testedCandidateLocal": "18/18 + web typecheck",
+  "separateExportHold": {
+    "run": 47394395244,
+    "artifact": 15872701954,
+    "issue": "Two true arrow endpoints coincide but upper v and vₜ SVG captions are printed at the same position. Specialized plugin fix by Luna A; independent of Story framing."
+  },
+  "strictPromotions": 0
+}

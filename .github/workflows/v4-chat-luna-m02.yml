@@ -1,0 +1,94 @@
+name: V4 Chat Luna M02 visual qualification
+on:
+  push:
+    branches: ['cloud/v4-chat-luna']
+    paths:
+      - '.github/workflows/v4-chat-luna-m02.yml'
+      - 'simulations/mech-dynamic-equilibrium/**'
+      - 'scripts/requalification-chat-luna-m02-visual.mjs'
+      - 'scripts/requalification-m02-branches.mjs'
+      - 'scripts/visual-audit.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m02-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47057569600
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Typecheck affected simulation package
+        run: pnpm --filter @physforge/simulations typecheck
+      - name: Build one production candidate
+        run: pnpm --filter @physforge/web build
+      - name: Stamp exact production build
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+            .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});}
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled web entry was produced');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,
+            indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          if(provenance.source!==process.env.PHYSFORGE_PRODUCT_SHA)throw Error('build source SHA mismatch');
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),JSON.stringify(provenance,null,2));
+          fs.mkdirSync('artifacts/requalification-chat-luna-m02/build',{recursive:true});
+          fs.writeFileSync('artifacts/requalification-chat-luna-m02/build/provenance.json',JSON.stringify(provenance,null,2));
+          console.log(JSON.stringify(provenance));
+          JS
+      - name: Install Chromium for browser evidence
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Install Playwright ffmpeg for recorded playback
+        run: pnpm exec playwright install ffmpeg
+      - name: Verify M02 physical branches in the browser
+        run: node scripts/requalification-m02-branches.mjs
+      - name: Capture full matrix and actual playback
+        timeout-minutes: 12
+        run: node scripts/requalification-chat-luna-m02-visual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-chat-luna-m02-qualification
+          path: |
+            artifacts/requalification-chat-luna-m02/
+            artifacts/requalification-m02-branches/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

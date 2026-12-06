@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "review": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-induction-double-rod",
+  "preset": "single-rod-ideal-cap-constant-force",
+  "before": 68,
+  "after": 69,
+  "total": 258,
+  "verifiedWideProduct": "d30cf009d3d804c089677666b75d608a8c525d3f",
+  "A": [
+    47404519595,
+    15879890684,
+    "Actual stock case, true paused initialization and 1× run up to 2.32917 s showing physical acceleration and correctly displayed moving window; no fabricated terminal."
+  ],
+  "B": [
+    47178107220,
+    15759914127,
+    15878612468,
+    15879527717,
+    15881106179,
+    "16 original layout/theme modes inspected by root in an original-derived sheet, corrected compact images substituted. Prior stock mid-size geometry stays equivalent; targeted current 1280 native, 1024 and current 4K both themes, real idle/hover. No physical projector inference."
+  ],
+  "C": [
+    46939619081,
+    15640225547,
+    47404519595,
+    15879890684,
+    47408188559,
+    15881240804,
+    "Independent ideal relation effective inertia 2 kg; with F=4 N gives 2 m/s², constant I=1 A. Real x=1+t² and v=2t, verified against actual states/actual plots through launch, travel and 1× window. Known valid effective-inertia model, not an unrelated capacitor circuit."
+  ],
+  "D": [
+    47404519595,
+    15879890684,
+    "Raw VP9 SHA verified; full decode of 146 real 1280×720 frames, max gap 40 ms, actual marker passes x=1→6.43 m and rail contact preserved; root saw true live sequences. Continuous velocity and window anchors agree; no stationary sprite substitution."
+  ],
+  "E": [
+    47406134750,
+    15879527717,
+    47407742096,
+    15881270202,
+    47409173580,
+    15881106179,
+    "Compact four genuine views clear native red Ampère by 5.221875 px without dropping 21 field marks; independent generic fallback keeps cyan v and both force cards/marker legible through true idle/hover. Latest native 4K white/Chalkboard: paint-measured connector/velocity clearance 11.73125 CSS px vs old visual intersection, identical connector endpoints and physical state. Root opened actual native projector idle+hover crop."
+  ],
+  "F": [
+    47404519595,
+    15879890684,
+    15878612468,
+    47408188559,
+    15881240804,
+    "Actual slider C and force drag, paused Step/Reset/speed; matched 2D zoom/pan/return, Rod-follow and true WebGL2 then 2D pose restoration; independent actual scope A/B and four native layers. Exact worksheet preview/download. File origin with two actual Steps and Reset, exact Canvas/summary/uPlot I/v and no HTTP. Authored Story switches every beat to a resistor pair, so N/A for this stock single ideal-cap simulation."
+  ],
+  "G": "No engine/preset/control geometry mutation. The added wide host rects delimit only the velocity annotation, and no motion/thermal/optical or battery logic altered. Real rejected visual states plus R1 harness using too-strict float representation (47408860599/15881366640) kept; passed R2 verifies CGFloat actual width 1.6000000238 rather than changing threshold clearance.",
+  "wideRawSha256": "2e4572372c877250e4f4c593733bf7f9f95b8d63762aa06c81af2520eb8ceed2",
+  "wideDistArtifact": 15880626831,
+  "wideDistSha256": "d047732494246c889831f9f71e3d051a3384772b25d834f0fe5f14ec52c85495",
+  "limits": {
+    "hardware": "NOT_RUN",
+    "BYOK": "NOT_RUN",
+    "noSystemCjk": "NOT_CERTIFIED",
+    "globalL3": "NOT_RUN"
+  }
+}

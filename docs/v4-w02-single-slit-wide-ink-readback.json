@@ -1,0 +1,61 @@
+{
+  "scope": "W02 civil stock fdtd-single-slit-diffraction visual/animation evidence; no strict promotion in this change",
+  "candidate": "2e73abe2fccbaf1bdf1b4e271f81285dc0acf6f9",
+  "parents": [
+    "3123e796c054164c73073b75abca598a158fa403"
+  ],
+  "wide": {
+    "run": 47422320995,
+    "artifact": 15890060683,
+    "zip": "9009c062b0aa105a9b23c6411f8dc6455c76c4c1331a025620c144c04fcd8c8a",
+    "viewport": [
+      1280,
+      1920,
+      2560,
+      3840
+    ],
+    "measuredGridCssPx": [
+      11,
+      12,
+      15,
+      20
+    ],
+    "profileClearanceBelowMetadataCssPx": [
+      6,
+      23.812,
+      33.064,
+      56.685
+    ],
+    "original4KReviewed": true,
+    "productionScope": "Canvas text for single-slit mode only when native CSS viewport width>=1600 and height>=820; compact, other modes, engine, preset state and export semantics unchanged"
+  },
+  "online": {
+    "run": 47419837619,
+    "artifact": 15884904213,
+    "zip": "0470d89abfbd5e235e358ce8341096417518601a3d50a6749a3420d6026a3a8c",
+    "video": "1280×720 VP9, 465 actual frames decoded independently across 18.60 s; visually reviewed source-derived phases from incident wave through diffraction and real measured screen readout",
+    "nativeSVG": true
+  },
+  "offline": {
+    "run": 47419837619,
+    "artifact": 15886401434,
+    "zip": "af4ff647f04e93a0e85831bd0eb307e4a877a6b8459fae957496e8c39aa69848",
+    "bytes": 2158816,
+    "requests": 0,
+    "reviewed": "True file after transient, nonempty receiver curve, live clock and console state; compact evidence reused by unchanged size gate."
+  },
+  "late": {
+    "run": 47044327988,
+    "artifact": 15689869466,
+    "zip": "c8c593d027f471c006966af7b04c097fb1480c59595d1c22691b9ff062e8c676",
+    "stock": "0.40m aperture, 0.60m wavelength, 5.50m measured distance; no valid ideal first-zero angle (λ/a=1.5), no supported half-maximum crossing on measured finite screen. Do not infer exact symmetry, zero peak angle or far-field agreement."
+  },
+  "pending": [
+    "Targeted same-source 1024 Story/direct metadata witness below viewport gate; earlier original shows grid metadata over aperture wall in compact scene, before final model text source.",
+    "No Android/iPad, physical GPU/projector, BYOK or L3 signoff."
+  ],
+  "strict": {
+    "count": 81,
+    "eligible": 258
+  }
+}

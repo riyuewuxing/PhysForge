@@ -7,14 +7,61 @@ const require = createRequire(import.meta.url);
 const wasmHeader = Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]);
 const decoderId = 'virtual:physforge-b4-gunzip';
 
+// Printable ASCII with no quotes, backslash, markup delimiters, or template
+// interpolation. Every encoded character stays one byte in minified HTML.
+const __pfB4Alphabet85 = '!#%()*+,-.0123456789:;=?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~';
+
+function encodeB4Radix85(bytes) {
+  const groups = new Array(Math.ceil(bytes.length / 4));
+  for (let i = 0; i < bytes.length; i += 4) {
+    let value = bytes[i] * 0x1000000 + (bytes[i + 1] ?? 0) * 0x10000 +
+      (bytes[i + 2] ?? 0) * 0x100 + (bytes[i + 3] ?? 0);
+    let group = '';
+    for (let digit = 0; digit < 5; digit++) {
+      group = __pfB4Alphabet85[value % 85] + group;
+      value = Math.floor(value / 85);
+    }
+    groups[i / 4] = group;
+  }
+  return groups.join('');
+}
+
+// This same implementation is emitted into the B4-only module, without a
+// second decoder, a platform text decoder, or an external browser resource.
+function __pfB4Decode85(encoded, byteLength) {
+  if (typeof encoded !== 'string' || !Number.isSafeInteger(byteLength) || byteLength < 0 ||
+      encoded.length !== 5 * Math.ceil(byteLength / 4)) {
+    throw new Error('Invalid B4 radix85 length');
+  }
+  const digits = new Int8Array(128).fill(-1);
+  for (let i = 0; i < __pfB4Alphabet85.length; i++) digits[__pfB4Alphabet85.charCodeAt(i)] = i;
+  const bytes = new Uint8Array(byteLength);
+  let written = 0;
+  for (let i = 0; i < encoded.length; i += 5) {
+    let value = 0;
+    for (let j = 0; j < 5; j++) {
+      const digit = digits[encoded.charCodeAt(i + j)];
+      if (!(digit >= 0)) throw new Error('Invalid B4 radix85 digit');
+      value = value * 85 + digit;
+    }
+    if (value > 0xffffffff) throw new Error('B4 radix85 group exceeds 32 bits');
+    const count = Math.min(4, byteLength - written);
+    if (count < 4 && value % (2 ** (8 * (4 - count))) !== 0) {
+      throw new Error('Non-canonical B4 radix85 tail');
+    }
+    for (let j = 0; j < count; j++) bytes[written++] = value >>> (24 - 8 * j);
+  }
+  return bytes;
+}
+
 // Match the pinned upstream initializer, never rewrite arbitrary generated identifiers.
 export function compressRapierInitializer(code) {
   const pattern = /module_or_path:([A-Za-z_$][\w$]*)\.toByteArray\("(AGFzbQEA[A-Za-z0-9+/=]{10000,})"\)\.buffer/g;
   const matches = [...code.matchAll(pattern)];
-  if (matches.length !== 1 || code.includes('__pfB4Gunzip')) {
+  if (matches.length !== 1 || ['__pfB4Gunzip', '__pfB4Alphabet85', '__pfB4Decode85'].some(name => code.includes(name))) {
     throw new Error('Unexpected Rapier initializer; review B4 compression for upstream changes');
   }
-  const [, decoder, base64] = matches[0];
+  const [, , base64] = matches[0];
   const wasm = Buffer.from(base64, 'base64');
   const compressed = gzipSync(wasm, { level: 9 });
   if (!wasm.subarray(0, 8).equals(wasmHeader) ||
@@ -22,8 +69,13 @@ export function compressRapierInitializer(code) {
       !gunzipSync(compressed).equals(wasm)) {
     throw new Error('B4 WASM byte roundtrip failed');
   }
+  const encoded = encodeB4Radix85(compressed);
+  if (!Buffer.from(__pfB4Decode85(encoded, compressed.length)).equals(compressed)) {
+    throw new Error('B4 radix85 byte roundtrip failed');
+  }
   return `import { gunzipSync as __pfB4Gunzip } from '${decoderId}';\n` +
-    code.replace(matches[0][0], `module_or_path:__pfB4Gunzip(${decoder}.toByteArray("${compressed.toString('base64')}")).buffer`);
+    `const __pfB4Alphabet85 = ${JSON.stringify(__pfB4Alphabet85)};\n${__pfB4Decode85.toString()}\n` +
+    code.replace(matches[0][0], `module_or_path:__pfB4Gunzip(__pfB4Decode85("${encoded}",${compressed.length})).buffer`);
 }
 
 export function b4CompressionPlugin() {

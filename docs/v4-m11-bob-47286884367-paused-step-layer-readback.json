@@ -1,0 +1,296 @@
+{
+  "kind": "physforge-m11-scoped-f-native-readback",
+  "scope": "large-angle-nonisochronous, 60-degree paused Bob, 1280×720 CSS DPR1 chalkboard",
+  "officialConclusion": "success",
+  "runtime": {
+    "head": "cf84775d9b8a80f33a27d15c0456e5e7e103c1e9",
+    "base": "3a7a96f542cde1c0ba9df330c2de3b4184eed154",
+    "source": "a9160add490c09fbf74e3e0fc2fbc1e208740469",
+    "preservedBobCycle": {
+      "run": 47284716901,
+      "activation": "08b10bc5f3b75322b03f30313ace95f12603d0e0",
+      "conclusion": "failure",
+      "artifact": 15816948710,
+      "bytes": 5008253,
+      "sha256": "d899a954638779040d62745ac53d3d63f050d04c650cd22bf305a55ba82e6a8b",
+      "scope": "A–F verified separately; no cycle rerun"
+    },
+    "pausedG": {
+      "run": 47286124220,
+      "head": "5809ab70812228fc54452346c94f1150ff68435c",
+      "conclusion": "success",
+      "artifact": 15817107781,
+      "sha256": "da9c3ded61122a74efe0aca409ff958e6f8385632280a05699fc85754ee410be"
+    },
+    "previousRun": {
+      "id": 47282658392,
+      "head": "ee11c6039beb2e2410f6a3dd20b432f2a6d40abe",
+      "conclusion": "failure",
+      "buildStep": "success"
+    },
+    "dist": {
+      "id": 15816229136,
+      "bytes": 20558209,
+      "sha256": "0b3d544263768eb76f1f199107f8bd711c348a6df8ec42a0a92a05d20e0b01c1",
+      "crcEntries": 648
+    },
+    "fonts": {
+      "id": 15785562503,
+      "bytes": 19499972,
+      "sha256": "733c9bfd5a33f2de819501d80cfa597baf5ca3d2e46ec0a31cfb6bc34c245254",
+      "crcEntries": 3
+    },
+    "provenance": {
+      "source": "a9160add490c09fbf74e3e0fc2fbc1e208740469",
+      "run": "47282658392",
+      "indexSha256": "b22539c748e27b9a3577862d4d7e8334b10afcae7a867bcf5b98d53ccf1005b3",
+      "distSha256": "6fef94a47af21e2c3e1a0a6adc0749f4c98350bb7ffdb13dc49a3c0c80587f8b",
+      "files": 647,
+      "entryGzipBytes": 343315
+    },
+    "noRebuild": true,
+    "stampSha256": "98ed605155381d860441ea7aa880d38d22d29be669fc8cf2138bc591f1ab804b",
+    "tree": "6fef94a47af21e2c3e1a0a6adc0749f4c98350bb7ffdb13dc49a3c0c80587f8b",
+    "priorGroundCycle": {
+      "run": 47250543868,
+      "artifact": 15801660028,
+      "archiveSha256": "3718125e104c9f5525e2a8183b32cea7ca7626f10f0a189e0b0438df8143e08d"
+    },
+    "priorScopedReadback": "docs/v4-m11-bob-47282658392-exact-native-offline-palette-readback.json"
+  },
+  "archive": {
+    "id": 15816704024,
+    "bytes": 4306003,
+    "sha256": "f512a74f20cfec16641d3c136fecf88e88ae0283389dc6afce7b95a830b29e90",
+    "crcEntries": 15,
+    "receiptSha256": "f58656ab3e5b604d7e527860204c8df42b5961fb508fe5255080bad974fb76d2"
+  },
+  "step": {
+    "realClicks": 1,
+    "t0": 0,
+    "t1": 0.016666666666666666,
+    "scope": {
+      "readoutT": 0.016666666666666666,
+      "plotT": 0.016666666666666666,
+      "plotCount": 2,
+      "plotVisible": true,
+      "channelA": "thetaRad",
+      "channelB": "thetaLinearRad"
+    },
+    "status": "PASS_SCOPED_ONE_NATIVE_STEP"
+  },
+  "layer": {
+    "glyph": [
+      [
+        {
+          "key": "card",
+          "min": 5,
+          "box": [
+            18,
+            77,
+            117,
+            92
+          ],
+          "count": 367
+        },
+        {
+          "key": "amplitude",
+          "min": 4,
+          "box": [
+            18,
+            182,
+            71,
+            192
+          ],
+          "count": 76
+        },
+        {
+          "key": "projection",
+          "min": 4,
+          "box": [
+            18,
+            195,
+            101,
+            206
+          ],
+          "count": 115
+        }
+      ],
+      [
+        {
+          "key": "card",
+          "min": 5,
+          "box": [
+            18,
+            77,
+            117,
+            92
+          ],
+          "count": 0
+        },
+        {
+          "key": "amplitude",
+          "min": 4,
+          "box": [
+            18,
+            182,
+            71,
+            192
+          ],
+          "count": 0
+        },
+        {
+          "key": "projection",
+          "min": 4,
+          "box": [
+            18,
+            195,
+            101,
+            206
+          ],
+          "count": 0
+        }
+      ],
+      [
+        {
+          "key": "card",
+          "min": 5,
+          "box": [
+            18,
+            77,
+            117,
+            92
+          ],
+          "count": 367
+        },
+        {
+          "key": "amplitude",
+          "min": 4,
+          "box": [
+            18,
+            182,
+            71,
+            192
+          ],
+          "count": 76
+        },
+        {
+          "key": "projection",
+          "min": 4,
+          "box": [
+            18,
+            195,
+            101,
+            206
+          ],
+          "count": 115
+        }
+      ]
+    ],
+    "traceTime": 0.016666666666666666,
+    "bodyUnchanged": true,
+    "scopeUnchanged": true,
+    "status": "PASS_SCOPED_REAL_REFERENCECIRCLE_OFF_AND_ON"
+  },
+  "measuredRaw": {
+    "verifiedPngs": 8,
+    "allOpaque": true,
+    "changedCanvasPixelsWhenOff": 27390,
+    "changedCanvasBoundingBoxWhenOff": [
+      11,
+      71,
+      199,
+      217
+    ],
+    "restoredCanvasByteIdentical": true,
+    "viewportDifferencesOutsideCanvasNotScored": true,
+    "manualOriginalReview": "The native M11 panel shows θ = 59.944°, θlin = 59.932° and active synchronized curves; the circular projection display disappears independently without shifting the pendulum or its readouts."
+  },
+  "images": [
+    {
+      "file": "F0-at-real-60-degree-release-Canvas-original.png",
+      "sha256": "de8bf75d63c0664da7f80109e90b5f42f12200c8ac5284ec25af979f1fba30d4",
+      "size": [
+        1232,
+        672
+      ],
+      "bytes": 656355,
+      "desc": "Untouched live Canvas PNG; not a reconstructed pose"
+    },
+    {
+      "file": "F0-at-real-60-degree-release-window-original.png",
+      "sha256": "7956d7f7bd3642f8f5a157e16b0f6ccbf3385f7b8ac744e6aef716a2ba9162f1",
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 423337,
+      "desc": "Untouched native browser viewport PNG"
+    },
+    {
+      "file": "F1-after-one-trusted-paused-Step-layer-on-Canvas-original.png",
+      "sha256": "156ef29aedb7e79b9d2247dabbbacbc0b253afd03bb11d51f114ff1344894c57",
+      "size": [
+        1232,
+        672
+      ],
+      "bytes": 655926,
+      "desc": "Untouched live Canvas PNG; not a reconstructed pose"
+    },
+    {
+      "file": "F1-after-one-trusted-paused-Step-layer-on-window-original.png",
+      "sha256": "6b689ee8d7b74e8f11efb31db021411594cd86c1c119f684666acc102dbf3d95",
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 427666,
+      "desc": "Untouched native browser viewport PNG"
+    },
+    {
+      "file": "F2-real-reference-circle-unchecked-Canvas-original.png",
+      "sha256": "a4667366b38b89a157b3caaf9f6bd272405637d670afd81580b421ab05cbe3c1",
+      "size": [
+        1232,
+        672
+      ],
+      "bytes": 664678,
+      "desc": "Untouched live Canvas PNG; not a reconstructed pose"
+    },
+    {
+      "file": "F2-real-reference-circle-unchecked-window-original.png",
+      "sha256": "73abb79ae679d0e4c512d539d36f6d6d1056bc38341d2735411a49b0951749a2",
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 427074,
+      "desc": "Untouched native browser viewport PNG"
+    },
+    {
+      "file": "F3-real-reference-circle-rechecked-Canvas-original.png",
+      "sha256": "156ef29aedb7e79b9d2247dabbbacbc0b253afd03bb11d51f114ff1344894c57",
+      "size": [
+        1232,
+        672
+      ],
+      "bytes": 655926,
+      "desc": "Untouched live Canvas PNG; not a reconstructed pose"
+    },
+    {
+      "file": "F3-real-reference-circle-rechecked-window-original.png",
+      "sha256": "e726d148093e6a56faf467e3ba0360a7dab7eb12d36ded8d549514970b072d85",
+      "size": [
+        1280,
+        720
+      ],
+      "bytes": 425465,
+      "desc": "Untouched native browser viewport PNG"
+    }
+  ],
+  "scopeLimits": [
+    "Tests one native paused Step and exactly one reference-circle off/on pair only.",
+    "No current strict project-wide claim; no repeat Ground/Bob cycle, resize, Story, or cross-device coverage.",
+    "Unmodified independently verified paths are referenced separately; prior official run failures remain in their receipts."
+  ]
+}

@@ -1,0 +1,108 @@
+name: V4 W02 exact source and late-screen regression
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - 'simulations/wave-2d-ripple-fdtd/**'
+      - 'scripts/requalification-fdtd-late.mjs'
+      - '.github/workflows/v4-visual-requalification-t06-fdtd-source.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  w02:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run simulations/wave-2d-ripple-fdtd
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const root='apps/web/dist';
+          const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+          function walk(dir){
+            return fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)
+              .flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          }
+          const html=fs.readFileSync(path.join(root,'index.html'));
+          const js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if(!js)throw Error('No bundled entry on /PhysForge/');
+          const {gzipSync}=await import('node:zlib');
+          const entryGzipBytes=gzipSync(fs.readFileSync(path.join(root,'assets',js))).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+            run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          const json=JSON.stringify(provenance,null,2);
+          fs.writeFileSync(path.join(root,'t02-build-provenance.json'),json);
+          console.log(json);
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 46930358860
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner font and choose real browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Measure every valid preset without substituting new solver metadata
+        timeout-minutes: 5
+        env:
+          PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+        run: |
+          node scripts/requalification-fdtd-late.mjs
+          mv artifacts/requalification-fdtd-late artifacts/requalification-fdtd-all
+      - name: Independently gate long-window single-slit profile and nonzero received signal
+        timeout-minutes: 5
+        env:
+          PHYSFORGE_PRODUCT_SHA: ${{ github.sha }}
+          FDTD_ONLY: fdtd-single-slit-diffraction
+          FDTD_EXTENDED_SINGLE: '1'
+        run: |
+          node scripts/requalification-fdtd-late.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const q = JSON.parse(fs.readFileSync('artifacts/requalification-fdtd-late/report.json'));
+          const caseResult = q.data['fdtd-single-slit-diffraction'];
+          assert.deepEqual(q.periods, [20, 28, 36, 44]);
+          assert.ok(caseResult.repeatability.earlier < .03 && caseResult.repeatability.later < .03,
+            JSON.stringify(caseResult.repeatability));
+          assert.ok(caseResult.windows.every(w => w[75] > .025 && w[75] < .045),
+            'stability cannot be achieved by silencing the receiver');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-W02-soft-sheet-exact
+          path: |
+            artifacts/requalification-fdtd-all/
+            artifacts/requalification-fdtd-late/
+          retention-days: 14
+          if-no-files-found: warn

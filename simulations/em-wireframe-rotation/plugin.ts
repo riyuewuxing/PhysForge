@@ -264,7 +264,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
         label('rotation-emf',0,-1.25*L,'ℰ='+s.emfV.toFixed(3)+' V · τ='+s.emTorqueNm.toFixed(3)+' N·m',gold);
         label('rotation-work',0,-1.5*L,'P驱动='+s.drivePowerW.toFixed(3)+' W',muted);
       }
-      resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();return;
+      resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();return;
     }
     const low=p.fieldProfile==='single-zone'?-H:-2*H,follow=s.centerY<low-2.5*L;
     if(layers.has('fields')&&!follow){
@@ -309,7 +309,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
       label('loop-emf',0,cy-half-.18,'Φ='+s.fluxWb.toFixed(3)+' Wb · ℰ='+s.emfV.toFixed(3)+' V',gold);
       if(follow)label('off-field',0,cy+L,'磁区已在上方 · 实际 y 连续推进',muted);
     }
-    resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+    resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();
   },
   formatFormulas:(s,p)=>p.mode==='wireframe-gravity-fall'?[
     {id:'wireframe-emf',label:'平动磁通梯度与感应电动势',latex:'\\begin{gathered}G=d\\Phi/dy,\\quad\\mathcal E=-Gv\\\\I=\\mathcal E/R\\end{gathered}',substitutedLatex:'\\begin{gathered}\\Phi='+s.fluxWb.toFixed(3)+'\\,\\mathrm{Wb}\\\\\\mathcal E='+s.emfV.toFixed(3)+'\\,\\mathrm V\\end{gathered}'},

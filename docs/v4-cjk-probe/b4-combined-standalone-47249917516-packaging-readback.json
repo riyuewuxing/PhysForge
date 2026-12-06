@@ -1,0 +1,33 @@
+{
+  "scope": "One exact combined candidate B4 HTML file, static package only. Candidate staged web picker scope was separately confirmed on isolated compatible B4 source. Exact combined tree same product after this docs-only receipt. Canonical requalification branch only; no main/release.",
+  "status": "B4_COMBINED_ONE_HTML_PACKAGING_PASS_FILE_URL_CJK_NOT_RUN",
+  "candidate": "30c9749f16ad31dea6c6a4f8c9d11bdc7a2480ad",
+  "artifact": 15799015671,
+  "rawZipSha256": "a71e4996d5d0492d20da12cfba228070a6ff7d72c9bb7fed10ec407ee14338ba",
+  "verified": {
+    "product": "30c9749f16ad31dea6c6a4f8c9d11bdc7a2480ad",
+    "run": "47249917516",
+    "bytes": 2489889,
+    "htmlSha256": "f37cb29630dd3f0b9877c4a97d6e214d2487f264aaed34755d71032413991e36",
+    "capacityStandards": {
+      "limitExclusiveBytes": 2500000,
+      "maxAdditionalBytes": 10110
+    },
+    "inlineDistinctFonts": 20,
+    "fileUrlBrowser": "NOT_RUN",
+    "standaloneCjkPositive": "NOT_RUN"
+  },
+  "independentEvidence": "Raw ZIP digest/CRC and actual extracted HTML bytes and SHA verified. Scanned independently for approved embedded base64 WOFF2 SHA and explicit product family; not present. No browser was invoked by the package check.",
+  "relatedWeb": {
+    "receipt": "docs/v4-cjk-probe/b4-compact-picker-47247171954-native-readback.json",
+    "isolatedExactSource": "4cd3e6f3506650b8dd86dd8bad66b622a7fcbec1",
+    "browserRun": 47247171954,
+    "scope": "Root/Pages stopped-origin 1280 DPR1, six closed labels/Atwood signature."
+  },
+  "notProven": [
+    "file:// no-system CJK",
+    "neighbor controls with missing Han",
+    "all wide/native popup layouts",
+    "whole application or strict preset promotion"
+  ]
+}

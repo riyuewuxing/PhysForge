@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "scope": "B4 analytical Atwood, 1280 × 720 classroom; product unchanged by harness; strict acceptance remains NOT_REVIEWED",
+  "github": {
+    "run": 47210375237,
+    "artifact": 15774359695,
+    "archiveSha256": "a4badda0511d0ede1ee4f9f8a4993cced46f6a668cb1621ef16627b70c38f28c",
+    "source": "cb87cd55fe92a159bf909d03ba4a1e098a07c0ec",
+    "product": {
+      "source": "65400adfef0466f37abe4eb51b89104a3936c70f",
+      "run": "47208916454",
+      "indexSha256": "16b7efdbbada9119e2ae7f2e9deb2fbc3d3bfc90035783d5a7a11918f93a129d",
+      "distSha256": "63792f5b53e1e5d380ef7c2a735a1a45717bc4c2aed504fb2a06c9a795b779a9",
+      "entryGzipBytes": 333782,
+      "entry": "assets/index-Bq-GHEYC.js",
+      "manifestSha256": "62d047b1b8d69936f693c4fdb1b16ce94590a6c002dcaabd159a18132d2b6ef9"
+    },
+    "buildArchiveId": 15777100001,
+    "buildArchiveSha256": "eded72588a23df8b52776dda97b11c297083d94e2b10a451e1fa83a1879ba5e7"
+  },
+  "reportSha256": "b9915e95504454b542156064ee29dcd207aaa331657f97437fee09ba423575b0",
+  "rootIndependentReadback": {
+    "zipCrc": true,
+    "all14OriginalPngDimensionsAndHashesVerified": true,
+    "terminalOriginalVisuallyRead": true,
+    "vp8": {
+      "sha256": "3df32014db4994bcac63204f35017b2cceffcc4ef23fad3214bc602577ac4d49",
+      "width": 944,
+      "height": 582,
+      "decodedFrames": 43,
+      "firstPtsS": 0,
+      "lastPtsS": 1.386,
+      "maxPtsGapS": 0.036,
+      "nativeRecordingStartModelS": 0.0875,
+      "startedBeforePlay": false,
+      "verdict": "OPEN_START_NOT_CAPTURED; independent frame quality does not recover the initial interval"
+    }
+  },
+  "proof": {
+    "samples": 86,
+    "physicalStartS": 0,
+    "physicalEndS": 0.7026934100999008,
+    "activeWallSec": 1.4033000000000029,
+    "observedModelToWallRatio": 0.4977743486305371,
+    "eventBracketS": [
+      0.6958333333333321,
+      0.7026934100999008
+    ],
+    "maxPaintGapS": 0.00833333333333336,
+    "exactAutoHalt": true,
+    "fixedCamera": {
+      "width": 944,
+      "height": 582,
+      "scale": 1.068934224453903,
+      "offsetX": 45.70691267528278,
+      "offsetY": 75.49380627200244
+    },
+    "massSizesCss": {
+      "left": 65.6958422875573,
+      "right": 71.66819158642619
+    }
+  },
+  "actualControls": {
+    "actualVelocityLayerToggle": true,
+    "scalarSpeed": 0.5,
+    "singleStepPhysicalS": 0.016666666666666666,
+    "resetZeroBeforePresentation": true,
+    "forceOverlay": {
+      "visibleNames": [
+        "m₁g = 9.80 N",
+        "T = 13.07 N",
+        "m₂g = 19.60 N",
+        "T = 13.07 N"
+      ],
+      "observedOverlap": [],
+      "clippedGlyphs": []
+    },
+    "fullscreenChalkboardHover": {
+      "x": 513.3133577673648,
+      "y": 318.07447099575666,
+      "hoverGlyph": {
+        "text": "m₂=2.0kg",
+        "ink": "#f472b6",
+        "fontPx": 12,
+        "l": 533.3133577673648,
+        "r": 586.0442079870913,
+        "u": 216.63697099575663,
+        "b": 231.63697099575663
+      },
+      "anchorPreserved": true
+    },
+    "fullscreenProjectorHover": {
+      "x": 513.3133577673648,
+      "y": 438.4925778972241,
+      "hoverGlyph": {
+        "text": "m₂=2.0kg",
+        "ink": "#f472b6",
+        "fontPx": 12,
+        "l": 533.3133577673648,
+        "r": 586.0442079870913,
+        "u": 337.0550778972241,
+        "b": 352.0550778972241
+      },
+      "anchorPreserved": true
+    }
+  },
+  "originals": [
+    {
+      "file": "studio-real-velocity-layer-off.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "c3fc8b96d1abb309d8c0c1e3f406c6c4707068c14b53af140e596ada050f45d9",
+      "phase": "studio-real-velocity-layer-off"
+    },
+    {
+      "file": "studio-restored-layer-zero.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "972113e026d7f4439e53050ee13b1aa6d13436e366fdedbf99bd1448aa943192",
+      "phase": "studio-restored-layer-zero"
+    },
+    {
+      "file": "fullscreen-chalkboard-zero.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "3e9504a19c208cd83ff1ed49f5528544d7a3253b724f3c91ae5a363e765cdfab",
+      "phase": "fullscreen-chalkboard-zero"
+    },
+    {
+      "file": "fullscreen-real-force-overlay.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "14751a24746d6b86c6d36400982bf8934c8f9a69d9bc854bb465885928d1ef9f",
+      "phase": "fullscreen-real-force-overlay"
+    },
+    {
+      "file": "fullscreen-actual-hover-zero.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "b2d78d0eb9776b9d1c1be1d39dea2e13c113d232a678404be624484ad1607efe",
+      "phase": "fullscreen-actual-hover-zero"
+    },
+    {
+      "file": "fullscreen-real-pulley-terminal.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "150d3dc17002a519c9a43841a0f6408c1936580a3161e1013bd7fc40b55d1157",
+      "phase": "fullscreen-real-pulley-terminal"
+    },
+    {
+      "file": "fullscreen-terminal-docked-formula-values.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "150d3dc17002a519c9a43841a0f6408c1936580a3161e1013bd7fc40b55d1157",
+      "phase": "fullscreen-terminal-docked-formula-values"
+    },
+    {
+      "file": "studio-after-fullscreen-unchanged-terminal.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "74ca958341f7f77d070d71d2f927eab0b502b632c21e2593cb28ad29ed92dedd",
+      "phase": "studio-after-fullscreen-unchanged-terminal"
+    },
+    {
+      "file": "fullscreen-projector-actual-terminal.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "b1820a634011db9c0b5d6deea5ceba1227688269e33a9a2c12ce53c89ac2b99a",
+      "phase": "fullscreen-projector-actual-terminal"
+    },
+    {
+      "file": "fullscreen-projector-actual-hover.png",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "bbe19875f733e8a9c8ba868ec3d8b488f3a573ddb79fb8f373bee8ae645d0e04",
+      "phase": "fullscreen-projector-actual-hover"
+    },
+    {
+      "file": "live-initial.png",
+      "dimensions": [
+        944,
+        582
+      ],
+      "sha256": "4d42cf41cc3b0ee18b798a2ff23a2f1995750301d6a76a11307395e9c5328791",
+      "phase": "initial"
+    },
+    {
+      "file": "live-mid-motion.png",
+      "dimensions": [
+        944,
+        582
+      ],
+      "sha256": "3f42f8815729097c500c5dd8d9d0d8dead93645438660a23a8a4af47ca6354c0",
+      "phase": "mid-motion"
+    },
+    {
+      "file": "live-last-before-first-pulley-contact.png",
+      "dimensions": [
+        944,
+        582
+      ],
+      "sha256": "b829e7be5151d7e7a3fac2f64fdd9791400699731a1255e5faedb2ffa4cb671f",
+      "phase": "last-before-first-pulley-contact"
+    },
+    {
+      "file": "live-first-pulley-contact.png",
+      "dimensions": [
+        944,
+        582
+      ],
+      "sha256": "bb20b1cb018a7e7b0bb6798edf24c06243afedb56e28cd941c3520c4fe18cee4",
+      "phase": "first-pulley-contact"
+    }
+  ],
+  "nonclaims": [
+    "No strict row promotion",
+    "The video does not prove a continuous rest-to-first-contact run",
+    "No external hardware or exhaustive theme/control combinations verified"
+  ]
+}

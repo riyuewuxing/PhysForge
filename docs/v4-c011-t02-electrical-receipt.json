@@ -1,0 +1,154 @@
+{
+  "cluster": 11,
+  "turn": 2,
+  "status": "SCOPED_INTEGRATED_PASS_NOT_STRICT",
+  "verifiedUnifiedBase": "45e732961fa21d3b9770d762a37c520d0c687ab3",
+  "E08": {
+    "sha": "c1c3d331ba7547f0fd1c101d14c219dcc34cf63a",
+    "run": 47615113036,
+    "artifact": 15972629449,
+    "zipSha256": "59983fae0067a951696e80589f6ca3d38f2aae57dbddb4c7a897a324d57f2ef5",
+    "tests": 86,
+    "images": 28,
+    "hashVerified": 28,
+    "status": "SCOPED_PASS",
+    "nextGridCandidate": "14890683d329ba98a8216673dd91aaa34e86d647",
+    "gridCandidate": {
+      "sha": "14890683d329ba98a8216673dd91aaa34e86d647",
+      "run": 47615616346,
+      "artifact": 15973167157,
+      "status": "FAIL",
+      "passed": 20,
+      "total": 28,
+      "reason": "Open switch line crosses third-secondary heading and invalid-request label gap <2 CSS px; fixed in unified candidate."
+    }
+  },
+  "E07": {
+    "sha": "cdf13addc5e76e69a3e15b5cf4613514a2ae2293",
+    "run": 47615260607,
+    "artifact": 15972658093,
+    "zipSha256": "a5120abf498449c448244f4ced4ef2ad077e862d1b881742a88afe47406d65e7",
+    "tests": 78,
+    "images": 24,
+    "hashVerified": 24,
+    "status": "SCOPED_PASS"
+  },
+  "Q06": {
+    "head": "29f0cc4daafe5dccb7105725960e8c513e13d778",
+    "status": "STOPPED_PARTIAL",
+    "allAssignedTasksDone": false,
+    "source": "2a7d8e7c9d25684d15ea79a80e19b473282a7fae",
+    "run": 47613632552,
+    "artifact": 15972576625,
+    "zipSha256": "1129caa1ba636812f6345a865279ac891fa48d6df42f3c8ca80e37fa4bf04077",
+    "hashVerified": 72,
+    "scope": "canvas-only 9 presets; 14 matrix rows; remaining real host, controls, export, offline, scientific HOLD; no product edits",
+    "testsVerified": 69
+  },
+  "strict": {
+    "passed": 155,
+    "total": 258
+  },
+  "limits": "No strict promotion, no new assignments, no private CI/local user device/main/deploy. Final unified scoped product verified. Parent manual original review and model-specific A-G closure remain; do not infer full acceptance. Actual effective wall time not sampled.",
+  "integration": {
+    "first": {
+      "sha": "2cb595e2ed2411db01eeab67c6abe5c12d2bd0e4",
+      "run": 47615951191,
+      "artifact": 15973312558,
+      "testsPassed": 209,
+      "testsFailed": 2,
+      "root": "E07 Canvas mock missing actualBoundingBox metrics; former exact diagram bounds stale. Downstream probes attempted without dist."
+    },
+    "final": {
+      "sha": "45e732961fa21d3b9770d762a37c520d0c687ab3",
+      "branch": "cloud/v4-c011-t02-electrical-integration",
+      "run": 47616343579,
+      "artifact": 15973691634,
+      "zipSha256": "4f35de95ba5dbe74637b761c075328a2688ac915c62b1fccd44f2e898ce143b2",
+      "status": "success",
+      "tests": 211,
+      "typecheck": true,
+      "build": true,
+      "members": 305,
+      "png": 264,
+      "crc": true,
+      "verified": {
+        "E07": 24,
+        "E08": 28,
+        "title": 65,
+        "M03": 16,
+        "E02": 11,
+        "C03": 24,
+        "N01": 67,
+        "C01motion": 15,
+        "C01native": 20,
+        "C01views": 20
+      },
+      "notes": "Added finite-coordinate assertions and complete deterministic Canvas mock font metrics; updated bounds to intentionally redesigned geometry; all prior spatial and original N01 assertions retained. Browser probes gated on successful build; old failure preserved. No physical engines/presets touched."
+    }
+  },
+  "Q01": {
+    "head": "79a82f0a06822051345fefb831dd1797aaec86f8",
+    "status": "STOPPED_PARTIAL",
+    "done": false,
+    "run": 47615196047,
+    "source": "04ec25aae8700ec1ece6d29d00a23bd5b013ea5e",
+    "fullArtifact": 15973790465,
+    "reviewArtifact": 15972869477,
+    "reviewZipSha256": "d9e65dd4a079ca3d9044c20b6f92cae644436b9aea36b5c92b664e89c0315189",
+    "reviewMembersVerified": 56,
+    "review": "All 56 1280x720 image contact sheet views reviewed; original deflection-capacitor-tube small field body. Full artifact not yet downloaded. B/C HOLD; no strict."
+  },
+  "Q03": {
+    "head": "5f6119a22e7f39166fa6d885d96a6155320dd017",
+    "status": "STOPPED_PARTIAL",
+    "done": false,
+    "run": 47614405828,
+    "artifact": 15972623295,
+    "zipSha256": "1ba70615c1546af08dbb50bdc6391e3f9718441251bb65ef7b755442795ea072",
+    "crc": true,
+    "png": 105,
+    "reportHashesVerified": 51,
+    "tests": 23,
+    "b1Timeline": 3,
+    "e10Rows": 9,
+    "holds": "finite-solenoid-3d full domain overlap 2/3/2; export check interrupted by broad URL guard; no offline execution; B1/E10 primary original contact sheet inspected; no strict."
+  },
+  "Q05": {
+    "head": "67b69393bc9bf8cab24d8219bb8a9b94ceab3ed7",
+    "status": "STOPPED_WITH_HOLDS",
+    "done": true,
+    "run": 47615303221,
+    "artifact": 15972598454,
+    "zipSha256": "f8098c3a351bd417a74149e7de1226fe266d22fbeeb3eb1e445a3c65467fae78",
+    "innerSha256": "a9f54abebc30ff618df6c177a67784c4d50f13b5e9f59129c9a680e88686697e",
+    "innerMembersVerified": 89,
+    "outerManifestMatches": 88,
+    "outerReportDifference": "only bundle and member_count fields appended after packaging; original inner report matches manifest; no evidence corruption",
+    "png": 75,
+    "rows": 13,
+    "review": "Contact sheets for 72/75 images, actual photoelectric-sodium-violet phone original confirms compact two-column subject centered amid blank vertical space; retain B HOLD and investigate portrait stacking. No strict."
+  },
+  "Q02": {
+    "head": "406293180aeb6825be9b026886e63054c3602749",
+    "status": "RUNNING_STALE",
+    "done": false,
+    "latestRun": 47616483077,
+    "runStatus": "completed/failure",
+    "reassign": false
+  },
+  "Q04": {
+    "head": "dbc24f074aa11083ba8e7069f65aa7381fb7f5ac",
+    "status": "RUNNING",
+    "done": false,
+    "latestRun": 47616802719,
+    "runStatus": "in_progress",
+    "reassign": false
+  },
+  "next": [
+    "Recheck Q02 and Q04 final state/receipt without premature reassignment; inspect and integrate only necessary source/test changes.",
+    "Retain Q01 E01 body/label visual holds, Q03 E10 overlay and unfinished export/offline, Q05 N01 portrait density, Q06 real host controls and authorized scope holds; make targeted actual fixes.",
+    "Finish Sol N03/S02 A-G gap reconciliation on new unified base and preserved exact evidence; mixed/excluded cases retain scope restrictions.",
+    "No main merge/deployment until final authorization and gate."
+  ]
+}

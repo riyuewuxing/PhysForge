@@ -1,0 +1,68 @@
+name: V4 B4 narrow native Atwood story fit
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-visual-requalification-t07-b4-atwood-story-narrow.yml'
+      - 'scripts/requalification-b4-atwood-story-narrow.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_PRODUCT_BUILD_RUN: '47224874252'
+      PHYSFORGE_PRODUCT_SHA: c031350ffbe67957265386a2b4aafe30667e57b3
+      PHYSFORGE_PRODUCT_DIST_SHA256: 5f37d6e125e2927cd9c84003ca5ece3086cea4585a8a26ff528210a5871ea18e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          run-id: 47224874252
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: 47224874252
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Check scoped runner glyph support
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Select native Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Measure the actual 5/6 Atwood story pose, caption and blackout
+        timeout-minutes: 9
+        run: |
+          mkdir -p artifacts/requalification-b4-atwood-story-narrow
+          node --check scripts/requalification-b4-atwood-story-narrow.mjs
+          node scripts/requalification-b4-atwood-story-narrow.mjs 2>&1 | tee artifacts/requalification-b4-atwood-story-narrow/workflow.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B4-atwood-story-narrow-native-evidence
+          path: artifacts/requalification-b4-atwood-story-narrow/
+          if-no-files-found: error
+          retention-days: 14

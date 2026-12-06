@@ -13,6 +13,29 @@ function getPreset(idx: number): GravityAssistRendezvousParams {
 }
 
 describe('stse-gravity-assist-rendezvous invariants (S04)', () => {
+  it('represents every numeric default, preset, and endpoint exactly on its range lattice', () => {
+    for (const field of stseGravityAssistRendezvousPlugin.paramSchema) {
+      if (field.kind !== 'number' || field.min === undefined || field.max === undefined || field.step === undefined) continue;
+      const {min,max,step}=field;
+      const lattice=(n:number)=>{
+        expect(n).toBeGreaterThanOrEqual(min);
+        expect(n).toBeLessThanOrEqual(max);
+        const index=(n-min)/step;
+        expect(index).toBeCloseTo(Math.round(index),9);
+      };
+      lattice(field.defaultValue);
+      lattice(max);
+      for (const [i] of gravityAssistPresets.entries()) {
+        const value=getPreset(i)[field.key as keyof GravityAssistRendezvousParams];
+        if (typeof value === 'number') lattice(value);
+      }
+    }
+    const p=getPreset(0);
+    const [handle]=stseGravityAssistRendezvousPlugin.getControlHandles!(createInitialState(p),p);
+    expect(handle?.onDrag({x:0,y:-0.37})).toEqual({impactParam:0.37,flybySide:'trailing'});
+    expect(handle?.onDrag({x:0,y:1.4})).toEqual({impactParam:1.2,flybySide:'leading'});
+  });
+
   it('conserves planet-frame encounter speed (< 1e-5) while speeding up trailing vs slowing down leading flybys', () => {
     const trailing = getPreset(0);
     let stT = createInitialState(trailing);
@@ -110,5 +133,33 @@ describe('H53 F07 independent educational state/representation regressions',()=>
     const frame=stseGravityAssistRendezvousPlugin.referenceFrames!.find(f=>f.id==='planet-frame')!;
     expect(frame.getOrigin(state,a)).toEqual(state.planetPos);
     expect(frame.getVelocity!(state,a)).toEqual(state.planetVel);
+  });
+});
+
+describe('S04 measured presentation trail', () => {
+  it('keeps approach and closest passage at both actual workbench step rates', () => {
+    const p=getPreset(0);
+    for(const dt of [1/120,1/240]){
+      let s=createInitialState(p), minimum=Infinity, minimumT=0;
+      while(s.t<10.68){
+        s=stepGravityAssistRendezvous(s,p,dt).nextState;
+        const r=Math.hypot(s.pos.x-s.planetPos.x,s.pos.y-s.planetPos.y);
+        if(r<minimum){minimum=r;minimumT=s.t;}
+      }
+      expect(s.trail[0]!.t).toBe(0);
+      expect(s.trail.length).toBeGreaterThan(200);
+      expect(s.trail.length).toBeLessThanOrEqual(420);
+      expect(s.trail.at(-1)!.t).toBeGreaterThan(10.62);
+      expect(s.trail.some(v=>Math.abs(v.t-minimumT)<.052)).toBe(true);
+      expect(s.trail.every((q,i,a)=>i===0||q.t-a[i-1]!.t>=.04-1e-10)).toBe(true);
+      expect(s.planetFrameSpeedRelErr).toBeLessThan(1e-5);
+    }
+  });
+  it('keeps the rendered/exported path endpoint at the actual current state', () => {
+    const p=getPreset(2), a=createInitialState(p);
+    const b=stepGravityAssistRendezvous(a,p,.015).nextState;
+    expect(b.trail).toBe(a.trail);
+    const trace=stseGravityAssistRendezvousPlugin.exportDiagramIR!(b,p).primitives.find(x=>x.kind==='trajectory');
+    expect(trace&&trace.kind==='trajectory'&&trace.points.at(-1)).toEqual(b.pos);
   });
 });

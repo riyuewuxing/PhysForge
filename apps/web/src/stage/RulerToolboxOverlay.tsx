@@ -9,7 +9,7 @@ interface Point2D {
   y: number;
 }
 
-export type MeasurementSpace = {kind:'metric';factor:number;unit:'m'|'cm'} | {kind:'vertical'|'horizontal';factor:number;unit:'mm'|'m'};
+export type MeasurementSpace = {kind:'metric';factor:number;unit:'m'|'cm'|'r₁'|'a'|'LU'} | {kind:'vertical'|'horizontal';factor:number;unit:'mm'|'m'};
 const DEFAULT_MEASUREMENT:MeasurementSpace={kind:'metric',factor:1,unit:'m'};
 export function formatRulerMeasurement(dx:number,dy:number,space:MeasurementSpace=DEFAULT_MEASUREMENT){
   if(space.kind==='vertical')return 'Δy='+ (dy*space.factor).toFixed(3)+' '+space.unit+' · 横向示意';
@@ -28,6 +28,8 @@ interface RulerToolboxOverlayProps {
   readonly viewport: Viewport;
   readonly frameOrigin: Point2D;
   readonly measurementSpace?:MeasurementSpace;
+  /** Opt-in safe-area recovery, only when the teacher explicitly requests it. */
+  readonly rulerRecoveryBounds?: {left:number;right:number;top:number;bottom:number};
 }
 
 function solveCircumcircle(
@@ -62,7 +64,8 @@ export const RulerToolboxOverlay: React.FC<RulerToolboxOverlayProps> = ({
   activeTool,
   viewport,
   frameOrigin,
-  measurementSpace=DEFAULT_MEASUREMENT
+  measurementSpace=DEFAULT_MEASUREMENT,
+  rulerRecoveryBounds
 }) => {
   const [rulerPts, setRulerPts] = useState<[Point2D, Point2D]>([
     { x: -1.0, y: 0.4 },
@@ -122,7 +125,17 @@ export const RulerToolboxOverlay: React.FC<RulerToolboxOverlayProps> = ({
     }
   };
 
-  return (
+  const recovery=rulerRecoveryBounds;
+  const needsRecovery=activeTool==='ruler'&&recovery&&recovery.right-recovery.left>100&&recovery.bottom-recovery.top>100&&rulerPts.some(p=>{const q=toScr(p);return q.x<recovery.left+10||q.x>recovery.right-10||q.y<recovery.top+10||q.y>recovery.bottom-10;});
+  const recover=()=>{
+    if(!recovery)return;
+    const center=screenToWorld((recovery.left+recovery.right)/2,(recovery.top+recovery.bottom)/2,viewport,frameOrigin);
+    const half=Math.min(1,(recovery.right-recovery.left)*.25/ppm);
+    setRulerPts([{x:center.x-half,y:center.y},{x:center.x+half,y:center.y}]);
+    setDragTarget(null);
+  };
+  return (<>
+    {needsRecovery&&<button type="button" data-testid="btn-recover-ruler" className="absolute z-30 rounded-lg border border-sky-500 bg-slate-900 px-3 py-2 text-xs text-sky-100 pointer-events-auto" style={{left:recovery.left+8,top:recovery.top+8}} onClick={recover} title="将直尺重新放置到可见区域，开始一次新的测量">直尺移出视野 · 重新放置</button>}
     <svg
       data-testid="ruler-toolbox-overlay"
       className="absolute inset-0 w-full h-full z-20 pointer-events-none select-none"
@@ -306,5 +319,5 @@ export const RulerToolboxOverlay: React.FC<RulerToolboxOverlayProps> = ({
         );
       })()}
     </svg>
-  );
+  </>);
 };

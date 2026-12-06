@@ -147,3 +147,30 @@ it('never misses a physical grid tick during long 240 Hz sequential playback',()
   }
   expect(s.t).toBeCloseTo(7.5,12);
 },30000);
+
+it('keeps disjoint late single-slit receiving windows stable without damping the source-to-wall gap',()=>{
+  const p=getPreset(1),period=p.wavelengthCells*.05/p.waveSpeed;
+  let s=createInitialState(p);
+  const c=75,receiver:number[][]=[];
+  for(const n of [20,28,36,44]){
+    const target=s.averageStartTime+n*period;
+    const before=s;
+    while(s.fieldTime<target){const dt=Math.min(.15,target-s.t+1/240);s=stepWaveFdtd(s,p,dt).nextState;}
+    expect(s.screenAverageSamples).toBeGreaterThan(before.screenAverageSamples);
+    receiver.push([...s.screenIntensity,(s.screenAverageSamples)]);
+  }
+  const intervals=receiver.slice(1).map((b,i)=>{
+    const a=receiver[i]!,m=b.at(-1)!,n=a.at(-1)!;
+    return b.slice(0,-1).map((v,j)=>(v*m-a[j]!*n)/(m-n));
+  });
+  for(const [i,window] of intervals.entries()){
+    expect(window[c]).toBeGreaterThan(.025);
+    expect(window[c]).toBeLessThan(.045);
+    if(i===0)continue;
+    const older=intervals[i-1]!;
+    let err=0,ref=0;
+    for(let j=26;j<124;j++){err+=(window[j]!-older[j]!)**2;ref+=window[j]!**2;}
+    expect(Math.sqrt(err/ref)).toBeLessThan(.03);
+  }
+  expect(checkInvariants(s).every(x=>x.passed)).toBe(true);
+},30000);

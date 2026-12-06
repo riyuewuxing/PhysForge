@@ -1,0 +1,124 @@
+{
+  "harnessSource": "2490463b04b089c1ad38ffea2449011030b8579d",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47122588036,
+  "artifact": 15731352196,
+  "archiveSha256": "7fb33f412d94488bccbffe592d70ad2f6a5888550d624005b6e9e34b79962d87",
+  "reportSha256": "79516d4392891dd8ad39958b60fb2d6ed990f700be58fe05e3b43a70f3791bed",
+  "photoSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "light-rod-full-loop-1.png": "5eaed9f6cbeeee9d774f4297400e5924180f0c30728e7654ce09a3fb51bda325",
+    "light-rod-full-loop-2.png": "ec183e29e1cbfc46d7e41415b021fa38e0c10ae7c9ecf60a76c7d23d1bbbe541",
+    "light-rod-full-loop-3.png": "6d6f7bfe19283382bd08cc5ad11972a287c2e53189f90d54f3db637fe04f6ecf",
+    "light-rod-full-loop-4.png": "3963ed1fbc287bf34ce717642ce3a180d6d257095bda482c9201028e7d98df07",
+    "light-rod-full-loop-full.png": "e6ca04ec319f212fd2b70a10765b6517ef12a6ba85164f1ca4793b444f21937f",
+    "inner-loop-critical-1.png": "bda5743a0ffe20371caa88e6376c3de7cc684166c8006789fa0985e881e8b1c9",
+    "inner-loop-critical-2.png": "70bf17440ed7f5c301662090fd0b4eefa5dc493a421f0a9cefc11b430bb63090",
+    "inner-loop-critical-3.png": "ddef0f1274fc84365266507ba80836a886c8eab170a5d40dad9fe2df6aeb85f3",
+    "inner-loop-critical-4.png": "139a24d830e588204fbe98f54f179897855f5b9bafe80cf9d7dc38296dce3fde",
+    "inner-loop-critical-full.png": "6a5f001d391664ca3b2ce70f89f190d24652a4c7d0d6a71ac8fe1b58cf85ba60",
+    "inner-loop-side-turn-1.png": "8a1b1a9e6eb9d474aae7d3e43cef9e0c9a1b797687667119a5614ca296264f0e",
+    "inner-loop-side-turn-2.png": "aeed83cb1a083845a2aac913287f66113d2f4b2be31c9a92e8b2bb0559a4cd7e",
+    "inner-loop-side-turn-3.png": "8350d5a22b8aab13d1f4783c1686baf1f34690f98ce351aa69a54e67fde14507",
+    "inner-loop-side-turn-4.png": "cfa859fa2153453117591a7559148034788d01570f4355048f1af8beaeb26407",
+    "inner-loop-side-turn-full.png": "9ea52f31c5c699a0d8a0fabebb31568f80a6c9ff41484462a421e954f03a4609",
+    "outer-launch-release-1.png": "e98d94a3857ae475448a8539dd8a1850b26bead243c7c9906462b2050c5f9f67",
+    "outer-launch-release-2.png": "eba32f4f9eda91e6adf7f45264c8beb3e336707aee76c312567d456f680048ad",
+    "outer-launch-release-3.png": "629de35f897e985bb3c8134f368c07a24b336e9f6bc6fe94f3d31ec68eccd758",
+    "outer-launch-release-4.png": "98d36e7a4f2a7a94f2b25deee111fc03b936f56f28e3f1130a481c60f8f4eac1",
+    "outer-launch-release-full.png": "d94b399773492f3526685875fecdc1b5878532b212031c0e9123d0923bf0540a"
+  },
+  "cases": {
+    "light-rod-full-loop": {
+      "samples": 205,
+      "edges": [
+        [
+          "top-pass",
+          1.0666666666666642,
+          1.0791666666666642
+        ],
+        [
+          "complete-revolution",
+          2.1291666666666673,
+          2.145833333333335
+        ],
+        [
+          "top-pass",
+          3.2125000000000545,
+          3.229166666666722
+        ]
+      ],
+      "predicted": 2.1439697601607306,
+      "checkpointTimes": [
+        0.5999999999999991,
+        1.2458333333333302,
+        2.1958333333333373,
+        3.395833333333397
+      ]
+    },
+    "inner-loop-critical": {
+      "samples": 148,
+      "edges": [
+        [
+          "top-pass",
+          0.8124999999999983,
+          0.8291666666666649
+        ],
+        [
+          "complete-revolution",
+          1.6291666666666622,
+          1.6458333333333288
+        ]
+      ],
+      "predicted": 1.6315222810099785,
+      "checkpointTimes": [
+        0.4958333333333328,
+        0.8791666666666648,
+        1.5458333333333292,
+        2.4458333333333497
+      ]
+    },
+    "inner-loop-side-turn": {
+      "samples": 141,
+      "edges": [
+        [
+          "side-turn",
+          0.733333333333332,
+          0.7499999999999986
+        ]
+      ],
+      "predicted": 0.7491593012263192,
+      "checkpointTimes": [
+        0.49999999999999944,
+        0.7499999999999986,
+        1.0166666666666644,
+        2.3291666666666773
+      ]
+    },
+    "outer-launch-release": {
+      "samples": 129,
+      "edges": [],
+      "predicted": null,
+      "checkpointTimes": [
+        0.2625000000000003,
+        0.6958333333333321,
+        1.2291666666666636,
+        2.1291666666666673
+      ]
+    }
+  },
+  "limits": [
+    "Directed motion and phase evidence; not full visual or real equipment sign-off."
+  ]
+}

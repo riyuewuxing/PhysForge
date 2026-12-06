@@ -130,6 +130,25 @@ describe('H72 E10 camera crop contract',()=>{
 });
 
 describe('E10 measured host-overlay label placement',()=>{
+  it('preserves normalized placement and clearance with real enlarged annotation boxes',()=>{
+    for(const scale of [1,1.875,3.75]){
+      const W=974*scale,H=526*scale;
+      const input=['v','a洛','B'].map(id=>({id,x:480*scale,y:46*scale,width:(id==='a洛'?56:35)*scale,height:32*scale}));
+      const overlays=[{left:12*scale,right:675*scale,top:12*scale,bottom:78*scale},
+        {left:690*scale,right:962*scale,top:20*scale,bottom:515*scale},
+        {left:220*scale,right:605*scale,top:370*scale,bottom:515*scale}];
+      const labels=placeE10ScreenLabels(input,W,H,overlays,6*scale);
+      expect(labels.map(a=>a.id)).toEqual(input.map(a=>a.id));
+      const boxes=labels.map(a=>({left:a.x-a.width/2,right:a.x+a.width/2,top:a.y-a.height/2,bottom:a.y+a.height/2}));
+      const clear=(a:typeof boxes[number],b:typeof boxes[number])=>a.right+5*scale<=b.left||b.right+5*scale<=a.left||a.bottom+5*scale<=b.top||b.bottom+5*scale<=a.top;
+      for(const [i,a] of boxes.entries()){
+        expect(a.left).toBeGreaterThanOrEqual(0);expect(a.top).toBeGreaterThanOrEqual(0);
+        expect(a.right).toBeLessThanOrEqual(W);expect(a.bottom).toBeLessThanOrEqual(H);
+        expect(overlays.every(o=>clear(a,o))).toBe(true);
+        expect(boxes.slice(0,i).every(o=>clear(a,o))).toBe(true);
+      }
+    }
+  });
   it('moves only obstructed labels, preserving input identity and keeping the nearest visible positions',()=>{
     const anchors=[{id:'v',x:510,y:245,width:30,height:32},{id:'a',x:340,y:46,width:48,height:32},{id:'B',x:290,y:240,width:30,height:32}];
     const obstacles=[{left:12,right:675,top:12,bottom:78},{left:690,right:962,top:20,bottom:515},{left:220,right:605,top:370,bottom:515},{left:610,right:680,top:445,bottom:515}];

@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "status": "REAL_CONTROLS_HOT_RESIZE_PASS_VISUAL_TOUCHUP_OPEN_NOT_STRICT",
+  "scope": "S04 trailing stock safe teaching case. Late continuous dynamics carry separate earlier receipt.",
+  "source": "40ef9469bcedb570293d0c0e79330206ac8a2444",
+  "distSha256": "cb59ec9c6bdd062c3855d99a95d4002b822f5434946e8f6190c20a70fdf94466",
+  "workflowRun": 47388468892,
+  "artifact": 15867718814,
+  "artifactBytes": 2978288,
+  "zipSha256": "24ee9192f101c5f5ed55095207dd6f9800b5df9e7afe649606535d5f87affaf7",
+  "distArchive": 15867723910,
+  "distArchiveSha256": "c89c7d645cc4ff6a1fe5ebed1bb73e93868ef2acf3bdffc3bc06458ea8daa873",
+  "controls": {
+    "scope": "First normalized S04 preset only. Actual scope, zoom, pan, speed and Story navigation, held large landscape framing; no continuous event replay claim",
+    "build": {
+      "source": "40ef9469bcedb570293d0c0e79330206ac8a2444",
+      "distSha256": "cb59ec9c6bdd062c3855d99a95d4002b822f5434946e8f6190c20a70fdf94466",
+      "indexSha256": "ad953edfbc269d97789702cdf85ecfdb0f67d82a9017e34c5589a1baf6cdbe8b"
+    },
+    "photos": {
+      "1280-actual-step-and-scope.png": "9a7b50ee63fd3aa70b79abd4b6531b5db697d9dfca77f8b00c257e151370bca8"
+    },
+    "checks": {
+      "scope": {
+        "before": {
+          "n": 1,
+          "time": 0,
+          "a": "helioSpeed",
+          "b": "relativeSpeed"
+        },
+        "oneStep": {
+          "n": 2,
+          "time": 0.016666666666666666,
+          "a": "helioSpeed",
+          "b": "relativeSpeed"
+        },
+        "alternate": {
+          "n": 2,
+          "time": 0.016666666666666666,
+          "a": "relativeSpeed",
+          "b": "relativeSpeed"
+        }
+      },
+      "view": {
+        "base": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9378100198412699,
+          "offsetX": -595.15,
+          "offsetY": -93.23750000000001
+        },
+        "zoom": {
+          "width": 1232,
+          "height": 672,
+          "scale": 1.0503472222222223,
+          "offsetX": -659.2,
+          "offsetY": -88.346
+        },
+        "pan": {
+          "width": 1232,
+          "height": 672,
+          "scale": 1.0503472222222223,
+          "offsetX": -621.2,
+          "offsetY": -61.346000000000004
+        },
+        "reset": {
+          "width": 1232,
+          "height": 672,
+          "scale": 0.9378100198412699,
+          "offsetX": -595.15,
+          "offsetY": -93.23750000000001
+        }
+      },
+      "rate": {
+        "rates": [
+          {
+            "rate": 1,
+            "time": 0.5624999999999881,
+            "wall": 0.6376000000000058
+          },
+          {
+            "rate": 2,
+            "time": 1.0999999999999577,
+            "wall": 0.6210999999999912
+          }
+        ],
+        "observed": 2.0075063954632584
+      }
+    },
+    "errors": [],
+    "external": [],
+    "status": "TARGETED_CLOSURE_CHECKS_AUTOMATED_PENDING_EYES",
+    "browser": "158.0.8127.88"
+  },
+  "framing": {
+    "scope": "First normalized S04 preset only. Actual scope, zoom, pan, speed and Story navigation, held large landscape framing; no continuous event replay claim",
+    "build": {
+      "source": "40ef9469bcedb570293d0c0e79330206ac8a2444",
+      "distSha256": "cb59ec9c6bdd062c3855d99a95d4002b822f5434946e8f6190c20a70fdf94466",
+      "indexSha256": "ad953edfbc269d97789702cdf85ecfdb0f67d82a9017e34c5589a1baf6cdbe8b"
+    },
+    "photos": {
+      "1920-held-demo.png": "bfe1d978f234211a30644f8f448b0fe7d26fc6497625362f8e80c4ec27d55634",
+      "2560-held-demo.png": "f17c304a5f09bfe17a33f9e4af9fa671a9bb7608011b38ea8d8c9008eef30afe",
+      "3840-held-demo.png": "9bbefd7abc159eb63ada579677567e9157df7e16f2159e0a84e8914864f5faf6"
+    },
+    "checks": {
+      "story": {
+        "actualNext": "2/3",
+        "actualReturn": "trailing",
+        "timeDuringBeat": 0
+      },
+      "framing": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "stateTime": 1.2999999999999463,
+          "boxes": {
+            "formula": {
+              "x": 1470.40625,
+              "y": 8,
+              "w": 441.59375,
+              "h": 227.046875,
+              "client": 225,
+              "scroll": 225
+            },
+            "canvas": {
+              "x": 1,
+              "y": 93.78125,
+              "w": 1462,
+              "h": 913,
+              "client": 913,
+              "scroll": 913
+            },
+            "title": {
+              "x": 68,
+              "y": 16,
+              "w": 1017.59375,
+              "h": 68.78125,
+              "client": 69,
+              "scroll": 69
+            },
+            "controls": {
+              "x": 706.53125,
+              "y": 1010,
+              "w": 506.9375,
+              "h": 66,
+              "client": 64,
+              "scroll": 64
+            }
+          }
+        },
+        {
+          "width": 2560,
+          "height": 1440,
+          "stateTime": 1.2999999999999463,
+          "boxes": {
+            "formula": {
+              "x": 1963.203125,
+              "y": 8,
+              "w": 588.796875,
+              "h": 262.171875,
+              "client": 260,
+              "scroll": 260
+            },
+            "canvas": {
+              "x": 1,
+              "y": 109.4375,
+              "w": 1955,
+              "h": 1249,
+              "client": 1249,
+              "scroll": 1249
+            },
+            "title": {
+              "x": 68,
+              "y": 16,
+              "w": 1320,
+              "h": 84.4375,
+              "client": 84,
+              "scroll": 84
+            },
+            "controls": {
+              "x": 994.96875,
+              "y": 1362,
+              "w": 570.0625,
+              "h": 74,
+              "client": 72,
+              "scroll": 72
+            }
+          }
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "stateTime": 1.2999999999999463,
+          "boxes": {
+            "formula": {
+              "x": 2987.203125,
+              "y": 8,
+              "w": 844.796875,
+              "h": 311.234375,
+              "client": 309,
+              "scroll": 309
+            },
+            "canvas": {
+              "x": 1,
+              "y": 122.65625,
+              "w": 2979,
+              "h": 1937,
+              "client": 1937,
+              "scroll": 1937
+            },
+            "title": {
+              "x": 68,
+              "y": 16,
+              "w": 1320,
+              "h": 97.65625,
+              "client": 98,
+              "scroll": 98
+            },
+            "controls": {
+              "x": 1580.9375,
+              "y": 2063.125,
+              "w": 678.125,
+              "h": 92.875,
+              "client": 91,
+              "scroll": 91
+            }
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "external": [],
+    "status": "TARGETED_CLOSURE_CHECKS_AUTOMATED_PENDING_EYES",
+    "browser": "158.0.8127.88"
+  },
+  "rootOriginalReview": "Four native PNG SHA checked, visually inspected as contact sheet with near-probe 1:1 crop. In held 4K the cyan trail crosses the cyan probe glyph's left edge, indicating a model label-placement/readability issue even though card/layout DOM boxes and caption are sound. 1080p/1440p/4K preserve exact held position and energy; no formula scroll overflow. Geometry, real kinematics and source bytes must not change to hide this issue.",
+  "strictBefore": 59,
+  "strictAfter": 59
+}

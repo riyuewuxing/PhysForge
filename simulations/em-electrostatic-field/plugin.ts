@@ -1,6 +1,7 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { electrostaticPresets } from './presets.js';
+import { pointChargePotentialProfile } from './potentialProfile.js';
 import {
   checkInvariants,
   computeObservables,
@@ -150,6 +151,19 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
+// This exact classroom charge pair remains the same lesson while a source
+// is dragged. Other point-charge pairs and modes retain their display rules.
+function isOppositeStockPair(p: ElectrostaticParams): boolean {
+  return p.mode === 'dipole-point-charges' && p.q1MicroC === 3 && p.q2MicroC === -3;
+}
+
+function isEqualStockPair(p: ElectrostaticParams): boolean {
+  return p.mode === 'dipole-point-charges' && p.q1MicroC === 3 && p.q2MicroC === 3;
+}
+function usesStockChargeCaptions(p: ElectrostaticParams): boolean {
+  return isOppositeStockPair(p) || isEqualStockPair(p);
+}
+
 // Static geometry is independent of simulation time and particle initial conditions.
 let contourCache:{key:string;value:ReturnType<typeof extractElectrostaticIsolines>}|null=null;
 let lineCache:{key:string;value:ReturnType<typeof traceFieldLines>}|null=null;
@@ -166,6 +180,19 @@ function linesFor(p:ElectrostaticParams){
   const key=fieldKey(p);
   if(lineCache?.key!==key)lineCache={key,value:traceFieldLines(p)};
   return lineCache.value;
+}
+// Forecast only the representative stock teaching segment for stable label
+// clearance. This does not drive the actual simulation or draw a fake trail.
+let equalPathCache:{key:string;points:{x:number;y:number}[]}|null=null;
+function equalTeachingPath(p:ElectrostaticParams):readonly {x:number;y:number}[]{
+  if(!isEqualStockPair(p)||p.testChargeRatio!==-.4||p.v0x!==2||p.v0y!==-.3||p.startY!==1||p.x1!==-1.2||p.x2!==1.2)return [];
+  const key=JSON.stringify([p.x1,p.x2,p.q1MicroC,p.q2MicroC,p.startY,p.v0x,p.v0y,p.testChargeRatio]);
+  if(equalPathCache?.key!==key){
+    let state=createInitialState(p);const points=[{x:state.px,y:state.py}];
+    for(let i=0;i<106;i++){state=stepElectrostatic(state,p,.025).nextState;points.push({x:state.px,y:state.py});}
+    equalPathCache={key,points};
+  }
+  return equalPathCache.points;
 }
 const allChannels:readonly TelemetryChannelSpec[]=[
   {key:'phi',label:'所在处电势 φ',unit:'V',color:'#fbbf24'},
@@ -205,7 +232,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     { id: 'equipotentials', label: '等势线（虚线）', defaultVisible: true },
     { id: 'fieldLines', label: '电场线及电场方向', defaultVisible: true },
     { id: 'particle', label: '试探粒子及轨迹', defaultVisible: true },
-    { id: 'profileCurve', label: 'y=0.25 m 电势剖面', defaultVisible: true }
+    { id: 'profileCurve', label: '电势剖面（坐标见图）', defaultVisible: true }
   ],
   telemetryChannels:allChannels,
   getTelemetryChannels:p=>{
@@ -238,6 +265,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
             position: { x: params.x1, y: 0 },
             handleKind: 'point',
             color: params.q1MicroC >= 0 ? '#f43f5e' : '#38bdf8',
+            // The diagram already has its signed mark. An idle filled point
+            // would cover it; hover and the hit area are still available.
+            ...(usesStockChargeCaptions(params) ? { showWhenIdle: false } : {}),
             onDrag: (wp) => ({ x1: Number(Math.max(-2.2, Math.min(-0.3, wp.x)).toFixed(1)) })
           },
           {
@@ -246,6 +276,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
             position: { x: params.x2, y: 0 },
             handleKind: 'point',
             color: params.q2MicroC >= 0 ? '#f43f5e' : '#38bdf8',
+            ...(usesStockChargeCaptions(params) ? { showWhenIdle: false } : {}),
             onDrag: (wp) => ({ x2: Number(Math.max(0.3, Math.min(2.2, wp.x)).toFixed(1)) })
           }
         ]
@@ -263,8 +294,10 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const primitives:DiagramPrimitive[]=[];
     if(params.mode==='dipole-point-charges'){
       for(const [x,q] of [[params.x1,params.q1MicroC],[params.x2,params.q2MicroC]] as const){
-        primitives.push({kind:'circle',cx:x,cy:0,r:.10},
-          {kind:'text',x,y:-.22,text:(q>0?'+':'')+q+' μC',align:'middle'});
+        primitives.push({kind:'circle',cx:x,cy:0,r:.10});
+        if (!usesStockChargeCaptions(params)) {
+          primitives.push({kind:'text',x,y:-.22,text:(q>0?'+':'')+q+' μC',align:'middle'});
+        }
       }
       for(const pts of linesFor(params)){
         primitives.push({kind:'polyline',points:pts});
@@ -291,11 +324,52 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       primitives.push({kind:'line',x1:seg.a.x,y1:seg.a.y,x2:seg.b.x,y2:seg.b.y,dashed:true});
     primitives.push({kind:'trajectory',points:state.trail,strokeWidth:2},{kind:'circle',cx:state.px,cy:state.py,r:.05,fill:true});
     const pts=[...state.trail,{x:state.px,y:state.py}];
-    return {width:720,height:440,viewBox:{minX:Math.min(-3.4,...pts.map(p=>p.x-.2)),minY:Math.min(-2.4,...pts.map(p=>p.y-.2)),maxX:Math.max(3.4,...pts.map(p=>p.x+.2)),maxY:Math.max(2.4,...pts.map(p=>p.y+.2))},title:'静电场与粒子运动',primitives};
+    const viewBox={minX:Math.min(-3.4,...pts.map(p=>p.x-.2)),minY:Math.min(-2.4,...pts.map(p=>p.y-.2)),maxX:Math.max(3.4,...pts.map(p=>p.x+.2)),maxY:Math.max(2.4,...pts.map(p=>p.y+.2))};
+    if (usesStockChargeCaptions(params)) {
+      // Put the two values in the worksheet margin directly over their sources.
+      // Field, contour and trajectory primitives retain all their original ink.
+      const y=viewBox.maxY+(viewBox.maxY-viewBox.minY)*.025;
+      primitives.push(
+        {kind:'mathLabel',x:params.x1,y,text:'+'+params.q1MicroC+' μC',align:'middle',fontSize:14},
+        {kind:'mathLabel',x:params.x2,y,text:(params.q2MicroC>0?'+':'')+params.q2MicroC+' μC',align:'middle',fontSize:14}
+      );
+    }
+    return {width:720,height:440,viewBox,title:'静电场与粒子运动',primitives};
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
     const m = createWorldMapper(viewport);
     const labels: CanvasLabel[] = [];
+    const stockCaptions = usesStockChargeCaptions(params);
+    const captionFont = stockCaptions && viewport.height >= 1700
+      ? Math.max(20, Math.round(14 * classroomMarkScale(viewport.width, viewport.height)))
+      : 12;
+    const captionHeight = Math.max(22, captionFont + 4);
+    const captionAnchors = stockCaptions
+      ? [m.toScreen(params.x1, -.15), m.toScreen(params.x2, -.15)] : [];
+    // Host chrome can overlap a full-size backing canvas in workbench mode.
+    // Read actual bounds only for this preset; the standalone canvas has no
+    // floating chrome. Never use guessed breakpoint panel widths.
+    const hostRects = isEqualStockPair(params) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
+      const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
+      if(!b.width||!b.height)return [];
+      return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
+        .filter(el=>el.getClientRects().length&&canvas.ownerDocument.defaultView?.getComputedStyle(el).visibility!=='hidden').map(el=>{
+          const r=el.getBoundingClientRect(),x=viewport.width/b.width,y=viewport.height/b.height;
+          return {left:(r.left-b.left)*x-6,right:(r.right-b.left)*x+6,top:(r.top-b.top)*y-6,bottom:(r.bottom-b.top)*y+6};
+        }).filter(r=>r.right>0&&r.left<viewport.width&&r.bottom>0&&r.top<viewport.height);
+    })() : [];
+    const captionObstacles: LabelObstacle[] | undefined = stockCaptions
+      ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : undefined;
+    // Only retain geometry within the label resolver's search radius. These
+    // are obstacles for text placement, not changes to the sampled field.
+    const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;
+    const avoid = (ax:number,ay:number,bx:number,by:number,pad:number) => {
+      if (!captionObstacles) return;
+      const x=(ax+bx)/2,y=(ay+by)/2,width=Math.abs(bx-ax)+2*pad,height=Math.abs(by-ay)+2*pad;
+      if (captionAnchors.some(a=>Math.abs(x-a.x)<=captionSearch+width/2 && Math.abs(y-a.y)<=captionSearch+height/2)) {
+        captionObstacles.push({x,y,width,height});
+      }
+    };
     const paper=viewport.theme==='projector';
     const ink=paper?'#0f172a':'#e2e8f0', guide=paper?'#64748b':'#94a3b8';
     const blue=paper?'#0369a1':'#38bdf8', gold=paper?'#92400e':'#fbbf24',green=paper?'#166534':'#4ade80';
@@ -305,6 +379,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
       ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
       ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-h*ux+h*.45*uy,y2-h*uy-h*.45*ux);ctx.lineTo(x2-h*ux-h*.45*uy,y2-h*uy+h*.45*ux);ctx.closePath();ctx.fill();
+      if (captionObstacles) avoid(x1,y1,x2,y2,2.5+h+width/2);
     };
     ctx.save();
 
@@ -320,6 +395,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           const b = m.toScreen(seg.b.x, seg.b.y);
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
+          if (captionObstacles) avoid(a.x,a.y,b.x,b.y,3.1);
         }
         ctx.stroke();
       }
@@ -334,11 +410,13 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         for (const pts of lines) {
           if (pts.length < 2) continue;
           ctx.beginPath();
-          const first = m.toScreen(pts[0]!.x, pts[0]!.y);
-          ctx.moveTo(first.x, first.y);
+          let previous = m.toScreen(pts[0]!.x, pts[0]!.y);
+          ctx.moveTo(previous.x, previous.y);
           for (let i = 1; i < pts.length; i++) {
             const point = m.toScreen(pts[i]!.x, pts[i]!.y);
             ctx.lineTo(point.x, point.y);
+            if (captionObstacles) avoid(previous.x,previous.y,point.x,point.y,3.25);
+            previous=point;
           }
           ctx.stroke();
           const k=Math.floor(pts.length/2),at=pts[k]!,field=evalPointChargePotentialAndField(at.x,at.y,params);
@@ -429,8 +507,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         const r=Math.max(5,m.len(.095));
         ctx.save();if(!paper&&q!==0){ctx.shadowColor=color;ctx.shadowBlur=14;}
         ctx.arc(point.x, point.y,r,0,Math.PI*2);ctx.fill();ctx.restore();
-        ctx.fillStyle=paper?'#fff':'#0f172a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 13px sans-serif';ctx.fillText(q>0?'+':q<0?'−':'0',point.x,point.y);ctx.textBaseline='alphabetic';
-        labels.push({ id: `charge-${label}`, x: point.x, y: point.y + m.len(0.15), text: `${label}${q > 0 ? '+' : ''}${q} μC`, color: ink, font: 'bold 12px sans-serif' });
+        ctx.fillStyle=paper?'#fff':'#0f172a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`bold ${isEqualStockPair(params)&&viewport.height>=1700?Math.max(20,Math.round(13*classroomMarkScale(viewport.width,viewport.height))):13}px sans-serif`;ctx.fillText(q>0?'+':q<0?'−':'0',point.x,point.y);ctx.textBaseline='alphabetic';
+        if (captionObstacles) avoid(point.x-r,point.y-r,point.x+r,point.y+r,3);
+        labels.push({ id: `charge-${label}`, x: point.x, y: point.y + m.len(0.15), text: `${label}${q > 0 ? '+' : ''}${q} μC`, color: ink, font: `bold ${captionFont}px sans-serif`, ...(stockCaptions ? {height:captionHeight} : {}) });
       };
       drawCharge(params.x1, params.q1MicroC, 'q₁=');
       drawCharge(params.x2, params.q2MicroC, 'q₂=');
@@ -459,20 +538,123 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     if (activeLayers.has('profileCurve') && params.mode === 'dipole-point-charges') {
       // World-anchored inset respects pan/zoom; plot an honest range, not a clipped curve.
       const a=m.toScreen(-3.1,2.15),u=m.len(1.8)/200;
-      ctx.save();ctx.translate(a.x,a.y);ctx.scale(u,u);
-      const samples=Array.from({length:101},(_,i)=>evalPointChargePotentialAndField(-2.8+i*5.6/100,.25,params).phi);
+      // The standalone host can put the world-anchored top slightly outside
+      // the backing Canvas. Move only that inset, not its scale or samples.
+      const halfBorder = u / 2;
+      const profile=pointChargePotentialProfile(params);
+      const profileTop = (stockCaptions||profile.axis==='y') && a.y < halfBorder ? 6 + halfBorder : a.y;
+      // Keep the optional trial marker visible next to the stock scene's
+      // inset in the one compact generated lesson. Use the initial trial
+      // coordinate for a stable rail; don't move the plot while it plays.
+      const home=m.toScreen(-2.2,params.startY),margin=16;
+      const compactStory=isOppositeStockPair(params)&&viewport.width<=1060&&activeLayers.has('particle')&&
+        ctx.canvas?.dataset?.testid==='simulation-canvas'&&
+        !!ctx.canvas.ownerDocument?.querySelector('[data-testid="story-hud"]');
+      const crossing=home.x>=a.x-5&&home.x<=a.x+200*u+5&&home.y>=profileTop-5&&home.y<=profileTop+114*u+5;
+      const rightInsetX=viewport.width-200*u-margin;
+      let profileLeft=compactStory&&crossing&&rightInsetX>home.x+20?rightInsetX:a.x;
+      let placedTop=profileTop;
+      if (isEqualStockPair(params)) {
+        const route=activeLayers.has('particle')?equalTeachingPath(params).map(p=>m.toScreen(p.x,p.y)):[];
+        // Reserve a stable inset rail using initial geometry, not the moving
+        // particle. Keep it inside the backing Canvas in every host.
+        const w=200*u,h=114*u,pad=Math.max(5,m.len(.04))+6;
+        const left=Math.max(margin,Math.min(a.x,viewport.width-w-margin));
+        const top=Math.max(6+halfBorder,Math.min(profileTop,viewport.height-h-margin));
+        const bottom=viewport.height-h-margin;
+        const safe=(x:number,y:number)=>{
+          if(x<halfBorder||y<halfBorder||x+w>viewport.width-halfBorder||y+h>viewport.height-halfBorder)return false;
+          const blocked=(cx:number,cy:number,r:number)=>cx+r>=x&&cx-r<=x+w&&cy+r>=y&&cy-r<=y+h;
+          if(activeLayers.has('particle')&&blocked(home.x,home.y,pad))return false;
+          if(route.some(c=>blocked(c.x,c.y,pad)))return false;
+          if(hostRects.some(r=>x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top))return false;
+          return [params.x1,params.x2].every(q=>{
+            const c=m.toScreen(q,0);
+            return !blocked(c.x,c.y,Math.max(5,m.len(.095))+8);
+          });
+        };
+        const candidates=[[left,top],[rightInsetX,top],...hostRects.map(r=>[r.left-w-margin,top]),[viewport.width/2-w/2,top],[left,bottom],[rightInsetX,bottom],...hostRects.map(r=>[r.left-w-margin,bottom])];
+        const candidate=candidates.find(([x,y])=>safe(x!,y!));
+        if(candidate){profileLeft=candidate[0]!;placedTop=candidate[1]!;}
+      }
+      if (captionObstacles) avoid(profileLeft,placedTop,profileLeft+200*u,placedTop+114*u,3);
+      ctx.save();ctx.translate(profileLeft,placedTop);ctx.scale(u,u);
+      const samples=profile.samples;
       const max=Math.max(1,...samples.map(Math.abs));
       ctx.fillStyle=paper?'rgba(248,250,252,.96)':'rgba(15,23,42,.90)';ctx.strokeStyle=guide;ctx.lineWidth=1;
       ctx.beginPath();ctx.roundRect(0,0,200,114,8);ctx.fill();ctx.stroke();
-      ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText('φ* 剖面 · y=0.25 m',10,16);
+      ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.textAlign='left';ctx.fillText(profile.title,10,16);
       ctx.font='10px sans-serif';ctx.fillText(max.toFixed(2),6,32);ctx.fillText('−'+max.toFixed(2),6,94);
       ctx.strokeStyle=guide;ctx.beginPath();ctx.moveTo(32,27);ctx.lineTo(32,94);ctx.moveTo(32,60);ctx.lineTo(190,60);ctx.stroke();
       ctx.strokeStyle=gold;ctx.lineWidth=1.6;ctx.beginPath();
       samples.forEach((v,i)=>{const x=32+i*158/100,y=60-v/max*32;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
-      ctx.fillStyle=ink;ctx.fillText('−2.8',31,106);ctx.textAlign='right';ctx.fillText('2.8 x/m',190,106);ctx.restore();
+      ctx.fillStyle=ink;ctx.fillText('−2.8',31,106);ctx.textAlign='right';ctx.fillText('2.8 '+profile.axis+'/m',190,106);ctx.restore();
     }
 
-    resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height);
+    if (isEqualStockPair(params) && captionObstacles) {
+      // In a dense radial field the generic eight-ray grid may skip the
+      // nearby empty sectors. Search fine concentric rings about the actual
+      // source, keeping each label on its own source's side of the midplane.
+      // No line or contour is erased to make room for text.
+      const points=[m.toScreen(params.x1,0),m.toScreen(params.x2,0)];
+      const separation=Math.abs(points[1]!.x-points[0]!.x);
+      const home=m.toScreen(-2.2,params.startY);
+      const fixed=[...captionObstacles];
+      if(activeLayers.has('particle')){
+        const pad=Math.max(3,m.len(.04))+4;
+        fixed.push({x:home.x,y:home.y,width:pad*2,height:pad*2});
+        const route=equalTeachingPath(params).map(p=>m.toScreen(p.x,p.y));
+        for(let i=1;i<route.length;i++){
+          const a=route[i-1]!,b=route[i]!;
+          fixed.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(a.x-b.x)+2*pad,height:Math.abs(a.y-b.y)+2*pad});
+        }
+      }
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const [i,label] of labels.entries()){
+        ctx.font=label.font??'bold 12px sans-serif';
+        const source=points[i],other=points[1-i];
+        if(!source||!other)continue;
+        const w=ctx.measureText(label.text).width+8,h=Math.max(15,captionFont+5);
+        const limit=Math.min(210*classroomMarkScale(viewport.width,viewport.height),separation*.85);
+        const step=Math.max(8,captionFont*.65);
+        let found:LabelObstacle|undefined;
+        for(let radius=Math.max(16,Math.max(5,m.len(.095))+h/2+4);radius<=limit&&!found;radius+=step){
+          // Prefer the lower/outward sector at equal distance; retain the
+          // source identity even when positions are dragged.
+          for(let k=0;k<24;k++){
+            const angle=Math.PI/2+(i===0?1:-1)*k*Math.PI/12;
+            const x=source.x+radius*Math.cos(angle),y=source.y+radius*Math.sin(angle);
+            if(x-w/2<8||x+w/2>viewport.width-8||y-h/2<8||y+h/2>viewport.height-8)continue;
+            if(Math.abs(x-other.x)<Math.abs(x-source.x))continue;
+            if(fixed.some(o=>Math.abs(x-o.x)*2<w+o.width&&Math.abs(y-o.y)*2<h+o.height))continue;
+            found={x,y,width:w,height:h};break;
+          }
+        }
+        if(!found)found=resolveLabelBoxes([label],(text,font)=>{ctx.font=font??'bold 12px sans-serif';return ctx.measureText(text).width},viewport.width,viewport.height,fixed)[0];
+        if(found){
+          fixed.push(found);ctx.font=label.font??'bold 12px sans-serif';ctx.fillStyle=label.color;ctx.fillText(label.text,found.x,found.y);
+          // Compact field sectors may have no room for the full numeric
+          // caption. In that case place an explicit short source ID near its
+          // own circle and keep the complete numeric caption in the clear.
+          if(Math.hypot(found.x-source.x,found.y-source.y)>.65*separation){
+            const tag=i===0?'q₁':'q₂',tw=ctx.measureText(tag).width+6,th=h;
+            let short:LabelObstacle|undefined;
+            for(let radius=Math.max(16,Math.max(5,m.len(.095))+th/2+3);radius<=separation*.55&&!short;radius+=Math.max(5,captionFont*.4)){
+              for(let k=0;k<32;k++){
+                const angle=Math.PI/2+(i===0?1:-1)*k*Math.PI/16,x=source.x+radius*Math.cos(angle),y=source.y+radius*Math.sin(angle);
+                if(x-tw/2<8||x+tw/2>viewport.width-8||y-th/2<8||y+th/2>viewport.height-8||Math.abs(x-other.x)<Math.abs(x-source.x))continue;
+                if(fixed.some(o=>Math.abs(x-o.x)*2<tw+o.width&&Math.abs(y-o.y)*2<th+o.height))continue;
+                short={x,y,width:tw,height:th};break;
+              }
+            }
+            if(short){fixed.push(short);ctx.fillText(tag,short.x,short.y);}
+          }
+        }
+      }
+      ctx.restore();
+    } else {
+      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
+    }
     ctx.restore();
   },
   formatFormulas:(state,params)=>{

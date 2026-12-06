@@ -1,0 +1,27 @@
+{
+  "status": "FINAL_PRINT_AND_LOCAL_FILE_SCOPED_PASS_NOT_STRICT",
+  "preset": "transverse-slope-rule",
+  "source": "f87a496f0d6d2c7346c5332947675900baca2d06",
+  "prodBlob": "dcef3e1390a17cdbce5879bbba0117b29646c1fa",
+  "print": {
+    "run": 47417325623,
+    "artifact": 15885258227,
+    "rawSHA256": "9a3f8e130750f6f73425488a0f368471a75abbac6363a0b030cda8aaf3fba816",
+    "viewed1000x640SHA256": "2b90f0955c53667489ec968fdb5574f55e955e01b08358089f94e91ad11cccfb",
+    "bytes": 20882,
+    "originAxisClearPx": 8.5556
+  },
+  "file": {
+    "run": 47417325580,
+    "artifact": 15883763112,
+    "rawSHA256": "fedc8237f13eb7ee4c95e513af2c90d3463bb5fa3991863d747476cdd7962148",
+    "viewed1280x800SHA256": "d98fe0d64f814ec53626f9f15f5db61e1f829065d8dcfdbc3d2b02039351be78",
+    "bytes": 2168329,
+    "originAxisClearCssPx": 6.5,
+    "changedPixelsFinalCorrection": 73,
+    "nonstockNegative": "0.9 Hz complete Canvas RGBA equality was separately archived."
+  },
+  "dependency": "No wave engine, coordinates, axis, curve, time, or web-owned title changed by this addition. File change only applies to true file: sf-canvas and exact stock params; preserved all other direct and Story layouts.",
+  "scopePending": "Continuous native full-cycle original and synchronization must be independently accounted for before a strict promotion. No fresh hardware/L3.",
+  "strictAfter": 77
+}

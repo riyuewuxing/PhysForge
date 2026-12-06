@@ -1,0 +1,113 @@
+{
+  "status": "SCOPED_PASS_NOT_STRICT",
+  "cluster": 10,
+  "turn": 3,
+  "model": "modern-nuclear-recoil-decay",
+  "product": "354bdecdb5f22c4358b45fd3b8a212d6867301bb",
+  "publicRepository": "riyuewuxing/PhysForge",
+  "priorExactProduct": "7022f7e19be205fd9193fa3a7184f7edd869f39d",
+  "dist": {
+    "run": 47531325826,
+    "artifact": 15937875299,
+    "indexSha256": "a8a34f2b8b58ddab0668a68dfa2ee6fc3b4a39ddf40bd75b9eb76200a3bf9eca",
+    "treeSha256": "fabd23c9cba901863c895129826742064901b62fffba3eb6adf6d2cb8adb7ed2",
+    "entryGzipBytes": 332584
+  },
+  "checks": [
+    {
+      "run": 47529752122,
+      "artifact": 15936742558,
+      "sha256": "2cfc767e20d0a813e139b4ec738f965f695a237771e883bc724e02b6c453d6c5",
+      "scope": "Prior exact physics; 1028 actual samples incl segment origins; independent deterministic events and mean; 8 PNG verified"
+    },
+    {
+      "run": 47529683653,
+      "artifact": 15936792506,
+      "sha256": "ba7843bc768fb823dc394bd8e512be94f59dc7590dfcfa4d7609c445daca08ac",
+      "scope": "Prior exact static alpha/beta B signs, zero, restore; static abstract chart; 11 PNG verified"
+    },
+    {
+      "run": 47530251892,
+      "artifacts": [
+        15937245534,
+        15937096411,
+        15936728430
+      ],
+      "scope": "Prior exact 1487 native frames, 60 PNG verified; detected phone tick/handle ink collision, HOLD retained"
+    },
+    {
+      "run": 47530996434,
+      "artifacts": [
+        15936724777,
+        15937241582,
+        15937197157,
+        15937037642,
+        15937865360,
+        15937540571
+      ],
+      "scope": "Intermediate product 0bf60e4, five of six jobs pass, 1393 native frames, 63 PNG; offline 1280 foreground fraction .459574 below .52, HOLD retained"
+    },
+    {
+      "run": 47531325826,
+      "artifact": 15937481190,
+      "sha256": "c25eb04c77ed3ba4f8d316b1086ad1623bafe4ca14faff6fb3f635cd50a7892e",
+      "scope": "6/6 jobs; 76/76 targeted tests, 1/1 N03 coordinate, web typecheck and build"
+    },
+    {
+      "run": 47531325826,
+      "artifact": 15937307337,
+      "sha256": "637503d5077974a2f42970956babaf0ae64ccdcc4f5a7a0534858e4342ccddfb",
+      "scope": "compact 502 native painted times; 21 PNG; minimum idle/hover ink gaps 62.394/48.873 CSS px"
+    },
+    {
+      "run": 47531325826,
+      "artifact": 15937431778,
+      "sha256": "7f1da99cc13584b63adf29d673272f3a44d53bbff188a7254f105a8b411f38c4",
+      "scope": "phone DPR2 484 native times; 21 PNG; idle/hover gaps 61.862/54.120 backing px = 30.931/27.060 CSS px"
+    },
+    {
+      "run": 47531325826,
+      "artifact": 15938035635,
+      "sha256": "ad1b425e9fe09d28513e79588b960a2d3a82fddefae3d578c2d57a239b12d21e",
+      "scope": "projector 470 native times; 21 PNG; idle/hover gaps 123.651/123.214 CSS px"
+    },
+    {
+      "run": 47531325826,
+      "artifact": 15937965892,
+      "sha256": "b59a63003ec9690855fc4a66d5fbe8453eb3c3f19459f942628c769cbdb1210b",
+      "scope": "20/20 actual stock Story captures at five environments, 20 PNG"
+    },
+    {
+      "run": 47531325826,
+      "artifact": 15937302387,
+      "sha256": "1a28f29a4cfa7a301ce3b4fc66c3e070267882226a29bb8de2001cfaabecc75b",
+      "scope": "half native offline-export/offline-compact/web-layer-svg; 4 PNG plus SVG preview; offline ink width fraction .5393617 and .6608187; no external; actual HTML/SVG hashes verified; layer restored"
+    },
+    {
+      "run": 47531615835,
+      "artifact": 15937063653,
+      "sha256": "60f060c196846d29b19e4cc6f771d0a9271988734b00a1648ca04f2fda1e38fc",
+      "scope": "compact actual pointer 2→6→0.5→2; 4 PNG"
+    },
+    {
+      "run": 47531615835,
+      "artifact": 15937562121,
+      "sha256": "ab558fea0ddf6b4c7b6cbb6751e54e9470e1e3c3af9d9c4dd80f2e71feb801ef",
+      "scope": "phone actual pointer 2→6→0.5→2; 4 PNG"
+    },
+    {
+      "run": 47531615835,
+      "artifact": 15937736636,
+      "sha256": "1d20b5c8438bc4bde6829210edc173f1f4923f1c098ccedad5191415e74a174b",
+      "scope": "UHD actual pointer 2→6→0.5→2; 4 PNG; handle font relative to large canvas still small"
+    }
+  ],
+  "A": "PASS scoped independent exact seeded survival oracle, 1600 at t0, samples 786/408/204/100 at 2/4/6/8 s versus means 800/400/200/100; variant T=2.5 yields 786 at its half-life; final model solver unchanged and native paint independently replayed.",
+  "B": "PARTIAL. Final three native environments and five Story environments, actual projections and glyph separation. Actual UHD screenshot reveals relatively small host handle type; no final full-viewport strict review.",
+  "C": "PASS scoped actual 1456 final painted times, all colored rectangles, staircase vertices, 121 theoretical vertices, clock and text checks.",
+  "D": "PASS scoped actual playback/pause/reset and continuous four-half-life native trace plus earlier exact single-step and seeded replay; full strict video review not claimed.",
+  "E": "PARTIAL actual initial SVG downloaded and opened, 14–18 px glyph bounds, dashed theory, axes and stock count. Nonzero-time staircase SVG actual download remains open.",
+  "F": "PASS scoped actual 9 endpoint/restoration pointer transitions, unchanged seed and N0, correct T/axes, automatic framing, actual layers and Story navigation.",
+  "G": "PASS scoped actual file:// 1280×800 and 1024×800; original foreground gate restored without lowering; offline HTML 2159672 bytes SHA79f751d67af6768f631ccdfb5945be2c33377b1e3e45432a917b24ed9f2f4175; SVG SHA e0379b2697b6b768827d91b2cff4db344db7f8d7e98f1342d44a686e430e4632 preview SHA594d283aa4117506654ded4117d386dc0d1afbd736ea9a0dc2ed3ed4320a713a.",
+  "limits": "No strict promotion. No physical device testing, full L3, main merge, deployment or private runners. Final candidate 354bdec; pointer audit-only child eb3752f. Prior exact evidence not treated as fresh final-product images. Full strict A–G pending UHD visual and nonzero-time actual SVG and independent complete review. All three Luna remote reported RUNNING, no reassignment."
+}

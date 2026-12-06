@@ -1,0 +1,48 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "wave-vibration-coupling",
+  "presets": [
+    "supersonic-mach-cone",
+    "doppler-sonic-boundary",
+    "doppler-two-branches"
+  ],
+  "integratedPreimage": "2e96fd19b93e132e29917cfe2e1f111ab02bc58b",
+  "exactProduct": "25f9e5666ef51d2b8dc6ab5777bc6568053137bd",
+  "integratedModelBlobs": [
+    {
+      "path": "simulations/wave-vibration-coupling/diagram.ts",
+      "sha": "46e477eac3bb610b7ee4d85fdf4735238e92ff44"
+    },
+    {
+      "path": "simulations/wave-vibration-coupling/plugin.ts",
+      "sha": "bdce849350140d23053e1811fd132268e43e7fc7"
+    }
+  ],
+  "proof": {
+    "scopedFirstProduct": "af2b771bd9aa1bdbb4c49aef395fb0f82774685c",
+    "latestOfflineCRCAndDigest": "c798b314a49c9ddbe951faa64142f63a428bf08fe4aef65b4dbd3c8846e3caa3",
+    "latestPrintCRCAndDigest": "2ee3adf44a22129a4ca1f0200a74446d0abbe42fd5086185f3f9ecbf099930da",
+    "latestHoverCRCAndDigest": "0d42bf2ff1cadd63a77ed66f9304ec41cb1bc871d95cb7f68eb19884d64f7710",
+    "artifacts": [
+      "https://github.com/riyuewuxing/PhysForge/actions/runs/47473499819/artifacts/15912498459",
+      "https://github.com/riyuewuxing/PhysForge/actions/runs/47473736215/artifacts/15911899877",
+      "https://github.com/riyuewuxing/PhysForge/actions/runs/47474028526/artifacts/15912174603",
+      "https://github.com/riyuewuxing/PhysForge/actions/runs/47474524799/artifacts/15912744937",
+      "https://github.com/riyuewuxing/PhysForge/actions/runs/47474546734/artifacts/15913705243",
+      "https://github.com/riyuewuxing/PhysForge/actions/runs/47474805409/artifacts/15913885810"
+    ]
+  },
+  "gates": {
+    "A": "Exact normal teaching preset identities and scope, distinct retarded branch count; no pressure/intensity or real shock claims.",
+    "B": "Real generated Story 7/11/13 at 1024 and UHD. Original 11px UHD corrected to >=20.57px. Idle secondary coordinate no longer lies over causal lines; actual hover left-below and true draggable marker retained. Subsonic negative unchanged.",
+    "C": "Two read-only applicable formulas preserve editable v=lambda f; exact printed/source receiver clearance without moving any physical point, arrow, front or dashed pattern.",
+    "D": "Three real native screencast sequences 166/82/80 frames, 169/76/76 active fresh samples for Mach/sonic/branches with Canvas, readout and plot timestamps exact. Previously reproduced baseline delay is retained as red.",
+    "E": "Supersonic active-window progression 0→2→1; sonic true source coincidence at 2/3 s is undefined (captured in R3) and later one branch 0.75 Hz. Raw finite rays measure ±60.4° / ±56.4°. No single observed frequency while two branches coexist; no fictitious infinite sonic received frequency. Early dual-branch print can physically have only one emitted contour.",
+    "F": "Native paused layer changes restore original framebuffer; true hover coordinates and drag verified, actual original SVG no raster, new letters stroke clear by geometrical pixel test.",
+    "G": "True fresh final file:// under zero network at real held times, all three clocks exact, clear S/P (33.03px), actual Step/Run/Reset and local frequency absent for the two-branch window. True captured complete single files."
+  },
+  "limits": [
+    "No global L3/graded full-site release.",
+    "No real hardware, real BYOK or real shock measurements."
+  ]
+}

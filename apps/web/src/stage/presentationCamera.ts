@@ -3,6 +3,9 @@ import { fitAtomicCamera, type AtomicCameraWorldBounds } from './atomicCamera.js
 import { QUANTUM_BOUNDS } from '../../../../simulations/modern-photoelectric-compton/sceneBounds.js';
 import { THERMAL_BOUNDS } from '../../../../simulations/thermo-cycles-kinetic-md/sceneBounds.js';
 import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-bohr/sceneGeometry.js';
+import { B4_SPRING_CLASSROOM_ENVELOPE, b4AtwoodCompactPresentationLayout } from '../../../../simulations/mech-free-sandbox/classroomView.js';
+import { closedKeplerOrbitBounds } from '../../../../simulations/astro-orbital-mechanics/orbitGuide.js';
+const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.
  * E01's field curves can continue outside the diagram; reserve the entire potential inset
@@ -10,8 +13,10 @@ import { RUTHERFORD_BOUNDS } from '../../../../simulations/modern-rutherford-boh
  */
 export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
   switch (id) {
+    case 'builder-mechanics-lab': return p.scenario==='spring-oscillator'?B4_SPRING_CLASSROOM_ENVELOPE:null;
     case 'modern-photoelectric-compton': return QUANTUM_BOUNDS;
     case 'thermo-cycles-kinetic-md': return THERMAL_BOUNDS;
+    case 'thermo-piston-gas-laws': return F01_TEACHING_BOUNDS;
     case 'modern-rutherford-bohr': return p.mode==='rutherford'?RUTHERFORD_BOUNDS:null;
     case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
     case 'em-electrostatic-field':
@@ -22,6 +27,14 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
       return p.mode === 'regen-brake'
         ? { minX: -2.35, maxX: 2.35, minY: -1.4, maxY: 1.65 }
         : { minX: -2.25, maxX: p.driveMode === 'constant-current' ? 3.25 : 2.25, minY: -1.45, maxY: 1.1 };
+    case 'astro-orbital-mechanics':
+      return p.mode === 'kepler-ellipse'
+        ? closedKeplerOrbitBounds({
+            mode: 'kepler-ellipse',
+            v0Ratio: typeof p.v0Ratio === 'number' ? p.v0Ratio : 1.2,
+            r2OverR1: typeof p.r2OverR1 === 'number' ? p.r2OverR1 : 2.4
+          })
+        : null;
     default: return null;
   }
 }
@@ -31,6 +44,7 @@ export function presentationDiagramBounds(id: string, p: ParamRecord): AtomicCam
  */
 export function workbenchDiagramBounds(id: string, p: ParamRecord): AtomicCameraWorldBounds | null {
   switch(id) {
+    case 'builder-mechanics-lab': return p.scenario==='spring-oscillator'?B4_SPRING_CLASSROOM_ENVELOPE:null;
     case 'em-electrostatic-field':
       return p.mode==='dipole-point-charges' ? presentationDiagramBounds(id,p) : null;
     case 'stse-em-launch-regen-brake': return presentationDiagramBounds(id,p);
@@ -42,7 +56,7 @@ export function workbenchDiagramBounds(id: string, p: ParamRecord): AtomicCamera
       const rod=p.mode==='hinged-rod'||p.mode==='fixed-rod';
       return {minX:sphere?-2.65:rod?-2.3:-1.65,maxX:3.65,minY:rod?-1.95:-1.75,maxY:sphere?2.85:1.55};
     }
-    case 'thermo-piston-gas-laws': return {minX:-2.38,maxX:2.38,minY:-1.45,maxY:1.57};
+    case 'thermo-piston-gas-laws': return F01_TEACHING_BOUNDS;
     case 'exp-electrical-error-lab': return {minX:-2.25,maxX:2.25,minY:-2,maxY:1.76};
     case 'exp-mechanics-error-lab': return {minX:-2.3,maxX:2.3,minY:-1.75,maxY:1.65};
     case 'modern-nuclear-recoil-decay': return {minX:-2.4,maxX:2.4,minY:-1.84,maxY:1.6};
@@ -83,11 +97,38 @@ export function fitDenseWorkbenchDiagram(id: string, p: ParamRecord, viewport: V
  * A fixed pixel margin also protects strokes and the ordinary label hit targets.
  */
 export function fitPresentationDiagram(id: string, p: ParamRecord, viewport: Viewport) {
+  if (id === 'builder-mechanics-lab' && p.scenario === 'atwood-constrained') {
+    const compact = b4AtwoodCompactPresentationLayout(viewport.width, viewport.height);
+    return compact ? fitAtomicCamera({ ...viewport, scale: compact.scale }, compact.apparatus, compact.labels, compact.safe) : null;
+  }
   const bounds = presentationDiagramBounds(id, p);
   if (!bounds) return null;
-  const margin = 24;
-  return fitAtomicCamera(viewport, bounds, [], {
+  const f01Wide=id==='thermo-piston-gas-laws'&&viewport.width>=750&&viewport.height>=420;
+  const margin = f01Wide ? 20 : 24;
+  // The complete apparatus envelope is known. On a wide classroom stage,
+  // fit it to available space rather than capping at the smaller initial view.
+  return fitAtomicCamera(f01Wide ? {...viewport,scale:Math.max(2.2,viewport.scale)} : viewport, bounds, [], {
     left: margin, right: viewport.width - margin,
     top: margin, bottom: viewport.height - margin
   });
+}
+
+/** Screen-space readout lane from real DOM rectangles, independent of camera and physics. */
+export function resolveCanvasReadoutLane(
+  canvas: Pick<DOMRectReadOnly, 'left' | 'top' | 'width' | 'height'>,
+  title: Pick<DOMRectReadOnly, 'left' | 'right' | 'top' | 'bottom'> | null,
+  panel: Pick<DOMRectReadOnly, 'left' | 'right' | 'top' | 'bottom'> | null,
+): NonNullable<Viewport['presentationReadoutArea']> {
+  const left=16, edge=Math.max(left, canvas.width-16);
+  const overlaps=(r: typeof title): r is NonNullable<typeof title> => !!r &&
+    r.right>canvas.left && r.left<canvas.left+canvas.width &&
+    r.bottom>canvas.top && r.top<canvas.top+canvas.height;
+  let top=overlaps(title)?Math.max(12,title.bottom-canvas.top+10):12;
+  let right=edge;
+  if(overlaps(panel)&&panel.top-canvas.top<top+80&&panel.bottom-canvas.top>top){
+    const available=panel.left-canvas.left-16;
+    if(available-left>=Math.min(280,canvas.width*.45))right=Math.min(edge,available);
+    else if(panel.bottom-canvas.top+90<canvas.height)top=panel.bottom-canvas.top+10;
+  }
+  return {left,right,top};
 }

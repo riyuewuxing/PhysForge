@@ -1,0 +1,203 @@
+{
+  "status": "ACTUAL_FIELD_LABELS_AND_NAMED_EXIT_PASS_NOT_STRICT",
+  "model": "em-induction-double-rod",
+  "preset": "double-rod-momentum-conservation",
+  "run": 47418877540,
+  "artifact": 15884713280,
+  "zipSHA256": "b18bfbbf1a7bb8756393aff86f5aebc09e871b0cb78048c4eae5f67393275948",
+  "priorRed": "47417593772/15884939638 had true labels crossed by real fixed marks; all three new genuine panes reviewed. First old H77 fixed authored camera actually unoccluded, not required to report an automatic fit.",
+  "measurements": [
+    {
+      "name": "01-double-stock-studio-actual-force-labels",
+      "file": "01-double-stock-studio-actual-force-labels.png",
+      "sha256": "779926e4c379078d5d9f30e2a82faf78b43934920d83d3a38a7fdfbb2bea22f4",
+      "state": {
+        "t": 0,
+        "rodMode": "double",
+        "x1": 1.5,
+        "x2": 0.3,
+        "v1": 6,
+        "v2": 0,
+        "current": 3.6,
+        "railWidth": 1,
+        "railWidth2": 0,
+        "magneticB": 1.5
+      },
+      "camera": {
+        "width": 1232,
+        "height": 672,
+        "scale": 1.1780753968253967,
+        "offsetX": -78.40000000000002,
+        "offsetY": -70.56,
+        "bounds": {
+          "left": 55.49999999999994,
+          "right": 896.5,
+          "top": 111.44,
+          "bottom": 406.44
+        },
+        "safe": {
+          "left": 30,
+          "right": 931,
+          "top": 28,
+          "bottom": 486
+        }
+      },
+      "backing": [
+        1232,
+        672
+      ],
+      "labels": [
+        {
+          "text": "F安 = 5.40 N",
+          "font": "600 17px system-ui, sans-serif",
+          "left": 397.2163543701172,
+          "top": 275.361875,
+          "right": 511.7724609375,
+          "bottom": 292.361875,
+          "counts": 0,
+          "minimum": 5.171875
+        },
+        {
+          "text": "F安₂ = 5.40 N",
+          "font": "600 14px system-ui, sans-serif",
+          "left": 327.3467102050781,
+          "top": 141.880625,
+          "right": 427.9364929199219,
+          "bottom": 157.880625,
+          "counts": 0,
+          "minimum": 42.00937499999998
+        }
+      ],
+      "marks": 21
+    },
+    {
+      "name": "02-double-stock-story-actual-beat-3",
+      "file": "02-double-stock-story-actual-beat-3.png",
+      "sha256": "776ed071483e2691d44d02ef8d55327f4f93252467aaeed2a70f1e0c6c4e5832",
+      "state": {
+        "t": 1.774999999999995,
+        "rodMode": "double",
+        "x1": 9.946579578852193,
+        "x2": 4.706840842295581,
+        "v1": 4.182117568549511,
+        "v2": 3.63576486290096,
+        "current": 0.3278116233891307,
+        "railWidth": 1,
+        "railWidth2": 0,
+        "magneticB": 1.5
+      },
+      "camera": {
+        "width": 944,
+        "height": 540,
+        "scale": 0.7009585191383063,
+        "offsetX": 137.8623103209228,
+        "offsetY": 45.99999999999999,
+        "bounds": {
+          "left": 40.00000004694755,
+          "right": 907.9999999530527,
+          "top": 211.57788795983777,
+          "bottom": 407.42211204016223
+        },
+        "safe": {
+          "left": 30,
+          "right": 918,
+          "top": 90,
+          "bottom": 529
+        }
+      },
+      "backing": [
+        944,
+        540
+      ],
+      "labels": [
+        {
+          "text": "F安 = 0.49 N",
+          "font": "600 17px system-ui, sans-serif",
+          "left": 463.21635432316987,
+          "top": 371.5439870401622,
+          "right": 577.7724608905527,
+          "bottom": 388.5439870401622,
+          "counts": 0,
+          "minimum": 21.723835334458386
+        },
+        {
+          "text": "F安₂ = 0.49 N",
+          "font": "600 14px system-ui, sans-serif",
+          "left": 81.45176536599035,
+          "top": 233.21851295983777,
+          "right": 182.0415480808341,
+          "bottom": 249.21851295983777,
+          "counts": 0,
+          "minimum": 212.35115889550468
+        }
+      ],
+      "marks": 21
+    },
+    {
+      "name": "02-double-stock-story-actual-beat-2",
+      "file": "02-double-stock-story-actual-beat-2.png",
+      "sha256": "d8352a063d2272a93f4f24b662ae3133bbc8cca1c3490045db1012e3234c8e61",
+      "state": {
+        "t": 3.170833333333386,
+        "rodMode": "double",
+        "x1": 15.644319980553659,
+        "x2": 10.061360038892607,
+        "v1": 4.0276680262525,
+        "v2": 3.944663947494982,
+        "current": 0.04980244725451115,
+        "railWidth": 1,
+        "railWidth2": 0,
+        "magneticB": 1.5
+      },
+      "camera": {
+        "width": 944,
+        "height": 540,
+        "scale": 0.6578659966058458,
+        "offsetX": 140.09622672678523,
+        "offsetY": 45.99999999999999,
+        "bounds": {
+          "left": 40.00000000916776,
+          "right": 907.9999999908323,
+          "top": 214.3702834199412,
+          "bottom": 404.6297165800588
+        },
+        "safe": {
+          "left": 30,
+          "right": 918,
+          "top": 90,
+          "bottom": 529
+        }
+      },
+      "backing": [
+        944,
+        540
+      ],
+      "labels": [
+        {
+          "text": "F安 = 0.07 N",
+          "font": "600 17px system-ui, sans-serif",
+          "left": 463.2163543609495,
+          "top": 368.7515915800588,
+          "right": 577.7724609283323,
+          "bottom": 385.7515915800588,
+          "counts": 0,
+          "minimum": 20.71857296882115
+        },
+        {
+          "text": "F安₂ = 0.07 N",
+          "font": "600 14px system-ui, sans-serif",
+          "left": 74.1540244546768,
+          "top": 236.0109084199412,
+          "right": 174.74380716952055,
+          "bottom": 252.0109084199412,
+          "counts": 0,
+          "minimum": 231.93543986905297
+        }
+      ],
+      "marks": 21
+    }
+  ],
+  "returnedPicker": "double-rod-momentum-conservation",
+  "currentLayerExactRestoration": "Separate HOLD pending cold/compositor vs readback diagnostic; old valid motion, fixed-keyframe and SVG proofs are reusable.",
+  "strictAfter": 79
+}

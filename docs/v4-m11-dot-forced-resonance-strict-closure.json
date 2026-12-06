@@ -1,0 +1,131 @@
+{
+  "scope": "Only forced-resonance-peak; real nonlinear finite-window trace is compared with a separate steady linear reference, never an identified nonlinear sweep peak.",
+  "base": "61060493f88ad50d999ba2137aa962c69214e29d",
+  "storyFinal": {
+    "source": "4832d048b7dbf1c2173a49a4744acc890078e953",
+    "run": 47468839340,
+    "artifact": 15910931265,
+    "zipSha": "e896a2e669c40825bbdc37649238dbc8ef255c2e731920c6c694da6d3bcc4273",
+    "dist": "bac3143c3c8b167ded6febe1c90036e4bf5a3fcefb5dff608f3e87624fae4c63",
+    "viewports": [
+      1024,
+      1920,
+      3840
+    ],
+    "rodCss": [
+      133.333333,
+      329.628165,
+      761.748418
+    ],
+    "theorySmallestCss": [
+      11,
+      15.085715,
+      27.5
+    ]
+  },
+  "clockAndKeyboard": {
+    "source": "c64f8eb2cd36b979540ba13e3b95794205eb7d82",
+    "run": 47467859123,
+    "artifact": 15910516076,
+    "zipSha": "901a6a06bb81a6872a7fee428020d325f960091ca0261b15194c57663bae9f23",
+    "clockN": 174,
+    "canvasDomPlotMaxDeltaSeconds": 5.240252676230739e-14,
+    "energyWorkReadoutMaxErrorJ": [
+      0.0004931424658257549,
+      0.0004981785560667883
+    ],
+    "wholeRunWasRedForStory": true,
+    "actualTrustedKeyboard": [
+      "3.065",
+      "3.070",
+      "3.065"
+    ]
+  },
+  "localGroundPrintFile": {
+    "source": "05aa128ba3893777eace585f9325220432337ffb",
+    "run": 47467974049,
+    "artifact": 15910416562,
+    "zipSha": "d66c9e83babe767ac265b7d80fa3ca8b8a7a0dc63cf269772968354cee67d838",
+    "positiveNegativeOriginals": true,
+    "otherStatesByteForByteUnchanged": true,
+    "groundPlotCss": [
+      198,
+      92
+    ],
+    "uhdDirectImageSha": "19e6a4a567231a359699d5a0911199555e3243c5473fd44715551548a2c45251",
+    "standaloneVisualHold": {
+      "actualViewport": [
+        1280,
+        800
+      ],
+      "cardCssApprox": [
+        104,
+        81
+      ],
+      "axisCssApprox": 5,
+      "scopedReceipt": "67593d9e15512eb106a2895b0e24ef16d3e4879f"
+    }
+  },
+  "realMotionBaseline": {
+    "run": 47467142601,
+    "artifact": 15909088938,
+    "zipSha": "7d1a9e02315019e9e3bb8628dffaf47d027aaafe36d7ddddb964531a6211e395",
+    "nCdpDistinct": 161,
+    "lateTime": [
+      14.0125,
+      20.4958
+    ],
+    "lateActualAmplitudeRad": 0.288058569,
+    "linearReferenceRad": 0.286925007,
+    "linearPeakOmegaExact": 3.0651264248,
+    "nativePeriodRange": [
+      2.049994,
+      2.050055
+    ],
+    "wholeRunNotStrictBecauseEarlierClockSliderAndSvgWereRed": true,
+    "source": "6f1daa26cd8429ef8b2df96ae1f96685124368a0"
+  },
+  "A_G": {
+    "A": "Three actual built-in Story4 viewport runs with artwork verified vs drawings and host title/formula/HUD. True curve separates from rod.",
+    "B": "Measured 198×92 px compact line chart/11px axes, 16 px ordinary full apparatus clearance; widths 1024,1280,1920,UHD and direct UHD unchanged; exact model scope only.",
+    "C": "Real nonlinear theta, energy/work/heat and signed forcing; 163 actual theory samples, compared to separate linear amplitude; observed late half-amplitude not declared the true nonlinear peak.",
+    "D": "Archived real continuous 161 distinct native frames; 174 new active same-paint clocks, trusted pause/Step and unchanged analytic curve between held and playing states.",
+    "E": "Native range grid .005 with trusted keyboard reversible calibration; Scripted Story exit yields exact state; gain only while active, no fake frames or Q/W in prior presets.",
+    "F": "Authentic native SVG of actual signed angle (positive and negative), no incorrect conversion of degrees to radians; angle discrepancy at most 1.0621e-5 rad in measured SVG.",
+    "G": "Actual same scene, zero-network files in named and unnamed form with correct selection read back. Full 238×184 theory card and 11px minimum on both 1024/1280, true .4s hold with same geometry, trusted keyboard and reset; early compact hold evidence remains archived."
+  },
+  "limits": "No global L3, hardware, BYOK, final launch or unverified preset signoff.",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "standaloneLegibilityFinal": {
+    "source": "19f8512b0c824f61d636705f785228c1cdd9b5a4",
+    "run": 47469596977,
+    "artifact": 15910609116,
+    "zipSha": "44fe960e32917833b205d3e154e8c6e88162d907a3f1146939df17f54fd42e3e",
+    "fullOriginalReceipt": "35672ce69be22acef681448f68b4944429d52f83",
+    "screen": [
+      [
+        1024,
+        576
+      ],
+      [
+        1280,
+        800
+      ]
+    ],
+    "cardCss": [
+      238,
+      184
+    ],
+    "axisMinCss": 11,
+    "oneUnchangedSibling": "native undamped load; same canvas and true screenshot",
+    "bundleIsolation": "forced and unrelated W02 exports passed the original gate"
+  },
+  "standaloneIdentityFinal": {
+    "source": "3af818a2385c98bbefd0059ed345a0e2404f50a7",
+    "run": 47469827890,
+    "artifact": 15910837816,
+    "zipSha": "e9352583b3de4937087ded9c3441843a4c2b4dcc3f70f063e85d294abc496533",
+    "before": "Unnamed user snapshot falsely highlighted small-angle despite stock forced parameters.",
+    "after": "Unnamed snapshot highlights none; exact named CLI highlights forced; a true selection leaves numeric state identical; zero network/errors."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "candidateBuild": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "sourceFontArchive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47057569600/artifacts/15694354516",
+  "runnerFontSha256": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+  "runnerLicenseSha256": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+  "scope": "DejaVu-only fontconfig. WOFF study selected CJK/ideographs/full-width codepoints from tracked app and simulation .ts/.tsx/.css source excluding test/spec and mixed-use directory; no arbitrary user text and no font redistribution. Probe-only injection after setOffline(true); not production CSS/Canvas wiring, PWA or standalone cold start. Both PNGs are adjacent.",
+  "corpus": {
+    "ui": {
+      "requested": 934,
+      "available": 934,
+      "missingHex": [],
+      "woffBytes": 332868,
+      "woffSha256": "d53a4c1c332cf5c8002c32f0f49ed977d279e0d5930125cdfda5e38596242bbe"
+    },
+    "ui-and-simulations": {
+      "requested": 1202,
+      "available": 1202,
+      "missingHex": [],
+      "woffBytes": 424220,
+      "woffSha256": "b952449aa414eb082ba41374c29f7ef6519c2f84ce51e21844f3599879da2319"
+    }
+  },
+  "browser": "158.0.8127.0",
+  "before": {
+    "fonts": [
+      {
+        "familyName": "DejaVu Sans",
+        "postScriptName": "DejaVuSans",
+        "isCustomFont": false,
+        "glyphCount": 13
+      }
+    ],
+    "pngSha256": "26c06ec9eb6831f262519d8a84adc79cb305e8c557f897f9c2eb579b4b68680e",
+    "canvasDataSha256": "493af3cb09bc30ece27905fca71193b9fdbaae7679bf3360195ec6c3a06f03a1"
+  },
+  "injected": {
+    "fonts": [
+      {
+        "familyName": "Noto Sans CJK SC",
+        "postScriptName": "NotoSansCJKsc-Regular",
+        "isCustomFont": true,
+        "glyphCount": 13
+      }
+    ],
+    "pngSha256": "5a04859784ad4cae67cb6e86344f8fa774ef2da791991554673ca2cca791be6b",
+    "canvasDataSha256": "3855c15903e5ec52a5a954c624f94514a05f64b0543956d492238be772cb2f10"
+  },
+  "external": []
+}

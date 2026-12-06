@@ -1,0 +1,52 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "stse-gravity-assist-rendezvous",
+  "preset": "rendezvous-prograde-paradox",
+  "before": 96,
+  "after": 97,
+  "eligible": 258,
+  "remaining": 161,
+  "source": "998c5d69ec752ea5f93ee8e1e7b579601fc8c0f5",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439634049/artifacts/15896925999",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47441401583/artifacts/15897662302",
+    "Exact generated Story 3/3, real state and phase comparison at first period, not navigation or a rendezvous claim."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439634049/artifacts/15896925999",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440810403/artifacts/15897301470",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47390075511/artifacts/15868259296",
+    "Actual 1280/1920/2560/UHD originals. In compact generated Story base scale increased 0.6→1.01283 and actual reference frame stayed fixed through true full period; UHD actual base 1.26277. Reused direct 4K readability with no claimed user hardware."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/46929339903/artifacts/15634405448",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47387469300/artifacts/15867238489",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47441401583/artifacts/15897662302",
+    "Normalized circular phase comparison. First historical unavailability bracket 6.27917→6.29583, stored period marker ≈1.445031 rad correctly distinct from instantaneous displayed phase. True at t*=6.3791667 generated Story has 154 recorded points and unchanged physical state conventions. A prograde initial change in this model does not imply completed docking."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47387469300/artifacts/15867238489",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47441401583/artifacts/15897662302",
+    "Prior genuine 266 original VP9 frames, 10.64s, 423 actual advancing states. New fixed generated camera preserves all real actors and trail across the same accepted first-period event. No fabricated progress indicators or replay speed claims."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47440810403/artifacts/15897301470",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47441401583/artifacts/15897662302",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47438477679/artifacts/15894413891",
+    "Root actual post-period preimage showed cyan trail through target caption; compact Story outward anchor and local historical ink reservation removed it (root viewed final original at t*=6.379). Actual printed worksheet distinguish target and chaser with normalized context; no PDF/physical print claim."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47438477679/artifacts/15894413891",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47391515781/artifacts/15871225492",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47441401583/artifacts/15897662302",
+    "Actual downloadable 760×480 SVG and original disconnected 2,148,359-byte HTML sealed at SHA 3e58370ed6a49fa7ae4863b4a7600fc0f81a906d03448253bc37cef99bf8c9ae; physical pixels update on true 1/60 step, normalized ruler LU real browser. Active first period and pause preserve frame and observable path. No real flight controls."
+  ],
+  "G": [
+    "Only this stock generated camera and compact along-track caption rules; leading negative retained .6 and unchanged product logic. Engine and normalization unchanged. External hardware, real BYOK and full L3 still NOT_RUN."
+  ],
+  "raw": {
+    "newNative": "c0523d56991aa25d868bf022f92bc843873420325a2c730bb25193547bfb390e",
+    "fitInitial": "2bfdab6a36f4021de8b616086d1cd9148d98b2a1ee7e2aabeaa4231b252bdb6b",
+    "offline": "debbbfc659bec356481681f635e90cbd68aa702d403e81b96b35f73b0d17692f"
+  }
+}

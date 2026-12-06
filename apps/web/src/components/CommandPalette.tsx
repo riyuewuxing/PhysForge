@@ -8,6 +8,7 @@ import { applyLessonEdit, emptyLessonHistory, recordLessonEdit, lessonHistorySte
 import { simulationCatalog } from '@physforge/simulations/catalog';
 import type { StoryCameraCapture } from '../presentation/storyCamera.js';
 import type { ParamRecord, SceneDSL } from '@physforge/sim-sdk';
+import '../secondary-reference.css';
 import {
   encodeLessonExchange, decodeLessonExchange, copyImportedLesson, LESSON_EXCHANGE_MAX_BYTES, VAULT_ZIP_MAX_BYTES,
   type LessonVisibility,
@@ -301,20 +302,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   return (
     <div
       data-testid="command-palette-modal"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/70 backdrop-blur-xs p-4"
+      className="pf-sec-backdrop fixed inset-0 z-50 flex items-start justify-center p-4 pt-[6vh]"
       onClick={requestClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border shadow-2xl overflow-y-auto flex flex-col max-h-[calc(100dvh-2rem)]"
-        style={{
-          borderColor: 'var(--pf-border)',
-          backgroundColor: 'var(--pf-surface)',
-          color: 'var(--pf-text)'
-        }}
+        className="pf-sec-palette-shell overflow-y-auto flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-center gap-2 px-4 py-3 border-b" style={{ borderColor: 'var(--pf-border)' }}>
-          <Search className="w-4 h-4 text-sky-400 shrink-0" />
+        <div className="pf-sec-header shrink-0">
+          <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--pf-ref-cyan)' }} />
           <input
             type="text"
             autoFocus
@@ -323,49 +319,46 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="搜索模型、人教版章节、课标标签、磁聚焦预设或本地 Vault..."
             className="flex-1 bg-transparent outline-none text-sm"
+            style={{ color: 'var(--pf-ref-text)' }}
           />
-          <button type="button" onClick={requestClose} className="p-1 rounded cursor-pointer">
+          <button type="button" onClick={requestClose} className="pf-sec-btn p-1.5" aria-label="关闭搜索面板">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Vault 工具栏 */}
         <div
-          className="flex shrink-0 flex-wrap items-center gap-2 px-4 py-2 border-b text-xs"
-          style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface-elevated)' }}
+          className="pf-sec-toolbar shrink-0 text-xs"
         >
           <button
             type="button"
             data-testid="btn-vault-save"
             disabled={lessonBusy || editorDirty}
             onClick={handleSaveCurrent}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold cursor-pointer"
+            className="pf-sec-btn-primary px-2.5 py-1"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>收藏当前场景</span>
           </button>
           <button type="button" data-testid="btn-lesson-new" disabled={lessonBusy || editorDirty} onClick={handleNewLesson}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer disabled:opacity-50"
-            style={{ borderColor: 'var(--pf-border)' }}>新建课件</button>
+            className="pf-sec-btn px-2.5 py-1">新建课件</button>
           <button
             type="button"
             data-testid="btn-vault-export-zip"
             disabled={lessonBusy || editorDirty}
             title="教师完整备份（含课件私密提词、实验原始数据及 AI 验证条件，不应直接公开分享）"
             onClick={handleExportZip}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer"
-            style={{ borderColor: 'var(--pf-border)' }}
+            className="pf-sec-btn px-2.5 py-1"
           >
             <Archive className="w-3.5 h-3.5" />
             <span>教师完整 ZIP 备份</span>
           </button>
-          <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer" style={{ borderColor: 'var(--pf-border)' }}>
+          <label className="pf-sec-btn px-2.5 py-1">
             <Upload className="w-3.5 h-3.5"/><span>导入课件 JSON</span>
             <input data-testid="lesson-import-json" type="file" accept=".json,application/json" disabled={lessonBusy || editorDirty} className="hidden" onChange={handleImportLesson}/>
           </label>
           <label
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer"
-            style={{ borderColor: 'var(--pf-border)' }}
+            className="pf-sec-btn px-2.5 py-1"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>导入 ZIP</span>
@@ -375,20 +368,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="button"
             disabled={lessonBusy || editorDirty}
             onClick={handleSyncDirectory}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border cursor-pointer"
-            style={{ borderColor: 'var(--pf-border)' }}
+            className="pf-sec-btn px-2.5 py-1"
           >
             <FolderSync className="w-3.5 h-3.5" />
             <span>目录同步</span>
           </button>
-          {statusMsg && <span data-testid="vault-status" className="text-emerald-300 font-semibold ml-auto">{statusMsg}</span>}
-          {errorMsg && <span role="alert" data-testid="vault-error" className="text-rose-400 font-semibold break-words max-w-full">{errorMsg}</span>}
+          {statusMsg && <span data-testid="vault-status" className="font-semibold ml-auto" style={{ color: 'var(--pf-ref-emerald)' }}>{statusMsg}</span>}
+          {errorMsg && <span role="alert" data-testid="vault-error" className="font-semibold break-words max-w-full" style={{ color: 'var(--pf-ref-coral)' }}>{errorMsg}</span>}
         </div>
 
-        <details className="px-4 py-2 border-b text-xs shrink-0" style={{ borderColor: 'var(--pf-border)' }}>
-          <summary className="cursor-pointer">三套示范课（创建独立可编辑副本）</summary>
+        <details className="px-4 py-2 border-b text-xs shrink-0 pf-sec-divider">
+          <summary className="cursor-pointer font-medium" style={{ color: 'var(--pf-ref-text-secondary)' }}>三套示范课（创建独立可编辑副本）</summary>
           <div className="mt-2 flex flex-wrap gap-2">{lessonDemoCatalog.map(d=><button type="button" key={d.id} data-testid={'demo-lesson-' + d.id}
-            className="border rounded px-2 py-1 hover:bg-sky-500/10 disabled:opacity-40" disabled={lessonBusy || editorDirty}
+            className="pf-sec-btn px-2.5 py-1" disabled={lessonBusy || editorDirty}
             onClick={()=>void handleCreateDemo(d.id)}>{d.title}</button>)}</div>
         </details>
         {activeLesson && <LessonEditorPanel key={activeLesson.id} lesson={activeLesson} currentScene={captureScene()} onCaptureCamera={onCaptureStoryCamera}
@@ -396,7 +388,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           onEdit={handleEdit} onUndo={() => void handleHistory('undo')} onRedo={() => void handleHistory('redo')}
           onPreview={segmentId => void handleLaunch(segmentId)} onPresent={() => void handleLaunch()} onShare={handleShareLesson}
           onClose={() => { setActiveLesson(null); setHistory(emptyLessonHistory()); setEditorDirty(false); }} onDirty={setEditorDirty} />}
-        <div className="overflow-y-auto min-h-[72px] divide-y" style={{ borderColor: 'var(--pf-border)' }}>
+        <div className="overflow-y-auto min-h-[72px]">
           {ranked.map(({ entry }) => (
             <button
               key={entry.id}
@@ -432,15 +424,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 }
                 onClose();
               }}
-              className="w-full text-left px-4 py-2.5 hover:bg-sky-500/10 transition flex items-center justify-between gap-3 cursor-pointer"
+              className="pf-sec-palette-row w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 cursor-pointer"
             >
               <div className="min-w-0">
                 <div className="font-semibold text-sm truncate">{entry.title}</div>
-                <div className="text-xs truncate" style={{ color: 'var(--pf-text-muted)' }}>
+                <div className="text-xs truncate" style={{ color: 'var(--pf-ref-text-muted)' }}>
                   {entry.subtitle}
                 </div>
               </div>
-              <span className="shrink-0 text-[11px] uppercase px-2 py-0.5 rounded bg-slate-800 text-sky-300">
+              <span className="pf-sec-badge-cyan pf-sec-mono shrink-0 text-[11px] uppercase px-2 py-0.5 rounded-[6px] font-semibold">
                 {entry.kind}
               </span>
             </button>

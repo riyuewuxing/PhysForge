@@ -1,0 +1,344 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936",
+  "archiveSha256": "0fd8f10ebc1d383e345c393eae452694311b99780d0861ca388240dea6b9fee4",
+  "reportSha256": "230769e54dda27633f01e20c3a23588dd67f4e9f6171527b1c702bc3b150d95d",
+  "scope": "eleven actual fullscreen optical raster compositions; quantifies displayed intensities separately from physical point intensities, not strict visual sign-off",
+  "source": "2b8a68df34121c0568f94eae4b3598efbe9659ab",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.36",
+  "rows": {
+    "air-wedge-flat-fringes": {
+      "state": {
+        "mode": "thin-film-wedge",
+        "wavelengthNm": 589,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 0.1181660257072366,
+        "wedgeFringeSpacingMm": 1.4061339016569165,
+        "fringeSpacingM": 0.0014061339016569166
+      },
+      "checks": {
+        "rasterDimensions": [
+          348,
+          185
+        ],
+        "meanIntensityError": 0.0007101509856210987,
+        "centerVsRemoteMeanDifference": 0
+      },
+      "png": "air-wedge-flat-fringes.png"
+    },
+    "air-wedge-concave-defect": {
+      "state": {
+        "mode": "thin-film-wedge",
+        "wavelengthNm": 532,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "pit",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 0.8588998210816112,
+        "wedgeFringeSpacingMm": 1.2700564273030215,
+        "fringeSpacingM": 0.0012700564273030216
+      },
+      "checks": {
+        "rasterDimensions": [
+          348,
+          185
+        ],
+        "meanIntensityError": 0.0008923802945125889,
+        "centerVsRemoteMeanDifference": 0.3416092787241753
+      },
+      "png": "air-wedge-concave-defect.png"
+    },
+    "wedge-convex-defect": {
+      "state": {
+        "mode": "thin-film-wedge",
+        "wavelengthNm": 589,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "bump",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 0.48911854202057264,
+        "wedgeFringeSpacingMm": 1.4061339016569165,
+        "fringeSpacingM": 0.0014061339016569166
+      },
+      "checks": {
+        "rasterDimensions": [
+          348,
+          185
+        ],
+        "meanIntensityError": 0.0007393754925611296,
+        "centerVsRemoteMeanDifference": 0.30993897122929376
+      },
+      "png": "wedge-convex-defect.png"
+    },
+    "wedge-zero-angle": {
+      "state": {
+        "mode": "thin-film-wedge",
+        "wavelengthNm": 589,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 0
+      },
+      "checks": {
+        "rasterDimensions": [
+          348,
+          185
+        ],
+        "uniformBlack": true
+      },
+      "png": "wedge-zero-angle.png"
+    },
+    "newtons-rings-standard": {
+      "state": {
+        "mode": "newtons-rings",
+        "wavelengthNm": 589,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 0,
+        "newtonFirstDarkMm": 1.0853570441425024,
+        "firstDarkRadiusM": 0.0010853570441425025
+      },
+      "checks": {
+        "rasterDimensions": [
+          277,
+          277
+        ],
+        "centerIntensityRendered": 0,
+        "innerContrast": 0.605427974947808,
+        "outerContrast": 0.8663883089770354
+      },
+      "png": "newtons-rings-standard.png"
+    },
+    "newton-bright-center": {
+      "state": {
+        "mode": "newtons-rings",
+        "wavelengthNm": 589,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": false,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 1,
+        "newtonFirstDarkMm": 0.7674633400478732,
+        "firstDarkRadiusM": 0.0007674633400478732
+      },
+      "checks": {
+        "rasterDimensions": [
+          277,
+          277
+        ],
+        "centerIntensityRendered": 1,
+        "innerContrast": 0.6029106029106028,
+        "outerContrast": 0.8627858627858628
+      },
+      "png": "newton-bright-center.png"
+    },
+    "newton-dense-outer-rings": {
+      "state": {
+        "mode": "newtons-rings",
+        "wavelengthNm": 400,
+        "refractiveIndexN2": 1.8,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 0.5,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 0,
+        "newtonFirstDarkMm": 0.3333333148148143,
+        "firstDarkRadiusM": 0.0003333333148148143
+      },
+      "checks": {
+        "rasterDimensions": [
+          277,
+          277
+        ],
+        "centerIntensityRendered": 0,
+        "innerContrast": 1,
+        "outerContrast": 0
+      },
+      "png": "newton-dense-outer-rings.png"
+    },
+    "grating-missing-order-3": {
+      "state": {
+        "mode": "single-slit-grating",
+        "wavelengthNm": 633,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 1,
+        "gratingValid": 1,
+        "firstOrderQ": 0.05275,
+        "firstOrderIntensity": 0.6839179895857801,
+        "missingOrderRatio": 3,
+        "gratingMaxOrder": 18,
+        "missingOrderCount": 6,
+        "firstMissingOrder": 3
+      },
+      "checks": {
+        "rasterDimensions": [
+          348,
+          185
+        ],
+        "firstOrderIntensity": 0.7049180327868853,
+        "missingOrderIntensity": 0,
+        "missingOrder": 3
+      },
+      "png": "grating-missing-order-3.png"
+    },
+    "grating-rational-missing": {
+      "state": {
+        "mode": "single-slit-grating",
+        "wavelengthNm": 500,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 2,
+        "gratingPitchMicron": 5,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 1,
+        "gratingValid": 1,
+        "firstOrderQ": 0.1,
+        "firstOrderIntensity": 0.5727866971849187,
+        "missingOrderRatio": 2.5,
+        "gratingMaxOrder": 10,
+        "missingOrderCount": 2,
+        "firstMissingOrder": 5
+      },
+      "checks": {
+        "rasterDimensions": [
+          348,
+          185
+        ],
+        "firstOrderIntensity": 0.5891472868217055,
+        "missingOrderIntensity": 0,
+        "missingOrder": 5
+      },
+      "png": "grating-rational-missing.png"
+    },
+    "grating-single-slit": {
+      "state": {
+        "mode": "single-slit-grating",
+        "wavelengthNm": 589,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 4,
+        "gratingPitchMicron": 12,
+        "slitCountN": 1,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "centerIntensity": 1,
+        "gratingValid": 1
+      },
+      "checks": {
+        "rasterDimensions": [
+          348,
+          185
+        ],
+        "singleSlitFirstZero": 0,
+        "singleSlitHalfAngleIntensity": 0.4074844074844075
+      },
+      "png": "grating-single-slit.png"
+    },
+    "grating-overlap-invalid": {
+      "state": {
+        "mode": "single-slit-grating",
+        "wavelengthNm": 589,
+        "refractiveIndexN2": 1,
+        "wedgeAngleDeg": 0.012,
+        "defectMode": "flat",
+        "lensRadiusR": 2,
+        "slitWidthMicron": 8,
+        "gratingPitchMicron": 4,
+        "slitCountN": 6,
+        "halfWaveLoss": true,
+        "outerTime": 0,
+        "t": 0,
+        "gratingValid": 0
+      },
+      "checks": {
+        "renderedRaster": false
+      },
+      "png": "grating-overlap-invalid.png"
+    }
+  },
+  "photos": {
+    "air-wedge-flat-fringes.png": "2be7ea38b9f3d55fccbf280f4f85608c23fc21fabff8123804474580fcf676aa",
+    "air-wedge-concave-defect.png": "90bcbd0921736608a571bb4951bf499f0eff7e10addcbc1353a5c9af66adcb59",
+    "wedge-convex-defect.png": "1f461e8bedc58f5b36c8ce046cdd0d860bdb335f8766551842971adfabfce8cf",
+    "wedge-zero-angle.png": "fbc0988a5d28ab2b3d9eea515ba894c5058ad6c4072a9ee1e7f60dea69ef15f0",
+    "newtons-rings-standard.png": "bfa54f40c7b3b7e0d22ba6ff00329b8d94a11448aee4cfc148faf42471473bbc",
+    "newton-bright-center.png": "d6f0e14f5b2e4c76db8122e6b522bbd74563b43466a23e9410e791869f0072ca",
+    "newton-dense-outer-rings.png": "167b43089d81cb03394b9827933c57db194e8a352066e50b7e9212dea8dc76bc",
+    "grating-missing-order-3.png": "9fdf37b4ccb56f740b90af63ec40cd8acf5f3cdc34ca28e98573d51c24e1cf53",
+    "grating-rational-missing.png": "a353ed576ce6f17d3e2e6b976e7a43235472caf53c7701f0b2265856e267b0fd",
+    "grating-single-slit.png": "b7a07db093bd5f39dd304ca03350d152b2c740acb0b1892120ce938a398219cd",
+    "grating-overlap-invalid.png": "6e3767cc516a93619b612121b3efc55d5ab508ec255e217d3df03e11f66d382b"
+  },
+  "pageErrors": [],
+  "external": []
+}

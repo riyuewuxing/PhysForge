@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "M03 ladder-sliding-wall only; 16 exact cloud layouts, actual motion and controls, no hardware or global L3 claim",
+  "strictBefore": 60,
+  "strictAfter": 61,
+  "remaining": 197,
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidence": "Native workbench and fullscreen, bookend geometry and true floor terminal. Each leg/arrow/position visible; only representational physical one-sided event, not a collision model."
+    },
+    "B": {
+      "status": "PASS",
+      "run": 47327300470,
+      "artifact": 15837876880,
+      "zipSha256": "2680869396d42aeae03229a57d25fb3fac90ff6651653f561d0926cc51e12115",
+      "source": "b1066fd47d52a9bbc2356aff076e863ccd801ee3",
+      "reportSha256": "d24bc8cf7f0ab1624c137aa26521b3def9ac6217335a829d2ba3534501c7b569",
+      "photoHashesChecked": 21,
+      "matrixRows": 16,
+      "scope": "Four landscape sizes, 2 themes×2 modes, compact event/FBD and real new 1280/3840 Story2."
+    },
+    "C": {
+      "status": "PASS",
+      "terminalReference": "time = initial height / prescribed downward speed to first floor contact, rod length 3 m, projected components agree; retain only one-sided pre-contact values",
+      "maxRodLengthResidualM": 4.440892098500626e-16,
+      "floorTimeResidualS": 9.737366468698383e-11,
+      "projectionResidualMps": 1.1102230246251565e-16
+    },
+    "D": {
+      "status": "PASS",
+      "run": 47329679183,
+      "artifact": 15839326828,
+      "zipSha256": "fcdc556a79e86d2ae592c51bc4d815e99c0a54cc0766f43c27fb68cefa132edf",
+      "trueCompositorFrames": 149,
+      "actualStates": 148,
+      "reportSha256": "66fde741c3eed24af11572a7c6d2361df58e5fa2bb8549c96fd9fbb15a7767ca",
+      "maxNativeGapS": 0.14694809913635254,
+      "terminal": {
+        "t": 2.4574561327696016,
+        "mode": "ladder-wall",
+        "speedA": 1,
+        "speedB": 3.245788822899461e-11,
+        "angleDeg": 1.8597000074287452e-9,
+        "projSpeedDiff": 0,
+        "geometryResidualM": 0,
+        "terminal": 1,
+        "xA": 0,
+        "yA": 9.737366468698383e-11,
+        "xB": 3,
+        "yB": 0,
+        "vAx": 0,
+        "vAy": -1,
+        "vBx": 3.245788822899461e-11,
+        "vBy": 0,
+        "projection1": 3.245788822899461e-11,
+        "target1": 3.245788822899461e-11,
+        "projection2": 3.245788822899461e-11,
+        "target2": 3.245788822899461e-11
+      },
+      "claim": "149 actual CDP originals hashed, selected frames visual pass, ground-stage timeline covers floor boundary and hold. Derived video not treated as native."
+    },
+    "E": {
+      "status": "PASS",
+      "visualReview": "Root reviewed real raster matrix and CDP samples, ruler/export/offline originals, 1280 and 3840 actual Story repaired originals with native glyph samples. Historical Stock Story2 cut the heading; new 13px/20px header safely below title and both decomposition labels retain geometry. No claim of every live theme or physical projection."
+    },
+    "F": {
+      "status": "PASS",
+      "sharedControls": {
+        "run": 47337797534,
+        "artifact": 15842089391,
+        "zipSha256": "8a88f7f5dc5f402656f5542dc4a32c057f390c2bcbf11d9507298bc3a295c3ce",
+        "reportSha256": "8bed0a66f529f64069b7a9f3b68c942af284cfbde0e4b26c09cf550094ed4c3a",
+        "rateRatio": 0.49276992651215484,
+        "proof": "Actual chart counts 1→2→3, two trusted increments 1/60, rod A follow entry/step and non-stale ground restoration, reset; native revisions same stock runtime behavior."
+      },
+      "local": {
+        "run": 47392275580,
+        "artifact": 15870412211,
+        "zipSha256": "e12581eba42c3b6558bc72f1ea55b706d197318334a16522ca3964e7b32109df",
+        "reportSha256": "76bf2a0f51b6289812a33251f06e661dd21cbf0b58c1b6c19ace9a6129a3be99",
+        "proof": "Actual 3.000m / 55° ruler, 4,711B SVG preview and matching download, ArrowRight 1→1.5, pointer angle 55→47°, independent geometry oracle and backing raster restore. With verified runner CJK the exact direct file HTML (2,158,766B SHA d047555ab8e0ac7c55904a3ae8b2437c6110b04cb16e5e407064a1dbfc8cbea9) responds to actual 1/60 Step then focused ArrowRight and reset; no external requests."
+      }
+    },
+    "G": {
+      "status": "PASS",
+      "constraints": "Shared fix is only a camera fallback on the exact stock, camera-free, 3m/55° ladder beat in ground, not at teach-manual or authored camera. Ladder physics/preset/LP markup/unit conventions unchanged; original state and projection evidence is preserved."
+    }
+  },
+  "story": {
+    "run": 47392340723,
+    "artifact": 15872045789,
+    "bytes": 881727,
+    "zipSha256": "a5ef210091a9a139976c0f07abbf46f0cf2cbe3bb6acfc0f9a6d9db0af28050b",
+    "beforeReportSha256": "5576d0cde128b5ec061e826c3c99c6977c209c662ea8ec482a894578c1e5b433",
+    "afterReportSha256": "ad05d2fb1be809a9ddfd3314d8e51fae2774aba8a2b2dc1bb308d3ff920c002e",
+    "visual": "Old true heading off stage. New deep-equal boat camera on returning 2→1; manually wheel still changes scale and holds.",
+    "source": "4a8861ed568d0be72df88b3d53d310e0be4f4395",
+    "cases": [
+      {
+        "width": 1280,
+        "height": 720,
+        "theme": "chalkboard",
+        "ladder": {
+          "s": {
+            "t": 0,
+            "mode": "ladder-wall",
+            "speedA": 1,
+            "speedB": 1.4281480067421144,
+            "angleDeg": 55,
+            "projSpeedDiff": 0,
+            "geometryResidualM": 0,
+            "terminal": 0,
+            "xA": 0,
+            "yA": 2.4574561328669753,
+            "xB": 1.7207293090531384,
+            "yB": 0,
+            "vAx": 0,
+            "vAy": -1,
+            "vBx": 1.4281480067421144,
+            "vBy": 0,
+            "projection1": 0.8191520442889918,
+            "target1": 0.8191520442889918,
+            "projection2": 0.8191520442889918,
+            "target2": 0.8191520442889918
+          },
+          "v": {
+            "width": 1280,
+            "height": 568,
+            "scale": 0.6699377099367295,
+            "offsetX": -357.9818407672543,
+            "offsetY": 160.89454889192314
+          },
+          "labels": [
+            {
+              "text": "速度空间 · 同帧统一比例",
+              "l": 615.567299853522,
+              "t": 101.5518721772923,
+              "r": 758.5576715576235,
+              "b": 116.55187217729228,
+              "font": "600 13px system-ui, \"Noto Sans CJK SC\", sans-serif"
+            },
+            {
+              "text": "上端沿杆投影",
+              "l": 648.5624475586001,
+              "t": 140.37636540279385,
+              "r": 726.5625238525454,
+              "b": 155.37636540279385,
+              "font": "600 13px system-ui, \"Noto Sans CJK SC\", sans-serif"
+            },
+            {
+              "text": "下端沿杆投影",
+              "l": 648.5624475586001,
+              "t": 331.263457094843,
+              "r": 726.5625238525454,
+              "b": 346.263457094843,
+              "font": "600 13px system-ui, \"Noto Sans CJK SC\", sans-serif"
+            }
+          ],
+          "stage": {
+            "l": 1,
+            "r": 1281,
+            "t": 1,
+            "b": 569
+          },
+          "formula": {
+            "l": 936,
+            "r": 1256,
+            "t": 24,
+            "b": 255.03125
+          },
+          "title": {
+            "l": 68,
+            "r": 589.375,
+            "t": 24,
+            "b": 76
+          },
+          "hud": {
+            "l": 449.9375,
+            "r": 830.0625,
+            "t": 572.953125,
+            "b": 658
+          },
+          "controls": {
+            "l": 431.953125,
+            "r": 848.03125,
+            "t": 662,
+            "b": 716
+          }
+        },
+        "headingVisibleInLane": true,
+        "file": "1280-story-ladder.png",
+        "manual": {
+          "base": {
+            "width": 1280,
+            "height": 568,
+            "scale": 0.6699377099367295,
+            "offsetX": -357.9818407672543,
+            "offsetY": 160.89454889192314
+          },
+          "changed": {
+            "width": 1280,
+            "height": 568,
+            "scale": 0.7503302351291371,
+            "offsetX": -382.21966165932486,
+            "offsetY": 174.68189475895392
+          },
+          "held": {
+            "width": 1280,
+            "height": 568,
+            "scale": 0.7503302351291371,
+            "offsetX": -382.21966165932486,
+            "offsetY": 174.68189475895392
+          }
+        }
+      },
+      {
+        "width": 3840,
+        "height": 2160,
+        "theme": "projector",
+        "ladder": {
+          "s": {
+            "t": 0,
+            "mode": "ladder-wall",
+            "speedA": 1,
+            "speedB": 1.4281480067421144,
+            "angleDeg": 55,
+            "projSpeedDiff": 0,
+            "geometryResidualM": 0,
+            "terminal": 0,
+            "xA": 0,
+            "yA": 2.4574561328669753,
+            "xB": 1.7207293090531384,
+            "yB": 0,
+            "vAx": 0,
+            "vAy": -1,
+            "vBx": 1.4281480067421144,
+            "vBy": 0,
+            "projection1": 0.8191520442889918,
+            "target1": 0.8191520442889918,
+            "projection2": 0.8191520442889918,
+            "target2": 0.8191520442889918
+          },
+          "v": {
+            "width": 3840,
+            "height": 1968,
+            "scale": 0.7714365749473763,
+            "offsetX": -1250.2203373878415,
+            "offsetY": 558.6174279224872
+          },
+          "labels": [
+            {
+              "text": "速度空间 · 同帧统一比例",
+              "l": 2237.379331055799,
+              "t": 191.40058653240203,
+              "r": 2457.9026312266974,
+              "b": 211.40058653240203,
+              "font": "600 20px system-ui, \"Noto Sans CJK SC\", sans-serif"
+            },
+            {
+              "text": "上端沿杆投影",
+              "l": 2289.141019288221,
+              "t": 346.29949421016704,
+              "r": 2408.1409429942755,
+              "b": 366.29949421016704,
+              "font": "600 20px system-ui, \"Noto Sans CJK SC\", sans-serif"
+            },
+            {
+              "text": "下端沿杆投影",
+              "l": 2289.141019288221,
+              "t": 1107.8857902925113,
+              "r": 2408.1409429942755,
+              "b": 1127.8857902925113,
+              "font": "600 20px system-ui, \"Noto Sans CJK SC\", sans-serif"
+            }
+          ],
+          "stage": {
+            "l": 1,
+            "r": 3841,
+            "t": 1,
+            "b": 1969
+          },
+          "formula": {
+            "l": 2971.203125,
+            "r": 3816,
+            "t": 24,
+            "b": 509.34375
+          },
+          "title": {
+            "l": 68,
+            "r": 1093.765625,
+            "t": 24,
+            "b": 121.65625
+          },
+          "hud": {
+            "l": 1722.609375,
+            "r": 2117.375,
+            "t": 1972.359375,
+            "b": 2059.125
+          },
+          "controls": {
+            "l": 1534.0625,
+            "r": 2305.921875,
+            "t": 2063.125,
+            "b": 2156
+          }
+        },
+        "headingVisibleInLane": true,
+        "file": "3840-story-ladder.png"
+      }
+    ],
+    "photos": {
+      "1280-story-ladder.png": "5373c90d38add82009054f938576d9021b637c33a10f7b4c03896855c199b466",
+      "3840-story-ladder.png": "db361533a7bf1cc625b81b2d496c2e78cc286f0fb770295dae62b4efeaa903f9"
+    }
+  },
+  "productionBlob": {
+    "path": "apps/web/src/components/SimulationStage.tsx",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "dda6e494687b8a70aa79d5db98d6b9d61c6ed7b5"
+  },
+  "remainingScope": "No-system-CJK remains global product fallback risk; M03 wedge and unequal rope unqualified, no hardware/real BYOK/full L3/merge/deployment."
+}

@@ -1,0 +1,1188 @@
+{
+  "product": "55d9620e2093717d94e129c597c6f5114bc653ee",
+  "build": {
+    "source": "55d9620e2093717d94e129c597c6f5114bc653ee",
+    "run": "47124379759",
+    "indexSha256": "1ea4e214cbed9a518c13701aa02abbeaf1841fd9a832ee0b140bb2c130f405fa",
+    "distSha256": "15bf048e7b02053581dc2dad6684ad050a642db23279087714109a275c8a6607",
+    "entryGzipBytes": 332112
+  },
+  "distArtifact": 15732225609,
+  "distArchiveSha256": "dbe1b2e76961f359ca724cfff1a70f1104c6d4cfddbe145feea621bf13f7637b",
+  "run": 47124379759,
+  "visual": {
+    "artifact": 15729064820,
+    "archiveSha256": "7b61dd29f193f1da956c433401defaf86c58d9dc4604cb71bf5629f0e6d3c9e8",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47124379759/artifacts/15729064820",
+    "reportSha256": "fbf2f320b9f197877ce243d05445a0612c8a52dc0446236bc5c147058b52c78b",
+    "photos": {
+      "cylinder-pin-detach-dragged.png": "2a524dc61ec31ebe88fd23f00054c9bf9a1350b70307921994eb27c9f6dfb91e",
+      "cylinder-pin-detach-manual-view.png": "b034ae1382076d5d96a03d6dddf564d2753cddedc1369b8fa3a04ae07baa5e1b",
+      "cylinder-pin-detach-compact-full.png": "c594ff9885c6c24905cbe2bdb2c1fbc1bbe452f28369eeb1828f390918b90506",
+      "cylinder-pin-detach-light-full.png": "8b7700375dbac68b2be2067e603a4983bbb7e30407535a18ecf61e849f71727c",
+      "cylinder-pin-detach-force-full.png": "14f6d72c06502418f8cf642a8556f42dacb4d871c056f98559bd76dd0bb3b745",
+      "cylinder-pin-detach-uhd-full.png": "9f6221a4d80b209e7966633aedb12ba739b94be2962a1e0bb3b82fcb0a838f35",
+      "cylinder-cooling-hit-pin-dragged.png": "0a6c8cfffe2556183fe7f954050525aa64e7828f788952145dec1b86a0925280",
+      "cylinder-cooling-hit-pin-manual-view.png": "c8f36820ac4913cd82c4cc7564c453f42a379477dafdaa5d5ba91d4af1c58d41",
+      "cylinder-cooling-hit-pin-compact-full.png": "9f9f6751fc69aea608c94b59ec5797d873395d0fdf3be0b8a0cdf596fd38f2ca",
+      "cylinder-cooling-hit-pin-light-full.png": "3119d162aeb9cb77f57699999f3ebb59117323ab1fd7a1de353797afb3c49108",
+      "cylinder-cooling-hit-pin-force-full.png": "be6441de08fad46fd5a094be6066afb49c444a7019a2059294fd9b10b1693c9c",
+      "cylinder-cooling-hit-pin-uhd-full.png": "d7b7ce816b4dd490f74651da3349b657820d031166968f0ae16286973fa0eb1a",
+      "mercury-tube-inverted-spill-dragged.png": "b3481c7ab35b9491414fe986f2dd3c85582b46f031c0bb3706e2a1291f4fbe6a",
+      "mercury-tube-inverted-spill-manual-view.png": "287f52f884d083feb7d0d470932fdb503bf425329f2b80ec60bc563f10bc85b1",
+      "mercury-tube-inverted-spill-compact-full.png": "dea950d05842052502e3d281d8c4ef542e9382c8852a8d92daeaa255d1e81724",
+      "mercury-tube-inverted-spill-light-full.png": "bd0da22d91a864f50a094695d76dc579c4018d3dc2ab436ab2dc422550a4dede",
+      "mercury-tube-inverted-spill-force-full.png": "47a64f6252562a1bb9e49ab8ea6a0bffdef0f8f6227c3beb32f8397e0b75b941",
+      "mercury-spill-conserved-dragged.png": "664fdbe35771da30c681f8c77c221fa120f3210c45c855cffce3dd3147964902",
+      "mercury-spill-conserved-manual-view.png": "e37ab9f7a95a4f855a48150d97f6926de9553c51f2847d9217071861e32f6e7e",
+      "mercury-spill-conserved-compact-full.png": "f6fc2de5979d634ce3af78275ad51b5d6d3256631cb02c6c6092c1688d7fdc25",
+      "mercury-spill-conserved-light-full.png": "3d37c7cc16942863a2fef61fd2d2994df0860de6e2e9a025c2de69c7e3fa333b",
+      "mercury-spill-conserved-force-full.png": "d0db52af1851036468342f54317f77dd625073709927be72df599df91e24bd7f",
+      "mercury-horizontal-reference-dragged.png": "bf8080905252ad7e9ee7faff40b6b241fda2024fe32b2968366700b6b542a031",
+      "mercury-horizontal-reference-manual-view.png": "6f1509392f0e2026f2c9b319cab9be5beea8067fcefc1af8ade518c1ddfa9d16",
+      "mercury-horizontal-reference-compact-full.png": "65e286a715e448136806ad4c5e1ba74632b4470a38e18db5b4b73c587767dc1d",
+      "mercury-horizontal-reference-light-full.png": "36a5e465c5401d095ce23258e8a4cbaa3e7cac21966ea881cacbfcb3449203ca",
+      "mercury-horizontal-reference-force-full.png": "9fa99f76701211bd86abeddd91698fe5d6d12733962482d09f69bb48424bc539",
+      "mercury-horizontal-reference-uhd-full.png": "d3c3b98ba1de9331a86d237d9b3b23e2968ce54397ff86fd021bae169faf860a",
+      "vacuum-pump-boyle-strokes-dragged.png": "f581d88d2ca5497631a8c5afb08d0d528ed8b98c57e310394e7764e26fc9b077",
+      "vacuum-pump-boyle-strokes-manual-view.png": "68ac572111018c6c212158ff2be1ecc576e21453ab07df2a1bb54413dbca5177",
+      "vacuum-pump-boyle-strokes-compact-full.png": "23aa6a707f3aefc3e5aa73a61a5f8e2ec8c63c5157b8a4fd4fa479e78428e2cb",
+      "vacuum-pump-boyle-strokes-light-full.png": "5c4f02774c30691021d0390d73b22cc12d4f20b969dceb96844668ef9ed2b0f2",
+      "vacuum-pump-boyle-strokes-uhd-full.png": "bd7d98e56947f572cb3abd6574709f9a528bf4b8ae801a427964382fa69efe9c",
+      "pump-injection-stages-dragged.png": "e06ad97a90e8a3e240811715484bfa007e35ecc0493b373c61d847ad7e1c5544",
+      "pump-injection-stages-manual-view.png": "e048394db44a70cdc7f0acdefe9543a53192ddc048844ec08c158f12868098c7",
+      "pump-injection-stages-compact-full.png": "3f404521037792043abbc4931218ba8b44e2cbb269f7d95b2f1edb1916bfab70",
+      "pump-injection-stages-light-full.png": "d4994f5c2e6dbfaa0e8e619c0bbf636c3f14b1843dcc1cba22d87f0f2fb53231",
+      "pump-zero-stroke-dragged.png": "19a1ae211b9081ab9f641d676b1bdf468a705564977cf2146086ab40f6dacda3",
+      "pump-zero-stroke-manual-view.png": "58b022f03aeaf6fc9eac2ff85a7b80441456eb3793c27c699deebd79fc4ede68",
+      "pump-zero-stroke-compact-full.png": "5cacdfafb342b2006cef09a0fd43e23960f9c290b091bb97707b5833bdb39483",
+      "pump-zero-stroke-light-full.png": "f2fc81f8971b1137912f8a574dc7ac74206457871dd06f6856a70c8415c90926"
+    },
+    "scenes": {
+      "cylinder-pin-detach": {
+        "control": "targetTempK",
+        "start": 420,
+        "dragged": 550,
+        "apparentWidthGain": 1.1294013695604155,
+        "cases": [
+          {
+            "image": "cylinder-pin-detach-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 344.64269822006514,
+              "r": 587.9582322006474,
+              "u": 426.4669848963284,
+              "b": 670.306887135922
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "cylinder-pin-detach-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 368.311072006473,
+              "r": 640.8244700647251,
+              "u": 456.65552308388783,
+              "b": 729.7562135922327
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "cylinder-pin-detach-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 220.129024,
+              "r": 370.31296,
+              "u": 297.7162112465601,
+              "b": 448.223808
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "cylinder-pin-detach-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 335.882816,
+              "r": 571.48064,
+              "u": 467.03591214451774,
+              "b": 703.141472
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "cylinder-pin-detach-force-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 335.882816,
+              "r": 571.48064,
+              "u": 467.03591214451774,
+              "b": 703.141472
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "cylinder-pin-detach-uhd-full.png",
+            "dimensions": [
+              3840,
+              2160
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 651.228384,
+              "r": 1151.06736,
+              "u": 990.852751176266,
+              "b": 1491.768928
+            },
+            "handleRadius": 12,
+            "labelSizes": [
+              34
+            ]
+          }
+        ]
+      },
+      "cylinder-cooling-hit-pin": {
+        "control": "targetTempK",
+        "start": 220,
+        "dragged": 370,
+        "apparentWidthGain": 1.1294013695604155,
+        "cases": [
+          {
+            "image": "cylinder-cooling-hit-pin-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 344.64269822006514,
+              "r": 587.9582322006474,
+              "u": 234.08494021934573,
+              "b": 670.306887135922
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "cylinder-cooling-hit-pin-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 368.311072006473,
+              "r": 640.8244700647251,
+              "u": 241.18763304566724,
+              "b": 729.7562135922327
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "cylinder-cooling-hit-pin-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 220.129024,
+              "r": 370.31296,
+              "u": 178.97043200000002,
+              "b": 448.223808
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "cylinder-cooling-hit-pin-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 335.882816,
+              "r": 571.48064,
+              "u": 280.7560213333333,
+              "b": 703.141472
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "cylinder-cooling-hit-pin-force-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 335.882816,
+              "r": 571.48064,
+              "u": 280.7560213333333,
+              "b": 703.141472
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "cylinder-cooling-hit-pin-uhd-full.png",
+            "dimensions": [
+              3840,
+              2160
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 651.228384,
+              "r": 1151.06736,
+              "u": 595.6455786666667,
+              "b": 1491.768928
+            },
+            "handleRadius": 12,
+            "labelSizes": [
+              34
+            ]
+          }
+        ]
+      },
+      "mercury-tube-inverted-spill": {
+        "control": "tubeTiltDeg",
+        "start": -60,
+        "dragged": 15,
+        "apparentWidthGain": 1.1294013695604157,
+        "cases": [
+          {
+            "image": "mercury-tube-inverted-spill-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 193.5494840046248,
+              "r": 589.7065713250464,
+              "u": 429.1163869588459,
+              "b": 580.8991294313143
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "mercury-tube-inverted-spill-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 199.08667208517966,
+              "r": 642.7826098840519,
+              "u": 459.6228533939074,
+              "b": 629.6195249630722
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "mercury-tube-inverted-spill-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 152.32670033466752,
+              "r": 378.81336518779665,
+              "u": 260.1942408743107,
+              "b": 346.96983627605596
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "mercury-tube-inverted-spill-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 229.51937698548363,
+              "r": 584.8154680695161,
+              "u": 408.17412700729494,
+              "b": 544.3014785567682
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "mercury-tube-inverted-spill-force-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 229.51937698548363,
+              "r": 584.8154680695161,
+              "u": 408.17412700729494,
+              "b": 544.3014785567682
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          }
+        ]
+      },
+      "mercury-spill-conserved": {
+        "control": "tubeTiltDeg",
+        "start": -90,
+        "dragged": 60,
+        "apparentWidthGain": 1.1294013695604148,
+        "cases": [
+          {
+            "image": "mercury-spill-conserved-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 292.84274905586375,
+              "r": 554.1243941877298,
+              "u": 316.92521281226163,
+              "b": 718.581554865835
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "mercury-spill-conserved-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 310.2951289425673,
+              "r": 602.9305714902573,
+              "u": 333.96873834973303,
+              "b": 783.8238414497353
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "mercury-spill-conserved-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 209.09357681779238,
+              "r": 358.4707059599791,
+              "u": 196.05351066477039,
+              "b": 425.6841502278153
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "mercury-spill-conserved-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 318.57119524853,
+              "r": 552.9033583186613,
+              "u": 307.55473408408136,
+              "b": 667.7828679690641
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "mercury-spill-conserved-force-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 318.57119524853,
+              "r": 552.9033583186613,
+              "u": 307.55473408408136,
+              "b": 667.7828679690641
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          }
+        ]
+      },
+      "mercury-horizontal-reference": {
+        "control": "tubeTiltDeg",
+        "start": 0,
+        "dragged": -30,
+        "apparentWidthGain": 1.1294013695604153,
+        "cases": [
+          {
+            "image": "mercury-horizontal-reference-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 212.01475413416506,
+              "r": 664.023175865835,
+              "u": 347.40112805586375,
+              "b": 637.7535599441362
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "mercury-horizontal-reference-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 219.76777463026474,
+              "r": 726.0172069697352,
+              "u": 368.1017634225674,
+              "b": 693.2964871374327
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "mercury-horizontal-reference-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 162.88346577218465,
+              "r": 421.30085422781525,
+              "u": 213.4768728177924,
+              "b": 379.47403918220755
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "mercury-horizontal-reference-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 246.08007603093574,
+              "r": 651.4668039690641,
+              "u": 334.88725924853,
+              "b": 595.2917487514699
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "mercury-horizontal-reference-force-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 246.08007603093574,
+              "r": 651.4668039690641,
+              "u": 334.88725924853,
+              "b": 595.2917487514699
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "mercury-horizontal-reference-uhd-full.png",
+            "dimensions": [
+              3840,
+              2160
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 460.70493677099967,
+              "r": 1320.7641832290003,
+              "u": 710.4891798076699,
+              "b": 1262.95741219233
+            },
+            "handleRadius": 12,
+            "labelSizes": [
+              34
+            ]
+          }
+        ]
+      },
+      "vacuum-pump-boyle-strokes": {
+        "control": "pumpStrokesK",
+        "start": 5,
+        "dragged": 8,
+        "apparentWidthGain": 1.1294013695604153,
+        "cases": [
+          {
+            "image": "vacuum-pump-boyle-strokes-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 194.48078899999996,
+              "r": 662.402453,
+              "u": 342.076224,
+              "b": 615.7146240000001
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "vacuum-pump-boyle-strokes-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 200.12973367999984,
+              "r": 724.20199736,
+              "u": 362.13787088,
+              "b": 668.61287888
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "vacuum-pump-boyle-strokes-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 152.85913599999992,
+              "r": 420.374272,
+              "u": 210.43257599999998,
+              "b": 366.87417600000003
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "vacuum-pump-boyle-strokes-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 230.35462399999994,
+              "r": 650.013248,
+              "u": 330.11158399999994,
+              "b": 575.525984
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          },
+          {
+            "image": "vacuum-pump-boyle-strokes-uhd-full.png",
+            "dimensions": [
+              3840,
+              2160
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 427.3421759999999,
+              "r": 1317.680352,
+              "u": 700.3572159999999,
+              "b": 1221.022816
+            },
+            "handleRadius": 12,
+            "labelSizes": [
+              34
+            ]
+          }
+        ]
+      },
+      "pump-injection-stages": {
+        "control": "pumpStrokesK",
+        "start": 5,
+        "dragged": 3,
+        "apparentWidthGain": 1.1294013695604153,
+        "cases": [
+          {
+            "image": "pump-injection-stages-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 194.48078899999996,
+              "r": 662.402453,
+              "u": 342.076224,
+              "b": 615.7146240000001
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "pump-injection-stages-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 200.12973367999984,
+              "r": 724.20199736,
+              "u": 362.13787088,
+              "b": 668.61287888
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "pump-injection-stages-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 152.85913599999992,
+              "r": 420.374272,
+              "u": 210.43257599999998,
+              "b": 366.87417600000003
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "pump-injection-stages-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 230.35462399999994,
+              "r": 650.013248,
+              "u": 330.11158399999994,
+              "b": 575.525984
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          }
+        ]
+      },
+      "pump-zero-stroke": {
+        "control": "pumpStrokesK",
+        "start": 0,
+        "dragged": 7,
+        "apparentWidthGain": 1.1294013695604153,
+        "cases": [
+          {
+            "image": "pump-zero-stroke-dragged.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 194.48078899999996,
+              "r": 662.402453,
+              "u": 342.076224,
+              "b": 615.7146240000001
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "pump-zero-stroke-manual-view.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 200.12973367999984,
+              "r": 724.20199736,
+              "u": 362.13787088,
+              "b": 668.61287888
+            },
+            "handleRadius": 9,
+            "labelSizes": [
+              19
+            ]
+          },
+          {
+            "image": "pump-zero-stroke-compact-full.png",
+            "dimensions": [
+              1280,
+              720
+            ],
+            "theme": "chalkboard",
+            "apparatus": {
+              "l": 152.85913599999992,
+              "r": 420.374272,
+              "u": 210.43257599999998,
+              "b": 366.87417600000003
+            },
+            "handleRadius": 7,
+            "labelSizes": [
+              14
+            ]
+          },
+          {
+            "image": "pump-zero-stroke-light-full.png",
+            "dimensions": [
+              1920,
+              1080
+            ],
+            "theme": "projector",
+            "apparatus": {
+              "l": 230.35462399999994,
+              "r": 650.013248,
+              "u": 330.11158399999994,
+              "b": 575.525984
+            },
+            "handleRadius": 8,
+            "labelSizes": [
+              17
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "motion": {
+    "artifact": 15729444554,
+    "archiveSha256": "619638c571ad6f55b6f81736341091c26af7d3b916a99eea401f66cb69eddfff",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47124379759/artifacts/15729444554",
+    "reportSha256": "9c5f36bbe2465a2bcb7dba7ec96318c0495a2b5ab65fefd7d7928b056be2620c",
+    "photos": {
+      "cylinder-pin-detach-bench-00.jpg": "118763ddda7aa4b51012d38e9a69c7d1defebce137f0f22f4a1c983293f5ec65",
+      "cylinder-pin-detach-bench-01.jpg": "459d35d0214ae4534e51eaee60ed103b78a0d6d1204039be1c3de225bef1ec43",
+      "cylinder-pin-detach-bench-02.jpg": "b3da6eb70f1e80a8ce188560063bf261c3ad3be8e3704bb3f8487103d288110f",
+      "cylinder-pin-detach-bench-03.jpg": "6b0cb7d13f331edb830eae84d2b6a445c2558c6dcf27798ad86301d37ca5eb52",
+      "cylinder-pin-detach-bench-04.jpg": "3e39c00f2e34f20843e07f053bb1110c690af007623cfbc8d71d443d71dfc8e7",
+      "cylinder-pin-detach-bench-05.jpg": "930aec7f20b46cb6104e825958177ecaa3e6e9ffe2355eaeaf22232b6750895e",
+      "cylinder-pin-detach-bench-06.jpg": "d8b4ae502807217cd2c8923befa5ddbbbf46cad93b032f41ecb88764743e8488",
+      "cylinder-pin-detach-bench-07.jpg": "0bca03a0a260e387099b105cb4eddcc712764c347def666d81d0942f4d2ed123",
+      "cylinder-pin-detach-bench-08.jpg": "af27eac0c02a085bd829082e51090111326f93074691654091c6e2eca8d90b9a",
+      "cylinder-pin-detach-bench-09.jpg": "f2a105de7c80ba70f314905364bd65ef3a459a3fb5b599c96e50cdbad5245f5e",
+      "cylinder-pin-detach-bench-10.jpg": "2d36fe6cb27e267751ddb89b8dc7a98b10771ae061db83dc77dd86c6427d1f46",
+      "cylinder-pin-detach-bench-11.jpg": "e34b56be4269d02f5f32877e82f740ea8874b2c37a11257fdd2443caf99445c6",
+      "cylinder-pin-detach-bench-12.jpg": "94e014b3e5bfe72e690f5920e3ee757de3db3284680b2d505d1d2cd72b87881e",
+      "cylinder-pin-detach-bench-13.jpg": "95971b93b8fcb89b976c7b71e07ad0bcd61bcefef20058d9b515ee2998076aee",
+      "cylinder-pin-detach-bench-14.jpg": "27e626e852172ed1c90c4026b53e0e59ebc583f6ded4b6fd159cd518d8ea3d57",
+      "cylinder-pin-detach-bench-15.jpg": "2bdc9f0434270ce6a64f437c91642ca23e8335f6666e6334b1f9f4fecb0b4656",
+      "cylinder-pin-detach-bench-16.jpg": "8d431108c979ffc5f1e21b4c12a65286f22607f7064b213c336bc277510396c5",
+      "cylinder-pin-detach-bench-17.jpg": "974d2cc7d6bd6fb74474f7e4d1d30bc7d2a5ba937b17f06e7cc069d94784be1c",
+      "cylinder-pin-detach-bench-18.jpg": "028e2b66c227ba72cc73324e3bb3d7725baedf4ff641f9c08e57d5a9a0a9fa87",
+      "cylinder-pin-detach-bench-19.jpg": "3014e180f3c03a3a8744cd902b9bcf6ed86e2875d900430eac1b414042f692dd",
+      "cylinder-pin-detach-bench-20.jpg": "38400d088b2f087a65ad8e79a8c09ce635bfaa9bb35dca2bdc60f9fe83dc4ff2",
+      "cylinder-pin-detach-bench-21.jpg": "ae4ee518400dd56acbf756fd0d093f5d260d1529a4ff1691730a6ed945036d83",
+      "cylinder-pin-detach-bench-22.jpg": "e77e803969d2cb426c9454837785fefbd8e9667e1cf14a8ee585989479846a34",
+      "cylinder-pin-detach-bench-23.jpg": "22ad3eb374f7cbab8e34f8324f75697998e166e4c3e1b3c6a16dd4eeeb7673e0",
+      "cylinder-pin-detach-bench-24.jpg": "d8734d15644cea7397edf812567cf977450ec2f6cd7b3e2634ea9a1ca40be3bf",
+      "cylinder-pin-detach-bench-25.jpg": "cf091049b353ea35acbc84d4db7ce287c1f3f83b9258475578ec36653cc25a83",
+      "cylinder-pin-detach-full-00.jpg": "8d21ee63f9bfc2b7552e3a52b3d7b63e6f7a303be9caf3db1d92c110c1c4f387",
+      "cylinder-pin-detach-full-01.jpg": "ccf5794b217e4e11b71bfae254679f932e6286cd138e8bd3bebfbee5a853fcfc",
+      "cylinder-pin-detach-full-02.jpg": "1f3f802e702849ad2597b6ee1ca40f3b8a43a0f1ef07fd661258418ad1fa5dc2",
+      "cylinder-pin-detach-full-03.jpg": "d5e42d2971a48d3255254c478b2ea68f1b36031e8d95e230c197de2bc428587d",
+      "cylinder-pin-detach-full-04.jpg": "cdf1061f541179e0a68fe7062b647bec0eb4b8c26b9f3e100150b0d26593419c",
+      "cylinder-pin-detach-full-05.jpg": "3b66cb5153ced87663bfbe6d61ef8cfe80193b94c0c302234952823ac7ea03f2",
+      "cylinder-pin-detach-full-06.jpg": "365a48b05be2fa3a43014dced898f93ad4ce4c1bfb45c1fbeee4f2d4705ca9a3",
+      "cylinder-pin-detach-full-07.jpg": "1bf8812a822d4a03b3db8678182b810a3fff393517c51761e7d1c5c7858fee4e",
+      "cylinder-pin-detach-full-08.jpg": "62eb5a3ebdec263b01fffa055d9dc4d76febae286fc7266cd31620b6b0a7651a",
+      "cylinder-pin-detach-full-09.jpg": "8e4cbbfb01ded7501350faabc7ed1060a465f0a01663c81b0d798881385f9673",
+      "cylinder-pin-detach-full-10.jpg": "7973e6568a422b00416231b7fd719a6f19bd07ab156eaaf2725f43a99a5ed4f3",
+      "cylinder-pin-detach-full-11.jpg": "01f9304a877d118a6b6d43cace91db2dafbf24be4ddb8721683f04272feacf0c",
+      "cylinder-pin-detach-full-12.jpg": "0f0a11c1d7a80274bdaefc39ba40f3dbf7c62c0b8905144ffd7f9083e5eb733d",
+      "cylinder-pin-detach-full-13.jpg": "13a93464d954139cd492bd9fe2933b493c108f7571758a785451d455c364139e",
+      "cylinder-pin-detach-full-14.jpg": "40e006c0d958db3db0bb109d4708e551e1985952526f85814ff762f8bce23a8c",
+      "cylinder-pin-detach-full-15.jpg": "1bb7f8c12c7defa9fb96c096d50a4f3454ebfc00e0ab8ec5d5c118457e822a54",
+      "cylinder-pin-detach-full-16.jpg": "52d62a680ec4b3c862681c193c6fc0b4654d49ee7acdbb8b33481ba4b8b9c80b",
+      "cylinder-pin-detach-full-17.jpg": "3e5e07d1bdd64abb25e81e4d0e9a8129c7ae2f8cd7fba7c888c7d0d38ab78dd0",
+      "cylinder-pin-detach-full-18.jpg": "cc3bd0d79721faa70cbf0cc2e6a4b6d66b0f3dd13fc8601df3307ac86c60f004",
+      "cylinder-pin-detach-full-19.jpg": "0b7e09e3f1cebcf7f3735a571412519ae199e79f00441e1ca228d093af38cc69",
+      "cylinder-pin-detach-full-20.jpg": "d710981144994d2c98c75e0775f2ce9536feec76d950c12551951a792ab1754e",
+      "cylinder-pin-detach-full-21.jpg": "2b4c3bf8163b7be67cfc4bfec7714c6250f6a2d228c03ef71486b0b5df63bdf1",
+      "cylinder-pin-detach-full-22.jpg": "27879e2b3d669f2e2d980a0649521f1407f88e96efe6f74957a50c52a523e717",
+      "cylinder-pin-detach-full-23.jpg": "f3a418e993d77ab259628c8a715d99f3806978597c03eb9ff8bf85aef4df8550",
+      "cylinder-pin-detach-full-24.jpg": "f595347fe8ea974a01669098ac3fd45e79cc0ba28c9112c9ce1ecf2661b9fc5d",
+      "cylinder-pin-detach-full-25.jpg": "156ea64c7328247b6eac3a59d4dbe31d8a902a37749c3b5bc0e9b34ddda6fab7",
+      "cylinder-cooling-hit-pin-bench-00.jpg": "57e446171b7a566303e75afd31c65a4da29b393d8ecb00704346ce57ebd5c8fe",
+      "cylinder-cooling-hit-pin-bench-01.jpg": "40eb6d5dc72f3fcb3f3c8e6219b9f78bbe4cd526ee94207878d8f45d44c40b8d",
+      "cylinder-cooling-hit-pin-bench-02.jpg": "6a7447dc5b1fb28767887e150b84d08842d328265aabf2a18f991aed45207d48",
+      "cylinder-cooling-hit-pin-bench-03.jpg": "6f0ebd9e19c055ea0b086cf3ccbc5b1fdb29116e988d8a9c96b0c825eefcf172",
+      "cylinder-cooling-hit-pin-bench-04.jpg": "cb22ed1876a6cbf42a4f323b929e5939a16d50ead03f83ea51fd39911ceff6ad",
+      "cylinder-cooling-hit-pin-bench-05.jpg": "47c1d717a6229db4ecee19db16c34d118f7b77cb05f14af88f408f5a2f4fe5e2",
+      "cylinder-cooling-hit-pin-bench-06.jpg": "08c4675ecfbf5710cc891d913f0fd2a5cc4faa4cae7e060cff280087599de463",
+      "cylinder-cooling-hit-pin-bench-07.jpg": "00a336358ee2ff8c13aac24e95e4a208b4c82651d4e478248042e7cb16a11ff1",
+      "cylinder-cooling-hit-pin-bench-08.jpg": "71f32af0fcbf6fc4888a51eef6530403837cab39b50211b7bf4f96af1491ee49",
+      "cylinder-cooling-hit-pin-bench-09.jpg": "193afb49698af77e8b74f3e73aa16426b3717c124c5cf251e29fc33646c906a8",
+      "cylinder-cooling-hit-pin-bench-10.jpg": "abdabaa6c1f403c0d6ea5524dc99cf47ea5981632a9bce71bbf186507d98460c",
+      "cylinder-cooling-hit-pin-bench-11.jpg": "80734dcbced7a96391b2782d3b131f1ad2bf56d3ffb04c3bbd103e5531b44e56",
+      "cylinder-cooling-hit-pin-bench-12.jpg": "f63ec79731860c2eaec2fbcf9f04de48c51c35587a4d82f37fe6a4e5eb13cb21",
+      "cylinder-cooling-hit-pin-bench-13.jpg": "e769f1b0ac3d4415e775171f4512517a7ded2208357fa72eb88d50b20ed6937d",
+      "cylinder-cooling-hit-pin-bench-14.jpg": "42e5793222e9de0c3bdcf82ae49ae0e4775eb0be77012d41df43d33713629fce",
+      "cylinder-cooling-hit-pin-bench-15.jpg": "b7b0662ceff126d94ed959f1d684ab8c10a816a7d61b4ebf50936e90d1d26f55",
+      "cylinder-cooling-hit-pin-bench-16.jpg": "d58ba79d88312bb3e6b5e70a8331a603e6a8fe790e7d5ca7277f4c7b943725c0",
+      "cylinder-cooling-hit-pin-bench-17.jpg": "a80f8b0775823aa2b8045bbe8b934d2366cd109ce4a5392cf115f25216f1a8db",
+      "cylinder-cooling-hit-pin-bench-18.jpg": "0f7d19dd07f9b01cc4532e55b94fead3a04ccf496e3c3c0d3d3910e8162accda",
+      "cylinder-cooling-hit-pin-bench-19.jpg": "b2a448eb13298de3b08cf1682e8782137eb29b1a6a77cb1921b2dc1972e11725",
+      "cylinder-cooling-hit-pin-bench-20.jpg": "2c9afb26f7132a3bf9d3fdb58e71d0c17f9db2572fd480991ddb96d2c8d82bb8",
+      "cylinder-cooling-hit-pin-bench-21.jpg": "2e07a1be11fa924e48dc06494347b90c3980ef96c267b1aa37096483634b85f8",
+      "cylinder-cooling-hit-pin-bench-22.jpg": "1367eebf8a8ea35b0a8a6338ac178a0c6cae11330562e7deed53a6c3255e55b6",
+      "cylinder-cooling-hit-pin-bench-23.jpg": "ad517cba962a28a21d27613ea040cd0c47990591a7bd9a23b437818760626d94",
+      "cylinder-cooling-hit-pin-bench-24.jpg": "83bbe8d721077f0e8df7cc6d6733ad6ccf59059224379d37787333d700a0e68e",
+      "cylinder-cooling-hit-pin-bench-25.jpg": "8470c08ce7699db28ca8a3c26873971bcb03783c30a0fa925384a2e5be5394a6",
+      "cylinder-cooling-hit-pin-bench-26.jpg": "9ee194bdfb856f997ab4a0c5c140cfeca7ae05c17b1cc90d9075a86ed76193c5",
+      "cylinder-cooling-hit-pin-bench-27.jpg": "468f3642859dd30f323c982380affc9ee15bdc0612bdd954462b51d3bef1b3e4",
+      "cylinder-cooling-hit-pin-bench-28.jpg": "0abf08ca6fb5835023f9ee1e4d48e31b59fc83a0efdd8dc8f6314b31ca35ad8a",
+      "cylinder-cooling-hit-pin-bench-29.jpg": "011a5e16d1ecbf43cce25a0d026a3a96fb178c3a1caf8243d788e3d489e5e840",
+      "cylinder-cooling-hit-pin-bench-30.jpg": "7cb478102cd1a9c35ab4473f62db7f49d1b1648116f2d376752d96a0a25c1cb4",
+      "cylinder-cooling-hit-pin-bench-31.jpg": "d065b29c5c28e779695d84d7c23c7b909b9cb5ede32ada35ec09bf326c4fa626",
+      "cylinder-cooling-hit-pin-full-00.jpg": "be059fab7c1ff3d72eb2ad3ef850fc22379e7f02cd4426dba2259ef76861d94e",
+      "cylinder-cooling-hit-pin-full-01.jpg": "45ffd92819489f4cc7edfb36916d1db59e6daf678a0a27181e2f2734fd60648f",
+      "cylinder-cooling-hit-pin-full-02.jpg": "fe4474fc94bf8d7f00b7ad6c9863e951ea7d4de6b5dc895a6db9ffbec52b255b",
+      "cylinder-cooling-hit-pin-full-03.jpg": "89a55bb6ae0d0170287817f88ed46c83839584f3a4770fc810a6bb880cf05cc7",
+      "cylinder-cooling-hit-pin-full-04.jpg": "8b4941a9242b6133c292edccdc9487bd091976fa8e2dc7014060ea2abedbe6ab",
+      "cylinder-cooling-hit-pin-full-05.jpg": "2697ff719e8a3b8c0f0c5038f9459125c479158e044a289b00a6d40f777d1024",
+      "cylinder-cooling-hit-pin-full-06.jpg": "f80e1cabf60cee56a0bb699ca17c2632021445e4857bd8ebca339f1b9bcb9b5c",
+      "cylinder-cooling-hit-pin-full-07.jpg": "5d1b968d42e701c78484368bff80737a26018a1fa674e72a9f46caebfc586d5c",
+      "cylinder-cooling-hit-pin-full-08.jpg": "85436f8907e96b539880ea95f60bbcc0d560df4e0249cf4845ea02b9c4fab961",
+      "cylinder-cooling-hit-pin-full-09.jpg": "b0113466b9aa24e96faa3a746c59af82b96577258dc7e6ec094f437e0afa8f78",
+      "cylinder-cooling-hit-pin-full-10.jpg": "1a8d917fdbb1b41e6f4c9de57caabc39c38e3bcf053d7b899ba3dfdef2907339",
+      "cylinder-cooling-hit-pin-full-11.jpg": "a0318c27794d960e13fabeaa71c75f9bf64137b042f1123714bcad340fb8c383",
+      "cylinder-cooling-hit-pin-full-12.jpg": "a7ac5b4ff8295ca70a4ec869869b15fa5acf1b098e05aadef78738c3fd244f1f",
+      "cylinder-cooling-hit-pin-full-13.jpg": "39aa527cee3aca276926c782a14988ab268afdc83184569e11ad3e821cdcd724",
+      "cylinder-cooling-hit-pin-full-14.jpg": "87c314a5ad51153b047f8b6ce5532430b1f57491c80715bad5a345fc848e7960",
+      "cylinder-cooling-hit-pin-full-15.jpg": "78c225af69a4c5e7a5ac737aee1a4725ca4c7254bd75abb97eb64869cc215f1b",
+      "cylinder-cooling-hit-pin-full-16.jpg": "93615db7ba097f40e4650cf822cc9ae160d97677483bfb07a53d723d01485158",
+      "cylinder-cooling-hit-pin-full-17.jpg": "addc045f6301d9d464fca9b812dea86992676eb66007039b761988b80f79e26c",
+      "cylinder-cooling-hit-pin-full-18.jpg": "5326b3c4b812708c7e33ee0b6d467e57c8027656a7415e1a516660e80571f1f2",
+      "cylinder-cooling-hit-pin-full-19.jpg": "b74cd1cdf3616a505d34f179f3743917261ac835199535e13807a681ba66ba9e",
+      "cylinder-cooling-hit-pin-full-20.jpg": "a5b5288c10c5832a3188fc520c0d37950492beabc956959b630ce32f3baaf0a0",
+      "cylinder-cooling-hit-pin-full-21.jpg": "c0e4006cc96daec834bd45619a2ed653108c01a230e7b56a157b6b1606ff2385",
+      "cylinder-cooling-hit-pin-full-22.jpg": "ab14cfd05b30d60b8b9f46cc7374da740917455b2331084e340409df9381499c",
+      "cylinder-cooling-hit-pin-full-23.jpg": "ee48d3390ac44a1e8e6e48cd4205a7f5207b4699ba1abbf4c70f32266b87814e",
+      "cylinder-cooling-hit-pin-full-24.jpg": "7318adc8446cfd7c13cc34c8ba78baff0a498061c90a74832fbc7092f5602743",
+      "cylinder-cooling-hit-pin-full-25.jpg": "e5a78aa7cf43ce66e67663a9fe97fdb76f83ae7e1c3b4eaae65cf4bbe16c6eeb",
+      "cylinder-cooling-hit-pin-full-26.jpg": "8a9c8c477fe7a4f8864f0c3ddd39a4304de6200193af235c9db779efb5993976",
+      "cylinder-cooling-hit-pin-full-27.jpg": "bcacb94785e49e7593ec2ace82758e25308edf6902390cd588b1c1eef298d06c",
+      "cylinder-cooling-hit-pin-full-28.jpg": "2fd711af76ce17328deef56de24f5852ba9f55f8a829843eb56843de0fa19dd5",
+      "cylinder-cooling-hit-pin-full-29.jpg": "f68c406b3dc8e65b01f490178ae5059f4dcbc965f431c334f71da38a83988ae5",
+      "cylinder-cooling-hit-pin-full-30.jpg": "933fe0ff95af196c618c4cde877a1fde44d7432f6c95a45cd9d10d031e103aa4",
+      "cylinder-cooling-hit-pin-full-31.jpg": "c0032110cf280044e03f797d86aa538b5b65bc40f6e653a0e1b10765b2ecd5aa",
+      "cylinder-cooling-hit-pin-full-32.jpg": "166a2aac3cd81c28dd35c42b9026411acfd2d02db447a72c4a9d6a79606d2784"
+    },
+    "sequences": {
+      "cylinder-pin-detach-bench": {
+        "count": 26,
+        "critical": 0.5146448445138826,
+        "actualEvent": 0.5146448445157142,
+        "eventBracket": [
+          0.4499999999999996,
+          0.516666666666666
+        ],
+        "end": 2.6791666666666947,
+        "maxSampleGap": 0.12083333333333302,
+        "size": [
+          1862,
+          1018
+        ],
+        "names": [
+          "cylinder-pin-detach-bench-00.jpg",
+          "cylinder-pin-detach-bench-01.jpg",
+          "cylinder-pin-detach-bench-02.jpg",
+          "cylinder-pin-detach-bench-03.jpg",
+          "cylinder-pin-detach-bench-04.jpg",
+          "cylinder-pin-detach-bench-05.jpg",
+          "cylinder-pin-detach-bench-06.jpg",
+          "cylinder-pin-detach-bench-07.jpg",
+          "cylinder-pin-detach-bench-08.jpg",
+          "cylinder-pin-detach-bench-09.jpg",
+          "cylinder-pin-detach-bench-10.jpg",
+          "cylinder-pin-detach-bench-11.jpg",
+          "cylinder-pin-detach-bench-12.jpg",
+          "cylinder-pin-detach-bench-13.jpg",
+          "cylinder-pin-detach-bench-14.jpg",
+          "cylinder-pin-detach-bench-15.jpg",
+          "cylinder-pin-detach-bench-16.jpg",
+          "cylinder-pin-detach-bench-17.jpg",
+          "cylinder-pin-detach-bench-18.jpg",
+          "cylinder-pin-detach-bench-19.jpg",
+          "cylinder-pin-detach-bench-20.jpg",
+          "cylinder-pin-detach-bench-21.jpg",
+          "cylinder-pin-detach-bench-22.jpg",
+          "cylinder-pin-detach-bench-23.jpg",
+          "cylinder-pin-detach-bench-24.jpg",
+          "cylinder-pin-detach-bench-25.jpg"
+        ]
+      },
+      "cylinder-pin-detach-full": {
+        "count": 26,
+        "critical": 0.5146448445138826,
+        "actualEvent": 0.5146448445157142,
+        "eventBracket": [
+          0.44583333333333297,
+          0.516666666666666
+        ],
+        "end": 2.6791666666666947,
+        "maxSampleGap": 0.1208333333333329,
+        "size": [
+          1462,
+          913
+        ],
+        "names": [
+          "cylinder-pin-detach-full-00.jpg",
+          "cylinder-pin-detach-full-01.jpg",
+          "cylinder-pin-detach-full-02.jpg",
+          "cylinder-pin-detach-full-03.jpg",
+          "cylinder-pin-detach-full-04.jpg",
+          "cylinder-pin-detach-full-05.jpg",
+          "cylinder-pin-detach-full-06.jpg",
+          "cylinder-pin-detach-full-07.jpg",
+          "cylinder-pin-detach-full-08.jpg",
+          "cylinder-pin-detach-full-09.jpg",
+          "cylinder-pin-detach-full-10.jpg",
+          "cylinder-pin-detach-full-11.jpg",
+          "cylinder-pin-detach-full-12.jpg",
+          "cylinder-pin-detach-full-13.jpg",
+          "cylinder-pin-detach-full-14.jpg",
+          "cylinder-pin-detach-full-15.jpg",
+          "cylinder-pin-detach-full-16.jpg",
+          "cylinder-pin-detach-full-17.jpg",
+          "cylinder-pin-detach-full-18.jpg",
+          "cylinder-pin-detach-full-19.jpg",
+          "cylinder-pin-detach-full-20.jpg",
+          "cylinder-pin-detach-full-21.jpg",
+          "cylinder-pin-detach-full-22.jpg",
+          "cylinder-pin-detach-full-23.jpg",
+          "cylinder-pin-detach-full-24.jpg",
+          "cylinder-pin-detach-full-25.jpg"
+        ]
+      },
+      "cylinder-cooling-hit-pin-bench": {
+        "count": 32,
+        "critical": 2.152021822152784,
+        "actualEvent": 2.1520218221509535,
+        "eventBracket": [
+          2.0624999999999973,
+          2.1625000000000023
+        ],
+        "end": 3.3458333333333945,
+        "maxSampleGap": 0.1208333333333329,
+        "size": [
+          1862,
+          1018
+        ],
+        "names": [
+          "cylinder-cooling-hit-pin-bench-00.jpg",
+          "cylinder-cooling-hit-pin-bench-01.jpg",
+          "cylinder-cooling-hit-pin-bench-02.jpg",
+          "cylinder-cooling-hit-pin-bench-03.jpg",
+          "cylinder-cooling-hit-pin-bench-04.jpg",
+          "cylinder-cooling-hit-pin-bench-05.jpg",
+          "cylinder-cooling-hit-pin-bench-06.jpg",
+          "cylinder-cooling-hit-pin-bench-07.jpg",
+          "cylinder-cooling-hit-pin-bench-08.jpg",
+          "cylinder-cooling-hit-pin-bench-09.jpg",
+          "cylinder-cooling-hit-pin-bench-10.jpg",
+          "cylinder-cooling-hit-pin-bench-11.jpg",
+          "cylinder-cooling-hit-pin-bench-12.jpg",
+          "cylinder-cooling-hit-pin-bench-13.jpg",
+          "cylinder-cooling-hit-pin-bench-14.jpg",
+          "cylinder-cooling-hit-pin-bench-15.jpg",
+          "cylinder-cooling-hit-pin-bench-16.jpg",
+          "cylinder-cooling-hit-pin-bench-17.jpg",
+          "cylinder-cooling-hit-pin-bench-18.jpg",
+          "cylinder-cooling-hit-pin-bench-19.jpg",
+          "cylinder-cooling-hit-pin-bench-20.jpg",
+          "cylinder-cooling-hit-pin-bench-21.jpg",
+          "cylinder-cooling-hit-pin-bench-22.jpg",
+          "cylinder-cooling-hit-pin-bench-23.jpg",
+          "cylinder-cooling-hit-pin-bench-24.jpg",
+          "cylinder-cooling-hit-pin-bench-25.jpg",
+          "cylinder-cooling-hit-pin-bench-26.jpg",
+          "cylinder-cooling-hit-pin-bench-27.jpg",
+          "cylinder-cooling-hit-pin-bench-28.jpg",
+          "cylinder-cooling-hit-pin-bench-29.jpg",
+          "cylinder-cooling-hit-pin-bench-30.jpg",
+          "cylinder-cooling-hit-pin-bench-31.jpg"
+        ]
+      },
+      "cylinder-cooling-hit-pin-full": {
+        "count": 33,
+        "critical": 2.152021822152784,
+        "actualEvent": 2.1520218221509535,
+        "eventBracket": [
+          2.145833333333335,
+          2.1625000000000023
+        ],
+        "end": 3.3458333333333945,
+        "maxSampleGap": 0.1208333333333329,
+        "size": [
+          1462,
+          913
+        ],
+        "names": [
+          "cylinder-cooling-hit-pin-full-00.jpg",
+          "cylinder-cooling-hit-pin-full-01.jpg",
+          "cylinder-cooling-hit-pin-full-02.jpg",
+          "cylinder-cooling-hit-pin-full-03.jpg",
+          "cylinder-cooling-hit-pin-full-04.jpg",
+          "cylinder-cooling-hit-pin-full-05.jpg",
+          "cylinder-cooling-hit-pin-full-06.jpg",
+          "cylinder-cooling-hit-pin-full-07.jpg",
+          "cylinder-cooling-hit-pin-full-08.jpg",
+          "cylinder-cooling-hit-pin-full-09.jpg",
+          "cylinder-cooling-hit-pin-full-10.jpg",
+          "cylinder-cooling-hit-pin-full-11.jpg",
+          "cylinder-cooling-hit-pin-full-12.jpg",
+          "cylinder-cooling-hit-pin-full-13.jpg",
+          "cylinder-cooling-hit-pin-full-14.jpg",
+          "cylinder-cooling-hit-pin-full-15.jpg",
+          "cylinder-cooling-hit-pin-full-16.jpg",
+          "cylinder-cooling-hit-pin-full-17.jpg",
+          "cylinder-cooling-hit-pin-full-18.jpg",
+          "cylinder-cooling-hit-pin-full-19.jpg",
+          "cylinder-cooling-hit-pin-full-20.jpg",
+          "cylinder-cooling-hit-pin-full-21.jpg",
+          "cylinder-cooling-hit-pin-full-22.jpg",
+          "cylinder-cooling-hit-pin-full-23.jpg",
+          "cylinder-cooling-hit-pin-full-24.jpg",
+          "cylinder-cooling-hit-pin-full-25.jpg",
+          "cylinder-cooling-hit-pin-full-26.jpg",
+          "cylinder-cooling-hit-pin-full-27.jpg",
+          "cylinder-cooling-hit-pin-full-28.jpg",
+          "cylinder-cooling-hit-pin-full-29.jpg",
+          "cylinder-cooling-hit-pin-full-30.jpg",
+          "cylinder-cooling-hit-pin-full-31.jpg",
+          "cylinder-cooling-hit-pin-full-32.jpg"
+        ]
+      }
+    }
+  },
+  "reuse": [
+    "v4-f01-thermal-boundary-exact-evidence.json",
+    "v4-f01-classroom-exact-evidence.json",
+    "v4-t08-post-f01-visual-exact-evidence.json"
+  ],
+  "limits": [
+    "Complete for scoped cloud classroom review, not actual projector/iPad/GPU/BYOK or release approval.",
+    "Motion is sampled from actual live Canvas, not continuous 30-fps video. Six controls are analytic or discrete by design, not pending animation.",
+    "Apparatus dimensions are rendered schematic pixels, not a scale promise for the idealized laboratory instrument."
+  ]
+}

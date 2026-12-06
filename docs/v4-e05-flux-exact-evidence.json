@@ -1,0 +1,410 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47054226381/artifacts/15694173710",
+  "archiveSha256": "d178187393731f3525aea742acdc46ce0214eb54a87b74c2d443bf5b19a85824",
+  "reportSha256": "bc868b8144863536180256486cb74e50a06f2abdb0de6282bed557b0105886f5",
+  "productionRuntime": "60a74d5a08bdb2f0c4da1428985cd9b5c15abbda",
+  "scope": "two presets with all crossing phases sampled; not a pointwise continuous proof, an independent peak characterization or a visual sign-off",
+  "source": "f291d136007912dddccc56fd748ff475d34eab22",
+  "build": {
+    "source": "74bdf79f4e2f7b708755ed7852303e8910afaf05",
+    "run": "47047044985",
+    "indexSha256": "6aa52ac78a78841b7c12bc8e5d88cbd196f375c35f08c1d56e79dadcae6eb131",
+    "distSha256": "a38e8581ce9a27bf0381d1019ca08fc1521fdfefa457df91764a1c1dc5fa769b",
+    "entryGzipBytes": 332096
+  },
+  "browser": "158.0.8127.36",
+  "rows": {
+    "dual-opposite-field-2x-emf": [
+      {
+        "phase": 0,
+        "actual": {
+          "t": 0,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "square",
+          "fieldProfile": "dual-opposite",
+          "magneticB": 1.5,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 0,
+          "emfV": 0,
+          "currentA": 0,
+          "jouleHeatJ": 0,
+          "centerY": 0.65,
+          "vy": -2,
+          "fluxWb": 0,
+          "cuttingFactorWbPerM": 0,
+          "ampereForceN": 0,
+          "kineticEnergy": 1,
+          "potentialEnergy": 3.1850000000000005,
+          "totalEnergyJ": 4.1850000000000005,
+          "energyResidualJ": 0
+        },
+        "independent": {
+          "phi": 0,
+          "G": 0,
+          "emf": 0,
+          "I": 0
+        }
+      },
+      {
+        "phase": 1,
+        "actual": {
+          "t": 0.11666666666666665,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "square",
+          "fieldProfile": "dual-opposite",
+          "magneticB": 1.5,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 1,
+          "emfV": -3.6030724140673445,
+          "currentA": -3.6030724140673445,
+          "jouleHeatJ": 0.2106674416889287,
+          "centerY": 0.35112049018152175,
+          "vy": -3.00256034505612,
+          "fluxWb": 0.05865541178217401,
+          "cuttingFactorWbPerM": -1.2000000000000002,
+          "ampereForceN": 4.323686896880814,
+          "kineticEnergy": 2.2538421564258817,
+          "potentialEnergy": 1.7204904018894567,
+          "totalEnergyJ": 4.185000000004267,
+          "energyResidualJ": 4.266809128239402e-12
+        },
+        "independent": {
+          "phi": 0.058655411782173934,
+          "G": -1.2000000000000002,
+          "emf": -3.6030724140673445,
+          "I": -3.6030724140673445
+        }
+      },
+      {
+        "phase": 2,
+        "actual": {
+          "t": 0.3666666666666666,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "square",
+          "fieldProfile": "dual-opposite",
+          "magneticB": 1.5,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 2,
+          "emfV": 0,
+          "currentA": 0,
+          "jouleHeatJ": 3.5802568205453666,
+          "centerY": -0.42860923774994614,
+          "vy": -3.2893333333301107,
+          "fluxWb": 0.9600000000000002,
+          "cuttingFactorWbPerM": 0,
+          "ampereForceN": 0,
+          "kineticEnergy": 2.7049284444391444,
+          "potentialEnergy": -2.100185264974736,
+          "totalEnergyJ": 4.185000000009775,
+          "energyResidualJ": 9.774403508799878e-12
+        },
+        "independent": {
+          "phi": 0.9600000000000002,
+          "G": 0,
+          "emf": 0,
+          "I": 0
+        }
+      },
+      {
+        "phase": 3,
+        "actual": {
+          "t": 0.433333333333333,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "square",
+          "fieldProfile": "dual-opposite",
+          "magneticB": 1.5,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 3,
+          "emfV": 7.721983947026245,
+          "currentA": 7.721983947026245,
+          "jouleHeatJ": 4.845384670350502,
+          "centerY": -0.6629490759898011,
+          "vy": -3.217493311260935,
+          "fluxWb": 0.8089222176244772,
+          "cuttingFactorWbPerM": 2.4000000000000004,
+          "ampereForceN": 18.53276147286299,
+          "kineticEnergy": 2.588065802002214,
+          "potentialEnergy": -3.248450472350026,
+          "totalEnergyJ": 4.18500000000269,
+          "energyResidualJ": 2.6894042548519792e-12
+        },
+        "independent": {
+          "phi": 0.8089222176244772,
+          "G": 2.4000000000000004,
+          "emf": 7.721983947026245,
+          "I": 7.721983947026245
+        }
+      },
+      {
+        "phase": 4,
+        "actual": {
+          "t": 1.0999999999999974,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "square",
+          "fieldProfile": "dual-opposite",
+          "magneticB": 1.5,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 4,
+          "emfV": 0,
+          "currentA": 0,
+          "jouleHeatJ": 10.863328065457493,
+          "centerY": -1.4439240949900591,
+          "vy": -1.2599999999948404,
+          "fluxWb": -0.9600000000000002,
+          "cuttingFactorWbPerM": 0,
+          "ampereForceN": 0,
+          "kineticEnergy": 0.3968999999967494,
+          "potentialEnergy": -7.075228065451291,
+          "totalEnergyJ": 4.185000000002952,
+          "energyResidualJ": 2.951416888663516e-12
+        },
+        "independent": {
+          "phi": -0.9600000000000004,
+          "G": 0,
+          "emf": 0,
+          "I": 0
+        }
+      },
+      {
+        "phase": 5,
+        "actual": {
+          "t": 1.2166666666666637,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "square",
+          "fieldProfile": "dual-opposite",
+          "magneticB": 1.5,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 5,
+          "emfV": -2.691819123673679,
+          "currentA": -2.691819123673679,
+          "jouleHeatJ": 11.039511625357049,
+          "centerY": -1.655607892453741,
+          "vy": -2.243182603061399,
+          "fluxWb": -0.8932705290555111,
+          "cuttingFactorWbPerM": -1.2000000000000002,
+          "ampereForceN": 3.2301829484084155,
+          "kineticEnergy": 1.2579670476693285,
+          "potentialEnergy": -8.11247867302333,
+          "totalEnergyJ": 4.185000000003047,
+          "energyResidualJ": 3.0464519795714295e-12
+        },
+        "independent": {
+          "phi": -0.8932705290555109,
+          "G": -1.2000000000000002,
+          "emf": -2.691819123673679,
+          "I": -2.691819123673679
+        }
+      },
+      {
+        "phase": 6,
+        "actual": {
+          "t": 1.5166666666666626,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "square",
+          "fieldProfile": "dual-opposite",
+          "magneticB": 1.5,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 6,
+          "emfV": 0,
+          "currentA": 0,
+          "jouleHeatJ": 13.853380052084304,
+          "centerY": -2.4444422101729266,
+          "vy": -3.039333333326984,
+          "fluxWb": 0,
+          "cuttingFactorWbPerM": 0,
+          "ampereForceN": 0,
+          "kineticEnergy": 2.3093867777681285,
+          "potentialEnergy": -11.977766829847342,
+          "totalEnergyJ": 4.1850000000050915,
+          "energyResidualJ": 5.091038701721118e-12
+        },
+        "independent": {
+          "phi": 0,
+          "G": 0,
+          "emf": 0,
+          "I": 0
+        }
+      }
+    ],
+    "circle-gradient-flux": [
+      {
+        "phase": 0,
+        "actual": {
+          "t": 0,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "circle",
+          "fieldProfile": "linear-gradient",
+          "magneticB": 1,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 0,
+          "emfV": 0,
+          "currentA": 0,
+          "jouleHeatJ": 0,
+          "centerY": 0.65,
+          "vy": -1,
+          "fluxWb": 0,
+          "cuttingFactorWbPerM": 0,
+          "ampereForceN": 0,
+          "kineticEnergy": 0.5,
+          "potentialEnergy": 6.370000000000001,
+          "totalEnergyJ": 6.870000000000001,
+          "energyResidualJ": 0
+        },
+        "independent": {
+          "phi": 0,
+          "G": 0,
+          "emf": 0,
+          "I": 0
+        }
+      },
+      {
+        "phase": 1,
+        "actual": {
+          "t": 0.16666666666666677,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "circle",
+          "fieldProfile": "linear-gradient",
+          "magneticB": 1,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 1,
+          "emfV": -1.0635215411303462,
+          "currentA": -0.5317607705651731,
+          "jouleHeatJ": 0.005591150756122254,
+          "centerY": 0.3472371555719588,
+          "vy": -2.631153634674873,
+          "fluxWb": 0.014314509392979527,
+          "cuttingFactorWbPerM": -0.4042035125257001,
+          "ampereForceN": 0.2149395712858159,
+          "kineticEnergy": 3.4614847246313976,
+          "potentialEnergy": 3.4029241246051964,
+          "totalEnergyJ": 6.869999999992716,
+          "energyResidualJ": -7.284839398380427e-12
+        },
+        "independent": {
+          "phi": 0.014314509390966948,
+          "G": -0.4042035117882668,
+          "emf": -1.063521539190046,
+          "I": -0.531760769595023
+        }
+      },
+      {
+        "phase": 2,
+        "actual": {
+          "t": 0.39583333333333315,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "circle",
+          "fieldProfile": "linear-gradient",
+          "magneticB": 1,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 2,
+          "emfV": -1.1645548763769433,
+          "currentA": -0.5822774381884717,
+          "jouleHeatJ": 0.9033712808556928,
+          "centerY": -0.4865890615655965,
+          "vy": -4.63361662692904,
+          "fluxWb": 0.6249479942648973,
+          "cuttingFactorWbPerM": -0.25132741228718347,
+          "ampereForceN": 0.146342281773119,
+          "kineticEnergy": 10.735201522676627,
+          "potentialEnergy": -4.768572803342846,
+          "totalEnergyJ": 6.870000000189474,
+          "energyResidualJ": 1.8947332591778832e-10
+        },
+        "independent": {
+          "phi": 0.6249479942648973,
+          "G": -0.25132741232058997,
+          "emf": -1.1645548765317362,
+          "I": -0.5822774382658681
+        }
+      },
+      {
+        "phase": 3,
+        "actual": {
+          "t": 0.612499999999999,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "circle",
+          "fieldProfile": "linear-gradient",
+          "magneticB": 1,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 3,
+          "emfV": 6.032279380785081,
+          "currentA": 3.0161396903925404,
+          "jouleHeatJ": 1.2412934087520417,
+          "centerY": -1.716539464689764,
+          "vy": -6.700864622687265,
+          "fluxWb": 0.8423684592787744,
+          "cuttingFactorWbPerM": 0.900224033830121,
+          "ampereForceN": 2.715201438680305,
+          "kineticEnergy": 22.450793345790867,
+          "potentialEnergy": -16.822086753959688,
+          "totalEnergyJ": 6.870000000583221,
+          "energyResidualJ": 5.832196947608281e-10
+        },
+        "independent": {
+          "phi": 0.8423684609915719,
+          "G": 0.9002240453026554,
+          "emf": 6.032279457660981,
+          "I": 3.0161397288304905
+        }
+      },
+      {
+        "phase": 4,
+        "actual": {
+          "t": 0.7291666666666653,
+          "mode": "wireframe-gravity-fall",
+          "loopShape": "circle",
+          "fieldProfile": "linear-gradient",
+          "magneticB": 1,
+          "loopSizeL": 0.8,
+          "omegaRadS": 4,
+          "eventCount": 4,
+          "emfV": 0,
+          "currentA": 0,
+          "jouleHeatJ": 4.990347046418544,
+          "centerY": -2.526911022242653,
+          "vy": -7.2997782119692065,
+          "fluxWb": 0,
+          "cuttingFactorWbPerM": 0,
+          "ampereForceN": 0,
+          "kineticEnergy": 26.643380971970174,
+          "potentialEnergy": -24.763728017978003,
+          "totalEnergyJ": 6.870000000410715,
+          "energyResidualJ": 4.10714129372991e-10
+        },
+        "independent": {
+          "phi": 0,
+          "G": 0,
+          "emf": 0,
+          "I": 0
+        }
+      }
+    ]
+  },
+  "photos": {
+    "dual-opposite-field-2x-emf-phase-0.png": "fced347d099d69911b8f15651c04b65c7b81e0315f625b92e9651b6a2e7a93b2",
+    "dual-opposite-field-2x-emf-phase-1.png": "2b749e578d64756077fdbbc67eb048d9ac88bd30d44a19994ef79c55fcdda3d7",
+    "dual-opposite-field-2x-emf-phase-2.png": "d10023f74ca029aeadaa59a13ca4c1921768c5dd1113c969240681fb72d0fd1b",
+    "dual-opposite-field-2x-emf-phase-3.png": "a74cd5d72fe8cb2f964992529d64f161f3d1a7b5bc8c42994a6191288acf128f",
+    "dual-opposite-field-2x-emf-phase-4.png": "31f269e3e66a64b42ddc3e7dab836fb2ef3a7eb7d0a910dce4dc088f235b3bac",
+    "dual-opposite-field-2x-emf-phase-5.png": "92202084752d929aad8b4843a5b113d7e742d40efe3c9178add57e2b595fd63b",
+    "dual-opposite-field-2x-emf-phase-6.png": "66185bd3b02a777bdb7c48652b941a9a9308aa3fdd8ede6b589955495eba6321",
+    "circle-gradient-flux-phase-0.png": "aa1c3707347de5e08627c1d483f7ad71ac7848745f8d249f19b2b45e2ed56a9b",
+    "circle-gradient-flux-phase-1.png": "06510d650e91f4da23c3934e5a99dded5f526df8a8023424e1c7bcef28f84830",
+    "circle-gradient-flux-phase-2.png": "5f48346b750833f6382da7c7ba380641e3cedab24e9ef1717aec34b790ba4307",
+    "circle-gradient-flux-phase-3.png": "6ba6493c6caab4305c26c365b1760145016ec159d9c08ec19534844e92e5f8c4",
+    "circle-gradient-flux-phase-4.png": "bd9d4cab83291c1e593c3d6e0ba363822ae18bfb274df3aef0826d61e0aaa0df"
+  },
+  "pageErrors": [],
+  "external": []
+}

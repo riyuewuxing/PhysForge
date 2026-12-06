@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "preset": "slingshot-trailing-speedup",
+  "qualification": "PARTIAL_NATIVE_EVIDENCE_NOT_STRICT",
+  "strictBefore": 59,
+  "strictAfter": 59,
+  "verified": {
+    "run": 47384100952,
+    "job": 145219711437,
+    "artifact": 15866230302,
+    "artifactBytes": 2260167,
+    "zipSha256": "7638055f472cb73636126399d635de544db602f651bb50073671a7e2ebc727d0",
+    "reportSha256": "88d38a5ba8370ef7fc946d23f1e6355055ac02e6815013d5861eaf0bf3219578",
+    "images": "Three genuine 2048×1152 RGB originals at 1024×576 DPR2, hashes independently recomputed and root reviewed. Story 1/3, small probe and planet retained in-frame, caption and controls separately readable; no other aspect/theme certified.",
+    "raw": {
+      "status": "SCOPED_S04_PAUSED_F_CONTROLS_ONLY",
+      "scope": "one paused educational stock pass, no replay of continuous path and not strict",
+      "stamp": {
+        "source": "4a9e658a3f19f54e679f04ec32f623d51cf43935",
+        "run": "47376206146",
+        "indexSha256": "3fa5efc30c9ef428a5d9b5210ef5af1b849581288328e6dbf2b4d21c3579994b",
+        "distSha256": "883ebd52dbef2465a265b573a1f5780dc9a908c17171c4d48defdffd5b79b274",
+        "entryGzipBytes": 347886
+      },
+      "testSource": "92b16c6316f5e358c47bacdf4e963341f4a54237",
+      "photos": {
+        "compact-initial.png": "9552e9d3b3a20f05828b5d6a9fcf0b594304a15d6c758f05b1125e3f1dbca4f4",
+        "compact-layer-restored.png": "a95cfb0cf6719489732284e08b72200855cc82cdaa4a6041b7b712fdaa426c5a",
+        "compact-generated-first-story-beat.png": "f2c7b795fa7a084aac3ba84777a9f6e7026c211afc11b106d4ca626c3947479e"
+      },
+      "checks": {
+        "step": {
+          "start": 0,
+          "after": 0.016666666666666666,
+          "simulationTime": 0.016666666666666684
+        },
+        "parameter": {
+          "old": 0.39,
+          "next": 0.43,
+          "initialY": -0.38,
+          "newY": -0.43
+        },
+        "layer": {
+          "onSha": "cc4c6ce630cd33b03313e19cbb2915e8bc1e2cbf291fce6cc252776f2baf1d7f",
+          "offSha": "db65ac7fc4682869f52f7eaf71c66e306416149be6186ee11d7e560b79fd6311",
+          "returnSha": "cc4c6ce630cd33b03313e19cbb2915e8bc1e2cbf291fce6cc252776f2baf1d7f",
+          "stateAndCameraHeld": true,
+          "onPixels": {
+            "width": 1952,
+            "height": 1056,
+            "changed": 0
+          },
+          "offPixels": {
+            "width": 1952,
+            "height": 1056,
+            "changed": 15124
+          },
+          "restoredPixels": {
+            "width": 1952,
+            "height": 1056,
+            "changed": 0
+          }
+        },
+        "story": {
+          "hudText": "局部二体掠飞：后侧示意\n‹\n1/3\n›",
+          "exitTime": 0
+        }
+      },
+      "errors": [],
+      "outside": [],
+      "browser": "158.0.8127.88"
+    }
+  },
+  "previousFailure": {
+    "run": 47382733838,
+    "artifact": 15864002377,
+    "zipSha256": "1f9d9fabf815f3c66e8d45f9591c63ee53700560f24ea2f5d696bccb0decc347",
+    "disposition": "Harness queried the preset before ready; no case assertion took place. Preserved without relabeling."
+  },
+  "newFinding": {
+    "impactParam": {
+      "labelAndModel": 0.38,
+      "nativeRange": 0.39,
+      "afterOneArrowRight": 0.43
+    },
+    "muPlanet": {
+      "labelAndModel": 0.16,
+      "nativeRangeInferredFromLattice": 0.17,
+      "independentlyObservedInBrowser": false
+    },
+    "cause": "On a range anchored at min, source step 0.04 cannot represent .38 from .15, and 0.02 cannot represent .16 from .05. Mouse schema limits, presets, engine/initial model state and handle behavior are immutable in candidate.",
+    "candidate": "3fb5798c98f79c6340015368a406f8dd327e71cc",
+    "localTests": "11/11, includes all S04 numeric preset/default/endpoints lattice and two direct handle examples",
+    "browserCandidate": "awaiting proof; don't integrate yet"
+  },
+  "boundedCarry": "Existing continuous recording unchanged, and no replay in this run; paused range defect applies solely to stock control values. Broader control, alternate preset and resolution gates remain open."
+}

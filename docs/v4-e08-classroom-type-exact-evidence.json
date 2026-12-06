@@ -1,0 +1,522 @@
+{
+  "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+  "build": {
+    "source": "77286f1314f3e56afa823539c6e4cb2a78be9182",
+    "run": "47113889436",
+    "indexSha256": "bcfc5445c8912775fb67a8adc7d75a2aa2d9ea6fb594cdb1d7564e5e5dec4224",
+    "distSha256": "78e1f2ed45153daf9044da97b1b8a1caa13e7f54b34c808ed1731dccf9169e91",
+    "entryGzipBytes": 332104
+  },
+  "buildArtifact": 15722203505,
+  "buildArchiveSha256": "cab850cec10dab80786748522a22bf5bce3f5aaea54168934d183302754180ae",
+  "run": 47113889436,
+  "artifact": 15724620134,
+  "archiveSha256": "ccb5bb8a37ed9b5d6fafb9716dd6f879bd3dcb43a1dad9e6310e196d91a771e7",
+  "reportSha256": "b9e5365d6a0652651607b9dd7ce7ae7067f6fcc9187aaee2e36596e8067e67c2",
+  "photos": {
+    "grid-10x-reference-1280-bench-chalkboard.png": "7586e0ca02de7eae8100acd7cf31e61b037ec184ef4fb2fa21dc45f2fab68357",
+    "grid-10x-reference-1280-full-chalkboard.png": "210ce50eb84174a2d20038171ba85fb21b8b402929b7a71ecfe6598e5d301c22",
+    "grid-10x-reference-1920-bench-chalkboard.png": "6c613b15dce4bb127afdf7a25f98fbaf864f44d7235a60dfe3c0822680fe052d",
+    "grid-10x-reference-1920-full-chalkboard.png": "4be419dbeb61195388265b0595594f4689896aada7ce5ce88fa222f32865556a",
+    "grid-10x-reference-2560-bench-chalkboard.png": "fa8f80872c8f1c29ca821047bb29d72727b98cfb8086be9ce64599fd7f6fc697",
+    "grid-10x-reference-2560-full-chalkboard.png": "2842e987f97f8f8a0187a58d88934a7c5c1e501943d952bd471743ad0e74df94",
+    "grid-10x-reference-3840-bench-chalkboard.png": "195cf96d434d6b33ee32b10888edae23d34bcb80e05bebd35ffad1b505a9f8ef",
+    "grid-10x-reference-3840-full-chalkboard.png": "f4798a6cc9f9846981e92edfb7075ac6d396cb53396d02387c3e74b1a4574fab",
+    "grid-10x-reference-3840-full-projector.png": "9cf9325aad7d58975c4059b9c7c7cacc40aa350ff969514f9e437d13ec53f658",
+    "primary-resistor-parallel-users-1280-bench-chalkboard.png": "dc913e48da738376b75ddd37aa7ced064836a7d887794e130e515eb84ae6b0d2",
+    "primary-resistor-parallel-users-1280-full-chalkboard.png": "64974b58463c8cd086e0235d740480457074a3c58139b95fdc4008d0212c3ac6",
+    "primary-resistor-parallel-users-1920-bench-chalkboard.png": "fb0602333696ac4b0863410df05c74fa277d7ae2b7eeebb28a0b132ca58e2a12",
+    "primary-resistor-parallel-users-1920-full-chalkboard.png": "fd4e1c0e971d8ae505ebe01967ff1e7d1105e1a0b26a228d4f374e3a615c0eab",
+    "primary-resistor-parallel-users-2560-bench-chalkboard.png": "7dadb341ce888441349fa060230a2ed05552e88182b2f02173bf6d6b2dbc6210",
+    "primary-resistor-parallel-users-2560-full-chalkboard.png": "661ed0cac17cc35701224d8a90d073f299d3b3af605473beb8b74a76719c05b6",
+    "primary-resistor-parallel-users-3840-bench-chalkboard.png": "d826b011ca669d5f640051a3ed5d0ba3bb291a7cb47e51828d1c5adc92e1fa83",
+    "primary-resistor-parallel-users-3840-full-chalkboard.png": "023877c9dae234d040595934a701e63ff5ffc5cd059b093d29317e2e8988d248",
+    "primary-resistor-parallel-users-3840-full-projector.png": "93bddc45aa08b0db3402c8e51fda772dd58cacfd7a63e98c98d72058db73d9b7",
+    "grid-infeasible-request-1920-bench-chalkboard.png": "cb87e60ff9f6a2ae1c832c3523d008ca8b8c7650273b88f5d84acd0eb5b16c3f",
+    "grid-infeasible-request-1920-full-chalkboard.png": "b3411dbbb1e1c0b6155bad3fb395325baacaf14bc1f49148147850e92a2850d9",
+    "grid-infeasible-request-3840-bench-chalkboard.png": "d7e3cc50d6b198f01ff78372a9049984a77e3534a4d688e4642e65c0f86a0e3b",
+    "grid-infeasible-request-3840-full-chalkboard.png": "17419dbc019e27e51077061bde63aa74820fc5ff3cf70b10aab7790497671f87",
+    "grid-infeasible-request-3840-full-projector.png": "eb15aab10d63353e01521ab8d8bf36950a8784541afc3ae16b3f37a448872f49",
+    "grid-zero-power-1920-bench-chalkboard.png": "cb73da3940794c4a419daa4b43e74d1f9d9ae40a392adcfaadd3c1b4a19581eb",
+    "grid-zero-power-1920-full-chalkboard.png": "826d813343ced25cc8ea1d05779fea3e2e7ad52137a2dcac8d738d11ba3b5399",
+    "multi-tap-open-load-1920-bench-chalkboard.png": "e17fe0f2d6707f58fb064d5c9eaab54f8ea315451d11063fcf844ddf0d49cbe3",
+    "multi-tap-open-load-1920-full-chalkboard.png": "40db32a30756edebc02bd57d70661f08fcc82f318b22daefe91f75093e59b978",
+    "multi-tap-dual-secondary-1920-bench-chalkboard.png": "043f8a43f0a5bcbb753f3a8c301f79ba5f0d68c0b35ba6421cab7162bb30c5b0",
+    "multi-tap-dual-secondary-1920-full-chalkboard.png": "7cee52fd07e5d1619a9845e293f90fc97c9f4d60a6acf0ea49cc2111efbaeb3a",
+    "high-voltage-10x-vs-20x-1920-bench-chalkboard.png": "b26a02b874a4f24e5139f61d28c241ef06d6dc3611b1fc3df0864fa1ebe1b75e",
+    "high-voltage-10x-vs-20x-1920-full-chalkboard.png": "c5ba3ddf5ec954dedeb1c7fa86ed7a0689f7ad77d73c95e604c84c08e72473e8"
+  },
+  "samples": [
+    {
+      "id": "grid-10x-reference",
+      "w": 1280,
+      "h": 720,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-1280-bench-chalkboard.png",
+      "heading": 13,
+      "criticalFontPx": [
+        12,
+        13
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 1280,
+      "h": 720,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-1280-full-chalkboard.png",
+      "heading": 13,
+      "criticalFontPx": [
+        12,
+        13
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 1920,
+      "h": 1080,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-1920-bench-chalkboard.png",
+      "heading": 16,
+      "criticalFontPx": [
+        12,
+        16
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 1920,
+      "h": 1080,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-1920-full-chalkboard.png",
+      "heading": 17,
+      "criticalFontPx": [
+        13,
+        17
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 2560,
+      "h": 1440,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-2560-bench-chalkboard.png",
+      "heading": 22,
+      "criticalFontPx": [
+        16,
+        22
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 2560,
+      "h": 1440,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-2560-full-chalkboard.png",
+      "heading": 23,
+      "criticalFontPx": [
+        17,
+        23
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 3840,
+      "h": 2160,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-3840-bench-chalkboard.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 3840,
+      "h": 2160,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "grid-10x-reference-3840-full-chalkboard.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-10x-reference",
+      "w": 3840,
+      "h": 2160,
+      "mode": "full",
+      "paper": "projector",
+      "name": "grid-10x-reference-3840-full-projector.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 1280,
+      "h": 720,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-1280-bench-chalkboard.png",
+      "heading": 13,
+      "criticalFontPx": [
+        12,
+        13
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 1280,
+      "h": 720,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-1280-full-chalkboard.png",
+      "heading": 13,
+      "criticalFontPx": [
+        12,
+        13
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 1920,
+      "h": 1080,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-1920-bench-chalkboard.png",
+      "heading": 16,
+      "criticalFontPx": [
+        12,
+        16
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 1920,
+      "h": 1080,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-1920-full-chalkboard.png",
+      "heading": 17,
+      "criticalFontPx": [
+        13,
+        17
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 2560,
+      "h": 1440,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-2560-bench-chalkboard.png",
+      "heading": 22,
+      "criticalFontPx": [
+        16,
+        22
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 2560,
+      "h": 1440,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-2560-full-chalkboard.png",
+      "heading": 23,
+      "criticalFontPx": [
+        17,
+        23
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 3840,
+      "h": 2160,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-3840-bench-chalkboard.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 3840,
+      "h": 2160,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "primary-resistor-parallel-users-3840-full-chalkboard.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "primary-resistor-parallel-users",
+      "w": 3840,
+      "h": 2160,
+      "mode": "full",
+      "paper": "projector",
+      "name": "primary-resistor-parallel-users-3840-full-projector.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-infeasible-request",
+      "w": 1920,
+      "h": 1080,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "grid-infeasible-request-1920-bench-chalkboard.png",
+      "heading": 16,
+      "criticalFontPx": [
+        12,
+        16
+      ],
+      "criticalLabels": 5,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-infeasible-request",
+      "w": 1920,
+      "h": 1080,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "grid-infeasible-request-1920-full-chalkboard.png",
+      "heading": 17,
+      "criticalFontPx": [
+        13,
+        17
+      ],
+      "criticalLabels": 5,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-infeasible-request",
+      "w": 3840,
+      "h": 2160,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "grid-infeasible-request-3840-bench-chalkboard.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 5,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-infeasible-request",
+      "w": 3840,
+      "h": 2160,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "grid-infeasible-request-3840-full-chalkboard.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 5,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-infeasible-request",
+      "w": 3840,
+      "h": 2160,
+      "mode": "full",
+      "paper": "projector",
+      "name": "grid-infeasible-request-3840-full-projector.png",
+      "heading": 33,
+      "criticalFontPx": [
+        23,
+        33
+      ],
+      "criticalLabels": 5,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-zero-power",
+      "w": 1920,
+      "h": 1080,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "grid-zero-power-1920-bench-chalkboard.png",
+      "heading": 16,
+      "criticalFontPx": [
+        12,
+        16
+      ],
+      "criticalLabels": 6,
+      "overlaps": 0
+    },
+    {
+      "id": "grid-zero-power",
+      "w": 1920,
+      "h": 1080,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "grid-zero-power-1920-full-chalkboard.png",
+      "heading": 17,
+      "criticalFontPx": [
+        13,
+        17
+      ],
+      "criticalLabels": 6,
+      "overlaps": 0
+    },
+    {
+      "id": "multi-tap-open-load",
+      "w": 1920,
+      "h": 1080,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "multi-tap-open-load-1920-bench-chalkboard.png",
+      "heading": 16,
+      "criticalFontPx": [
+        12,
+        16
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "multi-tap-open-load",
+      "w": 1920,
+      "h": 1080,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "multi-tap-open-load-1920-full-chalkboard.png",
+      "heading": 17,
+      "criticalFontPx": [
+        13,
+        17
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "multi-tap-dual-secondary",
+      "w": 1920,
+      "h": 1080,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "multi-tap-dual-secondary-1920-bench-chalkboard.png",
+      "heading": 16,
+      "criticalFontPx": [
+        12,
+        16
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "multi-tap-dual-secondary",
+      "w": 1920,
+      "h": 1080,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "multi-tap-dual-secondary-1920-full-chalkboard.png",
+      "heading": 17,
+      "criticalFontPx": [
+        13,
+        17
+      ],
+      "criticalLabels": 8,
+      "overlaps": 0
+    },
+    {
+      "id": "high-voltage-10x-vs-20x",
+      "w": 1920,
+      "h": 1080,
+      "mode": "bench",
+      "paper": "chalkboard",
+      "name": "high-voltage-10x-vs-20x-1920-bench-chalkboard.png",
+      "heading": 16,
+      "criticalFontPx": [
+        12,
+        16
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    },
+    {
+      "id": "high-voltage-10x-vs-20x",
+      "w": 1920,
+      "h": 1080,
+      "mode": "full",
+      "paper": "chalkboard",
+      "name": "high-voltage-10x-vs-20x-1920-full-chalkboard.png",
+      "heading": 17,
+      "criticalFontPx": [
+        13,
+        17
+      ],
+      "criticalLabels": 7,
+      "overlaps": 0
+    }
+  ],
+  "validatedTests": 15,
+  "limits": [
+    "Typography/geometry spot-sign only, not full E08 interaction or real projection sign-off.",
+    "Renderer-only build change; older focused physics is independently source-addressed.",
+    "T08 repin remains pending at this checkpoint."
+  ]
+}

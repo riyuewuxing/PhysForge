@@ -1,0 +1,127 @@
+{
+  "status": "FOCUSED_S04_TWO_FLYBY_PERIAPSIS_ORACLE_PASS_VISUAL_PENDING",
+  "strict": false,
+  "run": 46929339903,
+  "runConclusion": "failure",
+  "successfulScopedJob": 143633781673,
+  "artifact": 15634405448,
+  "zipSha256": "7a75d9e19fc63677dadb3788924ff66d791ab44c883ede7a23e207ddb673e948",
+  "reportSha256": "abc1d9260cf24db0d9bbeec4beeb552fdc4ce1a0a3348e1f95ccec1fb36e9f93",
+  "source": "2539b1da23b061f1fe024266c958a5d56309767d",
+  "distSha256": "4e162163e5795369091c52d694781bf72ba5bb23a5c5cad43c41381fd92ff9e9",
+  "currentRuntimeLineage": "a8d870536ed13a4b01bdf4c7239ba6cf77f50a4f",
+  "evidenceScope": "Exact engine, presets, physics spec and engine test blobs unchanged; plugin label heights changed. Independently solved hyperbolic time-of-flight with mu=.16, r0=(-3.2,±.38), v0=(.55,0) in uniform translating planet frame; no solar/tidal/back reaction. 12 originals SHA/size checked. Later near-passage originals do not occur at the computed minimum; use actual frame trace timestamps. No rendezvous or current visual signoff.",
+  "periapsisLU": 0.12636369665303018,
+  "periapsisTU": 4.890463544088252,
+  "maxResidualLU": 8.466643044990896e-8,
+  "cases": [
+    {
+      "preset": "slingshot-trailing-speedup",
+      "traceSamples": 324,
+      "middleSampleZeroBased": 146,
+      "samples": [
+        [
+          4.862500000000713,
+          0.13080902102852787,
+          0.13080895117252309
+        ],
+        [
+          4.895833333334016,
+          0.12653128376937636,
+          0.12653120138468507
+        ],
+        [
+          4.929166666667319,
+          0.13471444685389497,
+          0.1347143624683568
+        ]
+      ],
+      "originals": [
+        [
+          "initial",
+          "requalification-t02/s04/slingshot-trailing-speedup-1920-initial.png",
+          "7a1c52b8f7db8dd03d5cea93f63e7ef41ffef585d3b88fa43e0644e1ee6e7c25"
+        ],
+        [
+          "approach",
+          "requalification-t02/s04/slingshot-trailing-speedup-1920-approach.png",
+          "3eae7904d5aba6acac8232634b40682b7f1403dc20a8e66fff00cecc663fd08a"
+        ],
+        [
+          "near-passage",
+          "requalification-t02/s04/slingshot-trailing-speedup-1920-near-passage.png",
+          "bf8f4c16e439c8eb4f5627bb90bb23f3dcef93972c17b79b5477d2c0a45d3450"
+        ],
+        [
+          "departure",
+          "requalification-t02/s04/slingshot-trailing-speedup-1920-departure.png",
+          "887cf0ae42fc95de1dd82b50495e5dcb38599928cfdefafc28f6540ce7d1e577"
+        ],
+        [
+          "late",
+          "requalification-t02/s04/slingshot-trailing-speedup-1920-late.png",
+          "90fabba09e7971b9d703a8b3ef5d605f3deaf99101a77ebe458ec964bd75f35b"
+        ],
+        [
+          "fullscreen",
+          "requalification-t02/s04/slingshot-trailing-speedup-1920-fullscreen.png",
+          "3be9cfbea1a217d392ff0bcab8ae78a9636aac28d5f069aceb3083b50c86fc24"
+        ]
+      ]
+    },
+    {
+      "preset": "slingshot-leading-braking",
+      "traceSamples": 323,
+      "middleSampleZeroBased": 146,
+      "samples": [
+        [
+          4.85833333333405,
+          0.13219183730165993,
+          0.13219176951817307
+        ],
+        [
+          4.891666666667353,
+          0.12637219359315097,
+          0.12637211223536654
+        ],
+        [
+          4.925000000000656,
+          0.13306802068726473,
+          0.13306793602083428
+        ]
+      ],
+      "originals": [
+        [
+          "initial",
+          "requalification-t02/s04/slingshot-leading-braking-1920-initial.png",
+          "8954538743730e72cf4537a0ee74df439a4817d0a2df0d036c1bb510fd17218a"
+        ],
+        [
+          "approach",
+          "requalification-t02/s04/slingshot-leading-braking-1920-approach.png",
+          "8674e643e50663a8c3bf685cc9925e59e7ac5c86eb22e4ffd17bb102532270b4"
+        ],
+        [
+          "near-passage",
+          "requalification-t02/s04/slingshot-leading-braking-1920-near-passage.png",
+          "de234aa30cfd95c2328e644fe9dd5e18a09bb695b4d2e00252dc76441fef61c5"
+        ],
+        [
+          "departure",
+          "requalification-t02/s04/slingshot-leading-braking-1920-departure.png",
+          "71bbe3a8d9ccc84f7102253aeb90e39e0fb226e93985b86e6d5b29de29f9af5b"
+        ],
+        [
+          "late",
+          "requalification-t02/s04/slingshot-leading-braking-1920-late.png",
+          "cd95a529eb12e4d0b79272de4b7774bc706d6bcc3c238e6d532942469200b13e"
+        ],
+        [
+          "fullscreen",
+          "requalification-t02/s04/slingshot-leading-braking-1920-fullscreen.png",
+          "3f1bf13163f81f5763954ce0602be91ea2e93e60fd5e4d25f2273d9ffe6c5b57"
+        ]
+      ]
+    }
+  ]
+}

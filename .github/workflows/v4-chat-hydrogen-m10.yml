@@ -1,0 +1,173 @@
+name: V4 Chat Hydrogen M10 residual & interaction verification
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-chat']
+    paths:
+      - '.github/workflows/v4-chat-hydrogen-m10.yml'
+      - 'scripts/requalification-chat-hydrogen-m10.mjs'
+      - 'simulations/astro-orbital-mechanics/**'
+      - 'simulations/mech-conical-turntable/engine.test.ts'
+      - 'apps/web/src/stage/RulerToolboxOverlay.tsx'
+      - 'apps/web/src/stage/RulerToolboxOverlay.test.ts'
+      - 'apps/web/src/stage/ThreeStage.tsx'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node --check scripts/requalification-chat-hydrogen-m10.mjs
+      - run: pnpm --filter @physforge/simulations typecheck
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Check actual M10 and contract test discovery and results
+        run: |
+          mkdir -p artifacts/chat-hydrogen-m10-build
+          pnpm exec vitest run \
+            simulations/mech-conical-turntable/engine.test.ts \
+            apps/web/src/stage/RulerToolboxOverlay.test.ts \
+            simulations/astro-orbital-mechanics/engine.test.ts \
+            simulations/astro-orbital-mechanics/rocheFraming.test.ts \
+            apps/web/src/stage/remainingFlagshipScenes.test.ts \
+            simulations/wave-c-interaction.test.ts \
+            apps/web/src/presentation/liveFormulaSpecs.test.ts \
+            apps/web/src/presentation/flagshipStoryDecks.test.ts \
+            --reporter=json --outputFile=artifacts/chat-hydrogen-m10-build/m10-tests.json
+          node -e '
+            const r = require("./artifacts/chat-hydrogen-m10-build/m10-tests.json");
+            const required = [
+              "/simulations/mech-conical-turntable/engine.test.ts",
+              "/apps/web/src/stage/RulerToolboxOverlay.test.ts",
+              "/simulations/astro-orbital-mechanics/engine.test.ts",
+              "/simulations/astro-orbital-mechanics/rocheFraming.test.ts",
+              "/apps/web/src/stage/remainingFlagshipScenes.test.ts",
+              "/simulations/wave-c-interaction.test.ts",
+              "/apps/web/src/presentation/liveFormulaSpecs.test.ts",
+              "/apps/web/src/presentation/flagshipStoryDecks.test.ts"
+            ];
+            for (const suffix of required) {
+              const f = r.testResults.find(x => x.name.replace(/\\/g, "/").endsWith(suffix));
+              if (!f || !f.assertionResults.length || f.assertionResults.some(a => a.status !== "passed")) {
+                throw Error("M10 actual test discovery or result failure: " + suffix);
+              }
+              console.log(suffix, "actual passed", f.assertionResults.length);
+            }
+          '
+      - name: Build exact M10 classroom checkpoint under /PhysForge/
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Bind provenance to exact SHA and complete dist bytes
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { createHash } from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
+          const root = 'apps/web/dist';
+          const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+          function walk(dir) {
+            return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+              .flatMap((e) => {
+                const p = path.join(dir, e.name);
+                return e.isDirectory() ? walk(p) : [[path.relative(root, p).replace(/\\/g, '/'), hash(fs.readFileSync(p))]];
+              });
+          }
+          const html = fs.readFileSync(path.join(root, 'index.html'));
+          const js = html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
+          if (!js) throw Error('No bundled entry on /PhysForge/');
+          const { gzipSync } = await import('node:zlib');
+          const entryGzipBytes = gzipSync(fs.readFileSync(path.join(root, 'assets', js))).length;
+          if (entryGzipBytes >= 350 * 1024) throw Error('first-screen JS gzip budget violated: ' + entryGzipBytes);
+          const provenance = {
+            source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+            run: process.env.GITHUB_RUN_ID,
+            indexSha256: hash(html),
+            distSha256: hash(JSON.stringify(walk(root))),
+            entryGzipBytes
+          };
+          const json = JSON.stringify(provenance, null, 2);
+          fs.writeFileSync(path.join(root, 't02-build-provenance.json'), json);
+          fs.writeFileSync('artifacts/chat-hydrogen-m10-build/provenance.json', json);
+          console.log(json);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hydrogen-m10-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hydrogen-m10-build-evidence
+          path: artifacts/chat-hydrogen-m10-build
+          if-no-files-found: warn
+          retention-days: 14
+
+  m10-residual:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [kepler-ellipse-second-law, hohmann-geo-transfer, solar-escape-velocity, binary-lagrange-roche]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: hydrogen-m10-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Residual boundaries, interactions & 4x2x2 matrix
+        timeout-minutes: 6
+        run: node scripts/requalification-chat-hydrogen-m10.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hydrogen-m10-${{ matrix.preset }}
+          path: artifacts/chat-hydrogen-m10/
+          if-no-files-found: warn
+          retention-days: 14

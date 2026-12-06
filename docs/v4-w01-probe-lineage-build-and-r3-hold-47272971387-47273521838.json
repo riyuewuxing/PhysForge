@@ -1,0 +1,29 @@
+{
+  "decision": "EXACT_BUILD_PASS_NATIVE_HARNESS_HOLD_NOT_QUALIFIED",
+  "newIsolatedProduct": "0d40153cc26f1e8550572296135258c45bcb47e3",
+  "basis": "Real trusted paused probe drag on earlier product exposed label-row regression; separate earlier scope is retained.",
+  "build": {
+    "run": 47272971387,
+    "workflowHead": "54b4de9d257bc124912cffdc19ee5c418c9fb5ab",
+    "distId": 15812570783,
+    "rawDistZipSha256": "56e3cfd1217104c209504e66d8c74708290087b847e75bc0fde660437147c383",
+    "distTree": "9c28c3927e5beafaf5133ffb98fb9bbd81d34adbdff689c6cff79df54e44c71b",
+    "index": "a9ef04e3cbd5f497b925d9a4eab038e615943f893f65931e66cb312814eb7da9",
+    "provenanceStamp": "7189740cbe7d1b11d1068a9ff435b4081152e7d8d95e20f96dea78a11d11f615",
+    "typecheck": "PASS",
+    "focusedVitest": "5/5"
+  },
+  "r3": {
+    "run": 47273521838,
+    "workflowHead": "98dcfca7ef66ef954d63f08df4a6cc4e794583be",
+    "artifact": 15810949947,
+    "zipBytes": 8128,
+    "zipSha256": "b592f72e97d3b21585d2c741217458356382b878e91139d9594fc9de61fc65bb",
+    "rawZipMemberCrcVerified": true,
+    "reportSha256": "b4bc964f7f408d97ccc3fb0f523b573960b3ecc095b35d6f25549649137047f5",
+    "failureScope": "Both compact cases fail before interaction at open-exact-scene with ReferenceError: get is not defined; decoder verification passed. No native images, no motion, no continuity proof.",
+    "browserRuntimeProductRegressionProven": false
+  },
+  "preserveEarlierScopedUhd": true,
+  "qualifiedCountsChanged": false
+}

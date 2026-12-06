@@ -1,0 +1,834 @@
+{
+  "tested_product": "e01c4f0ac045b1271dd9f03732647743e2cc57f5",
+  "measured_source_actions_run": 46930691732,
+  "rows": [
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "kepler-ellipse-second-law",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "finite position and velocity",
+        "at least two actual sector samples"
+      ],
+      "remaining": [
+        "full orbit/late burn/escape/relative equilibrium evidence as appropriate"
+      ],
+      "errors": [],
+      "maxTime": 3.02916666666668
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-misconception-positive-friction",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "co-moving states have equal velocity",
+        "interface heat monotonic",
+        "co-speed recorded at late sample"
+      ],
+      "remaining": [
+        "finite edge variant separate: no finite-edge default in inventory"
+      ],
+      "errors": [],
+      "maxTime": 2.929166666666707
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-miss",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "no reported impact"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 2.895833333333372
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-breakout",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "slip out and terminal observed",
+        "work-energy residual"
+      ],
+      "remaining": [
+        "verify one full cone cycle or applicable friction transition"
+      ],
+      "errors": [],
+      "maxTime": 1.0333174456914243
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "ladder-sliding-wall",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "constraint geometry and speed projection residual",
+        "end of permitted motion observed"
+      ],
+      "remaining": [
+        "confirm exact boundary event and physical coordinates"
+      ],
+      "errors": [],
+      "maxTime": 2.4574561327696016
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hemisphere-suspended-rope",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "no nonzero static force residual in valid solution",
+        "sampled valid solution"
+      ],
+      "remaining": [
+        "quasi-static boundaries and force triangle review"
+      ],
+      "errors": [],
+      "maxTime": 2.929166666666707
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "flat-throw-onto-37deg",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "speed is magnitude of actual x and y components",
+        "physical terminal is present",
+        "escape rim distinguished from contact"
+      ],
+      "remaining": [
+        "right at event versus just after a terminal stop"
+      ],
+      "errors": [],
+      "maxTime": 0.922719244658945
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "damped-phase-spiral",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "numeric work-energy residual",
+        "heat dissipation monotone"
+      ],
+      "remaining": [
+        "longer capture for full measured period / resonance"
+      ],
+      "errors": [],
+      "maxTime": 2.895833333333329
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "external-pull-early-sep",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "zero contact force after separation",
+        "work-energy budget",
+        "separation observed"
+      ],
+      "remaining": [
+        "review separation geometry and one frame on each side"
+      ],
+      "errors": [],
+      "maxTime": 2.9250000000000402
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "light-rod-full-loop",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "detached point has zero normal force",
+        "speed matches component norm",
+        "appropriate constrained motion at sampled time"
+      ],
+      "remaining": [
+        "exact release/tangency and complete loop where applicable"
+      ],
+      "errors": [],
+      "maxTime": 2.929166666666707
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "hohmann-geo-transfer",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "finite position and velocity",
+        "first burn observed"
+      ],
+      "remaining": [
+        "full orbit/late burn/escape/relative equilibrium evidence as appropriate"
+      ],
+      "errors": [],
+      "maxTime": 3.3875000000001125
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "plank-smooth-ground-momentum",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "co-moving states have equal velocity",
+        "interface heat monotonic",
+        "co-speed recorded at late sample"
+      ],
+      "remaining": [
+        "finite edge variant separate: no finite-edge default in inventory"
+      ],
+      "errors": [],
+      "maxTime": 3.1500000000000514
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-grazing",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "no reported impact"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 3.19166666666672
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-steady",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "vertical net force is zero"
+      ],
+      "remaining": [
+        "verify one full cone cycle or applicable friction transition"
+      ],
+      "errors": [],
+      "maxTime": 3.291666666666725
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "wedge-vertical-rod",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "constraint geometry and speed projection residual",
+        "end of permitted motion observed"
+      ],
+      "remaining": [
+        "confirm exact boundary event and physical coordinates"
+      ],
+      "errors": [],
+      "maxTime": 0.7499999999999986
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hinged-rod-compression-tension",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "no nonzero static force residual in valid solution",
+        "sampled valid solution"
+      ],
+      "remaining": [
+        "quasi-static boundaries and force triangle review"
+      ],
+      "errors": [],
+      "maxTime": 3.262500000000057
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "semicircle-trough-hit",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "speed is magnitude of actual x and y components",
+        "physical terminal is present",
+        "escape rim distinguished from contact"
+      ],
+      "remaining": [
+        "right at event versus just after a terminal stop"
+      ],
+      "errors": [],
+      "maxTime": 0.7108892396092402
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "forced-resonance-peak",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "numeric work-energy residual",
+        "heat dissipation monotone"
+      ],
+      "remaining": [
+        "longer capture for full measured period / resonance"
+      ],
+      "errors": [],
+      "maxTime": 3.0916666666666512
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-recontact",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "zero contact force after separation",
+        "work-energy budget",
+        "separation observed",
+        "recontact terminal observed"
+      ],
+      "remaining": [
+        "review separation geometry and one frame on each side"
+      ],
+      "errors": [],
+      "maxTime": 1.6103797957873471
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-critical",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "detached point has zero normal force",
+        "speed matches component norm",
+        "appropriate constrained motion at sampled time"
+      ],
+      "remaining": [
+        "exact release/tangency and complete loop where applicable"
+      ],
+      "errors": [],
+      "maxTime": 3.062500000000047
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "solar-escape-velocity",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "finite position and velocity"
+      ],
+      "remaining": [
+        "full orbit/late burn/escape/relative equilibrium evidence as appropriate"
+      ],
+      "errors": [],
+      "maxTime": 3.02916666666668
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-equal-mass-elastic",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "impact recorded"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 2.900000000000039
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "bullet-exit",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "impact recorded"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 2.895833333333372
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-a-dominant",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "work-energy residual"
+      ],
+      "remaining": [
+        "verify one full cone cycle or applicable friction transition"
+      ],
+      "errors": [],
+      "maxTime": 2.900000000000039
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "dual-rope-asymmetric",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "constraint geometry and speed projection residual",
+        "end of permitted motion observed"
+      ],
+      "remaining": [
+        "confirm exact boundary event and physical coordinates"
+      ],
+      "errors": [],
+      "maxTime": 0.4927669525146479
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "fixed-rod-support-moment",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "no nonzero static force residual in valid solution",
+        "sampled valid solution"
+      ],
+      "remaining": [
+        "quasi-static boundaries and force triangle review"
+      ],
+      "errors": [],
+      "maxTime": 2.933333333333374
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "oblique-safety-envelope",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "speed is magnitude of actual x and y components",
+        "physical terminal is present",
+        "escape rim distinguished from contact"
+      ],
+      "remaining": [
+        "right at event versus just after a terminal stop"
+      ],
+      "errors": [],
+      "maxTime": 1.207840819656846
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "zero-angle-equilibrium",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "numeric work-energy residual",
+        "heat dissipation monotone",
+        "actual equilibrium persists"
+      ],
+      "remaining": [],
+      "errors": [],
+      "maxTime": 2.8624999999999976
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-zero-tangent",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "zero contact force after separation",
+        "work-energy budget",
+        "tangency retains contact"
+      ],
+      "remaining": [
+        "review separation geometry and one frame on each side"
+      ],
+      "errors": [],
+      "maxTime": 2.866666666666704
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "outer-launch-release",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "detached point has zero normal force",
+        "speed matches component norm",
+        "release observed"
+      ],
+      "remaining": [
+        "exact release/tangency and complete loop where applicable"
+      ],
+      "errors": [],
+      "maxTime": 2.862500000000037
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "binary-lagrange-roche",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "finite position and velocity",
+        "Jacobi reference drift below 1e-5"
+      ],
+      "remaining": [
+        "full orbit/late burn/escape/relative equilibrium evidence as appropriate"
+      ],
+      "errors": [],
+      "maxTime": 2.9583333333333752
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "elastic-1d-heavy-hits-light",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "impact recorded"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 3.05833333333338
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "block-force-pair",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "impact recorded"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 2.9250000000000402
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-balanced",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "work-energy residual"
+      ],
+      "remaining": [
+        "verify one full cone cycle or applicable friction transition"
+      ],
+      "errors": [],
+      "maxTime": 3.19166666666672
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "dead-knot-triangle",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "no nonzero static force residual in valid solution",
+        "sampled valid solution"
+      ],
+      "remaining": [
+        "quasi-static boundaries and force triangle review"
+      ],
+      "errors": [],
+      "maxTime": 3.025000000000045
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "brake-safe-margin",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "relative velocity and separation agree with both vehicles",
+        "true stationary brake locks do not reverse"
+      ],
+      "remaining": [
+        "longer capture for co-velocity/meeting or explicit no-collision outcome"
+      ],
+      "errors": [],
+      "maxTime": 3.000000000000044
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "oblique-escape-rim",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "speed is magnitude of actual x and y components",
+        "physical terminal is present",
+        "escape rim distinguished from contact"
+      ],
+      "remaining": [
+        "right at event versus just after a terminal stop"
+      ],
+      "errors": [],
+      "maxTime": 0.49999999999999944
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "undamped-resonance",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "numeric work-energy residual",
+        "heat dissipation monotone"
+      ],
+      "remaining": [
+        "longer capture for full measured period / resonance"
+      ],
+      "errors": [],
+      "maxTime": 3.0333333333333212
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-initial-release",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "zero contact force after separation",
+        "work-energy budget",
+        "separation observed"
+      ],
+      "remaining": [
+        "review separation geometry and one frame on each side"
+      ],
+      "errors": [],
+      "maxTime": 3.095833333333382
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-side-turn",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "detached point has zero normal force",
+        "speed matches component norm",
+        "appropriate constrained motion at sampled time"
+      ],
+      "remaining": [
+        "exact release/tangency and complete loop where applicable"
+      ],
+      "errors": [],
+      "maxTime": 2.9583333333333752
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-horizontal-startup",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "co-moving states have equal velocity",
+        "interface heat monotonic",
+        "co-speed recorded at late sample"
+      ],
+      "remaining": [
+        "finite edge variant separate: no finite-edge default in inventory"
+      ],
+      "errors": [],
+      "maxTime": 3.1791666666667195
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "bullet-hits-block",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "impact recorded"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 2.933333333333374
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-zero-speed",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "zero speed at stationary boundary"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 3.095833333333382
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-rest",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "rest is not an animated orbit",
+        "vertical net force is zero"
+      ],
+      "remaining": [
+        "verify one full cone cycle or applicable friction transition"
+      ],
+      "errors": [],
+      "maxTime": 3.129166666666717
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "active-pulley-symmetry",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "no nonzero static force residual in valid solution",
+        "sampled valid solution"
+      ],
+      "remaining": [
+        "quasi-static boundaries and force triangle review"
+      ],
+      "errors": [],
+      "maxTime": 3.195833333333387
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "catchup-acceleration",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "relative velocity and separation agree with both vehicles",
+        "true stationary brake locks do not reverse"
+      ],
+      "remaining": [
+        "longer capture for co-velocity/meeting or explicit no-collision outcome"
+      ],
+      "errors": [],
+      "maxTime": 3.158333333333385
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "small-angle-pendulum-reference",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "numeric work-energy residual",
+        "heat dissipation monotone"
+      ],
+      "remaining": [
+        "longer capture for full measured period / resonance"
+      ],
+      "errors": [],
+      "maxTime": 3.224999999999977
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "horizontal-natural-length-sep",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "zero contact force after separation",
+        "work-energy budget",
+        "separation observed"
+      ],
+      "remaining": [
+        "review separation geometry and one frame on each side"
+      ],
+      "errors": [],
+      "maxTime": 3.100000000000049
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "smooth-dome-derail",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "detached point has zero normal force",
+        "speed matches component norm",
+        "release observed"
+      ],
+      "remaining": [
+        "exact release/tangency and complete loop where applicable"
+      ],
+      "errors": [],
+      "maxTime": 2.995833333333377
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-inclined-downward-break",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "co-moving states have equal velocity",
+        "interface heat monotonic",
+        "positive heat with post-slip speed mismatch"
+      ],
+      "remaining": [
+        "finite edge variant separate: no finite-edge default in inventory"
+      ],
+      "errors": [],
+      "maxTime": 2.962500000000042
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-person-recoil",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "reported 2D momentum balance",
+        "finite centre of mass"
+      ],
+      "remaining": [
+        "exact event frame and impulses need mode-specific sign-off"
+      ],
+      "errors": [],
+      "maxTime": 2.895833333333372
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-friction-flip",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "work-energy residual"
+      ],
+      "remaining": [
+        "verify one full cone cycle or applicable friction transition"
+      ],
+      "errors": [],
+      "maxTime": 2.900000000000039
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "boat-dock-winch",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "constraint geometry and speed projection residual",
+        "end of permitted motion observed"
+      ],
+      "remaining": [
+        "confirm exact boundary event and physical coordinates"
+      ],
+      "errors": [],
+      "maxTime": 1.6209299653768494
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "similar-triangle-support",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "no nonzero static force residual in valid solution",
+        "sampled valid solution"
+      ],
+      "remaining": [
+        "quasi-static boundaries and force triangle review"
+      ],
+      "errors": [],
+      "maxTime": 2.862500000000037
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "both-braking-lock",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "relative velocity and separation agree with both vehicles",
+        "true stationary brake locks do not reverse"
+      ],
+      "remaining": [
+        "longer capture for co-velocity/meeting or explicit no-collision outcome"
+      ],
+      "errors": [],
+      "maxTime": 2.900000000000039
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "large-angle-nonisochronous",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "numeric work-energy residual",
+        "heat dissipation monotone"
+      ],
+      "remaining": [
+        "longer capture for full measured period / resonance"
+      ],
+      "errors": [],
+      "maxTime": 2.8624999999999976
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "incline-spring-sep",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "zero contact force after separation",
+        "work-energy budget",
+        "separation observed"
+      ],
+      "remaining": [
+        "review separation geometry and one frame on each side"
+      ],
+      "errors": [],
+      "maxTime": 1.60958897004505
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-subcritical",
+      "checks": [
+        "complete recorded frames and actual browser samples",
+        "detached point has zero normal force",
+        "speed matches component norm",
+        "release observed"
+      ],
+      "remaining": [
+        "exact release/tangency and complete loop where applicable"
+      ],
+      "errors": [],
+      "maxTime": 2.895833333333372
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,1041 @@
+{
+  "browserRun": 47194501437,
+  "archiveId": 15770165718,
+  "archiveSha256": "6fe557038201afa31207c480c6ce282baf62abc0c1c833fdaf2193d0a4077a57",
+  "productT02Run": 47193695494,
+  "distArchiveId": 15769795332,
+  "scopeOutcome": "CLOSE_4K_NUMERIC_FIELD_X_OCCLUSION_ONLY_NOT_STRICT",
+  "manual": "Re-read all originals and reviewed the same corner crop at 4K in both themes and both presets idle/hover: final N no longer intersects a B marker; actual original field crosses remain visible at references. Exact field envelope at t=.5 separately measured. Verified all 18 original images and ZIP hashes. No changing full E04 acceptance status.",
+  "reportSha256": "c90de2b844f46e2192d03fdb393a41c10c18d5c4da61ffd17ec1768759203ff2",
+  "candidate": "0cab67c9400afdc1d2c0f23f37d51c8dbe519e1a",
+  "harnessSource": "6b7afb8da5bc58dd5889806fa00df38ca4b5450a",
+  "dist": {
+    "source": "0cab67c9400afdc1d2c0f23f37d51c8dbe519e1a",
+    "run": "47193695494",
+    "indexSha256": "4025c85f32108f4f00a9ebdb1bbe39484562bdfd42df3c04793039ebf435801d",
+    "distSha256": "df35b53de3a505e7f7a0cdcd63eeef100a8338c02528566b1fffaf7d10ef5fbf",
+    "entryGzipBytes": 332607
+  },
+  "matrixRows": 24,
+  "nativeFieldMeasure": 3.300000011920929,
+  "scope": {
+    "model": "em-induction-double-rod",
+    "presets": [
+      "double-rod-constant-force",
+      "single-rod-ideal-cap-constant-force"
+    ],
+    "sizes": [
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "themes": [
+      "chalkboard",
+      "projector"
+    ],
+    "modes": [
+      "studio",
+      "fullscreen"
+    ],
+    "previousSixPresetRun": 47178107220,
+    "previousNumericRun": 47191515390,
+    "fieldProducer": "em-induction-double-rod native Canvas: plugin.ts railsAndField stroke calls + diagramGeometry.ts inductionFieldPoints",
+    "countScope": "21 expected only here: nonzero positive B with railsAndField active in the two fitted 2-D force presets. Count records real on-canvas stroke boxes, not a claim every mark is unobscured by all apparatus.",
+    "claim": "Directed numeric readout, tooltip, field-cross clearance and real mouse drag only. No full visual or model sign-off."
+  },
+  "maxResolutionCrossPixelCases": [
+    {
+      "preset": "double-rod-constant-force",
+      "theme": "chalkboard",
+      "referenceCrossPixels": {
+        "idle": {
+          "world": {
+            "x": 1.2,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 2295.879178706292,
+            "y": 1065.5625
+          },
+          "pixels": [
+            [
+              73,
+              81,
+              94,
+              255
+            ],
+            [
+              68,
+              77,
+              89,
+              255
+            ],
+            [
+              72,
+              82,
+              94,
+              255
+            ],
+            [
+              35,
+              42,
+              49,
+              255
+            ],
+            [
+              76,
+              86,
+              98,
+              255
+            ],
+            [
+              73,
+              82,
+              94,
+              255
+            ],
+            [
+              72,
+              81,
+              94,
+              255
+            ],
+            [
+              66,
+              75,
+              86,
+              255
+            ],
+            [
+              72,
+              82,
+              94,
+              255
+            ]
+          ],
+          "grayHits": 8
+        },
+        "hover": {
+          "world": {
+            "x": 1.2,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 2295.879178706292,
+            "y": 1065.5625
+          },
+          "pixels": [
+            [
+              73,
+              81,
+              94,
+              255
+            ],
+            [
+              68,
+              77,
+              89,
+              255
+            ],
+            [
+              72,
+              82,
+              94,
+              255
+            ],
+            [
+              35,
+              42,
+              49,
+              255
+            ],
+            [
+              76,
+              86,
+              98,
+              255
+            ],
+            [
+              73,
+              82,
+              94,
+              255
+            ],
+            [
+              72,
+              81,
+              94,
+              255
+            ],
+            [
+              66,
+              75,
+              86,
+              255
+            ],
+            [
+              72,
+              82,
+              94,
+              255
+            ]
+          ],
+          "grayHits": 8
+        }
+      },
+      "field": {
+        "idle": {
+          "count": 21,
+          "minGapCss": 27.57088065890759,
+          "nearest": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          }
+        },
+        "hover": {
+          "count": 21,
+          "minGapCss": 9.087009931395933,
+          "nearest": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          }
+        }
+      }
+    },
+    {
+      "preset": "double-rod-constant-force",
+      "theme": "projector",
+      "referenceCrossPixels": {
+        "idle": {
+          "world": {
+            "x": 1.2,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 2295.879178706292,
+            "y": 1065.5625
+          },
+          "pixels": [
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              140,
+              152,
+              168,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              214,
+              218,
+              224,
+              255
+            ],
+            [
+              122,
+              136,
+              155,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              147,
+              158,
+              174,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ]
+          ],
+          "grayHits": 8
+        },
+        "hover": {
+          "world": {
+            "x": 1.2,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 2295.879178706292,
+            "y": 1065.5625
+          },
+          "pixels": [
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              140,
+              152,
+              168,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              214,
+              218,
+              224,
+              255
+            ],
+            [
+              122,
+              136,
+              155,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ],
+            [
+              147,
+              158,
+              174,
+              255
+            ],
+            [
+              131,
+              144,
+              162,
+              255
+            ]
+          ],
+          "grayHits": 8
+        }
+      },
+      "field": {
+        "idle": {
+          "count": 21,
+          "minGapCss": 27.57088065890759,
+          "nearest": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          }
+        },
+        "hover": {
+          "count": 21,
+          "minGapCss": 9.087009931395933,
+          "nearest": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 1.2,
+              "y": 0
+            },
+            "center": {
+              "x": 2295.879178706292,
+              "y": 1065.5625
+            },
+            "bounds": {
+              "left": 2291.179178718213,
+              "right": 2300.579178694371,
+              "top": 1060.862500011921,
+              "bottom": 1070.262499988079
+            }
+          }
+        }
+      }
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "theme": "chalkboard",
+      "referenceCrossPixels": {
+        "idle": {
+          "world": {
+            "x": 0.6,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 1898.7969111259629,
+            "y": 1067.5625
+          },
+          "pixels": [
+            [
+              76,
+              84,
+              96,
+              255
+            ],
+            [
+              68,
+              77,
+              89,
+              255
+            ],
+            [
+              76,
+              84,
+              96,
+              255
+            ],
+            [
+              40,
+              47,
+              55,
+              255
+            ],
+            [
+              78,
+              88,
+              100,
+              255
+            ],
+            [
+              72,
+              81,
+              92,
+              255
+            ],
+            [
+              75,
+              84,
+              96,
+              255
+            ],
+            [
+              65,
+              74,
+              85,
+              255
+            ],
+            [
+              76,
+              86,
+              97,
+              255
+            ]
+          ],
+          "grayHits": 8
+        },
+        "hover": {
+          "world": {
+            "x": 0.6,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 1898.7969111259629,
+            "y": 1067.5625
+          },
+          "pixels": [
+            [
+              76,
+              84,
+              96,
+              255
+            ],
+            [
+              68,
+              77,
+              89,
+              255
+            ],
+            [
+              76,
+              84,
+              96,
+              255
+            ],
+            [
+              40,
+              47,
+              55,
+              255
+            ],
+            [
+              78,
+              88,
+              100,
+              255
+            ],
+            [
+              72,
+              81,
+              92,
+              255
+            ],
+            [
+              75,
+              84,
+              96,
+              255
+            ],
+            [
+              65,
+              74,
+              85,
+              255
+            ],
+            [
+              76,
+              86,
+              97,
+              255
+            ]
+          ],
+          "grayHits": 8
+        }
+      },
+      "field": {
+        "idle": {
+          "count": 21,
+          "minGapCss": 3.300000011920929,
+          "nearest": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          }
+        },
+        "hover": {
+          "count": 21,
+          "minGapCss": 3.300000011920929,
+          "nearest": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          }
+        }
+      }
+    },
+    {
+      "preset": "single-rod-ideal-cap-constant-force",
+      "theme": "projector",
+      "referenceCrossPixels": {
+        "idle": {
+          "world": {
+            "x": 0.6,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 1898.7969111259629,
+            "y": 1067.5625
+          },
+          "pixels": [
+            [
+              128,
+              141,
+              159,
+              255
+            ],
+            [
+              142,
+              154,
+              170,
+              255
+            ],
+            [
+              128,
+              141,
+              159,
+              255
+            ],
+            [
+              205,
+              210,
+              218,
+              255
+            ],
+            [
+              122,
+              136,
+              155,
+              255
+            ],
+            [
+              135,
+              148,
+              165,
+              255
+            ],
+            [
+              128,
+              141,
+              159,
+              255
+            ],
+            [
+              150,
+              161,
+              176,
+              255
+            ],
+            [
+              126,
+              140,
+              158,
+              255
+            ]
+          ],
+          "grayHits": 8
+        },
+        "hover": {
+          "world": {
+            "x": 0.6,
+            "y": 0
+          },
+          "canvasCenter": {
+            "x": 1898.7969111259629,
+            "y": 1067.5625
+          },
+          "pixels": [
+            [
+              128,
+              141,
+              159,
+              255
+            ],
+            [
+              142,
+              154,
+              170,
+              255
+            ],
+            [
+              128,
+              141,
+              159,
+              255
+            ],
+            [
+              205,
+              210,
+              218,
+              255
+            ],
+            [
+              122,
+              136,
+              155,
+              255
+            ],
+            [
+              135,
+              148,
+              165,
+              255
+            ],
+            [
+              128,
+              141,
+              159,
+              255
+            ],
+            [
+              150,
+              161,
+              176,
+              255
+            ],
+            [
+              126,
+              140,
+              158,
+              255
+            ]
+          ],
+          "grayHits": 8
+        }
+      },
+      "field": {
+        "idle": {
+          "count": 21,
+          "minGapCss": 3.300000011920929,
+          "nearest": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          }
+        },
+        "hover": {
+          "count": 21,
+          "minGapCss": 3.300000011920929,
+          "nearest": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          },
+          "reference": {
+            "world": {
+              "x": 0.6,
+              "y": 0
+            },
+            "center": {
+              "x": 1898.7969111259629,
+              "y": 1067.5625
+            },
+            "bounds": {
+              "left": 1894.0969111378838,
+              "right": 1903.496911114042,
+              "top": 1062.862500011921,
+              "bottom": 1072.262499988079
+            }
+          }
+        }
+      }
+    }
+  ],
+  "images": {
+    "double-rod-constant-force-3840x2160-chalkboard-studio-idle.png": {
+      "sha256": "dc59e580d955b802aaaeb6c85af17d12890c2bab1f06ecf3510b45cb28c8bf9d",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-chalkboard-studio-hover.png": {
+      "sha256": "f8261796b297ecbe36880dae4cd6deb2f62e28212c89067dda38d161e0d1313f",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-chalkboard-fullscreen-idle.png": {
+      "sha256": "66a08dcb06605485321ba70cb319fea2f62f613e9db62da1030819cf04e1f713",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-chalkboard-fullscreen-hover.png": {
+      "sha256": "95b3b2788e7d67da598d9ba93d0e26658ebfd736fafd54282c84b7b656ae32ad",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-studio-idle.png": {
+      "sha256": "42e17b8e417497fca94a2682eec3647197d6ca153b230fb81870c7e632d77d2c",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-studio-hover.png": {
+      "sha256": "271c7c8284d5c51af501b30fb000d2d76d2dac96150a68c5d6bdbb5cdac5efe4",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-fullscreen-idle.png": {
+      "sha256": "15209ea7d86cb9a9f8a8cf936abb6e1d9c59e846d559dcde7965c8f1aa86252e",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-3840x2160-projector-fullscreen-hover.png": {
+      "sha256": "ff4c85152955d61bfc6f6149deb4fe6cae8bff2511b3da36f3e6c0b8a437c5b9",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "double-rod-constant-force-1080p-after-real-drag.png": {
+      "sha256": "53a81ea1d36a43f99d5b68b879a8909a4a6d92a513ce94059bcfc6aa953310c0",
+      "sizePx": [
+        1920,
+        1080
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-studio-idle.png": {
+      "sha256": "6c7a04905999b68d0ad57912e36d937af6a42f78f14369f7e1863ed8d6627b3e",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-studio-hover.png": {
+      "sha256": "7af7aa76c3ac5648e3d65fee43b331f8efcbf40f8486978cd1b1ade8efe730c0",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-fullscreen-idle.png": {
+      "sha256": "b46c581ca175dd5aa2050e54ddf5b11fb01c9adba46ef002576c9eb7c96d5ced",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-chalkboard-fullscreen-hover.png": {
+      "sha256": "1ae208f2ab9de6c98e846fdd5ec3d291f0873eadbb59de2e9cfe16bbbb2e6d31",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-studio-idle.png": {
+      "sha256": "da7f64f8e90646888373f3ea7ee4d942f2c70a011f96ff682238891967fe3399",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-studio-hover.png": {
+      "sha256": "45f552a9b0c24ae2e093ce889cf89404d63ed9f254fe20ba544e9cdd5440cdb7",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-fullscreen-idle.png": {
+      "sha256": "05f164a22bf86109827e6e87f461d220f68c8d2d0aad94d220d7a32787ef0b86",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-3840x2160-projector-fullscreen-hover.png": {
+      "sha256": "36f47678a8558245b6637ac560dc4aac14307ece36f2dc0eb52d52590c72b171",
+      "sizePx": [
+        3840,
+        2160
+      ]
+    },
+    "single-rod-ideal-cap-constant-force-1080p-after-real-drag.png": {
+      "sha256": "881b9e1d82d076eeb3669d5850003ed3fdadaa74bad6abe0ddb06aad92acf455",
+      "sizePx": [
+        1920,
+        1080
+      ]
+    }
+  }
+}

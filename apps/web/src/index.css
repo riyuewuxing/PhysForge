@@ -43,7 +43,7 @@ body,
   margin: 0;
   background-color: var(--pf-bg);
   color: var(--pf-text);
-  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -642,52 +642,51 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
 }
 
-/* Reference-grade flagship material pass. Only the dark four-flagship shell
-   inherits these finishes. Keep the 48px/272px geometry, touch targets,
-   formula contents, and projector theme unchanged. */
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) {
+/* Original reference material is a shared dark-shell contract, not a four-model exception.
+   Projector contrast, physical color semantics and accessible controls are independent. */
+[data-theme="chalkboard"] [data-testid="app-shell"] {
   --pf-glass-gradient: radial-gradient(ellipse at 12% 0%, rgba(238,244,255,.10), transparent 66%), linear-gradient(157deg, rgba(66,71,80,.88) 0%, rgba(44,48,56,.90) 45%, rgba(36,40,47,.93) 100%);
   --pf-glass-shadow: 0 10px 28px rgba(0,0,0,.46), inset 0 1px 1px rgba(255,255,255,.23), inset 0 0 0 1px rgba(204,219,235,.035), inset 0 -1px 0 rgba(255,255,255,.07);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) :is([data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-formula"]) {
+[data-theme="chalkboard"] [data-testid="app-shell"] :is([data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-formula"]) {
   border-color: rgba(193,203,215,.22) !important;
   border-radius: 13px;
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="formula-card"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="formula-card"] {
   background: radial-gradient(ellipse at 48% 0%, rgba(140,151,168,.07), transparent 75%), linear-gradient(155deg, #16191f, #22262d);
   box-shadow: inset 0 1px 4px rgba(0,0,0,.48), 0 1px 0 rgba(238,245,255,.05);
   border-color: rgba(193,203,215,.15);
   border-radius: 8px;
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill {
   background: linear-gradient(155deg, rgba(90,95,104,.62), rgba(41,45,52,.87));
   box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 2px 7px rgba(0,0,0,.2);
   border-radius: 8px;
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill:hover,
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="topbar"] .pf-top-pill[aria-expanded="true"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill:hover,
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill[aria-expanded="true"] {
   background: linear-gradient(155deg, rgba(116,127,140,.70), rgba(52,60,70,.95));
   border-color: rgba(103,232,249,.43);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button[aria-pressed="false"],
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]) {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button[aria-pressed="false"],
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button:not([aria-pressed]) {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="stage-tool-dock"] button:not([aria-pressed]):not(:hover) {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-tool-dock"] button:not([aria-pressed]):not(:hover) {
   background-image: linear-gradient(150deg, rgba(255,255,255,.045), transparent);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-potential-scale"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="b2-potential-scale"] {
   border-radius: 9px;
   border-color: rgba(193,203,215,.22);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="b2-component-toolbar"] button[aria-pressed="true"] {
   box-shadow: 0 0 10px rgba(34,211,238,.12), inset 0 1px 0 rgba(148,231,250,.16);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
   background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
   box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
 }
-[data-theme="chalkboard"] [data-testid="app-shell"]:is([data-model-id="em-induction-double-rod"],[data-model-id="builder-optics-ray"],[data-model-id="builder-circuit-mna"],[data-model-id="em-3d-magnetic-fields"]) [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
   background: radial-gradient(circle at 35% 25%, #b9f9ff, #67e8f9 48%, #35bcd7);
   box-shadow: 0 0 12px rgba(60,213,246,.52), inset 0 1px 1px rgba(255,255,255,.6);
 }
@@ -698,6 +697,44 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-theme="chalkboard"] [data-e10-solenoid-presentation="true"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
   background: linear-gradient(155deg, rgba(32,42,53,.82), rgba(10,16,25,.78));
   border-color: rgba(160,188,209,.20);
+}
+
+/* Narrow B4 Atwood has its own studio instrument lane. The chart's region
+   stays anchored to the dock bottom while its replay action gets a new row. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  [data-testid="app-shell"]:has([data-testid="right-control-panel"]) [data-b4-atwood-studio] [data-testid="floating-scope-dock"] {
+    /* Inspector offset 12px plus clearance 12px, then half the 410px dock. */
+    left: min(50%, calc(100% - var(--pf-shell-inspector, 272px) - 24px - 205px));
+  }
+  [data-b4-atwood-studio] [data-b4-atwood-force-hud] > div {
+    top: var(--pf-atwood-force-hud-top, 38px);
+  }
+  [data-b4-atwood-studio] [data-b4-atwood-replay="true"] > div:first-child {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) 28px;
+    grid-template-rows: 28px 24px;
+    column-gap: 8px;
+    row-gap: 2px;
+    height: auto;
+  }
+  [data-b4-atwood-replay="true"] [data-testid="btn-toggle-oscilloscope"] { grid-area: 1 / 3; }
+  [data-b4-atwood-replay="true"] [data-testid="btn-b4-atwood-return-latest"] {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: start;
+    min-height: 24px;
+    border-radius: 6px;
+    padding-inline: 8px;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fbbf24;
+    cursor: pointer;
+  }
+  [data-theme="projector"] [data-b4-atwood-replay="true"] [data-testid="btn-b4-atwood-return-latest"] {
+    color: #92400e;
+    background-color: #fff7ed;
+  }
 }
 
 /* B2's two-row instrument dock is wider than the ordinary tool dock.
@@ -807,3 +844,633 @@ input[type="range"].pf-slider::-moz-range-thumb {
     left: auto; right: 380px; bottom: 12px;
   }
 }
+
+/* Reference-replica R1: normalized 01/04 composition, provisional pixel measurements.
+   Layout is in CSS coordinates; the renderer and pointer mapping retain native geometry. */
+[data-testid="app-shell"] {
+  --pf-shell-header: 48px;
+  --pf-shell-rail: 48px;
+  --pf-shell-inspector: 272px;
+  --pf-stage-formula-ideal: 320px;
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="app-shell"] {
+    /* 01 reference shown as 1024 x 571; use independent horizontal
+       occupancy and a uniform typography unit. No CSS transform or DPR-based zoom. */
+    --pf-ref-unit: min(0.09765625vw, 0.17513135vh);
+    --pf-shell-header: calc(62 * var(--pf-ref-unit));
+    --pf-shell-rail: 5.078125vw;
+    --pf-shell-inspector: 19.53125vw;
+    --pf-ref-scope-width: 36.03515625vw;
+    --pf-ref-edge: calc(16 * var(--pf-ref-unit));
+    --pf-ui-body: calc(13 * var(--pf-ref-unit));
+    --pf-ui-title: calc(18 * var(--pf-ref-unit));
+    --pf-ui-hit: calc(34 * var(--pf-ref-unit));
+    --pf-ui-icon: calc(17 * var(--pf-ref-unit));
+    --pf-control-size: calc(28 * var(--pf-ref-unit));
+    --pf-slider-thumb: calc(13 * var(--pf-ref-unit));
+    --pf-slider-track: calc(5 * var(--pf-ref-unit));
+    --pf-stage-formula-ideal: 16.8vw;
+    --pf-stage-title: calc(20 * var(--pf-ref-unit));
+    --pf-stage-title-cap: 65vw;
+    --pf-stage-caption: calc(14 * var(--pf-ref-unit));
+    --pf-stage-formula-font: calc(27 * var(--pf-ref-unit));
+    --pf-stage-hit: calc(40 * var(--pf-ref-unit));
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] {
+    height: var(--pf-shell-header);
+    padding-inline: calc(var(--pf-shell-rail) + 16 * var(--pf-ref-unit)) var(--pf-ref-edge);
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child {
+    max-width: 32%;
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:first-child {
+    font-size: var(--pf-ui-title);
+    line-height: 1.17;
+  }
+  [data-testid="app-shell"] [data-testid="topbar"] > div:first-child > div:nth-child(2),
+  [data-testid="app-shell"] [data-testid="topbar"] :is(.pf-top-pill, [data-testid="topbar-transport"] > :is(button, select)) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.22;
+  }
+  [data-testid="topbar-transport"] { height: calc(var(--pf-ui-hit) + 10px); }
+  [data-testid="app-shell"] [data-testid="topbar"] :is(.pf-top-pill, [data-testid="topbar-transport"] > :is(button, select)),
+  [data-testid="left-catalog-rail"] button {
+    min-height: var(--pf-ui-hit);
+    min-width: var(--pf-ui-hit);
+  }
+  [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] { width: var(--pf-ui-hit); }
+  [data-testid="app-shell"] [data-testid="tools-menu"] {
+    top: var(--pf-shell-header);
+    width: min(36vw, calc(100vw - var(--pf-shell-rail) - 2 * var(--pf-ref-edge)));
+    max-height: calc(100dvh - var(--pf-shell-header) - 16px);
+  }
+  [data-testid="tools-menu"] :is(button, select) { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
+  [data-testid="left-catalog-rail"],
+  [data-testid="left-catalog-rail"] button { width: var(--pf-shell-rail); }
+  [data-testid="left-catalog-rail"] :is(svg),
+  [data-testid="topbar"] :is(button, label) > svg:first-child { width: var(--pf-ui-icon); height: var(--pf-ui-icon); }
+  [data-testid="app-shell"] [data-testid="left-catalog-sidebar"] {
+    top: var(--pf-shell-header);
+    left: var(--pf-shell-rail);
+    width: min(32vw, calc(100vw - var(--pf-shell-rail)));
+    max-width: calc(100% - var(--pf-shell-rail));
+  }
+  [data-testid="left-catalog-sidebar"] :is(button, select, input) {
+    font-size: var(--pf-ui-body);
+    min-height: var(--pf-ui-hit);
+  }
+  [data-testid="left-catalog-sidebar"] button :where([class*="text-"]) { font-size: inherit; }
+  [data-testid="app-shell"] [data-testid="right-control-panel"] {
+    width: var(--pf-shell-inspector);
+  }
+  [data-testid="app-shell"] [data-testid="right-control-panel"] :is(label, select, input:not([type="range"]), textarea, summary, button, [data-testid^="param-value-"], .pf-parameter-scroll [class*="text-[10px]"], .pf-parameter-scroll [class*="text-[11px]"], .pf-parameter-scroll .text-xs) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+  }
+  [data-testid="right-control-panel"] .pf-parameter-scroll { padding: calc(12 * var(--pf-ref-unit)); }
+  [data-testid="right-control-panel"] :is(label[for^="param-"], [data-testid^="param-value-"]) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  [data-testid="right-control-panel"] [data-testid^="param-value-"] { max-width: 48%; text-align: end; }
+  [data-testid="right-control-panel"] :is(select, summary, [data-testid="btn-close-parameter-panel"]) { min-height: var(--pf-ui-hit); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider {
+    height: var(--pf-control-size);
+    min-height: var(--pf-control-size);
+  }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-runnable-track { height: var(--pf-slider-track); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-webkit-slider-thumb {
+    width: var(--pf-slider-thumb);
+    height: var(--pf-slider-thumb);
+    margin-top: calc((var(--pf-slider-track) - var(--pf-slider-thumb)) / 2);
+  }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-track,
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-progress { height: var(--pf-slider-track); }
+  [data-testid="right-control-panel"] input[type="range"].pf-slider::-moz-range-thumb {
+    width: var(--pf-slider-thumb);
+    height: var(--pf-slider-thumb);
+  }
+  [data-testid="right-control-panel"] .pf-katex-row { font-size: calc(18 * var(--pf-ref-unit)); }
+  .pf-katex-row:has(.katex) { max-width: 100%; }
+  [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+    width: min(var(--pf-ref-scope-width), calc(100% - 2 * var(--pf-ref-edge)));
+  }
+  [data-testid="app-shell"] .pf-hero-scope-chart { height: calc(92 * var(--pf-ref-unit)); }
+  [data-testid="floating-scope-dock"] :is(button, select, label, [class*="text-[10px]"], [class*="text-[11px]"], .text-xs),
+  [data-testid="stage-tool-dock"] button { font-size: var(--pf-ui-body); }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="three-axis-widget"] {
+    right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:first-child {
+    font-size: var(--pf-stage-title);
+    line-height: 1.16;
+    /* Keep the physical model title, with a wrapped fallback for a docked lane. */
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-title"] > div:nth-child(2) {
+    font-size: var(--pf-stage-caption);
+    line-height: 1.22;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    width: var(--pf-stage-formula-ideal);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: var(--pf-stage-formula-ideal);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(.pf-katex-row, .pf-live-formula-markup) .katex {
+    font-size: var(--pf-stage-formula-font);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-formula"] :is(button, select, summary) {
+    min-height: var(--pf-stage-hit);
+    font-size: var(--pf-stage-caption);
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-controls"] {
+    max-width: calc(100% - 32px);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  [data-testid="app-shell"] [data-testid="fullscreen-controls"] > :is(button, select) {
+    min-height: var(--pf-stage-hit);
+    min-width: var(--pf-stage-hit);
+    font-size: var(--pf-stage-caption);
+  }
+  [data-testid="app-shell"][data-e10-floating-controls="true"] [data-testid="three-axis-widget"] {
+    bottom: calc(54px + var(--pf-stage-hit));
+  }
+}
+
+/* Let an actual chart wrapper size the plot; charts do not stretch Canvas pixels. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  [data-testid="floating-scope-dock"] > div:first-child { min-height: var(--pf-ui-hit); }
+  [data-testid="floating-scope-dock"] > div:first-child button { min-height: var(--pf-ui-hit); }
+  [data-testid="floating-scope-dock"] > div:first-child :is([data-testid="scope-channel-a"], [data-testid="scope-channel-b"]) { max-width: 12vw; }
+  [data-testid="btn-expand-oscilloscope"] { min-height: var(--pf-ui-hit); font-size: var(--pf-ui-body); }
+  [data-testid="floating-scope-dock"] .pf-scope-plot-frame:not(.pf-hero-scope-chart) { height: calc(92 * var(--pf-ref-unit)); }
+  [data-testid="uplot-container"] { font-size: calc(11 * var(--pf-ref-unit)); }
+  [data-testid="three-stage-container"] :is([data-testid="three-vector-legend"], [data-testid="e10-focus-legend"], [data-testid="mirror-loss-cone"], [data-testid="b1-field-caption"], [data-testid="s01-torus-status"]) {
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+  }
+  [data-testid="app-shell"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="three-vector-legend"] {
+    max-width: min(48%, 650px);
+    flex-wrap: wrap;
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="three-vector-legend"] {
+    top: calc(34px + var(--pf-stage-title) + var(--pf-stage-caption) + 14px);
+  }
+  [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not([data-e10-solenoid-presentation="true"]) [data-testid="presentation-stage-area"] [data-testid="e10-focus-legend"] {
+    top: calc(72px + var(--pf-stage-title) + var(--pf-stage-caption) + 14px);
+    max-width: min(44%, 630px);
+  }
+}
+
+
+/* The reference rail occupies the entire left edge, including the top row.
+   The real flex lane is reserved; no transformed Canvas or fake backdrop. */
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  #root [data-testid="app-shell"] > main:has(> [data-testid="left-catalog-rail"]) {
+    padding-inline-start: var(--pf-shell-rail);
+  }
+  #root [data-testid="app-shell"] [data-testid="left-catalog-rail"] {
+    position: fixed; inset: 0 auto 0 0; height: 100dvh;
+    width: var(--pf-shell-rail); z-index: 45;
+    padding-block: calc(11 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child { width: 100%; }
+  #root [data-testid="left-catalog-rail"] > div:first-child button,
+  #root [data-testid="left-catalog-rail"] > div:last-child > button {
+    width: var(--pf-shell-rail); height: calc(42 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:first-child > div {
+    margin-top: calc(52 * var(--pf-ref-unit)); gap: calc(1 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass {
+    left: calc(var(--pf-shell-rail) + 8 * var(--pf-ref-unit));
+    width: calc(210 * var(--pf-ref-unit)); padding: calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass button {
+    width: 100%; font-size: var(--pf-ui-body); min-height: var(--pf-ui-hit);
+  }
+  #root [data-testid="topbar"] { border-bottom-color: transparent; }
+  #root [data-testid="topbar"] > div:first-child { max-width: 32vw; }
+  #root [data-testid="topbar"] > div:first-child > div:nth-child(2) {
+    font-family: inherit; color: var(--pf-text-muted);
+  }
+  #root [data-testid="topbar-transport"] {
+    width: 20.3125vw; height: calc(44 * var(--pf-ref-unit));
+    padding: calc(4 * var(--pf-ref-unit)); gap: calc(3 * var(--pf-ref-unit));
+  }
+  #root [data-testid="topbar-transport"] > :is(button,select) {
+    height: var(--pf-ui-hit); padding-inline: calc(4 * var(--pf-ref-unit));
+    min-width: 0; flex: 1 1 0; white-space: nowrap;
+  }
+  #root [data-testid="topbar-transport"] > [data-testid="btn-play-pause"] {
+    width: var(--pf-ui-hit); flex: 0 0 var(--pf-ui-hit); padding: 0;
+  }
+  #root [data-testid="topbar-actions"] { gap: calc(8 * var(--pf-ref-unit)); }
+  #root [data-testid="topbar-actions"] > button {
+    min-height: calc(38 * var(--pf-ref-unit)); border-radius: calc(7 * var(--pf-ref-unit));
+    padding-inline: calc(8 * var(--pf-ref-unit)); gap: calc(4 * var(--pf-ref-unit));
+    white-space: nowrap;
+  }
+  #root [data-testid="topbar-actions"] > button svg { width: calc(13 * var(--pf-ref-unit)); height: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] {
+    width: var(--pf-shell-inspector); right: var(--pf-ref-edge);
+    top: calc(9 * var(--pf-ref-unit)); max-height: calc(100% - 22 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] > div:first-child {
+    min-height: calc(27 * var(--pf-ref-unit)); padding-inline: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="btn-close-parameter-panel"] {
+    min-height: calc(27 * var(--pf-ref-unit)); width: calc(27 * var(--pf-ref-unit)); height: calc(27 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    padding: calc(12 * var(--pf-ref-unit)); display: flex; flex-direction: column;
+    gap: calc(10 * var(--pf-ref-unit)); font-size: var(--pf-ui-body);
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > * { margin-block: 0; flex-shrink: 0; }
+  #root [data-testid="right-control-panel"] :is(label,select,summary,[data-testid^="param-value-"],.text-xs,.text-sm,[class*="text-[10px]"],[class*="text-[11px]"]) {
+    font-size: var(--pf-ui-body); line-height: 1.35;
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    height: var(--pf-control-size); min-height: var(--pf-control-size);
+  }
+  #root [data-testid="right-control-panel"] :is(select, summary) { min-height: calc(28 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] .pf-katex-row { font-size: calc(18 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] {
+    border-radius: calc(7 * var(--pf-ref-unit)); padding: calc(27 * var(--pf-ref-unit)) calc(9 * var(--pf-ref-unit)) calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] > button {
+    top: calc(4 * var(--pf-ref-unit)); right: calc(5 * var(--pf-ref-unit)); font-size: calc(10 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] {
+    left: calc(45.263671875vw - var(--pf-shell-rail)); right: auto;
+    width: var(--pf-ref-scope-width); bottom: calc(13 * var(--pf-ref-unit));
+    padding: calc(7 * var(--pf-ref-unit)) calc(12 * var(--pf-ref-unit)) calc(5 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child {
+    min-height: calc(26 * var(--pf-ref-unit)); height: auto; font-size: var(--pf-ui-body);
+    gap: calc(5 * var(--pf-ref-unit)); margin-bottom: calc(2 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] > div:first-child button {
+    min-height: calc(22 * var(--pf-ref-unit)); height: auto; font-size: calc(11 * var(--pf-ref-unit));
+  }
+  #root [data-testid="floating-scope-dock"] .pf-scope-plot-frame { height: calc(90 * var(--pf-ref-unit)); }
+  #root [data-testid="btn-expand-oscilloscope"] { bottom: calc(13 * var(--pf-ref-unit)); min-height: var(--pf-ui-hit); }
+  #root [data-testid="stage-tool-dock"] .pf-touch-target {
+    min-width: calc(36 * var(--pf-ref-unit)); min-height: calc(36 * var(--pf-ref-unit));
+  }
+  #root [data-testid="stage-tool-dock"] svg { width: var(--pf-ui-icon); height: var(--pf-ui-icon); }
+  #root [data-testid="stage-tool-dock"] [data-testid="viewport-zoom-badge"] { font-size: calc(11 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-title"] > div:first-child { font-size: var(--pf-stage-title); font-weight: 500; }
+  #root [data-testid="fullscreen-title"] > div:nth-child(2) { font-size: var(--pf-stage-caption); }
+  #root [data-testid="fullscreen-title"].absolute { left: 6.64vw; top: calc(20 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-formula"][data-layout="overlay"] {
+    right: var(--pf-ref-edge); top: calc(16 * var(--pf-ref-unit));
+    width: var(--pf-stage-formula-ideal); padding: calc(12 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: var(--pf-stage-formula-ideal);
+    min-width: calc(172 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] {
+    padding: calc(5 * var(--pf-ref-unit)); gap: calc(6 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"].absolute { bottom: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-controls"] > :is(button,select) {
+    min-height: var(--pf-stage-hit); font-size: var(--pf-stage-caption);
+    padding-inline: calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] > [data-testid="btn-play-pause"] {
+    width: var(--pf-stage-hit); height: var(--pf-stage-hit); padding: 0;
+  }
+  #root [data-testid="fullscreen-controls"] svg { width: calc(20 * var(--pf-ref-unit)); height: calc(20 * var(--pf-ref-unit)); }
+  /* Large special instrument docks retain a separate lane. Reference material
+     does not justify obscuring a real B2, E10, or replay control. */
+  #root [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left: auto; right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+    translate: none; transform: none;
+    width: min(var(--pf-ref-scope-width), calc(100% - var(--pf-shell-inspector) - 4 * var(--pf-ref-edge) - 280px));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] [data-testid="three-axis-widget"] {
+    right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:not(:has([data-testid="right-control-panel"])) [data-testid="three-axis-widget"] {
+    right: var(--pf-ref-edge);
+  }
+  #root [data-e10-solenoid-presentation="true"] [data-testid="e10-legend-stack"] {
+    top: calc(64 * var(--pf-ref-unit));
+  }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (any-pointer: coarse) {
+  #root [data-testid="app-shell"] :is([data-testid="topbar-transport"], [data-testid="topbar-actions"], [data-testid="fullscreen-controls"]) > :is(button,select),
+  #root [data-testid="left-catalog-rail"] button,
+  #root [data-testid="right-control-panel"] :is(select,summary,input[type="range"]),
+  #root [data-testid="stage-tool-dock"] button {
+    min-height: 44px; min-width: 44px;
+  }
+}
+
+/* R2 source-image calibration. Measured 01 raster medians: stage #0d0d0f,
+   rail #1e1d22, transport #27272c, inspector high #484b53, low #34353c,
+   scope #43454c, formula recess #1d1e23. Materials remain real CSS. */
+[data-theme="chalkboard"] {
+  --pf-bg: #0d0d0f;
+  --pf-canvas-bg: #0d0d0f;
+  --pf-topbar-bg: #101012;
+  --pf-rail-bg: #1e1d22;
+  --pf-text: #e3e3e6;
+  --pf-text-muted: #adaeb4;
+  --pf-accent: #67e7f4;
+  --pf-border: rgba(189,194,206,.22);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] {
+  --pf-glass-gradient: linear-gradient(155deg,#484b53 0%,#3c3e45 45%,#34353c 100%);
+  --pf-glass-shadow: 0 9px 23px rgba(0,0,0,.42), inset 0 1px 1px rgba(255,255,255,.19), inset 0 -1px 0 rgba(255,255,255,.06);
+}
+[data-theme="chalkboard"] [data-testid="topbar-transport"] {
+  background: linear-gradient(155deg,#33343a,#27272c) !important;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="formula-card"] {
+  background: linear-gradient(155deg,#1d1e23,#24252a);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+  background: linear-gradient(155deg,#43454c,#35373d) !important;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="fullscreen-formula"] {
+  background: linear-gradient(155deg,#565962,#3a3d44) !important;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="stage-canvas-box"] {
+  border-color: transparent;
+  border-radius: 0;
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] [data-testid="preset-select"] {
+  color: var(--pf-text);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child {
+  background: linear-gradient(155deg,#565960,#42444b);
+  border-color: rgba(224,228,234,.12);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill {
+  color: #dedee2;
+  background: linear-gradient(155deg,#3b3c42,#27282d);
+}
+[data-theme="chalkboard"] [data-testid="app-shell"] [data-testid="topbar"] .pf-top-pill-primary {
+  background: linear-gradient(155deg,#555961,#3a3d44);
+  border-color: rgba(223,226,232,.18);
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
+  #root [data-testid="topbar-transport"] { top: calc(13 * var(--pf-ref-unit)); }
+  #root [data-testid="topbar"] > div:first-child { padding-top: calc(7 * var(--pf-ref-unit)); }
+  #root [data-testid="topbar-actions"] { margin-top: calc(6 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] > div:first-child {
+    position: absolute; inset: calc(12 * var(--pf-ref-unit)) calc(12 * var(--pf-ref-unit)) auto auto;
+    border: 0; padding: 0; z-index: 1;
+  }
+  #root [data-testid="right-control-panel"] > div:first-child > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll {
+    gap: calc(10 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child {
+    min-height: calc(32 * var(--pf-ref-unit));
+    padding: calc(3 * var(--pf-ref-unit)) calc(31 * var(--pf-ref-unit)) calc(3 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    gap: calc(6 * var(--pf-ref-unit)); border-radius: calc(6 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] [data-testid="preset-select"] {
+    min-height: calc(24 * var(--pf-ref-unit)); line-height: 1.25;
+  }
+  #root [data-testid="btn-close-parameter-panel"] {
+    min-width: calc(28 * var(--pf-ref-unit)); width: calc(28 * var(--pf-ref-unit));
+    min-height: calc(32 * var(--pf-ref-unit)); height: calc(32 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core {
+    display:flex; flex-direction:column; gap: calc(5 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div { margin-block: 0; }
+  #root [data-testid="right-control-panel"] .pf-parameter-core > div > div:first-child {
+    font-weight: 400; gap: calc(5 * var(--pf-ref-unit));
+  }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider {
+    height: max(30px, calc(29 * var(--pf-ref-unit))); min-height: max(30px, calc(29 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="right-control-panel"] [data-testid^="param-value-"] { font-family: inherit; }
+  #root [data-testid="right-control-panel"] .pf-parameter-core label { font-weight: 400; }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] { padding-top: calc(21 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-right-formula .katex { font-size: calc(18 * var(--pf-ref-unit)); }
+  #root [data-testid="app-shell"] [data-testid="floating-scope-dock"] {
+    translate: -50% 0; transform:none;
+  }
+  #root [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]) [data-testid="floating-scope-dock"] {
+    left:auto; right: calc(var(--pf-shell-inspector) + 2 * var(--pf-ref-edge));
+    --tw-translate-x: 0px; translate: none; transform: none;
+    width: min(var(--pf-ref-scope-width), calc(100% - var(--pf-shell-inspector) - 4 * var(--pf-ref-edge) - 280 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"]:has([data-testid="b2-component-toolbar"]):not(:has([data-testid="right-control-panel"])) [data-testid="floating-scope-dock"] {
+    right: var(--pf-ref-edge);
+    width: min(var(--pf-ref-scope-width), calc(100% - 4 * var(--pf-ref-edge) - 280 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    left: calc(27.24609375vw - var(--pf-shell-rail)); right:auto;
+    translate:none; transform:none; --tw-translate-x:0px; width:var(--pf-ref-scope-width);
+  }
+  #root [data-testid="fullscreen-title"] > div:first-child { white-space:normal; overflow-wrap:anywhere; text-overflow:clip; }
+  #root [data-testid="fullscreen-title"].absolute { top:calc(20 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-formula"] .pf-live-formula-tile > div:first-child:not(.pf-live-formula-markup) {
+    font-size: var(--pf-stage-caption); line-height:1.3;
+  }
+  /* Rich derivations require a wider functional dock than the two short
+     equations painted in 04. The simple reference hero keeps its own width. */
+  #root [data-testid="app-shell"]:not([data-model-id="em-3d-magnetic-fields"]) [data-testid="fullscreen-formula"][data-layout="docked"] {
+    width: min(22vw, calc(228 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-transformer-grid"] [data-testid="fullscreen-title"].absolute {
+    top: calc(14 * var(--pf-ref-unit)); left: calc(40 * var(--pf-ref-unit));
+    font-size:var(--pf-stage-caption);
+  }
+  #root [data-testid="fullscreen-formula"] .pf-live-formula-markup { overflow-x:auto; }
+}
+@media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) and (any-pointer: coarse) {
+  #root [data-testid="right-control-panel"] > div:first-child { position:static; padding-inline:calc(12 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] > div:first-child > span { position:static; width:auto; height:auto; clip-path:none; }
+  #root [data-testid="right-control-panel"] .pf-parameter-scroll > div:first-child { padding-inline:calc(8 * var(--pf-ref-unit)); }
+  #root [data-testid="right-control-panel"] .pf-parameter-core input[type="range"].pf-slider,
+  #root [data-testid="right-control-panel"] [data-testid="preset-select"],
+  #root [data-testid="btn-close-parameter-panel"] { min-height:44px; }
+  #root [data-testid="btn-close-parameter-panel"] { min-width:44px; }
+}
+
+/* Use native horizontal scrolling for the rare expression too long at the
+   minimum readable size. The live variable elements and their pointer input
+   remain the same DOM nodes. */
+.pf-live-formula-markup.overflow-x-auto { max-width:100%; }
+[data-testid="fullscreen-formula"] .pf-live-formula-markup .katex-display { overflow:visible; }
+
+/* R4: the scope's original left edge is 279/1024, not its center.
+   Use native absolute left geometry; older model-specific translate
+   utility resets cannot shift the dock into the inspector. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"]:not(:has([data-testid="b2-component-toolbar"])) [data-testid="floating-scope-dock"] {
+    left:calc(27.24609375vw - var(--pf-shell-rail));
+    right:auto; translate:none; transform:none; --tw-translate-x:0px;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] [data-testid="floating-scope-dock"] {
+    left:calc(27.24609375vw - var(--pf-shell-rail));
+    right:auto; translate:none; transform:none; --tw-translate-x:0px;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"]:has([data-testid="right-control-panel"]) [data-testid="floating-scope-dock"] {
+    left:calc(27.24609375vw - var(--pf-shell-rail));
+    right:auto; translate:none; transform:none; --tw-translate-x:0px;
+  }
+  #root [data-testid="right-control-panel"] [data-formula-id="snell-eq"] .pf-katex-row {
+    margin-inline:calc(-4 * var(--pf-ref-unit));
+  }
+}
+[data-theme="projector"] [data-testid="fullscreen-formula"],
+[data-theme="projector"] [data-testid="fullscreen-controls"] {
+  background:#f8fafc; color:#172033;
+  border-color:rgba(100,116,139,.28);
+  box-shadow:0 8px 24px rgba(15,23,42,.12);
+}
+[data-theme="projector"] [data-testid="fullscreen-formula"] :is(.pf-right-formula,.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400) {
+  color:#334155;
+}
+[data-theme="projector"] [data-testid="fullscreen-formula"] :is(.text-emerald-300,[class*="text-emerald-"]) { color:#166534; }
+[data-theme="projector"] [data-testid="fullscreen-formula"] .pf-live-var { color:#075985; border-bottom-color:#0369a1; }
+[data-theme="projector"] [data-testid="fullscreen-controls"] :is(button,select):not([data-testid="btn-play-pause"]) { color:#334155; }
+
+/* R6: exact source-shape refinements. Hit regions can exceed painted glyphs.
+   Keep the user's functional catalogue, parameters, accessibility, and data. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="right-control-panel"] .pf-parameter-core { gap: calc(2 * var(--pf-ref-unit)); }
+  #root [data-testid="left-catalog-sidebar"] {
+    top:0; left:var(--pf-shell-rail);
+    width:min(32vw,calc(100vw - var(--pf-shell-rail)));
+    max-width:calc(100vw - var(--pf-shell-rail));
+    border-radius:0 calc(12 * var(--pf-ref-unit)) calc(12 * var(--pf-ref-unit)) 0;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child {
+    height:var(--pf-shell-header);
+    padding-inline:calc(16 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:first-child {
+    font-size:var(--pf-ui-title); font-weight:500;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:nth-child(2) {
+    font-size:calc(11 * var(--pf-ref-unit)); color:var(--pf-text-muted);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2),
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(3) { padding:calc(12 * var(--pf-ref-unit)); }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) :is(input,select) {
+    min-height:max(32px,calc(34 * var(--pf-ref-unit)));
+    font-size:var(--pf-ui-body); padding-inline:calc(10 * var(--pf-ref-unit));
+    border-radius:calc(7 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] {
+    padding:calc(12 * var(--pf-ref-unit)); border-radius:calc(8 * var(--pf-ref-unit));
+    line-height:1.4;
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:first-child {
+    font-size:calc(15 * var(--pf-ref-unit)); font-weight:500;
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(2),
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] span { font-size:calc(11 * var(--pf-ref-unit)); }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] span { padding:calc(2 * var(--pf-ref-unit)) calc(5 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-title"] > div:first-child { font-size:calc(18 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-title"] > div:nth-child(2) { font-size:calc(12 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-formula"][data-layout="docked"] {
+    margin:calc(16 * var(--pf-ref-unit)) var(--pf-ref-edge) calc(8 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    max-height:calc(100% - 29 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] { gap:calc(3 * var(--pf-ref-unit)); }
+  #root [data-testid="fullscreen-controls"] > :is(button,select) {
+    padding-inline:calc(6 * var(--pf-ref-unit)); font-size:calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="fullscreen-controls"] > :is([data-testid="btn-play-pause"],[data-testid="btn-reset"]) {
+    width:var(--pf-stage-hit); height:var(--pf-stage-hit); padding:0;
+  }
+  #root [data-testid="three-axis-widget"] { background:transparent; border-color:transparent; box-shadow:none; backdrop-filter:none; }
+  #root [data-testid="three-axis-widget"] svg { width:calc(60 * var(--pf-ref-unit)); height:calc(60 * var(--pf-ref-unit)); }
+  /* E10 labels are actual CSS2D annotations, not rasterized text. Scale
+     with the same reference unit as title/formula; preserve other models. */
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"] .pf-3d-label {
+    font-size:calc(22 * var(--pf-ref-unit));
+    padding:calc(1 * var(--pf-ref-unit)) calc(7 * var(--pf-ref-unit));
+    border-radius:calc(6 * var(--pf-ref-unit));
+    text-shadow:0 calc(2 * var(--pf-ref-unit)) calc(10 * var(--pf-ref-unit)) rgba(0,0,0,.92),
+      0 0 calc(14 * var(--pf-ref-unit)) rgba(0,0,0,.75);
+  }
+  #root [data-testid="three-stage-container"] [data-testid="e10-legend-stack"] {
+    top:calc(72 * var(--pf-ref-unit));
+  }
+  #root [data-testid="three-stage-container"] :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+    font-size:calc(11 * var(--pf-ref-unit)); border-radius:calc(5 * var(--pf-ref-unit));
+  }
+  /* Workbench has its own header above the canvas. The old 360px cap and
+     classroom top inset squeezed a 4K legend into a 1631px tall column,
+     and the 1024px camera into a 167px high strip. Use the actual lane. */
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] {
+    left:calc(12 * var(--pf-ref-unit)); top:calc(10 * var(--pf-ref-unit));
+    width:min(calc(680 * var(--pf-ref-unit)),calc(100% - 24 * var(--pf-ref-unit)));
+    max-width:none; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    gap:calc(6 * var(--pf-ref-unit)); align-items:start;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"]:has([data-testid="right-control-panel"]) [data-testid="e10-legend-stack"] {
+    width:min(calc(680 * var(--pf-ref-unit)),calc(100% - var(--pf-shell-inspector) - 40 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-legend-stack"] > :is([data-testid="three-vector-legend"],[data-testid="e10-focus-legend"]) {
+    position:static; inset:auto; min-width:0; width:100%; max-width:none;
+    padding:calc(4 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    column-gap:calc(6 * var(--pf-ref-unit)); row-gap:calc(2 * var(--pf-ref-unit));
+    line-height:1.35; overflow-wrap:break-word;
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] > div {
+    gap:calc(4 * var(--pf-ref-unit)); margin-bottom:calc(2 * var(--pf-ref-unit));
+  }
+  #root [data-testid="app-shell"][data-model-id="em-3d-magnetic-fields"][data-app-mode="studio"] [data-testid="e10-focus-legend"] button {
+    padding:calc(3 * var(--pf-ref-unit)) calc(7 * var(--pf-ref-unit));
+  }
+}
+[data-theme="chalkboard"] #root [data-testid="topbar-actions"] .pf-top-action {
+  border-color:rgba(205,207,218,.13);
+  background:linear-gradient(155deg,#303137,#24252b);
+  color:#dedee2;
+}
+[data-theme="chalkboard"] #root [data-testid="topbar-actions"] .pf-top-action-primary {
+  background:linear-gradient(155deg,#484b53,#34353c);
+  color:#f1f1f4;
+}
+[data-theme="chalkboard"] #root [data-testid="left-catalog-sidebar"] :is(input,select) {
+  background:#24252a; color:#e3e3e6; border-color:#555861;
+}
+[data-theme="chalkboard"] #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] {
+  background:linear-gradient(145deg,#383a41,#2a2c31);
+}
+[data-theme="chalkboard"] #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"]:hover {
+  border-color:#78c9d8;
+}
+[data-theme="chalkboard"] #root [data-testid="topbar-transport"] {
+  background:linear-gradient(155deg,#303136,#27272c) !important;
+}
+
+/* Reference accent calibration; visible glow can be brighter than the sampled core. */
+[data-theme="chalkboard"] {
+  --pf-accent:#54b8c6;
+  --pf-accent-glow:rgba(84,184,198,.50);
+}
+[data-theme="chalkboard"] #root [data-testid="app-shell"] :is([data-testid="topbar-transport"],[data-testid="fullscreen-controls"]) > [data-testid="btn-play-pause"] {
+  background:radial-gradient(circle at 34% 24%,#83c6ff,#4a99fb 56%,#2d6dc8 100%);
+  color:#fff; box-shadow:0 0 0 3px rgba(74,153,251,.16),0 0 17px rgba(74,153,251,.54),inset 0 1px 1px rgba(255,255,255,.4);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-runnable-track {
+  background:linear-gradient(to right,#54b8c6 0 var(--pf-progress),rgba(148,163,184,.20) var(--pf-progress) 100%);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-webkit-slider-thumb {
+  background:#82e6f0; border-color:#a0f5fa; box-shadow:0 0 10px rgba(84,184,198,.55);
+}
+[data-theme="chalkboard"] #root [data-testid="right-control-panel"] .pf-slider::-moz-range-progress {background:#54b8c6;}

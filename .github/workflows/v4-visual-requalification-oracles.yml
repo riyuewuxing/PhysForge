@@ -1,0 +1,68 @@
+name: V4 all scoped independent model oracles
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-visual-requalification-oracles.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mechanics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        oracle: [M01, M02, M03, M04, M07, M09, M10, M11, B1, B4, B5, E01, E02, E03, E05, E06, E07, E08, E09, E10, W01, W02, O01, F01, S01]
+    env:
+      PHYSFORGE_PRODUCT_SHA: dcd04be82a2567d53cbf9dc66efe8fd833021b2f
+      ORACLE: ${{ matrix.oracle }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 46933699060
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 46933699060
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Use available Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Run model-specific browser oracle
+        timeout-minutes: 5
+        run: node scripts/requalification-contact-oracles.mjs "$ORACLE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-oracle-${{ matrix.oracle }}
+          path: artifacts/ui-audit/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+

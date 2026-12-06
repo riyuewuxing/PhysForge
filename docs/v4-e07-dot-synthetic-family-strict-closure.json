@@ -1,0 +1,42 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-ac-generator-rms",
+  "presets": [
+    "duty-square-wave-rms",
+    "dc-ac-superposition",
+    "sawtooth-wave-rms"
+  ],
+  "production": "ae9d397af7488dc840121e2580689452e20b82e3",
+  "currentPrior": "45169bf10411736f5af8ffaf1783eafcec52c824",
+  "verifiedModelBlobs": [
+    {
+      "path": "simulations/em-ac-generator-rms/neutral-plane-classroom.test.ts",
+      "sha": "fa593345de5236cbedd1bfdbb556f5e1a6fc9e49"
+    },
+    {
+      "path": "simulations/em-ac-generator-rms/plugin.ts",
+      "sha": "a06d5eb5f689cc4f05cbb077af0986df70492de2"
+    }
+  ],
+  "realEvidence": {
+    "priorCycles": "https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540",
+    "preservedOldRed": "https://github.com/riyuewuxing/PhysForge/actions/runs/47475033715/artifacts/15913820786",
+    "compactThreeClocks": "https://github.com/riyuewuxing/PhysForge/actions/runs/47475471892/artifacts/15913777404",
+    "uhdFinal": "https://github.com/riyuewuxing/PhysForge/actions/runs/47475625293/artifacts/15913721811",
+    "nativeMotionAndOffline": "https://github.com/riyuewuxing/PhysForge/actions/runs/47475719581/artifacts/15913737375",
+    "truePrintAndDutyRail": "https://github.com/riyuewuxing/PhysForge/actions/runs/47475900317/artifacts/15913248824",
+    "freshPrintZip": "a49bc73122501ff5a58a4510f4be7cb0825a8290ac23faf98c2b5974f77f1d49"
+  },
+  "gates": {
+    "A": "Three genuinely independent synthetic waveforms; NBSω scales amplitude only and does not make them coil output. Retain distinction between applied voltage and reference emf.",
+    "B": "True Story 3/4/6 compact title/formula controls clear; real UHD Canvas phase marks 20 CSS px min, high glyphs physically anchored.",
+    "C": "Native chart labels actual square range 0 to A and DC Udc−A to Udc+A, unchanged centered axis. RMS 6.28/13.38/7.26V and positive mean resistive power independent integral across more than two periods.",
+    "D": "Actual native stable screencast 39/42/41 original frames across ≥.58s at f=2Hz, and 35/36/36 actual reused fresh-state captures over about .57s with all three clocks exactly equal. Endpoint jumps in square and sawtooth physical/teaching, not a discontinuity in integrated Joule heat.",
+    "E": "Verified original phase and two-cycle independent voltage/energy comparisons, exact true duty .25→.45→.25 rail and expected RMS; DC actual negative tail −2.6V and positive 22.6V at sample settings; does not conflate mean-square and signed-mean voltage.",
+    "F": "All three actual model waveform/power layer restore identical paused raster, true duty pointer, all three freshly downloaded native worksheets have actual readable RMS unit text and original vector paths, no fake raster or coil.",
+    "G": "Three genuine offline stock bundles and real trusted Step/Reset same clock and zero HTTP; standalone readouts never show coil as synthetic waveform source. Final small source changes limited to UHD ink floor and print-only label slot; reused compact/offline runtime evidence is unchanged."
+  },
+  "limits": [
+    "Cloud Chromium only; no projector hardware or iPad, real BYOK, complete app site, global L3 or formal release."
+  ]
+}

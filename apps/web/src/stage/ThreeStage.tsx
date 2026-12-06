@@ -9,7 +9,7 @@ import { CameraMorphController, alignedCanvasViewport, liftPoint, projectCameraD
 import { spatialViewFromOrbit, type StorySpatialCommand, type PaintedSpatialCamera } from '../presentation/storyCamera.js';
 import { brushedCopperMaterial, magneticFluxMaterial, dielectricGlassMaterial, coilCopperMaterial, coilFluxCoreMaterial, coilFluxHaloMaterial, createParticleGlow, applyFluxEndpointFade, createMagneticBackdrop, e10ConductorRadius, e10CopperMaterial, e10FluxCoreMaterial, e10FluxHaloMaterial, e10GridLineGeometry } from './spatialMaterials.js';
 import { fitFusionSpatialFrame,projectFusionFrame } from './fusionFraming.js';
-import { inductionOpeningPoints, inductionOpeningSafeRect } from './inductionSpatialFrame.js';
+import { inductionOpeningPoints, inductionOpeningSafeRect, isStockInductionTeachingOpening } from './inductionSpatialFrame.js';
 import { E10ParticleProjection,e10FluxRole,e10ProjectedCloudOverlaps,e10FrameSamples,placeE10ScreenLabels,type E10FrameMode,type E10ScreenRect } from './e10SceneFocus.js';
 import { createPlanarFlagshipScene,fitB1SpatialFrame,b1ProjectedBounds,b1ProjectionFits } from './planarFlagshipScenes.js';
 import { b1FieldCaption,b1StateCaption,b1FrameBounds,b1SafeRect } from '../../../../simulations/em-bounded-magnetic-field/plugin.js';
@@ -261,7 +261,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   initialB1AutoFit=true,b1AutoFitAllowed=true,b1ResetViewNonce=0,b1ScopeCollapsed=false
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [e10Mode,setE10Mode]=useState<E10FrameMode>('domain');
+  const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');
   const [e10Automatic,setE10Automatic]=useState(initialB1AutoFit&&b1AutoFitAllowed);
   // A teacher's explicit choice survives layout changes. The untouched default
   // can favor the conductor in a narrow portrait presentation.
@@ -340,7 +340,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     const height = Math.max(240, container.clientHeight);
     const scene = new THREE.Scene();
     const isDeviceStage=plugin.meta.id==='stse-em-devices-suite';
-    const magneticBackdrop=isMag3d||isDeviceStage||isBoundedStage||isTokamak3d||isOrbitStage?createMagneticBackdrop():null;
+    const magneticBackdrop=isMag3d||isDeviceStage||isBoundedStage||isTokamak3d||isOrbitStage?createMagneticBackdrop(isMag3d):null;
     scene.background = magneticBackdrop ?? new THREE.Color('#0b0f17');
     // An abstract electromagnetic field has no atmospheric attenuation.
     // Keep B1's small physical symbols legible when fitting a long trajectory.
@@ -511,6 +511,13 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     forceLabel.visible = false;
     fieldLabel.visible = false;
     scene.add(velocityLabel, forceLabel, fieldLabel);
+    // CSS2DRenderer normally attaches labels on its first render. Mount E10
+    // labels before layout so the very first paused frame can measure the
+    // real responsive font instead of using the detached 30x32 fallback.
+    if(isMag3d)for(const label of [velocityLabel,forceLabel,fieldLabel]){
+      label.element.style.display='none';
+      cssRenderer.domElement.appendChild(label.element);
+    }
 
     const performanceGuard = new PerformanceGuard();
     let lastConfigSig = '';
@@ -593,7 +600,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     };
     // An authored E04 opening may fit the real circuit once its transition
     // settles. A teacher orbit/pan/zoom owns subsequent framing.
-    let inductionOpeningAuto=false,inductionOpeningKey='',inductionOpeningCheckedAt=-Infinity;
+    let inductionOpeningAuto=isInductionStage&&!exitCamera&&isStockInductionTeachingOpening(getFrameParams?.()??params),
+      inductionOpeningKey='',inductionOpeningCheckedAt=-Infinity;
     const lockInductionOpening=()=>{inductionOpeningAuto=false;dirty=true;};
     if(isInductionStage)controls.addEventListener('start',lockInductionOpening);
     const inductionOverlayRect=(testId:string)=>{
@@ -672,6 +680,9 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         if (!item.obj.visible) continue;
         const projected = item.anchor.clone().project(activeCamera);
         if (![projected.x, projected.y, projected.z].every(Number.isFinite)) continue;
+        // A previously hidden vector can become visible after a slider change.
+        // Measure it before separation; the renderer still owns final visibility.
+        if(isMag3d)item.obj.element.style.display='';
         const rect = item.obj.element.getBoundingClientRect();
         activeLabels.push({
           obj: item.obj,
@@ -683,7 +694,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         });
       }
       const separated = isMag3d&&b1AutoFit&&b1PolicyRef.current.allowed&&latestParamsRef.current.geometryType==='finite-solenoid'
-        ? placeE10ScreenLabels(activeLabels,viewportWidth,viewportHeight,e10LabelObstacles)
+        ? placeE10ScreenLabels(activeLabels,viewportWidth,viewportHeight,e10LabelObstacles,
+          Math.max(6,...activeLabels.map(item=>6*(Number.parseFloat(getComputedStyle(item.obj.element).fontSize)||22)/22)))
         : separateScreenLabelBoxes(activeLabels);
       for (let i = 0; i < activeLabels.length; i++) {
         const item = activeLabels[i]!, next = separated[i]!;
@@ -1056,7 +1068,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           dirty = true;
         } else if (target !== lastMorphTarget) {
           cancelFusionOrbitSettle();
-          if(isInductionStage){inductionOpeningAuto=false;inductionSafe=null;}
+          if(isInductionStage&&target===1){inductionOpeningAuto=false;inductionSafe=null;}
           if (target === 1 && morph.getMorphT() === 0 && !morph.isAnimating) {
             morph.syncFromOrbitPosition(camera.position, controls.target, camera.fov);
           }
@@ -1124,20 +1136,24 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       // callback that the adaptive frame guard is about to discard.
       if(changed&&!isBoundedStage&&!isTokamak3d&&!isMag3d)syncLatest();
       if(changed&&(isBoundedStage||isTokamak3d||isMag3d))dirty=true;
-      if(isInductionStage&&inductionOpeningAuto&&morph&&morph.getMorphT()===0&&!morph.isAnimating&&
+      if(isInductionStage&&inductionOpeningAuto&&isStockInductionTeachingOpening(frameParams)&&morph&&morph.getMorphT()===0&&!morph.isAnimating&&
           (now-inductionOpeningCheckedAt>=250||!inductionOpeningKey)){
         inductionOpeningCheckedAt=now;
         const w=renderer.domElement.clientWidth||width,h=renderer.domElement.clientHeight||height;
-        const safe=inductionOpeningSafeRect(w,h,inductionOverlayRect('fullscreen-formula'),
-          inductionOverlayRect('fullscreen-controls'),inductionOverlayRect('story-hud'));
+        const presentation=b1Policy.presentation;
+         const safe=inductionOpeningSafeRect(w,h,inductionOverlayRect(presentation?'fullscreen-formula':'right-control-panel'),
+           inductionOverlayRect(presentation?'fullscreen-controls':'floating-scope-dock'),presentation?inductionOverlayRect('story-hud'):null);
+         // Leave one orbit gesture of clearance for the stock perspective before
+         // a user takes authority; the real overlay bounds remain the metric.
+         const fit={...safe,right:safe.right-26,bottom:safe.bottom-14};
         const key=JSON.stringify([w,h,safe,frameParams,[...frameLayers]]);
         if(key!==inductionOpeningKey){
           inductionOpeningKey=key;inductionSafe=safe;
           const root=scene.getObjectByName('physforge-flagship-em-induction-double-rod');
           const points=root?inductionOpeningPoints(root):[];
-          if(points.length&&safe.right-safe.left>140&&safe.bottom-safe.top>140){
+          if(points.length&&fit.right-fit.left>140&&fit.bottom-fit.top>140){
             morph.syncFromOrbitPosition(camera.position,controls.target,camera.fov);
-            fitFusionSpatialFrame(morph,points,w,h,safe);
+            fitFusionSpatialFrame(morph,points,w,h,fit);
             controls.target.copy(morph.getOrbitTarget());controls.update();dirty=true;
           }
         }
@@ -1199,7 +1215,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           }
           const compactStage=(rw<600&&rh>rw)||rh<440;
           const compactPresentation=b1Policy.presentation&&compactStage;
-          const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??(compactStage?'body':'domain')):'domain';
+          // The original reference is a conductor close-up. Retain every real
+          // field mesh and the explicit whole-domain option; label the crop.
+          // Never override a teacher's requested domain/manual/story view.
+          const mode:E10FrameMode=solenoid?(e10ModeRequest.current.mode??'body'):'domain';
           if(solenoid&&mode!==lastE10EffectiveMode){lastE10EffectiveMode=mode;setE10Mode(mode);}
           const fitPoints=e10FrameSamples(mode,magneticBodyPoints,magneticScenePoints);
           const initialVectorKey=solenoid?[p.qOverM,p.vPerp,p.vParallel,frameLayers.has('handednessTriad')]:null;
@@ -1463,7 +1482,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       </div>}
       {fusionState&&fusionParams.mode==='tokamak'&&<div data-testid="s01-torus-status" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded-lg border border-white/10 bg-slate-950/85 px-3 py-2 text-[11px] text-slate-200`}><div>给定外场 · 单粒子教学模型</div><div>{fusionStatus(fusionState,fusionParams)}</div></div>}
       {plugin.meta.id === 'stse-em-devices-suite' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">{deviceFlight?flightReadout(deviceFlight):cyclotron?cyclotronReadout(params as EmDevicesParams,cyclotron):deviceState&&isSensorDevice((params as EmDevicesParams).device)?sensorReadout(deviceState,params as EmDevicesParams)+' · 蓝色箭头 B 出剖面 · 稳态示意': '归一化原理示意 · 蓝色箭头 B 垂直剖面 · 定量值见公式区'}{cyclotron&&cyclotron.arcIndex>=8&&<div className="mt-1 text-amber-200/80">浅色：抽样历史圆弧 · 亮色：最近实际轨迹</div>}</div>}
-      {plugin.meta.id === 'astro-orbital-mechanics' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系不绘制无逐点时刻的历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
+      {plugin.meta.id === 'astro-orbital-mechanics' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系按各采样时刻变换历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
       <div data-testid={e10Solenoid?'e10-legend-stack':undefined} className={e10Solenoid?`pointer-events-none absolute left-3 ${presentationMode?'top-[80px] [@media(min-height:440px)]:w-max [@media(min-height:440px)]:max-w-[calc(100%_-_24px)] [@media(min-height:440px)]:flex-row [@media(min-height:440px)]:flex-wrap':'top-3'} z-10 flex max-w-[360px] flex-col items-start gap-1`:'contents'}>
       {vectorsVisible && (
         <div data-testid="three-vector-legend" className={`pointer-events-none ${e10Solenoid?'relative':`absolute ${presentationMode?(plugin.meta.id==='em-3d-magnetic-fields'?'top-[80px] left-3':'bottom-3 left-3'):'left-3 top-3'} z-10`} ${e10Solenoid?'flex flex-wrap items-center gap-x-2 gap-y-1 bg-slate-950/60 px-2 py-1':'flex items-center gap-3 bg-slate-950/75 px-3 py-2'} rounded-lg border border-white/10 text-[11px] text-slate-200 shadow-lg backdrop-blur`}>

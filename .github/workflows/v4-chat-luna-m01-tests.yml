@@ -1,0 +1,28 @@
+name: V4 Chat Luna M01 focused tests
+on:
+  push:
+    branches: ['cloud/v4-chat-luna']
+    paths:
+      - '.github/workflows/v4-chat-luna-m01-tests.yml'
+      - 'simulations/mech-kinematics-chase/**'
+permissions:
+  contents: read
+jobs:
+  m01-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Run H14 chase framing and coordinate tests
+        run: pnpm exec vitest run simulations/mech-kinematics-chase/engine.test.ts -t 'H14 safe camera and real metre coordinates'

@@ -1,0 +1,110 @@
+{
+  "schema": "physforge-o01-compact-native-readback-v1",
+  "classification": "HOLD_HARNESS_CDP_BITMAP_SCALE_SCOPED_VISUAL_EVIDENCE_PRESERVED",
+  "run": {
+    "id": 47266382032,
+    "runner": "Chromium 158.0.8127.88",
+    "failedJob": 144817901521,
+    "failedStep": 10,
+    "head": "2c88ce9e54b46ad2f14d6878e4ccb36c5ae7e6b7",
+    "branch": "cloud/verify-o01-newton-layout-r4-compact-8b3ea5e"
+  },
+  "product": {
+    "sha": "8b3ea5e388397dfc2cbd4d635e7dc8cdc3422a60",
+    "verifiedBuild": 47264261763,
+    "distArtifact": 15807418763,
+    "distZipSha256": "31cffa20ba7c41288bee19909e5b43e6454c95ed4d4ed20e3ae253265b6f4424"
+  },
+  "rawArchive": {
+    "artifact": 15809008386,
+    "bytes": 1744858,
+    "sha256": "6f08c07476ef70de8d9608d45220e265e4ca93c3af62434e2302f9688bcbef30",
+    "crc": "PASS_ALL_MEMBERS",
+    "report": {
+      "file": "report.json",
+      "sha256": "0bef0392c4ba2ab78e9e604ebaa587235b3fdc9d615e6935b11cd1300d51e3b9"
+    }
+  },
+  "unscoredWarmup": [
+    {
+      "preset": "newtons-rings-standard",
+      "file": "diagnostics/first--newtons-rings-standard.png",
+      "sha256": "9dfc76d8e3fcdff9608e08c516eb99469dfd6e27663598327ae69b4ce596bad8",
+      "native": [
+        2048,
+        1152
+      ],
+      "css": [
+        1024,
+        576,
+        2
+      ],
+      "bytes": 872899
+    },
+    {
+      "preset": "newton-bright-center",
+      "file": "diagnostics/first--newton-bright-center.png",
+      "sha256": "b0ef14e73b74cf8768e730bd0c2943bf4538203a8b6148dd86f400e777f1c0d4",
+      "native": [
+        2048,
+        1152
+      ],
+      "css": [
+        1024,
+        576,
+        2
+      ],
+      "bytes": 873137
+    }
+  ],
+  "observed": {
+    "scoredPngs": 0,
+    "actualReturnedCdpSize": [
+      1024,
+      576
+    ],
+    "requiredNativeSize": [
+      2048,
+      1152
+    ],
+    "exactError": "Actual capture must be the unchanged 2048×1152 device bitmap",
+    "warmupFormulaPanelBottomCss": [
+      182.625,
+      194
+    ],
+    "warmupMathTopCss": [
+      143.515625,
+      154.890625
+    ],
+    "postWarmupStableNativeSamples": [
+      9,
+      9
+    ],
+    "postWarmupStableMs": [
+      133.3,
+      133.3
+    ],
+    "beforeScoredViewport": [
+      1024,
+      576,
+      2
+    ],
+    "outerFailureViewportAfterCdpDetach": [
+      1024,
+      576,
+      1
+    ],
+    "notes": [
+      "Build, fonts, dependency install, Chrome launch, fixture checks and upload passed. Both named device-scale warm-up PNGs matched their R3 compact original bytes. They are diagnostic only in R4.",
+      "Both CDP returns failed dimension guard before acceptance. No scored before/after bracket or PNG was archived. All recorded snapshot fields from after warm-up to the outer failure matched except DPR. The outer failure snapshot followed detach; the time of reset was not isolated.",
+      "No product failure was inferred from the CDP bitmap dimensions. These receipts do not change any acceptance gate or credit a replay."
+    ]
+  },
+  "reused": {
+    "run": 47264824284,
+    "compactPartial": 15808795460,
+    "uhdPassed": 15808505715,
+    "phaseControlRun": 47260603045,
+    "phaseArtifact": 15806242293
+  }
+}

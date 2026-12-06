@@ -1,0 +1,58 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-spring-separation",
+  "preset": "horizontal-natural-length-sep",
+  "before": 86,
+  "after": 87,
+  "eligible": 258,
+  "remaining": 171,
+  "source": "23a1bfa74eb835f67a343b6c1e4da33f4584f5e9",
+  "worker": "08f4c9962240b97dcb3caa5c283920fb333e57d8",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427667751/artifacts/15892032157",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427928501/artifacts/15892845426",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429004722/artifacts/15891444636",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428537861/artifacts/15892415981",
+    "Native workbench, fullscreen, exact generated stock first Story, manual takeover and safe return; real user-scene JSON used to generate separate tested file, not passing default fallback."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15849480337",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427667751/artifacts/15892032157",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427928501/artifacts/15892845426",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429004722/artifacts/15891444636",
+    "Actual 1024/1280/UHD Story and four historical native direct viewport sizes/two themes reusable for unchanged painting. Previously obscured right block reads within 538.83 vs 680 formula at 1024. Native combined 1024 short value formula is 162.25 CSS px within 320px panel, zero overflow."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427619731/artifacts/15891442756",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428537861/artifacts/15892415981",
+    "Exact root oracle t_sep=π/(2√10)=.4967294133s; shared velocity √10 at s=0, N=0; finite held transition 29/60→30/60, actual first gap 5.53146e−7m, after release m1 oscillates and m2 uniformly coasts. No fictitious terminal or second contact."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47347270427/artifacts/15849480337",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427928501/artifacts/15892845426",
+    "91 genuine original JPEG frames/89 actual states through t≈1.729s cover one post-release m1 cycle, m2 not cyclical. Retain old physical footage and explicitly old camera steps. Current direct browser measured 100 actual states through t=1.650 s with one exact scale/offset tuple; true 1024/1280/UHD Story actions verify tracked finite range, not infinite coasting."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428537861/artifacts/15892415981",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429004722/artifacts/15891444636",
+    "Actual file and compact value formulas no clipping with stated SI units. Real monochrome SVG/960px browser original independently visual-read; only four text locations changed, force/geometry metadata unchanged; custom 0.7m actual SVG unchanged bytes."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427619731/artifacts/15891442756",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428537861/artifacts/15892415981",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47427928501/artifacts/15892845426",
+    "Actual stock control grip and authored media JSON export; trusted Step and native displayed values, two chart channels and telemetry clocks at actual 29/60, .5, and 44/60. Fixed reference ownership, manual wheel and adjacent Story distinct. Actual pure HTML file zero HTTP."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47429004722/artifacts/15891444636",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47428537861/artifacts/15892415981",
+    "Product only makes stock presentation safe and prints/readout legible; no changed engine, Rapier, physical parameters, rulers/control geometry, or broader combinations. No claim for actual GPU/projector/iPad, BYOK, complete L3 or physical printing."
+  ],
+  "raw": {
+    "oldActualMovie": "e544a21b7073bf5df3541748db0e48052e89069a9bf183bf9183677c3cefaf7f",
+    "directZip": "e6c8e1300435f1df35b714ffea7291e38c013809647a92b90dcfaa905740c5ca",
+    "combinedZip": "17197375992075219fd833bc698aa1c1042742745809a637b1a9f154c5dda008",
+    "svg": "6ec9d9bd278097240faa0985d99051fa71cc41a563d782a7d48e53af5ac1018e",
+    "file": "e75034a3a8a85fd8adc4e690a37bb7481b4591e1ca8c4f0df15f3f3ad59e4686"
+  }
+}

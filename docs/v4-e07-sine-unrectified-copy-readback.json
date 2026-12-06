@@ -1,0 +1,20 @@
+{
+  "candidate": "0b620c373f9d85f6cd6ee76bd3658006676fa347",
+  "run": 47427830997,
+  "artifact": 15890531767,
+  "zip": "3287b15eec328999919cac524ce16b179db6376442c6b28cd29c3fb0a385eff7",
+  "bytes": 2147415,
+  "fileSha256": "a2ab7375244309bb03637670db0d0941e25605f56e1df347c226a5416f07b326",
+  "web": [
+    "sine",
+    "half-wave",
+    "full-wave",
+    "duty-square"
+  ],
+  "file": [
+    "sine",
+    "half-wave"
+  ],
+  "http": 0,
+  "scope": "Right inspector strings only; actual unrectified u=e, independent and rectified negatives intact. Not a semantic statement about other modes or underlying model gate."
+}

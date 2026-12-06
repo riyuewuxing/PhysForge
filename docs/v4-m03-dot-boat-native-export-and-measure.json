@@ -1,0 +1,46 @@
+{
+  "kind": "PF_V4_M03_BOAT_EXPORT_MEASUREMENT_NATIVE_READBACK",
+  "status": "PASS_SCOPED_MEASUREMENT_AND_ACTUAL_SVG_ONLY",
+  "source": "b9b7abf31b7569be29bd1e9b692b18138d123d6e",
+  "run": 47380131439,
+  "artifact": {
+    "id": 15862827787,
+    "bytes": 1357493,
+    "sha256": "sha256:c724d0cf2bbbc50b987feb939a5d13df25c44da81c2f2a8cf2f4e4e6e92ba6e5",
+    "crcEntries": 8
+  },
+  "build": {
+    "treeSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+    "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd",
+    "browser": "158.0.8127.88"
+  },
+  "scored": {
+    "prePose": "t=0, rope pull / fixed pulley x=0, y=1.8, xBoat≈3.86011246",
+    "rulerMeters": {
+      "measured": 4.259,
+      "engine": 4.259162849674498
+    },
+    "protractorDegrees": {
+      "measured": 25,
+      "engine": 25
+    },
+    "svg": {
+      "size": 3233,
+      "sha256": "92f27e1fe87ed4fb9752bfcbd5bdc110b8ae7370fbdf517c61a7cb21563b9979",
+      "viewBox": "0 0 900 560",
+      "rootExaminedPreview": true,
+      "constructedPrimitives": "9 lines / 1 path / 2 circles, actual signed geometry, rope and velocity-component labels"
+    }
+  },
+  "rootReadback": {
+    "reportSha256": "1b37c62307414cfa8b039462b4541ed8e176a5c68313f7560a20bec53caeb9f5",
+    "rulerOriginalSha256": "71460e4d58f2f08d1145bb6793ade8b6a90fa9ffe71ac5f5015b9b3d551d0ac6",
+    "protractorOriginalSha256": "fc4459393c731cb93eb71fc586ac07acc277e3dcec6ab8946caf76424a8a8d27",
+    "previewOriginalSha256": "8902025f45cce8befd8a66db304c1a6c16752d90cb165ec6a9913ca70eb0a92b",
+    "observedApp": "Ruler follows actual cable ends and displays sane components. Protractor displays 25.0° between horizontal and cable. SVG preview shows fixed pulley, cable, hull and same-frame decomposed velocities; downloaded markup matches preview labels.",
+    "browserErrors": 0,
+    "externalRequests": 0
+  },
+  "remaining": "Check stock generated Story (it may be available by host even without model special deck); this is not strict or a printer-device claim.",
+  "promotion": false
+}

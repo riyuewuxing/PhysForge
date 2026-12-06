@@ -1,0 +1,50 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "wave-2d-ripple-fdtd",
+  "preset": "fdtd-double-slit-interference",
+  "source": "4994d8753d0058bf8910e7621f34b7050a1973d8",
+  "canonPreimage": "56bc1559b7797e4cc588d99f1ca08f4082ab3e3e",
+  "evidence": [
+    {
+      "run": 47462678856,
+      "id": 15908286899,
+      "scope": "actual receiver start, true Story layout and late finite windows; not whole-field steady amplitude",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47462678856/artifacts/15908286899"
+    },
+    {
+      "run": 47463316776,
+      "id": 15907928024,
+      "scope": "authentic offline origin 30→32 gap applied, Step, finite receiver at 10.2458 s, Reset and 0 HTTP",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47463316776/artifacts/15907928024"
+    },
+    {
+      "run": 47463538794,
+      "id": 15908212366,
+      "scope": "actual backed compact signed scale endpoints 14px and 9.64px to the ramp",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47463538794/artifacts/15908212366"
+    },
+    {
+      "run": 47463896439,
+      "id": 15908123624,
+      "scope": "60 actual unique original frames, true layer and UHD typography, 52 aligned changing finite-screen states",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47463896439/artifacts/15908123624"
+    },
+    {
+      "run": 47464138905,
+      "id": 15908533426,
+      "scope": "exact true signed slit labels and separation printed away from physical contour",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47464138905/artifacts/15908533426"
+    }
+  ],
+  "scope": "Only the measured finite receiver double-slit lesson; no steady absolute amplitude, energy flux, neighbor, physical-projector, BYOK or global L3 claim.",
+  "checks": {
+    "A": "Actual C=.083 (<1/√2), measured cell apertures width5/separation30, true finite arrival and after-threshold sampling, actual center peak stays j75. Independent reference distinguishes y1=1.961m ideal point source and 1.833m paraxial from measured finite-aperture lobes approximately −1.75/+1.80m.",
+    "B": "Real stock generated first Story before/after onset. 1024 measured profile positive separation from formula 119.16 CSSpx, dock 133.67 and HUD 52.92. Native 3840 20px grid and 22px scale.",
+    "C": "Physically correct approximation in title; finite squared-displacement estimator, not flux; native 14px signed labels each 9.64px clear of color. Print 118 profile points; actual slits +.75/−.75m annotated above true contours, root visually checked.",
+    "D": "60 unique native Chromium CDP frame files, 52 true changes 10.1958→11.2792 s, >2 source periods after onset. Measured positive/negative instantaneous displacement, no static output masquerading as animation.",
+    "E": "In all 52 genuine active samples Canvas/workbench meter/actual chart clocks agree exactly. Current real layer off/restore does not modify physical state.",
+    "F": "Actual late normalized pair shape 1.33% apart but absolute relative L2 difference 89.3%; measured averages at the real times, not whole-field convergence. Machine-readable raw-index analysis retained.",
+    "G": "Native web control 30→32 changes actual aperture cell separation and resets accumulator; trusted offline selection/Step/finite motion/Reset with no HTTP. True SVG measurement topology, no fake raster in print."
+  },
+  "strictAfter": 126
+}

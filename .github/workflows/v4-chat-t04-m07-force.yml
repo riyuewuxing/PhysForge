@@ -1,0 +1,67 @@
+name: V4 Chat Turn 4 M07 focused force ownership
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  force:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [turntable-friction-flip, turntable-breakout, conical-pendulum-steady, turntable-a-dominant, turntable-balanced, conical-pendulum-rest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c219b5065df55c6ad3aa83cd2c74e9dcd2dba9ea
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify source equivalence with pinned product candidate
+        run: |
+          git diff --name-only 048efd72bb2c034e29bb20f616d1c2828fcc1645 HEAD | while IFS= read -r p; do
+            case "$p" in scripts/requalification-chat-hydrogen-m07.mjs|.github/workflows/v4-chat-t04-m03-m07.yml|scripts/requalification-chat-t04-m07-force.mjs|.github/workflows/v4-chat-t04-m07-force.yml|CHAT_SESSION_HANDOFF.md|docs/V4_CHAT_REMAINING_PROGRESS.md) ;; *) echo "Unexpected product change $p"; exit 1;; esac
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: hydrogen-m07-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47315167625
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 6
+        run: node scripts/requalification-chat-t04-m07-force.mjs "${{ matrix.preset }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-t04-m07-force-${{ matrix.preset }}
+          path: artifacts/chat-t04-m07-force/
+          if-no-files-found: warn
+          retention-days: 14

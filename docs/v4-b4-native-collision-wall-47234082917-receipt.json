@@ -1,0 +1,280 @@
+{
+  "status": "TWO_B4_COLLISION_CONTINUOUS_WALL_MOTION_CLOSED_STRICT_PENDING",
+  "strict": false,
+  "harness": "14ccf54a8073e598f887d91fbc64c970784a40c0",
+  "run": 47234082917,
+  "product": "4c8b029e9078b16e2b98f74bead632001680646f",
+  "build": 47230312704,
+  "distSha256": "0ae0d0d0f7b60cde27d7201fc906abb8826066d5040e92fe062d213cecf4277f",
+  "archives": [
+    {
+      "id": 15788541785,
+      "name": "v4-B4-native-collision-wall-motion-inelastic-collision",
+      "digest": "sha256:35ef845ea9ed39f59cc9d2c92546176fdfded1012f64b1df91cca281f38a31a2",
+      "bytes": 5035607
+    },
+    {
+      "id": 15787836640,
+      "name": "v4-B4-native-collision-wall-motion-elastic-equal-mass",
+      "digest": "sha256:ce71b3d98962fbc11d95a787761cafb0d096a1ef52c8658626e84aa997301f2e",
+      "bytes": 6062117
+    }
+  ],
+  "proof": [
+    {
+      "reportSha256": "0c4975cbcef2682327abe9f33ddcdaed3128323a71f5ed78a43656a733cbecab",
+      "preset": "elastic-equal-mass",
+      "verdict": {
+        "clip": {
+          "zero": {
+            "frames": 2,
+            "firstPts": 0,
+            "centers": [
+              270.5,
+              540
+            ]
+          },
+          "totalFrames": 535,
+          "movingCount": 531,
+          "changedFrames": 529,
+          "movingPtsS": 8.824,
+          "maxMovingPtsGapS": 0.028000000000000025,
+          "transfer": {
+            "index": 87,
+            "pts": 2.124
+          },
+          "right": {
+            "index": 218,
+            "pts": 4.31,
+            "x2": 854
+          },
+          "left": {
+            "index": 509,
+            "pts": 9.166,
+            "x1": 89.5
+          },
+          "last": {
+            "pts": 9.567,
+            "centers": [
+              147.5,
+              538.5
+            ]
+          }
+        },
+        "frameTraceSamples": 533,
+        "largestPaintGapS": 0.016666666666666663,
+        "firstTransferS": [
+          0.720833333333332,
+          0.733333333333332
+        ],
+        "rightWallS": [
+          1.8041666666666616,
+          1.812499999999995
+        ],
+        "finalPhysicalS": 4.437500000000068,
+        "continuation": {
+          "returnTransferS": [
+            2.8875000000000384,
+            2.895833333333372
+          ],
+          "leftBall1S": [
+            4.229166666666747,
+            4.23750000000008
+          ]
+        },
+        "bounds": "Observed same-canvas brackets and independently decoded component motion; not exact contact time, F/B/strict sign-off, native hover or external hardware proof."
+      },
+      "prefixOriginalBytes": 6259,
+      "files": [
+        [
+          "elastic-equal-mass--zero-native-same-recorder-prefix.webm",
+          "ce9b73efbde42d9c4a24d8f0a4972d3b07df914af13ce8753a6333ad0154d1be",
+          6259
+        ],
+        [
+          "elastic-equal-mass--trace.json",
+          "fe58a1c872edd82d9f0a63442d3125f67fc179c8460203d2bd39720707ab52bf",
+          1592091
+        ],
+        [
+          "elastic-equal-mass--paused-zero.png",
+          "0352db14c99c717ad0c048e3e7b099a8243eeb143c671c682ce049003c3303c6",
+          431022
+        ],
+        [
+          "elastic-equal-mass--first-moving-paint.png",
+          "54c5e098257cb6519ffca606980afe2a5a3d5b65a7ba34e9a7fe9d1ad4726007",
+          431017
+        ],
+        [
+          "elastic-equal-mass--first-visible-transfer.png",
+          "da88b29c34096f4ad427c5d2cbd1adfb4e17a2feae8ec58aeda3b8406f6cd150",
+          432039
+        ],
+        [
+          "elastic-equal-mass--right-inbound.png",
+          "f518bac3c118c1dbe498cf76c90ad8a6d27728cdcdd5f8007b39b04749ffaf12",
+          431613
+        ],
+        [
+          "elastic-equal-mass--right-first-response.png",
+          "a4adcf7c90cb36e73a0e5aa8d2b1031835cca7d5bd1f8f37fdd1fd6984524f63",
+          431876
+        ],
+        [
+          "elastic-equal-mass--right-after-response.png",
+          "dc9c473c5d04b0af2122bf0742ecb5be133b4ea28575322989b1a0e180956f26",
+          431787
+        ],
+        [
+          "elastic-equal-mass--elastic-return-transfer.png",
+          "8be5ebea86cd842f2fdaf51e0e4291cbf5dbcfd0aba4492b00273ff4c0afe96f",
+          432018
+        ],
+        [
+          "elastic-equal-mass--left-inbound.png",
+          "29d1264adb83d4a749d894cb8ab26f0529752f28bc58e777def4385028aafdc7",
+          430837
+        ],
+        [
+          "elastic-equal-mass--left-first-response.png",
+          "49bab9beeed318d2883f7811e6f53ea57a312acb69ba92028e2ba48a89bbb45e",
+          430946
+        ],
+        [
+          "elastic-equal-mass--left-after-response.png",
+          "cbbcb3e38cde6013c2cc9d299d813da712176cefd4aac5e8321f38275514196f",
+          430540
+        ],
+        [
+          "elastic-equal-mass--native-live-canvas.webm",
+          "654f5b86408fc5eee257c84492c1d6e2c3f056a9a93208a6ef389429397d58fd",
+          1896254
+        ]
+      ],
+      "manualDecodedPts": [
+        4.08,
+        4.3,
+        4.57,
+        9.18
+      ]
+    },
+    {
+      "reportSha256": "8221d00d10590beefed67b6f0580459f48f80edb2c3ec5402b3348f9e46ddcd5",
+      "preset": "inelastic-collision",
+      "verdict": {
+        "clip": {
+          "zero": {
+            "frames": 2,
+            "firstPts": 0,
+            "centers": [
+              270.5,
+              538.5
+            ]
+          },
+          "totalFrames": 502,
+          "movingCount": 474,
+          "changedFrames": 450,
+          "movingPtsS": 7.861,
+          "maxMovingPtsGapS": 0.02299999999999991,
+          "transfer": {
+            "index": 87,
+            "pts": 1.958
+          },
+          "right": {
+            "index": 473,
+            "pts": 8.397,
+            "x2": 851.5
+          },
+          "left": null,
+          "last": {
+            "pts": 8.851,
+            "centers": [
+              797.5,
+              853.5
+            ]
+          }
+        },
+        "frameTraceSamples": 500,
+        "largestPaintGapS": 0.016666666666666663,
+        "firstTransferS": [
+          0.7291666666666653,
+          0.7374999999999986
+        ],
+        "rightWallS": [
+          3.954166666666758,
+          3.962500000000092
+        ],
+        "finalPhysicalS": 4.162500000000084,
+        "continuation": {
+          "settleS": [
+            3.995833333333427,
+            4.145833333333418
+          ],
+          "note": "Instantaneous restitution and observed post-wall near-zero velocities, not a permanent weld"
+        },
+        "bounds": "Observed same-canvas brackets and independently decoded component motion; not exact contact time, F/B/strict sign-off, native hover or external hardware proof."
+      },
+      "prefixOriginalBytes": 6258,
+      "files": [
+        [
+          "inelastic-collision--zero-native-same-recorder-prefix.webm",
+          "245a4c850c1870d874d33ae569a0bd6c40eea7150291e034abb3cbb35eff9501",
+          6258
+        ],
+        [
+          "inelastic-collision--trace.json",
+          "69fabe0b312241bcfe23a81a01a0ff4becd409cd15c4067c6511fd0ae8eb2243",
+          1487972
+        ],
+        [
+          "inelastic-collision--paused-zero.png",
+          "d5eabc39d571169f2ab9092ce741c29547054b8315d1eb728a8c6dc412cd2e3e",
+          431219
+        ],
+        [
+          "inelastic-collision--first-moving-paint.png",
+          "67926da74e2cb8d8640a100e9992f3843d33a0b1f63ac0a71057f28701e91258",
+          431194
+        ],
+        [
+          "inelastic-collision--first-visible-transfer.png",
+          "e149483bdab4bb0075f17e3af26fb21ae29f21c4c2f351e7ce2b514c2451957e",
+          432202
+        ],
+        [
+          "inelastic-collision--right-inbound.png",
+          "94a6054063dc2e24197576f51510b282e9fa7d29fe3df7ff65b3c22cf12f1eea",
+          431371
+        ],
+        [
+          "inelastic-collision--right-first-response.png",
+          "c4ba2cbd675ecd8a62414c51b7ff96db937d23c799fc2a3568c829d264a1171d",
+          431147
+        ],
+        [
+          "inelastic-collision--right-after-response.png",
+          "d108962c4db9671203d8783b0355575102cb44a2305e21333548b948b3f627cc",
+          431340
+        ],
+        [
+          "inelastic-collision--zero-restitution-settle.png",
+          "d108962c4db9671203d8783b0355575102cb44a2305e21333548b948b3f627cc",
+          431340
+        ],
+        [
+          "inelastic-collision--native-live-canvas.webm",
+          "f85a5991d0ad3785510090fcdc63b6058340a094ca62f0d179f9abe27265a58a",
+          2025331
+        ]
+      ],
+      "manualDecodedPts": [
+        8.03,
+        8.37,
+        8.55,
+        8.82
+      ]
+    }
+  ],
+  "manual": "ZIP CRC/SHA and each report member SHA/size verified, full WebMs begin with byte-identical same-recorder zero prefix, independent FFprobe 944×582 VP8 535/502 actual frames and independent FFmpeg raster decode sampled at eight PTS. Elastic native observed right rebound, later return transfer and physical first ball's left response. e0 native observed wall response near stop through observed interval, not a permanent weld. Scope is continuous actual Canvas; no new hover, full typography, parameter edit, all views or external hardware claim."
+}

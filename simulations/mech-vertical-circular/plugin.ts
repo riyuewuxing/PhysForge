@@ -1,8 +1,10 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { verticalCircularStoryDecks } from './storyDecks.js';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { verticalDiagram,verticalForceVectors,verticalInitialView,fitVerticalViewport,verticalBoundsFit,type VerticalRole } from './diagram.js';
 import { flightSegmentBox,placeFlightContext,type FlightBox } from './flightContext.js';
+import { placeReleaseInset,releaseInsetGeometry } from './releaseInset.js';
+import { verticalVelocityGlyph } from './velocityGlyph.js';
 import { verticalCircularPresets } from './presets.js';
 import {
   checkInvariants,
@@ -140,6 +142,164 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
     }
   }
 ];
+function renderVerticalCanvas(ctx:CanvasRenderingContext2D,s:VerticalCircularState,p:VerticalCircularParams,vp:Viewport,layers:ReadonlySet<string>,autoFbd=false,components=false){
+    const d=verticalDiagram(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
+    const forceItems=autoFbd?verticalForceVectors(s,p):[];
+    const maxForce=Math.max(1e-24,...forceItems.map(f=>Math.hypot(f.force.x,f.force.y)));
+    const palette:Record<VerticalRole,string>=paper?{track:'#334155',contact:'#0369a1',free:'#92400e',velocity:'#166534',guide:'#64748b',event:'#9d174d',ball:'#be185d',gravity:'#92400e',reaction:'#075985',ink:'#0f172a'}:{track:'#cbd5e1',contact:'#38bdf8',free:'#fbbf24',velocity:'#4ade80',guide:'#94a3b8',event:'#fbbf24',ball:'#f472b6',gravity:'#fbbf24',reaction:'#38bdf8',ink:'#e2e8f0'};
+    const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720)),fontPx=Math.round(15*mark);
+    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string;height:number}>=[];
+    const physicalObstacles:FlightBox[]=[...(vp.hostLabelObstacles??[])];
+    // Only visible short sections of physical strokes reserve label space.
+    // Segment boxes avoid treating an entire diagonal as a solid rectangle.
+    const reserve=(a:{x:number;y:number},b:{x:number;y:number},pad:number)=>{
+      const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/14));
+      for(let i=0;i<n;i++){
+        const q={x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n};
+        const r={x:a.x+(b.x-a.x)*(i+1)/n,y:a.y+(b.y-a.y)*(i+1)/n};
+        const box=flightSegmentBox(q,r,pad);
+        if(box.x+box.width/2>=0&&box.x-box.width/2<=vp.width&&box.y+box.height/2>=0&&box.y-box.height/2<=vp.height)physicalObstacles.push(box);
+      }
+    };
+    for(const [i,{primitive:q,role,layer}] of d.items.entries()){
+      if(layer!=='always'&&!layers.has(layer)&&!(layer==='forces'&&autoFbd))continue;
+      const color=palette[role];ctx.save();ctx.fillStyle=color;ctx.strokeStyle=color;
+      ctx.lineWidth=(role==='track'?3.5:role==='contact'||role==='free'?2.5:1.9)*mark;
+      if(q.kind==='line'||q.kind==='arrow'){
+        let a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
+        const velocity=q.kind==='arrow'&&role==='velocity'?verticalVelocityGlyph(a,b,Math.max(5*mark,m.len(.047*Math.max(.4,p.radius))),mark):null;
+        if(q.kind==='arrow'&&role==='velocity'&&!velocity){ctx.restore();continue;}
+        if(velocity){a=velocity.start;b=velocity.end;}
+        const force=autoFbd&&layer==='forces'&&q.kind==='arrow'?forceItems.find(f=>f.label===q.label):undefined;
+        if(force){
+          // Both force toggles share this single physical arrow. Display scale
+          // is common to all force vectors and deliberately independent of v.
+          const k=Math.min(78*mark,Math.max(28*mark,.55*m.len(p.radius)))/maxForce;
+          b={x:a.x+k*force.force.x,y:a.y-k*force.force.y};
+          if(components&&Math.abs(b.x-a.x)>8&&Math.abs(b.y-a.y)>8){
+            ctx.save();ctx.strokeStyle=palette.guide;ctx.lineWidth=mark;ctx.setLineDash([4,4]);ctx.beginPath();
+            ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,a.y);ctx.lineTo(b.x,b.y);ctx.moveTo(a.x,a.y);ctx.lineTo(a.x,b.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
+            reserve(a,{x:b.x,y:a.y},3*mark);reserve({x:b.x,y:a.y},b,3*mark);
+            reserve(a,{x:a.x,y:b.y},3*mark);reserve({x:a.x,y:b.y},b,3*mark);
+          }
+        }
+        const dash=velocity?.directionOnly?[5*mark,3*mark]:q.dashed?[5,5]:[];
+        // A small contrast keyline distinguishes a tangent velocity from
+        // the coincident track/trail, without changing its direction/scale.
+        if(velocity){
+          ctx.save();ctx.strokeStyle=paper?'#ffffff':'#101827';ctx.lineWidth=5*mark;
+          ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.restore();
+          ctx.lineWidth=2.5*mark;
+        }
+        ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+        reserve(a,b,(q.kind==='arrow'?5:3)*mark);
+        if(q.kind==='arrow'){
+          const ang=Math.atan2(b.y-a.y,b.x-a.x),length=Math.hypot(b.x-a.x,b.y-a.y);
+          const tip=Math.min(10*mark,.45*length);
+          if(length>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-tip*Math.cos(ang-.4),b.y-tip*Math.sin(ang-.4));ctx.lineTo(b.x-tip*Math.cos(ang+.4),b.y-tip*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
+          if(q.label){const mag=force?(force.label==='Fᵣ'?s.normalForceN:Math.hypot(force.force.x,force.force.y)):0;const label=force?`${q.label} = ${Math.abs(mag)>=.01?mag.toFixed(2):mag.toExponential(2)} N`:velocity?.label??q.label;
+            labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*20*mark,y:(a.y+b.y)/2-Math.cos(ang)*20*mark,text:label,color,font:`bold ${fontPx}px sans-serif`,height:fontPx+9*mark});}
+        }
+      }else if(q.kind==='arc'||q.kind==='circle'){
+        const c=m.toScreen(q.cx,q.cy),r=m.len(q.r);
+        ctx.setLineDash(q.dashed?[5,5]:[]);
+        const start=q.kind==='arc'?-q.startAngle:0,end=q.kind==='arc'?-q.endAngle:2*Math.PI;
+        // A point mass has no physical radius; this is a legible display mark.
+        const drawR=q.kind==='circle'&&q.fill?Math.max((role==='ball'?5:3)*mark,r):r;
+        ctx.beginPath();ctx.arc(c.x,c.y,drawR,start,end,q.kind==='arc');
+        // The outer convex dome is a solid support, not an inner track or
+        // a second trajectory. Fill only the interior of its existing arc;
+        // the physical contact radius and all subsequent strokes stay exact.
+        if(q.kind==='arc'&&role==='track'&&p.trackMode==='outer-dome'&&drawR>0){
+          const surface=ctx.createLinearGradient(c.x,c.y-drawR,c.x,c.y);
+          surface.addColorStop(0,paper?'#d9e4ec':'#35485b');
+          surface.addColorStop(1,paper?'#f2f5f8':'#18222e');
+          ctx.fillStyle=surface;ctx.fill();ctx.fillStyle=color;
+        }
+        if(q.kind==='circle'&&q.fill){
+          physicalObstacles.push({...c,width:2*drawR+6*mark,height:2*drawR+6*mark});
+          if(role==='ball'&&!paper){ctx.shadowBlur=11;ctx.shadowColor=color;}ctx.fill();
+        }else{
+          ctx.stroke();
+          const segments=Math.max(8,Math.ceil(Math.abs(end-start)*r/18));
+          // Bounds and collision checks concern only the visible curve, not
+          // its empty interior. Limit the work on an extreme manual zoom.
+          const n=Math.min(256,segments);
+          for(let j=0;j<n;j++){
+            const a=start+(end-start)*j/n,b=start+(end-start)*(j+1)/n;
+            const x={x:c.x+r*Math.cos(a),y:c.y+r*Math.sin(a)},y={x:c.x+r*Math.cos(b),y:c.y+r*Math.sin(b)};
+            const box=flightSegmentBox(x,y,3*mark);
+            if(box.x+box.width/2>=0&&box.x-box.width/2<=vp.width&&box.y+box.height/2>=0&&box.y-box.height/2<=vp.height)physicalObstacles.push(box);
+          }
+        }
+      }else if(q.kind==='trajectory'){
+        ctx.setLineDash(q.dashed?[7,5]:[]);ctx.beginPath();q.points.forEach((pt,j)=>{const c=m.toScreen(pt.x,pt.y);if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.stroke();
+      }else if(q.kind==='text'){
+        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:`${fontPx}px sans-serif`,height:fontPx+9*mark});
+      }
+      ctx.restore();
+    }
+    const visibleLabels=labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height);
+    resolveAndDrawLabels(ctx,visibleLabels,vp.width,vp.height,physicalObstacles);
+    // Keep the optional local-view hint out of physical strokes and ordinary labels.
+    if(s.derailed&&s.release){
+      const ball=m.toScreen(s.x,s.y),release=m.toScreen(s.release.x,s.release.y);
+      const outside=release.x<0||release.x>vp.width||release.y<0||release.y>vp.height;
+      const zoom=layers.has('track')&&(outside||m.len(p.radius)<55);
+      if(zoom||(outside&&ball.x>=0&&ball.x<=vp.width&&ball.y>=0&&ball.y<=vp.height)){
+        ctx.save();
+        const obstacles:FlightBox[]=[...physicalObstacles,...resolveLabelBoxes(visibleLabels,(text,font)=>{
+          ctx.font=font??'600 13px system-ui, sans-serif';return ctx.measureText(text).width;
+        },vp.width,vp.height,physicalObstacles).map(q=>({...q,width:q.width+8,height:q.height+8}))];
+        for(const {primitive:q,layer} of d.items){
+          if(layer!=='always'&&!layers.has(layer)&&!(layer==='forces'&&autoFbd))continue;
+          if(q.kind==='line'||q.kind==='arrow'){
+            obstacles.push(flightSegmentBox(m.toScreen(q.x1,q.y1),m.toScreen(q.x2,q.y2),q.kind==='arrow'?12:5));
+          }else if(q.kind==='trajectory'){
+            for(let i=1;i<q.points.length;i++){
+              const a=q.points[i-1]!,b=q.points[i]!;
+              obstacles.push(flightSegmentBox(m.toScreen(a.x,a.y),m.toScreen(b.x,b.y),5));
+            }
+          }else if(q.kind==='circle'||q.kind==='arc'){
+            const c=m.toScreen(q.cx,q.cy),r=Math.max(3,m.len(q.r))+6;
+            obstacles.push({...c,width:2*r,height:2*r});
+          }
+        }
+        const inset=zoom?placeReleaseInset(vp,{width:194,height:144},obstacles):null;
+        if(inset){
+          const {x,y,width:w,height:h}=inset;
+          ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,7);
+          ctx.fillStyle=paper?'#f1f5f9':'#172233';ctx.fill();
+          ctx.lineWidth=1;ctx.strokeStyle=paper?'#94a3b8':'#475569';ctx.stroke();
+          ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=palette.ink;
+          ctx.font='600 14px sans-serif';ctx.fillText('脱轨点局部放大',x,y-53);
+          ctx.font='12px sans-serif';ctx.fillText('仅示事件邻域 · 非主图比例',x,y+52);
+          const {track,tangent}=releaseInsetGeometry(s.release,p.trackMode==='outer-dome');
+          const cy=y-1,r=46;
+          ctx.strokeStyle=palette.track;ctx.lineWidth=3;ctx.beginPath();
+          track.forEach((point,i)=>{const u=x+r*point.x,v=cy+r*point.y;if(i===0)ctx.moveTo(u,v);else ctx.lineTo(u,v);});ctx.stroke();
+          if(tangent&&layers.has('construction')){
+            const ex=x+tangent.x*31,ey=cy+tangent.y*31,a=Math.atan2(tangent.y,tangent.x);
+            ctx.strokeStyle=palette.velocity;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,cy);ctx.lineTo(ex,ey);
+            for(const delta of [-.48,.48]){ctx.moveTo(ex,ey);ctx.lineTo(ex-8*Math.cos(a+delta),ey-8*Math.sin(a+delta));}
+            ctx.stroke();
+          }
+          ctx.strokeStyle=palette.event;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,cy,5,0,2*Math.PI);ctx.stroke();
+        }
+        const text='局部视野：脱轨点在画面外';
+        ctx.font='600 13px sans-serif';
+        const box=!inset&&outside?placeFlightContext(ball,Math.ceil(ctx.measureText(text).width)+16,24,vp,obstacles):null;
+        if(box){
+          ctx.beginPath();ctx.roundRect(box.x-box.width/2,box.y-box.height/2,box.width,box.height,5);
+          ctx.fillStyle=paper?'#f1f5f9':'#172233';ctx.fill();
+          ctx.strokeStyle=paper?'#94a3b8':'#475569';ctx.lineWidth=1;ctx.stroke();
+          ctx.fillStyle=palette.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,box.x,box.y);
+        }
+        ctx.restore();
+      }
+    }
+  }
+
 export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
   VerticalCircularParams,
   VerticalCircularState
@@ -214,73 +374,7 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
       ? 'N=m(g\\cos\\theta-v^2/R)' : params.trackMode==='light-rod'?'F_r=m(v^2/R-g\\cos\\theta)':'N=m(v^2/R-g\\cos\\theta)',
     substitutedLatex: `\\begin{aligned}v&=${Math.hypot(state.vx, state.vy).toFixed(3)}\\text{ m/s}\\\\${params.trackMode === 'light-rod' ? 'F_r' : 'N'}&=${(state.derailed ? 0 : state.normalForceN).toFixed(3)}\\text{ N}\\end{aligned}`
   }],
-  renderCanvas:(ctx,s,p,vp,layers)=>{
-    const d=verticalDiagram(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
-    const palette:Record<VerticalRole,string>=paper?{track:'#334155',contact:'#0369a1',free:'#92400e',velocity:'#166534',guide:'#64748b',event:'#9d174d',ball:'#be185d',gravity:'#92400e',reaction:'#075985',ink:'#0f172a'}:{track:'#cbd5e1',contact:'#38bdf8',free:'#fbbf24',velocity:'#4ade80',guide:'#94a3b8',event:'#fbbf24',ball:'#f472b6',gravity:'#fbbf24',reaction:'#38bdf8',ink:'#e2e8f0'};
-    const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
-    for(const [i,{primitive:q,role,layer}] of d.items.entries()){
-      if(layer!=='always'&&!layers.has(layer))continue;
-      const color=palette[role];ctx.save();ctx.fillStyle=color;ctx.strokeStyle=color;
-      ctx.lineWidth=role==='track'?3.5:role==='contact'||role==='free'?2.5:1.7;
-      if(q.kind==='line'||q.kind==='arrow'){
-        const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
-        ctx.setLineDash(q.dashed?[5,5]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
-        if(q.kind==='arrow'){
-          const ang=Math.atan2(b.y-a.y,b.x-a.x);
-          if(Math.hypot(b.x-a.x,b.y-a.y)>2){ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-9*Math.cos(ang-.4),b.y-9*Math.sin(ang-.4));ctx.lineTo(b.x-9*Math.cos(ang+.4),b.y-9*Math.sin(ang+.4));ctx.closePath();ctx.fill();}
-          if(q.label)labels.push({id:'arrow-'+i,x:(a.x+b.x)/2+Math.sin(ang)*15,y:(a.y+b.y)/2-Math.cos(ang)*15,text:q.label,color,font:'bold 13px sans-serif'});
-        }
-      }else if(q.kind==='arc'||q.kind==='circle'){
-        const c=m.toScreen(q.cx,q.cy),r=m.len(q.r);
-        ctx.setLineDash(q.dashed?[5,5]:[]);
-        ctx.beginPath();ctx.arc(c.x,c.y,q.kind==='circle'&&q.fill?Math.max(3,r):r,q.kind==='arc'?-q.startAngle:0,q.kind==='arc'?-q.endAngle:2*Math.PI,q.kind==='arc');
-        if(q.kind==='circle'&&q.fill){if(role==='ball'&&!paper){ctx.shadowBlur=11;ctx.shadowColor=color;}ctx.fill();}
-        else ctx.stroke();
-      }else if(q.kind==='trajectory'){
-        ctx.setLineDash(q.dashed?[7,5]:[]);ctx.beginPath();q.points.forEach((pt,j)=>{const c=m.toScreen(pt.x,pt.y);if(j===0)ctx.moveTo(c.x,c.y);else ctx.lineTo(c.x,c.y);});ctx.stroke();
-      }else if(q.kind==='text'){
-        const c=m.toScreen(q.x,q.y);labels.push({id:'text-'+i,x:c.x,y:c.y,text:q.text,color,font:'13px sans-serif'});
-      }
-      ctx.restore();
-    }
-    const visibleLabels=labels.filter(l=>l.x>=0&&l.x<=vp.width&&l.y>=0&&l.y<=vp.height);
-    resolveAndDrawLabels(ctx,visibleLabels,vp.width,vp.height);
-    // Keep the optional local-view hint out of physical strokes and ordinary labels.
-    if(s.derailed&&s.release){
-      const ball=m.toScreen(s.x,s.y),release=m.toScreen(s.release.x,s.release.y);
-      if(ball.x>=0&&ball.x<=vp.width&&ball.y>=0&&ball.y<=vp.height&&
-        (release.x<0||release.x>vp.width||release.y<0||release.y>vp.height)){
-        ctx.save();
-        const obstacles:FlightBox[]=resolveLabelBoxes(visibleLabels,(text,font)=>{
-          ctx.font=font??'600 13px system-ui, sans-serif';return ctx.measureText(text).width;
-        },vp.width,vp.height).map(q=>({...q,width:q.width+8,height:q.height+8}));
-        for(const {primitive:q,layer} of d.items){
-          if(layer!=='always'&&!layers.has(layer))continue;
-          if(q.kind==='line'||q.kind==='arrow'){
-            obstacles.push(flightSegmentBox(m.toScreen(q.x1,q.y1),m.toScreen(q.x2,q.y2),q.kind==='arrow'?12:5));
-          }else if(q.kind==='trajectory'){
-            for(let i=1;i<q.points.length;i++){
-              const a=q.points[i-1]!,b=q.points[i]!;
-              obstacles.push(flightSegmentBox(m.toScreen(a.x,a.y),m.toScreen(b.x,b.y),5));
-            }
-          }else if(q.kind==='circle'||q.kind==='arc'){
-            const c=m.toScreen(q.cx,q.cy),r=Math.max(3,m.len(q.r))+6;
-            obstacles.push({...c,width:2*r,height:2*r});
-          }
-        }
-        const text='局部视野：脱轨点在画面外';
-        ctx.font='600 13px sans-serif';
-        const box=placeFlightContext(ball,Math.ceil(ctx.measureText(text).width)+16,24,vp,obstacles);
-        if(box){
-          ctx.beginPath();ctx.roundRect(box.x-box.width/2,box.y-box.height/2,box.width,box.height,5);
-          ctx.fillStyle=paper?'#f1f5f9':'#172233';ctx.fill();
-          ctx.strokeStyle=paper?'#94a3b8':'#475569';ctx.lineWidth=1;ctx.stroke();
-          ctx.fillStyle=palette.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,box.x,box.y);
-        }
-        ctx.restore();
-      }
-    }
-  }
-}), { storyDecks: verticalCircularStoryDecks, liveFormulas,fitVerticalViewport,verticalBoundsFit });
+  renderCanvas:(ctx,s,p,vp,layers)=>renderVerticalCanvas(ctx,s,p,vp,layers)
+}), { storyDecks: verticalCircularStoryDecks, liveFormulas,fitVerticalViewport,verticalBoundsFit,renderVerticalCanvas });
 
 export default mechVerticalCircularPlugin;

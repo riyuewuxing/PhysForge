@@ -1,0 +1,104 @@
+{
+  "decision": "PASS_B4_SCOPED_STANDALONE_VISIBLE_OPERATION_PLUS_20_ONLY",
+  "product": "ea419bd9f560bd5e0c74346b976f0102e67b4156",
+  "exactSourceBlobs": [
+    {
+      "path": "apps/singlefile-exporter/b4-standalone-han.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ceea1e61ec3a62c33c1ff4682a1ce5e9d742f3dd"
+    },
+    {
+      "path": "apps/singlefile-exporter/scripts/generate-b4-standalone-han.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "812a698f4462d74c26dd6adaf9594c2bbe36eafb"
+    },
+    {
+      "path": "apps/singlefile-exporter/typography/b4-standalone-han.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "213374eff7bc4584efa52e00644c63f1fb793a8e"
+    },
+    {
+      "path": "apps/singlefile-exporter/typography/b4-standalone-han.woff2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a55c80eddf0e9e4aad7962ff843f7360afc531f"
+    },
+    {
+      "path": "scripts/b4-standalone-visible-operation.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fd1f9c6135fb7c5e9c449a813eae858c95730e3"
+    }
+  ],
+  "archiveChain": {
+    "packaging": {
+      "run": 47267883705,
+      "artifact": 15809714013,
+      "sha256": "3073b5559d34b1704267cc5184daf36b5746f64331eda6a1862a268754f95154",
+      "bytes": 2237148,
+      "scope": "Actual one export, plus already-measured passed operations within native mixed-status R1."
+    },
+    "rasterAndSpringGravity": {
+      "run": 47269074603,
+      "artifact": 15810023117,
+      "sha256": "26c695efbf3f03b06bb5b30f3ca69bcd8c6edcf117683c52439f5af2d6bd883f",
+      "bytes": 2800900,
+      "crcFiles": 24,
+      "successScopedRaster": 7,
+      "actualSpringGravityHanGlyphs": 5,
+      "limitation": "Prior case caption CDP selectors failed before font call; preserved as original HOLD, not retroactively a full PASS."
+    },
+    "liveSixCaptionCompletion": {
+      "run": 47269767303,
+      "artifact": 15810411836,
+      "workflow": "a26214282bb556511783f2d5cb85cc3d2055bd75",
+      "sha256": "551c28c1a275aacb90b12af69a11e5fa3a4273ebf1b7ec454caef57ac347f196",
+      "bytes": 2928595,
+      "crcFiles": 33,
+      "receiptSha256": "6f224efb245d3ae1a22af13ba0e0ad29b8fc66635c4482a3a9af9498cef5fa55",
+      "reportSha256": "5dff925688738f047e103b101e5de1595c3aa5de83406d357d9278a533314b6e"
+    }
+  },
+  "package": {
+    "bytes": 2493107,
+    "gzipBytes": 1506366,
+    "belowExclusive2500000MoreBytesAllowed": 6892,
+    "htmlSha256": "4e0beeb96624a61a34ee4b1b73fc17b954ca9a99fbc0d4ee42f472e4eabffba3",
+    "fontBytes": 55360,
+    "fontGlyphCoverage": 178,
+    "newScopedGlyphs": 20,
+    "fontSha256": "b6836149ca97c136a522d8b5c175483ecc69bfff9c55a5555664eebe4ae784c1",
+    "unchanged": "Prior retained outlines/metrics/hints, full OFL, all HTML bytes outside scoped face/markers, KaTeX and Rapier assets."
+  },
+  "nativeR3": {
+    "scope": "Six selected paused t=0 file:// Chromium 1280×720 no system Han; six direct author text nodes each 8/8 attributed to specific embedded custom WOFF face, original PNGs, bounds and measured pixels.",
+    "freshNativeOriginals": 6,
+    "scoredLiveGlyphs": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "eachScenarioForegroundPixels": 606,
+    "otherFileReads": 0,
+    "appHttpAttempts": 0,
+    "pageErrors": 0,
+    "deniedBackgroundConnects": 1,
+    "scopedSpringGravityR2NotReplayed": true,
+    "rootVisual": "Root inspected exact Atwood and Spring original device pages. Right-panel scenario caption/subset is visibly readable. Outside scope incomplete Han in formula headings and plot labels remains visible."
+  },
+  "excluded": [
+    "native system popup",
+    "formula headings and plot-channel labels",
+    "under-fold controls and other viewports",
+    "other models",
+    "physics/body/motion replay",
+    "physical hardware and release or formal V4 strict qualification"
+  ],
+  "ledgerCountsChanged": false
+}

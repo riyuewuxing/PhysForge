@@ -1,0 +1,42 @@
+{
+  "status": "ACTUAL_SINGLEFILE_ISOLATION_RESTORED",
+  "comparison": {
+    "oldRun": 47465061942,
+    "candidate": "8571da72187a832e2b07365cf21703602c2eca48",
+    "newRun": 47466004244,
+    "actualArtifact": 15909446517,
+    "sha256": "41caa83a84d536f22db38a8ffcc0cda3a7409e6e81bb9d388e068b3dc256804d"
+  },
+  "fault": "The shared precision helper stored an unrelated model ID string inside otherwise isolated wave exports. The current enforced bundle audit refused the two W02 exports. No claim that a second engine or private contents were in a valid file.",
+  "repair": "Provide the established host type/scope flag to the numeric helper, with no unrelated model ID constant retained in standalone HTML. Keep existing blocked-model audit unchanged and do not broaden it.",
+  "realFile": [
+    {
+      "preset": "fdtd-obstacle-shadow-bend",
+      "sha": "7c4c2188755a61895c610a6ae8188690b9a3e0b244e226da887c616e5b2c57f9",
+      "from": 5,
+      "to": 6,
+      "step": 0.016666666666666666,
+      "realOfflineRequests": 0,
+      "exactReset": true
+    },
+    {
+      "preset": "fdtd-double-slit-fast",
+      "sha": "44c421600a6403ee668a50f24bfbf248711591c3e64db0b2669d278cec3a63aa",
+      "from": 2,
+      "to": 1.9,
+      "step": 0.016666666666666666,
+      "realOfflineRequests": 0,
+      "exactReset": true
+    },
+    {
+      "preset": "spring-zero-tangent",
+      "sha": "1d2516604fe7de5ad492ccaf5c26c9c5a9b789d764ad8d52734c9ef43e1034c4",
+      "from": 0.98,
+      "to": 0.99,
+      "step": 0.016666666666666666,
+      "realOfflineRequests": 0,
+      "exactReset": true
+    }
+  ],
+  "strictUnchanged": 127
+}

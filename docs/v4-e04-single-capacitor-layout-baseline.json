@@ -1,0 +1,444 @@
+{
+  "source": "57b6edf0dc29cf56c4a21111fdb0cfabc56139e4",
+  "build": {
+    "source": "4c588b0dd9bb09cf697d266e0ea5c71707feca0f",
+    "run": "47139988472",
+    "indexSha256": "c82e235db2a88074d125ed95988334751e5986fc3c77f4038a7cbe164c09dc17",
+    "distSha256": "6ec87d28b4b1e10bf0f351f372024f31e59f4b1efec11102a1bd1bb7cb8bafd7",
+    "entryGzipBytes": 332135
+  },
+  "browser": "158.0.8127.88",
+  "scope": {
+    "model": "em-induction-double-rod",
+    "preset": "single-rod-capacitor",
+    "claim": "E04 canvas geometry, label-size/clip proxies, fullscreen layout and live trace only; not a full strict sign-off"
+  },
+  "status": "PASS_DIRECTED_E04_VISUAL_SAMPLE_NOT_STRICT_SIGNOFF",
+  "photos": {
+    "E04-1024x576-studio-chalkboard.png": "350df6c89ec9a12e26a61da580d00d7d0702c5a681c03d08848c8819fba140b4",
+    "E04-1024x576-fullscreen-chalkboard.png": "57de7a8cec2d3ce34de07031c645b27bd72459eaf104e61386e0299f02c44ffc",
+    "E04-1024x576-studio-projector.png": "7b19300449c3b3c28a30075639b8789946fe98c304f1646b4715f9765363384b",
+    "E04-1024x576-fullscreen-projector.png": "b2de2be62e19a346ccda47389b145d19c657fc6c9d094ac8f4882bd033c44446",
+    "E04-1920x1080-studio-chalkboard.png": "ade5857d3e5f38280a6184638ac93d7e790542cce459230c0015df53b0acd995",
+    "E04-1920x1080-fullscreen-chalkboard.png": "96ec3e22de06c637f872f5551d40dc6c88e931fd89ae4a12b993788ef217acb6",
+    "E04-1920x1080-studio-projector.png": "d87458e7935c450b2e4b3cd90ef3dd834e96b092540c6adf23625ad6462b23b3",
+    "E04-1920x1080-fullscreen-projector.png": "f889de3826be76ac94760f94775d0ee9c473d0b95d03aad894d8937497f4801c",
+    "E04-2560x1440-studio-chalkboard.png": "2804e73f1064a72fdc59ee66397a52b1c88e00e7f0dcb1110f2eb25367bea5e1",
+    "E04-2560x1440-fullscreen-chalkboard.png": "c6cab175f459ff998f806a863215da2c231af1b5b0ba0c2c1e9574f72ab45fdb",
+    "E04-2560x1440-studio-projector.png": "79be1f67b9df4415d082d37c7554aad2228c3e5c0369e833f0a128654952c816",
+    "E04-2560x1440-fullscreen-projector.png": "72429cf9250db0e0e833d51e338104e6f4841b208894a87482fb00dce6933ea3",
+    "E04-3840x2160-studio-chalkboard.png": "63ceaf6810b6730ea56a26cc3490d005c7d309012b4e66f29e060140c0932177",
+    "E04-3840x2160-fullscreen-chalkboard.png": "21807c835e37c755af125967466637f79c4ade209b19186558f9acbf6ceaa967",
+    "E04-3840x2160-studio-projector.png": "5e43e36db090116cc83cee46a022594ce382cb08be042b5a2dbdaff84327bfb7",
+    "E04-3840x2160-fullscreen-projector.png": "ed4bdd16b64266479c4c0a2567efa6afb71c3896723f8d8b6c568164caaf3581"
+  },
+  "verifiedRows": [
+    {
+      "width": 1024,
+      "height": 576,
+      "mode": "studio",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 379.9999937249091,
+        "y": 116.61224617891287,
+        "w": 12,
+        "h": 152.77550764217426
+      },
+      "canvasCss": {
+        "x": 49,
+        "y": 49,
+        "w": 976,
+        "h": 528,
+        "pixelWidth": 976,
+        "pixelHeight": 528
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 15
+      }
+    },
+    {
+      "width": 1024,
+      "height": 576,
+      "mode": "fullscreen",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 367.9999937164827,
+        "y": 220.56122577418898,
+        "w": 12,
+        "h": 147.87754845162203
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 1024,
+        "h": 576,
+        "pixelWidth": 1024,
+        "pixelHeight": 576
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 15
+      }
+    },
+    {
+      "width": 1024,
+      "height": 576,
+      "mode": "studio",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 380.9999937249091,
+        "y": 116.61224617891287,
+        "w": 10,
+        "h": 152.77550764217426
+      },
+      "canvasCss": {
+        "x": 49,
+        "y": 49,
+        "w": 976,
+        "h": 528,
+        "pixelWidth": 976,
+        "pixelHeight": 528
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 15
+      }
+    },
+    {
+      "width": 1024,
+      "height": 576,
+      "mode": "fullscreen",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 368.9999937164827,
+        "y": 220.56122577418898,
+        "w": 10,
+        "h": 147.87754845162203
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 1024,
+        "h": 576,
+        "pixelWidth": 1024,
+        "pixelHeight": 576
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 15
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "studio",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 912.5000000000001,
+        "y": 229.485,
+        "w": 14,
+        "h": 345.25
+      },
+      "canvasCss": {
+        "x": 58.59375,
+        "y": 62.4375,
+        "w": 1862,
+        "h": 1018,
+        "pixelWidth": 1862,
+        "pixelHeight": 1018
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 16
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "fullscreen",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 856.1004774149426,
+        "y": 370.69835071348473,
+        "w": 14,
+        "h": 339.60329857303054
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 1920,
+        "h": 1080,
+        "pixelWidth": 1920,
+        "pixelHeight": 1080
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 16
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "studio",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 912.5000000000001,
+        "y": 229.485,
+        "w": 14,
+        "h": 345.25
+      },
+      "canvasCss": {
+        "x": 58.59375,
+        "y": 62.4375,
+        "w": 1862,
+        "h": 1018,
+        "pixelWidth": 1862,
+        "pixelHeight": 1018
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 16
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "mode": "fullscreen",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 856.1004774149426,
+        "y": 370.69835071348473,
+        "w": 14,
+        "h": 339.60329857303054
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 1920,
+        "h": 1080,
+        "pixelWidth": 1920,
+        "pixelHeight": 1080
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 16
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "mode": "studio",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 1194.4819516589132,
+        "y": 287.8185040744962,
+        "w": 14,
+        "h": 471.26924185100756
+      },
+      "canvasCss": {
+        "x": 77.796875,
+        "y": 82.90625,
+        "w": 2483,
+        "h": 1358,
+        "pixelWidth": 2483,
+        "pixelHeight": 1358
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 18
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "mode": "fullscreen",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 1149.2689887057122,
+        "y": 489.66167535888803,
+        "w": 14,
+        "h": 453.67664928222393
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 2560,
+        "h": 1440,
+        "pixelWidth": 2560,
+        "pixelHeight": 1440
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 19
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "mode": "studio",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 1194.4819516589132,
+        "y": 287.8185040744962,
+        "w": 14,
+        "h": 471.26924185100756
+      },
+      "canvasCss": {
+        "x": 77.796875,
+        "y": 82.90625,
+        "w": 2483,
+        "h": 1358,
+        "pixelWidth": 2483,
+        "pixelHeight": 1358
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 18
+      }
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "mode": "fullscreen",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 1149.2689887057122,
+        "y": 489.66167535888803,
+        "w": 14,
+        "h": 453.67664928222393
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 2560,
+        "h": 1440,
+        "pixelWidth": 2560,
+        "pixelHeight": 1440
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 19
+      }
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "mode": "studio",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 1830.2427661582058,
+        "y": 488.0515046851154,
+        "w": 14,
+        "h": 718.6469906297693
+      },
+      "canvasCss": {
+        "x": 97,
+        "y": 116.1875,
+        "w": 3744,
+        "h": 2044,
+        "pixelWidth": 3744,
+        "pixelHeight": 2044
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 23
+      }
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "mode": "fullscreen",
+      "theme": "chalkboard",
+      "bodyCss": {
+        "x": 1758.454173871549,
+        "y": 721.705656863965,
+        "w": 14,
+        "h": 690.7136862720699
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 3840,
+        "h": 2160,
+        "pixelWidth": 3840,
+        "pixelHeight": 2160
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 23
+      }
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "mode": "studio",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 1830.2427661582058,
+        "y": 488.0515046851154,
+        "w": 14,
+        "h": 718.6469906297693
+      },
+      "canvasCss": {
+        "x": 97,
+        "y": 116.1875,
+        "w": 3744,
+        "h": 2044,
+        "pixelWidth": 3744,
+        "pixelHeight": 2044
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 23
+      }
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "mode": "fullscreen",
+      "theme": "projector",
+      "bodyCss": {
+        "x": 1758.454173871549,
+        "y": 721.705656863965,
+        "w": 14,
+        "h": 690.7136862720699
+      },
+      "canvasCss": {
+        "x": 1,
+        "y": 1,
+        "w": 3840,
+        "h": 2160,
+        "pixelWidth": 3840,
+        "pixelHeight": 2160
+      },
+      "criticalLabelCssPx": {
+        "B =": 14,
+        "电容 C": 13,
+        "v =": 23
+      }
+    }
+  ],
+  "samples": 125,
+  "reportSha256": "097668d9f1b36f8d98d5891b0109ef2465c2cb54d4940e82c481efcc374c5e8d",
+  "runId": 47160108983,
+  "artifactId": 15753665906,
+  "artifactSha256": "072bb5af5c3f5312c58ab534430ad50b7ab18a5d5999848513e4011a349eb666",
+  "strict": false,
+  "visualInsight": "Single rod and capacitor preserve layout at all tested sizes; two key labels stayed fixed 13–14 CSS px at 4K, confirmed visually small relative to scene. New production candidate changes exactly their render+camera-bound fonts, not numerical physics; must be rechecked against a new archive."
+}

@@ -1,5 +1,5 @@
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, type ForceVectorItem, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale,createWorldMapper, defineSimulationPlugin, type ForceVectorItem, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { rollingScene, rollingItems, rollingDiagram, rollingViewBounds, fitRollingViewport, SPEED_SCALE, V_LANE, W_LANE, type RollingRole } from './geometry.js';
 import { rigidRollingPresets } from './presets.js';
 import {
@@ -125,7 +125,7 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
     if(!layers.has('main'))return;
     const m=createWorldMapper(vp),screen=m.toScreen,paper=vp.theme==='projector';
     const colors:Record<RollingRole,string>=paper?{ink:'#172033',muted:'#64748b',velocity:'#0369a1',rotation:'#92400e',contact:'#9f1239',rolling:'#166534',slipping:'#be123c',energy:'#166534',heat:'#c2410c'}:{ink:'#e2e8f0',muted:'#94a3b8',velocity:'#38bdf8',rotation:'#fbbf24',contact:'#fb7185',rolling:'#4ade80',slipping:'#fb7185',energy:'#4ade80',heat:'#fb923c'};
-    const font=Math.max(9,Math.min(13,m.len(.070)));
+    const mark=classroomMarkScale(vp.width,vp.height),font=Math.round(Math.max(9,Math.min(13*mark,m.len(.070))));
     function trace(points:readonly {x:number;y:number}[]){
       if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const z=screen(p.x,p.y);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y);});ctx.stroke();
     }
@@ -135,11 +135,11 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
     }
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     for(const {role,primitive:d} of rollingItems(s,p)){
-      const paint=colors[role];ctx.strokeStyle=paint;ctx.fillStyle=paint;ctx.lineWidth=role==='muted'?1.05:1.9;
+      const paint=colors[role];ctx.strokeStyle=paint;ctx.fillStyle=paint;ctx.lineWidth=(role==='muted'?1.05:1.9)*mark;
       ctx.setLineDash('dashed' in d&&d.dashed?[4,4]:[]);
       if(d.kind==='line'){line(d.x1,d.y1,d.x2,d.y2);}
       else if(d.kind==='arrow'){
-        line(d.x1,d.y1,d.x2,d.y2);const a=screen(d.x1,d.y1),b=screen(d.x2,d.y2),angle=Math.atan2(b.y-a.y,b.x-a.x),len=Math.hypot(b.x-a.x,b.y-a.y),h=Math.min(8,len*.45);
+        line(d.x1,d.y1,d.x2,d.y2);const a=screen(d.x1,d.y1),b=screen(d.x2,d.y2),angle=Math.atan2(b.y-a.y,b.x-a.x),len=Math.hypot(b.x-a.x,b.y-a.y),h=Math.min(8*mark,len*.45);
         if(h>.4){ctx.beginPath();ctx.moveTo(b.x-h*Math.cos(angle-.47),b.y-h*Math.sin(angle-.47));ctx.lineTo(b.x,b.y);ctx.lineTo(b.x-h*Math.cos(angle+.47),b.y-h*Math.sin(angle+.47));ctx.stroke();}
       }else if(d.kind==='circle'){
         const z=screen(d.cx,d.cy);ctx.beginPath();ctx.arc(z.x,z.y,Math.max(.9,m.len(d.r)),0,2*Math.PI);

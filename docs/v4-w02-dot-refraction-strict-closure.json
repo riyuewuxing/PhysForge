@@ -1,0 +1,32 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "fdtd-refraction-snell",
+  "strict": {
+    "before": 113,
+    "after": 114,
+    "eligible": 258
+  },
+  "reviewSource": "8bdc91a6c4bcbcc2a92419ebdad704e3b4108f54",
+  "canonicalPreimage": "73910bab0cbf90341907361e436be2ed720f90a1",
+  "product": {
+    "plugin": "364bbaa71031399aafcd6369d735e0d1abf52754",
+    "diagram": "2e8edf50a7951b46461a779f3489ea4391273689"
+  },
+  "proof": {
+    "Raster": "https://github.com/riyuewuxing/PhysForge/actions/runs/47453048982/artifacts/15903592186",
+    "Continuous": "https://github.com/riyuewuxing/PhysForge/actions/runs/47453669900/artifacts/15904585518",
+    "VisualPrintOffline": "https://github.com/riyuewuxing/PhysForge/actions/runs/47453882162/artifacts/15903996268",
+    "LiveFirstAverage": "https://github.com/riyuewuxing/PhysForge/actions/runs/47454040396/artifacts/15903756826",
+    "ComposeLayerEvidenceBeforeUIFix": "https://github.com/riyuewuxing/PhysForge/actions/runs/47454377247/artifacts/15904492827",
+    "RealIndex": "https://github.com/riyuewuxing/PhysForge/actions/runs/47455557074/artifacts/15905130265",
+    "TrueWide": "https://github.com/riyuewuxing/PhysForge/actions/runs/47455938540/artifacts/15905026156",
+    "ExactCompactLate": "https://github.com/riyuewuxing/PhysForge/actions/runs/47456792298/artifacts/15904991109"
+  },
+  "A": "Real 1280 action, actual compact Story4 before/after receiver onset, pause/step/reset. Same actual finite 200×150 field not a screen illustration; compact chart and actual formula bottom scroll 16px.",
+  "B": "1024 active Story exact physical screen unobstructed and measured y/m-to-peak clearance 25.51px in final. 1920/2560/3840 minimum actual field CSS font 14/16/20px; 118 verified painted observations on all four scales absolute discrepancy <1e-12 CSS px. After formula inner scroll, actual ideal θ row fully visible; independent original review.",
+  "C": "Finite grid proof: observed transmitted global direction -10.13..-9.93°, transmitted 0.30118..0.30167m vs measured incident 0.54007..0.54627m from signed actual raster. Continuum Snell ideal global -8.40894° (angle from normal 10.88111°), λ=0.31429m; shown as ideal, not measured or whole-field steady-state. Measured profile mean from actual finite windows, not energy flux.",
+  "D": "Unbroken actual 1280 native WebM 511 decoded frames plus 983 real rendered states; before sampling condition no mean; first true N=1 at 15.695833s with analytic threshold 15.6936255s. Older 133.3/112.5ms real live display lag corrected; 75 and 72 exact after-correction same-frame browser samples both lag zero. No physical timestep/graph storage change.",
+  "E": "Actual native SVG has 300 interface /118 profile points and physical snapshot contours; fonts clearer in true preview. 2.162MB actual native offline file no HTTP, real finite profile and exact reset; final unit/peak tweak scoped to in-box compact profile and doesn't change export.",
+  "F": "Trusted online/offline slider 1.75→1.80→1.75, true coherent field/mean changes, exact factory return. Both physics layers independently hide and restore original backing while holding static data, plus true transport. Browser setup issues retained separately. No external hardware claims.",
+  "G": "Refraction-only title-safe generated Story4; scaled existing labels, no physical equation/field/solver or geometry changes; constrain angle/wavelength labels to continuum ideal. Actual increment .05 so native slider represents stock 1.75. Canonical Stage merges exact W02 paths preserving tested W01 and M02 independently."
+}

@@ -1,0 +1,71 @@
+name: V4 Chat Turn 4 nonstock contact boundary verification
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-chat']
+    paths:
+      - 'scripts/requalification-chat-t04-contact-boundaries.mjs'
+      - '.github/workflows/v4-chat-t04-contact-boundaries.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [m05, m06]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify source equivalence to existing production build
+        run: |
+          git diff --name-only 91805d2b8a9491c9d7d3bc4ab52e5b698199e269 HEAD | while IFS= read -r p; do
+            case "$p" in scripts/requalification-chat-t04-contact-boundaries.mjs|.github/workflows/v4-chat-t04-contact-boundaries.yml|.github/workflows/v4-chat-t04-m07-force.yml|CHAT_SESSION_HANDOFF.md|docs/V4_CHAT_REMAINING_PROGRESS.md|docs/v4-visual-qualification-ledger.tsv) ;; *) echo "Unexpected product change $p"; exit 1;; esac
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-t04-m07-projection-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47316546691
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser and video encoder
+        timeout-minutes: 2
+        run: |
+          pnpm exec playwright install ffmpeg
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Real playback and visual matrix
+        timeout-minutes: 6
+        run: node scripts/requalification-chat-t04-contact-boundaries.mjs "${{ matrix.model }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-t04-contact-boundaries-${{ matrix.model }}
+          path: artifacts/chat-t04-contact-boundaries/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,515 @@
+{
+  "kind": "physforge-exact-m11-bob-layout-two-case-native-readback",
+  "status": "PASS_SCOPED_NATIVE_LAYOUT_WITH_INDEPENDENT_OFFLINE_PIXEL_READBACK",
+  "strictCounterChanged": false,
+  "officialWorkflowConclusion": "FAILURE_ORIGINAL_GLYPH_CLASSIFIER_EXPECTED_NEUTRAL_ON_THE_CYAN_LOCK_BADGE",
+  "noOfficialCiStatusRewritten": true,
+  "testedProduct": "a9160add490c09fbf74e3e0fc2fbc1e208740469",
+  "appliedExactPaths": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "blob": "3755de7ffb861ff30b1ee20e0e3ceaf2a18b9360"
+    },
+    {
+      "path": "simulations/mech-shm-resonance/bobStudioFit.test.ts",
+      "blob": "57da9656e0feb4f06dce155b4625f950c6060eb6"
+    },
+    {
+      "path": "simulations/mech-shm-resonance/bobStudioFit.ts",
+      "blob": "f22b747612108d5cd10f99d1eeea7f20766768b0"
+    },
+    {
+      "path": "simulations/mech-shm-resonance/plugin.ts",
+      "blob": "8699a1797e8151256e9705a87c4dd7202ec06b54"
+    }
+  ],
+  "run": 47282658392,
+  "activation": "ee11c6039beb2e2410f6a3dd20b432f2a6d40abe",
+  "build": {
+    "artifact": 15816229136,
+    "zipSha256": "0b3d544263768eb76f1f199107f8bd711c348a6df8ec42a0a92a05d20e0b01c1",
+    "zipBytes": 20558209,
+    "actualRuntimeFiles": 647,
+    "indexSha256": "b22539c748e27b9a3577862d4d7e8334b10afcae7a867bcf5b98d53ccf1005b3",
+    "treeSha256": "6fef94a47af21e2c3e1a0a6adc0749f4c98350bb7ffdb13dc49a3c0c80587f8b",
+    "embeddedReceiptSha256": "98ed605155381d860441ea7aa880d38d22d29be669fc8cf2138bc591f1ab804b",
+    "entryGzipBytes": 343315,
+    "webTypecheck": "PASS",
+    "actualVitest": [
+      7,
+      7
+    ]
+  },
+  "nativeArchive": {
+    "id": 15816079756,
+    "bytes": 2677616,
+    "sha256": "fd5dd17fd48dca696d4d858c3655cde1e5427577f0d1d4c4361f1042feb87efb",
+    "crcEntries": 15,
+    "underlyingReceiptSha256": "c6cb8ca70e484e17808b29dbadfef7f349bc2a83253b7e092684cecb9b1da32d",
+    "retentionDays": 14
+  },
+  "comparedLive": {
+    "viewportCss": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "actualClockRate": 0.49674473661959917,
+    "liveNativePaintStates": 72,
+    "firstDownwardTBracket": [
+      0.5874999999999986,
+      0.5958333333333319
+    ],
+    "pausedTime": 0.6249999999999984,
+    "priorPivotCanvasY": -36.26241216611993,
+    "newPivotCanvasY": 40.025587833880024,
+    "priorActualRodTopRowPixels": 2,
+    "newActualRodTopRowPixels": 0,
+    "rodLengthCss": 177.408,
+    "cardToSweptRigGapCss": 23.444728836794354
+  },
+  "compact": {
+    "viewportCss": [
+      1024,
+      576
+    ],
+    "dpr": 2,
+    "untouchedTime": 0,
+    "cardLane": "BELOW_RIG",
+    "cardGapToSweptRigCss": 13
+  },
+  "pixelReadback": {
+    "scope": "existing three original PNGs; no replay of browser/solver, no new video",
+    "solidAlpha": 255,
+    "stageObservedSource": "rgba(56, 189, 248, 0.95)",
+    "priorNeutralBadgePixels": [
+      0,
+      0,
+      0
+    ],
+    "tightExpectedCompositedCyan": {
+      "targetRgb": [
+        54,
+        180,
+        237
+      ],
+      "maximumPerChannelDistance": 5,
+      "maximumTotalDistance": 10,
+      "unchangedMinPerBadge": 5,
+      "pixelCounts": [
+        314,
+        309,
+        1978
+      ]
+    },
+    "otherNineSameKindsThresholdsAndSourceRois": true,
+    "priorIndependentAndRootResultsAgree": true,
+    "rootReplayContentSha256": "ddef7397fd48adb201a9978ad956b8ae7a3819e88dfcf9c91d86ca96aea29e9cd",
+    "images": [
+      {
+        "file": "bob-1280-native-first-downward-canvas.png",
+        "sha256": "34cb9152657b077a6f0a7e46aae391b81db77f59fd490679e0ff243e9f40390e",
+        "nativeSize": [
+          1232,
+          672
+        ],
+        "probes": [
+          {
+            "id": "pivot",
+            "kind": "neutral",
+            "native": [
+              541,
+              36,
+              549,
+              44
+            ],
+            "count": 52,
+            "min": 4
+          },
+          {
+            "id": "support",
+            "kind": "neutral",
+            "native": [
+              517,
+              36,
+              525,
+              44
+            ],
+            "count": 16,
+            "min": 4
+          },
+          {
+            "id": "rod",
+            "kind": "neutral",
+            "native": [
+              540,
+              113,
+              547,
+              120
+            ],
+            "count": 14,
+            "min": 3
+          },
+          {
+            "id": "bob",
+            "kind": "sky",
+            "native": [
+              537,
+              212,
+              547,
+              223
+            ],
+            "count": 110,
+            "min": 4
+          },
+          {
+            "id": "geometryLabel",
+            "kind": "neutral",
+            "native": [
+              463,
+              11,
+              628,
+              29
+            ],
+            "count": 611,
+            "min": 5
+          },
+          {
+            "id": "lock",
+            "kind": "sky",
+            "native": [
+              18,
+              12,
+              234,
+              28
+            ],
+            "count": 719,
+            "min": 5,
+            "neutralBeforeWrongClassifier": 0,
+            "exactCompositedFillRgbCount": 280,
+            "tightCyanCount": 314
+          },
+          {
+            "id": "referenceDot",
+            "kind": "green",
+            "native": [
+              96,
+              103,
+              104,
+              111
+            ],
+            "count": 33,
+            "min": 2
+          },
+          {
+            "id": "card",
+            "kind": "neutral",
+            "native": [
+              18,
+              77,
+              117,
+              92
+            ],
+            "count": 367,
+            "min": 5
+          },
+          {
+            "id": "amplitude",
+            "kind": "neutral",
+            "native": [
+              18,
+              182,
+              71,
+              192
+            ],
+            "count": 76,
+            "min": 4
+          },
+          {
+            "id": "projection",
+            "kind": "neutral",
+            "native": [
+              18,
+              195,
+              105,
+              206
+            ],
+            "count": 118,
+            "min": 4
+          }
+        ]
+      },
+      {
+        "file": "bob-1280-native-paused-after-first-downward.png",
+        "sha256": "d81ff69b68ccfb1c9c414e045d2f5a5f5ca7666e88dfec01a444c7fe7bb1f5fd",
+        "nativeSize": [
+          1280,
+          720
+        ],
+        "probes": [
+          {
+            "id": "pivot",
+            "kind": "neutral",
+            "native": [
+              605,
+              86,
+              613,
+              94
+            ],
+            "count": 52,
+            "min": 4
+          },
+          {
+            "id": "support",
+            "kind": "neutral",
+            "native": [
+              581,
+              86,
+              589,
+              94
+            ],
+            "count": 16,
+            "min": 4
+          },
+          {
+            "id": "rod",
+            "kind": "neutral",
+            "native": [
+              597,
+              162,
+              605,
+              169
+            ],
+            "count": 15,
+            "min": 3
+          },
+          {
+            "id": "bob",
+            "kind": "sky",
+            "native": [
+              586,
+              261,
+              596,
+              272
+            ],
+            "count": 110,
+            "min": 4
+          },
+          {
+            "id": "geometryLabel",
+            "kind": "neutral",
+            "native": [
+              526,
+              60,
+              691,
+              78
+            ],
+            "count": 589,
+            "min": 5
+          },
+          {
+            "id": "lock",
+            "kind": "sky",
+            "native": [
+              67,
+              61,
+              283,
+              77
+            ],
+            "count": 709,
+            "min": 5,
+            "neutralBeforeWrongClassifier": 0,
+            "exactCompositedFillRgbCount": 270,
+            "tightCyanCount": 309
+          },
+          {
+            "id": "referenceDot",
+            "kind": "green",
+            "native": [
+              142,
+              152,
+              150,
+              160
+            ],
+            "count": 33,
+            "min": 2
+          },
+          {
+            "id": "card",
+            "kind": "neutral",
+            "native": [
+              67,
+              126,
+              166,
+              141
+            ],
+            "count": 367,
+            "min": 5
+          },
+          {
+            "id": "amplitude",
+            "kind": "neutral",
+            "native": [
+              67,
+              231,
+              120,
+              241
+            ],
+            "count": 76,
+            "min": 4
+          },
+          {
+            "id": "projection",
+            "kind": "neutral",
+            "native": [
+              67,
+              244,
+              154,
+              255
+            ],
+            "count": 120,
+            "min": 4
+          }
+        ]
+      },
+      {
+        "file": "bob-1024x576-dpr2-native-studio-t0.png",
+        "sha256": "f25c2d39ef049e6a8c77ed2ab61081f7dd047646c56ecbec87cdaf836c512fdd",
+        "nativeSize": [
+          2048,
+          1152
+        ],
+        "probes": [
+          {
+            "id": "pivot",
+            "kind": "neutral",
+            "native": [
+              703,
+              309,
+              716,
+              322
+            ],
+            "count": 162,
+            "min": 4
+          },
+          {
+            "id": "support",
+            "kind": "neutral",
+            "native": [
+              665,
+              309,
+              678,
+              322
+            ],
+            "count": 65,
+            "min": 4
+          },
+          {
+            "id": "rod",
+            "kind": "neutral",
+            "native": [
+              807,
+              369,
+              819,
+              381
+            ],
+            "count": 59,
+            "min": 3
+          },
+          {
+            "id": "bob",
+            "kind": "sky",
+            "native": [
+              943,
+              447,
+              958,
+              462
+            ],
+            "count": 225,
+            "min": 4
+          },
+          {
+            "id": "geometryLabel",
+            "kind": "neutral",
+            "native": [
+              546,
+              260,
+              872,
+              289
+            ],
+            "count": 2126,
+            "min": 5
+          },
+          {
+            "id": "lock",
+            "kind": "sky",
+            "native": [
+              135,
+              125,
+              551,
+              153
+            ],
+            "count": 2909,
+            "min": 5,
+            "neutralBeforeWrongClassifier": 0,
+            "exactCompositedFillRgbCount": 1888,
+            "tightCyanCount": 1978
+          },
+          {
+            "id": "referenceDot",
+            "kind": "green",
+            "native": [
+              375,
+              800,
+              387,
+              813
+            ],
+            "count": 119,
+            "min": 2
+          },
+          {
+            "id": "card",
+            "kind": "neutral",
+            "native": [
+              136,
+              675,
+              328,
+              700
+            ],
+            "count": 1374,
+            "min": 5
+          },
+          {
+            "id": "amplitude",
+            "kind": "neutral",
+            "native": [
+              136,
+              883,
+              237,
+              901
+            ],
+            "count": 259,
+            "min": 4
+          },
+          {
+            "id": "projection",
+            "kind": "neutral",
+            "native": [
+              136,
+              909,
+              297,
+              929
+            ],
+            "count": 432,
+            "min": 4
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Scoped 60-degree Bob Studio only. Reuse separately verified high Story, Ground, and past continuous video.",
+    "Short true native crossing and real Pause, not new continuous video or all phases.",
+    "No other presets, all combinations, hardware, release, or full strict qualification."
+  ]
+}

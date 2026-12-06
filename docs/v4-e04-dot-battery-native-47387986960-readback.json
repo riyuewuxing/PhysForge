@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "scope": "E04 single-rod battery only, directed evidence not strict",
+  "run": 47387986960,
+  "artifact": 15869497556,
+  "bytes": 25374604,
+  "zipSha256": "954fe3afab1492d73e0cf03f8328200246adf2cfdeb07152f00f59af1288d658",
+  "analyticReportSha256": "9e257b2269fb0d368506ad1f93ed0377140d68ead597165d08fdb302bee3bdd2",
+  "visualReportSha256": "21132d5151760c9a5ab39612f4d5cde8e19e206db4b6bbd1a44bcdf02f07b7b2",
+  "actualIndependentAnalytic": {
+    "case": "single-rod-battery-drive",
+    "tau": 4,
+    "oracleError": {
+      "x": 2.3447910280083306e-12,
+      "v": 4.4853010194856324e-14,
+      "i": 3.352873534367973e-14
+    },
+    "sampleCount": 962,
+    "time": 16.045833333332745,
+    "end": {
+      "t": 16.045833333332745,
+      "rodMode": "single",
+      "x1": 49.47304485293631,
+      "x2": 0.3,
+      "v1": 3.9275721200992626,
+      "v2": 0,
+      "current": 0.05432090992555327,
+      "railWidth": 1,
+      "railWidth2": 0,
+      "magneticB": 1.5
+    },
+    "expectedEnergyJ": [
+      34.708101206807285,
+      35.988196954979436,
+      70.69629816178656
+    ],
+    "errorInClosure": -1.6342482922482304e-13,
+    "scope": {
+      "durationS": 16.045833333332745,
+      "renderedStateSamples": 962,
+      "maxInterrenderGapS": 0.049999999999999996,
+      "meanInterrenderGapS": 0.01669701699618392,
+      "rodPositionMonotonic": true,
+      "speedNondecreasing": true,
+      "currentNonincreasing": true,
+      "wallClockVideo": "NOT_CAPTURED"
+    },
+    "browser": "158.0.8127.88",
+    "source": "2e12d32c43afb3966e96e6c4307c3b8a67ad0c40",
+    "build": {
+      "source": "2e12d32c43afb3966e96e6c4307c3b8a67ad0c40",
+      "distSha256": "8aae035198d09b0d69e3ff2d69506328db2e5bb49ef431448fa98e869a4625eb",
+      "indexSha256": "4d0cd280f870135415b84003dde9375b6f7c798ca3c0710eb826dfbafaba13dd"
+    }
+  },
+  "actualVisual": {
+    "nativeMatrixRows": 20,
+    "visualTraceStates": 964,
+    "directCanvasRestoreDiffs": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rootAnalyticOriginalsHashVerified": 51,
+    "rootReviewedRepresentative": "Original 1024 projector and 4K dark as well as start and near-16s. Original 4K rod crop has legible separated positive force/velocity glyphs. Clock, rail/rod scale and current fade evaluated only in the scoped proof."
+  },
+  "noOverclaim": "Battery motion trace is not wall-clock video. Do not conflate 962 analytic and 964 visual samples, or mark ALL E04/G/hardware accepted.",
+  "strictBefore": 59,
+  "strictAfter": 59
+}

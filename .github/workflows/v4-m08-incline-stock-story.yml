@@ -1,0 +1,52 @@
+name: V4 M08 incline stock Story real continuous fixed camera
+on:
+  push:
+    branches: ['cloud/v4-dot-m08-incline-stock-story']
+    paths: ['.github/workflows/v4-m08-incline-stock-story.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m08-stock-incline-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '10'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          path: runner-fonts
+          run-id: '47417328507'
+          github-token: ${{ github.token }}
+      - name: Verify and install CJK runner font
+        run: |
+          (cd runner-fonts && sha256sum -c SHA256SUMS)
+          mkdir -p "$HOME/.local/share/fonts"
+          install -m 0644 runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/"
+          fc-cache -f
+      - name: Build exact current Pages scope once, no deploy
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Real contact, free gap and recontact in one fixed projected frame
+        run: |
+          node --check scripts/dot-m08-incline-stock-story.mjs
+          node scripts/dot-m08-incline-stock-story.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m08-incline-story-fixed
+          path: artifacts/v4-m08-incline-story-fixed/
+          if-no-files-found: warn
+          retention-days: 30

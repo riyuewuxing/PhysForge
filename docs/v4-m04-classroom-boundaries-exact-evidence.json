@@ -1,0 +1,172 @@
+{
+  "workflowURL": "https://github.com/riyuewuxing/PhysForge/actions/runs/47128190386/artifacts/15734570461",
+  "sha256": "4741ed3f7fdb999f8ceac58a62531f2a7e342e3c507ec404d2160e7dc44a6c01",
+  "reportSha256": "3ec46ef9c3c3741cbf9aebd785e4ab5f4a5a15799e42e57c4184741869727b48",
+  "build": {
+    "source": "9eb3213c6ede4e9a0beadb3d89b682b9005ac194",
+    "run": "47127026280",
+    "indexSha256": "e204492fe59b040674f7f247ca0c2169bbd611654738eabb8853bc4e0647979c",
+    "distSha256": "b2ca807d59472c5401d710079466577a222ccb0fe6e0b1d85d93a9a918de8e95",
+    "entryGzipBytes": 332119
+  },
+  "harness": "92f21c6f2f9791d6caf9d43287bbde8e9d25c0e1",
+  "photos": {
+    "flat-throw-onto-37deg-initial.png": "ae2465171562a789df6f51374dff996ca699a55d00002a5795175276f452db16",
+    "flat-throw-onto-37deg-terminal-fullscreen.png": "73b2905c1faeacf4f358e44242fea519ab787caf8ee7d8b7dc2fa37eafa488c4",
+    "flat-throw-onto-37deg-terminal-workbench.png": "6f76db0f8e5a9b31a44024aa78657e051c1a3acd8cc6fa76d445afe8f132360a",
+    "semicircle-trough-hit-initial.png": "2bf41b6691532edc189b263b10ea71ddba3f61832c2fdb9c7d9a8f337682a8e9",
+    "semicircle-trough-hit-terminal-fullscreen.png": "4481cd36741ee40874495e69ebcb26ad4be9902cc6d0714ccb6b6f28c600300d",
+    "semicircle-trough-hit-terminal-workbench.png": "690ac0c86afe37d82bbb652e95bc92ae44d4f28ef8146015aa082981ac7dc1c9",
+    "oblique-safety-envelope-initial.png": "b3dfcc6fdf56d5b4ad1f1e9928ebca316ea6ca6e8333a24563fc23f37e8778ba",
+    "oblique-safety-envelope-terminal-fullscreen.png": "ea3c5b743c49e13e073920832ac3ef81c88ac31fd3d922699cb1b0c228430263",
+    "oblique-safety-envelope-terminal-workbench.png": "abbb5a21f02a1f4e2849edca9d7c4099a58ffbabefc3eb438d196a7539d98f54",
+    "oblique-escape-rim-initial.png": "5c91be7e765f6f8b56bfc5e5a44a5910b95e715a407bb0f21c66d3ffa132d6b6",
+    "oblique-escape-rim-terminal-fullscreen.png": "9ba6f27c794dc8fa5ac7771e8345717d50367a70379b67679958c213445e07d9",
+    "oblique-escape-rim-terminal-workbench.png": "b85a5de919c941f14a84cb4bb72c517e0a2485f8e466edc29a435bf332c92330"
+  },
+  "cases": {
+    "flat-throw-onto-37deg": {
+      "type": "incline",
+      "before": {
+        "t": 0.9166666666666646,
+        "mode": "incline-flat",
+        "x": 5.500000000000011,
+        "y": -4.117361111111088,
+        "vx": 6,
+        "vy": -8.983333333333341,
+        "kineticEnergy": 58.350138888888964,
+        "totalMechanicalEnergy": 18.0000000000003,
+        "speed": 10.80279027741342,
+        "terminal": 0,
+        "landed": 0
+      },
+      "event": {
+        "t": 0.922719244658945,
+        "mode": "incline-flat",
+        "x": 5.536315467953693,
+        "y": -4.171912941873467,
+        "vx": 6,
+        "vy": -9.042648597657688,
+        "kineticEnergy": 58.88474683036028,
+        "totalMechanicalEnergy": 18.0000000000003,
+        "speed": 10.852165390405759,
+        "terminal": 1,
+        "landed": 1,
+        "impactTime": 0.922719244658945
+      },
+      "frames": [
+        "flat-throw-onto-37deg-initial.png",
+        "flat-throw-onto-37deg-terminal-fullscreen.png",
+        "flat-throw-onto-37deg-terminal-workbench.png"
+      ],
+      "actualSamples": 56
+    },
+    "semicircle-trough-hit": {
+      "type": "lower-trough",
+      "before": {
+        "t": 0.6999999999999987,
+        "mode": "semicircle-trough",
+        "x": 2.799999999999995,
+        "y": -2.40099999999999,
+        "vx": 4,
+        "vy": -6.86,
+        "kineticEnergy": 31.5298,
+        "totalMechanicalEnergy": 8.000000000000096,
+        "speed": 7.941007492755564,
+        "terminal": 0,
+        "landed": 0
+      },
+      "event": {
+        "t": 0.7108892396092402,
+        "mode": "semicircle-trough",
+        "x": 2.843556958436961,
+        "y": -2.476281203861797,
+        "vx": 4,
+        "vy": -6.966714548170567,
+        "kineticEnergy": 32.267555797845716,
+        "totalMechanicalEnergy": 8.000000000000103,
+        "speed": 8.033374857162551,
+        "terminal": 1,
+        "landed": 1,
+        "impactTime": 0.7108892396092402
+      },
+      "frames": [
+        "semicircle-trough-hit-initial.png",
+        "semicircle-trough-hit-terminal-fullscreen.png",
+        "semicircle-trough-hit-terminal-workbench.png"
+      ],
+      "actualSamples": 44
+    },
+    "oblique-safety-envelope": {
+      "type": "floor",
+      "before": {
+        "t": 1.199999999999997,
+        "mode": "safety-envelope",
+        "x": 4.343456292151818,
+        "y": 0.042381719875980495,
+        "vx": 2.875987661011243,
+        "vy": -5.377191719728977,
+        "kineticEnergy": 18.592747908505395,
+        "totalMechanicalEnergy": 19.008088763290004,
+        "speed": 6.0979911296271,
+        "terminal": 0,
+        "landed": 0
+      },
+      "event": {
+        "t": 1.207840819656846,
+        "mode": "safety-envelope",
+        "x": 4.365963215557146,
+        "y": -2.2200903893043744e-09,
+        "vx": 2.8649679617489148,
+        "vy": -5.4332809000934,
+        "kineticEnergy": 18.864291380583737,
+        "totalMechanicalEnergy": 18.86429135882685,
+        "speed": 6.142359706266596,
+        "terminal": 1,
+        "landed": 1,
+        "impactTime": 1.207840819656846
+      },
+      "frames": [
+        "oblique-safety-envelope-initial.png",
+        "oblique-safety-envelope-terminal-fullscreen.png",
+        "oblique-safety-envelope-terminal-workbench.png"
+      ],
+      "actualSamples": 74
+    },
+    "oblique-escape-rim": {
+      "type": "rim",
+      "before": {
+        "t": 0.4958333333333328,
+        "mode": "semicircle-trough",
+        "x": 1.9833333333333312,
+        "y": 2.2305656989004885,
+        "vx": 4.000000000000001,
+        "vy": 2.0690365636088437,
+        "kineticEnergy": 10.140456150775151,
+        "totalMechanicalEnergy": 31.99999999999994,
+        "speed": 4.503433390375648,
+        "terminal": 0,
+        "landed": 0
+      },
+      "event": {
+        "t": 0.49999999999999944,
+        "mode": "semicircle-trough",
+        "x": 1.9999999999999978,
+        "y": 2.2391016151377476,
+        "vx": 4.000000000000001,
+        "vy": 2.0282032302755106,
+        "kineticEnergy": 10.056804171650011,
+        "totalMechanicalEnergy": 31.99999999999994,
+        "speed": 4.484819767092098,
+        "terminal": 1,
+        "landed": 0
+      },
+      "frames": [
+        "oblique-escape-rim-initial.png",
+        "oblique-escape-rim-terminal-fullscreen.png",
+        "oblique-escape-rim-terminal-workbench.png"
+      ],
+      "actualSamples": 32
+    }
+  }
+}

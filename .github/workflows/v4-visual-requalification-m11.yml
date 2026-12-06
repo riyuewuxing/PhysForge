@@ -1,0 +1,60 @@
+name: V4 M11 measured classroom camera
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - 'apps/web/src/stage/pendulumPresentation*'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'simulations/mech-shm-resonance/**'
+      - 'scripts/requalification-pendulum.mjs'
+      - '.github/workflows/v4-visual-requalification-m11.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - run: pnpm exec vitest run apps/web/src/stage/pendulumPresentation.test.ts simulations/mech-shm-resonance/engine.test.ts
+      - run: VITE_BASE_PATH=/PhysForge/ pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 46930358860
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner font and choose real browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Verify true rendered geometry and paused-state continuity
+        timeout-minutes: 5
+        run: node scripts/requalification-pendulum.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-m11-screens
+          path: artifacts/requalification-m11/
+          retention-days: 14
+          if-no-files-found: warn

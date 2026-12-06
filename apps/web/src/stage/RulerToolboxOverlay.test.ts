@@ -24,3 +24,11 @@ describe('physical measurement space instead of schematic metres',()=>{
     expect(formatCompassMeasurement(2)).toBe('R = 2.000 m');
   });
 });
+
+it('labels normalized orbital and binary distances instead of metres',()=>{
+  for(const unit of ['r₁','a','LU'] as const){
+    const space={kind:'metric',factor:1,unit} as const;
+    expect(formatRulerMeasurement(3,4,space)).toContain('L=5.000 '+unit);
+    expect(formatCompassMeasurement(2,space)).toBe('R = 2.000 '+unit);
+  }
+});

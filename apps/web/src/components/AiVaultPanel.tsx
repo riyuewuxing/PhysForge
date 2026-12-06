@@ -110,16 +110,15 @@ export function AiVaultPanel({ busy, onActivate, onLock, onBusy, lockRevision }:
     onLock(); setProfiles([]); setRaw(null); setPassword('');
     setMessage(removed ? '已删除本浏览器的密文缓存。' : '缓存删除未确认，请清理站点数据。');
   };
-  const buttonStyle = { borderColor: 'var(--pf-border)' };
-  const buttonClass = 'rounded-lg border px-2 py-1 disabled:opacity-50';
+  const buttonClass = 'pf-sec-btn px-2.5 py-1';
   return (
-    <details data-testid="ai-vault-panel" className="rounded-xl border p-3 text-xs" style={buttonStyle}>
+    <details data-testid="ai-vault-panel" className="pf-sec-card p-3 text-xs">
       <summary className="cursor-pointer font-semibold">AI 密钥保险库 {profiles.length > 0 ? '· 已解锁' : raw ? '· 已缓存密文 / 待解锁' : '· 未配置'}</summary>
       <div className="space-y-2 pt-2">
-        <p className="opacity-80">正式密钥请在离线工具中加密。仅缓存密文，刷新或新标签页需输入主密码。开发测试密钥与正式保险库完全独立。</p>
+        <p style={{ color: 'var(--pf-ref-text-secondary)' }}>正式密钥请在离线工具中加密。仅缓存密文，刷新或新标签页需输入主密码。开发测试密钥与正式保险库完全独立。</p>
         <div className="flex flex-wrap gap-2">
-          <a data-testid="vault-tool-link" href={import.meta.env.BASE_URL + 'ai-vault.html'} download="physforge-ai-vault.html" className={buttonClass} style={buttonStyle}>下载离线加密工具</a>
-          <button type="button" data-testid="vault-load-cloud" onClick={() => { void loadCloud(); }} disabled={blocked} className={buttonClass} style={buttonStyle}>读取本站云端密文</button>
+          <a data-testid="vault-tool-link" href={import.meta.env.BASE_URL + 'ai-vault.html'} download="physforge-ai-vault.html" className={buttonClass}>下载离线加密工具</a>
+          <button type="button" data-testid="vault-load-cloud" onClick={() => { void loadCloud(); }} disabled={blocked} className={buttonClass}>读取本站云端密文</button>
         </div>
         <label className="block">导入加密配置文件
           <input data-testid="vault-file" type="file" accept=".json,application/json" disabled={blocked} className="mt-1 block w-full text-xs"
@@ -127,17 +126,17 @@ export function AiVaultPanel({ busy, onActivate, onLock, onBusy, lockRevision }:
         </label>
         {raw && profiles.length === 0 && <div className="flex flex-wrap items-center gap-2">
           <input data-testid="vault-password" type="password" aria-label="保险库主密码" autoComplete="off" maxLength={1024} placeholder="保险库主密码"
-            value={password} disabled={blocked} onChange={e => setPassword(e.target.value)} className="min-w-0 flex-1 rounded-lg border px-2 py-1.5" style={{ ...buttonStyle, background: 'var(--pf-surface-elevated)' }}/>
-          <button type="button" data-testid="vault-unlock" disabled={blocked || !password} className={buttonClass} style={buttonStyle} onClick={() => { void unlock(); }}>解锁</button>
+            value={password} disabled={blocked} onChange={e => setPassword(e.target.value)} className="pf-sec-input min-w-0 flex-1 px-2 py-1.5"/>
+          <button type="button" data-testid="vault-unlock" disabled={blocked || !password} className="pf-sec-btn-primary px-2.5 py-1.5" onClick={() => { void unlock(); }}>解锁</button>
         </div>}
         {profiles.length > 0 && <div className="flex flex-wrap gap-2">
-          {profiles.map((profile, i) => <button type="button" key={i} data-testid={'vault-profile-' + i} disabled={blocked} className={buttonClass} style={buttonStyle}
+          {profiles.map((profile, i) => <button type="button" key={i} data-testid={'vault-profile-' + i} disabled={blocked} className={buttonClass}
             onClick={() => { onActivate(profile); setMessage('已切换到所选服务商配置。'); }}>{profile.name} · {profile.model}</button>)}
-          <button type="button" data-testid="vault-lock" onClick={lock} disabled={blocked} className={buttonClass} style={buttonStyle}>锁定保险库</button>
+          <button type="button" data-testid="vault-lock" onClick={lock} disabled={blocked} className={buttonClass}>锁定保险库</button>
         </div>}
-        {raw && <button type="button" data-testid="vault-forget" onClick={forget} disabled={blocked} className={buttonClass} style={buttonStyle}>删除本机密文缓存</button>}
-        {message && <p role="status" data-testid="vault-status">{message}</p>}
-        <p className="opacity-70">不要在公共设备解锁。网页运行时与浏览器扩展仍可能读取已解密数据；本站云端密文功能不上传文件、不读取 GitHub 私库。</p>
+        {raw && <button type="button" data-testid="vault-forget" onClick={forget} disabled={blocked} className={buttonClass}>删除本机密文缓存</button>}
+        {message && <p role="status" data-testid="vault-status" style={{ color: 'var(--pf-ref-cyan)' }}>{message}</p>}
+        <p style={{ color: 'var(--pf-ref-text-muted)' }}>不要在公共设备解锁。网页运行时与浏览器扩展仍可能读取已解密数据；本站云端密文功能不上传文件、不读取 GitHub 私库。</p>
       </div>
     </details>
   );

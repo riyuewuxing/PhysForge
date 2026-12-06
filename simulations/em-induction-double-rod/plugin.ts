@@ -1,8 +1,9 @@
+import { isStockConstantForceTwoRod } from './stockConstantForce.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,type InductionSafeRect} from './viewport.js';
+import {inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,inductionAnnotationWidth,inductionCapacitorWindowLabels,isDrivenIdealSingleCapacitor,type InductionSafeRect} from './viewport.js';
 import {drawInductionLabels,inductionSegmentBox,type InductionLabel} from './labelLayout.js';
 import { inductionStoryDecks } from './storyDecks.js';
-import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes } from './visualStyle.js';
+import { drawInductionRail,drawInductionRod,inductionArrowLength,inductionVisualPalette,inductionFieldLabel,inductionLabelSizes,inductionFixedLabelSizes,inductionSecondaryLabelSize } from './visualStyle.js';
 import { rodDisplayX, inductionDiagramGeometry, inductionDiagramCurrent, inductionFieldPoints, inductionLoadDimensions } from './diagramGeometry.js';
 export { rodDisplayX } from './diagramGeometry.js';
 import {
@@ -21,6 +22,14 @@ import {
   type InductionParams,
   type InductionState
 } from './engine.js';
+
+// This model has no external longitudinal force in the passive,
+// horizontal, smooth unequal-rod lesson. The equal-width Story is separate.
+function isPassiveUnequalResistiveRods(p:InductionParams):boolean{
+  return p.rodMode==='double'&&p.circuitLoad==='resistor'&&
+    Math.abs(p.railWidth-getEffectiveL2(p))>1e-10&&p.externalForce===0&&
+    p.frictionMu===0&&(p.inclineDeg??0)===0;
+}
 
 const paramSchema: readonly ParamFieldSpec<InductionParams>[] = [
   {
@@ -198,6 +207,8 @@ const paramSchema: readonly ParamFieldSpec<InductionParams>[] = [
 
 
 
+const unequalRodMomentumId='unequal-rod-weighted-momentum';
+const unequalRodMomentumLatex='\\begin{aligned}P_{\\mathrm w}&=m_1L_2v_1+m_2L_1v_2\\\\&=\\mathrm{const}\\end{aligned}';
 const liveFormulas: readonly LiveFormulaSpec[] = [
   {
     "id": "rod-emf",
@@ -322,6 +333,20 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "double"
       ]
     }
+  },
+  {
+    id: unequalRodMomentumId,
+    title: '水平、无摩擦、无外力：加权动量守恒',
+    latex: unequalRodMomentumLatex,
+    readOnly: true,
+    bindings: [],
+    // The classroom live card uses exact declarative conditions. This adds
+    // the symbolic law only for these two stock widths, not any equal rod.
+    when: {
+      rodMode: ['double'], circuitLoad: ['resistor'],
+      railWidth: [1.2], railWidth2: [0.6],
+      inclineDeg: [0], frictionMu: [0], externalForce: [0]
+    }
   }
 ];
 export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
@@ -440,7 +465,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     {
       id: 'unequal-double-rod-momentum',
       name: '5. 不等距双杆切割（L₁≠L₂ 广义动量守恒）',
-      description: '杆1在宽轨 L₁=1.2m，杆2在窄轨 L₂=0.6m，系统总动量不守恒但满足 m₁L₂v₁+m₂L₁v₂=const，终态 L₁v₁=L₂v₂。',
+      description: '水平、无摩擦、无外力的双杆闭合电阻回路：宽轨 L₁=1.2 m，窄轨 L₂=0.6 m。普通机械总动量不守恒，而 m₁L₂v₁+m₂L₁v₂ 守恒。在本预设的非零磁场和有限正电阻下，t→∞ 时 L₁v₁−L₂v₂→0，两杆不必等速。',
       params: {
         rodMode: 'double',
         circuitLoad: 'resistor',
@@ -562,11 +587,21 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
   },
   exportDiagramIR: (state, params) => {
     const g=inductionDiagramGeometry(state,params),current=inductionDiagramCurrent(state,params).current;
+    const currentStock=isStockConstantForceTwoRod(params);
     const primitives:DiagramPrimitive[]=g.rails.map(seg=>({kind:'line',x1:seg.start.x,y1:seg.start.y,x2:seg.end.x,y2:seg.end.y,strokeWidth:2}));
     for(const seg of [g.rod1,...(g.double?[g.rod2]:[])])primitives.push({kind:'line',x1:seg.start.x,y1:seg.start.y,x2:seg.end.x,y2:seg.end.y,strokeWidth:3});
-    if(!g.double)primitives.push({kind:'circuitElement',element:params.circuitLoad==='battery'?'battery':params.circuitLoad==='capacitor'?'capacitor':'resistor',
-      x1:g.x2,y1:-g.l1/2,x2:g.x2,y2:g.l1/2,label:params.circuitLoad==='battery'?'E':params.circuitLoad==='capacitor'?'C':'R'});
-    for(const p of inductionFieldPoints(params))primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:params.magneticB>=0?'cross':'dot',radius:0.035});
+    if(!g.double){
+      const battery=params.circuitLoad==='battery';
+      // The worksheet battery's first terminal draws the long (+) plate.
+      // The 2D circuit has that terminal on the upper (+y) rail; it stays
+      // there independently of the sign of the actual circuit current.
+      const firstTerminalY=battery?g.l1/2:-g.l1/2;
+      primitives.push({kind:'circuitElement',element:battery?'battery':params.circuitLoad==='capacitor'?'capacitor':'resistor',
+        x1:g.x2,y1:firstTerminalY,x2:g.x2,y2:-firstTerminalY,label:battery?'E':params.circuitLoad==='capacitor'?'C':'R'});
+    }
+    // DiagramIR fieldMarker radius is an SVG/output size, not a world length.
+    const printFieldRadius=(currentStock||isPassiveUnequalResistiveRods(params))?6.5:0.035;
+    for(const p of inductionFieldPoints(params))primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:params.magneticB>=0?'cross':'dot',radius:printFieldRadius});
     if(Math.abs(current)>0.02)for(const [index,seg] of g.currentGuides.entries()){
       if(index===1&&!g.double)continue;
       const dx=seg.end.x-seg.start.x,dy=seg.end.y-seg.start.y,length=Math.hypot(dx,dy);
@@ -576,6 +611,10 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       primitives.push({kind:'arrow',x1:cx-dx*scale/2,y1:cy-dy*scale/2,x2:cx+dx*scale/2,y2:cy+dy*scale/2});
     }
     if(g.schematicStep)primitives.push({kind:'text',x:(g.minX+g.maxX)/2,y:Math.max(g.l1,g.l2)/2+0.2,text:'不同杆长 · 连接线为示意',align:'middle'});
+    if(currentStock){
+      const tags=[{x:g.x1,y:.73,text:'杆 1 · 恒力向右 6.0 N'},{x:g.x2,y:.73,text:'杆 2'},{x:(g.minX+g.maxX)/2,y:-.80,text:'× 磁场垂直纸面向里；箭头为实际电流方向'}];
+      for(const tag of tags)primitives.push({kind:'mathLabel',...tag,align:'middle',fontSize:15});
+    }
     const halfHeight=Math.max(g.l1,g.l2)/2+0.65;
     return {width:720,height:380,viewBox:{minX:g.minX-0.3,minY:-halfHeight,maxX:g.maxX+0.3,maxY:halfHeight},
       title:'电磁感应单杆双杆切割配图',primitives};
@@ -598,6 +637,12 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           ? `\\begin{aligned}\\mathcal{E}_{\\rm mot}&=${emf.toFixed(2)}\\text{ V}\\\\ I&=${state.current.toFixed(2)}\\text{ A}\\\\ |F_{\\text{安},1}|&=${force1.toFixed(2)}\\text{ N}\\\\ |F_{\\text{安},2}|&=${force2.toFixed(2)}\\text{ N}\\end{aligned}`
           : `\\begin{aligned}\\mathcal{E}_{\\rm mot}&=${emf.toFixed(2)}\\text{ V}\\\\ I&=${state.current.toFixed(2)}\\text{ A}\\\\ |F_{\\text{安}}|&=${force1.toFixed(2)}\\text{ N}\\end{aligned}`
       },
+      ...(isPassiveUnequalResistiveRods(params) ? [{
+        id: unequalRodMomentumId,
+        label: '水平、无摩擦、无外力：加权动量 m₁L₂v₁+m₂L₁v₂ 守恒',
+        latex: unequalRodMomentumLatex,
+        substitutedLatex: `P_{\\mathrm w}=${computeObservables(state, params).generalizedMomentum!.toFixed(3)}\\,\\mathrm{kg}\\cdot\\mathrm{m}^2/\\mathrm{s}`
+      }] : []),
       ...(double ? [{
         id: 'double-rod-energy-state', label: '两杆速度、总动能和累计焦耳热',
         latex: 'K=\\tfrac12m_1v_1^2+\\tfrac12m_2v_2^2',
@@ -615,12 +660,37 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const railBotY = m.toY(-g.l1/2);
     const projector=viewport.theme==='projector',palette=inductionVisualPalette(projector);
     const rodWidth=Math.max(projector?10:12,Math.min(14,m.len(.06)));
-    const supplied=(viewport as typeof viewport&{inductionLabelSafe?:InductionSafeRect}).inductionLabelSafe;
+    const inductionViewport = viewport as typeof viewport & {
+      inductionLabelSafe?: InductionSafeRect;
+      inductionFallbackLabels?: InductionSafeRect[];
+      inductionIdealForceConnector?: readonly InductionSafeRect[];
+    };
+    const supplied=inductionViewport.inductionLabelSafe;
     const safe=supplied&&supplied.right>supplied.left&&supplied.bottom>supplied.top?supplied:
       {left:8,right:viewport.width-8,top:8,bottom:viewport.height-8};
     const annotationWidth=inductionAnnotationWidth(viewport.width,supplied);
     const labelSizes=inductionLabelSizes(viewport.width,viewport.height);
+    const fixedLabelSizes=inductionFixedLabelSizes(viewport.width,viewport.height);
+    const secondaryLabelSize=inductionSecondaryLabelSize(viewport.width,viewport.height);
+    const secondaryLabelFont='600 '+secondaryLabelSize+'px system-ui, sans-serif';
     const labels: InductionLabel[] = [];
+    const isSingleBattery = params.rodMode==='single' && params.circuitLoad==='battery';
+    // The zero-resistance, driven capacitor's compact canvas can put the
+    // Ampère text over a cross. Leave roomy views and other circuits alone.
+    const drivenIdealCap = isDrivenIdealSingleCapacitor(params);
+    const compactIdealCapForceLabel = viewport.width<=1100 && viewport.height<=600 && drivenIdealCap;
+    // The authored isolated horizontal two-rod lesson has two numeric
+    // force labels on top of the fixed field diagram. Reserve the same
+    // painted cross boxes for these labels only, in studio and flat Story.
+    const stockDoubleAmpereLabels = params.rodMode==='double'&&params.circuitLoad==='resistor'&&
+      params.magneticB===1.5&&params.railWidth===1&&params.railWidth2===0&&params.inclineDeg===0&&
+      params.mass1===2&&params.mass2===1&&params.resistorR===1.5&&params.rodResistance1===.5&&
+      params.rodResistance2===.5&&params.externalForce===0&&params.frictionMu===0&&params.v1Initial===6&&params.v2Initial===0;
+    const unequalAmpereLabels = isPassiveUnequalResistiveRods(params);
+    const drivenDoubleAmpereLabels=isStockConstantForceTwoRod(params);
+    const avoidDoubleAmpereCrosses = stockDoubleAmpereLabels || unequalAmpereLabels || drivenDoubleAmpereLabels;
+    const ampereFieldMarkObstacles: InductionSafeRect[] = [];
+    const capacitorWindow=inductionCapacitorWindowLabels(state,params,viewport);
     const obstacles: InductionSafeRect[]=[];
     const avoid=(x1:number,y1:number,x2:number,y2:number,pad:number)=>obstacles.push(inductionSegmentBox(x1,y1,x2,y2,pad));
     const arrow=(x1:number,y1:number,x2:number,y2:number,color:string,width:number,head:number)=>{
@@ -634,11 +704,17 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       for(const p of inductionFieldPoints(params)){
         const q=m.toScreen(p.x,p.y);
         ctx.beginPath();
-        if(params.magneticB>=0){ctx.moveTo(q.x-4,q.y-4);ctx.lineTo(q.x+4,q.y+4);ctx.moveTo(q.x+4,q.y-4);ctx.lineTo(q.x-4,q.y+4);ctx.stroke();}
-        else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
+        if(params.magneticB>=0){
+          ctx.moveTo(q.x-4,q.y-4);ctx.lineTo(q.x+4,q.y+4);ctx.moveTo(q.x+4,q.y-4);ctx.lineTo(q.x-4,q.y+4);ctx.stroke();
+          // Avoid projected crosses in the Ampère text only; do not move
+          // the physical arrow or erase any field marks.
+          if(isSingleBattery||compactIdealCapForceLabel||avoidDoubleAmpereCrosses)
+            ampereFieldMarkObstacles.push(inductionSegmentBox(q.x-4,q.y-4,q.x+4,q.y+4,
+              (unequalAmpereLabels||drivenDoubleAmpereLabels)?(viewport.height>=1500?6:5):stockDoubleAmpereLabels&&viewport.height>=1500?5:2));
+        }else{ctx.arc(q.x,q.y,2.2,0,Math.PI*2);ctx.fill();}
       }
       ctx.restore();
-      labels.push({id:'magnetic-field-label',x:center.x,y:m.toY(Math.max(g.l1,g.l2)/2)-(g.schematicStep?76:44),text:inductionFieldLabel(params.magneticB),color:palette.note,font:'600 14px system-ui, sans-serif'});
+      labels.push({id:'magnetic-field-label',x:center.x,y:capacitorWindow?.fieldY??m.toY(Math.max(g.l1,g.l2)/2)-(g.schematicStep?76:44),text:inductionFieldLabel(params.magneticB),color:palette.note,font:'600 '+fixedLabelSizes.field+'px system-ui, sans-serif'});
       if(!g.schematicStep){
         const left=m.toX(Math.min(g.x1,g.x2)),right=m.toX(Math.max(g.x1,g.x2));
         for(const rail of g.rails)drawInductionRail(ctx,m.toX(rail.start.x),m.toY(rail.start.y),m.toX(rail.end.x),left,right,9,projector);
@@ -648,7 +724,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
         ctx.strokeStyle=projector?'#cbd5e1':'#e2e8f0';ctx.lineWidth=2;
         for(const rail of g.rails){const a=m.toScreen(rail.start.x,rail.start.y),b=m.toScreen(rail.end.x,rail.end.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
         ctx.restore();
-        labels.push({id:'unequal-rail-note',x:center.x,y:m.toY(Math.max(g.l1,g.l2)/2)-26,text:'不同杆长 · 连接线为示意',color:palette.note});
+        labels.push({id:'unequal-rail-note',x:center.x,y:m.toY(Math.max(g.l1,g.l2)/2)-26,text:'不同杆长 · 连接线为示意',color:palette.note,font:secondaryLabelFont});
       }
     }
 
@@ -667,14 +743,18 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           for(let i=1;i<=6;i++)ctx.lineTo(loadX+(i===6?0:(i%2===0?1:-1)*halfPlate*0.65),upper+(lower-upper)*i/6);
         }
         ctx.moveTo(loadX,lower);ctx.lineTo(loadX,railBotY);ctx.stroke();ctx.restore();
-        labels.push({ id: 'load-label', x: loadX, y: railBotY + 28, text: params.circuitLoad === 'battery' ? '电源 E' : params.circuitLoad === 'capacitor' ? '电容 C' : '电阻 R', color: palette.loadLabel });
+        labels.push({ id: 'load-label', x: loadX, y: railBotY + 28, text: params.circuitLoad === 'battery' ? '电源 E' : params.circuitLoad === 'capacitor' ? '电容 C' : '电阻 R', color: palette.loadLabel, font: '600 '+fixedLabelSizes.load+'px system-ui, sans-serif' });
+        for(const {fontPx,...note} of capacitorWindow?.labels??[]){
+          labels.push({...note,color:note.id==='capacitor-ground-position'?palette.velocity:palette.note,
+            font:`600 ${fontPx}px system-ui, sans-serif`});
+        }
       }
 
       if (params.rodMode === 'double') {
         const x2 = toX(state.x2);
         avoid(x2-rodWidth/2,m.toY(g.l2/2)-12,x2+rodWidth/2,m.toY(-g.l2/2)+12,3);
         drawInductionRod(ctx, x2, m.toY(g.l2/2), m.toY(-g.l2/2), state.v2, palette.rod2, palette.rod2Core, rodWidth,projector);
-        labels.push({ id: 'rod2-label', x: x2, y: m.toY(-g.l2/2) + 31, text: `杆2 v₂=${state.v2.toFixed(2)} m/s`, color: palette.rod2Label });
+        labels.push({ id: 'rod2-label', x: x2, y: m.toY(-g.l2/2) + 31, text: `杆2 v₂=${state.v2.toFixed(2)} m/s`, color: palette.rod2Label, font: secondaryLabelFont });
       }
       const x1 = toX(state.x1);
       avoid(x1-rodWidth/2,railTopY-12,x1+rodWidth/2,railBotY+12,3);
@@ -687,7 +767,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           const velocityFont='600 '+labelSizes.velocity+'px system-ui, sans-serif';
           ctx.save(); ctx.font=velocityFont;
           const labelWidth=ctx.measureText(velocityText).width; ctx.restore();
-          labels.push({id:'velocity-label',x:annotationWidth<600?x1+velocityLength/2:x1+velocityLength+Math.sign(velocityLength)*(labelWidth/2+12),y:railMidY+(annotationWidth<600?44:18),text:velocityText,color:palette.velocity,font:velocityFont});
+          labels.push({id:'velocity-label',x:annotationWidth<600?x1+velocityLength/2:x1+velocityLength+Math.sign(velocityLength)*(labelWidth/2+12),y:railMidY+(annotationWidth<600?44:18),text:velocityText,color:palette.velocity,font:velocityFont,
+            ...(inductionViewport.inductionIdealForceConnector?{localObstacles:inductionViewport.inductionIdealForceConnector}:{})});
         }
       }
     }
@@ -727,7 +808,8 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           y: forceY + (params.rodMode==='double'?18:-24),
           text: forceLabel,
           color: palette.force,
-          font: forceLabelFont
+          font: forceLabelFont,
+          ...(ampereFieldMarkObstacles.length?{localObstacles:ampereFieldMarkObstacles}:{})
         });
       }
       if (params.rodMode === 'double') {
@@ -737,17 +819,22 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           const length = inductionArrowLength(force2,35,145,annotationWidth);
           const forceY = railMidY - 38;
           arrow(x2 - 6 * Math.sign(length), forceY, x2 + length, forceY, palette.rod2, 5, 17);
-          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 20, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label });
+          labels.push({ id: 'ampere-force-2', x: x2 + length * 0.5, y: forceY - 20, text: `F安₂ = ${Math.abs(force2).toFixed(2)} N`, color: palette.rod2Label, font: secondaryLabelFont,
+            ...(avoidDoubleAmpereCrosses&&ampereFieldMarkObstacles.length?{localObstacles:ampereFieldMarkObstacles}:{}) });
         }
       }
       if (Math.abs(params.externalForce) > 0.05) {
         const length = inductionArrowLength(params.externalForce,24,120,annotationWidth);
         arrow(x1, railMidY + 37, x1 + length, railMidY + 37, palette.external, 3.5, 12);
-        labels.push({ id: 'external-force', x: x1 + length * 0.55, y: railMidY + 57, text: 'F外', color: palette.external });
+        labels.push({ id: 'external-force', x: x1 + length * 0.55, y: railMidY + 57, text: 'F外', color: palette.external, font: secondaryLabelFont,
+          ...(drivenDoubleAmpereLabels&&ampereFieldMarkObstacles.length?{localObstacles:ampereFieldMarkObstacles}:{}) });
       }
     }
 
-    drawInductionLabels(ctx,labels,obstacles,safe);
+    const paintedLabels = drawInductionLabels(ctx,labels,obstacles,safe);
+    if (inductionViewport.inductionFallbackLabels && (isSingleBattery || drivenIdealCap)) {
+      for (const label of paintedLabels) inductionViewport.inductionFallbackLabels.push(label.box);
+    }
   }
 }), { inductionScreenBounds,inductionBoundsFit,fitInductionViewport,resolveInductionSliceCamera,storyDecks: inductionStoryDecks, liveFormulas, spatial3D: { flattenPlane: 'xz' as const, defaultVisibleHeight: 4.8, sceneDepthRadius: 6, default3DAzimuthRad: 0.65, default3DPolarRad: 0.9 } });
 

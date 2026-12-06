@@ -1,0 +1,222 @@
+{
+  "harnessSource": "d788f72f1b13947eda8e59d443edb760197c3fe5",
+  "build": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "buildArtifact": 15714952731,
+  "buildArchiveSha256": "4fb0cd28586f86ea48f4029aa74c7efb17a535d9621a21b701150894bf0ace66",
+  "run": 47110087901,
+  "artifact": 15719404652,
+  "archiveSha256": "34a283e65695e7e20f8657b95e2085a76348473cb3ea7440d1207f685dd501a5",
+  "reportSha256": "18416f76648076a5604a7d416378f36d72e3e46fb1faf8958886fd68956f882c",
+  "imageSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "dipole-opposite-charges-initial.png": "73b76476e6ee579ff9a6ae3dbeefd2d48cb1a1aed7dfbd2b7dfd5a8fd3596385",
+    "dipole-opposite-charges-during.png": "0d5e3effe8df1f5f9533294d4bc722a478224568380fb59e4ea8671e4492898c",
+    "dipole-opposite-charges-final.png": "33c57779d5cffeb58e7432cd460a735b76b4328f061a6ea0d7bb0ffb122faa30",
+    "equal-same-sign-charges-initial.png": "253df072c589467aee5f66c4f77ad73c2107a1dcd9438d6ccdb1063a1db13b91",
+    "equal-same-sign-charges-during.png": "5f0e08a36888e442444615963c4aa1320b2b06e3c51e4dd8775f4cb98e8064ce",
+    "equal-same-sign-charges-final.png": "62effe105e80eaa276744b25ca14bfb8ff72451231534a1967061d3f60545673",
+    "uniform-three-point-trisection-initial.png": "509b945178559fcf53cb2e5b1263448c18e68759661ad4e9754593549389fce7",
+    "uniform-three-point-trisection-during.png": "6a08fa638ae8ac355685b8517a5c7ee253cad46a5ca0ad9809681238f8657da9",
+    "uniform-three-point-trisection-final.png": "4b929c6c1354d1dee110600bd17888dc09d6f68ba556aeeac4e84dc875199e88",
+    "uniform-reordered-potential-initial.png": "f933c38759468548aef437f9721893a0c671d49bf9468bc0c12cf3e57416ae2f",
+    "uniform-reordered-potential-during.png": "b33fc02703e4a3633d555fe44d2161c7fb559bcbc9e925497e7fb9cb10c535bf",
+    "uniform-reordered-potential-final.png": "ad4a2ad498fbaa89ee96f2d122c054930c612ff64a5d8c19a85915ac1413569a",
+    "uniform-equal-potential-initial.png": "a0126ac10ff1cc8637a4160b601c8964ee78969590d9e75a97f2fb5c354de5e6",
+    "uniform-equal-potential-during.png": "d3d178691294421f7ad6eba893c6de52b574296f11771a2a367a9ffc94fdb36a",
+    "uniform-equal-potential-final.png": "548e75bcebf8e04aac3182b4c917f5015159acd38cb1ace21601d56175c70ec5",
+    "deflection-capacitor-tube-initial.png": "286331435c4f1de84f2920d1a880d7c2eaf9b012c27bfcf6dfbd32b4209bdc0b",
+    "deflection-capacitor-tube-during.png": "8e51729cf1bfa44867cfe08df097aa105ba586e0dc0d98c262bf9cad0504b6c7",
+    "deflection-capacitor-tube-final.png": "bb9c762b3ef8d448e79bc9ddb7e6ac89dc01c3093980f6c1cdf4089b7dbf9b8d",
+    "deflection-negative-charge-initial.png": "e8d3c72fd05f8181092c62c623f63e87dbe32794a71c9158cd4e6cc163d49da5",
+    "deflection-negative-charge-during.png": "c331eecfbcbb9ffbd3701b3f82e4d249e0ddfccfbafceabe520b84eb223aedf0",
+    "deflection-negative-charge-final.png": "473e356087cc6e08388c94ecb28b3aee98c94f3226088a05912e0f9ffb497968",
+    "deflection-plate-contact-initial.png": "4f2f82ea55b3441074e5b54a4e1b8514dfdea8dfa02dcadb2b274996e60d9087",
+    "deflection-plate-contact-during.png": "980326a5a07b844044d2739af5eef46b90d679fa05779c6b13740a61e2e7fd4e",
+    "deflection-plate-contact-final.png": "bd377725cced543fc6f2d04a9c4b2f7681877d7269147fa5071fa8cc6d0d4640",
+    "deflection-neutral-initial.png": "f3f1c7daa2f62d081d33f40fd1d49dc41b733667b86549a01af0b139f7cec8b5",
+    "deflection-neutral-during.png": "ce96f7551b14a715e5701fb6928d0f0564c92d5c9a75aa80a19e456ab37680a2",
+    "deflection-neutral-final.png": "a29d91d38158b16f57923a213a5fe41605c86e43240059f3b5dbd49f8afaf799"
+  },
+  "cases": {
+    "dipole-opposite-charges": {
+      "renderedSamples": 57,
+      "phaseBrackets": [],
+      "final": {
+        "t": 0.9291666666666646,
+        "px": -0.21446240533799854,
+        "py": 1.4105799142772542,
+        "vx": 2.2592763704515924,
+        "vy": 0.8269602898816386,
+        "Ex": 1.1125544326870571,
+        "Ey": 0.2996413726955157
+      }
+    },
+    "equal-same-sign-charges": {
+      "renderedSamples": 56,
+      "phaseBrackets": [],
+      "final": {
+        "t": 0.912499999999998,
+        "px": -0.25949341167843937,
+        "py": 0.21936037259768662,
+        "vx": 1.8876476363370542,
+        "vy": -1.504547878524052,
+        "Ex": 1.7701205485788167,
+        "Ey": 0.9351809696315524
+      }
+    },
+    "uniform-three-point-trisection": {
+      "renderedSamples": 46,
+      "phaseBrackets": [],
+      "final": {
+        "t": 0.7458333333333319,
+        "px": -0.8074167427007277,
+        "py": 0.6157198524939168,
+        "vx": 0.05273722627737819,
+        "vy": 0.31031021897810085,
+        "Ex": -4.233576642335767,
+        "Ey": 1.3868613138686132
+      }
+    },
+    "uniform-reordered-potential": {
+      "renderedSamples": 46,
+      "phaseBrackets": [],
+      "final": {
+        "t": 0.7499999999999986,
+        "px": -0.3021897810219023,
+        "py": 0.04425182481752024,
+        "vx": 1.3941605839416074,
+        "vy": -1.215328467153283,
+        "Ex": 1.7518248175182485,
+        "Ey": -5.401459854014599
+      }
+    },
+    "uniform-equal-potential": {
+      "renderedSamples": 43,
+      "phaseBrackets": [],
+      "final": {
+        "t": 0.6958333333333321,
+        "px": -0.5041666666666691,
+        "py": 0.5,
+        "vx": 1,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0
+      }
+    },
+    "deflection-capacitor-tube": {
+      "renderedSamples": 45,
+      "phaseBrackets": [
+        [
+          0,
+          1,
+          0.06249999999999999,
+          0.07916666666666666
+        ],
+        [
+          1,
+          2,
+          0.41249999999999976,
+          0.42916666666666636
+        ]
+      ],
+      "final": {
+        "t": 0.7291666666666653,
+        "px": 2.724789556921632,
+        "py": 0.681197389230407,
+        "vx": 5.656854249492381,
+        "vy": 1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": 0.24999999999999906
+      }
+    },
+    "deflection-negative-charge": {
+      "renderedSamples": 45,
+      "phaseBrackets": [
+        [
+          0,
+          1,
+          0.06666666666666667,
+          0.08333333333333333
+        ],
+        [
+          1,
+          2,
+          0.41249999999999976,
+          0.42916666666666636
+        ]
+      ],
+      "final": {
+        "t": 0.7291666666666653,
+        "px": 2.724789556921632,
+        "py": -0.681197389230407,
+        "vx": 5.656854249492381,
+        "vy": -1.4142135623730914,
+        "Ex": 0,
+        "Ey": 0,
+        "tubePhase": 2,
+        "terminal": 0,
+        "yExit": -0.24999999999999906
+      }
+    },
+    "deflection-plate-contact": {
+      "renderedSamples": 29,
+      "phaseBrackets": [
+        [
+          0,
+          1,
+          0.07916666666666666,
+          0.09999999999999999
+        ],
+        [
+          1,
+          3,
+          0.4499999999999996,
+          0.45355339059330274
+        ]
+      ],
+      "final": {
+        "t": 0.45355339059330274,
+        "px": 0.41421356237321394,
+        "py": 1,
+        "vx": 4,
+        "vy": 5.6568542494928495,
+        "Ex": 0,
+        "Ey": 8,
+        "tubePhase": 3,
+        "terminal": 1
+      }
+    },
+    "deflection-neutral": {
+      "renderedSamples": 46,
+      "phaseBrackets": [],
+      "final": {
+        "t": 0.7499999999999986,
+        "px": -1.4,
+        "py": 0,
+        "vx": 0,
+        "vy": 0,
+        "Ex": 0,
+        "Ey": 0,
+        "tubePhase": 0,
+        "terminal": 0
+      }
+    }
+  },
+  "limits": [
+    "T05 directed workbench evidence only; not strict cross-device/visual sign-off.",
+    "Point-charge comparisons use the declared softened, normalized electrostatic model at particle samples; ideal midpoint symmetry is an analytic reference, not a UI probe measurement.",
+    "Plates are ideal and have no fringe field."
+  ]
+}

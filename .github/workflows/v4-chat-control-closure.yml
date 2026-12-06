@@ -1,0 +1,220 @@
+name: V4 Chat scoped control and compact classroom closure
+on:
+  push:
+    branches: [cloud/v4-visual-requalification-chat]
+    paths:
+      - 'scripts/requalification-chat-control-closure.mjs'
+      - '.github/workflows/v4-chat-control-closure.yml'
+      - 'apps/web/src/components/SimulationStage.tsx'
+      - 'apps/web/src/App.tsx'
+      - 'apps/web/src/stage/presentationCamera.ts'
+      - 'simulations/astro-orbital-mechanics/**'
+      - 'scripts/requalification-chat-hydrogen-m10-s3.mjs'
+      - 'apps/singlefile-exporter/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/web typecheck
+      - name: Check actual M10-S3 and contract test discovery and results
+        run: |
+          mkdir -p artifacts/chat-hydrogen-m10-s3-build
+          pnpm exec vitest run \
+            simulations/astro-orbital-mechanics/engine.test.ts \
+            simulations/astro-orbital-mechanics/rocheFraming.test.ts \
+            apps/web/src/stage/presentationCamera.test.ts \
+            apps/web/src/stage/remainingFlagshipScenes.test.ts \
+            simulations/wave-c-interaction.test.ts \
+            apps/web/src/presentation/liveFormulaSpecs.test.ts \
+            apps/web/src/presentation/flagshipStoryDecks.test.ts \
+            --reporter=json --outputFile=artifacts/chat-hydrogen-m10-s3-build/m10-s3-tests.json
+          node -e '
+            const r = require("./artifacts/chat-hydrogen-m10-s3-build/m10-s3-tests.json");
+            const required = [
+              "/simulations/astro-orbital-mechanics/engine.test.ts",
+              "/simulations/astro-orbital-mechanics/rocheFraming.test.ts",
+              "/apps/web/src/stage/presentationCamera.test.ts",
+              "/apps/web/src/stage/remainingFlagshipScenes.test.ts",
+              "/simulations/wave-c-interaction.test.ts",
+              "/apps/web/src/presentation/liveFormulaSpecs.test.ts",
+              "/apps/web/src/presentation/flagshipStoryDecks.test.ts"
+            ];
+            for (const suffix of required) {
+              const f = r.testResults.find(x => x.name.replace(/\\/g, "/").endsWith(suffix));
+              if (!f || !f.assertionResults.length || f.assertionResults.some(a => a.status !== "passed")) {
+                throw Error("M10-S3 actual test discovery or result failure: " + suffix);
+              }
+              console.log(suffix, "actual passed", f.assertionResults.length);
+            }
+          '
+      - run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Bind exact source and dist
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist',hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{
+            const f=path.join(p,e.name);return e.isDirectory()?walk(f):[[path.relative(root,f),hash(fs.readFileSync(f))]];
+          });
+          const html=fs.readFileSync(root+'/index.html');
+          const js=html.toString().match(/src="\/PhysForge\/assets\/([^"]+\.js)"/)?.[1];
+          if(!js)throw Error('missing subpath entry');
+          const entryGzipBytes=gzipSync(fs.readFileSync(root+'/assets/'+js)).length;
+          if(entryGzipBytes>=350*1024)throw Error('first-screen JS gzip budget violated: '+entryGzipBytes);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(provenance,null,2));
+          console.log(provenance);
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chat-control-dist
+          path: apps/web/dist
+          if-no-files-found: error
+          retention-days: 14
+  controls:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [m03,m05,m06,m07]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-control-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner font and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Actual user controls and compact representative
+        run: |
+          node --check scripts/requalification-chat-control-closure.mjs
+          node scripts/requalification-chat-control-closure.mjs "${{ matrix.model }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-control-closure-${{ matrix.model }}
+          path: artifacts/chat-control-closure/
+          if-no-files-found: warn
+          retention-days: 14
+
+  m10-s3-proof:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat-control-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify and install runner-only CJK font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Browser setup
+        timeout-minutes: 2
+        run: |
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Closed Kepler framing & time semantics proof
+        timeout-minutes: 6
+        run: node scripts/requalification-chat-hydrogen-m10-s3.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hydrogen-m10-s3-proof
+          path: artifacts/chat-hydrogen-m10-s3/
+          if-no-files-found: warn
+          retention-days: 14
+
+  isolated-exports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [astro-orbital-mechanics, em-bounded-magnetic-field, builder-mechanics-lab]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @physforge/singlefile-exporter typecheck
+      - name: Export exact isolated target with existing leakage gate
+        run: pnpm export:singlefile -- --model=${{ matrix.model }}
+      - name: Record produced HTML and SHA-256
+        run: |
+          find . -name "${{ matrix.model }}.html" -not -path '*/node_modules/*' -type f -print -exec sha256sum {} \;
+          test "$(find . -name "${{ matrix.model }}.html" -not -path '*/node_modules/*' -type f | wc -l)" -gt 0

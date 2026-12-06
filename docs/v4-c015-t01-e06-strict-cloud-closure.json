@@ -1,0 +1,123 @@
+{
+  "kind": "PF_V4_Q02_E06_STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "Seven E06 stock presets; risk-scoped cloud model review, not physical hardware or release",
+  "product": "e9d3971d18b947cfc9a8e45dc27befe14cd219f1",
+  "branch": "cloud/v4-c015-t01-e06-damping-label-gap",
+  "strictCount": {
+    "was": 163,
+    "now": 170,
+    "total": 258,
+    "pending": 88,
+    "excluded": 1
+  },
+  "sourceDependency": "Engine and presets unchanged. Current delta from 0374bcd4 only E06 plugin and focused test plus audit files; compact caption anchor placement guarded by nonportrait damping mode and width<=500; glyph measurement does not affect physics, camera or exportDiagramIR. Earlier Stage changes only E06, generated stock Story camera requires exact preset values, reset-pause, ground, no authored camera, tween, manual transform or scrub. Preserve old A,D,E,F/G evidence on unaffected paths; current phone/compact online and desktop/phone damping standalone rebound.",
+  "gateCoverage": {
+    "A": "Independent physical oracle run47640720398; unchanged engine and presets; actual sampled vortex force/work-energy, neutral line and damping energy.",
+    "B": "run47645965398 direct six-viewpoint risk matrix, run47652339190 six viewports 84 actual stock Story beats and 60 damping direct checks; all 156 images independently hashed in predecessor. Latest run47657646402 rebind phone and compact two themes, 48 checks, 52 actual PNG hashes; actual compact classroom and phone workbench originals reviewed, paired captions and apparatus clear. Previous risk originals include 1024 outer ring and phone dual pendulum. Formula card scroll and shared top-bar truncation are not assertions of all text simultaneously visible.",
+    "C": "run47647478733 same-state physical geometry/readouts, layers and drags; latest actual rod/glyph and measured caption boxes in 47657646402 and 47657646392, no changed physics.",
+    "D": "run47646531826 638 actual E06 discrete movement samples, zero-ramp full orbit 230 actual samples run47648470989; pause/step/reset preserved. New damping standalone actual >3.8s and exact reset. Not all continuous video frames.",
+    "E": "run47651366417 actual native 14 initial/late SVG and 28 PNG, independently verified CRC/hash. 960x680 native, 18–26 SVG-unit glyphs, actual signed states and rods, contiguous local trail, risk originals reviewed. No physical printer claim. Export bytes unaffected by current label-only delta.",
+    "F": "run47647478733 actual layer/parameter drag/pan/zoom/step/reset; zero-ramp current pointer/layer run47649364176; all generated stock Story and manual camera ownership run47652339190; current phone/compact repeat run47657646402. Shared changes guarded E06 only.",
+    "G": "run47646531826 seven stock x desktop/phone, zero-ramp revised run47648146114, post-IR source-equivalent representative run47651584335. Current local damping anchor fix rebound both damping presets desktop/phone run47657646392: four exact file:// cases, 36/36 actual hit probes, 0 HTTP/page errors, exact reset, actual >3.8s, all four originals hashed. Other modes unaffected by guarded delta."
+  },
+  "evidence": {
+    "currentOnlineRun": 47657646402,
+    "currentOfflineRun": 47657646392,
+    "currentDistArtifact": 15991366221,
+    "currentNativeRun": 47651366417,
+    "priorFullStoryRun": 47652339190,
+    "priorInteractionRun": 47647478733,
+    "physicalRun": 47640720398,
+    "offlineHtmlSha256": "25209a4a6204c36486787a96670a30e26a555b0b7ea6dceca1cea337bf76c5d0"
+  },
+  "presets": [
+    {
+      "id": "betatron-vortex-acceleration",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-eddy-vortex-field--betatron-vortex-acceleration--initial.svg",
+      "nativeLate": "em-eddy-vortex-field--betatron-vortex-acceleration--late.svg"
+    },
+    {
+      "id": "eddy-solid-vs-slotted-pendulum",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "nativeInitial": "em-eddy-vortex-field--eddy-solid-vs-slotted-pendulum--initial.svg",
+      "nativeLate": "em-eddy-vortex-field--eddy-solid-vs-slotted-pendulum--late.svg"
+    },
+    {
+      "id": "outer-region-1overr-decay",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-eddy-vortex-field--outer-region-1overr-decay--initial.svg",
+      "nativeLate": "em-eddy-vortex-field--outer-region-1overr-decay--late.svg"
+    },
+    {
+      "id": "vortex-negative-charge",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-eddy-vortex-field--vortex-negative-charge--initial.svg",
+      "nativeLate": "em-eddy-vortex-field--vortex-negative-charge--late.svg"
+    },
+    {
+      "id": "vortex-neutral-crossing",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-eddy-vortex-field--vortex-neutral-crossing--initial.svg",
+      "nativeLate": "em-eddy-vortex-field--vortex-neutral-crossing--late.svg"
+    },
+    {
+      "id": "vortex-zero-ramp",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-eddy-vortex-field--vortex-zero-ramp--initial.svg",
+      "nativeLate": "em-eddy-vortex-field--vortex-zero-ramp--late.svg"
+    },
+    {
+      "id": "eddy-zero-damping",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "nativeInitial": "em-eddy-vortex-field--eddy-zero-damping--initial.svg",
+      "nativeLate": "em-eddy-vortex-field--eddy-zero-damping--late.svg"
+    }
+  ],
+  "notClaimed": [
+    "Physical hardware/projector/printer, full release L3, arbitrary non-stock parameter combinations, full continuous video frames."
+  ]
+}

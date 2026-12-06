@@ -1,0 +1,262 @@
+{
+  "status": "SHARED_STORY_SCOPE_NATIVE_PASS_AWAIT_COMBINED_PROOF",
+  "run": 47421119105,
+  "artifact": 15886916453,
+  "zipSHA256": "42173f00baffb41cb124c880ce194ec2549ac2b89b2be43a05f6b8e2bb746550",
+  "source": "d2ee4a7e6190c2a262cd28243087ac83d4b2ae2c",
+  "actualColorProfileInterpretation": "Previously formula covered receiver profile rectangle, not the cyan physical screen; zero-time profile is intentionally empty. Current original shape and viewport only.",
+  "evidence": {
+    "source": "d2ee4a7e6190c2a262cd28243087ac83d4b2ae2c",
+    "status": "PASS_SCOPED_TRUE_PROFILE_PROJECTION",
+    "cases": [
+      {
+        "width": 1280,
+        "height": 720,
+        "direct": {
+          "v": {
+            "bounds": {
+              "minX": -3.9450000000000003,
+              "maxX": 9.375000000000002,
+              "minY": -4.425,
+              "maxY": 4.655
+            },
+            "width": 1280,
+            "height": 720,
+            "scale": 0.3295042013379018,
+            "offsetX": -256.08755506607935,
+            "offsetY": 5.047907488986796,
+            "safe": {
+              "left": 30,
+              "right": 919,
+              "top": 90,
+              "bottom": 627
+            },
+            "automatic": true
+          },
+          "story": null,
+          "formula": {
+            "l": 936,
+            "r": 1256,
+            "t": 24,
+            "b": 397.515625
+          },
+          "controls": {
+            "l": 458.96875,
+            "r": 821.03125,
+            "t": 642,
+            "b": 696
+          },
+          "canvas": {
+            "l": 1,
+            "r": 1281,
+            "t": 1,
+            "b": 721
+          },
+          "profile": {
+            "l": 716.9185022026433,
+            "r": 834.7808370044055,
+            "t": 151.1057268722467,
+            "b": 578.1431718061674
+          },
+          "screen": [
+            634.0732378854625,
+            366.0479074889868
+          ]
+        },
+        "story": {
+          "v": {
+            "bounds": {
+              "minX": -3.9450000000000003,
+              "maxX": 9.375000000000002,
+              "minY": -4.425,
+              "maxY": 4.655
+            },
+            "width": 1280,
+            "height": 568,
+            "scale": 0.3570893052884118,
+            "offsetX": -233.66189427312779,
+            "offsetY": 42.59801762114539,
+            "safe": {
+              "left": 30,
+              "right": 919,
+              "top": 90,
+              "bottom": 552
+            },
+            "automatic": true
+          },
+          "story": {
+            "l": 392.09375,
+            "r": 887.90625,
+            "t": 572.953125,
+            "b": 658
+          },
+          "formula": {
+            "l": 936,
+            "r": 1256,
+            "t": 24,
+            "b": 397.515625
+          },
+          "controls": {
+            "l": 458.96875,
+            "r": 821.03125,
+            "t": 662,
+            "b": 716
+          },
+          "canvas": {
+            "l": 1,
+            "r": 1281,
+            "t": 1,
+            "b": 569
+          },
+          "profile": {
+            "l": 681.8964757709251,
+            "r": 782.6607929515419,
+            "t": 143.83700440528636,
+            "b": 508.92511013215864
+          },
+          "screen": [
+            611.0693832599118,
+            327.5980176211454
+          ]
+        },
+        "originals": [
+          {
+            "file": "1280-actual-stock-single-slit-story.png",
+            "sha": "1b108b4d9a89cce7298de974b5344d9450b5117ea4a46ba8a6c8b658e22dfa07"
+          }
+        ],
+        "otherBeat": {
+          "mode": "double-slit",
+          "auto": false
+        },
+        "status": "PASS_SCOPED"
+      },
+      {
+        "width": 1024,
+        "height": 576,
+        "direct": {
+          "v": {
+            "bounds": {
+              "minX": -3.9450000000000003,
+              "maxX": 9.375000000000002,
+              "minY": -4.425,
+              "maxY": 4.655
+            },
+            "width": 1024,
+            "height": 576,
+            "scale": 0.29715925314080593,
+            "offsetX": -225.83028634361239,
+            "offsetY": 3.2241189427312857,
+            "safe": {
+              "left": 30,
+              "right": 663,
+              "top": 90,
+              "bottom": 483
+            },
+            "automatic": true
+          },
+          "story": null,
+          "formula": {
+            "l": 680,
+            "r": 1000,
+            "t": 24,
+            "b": 397.515625
+          },
+          "controls": {
+            "l": 330.96875,
+            "r": 693.03125,
+            "t": 498,
+            "b": 552
+          },
+          "canvas": {
+            "l": 1,
+            "r": 1025,
+            "t": 1,
+            "b": 577
+          },
+          "profile": {
+            "l": 521.6762114537445,
+            "r": 606.7103524229076,
+            "t": 137.14977973568284,
+            "b": 445.24449339207047
+          },
+          "screen": [
+            461.9058370044052,
+            292.2241189427313
+          ]
+        },
+        "story": {
+          "v": {
+            "bounds": {
+              "minX": -3.9450000000000003,
+              "maxX": 9.375000000000002,
+              "minY": -4.425,
+              "maxY": 4.655
+            },
+            "width": 1024,
+            "height": 433,
+            "scale": 0.32535193117036826,
+            "offsetX": -206.09570484581502,
+            "offsetY": 40.88821585903084,
+            "safe": {
+              "left": 30,
+              "right": 663,
+              "top": 90,
+              "bottom": 417
+            },
+            "automatic": true
+          },
+          "story": {
+            "l": 310.84375,
+            "r": 713.140625,
+            "t": 437.25,
+            "b": 514
+          },
+          "formula": {
+            "l": 680,
+            "r": 1000,
+            "t": 24,
+            "b": 397.515625
+          },
+          "controls": {
+            "l": 330.96875,
+            "r": 693.03125,
+            "t": 518,
+            "b": 572
+          },
+          "canvas": {
+            "l": 1,
+            "r": 1025,
+            "t": 1,
+            "b": 434
+          },
+          "profile": {
+            "l": 490.8568281938326,
+            "r": 560.8447136563877,
+            "t": 130.75330396475766,
+            "b": 384.3325991189427
+          },
+          "screen": [
+            441.6624449339207,
+            258.3882158590308
+          ]
+        },
+        "originals": [
+          {
+            "file": "1024-actual-stock-single-slit-story.png",
+            "sha": "c8de46c8b89e80ba70cd086ee558ff1f8ae0f2c55d21a55d46373fe3509da286"
+          }
+        ],
+        "otherBeat": {
+          "mode": "double-slit",
+          "auto": false
+        },
+        "status": "PASS_SCOPED"
+      }
+    ],
+    "errors": [],
+    "browser": "158.0.8127.88"
+  },
+  "rootReview": "Two untouched native screen originals and adjacent double-slit inactive negative. SHA/CRC checked; old screenshot's grid metadata still overlapped wall because this isolated root build did not contain Luna diagram patch. After merging both, exercise exact combined bytes before full stock promotion.",
+  "strictAfter": 80
+}

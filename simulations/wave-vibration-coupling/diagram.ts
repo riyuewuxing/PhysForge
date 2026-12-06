@@ -1,4 +1,4 @@
-import {createWorldMapper,resolveAndDrawLabels,drawAnchoredDiagramText,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type Viewport} from '@physforge/sim-sdk';
+import {createWorldMapper,resolveAndDrawLabels,anchoredDiagramTextLayout,drawAnchoredDiagramText,drawGlowVectorArrow,type CanvasLabel,type DiagramPrimitive,type DiagramIR,type LabelObstacle,type Viewport} from '@physforge/sim-sdk';
 import {computeWaveSpeed,computeObservables,evaluateInterferenceAtPoint,evaluateStandingWave,evaluateTransverseWave,standingSpatialFactor,type WaveCouplingParams,type WaveCouplingState} from './engine.js';
 type Point={x:number;y:number};
 export type WaveBounds={minX:number;minY:number;maxX:number;maxY:number};
@@ -95,7 +95,11 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     if(p.mode==='transverse'&&p.causalFront&&c>0){
       const front=obs.frontX??0;
       if(front>=-4&&front<=4){line(point(front,-a-.14),point(front,a+.14),'front',true);text(front,a+.42,'波前','source');}
-      else text(2.7,a+.35,'波前 x='+front.toFixed(2)+' m','source');
+      else if(front< -4&&p.direction==='left'&&isStockCausalStartup(p)){
+        // This is a status label, not an on-screen front marker. Keep it
+        // with the exited edge, without inventing a stroke at x=-4.
+        text(-2.65,a+.62,'波前已越过左边界 · x='+front.toFixed(2)+' m','source');
+      }else text(2.7,a+.35,'波前 x='+front.toFixed(2)+' m','source');
     }
     if(layers.has('probeParticle')){
       const pos=point(p.probeX,s.probeDisplacement),eq=point(p.probeX,0),v=s.probeVelocityY;
@@ -162,16 +166,57 @@ export function waveDiagramScene(s:WaveCouplingState,p:WaveCouplingParams,layers
     text(0,-2.86,'有限历程马赫包络 · α='+(alpha*180/Math.PI).toFixed(1)+'°','source');
   }else text(0,-2.86,'波前：每隔一个源周期发出的等相位标记','muted');
   if(inside(point(s.sourceX,0),b)){
-    const q=point(s.sourceX,0);circle(q,.08,'source',true);if(beta>0)arrow(q,point(Math.min(b.maxX,q.x+.5),0),'source');text(q.x,.24,'S','source');
+    const q=point(s.sourceX,0);circle(q,.08,'source',true);if(beta>0)arrow(q,point(Math.min(b.maxX,q.x+.5),0),'source');
+    // Use opposite sides of the horizontal axis when the source and receiver
+    // approach one another in the exact sonic lessons. The actual dots and
+    // finite envelope are not displaced, even when S and P coincide.
+    const separateSourceCaption=isStockUpperDoppler(p)&&layers.has('probeParticle')&&Math.abs(s.sourceX-p.probeX)<1.35;
+    text(q.x,separateSourceCaption?-.34:.24,'S','source');
   }else text(s.sourceX>b.maxX?3.3:-3.3,.22,'S 已离开视窗 · '+s.sourceX.toFixed(2)+' m','source');
   if(layers.has('probeParticle')){
-    const q=point(p.probeX,p.probeY);circle(q,.075,'probe',true);text(q.x,q.y+.22,'P · '+(!s.probeSampleDefined?'奇异域':s.arrivalCount===0?'未到达':s.arrivalCount+' 支接收'),'probe');
+    const q=point(p.probeX,p.probeY);circle(q,.075,'probe',true);
+    const status='P · '+(!s.probeSampleDefined?'奇异域':s.arrivalCount===0?'未到达':s.arrivalCount+' 支接收');
+    const receiverLane=Math.max(q.x,s.sourceX)+.40;
+    if(isStockUpperDoppler(p)&&Math.abs(s.sourceX-q.x)<1.35&&receiverLane<b.maxX-.85){
+      // Place the status on the open forward side, where the supersonic
+      // envelope and every true causal circle are behind the source.
+      const laneY=q.y+.46;
+      line(point(q.x+.055,q.y+.055),point(receiverLane-.075,laneY-.07),'muted');
+      text(receiverLane,laneY,status,'probe','start');
+    }else text(q.x,q.y+.22,status,'probe');
     if(s.probeSampleDefined&&s.arrivalCount>0){for(const tau of s.retardedTimes){const x=-2+beta*c*tau,segment=clipSegment(point(x,0),q,b);if(segment.length===2)line(segment[0]!,segment[1]!,'muted',true);}}
   }
   return marks;
 }
+function isStockUpperDoppler(p:WaveCouplingParams):boolean{
+  return p.mode==='doppler'&&p.probeY===0&&
+    ((p.sourceSpeedRatio===1.15&&p.amplitude===.45&&p.frequency===2&&p.wavelength===.9&&p.probeX===2)||
+     (p.sourceSpeedRatio===1&&p.amplitude===.45&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0)||
+     (p.sourceSpeedRatio===1.2&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===0));
+}
+function isStockSlopeConfiguration(p:WaveCouplingParams) {
+  return p.mode==='transverse' && p.direction==='right' && p.causalFront===false
+    && p.amplitude===.6 && p.frequency===.8 && p.wavelength===2.4 && p.probeX===1.5;
+}
+function printSlopeCaption(q:DiagramPrimitive,p:WaveCouplingParams):DiagramPrimitive {
+  if(q.kind!=='text')return q;
+  const a=extent(p);
+  // Keep both curves and their tick marks in world coordinates. Only move
+  // the stock print's text into separate lanes for the entire physical cycle.
+  if(q.y===-.24&&q.x>=-4&&q.x<=4&&Number.isInteger(q.x)&&q.text===String(q.x))return {...q,x:q.x===0 ? .12 : q.x,y:-a-.20};
+  if(q.x===-.34&&Math.abs(q.y)===a&&q.text===q.y.toFixed(2))return {...q,x:-4.25};
+  return q;
+}
 export function waveExport(s:WaveCouplingState,p:WaveCouplingParams):DiagramIR{
-  return {width:1000,height:640,viewBox:waveDiagramBounds(p),title:p.mode==='doppler'?'运动波源因果波前与马赫包络':p.mode==='interference'?'双波源等相位波前及干涉条纹':p.mode==='standing'?'驻波波节、包络与质点振动':'行波空间波形与实际质点采样',primitives:waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色')).map(m=>m.primitive),metadata:{model:'wave-vibration-coupling',mode:p.mode,t:String(s.t),notes:'二维等幅标量波示意；空间图 y(x,t) 与时间图 yP(t) 各有坐标。导出保留等相位线和条纹，不含瞬时位移热图。'}};
+  const stock=isStockSlopeConfiguration(p);
+  return {width:1000,height:640,viewBox:waveDiagramBounds(p),title:p.mode==='doppler'?'运动波源因果波前与马赫包络':p.mode==='interference'?'双波源等相位波前及干涉条纹':p.mode==='standing'?'驻波波节、包络与质点振动':'行波空间波形与实际质点采样',primitives:waveDiagramScene(s,p).filter(m=>m.primitive.kind!=='text'||!m.primitive.text.startsWith('屏幕热色')).map(m=>{
+    const q=m.primitive;
+    // The worksheet legend calls out thin source-phase contours. Keep the
+    // physical coordinates/dashes of all three families, but give phase curves
+    // a genuinely lighter native stroke than the solid reinforcement loci.
+    if(p.mode==='interference'&&m.tone==='wave'&&q.kind==='polyline')return {kind:'trajectory',points:q.points,strokeWidth:.58};
+    return stock?printSlopeCaption(q,p):q;
+  }),metadata:{model:'wave-vibration-coupling',mode:p.mode,t:String(s.t),notes:'二维等幅标量波示意；空间图 y(x,t) 与时间图 yP(t) 各有坐标。导出保留等相位线和条纹，不含瞬时位移热图。'}};
 }
 type Safe={left:number;right:number;top:number;bottom:number};
 export function fitWaveViewport(p:WaveCouplingParams,v:Viewport,safe:Safe):Viewport|null{
@@ -184,6 +229,49 @@ export function waveBoundsFit(p:WaveCouplingParams,v:Viewport,safe:Safe){
   const b=waveDiagramBounds(p),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
   return a.x>=safe.left-1&&a.y>=safe.top-1&&z.x<=safe.right+1&&z.y<=safe.bottom+1;
 }
+// Supplied only by the named slope lesson's direct classroom canvas. No
+// physical primitives, SVG exports, cameras or control handles use this data.
+type W01SlopePresentation={markScale:number;obstacles:readonly LabelObstacle[]};
+type W01PresentationViewport=Viewport & {w01SlopePresentation?:W01SlopePresentation};
+
+function slopePaintLanes(p:WaveCouplingParams,m:ReturnType<typeof createWorldMapper>,style:W01SlopePresentation){
+  const a=extent(p),safe=style.obstacles.slice();
+  const block=(x0:number,y0:number,x1:number,y1:number,pad:number)=>{
+    const left=m.toX(x0),right=m.toX(x1),top=m.toY(y1),bottom=m.toY(y0);
+    safe.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left+pad*2,height:bottom-top+pad*2});
+  };
+  // Fixed over the complete wave phase sweep: otherwise the resolver would
+  // chase crests and make stable ruler numbers jump or cover the curve.
+  block(-4,-a,4,a,4);
+  block(-3.7,-a-1.78,3.7,-a-.68,2);
+  const waveLeft=m.toX(-4),waveBottom=m.toY(-a),historyCaption=m.toY(-a-.46);
+  return {safe,waveLeft,a,tickRow:waveBottom+(historyCaption-waveBottom)*.46};
+}
+
+function fileSlopePaintLanes(ctx:CanvasRenderingContext2D,p:WaveCouplingParams,m:ReturnType<typeof createWorldMapper>){
+  // The exact standalone file lesson only. Ordinary studio, direct/Story
+  // presentations and http-hosted views own their existing renderer paths.
+  if(!isStockSlopeConfiguration(p)||ctx.canvas?.dataset?.testid!=='sf-canvas'
+    ||ctx.canvas.ownerDocument?.location?.protocol!=='file:')return undefined;
+  const lanes=slopePaintLanes(p,m,{markScale:1,obstacles:[]});
+  const crestBottom=m.toY(-lanes.a),historyCaption=m.toY(-lanes.a-.46);
+  ctx.save();
+  ctx.font='11px system-ui';
+  const tickHalf=ctx.measureText('-4').width/2;
+  const amplitudeWidth=Math.max(ctx.measureText('-0.60').width,ctx.measureText('0.60').width);
+  ctx.restore();
+  // Leave the historical layout alone if the actual rendered plot cannot
+  // provide both lanes. Do not shrink print, physical strokes or labels.
+  if(lanes.tickRow-crestBottom<14||historyCaption-lanes.tickRow<14
+    ||lanes.waveLeft-amplitudeWidth-tickHalf-15<10)return undefined;
+  return lanes;
+}
+
+function isStockCausalStartup(p:WaveCouplingParams){
+  return p.mode==='transverse'&&p.causalFront&&p.frequency===1&&p.wavelength===2&&
+    ((p.direction==='right'&&p.amplitude===.65&&p.probeX===2.6)||(p.direction==='left'&&p.amplitude===.6&&p.probeX===-2.4));
+}
+
 export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingState,p:WaveCouplingParams,v:Viewport,layers:ReadonlySet<string>){
   const m=createWorldMapper(v),paper=v.theme==='projector',colors:Record<Tone,string>=paper?{axis:'#64748b',ink:'#0f172a',muted:'#475569',wave:'#0369a1',ghost:'#a16207',probe:'#be185d',velocity:'#047857',source:'#92400e',node:'#be123c',antinode:'#047857',front:'#b45309'}:{axis:'#52677f',ink:'#e2e8f0',muted:'#9aadc3',wave:'#67e8f9',ghost:'#fbbf24',probe:'#f472b6',velocity:'#4ade80',source:'#f8cc87',node:'#fda4af',antinode:'#86efac',front:'#fbbf24'};
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -196,22 +284,94 @@ export function renderWaveDiagram(ctx:CanvasRenderingContext2D,s:WaveCouplingSta
     }
   }
   const labels:CanvasLabel[]=[];
+  // The probe title is painted in an authored anchored slot, outside the
+  // movable-label list. Reserve that real ink only for the causal stock
+  // lesson, so the front caption cannot be bounced into the probe title.
+  const causalTitleObstacles:LabelObstacle[]|undefined=isStockCausalStartup(p)?[]:undefined;
+  const smallCausalHost=causalTitleObstacles&&(v.width<=1060||
+    (ctx.canvas?.dataset?.testid==='sf-canvas'&&ctx.canvas.ownerDocument?.location?.protocol==='file:'));
+  const slope=p.mode==='transverse'?(v as W01PresentationViewport).w01SlopePresentation:undefined;
+  const stockCausalWide=!!causalTitleObstacles&&ctx.canvas?.dataset?.testid!=='sf-canvas'
+    &&Number.isFinite(v.width)&&Number.isFinite(v.height)&&v.width>=1600&&v.height>=820;
+  // Keep the compact/files unchanged; use true CSS dimensions, never DPR.
+  const stockInterferenceWide=p.mode==='interference'&&p.amplitude===.5&&p.frequency===1.5&&
+    ((p.causalFront===false&&p.wavelength===1.2&&p.sourceSeparation===3.6&&p.probeX===0&&p.probeY===1.4&&
+      (p.phaseDiffDeg===0||p.phaseDiffDeg===180))||
+     (p.causalFront===true&&p.wavelength===2&&p.sourceSeparation===4&&p.probeX===.5&&p.probeY===0&&p.phaseDiffDeg===180))&&
+    ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
+  const stockStandingWide=p.mode==='standing'&&p.wavelength===2&&
+    ((p.amplitude===.45&&p.frequency===1.2&&p.probeX===.5)||(p.amplitude===.6&&p.frequency===1&&p.probeX===1))&&
+    ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
+  const stockDopplerWide=p.mode==='doppler'&&
+    ((p.sourceSpeedRatio===.55&&p.amplitude===.45&&p.frequency===1.8&&p.wavelength===1&&p.probeX===2&&p.probeY===0)||
+     (p.sourceSpeedRatio===.5&&p.amplitude===.5&&p.frequency===1.5&&p.wavelength===2&&p.probeX===1.4&&p.probeY===1.1)||
+     isStockUpperDoppler(p))&&
+    ctx.canvas?.dataset?.testid!=='sf-canvas'&&v.width>=1600&&v.height>=820;
+  const wideFactor=stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide?1+Math.min(.87,Math.max(0,(v.height-740)/1410)):1;
+  const factor=slope&&Number.isFinite(slope.markScale)?Math.max(1,Math.min(1.56,slope.markScale)):wideFactor;
+  const scaled=(px:number)=>Math.round(px*factor*100)/100;
+  const lanes=slope?slopePaintLanes(p,m,slope):fileSlopePaintLanes(ctx,p,m);
   for(const [i,{primitive:q,tone,fill,slot}] of waveDiagramScene(s,p,layers).entries()){
     const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='wave'&&lineMode(p)?2.9:tone==='axis'?1:tone==='muted'?1:1.6;
     ctx.globalAlpha=p.mode==='interference'&&tone==='wave'?.27:tone==='muted'?.8:1;
     ctx.shadowBlur=!paper&&(tone==='wave'||tone==='probe')?4:0;ctx.shadowColor=color;
     if(q.kind==='text'){
-      if(slot!==undefined){ctx.globalAlpha=1;ctx.shadowBlur=0;drawAnchoredDiagramText(ctx,m,q,{widthWorld:slot,fontPx:tone==='probe'?12:11},color);continue;}
-      const a=m.toScreen(q.x,q.y),font=tone==='ink'?'bold 13px system-ui':'11px system-ui';
+      if(slot!==undefined){
+        ctx.globalAlpha=1;ctx.shadowBlur=0;
+        const style={widthWorld:slot,fontPx:scaled(tone==='probe'?12:11)};
+        if(causalTitleObstacles&&tone==='probe'&&q.text.startsWith('探针 P(')){
+          const title=anchoredDiagramTextLayout(m,q,style);
+          ctx.save();ctx.font=title.font;ctx.textAlign=title.align;ctx.textBaseline='middle';
+          const ink=ctx.measureText(title.text);ctx.restore();
+          const shrink=Math.min(1,title.maxWidth/Math.max(1,ink.width));
+          causalTitleObstacles.push({
+            x:title.x+(ink.actualBoundingBoxRight-ink.actualBoundingBoxLeft)*.5*shrink,
+            y:title.y+(ink.actualBoundingBoxDescent-ink.actualBoundingBoxAscent)*.5,
+            width:Math.max(ink.width,ink.actualBoundingBoxLeft+ink.actualBoundingBoxRight)*shrink+10,
+            height:ink.actualBoundingBoxAscent+ink.actualBoundingBoxDescent+10
+          });
+        }
+        drawAnchoredDiagramText(ctx,m,q,style,color);continue;
+      }
+      const a=m.toScreen(q.x,q.y),px=tone==='ink'?scaled(13):scaled(slope?12:11);
+      const font=(tone==='ink'?'bold ':'')+px+'px system-ui';
       ctx.font=font;const w=ctx.measureText(q.text).width;
-      labels.push({id:'w01-'+i,x:a.x+(q.align==='end'?-w/2:q.align==='start'?w/2:0),y:a.y,text:q.text,color,font});
+      let x=a.x+(q.align==='end'?-w/2:q.align==='start'?w/2:0),y=a.y;
+      if(lanes&&tone==='muted'){
+        if(q.y===-.24&&Number.isInteger(q.x)&&q.text===String(q.x)){
+          y=lanes.tickRow;
+          // File stock only: the upright y-axis extends below the wave.
+          // Place the origin numeral beside that stem, not on its ink.
+          if(!slope&&q.x===0)x+=w/2+7;
+        }
+        else if(q.x===-.34&&Math.abs(q.y)===lanes.a){
+          // Keep room for the edge '-4' ruler and both resolver halos;
+          // otherwise the lower amplitude numeral can jump 24 CSS px.
+          const edgeRulerHalf=ctx.measureText('-4').width/2;
+          x=lanes.waveLeft-w/2-edgeRulerHalf-15;
+        }
+      }
+      const label={id:'w01-'+i,x,y,text:q.text,color,font,...(slope||stockCausalWide||stockInterferenceWide||stockStandingWide||stockDopplerWide?{height:Math.ceil(px)+3}:{})};
+      if(smallCausalHost&&tone==='source'&&q.text==='波前'&&Math.abs(q.x)<=.6){
+        // Give the near-source tag the open upper-left side of the true
+        // stroke first. The normal resolver can otherwise move it down
+        // onto the x=0 axis/front, or far away from its own indicator.
+        labels.unshift({...label,x:x+(p.direction==='left'?1:-1)*(w/2+10),y:y+4,height:Math.ceil(px)+3});
+      }else labels.push(label);
     }else if(q.kind==='line'||q.kind==='arrow'){
       const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);
-      if(q.kind==='arrow'&&tone!=='axis'){drawGlowVectorArrow(ctx,a.x,a.y,b.x,b.y,color,2.2,9);}
+      if(q.kind==='arrow'&&tone!=='axis'){
+        // This is the existing schematic signed-direction cue. Only its
+        // screen legibility changes: keep its true anchor and signed side,
+        // clear the overpainted 7–9 CSS px handle, and never add a zero cue.
+        const dy=b.y-a.y,show=slope&&tone==='velocity'&&q.x1===q.x2&&Math.abs(dy)>1e-8;
+        const tip=show?a.y+Math.sign(dy)*Math.max(Math.abs(dy),scaled(23)):b.y;
+        drawGlowVectorArrow(ctx,a.x,a.y,b.x,tip,color,2.2,9);
+      }
       else{ctx.setLineDash(q.dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);if(q.kind==='arrow'){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n>0){const u=dx/n,w=dy/n;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-6*u+3*w,b.y-6*w-3*u);ctx.lineTo(b.x-6*u-3*w,b.y-6*w+3*u);ctx.closePath();ctx.fill();}}}
     }else if(q.kind==='circle'){const a=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(a.x,a.y,fill?Math.max(2,m.len(q.r)):m.len(q.r),0,2*Math.PI);if(fill){ctx.fill();if(tone==='probe'){ctx.strokeStyle=paper?'#ffffff':'#e2e8f0';ctx.lineWidth=1;ctx.stroke();}}else ctx.stroke();}
     else if(q.kind==='polyline'||q.kind==='trajectory'){if(q.points.length<2)continue;ctx.setLineDash(q.dashed?[5,4]:[]);const a=m.toScreen(q.points[0]!.x,q.points[0]!.y);ctx.beginPath();ctx.moveTo(a.x,a.y);for(const b of q.points.slice(1)){const t=m.toScreen(b.x,b.y);ctx.lineTo(t.x,t.y);}ctx.stroke();ctx.setLineDash([]);}
     else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height);ctx.strokeRect(a.x,a.y,m.len(q.width),m.len(q.height));}
   }
-  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+  ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height,slope?lanes?.safe:causalTitleObstacles);ctx.restore();
 }

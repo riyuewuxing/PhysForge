@@ -1,0 +1,62 @@
+name: V4 T08 scoped independent offline inventory
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths: ['.github/workflows/v4-visual-requalification-t08-offline-inventory.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  singlefiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      PHYSFORGE_PRODUCT_SHA: 7339382ed35e83d857400e9cd3e3d9433162bda0
+      PF_OFFLINE_SHARD: ${{ matrix.shard }}
+      PF_OFFLINE_PARTS: '6'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47128439485
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare known Chromium and verify runner-local font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+      - name: Build and open model-specific HTML files with network disabled
+        timeout-minutes: 8
+        run: node scripts/requalification-offline-inventory.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-offline-inventory-${{ matrix.shard }}
+          path: artifacts/v4-offline-inventory/
+          retention-days: 14
+          if-no-files-found: warn

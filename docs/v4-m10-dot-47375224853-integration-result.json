@@ -1,0 +1,71 @@
+{
+  "kind": "M10_NATIVE_REBIND_AND_TEST_ORACLE_ERRATUM",
+  "run": 47375224853,
+  "head": "dd0cf3d8e64d6c1de50011590645ef1a9cfa9b37",
+  "isolatedProduct": "68ee9ac6a194691285a9352284d1578b129572e9",
+  "official": {
+    "passed": [
+      "build",
+      "kepler",
+      "solar"
+    ],
+    "failed": [
+      "hohmann",
+      "binary"
+    ]
+  },
+  "readback": {
+    "kepler": {
+      "artifact": 15861206488,
+      "files": 5,
+      "observedTime": 1.795833333333341,
+      "portraitFormula": [
+        259,
+        259
+      ],
+      "realSpatialParity": true
+    },
+    "solar": {
+      "artifact": 15860278686,
+      "files": 3,
+      "observedTime": 4.01250000000001,
+      "fourKFormula": [
+        532,
+        532
+      ]
+    },
+    "hohmann": {
+      "artifact": 15860872461,
+      "files": 3,
+      "observedTime": 7.612500000000707,
+      "portraitOuterScrollAndClient": [
+        325,
+        318
+      ],
+      "portraitInnerScrollAndClient": [
+        100,
+        100
+      ],
+      "labelCollisionCheck": "passed on scored portrait",
+      "exception": "Outer dock overflows 7 CSS pixels; no assertion relaxation. Latest raw shows all critical readout lines visible in this one frame, not proof of no overflow."
+    },
+    "binary": {
+      "artifact": 15859679744,
+      "files": 2,
+      "knownVisual": "five identifiable markers and labels in original",
+      "exception": "New harness used the old body-minus-test-point displacement with a gradient minus, invalidating its own bracket; render occurred, analytical assertion recording stopped."
+    }
+  },
+  "oracleErratum": {
+    "supersedes": "Earlier checkpoint incorrectly blamed the archived Hydrogen force sign. Its d=x_body−x_test with +signed magnitude is exactly attractive, and is algebraically equal to the − gradient with d=x_test−x_body. The new harness erroneously mixed the conventions. Existing physical engine and old analytic evidence do not have this sign error.",
+    "fixedConvention": "d=x_test−x_body, subtract signed gravitational acceleration; requires explicit sign-change bracket, test residual before trying to link live native centers.",
+    "sameRootsAtQ003": [
+      0.7696434854953631,
+      1.2011912466637744,
+      -1.0124985063274963
+    ],
+    "validation": "Both implementations evaluated on each independent root within 1e−12; new harness model verified separately before release of a new witness."
+  },
+  "canonicalStrictCount": 55,
+  "promotion": false
+}

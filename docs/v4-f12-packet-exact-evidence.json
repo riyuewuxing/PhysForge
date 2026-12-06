@@ -1,0 +1,135 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47076053013/artifacts/15702699332",
+  "archiveSha256": "6c28e730b35ed9015cb12bde079430ce83cd3bfa4a0808ade990043d08e44aff",
+  "reportSha256": "d2c3a217dae83028bec3251c93526346477aa050bc7525afaad1e5dc09b7f2af",
+  "source": "2a27b1d53df686f20924425d4b3a64c6365fb025",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.88",
+  "scope": "finite-box wavepacket occupations and signed Lorentz cases, no asymptotic transmission/resonance claim or strict visual sign-off",
+  "packets": {
+    "single-k2": {
+      "initial": {
+        "energy": 1.9858804446438638,
+        "transmission": 2.171989800923278e-09,
+        "left": -0.782778864970652,
+        "right": 0.7827788649706449
+      },
+      "sampleCount": 109,
+      "last": {
+        "t": 18.0249999999993,
+        "left": 0.8713062507072978,
+        "middle": 1.0846780828116885e-05,
+        "right": 0.12868290251339617,
+        "norm": 1.0000000000015217,
+        "energy": 1.985880444646883,
+        "edgeMax": 5.408025465984048e-09
+      },
+      "maximumEdgeOccupation": 5.408025465984048e-09
+    },
+    "double-k2": {
+      "initial": {
+        "energy": 1.9858827657845897,
+        "transmission": 3.0080437516009226e-11,
+        "left": -2.9354207436399236,
+        "right": 2.9354207436399165
+      },
+      "sampleCount": 109,
+      "last": {
+        "t": 18.041666666665964,
+        "left": 0.7002078513603202,
+        "middle": 0.14233344803590509,
+        "right": 0.157458700605247,
+        "norm": 1.0000000000014715,
+        "energy": 1.9858827657875207,
+        "edgeMax": 1.2732116440055774e-07
+      },
+      "maximumEdgeOccupation": 1.2732116440055774e-07
+    },
+    "double-k26": {
+      "initial": {
+        "energy": 3.3183680505348816,
+        "transmission": 3.0080437516009226e-11,
+        "left": -2.9354207436399236,
+        "right": 2.9354207436399165
+      },
+      "sampleCount": 92,
+      "last": {
+        "t": 15.029166666666134,
+        "left": 0.4342072696060358,
+        "middle": 0.047374574178096936,
+        "right": 0.5184181562170485,
+        "norm": 1.0000000000011813,
+        "energy": 3.3183680505388025,
+        "edgeMax": 9.07122152146788e-08
+      },
+      "maximumEdgeOccupation": 9.07122152146788e-08
+    }
+  },
+  "lorentz": [
+    {
+      "beta": 0.95,
+      "x": 2,
+      "t": 6,
+      "observables": {
+        "t": 0,
+        "gammaFactor": 3.202563076101742,
+        "eventXPrime": -11.849483381576443,
+        "eventCtPrime": 13.13050861201714,
+        "intervalS2": 32,
+        "intervalPrimeS2": 31.99999999999997,
+        "intervalError": 2.842170943040401e-14,
+        "twinStayProperTime": 10,
+        "twinTravelerProperTime": 3.1224989991992
+      }
+    },
+    {
+      "beta": -0.95,
+      "x": -4,
+      "t": 1,
+      "observables": {
+        "t": 0,
+        "gammaFactor": 3.202563076101742,
+        "eventXPrime": -9.767817382110312,
+        "eventCtPrime": -8.967176613084877,
+        "intervalS2": -15,
+        "intervalPrimeS2": -14.999999999999986,
+        "intervalError": 1.4210854715202004e-14,
+        "twinStayProperTime": 10,
+        "twinTravelerProperTime": 3.1224989991992
+      }
+    },
+    {
+      "beta": 0.6,
+      "x": -4,
+      "t": -4,
+      "observables": {
+        "t": 0,
+        "gammaFactor": 1.25,
+        "eventXPrime": -2,
+        "eventCtPrime": -2,
+        "intervalS2": 0,
+        "intervalPrimeS2": 0,
+        "intervalError": 0,
+        "twinStayProperTime": 10,
+        "twinTravelerProperTime": 8
+      }
+    }
+  ],
+  "photos": {
+    "single-k2-interaction.png": "871cc6158606873c8f0e14a9f9d6ccb2922af3751bfbc2be6662cae56375c935",
+    "single-k2-separation.png": "c0c920663d0eeacf9406311f26cd3fafeb5d34d1176a137de41bea8095066531",
+    "double-k2-interaction.png": "f6964d7d0100b7b461db9cee9386920dbe9da6587b1b0efcd75b241b19ea0fa3",
+    "double-k2-separation.png": "4ff3979b55c888a1c25f5c4921e206a9008ccc3f52db9b79cdc206a57d896e78",
+    "double-k26-interaction.png": "9abc13e1725bcbc258d77b5647fae84d2ccc3ff1321c548ea8625f96b2d78e17",
+    "double-k26-separation.png": "c2bf5adae582829a624d792d028ecdb6f7416be94895ac906ad319066ad3184f",
+    "lorentz-0.95.png": "661179bb804c2ce53740f46b099a65ade623202f743732bd5540e1173a25846a",
+    "lorentz--0.95.png": "1b296e87fc462b45566637096fbcec1e5027a51d396304a10a60936272738f99",
+    "lorentz-0.6.png": "98140f86410fcee031186640b5d2217a903d1f04067f8f8a7b606070ad3d0732"
+  }
+}

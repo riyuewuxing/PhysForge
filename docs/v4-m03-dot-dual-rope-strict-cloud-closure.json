@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "review": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "stockOnly": true,
+  "model": "mech-constrained-velocity",
+  "preset": "dual-rope-asymmetric",
+  "rootNowClosedAfterDeterministicGates": true,
+  "strictDelta": 1,
+  "recordedGlobalBefore": 65,
+  "recordedAfterThis": 66,
+  "stage": "8fe71365a3efb66ddbdcba99549e659cf3401333 plus unrelated newer O01 compact guard",
+  "printPlugin": "0995047ddc2b30e840d93d8511b5322de8167d54",
+  "A": [
+    47327300470,
+    15837832076,
+    "real Chromium initial/transition/actual stopping boundary, full exit and terminal two steps held."
+  ],
+  "B": [
+    47327300470,
+    15837832076,
+    47399402498,
+    15874048540,
+    "16 real matrix views, 21 original hashes confirmed. Scoped true Story 1280/1920/3840 restores both diagrams and payload body."
+  ],
+  "C": [
+    47329679183,
+    15838202525,
+    "31 real physical samples, two actual rope lengths and analytic lower circle intersection projected velocity checked, max 7.11e−15. Solver stops at sum of lengths D+0.06 m margin; observed 0.4927669525146479 vs 0.49276695296636863 s, not tension/inertial extrapolation."
+  ],
+  "D": [
+    47329679183,
+    15838202525,
+    "32 actual unique native CDP frames independently verified, max archived frame gap 0.10610s including preplay, shortest motion never replaced by fabricated frames."
+  ],
+  "E": [
+    47399402498,
+    15874048540,
+    47400511541,
+    15874604314,
+    "Read original workbench and fullscreen both UHD themes, actual terminal and continuous frames. Fixed native full Story4 and real monochrome lower/right text separation. Same 18 physical SVG elements and 15 other captions exact at .05s; only v⊥ isolated."
+  ],
+  "F": [
+    47337797534,
+    15842089391,
+    47398790208,
+    15876472888,
+    47399913112,
+    15873734419,
+    47401853957,
+    15877887096,
+    "Original time/speed/frame and reset proof; actual parameter/radius drag and canvas layer restore, scoped direct file, real ruler recovery exact 3.000 m, manual Story4 wheel and return. Actual ten independent A/B clicks preserve prior samples, degree/speed axes distinct, two rope projections 1.50/0.90 m/s; paused fifth sample at 4/60 s then original channels restore. No applicable plugin 3D."
+  ],
+  "G": [
+    47400511541,
+    15874604314,
+    "15/15 tests, web typecheck, physics source unchanged. Recovering ruler does not move camera or physics. Root verified proofs against production dependency guards rather than treating old wholesale app as current."
+  ],
+  "extendedReceipt": "simulations/mech-constrained-velocity/V4_M03_DUAL_LUNA_A_RECEIPT.md",
+  "limitations": {
+    "mainMerged": false,
+    "hardware": "NOT_RUN",
+    "BYOK": "NOT_RUN",
+    "noSystemCjk": "OPEN",
+    "L3": "NOT_RUN"
+  }
+}

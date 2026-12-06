@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ParamRecord, Viewport } from '@physforge/sim-sdk';
 import { worldToScreen, screenToWorld } from './ViewportController.js';
-import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds } from './presentationCamera.js';
+import { fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane } from './presentationCamera.js';
 import { equilibriumGeometry } from '../../../../simulations/mech-dynamic-equilibrium/plugin.js';
 import { angleRange, createInitialState, type EquilibriumParams } from '../../../../simulations/mech-dynamic-equilibrium/engine.js';
 import { equilibriumPresets } from '../../../../simulations/mech-dynamic-equilibrium/presets.js';
@@ -139,5 +139,49 @@ describe('finite workbench diagram lanes',()=>{
     expect(workbenchDiagramBounds('stse-em-devices-suite',{device:'velocity-selector'})).toBeNull();
     expect(workbenchDiagramBounds('em-electrostatic-field',{mode:'uniform-three-point'})).toBeNull();
     expect(workbenchDiagramBounds('builder-optics-ray',{})).toBeNull();
+  });
+});
+
+describe('measured presentation readout lane',()=>{
+  const canvas={left:20,top:100,width:1440,height:900};
+  it('does not subtract title/formula chrome docked out of the canvas',()=>{
+    const lane=resolveCanvasReadoutLane(canvas,{left:40,right:500,top:12,bottom:90},{left:1468,right:1770,top:0,bottom:240});
+    expect(lane).toEqual({left:16,right:1424,top:12});
+  });
+  it('reserves real title height and the overlay formula edge',()=>{
+    const lane=resolveCanvasReadoutLane(canvas,{left:40,right:182,top:106,bottom:170},{left:1040,right:1430,top:110,bottom:400});
+    expect(lane).toEqual({left:16,right:1004,top:80});
+  });
+});
+
+describe('M10 closed Kepler presentation bounds & cutoff', () => {
+  it.each([0.7, 1.0, 1.2, 1.3, 1.309])('fits finite closed Kepler guide for v0Ratio=%s', (v0Ratio) => {
+    const params: ParamRecord = { mode: 'kepler-ellipse', v0Ratio, r2OverR1: 2.4 };
+    const bounds = presentationDiagramBounds('astro-orbital-mechanics', params);
+    expect(bounds).not.toBeNull();
+    for (const [width, height] of [[1280, 720], [1920, 1080], [3840, 2160], [720, 1280]] as const) {
+      const vp: Viewport = { width, height, dpr: 2, scale: (0.42 / 0.24) / 2.6, offsetX: 0.05 * width, offsetY: 0 };
+      const fit = fitPresentationDiagram('astro-orbital-mechanics', params, vp);
+      expect(fit).not.toBeNull();
+      const a = worldToScreen(bounds!.minX, bounds!.maxY, fit!.camera);
+      const b = worldToScreen(bounds!.maxX, bounds!.minY, fit!.camera);
+      expect(a.x).toBeGreaterThanOrEqual(24 - 1e-6);
+      expect(a.y).toBeGreaterThanOrEqual(24 - 1e-6);
+      expect(b.x).toBeLessThanOrEqual(width - 24 + 1e-6);
+      expect(b.y).toBeLessThanOrEqual(height - 24 + 1e-6);
+    }
+  });
+
+  it.each<ParamRecord>([
+    { mode: 'kepler-ellipse', v0Ratio: 1.31 },
+    { mode: 'kepler-ellipse', v0Ratio: 1.41 },
+    { mode: 'kepler-ellipse', v0Ratio: Math.SQRT2 },
+    { mode: 'kepler-ellipse', v0Ratio: 1.45 },
+    { mode: 'hohmann-transfer', r2OverR1: 2.4 },
+    { mode: 'binary-lagrange', massRatioQ: 0.03 }
+  ])('returns null for clipped/open or non-Kepler modes %j', (params) => {
+    const vp: Viewport = { width: 1280, height: 720, dpr: 2, scale: 0.67, offsetX: 64, offsetY: 0 };
+    expect(presentationDiagramBounds('astro-orbital-mechanics', params)).toBeNull();
+    expect(fitPresentationDiagram('astro-orbital-mechanics', params, vp)).toBeNull();
   });
 });

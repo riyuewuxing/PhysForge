@@ -1,0 +1,42 @@
+{
+  "asOfUtc": "2026-12-04T19:03:00Z",
+  "branch": "cloud/v4-visual-requalification-t02-dot",
+  "strictCloud": {
+    "signed": 67,
+    "total": 258,
+    "remaining": 191
+  },
+  "lastProductCommit": "f5de80a022f9cbd9fe698f485e24134ed13b25c2",
+  "scopedAccepted": [
+    {
+      "id": "O01-zero-contact",
+      "commit": "69224d26a9321e32bd9246933d7eef917a216778",
+      "receipt": "v4-o01-zero-contact-axis-native-47402917302-readback.json"
+    },
+    {
+      "id": "E04-battery-worksheet-native-text",
+      "commit": "f5de80a022f9cbd9fe698f485e24134ed13b25c2",
+      "receipt": "v4-e04-dot-battery-polish-47402224254-readback.json"
+    }
+  ],
+  "active": {
+    "e04BatteryFallback": {
+      "ref": "cloud/verify-dot-e04-battery-fbd-label",
+      "source": "c76e78f4bdd0e172a45d563931617f7926ad9c5e",
+      "run": 47404055918,
+      "state": "Pending authentic browser evidence; 33 focused tests passed in cloud checkout. Shared Stage and generic overlay gain optional inputs that activate for single-battery with native force layer off only. No physics delta. Do not promote until native original checks and strict gate closure."
+    },
+    "b4TwoCollisions": {
+      "run": 47403167814,
+      "state": "Scoped controls evidence accepted for candidate owner review; both collision captions need classroom scale, native Step/Reset on standalone file, and final proof reviews. Shared 4K handle not part of owner write scope."
+    },
+    "e04IdealCap": {
+      "state": "Owned separately; do not count older numeric-label positional fix as full current sign-off."
+    }
+  },
+  "notSigned": [
+    "Final L3",
+    "Real iPad/GPU/projector and BYOK",
+    "No-system-CJK"
+  ]
+}

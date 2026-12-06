@@ -1,0 +1,26 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "hemisphere-suspended-rope",
+  "exactScope": "Ideal classroom equilibrium sphere and rope only, no physical rigging advice",
+  "qualified": {
+    "before": 117,
+    "after": 118,
+    "eligible": 258
+  },
+  "source": "e9aad47f78e5eab024a30fa833bd6c8b41586f35",
+  "product": "77eeb0ed99c3d8c9aa7632c6c544cf041d2f0c32",
+  "links": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47456469831/artifacts/15904748115",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47457140226/artifacts/15905158068",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47458253157/artifacts/15906296041",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47458484468/artifacts/15906106627"
+  ],
+  "A": "True native pointers 0→1, forced over upper bound→51 and actual variable h/R family shape; real layer restore and no fake motion while held.",
+  "B": "Exact composed 1024 generated 4th scene: previously over title, current tension/top labels minimum 13.24px text-to-title, real changed angle 25.78px and identical scale/camera. Current native UHD and applicable side modes originally inspected; no hardware claim.",
+  "C": "For R=1,h=.6,m=2 support N=12.25N and true T range sample starts at 7.354974N near 1°; θ→0+ limit 7.3500N outside achievable range 1–51°. At θ=0 only N+T=mg, not unique. Actual constraint (1+h/R) cosθ≥1 used to interpret angle. All saw state errors within 7.2e−15 for tested ideal analytic comparisons.",
+  "D": "134 unique native 1280 CDP original images and 399 actual state frames spanning actual full configured 0.01667→7.02917s scan, both reversals real, graphical and numeric clocks exactly agree for all scored states. Maximum frame interval .100s. Demo parameter scan only, not integrated mass motion.",
+  "E": "Actual monochrome native print preserves real curve/arrow geometry but adds solid/dashed distinction and keeps tense/radius captions away from OS, approximately 31.80/24.52px respectively; original reviewed. Physical device/printing not claimed.",
+  "F": "Actual handle input bound, controls, independent graphics paths; true offline no-net variable h .6→.5 and recomputed cap48°/6.5393N vs limit6.5333N; real Story exit keeps states.",
+  "G": "Neighboring modes remain validated exact outputs; update three legacy scopes to recognize independent hemisphere new labels and maintain old positive tests. Scope exact current auto publication; no main merge, no L3/BYOK or hardware.",
+  "worker": "https://github.com/riyuewuxing/PhysForge/blob/b67c53c7dd1e7ed2d79103142a5c5110b40ba61e/simulations/mech-dynamic-equilibrium/V4_M02_HEMISPHERE_SUSPENDED_ROPE_LUNA_A_RECEIPT.md"
+}

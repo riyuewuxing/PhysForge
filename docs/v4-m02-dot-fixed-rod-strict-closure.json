@@ -1,0 +1,26 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "preset": "fixed-rod-support-moment",
+  "scope": "Ideal fixed rod in classroom quasistatic model, no real load-bearing advice or external hardware qualification.",
+  "strict": {
+    "before": 115,
+    "after": 116,
+    "eligible": 258
+  },
+  "clockCandidate": "2ec2f88f9891919c304616b48ab5196aa9697e6e",
+  "plugin": "3f9eb469bc6705dcf831f17f462fcbf4188e6ea3",
+  "proofs": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47455608168/artifacts/15905130294",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47455897640/artifacts/15904632268",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47457323264/artifacts/15904891687",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47457680650/artifacts/15905645833"
+  ],
+  "A": "Actual native compact and wide frames, actual Story6, real pointer and bound cases, old valid unchanged geometry.",
+  "B": "1024 'R=13.3 N' actual complete ink, 0.608px into empty round-corner AABB not an occlusion. UHD original bit-identical to prior physically valid 4K.",
+  "C": "Actual force P vector/independent O couple and scalar moment verified; pointer β60→110 and T8→40 real reaction (−13.681,−17.988) N with M−10.485 N·m flips true drawn arc; zero preset pull removes tension arrow. Full stock sweep check residual under 1.5e−14 for tested geometry and actual sampled clock.",
+  "D": "Continuous real 122 native CDP original frames through 7.03s covering both extremes; actual current 420 same-frame readout, plot and Canvas samples all zero lag, unlike earlier 87.5/66.7ms. Angle scan teaches comparative equilibrium, no actual rod oscillation.",
+  "E": "Real 900×860 native SVG separates P force(s) and independent O couple; compact/default title and black/white line glyphs visually checked. No print-device claim.",
+  "F": "True hand drag, pull and independent layers; real unchanged Web range and readouts; real offline file click short name sixth stock, actual single step +1/60 demonstration seconds, Reset t=0 β60 and moment restored. No offline network.",
+  "G": "Exact default scope current publish only, protects controls and all prior renderer/solver logic; signed pure classroom preset, not real projector/iPad/GPU/BYOK/L3.",
+  "worker": "https://github.com/riyuewuxing/PhysForge/blob/f61ad4a90a769a9952aaf454be9eafceadc22fcd/simulations/mech-dynamic-equilibrium/V4_M02_FIXED_ROD_MOMENT_LUNA_A_RECEIPT.md"
+}

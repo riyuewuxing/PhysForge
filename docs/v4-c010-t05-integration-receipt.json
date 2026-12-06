@@ -1,0 +1,179 @@
+{
+  "cluster": 10,
+  "turn": 5,
+  "scope": "scoped evidence and incremental integration; no overall strict promotion",
+  "strict": {
+    "passed": 155,
+    "total": 258,
+    "historicalFocused": 255
+  },
+  "sources": {
+    "s02": "602b69dbfaa8277f27e3be786c79cdcf989ed716",
+    "overnight": "2aeb59b4f586478d18ae9e09d3e9ed8cbb43a8f2",
+    "combined": "b873083ea21da830df3d234ea240a52587d03bab",
+    "n03": "8c03ea28e06c7c7ffe8b2b18bacac72ef8be0c6a",
+    "x02Candidate": "7e8c73c48a265f5bcc9f7dad04333c2d14823132"
+  },
+  "runs": [
+    {
+      "run": 47605802761,
+      "passedJobs": 10,
+      "jobs": 10,
+      "tests": 79,
+      "targetCoordinate": 1,
+      "images": 163,
+      "actualGlyphs": 285,
+      "dist": 15968249495,
+      "distSha256": "43acf5070e52f6fa9da688087e413a646723b306c16a5fdedb26f8a41dbc98c6"
+    },
+    {
+      "run": 47606436152,
+      "passedJobs": 5,
+      "jobs": 5,
+      "sameDist": 15968249495,
+      "images": 96,
+      "dragCount": 12,
+      "actualTraceSamples": 1409
+    },
+    {
+      "run": 47606069887,
+      "passedJobs": 6,
+      "jobs": 6,
+      "tests": 202,
+      "images": 457,
+      "dist": 15968847397,
+      "distSha256": "2dcaabf0230045870b3704cbe2edfb4e5dd7c10c6725d728ef011e731031a043"
+    },
+    {
+      "run": 47606771743,
+      "passedJobs": 6,
+      "jobs": 7,
+      "tests": 292,
+      "dist": 15969731058,
+      "distSha256": "c3a67f8c9d9ffa8df4ad9858e5b910df4c3bbe00457b6c099afbb2afbe936345",
+      "failure": {
+        "job": "n03-phone",
+        "artifact": 15969189212,
+        "issues": [
+          "alpha and beta long labels clipping",
+          "half-life grid legend overlaps ordinate heading"
+        ]
+      },
+      "successfulAudits": [
+        15969503776,
+        15969268566,
+        15969024072,
+        15968868400,
+        15968803862
+      ]
+    },
+    {
+      "run": 47607362189,
+      "passedJobs": 8,
+      "jobs": 8,
+      "tests": 76,
+      "targetCoordinate": 1,
+      "dist": 15969419350,
+      "distSha256": "484147db0912109a52ae6b933b0096ccb0d6a8638c52317c6b37f8a935f1b277",
+      "entryGzipBytes": 332919,
+      "artifacts": [
+        15970230117,
+        15970160403,
+        15970100335,
+        15970070499,
+        15970045197,
+        15969891035,
+        15969379402,
+        15969359966
+      ],
+      "images": 98,
+      "svg": 3,
+      "html": 1,
+      "phoneFourPresets": "PASS, actual glyph bounds, unchanged fonts, preserved text",
+      "portraitContactSheet": "8 actual studio/fullscreen images visually checked"
+    },
+    {
+      "run": 47607108079,
+      "source": "d38b749f2752716ff4f7436027cff2d82fd240e5",
+      "product": "0a227a752c8150c8d30b2768027ae1361e7fd9aa",
+      "artifact": 15969701773,
+      "tests": 25,
+      "verifiedFiles": 14,
+      "issues": [
+        "auxiliary bundle receipt ends with literal backslash-n; report JSON and member hashes valid"
+      ],
+      "scope": "P04 source independently reviewed; no conflicting paths; four stock and 2 actual drags; offline and print scoped"
+    },
+    {
+      "run": 47607847548,
+      "status": "SUCCESS_SCOPED",
+      "source": "7e8c73c48a265f5bcc9f7dad04333c2d14823132",
+      "passedJobs": 1,
+      "jobs": 1,
+      "tests": 25,
+      "artifact": 15970380896,
+      "archiveSha256": "83a122170f42f5986dc0172017382acfaef3611f4ec216a5a72497ad32d27eb7",
+      "memberCount": 16,
+      "outerCRC": true,
+      "innerCRC": true,
+      "allMemberSHA256": true,
+      "reportStatus": "PASS",
+      "reportRows": 4,
+      "issues": [],
+      "pointerDrags": 2,
+      "stockPresets": 4,
+      "realFileOffline": true,
+      "receiptJsonValid": true,
+      "visualHold": "shared fullscreen title still truncated in actual phone image"
+    }
+  ],
+  "decisions": [
+    "22 overnight model source/test paths integrated; M03 two files excluded to preserve full original title/teaching subtitles; no engine or preset change",
+    "N03 uses actual text measurement to wrap long annotation and protects ordinate ink as fixed obstacle; no reduction of fonts or world coordinates",
+    "P04 3 exact validated model files copied; only audit script/workflow changed for integrated validation and valid JSON receipt"
+  ],
+  "holds": [
+    "overall N03/S02 A–G strict final signature, user hardware, shared phone titles, E07/E08 mobile density; M03 retained pending semantic-preserving review",
+    "five fixed Luna scopes independently owned; no autonomous new tasks",
+    "all source and tests on public standard runners; no main merge/deploy/publish"
+  ],
+  "finalProduct": "7e8c73c48a265f5bcc9f7dad04333c2d14823132",
+  "finalProductStatus": "integrated scoped X02 success; prior combined model evidence retained under exact source identities, not overall strict",
+  "parallelAtStop": [
+    {
+      "id": "P01-E02",
+      "head": "007496887c92047383514761db2865ea3cd3f2f4",
+      "state": "UNKNOWN",
+      "run": 47608092485,
+      "runStatus": "in_progress"
+    },
+    {
+      "id": "P02-C03",
+      "head": "d485dce133828b2373d21a2613d4ffabded1b85d",
+      "state": "UNKNOWN",
+      "run": 47608049490,
+      "runStatus": "in_progress"
+    },
+    {
+      "id": "P03-N01",
+      "head": "b07a5429c26a737bc732bb81c21261c9a21e77a5",
+      "state": "RUNNING_STALE_04:04:28Z",
+      "run": 47607811616,
+      "runStatus": "failure"
+    },
+    {
+      "id": "P04-X02",
+      "head": "9fd0a76532fb93653570de475177ab45f9578785",
+      "state": "STOPPED",
+      "done": true,
+      "integrated": true
+    },
+    {
+      "id": "P05-C01",
+      "head": "3e13ef203a47e339f4188ce1c27cb8c22f3d62ba",
+      "state": "RUNNING",
+      "run": 47608082556,
+      "runStatus": "in_progress"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+name: V4 Chat E01 native profile qualification
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-chat-e01-profile-native.yml'
+      - 'scripts/requalification-chat-e01-profile.mjs'
+      - 'simulations/em-electrostatic-field/**'
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+jobs:
+  native-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: {version: 10}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: pnpm}
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact current web and real singlefile
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/chat-e01-profile
+          pnpm --filter @physforge/web build
+          node apps/singlefile-exporter/export.mjs --model em-electrostatic-field --preset equal-same-sign-charges --out artifacts/chat-e01-profile/e01-profile.html 2>&1 | tee artifacts/chat-e01-profile/export.log
+          test -s artifacts/chat-e01-profile/e01-profile.html
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47177199542
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify runner-only CJK and native Chromium
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Native profile workbench, fullscreen and disconnected file
+        run: |
+          node --check scripts/requalification-chat-e01-profile.mjs
+          node scripts/requalification-chat-e01-profile.mjs
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-chat-e01-profile-${{ github.sha }}
+          path: artifacts/chat-e01-profile/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "model": "stse-em-devices-suite",
+  "product": "250881b6034759bd0b79103b64f2e0add2023111",
+  "harness": "cc08cf47ba45d441f5129161e3379b9afe9e5184",
+  "dist": {
+    "run": 47521001178,
+    "id": 15932986732,
+    "treeSha256": "8cff0df8ffe2cc50fe417d7fb68a309469fe797a0707117afbc7bdb334855597",
+    "entryGzipBytes": 332006
+  },
+  "visual": {
+    "run": 47521001178,
+    "artifact": 15932827726,
+    "zipSha256": "82e99c6e018ce608904e3e74da9a8c5ff63656f160d004adab462069a5bd4c00",
+    "rows": 30,
+    "pngSha256Verified": 97,
+    "mhdFrames": 11,
+    "mhdPortraitDirectMinLabelGapPx": 7.5,
+    "mhdPortraitDirectLoadShaftGapPx": 33.09,
+    "scope": "S02 formula, measured chrome and MHD native label placement; not full strict release visual acceptance."
+  },
+  "preservedFailure": {
+    "run": 47521459780,
+    "artifact": 15933676594,
+    "zipSha256": "dfef2e6dd4657f7f4b71cff9070d8dd1beae39a346d386d6a1e7d26374963bb0",
+    "reason": "Harness incorrectly treated cyclotronMaxEnergyJ as analytical limit; two rows passed, two failed. No model physics changed. Corrected audit verifies displayed analytical limit separately from discrete terminal value."
+  },
+  "focused": {
+    "run": 47521626251,
+    "job": 145679050377,
+    "artifact": 15933287738,
+    "zipSha256": "9c9eba6de3959fb0166cdf2719533beb6a4b57f03934423fff99af5ed463d151",
+    "rows": 4,
+    "allPass": true,
+    "pngSha256Verified": 14,
+    "externalRequests": 0,
+    "cases": [
+      {
+        "preset": "mhd-peak-power",
+        "loadOhm": [
+          0.8,
+          0.4,
+          1.6,
+          0.8
+        ],
+        "powerW": [
+          288000,
+          256000,
+          256000,
+          288000
+        ],
+        "currentA": [
+          600,
+          800,
+          400,
+          600
+        ],
+        "voltageV": [
+          480,
+          320,
+          640,
+          480
+        ],
+        "emfV": 960,
+        "internalOhm": 0.8,
+        "scope": "actual keyboard slider, native HUD, power closure and restore"
+      },
+      {
+        "preset": "cyclotron-classic-vs-rel",
+        "classicalRenderedTraceSamples": 486,
+        "idealClassicalLimitMeVDisplay": 21.822,
+        "classicalWall": {
+          "gapCount": 829,
+          "energyMeVDisplay": 20.725
+        },
+        "relativeDetuned": {
+          "gapCount": 203,
+          "energyMeVDisplay": 3.864,
+          "phaseSlipRad": 1.5817939141611532
+        },
+        "scope": "classical real terminal and gap energies, actual relative checkbox and detuning; not a continuous relative-phase oracle for every intermediate gap"
+      },
+      {
+        "preset": "cyclotron-gap-classroom",
+        "classicalRenderedTraceSamples": 434,
+        "idealClassicalLimitMeVDisplay": 0.388,
+        "wall": {
+          "gapCount": 11,
+          "energyMeVDisplay": 0.275
+        },
+        "scope": "classical actual terminal, gap energy and fixed pause"
+      },
+      {
+        "preset": "velocity-selector-spectrometer",
+        "selectedSpeedMps": 200000,
+        "transmissionPhysicalTimeUsDisplay": 0.3,
+        "spectrometerRadiusM": 0.00833865612347958,
+        "detectedPhysicalTimeUsDisplay": 0.281,
+        "scope": "matched selector and actual spectrometer switch, speed conservation, terminal HUD; no general off-match threshold claim"
+      }
+    ]
+  },
+  "strictVisual": "NOT_SIGNED",
+  "notRun": [
+    "all Story beats",
+    "full print and download",
+    "single-file offline",
+    "physical projector or hardware",
+    "BYOK",
+    "global L3"
+  ]
+}

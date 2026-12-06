@@ -1,0 +1,26 @@
+{
+  "preset": "half-wave-rectifier-rms",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "strictBefore": 114,
+  "after": 115,
+  "eligible": 258,
+  "composed": "797d123c658d62ad164fbeaf8cfc9ca20cfac4e7",
+  "modelBlob": "2fa6762a5992d9127d8efacf8732335e787e2146",
+  "retainedProof": {
+    "cycleComposed": "https://github.com/riyuewuxing/PhysForge/actions/runs/47457041504/artifacts/15904404741",
+    "clock": "https://github.com/riyuewuxing/PhysForge/actions/runs/47457390657/artifacts/15905555814",
+    "compactScroll": "https://github.com/riyuewuxing/PhysForge/actions/runs/47457657084/artifacts/15905681129",
+    "rootCoil": "https://github.com/riyuewuxing/PhysForge/actions/runs/47456075952/artifacts/15904647696",
+    "localWeb": "https://github.com/riyuewuxing/PhysForge/actions/runs/47455623019/artifacts/15905085496",
+    "localResistance": "https://github.com/riyuewuxing/PhysForge/actions/runs/47456117101/artifacts/15904573386",
+    "actualOffline": "https://github.com/riyuewuxing/PhysForge/actions/runs/47455220872/artifacts/15902834530"
+  },
+  "A": "Real workbench, Story2/6, actual positive/zero-load negative windows, pause, step and offline factory refresh.",
+  "B": "Compact title and chart now clear, actual last formula row is reached by 50px trusted wheel; native 1280 coil chart 43 CSS px right clearance, valid exact Ground return and no forged preset. Actual UHD teaching marks 22/23/20px, and previous physical geometry baselines for 1920/QHD used with unchanged paths.",
+  "C": "Idle ideal R10, sinusoidal e=4π sin(4πt), u=max(0,e), Urms=2πV, Pavg=(2π)²/10. Real e=-12.49753V on blocked half while u=i=p=0; Q finite plateau 1.97392088J. 12Ω example is genuine measured changed R, preserves RMS and changes Pavg 3.94784→3.28987 W. Zero signal no finite fundamental period asserted.",
+  "D": "65 unique 1280 native CDP original frames through real 1.07917s containing two source periods; 64 independently evaluated physical states. Corrected same-frame readback actual 65 states, 28 negative, 34 positive, all current Canvas/visible readouts/uPlot timestamps equal; maximum independent physical residual 2.14e−14. Video reused from earlier exact physics/geometry, not labeled as recorded after clocks were fixed.",
+  "E": "Real vector disk/graphs (two actual labels clarified; all other 7,148 bytes exact unchanged); true 43px source-chart separation into coil reference, signed source and unsigned load clear. Actual no-net HTML negative phase of same model local source reads formula and clock. No actual hardware.",
+  "F": "Real R switch through open advanced controls, actual same and mixed-unit axes with 23 samples, both layers restore exact backing, no false 3D experimental claim; 2.5D orthographic demonstration is actual supported contract.",
+  "G": "Strict scoped application to ideal stock; no solver change, preserve adjacent Full/Sine; only legacy negative tests moved to independent controls for unaffected expected behavior. Canonical Stage only current exact generator block plus guarded current sample and retains existing W02/M02.",
+  "worker": "https://github.com/riyuewuxing/PhysForge/blob/d5ab5b72c1182a9330bfef5b6e5e8554224f68ed/docs/v4-luna-b-e07-half-wave-rms-receipt.md"
+}

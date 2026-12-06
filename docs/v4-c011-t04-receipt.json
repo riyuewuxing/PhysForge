@@ -1,0 +1,104 @@
+{
+  "cluster": "011",
+  "turn": 4,
+  "status": "TURN_COMPLETED_SCOPED",
+  "base": "8ba0e911bfd9e97118f001b5d30ea30cf5d02fc7",
+  "strict": {
+    "passed": 155,
+    "total": 258
+  },
+  "q02": {
+    "first": {
+      "source": "d56f8086d88c3b1910d405fc1466261be7280599",
+      "run": 47620949453,
+      "tests": 36,
+      "png_verified": 59,
+      "status": "SCOPED_GREEN_BUT_NEGATIVE_PORTRAIT_LANE",
+      "phoneArtifact": 15975338242,
+      "uhdArtifact": 15975033534
+    },
+    "second": {
+      "source": "63d95d1fd4a092f28a3440ec4a2bcab11328f068",
+      "run": 47621483876,
+      "tests": 38,
+      "png_verified": 104,
+      "phone": {
+        "artifact": 15975712752,
+        "sha256": "daa7b25bea10e1a2b4e49a45798d488ea4f8c3cd5f5bc6a57cf4475d156c90ed",
+        "presets": 29,
+        "images": 74
+      },
+      "uhd": {
+        "artifact": 15975851404,
+        "sha256": "f5c2f85fd994eb11b2a061d97c01b8443d452f85ac704b6049414b240de0f405",
+        "presets": 15,
+        "images": 30
+      },
+      "dist": 15975577967,
+      "distZipSha256": "27d8125334631ea611e95705c555a789cec791fb6bc827bd0738015baa6418b6",
+      "phoneEnvelopeUtilization": [
+        0.8113207547169812,
+        0.8566308243727598
+      ],
+      "uhdEnvelopeUtilization": 0.9441501244654368,
+      "status": "PASS_SCOPED",
+      "remaining": [
+        "Rod length label on rod; E06 pendulum small with dense labels; strict full timeline and F closure not implied by static screenshot."
+      ]
+    }
+  },
+  "q01": {
+    "artifact": 15973790465,
+    "source": "04ec25aae8700ec1ece6d29d00a23bd5b013ea5e",
+    "run": 47615196047,
+    "sha256": "cc992d03e0001e0f10d3215fed681d57707e63762d87f2a6eba22ea6565ad13e",
+    "members": 381,
+    "png": 359,
+    "manifestVerified": 326,
+    "mainReportPathsVerified": 310,
+    "eventPNGVerified": 51,
+    "tests": 41,
+    "visualActual": 280,
+    "visualNA": 56,
+    "interactionsRestored": 14,
+    "offlinePresets": 14,
+    "hold": "Old paint history mixes other model marks (e.g. B=1.5T, F安=4.50N from E04) with capacitor screenshot; do not use for C."
+  },
+  "rebind": {
+    "source": "63d95d1fd4a092f28a3440ec4a2bcab11328f068",
+    "audit": "d82d8ea3b03566f0483a065920d328027b255377",
+    "run": 47621922191,
+    "status": "PASS_SCOPED",
+    "jobs": 3,
+    "q01": {
+      "artifact": 15975543891,
+      "sha256": "5e711916595cbc581e73f78e8e83bf85b12c20b368c4ea95a1564af719e151ff",
+      "presets": 14,
+      "images": 42,
+      "hashVerified": 42,
+      "errors": 0,
+      "external": 0,
+      "scope": "exact current frame, model ID, numeric labels, actual capacitor plate roundRect and potential anchors; not complete all primitive/readout C"
+    },
+    "q02e05": {
+      "artifact": 15975672178,
+      "sha256": "ac62299ba5be52e6acf2bcef7689c5e3f1cceb2be9bc8955d82016a5d09f4e7f",
+      "presets": 8,
+      "images": 38,
+      "hashVerified": 38
+    },
+    "q02e06": {
+      "artifact": 15975698384,
+      "sha256": "f62dcb4170a2d500a614a0e8ea34b373f716c324bb0cb9da4dd4b13b02ac595e",
+      "presets": 7,
+      "images": 24,
+      "hashVerified": 24
+    }
+  },
+  "luna": "all 6 STOPPED; no new dispatch",
+  "latest_verified_candidate": "63d95d1fd4a092f28a3440ec4a2bcab11328f068",
+  "next": [
+    "Fix E05 rod length glyph on rod using actual stroke clearance, E06 damping comparison phone layout and B/C/F evidence. N01 phone stacked diagram and real control anchor mapping remains a distinct product issue; use prior verified current candidate as baseline. Q01 same-frame subset proved, retain other B/C holds and complete original-size visual review before ledger promotion.",
+    "Complete other existing authorized Q03/Q04/Q05/Q06 and Sol-retained model gaps, strict A–G dependency closure. No new Luna dispatch."
+  ]
+}

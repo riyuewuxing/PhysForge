@@ -1,0 +1,57 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "wave-2d-ripple-fdtd",
+  "preset": "fdtd-single-slit-diffraction",
+  "before": 82,
+  "after": 83,
+  "eligible": 258,
+  "remaining": 175,
+  "candidate": "4189631d72a1612efb76e2a06dba83c29052708d",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15884904213",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15886401434",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424735559/artifacts/15888454055",
+    "Actual workbench, true fullscreen, generated Story 2/6 and disconnected local file. Adjacent double-slit retains its own no-auto Story behavior; no user-owned camera override."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424735559/artifacts/15888454055",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47422320995/artifacts/15890060683",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47423341311/artifacts/15889661775",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424340911/artifacts/15890153802",
+    "Measured effective compact and four larger projected viewports. Exact latest compact y/m and both waiting labels are within the profile, 14 true numeric readings in compact/UHD witnesses over seven physically anchored ticks; compact negatives have >1 CSS px wall clearance. 4K grid original current type 20 CSS px; formula and HUD are separated. In retained R2 1024 visual already correct; red stale 9.34s double-slit monitor, fixed by exact per-frame probe in R3, not manufactured pass."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15884904213",
+    "Actual aperture 0.40m, wavelength 0.60m, native ruler wall→receiver 5.500m. Current finite numerical screen showed an actual populated profile; late neighboring returns stable <0.23% in final two sampled windows. λ/a=1.5 means no allowed ideal first-minimum angle. Discrete near/finite geometry does not imply exact zero-angle peak symmetry or a measured FWHM; no unsupported theoretical match."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15884904213",
+    "Independent raw VP9 decode: 465 actual 1280×720 frames from 18.60s capture. 643 actual painted-state samples up to field t≈11.6625, including genuine incoming front, outgoing curved field and 510 receiver accumulation samples. Actual frames decoded and source-derived phases visually checked."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424735559/artifacts/15888454055",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47422320995/artifacts/15890060683",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15884904213",
+    "Actual wide and compact stock Story/worksheet, true received 6,532-line SVG with field and assembled screen. Distinguish actual warm-up empty profile from populated receiving plane."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15884904213",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15886401434",
+    "Actual independent field and receiver toggles, valid aperture control and restore; 5.500m ruler; distinct chart channels u and u² and separate units; trusted play/step/reset. Actual file Step 1/60 and returned t=0 after Reset; filled finite screen and no HTTP."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47424735559/artifacts/15888454055",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15886401434",
+    "No simulation/engine change in visual candidate; only single-slit Canvas labels, wait notes and guide stubs around tick ink. Offline measurement reused from exact pre-visual lineage; zone-specific effects tested online and exact off-mode negative. No fabricated GPU/projector, Android/iPad, BYOK or final L3."
+  ],
+  "raw": {
+    "compactR3Zip": "d855e0b6850bd612dedc45cf14095780c800d85af5fb4c604e181240d7cc32fd",
+    "wideR2Zip": "efa5b37e4405c6aab3898ef4b5df309428a18654aeb26e2ec997bb1abc445ca9",
+    "wideInitialZip": "9009c062b0aa105a9b23c6411f8dc6455c76c4c1331a025620c144c04fcd8c8a",
+    "onlineWebm": "4ced5d8b4fd7275a1f28620aa479f4457769f3b709c2fc67637d35b9579af84c",
+    "oldOfflineZip": "af4ff647f04e93a0e85831bd0eb307e4a877a6b8459fae957496e8c39aa69848",
+    "lateZip": "c8c593d027f471c006966af7b04c097fb1480c59595d1c22691b9ff062e8c676"
+  }
+}

@@ -41,6 +41,38 @@ describe('external scene preset identity', () => {
   });
 });
 
+describe('generated Story preset identity', () => {
+  const get=useClassroomStore.getState;
+  const initial=get();
+  const model='wave-vibration-coupling', preset='transverse-slope-rule';
+  afterEach(()=>useClassroomStore.setState(initial));
+
+  it('keeps the selected authored ID through an exact publication and real stage/studio exit',async()=>{
+    await get().applyExternalState(model,preset);
+    const stock={...get().params};
+    expect(get().activePresetId).toBe(preset);
+    get().setAppMode('stage');
+    get().setAppMode('story');
+    get().syncStoryParams(model,{...stock});
+    expect(get().activePresetId).toBe(preset);
+    get().setAppMode('stage');
+    get().setAppMode('studio');
+    expect(get().activePresetId).toBe(preset);
+    expect(get().params).toEqual(stock);
+  });
+
+  it('does not claim a named preset after a real change or coincidental custom return',async()=>{
+    await get().applyExternalState(model,preset);
+    const stock={...get().params};
+    get().setAppMode('story');
+    get().syncStoryParams(model,{...stock,probeX:1.25});
+    expect(get().activePresetId).toBeNull();
+    expect(get().params.probeX).toBe(1.25);
+    get().syncStoryParams(model,{...stock});
+    expect(get().activePresetId).toBeNull();
+  });
+});
+
 describe('lesson presentation isolates scene and workbench contexts', () => {
   const get = useClassroomStore.getState;
   const initial = get();

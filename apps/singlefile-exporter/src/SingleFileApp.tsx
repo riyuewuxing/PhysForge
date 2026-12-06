@@ -1,3 +1,5 @@
+import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
+import { classroomCompressionStep } from '../../../simulations/mech-spring-separation/classroomCompression.js';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import katex from 'katex';
 import uPlot from 'uplot';
@@ -67,6 +69,7 @@ interface SnapshotFrame {
 }
 
 const FIXED_DT = 1 / 240;
+const B4_STANDALONE_HAN_FAMILY = 'PhysForge B4 Standalone Han';
 const SNAPSHOT_INTERVAL = 1 / 60;
 const MAX_SNAPSHOTS = 2400;
 // Capability detection avoids embedding an unrelated model ID into every
@@ -217,7 +220,10 @@ export const SingleFileApp: React.FC = () => {
   }, []);
 
   const [activePresetId, setActivePresetId] = useState<string | null>(
-    __INITIAL_PRESET_DATA__?.presetId ?? initialPreset?.id ?? null
+    // Embedded custom params without an explicit matching preset must not
+    // inherit the first row's selected appearance. Keep that fallback for
+    // an actual stock export without a user scene.
+    __INITIAL_PRESET_DATA__ ? __INITIAL_PRESET_DATA__.presetId ?? null : initialPreset?.id ?? null
   );
   const [params, setParams] = useState<ParamRecord>(() =>
     resolvePluginParams(
@@ -279,6 +285,7 @@ export const SingleFileApp: React.FC = () => {
 
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const b4StandaloneHanRef = useRef<string | undefined>(undefined);
   const uplotWrapRef = useRef<HTMLDivElement | null>(null);
   const circuitScopeEmptyRef = useRef<HTMLDivElement | null>(null);
   const uplotRef = useRef<uPlot | null>(null);
@@ -471,7 +478,16 @@ export const SingleFileApp: React.FC = () => {
         targetPlugin.renderCanvas(ctx,drawState,pm,{...vp,theme:th,observationFrameId,offsetX:vp.offsetX-origin.x*ppm,offsetY:vp.offsetY+origin.y*ppm},layerSet);
         if(frame)canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:observationFrameId,frameOrigin:origin,...obs});
       }else if(inductionScope)targetPlugin.renderCanvas(ctx,drawState,pm,{...vp,theme:th,...{inductionLabelSafe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}}},layerSet);
-      else targetPlugin.renderCanvas(ctx, drawState, pm, measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')?{...vp,theme:th}:vp, layerSet);
+      else {
+        const standaloneHan = mechanicsSlice ? b4StandaloneHanRef.current : undefined;
+        const sceneViewport = standaloneHan
+          ? { ...vp, b4StatusFontFamily: standaloneHan, b4SubjectFontFamily: standaloneHan }
+          // Reuse the known slice capability; never retain a foreign model slug in HTML.
+          : shmSlice&&!masked ? { ...vp, standaloneTeachingCanvas: true as const }
+          : measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')
+            ? { ...vp, theme: th } : vp;
+        targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
+      }
       if(regenSlice&&pm.mode==='regen-brake'&&frame)canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(nuclearSlice&&frame)canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(atomicSlice&&frame)canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
@@ -723,6 +739,21 @@ export const SingleFileApp: React.FC = () => {
     return () => ro.disconnect();
   }, []);
 
+  // The exported target is immutable. On real embedded-face readiness, repaint
+  // the current snapshot once even when the regular animation loop is paused.
+  useEffect(() => {
+    if (!mechanicsSlice ||
+        !document.getElementById('pf-b4-standalone-han-style') || !document.fonts) return;
+    let cancelled = false;
+    void document.fonts.load(`bold 13px ${JSON.stringify(B4_STANDALONE_HAN_FAMILY)}`, '引擎状态').then((faces) => {
+      if (cancelled || b4StandaloneHanRef.current || !faces.some((face) => face.status === 'loaded' &&
+          face.family.trim().replace(/^["']|["']$/g, '') === B4_STANDALONE_HAN_FAMILY)) return;
+      b4StandaloneHanRef.current = B4_STANDALONE_HAN_FAMILY;
+      drawCanvas();
+    }, () => { /* Keep the existing system fallback if the embedded face cannot load. */ });
+    return () => { cancelled = true; };
+  }, []);
+
   useEffect(() => {
     let rafId = 0;
     const tick = (nowMs: number) => {
@@ -774,15 +805,36 @@ export const SingleFileApp: React.FC = () => {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
+  const waveLengthChannels=waveSlice&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+  const isInterferenceNode=waveSlice&&params.mode==='interference'&&params.amplitude===.5&&params.frequency===1.5&&
+    params.wavelength===1.2&&params.sourceSeparation===3.6&&params.probeX===0&&params.probeY===1.4&&
+    params.causalFront===false&&params.phaseDiffDeg===180&&[channelA,channelB].every(k=>k==='probeY'||k==='analyticalAmplitude');
+  const waveNodeSpan=isInterferenceNode?1:waveLengthChannels&&params.mode==='standing'&&params.amplitude===.6&&
+    params.frequency===1&&params.wavelength===2&&params.probeX===1?1.2:0;
+  const antiPhaseNodeScale=waveNodeSpan>0;
+  const zeroExcitationScope=lcSlice&&params.mode==='rlc-ac-resonance'&&params.inductanceH===.25&&params.capacitanceF===.1&&
+    params.resistanceR===0&&params.driveVoltAmpUm===0&&typeof params.driveOmega==='number'&&
+    Math.abs(params.driveOmega-1/Math.sqrt(.25*.1))<=1e-12;
   useEffect(() => {
     const wrap = uplotWrapRef.current;
     if (!wrap||mechanicsTapeStatic) return;
     const specA = channels.find((c) => c.key === channelA) ?? channels[0];
     const specB = channels.find((c) => c.key === channelB) ?? channels[1] ?? channels[0];
     const split=measuredScope&&specA?.unit!==specB?.unit;
+    const zeroSignedRails=zeroExcitationScope&&split&&[channelA,channelB].includes('currentI')&&[channelA,channelB].includes('uDriveV');
+    const zeroEnergyRail=zeroExcitationScope&&!split&&[channelA,channelB].every(k=>k==='totalEmEnergyJ'||k==='jouleHeatJ');
+    const makeZeroRange=(signed:boolean)=>(_u:uPlot,min:number,max:number):[number,number]=>[
+      Math.min(signed?-1:0,Number.isFinite(min)?min:0),Math.max(1,Number.isFinite(max)?max:0)];
+    // An exact interference node is identically zero in this ideal stock
+    // lesson. Use the two contributors' 2A length scale, not the ruler uPlot
+    // derives from a constant zero series. Physical samples are preserved.
+    delete wrap.dataset.waveNodeTicks;
     const contactPair=contactSlice&&((channelA==='vBlock'&&channelB==='vCarrier')||(channelA==='vCarrier'&&channelB==='vBlock'));
     const colors:Record<string,string>={'#38bdf8':'#0369a1','#fbbf24':'#92400e','#f472b6':'#9d174d','#4ade80':'#166534'};
     const paint=(c:string)=>measuredScope&&theme==='projector'?colors[c]??'#334155':c;
+    const m07Mixed = m07TensionEnergyScopeStyle(turntableSlice,params.mode,theme,channelA,channelB);
+    const inkA=m07Mixed?.a??paint(specA?.color??'#38bdf8');
+    const inkB=m07Mixed?.b??paint(specB?.color??'#f472b6');
     wrap.dataset.scopeUnits=split?'separate':'shared';
     const textColor = theme === 'projector' ? '#0f172a' : '#cbd5e1';
     const gridColor = theme === 'projector' ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.16)';
@@ -801,25 +853,27 @@ export const SingleFileApp: React.FC = () => {
             const lo = Number.isFinite(min) ? min : 0;
             return [lo, Math.max(lo + .1, Number.isFinite(max) ? max : lo)];
           }},
-          y: { auto: true }, ...(split ? { y2: { auto: true } } : {})
+          y: { auto: true, ...(antiPhaseNodeScale?{range:(_u:uPlot,min:number,max:number):[number,number]=>[
+            Math.min(-waveNodeSpan,Number.isFinite(min)?min:0),Math.max(waveNodeSpan,Number.isFinite(max)?max:0)]}:zeroSignedRails||zeroEnergyRail?{range:makeZeroRange(zeroSignedRails)}:{}) },
+          ...(split ? { y2: { auto: true,...(zeroSignedRails?{range:makeZeroRange(true)}:{}) } } : {})
         }} : {}),
         axes: [
           { stroke: textColor, grid: { stroke: gridColor }, ...(measuredScope ? {
             values: (_u: uPlot, splits: number[]) => splits.map(v => Number(v.toPrecision(4)) + (thermalCycleSlice||orbitCompareSlice||relativitySlice?'*':'s')),
             ...(atomicSlice||deviceScope?{label:'演示时间（非物理飞行时间）',labelSize:13}:astroScope?{label:'演示时间（非天体物理时长）',labelSize:13}:{})
           } : {}) },
-          { stroke: measuredScope ? paint(specA?.color ?? '#38bdf8') : textColor, grid: { stroke: gridColor }, ...(legacyScope?{label:specA?.unit||'无量纲',labelSize:12}:{}), ...advancedAxis('A') },
-          ...(split?[{scale:'y2',side:1 as const,stroke:paint(specB?.color??'#f472b6'),grid:{show:false},...(legacyScope?{label:specB?.unit||'无量纲',labelSize:12}:{}),...advancedAxis('B')}]:[])
+          { stroke: measuredScope ? inkA : textColor, grid: { stroke: gridColor }, ...(legacyScope?{label:specA?.unit||'无量纲',labelSize:12}:{}), ...advancedAxis('A'), ...(antiPhaseNodeScale?{space:30,values:(_u:uPlot,splits:number[])=>{wrap.dataset.waveNodeTicks=JSON.stringify(splits);return splits.map(x=>String(Number(x.toPrecision(3))));}}:{}) },
+          ...(split?[{scale:'y2',side:1 as const,stroke:inkB,grid:{show:false},...(legacyScope?{label:specB?.unit||'无量纲',labelSize:12}:{}),...advancedAxis('B')}]:[])
         ],
         series: [
           { label: thermalCycleSlice||orbitCompareSlice||relativitySlice?'约化时间 t*':equilibriumSlice||atomicSlice||legacyDemoClock?'演示时间 (s)':'t (s)' },
-          { label: specA?.label ?? 'A', stroke: paint(specA?.color ?? '#38bdf8'), width: 2 },
-          { label: specB?.label ?? 'B', stroke: paint(specB?.color ?? '#f472b6'), width: 2,...(split?{scale:'y2'}:{}) }
+          { label: specA?.label ?? 'A', stroke: inkA, width: 2 },
+          { label: specB?.label ?? 'B', stroke: inkB, width: 2,...(m07Mixed?{dash:m07Mixed.dashB}:{}),...(split?{scale:'y2'}:{}) }
         ],
         hooks: {
           // uPlot commits scale changes during its draw; reading immediately
           // after setData may return the previous frame's range.
-          draw: [(u) => { if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
+          draw: [(u) => { if(!antiPhaseNodeScale) delete wrap.dataset.waveNodeTicks; if (measuredScope) {wrap.dataset.scopeMax = String(u.scales.x?.max ?? '');wrap.dataset.scopeTimeType=String(u.scales.x?.time===false?'elapsed':'calendar');} if(contactPair){const model=targetPlugin as unknown as ContactSlicePlugin;wrap.dataset.sampledRelativeSlip=String(model.drawRelativeVelocityBand(u.ctx,u.data[0],u.data[1]!,u.data[2]!,t=>u.valToPos(t,'x',true),v=>u.valToPos(v,'y',true),u.bbox,theme==='projector'));}else delete wrap.dataset.sampledRelativeSlip; }],
           setCursor: [
             (u) => {
               const idx = u.cursor.idx;
@@ -844,7 +898,7 @@ export const SingleFileApp: React.FC = () => {
       plot.destroy();
       uplotRef.current = null;
     };
-  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic]);
+  }, [channelA, channelB, theme,channels,measuredScope,mechanicsTapeStatic,turntableSlice?params.mode:undefined,waveNodeSpan,zeroExcitationScope]);
 
   return (
     <div
@@ -1055,6 +1109,7 @@ export const SingleFileApp: React.FC = () => {
               <button
                 key={preset.id}
                 data-preset-id={preset.id}
+                aria-pressed={preset.id === activePresetId}
                 type="button"
                 onClick={() => {
                   setActivePresetId(preset.id);
@@ -1145,7 +1200,7 @@ export const SingleFileApp: React.FC = () => {
   <div className="text-[10px]">q 为上板有向电荷；i 正向流入上板。解析特解与实测瞬时量分离，未测周期与无定义幅值不填零。</div>
   <div className="space-y-1">{summary.invariants.map(i=><div key={i.name} className={i.passed?'text-emerald-400':'text-rose-400'}>{i.name}：{i.measuredError.toExponential(2)}</div>)}</div>
   </section>}
-          {generatorSlice&&<section data-testid="sf-generator-readouts" data-sample-time={summary.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">纯电阻负载 · 实际采样</div>{([['uInstV','有向负载电压 u','V'],['uRmsV','有效值 Uᵣₘₛ','V'],['currentA','有向负载电流 i','A'],['pInstW','瞬时功率 p','W'],['pAvgW','平均功率 P','W'],['jouleHeatJ','累计焦耳热 Q','J'],['sourceEmfV','参考源电动势 e','V'],['fluxWb','单匝磁通 Φ','Wb']] as const).filter(([k])=>k!=='sourceEmfV'&&k!=='fluxWb'||['sine','half-wave','full-wave'].includes(String(params.waveform))).map(([k,label,unit])=>{const v=summary.observables[k];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'sf-generator-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{['sine','half-wave','full-wave'].includes(String(params.waveform))?'恒定转速、理想整流器；负载电压不总等于源电动势。':'独立教学波形，幅值由 NBSω 标定，不是该线圈直接输出。'}</div><div className="space-y-1">{summary.invariants.map(i=><div key={i.name} className={i.passed?'text-emerald-400':'text-rose-400'}>{i.name}：{i.measuredError.toExponential(2)}</div>)}</div></section>}
+          {generatorSlice&&<section data-testid="sf-generator-readouts" data-sample-time={summary.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">纯电阻负载 · 实际采样</div>{([['uInstV','有向负载电压 u','V'],['uRmsV','有效值 Uᵣₘₛ','V'],['currentA','有向负载电流 i','A'],['pInstW','瞬时功率 p','W'],['pAvgW','平均功率 P','W'],['jouleHeatJ','累计焦耳热 Q','J'],['sourceEmfV','参考源电动势 e','V'],['fluxWb','单匝磁通 Φ','Wb']] as const).filter(([k])=>k!=='sourceEmfV'&&k!=='fluxWb'||['sine','half-wave','full-wave'].includes(String(params.waveform))).map(([k,label,unit])=>{const v=summary.observables[k];return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'sf-generator-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{typeof v==='number'&&Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{params.waveform==='sine'?'恒定转速 · 未整流；纯电阻直连理想交流源，负载电压 u=e。':['half-wave','full-wave'].includes(String(params.waveform))?'恒定转速、理想整流器；负载电压不总等于源电动势。':'独立教学波形，幅值由 NBSω 标定，不是该线圈直接输出。'}</div><div className="space-y-1">{summary.invariants.map(i=><div key={i.name} className={i.passed?'text-emerald-400':'text-rose-400'}>{i.name}：{i.measuredError.toExponential(2)}</div>)}</div></section>}
           {eddySlice&&<section data-testid="sf-eddy-readouts" data-sample-time={summary.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">{params.mode==='betatron-vortex'?(summary.observables.boundaryAmbiguous===1?'理想边界切向不适定 · 暂停':'有向试探荷质比 · 单位质量功—能'):'整块/开槽 · 各自单位质量能量'}</div>{(params.mode==='betatron-vortex'?[['bCurrent','柱内有向 B','T'],['bLocal','所在处 Bz','T'],['Ex','感生 Eₓ','V/m'],['Ey','感生 Eᵧ','V/m'],['particleRadius','实际径向位置 r','m'],['particleSpeed','速率','m/s'],['specificKineticEnergy','单位质量动能','J/kg'],['specificElectricWork','单位质量电功','J/kg'],['specificEnergyResidual','功—能残差','J/kg']]:[['solidAngleDeg','整块板有向角','°'],['slottedAngleDeg','开槽板有向角','°'],['solidOmega','整块板角速度','rad/s'],['slottedOmega','开槽板角速度','rad/s'],['solidEnergySpecific','整块板机械能/m','J/kg'],['slottedEnergySpecific','开槽板机械能/m','J/kg'],['solidHeatSpecific','整块板耗散热/m','J/kg'],['slottedHeatSpecific','开槽板耗散热/m','J/kg'],['solidResidualSpecific','整块板能量残差','J/kg'],['slottedResidualSpecific','开槽板能量残差','J/kg']]).filter(([k])=>typeof summary.observables[k!]==='number').map(([k,label,unit])=>{const v=summary.observables[k!]!;return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'sf-eddy-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{Number.isFinite(v)?(k!.toLowerCase().includes('residual')?v.toExponential(2):v.toFixed(4))+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='betatron-vortex'?'外加线性时变磁场；示教荷质比并非真实电子值，磁力不做功。':'有限极区与剩余阻尼为等效模型，不从 B 虚构涡流分布。'}</div></section>}
           {wireSlice&&<section data-testid="sf-wire-readouts" data-sample-time={summary.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">{params.mode==='wireframe-gravity-fall'?'平动 · 向上为正 · 磁通解析积分':'恒速转动 · 外部驱动功与力矩'}</div>{(params.mode==='wireframe-gravity-fall'?[['centerY','线框中心 y','m'],['vy','有向速度','m/s'],['fluxWb','实际磁通','Wb'],['cuttingFactorWbPerM','磁通梯度','Wb/m'],['emfV','有向感应电动势','V'],['currentA','有向电流','A'],['ampereForceN','有向安培力','N'],['jouleHeatJ','焦耳热','J'],['energyResidualJ','能量残差','J']]:[['fluxWb','实际盘面磁通','Wb'],['sweptFluxWb','累计扫过磁通','Wb'],['emfV','轴心到外缘电动势','V'],['currentA','有向电流','A'],['emTorqueNm','制动力矩','N·m'],['drivePowerW','外部驱动功率','W'],['driveWorkJ','外部驱动功','J'],['jouleHeatJ','焦耳热','J'],['energyResidualJ','功—热残差','J']]).filter(([k])=>typeof summary.observables[k!]==='number').map(([k,label,unit])=>{const v=summary.observables[k!]!;return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'sf-wire-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{Number.isFinite(v)?v.toFixed(4)+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='wireframe-gravity-fall'?'忽略线框自感；安培力反向于速度。':'恒角速度由外部驱动维持；扫过磁通不等于真实闭合回路磁通。'}</div></section>}
           {acSlice&&<section data-testid="sf-ac-readouts" data-sample-time={summary.t} className="space-y-1 text-xs" style={{color:'var(--pf-text-muted)'}}><div className="font-semibold">{params.mode==='oscilloscope-lissajous'?(['实际屏幕命中','未加速 · 无电子束','X 板触板 · 断光','Y 板触板 · 断光','两轴触板 · 断光','超出屏幕 · 断光'][summary.observables.beamStatus??0]??'—'):params.mode==='equivalent-gravity'?'单位质量刚性杆摆 · 有向反力':'四相位 · 释放后才有实际读数'}</div>{(params.mode==='oscilloscope-lissajous'?[['signalUxV','X 信号','V'],['signalUyV','Y 信号','V'],['screenXCm','实际屏点 X','cm'],['screenYCm','实际屏点 Y','cm'],['xContactNs','X板首次接触','ns'],['yContactNs','Y板首次接触','ns']]:params.mode==='equivalent-gravity'?[['gEffX','合场加速度 x','m/s²'],['gEffY','合场加速度 y','m/s²'],['gEffMag','合场加速度大小','m/s²'],['eqLowestAngleDeg','等效低点角度','°'],['eqThetaDeg','有向摆角','°'],['eqOmega','角速度','rad/s'],['rodForceN','有向杆反力','N'],['eqTotalEnergy','总能量','J']]:[['fieldAcceleration','当前加速度','m/s²'],['x0','0 相位位移','m'],['v0','0 相位速度','m/s'],['xEighth','T/8 相位位移','m'],['vEighth','T/8 相位速度','m/s'],['xQuarter','T/4 相位位移','m'],['vQuarter','T/4 相位速度','m/s'],['xThreeEighths','3T/8 相位位移','m'],['vThreeEighths','3T/8 相位速度','m/s']]).filter(([k])=>typeof summary.observables[k!]==='number').map(([k,label,unit])=>{const v=summary.observables[k!]!;return <div key={k} className="flex justify-between gap-2"><span>{label}</span><span data-testid={'sf-ac-'+k} className="tabular-nums" style={{color:'var(--pf-text)'}}>{Number.isFinite(v)?v.toFixed(3)+' '+unit:'—'}</span></div>;})}<div className="text-[10px]">{params.mode==='oscilloscope-lissajous'?'准静态独立双轴；屏半径6cm，断光不产生假坐标。':params.mode==='equivalent-gravity'?'向杆内为正，负值为受压。g_eff=0 无唯一等效高低点。':'无限匀强交变场；竖向四分道仅示意，横向为真实位移。'}</div></section>}
@@ -1173,6 +1228,8 @@ export const SingleFileApp: React.FC = () => {
           {(targetPlugin.getParamFields?.(params)??targetPlugin.paramSchema).filter(field=>circuitSlice?(CIRCUIT_FIELDS[String(params.topology)]??[]).includes(field.key):opticalSlice?(OPTICAL_FIELDS[String(params.sceneMode)]??[]).includes(field.key):mechanicsSlice?(MECHANICS_FIELDS[String(params.scenario)]??[]).includes(field.key):true).map((field) => {
             const val = params[field.key] ?? field.defaultValue;
             if (field.kind === 'number') {
+              const numericValue=typeof val==='number'?val:field.defaultValue;
+              const effectiveStep=classroomCompressionStep(springSlice,field.key,params,numericValue,field.step);
               return (
                 <div key={field.key} className="text-xs space-y-0.5">
                   <div className="flex justify-between">
@@ -1186,7 +1243,7 @@ export const SingleFileApp: React.FC = () => {
                     data-testid={'sf-param-'+field.key}
                     min={field.min}
                     max={field.max}
-                    step={field.step}
+                    step={effectiveStep}
                     value={typeof val === 'number' ? val : field.defaultValue}
                     onChange={(e) => {
                       const next = resolvePluginParams(targetPlugin.paramSchema, {

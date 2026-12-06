@@ -1,0 +1,341 @@
+{
+  "15688600959": {
+    "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15688600959",
+    "archiveSHA256": "0d1410717ad34f650e6fdc56a9e3bb4b78c141868426e0d6308715019bb1db4e",
+    "reportSHA256": "143ce3c86cc5e7fafdc57c7177c451d3fd523975113b7e32303c13d4c95a055d",
+    "images": {
+      "fdtd-double-slit-interference-after-4-periods.png": "d25b1d194ecc4c28a5e4fa4d9700eb188fd92830354d3f3c78e58ffd1ed738ae",
+      "fdtd-double-slit-interference-after-8-periods.png": "d49b966b062012fbb51e2d4697d5a7e6916de45e2c41f3c2516ebec1c81e640f",
+      "fdtd-double-slit-interference-after-12-periods.png": "7eae5fbb94be5d8bd735fa8b5f1dca435d782bd0bae27d720c20c2102ad4b8b4",
+      "fdtd-double-slit-interference-after-16-periods.png": "dedfd880d4e9bf7bdb653ca3d2d4b2027c1e8d0bd60462c75d688be688f99ca4",
+      "fdtd-single-slit-diffraction-after-4-periods.png": "0e9b8f2c08f6ecc2dae1c5d66fa94a9f16bdc95c3c73c6733329210a70e5bb6b",
+      "fdtd-single-slit-diffraction-after-8-periods.png": "59362889426d560d11c9ce8a27dedfa632caa25430347b6c94378b9dc4afc40c",
+      "fdtd-single-slit-diffraction-after-12-periods.png": "ea8992450709eedb78001bb375a227fdc23156cf5c816623c68be6bfcbe7bbb1",
+      "fdtd-single-slit-diffraction-after-16-periods.png": "ca23bd13207b9e00290b2b27f5d103bed316ccbc3c5eaf3ed67657a597027011",
+      "fdtd-obstacle-shadow-bend-after-4-periods.png": "4b90cd0a227c635f84249b655a9a2585d3db5efd82b45c212ca2891f5b63dd32",
+      "fdtd-obstacle-shadow-bend-after-8-periods.png": "a8091637faad259ff9e82a0321559aa46d8a0dda00799e47f44d615a68a5927d",
+      "fdtd-obstacle-shadow-bend-after-12-periods.png": "f165fcf27f39d3db9b67c976267847bfc39019fcecf31c4cf18aa1a83715b756",
+      "fdtd-obstacle-shadow-bend-after-16-periods.png": "59dca3ce8d838e2182d14fac6016074802cf0b0f09016508c80de33b81ec89b7",
+      "fdtd-refraction-snell-after-4-periods.png": "78ca7d4fee3d7cbfef8b5e70717159eb53e20d469ee0cf6be9fc30b5c870c59e",
+      "fdtd-refraction-snell-after-8-periods.png": "82266162f5e4477c5dc84db601d2609073eb3be75d2e6c1e6e5a91ea5d54deb2",
+      "fdtd-refraction-snell-after-12-periods.png": "5a4fbb29b50b3fdc35aaaab902a97f10307e351664b4a2cf6d5972e3eac34997",
+      "fdtd-refraction-snell-after-16-periods.png": "527f51aeb00ada855e9b340731e910fa469acca5b92d9bcb89811be4f3e6f5a5",
+      "fdtd-double-slit-fast-after-4-periods.png": "11ef9c60b0fee0e9598af5f81a2c76610eaa482a6d32c73984d9185bf60371bd",
+      "fdtd-double-slit-fast-after-8-periods.png": "0bd1667bbfb6576edb9aeac7585b83795662f2124a44176fbba940cc4a23e776",
+      "fdtd-double-slit-fast-after-12-periods.png": "5c59aa99b7e0a8700ca527b797cfca39c2124833b89b651a413586f152adfba8",
+      "fdtd-double-slit-fast-after-16-periods.png": "15a70a0e463470ed0880820d74f11867f62518fe2372d10c4ec4357670a31ac0"
+    },
+    "measurements": {
+      "fdtd-double-slit-interference": {
+        "period": 0.5,
+        "laterComparisons": {
+          "earlier": 0.5632357198221131,
+          "later": 0.07356462072213062
+        },
+        "symmetry": 0.03137702790285118,
+        "maxAtGrid": 75,
+        "samples": [
+          {
+            "fieldTime": 11.354166666666666,
+            "screenAverageSamples": 484,
+            "screenAverageDuration": 2.016666666666666,
+            "file": "fdtd-double-slit-interference-after-4-periods.png",
+            "centerScreenIntensity": 0.07911601662635803
+          },
+          {
+            "fieldTime": 13.354166666666666,
+            "screenAverageSamples": 964,
+            "screenAverageDuration": 4.016666666666666,
+            "file": "fdtd-double-slit-interference-after-8-periods.png",
+            "centerScreenIntensity": 0.08773805946111679
+          },
+          {
+            "fieldTime": 15.354166666666666,
+            "screenAverageSamples": 1444,
+            "screenAverageDuration": 6.016666666666666,
+            "file": "fdtd-double-slit-interference-after-12-periods.png",
+            "centerScreenIntensity": 0.13094232976436615
+          },
+          {
+            "fieldTime": 17.354166666666668,
+            "screenAverageSamples": 1924,
+            "screenAverageDuration": 8.016666666666667,
+            "file": "fdtd-double-slit-interference-after-16-periods.png",
+            "centerScreenIntensity": 0.15394935011863708
+          }
+        ],
+        "intervalCenterMean": [
+          0.09643195265283187,
+          0.2177109059567253,
+          0.22316213635106882
+        ]
+      },
+      "fdtd-single-slit-diffraction": {
+        "period": 0.6000000000000001,
+        "laterComparisons": {
+          "earlier": 0.23072665807933684,
+          "later": 0.4443449930539443
+        },
+        "symmetry": 0.036295205811236214,
+        "maxAtGrid": 80,
+        "samples": [
+          {
+            "fieldTime": 11.958333333333334,
+            "screenAverageSamples": 581,
+            "screenAverageDuration": 2.4208333333333347,
+            "file": "fdtd-single-slit-diffraction-after-4-periods.png",
+            "centerScreenIntensity": 0.03376447781920433
+          },
+          {
+            "fieldTime": 14.358333333333333,
+            "screenAverageSamples": 1157,
+            "screenAverageDuration": 4.820833333333333,
+            "file": "fdtd-single-slit-diffraction-after-8-periods.png",
+            "centerScreenIntensity": 0.027966931462287903
+          },
+          {
+            "fieldTime": 16.758333333333333,
+            "screenAverageSamples": 1733,
+            "screenAverageDuration": 7.220833333333333,
+            "file": "fdtd-single-slit-diffraction-after-12-periods.png",
+            "centerScreenIntensity": 0.025018706917762756
+          },
+          {
+            "fieldTime": 19.15833333333333,
+            "screenAverageSamples": 2309,
+            "screenAverageDuration": 9.620833333333332,
+            "file": "fdtd-single-slit-diffraction-after-16-periods.png",
+            "centerScreenIntensity": 0.02211262844502926
+          }
+        ],
+        "intervalCenterMean": [
+          0.022119059182134353,
+          0.01909666560176346,
+          0.013369166651197398
+        ]
+      },
+      "fdtd-obstacle-shadow-bend": {
+        "period": 0.6000000000000001,
+        "laterComparisons": {
+          "earlier": 0.054316845204297075,
+          "later": 0.0341519828996433
+        },
+        "symmetry": 0.02582833478790931,
+        "maxAtGrid": 38,
+        "samples": [
+          {
+            "fieldTime": 11.9625,
+            "screenAverageSamples": 582,
+            "screenAverageDuration": 2.425000000000001,
+            "file": "fdtd-obstacle-shadow-bend-after-4-periods.png",
+            "centerScreenIntensity": 0.20610079169273376
+          },
+          {
+            "fieldTime": 14.362499999999999,
+            "screenAverageSamples": 1158,
+            "screenAverageDuration": 4.824999999999999,
+            "file": "fdtd-obstacle-shadow-bend-after-8-periods.png",
+            "centerScreenIntensity": 0.18009112775325775
+          },
+          {
+            "fieldTime": 16.7625,
+            "screenAverageSamples": 1734,
+            "screenAverageDuration": 7.225,
+            "file": "fdtd-obstacle-shadow-bend-after-12-periods.png",
+            "centerScreenIntensity": 0.17223994433879852
+          },
+          {
+            "fieldTime": 19.1625,
+            "screenAverageSamples": 2310,
+            "screenAverageDuration": 9.625000000000002,
+            "file": "fdtd-obstacle-shadow-bend-after-16-periods.png",
+            "centerScreenIntensity": 0.17287902534008026
+          }
+        ],
+        "intervalCenterMean": [
+          0.1538105298144122,
+          0.15645579434931278,
+          0.17480292543768883
+        ]
+      },
+      "fdtd-refraction-snell": {
+        "period": 0.55,
+        "laterComparisons": {
+          "earlier": 0.010988934019031156,
+          "later": 0.002855549783185347
+        },
+        "symmetry": null,
+        "maxAtGrid": 55,
+        "samples": [
+          {
+            "fieldTime": 17.925,
+            "screenAverageSamples": 536,
+            "screenAverageDuration": 2.2333333333333347,
+            "file": "fdtd-refraction-snell-after-4-periods.png",
+            "centerScreenIntensity": 0.1627596616744995
+          },
+          {
+            "fieldTime": 20.125,
+            "screenAverageSamples": 1064,
+            "screenAverageDuration": 4.433333333333334,
+            "file": "fdtd-refraction-snell-after-8-periods.png",
+            "centerScreenIntensity": 0.16429083049297333
+          },
+          {
+            "fieldTime": 22.325,
+            "screenAverageSamples": 1592,
+            "screenAverageDuration": 6.633333333333333,
+            "file": "fdtd-refraction-snell-after-12-periods.png",
+            "centerScreenIntensity": 0.16543366014957428
+          },
+          {
+            "fieldTime": 24.525,
+            "screenAverageSamples": 2120,
+            "screenAverageDuration": 8.833333333333332,
+            "file": "fdtd-refraction-snell-after-16-periods.png",
+            "centerScreenIntensity": 0.16598369181156158
+          }
+        ],
+        "intervalCenterMean": [
+          0.16584519883899979,
+          0.1677366350636338,
+          0.16764212061058392
+        ]
+      },
+      "fdtd-double-slit-fast": {
+        "period": 0.25,
+        "laterComparisons": {
+          "earlier": 0.5685857438274784,
+          "later": 0.06470222893226144
+        },
+        "symmetry": 0.03130839315217925,
+        "maxAtGrid": 75,
+        "samples": [
+          {
+            "fieldTime": 5.695833333333333,
+            "screenAverageSamples": 247,
+            "screenAverageDuration": 1.0291666666666661,
+            "file": "fdtd-double-slit-fast-after-4-periods.png",
+            "centerScreenIntensity": 0.07801951467990875
+          },
+          {
+            "fieldTime": 6.695833333333333,
+            "screenAverageSamples": 487,
+            "screenAverageDuration": 2.0291666666666663,
+            "file": "fdtd-double-slit-fast-after-8-periods.png",
+            "centerScreenIntensity": 0.0872688964009285
+          },
+          {
+            "fieldTime": 7.695833333333333,
+            "screenAverageSamples": 727,
+            "screenAverageDuration": 3.0291666666666663,
+            "file": "fdtd-double-slit-fast-after-12-periods.png",
+            "centerScreenIntensity": 0.13148747384548187
+          },
+          {
+            "fieldTime": 8.695833333333333,
+            "screenAverageSamples": 967,
+            "screenAverageDuration": 4.029166666666666,
+            "file": "fdtd-double-slit-fast-after-16-periods.png",
+            "centerScreenIntensity": 0.15495005249977112
+          }
+        ],
+        "intervalCenterMean": [
+          0.09678805175547799,
+          0.2212143372433881,
+          0.22602211367338895
+        ]
+      },
+      "normalizedSpeedComparison": {
+        "peakSlow": 75,
+        "peakFast": 75,
+        "lateIntervalDrift": 0.012975116800770577
+      }
+    },
+    "harness": "31afa7d9c6774fb3846348e22cc033403798ff50",
+    "build": {
+      "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+      "run": "47031163874",
+      "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+      "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+      "entryGzipBytes": 332106
+    },
+    "periods": [
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "15686799405": {
+    "artifact": "https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15686799405",
+    "archiveSHA256": "55fa37d72178a60072d1ad0d8eb1bf658a692f4a3c2b4091f1f350f84433873c",
+    "reportSHA256": "fda40b30f5bb0ae0ec8e3b8c52b40b740dccc755d78d4d395b8c3f09dbc70eaf",
+    "images": {
+      "fdtd-single-slit-diffraction-after-20-periods.png": "39de061d748e27df6a35dd04a8f937b2d2582ddd5013243f1c25ec1abde2c374",
+      "fdtd-single-slit-diffraction-after-28-periods.png": "7c27db9f4f9cb58a4732f1ea0f10d73e7ae3b7515ef9520b2aa14c17bb83913b",
+      "fdtd-single-slit-diffraction-after-36-periods.png": "f6f5c99765d22c29e6bb3c2efea9d3cf2eddd43d9661013c1fba7b132a033bfe",
+      "fdtd-single-slit-diffraction-after-44-periods.png": "c48c7ca5359324a903a0a66f49f833a2929bf930cc089a43c5d23ac646af3701"
+    },
+    "measurements": {
+      "fdtd-single-slit-diffraction": {
+        "period": 0.6000000000000001,
+        "laterComparisons": {
+          "earlier": 4.155534252997566,
+          "later": 0.8052606602450587
+        },
+        "symmetry": 0.031548819029566195,
+        "maxAtGrid": 81,
+        "samples": [
+          {
+            "fieldTime": 21.5625,
+            "screenAverageSamples": 2886,
+            "screenAverageDuration": 12.025,
+            "file": "fdtd-single-slit-diffraction-after-20-periods.png",
+            "centerScreenIntensity": 0.019105957821011543
+          },
+          {
+            "fieldTime": 26.391666666666666,
+            "screenAverageSamples": 4045,
+            "screenAverageDuration": 16.854166666666668,
+            "file": "fdtd-single-slit-diffraction-after-28-periods.png",
+            "centerScreenIntensity": 0.02157614380121231
+          },
+          {
+            "fieldTime": 31.154166666666665,
+            "screenAverageSamples": 5188,
+            "screenAverageDuration": 21.616666666666664,
+            "file": "fdtd-single-slit-diffraction-after-36-periods.png",
+            "centerScreenIntensity": 0.017756177112460136
+          },
+          {
+            "fieldTime": 35.94583333333333,
+            "screenAverageSamples": 6338,
+            "screenAverageDuration": 26.408333333333335,
+            "file": "fdtd-single-slit-diffraction-after-44-periods.png",
+            "centerScreenIntensity": 0.019434591755270958
+          }
+        ],
+        "intervalCenterMean": [
+          0.027727098709632858,
+          0.004237572339054585,
+          0.027006431030838385
+        ]
+      }
+    },
+    "harness": "31afa7d9c6774fb3846348e22cc033403798ff50",
+    "build": {
+      "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+      "run": "47031163874",
+      "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+      "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+      "entryGzipBytes": 332106
+    },
+    "periods": [
+      20,
+      28,
+      36,
+      44
+    ]
+  }
+}

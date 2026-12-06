@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "review": "SCOPED_ACTUAL_MOTION_REVIEW_NOT_STRICT",
+  "run": 47393445488,
+  "originalRunConclusion": "FAILURE",
+  "originalRunArtifact": 15872416219,
+  "source": "d9cc2de7f7fb5aa0a4b52eba38a252c743e9c233",
+  "dist": "1a5fdbdb487765c68a6e3461b82ff015322dcd8dc8a0f02f3e585ce836644ea4",
+  "assetSourceRun": 47392340723,
+  "assetSourceArtifact": 15870804192,
+  "rawArchiveSha256": "b514124ddf7c0988e404a7a826d6f0ad6f5e9e68a41d857ad9044a4fb733512d",
+  "crc": "9/9",
+  "unmodifiedVideoContainer": "VP9 1280×720 recording from 3840×2160 DPR1 Chrome viewport; not a native 4K video",
+  "cases": [
+    {
+      "id": "turntable-friction-flip",
+      "playingDrawableSamples": 80,
+      "firstPhase": 0,
+      "lastPhase": 6.5450000000001465,
+      "maxSimulationGapSeconds": 0.05000000000000249,
+      "maxWallTraceGapMs": 242.4,
+      "maxPhaseIntervalRad": 0.085,
+      "projectionResidualCssPx": 0,
+      "minActualCenterEdgeInsetPx": 444.410039060264,
+      "decodedFrames": 355,
+      "videoSeconds": 14.2,
+      "maxVideoGapSeconds": 0.04,
+      "videoSha256": "a9b8f1656ac6f50b006b8033a5e2edbdc9aa22f11ee7514ad07bb063eb46f3a3"
+    },
+    {
+      "id": "conical-pendulum-steady",
+      "playingDrawableSamples": 40,
+      "firstPhase": 0,
+      "lastPhase": 6.779999999999981,
+      "maxSimulationGapSeconds": 0.050000000000000155,
+      "maxWallTraceGapMs": 167.8,
+      "maxPhaseIntervalRad": 0.1800000000000005,
+      "projectionResidualCssPx": 0,
+      "minActualCenterEdgeInsetPx": 394.6049718318217,
+      "decodedFrames": 204,
+      "videoSeconds": 8.16,
+      "maxVideoGapSeconds": 0.04,
+      "videoSha256": "8232dda224e534bfe556db3f8002ded4ddcb8106e49ce8361345760991e409a5"
+    }
+  ],
+  "originalFailure": "The combined projection gate on line 74 requires at least 75 distinct captured simulation states independent of duration. The shorter conical period crossed 2π with 40 (observed gap ≤0.050001 s) and therefore the original run is not a pass. Its independently decoded file and measured coordinates are saved as diagnostics, not a waiver or rerated A–G signature.",
+  "visual": "Original 4K cone start and held friction-flip reviewed from actual screenshots; the latter retains separate unobstructed graph and formula columns. No whole-theme or remaining mode extrapolation.",
+  "strictPromotions": 0
+}

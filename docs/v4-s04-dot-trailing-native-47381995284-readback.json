@@ -1,0 +1,64 @@
+{
+  "kind": "S04_TRAILING_CLOUD_CONTINUOUS_NATIVE_READBACK",
+  "status": "SCOPED_CONTINUOUS_D_AND_STATE_RETURN_ONLY",
+  "preset": "slingshot-trailing-speedup",
+  "run": 47381995284,
+  "testSource": "c482cf525725703eb981e03867a5240ca03e062d",
+  "productBuild": {
+    "originTestSource": "4a9e658a3f19f54e679f04ec32f623d51cf43935",
+    "originRun": 47376206146,
+    "distTreeSha256": "883ebd52dbef2465a265b573a1f5780dc9a908c17171c4d48defdffd5b79b274",
+    "browser": "158.0.8127.88"
+  },
+  "failure": "Official status remains failure: runner had no ffprobe after actual raw recording, on-process state asserts and evidence upload. Independent exact raw ZIP readback then decoded the original; not a rerun or substitute video.",
+  "artifact": {
+    "id": 15865161068,
+    "archiveBytes": 3966115,
+    "archiveSha256": "895e0e7f3b03cd9d2a5bd4252377a51cc6953b87c1d3ba4d86c1072ed48e010d",
+    "rawTraceSha256": "70e99be6917f159c478bd8cd6efab3a3ba7f5e57f40d07dbab3424d471b7bcdb",
+    "rawReportSha256": "242de65297daa6a6a05f5eb6a52d8043e8be44dc2a15f410b8921206a8592a03",
+    "rawScreenshots": 4
+  },
+  "playback": {
+    "format": "VP9",
+    "nativeRaster": [
+      1280,
+      720
+    ],
+    "decodedFrames": 406,
+    "maxPtsGap": 0.0400000000000027,
+    "sha256": "d2f6ac3f5d3c222fab07b7e1830182e28941651bb0ac79d14a1310a9d9b82d75",
+    "rootViewedDecodedTimeMomentsSeconds": [
+      1.75,
+      4.2,
+      6.9,
+      9.6,
+      12.1,
+      14.4
+    ],
+    "initialWorkbenchToolsMenuVisible": "yes; no final workbench visual claim",
+    "description": "Approach, smooth turning and departure remain visible on same real native movie, with true behind/ahead shape and paused tail."
+  },
+  "engineToPaint": {
+    "nativePerStateSamples": 655,
+    "scoredBegin": 0.21666666666667087,
+    "last": 11.162499999994983,
+    "maxPhysicalStepGap": 0.03333333333335986,
+    "bracketNearPeriapsis": [
+      4.895833333334016,
+      0.12653128376937636
+    ],
+    "perSampleNeverLosesInitial": true,
+    "actualPathPointCountLast": 269,
+    "finalRelativeRadius": 3.965295844780872,
+    "finalLocalEnergyDelta": 0.2013400941659459,
+    "finalSpecificSpeedResidual": 2.7291098673872096e-11,
+    "phaseCaptionAndObjects": "observed same-record Canvas labels and path in actual screenshots and clip"
+  },
+  "limits": [
+    "Not complete strict A–G; controls/other modes/4K/Story/video other presets remain separate.",
+    "Past root S04 independent periapsis remains the physical oracle; this sampled nearest point does not claim the exact event time.",
+    "This is an educational local two-body model, not a flight solution."
+  ],
+  "strictWasAndRemains": 59
+}

@@ -1,0 +1,51 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-dynamic-equilibrium",
+  "preset": "active-pulley-symmetry",
+  "before": 92,
+  "after": 93,
+  "eligible": 258,
+  "remaining": 165,
+  "combined": "a45fc7431cde5fa12af87027f275bcb4c6b83a42",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47431511143/artifacts/15891793259",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439335931/artifacts/15895194571",
+    "Named stock, actual generated second beat, true paused low/high states and actual grip 45→32° with auto sweep off; manual picture, quiet optical history unaffected. Story return held physics was exact without asserting preserved preset selection name."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47436949109/artifacts/15895268467",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439335931/artifacts/15895194571",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439802707/artifacts/15898060104",
+    "Real native 1024/1280/4K at actual low angle: label no longer lies on the independent triangle. 85° negative unchanged. Root read 1280 actual after and original red. The actual two viewport replay clocks each clear the panel by 14.333 CSS px."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47434029112/artifacts/15893816145",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439335931/artifacts/15895194571",
+    "Ideal equal tensions T=mg/(2sinθ), true 10.00065° gives each 56.4323 N; true 32° gives 18.49338 N. The force-space triangle translates only visually, preserving every force vector, closure and physical rope/grip."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47434029112/artifacts/15893816145",
+    "Actual continuous quasi-static sweep, not unconstrained dynamics. 423 distinct single-RAF observations through 7.0458 demonstration seconds, Canvas/DOM/chart matched at actual rounding, 59.86 FPS on Linux hosted software Chrome, p95 16.70 ms. Separately 218 actual original CDP images, not used for speed. No repeat of the unchanged engine cycle for label-only fixes."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47432791677/artifacts/15895330119",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439335931/artifacts/15895194571",
+    "Real two 13px SVG tension text boxes now 19.09/19.52 native px from adjacent rope. Other SVG elements and five stock controls unchanged. Final combined native frames visually reviewed, true low-angle caption and both force paths visible. No physical print claim."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47431761815/artifacts/15890689404",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47434029112/artifacts/15893816145",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439802707/artifacts/15898060104",
+    "Real file-origin user scene, paused Play/Pause/1⁄60 Step, independent channels physically coincident, two curves with equal geometry, layer restore, saved-pause drag and native chart historical seek. Limits: no invented offline grip, selected stock name not guaranteed on Story return."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439335931/artifacts/15895194571",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439802707/artifacts/15898060104",
+    "Scoped Stage live display tail is transient, no change to physics times, recorded cadence or other modes. Whole 85° negative and hinge marker negative retained. No hardware, real BYOK or global L3 claim."
+  ],
+  "raw": {
+    "lowAngleIntegrated": "75ec28ac27ddab6f882babe61b5d10bd401f3ddd5a308cf74f09b1c1dbb77e83",
+    "replayClock": "ae333130899102408d64a4d0f8624a57fdb4d284e928db8964f1d7b14ed46ad2",
+    "fullScan": "f2b5ac3123b56e9baa4b212c0d51265fe63feec38db3cdb87e4b91a1e79b576f"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-lc-rlc-oscillation",
+  "preset": "rlc-critical-decay",
+  "reviewSource": "faf5b7e86b6b48e4c8a3a64f79a4c257ea6dda8c",
+  "canonicalPreimage": "7ddcaa82fa07dc9e9bf764da1969faf97dd9432a",
+  "evidence": [
+    {
+      "run": 47109686651,
+      "id": 15721521100,
+      "scope": "existing actual 155 physical samples and asymptotic free decay",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100"
+    },
+    {
+      "run": 47461943302,
+      "id": 15907756156,
+      "scope": "true file origin formal negative period, true held readout and reset",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47461943302/artifacts/15907756156"
+    },
+    {
+      "run": 47462306001,
+      "id": 15908166464,
+      "scope": "genuine native video, two roots versus repeat root controls, axes, layers and authentic sheet",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47462306001/artifacts/15908166464"
+    },
+    {
+      "run": 47462604671,
+      "id": 15908271677,
+      "scope": "root composed compact and UHD Story plus 65 genuine aligned active samples",
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47462604671/artifacts/15908271677"
+    }
+  ],
+  "requirements": {
+    "A": "Low-energy classroom model only: L=C=.25, R=2, q0=.5, i0=0, no effective drive. Real repeated root −4 s⁻¹ and q=.5(1+4t)e^(-4t); distinguishes the two real roots at R=2.2.",
+    "B": "Authentic 1024 Story 4 and UHD at zero and in motion keep the circuit and energy diagram clear of title/formula/dock, without a teacher camera override.",
+    "C": "Source and SVG accurately say critical nonoscillatory and use an explicit repeated-root formula rather than claim an oscillation period. Root visually reviewed 1024 actual image.",
+    "D": "Verified true browser VP9 154 decoded frames over 6.16 wall seconds; 70 active engine transitions, actual changing segment 1.1907 seconds (no paused tail counted as motion); previous analysis through 2.5625 seconds.",
+    "E": "Current 65 progressing actual dates, exact DOM/chart times and zero display-rounding misses. Independent root formula residual 2.411e-11.",
+    "F": "Real held channels, scope and layers; switch resistance 2→2.2 then restore preset; time and energy checks both validated.",
+    "G": "Current file true independent Step to .100s and Reset with no network; worksheet and input true. No device/BYOK/L3/publish."
+  },
+  "strictAfter": 124
+}

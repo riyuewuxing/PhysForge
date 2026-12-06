@@ -1,0 +1,202 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47087940972/artifacts/15709537420",
+  "archiveSha256": "15220479ef02539de18ddf6f65ad36b80f4a09872217225eba0f9aba88507b17",
+  "reportSha256": "025c7755cac886a58ebbcae6a4df0e1c3191536539789613b46792da3a811a88",
+  "scope": "real browser cylinder boundary, mercury static equilibrium and pump discrete gas transfer; targeted only",
+  "source": "8cc0b635189e1da6c33b15f660f848e99b00717a",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.88",
+  "viewport": [
+    1440,
+    900
+  ],
+  "rows": {
+    "cylinder-pin-detach": {
+      "analyticEventTime": 0.5146448445138826,
+      "bracketS": [
+        0.33333333333333337,
+        0.6166666666666657
+      ],
+      "actualEvent": {
+        "id": "detach-pin-0.514644845",
+        "time": 0.5146448445157142,
+        "label": "\u8131\u79bb\u4e0b\u5361\u53e3 \u00b7 \u8f6c\u4e3a\u7b49\u538b\u81a8\u80c0",
+        "metrics": {
+          "criticalTempK": 290.87869067083295,
+          "pressureKPa": 120.925,
+          "volumeL": 5,
+          "bracketWidth": 7.76102142621693e-12,
+          "detachTempK": 290.87869067083295
+        }
+      },
+      "criticalTempK": 290.87869067083295
+    },
+    "cylinder-cooling-hit-pin": {
+      "analyticEventTime": 2.152021822152784,
+      "bracketS": [
+        1.9624999999999944,
+        2.24583333333334
+      ],
+      "actualEvent": {
+        "id": "hit-pin-2.152021822",
+        "time": 2.1520218221509535,
+        "label": "\u89e6\u53ca\u4e0b\u5361\u53e3 \u00b7 \u8f6c\u4e3a\u7b49\u5bb9\u964d\u6e29",
+        "metrics": {
+          "criticalTempK": 290.87869067083295,
+          "pressureKPa": 120.925,
+          "volumeL": 5,
+          "bracketWidth": 7.76102142621693e-12,
+          "hitTempK": 290.87869067083295
+        }
+      },
+      "criticalTempK": 290.87869067083295
+    },
+    "mercury-tube-inverted-spill": {
+      "boundaryDeg": -59.72735868109048,
+      "tiltSamples": [
+        {
+          "deg": -55,
+          "overflow": 0,
+          "remainingMercuryCm": 22
+        },
+        {
+          "deg": -60,
+          "overflow": 1,
+          "remainingMercuryCm": 21.97705061009316
+        },
+        {
+          "deg": 0,
+          "overflow": 0,
+          "remainingMercuryCm": 22
+        }
+      ]
+    },
+    "mercury-spill-conserved": {
+      "boundaryDeg": -19.741541988457406,
+      "tiltSamples": [
+        {
+          "deg": -15,
+          "overflow": 0,
+          "remainingMercuryCm": 30
+        },
+        {
+          "deg": -20,
+          "overflow": 1,
+          "remainingMercuryCm": 29.973065831573457
+        },
+        {
+          "deg": 0,
+          "overflow": 0,
+          "remainingMercuryCm": 30
+        }
+      ]
+    },
+    "mercury-horizontal-reference": {
+      "boundaryDeg": -19.741541988457406,
+      "tiltSamples": [
+        {
+          "deg": -15,
+          "overflow": 0,
+          "remainingMercuryCm": 30
+        },
+        {
+          "deg": -20,
+          "overflow": 1,
+          "remainingMercuryCm": 29.973065831573457
+        },
+        {
+          "deg": 0,
+          "overflow": 0,
+          "remainingMercuryCm": 30
+        }
+      ]
+    },
+    "vacuum-pump-boyle-strokes": {
+      "pumpStages": [
+        {
+          "k": 5,
+          "pressureKPa": 33.202175999999994,
+          "molesN": 0.13311013000210256
+        },
+        {
+          "k": 10,
+          "pressureKPa": 10.879689031679996,
+          "molesN": 0.04361752739908896
+        },
+        {
+          "k": 0,
+          "pressureKPa": 101.325,
+          "molesN": 0.4062198791568072
+        }
+      ]
+    },
+    "pump-injection-stages": {
+      "pumpStages": [
+        {
+          "k": 5,
+          "pressureKPa": 227.98125,
+          "molesN": 0.9139947281028162
+        },
+        {
+          "k": 10,
+          "pressureKPa": 354.6375,
+          "molesN": 1.4217695770488252
+        },
+        {
+          "k": 0,
+          "pressureKPa": 101.325,
+          "molesN": 0.4062198791568072
+        }
+      ]
+    },
+    "pump-zero-stroke": {
+      "pumpStages": [
+        {
+          "k": 0,
+          "pressureKPa": 101.325,
+          "molesN": 0.4062198791568072
+        },
+        {
+          "k": 1,
+          "pressureKPa": 81.06,
+          "molesN": 0.3249759033254458
+        },
+        {
+          "k": 0,
+          "pressureKPa": 101.325,
+          "molesN": 0.4062198791568072
+        }
+      ]
+    }
+  },
+  "photos": {
+    "cylinder-pin-detach-pre-transition.png": "1b6b0dfcaad73994f24c8811fb91378ce3d545ae9c0e6aeb5844dc738629f19f",
+    "cylinder-pin-detach-post-transition.png": "d4d2e06741effcffb73dfb868981750601061b636a4585c336694fed56320393",
+    "cylinder-cooling-hit-pin-pre-transition.png": "3fc66e1bea405466519692e0928dd06d12b73bf54a01c726f7262f0d2b2925fd",
+    "cylinder-cooling-hit-pin-post-transition.png": "44c22fdc08c6d8dd79a3470d25f5e7878da7dc6a7b1af665de21335cf9e8a1ec",
+    "mercury-tube-inverted-spill-default.png": "9643c51abcd49a7917db54ac0082c9b7f110ebbc6acb341f746d9c753297ea4f",
+    "mercury-tube-inverted-spill-scan-1.png": "e64c06e767665846d470b87f246b3b526e04f6a38cd925e07e725f14ae02d407",
+    "mercury-tube-inverted-spill-scan-2.png": "9643c51abcd49a7917db54ac0082c9b7f110ebbc6acb341f746d9c753297ea4f",
+    "mercury-spill-conserved-default.png": "09b6c79b1c22e28214e91bc8c3e663cf686e13f0396392d531d999fc6563e98c",
+    "mercury-spill-conserved-scan-1.png": "0aeab86c51ab4fe8ec3b54077e9373d2fa36851d5b54f6b4b579846ea4c6d6e1",
+    "mercury-spill-conserved-scan-2.png": "d7c342553f050b297e1cb4d0834b34680216becda69693c1e33ae6dc172458b5",
+    "mercury-horizontal-reference-default.png": "1287409b26566f08c4f6adb3552a072d04f386a4281a6a7b90eeba0b4d107d52",
+    "mercury-horizontal-reference-scan-1.png": "0aeab86c51ab4fe8ec3b54077e9373d2fa36851d5b54f6b4b579846ea4c6d6e1",
+    "mercury-horizontal-reference-scan-2.png": "d7c342553f050b297e1cb4d0834b34680216becda69693c1e33ae6dc172458b5",
+    "vacuum-pump-boyle-strokes-default.png": "3d002a7be2872a6bbb25672e6af15c5ea5e94f82fcaf7fba02d09d02ecbefc47",
+    "vacuum-pump-boyle-strokes-strokes-10.png": "49b518d401858de82be3d6b89c6894df98fa8db65d8bc4b5f38d3738a5553bc2",
+    "vacuum-pump-boyle-strokes-strokes-0.png": "8e26b3a1c78b15a35945b42da232db1edc93b1c577c835ded1a0b9148a309aa1",
+    "pump-injection-stages-default.png": "63dcea6089aca349a32d80af468f663d0fad5eeaa71d656848f07b4a048eb7ca",
+    "pump-injection-stages-strokes-10.png": "aa2b4a4f77aeaba8c2f83bb5e5f2d34c79fd1733a84ac072a0ff3d8d2544034b",
+    "pump-injection-stages-strokes-0.png": "a6fa3f5677bdde705b7edbe1bca8b4827a63a2ad6feaeab8ecc53b5f507b11e7",
+    "pump-zero-stroke-default.png": "8e26b3a1c78b15a35945b42da232db1edc93b1c577c835ded1a0b9148a309aa1",
+    "pump-zero-stroke-strokes-1.png": "d7a5336c4f80dd5419a72a03f3c246eb3ccee1063553bca3265e37e25563104b",
+    "pump-zero-stroke-strokes-0.png": "8e26b3a1c78b15a35945b42da232db1edc93b1c577c835ded1a0b9148a309aa1"
+  }
+}

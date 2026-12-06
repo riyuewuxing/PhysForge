@@ -1,0 +1,68 @@
+name: V4 B4 Atwood narrow classroom controls
+on:
+  push:
+    branches: ['cloud/v4-visual-requalification-t02-dot']
+    paths:
+      - '.github/workflows/v4-visual-requalification-t07-b4-atwood-narrow.yml'
+      - 'scripts/requalification-b4-atwood-controls-narrow.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PHYSFORGE_PRODUCT_BUILD_RUN: '47216474251'
+      PHYSFORGE_PRODUCT_SHA: 0c8a2ed4e6b5e908eea40abf6b624d894733caa8
+      PHYSFORGE_PRODUCT_DIST_SHA256: f07d352dd9884dc871dcc14d4e64bf28723b691c0655d65635e6e10225f314bd
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-t02-dist
+          run-id: 47216474251
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          run-id: 47216474251
+          repository: riyuewuxing/PhysForge
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Check scoped runner glyph support
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          fc-match -f '%{family}\n' 'sans-serif:lang=zh-cn'
+      - name: Select native Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Exercise the exact Atwood narrow classroom and presentation controls
+        timeout-minutes: 9
+        run: |
+          mkdir -p artifacts/requalification-b4-atwood-narrow
+          node --check scripts/requalification-b4-atwood-controls-narrow.mjs
+          node scripts/requalification-b4-atwood-controls-narrow.mjs 2>&1 | tee artifacts/requalification-b4-atwood-narrow/workflow.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-B4-atwood-narrow-controls-evidence
+          path: artifacts/requalification-b4-atwood-narrow/
+          if-no-files-found: error
+          retention-days: 14

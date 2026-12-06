@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "decision": "PASS_SCOPED_STATIC_NEWTON_FULLSCREEN_COMPACT_AND_EXACT_PRIOR_UHD",
+  "decisionNot": "Not whole O01 strict, not phase animation, other modes, themes, DPR/hardware, or full V4.",
+  "testedProduct": "8b3ea5e388397dfc2cbd4d635e7dc8cdc3422a60",
+  "harness": "8d33a8bbdcf751bc1a918b796cd12307e67390ea",
+  "productPaths": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cde278e547699d4982386f7b6605d632c52db39"
+    },
+    {
+      "path": "apps/web/src/stage/o01NewtonPresentation.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4565ec628ab32c30c0091d316c06f553b2a10121"
+    },
+    {
+      "path": "apps/web/src/stage/o01NewtonPresentation.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8b6ad1bc7393eb5699b2d0cb59fd2f663a2f0af"
+    },
+    {
+      "path": "simulations/optics-wave-interference/newtonPresentationLabels.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fef25dc796ee55c1660a1ad679deb60089c89e14"
+    },
+    {
+      "path": "simulations/optics-wave-interference/plugin.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fd553d971292ae39a26d9092ea7ab03793798e4"
+    }
+  ],
+  "build": {
+    "run": 47264261763,
+    "artifact": 15807418763,
+    "zipSha256": "31cffa20ba7c41288bee19909e5b43e6454c95ed4d4ed20e3ae253265b6f4424"
+  },
+  "compact": {
+    "run": 47267284253,
+    "artifact": 15809551827,
+    "staleArtifactDisplayName": "v4-O01-newton-layout-r4-compact",
+    "identityByHeadAndReport": true,
+    "archiveBytes": 3553648,
+    "archiveSha256": "78c6a0466051e01a4d099fd5748b16dfd761eca869a9f8eb5a9ae18d17120822",
+    "reportSha256": "c447d0d87931fd0abbd250fa18d74ec484d0f48bc1fadac10d36f7e315dfae15",
+    "zipMemberCrcPass": 9,
+    "cssViewport": [
+      1024,
+      576
+    ],
+    "dpr": 2,
+    "scoredCssBottomDockBeforeAfter": [
+      194,
+      194
+    ],
+    "signedTickRowSpreadCSS": 0,
+    "firstActualProfileCaptionGapCSS": 3.4375,
+    "profileAxisToWavelengthRailCSS": 16.9375,
+    "wavelengthCaptionBelowRailCSS": 19.0625,
+    "titleToAnnulusCaptionCSS": 12.0625,
+    "frameFormulaLoadedFontAndViewportBeforeAfterExact": true,
+    "pausedSceneTimes": [
+      0,
+      0
+    ],
+    "zeroPageErrors": true,
+    "zeroExternal": true,
+    "files": [
+      {
+        "name": "compact-stills--newtons-rings-standard.png",
+        "bytes": 905434,
+        "sha256": "871f559aaec3a67d64ac74422aac48b2a55880d57588d6a418060ef0f96ada3f",
+        "role": "SCORED",
+        "bitmap": [
+          2048,
+          1152
+        ],
+        "formulaGreenPixels": 928,
+        "centerIntensity": 0,
+        "firstPositiveDarkMm": 1.0853570441425024
+      },
+      {
+        "name": "compact-stills--newton-bright-center.png",
+        "bytes": 906048,
+        "sha256": "a10c63a79b7eb962436a8237d6fe051d4a14fa0921186345a9decee512786cda",
+        "role": "SCORED",
+        "bitmap": [
+          2048,
+          1152
+        ],
+        "formulaGreenPixels": 931,
+        "centerIntensity": 1,
+        "firstPositiveDarkMm": 0.7674633400478732
+      },
+      {
+        "name": "diagnostics/first--newtons-rings-standard.png",
+        "bytes": 872899,
+        "sha256": "9dfc76d8e3fcdff9608e08c516eb99469dfd6e27663598327ae69b4ce596bad8",
+        "role": "UNSCORED_R3_R4_IDENTICAL",
+        "bitmap": [
+          2048,
+          1152
+        ]
+      },
+      {
+        "name": "diagnostics/first--newton-bright-center.png",
+        "bytes": 873137,
+        "sha256": "b0ef14e73b74cf8768e730bd0c2943bf4538203a8b6148dd86f400e777f1c0d4",
+        "role": "UNSCORED_R3_R4_IDENTICAL",
+        "bitmap": [
+          2048,
+          1152
+        ]
+      }
+    ]
+  },
+  "reuse": {
+    "uhd": {
+      "run": 47264824284,
+      "artifact": 15808505715,
+      "zipSha256": "a37ad8a32452ef1d26139114b2c5420251d979210c76b82d5b892490e6fa31ea",
+      "cases": 2,
+      "labelFontCSS": 18.72,
+      "signedTickRowSpreadCSS": 0
+    },
+    "phaseControlRun": 47260603045,
+    "independentOpticsPhysicsRun": 47084119564
+  },
+  "earlierHolds": [
+    {
+      "run": 47264824284,
+      "scope": "compact wrapper shifted formula dock after first capture; authentic partial only"
+    },
+    {
+      "run": 47266382032,
+      "scope": "raw CDP bitmap CSS-size rejected by 2048x1152 gate; retained unscored proofs",
+      "receipt": "docs/v4-o01-newton-47266382032-r4-readback.json"
+    }
+  ],
+  "rootVisual": "Both original native files inspected independently; optical lens, annulus, readable signed arc-row, formula and B/W comparative center align with measured static state.",
+  "qualificationLedgerCountsChanged": false
+}

@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "source": "954f9aa1ba5e10f512ec1f8213ca08faf34172c5",
+    "product": "4c588b0dd9bb09cf697d266e0ea5c71707feca0f",
+    "build": {
+      "source": "4c588b0dd9bb09cf697d266e0ea5c71707feca0f",
+      "run": "47139988472",
+      "indexSha256": "c82e235db2a88074d125ed95988334751e5986fc3c77f4038a7cbe164c09dc17",
+      "distSha256": "6ec87d28b4b1e10bf0f351f372024f31e59f4b1efec11102a1bd1bb7cb8bafd7",
+      "entryGzipBytes": 332135
+    },
+    "browser": "158.0.8127.88",
+    "scope": "two B4 analytic classroom presets only; actual rendered numeric trajectories, pause/freeze, formulas, viewport and fullscreen continuity; no broad visual/strict sign-off",
+    "errors": [],
+    "external": [],
+    "status": "PASS_TWO_ANALYTIC_B4_PRESETS_ONLY"
+  },
+  "details": [
+    {
+      "preset": "atwood-udwadia-analytical",
+      "status": "DIRECTED_PHYSICS_AND_LAYOUT_PASS_NOT_STRICT_SIGNOFF",
+      "frames": 25,
+      "images": [
+        {
+          "file": "atwood-udwadia-analytical-initial-1280x720.png",
+          "sha256": "d59393f673f90f5a0958527ab3a68b3f813c30c0b2a2dfbfafb0491e29407a36",
+          "phase": "initial",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "atwood-udwadia-analytical-paused-1280x720.png",
+          "sha256": "c9ede593fe5aa31f25aad0ab310e68912ec89ab7481914e50ee528920fc8bee3",
+          "phase": "paused",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "atwood-udwadia-analytical-studio-1920x1080.png",
+          "sha256": "0cebe68f2bd736207b77f01130f6951d1c20b35ab879d70f68efd70fe8652892",
+          "phase": "studio",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "atwood-udwadia-analytical-fullscreen-1920x1080.png",
+          "sha256": "87986a1ed6003c0443ab780c130bed156f1e3ad7d99d11655c8dfcabd34e7c2d",
+          "phase": "fullscreen",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "atwood-udwadia-analytical-studio-3840x2160.png",
+          "sha256": "3207f2a88f275fe43b81b48a9a5ea61c2c4c25bc3d7658c4fe01280e87dbd79e",
+          "phase": "studio",
+          "viewport": [
+            3840,
+            2160
+          ]
+        },
+        {
+          "file": "atwood-udwadia-analytical-fullscreen-3840x2160.png",
+          "sha256": "8801a80f370284a0622f60566e1f3faec189fdff347afbfd58cb327e9d29d3e3",
+          "phase": "fullscreen",
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ],
+      "oracle": {
+        "aMps2": 3.266666666666667,
+        "tensionN": 13.066666666666668,
+        "contactGuardTimeS": ".38s selected before first pulley contact"
+      }
+    },
+    {
+      "preset": "ideal-spring-oscillator",
+      "status": "DIRECTED_PHYSICS_AND_LAYOUT_PASS_NOT_STRICT_SIGNOFF",
+      "frames": 17,
+      "images": [
+        {
+          "file": "ideal-spring-oscillator-initial-1280x720.png",
+          "sha256": "526728fc52fa29520b687d27006abf8589df778eb243b75b1ed4e939c44e1f5d",
+          "phase": "initial",
+          "viewport": [
+            3840,
+            2160
+          ]
+        },
+        {
+          "file": "ideal-spring-oscillator-paused-1280x720.png",
+          "sha256": "d907dade45f2e2971e98781477f30771df47583b1781d323fa9dfea61c54ec72",
+          "phase": "paused",
+          "viewport": [
+            3840,
+            2160
+          ]
+        },
+        {
+          "file": "ideal-spring-oscillator-studio-1920x1080.png",
+          "sha256": "57cbc0fea7dc02ddfe15aacf5bdc405b43a9f683f2bad6216e5d8592eda3ccd2",
+          "phase": "studio",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "ideal-spring-oscillator-fullscreen-1920x1080.png",
+          "sha256": "4475ee1401589c8402624d180246910b4268ce21f0e1a1e9a6fd73050669036f",
+          "phase": "fullscreen",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "ideal-spring-oscillator-studio-3840x2160.png",
+          "sha256": "d907dade45f2e2971e98781477f30771df47583b1781d323fa9dfea61c54ec72",
+          "phase": "studio",
+          "viewport": [
+            3840,
+            2160
+          ]
+        },
+        {
+          "file": "ideal-spring-oscillator-fullscreen-3840x2160.png",
+          "sha256": "d23129a643cbdd644ec0aa3ceb9849fbe11e25e6ed880303e2cc96b51b624aad",
+          "phase": "fullscreen",
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ],
+      "oracle": {
+        "omegaRadS": 4.47213595499958,
+        "equilibriumM": -0.45,
+        "initialDisplacementM": 1.25,
+        "analytic": "x(t)=-.45+1.25 cos(sqrt(20)t); vx(t)=-1.25 sqrt(20) sin(sqrt(20)t)"
+      }
+    }
+  ],
+  "reportSha256": "00391e2a810ad6f5fd3c0b0a85469d77cae0b12c62e3acffd309dda637206753",
+  "e04": {
+    "photos": {
+      "E04-1024x576-studio-chalkboard.png": "73a4de81040f557a6f6260e6164c6c12ce0f495b417d5aafd5a21ed671559c19",
+      "E04-1024x576-fullscreen-chalkboard.png": "57de7a8cec2d3ce34de07031c645b27bd72459eaf104e61386e0299f02c44ffc"
+    },
+    "visualFindings": [],
+    "traceFrames": 127,
+    "rows": 2,
+    "status": "FAIL"
+  },
+  "runId": 47154587351,
+  "artifactId": 15750708570,
+  "artifactSha256": "0b62511d91f38f5be8e2def24c2ba84732e3cba45ef69219aedeb34272ecf3d1",
+  "strict": false,
+  "visualReview": "Actual fullscreen samples inspected; spring and pulley models still need broader scale, labeling and interaction review. No visual signoff.",
+  "e04Partial": {
+    "runId": 47154587367,
+    "artifactId": 15750683536,
+    "artifactSha256": "8e4b981081e8d6cc59163367c44a41e3f11ab2c440799e4c300c6b6a3fc6796e",
+    "reason": "Preset selector intentionally removed in fullscreen; selected model bound by paused state and visible capacitor label there. Prior 2 PNGs and 127 trace frames archived, not strict."
+  }
+}

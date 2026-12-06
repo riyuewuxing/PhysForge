@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "model": "modern-nuclear-recoil-decay",
+  "preset": "chain-fission-control-rod",
+  "product": "250881b6034759bd0b79103b64f2e0add2023111",
+  "harness": "03e32f3392e4a4926775985da09164c0d9189b6d",
+  "distTreeSha256": "8cff0df8ffe2cc50fe417d7fb68a309469fe797a0707117afbc7bdb334855597",
+  "run": 47522090793,
+  "job": 145680479495,
+  "artifact": 15933567429,
+  "zipSha256": "d42687d344c267eb904655acbb0e6322ceab00ad945e488701db31f79f5c73f0",
+  "scope": "Educational abstract dimensionless geometric sequence, not a physical operating model or time simulation.",
+  "status": "FOCUSED_BROWSER_PASS",
+  "checked": [
+    "actual UI abstract coefficient change and restore",
+    "three qualitative mathematical regimes",
+    "nine actual painted bars and generation captions per observation",
+    "independent geometric sequence height ratios",
+    "static playback disabled and zero time unchanged"
+  ],
+  "observations": 4,
+  "pngSha256Verified": 4,
+  "actualMinCaptionGapPx": 55.17342995169042,
+  "externalRequests": 0,
+  "strictVisual": "NOT_SIGNED"
+}

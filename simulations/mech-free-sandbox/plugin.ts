@@ -1,6 +1,9 @@
 import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { ensureRapierLoaded } from './rapierLoader.js';
-import { layoutCradleLabels, type CradleLabel } from './cradleLabelLayout.js';
+import { b4InclinePrintLabels, b4StockInclineSlide, b4StockInclineTypography } from './inclineReadout.js';
+import { b4CollisionInboardLane, b4MassCaptionBounds, b4PaintedBlockBox, layoutB4ClassroomSpeeds,
+  cradleVelocityFontPx,layoutCradleLabels, type B4SpeedLabel, type CradleLabel } from './cradleLabelLayout.js';
+import { b4AtwoodTypography, b4SpringNaturalCamera, b4StockCollisionVelocityPx, b4RoundedLargeClassroomVelocity } from './classroomView.js';
 import {
   checkInvariants,
   computeObservables,
@@ -99,9 +102,12 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     version: '2.0.0'
   },
   defaultView: {
-    scale:(params,{width,height})=>params.scenario==='atwood-constrained'?Math.max(.1,Math.min(1.1,(width-(width>=900?300:0)-40)/(3.6*Math.min(width,height)*.24),(height-180)/(3.5*Math.min(width,height)*.24))):.58,
-    offsetRatioX:(params,{width})=>params.scenario==='atwood-constrained'?(width-(width>=900?280:0))/(2*width)-.45:.05,
-    offsetRatioY:params=>params.scenario==='atwood-constrained'?-.06:0
+    scale:(params,{width,height})=>params.scenario==='atwood-constrained'?Math.max(.1,Math.min(1.1,(width-(width>=900?300:0)-40)/(3.6*Math.min(width,height)*.24),(height-180)/(3.5*Math.min(width,height)*.24))):
+      params.scenario==='spring-oscillator'?b4SpringNaturalCamera(width,height).scale:.58,
+    offsetRatioX:(params,{width,height})=>params.scenario==='atwood-constrained'?(width-(width>=900?280:0))/(2*width)-.45:
+      params.scenario==='spring-oscillator'?b4SpringNaturalCamera(width,height).offsetX/width:.05,
+    offsetRatioY:(params,{width,height})=>params.scenario==='atwood-constrained'?-.06:
+      params.scenario==='spring-oscillator'?b4SpringNaturalCamera(width,height).offsetY/height:0
   },
   getControlHandles: (state, params) => {
     const id=params.scenario==='elastic-collision'?'b2':params.scenario==='incline-slide'?'target':params.scenario==='atwood-constrained'?'atwood-right':undefined;
@@ -192,6 +198,7 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
   },
   exportDiagramIR: (state, params) => {
     const primitives: DiagramPrimitive[] = [];
+    const detachedInclineLabels=b4StockInclineSlide(params)?b4InclinePrintLabels(state.bodies):[];
     for (const b of state.bodies) {
       if(b.id==='floor'){
         primitives.push({kind:'hatchedGround',x1:b.x-b.halfW,y1:b.y+b.halfH,x2:b.x+b.halfW,y2:b.y+b.halfH});
@@ -208,10 +215,11 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
           width: b.halfW * 2,
           height: b.halfH * 2,
           angleDeg:b.angle*180/Math.PI,
-          label: b.label
+          ...(detachedInclineLabels.length?{}:{label:b.label})
         });
       }
     }
+    primitives.push(...detachedInclineLabels);
     if (params.scenario === 'spring-oscillator') {
       const anchor = state.bodies.find((b) => b.id === 'anchor');
       const block = state.bodies.find((b) => b.id === 'mass-block');
@@ -231,7 +239,12 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     return {
       width: 720,
       height: 440,
-      viewBox: { minX: params.scenario==='atwood-constrained'?-1.6:-5.2, minY: -1.8, maxX: params.scenario==='atwood-constrained'?1.6:5.2, maxY: 2.2 },
+      viewBox: params.scenario==='newtons-cradle' ? {
+        minX:Math.min(-5.2,...state.bodies.map(b=>b.x-b.halfW-.2)),
+        minY:Math.min(-1.8,...state.bodies.map(b=>b.y-b.halfH-.2)),
+        maxX:Math.max(5.2,...state.bodies.map(b=>b.x+b.halfW+.2)),
+        maxY:Math.max(2.2,...state.bodies.map(b=>b.y+b.halfH+.2)),
+      } : { minX:params.scenario==='atwood-constrained'?-1.6:-5.2, minY:-1.8, maxX:params.scenario==='atwood-constrained'?1.6:5.2, maxY:2.2 },
       title: '自由力学刚体与解析约束试卷配图',
       primitives
     };
@@ -354,12 +367,27 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     const m = createWorldMapper(viewport);
     const pxPerM = m.ppm;
     const paper=viewport.theme==='projector';
+    const atwoodType=params.scenario==='atwood-constrained'?b4AtwoodTypography(viewport.width,viewport.height):null;
+    const springType=params.scenario==='spring-oscillator'?b4AtwoodTypography(viewport.width,viewport.height):null;
     const toScreen = (wx: number, wy: number) => {
       const point = m.toScreen(wx, wy);
       return { sx: point.x, sy: point.y };
     };
 
+    // The standalone host supplies this separate role only after its embedded
+    // face has loaded. Width measurement and the eventual paint must agree.
+    const subjectFamily=viewport.b4SubjectFontFamily;
+    const subjectStack=subjectFamily?`${JSON.stringify(subjectFamily)}, system-ui, sans-serif`:'system-ui, sans-serif';
+    const subjectFont13=`bold 13px ${subjectStack}`;
+    const collisionVelocityPx=b4StockCollisionVelocityPx(viewport.width,viewport.height,params);
+    const inclineType=b4StockInclineTypography(viewport.width,viewport.height,params);
+    const classroomVelocityPx=inclineType?.velocityPx??collisionVelocityPx;
+    const classroomSpeedFont=classroomVelocityPx===13?subjectFont13:`bold ${classroomVelocityPx}px ${subjectStack}`;
+    const cradlePx=params.scenario==='newtons-cradle'?cradleVelocityFontPx(viewport.width,viewport.height):13;
+    const cradleFont=cradlePx===13?subjectFont13:`bold ${cradlePx}px ${subjectStack}`;
     const cradleLabels:CradleLabel[]=[];
+    const classroom=params.scenario==='elastic-collision'||params.scenario==='incline-slide';
+    const speedLabels:B4SpeedLabel[]=[];
     if (activeLayers.has('bodies')) {
       if (params.scenario === 'atwood-constrained') {
         const pulley = state.bodies.find((b) => b.id === 'pulley');
@@ -435,28 +463,82 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
 
         if (activeLayers.has('velocityLabels') && b.dynamic) {
           ctx.save();
-          const paper=viewport.theme==='projector',atwood=params.scenario==='atwood-constrained';
           ctx.fillStyle = paper?'#334155':b.color;
-          ctx.font = 'bold 13px system-ui, sans-serif';
-          ctx.textAlign=atwood?(b.x<0?'right':'left'):'center';
-          const x=atwood?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+9):p.sx;
-          const y=atwood?p.sy+5:p.sy-b.halfH*pxPerM-10;
-          const text=b.label+(atwood?' vᵧ='+b.vy.toFixed(2):' vₓ='+b.vx.toFixed(2))+' m/s';
-          if(params.scenario==='newtons-cradle'||params.scenario==='elastic-collision'){
+          const teachingType=atwoodType??springType;
+          ctx.font = teachingType ? `bold ${teachingType.velocityPx}px ${subjectStack}` : classroomSpeedFont;
+          ctx.textAlign=atwoodType?(b.x<0?'right':'left'):'center';
+          // Both signed speed readouts stay outside their mass, away from the rope.
+          const x=atwoodType?p.sx+Math.sign(b.x)*(b.halfW*pxPerM+atwoodType.speedGap):p.sx;
+          const y=atwoodType?p.sy+atwoodType.speedBaseline:p.sy-b.halfH*pxPerM-10;
+          const horizontal=(collisionVelocityPx>13||inclineType)?b4RoundedLargeClassroomVelocity(b.vx):b.vx.toFixed(2);
+          const text=b.label+(atwoodType?' vᵧ='+b.vy.toFixed(2):' vₓ='+horizontal)+' m/s';
+          if(classroom){
+            const body=b4PaintedBlockBox(p.sx,p.sy,b.halfW*pxPerM,b.halfH*pxPerM,b.shape==='ball'?0:b.angle);
+            if(p.sx>=0&&p.sx<=viewport.width&&body.bottom>=0&&body.top<=viewport.height){
+              ctx.textBaseline='middle';
+              const ink=ctx.measureText(text);
+              speedLabels.push({id:b.id,text,color:paper?'#334155':b.color,x:p.sx,body,
+                left:Math.max(ink.width/2,ink.actualBoundingBoxLeft),
+                right:Math.max(ink.width/2,ink.actualBoundingBoxRight),
+                ascent:Math.max(0,ink.actualBoundingBoxAscent),descent:Math.max(0,ink.actualBoundingBoxDescent)});
+            }
+          }else if(params.scenario==='newtons-cradle'){
+            ctx.font=cradleFont;
             const top=p.sy-b.halfH*pxPerM,bottom=p.sy+b.halfH*pxPerM;
             if(p.sx>=0&&p.sx<=viewport.width&&bottom>=0&&top<=viewport.height){
               cradleLabels.push({id:b.id,text,color:paper?'#334155':b.color,x:p.sx,top,bottom,width:ctx.measureText(text).width});
             }
+          }else if(springType){
+            // Keep actual glyph ink above the moving block without changing the fixed camera.
+            ctx.textBaseline='alphabetic';
+            const metric=ctx.measureText(text);
+            const descent=Math.max(0,metric.actualBoundingBoxDescent??springType.velocityPx/4);
+            ctx.fillText(text,x,y-descent);
           }else ctx.fillText(text,x,y);
           ctx.restore();
         }
       }
     }
 
+    if(speedLabels.length){
+      // The shell paints this same handle after us. Reserve its dot, idle
+      // mass caption and hover bubble without hiding/moving the actual control.
+      const target=state.bodies.find(b=>b.id===(params.scenario==='elastic-collision'?'b2':'target'));
+      ctx.save();
+      const hostLane=params.scenario==='elastic-collision'&&viewport.hostLabelObstacles?.length===3
+        ?viewport.presentationReadoutArea:undefined;
+      const hostInk=hostLane?viewport.hostLabelObstacles:undefined;
+      let inboard=hostLane;
+      if(!inboard&&collisionVelocityPx>13){
+        // Wider captions stay inside the actual painted plates, rather than
+        // hiding rail contacts. The shell still owns mass hover/hit geometry.
+        const left=state.bodies.find(b=>b.id==='left-wall'&&!b.dynamic);
+        const right=state.bodies.find(b=>b.id==='right-wall'&&!b.dynamic);
+        if(left&&right)inboard=b4CollisionInboardLane(viewport.width,
+          toScreen(left.x+left.halfW,left.y).sx,toScreen(right.x-right.halfW,right.y).sx);
+      }
+      let avoid:ReturnType<typeof b4MassCaptionBounds>=hostInk?.map(b=>({
+        left:b.x,right:b.x+b.width,top:b.y,bottom:b.y+b.height
+      }))??[];
+      if(target&&!hostInk){
+        const anchor=toScreen(target.x,target.y+target.halfH+.5);
+        const massText='m₂='+params.massRatio.toFixed(1)+'kg';
+        ctx.font='bold 11px sans-serif';
+        const idle=ctx.measureText(massText).width;
+        ctx.font='bold 12px sans-serif';
+        avoid=b4MassCaptionBounds(anchor.sx,anchor.sy,viewport.width,viewport.height,idle,ctx.measureText(massText).width);
+      }
+      ctx.font=classroomSpeedFont;ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const label of layoutB4ClassroomSpeeds(speedLabels,viewport.width,viewport.height,avoid,inboard)){
+        ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
+      }
+      ctx.restore();
+    }
+
     if(cradleLabels.length){
       ctx.save();
-      ctx.font='bold 13px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-      for(const label of layoutCradleLabels(cradleLabels,viewport.width,viewport.height)){
+      ctx.font=cradleFont;ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const label of layoutCradleLabels(cradleLabels,viewport.width,viewport.height,cradlePx)){
         ctx.fillStyle=label.color;ctx.fillText(label.text,label.x,label.y);
       }
       ctx.restore();
@@ -464,11 +546,14 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
 
     ctx.save();
     ctx.fillStyle = paper?(usesAnalyticSolver(params.scenario)||state.rapierActive?'#166534':'#92400e'):(usesAnalyticSolver(params.scenario)||state.rapierActive ? '#4ade80' : '#fbbf24');
-    ctx.font = 'bold 13px system-ui, sans-serif';
+    const teachingType=atwoodType??springType??inclineType;
+    const statusFamily = viewport.b4StatusFontFamily;
+    const statusFontStack = statusFamily ? `${JSON.stringify(statusFamily)}, system-ui, sans-serif` : 'system-ui, sans-serif';
+    ctx.font = `bold ${teachingType?.statusPx ?? 13}px ${statusFontStack}`;
     ctx.fillText(
       `引擎状态：${params.scenario==='spring-oscillator'?'理想简谐运动解析流':params.scenario==='atwood-constrained'?(state.terminal==='pulley-contact'?'首次接触滑轮 · 碰撞前一瞬':'Udwadia-Kalaba 轻绳约束'):state.terminal==='engine-unavailable'?'刚体引擎加载失败 · 请复位重试':state.rapierActive?'Rapier2D WASM 刚体内核运行中':'等待 Rapier2D WASM · 物理时间暂停'}`,
       18,
-      26
+      teachingType?.statusBaseline ?? 26
     );
     ctx.restore();
   }

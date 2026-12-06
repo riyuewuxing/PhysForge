@@ -1,0 +1,91 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "optics-wave-interference",
+  "presets": [
+    "newtons-rings-standard",
+    "newton-bright-center"
+  ],
+  "before": 93,
+  "after": 95,
+  "eligible": 258,
+  "remaining": 163,
+  "source": "24903b8edd47d2ddab88287313841afbb9beea72",
+  "evidence": [
+    {
+      "preset": "newtons-rings-standard",
+      "A": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47439889852/artifacts/15896544979",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47439511405/artifacts/15897015886",
+        "Exact named stock, actual generated 3/11 or 7/11; compact bright before widescreen-only sizing changes plus 1920/2560/UHD for both."
+      ],
+      "B": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433803973/artifacts/15895230519",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433428502/artifacts/15894436487",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47439889852/artifacts/15896544979",
+        "Real representative 1024 / 1280 / 1920 / 2560 / 3840; intermediate red preserved when the old -5 tick dropped 27px. Final six originals show zero tick-row spread, no title collisions. Root visually reviewed actual compact and UHD."
+      ],
+      "C": [
+        "The spherical geometry is evaluated with its exact sag; center normalized intensity 0, first positive dark radius 1.0853570441425024 mm under ideal stock parameters.",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269"
+      ],
+      "D": [
+        "Analytically static. Real Play/Step disabled and t=outerTime=0 throughout; real picture responds to phase and wavelength but no fabricated motion.",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269"
+      ],
+      "E": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47434874277/artifacts/15895311689",
+        "Both true SVG downloads 960×780; font-only change 24/28px, exact normalization of font sizes matches original SVG, 1203 true curve and 101 apparatus vertices unchanged; actual worksheet PNGs visually read. Not real printing."
+      ],
+      "F": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47435956042/artifacts/15895686754",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269",
+        "Actual trusted wavelength drag 589→530 with identical camera and separated true hover/ticks; real layer off/on restored original raster. Actual offline HTML switched both stocks and reproduced physical state exactly, zero HTTP and errors. Prior independent true phase checkbox evidence retained: docs/v4-o01-newton-47260603045-native-readback.json."
+      ],
+      "G": [
+        "Only presentation camera/tick assignments, worksheet font and focused guard; no changes to engine, domain, formulas, real hardware, BYOK or final L3."
+      ]
+    },
+    {
+      "preset": "newton-bright-center",
+      "A": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47439889852/artifacts/15896544979",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47439511405/artifacts/15897015886",
+        "Exact named stock, actual generated 3/11 or 7/11; compact bright before widescreen-only sizing changes plus 1920/2560/UHD for both."
+      ],
+      "B": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433803973/artifacts/15895230519",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433428502/artifacts/15894436487",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47439889852/artifacts/15896544979",
+        "Real representative 1024 / 1280 / 1920 / 2560 / 3840; intermediate red preserved when the old -5 tick dropped 27px. Final six originals show zero tick-row spread, no title collisions. Root visually reviewed actual compact and UHD."
+      ],
+      "C": [
+        "The spherical geometry is evaluated with its exact sag; center normalized intensity 1, first positive dark radius 0.7674633400478732 mm under ideal stock parameters.",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269"
+      ],
+      "D": [
+        "Analytically static. Real Play/Step disabled and t=outerTime=0 throughout; real picture responds to phase and wavelength but no fabricated motion.",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269"
+      ],
+      "E": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47434874277/artifacts/15895311689",
+        "Both true SVG downloads 960×780; font-only change 24/28px, exact normalization of font sizes matches original SVG, 1203 true curve and 101 apparatus vertices unchanged; actual worksheet PNGs visually read. Not real printing."
+      ],
+      "F": [
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47435956042/artifacts/15895686754",
+        "https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269",
+        "Actual trusted wavelength drag 589→530 with identical camera and separated true hover/ticks; real layer off/on restored original raster. Actual offline HTML switched both stocks and reproduced physical state exactly, zero HTTP and errors. Prior independent true phase checkbox evidence retained: docs/v4-o01-newton-47260603045-native-readback.json."
+      ],
+      "G": [
+        "Only presentation camera/tick assignments, worksheet font and focused guard; no changes to engine, domain, formulas, real hardware, BYOK or final L3."
+      ]
+    }
+  ],
+  "raw": {
+    "wideNative": "ed0fa2025a27168802c6d88e3efc7e9bd525702ca4cc77717f34755e39d6a465",
+    "tightNative": "954024eb516203887bda50fd1cb7e8e364c7f877159ef106acb5790fb7b80d7c",
+    "worksheet": "18d4711a25df23021752190f5201195d1f2cbc35e67b82374fe9cb147c32b0df",
+    "offline": "bfdae78474dc055a1900fd4d2ee10b0ac2172299c8042239cc63e5c684825b05"
+  }
+}

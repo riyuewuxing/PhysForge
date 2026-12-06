@@ -1,0 +1,41 @@
+{
+  "preset": "causal-wavefront-left",
+  "model": "wave-vibration-coupling",
+  "scope": "single ideal leftward transverse stock; existing rightward implementation and non-stock variants are not promoted",
+  "base": "8db53ff40ffd87d1fe312c8cb7d8cf50276f0836",
+  "verification": {
+    "baselineRed": {
+      "run": 47466671404,
+      "artifact": 15908858464,
+      "reason": "1024 Story reserved geometry overlap; active meter/plot lag up to 87.5/66.667 ms"
+    },
+    "compactAndUhdStory": {
+      "source": "af64df4b67b15f886dffbae31ff3f181f11cc761",
+      "run": 47466953891,
+      "artifact": 15909123311,
+      "zip": "de3d46ed6bdbfc5b67996ce64fe39d8ac6b82e4263ee4e288352c7e9f3e2157a"
+    },
+    "realCycleInputAndFile": {
+      "source": "686526d3b2869594e29b05e141eb8da9bf890266",
+      "run": 47467210694,
+      "artifact": 15910158641,
+      "zip": "5f5f4b5df3c35e697fb98872333b9409a6244220ab6d21575d451ef2ff0f3fa4"
+    },
+    "finalOffChartLabels": {
+      "source": "62e2420c218d4ec532625c9f608ad0e889cb1487",
+      "run": 47467606589,
+      "artifact": 15909607791,
+      "zip": "05829d4e3ec819ee981305150f9de23c2296b734b4b92bd2fbf0c5c44dc096cf"
+    }
+  },
+  "A_G": {
+    "A": "1024 native stock Story 8 initial/active and UHD native; left-front tag in left lane, both axes and formula clear",
+    "B": "wave, physical fixed probe, time history and real host reservations photographed; final actual 1024/1280/UHD late status left of x=0, no phantom wavefront at edge",
+    "C": "xfront=-2t; startup at x=0, signed relation vy=+c times local slope, actual probe x=-2.4 m reaches 1.200 s; real drag x=-1.4 m and new arrival .700 s",
+    "D": "103 original 1280x720 real continuous screen frames and 98 genuine active time samples through an entire first post-arrival cycle; max observed three-clock lag 0 s",
+    "E": "true hold sampled live and after pause; actual mini-graph toggle did not advance engine, then restored; standalone keyboard Step, Play/Pause and Reset",
+    "F": "actual worksheet SVG 1000x640 with three vector traces, initially visually opened from file, final label checked in SVG; no raster embedded",
+    "G": "actual stock export sha256 d9223aae815eb975f9ff58ae6c4c3094991f45608b999bda23634a416ef8e041, zero outside requests; at t=1.4125 s y=.583422 m and same DOM/chart timestamps; source delta on final late label text/anchor tested separately and independent of dynamics/transport"
+  },
+  "boundary": "No all-model L3, hardware/BYOK, release, or cross-preset signoff. At |xfront|>4 m the scene label is a status, not a front stroke."
+}

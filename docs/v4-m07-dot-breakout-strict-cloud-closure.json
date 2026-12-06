@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-conical-turntable",
+  "preset": "turntable-breakout",
+  "before": 70,
+  "after": 71,
+  "eligible": 258,
+  "ownerReceipt": "simulations/mech-conical-turntable/V4_M07_BREAKOUT_LUNA_A_RECEIPT.md",
+  "product": "9c4fcb50bf7d74b032c245cf64d854a6459c790e",
+  "A": [
+    47365360322,
+    15855014246,
+    47407722231,
+    15880282170,
+    "Actual stock workbench/stage, initial infeasible static state, faithful immediate slip, A-side edge auto-stop and Reset. Original Story2 is separately witnessed."
+  ],
+  "B": [
+    47365360322,
+    15855014246,
+    47381671480,
+    15865021144,
+    47386679849,
+    15868676371,
+    "16-statenode native four sizes × two modes × two themes and additional 1024 DPR2; actual 4K offset drag and Story formula dock without drawing overlap. No claim of external projector."
+  ],
+  "C": "Ω=3.2 > Ω₃≈1.917; zero initial relative speed is not static feasibility (T_min=24.840 > T_max=9.084 N). Initial kinetic T=14.336 N. Actual file terminal at 1.033317445691 s; 2.43 ns from independently solved edge, with length and energy invariants.",
+  "D": [
+    15855014246,
+    47407722231,
+    15880282170,
+    "Actual 104 native 1280×720 VP9 frames (max PTS gap 40ms), 64 rendered stock states to the edge, held stopped with exact geometry; decoded native images reviewed. No encoded UHD claim."
+  ],
+  "E": [
+    15868676371,
+    47408482263,
+    15881480939,
+    47410681694,
+    15882016653,
+    "4K Story chart before formula plus real projection subject; raw monochrome SVG now drops exactly two confusing duplicate A/B glyphs without altering any geometry. Native online/file T/K actual growing trace visually opened, in both themes and selector orders.",
+    {
+      "tension": 14.336,
+      "kineticEnergyRange": [
+        24.8832,
+        24.89586241814845
+      ],
+      "rawZipSha256": "bc86b2023d108f04b7fbd59c9abb775ae0481524fdfa3017706dbb10e5867e1d"
+    }
+  ],
+  "F": [
+    47337797534,
+    15843235359,
+    47407722231,
+    15880282170,
+    47410681694,
+    15882016653,
+    "True 1/60 Step, half/full pacing, followed Step and exact Ground/reset, independent layer restores, pan/zoom, actual fullscreen and built-in Story, plus real W/Q and T/K native modes. File run auto-stops with 63 samples and a post-terminal Step leaves it fixed. No 3D contract for this stock presentation."
+  ],
+  "G": "Solver and all original physical geometry are untouched. The optional two-axis color/dash guard touches only these selected T/K channels; actual time/energy and force values are demonstrated unchanged. Print placement deletes two duplicate glyphs only and five other stock SVG paths were byte-equal.",
+  "notRun": [
+    "hardware",
+    "BYOK",
+    "L3",
+    "full environment without system CJK"
+  ]
+}

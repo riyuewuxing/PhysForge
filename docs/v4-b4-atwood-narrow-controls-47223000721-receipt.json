@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "run": 47223000721,
+  "artifact": 15780464552,
+  "archiveSha256": "38d6b447b0e4ee582d97391418f4c416447b20c4b443646c6efc1af6e06da331",
+  "scope": "Atwood-only 1024×576/DPR2 projector, exact native workbench/zoom/reference/scope/fullscreen/story controls; not first-contact rerun or full acceptance",
+  "proof": {
+    "source": "41d81582bf9ad206d147ae90e93b16b4d8ca4562",
+    "product": {
+      "source": "0c8a2ed4e6b5e908eea40abf6b624d894733caa8",
+      "run": "47216474251",
+      "indexSha256": "5ecb1eaf750012904078ca34972542bc1b7aaebba2f2d29fb2e893b6e15b65c6",
+      "distSha256": "f07d352dd9884dc871dcc14d4e64bf28723b691c0655d65635e6e10225f314bd",
+      "entryGzipBytes": 336606,
+      "entry": "assets/index-BJPNFeW0.js",
+      "stampSha256": "fd22e4cbff88d3bec143a3fcf59849058c12e6f179682ed9ee955aab5bf277e1"
+    },
+    "browser": "158.0.8127.88",
+    "reportSha": "c3019aa80d20a358d1e623667bf0aecc53df2d61b9b02f19b65369143db2ca3c",
+    "samples": {
+      "scope": {
+        "channelsBefore": {
+          "samples": 9,
+          "lastTime": 0.12083333333333332,
+          "channels": [
+            "primaryVy",
+            "secondaryVy"
+          ],
+          "axisTimeType": "elapsed",
+          "plotHasCanvas": true
+        },
+        "channelsAfter": {
+          "samples": 9,
+          "lastTime": 0.12083333333333332,
+          "channels": [
+            "primaryVy",
+            "constraintTensionN"
+          ],
+          "axisTimeType": "elapsed",
+          "plotHasCanvas": true
+        },
+        "replayPhysicalS": 0.03333333333333333,
+        "latestPhysicalS": 0.12083333333333332
+      },
+      "reference": {
+        "groundShiftCss": [
+          -9.280000000000001,
+          9.152472883597884
+        ],
+        "mode": "mass-weighted camera origin; ground velocities/readouts unchanged"
+      },
+      "camera": {
+        "anchorClientCss": [
+          264,
+          281
+        ],
+        "wheelRatio": 1.12,
+        "panCss": [
+          24,
+          16
+        ],
+        "recentered": true,
+        "simulationUnchanged": true
+      },
+      "fullscreen": {
+        "entryPhysicalS": 0.12083333333333332,
+        "afterResumePhysicalS": 0.3208333333333334,
+        "manualPausePreserved": true
+      },
+      "story": {
+        "beat": "5/6",
+        "caption": "5. 阿特伍德机精确约束与张力求解 (Udwadia-Kalaba)",
+        "resetPauseState": {
+          "t": 0,
+          "scenario": "atwood-constrained",
+          "kineticEnergy": 0,
+          "potentialEnergy": 38.220000000000006,
+          "totalMomentumX": 0,
+          "primaryX": -0.28,
+          "primaryVx": 0,
+          "primaryY": 0.1,
+          "primaryVy": 0,
+          "secondaryY": 0.1,
+          "secondaryVy": 0,
+          "constraintTensionN": 13.066666666666668,
+          "rapierActive": 0,
+          "atwoodAtLimit": 0,
+          "engineUnavailable": 0
+        },
+        "blackedOutAndRevealed": true,
+        "exitMode": "studio",
+        "scope": "Atwood dot only; the default paused first beat is not evidence"
+      }
+    },
+    "files": [
+      {
+        "file": "01-narrow-studio-true-paused-scope.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "15e7f25bd9613f1303f22a5866989a446454b90f5c38e38cb4be94d13d04dff9",
+        "phase": "01-narrow-studio-true-paused-scope"
+      },
+      {
+        "file": "02-narrow-scope-earlier-sample.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "bac50cb6ce0bf7cd49ec04d81687e08e19f6488eadbca4252058b70401260b22",
+        "phase": "02-narrow-scope-earlier-sample"
+      },
+      {
+        "file": "03-narrow-mass-weighted-reference.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "f7247824c6dd7cbdb63338c508293a610cbb504b8cf2a1167ed057ef4bed7e32",
+        "phase": "03-narrow-mass-weighted-reference"
+      },
+      {
+        "file": "04-narrow-camera-wheel-and-pan.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "ab3a0a61b1f9d46d36182a0a9ac5812d57ace999f7e6a353672ab079d2f4db11",
+        "phase": "04-narrow-camera-wheel-and-pan"
+      },
+      {
+        "file": "05-narrow-fullscreen-same-pause.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "cee2a4ad92a42302515000898c6db0bd8d8015912c362fbe07916dd234b134a4",
+        "phase": "05-narrow-fullscreen-same-pause"
+      },
+      {
+        "file": "06-narrow-fullscreen-resumed-then-manually-paused.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "589e00b9610031f72d9e5a4c48ad40247465c211a41fce57776907b89837ca99",
+        "phase": "06-narrow-fullscreen-resumed-then-manually-paused"
+      },
+      {
+        "file": "07-narrow-atwood-native-story-beat.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "4c79aaf8728dad39258b8a032d770272141b0bf17a198cf980864b330d0bcefd",
+        "phase": "07-narrow-atwood-native-story-beat"
+      },
+      {
+        "file": "08-narrow-exit-story-to-workbench.png",
+        "cssViewport": [
+          1024,
+          576
+        ],
+        "pixels": [
+          2048,
+          1152
+        ],
+        "sha256": "1cec2d6c05c71f1af71bd6c7ad2f3fc36dfeb9ddacd22a0c046eed93f912cec3",
+        "phase": "08-narrow-exit-story-to-workbench"
+      }
+    ]
+  },
+  "rootVisualHolds": [
+    {
+      "original": "02-narrow-scope-earlier-sample.png",
+      "viewPx": [
+        1360,
+        58,
+        2035,
+        200
+      ],
+      "observation": "Amber scope replay/time label is covered by the parameter card near its top."
+    },
+    {
+      "original": "03-narrow-mass-weighted-reference.png",
+      "viewPx": [
+        45,
+        35,
+        705,
+        185
+      ],
+      "observation": "Dark mass-weighted reference HUD covers the green B4 engine status at the top left."
+    },
+    {
+      "original": "07-narrow-atwood-native-story-beat.png",
+      "viewPx": [
+        350,
+        230,
+        1050,
+        860
+      ],
+      "observation": "Atwood story apparatus size regresses markedly relative to direct fullscreen and is a narrow classroom legibility hold; preserve story/formula clearances and avoid blanket enlargement."
+    }
+  ],
+  "counting": "Genuine controls passed; eight hashes and dimensions verified. Harness-reported zero layout holds excludes these human-observed defects; strict and directional counts unchanged."
+}

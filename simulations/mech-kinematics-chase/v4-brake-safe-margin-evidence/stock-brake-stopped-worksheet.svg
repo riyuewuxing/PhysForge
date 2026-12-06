@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+  <title>一维质点追及相遇（分行仅为示意）</title>
+  <defs>
+    <marker id="pf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <pattern id="pf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#111827" stroke-width="0.9" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="900" height="440" fill="#ffffff"/>
+  <line x1="28" y1="220" x2="851.064" y2="220" stroke="#111827" stroke-width="1.5"/>
+  <line x1="466.743" y1="282.925" x2="466.743" y2="157.075" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <line x1="591.487" y1="282.925" x2="591.487" y2="157.075" stroke="#111827" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="450.087" y="147.747" width="33.313" height="18.656" fill="#f8fafc" stroke="#111827" stroke-width="1.6"/>
+  <text x="466.743" y="161.075" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">A</text>
+  <rect x="574.83" y="273.598" width="33.313" height="18.656" fill="#f8fafc" stroke="#111827" stroke-width="1.6"/>
+  <text x="591.487" y="286.925" text-anchor="middle" font-size="12" font-family="Times New Roman, serif" fill="#111827">B</text>
+  <text x="466.743" y="130.957" text-anchor="middle" font-size="13" font-family="Times New Roman, serif" fill="#111827">x_A=58.00 m</text>
+  <text x="591.487" y="309.043" text-anchor="middle" font-size="13" font-family="Times New Roman, serif" fill="#111827">x_B=75.88 m</text>
+  <text x="439.532" y="75.272" text-anchor="middle" font-size="13" font-family="Times New Roman, serif" fill="#111827">|\Delta x|=17.88 m</text>
+  <line x1="591.487" y1="264.27" x2="612.423" y2="264.27" stroke="#111827" stroke-width="1.8" marker-end="url(#pf-arrow)"/>
+  <text x="620.423" y="278.27" text-anchor="start" font-size="13" font-family="Times New Roman, serif" font-style="italic" fill="#111827">v_B</text>
+</svg>

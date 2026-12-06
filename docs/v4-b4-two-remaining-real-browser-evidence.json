@@ -1,0 +1,425 @@
+{
+  "source": "c2d64f5faef31db7562c1808f8ec5be378ab1503",
+  "product": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+  "build": {
+    "source": "947b1a7134d3161eb53d0d1518d03e17865bb129",
+    "run": "47177199542",
+    "indexSha256": "4fcc81efa56411e99c4127f37de43d3e21c63f4401968b40d6b858e63619c370",
+    "distSha256": "fbb51c32bf1592c3f4278d549a1eea436aeb8c9cf193cf1bbf69c42b79fa67d9",
+    "entryGzipBytes": 332253
+  },
+  "browser": "158.0.8127.88",
+  "scope": "three safe B4 classroom presets only; rendered B4 telemetry, visible velocity-label agreement, analytic event/trajectory oracles, pause and viewport/fullscreen continuity; not strict model signoff",
+  "allowedPresets": [
+    "elastic-equal-mass",
+    "inelastic-collision",
+    "incline-slide-impact"
+  ],
+  "errors": [],
+  "external": [],
+  "status": "PASS_THREE_ALLOWLISTED_B4_PRESETS_ONLY_NOT_STRICT_MODEL_SIGNOFF",
+  "reportSha256": "4c44f197ca6a5a610b6ba5ed4b32b2b52ff3a8b470ddac3285d0b4724a37562d",
+  "rows": [
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "inelastic-collision",
+      "scenario": "elastic-collision",
+      "images": [
+        {
+          "file": "inelastic-collision-initial-1280x720.png",
+          "sha256": "0d8b69716d83a2313981049f3dd0396d1b2e908699bf7cd3aab4dac462eece71",
+          "phase": "initial",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "inelastic-collision-paused-1280x720.png",
+          "sha256": "aa15b1b468a06396a3cb173f7616f933227225c5cd5beca1abd3d3bdda62150f",
+          "phase": "paused",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "inelastic-collision-studio-1920x1080.png",
+          "sha256": "fca8ad4f7a81bdbfb82e9ab24452b1ddf898acc73aa16302ee9bbf9aaea6222d",
+          "phase": "studio",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "inelastic-collision-fullscreen-1920x1080.png",
+          "sha256": "272ab54dcca94ca9db5b4fa9368bdd093930071f101eaf91c2f8548e08a0e585",
+          "phase": "fullscreen",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "inelastic-collision-studio-3840x2160.png",
+          "sha256": "eecf1e32d62d1d352f445828b426534ec1b71ad8ecacbf23f7d4ef059d4c0447",
+          "phase": "studio",
+          "viewport": [
+            3840,
+            2160
+          ]
+        },
+        {
+          "file": "inelastic-collision-fullscreen-3840x2160.png",
+          "sha256": "9bf8bc5b0ee602eafe20d1ae20476a3efa12f95fd5f95d8555f03b2ebf027db8",
+          "phase": "fullscreen",
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ],
+      "layouts": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "canvas": {
+            "x": 58.59375,
+            "y": 62.4375,
+            "width": 1862,
+            "height": 1018
+          },
+          "titleFits": true,
+          "formulaVisible": true,
+          "titleFormulaClear": true,
+          "documentFits": true
+        },
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "canvas": {
+            "x": 1,
+            "y": 93.78125,
+            "width": 1462,
+            "height": 913
+          },
+          "documentFits": true,
+          "mode": "fullscreen"
+        },
+        {
+          "viewport": [
+            3840,
+            2160
+          ],
+          "canvas": {
+            "x": 97,
+            "y": 116.1875,
+            "width": 3744,
+            "height": 2044
+          },
+          "titleFits": true,
+          "formulaVisible": true,
+          "titleFormulaClear": true,
+          "documentFits": true
+        },
+        {
+          "viewport": [
+            3840,
+            2160
+          ],
+          "canvas": {
+            "x": 1,
+            "y": 122.65625,
+            "width": 2979,
+            "height": 1937
+          },
+          "documentFits": true,
+          "mode": "fullscreen"
+        }
+      ],
+      "checks": [
+        {
+          "eventTimeS": 0.7458333333333319,
+          "preVelocityMps": [
+            2.5999999046325684,
+            0
+          ],
+          "postVelocityMps": [
+            0.8666666150093079,
+            0.8666666746139526
+          ],
+          "postMomentumKgMps": 2.599999964237213,
+          "postKineticEnergyJ": 1.1266666356723167,
+          "analyticPostKineticEnergyJ": 1.1266666666666667,
+          "result": "DIRECTED_RAPIER_COLLISION_ORACLE_PASS_NOT_STRICT_SIGNOFF"
+        }
+      ],
+      "status": "DIRECTED_B4_PHYSICS_AND_RENDERED_LABELS_PASS_NOT_STRICT_SIGNOFF",
+      "initial": {
+        "t": 0,
+        "scenario": "elastic-collision",
+        "kineticEnergy": 3.3800000000000003,
+        "potentialEnergy": 7.3500000000000005,
+        "totalMomentumX": 2.6,
+        "primaryX": -1.8,
+        "primaryVx": 2.6,
+        "constraintTensionN": 0,
+        "rapierActive": 0,
+        "secondaryVx": 0,
+        "engineUnavailable": 0
+      },
+      "independentOracle": {
+        "massesKg": [
+          1,
+          2
+        ],
+        "incomingVelocitiesMps": [
+          2.6,
+          0
+        ],
+        "restitution": 0,
+        "contactTimeS": 0.7307692307692307,
+        "formula": "v1=((m1-e*m2)v1+(1+e)m2*v2)/(m1+m2); v2=((1+e)m1*v1+(m2-e*m1)v2)/(m1+m2)",
+        "expectedPostVelocitiesMps": {
+          "v1": 0.8666666666666667,
+          "v2": 0.8666666666666667
+        },
+        "expectedInitialEnergyJ": 3.38,
+        "expectedPostEnergyJ": 1.1266666666666667,
+        "collisionSemantics": "perfectly inelastic instantaneous normal-velocity equality; no permanent sticking constraint is asserted"
+      },
+      "runningClockMaximumLagS": 0.12916666666666665,
+      "pausedState": {
+        "t": 1.1124999999999974,
+        "scenario": "elastic-collision",
+        "kineticEnergy": 1.1266666356723167,
+        "potentialEnergy": 7.347955911159515,
+        "totalMomentumX": 2.599999964237213,
+        "primaryX": 0.4308289885520935,
+        "primaryVx": 0.8666666150093079,
+        "constraintTensionN": 0,
+        "rapierActive": 1,
+        "secondaryVx": 0.8666666746139526,
+        "engineUnavailable": 0
+      },
+      "traceSamples": 64
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "incline-slide-impact",
+      "scenario": "incline-slide",
+      "images": [
+        {
+          "file": "incline-slide-impact-initial-1280x720.png",
+          "sha256": "28e92ef045cc554ef6ebb457e35439da5c52d63b5a6ac052a382499f126c2bcb",
+          "phase": "initial",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "incline-slide-impact-paused-1280x720.png",
+          "sha256": "9181b6abb4201d1d294a870168e9ba3d412483a6550ab88859b519dc51c47762",
+          "phase": "paused",
+          "viewport": [
+            1280,
+            720
+          ]
+        },
+        {
+          "file": "incline-slide-impact-studio-1920x1080.png",
+          "sha256": "97e64455b4fbb42e32c9e0bfb5b94202eee1e49f0d7d0d430e63ee1b86b3974b",
+          "phase": "studio",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "incline-slide-impact-fullscreen-1920x1080.png",
+          "sha256": "23d428b2aecf429e4f27fade8dceda593d240d6e7d63670c71ef51c067a722ea",
+          "phase": "fullscreen",
+          "viewport": [
+            1920,
+            1080
+          ]
+        },
+        {
+          "file": "incline-slide-impact-studio-3840x2160.png",
+          "sha256": "2bbd649bc195a9f08af02d8971174123d9b6a92789e8c8cd54e30887c62609e7",
+          "phase": "studio",
+          "viewport": [
+            3840,
+            2160
+          ]
+        },
+        {
+          "file": "incline-slide-impact-fullscreen-3840x2160.png",
+          "sha256": "b08c4fb5dbb2844180f7f1465a6db2bd576ec6c6bdafd8651676e2563df583ac",
+          "phase": "fullscreen",
+          "viewport": [
+            3840,
+            2160
+          ]
+        }
+      ],
+      "layouts": [
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "canvas": {
+            "x": 58.59375,
+            "y": 62.4375,
+            "width": 1862,
+            "height": 1018
+          },
+          "titleFits": true,
+          "formulaVisible": true,
+          "titleFormulaClear": true,
+          "documentFits": true
+        },
+        {
+          "viewport": [
+            1920,
+            1080
+          ],
+          "canvas": {
+            "x": 1,
+            "y": 93.78125,
+            "width": 1462,
+            "height": 913
+          },
+          "documentFits": true,
+          "mode": "fullscreen"
+        },
+        {
+          "viewport": [
+            3840,
+            2160
+          ],
+          "canvas": {
+            "x": 97,
+            "y": 116.1875,
+            "width": 3744,
+            "height": 2044
+          },
+          "titleFits": true,
+          "formulaVisible": true,
+          "titleFormulaClear": true,
+          "documentFits": true
+        },
+        {
+          "viewport": [
+            3840,
+            2160
+          ],
+          "canvas": {
+            "x": 1,
+            "y": 122.65625,
+            "width": 2979,
+            "height": 1937
+          },
+          "documentFits": true,
+          "mode": "fullscreen"
+        }
+      ],
+      "checks": [
+        {
+          "earlySlopeSamples": [
+            {
+              "t": 0.19583333333333353,
+              "qM": 0.08627853776335276,
+              "qExpectedM": 0.08582209585668146,
+              "vAlongMps": 0.8764795149708443
+            },
+            {
+              "t": 0.3458333333333333,
+              "qM": 0.26845140673384515,
+              "qExpectedM": 0.26764527766259727,
+              "vAlongMps": 1.5478315891679433
+            },
+            {
+              "t": 0.44583333333333297,
+              "qM": 0.44584607454017305,
+              "qExpectedM": 0.4448063266016942,
+              "vAlongMps": 1.995401733582683
+            }
+          ],
+          "impactTimeS": 1.2791666666666635,
+          "roughImpactTimeS": 1.256729464105032,
+          "preimpactDisplayedVelocitiesMps": [
+            4.18,
+            0
+          ],
+          "postimpactDisplayedVelocitiesMps": [
+            -0.52,
+            3.08
+          ],
+          "preimpactSliderAngleRad": 0.4843277484178543,
+          "restitutionCheck": "NOT_APPLICABLE_FOR_ROTATED_OR_CORNER_CONTACT",
+          "result": "DIRECTED_INCLINE_RAPIER_TRANSFER_PASS_NOT_STRICT_SIGNOFF"
+        }
+      ],
+      "status": "DIRECTED_B4_PHYSICS_AND_RENDERED_LABELS_PASS_NOT_STRICT_SIGNOFF",
+      "initial": {
+        "t": 0,
+        "scenario": "incline-slide",
+        "kineticEnergy": 0,
+        "potentialEnergy": 18.922668812275745,
+        "totalMomentumX": 0,
+        "primaryX": -2.4559292143521043,
+        "primaryVx": 0,
+        "constraintTensionN": 0,
+        "rapierActive": 1,
+        "sliderY": 0.43088457268119873,
+        "sliderVy": 0,
+        "sliderAngle": -0.5235987755982988,
+        "engineUnavailable": 0
+      },
+      "independentOracle": {
+        "massesKg": [
+          1,
+          1.5
+        ],
+        "gMps2": 9.8,
+        "inclineDeg": 30,
+        "kineticFriction": 0.05,
+        "slopeAccelerationMps2": 4.475647552145625,
+        "expectedRampExitCenterDistanceM": 2.73,
+        "roughImpactTimeS": 1.256729464105032,
+        "roughEstimateCaveat": "finite-box ramp-to-table contact, rotation and Rapier contact resolution make this an event window, not an exact point-particle impact time",
+        "slopeFormula": "a=g(sin(theta)-mu*cos(theta)); q=0.5*a*t^2; v_along=a*t",
+        "restitutionLaw": 0.9
+      },
+      "runningClockMaximumLagS": 0.0991666666666669,
+      "pausedState": {
+        "t": 1.762499999999995,
+        "scenario": "incline-slide",
+        "kineticEnergy": 7.362268856347517,
+        "potentialEnergy": 6.317377358675003,
+        "totalMomentumX": 4.0633522272109985,
+        "primaryX": 0.35332611203193665,
+        "primaryVx": -0.5165994167327881,
+        "constraintTensionN": 0,
+        "rapierActive": 1,
+        "sliderY": -0.9285314679145813,
+        "sliderVy": 0.39438775181770325,
+        "sliderAngle": 1.6219972372055054,
+        "engineUnavailable": 0
+      },
+      "traceSamples": 105
+    }
+  ],
+  "artifact": 15763237182,
+  "archiveSha256": "63f955418628b9ff9502a3e83c71040aff1168e06644dbd622da303d0887077b",
+  "run": 47182145661,
+  "scopeNote": "Only two executed rows; old generic status string says three allowed, not three rerun. Elastic row already kept. No strict signoff."
+}

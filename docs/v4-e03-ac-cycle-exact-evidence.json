@@ -1,0 +1,337 @@
+{
+  "harnessSource": "29cbcdabd8310abe611956854d7bef24463a48f4",
+  "build": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "buildArtifact": 15714952731,
+  "buildArchiveSha256": "4fb0cd28586f86ea48f4029aa74c7efb17a535d9621a21b701150894bf0ace66",
+  "run": 47111153206,
+  "artifact": 15722331192,
+  "archiveSha256": "9dbc132142ea2ddd66853977c7ca362ccdd4ef6c562f54dbf487ac61a84cdab1",
+  "reportSha256": "6bcbc6e9d78609aa07d898e6a8a20be1d13e8fe84b2c7a06ea14d62456067e00",
+  "imageSize": [
+    1440,
+    900
+  ],
+  "photos": {
+    "square-wave-four-phases-1.png": "43e9d4b761ed608fe851a245dc59ca51e95162c4023e29ffda6d3888fd095d08",
+    "square-wave-four-phases-2.png": "758d6d7e7267bed3402f4e9f87e42f9bba1740c7d9308f2891eeb2e5d7525a11",
+    "square-wave-four-phases-3.png": "51ab3ec51f664ef0992d05960e32f6837aca70216e5c61b7c3794de21c4f3600",
+    "sine-wave-acceleration-1.png": "920d7bf4a54ea631461555175a08a1866adf08f5d66d8bfc9c98b264322ba82b",
+    "sine-wave-acceleration-2.png": "ed8d6bae462a92cdc809acecb7ebc0fdd5fd6cc49966103306215997411c9d6e",
+    "sine-wave-acceleration-3.png": "ab6b2aa254b73a80c23bba611fd84ea35222968096c06b7145e65d072e54e1e6",
+    "oscilloscope-lissajous-2to1-1.png": "8fa33055968479ee59763bccc7a12f7fb74ad101c53b711e27e67052ff1b2bfc",
+    "oscilloscope-lissajous-2to1-2.png": "fa1670914fe72643c59812d1bac50ef799f53652eb820206f471c91bd8c3c1b0",
+    "oscilloscope-lissajous-2to1-3.png": "896d8a755f96934bf31f7a6ea505fcbac5e1c08664d570decaad74b47163b926",
+    "crt-plate-contact-1.png": "9528493d74379446fa1baf14ee29789b4179aed64866eaa6219d6dc602ee56f7",
+    "crt-plate-contact-2.png": "e9b5ec80401e1d413c034d9bd93f335cf58812dfa2f1faf444a33fbc3a588f4d",
+    "crt-plate-contact-3.png": "f7e968ab4fabb28854fb9b20a81bcfabb45f790af066c50695a26696087f7fd7",
+    "crt-screen-miss-1.png": "33306773004f86a07ec7c1547648b1de1393e0f7b9412a0df12aee0ca151dfce",
+    "crt-screen-miss-2.png": "6425ed8629d4f7686c2be3603da580b4bbf8f8e5c3b65b89d1029c3320d71707",
+    "crt-screen-miss-3.png": "9a57477b25c34651acb915010c2d93b03ea53867b846d15f4ff9d33ce78bdd86",
+    "crt-no-acceleration-1.png": "56f8f35ad0c41ee8277ea99c3ab47b93f47d25e9120049a159f0932014ce33b6",
+    "crt-no-acceleration-2.png": "90b5c6010a1660e835ebbce12bf3d521accbd102b21e11b12d944c946ea522df",
+    "crt-no-acceleration-3.png": "a0365ce7ecec9b7818827c6fba4ada964f3db03d44f6a0c5c4136e8baf80442d",
+    "equivalent-gravity-tilted-1.png": "9a1bcc1ef956b03b00d9c9defb6cad1c82ec33463ee583727be2c9c213570b62",
+    "equivalent-gravity-tilted-2.png": "6421ec5d45f68188472aadf3827d023846319cdef857190edb8f7079f3f6a61d",
+    "equivalent-gravity-tilted-3.png": "0142ef099d281e35a16b330d474aa55f428b0d8ce60c79dcaa328edbf4c64e73",
+    "equivalent-gravity-zero-1.png": "31ec4b9995e5c6648376c3afacc9f9f1e751f51be84664f50983f81479cf6541",
+    "equivalent-gravity-zero-2.png": "801ae6859bf707b60196c10aba543b51e59523a466141e7ab6846fca1ec82e32",
+    "equivalent-gravity-zero-3.png": "230d6372f8429fa7d6f5e88b7c97bd5bd5017f5a59cef170d262ad1946e0c2a4",
+    "equivalent-rod-compression-1.png": "82f728411027376f3ad1c613fe483f49d31884a5941c6bd9fef9e4c46f306675",
+    "equivalent-rod-compression-2.png": "c76e04abc20c2379df60a4107ed317368b121aeb88af165ee210679a4989faaa",
+    "equivalent-rod-compression-3.png": "ca69ebcb0939dc3402f462731b7ee025058c7eb18f15660a85ebcb3aaa6b0009"
+  },
+  "cases": {
+    "square-wave-four-phases": {
+      "renderedSamples": 252,
+      "checkpointTimes": [
+        0.4624999999999996,
+        1.1791666666666638,
+        4.17916666666675
+      ],
+      "events": {
+        "releases": [
+          [
+            0,
+            1,
+            0.23333333333333364,
+            0.25000000000000033
+          ],
+          [
+            0,
+            1,
+            0.4958333333333328,
+            0.5124999999999994
+          ],
+          [
+            0,
+            1,
+            0.7458333333333319,
+            0.7624999999999985
+          ]
+        ],
+        "flips": [
+          [
+            4,
+            -4,
+            0.995833333333331,
+            1.0124999999999977
+          ],
+          [
+            -4,
+            4,
+            1.9958333333333276,
+            2.012499999999995
+          ],
+          [
+            4,
+            -4,
+            2.995833333333377,
+            3.0125000000000446
+          ],
+          [
+            -4,
+            4,
+            3.995833333333427,
+            4.0125000000000925
+          ]
+        ]
+      },
+      "finalCanvasTrailCommands": null
+    },
+    "sine-wave-acceleration": {
+      "renderedSamples": 252,
+      "checkpointTimes": [
+        0.4624999999999996,
+        1.1791666666666638,
+        4.17916666666675
+      ],
+      "events": {
+        "releases": [
+          [
+            0,
+            1,
+            0.22916666666666696,
+            0.25000000000000033
+          ],
+          [
+            0,
+            1,
+            0.4958333333333328,
+            0.5124999999999994
+          ],
+          [
+            0,
+            1,
+            0.7458333333333319,
+            0.7624999999999985
+          ]
+        ]
+      },
+      "finalCanvasTrailCommands": null
+    },
+    "oscilloscope-lissajous-2to1": {
+      "renderedSamples": 108,
+      "checkpointTimes": [
+        0.37916666666666654,
+        0.9499999999999978,
+        1.7833333333333283
+      ],
+      "events": {
+        "beam": []
+      },
+      "finalCanvasTrailCommands": {
+        "moves": 1,
+        "lines": 428
+      }
+    },
+    "crt-plate-contact": {
+      "renderedSamples": 108,
+      "checkpointTimes": [
+        0.1791666666666668,
+        0.36249999999999993,
+        1.7791666666666617
+      ],
+      "events": {
+        "beam": [
+          [
+            3,
+            4,
+            0.11249999999999999,
+            0.12916666666666665
+          ],
+          [
+            4,
+            2,
+            0.16666666666666677,
+            0.1791666666666668
+          ],
+          [
+            2,
+            4,
+            0.22916666666666696,
+            0.24583333333333368
+          ],
+          [
+            4,
+            2,
+            0.5624999999999992,
+            0.5791666666666658
+          ],
+          [
+            2,
+            4,
+            0.6291666666666657,
+            0.6458333333333323
+          ],
+          [
+            4,
+            3,
+            0.6791666666666655,
+            0.6958333333333321
+          ],
+          [
+            3,
+            4,
+            0.912499999999998,
+            0.9291666666666646
+          ],
+          [
+            4,
+            2,
+            0.9624999999999978,
+            0.9791666666666644
+          ],
+          [
+            2,
+            4,
+            1.0291666666666643,
+            1.045833333333331
+          ],
+          [
+            4,
+            2,
+            1.3624999999999965,
+            1.379166666666663
+          ],
+          [
+            2,
+            4,
+            1.429166666666663,
+            1.4458333333333295
+          ],
+          [
+            4,
+            3,
+            1.4791666666666627,
+            1.4958333333333294
+          ],
+          [
+            3,
+            4,
+            1.7124999999999952,
+            1.7291666666666619
+          ],
+          [
+            4,
+            2,
+            1.762499999999995,
+            1.7791666666666617
+          ]
+        ]
+      },
+      "finalCanvasTrailCommands": null
+    },
+    "crt-screen-miss": {
+      "renderedSamples": 108,
+      "checkpointTimes": [
+        0.1833333333333335,
+        0.433333333333333,
+        1.7833333333333283
+      ],
+      "events": {
+        "beam": [
+          [
+            0,
+            5,
+            0.26666666666666694,
+            0.28333333333333355
+          ],
+          [
+            5,
+            0,
+            0.516666666666666,
+            0.5333333333333327
+          ],
+          [
+            0,
+            5,
+            1.0666666666666642,
+            1.0833333333333308
+          ],
+          [
+            5,
+            0,
+            1.3166666666666633,
+            1.3291666666666633
+          ]
+        ]
+      },
+      "finalCanvasTrailCommands": {
+        "moves": 3,
+        "lines": 304
+      }
+    },
+    "crt-no-acceleration": {
+      "renderedSamples": 108,
+      "checkpointTimes": [
+        0.1791666666666668,
+        0.8458333333333315,
+        1.7791666666666617
+      ],
+      "events": {
+        "beam": []
+      },
+      "finalCanvasTrailCommands": null
+    },
+    "equivalent-gravity-tilted": {
+      "renderedSamples": 208,
+      "checkpointTimes": [
+        0.37916666666666654,
+        0.9791666666666644,
+        3.4458333333333995
+      ],
+      "events": {},
+      "finalCanvasTrailCommands": null
+    },
+    "equivalent-gravity-zero": {
+      "renderedSamples": 208,
+      "checkpointTimes": [
+        0.37916666666666654,
+        0.9791666666666644,
+        3.4458333333333995
+      ],
+      "events": {},
+      "finalCanvasTrailCommands": null
+    },
+    "equivalent-rod-compression": {
+      "renderedSamples": 208,
+      "checkpointTimes": [
+        0.37916666666666654,
+        0.9791666666666644,
+        3.4458333333333995
+      ],
+      "events": {},
+      "finalCanvasTrailCommands": null
+    }
+  },
+  "limits": [
+    "T05 directed workbench evidence; not strict visual, cross-device, or all controls.",
+    "Quasistatic CRT teaching model; sampled transition brackets do not represent measured laboratory electron trajectories."
+  ]
+}

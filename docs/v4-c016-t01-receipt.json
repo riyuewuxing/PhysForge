@@ -1,0 +1,176 @@
+{
+  "kind": "PF_V4_C016_T01_INCREMENTAL_CHECKPOINT",
+  "cluster": 16,
+  "turn": 1,
+  "status": "TURN_CLOSED_BY_USER_E02_STRICT_E01_PHONE_AND_INTERACTIONS_SCOPED_PASS",
+  "date": "2026-12-06",
+  "strict": {
+    "passed": 176,
+    "total": 258,
+    "pending": 82,
+    "excluded": 1
+  },
+  "baseline": "6f00e7146cde3a3d06a128941838ccaeabd28589",
+  "latestVerifiedProduct": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "e01": {
+    "branch": "cloud/v4-c016-t01-e01-native-worksheet",
+    "verifiedRun": 47660488472,
+    "verifiedSource": "31d7a81222279f622248cd1edbcce9ee47234ec4",
+    "tests": "31/31 in 4 test files, including 9 new worksheet tests",
+    "jobs": "2/2",
+    "typecheck": "PASS",
+    "webBuild": "PASS",
+    "distSha256": "fcb1698c018d8f583ba48c783dfce4d71c5702846a6fd6337cbbef2045401c39",
+    "entryGzipBytes": 335695,
+    "artifacts": [
+      {
+        "id": 15992830212,
+        "sha256": "0c9dc54cec3ff1318f19d95b4f7c01c33942fdaf3d98fd986387302bffeafafa",
+        "members": 49,
+        "svg": 16,
+        "png": 32,
+        "hashes": "48/48",
+        "crc": "PASS"
+      },
+      {
+        "id": 15991409537,
+        "sha256": "e995f0acb10e411ae51bac3db159e614fa34025fa388dfeaf474343613747025"
+      },
+      {
+        "id": 15991399471,
+        "sha256": "ce92b29e7ac2f5b75bfc2ba95c53a515310a839c7eb9aca5d945177bac8d3af1",
+        "note": "official ZIP digest"
+      }
+    ],
+    "redRuns": [
+      {
+        "run": 47660172729,
+        "cause": "same-sign positive labels removed by new native branch, old regression exposed; repaired preserving physical source columns"
+      },
+      {
+        "run": 47660339071,
+        "cause": "test filter type narrowing TS2339, fixed"
+      }
+    ],
+    "visualReview": "All sixteen native originals reviewed as 4 contact sheets. Found legacy dashed short segments restart the dash and appear solid, despite green automated geometry. Connected chains per contour-level with exact edge preservation regression, native SVG actual path assertion.",
+    "candidate": "7d895ea59e27bd848d9701768b84a440bb142869",
+    "candidateRun": 47661022498,
+    "candidateRunLastObserved": "2/2 success, 31/31 tests, 16 native SVG and 32 PNG, 48/48 member SHA, actual dashed paths visually verified",
+    "strict": "E native, current phone geometry and applicable layers/manual ownership scoped PASS; full A-G closure not signed; check live equipotential dash readability and historical Story/offline/source-equivalence before promotion.",
+    "candidateEvidence": {
+      "nativeArtifact": 15992726066,
+      "nativeZipSha256": "4b0ed100c63b84ba4539cc656e2e0bd4eb6e0e0b6a287012ec8288b79e9b1dbb",
+      "buildArtifact": 15992124609,
+      "buildZipSha256": "a5d5ed5d37ea8847e2cd5186ef0505a6b82d5fdc9868eab999277e2669307c55",
+      "distArtifact": 15992915433,
+      "distTreeSha256": "4eb3f58b2c16eaa90f20132ec7f50efdb03c606ef2861a5ea02088463b37a981",
+      "entryGzipBytes": 335701
+    },
+    "visualRisk": {
+      "run": 47662006561,
+      "source": "7d895ea59e27bd848d9701768b84a440bb142869",
+      "audit": "aac11a0f89a40f4bb4fed9db5654fed8d4f3912f",
+      "jobs": "3/4 success",
+      "cases": "19/20 scoped pass",
+      "failure": "equal-same-sign-charges initial trial particle actual canvas x=-13.2696 CSS px, r=3; phone workbench bypassed finite fit at width<600",
+      "artifacts": [
+        15992253868,
+        15993436230,
+        15992423984,
+        15992149962
+      ],
+      "imagesHashVerified": 96
+    },
+    "phoneRepair": {
+      "source": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+      "branch": "cloud/v4-c016-t01-e01-phone-fit",
+      "fix": "exact equal-positive stock phone workbench guard; fit measured free lane with source/initial particle anchors; preserve tube and opposite-charge paths, manual/Story/frame/replay ownership; no engine or preset change",
+      "run": 47662849648,
+      "jobs": "2/2 success",
+      "tests": "92/92",
+      "typecheck": "PASS",
+      "webBuild": "PASS",
+      "distArtifact": 15993790034,
+      "distTreeSha256": "bedaa3e7ea3f564c7baea3cbf1ff5d1715831f04508e969b289fa4f37838737d",
+      "entryGzipBytes": 335784,
+      "buildArtifact": 15992359450,
+      "buildZipSha256": "f94435b604220e506b79da569a0375996fdd4945e8329d6a4664dba4b138ddf1",
+      "phoneArtifact": 15992918184,
+      "phoneZipSha256": "94e1ab1d17c04fd237f2a0d5b941a0c827a0140e34ddbac4fcf16c87b36d502b",
+      "cases": 8,
+      "checks": 52,
+      "imagesVerified": 52,
+      "crc": "PASS",
+      "particleXCssPx": {
+        "before": -13.2696,
+        "after": 22.148936170213062
+      },
+      "actualOriginalReview": "phone chalkboard workbench original: both sources and trial particle visible; profile inset overlaps peripheral field curves, not claim all contours fit; live yellow equipotential strokes still appear nearly solid, distinct color but dash legibility to be checked separately from native SVG repair",
+      "pageErrors": 0,
+      "external": 0
+    },
+    "interactions": {
+      "audit": "cd64057558883a3221914eaeb7cee6c5384ab9f9",
+      "branch": "cloud/v4-c016-t01-e01-interactions",
+      "run": 47663081967,
+      "jobs": "2/2 success",
+      "cases": 8,
+      "layerHideRestoreChecks": 20,
+      "manualCases": 1,
+      "imagesVerified": 12,
+      "crc": "PASS",
+      "artifacts": [
+        {
+          "id": 15993546411,
+          "sha256": "3d5b676d147cb3f652ffde12fc12a55408aa460eef145bb40ac78b3cb36009cc"
+        },
+        {
+          "id": 15993252610,
+          "sha256": "b24f220cafe83f68630fe139bcca63fe8614be70fb1f154ef3b390070af22c05"
+        }
+      ],
+      "checks": "real applicable layer raster difference and exact restore; unchanged physical state; actual pan/wheel/manual step ownership and reset view",
+      "pageErrors": 0,
+      "external": 0
+    }
+  },
+  "e02": {
+    "source": "6f00e7146cde3a3d06a128941838ccaeabd28589",
+    "nativeRun": 47659064060,
+    "nativeArtifact": 15992041393,
+    "nativeSha256": "0f494c366ebf8e5f34c50228dd0bb73fb6a337605d28e601c33a2f464c97518a",
+    "native": "9 SVG + 18 PNG member SHA 27/27 CRC PASS, all nine native originals contact-sheet reviewed",
+    "sourceEquivalence": "E02 engine/presets and standalone host/presentationCamera identical to e8d26346. Shared Stage diff only E06 guarded refs and camera branch. E02 export-only native IR six guard; prior two signed families unchanged. Prior receipts C012 T3 and C013 T1/T3 provide physical oracle, actual paint, 16 pointer drags, six viewports, 96 story beats, 24 file URI cases and scroll evidence; rebind F/G current all eight rather than promote scoped evidence.",
+    "closureBranch": "cloud/v4-c016-t01-e02-closure",
+    "closureAudit": "e8783fd7b3f1762d71a31c5a8d8d99c1ba2b83cf",
+    "closure": "completed, six strict rows persisted",
+    "strict": "6/6 NEW STRICT, E02 all 8 signed",
+    "closureEvidence": {
+      "nativeRun": 47659064060,
+      "nativeArtifact": 15992041393,
+      "nativeZipSha256": "0f494c366ebf8e5f34c50228dd0bb73fb6a337605d28e601c33a2f464c97518a",
+      "nativeMemberHashes": 27,
+      "offlineRun": 47661289633,
+      "offlineAudit": "e8783fd7b3f1762d71a31c5a8d8d99c1ba2b83cf",
+      "offlineArtifact": 15991939450,
+      "offlineZipSha256": "e5405ebbce582f53a9483ecdf845e46a912dbbb9d58edd86133314cceed1f419",
+      "offlineMemberHashes": 29,
+      "offlineHtmlSha256": "24e2578bae11346d348838fada359fceccd713fe319dd64106b3ce5c2c2c2363",
+      "onlineRun": 47661551762,
+      "onlineAudit": "5d4a3a4c5ebb2a23a2d3d2c30e0ac8003448376c",
+      "onlineArtifact": 15991924839,
+      "onlineZipSha256": "6eae2e10eab841f31a23416095dbd91a66b18cc4412ea9fbe0f3aceebac11218",
+      "onlineMemberHashes": 9,
+      "distArtifact": 15992915433,
+      "distTreeSha256": "4eb3f58b2c16eaa90f20132ec7f50efdb03c606ef2861a5ea02088463b37a981",
+      "errors": 0,
+      "external": 0
+    }
+  },
+  "parallel": "All six historical Luna STOPPED; not redispatched",
+  "safety": "public repository runners only; no private CI, user local device, main or deployment",
+  "effectiveTime": null,
+  "next": "Turn2: resolve E01 live contour dash readability (native SVG already fixed) and remaining strict B/Story/offline source-equivalence closure; preserve E02 and Q02 strict evidence. Then Q03–Q06. Strict ledger 176/258, 82 pending, 1 excluded.",
+  "latestVerifiedBranch": "cloud/v4-c016-t01-e01-phone-fit",
+  "stopReason": "User explicitly requested close Turn1; no new work accepted. All latest phone and interaction workflows observed completed success. No Chat background work. Effective time not sampled."
+}

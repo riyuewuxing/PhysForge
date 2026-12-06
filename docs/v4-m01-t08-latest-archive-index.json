@@ -1,0 +1,841 @@
+{
+  "productionRuntime": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+  "sharedBuild": "30e208cdaab9d6a0160de79bc7251466842079bb",
+  "harness": "2d6132d8d0874151c4ceff4b49d988ab95fb109e",
+  "archiveIndex": {
+    "v4-M01-chase-event-brackets": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112476/artifacts/15684560423",
+      "archiveSha256": "5ad9acc80f8e8262d9042e6492c32f01e135f237ff4be8e5a5410505f2d815bd",
+      "reportSha256": "5371a150b47f3b9a4ff05010bb98c7f9417c8f4a0bb9e3fc2cf307b0c1a0ab21"
+    },
+    "v4-T08-layout-9": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15684705149",
+      "archiveSha256": "848bd4fb877dc7af11db420c260e3add6d72626c46e30add317900e84a48ab06",
+      "reportSha256": "e8ab094b49e876c3ea2756a72b6006794e8736c8175c7d7649da50b1e4a2ba2e",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-11": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15684515597",
+      "archiveSha256": "f24c9615328bf7a18980e3a087906025ef2d46429b7a5a35e0ab66e284e54f93",
+      "reportSha256": "1386990d5fdd066aa608e025aa1f3af3867f068c03f72e62cb6e905a39e99a95",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-7": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15684312452",
+      "archiveSha256": "f2ade3eebc27945a455729bb1503d7f9234717d40a17c84bea1f2d4e4d8df270",
+      "reportSha256": "2dcd6a9465e343c10325d299fc02f9180e0a912f2e63b2c4e9a2367e349d7dab",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-6": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15684068304",
+      "archiveSha256": "898242d5b27f13ced1f53ae68e0df4acb00a0ddca54427417c8ebf996cd25532",
+      "reportSha256": "341a8085afb2a5f7ccd1591e09b2e86f05dbc9dc88e2c7976452e120fc4f49ac",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-5": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683909525",
+      "archiveSha256": "6ab20a50df4876a3076a9c6c1ad1d459e99e8fece608485c01baa19725889736",
+      "reportSha256": "6dc8b737a3fc11a1965c2db5914feb8a3d9159d68565de6805c0a5f27bd80352",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-3": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683854853",
+      "archiveSha256": "4e5d55f855dc1f7d5de8d8bfeb40b90a03fba9f6bbec5f8ac2bac6cd6ba48b80",
+      "reportSha256": "fa4029fdb2f4f51d4d75f9aae54652628924836089026a40732e7b2157bdc3fe",
+      "rows": 15,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-4": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683789856",
+      "archiveSha256": "211541619b1f697ef11f1a4303be18747955cdfa99980ee20b3a2862e84c1a2f",
+      "reportSha256": "7fde6d2b21a7d062ea784e9292c884544279582d3858f7dc2eb4c0d127558b6e",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-0": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683769916",
+      "archiveSha256": "783cc461b5708ac7704ccd4d07dc972a10783dea05b1e247af80ecd17e97e0bb",
+      "reportSha256": "a4b4773704ed30b0471d3074627e16ad1873fc3bbd37702f19e38a800493bd9f",
+      "rows": 15,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-1": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683708233",
+      "archiveSha256": "74e6aed30872d9b227b768c27f831d3d2b80d1452d0e63467d8eab75b0e3eb96",
+      "reportSha256": "4f95dbcde91e658ddddc09c22b3b555c82b6e177baace81bfa9fdd0c5f654de3",
+      "rows": 15,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-8": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683568581",
+      "archiveSha256": "52a9c7e0be1f3d975cf2be8de54ae0131cbd80bfea9c41577b5d6a1ce2b58624",
+      "reportSha256": "a974223e3fe305078ca202bc994e713493d2d0996293c2b1718ebe63883657e5",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-2": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683463546",
+      "archiveSha256": "857eab7f106b8594dad9d8633d7cf529c01bb208dc759eabc5a981648d35db8f",
+      "reportSha256": "a55b936b306c5e71cfbe9ce3cd95bbd69a853333ec3a4aee0b68cd5b7c27ab09",
+      "rows": 15,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "v4-T08-layout-10": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47032112350/artifacts/15683249190",
+      "archiveSha256": "7e621f47f35791797fff5a8b843e1581dd3927704e26a918af7b9373afb8eee3",
+      "reportSha256": "58f2c5a967f9d393c08cfbd04401f5b5734a71b785fb221ea049ab55d12f5f97",
+      "rows": 14,
+      "product": {
+        "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+        "run": "47031163874",
+        "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+        "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+        "entryGzipBytes": 332106
+      }
+    },
+    "release-path-subpath": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163780/artifacts/15684166444",
+      "archiveSha256": "149f7bce681ecd8dec36a43cf851a9b8eaa81b4dd9c7586d2507c48123b699b5",
+      "reportSha256": "4b215b276c0ce7e4f49cb3d276892e2a952cdcd17e9e151e556d9e376cde2f16"
+    },
+    "release-path-root": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163780/artifacts/15683663839",
+      "archiveSha256": "e14cdd858fbaa21c6b01c716c790ba7ef8f39c5eafe094bb0d7279395358978d",
+      "reportSha256": "0aaad084a1a0ecedbb6bb7640ef914a191f400b8f4a56657385724ff77c97a29"
+    },
+    "v4-offline-inventory-3": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163835/artifacts/15684007261",
+      "archiveSha256": "11971a824671db5e77442717f24d9e8d2e18071cfcf58dad609b870ddb81b945",
+      "reportSha256": "2f17c13ba5f31b21b1897880897dcb0291dff27a8802db4587330cc2035a0cbc",
+      "rows": 7
+    },
+    "v4-offline-inventory-5": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163835/artifacts/15682828708",
+      "archiveSha256": "258def93d49702d378f83935191480365e6e1236f900774501aa148385944fe3",
+      "reportSha256": "201c483b62b1b67caf59577f4dcaa5f6541db280d175d93897db6a21414e0945",
+      "rows": 7
+    },
+    "v4-offline-inventory-1": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163835/artifacts/15682748740",
+      "archiveSha256": "54a475e3b270b42e38ebe7af7ccbcfb4f5fc57ed54450de7c20eb654ac80bf00",
+      "reportSha256": "0e52b163bbdc9da17c91df965b948a439b554839a3bf6320cabe99304ed3419c",
+      "rows": 7
+    },
+    "v4-offline-inventory-4": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163835/artifacts/15682724021",
+      "archiveSha256": "f7dfaa3fd6c888cda03c1fbe181ca0014d18e4c1a3fe9b72813055cfd6a0b765",
+      "reportSha256": "2294fda1ab18d834ff819c86f34a68397fc6b99801dbc6709eea37baca42b919",
+      "rows": 7
+    },
+    "v4-offline-inventory-2": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163835/artifacts/15682179671",
+      "archiveSha256": "f28b40a62a1411828d6ad5fc506eb7f449a4079b80a7bf489788e8ae7d91081c",
+      "reportSha256": "bb808efd6baeb3288a8d34ea7f6fbc6ce81c1bb6be9ee07b49be69e6b141a72f",
+      "rows": 7
+    },
+    "v4-offline-inventory-0": {
+      "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47031163835/artifacts/15682164656",
+      "archiveSha256": "877e622b9a93f1059d701856b7aac2144a8001c17f3230ab1022a67b740d39a2",
+      "reportSha256": "a31c5d296e18ec93cdf5d7d6b67697a6a00ef0aea8f13e5ede4b56a0812abe44",
+      "rows": 7
+    }
+  },
+  "layout": {
+    "rows": 172,
+    "images": 344,
+    "widths": [
+      1280,
+      1920,
+      2560,
+      3840
+    ],
+    "signoff": false
+  },
+  "offlineRows": 42,
+  "offlineByteRange": [
+    2140261,
+    2485590
+  ],
+  "routes": {
+    "/PhysForge/": {
+      "candidate": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+      "runtime": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+      "base": "/PhysForge/",
+      "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+      "manifest": {
+        "name": "PhysForge \u9ad8\u4e2d\u7269\u7406\u53ef\u89c6\u5316\u6559\u5b66\u5de5\u4f5c\u53f0",
+        "short_name": "PhysForge",
+        "description": "\u79bb\u7ebf\u4f18\u5148\u3001\u9ad8\u6570\u503c\u7cbe\u5ea6\u9ad8\u4e2d\u7269\u7406\u4eff\u771f\u4e0e\u767d\u677f\u6279\u6ce8\u5e73\u53f0",
+        "start_url": "/PhysForge/",
+        "display": "standalone",
+        "background_color": "#0b1628",
+        "theme_color": "#0b1628",
+        "lang": "en",
+        "scope": "/PhysForge/",
+        "icons": [
+          {
+            "src": "./icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "phase": "online",
+          "model": "mech-block-conveyor",
+          "sw": {
+            "scope": "http://127.0.0.1:36785/PhysForge/",
+            "script": "http://127.0.0.1:36785/PhysForge/sw.js",
+            "controller": "http://127.0.0.1:36785/PhysForge/sw.js"
+          }
+        },
+        {
+          "phase": "offline-reload",
+          "model": "mech-block-conveyor",
+          "controller": "http://127.0.0.1:36785/PhysForge/sw.js"
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "external": [],
+      "pass": true,
+      "previewPNGs": {
+        "offline.png": "eae890b7b1c7dad99d2a672fce480bd2ced11e8693fe659bc36da60ee379682d",
+        "online.png": "2caaee0e4d1089242e06c1ec019d2e8d297b06854dd9dc73545efcc92738c360"
+      },
+      "exports": {
+        "reportSha256": "1891a38ef44a6e1c6041425b8ffa8e5d2aa399f9a8f2d708941d02e444eb12e5",
+        "report": {
+          "candidate": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+          "directWebmBytes": 12120,
+          "pngBytes": 122884,
+          "drawerWebmBytes": 21445,
+          "annotationPngBytes": 946310,
+          "morphReport": [
+            {
+              "model": "em-3d-magnetic-fields",
+              "intermediateMorph": true,
+              "flatCanvas": true,
+              "roundTrip": true
+            },
+            {
+              "model": "em-induction-double-rod",
+              "intermediateMorph": true,
+              "flatCanvas": true,
+              "roundTrip": true
+            },
+            {
+              "model": "builder-composite-em-field",
+              "intermediateMorph": true,
+              "flatCanvas": true,
+              "roundTrip": true
+            },
+            {
+              "model": "stse-em-devices-suite",
+              "intermediateMorph": true,
+              "flatCanvas": true,
+              "roundTrip": true
+            },
+            {
+              "model": "stse-tokamak-magnetic-mirror",
+              "intermediateMorph": true,
+              "flatCanvas": true,
+              "roundTrip": true
+            },
+            {
+              "model": "astro-orbital-mechanics",
+              "intermediateMorph": true,
+              "flatCanvas": true,
+              "roundTrip": true
+            }
+          ],
+          "lifecycleAfter": [
+            {
+              "type": "pagehide",
+              "active": true,
+              "stack": "Error\n    at EventTarget.addEventListener (<anonymous>:8:107)\n    at st (http://127.0.0.1:39733/PhysForge/assets/percentages-BXMCSKIN-C2js-GIP.js:8:117831)\n    at _x.addEventListeners (http://127.0.0.1:39733/PhysForge/assets/percentages-BXMCSKIN-C2js-GIP.js:212:13189)\n    at _x.componentDidMount (http://127.0.0.1:39733/PhysForge/assets/percentages-BXMCSKIN-C2js-GIP.js:212:10731)\n    at Fv (http://127.0.0.1:39733/PhysForge/assets/index-CnByrT_k.js:49:106697)\n    at $o (http://127.0.0.1:39733/PhysForge/assets/index-CnByrT_k.js:49:117994)\n    at Fv (http://127.0.0.1:39733/PhysForge/assets/index-CnByrT_k.js:49:106616)\n    at $o (http://127.0.0.1:39733/PhysForge/assets/index-CnByrT_k.js:49:117994)\n    at Fv (http://127.0.0.1:39733/PhysForge/assets/index-CnByrT_k.js:49:107696)\n    at $o (http://127.0.0.1:39733/PhysForge/assets/index-CnByrT_k.js:49:117994)"
+            }
+          ],
+          "consoleErrors": [],
+          "pageErrors": [],
+          "failedResponses": [],
+          "externalRequests": []
+        }
+      }
+    },
+    "/": {
+      "candidate": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+      "runtime": "195e1643eb53a48fa62837211d8f29fe08cfc8c1",
+      "base": "/",
+      "indexSha256": "d6ee97dd68c0cb47f081c2816728242ff54771f3caf32148f51537e30327ddb3",
+      "manifest": {
+        "name": "PhysForge \u9ad8\u4e2d\u7269\u7406\u53ef\u89c6\u5316\u6559\u5b66\u5de5\u4f5c\u53f0",
+        "short_name": "PhysForge",
+        "description": "\u79bb\u7ebf\u4f18\u5148\u3001\u9ad8\u6570\u503c\u7cbe\u5ea6\u9ad8\u4e2d\u7269\u7406\u4eff\u771f\u4e0e\u767d\u677f\u6279\u6ce8\u5e73\u53f0",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0b1628",
+        "theme_color": "#0b1628",
+        "lang": "en",
+        "scope": "/",
+        "icons": [
+          {
+            "src": "./icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "phase": "online",
+          "model": "mech-block-conveyor",
+          "sw": {
+            "scope": "http://127.0.0.1:39377/",
+            "script": "http://127.0.0.1:39377/sw.js",
+            "controller": "http://127.0.0.1:39377/sw.js"
+          }
+        },
+        {
+          "phase": "offline-reload",
+          "model": "mech-block-conveyor",
+          "controller": "http://127.0.0.1:39377/sw.js"
+        }
+      ],
+      "errors": [],
+      "bad": [],
+      "external": [],
+      "pass": true,
+      "previewPNGs": {
+        "online.png": "2caaee0e4d1089242e06c1ec019d2e8d297b06854dd9dc73545efcc92738c360",
+        "offline.png": "eae890b7b1c7dad99d2a672fce480bd2ced11e8693fe659bc36da60ee379682d"
+      },
+      "scopedTests": {
+        "total": 1276,
+        "files": 133,
+        "reportSha256": "69b54466c9913fa0f6c9c60a6d8b7706bf2492d61e723efdbc500a687a76032a"
+      }
+    }
+  },
+  "m01EventEvidence": {
+    "source": "2d6132d8d0874151c4ceff4b49d988ab95fb109e",
+    "build": {
+      "source": "30e208cdaab9d6a0160de79bc7251466842079bb",
+      "run": "47031163874",
+      "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+      "distSha256": "bd256fed6fe50c712f8ab76a8aa65704e764a8defc70488315ddbc033344dfca",
+      "entryGzipBytes": 332106
+    },
+    "browser": "158.0.8127.36",
+    "indexSha256": "6912125d5488a06f350b8b95aba1142c214460b87a09229eaea17093896bb63b",
+    "rows": [
+      {
+        "preset": "brake-safe-margin",
+        "event": "reaction",
+        "analyticTime": 0.4,
+        "before": {
+          "file": "brake-safe-margin-reaction-before.png",
+          "sha256": "f442779dbaa664dbada72dc65ab1ec25b97ac3cca7cef6c41c6a891f3a116108",
+          "state": {
+            "t": 0.30000000000000016,
+            "xA": 6.0000000000000036,
+            "xB": 43.800000000000004,
+            "vA": 20,
+            "vB": 6,
+            "aA": 0,
+            "aB": 0,
+            "deltaX": 37.8,
+            "deltaV": 14,
+            "gap": 37.8,
+            "minGap": 37.8,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          }
+        },
+        "after": {
+          "file": "brake-safe-margin-reaction-after.png",
+          "sha256": "26aa1c33338ab4252d0f625c58c923da7a3363d022dc6f28274809b19fd763a0",
+          "state": {
+            "t": 0.433333333333333,
+            "xA": 8.664444444444438,
+            "xB": 44.599999999999994,
+            "vA": 19.866666666666667,
+            "vB": 6,
+            "aA": -4,
+            "aB": 0,
+            "deltaX": 35.93555555555555,
+            "deltaV": 13.866666666666667,
+            "gap": 35.93555555555555,
+            "minGap": 35.93555555555555,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          }
+        }
+      },
+      {
+        "preset": "brake-safe-margin",
+        "event": "equal-speed",
+        "analyticTime": 3.9,
+        "before": {
+          "file": "brake-safe-margin-equal-speed-before.png",
+          "sha256": "80245a7dde3b662927ff4db80deceba58aa9cfc2e27cb1817c1853514fe9642b",
+          "state": {
+            "t": 3.8000000000000838,
+            "xA": 52.880000000000535,
+            "xB": 64.8000000000005,
+            "vA": 6.399999999999665,
+            "vB": 6,
+            "aA": -4,
+            "aB": 0,
+            "deltaX": 11.919999999999959,
+            "deltaV": 0.3999999999996646,
+            "gap": 11.919999999999959,
+            "minGap": 11.919999999999959,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          }
+        },
+        "after": {
+          "file": "brake-safe-margin-equal-speed-after.png",
+          "sha256": "1001d0f4e83e89d4b19e951fc0734dbd987702f3aa02985a3df25c518aa98e95",
+          "state": {
+            "t": 3.929166666666757,
+            "xA": 53.67329861111163,
+            "xB": 65.57500000000054,
+            "vA": 5.883333333332972,
+            "vB": 6,
+            "aA": -4,
+            "aB": 0,
+            "deltaX": 11.90170138888891,
+            "deltaV": -0.11666666666702774,
+            "gap": 11.90170138888891,
+            "minGap": 11.899999999999999,
+            "meetCount": 0,
+            "coVelocityCount": 1,
+            "aStopped": 0,
+            "bStopped": 0,
+            "firstCoVelocityTime": 3.9
+          }
+        }
+      },
+      {
+        "preset": "brake-safe-margin",
+        "event": "a-stop",
+        "analyticTime": 5.4,
+        "before": {
+          "file": "brake-safe-margin-a-stop-before.png",
+          "sha256": "facef27a3f7d791f50523c1bffa04d1f3201337ad60a72c8db77557253467428",
+          "state": {
+            "t": 5.295833333333353,
+            "xA": 57.97829861111112,
+            "xB": 73.77500000000012,
+            "vA": 0.4166666666665897,
+            "vB": 6,
+            "aA": -4,
+            "aB": 0,
+            "deltaX": 15.796701388888998,
+            "deltaV": -5.58333333333341,
+            "gap": 15.796701388888998,
+            "minGap": 11.899999999999999,
+            "meetCount": 0,
+            "coVelocityCount": 1,
+            "aStopped": 0,
+            "bStopped": 0,
+            "firstCoVelocityTime": 3.9
+          }
+        },
+        "after": {
+          "file": "brake-safe-margin-a-stop-after.png",
+          "sha256": "26b931c0ea2038607021de7897302067f0906b6866f0e199287f14a8bd792626",
+          "state": {
+            "t": 5.429166666666679,
+            "xA": 58,
+            "xB": 74.57500000000007,
+            "vA": 0,
+            "vB": 6,
+            "aA": 0,
+            "aB": 0,
+            "deltaX": 16.575000000000074,
+            "deltaV": -6,
+            "gap": 16.575000000000074,
+            "minGap": 11.899999999999999,
+            "meetCount": 0,
+            "coVelocityCount": 1,
+            "aStopped": 1,
+            "bStopped": 0,
+            "firstCoVelocityTime": 3.9
+          }
+        }
+      },
+      {
+        "preset": "catchup-acceleration",
+        "event": "equal-speed",
+        "analyticTime": 4,
+        "before": {
+          "file": "catchup-acceleration-equal-speed-before.png",
+          "sha256": "3373a2636b88e1323605021ebb556e57e17096ebb8e292bb4d650b90547861a5",
+          "state": {
+            "t": 3.895833333333422,
+            "xA": 15.177517361111802,
+            "xB": 47.166666666667375,
+            "vA": 7.791666666666844,
+            "vB": 8,
+            "aA": 2,
+            "aB": 0,
+            "deltaX": 31.98914930555557,
+            "deltaV": -0.2083333333331563,
+            "gap": 31.98914930555557,
+            "minGap": 16,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          }
+        },
+        "after": {
+          "file": "catchup-acceleration-equal-speed-after.png",
+          "sha256": "c7808fddea8f72e6a38c5575266f6e76cd06ae767417174a44cc21495c9b5de1",
+          "state": {
+            "t": 4.029166666666758,
+            "xA": 16.234184027778515,
+            "xB": 48.233333333334066,
+            "vA": 8.058333333333517,
+            "vB": 8,
+            "aA": 2,
+            "aB": 0,
+            "deltaX": 31.99914930555555,
+            "deltaV": 0.058333333333516535,
+            "gap": 31.99914930555555,
+            "minGap": 16,
+            "meetCount": 0,
+            "coVelocityCount": 1,
+            "aStopped": 0,
+            "bStopped": 0,
+            "firstCoVelocityTime": 4
+          }
+        }
+      },
+      {
+        "preset": "catchup-acceleration",
+        "event": "crossing",
+        "analyticTime": 9.65685424949238,
+        "before": {
+          "file": "catchup-acceleration-crossing-before.png",
+          "sha256": "8c4396129c33132abea43cd3d2b6406cd918f6e40cd55678e1c4d414b0f5165e",
+          "state": {
+            "t": 9.545833333333112,
+            "xA": 91.12293402777355,
+            "xB": 92.3666666666649,
+            "vA": 19.091666666666224,
+            "vB": 8,
+            "aA": 2,
+            "aB": 0,
+            "deltaX": 1.2437326388913448,
+            "deltaV": 11.091666666666224,
+            "gap": 1.2437326388913448,
+            "minGap": 1.2437326388913412,
+            "meetCount": 0,
+            "coVelocityCount": 1,
+            "aStopped": 0,
+            "bStopped": 0,
+            "firstCoVelocityTime": 4
+          }
+        },
+        "after": {
+          "file": "catchup-acceleration-crossing-after.png",
+          "sha256": "aeabbbdeef5c04d64620c6fe2251755e1da93d5645d984ac58138711a6caf882",
+          "state": {
+            "t": 9.695833333333104,
+            "xA": 94.00918402777333,
+            "xB": 93.56666666666483,
+            "vA": 19.391666666666207,
+            "vB": 8,
+            "aA": 2,
+            "aB": 0,
+            "deltaX": -0.44251736110850004,
+            "deltaV": 11.391666666666207,
+            "gap": 0.44251736110850004,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 1,
+            "aStopped": 0,
+            "bStopped": 0,
+            "firstMeetTime": 9.65685424949238,
+            "firstCoVelocityTime": 4
+          }
+        }
+      },
+      {
+        "preset": "both-braking-lock",
+        "event": "reaction",
+        "analyticTime": 0.5,
+        "before": {
+          "file": "both-braking-lock-reaction-before.png",
+          "sha256": "a1f637e91b2fa5744db4a350c3cae6bb7877849fa7fedce9fd178e5bae640407",
+          "state": {
+            "t": 0.3833333333333332,
+            "xA": 9.199999999999996,
+            "xB": 40.07277777777778,
+            "vA": 24,
+            "vB": 12.466666666666667,
+            "aA": 0,
+            "aB": -4,
+            "deltaX": 30.872777777777785,
+            "deltaV": 11.533333333333333,
+            "gap": 30.872777777777785,
+            "minGap": 30.87277777777778,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          }
+        },
+        "after": {
+          "file": "both-braking-lock-reaction-after.png",
+          "sha256": "c5b22851f18506cd6f3dea0bc45c03b10c0133bd1462cfc0f9a7817f0dc9f994",
+          "state": {
+            "t": 0.5333333333333327,
+            "xA": 12.796666666666649,
+            "xB": 41.89777777777777,
+            "vA": 23.800000000000004,
+            "vB": 11.866666666666669,
+            "aA": -6,
+            "aB": -4,
+            "deltaX": 29.10111111111112,
+            "deltaV": 11.933333333333335,
+            "gap": 29.10111111111112,
+            "minGap": 29.10111111111112,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          }
+        }
+      },
+      {
+        "preset": "both-braking-lock",
+        "event": "b-stop",
+        "analyticTime": 3.5,
+        "before": {
+          "file": "both-braking-lock-b-stop-before.png",
+          "sha256": "5f15e101c3bd8481241c9d3bda0044f912049d232e24799812c5ed5f947e89c8",
+          "state": {
+            "t": 3.395833333333397,
+            "xA": 56.3424479166671,
+            "xB": 59.47829861111114,
+            "vA": 6.624999999999616,
+            "vB": 0.41666666666641206,
+            "aA": -6,
+            "aB": -4,
+            "deltaX": 3.135850694444045,
+            "deltaV": 6.208333333333204,
+            "gap": 3.135850694444045,
+            "minGap": 3.135850694444045,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 0
+          }
+        },
+        "after": {
+          "file": "both-braking-lock-b-stop-after.png",
+          "sha256": "f3af61f35c08554746ac5b921cb50bd7313af7bb55883c678214b4a389a6f124",
+          "state": {
+            "t": 3.529166666666737,
+            "xA": 57.17244791666708,
+            "xB": 59.5,
+            "vA": 5.8249999999995765,
+            "vB": 0,
+            "aA": -6,
+            "aB": 0,
+            "deltaX": 2.327552083332918,
+            "deltaV": 5.8249999999995765,
+            "gap": 2.327552083332918,
+            "minGap": 2.327552083332918,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 1
+          }
+        }
+      },
+      {
+        "preset": "both-braking-lock",
+        "event": "crossing",
+        "analyticTime": 4.091751709536137,
+        "before": {
+          "file": "both-braking-lock-crossing-before.png",
+          "sha256": "675acd0cce61d940fd17755af03e96ba3335fd5b3e2bdb25454f83ce323f9e35",
+          "state": {
+            "t": 3.9791666666667593,
+            "xA": 59.186197916666956,
+            "xB": 59.5,
+            "vA": 3.1249999999994458,
+            "vB": 0,
+            "aA": -6,
+            "aB": 0,
+            "deltaX": 0.3138020833330444,
+            "deltaV": 3.1249999999994458,
+            "gap": 0.3138020833330444,
+            "minGap": 0.31380208333304394,
+            "meetCount": 0,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 1
+          }
+        },
+        "after": {
+          "file": "both-braking-lock-crossing-after.png",
+          "sha256": "7b70adddf5fbfb71490dc24d046125416acd873fcd3bfcf421e15996684975ad",
+          "state": {
+            "t": 4.129166666666753,
+            "xA": 59.58744791666686,
+            "xB": 59.5,
+            "vA": 2.2249999999994827,
+            "vB": 0,
+            "aA": -6,
+            "aB": 0,
+            "deltaX": -0.08744791666686069,
+            "deltaV": 2.2249999999994827,
+            "gap": 0.08744791666686069,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 1,
+            "firstMeetTime": 4.091751709536137
+          }
+        }
+      },
+      {
+        "preset": "both-braking-lock",
+        "event": "a-stop",
+        "analyticTime": 4.5,
+        "before": {
+          "file": "both-braking-lock-a-stop-before.png",
+          "sha256": "48f97bc203ebd0d1c2432beb7ed7d920a6dcb48aa37ae78cae7002e220820daf",
+          "state": {
+            "t": 4.395833333333404,
+            "xA": 59.967447916666714,
+            "xB": 59.5,
+            "vA": 0.6249999999995737,
+            "vB": 0,
+            "aA": -6,
+            "aB": 0,
+            "deltaX": -0.46744791666671404,
+            "deltaV": 0.6249999999995737,
+            "gap": 0.46744791666671404,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 0,
+            "aStopped": 0,
+            "bStopped": 1,
+            "firstMeetTime": 4.091751709536137
+          }
+        },
+        "after": {
+          "file": "both-braking-lock-a-stop-after.png",
+          "sha256": "35b8fe63750974c8ba325c6f04a7907cc9990260b1f69d20a9d9001376aeea9c",
+          "state": {
+            "t": 4.52916666666673,
+            "xA": 60,
+            "xB": 59.5,
+            "vA": 0,
+            "vB": 0,
+            "aA": 0,
+            "aB": 0,
+            "deltaX": -0.5,
+            "deltaV": 0,
+            "gap": 0.5,
+            "minGap": 0,
+            "meetCount": 1,
+            "coVelocityCount": 1,
+            "aStopped": 1,
+            "bStopped": 1,
+            "firstMeetTime": 4.091751709536137,
+            "firstCoVelocityTime": 4.5
+          }
+        }
+      }
+    ],
+    "errors": []
+  }
+}

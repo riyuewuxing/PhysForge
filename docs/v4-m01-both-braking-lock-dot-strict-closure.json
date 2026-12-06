@@ -1,0 +1,81 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "mech-kinematics-chase",
+  "preset": "both-braking-lock",
+  "onlyThisPreset": true,
+  "source": "7307f9b18feca661ad70b18d65693b0100420acc",
+  "nativeStory": {
+    "run": 47445998915,
+    "artifact": 15899069967,
+    "zip": "f67731821a2d71ca7f2fdcab53c00364e359c000d4dcae219ccfcd684e460713",
+    "dist": "1545ffecdbabe6fd2f2a7e90689d739778bafc29c759f211cabb8d59ed780ae0"
+  },
+  "agentStopped": "72da2b071cddcbfc24638d0b645525657061bf30",
+  "A": [
+    "Actual 1280 workbench, 1024 authored generated Story3, real offline file initial/play/Step/reset",
+    47444903430,
+    15899233074
+  ],
+  "B": [
+    "Existing four native sizes 1280/1920/2560/3840 (15848186286), real compact Story3 corrected 1024×576",
+    15899069967
+  ],
+  "C": {
+    "trueStops": [
+      {
+        "body": "B",
+        "physicalS": 3.5,
+        "x": 59.5
+      },
+      {
+        "body": "A",
+        "physicalS": 4.5,
+        "x": 60
+      }
+    ],
+    "singleEncounterS": 4.0917517095,
+    "finalSignedDeltaM": -0.5,
+    "finalDistanceM": 0.5,
+    "velocityBothMPerS": 0,
+    "minimumM": 0,
+    "noRealCollisionOrDrivingAdvice": true
+  },
+  "D": {
+    "actualRasterFrames": 36,
+    "uniqueActual": 29,
+    "width": 1275,
+    "height": 720,
+    "sizing": "Browser captured a uniform scale of the 1440 workbench screen, no crop of bodies/labels. Not a 1280-native clip.",
+    "truePhysicalRaf": 75,
+    "dualLockStates": 47,
+    "maxFrameSpacingMs": 50,
+    "source": 15899233074
+  },
+  "E": {
+    "actualLockedStory": 4.862500000000044,
+    "carOverlapFormulaHUDPx2": 0,
+    "minimumCaptionBGapPx": 8.256,
+    "viewed": "Native original shown by root; B-stop, meeting and stop/equal-speed remain separate. A/B read d=.5 and signed Δx=−.500. Actual later locked SVG no velocity arrows and compact notation."
+  },
+  "F": {
+    "run": 47445516715,
+    "artifact": 15897904913,
+    "nativeScopeRetainedPoints": 369,
+    "realStepSize": 0.016666666666666666,
+    "realStepPlotPoints": 370,
+    "layerPixels": {
+      "carsOff": 3079,
+      "eventsOff": 1343,
+      "restoreEach": 0
+    },
+    "nativeBrakeRegressionBytes2442Exact": true,
+    "storyExitState": "Exact held frame retained; no auto-assigned preset identity as shared contract for modified story parameters.",
+    "threeDimensional": "NOT_APPLICABLE"
+  },
+  "G": {
+    "defaultEngineNotTouched": true,
+    "declaredAffected": "Exact stock print and automatic ground generated compact captions; original signed values and real geometry retained; 24/24 agent tests and integrated suite.",
+    "hardware": "NOT_RUN",
+    "finalL3": "PENDING"
+  }
+}

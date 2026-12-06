@@ -1,0 +1,47 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "em-capacitor-millikan",
+  "preset": "closed-switch-const-u",
+  "before": 91,
+  "after": 92,
+  "eligible": 258,
+  "remaining": 166,
+  "product": "76497330e788b515f2c3eb54191882bccc47c42f",
+  "worker": "a56e5b4b5a56d35e025204e0f954e6db226238a4",
+  "A": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47435219830/artifacts/15894948784",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439552073/artifacts/15897610276",
+    "Exact generated Story 2/8 measured at compact 1024/1280 and integrated 1920/2560/UHD. Root opened actual compact and UHD, full meter retained. Manual camera and non-oil fourth scene are negative controls. Direct mode and settled drag appear in the real recording."
+  ],
+  "B": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47438677569/artifacts/15896805286",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439552073/artifacts/15897610276",
+    "True 4K CSS label sizes workbench 21 and presentation 22, ordinary meter 20/21. Separate labels, polarity markings and plates remain readable with no overlap. In integrated 1920/2560/UHD meter is 28 CSS px horizontally clear of formula left edge."
+  ],
+  "C": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47435322552/artifacts/15895601502",
+    "Ideal closed source held at 200 V. Drag 16→24→12 mm: C 47.0379→31.3586→62.7172 pF, Q 9.4076→6.2717→12.5434 nC, and signed E_y −12500→−8333.33→−16666.67 V/m at same modeled area and dielectric. Gauge stays 32° and midpoint 100 V. This is an ideal quasi-static classroom comparison, not wiring or transient prediction."
+  ],
+  "D": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47435322552/artifacts/15895601502",
+    "171 genuine original VP9 frames, 43 trusted events and 21 actual rendered states; times/plate-stroke changes from the real user's drag, not imposed animation. Exact fixed steps separately advance the held-state experiment."
+  ],
+  "E": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47438677569/artifacts/15896805286",
+    "Real downloadable SVG shifted only P text x=318.078→331.953 and anchor end→middle. With line half-width deducted real rendered clearances 4.751 and 4.582 SVG px; five arrows, two plates, dielectric and probe unchanged, old crossing recorded."
+  ],
+  "F": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47435322552/artifacts/15895601502",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47434723069/artifacts/15894428142",
+    "Actual independent pF/nC and same-unit V/V chart pairs; 8 real steps agree by clock with both visible surfaces, meter layer OFF changes 12,117 pixels and ON restores exact RGBA. Private execution of public simulator's actual disconnected file simulates d16→20 and keeps U=200; no HTTP or errors."
+  ],
+  "G": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439003046/artifacts/15895854003",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47439552073/artifacts/15897610276",
+    "Worker standalone simulations typecheck passes with canonical test-only M01 arity fix. Production affects only scope-matched closed model labels and exact second generated Story camera, not engine or signoffs for oil, other presets, BYOK, hardware or global L3."
+  ],
+  "raw": {
+    "compactStoryZip": "50835f9b5d5cf89d0946f432e28959fd0986371c10ffe6b72048d2d0d748b156",
+    "combinedStoryZip": "c15487d59dde06271d438845a241955a04a3d0405a4ad9e9548117682f61427f"
+  }
+}

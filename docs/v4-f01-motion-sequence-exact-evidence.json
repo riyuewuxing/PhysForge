@@ -1,0 +1,213 @@
+{
+  "archive": {
+    "id": 15717645358,
+    "run": 47103772352,
+    "name": "v4-F01-motion-sequence-evidence",
+    "sha256": "26a94f689159ff77a25a5634204b21259d6c484a742c60337b414053200069dd",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47103772352/artifacts/15717645358",
+    "reportSha256": "832c0cfb9c905ed9b9de6257f6513868662cba26c98e2a125bd5d3016c2ea957"
+  },
+  "source": "d233cf55e0d01f6f6f15096ccde7c2ab75c216b2",
+  "build": {
+    "source": "d3573e91b523fcac879ba897853921c83ea6e1bc",
+    "run": "47100761554",
+    "indexSha256": "02c8c9b086890564c95f0db81e40a4e37170132332ac8cfc877a97ef87028874",
+    "distSha256": "30c44fd7bb7f77407b42aaeba9e06cd9525d3c20a6c2cb406c1324a869542243",
+    "entryGzipBytes": 332091
+  },
+  "browser": "158.0.8127.36",
+  "frameCount": 117,
+  "runs": {
+    "cylinder-pin-detach-bench": {
+      "frames": 26,
+      "physicalWindow": [
+        0,
+        2.6791666666666947
+      ],
+      "critical": 0.5146448445138826,
+      "observedEvent": 0.5146448445157142,
+      "bracket": [
+        0.4499999999999996,
+        0.529166666666666
+      ],
+      "targetK": 420,
+      "size": [
+        1862,
+        1018
+      ]
+    },
+    "cylinder-pin-detach-full": {
+      "frames": 26,
+      "physicalWindow": [
+        0,
+        2.6791666666666947
+      ],
+      "critical": 0.5146448445138826,
+      "observedEvent": 0.5146448445157142,
+      "bracket": [
+        0.4499999999999996,
+        0.529166666666666
+      ],
+      "targetK": 420,
+      "size": [
+        1462,
+        1006
+      ]
+    },
+    "cylinder-cooling-hit-pin-bench": {
+      "frames": 33,
+      "physicalWindow": [
+        0,
+        3.3458333333333945
+      ],
+      "critical": 2.152021822152784,
+      "observedEvent": 2.1520218221509535,
+      "bracket": [
+        2.145833333333335,
+        2.1625000000000023
+      ],
+      "targetK": 220,
+      "size": [
+        1862,
+        1018
+      ]
+    },
+    "cylinder-cooling-hit-pin-full": {
+      "frames": 32,
+      "physicalWindow": [
+        0,
+        3.3458333333333945
+      ],
+      "critical": 2.152021822152784,
+      "observedEvent": 2.1520218221509535,
+      "bracket": [
+        2.0624999999999973,
+        2.1625000000000023
+      ],
+      "targetK": 220,
+      "size": [
+        1462,
+        1006
+      ]
+    }
+  },
+  "photos": {
+    "cylinder-pin-detach-bench-00.jpg": "3a9d5a3e39c43cd17d87c7c617eb5793a8b5d829e83cab53245a8ff217ca8d0a",
+    "cylinder-pin-detach-bench-01.jpg": "9a27dfd9e70afefaa2f7bb65b980fac9a977a8900ab75666c738020d81163057",
+    "cylinder-pin-detach-bench-02.jpg": "84203d46bb9539d910b09c37da4fc94ca7d2fb8a9aed0f08c69d4079837a639d",
+    "cylinder-pin-detach-bench-03.jpg": "aba670975d15077b3f9c39ae832585e9b4e67f7c96b7b561117474f52ad92767",
+    "cylinder-pin-detach-bench-04.jpg": "0d0f0afe427e512703ff9a643e66a3e8e84d8cd58a7f4f1663b50f7bb60c853c",
+    "cylinder-pin-detach-bench-05.jpg": "b284c73d6f8989f804d8e7dce06da9f3014ef6cab27b3b3b43a5d65d45d2244e",
+    "cylinder-pin-detach-bench-06.jpg": "d45df776997875afe1fb75e2ba1d29dd49466e277c16fdfe91034500b5d15230",
+    "cylinder-pin-detach-bench-07.jpg": "381a89c4681350aa5cb84932ec5a763b123f001f8c9ff26ad252380929de27d2",
+    "cylinder-pin-detach-bench-08.jpg": "6672e39a20903f0474248cc49467dd7ec1ff570f9e4f36ca35ddbc143b598d9c",
+    "cylinder-pin-detach-bench-09.jpg": "844ba67916dfab72a2c49a952db1ba95a5b6bbfd85916b241e3e0bc6faf2ea55",
+    "cylinder-pin-detach-bench-10.jpg": "0a9db8ec85972c2a8b136d006d788d9ccaa18b76cd250b6354b5e294c5499285",
+    "cylinder-pin-detach-bench-11.jpg": "da530f90b7afe607dcbf86ff2ab1727d3149f7004b1c440a516ff75c81b710c7",
+    "cylinder-pin-detach-bench-12.jpg": "408fc97e3994bcc1f9cff35f9b8f166c56e1b0903a03a13295e2948722056ab3",
+    "cylinder-pin-detach-bench-13.jpg": "26c300c9c6a619bb9e1d99b9a2605cc5b6fa01390fcc669425a1e5c66d576173",
+    "cylinder-pin-detach-bench-14.jpg": "7323d32cb4d2b2b07f8a6f3f08ec3e61241ed097d1dae9eb387c05e6796af07c",
+    "cylinder-pin-detach-bench-15.jpg": "7195023a6d069f12a574cb7802e98b854deab68e343376506e3365abc124bce1",
+    "cylinder-pin-detach-bench-16.jpg": "ffcc5bed67b50704ffc3ca260332a27541c4a858d74553aa55e39361bd2dd8ab",
+    "cylinder-pin-detach-bench-17.jpg": "485dbb475a3765fa43b6221576d9576ae501ee30b7386321897ff77155121ab4",
+    "cylinder-pin-detach-bench-18.jpg": "4cfc176183860c9197f85b6b696d9bbff53115a461ae62c88eee516556a5eb86",
+    "cylinder-pin-detach-bench-19.jpg": "cf871776b52b4da3225ce0599300feb3bb99e0e8ffc76f36775b55294851fd87",
+    "cylinder-pin-detach-bench-20.jpg": "02ce31c94e6f97a17b568e8a286495a43531d6aa9a2f2a5345f4f92b63ff03d2",
+    "cylinder-pin-detach-bench-21.jpg": "32eac64c241f707f5932a5708ad927641a3d14ed824d8b21ea247b6c6b9a9b1c",
+    "cylinder-pin-detach-bench-22.jpg": "2ddeef53ece83c049692cd543aabfec9b4af322ea32e697ba9021f15521946dc",
+    "cylinder-pin-detach-bench-23.jpg": "c182c05caa712f2536175ac82e7a9a20137159746f93552f0c052aaa87f2590d",
+    "cylinder-pin-detach-bench-24.jpg": "9e244bab28096cfa90f508beabca6df185d804ab38d99ffd39f90401bcc877d4",
+    "cylinder-pin-detach-bench-25.jpg": "6805d307f952a59bb786681c89abae31b2eaa5451174e611c3baa58fbd5d3d0a",
+    "cylinder-pin-detach-full-00.jpg": "03c53b824e03910bf969bc84264335b6d7a75f1609323fd73d56819ee45c8f77",
+    "cylinder-pin-detach-full-01.jpg": "9927fa5dd941cdce8c8d49cff738b1985f1e21270165c6fd02d508439551b53a",
+    "cylinder-pin-detach-full-02.jpg": "ee6eea3da012c16ec6c4c3173a30756d49d902c018507703553d3976420bd34b",
+    "cylinder-pin-detach-full-03.jpg": "9861a0437c98dccce1523d6ff73270908e197d764d4783cafa06f4d70983ecd3",
+    "cylinder-pin-detach-full-04.jpg": "387c3c3d337706e3b1c9608500501df5ab48db7b88e2d6023e640a7f9945ac7c",
+    "cylinder-pin-detach-full-05.jpg": "477258466149264de7aa587140edb02e13a4935b5a88bfb2f5ec511cd734d350",
+    "cylinder-pin-detach-full-06.jpg": "3ef25804cbdfae689b60ac2e1affa4dad1e2b02c6afc28a4c4db696f89f07d25",
+    "cylinder-pin-detach-full-07.jpg": "40f9fb437c5cea3ff01de02e440bdeacb3abb9f0db2a2be19e2b143c6367e4ad",
+    "cylinder-pin-detach-full-08.jpg": "84e3af50a5cd6df7da06184aa01ba74dad79b53a1fc7206b6064e7adae2db637",
+    "cylinder-pin-detach-full-09.jpg": "f00c9866f69ffcc40ca166af524b4f63fac55140ffd125ca10a6ca21503e3d02",
+    "cylinder-pin-detach-full-10.jpg": "997408fe9657be55cf8b4a379116d036489b2e0abdad7ef8daf1a441f13a841e",
+    "cylinder-pin-detach-full-11.jpg": "1688b8fbfae48c215e66043a8174bca62514ac9d42992cbc536cde9269b33382",
+    "cylinder-pin-detach-full-12.jpg": "f1e9f8655da6ded6c449340df0e852bcb6ded4d380f13911d7dd7d93ca3d9d72",
+    "cylinder-pin-detach-full-13.jpg": "b1bfa2ac2006c0e6ecf3b11bf205e75d50b00f160d00dc9d5803d3269cd33947",
+    "cylinder-pin-detach-full-14.jpg": "870ba7d8ee2bb8e2bce7bcaa4714bfffd8128825af77e60ecb00cee7bf089b78",
+    "cylinder-pin-detach-full-15.jpg": "4bd13d56470ca5004e15a0586ef6b8213eb571f59226dd2cb142ad3a7bc3291c",
+    "cylinder-pin-detach-full-16.jpg": "eea57e624b3504a535548c512c91310460de41ee643369636f127e782d1b16d7",
+    "cylinder-pin-detach-full-17.jpg": "ab1511ecbb91a0cae679a99c1808104b0ec5198a8d3362ff94f247047c476563",
+    "cylinder-pin-detach-full-18.jpg": "79e917f2977980eb29b1ff8d69f35831100feab27a227be228608a02769912ee",
+    "cylinder-pin-detach-full-19.jpg": "24d5eaaad989133480f5582c6c2d4cd9bbe68f4c2ecab938058f31909bddbf39",
+    "cylinder-pin-detach-full-20.jpg": "3f20143237b837656086fded587c13111b7922ac1a4c81c60b85cf6fc135cf7d",
+    "cylinder-pin-detach-full-21.jpg": "f01acc68337d6a153f96ce5bcf4f947b244fb370d96e40d78846f734c81b5124",
+    "cylinder-pin-detach-full-22.jpg": "907dfe141068422d8e0d3ff4da9f624c6b0ea4dbacc3bb44934fe6c4eaf8374c",
+    "cylinder-pin-detach-full-23.jpg": "1611c915c50858bb3196a0149ca10a55667e6c6a0423492aa1a64da7389047b2",
+    "cylinder-pin-detach-full-24.jpg": "a88f1a294cb0cf357d6c85814bbea06cffe76416bbc1e07dedbf9ffc68c2bbe0",
+    "cylinder-pin-detach-full-25.jpg": "03dc8c55bcbf02ec43e1fa06e86f355e116e5e6a0e5e5b31526b5d8a4b82a0dc",
+    "cylinder-cooling-hit-pin-bench-00.jpg": "943468105529ccdca48e8cb9efb5e383e04b7cdb94b7436c321707c907f26d9e",
+    "cylinder-cooling-hit-pin-bench-01.jpg": "f189463fa41da1bc35af9ef3c997e35d424dc9a7ede42701e0e6554d5f8b605c",
+    "cylinder-cooling-hit-pin-bench-02.jpg": "d562de40c757a4e5c51fc376eef5c663f019a4dc7639ffbfe7d900f91366f5b1",
+    "cylinder-cooling-hit-pin-bench-03.jpg": "23598770c23e4ed68d034f63e3a937526df86746cf5abac9ee0a7e40f6eed1be",
+    "cylinder-cooling-hit-pin-bench-04.jpg": "039388358f6c19a453526ded173d1e6769f53c429bc77402019e331d320f469f",
+    "cylinder-cooling-hit-pin-bench-05.jpg": "ff7090ef6fe1c718feb18cb247cb1df0e95c0b32258169e7153d173bc03b578c",
+    "cylinder-cooling-hit-pin-bench-06.jpg": "d438d649b32910ac0e059f91dda52bc49aeaa75498f9041741c4b8cca0dc86f9",
+    "cylinder-cooling-hit-pin-bench-07.jpg": "14e892af2e5bc0a3291a5ab4b670489e1c0881be8896ae7fc49b5d5492a9d733",
+    "cylinder-cooling-hit-pin-bench-08.jpg": "29297c72445ffb3fe38309f127bd5f31075797ce8c7f1f50eaea92a1f327d249",
+    "cylinder-cooling-hit-pin-bench-09.jpg": "06ebcd08868e61354a9e331b8589d7f48e135f9c974d7174b17922889422b1da",
+    "cylinder-cooling-hit-pin-bench-10.jpg": "4e8d68659ce0541ba0998b93906b2aad7697323aade7aa10b6ad1d34418123fb",
+    "cylinder-cooling-hit-pin-bench-11.jpg": "9968d4e19971762914aea158837f5cd488bffa8d52aede0cc32e846b487a2407",
+    "cylinder-cooling-hit-pin-bench-12.jpg": "634e83bd0dd1b900c3eb04b370f2008a6a0852a4caf2dcebc29f1a55b0ed661a",
+    "cylinder-cooling-hit-pin-bench-13.jpg": "ef294db806318ccaadac1e670e78b2071228c64a9cac0ad7eafd8cebe8c39002",
+    "cylinder-cooling-hit-pin-bench-14.jpg": "525cac73779dc97bd7922f46aae9febc9cce23e9aa87b6e49f875f23cac9e32f",
+    "cylinder-cooling-hit-pin-bench-15.jpg": "e00b7723d924c4b1c0a974a19f54e5d2ac0f0c182a6852700e2b2188fe77edc1",
+    "cylinder-cooling-hit-pin-bench-16.jpg": "71d7dc5effdedf7599351bdb44cdd9a4bf9a124c359f9ff3a1c2fe1b88b4ceb6",
+    "cylinder-cooling-hit-pin-bench-17.jpg": "4b5df96f1fd0b216d91a31eeb27de3b18a0a30ab12d42cb21feb09ea6be7df80",
+    "cylinder-cooling-hit-pin-bench-18.jpg": "6c0ed083a98f541aed99173b61f4ee103f57a439d5de273bc21ae8e801bb9111",
+    "cylinder-cooling-hit-pin-bench-19.jpg": "aa78ac134ad24508a47f18bb3ae0605d06e33152d988feaaf59d62ae01b635a5",
+    "cylinder-cooling-hit-pin-bench-20.jpg": "66bd2e113d5eaee622ef8be13a5bd55afda56eba67d00cf8ec9baaf41647db04",
+    "cylinder-cooling-hit-pin-bench-21.jpg": "67ca5e9c07c0e32c51251f25ddce4f656c66efc61a439169709763a701a96313",
+    "cylinder-cooling-hit-pin-bench-22.jpg": "5931cf5b2630bd124bf9311c7feb377185ad3461df7287d151c206bd837c6278",
+    "cylinder-cooling-hit-pin-bench-23.jpg": "b170ed9d69121db6335b0e64f4cef8a77cbf50b45d0421ebe0b5a024315d516b",
+    "cylinder-cooling-hit-pin-bench-24.jpg": "4ec9770041eac2bca915435219f410f829439add9558c60e2dc1719fdecdc5ce",
+    "cylinder-cooling-hit-pin-bench-25.jpg": "d29367b52775999576a55851c9d6a7441702d4dfecd9991794b3a1040d49a953",
+    "cylinder-cooling-hit-pin-bench-26.jpg": "92faa351ac9b8ab56158bfa4557a396e56dbea2b864bb80a33735c4b4c043edc",
+    "cylinder-cooling-hit-pin-bench-27.jpg": "43394dccab6dcb49ccee1106c7b2867717062d8620083c86f750c71a5b1c1fa2",
+    "cylinder-cooling-hit-pin-bench-28.jpg": "845ff7951c55ce5266de572caaabdd5f0d553160e9c86c493bab379ca4e3854a",
+    "cylinder-cooling-hit-pin-bench-29.jpg": "2d7c0198537312a23b9632727717a2c90af87dc92fd83eb20908aba97c10f401",
+    "cylinder-cooling-hit-pin-bench-30.jpg": "2161a2f49390f3c9d4939d3492ed54b5b21d1054c8b0e00252d49e657f229357",
+    "cylinder-cooling-hit-pin-bench-31.jpg": "29c39889084dbfd456e8b0cc033eb49bce3334aac78368c91c02ae768fca10d5",
+    "cylinder-cooling-hit-pin-bench-32.jpg": "d1ea6d11e95345af337bc4d7799a7e4a4523a95a558197d21ef9862bd92c41f0",
+    "cylinder-cooling-hit-pin-full-00.jpg": "ad161e0de9205a9413e7bc0f347490da1fa1631d436f172bd6c8c464b8ba7c92",
+    "cylinder-cooling-hit-pin-full-01.jpg": "282a7fe29b4e194a2844d75aafcb7baaba6f8acaf1574ee9d9bd4b5b8f573f6d",
+    "cylinder-cooling-hit-pin-full-02.jpg": "7713f250bdf5566cab2b979b8bb588fa86362c34f5eaf542f50abb3091c06641",
+    "cylinder-cooling-hit-pin-full-03.jpg": "ff4c6ffcdb7aa819733c7c07677a4c2eba197b8d3d8f691e9debb166c1b825fc",
+    "cylinder-cooling-hit-pin-full-04.jpg": "62a1a165a97d60e951941a275e8f52457c1c1bc589de82dcf05815155b60f42e",
+    "cylinder-cooling-hit-pin-full-05.jpg": "6949b7449543733c82cbd46f0fa967a7196a494afd053a61c80832b7bc19117e",
+    "cylinder-cooling-hit-pin-full-06.jpg": "87c121eb59e3bb6bb1d1528547ad74d527887737e37542835681588498719ffe",
+    "cylinder-cooling-hit-pin-full-07.jpg": "85c9601d87effe2752f6e4341df00bd7119a9008d2b52bb14a7c7c67735e7bd8",
+    "cylinder-cooling-hit-pin-full-08.jpg": "2d7c39b96bd6b59d439186ab8b3a725e0d271f9c6406bab656c59c0f38c24282",
+    "cylinder-cooling-hit-pin-full-09.jpg": "5bb2ded83f811b92631005522a6eb9f58153d6bd4f4439f280880f96ca62db0b",
+    "cylinder-cooling-hit-pin-full-10.jpg": "65ba460f3e276d2f9bacc9ece30f9096020a1bc2a3e94d29654d4c8857b7adb8",
+    "cylinder-cooling-hit-pin-full-11.jpg": "d7d7d8fab6da408aa94473edf58fa467bfba6f14b934309ef487352cf432510a",
+    "cylinder-cooling-hit-pin-full-12.jpg": "948e45012c71fd3685ba19a2121b823dc36aab74d0dfb84393c9f2cec8272281",
+    "cylinder-cooling-hit-pin-full-13.jpg": "90fe530a32ab4c3b348883bbf8110047da46f7a4426fdd466ae542c82d0b6b92",
+    "cylinder-cooling-hit-pin-full-14.jpg": "ecb8836678ca312d55f8b0d0c5dd2806a300be2d8b304fe980971e9949be0568",
+    "cylinder-cooling-hit-pin-full-15.jpg": "a0bf7ba6e9ae19708d225a79dbffd2693a81f83b0397ebba9a28099b4f4d27d4",
+    "cylinder-cooling-hit-pin-full-16.jpg": "edca7e8b17f4ada421077b1a67ffbf35b7a959ddfffea0cd37ab651524b3ceee",
+    "cylinder-cooling-hit-pin-full-17.jpg": "954c383eea3289aa3292229adc44a92770cfe8a6b88c332c8f7148ac4b28b941",
+    "cylinder-cooling-hit-pin-full-18.jpg": "a7adec2b81619ddaf18490d816cb09fd604c3c12660f3f34b7d5477cd1c6df2c",
+    "cylinder-cooling-hit-pin-full-19.jpg": "b313cf404074703544e1c94c04eb212c10f4cf0a03eead8a2125de18f6ed2a73",
+    "cylinder-cooling-hit-pin-full-20.jpg": "cc79584b6eaaa7601399288481bf6c83b1852bdce68c06cd4c8ccd53f3534ab2",
+    "cylinder-cooling-hit-pin-full-21.jpg": "a2ec23db963ddbf9597736cd7c4eebd9e5527d3d2bb520cb8df7d99ab610a809",
+    "cylinder-cooling-hit-pin-full-22.jpg": "6752388329af944c4057674733fb30f4ab2c5e016506376430ef38aa4446c088",
+    "cylinder-cooling-hit-pin-full-23.jpg": "b1621d125bff851f78ab14604397b7d3c1ed45fb0c106e5f32e4cad72f477c09",
+    "cylinder-cooling-hit-pin-full-24.jpg": "880bb6df5bed9b51109a693a3e9d633f3bf6b2c6a2548ec82cfa73f20b3db36d",
+    "cylinder-cooling-hit-pin-full-25.jpg": "f0c60c63121eaa08b9c56597e4c3874f0c9150ffda269866410d9ddab9a430d7",
+    "cylinder-cooling-hit-pin-full-26.jpg": "1fbef2669efeff123214619c23baf288f2da03f22142dd5ebaf9b7162e7339db",
+    "cylinder-cooling-hit-pin-full-27.jpg": "a92d00b4e384e9ab00dcdf79b2f88f8bf9927589b3783ebd94d49985970bcb47",
+    "cylinder-cooling-hit-pin-full-28.jpg": "265990dffeb28a0c85c3d5794030e23ee2e6e6b088563d4b07172c302bce5eb4",
+    "cylinder-cooling-hit-pin-full-29.jpg": "a55c46ae33df576a5cca36392a5913a02beb28d7008f582a1c9f5816ffe7fb8d",
+    "cylinder-cooling-hit-pin-full-30.jpg": "b02466046169fced9b6ac59fa8446c867ddea415b5ab16e0eba9d4e04002e7fb",
+    "cylinder-cooling-hit-pin-full-31.jpg": "b3e377a4b4a5421a82a742e91f92c240ce5bc4ca7f0d8f336a432b8f36386170"
+  }
+}

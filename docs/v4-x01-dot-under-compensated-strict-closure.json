@@ -1,0 +1,35 @@
+{
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "model": "exp-mechanics-error-lab",
+  "preset": "af-under-compensated-f-intercept",
+  "integratedPreimage": "3433dec6f8f8c1e017fa0b7c60bfcf2deaa8cd6b",
+  "nativeStory": "a0ed0de3782049fd734c6a3fe3a9e0c4fa21520a",
+  "modelBlobs": [
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "sha": "484d7a9f3e303049b21358fa2fce2c34b2d80a83"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/underCompensatedLesson.test.ts",
+      "sha": "adedf272bf7b746ba97f453582e233ddfb6f87f6"
+    }
+  ],
+  "agentReceipt": "https://github.com/riyuewuxing/PhysForge/blob/0e183697943659368246ee48cb7c7bb481a8ec89/simulations/exp-mechanics-error-lab/V4_X01_UNDER_COMPENSATED_LUNA_A_RECEIPT.md",
+  "artifacts": [
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47471640394/artifacts/15911823821",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47472718685/artifacts/15912197637",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47472986992/artifacts/15911574453",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47473158843/artifacts/15912841875",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47473307178/artifacts/15911809375",
+    "https://github.com/riyuewuxing/PhysForge/actions/runs/47472868984/artifacts/15912651522"
+  ],
+  "review": {
+    "A": "Actual exact stock fit and six simulated sample points; analytic F0 .060 N and unmeasured OLS extrapolation .0472572993 N retained distinctly. Active calibrated m=0/.01 kg samples bracket acceleration sign without reversal.",
+    "B": "True Story1024 285.451×199 px, seven real 12px readings, 22px painted separation; actual 1920/3840 recordings use unchanged long-host text path.",
+    "C": "Measured seven positions, axially separate scope annotations and unit labels; ordinary and direct hosts keep physical geometry identical.",
+    "D": "Genuine finite discrete every-fifth 50Hz simulated paper sample over 0–.6s, not a cart playback. Native Step verified, no fictitious extra tape sample.",
+    "E": "Final source scoped only to stock classroom and host fit; restoring actual camera does not change data or physical state.",
+    "F": "True ruler 0→4→0 cm, mass bracket and restore, actual SVG 0b7f6fd2...; only new print note, the two curves/samples/axis remain identical.",
+    "G": "True 1024 and 1280 downloadable offline HTML; no network; seven 12px 1024 readable values, labels clear of plot and body. No real apparatus / projector / BYOK / global L3."
+  }
+}

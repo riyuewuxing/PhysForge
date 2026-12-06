@@ -317,3 +317,53 @@ it('keeps velocity and ground-friction arrows when Auto-FBD owns block friction'
   expect(labels(full).some(x=>x.startsWith('v₁='))).toBe(true);
   expect(labels(reduced)).toEqual(labels(full).filter(x=>!x.startsWith('f₁=')));
 });
+
+// A playback correction is not a fresh layout: do not snap the entire scene back to center.
+it('pans only the necessary distance over continuous contact motion',()=>{
+  const p={...baseParams,beltVelocity:4,blockInitialV:0,carrierLengthM:0};
+  const safe={left:30,right:960,top:30,bottom:550};
+  let state=createInitialState(p),v=fitContactViewport(state,p,{width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0},safe)!;
+  const scale=v.scale;
+  for(let i=0;i<300;i++){
+    state=stepBlockConveyor(state,p,.01).nextState;
+    if(!contactBoundsFit(state,p,v,safe)){
+      const next=fitContactViewport(state,p,v,safe,true)!;
+      expect(Math.hypot(next.offsetX-v.offsetX,next.offsetY-v.offsetY)).toBeLessThan(12);
+      expect(next.scale).toBe(scale);v=next;
+    }
+  }
+  expect(state.t).toBeCloseTo(3,9);
+});
+
+// Preserve actual dimensions and clear the unused normal-direction margins at the ends of a sloped support.
+it('keeps an inclined point-mass block legible at compact classroom size',()=>{
+  const p={...baseParams,systemMode:'conveyor' as const,inclineDeg:37,beltVelocity:-4,blockInitialV:0,carrierLengthM:0};
+  const s=stepBlockConveyor(createInitialState(p),p,1.15).nextState;
+  const safe={left:30,right:960,top:90,bottom:610};
+  const fit=fitContactViewport(s,p,{width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0},safe)!;
+  const ppm=.24*Math.min(fit.width,fit.height)*fit.scale;
+  expect(.55*ppm).toBeGreaterThan(40);
+  expect(contactBoundsFit(s,p,fit,safe)).toBe(true);
+  const block=contactDiagram(s,p).items.find(i=>i.primitive.kind==='block')?.primitive;
+  expect(block?.kind).toBe('block');if(block?.kind!=='block')throw Error('missing block');
+  expect(block.width).toBe(.55);expect(block.height).toBe(.42);
+});
+
+it('retains signed actual contact force and phase in the live numeric readout',()=>{
+  const model=mechBlockConveyorPlugin;
+  const cases=[
+    {params:baseParams,time:0,phase:'滑动摩擦',force:4.9},
+    {params:baseParams,time:3,phase:'静摩擦',force:0},
+    {params:{...baseParams,inclineDeg:37,beltVelocity:-4},time:0,phase:'滑动摩擦',force:-.25*2*CLASSROOM_GRAVITY*Math.cos(degToRad(37))},
+    {params:{...baseParams,systemMode:'plank' as const,externalForcePlank:6,muBlockCarrier:.8,muGround:0},time:.5,phase:'静摩擦',force:2}
+  ];
+  for(const {params,time,phase,force} of cases){
+    const state=stepBlockConveyor(createInitialState(params),params,time).nextState;
+    const row=model.formatFormulas!(state,params).find(x=>x.id==='m05-force');
+    expect(state.frictionOnBlockN).toBeCloseTo(force,9);
+    expect(row?.substitutedLatex).toContain('f_1='+state.frictionOnBlockN.toFixed(3));
+    expect(row?.substitutedLatex).toContain(phase);
+    expect(row?.substitutedLatex).toContain('a_1=');
+    expect(row?.substitutedLatex).toContain('a_2=');
+  }
+});

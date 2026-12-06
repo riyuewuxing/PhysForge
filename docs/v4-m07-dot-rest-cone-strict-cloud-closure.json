@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "review": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "stockOnly": true,
+  "model": "mech-conical-turntable",
+  "preset": "conical-pendulum-rest",
+  "strictDelta": 1,
+  "recordedGlobalBefore": 66,
+  "recordedAfterThis": 67,
+  "A": [
+    47365360322,
+    15855249177,
+    "actual browser named preset, zero radius and true resting bob across 1.1458 seconds elapsed, no fictional oscillation."
+  ],
+  "B": [
+    47365360322,
+    15855249177,
+    15865215487,
+    "16 matrix rows root independently spot and contact viewed, 1024 compact and 4K genuine DPR1 two themes; instructor's rod length handle retained new UHD actual targets."
+  ],
+  "C": [
+    47365360322,
+    15855249177,
+    47401334677,
+    15877911333,
+    "m=1,L=1.5, ω=1 below sqrt(g/L)=2.556; T=mg=9.8, θ=0,r=0, fixed vertical position, no actual period. Scope and static SVG agree."
+  ],
+  "D": [
+    47365360322,
+    15855249177,
+    47401334677,
+    15877911333,
+    "Earlier capture 70 real states plus true motion clip of static branch. Physical paint identical across current trusted offline Step while plot, telemetry and physical clock advance; no need to invent a nonzero cycle."
+  ],
+  "E": [
+    47365360322,
+    15855249177,
+    47401334677,
+    15877911333,
+    "Root viewed true compact/UHD and latest SVG and offline original. Top view shows a point and an explicit no orbit caption; export only three small point/bob circles and text, no fake ring."
+  ],
+  "F": [
+    47365360322,
+    15855249177,
+    47337797534,
+    15843235359,
+    47386076762,
+    15868560880,
+    47401334677,
+    15877911333,
+    "Actual parameter threshold and length interaction, zoom/pan/reset and applicable layers, real fullscreen and generated Story, pause/step, two scope selectors preserving samples and frame toggles, exact true offline 1/60 with two samples, no network. 3D not applicable."
+  ],
+  "G": "No solver change; steady-branch caption contrast not exercised/extrapolated as cone-rest requirement. Actual physics and display represent a stationary state, not movement masked by rendering.",
+  "latestProof": {
+    "head": "6ba76fd6a61e3221c1788d75b3cf65ec532df60f",
+    "rawArchiveSha256": "8c5263306ce5e01275cf43abbfc0be3144661cbecb76b61d3d453cf7680e27a1",
+    "productDist": "62c0d438e5fd534ff5f17d9c3ec56c202736e3b43abaafa7044445016f19118e",
+    "htmlBytes": 2166401,
+    "htmlSha256": "d7f90d1d1e51594eed0f08496fa1fa90aaee66e159f3ed008eae0c4076cf5f57"
+  },
+  "limitations": {
+    "hardware": "NOT_RUN",
+    "BYOK": "NOT_RUN",
+    "L3": "NOT_RUN",
+    "noSystemCjk": "OPEN"
+  }
+}

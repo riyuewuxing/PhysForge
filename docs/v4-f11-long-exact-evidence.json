@@ -1,0 +1,48 @@
+{
+  "archive": "https://github.com/riyuewuxing/PhysForge/actions/runs/47075610061/artifacts/15704227645",
+  "archiveSha256": "8d405628dc08ab6135ceb85e8c84961b1ea8e794874d7764d05b1b8969315465",
+  "reportSha256": "e95702714099f38d2016505f7bc81d04faf1d1a1b02a0c7a9254dc42f7eb93ee",
+  "source": "360018e5f16d8b5148ad5406d5dca38e8619aa43",
+  "build": {
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47057569600",
+    "indexSha256": "bceae688cfec7e412e07603eb4dc0713836c16d6f11bc358bf2ff0af3ca17eb5",
+    "distSha256": "4a6177aa4e68566bb496fecf33715975cbbc544a39c18a955f44625d8423facd",
+    "entryGzipBytes": 332103
+  },
+  "browser": "158.0.8127.88",
+  "scope": "three default regimes; rendered-state report and still frames, not a continuous visual recording, no claim of Lyapunov exponent or strict visual sign-off",
+  "summary": {
+    "dp": {
+      "maxIndependentEnergyDriftRelative": {
+        "mainRelative": 1.6504236526190876e-09,
+        "shadowRelative": 1.32809983721067e-09
+      },
+      "maximumSeparationRad": 4.2759393645072326,
+      "sectionPointCount": 13,
+      "lastTimeS": 30.02083333333195
+    },
+    "normal": {
+      "beatPeriodS": 3.6782407461071136,
+      "sampleCount": 48
+    },
+    "coriolis": {
+      "periodS": 5.235987755982989,
+      "maxErrors": {
+        "posError": 5.75161123860218e-13,
+        "velError": 7.265535968518001e-13
+      }
+    }
+  },
+  "photos": {
+    "double-pendulum-7.5s.png": "13c2be91558100cd7264e54fa1213e67f9aa384281b2c158f15978645e4617cb",
+    "double-pendulum-15s.png": "d00a5e525e38c9420da5f23c85fe66308d6bbc8ae6e189f37379127c13d14bd3",
+    "double-pendulum-30s.png": "4e70dffad60686c49e7229656e674dc1a6fa73e67032a88377f27ca41c47dd64",
+    "normal-beat-quarter.png": "573015556e934a7be2f4331939a34df01278b050750a5867636422a1cecccaf3",
+    "normal-beat-half.png": "04475588132b9ef533d4c73cae841c66afaa98dd813bc1269125370292f6c493",
+    "normal-beat-period.png": "c82cb4b2904b148a775e19fd2bf4ff198c9f6c424825618ee3ce170948826f98",
+    "coriolis-quarter-rotation.png": "f6828dce90947b0b8441461dc0e8d5428d4559fb17e8044bd924940f0a77bac7",
+    "coriolis-half-rotation.png": "68474b1ee281a4c5013356c90805e2c6c76a496e7483fca0d2fee24c39f26536",
+    "coriolis-full-rotation.png": "493d7afb2e7a043cfaa255244bc4a4027bb53fc949118c2a58dca0c67f037a2b"
+  }
+}

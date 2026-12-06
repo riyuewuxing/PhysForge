@@ -1,0 +1,55 @@
+name: V4 Dot S04 native compact phase label clearance
+on:
+  push:
+    branches: ['cloud/v4-dot-s04-prograde-story-fit']
+    paths: ['.github/workflows/v4-dot-s04-prograde-story-fit.yml', 'scripts/dot-s04-prograde-story-fit.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: |
+          pnpm install --frozen-lockfile
+          node --check scripts/dot-s04-prograde-story-fit.mjs
+          pnpm exec vitest run simulations/stse-gravity-assist-rendezvous/engine.test.ts apps/web/src/stage/RulerToolboxOverlay.test.ts
+          pnpm --filter @physforge/simulations typecheck
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47230312704
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verified CJK and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install chromium; fi
+      - name: Build one exact web bundle at Pages subpath
+        env:
+          VITE_BASE_PATH: /PhysForge/
+        run: pnpm --filter @physforge/web build
+      - name: Real normalized first-period Story and negative neighboring scene
+        run: node scripts/dot-s04-prograde-story-fit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v4-s04-prograde-story-fit
+          path: artifacts/s04-prograde-story-fit/
+          if-no-files-found: warn
+          retention-days: 14

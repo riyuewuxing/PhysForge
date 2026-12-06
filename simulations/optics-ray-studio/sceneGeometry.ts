@@ -41,10 +41,13 @@ export function opticalScene(state:OpticsState,p:OpticsParams):OpticalScene {
     label('有限窗口 · 仅主透射光', (left+right)/2,bounds.maxY-.2);
     label('主透射功率 '+((state.slabDirectTransmittance??0)*100).toFixed(1)+'%', (left+right)/2,bounds.minY+.52,'normalLine','cool');
   }else if(p.sceneMode==='prism-dispersion'){
+    // A tight teaching frame for the prism; all actual ray endpoints still
+    // extend this envelope below. Keep lengths and outgoing angles physical.
+    bounds={minX:-2.82,maxX:2.82,minY:-1.65,maxY:1.73};
     const pts=prismVertices(p.prismApexDeg);poly(pts,'glass');
-    label('A='+p.prismApexDeg.toFixed(0)+'°',0,1.22,'normalLine');
-    label('示例 Cauchy 色散 · 六个波段',0,-1.85);
-    label(state.prismDeviationDeg===undefined?'黄光无直接两腰出射':'黄光偏向角 '+state.prismDeviationDeg.toFixed(1)+'°',0,1.85,'normalLine','warm');
+    label('A='+p.prismApexDeg.toFixed(0)+'°',0,1.20,'normalLine');
+    label('示例 Cauchy 色散 · 六个波段',0,-1.43);
+    label(state.prismDeviationDeg===undefined?'黄光无直接两腰出射':'黄光偏向角 '+state.prismDeviationDeg.toFixed(1)+'°',0,1.52,'normalLine','warm');
     const h=state.rays[0]?.to;
     if(h){const a=p.prismApexDeg*Math.PI/360;line(P(h.x-.42*Math.cos(a),h.y+.42*Math.sin(a)),P(h.x+.42*Math.cos(a),h.y-.42*Math.sin(a)),'normalLine','axis',true);}
   }else if(p.sceneMode==='optical-fiber'){

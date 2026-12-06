@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { advancedItems,advancedDiagram,advancedBounds,advancedViewBounds,fitAdvancedViewport,pendulumBobs,normalCenters,coriolisFrames,type Role } from './geometry.js';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import { chaosNormalCoriolisPresets } from './presets.js';
@@ -189,18 +189,19 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
   exportDiagramIR:advancedDiagram,
   renderCanvas:(ctx,s,p,vp,layers)=>{
     if(!layers.has('main'))return;
-    const m=createWorldMapper(vp),paper=vp.theme==='projector';
+    const m=createWorldMapper(vp),paper=vp.theme==='projector',mark=classroomMarkScale(vp.width,vp.height);
     const colors:Record<Role,string>=paper?{ink:'#172033',muted:'#64748b',main:'#0369a1',shadow:'#be123c',green:'#166534',warm:'#92400e'}:{ink:'#e2e8f0',muted:'#94a3b8',main:'#38bdf8',shadow:'#fb7185',green:'#4ade80',warm:'#fbbf24'};
     const trace=(points:readonly {x:number;y:number}[])=>{if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const z=m.toScreen(p.x,p.y);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y);});ctx.stroke();};
-    const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=11)=>{const a=m.toScreen(x,y);ctx.save();ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,a.x,a.y);ctx.restore();};
+    const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=Math.round(11*mark))=>{const a=m.toScreen(x,y);ctx.save();ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,a.x,a.y);ctx.restore();};
+    const strokeScale=Math.max(1,mark*0.85);
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     for(const {role,primitive:d} of advancedItems(s,p)){
-      ctx.strokeStyle=colors[role];ctx.fillStyle=colors[role];ctx.lineWidth=role==='muted'?1:2;
+      ctx.strokeStyle=colors[role];ctx.fillStyle=colors[role];ctx.lineWidth=(role==='muted'?1:2)*strokeScale;
       ctx.setLineDash('dashed' in d&&d.dashed?[4,4]:[]);
       if(d.kind==='line')trace([{x:d.x1,y:d.y1},{x:d.x2,y:d.y2}]);
       else if(d.kind==='trajectory'||d.kind==='polyline')trace(d.points);
       else if(d.kind==='circle'){
-        const z=m.toScreen(d.cx,d.cy);ctx.beginPath();ctx.arc(z.x,z.y,Math.max(1.5,m.len(d.r)),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();
+        const z=m.toScreen(d.cx,d.cy);ctx.beginPath();ctx.arc(z.x,z.y,Math.max(2*mark,m.len(d.r)),0,Math.PI*2);if(d.fill)ctx.fill();else ctx.stroke();
       }else if(d.kind==='rect'){
         const z=m.toScreen(d.x,d.y+d.height);ctx.strokeRect(z.x,z.y,m.len(d.width),m.len(d.height));
       }else if(d.kind==='block'){
@@ -212,7 +213,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         const count=2*(d.coils??10),amp=d.amplitude??.06,pts=[{x:d.x1,y:d.y1}];
         for(let i=1;i<count;i++){const t=i/count,k=(i%2?1:-1)*amp;pts.push({x:d.x1+t*dx-k*dy/l,y:d.y1+t*dy+k*dx/l});}
         pts.push({x:d.x2,y:d.y2});trace(pts);
-      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(14,m.len(.10))));
+      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round(15*mark),m.len(.105))));
     }
     ctx.restore();
     if(ctx.canvas?.dataset)ctx.canvas.dataset.advancedMechanicsRendered=JSON.stringify({

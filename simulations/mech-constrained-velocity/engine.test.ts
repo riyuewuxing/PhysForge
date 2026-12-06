@@ -139,7 +139,21 @@ it('shares actual geometry and vector decomposition with print and handle contra
     const forces=model.getForceVectors!(s,{...p,payloadMassKg:2});
     if(mode==='rope-pull-boat'||mode==='dual-rope-pull'){expect(forces).toHaveLength(1);expect(forces[0]!.origin).toEqual(s.posA);expect(forces[0]!.force.x).toBe(0);expect(forces[0]!.force.y).toBeCloseTo(-19.6,12);expect(forces[0]!.unit).toBe('N');}else expect(forces).toEqual([]);
     expect(createInitialState({...p,payloadMassKg:2})).toEqual(s);
-    expect(model.exportDiagramIR!(s,p).primitives).toEqual([...g.structure,...g.vectors].map(x=>x.primitive));
+    const source=[...g.structure,...g.vectors].map(x=>x.primitive),diagram=model.exportDiagramIR!(s,p);
+    expect(diagram.viewBox).toEqual(g.bounds);
+    if(mode==='wedge-rod'||mode==='dual-rope-pull'){
+      // Exactly one crowded print caption is decoupled from the arrow tip;
+      // the physical vectors and every other primitive stay exact.
+      const captions=source.map(part=>part.kind==='arrow'?part.label:undefined);
+      const index=mode==='wedge-rod'?captions.indexOf('vₜ'):captions.lastIndexOf('v⊥'),original=source[index];
+      if(original?.kind!=='arrow')throw Error('missing original labeled vector');
+      const {label,...sameArrow}=original;
+      expect(diagram.primitives).toHaveLength(source.length+1);
+      expect(diagram.primitives.slice(0,index)).toEqual(source.slice(0,index));
+      expect(diagram.primitives[index]).toEqual(sameArrow);
+      expect(diagram.primitives[index+1]).toMatchObject({kind:'mathLabel',text:label,fontSize:13,align:'middle'});
+      expect(diagram.primitives.slice(index+2)).toEqual(source.slice(index+1));
+    }else expect(diagram.primitives).toEqual(source);
     expect(g.vectors.some(x=>x.role==='parallel'&&x.primitive.kind==='arrow')).toBe(true);
     expect(g.vectors.some(x=>x.role==='perpendicular'&&x.primitive.kind==='arrow')).toBe(true);
   }
@@ -161,4 +175,77 @@ it('fits the complete valid motion domain in the supplied safe rectangle and kee
         expect(y(b.maxY)).toBeGreaterThanOrEqual(safe.top-1e-9);expect(y(b.minY)).toBeLessThanOrEqual(bottom+1e-9);
       }
     }
+});
+
+it('keeps all geometry and velocity primitives inside constrainedViewBounds and scales boat camera >=1.5x from 25° to 75°',()=>{
+  const model=mechConstrainedVelocityPlugin;
+  for(const mode of ['rope-pull-boat','ladder-wall','wedge-rod','dual-rope-pull'] as const){
+    for(const initialAngleDeg of [15,37,75])for(const heightOrLength of [1,4]){
+      const p:ConstrainedVelocityParams={mode,driveSpeed:1.5,heightOrLength,initialAngleDeg,secondarySpeedRatio:.6};
+      const b=constrainedViewBounds(p);
+      const s0=createInitialState(p);
+      const sMid=stepConstrainedVelocity(s0,p,.15).nextState;
+      const sEnd=stepConstrainedVelocity(s0,p,100).nextState;
+      for(const s of [s0,sMid,sEnd]){
+        const g=constrainedGeometry(s,p);
+        for(const {primitive:d} of [...g.structure,...g.vectors]){
+          if(d.kind==='line'||d.kind==='arrow'){
+            expect(d.x1).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.x1).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.x2).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.x2).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.y1).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.y1).toBeLessThanOrEqual(b.maxY+1e-6);
+            expect(d.y2).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.y2).toBeLessThanOrEqual(b.maxY+1e-6);
+          }else if(d.kind==='circle'){
+            expect(d.cx-d.r).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.cx+d.r).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.cy-d.r).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.cy+d.r).toBeLessThanOrEqual(b.maxY+1e-6);
+          }else if(d.kind==='text'){
+            expect(d.x).toBeGreaterThanOrEqual(b.minX-1e-6);expect(d.x).toBeLessThanOrEqual(b.maxX+1e-6);
+            expect(d.y).toBeGreaterThanOrEqual(b.minY-1e-6);expect(d.y).toBeLessThanOrEqual(b.maxY+1e-6);
+          }
+        }
+      }
+    }
+    expect(model.getTelemetryChannels!({mode,driveSpeed:1.5,heightOrLength:2,initialAngleDeg:30}).length).toBeGreaterThanOrEqual(4);
+  }
+  const safe={left:30,right:980,top:28,bottom:545},vp={width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0};
+  const vp25=fitConstrainedViewport({mode:'rope-pull-boat',driveSpeed:1.5,heightOrLength:1.8,initialAngleDeg:25},vp,safe)!;
+  const vp75=fitConstrainedViewport({mode:'rope-pull-boat',driveSpeed:1.5,heightOrLength:1.8,initialAngleDeg:75},vp,safe)!;
+  expect(vp75.scale).toBeGreaterThanOrEqual(vp25.scale*1.5);
+});
+
+it('names wedge decomposition normal/tangential rather than parallel to the surface',()=>{
+  const p:ConstrainedVelocityParams={mode:'wedge-rod',driveSpeed:1.5,heightOrLength:3,initialAngleDeg:40};
+  const s=createInitialState(p),g=constrainedGeometry(s,p);
+  for(const [role,label] of [['parallel','vₙ'],['perpendicular','vₜ']] as const){
+    const arrows=g.vectors.filter(x=>x.role===role&&x.primitive.kind==='arrow');
+    expect(arrows).toHaveLength(2);
+    for(const {primitive} of arrows)if(primitive.kind==='arrow')expect(primitive.label).toBe(label);
+  }
+  expect(mechConstrainedVelocityPlugin.getTelemetryChannels!(p).find(c=>c.key==='projection1')?.label).toBe('法向投影 vₙ');
+});
+
+it('separates only a coincident right-rope print label, on the outside of its unchanged shaft',()=>{
+  const p:ConstrainedVelocityParams={mode:'dual-rope-pull',driveSpeed:1.5,heightOrLength:3,initialAngleDeg:45,secondarySpeedRatio:.6};
+  const model=mechConstrainedVelocityPlugin, start=createInitialState(p);
+  for(const s of [start,stepConstrainedVelocity(start,p,.05).nextState,stepConstrainedVelocity(start,p,10).nextState]){
+    const g=constrainedGeometry(s,p),source=[...g.structure,...g.vectors].map(x=>x.primitive);
+    const index=source.map(a=>a.kind==='arrow'?a.label:undefined).lastIndexOf('v⊥'),prior=source[index];
+    if(prior?.kind!=='arrow')throw Error('missing right perpendicular velocity');
+    const {label,...sameArrow}=prior,diagram=model.exportDiagramIR!(s,p),caption=diagram.primitives[index+1];
+    if(caption?.kind!=='mathLabel')throw Error('missing separate right perpendicular caption');
+    expect(diagram.primitives).toEqual([...source.slice(0,index),sameArrow,caption,...source.slice(index+1)]);
+    expect(caption).toMatchObject({text:label,fontSize:13,align:'middle'});
+    const right=s.constraints[1]!.unit,dx=caption.x-(prior.x1+prior.x2)/2,dy=caption.y-(prior.y1+prior.y2)/2;
+    expect(dx*right.x+dy*right.y).toBeGreaterThan(0);
+    expect(dx*(-right.y)+dy*right.x).toBeCloseTo(0,12);
+    expect(caption.x).toBeGreaterThan(g.bounds.minX);
+    expect(caption.x).toBeLessThan(g.bounds.maxX);
+    expect(caption.y).toBeGreaterThan(g.bounds.minY);
+    expect(caption.y).toBeLessThan(g.bounds.maxY);
+  }
+  // Opposite approach directions already yield separate tip labels. A zero
+  // drive has no vector labels to move; neither case should gain a primitive.
+  for(const params of [{...p,secondarySpeedRatio:1.2},{...p,driveSpeed:0}]){
+    const s=createInitialState(params),g=constrainedGeometry(s,params);
+    expect(model.exportDiagramIR!(s,params).primitives).toEqual([...g.structure,...g.vectors].map(x=>x.primitive));
+  }
 });

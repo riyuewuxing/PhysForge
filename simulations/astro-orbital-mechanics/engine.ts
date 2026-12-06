@@ -319,7 +319,11 @@ export function stepAstroOrbital(
   const simRate = Math.max(0.2, params.simSpeed);
   const dtNormTotal = dt * simRate;
 
-  const maxSub = 0.015;
+  const v0 = Math.max(0.5, params.v0Ratio);
+  const periFactor = params.mode === 'kepler-ellipse' && v0 < 1
+    ? Math.pow(Math.max(0.15, (v0 * v0) / (2 - v0 * v0)), 1.5)
+    : 1;
+  const maxSub = 0.015 * periFactor;
   const nSub = Math.max(1, Math.ceil(dtNormTotal / maxSub));
   const nominalSubH = dtNormTotal / nSub;
   const endT=state.tNorm+dtNormTotal;

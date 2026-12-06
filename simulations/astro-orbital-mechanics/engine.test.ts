@@ -198,3 +198,103 @@ describe('M10 close approach physical precision',()=>{
     expect(Math.hypot(s.xNorm-reference[0],s.yNorm-reference[1],s.vxNorm-reference[2],s.vyNorm-reference[3])).toBeLessThan(3e-5);
   });
 });
+
+describe('M10 parameter boundaries across all four presets', () => {
+  it('verifies Kepler velocity boundaries (<1, =1, >1, near-critical 1.41, exact sqrt(2), >sqrt(2) hyperbolic)', () => {
+    const base = getPreset(0);
+
+    // Sub-circular v0Ratio = 0.7: initial point is apoapsis, periapsis = v0^2 / (2 - v0^2)
+    const pSub = { ...base, v0Ratio: 0.7 };
+    let sSub = createInitialState(pSub);
+    const obsSub0 = computeObservables(sSub, pSub);
+    expect(obsSub0.eccentricity).toBeCloseTo(1 - 0.49, 12);
+    const periodSub = 2 * Math.PI * Math.pow(obsSub0.semiMajorAxisNorm!, 1.5);
+    let minRSub = Infinity;
+    for (let i = 0; i < Math.ceil((20 * periodSub) / 0.1); i++) {
+      sSub = stepAstroOrbital(sSub, pSub, 0.1).nextState;
+      minRSub = Math.min(minRSub, Math.hypot(sSub.xNorm, sSub.yNorm));
+    }
+    expect(minRSub).toBeCloseTo(0.49 / 1.51, 3);
+    expect(checkInvariants(sSub, createInitialState(pSub), pSub).every((r) => r.passed)).toBe(true);
+    for (const sec of sSub.sectors) {
+      expect(Math.abs(sec.areaDimless - 0.5 * 0.7 * 0.55) / (0.5 * 0.7 * 0.55)).toBeLessThan(1e-4);
+    }
+
+    // Exact circular v0Ratio = 1.0
+    const pCirc = { ...base, v0Ratio: 1.0 };
+    let sCirc = createInitialState(pCirc);
+    for (let i = 0; i < 60; i++) sCirc = stepAstroOrbital(sCirc, pCirc, 0.1).nextState;
+    const obsCirc = computeObservables(sCirc, pCirc);
+    expect(obsCirc.rNorm).toBeCloseTo(1, 7);
+    expect(obsCirc.eccentricity).toBeLessThan(1e-7);
+
+    // Near-critical bound ellipse v0Ratio = 1.41 (guide clipped, physics bound)
+    const pNear = { ...base, v0Ratio: 1.41 };
+    let sNear = createInitialState(pNear);
+    for (let i = 0; i < 80; i++) sNear = stepAstroOrbital(sNear, pNear, 0.1).nextState;
+    expect(astroOrbitalMechanicsPlugin.orbitAnalyticalGuide(pNear)?.closed).toBe(false);
+    expect(computeObservables(sNear, pNear).energyNorm).toBeLessThan(0);
+    expect(checkInvariants(sNear, createInitialState(pNear), pNear).every((r) => r.passed)).toBe(true);
+
+    // Hyperbolic escape v0Ratio = 1.45 (> sqrt(2))
+    const pHyp = { ...base, v0Ratio: 1.45 };
+    let sHyp = createInitialState(pHyp);
+    for (let i = 0; i < 120; i++) sHyp = stepAstroOrbital(sHyp, pHyp, 0.1).nextState;
+    const obsHyp = computeObservables(sHyp, pHyp);
+    expect(obsHyp.energyNorm).toBeCloseTo(0.5 * 1.45 * 1.45 - 1, 7);
+    expect(obsHyp.eccentricity).toBeCloseTo(1.45 * 1.45 - 1, 7);
+    expect(obsHyp.rNorm).toBeGreaterThan(6);
+    expect(checkInvariants(sHyp, createInitialState(pHyp), pHyp).every((r) => r.passed)).toBe(true);
+  });
+
+  it('verifies Hohmann min/max r2OverR1 (1.2 and 3.5), r1Ratio bounds (0.5 and 2.0), and solar-au scaling', () => {
+    for (const rho of [1.2, 3.5]) {
+      for (const r1Ratio of [0.5, 2.0]) {
+        for (const scaleRegime of ['earth-orbit', 'solar-au'] as const) {
+          const params: AstroOrbitalParams = { ...getPreset(1), r2OverR1: rho, r1Ratio, scaleRegime };
+          const { muSI, r1SI } = buildAstroScaleContext(params);
+          const r2SI = rho * r1SI;
+          const expectedDv1 = Math.sqrt(muSI / r1SI) * (Math.sqrt((2 * rho) / (1 + rho)) - 1);
+          const expectedDv2 = Math.sqrt(muSI / r2SI) * (1 - Math.sqrt(2 / (1 + rho)));
+          let state = createInitialState(params);
+          const tHalf = Math.PI * Math.pow((1 + rho) / 2, 1.5);
+          for (let i = 0; i < Math.ceil((tHalf + 0.5) / 0.05); i++) {
+            state = stepAstroOrbital(state, params, 0.05).nextState;
+          }
+          expect(state.hohmannPhase).toBe('circularized');
+          expect(Math.abs(state.deltaV1SI - expectedDv1) / expectedDv1).toBeLessThan(1e-5);
+          expect(Math.abs(state.deltaV2SI - expectedDv2) / expectedDv2).toBeLessThan(1e-5);
+          expect(computeObservables(state, params).eccentricity!).toBeLessThan(1e-4);
+          expect(Math.abs(computeObservables(state, params).rNorm! - rho)).toBeLessThan(1e-4);
+        }
+      }
+    }
+  });
+
+  it('exposes mode-filtered param fields and valid control-handle drag contracts', () => {
+    const kepler = getPreset(0);
+    const kKeys = astroOrbitalMechanicsPlugin.getParamFields!(kepler).map((f) => f.key);
+    expect(kKeys).toEqual(['mode', 'scaleRegime', 'v0Ratio', 'r1Ratio', 'simSpeed']);
+
+    const escape = getPreset(2);
+    const escHandle = astroOrbitalMechanicsPlugin.getControlHandles!(createInitialState(escape), escape)[0]!;
+    expect(escHandle.label).toContain('1.414');
+    expect(escHandle.onDrag({ x: 1, y: 0.1 })).toEqual({ v0Ratio: 0.7 });
+    expect(escHandle.onDrag({ x: 1, y: 0.9 })).toEqual({ v0Ratio: 1.45 });
+
+    const hohmann = getPreset(1);
+    const hKeys = astroOrbitalMechanicsPlugin.getParamFields!(hohmann).map((f) => f.key);
+    expect(hKeys).toEqual(['mode', 'scaleRegime', 'r2OverR1', 'r1Ratio', 'simSpeed']);
+    const hInit = createInitialState(hohmann);
+    const hHandle = astroOrbitalMechanicsPlugin.getControlHandles!(hInit, hohmann)[0]!;
+    expect(hHandle.id).toBe('target-r2');
+    expect(hHandle.onDrag({ x: -0.5, y: 0 })).toEqual({ r2OverR1: 1.2 });
+    expect(hHandle.onDrag({ x: -5, y: 0 })).toEqual({ r2OverR1: 3.5 });
+    expect(astroOrbitalMechanicsPlugin.getControlHandles!(stepAstroOrbital(hInit, hohmann, 1 / 60).nextState, hohmann)).toHaveLength(0);
+
+    const binary = getPreset(3);
+    const bKeys = astroOrbitalMechanicsPlugin.getParamFields!(binary).map((f) => f.key);
+    expect(bKeys).toEqual(['mode', 'scaleRegime', 'massRatioQ', 'r1Ratio', 'simSpeed']);
+    expect(astroOrbitalMechanicsPlugin.getControlHandles!(createInitialState(binary), binary)).toHaveLength(0);
+  });
+});

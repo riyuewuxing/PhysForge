@@ -1,0 +1,107 @@
+{
+  "kind": "PF_V4_DOT_M10_INTEGRATION_CHECKPOINT",
+  "provenanceBase": "adb1ad57f5a423e85fc38feef480fe4bb23b4250",
+  "isolatedProduct": "68ee9ac6a194691285a9352284d1578b129572e9",
+  "affectedPaths": [
+    "simulations/astro-orbital-mechanics/plugin.ts",
+    "simulations/astro-orbital-mechanics/rocheFraming.test.ts"
+  ],
+  "reviewBranch": "review/v4-dot-m10-local-integration-adb1",
+  "workflow": {
+    "head": "dd0cf3d8e64d6c1de50011590645ef1a9cfa9b37",
+    "branch": "cloud/verify-dot-m10-integration-adb1",
+    "id": 47375224853,
+    "statusAtCheckpoint": "in_progress",
+    "strictPromotion": false
+  },
+  "priorEvidence": {
+    "run": 47365926469,
+    "source": "5e3e3651946e3a2df37aed395dd803f9fce91e73",
+    "artifacts": [
+      {
+        "id": 15858220020,
+        "size": 10274023,
+        "sha256": "sha256:90373917ed965d7f910ac20525188df36e1a441b806862f60e7e6951604a6b46",
+        "n": 20
+      },
+      {
+        "id": 15858015651,
+        "size": 1143985,
+        "sha256": "sha256:d8c70b5727617133809610a15f4ae70de4691c8979a6c771fbe6864b57a1c810",
+        "n": 6
+      },
+      {
+        "id": 15857550464,
+        "size": 4387241,
+        "sha256": "sha256:47b5c7a70cd47e42feb825413e75a7f4356f3867345739d3ee05529bbe9bcb0a",
+        "n": 10
+      },
+      {
+        "id": 15857206546,
+        "size": 13254822,
+        "sha256": "sha256:93402ef5f39ffb879048ee3c75db84d3818136fab981420724eeff09beef8721",
+        "n": 22
+      },
+      {
+        "id": 15857206074,
+        "size": 11372736,
+        "sha256": "sha256:2fdb172f1fb17acca8272e8b4f9b7c2cd17e0abce361114cbaade49860f383f2",
+        "n": 20
+      },
+      {
+        "id": 15856754247,
+        "size": 10936708,
+        "sha256": "sha256:b1f96cc8489023a0db6158c4fda04b43efe4cb5bec112d7074d701654c81ff16",
+        "n": 21
+      },
+      {
+        "id": 15856197732,
+        "size": 7410,
+        "sha256": "sha256:5b91753bd069391a94ced28c5b7fef300cb85b481d3b53f48d2b09ad5c5b727f",
+        "n": 2
+      },
+      {
+        "id": 15854909541,
+        "size": 20595061,
+        "sha256": "sha256:189d6c0d0a60d15fda3b053b1af648ae32669314d53166a8f5cd2306e7b8960d",
+        "n": 648
+      }
+    ],
+    "rawOriginalHashesVerified": 89,
+    "manuallyViewedFourContactSheets": true,
+    "decodedOriginalVP9Frames": [
+      518,
+      922,
+      398,
+      254
+    ]
+  },
+  "localCloud": {
+    "filesPassed": 7,
+    "actualTests": 142,
+    "failure": 0,
+    "reportSha256": "f159fe9ce5fb10f5e8d190b5e818698467c80dc89df0a11362252d90dfb064b6",
+    "simulationAndWebTypechecks": "PASS",
+    "build": {
+      "source": "68ee9ac6a194691285a9352284d1578b129572e9",
+      "indexSha256": "19c239fa38600e2a3bcec5ba564cdbddd46d2febd54bc391a6223aa878b2d208",
+      "distSha256": "fd44aab42a3331bc9305bf58ceb1b5b7294044e7ef86581c16fb6a382325c87a",
+      "entryGzipBytes": 347772
+    },
+    "browser": "NOT_RUN: local chromium launcher points to missing executable and Playwright download failed; no page entered."
+  },
+  "physicalIndependentOracle": {
+    "defect": "Archived browser uses repulsive (+), not attractive (−), gravitational terms despite using same collinear bracketing intervals. L2 and L3 brackets lack a sign change for the archived expression. Its loose label-distance makes that single assertion invalid; do not reuse it.",
+    "correctModel": "At fixed q in the circular restricted three-body dimensionless frame, x minus the two signed gravitational magnitudes. Require true sign brackets and residual <2e-12 before comparing actual rendered centers, not displaced captions.",
+    "massRatioQ": 0.03,
+    "bisectionRoots": [
+      0.7696434854953631,
+      1.2011912466637744,
+      -1.0124985063274963
+    ],
+    "absoluteCorrectResidualMax": 6.661338147750939e-16,
+    "archiveKeptUnaltered": true,
+    "productionPhysicsChanged": false
+  },
+  "result": "No V4 ledger increments yet; combined package must pass targeted browser rebind, review new raw originals, and verify retained evidence. Hardware, BYOK and L3 excluded from this checkpoint."
+}

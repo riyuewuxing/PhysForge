@@ -1,0 +1,254 @@
+{
+  "session": "013",
+  "turn": 3,
+  "date": "2026-12-06",
+  "status": "SCOPED_REPAIR_VERIFIED",
+  "candidate": {
+    "branch": "cloud/v4-c013-t03-e02-story-fit",
+    "sha": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
+    "prior": "4b28ed3a13ae34f7dc28e815db209a9494741ab7",
+    "productChanges": [
+      "887240ac1507e8bb3694aa58ed1108f0acb327db",
+      "7f1f9665409dcbf625cb3bf037a65f96e86959cb",
+      "c0f695c758bfcb9db70571eb21294402461bfe15",
+      "42041010b37145eafbf806173701e021c319841b",
+      "2d35e2f34fc20208fbc288580ec138ba2dce671f"
+    ],
+    "scope": "E01 standalone stage and dipole profile; E05 falling-frame readouts; E02 bounded generated Story fit, measured safe lane cache. No engine/preset changes."
+  },
+  "strict": {
+    "pass": 155,
+    "total": 258,
+    "pending": 103,
+    "excluded": 1,
+    "delta": 0
+  },
+  "e01Offline": {
+    "run": 47637909098,
+    "source": "563dfabcfc6ac2871475e7b401fd065effd5f321",
+    "artifact": 15982797412,
+    "sha256": "03dba550848921068050b3338540aee5b3c60f9af07deac851e381e76db78536",
+    "html": "9fd1788d55f1bb740adb1629618ae23eae5e2ced8c95c80fa86a2881282be25e",
+    "cases": 54,
+    "images": 108,
+    "plateWidthCssPx": [
+      227,
+      290,
+      145.5
+    ],
+    "oldCompactApprox": 87,
+    "scrollCssPx": [
+      119,
+      0,
+      91
+    ],
+    "profile": {
+      "run": 47638365106,
+      "source": "c420b0792d474912f90cf87525b8849b0693703b",
+      "artifact": 15983510073,
+      "sha256": "51467a72987aefbb2f992667460a48362465fa48f4c257d2c5bdaf5d8b734d17",
+      "html": "54e5e97c50bb195f40299883fd8f3e69e863f04a7548d508d6c85299a8a54614",
+      "cases": 16,
+      "images": 32,
+      "tests": 27,
+      "profileCssPx": [
+        200,
+        114
+      ],
+      "minimumFontCssPx": 10,
+      "actualOriginalReview": "phone dipole left clipping and particle outside frame corrected; historical signed opposite charges regression included"
+    },
+    "validation": "file://, true offline browser context, step, exact reset, layers, chart scroll/actual sample, CRC/SHA and original sample review; not full B"
+  },
+  "e05": {
+    "run": 47638634204,
+    "source": "2f1a8ab957ca50627e92710e91d8a639fe52bf98",
+    "tests": 61,
+    "jobs": 5,
+    "images": 200,
+    "buildArtifact": 15982599752,
+    "buildArtifactSha": "c36a691f661da06017f94c4491b4df3dd3dd15bd12eecafe4601fc4bdf8b2d16",
+    "distArtifact": 15982599750,
+    "distDigest": "1cdda590dad405bc0c132e04a2e2b8dd3dec0e770535ab062ddb2f4f0e2798c4",
+    "dist": "8dee3c813ef6a565ef5599ef3499ca0487960c4e64aa19038a107938c00970d8",
+    "index": "b0aa60c88556495b47e9fc918a543f4181240110ab7c20024beae92923203547",
+    "entryGzip": 334996,
+    "artifacts": [
+      {
+        "id": 15983106004,
+        "mode": "compact",
+        "sha": "a71dcb34662250fea238d2e691338984899618c932ee1b83473d46cae7c9ddff"
+      },
+      {
+        "id": 15982779314,
+        "mode": "phone",
+        "sha": "c03b20f16c69e142e0e6d62ca35a6b19c447003cf68e80b35a50daf8935ce017"
+      },
+      {
+        "id": 15982907976,
+        "mode": "uhd",
+        "sha": "b200dedaabf3c74a4dba8ca6e5fdc841a6e5ae25b0331d8860c8c4dd5c196489"
+      },
+      {
+        "id": 15982463787,
+        "mode": "offline",
+        "sha": "d1a1020f985231d0d1670f3446f14a2b32b946652c2a54cb871f202e3b3dc3be"
+      }
+    ],
+    "offlineHtml": "b6295603719cd338a45a9dffce2117f7e5575d17ed2529cc3c7f7b2645ea370c",
+    "fontCssPx": {
+      "compactPhoneOffline": 13,
+      "uhd": [
+        37,
+        41
+      ]
+    },
+    "limitations": "four falling-frame presets; discrete dynamic samples; offline 4x2x2 with step; no full continuous story visual certification"
+  },
+  "e02": {
+    "initial": {
+      "run": 47638883299,
+      "probe": "938fa2cdaa553535c38fd5f52dfd381706a8d822",
+      "source": "2f1a8ab957ca50627e92710e91d8a639fe52bf98",
+      "directImages": 128,
+      "redImages": 18,
+      "artifacts": [
+        {
+          "id": 15982638549,
+          "sha": "08c7ce7948aac014aba099b531a7c1e15dc5844a0d7e7f42d6f5aaadee1c175f",
+          "status": "PASS_SCOPED"
+        },
+        {
+          "id": 15983555800,
+          "sha": "5d14ee76ba923b6f7c30c53d26ea350dc6e6108af313f5b7205a241cc12c9adb",
+          "status": "PASS_SCOPED"
+        },
+        {
+          "id": 15983511069,
+          "sha": "1048a3239c9d6132f97ef27c12a59ab76ca7243e49841034c62a298705e9921d",
+          "status": "HOLD"
+        },
+        {
+          "id": 15982942867,
+          "sha": "270a2726b6b97ccf7189d0218f437f245bd0ad3ac3ff338aa140532c83619180",
+          "status": "HOLD"
+        }
+      ],
+      "findings": "Story desktop last six meter overlaps formula; reversed/double-gap clipping; phone reverse upper plate clipping. Also test fixture attempted theme menu while fullscreen; fixed by exit/reenter, no gate weakened."
+    },
+    "fix": {
+      "run": 47639410885,
+      "jobs": 5,
+      "tests": 27,
+      "images": 160,
+      "storyBeats": 32,
+      "directCases": 32,
+      "buildArtifact": 15983497161,
+      "buildArtifactSha": "c6276cdc6852074fdec395cc9d7701a989851785d11a5abe1e86df192b149282",
+      "distArtifact": 15983397122,
+      "distDigest": "14bde5f24880c93f0183d7bfc6cffc7891402c232e3f8abddf72e1f9ec7b74a5",
+      "dist": "719df456e18506e703c7defad9817d4dfe2e68ad517479b7f0a1775790c6988b",
+      "index": "be43ce80b324bb000434e0a499031dd0e23609ef4d9b4ff40770687015fe9288",
+      "entryGzip": 335122,
+      "storyPlateCssPx": {
+        "phone": [
+          148.88,
+          224.58
+        ],
+        "desktop": [
+          624.72,
+          985.75
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15983316686,
+          "sha": "cb5109de34c486204ad028386e79d4a87431f4fe677921f7a8d5d0309d9f94c1"
+        },
+        {
+          "id": 15983307740,
+          "sha": "fbadbc820058a8663ebc1140152539664cd47c100c95daa901d75512773d5dd1"
+        },
+        {
+          "id": 15983157080,
+          "sha": "9ab4bca4b7b478596cd407aeee80a1cbd708ce9d1fd0a3b2d1ab1006fdd17b29"
+        },
+        {
+          "id": 15982892950,
+          "sha": "c798b45bb79e819250449b0fcc69c3a9a6c458b7940cacf6f618ad83a823214f"
+        }
+      ],
+      "actualOriginalReview": "desktop oil-drop meter clear of formula; phone reverse polarity both plates, signs and gauge visible; scroll formula not full-readout screen certification"
+    },
+    "remainingRegression": {
+      "probe": "b8f5d80cf6b32d22150f4d9fbe48d6d951da43fa",
+      "run": 47639686696,
+      "status": "PASS_SCOPED",
+      "source": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
+      "scope": "1024/1280/2560/UHD, both themes, all eight stock beats, actual wheel then neighbor manual ownership",
+      "red": {
+        "run": 47639686696,
+        "reason": "manual camera intentionally persisted across exit/reentry; second theme wrongly required auto after first manual wheel. First theme 32 beat geometry passes; manual state carried across neighbors; no product change justified by this red.",
+        "artifacts": [
+          {
+            "id": 15983582202,
+            "sha": "c27c44f501592b14fbe3013de63c2814c454857f4f35c7c839e1aeea4f2575a4"
+          },
+          {
+            "id": 15983173582,
+            "sha": "70f0a8d9a05f19fcc13f1a007506207e80dfee7696a9dbf6b21a4e6cff60fa82"
+          }
+        ],
+        "imagesVerified": 76
+      },
+      "retry": "febe3f2a06ce2fc98848092130537f1703111dd7",
+      "retryRun": 47639976163,
+      "jobsPassed": 2,
+      "storyBeats": 64,
+      "manualCases": 4,
+      "imagesVerified": 68,
+      "plateWidthCssPx": {
+        "1024": [
+          187.5,
+          429.31
+        ],
+        "1280": [
+          324.57,
+          580.39
+        ],
+        "2560": [
+          905.23,
+          1347.73
+        ],
+        "3840": [
+          1395.12,
+          2050.58
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15983657426,
+          "sha": "6691b541eba3049d0751b2432712e424c311e91ee4e4bb2cfe3a09b7f70fd8b0"
+        },
+        {
+          "id": 15983627545,
+          "sha": "41c83afd2c48e600d28e4798654ddd578c229ac125033ba05d6e6bb6394c9934"
+        }
+      ],
+      "actualOriginalReview": "1024 double-gap projector Story actual plate, labels, needle and formula disjoint; physical scene modest size, formula card needs scroll; not complete B"
+    }
+  },
+  "verifiedPassingImages": 696,
+  "parallel": "six Luna STOPPED, no redelegation",
+  "safety": "public repository Actions only; no main/deploy/private CI/user device",
+  "effectiveTime": "not sampled",
+  "next": "Use e8d26346 as integrated product candidate, not audit branch. Finish Q01/Q02 per-preset strict dependency closure and remaining visual/manual/continuous Story and export gates; then Q03/Q04/Q05/Q06 remaining nonexcluded gates. No repeated equivalent evidence or new Luna dispatch.",
+  "allPassingBrowserArtifacts": {
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "zipCrc": "PASS",
+    "imageSha": "696/696",
+    "countSemantics": "includes repeat regression images across candidates, not distinct presets"
+  },
+  "stopReason": "This turn's E01 offline, E05 fall-readout and E02 Story repair/regression bundle complete and durable; broader strict requalification open. All this turn's workflows completed, no Chat background task."
+}
