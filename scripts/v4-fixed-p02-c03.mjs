@@ -119,7 +119,7 @@ function verifyMobileCaptions(result,expected,label){
     const heads=['理想折返','留守（实线）','β=','留守 cτ=','瞬时反向','O(0,0)','每段惯性运动长度/时间单位相同','两条世界线比较的是相同出发/重逢事件'];
     noOverlap(labels,heads,label+' Minkowski');
     const all=labels.map(x=>x.text).join(' | ');
-    for(const x of ['x 与 ct 等比例','s²=','光锥斜率 ±1','跨系误差','同一出发与重逢事件'])assert.ok(all.includes(x),label+' missing concept '+x);
+    for(const x of ['x 与 ct 等比例','s²=','光锥斜率 ±1','跨系误差','相同出发/重逢事件'])assert.ok(all.includes(x),label+' missing concept '+x);
   }
 }
 async function safePage(browser,size){
@@ -215,7 +215,7 @@ async function captureWorkbenchAndDirect(browser,size,c,doMotion=false){
       const probe=JSON.parse(execFileSync('ffprobe',['-v','error','-select_streams','v:0','-count_frames',
         '-show_entries','stream=codec_name,width,height,nb_read_frames,r_frame_rate:format=duration,size','-of','json',stable],{encoding:'utf8'}));
       const stream=probe.streams?.[0];
-      assert.ok(['vp8','vp9'].includes(stream?.codec_name),c.preset+' motion codec');
+      assert.equal(stream?.codec_name,'vp8',c.preset+' motion codec');
       assert.ok(Number(stream?.nb_read_frames)>=25,c.preset+' video frame decode count');
       fs.writeFileSync(probeFile,JSON.stringify(probe,null,2)+'\n');
       result.motionVideo={file:path.basename(stable),sha256:hash(fs.readFileSync(stable)),bytes:fs.statSync(stable).size,
