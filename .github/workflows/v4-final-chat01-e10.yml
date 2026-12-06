@@ -2,7 +2,7 @@ name: V4 final chat01 E10 physical and native visual audit
 on:
   push:
     branches: ['cloud/v4-final-chat01']
-    paths: ['.github/workflows/v4-final-chat01-e10.yml','docs/final-parallel/chat01/e10-*-audit.mjs','simulations/em-3d-magnetic-fields/**']
+    paths: ['simulations/em-3d-magnetic-fields/engine.ts','simulations/em-3d-magnetic-fields/plugin.ts','simulations/em-3d-magnetic-fields/presets.ts']
 permissions:
   contents: read
   actions: read
