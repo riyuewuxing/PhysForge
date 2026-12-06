@@ -211,7 +211,16 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           label('heat-'+side,portrait?px:b.x,portrait?py-1.64*L:b.y-.21*L,'Q/m='+(solid?o.solidHeatSpecific!:o.slottedHeatSpecific!).toFixed(3)+' J/kg',gold);
         }
       }
-      resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();return;
+      // Narrow comparison has deliberately allocated title/readout bands.
+      // Generic label relocation can move a lower readout across the actual rod.
+      if(portrait){
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        for(const item of labels){
+          ctx.font=item.font??'13px sans-serif';ctx.fillStyle=item.color;
+          ctx.fillText(item.text,item.x,item.y);
+        }
+      }else resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);
+      ctx.restore();return;
     }
     const R=rFor(p),c=m.toScreen(0,0),r=m.len(R),follow=Math.hypot(s.px,s.py)>4*R;
     if(layers.has('vortexRings')&&!follow){
