@@ -114,5 +114,5 @@ export function advancedItems(s:State,p:Params):Item[]{
 }
 export function advancedDiagram(s:State,p:Params):DiagramIR{
   const b=advancedBounds(s,p),width=1040,height=Math.max(360,Math.round(width*(b.maxY-b.minY)/(b.maxX-b.minX)));
-  return {width,height,viewBox:b,title:p.mode==='double-pendulum'?'混沌双摆与庞加莱截面':p.mode==='normal-modes'?'等质量耦合振子与简正模':'无界平面惯性与旋转坐标系对照',primitives:advancedItems(s,p).map(i=>i.primitive)};
+  return {width,height,viewBox:b,title:p.mode==='double-pendulum'?'混沌双摆与庞加莱截面':p.mode==='normal-modes'?'等质量耦合振子与简正模':'无界平面惯性与旋转坐标系对照',primitives:advancedItems(s,p).map(({primitive:d})=>d.kind==='text'?{...d,svgFontSize:16}:d)};
 }
