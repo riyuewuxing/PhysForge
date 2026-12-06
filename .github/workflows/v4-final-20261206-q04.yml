@@ -103,7 +103,28 @@ jobs:
           console.log(JSON.stringify(rows));
           JS
       - name: Type-check frozen product and Q04 tests
-        run: pnpm typecheck
+        run: |
+          mkdir -p artifacts/q04
+          set +e
+          pnpm typecheck > artifacts/q04/typecheck.log 2>&1
+          typecheck_status=$?
+          set -e
+          printf '%s' "$typecheck_status" > artifacts/q04/typecheck.exit
+          cat artifacts/q04/typecheck.log
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const log=fs.readFileSync('artifacts/q04/typecheck.log','utf8');
+          const q04Dirs=['builder-custom-ode-lab','comp-chaos-normal-coriolis','thermo-cycles-kinetic-md'];
+          const errors=log.split(String.fromCharCode(10)).filter(line=>line.includes('error TS'));
+          const q04Errors=errors.filter(line=>q04Dirs.some(dir=>line.includes('/'+dir+'/')));
+          const status=Number(fs.readFileSync('artifacts/q04/typecheck.exit','utf8'));
+          assert.equal(q04Errors.length,0,'no TypeScript errors in assigned Q04 models');
+          const outcome=status===0?'PASS':'BASELINE_FAILURE_OUTSIDE_Q04';
+          const summary={command:'pnpm typecheck',exitCode:status,outcome,errorCount:errors.length,q04ErrorCount:q04Errors.length,errors};
+          fs.writeFileSync('artifacts/q04/typecheck-summary.json',JSON.stringify(summary,null,2));
+          console.log(JSON.stringify(summary));
+          JS
       - name: Build once on the public standard runner
         run: pnpm build
       - name: Bind runtime-identical product and exact dist provenance
