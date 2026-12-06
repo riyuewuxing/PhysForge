@@ -1,0 +1,319 @@
+{
+  "session": "chat02/session02",
+  "turn": 1,
+  "model": "modern-photoelectric-compton",
+  "status": "STRICT_SIGNED",
+  "count": 9,
+  "product": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+  "build": {
+    "run": 47679693241,
+    "artifact": 16000002575,
+    "tree": "3c394adfcd2490d1059a6383eba0e034de7789ef207bc85cc512beefb28d3dae",
+    "tests": "135/135 inherited exact build"
+  },
+  "sourceBinding": [
+    "198b8a0e→56037d63: N01 plugin/engine/geometry unchanged; App additions are chaos/capacitor layout flags, already true N01 membership unaffected. Stage changes relativity, capacitor, ODE, scope (N01 static no scope). CSS C01 only. Export opt-in list excludes N01; arrow/block defaults 13/12 unchanged.",
+    "d244d253→56037d63: N01 added quantumIVLabelY applied only Canvas labels; min PPM in FHD/QHD/UHD 184.598/256.334/399.573 exceeds 142.857 threshold; unchanged anchors/native primitive geometry. Small sizes recaptured after fix.",
+    "b747ca03→56037d63: no N01 source or SingleFileApp changes; guarded host/export differences above. fb89abb6→56037d63: actual pointer transform/physical anchors and control definitions unchanged; subsequent label-only repairs do not invalidate actual drag proof. Latest boundary actual Canvas plus DOM verified exact current product."
+  ],
+  "artifacts": {
+    "visual": [
+      {
+        "size": "phone",
+        "run": 47675185083,
+        "id": 15998602846,
+        "sha256": "7f4b8485386ffec089523bcee9daf2d898ca3f6f8f63f5008c4c268f00721df7",
+        "memberHashesVerified": 54
+      },
+      {
+        "size": "compact",
+        "run": 47675185083,
+        "id": 15998013750,
+        "sha256": "301f37e2e8f6a53bd867bebddabafa38da9f06001b36837a2a87f958067465dc",
+        "memberHashesVerified": 54
+      },
+      {
+        "size": "hd",
+        "run": 47675185083,
+        "id": 15998353844,
+        "sha256": "44c20cbc1358491a568bd2423de08cc0354038711fabdd11586337d174d2ad60",
+        "memberHashesVerified": 54
+      },
+      {
+        "size": "fhd",
+        "run": 47669175497,
+        "id": 15995719557,
+        "sha256": "e66022a59c42ed55ace30cc9c45b224477f3cc141e2d107a628a030448f3a311",
+        "memberHashesVerified": 54
+      },
+      {
+        "size": "qhd",
+        "run": 47669175497,
+        "id": 15995886950,
+        "sha256": "b54797e10d3634f5210103f9487717b4989c535b4f8624bb8f8311e2c81b376a",
+        "memberHashesVerified": 54
+      },
+      {
+        "size": "uhd",
+        "run": 47669175497,
+        "id": 15996172327,
+        "sha256": "2d7f57d0e21d79a1d345f9b95449f0fa9f73cf38ea5ca4c62969c110d937dc9a",
+        "memberHashesVerified": 54
+      }
+    ],
+    "native": {
+      "run": 47669175497,
+      "id": 15995743109,
+      "sha256": "d1633da5ce29d361d8fa6b0d8d91967e979c0afb7a72a16648b2603dc8409b93",
+      "memberHashesVerified": 27,
+      "source": "d244d253466f64122db63addaaaef29c20e833cb"
+    },
+    "controls": {
+      "run": 47676243551,
+      "id": 15998842168,
+      "sha256": "4fab5aceffd442b8d9763247edfd247b8bf7f6caf9caa3d959fc2ef3b9a795f6",
+      "memberHashesVerified": 72
+    },
+    "drag": {
+      "run": 47665912422,
+      "id": 15994467579,
+      "sha256": "7d923d83a66bf887e77d8133a4e2f11b58d7114062c08bbbb13ce87db2502f9e",
+      "memberHashesVerified": 36,
+      "actualDrags": 28
+    },
+    "offline": {
+      "run": 47676243551,
+      "id": 15998448960,
+      "sha256": "741f7604465a5db9fcdf04dde54a61b255a728e3efdaaa5e93fb4660bbb52f2f",
+      "memberHashesVerified": 59,
+      "htmlBytes": 2160618,
+      "htmlSha256": "0d4e3d923dc85ab7835d1ff60bd7d7679af90a011338d38ead1ff265e9af0617",
+      "actualFile": true,
+      "network": 0,
+      "errors": 0
+    },
+    "clock": {
+      "run": 47680254131,
+      "id": 16000866765,
+      "priorReceipt": "t03-receipt.json",
+      "scope": "N01 9 static disabled play/step and stable time zero"
+    },
+    "boundaryInitial": {
+      "run": 47682157823,
+      "id": 16000873854,
+      "sha256": "3a6329fb1060930be7b9a556db35a554a99f14c26adfc606db2d04b9736397b5",
+      "memberHashesVerified": 27,
+      "pass": 6,
+      "hold": 3,
+      "reason": "generic >5 stroke count invalid at theta=0; actual no recoil and no arc, two photon segment endpoints must still match"
+    },
+    "boundaryRetry": {
+      "run": 47682479567,
+      "id": 16002110558,
+      "sha256": "a0a49bf146b02b20a9568059a6f991afbea34faac8d9e65236518211a0e34ba4",
+      "memberHashesVerified": 12,
+      "pass": 3,
+      "source": "9dbb59a8055fef2c1b334021b350ea02d2f17ffb"
+    }
+  },
+  "review": {
+    "originalPhoneClassroom": [
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--photoelectric-sodium-violet--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--photoelectric-red-below-cutoff--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--photoelectric-shutter-closed--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--photoelectric-same-frequency-bright--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--photoelectric-high-energy-stopped--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--compton-molybdenum-90deg--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--compton-forward-zero--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--compton-backscatter--projector-classroom.png"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--compton-short-xray--projector-classroom.png"
+      }
+    ],
+    "anchors": [
+      "Na violet: electrons collected, Uc .701 V, current sample and reference curve; Zn red: no emission/stop measurement, I=0, correct threshold; shutter: no incident beam, current zero, reference remains and kinematic curve allowed; bright: I=6.660 mA, same Uc; custom low-work-function high-energy retarding: emission but no collection, Uc 5.199 V; 90deg equal scale vector triangle and energy ledger; 0deg two equal forward vectors, no recoil or angle; 180deg reversed photon and forward recoil, delta 4.8526pm; short x-ray 135deg, 123.9842=87.6711+36.3131 keV."
+    ],
+    "additionalOriginals": [
+      {
+        "artifact": 15998353844,
+        "file": "chat02-t03-atomic-hd/modern-photoelectric-compton--photoelectric-sodium-violet--projector-workbench.png",
+        "review": "complete tube, plots and current marker"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--stock-story--chalkboard-beat-compton-forward-zero.png",
+        "review": "7/9 beat, equal-energy bars, no recoil"
+      },
+      {
+        "artifact": 15998602846,
+        "file": "chat02-t03-atomic-phone/modern-photoelectric-compton--stock-story--projector-beat-photoelectric-sodium-violet.png",
+        "review": "1/9 beat, complete tube and axes, no host mask"
+      },
+      {
+        "artifact": 15995743109,
+        "file": "chat02-t02-native/photoelectric-sodium-violet--native.png",
+        "review": "monochrome actual printed axes and tube, reference curve"
+      },
+      {
+        "artifact": 15995743109,
+        "file": "chat02-t02-native/compton-forward-zero--native.png",
+        "review": "no recoil and equal energy bars"
+      },
+      {
+        "artifact": 15995743109,
+        "file": "chat02-t02-native/compton-backscatter--native.png",
+        "review": "reverse photon, forward recoil and hatched energy ledger"
+      },
+      {
+        "artifact": 15998448960,
+        "file": "H46_F03_offline_photoelectric-sodium-violet.png",
+        "review": "actual offline panel readouts and disabled time controls"
+      },
+      {
+        "artifact": 15998448960,
+        "file": "modern-photoelectric-compton-phone-photoelectric-sodium-violet.png",
+        "review": "panel closed, complete circuit and charts"
+      }
+    ],
+    "formulaDock": "Phone N01 formula container intentionally scrollable (App.tsx overflow-auto, max-h18vh); lower duplicate live-formula line may extend below initial fold, complete essential values already on actual Canvas. No claim of physical-device testing or all manual viewport originals; per-row risk originals plus 324 actual browser per-frame probes and verified hashes."
+  },
+  "rows": [
+    {
+      "id": "photoelectric-sodium-violet",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682157823
+    },
+    {
+      "id": "photoelectric-red-below-cutoff",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682157823
+    },
+    {
+      "id": "photoelectric-shutter-closed",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682157823
+    },
+    {
+      "id": "photoelectric-same-frequency-bright",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682157823
+    },
+    {
+      "id": "photoelectric-high-energy-stopped",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682157823
+    },
+    {
+      "id": "compton-molybdenum-90deg",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682479567
+    },
+    {
+      "id": "compton-forward-zero",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682479567
+    },
+    {
+      "id": "compton-backscatter",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682157823
+    },
+    {
+      "id": "compton-short-xray",
+      "A": "PASS independent formulas and actual DOM values",
+      "B": "PASS actual six-size dual-theme workbench/classroom/stock per-row probes + original phone classroom",
+      "C": "PASS actual stroke anchors, rendered state/DOM agreement and identical across story, native, offline",
+      "D": "PASS static actual boundary parameter transitions and exact restore; physical time N/A (static analytic), real disabled clock verified",
+      "E": "PASS actual native initial SVG/print and bbox; late dynamic N/A (static analytic)",
+      "F": "PASS actual stock story selection, layer hide/show, pan/zoom/reset, historical actual pointer drags and exact restore",
+      "G": "PASS real desktop/phone file:// all preset states and controls, no errors/network, HTML 2160618 bytes",
+      "strict": "STRICT_SIGNED",
+      "boundaryRun": 47682479567
+    }
+  ],
+  "limitations": [
+    "Not deployment/release qualification; not physical-device run; does not sign any other model or global ledger.",
+    "Artifacts expire per GitHub retention; source checks and member hashes recorded, preserve originals before expiry."
+  ]
+}
