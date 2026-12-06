@@ -1,0 +1,381 @@
+{
+  "kind": "PF_V4_FINAL_CHAT01_E01_STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "Exact eight unsigned E01 presets in frozen ledger; risk-scoped cloud model review, not release or physical-device qualification.",
+  "fixedLedger": "acba4b8fd3f1a577b977931c44519d78164930d4",
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "product": "c2154c33b340c8a82c5fe71399317066931ee84e",
+  "branch": "cloud/v4-final-chat01",
+  "strictCount": {
+    "chat01": {
+      "was": 0,
+      "now": 8,
+      "total": 41,
+      "pending": 33
+    },
+    "globalBase": 176,
+    "globalChat01Candidate": 184,
+    "total": 258,
+    "excluded": 1,
+    "globalOfficialLedgerModified": false
+  },
+  "sourceDependency": {
+    "engineBlob": "d2d4a74c2aae2d62db132d4ce000d5378991703a",
+    "presetsBlob": "1f142e2e78a46e6769d6f19e447fe8cd5901b0d7",
+    "svgRendererBlob": "3b6d7f031ee3e75dcb9ae2d707f5929daad52e24",
+    "sdkIndexBlob": "d7c1724967f80f414de3113f8631e5787ab93b6f",
+    "nativeIR": "exportDiagramIR section equal to prior E01 native worksheet 7d895ea59e27bd848d9701768b84a440bb142869; 8634 characters exactly equal; new live contour helper confined to Canvas path.",
+    "physics": "Engine and presets unchanged at historical oracle 4b28ed3a13ae34f7dc28e815db209a9494741ab7 and current product."
+  },
+  "gateCoverage": {
+    "A": "Historical actual state independent physics oracle run 47634758962 artifact 15980464705, exact unchanged engine/presets, 349 samples for eight assigned stock presets (46,46,47,44,47,44,29,46 by state report order). Current 97/97 targeted tests; actual seven test-file records with nonzero assertions including 5 new contour, 9 native, 6 opposite and 7 deflection camera tests.",
+    "B": "Final exact build: run 47666546565 four viewports, run 47666649848 six viewport dual-theme Story (96 assigned beats) and direct three uniform presets, run 47667298347 remaining wide direct tube and equal-charge coverage. Full six viewport x eight stock x two themes x workbench/classroom, plus Story. Actual original risk frames reviewed: UHD projector tube, phone projector reordered potentials, earlier equal-charge and uniform marker defects, final phone projector and UHD chalkboard eight-beat sheets, compact tube workbench/classroom and phone offline eight-preset dual-theme sheets. Current artifact checks validate apparatus spans, marker/shaft/glyph masks, no missing dashed contour. Shared readout panel scroll and not all readouts simultaneously visible remain scoped, no claim arbitrary viewport or physical projector.",
+    "C": "Current exact build actual paint: state-aligned particle and source coordinates, contour levels/continuity, no fictitious equipotential at uniform zero field, plate spans and visible marker, label/arrow clearance, active beat/preset and host geometry; theme/Story changes do not silently change physical state. Direct probes actual canvas, not regenerated SVG.",
+    "D": "Reuse historical representative actual sampled state oracle 349 samples for assigned eight, unchanged physical engine/presets; final phone direct actual running/late states and current file:// dynamic/step/reset. Discrete samples, not all video frames.",
+    "E": "Historical run 47661022498, artifact 15992726066, 16 real SVG downloads plus 32 PNG, all 48 verified; native original visual review in fixed handoff. Current IR section and renderer dependencies exactly equal, 9 native worksheet tests green. No print hardware claim.",
+    "F": "Current exact build 47667298347 eight stock actual 20 applicable layer hide/restore checks (pixel change/restoration, frozen state), phone equal-charge real pan/wheel/step/reset-view ownership; 96 assigned stock Story beats across six viewport sizes and both themes, with return to first assigned. Prior manual evidence preserved as historical. No arbitrary custom Story coverage.",
+    "G": "Current self-contained HTML rebuilt and tested actual file:// with 48 preset/viewport/theme cases, scope/readout/step/reset, applicable dynamic and layer checks, no external requests or page errors. HTML sha256 8767ae52a31afa34aa8510434de57761be44dbfbfe0be1d478bc99f22fb0777f."
+  },
+  "historicalEvidence": [
+    {
+      "gate": "A,D",
+      "run": 47634758962,
+      "artifact": 15980464705,
+      "zipSha256": "30a61b303499a8efa2ec44269f5042dc15c27115ddd9d515e882ad4162b1569d"
+    },
+    {
+      "gate": "E",
+      "run": 47661022498,
+      "artifact": 15992726066,
+      "zipSha256": "4b0ed100c63b84ba4539cc656e2e0bd4eb6e0e0b6a287012ec8288b79e9b1dbb"
+    }
+  ],
+  "currentEvidence": {
+    "runs": [
+      {
+        "id": 47666546565,
+        "jobs": 5,
+        "result": "success"
+      },
+      {
+        "id": 47666649848,
+        "jobs": 13,
+        "result": "success"
+      },
+      {
+        "id": 47667298347,
+        "jobs": 7,
+        "result": "success"
+      }
+    ],
+    "distArtifact": 15995435447,
+    "distTreeSha256": "bfcdba607eed00e5827d270fe344d1f2b5614afc711a7194b9fc691c96bcab74",
+    "entryGzipBytes": 336015,
+    "buildArtifact": 15995370660,
+    "artifacts": [
+      {
+        "id": 15995435447,
+        "name": "final-chat01-e01-live-dist",
+        "run": 47666546565,
+        "source": "c2154c33b340c8a82c5fe71399317066931ee84e",
+        "zipSha256": "b4a5f4a047749277578dbbc8bc9da516454d03cbc759340f98e174fac8c0ae09",
+        "expires": "2027-03-06T15:22:43Z"
+      },
+      {
+        "id": 15995370660,
+        "name": "final-chat01-e01-live-build",
+        "run": 47666546565,
+        "source": "c2154c33b340c8a82c5fe71399317066931ee84e",
+        "zipSha256": "e5792c3d859cad64fb1251a188e219112dfa08d98d2b8264e69bafb15f1fd5c5",
+        "expires": "2027-03-06T15:22:43Z"
+      },
+      {
+        "id": 15994748857,
+        "name": "final-chat01-e01-live-uhd",
+        "run": 47666546565,
+        "source": "c2154c33b340c8a82c5fe71399317066931ee84e",
+        "zipSha256": "ee333afe2d85d359955a0938b3206e2df7a5ced1f6efbe63268123736ce7f19a",
+        "expires": "2026-12-20T15:24:51Z"
+      },
+      {
+        "id": 15994443691,
+        "name": "final-chat01-e01-live-compact",
+        "run": 47666546565,
+        "source": "c2154c33b340c8a82c5fe71399317066931ee84e",
+        "zipSha256": "3d2e7cc26b456df34d93f2f7d1d33271d8a7a761cf877eb0570d24926c2ee779",
+        "expires": "2026-12-20T15:24:50Z"
+      },
+      {
+        "id": 15994289442,
+        "name": "final-chat01-e01-live-phone",
+        "run": 47666546565,
+        "source": "c2154c33b340c8a82c5fe71399317066931ee84e",
+        "zipSha256": "995ed732c1e75fd4697ef4fa35c3aa2fca2d5073ead062e483ffe35bc3713d56",
+        "expires": "2026-12-20T15:25:05Z"
+      },
+      {
+        "id": 15994084840,
+        "name": "final-chat01-e01-live-desktop",
+        "run": 47666546565,
+        "source": "c2154c33b340c8a82c5fe71399317066931ee84e",
+        "zipSha256": "3148feacabb31df0247187d05fe9708c930ea243f4f4088ddecfa177c932637a",
+        "expires": "2026-12-20T15:24:55Z"
+      },
+      {
+        "id": 15995405645,
+        "name": "final-chat01-e01-live-r3-desktop",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "4d0c154df6cdd830f8d07527ad227373e293bc9f239e5edaed7b65b92210dabc",
+        "expires": "2026-12-20T15:24:22Z"
+      },
+      {
+        "id": 15995306111,
+        "name": "final-chat01-e01-story-r3-large",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "84484a558ee754d8c94e34a889ad0d0afa35bc243b2efd8ccea30dc56c1d5535",
+        "expires": "2026-12-20T15:24:43Z"
+      },
+      {
+        "id": 15995166777,
+        "name": "final-chat01-e01-live-r3-large",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "4c7a5667f9752579cd48511bcb6a143f12ca4ed3a62c2af1f5b3bfe13da5b911",
+        "expires": "2026-12-20T15:24:36Z"
+      },
+      {
+        "id": 15995156078,
+        "name": "final-chat01-e01-story-r3-compact",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "8e39c0ba1ce0cc5e8e3a74b33b798840a82b0e2dab5d58f4f20a591107516814",
+        "expires": "2026-12-20T15:24:26Z"
+      },
+      {
+        "id": 15994927226,
+        "name": "final-chat01-e01-live-r3-phone",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "6b40d96df21a7e438969a01424348da9c1797f31fc74eee2c18088b721fc78fd",
+        "expires": "2026-12-20T15:24:43Z"
+      },
+      {
+        "id": 15994917166,
+        "name": "final-chat01-e01-story-r3-mid",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "4668d88214708d2518131e78b88bb35591eb5befb4cbbcbe31883e78f63e96f8",
+        "expires": "2026-12-20T15:24:18Z"
+      },
+      {
+        "id": 15994866689,
+        "name": "final-chat01-e01-story-r3-desktop",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "91254fe1c60371decc40b8888bcf21caf96e5110048dbaca166dcf1ab0974fb2",
+        "expires": "2026-12-20T15:24:25Z"
+      },
+      {
+        "id": 15994732711,
+        "name": "final-chat01-e01-story-r3-phone",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "c8e6dbf583595f4a922307deaabe7d172f231e541014efe78811afed0a689b6d",
+        "expires": "2026-12-20T15:24:27Z"
+      },
+      {
+        "id": 15994708694,
+        "name": "final-chat01-e01-live-r3-mid",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "a46c82bc1f9f87ec0bb2c1b7576e78a0d0bdc293c3b3911aa73898a9f59608c9",
+        "expires": "2026-12-20T15:24:11Z"
+      },
+      {
+        "id": 15994629381,
+        "name": "final-chat01-e01-offline-r3",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "c88d2090b9e0f111eabe4590a2ece38ca31de4f38dac123a5ea70886f8e5f7a7",
+        "expires": "2026-12-20T15:25:17Z"
+      },
+      {
+        "id": 15994447635,
+        "name": "final-chat01-e01-live-r3-compact",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "b216a57f79758a5881b0001fc5e85109f580034db2978e63292c9132f8cec173",
+        "expires": "2026-12-20T15:24:23Z"
+      },
+      {
+        "id": 15994153321,
+        "name": "final-chat01-e01-live-r3-uhd",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "2ce8f1c93b6b5bca945c939b31b07e05cfca1e720ad2414585a330ff0939c4b9",
+        "expires": "2026-12-20T15:24:38Z"
+      },
+      {
+        "id": 15993804307,
+        "name": "final-chat01-e01-story-r3-uhd",
+        "run": 47666649848,
+        "source": "4a89c286828c01821f912eb45b0234d6266e7245",
+        "zipSha256": "e6b8a8dbfc7a113338ab3f64e1b37129d80f7f7e94e54b120b4e4904a82005ea",
+        "expires": "2026-12-20T15:24:34Z"
+      },
+      {
+        "id": 15995446764,
+        "name": "final-chat01-e01-complement-desktop",
+        "run": 47667298347,
+        "source": "b859cc5893c1ff7e52ff5fb9ecf35901ff142fdd",
+        "zipSha256": "2d2eb5b27714a61f0d279793fd603416216a8028f43bc96fd0167b77ee257b6b",
+        "expires": "2026-12-20T15:30:44Z"
+      },
+      {
+        "id": 15995212812,
+        "name": "final-chat01-e01-complement-large",
+        "run": 47667298347,
+        "source": "b859cc5893c1ff7e52ff5fb9ecf35901ff142fdd",
+        "zipSha256": "a409d4c9eebd382de856fa7b76624b148eb20f3b66365ef4db909c8fe6d0fd7f",
+        "expires": "2026-12-20T15:30:53Z"
+      },
+      {
+        "id": 15995187029,
+        "name": "final-chat01-e01-complement-uhd",
+        "run": 47667298347,
+        "source": "b859cc5893c1ff7e52ff5fb9ecf35901ff142fdd",
+        "zipSha256": "80db9ad92ca5c4f8bb3d2deafabf429bb17474cc0ef57f086292825fa082f7cf",
+        "expires": "2026-12-20T15:31:06Z"
+      },
+      {
+        "id": 15994788373,
+        "name": "final-chat01-e01-complement-mid",
+        "run": 47667298347,
+        "source": "b859cc5893c1ff7e52ff5fb9ecf35901ff142fdd",
+        "zipSha256": "f1249faea2c718d416273f6023a299731f164072cedabc52d7eb6c6fa01fa280",
+        "expires": "2026-12-20T15:31:03Z"
+      },
+      {
+        "id": 15994702790,
+        "name": "final-chat01-e01-interactions-r3-layers",
+        "run": 47667298347,
+        "source": "b859cc5893c1ff7e52ff5fb9ecf35901ff142fdd",
+        "zipSha256": "33fc5aaa954dda4afe510624507061562af6e5d2c04b67aa7e68448cb8e75f3a",
+        "expires": "2026-12-20T15:30:53Z"
+      },
+      {
+        "id": 15994673053,
+        "name": "final-chat01-e01-interactions-r3-camera-phone",
+        "run": 47667298347,
+        "source": "b859cc5893c1ff7e52ff5fb9ecf35901ff142fdd",
+        "zipSha256": "b1eb52d1d95af9792022326e2ffb7590d47c7950db29e173352bff3f35c2993e",
+        "expires": "2026-12-20T15:31:06Z"
+      },
+      {
+        "id": 15994234020,
+        "name": "final-chat01-e01-complement-compact",
+        "run": 47667298347,
+        "source": "b859cc5893c1ff7e52ff5fb9ecf35901ff142fdd",
+        "zipSha256": "45e2134efe8e2e88e7d7600d2d8130a5aa1f8e6e79ded0a95ec570500ae71f84",
+        "expires": "2026-12-20T15:30:43Z"
+      }
+    ],
+    "verifiedReportPNG": 510,
+    "verification": "All 24 report/build archives downloaded and checked ZIP CRC and official SHA-256; every report PNG hash independently matched. Dist artifact metadata and provenance tree digest, dist ZIP not independently downloaded at this final stage. 510 PNG includes repeated representative captures, not 510 presets."
+  },
+  "presets": [
+    {
+      "id": "equal-same-sign-charges",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    },
+    {
+      "id": "uniform-three-point-trisection",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    },
+    {
+      "id": "deflection-capacitor-tube",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    },
+    {
+      "id": "uniform-reordered-potential",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    },
+    {
+      "id": "uniform-equal-potential",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    },
+    {
+      "id": "deflection-plate-contact",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    },
+    {
+      "id": "deflection-negative-charge",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    },
+    {
+      "id": "deflection-neutral",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR_EQUIVALENT",
+      "F": "PASS",
+      "G": "PASS_CURRENT_FILE_URI",
+      "status": "STRICT_CLOUD_MODEL_REVIEW_PASS"
+    }
+  ],
+  "notClaimed": [
+    "Physical hardware, printer, projector, full video frame coverage, all possible parameter/custom Story combinations, all readouts simultaneously visible without scrolling, global integration or release."
+  ]
+}
