@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "mission": "PhysForge V4 unified final mission 2026-12-07 / P04",
+  "scope": {
+    "models": {
+      "comp-chaos-normal-coriolis": [
+        "chaos-double-pendulum",
+        "coupled-normal-modes-beat",
+        "coriolis-rotating-disk"
+      ],
+      "comp-relativity-quantum-tunneling": [
+        "tdse-sub-barrier-tunneling",
+        "tdse-double-barrier-resonance",
+        "minkowski-lorentz-twins"
+      ]
+    },
+    "count": 6
+  },
+  "branch": "cloud/v4-final-dot-luna01",
+  "baseCommit": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "productCandidateCommit": "cf761a43bee1386a3fad4776c4ebad4903ff4070",
+  "productSourceBaseline": "8852a3bf0095e6b59c8e0e036f1107c37e8c083c",
+  "sourceFiles": [
+    "simulations/comp-chaos-normal-coriolis/geometry.ts",
+    "simulations/comp-relativity-quantum-tunneling/geometry.ts"
+  ],
+  "testFiles": [
+    "simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts",
+    "simulations/comp-relativity-quantum-tunneling/q04-glyph-layout.test.ts"
+  ],
+  "sourceChanges": [
+    "C02: moved the double-pendulum Poincare heading to the actual plot center; separated the model title/legend, plot labels/count, and diagnostics; increased row spacing for normal-mode energy/frequency; moved the Coriolis summary below both live radius labels and extended bounds for the label glyphs.",
+    "C03: separated the TDSE density/amplitude display lanes and their independent scale labels, moved the potential scale to the right edge, and moved x ticks/axis caption away from the lower-left y-scale labels; reflowed compact headers/readouts and Minkowski event/proper-time rows, separated ct/ct-prime tags, and moved the twin endpoint B tag away from the ct-axis label.",
+    "No engine, preset, formula, shared renderer, Stage host, ledger, or physics package was changed."
+  ],
+  "codeCommits": [
+    "cde812911c6b9d8440a2e010e70b0887f64e555d",
+    "6224dfd18b9b44b377a83a023954f2d2dd4f6aeb",
+    "f1913ea683b0114b2c1f7fe8eccc94e7e29a3adb",
+    "c3c44f1159ffe95000891aec51154c46f0dee0e7",
+    "8b4ecf45e568c1fb97b4d63a518d0ed9a7a451e4",
+    "cf761a43bee1386a3fad4776c4ebad4903ff4070"
+  ],
+  "baselineRedEvidence": {
+    "workflowRun": "47688482781",
+    "builtProductSource": "8852a3bf0095e6b59c8e0e036f1107c37e8c083c",
+    "buildDistSha256": "566a5ff3b8e62aba2b2098ba6fadf2177e472e300910db96db14c7b9ba34b587",
+    "entryGzipBytes": 337768,
+    "phoneArtifactIds": {
+      "R02": "16004272401",
+      "R03": "16003503101"
+    },
+    "nativeArtifactIdsHistoricalSourceOnly": {
+      "R02": "16000208174",
+      "R03": "15999557737"
+    },
+    "readback": {
+      "checkedPng": 36,
+      "flaggedPng": 28,
+      "actualGlyphPairs": 152,
+      "modelRows": 6,
+      "strictlySigned": 0
+    },
+    "details": [
+      "R02 double pendulum: 38 glyph-pair findings; incorrect full-viewbox center for the Poincare heading, collisions with the dynamic theta-2 label/omega-2 heading, plot axis labels/count, and lower diagnostics.",
+      "R02 normal modes: two story captures had energy-row collisions.",
+      "R02 Coriolis: four story captures had two live r=0 labels colliding with the footer.",
+      "R03 single-barrier TDSE: 36 glyph-pair findings; title/subtitle/density-caption pile-up, axis tick collisions, and crowded independent y-scale annotations.",
+      "R03 double-barrier TDSE: 30 glyph-pair findings with the corresponding same-family axis/header problems.",
+      "R03 Minkowski: 42 glyph-pair findings across axis headings, ct/ct-prime tags, event/invariant rows, proper-time rows, and B/ct endpoint labels.",
+      "All six old-source browser rows were HOLD_OBSERVED for actual glyph pairs. Their visual red is preserved; this receipt does not replace it."
+    ]
+  },
+  "reusedPhysicalEvidence": {
+    "status": "REUSED_ONLY_WHERE_DEPENDENCY_UNCHANGED",
+    "source": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "run": "47075610061",
+    "artifact": "15704227645",
+    "secondRun": "47076053013",
+    "secondArtifact": "15702699332",
+    "observations": [
+      "Double-pendulum Poincare crossings at about 7.529 s, 15.029 s, and 30.021 s (1, 4, and 13 crossings in the reported samples).",
+      "Normal-mode beat period 3.679 s against exact 3.678240746 s.",
+      "Coriolis full coordinate-rotation period 5.2458 s.",
+      "TDSE representative interaction/separation observations near 8 s/18 s; the double barrier still retained about 0.142 middle-region occupation at 18 s, so no asymptotic R/T claim is made.",
+      "Minkowski is static analytic and must be recovered by parameter-change/restore checks, not by inventing a dynamic clock."
+    ],
+    "qualification": "Historical A/D evidence may be considered for the unchanged engine/preset/event dependencies; it is not a new post-geometry run and does not sign the strict row."
+  },
+  "tests": [
+    {
+      "file": "simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts",
+      "status": "AUTHORED_NOT_RUN",
+      "intent": "Guard compact C02 label lane separation and model bounds."
+    },
+    {
+      "file": "simulations/comp-relativity-quantum-tunneling/q04-glyph-layout.test.ts",
+      "status": "AUTHORED_NOT_RUN",
+      "intent": "Guard compact C03 title/axis/readout spacing and bounds."
+    }
+  ],
+  "gates": {
+    "A": "PASS_REUSED_FOR_UNCHANGED_PHYSICS_DEPENDENCIES_ONLY",
+    "B": "HOLD_OLD_VISUAL_GLYPH_COLLISIONS; CURRENT_SOURCE_REVIEW_NOT_RUN",
+    "C": "NOT_RUN_AFTER_GEOMETRY_CHANGES",
+    "D": "PASS_REUSED_ONLY_FOR_HISTORICAL_PHYSICAL_EVENTS; CURRENT_BROWSER_REPLAY_NOT_RUN; MINKOWSKI_STATIC_RESTORE_PENDING",
+    "E": "HOLD_CURRENT_SOURCE_NATIVE_EXPORT/LATE_STATE_REVIEW_PENDING; OLD NATIVE CAPTURES WERE EARLY",
+    "F": "NOT_RUN_AFTER_GEOMETRY_CHANGES",
+    "G": "HOLD_CURRENT_SOURCE_OFFLINE_REPLAY_PENDING"
+  },
+  "strictAcceptance": {
+    "status": "NOT_SIGNED",
+    "strictPasses": 0,
+    "rows": 6,
+    "reason": "Only source/test candidates exist in this receipt; the six old rows remain red. No current-source combined browser/native/offline recheck has been executed."
+  },
+  "actionsNotTaken": [
+    "No Actions run was triggered by this worker.",
+    "No private runner/build, local MCP/device, Stage/shared renderer, chat02 branch, qualification ledger, main merge, deploy, or release was touched."
+  ],
+  "blocker": "Awaiting root's authorized combined exact-source public-runner recheck and real screenshot/native/offline evidence; then update this receipt with actual run/artifact IDs and only close gates supported by evidence."
+}
