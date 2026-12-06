@@ -1,4 +1,5 @@
 name: Q05 fixed final-batch exact-source audit
+# Q05 direct tests resolve sparse stock presets through the registered plugin schema.
 on:
   push:
     branches: ['assist/v4-final-20261206-q05']
