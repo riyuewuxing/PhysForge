@@ -1,0 +1,65 @@
+name: V4 final chat02 P04 chaos and quantum relativity closure
+on:
+  push:
+    branches: ['cloud/v4-final-chat02']
+    paths: ['.github/workflows/v4-final-chat02-session02-p04.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  visual:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [r02, r03]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat02-session02-c02-phone-dist
+          path: apps/web/dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47687329878
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check docs/final-parallel/chat02/session02-p04.mjs
+          node docs/final-parallel/chat02/session02-p04.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat02-session02-p04-${{ matrix.mode }}
+          path: |
+            artifacts/chat02-session02-p04-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+
+
+# Only P04 actual interaction and dynamic/story gaps on exact existing dist.
