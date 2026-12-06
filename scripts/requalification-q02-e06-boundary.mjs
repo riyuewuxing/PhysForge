@@ -28,7 +28,7 @@ try{
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url());});
   await page.goto(origin+'/PhysForge/?model='+model,{waitUntil:'networkidle'});
-  await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model);
+  await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,model);
   const canvas=page.getByTestId('simulation-canvas'),play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
   const read=()=>canvas.evaluate(e=>JSON.parse(e.dataset.eddyRendered||'null'));
   const syncPaused=async()=>{
