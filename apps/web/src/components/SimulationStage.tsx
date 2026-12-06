@@ -149,7 +149,7 @@ import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonan
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { halfLifeRail, halfLifePortrait } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
-import { fitE01DeflectionDiagram, fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
+import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
@@ -986,10 +986,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
     const q02Lane=()=>{const v=viewportRef.current;return latestRef.current.presentationMode&&v.width<=500?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();};
-    // The direct E01 tube has a finite apparatus, unlike its open field curves.
-    // Refit only that mode in the real uncovered lane; authored Story/manual
-    // views and the historical dipole presentation keep their own camera.
-    const electroTubeDirect=p.meta.id==='em-electrostatic-field'&&pm.mode==='deflection-tube'&&
+    // The direct tube and exact equal-charge phone workbench have finite
+    // critical teaching anchors. Keep authored Story/manual and the signed
+    // opposite-charge scene on their established independent cameras.
+    const electroEqualPhone=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
+      viewportRef.current.width<=500&&!latestRef.current.presentationMode&&
+      pm.q1MicroC===3&&pm.q2MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&
+      pm.testChargeRatio===-.4&&pm.v0x===2&&pm.v0y===-.3&&pm.startY===1;
+    const electroTubeDirect=p.meta.id==='em-electrostatic-field'&&(pm.mode==='deflection-tube'||electroEqualPhone)&&
       !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
       !showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     const priorTubeFit=electroTubeFitRef.current;
@@ -1006,10 +1010,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const tool=canvas.ownerDocument.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
       if(tool&&tool.width>0&&tool.height>0)os.push({role:'dock',rect:{left:tool.left-box.left,right:tool.right-box.left,top:tool.top-box.top,bottom:tool.bottom-box.top}});
       const safe=v.width<=500?measuredInductionPortraitLane(v.width,v.height,os):measuredDiagramLane(v.width,v.height,os);
-      const key=JSON.stringify([v.width,v.height,cur.resetNonce,cur.presentationMode,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
+      const key=JSON.stringify([pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
       const old=electroTubeFitRef.current;
       if(old?.key!==key){
-        const fit=fitE01DeflectionDiagram(v,safe);
+        const fit=electroEqualPhone?fitE01EqualStockPhone(v,safe):fitE01DeflectionDiagram(v,safe);
         if(fit){
           electroTubeFitRef.current={key,original:old?.original??cameraRef.current,applied:fit.camera,zoomBase:old?.zoomBase??baseScaleRef.current};
           cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;

@@ -18,6 +18,16 @@ export function fitE01DeflectionDiagram(viewport:Viewport,safe:Parameters<typeof
     {x:0,y:-1,leftPx:-42,rightPx:42,topPx:-4,bottomPx:32}
   ],safe);
 }
+// The exact equal-positive stock's initial trial particle starts at x=-2.2.
+// The open field curves need not fit entirely, but the sources, initial
+// particle and nearby teaching region must fit the real phone lane.
+export function fitE01EqualStockPhone(viewport:Viewport,safe:Parameters<typeof fitAtomicCamera>[3]){
+  if(viewport.width>500||safe.right-safe.left<180||safe.bottom-safe.top<145)return null;
+  return fitAtomicCamera({...viewport,scale:.85},{minX:-2.35,maxX:2.35,minY:-1.65,maxY:1.65},[
+    {x:-2.2,y:1,leftPx:-8,rightPx:8,topPx:-8,bottomPx:8},
+    ...[-1.2,1.2].map(x=>({x,y:0,leftPx:-42,rightPx:42,topPx:-28,bottomPx:28}))
+  ],safe);
+}
 const F01_TEACHING_BOUNDS={minX:-2.38,maxX:2.38,minY:-1.50,maxY:1.59};
 
 /** Bounds of the teaching diagram, not a restriction on a teacher's manual view.

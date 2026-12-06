@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {fitE01DeflectionDiagram} from './presentationCamera.js';
+import {fitE01DeflectionDiagram,fitE01EqualStockPhone} from './presentationCamera.js';
 import {worldToScreen,screenToWorld} from './ViewportController.js';
 describe('E01 finite deflection apparatus fit',()=>{
  it.each([[390,459,14,376,14,445],[342,756,12,330,12,560],[1024,440,24,700,24,390],[1920,920,24,1500,90,850]])('fits actual apparatus and fixed label bands %s x %s',(width,height,left,right,top,bottom)=>{
@@ -20,5 +20,29 @@ describe('E01 finite deflection apparatus fit',()=>{
  const v={width:390,height:459,dpr:1,scale:.82,offsetX:0,offsetY:0};
  expect(fitE01DeflectionDiagram(v,{left:14,right:155,top:14,bottom:445})).toBeNull();
  expect(fitE01DeflectionDiagram(v,{left:14,right:376,top:14,bottom:90})).toBeNull();
+ });
+});
+
+describe('E01 exact equal-positive stock phone fit',()=>{
+ it('keeps the actual initial trial point and both sources in the uncovered lane',()=>{
+  const v={width:342,height:756,dpr:2,scale:.85,offsetX:-13.68,offsetY:-75.6};
+  const safe={left:12,right:330,top:12,bottom:520};
+  expect(worldToScreen(-2.2,1,v).x).toBeLessThan(0);
+  const fit=fitE01EqualStockPhone(v,safe)!;expect(fit).not.toBeNull();
+  for(const [x,y] of [[-2.2,1],[-1.2,0],[1.2,0]] as const){
+    const q=worldToScreen(x,y,fit.camera);
+    expect(q.x).toBeGreaterThanOrEqual(safe.left+7);
+    expect(q.x).toBeLessThanOrEqual(safe.right-7);
+    expect(q.y).toBeGreaterThanOrEqual(safe.top+7);
+    expect(q.y).toBeLessThanOrEqual(safe.bottom-7);
+    expect(screenToWorld(q.x,q.y,fit.camera).x).toBeCloseTo(x,9);
+  }
+  expect(worldToScreen(1.2,0,fit.camera).x-worldToScreen(-1.2,0,fit.camera).x).toBeGreaterThan(130);
+  expect(v.offsetX).toBe(-13.68);
+ });
+ it('does not invent usable space or take ownership of wide cameras',()=>{
+  const v={width:342,height:756,dpr:2,scale:.85,offsetX:0,offsetY:0},safe={left:12,right:330,top:12,bottom:520};
+  expect(fitE01EqualStockPhone({...v,width:1024},safe)).toBeNull();
+  expect(fitE01EqualStockPhone(v,{...safe,right:150})).toBeNull();
  });
 });
