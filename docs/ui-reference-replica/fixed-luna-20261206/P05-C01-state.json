@@ -4,9 +4,9 @@
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:17:11Z",
+  "updated_at_utc": "2026-12-06T04:20:19Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "d6ff84427aa2e1954609b50bde1f14f119a58435",
+  "latest_product_sha": "30ba219ea60d68aca48c784b966a765da8b39ad8",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -86,6 +86,21 @@
       "observed_viewport_bug": "Phone race local clipping only; fix will reduce symmetric center magnitude slightly from 1.38 to 1.35",
       "shared_hold": "Phone presentation title 335px > 134px available on phone sphere row; Sol-owned shared host",
       "stop_status": "not complete"
+    },
+    {
+      "kind": "exact_source_inward_lane_spacing_phone_bounds_recheck",
+      "run": 47607485391,
+      "source_sha": "30ba219ea60d68aca48c784b966a765da8b39ad8",
+      "artifact_id": 15969314910,
+      "artifact_zip_sha256": "b8588d74eda5edc2c3e83b69f877f2ffb1bbcf3bf63553b0bdf7288245c32541",
+      "targeted_tests": "2 files, all passed",
+      "web_typecheck": "PASS",
+      "build": "PASS with VITE_BASE_PATH=/PhysForge/",
+      "motion": "3/3 direct stocks and sampled-state analytic oracles PASS",
+      "views": "8/9 rows PASS; phone race text collisions remain cleared, two left-lane a/μ labels 1.21 CSS px beyond canvas",
+      "observed_viewport_bug": "Phone race left label clipping only; next correction retains track centers ±1.35 and shifts label cards inward 0.04 world units in each lane",
+      "shared_hold": "Phone presentation title 335px > 134px available on phone sphere row; Sol-owned shared host",
+      "stop_status": "not complete"
     }
   ],
   "completed": [
@@ -95,15 +110,16 @@
     "Corrected the test formatter expectation; second public runner passed 26/26 targeted tests, Web typecheck, full build and the three authorized offline exports.",
     "Third exact-source run passed all targeted tests, typecheck and Pages-base build; all three direct C01 stocks passed workbench/direct/motion oracles, with an observed cropped explanatory race note on 390×844.",
     "Fourth exact-source public run passed targeted tests, typecheck, Pages-base build, CJK font check, three scoped exports, and all three direct/motion oracles; browser glyph-box readback found a phone-only overlap in race rows, so the task remains open.",
-    "Fifth exact-source public run confirmed that the vertical gaps and inter-lane label separation cleared the earlier phone collision set; it surfaced a bounded 2.46px left-canvas overflow on two μ/a labels, so spacing is being adjusted slightly inward."
+    "Fifth exact-source public run confirmed that the vertical gaps and inter-lane label separation cleared the earlier phone collision set; it surfaced a bounded 2.46px left-canvas overflow on two μ/a labels, so spacing is being adjusted slightly inward.",
+    "Sixth exact-source public run cleared all phone race text overlaps and reduced the measured canvas overflow from 2.46px to 1.21px; remaining correction is a small symmetric inward text-card inset, not track or physics geometry."
   ],
   "remaining": [
-    "Tune symmetric lane centers from ±1.38 to ±1.35; preserve increased vertical rows, equal rail length/slope, common schematic body radius, and actual physics.",
-    "Run exact-source tests, typecheck, public build, only three C01 routes and true offline exports; verify phone text is inside bounds, lane labels remain non-overlapping, plus pause/step/reset, SVG and continuous motion.",
-    "Keep phone presentation-title truncation as a Sol-owned shared-shell HOLD; no shared-shell change.",
-    "Do not claim strict signoff; accurately record any residual C01 issue."
+    "Keep race track centers ±1.35 and inset the four text rows symmetrically by 0.04 world units toward the shared center gap; physics, rails, common scale, and motion remain unchanged.",
+    "Run exact-source targeted tests, typecheck, public build, only three C01 routes, continuous animation/direct oracles, and true file:// offline checks; require no glyph boxes outside/overlapping before stopping.",
+    "Retain separate Sol-owned phone presentation-title HOLD; do not modify the shared host.",
+    "Do not claim strict acceptance or broad scope; truthful RUNNING/STOPPED state only."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Move the lane centers slightly inward by 0.03 world units to clear the phone canvas edge while preserving more than 24 CSS px between adjacent a/μ readouts, then rerun the scoped exact-source suite."
+  "next_action": "Inset the four race text rows by 0.04 world units toward the center gap without moving tracks, then run one final exact-source scoped verification and inspect retained artifacts."
 }
