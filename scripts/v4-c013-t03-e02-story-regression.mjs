@@ -116,6 +116,8 @@ try{
      await settle(page);assert.deepEqual((await read(page)).s,expected[option.id]);assert.ok((await page.getByTestId('story-caption').textContent())?.trim());
      try{await capture(page,row,theme+'-beat-'+i+'-'+option.id,cfg,true)}catch(e){row.errors.push(option.id+' '+theme+' '+String(e.message))}
     }
+   // Finish automatic coverage in both themes before manually taking ownership.
+   if(theme==='projector'){
    // An actual manual wheel in the sixth-new-beat range must revoke fit ownership.
    const before=await read(page),box=await page.getByTestId('simulation-canvas').boundingBox();
    await page.mouse.move(box.x+box.width*.34,box.y+box.height*.52);await page.mouse.wheel(0,95);await settle(page);
@@ -124,6 +126,8 @@ try{
    await beats.first().click();await page.waitForFunction(s=>JSON.stringify(window.__capPaint?.()?.s)===JSON.stringify(s),expected[options[0].id]);await settle(page);
    const neighbor=await read(page);assert.equal(neighbor.v.stockStory,false);assert.equal(neighbor.v.automatic,false);
    (row.manual??=[]).push({theme,before:before.v,manual:manual.v,neighbor:neighbor.v,samePhysicalState:true});
+   }else{await beats.first().click();await page.waitForFunction(s=>JSON.stringify(window.__capPaint?.()?.s)===JSON.stringify(s),expected[options[0].id]);await settle(page);assert.equal((await read(page)).v.stockStory,true);}
+
    await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();row.returned=true;await settle(page);
    }
    assert.deepEqual(row.errors,[],'one or more actual Story visuals held');
