@@ -1,0 +1,66 @@
+name: V4 C012 T03 E02 exact-build analytic timeline and standalone regression
+on:
+  push:
+    branches: ['cloud/v4-c012-t03-e02-native']
+    paths: ['.github/workflows/v4-c012-t03-e02-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [events, offline]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c012-t03-e02-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47629842685
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          test "$(node -p "require('./apps/web/dist/t02-build-provenance.json').source")" = 'b362cdf3e272d6f33216b005ee18f0029df274ca'
+          if [ "${{ matrix.mode }}" = events ]; then
+            PHYSFORGE_PRODUCT_SHA=b362cdf3e272d6f33216b005ee18f0029df274ca node scripts/requalification-e02-capacitor-events.mjs
+          else
+            node scripts/v4-c011-t01-integrated-e02.mjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c012-t03-e02-native-${{ matrix.mode }}
+          path: |
+            artifacts/requalification-e02-capacitor-events/
+            artifacts/v4-fixed-p01-e02/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
