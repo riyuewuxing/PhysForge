@@ -1,0 +1,26 @@
+{
+  "session": "chat02/session02",
+  "turn": 1,
+  "status": "RUNNING",
+  "startHead": "e6f83bea6cdbff074c1425550a1d87020ba61e9e",
+  "verifiedProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+  "publicRepoVerified": true,
+  "assigned": 41,
+  "strict": 0,
+  "priority": "P01",
+  "sourceComparison": "14 descendant commits after product; only workflow, audit script and docs changes",
+  "parallelObservation": {
+    "chat01": "d04ef22cba05987e86a9b6005b6b392232b9a009",
+    "reportedStrict": 34,
+    "runningState": "UNKNOWN; branch receipt not proof of agent stop"
+  },
+  "priorClock": {
+    "run": 47680254131,
+    "scope": "12/12 prior clock; not rerun"
+  },
+  "actualReview": [
+    "15998602846: photoelectric-sodium-violet projector-classroom original; tube, photon, electron, cutoff and I-U/energy graphs visible; live readout panel bottom needs scroll/overflow verification before B",
+    "15998353844: photoelectric-sodium-violet projector-workbench original; tube, threshold plot, sample and reference curve visible"
+  ],
+  "next": "Reuse archive evidence, target missing boundary controls on exact current dist, bind individual A-G. No cross-line writes, no private CI, no local MCP."
+}
