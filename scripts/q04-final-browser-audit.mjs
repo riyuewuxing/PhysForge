@@ -78,6 +78,18 @@ try{
   await page.screenshot({path:path.join(UI,'Q04_B5_harmonic_running.png')});
   const b5=await auditB5Ode(page,serverResult.origin);
   online.b5={harmonicInitial:h0,harmonicPaused:h1,focused:b5,presets:B5_IDS};
+  // The Lagrangian preset is driven, so verify real browser-time advance and
+  // finite state rather than demanding conservation of an unforced Hamiltonian.
+  await selectPreset(page,'lagrangian-driven-pendulum',true);
+  await page.waitForFunction(()=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.odeRendered||'null');return s?.template==='lagrangian-pendulum'&&s.t===0;});
+  const drivenInitial=await readOde();
+  await play.click();
+  await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.odeRendered||'null')?.t>=.6,null,{timeout:12000});
+  await play.click();
+  const drivenPaused=await readOde();
+  assert.ok(drivenPaused.t>=.6&&Number.isFinite(drivenPaused.theta)&&Number.isFinite(drivenPaused.omega)&&Number.isFinite(drivenPaused.energy),'Q04 B5 driven pendulum actual browser state');
+  await page.screenshot({path:path.join(UI,'Q04_B5_pendulum_running.png')});
+  online.b5.drivenPendulum={initial:drivenInitial,paused:drivenPaused};
   const b5SvgLabels={
     'harmonic-undamped':['x (m)','v (m/s)'],
     'nonlinear-duffing-expr':['x (m)','v (m/s)'],
@@ -124,6 +136,7 @@ try{
       frames.push({preset:id,mode:rendered.mode,t:rendered.t,bounds:rendered.bounds,file});
     }
     online.f11={status:'HOLD_MODEL_LOCAL_FORMULA_OVERFLOW',failure:message,overflow,presets:F11_IDS,onlineInitialFrames:frames,finiteTimeIsNotDivergence:true};
+    console.log('Q04_F11_AUDIT_HOLD '+JSON.stringify({failure:message,overflow}));
   }
 
   // Reuse the full classroom T02 browser oracle for all seven allowed presets.
