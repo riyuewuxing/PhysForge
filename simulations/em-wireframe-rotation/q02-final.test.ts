@@ -33,10 +33,11 @@ function independentSquare(y:number,p:ReturnType<typeof preset>){
   return {flux:p.magneticB*L*area,gradient:L*(field(top)-field(bottom))};
 }
 function independentCircleFlux(y:number,p:ReturnType<typeof preset>){
-  const r=p.loopSizeL/2,lo=Math.max(y-r,-2*p.zoneHeightH),hi=Math.min(y+r,0);
-  if(hi<=lo)return 0;
-  const n=4096,h=(hi-lo)/n;
-  const density=(worldY:number)=>p.magneticB*(1-worldY/(2*p.zoneHeightH))*2*Math.sqrt(Math.max(0,r*r-(worldY-y)**2));
+  const r=p.loopSizeL/2,loY=Math.max(y-r,-2*p.zoneHeightH),hiY=Math.min(y+r,0);
+  if(hiY<=loY)return 0;
+  // Integrate after y_world=y+r sin(theta), making the circular chord density smooth at both ends.
+  const lo=Math.asin((loY-y)/r),hi=Math.asin((hiY-y)/r),n=256,h=(hi-lo)/n;
+  const density=(theta:number)=>2*r*r*Math.cos(theta)**2*p.magneticB*(1-(y+r*Math.sin(theta))/(2*p.zoneHeightH));
   let sum=density(lo)+density(hi);
   for(let i=1;i<n;i++)sum+=(i%2?4:2)*density(lo+h*i);
   return sum*h/3;
