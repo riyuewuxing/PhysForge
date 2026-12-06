@@ -248,9 +248,13 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
       const e=evalVortexField(s.px,s.py,R,p.bDotRate),mag=Math.hypot(e.Ex,e.Ey);
       if(mag>0)arrow(s.px,s.py,s.px+.34*R*e.Ex/mag,s.py+.34*R*e.Ey/mag,gold);
       // Keep the exact local value in a dedicated band outside the magnetic rings.
-      const readoutY=follow?s.py+.45*R:Math.min(-2.38*R,s.py-.90*R);
+      // Neutral particles follow a straight line. Once the camera follows them,
+      // their history lies behind the particle, not in the forward readout lane.
+      // Keep both full captions ahead of that trail (world y is up).
+      const followSide=follow&&p.particleChargeRatio===0&&s.vy<0?-1:1;
+      const readoutY=follow?s.py+followSide*.50*R:Math.min(-2.38*R,s.py-.90*R);
       label('particle',follow?s.px:0,readoutY,'粒子处 |E|='+mag.toFixed(3)+' V/m · '+(s.particleInCore?'柱内':'柱外'),green);
-      if(follow)label('follow',s.px,s.py+R,p.bDotRate===0?'磁区在视窗外，局部 B=E=0':'磁区在视窗外，B局部=0，感生电场仍存在',muted);
+      if(follow)label('follow',s.px,s.py+followSide*R,p.bDotRate===0?'磁区在视窗外，局部 B=E=0':'磁区在视窗外，B局部=0，感生电场仍存在',muted);
       if(s.boundaryAmbiguous)label('ambiguous',s.px,s.py-.24*R,'理想突变边界切向不适定 · 暂停',rose);
     }
     resolveAndDrawLabels(ctx,labels,v.width,v.height,v.hostLabelObstacles??[]);ctx.restore();
