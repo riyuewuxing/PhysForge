@@ -1,4 +1,4 @@
-name: V4 Dot C01 4K live-state lane R13
+name: V4 Dot S02 pointer and readout R14
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -82,16 +82,14 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node --check docs/final-parallel/chat02/session02-p04-phone.mjs
-          status=0
-          node docs/final-parallel/chat02/session02-p04-phone.mjs c01 uhd || status=1
-          exit "$status"
+          node --check docs/final-parallel/chat02/dot-r14-s02-controls.mjs
+          node docs/final-parallel/chat02/dot-r14-s02-controls.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-r13-c01-live-lane-evidence
+          name: dot-r14-s02-interaction-evidence
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/chat02-session02-p04-phone-c01-uhd/
+            artifacts/dot-r14-s02-interactions/
           if-no-files-found: error
           retention-days: 14

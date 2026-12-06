@@ -3307,8 +3307,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height, contactFbdObstacles);
 
       // V2 画布直操手柄渲染
+      if(p.meta.id==='stse-em-devices-suite')delete canvas.dataset.s02PaintedHandles;
       if (!masked && v2.getControlHandles) {
         const handles = v2.getControlHandles(drawState, pm, vp);
+        if(p.meta.id==='stse-em-devices-suite'){
+          const base=worldToScreen(0,0,vp),up=worldToScreen(0,1,vp);
+          canvas.dataset.s02PaintedHandles=JSON.stringify({width:vp.width,height:vp.height,pixelsPerMeter:Math.abs(up.y-base.y),
+            rows:handles.filter(h=>h.showWhenIdle!==false||h.id===hoveredHandleIdRef.current)
+              .map(h=>({id:h.id,label:h.label,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
+        }
         ctx.save();
         for (const h of handles) {
           const hm=classroomHandleMark(p.meta.id,vp,h.id);

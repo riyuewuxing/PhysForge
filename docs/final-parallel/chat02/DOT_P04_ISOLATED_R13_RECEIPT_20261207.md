@@ -1,0 +1,8 @@
+# R13 C01 measured 4K auto-fit result
+
+Exact source `2d0eca3ec35f5974bae13642fe969cc7dfd22bd6`; [public run 47707622244](https://github.com/riyuewuxing/PhysForge/actions/runs/47707622244); [artifact 16012086579](https://github.com/riyuewuxing/PhysForge/actions/runs/47707622244/artifacts/16012086579); ZIP SHA256 `c13553fe5bbf8a75c8da17b336092379c31dbfef8dee76da4dbcc6871efed907`. CRC and 30 individually referenced original PNG digests verified, no external requests or page errors.
+
+- Five C01 cases × two themes: all 10 actual late classroom originals clear the original velocity-label/dock-or-formula overlaps (R12: 5/10 flagged). Early and workbench routes likewise have no flags; all 30 frames recorded. Main physical field/state glyphs stayed 25/24 CSS px.
+- For focusing, two recorded states reached five exits at 1.862 s and 1.496 s. The projector original was visually checked; the velocity arrows and their tips stay clear of the classroom controls. Time values are actual observations, not substituted exact clock values.
+- Changes are scoped auto-fit for the 4K direct classroom. Old physics, manual camera and authored Story still have separate receipts. Not formal A–G signing.
+- Next R14 focuses on the remaining six S02 instrument controls: real pointer motion starting at the painted B handle, independently predicted readout against the actual committed B, screenshot-confirmed layer hide/show, stock restoration, no scope changes. Only the diagnostic `s02PaintedHandles` metadata comes from the actual painter. No solver or regime changes. The 19-row gap index remains non-authoritative.
