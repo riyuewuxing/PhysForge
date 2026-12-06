@@ -48,7 +48,7 @@ describe('E01 opposite-charge source presentation',()=>{
   });
   it('puts two explicitly positive equal-stock print marks above the true sources',()=>{
     const p=parameters('equal-same-sign-charges'),ir=worksheet(p);
-    const marks=ir.primitives.filter(x=>x.kind==='text'&&x.text==='+3 μC');
+    const marks=ir.primitives.filter(x=>x.kind==='text').filter(x=>x.text==='+3 μC');
     expect(marks.map(x=>[x.x,x.text,x.svgFontSize])).toEqual([[-1.2,'+3 μC',18],[1.2,'+3 μC',18]]);
     // New dedicated worksheet rail is inside the expanded print viewBox,
     // but above every actual field line and contour.
