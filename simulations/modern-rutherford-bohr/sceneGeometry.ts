@@ -98,7 +98,7 @@ export function atomicGeometry(s:RutherfordBohrState,p:RutherfordBohrParams){
     const x=lx+.08+(rx-lx-.16)*(i+.5)/Math.max(1,count),tone=toneFor(q);
     arrow(x,Y(bohrEnergyEv(q.upperN)),x,Y(bohrEnergyEv(q.lowerN)),tone,q.hex);
   });
-  text(-.20,-.85,p.populationMode==='ensemble'?'群体：全部允许的 n 对（不表示强度）':'单原子：一种逐级级联示例');
+  text(-1.30,-1.45,p.populationMode==='ensemble'?'群体：全部允许的 n 对（不表示强度）':'单原子：一种逐级级联示例');
   const sx=.43,sw=1.72,sy=.75,sh=.20;
   text(1.29,1.86,'实际选中谱线 '+count+' 条');
   text(1.29,1.44,'群体上限 '+b.totalCombinationLines+'；单原子最多 '+b.maxSingleAtomLines);
