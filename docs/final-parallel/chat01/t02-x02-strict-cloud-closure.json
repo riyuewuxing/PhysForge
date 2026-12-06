@@ -1,0 +1,309 @@
+{
+  "kind": "PF_V4_FINAL_CHAT01_X02_STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "fixedLedger": "acba4b8fd3f1a577b977931c44519d78164930d4",
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "scope": "Four frozen X02 stock presets; risk-scoped cloud model review, not release or hardware qualification",
+  "presets": [
+    "emf-voltmeter-across-source",
+    "half-bias-rg-bias",
+    "bulb-divider-vs-limit",
+    "caliper-micrometer-drill"
+  ],
+  "product": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+  "strictCount": {
+    "chat01": {
+      "was": 26,
+      "now": 30,
+      "total": 41,
+      "pending": 11
+    },
+    "globalBase": 176,
+    "globalChat01Candidate": 206,
+    "total": 258,
+    "excluded": 1,
+    "globalOfficialLedgerModified": false
+  },
+  "sourceDependency": {
+    "engineBlob": "1d7b2dbbceeea52589ab6e27736857641c92a53b",
+    "presetsBlob": "462b05435d76740bdaefd57370691d208f4de3b9",
+    "historicalProduct": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "r1": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+    "r2Scope": "Only portrait title, <=600 compact label spacing and guarded redundant idle handle labels; native print hierarchy; unchanged physical points and circuit topology. R1 landscape direct/Story evidence remains valid, R2 phone both themes and desktop rechecked."
+  },
+  "dist": {
+    "artifact": 15999507499,
+    "tree": "7981449efab08304112f4297df61d8fef4abd690cb13e2326213f1bd685ffea7",
+    "files": 651,
+    "entryGzipBytes": 336508,
+    "independentTreeHashEqual": true
+  },
+  "gateCoverage": {
+    "A": "Independent formula checks on each actual rendered state: finite internal/meter resistances, EMF intercept and slope, KCL, half deflection resistance, nonlinear lamp characteristic and both endpoint wiring relations, vernier and micrometer quantization. Engine/presets unchanged. Historical actual control artifact15706476857 and risk15925835102 reviewed. Current 143/143 targeted tests incl five new exact print primitive tests.",
+    "B": "48 direct cases each in workbench/classroom and 48 generated Story cases, six sizes dual themes, R1 landscape and R2 repaired portrait. Actual phone double theme and native review; no physical projector claim.",
+    "C": "Actual diagram ink bounding boxes and host masks, actual numeric state and topology, compact labels and separate title reserve, same physical point coordinates. Representative original screenshots reviewed.",
+    "D": "Static measurement outputs, not invented time dynamics: 11 real parameter changes on desktop, independent analytic oracles including lamp endpoints, two actual handle types, and offline step/state checks. No all custom parameter domain claim.",
+    "E": "8 real SVG downloads initial and changed (4 each), actual text bbox inside viewbox, print hierarchy and original SVG preview review; preserved physical primitives; no printer qualification.",
+    "F": "48 Story beats; 8/8 final closed-panel raster layer restores, 2 real pan/zoom/reset checks, 4 real caliper/micrometer pointer drags +2mm, state unaffected by camera and layer. Earlier desktop 4/4 layer and parameter tests.",
+    "G": "24/24 real file:// three viewports dual theme, layer/scope/step/reset/changed parameter tests, no network or page errors, offline initial screenshots reviewed."
+  },
+  "redHistory": [
+    "R1 47677892277 12/14, phone caliper caption clipped and Story title mask overlapped electrical labels. Actual originals retained.",
+    "R2 model guard title reserve 2f66d46, compact label spacing e4e9f68, redundant idle label guard c486e297, native print hierarchy a7b15b9e. R2 47678648398 5/5; final controls47679206266 2/2."
+  ],
+  "verified": {
+    "r1PNG": 205,
+    "r2PNG": 101,
+    "controlsPNG": 14,
+    "r2SVG": 8,
+    "allReportImageHashes": true,
+    "zipCRC": true,
+    "offlineHTMLHash": true,
+    "finalLayerRestores": 8,
+    "finalCameras": 2,
+    "finalDrags": 4
+  },
+  "runs": [
+    {
+      "id": 47677892277,
+      "jobs": [
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, projector)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "audit (desktop, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (mid, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (compact, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (large, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (uhd, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (mid, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, chalkboard)",
+          "status": "completed",
+          "conclusion": "failure"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16000220248,
+          "name": "chat01-x02-build",
+          "digest": "sha256:3a3e1ba61e048e6e1d34fdbfe58c84a8a06effe098bd091ba454e67c780688f7"
+        },
+        {
+          "id": 16000155161,
+          "name": "chat01-x02-phone-projector",
+          "digest": "sha256:efceec03540c86960639e4a74bb315b7af33ece780a65e6a185460205975a605"
+        },
+        {
+          "id": 16000031423,
+          "name": "chat01-x02-large-projector",
+          "digest": "sha256:df2047462ca09a2d86988efc0ee3634354cb5c06ecce44dca8f0c8704f4cc252"
+        },
+        {
+          "id": 15999936308,
+          "name": "chat01-x02-compact-projector",
+          "digest": "sha256:23ed96b17c5546f1ecbac819138763bf587da6c69322bb8393124e27307cd57b"
+        },
+        {
+          "id": 15999840878,
+          "name": "chat01-x02-compact-chalkboard",
+          "digest": "sha256:5bb9bf70f70427c41795437faa8e03ee3358ef15eec208b088cbe166924c1de9"
+        },
+        {
+          "id": 15999762253,
+          "name": "chat01-x02-offline",
+          "digest": "sha256:e81751c6f8b4024257adc37bb21bb9faf9617027097a9fac9e344c945b56a1c5"
+        },
+        {
+          "id": 15999712446,
+          "name": "chat01-x02-dist",
+          "digest": "sha256:9e4b02d881ae2624c3583f07b523041a5065fbb82ea867d884d4be13eff8e43c"
+        },
+        {
+          "id": 15999661325,
+          "name": "chat01-x02-desktop-chalkboard",
+          "digest": "sha256:5e034c06e2dddb65efec39847e1c386fa7215df5b5320277b8214e62cef4075f"
+        },
+        {
+          "id": 15999651331,
+          "name": "chat01-x02-phone-chalkboard",
+          "digest": "sha256:3d9da8ec5223cf71988b35745d8ab0462645e4ad488abfcd54afc5755435bcf1"
+        },
+        {
+          "id": 15999592986,
+          "name": "chat01-x02-large-chalkboard",
+          "digest": "sha256:db28821da7e169b180204eab1c37a6462689cc261f16597795f0a95806832254"
+        },
+        {
+          "id": 15999416680,
+          "name": "chat01-x02-mid-chalkboard",
+          "digest": "sha256:6bc54ec906c408824e1c7828616fe4438d3580f4c311e7e2e09bf532c5532725"
+        },
+        {
+          "id": 15999282129,
+          "name": "chat01-x02-uhd-chalkboard",
+          "digest": "sha256:7ea995edb4287c2365fed161b7c0079248e6e305140ecb5e95024ca7839d3ff4"
+        },
+        {
+          "id": 15999267170,
+          "name": "chat01-x02-mid-projector",
+          "digest": "sha256:9dc4a0766cbc90e7e251aef0a1249687e26a47f7be830e7ff63c51a1e8220b6b"
+        },
+        {
+          "id": 15999128854,
+          "name": "chat01-x02-uhd-projector",
+          "digest": "sha256:9c394cd8486082490a69f9b039feb5846bd2b9502b1e4f3e643e2bb2a3862c74"
+        },
+        {
+          "id": 15998319973,
+          "name": "chat01-x02-desktop-projector",
+          "digest": "sha256:86493a4124cca71b23fa3f1fa2329c8910ff2cee387e3ce80c91ff7c6f7ed1b8"
+        }
+      ]
+    },
+    {
+      "id": 47678648398,
+      "jobs": [
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "offline",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (phone, projector)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16000515478,
+          "name": "chat01-x02-r2-desktop-chalkboard",
+          "digest": "sha256:66097242c19fbf6b794162309f1925f7b51f3139838106a0edf959abf69b17eb"
+        },
+        {
+          "id": 15999922223,
+          "name": "chat01-x02-offline",
+          "digest": "sha256:9c518a0f216d23d0c797ce98dbb92a1f06c179222a8c16f778a24611eb350c37"
+        },
+        {
+          "id": 15999674236,
+          "name": "chat01-x02-r2-phone-chalkboard",
+          "digest": "sha256:262dc69678e9f365e291b72157b961673405a41cbfdc9e1958b545cba2bdb446"
+        },
+        {
+          "id": 15999507499,
+          "name": "chat01-x02-r2-dist",
+          "digest": "sha256:708417b453c7672dece730106aa919dd64508a413796dfd7acb88cfb7ee5579e"
+        },
+        {
+          "id": 15999148701,
+          "name": "chat01-x02-r2-build",
+          "digest": "sha256:eaceb5b824b1b240c70ff52a88965fa710a2e6b5a4eb280a8167791167a1bf5d"
+        },
+        {
+          "id": 15999129886,
+          "name": "chat01-x02-r2-phone-projector",
+          "digest": "sha256:a08205f26a12921e0c0ff02150e59a3a5a2234c76091a7457a5c609f1ff0266d"
+        }
+      ]
+    },
+    {
+      "id": 47679206266,
+      "jobs": [
+        {
+          "name": "audit (phone, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "audit (desktop, chalkboard)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15999789731,
+          "name": "chat01-x02-controls-final-desktop-chalkboard",
+          "digest": "sha256:b5cc452c751bfd919112cc590a13ead4a408f3ba2e000656ee9bd4cde4122787"
+        },
+        {
+          "id": 15999278612,
+          "name": "chat01-x02-controls-final-phone-chalkboard",
+          "digest": "sha256:7764096f968be653f2738635b8cbf4b8d48b6d2335138523c9bfe5432ab5e458"
+        }
+      ]
+    }
+  ]
+}
