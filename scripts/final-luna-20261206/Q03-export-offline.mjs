@@ -43,7 +43,8 @@ try{
    execFileSync('pnpm',['export:singlefile','--','--model='+model,'--out='+path.resolve(file)],{cwd:root,stdio:'inherit',env:process.env});
    assert.ok(fs.existsSync(file)&&fs.statSync(file).size>20000,JSON.stringify({model,file}));
    const html=fs.readFileSync(file,'utf8');
-   assert.ok(/<html[\s>]/i.test(html)&&/<script[\s>]/i.test(html)&&/<canvas[\s>]/i.test(html));
+   // React mounts the canvas after the inline application script runs; static HTML only needs its shell/script. The file:// browser below verifies the actual rendered canvas.
+   assert.ok(/<html[\s>]/i.test(html)&&/<script[\s>]/i.test(html),model+' standalone HTML shell/script');
    assert.ok(!/<script[^>]+src=['"]https?:|<link[^>]+href=['"]https?:|<img[^>]+src=['"]https?:/i.test(html),model+' external reference in standalone HTML');
    const bytes=fs.statSync(file).size,sha256=digest(fs.readFileSync(file));
    modelBuilds.set(model,{model,path:file,bytes,sha256});
