@@ -135,6 +135,10 @@ async function openWeb(page,model,origin){
   await page.waitForFunction((key)=>{const c=document.querySelector('[data-testid="simulation-canvas"]');const s=JSON.parse(c?.dataset[key]||'null');return !!s&&s.t===0;},attrOf(model));
   await settle(page);
 }
+async function selectReadyPreset(page,preset,force=true){
+  await page.waitForFunction(p=>[...(document.querySelector('[data-testid="preset-select"]')?.options||[])].some(o=>o.value===p),preset,{timeout:12000});
+  return selectPreset(page,preset,force);
+}
 async function shot(page,name){
   const file=path.join(OUT,'images',name+'.png');
   await page.screenshot({path:file,fullPage:true,animations:'disabled'});
@@ -167,7 +171,7 @@ async function captureVisualRow(browser,origin,row){
       await openWeb(page,row.model,origin);
       for(const theme of THEMES){
         await setTheme(page,theme);
-        await selectPreset(page,row.preset,true);
+        await selectReadyPreset(page,row.preset,true);
         await page.waitForFunction(key=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key]||'null');return s&&s.t===0;},attrOf(row.model));
         await settle(page);
         const state=await readState(page,row.model);
@@ -198,7 +202,7 @@ async function captureVisualRow(browser,origin,row){
 }
 async function dragOneControl(page,row,origin){
   await openWeb(page,row.model,origin);
-  await selectPreset(page,row.preset,true);await settle(page);
+  await selectReadyPreset(page,row.preset,true);await settle(page);
   const before=await readState(page,row.model);
   const key=row.model==='em-capacitor-millikan'?'distanceMm':'testChargeRatio';
   const summary=page.locator('details').filter({has:page.locator('summary').filter({hasText:'更多参数与图层'})});
@@ -216,7 +220,7 @@ async function dragOneControl(page,row,origin){
   const after=await readState(page,row.model);
   assert.notEqual(after[key],before[key],'real slider drag did not alter rendered parameter '+key+' '+keyOf(row));
   const alternate=CASES.find(x=>x.model===row.model&&x.preset!==row.preset);
-  await selectPreset(page,alternate.preset,true);await selectPreset(page,row.preset,true);await settle(page);
+  await selectReadyPreset(page,alternate.preset,true);await selectReadyPreset(page,row.preset,true);await settle(page);
   const restored=await readState(page,row.model);
   assert.deepEqual(restored,before,'stock preset selection must restore exact state after drag '+keyOf(row));
   return{row:keyOf(row),control:key,before:before[key],after:after[key],restored:true,interaction:'real pointer drag'};
@@ -229,7 +233,7 @@ async function exportSvg(browser,origin,row,late){
   page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))result.externalRequests.push(r.url());});
   try{
     await openWeb(page,row.model,origin);
-    await selectPreset(page,row.preset,true);await settle(page);
+    await selectReadyPreset(page,row.preset,true);await settle(page);
     let lateState=null;
     if(late){
       const play=page.getByTestId('btn-play-pause');
