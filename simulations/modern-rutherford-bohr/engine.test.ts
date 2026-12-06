@@ -257,3 +257,28 @@ describe('final chat02 Bohr caption safe region',()=>{
     }
   });
 });
+
+describe('final chat02 native atomic print contract',()=>{
+ it('preserves Rutherford geometry and all Bohr energy/wavelength anchors under panel-only translation',()=>{
+  for(let i=0;i<rutherfordBohrPresets.length;i++){
+   const p=getPreset(i),s=createInitialState(p),ir=modernRutherfordBohrPlugin.exportDiagramIR!(s,p);
+   const original=atomicGeometry(s,p).marks.map(m=>m.primitive).filter(q=>q.kind!=='text');
+   const actual=ir.primitives.filter(q=>q.kind!=='text');
+   expect(actual).toHaveLength(original.length+1);
+   const moved=original.map(q=>(s.mode==='bohr'&&(q.kind==='line'||q.kind==='arrow')&&q.x1>=.4&&q.x2>=.4)?{...q,x1:q.x1+.75,x2:q.x2+.75}:q);
+   expect(actual.slice(0,-1)).toEqual(moved);
+   expect(ir.primitives.filter(q=>q.kind==='text').every(q=>(q.svgFontSize??0)>=17)).toBe(true);
+   const marker=actual.at(-1);
+   expect(marker?.kind).toBe('circle');
+   if(marker?.kind!=='circle')throw Error('missing actual rail marker');
+   expect(marker.fill).toBe(true);
+   if(s.mode==='bohr'){
+    expect(marker.cx).toBeCloseTo(PROBE_RAIL.x+.75+(p.probeEnergyEv-5)/10*PROBE_RAIL.w,12);
+    expect(marker.cy).toBe(PROBE_RAIL.y);
+    expect(ir.primitives.some(q=>q.kind==='text'&&q.text.includes('不表示颜色或强度'))).toBe(true);
+   }else{
+    expect(marker.cy).toBeCloseTo(p.impactParamFm/65,12);
+   }
+  }
+ });
+});
