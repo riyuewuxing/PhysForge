@@ -204,6 +204,12 @@ describe('E08 portrait workbench composition',()=>{
       expect(text).toContain('拖动滑轨调节 R₀（0–30 Ω）');
       const readoutY=marks.filter((mark)=>mark.kind==='text'&&/^(U₀=|I₁=|U₂=|I₂=|U₃=|I₃=|P₀=|P₂=)/.test(mark.text)).map(mark=>mark.kind==='text'?mark.y:0);
       expect(new Set(readoutY).size).toBe(readoutY.length);
+      const find=(prefix:string)=>marks.find(mark=>mark.kind==='text'&&mark.text.startsWith(prefix))!;
+      const ordered=['原边','U₀=','I₁=','副边 2','U₂=','I₂=','N=','副边 3','U₃=','I₃=','功率账本','P₀=','P₂=','I₁²R₀=','基准：'];
+      for(let i=1;i<ordered.length;i++)expect(find(ordered[i-1]!).y-find(ordered[i]!).y).toBeGreaterThanOrEqual(.70);
+      expect(find('U₁=').x-find('U₀=').x).toBeGreaterThan(3.8);
+      expect(find('拖动滑轨').x-find('基准：').x).toBeGreaterThan(6);
+      expect(find('拖动滑轨').y-emTransformerGridPlugin.getControlHandles!(s,p)[0]!.position.y).toBeGreaterThan(.6);
     }
   });
 

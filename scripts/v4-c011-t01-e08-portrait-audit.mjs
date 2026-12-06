@@ -176,6 +176,14 @@ try{
       }else{
        for(const expected of ['恒送端功率','发电机','升压变压器','输电线','受端','拖动滑轨'])if(!texts.some(q=>q.t.includes(expected)))row.issues.push('missing topology '+expected);
       }
+      // Require actual painted group order, not merely nonintersecting ink.
+      if([0,2,6].includes(i)){
+        const order=['原边','U₀=','I₁=','副边 2','U₂=','I₂=','N=','副边 3','U₃=','I₃=','功率账本','P₀=','P₂=','I₁²R₀=','基准：'];
+        const group=order.map(prefix=>texts.find(q=>q.t.startsWith(prefix)));
+        if(group.some(q=>!q))row.issues.push('missing semantic group member');
+        else for(let k=1;k<group.length;k++)if(group[k].u-group[k-1].b<2)row.issues.push('semantic group order/clearance '+order[k-1]+' / '+order[k]);
+        for(const q of texts)if(!q.font.includes('13px')&&!q.font.includes('15px'))row.issues.push('unexpected reduced type '+q.t+' '+q.font);
+      }
       if(p.state.t!==0)row.issues.push('steady analytic model unexpectedly advanced time');
       const overlap=(a,b)=>Math.min(a.r,b.r)-Math.max(a.l,b.l)>2&&Math.min(a.b,b.b)-Math.max(a.u,b.u)>2;
       for(const q of texts){
