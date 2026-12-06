@@ -117,6 +117,22 @@ try{
          if(mode==='phone')await classroom('classroom-b');
          await changeTheme();
        }
+       if(model==='em-eddy-vortex-field'&&mode==='phone'&&['eddy-solid-vs-slotted-pendulum','eddy-zero-damping'].includes(preset)){
+         const dragAngle=async target=>{
+           await settle();const m=await rects();
+           const rods=m.strokes.filter(s=>['#94a3b8','#475569'].includes(s.color)&&Math.abs(s.width-2.5)<.1).sort((a,b)=>a.y1-b.y1);
+           assert.equal(rods.length,2);const rod=rods[0],L=Math.hypot(rod.x2-rod.x1,rod.y2-rod.y1),a=target*Math.PI/180;
+           await page.mouse.move(m.left+rod.x2,m.top+rod.y2);
+           await page.mouse.down();
+           await page.mouse.move(m.left+rod.x1+L*Math.sin(a),m.top+rod.y1+L*Math.cos(a));
+           await page.mouse.up();
+           await page.waitForFunction(target=>{const s=JSON.parse(document.querySelector('[data-testid=simulation-canvas]').dataset.eddyRendered);return Math.abs(s.solidAngleDeg-target)<.01&&Math.abs(s.slottedAngleDeg-target)<.01&&s.t===0;},target);
+           const state=await read(key);return {target,state,sourceRod:rod};
+         };
+         const target=initial.solidAngleDeg>0?-20:25;
+         row.directControl=[await dragAngle(target),await dragAngle(initial.solidAngleDeg)];
+         assert.deepEqual(await read(key),initial,'actual portrait control roundtrip restores initial physical state');
+       }
        row.status=row.issues.length?'HOLD':'PASS_SCOPED';
      }catch(e){row.issues.push({kind:'exception',message:String(e)});await page.screenshot({path:out+'/'+model+'--'+preset+'--HOLD.png'}).catch(()=>{});}
      fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,mode,rows,errors,external},null,2));
