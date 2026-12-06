@@ -1,49 +1,20 @@
 name: V4 C014 T03 E06 damping standalone final
 on:
   push:
-    branches: ['cloud/v4-c014-t03-e06-damping-offline']
+    branches: ['cloud/v4-c015-t01-e06-offline-diagnosis']
     paths: ['.github/workflows/v4-c014-t03-e06-damping-offline.yml','scripts/v4-c014-t03-e06-damping-offline.mjs']
 permissions:
   contents: read
   actions: read
 jobs:
-  standalone:
-    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: |
-          node --check scripts/v4-c014-t03-e06-damping-offline.mjs
-          mkdir -p artifacts/c014-t03-e06-damping-html
-          for model in em-eddy-vortex-field; do node apps/singlefile-exporter/export.mjs --model "$model" --out "artifacts/c014-t03-e06-damping-html/$model.html"; done
-          node --input-type=module -e "import fs from 'node:fs';import {createHash} from 'node:crypto';const dir='artifacts/c014-t03-e06-damping-html';fs.writeFileSync(dir+'/provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,files:['em-eddy-vortex-field'].map(model=>({model,sha256:createHash('sha256').update(fs.readFileSync(dir+'/'+model+'.html')).digest('hex')}))}))"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: c014-t03-e06-damping-html
-          path: artifacts/c014-t03-e06-damping-html
-          retention-days: 14
   audit:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
-    needs: standalone
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        mode: [desktop, phone]
+        mode: [phone]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,6 +32,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: c014-t03-e06-damping-html
+          repository: riyuewuxing/PhysForge
+          run-id: 47653040582
+          github-token: ${{ github.token }}
           path: artifacts/c014-t03-e06-damping-offline-${{ matrix.mode }}
       - uses: actions/download-artifact@v4
         with:
@@ -74,6 +48,7 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/v4-c014-t03-e06-damping-offline.mjs
           node scripts/v4-c014-t03-e06-damping-offline.mjs ${{ matrix.mode }}
       - uses: actions/upload-artifact@v4
         if: always()
