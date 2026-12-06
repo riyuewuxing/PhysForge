@@ -1,0 +1,155 @@
+name: V4 final chat02 T03 targeted repairs and remaining stock physics
+on:
+  push:
+    branches: ['cloud/v4-final-chat02']
+    paths: ['.github/workflows/v4-final-chat02-t03-closure.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          mkdir -p artifacts/chat02-t03-closure-build
+          node --check docs/final-parallel/chat02/t03-atomic.mjs
+          pnpm typecheck
+          pnpm exec vitest run simulations/modern-photoelectric-compton simulations/modern-rutherford-bohr simulations/stse-tokamak-magnetic-mirror simulations/em-bounded-magnetic-field simulations/builder-custom-ode-lab simulations/stse-em-devices-suite simulations/comp-chaos-normal-coriolis simulations/comp-rigid-rolling-slip simulations/comp-relativity-quantum-tunneling apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/chat02-t03-closure-build/tests.json
+          pnpm --filter @physforge/web build
+      - name: Bind exact product provenance
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
+          const root='apps/web/dist',hash=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(dir,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          const html=fs.readFileSync(root+'/index.html'),js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];assert.ok(js);
+          const entryGzipBytes=gzipSync(fs.readFileSync(root+'/assets/'+js)).length;assert.ok(entryGzipBytes<350*1024);
+          const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(provenance));fs.writeFileSync('artifacts/chat02-t03-closure-build/provenance.json',JSON.stringify(provenance));console.log(provenance);
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chat02-t03-closure-dist
+          path: apps/web/dist
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat02-t03-closure-build
+          path: artifacts/chat02-t03-closure-build/
+  visual:
+    needs: build
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone, controls, late, missing, s02, c01, r01, r03]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat02-t03-closure-dist
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check docs/final-parallel/chat02/t03-atomic.mjs
+          size='${{ matrix.size }}'
+          case "$size" in
+            phone) node docs/final-parallel/chat02/t03-atomic.mjs phone ;;
+            controls) node docs/final-parallel/chat02/t03-controls.mjs ;;
+            late) node docs/final-parallel/chat02/t03-rutherford-late.mjs ;;
+            missing) node docs/final-parallel/chat02/t03-missing-stock.mjs ;;
+            *) node docs/final-parallel/chat02/t03-remaining-repair.mjs "$size" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat02-t03-closure-${{ matrix.size }}
+          path: |
+            artifacts/chat02-t03-atomic-phone/
+            artifacts/chat02-t03-controls/
+            artifacts/chat02-t03-rutherford-late/
+            artifacts/ui-audit/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  offline:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check docs/final-parallel/chat02/t03-offline.mjs
+          node docs/final-parallel/chat02/t03-offline.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat02-t03-offline
+          path: artifacts/ui-audit/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
