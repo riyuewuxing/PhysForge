@@ -111,7 +111,7 @@ async function run(){
   try{
     browser=await launchBrowser();
     for(const item of plan){
-      const row={...item,sourceSha,views:[],errors:[],external:[],controlRoundTrip:null};
+      const row={...item,sourceSha:phase==='base'?baseSha:sourceSha,checkedOutSourceSha:sourceSha,views:[],errors:[],external:[],controlRoundTrip:null};
       rows.push(row);
       const context=await browser.newContext({viewport:{width:item.w,height:item.h},deviceScaleFactor:item.dpr,
         serviceWorkers:'block',locale:'zh-CN'});
@@ -179,7 +179,7 @@ async function run(){
     if(browser)await browser.close();
     await new Promise((resolve,reject)=>served.server.close(e=>e?reject(e):resolve()));
   }
-  const report={schema_version:1,task_id:taskId,phase,branch,actualSourceSha:sourceSha,expectedBaseSha:baseSha,
+  const report={schema_version:1,task_id:taskId,phase,branch,actualSourceSha:phase==='base'?baseSha:sourceSha,checkedOutSourceSha:sourceSha,expectedBaseSha:baseSha,
     priorDistBuild:baseBuild,runner:{os:process.env.RUNNER_OS??'unknown',runId:process.env.GITHUB_RUN_ID??null},
     browserVersion:browser?.version?.()??null,planCount:plan.length,rows};
   if(phase==='base'){
