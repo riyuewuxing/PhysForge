@@ -1,0 +1,15 @@
+model_id	preset_id	A_independent_oracle	B_actual_visual	C_rendered_state_alignment	D_time_or_static	E_svg_export	F_controls	G_file_offline	reused_A_source	row_status
+builder-custom-ode-lab	harmonic-undamped	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; framing.test.ts; q04-final-visual.test.ts	OPEN
+builder-custom-ode-lab	nonlinear-duffing-expr	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; framing.test.ts; q04-final-visual.test.ts	OPEN
+builder-custom-ode-lab	kepler-elliptical-orbit	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; framing.test.ts; q04-final-visual.test.ts	OPEN
+builder-custom-ode-lab	lagrangian-driven-pendulum	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; framing.test.ts; q04-final-visual.test.ts	OPEN
+comp-chaos-normal-coriolis	chaos-double-pendulum	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; H62 F11 oracle	OPEN
+comp-chaos-normal-coriolis	coupled-normal-modes-beat	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; H62 F11 oracle	OPEN
+comp-chaos-normal-coriolis	coriolis-rotating-disk	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; H62 F11 oracle	OPEN
+thermo-cycles-kinetic-md	kinetic-md-300-maxwell	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; classroomLabels.test.ts; q04-final-visual.test.ts	OPEN
+thermo-cycles-kinetic-md	carnot-ideal-cycle	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; classroomLabels.test.ts; q04-final-visual.test.ts	OPEN
+thermo-cycles-kinetic-md	rect-pv-thermo-cycle	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; classroomLabels.test.ts; q04-final-visual.test.ts	OPEN
+thermo-cycles-kinetic-md	md-400-pollen	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; classroomLabels.test.ts; q04-final-visual.test.ts	OPEN
+thermo-cycles-kinetic-md	md-fast-sample	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; classroomLabels.test.ts; q04-final-visual.test.ts	OPEN
+thermo-cycles-kinetic-md	carnot-crossed-reservoirs	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; classroomLabels.test.ts; q04-final-visual.test.ts	OPEN
+thermo-cycles-kinetic-md	rect-pv-wide	PENDING_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	NOT_RUN	engine.test.ts; classroomLabels.test.ts; q04-final-visual.test.ts	OPEN
