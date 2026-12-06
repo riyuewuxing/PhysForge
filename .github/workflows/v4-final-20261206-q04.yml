@@ -180,9 +180,12 @@ jobs:
           path: artifacts/runner-fonts
       - run: |
           (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
-          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
-          fc-cache "$HOME/.local/share/fonts/physforge"
-          echo "CJK_FONT_MATCH=$(fc-match -f '%{family}|%{file}' 'sans-serif:lang=zh')" >> "$GITHUB_ENV"
+          font="$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$font"
+          fc-cache -f "$HOME/.local/share/fonts"
+          CJK_FONT_MATCH="$(fc-match -f '%{family}|%{file}' 'Noto Sans CJK SC')"
+          printf 'CJK_FONT_MATCH=%s\n' "$CJK_FONT_MATCH" | tee -a "$GITHUB_ENV"
+          case "$CJK_FONT_MATCH" in *Noto*|*noto*) ;; *) echo "CSS-requested Noto Sans CJK SC did not resolve: $CJK_FONT_MATCH"; exit 1;; esac
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
       - name: Run actual Q04 online and file URL browser audits
         timeout-minutes: 15
