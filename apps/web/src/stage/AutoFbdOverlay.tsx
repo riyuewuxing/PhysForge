@@ -17,6 +17,8 @@ interface AutoFbdOverlayProps {
   /** Resolved model labels from the same Canvas paint; opt-in only. */
   readonly nativeLabelObstacles?: readonly FbdLabelRect[];
   readonly labelBounds?: FbdLabelRect | undefined;
+  /** Opt-in bounded label plate; leave legacy model behavior unchanged. */
+  readonly clampLabelToViewport?:boolean;
 }
 
 interface PlacedLabel {
@@ -157,6 +159,10 @@ export function renderAutoFbdToCanvas(
   const occupied = props.nativeLabelObstacles?.length ? [...props.nativeLabelObstacles] : undefined;
   for (const lbl of labels) {
     const w = ctx.measureText(lbl.text).width + 10;
+    if(props.clampLabelToViewport){
+      lbl.x=Math.max(12,Math.min(viewport.width-w-4,lbl.x));
+      lbl.y=Math.max(20,Math.min(viewport.height-10,lbl.y));
+    }
     if (occupied) {
       const bounds = props.labelBounds ?? { left: 8, top: 8, right: viewport.width - 8, bottom: viewport.height - 8 };
       const placed = avoidNativeFbdLabels(lbl.x, lbl.y, w, bounds, occupied);
