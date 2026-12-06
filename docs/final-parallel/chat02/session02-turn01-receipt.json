@@ -3,11 +3,11 @@
   "turn": 1,
   "status": "RUNNING",
   "startHead": "e6f83bea6cdbff074c1425550a1d87020ba61e9e",
-  "verifiedProduct": "970fce423f0e134f4394918ef2f6603b17010c10",
+  "verifiedProduct": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
   "publicRepoVerified": true,
   "assigned": 41,
-  "strict": 15,
-  "priority": "P03",
+  "strict": 22,
+  "priority": "P04",
   "sourceComparison": "Later S01 portrait workbench and C02 parameter-grid product repairs verified; R01 and C02 portrait presentation candidates pending. No unrelated product edits.",
   "parallelObservation": {
     "chat01": "d04ef22cba05987e86a9b6005b6b392232b9a009",
@@ -22,11 +22,12 @@
     "15998602846: photoelectric-sodium-violet projector-classroom original; tube, photon, electron, cutoff and I-U/energy graphs visible; live readout panel bottom needs scroll/overflow verification before B",
     "15998353844: photoelectric-sodium-violet projector-workbench original; tube, threshold plot, sample and reference curve visible"
   ],
-  "next": "Collect P03 two public workflow results, verify hashes and actual phone originals, sign only complete rows. While running, prepare P04 actual missing handles/layers/camera/step/Story using existing physical and export evidence.",
+  "next": "P04 six rows. Prior physical and native/file proofs retained; actual controls/layers/drag/camera/representative dynamics/Story and original review required.",
   "completed": [
     "P01 N01 9/9 A-G strict signed; qualification commit5cc5e76ed9470767cbfeedb252b35c35c5fc1468",
     "N02 3/3 A-G strict signed; qualification commit a57d447e63bebdc9a231208b57368e62c59ecd80",
-    "S01 3/3 strict signed at 909eed71badcf5ae4073b6e96248e6af02696f22"
+    "S01 3/3 strict signed at 909eed71badcf5ae4073b6e96248e6af02696f22",
+    "P03 R01 3/3 strict receipt ff9a13e1; C02 4/4 strict receipt ec66754c; ledger647092ea"
   ],
   "n01": {
     "receipt": "session02-turn01-n01-closure.json",
@@ -95,7 +96,7 @@
     }
   },
   "p03": {
-    "status": "HOLD_VISUAL_AND_OFFLINE_GRID",
+    "status": "STRICT_SIGNED",
     "controls": {
       "run": 47685959267,
       "r01": {
@@ -121,15 +122,20 @@
     "pending": [
       {
         "run": 47687175110,
-        "commit": "5b26af37634ceab9ecf271815c9c57d146400815",
-        "scope": "R01 portrait direct/story glyphs and exact C02 offline input grids",
-        "status": "in_progress"
+        "conclusion": "success",
+        "r01Artifact": 16003801652,
+        "verifiedFrames": 18,
+        "offlineArtifact": 16003053621,
+        "offlineRows": 8,
+        "verifiedFiles": 25,
+        "tests": "46/46"
       },
       {
         "run": 47687329878,
-        "commit": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
-        "scope": "C02 portrait direct/story formula and glyphs",
-        "status": "in_progress"
+        "conclusion": "success",
+        "c02Artifact": 16004160508,
+        "verifiedFrames": 24,
+        "tests": "19/19"
       }
     ]
   }
