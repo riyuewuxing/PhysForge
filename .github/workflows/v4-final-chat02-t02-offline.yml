@@ -1,0 +1,48 @@
+name: V4 final chat02 T02 real offline phone and magnetic events
+on:
+  push:
+    branches: ['cloud/v4-final-chat02']
+    paths: ['.github/workflows/v4-final-chat02-t02-offline.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check docs/final-parallel/chat02/t02-offline.mjs
+          node docs/final-parallel/chat02/t02-offline.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat02-t02-offline
+          path: artifacts/ui-audit/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
