@@ -274,6 +274,10 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
   },
   renderMode: 'three3d',
   paramSchema,
+  getParamFields: (params) => paramSchema.filter(({ key }) =>
+    params.mode === 'tokamak'
+      ? key !== 'mirrorLengthM' && key !== 'coilHalfSpanM'
+      : key !== 'majorRadiusM' && key !== 'safetyFactorQ'),
   presets: tokamakMirrorPresets,
   defaultView:{scale:(p,size)=>{
     const w=p.mode==='tokamak'?2*(p.majorRadiusM+TOKAMAK_MINOR_RADIUS_M):2.2*p.coilHalfSpanM;
