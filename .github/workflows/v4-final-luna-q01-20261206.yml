@@ -116,6 +116,43 @@ jobs:
       - name: Capture and verify all 14 assigned Q01 presets
         timeout-minutes: 35
         run: node scripts/q01-final-luna-20261206.mjs
+      - name: Stage original-scale Q01 review samples
+        if: always()
+        run: |
+          mkdir -p artifacts/q01-visual-review
+          while IFS= read -r row; do
+            for theme in chalkboard projector; do
+              for mode in workbench fullscreen; do
+                source="artifacts/q01/images/${row}__1280x720__${theme}__${mode}.png"
+                if [ -f "$source" ]; then cp "$source" artifacts/q01-visual-review/; fi
+              done
+            done
+          done <<'ROWS'
+          em-capacitor-millikan__millikan-oil-drop-balance
+          em-capacitor-millikan__top-plate-grounded-potential
+          em-capacitor-millikan__millikan-free-fall
+          em-capacitor-millikan__millikan-rise-contact
+          em-capacitor-millikan__capacitor-reversed-polarity
+          em-capacitor-millikan__capacitor-reference-double-gap
+          em-electrostatic-field__equal-same-sign-charges
+          em-electrostatic-field__uniform-three-point-trisection
+          em-electrostatic-field__deflection-capacitor-tube
+          em-electrostatic-field__uniform-reordered-potential
+          em-electrostatic-field__uniform-equal-potential
+          em-electrostatic-field__deflection-plate-contact
+          em-electrostatic-field__deflection-negative-charge
+          em-electrostatic-field__deflection-neutral
+          ROWS
+          find artifacts/q01-visual-review -type f -name '*.png' -print0 | sort -z | xargs -0 -r sha256sum > artifacts/q01-visual-review/SHA256SUMS
+          find artifacts/q01-visual-review -type f -printf '%f %s bytes\n' | sort
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Q01-original-scale-visual-review-${{ github.sha }}
+          path: artifacts/q01-visual-review/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
