@@ -449,6 +449,8 @@ try {
   const files = fs.readdirSync(OUT).filter((name) => name !== 'SHA256SUMS' && name !== 'report.json');
   const sumLines = files.map((name) => sha256(fs.readFileSync(path.join(OUT, name))) + '  ' + name).sort();
   fs.writeFileSync(path.join(OUT, 'SHA256SUMS'), sumLines.join('\n') + '\n');
+  console.log('P01_E02_SHA256SUMS ' + sumLines.join(' | '));
+  console.log('P01_E02_CASE_EVIDENCE ' + JSON.stringify(report.cases));
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (summaryPath) fs.appendFileSync(summaryPath,
     '## P01-E02 scoped browser evidence\n\n' + JSON.stringify(report.resultSummary, null, 2) + '\n\n' +
