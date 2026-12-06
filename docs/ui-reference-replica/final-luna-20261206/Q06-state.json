@@ -4,7 +4,7 @@
   "agent": "Luna-Q06",
   "branch": "assist/v4-final-20261206-q06",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:31:50Z",
+  "updated_at_utc": "2026-12-06T05:33:07Z",
   "product_base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -34,14 +34,15 @@
     "Committed a task-only scoped test/browser harness and Q06 A–G checkpoint documents; the public Actions run has not yet executed.",
     "Public Actions run 47612993582 started on exact scoped source SHA 2f73eec and reached the test step; the JSON-only Vitest reporter exited 1, preserving a real red result. Artifact 15971559913 uploaded. The artifact was not readable from this read-only execution workspace.",
     "Second public run 47613161510 confirmed dependency install and ran Vitest; runner diagnostic reported 5 files, 60 passed assertions, 0 failed assertions. Exact verifier then flagged the custom script test file as missing/empty and the command exit remained red; artifact uploaded. The cause must be resolved from per-file status evidence.",
-    "Third public run 47613282922 completed a browser capture of 72 whitelisted C03/C01/N02 Canvas PNGs at four viewport sizes × two themes, with 0 external requests and 0 console errors. Existing model test suites passed 60 assertions / 17 suites; one Q06 custom test file failed collection with 0 assertions (1 failed suite), so the exact oracle file remains unexecuted. The run was preserved RED. Artifact 15972227486 uploaded (SHA256 digest f56f4760cfcf9580a7239d6a764c4890268d7b577b0d21039a507238bab6dbd4)."
+    "Third public run 47613282922 completed a browser capture of 72 whitelisted C03/C01/N02 Canvas PNGs at four viewport sizes × two themes, with 0 external requests and 0 console errors. Existing model test suites passed 60 assertions / 17 suites; one Q06 custom test file failed collection with 0 assertions (1 failed suite), so the exact oracle file remains unexecuted. The run was preserved RED. Artifact 15972227486 uploaded (SHA256 digest f56f4760cfcf9580a7239d6a764c4890268d7b577b0d21039a507238bab6dbd4).",
+    "Fourth public run 47613526703 confirmed the exact collection failure: Cannot find package @physforge/sim-sdk imported from the task-local scripts file. All 4 existing authorized model test files passed (60 assertions; 17 suites). The only fix is in the task-only test harness: use the package's direct relative source import to make the same helper resolve outside a workspace package."
   ],
   "remaining": [
-    "Expose the exact file-level collection error from the Vitest JSON report; fix only Q06 harness/test import mistakes, not product sources.",
-    "Rerun scoped tests after harness fix; render only when the test step actually succeeds, reusing the already verified run-3 model-canvas capture if unchanged.",
-    "Finalize all 14 rows truthfully; EV and magnetism rows stay HOLD; stop."
+    "Rerun exact scoped tests after the task-only relative-import correction; print exact result details.",
+    "When tests truly pass, run the same allowed Canvas capture; otherwise preserve red and record the exact error.",
+    "Update matrix A–G accurately from verified tests and visual evidence; preserve five holds; stop."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Add a per-file collection-error field to public runner logs and skip repeated Chromium install/capture while Q06 tests remain red."
+  "next_action": "Commit the task-only test-helper import correction and verify exact public-run test+browser outcomes."
 }

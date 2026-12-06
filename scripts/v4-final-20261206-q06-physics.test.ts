@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolvePluginParams } from '@physforge/sim-sdk';
+import { resolvePluginParams } from '../packages/sim-sdk/src/index.ts';
 import { compRelativityQuantumTunnelingPlugin } from '../simulations/comp-relativity-quantum-tunneling/plugin.js';
 import { relativityQuantumPresets } from '../simulations/comp-relativity-quantum-tunneling/presets.js';
 import { createInitialState as createC03, stepRelativityQuantum, solveLorentzInterval, TDSE_DX, TDSE_GRID_N } from '../simulations/comp-relativity-quantum-tunneling/engine.js';
