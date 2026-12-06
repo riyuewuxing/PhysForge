@@ -334,6 +334,55 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         {kind:'mathLabel',x:params.x2,y,text:(params.q2MicroC>0?'+':'')+params.q2MicroC+' μC',align:'middle',fontSize:14}
       );
     }
+    // Keep the signed opposite-charge worksheet and non-stock inputs intact.
+    // The eight remaining stock scenes use a single isotropic physical map
+    // plus independent state/interpretation rails; never stretch the field.
+    const nativeStock=electrostaticPresets.slice(1).some(spec=>
+      Object.entries(spec.params).every(([key,value])=>params[key as keyof ElectrostaticParams]===value));
+    if(nativeStock){
+      const width=960,height=680,items:DiagramPrimitive[]=[];
+      const tube=params.mode==='deflection-tube',dipole=params.mode==='dipole-point-charges';
+      const box=tube?{minX:Math.min(-1.8,...pts.map(p=>p.x-.2)),maxX:Math.max(2.8,...pts.map(p=>p.x+.2)),
+        minY:Math.min(-1.45,...pts.map(p=>p.y-.2)),maxY:Math.max(1.45,...pts.map(p=>p.y+.2))}:viewBox;
+      const cx=(box.minX+box.maxX)/2,cy=(box.minY+box.maxY)/2;
+      const scale=Math.min(840/(box.maxX-box.minX),348/(box.maxY-box.minY));
+      const world=(x:number,y:number)=>({x:cx+(x-480)/scale,y:cy+(315-y)/scale});
+      const lo=world(28,652),hi=world(932,28);
+      const text=(x:number,y:number,value:string,font=22,align:'start'|'middle'|'end'='middle')=>
+        items.push({kind:'text',...world(x,y),text:value,align,svgFontSize:font});
+      const num=(v:number,n=3)=>v.toFixed(n);
+      const o=computeObservables(state,params);
+      const fieldName=dipole?'等量同种点电荷 · 软化归一化场':tube?'带电粒子偏转 · 理想平行板':'匀强电场 · 三点电势构造';
+      text(480,48,fieldName,26);
+      if(dipole)text(480,84,'q₁=+'+params.q1MicroC+' μC · q₂=+'+params.q2MicroC+' μC · 连线中点 E*=0');
+      else if(tube)text(480,84,'U₁='+params.uAccelV+' V · U₂='+params.uDeflectV+' V · q/m='+num(params.testChargeRatio,1)+' C/kg · d=2 m');
+      else text(480,84,'φA='+params.phiA+' V · φB='+params.phiB+' V · φC='+params.phiC+' V');
+      // Maintain the original physical line, contour, arrow and trajectory
+      // coordinates. Text only is moved to dedicated margins when necessary.
+      for(const item of primitives){
+        if(item.kind==='mathLabel')continue;
+        if(item.kind==='text'){
+          if(dipole||item.text.startsWith('E = 0'))continue;
+          items.push({...item,svgFontSize:18});
+        }else items.push(item);
+      }
+      if(dipole){
+        for(const x of [params.x1,params.x2]){
+          items.push({kind:'text',x,y:-.035,text:'+',align:'middle',svgFontSize:18});
+        }
+        items.push({kind:'circle',cx:(params.x1+params.x2)/2,cy:0,r:.045,fill:false});
+      }
+      text(480,530,dipole?'实线：场线 · 虚线：等势线 · 空心中点：零场强点':tube?'两实线：极板 · 虚线：中轴 · E 箭头：板内场方向':'虚线：等势线 · 实线：三点构造 · E 箭头：场方向',19);
+      const a=world(48,545),b=world(912,545);items.push({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,strokeWidth:1});
+      text(48,575,'t='+num(state.t,5)+' s · x='+num(state.px)+' m · y='+num(state.py)+' m',20,'start');
+      text(48,603,'vₓ='+num(state.vx)+' m/s · vᵧ='+num(state.vy)+' m/s',20,'start');
+      if(dipole)text(48,631,'φ*='+num(o.phi??0)+' · |E*|='+num(o.eMag??0)+' · η='+num(params.testChargeRatio,1)+'（归一化）',20,'start');
+      else if(tube)text(48,631,'板内 Eᵧ='+num(params.uDeflectV/2)+' V/m · W='+num(state.tubeWork)+' J（单位质量模型）',20,'start');
+      else {const sol=solveThreePointUniformField(params);text(48,631,'Eₓ='+num(sol.Ex)+' V/m · Eᵧ='+num(sol.Ey)+' V/m'+(!sol.construction?' · 全平面等势':''),20,'start');}
+      const phase=state.tubePhase==='hit'?'首次触板 · 停止':state.tubePhase==='exit'?'已出板 · 无边缘场':state.tubePhase==='inside'?'板内偏转':tube?(params.testChargeRatio===0?'中性粒子 · 无加速初速':'入板前 · 加速区已完成'):'实心点：当前试探粒子 · 轨迹为实际积分样本';
+      text(480,659,phase,18);
+      return {width,height,viewBox:{minX:lo.x,minY:lo.y,maxX:hi.x,maxY:hi.y},title:fieldName,primitives:items};
+    }
     return {width:720,height:440,viewBox,title:'静电场与粒子运动',primitives};
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
