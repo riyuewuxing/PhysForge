@@ -1,0 +1,88 @@
+name: C010 T05 X02 exact integrated product
+
+on:
+  push:
+    branches: ['cloud/v4-c010-t05-x02-integration']
+    paths:
+      - '.github/workflows/v4-c010-t05-x02-integration.yml'
+      - 'scripts/requalification-c010-t05-x02.mjs'
+      - 'simulations/exp-electrical-error-lab/geometry.ts'
+      - 'simulations/exp-electrical-error-lab/plugin.ts'
+      - 'simulations/exp-electrical-error-lab/instrument-presentation.test.ts'
+
+permissions:
+  contents: read
+
+jobs:
+  p04-x02:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/cloud/v4-c010-t05-x02-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install pinned workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Exact X02 tests with per-file discovery and assertion receipts
+        run: |
+          mkdir -p artifacts/fixed-luna-20261206/P04-X02
+          receipt="$RUNNER_TEMP/p04-x02-vitest.json"
+          pnpm exec vitest run simulations/exp-electrical-error-lab/engine.test.ts simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts simulations/exp-electrical-error-lab/instrument-presentation.test.ts --reporter=json --outputFile="$receipt"
+          node --input-type=module - "$receipt" <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          const files=[
+            'simulations/exp-electrical-error-lab/engine.test.ts',
+            'simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts',
+            'simulations/exp-electrical-error-lab/instrument-presentation.test.ts'
+          ];
+          assert.equal(r.testResults.length,files.length);
+          for(const f of files){
+            const t=r.testResults.find(x=>x.name.endsWith('/'+f));
+            assert.ok(t&&t.status==='passed'&&t.assertionResults.length>0&&t.assertionResults.every(x=>x.status==='passed'),f);
+            console.log('P04_X02_TEST',f,t.assertionResults.length);
+          }
+          fs.copyFileSync(process.argv[2],'artifacts/fixed-luna-20261206/P04-X02/targeted-tests.json');
+          JS
+      - name: Affected web typecheck
+        run: pnpm --filter @physforge/web typecheck
+      - name: Exact public web build
+        run: pnpm --filter @physforge/web build
+      - name: Build the assigned standalone model slice
+        run: pnpm --filter @physforge/singlefile-exporter run export -- --model=exp-electrical-error-lab --preset=caliper-micrometer-drill --out=../../artifacts/fixed-luna-20261206/P04-X02/exp-electrical-error-lab.html
+      - name: Install public Chromium and CJK fallback for actual browser capture
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Run real browser, pointer, layer, camera, print, SVG and offline file checks on exact built source
+        run: node scripts/requalification-c010-t05-x02.mjs
+      - name: Seal artifact members and ZIP
+        if: always()
+        run: |
+          if [ -f artifacts/fixed-luna-20261206/P04-X02/report.json ]; then
+            test -f artifacts/fixed-luna-20261206/P04-X02-evidence.zip
+            test -f artifacts/fixed-luna-20261206/P04-X02-bundle-receipt.json
+            node -e "JSON.parse(require('fs').readFileSync('artifacts/fixed-luna-20261206/P04-X02-bundle-receipt.json','utf8'))"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c010-t05-x02-integrated-evidence
+          path: artifacts/fixed-luna-20261206/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
