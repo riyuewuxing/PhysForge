@@ -195,7 +195,7 @@ describe('N03 measured finite classroom framing',()=>{
       const content=[{x:1.65,y:.4,leftPx:-15,rightPx:65,topPx:-12,bottomPx:12}];
       const f=fitNuclearClassroom(vp,mode,safe,content)!;
       expect(f).not.toBeNull();
-      const b=nuclearClassroomBounds(mode),a=worldToScreen(b.minX,b.maxY,f.camera),z=worldToScreen(b.maxX,b.minY,f.camera);
+      const b=nuclearClassroomBounds(mode,vp),a=worldToScreen(b.minX,b.maxY,f.camera),z=worldToScreen(b.maxX,b.minY,f.camera);
       expect(a.x).toBeGreaterThanOrEqual(safe.left-1e-6);expect(a.y).toBeGreaterThanOrEqual(safe.top-1e-6);
       expect(z.x).toBeLessThanOrEqual(safe.right+1e-6);expect(z.y).toBeLessThanOrEqual(safe.bottom+1e-6);
       expect((z.x-a.x)/(b.maxX-b.minX)).toBeCloseTo((z.y-a.y)/(b.maxY-b.minY),8);
@@ -221,7 +221,7 @@ describe('N03 generated Story actual portrait lane',()=>{
     expect(f.contentBounds.top).toBeGreaterThanOrEqual(lane.top-1e-6);
     expect(f.contentBounds.right).toBeLessThanOrEqual(lane.right+1e-6);
     expect(f.contentBounds.bottom).toBeLessThanOrEqual(lane.bottom+1e-6);
-    const b=nuclearClassroomBounds(mode),a=worldToScreen(b.minX,b.maxY,f.camera),z=worldToScreen(b.maxX,b.minY,f.camera);
+    const b=nuclearClassroomBounds(mode,vp),a=worldToScreen(b.minX,b.maxY,f.camera),z=worldToScreen(b.maxX,b.minY,f.camera);
     expect((z.x-a.x)/(b.maxX-b.minX)).toBeCloseTo((z.y-a.y)/(b.maxY-b.minY),8);
   });
 });
