@@ -1,0 +1,75 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {launchBrowser,selectPreset,startDistServer} from '../../../scripts/visual-audit.mjs';
+const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qhd:[2560,1440],uhd:[3840,2160]};
+const mode=process.argv[2],native=mode==='native',group=process.argv[3],out='artifacts/rest-'+mode+(group?'-'+group:'');
+const groups={
+ c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
+ c02:['builder-custom-ode-lab','harmonic-undamped','nonlinear-duffing-expr','kepler-elliptical-orbit','lagrangian-driven-pendulum'],
+ r01:['comp-rigid-rolling-slip','solid-sphere-slip-to-roll','bowling-backspin-return','four-rigid-bodies-incline-race'],
+ r02:['comp-chaos-normal-coriolis','chaos-double-pendulum','coupled-normal-modes-beat','coriolis-rotating-disk'],
+ r03:['comp-relativity-quantum-tunneling','tdse-sub-barrier-tunneling','tdse-double-barrier-resonance','minkowski-lorentz-twins'],
+ s02:['stse-em-devices-suite','cyclotron-classic-vs-rel','hall-electron-vs-hole','mhd-peak-power','velocity-selector-spectrometer','cyclotron-gap-classroom','flowmeter-open-circuit'],
+ s03:['stse-em-launch-regen-brake','ev-pure-em-regen-brake','ev-blended-regen-mech']
+};
+const hash=b=>createHash('sha256').update(b).digest('hex'),source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),root='apps/web/dist',build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+assert.equal(build.source,source);assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
+fs.mkdirSync(out,{recursive:true});
+const report={source,build,mode,group,rows:[],errors:[],external:[],status:'RUNNING'};
+const {server,origin}=await startDistServer(),browser=await launchBrowser();
+const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report));
+const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+function probe(){
+ const proto=CanvasRenderingContext2D.prototype,frames=new WeakMap(),fill=proto.fillRect,txt=proto.fillText;
+ proto.fillRect=function(x,y,w,h,...a){const c=this.canvas,m=this.getTransform();if(c.dataset.testid==='simulation-canvas'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<3&&Math.abs(h*m.d-c.height)<3)frames.set(c,[]);return fill.call(this,x,y,w,h,...a)};
+ proto.fillText=function(t,x,y,...a){const c=this.canvas,p=frames.get(c),m=this.getTransform();if(p){const b=c.getBoundingClientRect(),q=this.measureText(t),s=Number.isFinite(a[0])?Math.min(1,a[0]/Math.max(q.width,1e-9)):1,map=(x,y)=>[(m.a*x+m.c*y+m.e)*b.width/c.width,(m.b*x+m.d*y+m.f)*b.height/c.height];const l=map(x-q.actualBoundingBoxLeft*s,y-q.actualBoundingBoxAscent),r=map(x+q.actualBoundingBoxRight*s,y+q.actualBoundingBoxDescent);p.push({text:String(t),font:this.font,left:l[0],top:l[1],right:r[0],bottom:r[1]});}return txt.call(this,t,x,y,...a)};
+ window.__restFrame=()=>{
+  const c=document.querySelector('[data-testid=simulation-canvas]'),s=document.querySelector('[data-testid=three-stage-container]'),e=s?.getClientRects().length?s:c;
+  if(!e?.getClientRects().length)return null;
+  const data={...e.dataset},raw=Object.entries(data).filter(([k])=>/Rendered$|^b1Render|^b1Time|^device/.test(k));
+  const r=e.getBoundingClientRect(),masks=['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','stage-tool-dock','right-control-panel','floating-scope-dock'].flatMap(id=>{const x=document.querySelector('[data-testid='+id+']');if(!x||!x.getClientRects().length)return [];const q=x.getBoundingClientRect();return [{id,left:q.left-r.left,right:q.right-r.left,top:q.top-r.top,bottom:q.bottom-r.top}];});
+  const formula=[...document.querySelectorAll('[data-testid="formula-card"] .katex-display,[data-testid="fullscreen-formula"] .katex-display')].filter(x=>x.getClientRects().length).map(x=>({width:x.clientWidth,scrollWidth:x.scrollWidth,text:x.textContent}));
+  return {raw,stage:e.dataset.testid,width:r.width,height:r.height,texts:frames.get(c)||[],masks,formula};
+ };
+}
+const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
+async function snap(page,row,tag){
+ await settle(page);const frame=await page.evaluate(()=>window.__restFrame());assert.ok(frame&&frame.width>0&&frame.height>0);
+ const name=row.id+'--'+tag+'.png',buf=await page.screenshot({path:path.join(out,name),animations:'disabled'});
+ const issues=[];if(!frame.raw.length)issues.push({type:'same-frame-observation-missing'});
+ for(const t of frame.texts){if(t.right-t.left<1||t.bottom-t.top<1)continue;if(t.left< -1||t.right>frame.width+1||t.top< -1||t.bottom>frame.height+1)issues.push({type:'glyph-clip',t});for(const m of frame.masks)if(overlap(t,m))issues.push({type:'glyph-mask',t,mask:m.id});}
+ for(const f of frame.formula)if(f.width>0&&f.scrollWidth>f.width+2)issues.push({type:'formula-overflow',f});
+ row.captures.push({name,sha256:hash(buf),frame,issues});save();
+}
+async function theme(page,t){if(await page.locator('html').getAttribute('data-theme')!==t){await page.getByTestId('btn-tools-menu').click();await page.getByTestId('btn-theme').click();await page.waitForFunction(t=>document.documentElement.dataset.theme===t,t);if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();}await settle(page);}
+async function open(page,model,id){await page.goto(origin+'/PhysForge/?model='+model+'&preset='+id,{waitUntil:'networkidle'});await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);if(!await page.getByTestId('preset-select').count())await page.getByTestId('rail-btn-parameters').click();await selectPreset(page,id,true);await settle(page);}
+async function hide(page){if(await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();await settle(page);}
+async function exportSvg(page,ctx,row,tag){
+ const prefix=row.id+'--'+tag;await page.getByTestId('btn-export-studio').click();const preview=page.getByTestId('svg-preview-box');await preview.waitFor();
+ const pv=prefix+'-preview.png',pvbuf=await preview.screenshot({path:path.join(out,pv)});row.files.push({name:pv,sha256:hash(pvbuf)});
+ const download=page.waitForEvent('download');await page.getByTestId('btn-download-svg').click();const f=await download,svgName=prefix+'.svg';await f.saveAs(path.join(out,svgName));const svg=fs.readFileSync(path.join(out,svgName),'utf8');row.files.push({name:svgName,sha256:hash(svg)});assert.doesNotMatch(svg,/NaN|Infinity/);
+ const v=await ctx.newPage();try{await v.setContent('<style>html,body{margin:0;padding:0}svg{display:block}</style>'+svg);await v.evaluate(()=>document.fonts.ready);
+ const structure=await v.evaluate(()=>{const s=document.querySelector('svg'),b=s.getBoundingClientRect();return {width:b.width,height:b.height,elements:[...s.querySelectorAll('text,path,line,polyline,polygon,circle,rect')].filter(e=>!e.closest('defs')).map(e=>{const q=e.getBBox();return {tag:e.localName,text:e.textContent,attrs:Object.fromEntries([...e.attributes].map(a=>[a.name,a.value])),b:{left:q.x,top:q.y,right:q.x+q.width,bottom:q.y+q.height}};})};});assert.ok(structure.elements.length>0&&structure.width>0&&structure.height>0);
+ await v.setViewportSize({width:Math.ceil(structure.width),height:Math.ceil(structure.height)});const name=prefix+'-native.png',buf=await v.screenshot({path:path.join(out,name)});row.files.push({name,sha256:hash(buf)});const issues=[];for(const t of structure.elements.filter(e=>e.tag==='text')){if(t.b.left<0||t.b.top<0||t.b.right>structure.width||t.b.bottom>structure.height)issues.push({type:'text-clip',t});if(Number(t.attrs['font-size'])<16)issues.push({type:'small-print-text',t});}row.exports.push({tag,structure,issues});
+ }finally{await v.close();await page.getByTestId('btn-close-export-studio').click();}
+}
+try{
+ for(const [key,[model,...ids]] of Object.entries(groups)){if(group&&key!==group)continue;
+ for(const id of ids){
+  const row={model,id,captures:[],files:[],exports:[],errors:[],status:'HOLD'};report.rows.push(row);
+  const [width,height]=native?[1440,900]:sizes[mode];const ctx=await browser.newContext({viewport:{width,height},locale:'zh-CN',deviceScaleFactor:mode==='phone'?2:1,acceptDownloads:true,serviceWorkers:'block'});await ctx.addInitScript(probe);const page=await ctx.newPage();page.setDefaultTimeout(15000);
+  page.on('pageerror',e=>report.errors.push({id,message:e.message}));page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))report.external.push(r.url());});
+  try{await open(page,model,id);
+   if(native){await exportSvg(page,ctx,row,'initial');row.status='CAPTURED_REVIEW_PENDING';}
+   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');await page.getByTestId('btn-exit-fullscreen-speech').click();}
+   row.status=row.captures.some(x=>x.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';}
+  }catch(e){row.errors.push(String(e.stack??e));await snap(page,row,'HOLD').catch(()=>{});}finally{await ctx.close();save();}
+ }
+ }
+ report.status=report.rows.some(r=>r.errors.length)||report.errors.length||report.external.length?'HOLD_CAPTURE_FAILURE':'CAPTURED_REVIEW_PENDING';
+ assert.equal(report.status,'CAPTURED_REVIEW_PENDING');
+}finally{await browser.close();await new Promise(r=>server.close(r));save();}
