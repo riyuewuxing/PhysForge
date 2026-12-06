@@ -3440,7 +3440,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-eddy-vortex-field'&&frame&&drawState!==null){
       const model=p as unknown as EddyStagePlugin,st=drawState as EddyVortexState,b=model.eddyDiagramBounds(st,pm as EddyVortexParams,vp);
       canvas.dataset.eddyRendered=JSON.stringify({t:frame.t,mode:pm.mode,cylinderRadiusR:pm.cylinderRadiusR,bDotRate:pm.bDotRate,particleChargeRatio:pm.particleChargeRatio,pendulumLengthL:pm.pendulumLengthL,eventCount:st.events.length,eventTime:st.events.at(-1)?.time,...p.engine.computeObservables(drawState,pm)});
-      canvas.dataset.eddyView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:eddySafeRef.current?.safe});
+      canvas.dataset.eddyView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:eddySafeRef.current?.safe,stockStory:eddyZeroRampStory,automatic:eddyAutomatic});
     }
     if(p.meta.id==='em-ac-generator-rms'&&frame&&drawState!==null){
       const model=p as unknown as GeneratorStagePlugin,b=model.generatorDiagramBounds(pm as AcGeneratorParams,vp.width/Math.max(1,vp.height)<.82||(vp.width<=500&&vp.height>=.8*vp.width));
