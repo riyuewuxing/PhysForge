@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "task": "Codex Cloud Luna 01 / P06",
+  "repository": "riyuewuxing/PhysForge",
+  "visibility": "public",
+  "branch": "cloud/v4-final-codex-luna01",
+  "source_sha": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "scope": {
+    "model": "stse-em-devices-suite",
+    "presets": [
+      "cyclotron-classic-vs-rel",
+      "hall-electron-vs-hole",
+      "mhd-peak-power",
+      "velocity-selector-spectrometer",
+      "cyclotron-gap-classroom",
+      "flowmeter-open-circuit"
+    ],
+    "owned_files": [
+      "simulations/stse-em-devices-suite/p06-controls.test.ts",
+      "docs/final-parallel/p06-codex-luna01/receipt.json"
+    ],
+    "shared_acceptance_ledger_modified": false,
+    "weapon_modes_or_code_touched": false
+  },
+  "actions_preflight": {
+    "remote_branch_absent_before_work": true,
+    "matching_push_or_create_workflow_for_delivery_branch": false,
+    "actions_triggered_for_this_delivery": false,
+    "build_or_test_run_in_codex_workspace": false,
+    "reason": "The repo is public, but repository workflow filters do not target cloud/v4-final-codex-luna01. The exposed GitHub connector has no workflow-dispatch action. Repository instructions require public GitHub-hosted runners for cloud builds and audits; no shared workflow was changed."
+  },
+  "evidence_reuse": [
+    {
+      "gates": ["A", "model geometry", "model trajectory"],
+      "status": "PASS_REUSED_FOR_UNCHANGED_MODEL_SOURCES",
+      "run_id": 47679693241,
+      "source_sha": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "workflow": ".github/workflows/v4-final-chat02-t03-native-labels.yml",
+      "runner": "ubuntu-latest",
+      "result": "6/6 jobs succeeded; 135/135 aggregate tests passed; the run included simulations/stse-em-devices-suite. The model directory is unchanged from this source SHA through source_sha.",
+      "artifact_id": 16000561556,
+      "artifact_name": "chat02-t03-nl-native-s02",
+      "artifact_sha256": "5f167ff7c53cfe8e7a452f0906a727d1170c3ad2af0bdd340b062c118170451e",
+      "limit": "Aggregate count is not a P06 per-file assertion count; the new P06 control regression below was not part of this run."
+    },
+    {
+      "gates": ["A", "D"],
+      "status": "HISTORICAL_SCOPED_PHYSICS_WITNESS",
+      "run_id": 47521626251,
+      "source_sha": "cc08cf47ba45d441f5129161e3379b9afe9e5184",
+      "artifact_id": 15933287738,
+      "artifact_name": "c009-t03-s02-focused",
+      "artifact_sha256": "9c9eba6de3959fb0166cdf2719533beb6a4b57f03934423fff99af5ed463d151",
+      "summary": "Four focused actual-browser cases covered MHD load matching, cyclotron terminal/detuning, low-energy cyclotron gaps, and selector-to-spectrometer transmission. Retained as historical evidence; not used as current-source strict signoff."
+    },
+    {
+      "gates": ["E"],
+      "status": "PARTIAL_REUSED_NATIVE_DOWNLOAD",
+      "run_id": 47679693241,
+      "source_sha": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "artifact_id": 16000561556,
+      "artifact_name": "chat02-t03-nl-native-s02",
+      "artifact_sha256": "5f167ff7c53cfe8e7a452f0906a727d1170c3ad2af0bdd340b062c118170451e",
+      "summary": "Prior run records initial and late native download success. The model, single-file exporter, sim-sdk, and export-studio source paths are unchanged from that run to source_sha.",
+      "limit": "Artifact images were not visually reviewed here; browser SVG and strict print visual approval remain open."
+    },
+    {
+      "gates": ["B", "C", "F"],
+      "status": "HOLD_NOT_REUSED",
+      "run_id": 47677015183,
+      "source_sha": "5a310a2025dbdcafab8a745fa6f3495d366ac976",
+      "artifact_id": 15998968511,
+      "artifact_name": "chat02-t03-rest-native-s02",
+      "summary": "Historical six-size/dual-theme visual evidence exists, but the current apps/web/src path differs from the evidence source and the historical matrix was not signed. Current-source canvas geometry, control hits, and Story playback are unverified."
+    },
+    {
+      "gates": ["G"],
+      "status": "HOLD_NOT_REUSED",
+      "run_id": 47677189831,
+      "source_sha": "75ea6a534bdafbe42233be281ffdfb9cfdb15400",
+      "artifact_id": 15999131673,
+      "artifact_name": "chat02-t03-rest-offline-s02",
+      "artifact_sha256": "95fdba80a88822f2f763fb7ec4ab673c3cf0c5aac4be03c80d4eec6264fc5dbf",
+      "summary": "Historical file:// offline evidence exists, but the model and export dependency paths changed after this source SHA. Current-source offline replay and external-request audit are not verified."
+    }
+  ],
+  "new_regression": {
+    "path": "simulations/stse-em-devices-suite/p06-controls.test.ts",
+    "test_groups": 3,
+    "covers": [
+      "six named preset to device mapping",
+      "magnetic control position within the apparatus camera bounds",
+      "B-field drag to cyclotron, Hall, MHD, selector, and flowmeter readouts",
+      "selector E-field drag and the educational spectrometer B2 control"
+    ],
+    "status": "NOT_RUN",
+    "reason": "No matching public GitHub-hosted workflow is configured for the delivery branch; no build or test was run in this workspace."
+  },
+  "strict_gate_counts": {
+    "presets_total": 6,
+    "A_physics_reused": "6/6",
+    "B_current_visual_review": "0/6",
+    "C_current_live_geometry_and_readings": "0/6",
+    "D_current_live_trajectory_and_controls": "0/6",
+    "E_current_strict_svg_or_print_visual": "0/6",
+    "F_current_live_interaction": "0/6",
+    "G_current_offline_file_replay": "0/6",
+    "strict_signed": "0/6"
+  },
+  "blockers": [
+    {
+      "gates": ["B", "C", "D", "E", "F", "G"],
+      "action": "Run the targeted P06 suite and browser/native/file:// audit on a standard GitHub-hosted runner against this branch tip, then review the resulting screenshots and artifact hashes.",
+      "why_blocked": "Existing public workflows are filtered to other branch names; changing or adding a shared workflow and local cloud builds/audits were outside the authorization."
+    }
+  ],
+  "result": "HOLD"
+}
