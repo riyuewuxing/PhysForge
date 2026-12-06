@@ -361,10 +361,15 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',colors:Record<Tone,string>=paper?{wire:'#92400e',field:'#0369a1',trail:'#b45309',velocity:'#92400e',force:'#be123c',muted:'#475569',ink:'#0f172a'}:{wire:'#eabf94',field:'#67e8f9',trail:'#fbbf24',velocity:'#fbbf24',force:'#fb7185',muted:'#94a3b8',ink:'#e2e8f0'};
     const labels:CanvasLabel[]=[];ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+    const projectionFont=Math.max(12,Math.min(26,Math.round(12*Math.min(v.width/850,v.height/500))));
+    const projectionCaption='z-y 侧投影 · z 向右 · y 向上';
+    const noForce=p.geometryType==='uniform-helix'&&(p.uniformBz===0||p.vPerp===0||p.qOverM===0);
+    const boundaryCaption=p.uniformBz===0?'B=0 · 无洛伦兹力':p.vPerp===0?'沿轴向入射 · 无洛伦兹力':'q/m=0 · 无洛伦兹力';
+    const reserved=[...(v.hostLabelObstacles??[])];
     for(const [i,{primitive:q,tone,solid}] of magneticProjectionScene(s,p,layers).entries()){
       const color=colors[tone];ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=tone==='field'?1.2:tone==='muted'?1.2:2.4;
       ctx.globalAlpha=tone==='field'&&q.kind==='polyline'?.55:1;ctx.shadowBlur=!paper&&tone!=='muted'&&q.kind!=='text'?tone==='field'?3:6:0;ctx.shadowColor=color;
-      if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:'e10-flat-'+i,x:a.x,y:a.y,text:q.text,color,font:'12px sans-serif'});}
+      if(q.kind==='text'){const a=m.toScreen(q.x,q.y);labels.push({id:'e10-flat-'+i,x:a.x,y:a.y,text:q.text,color,font:projectionFont+'px sans-serif',height:projectionFont+5});}
       else if(q.kind==='line'||q.kind==='arrow'){
         const a=m.toScreen(q.x1,q.y1),b=m.toScreen(q.x2,q.y2);ctx.setLineDash(q.dashed?[4,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
         if(q.kind==='arrow'){const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n>1){const u=dx/n,w=dy/n,h=Math.min(10,Math.max(3,n*.36));ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-h*u+h*.55*w,b.y-h*w-h*.55*u);ctx.lineTo(b.x-h*u-h*.55*w,b.y-h*w+h*.55*u);ctx.closePath();ctx.fill();}}
@@ -373,7 +378,19 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
       }else if(q.kind==='circle'){const a=m.toScreen(q.cx,q.cy);ctx.beginPath();ctx.arc(a.x,a.y,Math.max(q.fill?1.5:2.8,m.len(q.r)),0,2*Math.PI);if(solid)ctx.fill();else ctx.stroke();}
       else if(q.kind==='rect'){const a=m.toScreen(q.x,q.y+q.height),b=m.toScreen(q.x+q.width,q.y);ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);}
     }
-    ctx.globalAlpha=1;ctx.shadowBlur=0;resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
+    ctx.globalAlpha=1;ctx.shadowBlur=0;
+    // Explicitly name the actual 2D projection rather than pretend the
+    // standalone worksheet is a rotatable spatial scene.
+    ctx.font=projectionFont+'px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=colors.ink;
+    const drawCaption=(value:string,y:number)=>{
+      const width=ctx.measureText(value).width;
+      if(width+12>v.width)return;
+      ctx.fillText(value,v.width/2,y);
+      reserved.push({x:v.width/2,y,width:width+8,height:projectionFont+6});
+    };
+    drawCaption(projectionCaption,projectionFont/2+6);
+    if(noForce)drawCaption(boundaryCaption,v.height-projectionFont/2-6);
+    resolveAndDrawLabels(ctx,labels,v.width,v.height,reserved);ctx.restore();
   },
   getControlHandles: (state, params) => {
     const origin = {
