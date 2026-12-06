@@ -54,6 +54,8 @@ jobs:
             'docs/ui-reference-replica/final-luna-20261206/Q04-handoff.md',
             'docs/ui-reference-replica/final-luna-20261206/Q04-ag-matrix.tsv',
             'simulations/builder-custom-ode-lab/q04-final-visual.test.ts',
+            'simulations/comp-chaos-normal-coriolis/plugin.ts',
+            'simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts',
             'simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts',
             'scripts/q04-final-browser-audit.mjs',
             '.github/workflows/v4-final-20261206-q04.yml'
@@ -72,6 +74,7 @@ jobs:
             simulations/builder-custom-ode-lab/framing.test.ts \
             simulations/builder-custom-ode-lab/q04-final-visual.test.ts \
             simulations/comp-chaos-normal-coriolis/engine.test.ts \
+            simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts \\
             simulations/thermo-cycles-kinetic-md/engine.test.ts \
             simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts \
             simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts \
@@ -85,6 +88,7 @@ jobs:
             'simulations/builder-custom-ode-lab/framing.test.ts',
             'simulations/builder-custom-ode-lab/q04-final-visual.test.ts',
             'simulations/comp-chaos-normal-coriolis/engine.test.ts',
+            'simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts',
             'simulations/thermo-cycles-kinetic-md/engine.test.ts',
             'simulations/thermo-cycles-kinetic-md/classroomLabels.test.ts',
             'simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts'
@@ -144,6 +148,8 @@ jobs:
             'docs/ui-reference-replica/final-luna-20261206/Q04-handoff.md',
             'docs/ui-reference-replica/final-luna-20261206/Q04-ag-matrix.tsv',
             'simulations/builder-custom-ode-lab/q04-final-visual.test.ts',
+            'simulations/comp-chaos-normal-coriolis/plugin.ts',
+            'simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts',
             'simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts',
             'scripts/q04-final-browser-audit.mjs',
             '.github/workflows/v4-final-20261206-q04.yml'
