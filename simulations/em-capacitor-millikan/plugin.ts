@@ -204,10 +204,10 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
       text(480,537,p.oilDropEnabled?'空心 P：探针 · 实心点：油滴 · 图中箭头为 E 方向':'空心 P：探针 · 图中箭头为 E 方向');
       const a=world(48,552),b=world(912,552);line(a.x,a.y,b.x,b.y,1);
       row(580,'P '+num(m.phiPV,1)+' V · U='+num(m.voltageV,1)+' V','Eᵧ='+m.fieldEy.toExponential(2)+' V/m');
-      row(609,'C='+num(o.capacitancePF)+' pF · Q='+num(o.chargeNC)+' nC','正对 S='+num(m.area*1e4,1)+' cm²');
-      if(p.oilDropEnabled)text(480,638,'q=−'+o.dropChargeSteps+'e · h='+num(o.dropHeightMm,3)+' mm · vᵧ='+num(o.dropVyMmS,3)+' mm/s');
+      row(609,'C='+num(m.capacitanceF*1e12)+' pF · Q='+num(m.chargeC*1e9)+' nC','正对 S='+num(m.area*1e4,1)+' cm²');
+      if(p.oilDropEnabled)text(480,638,'q=−'+o.dropChargeSteps+'e · h='+num(state.dropYFrac*m.dMeters*1e3,3)+' mm · vᵧ='+num(state.dropVy*1e3,3)+' mm/s');
       else text(480,638,'参考 d₀='+p.refDistanceMm+' mm · U₀='+num(p.sourceVoltageU0,1)+' V');
-      text(480,664,'t='+num(state.t,5)+' s · '+(state.terminal==='top'?'首次触上板 · 碰撞前停止':state.terminal==='bottom'?'首次触下板 · 碰撞前停止':p.oilDropEnabled?'油滴当前运动状态':'电容器当前参数状态'),'middle',18);
+      text(480,660,'t='+num(state.t,5)+' s · '+(state.terminal==='top'?'首次触上板 · 碰撞前停止':state.terminal==='bottom'?'首次触下板 · 碰撞前停止':p.oilDropEnabled?'油滴当前运动状态':'电容器当前参数状态'),'middle',18);
       return {width,height,viewBox,title:'平行板电容器与油滴 · 当前物理状态',primitives};
     }
     // In this comparison P sits between two field strokes. Center its caption there.
