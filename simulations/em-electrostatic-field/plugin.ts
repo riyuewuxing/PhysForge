@@ -368,6 +368,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       }
       if(dipole){
         for(const x of [params.x1,params.x2]){
+          // Values retain the real source columns above the field ink.
+          items.push({kind:'text',x,y:world(480,119).y,text:'+3 μC',align:'middle',svgFontSize:18});
           items.push({kind:'text',x,y:-.035,text:'+',align:'middle',svgFontSize:18});
         }
         items.push({kind:'circle',cx:(params.x1+params.x2)/2,cy:0,r:.045,fill:false});
