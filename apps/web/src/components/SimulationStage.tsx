@@ -660,6 +660,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const rippleSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const rippleStockStoryCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const transformerSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
+  const transformerStockCameraRef=useRef<{original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const orbitReadoutLaneRef=useRef<Viewport['presentationReadoutArea']>(undefined);
   const x01ReferenceLaneRef=useRef<{width:number;height:number;ppm:number;originX:number;lane:{left:number;right:number}}|null>(null);
   const orbitCompareSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -2202,24 +2203,44 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!!rippleSafeRef.current&&
       !(p as unknown as RippleStagePlugin).rippleBoundsFit(viewportRef.current,rippleSafeRef.current.safe);
     if(rippleCrop!==rippleManualCropRef.current){rippleManualCropRef.current=rippleCrop;setRippleManualCrop(rippleCrop);}
+    const transformerDeck=p.meta.id==='em-transformer-grid'?requestedStoryDeckRef.current:null;
+    const transformerBeat=transformerDeck&&transformerDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const transformerStockStory=!!transformerDeck&&!!transformerBeat&&transformerDeck.id==='em-transformer-grid:presets'&&
+      viewportRef.current.width<=500&&latestRef.current.presentationMode&&latestRef.current.activeFrameId==='ground'&&
+      !showThreeRef.current&&scrub===null&&!storyCameraTweenRef.current&&!userTransformedViewRef.current&&
+      transformerDeck.beats.length===p.presets.length&&transformerDeck.beats.every((beat,i)=>
+        beat.id===p.presets[i]?.id&&beat.title===p.presets[i]?.name&&beat.caption===beat.title&&
+        !beat.camera&&beat.simAction==='reset-pause'&&beat.paramTweenMs===0);
+    const previousTransformerStory=transformerStockCameraRef.current;
+    if(previousTransformerStory&&(!transformerStockStory||cameraRef.current!==previousTransformerStory.applied)){
+      transformerStockCameraRef.current=null;
+      if(!userTransformedViewRef.current&&!storyCameraTweenRef.current&&cameraRef.current===previousTransformerStory.applied){
+        cameraRef.current=previousTransformerStory.original;baseScaleRef.current=previousTransformerStory.zoomBase;
+        viewportRef.current={...viewportRef.current,...previousTransformerStory.original};setOverlayViewport(viewportRef.current);
+        setZoomPercent(Math.round(100*previousTransformerStory.original.scale/Math.max(1e-6,baseScaleRef.current)));
+      }
+    }
     const transformerAutomatic=p.meta.id==='em-transformer-grid'&&!userTransformedViewRef.current&&
-      !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
+      (!requestedStoryDeckRef.current||transformerStockStory)&&latestRef.current.activeFrameId==='ground'&&!dragModeRef.current;
     if(transformerAutomatic&&drawState!==null){
       const model=p as unknown as TransformerStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as TransformerGridParams;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      const box=canvas.getBoundingClientRect();
+      const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
+      const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
+      const portraitDock=cur.presentationMode&&v.width<=500&&!!panel&&panel.top>=box.bottom-2;
+      const right=portraitDock?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
+      const bottom=portraitDock?v.height-24:cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
+      const top=portraitDock?18:cur.presentationMode?90:28;
+      const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,transformerStockStory,portraitDock,portraitDock?[right,top,bottom].map(Math.round):null]);
       const fresh=transformerSafeRef.current?.key!==key;
-      if(fresh){
-        const box=canvas.getBoundingClientRect();
-        const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
-        const dock=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]')?.getBoundingClientRect();
-        const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
-        const bottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
-        transformerSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
-      }
+      if(fresh)transformerSafeRef.current={key,safe:{left:portraitDock?26:30,right,top,bottom}};
       const safe=transformerSafeRef.current!.safe;
       if(fresh||!model.transformerBoundsFit(v,safe,pp)){
         const next=model.fitTransformerViewport(v,safe,pp);
-        if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));}
+        if(next){
+          if(transformerStockStory){const owner=transformerStockCameraRef.current;transformerStockCameraRef.current={original:owner?.original??cameraRef.current,applied:next,zoomBase:owner?.zoomBase??baseScaleRef.current};}
+          cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(100*next.scale/Math.max(1e-6,baseScaleRef.current)));
+        }
       }
     }
     // M10's finite Roche teaching geometry must not disappear under the

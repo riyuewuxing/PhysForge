@@ -57,7 +57,7 @@ const portraitBounds={minX:-2.7,maxX:2.7,minY:-2.7,maxY:11.2};
 const rail={left:-2.25,right:2.25,y:-2.22};
 const pos=(p:TransformerGridParams)=>rail.left+(rail.right-rail.left)*(p.mode==='long-distance-grid'?(p.stepUpRatioK1-5)/35:p.primaryR0/30);
 const power=(w:number,grid:boolean)=>grid?(w/1000).toFixed(2)+' kW':w.toFixed(1)+' W';
-const isPortrait=(v:Viewport)=>v.width<900&&v.height>v.width*1.15;
+const isPortrait=(v:Viewport)=>v.width<900&&(v.height>v.width*1.15||(v.width<=500&&v.height>=.8*v.width));
 const activeBounds=(v:Viewport,p?:TransformerGridParams)=>isPortrait(v)&&p?portraitBounds:bounds;
 export function transformerDiagramBounds(v?:Viewport,p?:TransformerGridParams){return v&&activeBounds(v,p)===portraitBounds?portraitBounds:bounds;}
 export function fitTransformerViewport(v:Viewport,safe:SafeRect,p?:TransformerGridParams):Viewport|null{
