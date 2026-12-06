@@ -2,7 +2,7 @@ import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, typ
 import { photoelectricComptonPresets } from './presets.js';
 import {quantumGeometry,QUANTUM_BOUNDS,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
-import {quantumPanelOffset,quantumInitialCamera} from './sceneBounds.js';
+import {quantumPanelOffset,quantumInitialCamera,resolveQuantumSliceCamera} from './sceneBounds.js';
 import {
   checkInvariants,
   computeObservables,
@@ -47,7 +47,7 @@ const paramSchema: readonly ParamFieldSpec<PhotoelectricComptonParams>[] = [
   { key: 'scatterAngleDeg', kind: 'number', label: '光子散射角 θ', unit: '°', defaultValue: 90, min: 0, max: 180, step: 5 }
 ];
 
-export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
+export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPlugin<
   PhotoelectricComptonParams,
   PhotoelectricComptonState
 >({
@@ -149,5 +149,5 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
       {id:'frequency-energy',label:'E_km–ν 图：阈上斜率 h/e，与光强无关',latex:'\\begin{gathered}E_{km}=h\\nu-W_0\\quad(\\nu>\\nu_0)\\\\\\nu_0=W_0/h\\end{gathered}',
       substitutedLatex:'\\nu_0='+ (pe.cutoffFreqHz/1e14).toFixed(4)+'\\times10^{14}\\,\\mathrm{Hz}'+(pe.thresholdPassed?',\\quad E_{km}='+pe.maxKineticEv.toFixed(4)+'\\,\\mathrm{eV}':'')}];
   }
-});
+}), {resolveQuantumSliceCamera});
 export default modernPhotoelectricComptonPlugin;
