@@ -35,7 +35,7 @@ try{
  const canvas=page.getByTestId('simulation-canvas');
  const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
  const read=()=>canvas.evaluate(c=>JSON.parse(c.dataset.quantumRendered));
- const rects=()=>page.evaluate(()=>{const c=document.querySelector('[data-testid=simulation-canvas]'),b=c.getBoundingClientRect();const rect=e=>{const r=e.getBoundingClientRect();return {id:e.dataset.testid,l:r.left-b.left,r:r.right-b.left,u:r.top-b.top,b:r.bottom-b.top};};return {width:b.width,height:b.height,left:b.left,top:b.top,view:JSON.parse(c.dataset.quantumView),texts:window.pfPortraitPaint(),strokes:window.pfPortraitStrokes(),overlays:[...document.querySelectorAll('[data-testid=right-control-panel],[data-testid=fullscreen-formula],[data-testid=fullscreen-title],[data-testid=fullscreen-controls],[data-testid=floating-scope-dock]')].filter(e=>e.getClientRects().length).map(rect)};});
+ const rects=()=>page.evaluate(()=>{const c=document.querySelector('[data-testid=simulation-canvas]'),b=c.getBoundingClientRect();const rect=e=>{const r=e.getBoundingClientRect();return {id:e.dataset.testid,l:r.left-b.left,r:r.right-b.left,u:r.top-b.top,b:r.bottom-b.top};};return {width:b.width,height:b.height,left:b.left,top:b.top,view:JSON.parse(c.dataset.quantumView),texts:window.pfPortraitPaint(),strokes:window.pfPortraitStrokes(),overlays:[...document.querySelectorAll('[data-testid=right-control-panel],[data-testid=fullscreen-formula],[data-testid=fullscreen-title],[data-testid=fullscreen-controls],[data-testid=floating-scope-dock],[data-testid=stage-tool-dock]')].filter(e=>e.getClientRects().length).map(rect)};});
  const near=(a,b,tol=1)=>Math.abs(a-b)<=tol;
  const close=(a,b,tol=1e-8)=>assert.ok(near(a,b,tol),JSON.stringify({a,b,tol}));
  const physical=(m,s,layer,x,y)=>{
@@ -74,7 +74,8 @@ try{
          checkStroke(m,a('apparatus',-1.75,0),a('apparatus',-.8,0));
          checkStroke(m,a('apparatus',-.8,0),a('apparatus',-.8+L*Math.cos(theta),L*Math.sin(theta)));
        }
-       if(mode==='phone'&&m.width<=500&&m.height>=1.25*m.width){
+       if(mode==='phone'){
+         assert.ok(m.width<=500&&m.height>=1.25*m.width,'phone workbench and classroom must both use portrait panels');
          const upper=m.texts.find(t=>/真空光电管|康普顿散射 ·/.test(t.text)),lower=m.texts.find(t=>/I–U|光子与电子能量账本/.test(t.text));
          assert.ok(upper&&lower&&lower.u-upper.b>m.height*.15,'actual separated portrait panels');
        }

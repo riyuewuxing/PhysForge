@@ -32,6 +32,13 @@ describe('N01 portrait panel translation',()=>{
         expect(h.position.y-old.position.y).toBeCloseTo(shift.y,12);
         expect(h.onDrag(h.position)).toEqual(old.onDrag(old.position));
       }
+      if(p.mode==='compton'){
+        const h=b[0]!;expect(h.origin).toBeDefined();const o=h.origin!;
+        // The pointer is quantized to CSS pixels. A tiny below-axis residual
+        // on the left must not map 180 degrees to forward scattering.
+        expect(h.onDrag({x:o.x-.8,y:o.y-1e-5})).toEqual({scatterAngleDeg:180});
+        expect(h.onDrag({x:o.x+.8,y:o.y-1e-5})).toEqual({scatterAngleDeg:0});
+      }
       expect(plugin.exportDiagramIR!(s,p).viewBox).toEqual(QUANTUM_BOUNDS);
     }
   });

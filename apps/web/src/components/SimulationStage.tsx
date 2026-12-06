@@ -1079,7 +1079,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const panel=cur.rightSidebarOpen?document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect():undefined;
         const dock=!cur.oscilloscopeCollapsed?document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect():undefined;
         const panelLeft=cur.rightSidebarOpen?Math.min(v.width-284,panel&&panel.width>0?panel.left-box.left:v.width-284):v.width;
-        const dockTop=cur.oscilloscopeCollapsed?v.height:Math.min(v.height-166,dock&&dock.height>0?dock.top-box.top:v.height);
+        let dockTop=cur.oscilloscopeCollapsed?v.height:Math.min(v.height-166,dock&&dock.height>0?dock.top-box.top:v.height);
+        // The vertically stacked quantum graph uses the bottom of the stage;
+        // reserve the actual visible measurement/zoom dock, not an imagined gutter.
+        if(p.meta.id==='modern-photoelectric-compton'&&v.width<=500&&v.height>=1.25*v.width){
+          const tools=document.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
+          if(tools&&tools.height>0&&tools.top<box.bottom&&tools.bottom>box.top)dockTop=Math.min(dockTop,tools.top-box.top);
+        }
         const natural={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
         const fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);
         const next=fit?.camera??natural;
