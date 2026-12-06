@@ -78,7 +78,17 @@ try{
   await page.screenshot({path:path.join(UI,'Q04_B5_harmonic_running.png')});
   const b5=await auditB5Ode(page,serverResult.origin);
   online.b5={harmonicInitial:h0,harmonicPaused:h1,focused:b5,presets:B5_IDS};
-  online.b5.svg=await captureSvg(page,'B5_kepler',['x (m)','y (m)']);
+  const b5SvgLabels={
+    'harmonic-undamped':['x (m)','v (m/s)'],
+    'nonlinear-duffing-expr':['x (m)','v (m/s)'],
+    'kepler-elliptical-orbit':['x (m)','y (m)'],
+    'lagrangian-driven-pendulum':['θ (rad)','ω (rad/s)']
+  };
+  online.b5.svgByPreset={};
+  for(const id of B5_IDS){
+    await selectPreset(page,id,true);
+    online.b5.svgByPreset[id]=await captureSvg(page,'B5_'+id,b5SvgLabels[id]);
+  }
 
   // Reuse the source-bound F11 browser oracle: independently checks the finite
   // double-pendulum section, exact normal-mode beat, and signed Coriolis frames.
@@ -118,11 +128,26 @@ try{
 
   // Reuse the full classroom T02 browser oracle for all seven allowed presets.
   const t02=await auditF02(page,serverResult.origin);
-  online.t02={focused:t02,presets:T02_IDS};
-  await selectPreset(page,'rect-pv-thermo-cycle',true);
-  online.t02.rectangleSvg=await captureSvg(page,'T02_rectangle',['P / kPa','V / L','逐段热量']);
-  await selectPreset(page,'kinetic-md-300-maxwell',true);
-  online.t02.mdSvg=await captureSvg(page,'T02_md_snapshot',['实测速率分布','实测柱']);
+  online.t02={focused:t02,presets:T02_IDS,svgByPreset:{}};
+  for(const id of T02_IDS){
+    await selectPreset(page,id,true);
+    let lateState=null;
+    if(id.startsWith('kinetic-md-')||id.startsWith('md-')){
+      const play=page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
+      await play.click();
+      await page.waitForFunction(()=>{const s=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.thermalRendered||'null');return s&&s.outerTime>.8&&s.wallImpulseTotal>0&&s.collisions>0;},null,{timeout:25000});
+      await play.click();
+      lateState=JSON.parse(await page.getByTestId('simulation-canvas').getAttribute('data-thermal-rendered'));
+      assert.ok(lateState.outerTime>.8&&lateState.pressureMeasured===1&&lateState.collisions>0,'Q04 T02 late-state export '+id);
+    }
+    const labels=id==='carnot-crossed-reservoirs'
+      ?['不生成 P–V 路径或效率']
+      :id.startsWith('kinetic-md-')||id.startsWith('md-')
+        ?['实测速率分布','实测柱']
+        :['P / kPa','V / L','逐段热量'];
+    const exported=await captureSvg(page,'T02_'+id,labels);
+    online.t02.svgByPreset[id]={...exported,lateState};
+  }
 
   // Representative small-phone view captures for each family; direct B5 tests
   // cover the complete preset list in 1024x571, 1280x720 and 390x844 fits.
