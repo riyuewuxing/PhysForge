@@ -1,8 +1,8 @@
-name: V4 final chat03 T03 corrected print and risk matrix
+name: V4 final chat02 T03 corrected print and risk matrix
 on:
   push:
-    branches: ['cloud/v4-final-chat03']
-    paths: ['.github/workflows/v4-final-chat03-t03-visual.yml']
+    branches: ['cloud/v4-final-chat02']
+    paths: ['.github/workflows/v4-final-chat02-t03-s01.yml']
 permissions:
   contents: read
   actions: read
@@ -27,11 +27,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: |
-          mkdir -p artifacts/chat03-t03-build
-          node --check docs/final-parallel/chat03/t03-s01.mjs
-          node --check docs/final-parallel/chat03/t03-s01-native.mjs
+          mkdir -p artifacts/chat02-t03-build
+          node --check docs/final-parallel/chat02/t03-s01.mjs
+          node --check docs/final-parallel/chat02/t03-s01-native.mjs
           pnpm typecheck
-          pnpm exec vitest run simulations/modern-photoelectric-compton simulations/modern-rutherford-bohr simulations/stse-tokamak-magnetic-mirror apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/chat03-t03-build/tests.json
+          pnpm exec vitest run simulations/modern-photoelectric-compton simulations/modern-rutherford-bohr simulations/stse-tokamak-magnetic-mirror apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/chat02-t03-build/tests.json
           pnpm --filter @physforge/web build
       - name: Bind exact product provenance
         run: |
@@ -42,18 +42,18 @@ jobs:
           const html=fs.readFileSync(root+'/index.html'),js=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];assert.ok(js);
           const entryGzipBytes=gzipSync(fs.readFileSync(root+'/assets/'+js)).length;assert.ok(entryGzipBytes<350*1024);
           const provenance={source:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),run:process.env.GITHUB_RUN_ID,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),entryGzipBytes};
-          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(provenance));fs.writeFileSync('artifacts/chat03-t03-build/provenance.json',JSON.stringify(provenance));console.log(provenance);
+          fs.writeFileSync(root+'/t02-build-provenance.json',JSON.stringify(provenance));fs.writeFileSync('artifacts/chat02-t03-build/provenance.json',JSON.stringify(provenance));console.log(provenance);
           JS
       - uses: actions/upload-artifact@v4
         with:
-          name: chat03-t03-dist
+          name: chat02-t03-dist
           path: apps/web/dist
           include-hidden-files: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: chat03-t03-build
-          path: artifacts/chat03-t03-build/
+          name: chat02-t03-build
+          path: artifacts/chat02-t03-build/
   visual:
     needs: build
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -79,7 +79,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
-          name: chat03-t03-dist
+          name: chat02-t03-dist
           path: apps/web/dist
       - uses: actions/download-artifact@v4
         with:
@@ -93,15 +93,15 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node --check docs/final-parallel/chat03/t03-s01.mjs
-          if [ '${{ matrix.size }}' = 'native' ]; then node docs/final-parallel/chat03/t03-s01-native.mjs; else node docs/final-parallel/chat03/t03-s01.mjs '${{ matrix.size }}'; fi
+          node --check docs/final-parallel/chat02/t03-s01.mjs
+          if [ '${{ matrix.size }}' = 'native' ]; then node docs/final-parallel/chat02/t03-s01-native.mjs; else node docs/final-parallel/chat02/t03-s01.mjs '${{ matrix.size }}'; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: chat03-t03-visual-${{ matrix.size }}
+          name: chat02-t03-s01-${{ matrix.size }}
           path: |
-            artifacts/chat03-t03-visual-${{ matrix.size }}/
-            artifacts/chat03-t03-native/
+            artifacts/chat02-t03-s01-${{ matrix.size }}/
+            artifacts/chat02-t03-s01-native/
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
