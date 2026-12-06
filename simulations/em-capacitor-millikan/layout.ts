@@ -26,11 +26,14 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
   // The standalone offline-export canvas is a short landscape stage. Reflow
   // annotation rows only there; retain the established type sizes and geometry.
   const compactShortStage=v.width<=760&&v.height<=260;
-  const labelHalfHeight=9+Math.ceil(boost*.6),firstRow=(compactShortStage?13:15)+Math.ceil(boost/2);
+  const portrait=v.width<=500&&v.height>=.90*v.width;
+  // On a tall narrow stage the full plate width is valuable; reserve an exterior
+  // charge-mark lane before the numerical captions, then a separate meter row.
+  const labelHalfHeight=9+Math.ceil(boost*.6),firstRow=(compactShortStage?13:15)+Math.ceil(boost/2)+(portrait?8:0);
   const rowSpacing=Math.max((compactShortStage?19:21)+boost,2*labelHalfHeight+2);
   // On narrow portrait viewports, inward-facing polarity marks collide across
   // the small plate gap. Keep charge signs on each plate's exterior instead.
-  const plateGlyphDirection=v.width<=500&&v.height>v.width?-1:1;
+  const plateGlyphDirection=portrait?-1:1;
   const r=Math.max(27,mapper.len(.34)),meter={x:Math.max(px(g.topRight+.75),px(g.topRight)+r+24),y:py(0),r};
   const labels:CapLabel[]=[],boxes:CapBox[]=[];
   const box=(id:string,left:number,right:number,top:number,bottom:number)=>boxes.push({id,left,right,top,bottom});
@@ -66,12 +69,23 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
   if(layers.has('electrometer')){
     const meterLabelHalf=Math.max(measure('静电计 · 指针示意',FONT),measure('参考 Q 恒定',BOLD),measure('电源 U 恒定',BOLD))/2+3;
     const right=Math.max(px(g.topRight),...boxes.map(b=>b.right));
-    meter.x=Math.max(meter.x,right+Math.max(r+2,meterLabelHalf)+12);
-    box('meter',meter.x-r-2,meter.x+r+2,meter.y-r-2,meter.y+r+2);
-    label('meter-title',meter.x,meter.y+r+firstRow,'静电计 · 指针示意','muted');
-    label('mode',meter.x,meter.y+r+firstRow+rowSpacing,p.switchMode==='open-const-q'?'参考 Q 恒定':'电源 U 恒定','gold',BOLD);
+    if(portrait){
+      // Schematic instrument only: keep the real electrode/probe/drop transform,
+      // and move the complete gauge plus its captions to a separate lower band.
+      const span=r+meterLabelHalf+12;
+      meter.x=px(0)-span+r;meter.y=Math.max(bottom+plateHeight,...boxes.map(b=>b.bottom))+r+14;
+      const captionX=meter.x+r+12+meterLabelHalf;
+      box('meter',meter.x-r-2,meter.x+r+2,meter.y-r-2,meter.y+r+2);
+      label('meter-title',captionX,meter.y-rowSpacing/2,'静电计 · 指针示意','muted');
+      label('mode',captionX,meter.y+rowSpacing/2,p.switchMode==='open-const-q'?'参考 Q 恒定':'电源 U 恒定','gold',BOLD);
+    }else{
+      meter.x=Math.max(meter.x,right+Math.max(r+2,meterLabelHalf)+12);
+      box('meter',meter.x-r-2,meter.x+r+2,meter.y-r-2,meter.y+r+2);
+      label('meter-title',meter.x,meter.y+r+firstRow,'静电计 · 指针示意','muted');
+      label('mode',meter.x,meter.y+r+firstRow+rowSpacing,p.switchMode==='open-const-q'?'参考 Q 恒定':'电源 U 恒定','gold',BOLD);
+    }
   }
-  return {labels,boxes,meter,probe,drop,plateHeight,glyphFont,meterValueFont,glyphOffset:8+Math.ceil(boost/2),plateGlyphDirection};
+  return {labels,boxes,meter,probe,drop,plateHeight,glyphFont,meterValueFont,glyphOffset:portrait?plateHeight+7:8+Math.ceil(boost/2),plateGlyphDirection};
 }
 export function capacitorContentBounds(layout:ReturnType<typeof capacitorLayout>):CapSafeRect{
   return {left:Math.min(...layout.boxes.map(b=>b.left))-10,right:Math.max(...layout.boxes.map(b=>b.right))+10,

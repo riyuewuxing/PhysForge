@@ -1826,7 +1826,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(capacitorAutomatic&&drawState!==null){
       const model=p as unknown as CapacitorStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as CapacitorMillikanParams;
-      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,capDistanceStockStory]);
+      const portrait=v.width<=500&&v.height>=.90*v.width;
+      const portraitSafe=portrait?(()=>{
+        const box=canvas.getBoundingClientRect(),os=readMeasuredObstacles();
+        for(const id of ['stage-tool-dock',...(capDistanceStockStory?['story-hud']:[])]){
+          const el=document.querySelector<HTMLElement>('[data-testid="'+id+'"]'),r=el?.getBoundingClientRect();
+          if(r&&r.width>0&&r.height>0&&getComputedStyle(el!).visibility!=='hidden')os.push({role:'dock',rect:{left:r.left-box.left,right:r.right-box.left,top:r.top-box.top,bottom:r.bottom-box.top}});
+        }
+        return measuredInductionPortraitLane(v.width,v.height,os);
+      })():null;
+      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,capDistanceStockStory,portraitSafe?Object.values(portraitSafe).map(Math.round):null]);
       if(capacitorSafeRef.current?.key!==key){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
@@ -1837,7 +1846,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const title=capDistanceStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
         const bottom=capDistanceStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
         const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
-        const safe={left:30,right,top,bottom};
+        const safe=portraitSafe??{left:30,right,top,bottom};
         capacitorSafeRef.current={key,safe};
         ctx.save();const next=model.fitCapacitorViewport(pp,v,safe,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
         if(next){
