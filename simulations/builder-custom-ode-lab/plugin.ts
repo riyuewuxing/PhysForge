@@ -51,9 +51,9 @@ const paramSchema: readonly ParamFieldSpec<CustomOdeParams>[] = [
   },
   { key: 'mass', kind: 'number', label: '质量 m', unit: 'kg', min: 0.2, max: 10, step: 0.2, defaultValue: 1 },
   { key: 'stiffness', kind: 'number', label: '劲度/引力强度 k/μ', min: 1, max: 40, step: 1, defaultValue: 8 },
-  { key: 'damping', kind: 'number', label: '阻尼系数 γ', min: 0, max: 2, step: 0.05, defaultValue: 0.1 },
+  { key: 'damping', kind: 'number', label: '阻尼系数 γ', min: 0, max: 2, step: 0.01, defaultValue: 0.1 },
   { key: 'driveAmp', kind: 'number', label: '外驱幅值 A', min: 0, max: 5, step: 0.2, defaultValue: 2.0 },
-  { key: 'driveOmega', kind: 'number', label: '驱动角频率 ω', unit: 'rad/s', min: 0.5, max: 8, step: 0.2, defaultValue: 2.8 },
+  { key: 'driveOmega', kind: 'number', label: '驱动角频率 ω', unit: 'rad/s', min: 0.5, max: 8, step: 0.1, defaultValue: 2.8 },
   { key: 'initialPos', kind: 'number', label: '初位移 x₀ / r₀', unit: 'm', min: -2.5, max: 2.5, step: 0.1, defaultValue: 1.2 },
   { key: 'initialVel', kind: 'number', label: '初速度 v₀', unit: 'm/s', min: -4, max: 4, step: 0.1, defaultValue: 0 }
 ];
