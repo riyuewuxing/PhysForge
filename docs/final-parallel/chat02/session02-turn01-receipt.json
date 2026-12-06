@@ -22,7 +22,7 @@
     "15998602846: photoelectric-sodium-violet projector-classroom original; tube, photon, electron, cutoff and I-U/energy graphs visible; live readout panel bottom needs scroll/overflow verification before B",
     "15998353844: photoelectric-sodium-violet projector-workbench original; tube, threshold plot, sample and reference curve visible"
   ],
-  "next": "S01 actual online F and per-row A-G closure; prior six-risk/native/story/offline reuse.",
+  "next": "Observe S01 tail run, verify artifact checks, sign only complete A-G rows; continue P03.",
   "completed": [
     "P01 N01 9/9 A-G strict signed; qualification commit5cc5e76ed9470767cbfeedb252b35c35c5fc1468",
     "N02 3/3 A-G strict signed; qualification commit a57d447e63bebdc9a231208b57368e62c59ecd80"
@@ -48,5 +48,37 @@
     },
     "status": "STRICT_SIGNED",
     "receipt": "session02-turn01-n02-closure.json@193810744c80ea0c7c92a603df4d90a2a07699ec"
+  },
+  "s01": {
+    "status": "HOLD_PENDING_TAIL",
+    "prior": {
+      "sixRiskArtifacts": [
+        15997610085,
+        15997290660,
+        15997141653,
+        15996337986,
+        15997012560,
+        15997158540
+      ],
+      "verifiedFrames": 108,
+      "storyArtifacts": [
+        15999080143,
+        15997289824
+      ],
+      "verifiedStoryFrames": 16,
+      "nativeArtifact": 15995864336,
+      "verifiedNativeFiles": 18
+    },
+    "controls": {
+      "run": 47684007027,
+      "artifact": 16001983057,
+      "sha256": "a0377ee94eb5aaeafa0cdc4ac5e387a4bb5dc8fa949cce2ef4e05948ef11a897",
+      "passedChecks": "all 3 presets layer toggle x3, orbit/zoom/reset; physical state unchanged",
+      "hold": "test selector btn-view-3d hidden inside tools menu; no product failure established"
+    },
+    "tail": {
+      "commit": "e1bd1eb634a01e806769ab8906f4a58e0c8be3b2",
+      "status": "workflow triggered, result pending"
+    }
   }
 }
