@@ -74,7 +74,7 @@ describe('C03 compact presentation regression',()=>{
       expect(bounds.minX).toBeLessThan(desktop.minX);
       expect(bounds.minY).toBeLessThan(desktop.minY);
       const noteYs=phoneLabels.filter(q=>q.y<=-2).map(q=>q.y);
-      for(let i=1;i<noteYs.length;i++)expect(noteYs[i-1]!-noteYs[i]!).toBeGreaterThanOrEqual(.22);
+      for(let i=1;i<noteYs.length;i++)expect(noteYs[i-1]!-noteYs[i]!).toBeGreaterThanOrEqual(.43);
     }
   });
   it('stacks the phone proper-time panel without changing the Lorentz geometry or its static status',()=>{
