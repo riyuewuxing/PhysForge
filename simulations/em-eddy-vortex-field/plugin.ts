@@ -53,6 +53,11 @@ const channels:readonly TelemetryChannelSpec[]=[
   {key:'solidHeatSpecific',label:'整块板单位质量耗散热',unit:'J/kg',color:'#fbbf24'},
   {key:'slottedHeatSpecific',label:'开槽板单位质量耗散热',unit:'J/kg',color:'#38bdf8'}
 ];
+/** Screen-space classroom ink. Compact views are unchanged; DPR never sets the scale. */
+export function eddyTeachingMark(width:number,height:number):number{
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return 1;
+  return Math.max(1,Math.min(3.2,width/1200,height/680));
+}
 export interface EddySafeRect{left:number;right:number;top:number;bottom:number}
 const rFor=(p:EddyVortexParams)=>Math.max(.2,p.cylinderRadiusR);
 const lFor=(p:EddyVortexParams)=>Math.max(.4,p.pendulumLengthL);
@@ -159,15 +164,16 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',
       blue=paper?'#0369a1':'#38bdf8',gold=paper?'#92400e':'#fbbf24',rose=paper?'#be123c':'#fb7185',green=paper?'#166534':'#4ade80',labels:CanvasLabel[]=[];
-    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{const q=m.toScreen(x,y);labels.push({id,x:q.x,y:q.y,text,color,font});};
+    const mark=eddyTeachingMark(v.width,v.height),stroke=Math.max(1,.85*mark);
+    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{const q=m.toScreen(x,y);labels.push({id,x:q.x,y:q.y,text,color,font:font.replace(/(\d+(?:\.\d+)?)px/,(_,n)=>Math.round(Number(n)*mark)+'px')});};
     const line=(x1:number,y1:number,x2:number,y2:number,c:string,w=1.5)=>{
-      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w*stroke;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
     const arrow=(x1:number,y1:number,x2:number,y2:number,c:string)=>{
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n<1e-8)return;
-      line(x1,y1,x2,y2,c,1.8);const u=dx/n,w=dy/n,h=Math.min(9,n*.36);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-h*u+h*.43*w,b.y-h*w-h*.43*u);ctx.lineTo(b.x-h*u-h*.43*w,b.y-h*w+h*.43*u);ctx.closePath();ctx.fill();
+      line(x1,y1,x2,y2,c,1.8);const u=dx/n,w=dy/n,h=Math.min(9*stroke,n*.36);ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-h*u+h*.43*w,b.y-h*w-h*.43*u);ctx.lineTo(b.x-h*u-h*.43*w,b.y-h*w+h*.43*u);ctx.closePath();ctx.fill();
     };
-    const dot=(x:number,y:number,r:number,c:string)=>{const q=m.toScreen(x,y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,Math.max(3,m.len(r)),0,2*Math.PI);ctx.fill();};
+    const dot=(x:number,y:number,r:number,c:string)=>{const q=m.toScreen(x,y);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q.x,q.y,Math.max(3*mark,m.len(r)),0,2*Math.PI);ctx.fill();};
     ctx.save();
     if(p.mode==='eddy-damping-compare'){
       const L=lFor(p),o=computeObservables(s,p);
@@ -177,7 +183,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           // Angular overlap is explicitly a phenomenological pole-gap region.
           const q=m.toScreen(px,.5*L),r=m.len(L),a=Math.PI/2-.45,z=Math.PI/2+.45;
           ctx.save();ctx.strokeStyle=paper?'rgba(3,105,161,.18)':'rgba(56,189,248,.16)';ctx.lineWidth=m.len(.37*L);
-          ctx.beginPath();ctx.arc(q.x,q.y,r,a,z);ctx.stroke();ctx.strokeStyle=blue;ctx.lineWidth=1.2;ctx.setLineDash([4,4]);
+          ctx.beginPath();ctx.arc(q.x,q.y,r,a,z);ctx.stroke();ctx.strokeStyle=blue;ctx.lineWidth=1.2*stroke;ctx.setLineDash([4,4]);
           ctx.beginPath();ctx.arc(q.x,q.y,r,a,z);ctx.stroke();ctx.restore();
           label('gap-'+side,px,-.83*L,'等效阻尼极区 · f='+dampingOverlap(th).toFixed(2),muted);
         }
@@ -185,7 +191,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           dot(px,.5*L,.035*L,ink);line(px,.5*L,b.x,b.y,muted,2.5);
           const a=m.toScreen(b.x-.22*L,b.y+.15*L),c=m.toScreen(b.x+.22*L,b.y-.15*L),w=c.x-a.x,h=c.y-a.y;
           const grad=ctx.createLinearGradient(a.x,a.y,c.x,c.y);grad.addColorStop(0,paper?'#fde68a':'#fbd38d');grad.addColorStop(.45,paper?'#b45309':'#c08446');grad.addColorStop(1,paper?'#92400e':'#5e351e');
-          ctx.fillStyle=grad;ctx.strokeStyle=col;ctx.lineWidth=1.3;
+          ctx.fillStyle=grad;ctx.strokeStyle=col;ctx.lineWidth=1.3*stroke;
           if(solid){ctx.fillRect(a.x,a.y,w,h);ctx.strokeRect(a.x,a.y,w,h);}
           else{
             // Real gaps in the drawn conductor; no background-colour erasure.
@@ -202,7 +208,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
     const R=rFor(p),c=m.toScreen(0,0),r=m.len(R),follow=Math.hypot(s.px,s.py)>4*R;
     if(layers.has('vortexRings')&&!follow){
       const grad=ctx.createRadialGradient(c.x-r*.25,c.y-r*.25,0,c.x,c.y,r);grad.addColorStop(0,paper?'rgba(3,105,161,.05)':'rgba(56,189,248,.20)');grad.addColorStop(1,paper?'rgba(3,105,161,.10)':'rgba(56,189,248,.04)');
-      ctx.fillStyle=grad;ctx.strokeStyle=blue;ctx.lineWidth=2;ctx.beginPath();ctx.arc(c.x,c.y,r,0,2*Math.PI);ctx.fill();ctx.stroke();
+      ctx.fillStyle=grad;ctx.strokeStyle=blue;ctx.lineWidth=2*stroke;ctx.beginPath();ctx.arc(c.x,c.y,r,0,2*Math.PI);ctx.fill();ctx.stroke();
       if(s.bCurrent!==0)for(let ix=-2;ix<=2;ix++)for(let iy=-2;iy<=2;iy++){
         const x=ix*.42*R,y=iy*.42*R;if(x*x+y*y>R*R*.85)continue;const q=m.toScreen(x,y);
         ctx.strokeStyle=blue;ctx.fillStyle=blue;ctx.lineWidth=1;ctx.beginPath();ctx.arc(q.x,q.y,4,0,2*Math.PI);ctx.stroke();
@@ -210,7 +216,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
         else{ctx.beginPath();ctx.moveTo(q.x-2.5,q.y-2.5);ctx.lineTo(q.x+2.5,q.y+2.5);ctx.moveTo(q.x+2.5,q.y-2.5);ctx.lineTo(q.x-2.5,q.y+2.5);ctx.stroke();}
       }
       if(p.bDotRate!==0)for(const f of [.48,.86,1.3,1.65]){
-        ctx.strokeStyle=gold;ctx.globalAlpha=.55;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(c.x,c.y,r*f,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1;
+        ctx.strokeStyle=gold;ctx.globalAlpha=paper?.85:.55;ctx.lineWidth=1.3*stroke;ctx.beginPath();ctx.arc(c.x,c.y,r*f,0,2*Math.PI);ctx.stroke();ctx.globalAlpha=1;
         const dir=-Math.sign(p.bDotRate),a=Math.PI/5,b=a+dir*.15;
         arrow(R*f*Math.cos(a),R*f*Math.sin(a),R*f*Math.cos(b),R*f*Math.sin(b),gold);
       }
@@ -219,7 +225,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
     }
     if(layers.has('particle')){
       if(s.trail.length>1){
-        ctx.strokeStyle=green;ctx.lineWidth=1.8;ctx.beginPath();s.trail.forEach((a,i)=>{const q=m.toScreen(a.x,a.y);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
+        ctx.strokeStyle=green;ctx.lineWidth=1.8*stroke;ctx.beginPath();s.trail.forEach((a,i)=>{const q=m.toScreen(a.x,a.y);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
       }
       ctx.save();if(!paper){ctx.shadowColor=green;ctx.shadowBlur=13;}dot(s.px,s.py,.035*R,green);ctx.restore();
       const e=evalVortexField(s.px,s.py,R,p.bDotRate),mag=Math.hypot(e.Ex,e.Ey);

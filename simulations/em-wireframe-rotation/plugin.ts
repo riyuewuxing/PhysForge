@@ -89,6 +89,11 @@ const channels:readonly TelemetryChannelSpec[]=[
   {key:'drivePowerW',label:'外部恒速驱动功率',unit:'W',color:'#4ade80'},
   {key:'driveWorkJ',label:'外部驱动功',unit:'J',color:'#fbbf24'}
 ];
+/** Screen-space classroom ink. Compact views are unchanged; DPR never sets the scale. */
+export function wireTeachingMark(width:number,height:number):number{
+  if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return 1;
+  return Math.max(1,Math.min(3.2,width/1200,height/680));
+}
 export interface WireSafeRect{left:number;right:number;top:number;bottom:number}
 export function wireDiagramBounds(s:WireframeState,p:WireframeParams){
   const L=Math.max(.2,p.loopSizeL),H=Math.max(.4,p.zoneHeightH);
@@ -218,16 +223,17 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
   renderCanvas:(ctx,s,p,v,layers)=>{
     const m=createWorldMapper(v),paper=v.theme==='projector',ink=paper?'#0f172a':'#e2e8f0',muted=paper?'#475569':'#94a3b8',gold=paper?'#92400e':'#fbbf24',
       blue=paper?'#0369a1':'#38bdf8',rose=paper?'#be123c':'#fb7185',labels:CanvasLabel[]=[];
-    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{const pt=m.toScreen(x,y);labels.push({id,x:pt.x,y:pt.y,text,color,font});};
+    const mark=wireTeachingMark(v.width,v.height),stroke=Math.max(1,.85*mark);
+    const label=(id:string,x:number,y:number,text:string,color=ink,font='13px sans-serif')=>{const pt=m.toScreen(x,y);labels.push({id,x:pt.x,y:pt.y,text,color,font:font.replace(/(\d+(?:\.\d+)?)px/,(_,n)=>Math.round(Number(n)*mark)+'px')});};
     const line=(x1:number,y1:number,x2:number,y2:number,color:string,w=1.6,dash=false)=>{
-      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
+      const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=w*stroke;ctx.setLineDash(dash?[5,4]:[]);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);
     };
     const circle=(x:number,y:number,r:number,color:string,fill=false)=>{
-      const pt=m.toScreen(x,y);ctx.beginPath();ctx.arc(pt.x,pt.y,Math.max(2,m.len(r)),0,2*Math.PI);if(fill){ctx.fillStyle=color;ctx.fill();}else{ctx.strokeStyle=color;ctx.stroke();}
+      const pt=m.toScreen(x,y);ctx.beginPath();ctx.arc(pt.x,pt.y,Math.max(2*mark,m.len(r)),0,2*Math.PI);if(fill){ctx.fillStyle=color;ctx.fill();}else{ctx.strokeStyle=color;ctx.stroke();}
     };
     const arrow=(x1:number,y1:number,x2:number,y2:number,color:string)=>{
       const a=m.toScreen(x1,y1),b=m.toScreen(x2,y2),dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy);if(n<1e-7)return;
-      line(x1,y1,x2,y2,color,2);const ux=dx/n,uy=dy/n,h=Math.min(9,n*.3);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-h*ux+h*.45*uy,b.y-h*uy-h*.45*ux);ctx.lineTo(b.x-h*ux-h*.45*uy,b.y-h*uy+h*.45*ux);ctx.closePath();ctx.fill();
+      line(x1,y1,x2,y2,color,2);const ux=dx/n,uy=dy/n,h=Math.min(9*stroke,n*.3);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-h*ux+h*.45*uy,b.y-h*uy-h*.45*ux);ctx.lineTo(b.x-h*ux-h*.45*uy,b.y-h*uy+h*.45*ux);ctx.closePath();ctx.fill();
     };
     const L=p.loopSizeL,H=p.zoneHeightH;
     ctx.save();
@@ -237,7 +243,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
         const fieldColor=p.magneticB>=0?blue:rose;
         if(p.magneticB!==0)for(let ix=-2;ix<=2;ix++)for(let iy=-2;iy<=2;iy++){
           const x=ix*L*.48,y=iy*L*.48;if(x*x+y*y>L*L)continue;
-          const q=m.toScreen(x,y);ctx.strokeStyle=fieldColor;ctx.fillStyle=fieldColor;ctx.lineWidth=1.1;
+          const q=m.toScreen(x,y);ctx.strokeStyle=fieldColor;ctx.fillStyle=fieldColor;ctx.lineWidth=1.1*stroke;
           ctx.beginPath();ctx.arc(q.x,q.y,5,0,Math.PI*2);ctx.stroke();
           if(p.magneticB>0){ctx.beginPath();ctx.arc(q.x,q.y,1.5,0,Math.PI*2);ctx.fill();}
           else{ctx.beginPath();ctx.moveTo(q.x-3,q.y-3);ctx.lineTo(q.x+3,q.y+3);ctx.moveTo(q.x+3,q.y-3);ctx.lineTo(q.x-3,q.y+3);ctx.stroke();}
@@ -247,7 +253,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
         if(p.mode==='faraday-disk'){
           const grad=ctx.createRadialGradient(c.x-r*.4,c.y-r*.4,0,c.x,c.y,r);
           grad.addColorStop(0,paper?'#fde68a':'#fbd38d');grad.addColorStop(.5,paper?'#b45309':'#b46b25');grad.addColorStop(1,paper?'#92400e':'#4b2513');
-          ctx.save();ctx.globalAlpha=.72;ctx.fillStyle=grad;ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.beginPath();ctx.arc(c.x,c.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();
+          ctx.save();ctx.globalAlpha=.72;ctx.fillStyle=grad;ctx.strokeStyle=gold;ctx.lineWidth=2*stroke;ctx.beginPath();ctx.arc(c.x,c.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();
         }else{ctx.setLineDash([5,5]);ctx.lineWidth=1;circle(0,0,L,muted);ctx.setLineDash([]);}
         const x=L*Math.cos(s.angleRad),y=L*Math.sin(s.angleRad);
         ctx.save();if(!paper){ctx.shadowColor=gold;ctx.shadowBlur=8;}line(0,0,x,y,gold,5);ctx.restore();
@@ -272,12 +278,12 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
       for(let j=0;j<parts.length;j++){
         const [top,bottom]=parts[j]!,B=fieldAtWorldY((top!+bottom!)/2,p),color=B>=0?blue:rose;
         const a=m.toScreen(left,top!),b=m.toScreen(right,bottom!);
-        const grad=ctx.createLinearGradient(0,a.y,0,b.y);grad.addColorStop(0,B===0?'rgba(148,163,184,.03)':B>0?'rgba(56,189,248,.08)':'rgba(244,114,182,.08)');
-        grad.addColorStop(1,B===0?'rgba(148,163,184,.03)':B>0?'rgba(56,189,248,.18)':'rgba(244,114,182,.18)');
+        const grad=ctx.createLinearGradient(0,a.y,0,b.y);grad.addColorStop(0,B===0?'rgba(148,163,184,.03)':paper?(B>0?'rgba(3,105,161,.09)':'rgba(190,18,60,.09)'):B>0?'rgba(56,189,248,.08)':'rgba(244,114,182,.08)');
+        grad.addColorStop(1,B===0?'rgba(148,163,184,.03)':paper?(B>0?'rgba(3,105,161,.19)':'rgba(190,18,60,.19)'):B>0?'rgba(56,189,248,.18)':'rgba(244,114,182,.18)');
         ctx.fillStyle=grad;ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);line(left,top!,right,top!,muted,1,true);line(left,bottom!,right,bottom!,muted,1,true);
         if(B!==0)for(let ix=0;ix<7;ix++)for(let iy=0;iy<(p.fieldProfile==='linear-gradient'?6:3);iy++){
           const x=left+(ix+.5)*(right-left)/7,y=top!+(bottom!-top!)*(iy+.5)/(p.fieldProfile==='linear-gradient'?6:3),pt=m.toScreen(x,y),sign=Math.sign(fieldAtWorldY(y,p));
-          ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.1;ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,Math.PI*2);ctx.stroke();
+          ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.1*stroke;ctx.beginPath();ctx.arc(pt.x,pt.y,4,0,Math.PI*2);ctx.stroke();
           if(sign>0){ctx.beginPath();ctx.arc(pt.x,pt.y,1.2,0,Math.PI*2);ctx.fill();}
           else if(sign<0){ctx.beginPath();ctx.moveTo(pt.x-2.5,pt.y-2.5);ctx.lineTo(pt.x+2.5,pt.y+2.5);ctx.moveTo(pt.x+2.5,pt.y-2.5);ctx.lineTo(pt.x-2.5,pt.y+2.5);ctx.stroke();}
         }
@@ -288,7 +294,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
     }
     if(layers.has('conductor')){
       const cy=s.centerY,half=L/2;
-      ctx.save();ctx.lineWidth=3.6;if(!paper){ctx.shadowColor=gold;ctx.shadowBlur=9;}
+      ctx.save();ctx.lineWidth=3.6*stroke;if(!paper){ctx.shadowColor=gold;ctx.shadowBlur=9;}
       if(p.loopShape==='circle')circle(0,cy,half,gold);
       else {const pts=outline(cy,L,p.loopShape);ctx.strokeStyle=gold;ctx.beginPath();pts.forEach((q,i)=>{const pt=m.toScreen(q.x,q.y);if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);});ctx.stroke();}
       ctx.restore();
