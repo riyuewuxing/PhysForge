@@ -53,7 +53,7 @@ const installPaint = () => {
           b: Math.max(...ps.map(p => p[1]))
         });
         if (op === 'fillRect' && a[0] === 0 && a[1] === 0 && Math.abs(a[2] * m.a - c.width) < 2 && Math.abs(a[3] * m.d - c.height) < 2) {
-          paints.set(c, { texts: [], arrows: [], structures: [], pendingPill: null, panelBox:null, strokeCount: 0, fillCount: 0 });
+          paints.set(c, { texts: [], arrows: [], structures: [], pendingPill: null, panelBox:null, waveStrokes:[], strokeCount: 0, fillCount: 0 });
         }
         const p = paints.get(c);
         if (p) {
@@ -61,6 +61,9 @@ const installPaint = () => {
           if (op === 'stroke'){
             p.strokeCount += 1;
             const col=String(this.strokeStyle).toLowerCase();
+            if(q&&!q.curved&&q.moves===1&&q.points.length>=2&&new Set(['#0369a1','#38bdf8','#be123c','#f472b6','#475569','#94a3b8','#92400e','#fbbf24','#f59e0b','#fde68a','#78350f']).has(col)){
+              p.waveStrokes.push({color:col,points:q.closed?[...q.points,q.points[0]]:q.points.slice(),pad:this.lineWidth*Math.hypot(m.a,m.b)*sx/2});
+            }
             if(q&&!q.curved&&q.moves===1&&q.points.length>=2&&(['#334155','#cbd5e1'].includes(col)||(q.points.length>2&&vectorColors.has(col)))){
               p.structures.push({points:q.closed?[...q.points,q.points[0]]:q.points.slice(),pad:Math.max(1,this.lineWidth*Math.hypot(m.a,m.b)*sx/2),kind:'structure'});
             }
@@ -180,6 +183,23 @@ try{
        for(const o of p.overlays)if(overlap(q,o))row.issues.push('overlay '+q.t+' '+o.id);
       }
       for(let k=0;k<texts.length;k++)for(let j=k+1;j<texts.length;j++)if(overlap(texts[k],texts[j]))row.issues.push('text overlap '+texts[k].t+' / '+texts[j].t);
+      // Clip actual recorded line segments against glyph ink boxes, not
+      // the bounding boxes of a complete curve. Magnet N/S letters are
+      // deliberately inside their own pole faces, not chart annotations.
+      const hits=(a,b,q,pad)=>{
+        const dx=b[0]-a[0],dy=b[1]-a[1];let lo=0,hi=1;
+        for(const [v,w] of [[-dx,a[0]-q.l+pad],[dx,q.r+pad-a[0]],[-dy,a[1]-q.u+pad],[dy,q.b+pad-a[1]]]){
+          if(Math.abs(v)<1e-10){if(w<0)return false;continue;}
+          const k=w/v;if(v<0)lo=Math.max(lo,k);else hi=Math.min(hi,k);
+          if(lo>hi)return false;
+        }
+        return true;
+      };
+      if(!p.paint.waveStrokes?.length)row.issues.push('missing real wave strokes');
+      else for(const q of texts.filter(q=>!['N','S'].includes(q.t))){
+        const hit=p.paint.waveStrokes.find(s=>s.points.slice(1).some((b,k)=>hits(s.points[k],b,q,s.pad)));
+        if(hit)row.issues.push('actual stroke crosses teaching glyph '+q.t+' '+hit.color);
+      }
       if(JSON.stringify(p.state)!==JSON.stringify(initial))row.issues.push('paused physical state changed');
       if(p.css[0]<360)row.issues.push('canvas lane is not full-width');
       const formula=p.overlays.find(o=>o.id==='fullscreen-formula');
