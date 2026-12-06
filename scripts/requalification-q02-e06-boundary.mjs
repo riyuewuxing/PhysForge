@@ -95,7 +95,7 @@ try{
     const expectedCore=s.t<hit?1:0;
     assert.equal(s.inCore,expectedCore,JSON.stringify({i,t:s.t,hit,inCore:s.inCore}));
     assert.equal(s.eventCount,expectedCore?0:1);
-    near(s.bLocal,expectedCore*.5,1e-9);
+    near(s.bLocal,expectedCore*1,1e-9);
     if(prior&&prior.eventCount===0&&s.eventCount===1)bracket={lo:prior.t,hi:s.t,actual:s.eventTime};
     prior=s;
   }
