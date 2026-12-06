@@ -29,7 +29,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: |
           mkdir -p artifacts/chat01-f02-r2-build
-          node --check docs/final-parallel/chat01/x02-risk-r2-audit.mjs
+          node --check docs/final-parallel/chat01/f02-risk-audit.mjs
           node --check docs/final-parallel/chat01/f02-offline-audit.mjs
           pnpm typecheck
           pnpm exec vitest run simulations/em-3d-magnetic-fields apps/web/src/stage/e10SceneFocus.test.ts simulations/em-electrostatic-field apps/web/src/stage/e01-deflection-camera.test.ts simulations/mech-collision-recoil simulations/exp-electrical-error-lab simulations/modern-nuclear-recoil-decay simulations/thermo-cycles-kinetic-md --reporter=json --outputFile=artifacts/chat01-f02-r2-build/tests.json
