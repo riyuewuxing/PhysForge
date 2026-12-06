@@ -1,4 +1,4 @@
-name: V4 final chat02 T01 scoped offline N01 N02
+name: V4 final chat02 T01 repaired offline N01 N02
 on:
   push:
     branches: ['cloud/v4-final-chat02']
