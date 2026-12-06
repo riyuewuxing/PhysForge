@@ -10,6 +10,7 @@
   "assigned_base": "453365a4279b215a0aac2802737f8b9ba1d49522",
   "changed_paths": [
     "simulations/comp-relativity-quantum-tunneling/geometry.ts",
+    "simulations/comp-relativity-quantum-tunneling/plugin.ts",
     "simulations/comp-relativity-quantum-tunneling/engine.test.ts",
     "scripts/v4-fixed-p02-c03.mjs",
     ".github/workflows/v4-fixed-p02-c03.yml"
@@ -18,7 +19,7 @@
     "physics_changed": false,
     "engine_or_preset_changed": false,
     "shared_host_or_renderer_changed": false,
-    "summary": "Responsive geometry/canvas text presentation only. TDSE mobile captions and x-axis label have measured clearance; Minkowski mobile title, event summary, static proper-time legend and lower comparison panel are reflowed without changing event coordinates, Lorentz transforms, observables, timeline semantics, graph slope, axes, or stock parameters. Desktop geometry remains unchanged."
+    "summary": "C03-owned plugin passes the actual viewport into responsive geometry selection, plus phone-only canvas layout changes. TDSE mobile captions and x-axis label have measured clearance; Minkowski mobile title, event summary, static proper-time legend and lower comparison panel are reflowed without changing event coordinates, Lorentz transforms, observables, timeline semantics, graph slope, axes, or stock parameters. Desktop geometry remains unchanged; shared renderer and host code are untouched."
   },
   "verification": {
     "run_id": 47608049490,

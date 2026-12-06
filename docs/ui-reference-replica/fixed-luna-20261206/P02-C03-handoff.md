@@ -7,7 +7,7 @@
 
 ## Delivered
 
-A C03-only responsive presentation adjustment in `geometry.ts`, focused regression tests, a public browser audit script and a branch/path-limited public Actions workflow. No physics, engine, preset, shared renderer or host code changed. TDSE retains all tick values and distinguishes finite-box occupation from asymptotic scattering. Actual Canvas paint-bounds evidence found and eliminated caption collisions. The mobile Minkowski event caption, static twin proper-time comparison and axes were spaced and reflowed; Lorentz geometry and static analytic semantics remain unchanged. Desktop geometry retains its prior coordinates.
+A C03-owned viewport handoff in `plugin.ts` plus responsive presentation geometry in `geometry.ts`, focused regression tests, a public browser audit script and a branch/path-limited public Actions workflow. No physics, engine, preset, shared renderer or host code changed. TDSE retains all tick values and distinguishes finite-box occupation from asymptotic scattering. Actual Canvas paint-bounds evidence found and eliminated caption collisions. The mobile Minkowski event caption, static twin proper-time comparison and axes were spaced and reflowed; Lorentz geometry and static analytic semantics remain unchanged. Desktop geometry retains its prior coordinates.
 
 Final public run [47608049490](https://github.com/riyuewuxing/PhysForge/actions/runs/47608049490) tested exact commit `d485dce133828b2373d21a2613d4ffabded1b85d` and passed C03 tests, web typecheck/build, real Chromium captures/audits, motion checks and per-file SHA256 verification.
 
