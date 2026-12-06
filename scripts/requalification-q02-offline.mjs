@@ -54,7 +54,7 @@ try{
     const panelButton=page.getByTestId('sf-toggle-parameters');
     if(await panelButton.getAttribute('aria-expanded')!=='true')await panelButton.click();
     const canvas=page.getByTestId('sf-canvas'),play=page.getByTestId('sf-play-pause');
-    const read=()=>canvas.evaluate(c=>JSON.parse(c.dataset[model==='em-eddy-vortex-field'?'eddyRendered':'wireRendered']||'null'));
+    const read=()=>canvas.evaluate((c,model)=>JSON.parse(c.dataset[model==='em-eddy-vortex-field'?'eddyRendered':'wireRendered']||'null'),model);
     for(const id of ids){
       const preset=page.locator('[data-testid="sf-preset-list"] [data-preset-id="'+id+'"]');
       await preset.click();
