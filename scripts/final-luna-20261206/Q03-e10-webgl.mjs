@@ -168,11 +168,15 @@ try{
   await selectPreset(page,id,true);
   await page.waitForFunction(([id,mode])=>{const s=JSON.parse(document.querySelector('[data-testid=three-stage-container]')?.dataset.magneticRendered||'null');return s?.t===0&&s.geometryType===mode&&document.querySelector('[data-testid=preset-select]')?.value===id;},[id,mode]);
   await settle();
+  await page.waitForFunction(()=>document.querySelector('[data-testid=three-stage-container]')?.dataset.e10AutoFit==='true',null,{timeout:15000});
+  if(['straight-wire','parallel-wires','finite-solenoid'].includes(mode))
+    await page.waitForFunction(()=>{const n=document.querySelector('[data-testid=three-stage-container]');return !!(n?.dataset.e10WireBounds||n?.dataset.e10SolenoidBounds);},null,{timeout:15000});
   const start=await stage.evaluate(n=>({field:n.dataset.renderedFieldArrow,force:n.dataset.renderedForceArrow,lines:Number(n.dataset.fieldLineCount),conductors:Number(n.dataset.conductorCount),arrow:Number(n.dataset.currentArrowDirection),currentArrows:Number(n.dataset.currentArrowCount)}));
   if(mode==='uniform-helix')assert.equal(start.conductors,0,id+' uniform field must not invent conductors');
   else assert.ok(start.conductors>0,id+' actual conductor mesh is missing');
   if(mode!=='uniform-helix'&&m.I!==0)assert.ok(start.lines>0,id+' actual computed field mesh is missing');
   const initialFrame=await frameMetrics();const initialBounds=checkFrameMetrics(id,initialFrame);
+  if(['straight-wire','parallel-wires','finite-solenoid'].includes(mode))assert.equal(Object.keys(initialBounds).length,1,id+' actual 3D projection bounds missing');
   if(mode==='straight-wire')assert.deepEqual([start.conductors,start.arrow],[1,-1]);
   if(mode==='uniform-helix'&&m.B===0)assert.deepEqual([start.field,start.force,start.lines],['false','false',0]);
   if(id==='uniform-parallel-only')assert.equal(start.force,'false');
