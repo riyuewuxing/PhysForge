@@ -1,0 +1,59 @@
+{
+  "turn": 2,
+  "model": "em-3d-magnetic-fields",
+  "strictSigned": 0,
+  "sessionSigned": 8,
+  "sessionTotal": 41,
+  "product": "6111401d702e450f10e18d212e1effbf4513f5d0",
+  "priorProduct": "e242223915c1c4dc38e67804c918db085df2bca9",
+  "runs": [
+    {
+      "id": 47671345016,
+      "success": 2,
+      "total": 14,
+      "buildArtifact": 15997255049,
+      "distArtifact": 15995734582,
+      "offlineArtifact": 15996886887,
+      "offlineCases": 54,
+      "offlinePng": 117,
+      "tests": 43,
+      "nativeActualArtifact": 15996882012,
+      "nativeDownloads": 9,
+      "nativePreviewBboxPass": 9,
+      "dynamicSampleCount": 117,
+      "red": "All 12 online jobs fail due erroneous nine-beat generated Story assumption; actual authored four beats. Phone B label clips; solenoid stale panel metadata; Story title overlaps fixed legend."
+    },
+    {
+      "id": 47671901034,
+      "success": 2,
+      "total": 14,
+      "buildArtifact": 15995889881,
+      "distArtifact": 15995864706,
+      "offlineArtifact": 15997740347,
+      "red": "Still original Story audit locator; inspect actual row reports separately."
+    }
+  ],
+  "historical": {
+    "domainBodyArtifacts": [
+      15978045872,
+      15977816160,
+      15977478437
+    ],
+    "traceArtifact": 15726087703,
+    "traceRun": 47117238924,
+    "samples": 276,
+    "engineBlob": "63abd781e78423ba7d718c91cabe807105805ed5",
+    "presetsBlob": "9a96f1632662e0e3310340f3448e90c4dbc53493"
+  },
+  "fixes": [
+    "stock native worksheet, physical z-y projection and signed parameters",
+    "model-specific actual title/legend/label layout (ThreeStage isMag3d exact guard)",
+    "Canvas projection caption and degenerate cases explanation"
+  ],
+  "remaining": [
+    "inspect second-run raw online/offline reports and actual images",
+    "authored four-beat Story and live layer/camera controls",
+    "resolve any remaining visual red and sign exact nine rows only after A–G"
+  ],
+  "restrictions": "Public repo only; no private Actions/local MCP/main/deploy; no full delivery."
+}
