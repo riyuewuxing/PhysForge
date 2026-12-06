@@ -24,11 +24,11 @@ export function coriolisFrames(s:State,p:Params){
 export function advancedBounds(s:State,p:Params):DiagramIR['viewBox']{
   if(p.mode==='double-pendulum'){
     const r=p.l1M+p.l2M;
-    return {minX:-r-.30,minY:-r-.58,maxX:2.65*r+.30,maxY:r+.72};
+    return {minX:-r-.30,minY:-r-1.12,maxX:2.65*r+.30,maxY:r+1.34};
   }
-  if(p.mode==='normal-modes')return {minX:-3.1,minY:-2.02,maxX:3.1,maxY:1.80};
+  if(p.mode==='normal-modes')return {minX:-3.1,minY:-3.16,maxX:3.1,maxY:1.80};
   const {r,right}=coriolisFrames(s,p),pad=Math.max(.39,.09*r),u=Math.max(.18,.05*r);
-  return {minX:-right.x-r-pad,minY:-r-3*u,maxX:right.x+r+pad,maxY:r+3.5*u};
+  return {minX:-right.x-r-pad,minY:-r-6.2*u,maxX:right.x+r+pad,maxY:r+3.5*u};
 }
 export function advancedViewBounds(s:State,p:Params,v:Viewport){
   const b=advancedBounds(s,p),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
@@ -47,11 +47,10 @@ export function advancedItems(s:State,p:Params):Item[]{
   const circle=(a:Point,r:number,role:Role='ink',fill=false,dashed=false)=>add({kind:'circle',cx:a.x,cy:a.y,r,fill,dashed},role);
   const label=(x:number,y:number,text:string,role:Role='ink',align:'start'|'middle'|'end'='middle')=>add({kind:'text',x,y,text,align},role);
   const trajectory=(points:Point[],role:Role,dashed=false)=>{if(points.length>1)add({kind:'trajectory',points,dashed},role);};
-  const bounds=advancedBounds(s,p);
   if(p.mode==='double-pendulum'){
     const r=p.l1M+p.l2M,pivot=pt(0,0),main=pendulumBobs(s.dpState,p),shadow=pendulumBobs(s.dpShadow,p);
-    label((bounds.minX+bounds.maxX)/2,r+.48,'双摆 · 绝对角相对铅直向下 · 相邻初角差 10⁻⁴ rad');
-    label(0,r+.22,'主摆实线 · 邻近摆虚线','muted');
+    label(0,r+1.12,'双摆 · 绝对角相对铅直向下 · 相邻初角差 10⁻⁴ rad');
+    label(0,r+.40,'主摆实线 · 邻近摆虚线','muted');
     for(const [b,role,dashed] of [[shadow,'shadow',true],[main,'main',false]] as const){
       line(pivot,b[0],role,dashed);line(b[0],b[1],role,dashed);
       circle(b[0],.045*Math.sqrt(p.m1Kg),role,true);circle(b[1],.045*Math.sqrt(p.m2Kg),role,true);
@@ -59,18 +58,19 @@ export function advancedItems(s:State,p:Params):Item[]{
     circle(pivot,.04,'ink',true);line(pivot,pt(0,-r),'muted',true);
     const x0=r+.28,x1=2.52*r,y0=-.62*r,y1=.62*r;
     const wc=Math.max(1,Math.ceil(Math.max(...s.poincarePts.map(z=>Math.abs(z.w2)),0)));
-    label((x0+x1)/2,y1+.27,'庞加莱截面 θ₁=2πk，ω₁>0','warm');
+    const plotCenter=(x0+x1)/2;
+    label(plotCenter,y1+.82,'庞加莱截面 θ₁=2πk，ω₁>0','warm');
     add({kind:'rect',x:x0,y:y0,width:x1-x0,height:y1-y0},'muted');
     line(pt((x0+x1)/2,y0),pt((x0+x1)/2,y1),'muted',true);
     line(pt(x0,0),pt(x1,0),'muted',true);
     for(const z of s.poincarePts)circle(pt(x0+(z.th2+Math.PI)/(2*Math.PI)*(x1-x0),(y1/wc)*z.w2),.020*r,'warm',true);
-    label(x0,y0-.13,'−π','muted');label(x1,y0-.13,'π','muted');label((x0+x1)/2,y0-.26,'θ₂ / rad','muted');
+    label(x0+.10,y0-.72,'−π','muted','start');label(x1-.10,y0-.72,'π','muted','end');label(plotCenter,y0-.32,'θ₂ / rad','muted');
     label(x0-.07,y1,fmt(wc)+'','muted','end');label(x0-.07,y0,'−'+fmt(wc),'muted','end');
-    label(x0,y1+.12,'ω₂ / rad·s⁻¹','muted','start');
-    label((x0+x1)/2,y0-.45,'保留截面点 '+s.poincarePts.length+' / 120','muted');
+    label(x0+.08,y1+.22,'ω₂ / rad·s⁻¹','muted','start');
+    label(plotCenter,y0-.98,'截面点 '+s.poincarePts.length+' / 120','muted');
     const obs=computeObservables(s,p);
-    label(0,-r-.17,'L₁='+fmt(p.l1M)+' m  L₂='+fmt(p.l2M)+' m','ink');
-    label((bounds.minX+bounds.maxX)/2,-r-.37,'主值角距 '+obs.dpDivergenceRad!.toExponential(2)+' rad；主轨能量最大相对漂移 '+s.dpMaxRelDrift.toExponential(2),'ink');
+    label(0,-r-.18,'L₁='+fmt(p.l1M)+' m  L₂='+fmt(p.l2M)+' m','ink');
+    label(0,-r-.88,'主值角距 '+obs.dpDivergenceRad!.toExponential(2)+' rad；主轨能量最大相对漂移 '+s.dpMaxRelDrift.toExponential(2),'ink');
   }else if(p.mode==='normal-modes'){
     const q=normalQuantities(s,p),[a,b]=normalCenters(s,p),half=.16;
     label(0,1.55,'等质量双振子 · 同一位移比例 · 真实时间波形');
@@ -90,9 +90,9 @@ export function advancedItems(s:State,p:Params):Item[]{
     label(0,.18,'x₁ 实线='+fmt(q.x1)+' m · x₂ 虚线='+fmt(q.x2)+' m');
     label(left+.10,mid+(top-bottom)*.44,fmt(amax)+' m','muted','start');
     label(left+.10,mid-(top-bottom)*.44,'−'+fmt(amax)+' m','muted','start');
-    label(0,-1.37,'K='+fmt(q.K)+' J · U墙='+fmt(q.Uwall)+' J · U耦合='+fmt(q.Ucoupling)+' J');
-    label(0,-1.58,'E同相='+fmt(q.Es)+' J · E反相='+fmt(q.Ea)+' J · E总='+fmt(q.E)+' J','green');
-    label(0,-1.79,'ω₁='+fmt(q.w1)+' rad/s；ω₂='+fmt(q.w2)+' rad/s','muted');
+    label(0,-1.45,'K='+fmt(q.K)+' J · U墙='+fmt(q.Uwall)+' J · U耦合='+fmt(q.Ucoupling)+' J');
+    label(0,-2.17,'E同相='+fmt(q.Es)+' J · E反相='+fmt(q.Ea)+' J · E总='+fmt(q.E)+' J','green');
+    label(0,-2.89,'ω₁='+fmt(q.w1)+' rad/s；ω₂='+fmt(q.w2)+' rad/s','muted');
   }else{
     const sc=coriolisFrames(s,p),q=coriolisQuantities(s,p),r=sc.r,u=Math.max(.18,.05*r);
     label(0,r+2.6*u,'无界旋转坐标平面 · 参考圆不是物理边界');
@@ -108,7 +108,7 @@ export function advancedItems(s:State,p:Params):Item[]{
       label(center.x,r+.9*u,title,role);
       label(center.x,-r-1.25*u,'r='+fmt(Math.hypot(head.x-center.x,head.y-center.y))+' m','muted');
     }
-    label(0,-r-2.1*u,'同一长度比例 · 参考圆半径 '+fmt(r)+' m · 双系位置偏差 '+q.positionError.toExponential(2)+' m','ink');
+    label(0,-r-5.0*u,'同一长度比例 · 参考圆半径 '+fmt(r)+' m · 双系位置偏差 '+q.positionError.toExponential(2)+' m','ink');
   }
   return out;
 }

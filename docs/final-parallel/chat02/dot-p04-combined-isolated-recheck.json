@@ -1,0 +1,10 @@
+{
+  "productBase": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "stageParent": "9dd18ccf58e43eb410e4d9101d371198fa420abf",
+  "workerParent": "cf761a43bee1386a3fad4776c4ebad4903ff4070",
+  "branch": "cloud/v4-final-dot-p04-recheck",
+  "workflow": ".github/workflows/v4-final-dot-p04-isolated-recheck.yml",
+  "visibility": "public",
+  "runner": "ubuntu-latest",
+  "scope": "R02/R03 original phone matrix and their targeted tests on an isolated browser fixture; excluded module absent from checkout, registry modified only in ephemeral runner. Not exact full release distribution, desktop, offline, SVG, physical signoff or official A–G."
+}
