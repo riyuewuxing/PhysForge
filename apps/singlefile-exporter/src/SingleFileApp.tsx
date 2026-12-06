@@ -99,6 +99,14 @@ function resolveSliceCamera(params:ParamRecord,width:number,height:number){
         offsetX:width/2-.45*width-.55*ppm,offsetY:0};
     }
   }
+  // The compact landscape MD stage shares height with its real scope.
+  // Maximize the usable diagram height instead of the default .24 ratio;
+  // preserve the 10px minimum text and the common isotropic particle scale.
+  if(thermalCycleSlice&&params.mode==='kinetic-md-box'&&width>=500&&height>=210&&height<=260){
+    const b={minX:-2.52,maxX:2.52,minY:-1.63,maxY:1.50};
+    const ppm=Math.min((width-24)/(b.maxX-b.minX),(height-8)/(b.maxY-b.minY));
+    if(Number.isFinite(ppm)&&ppm>0)return {scale:ppm/Math.max(1,.24*Math.min(width,height)),offsetX:width/2-.45*width,offsetY:(b.minY+b.maxY)/2*ppm};
+  }
   // F02 static valid P–V path: the offline canvas can be taller than it is
   // wide. The generic default ratio crops the pressure ticks and right ledger.
   // Fit the whole authored diagram including numeric label slot extents, not

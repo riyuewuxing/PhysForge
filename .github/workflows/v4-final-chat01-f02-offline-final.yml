@@ -1,4 +1,4 @@
-name: V4 final chat01 F02 offline fit and measured ink
+name: V4 final chat01 F02 offline fit and measured ink R2 (compact MD)
 on:
   push:
     branches: ['cloud/v4-final-chat01']
