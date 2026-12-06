@@ -164,13 +164,22 @@ try{
     const url=new URL(serverResult.origin);url.searchParams.set('model',model);
     await mobile.goto(url.href,{waitUntil:'networkidle'});
     await mobile.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
-    const optionReady=await mobile.waitForFunction(id=>{
+    // The compact app intentionally starts with its parameter drawer closed. Open it
+    // through the actual mobile rail before judging the selector or capturing evidence.
+    let optionReady=await mobile.waitForFunction(id=>{
       const select=document.querySelector('[data-testid="preset-select"]');
       return [...(select?.options??[])].some(option=>option.value===id);
-    },preset,{timeout:12000}).then(()=>true).catch(()=>false);
+    },preset,{timeout:2000}).then(()=>true).catch(()=>false);
+    if(!optionReady){
+      await mobile.getByTestId('rail-btn-parameters').click();
+      optionReady=await mobile.waitForFunction(id=>{
+        const select=document.querySelector('[data-testid="preset-select"]');
+        return [...(select?.options??[])].some(option=>option.value===id);
+      },preset,{timeout:10000}).then(()=>true).catch(()=>false);
+    }
     if(!optionReady){
       const available=await mobile.locator('[data-testid="preset-select"] option').evaluateAll(options=>options.map(option=>option.value).filter(Boolean));
-      mobileRows.push({model,requestedPreset:preset,status:'HOLD_PRESET_OPTION_UNAVAILABLE',available});
+      mobileRows.push({model,requestedPreset:preset,status:'HOLD_PRESET_OPTION_UNAVAILABLE_AFTER_OPENING_PARAMETER_RAIL',available});
       continue;
     }
     await selectPreset(mobile,preset,true);
