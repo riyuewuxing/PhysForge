@@ -1,0 +1,98 @@
+{
+  "status": "INTEGRATION_PREP_ONLY",
+  "repository": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-final-codex-luna02",
+  "sourceSha": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "scope": {
+    "modelId": "stse-em-launch-regen-brake",
+    "presets": [
+      "ev-pure-em-regen-brake",
+      "ev-blended-regen-mech"
+    ],
+    "productFilesChanged": []
+  },
+  "sourceEquivalence": {
+    "reference": "docs/v4-f06-civilian-regen-archival-directions.json",
+    "referenceRuntime": "ad3d613b8a60c1a58f332ddabd2a0a5813badbec",
+    "matchingModelBlobCount": 5,
+    "modelBlobCount": 5,
+    "matchingPaths": [
+      "simulations/stse-em-launch-regen-brake/PHYSICS_SPEC.md",
+      "simulations/stse-em-launch-regen-brake/engine.test.ts",
+      "simulations/stse-em-launch-regen-brake/engine.ts",
+      "simulations/stse-em-launch-regen-brake/plugin.ts",
+      "simulations/stse-em-launch-regen-brake/presets.ts"
+    ]
+  },
+  "archivedScopedEvidence": {
+    "scopeNote": "The archived receipt states that only the two civilian regenerative-braking presets were read/scored.",
+    "online": {
+      "runId": 46825396670,
+      "runConclusion": "success",
+      "runSourceSha": "9468591ef4e8716ecfa947aa71af42b7a18b87a4",
+      "artifactId": 15578635782,
+      "artifactSha256": "7e8e1fc44beebadc9b6913518bca5397554d527f05fc9f3dc7de73862d2f577f",
+      "summarySha256": "b2fe91e0c201b121af06a2f73ce6cc8c8f60d5e655f8559df87fdeac27e75569",
+      "scopedReadoutCount": 3,
+      "energyLedgerResidualJ": [
+        2.9103830456733704e-10,
+        2.991873770952225e-8,
+        2.9103830456733704e-11
+      ],
+      "strict": false
+    },
+    "offline": {
+      "runId": 46820370291,
+      "runConclusion": "failure",
+      "runSourceSha": "8dcda1383b21be884ebfc2f761428e9363817479",
+      "jobId": 143252661720,
+      "jobConclusion": "success",
+      "jobScopeNote": "The exact job is labeled as a 43-slice offline size/extra-load gate; the archived receipt reports six F06 readouts, but this is not counted as an isolated rerun here.",
+      "artifactId": 15575951038,
+      "artifactSha256": "c0c7f41d4675f474fcb730c65a91ff5663ec9aead900c144b268f21178e4549a",
+      "summarySha256": "7d7d54367b88aaca7d5cbb0ea0f75c55520753d58451b7001c01d22649c4ef52",
+      "archivedReceiptReadoutCount": 6,
+      "reportedMaxSpeedErrorMps": 1.47e-12,
+      "reportedEnergyChannelErrorJ": 1.72e-8
+    }
+  },
+  "latestScopedQualification": {
+    "strict": "HOLD",
+    "geometryAndState": "PARTIAL_REAL_STATE_AND_GEOMETRY",
+    "visualReview": "SIX_SIZE_DUAL_THEME_CAPTURE_REVIEW_PENDING",
+    "nativeReview": "INITIAL_LATE_NATIVE_GLYPH_PASS_REVIEW_PENDING",
+    "controls": "OPEN_UNBOUND",
+    "offline": "DESKTOP_PHONE_FILE_SCOPED_PASS_T03",
+    "timeline": "FOCUSED_F06_CIVILIAN_REGEN_ENERGY_ORACLE_PASS_FULL_TIMELINE_PENDING",
+    "strictSignedCount": "0/2"
+  },
+  "newGateStatus": {
+    "rootE2e": "NOT_RUN",
+    "subpathE2e": "NOT_RUN",
+    "browserCasesDefined": 4,
+    "browserCasesExecuted": 0,
+    "nativeArtifactReview": "HOLD",
+    "currentSourceFileOfflineReplay": "NOT_RUN",
+    "nodeSyntaxChecks": "3/3 PASS",
+    "broadGates": {
+      "pnpm typecheck": "NOT_RUN",
+      "pnpm test": "NOT_RUN",
+      "pnpm verify:packs": "NOT_RUN",
+      "pnpm verify:scenes": "NOT_RUN",
+      "pnpm verify:vault": "NOT_RUN",
+      "pnpm build": "NOT_RUN",
+      "existing whole-suite subpath and visual audits": "NOT_RUN"
+    },
+    "githubActionsTriggered": false,
+    "matchingPushWorkflows": 0,
+    "branchWorkflowRunsObserved": 0,
+    "actionsRunIdsCreated": []
+  },
+  "actionableBlockers": [
+    "Run only against a confirmed isolated server for this checkout; app registry/module isolation has not been established, so root and subpath browser gates remain NOT_RUN.",
+    "Capture and review actual browser originals for both civilian presets, both base paths, and required risk viewports.",
+    "Complete the blended preset first-stop timeline near 6.166 seconds and verify no reversal, current, or energy drift; the pure preset approaches zero asymptotically.",
+    "Review actual initial and late native exports and close glyph/size issues before strict sign-off.",
+    "Keep broad repository gates NOT_RUN unless an authorized isolated fixture is established; the current scripts do not replace the release contract."
+  ]
+}
