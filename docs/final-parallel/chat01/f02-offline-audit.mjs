@@ -70,14 +70,30 @@ function sample(s,base) {
 
 function verify(s){assert.ok(s&&modes.includes(s.mode));if(s.mode==='kinetic-md-box')return sample(s,{kineticEnergy:s.initialKineticEnergy});return checkCycle(s);}
 const report={source,htmlSha256:hash(fs.readFileSync(html)),rows:[],errors:[],external:[],status:'RUNNING'};
+function offlineInkHook(){
+ const P=CanvasRenderingContext2D.prototype,frames=new WeakMap(),active=c=>c.canvas.dataset.testid==='sf-canvas';
+ const wrap=(n,f)=>{const original=P[n];P[n]=function(...args){if(active(this))f(this,args);return Reflect.apply(original,this,args);};};
+ const map=(c,x,y)=>{const t=c.getTransform(),r=c.canvas.getBoundingClientRect();return {x:(t.a*x+t.c*y+t.e)*r.width/c.canvas.width,y:(t.b*x+t.d*y+t.f)*r.height/c.canvas.height};};
+ for(const n of ['clearRect','fillRect'])wrap(n,(c,[x,y,w,h])=>{const t=c.getTransform();if(Math.abs(x)<1&&Math.abs(y)<1&&Math.abs(w*t.a-c.canvas.width)<3&&Math.abs(h*t.d-c.canvas.height)<3)frames.set(c.canvas,[]);});
+ wrap('fillText',(c,[text,x,y,maxWidth])=>{const a=frames.get(c.canvas);if(a){const m=c.measureText(text),scale=Number.isFinite(maxWidth)&&m.width>0?Math.min(1,maxWidth/m.width):1;a.push({text:String(text),a:map(c,x-m.actualBoundingBoxLeft*scale,y-m.actualBoundingBoxAscent),b:map(c,x+m.actualBoundingBoxRight*scale,y+m.actualBoundingBoxDescent)});}});
+ window.__f02OfflineInk=()=>frames.get(document.querySelector('[data-testid=sf-canvas]'))||[];
+}
 const browser=await launchBrowser(),sizes=[{width:390,height:844},{width:1024,height:571},{width:1280,height:720}];
 const physical=q=>q;
 try{
  for(const viewport of sizes){const context=await browser.newContext({viewport,deviceScaleFactor:viewport.width===390?2:1,locale:'zh-CN',offline:true,serviceWorkers:'block'});
+ await context.addInitScript(offlineInkHook);
  const page=await context.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>report.errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))report.external.push(r.url());});
  const cv=page.getByTestId('sf-canvas'),toggle=page.getByTestId('sf-toggle-parameters'),panel=page.getByTestId('sf-parameter-panel');
  const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
  const read=()=>cv.evaluate(n=>JSON.parse(n.dataset.thermalRendered||'null'));
+ const checkInk=async(row,tag)=>{
+ const ink=await cv.evaluate(c=>({width:c.getBoundingClientRect().width,height:c.getBoundingClientRect().height,labels:window.__f02OfflineInk()}));
+ const issues=[];for(const t of ink.labels)if(t.a.x<-.5||t.b.x>ink.width+.5||t.a.y<-.5||t.b.y>ink.height+.5)issues.push({kind:'clip',text:t.text,a:t.a,b:t.b});
+ for(let i=0;i<ink.labels.length;i++)for(let j=i+1;j<ink.labels.length;j++){const a=ink.labels[i],b=ink.labels[j],w=Math.min(a.b.x,b.b.x)-Math.max(a.a.x,b.a.x),h=Math.min(a.b.y,b.b.y)-Math.max(a.a.y,b.a.y);if(w>.5&&h>.5)issues.push({kind:'overlap',a:a.text,b:b.text,w,h});}
+ row.checks.push({tag,ink,issues});assert.ok(ink.labels.length>=5,'missing real offline ink');
+ assert.deepEqual(issues,[],JSON.stringify({id:row.id,tag,issues}));
+ };
  const shot=async(row,tag)=>{const file=viewport.width+'-'+row.theme+'-'+row.id+'-'+tag+'.png';row.images.push({file,sha256:hash(await page.screenshot({path:out+'/'+file,animations:'disabled'}))});};
  try{
  await page.goto(pathToFileURL(html).href,{waitUntil:'domcontentloaded'});assert.equal(await page.evaluate(()=>navigator.onLine),false);
@@ -87,10 +103,10 @@ try{
  try{
  if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();const btn=page.getByTestId('sf-f02-presets');await btn.selectOption(id);await settle();assert.equal(await btn.inputValue(),id);
  if(viewport.width===390)await toggle.click();await cv.scrollIntoViewIfNeeded();await settle();const s=await read();verify(s);assert.equal(s.mode,modes[ids.indexOf(id)]);assert.equal(s.t,0);row.initial=s;
- const rect=await cv.boundingBox();assert.ok(rect.y>=-1&&rect.y+rect.height<=viewport.height+1,'canvas inaccessible');await shot(row,'initial');
+ const rect=await cv.boundingBox();assert.ok(rect.y>=-1&&rect.y+rect.height<=viewport.height+1,'canvas inaccessible');await shot(row,'initial');await checkInk(row,'initial');
  let step=s;
  const play=page.getByTestId('sf-play-pause'),one=page.getByRole('button',{name:'单步',exact:true});
- if(s.mode==='kinetic-md-box'){await one.click();await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=sf-canvas]').dataset.thermalRendered).t>0);await settle();step=await read();verify(step);await play.click();await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=sf-canvas]').dataset.thermalRendered).t>.5);await play.click();await settle();step=await read();verify(step);await cv.scrollIntoViewIfNeeded();await shot(row,'paused');}
+ if(s.mode==='kinetic-md-box'){await one.click();await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=sf-canvas]').dataset.thermalRendered).t>0);await settle();step=await read();verify(step);await play.click();await page.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=sf-canvas]').dataset.thermalRendered).t>.5);await play.click();await settle();step=await read();verify(step);await cv.scrollIntoViewIfNeeded();await shot(row,'paused');await checkInk(row,'paused');}
  else{assert.ok(await play.isDisabled()&&await one.isDisabled());assert.deepEqual(await read(),s);}
  row.step=step;
 

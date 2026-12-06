@@ -99,6 +99,16 @@ function resolveSliceCamera(params:ParamRecord,width:number,height:number){
         offsetX:width/2-.45*width-.55*ppm,offsetY:0};
     }
   }
+  // F02 static valid P–V path: the offline canvas can be taller than it is
+  // wide. The generic default ratio crops the pressure ticks and right ledger.
+  // Fit the whole authored diagram including numeric label slot extents, not
+  // merely the trajectory. Preserve the original MD/invalid-request camera.
+  if(thermalCycleSlice&&(params.mode==='cycle-rect-pv'||(params.mode==='cycle-carnot'&&Number(params.tHotK)>Number(params.tColdK)))){
+    const b={minX:-2.76,maxX:2.52,minY:-1.82,maxY:1.52};
+    const margin=12,base=Math.max(1,.24*Math.min(width,height));
+    const ppm=Math.min((width-2*margin)/(b.maxX-b.minX),(height-2*margin)/(b.maxY-b.minY));
+    if(Number.isFinite(ppm)&&ppm>0)return {scale:ppm/base,offsetX:width/2-.45*width-(b.minX+b.maxX)/2*ppm,offsetY:(b.minY+b.maxY)/2*ppm};
+  }
   if(deviceScope){
     // The standalone canvas already excludes its parameter panel and scope.
     // Fit the actual schematic/path geometry, with fixed-pixel clearance for
