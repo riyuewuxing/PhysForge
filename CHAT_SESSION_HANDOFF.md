@@ -609,3 +609,8 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 
 ## 簇014 Turn3 开工（2026-12-06）
 - 已核实公开仓push、a9871de7候选分支identical，继承本会话Turn2。Q02 15项教学级SVG原图缺口，优先两模型局部IR修复；原引擎、预设、Canvas/相机及历史等价证据保留，禁止共享渲染器扩大改动。严格155/258，六Luna既有STOPPED不重派。仅公开仓，禁止用户设备/main/deploy。
+
+### C014 Turn3 增量检查点（未收尾）
+- Q02教学SVG独立图版只改两模型exportDiagramIR，原engine/presets/Canvas/host保持。28363f6f/7288053f run47651058162 build+E05 job success，36/36（8文件），E05 16初/晚态SVG及32图逐项SHA/CRC；E06首红为观察器把B符号实点误认粒子，实际SVG物理坐标正确。修E06观察器按真实stroke/radius并使长程局部轨迹只保留连续后缀（禁止不连续点假连线），c818a0f17eb9f834f91442ebc2c3f42b1a29f265/run47651366417 2/2 success，20/20五文件、14 SVG/28 PNG独立核验。新图960×680，实际文字18–26 SVG单位、同帧读数、真实装置、标注带净空；实看双区/梯度离场/反转盘、中性粒子出界标记及双摆热量原图。30 SVG+60 PNG哈希/CRC与官方digest；物理打印机未测。
+- 精确源码等价单文件7a694571adceb4c66f1c911fe1ef19ef54945c21/run47651584335 3/3，10代表组合、90/90命中点、10原图SHA、两HTML字节哈希、0外联页错、真实运行和精确复位；E05 2165563B SHA0ab1eb5751b258988beed0ad9a9fe212c28b0f43af7b3fb9ed19592002fae182，E06 2166342B SHA88a5e9e7e4277af3ca9b5ae2ffdbb4780aacca9aa2bd924ff1ce032a5c892818。E05完整历史15包中八预设独立A–G依赖闭包，docs/v4-c014-t03-e05-strict-cloud-closure.json/f02103b8；总账9cef827a，回读163/258（+8），95待签，E06七项尚HOLD。
+- 实看旧1024柱外E分镜外环约148CSSpx偏小，手机双摆角度读数穿过摆杆；E06局部实修187a3bdd，仅精确生成七个Stock beat可借实测lane并保留手工相机、横排固定角度/标题带在真实支点上方。候选0374bcd4b0514f91bf698754a353edce8ea388be/run47652339190 build success 20/20，dist15989260394树SHA a87e492fcca51750ed3380668077a472dbd7cb078ea61dd134dd82b843b02f5f，六browser执行中。新增真实摆杆线段/glyph相交检查及实际外环增长检查；尚无终态。最新已验产品c818a0f1。结构化receipt docs/v4-c014-t03-receipt.json/d013ed20；六Luna仍按既有STOPPED，不重派；仅公开仓，无私库/本地MCP/用户设备/main/deploy。
