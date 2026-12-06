@@ -1,4 +1,4 @@
-name: V4 final chat01 F02 shared geometry and native closure R2
+name: V4 final chat01 F02 shared geometry and native closure R3 (explicit E10 discovery)
 on:
   push:
     branches: ['cloud/v4-final-chat01']
