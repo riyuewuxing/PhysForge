@@ -66,7 +66,7 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'thermo-cycles-kinetic-md',title:'热力学循环与 MD 气体盒',params}),
     importScene:dsl=>dsl.params as Partial<ThermoCycleMdParams>
   },
-  exportDiagramIR:(s,p)=>({width:1060,height:680,viewBox:THERMAL_BOUNDS,title:p.mode==='kinetic-md-box'?'真实分子快照与拟合统计':'解析热力学循环与热功账本',primitives:thermalGeometry(s,p).marks.map(({primitive:v})=>v.kind==='text'?{...v,svgFontSize:v.y>=1.24?18:14}:v)}),
+  exportDiagramIR:(s,p)=>({width:1060,height:680,viewBox:THERMAL_BOUNDS,title:p.mode==='kinetic-md-box'?'真实分子快照与拟合统计':'解析热力学循环与热功账本',primitives:thermalGeometry(s,p).marks.map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     const mapper=createWorldMapper(viewport),paper=viewport.theme==='projector';
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',gas:'#075985',pollen:'#a16207',heat:'#b91c1c',work:'#92400e',cool:'#0369a1',adiabat:'#166534',sample:'#0284c7',theory:'#9a3412',alert:'#be123c'}:

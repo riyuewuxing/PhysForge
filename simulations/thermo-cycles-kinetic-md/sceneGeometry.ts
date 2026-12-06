@@ -22,7 +22,7 @@ export function thermalGeometry(s:ThermoCycleMdState,p:ThermoCycleMdParams){
   const marks:ThermalMark[]=[];
   const push=(primitive:DiagramPrimitive,tone:Tone='ink',textSlot?:AnchoredDiagramTextSlot)=>marks.push({primitive,tone,...(textSlot?{textSlot}:{})});
   const line=(x1:number,y1:number,x2:number,y2:number,tone:Tone='ink',dashed=false)=>push({kind:'line',x1,y1,x2,y2,dashed},tone);
-  const text=(x:number,y:number,text:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle',slot:AnchoredDiagramTextSlot={widthWorld:2.12})=>push({kind:'text',x,y,text,align},tone,slot);
+  const text=(x:number,y:number,text:string,tone:Tone='ink',align:'start'|'middle'|'end'='middle',slot:AnchoredDiagramTextSlot={widthWorld:2.12})=>push({kind:'text',x,y,text,align,svgFontSize:y>=1.24?18:14},tone,slot);
   const circle=(x:number,y:number,r:number,tone:Tone)=>push({kind:'circle',cx:x,cy:y,r,fill:true},tone);
   if(p.mode==='kinetic-md-box'){
     const x=-2.2,y=-1.08,w=2.12,L=s.boxSize,map=(q:{x:number;y:number})=>P(x+q.x*w/L,y+q.y*w/L);

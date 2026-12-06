@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { thermoCyclesKineticMdPlugin } from './plugin.js';
-import { createInitialState, type ThermoCycleMdParams } from './engine.js';
+import { createInitialState, stepThermoCycleMd, type ThermoCycleMdParams } from './engine.js';
 import { thermalGeometry } from './sceneGeometry.js';
 import { thermoCycleMdPresets } from './presets.js';
 
@@ -75,4 +75,26 @@ describe('Q04 T02 classroom cycle and MD visual contract', () => {
       expect(labels.some(text => text.includes('显著性检验'))).toBe(true);
     }
   });
+});
+
+// Native print metadata belongs to the shared authored text primitive, not a
+// second geometry transform in the exporter. Canvas retains its slot layout.
+it.each(Q04_IDS)('shares exact print metadata and geometry at real states: %s', id => {
+  const preset = thermoCycleMdPresets.find(p => p.id === id)!;
+  const params = resolvePluginParams<ThermoCycleMdParams>(thermoCyclesKineticMdPlugin.paramSchema, preset.params);
+  const initial = createInitialState(params);
+  const late = params.mode === 'kinetic-md-box'
+    ? Array.from({length: 40}).reduce<typeof initial>(s => stepThermoCycleMd(s, params, .005).nextState, initial)
+    : initial;
+  if (params.mode === 'kinetic-md-box') expect(late.t).toBeGreaterThan(0);
+  for (const state of [initial, late]) {
+    const marks = thermalGeometry(state, params).marks;
+    const primitives = thermoCyclesKineticMdPlugin.exportDiagramIR!(state, params).primitives;
+    expect(primitives).toEqual(marks.map(m => m.primitive));
+    const labels = marks.flatMap(m => m.primitive.kind === 'text' ? [m.primitive] : []);
+    expect(labels.length).toBeGreaterThan(4);
+    expect(labels.some(p => p.svgFontSize === 18)).toBe(true);
+    for (const label of labels) expect(label.svgFontSize).toBe(label.y >= 1.24 ? 18 : 14);
+    for (const mark of marks) if (mark.primitive.kind !== 'text') expect(mark.primitive).not.toHaveProperty('svgFontSize');
+  }
 });

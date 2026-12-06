@@ -141,7 +141,20 @@ try{
  const ppm=md?Math.abs(rail.b.y-rail.a.y)/1.55:Math.abs(rail.b.x-rail.a.x)/(valid?1.6:3*s.tHotK/1000);
  const target=md?1.5:valid?750:450,delta=md?-(target-s.mdSpeedScale)/1.5*1.55*ppm:valid?(target-s.tHotK)/500*1.6*ppm:(target-s.tHotK)/1000*3*ppm;
  const rect=await cv.boundingBox(),x=rect.x+k.x,y=rect.y+k.y;
- await page.mouse.move(x,y);await page.waitForFunction(()=>document.querySelector('[data-testid=simulation-canvas]')?.style.cursor==='pointer');await page.mouse.down();await page.mouse.move(x+(md?0:delta),y+(md?delta:0),{steps:12});await page.mouse.up();await page.mouse.move(5,5);await settle();const q=await read();verify(q);assert.equal(md?q.mdSpeedScale:q.tHotK,target);assert.equal(q.t,0);row.drag={before:s,after:q,k,rail,target};await shot(row,'drag');await page.getByTestId('btn-exit-fullscreen-speech').click();
+ await page.mouse.move(x,y);await page.waitForFunction(()=>document.querySelector('[data-testid=simulation-canvas]')?.style.cursor==='pointer');await page.mouse.down();await page.mouse.move(x+(md?0:delta),y+(md?delta:0),{steps:12});await page.mouse.up();await page.mouse.move(5,5);await settle();const q=await read();verify(q);assert.equal(md?q.mdSpeedScale:q.tHotK,target);assert.equal(q.t,0);row.drag={before:s,after:q,k,rail,target};await shot(row,'drag');
+  if(id===ids[5]){
+   // At equality the invalid geometry still applies. Re-read the painted
+   // rail and handle after the first gesture, then cross in one pointer move
+   // so the changed rail coordinates cannot corrupt the in-flight target.
+   assert.equal(q.tHotK,q.tColdK);assert.equal(q.cycle.valid,false);
+   const fresh=await page.evaluate(()=>window.__f02Handles()),knob=fresh.knobs.at(-1);assert.ok(knob);
+   const hot=fresh.rails.filter(l=>['#fb7185','#b91c1c'].includes(l.color)&&Math.abs(l.a.y-l.b.y)<.5&&Math.abs(l.a.y-knob.y)<2&&knob.x>=Math.min(l.a.x,l.b.x)-2&&knob.x<=Math.max(l.a.x,l.b.x)+2).sort((a,b)=>Math.abs(b.b.x-b.a.x)-Math.abs(a.b.x-a.a.x))[0];assert.ok(hot);
+   const scale=Math.abs(hot.b.x-hot.a.x)/(3*q.tHotK/1000),box=await cv.boundingBox(),xx=box.x+knob.x,yy=box.y+knob.y;
+   await page.mouse.move(xx,yy);await page.waitForFunction(()=>document.querySelector('[data-testid=simulation-canvas]')?.style.cursor==='pointer');await page.mouse.down();await page.mouse.move(xx+3*(600-q.tHotK)/1000*scale,yy);await page.mouse.up();await page.mouse.move(5,5);await settle();
+   const recovered=await read();assert.equal(recovered.tHotK,600);assert.equal(recovered.tColdK,q.tColdK);assert.equal(recovered.cycle.valid,true);row.crossing={equal:q,recovered,oracle:verify(recovered),hot,knob};await shot(row,'crossed-to-valid');
+  }
+  await page.getByTestId('btn-exit-fullscreen-speech').click();
+  if(id===ids[5]){const restored=await choose(id);assert.deepEqual(restored,init);row.crossing.restored=restored;await hide();await shot(row,'invalid-restored');}
  }
  await shot(row,'restored');row.status='PASS_SCOPED';
 }catch(e){row.errors.push(String(e.stack||e));await shot(row,'HOLD').catch(()=>{});}

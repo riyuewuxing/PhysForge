@@ -1,4 +1,4 @@
-name: V4 final chat01 F02 final native and interaction closure
+name: V4 final chat01 F02 shared geometry and native closure R2
 on:
   push:
     branches: ['cloud/v4-final-chat01']
@@ -31,9 +31,18 @@ jobs:
           mkdir -p artifacts/chat01-f02-final-build
           node --check docs/final-parallel/chat01/f02-risk-audit.mjs
           node --check docs/final-parallel/chat01/f02-offline-audit.mjs
+          node --check docs/final-parallel/chat01/f02-controls-audit.mjs
           pnpm typecheck
           pnpm exec vitest run simulations/em-3d-magnetic-fields apps/web/src/stage/e10SceneFocus.test.ts simulations/em-electrostatic-field apps/web/src/stage/e01-deflection-camera.test.ts simulations/mech-collision-recoil simulations/exp-electrical-error-lab simulations/modern-nuclear-recoil-decay simulations/thermo-cycles-kinetic-md --reporter=json --outputFile=artifacts/chat01-f02-final-build/tests.json
           node -e "const r=require('./artifacts/chat01-f02-final-build/tests.json');if(!r.testResults.some(t=>t.name.includes('/em-3d-magnetic-fields/native-worksheet.test.ts')&&t.assertionResults.length===10&&t.assertionResults.every(a=>a.status==='passed'))||!r.testResults.some(t=>t.name.includes('/em-3d-magnetic-fields/engine.test.ts')&&t.assertionResults.length>0&&t.assertionResults.every(a=>a.status==='passed')))process.exit(1)"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const dirs=['simulations/em-3d-magnetic-fields','simulations/em-electrostatic-field','simulations/mech-collision-recoil','simulations/exp-electrical-error-lab','simulations/modern-nuclear-recoil-decay','simulations/thermo-cycles-kinetic-md'];
+          const required=execFileSync('git',['ls-files',...dirs],{encoding:'utf8'}).trim().split('\n').filter(p=>p.endsWith('.test.ts')).concat(['apps/web/src/stage/e10SceneFocus.test.ts','apps/web/src/stage/e01-deflection-camera.test.ts']);
+          const r=JSON.parse(fs.readFileSync('artifacts/chat01-f02-final-build/tests.json','utf8'));
+          for(const p of required){const found=r.testResults.filter(t=>t.name.endsWith('/'+p));assert.equal(found.length,1,p+' discovery');assert.ok(found[0].assertionResults.length>0&&found[0].assertionResults.every(a=>a.status==='passed'),p+' assertions');}
+          fs.writeFileSync('artifacts/chat01-f02-final-build/discovery.json',JSON.stringify({required,counts:Object.fromEntries(required.map(p=>[p,r.testResults.find(t=>t.name.endsWith('/'+p)).assertionResults.length]))},null,2));
+          JS
           pnpm --filter @physforge/web build
       - name: Bind exact product provenance
         run: |
