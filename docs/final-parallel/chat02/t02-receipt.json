@@ -98,6 +98,78 @@
     "entryGzipBytes": 336864,
     "crc": "PASS",
     "independentTreeHash": "PASS",
-    "visual": "RUNNING_AS_OBSERVED"
+    "visual": "COMPLETED_RED_S01_OBSERVER"
+  },
+  "recheck": {
+    "run": 47669175497,
+    "rows": 102,
+    "passScoped": 85,
+    "images": 489,
+    "errors": 0,
+    "external": 0,
+    "artifacts": [
+      [
+        "phone",
+        15996376372,
+        81,
+        14
+      ],
+      [
+        "compact",
+        15995848669,
+        84,
+        15
+      ],
+      [
+        "hd",
+        15995364622,
+        81,
+        14
+      ],
+      [
+        "fhd",
+        15995719557,
+        81,
+        14
+      ],
+      [
+        "qhd",
+        15995886950,
+        81,
+        14
+      ],
+      [
+        "uhd",
+        15996172327,
+        81,
+        14
+      ]
+    ],
+    "verified": "CRC and all capture SHA256 verified",
+    "N01_N02": "84/84 scoped records (12 presets + 2 model story rows across six sizes), real phone Story and representative prints reviewed",
+    "S01": "17 of 18 records remain HOLD due transition observation; one compact record scoped pass"
+  },
+  "native": {
+    "artifact": 15995743109,
+    "run": 47669175497,
+    "rows": 15,
+    "passScoped": 12,
+    "files": 36,
+    "sha256": "d1633da5ce29d361d8fa6b0d8d91967e979c0afb7a72a16648b2603dc8409b93",
+    "verified": "CRC and SVG/preview/native PNG hashes; all 12 native diagrams contact-sheet reviewed; original N01 sodium and Compton backscatter reviewed at full size",
+    "S01": "timeout waiting for flat canvas while default view is 3D"
+  },
+  "offline": {
+    "source": "bcbca6b0d5f3ff3061dedad5c099a32e2954d77e",
+    "run": 47669542635,
+    "artifact": 15996680086,
+    "sha256": "250aa9bf9d8b06b500e2cd9b5bda09fd271ee383b0d71bad174ebaa0ee18a539",
+    "files": 37,
+    "verified": "CRC and 37 file hashes",
+    "N01": "11 phone case records",
+    "N02": "15 phone case records",
+    "S01": "6 real desktop and phone event/layer/reset records",
+    "errors": 0,
+    "external": 0
   }
 }
