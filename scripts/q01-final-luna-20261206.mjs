@@ -41,7 +41,8 @@ const git=(args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const sha256=(bytes)=>createHash('sha256').update(bytes).digest('hex');
 const fileInfo=(file)=>{const b=fs.readFileSync(file);return{path:path.relative(process.cwd(),file),bytes:b.length,sha256:sha256(b)};};
 const source=git(['rev-parse','HEAD']);
-assert.equal(git(['rev-parse','--abbrev-ref','HEAD']),BRANCH);
+assert.equal(process.env.GITHUB_REF,'refs/heads/'+BRANCH);
+assert.equal(process.env.GITHUB_SHA,source);
 assert.equal(git(['merge-base',BASE,source]),BASE);
 const changes=git(['diff','--name-only',BASE+'..'+source]).split('\n').filter(Boolean);
 const allowed=p=>p==='.github/workflows/v4-final-luna-q01-20261206.yml'||
