@@ -146,6 +146,13 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
       ctx.font='bold 11px sans-serif';
       const width=ctx.measureText(handleLabel).width;
       handleObstacles.push({x:point.x+10+width/2,y:point.y+2,width:width+24,height:30});
+    }else{
+      // The impact rail is interactive as well. Reserve the real handle
+      // label so its nearby signed tick remains independently readable.
+      const point=m.toScreen(IMPACT_RAIL_X,p.impactParamFm/65),label='b='+p.impactParamFm.toFixed(0)+' fm';
+      ctx.font='bold 11px sans-serif';
+      const width=ctx.measureText(label).width;
+      handleObstacles.push({x:point.x+10+width/2,y:point.y+2,width:width+24,height:30});
     }
     resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,[...(viewport.hostLabelObstacles??[]),...handleObstacles]);ctx.restore();
   },
