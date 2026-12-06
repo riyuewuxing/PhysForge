@@ -19,3 +19,12 @@ export function quantumInitialCamera(mode:unknown,v:QuantumViewport){
   const ppm=Math.max(.01,Math.min((v.width-48)/(b.maxX-b.minX),(v.height-48)/(b.maxY-b.minY)));
   return {scale:ppm/(.24*Math.min(v.width,v.height)),offsetRatioX:.05-(b.minX+b.maxX)*ppm/(2*v.width),offsetRatioY:(b.minY+b.maxY)*ppm/(2*v.height)};
 }
+
+/** Isolated file canvas excludes the control sidebar. Fit all actual world
+ * marks instead of inheriting the Web workbench's left-biased default. */
+export function resolveQuantumSliceCamera(mode:unknown,width:number,height:number){
+  const b=quantumViewBounds(mode,{width,height});
+  const ppm=Math.max(.01,Math.min((width-64)/(b.maxX-b.minX),(height-64)/(b.maxY-b.minY)));
+  return {scale:ppm/(.24*Math.max(1,Math.min(width,height))),
+    offsetX:.05*width-(b.minX+b.maxX)*ppm/2,offsetY:(b.minY+b.maxY)*ppm/2};
+}
