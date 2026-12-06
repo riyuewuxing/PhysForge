@@ -98,7 +98,7 @@ async function renderData(page,testid){
       const b=e.getBoundingClientRect();return b.width>0&&b.height>0?[{id,left:round(b.left),right:round(b.right),top:round(b.top),bottom:round(b.bottom)}]:[];
     });
     return {rect,raw:(window.__q05Ink||[]).map(({key,...v})=>v),strokes:window.__q05Stroke||[],
-      overlays,state:JSON.parse(c.dataset.quantumRendered||'null')};
+      overlays,state:JSON.parse(c.dataset.quantumRendered||c.dataset.electricalErrorRendered||'null')};
   });
   q.ink=inkSummary(q.raw,q.rect,q.overlays);delete q.raw;
   q.ink.stroke_widths=[...new Set(q.strokes.map(x=>Number(x.toFixed(4))))].sort((a,b)=>a-b);delete q.strokes;
