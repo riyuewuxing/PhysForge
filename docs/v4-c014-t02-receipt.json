@@ -1,7 +1,7 @@
 {
   "session": "014",
   "turn": 2,
-  "status": "Q02_F_REBOUND_CONFINED_DIRECT_OFFLINE_PASS_STORY_REPAIR_RUNNING",
+  "status": "Q02_CONFINED_STORY_AND_FINAL_POINTER_VERIFIED_LATE_SVG_RUNNING",
   "base": "256efd5829f67937ad570ab9ea46f18f039eda13",
   "strict": {
     "accepted": 155,
@@ -111,11 +111,11 @@
     "errors": 0,
     "http": 0
   },
-  "imageHashesVerified": 1271,
+  "imageHashesVerified": 1375,
   "limitations": "Counts include red HOLD and repeated candidates; not unique presets. No strict signature. All original direct and Story ZIP CRC/digest/image hashes verified; selected risk originals viewed.",
   "parallel": "Six Luna stopped per preceding handoff; no new dispatch",
   "safety": "Public PhysForge Actions only; no user device, main, deploy, or private CI",
-  "next": "Verify new Story build terminal, actual screenshots and manual ownership; if green complete dependency matrix and determine strict closure without further speculative expansion. Retain c4ba/7419 evidence only by exact affected scope; no full strict claim yet.",
+  "next": "Verify actual late SVG results; decide strict closure per real A-G and preserved dependencies. No further speculative product expansion.",
   "interaction": {
     "branch": "cloud/v4-c014-t02-q02-final-interaction",
     "source": "adf889ad4d2c821725c62c761579bb2848ed54d6",
@@ -223,7 +223,81 @@
       "branch": "cloud/v4-c014-t02-e06-confined-story-fit",
       "run": 47648846007,
       "scope": "only exact generated vortex-zero-ramp beat, measured actual lane, restore ownership, preserve explicit authored/manual transforms",
-      "status": "build success; six browser jobs running"
+      "status": "7/7 completed success",
+      "tests": 20,
+      "testFiles": 5,
+      "storyCases": 84,
+      "manualWheelCases": 6,
+      "images": 96,
+      "actualDiameterRatio": [
+        1.186,
+        1.475
+      ],
+      "compactStoryDiameter": [
+        200.8639,
+        255.516
+      ],
+      "distArtifact": 15987417250,
+      "distSha256": "3d7be2c3fed4ef5ed02136423bd3e7b46caf8f0a387d2c35a061c139d3d81c98",
+      "indexSha256": "e8de2b7f12d072e5a7c41331f88a71435166e79a06230e6ec325b893abcd45a6",
+      "entryGzipBytes": 335555,
+      "buildArtifact": 15987317800,
+      "artifacts": [
+        {
+          "id": 15987716241,
+          "sha256": "0ec34cb7e5c8fc74725b48fcada83d3c8ef7f9665bb27f5bc06077a8919c6ad8"
+        },
+        {
+          "id": 15987238661,
+          "sha256": "7387a21e20302c39830d2f3acc47775af07d52700b19066af0b0d64b55ba00a8"
+        },
+        {
+          "id": 15986929869,
+          "sha256": "9c22a2b78f1738059d226f0936939d20ab01609f2413fdf17d8b32bc32a2323f"
+        },
+        {
+          "id": 15986894582,
+          "sha256": "f00d414aa62eea283dd3a94563803584fca761f293f07ee1f5917235db6efa5a"
+        },
+        {
+          "id": 15986708957,
+          "sha256": "436fae99d6b877a4827d15baf6388dc5dac8ec143700ff5de02fc0065b4c1413"
+        },
+        {
+          "id": 15986698898,
+          "sha256": "9bfb20b73dea58828f7007bc59a85ce24220feb2a5db5087641a9872dcd062b6"
+        }
+      ],
+      "actualOriginalReview": "1024 actual classroom and Story, actual standalone phone original, no glyph/host collision; all six story ZIP CRC and images SHA independently verified"
+    },
+    "finalCF": {
+      "run": 47649364176,
+      "source": "e1e27e36507e39e084ce64efea6ee06dd4964d4c",
+      "product": "a9871de7ddaef763817803c3d1d9a5c715b89208",
+      "jobs": "2/2 success",
+      "drags": 4,
+      "layerRestores": 2,
+      "images": 8,
+      "artifacts": [
+        {
+          "id": 15987582298,
+          "sha256": "bc7a0de41295cf2f11231e3d5f249721e5ceca8c8c16702591ce8c4b21857c36"
+        },
+        {
+          "id": 15987118338,
+          "sha256": "50dd112c0bd397e7c56ea316dffdaa2463a4f884c850720bedf710647e3e1033"
+        }
+      ]
     }
-  }
+  },
+  "lateSvg": {
+    "run": 47649546944,
+    "source": "9f942af5fe76b99c4a257e943852e5cd04a9fc18",
+    "product": "a9871de7ddaef763817803c3d1d9a5c715b89208",
+    "status": "RUNNING",
+    "previousArtifact": 15980645373,
+    "previousLimitation": "prior exports ~0.2s; not all physical representative late states",
+    "scope": "8 E05 and 7 E06 actual downloaded SVG at same representative late targets as previously verified uninterrupted physical intervals; parse actual SVG and compare actual paused state"
+  },
+  "latestVerifiedCandidate": "a9871de7ddaef763817803c3d1d9a5c715b89208"
 }
