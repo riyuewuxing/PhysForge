@@ -1,4 +1,4 @@
-name: V4 Dot P04 isolated portrait recheck R3
+name: V4 Dot isolated R02 R03 and device recheck R4
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -42,17 +42,24 @@ jobs:
           for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
           assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
           fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
           JS
           test -n "$(git diff --name-only)"
-          test "$(git diff --name-only)" = "simulations/registry.ts"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
           mkdir -p artifacts/dot-p04-isolated-build
-          git diff -- simulations/registry.ts > artifacts/dot-p04-isolated-build/fixture-only-registry.diff
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/dot-p04-isolated-build/fixture-only-registry.diff
       - run: pnpm install --frozen-lockfile
       - name: Focused model tests and isolated browser build
         run: |
-          pnpm exec vitest run simulations/comp-chaos-normal-coriolis simulations/comp-relativity-quantum-tunneling --reporter=json --outputFile=artifacts/dot-p04-isolated-build/tests.json
-          node -e "const t=require('./artifacts/dot-p04-isolated-build/tests.json'); if(!t.success || !t.numPassedTests || !t.testResults?.some(r=>r.name.endsWith('q04-final-visual.test.ts')&&r.assertionResults.length) || !t.testResults?.some(r=>r.name.endsWith('q04-glyph-layout.test.ts')&&r.assertionResults.length)) process.exit(1); console.log(t.numPassedTests+' scoped tests passed')"
+          pnpm exec vitest run simulations/comp-chaos-normal-coriolis simulations/comp-relativity-quantum-tunneling simulations/stse-em-devices-suite --reporter=json --outputFile=artifacts/dot-p04-isolated-build/tests.json
+          node -e "const t=require('./artifacts/dot-p04-isolated-build/tests.json'); if(!t.success || !t.numPassedTests || !t.testResults?.some(r=>r.name.endsWith('q04-final-visual.test.ts')&&r.assertionResults.length) || !t.testResults?.some(r=>r.name.endsWith('q04-glyph-layout.test.ts')&&r.assertionResults.length)) process.exit(1); if(!t.testResults?.some(r=>r.name.endsWith('p06-controls.test.ts')&&r.assertionResults.length)) process.exit(1); console.log(t.numPassedTests+' scoped tests passed')"
           pnpm --filter @physforge/web build
           node --input-type=module <<'JS'
           import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';import assert from 'node:assert/strict';
@@ -81,6 +88,7 @@ jobs:
           status=0
           node docs/final-parallel/chat02/session02-p04-phone.mjs r02 || status=1
           node docs/final-parallel/chat02/session02-p04-phone.mjs r03 || status=1
+          node docs/final-parallel/chat02/session02-p04-phone.mjs s02 || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -90,5 +98,6 @@ jobs:
             artifacts/dot-p04-isolated-build/
             artifacts/chat02-session02-p04-phone-r02/
             artifacts/chat02-session02-p04-phone-r03/
+            artifacts/chat02-session02-p04-phone-s02/
           if-no-files-found: error
           retention-days: 14

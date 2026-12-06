@@ -1,0 +1,13 @@
+{
+  "run": 47692593105,
+  "job": 146218243310,
+  "artifact": 16005059126,
+  "artifactSHA256": "ef36699a1b80c5c726883e213c06e149d0beff2f785d2c892f89dc20a86fb313",
+  "source": "6f5843fba617e2e83564e894f8016b8ed153d97c",
+  "tests": {
+    "passed": 46,
+    "total": 46
+  },
+  "failed": "Fixture catalog retained a dynamic import for the deliberately not checked out module; packaging refused to resolve it. Browser did not start.",
+  "fix": "Remove both inert catalog metadata and dynamic import routing in the isolated runner fixture, without checking the excluded module out or editing its source. Include already-delivered, independent P06 test and phone recheck in the shared isolated build. No full-release gate or strict admission."
+}
