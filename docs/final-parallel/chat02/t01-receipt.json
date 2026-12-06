@@ -1,0 +1,125 @@
+{
+  "turn": 1,
+  "status": "PARTIAL_NOT_STRICT",
+  "fixed_handoff": "acba4b8fd3f1a577b977931c44519d78164930d4",
+  "fixed_product": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "product_sha": "fb89abb64a7439a6df610865c0efc0e46de30ce2",
+  "offline_source": "1b0c8d331f04cccaa9ff52b92e9f6a36ae2e6eff",
+  "offline_equivalence": "GitHub compare: only .github/workflows/v4-final-chat02-t01-offline.yml changed; product bytes unaffected",
+  "scope": {
+    "allocated": 41,
+    "scoped_worked": 15,
+    "not_yet_rebound": 26,
+    "strict": 0,
+    "excluded": "railgun-capacitor-pulse"
+  },
+  "build": {
+    "run": 47665912422,
+    "tests": 110,
+    "passed": 110,
+    "failed": 0,
+    "typecheck": "PASS",
+    "web_build": "PASS",
+    "entry_gzip_bytes": 335866,
+    "dist_tree_sha256": "a8028d21234ae1631d460ead3aac7bdf2cf8dbf13faef8f76c3998a5491c5033",
+    "index_sha256": "046aa179fdbc9151249a31cd247d32c186bf82cb1ec94d4d0b91e5dcb6056f9a",
+    "jobs": "4/4 success"
+  },
+  "artifacts": [
+    {
+      "id": 15994283242,
+      "sha256": "9699483339f831dc4deb13942bb8ecc8f806437b9b62baa9cb1518fe93140e1b",
+      "verified": "ZIP digest CRC and 110 tests report",
+      "run": 47665912422,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47665912422/artifacts/15994283242"
+    },
+    {
+      "id": 15995165460,
+      "sha256": "96edb6f3efa3a08309ae38da98190383498c6f45cb231842bdedbec6937e4334",
+      "verified": "official digest; browser reports bind dist tree; ZIP not independently downloaded",
+      "run": 47665912422,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47665912422/artifacts/15995165460"
+    },
+    {
+      "id": 15994467579,
+      "sha256": "7d923d83a66bf887e77d8133a4e2f11b58d7114062c08bbbb13ce87db2502f9e",
+      "verified": "ZIP CRC/digest, 36/36 PNG hashes, nine scoped rows, 28 controls, 0 external/errors",
+      "run": 47665912422,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47665912422/artifacts/15994467579"
+    },
+    {
+      "id": 15994542583,
+      "sha256": "8b1b9d3fcd42fa74e5b9e61c87593c201554e92f0273761ab7ace268766cbf6b",
+      "verified": "ZIP CRC/digest, 36/36 PNG hashes, nine scoped rows, 0 external/errors",
+      "run": 47665912422,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47665912422/artifacts/15994542583"
+    },
+    {
+      "id": 15994861089,
+      "sha256": "fbd2744df76ef164e4f13bca7f31261e3c7d065d20c363c2829939d08047cf08",
+      "verified": "ZIP CRC/digest, 44/44 file hashes; 3 model reports; 0 failures/errors/external",
+      "run": 47665912422,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47665912422/artifacts/15994861089"
+    },
+    {
+      "id": 15994825845,
+      "sha256": "246eb1dcf502a25d60a2b305248bbcf94bfb77ea55686f2f1bea6383ca8faf9b",
+      "verified": "ZIP CRC/digest, 28/28 files incl 2 HTML 26 PNG, desktop real file:// offline, 0 external/page/console errors",
+      "run": 47665924287,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47665924287/artifacts/15994825845"
+    }
+  ],
+  "red_history": {
+    "run": 47665032332,
+    "source": "ed5c1d34c8943726c4c30abcd77f3b8923eed6d6",
+    "build_tests": "107/107",
+    "failure": "S01 sampled chart missing or clipped",
+    "artifact": 15993733999,
+    "sha256": "cbb6cd61d1882a4049a5f4223345a9c788b5a1572df837f3e3dd77c067e7bf0d",
+    "note": "N01/N02 focused reports passed in red job; not full qualification"
+  },
+  "old_offline": {
+    "run": 47665135104,
+    "artifact": 15994670394,
+    "visual": "N01 beam cropped, N02 population caption overlaps level arrows despite functional pass"
+  },
+  "oracle": {
+    "script": "s01-independent-oracle.py",
+    "method": "independent SciPy RK45 direct Lorentz integration, rtol 1e-10 atol 1e-12 max_step 0.001 s",
+    "trapped": {
+      "reflection_s": 1.19564781,
+      "second_reflection_s": 3.5869431,
+      "exit_5s": false,
+      "max_mu_relative_error": 0.0012830144,
+      "browser_reflection_s": 1.1956478244625002
+    },
+    "escape": {
+      "first_exit_s": 0.8483333391240708,
+      "z_m": 1.5,
+      "max_mu_relative_error": 0.005275485,
+      "browser_exit_s": 0.8483354081835037
+    },
+    "tokamak": {
+      "duration_s": 5,
+      "max_minor_radius_m": 0.350431396689584,
+      "chamber_radius_m": 0.55,
+      "exit": false,
+      "max_mu_relative_error": 0.0424970192
+    }
+  },
+  "visual_review": [
+    "first S01 failure original chart",
+    "first N01 sodium portrait classroom original: status overlaps electrode, legend overlaps grid",
+    "first N01 offline sodium original: beam cropped",
+    "first N02 offline ensemble original: caption overlaps arrows",
+    "repaired N01 offline sodium and N02 ensemble originals: observed overlaps/crop removed",
+    "repaired N01 sodium portrait classroom-b original: repaired physical label bands"
+  ],
+  "limitations": [
+    "All 41 remain HOLD. No full B/F/G or teaching native E closure; scoped evidence only.",
+    "N01 2 risk sizes, N02/S01 desktop only; no all six risk viewports and stock Story.",
+    "Desktop offline N01/N02 only; no full phone/layer/reset evidence; S01 offline still open.",
+    "Raw Actions artifacts expire as configured; current browser artifacts expire 2026-12-20; retain download before expiry.",
+    "No user device, private Actions, local MCP, deploy, force push, original branch edits, Luna assignment. Effective work duration not sampled."
+  ]
+}
