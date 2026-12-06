@@ -94,7 +94,7 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node --check docs/final-parallel/chat02/session02-p04-fix.mjs
+          node --check docs/final-parallel/chat02/session02-p04-repaired.mjs
           node docs/final-parallel/chat02/session02-p04-repaired.mjs ${{ matrix.group }}
           node docs/final-parallel/chat02/session02-p04-phone.mjs ${{ matrix.group }}
       - uses: actions/upload-artifact@v4
