@@ -1,0 +1,114 @@
+{
+  "session": "014",
+  "turn": 3,
+  "status": "E05_STRICT_CLOSED_E06_VISUAL_REPAIR_RUNNING",
+  "base": "a9871de7ddaef763817803c3d1d9a5c715b89208",
+  "latestVerifiedCandidate": "c818a0f17eb9f834f91442ebc2c3f42b1a29f265",
+  "strict": {
+    "was": 155,
+    "accepted": 163,
+    "total": 258,
+    "pending": 95,
+    "delta": 8,
+    "excluded": 1
+  },
+  "print": {
+    "product": "28363f6f3ffc16240ffc32f4f9aeff8aac61ac7a",
+    "source": "7288053f23cff042d730a5d02f84c07de09a1aec",
+    "run": 47651058162,
+    "build": "success",
+    "tests": 36,
+    "files": 8,
+    "distArtifact": 15988222984,
+    "distSha256": "321a1e9659708abaae143a3d29be7cdcd388903ce5b1bf1564660586bc6da77e",
+    "entryGzipBytes": 335569,
+    "buildArtifact": 15988526862,
+    "wire": {
+      "job": "success",
+      "cases": 16,
+      "artifact": 15988691381,
+      "sha256": "8c5c99781ad3bc810669b89c315a6dc908b911666e656f1dc4b4ad3928ef402e",
+      "images": 32,
+      "svg": 16
+    },
+    "eddyInitial": {
+      "job": "failure",
+      "artifact": 15988860644,
+      "sha256": "c90c05685089c9f0e44cdf49cf3327931c4e01bda3307d18de6e6675f15bea1a",
+      "cause": "observer selected field glyph dot instead of physical particle; actual SVG coordinates verified, raw red retained"
+    },
+    "eddyFinal": {
+      "source": "c818a0f17eb9f834f91442ebc2c3f42b1a29f265",
+      "run": 47651366417,
+      "jobs": "2/2 success",
+      "tests": 20,
+      "files": 5,
+      "distArtifact": 15987474651,
+      "distSha256": "ed1ef5926617b572ddded20e3a9455ed80d0b15d7bdb1fca400a45b25610a951",
+      "indexSha256": "14bed56136225fa842e9cc395192fc65b234b5d3110dbd855535808637bca460",
+      "entryGzipBytes": 335567,
+      "buildArtifact": 15988885477,
+      "artifact": 15988238828,
+      "sha256": "a1fda6e67539026406cb015f5bc453624cf4c261cfca0d0e22c3267ad7dde521",
+      "cases": 14,
+      "images": 28,
+      "svg": 14,
+      "scope": "identify actual particle stroke/radius, preserve contiguous suffix in long local trail; E05 exact source retained"
+    },
+    "verified": "30 SVG and 60 PNG SHA, ZIP CRC and archive digests independently verified; native 960x680 glyph/geometry disjoint. Real native original dual zone, gradient late, reverse disk, neutral exit, damping late viewed."
+  },
+  "offline": {
+    "source": "7a694571adceb4c66f1c911fe1ef19ef54945c21",
+    "run": 47651584335,
+    "jobs": "3/3 success",
+    "cases": 10,
+    "images": 10,
+    "hitChecks": 90,
+    "http": 0,
+    "pageErrors": 0,
+    "htmlArtifact": 15988692055,
+    "html": [
+      {
+        "model": "em-eddy-vortex-field",
+        "sha256": "88a5e9e7e4277af3ca9b5ae2ffdbb4780aacca9aa2bd924ff1ce032a5c892818",
+        "bytes": 2166342
+      },
+      {
+        "model": "em-wireframe-rotation",
+        "sha256": "0ab1eb5751b258988beed0ad9a9fe212c28b0f43af7b3fb9ed19592002fae182",
+        "bytes": 2165563
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15988945591,
+        "sha256": "26cf45527753bc54190ad64f80676e3116241e4d490c450b5c4d97e6c990429d"
+      },
+      {
+        "id": 15988772022,
+        "sha256": "7edf06fcdd66317ab32bdf07a5dd919c1178d212742c1cc3bf8d100ed0e7ce9a"
+      }
+    ]
+  },
+  "e05Strict": {
+    "count": 8,
+    "closure": "docs/v4-c014-t03-e05-strict-cloud-closure.json",
+    "receiptCommit": "f02103b8af959973d1a71139ea0651c03ecbe449",
+    "ledgerCommit": "9cef827ab715c76f70ae619b24d4e9e59d1e64eb"
+  },
+  "e06Story": {
+    "findings": [
+      "1024 outer-region stock Story actual outer ring ~148px diameter; visual subject too small",
+      "390 DPR2 double-pendulum stock Story actual angle readout crosses rod"
+    ],
+    "product": "187a3bdd8fd95a5e32334b3b13e26ea4d8956e77",
+    "candidate": "0374bcd4b0514f91bf698754a353edce8ea388be",
+    "branch": "cloud/v4-c014-t03-e06-stock-story",
+    "run": 47652339190,
+    "status": "RUNNING",
+    "scope": "seven exact generated E06 stock beats measured auto fit; fixed readout lanes above real pivots, no generic displacement; no E05, physical engine, preset or export changes; actual rod-glyph segment gate and compact ring size check"
+  },
+  "parallel": "Six Luna prior STOPPED, no new dispatch; current physical local process state not observed",
+  "safety": "public repository only; no private CI, local MCP, user device, main merge/deploy",
+  "next": "verify current E06 run, address actual issues and finalize scoped evidence; strict E06 remains HOLD until independent closure"
+}
