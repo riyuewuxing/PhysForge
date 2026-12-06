@@ -1215,15 +1215,19 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
-    const fusionAutomatic=p.meta.id==='stse-tokamak-magnetic-mirror'&&!userTransformedViewRef.current&&
-       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     const fusionModel=p.meta.id==='stse-tokamak-magnetic-mirror'?p as unknown as FusionStagePlugin:null;
+    const fusionStockStory=!!requestedStoryDeckRef.current&&requestedStoryDeckRef.current===fusionModel?.storyDecks[0];
+    const fusionAutomatic=!!fusionModel&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+       (!requestedStoryDeckRef.current||fusionStockStory)&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     const fusionPoints=fusionModel&&drawState!==null?fusionModel.fusionFramePoints(drawState as TokamakMirrorState,pm as TokamakMirrorParams,readDisplayedLayers()):null;
     if(fusionAutomatic&&fusionModel&&fusionPoints){
       const cur=latestRef.current,vp=viewportRef.current;
-      const key=b1FitKey(vp),fresh=key!==b1FitKeyRef.current;
-      b1FitKeyRef.current=key;
       const safe=fusionModel.fusionLessonSafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
+      for(const o of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
+        if(o.role==='dock'&&o.rect.top>vp.height*.4)safe.bottom=Math.min(safe.bottom,o.rect.top-12);
+      }
+      const key=JSON.stringify([b1FitKey(vp),safe]),fresh=key!==b1FitKeyRef.current;
+      b1FitKeyRef.current=key;
       if(fresh||!fusionModel.fusionScreenFits(fusionModel.fusionFlatScreenBounds(fusionPoints,vp),safe)){
         const next=fusionModel.fitFusionFlatViewport(fusionPoints,vp,safe);
         cameraRef.current=next;viewportRef.current=next;
@@ -3218,6 +3222,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             vectors,
             viewport: contactSharedLabels || p.meta.id==='mech-projectile-coupling' ? { ...vp, theme: currentTheme } : vp,
             paperContrast: p.meta.id==='mech-projectile-coupling',
+            clampLabelToViewport:p.meta.id==='stse-tokamak-magnetic-mirror',
             frameOrigin: { x: 0, y: 0 },
             showComponents: showFbdComp,
             ...(inductionFallbackLabels?.length ? { nativeLabelObstacles: inductionFallbackLabels,
@@ -4600,7 +4605,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               morphTarget={view3dEnabled ? 0 : 1}
               initialFlatViewport={initialFlatViewportRef.current}
               initialB1AutoFit={!userTransformedViewRef.current}
-              b1AutoFitAllowed={!storyDeck&&activeFrameId==='ground'&&scrubTime===null}
+              b1AutoFitAllowed={(!storyDeck||(plugin.meta.id==='stse-tokamak-magnetic-mirror'&&storyDeck===(plugin as unknown as FusionStagePlugin).storyDecks[0]))&&activeFrameId==='ground'&&scrubTime===null}
               stockDeviceStory={isStockS02Story(plugin,storyDeck)&&activeFrameId==='ground'&&scrubTime===null}
               b1ResetViewNonce={resetViewNonce}
               b1ScopeCollapsed={oscilloscopeCollapsed}
