@@ -1,0 +1,123 @@
+{
+  "session": "02",
+  "actual_turn": 1,
+  "product": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+  "status": "STRICT_SIGNED",
+  "model": "builder-custom-ode-lab",
+  "sourceBinding": "Parameter schema grid only; no engine, initial state, renderCanvas or native change. Portrait host guard applies only C02 and R01. Earlier unaffected dynamic/landscape/native proofs retained; exact grid all four online and file, Duffing actual independent timeline and phone direct/story supersede impacted evidence.",
+  "evidence": {
+    "risk": {
+      "run": 47677015183,
+      "artifacts": [
+        15999496199,
+        15998719648,
+        15999795677,
+        15998274299,
+        15999013261,
+        15999761280
+      ]
+    },
+    "controls": {
+      "run": 47685959267,
+      "artifact": 16001849875,
+      "sha256": "24a42932ad7364b583f8c76e9a7eea8c4246d6679dc76154a98515606bac5a10",
+      "verifiedFrames": 48,
+      "scope": "3 passing dynamic rows and 2 Story records; Duffing red retained"
+    },
+    "grid": {
+      "run": 47686471236,
+      "artifact": 16002952259,
+      "sha256": "fd05beb6f7e98a1ea4aee49877dfeff8099466d59f92abfb57ecdde0da3a31e1",
+      "verifiedFrames": 14,
+      "tests": "19/19",
+      "actualDuffing": [
+        0.9291666666666646,
+        2.279166666666675
+      ],
+      "damping": 0.12,
+      "driveOmega": 2.8
+    },
+    "native": {
+      "run": 47678962773,
+      "artifact": 15999624818,
+      "verifiedFiles": 24,
+      "originalsInspected": [
+        "harmonic-undamped--late-native.png",
+        "nonlinear-duffing-expr--late-native.png",
+        "kepler-elliptical-orbit--late-native.png",
+        "lagrangian-driven-pendulum--late-native.png"
+      ]
+    },
+    "offline": {
+      "run": 47687175110,
+      "artifact": 16003053621,
+      "sha256": "f6aa401c1cf2188e05cb23c3265bbdabedfd7422d5baa2b4d0b75e7885636f71",
+      "verifiedFiles": 25,
+      "htmlBytes": 2161258,
+      "rows": 8,
+      "errors": 0,
+      "network": 0,
+      "actualGrid": true
+    },
+    "repair": {
+      "run": 47687329878,
+      "artifact": 16004160508,
+      "sha256": "320d0b9fd776dd431b6507f168df3e0418f5c334c0a37fd6e53c310bbda5989c",
+      "verifiedFrames": 24,
+      "buildArtifact": 16004125535,
+      "tests": "19/19",
+      "distArtifact": 16004125534,
+      "distSha256": "db58a21ada4e2a17c8306d3fd6424eab3c385f133a89913aa3be21139a3508a5",
+      "entryGzipBytes": 337753,
+      "originalsInspected": [
+        "harmonic-undamped--projector-classroom.png",
+        "nonlinear-duffing-expr--projector-story.png",
+        "kepler-elliptical-orbit--projector-classroom.png",
+        "lagrangian-driven-pendulum--projector-story.png"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "harmonic-undamped",
+      "A": "PASS independent analytic x,v and energy (18 J initial), actual representative period",
+      "B": "PASS six risk dual-theme plus repaired exact phone direct/story, actual originals inspected, no glyph clip/pair/mask or formula horizontal overflow",
+      "C": "PASS actual phase/orbit dot position from independent view transform, actual solver/readouts",
+      "D": "PASS representative real period/drive/orbit interval, actual one step/pause/reset",
+      "E": "PASS real native initial/late SVG download and original trajectory/axes checked",
+      "F": "PASS actual initial-condition drag, layers, pan/zoom/reset, stock Story states",
+      "G": "PASS real file:// desktop/phone exact grid, play/pause/reset, no network/errors"
+    },
+    {
+      "id": "nonlinear-duffing-expr",
+      "A": "PASS fine independent RK4 Duffing nonlinear drive/damping, kinetic observable; exact .12/2.8 grid",
+      "B": "PASS six risk dual-theme plus repaired exact phone direct/story, actual originals inspected, no glyph clip/pair/mask or formula horizontal overflow",
+      "C": "PASS actual phase/orbit dot position from independent view transform, actual solver/readouts",
+      "D": "PASS representative real period/drive/orbit interval, actual one step/pause/reset",
+      "E": "PASS real native initial/late SVG download and original trajectory/axes checked",
+      "F": "PASS actual initial-condition drag, layers, pan/zoom/reset, stock Story states",
+      "G": "PASS real file:// desktop/phone exact grid, play/pause/reset, no network/errors"
+    },
+    {
+      "id": "kepler-elliptical-orbit",
+      "A": "PASS independent fine RK4 central orbit, energy and angular momentum",
+      "B": "PASS six risk dual-theme plus repaired exact phone direct/story, actual originals inspected, no glyph clip/pair/mask or formula horizontal overflow",
+      "C": "PASS actual phase/orbit dot position from independent view transform, actual solver/readouts",
+      "D": "PASS representative real period/drive/orbit interval, actual one step/pause/reset",
+      "E": "PASS real native initial/late SVG download and original trajectory/axes checked",
+      "F": "PASS actual initial-condition drag, layers, pan/zoom/reset, stock Story states",
+      "G": "PASS real file:// desktop/phone exact grid, play/pause/reset, no network/errors"
+    },
+    {
+      "id": "lagrangian-driven-pendulum",
+      "A": "PASS independent fine RK4 driven pendulum angle/angular velocity and actual energy",
+      "B": "PASS six risk dual-theme plus repaired exact phone direct/story, actual originals inspected, no glyph clip/pair/mask or formula horizontal overflow",
+      "C": "PASS actual phase/orbit dot position from independent view transform, actual solver/readouts",
+      "D": "PASS representative real period/drive/orbit interval, actual one step/pause/reset",
+      "E": "PASS real native initial/late SVG download and original trajectory/axes checked",
+      "F": "PASS actual initial-condition drag, layers, pan/zoom/reset, stock Story states",
+      "G": "PASS real file:// desktop/phone exact grid, play/pause/reset, no network/errors"
+    }
+  ],
+  "limitations": "Browser viewport evidence, not physical-device acceptance; portrait dock scrolls vertically."
+}
