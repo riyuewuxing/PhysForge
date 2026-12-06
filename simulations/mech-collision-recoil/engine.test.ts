@@ -155,7 +155,12 @@ describe('H28 exact event boundaries and common diagrams',()=>{
       const p=getPreset(index),s=simulate(p,.8),d=collisionDiagram(s,p),m=d.momentum,o=computeObservables(s,p);
       expect(m.joint.x-m.origin.x).toBeCloseTo(o.px1!*m.scale,12);expect(m.joint.y-m.origin.y).toBeCloseTo(o.py1!*m.scale,12);
       expect(m.end.x-m.joint.x).toBeCloseTo(o.px2!*m.scale,12);expect(m.end.y-m.joint.y).toBeCloseTo(o.py2!*m.scale,12);
-      const ir=mechCollisionRecoilPlugin.exportDiagramIR!(s,p);expect(ir.primitives).toEqual(d.items.map(i=>i.primitive));
+      const ir=mechCollisionRecoilPlugin.exportDiagramIR!(s,p),physical=d.items.filter(i=>i.layer!=='momentumTriangle').map(({primitive:q})=>q.kind==='text'?{...q,svgFontSize:18}:q);
+      expect(ir.primitives.slice(0,physical.length)).toEqual(physical);
+      const arrows=ir.primitives.slice(physical.length).filter(q=>q.kind==='arrow');
+      const expected=[{x:m.joint.x-m.origin.x,y:m.joint.y-m.origin.y},{x:m.end.x-m.joint.x,y:m.end.y-m.joint.y},{x:m.end.x-m.origin.x,y:m.end.y-m.origin.y}].filter(q=>Math.hypot(q.x,q.y)>1e-11);
+      expect(arrows).toHaveLength(expected.length);
+      arrows.forEach((a,i)=>{expect(a.x2-a.x1).toBeCloseTo(expected[i]!.x,12);expect(a.y2-a.y1).toBeCloseTo(expected[i]!.y,12);});
       if(index===0)expect(d.items.find(i=>i.role==='body1'&&i.primitive.kind==='circle')?.primitive).toMatchObject({cx:s.x1,cy:s.y1,r:p.radius1});
       if(index===2)expect(d.items.find(i=>i.role==='block')?.primitive).toMatchObject({kind:'rect',x:s.x2-p.blockLength/2,width:p.blockLength});
       if(index===3)expect(d.items.find(i=>i.role==='boat')?.primitive.kind).toBe('polyline');
