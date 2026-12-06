@@ -437,25 +437,177 @@
     "hold": "R03 lorentz-twin formula overflow 260px vs 218px; fix b8f3b4a39ca991f88fb142fd519ea53de991b06c pending focused rerun."
   },
   "latestQueue": {
-    "visual": {
-      "source": "5a310a2025dbdcafab8a745fa6f3495d366ac976",
-      "run": 47677015183,
-      "scope": "26 stock direct workbench/classroom dual-theme six risk sizes; native initial; R03 repair; no strict signoff from capture alone"
-    },
-    "offline": [
-      {
-        "source": "75ea6a534bdafbe42233be281ffdfb9cfdb15400",
-        "run": 47677189831,
-        "status": "in_progress",
-        "conclusion": null,
-        "scope": "remaining seven model groups actual file protocol desktop/phone; scoped civilian whitelist"
-      }
-    ]
+    "b1Hud": {
+      "source": "e941da448e1569ae1422ba735ecb4eb9f20640da",
+      "run": 47677895313,
+      "scope": "C01 only 5 stock x six viewports; HUD occlusion and decorative E crop fix 572f4942bc9c8d5594f99195c6fb20be602e7a52; awaiting exact-source recheck."
+    }
   },
   "strict": {
     "signed": 0,
     "assigned": 41,
-    "scopedPhysicsGroupsCovered": 38,
-    "scopeNote": "38 associated rows have successful scoped physical evidence; R03 3 retain HOLD until repair; no A-G strict closure"
+    "scopedPhysicsGroupsCovered": 41,
+    "scopeNote": "All associated rows now have successful scoped physical evidence; not A-G strict closure."
+  },
+  "restEvidence": {
+    "visualSource": "5a310a2025dbdcafab8a745fa6f3495d366ac976",
+    "visualRun": 47677015183,
+    "visualJobs": "15/15 success (capture gate only)",
+    "offlineSource": "75ea6a534bdafbe42233be281ffdfb9cfdb15400",
+    "offlineRun": 47677189831,
+    "offlineJobs": "7/7 success",
+    "actualCaptures": 624,
+    "nativeInitial": 26,
+    "offlineRows": 52,
+    "memberHashes": 853,
+    "memberMismatch": 0,
+    "verifiedZipCount": 22,
+    "artifacts": [
+      {
+        "name": "chat02-t03-rest-hd",
+        "id": 15999795677,
+        "digest": "sha256:10df0d28e4c61e8dfd1b07d3f19ae1a611da9e970293a3d6f0c56b609ef4d3eb",
+        "bytes": 21903323
+      },
+      {
+        "name": "chat02-t03-rest-uhd",
+        "id": 15999761280,
+        "digest": "sha256:2a800e8208db16583609c14d384fc648cef9648a75a86e02c723c90bfeed70af",
+        "bytes": 95980848
+      },
+      {
+        "name": "chat02-t03-rest-native-c02",
+        "id": 15999571517,
+        "digest": "sha256:fd20193f851208be9ee5ee8c6dc88c72ced0fe9ad89e716386b3bb9df28f2356",
+        "bytes": 87876
+      },
+      {
+        "name": "chat02-t03-rest-phone",
+        "id": 15999496199,
+        "digest": "sha256:cd985dac1cf353f7a26c56f75e31a8ee8f0d9520633ab87bb85241a88879a342",
+        "bytes": 30541145
+      },
+      {
+        "name": "chat02-t03-rest-native-r02",
+        "id": 15999380879,
+        "digest": "sha256:d87748745171183a69ca7e4e0c5b34a30070c02d5dda2acb435f6f178dda6ee5",
+        "bytes": 230394
+      },
+      {
+        "name": "chat02-t03-rest-native-r01",
+        "id": 15999361429,
+        "digest": "sha256:f4b25cb570a41487c5a3632afee2b1bde73ef6c89ecd4fcb4d051ccd5a7181d0",
+        "bytes": 371412
+      },
+      {
+        "name": "chat02-t03-rest-dist",
+        "id": 15999206379,
+        "digest": "sha256:702a4ea32a8067af1bbf2b03fe2aa4a339d3b25f1b86710c42d2dd9d767dd34b",
+        "bytes": 20758736
+      },
+      {
+        "name": "chat02-t03-rest-qhd",
+        "id": 15999013261,
+        "digest": "sha256:6e387b8fc0ddf40f31d9ff9ed2a658f9c4b84f37317edb0e38bb8ecdccdd096d",
+        "bytes": 54954614
+      },
+      {
+        "name": "chat02-t03-rest-native-r03",
+        "id": 15998994685,
+        "digest": "sha256:63ad7c1c049b34d2a938d80d55dd6657ae99b1ea635b1152bbb824063b28b466",
+        "bytes": 566376
+      },
+      {
+        "name": "chat02-t03-rest-native-s02",
+        "id": 15998968511,
+        "digest": "sha256:aacecf5fd7f5c07bfba7cf252031d6e58fae97bd0da04adf7323ee7a75daedf8",
+        "bytes": 343086
+      },
+      {
+        "name": "chat02-t03-rest-compact",
+        "id": 15998719648,
+        "digest": "sha256:bf485eecda72a6d54f91912efefbff92022481a8e4f7b33fcd3f535c97816b29",
+        "bytes": 16446563
+      },
+      {
+        "name": "chat02-t03-rest-build",
+        "id": 15998668238,
+        "digest": "sha256:a285ffc9931e1e9d2041977e31fbb35aa7fa70cbf2849e36de54b68e3d33266c",
+        "bytes": 2080
+      },
+      {
+        "name": "chat02-t03-rest-fhd",
+        "id": 15998274299,
+        "digest": "sha256:e4376f96c0f22d77357e937094095bb21b3e1a85252f048e0c1f83700ac98bab",
+        "bytes": 37865987
+      },
+      {
+        "name": "chat02-t03-rest-native-c01",
+        "id": 15998174315,
+        "digest": "sha256:f538a3454ba2c0a0028eadcbf00efb2fbaaf5fd202af6170a70a981592d2ac40",
+        "bytes": 316023
+      },
+      {
+        "name": "chat02-t03-rest-r03-repair",
+        "id": 15998059877,
+        "digest": "sha256:0a4afbf7ddd1532ffb33e59bb2900833783a0949c83a6d8b9d64d4e29b1ca115",
+        "bytes": 4281023
+      },
+      {
+        "name": "chat02-t03-rest-native-s03",
+        "id": 15998034732,
+        "digest": "sha256:c17bd39059d11df3b5f9a470bb951fcefb9d06de49a3b9ef4c44954191e02036",
+        "bytes": 147197
+      },
+      {
+        "name": "chat02-t03-rest-offline-r01",
+        "id": 15999900057,
+        "digest": "sha256:68d0e6acd9c128d1e70c5fd3eb9e1a36dd6c60c3f7d0e2c954f6a443c457b4eb",
+        "bytes": 3935632
+      },
+      {
+        "name": "chat02-t03-rest-offline-c01",
+        "id": 15999825319,
+        "digest": "sha256:76b22b44d4276f969035e928d4dd76104ce10996c66b63656cc1f09f689f4fab",
+        "bytes": 5436188
+      },
+      {
+        "name": "chat02-t03-rest-offline-s03",
+        "id": 15999461250,
+        "digest": "sha256:91e016d9bc00011acaf9a35cb37990358494e69cb57dc4477ffc55b9f197a075",
+        "bytes": 3315639
+      },
+      {
+        "name": "chat02-t03-rest-offline-r03",
+        "id": 15999307593,
+        "digest": "sha256:f009bfde7123320fe312a0ec68243b0941f328e392ed0707ab9dff2bae89407c",
+        "bytes": 3818027
+      },
+      {
+        "name": "chat02-t03-rest-offline-r02",
+        "id": 15999241914,
+        "digest": "sha256:a0cea35ad6a16d23f11d9f06b89e3673bdee7ff9343739ed307fc671d9a8a785",
+        "bytes": 3595358
+      },
+      {
+        "name": "chat02-t03-rest-offline-s02",
+        "id": 15999131673,
+        "digest": "sha256:95fdba80a88822a1b763fb7ec4ab673c3cf0c5aac4be03c80d4eec6264fc5dbf",
+        "bytes": 4098282
+      },
+      {
+        "name": "chat02-t03-rest-offline-c02",
+        "id": 15998179341,
+        "digest": "sha256:40b0871c7a1c03ee53eb3712e964a4614e32809f52946847f75691695882dd83",
+        "bytes": 3148478
+      }
+    ],
+    "holds": {
+      "native": "All 26 contain 12–14px print labels; verify physical print size/readability, no automatic strict promotion",
+      "visual": "25 rows of 156 flagged (phone8 compact2 HD0 FHD5 QHD5 UHD5); C01 5 presets HUD chrome and decorative E edge, C02 harmonic initial phase point phone, R02 chaos phone, R03 Minkowski phone; actual image review pending for unflagged rows",
+      "story": "remaining 26 stock/authored applicable story not captured; S03 restricted civilian scope",
+      "nativeLate": "remaining 26 initial only; dynamic late pending",
+      "controls": "remaining 26 and S01 online F incomplete"
+    }
   }
 }
