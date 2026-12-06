@@ -1,0 +1,65 @@
+{
+  "kind": "PHYSFORGE_V4_DOT_SHARED_EXPORT_REVIEW",
+  "status": "SCOPED_STATIC_AND_SYNTHETIC_ONLY",
+  "productBase": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "chat01Product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+  "chat02Head": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "actualGitPathCensus": {
+    "method": "git diff --name-only exact base vs each head -- apps packages",
+    "chat01": 5,
+    "chat02": 9,
+    "sharedPathIntersection": 4,
+    "onlyChat01": [
+      "apps/web/src/stage/e10SceneFocus.test.ts"
+    ],
+    "onlyChat02": [
+      "apps/web/src/index.css",
+      "apps/web/src/stage/AutoFbdOverlay.tsx",
+      "packages/export-studio/src/index.ts",
+      "packages/export-studio/src/svgRenderer.ts",
+      "packages/sim-sdk/src/index.ts"
+    ]
+  },
+  "chat02SingleSideBlobChanges": [
+    {
+      "path": "apps/web/src/index.css",
+      "baseBlob": "f69e816a6ac96e8d3e6e4214d21e369d850affd6",
+      "newBlob": "0c0c8b4cafd87192f20d7e651d56edbbc0ad7455"
+    },
+    {
+      "path": "apps/web/src/stage/AutoFbdOverlay.tsx",
+      "baseBlob": "7d74360db142d25dead75f22c23f87c1761bc198",
+      "newBlob": "d72dfac5ef65a5fadad4fe27cb378e039beaadea"
+    },
+    {
+      "path": "packages/export-studio/src/index.ts",
+      "baseBlob": "6755c3dabef90e22438853b77fc0fc2243bbda73",
+      "newBlob": "a46db8ec19d5e8ac6747bee043ca5e5898dd4413"
+    },
+    {
+      "path": "packages/export-studio/src/svgRenderer.ts",
+      "baseBlob": "3b6d7f031ee3e75dcb9ae2d707f5929daad52e24",
+      "newBlob": "9457cf2c95a543193bbd80a08e9faf2304a21996"
+    },
+    {
+      "path": "packages/sim-sdk/src/index.ts",
+      "baseBlob": "d7c1724967f80f414de3113f8631e5787ab93b6f",
+      "newBlob": "ffc22525a654ce699d65dd4dfaa6383f159f6b20"
+    }
+  ],
+  "syntheticRenderer": {
+    "method": "TypeScript 5.9.3 isolated transpilation of the exact Git blobs and direct renderDiagramToSvg execution on a synthetic DiagramIR. Two themes × four arrow orientations × five escaped/Unicode text labels, with an arrow, a rotated-capable labeled block and an independent text primitive.",
+    "legacySvgByteEqual": 40,
+    "explicitOptInsMatchExceptFontSize": 40,
+    "nonOptInPluginsReturnOriginalIR": 4,
+    "modelBrowser": "NOT_RUN",
+    "nativeVisual": "NOT_RUN",
+    "whyNoGlobalSignoff": "Stage, CSS, camera, live render/native capture and model opt-in layouts still need real exact product review. Passing generic default renderer witnesses does not sign any model or certify an excluded item."
+  },
+  "sharedStageCandidate": {
+    "sha": "6e61eee1d7682977518639d9de970ad7fbfc3006",
+    "branch": "cloud/v4-final-dot-stage-review",
+    "state": "SOURCE_CANDIDATE_BROWSER_NOT_RUN"
+  },
+  "officialStrictDelta": 0
+}
