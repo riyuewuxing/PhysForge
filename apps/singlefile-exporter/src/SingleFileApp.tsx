@@ -77,6 +77,7 @@ const MAX_SNAPSHOTS = 2400;
 const circuitSlice=targetPlugin.paramSchema.some(f=>f.key==='topology'&&f.kind==='select'&&f.options.some(o=>o.value==='divider-lamp'));
 const opticalSlice=targetPlugin.paramSchema.some(f=>f.key==='sceneMode'&&f.kind==='select'&&f.options.some(o=>o.value==='thin-lens-imaging'));
 function resolveSliceCamera(params:ParamRecord,width:number,height:number){
+  if(quantumSlice)return (targetPlugin as unknown as typeof import('../../../simulations/modern-photoelectric-compton/plugin.js').modernPhotoelectricComptonPlugin).resolveQuantumSliceCamera(params.mode,width,height);
   if(circuitSlice)return (targetPlugin as unknown as CircuitSlicePlugin).resolveCircuitSliceCamera(params as CircuitParams,width,height);
   if(opticalSlice)return (targetPlugin as unknown as OpticsSlicePlugin).resolveOpticsSliceCamera(params as OpticsParams,width,height);
   if(inductionScope)return (targetPlugin as unknown as InductionSlicePlugin).resolveInductionSliceCamera(params as InductionParams,width,height);
