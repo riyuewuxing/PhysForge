@@ -1,0 +1,109 @@
+{
+  "task_id": "P02-C03",
+  "model_id": "comp-relativity-quantum-tunneling",
+  "branch": "assist/v4-fixed-20261206-p02-c03",
+  "status": "STOPPED",
+  "scoped_work_status": "COMPLETED",
+  "strict_acceptance": "NOT_SIGNED",
+  "product_commit": "d485dce133828b2373d21a2613d4ffabded1b85d",
+  "product_tree": "8e7d01af099d7af75a8d2b1c9edb45a184413330",
+  "assigned_base": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "changed_paths": [
+    "simulations/comp-relativity-quantum-tunneling/geometry.ts",
+    "simulations/comp-relativity-quantum-tunneling/engine.test.ts",
+    "scripts/v4-fixed-p02-c03.mjs",
+    ".github/workflows/v4-fixed-p02-c03.yml"
+  ],
+  "code_scope": {
+    "physics_changed": false,
+    "engine_or_preset_changed": false,
+    "shared_host_or_renderer_changed": false,
+    "summary": "Responsive geometry/canvas text presentation only. TDSE mobile captions and x-axis label have measured clearance; Minkowski mobile title, event summary, static proper-time legend and lower comparison panel are reflowed without changing event coordinates, Lorentz transforms, observables, timeline semantics, graph slope, axes, or stock parameters. Desktop geometry remains unchanged."
+  },
+  "verification": {
+    "run_id": 47608049490,
+    "run_attempt": 1,
+    "run_url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47608049490",
+    "result": "success",
+    "commit_tested": "d485dce133828b2373d21a2613d4ffabded1b85d",
+    "runner": "GitHub-hosted ubuntu-latest; public PhysForge repo",
+    "successful_gates": [
+      "C03 engine/presentation regression tests",
+      "web host typecheck",
+      "exact-source web build",
+      "verified public font install/checksum",
+      "Chromium/ffprobe preparation",
+      "real-browser capture/audit",
+      "SHA256SUMS verification"
+    ],
+    "browser_scope": {
+      "phone": "390x844 DPR2, workbench/direct, chalkboard/projector, all 3 in-scope stock presets",
+      "dynamic": "Actual TDSE play/pause/single-step/reset; state/energy/norm checks; screenshots, WebM recordings and ffprobe JSON",
+      "static": "Minkowski twin trip remains static analytic; no fake playback",
+      "story": "All 3 applicable phone Story beats captured",
+      "neighbors": "1280x720 and 3840x2160 workbench/direct captures of the double-barrier TDSE neighbor",
+      "assertions": [
+        "Canvas text sampled from real CanvasRenderingContext2D.fillText calls.",
+        "Phone glyph clipping, <10 CSS-px text, selected caption collisions, Story-HUD occlusion, external requests, page errors and HTTP errors were checked.",
+        "Stock tick text retained; final TDSE axis/caption separation and Minkowski caption stack passed measured-bounds assertions.",
+        "TDSE initial observables matched pinned primary baseline; play/pause/step/reset checks passed."
+      ]
+    },
+    "artifact": {
+      "id": 15970500906,
+      "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/47608049490/artifacts/15970500906",
+      "files": 27,
+      "zip_bytes": 10576105,
+      "zip_sha256": "1e59675ba90bd0426aab5efc2963ba2aaa7a7dcae83196a7f12d5da61524afac",
+      "created_at": "2026-12-06T04:26:25Z",
+      "expires_at": "2026-12-20T04:26:23Z",
+      "contents": "PNG captures, two real TDSE WebM recordings, corresponding ffprobe JSON, report.json and SHA256SUMS; workflow verified per-file checksums."
+    },
+    "prior_physics_evidence_reused": {
+      "source_commit": "453365a4279b215a0aac2802737f8b9ba1d49522",
+      "primary_json": "docs/v4-night-cl6-c03-primary.json",
+      "primary_archive_id": 15941101589,
+      "prior_geometry_sha256": "adc2942f16a05bd9059575945cf40156820a88023384be449807c6bf287fa4d3",
+      "note": "Reused prior exact-source directional physics evidence; not claimed as new strict visual acceptance."
+    }
+  },
+  "out_of_scope_holds": [
+    "No strict model/preset signature; this package is targeted presentation requalification only.",
+    "Shared fullscreen-title/host overlap is reserved to Sol; browser report records measured intersections but C03 does not modify host code or claim that gate.",
+    "No physical handset, projector, BYOK or hardware test."
+  ],
+  "failed_attempts": [
+    {
+      "run_id": 47606341542,
+      "cause": "Public runner lacked Playwright bundled ffmpeg; workflow setup corrected."
+    },
+    {
+      "run_id": 47606513293,
+      "cause": "Preset selector remained in closed parameter panel; test harness now opens it first."
+    },
+    {
+      "run_id": 47606711592,
+      "cause": "Real direct-stage TDSE captions overlapped; phone geometry was reflowed."
+    },
+    {
+      "run_id": 47606965096,
+      "cause": "TDSE caption clearance still insufficient; phone spacing was increased."
+    },
+    {
+      "run_id": 47607209464,
+      "cause": "Actual Chromium recording was VP9, not assumed VP8; audit now accepts VP8/VP9 and requires decoded frames."
+    },
+    {
+      "run_id": 47607375244,
+      "cause": "Audit checked a wording not used in actual Minkowski caption; corrected."
+    },
+    {
+      "run_id": 47607547711,
+      "cause": "A stale audit edit reintroduced the VP8-only assumption; final script was based on exact current GitHub source."
+    },
+    {
+      "run_id": 47607689513,
+      "cause": "Actual phone Minkowski beta/proper-time labels overlapped; compact static layout was reflowed."
+    }
+  ]
+}
