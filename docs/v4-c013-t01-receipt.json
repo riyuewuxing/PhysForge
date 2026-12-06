@@ -1,0 +1,141 @@
+{
+  "session": 13,
+  "turn": 1,
+  "date": "2026-12-06",
+  "status": "SCOPED_CHECKPOINT",
+  "strict": {
+    "passed": 155,
+    "total": 258,
+    "remaining": 103,
+    "outOfScope": 1
+  },
+  "product": {
+    "previous": "b362cdf3e272d6f33216b005ee18f0029df274ca",
+    "candidate": "389d9f22118f8bb25e094aa40e64db9af19dfde5",
+    "branch": "cloud/v4-c013-t01-e02-offline-fit",
+    "change": "129c56384bd50d4fbdf6a9e43e63d01edf5456a6",
+    "scope": "E02 only standalone stage min height and scrollable left section; engine, presets, web source unchanged"
+  },
+  "q01": {
+    "run": 47631484387,
+    "source": "ade399f9aa56ab7451e93a852c70eee1e9c421d6",
+    "webBuild": "b362cdf3e272d6f33216b005ee18f0029df274ca",
+    "result": "3/3 success",
+    "artifacts": [
+      {
+        "id": 15979214434,
+        "sha256": "65bb0fe1be7cd52d8507ebe710854ef6fbf0c94e362e41d798f7346b8acbc4c0",
+        "manifestMembers": 193,
+        "png": 192,
+        "rows": 8,
+        "scope": "6 viewports x 2 themes x workbench/classroom"
+      },
+      {
+        "id": 15980470421,
+        "sha256": "e83d3ad065aca9557eb5f0cb8ed5577665c82d31b3d4636f434516a52037b366",
+        "manifestMembers": 42,
+        "svg": 8,
+        "offline": 8
+      },
+      {
+        "id": 15980111815,
+        "sha256": "cf9113bb37c6189c2d59667629819164b4e580277dd853a3cc7216840449c7de",
+        "manifestMembers": 32,
+        "svg": 6,
+        "offline": 6
+      }
+    ],
+    "limitations": [
+      "All ZIP CRC and member SHA matched.",
+      "E01 screenshots include initial model transition paint records, use screenshot and independently scoped same-frame evidence, not blanket C pass.",
+      "E01 visual subject small in some compact views; montage review not all full-size visual signoff.",
+      "E02 old offline functional PASS not visual pass: plates collapsed with label stack and short stage."
+    ]
+  },
+  "e02Repair": {
+    "run": 47631968062,
+    "artifact": 15980187360,
+    "zipSha256": "287e879b276b5983e851dfbd40be0b361c4cb2cc51149ae2cec5df46ce3f93d9",
+    "manifestMembers": 26,
+    "rows": 24,
+    "success": true,
+    "views": [
+      {
+        "size": "1024x571",
+        "plateWidthCssPx": [
+          144.64,
+          323.24
+        ]
+      },
+      {
+        "size": "1280x720",
+        "plateWidthCssPx": [
+          212.14,
+          496.01
+        ]
+      },
+      {
+        "size": "390x844",
+        "plateWidthCssPx": [
+          123.56,
+          186.7
+        ]
+      }
+    ],
+    "checks": [
+      "all label boxes in safe rectangle",
+      "top plate >=80px; bottom >=100px",
+      "canvas fully visible",
+      "actual offline context, step and exact reset, zero errors/external requests"
+    ],
+    "visualOriginalsReviewed": [
+      "1024-millikan-oil-drop-balance.png",
+      "390-millikan-oil-drop-balance.png"
+    ],
+    "scrollProbe": {
+      "run": 47632579127,
+      "source": "04cdc6d59ba09adafa425a4c99a49f1d469b140e",
+      "status": "in_progress",
+      "purpose": "same exact HTML, projector and real plot scroll access; container file:// blocked by administrator, no bypass"
+    }
+  },
+  "q02": {
+    "run": 47632311932,
+    "source": "b82b4d838857b0d55f8cdaf0651af2bc2f69b7fb",
+    "branch": "cloud/v4-c013-t01-q02-native",
+    "result": "2/2 success",
+    "artifacts": [
+      {
+        "id": 15980645373,
+        "sha256": "235537c02e113cf57e537109f33450c4f07e7ccf3da3d0d4b8b34e284a3c4ec9",
+        "members": 31,
+        "svg": 15,
+        "png": 15
+      },
+      {
+        "id": 15980342617,
+        "sha256": "555f12f01ffe4bc42c992a723bfd124d4a5b34beb25de06984adad86a57b0a8f",
+        "members": 19,
+        "offline": 15,
+        "png": 15
+      }
+    ],
+    "checks": [
+      "current web build hash and exact current offline source ancestry",
+      "all 15 late state SVG downloaded and close preserves state",
+      "15 actual offline contexts, native initial values, 3 clocks, reset exactly, 0 errors/external"
+    ],
+    "limitations": [
+      "Q02 contact sheets reviewed; full A-G and manual camera/story outstanding",
+      "Q02 offline models unchanged by E02 conditional fix; still preserve separate evidence source"
+    ]
+  },
+  "agents": "All six Luna STOPPED; no redelegation",
+  "safety": "public runner only; no private repo actions, user device, main, deployment; no effective wall-time estimate",
+  "next": [
+    "finish E02 scroll/projector evidence",
+    "Q02 manual camera/story and final visual geometry",
+    "Q01 E01 compact/mobile teaching diagram sizing and final B/C/E/G visual signoff",
+    "Q03/Q04/Q05/Q06 remaining audit gates"
+  ]
+}
