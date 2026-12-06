@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wireframePresets } from './presets.js';
 import { computeFluxAndCuttingFactor, computeObservables, createInitialState, stepWireframeRotation } from './engine.js';
+import type { WireframeParams } from './engine.js';
 
 const byId = new Map(wireframePresets.map((preset)=>[preset.id,preset]));
 const ids=[
@@ -13,10 +14,20 @@ const ids=[
   'disk-reverse-drive',
   'circle-gradient-flux'
 ] as const;
-const preset=(id:typeof ids[number])=>{
+function completeParams(p: Partial<WireframeParams>): WireframeParams {
+  const modes = p.mode === 'wireframe-gravity-fall' || p.mode === 'rotating-rod' || p.mode === 'faraday-disk';
+  const shapes = p.loopShape === 'square' || p.loopShape === 'triangle' || p.loopShape === 'circle';
+  const profiles = p.fieldProfile === 'single-zone' || p.fieldProfile === 'dual-opposite' || p.fieldProfile === 'linear-gradient';
+  const numbers = [p.magneticB, p.loopSizeL, p.zoneHeightH, p.massM, p.resistanceR, p.initialVy, p.omegaRadS];
+  if (!modes || !shapes || !profiles || numbers.some(v => typeof v !== 'number' || !Number.isFinite(v)) || typeof p.gravityEnabled !== 'boolean') {
+    throw new Error('assigned E05 preset has incomplete/non-finite classroom parameters');
+  }
+  return p as WireframeParams;
+}
+const preset=(id:typeof ids[number]): WireframeParams=>{
   const value=byId.get(id);
   if(!value)throw new Error('missing assigned E05 preset '+id);
-  return value.params;
+  return completeParams(value.params);
 };
 const close=(actual:number,expected:number,digits=8)=>expect(actual).toBeCloseTo(expected,digits);
 const overlap=(a:number,b:number,lo:number,hi:number)=>Math.max(0,Math.min(b,hi)-Math.max(a,lo));

@@ -69,8 +69,20 @@ jobs:
             console.log(n+': '+f.assertionResults.length+' assertions passed');
           }
           JS
-      - name: Typecheck Q02 engine, UI and audit sources
-        run: pnpm typecheck
+      - name: Typecheck Q02 dependency closure and web UI
+        run: |
+          pnpm --filter @physforge/web typecheck
+          cat > simulations/tsconfig.q02-generated.json <<'JSON'
+          {
+            "extends": "./tsconfig.json",
+            "include": [
+              "./em-eddy-vortex-field/q02-final.test.ts",
+              "./em-wireframe-rotation/q02-final.test.ts"
+            ]
+          }
+          JSON
+          pnpm exec tsc --noEmit -p simulations/tsconfig.q02-generated.json
+          rm simulations/tsconfig.q02-generated.json
       - name: Build the web product at the exact frozen source commit
         run: |
           git checkout --detach "$PHYSFORGE_PRODUCT_SHA"

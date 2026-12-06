@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { eddyVortexPresets } from './presets.js';
 import { computeClosedLoopCirculation, computeObservables, createInitialState, stepEddyVortex } from './engine.js';
+import type { EddyVortexParams } from './engine.js';
 
 const byId = new Map(eddyVortexPresets.map((preset) => [preset.id, preset]));
 const ids = [
@@ -12,10 +13,19 @@ const ids = [
   'vortex-zero-ramp',
   'eddy-zero-damping'
 ] as const;
-const preset = (id: typeof ids[number]) => {
+function completeParams(p: Partial<EddyVortexParams>): EddyVortexParams {
+  const modes = p.mode === 'betatron-vortex' || p.mode === 'eddy-damping-compare';
+  const numbers = [p.cylinderRadiusR, p.bDotRate, p.bField0, p.particleChargeRatio,
+    p.particleInitRadius, p.pendulumLengthL, p.solidDampingGamma, p.slottedDampingGamma, p.initialAngleDeg];
+  if (!modes || numbers.some(v => typeof v !== 'number' || !Number.isFinite(v))) {
+    throw new Error('assigned E06 preset has incomplete/non-finite classroom parameters');
+  }
+  return p as EddyVortexParams;
+}
+const preset = (id: typeof ids[number]): EddyVortexParams => {
   const value = byId.get(id);
   if (!value) throw new Error('missing assigned E06 preset '+id);
-  return value.params;
+  return completeParams(value.params);
 };
 const close = (actual:number, expected:number, digits=8) => expect(actual).toBeCloseTo(expected,digits);
 
