@@ -4,7 +4,7 @@
   "agent": "fixed-luna-Q05",
   "branch": "assist/v4-final-20261206-q05",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T05:38:00Z",
+  "updated_at_utc": "2026-12-06T05:41:22Z",
   "base_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
   "product_sha_tested": null,
   "frozen_docs_sha": "848ab0c1949b7070136aa2d3128ef063e465d0c1",
@@ -57,9 +57,10 @@
   },
   "completed": [],
   "remaining": [
-    "rerun the exact scoped suite after resolving each sparse stock preset through the plugin parameter schema; retain per-file JSON receipt",
-    "if targeted tests pass, continue exact-source typecheck, public web build, N01 standalone build, Chromium layout/control/SVG/file:// audit",
-    "finalize per-row A-G dispositions, evidence/member hashes and truthful manual-review holds"
+    "rerun the exact scoped suite and full audit after opening/closing the real tools menu for theme selection",
+    "finish current-source N01 workbench/speech/compact/UHD/phone screenshots, real SVG/print, static control, and offline file:// checks",
+    "finish X02 four-row current-host phone/state/glyph captures and caliper/micrometer pointer roundtrip",
+    "finalize per-row A-G dispositions, exact evidence/member hashes and honest manual-review holds"
   ],
   "holds": [],
   "all_assigned_tasks_done": false,
@@ -91,6 +92,17 @@
       "evidence": "Artifact 15972582058, 24869 bytes, SHA256 29a8a8e69f823adcdb5b7a1b87fb514d6be67a547407db29e787429b747b0371; workflow job log and targeted-tests.json preserve the red result.",
       "correction": "The new N01 test passed sparse preset.params directly into createInitialState although presets omit fields normally completed by plugin schema defaults; this left Compton xrayWavelengthNm undefined and the engine correctly rejected it. No product code failure. The Q05 test now resolves each preset via resolvePluginParams(modernPhotoelectricComptonPlugin.paramSchema, preset.params) and uses incident momentum as the tolerance scale for 10^-23 kg·m/s vector equations.",
       "provenance": "Preserved as failed attempt; no test/build/browser pass credited. Exact-source test rerun required."
+    },
+    {
+      "run_id": 47614045741,
+      "source_sha": "e59f762752ba8cfecfc33de08a0b36d4a986da9b",
+      "conclusion": "failure",
+      "failed_step": "Run exact-source browser/layout/control/SVG/file URL audit",
+      "product_build_and_browser": "targeted_tests_typecheck_web_build_standalone_build=PASS; browser_audit_failed_before_any_capture",
+      "test_summary": "All 7 targeted test files passed; 53 assertions passed. Web typecheck, exact public web build, and N01 standalone build passed. Browser audit stopped at first theme selection before capturing row images.",
+      "evidence": "Public Actions artifact 15972956378, 2,187,773 bytes, SHA256 4a8241ccef6554a61a90406ab6ca1c42fe3048d39bc2352c01955a90be854e1a; runner log records `locator.innerText: Timeout 15000ms` waiting for `btn-theme` at q05-audit.mjs:150 while runN01Desktop began.",
+      "correction": "The real btn-theme is rendered only inside the top-bar tools menu; the Q05 harness assumed it existed outside the closed menu. Product UI/source is unchanged. The Q05 script now opens the real tools menu, changes theme, asserts documentTheme, then closes the overlay before capture.",
+      "provenance": "Preserved as failed attempt; no A–G browser evidence credited. Q05 harness-only correction requires a fresh exact-source browser run."
     }
   ]
 }

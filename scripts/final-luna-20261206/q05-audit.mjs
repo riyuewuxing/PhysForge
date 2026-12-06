@@ -146,12 +146,16 @@ async function chooseWebPreset(page,id){
   await settle(page);
 }
 async function setTheme(page,theme){
-  const want=theme==='chalkboard'?'黑板深蓝':'投影白底',button=page.getByTestId('btn-theme');
+  const want=theme==='chalkboard'?'黑板深蓝':'投影白底',menu=page.getByTestId('tools-menu'),toggle=page.getByTestId('btn-tools-menu');
+  if(!(await menu.count()&&await menu.isVisible())){await toggle.click();await menu.waitFor({state:'visible'});}
+  const button=page.getByTestId('btn-theme');await button.waitFor({state:'visible'});
   if(!(await button.innerText()).includes(want))await button.click();
-  await page.waitForTimeout(80);await settle(page);
-  const text=await button.innerText();
+  await settle(page);
+  const text=await button.innerText(),documentTheme=await page.locator('html').getAttribute('data-theme');
   assert.ok(text.includes(want),'theme toggle did not reach '+theme);
-  return {theme,buttonText:text,documentTheme:await page.locator('html').getAttribute('data-theme')};
+  assert.equal(documentTheme,theme,'document theme did not follow the real toolbar toggle');
+  if(await menu.isVisible()){await toggle.click();await menu.waitFor({state:'hidden'});}
+  return {theme,buttonText:text,documentTheme,menuClosed:true};
 }
 function checkN01Semantics(preset,labels){
   const all=labels.map(v=>v.text).join('\n');
