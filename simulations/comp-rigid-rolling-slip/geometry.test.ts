@@ -42,7 +42,7 @@ describe('C01 race presentation geometry', () => {
     expect(labels).toContain('c=0.4 · 选中');
     expect(labels.some(text => text.startsWith('s=') && text.includes('v='))).toBe(true);
     expect(labels.some(text => text.startsWith('a=') && text.includes('μₛ≥'))).toBe(true);
-    expect(labels.some(text => text.includes('圆形图标半径仅示意'))).toBe(true);
+    expect(labels.some(text => text.includes('图标半径示意'))).toBe(true);
   });
 
   it('preserves equal rail lengths, common angle, and symmetric lane columns', () => {

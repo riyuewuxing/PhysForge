@@ -59,7 +59,7 @@ export function rollingItems(s:RigidRollingState,p:RigidRollingParams):RollingIt
   }
   if(sc.race){
     text(0,2.26,'四刚体理想纯滚动 · 同时静止释放','ink');
-    text(0,2.08,'静摩擦充足；各轨道共用位移比例，圆形图标半径仅示意','muted');
+    text(0,2.08,'静摩擦充足·四轨同尺·图标半径示意','muted');
     sc.bodies.forEach((b,i)=>{
       const x=i%2===0?-RACE_COLUMN_X:RACE_COLUMN_X,y=i<2?1.02:-1.03;
       const c=SHAPE_INERTIA_COEFF[b.shape],a=CLASSROOM_GRAVITY*Math.sin(q.theta)/(1+c);

@@ -167,7 +167,7 @@ async function geometry(p,row,key,full){
  assert.ok(g.backing.every(x=>x>0)&&g.canvasCss.every(x=>x>0)&&s?.bodies?.length>=1);
  assert.ok(g.ink.length>=1,'teaching glyphs were not painted');
  const outside=g.ink.filter(v=>v.ink[0]<-1||v.ink[1]<-1||v.ink[2]>g.canvasCss[0]+1||v.ink[3]>g.canvasCss[1]+1);
- assert.deepEqual(outside,[],'model-owned canvas text left its native bounds: '+JSON.stringify(outside.map(v=>v.text)));
+ assert.deepEqual(outside,[],'model-owned canvas text left its native bounds: '+JSON.stringify(outside.map(v=>({text:v.text,font:v.font,ink:v.ink}))));
  if(s.scenario==='incline-race'){
   const card=g.ink.filter(v=>['实心球','实心圆柱','空心薄球壳','薄圆环'].includes(v.text)||/^(c=|s=|a=)/.test(v.text));
   assert.equal(card.length,16,'all four race lanes need four actual label/readout glyphs');
