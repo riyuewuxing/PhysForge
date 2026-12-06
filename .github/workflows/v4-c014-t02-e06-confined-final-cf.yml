@@ -1,0 +1,61 @@
+name: V4 C014 T02 confined orbit final pointer and layer rebind
+on:
+  push:
+    branches: ['cloud/v4-c014-t02-e06-confined-final-cf']
+    paths: ['.github/workflows/v4-c014-t02-e06-confined-final-cf.yml','scripts/v4-c014-t02-e06-confined-final-cf.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [phone, desktop]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c014-t02-e06-confined-story-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47648846007
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          test "$(node -p "require('./apps/web/dist/t02-build-provenance.json').source")" = 'a9871de7ddaef763817803c3d1d9a5c715b89208'
+          node --check scripts/v4-c014-t02-e06-confined-final-cf.mjs
+          node scripts/v4-c014-t02-e06-confined-final-cf.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c014-t02-e06-confined-final-cf-${{ matrix.mode }}
+          path: artifacts/c014-t02-e06-confined-final-cf-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
