@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,startDistServer} from '../../../scripts/visual-audit.mjs';
-const mode=process.argv[2],theme=process.argv[3],root='apps/web/dist',out='artifacts/chat01-m09-'+mode+'-'+theme;
+const mode=process.argv[2],theme=process.argv[3],root='apps/web/dist',out='artifacts/chat01-m09-r2-'+mode+'-'+theme;
 const sizes={phone:{width:390,height:844},compact:{width:1024,height:571},mid:{width:1280,height:720},desktop:{width:1920,height:1080},large:{width:2560,height:1440},uhd:{width:3840,height:2160}};
 const cfg=sizes[mode];assert.ok(cfg&&['chalkboard','projector'].includes(theme));
 const hash=b=>createHash('sha256').update(b).digest('hex'),auditSource=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
@@ -83,7 +83,7 @@ try{
  const menu=page.getByTestId('preset-select');if(!await menu.isVisible())await page.getByTestId('rail-btn-parameters').click();
  const options=await menu.locator('option[value]:not([value=""])').evaluateAll(es=>es.map(e=>e.value));assert.deepEqual([...options].sort(),specs.map(s=>s[0]).sort());const expected={};
  for(const id of options){await menu.selectOption(id);await settle();expected[id]=await read();assert.equal(expected[id].t,0);verify(expected[id],specs.find(s=>s[0]===id));}
- await hide();await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud'),beats=hud.getByRole('button',{name:/第 \\d+ 镜：/});await hud.waitFor();await beats.first().waitFor();assert.equal(await beats.count(),9);
+ await hide();await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud'),beats=hud.getByRole('button',{name:/第 \d+ 镜：/});await hud.waitFor();await beats.first().waitFor();assert.equal(await beats.count(),9);
  for(const [i,id] of options.entries()){await beats.nth(i).click();await page.waitForFunction(({i,s})=>document.querySelector('[data-testid=story-progress]')?.textContent===(i+1)+'/9'&&JSON.stringify(JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.collisionRendered||'null'))===JSON.stringify(s),{i,s:expected[id]});await settle();assert.ok((await page.getByTestId('story-caption').textContent())?.trim());await check(story,specs.find(s=>s[0]===id),'beat-'+id);}
  await beats.first().click();await settle();assert.deepEqual(await read(),expected[options[0]]);await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();story.status='PASS_SCOPED';
  }catch(e){story.errors.push(String(e.stack||e));await save(story,'HOLD').catch(()=>{});}
