@@ -1,6 +1,6 @@
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { rutherfordBohrPresets } from './presets.js';
-import {atomicCanvasText,atomicGeometry,atomicNativeDiagram,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint,rutherfordPortrait,rutherfordPortraitLayout} from './sceneGeometry.js';
+import {atomicCanvasText,atomicGeometry,atomicNativeDiagram,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint,rutherfordPortrait,rutherfordPortraitLayout,RUTHERFORD_PORTRAIT_BODY} from './sceneGeometry.js';
 import {
   NUCLEAR_SCALE,
   solveBohrTransitions,
@@ -54,6 +54,12 @@ function computeN02DefaultView(params: RutherfordBohrParams, viewport: { width: 
   const w = Math.max(1, viewport.width);
   const h = Math.max(1, viewport.height);
   const base = Math.max(1, 0.24 * Math.min(w, h));
+  if(params.mode==='rutherford'&&rutherfordPortrait(w,h)){
+    const {safe}=rutherfordPortraitLayout(w,h),b=RUTHERFORD_PORTRAIT_BODY;
+    const ppm=Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+    if(ppm>0)return {scale:ppm/base,offsetRatioX:((safe.left+safe.right)/2-.45*w-(b.minX+b.maxX)/2*ppm)/w,
+      offsetRatioY:((safe.top+safe.bottom)/2-.5*h+(b.minY+b.maxY)/2*ppm)/h};
+  }
   const b = params.mode === 'rutherford' ? RUTHERFORD_BOUNDS : ATOMIC_BOUNDS;
   const ppm = Math.max(
     0.55 * base,
