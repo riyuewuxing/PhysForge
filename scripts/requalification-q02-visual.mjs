@@ -100,7 +100,7 @@ try{
       const file=out+'/'+model+'--'+id+'--390x844-dpr2.png',data=await phone.screenshot({path:file,fullPage:true});
       assert.ok(data.length>5000,'phone screenshot '+id);
       const m=await phone.evaluate(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]'),r=c?.getBoundingClientRect();return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},canvas:r?{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}:null,themeToken:getComputedStyle(document.documentElement).getPropertyValue('--pf-bg').trim()};});
-      if(devicePixelRatio!==2)throw Error('mobile DPR not 2');
+      if(m.viewport.dpr!==2)throw Error('mobile DPR not 2');
       layouts[model+'--'+id+'--390x844-dpr2']={...m,model,preset:id};
       photos[model+'--'+id+'--390x844-dpr2']={sha256:digest(data),bytes:data.length};
     }
