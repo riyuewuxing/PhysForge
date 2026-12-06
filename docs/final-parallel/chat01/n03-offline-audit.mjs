@@ -30,7 +30,7 @@ try{
  if(theme==='projector'){await page.getByRole('button',{name:'黑板深蓝',exact:true}).click();await page.waitForFunction(()=>document.documentElement.dataset.theme==='projector');}
  for(const id of ids){const row={id,theme,viewport,status:'HOLD',images:[],errors:[],checks:[]};report.rows.push(row);
  try{
- if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();const btn=panel.locator('[data-preset-id="'+id+'"]');await btn.click();await settle();assert.equal(await btn.getAttribute('aria-pressed'),'true');
+ if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();const btn=page.getByTestId('sf-f05-presets');await btn.selectOption(id);await settle();assert.equal(await btn.inputValue(),id);
  if(viewport.width===390)await toggle.click();await cv.scrollIntoViewIfNeeded();await settle();const s=await read();verify(s);assert.equal(s.mode,modes[ids.indexOf(id)]);assert.equal(s.t,0);row.initial=s;
  const rect=await cv.boundingBox();assert.ok(rect.y>=-1&&rect.y+rect.height<=viewport.height+1,'canvas inaccessible');await shot(row,'initial');
  let step=s;
