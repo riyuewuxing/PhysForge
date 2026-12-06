@@ -59,3 +59,5 @@ jobs:
 
 
 # Only S01 interaction gaps, exact existing public dist.
+
+# Retry after restoring actual stage switch call and checking active stage.
