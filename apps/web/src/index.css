@@ -1571,3 +1571,15 @@ input[type="range"].pf-slider::-moz-range-thumb {
 @media (min-width: 1000px) and (min-height: 500px) and (orientation: landscape) {
   [data-testid="app-shell"][data-model-id="builder-composite-em-field"] .pf-hero-scope-chart { min-height: 152px; }
 }
+
+/* S01 narrow portrait workbench: keep the physical status in a separate
+   upper lane. The expanded scope retains its original size and controls.
+   ThreeStage measures the real card and scope rectangles for camera fitting. */
+@media (max-width: 600px) and (orientation: portrait) {
+  [data-s01-workbench="true"] :is([data-testid="mirror-loss-cone"], [data-testid="s01-torus-status"]) {
+    top: 12px;
+    bottom: auto;
+    max-width: calc(100% - 24px);
+    overflow-wrap: anywhere;
+  }
+}
