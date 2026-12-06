@@ -58,7 +58,9 @@ function observeCanvasPaint() {
       const cy = (t.b * x + t.d * y + t.f) * r.height / canvas.height;
       const m = this.measureText(value);
       if (window.__p01Paint.length >= 3000) window.__p01Paint.shift();
-      window.__p01Paint.push({ frame: frameByCanvas.get(canvas) || 0, text: value, x: cx, y: cy,
+      window.__p01Paint.push({ frame: frameByCanvas.get(canvas) || 0, text: value, raw: [x, y],
+        matrix: [t.a, t.b, t.c, t.d, t.e, t.f], canvasSize: [canvas.width, canvas.height],
+        rect: [r.width, r.height], x: cx, y: cy,
         box: [cx - m.actualBoundingBoxLeft * Math.abs(sx), cy - m.actualBoundingBoxAscent * Math.abs(sy),
           cx + m.actualBoundingBoxRight * Math.abs(sx), cy + m.actualBoundingBoxDescent * Math.abs(sy)],
         font: this.font });
