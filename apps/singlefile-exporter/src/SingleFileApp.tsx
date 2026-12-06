@@ -81,6 +81,13 @@ function resolveSliceCamera(params:ParamRecord,width:number,height:number){
   if(opticalSlice)return (targetPlugin as unknown as OpticsSlicePlugin).resolveOpticsSliceCamera(params as OpticsParams,width,height);
   if(inductionScope)return (targetPlugin as unknown as InductionSlicePlugin).resolveInductionSliceCamera(params as InductionParams,width,height);
   if(magneticSlice)return (targetPlugin as unknown as MagneticSlicePlugin).resolveMagneticSliceCamera(params as Magnetic3dParams,width,height);
+  if(electroSlice&&params.mode==='dipole-point-charges'&&width<=500&&height>=300){
+    // Reserve the actual independent potential graph's top rail. The
+    // central physical field uses a single isotropic metres-to-pixels map.
+    const ppm=Math.min((width-32)/5,(height-164)/3.6);
+    if(Number.isFinite(ppm)&&ppm>0)return {scale:ppm/Math.max(1,.24*Math.min(width,height)),
+      offsetX:width/2-.45*width,offsetY:(140+height-24)/2-.5*height};
+  }
   if(electroSlice&&params.mode==='deflection-tube'){
     // Same finite apparatus as the Web direct view: beam axis [-1.6,2.7],
     // plates at y=±1 and fixed-pixel label bands. The isolated canvas has
@@ -506,6 +513,8 @@ export const SingleFileApp: React.FC = () => {
         const sceneViewport = standaloneHan
           ? { ...vp, b4StatusFontFamily: standaloneHan, b4SubjectFontFamily: standaloneHan }
           // Reuse the known slice capability; never retain a foreign model slug in HTML.
+          : electroSlice&&pm.mode==='dipole-point-charges' ? { ...vp, theme:th,
+            electroProfileRail:{x:vp.width<=500?(vp.width-200)/2:vp.width-216,y:10,scale:1} }
           : shmSlice&&!masked ? { ...vp, standaloneTeachingCanvas: true as const }
           : measuredScope||opticalSlice||transformerSlice||waveOpticsSlice||thermoSlice||quantumSlice||atomicSlice||(regenSlice&&pm.mode==='regen-brake')
             ? { ...vp, theme: th } : vp;
