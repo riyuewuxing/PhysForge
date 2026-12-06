@@ -1,0 +1,57 @@
+name: V4 C013 T01 E02 exact HTML scroll and projector check
+on:
+  push:
+    branches: ['cloud/v4-c013-t01-e02-scroll-check']
+    paths: ['.github/workflows/v4-c013-t01-e02-scroll-check.yml','scripts/v4-c013-t01-e02-scroll-check.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - uses: actions/download-artifact@v4
+        with:
+          name: c013-t01-e02-offline-fit
+          repository: riyuewuxing/PhysForge
+          run-id: 47631968062
+          github-token: ${{ github.token }}
+          path: artifacts/c013-t01-e02-offline-fit
+      - run: |
+          (cd artifacts/c013-t01-e02-offline-fit; sha256sum -c SHA256SUMS)
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/v4-c013-t01-e02-scroll-check.mjs
+          node scripts/v4-c013-t01-e02-scroll-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c013-t01-e02-scroll-check
+          path: artifacts/c013-t01-e02-scroll-check/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
