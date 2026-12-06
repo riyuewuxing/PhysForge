@@ -1,3 +1,10 @@
+# Chat01 会话簇02 · 实际 Turn 2 集成预检（2026-12-07）
+- 本线已独立交付41/41，产品0030219c105ce90083fff312d59c0c443e0b5c59不变。会话二最新只读HEAD 093560daf0b6457d36ae25898626df3d08ff05b0，严格12/41、HOLD29；未独立交付。S01尾段run47684292935实查failure，原因及续修交由会话二，不越权。正式总账176/258不变。
+- 新完成实际基准差异预检：冻结259行=176严格+82待签+1排除，两线41+41键联合82，交集/遗漏/越界0（差异快照8bf006ff921b8a913140ddeba1e3306bdec59a9d）。四共同宿主中 SingleFileApp.tsx 基准1139行、App.tsx 基准222行双方都实际修改；SimulationStage/ThreeStage 当前无相同修改锚点，但存在语义集成风险。记录逐文件仲裁与验收条件、共享SVG可选字段默认兼容性、根路径E2E缺口（既有脚本固定子路径，不能声称根路径通过）。详见 [session02-turn02-integration-preflight.json](./session02-turn02-integration-preflight.json)。这是读差异及静态预检，不是合并结果，最终双方交付SHA仍须重核。
+- 本轮L0仅持久化新预检，不改产品、不新建集成分支、不执行合并、不启动CI；既有本线验收无需重复运行。会话二41/41且独立交付后才允许P03/P04。下一步先重核两线最终SHA和本预检差异，再在独立集成分支处理两处共同修改、共享依赖及L2/L3。当前无独立可推进的产品任务，硬依赖未满足，停止本轮，禁止空轮询。无main、部署、私库Actions、本地MCP、强推、新代理。实际工时未可靠采样。
+
+---
+
 # Chat01 会话簇02 · 实际 Turn 1 完成独立交付（2026-12-07）
 - 本线41/41严格签收、0 HOLD，精确最终产品0030219c105ce90083fff312d59c0c443e0b5c59；在线等价产品d544ca3ab748fe62765f20bb20a72a079696c8c9。F02最后7项 A–G签收见 [session02-turn01-f02-strict-cloud-closure.json](./session02-turn01-f02-strict-cloud-closure.json)，总账 [qualification-ledger.tsv](./qualification-ledger.tsv)，独立交付 [session02-turn01-independent-delivery.json](./session02-turn01-independent-delivery.json)。旧 scoped/red evidence 保留。
 - R5 47683877735 15/15、209/209、21必跑文件、261真实绘制检查、307成员SHA、10真实SVG、84/84/84在线/课堂/Story，176动态样本。最终 offline R2 47684428243 1/1、42/42、60实测字框、60PNG SHA、72图层恢复、零外部请求/错误，artifact16001269382 独立CRC/SHA256 9acdb4bcac2d3ce343e9fadbec467e35fd0a2606b140d7e28f5d8de59dff1e86；HTML 13452c43a5e12e8c5f3df2b03b23d6c91743558466127d26acfd4d2b9794e678。实际看图核过手机三PV/紧凑三MD双主题风险区，无旧裁切和文字碰撞。

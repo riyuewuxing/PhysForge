@@ -1,0 +1,94 @@
+{
+  "kind": "PF_V4_INTEGRATION_READ_ONLY_PREFLIGHT",
+  "status": "BLOCKED_ON_CHAT02_INDEPENDENT_DELIVERY",
+  "actualSession": 2,
+  "actualTurn": 2,
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "frozenLedger": {
+    "commit": "acba4b8fd3f1a577b977931c44519d78164930d4",
+    "blob": "9014c1e2d66138ae44312aade8f78586e7dabfc7",
+    "rows": 259,
+    "strict": 176,
+    "pending": 82,
+    "excluded": 1
+  },
+  "chat01": {
+    "observedHead": "530c7fbccc025302012f8ad3f687c640590b5f4b",
+    "product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+    "ledgerBlob": "7e62658f0776c75a0d1b70e4b1386248ce51e569",
+    "strict": 41,
+    "hold": 0
+  },
+  "chat02": {
+    "diffSnapshot": "8bf006ff921b8a913140ddeba1e3306bdec59a9d",
+    "latestObservedHead": "093560daf0b6457d36ae25898626df3d08ff05b0",
+    "ledgerBlob": "b4869191a92e9de70b20a742ab21c51adc29dcee",
+    "strict": 12,
+    "hold": 29,
+    "s01TailRun": 47684292935,
+    "s01TailConclusion": "failure (read-only observed; diagnosis owned by chat02)"
+  },
+  "scopeAtDiffSnapshot": {
+    "chat01Keys": 41,
+    "chat02Keys": 41,
+    "union": 82,
+    "intersection": 0,
+    "missing": 0,
+    "extra": 0
+  },
+  "repositoryVisibility": "public",
+  "integrationBranchSearch": "No exact cloud/v4-final-integration branch returned at observation; recheck before create.",
+  "conflictAnalysis": {
+    "method": "Parse both original baseline-to-head GitHub unified patches; compare deleted base-line numbers and insertion anchors, not actual merge execution. Line anchors belong only to fixed baseline. Recompute at final heads.",
+    "files": [
+      {
+        "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "overlapBaseLine": 1139,
+        "plan": "Union electricalErrorSlice and mirrorScope capability branches in the layer section and their own sf-x02-layers/sf-s01-layers testids; retain all original cases. Preserve F02 valid PV and compact MD cameras, N01 quantum camera, S01 rendered dataset. No new unrelated model slug in isolated bundles.",
+        "accept": "X02/S01 layer hide/restore state and raster; F02/quantum actual file:// compact/phone paths, size and no external requests."
+      },
+      {
+        "path": "apps/web/src/App.tsx",
+        "overlapBaseLine": 222,
+        "plan": "Union X02 portrait reserve with portraitChaosLayout and portraitFusionLayout, preserve M09 addition to portraitMechanicsLayout, N01/N02 formula ownership and existing conditions. Review final exact guards and formula CSS together.",
+        "accept": "M09/X02/S01/R02/N01/N02 portrait direct and Story, measured HUD masks, original/manual camera ownership."
+      },
+      {
+        "path": "apps/web/src/components/SimulationStage.tsx",
+        "overlapBaseLine": null,
+        "plan": "No overlapping deletion/insertion anchors at observed heads, but semantic review required: F02 generated stock phone, E10 exact handle and camera, M09 measured lane, X02 handle, N01/N02 stock camera restore, S01 fusion fit and R03 safe lane. Preserve reset and manual/story/non-ground guards.",
+        "accept": "All affected real controls and authored versus generated Story transitions, no stale dataset or fit, measured body/lane; retain time state."
+      },
+      {
+        "path": "apps/web/src/stage/ThreeStage.tsx",
+        "overlapBaseLine": null,
+        "plan": "E10 legend measurement and label placement changes do not overlap S01 measured fusion safe bounds/orbit ownership at observed heads; preserve both and audit shared b1AutoFit logic.",
+        "accept": "E10 projected/occluded particle, 3D/2D roundtrip, S01 actual orbit/zoom/reset, no automatic takeover."
+      }
+    ]
+  },
+  "exportCompatibility": {
+    "sourceObservation": "Chat02 adds optional svgLabelFontSize to arrow/block; renderer falls back to unchanged 13/12; wrapper adds fields only to named model IDs or civilian regen-brake. F02 text svgFontSize lives in authored geometry and is not targeted by wrapper. Source-level compatibility only, not runtime acceptance.",
+    "required": "On integrated SHA verify unchanged legacy default serialization, explicit opt-in font, F02 exact primitive equality and all affected real native label bounds."
+  },
+  "releaseGates": {
+    "status": "NOT_RUN_PRECONDITION",
+    "notes": [
+      "Existing ci.yml only triggers main/pull requests; create dedicated integration-only non-deploy workflow after authorization precondition. deploy-pages.yml must not be triggered.",
+      "Full required file discovery from tracked tests and actual Vitest JSON, including nonzero assertions; review scope before executing any command so explicit excluded preset remains unselected.",
+      "L2/L3: typecheck/test/verify:packs/scenes/vault/build, actual lazy chunk and entry gzip <350 KiB, root and subpath E2E, real offline/native/controls, 43x8 applicable matrix and four flagship gold comparison. Preserve frozen exclusion; mark unavailable hardware NOT_RUN.",
+      "Existing e2e-subpath-and-export.mjs hardcodes /PhysForge/ and rejects root leak. It cannot certify root E2E; implement separate root gate or parameterized equivalent retaining subpath isolation.",
+      "Bind every job and artifact to exact product SHA, source/tree digest, real reports; apply explicit allowlists before model selection or audit. Do not count collection-only pass as strict, do not overwrite frozen ledger."
+    ]
+  },
+  "operations": {
+    "merged": false,
+    "productChanged": false,
+    "CIStarted": false,
+    "otherBranchWritten": false,
+    "mainChanged": false,
+    "deploy": false,
+    "localMCP": false,
+    "newAgent": false
+  }
+}
