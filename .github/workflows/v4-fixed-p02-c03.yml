@@ -1,0 +1,84 @@
+name: V4 fixed P02-C03 phone visual recheck
+on:
+  push:
+    branches: ['assist/v4-fixed-20261206-p02-c03']
+    paths:
+      - 'simulations/comp-relativity-quantum-tunneling/geometry.ts'
+      - 'simulations/comp-relativity-quantum-tunneling/plugin.ts'
+      - 'simulations/comp-relativity-quantum-tunneling/engine.test.ts'
+      - 'scripts/v4-fixed-p02-c03.mjs'
+      - '.github/workflows/v4-fixed-p02-c03.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: physforge-v4-fixed-p02-c03
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install from the public lockfile
+        run: pnpm install --frozen-lockfile
+      - name: Run C03 engine and presentation regression tests
+        run: pnpm exec vitest run simulations/comp-relativity-quantum-tunneling/engine.test.ts
+      - name: Typecheck the web host consuming the changed plugin
+        run: pnpm --filter @physforge/web run typecheck
+      - name: Build exact branch source for real-browser checks
+        run: pnpm --filter @physforge/web run build
+      - name: Install the previously verified public CJK font asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/runner-fonts
+          gh api repos/riyuewuxing/PhysForge/actions/artifacts/15926860605/zip > "$RUNNER_TEMP/pf-fonts.zip"
+          unzip -tq "$RUNNER_TEMP/pf-fonts.zip"
+          unzip -q "$RUNNER_TEMP/pf-fonts.zip" -d artifacts/runner-fonts
+          test -s artifacts/runner-fonts/SHA256SUMS
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          test -s artifacts/runner-fonts/NotoSansCJK-Regular.ttc
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+      - name: Prepare Chromium and ffprobe on public runner
+        run: |
+          set -euo pipefail
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright install --with-deps chromium
+          fi
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version | head -n 1
+      - name: Capture actual phone workbench, direct stage, Story, and adjacent desktop/UHD canvases
+        run: |
+          set -euo pipefail
+          node --check scripts/v4-fixed-p02-c03.mjs
+          node scripts/v4-fixed-p02-c03.mjs
+          (cd artifacts/fixed-p02-c03 && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixed-p02-c03-${{ github.sha }}
+          path: artifacts/fixed-p02-c03/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14

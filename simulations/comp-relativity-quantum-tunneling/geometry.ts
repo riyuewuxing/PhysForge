@@ -10,15 +10,21 @@ const QLEFT=-3.6,QRIGHT=3.6,VB=-1.10,VS=.10;
 const X0=-2.1,SR_SCALE=.225,L=8.7;
 const qx=(x:number)=>QLEFT+(x-TDSE_X_MIN)/(TDSE_X_MAX-TDSE_X_MIN)*(QRIGHT-QLEFT);
 const sx=(x:number,ct:number)=>pt(X0+SR_SCALE*x,SR_SCALE*ct);
-export function relativityBounds(p:Params):DiagramIR['viewBox']{
+const compactViewport=(v?:Pick<Viewport,'width'>)=>Boolean(v&&v.width<480);
+export function relativityBounds(p:Params,v?:Pick<Viewport,'width'>):DiagramIR['viewBox']{
+  if(compactViewport(v)){
+    return p.mode==='tdse-tunneling'
+      ?{minX:-5.4,minY:-4.8,maxX:4.1,maxY:2.95}
+      :{minX:-4.75,minY:-8.95,maxX:.65,maxY:2.95};
+  }
   return p.mode==='tdse-tunneling'?{minX:-4.4,minY:-2.65,maxX:4.1,maxY:2.66}:{minX:-4.55,minY:-2.66,maxX:4.55,maxY:2.66};
 }
 export function relativityViewBounds(p:Params,v:Viewport){
-  const b=relativityBounds(p),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
+  const b=relativityBounds(p,v),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
   return {left:a.x,right:z.x,top:a.y,bottom:z.y};
 }
 export function fitRelativityViewport(p:Params,v:Viewport,safe:{left:number;right:number;top:number;bottom:number}):Viewport|null{
-  const b=relativityBounds(p),base=.24*Math.min(v.width,v.height),ppm=Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
+  const b=relativityBounds(p,v),base=.24*Math.min(v.width,v.height),ppm=Math.min((safe.right-safe.left)/(b.maxX-b.minX),(safe.bottom-safe.top)/(b.maxY-b.minY));
   if(!Number.isFinite(ppm)||ppm<=0||base<=0)return null;
   return {...v,scale:ppm/base,offsetX:(safe.left+safe.right)/2-.45*v.width-(b.minX+b.maxX)*ppm/2,offsetY:(safe.top+safe.bottom)/2-.5*v.height+(b.minY+b.maxY)*ppm/2};
 }
@@ -35,7 +41,8 @@ function visibleProjection(a:Point,b:Point){
   if(dy>0)u=Math.min(u,(L-a.y)/dy);if(dy<0)u=Math.min(u,(-L-a.y)/dy);
   return {point:pt(a.x+u*dx,a.y+u*dy),inside:u>=1-1e-10};
 }
-export function relativityItems(s:State,p:Params):RelativityItem[]{
+export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
+  const compact=compactViewport(v);
   const a:RelativityItem[]=[];
   const add=(primitive:DiagramPrimitive,role:Role='ink')=>a.push({primitive,role});
   const line=(u:Point,v:Point,role:Role='ink',dashed=false)=>add({kind:'line',x1:u.x,y1:u.y,x2:v.x,y2:v.y,dashed},role);
@@ -46,9 +53,12 @@ export function relativityItems(s:State,p:Params):RelativityItem[]{
   if(p.mode==='tdse-tunneling'){
     const support=potentialSupport(s.potential),density=Array.from(s.psiRe,(v,j)=>v*v+s.psiIm[j]!**2);
     const densityMax=Math.max(.10,...density)*1.10,ampMax=Math.max(.20,...Array.from(s.psiRe,Math.abs),...Array.from(s.psiIm,Math.abs))*1.10;
-    const db=1.15,dt=2.05,wb=.22,wa=.48;
+    const db=compact?1.05:1.15,dt=compact?1.78:2.05,wb=compact?.20:.22,wa=compact?.42:.48;
     const xAt=(j:number)=>qx(TDSE_X_MIN+j*TDSE_DX);
-    text(0,2.48,'一维含时薛定谔演化 · 512 节点 · ℏ=m=1（约化单位）');
+    if(compact){
+      text(0,2.60,'一维含时薛定谔演化');
+      text(0,2.30,'512 节点 · ℏ=m=1（约化单位）');
+    }else text(0,2.48,'一维含时薛定谔演化 · 512 节点 · ℏ=m=1（约化单位）');
     for(const [y1,y2] of [[db,dt],[wb-wa,wb+wa],[VB-.5,VB+.5]] as const){
       add({kind:'rect',x:QLEFT,y:y1,width:QRIGHT-QLEFT,height:y2-y1},'muted');
     }
@@ -66,24 +76,34 @@ export function relativityItems(s:State,p:Params):RelativityItem[]{
       potential.push(pt(qx(Math.max(TDSE_X_MIN,x-TDSE_DX/2)),y),pt(qx(Math.min(TDSE_X_MAX,x+TDSE_DX/2)),y));
     }
     path(potential,'warm');
-    text(QLEFT,2.22,'概率密度 |ψ|²（独立纵轴）','main','start');
+    text(QLEFT,compact?2.00:2.22,'概率密度 |ψ|²（独立纵轴）','main','start');
     text(QLEFT-.10,dt,fmt(densityMax,4),'muted','end');text(QLEFT-.10,db,'0','muted','end');
     text(QLEFT,.87,'波函数：Re ψ 实线 · Im ψ 虚线','main','start');
     text(QLEFT-.10,wb+wa,fmt(ampMax,4),'muted','end');text(QLEFT-.10,wb,'0','muted','end');text(QLEFT-.10,wb-wa,'−'+fmt(ampMax,4),'muted','end');
     text(QLEFT,-.44,'V(x) 势能（独立纵轴）','warm','start');
     text(QLEFT-.10,VB+.5,'+5','muted','end');text(QLEFT-.10,VB,'0','muted','end');text(QLEFT-.10,VB-.5,'−5','muted','end');
     for(const x of [-50,-25,0,25,50]){const u=qx(x);line(pt(u,VB-.50),pt(u,VB-.55),'muted');text(u,-1.76,fmt(x),'muted');}
-    text(0,-1.92,'x（约化长度）','muted');
+    text(0,compact?-2.06:-1.92,'x（约化长度）','muted');
     const E0=.5*p.waveMomentumK0**2;
-    text(0,-2.12,'中心 E₀='+fmt(E0)+' · ⟨H离散⟩='+fmt(s.energyExpectation,5)+' · σ='+fmt(p.packetSigma)+' · 势场外缘 '+fmt(support.left,2)+' / '+fmt(support.right,2));
-    text(0,-2.32,'左区 '+fmt(100*s.reflectionProb,2)+'%   中区 '+fmt(100*s.middleProb,2)+'%   右区 '+fmt(100*s.transmissionProb,2)+'%（占据概率，非即时 R/T）','green');
-    text(0,-2.50,'有限盒反射边界；波包有动量展宽；边缘占据历史峰值 '+s.maxBoundaryProb.toExponential(2),'muted');
+    if(compact){
+      text(0,-2.36,'中心 E₀='+fmt(E0)+' · ⟨H离散⟩='+fmt(s.energyExpectation,5));
+      text(0,-2.70,'σ='+fmt(p.packetSigma)+' · 势场外缘 '+fmt(support.left,2)+' / '+fmt(support.right,2));
+      text(0,-3.04,'左区 '+fmt(100*s.reflectionProb,2)+'% · 中区 '+fmt(100*s.middleProb,2)+'%','green');
+      text(0,-3.38,'右区 '+fmt(100*s.transmissionProb,2)+'%（占据概率，非即时 R/T）','green');
+      text(0,-3.72,'有限盒反射边界；波包有动量展宽','muted');
+      text(0,-4.06,'边缘占据历史峰值 '+s.maxBoundaryProb.toExponential(2),'muted');
+    }else{
+      text(0,-2.12,'中心 E₀='+fmt(E0)+' · ⟨H离散⟩='+fmt(s.energyExpectation,5)+' · σ='+fmt(p.packetSigma)+' · 势场外缘 '+fmt(support.left,2)+' / '+fmt(support.right,2));
+      text(0,-2.32,'左区 '+fmt(100*s.reflectionProb,2)+'%   中区 '+fmt(100*s.middleProb,2)+'%   右区 '+fmt(100*s.transmissionProb,2)+'%（占据概率，非即时 R/T）','green');
+      text(0,-2.50,'有限盒反射边界；波包有动量展宽；边缘占据历史峰值 '+s.maxBoundaryProb.toExponential(2),'muted');
+    }
   }else{
     const lor=solveLorentzInterval(p.lorentzBeta,p.eventX,p.eventCt),beta=Math.max(-.98,Math.min(.98,p.lorentzBeta));
     const E=pt(p.eventX,p.eventCt),O=sx(0,0),T=pt(p.eventX,p.eventCt);
     const s2=lor.s2,causal=Math.abs(s2)<1e-10?'类光':s2>0?'类时':'类空';
     text(X0,2.46,'闵可夫斯基图 · x 与 ct 等比例');
-    text(2.44,2.46,'理想折返 · 同出发与重逢事件');
+    if(compact)text(X0,-3.15,'理想折返 · 同出发与重逢事件');
+    else text(2.44,2.46,'理想折返 · 同出发与重逢事件');
     add({kind:'rect',x:X0-L*SR_SCALE,y:-L*SR_SCALE,width:2*L*SR_SCALE,height:2*L*SR_SCALE},'muted');
     line(sx(-L,-L),sx(L,L),'warm',true);line(sx(-L,L),sx(L,-L),'warm',true);
     arrow(sx(-L,0),sx(L,0),'muted');arrow(sx(0,-L),sx(0,L),'muted');
@@ -113,25 +133,35 @@ export function relativityItems(s:State,p:Params):RelativityItem[]{
     }
     line(sx(E.x,0),sx(E.x,E.y),'muted',true);line(sx(0,E.y),sx(E.x,E.y),'muted',true);
     dot(O,.028,'ink');dot(sx(E.x,E.y),.055,'green');text(X0+E.x*SR_SCALE-.10,E.y*SR_SCALE+.11,'E','green','end');
-    text(X0,-2.17,'E=('+fmt(T.x)+', '+fmt(T.y)+')  →  E′=('+fmt(lor.xPrime)+', '+fmt(lor.ctPrime)+')','ink');
-    text(X0,-2.36,causal+' · s²='+fmt(s2)+' · 跨系误差 '+lor.err.toExponential(2),'green');
-    text(X0,-2.53,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
+    text(X0,compact?-2.22:-2.17,'E=('+fmt(T.x)+', '+fmt(T.y)+')  →  E′=('+fmt(lor.xPrime)+', '+fmt(lor.ctPrime)+')','ink');
+    text(X0,compact?-2.52:-2.36,causal+' · s²='+fmt(s2)+' · 跨系误差 '+lor.err.toExponential(2),'green');
+    text(X0,compact?-2.82:-2.53,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
     // Proper-time comparison on an explicitly joined two-leg path, c=1 units.
-    const C=2.44,B=-1.47,tx=(x:number,ct:number)=>pt(C+SR_SCALE*x,B+SR_SCALE*ct);
+    const C=compact?X0:2.44,B=compact?-7.3:-1.47,tx=(x:number,ct:number)=>pt(C+SR_SCALE*x,B+SR_SCALE*ct);
     arrow(tx(-5.8,0),tx(5.8,0),'muted');arrow(tx(0,0),tx(0,11.3),'muted');
-    text(C+5.8*SR_SCALE,-1.30,'x','muted','end');text(C+.12,B+11.3*SR_SCALE,'ct','muted','start');
+    text(C+5.8*SR_SCALE,B+.17,'x','muted','end');text(C+.12,B+11.3*SR_SCALE,'ct','muted','start');
     const start=tx(0,0),turn=tx(5*beta,5),end=tx(0,10);
     line(start,end,'green');path([start,turn,end],'main',true);
     dot(start,.042,'ink');dot(end,.042,'ink');dot(turn,.047,'main');
     text(start.x-.08,start.y-.14,'O','ink','end');text(end.x+.10,end.y+.10,'B','ink','start');
     text(turn.x+(beta>=0?.10:-.10),turn.y+.08,'A（折返）','main',beta>=0?'start':'end');
-    text(C,1.98,'留守（实线） 远行（虚线）','ink');
-    text(C,1.78,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
-    text(C,1.58,'留守 cτ='+fmt(s.twinStayProperTime,3)+' · 远行 cτ='+fmt(s.twinTravelerProperTime,3),'green');
-    text(C,1.38,'瞬时反向，忽略加速段；c=1 约化单位','muted');
-    text(C,-1.84,'O(0,0) · A('+fmt(5*beta,2)+',5) · B(0,10)','ink');
-    text(C,-2.07,'每段惯性运动长度/时间单位相同','muted');
-    text(C,-2.30,'两条世界线比较的是相同出发/重逢事件','muted');
+    if(compact){
+      text(C,-3.48,'留守（实线） 远行（虚线）','ink');
+      text(C,-3.77,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
+      text(C,-4.06,'留守 cτ='+fmt(s.twinStayProperTime,3)+' · 远行 cτ='+fmt(s.twinTravelerProperTime,3),'green');
+      text(C,-4.35,'瞬时反向，忽略加速段；c=1 约化单位','muted');
+      text(C,B-.46,'O(0,0) · A('+fmt(5*beta,2)+',5) · B(0,10)','ink');
+      text(C,B-.77,'每段惯性运动长度/时间单位相同','muted');
+      text(C,B-1.08,'两条世界线比较的是相同出发/重逢事件','muted');
+    }else{
+      text(C,1.98,'留守（实线） 远行（虚线）','ink');
+      text(C,1.78,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
+      text(C,1.58,'留守 cτ='+fmt(s.twinStayProperTime,3)+' · 远行 cτ='+fmt(s.twinTravelerProperTime,3),'green');
+      text(C,1.38,'瞬时反向，忽略加速段；c=1 约化单位','muted');
+      text(C,-1.84,'O(0,0) · A('+fmt(5*beta,2)+',5) · B(0,10)','ink');
+      text(C,-2.07,'每段惯性运动长度/时间单位相同','muted');
+      text(C,-2.30,'两条世界线比较的是相同出发/重逢事件','muted');
+    }
   }
   return a;
 }
