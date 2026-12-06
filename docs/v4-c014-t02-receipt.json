@@ -1,7 +1,7 @@
 {
   "session": "014",
   "turn": 2,
-  "status": "SCOPED_VISUAL_REPAIR_VERIFIED_FINAL_REGRESSION_RUNNING",
+  "status": "Q02_F_REBOUND_CONFINED_DIRECT_OFFLINE_PASS_STORY_REPAIR_RUNNING",
   "base": "256efd5829f67937ad570ab9ea46f18f039eda13",
   "strict": {
     "accepted": 155,
@@ -90,12 +90,140 @@
     "run": 47646531826,
     "branch": "cloud/v4-c014-t02-e06-final-regression",
     "audit": "8cdadcd979d7a4bbbbea626a966b214644198331",
-    "status": "RUNNING",
-    "scope": "E06 only: reuse fixed dist, standalone HTML rebuilt once; all seven stock presets desktop/phone motion and actual offline, no Web rebuild"
+    "status": "3/3 completed success",
+    "scope": "E06 only: reuse fixed dist, standalone HTML rebuilt once; all seven stock presets desktop/phone motion and actual offline, no Web rebuild",
+    "motionSamples": 638,
+    "webImages": 60,
+    "offlineCases": 14,
+    "offlineImages": 14,
+    "coverHits": 126,
+    "htmlSha256": "24cac0d96b714b0cc1c7ef7f5b4fd570e2a8a9b6383fb791eddb3a4c320dc312",
+    "artifacts": [
+      {
+        "id": 15986173435,
+        "sha256": "6ff22af828a9a8fd0201756b8572070cdc09de305a65bdab428c71c1fe502aa6"
+      },
+      {
+        "id": 15986137426,
+        "sha256": "9236775c0acc74d480f4b5a0da558cf3241f841515a4e61e4540bcaa1a1a990c"
+      }
+    ],
+    "errors": 0,
+    "http": 0
   },
-  "imageHashesVerified": 805,
+  "imageHashesVerified": 1271,
   "limitations": "Counts include red HOLD and repeated candidates; not unique presets. No strict signature. All original direct and Story ZIP CRC/digest/image hashes verified; selected risk originals viewed.",
   "parallel": "Six Luna stopped per preceding handoff; no new dispatch",
   "safety": "Public PhysForge Actions only; no user device, main, deploy, or private CI",
-  "next": "Check final regression terminal results and fix any real failure; update gate matrix; continue remaining Q02/Q01 strict evidence."
+  "next": "Verify new Story build terminal, actual screenshots and manual ownership; if green complete dependency matrix and determine strict closure without further speculative expansion. Retain c4ba/7419 evidence only by exact affected scope; no full strict claim yet.",
+  "interaction": {
+    "branch": "cloud/v4-c014-t02-q02-final-interaction",
+    "source": "adf889ad4d2c821725c62c761579bb2848ed54d6",
+    "product": "7419e95274a43bcedf755c9a4b266a6fdea5c709",
+    "run": 47647478733,
+    "jobs": "2/2 success",
+    "casesCF": 30,
+    "casesCamera": 30,
+    "actualDrags": 60,
+    "layerRestores": 30,
+    "actualChecks": 270,
+    "images": 270,
+    "artifacts": [
+      {
+        "id": 15986618443,
+        "sha256": "b2fcb0e2d8013efa0f15f68ca6bbe01e30b656168cf46b257b664af2d11be825"
+      },
+      {
+        "id": 15986274840,
+        "sha256": "c6db44cb0db46ad0a532c55b9370a816c1d5a1354097407db66ee036b38c05ea"
+      }
+    ],
+    "errors": 0,
+    "external": 0
+  },
+  "confinedFit": {
+    "product": "1edeef12c742e57ce2950bebd9e2a19259043fa6",
+    "candidate": "c4ba53154967fb7a47f9935db13f7412b2bfccd1",
+    "branch": "cloud/v4-c014-t02-e06-confined-fit",
+    "buildRun": 47648146114,
+    "build": "success",
+    "tests": 20,
+    "testFiles": 5,
+    "distArtifact": 15986249307,
+    "distSha256": "c25a62e1323d1ca970ab2f75bdc7c55f74dc763d79716c5aee1449dcee534265",
+    "indexSha256": "514380a575a85915bb551c5957589866b4b5073175c0a81948e706fe27c858c6",
+    "entryGzipBytes": 335120,
+    "buildArtifact": 15986383652,
+    "scope": "Pure constant-B complete Larmor orbit analytically inside cylinder only; viewport-specific actual circle bounds, unchanged no-viewport SVG IR and engine/presets; retain neutral/ramp/crossing envelope",
+    "offline": {
+      "cases": 2,
+      "htmlSha256": "a6b07b8d93450f56ba30739ec40c96cfdc80a56d6a1678772b28993b5f283b19",
+      "diameterCss": {
+        "desktop": 255,
+        "phone": 186
+      },
+      "artifacts": [
+        {
+          "id": 15986737791,
+          "sha256": "686bcc2176c50ca7d952cf9125be4c56876dffaca98158a98775d5dc06d64f14"
+        },
+        {
+          "id": 15986398886,
+          "sha256": "1e932a740ae1c96e79a321c24442ba3666945b75907ac30014aa54b486bdf254"
+        }
+      ]
+    },
+    "initialBrowserFailure": "stale ancestor allowlist before browser; no product visual result",
+    "rebind": {
+      "run": 47648470989,
+      "audit": "7f97ff456ba5fef258579b8dad9cf74a8402225a",
+      "directRows": 6,
+      "directImages": 30,
+      "samples": 230,
+      "manualPanReset": 6,
+      "storyRows": 6,
+      "storyBeats": 84,
+      "storyIssues": 12,
+      "images": 120,
+      "hold": "generated Story retained original independent camera exactly; no growth, no change to other stock beats",
+      "compactClassroomDiameter": [
+        145.4031,
+        314.608125
+      ],
+      "artifacts": [
+        {
+          "id": 15987580623,
+          "sha256": "6e9d9bde0af605e425ed3738bc4d49df71d45f339e23182f0b39a780109cc4ca"
+        },
+        {
+          "id": 15987172681,
+          "sha256": "558fd05e3f02098bea80798eb6a5ab2c265fff6186af9d34f3ebc2d3749b8ba7"
+        },
+        {
+          "id": 15987520341,
+          "sha256": "daa53962cefd350f2e6026b57211b13e977588744aa2347d4b3021372b5dadc4"
+        },
+        {
+          "id": 15986179914,
+          "sha256": "9c95960415ea02177ad27012f521967166deb8d4b32a79ff2fa9196e25124083"
+        },
+        {
+          "id": 15987267323,
+          "sha256": "48dc768f4df7a0c52dfe30888d142ae116dc0e6e3ea170d848d8b77f16bc1970"
+        },
+        {
+          "id": 15987451057,
+          "sha256": "f674d104772839d4a66a81fd2627274d93ee1e5200fccd80b29c0788ab1debea"
+        }
+      ]
+    },
+    "storyRepair": {
+      "product": "ef7c2caf8bcf4b9e34dbeffbf68ca8af2ed95d7a",
+      "candidate": "a9871de7ddaef763817803c3d1d9a5c715b89208",
+      "branch": "cloud/v4-c014-t02-e06-confined-story-fit",
+      "run": 47648846007,
+      "scope": "only exact generated vortex-zero-ramp beat, measured actual lane, restore ownership, preserve explicit authored/manual transforms",
+      "status": "build success; six browser jobs running"
+    }
+  }
 }
