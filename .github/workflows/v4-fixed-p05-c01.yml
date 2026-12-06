@@ -62,7 +62,9 @@ jobs:
         run: pnpm exec vitest run simulations/comp-rigid-rolling-slip/engine.test.ts simulations/comp-rigid-rolling-slip/geometry.test.ts
       - name: Web typecheck
         run: pnpm --filter @physforge/web typecheck
-      - name: Build the exact task source once
+      - name: Build the exact task source once with the public Pages base
+        env:
+          VITE_BASE_PATH: /PhysForge/
         run: pnpm build
       - uses: actions/download-artifact@v4
         with:

@@ -4,9 +4,9 @@
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:03:30Z",
+  "updated_at_utc": "2026-12-06T04:06:20Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "dad2581bc3e496c7603322a7acd5fbd2832c33f7",
+  "latest_product_sha": "b7c8ea09503d6617505d96aecc696b0b16d4edfb",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -31,18 +31,31 @@
       "artifact_id": 15969302565,
       "artifact_zip_sha256": "cdd29f01177d1d540209db1f50331dbc2b8ffd8b59857a32cb6e2d50f765517f",
       "status": "FAIL_TARGETED_TEST_EXPECTATION"
+    },
+    {
+      "kind": "exact_source_build_and_browser_runner",
+      "run": 47606342805,
+      "source_sha": "b7c8ea09503d6617505d96aecc696b0b16d4edfb",
+      "artifact_id": 15969128034,
+      "artifact_zip_sha256": "ea5572863043d7bd6ea739011ef3dbef7c5cefc312a167fb456b824963e9a03f",
+      "test_files": "2/2 passed; 26/26 passed",
+      "web_typecheck": "PASS",
+      "build": "PASS (root base default)",
+      "offline_exports": "3/3 PASS",
+      "browser": "FAIL: 3 direct rows timed out waiting for app-shell"
     }
   ],
   "completed": [
     "Read pinned fixed-batch mission, AGENTS §8–11, model visual contract, execution state protocol, and old C01 rolling report.",
     "Verified repository visibility is public; task branch existed at and matched exact authorized base 453365a4279b215a0aac2802737f8b9ba1d49522.",
-    "First exact-source public run executed the scoped test files; 25/26 tests passed and exposed one author-written test string mismatch (expected c=0.400 while fmt emits c=0.4), not a product or physics failure."
+    "First exact-source public run executed the scoped test files; 25/26 tests passed and exposed one author-written test string mismatch (expected c=0.400 while fmt emits c=0.4), not a product or physics failure.",
+    "Corrected the test formatter expectation; second public runner passed 26/26 targeted tests, Web typecheck, full build and the three authorized offline exports."
   ],
   "remaining": [
-    "Correct the direct-test expected formatted string and rerun the exact-source public workflow.",
-    "If targeted tests/typecheck/build/browser pass, perform final source readback, hash the accessible artifacts, and mark this assigned package STOPPED with any shared title HOLD clearly separated."
+    "Rerun the public browser audit with VITE_BASE_PATH=/PhysForge/ because the browser server exposes the GitHub Pages subpath; the prior run did not reach the application shell.",
+    "Inspect actual before/after race text boxes and body arcs at desktop/UHD/phone; verify motion, pause, single-step, reset, SVG and actual file:// exports."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Rerun the fixed C01 task-specific public workflow; preserve the original failed test evidence and verify all later results."
+  "next_action": "Build the exact source again with VITE_BASE_PATH=/PhysForge/ and rerun only the three C01 standalone browser scopes; preserve the prior harness failure."
 }
