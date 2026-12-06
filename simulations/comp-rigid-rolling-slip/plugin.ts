@@ -179,7 +179,7 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
       {id:'rolling-slip',label:'有向接触点速度',latex:'u=v-\\omega R',substitutedLatex:'u='+q.u.toFixed(4)+'\\ \\mathrm{m/s}'},
       {id:'rolling-friction',label:'动摩擦反抗滑移；纯滚水平面无摩擦',latex:s.mode==='slipping'?'f=-\\mu_kmg\\operatorname{sgn}(u)':'f=0',substitutedLatex:'f='+q.f.toFixed(3)+'\\ \\mathrm{N}'},
       {id:'rolling-transition',label:'纯滚转换时刻（μk>0）',latex:q.predictedTime===null?'\\mu_k=0\\Rightarrow\\text{不锁定}':'t_c=\\frac{|v_0-\\omega_0R|}{\\mu_k g(1+1/c)}',...(q.predictedTime===null?{}:{substitutedLatex:'t_c='+q.predictedTime.toFixed(5)+'\\ \\mathrm{s}'})},
-      {id:'rolling-momentum',label:'水平固定接触高度角动量',latex:'L=mRv+I\\omega=\\mathrm{const.}',substitutedLatex:'L='+q.angularMomentum.toFixed(4)+'\\ \\mathrm{kg\\,m^2/s}'},
+      {id:'rolling-momentum',label:'水平固定接触高度角动量',latex:'\\begin{aligned}L&=mRv+I\\omega\\\\&=\\mathrm{const.}\\end{aligned}',substitutedLatex:'L='+q.angularMomentum.toFixed(4)+'\\ \\mathrm{kg\\,m^2/s}'},
       {id:'rolling-heat',label:'滑动耗散与机械能闭合',latex:'Q=\\frac{mc(u_0^2-u^2)}{2(1+c)}',substitutedLatex:'Q='+q.heat.toFixed(3)+'\\ \\mathrm{J}'}
     ];
   }
