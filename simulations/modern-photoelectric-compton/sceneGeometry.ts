@@ -109,9 +109,9 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  if(p.intensityRel>0)for(let k=-1;k<=1;k++)arrow(-2.29,.92+k*.10,-1.57,.46+k*.10,'beam');
  if(pe.emissionActive){
    circle(-1.42,.45,.026,'electron',true);
-   if(pe.currentMa>0){arrow(-1.40,.45,-.87,.45,'electron');text(-1.20,.10,'有电子被收集','electron');}
-   else{poly([{x:-1.42,y:.45},{x:-1.29,y:.51},{x:-1.24,y:.42},{x:-1.43,y:.30}],'electron',true);text(-1.20,.10,'逸出但未收集','electron');}
- }else text(-1.20,.10,p.intensityRel===0?'无入射光':'未过阈 · 无逸出','alert');
+   if(pe.currentMa>0){arrow(-1.40,.45,-.87,.45,'electron');text(-1.20,-.45,'有电子被收集','electron');}
+   else{poly([{x:-1.42,y:.45},{x:-1.29,y:.51},{x:-1.24,y:.42},{x:-1.43,y:.30}],'electron',true);text(-1.20,-.45,'逸出但未收集','electron');}
+ }else text(-1.20,-.45,p.intensityRel===0?'无入射光':'未过阈 · 无逸出','alert');
  // Real schematic connections to adjustable supply and ammeter.
  line(-1.55,.14,-1.55,-.30,'cathode');line(-.82,.19,-.82,-.30,'anode');
  line(-1.55,-.30,-1.92,-.30);line(-1.92,-.30,-1.92,-.76);
@@ -123,14 +123,14 @@ export function quantumGeometry(s:PhotoelectricComptonState,p:PhotoelectricCompt
  text(-1.20,-1.28,'W₀ = '+pe.workFunctionEv.toFixed(2)+' eV · hν = '+pe.photonEnergyEv.toFixed(3)+' eV');
  text(-1.20,-1.48,pe.stoppingDefined?'遏止电压幅值 '+pe.stoppingVoltageV.toFixed(3)+' V':p.intensityRel===0?'未测得遏止电压（无光）':'未过阈，不存在遏止电压测量','alert');
  layer='characteristic';
- text(1.21,1.49,'I–U 经验伏安曲线（mA / V）· 光强改电流，ν 决定遏止电压','ink','middle',{widthWorld:2.16,compactText:'I–U(mA/V)：光强改 I，ν 定 U_c'});
+ text(1.21,1.70,'I–U 经验伏安曲线（mA / V）· 光强改电流，ν 决定遏止电压','ink','middle',{widthWorld:2.16,compactText:'I–U(mA/V)：光强改 I，ν 定 U_c'});
  const {x,y,width,height,uMin,uMax,iMax}=IV_PLOT;
  line(x,y,x+width,y);line(graphX(0),y,graphX(0),y+height);
  for(const u of [-7,-3,0,3,6]){line(graphX(u),y,graphX(u),y-.027);text(graphX(u),y-.105,String(u),'ink','middle',{widthWorld:.41});}
  for(const i of [2.5,5,7.5]){line(x,graphY(i),x+width,graphY(i),'grid',true);text(x-.06,graphY(i),String(i),'ink','end',{widthWorld:.36});}
  if(curves.reference){
    poly(curves.reference.map(q=>({x:graphX(q.voltageV),y:graphY(q.currentMa)})),'reference',true);
-   text(1.21,1.30,'虚线：同材料 λ_ref='+p.refWavelengthNm.toFixed(0)+' nm, P_ref='+p.refIntensityRel.toFixed(1),'reference','middle',{widthWorld:2.2,compactText:'虚线同材 '+p.refWavelengthNm.toFixed(0)+' nm · P='+p.refIntensityRel.toFixed(1)});
+   text(1.21,1.47,'虚线：同材料 λ_ref='+p.refWavelengthNm.toFixed(0)+' nm, P_ref='+p.refIntensityRel.toFixed(1),'reference','middle',{widthWorld:2.2,compactText:'虚线同材 '+p.refWavelengthNm.toFixed(0)+' nm · P='+p.refIntensityRel.toFixed(1)});
  }
  poly(curves.live.map(q=>({x:graphX(q.voltageV),y:graphY(q.currentMa)})),'current');
  if(pe.stoppingDefined){
