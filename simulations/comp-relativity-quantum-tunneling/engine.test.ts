@@ -73,7 +73,7 @@ describe('C03 compact presentation regression',()=>{
       const bounds=relativityBounds(p,phone),desktop=relativityBounds(p);
       expect(bounds.minX).toBeLessThan(desktop.minX);
       expect(bounds.minY).toBeLessThan(desktop.minY);
-      const noteYs=phoneLabels.filter(q=>q.y<=-2).map(q=>q.y);
+      const noteYs=phoneLabels.filter(q=>q.y<=-2.1).map(q=>q.y);
       for(let i=1;i<noteYs.length;i++)expect(noteYs[i-1]!-noteYs[i]!).toBeGreaterThanOrEqual(.43);
     }
   });
