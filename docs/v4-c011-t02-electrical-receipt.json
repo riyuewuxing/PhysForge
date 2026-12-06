@@ -1,0 +1,43 @@
+{
+  "cluster": 11,
+  "turn": 2,
+  "status": "IN_PROGRESS",
+  "verifiedUnifiedBase": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "E08": {
+    "sha": "c1c3d331ba7547f0fd1c101d14c219dcc34cf63a",
+    "run": 47615113036,
+    "artifact": 15972629449,
+    "zipSha256": "59983fae0067a951696e80589f6ca3d38f2aae57dbddb4c7a897a324d57f2ef5",
+    "tests": 86,
+    "images": 28,
+    "hashVerified": 28,
+    "status": "SCOPED_PASS",
+    "nextGridCandidate": "14890683d329ba98a8216673dd91aaa34e86d647"
+  },
+  "E07": {
+    "sha": "cdf13addc5e76e69a3e15b5cf4613514a2ae2293",
+    "run": 47615260607,
+    "artifact": 15972658093,
+    "zipSha256": "a5120abf498449c448244f4ced4ef2ad077e862d1b881742a88afe47406d65e7",
+    "tests": 78,
+    "images": 24,
+    "hashVerified": 24,
+    "status": "SCOPED_PASS"
+  },
+  "Q06": {
+    "head": "29f0cc4daafe5dccb7105725960e8c513e13d778",
+    "status": "STOPPED_PARTIAL",
+    "allAssignedTasksDone": false,
+    "source": "2a7d8e7c9d25684d15ea79a80e19b473282a7fae",
+    "run": 47613632552,
+    "artifact": 15972576625,
+    "zipSha256": "1129caa1ba636812f6345a865279ac891fa48d6df42f3c8ca80e37fa4bf04077",
+    "hashVerified": 72,
+    "scope": "canvas-only 9 presets; 14 matrix rows; remaining real host, controls, export, offline, scientific HOLD; no product edits"
+  },
+  "strict": {
+    "passed": 155,
+    "total": 258
+  },
+  "limits": "No strict promotion, no new assignments, no private/local/main/deploy. E07/E08 isolated candidates not integrated yet."
+}
