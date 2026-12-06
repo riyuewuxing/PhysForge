@@ -213,7 +213,7 @@ const ClassroomApp: React.FC = () => {
   const portraitInductionLayout = portraitViewport && ['em-wireframe-rotation','em-eddy-vortex-field'].includes(plugin.meta.id);
   const portraitRollingLayout=portraitViewport&&['comp-rigid-rolling-slip','builder-custom-ode-lab'].includes(plugin.meta.id);
   const portraitFusionLayout=portraitViewport&&plugin.meta.id==='stse-tokamak-magnetic-mirror';
-  const portraitChaosLayout=portraitViewport&&plugin.meta.id==='comp-chaos-normal-coriolis'&&store.params.mode==='double-pendulum';
+  const portraitChaosLayout=portraitViewport&&['comp-chaos-normal-coriolis','comp-relativity-quantum-tunneling'].includes(plugin.meta.id);
   const portraitRutherfordLayout=portraitViewport&&plugin.meta.id==='modern-rutherford-bohr'&&store.params.mode==='rutherford';
   const portraitQuantumLayout=portraitViewport&&plugin.meta.id==='modern-photoelectric-compton';
   const portraitHalfLifeLayout=portraitViewport&&plugin.meta.id==='modern-nuclear-recoil-decay'&&store.params.mode==='half-life-mc';
