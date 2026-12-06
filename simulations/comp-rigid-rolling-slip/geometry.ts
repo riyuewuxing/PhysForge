@@ -9,7 +9,7 @@ const pt=(x:number,y:number):Point=>({x,y});
 const fmt=(n:number,d=2)=>Number(n.toFixed(d)).toString();
 export const SPEED_SCALE=.030;
 export const V_LANE=1.24,W_LANE=.91,U_LANE=.58;
-const RACE_COLUMN_X=1.38;
+const RACE_COLUMN_X=1.35;
 const RACE_ICON_MIN=.14;
 const RACE_ICON_SCALE=1.18;
 export const SHAPES:readonly RigidBodyShape[]=['solid-sphere','solid-cylinder','hollow-sphere','thin-ring'];

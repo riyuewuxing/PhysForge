@@ -58,8 +58,8 @@ describe('C01 race presentation geometry', () => {
     ));
     for (const angle of angles) expect(angle).toBeCloseTo(angles[0]!, 12);
     const columns = scene.bodies.map(body => (body.trackStart.x + body.trackEnd.x) / 2).sort((a, b) => a - b);
-    for (const column of columns.slice(0, 2)) expect(column).toBeCloseTo(-1.38, 12);
-    for (const column of columns.slice(2)) expect(column).toBeCloseTo(1.38, 12);
+    for (const column of columns.slice(0, 2)) expect(column).toBeCloseTo(-1.35, 12);
+    for (const column of columns.slice(2)) expect(column).toBeCloseTo(1.35, 12);
     expect(new Set(scene.bodies.map(body => body.radius)).size).toBe(1);
     for (const body of scene.bodies) expect(body.radius / p.radiusM).toBeGreaterThan(1);
   });
