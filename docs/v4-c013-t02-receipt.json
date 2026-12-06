@@ -1,0 +1,177 @@
+{
+  "session": "013",
+  "turn": 2,
+  "date": "2026-12-06",
+  "scope": "Q02 manual camera and generated stock Story; E01 actual deflection apparatus fit and direct/interaction/physics regression",
+  "candidate": {
+    "branch": "cloud/v4-c013-t02-e01-tube-fit",
+    "sha": "4b28ed3a13ae34f7dc28e815db209a9494741ab7",
+    "prior": "389d9f22118f8bb25e094aa40e64db9af19dfde5",
+    "changedProductFiles": [
+      "apps/web/src/stage/presentationCamera.ts",
+      "apps/web/src/components/SimulationStage.tsx"
+    ],
+    "change": "E01 direct deflection only: actual apparatus bounds, DOM safe lane, own camera, same-frame viewport; engine, presets, offline unchanged"
+  },
+  "strict": {
+    "pass": 155,
+    "total": 258,
+    "pending": 103,
+    "excluded": 1,
+    "delta": 0
+  },
+  "q02": {
+    "buildSource": "b362cdf3e272d6f33216b005ee18f0029df274ca",
+    "camera": {
+      "run": 47633813423,
+      "sha": "e2d0bb413e0e8f6f9fdc80183ec5b58c75e22b1a",
+      "jobsPassed": 2,
+      "cases": 30,
+      "imagesVerified": 150,
+      "artifacts": [
+        {
+          "id": 15981096824,
+          "sha256": "bac1ea37adbd5b1ab9617719e6258a76a2fe027efae41a2dd6f2ab33d48d954b"
+        },
+        {
+          "id": 15981301036,
+          "sha256": "efab15efe0962fb8bb9ed4401572bf85797b8b141cbff2e94d0aea60329344df"
+        }
+      ]
+    },
+    "storyInitialFailure": {
+      "cause": "audit counted before lazy HUD loaded; original screenshots confirmed loading",
+      "artifacts": [
+        {
+          "id": 15980777715,
+          "sha256": "e4eece4625b2e30595b32f87e80796a193e93c6d3d13ae0bf8280392a9a83a14"
+        },
+        {
+          "id": 15980709276,
+          "sha256": "2df8cb69029cdbb0f463e3375d4e1565887981b315581022e0b55878db837c61"
+        }
+      ]
+    },
+    "storyRetry": {
+      "run": 47634031182,
+      "sha": "94ef42fca6920fc60f714b2f7e0a58234bca3ba9",
+      "jobsPassed": 2,
+      "beats": 30,
+      "imagesVerified": 34,
+      "artifacts": [
+        {
+          "id": 15981266875,
+          "sha256": "c34e21629531c88fb452cbc0a71ab952d29503b3a9190c05bbca24e987ff6b97"
+        },
+        {
+          "id": 15981406035,
+          "sha256": "e92dcaf776ef13d47a1b296abf0baebfd31a5b17661b9c36b1121bf339004199"
+        }
+      ]
+    },
+    "limitations": "Blackboard Story only; actual original sample inspection not full B, some subjects/labels small; earlier evidence bound to b362cdf3, not relabeled to new build"
+  },
+  "e01": {
+    "run": 47634758962,
+    "jobsPassed": 5,
+    "typecheck": "PASS",
+    "vitest": {
+      "pass": 81,
+      "total": 81
+    },
+    "build": {
+      "artifact": 15981740217,
+      "apiDigest": "4b047989a973ee9adf77c3b7b45735a39488361fcc468f14331fdebba20e70a2",
+      "indexSha256": "0e63544782fcf9ff6efdd717cc4844973a425fe994dd43592c93457d5a0ba430",
+      "distSha256": "6f42fd50192ca4f26551cd512a8208cf2d10e44eec67d180e8ff2957d1776bed",
+      "testArtifact": 15980339993,
+      "testArtifactSha256": "05654f37d87960a03d6bc8174debe0cf95373f7240bd796bc7dbef3744a730ca"
+    },
+    "direct": {
+      "cases": 17,
+      "imagesVerified": 80,
+      "theme": [
+        "chalkboard",
+        "projector"
+      ],
+      "plateWidthCSSpx": {
+        "oldPhone": [
+          134.5,
+          122
+        ],
+        "newPhone": [
+          140,
+          160.5
+        ],
+        "compact": [
+          263,
+          338
+        ],
+        "uhd": [
+          1189,
+          1284
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15980649024,
+          "sha256": "74178e2c82a4e19ff807fc52711ade96191b2030b5b7f8cda4b6172aec4dbce5"
+        },
+        {
+          "id": 15981104034,
+          "sha256": "1707c0b37766e5f0547269e78f8218f0a95d4ec3e7b68b21987cb90768efd1b1"
+        },
+        {
+          "id": 15981357605,
+          "sha256": "e615e6eb0c76664d75710ac8cea23d395140a8d3d0919bc272cf2196ea540358"
+        }
+      ]
+    },
+    "physics": {
+      "unchangedProbe": true,
+      "presets": 9,
+      "imagesVerified": 27,
+      "artifact": 15980464705,
+      "sha256": "30a61b303499a8efa2ec44269f5042dc15c27115ddd9d515e882ad4162b1569d"
+    },
+    "interaction": {
+      "branch": "cloud/v4-c013-t02-e01-camera-story",
+      "sha": "d42db3011530f9fac2bc04a32e67a475e9a0e2ec",
+      "run": 47635311327,
+      "jobsPassed": 4,
+      "cameraCases": 8,
+      "storyBeats": 18,
+      "imagesVerified": 60,
+      "artifacts": [
+        {
+          "id": 15981716165,
+          "sha256": "f833f9aa02fdba672f21f442be3274ce901b3da2279a67b41cd8e29e86c71ed6"
+        },
+        {
+          "id": 15981517763,
+          "sha256": "74e60c1f9d1e9da380f1f0719dbf84336c6399b4321b7000e7db545bc2dc699b"
+        },
+        {
+          "id": 15981019526,
+          "sha256": "f327dd06a1e475693f7de6c2d42eee8412f4498eee877a931d7473a64407b86d"
+        },
+        {
+          "id": 15981736036,
+          "sha256": "226a1b81d50b762526d3533bd10e3a8e4bd8eeb0283bea81e21fb4079f0eddc2"
+        }
+      ]
+    },
+    "limitations": "Full visual B not certified; stock Story checked initial-state geometry/actual navigation not complete beat dynamics; new E01 source scope does not globally recertify historical cases."
+  },
+  "allPassingBrowserArtifacts": {
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "verifiedImages": 351,
+    "zipCrc": "PASS"
+  },
+  "parallel": "six Luna STOPPED, no redelegation",
+  "safety": "public repo Actions only; no private CI, device, main, deploy, excluded model access",
+  "next": "Finish Q01/Q02 outstanding full visual and dependency-bound gates, then Q03/Q04/Q05/Q06 remaining nonexcluded work; retain prior verified evidence. No background Chat task.",
+  "effectiveTime": "not sampled",
+  "stopReason": "Defined interaction plus scoped E01 repair/regression package completed and durable; remaining strict project work explicitly handed off."
+}
