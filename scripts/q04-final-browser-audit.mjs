@@ -279,8 +279,9 @@ async function runOfflineSmoke(browser,errors,external,origin){
       await page.goto(pathToFileURL(t02File).href);
       const canvas=page.getByTestId('sf-canvas');
       await canvas.waitFor({state:'visible',timeout:15000});
+      const t02PresetSelect=page.getByTestId('sf-f02-presets');
       for(const id of T02_IDS){
-        await page.locator('[data-preset-id="'+id+'"]').click();
+        await t02PresetSelect.selectOption(id);
         await page.waitForFunction(id=>{const s=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.thermalRendered||'null');return !!s&&s.t===0&&s.outerTime===0;},id,{timeout:10000});
         const state=JSON.parse(await canvas.getAttribute('data-thermal-rendered'));
         if(id.startsWith('carnot-')&&id==='carnot-crossed-reservoirs')assert.equal(state.cycleValid,0,'crossed reservoirs remain invalid offline');
