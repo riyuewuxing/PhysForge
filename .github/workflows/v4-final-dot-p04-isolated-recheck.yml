@@ -1,4 +1,4 @@
-name: V4 Dot S02 paired physical readout and layer R15
+name: V4 Dot P04 real coordinates and controls R16
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -76,20 +76,24 @@ jobs:
           run-id: 47505311002
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Check matched paused layer state and analytical readout
+      - name: Check only unsettled P04 coordinates and controls
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node --check docs/final-parallel/chat02/dot-r14-s02-controls.mjs
-          node docs/final-parallel/chat02/dot-r14-s02-controls.mjs
+          node --check docs/final-parallel/chat02/dot-r16-p04-controls.mjs
+          status=0
+          for group in r02 r03; do
+            node docs/final-parallel/chat02/dot-r16-p04-controls.mjs "$group" || status=1
+          done
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-r15-s02-interaction-evidence
+          name: dot-r16-p04-control-evidence
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/dot-r14-s02-interactions/
+            artifacts/chat02-session02-p04-repaired-*/
           if-no-files-found: error
           retention-days: 14
