@@ -43,7 +43,7 @@ const setPreset=async id=>{
   await page.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,MODEL);
   if(!await page.getByTestId('preset-select').count())await page.getByTestId('rail-btn-parameters').click();
   await selectPreset(page,id,true);
-  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas]');return c&&Number.isFinite(Number(c.dataset.b1Time));});
+  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]');return c&&Number.isFinite(Number(c.dataset.b1Time));});
 };
 const readRendered3d=async()=>{
   const stage=page.getByTestId('three-stage-container');
@@ -64,7 +64,6 @@ try{
   page.on('pageerror',e=>report.errors.push(String(e.message||e)));
   page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)report.external.push(r.url());});
 
-  const physical=[];
   for(const spec of PURE_B){
     const row={preset:spec.id,mode:spec.mode,checks:[],status:'HOLD'};
     report.rows.push(row);
@@ -231,7 +230,7 @@ try{
   assert.match(report.story[0].caption,/洛伦兹|速率/);
   assert.match(report.story[1].caption,/平行入射|磁聚焦/);
   assert.match(report.story[2].caption,/不同速率|半径/);
-  rowStory=report.story.map(x=>x.progress).join(',');
+  report.storyNavigation=report.story.map(x=>x.progress).join(',');
   await page.getByTestId('btn-toggle-story').click();
   await page.getByTestId('btn-exit-fullscreen-speech').click();
   report.storyStatus='PASS_SCOPED_AUTHORED_THREE_BEAT_NAVIGATION';
