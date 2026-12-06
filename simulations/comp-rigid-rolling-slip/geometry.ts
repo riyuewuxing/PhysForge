@@ -129,5 +129,5 @@ export function fitRollingViewport(p:RigidRollingParams,v:Viewport,safe:RollingS
 export function rollingDiagram(s:RigidRollingState,p:RigidRollingParams):DiagramIR {
   const race=p.scenario==='incline-race';
   return {width:900,height:race?980:680,viewBox:rollingWorldBounds(p),
-    title:race?'四刚体斜面理想纯滚动竞速':'水平刚体滑滚转换与接触点速度',primitives:rollingItems(s,p).map(x=>x.primitive)};
+    title:race?'四刚体斜面理想纯滚动竞速':'水平刚体滑滚转换与接触点速度',primitives:rollingItems(s,p).map(({primitive:d})=>d.kind==='text'?{...d,svgFontSize:16}:d)};
 }
