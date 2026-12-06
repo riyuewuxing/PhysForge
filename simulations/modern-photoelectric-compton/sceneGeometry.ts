@@ -31,6 +31,16 @@ export const graphY=(i:number)=>IV_PLOT.y+i/IV_PLOT.iMax*IV_PLOT.height;
 export const graphV=(x:number)=>IV_PLOT.uMin+(x-IV_PLOT.x)/IV_PLOT.width*(IV_PLOT.uMax-IV_PLOT.uMin);
 const ekX=(f:number)=>EK_PLOT.x+f/EK_PLOT.fMax*EK_PLOT.width;
 const ekY=(k:number)=>EK_PLOT.y+k/EK_PLOT.kMax*EK_PLOT.height;
+/** Compact I-U label rows reserve actual screen-space ink around the
+ * sample handle. Only label baselines move; the graph and tick anchors do not. */
+export function quantumIVLabelY(y:number,ppm:number):number{
+ if(ppm>=95||ppm<40)return y;
+ const tick=Math.max(.105,11.5/ppm),caption=Math.max(.272,tick+12/ppm),heading=Math.max(.64,caption+12/ppm);
+ if(Math.abs(y-(IV_PLOT.y-.105))<1e-8)return IV_PLOT.y-tick;
+ if(Math.abs(y+.012)<1e-8)return IV_PLOT.y-caption;
+ if(Math.abs(y+.38)<1e-8)return IV_PLOT.y-heading;
+ return y;
+}
 export const COMPTON_ORIGIN={x:-.8,y:0};
 export function comptonMomentumVectors(solution:ComptonSolution,angleDeg:number,length=.95){
  const theta=angleDeg*Math.PI/180,s=angleDeg===0||angleDeg===180?0:Math.sin(theta),cos=1-2*Math.sin(theta/2)**2;
