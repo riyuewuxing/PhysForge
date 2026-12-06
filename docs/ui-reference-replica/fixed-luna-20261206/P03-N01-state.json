@@ -3,57 +3,73 @@
   "agent": "fixed-luna-P03-N01",
   "task_id": "P03-N01",
   "branch": "assist/v4-fixed-20261206-p03-n01",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:04:28Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T04:40:00Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": null,
+  "latest_product_sha": "2807be05d3e0e0cbfe80ff84b6ff1c663a5616fc",
   "last_evidence": [
     {
       "source": "docs/ui-reference-replica/DOT_FIXED_LUNA_BATCH_01_20261206.md@f12bec3e3d9c2e734b5aa605e33096075c3e74f3",
       "status": "read"
     },
     {
-      "source": "AGENTS.md §6, §8-11",
+      "source": "AGENTS.md §6, §8-11; docs/V4_DOT_MODEL_VISUAL_CONTRACTS.md@d7a31672cf275be81e3bcaa4b8e917daf24c25c2; docs/V4_AGENT_EXECUTION_STATUS_PROTOCOL.md@d7a31672cf275be81e3bcaa4b8e917daf24c25c2",
       "status": "read"
     },
     {
-      "source": "docs/V4_DOT_MODEL_VISUAL_CONTRACTS.md@d7a31672cf275be81e3bcaa4b8e917daf24c25c2",
-      "status": "read"
+      "source": "prior N01 integrated evidence run 47538721018/artifact 15940551496 SHA256 75b6888adbc988a83bb29402e1327aac433166ec3514457f91728dce0a35de24",
+      "status": "reused as exact-base comparator"
     },
     {
-      "source": "docs/V4_AGENT_EXECUTION_STATUS_PROTOCOL.md@d7a31672cf275be81e3bcaa4b8e917daf24c25c2",
-      "status": "read"
+      "source": "public GitHub Actions run 47608695767/job 145953139920 at product source 2807be05d3e0e0cbfe80ff84b6ff1c663a5616fc",
+      "status": "success"
     },
     {
-      "source": "prior N01 integrated evidence 15940284432/15941251152/15941291065 and recheck artifacts 15941415965/15941252548",
-      "status": "read"
+      "source": "artifact 15970840797 SHA256 c4d39c03c865b02c1fc47cf12d51655e3a13b061b9372ee91ce4f41de43755d3 (41,401,456 bytes; 64 PNG captures plus JSON reports/manifest)",
+      "status": "saved"
     },
     {
-      "source": "public repo visibility",
-      "status": "verified-public"
+      "source": "exact product direct tests",
+      "status": "22 passed (6 N01 direct tests, 16 engine tests)"
     },
     {
-      "source": "branch HEAD",
-      "status": "verified exact base"
+      "source": "exact product web typecheck and production web build",
+      "status": "passed"
+    },
+    {
+      "source": "browser audit",
+      "status": "16 preset/viewport rows and 32 workbench/direct-speech product view pairs; nine stock presets at 1920x1080, three focus presets at 3840x2160, compact 1024x571 and DPR2 phone 390x844 sentinels; zero row errors, zero external network requests"
+    },
+    {
+      "source": "visual spot inspection",
+      "status": "UHD workbench screenshot and four-view contact sheet checked with Noto Sans CJK in the zh fallback chain; Chinese glyphs readable, target educational marks larger, compact/phone fonts unchanged; no apparent clipping/overlap"
+    },
+    {
+      "source": "workflow attempts 47606446230, 47606590764, 47607153623, 47607811616, 47608177168, 47608190938, 47608569331",
+      "status": "intermediate attempts include corrected audit-harness issues; successful run 47608190938 preceded CJK-font capture, final successful run 47608695767 supersedes it"
     }
   ],
   "completed": [
-    "Mission and scope read; only N01 plugin/geometry/tests and unique task audit paths are owned.",
-    "Reviewed prior screenshots/metric data: legacy 4K workbench 18px, direct speech 16px; 1024 compact 12px; DPR2 phone 10px.",
-    "Designed a renderer-local CSS canvas density ramp with unchanged compact and phone thresholds."
+    "Implemented the renderer-local CSS canvas density adjustment for N01 educational marker strokes/arrowheads/circles and label font; scene geometry, axes, formulas, physical readouts, presets, engine and shared components remain unchanged.",
+    "Added direct tests, exact-base/product browser audit, branch-scoped public GitHub Actions workflow, and unique P03-N01 evidence paths.",
+    "Validated 9 stock presets in desktop workbench and direct-speech views, 3 focus presets at UHD, and compact/phone sentinels; exercised targeted control round-trips.",
+    "Saved exact-base and changed-source screenshots, comparison reports, evidence manifest, and CJK-readable visual evidence as public GitHub artifact."
   ],
-  "remaining": [
-    "Commit N01 renderer-local scale, direct test, exact-base-vs-product browser script, branch-scoped public workflow, RUNNING state and handoff.",
-    "Run direct model tests, web typecheck, exact product web build and actual nine-stock workbench/direct-speech browser audit; inspect captured PNGs and ensure no boundary/overlap regression.",
-    "Persist real run/artifact/file SHA evidence; update STOPPED with factual holds and task completion."
-  ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
+  "remaining": [],
+  "all_assigned_tasks_done": true,
+  "strict_acceptance": {
+    "A-G": "NOT_CLAIMED",
+    "scope": "P03-N01 fixed package only; focused visual/browser evidence is not overall strict acceptance",
+    "hardware_and_native_device": "NOT_RUN",
+    "windows_specific_font_fallback": "NOT_RUN"
+  },
+  "stop_reason": "The assigned P03-N01 package work is complete and stopped. This does not sign strict A-G acceptance or authorize additional model work.",
   "watchdog": {
     "runner": "public GitHub Actions ubuntu-latest",
     "job_timeout_minutes": 30,
     "script_step_timeout_minutes": 12,
-    "started_at_utc": "2026-12-06T04:04:28Z"
+    "final_run_id": 47608695767,
+    "final_job_id": 145953139920
   },
-  "next_action": "Create the single N01 source/audit commit; then follow its public run and inspect artifacts before finalizing."
+  "next_action": "Wait for parent coordination or a new explicit task; do not start another package or expand scope."
 }
