@@ -1,4 +1,5 @@
-import type {Viewport} from '@physforge/sim-sdk';
+import {resolvePluginParams,type Viewport} from '@physforge/sim-sdk';
+import {emCapacitorMillikanPlugin} from './plugin.js';
 import {describe,it,expect} from 'vitest';
 import {capacitorGeometry,createInitialState,type CapacitorMillikanParams} from './engine.js';
 import {capacitorMillikanPresets} from './presets.js';
@@ -6,7 +7,7 @@ import {capacitorLayout,capacitorBoundsFit,fitCapacitorViewport} from './layout.
 const layers=new Set(['plates','oilDrop','electrometer']);
 describe('E02 portrait measured geometry',()=>{
  it.each(capacitorMillikanPresets.map(p=>[p.id,p.params] as const))('fits %s without moving physical plate/probe/drop',(_,params)=>{
-  const p=params as CapacitorMillikanParams,st=createInitialState(p);
+  const p:CapacitorMillikanParams=resolvePluginParams(emCapacitorMillikanPlugin.paramSchema,params),st=createInitialState(p);
   for(const [width,height] of [[342,690],[390,510]] as const){
    const v:Viewport={width,height,dpr:2,scale:1,offsetX:0,offsetY:0},safe={left:14,right:width-14,top:14,bottom:height-14};
    const fit=fitCapacitorViewport(p,v,safe)!;expect(fit).not.toBeNull();
