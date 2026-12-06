@@ -227,7 +227,9 @@ describe('final chat02 S01 lesson-specific visual layout',()=>{
     const safe=fusionLessonSafeRect(3840,2160,true);
     expect(legacy.top).toBe(100);
     expect(safe.top).toBeGreaterThan(211.2);
-    expect(fusionLessonSafeRect(390,844,true)).toEqual(fusionSafeRect(390,844,true));
+    expect(fusionLessonSafeRect(390,844,true)).toEqual({left:12,right:378,top:12,bottom:674});
+    expect(fusionLessonSafeRect(390,430,true)).toEqual({left:12,right:378,top:12,bottom:260});
+    expect(fusionLessonSafeRect(390,844,false)).toEqual(fusionSafeRect(390,844,false));
     expect(fusionLessonSafeRect(3840,2160,false)).toEqual(fusionSafeRect(3840,2160,false));
   });
   it('leaves every phone HUD baseline above the actual control bar',()=>{
