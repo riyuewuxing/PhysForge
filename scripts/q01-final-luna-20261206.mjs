@@ -128,7 +128,7 @@ async function setTheme(page,wanted){
   if(await menu.isVisible())await page.getByTestId('btn-tools-menu').click();
 }
 async function openWeb(page,model,origin){
-  await page.goto(origin+'/PhysForge/?model='+model,{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'/PhysForge/?model='+model,{waitUntil:'load',timeout:30000});
   await page.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
   const c=page.getByTestId('simulation-canvas');
   await c.waitFor({state:'visible'});
@@ -136,7 +136,15 @@ async function openWeb(page,model,origin){
   await settle(page);
 }
 async function selectReadyPreset(page,preset,force=true){
-  await page.waitForFunction(p=>[...(document.querySelector('[data-testid="preset-select"]')?.options||[])].some(o=>o.value===p),preset,{timeout:12000});
+  try{
+    await page.waitForFunction(p=>[...(document.querySelector('[data-testid="preset-select"]')?.options||[])].some(o=>o.value===p),preset,{timeout:20000});
+  }catch(error){
+    const diagnostic=await page.evaluate(()=>{const s=document.querySelector('[data-testid="preset-select"]'),a=document.querySelector('[data-testid="app-shell"]'),c=document.querySelector('[data-testid="simulation-canvas"]');return{
+      url:location.href,model:a?.dataset.modelId,selectFound:!!s,options:[...(s?.options||[])].map(o=>({value:o.value,text:o.textContent})).slice(0,40),
+      canvasStateKeys:c?[...c.dataset.keys?.()||[]]:null,bodyText:document.body.innerText.slice(0,400)
+    };});
+    throw new Error(`Q01 target preset not registered: ${preset}; diagnostic=${JSON.stringify(diagnostic)}; ${error.message}`);
+  }
   return selectPreset(page,preset,force);
 }
 async function shot(page,name){
