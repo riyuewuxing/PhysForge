@@ -586,3 +586,8 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 
 ## 簇014 Turn2 开工（2026-12-06）
 - 用户明确继续下一轮，当前统一产品256efd5829f67937ad570ab9ea46f18f039eda13实核一致、仓库public/push；严格155/258。六Luna既有STOPPED，不重派。Q02精确dist复用，补六实际风险尺寸的双主题工作台/课堂/Stock Story原图及同帧坐标/字形/真实DOM遮挡，不重构、不重复已验物理及离线。逐预设HOLD保留，不能用一次成功CI冒充全B或A–G。
+
+### 簇014 Turn2 增量检查点（未收尾）
+- 基线256efd5829f67937ad570ab9ea46f18f039eda13。六视口初查run47645033941：6 job因Story locator正则过度转义失败；实际直讲/工作台15×6×2主题×2宿主=360组无自动门禁issue，360原图+12 Story HOLD图的SHA、6 ZIP CRC/官方digest已独立核验。仅重试Story，审计2a87f6f38ee10f1d45e4c8619e9f45434398ed7c/run47645320092，5/6 job success，180实际分镜中178无自动issue、UHD vortex-zero-ramp双主题各glyph裁切与叠字，181图含HOLD、6 ZIP CRC/官方digest与图SHA核验。实际1024双摆原图另见热量文字压阻尼弧。初查及重试共553张图，不冒充完整B签收。
+- E06 实修597ee2ecdec91e5c37c08981d211b1233e6e5bf4（cloud/v4-c014-t02-e06-readout-clearance）：全量标签高度与字号一致、桌面双摆两行读数置实际极区弧外、零ramp柱内读数基于实际圆边界而非不存在的E环。物理引擎/预设/IR未改。新增真实arc/glyph几何验收。初run47645859884在node --check因新增paths重名失败，未进typecheck/build；修正变量并补完整checkout祖先，候选7419e95274a43bcedf755c9a4b266a6fdea5c709，run47645965398执行中，尚未签收。严格155/258，六Luna既有STOPPED，不重派。下一步核实真实结果、修复红项、必要时E06离线及动态回归，不能把新候选算作已验。旧产品256efd58仍为已验候选。
+- Q02 A–G逐预设证据清单docs/v4-c014-t02-q02-ag-matrix.tsv（4bbbf9d8f46f035bd191a306b443d8e97c3394be）。核对b362cdf3到256efd58两模型engine.ts及presets.ts blob完全相同、exportDiagramIR函数段逐字节相同；旧导出功能证据可保留，但Eddy UI与wire fit改动后完整F、B门禁不得自动继承。仅公开仓，未触私库、用户设备、main/deploy；有效工时未完整采样。
