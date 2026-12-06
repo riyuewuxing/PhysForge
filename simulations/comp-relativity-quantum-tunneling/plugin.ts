@@ -166,7 +166,7 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
       {id:'lorentz-gamma',label:'有向 β 与洛伦兹因子',latex:'\\begin{aligned}\\beta&=v/c\\\\\\gamma&=(1-\\beta^2)^{-1/2}\\end{aligned}',substitutedLatex:'\\gamma='+q.gamma.toFixed(5)},
       {id:'lorentz-event',label:'同一事件的两个参考系坐标',latex:"\\begin{aligned}x'&=\\gamma(x-\\beta ct)\\\\ct'&=\\gamma(ct-\\beta x)\\end{aligned}",substitutedLatex:"\\begin{aligned}x'&="+q.xPrime.toFixed(5)+"\\\\ct'&="+q.ctPrime.toFixed(5)+"\\end{aligned}"},
       {id:'lorentz-interval',label:'不变间隔（x 与 ct 使用相同长度单位）',latex:"\\begin{aligned}s^2&=(ct)^2-x^2\\\\&=(ct')^2-(x')^2\\end{aligned}",substitutedLatex:'\\begin{aligned}s^2&='+q.s2.toFixed(5)+'\\\\\\delta&='+sci(q.err)+'\\end{aligned}'},
-      {id:'lorentz-twin',label:'同一出发与重逢；理想瞬时折返',latex:'c\\tau=\\int\\sqrt{1-\\beta(t)^2}\\,d(ct)',substitutedLatex:"\\begin{aligned}c\\tau_{stay}&="+s.twinStayProperTime.toFixed(4)+"\\\\c\\tau_{trip}&="+s.twinTravelerProperTime.toFixed(4)+"\\end{aligned}"}
+      {id:'lorentz-twin',label:'同一出发与重逢；理想瞬时折返',latex:'\\begin{aligned}d(c\\tau)&=\\sqrt{1-\\beta(t)^2}\\,d(ct)\\\\c\\tau&=\\int d(c\\tau)\\end{aligned}',substitutedLatex:"\\begin{aligned}c\\tau_{stay}&="+s.twinStayProperTime.toFixed(4)+"\\\\c\\tau_{trip}&="+s.twinTravelerProperTime.toFixed(4)+"\\end{aligned}"}
     ];
   }
 }),{fitRelativityViewport,relativityViewBounds});
