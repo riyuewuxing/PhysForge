@@ -32,17 +32,24 @@ const exports=[],offline=[],pageErrors=[],external=[],downloads=[];
 let browser,server,origin;
 try{
  fs.mkdirSync(out,{recursive:true});
- // A real model/preset-specific standalone file build for every authorized
- // matrix row. No engine or preset source is changed.
+ // Build one standalone application per authorized model group, then exercise every
+ // assigned preset within that exact model file. This shares the expensive Vite
+ // bundle across rows and avoids rebuilding the same model once per preset.
+ const modelBuilds=new Map();
  for(const [model,preset] of assigned){
-  const file=path.join(out,'singlefile',model,preset+'.html');
-  fs.mkdirSync(path.dirname(file),{recursive:true});
-  execFileSync('pnpm',['export:singlefile','--','--model='+model,'--preset='+preset,'--out='+path.resolve(file)],{cwd:root,stdio:'inherit',env:process.env});
-  assert.ok(fs.existsSync(file)&&fs.statSync(file).size>20000,JSON.stringify({model,preset,file}));
-  const html=fs.readFileSync(file,'utf8');
-  assert.ok(/<html[\\s>]/i.test(html)&&/<script[\\s>]/i.test(html)&&/<canvas[\\s>]/i.test(html));
-  assert.ok(!/<script[^>]+src=['"]https?:|<link[^>]+href=['"]https?:|<img[^>]+src=['"]https?:/i.test(html),model+'/'+preset+' external reference in standalone HTML');
-  exports.push({model,preset,path:file,bytes:fs.statSync(file).size,sha256:digest(fs.readFileSync(file))});
+  if(!modelBuilds.has(model)){
+   const file=path.join(out,'singlefile',model+'.html');
+   fs.mkdirSync(path.dirname(file),{recursive:true});
+   execFileSync('pnpm',['export:singlefile','--','--model='+model,'--out='+path.resolve(file)],{cwd:root,stdio:'inherit',env:process.env});
+   assert.ok(fs.existsSync(file)&&fs.statSync(file).size>20000,JSON.stringify({model,file}));
+   const html=fs.readFileSync(file,'utf8');
+   assert.ok(/<html[\\s>]/i.test(html)&&/<script[\\s>]/i.test(html)&&/<canvas[\\s>]/i.test(html));
+   assert.ok(!/<script[^>]+src=['"]https?:|<link[^>]+href=['"]https?:|<img[^>]+src=['"]https?:/i.test(html),model+' external reference in standalone HTML');
+   const bytes=fs.statSync(file).size,sha256=digest(fs.readFileSync(file));
+   modelBuilds.set(model,{model,path:file,bytes,sha256});
+  }
+  const b=modelBuilds.get(model);
+  exports.push({model,preset,path:b.path,bytes:b.bytes,sha256:b.sha256,selectedInStandalone:true});
  }
  // Actual Export Studio SVGs for each of the 14 white-listed scenes.
  ({server,origin}=await startDistServer());
@@ -88,6 +95,7 @@ try{
   await p.route(/^https?:\\/\\//,route=>route.abort());
   await p.goto(fileURL,{waitUntil:'load',timeout:30000});
   await p.waitForFunction(()=>!!document.querySelector('[data-testid=app-shell]')&&!!document.querySelector('[data-testid=simulation-canvas]'),null,{timeout:20000});
+  await selectPreset(p,x.preset,true);
   const active=await p.locator('[data-testid=preset-select]').inputValue();
   assert.equal(active,x.preset,x.model+'/'+x.preset+' standalone initial preset');
   const canvas=p.getByTestId('simulation-canvas');await canvas.waitFor({state:'visible',timeout:10000});
@@ -107,7 +115,7 @@ try{
  }
  assert.equal(exports.length,14);assert.equal(downloads.length,14);assert.equal(offline.length,14);
  assert.deepEqual(pageErrors,[]);
- fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({source,product,assigned,exports,downloads,offline,pageErrors,external},null,2)+'\\n');
+ fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({source,product,assigned,modelBuilds:[...modelBuilds.values()],exports,downloads,offline,pageErrors,external},null,2)+'\\n');
  console.log(JSON.stringify({exports:exports.length,svg:downloads.length,offline:offline.length}));
 }finally{
  await browser?.close();

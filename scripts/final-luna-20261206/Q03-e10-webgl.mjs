@@ -127,11 +127,18 @@ try{
   const out={};
   for(const key of ['e10SolenoidBounds','e10WireBounds']){
    const frame=m.frame;
-   if(frame&&frame.bounds){assertInsideBounds(frame.bounds,frame.safe,id+':'+key);
-    if(frame.body)assertInsideBounds(frame.body,frame.safe,id+':body');
+   if(frame&&frame.bounds){
+    const bodyMode=key==='e10SolenoidBounds'&&frame.mode==='body';
+    assert.ok(!bodyMode||frame.body,JSON.stringify({id,mode:frame.mode,body:frame.body}));
+    const active=bodyMode?frame.body:frame.bounds;
+    // E10 finite-solenoid defaults to the explicitly labeled conductor close-up.
+    // Preserve and report whole-domain bounds, but require the active subject envelope
+    // to fit its real safe frame; full-domain bounds are required in domain mode.
+    assertInsideBounds(active,frame.safe,id+':'+key+':'+(bodyMode?'body':'domain'));
     if(Number.isFinite(frame.overlaps))assert.equal(frame.overlaps,0,id+':overlay overlaps');
     if(Number.isFinite(frame.fitOverlaps))assert.equal(frame.fitOverlaps,0,id+':fit overlay overlaps');
-    out[key]=frame;
+    out[key]={...frame,activeEnvelope:active,activeEnvelopeMode:bodyMode?'body':'domain',
+      fullDomainInsideSafe:frame.bounds.left>=frame.safe.left+20&&frame.bounds.right<=frame.safe.right-20&&frame.bounds.top>=frame.safe.top+20&&frame.bounds.bottom<=frame.safe.bottom-20};
    }
   }
   const sb=m.stage,cb=m.canvas;assert.ok(cb&&cb.width>200&&cb.height>150);
