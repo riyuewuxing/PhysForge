@@ -30,7 +30,7 @@ const close=(a,b,tol=1e-6)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Ma
 function install(){
  const P=CanvasRenderingContext2D.prototype,A=P.arc,F=P.fillRect,T=P.fillText,frames=new WeakMap();
  const coord=(ctx,x,y)=>{const m=ctx.getTransform(),c=ctx.canvas,r=c.getBoundingClientRect();return {x:(m.a*x+m.c*y+m.e)*r.width/c.width,y:(m.b*x+m.d*y+m.f)*r.height/c.height}};
- P.fillRect=function(x,y,w,h,...a){const c=this.canvas,m=this.getTransform();if(c.dataset.testid==='simulation-canvas'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<3&&Math.abs(h*m.d-c.height)<3)frames.set(c,{arcs:[],labels:[]});return F.call(this,x,y,w,h,...a)};
+ P.fillRect=function(x,y,w,h,...a){const c=this.canvas,m=this.getTransform();if(c.dataset.testid==='simulation-canvas'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<3&&Math.abs(h*m.d-c.height)<3)frames.set(c,{arcs:[],labels:[],blocks:[]});else if(Math.abs(this.globalAlpha-.23)<.005){const d=frames.get(c);if(d)d.blocks.push(coord(this,x+w/2,y+h/2));}return F.call(this,x,y,w,h,...a)};
  P.arc=function(x,y,r,...a){const f=frames.get(this.canvas);if(f){const c=this.canvas,m=this.getTransform(),b=c.getBoundingClientRect();f.arcs.push({...coord(this,x,y),r:r*Math.hypot(m.a,m.b)*b.width/c.width,fill:String(this.fillStyle),stroke:String(this.strokeStyle)});}return A.call(this,x,y,r,...a)};
  P.fillText=function(t,x,y,...a){const f=frames.get(this.canvas);if(f){const q=this.measureText(t),scale=Number.isFinite(a[0])?Math.min(1,a[0]/Math.max(q.width,1e-9)):1,l=coord(this,x-q.actualBoundingBoxLeft*scale,y-q.actualBoundingBoxAscent),r=coord(this,x+q.actualBoundingBoxRight*scale,y+q.actualBoundingBoxDescent);f.labels.push({text:String(t),l:l.x,u:l.y,r:r.x,b:r.y});}return T.call(this,t,x,y,...a)};
  window.__p03=()=>{const c=document.querySelector('[data-testid=simulation-canvas]');return frames.get(c)||null};
@@ -39,9 +39,9 @@ function install(){
 function mapper(r,w){
  const p=r.params,b=r.bounds;
  let x0,y0,x1,y1;
- if(r.mode==='double-pendulum'){const a=p.l1M+p.l2M;[x0,y0,x1,y1]=[-a-.30,-a-.58,2.65*a+.30,a+.72];}
- else if(r.mode==='normal-modes')[x0,y0,x1,y1]=[-3.1,-2.02,3.1,1.8];
- else if(r.mode==='coriolis-disk'){const a=r.frames.r,d=r.frames.right.x,pad=Math.max(.39,.09*a),u=Math.max(.18,.05*a);[x0,y0,x1,y1]=[-d-a-pad,-a-3*u,d+a+pad,a+3.5*u];}
+ if(r.mode==='double-pendulum'){const a=p.l1M+p.l2M;[x0,y0,x1,y1]=[-a-.30,-a-1.12,2.65*a+.30,a+1.34];}
+ else if(r.mode==='normal-modes')[x0,y0,x1,y1]=[-3.1,-3.16,3.1,1.8];
+ else if(r.mode==='coriolis-disk'){const a=r.frames.r,d=r.frames.right.x,pad=Math.max(.39,.09*a),u=Math.max(.18,.05*a);[x0,y0,x1,y1]=[-d-a-pad,-a-6.2*u,d+a+pad,a+3.5*u];}
  else if(r.mode==='tdse-tunneling')[x0,y0,x1,y1]=w<480?[-5.4,-6.7,4.1,2.95]:[-4.4,-2.65,4.1,2.66];
  else [x0,y0,x1,y1]=w<480?[-5.18,-11,.98,3.25]:[-4.55,-2.66,4.55,2.66];
  const ppm=(b.right-b.left)/(x1-x0);close(ppm,(b.bottom-b.top)/(y1-y0));return {ppm,to:q=>({x:b.left+(q.x-x0)*ppm,y:b.top+(y1-q.y)*ppm})};
@@ -59,6 +59,10 @@ async function frame(p){
  const r=await read(p),b=await p.getByTestId('simulation-canvas').boundingBox(),m=mapper(r,b.width),paint=await p.evaluate(()=>window.__p03());assert.ok(paint);oracle(r);
  const pts=r.mode==='double-pendulum'?r.bobs:r.mode==='coriolis-disk'?[r.frames.lab,r.frames.rot]:r.mode==='minkowski-relativity'?[r.event]:[];
  for(const q of pts){const a=m.to(q);assert.ok(paint.arcs.some(c=>Math.hypot(c.x-a.x,c.y-a.y)<1.2),'actual drawn point missing '+JSON.stringify(a));}
+ if(r.mode==='normal-modes'){
+   assert.equal(paint.blocks.length,2,'missing actual dual cart fill geometry');
+   for(const q of r.centers){const a=m.to(q);assert.ok(paint.blocks.some(c=>Math.hypot(c.x-a.x,c.y-a.y)<1.2),'actual cart center missing '+JSON.stringify(a));}
+ }
  return {state:r,paint};
 }
 const shot=async(p,row,tag,probe=true)=>{await settle(p);const f=probe?await frame(p):{state:await read(p)},file=row.id+'--'+tag+'.png',buf=await p.screenshot({path:out+'/'+file,animations:'disabled'});row.files.push({file,sha256:sha(buf),frame:f});return sha(buf);};

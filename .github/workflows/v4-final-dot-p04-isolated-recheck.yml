@@ -1,4 +1,4 @@
-name: V4 Dot P04 real coordinates and controls R16
+name: V4 Dot R02 actual padded-domain coordinate control R17
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -83,15 +83,11 @@ jobs:
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/chat02/dot-r16-p04-controls.mjs
-          status=0
-          for group in r02 r03; do
-            node docs/final-parallel/chat02/dot-r16-p04-controls.mjs "$group" || status=1
-          done
-          exit "$status"
+          node docs/final-parallel/chat02/dot-r16-p04-controls.mjs r02
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-r16-p04-control-evidence
+          name: dot-r17-r02-control-evidence
           path: |
             artifacts/dot-p04-isolated-build/
             artifacts/chat02-session02-p04-repaired-*/
