@@ -34,7 +34,8 @@ describe('B4 singlefile compression boundary', () => {
     const result = compressRapierInitializer(initializer);
     const match = /__pfB4Gunzip\(__pfB4Decode85\("([^"]+)",(\d+)\)\)\.buffer/.exec(result);
     expect(match).not.toBeNull();
-    const [, encoded, count] = match!;
+    const [, encoded, count] = match ?? [];
+    if (encoded === undefined || count === undefined) throw Error('missing encoded gzip bytes or exact byte count');
     const expectedGzip = gzipSync(wasmBytes, { level: 9 });
     expect(Number(count)).toBe(expectedGzip.length);
     expect(Buffer.byteLength(encoded)).toBe(5 * Math.ceil(expectedGzip.length / 4));
@@ -67,11 +68,14 @@ describe('B4 singlefile compression boundary', () => {
       for (let i = 0; i < size; i += 4) encoded += packGroup(bytes.subarray(i, i + 4));
       expect(Buffer.from(decode(encoded, size))).toEqual(Buffer.from(bytes));
     }
-    expect(() => decode(alphabet[0].repeat(4), 4)).toThrow('Invalid B4 radix85 length');
+    const first = alphabet.charAt(0), last = alphabet.charAt(84);
+    expect(first).toHaveLength(1);
+    expect(last).toHaveLength(1);
+    expect(() => decode(first.repeat(4), 4)).toThrow('Invalid B4 radix85 length');
     expect(() => decode('', -1)).toThrow('Invalid B4 radix85 length');
-    expect(() => decode(alphabet[0].repeat(4) + '中', 4)).toThrow('Invalid B4 radix85 digit');
-    expect(() => decode(alphabet[0].repeat(4) + ' ', 4)).toThrow('Invalid B4 radix85 digit');
-    expect(() => decode(alphabet[84].repeat(5), 4)).toThrow('B4 radix85 group exceeds 32 bits');
+    expect(() => decode(first.repeat(4) + '中', 4)).toThrow('Invalid B4 radix85 digit');
+    expect(() => decode(first.repeat(4) + ' ', 4)).toThrow('Invalid B4 radix85 digit');
+    expect(() => decode(last.repeat(5), 4)).toThrow('B4 radix85 group exceeds 32 bits');
     const nonzeroTail = packGroup(Uint8Array.of(0, 0, 0, 1));
     for (const size of [1, 2, 3]) expect(() => decode(nonzeroTail, size)).toThrow('Non-canonical B4 radix85 tail');
   });

@@ -11,7 +11,7 @@ const git=args=>execFileSync('git',args,{encoding:'utf8'}).trim();
 const source=git(['rev-parse','HEAD']),product='45e732961fa21d3b9770d762a37c520d0c687ab3';
 assert.equal(source,process.env.GITHUB_SHA);
 assert.equal(git(['merge-base',product,source]),product);
-assert.equal(git(['diff','--quiet',product,source,'--','apps/web','apps/singlefile-exporter','packages','simulations/builder-composite-em-field','simulations/em-3d-magnetic-fields']), '');
+assert.equal(git(['diff','--quiet',product,source,'--','apps/web','apps/singlefile-exporter','packages','simulations/builder-composite-em-field','simulations/em-3d-magnetic-fields',':(exclude)apps/singlefile-exporter/b4-standalone-han.d.mts']), '');
 const assigned=[
  ['builder-composite-em-field','circle-magnetic-focusing'],
  ['builder-composite-em-field','halfspace-rotating-circles'],

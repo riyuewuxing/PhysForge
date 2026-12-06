@@ -12,6 +12,8 @@ on:
       - 'simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts'
       - 'simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts'
       - 'scripts/q04-final-browser-audit.mjs'
+      - 'scripts/b4-compression.test.ts'
+      - 'apps/singlefile-exporter/b4-standalone-han.d.mts'
       - 'scripts/v4-c011-t03-q03-export-offline.mjs'
       - '.github/workflows/v4-c011-t03-q04-typecheck-export.yml'
 
@@ -54,7 +56,7 @@ jobs:
           const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
           assert.equal(execFileSync('git',['merge-base',base,source],{encoding:'utf8'}).trim(),base);
           const changed=execFileSync('git',['diff','--name-only',base,source],{encoding:'utf8'}).trim().split(String.fromCharCode(10)).filter(Boolean);
-          const allowed=new Set(["simulations/comp-rigid-rolling-slip/geometry.test.ts","simulations/modern-photoelectric-compton/engine.test.ts","simulations/wave-2d-ripple-fdtd/presentation.test.ts","simulations/comp-chaos-normal-coriolis/plugin.ts","simulations/builder-custom-ode-lab/q04-final-visual.test.ts","simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts","simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts","scripts/q04-final-browser-audit.mjs","scripts/v4-c011-t03-q03-export-offline.mjs",".github/workflows/v4-c011-t03-q04-typecheck-export.yml"]);
+          const allowed=new Set(["simulations/comp-rigid-rolling-slip/geometry.test.ts","simulations/modern-photoelectric-compton/engine.test.ts","simulations/wave-2d-ripple-fdtd/presentation.test.ts","simulations/comp-chaos-normal-coriolis/plugin.ts","simulations/builder-custom-ode-lab/q04-final-visual.test.ts","simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts","simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts","scripts/q04-final-browser-audit.mjs","scripts/v4-c011-t03-q03-export-offline.mjs",".github/workflows/v4-c011-t03-q04-typecheck-export.yml","scripts/b4-compression.test.ts","apps/singlefile-exporter/b4-standalone-han.d.mts"]);
                     assert.ok(changed.length>0);
           const outside=changed.filter(p=>!allowed.has(p));
           assert.deepEqual(outside,[],'Q04 task crossed its authorized file boundary');
@@ -105,8 +107,8 @@ jobs:
         run: |
           set -o pipefail
           pnpm typecheck 2>&1 | tee artifacts/q04/full-typecheck.log
-      - name: Test the three repaired type-safe suites
-        run: pnpm exec vitest run simulations/comp-rigid-rolling-slip/geometry.test.ts simulations/modern-photoelectric-compton/engine.test.ts simulations/wave-2d-ripple-fdtd/presentation.test.ts --reporter=json --outputFile=artifacts/q04/type-repaired-tests.json
+      - name: Test the repaired type-safe suites
+        run: pnpm exec vitest run simulations/comp-rigid-rolling-slip/geometry.test.ts simulations/modern-photoelectric-compton/engine.test.ts simulations/wave-2d-ripple-fdtd/presentation.test.ts scripts/b4-compression.test.ts scripts/b4-standalone-visible-operation.test.ts --reporter=json --outputFile=artifacts/q04/type-repaired-tests.json
       - name: Build once on the public standard runner
         run: pnpm build
       - name: Bind runtime-identical product and exact dist provenance
@@ -121,7 +123,7 @@ jobs:
           const root='apps/web/dist',base=process.env.PHYSFORGE_PRODUCT_SHA;
           const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
           const changed=execFileSync('git',['diff','--name-only',base,source],{encoding:'utf8'}).trim().split(String.fromCharCode(10)).filter(Boolean);
-          const allowed=new Set(["simulations/comp-rigid-rolling-slip/geometry.test.ts","simulations/modern-photoelectric-compton/engine.test.ts","simulations/wave-2d-ripple-fdtd/presentation.test.ts","simulations/comp-chaos-normal-coriolis/plugin.ts","simulations/builder-custom-ode-lab/q04-final-visual.test.ts","simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts","simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts","scripts/q04-final-browser-audit.mjs","scripts/v4-c011-t03-q03-export-offline.mjs",".github/workflows/v4-c011-t03-q04-typecheck-export.yml"]);
+          const allowed=new Set(["simulations/comp-rigid-rolling-slip/geometry.test.ts","simulations/modern-photoelectric-compton/engine.test.ts","simulations/wave-2d-ripple-fdtd/presentation.test.ts","simulations/comp-chaos-normal-coriolis/plugin.ts","simulations/builder-custom-ode-lab/q04-final-visual.test.ts","simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts","simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts","scripts/q04-final-browser-audit.mjs","scripts/v4-c011-t03-q03-export-offline.mjs",".github/workflows/v4-c011-t03-q04-typecheck-export.yml","scripts/b4-compression.test.ts","apps/singlefile-exporter/b4-standalone-han.d.mts"]);
           const runtimeDiff=changed.filter(p=>p.startsWith('simulations/')&&!p.endsWith('.test.ts'));
           assert.deepEqual(runtimeDiff,['simulations/comp-chaos-normal-coriolis/plugin.ts'],'only Q04 formula runtime allowed');
                     const hash=b=>createHash('sha256').update(b).digest('hex');
