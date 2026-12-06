@@ -126,9 +126,28 @@ try{
       await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();
     }
   }
+  // The four formerly missing time-series presets receive explicit 2560p/4K
+  // workbench views in both live themes; 1024p and DPR2 phone covers all 15.
+  for(const size of [{width:2560,height:1440},{width:3840,height:2160}]){
+    await page.setViewportSize(size);
+    for(const [model,ids] of Object.entries(assigned)){
+      await page.goto(origin+'/PhysForge/?model='+model,{waitUntil:'networkidle'});
+      await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,model);
+      for(const id of ids.filter(v=>pending.has(v))){
+        await checkPreset(model,id);
+        const base=model+'--'+id+'--'+size.width+'x'+size.height;
+        await save(base+'--theme-a',{model,preset:id});
+        const pair=await checkTheme();
+        await save(base+'--theme-b',{model,preset:id,themeTokens:pair});
+        await page.getByTestId('btn-theme').click();await settle();
+      }
+    }
+  }
   assert.equal(Object.keys(layouts).filter(k=>k.includes('1024x571')).length,30);
   assert.equal(Object.keys(layouts).filter(k=>k.includes('390x844')).length,15);
   assert.equal(Object.keys(layouts).filter(k=>k.includes('classroom')).length,4);
+  assert.equal(Object.keys(layouts).filter(k=>k.includes('2560x1440')).length,8);
+  assert.equal(Object.keys(layouts).filter(k=>k.includes('3840x2160')).length,8);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,browser:browser.version(),assigned,photos,layouts,auditReports,errors,external},null,2)+'\n');
   await phoneContext.close();phoneContext=null;await context.close();
