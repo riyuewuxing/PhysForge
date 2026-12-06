@@ -1,0 +1,60 @@
+name: V4 C016 T01 E01 current interactions
+on:
+  push:
+    branches: ['cloud/v4-c016-t01-e01-interactions']
+    paths: ['.github/workflows/v4-c016-t01-e01-interactions.yml','scripts/v4-c016-t01-e01-interactions.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [layers, camera-phone]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - uses: actions/download-artifact@v4
+        with:
+          name: c016-t01-e01-phone-fit-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47662849648
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/v4-c016-t01-e01-interactions.mjs
+          node scripts/v4-c016-t01-e01-interactions.mjs ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c016-t01-e01-interactions-${{ matrix.mode }}
+          path: artifacts/c016-t01-e01-interactions-${{ matrix.mode }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
