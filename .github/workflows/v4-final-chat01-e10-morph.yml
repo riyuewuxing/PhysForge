@@ -1,0 +1,56 @@
+name: V4 final chat01 E10 actual 3D-2D final roundtrip
+on:
+  push:
+    branches: ['cloud/v4-final-chat01']
+    paths: ['.github/workflows/v4-final-chat01-e10-morph.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat01-e10-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47673618276
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node docs/final-parallel/chat01/e10-morph-final.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat01-e10-morph
+          path: artifacts/chat01-e10-morph/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
