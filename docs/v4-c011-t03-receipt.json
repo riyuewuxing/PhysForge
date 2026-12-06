@@ -1,7 +1,7 @@
 {
   "cluster": "011",
   "turn": 3,
-  "status": "CHECKPOINT_Q02_INTEGRATION",
+  "status": "TURN_COMPLETED_SCOPED",
   "base": "45e732961fa21d3b9770d762a37c520d0c687ab3",
   "strict": {
     "passed": 155,
@@ -108,8 +108,22 @@
       "run": 47620000085,
       "full_typecheck": "PASS",
       "build": "PASS",
-      "status": "IN_PROGRESS"
+      "status": "PASS_SCOPED",
+      "run_conclusion": "success",
+      "artifact": 15975465433,
+      "sha256": "73e99b8105eb5f281df2ef390f03592ab4109c7de7827f55021a63701613bfdd",
+      "archive_members": 206,
+      "png": 179,
+      "visual_png_verified": 65,
+      "presets": 15,
+      "direct_tests": 8
     }
   },
-  "all_six_luna_stopped": true
+  "all_six_luna_stopped": true,
+  "latest_verified_candidate": "8ba0e911bfd9e97118f001b5d30ea30cf5d02fc7",
+  "next": [
+    "Continue parent-only B/C/F strict evidence review: closed-panel clean phone capture and desktop body/contrast for Q02/Q04, N01/N03 mobile sizing, Q03 full-context overlay; prioritize shared host only where evidence identifies root cause.",
+    "Use 8ba0e911 as latest candidate; prior S02/N03 scoped evidence bound to 8804c, rebind by exact dependency diff or targeted browser as needed.",
+    "All Luna stopped, do not reassign without user authorization; no private Actions, main or deploy."
+  ]
 }
