@@ -1,0 +1,86 @@
+{
+  "cluster": 12,
+  "turn": 1,
+  "sourceBaseline": "63d95d1fd4a092f28a3440ec4a2bcab11328f068",
+  "candidate": {
+    "branch": "cloud/v4-c012-t01-n01-portrait",
+    "sha": "91b007fb88f0a8139f0c771706110f918eed9fd4"
+  },
+  "strict": {
+    "accepted": 155,
+    "total": 258,
+    "pending": 103,
+    "delta": 0
+  },
+  "scope": "scoped defect fixes, not A-G signoff",
+  "verified": [
+    {
+      "model": "E05",
+      "source": "24c62e161cb2115ecbfdcb8f8d66a3e804ddad44",
+      "run": 47622754219,
+      "tests": 38,
+      "captures": 104,
+      "artifacts": [
+        15976007737,
+        15976052745,
+        15976177807
+      ],
+      "jobs": 3,
+      "scope": "actual rod/text clearance"
+    },
+    {
+      "model": "E06",
+      "source": "aa19f0ab7b37114cab2789e2a7e1f5a0a10b6382",
+      "run": 47623649060,
+      "tests": 40,
+      "captures": 104,
+      "artifacts": [
+        15977001104,
+        15976756402,
+        15976831779
+      ],
+      "jobs": 3,
+      "scope": "portrait layout and two actual roundtrips",
+      "redRun": 47623318225
+    },
+    {
+      "model": "N01",
+      "source": "91b007fb88f0a8139f0c771706110f918eed9fd4",
+      "run": 47624641959,
+      "tests": 78,
+      "captures": 72,
+      "controls": 28,
+      "jobs": 3,
+      "phoneRows": 9,
+      "uhdRows": 9,
+      "artifacts": [
+        {
+          "id": 15977500596,
+          "sha256": "aed45052f8cbf05ccc65dd00deaf114486c03e1c39f6c8536fd5121ef5fa8b5c"
+        },
+        {
+          "id": 15977162400,
+          "sha256": "a5e018b5d2d35fea37e48fff63a8c8e32313062f4a2920dafedb3bab5b089f3a"
+        },
+        {
+          "id": 15977435680,
+          "sha256": "43973bf74045ff827aac3f3fd2bd59bd957d2475974110f4c957d3a18c361a89"
+        }
+      ],
+      "redRun": 47624292637,
+      "redArtifact": 15976458186,
+      "scope": "portrait layout, actual pointer anchors, dual theme and fullscreen"
+    }
+  ],
+  "remaining": [
+    "Q03 actual whole-domain mode (old overlap report was body mode)",
+    "N03 mobile size",
+    "remaining strict A-G and integrated evidence equivalence"
+  ],
+  "luna": "all six STOPPED per handoff; no new dispatch",
+  "effectiveWorkTime": null,
+  "mainMerged": false,
+  "deployed": false,
+  "privateCI": false,
+  "userLocalMCP": false
+}
