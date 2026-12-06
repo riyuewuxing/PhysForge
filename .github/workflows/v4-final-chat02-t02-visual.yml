@@ -29,7 +29,7 @@ jobs:
       - run: |
           mkdir -p artifacts/chat02-t02-build
           node --check docs/final-parallel/chat02/t02-visual.mjs
-          
+          node --check docs/final-parallel/chat02/t02-native.mjs
           pnpm typecheck
           pnpm exec vitest run simulations/modern-photoelectric-compton simulations/modern-rutherford-bohr simulations/stse-tokamak-magnetic-mirror apps/web/src/stage/presentationCamera.test.ts --reporter=json --outputFile=artifacts/chat02-t02-build/tests.json
           pnpm --filter @physforge/web build
@@ -62,7 +62,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: [phone, compact, hd, fhd, qhd, uhd]
+        size: [phone, compact, hd, fhd, qhd, uhd, native]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,12 +94,14 @@ jobs:
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/chat02/t02-visual.mjs
-          node docs/final-parallel/chat02/t02-visual.mjs '${{ matrix.size }}'
+          if [ '${{ matrix.size }}' = 'native' ]; then node docs/final-parallel/chat02/t02-native.mjs; else node docs/final-parallel/chat02/t02-visual.mjs '${{ matrix.size }}'; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: chat02-t02-visual-${{ matrix.size }}
-          path: artifacts/chat02-t02-visual-${{ matrix.size }}/
+          path: |
+            artifacts/chat02-t02-visual-${{ matrix.size }}/
+            artifacts/chat02-t02-native/
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
