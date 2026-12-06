@@ -201,7 +201,7 @@ async function phoneSignCase(browser, origin) {
         assert.ok(Math.abs(adjacentStepped.dropHeightMm - adjacentInitial.dropHeightMm) < 1e-7, 'equilibrium oil-drop height must remain static under one real step: ' + JSON.stringify({initial:adjacentInitial.dropHeightMm,stepped:adjacentStepped.dropHeightMm}));
         assert.ok(Math.abs(adjacentStepped.dropVyMmS) < 1e-7, 'equilibrium oil-drop velocity must remain zero under one real step: ' + JSON.stringify({velocity:adjacentStepped.dropVyMmS}));
       } else {
-        assert.equal(adjacentInitial.terminal, 0);
+        assert.equal(adjacentInitial.terminal, undefined, 'oil-drop-disabled static branch must expose no terminal event');
         assert.equal(adjacentInitial.dropChargeC, undefined, 'top-ground static branch must remain oil-drop-disabled');
       }
       await T(page, 'btn-reset').click();
