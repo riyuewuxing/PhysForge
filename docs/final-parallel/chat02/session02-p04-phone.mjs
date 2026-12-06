@@ -15,6 +15,14 @@ const groups={
  s02:['stse-em-devices-suite','cyclotron-classic-vs-rel','hall-electron-vs-hole','mhd-peak-power','velocity-selector-spectrometer','cyclotron-gap-classroom','flowmeter-open-circuit'],
  s03:['stse-em-launch-regen-brake','ev-pure-em-regen-brake','ev-blended-regen-mech']
 };
+const deviceStory={
+ 'cyclotron-classic-vs-rel':['s02-particle-devices',4,'相对论失谐对照'],
+ 'hall-electron-vs-hole':['s02-field-sensors',1,'电子与空穴对照'],
+ 'mhd-peak-power':['s02-field-sensors',3,'负载匹配'],
+ 'velocity-selector-spectrometer':['s02-particle-devices',1,'质谱仪：同速不同荷质比'],
+ 'cyclotron-gap-classroom':['s02-particle-devices',3,'回旋加速器的能量上限'],
+ 'flowmeter-open-circuit':['s02-field-sensors',4,'电磁流量计'],
+};
 const hash=b=>createHash('sha256').update(b).digest('hex'),source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),root='apps/web/dist',build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
 assert.equal(build.source,source);assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
@@ -91,7 +99,7 @@ try{
     }
     row.status=row.exports.some(e=>e.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';
    }
-   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud');const beats=hud.getByRole('button',{name:/第 \d+ 镜：/});await beats.first().waitFor();await beats.nth(ids.indexOf(id)).click();await page.waitForFunction(i=>document.querySelector('[data-testid=story-progress]')?.textContent===(i+1)+'/3',ids.indexOf(id));await snap(page,row,t+'-story');await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();}
+   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');await page.getByTestId('btn-toggle-story').click();const hud=page.getByTestId('story-hud');const beats=hud.getByRole('button',{name:/第 \d+ 镜：/});const deck=(key==='s02'?deviceStory[id]:null);if(deck){const picker=page.getByTestId('story-deck-select');await picker.selectOption(deck[0]);assert.equal(await picker.inputValue(),deck[0]);}await beats.first().waitFor();const index=deck?deck[1]:ids.indexOf(id),total=deck?5:ids.length;const target=beats.nth(index);if(deck)assert.equal(await target.getAttribute('aria-label'),`第 ${index+1} 镜：${deck[2]}`);await target.click();await page.waitForFunction(progress=>document.querySelector('[data-testid=story-progress]')?.textContent===progress,`${index+1}/${total}`);await snap(page,row,t+'-story');await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});await page.getByTestId('btn-exit-fullscreen-speech').click();}
    row.status=row.captures.some(x=>x.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';}
   }catch(e){row.errors.push(String(e.stack??e));await snap(page,row,'HOLD').catch(()=>{});}finally{await ctx.close();save();}
  }

@@ -1,0 +1,16 @@
+{
+  "run": 47694558313,
+  "source": "0602a81fb15ccace63fcd0bffcdcba134b8a2e11",
+  "job": 146224468838,
+  "artifact": 16006676315,
+  "digest": "30a2b9f94f7436e66ce2adc31fc8d6cafae38361022b754c2e0265ece4a6b517",
+  "build": "PASS_ISOLATED",
+  "tests": "67/67",
+  "outcomes": {
+    "R02": "Phone render threw on the new compact bounds variable; old-good matrix cannot be credited as current.",
+    "R03": "Minkowski 6/6 unflagged, TDSE 4 flags across two direct classroom frames per preset; no full A–G signature.",
+    "P06": "Workbench/direct frames captured; Story harness wrongly assumed one three-beat deck. Explicitly target the two authored five-beat decks and verify scene names and index.",
+    "C01": "First three focused checks (real single step, boundary event, 2D/3D paused-time round-trip) succeeded before harness waited for 2D after preserving 3D. Explicitly return to 2D before exiting presentation and check paused time."
+  },
+  "strictDelta": 0
+}

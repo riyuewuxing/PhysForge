@@ -66,6 +66,11 @@ describe('Q04 compact visual glyph spacing', () => {
     const lengths = textContaining(items, 'L₁=');
     const diagnostics = textContaining(items, '主值角距');
     expect(title.x).toBe(0);
+    const state = createInitialState(params), lane = advancedBounds(state, params);
+    const phoneText = advancedItems(state, params, {width: 390}).flatMap(({primitive: p})=>p.kind==='text'?[p]:[]);
+    for(const caption of ['双摆 · 绝对角', '主值角距']){
+      expect(textContaining(phoneText, caption).x).toBe((lane.minX+lane.maxX)/2);
+    }
     expect(title.y - legend.y).toBeGreaterThanOrEqual(.7);
     expect(poincare.x).toBeGreaterThan(2);
     expect(poincare.y).toBeGreaterThan(items.find(item => item.text.includes('ω₂ / rad·s⁻¹'))!.y + .5);

@@ -118,8 +118,13 @@ try{
     assert.ok(Math.abs(roundTrip.time-playTime)<.02,'2D to 3D altered physical time');
     row.viewRoundTrip={pausedTime:playTime,back2d:back2d.t,back3d:roundTrip.time};
     row.checks.push('actual 2D/3D round-trip preserves paused time');
+    // Exit should preserve the view deliberately selected in presentation.
+    // Return to 2D explicitly; leaving a valid 3D mode is not a product fault.
+    await page.getByTestId('btn-view-3d-fullscreen').click();
+    await page.getByTestId('three-stage-container').waitFor({state:'detached',timeout:20000});
     await page.getByTestId('btn-exit-fullscreen-speech').click();
     await page.getByTestId('simulation-canvas').waitFor({state:'visible'});
+    assert.ok(Math.abs((await read2d()).t-playTime)<.02,'leaving presentation altered paused time');
 
     const canvas=page.getByTestId('simulation-canvas');
     const beforePan=await read2d();

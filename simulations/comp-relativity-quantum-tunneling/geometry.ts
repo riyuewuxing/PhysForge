@@ -53,7 +53,7 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
   if(p.mode==='tdse-tunneling'){
     const support=potentialSupport(s.potential),density=Array.from(s.psiRe,(v,j)=>v*v+s.psiIm[j]!**2);
     const densityMax=Math.max(.10,...density)*1.10,ampMax=Math.max(.20,...Array.from(s.psiRe,Math.abs),...Array.from(s.psiIm,Math.abs))*1.10;
-    const db=compact?1.58:1.15,dt=compact?2.55:2.05,wb=compact?.62:.22,wa=compact?.66:.48;
+    const db=compact?1.86:1.15,dt=compact?2.55:2.05,wb=compact?.62:.22,wa=compact?.66:.48;
     const xAt=(j:number)=>qx(TDSE_X_MIN+j*TDSE_DX);
     if(compact){
       text(0,4.45,'一维含时薛定谔演化');

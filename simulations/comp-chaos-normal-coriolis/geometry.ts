@@ -49,6 +49,7 @@ export function advancedItems(s:State,p:Params,v?:Pick<Viewport,'width'>):Item[]
   const trajectory=(points:Point[],role:Role,dashed=false)=>{if(points.length>1)add({kind:'trajectory',points,dashed},role);};
   if(p.mode==='double-pendulum'){
     const r=p.l1M+p.l2M,pivot=pt(0,0),main=pendulumBobs(s.dpState,p),shadow=pendulumBobs(s.dpShadow,p);
+    const bounds=advancedBounds(s,p);
     const captionCenter=v && v.width<=500?(bounds.minX+bounds.maxX)/2:0;
     label(captionCenter,r+1.12,'双摆 · 绝对角相对铅直向下 · 相邻初角差 10⁻⁴ rad');
     label(0,r+.40,'主摆实线 · 邻近摆虚线','muted');
