@@ -2,7 +2,7 @@
   "kind": "PF_V4_C015_T01_INCREMENTAL_CHECKPOINT",
   "session": 15,
   "turn": 1,
-  "status": "Q02_CLOSED_NEXT_Q01",
+  "status": "TURN_CLOSED_BY_USER_Q02_STRICT_COMPLETE_E02_NATIVE_SCOPED_PASS",
   "product": "e9d3971d18b947cfc9a8e45dc27befe14cd219f1",
   "productBranch": "cloud/v4-c015-t01-e06-damping-label-gap",
   "baseline": "0374bcd4b0514f91bf698754a353edce8ea388be",
@@ -83,7 +83,7 @@
   "parallel": "Six Luna historical STOPPED, no redispatch; local processes not observed",
   "restrictions": "public repo only; no private Actions, local MCP, user device, main, deploy",
   "effectiveTime": "not sampled",
-  "next": "Q01 remaining E01 eight and E02 six, inspect existing C013 receipts and close actual missing gates; then Q03-Q06.",
+  "next": "Resume from 6f00e714 product on cloud/v4-c015-t01-e02-native-worksheet. Q01: close E02 six A-G dependencies using C013 and current native export evidence; E01 eight native worksheet/visual and other remaining actual gaps, then Q03-Q06. Reuse verified equivalent evidence; no Luna redispatch.",
   "q01": {
     "priorNativeArtifacts": [
       {
@@ -111,8 +111,36 @@
       },
       "repair": "derive typed capacitance, charge, drop height and velocity from state/metrics",
       "run": 47659064060,
-      "status": "IN_PROGRESS_LAST_OBSERVED_NOT_ACCEPTED",
-      "scope": "Six outstanding exact stock native IR worksheets; preserve the two existing signed comparison families and nonstock legacy. Real uniform plate/gap/overlap, probe and oil-drop positions; signed readout rails, field direction, terminal context. New original browser audit and tests."
+      "status": "SCOPED_NATIVE_EXPORT_PASS_STRICT_HOLD",
+      "scope": "Six outstanding exact stock native IR worksheets; preserve the two existing signed comparison families and nonstock legacy. Real uniform plate/gap/overlap, probe and oil-drop positions; signed readout rails, field direction, terminal context. New original browser audit and tests.",
+      "result": {
+        "jobs": "2/2 success",
+        "tests": "34/34",
+        "typecheck": "PASS",
+        "webBuild": "PASS",
+        "distArtifact": 15991577881,
+        "distTreeSha256": "ec4a3d25fec3ae07f862187831bf8251abbf4e4c0ed94c9cdc3a16d32b27b87b",
+        "entryGzipBytes": 335701,
+        "buildArtifact": 15991851233,
+        "buildZipSha256": "be6be229b5772ed768c3cfd7aba2a89b0b262751d4fdfcae81ac71791d333d65",
+        "nativeArtifact": 15992041393,
+        "nativeZipSha256": "0f494c366ebf8e5f34c50228dd0bb73fb6a337605d28e601c33a2f464c97518a",
+        "svg": 9,
+        "png": 18,
+        "memberHashes": "27/27",
+        "crc": "PASS",
+        "plateWidthCssPx": [
+          332.142,
+          664.286
+        ],
+        "contactTimeSeconds": 0.04517539514490636,
+        "errors": 0,
+        "external": 0,
+        "actualOriginalReview": "960x680 upper-contact, reversed polarity, doubled-gap originals inspected; geometry and captions clear; no physical printer claim."
+      }
     }
-  }
+  },
+  "latestVerifiedCandidate": "6f00e7146cde3a3d06a128941838ccaeabd28589",
+  "latestVerifiedBranch": "cloud/v4-c015-t01-e02-native-worksheet",
+  "stopReason": "User explicitly requested turn close; all five new runs completed; no new work claimed. Q01 E02 six still strict HOLD pending remaining A-G dependency closure, E01 eight still pending. No Chat background work."
 }
