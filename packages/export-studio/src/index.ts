@@ -21,12 +21,23 @@ export function resolvePluginDiagramIR(
 ): DiagramIR {
   const v2 = plugin as SimulationPluginV2<ParamRecord, unknown>;
   if (v2.exportDiagramIR) {
-    return v2.exportDiagramIR(state, params, {
+    const ir=v2.exportDiagramIR(state, params, {
       monochrome: true,
       showForceLabels: true,
       showTrajectory: true,
       showVelocityVectors: true
     });
+    // Only the explicitly audited model diagrams opt into native label sizing.
+    // In the mixed STSE module the civilian regenerative-braking mode alone
+    // is in scope; never change its other mode's diagram.
+    const id=plugin.meta.id,braking=id==='stse-em-launch-regen-brake'&&params.mode==='regen-brake';
+    const printLabels=braking||['builder-composite-em-field','comp-rigid-rolling-slip','comp-chaos-normal-coriolis','stse-em-devices-suite'].includes(id);
+    if(!printLabels)return ir;
+    return {...ir,primitives:ir.primitives.map((d):DiagramPrimitive=>{
+      if(d.kind==='arrow'||d.kind==='block')return {...d,svgLabelFontSize:16};
+      if(braking&&d.kind==='text')return {...d,svgFontSize:Math.max(16,d.svgFontSize??12)};
+      return d;
+    })};
   }
 
   const primitives: DiagramPrimitive[] = [
