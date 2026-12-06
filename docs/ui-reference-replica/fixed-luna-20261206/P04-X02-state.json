@@ -3,40 +3,63 @@
   "agent": "Luna-4",
   "task_id": "PF-V4-LUNA-P04-X02",
   "branch": "assist/v4-fixed-20261206-p04-x02",
-  "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:07:27Z",
+  "status": "STOPPED",
+  "updated_at_utc": "2026-12-06T04:15:40Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "f574529fea40412e6db38011fe3e34f4b87fe600",
+  "latest_product_sha": "0a227a752c8150c8d30b2768027ae1361e7fd9aa",
   "last_evidence": [
     {
       "run_id": 47540958581,
       "artifact_id": 15940664440,
       "source_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-      "valid_for": "baseline pointer-drag, instrument readout and calibrated-vs-stock restore only; does not prove new phone visuals"
+      "valid_for": "baseline pointer drags, readout and calibrated-vs-stock restore only; not proof of this fix"
     },
     {
       "run_id": 47606396255,
       "artifact_id": 15969775383,
-      "source_sha": "f574529fea40412e6db38011fe3e34f4b87fe600",
       "artifact_digest": "sha256:769037c5c0a590fa93aadfe224051f7973f6d82d78fd291ee62a9a4714747335",
-      "valid_for": "first exact public build: 3 affected test files passed 25 assertions total; @physforge/web typecheck, web build, standalone export passed; phone browser gate failed actual Canvas text overlap; keep as failure, not strict pass"
+      "source_sha": "f574529fea40412e6db38011fe3e34f4b87fe600",
+      "conclusion": "failure",
+      "valid_for": "19 engine +2 reference +4 presentation assertions, typecheck, web build and standalone build passed; actual phone ink boxes overlapped, preserved red"
+    },
+    {
+      "run_id": 47606671398,
+      "artifact_id": 15969023886,
+      "artifact_digest": "sha256:e3c9f5d8a367b5ba714385d3760126b785cbc3cf8ff0784a3745413dc3c26982",
+      "source_sha": "0a227a752c8150c8d30b2768027ae1361e7fd9aa",
+      "conclusion": "failure",
+      "valid_for": "actual browser reached restore controls but locator timed out because parameter drawer was closed; preserved red"
+    },
+    {
+      "run_id": 47606914573,
+      "artifact_id": 15968813828,
+      "artifact_digest": "sha256:135680867accab900a67b117c7839d6e281851cf796c9c0631da5afd2b8fb015",
+      "source_sha": "79d7b07c3d642b4b9e7fa4e3a5ac74a9178da890",
+      "conclusion": "failure",
+      "valid_for": "stock/phone/pointer/calibration/layer/camera/SVG/print steps completed before actual file:// step exposed workflow output rooted under exporter package; preserved red"
+    },
+    {
+      "run_id": 47607108079,
+      "artifact_id": 15969701773,
+      "artifact_digest": "sha256:fdae29dec912cfea491af7eb789340b01fae3ec5adb6f99520d9e9cbbf4425a2",
+      "source_sha": "d38b749f2752716ff4f7436027cff2d82fd240e5",
+      "conclusion": "success",
+      "valid_for": "four exact-source browser rows passed: four stock presets and wiring checks, 390x844 DPR2 phone with nonoverlap/unclipped actual Canvas ink, two real pointer drags, calibrated-vs-stock restore, fullscreen, layer/camera, SVG, print PDF and actual offline file://; 25 targeted tests, typecheck, web build, standalone export passed; uploaded bundle expires 2026-12-20"
     }
   ],
   "completed": [
-    "Read fixed mission, AGENTS.md §§8–11, visual acceptance contract, execution status protocol, and X02 old evidence",
-    "Verified public visibility, public runner scope, exact baseline and P04-only branch",
-    "Implemented initial compact phone camera/font/label patch without touching physics, measurement constants, engine, presets or shared files",
-    "Run 47606396255 verified 19 engine + 2 reference + 4 new presentation tests; web typecheck, fresh public web build, and fresh standalone build passed",
-    "Captured first exact phone DPR2 browser evidence; actual text bounding boxes found a P04 layout overlap and are being corrected"
+    "Read the fixed P04-X02 mission, AGENTS.md §§8–11, visual contract, execution-status protocol and prior X02 evidence; verified exact base and isolated branch.",
+    "Improved phone-only instrument camera scale/centering, instrument-specific text sizes and compact-label spacing; retained stock preset readouts, measurement constants, engine physics and desktop legacy layout.",
+    "Run 47607108079 on public ubuntu-latest at validation SHA d38b749f2752716ff4f7436027cff2d82fd240e5 passed the 19 engine, 2 reference and 4 presentation assertions; affected web typecheck; fresh web and standalone exports; real browser workflow with four preset/readout rows, two real pointer drags, calibrated-versus-stock restore, phone DPR2 text geometry, fullscreen, layer/camera, SVG, print and offline file:// checks.",
+    "Uploaded run-scoped evidence artifact 15969701773 (SHA256 fdae29dec912cfea491af7eb789340b01fae3ec5adb6f99520d9e9cbbf4425a2); retained all failed intermediate artifacts and their exact failure causes."
   ],
   "remaining": [
-    "Move the compact local magnification label farther from its sibling while preserving full labels and true scale spacing",
-    "Re-run exact tests and public web/standalone builds plus real phone screenshot/text-box/no-overlap gate",
-    "Complete phone drags, calibrated versus stock restore, four stock preset readout/wiring oracles, layer/camera, SVG/PDF and file:// offline browser checks",
-    "Seal and read back final run/artifact IDs, source/artifact/member SHA256, update truthful STOPPED handoff; strict model acceptance remains Sol-owned"
+    "Overall strict model acceptance is NOT_CLAIMED; this fixed subtask’s scoped phone repair and browser receipt do not replace parent/Sol cross-task model-level review.",
+    "User-device, hardware/physical-tool operation and external physical calibration are NOT_RUN."
   ],
-  "all_assigned_tasks_done": false,
-  "stop_reason": null,
-  "next_action": "Correct the observed phone label overlap, rerun the one public task workflow, review the returned text-overlap diagnostics and complete all remaining X02 browser checks.",
-  "handoff": "docs/ui-reference-replica/fixed-luna-20261206/P04-X02-handoff.md"
+  "all_assigned_tasks_done": true,
+  "stop_reason": "Assigned P04-X02 scope complete. Overall model strict sign-off intentionally remains unclaimed.",
+  "next_action": "No additional P04-X02 work. Parent may consume the source/evidence after cross-task integration review; do not merge, publish, or imply overall strict acceptance.",
+  "handoff": "docs/ui-reference-replica/fixed-luna-20261206/P04-X02-handoff.md",
+  "latest_validation_sha": "d38b749f2752716ff4f7436027cff2d82fd240e5"
 }
