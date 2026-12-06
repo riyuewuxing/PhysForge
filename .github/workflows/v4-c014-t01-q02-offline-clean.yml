@@ -1,0 +1,57 @@
+name: V4 C014 T01 clean mobile Q02 standalone canvas
+on:
+  push:
+    branches: ['cloud/v4-c014-t01-q02-offline-clean']
+    paths: ['.github/workflows/v4-c014-t01-q02-offline-clean.yml','scripts/v4-c014-t01-q02-offline-clean.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c014-t01-q02-label-html
+          repository: riyuewuxing/PhysForge
+          run-id: 47642787801
+          github-token: ${{ github.token }}
+          path: artifacts/c014-t01-q02-offline-clean-phone
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/v4-c014-t01-q02-offline-clean.mjs
+          node scripts/v4-c014-t01-q02-offline-clean.mjs phone
+          (cd artifacts/c014-t01-q02-offline-clean-phone; find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c014-t01-q02-offline-clean-phone
+          path: artifacts/c014-t01-q02-offline-clean-phone/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
