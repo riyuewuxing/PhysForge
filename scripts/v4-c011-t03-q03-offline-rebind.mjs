@@ -16,7 +16,7 @@ assert.equal(git(['diff','--quiet',product,source,'--','apps/web','apps/singlefi
 const previous=JSON.parse(fs.readFileSync('artifacts/prior-q03/q03/export-offline/report.json','utf8'));
 assert.equal(previous.source,'7e4c8c65225a481527911475710ef00a110e9cc0');
 assert.equal(previous.exports.length,14);assert.equal(previous.downloads.length,14);
-const offline=[],holds=[],exports=previous.exports.map(x=>({...x,path:path.join('artifacts/prior-q03',x.path.replace(/^artifacts\//,'')))}));
+const offline=[],holds=[],exports=previous.exports.map(x=>({...x,path:path.join('artifacts/prior-q03',x.path.replace(/^artifacts\//,''))}));
 for(const x of exports)assert.equal(digest(fs.readFileSync(x.path)),x.sha256,'exact previous HTML bytes');
 for(const x of previous.downloads){const f=path.join('artifacts/prior-q03',x.path.replace(/^artifacts\//,''));assert.equal(digest(fs.readFileSync(f)),x.sha256);assert.deepEqual(x.downloadedProof.issues,[]);}
 const browser=await launchBrowser();
