@@ -638,10 +638,24 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         const q=(v:number)=>Math.round(v*4)/4;
         return {left:q(r.left-box.left),right:q(r.right-box.left),top:q(r.top-box.top),bottom:q(r.bottom-box.top)};
       };
+      const title=localRect('[data-testid="fullscreen-title"]');
+      // E10 only: a wrapped actual title (not a nominal fixed height) owns
+      // its space. Do not change authored Story or manual camera transforms.
+      const stack=container.querySelector<HTMLElement>('[data-testid="e10-legend-stack"]');
+      const vector=container.querySelector<HTMLElement>('[data-testid="three-vector-legend"]');
+      const focus=container.querySelector<HTMLElement>('[data-testid="e10-focus-legend"]');
+      if(presentation&&title){
+        const top=Math.ceil(title.bottom+8);
+        if(stack){stack.style.top=top+'px';}
+        else{
+          if(vector)vector.style.top=top+'px';
+          if(focus){const v=localRect('[data-testid="three-vector-legend"]');focus.style.top=Math.ceil((v?.bottom??top)+6)+'px';}
+        }
+      }else{if(stack)stack.style.removeProperty('top');if(vector)vector.style.removeProperty('top');if(focus)focus.style.removeProperty('top');}
       const panel=localRect(presentation?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]');
       const dock=localRect(presentation?'[data-testid="fullscreen-controls"]':'[data-testid="floating-scope-dock"]');
       const legend=localRect('[data-testid="e10-legend-stack"]');
-      e10LabelObstacles=[panel,dock,legend,...['fullscreen-title','three-axis-widget','stage-tool-dock','btn-expand-oscilloscope'].map(id=>localRect('[data-testid="'+id+'"]'))].filter((r):r is E10ScreenRect=>r!==null);
+      e10LabelObstacles=[panel,dock,legend,...(!stack?[localRect('[data-testid="three-vector-legend"]'),localRect('[data-testid="e10-focus-legend"]')]:[]),title,...['three-axis-widget','stage-tool-dock','btn-expand-oscilloscope','story-hud'].map(id=>localRect('[data-testid="'+id+'"]'))].filter((r):r is E10ScreenRect=>r!==null);
       return {panel,dock,legend};
     };
     let magneticLayout:{panel:E10ScreenRect|null;dock:E10ScreenRect|null;legend:E10ScreenRect|null}={panel:null,dock:null,legend:null};
@@ -698,7 +712,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           height: Math.max(32, rect.height, item.obj.element.offsetHeight)
         });
       }
-      const separated = isMag3d&&b1AutoFit&&b1PolicyRef.current.allowed&&latestParamsRef.current.geometryType==='finite-solenoid'
+      const separated = isMag3d&&((b1AutoFit&&b1PolicyRef.current.allowed)||b1PolicyRef.current.presentation)
         ? placeE10ScreenLabels(activeLabels,viewportWidth,viewportHeight,e10LabelObstacles,
           Math.max(6,...activeLabels.map(item=>6*(Number.parseFloat(getComputedStyle(item.obj.element).fontSize)||22)/22)))
         : separateScreenLabelBoxes(activeLabels);
@@ -1117,18 +1131,18 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       const latestState = readState();
       const frameParams = getFrameParams?.() ?? latestParamsRef.current;
       const frameLayers = readLayers();
-      if(isMag3d&&frameParams.geometryType==='finite-solenoid'&&morph&&morph.getMorphT()===0&&!morph.isAnimating){
+      if(isMag3d){
         const request=e10ModeRequest.current;
-        if(request.nonce!==lastE10ModeNonce){
+        if(frameParams.geometryType==='finite-solenoid'&&request.nonce!==lastE10ModeNonce){
           lastE10ModeNonce=request.nonce;
           if(b1Policy.allowed){b1AutoFit=true;magneticSceneFitKey='';lastMagneticShapeLayout='';lastMagneticProjectionKey='';dirty=true;}
         }
         const layoutViewportKey=JSON.stringify([container.clientWidth,container.clientHeight,b1Policy.presentation,b1Policy.scopeCollapsed]);
-        if(b1AutoFit&&b1Policy.allowed&&(layoutViewportKey!==magneticLayoutViewportKey||now-magneticLayoutAt>=250||!magneticSceneFitKey)){
+        if(layoutViewportKey!==magneticLayoutViewportKey||now-magneticLayoutAt>=150||magneticLayoutKey===''){
           magneticLayoutViewportKey=layoutViewportKey;
           magneticLayoutAt=now;
           magneticLayout=measureE10Overlays(b1Policy.presentation);
-          const layoutKey=JSON.stringify(magneticLayout);
+          const layoutKey=JSON.stringify([magneticLayout,e10LabelObstacles]);
           if(layoutKey!==magneticLayoutKey){magneticLayoutKey=layoutKey;dirty=true;}
         }
       }
@@ -1328,7 +1342,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
             }
           }
         }else{
-          magneticSceneFitKey='';lastMagneticSceneKey='';lastMagneticProjectionKey='';lastMagneticShapeLayout='';magneticSceneSafe=null;magneticSceneObstacles=[];magneticScenePoints=[];magneticBodyPoints=[];magneticLayoutKey='';magneticLayoutViewportKey='';magneticLayoutAt=-Infinity;e10LabelObstacles=[];
+          magneticSceneFitKey='';lastMagneticSceneKey='';lastMagneticProjectionKey='';lastMagneticShapeLayout='';magneticSceneSafe=null;magneticSceneObstacles=[];magneticScenePoints=[];magneticBodyPoints=[];
           delete container.dataset.e10WireBounds;delete container.dataset.e10SolenoidBounds;
         }
       }
