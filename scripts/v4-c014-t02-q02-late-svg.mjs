@@ -50,7 +50,7 @@ try{
       },[id,dataKey],{timeout:10000});
       const targets={'dual-opposite-field-2x-emf':4.5,'triangle-loop-linear-emf':3.5,'rotating-rod-cutting':1.65,'faraday-copper-disk':1.4,'wireframe-offgrid-flux':5.25,'disk-driven-power':2.2,'disk-reverse-drive':2.2,'circle-gradient-flux':4.5,'betatron-vortex-acceleration':2.25,'eddy-solid-vs-slotted-pendulum':3.8,'outer-region-1overr-decay':2.25,'vortex-negative-charge':2.25,'vortex-neutral-crossing':9,'vortex-zero-ramp':3.25,'eddy-zero-damping':3.8};
       const target=targets[id];assert.ok(target);
-      if(await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();
+      // Keep parameter/readout panel mounted for the three-clock audit.
       await play.click();
       await page.waitForFunction(({key,target})=>JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key]||'null')?.t>=target,{key:dataKey,target},{timeout:45000});
       await play.click();
@@ -59,7 +59,7 @@ try{
           r=Number(document.querySelector('[data-testid="'+readoutKey+'"]')?.dataset.sampleTime),
           p=Number(document.querySelector('[data-testid="uplot-container"]')?.dataset.lastSampleT);
         return s&&Number.isFinite(r)&&Number.isFinite(p)&&Math.abs(s.t-r)<1e-9&&Math.abs(s.t-p)<1e-9;
-      },[dataKey,readoutKey],{timeout:7000});
+      },[dataKey,readoutKey],{timeout:7000}).catch(async e=>{const diagnostic=await page.evaluate(([key,rk])=>({canvas:document.querySelector('[data-testid="simulation-canvas"]')?.dataset[key],readout:document.querySelector('[data-testid="'+rk+'"]')?.dataset.sampleTime,plot:document.querySelector('[data-testid="uplot-container"]')?.dataset.lastSampleT}),[dataKey,readoutKey]);fs.writeFileSync(out+'/clock-failure.json',JSON.stringify({id,target,diagnostic,error:String(e)},null,2));await page.screenshot({path:out+'/clock-failure.png'});throw e;});
       const state=await canvas.evaluate((c,key)=>JSON.parse(c.dataset[key]||'null'),dataKey);
       assert.ok(state.t>=target,'dynamic export state must be physically representative late/paused');
       await page.getByTestId('btn-export-studio').click();
