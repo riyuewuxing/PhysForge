@@ -121,7 +121,17 @@ async function phoneSignCase(browser, origin) {
     const initial = await openStock(page, origin, PHONE_PRESET, 'projector');
     assert.deepEqual([initial.sourceVoltageU0, initial.distanceMm, initial.switchMode, initial.groundMode], [200, 16, 'closed-const-u', 'bottom']);
     assert.ok(initial.fieldEy < 0, 'positive source retains the original downward field sign');
-    await page.waitForTimeout(100);
+    await page.evaluate(() => { window.__p01Paint = []; });
+    await T(page, 'btn-step').click();
+    await page.waitForFunction(() => {
+      const state = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorRendered || 'null');
+      return state && Math.abs(state.t - 1 / 60) < 1e-8;
+    });
+    await settle(page);
+    const stepped = await readCanvasState(page, 'simulation-canvas');
+    assert.equal(stepped.sourceVoltageU0, initial.sourceVoltageU0);
+    assert.equal(stepped.distanceMm, initial.distanceMm);
+    assert.equal(stepped.switchMode, initial.switchMode);
     const marks = await page.evaluate(() => window.__p01Paint.filter((x) => x.text === '+' || x.text === '−'));
     const byFrame = new Map();
     for (const mark of marks) {
@@ -145,12 +155,20 @@ async function phoneSignCase(browser, origin) {
         fieldEy: initial.fieldEy, chargeNC: initial.chargeNC, switchMode: initial.switchMode, groundMode: initial.groundMode },
       actualCanvasSignCount: { positive: marks.filter((x) => x.text === '+').length, negative: marks.filter((x) => x.text === '−').length, renderedFrames: frameOrders.length, validatedFrames: validFrames.length },
       actualCanvasPositiveMaxY: maxPositiveY, actualCanvasNegativeMinY: minNegativeY,
-      outwardOrderPassed, screenshot: image, externalRequests: external
+      outwardOrderPassed, stepState: {t: stepped.t, sourceVoltageU0: stepped.sourceVoltageU0, voltageV: stepped.voltageV, fieldEy: stepped.fieldEy}, screenshot: image, externalRequests: external
     };
     report.cases.push(result);
     console.log('P01_PHONE_GLYPH_CAPTURE ' + JSON.stringify({canvas: await T(page, 'simulation-canvas').evaluate((c) => ({width: c.clientWidth, height: c.clientHeight})), markCount: marks.length, frames: frameOrders, validFrames: validFrames.length, examples: marks.slice(0, 12)}));
     assert.ok(outwardOrderPassed, 'actual browser canvas glyph order failed by rendered frame: ' + JSON.stringify({markCount: marks.length, frames: frameOrders, examples: marks.slice(0, 12)}));
     assert.deepEqual(external, [], 'unexpected remote request during browser evidence');
+    await T(page, 'btn-reset').click();
+    await page.waitForFunction(() => {
+      const state = JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorRendered || 'null');
+      return state && state.t === 0;
+    });
+    const reset = await readCanvasState(page, 'simulation-canvas');
+    assert.deepEqual(reset, initial, 'phone state must reset exactly after the visual sign check');
+    result.resetExactlyToInitial = true;
     return result;
   } finally { await context.close(); }
 }
@@ -334,6 +352,7 @@ try {
   report.finishedAt = new Date().toISOString();
   report.resultSummary = {
     phoneOutwardPolarity: phone.outwardOrderPassed,
+    phoneSingleStepExactReset: phone.resetExactlyToInitial === true,
     doubleGapOfflineCaptionInsideActualCanvas: offline.captionInkInsideCanvas,
     trueOfflineZeroNetwork: offline.externalRequests.length === 0,
     offlineSingleStepAndExactReset: offline.resetExactlyToInitial,
