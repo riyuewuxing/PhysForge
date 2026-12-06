@@ -1,0 +1,322 @@
+{
+  "kind": "PF_V4_FROZEN_PREVIOUS_SIGNATURE_DEPENDENCY_SCREEN",
+  "classification": "PATH_CENSUS_NOT_ACCEPTANCE",
+  "historicalStrict": 176,
+  "verifiedByLocalPaths": {
+    "unchangedButSharedHostStillUnverified": 175,
+    "modelLocalPathChanged": 1
+  },
+  "oldStrictAtLocalRisk": {
+    "model": "em-electrostatic-field",
+    "preset": "dipole-opposite-charges",
+    "guardAnalysis": "Model diff added live dash topology under equal-stock or uniform only; the opposite-stock leg retains legacy dash branch; other tool and host guards remain unproven until same-source negative control."
+  },
+  "inputs": {
+    "frozen": "acba4b8fd3f1a577b977931c44519d78164930d4",
+    "base": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+    "chat01Product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+    "chat02Head": "45094922fad6835d3fa49b5b915e5a121c963d5c"
+  },
+  "models": [
+    {
+      "model": "astro-orbital-mechanics",
+      "strict": 4,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "strict": 9,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 2,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "builder-optics-ray",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 2,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 2,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 2,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "strict": 0,
+      "chat01PathChanges": 3,
+      "chat02PathChanges": 0,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "strict": 9,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "strict": 8,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "strict": 7,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "strict": 1,
+      "chat01PathChanges": 2,
+      "chat02PathChanges": 0,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "strict": 9,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "em-transformer-grid",
+      "strict": 7,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "strict": 8,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "strict": 0,
+      "chat01PathChanges": 2,
+      "chat02PathChanges": 0,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "strict": 4,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-block-conveyor",
+      "strict": 4,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "strict": 0,
+      "chat01PathChanges": 4,
+      "chat02PathChanges": 0,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "strict": 4,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "strict": 3,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "strict": 4,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-spring-separation",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 6,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 4,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "optics-wave-interference",
+      "strict": 11,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 1,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "stse-em-launch-regen-brake",
+      "classification": "MIXED_MODULE_NOT_SCANNED_CIVILIAN_SCOPING_REQUIRED",
+      "strict": 0
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "strict": 3,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "strict": 0,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 2,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "strict": 0,
+      "chat01PathChanges": 2,
+      "chat02PathChanges": 0,
+      "classification": "LOCAL_PATH_CHANGED"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "strict": 8,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "strict": 6,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "strict": 13,
+      "chat01PathChanges": 0,
+      "chat02PathChanges": 0,
+      "classification": "NO_CANONICAL_PATH_DIFF_HOST_REPLAY_NOT_CLEARED"
+    }
+  ],
+  "limit": "No mixed-model source was scanned. This path census must be reconciled with exact new package SHAs. Shared host/export/SDK changes preclude automatic reuse of the entire historical signed set; prioritize the exact opposite-charge 2D/direct/Story/standalone negative control in final shared-host replay without recapturing model-local physical paths already evidenced."
+}
