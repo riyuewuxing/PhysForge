@@ -398,3 +398,9 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 - 上轮文档检查点451875507605424f57403a40f96d9be129fb8463；统一产品7e8c73c48a265f5bcc9f7dad04333c2d14823132，P04独立集成成功，strict155/258、focused255/258保持。
 - 本次独立核查公开仓；P01 ff10e8be310e9ab649dcf8d5b67d825464adead6/run47608259844 in_progress，无STOPPED；P02 d485dce133828b2373d21a2613d4ffabded1b85d/run47608049490 success但无STOPPED；P03 a11a75fe027e8e51b957dafbfbf3323ce435a5c0/run47608190938 in_progress、旧RUNNING；P04 9fd0a76532fb93653570de475177ab45f9578785 STOPPED且已集成；P05 d01fb4af1ddba054514182ca4aed9febb6f11694/run47608304604 in_progress、RUNNING。无重派。
 - 优先处理Sol独占共享标题：已有手机标题实际335px/134px可用的溢出报告；保留完整模型与教学语义，不缩短标题，不覆盖五模型局部施工。拟隔离公开候选cloud/v4-c011-t01-shared-portrait-title；真实浏览器复验前不升strict。不调用用户本地、私库或凭据；完整有效工时缺样。
+
+
+### C011 / Turn 1 · 共享竖屏标题专项已验（2026-12-06）
+- 独立产品 `5b5104699b7b34f3ba96f08c877c8eef1ed21d3d`，分支 `cloud/v4-c011-t01-shared-portrait-title`；基于统一候选 `7e8c73c48a265f5bcc9f7dad04333c2d14823132`。仅改 App 标题换行分支及独立测试脚本/workflow，保留原标题、24px 字号、桌面样式和物理/相机数据。
+- 公开仓 Actions run 47608827104 终态 success，67/67 测试、typecheck/build、65/65 真实浏览器截图（25 手机黑板、20 手机投影、20 桌面黑板），无采集错误/外联；证据 artifact 15970681934，ZIP SHA256 `9549f929bf6e4ade76f195db6c0b12e53b91adaad043c708c57118d230e96945`，CRC 及全部 65 张 PNG 的报告 SHA256 独立核验通过。
+- 人眼检查手机黑板直讲 15 张接触表：标题完整，但 C01/C03 主体仍缩小，E07/E08 窄屏拥挤，M03 速度空间标签仍需完整布局。此证据仅标题专项，不升级 strict 155/258，不宣称全局视觉通过，不合并 main、不部署。M03 优先保留完整教学文字，拒绝旧 CL3 删短语义补丁。
