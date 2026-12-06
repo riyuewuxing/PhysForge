@@ -1,3 +1,13 @@
+# Chat01 新会话接手入口（2026-12-07）
+**本段优先于下方历史。** 用户要求换新会话；旧会话关闭，旧 Turn 2 标签混用任务包编号，用户纠正已约第5轮。新会话实际 Turn 1 开始；读取 [CHAT01_RESUME_PLAN_V2.md](./CHAT01_RESUME_PLAN_V2.md)。继续现有 cloud/v4-final-chat01 最新 HEAD，不重新创建或丢弃成果。
+- 台账真实34/41，F02七项HOLD。两线41+41恰好覆盖固定82待签项，交集/漏项/越界均0；原冻结总账176/258，1排除。未集成，不升格。
+- 最新候选7192d20c2a16c7fd2b39531833a5984e140a0365 run47681573402 已终止失败：typecheck绿、Vitest183/189，六条完整共享primitives深相等失败；下游audit/controls skipped。红 artifact16001311336 ZIP摘要82c44e687d00ae30afb8e7ab2ea3821fad133658e16b44f6c681ac1397f4caf2，已独立CRC/摘要检查。根因与导出独加字体字段一致；具体失败和修复边界见V2计划及REGRESSIONS。不要重跑未改红候选，不降低旧门禁。上一已验产品7436ec17da9d8a0fd5057aa037c5e1469f6f9959，run47680727149 4/4/189测试。
+- 会话二观察点e6f83bea6cdbff074c1425550a1d87020ba61e9e，strict0/41，41/41定向物理；旧会话已关闭，新会话按其V2计划。run47680254131已成功12/12时钟门禁。双方共同宿主四文件与共享SDK/导出风险在V2列明。必须等双方独立严格交付才进集成分支。
+- P01 F02闭环→P02本线交付及集成准备→P03双方完成后集成→P04集成终审。包不等于Turn。真实状态、增量保存、连续施工、禁止虚报。预计本线剩余1–2实际Turn，整合另估1–2轮，非承诺；取决于真实回归和会话二交付。
+- 本次仅收取已有CI、查证、更新交接/任务书/回归记录；未修改产品、启动新CI、创建代理或合并；旧会话停止。有效工时未可靠采样，不虚构。最新HEAD由接手者重新核实。
+
+---
+
 # Chat01 Turn 2 — E10 + M09 + X02 closure; N03 closed; F02 final validation (2026-12-07)
 - Fixed handoff acba4b8fd3f1a577b977931c44519d78164930d4; fixed product base 1c5cc8c1af52b80a4991894d48f4083a08fdcf32. Independent branch cloud/v4-final-chat01, 41 frozen rows. 34/41 strict signed (E01 8, E10 9, M09 9, X02 4, N03 4), 7 pending. Official global 176/258 unchanged; candidate contribution +34 only, not integrated.
 - E01 closure t01-e01-strict-cloud-closure.json at c926496a2306a4c6c08f9a109185d5622d69cd3d, previous handoff history retained in git. E10 closure t02-e10-strict-cloud-closure.json at ea5a196a62662d0ff62f971c86a0246e37051741, ledger d9986d66678036dc922c06c0cefe22db84846d87.
