@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "agent": "Q04-worker",
+  "branch": "assist/v4-final-20261206-q04",
+  "task_id": "PF-V4-FIXED-BATCH-02-Q04",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T05:17:49Z",
+  "latest_product_sha": "5bcb02b5e8deba05eeeb9695e6283d8534f5cabc",
+  "last_evidence": [],
+  "completed": [],
+  "remaining": [
+    "14 Q04 presets across builder-custom-ode-lab, comp-chaos-normal-coriolis, thermo-cycles-kinetic-md; model-local A-G review, direct tests, current-source public-runner browser evidence, unique Q04 audit/receipt"
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "next_action": "Add Q04-only audit/test harness and run the authorized public standard runner; preserve baseline product scope."
+}
