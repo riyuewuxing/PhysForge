@@ -1,4 +1,4 @@
-name: V4 C014 T02 Q02 six risk viewports and Story
+name: V4 C014 T02 Q02 Story-only retry across six viewports
 on:
   push:
     branches: ['cloud/v4-c014-t02-q02-visual']
@@ -54,8 +54,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: c014-t02-q02-visual-${{ matrix.mode }}
-          path: artifacts/c014-t02-q02-visual-${{ matrix.mode }}/
+          name: c014-t02-q02-story-${{ matrix.mode }}
+          path: artifacts/c014-t02-q02-story-${{ matrix.mode }}/
           if-no-files-found: error
           compression-level: 0
           retention-days: 14

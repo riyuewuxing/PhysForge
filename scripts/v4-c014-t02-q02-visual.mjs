@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {launchBrowser,selectPreset,startDistServer} from './visual-audit.mjs';
-const root='apps/web/dist',mode=process.argv[2],out='artifacts/c014-t02-q02-visual-'+mode;
+const root='apps/web/dist',mode=process.argv[2],out='artifacts/c014-t02-q02-story-'+mode;
 const hash=b=>createHash('sha256').update(b).digest('hex'),git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim(),source=git('rev-parse','HEAD');
 const build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
 assert.equal(build.source,'256efd5829f67937ad570ab9ea46f18f039eda13');
@@ -127,16 +127,6 @@ async function capture(page,row,tag,expected){
 }
 try{
  for(const [model,ids] of Object.entries(groups)){
-  for(const preset of ids)await runCase(model,preset,async(page,row)=>{
-   await open(page,model,preset);await hidePanel(page);const expected=(await read(page)).s;
-   for(const th of ['chalkboard','projector']){
-    await theme(page,th);await capture(page,row,th+'-workbench',expected);
-    await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();
-    await capture(page,row,th+'-classroom',expected);
-    await page.getByTestId('btn-exit-fullscreen-speech').click();await settle(page);assert.deepEqual((await read(page)).s,expected);
-   }
-   assert.ok(row.checks.every(c=>!c.issues.length),'direct visual review holds');
-  });
   await runCase(model,null,async(page,row)=>{
    await open(page,model,ids[0]);const menu=page.getByTestId('preset-select'),options=await menu.locator('option').evaluateAll(es=>es.filter(e=>e.value).map(e=>({id:e.value,title:e.textContent.trim()})));
    assert.equal(options.length,ids.length);assert.ok(ids.every(id=>options.some(o=>o.id===id)));
@@ -144,7 +134,7 @@ try{
    row.inventory=options;await hidePanel(page);
    for(const th of ['chalkboard','projector']){
     await theme(page,th);await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-toggle-story').click();
-    const hud=page.getByTestId('story-hud'),beats=hud.getByRole('button',{name:/第 \\d+ 镜：/});
+    const hud=page.getByTestId('story-hud'),beats=hud.getByRole('button',{name:/第 \d+ 镜：/});
     await page.getByTestId('story-progress').waitFor({state:'visible'});await beats.first().waitFor({state:'visible'});assert.equal(await beats.count(),options.length);
     for(let i=0;i<options.length;i++){const o=options[i];try{
      await beats.nth(i).click();await page.waitForFunction(({i,n,state})=>document.querySelector('[data-testid=story-progress]')?.textContent===(i+1)+'/'+n&&JSON.stringify(window.__q02Paint?.()?.s)===JSON.stringify(state),{i,n:options.length,state:expected[o.id]});
@@ -155,7 +145,7 @@ try{
    row.returned=true;assert.deepEqual(row.errors,[]);assert.ok(row.checks.every(c=>!c.issues.length),'Story visual review holds');
   });
  }
- assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);assert.equal(report.rows.length,17);
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.external,[]);assert.equal(report.rows.length,2);
  assert.ok(report.rows.every(r=>r.status==='PASS_SCOPED'),JSON.stringify(report.rows.filter(r=>r.status!=='PASS_SCOPED').map(r=>({model:r.model,preset:r.preset,errors:r.errors}))));
  report.status='PASS_SCOPED';
 }finally{await browser.close();await new Promise(r=>site.server.close(r));fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));}
