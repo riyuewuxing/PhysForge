@@ -8,7 +8,7 @@
   "assigned": 41,
   "strict": 22,
   "priority": "P04",
-  "sourceComparison": "Later S01 portrait workbench and C02 parameter-grid product repairs verified; R01 and C02 portrait presentation candidates pending. No unrelated product edits.",
+  "sourceComparison": "S01, R01, C02 scoped fixes strictly signed; later P04 grid and portrait fixes committed but not verified.",
   "parallelObservation": {
     "chat01": "d04ef22cba05987e86a9b6005b6b392232b9a009",
     "reportedStrict": 34,
@@ -22,7 +22,7 @@
     "15998602846: photoelectric-sodium-violet projector-classroom original; tube, photon, electron, cutoff and I-U/energy graphs visible; live readout panel bottom needs scroll/overflow verification before B",
     "15998353844: photoelectric-sodium-violet projector-workbench original; tube, threshold plot, sample and reference curve visible"
   ],
-  "next": "P04 six rows. Prior physical and native/file proofs retained; actual controls/layers/drag/camera/representative dynamics/Story and original review required.",
+  "next": "Collect run47688482781 exact build, online/offline evidence and original phone frames; resolve remaining P04 holds before strict promotion. P05/P06 remain independent scope.",
   "completed": [
     "P01 N01 9/9 A-G strict signed; qualification commit5cc5e76ed9470767cbfeedb252b35c35c5fc1468",
     "N02 3/3 A-G strict signed; qualification commit a57d447e63bebdc9a231208b57368e62c59ecd80",
@@ -138,5 +138,53 @@
         "tests": "19/19"
       }
     ]
+  },
+  "p04": {
+    "status": "HOLD_RETEST",
+    "redRun": 47688153818,
+    "source": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+    "artifacts": [
+      {
+        "id": 16003373047,
+        "sha256": "476aa5d20a5273396276df1d1b3bedca916e0103dbdac633ef7f8054db6b69e1",
+        "verifiedFrames": 30,
+        "hold": [
+          "chaos-double-pendulum",
+          "coupled-normal-modes-beat"
+        ],
+        "passScoped": [
+          "coriolis-rotating-disk",
+          "stock-story-phone",
+          "stock-story-hd"
+        ]
+      },
+      {
+        "id": 16004445060,
+        "sha256": "0e19eb3fa7cf40679b1890300384d521366c19678e7604af1f5753f875bd70e0",
+        "verifiedFrames": 29,
+        "hold": [
+          "tdse-sub-barrier-tunneling",
+          "tdse-double-barrier-resonance"
+        ],
+        "passScoped": [
+          "minkowski-lorentz-twins",
+          "stock-story-phone",
+          "stock-story-hd"
+        ]
+      }
+    ],
+    "observed": "Actual online grid: mass 1→1.1, coupling 10→11, V0 2.45→2.5, sigma 3.2→3.3; zero page errors/external; old phone classroom originals 16000311548,16000530520 show cramped labels/side dock.",
+    "fixes": [
+      "d74e575b6686dd758fd6b9b5b180811f820ff7ef",
+      "3038a6f23db035e8050f957193937a8c77281df2",
+      "ede28c1e36ce0d47555dc75a25d9018e64d13a8f"
+    ],
+    "retest": {
+      "source": "8852a3bf0095e6b59c8e0e036f1107c37e8c083c",
+      "run": 47688482781,
+      "status": "in_progress",
+      "supersededRun": 47688468624,
+      "reason": "first workflow had stale node --check script path; corrected immediately; no cancel tool available"
+    }
   }
 }
