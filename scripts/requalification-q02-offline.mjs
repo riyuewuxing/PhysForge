@@ -29,7 +29,7 @@ const expectedWire={
   'wireframe-offgrid-flux':{mode:'wireframe-gravity-fall',shape:'square',profile:'single-zone',B:2,omega:4},
   'disk-driven-power':{mode:'faraday-disk',B:2,omega:3},
   'disk-reverse-drive':{mode:'faraday-disk',B:2,omega:-3},
-  'circle-gradient-flux':{mode:'wireframe-gravity-fall',shape:'circle',profile:'linear-gradient',B:1,omega:1}
+  'circle-gradient-flux':{mode:'wireframe-gravity-fall',shape:'circle',profile:'linear-gradient',B:1,omega:4}
 };
 assert.equal(manifest.source,process.env.GITHUB_SHA);
 assert.equal(manifest.files.length,2);
