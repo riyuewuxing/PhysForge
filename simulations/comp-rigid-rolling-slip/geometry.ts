@@ -9,6 +9,9 @@ const pt=(x:number,y:number):Point=>({x,y});
 const fmt=(n:number,d=2)=>Number(n.toFixed(d)).toString();
 export const SPEED_SCALE=.030;
 export const V_LANE=1.24,W_LANE=.91,U_LANE=.58;
+const RACE_COLUMN_X=1.20;
+const RACE_ICON_MIN=.14;
+const RACE_ICON_SCALE=1.18;
 export const SHAPES:readonly RigidBodyShape[]=['solid-sphere','solid-cylinder','hollow-sphere','thin-ring'];
 const names:Record<RigidBodyShape,string>={'solid-sphere':'实心球','solid-cylinder':'实心圆柱','hollow-sphere':'空心薄球壳','thin-ring':'薄圆环'};
 
@@ -22,11 +25,12 @@ export function rollingScene(s:RigidRollingState,p:RigidRollingParams){
   const xLocal=Math.max(-1.05,Math.min(1.05,s.x)),windowOrigin=s.x-xLocal;
   const raceExtent=Math.max(8,...Object.values(s.inclinePositions));
   const bodies:RollingBodyGeometry[]=race?SHAPES.map((shape,i)=>{
-    const x=i%2===0?-1.10:1.10,y=i<2?1.02:-1.03;
+    const x=i%2===0?-RACE_COLUMN_X:RACE_COLUMN_X,y=i<2?1.02:-1.03;
     const base=pt(x,y),L=.78,c=SHAPE_INERTIA_COEFF[shape];
     const dist=s.inclinePositions[shape],along=-L+2*L*dist/raceExtent;
     const contact=pt(base.x+along*tangent.x,base.y+along*tangent.y);
-    const radius=Math.min(.22,Math.max(.085,R*.82));
+    // All four icons use the same schematic radius; this is intentionally not the physical body's R.
+    const radius=Math.min(.22,Math.max(RACE_ICON_MIN,R*RACE_ICON_SCALE));
     return {shape,contact,center:pt(contact.x+radius*normal.x,contact.y+radius*normal.y),
       radius,angle:-dist/R,trackStart:pt(base.x-L*tangent.x,base.y-L*tangent.y),trackEnd:pt(base.x+L*tangent.x,base.y+L*tangent.y),
       distance:dist,velocity:CLASSROOM_GRAVITY*Math.sin(theta)*s.t/(1+c)};
@@ -57,11 +61,13 @@ export function rollingItems(s:RigidRollingState,p:RigidRollingParams):RollingIt
     text(0,2.26,'四刚体理想纯滚动 · 同时静止释放','ink');
     text(0,2.08,'静摩擦充足；各轨道共用位移比例，圆形图标半径仅示意','muted');
     sc.bodies.forEach((b,i)=>{
-      const x=i%2===0?-1.10:1.10,y=i<2?1.02:-1.03;
+      const x=i%2===0?-RACE_COLUMN_X:RACE_COLUMN_X,y=i<2?1.02:-1.03;
       const c=SHAPE_INERTIA_COEFF[b.shape],a=CLASSROOM_GRAVITY*Math.sin(q.theta)/(1+c);
-      text(x,y+.82,names[b.shape]+' · c='+fmt(c,3)+(b.shape===p.shape?' 〔选中〕':''),b.shape===p.shape?'velocity':'ink');
-      text(x,y-.69,'s='+fmt(b.distance)+' m  v='+fmt(b.velocity)+' m/s','ink');
-      text(x,y-.85,'a='+fmt(a)+' m/s²  μs≥'+fmt(c/(1+c)*Math.tan(q.theta),3),'muted');
+      // Keep the four cards symmetric and give the long CJK labels separate rows on narrow stages.
+      text(x,y+.82,names[b.shape],b.shape===p.shape?'velocity':'ink');
+      text(x,y+.64,'c='+fmt(c,3)+(b.shape===p.shape?' · 选中':''),b.shape===p.shape?'velocity':'muted');
+      text(x,y-.69,'s='+fmt(b.distance)+' m · v='+fmt(b.velocity)+' m/s','ink');
+      text(x,y-.85,'a='+fmt(a)+' m/s² · μₛ≥'+fmt(c/(1+c)*Math.tan(q.theta),3),'muted');
     });
     text(0,-2.19,'共同位移范围 0—'+fmt(sc.raceExtent)+' m  ·  t='+fmt(s.t,3)+' s','muted');
   }else{

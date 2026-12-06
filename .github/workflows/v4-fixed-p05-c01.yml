@@ -1,0 +1,101 @@
+name: V4 fixed P05-C01 rolling layout and browser evidence
+
+on:
+  push:
+    branches: ['assist/v4-fixed-20261206-p05-c01']
+    paths:
+      - 'simulations/comp-rigid-rolling-slip/geometry.ts'
+      - 'simulations/comp-rigid-rolling-slip/plugin.ts'
+      - 'simulations/comp-rigid-rolling-slip/geometry.test.ts'
+      - 'scripts/requalification-fixed-p05-c01.mjs'
+      - '.github/workflows/v4-fixed-p05-c01.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  fixed-c01:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PF_P05_BASE: 453365a4279b215a0aac2802737f8b9ba1d49522
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify public repository, immutable task base and strict file ownership
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/p05-c01
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/assist/v4-fixed-20261206-p05-c01
+          test "$(gh api repos/riyuewuxing/PhysForge --jq .visibility)" = public
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git merge-base "$PF_P05_BASE" "$GITHUB_SHA")" = "$PF_P05_BASE"
+          test "$(git rev-parse "$PF_P05_BASE^{tree}")" = c2bab72df4534813d8b895f149c7de039f3c5151
+          git diff --name-only "$PF_P05_BASE" "$GITHUB_SHA" | tee artifacts/p05-c01/changed-files.txt
+          while IFS= read -r path; do
+            case "$path" in
+              simulations/comp-rigid-rolling-slip/geometry.ts|simulations/comp-rigid-rolling-slip/plugin.ts|simulations/comp-rigid-rolling-slip/geometry.test.ts|scripts/requalification-fixed-p05-c01.mjs|.github/workflows/v4-fixed-p05-c01.yml|docs/ui-reference-replica/fixed-luna-20261206/P05-C01-state.json|docs/ui-reference-replica/fixed-luna-20261206/P05-C01-handoff.md) ;;
+              *) echo "Out-of-scope P05-C01 change: $path" >&2; exit 1 ;;
+            esac
+          done < <(git diff --name-only "$PF_P05_BASE" "$GITHUB_SHA")
+          for path in simulations/comp-rigid-rolling-slip/geometry.ts simulations/comp-rigid-rolling-slip/plugin.ts simulations/comp-rigid-rolling-slip/geometry.test.ts; do
+            if git diff --quiet "$PF_P05_BASE" "$GITHUB_SHA" -- "$path"; then echo "Required owned patch missing: $path" >&2; exit 1; fi
+          done
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install the frozen public workspace
+        run: pnpm install --frozen-lockfile
+      - name: Targeted rolling physics and layout regression tests
+        run: pnpm exec vitest run simulations/comp-rigid-rolling-slip/engine.test.ts simulations/comp-rigid-rolling-slip/geometry.test.ts
+      - name: Web typecheck
+        run: pnpm --filter @physforge/web typecheck
+      - name: Build the exact task source once
+        run: pnpm build
+      - uses: actions/download-artifact@v4
+        with:
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          name: requalification-runner-fonts
+          path: artifacts/p05-c01/fonts
+      - name: Install checked CJK glyphs and browser resources
+        run: |
+          (cd artifacts/p05-c01/fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/p05-c01/fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          pnpm exec playwright install ffmpeg
+      - name: Export only the three explicitly allowed C01 offline files
+        run: |
+          mkdir -p artifacts/p05-c01/native
+          for p in solid-sphere-slip-to-roll bowling-backspin-return four-rigid-bodies-incline-race; do
+            node apps/singlefile-exporter/export.mjs --model=comp-rigid-rolling-slip --preset="$p" --out="$PWD/artifacts/p05-c01/native/$p.html"
+          done
+      - name: Audit only direct standalone C01 routes and offline files
+        run: |
+          node --check scripts/requalification-fixed-p05-c01.mjs
+          for scope in motion views native; do
+            node scripts/requalification-fixed-p05-c01.mjs "$scope"
+          done
+      - name: Retain exact-source evidence, screenshots, videos, SVGs and offline files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v4-fixed-p05-c01-${{ github.run_id }}
+          path: artifacts/p05-c01/
+          if-no-files-found: warn
+          retention-days: 28
+          compression-level: 0
