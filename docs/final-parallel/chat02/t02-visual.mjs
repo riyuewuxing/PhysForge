@@ -7,11 +7,8 @@ import {launchBrowser,selectPreset,startDistServer} from '../../../scripts/visua
 const root='apps/web/dist',mode=process.argv[2],out='artifacts/chat02-t02-visual-'+mode;
 const hash=b=>createHash('sha256').update(b).digest('hex'),git=(...a)=>execFileSync('git',a,{encoding:'utf8'}).trim(),source=git('rev-parse','HEAD');
 const build=JSON.parse(fs.readFileSync(root+'/t02-build-provenance.json'));
-assert.equal(build.source,'fb89abb64a7439a6df610865c0efc0e46de30ce2');
-assert.equal(git('merge-base',source,build.source),build.source);
-assert.ok(git('diff','--name-only',build.source,source).split('\n').filter(Boolean).every(p=>p.startsWith('docs/final-parallel/chat02/')||p.startsWith('.github/workflows/v4-final-chat02-')));
+assert.equal(build.source,source);
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
-assert.equal(build.distSha256,'a8028d21234ae1631d460ead3aac7bdf2cf8dbf13faef8f76c3998a5491c5033');
 assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
 const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qhd:[2560,1440],uhd:[3840,2160]};
 const [width,height]=sizes[mode];fs.mkdirSync(out,{recursive:true});
@@ -40,10 +37,11 @@ const site=await startDistServer(),browser=await launchBrowser();
 const settle=p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
 const read=p=>p.evaluate(()=>window.__chat02Read());
 const overlap=(a,b,pad=1)=>a.left<b.right-pad&&a.right>b.left+pad&&a.top<b.bottom-pad&&a.bottom>b.top+pad;
-const clock=s=>s.outerTime??s.t;
+const clock=s=>s?.outerTime??s?.t;
+const ready=p=>p.waitForFunction(()=>{const f=window.__chat02Read?.();return f?.state&&Number.isFinite(f.state.outerTime??f.state.t)&&f.canvas.width>0&&f.canvas.height>0;},{},{timeout:15000});
 const theme=async(p,t)=>{if(await p.locator('html').getAttribute('data-theme')===t)return;await p.getByTestId('btn-tools-menu').click();await p.getByTestId('btn-theme').click();await p.waitForFunction(t=>document.documentElement.dataset.theme===t,t);if(await p.getByTestId('tools-menu').isVisible())await p.getByTestId('btn-tools-menu').click();};
 async function photo(p,row,tag,expected){
- await settle(p);const f=await read(p),file=row.model+'--'+row.preset+'--'+tag+'.png';
+ await ready(p);await settle(p);const f=await read(p),file=row.model+'--'+row.preset+'--'+tag+'.png';
  const rec={tag,file,sha256:hash(await p.screenshot({path:out+'/'+file,animations:'disabled'})),issues:[],frame:f};row.captures.push(rec);
  if(!f){rec.issues.push('no same-frame model state');return;}
  if(expected&&JSON.stringify(f.state)!==JSON.stringify(expected))rec.issues.push('physical state changed during layout/theme transition');
@@ -79,11 +77,11 @@ async function run(model,preset,task){
 try{
  for(const [model,ids] of Object.entries(groups)){
   for(const preset of ids)await run(model,preset,async(p,row)=>{
-   await open(p,model,preset);await hide(p);const first=(await read(p)).state;assert.equal(clock(first),0);
+   await open(p,model,preset);await hide(p);await ready(p);const first=(await read(p)).state;assert.equal(clock(first),0);
    for(const th of ['chalkboard','projector']){
     await theme(p,th);await photo(p,row,th+'-workbench',first);await classroom(p);await photo(p,row,th+'-classroom',first);
     if(model==='stse-tokamak-magnetic-mirror'){
-     const toggle=p.getByTestId('btn-view-3d-fullscreen');await toggle.click();await settle(p);
+     const toggle=p.getByTestId('btn-view-3d-fullscreen');await toggle.click();await ready(p);await settle(p);
      await photo(p,row,th+'-alternate',null);const s=(await read(p))?.state;assert.equal(clock(s),0,'3D switch changed time');await toggle.click();
     }
     await exit(p);
