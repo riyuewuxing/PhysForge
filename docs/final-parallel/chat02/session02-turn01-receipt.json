@@ -3,12 +3,12 @@
   "turn": 1,
   "status": "RUNNING",
   "startHead": "e6f83bea6cdbff074c1425550a1d87020ba61e9e",
-  "verifiedProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+  "verifiedProduct": "970fce423f0e134f4394918ef2f6603b17010c10",
   "publicRepoVerified": true,
   "assigned": 41,
-  "strict": 12,
-  "priority": "P02",
-  "sourceComparison": "14 descendant commits after product; only workflow, audit script and docs changes",
+  "strict": 15,
+  "priority": "P03",
+  "sourceComparison": "Later S01 portrait workbench and C02 parameter-grid product repairs verified; R01 and C02 portrait presentation candidates pending. No unrelated product edits.",
   "parallelObservation": {
     "chat01": "d04ef22cba05987e86a9b6005b6b392232b9a009",
     "reportedStrict": 34,
@@ -22,10 +22,11 @@
     "15998602846: photoelectric-sodium-violet projector-classroom original; tube, photon, electron, cutoff and I-U/energy graphs visible; live readout panel bottom needs scroll/overflow verification before B",
     "15998353844: photoelectric-sodium-violet projector-workbench original; tube, threshold plot, sample and reference curve visible"
   ],
-  "next": "Observe S01 tail run, verify artifact checks, sign only complete A-G rows; continue P03.",
+  "next": "Collect P03 two public workflow results, verify hashes and actual phone originals, sign only complete rows. While running, prepare P04 actual missing handles/layers/camera/step/Story using existing physical and export evidence.",
   "completed": [
     "P01 N01 9/9 A-G strict signed; qualification commit5cc5e76ed9470767cbfeedb252b35c35c5fc1468",
-    "N02 3/3 A-G strict signed; qualification commit a57d447e63bebdc9a231208b57368e62c59ecd80"
+    "N02 3/3 A-G strict signed; qualification commit a57d447e63bebdc9a231208b57368e62c59ecd80",
+    "S01 3/3 strict signed at 909eed71badcf5ae4073b6e96248e6af02696f22"
   ],
   "n01": {
     "receipt": "session02-turn01-n01-closure.json",
@@ -50,7 +51,7 @@
     "receipt": "session02-turn01-n02-closure.json@193810744c80ea0c7c92a603df4d90a2a07699ec"
   },
   "s01": {
-    "status": "HOLD_PENDING_TAIL",
+    "status": "STRICT_SIGNED",
     "prior": {
       "sixRiskArtifacts": [
         15997610085,
@@ -77,8 +78,59 @@
       "hold": "test selector btn-view-3d hidden inside tools menu; no product failure established"
     },
     "tail": {
-      "commit": "e1bd1eb634a01e806769ab8906f4a58e0c8be3b2",
-      "status": "workflow triggered, result pending"
+      "redRun": 47684292935,
+      "redArtifact": 16002710187,
+      "greenRun": 47685330355,
+      "greenArtifact": 16002552247,
+      "verifiedFrames": 15
+    },
+    "receipt": "session02-turn01-s01-closure.json@ca23605a2700395e607528378cd5e4e77edab481",
+    "phone": {
+      "redRun": 47685714315,
+      "redArtifact": 16002842845,
+      "greenRun": 47686285505,
+      "greenArtifact": 16003301595,
+      "verifiedFrames": 27,
+      "tests": "17/17"
     }
+  },
+  "p03": {
+    "status": "HOLD_VISUAL_AND_OFFLINE_GRID",
+    "controls": {
+      "run": 47685959267,
+      "r01": {
+        "artifact": 16002773441,
+        "verifiedFrames": 38,
+        "rows": "3/3 and 2 Story records"
+      },
+      "c02": {
+        "artifact": 16001849875,
+        "verifiedFrames": 48,
+        "rows": "3/4 and 2 Story records"
+      }
+    },
+    "c02Grid": {
+      "run": 47686471236,
+      "artifact": 16002952259,
+      "tests": "19/19",
+      "verifiedFrames": 14,
+      "conclusion": "success",
+      "product": "970fce423f0e134f4394918ef2f6603b17010c10",
+      "distSha256": "a5f59b5cf058085b8dc8af5f2eaa6d907957daf54bd0abb784b78dbc716ba82f"
+    },
+    "pending": [
+      {
+        "run": 47687175110,
+        "commit": "5b26af37634ceab9ecf271815c9c57d146400815",
+        "scope": "R01 portrait direct/story glyphs and exact C02 offline input grids",
+        "status": "in_progress"
+      },
+      {
+        "run": 47687329878,
+        "commit": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+        "scope": "C02 portrait direct/story formula and glyphs",
+        "status": "in_progress"
+      }
+    ]
   }
 }
