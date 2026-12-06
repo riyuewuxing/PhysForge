@@ -1040,10 +1040,10 @@ export const SingleFileApp: React.FC = () => {
       </header>
 
       <main data-layout={tabletPortrait?'tablet-portrait':compactLayout?'compact':'side'} className={`relative flex-1 flex min-h-0 overflow-hidden ${tabletPortrait?'flex-col':''}`}>
-        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait?'min-h-0':''}`}>
+        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||capacitorSlice?'min-h-0':''} ${capacitorSlice?'overflow-y-auto':''}`}>
           <div
             ref={stageBoxRef}
-            className="relative flex-1 min-h-[220px] rounded-xl overflow-hidden border"
+            className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className="block w-full h-full" />
