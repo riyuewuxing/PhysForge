@@ -2,7 +2,7 @@ name: V4 final chat01 E10 final native Story ink
 on:
   push:
     branches: ['cloud/v4-final-chat01']
-    paths: ['.github/workflows/v4-final-chat01-e10-r4-r4.yml']
+    paths: ['.github/workflows/v4-final-chat01-e10-r4.yml']
 permissions:
   contents: read
   actions: read
