@@ -267,6 +267,15 @@ function verifyNuclearPaint(frame,d){
     assert.ok(matches.length>0,'missing native N03 glyph '+pattern);
     for(const q of matches){assert.ok(q.size>=Math.round(base*mark)&&q.factor===1,'native N03 glyph reduced '+JSON.stringify({q,base,mark}));labels.push(q)}
   }
+  if(mode==='cloud-chamber-recoil'&&labels.some(q=>/^数值拟合 R₁\/R₂/.test(q.text))){
+    const ratio=labels.find(q=>/^数值拟合 R₁\/R₂/.test(q.text));
+    if(!ratio.text.includes('（同一比例，轨迹截段）')){
+      const note=all.filter(q=>q.text==='（同一比例，轨迹截段）');
+      assert.equal(note.length,1,'wrapped radius note lost');
+      assert.ok(note[0].size>=Math.round(14*mark)&&note[0].factor===1,'wrapped radius note reduced');
+      labels.push(note[0]);
+    }
+  }
   if(mode==='half-life-mc'){
     const ticks=all.filter(q=>/^\d+(?:\.\d+)?$/.test(q.text)&&q.size>=Math.round(12*mark));
     assert.ok(ticks.length>=6,'six native axis labels missing');labels.push(...ticks);

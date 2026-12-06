@@ -296,8 +296,15 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
 
       labels.push(
         { id: 'cloud-chamber-summary', ...m.toScreen(-0.1, 1.55), text: `${params.decayKind === 'alpha' ? 'α 二体理想化' : 'β⁻ 端点理想化'} | Q = ${state.recoil.qValueMev.toFixed(3)} MeV`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 },
-        { id: 'cloud-chamber-radius', ...m.toScreen(-0.1, 1.32), text: state.recoil.radiusRatioMeasured === undefined ? '无有限圆半径／无法拟合' : `数值拟合 R₁/R₂ = ${state.recoil.radiusRatioMeasured.toFixed(6)}（同一比例，轨迹截段）`, color: ink, font: `${bodyPx}px ui-sans-serif, system-ui`, height: bodyPx + 6 }
       );
+      const radiusText = state.recoil.radiusRatioMeasured === undefined ? '无有限圆半径／无法拟合' : `数值拟合 R₁/R₂ = ${state.recoil.radiusRatioMeasured.toFixed(6)}`;
+      const radiusNote = state.recoil.radiusRatioMeasured === undefined ? '' : '（同一比例，轨迹截段）';
+      const radiusFont = `${bodyPx}px ui-sans-serif, system-ui`;
+      ctx.font = radiusFont;
+      const radiusAnchor = m.toScreen(-0.1, 1.32);
+      const wrapRadius = radiusNote !== '' && ctx.measureText(radiusText + radiusNote).width + 28 > viewport.width;
+      labels.push({id:'cloud-chamber-radius', ...radiusAnchor, text:wrapRadius ? radiusText : radiusText + radiusNote, color:ink,font:radiusFont,height:bodyPx+6});
+      if(wrapRadius) labels.push({id:'cloud-chamber-radius-note',x:radiusAnchor.x,y:radiusAnchor.y-bodyPx-12,text:radiusNote,color:ink,font:radiusFont,height:bodyPx+6});
       resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
       ctx.restore();
       return;
@@ -363,11 +370,14 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
       for(const tick of plot.ticksX){const a=m.toScreen(tick.x,-.9),b=m.toScreen(tick.x,-.95),p=m.toScreen(tick.x,-1.1);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='center';ctx.fillText(tick.text,p.x,p.y);}
       for(const tick of plot.ticksY){const a=m.toScreen(.1,tick.y),b=m.toScreen(.15,tick.y),p=m.toScreen(.06,tick.y);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.textAlign='right';ctx.fillText(tick.text,p.x,p.y+4*mark);}
       const yl=m.toScreen(.15,1.04),xl=m.toScreen(2.1,-1.3);ctx.textAlign='center';ctx.fillText('N/N₀',yl.x,yl.y);ctx.textAlign='right';ctx.fillText('t / s',xl.x,xl.y);
-      labels.push({id:'half-life-grid-legend',...m.toScreen(-1.05,1.16),text:'绿：未衰变 · 灰：已衰变',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
+      const gridLegendAnchor=m.toScreen(-1.05,1.16);
+      // Keep the unscaled grid legend clear of the anchored ordinate label.
+      const yAxisObstacle={x:yl.x,y:yl.y-tickPx*.35,width:ctx.measureText('N/N₀').width+8,height:tickPx+8};
+      labels.push({id:'half-life-grid-legend',...gridLegendAnchor,text:'绿：未衰变 · 灰：已衰变',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
       labels.push({id:'half-life-legend',...m.toScreen(1.15,1.16),text:'样本 / 理论（虚线）',font:`${smallPx}px ui-sans-serif, system-ui`,color:muted,height:smallPx+6});
 
       labels.push({ id: 'half-life-summary', ...m.toScreen(.12, 1.56), text: `N(t) = ${state.remainingCount}/${n} · t/T₁/₂ = ${(state.t / state.halfLifeS).toFixed(2)}`, color: ink, font: `bold ${titlePx}px ui-sans-serif, system-ui`, height: titlePx + 6 });
-      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, hostObstacles);
+      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, [...hostObstacles,yAxisObstacle]);
       ctx.restore();
       return;
     }
