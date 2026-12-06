@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
 import { electrostaticPresets } from './presets.js';
 import { pointChargePotentialProfile } from './potentialProfile.js';
 import {
@@ -537,7 +537,10 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
 
     if (activeLayers.has('profileCurve') && params.mode === 'dipole-point-charges') {
       // World-anchored inset respects pan/zoom; plot an honest range, not a clipped curve.
-      const a=m.toScreen(-3.1,2.15),u=m.len(1.8)/200;
+      // Only the isolated E01 host supplies a measured independent graph
+      // rail. Keep Web's world-anchored legacy inset and its manual camera.
+      const offlineRail=(viewport as Viewport & {electroProfileRail?:{x:number;y:number;scale:number}}).electroProfileRail;
+      const a=m.toScreen(-3.1,2.15),u=offlineRail?.scale??m.len(1.8)/200;
       // The standalone host can put the world-anchored top slightly outside
       // the backing Canvas. Move only that inset, not its scale or samples.
       const halfBorder = u / 2;
@@ -554,7 +557,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const rightInsetX=viewport.width-200*u-margin;
       let profileLeft=compactStory&&crossing&&rightInsetX>home.x+20?rightInsetX:a.x;
       let placedTop=profileTop;
-      if (isEqualStockPair(params)) {
+      if (!offlineRail && isEqualStockPair(params)) {
         const route=activeLayers.has('particle')?equalTeachingPath(params).map(p=>m.toScreen(p.x,p.y)):[];
         // Reserve a stable inset rail using initial geometry, not the moving
         // particle. Keep it inside the backing Canvas in every host.
@@ -577,6 +580,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         const candidate=candidates.find(([x,y])=>safe(x!,y!));
         if(candidate){profileLeft=candidate[0]!;placedTop=candidate[1]!;}
       }
+      if(offlineRail){profileLeft=offlineRail.x;placedTop=offlineRail.y;}
       if (captionObstacles) avoid(profileLeft,placedTop,profileLeft+200*u,placedTop+114*u,3);
       ctx.save();ctx.translate(profileLeft,placedTop);ctx.scale(u,u);
       const samples=profile.samples;
