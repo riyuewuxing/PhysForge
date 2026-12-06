@@ -6,6 +6,16 @@ export const ATOMIC_BOUNDS={minX:-2.58,minY:-4.55,maxX:2.42,maxY:3.5};
 // Separate scattering bounds leave space for the legend above the reference
 // circle and tick labels on the opposite side of the interactive rail.
 export const RUTHERFORD_BOUNDS={minX:-2.80,minY:-1.60,maxX:2.55,maxY:1.95};
+/** Portrait scatter stage: a dedicated physical drawing lane and a
+ * fixed, ordered two-column data ledger. The engine and world marks are unchanged. */
+export function rutherfordPortrait(width:number,height:number){return width<=500&&height>=300&&height>=width*.85;}
+export const RUTHERFORD_PORTRAIT_BODY={minX:-2.65,minY:-1.40,maxX:1.05,maxY:1.40};
+export function rutherfordPortraitLayout(width:number,height:number,obstacles:readonly {x:number;y:number;width:number;height:number}[]=[]){
+  const bottom=obstacles.reduce((v,o)=>o.width>=width*.5&&o.y-o.height/2>=height*.48?Math.min(v,o.y-o.height/2-8):v,height-8);
+  const headingY=bottom-132,captionY=headingY-22;
+  return {headingY,captionY,bottom,rowY:(i:number)=>headingY+20+i*16,
+    safe:{left:36,right:width-22,top:44,bottom:captionY-19}};
+}
 export const IMPACT_RAIL_X=-160/65;
 export const PROBE_RAIL={x:.43,y:-3.55,w:1.72,min:5,max:15};
 export const atomicPoint=(r:RutherfordTrajectoryResult,p:{x:number;y:number})=>({x:-.64+1.37*p.x/r.viewRadiusFm,y:1.37*p.y/r.viewRadiusFm});
