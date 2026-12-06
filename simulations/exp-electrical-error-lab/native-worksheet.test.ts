@@ -12,7 +12,15 @@ describe('X02 native vector worksheet and compact ink',()=>{
   expect([d.width,d.height]).toEqual([960,920]);
   expect(d.primitives.slice(-2)).toMatchObject([{kind:'text',text:d.title,svgFontSize:25},{kind:'text',svgFontSize:17}]);
   const compact=electricalItems(s,p,390);
-  expect(compact.filter(i=>i.primitive.kind!=='text')).toEqual(electricalItems(s,p,1920).filter(i=>i.primitive.kind!=='text'));
+  // Compact instrument's local magnification is translated vertically;
+  // the actual main/sleeve graduations and all physical circuit/plot
+  // coordinates are not moved.
+  const physical=(i:ReturnType<typeof electricalItems>[number])=>{
+    const q=i.primitive;if(q.kind==='text')return false;
+    if(p.mode==='caliper-micrometer'&&q.kind==='line'&&q.y1>=-.5&&q.y1<=.3&&q.y2>=-.5&&q.y2<=.3)return false;
+    return true;
+  };
+  expect(compact.filter(physical)).toEqual(electricalItems(s,p,1920).filter(physical));
  });
  it('retains explicit compact instrument scope and true numeric readout',()=>{
   const p=resolvePluginParams(plugin.paramSchema,electricalErrorPresets[3]!.params),s=createInitialState(p),items=electricalItems(s,p,390);
