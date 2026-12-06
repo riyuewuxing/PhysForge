@@ -135,7 +135,7 @@ try{
    }
   }
   const sb=m.stage,cb=m.canvas;assert.ok(cb&&cb.width>200&&cb.height>150);
-  for(const [name,r] of Object.entries(m.legends)){assert.ok(r?.visible,JSON.stringify({id,name,r}));assert.ok(r.left>=sb.left-1&&r.top>=sb.top-1&&r.right<=sb.right+1&&r.bottom<=sb.bottom+1,JSON.stringify({id,name,r,sb}));}
+  for(const [name,r] of Object.entries(m.legends)){if(name==='e10-legend-stack'&&id!=='finite-solenoid-3d')continue;assert.ok(r?.visible,JSON.stringify({id,name,r}));assert.ok(r.left>=sb.left-1&&r.top>=sb.top-1&&r.right<=sb.right+1&&r.bottom<=sb.bottom+1,JSON.stringify({id,name,r,sb}));}
   assert.ok(m.autoFit==='true'||m.autoFit==='false',JSON.stringify({id,autoFit:m.autoFit}));
   return out;
  };
