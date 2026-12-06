@@ -966,7 +966,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
-    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nuclear-recoil-decay','modern-rutherford-bohr','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
+    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nuclear-recoil-decay','modern-rutherford-bohr','stse-tokamak-magnetic-mirror','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
     const readMeasuredObstacles=():LaneObstacle[]=>{
       const cur=latestRef.current,box=canvas.getBoundingClientRect();
       const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
@@ -1223,7 +1223,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const cur=latestRef.current,vp=viewportRef.current;
       const key=b1FitKey(vp),fresh=key!==b1FitKeyRef.current;
       b1FitKeyRef.current=key;
-      const safe=fusionModel.fusionSafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
+      const safe=fusionModel.fusionLessonSafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
       if(fresh||!fusionModel.fusionScreenFits(fusionModel.fusionFlatScreenBounds(fusionPoints,vp),safe)){
         const next=fusionModel.fitFusionFlatViewport(fusionPoints,vp,safe);
         cameraRef.current=next;viewportRef.current=next;
@@ -3317,7 +3317,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             Number(pm.sourceSpeedRatio) >= 1 && stockDopplerBeat(pm) !== null && readDisplayedLayers().has('probeParticle');
           const halfLifeControl=p.meta.id==='modern-nuclear-recoil-decay'&&h.id==='half-life-slider';
           const deviceFieldHandle=p.meta.id==='stse-em-devices-suite'&&(h.id==='device-b-field'||h.id==='device-e-field');
-          const labelOutsideLeft = (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
+          const compactFusionHandle=p.meta.id==='stse-tokamak-magnetic-mirror'&&vp.width<=500&&latestRef.current.presentationMode;
+          const labelOutsideLeft = compactFusionHandle || (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
@@ -3383,7 +3384,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const lengthCaption=turntableLengthLabel?turntableLengthCaption(sPos.x,sPos.y,vp.width,vp.height,textWidth,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):null;
             const labelX = dampedAngleInk
               ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
-              : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x+10)) :
+              : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,compactFusionHandle?sPos.x-textWidth-10:sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
               labelOutsideLeft ? Math.max(6, sPos.x - (halfLifeControl||deviceFieldHandle?10*hm:10) - textWidth) : sPos.x + 10*hm;
             const labelY = lengthCaption?lengthCaption.y:inductionForceReadout
@@ -3585,6 +3586,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.s01ScreenBounds=JSON.stringify(fusionModel.fusionFlatScreenBounds(fusionPoints,viewportRef.current));
       canvas.dataset.s01AutoFit=String(fusionAutomatic);
       canvas.dataset.s01Time=String(frame.t);
+      const f=drawState as TokamakMirrorState;
+      canvas.dataset.s01Rendered=JSON.stringify({t:f.t,position:f.position,velocity:f.velocity,bField:f.bField,escaped:f.escaped,reflectionCount:f.reflectionCount,escapeEvent:f.escapeEvent,lastReflection:f.lastReflection,trailLength:f.trail.length,muDev:f.maxMuRelDev,vParallel:(f.velocity.x*f.bField.x+f.velocity.y*f.bField.y+f.velocity.z*f.bField.z)/Math.max(1e-12,Math.hypot(f.bField.x,f.bField.y,f.bField.z)),mode:pm.mode});
     }
     if(p.meta.id==='builder-composite-em-field'&&frame){
       const v=viewportRef.current;
