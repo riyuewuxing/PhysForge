@@ -437,12 +437,8 @@
     "hold": "R03 lorentz-twin formula overflow 260px vs 218px; fix b8f3b4a39ca991f88fb142fd519ea53de991b06c pending focused rerun."
   },
   "latestQueue": {
-    "nativeAttachedLabels": {
-      "source": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
-      "run": 47679693241,
-      "status": "in_progress",
-      "scope": "Remaining native attached labels for C01/R01/R02/S02/S03; SDK opt-in arrow/block font, C01 footer, civilian-only resolver guard. Must recheck actual overlap; old defaults guarded."
-    }
+    "pendingKnownRuns": [],
+    "lastCompletedRun": 47680254131
   },
   "strict": {
     "signed": 0,
@@ -795,5 +791,36 @@
       }
     ],
     "verified": "6 evidence ZIP CRC/digest, 114 report member SHA, 19 initial+19 late captures, all issues arrays empty. Combined with prior C02/R03 evidence, 26/26 native glyph/size gates; still not full visual signoff."
+  },
+  "clockGate": {
+    "source": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+    "run": 47680254131,
+    "artifact": 16000866765,
+    "zipSha256": "991d6f208548f51f8623cbf3d19b41437525cb930f85439fb00cd88304739737",
+    "distTree": "3c394adfcd2490d1059a6383eba0e034de7789ef207bc85cc512beefb28d3dae",
+    "jobs": "1/1",
+    "rows": "12/12 PASS_SCOPED",
+    "staticDisabled": 11,
+    "rutherford": {
+      "actualStepsSeconds": [
+        0.016666666666666666,
+        0.03333333333333333
+      ],
+      "pausedStable": true,
+      "reset": true
+    },
+    "crc": "PASS",
+    "pngSha": "13/13",
+    "pageErrors": 0,
+    "externalRequests": 0
+  },
+  "sessionClosure": {
+    "status": "CLOSED_FOR_USER_REQUESTED_HANDOFF",
+    "oldWorkPackageLabel": "T03",
+    "actualSessionTurn": "user-corrected Turn 5; not a count of fixed task packages",
+    "nextSession": "Turn 1",
+    "strict": 0,
+    "assigned": 41,
+    "note": "Receipt name is historical; do not use it as a session Turn counter."
   }
 }
