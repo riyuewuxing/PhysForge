@@ -1,0 +1,131 @@
+name: V4 C011 T03 Native Rebind
+on:
+  push:
+    branches: ['cloud/v4-c011-t03-native-rebind']
+    paths: ['.github/workflows/v4-c011-t03-native-rebind.yml', 'scripts/v4-c011-t03-q03-offline-rebind.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  q03-offline:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PHYSFORGE_PRODUCT_SHA: 8804c556d97c3d77b1fd87bc82bf289b094ddb3a
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          cp scripts/v4-c011-t03-q03-offline-rebind.mjs /tmp/q03-offline-rebind.mjs
+          git checkout --detach 8804c556d97c3d77b1fd87bc82bf289b094ddb3a
+          cp /tmp/q03-offline-rebind.mjs scripts/v4-c011-t03-q03-offline-rebind.mjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: q04-final-evidence-7e4c8c65225a481527911475710ef00a110e9cc0
+          repository: riyuewuxing/PhysForge
+          run-id: 47618649186
+          github-token: ${{ github.token }}
+          path: artifacts/prior-q03
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/v4-c011-t03-q03-offline-rebind.mjs
+          node scripts/v4-c011-t03-q03-offline-rebind.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c011-t03-q03-offline-rebind
+          path: artifacts/q03/export-offline/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        model: [phone, story, half, direct-390x844, direct-3840x2160]
+    env:
+      PHYSFORGE_PRODUCT_SHA: 8804c556d97c3d77b1fd87bc82bf289b094ddb3a
+      MODEL: ${{ matrix.model }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8804c556d97c3d77b1fd87bc82bf289b094ddb3a
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: c011-t03-s02-uhd-ink-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47619140854
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Actual preset inventory, theme, DPR, fullscreen and rendered time
+        run: |
+          if [[ "$MODEL" = compact || "$MODEL" = phone || "$MODEL" = projector ]]; then
+            node scripts/requalification-c010-t04-n03-motion.mjs "$MODEL"
+          elif [[ "$MODEL" == direct-* ]]; then
+            node scripts/ui-reference-gemini-integrated-audit.mjs --tag="$MODEL" --models=N03 --all-presets --vp="${MODEL#direct-}"
+          elif [[ "$MODEL" == pointer-* ]]; then
+            node scripts/requalification-c010-t04-n03-pointer.mjs "${MODEL#pointer-}"
+          else
+            node scripts/requalification-c010-t04-n03-late-svg.mjs "$MODEL"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c011-t03-n03-rebind-${{ matrix.model }}
+          path: |
+            artifacts/c010-t04-n03-motion/
+            artifacts/c010-t04-n03-pointer/
+            artifacts/c010-t04-n03-native/
+            artifacts/ui-reference-gemini-model-audit/
+            artifacts/ui-reference-measured-mechanics/
+            artifacts/requalification-m04-classroom-boundaries/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 14
