@@ -1095,6 +1095,26 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
       }
     }
+    // F02 generated reset-pause beats have no authored pose. Their docked
+    // portrait canvas changes size after Story selection; fit the actual lane
+    // rather than reusing the previous landscape/default camera.
+    const thermalDeck=p.meta.id==='thermo-cycles-kinetic-md'?requestedStoryDeckRef.current:undefined;
+    const thermalBeat=thermalDeck&&thermalDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const thermalStockPhone=Boolean(thermalDeck?.id==='thermo-cycles-kinetic-md:presets'&&thermalBeat&&
+      p.presets.some(preset=>preset.id===thermalBeat.id)&&thermalBeat.simAction==='reset-pause'&&!thermalBeat.camera&&
+      latestRef.current.presentationMode&&viewportRef.current.width<=500&&
+      !userTransformedViewRef.current&&!showThreeRef.current&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current);
+    if(thermalStockPhone&&drawState!==null){
+      const v=viewportRef.current;
+      const key=JSON.stringify(['F02-stock-phone',thermalBeat?.id,pm.mode,v.width,v.height,latestRef.current.resetNonce]);
+      if(key!==workbenchFitKeyRef.current){
+        const initial={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
+        const fit=fitPresentationDiagram(p.meta.id,pm,initial);
+        if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;
+          baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
+      }
+    }
     const workbenchAutomatic=['builder-circuit-mna','builder-optics-ray'].includes(p.meta.id)&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(workbenchAutomatic&&drawState!==null){
