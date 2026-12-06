@@ -1,0 +1,83 @@
+{
+  "session": "014",
+  "turn": 1,
+  "status": "IN_PROGRESS_SCOPED_CONTINUOUS_VERIFIED",
+  "date": "2026-12-06",
+  "verifiedProduct": "e8d263462f1a0d53968bdf4478dd15d9f439b492",
+  "strict": {
+    "pass": 155,
+    "total": 258,
+    "pending": 103,
+    "excluded": 1,
+    "delta": 0
+  },
+  "q02Continuous": {
+    "source": "aa046d59c1ff99ca23291511da517fdd8e8a5dd7",
+    "run": 47640720398,
+    "jobs": "2/2 success",
+    "buildRun": 47639410885,
+    "distArtifact": 15983397122,
+    "distSha256": "719df456e18506e703c7defad9817d4dfe2e68ad517479b7f0a1775790c6988b",
+    "presets": 15,
+    "viewportCases": 30,
+    "motionSamples": 1252,
+    "images": 120,
+    "crc": "both ZIPs verified",
+    "sha256": "120/120 report image hashes and two ZIP digests match",
+    "errors": 0,
+    "external": 0,
+    "artifacts": [
+      {
+        "mode": "desktop",
+        "id": 15984255760,
+        "sha256": "dfb59e535b4b71b22b6073d388a2974bd86151a1b7b5e0044fc9a6a6f25a4bd5",
+        "samples": 626
+      },
+      {
+        "mode": "phone",
+        "id": 15984360412,
+        "sha256": "318a6e479881ab1d4ffa58a920c49ebf4f8066980d771a4bbfcdba9b7d153715",
+        "samples": 626
+      }
+    ],
+    "independentPhysicalResidualMax": {
+      "fallFaradayV": 0,
+      "fallEnergyJ": 8.758969993749588e-9,
+      "fallForceN": 0,
+      "rotorEmfV": 0,
+      "rotorPowerW": 0,
+      "rotorWorkHeatJ": 0,
+      "rotorTorquePowerW": 0,
+      "vortexFieldVm": 2.220446049250313e-16,
+      "vortexKineticSpecificJkg": 2.7755575615628914e-17,
+      "vortexWorkEnergyJkg": 2.3994073394817406e-10,
+      "dampingEnergyJkg": 1.2163314799806813e-10,
+      "neutralLineM": 1.5631940186722204e-13
+    },
+    "limitations": "Uninterrupted playback with discrete real Canvas observations; not every encoded frame, not strict B or complete A-G. Late neutral trail crosses caption glyphs and rotor length/load captions touch apparatus in original PNG review."
+  },
+  "repairs": [
+    {
+      "model": "E06",
+      "branch": "cloud/v4-c014-t01-e06-trail-labels",
+      "candidate": "56cf154ddd21165d5545f58292a6bbfea9cf48bf",
+      "productCommit": "ab57cf3058ed9feadee1f584d3f806f019b0ba31",
+      "run": 47642091040,
+      "status": "build success, browser jobs in progress at checkpoint",
+      "scope": "Neutral moving follow readout ahead of trail; actual trail-segment/glyph rectangle intersection assertions; other seven E06 stock cases regression."
+    },
+    {
+      "model": "E05",
+      "branch": "cloud/v4-c014-t01-e05-rotor-labels",
+      "candidate": "ee5a44fcae9c0208f8d193153af3497ca3b231a2",
+      "productCommit": "8138ab1102d8ff6483633c5442512769f68307e5",
+      "run": 47642259668,
+      "status": "in progress at checkpoint",
+      "scope": "Two scalar header rows outside physical rotor and load; actual circle/glyph clearance, preserve full numeric readouts, both themes."
+    }
+  ],
+  "next": "Check both existing public runs to terminal state, independently verify ZIP/image hashes and actual screenshots, repair only observed failure. Integrate two model-local patches on common product base after both verified, then remaining Q01/Q02 A-G closure, without repeating equivalent coverage.",
+  "parallel": "Six Luna previously confirmed STOPPED; no redelegation; actual local processes not observed.",
+  "safety": "Only public PhysForge standard Actions, no user device, no private Actions, main/deploy untouched.",
+  "effectiveTime": "not sampled; do not estimate"
+}
