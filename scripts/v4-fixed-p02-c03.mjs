@@ -116,7 +116,7 @@ function verifyMobileCaptions(result,expected,label){
     const all=labels.map(x=>x.text).join(' | ');
     for(const x of ['⟨H离散⟩=','势场外缘','占据概率，非即时 R/T','波包有动量展宽'])assert.ok(all.includes(x),label+' lost semantic value '+x);
   }else{
-    const heads=['理想折返','留守（实线）','β=','留守 cτ=','瞬时反向','O(0,0)','每段惯性运动长度/时间单位相同','两条世界线比较的是相同出发/重逢事件'];
+    const heads=['理想折返','E=(', '类时 · s²=','光锥斜率 ±1','留守（实线）','β=','留守 cτ=','瞬时反向','O(0,0)','每段惯性运动长度/时间单位相同','两条世界线比较的是相同出发/重逢事件'];
     noOverlap(labels,heads,label+' Minkowski');
     const all=labels.map(x=>x.text).join(' | ');
     for(const x of ['x 与 ct 等比例','s²=','光锥斜率 ±1','跨系误差','相同出发/重逢事件'])assert.ok(all.includes(x),label+' missing concept '+x);

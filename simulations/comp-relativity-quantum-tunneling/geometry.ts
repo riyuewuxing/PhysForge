@@ -15,7 +15,7 @@ export function relativityBounds(p:Params,v?:Pick<Viewport,'width'>):DiagramIR['
   if(compactViewport(v)){
     return p.mode==='tdse-tunneling'
       ?{minX:-5.4,minY:-6.70,maxX:4.1,maxY:2.95}
-      :{minX:-4.75,minY:-8.95,maxX:.65,maxY:2.95};
+      :{minX:-5.18,minY:-11.0,maxX:.98,maxY:3.25};
   }
   return p.mode==='tdse-tunneling'?{minX:-4.4,minY:-2.65,maxX:4.1,maxY:2.66}:{minX:-4.55,minY:-2.66,maxX:4.55,maxY:2.66};
 }
@@ -101,8 +101,8 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
     const lor=solveLorentzInterval(p.lorentzBeta,p.eventX,p.eventCt),beta=Math.max(-.98,Math.min(.98,p.lorentzBeta));
     const E=pt(p.eventX,p.eventCt),O=sx(0,0),T=pt(p.eventX,p.eventCt);
     const s2=lor.s2,causal=Math.abs(s2)<1e-10?'类光':s2>0?'类时':'类空';
-    text(X0,2.46,'闵可夫斯基图 · x 与 ct 等比例');
-    if(compact)text(X0,-3.15,'理想折返 · 同出发与重逢事件');
+    text(X0,compact?2.80:2.46,'闵可夫斯基图 · x 与 ct 等比例');
+    if(compact)text(X0,2.24,'理想折返 · 同出发与重逢事件');
     else text(2.44,2.46,'理想折返 · 同出发与重逢事件');
     add({kind:'rect',x:X0-L*SR_SCALE,y:-L*SR_SCALE,width:2*L*SR_SCALE,height:2*L*SR_SCALE},'muted');
     line(sx(-L,-L),sx(L,L),'warm',true);line(sx(-L,L),sx(L,-L),'warm',true);
@@ -134,25 +134,25 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
     line(sx(E.x,0),sx(E.x,E.y),'muted',true);line(sx(0,E.y),sx(E.x,E.y),'muted',true);
     dot(O,.028,'ink');dot(sx(E.x,E.y),.055,'green');text(X0+E.x*SR_SCALE-.10,E.y*SR_SCALE+.11,'E','green','end');
     text(X0,compact?-2.22:-2.17,'E=('+fmt(T.x)+', '+fmt(T.y)+')  →  E′=('+fmt(lor.xPrime)+', '+fmt(lor.ctPrime)+')','ink');
-    text(X0,compact?-2.52:-2.36,causal+' · s²='+fmt(s2)+' · 跨系误差 '+lor.err.toExponential(2),'green');
-    text(X0,compact?-2.82:-2.53,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
+    text(X0,compact?-2.76:-2.36,causal+' · s²='+fmt(s2)+' · 跨系误差 '+lor.err.toExponential(2),'green');
+    text(X0,compact?-3.30:-2.53,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
     // Proper-time comparison on an explicitly joined two-leg path, c=1 units.
-    const C=compact?X0:2.44,B=compact?-7.3:-1.47,tx=(x:number,ct:number)=>pt(C+SR_SCALE*x,B+SR_SCALE*ct);
+    const C=compact?X0:2.44,B=compact?-8.85:-1.47,tx=(x:number,ct:number)=>pt(C+SR_SCALE*x,B+SR_SCALE*ct);
     arrow(tx(-5.8,0),tx(5.8,0),'muted');arrow(tx(0,0),tx(0,11.3),'muted');
     text(C+5.8*SR_SCALE,B+.17,'x','muted','end');text(C+.12,B+11.3*SR_SCALE,'ct','muted','start');
     const start=tx(0,0),turn=tx(5*beta,5),end=tx(0,10);
     line(start,end,'green');path([start,turn,end],'main',true);
     dot(start,.042,'ink');dot(end,.042,'ink');dot(turn,.047,'main');
-    text(start.x-.08,start.y-.14,'O','ink','end');text(end.x+.10,end.y+.10,'B','ink','start');
+    text(start.x-.08,compact?start.y+.12:start.y-.14,'O','ink','end');text(end.x+.10,end.y+.10,'B','ink','start');
     text(turn.x+(beta>=0?.10:-.10),turn.y+.08,'A（折返）','main',beta>=0?'start':'end');
     if(compact){
-      text(C,-3.48,'留守（实线） 远行（虚线）','ink');
-      text(C,-3.77,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
-      text(C,-4.06,'留守 cτ='+fmt(s.twinStayProperTime,3)+' · 远行 cτ='+fmt(s.twinTravelerProperTime,3),'green');
-      text(C,-4.35,'瞬时反向，忽略加速段；c=1 约化单位','muted');
-      text(C,B-.46,'O(0,0) · A('+fmt(5*beta,2)+',5) · B(0,10)','ink');
-      text(C,B-.77,'每段惯性运动长度/时间单位相同','muted');
-      text(C,B-1.08,'两条世界线比较的是相同出发/重逢事件','muted');
+      text(C,-3.84,'留守（实线） 远行（虚线）','ink');
+      text(C,-4.38,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
+      text(C,-4.92,'留守 cτ='+fmt(s.twinStayProperTime,3)+' · 远行 cτ='+fmt(s.twinTravelerProperTime,3),'green');
+      text(C,-5.46,'瞬时反向，忽略加速段；c=1 约化单位','muted');
+      text(C,B-.50,'O(0,0) · A('+fmt(5*beta,2)+',5) · B(0,10)','ink');
+      text(C,B-1.05,'每段惯性运动长度/时间单位相同','muted');
+      text(C,B-1.60,'两条世界线比较的是相同出发/重逢事件','muted');
     }else{
       text(C,1.98,'留守（实线） 远行（虚线）','ink');
       text(C,1.78,'β='+fmt(beta,2)+' · γ='+fmt(lor.gamma,4));
