@@ -26,7 +26,11 @@ function getPreset(idx: number): PhotoelectricComptonParams {
 describe('modern-photoelectric-compton physics invariants (N01)', () => {
   it('keeps the two photoelectric graph captions on separate responsive rows', () => {
     const p=getPreset(0),s=createInitialState(p),marks=quantumGeometry(s,p).marks;
-    const caption=(text:string)=>marks.find(({primitive})=>primitive.kind==='text'&&primitive.text===text)!.primitive;
+    const caption=(text:string)=>{
+      const primitive=marks.find(({primitive})=>primitive.kind==='text'&&primitive.text===text)?.primitive;
+      if(primitive?.kind!=='text')throw Error('missing physical graph caption: '+text);
+      return primitive;
+    };
     const topCaption=caption('U_AK（V） · 实点为当前值');
     const lowerTitle=caption('最大初动能–频率（纵轴 eV）');
     for(const [width,height,dpr] of [[342,756,2],[972,509,1],[1822,963,1]] as const){

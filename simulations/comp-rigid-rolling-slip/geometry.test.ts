@@ -1,3 +1,4 @@
+import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { compRigidRollingSlipPlugin } from './plugin.js';
 import { rigidRollingPresets } from './presets.js';
@@ -9,7 +10,7 @@ const coeffs = { 'solid-sphere': 0.4, 'solid-cylinder': 0.5, 'hollow-sphere': 2 
 
 describe('C01 race presentation geometry', () => {
   it('keeps one equal schematic body scale while making the four bodies legible', () => {
-    const p = race.params;
+    const p = resolvePluginParams(compRigidRollingSlipPlugin.paramSchema, race.params);
     const initial = createInitialState(p);
     const state = stepRigidRollingSlip(initial, p, 1.25).nextState;
     const before = JSON.stringify(state);
@@ -46,7 +47,7 @@ describe('C01 race presentation geometry', () => {
   });
 
   it('preserves equal rail lengths, common angle, and symmetric lane columns', () => {
-    const p = race.params;
+    const p = resolvePluginParams(compRigidRollingSlipPlugin.paramSchema, race.params);
     const state = createInitialState(p);
     const scene = rollingScene(state, p);
     const lengths = scene.bodies.map(body =>
@@ -66,7 +67,7 @@ describe('C01 race presentation geometry', () => {
 
 
   it('separates each lane’s name, inertia, motion, and friction glyph rows on phone canvas', () => {
-    const p = race.params;
+    const p = resolvePluginParams(compRigidRollingSlipPlugin.paramSchema, race.params);
     const state = createInitialState(p);
     const textRows = rollingItems(state, p).flatMap(({ primitive }) =>
       primitive.kind === 'text' ? [primitive] : []
@@ -89,7 +90,7 @@ describe('C01 race presentation geometry', () => {
   });
 
   it('retains the independent rigid-body race oracle and signed contact kinematics at real samples', () => {
-    const p = race.params;
+    const p = resolvePluginParams(compRigidRollingSlipPlugin.paramSchema, race.params);
     let state = createInitialState(p);
     for (const dt of [0.5, 0.75, 1.0]) state = stepRigidRollingSlip(state, p, dt).nextState;
     const scene = rollingScene(state, p);
@@ -107,7 +108,7 @@ describe('C01 race presentation geometry', () => {
   });
 
   it('opens the model-owned race composition slightly while leaving the horizontal rolling frame unchanged', () => {
-    const p = race.params;
+    const p = resolvePluginParams(compRigidRollingSlipPlugin.paramSchema, race.params);
     const oldRaceScale = (width: number, height: number) => {
       const base = Math.max(1, Math.min(width, height) * 0.24);
       const usable = width - (width >= 900 ? 300 : 0);
@@ -115,14 +116,18 @@ describe('C01 race presentation geometry', () => {
     };
     for (const [width, height] of [[390, 844], [1280, 720], [3840, 2160]] as const) {
       const view = { width, height, dpr: 1, scale: 1, offsetX: 0, offsetY: 0 };
-      const current = compRigidRollingSlipPlugin.defaultView!.scale(p, view);
+      const scale = compRigidRollingSlipPlugin.defaultView?.scale;
+      if (typeof scale !== 'function') throw Error('race camera must be a parameter-aware function');
+      const current = scale(p, view);
       expect(current).toBeGreaterThan(oldRaceScale(width, height));
       expect(current).toBeLessThanOrEqual(1.18);
       expect(current).toBeGreaterThan(0);
     }
-    const horizontal = rigidRollingPresets[0]!.params;
+    const horizontal = resolvePluginParams(compRigidRollingSlipPlugin.paramSchema, rigidRollingPresets[0]!.params);
     const view = { width: 1280, height: 720, dpr: 1, scale: 1, offsetX: 0, offsetY: 0 };
-    const horizontalScale = compRigidRollingSlipPlugin.defaultView!.scale(horizontal, view);
+    const scale = compRigidRollingSlipPlugin.defaultView?.scale;
+    if (typeof scale !== 'function') throw Error('horizontal camera must retain its parameter-aware function');
+    const horizontalScale = scale(horizontal, view);
     const base = Math.max(1, Math.min(view.width, view.height) * 0.24);
     const usable = view.width - 300;
     expect(horizontalScale).toBeCloseTo(Math.max(0.1, Math.min(1.18,

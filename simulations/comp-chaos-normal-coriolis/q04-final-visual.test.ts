@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest';
+import { resolvePluginParams } from '@physforge/sim-sdk';
+import compChaosNormalCoriolisPlugin from './plugin.js';
+import { createInitialState, type ChaosNormalCoriolisParams } from './engine.js';
+import { chaosNormalCoriolisPresets } from './presets.js';
+
+describe('Q04 C02 compact formula layout', () => {
+  it('keeps every assigned preset and preserves the double-pendulum energy terms in compact lines', () => {
+    expect(chaosNormalCoriolisPresets.map(p => p.id)).toEqual([
+      'chaos-double-pendulum',
+      'coupled-normal-modes-beat',
+      'coriolis-rotating-disk'
+    ]);
+    const preset = chaosNormalCoriolisPresets.find(p => p.id === 'chaos-double-pendulum')!;
+    const params = resolvePluginParams<ChaosNormalCoriolisParams>(compChaosNormalCoriolisPlugin.paramSchema, preset.params);
+    const state = createInitialState(params);
+    const rows = compChaosNormalCoriolisPlugin.formatFormulas!(state, params);
+    const kinetic = rows.find(row => row.id === 'dp-kinetic')!;
+    const potential = rows.find(row => row.id === 'dp-potential')!;
+
+    expect(kinetic.label).toBe('动能与耦合项');
+    expect(kinetic.latex).toContain('\\omega_i&=\\dot\\theta_i');
+    expect(kinetic.latex).toContain('M_1&=m_1+m_2');
+    expect(kinetic.latex).toContain('\\delta&=\\theta_1-\\theta_2');
+    expect(kinetic.latex).toContain('c_{12}&=\\cos\\delta');
+    expect(kinetic.latex).toContain('i&=1,2');
+    expect(kinetic.latex).toContain('u_i&=L_i\\omega_i');
+    expect(kinetic.latex).toContain('\\tfrac12M_1u_1^2');
+    expect(kinetic.latex).toContain('\\tfrac12m_2u_2^2');
+    expect(kinetic.latex).toContain('m_2u_1u_2c_{12}');
+
+    expect(potential.label).toBe('重力势能（固定支点为零）');
+    expect(potential.latex).toContain('-m_1gL_1\\cos\\theta_1');
+    expect(potential.latex).toContain('-m_2gL_1\\cos\\theta_1');
+    expect(potential.latex).toContain('-m_2gL_2\\cos\\theta_2');
+  });
+});
