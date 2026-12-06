@@ -1,4 +1,4 @@
-name: V4 Dot S02 pointer and readout R14
+name: V4 Dot S02 paired physical readout and layer R15
 on:
   push:
     branches: ['cloud/v4-final-dot-p04-recheck']
@@ -76,7 +76,7 @@ jobs:
           run-id: 47505311002
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Capture the missing native and 4K evidence
+      - name: Check matched paused layer state and analytical readout
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-r14-s02-interaction-evidence
+          name: dot-r15-s02-interaction-evidence
           path: |
             artifacts/dot-p04-isolated-build/
             artifacts/dot-r14-s02-interactions/

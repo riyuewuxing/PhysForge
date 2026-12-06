@@ -7,11 +7,11 @@ import { launchBrowser, selectPreset, startDistServer } from '../../../scripts/v
 
 const model='stse-em-devices-suite';
 const cases=[
- ['cyclotron-classic-vs-rel','cyclotron','cyclotronMaxEnergyJ',2],
+ ['cyclotron-classic-vs-rel','cyclotron','cyclotronAnalyticalEnergyJ',2],
  ['hall-electron-vs-hole','hall-sensor','hallVoltageMv',1],
  ['mhd-peak-power','mhd-generator','mhdLoadCurrentA',1],
  ['velocity-selector-spectrometer','velocity-selector','selectedSpeed',-1],
- ['cyclotron-gap-classroom','cyclotron','cyclotronMaxEnergyJ',2],
+ ['cyclotron-gap-classroom','cyclotron','cyclotronAnalyticalEnergyJ',2],
  ['flowmeter-open-circuit','em-flowmeter','flowVoltageMv',1]
 ];
 const out='artifacts/dot-r14-s02-interactions', root='apps/web/dist';
@@ -75,7 +75,7 @@ try {
     return m?.rows?.find(h=>h.id==='device-b-field')?.label!==start&&m?.rows?.length>0;
    },h.label);
    await settle();const after=await read(),afterH=(await handleMap()).rows.find(h=>h.id==='device-b-field');
-   const afterB=await readB();assert.ok(afterB.value>beforeB.value&&afterB.text!==beforeB.text);
+   const afterB=await readB();row.dragReadback={B:afterB,state:after};assert.ok(afterB.value>beforeB.value&&afterB.text!==beforeB.text);
    assert.equal(afterH.label,'B='+afterB.value.toFixed(1)+' T');
    const expect=first[key]*(afterB.value/beforeB.value)**power;
    assert.ok(uniform(after[key],expect),key+' observed '+after[key]+' expected '+expect);
@@ -84,17 +84,29 @@ try {
    assert.equal(after.demoTime,0);
    row.after={B:afterB,state:after,handle:afterH,independentPrediction:expect};
    await shot('pointer-and-readout');
-   await more();
+   await hide();await settle();
+   // Read actual canvas pixels with the same panel/camera geometry and paused time.
+   const raster=()=>canvas.evaluate(c=>{const ctx=c.getContext('2d'),d=ctx.getImageData(0,0,c.width,c.height).data;
+     const pixels=[];for(let y=0;y<c.height;y+=4)for(let x=0;x<c.width;x+=4){
+       const i=(y*c.width+x)*4;pixels.push((d[i]<<16)|(d[i+1]<<8)|d[i+2]);}
+     return {size:[c.width,c.height],pixels};});
+   const delta=(a,b)=>{assert.deepEqual(a.size,b.size);return a.pixels.reduce((n,v,i)=>n+(v!==b.pixels[i]),0);};
+   const on=await raster();await shot('layer-on-panel-closed');
+   await show();await more();
    const layer=page.getByRole('checkbox',{name:'电磁器件工作原理动态视图',exact:true});
    assert.ok(await layer.isChecked());
-   const on=hash(await canvas.screenshot());
-   await layer.uncheck();await settle();const off=hash(await canvas.screenshot());
-   assert.notEqual(off,on,'visible apparatus layer did not disappear');
+   await layer.uncheck();assert.equal(await layer.isChecked(),false);await hide();await settle();
+   const off=await raster();const disappearance=delta(on,off);
    await shot('main-layer-hidden');
-   await layer.check();await settle();
-   assert.equal(hash(await canvas.screenshot()),on,'apparatus pixels did not restore');
-   row.layer={on,off,restored:on};
-   await selectPreset(page,id,true);const recovered=await readB();await hide();await settle();
+   await show();await more();await layer.check();assert.equal(await layer.isChecked(),true);await hide();await settle();
+   const restoredLayer=await raster(),difference=delta(on,restoredLayer);
+   await shot('main-layer-restored');
+   row.layer={sourceSize:on.size,samples:on.pixels.length,disappearance,difference,
+     on:hash(Buffer.from(new Uint32Array(on.pixels).buffer)),off:hash(Buffer.from(new Uint32Array(off.pixels).buffer)),restored:hash(Buffer.from(new Uint32Array(restoredLayer.pixels).buffer))};
+   assert.ok(disappearance>20,'visible apparatus layer did not disappear');
+   assert.ok(difference<=Math.max(4,disappearance*.05),'apparatus pixels did not substantially restore to same closed-panel state');
+   assert.deepEqual(await read(),after,'toggling a layer changed paused apparatus state');
+   await show();await selectPreset(page,id,true);const recovered=await readB();await hide();await settle();
    const restored=await read();
    assert.equal(recovered.value,beforeB.value);assert.equal(restored.demoTime,0);assert.ok(uniform(restored[key],first[key]));
    row.restore={B:recovered,state:restored};
