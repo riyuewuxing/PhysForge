@@ -1,0 +1,61 @@
+name: V4 final chat01 M09 risk and native audit
+on:
+  push:
+    branches: ['cloud/v4-final-chat01']
+    paths: ['.github/workflows/v4-final-chat01-m09-risk.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [phone, compact, mid, desktop, large, uhd]
+        theme: [chalkboard, projector]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: chat01-e10-r5-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47675263484
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          PRODUCT_SHA=55419e3a097503383f784789f11e9b1ca19cbd02 node docs/final-parallel/chat01/m09-risk-audit.mjs ${{ matrix.mode }} ${{ matrix.theme }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat01-m09-${{ matrix.mode }}-${{ matrix.theme }}
+          path: artifacts/chat01-m09-${{ matrix.mode }}-${{ matrix.theme }}/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
