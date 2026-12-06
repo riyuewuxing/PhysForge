@@ -1835,7 +1835,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
         return measuredInductionPortraitLane(v.width,v.height,os);
       })():null;
-      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,capDistanceStockStory,portraitSafe?Object.values(portraitSafe).map(Math.round):null]);
+      const capTitleRect=cur.presentationMode?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+      const capTitleBottom=capTitleRect?.height?Math.ceil(capTitleRect.bottom-canvas.getBoundingClientRect().top+12):0;
+      const key=JSON.stringify([cur.resetNonce,pp.distanceMm,pp.areaRatioS,pp.sourceVoltageU0,pp.switchMode,pp.groundMode,pp.dielectricEr,pp.refDistanceMm,pp.refAreaRatioS,pp.refDielectricEr,pp.probeFracP,pp.oilDropEnabled,pp.dropChargeSteps,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,capDistanceStockStory,capTitleBottom,portraitSafe?Object.values(portraitSafe).map(Math.round):null]);
       if(capacitorSafeRef.current?.key!==key){
         const box=canvas.getBoundingClientRect();
         const panel=document.querySelector(cur.presentationMode?'[data-testid="fullscreen-formula"]':'[data-testid="right-control-panel"]')?.getBoundingClientRect();
@@ -1843,9 +1845,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const right=cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const directBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const hud=capDistanceStockStory?document.querySelector('[data-testid="story-hud"]')?.getBoundingClientRect():null;
-        const title=capDistanceStockStory?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
         const bottom=capDistanceStockStory?Math.min(directBottom,v.height-16,hud?.height?hud.top-box.top-16:v.height-16):directBottom;
-        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        const top=cur.presentationMode?Math.max(90,capTitleBottom):28;
         const safe=portraitSafe??{left:30,right,top,bottom};
         capacitorSafeRef.current={key,safe};
         ctx.save();const next=model.fitCapacitorViewport(pp,v,safe,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
