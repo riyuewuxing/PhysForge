@@ -3,7 +3,7 @@ import { anchoredDiagramTextLayout, createWorldMapper, resolvePluginParams } fro
 import { createInitialState } from './engine.js';
 import { modernPhotoelectricComptonPlugin } from './plugin.js';
 import { photoelectricComptonPresets } from './presets.js';
-import { quantumGeometry, IV_PLOT, EK_PLOT, graphX, graphY, n01TeachingMarkScale, n01TeachingLabelFontPx } from './sceneGeometry.js';
+import { quantumGeometry, IV_PLOT, EK_PLOT, graphX, graphY, n01TeachingMarkScale, n01TeachingLabelFontPx, quantumIVLabelY } from './sceneGeometry.js';
 
 describe('N01 responsive teaching-ink scale',()=>{
   it('uses canvas CSS pixels for UHD marks while preserving compact and phone font sizes',()=>{
@@ -91,4 +91,17 @@ describe('N01 physically anchored classroom labels',()=>{
       expect(text?.primitive.kind==='text'&&text.primitive.text).toContain(p2.wavelengthNm.toFixed(0)+' nm');
     }
   });
+});
+
+describe('N01 compact sampled point clearance',()=>{
+ it('preserves the graph anchors and reserves separate text rows at compact scales',()=>{
+  for(const ppm of [45,50,63,85]){
+   const a=quantumIVLabelY(IV_PLOT.y-.105,ppm),b=quantumIVLabelY(-.012,ppm),c=quantumIVLabelY(-.38,ppm);
+   expect((IV_PLOT.y-a)*ppm).toBeGreaterThanOrEqual(11.49);
+   expect((a-b)*ppm).toBeGreaterThanOrEqual(11.99);
+   expect((b-c)*ppm).toBeGreaterThanOrEqual(11.99);
+   expect(quantumIVLabelY(1.70,ppm)).toBe(1.70);
+  }
+  expect(quantumIVLabelY(IV_PLOT.y-.105,150)).toBe(IV_PLOT.y-.105);
+ });
 });
