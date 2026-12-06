@@ -93,11 +93,19 @@ try{
     last=f;
    }
    if(preset==='vortex-neutral-crossing'){assert.ok(row.motion.at(-1).follow,'late radius must exceed follow threshold');assert.notEqual(last.v.offsetX,first.v.offsetX,'following camera must move');}
-   if(first.s.mode==='wireframe-gravity-fall'){assert.notEqual(last.v.offsetY,first.v.offsetY,'late moving loop should reframe');}
+   if(first.s.mode==='wireframe-gravity-fall'){
+    if(preset==='wireframe-offgrid-flux'){
+      // With zero gravity this reference case asymptotically stops inside the zone.
+      assert.ok(Math.abs(last.s.vy)<.001&&Math.abs(last.s.centerY)<.001,'expected damped approach to rest');
+      assert.equal(last.v.offsetY,first.v.offsetY,'stationary safe frame should not drift');
+      assert.equal(last.v.scale,first.v.scale);
+    }else assert.notEqual(last.v.offsetY,first.v.offsetY,'late moving loop should reframe');
+   }
    await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();
    const classroom=await capture('late-classroom');assert.deepEqual(classroom.s,last.s);fit(classroom);
    await page.getByTestId('btn-exit-fullscreen-speech').click();await settle();assert.deepEqual((await read()).s,last.s);
-   await selectPreset(page,preset,true);await page.waitForFunction(()=>window.__q02Paint?.()?.s.t===0);await settle();assert.deepEqual((await read()).s,first.s,'preset reset restores physical state');
+   await page.getByTestId('btn-reset').click();await page.waitForFunction(()=>window.__q02Paint?.()?.s.t===0);await settle();assert.deepEqual((await read()).s,first.s,'real reset button restores physical state');
+   await capture('reset');
    row.status='PASS_SCOPED';
   }catch(e){row.errors.push(String(e.stack||e));await photo('HOLD').catch(()=>{});}
   finally{await context.close();fs.writeFileSync(out+'/report.json',JSON.stringify({source,build,mode,rows,errors,external},null,2));}
