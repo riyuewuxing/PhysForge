@@ -1,3 +1,13 @@
+## 会话簇02 Turn1 增量检查点（仍施工）
+- 已修原始 F02 六处共享 primitive 等值回归：b721d94f 将 svgFontSize 加到共享 authored geometry 而非导出独立变换。196/196实际测试通过但显式发现门禁揭露历史 E10 缺失测试文件，已增加真实六断言 34d5a447；run47683118539 全4 jobs、202/202、typecheck、build、显式发现通过。原生7初态+3真实晚态，桌面报告44成员（34PNG+10SVG），手机/桌面各13PNG，三报告70成员哈希全验；artifact16001347740/16002310603/16001592750，build16001656806、dist16001846420。两宽各12适用图层恢复、1相机和3真实拖动；非法400→450K仍非法→600K有效→原预设恢复。注意这是局部通过，非F02严格签收。
+- 人工原图审查 R2 16000484542/15999859262 手机双主题发现 C 点与37.5L刻度真实重叠，轴刻度与标题间距过小；86旧截图成员SHA验证。不能使用旧PASS掩盖。R4 93757ca8 仅调整 F02 图表显示比例、刻度行、角标和账本表头，不改变物理引擎/预设/控件轨。在线 audit 增加包含数字的实际 Canvas 测量字框两两碰撞门禁（考虑 fillText maxWidth 的横向缩放，>0.5 CSS px双向实交叠），保留旧裁切遮挡/原生/物理门禁。
+- run47683712325 R4 typecheck通过；203/209测试，六失败均新增刻度测试误写双反斜杠造成空匹配，旧202全绿。red artifact16002341134 SHA256 027e1c49aecf381932581cfcc0c4d734b8c60107d51ed60c0643863f33c52d74 已验CRC/摘要。独立 offline job 通过42/42、60PNG成员SHA全部一致，artifact16001734477 SHA256 908ea666e6f8573cc8163cfdbc20b93c336c56e0ca22c011955ff13f9749ced3、HTML摘要24098b925c62d0b9bfb2a3acd6dac7806cee9dd79480464849466dd72fbbfdd6。R5 d544ca3a 只改测试选择器为 [0-9] 和工作流，复用完全相同产品源离线证据；run47683877735 正在运行，六尺寸双主题＋控制、原生、构建待复验，勿重复离线。未签F02，34/41。
+- 已只读核实会话二最新观测 a57d447e63bebdc9a231208b57368e62c59ecd80，qualification.tsv 严格12/41、HOLD29（优先实际台账，旧 HANDOFF 的0/41为历史）。未独立交付，禁止提前集成。
+- P02差异审查：34已签5模型的各自产品至R3，模型目录自身均无后续改动；E01涉及4共享宿主文件、E10涉及3、M09涉及2、X02仅SimulationStage、N03无共享改动。核对E01→R3原始差异：共享宿主均按模型专属条件（F02 stock phone/reset-pause、M09 portrait、X02 compact instrument、E10 exact projection）隔离；SDK/renderer本线无变更。R4只触及F02目录及验收脚本。两线产品文件交集仍四宿主：App.tsx、SimulationStage.tsx、ThreeStage.tsx、SingleFileApp.tsx；会话二另改CSS、AutoFbdOverlay、SDK、export-studio/index及svgRenderer、visual-audit。未来最终SHA重核并三方合并，当前不合并。原冻结总账176/258未改。
+- 无用户设备、本地MCP、私库Actions、main、部署、强推或新代理。计时未可靠采样，未宣称实际工时。
+
+---
+
 # Chat01 会话簇02 / 实际 Turn 1（施工中，2026-12-07）
 - 新簇登记：用户授权从 8affde3c1af13a8816645c5388d4b59b8e45b8e1 接手，沿用独立分支；任务包 P01 ≠ Turn。34/41严格，F02七项 HOLD；冻结总账不变。
 - 开工实核仓库 visibility=public；会话二只读 HEAD 9dbb59a8055fef2c1b334021b350ea02d2f17ffb，交接 strict 0/41、定向物理41/41；尚未独立交付。
