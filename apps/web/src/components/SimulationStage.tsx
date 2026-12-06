@@ -986,6 +986,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       });
     };
     const actualLane=()=>measuredDiagramLane(viewportRef.current.width,viewportRef.current.height,readMeasuredObstacles());
+    const relativityLane=()=>{
+      const v=viewportRef.current,os=readMeasuredObstacles();
+      if(pm.mode==='minkowski-relativity'&&v.width<=500&&!latestRef.current.presentationMode){
+        const box=canvas.getBoundingClientRect(),tool=canvas.ownerDocument.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
+        if(tool&&tool.width>0&&tool.height>0)os.push({role:'dock',rect:{left:tool.left-box.left,right:tool.right-box.left,top:tool.top-box.top,bottom:tool.bottom-box.top}});
+        return measuredInductionPortraitLane(v.width,v.height,os);
+      }
+      return measuredDiagramLane(v.width,v.height,os);
+    };
     const q02Lane=()=>{const v=viewportRef.current;return latestRef.current.presentationMode&&v.width<=500?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();};
     // The direct tube and exact equal-charge phone workbench have finite
     // critical teaching anchors. Keep authored Story/manual and the signed
@@ -1841,7 +1850,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const model=p as unknown as RelativityStagePlugin,cur=latestRef.current,v=viewportRef.current,pp=pm as RelativityQuantumParams;
       const key=JSON.stringify([cur.resetNonce,pp.mode,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
       if(relativityFitKeyRef.current!==key){
-        const next=model.fitRelativityViewport(pp,v,actualLane());
+        const next=model.fitRelativityViewport(pp,v,relativityLane());
         if(next){relativityFitKeyRef.current=key;cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);}
       }
     }
@@ -3406,7 +3415,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const axisHandleLabel = magneticVelocityLabel || mirrorSpacingLabel;
             const turntableLengthLabel=p.meta.id==='mech-conical-turntable'&&h.id==='length';
             const lengthCaption=turntableLengthLabel?turntableLengthCaption(sPos.x,sPos.y,vp.width,vp.height,textWidth,Number(pm.pendulumLength)*getPixelsPerMeter(vp),hm):null;
-            const labelX = dampedAngleInk
+            const odeInitialLabel=p.meta.id==='builder-custom-ode-lab'&&h.id==='initial-pos';
+            const labelX = odeInitialLabel?Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+10+textWidth<=vp.width-6?sPos.x+10:sPos.x-10-textWidth)):dampedAngleInk
               ? Math.max(6,Math.min(vp.width-textWidth-6,sPos.x+angleClearance+textWidth<vp.width-6?sPos.x+angleClearance:sPos.x-angleClearance-textWidth))
               : lengthCaption?lengthCaption.x:axisHandleLabel ? Math.max(6, Math.min(vp.width-textWidth-6,compactFusionHandle?sPos.x-textWidth-10:sPos.x+10)) :
               (springCompressionLabel || launchHandleLabel) ? Math.max(6, Math.min(vp.width-textWidth-6,sPos.x-textWidth/2)) :
