@@ -4,9 +4,9 @@
   "task_id": "PF-V4-FIXED-P05-C01-20261206",
   "branch": "assist/v4-fixed-20261206-p05-c01",
   "status": "RUNNING",
-  "updated_at_utc": "2026-12-06T04:02:36Z",
+  "updated_at_utc": "2026-12-06T04:03:30Z",
   "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
-  "latest_product_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "latest_product_sha": "dad2581bc3e496c7603322a7acd5fbd2832c33f7",
   "last_evidence": [
     {
       "kind": "prior_exact_product_C01_motion_views_and_native_evidence",
@@ -23,19 +23,26 @@
       "run": 47552768463,
       "artifact_id": 15946607077,
       "status": "SOL_SHARED_HOST_HOLD"
+    },
+    {
+      "kind": "first_exact_source_public_runner",
+      "run": 47606251497,
+      "source_sha": "dad2581bc3e496c7603322a7acd5fbd2832c33f7",
+      "artifact_id": 15969302565,
+      "artifact_zip_sha256": "cdd29f01177d1d540209db1f50331dbc2b8ffd8b59857a32cb6e2d50f765517f",
+      "status": "FAIL_TARGETED_TEST_EXPECTATION"
     }
   ],
   "completed": [
     "Read pinned fixed-batch mission, AGENTS §8–11, model visual contract, execution state protocol, and old C01 rolling report.",
-    "Verified repository visibility is public; task branch existed at and matched exact authorized base 453365a4279b215a0aac2802737f8b9ba1d49522."
+    "Verified repository visibility is public; task branch existed at and matched exact authorized base 453365a4279b215a0aac2802737f8b9ba1d49522.",
+    "First exact-source public run executed the scoped test files; 25/26 tests passed and exposed one author-written test string mismatch (expected c=0.400 while fmt emits c=0.4), not a product or physics failure."
   ],
   "remaining": [
-    "Apply only model-owned rolling geometry/plugin framing and direct layout regression tests.",
-    "Run targeted physics/layout tests, Web typecheck and one exact public build.",
-    "Run only the three allowlisted C01 workbench/direct/motion/offline checks and save real public Actions evidence.",
-    "Record any shared-host title issue as Sol HOLD; do not change shared code."
+    "Correct the direct-test expected formatted string and rerun the exact-source public workflow.",
+    "If targeted tests/typecheck/build/browser pass, perform final source readback, hash the accessible artifacts, and mark this assigned package STOPPED with any shared title HOLD clearly separated."
   ],
   "all_assigned_tasks_done": false,
   "stop_reason": null,
-  "next_action": "Commit the model-local visual patch and scoped public runner; inspect the exact-source GitHub Actions run and preserve artifacts before marking STOPPED."
+  "next_action": "Rerun the fixed C01 task-specific public workflow; preserve the original failed test evidence and verify all later results."
 }

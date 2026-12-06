@@ -39,7 +39,7 @@ describe('C01 race presentation geometry', () => {
       primitive.kind === 'text' ? [primitive.text] : []
     );
     expect(labels).toContain('实心球');
-    expect(labels).toContain('c=0.400 · 选中');
+    expect(labels).toContain('c=0.4 · 选中');
     expect(labels.some(text => text.startsWith('s=') && text.includes('v='))).toBe(true);
     expect(labels.some(text => text.startsWith('a=') && text.includes('μₛ≥'))).toBe(true);
     expect(labels.some(text => text.includes('圆形图标半径仅示意'))).toBe(true);
@@ -105,4 +105,3 @@ describe('C01 race presentation geometry', () => {
       (usable - 28) / (4.8 * base), (view.height - 94) / (3.8 * base))), 12);
   });
 });
-

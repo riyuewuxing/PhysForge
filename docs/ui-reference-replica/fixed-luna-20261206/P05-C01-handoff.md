@@ -1,6 +1,6 @@
 # P05-C01 · fixed standalone rolling handoff
 
-Status: **RUNNING**. This work owns only simulations/comp-rigid-rolling-slip/geometry.ts, plugin.ts, and direct tests on branch assist/v4-fixed-20261206-p05-c01. It does not touch or visit any collision, weapon, mixed-scope, or excluded route.
+Status: **RUNNING**. First exact-source public Actions run 47606251497 failed at the newly added geometry test: 25/26 passed; the only failure was a mistaken expected string c=0.400 while the formatter correctly emits c=0.4. Failure artifact 15969302565 (ZIP SHA256 cdd29f01177d1d540209db1f50331dbc2b8ffd8b59857a32cb6e2d50f765517f) is retained. The test expectation is being corrected, and the workflow will rerun; no typecheck/build/browser result exists yet. This work owns only simulations/comp-rigid-rolling-slip/geometry.ts, plugin.ts, and direct tests on branch assist/v4-fixed-20261206-p05-c01. It does not touch or visit any collision, weapon, mixed-scope, or excluded route.
 
 - Exact source base: 453365a4279b215a0aac2802737f8b9ba1d49522.
 - Public repository visibility verified: riyuewuxing/PhysForge is public.
