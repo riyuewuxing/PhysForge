@@ -4065,7 +4065,11 @@ async function auditV3DeviceGeometry(page, origin, screenshot) {
       const middle=Number(await stage.getAttribute('data-cyclotron-energy'));
       if(!(middle>initial))throw new Error('S02 cyclotron physical energy did not increase');
       if(screenshot)await screenshot('S02_cyclotron_running');
-      await page.waitForFunction(()=>['wall','detuned','limit'].includes(document.querySelector('[data-testid="three-stage-container"]')?.getAttribute('data-cyclotron-status')??''),null,{timeout:20000});
+      // Software WebGL and concurrent public runners can take longer than the
+      // original 20s wall-clock watchdog. The independent 829-gap/energy
+      // condition below is unchanged; capture the actual terminal status.
+      try{await page.waitForFunction(()=>['wall','detuned','limit'].includes(document.querySelector('[data-testid="three-stage-container"]')?.getAttribute('data-cyclotron-status')??''),null,{timeout:60000});}
+      catch(error){throw Error('S02 classic terminal watchdog: '+JSON.stringify(await stage.evaluate(el=>({...el.dataset}))),{cause:error});}
       if(await stage.getAttribute('data-cyclotron-status')!=='wall')throw new Error('S02 classic cyclotron did not reach outer wall');
       const gaps=Number(await stage.getAttribute('data-cyclotron-gaps')),energy=Number(await stage.getAttribute('data-cyclotron-energy'));
       if(gaps!==829||Math.abs(energy/(1.602176634e-19*25000)-gaps)>1e-6)throw new Error('S02 classic cyclotron independent work/gap count mismatch: '+JSON.stringify({gaps,energy}));
