@@ -1,0 +1,67 @@
+name: P03-N01 fixed Luna local-render validation
+on:
+  push:
+    branches: ['assist/v4-fixed-20261206-p03-n01']
+    paths:
+      - '.github/workflows/fixed-luna-20261206-p03-n01.yml'
+      - 'simulations/modern-photoelectric-compton/**'
+      - 'scripts/fixed-luna-20261206/p03-n01.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  p03-n01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify public source and standard runner
+        run: |
+          node --input-type=module -e 'const r=await fetch("https://api.github.com/repos/riyuewuxing/PhysForge",{headers:{Accept:"application/vnd.github+json"}});const j=await r.json();if(!r.ok||j.private!==false||(j.visibility&&j.visibility!=="public"))throw new Error(JSON.stringify({status:r.status,private:j.private,visibility:j.visibility}));if(process.env.RUNNER_OS!=="Linux")throw new Error("Expected standard Linux GitHub runner");console.log(JSON.stringify({repository:j.full_name,private:j.private,visibility:j.visibility,runner:process.env.RUNNER_OS,ref:process.env.GITHUB_REF_NAME,sha:process.env.GITHUB_SHA}));'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Run only N01 direct and physics tests
+        run: pnpm exec vitest run simulations/modern-photoelectric-compton/classroomLabels.test.ts simulations/modern-photoelectric-compton/engine.test.ts
+      - name: Typecheck web application
+        run: pnpm --filter @physforge/web typecheck
+      - name: Download and prove exact-base public product
+        uses: actions/download-artifact@v4
+        with:
+          name: cl1-integrated-exact-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47538721018
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Install or verify runner Chromium
+        run: if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Capture exact-base workbench and direct speech
+        timeout-minutes: 12
+        env:
+          PHASE: base
+        run: node scripts/fixed-luna-20261206/p03-n01.mjs
+      - name: Build the exact P03-N01 source
+        run: pnpm --filter @physforge/web build
+      - name: Capture changed-source workbench and direct speech
+        timeout-minutes: 12
+        env:
+          PHASE: product
+        run: node scripts/fixed-luna-20261206/p03-n01.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: P03-N01-public-evidence-${{ github.sha }}
+          path: artifacts/ui-audit/p03-n01/**
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

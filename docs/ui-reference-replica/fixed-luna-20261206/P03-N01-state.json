@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "agent": "fixed-luna-P03-N01",
+  "task_id": "P03-N01",
+  "branch": "assist/v4-fixed-20261206-p03-n01",
+  "status": "RUNNING",
+  "updated_at_utc": "2026-12-06T04:04:28Z",
+  "base_sha": "453365a4279b215a0aac2802737f8b9ba1d49522",
+  "latest_product_sha": null,
+  "last_evidence": [
+    {
+      "source": "docs/ui-reference-replica/DOT_FIXED_LUNA_BATCH_01_20261206.md@f12bec3e3d9c2e734b5aa605e33096075c3e74f3",
+      "status": "read"
+    },
+    {
+      "source": "AGENTS.md §6, §8-11",
+      "status": "read"
+    },
+    {
+      "source": "docs/V4_DOT_MODEL_VISUAL_CONTRACTS.md@d7a31672cf275be81e3bcaa4b8e917daf24c25c2",
+      "status": "read"
+    },
+    {
+      "source": "docs/V4_AGENT_EXECUTION_STATUS_PROTOCOL.md@d7a31672cf275be81e3bcaa4b8e917daf24c25c2",
+      "status": "read"
+    },
+    {
+      "source": "prior N01 integrated evidence 15940284432/15941251152/15941291065 and recheck artifacts 15941415965/15941252548",
+      "status": "read"
+    },
+    {
+      "source": "public repo visibility",
+      "status": "verified-public"
+    },
+    {
+      "source": "branch HEAD",
+      "status": "verified exact base"
+    }
+  ],
+  "completed": [
+    "Mission and scope read; only N01 plugin/geometry/tests and unique task audit paths are owned.",
+    "Reviewed prior screenshots/metric data: legacy 4K workbench 18px, direct speech 16px; 1024 compact 12px; DPR2 phone 10px.",
+    "Designed a renderer-local CSS canvas density ramp with unchanged compact and phone thresholds."
+  ],
+  "remaining": [
+    "Commit N01 renderer-local scale, direct test, exact-base-vs-product browser script, branch-scoped public workflow, RUNNING state and handoff.",
+    "Run direct model tests, web typecheck, exact product web build and actual nine-stock workbench/direct-speech browser audit; inspect captured PNGs and ensure no boundary/overlap regression.",
+    "Persist real run/artifact/file SHA evidence; update STOPPED with factual holds and task completion."
+  ],
+  "all_assigned_tasks_done": false,
+  "stop_reason": null,
+  "watchdog": {
+    "runner": "public GitHub Actions ubuntu-latest",
+    "job_timeout_minutes": 30,
+    "script_step_timeout_minutes": 12,
+    "started_at_utc": "2026-12-06T04:04:28Z"
+  },
+  "next_action": "Create the single N01 source/audit commit; then follow its public run and inspect artifacts before finalizing."
+}

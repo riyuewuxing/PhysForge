@@ -1,6 +1,6 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { photoelectricComptonPresets } from './presets.js';
-import {quantumGeometry,QUANTUM_BOUNDS,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors} from './sceneGeometry.js';
+import {quantumGeometry,QUANTUM_BOUNDS,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
 import {
   checkInvariants,
@@ -85,7 +85,7 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
   exportDiagramIR:(s,p)=>({width:1080,height:780,viewBox:QUANTUM_BOUNDS,title:p.mode==='photoelectric'?'光电管电路、伏安曲线与最大初动能频率图':'康普顿动量闭合与能量账本',primitives:quantumGeometry(s,p).marks.map(m=>m.primitive)}),
   renderCanvas:(ctx,s,p,viewport,layers)=>{
     const m=createWorldMapper(viewport),paper=viewport.theme==='projector';
-    const mark=classroomMarkScale(viewport.width,viewport.height);
+    const mark=n01TeachingMarkScale(viewport.width,viewport.height);
     const strokeScale=Math.max(1,mark*0.85);
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',beam:p.wavelengthNm<380?'#7e22ce':s.beamHex,cathode:'#1d4ed8',anode:'#b91c1c',electron:'#0369a1',current:'#0369a1',reference:'#475569',active:'#92400e',incident:'#0369a1',scattered:'#7e22ce',recoil:'#92400e',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#64748b',beam:s.beamHex,cathode:'#60a5fa',anode:'#fb7185',electron:'#67e8f9',current:'#22d3ee',reference:'#94a3b8',active:'#fbbf24',incident:'#38bdf8',scattered:'#c084fc',recoil:'#fbbf24',alert:'#fb7185'};
@@ -98,7 +98,7 @@ export const modernPhotoelectricComptonPlugin = defineSimulationPlugin<
       const color=palette[tone];ctx.strokeStyle=color;ctx.fillStyle=color;
       if(v.kind==='text'){
         const baseSlot=textSlot??{widthWorld:2};
-        const fontPx=baseSlot.fontPx??(m.ppm<95?10:Math.round(12*mark));
+        const fontPx=baseSlot.fontPx??n01TeachingLabelFontPx(viewport.width,viewport.height,m.ppm);
         labels.push(()=>drawAnchoredDiagramText(ctx,m,v,{...baseSlot,fontPx},color));
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);line(v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1.1:1.8)*strokeScale);ctx.setLineDash([]);
