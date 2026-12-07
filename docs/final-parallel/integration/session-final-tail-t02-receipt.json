@@ -1,0 +1,867 @@
+{
+  "session": "integration-20261207-final-tail",
+  "turn": 2,
+  "product": "703fc2fc1628b7c08cf3f6e28198433cca017783",
+  "source": "550a65ca8e6b0583ee99f0ee6ac6cd7ec4d03b04",
+  "baseProduct": "6927379f0779a70ae9bc485c8b55741b120f7818",
+  "runtimeFiles": {
+    "apps/web/src/App.tsx": "474fb402dd40d8d87cb23c1f59dbfb0173e62480",
+    "apps/web/src/stage/ThreeStage.tsx": "8c7742cb5f460751eb0388753b8b96e843fe4498",
+    "apps/web/src/index.css": "ab2558be4b8f6293769ad2775c59f2c20e9b743e"
+  },
+  "runs": {
+    "preFixGold": {
+      "run": 47842880221,
+      "source": "3c722de60ddb9293dd3ec59e732e2dc9a76b2c2a",
+      "product": "6927379f0779a70ae9bc485c8b55741b120f7818",
+      "artifact": 16070091228,
+      "sha256": "761e38683a52767d5cc67e4a4799ec1a4592e1b1922424e854e32473a8226ebd",
+      "actualImages": 11,
+      "referenceImages": 4,
+      "independentCRCAndMemberHashes": true,
+      "firstRed": {
+        "run": 47842675428,
+        "kind": "PRE_BROWSER_SCOPE_GUARD_ROOT_HANDOFF_OMITTED",
+        "productChanged": false
+      }
+    },
+    "latest": {
+      "run": 47844247160,
+      "jobs": 6,
+      "success": 6,
+      "build": {
+        "tests": 39,
+        "files": 3,
+        "artifact": 16069343513,
+        "sha256": "be96945c552b78036ee4bae8d53e0a202967cf5e76364220971cf99f0a2c5726",
+        "distArtifact": 16070876206,
+        "distZipSha256": "0909dcd413a1b490f77ecba8dbfcc9db6ca382f64dfca8d053fe5db8dbcd15a9",
+        "distFilesVerified": 648,
+        "typecheck": true
+      },
+      "gold": {
+        "artifact": 16069639771,
+        "sha256": "900ab9c4f20bce71c788ae34be9f40adb711b26bbcece16cbb9e4533f3a4293d",
+        "actualImages": 11,
+        "referenceImages": 4,
+        "status": "CAPTURED_NOT_SIGNED",
+        "stageBefore": [
+          826,
+          569
+        ],
+        "stageAfter": [
+          1024,
+          571
+        ],
+        "bodyBounds": [
+          338.99850725674514,
+          173.0993531013172,
+          699.9800780464077,
+          449.49675479715455
+        ],
+        "bodyOverlap": 0,
+        "card": [
+          835.984375,
+          15.984375,
+          172.03125,
+          195.984375
+        ],
+        "legendRight": 819.953125,
+        "cardLeft": 835.984375,
+        "fieldSamples": 4915,
+        "bodySamples": 960,
+        "bodyModeContextFieldMayCrop": true,
+        "scope": "real geometry, no pixel-perfect signature"
+      },
+      "e10": {
+        "rows": 12,
+        "checks": 184,
+        "images": 36,
+        "groups": [
+          {
+            "name": "compact",
+            "artifact": 16069364298,
+            "sha256": "be3122310f0d073b9fe49eb05e79ff4651e2566fd0cf430ce204b78fa0ad32fa",
+            "rows": 4,
+            "checks": 72,
+            "images": 14
+          },
+          {
+            "name": "wide",
+            "artifact": 16070886556,
+            "sha256": "b6bb5c5332a644590f983e95087d359a02f1ac0cd45a8e91ac39102d2422dc52",
+            "rows": 4,
+            "checks": 72,
+            "images": 14
+          },
+          {
+            "name": "portrait",
+            "artifact": 16070244184,
+            "sha256": "714f0cc0be45d37e0a1d44f8b2f0352f217466f22910dc0d4143ab4877ea9ef8",
+            "rows": 4,
+            "checks": 40,
+            "images": 8
+          }
+        ],
+        "scope": "six actual viewports × chalkboard/projector, body/domain, overlay/dock, details, real camera manual ownership in two landscape sizes and restore; no physics state changes from camera",
+        "independentCRCAndMemberHashes": true
+      },
+      "adjudication": {
+        "artifact": 16069188697,
+        "sha256": "9aa1a0ca371560b07f9c6a4cc4cca0ddb10ffeb5975f06b5488ca3aa127bc27f",
+        "rows": 80,
+        "models": 15,
+        "engineBlobsEqual": 15,
+        "presetFilesEqual": 14,
+        "presetFileAbsentOnBoth": [
+          "builder-composite-em-field"
+        ],
+        "coreChanged": [],
+        "sdkChanged": [
+          "em-3d-magnetic-fields",
+          "em-electrostatic-field",
+          "exp-electrical-error-lab",
+          "mech-collision-recoil",
+          "modern-nuclear-recoil-decay",
+          "thermo-cycles-kinetic-md"
+        ],
+        "sdkExactTwoTypeFieldsVerified": true,
+        "sdkOldBlob": "d7c1724967f80f414de3113f8631e5787ab93b6f",
+        "sdkCurrentBlob": "ffc22525a654ce699d65dd4dfaa6383f159f6b20",
+        "sdkDelta": "Only optional svgLabelFontSize on arrow and block types, full-string normalization verified for all six prior sources",
+        "modelChanged": [
+          {
+            "model": "builder-composite-em-field",
+            "files": [
+              "simulations/em-bounded-magnetic-field/plugin.ts"
+            ]
+          }
+        ],
+        "counts": {
+          "builder-composite-em-field": 5,
+          "builder-custom-ode-lab": 4,
+          "comp-chaos-normal-coriolis": 3,
+          "comp-relativity-quantum-tunneling": 3,
+          "comp-rigid-rolling-slip": 3,
+          "em-3d-magnetic-fields": 9,
+          "em-electrostatic-field": 8,
+          "exp-electrical-error-lab": 4,
+          "mech-collision-recoil": 9,
+          "modern-nuclear-recoil-decay": 4,
+          "modern-photoelectric-compton": 9,
+          "modern-rutherford-bohr": 3,
+          "stse-em-devices-suite": 6,
+          "stse-tokamak-magnetic-mirror": 3,
+          "thermo-cycles-kinetic-md": 7
+        },
+        "ledgerBlob": "cba7f9a2d983331ca7a70aa5721857ccc5dffb79",
+        "keys": [
+          {
+            "package": "T05",
+            "model": "builder-composite-em-field",
+            "preset": "circle-magnetic-focusing",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "builder-composite-em-field",
+            "preset": "halfspace-rotating-circles",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "builder-composite-em-field",
+            "preset": "circle-scaling-circles",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "builder-composite-em-field",
+            "preset": "crossed-eb-cycloid",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "builder-composite-em-field",
+            "preset": "misconception-lorentz-work",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "builder-custom-ode-lab",
+            "preset": "harmonic-undamped",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "builder-custom-ode-lab",
+            "preset": "nonlinear-duffing-expr",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "builder-custom-ode-lab",
+            "preset": "kepler-elliptical-orbit",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "builder-custom-ode-lab",
+            "preset": "lagrangian-driven-pendulum",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-chaos-normal-coriolis",
+            "preset": "chaos-double-pendulum",
+            "receiptRef": "0e1985f3801b52c6ae4f517cc5f1bc979e33debc",
+            "receiptProduct": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-chaos-normal-coriolis",
+            "preset": "coupled-normal-modes-beat",
+            "receiptRef": "0e1985f3801b52c6ae4f517cc5f1bc979e33debc",
+            "receiptProduct": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-chaos-normal-coriolis",
+            "preset": "coriolis-rotating-disk",
+            "receiptRef": "0e1985f3801b52c6ae4f517cc5f1bc979e33debc",
+            "receiptProduct": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-relativity-quantum-tunneling",
+            "preset": "tdse-sub-barrier-tunneling",
+            "receiptRef": "0e1985f3801b52c6ae4f517cc5f1bc979e33debc",
+            "receiptProduct": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-relativity-quantum-tunneling",
+            "preset": "tdse-double-barrier-resonance",
+            "receiptRef": "0e1985f3801b52c6ae4f517cc5f1bc979e33debc",
+            "receiptProduct": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-relativity-quantum-tunneling",
+            "preset": "minkowski-lorentz-twins",
+            "receiptRef": "0e1985f3801b52c6ae4f517cc5f1bc979e33debc",
+            "receiptProduct": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-rigid-rolling-slip",
+            "preset": "solid-sphere-slip-to-roll",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "5b26af37634ceab9ecf271815c9c57d146400815",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-rigid-rolling-slip",
+            "preset": "bowling-backspin-return",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "5b26af37634ceab9ecf271815c9c57d146400815",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "comp-rigid-rolling-slip",
+            "preset": "four-rigid-bodies-incline-race",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "5b26af37634ceab9ecf271815c9c57d146400815",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "helmholtz-uniform-core-3d",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "single-loop-biot-savart",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "finite-solenoid-3d",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "uniform-3d-helical-pitch",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "uniform-negative-charge",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "uniform-negative-field",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "uniform-zero-field",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "uniform-parallel-only",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-3d-magnetic-fields",
+            "preset": "finite-wire-reverse",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "equal-same-sign-charges",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "uniform-three-point-trisection",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "deflection-capacitor-tube",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "uniform-reordered-potential",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "uniform-equal-potential",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "deflection-plate-contact",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "deflection-negative-charge",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T05",
+            "model": "em-electrostatic-field",
+            "preset": "deflection-neutral",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "exp-electrical-error-lab",
+            "preset": "emf-voltmeter-across-source",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "exp-electrical-error-lab",
+            "preset": "half-bias-rg-bias",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "exp-electrical-error-lab",
+            "preset": "bulb-divider-vs-limit",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "exp-electrical-error-lab",
+            "preset": "caliper-micrometer-drill",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "oblique-equal-mass-elastic",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "elastic-1d-heavy-hits-light",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "bullet-hits-block",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "boat-person-recoil",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "oblique-miss",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "oblique-grazing",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "bullet-exit",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "block-force-pair",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T04",
+            "model": "mech-collision-recoil",
+            "preset": "boat-zero-speed",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-nuclear-recoil-decay",
+            "preset": "cloud-chamber-alpha-external",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "7436ec17da9d8a0fd5057aa037c5e1469f6f9959",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-nuclear-recoil-decay",
+            "preset": "cloud-chamber-beta-internal",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "7436ec17da9d8a0fd5057aa037c5e1469f6f9959",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-nuclear-recoil-decay",
+            "preset": "half-life-mc-ensemble",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "7436ec17da9d8a0fd5057aa037c5e1469f6f9959",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-nuclear-recoil-decay",
+            "preset": "chain-fission-control-rod",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "7436ec17da9d8a0fd5057aa037c5e1469f6f9959",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "photoelectric-sodium-violet",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "photoelectric-red-below-cutoff",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "compton-molybdenum-90deg",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "photoelectric-shutter-closed",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "photoelectric-same-frequency-bright",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "photoelectric-high-energy-stopped",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "compton-forward-zero",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "compton-backscatter",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-photoelectric-compton",
+            "preset": "compton-short-xray",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-rutherford-bohr",
+            "preset": "rutherford-gold-foil-scatter",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-rutherford-bohr",
+            "preset": "bohr-balmer-ensemble-vs-single",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "modern-rutherford-bohr",
+            "preset": "bohr-photon-vs-electron-excitation",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-em-devices-suite",
+            "preset": "cyclotron-classic-vs-rel",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-em-devices-suite",
+            "preset": "hall-electron-vs-hole",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-em-devices-suite",
+            "preset": "mhd-peak-power",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-em-devices-suite",
+            "preset": "velocity-selector-spectrometer",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-em-devices-suite",
+            "preset": "cyclotron-gap-classroom",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-em-devices-suite",
+            "preset": "flowmeter-open-circuit",
+            "receiptRef": "e213c119de4f55982bd04bc402f056fb1b250751",
+            "receiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-tokamak-magnetic-mirror",
+            "preset": "mirror-trapped-bounce",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-tokamak-magnetic-mirror",
+            "preset": "mirror-loss-cone-escape",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T07",
+            "model": "stse-tokamak-magnetic-mirror",
+            "preset": "tokamak-helical-confinement",
+            "receiptRef": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+            "receiptProduct": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T06",
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "kinetic-md-300-maxwell",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T06",
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "carnot-ideal-cycle",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T06",
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "rect-pv-thermo-cycle",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T06",
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "md-400-pollen",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T06",
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "md-fast-sample",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T06",
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "carnot-crossed-reservoirs",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          },
+          {
+            "package": "T06",
+            "model": "thermo-cycles-kinetic-md",
+            "preset": "rect-pv-wide",
+            "receiptRef": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+            "receiptProduct": "0030219c105ce90083fff312d59c0c443e0b5c59",
+            "state": "RECEIPT_BOUND_PENDING_FINAL_GATES"
+          }
+        ],
+        "receiptHashNote": "Report receipt SHA256 hashes are normalized trimEnd content, not raw bytes; authoritative original git blob also present."
+      }
+    },
+    "b1Offline": {
+      "run": 47845068336,
+      "source": "3327dc5ce8b2d628906596736bcad8f996af15c2",
+      "artifact": 16071587351,
+      "sha256": "7d99d9f358dab6b2af578afdaa8127e9d10e550a27d468d7f32f78d0882121ec",
+      "rows": 5,
+      "checks": 40,
+      "images": 10,
+      "htmlBytes": 2171942,
+      "htmlSha256": "e55ffa9dbbe84b0ea88f0bae5ef6e2eb6a30701ff3f0999b9694f3b20e5b8bcf",
+      "fileUrlOffline": true,
+      "initialAndRunningHudOverlap": 0,
+      "actualGlyphCounts": [
+        13,
+        99,
+        13,
+        103,
+        10
+      ],
+      "networkErrors": 0,
+      "externalRequests": 0,
+      "independentCRCAndMemberHashes": true
+    }
+  },
+  "visualAdjudication": [
+    {
+      "model": "E04",
+      "status": "PHYSICAL_DIFFERENCES_PRESERVED_NOT_GOLD_SIGNED",
+      "notes": "Original and running actual frames viewed. Actual explicit battery and loop direction, 1.55s v=1.28m/s I=2.04A F=3.06N rightwards; reference opposite F and illustrative curves. Real curves displayed only with actual time history. Rail span/height, rail position, panel and chart aesthetics differ."
+    },
+    {
+      "model": "B3",
+      "status": "PHYSICAL_DIFFERENCES_PRESERVED_NOT_GOLD_SIGNED",
+      "notes": "Preserve actual incident 35° and refraction 59.4°, normal and real coefficients, not reference drawn-angle mismatch; formula/readout typography and composition remain visibly different."
+    },
+    {
+      "model": "B2",
+      "status": "PHYSICAL_DIFFERENCES_PRESERVED_NOT_GOLD_SIGNED",
+      "notes": "Preserve complete circuit topology, true meters and actual I-U plot rather than simplified reference layout. Apparatus scale, labels, toolbar and panel remain visibly different."
+    },
+    {
+      "model": "E10",
+      "status": "SEAM_REPAIRED_SCOPED_GEOMETRY_PASS_NOT_GOLD_SIGNED",
+      "notes": "Real full stage instead of dock seam, body/domain separate with actual field sampling, preserve physical coil turns, local helical approximation and acceleration arrow under q/m model. Outer field curves intentionally crop in disclosed close-up; whole domain mode verified. Reference art/turn count/orientation/field curve composition not pixel-perfect."
+    }
+  ],
+  "formal": {
+    "frozen": 176,
+    "total": 258,
+    "independentCandidate": 256,
+    "holdIsolation": 2,
+    "promotedThisTurn": 0,
+    "remaining": "final affected shared web/export/runtime gate, formal L3/vault 43-model boundary, actual hardware/GPU/BYOK, gold. No waiver or threshold reduction."
+  },
+  "constraints": {
+    "publicActionsOnly": true,
+    "localMcp": false,
+    "privateActions": false,
+    "excludedExecution": false,
+    "mainMerge": false,
+    "deploy": false,
+    "backgroundChat": false,
+    "activeDuration": "UNKNOWN_NOT_SAMPLED"
+  }
+}
