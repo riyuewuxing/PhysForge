@@ -1,0 +1,65 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {launchBrowser,startDistServer,selectPreset} from '../../../scripts/visual-audit.mjs';
+const keys=[
+ {model:'em-induction-double-rod',preset:'single-rod-battery-drive',gold:'01_workbench_em.png',mode:'workbench'},
+ {model:'builder-optics-ray',preset:'tir-water-air',gold:'02_optics_clean.png',mode:'workbench'},
+ {model:'builder-circuit-mna',preset:'divider-lamp-measurement',gold:'03_circuit_mna.png',mode:'workbench'},
+ {model:'em-3d-magnetic-fields',preset:'finite-solenoid-3d',gold:'04_fullscreen_3d.png',mode:'fullscreen'},
+];
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+assert.equal(source,process.env.GITHUB_SHA);assert.ok(!fs.existsSync('simulations/stse-em-launch-regen-brake'));
+const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'));
+for(const k of keys)assert.equal(ledger.filter(r=>r[1]===k.model&&r[2]===k.preset).length,1);
+const out='artifacts/integration-gold';fs.mkdirSync(out,{recursive:true});
+const root='apps/web/dist',index=fs.readFileSync(root+'/index.html');
+const report={source,product:'a2c54269c14e451364958708c081712de4c55184',scope:'FOUR_FLAGSHIP_CAPTURE_NOT_GOLD_SIGNOFF',indexSha256:hash(index),viewport:[1024,571],rows:[]};
+const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
+const {server,origin}=await startDistServer(),browser=await launchBrowser();report.browser=browser.version();
+try{
+ for(const k of keys){
+  const row={...k,referenceSha256:hash(fs.readFileSync('docs/ui-benchmark/'+k.gold)),status:'HOLD',files:[],errors:[],external:[]};report.rows.push(row);
+  const ctx=await browser.newContext({viewport:{width:1024,height:571},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block'}),page=await ctx.newPage();
+  page.setDefaultTimeout(15000);page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text())});
+  page.on('response',r=>{if(r.status()>=400)row.errors.push(r.status()+' '+r.url())});
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)row.external.push(r.url());});
+  const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+  const shot=async tag=>{
+   await settle();const name=k.gold.replace('.png','')+'-'+tag+'.png';const b=await page.screenshot({path:path.join(out,name)});
+   const geometry=await page.evaluate(()=>{
+    const result={};for(const id of ['topbar','left-catalog-rail','right-control-panel','formula-card','floating-scope-dock','fullscreen-title','fullscreen-formula','fullscreen-controls','three-stage-container','simulation-canvas']){const n=document.querySelector('[data-testid="'+id+'"]');if(n){const r=n.getBoundingClientRect();result[id]=[r.x,r.y,r.width,r.height];}}
+    return {model:document.querySelector('[data-testid=app-shell]')?.dataset.modelId,mode:document.querySelector('[data-testid=app-shell]')?.dataset.appMode,boxes:result,clock:document.querySelector('[data-testid=topbar]')?.textContent??''};
+   });
+   row.files.push({tag,name,sha256:hash(b),geometry});
+  };
+  try{
+   await page.goto(origin+'/PhysForge/?model='+k.model+'&preset='+k.preset,{waitUntil:'networkidle'});
+   await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,k.model);
+   const panel=page.getByTestId('right-control-panel');
+   if(!await panel.isVisible())await page.getByTestId('rail-btn-parameters').click();
+   await selectPreset(page,k.preset,true);
+   assert.equal(await page.getByTestId('preset-select').inputValue(),k.preset);
+   await shot('workbench-initial');
+   const play=page.getByTestId('topbar').getByTestId('btn-play-pause');
+   if(await play.isEnabled()&&await play.isVisible()){
+    await play.click();await page.waitForTimeout(1500);
+    if(await play.getAttribute('aria-label')==='暂停')await play.click();
+    await shot('workbench-after-play');
+   }
+   if(k.mode==='fullscreen'){
+    await page.getByTestId('btn-fullscreen-speech').click();
+    await page.getByTestId('btn-exit-fullscreen-speech').waitFor({state:'visible'});
+    await page.waitForFunction(()=>{const n=document.querySelector('[data-testid=three-stage-container]');return !!n?.querySelector('canvas')&&!!n.getAttribute('data-magnetic-rendered');});
+    await shot('fullscreen');
+   }
+   assert.deepEqual(row.errors,[]);assert.deepEqual(row.external,[]);
+   row.status='CAPTURED_NOT_SIGNED';
+  }catch(e){row.errors.push(String(e));try{await shot('failure')}catch{}}
+  finally{await ctx.close();save();}
+ }
+}finally{await browser.close();await new Promise(r=>server.close(r));save();}
+assert.equal(report.rows.length,4);assert.ok(report.rows.every(r=>r.status==='CAPTURED_NOT_SIGNED'));

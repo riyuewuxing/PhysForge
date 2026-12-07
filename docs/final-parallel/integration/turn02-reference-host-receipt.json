@@ -1,0 +1,60 @@
+{
+  "source": "d3d3cfe6f26c7af59119c34eef32571f4220305c",
+  "product": "a2c54269c14e451364958708c081712de4c55184",
+  "run": 47810091184,
+  "referenceViewport": [
+    1024,
+    571
+  ],
+  "formula": {
+    "keys": 256,
+    "passed": 256,
+    "rows": 2552,
+    "sourceChanges": 0,
+    "normalizedTokenMismatches": 0,
+    "fontBelow12_5": 0,
+    "errors": 0,
+    "sampleKeys": 10,
+    "sampleRows": 66,
+    "screenshots": 20,
+    "artifacts": [
+      {
+        "id": 16053929825,
+        "sha256": "8357248978ab83f7689a9317db5ef364b2a8bc3ff1910cadb8e51b71335f2fa7"
+      },
+      {
+        "id": 16054723107,
+        "sha256": "1e9c5b80e9e6ff736f8f4faba6c5cedcd0b319124d9903c99f3855b564f5ebd6"
+      },
+      {
+        "id": 16055971181,
+        "sha256": "407700242622b92997cc3506dbb5b79966ec402478b71fe7bc568727ff4be7b8"
+      },
+      {
+        "id": 16053959671,
+        "sha256": "6eb3ad21d7a61706178a07c660b867bb5135a726e56fdc65d475602ebc9a6482"
+      }
+    ],
+    "archiveCrcAndSha256": "PASS"
+  },
+  "remainingHost": {
+    "files": 47,
+    "tests": 276,
+    "passed": 276,
+    "artifact": 16055750436,
+    "sha256": "c316af08d21832a5dcf17f744c2834a4d9c1db03e53b7898f79ba6ca2add458a",
+    "boundary": [
+      "apps/web/src/stage/presentationCamera.test.ts"
+    ],
+    "unmockedFetchBlocked": true,
+    "scope": "public app and package tests; scripts not executed"
+  },
+  "cumulative": {
+    "distinctFiles": 231,
+    "assertions": 1669,
+    "note": "prior 1301 on pre-formula exact product, 368 on actual formula product; not same-SHA full L3"
+  },
+  "formalStrict": 176,
+  "independentEvidence": 256,
+  "hold": 2
+}
