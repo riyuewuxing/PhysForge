@@ -1210,12 +1210,22 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
        !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(b1Automatic&&drawState!==null){
       const model=p as unknown as B1StagePlugin,cur=latestRef.current,vp=viewportRef.current;
-      const key=b1FitKey(vp);
+      const safe=model.b1SafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
+      const useMeasuredUhd=cur.presentationMode&&vp.width>=3000&&vp.height>=1500;
+      if(useMeasuredUhd){
+        // Clear the actual 4K chrome with the full physical vector, not just its label.
+        // The authored Story and manual view bypass this auto-fit block.
+        for(const rect of b1BackgroundOcclusionsRef.current){
+          if(rect.top>vp.height*.65&&rect.right-rect.left>vp.width*.12)safe.bottom=Math.min(safe.bottom,rect.top-24);
+          else if(rect.left>vp.width*.65&&rect.bottom-rect.top>vp.height*.08)safe.right=Math.min(safe.right,rect.left-24);
+          else if(rect.bottom<vp.height*.27&&rect.left<vp.width*.45)safe.top=Math.max(safe.top,rect.bottom+18);
+        }
+      }
+      const key=useMeasuredUhd?JSON.stringify([b1FitKey(vp),Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]):b1FitKey(vp);
       const now=performance.now(),fresh=key!==b1FitKeyRef.current;
       if(fresh||now-b1FitAtRef.current>=250){
         b1FitKeyRef.current=key;b1FitAtRef.current=now;
         const bounds=model.b1FrameBounds(drawState as BoundedMagneticState,pm as BoundedMagneticParams,readDisplayedLayers());
-        const safe=model.b1SafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
         if(fresh||!model.b1BoundsInViewport(bounds,vp,safe)){
           const next=model.b1FitViewport(bounds,vp,safe);
           cameraRef.current=next;viewportRef.current=next;
@@ -3251,8 +3261,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height, contactFbdObstacles);
 
       // V2 画布直操手柄渲染
+      if(p.meta.id==='stse-em-devices-suite')delete canvas.dataset.s02PaintedHandles;
       if (!masked && v2.getControlHandles) {
         const handles = v2.getControlHandles(drawState, pm, vp);
+        if(p.meta.id==='stse-em-devices-suite'){
+          const base=worldToScreen(0,0,vp),up=worldToScreen(0,1,vp);
+          canvas.dataset.s02PaintedHandles=JSON.stringify({width:vp.width,height:vp.height,pixelsPerMeter:Math.abs(up.y-base.y),
+            rows:handles.filter(h=>h.showWhenIdle!==false||h.id===hoveredHandleIdRef.current)
+              .map(h=>({id:h.id,label:h.label,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
+        }
         ctx.save();
         for (const h of handles) {
           const hm=classroomHandleMark(p.meta.id,vp,h.id);
@@ -3551,7 +3568,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       trailStart:(drawState as GravityAssistRendezvousState).trail[0]?.t,
       readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
-    if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm)});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
+    if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm),...(pm.device==='cyclotron'?{cyclotronAnalyticalEnergyJ:(drawState as EmDevicesState).cyclotronAnalyticalEnergyJ}:{})});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
     if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode,vp),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:nuclearLane(),stockStory:nuclearStockStory});}else delete canvas.dataset.nuclearFraming;
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-photoelectric-compton'&&frame&&drawState!==null){

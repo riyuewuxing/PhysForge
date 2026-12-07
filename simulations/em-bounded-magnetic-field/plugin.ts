@@ -857,18 +857,26 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     // The host supplies measured actual chrome, not guessed screen fractions.
     // Use one shared lane for the legend and event callout exclusions.
     ctx.save();
-    ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='left';
+    // Scale the HUD, not the world geometry, on UHD browser canvases.
+    // Measure its obstacle rectangle with the same fonts and offsets used to draw it.
+    const uhdHud=viewport.width>=3000&&viewport.height>=1500;
+    const hudPx=uhdHud?24:12,hudLine=uhdHud?34:17,hudGap=uhdHud?14:0;
+    const hudFont=`600 ${hudPx}px system-ui,sans-serif`;
+    ctx.font=hudFont;ctx.textAlign='left';
     const decompositionLegend=params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0;
-    const hudWidth=Math.ceil(Math.max(ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width,decompositionLegend?71+ctx.measureText('v_rot 圆周分量').width:0))+4;
+    const legendDx=uhdHud?Math.ceil(ctx.measureText('v_d 漂移').width)+hudGap:71;
+    const hudWidth=Math.ceil(Math.max(ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width,decompositionLegend?legendDx+ctx.measureText('v_rot 圆周分量').width:0))+4;
     ctx.restore();
     const obstacles=viewport.backgroundSymbolOcclusions??[];
-    const preferredY=viewport.height-102;
+    const topPad=(decompositionLegend?32:16)+(uhdHud?(decompositionLegend?33:16):0);
+    const bottomPad=hudLine+(uhdHud?10:4);
+    const preferredY=viewport.height-(uhdHud?151:102);
     const xs=[12,...obstacles.map(r=>r.right+10)];
-    const ys=[preferredY,...obstacles.map(r=>r.top-27)];
-    const candidates=xs.flatMap(x=>ys.map(y=>({x,y,box:{left:x-3,right:x+hudWidth,top:y-(decompositionLegend?32:16),bottom:y+21}})))
+    const ys=[preferredY,...obstacles.map(r=>r.top-bottomPad-6)];
+    const candidates=xs.flatMap(x=>ys.map(y=>({x,y,box:{left:x-3,right:x+hudWidth,top:y-topPad,bottom:y+bottomPad}})))
       .filter(({box})=>box.left>=0&&box.right<=viewport.width&&box.top>=0&&box.bottom<=viewport.height&&backgroundSymbolVisible(box,obstacles))
       .sort((a,b)=>Math.hypot(a.x-12,a.y-preferredY)-Math.hypot(b.x-12,b.y-preferredY));
-    const hud=candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-32,bottom:preferredY+21}};
+    const hud=candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-(uhdHud?65:32),bottom:preferredY+bottomPad}};
     // 5. 临界出入界钉点
     if(!activeLayers.has('eventPins')&&'dataset' in ctx.canvas)delete ctx.canvas.dataset.b1EventCallouts;
     if (activeLayers.has('eventPins')) {
@@ -921,14 +929,14 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
       }
     }
     // Keep the coordinate/field convention outside the central trajectory and controls.
-    ctx.save();ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='left';
+    ctx.save();ctx.font=hudFont;ctx.textAlign='left';
     ctx.fillStyle=paper?'#334155':'#cbd5e1';
     const {x,y}=hud;
     ctx.fillText(b1FieldCaption(params),x,y);
-    ctx.fillText(b1StateCaption(state,params),x,y+17);
+    ctx.fillText(b1StateCaption(state,params),x,y+hudLine);
     if(params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0){
-      ctx.fillStyle=paper?'#92400e':'#fbbf24';ctx.fillText('v_d 漂移',x,y-17);
-      ctx.fillStyle=paper?'#be185d':'#f472b6';ctx.fillText('v_rot 圆周分量',x+71,y-17);
+      ctx.fillStyle=paper?'#92400e':'#fbbf24';ctx.fillText('v_d 漂移',x,y-hudLine);
+      ctx.fillStyle=paper?'#be185d':'#f472b6';ctx.fillText('v_rot 圆周分量',x+legendDx,y-hudLine);
     }
     ctx.restore();
   }
