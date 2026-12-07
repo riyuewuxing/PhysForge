@@ -1,0 +1,281 @@
+{
+  "session": "integration-20261207-final-tail",
+  "turn": 3,
+  "status": "SCOPED_CLOUD_REGRESSION_CLOSED_FULL_RELEASE_NOT_ACCEPTED",
+  "product": "97229ebbf2223f785ebc0f375100affe52f87bc3",
+  "source": "5307e0a7768ca06d268f2863f0795bab58627458",
+  "baseProduct": "703fc2fc1628b7c08cf3f6e28198433cca017783",
+  "initial": {
+    "run": 47858885868,
+    "receipt": "session-final-tail-t03-initial-receipt.json",
+    "jobsPassed": 9,
+    "jobsFailed": 1,
+    "redArtifact": 16078510546,
+    "rootCause": "original P0 full viewport E10 body-width gate timed out, earlier actual coil width below 43%; final repair restores original threshold",
+    "formula": {
+      "models": 42,
+      "keys": 256,
+      "rows": 2552,
+      "minFontPx": 18,
+      "overflow": 0,
+      "artifacts": [
+        16078196388,
+        16076352984,
+        16075983560,
+        16076999525
+      ],
+      "product": "703fc2fc1628b7c08cf3f6e28198433cca017783",
+      "reuse": "only auto 3D E10 framing changed afterward, formula DOM and authored TeX unchanged; actual E10 details and P0 rerun, not all 256 at latest SHA"
+    }
+  },
+  "repair": {
+    "runtimeBlobs": {
+      "apps/web/src/stage/ThreeStage.tsx": "8e8ff074b6d8dba96ada5cd633099478d3292269",
+      "apps/web/src/stage/fusionFraming.ts": "754fcb1dd977287259eb8609a0748492786cf380"
+    },
+    "scope": "direct reference landscape finite solenoid automatic body fit only; tighter opt-in padding and real shallow orbit, original 24px hard margin and shared defaults retained; manual/Story ownership unchanged; no engine/export changes"
+  },
+  "finalRun": {
+    "run": 47860114044,
+    "jobs": [
+      {
+        "id": 146771608172,
+        "name": "same-product-scoped",
+        "result": "success"
+      },
+      {
+        "id": 146771608928,
+        "name": "build (root, /)",
+        "result": "success"
+      },
+      {
+        "id": 146771609015,
+        "name": "build (subpath, /PhysForge/)",
+        "result": "success"
+      },
+      {
+        "id": 146772393739,
+        "name": "isolated-e2e (root, /)",
+        "result": "success"
+      },
+      {
+        "id": 146772393753,
+        "name": "e10 (compact)",
+        "result": "success"
+      },
+      {
+        "id": 146772393772,
+        "name": "gold",
+        "result": "success"
+      },
+      {
+        "id": 146772393834,
+        "name": "e10 (portrait)",
+        "result": "success"
+      },
+      {
+        "id": 146772393862,
+        "name": "existing-p0-gate",
+        "result": "success"
+      },
+      {
+        "id": 146772393888,
+        "name": "e10 (wide)",
+        "result": "success"
+      },
+      {
+        "id": 146772394055,
+        "name": "isolated-e2e (subpath, /PhysForge/)",
+        "result": "success"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16079120795,
+        "name": "final-tail-t03-repair-e10-compact",
+        "digest": "sha256:8c0cf1b97c8b9ebe814a569d62d86989b1a66428668b06e179366ce5dfb1febe"
+      },
+      {
+        "id": 16078785583,
+        "name": "final-tail-t03-repair-dist-root",
+        "digest": "sha256:df4c4c32d2ebf762e41d7bb6d2aff9867a4cada184264d848e23f3dfead4338c"
+      },
+      {
+        "id": 16078680886,
+        "name": "final-tail-t03-repair-routes-subpath",
+        "digest": "sha256:0c17ce1bf0fcef186efb87bc5208d954cdeeca2f7d91e4e12462dfba6ae0b0cd"
+      },
+      {
+        "id": 16078662053,
+        "name": "final-tail-t03-repair-p0",
+        "digest": "sha256:9b4fcc12f6358e528194b0dd5377b14f99a94e75fdda4ed0b615876bee9a5d50"
+      },
+      {
+        "id": 16078616064,
+        "name": "final-tail-t03-repair-same-product-scoped",
+        "digest": "sha256:e87384cba44fb89b923043cb5727edf5987f7393f2fb31b3a4303566da8e1863"
+      },
+      {
+        "id": 16078606176,
+        "name": "final-tail-t03-repair-gold-fixed",
+        "digest": "sha256:3d88dde758abc17aa356fc32aee3dd5e4d9d423514b92f6277dcf74fc325d9f5"
+      },
+      {
+        "id": 16078580951,
+        "name": "final-tail-t03-repair-build-root",
+        "digest": "sha256:171634c62073cd551750f37ebe53b94025cf4bd798c936bd2301226608b47d1f"
+      },
+      {
+        "id": 16078086653,
+        "name": "final-tail-t03-repair-routes-root",
+        "digest": "sha256:ebdc932d2407d860e2a0e24235daf464a10e765ce656bad7a074e0a94e527962"
+      },
+      {
+        "id": 16078033264,
+        "name": "final-tail-t03-repair-e10-wide",
+        "digest": "sha256:0b443a624c9544a51f9939cc4cca9de7dc668a25b10597e2c21b072294336289"
+      },
+      {
+        "id": 16077716937,
+        "name": "final-tail-t03-repair-build-subpath",
+        "digest": "sha256:d44abd6232a37033dbf45424aad6aec0e5fca72d83c5467b9d0089c59a4260d5"
+      },
+      {
+        "id": 16077359787,
+        "name": "final-tail-t03-repair-e10-portrait",
+        "digest": "sha256:76acea9accc40f28d81b96c8d285c13d08e20e952e441ced9e907f0b6d932aca"
+      },
+      {
+        "id": 16076618462,
+        "name": "final-tail-t03-repair-dist-subpath",
+        "digest": "sha256:3772e2771faea311c297b398314f8072f85012b866a4945f8313d9d46694b075"
+      }
+    ],
+    "tests": {
+      "files": 231,
+      "assertions": 1670,
+      "passed": 1670,
+      "affectedFiles": 3,
+      "affectedTests": 39,
+      "affectedTestsIncludedInTotal": true,
+      "packs": 6,
+      "questions": 20,
+      "scenes": 10,
+      "invariants": 23
+    },
+    "build": {
+      "root": {
+        "artifact": 16078785583,
+        "build": 16078580951,
+        "files": 648,
+        "entryGzip": 341274
+      },
+      "subpath": {
+        "artifact": 16076618462,
+        "build": 16077716937,
+        "files": 648,
+        "entryGzip": 341278
+      },
+      "fileHashesMatched": 1296,
+      "thresholdBytes": 358400,
+      "typecheck": "WEB_SCOPED_PASS"
+    },
+    "e10": {
+      "viewports": 6,
+      "themes": 2,
+      "rows": 12,
+      "passed": 12,
+      "checks": 184,
+      "pngHashes": 36,
+      "referenceViewportWidth": 1024,
+      "referenceCaptureBodyWidth": 449.7020635774276,
+      "referenceCaptureFraction": 0.43916217146233166,
+      "p0BodyWidth": 455.9599058178482,
+      "p0Fraction": 0.4452733455252424,
+      "originalP0Min": 0.43,
+      "bodyFitOverlaps": 0,
+      "goldArtifact": 16078606176,
+      "referenceImages": 4,
+      "actualGoldImages": 11,
+      "status": "SCOPED_GEOMETRY_PASS_NOT_GOLD_SIGNED"
+    },
+    "p0": {
+      "artifact": 16078662053,
+      "status": "ORIGINAL_P0_GATE_PASS",
+      "pngFiles": 62,
+      "errors": 0,
+      "external": 0,
+      "renderer": "SwiftShader software WebGL2",
+      "frameSamples": 600,
+      "p50Ms": 83.3,
+      "p95Ms": 100,
+      "over33ms": 599,
+      "hardware": "NOT_RUN",
+      "gpuMemory": "NOT_RUN"
+    },
+    "routes": {
+      "root": 16078086653,
+      "subpath": 16078680886,
+      "e2ePassed": 2,
+      "morphRoundTrips": 12,
+      "pwaVaultChecks": 18,
+      "pwaVaultFilesHashVerified": 8,
+      "realIndexedDb": true,
+      "actualOfflineZip": true,
+      "zeroExternalAndErrors": true
+    }
+  },
+  "scope": {
+    "historicalFormal": 176,
+    "independentBound": 80,
+    "candidate": 256,
+    "total": 258,
+    "hold": 2,
+    "formalPromotion": 0,
+    "finalAdjudicationLedgerCommit": "338968a5bfffab3bee4c45573d622c33e0977a21",
+    "frozenLedger": {
+      "canonicalRef": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "staleBranchBlob": "3b11ccc66e784abf58a27a10484579023019cc46",
+      "canonicalBlob": "9014c1e2d66138ae44312aade8f78586e7dabfc7",
+      "restorationCommit": "03f5dae6f252093c42c6bd1890a3cd3a4cc25e03",
+      "priorBranchCount": 155,
+      "canonicalCount": 176,
+      "restoredHistorical": 21,
+      "restoredReceipts": [
+        "docs/v4-c016-t01-e02-strict-cloud-closure.json",
+        "docs/v4-c015-t01-e06-strict-cloud-closure.json",
+        "docs/v4-c014-t03-e05-strict-cloud-closure.json",
+        "docs/v4-c010-t05-integration-receipt.json"
+      ],
+      "newFormalSignoffs": 0
+    },
+    "offline": {
+      "versionedPassed": 256,
+      "affectedB1Run": 47845068336,
+      "previousReceipt": "session2011-t03-receipt.json",
+      "note": "no exporter/model changes since B1 standalone fix; prior 251 plus 5 actual affected; not all newly rerun"
+    }
+  },
+  "releaseGates": {
+    "full43L3": "NOT_RUN_ISOLATION",
+    "fullVault43": "NOT_RUN_ISOLATION",
+    "mixedCamera": "NOT_RUN_ISOLATION",
+    "gold": "NOT_SIGNED_VISUAL_DIFFERENCES_REMAIN",
+    "hardwareGpu": "NOT_RUN_NO_PHYSICAL_DEVICE",
+    "realBYOK": "NOT_RUN_NO_CREDENTIAL_AUTHORIZATION",
+    "formalLedger": "176/258 frozen; 80 independent A-G bound, no new promotion",
+    "release": "HOLD_NOT_APPROVED"
+  },
+  "constraints": {
+    "publicStandardRunnersOnly": true,
+    "excludedModuleExecuted": false,
+    "localMcp": false,
+    "privateCi": false,
+    "mainMerge": false,
+    "deploy": false,
+    "releaseTag": false,
+    "backgroundChat": false,
+    "duration": "UNKNOWN_NOT_CONTINUOUSLY_SAMPLED"
+  },
+  "stopReason": "planned scoped final regression and evidence adjudication complete, all jobs terminal; full release remains HOLD; no waiver or threshold reduction."
+}
