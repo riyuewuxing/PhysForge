@@ -101,8 +101,8 @@ const magneticAxisColors = [
   { name: 'Z', color: '#38bdf8', direction: { x: 0, y: 0, z: 1 } }
 ] as const;
 
-function updateMagneticAxisWidget(widget:SVGSVGElement,camera:THREE.Camera,directPhysicalAxes=false,fusionMode?:TokamakMirrorParams['mode']):void{
-  const directions = magneticAxisColors.map(axis => projectCameraDirection(fusionMode?new THREE.Vector3(...Object.values(fusionDisplayPoint(axis.direction,fusionMode)) as [number,number,number]):directPhysicalAxes?new THREE.Vector3(axis.direction.x,axis.direction.y,axis.direction.z):mapMagneticPoint(axis.direction), camera));
+function updateMagneticAxisWidget(widget:SVGSVGElement,camera:THREE.Camera,directPhysicalAxes=false,fusionMode?:TokamakMirrorParams['mode'],deviceAxes=false):void{
+  const directions = magneticAxisColors.map(axis => projectCameraDirection(fusionMode?new THREE.Vector3(...Object.values(fusionDisplayPoint(axis.direction,fusionMode)) as [number,number,number]):deviceAxes?new THREE.Vector3(axis.direction.x,axis.direction.z,-axis.direction.y):directPhysicalAxes?new THREE.Vector3(axis.direction.x,axis.direction.y,axis.direction.z):mapMagneticPoint(axis.direction), camera));
   // S01's displayed axis uses three decimals; signed rounded zero is the same
   // direction, not a camera change. Keep every nonzero digit intact.
   const orientation = directions.map(v => v.toArray().map(x => {
@@ -336,7 +336,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     const isBoundedStage=plugin.meta.id==='builder-composite-em-field';
     const isOrbitStage=plugin.meta.id==='astro-orbital-mechanics';
     const isInductionStage=plugin.meta.id==='em-induction-double-rod';
-    const magneticAxisWidget = isMag3d||isBoundedStage||isTokamak3d ? container.querySelector<SVGSVGElement>('[data-magnetic-axis-widget]') : null;
+    const magneticAxisWidget = isMag3d||isBoundedStage||isTokamak3d||isDeviceStage ? container.querySelector<SVGSVGElement>('[data-magnetic-axis-widget]') : null;
 
     const width = Math.max(320, container.clientWidth);
     const height = Math.max(240, container.clientHeight);
@@ -1181,7 +1181,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         const safe={left:12,right:w-12,top:12,bottom:Math.min(h-12,r?r.top-box.top-12:h-12)};
         // Direct presentation docks formula/controls; workbench can overlay its
         // parameter panel and scope. Reserve actual intersecting rectangles.
-        for(const id of ['right-control-panel','floating-scope-dock','fullscreen-formula','fullscreen-controls','story-hud']){
+        for(const id of ['right-control-panel','floating-scope-dock','fullscreen-formula','fullscreen-controls','story-hud','three-axis-widget']){
           const o=inductionOverlayRect(id);
           if(!o||o.right<=0||o.left>=w||o.bottom<=0||o.top>=h)continue;
           if(o.left>=w*.5&&o.bottom-o.top>=h*.2)safe.right=Math.min(safe.right,o.left-12);
@@ -1379,7 +1379,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         // positions or per-step particle coordinates into the component.
         if(lastE10Automatic!==automatic){lastE10Automatic=automatic;setE10Automatic(automatic);}
       }
-      if (magneticAxisWidget) updateMagneticAxisWidget(magneticAxisWidget,renderCamera,isBoundedStage,isTokamak3d?(frameParams as TokamakMirrorParams).mode:undefined);
+      if (magneticAxisWidget) updateMagneticAxisWidget(magneticAxisWidget,renderCamera,isBoundedStage,isTokamak3d?(frameParams as TokamakMirrorParams).mode:undefined,isDeviceStage);
       renderer.render(scene, renderCamera);
       cssRenderer.render(scene, renderCamera);
       if (paintedCameraRef) {
@@ -1550,7 +1550,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         {activeLayers.has('velocityComponents')&&<div><span className="text-amber-300">v</span> = <span className="text-sky-300">v∥</span> + <span className="text-pink-300">v⊥</span></div>}
       </div>}
       {fusionState&&fusionParams.mode==='tokamak'&&<div data-testid="s01-torus-status" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded-lg border border-white/10 bg-slate-950/85 px-3 py-2 text-[11px] text-slate-200`}><div>给定外场 · 单粒子教学模型</div><div>{fusionStatus(fusionState,fusionParams)}</div></div>}
-      {plugin.meta.id === 'stse-em-devices-suite' && <div data-testid="s02-spatial-readout" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 right-3 z-10 rounded bg-slate-950/90 p-2 text-[11px] text-slate-200 break-words`}>{deviceFlight?flightReadout(deviceFlight):cyclotron?cyclotronReadout(params as EmDevicesParams,cyclotron):deviceState&&isSensorDevice((params as EmDevicesParams).device)?sensorReadout(deviceState,params as EmDevicesParams)+' · 蓝色箭头 B 出剖面 · 稳态示意': '归一化原理示意 · 蓝色箭头 B 垂直剖面 · 定量值见公式区'}{cyclotron&&cyclotron.arcIndex>=8&&<div className="mt-1 text-amber-200/80">浅色：抽样历史圆弧 · 亮色：最近实际轨迹</div>}</div>}
+      {plugin.meta.id === 'stse-em-devices-suite' && <div data-testid="s02-spatial-readout" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded bg-slate-950/90 p-2 text-slate-200 break-words`} style={{right:'clamp(88px,4vw,154px)',fontSize:'clamp(11px,.6vw,23px)',lineHeight:1.35}}>{deviceFlight?flightReadout(deviceFlight):cyclotron?cyclotronReadout(params as EmDevicesParams,cyclotron):deviceState&&isSensorDevice((params as EmDevicesParams).device)?sensorReadout(deviceState,params as EmDevicesParams)+' · 蓝色箭头 B 出剖面 · 稳态示意': '归一化原理示意 · 蓝色箭头 B 垂直剖面 · 定量值见公式区'}{cyclotron&&cyclotron.arcIndex>=8&&<div className="mt-1 text-amber-200/80">浅色：抽样历史圆弧 · 亮色：最近实际轨迹</div>}</div>}
       {plugin.meta.id === 'astro-orbital-mechanics' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系按各采样时刻变换历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
       <div data-testid={e10Solenoid?'e10-legend-stack':undefined} className={e10Solenoid?`pointer-events-none absolute left-3 ${presentationMode?'top-[80px] [@media(min-height:440px)]:w-max [@media(min-height:440px)]:max-w-[calc(100%_-_24px)] [@media(min-height:440px)]:flex-row [@media(min-height:440px)]:flex-wrap':'top-3'} z-10 flex max-w-[360px] flex-col items-start gap-1`:'contents'}>
       {vectorsVisible && (
@@ -1569,8 +1569,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         {params.geometryType==='finite-solenoid'&&activeLayers.has('fieldLines3d')?(presentationMode?'亮线：z-y 剖面 · 淡线：其他空间采样（非场强） · ':'亮线：z-y 观察剖面 · 淡线：其他空间采样（非场强） · '):''}虚线环：粒子中心被导体遮挡
       </div>}
       </div>
-       <div aria-hidden="true" data-testid="three-axis-widget" className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-lg border border-white/10 bg-slate-950/70 p-1 shadow-lg backdrop-blur">
-        {(plugin.meta.id === 'em-3d-magnetic-fields'||plugin.meta.id==='builder-composite-em-field'||plugin.meta.id==='stse-tokamak-magnetic-mirror') ? <svg data-magnetic-axis-widget="" viewBox="0 0 60 60" width="60" height="60" aria-label="实际物理坐标轴方向">
+       <div aria-hidden="true" data-testid="three-axis-widget" className={`pointer-events-none absolute ${plugin.meta.id==='stse-em-devices-suite'&&!presentationMode?'bottom-[78px]':'bottom-3'} right-3 z-10 rounded-lg border border-white/10 bg-slate-950/70 p-1 shadow-lg backdrop-blur`}>
+        {(plugin.meta.id === 'em-3d-magnetic-fields'||plugin.meta.id==='builder-composite-em-field'||plugin.meta.id==='stse-tokamak-magnetic-mirror'||plugin.meta.id==='stse-em-devices-suite') ? <svg data-magnetic-axis-widget="" viewBox="0 0 60 60" width="60" height="60" style={plugin.meta.id==='stse-em-devices-suite'?{width:'clamp(60px,3vw,120px)',height:'clamp(60px,3vw,120px)'}:undefined} aria-label="实际物理坐标轴方向">
           <circle cx="30" cy="30" r="1.8" fill="#cbd5e1" />
           {magneticAxisColors.map(axis => <g key={axis.name} data-physical-axis={axis.name}>
             <line x1="30" y1="30" x2="30" y2="30" stroke={axis.color} strokeWidth="1.8" strokeLinecap="round" />
