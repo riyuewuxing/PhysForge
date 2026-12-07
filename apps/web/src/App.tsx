@@ -210,6 +210,12 @@ const ClassroomApp: React.FC = () => {
   const hasPresentationFormula = store.telemetry.formulaItems.length > 0 || liveFormulas.length > 0;
   // Keep the formula card outside graph-rich 2D stages; an overlay hides actual plotted data.
   const portraitMechanicsLayout = portraitViewport && ['mech-kinematics-chase', 'mech-spring-separation', 'astro-orbital-mechanics', 'mech-dynamic-equilibrium', 'mech-constrained-velocity', 'mech-collision-recoil'].includes(plugin.meta.id);
+  // Direct portrait flagship stage: reserve a real formula lane instead of
+  // shrinking the induction apparatus beside an upper-right overlay, or
+  // allowing the circuit's terminal voltage label to approach that overlay.
+  // The reference landscape and existing Story paths are deliberately unchanged.
+  const portraitFlagshipDirectLayout = portraitViewport && store.appMode === 'stage' &&
+    ['em-induction-double-rod', 'builder-circuit-mna'].includes(plugin.meta.id);
   const portraitGeneratorLayout = portraitViewport && plugin.meta.id === 'em-ac-generator-rms';
   const portraitTransformerLayout = portraitViewport && plugin.meta.id === 'em-transformer-grid';
   // The narrow induction/vortex presentation needs a full-width stage, not a right-side formula overlay.
@@ -221,14 +227,14 @@ const ClassroomApp: React.FC = () => {
   const portraitQuantumLayout=portraitViewport&&plugin.meta.id==='modern-photoelectric-compton';
   const portraitHalfLifeLayout=portraitViewport&&plugin.meta.id==='modern-nuclear-recoil-decay'&&store.params.mode==='half-life-mc';
   const portraitCapacitorLayout=portraitViewport&&plugin.meta.id==='em-capacitor-millikan';
-  const densePresentationLayout = portraitRollingLayout || portraitChaosLayout || portraitFusionLayout || portraitCapacitorLayout || portraitHalfLifeLayout || portraitInductionLayout || portraitGeneratorLayout || portraitTransformerLayout || portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const densePresentationLayout = portraitFlagshipDirectLayout || portraitRollingLayout || portraitChaosLayout || portraitFusionLayout || portraitCapacitorLayout || portraitHalfLifeLayout || portraitInductionLayout || portraitGeneratorLayout || portraitTransformerLayout || portraitMechanicsLayout || ['optics-wave-interference', 'thermo-piston-gas-laws', 'thermo-cycles-kinetic-md', 'modern-photoelectric-compton', 'exp-electrical-error-lab', 'exp-mechanics-error-lab', 'em-electrostatic-field', 'stse-gravity-assist-rendezvous', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // A portrait title must keep every authored word, including generated and
   // authored Story decks. The existing formula lane and camera own their
   // geometry; wrapping changes neither physical state nor desktop typography.
   const wrapPortraitTitle = portraitViewport;
   const s02DirectSpatial = plugin.meta.id==='stse-em-devices-suite' && store.appMode==='stage' && store.view3dEnabled;
   const c01DirectSpatial = plugin.meta.id==='builder-composite-em-field' && store.appMode==='stage' && store.view3dEnabled;
-  const reservePresentationTitle = (portraitViewport && plugin.meta.id === 'exp-electrical-error-lab') || c01DirectSpatial || s02DirectSpatial || portraitRollingLayout || portraitChaosLayout || portraitFusionLayout || portraitCapacitorLayout || portraitHalfLifeLayout || portraitInductionLayout || s02StockStory || portraitGeneratorLayout || portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const reservePresentationTitle = (portraitViewport && plugin.meta.id === 'exp-electrical-error-lab') || c01DirectSpatial || s02DirectSpatial || portraitFlagshipDirectLayout || portraitRollingLayout || portraitChaosLayout || portraitFusionLayout || portraitCapacitorLayout || portraitHalfLifeLayout || portraitInductionLayout || s02StockStory || portraitGeneratorLayout || portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
   // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
   const dockTurntableStorySweep = wideLandscapeViewport && store.appMode === 'story' &&
