@@ -62,7 +62,7 @@ try{
     assert.equal(await detail.evaluate(n=>n.open),false);
     row.hero=await page.evaluate(()=>{
       const card=document.querySelector('[data-testid="fullscreen-formula"]'),bar=document.querySelector('[data-testid="fullscreen-controls"]'),stage=document.querySelector('[data-testid="three-stage-container"]');
-      return {card:card.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),bounds:JSON.parse(stage.dataset.e10SolenoidBounds),controls:[...bar.querySelectorAll('button')].map(n=>({id:n.dataset.testid,name:n.getAttribute('aria-label')??n.textContent,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height,visible:n.getBoundingClientRect().width>0}))};
+      return {card:card.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),bounds:JSON.parse(stage.dataset.e10SolenoidBounds),controls:[...bar.querySelectorAll('button')].map(n=>({id:n.dataset.testid,name:n.getAttribute('aria-label')??n.textContent,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height,visible:n.getBoundingClientRect().width>0&&!n.closest('details:not([open])')&&n.checkVisibility({visibilityProperty:true,contentVisibilityAuto:true})}))};
     });
     assert.ok(row.hero.card.height<=215&&Math.abs(row.hero.bar.width-256)<=4,'reference geometry not achieved');
     const visible=row.hero.controls.filter(n=>n.visible);assert.equal(visible.length,4);assert.ok(visible.every(n=>n.name&&n.height>=39),'missing core control');
@@ -70,10 +70,12 @@ try{
     const menu=page.getByTestId('e10-more-stage-tools');
     const summary=menu.locator('summary');
     assert.equal(await menu.evaluate(n=>n.open),false);
+    assert.equal(await menu.locator('button').evaluateAll(ns=>ns.filter(n=>{const r=n.getBoundingClientRect(),p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return n.contains(p)}).length),0,'closed tools must not receive pointer hits');
     await summary.click();assert.equal(await menu.evaluate(n=>n.open),true);
     row.menu=await menu.locator('button').evaluateAll(ns=>ns.map(n=>({id:n.dataset.testid,name:n.getAttribute('aria-label')??n.textContent,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height})));
     assert.deepEqual(row.menu.map(n=>n.id),['btn-stage-fbd','btn-toggle-story','btn-stage-blackout','btn-presenter']);
     assert.ok(row.menu.every(n=>n.name&&n.width>=40&&n.height>=39));
+    assert.equal(await menu.locator('button').evaluateAll(ns=>ns.filter(n=>{const r=n.getBoundingClientRect(),p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return n.contains(p)}).length),4,'opened tools must receive pointer hits');
     await shot('fullscreen-tools');
     await menu.getByTestId('btn-stage-blackout').click();
     await page.getByTestId('story-blackout').waitFor({state:'visible'});
