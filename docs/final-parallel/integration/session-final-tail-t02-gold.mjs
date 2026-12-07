@@ -17,7 +17,7 @@ const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence
 for(const k of keys)assert.equal(ledger.filter(r=>r[1]===k.model&&r[2]===k.preset).length,1);
 const out='artifacts/final-tail-t02-gold';fs.mkdirSync(out,{recursive:true});
 const root='apps/web/dist',index=fs.readFileSync(root+'/index.html');
-const report={source,product:'6927379f0779a70ae9bc485c8b55741b120f7818',scope:'FOUR_FLAGSHIP_CAPTURE_NOT_GOLD_SIGNOFF',indexSha256:hash(index),viewport:[1024,571],rows:[]};
+const report={source,product:'703fc2fc1628b7c08cf3f6e28198433cca017783',scope:'FOUR_FLAGSHIP_CAPTURE_NOT_GOLD_SIGNOFF',indexSha256:hash(index),viewport:[1024,571],rows:[]};
 const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
 const {server,origin}=await startDistServer(),browser=await launchBrowser();report.browser=browser.version();
 try{
@@ -63,9 +63,10 @@ try{
     assert.equal(await detail.evaluate(n=>n.open),false);
     row.hero=await page.evaluate(()=>{
       const card=document.querySelector('[data-testid="fullscreen-formula"]'),bar=document.querySelector('[data-testid="fullscreen-controls"]'),stage=document.querySelector('[data-testid="three-stage-container"]');
-      return {card:card.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),bounds:JSON.parse(stage.dataset.e10SolenoidBounds),controls:[...bar.querySelectorAll('button')].map(n=>({id:n.dataset.testid,name:n.getAttribute('aria-label')??n.textContent,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height,visible:n.getBoundingClientRect().width>0&&!n.closest('details:not([open])')&&n.checkVisibility({visibilityProperty:true,contentVisibilityAuto:true})}))};
+      return {card:card.getBoundingClientRect().toJSON(),bar:bar.getBoundingClientRect().toJSON(),stage:stage.getBoundingClientRect().toJSON(),layout:card.dataset.layout,legend:stage.querySelector('[data-testid="e10-legend-stack"]').getBoundingClientRect().toJSON(),bounds:JSON.parse(stage.dataset.e10SolenoidBounds),controls:[...bar.querySelectorAll('button')].map(n=>({id:n.dataset.testid,name:n.getAttribute('aria-label')??n.textContent,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height,visible:n.getBoundingClientRect().width>0&&!n.closest('details:not([open])')&&n.checkVisibility({visibilityProperty:true,contentVisibilityAuto:true})}))};
     });
     assert.ok(row.hero.card.height<=215&&Math.abs(row.hero.bar.width-256)<=4,'reference geometry not achieved');
+    assert.equal(row.hero.layout,'overlay');assert.ok(Math.abs(row.hero.stage.width-1024)<=2&&Math.abs(row.hero.stage.height-571)<=2,'full stage seam persists');assert.ok(row.hero.legend.right<=row.hero.card.left,'legend/card overlap');
     const visible=row.hero.controls.filter(n=>n.visible);assert.equal(visible.length,4);assert.ok(visible.every(n=>n.name&&n.height>=39),'missing core control');
     await shot('fullscreen');
     const menu=page.getByTestId('e10-more-stage-tools');
