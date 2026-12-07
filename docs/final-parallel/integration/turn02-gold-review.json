@@ -1,0 +1,53 @@
+{
+  "source": "f12f9a5277c815aa2418ba7b6df19e3b54d34df7",
+  "product": "a2c54269c14e451364958708c081712de4c55184",
+  "run": 47810850849,
+  "artifact": 16056415858,
+  "sha256": "56bf6b6dd0df504db3d07ee1f4ae3c52695f7acc08b3b244ac59d73928632edc",
+  "crc": "PASS",
+  "memberPngHashes": "9/9 PASS",
+  "browser": "158.0.8127.88",
+  "viewport": [
+    1024,
+    571
+  ],
+  "indexSha256": "aac00e7b8403d1a31a3bb5ea5db65a5e46288b423d644b9e838488222a71af05",
+  "captures": 4,
+  "errors": 0,
+  "externalRequests": 0,
+  "goldSignoff": "NOT_SIGNED",
+  "review": [
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-battery-drive",
+      "original": "01_workbench_em-workbench-after-play.png",
+      "sha256": "ef388108525b49a22580b37a831eb890312dc614c143be6bb75c9b1c8a295968",
+      "status": "VISUAL_GAP",
+      "observation": "200px inspector and 369px scope match reference occupancy approximately; rails/rod main geometry shorter and lower than reference; energy telemetry and true source/velocity/force/current differ with physical state. Preserve correct direction and real traces."
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "tir-water-air",
+      "original": "02_optics_clean-workbench-initial.png",
+      "sha256": "703c44edcf3d447735e741fe13b1747f917872ec904772d90dfe104d36880fa6",
+      "status": "VISUAL_GAP",
+      "observation": "Same 35 degree, n1=1.50,n2=1.00, theta2=59.4; interface x198..646 versus reference x288..775, intersection x422 versus x505, shorter ray lengths; use physically correct angle, not reference pixel angle. Formula panel taller but legible."
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "divider-lamp-measurement",
+      "original": "03_circuit_mna-workbench-after-play.png",
+      "sha256": "e50b40135ba82dc80dd906be0e01ebc7ad0c3f2f2ffe68cd62c35124cf1d9335",
+      "status": "VISUAL_GAP",
+      "observation": "Actual nonlinear circuit contains explicit series internal resistor and true currents/voltages, different from concept values. Main geometry, inset I-U chart, lower toolbar differ. Preserve circuit topology and solved measurements; target framing/material/size."
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-solenoid-3d",
+      "original": "04_fullscreen_3d-fullscreen.png",
+      "sha256": "c5ad3edf8f9c0e2043449dd2d79a7843348d524df186764aa58a66815e17bd95",
+      "status": "VISUAL_GAP",
+      "observation": "Copper material and cyan field lines present; actual dock formula 172x427 vs reference approximately 172x196; controls 411x52 vs reference approximately 256x52; coil shifted left, outer field lines crop, legends larger. Retain finite-solenoid Biot-Savart and local approximation qualifications; visual design unresolved."
+    }
+  ]
+}

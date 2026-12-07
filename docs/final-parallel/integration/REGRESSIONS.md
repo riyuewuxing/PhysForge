@@ -10,3 +10,5 @@
 - R4 v2 47807760429: 252/256, 4 actual red keys; 2545 rendered rows, 174px content, no font below existing min, all original source strings exact. Fixed rod aligned row break inside ordinary parentheses left illegal TeX; 2 exact prose strings overflow. Preserve all red evidence. v3 addresses exact text boundaries and outer alignment rows, no math token substitution.
 
 - Turn2 R5: actual product run 47809342006 shared-tests job 146595415799 failed on preexecution scope assertion for presentationCamera.test.ts (direct excluded-model reference). No Vitest execution in this job. Retain explicit NOT_RUN_SCOPE for that file and run other seven separately; do not alter old test or registry scope.
+
+- Turn 2 R4 closed in actual product a2c54269: v3 fixture 256/256, actual product 256/256 at 1024x768 and 1024x571; original formulas unchanged, normalized token comparison exact within defined layout-only normalization. Do not conflate this with full gold visual parity. R5 scope guard preserved, seven safe tests passed; excluded camera test NOT_RUN_SCOPE.
