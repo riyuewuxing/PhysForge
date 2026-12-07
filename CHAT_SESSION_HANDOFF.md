@@ -5,7 +5,7 @@
 
 
 ## 当前最终集成接管（2026-12-07，会话一 Turn 2 已验收工作包）
-本分支 cloud/v4-final-integration 的最新实际接管入口为 [HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)。先读此入口、REGRESSIONS.md、formula-red-queue.tsv 及三份回执和候选台账。历史会话簇编号不改；本接管独立标识为 Final integration Turn 1，未核实全局簇号不编造。产品 609dade254b7e5d58c95260984c197cba43c335a；旧一二交付已集成，176 正式签收冻结、256 候选证据、2 HOLD；177 文件/1301 断言通过但公式实际产品仍有 178 红，隔离原型 41/46 通过，未落入产品。Turn 2 已关闭公式真实红项并完成双画幅256/256、双路径E2E及公共测试。最新产品 a2c54269c14e451364958708c081712de4c55184；231文件/1669累计断言。四旗舰同源原图对照仍有视觉差距，下一轮优先按详细交接中的四金图差距整改并完成可授权最终门禁。禁止将候选当作签收、访问本地 MCP、私库构建、main 合并或部署。用户新会话必须沿本分支最新检查点，不回到旧 Dot 交接。
+本分支 cloud/v4-final-integration 的最新接管入口为 [HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)。当前独立最终集成会话 Turn 2，历史全局簇号不编造。实际产品 a2c54269c14e451364958708c081712de4c55184；Turn 1 原始集成产品 609dade2 仅作历史对照。两线成果已统一；176 正式签收冻结、256 独立候选证据、2 HOLD_ISOLATION。Turn 1 的178个公式红项已在 Turn 2 实际产品关闭：1024×768及1024×571均256/256；双路径E2E通过；231不同测试文件/1669累计断言（跨两个产品版本）。四旗舰同源原图对照仍有明确视觉差距，先读 turn02-gold-review.json、turn02-formula-product-receipt.json、turn02-reference-host-receipt.json 和 REGRESSIONS.md。历史 formula-red-queue.tsv 仅作旧失败记录，不是当前整改队列。下轮优先四金图差距及剩余可授权最终门禁；完整L3、43模型、实机/GPU/BYOK仍未签收。禁止将候选当作正式签收、访问本地MCP、私库构建、main合并或部署。
 
 ## 会话簇机制
 - 当前会话登记为会话簇 004。每个真正的新 Chat 施工会话首次读取本文件并接手时登记下一簇（002、003……），从 Turn 1 开始；不是要求自动创建其他会话。当前会话内继续则沿用簇号递增 Turn；中断恢复沿用同一 Turn，不能虚增。用户决定何时换会话，通常约 5–6 Turn，不设强制退出轮次。
