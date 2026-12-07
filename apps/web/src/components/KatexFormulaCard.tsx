@@ -20,14 +20,20 @@ function renderLatex(latex: string): string {
 }
 
 /** Numeric values are a separate subtree. Updating telemetry cannot replace live scrub tokens. */
-const StageReadoutLine = React.memo(({ id, latex }: { id: string; latex: string }) => {
-  const html = useMemo(() => renderLatex(latex), [latex]);
+const StageReadoutLine = React.memo(({ id, latex, compactReflow = false }: { id: string; latex: string; compactReflow?: boolean }) => {
+  const html = useMemo(() => (compactReflow ? compactFormulaLines(latex) : [latex]).map(renderLatex), [latex, compactReflow]);
   const row = useRef<HTMLDivElement>(null);
   useReferenceFormulaFit(row);
+  // Keep the authored readout identity and original TeX. Only the selected
+  // stage presentation rows gain independent visual break opportunities.
+  if (compactReflow) return <div ref={row} data-readout-id={id} data-source-substituted-latex={latex}>
+    {html.map((markup, i) => <div key={i} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
+      dangerouslySetInnerHTML={{ __html: markup }} />)}
+  </div>;
   return <div ref={row} data-readout-id={id} className="pf-katex-row overflow-x-auto text-xs text-emerald-300"
-    dangerouslySetInnerHTML={{ __html: html }} />;
+    dangerouslySetInnerHTML={{ __html: html[0] ?? '' }} />;
 });
-export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[] }> = ({ items }) => {
+export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem[]; compactReflowIds?: readonly string[] }> = ({ items, compactReflowIds }) => {
   const [expanded, setExpanded] = React.useState(true);
   const results = items.filter(item => Boolean(item.substitutedLatex));
   if (!results.length) return null;
@@ -37,7 +43,7 @@ export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem
       <span>实时数值</span><span aria-hidden="true">{expanded ? '−' : '+'}</span>
     </button>
     {expanded && <div className="max-h-[24vh] space-y-1 overflow-y-auto text-center" data-testid="stage-formula-values">
-      {results.map(item => <StageReadoutLine key={item.id} id={item.id} latex={item.substitutedLatex!} />)}
+      {results.map(item => <StageReadoutLine key={item.id} id={item.id} latex={item.substitutedLatex!} compactReflow={compactReflowIds?.includes(item.id)} />)}
     </div>}
   </section>;
 };
