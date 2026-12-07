@@ -1,0 +1,112 @@
+name: Recovery Chat01 premerged full route E2E rehearsal
+on:
+  push:
+    branches: ['cloud/v4-final-recovery-chat01']
+    paths: ['.github/workflows/v4-final-recovery-chat01-premerge-e2e.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolated-e2e:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: root
+            base: /
+          - name: subpath
+            base: /PhysForge/
+    env:
+      VITE_BASE_PATH: ${{ matrix.base }}
+      PF_E2E_BASE_PATH: ${{ matrix.base }}
+      CANDIDATE_SHA: ${{ github.sha }}
+      PHYSFORGE_DELIVERY_REPORT: artifacts/premerge-e2e/report.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - name: Rehearse exact approved old Chat01 product changes
+        run: |
+          git fetch --no-tags --depth=1 origin 1c5cc8c1af52b80a4991894d48f4083a08fdcf32 0030219c105ce90083fff312d59c0c443e0b5c59
+          node docs/final-parallel/recovery-chat01/turn02-premerge.mjs
+      - run: pnpm install --frozen-lockfile
+      - name: Verify isolated route scope and build
+        run: |
+          test ! -e simulations/stse-em-launch-regen-brake
+          ! grep -q 'stse-em-launch-regen-brake' simulations/catalog.ts simulations/registry.ts scripts/e2e-subpath-and-export.mjs
+          node --check scripts/e2e-subpath-and-export.mjs
+          mkdir -p artifacts/premerge-e2e
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import path from 'node:path';import {createHash} from 'node:crypto';import {gzipSync} from 'node:zlib';
+          const root='apps/web/dist',hash=b=>createHash('sha256').update(b).digest('hex');
+          const html=fs.readFileSync(root+'/index.html'),entry=html.toString().match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)?.[1];assert.ok(entry?.startsWith(process.env.VITE_BASE_PATH+'assets/'));
+          const gzip=gzipSync(fs.readFileSync(root+'/'+entry.slice(process.env.VITE_BASE_PATH.length))).length;assert.ok(gzip<350*1024);
+          const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,'en')).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):[[path.relative(root,p),hash(fs.readFileSync(p))]];});
+          fs.writeFileSync('artifacts/premerge-e2e/build.json',JSON.stringify({source:process.env.GITHUB_SHA,base:process.env.VITE_BASE_PATH,scope:'ISOLATED_PREMERGE_REHEARSAL_NOT_FINAL_L3',entry,gzip,indexSha256:hash(html),distSha256:hash(JSON.stringify(walk(root))),premergeSha256:hash(fs.readFileSync('artifacts/premerge/merge.json'))},null,2));
+          JS
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Run existing full route E2E without reducing assertions
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          set -o pipefail
+          pnpm test:e2e:subpath 2>&1 | tee artifacts/premerge-e2e/e2e.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-chat01-premerge-e2e-${{ matrix.name }}
+          path: |
+            artifacts/premerge/
+            artifacts/premerge-e2e/
+          if-no-files-found: error
+          retention-days: 14

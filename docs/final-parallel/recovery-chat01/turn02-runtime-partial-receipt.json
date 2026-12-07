@@ -1,0 +1,34 @@
+{
+  "turn": 2,
+  "source": "d410d256c6fa3d435047b1c84d18c1b886dcfc1c",
+  "run": 47756196631,
+  "scope": "premerged disposable runner only",
+  "verified": {
+    "x02": {
+      "artifact": 16031748038,
+      "zipSha256": "b0a79b9ffcb4b85b342cbcea6f4a089c367aff66d9a96aab179af75d8d2f7b2d",
+      "rows": 24,
+      "layerRestore": 24,
+      "memberHashes": 54,
+      "errors": 0,
+      "external": 0
+    },
+    "s01": {
+      "artifact": 16031479670,
+      "zipSha256": "f8bf1543448c5b0f9a09cfdb6b4136f41476d459964c824308d91801d9539b55",
+      "rows": 6,
+      "layerRestore": 6,
+      "memberHashes": 7,
+      "errors": 0,
+      "external": 0
+    }
+  },
+  "remaining": [
+    "f02-offline",
+    "p04-host"
+  ],
+  "status": "PARTIAL_RUNTIME_VERIFIED",
+  "strictNew": 0,
+  "otherObserved": "f5658a031d0698a3152d968b6d69a54d780af995",
+  "otherStrict": 0
+}

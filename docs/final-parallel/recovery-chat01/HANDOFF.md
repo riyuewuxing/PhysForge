@@ -38,3 +38,6 @@ Public repository, exact recovery01 HEAD fac9a66a6d56be646f1a749636e1d6ca070b0c7
 
 ### Turn 2 increment — actual isolated premerge R1
 47755721407 green: 18/18 exact approved files, 2 explicit unions + 2 clean shared three-way merges, 27/27 discovered tests 255/255, both host typechecks and build pass (338980 bytes gzip). ZIP SHA/CRC verified. See turn02-premerge-receipt.json. Product branches unchanged; this is a disposable runner premerge, not final integration. Follow-up reuses identical merged source for X02/F02/S01 file paths and P04 phone/compact generated Story plus 3 real export contract tests. No mixed module.
+
+### Turn 2 increment — shared offline conflict gates
+Actual premerge runtime run 47756196631: X02 24/24 and S01 6/6 pass; verified ZIP SHA/CRC, 54+7 member hashes, actual raster hide/restore and physical state preservation. F02/P04 jobs remain pending at this checkpoint. Recovery02 observed f5658a031d0698a3152d968b6d69a54d780af995, strict 0/13. Full generic route E2E rehearsal now runs original unweakened harness on safe 42-model disposable premerge at both root/subpath; never counts as final L3, and C01/S02 still independent HOLD. Mixed module absent. No final integration branch.
