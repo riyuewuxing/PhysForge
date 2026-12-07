@@ -106,7 +106,7 @@ jobs:
       fail-fast: false
       matrix:
         group: [r02, r03]
-        suite: [portrait, desktop, uhd, native, controls, offline]
+        suite: [story-compact, story-wide, story-uhd, story-phone]
     env:
       VITE_BASE_PATH: /PhysForge/
       PF_GROUP: ${{ matrix.group }}
@@ -176,9 +176,10 @@ jobs:
           node --check docs/final-parallel/recovery-chat01/p04-offline.mjs
           status=0
           case "$PF_SUITE" in
-            portrait) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" phone || status=1 ;;
-            desktop) for view in compact hd fhd qhd; do node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" "$view" || status=1; done ;;
-            uhd) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" uhd || status=1 ;;
+            story-phone) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" phone story-only || status=1 ;;
+            story-compact) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" compact story-only || status=1 ;;
+            story-wide) for view in hd fhd qhd; do node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" "$view" story-only || status=1; done ;;
+            story-uhd) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" uhd story-only || status=1 ;;
             native) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" native || status=1 ;;
             controls) node docs/final-parallel/recovery-chat01/p04-controls.mjs "$PF_GROUP" || status=1 ;;
             offline) node docs/final-parallel/recovery-chat01/p04-offline.mjs "$PF_GROUP" || status=1 ;;

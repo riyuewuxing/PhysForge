@@ -4,3 +4,6 @@
 - P04 stock portrait camera must not override authored, manual, tween, replay, non-ground, 3D or dragging view. Exact generated deck and reset-pause match required, restore only owned camera. Test actual story and control state, not merely source assertions.
 - R03 static Minkowski no artificial clock; TDSE region occupancies not asymptotic R/T at finite times. Preserve independent event/energy/norm checks and actual native paused state.
 - No mixed module or excluded rows exercised. All scoped/fixture passes remain distinct from release.
+
+## Recovery Turn 1 — stock landscape Story
+- b56b788259b924d474914ce60d6a7413c738ad17 / run 47750714507: four desktop/UHD group jobs red; phone/native/control/offline green. See turn01-r01-receipt.json. Measured-lane override previously portrait-only; extend exact stock reset-pause deck guard to all positive viewport sizes. No physics change. Story-only follow-up preserves original full matrix; rerun every size/theme (including unchanged phone). Strict HOLD until original reviews and remaining gates close.

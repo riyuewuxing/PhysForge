@@ -1,0 +1,39 @@
+{
+  "turn": 1,
+  "source": "b56b788259b924d474914ce60d6a7413c738ad17",
+  "run": 47750714507,
+  "scope": "isolated P04, no release or final integration",
+  "build": {
+    "passed": 46,
+    "files": 4,
+    "gzipBytes": 338053,
+    "distSha256": "d63ba138f054513f9e54c35b951fd35fdf591c5bd5c321352a2fceb4a1e33702",
+    "artifact": 16030346543
+  },
+  "artifacts": {
+    "r02": {
+      "portrait": 16030440098,
+      "controls": 16030227431,
+      "native": 16030136934,
+      "offline": 16029064841,
+      "desktop": 16028924702,
+      "uhd": 16029293552
+    },
+    "r03": {
+      "portrait": 16029822055,
+      "controls": 16029911877,
+      "native": 16030440144,
+      "offline": 16028889769,
+      "desktop": 16029592603,
+      "uhd": 16029983312
+    }
+  },
+  "status": "HOLD",
+  "observations": [
+    "216 risk captures; failures confined to landscape Story; all workbench/classroom/phone captures report no glyph issues",
+    "Both groups control/native/offline jobs passed; 11 SVG exports; 12 offline cases",
+    "Compact original TDSE and double pendulum visually reviewed: excessive unused space and dense labels; wide stock Story title occlusion; UHD double pendulum title clipping",
+    "Root cause: stock Story camera measured-lane override guarded to portrait only. Extend exact stock-deck guard to landscape; preserve authored/manual/replay/3D exclusions."
+  ],
+  "strictNew": 0
+}

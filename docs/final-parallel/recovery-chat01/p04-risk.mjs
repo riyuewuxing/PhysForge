@@ -11,7 +11,9 @@ assert.equal(fs.existsSync('simulations/stse-em-launch-regen-brake'),false);
 assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),process.env.GITHUB_SHA);
 assert.ok(['native',...Object.keys(sizes)].includes(mode),'unsupported fixture mode');
 assert.ok(group!=='c01'||mode!=='phone','C01 authored beats use the independent Story audit');
-const targetId=process.argv[4];
+const storyOnly=process.argv[4]==='story-only';
+assert.ok(!storyOnly||!native);
+const targetId=storyOnly?undefined:process.argv[4];
 assert.ok(!targetId,'no narrowed case in recovery fixture');
 const out='artifacts/chat02-session02-p04-phone-'+group+(mode==='phone'?'':'-'+mode);
 const groups={
@@ -32,7 +34,7 @@ const hash=b=>createHash('sha256').update(b).digest('hex'),source=execFileSync('
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
 assert.equal(build.source,source);assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
 fs.mkdirSync(out,{recursive:true});
-const report={source,build,mode,group,rows:[],errors:[],external:[],status:'RUNNING'};
+const report={source,build,mode,group,storyOnly,rows:[],errors:[],external:[],status:'RUNNING'};
 const {server,origin}=await startDistServer(),browser=await launchBrowser();
 const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report));
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
@@ -154,7 +156,7 @@ try{
     }
     row.status=row.exports.some(e=>e.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';
    }
-   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');if(mode==='uhd'&&key==='c01'){
+   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);if(!storyOnly)await snap(page,row,t+'-workbench');await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();if(!storyOnly)await snap(page,row,t+'-classroom');if(mode==='uhd'&&key==='c01'){
      if(key==='c01'){
        const play=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
        await play.click();
@@ -171,7 +173,7 @@ try{
  }
  }
  assert.equal(report.rows.length,3,'exact three P04 presets per group');
- for(const row of report.rows){if(!row.errors.length){if(native){assert.equal(row.exports.length,row.id==='minkowski-lorentz-twins'?1:2,'native matrix incomplete');}else assert.equal(row.captures.length,6,'both themes × workbench/classroom/Story required');}}
+ for(const row of report.rows){if(!row.errors.length){if(native){assert.equal(row.exports.length,row.id==='minkowski-lorentz-twins'?1:2,'native matrix incomplete');}else assert.equal(row.captures.length,storyOnly?2:6,'both themes × required presentation modes');}}
  report.status=report.rows.some(r=>r.errors.length||r.captures.some(c=>c.issues.length))||report.errors.length||report.external.length?'HOLD_CAPTURE_FAILURE':'CAPTURED_REVIEW_PENDING';
  assert.equal(report.status,'CAPTURED_REVIEW_PENDING');
 }finally{await browser.close();await new Promise(r=>server.close(r));save();}

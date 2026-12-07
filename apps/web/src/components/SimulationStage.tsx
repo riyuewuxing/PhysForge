@@ -635,7 +635,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const constrainedFitKeyRef=useRef('');
   const rollingFitKeyRef=useRef('');
   const relativityFitKeyRef=useRef('');
-  const p04PortraitStoryCameraRef=useRef<{model:string;key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
+  const p04StockStoryCameraRef=useRef<{model:string;key:string;original:CameraTransform;applied:CameraTransform;zoomBase:number}|null>(null);
   const advancedSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const projectileSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
   const inductionSafeRef=useRef<{key:string;safe:ProjectileSafeRect}|null>(null);
@@ -703,7 +703,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     m11StockStoryCameraRef.current = null;
     m03StockStoryCameraRef.current = null;
     workbenchFitKeyRef.current='';workbenchLaneRef.current=null;o01NewtonPresentationRef.current=null;x01ReferenceLaneRef.current=null;
-    p04PortraitStoryCameraRef.current=null;
+    p04StockStoryCameraRef.current=null;
     b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;rollingFitKeyRef.current='';advancedSafeRef.current=null;relativityFitKeyRef.current='';
     cradleSafeRef.current=null;chaseSafeRef.current=null;constrainedFitKeyRef.current='';projectileSafeRef.current=null;inductionSafeRef.current=null;contactSafeRef.current=null;verticalSafeRef.current=null;turntableSafeRef.current=null;springSafeRef.current=null;collisionSafeRef.current=null;capacitorSafeRef.current=null;electroTubeFitRef.current=null;b5SafeRef.current=null;acSafeRef.current=null;wireSafeRef.current=null;eddySafeRef.current=null;generatorSafeRef.current=null;transformerSafeRef.current=null;lcSafeRef.current=null;waveSafeRef.current=null;rippleSafeRef.current=null;orbitCompareSafeRef.current=null;m10BinarySafeRef.current=null;m10HohmannSafeRef.current=null;m10OpenSafeRef.current=null;m10ClosedSafeRef.current=null;o01FitKeyRef.current='';rutherfordFitKeyRef.current='';atomicFitKeyRef.current='';quantumAtomicStockRef.current=null;
     cameraRef.current = initialCamera;
@@ -1844,12 +1844,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const p04Stock=!!p04Beat&&p04Deck?.modelId===p.meta.id&&p04Deck.id===p.meta.id+':presets'&&
       p04Deck.beats.length===p.presets.length&&p04Deck.beats.every((beat,i)=>beat.id===p.presets[i]?.id&&
         beat.title===p.presets[i]?.name&&beat.caption===beat.title&&!beat.camera&&beat.simAction==='reset-pause'&&beat.paramTweenMs===0)&&
-      latestRef.current.presentationMode&&p04View.width<=500&&p04View.height>=.9*p04View.width&&
+      latestRef.current.presentationMode&&p04View.width>0&&p04View.height>0&&
       latestRef.current.activeFrameId==='ground'&&!showThreeRef.current&&!userTransformedViewRef.current&&
       !storyCameraTweenRef.current&&scrub===null&&!dragModeRef.current;
-    const p04Prior=p04PortraitStoryCameraRef.current;
+    const p04Prior=p04StockStoryCameraRef.current;
     if(p04Prior&&(!p04Stock||p04Prior.model!==p.meta.id||cameraRef.current!==p04Prior.applied)){
-      p04PortraitStoryCameraRef.current=null;
+      p04StockStoryCameraRef.current=null;
       if(p04Prior.model===p.meta.id&&cameraRef.current===p04Prior.applied&&
           !userTransformedViewRef.current&&!storyCameraTweenRef.current){
         cameraRef.current=p04Prior.original;baseScaleRef.current=p04Prior.zoomBase;
@@ -1867,13 +1867,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         o.rect.right-o.rect.left>=v.width*.5?{...o,role:'dock' as const}:o);
       const safe=measuredFiniteDiagramLane(v.width,v.height,corrected,true);
       const key=JSON.stringify([p04Beat?.id,latestRef.current.resetNonce,pm.mode,pm.l1M,pm.l2M,v.width,v.height,v.dpr,safe]);
-      if(p04PortraitStoryCameraRef.current?.key!==key){
+      if(p04StockStoryCameraRef.current?.key!==key){
         const next=p04IsAdvanced
           ?(p as unknown as AdvancedStagePlugin).fitAdvancedViewport(drawState as ChaosNormalCoriolisState,pm as ChaosNormalCoriolisParams,v,safe)
           :(p as unknown as RelativityStagePlugin).fitRelativityViewport(pm as RelativityQuantumParams,v,safe);
         if(next){
-          const prior=p04PortraitStoryCameraRef.current;
-          p04PortraitStoryCameraRef.current={model:p.meta.id,key,original:prior?.original??cameraRef.current,applied:next,zoomBase:prior?.zoomBase??baseScaleRef.current};
+          const prior=p04StockStoryCameraRef.current;
+          p04StockStoryCameraRef.current={model:p.meta.id,key,original:prior?.original??cameraRef.current,applied:next,zoomBase:prior?.zoomBase??baseScaleRef.current};
           cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(100);
         }
       }
