@@ -1,0 +1,169 @@
+{
+  "turn": 3,
+  "product": "a4c50072e01b2454474adc9a37137a7b09939e4b",
+  "scope": "ISOLATED_42_MODEL_CANDIDATE_NOT_FINAL_L3",
+  "sources": {
+    "main": "f92c1f353390b0444aacdc3814dfeca58941afb0",
+    "disclosure": "9a2e36d0630a1e47c83f41fd123a95f4f2c15363",
+    "sameProduct": "a0794aeaeea99054935ae554917ef907be9d2ddd"
+  },
+  "runs": {
+    "main": 47815411286,
+    "disclosure": 47816167776,
+    "sameProduct": 47816785829
+  },
+  "mainJobs": {
+    "passed": 8,
+    "failed": 1,
+    "failedReason": "R7 native closed details can retain nonzero child bounding boxes; hit-testing audit correction only; closed by disclosure run"
+  },
+  "formula": {
+    "viewport": [
+      1024,
+      571
+    ],
+    "keys": 256,
+    "passed": 256,
+    "rows": 2552,
+    "originalSourceDifferencesVsTurn2": 0,
+    "substitutedDifferencesVsTurn2": 0,
+    "minFontPx": 18,
+    "errors": 0,
+    "externalRequests": 0,
+    "artifacts": [
+      {
+        "id": 16057327263,
+        "sha256": "184e00c6a849b5fa18a0a169d092504bb1299690e5c3a82cfa0ce144795ac51d",
+        "keys": 63
+      },
+      {
+        "id": 16057284821,
+        "sha256": "7f946c6124d3a30f9f2fd07575eeb2f6b5d3c4db4a9e33736c6999cc02622bab",
+        "keys": 63
+      },
+      {
+        "id": 16056958743,
+        "sha256": "a3d8b07daf0eba713b24b34ca2687c1a933509dc4c65cfb5d6b1488d5ddbde9f",
+        "keys": 65
+      },
+      {
+        "id": 16058012555,
+        "sha256": "1c2c03b75ba3f09a16f107266ac9b7a5791d8cdf59ac609ca25823de3d3c6eb7",
+        "keys": 65
+      }
+    ]
+  },
+  "affectedTests": {
+    "files": 24,
+    "passed": 233,
+    "artifact": 16056963519,
+    "sha256": "4ef77914ce0e950b3e483d946c4aba45a2c5a282388aebe23e3f5ce38844a5f6",
+    "hostTypechecks": "PASS"
+  },
+  "sameProduct": {
+    "files": 231,
+    "assertions": 1670,
+    "passed": 1670,
+    "unmockedFetchBlocked": true,
+    "artifact": 16058208276,
+    "sha256": "79329323d7631a3483c481be9887afa72ec609c3b8883f455eb7cc7aaa2ff758",
+    "teachingPacks": 6,
+    "physicsQuestions": 20,
+    "sceneFiles": 10,
+    "headlessInvariants": 23,
+    "verifiedOriginalCommands": [
+      "pnpm verify:packs",
+      "pnpm verify:scenes"
+    ]
+  },
+  "e2e": {
+    "root": {
+      "artifact": 16057538834,
+      "sha256": "6614324ea6f81c626eeb68405df122592a83b8b7803846e99eafd99aa54ea832",
+      "gzip": 341036
+    },
+    "subpath": {
+      "artifact": 16058570540,
+      "sha256": "ea8eb870a30059dcdf54547a95ee21c574b81e04f810e7a255f2ba81a6151bdf",
+      "gzip": 341061
+    },
+    "limit": 358400,
+    "morphRowsEach": 6,
+    "errors": 0,
+    "externalRequests": 0
+  },
+  "p0": {
+    "artifact": 16057277465,
+    "sha256": "ecec73c9fa42538fd579cea11236947b83a6bebe6beacb7148b7db704a45f936",
+    "goldScenarios": [
+      "E04",
+      "B3",
+      "B2",
+      "E10"
+    ],
+    "f04Viewports": [
+      "1024x768",
+      "1440x900",
+      "1920x1080"
+    ],
+    "errors": 0,
+    "softwareRenderer": "SwiftShader",
+    "samples": 600,
+    "p50ms": 66.7,
+    "p95ms": 100,
+    "over33ms": 599,
+    "physicalGPU": "NOT_RUN"
+  },
+  "gold": {
+    "artifact": 16058315785,
+    "sha256": "8e9d0070a25a058913ca5f3c5314eb1a9e85ad0cf3133e9979ae99ebffb9e66c",
+    "memberHashes": "11/11 PASS",
+    "viewport": [
+      1024,
+      571
+    ],
+    "rows": 4,
+    "status": "CAPTURED_NOT_SIGNED",
+    "card": {
+      "w": 172.03125,
+      "h": 195.984375
+    },
+    "bar": {
+      "w": 255.984375,
+      "h": 51.953125
+    },
+    "bodyFitOverlaps": 0,
+    "bodyBounds": [
+      329.49983843013786,
+      172.07366285299773,
+      683.2617579303978,
+      448.5022087887481
+    ],
+    "closedMenuPointerHits": 0,
+    "openMenuPointerHits": 4,
+    "buttonHeight": 39.984375,
+    "detailsReadoutInside": true,
+    "katexErrors": 0,
+    "verifiedInteractions": [
+      "menu",
+      "blackout/unblackout",
+      "formula details",
+      "2D/3D",
+      "FBD",
+      "story",
+      "exit fullscreen"
+    ],
+    "note": "Presenter button visible/hit-testable, no actual presenter-device session. Peripheral field lines may crop in explicit body mode. No pixel-perfect claim."
+  },
+  "archiveCrcAndSha256": "PASS",
+  "formalStrict": 176,
+  "independentEvidence": 256,
+  "holdIsolation": 2,
+  "fullL3": "NOT_RUN",
+  "vault43": "NOT_RUN_SCOPE",
+  "mixedCameraTest": "NOT_RUN_SCOPE",
+  "deviceGPU": "NOT_RUN",
+  "realBYOK": "NOT_RUN",
+  "agentDispatch": "none",
+  "activeDuration": "unknown; no continuous active-time samples"
+}

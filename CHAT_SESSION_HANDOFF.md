@@ -4,8 +4,8 @@
 权威详细证据：[V4_CHAT_REMAINING_PROGRESS.md](docs/V4_CHAT_REMAINING_PROGRESS.md)；当前分工：[V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md](docs/V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md)；状态协议：[V4_AGENT_EXECUTION_STATUS_PROTOCOL.md](docs/V4_AGENT_EXECUTION_STATUS_PROTOCOL.md)；工程宪法：[AGENTS.md](AGENTS.md)。
 
 
-## 当前最终集成接管（2026-12-07，会话一 Turn 2 已验收工作包）
-本分支 cloud/v4-final-integration 的最新接管入口为 [HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)。当前独立最终集成会话 Turn 2，历史全局簇号不编造。实际产品 a2c54269c14e451364958708c081712de4c55184；Turn 1 原始集成产品 609dade2 仅作历史对照。两线成果已统一；176 正式签收冻结、256 独立候选证据、2 HOLD_ISOLATION。Turn 1 的178个公式红项已在 Turn 2 实际产品关闭：1024×768及1024×571均256/256；双路径E2E通过；231不同测试文件/1669累计断言（跨两个产品版本）。四旗舰同源原图对照仍有明确视觉差距，先读 turn02-gold-review.json、turn02-formula-product-receipt.json、turn02-reference-host-receipt.json 和 REGRESSIONS.md。历史 formula-red-queue.tsv 仅作旧失败记录，不是当前整改队列。下轮优先四金图差距及剩余可授权最终门禁；完整L3、43模型、实机/GPU/BYOK仍未签收。禁止将候选当作正式签收、访问本地MCP、私库构建、main合并或部署。
+## 当前最终集成接管（2026-12-07，会话一 Turn 3 已验收工作包）
+本分支 cloud/v4-final-integration 的最新接管入口为 [HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)。独立最终集成 Turn 3，实际产品 a4c50072e01b2454474adc9a37137a7b09939e4b；四旗舰实质视觉整改、E10 255.98px控制栏/195.98px公式卡和菜单真实交互通过；参考画幅256/256、双路径E2E、旧P0均通过。此前跨版本231文件/1669断言已在同一产品汇总复验为231/1670全通过；6教学包20题、10场景23不变量通过。详见 [turn03-final-receipt.json](docs/final-parallel/integration/turn03-final-receipt.json)。176正式签收冻结、256独立候选证据、2 HOLD_ISOLATION；四金图尚非最终逐像素签收。下一轮先做剩余实图审查及关键多画幅/手机可达性复验、最终安全证据整合；完整L3、43模型、vault、实机/GPU/BYOK仍未签收。禁止候选冒充正式签收、访问本地MCP、私库构建、main合并或部署。
 
 ## 会话簇机制
 - 当前会话登记为会话簇 004。每个真正的新 Chat 施工会话首次读取本文件并接手时登记下一簇（002、003……），从 Turn 1 开始；不是要求自动创建其他会话。当前会话内继续则沿用簇号递增 Turn；中断恢复沿用同一 Turn，不能虚增。用户决定何时换会话，通常约 5–6 Turn，不设强制退出轮次。
