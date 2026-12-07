@@ -1,0 +1,163 @@
+{
+  "cluster": "new recovery Chat02",
+  "turn": 2,
+  "closed": true,
+  "priorPrematureResponse": "same turn resumed; regression documented, no sampled elapsed time",
+  "product": "c6e358fe1d767347481d9be05d95577a27f0428d",
+  "ledger": "74468fe030de9667ffc861e305385b6c58b28530",
+  "historicalSigned": 22,
+  "recoveryAssigned": 13,
+  "newStrict": 11,
+  "ownHistoricalAndNew": 33,
+  "originalTotal": 41,
+  "transferredToChat01": 6,
+  "remainingHold": [
+    "ev-pure-em-regen-brake",
+    "ev-blended-regen-mech"
+  ],
+  "runs": [
+    {
+      "id": 47774982841,
+      "source": "daac9f02c1c263e95e6a6c6c2f21b6ba40cb16b8",
+      "jobs": 3,
+      "scope": "S02 exact stock state and six-size dual-theme visual",
+      "png": 204,
+      "artifacts": [
+        {
+          "id": 16039164794,
+          "sha256": "f0f6a78fb5b4cab5465c99b5b977c1cc9be6bad49c6dd9c49543464554688a4e",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        },
+        {
+          "id": 16039788003,
+          "sha256": "f7a8b8956e4c17aa3b416e4a5a64c967b06561b114bddc182d89e2cf80ac4346",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        },
+        {
+          "id": 16040745516,
+          "sha256": "0de61f0e25fd6c007c3ec9c84f5daa9bd484849924d9eba22d61e2b3ad9af5e1",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        }
+      ],
+      "status": "success"
+    },
+    {
+      "id": 47775257973,
+      "source": "6f6ad3ae69a1ea8df3639b8e27e2d47e0d5e7ab6",
+      "jobs": 1,
+      "scope": "C01 actual UHD camera ownership before HUD change",
+      "png": 12,
+      "artifacts": [
+        {
+          "id": 16040316977,
+          "sha256": "98e022bbd2e152b289f1f68a69eff89d883fc37a577721f0a08fc5e203cd1f68",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        }
+      ],
+      "status": "success"
+    },
+    {
+      "id": 47776981759,
+      "source": "7a6d15028f5087661fbb1e7fb7cb4850c1583ba9",
+      "jobs": 3,
+      "scope": "C01 repaired 2D HUD six-size stock/direct, 60 physical late samples",
+      "png": 180,
+      "artifacts": [
+        {
+          "id": 16040433180,
+          "sha256": "86bf21e1d1e057b0c733a3242f60abe8865c0119b446602a924d91b1fa1bec5d",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        },
+        {
+          "id": 16040878538,
+          "sha256": "026ea9e64fd1272dfbdbfe9356504f48b7e140b32240cc9e9520f0d5955656a2",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        },
+        {
+          "id": 16040826846,
+          "sha256": "1a665a7e4c641ef8894bec2c4b5fbbfd774913a295d984ac642bcaafe5d10194",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        }
+      ],
+      "status": "success"
+    },
+    {
+      "id": 47777175530,
+      "source": "072aaa3649a23f3b321bdf56f780cd9ca5731d1b",
+      "jobs": 2,
+      "scope": "C01 and S02 particles actual file:// controls (16 rows)",
+      "png": 54,
+      "html": 2,
+      "artifacts": [
+        {
+          "id": 16040651909,
+          "sha256": "a18e80ba14a038c889ed116b9fdc29e12931ead948255a7da605fa2f4cbc9c72",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        },
+        {
+          "id": 16041007738,
+          "sha256": "00704fb37bca8cebf6e124d952d45dab88042f9f596eb3b1be10a4ca9cb319c7",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        }
+      ],
+      "status": "success"
+    },
+    {
+      "id": 47777757804,
+      "source": "74f7b416fc89ec29c65399a3c8076e624fcf823b",
+      "jobs": 3,
+      "scope": "C01 post-HUD six-size Story, UHD ownership, all five layer restoration",
+      "png": 57,
+      "artifacts": [
+        {
+          "id": 16040927505,
+          "sha256": "0a4d11035793623dcd647c8c7a1958880e0bf6b42a70539550349353d1777f4c",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        },
+        {
+          "id": 16040642712,
+          "sha256": "1c77a29097d56b23c1fe286535f40798895e43fc7f59f244a41cac3a2ab90096",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        },
+        {
+          "id": 16041226445,
+          "sha256": "5e6b2ca198bf3b02a638b488cb69d04daefb8b63708305a67d40f0b336af7627",
+          "crcVerified": true,
+          "reportMemberHashesVerified": true
+        }
+      ],
+      "status": "success"
+    }
+  ],
+  "totalNewJobs": 12,
+  "totalVerifiedNewPng": 507,
+  "totalVerifiedNewHtml": 2,
+  "parallelChat01Observed": "6344624b0a1f54f99cfa43086d27ac9a9fb26b9c",
+  "productPaths": [
+    "apps/singlefile-exporter/src/SingleFileApp.tsx",
+    "apps/web/src/App.tsx",
+    "apps/web/src/components/ExportStudioDrawer.tsx",
+    "apps/web/src/components/RightControlPanel.tsx",
+    "apps/web/src/components/SimulationStage.tsx",
+    "apps/web/src/index.css",
+    "apps/web/src/stage/ThreeStage.tsx",
+    "packages/export-studio/src/pngRenderer.ts",
+    "simulations/em-bounded-magnetic-field/eventCallouts.ts",
+    "simulations/em-bounded-magnetic-field/plugin.ts",
+    "simulations/stse-em-devices-suite/p06-controls.test.ts",
+    "simulations/stse-em-devices-suite/plugin.ts"
+  ],
+  "stopReason": "C01/S02 all strict closed. Remaining S03 cannot be safely isolated from excluded mixed implementation under current authority; no other assigned executable tasks. Integration package prepared, not merged or deployed.",
+  "activeWallTime": null
+}
