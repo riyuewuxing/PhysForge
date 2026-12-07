@@ -1,0 +1,170 @@
+name: PhysForge V4 final same-product safe preset captures
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-session2011-t01-all-presets.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  same-product-preset-captures:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      PF_CAPTURE_SHARD: ${{ matrix.shard }}
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact isolated product for gold capture
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Capture all assigned safe presets on actual current browser product
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {launchBrowser,startDistServer,selectPreset} from './scripts/visual-audit.mjs';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.equal(source,process.env.GITHUB_SHA);
+          assert.ok(!fs.existsSync('simulations/stse-em-launch-regen-brake'));
+          const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'));
+          assert.equal(ledger.length,258);
+          const authorized=ledger.filter(r=>r[9]==='INTEGRATED_SOURCE_PENDING_RUNTIME_AND_FINAL_GATES').map(r=>({model:r[1],preset:r[2]}));
+          assert.equal(authorized.length,256);assert.equal(ledger.filter(r=>r[9]==='HOLD_ISOLATION').length,2);
+          const models=[...new Set(authorized.map(r=>r.model))].sort();assert.equal(models.length,42);
+          assert.equal(new Set(authorized.map(r=>r.model+'/'+r.preset)).size,256);
+          const shards=Array.from({length:4},()=>({models:[],count:0}));
+          for(const model of models.sort((a,b)=>authorized.filter(r=>r.model===b).length-authorized.filter(r=>r.model===a).length||a.localeCompare(b))){
+           const n=authorized.filter(r=>r.model===model).length;const s=[...shards].sort((a,b)=>a.count-b.count)[0];s.models.push(model);s.count+=n;
+          }
+          const shard=Number(process.env.PF_CAPTURE_SHARD);assert.ok(Number.isInteger(shard)&&shard>=0&&shard<4);
+          const keys=authorized.filter(r=>shards[shard].models.includes(r.model));assert.equal(keys.length,shards[shard].count);
+          const viewport={width:1024,height:571},out='artifacts/preset-captures';fs.mkdirSync(out,{recursive:true});
+          const report={source,product:'a4c50072e01b2454474adc9a37137a7b09939e4b',scope:'42_MODEL_256_PRESET_RUNTIME_VISUAL_CAPTURE_NOT_STRICT_SIGNOFF',viewport,shard,shards,expected:keys,rows:[]};
+          const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
+          const {server,origin}=await startDistServer(),browser=await launchBrowser();
+          try{
+           for(const k of keys){
+            const row={...k,status:'NOT_RUN',errors:[],external:[],files:[]};report.rows.push(row);
+            const ctx=await browser.newContext({viewport,locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block'});
+            const page=await ctx.newPage();page.setDefaultTimeout(12000);
+            page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text())});
+            page.on('response',r=>{if(r.status()>=400)row.errors.push(r.status()+' '+r.url())});
+            page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)row.external.push(r.url());});
+            const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+            const shot=async tag=>{
+             await settle();
+             const name=k.model+'--'+k.preset+'--'+tag+'.png';const b=await page.screenshot({path:out+'/'+name,timeout:8000});
+             const geom=await page.evaluate(()=>{
+              const boxes={};for(const id of ['topbar','left-catalog-rail','right-control-panel','formula-card','floating-scope-dock','simulation-canvas','three-stage-container','fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','stage-tool-dock']){
+               const e=document.querySelector('[data-testid="'+id+'"]');if(!e)continue;const r=e.getBoundingClientRect();if(r.width>0&&r.height>0)boxes[id]=[r.x,r.y,r.width,r.height];
+              }
+              const shell=document.querySelector('[data-testid="app-shell"]');return {boxes,model:shell?.dataset.modelId,mode:shell?.dataset.appMode,clock:document.querySelector('[data-testid="topbar"]')?.textContent??'',katexErrors:document.querySelectorAll('.katex-error').length};
+             });
+             assert.equal(geom.model,k.model);assert.equal(geom.katexErrors,0,'KaTeX error');
+             assert.ok(geom.boxes['simulation-canvas']||geom.boxes['three-stage-container'],'no actual rendered stage');
+             row.files.push({tag,name,sha256:hash(b),geom});
+            };
+            try{
+             await page.goto(origin+'/PhysForge/?model='+k.model+'&preset='+k.preset,{waitUntil:'domcontentloaded'});
+             await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,k.model);
+             const panel=page.getByTestId('right-control-panel');
+             if(!await panel.isVisible())await page.getByTestId('rail-btn-parameters').click();
+             await selectPreset(page,k.preset,true);assert.equal(await page.getByTestId('preset-select').inputValue(),k.preset);
+             await page.getByTestId('formula-card').waitFor({state:'visible'});
+             await shot('studio');
+             // Use actual single-step for time-evolving presets when exposed; static modes retain initial state.
+             const step=page.getByTestId('topbar').getByTestId('btn-step');
+             row.stepAvailable=await step.isVisible()&&await step.isEnabled();
+             if(row.stepAvailable){await step.click();await settle();}
+             if(await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();
+             await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-exit-fullscreen-speech').waitFor({state:'visible'});
+             await shot('stage');
+             await page.getByTestId('btn-exit-fullscreen-speech').click();await page.getByTestId('btn-fullscreen-speech').waitFor({state:'visible'});
+             assert.deepEqual(row.errors,[]);assert.deepEqual(row.external,[]);assert.equal(row.files.length,2);row.status='CAPTURED_NOT_SIGNED';
+            }catch(e){row.status='FAIL';row.errors.push(String(e));try{await shot('failure')}catch{}}
+            finally{await ctx.close();save();console.log(JSON.stringify({model:k.model,preset:k.preset,status:row.status,errors:row.errors}));}
+           }
+          }finally{await browser.close();await new Promise(r=>server.close(r));save();}
+          assert.equal(report.rows.length,keys.length);assert.ok(report.rows.every(r=>r.status==='CAPTURED_NOT_SIGNED'),'same-product capture failures');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: session2011-t01-captures-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/preset-captures/
+          if-no-files-found: error
+          retention-days: 14
