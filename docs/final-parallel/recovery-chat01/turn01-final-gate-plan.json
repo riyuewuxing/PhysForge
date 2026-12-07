@@ -55,11 +55,11 @@
     },
     {
       "command": "PF_E2E_BASE_PATH=/ pnpm test:e2e:subpath",
-      "state": "NOT_RUN_FINAL; narrow smoke passed 47754175900"
+      "state": "NOT_RUN_FINAL; complete unweakened E2E passed on disposable 42-model premerge 47756507873"
     },
     {
       "command": "PF_E2E_BASE_PATH=/PhysForge/ pnpm test:e2e:subpath",
-      "state": "NOT_RUN_FINAL; narrow smoke passed 47754175900"
+      "state": "NOT_RUN_FINAL; complete unweakened E2E passed on disposable 42-model premerge 47756507873"
     },
     {
       "command": "43×8 applicable matrix and four gold reference comparisons (authorized-only selection)",
@@ -72,9 +72,30 @@
   ],
   "releaseDecision": "No full PASS before actual final source and required gates. Keep unavailable or unsafe actions HOLD/NOT_RUN; no promotion of frozen formal ledger until exact integration evidence.",
   "premergeEvidence": {
-    "source": "3d2c14743eb4bc293dc26cb3613ba16c0c299c42",
-    "receipt": "turn02-premerge-receipt.json",
-    "runtime": "turn02-runtime-receipt.json",
-    "status": "SCOPED_PREMERGE_ONLY; final SHA gates NOT_RUN"
+    "status": "PASS_DISPOSABLE_PREMERGE_ONLY",
+    "receipts": [
+      "turn02-premerge-receipt.json",
+      "turn02-runtime-receipt.json",
+      "turn02-full-route-e2e-receipt.json"
+    ],
+    "runs": [
+      47755721407,
+      47756196631,
+      47756507873
+    ],
+    "fixedOwnProduct": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+    "old01Product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+    "otherObserved": "743c0f669d6b1d0973722b07b90e079745999872",
+    "otherStrict": 0
+  },
+  "scopeBlockers": {
+    "observations": [
+      "verify-vault.ts requires exact 43 units; cannot replace 43 with 42 and label final PASS",
+      "verify-teaching-packs.ts and verify-scenes.ts resolve registry model IDs and execute headless checks, so broad run requires proving pack/scene scope before execution",
+      "visual-audit.mjs broad path has mixed-model references; do not invoke unrestricted main; scope must be proven",
+      "Full repository vitest discovery and build must establish safe execution boundary first; an isolated run may be separately labeled scoped evidence"
+    ],
+    "status": "FINAL_SCOPE_NOT_ESTABLISHED",
+    "policy": "No weakening of release threshold or execution of mixed/excluded mode. Wait for civilian isolation evidence from recovery02; if impossible mark applicable final gates HOLD/NOT_RUN."
   }
 }

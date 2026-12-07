@@ -1,0 +1,45 @@
+{
+  "turn": 2,
+  "source": "3d2c14743eb4bc293dc26cb3613ba16c0c299c42",
+  "run": 47756507873,
+  "scope": "ISOLATED_PREMERGE_REHEARSAL_NOT_FINAL_L3",
+  "repository": "riyuewuxing/PhysForge",
+  "visibility": "public",
+  "runner": "ubuntu-latest",
+  "jobs": 2,
+  "status": "PASS_BOTH_FULL_ROUTE_E2E_REHEARSAL",
+  "common": {
+    "premergeReportSha256": "d6a6ff5b30cf455ecb2fbd7c9237f6b9f44cd2886c3057ac0295b42260d6e85b",
+    "mergedFileHashComparison": "Seven independently downloaded ZIPs across three runs, 18 resultSha256 mappings identical; both route build reports bind their actual premerge report hash. ZIP SHA/CRC independently checked.",
+    "oppositeIndex": 404,
+    "morphRoundTrips": 6,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "externalRequests": 0
+  },
+  "root": {
+    "artifact": 16032610833,
+    "zipSha256": "f28b24687fbb3f4ecd9dd9e4cd4fa913c1b318ac243ac26695fff4ef90d51254",
+    "gzip": 338966,
+    "indexSha256": "66bdfa14c2004048baf631822091eb8d989f849af105b61ea2f56fbfc80c441b",
+    "distSha256": "2f10c697ca4b75591d51575d529fafa535f2406e596392597da0a3ebeb0180dd",
+    "directWebmBytes": 18297,
+    "strobePngBytes": 127812,
+    "drawerWebmBytes": 20726,
+    "annotationPngBytes": 683545
+  },
+  "subpath": {
+    "artifact": 16032019400,
+    "zipSha256": "e608fbb9da770d3eac7ea87725904d107a567752530fdf866667fd0f070ca28f",
+    "gzip": 338980,
+    "indexSha256": "c7e2972a3c68379466b8666c787da382fb7def222e5f384a28a509888b886f4b",
+    "distSha256": "88a6f6931fe723dbaa8a37f43f37223a1f189b2f8d17c0aa51dd708e42f2314d",
+    "directWebmBytes": 15684,
+    "strobePngBytes": 127631,
+    "drawerWebmBytes": 20675,
+    "annotationPngBytes": 683449
+  },
+  "checks": "Original full E2E assertions retained: media signatures, native SVG and TikZ, annotation lifecycle and actual export, presenter synchronization, live formula interactions, 6 real intermediate morph/flat/round trips each base.",
+  "limitations": "Safe 42-model fixture with mixed module absent. Recovery02 final product not present. Full L2/L3 on final SHA NOT_RUN. No device/GPU/BYOK qualification. No formal ledger promotion."
+}

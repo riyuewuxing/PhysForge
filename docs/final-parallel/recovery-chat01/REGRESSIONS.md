@@ -16,3 +16,8 @@
 ## Turn 1 closing guards
 - R05 actual 1100px Minkowski file path intersected R04 guard; exact offline rerun 47752823489 PASS. Preserve width guard and original default/native contract, not broad label scaling. Both R02/R03 strictly signed only after source-bound evidence review.
 - Old root E2E was subpath-only; full gate now parameterized with opposite-path 404 and strict origin/prefix checks, narrow actual root/subpath preflight 47754175900 green. Narrow smoke must never replace full L3 E2E. Preserve mixed-module absence before any runtime execution; 42-model isolation cannot certify full 43.
+
+## Turn 2 premerge guard
+- Actual two conflict unions tested in disposable runner, exact 18-path hash manifest; 7 ZIPs prove merged file equivalence across static/real runtime/E2E. Do not replace union with either side. Recompute against delivered other HEAD before actual final merge.
+- Preserve X02 and S01 separate offline layer sections and F02 compact/valid-PV camera, actual 72 file rows and 102 state/raster restores. Native contract tests prove 13/12 legacy, 16 opt-in, F02 authored equality and R02 only arrow/block fields.
+- Preserve both base path route checks and unweakened full E2E. Premerge 42-model fixture is not final 43-model release; vault count 43 is not adjustable to promote a partial gate. No full gate without scope proof. Compact formula dock scroll reachability remains a final actual runtime check.
