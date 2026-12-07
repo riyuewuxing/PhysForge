@@ -84,6 +84,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Apply v2 fixture-only semantic reflow
         run: |
+          node --check docs/final-parallel/integration/apply-compact-formula-v2.mjs
           node docs/final-parallel/integration/apply-compact-formula-v2.mjs
           git diff --check
           git diff -- apps/web/src/components/KatexFormulaCard.tsx apps/web/src/components/RightControlPanel.tsx apps/web/src/index.css scripts/visual-audit.mjs > artifacts/premerge/probe.diff

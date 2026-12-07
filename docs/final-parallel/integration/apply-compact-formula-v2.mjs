@@ -21,9 +21,9 @@ fs.appendFileSync('apps/web/src/index.css','\n/* Experimental fixture only: enab
 // source-token and minimum-readable-size check after the browser run.
 const audit='scripts/visual-audit.mjs';
 let a=fs.readFileSync(audit,'utf8');
-const anchor="id:item.dataset.formulaId,rows:";
-const pos=a.indexOf(anchor);assert.ok(pos>=0&&a.indexOf(anchor,pos+1)===-1);
-a=a.replace(anchor,"id:item.dataset.formulaId,source:item.dataset.sourceLatex,substituted:item.dataset.sourceSubstitutedLatex,rows:");
+const auditAnchor="id:item.dataset.formulaId,rows:";
+const pos=a.indexOf(auditAnchor);assert.ok(pos>=0&&a.indexOf(auditAnchor,pos+1)===-1);
+a=a.replace(auditAnchor,"id:item.dataset.formulaId,source:item.dataset.sourceLatex,substituted:item.dataset.sourceSubstitutedLatex,rows:");
 const rowAnchor="rendered:!!n.querySelector('.katex')";
 assert.ok(a.includes(rowAnchor));a=a.replace(rowAnchor,rowAnchor+",fontPx:parseFloat(getComputedStyle(n.querySelector('.katex')??n).fontSize)");
 fs.writeFileSync(audit,a);

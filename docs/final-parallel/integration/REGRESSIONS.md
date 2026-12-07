@@ -4,3 +4,5 @@
 - R2: fixture-only formula probe run 47805343069 failed at web typecheck, TS2345 capture index under noUncheckedIndexedAccess, not a product failure. Explicit undefined guard fixes type narrowing; rerun only this probe. No change to product or assertions. No PASS claimed before new result.
 
 - R2 result: run 47805525115 typecheck and fixture application passed, strict formula gate failed on 5/46; 41/46 formerly red keys now pass only in prototype. Preserve failure cases and do not adopt experimental formatting unchecked. See exact queue and receipt.
+
+- Turn 2 R3: run 47807502773 all four fixture jobs failed before build, duplicate `anchor` declaration in augmented report patch. Rename audit-specific anchor, add node --check before apply; no product failure or browser result. Re-run only v2 gate.
