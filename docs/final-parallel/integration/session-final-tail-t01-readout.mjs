@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {launchBrowser,startDistServer,selectPreset} from '../../../scripts/visual-audit.mjs';
 
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const product='eb122f41d71af97675cd0e454f21d1032e9fbd7a';
+const product=process.env.PF_TAIL_PRODUCT??'6927379f0779a70ae9bc485c8b55741b120f7818';
 assert.equal(source,process.env.GITHUB_SHA);
 assert.ok(!fs.existsSync('simulations/stse-em-launch-regen-brake'));
 const previous=JSON.parse(fs.readFileSync('docs/final-parallel/integration/session2011-t03-receipt.json','utf8'));
@@ -16,11 +16,17 @@ assert.equal(all.length,80);assert.equal(new Set(all).size,80);assert.equal(auth
 assert.ok(all.every(k=>authorized.has(k)));
 const shards=4,shard=Number(process.env.PF_CAPTURE_SHARD);
 assert.ok(Number.isInteger(shard)&&shard>=0&&shard<shards);
-const keys=all.filter((_,i)=>i%shards===shard);
+// R13 retry: only failed E01 tube scroll keys and all affected safe model
+// presets, including any previously formal key affected by the scoped product.
+const retryModels=new Set(['builder-custom-ode-lab','mech-collision-recoil','em-3d-magnetic-fields','stse-tokamak-magnetic-mirror','exp-electrical-error-lab']);
+const retryKeys=[...authorized].filter(k=>retryModels.has(k.split('/')[0])||k.startsWith('em-electrostatic-field/deflection-')).sort();
+assert.ok(retryKeys.length>14&&retryKeys.every(k=>authorized.has(k)));
+const queue=process.env.PF_TAIL_RETRY==='1'?retryKeys:all;
+const keys=queue.filter((_,i)=>i%shards===shard);
 const viewport={width:1024,height:571},out='artifacts/final-tail-readouts';
 fs.mkdirSync(out,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
-const report={source,product,scope:'EXACT_80_CANDIDATE_STAGE_READOUT_WHEEL_AND_B1_GLYPH_CLEARANCE_NOT_STRICT_SIGNOFF',viewport,shard,expected:keys,rows:[]};
+const report={source,product,scope:process.env.PF_TAIL_RETRY==='1'?'AFFECTED_STAGE_READOUT_RETRY_NOT_STRICT_SIGNOFF':'EXACT_80_CANDIDATE_STAGE_READOUT_WHEEL_AND_B1_GLYPH_CLEARANCE_NOT_STRICT_SIGNOFF',viewport,shard,expected:keys,rows:[]};
 const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
 const {server,origin}=await startDistServer(),browser=await launchBrowser();
 const selector='.pf-katex-row,.pf-live-formula-markup';
@@ -35,6 +41,10 @@ async function inspect(page,index){
   const card=document.querySelector(panelSelector);
   const row=card?.querySelectorAll(selector)[index];
   if(!row||!card)throw Error('missing formula row');
+  // A prior row's inner scroller must never shadow a new token for a
+  // different owner. Rebuild the exact current chain before each wheel.
+  card.removeAttribute('data-pf-tail-scroll');
+  for(const stale of card.querySelectorAll('[data-pf-tail-scroll]'))stale.removeAttribute('data-pf-tail-scroll');
   const ink=row.querySelector('.katex-html')??row;
   const b=ink.getBoundingClientRect();
   const clip={left:0,top:0,right:innerWidth,bottom:innerHeight};
@@ -60,7 +70,7 @@ async function inspect(page,index){
    topReach:b.top>=clip.top-1&&b.top<clip.bottom-1,
    bottomReach:b.bottom<=clip.bottom+1&&b.bottom>clip.top+1,
    horizontal:b.left>=clip.left-1&&b.right<=clip.right+1,scrollers,
-   text:(row.getAttribute('data-readout-id')??row.getAttribute('data-testid')??row.textContent??'').slice(0,120)};
+   text:(row.closest('[data-readout-id]')?.getAttribute('data-readout-id')??row.getAttribute('data-testid')??row.textContent??'').slice(0,120)};
  },{index,selector,panelSelector});
 }
 async function wheelScroller(page,token,delta){
@@ -171,6 +181,16 @@ try{
     row.formulas.push({index:i,pass:top.pass&&bottom.pass,top,bottom});
    }
    assert.equal(await rows.count(),n,'formula inventory changed during scroll');
+   row.reflowSources=await card.evaluate(root=>{
+    const normalize=source=>source.replace(/\\(?:begin|end)\{(?:aligned|gathered)\}/g,'').replace(/\\allowbreak\s*/g,'').replace(/\\\\/g,'').replace(/&/g,'').replace(/\\text\{([^{}]*)\}/g,'$1').replace(/\s+/g,'');
+    const candidates=[...root.querySelectorAll('[data-formula-id][data-source-latex],[data-readout-id][data-source-substituted-latex]')];
+    return candidates.map(e=>{
+     const source=e.getAttribute('data-readout-id')?e.getAttribute('data-source-substituted-latex'):e.getAttribute('data-source-latex');
+     const annotations=[...e.querySelectorAll('.pf-katex-row annotation[encoding="application/x-tex"]')].map(a=>a.textContent??'');
+     return {id:e.getAttribute('data-readout-id')??e.getAttribute('data-formula-id'),source,annotations,equal:normalize(source??'')===normalize(annotations.join(''))};
+    });
+   });
+   assert.ok(row.reflowSources.every(x=>x.equal),'presentation reflow altered authored TeX tokens');
    const failed=row.formulas.filter(x=>!x.pass);
    if(row.formulas.some(x=>x.top.wheels.length||x.bottom.wheels.length)||failed.length)await shot(page,row,'readout-tail');
    assert.equal(await card.locator('.katex-error').count(),0);
