@@ -1,0 +1,14 @@
+{
+  "product": "4c447c29af71188fed62a991688865210a835e8a",
+  "baseProduct": "a2c54269c14e451364958708c081712de4c55184",
+  "files": {
+    "apps/web/src/App.tsx": "481814d14791962ef65d7bfabcb2730ef0230a59",
+    "apps/web/src/index.css": "998ffa860c05d37e965a6b5ace591cc3edc73690",
+    "apps/web/src/stage/ThreeStage.tsx": "cd85d169e0f10b85bd8f44f3b06476954287f10a",
+    "apps/web/src/components/SimulationStage.tsx": "493574c92ce697da1b94a72870a99e1c5be4ee1b",
+    "simulations/optics-ray-studio/visualStyle.ts": "fd94c51c58d3b6d316f99d72159f917028dd2483",
+    "simulations/optics-ray-studio/visualStyle.test.ts": "3ae74cd68ff6edc6ffe7a87d6db86892e00dad10",
+    "simulations/circuit-dc-capacitor-mna/dividerView.ts": "399c1b6941737c96aae66c0257adce05ebdf5c87"
+  },
+  "scope": "visual camera and direct E10 controls only; no engines, formula definitions or registry"
+}
