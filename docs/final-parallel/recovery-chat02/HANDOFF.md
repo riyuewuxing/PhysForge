@@ -1,3 +1,13 @@
+# Recovery Chat02 — actual Turn 2 verified checkpoint
+
+- Product/source 287738cb176bf932ba13de54f503b9f7cb58df73. Strict new **0/13**. C01 risk matrix capture + physical oracle and actual layer controls now scoped green, but original matrix manual review remains. S02 three sensors captured and verified; actual 3D auto framing/readout concerns and projector Story deck contrast still HOLD. Compact MHD Story formula area needs manual scroll/readability review. No automatic strict promotion.
+- 47757347294 red: 4/5 range/layer, QHD late scaling two themes particle masked by control bar, one Lorentz v label masked; artifact 16032124104, 166 referenced PNG hashes verified. Other four sizes capture pending review.
+- 287738c extends measured live clearance to QHD direct automatic C01 only, fixed-camera actual gesture before crossed raster compare (does not suppress auto fit or loosen pixel gate). 47758292283 browser step succeeded; artifact 16032453099, all 33 hashes verified, 30 QHD images no issues; crossed real fixed camera layer changed 348 sampled pixels and restored zero, same paused state. Existing UHD guard predicate still true.
+- Next exact steps: C01 original review, stock Story and remaining applicable view/print acceptance; S02 direct 3D stock fit/readout and Story contrast, then strict closure. S03 still isolation HOLD; do not access excluded model. See receipt for hashes and precise sources.
+- No private actions, local MCP, cross-branch writes or deployment. Exact active wall time not sampled.
+
+---
+
 # Recovery Chat02 — actual Turn 2 incremental checkpoint
 
 - User corrected session-cluster numbering: actual Turn 2. Strict **0/13** at this checkpoint; no final integration. Original 22/41 historical signatures retained.

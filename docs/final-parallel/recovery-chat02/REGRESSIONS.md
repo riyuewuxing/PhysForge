@@ -20,3 +20,8 @@ Source inspection: speed min100 step500 not representing 200000/100000/1200; cha
 f5658a0 fixes terminal signs crossing lower plate/conductors, removes duplicate RF, separates Hall drift label. 47756224847 Hall label collided with E_H; 063cfe1 moved drift x=-.10, actual native Hall pair green in 47757074538. Other five native pairs green at prior source; only Hall label position changed.
 ## T2-S02-03 — applicable 3D visual review
 Prior 3D geometry/event script green, but manually oriented sensor screenshots have base/readout near dock. Do not infer strict visual pass; inspect stock auto camera and actual readout clearance independently.
+
+## T2-C01-02 — QHD late geometry and fixed-camera layer raster
+Red 47757347294 artifact 16032124104: QHD circle-scaling particle 4 under fullscreen-controls (both themes), misconception Lorentz v text overlaps controls (chalkboard). C01 prior measured fit only >=3000x1500; expand to >=2300x1100 direct auto only. Same run crossed layer auto camera moved while paused; test compared unequal transforms. Real small pan requests fixed camera; require exact view equality across layer toggles, same physical state and unchanged raster criterion. 287738c, 47758292283 artifact 16032453099: 30 QHD captures clean, crossed 348 changed samples / 0 restored differences, 33 PNG verified. Strict manual original review pending.
+## T2-S02-04 — original Story inspection
+Hall compact projector Story actual positive hole sign is consistent with arrows and formula. Deck selector dark-on-dark text remains low contrast; MHD compact Story live readout extends beneath scrollable formula region. Do not waive visual issue on zero Canvas glyph flags. Review/repair shared chrome only in assigned impact domain and verify on exact source.

@@ -2,8 +2,8 @@
   "turn": 2,
   "scope": "13 assigned only",
   "strict_new": 0,
-  "source": "340786e091d5b874c1fc3d73dc3b523d1abae06a",
-  "latest_product": "063cfe1cc191a717b96ca27680d295a1092abe9f",
+  "source": "287738cb176bf932ba13de54f503b9f7cb58df73",
+  "latest_product": "287738cb176bf932ba13de54f503b9f7cb58df73",
   "parallel_chat01": "fac9a66a6d56be646f1a749636e1d6ca070b0c74",
   "runs": [
     {
@@ -40,13 +40,25 @@
     {
       "id": 47757347294,
       "source": "340786e091d5b874c1fc3d73dc3b523d1abae06a",
-      "status": "in_progress observed; residual C01 layers and 5 non-UHD risk viewports"
+      "status": "failure overall; 4/5 actual layer tests pass; crossed auto-camera raster difference; 4 viewport matrices clean; QHD 3 actual occlusions in 2 presets",
+      "artifact": 16032124104,
+      "sha256": "336523009dabb55f8a1b11cec82d99f6aed3a4e0e7cf36ccd9a5dd66010ff17f",
+      "verified_members": 166
+    },
+    {
+      "id": 47758292283,
+      "source": "287738cb176bf932ba13de54f503b9f7cb58df73",
+      "status": "browser test step completed success; QHD 30 captures, no auto issues; crossed fixed manual camera actual layer pass with 348 changed samples and restored 0; artifact verified",
+      "artifact": 16032453099,
+      "sha256": "85b0d2cff9b6dcdffe4bd3b49e189f13c651ba16f3ea08122cb18a669bd136dc",
+      "verified_members": 33
     }
   ],
   "notes": [
     "No strict signature from scoped CI.",
     "No mixed S03 access/execution; isolation HOLD.",
     "S02 earlier manually oriented 3D captures show base/readout near dock; investigate stock camera and original image before signature.",
-    "No exact active wall time measured."
+    "No exact active wall time measured.",
+    "Sensor 2D original Hall Story compact matches positive hole sign; projector Story deck text low contrast and compact MHD Story formula/readout requires vertical scroll; manual visual concerns remain. No strict signoff."
   ]
 }
