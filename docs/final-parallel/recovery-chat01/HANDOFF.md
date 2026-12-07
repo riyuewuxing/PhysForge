@@ -35,3 +35,6 @@ Existing full E2E now accepts PF_E2E_BASE_PATH=/ or /PhysForge/ with strict oppo
 
 ## Actual Turn 2 — opening increment
 Public repository, exact recovery01 HEAD fac9a66a6d56be646f1a749636e1d6ca070b0c74, other HEAD 77d0af77a112055ea694c157352a452bf8a15a17 still HOLD 13/13. Final integration branch absent. Independent premerge rehearsal only: exact 18 old01 product paths on disposable public runner, explicit two conflict unions, remaining three-way merge, scoped tests and type/build; no recovery02 changes, no final integration branch. Own product unchanged. Await actual evidence before any conclusion.
+
+### Turn 2 increment — actual isolated premerge R1
+47755721407 green: 18/18 exact approved files, 2 explicit unions + 2 clean shared three-way merges, 27/27 discovered tests 255/255, both host typechecks and build pass (338980 bytes gzip). ZIP SHA/CRC verified. See turn02-premerge-receipt.json. Product branches unchanged; this is a disposable runner premerge, not final integration. Follow-up reuses identical merged source for X02/F02/S01 file paths and P04 phone/compact generated Story plus 3 real export contract tests. No mixed module.

@@ -1,0 +1,42 @@
+{
+  "turn": 2,
+  "scope": "disposable runner premerge only, no final integration",
+  "source": "b6d36295d996bb3ec33b2855323ec2477f4ea6f8",
+  "base": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "old01": "0030219c105ce90083fff312d59c0c443e0b5c59",
+  "run": 47755721407,
+  "artifact": 16032291362,
+  "zipSha256": "04d32487261afac32395dae38149dc2f74312beadbaa810841ac6cd980abd8e5",
+  "crc": "PASS",
+  "merge": {
+    "paths": 18,
+    "explicitUnion": 2,
+    "cleanThreeWay": 2,
+    "exactAdd": 4,
+    "exactOld1": 10,
+    "scopeCheck": "PASS",
+    "outputs": {
+      "apps/singlefile-exporter/src/SingleFileApp.tsx": "5290c97e083fabe6dba1fbcc86ea30b591d535f5005af058aa531f5bc4e5c314",
+      "apps/web/src/App.tsx": "baf24e30830c724878052b88f4b432493b30a28f546286a8923bdbda42b505eb",
+      "apps/web/src/components/SimulationStage.tsx": "a376793c1ec4e22c3bbfeb06fcbfc08800bb9675a1510ed805d18614809c015d",
+      "apps/web/src/stage/ThreeStage.tsx": "4bf46bb649586d0d45471274d49a209ff340bff8e0b4cd85667a3ee4c312ee39"
+    }
+  },
+  "tests": {
+    "files": 27,
+    "passed": 255
+  },
+  "typecheck": [
+    "web",
+    "singlefile-exporter"
+  ],
+  "build": {
+    "entryGzipBytes": 338980,
+    "indexSha256": "c7e2972a3c68379466b8666c787da382fb7def222e5f384a28a509888b886f4b"
+  },
+  "status": "PASS_PREMERGE_TYPE_TEST_BUILD_ONLY",
+  "runtime": "NOT_RUN at this receipt; follow-up cross-line runtime rehearsal",
+  "strictNew": 0,
+  "formal": 176,
+  "candidate": 245
+}
