@@ -29,7 +29,14 @@ try{
    P.fillText=function(...args){if(this.canvas instanceof HTMLCanvasElement&&this.canvas.dataset.testid==='simulation-canvas'){
     let list=records.get(this.canvas);if(!list){list=[];records.set(this.canvas,list)}list.push(String(args[0]));if(list.length>10000)list.splice(0,list.length-10000);
    }return fill.apply(this,args)};
-   window.__pfX02Text=canvas=>records.get(canvas)??[];
+   window.__pfX02Text=canvas=>{
+    const all=records.get(canvas)??[];
+    // Host may repaint by filling the background, not calling clearRect.
+    // The exact authored instrument header occurs once per paint. Return only
+    // the latest paint suffix (contains both full derivations and handle labels).
+    const start=all.findLastIndex(t=>t.startsWith('游标 ')&&t.includes('分度 · 主尺/mm'));
+    return start<0?[]:all.slice(start);
+   };
   });
   const settle=async()=>{await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});await page.waitForTimeout(150)};
   const cv=page.getByTestId('simulation-canvas');
@@ -37,6 +44,8 @@ try{
   const capture=async tag=>{await settle();const name=viewport.width+'--'+tag+'.png';const b=await page.screenshot({path:out+'/'+name});row.files.push({name,sha256:createHash('sha256').update(b).digest('hex')})};
   const checkIdle=s=>{
    assert.equal(s.state.mode,'caliper-micrometer');
+   assert.equal(s.texts.filter(t=>t.startsWith('游标 ')&&t.includes('分度 · 主尺/mm')).length,1);
+   assert.ok(s.texts.some(t=>t.includes('未模拟估读、零误差或机械间隙')),'incomplete current instrument paint');
    for(const value of [s.state.instrument.vernierReadoutMm,s.state.instrument.microReadoutMm]){
     const num=value.toFixed(2);
     assert.ok(s.texts.some(t=>t.includes(' = '+num+' mm')),'missing dedicated derivation '+num);
