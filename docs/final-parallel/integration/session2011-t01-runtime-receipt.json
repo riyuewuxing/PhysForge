@@ -168,5 +168,37 @@
   "gold": "NOT_SIGNED",
   "vault": "NOT_RUN",
   "deviceGPU": "NOT_RUN",
-  "BYOK": "NOT_RUN"
+  "BYOK": "NOT_RUN",
+  "finalProduct": "5251dd8fbc8840b999c56de955045c90457b092f",
+  "sameProduct": {
+    "source": "273bf018bfb14194461525656da7c67c63a1d9de",
+    "run": 47821712034,
+    "artifact": 16060675624,
+    "sha256": "9e8c06f292719e98a32dbbb920b1a3d054a967dcc43b4882179907b65ced24e3",
+    "zipCRC": true,
+    "files": 231,
+    "uniqueFiles": 231,
+    "assertions": 1670,
+    "passed": 1670,
+    "originalValidators": [
+      "pnpm verify:packs",
+      "pnpm verify:scenes"
+    ],
+    "packs": 6,
+    "questions": 20,
+    "sceneFiles": 10,
+    "headlessInvariants": 23,
+    "unmockedFetchBlocked": true,
+    "scope": "isolated 42-model candidate, not full L3"
+  },
+  "evidenceVersionBoundary": "Final product code differs from a4c50072 only in App.tsx direct portrait E04/B2 predicate, title/layout OR and scoped margin. Previous all-presets reference landscape captures and previous phone story unaffected by source predicate; 49 actual affected/nonregression checks and 231-file same-product suite passed on new version. Previous root/subpath E2E and all-preset formula gate are earlier product runtime evidence, not claimed rerun on new SHA.",
+  "parallel": {
+    "chat01": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+    "chat02": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+    "recovery01": "6344624b0a1f54f99cfa43086d27ac9a9fb26b9c",
+    "recovery02": "e213c119de4f55982bd04bc402f056fb1b250751",
+    "unchangedAtFinalCheck": true,
+    "dispatch": "none"
+  },
+  "activeDuration": "unknown; no continuous active-time samples"
 }
