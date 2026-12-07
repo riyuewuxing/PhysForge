@@ -1,0 +1,13 @@
+{
+  "product": "a2c54269c14e451364958708c081712de4c55184",
+  "baseProduct": "609dade254b7e5d58c95260984c197cba43c335a",
+  "predecessorProbe": "13f5dcb70f5754ec18b94512a8e3d4ce595b9369",
+  "files": {
+    "apps/web/src/components/KatexFormulaCard.tsx": "c2ae6221fe5ecd460a88e83e7cce96c37a3aea48",
+    "apps/web/src/components/RightControlPanel.tsx": "efac3d0d7d139e90e03513148dd24e8ec9439a62",
+    "apps/web/src/index.css": "80500538f8fdb73dbeb467b5ef19ba3120fabcdf",
+    "apps/web/src/components/compactFormulaLayout.ts": "22bec4dac3695aa007fabdd738e5cbc0ea590eb5",
+    "apps/web/src/components/compactFormulaLayout.test.ts": "f7591887531c12a5e59e369353dc5cb0fb67a7fb"
+  },
+  "scope": "only workbench formula presentation; no model/engine/registry/product scope changes"
+}
