@@ -9,6 +9,8 @@ const ids=['cyclotron-classic-vs-rel','hall-electron-vs-hole','mhd-peak-power','
 const story=[['s02-particle-devices',4],['s02-field-sensors',1],['s02-field-sensors',3],['s02-particle-devices',1],['s02-particle-devices',3],['s02-field-sensors',4]];
 const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qhd:[2560,1440],uhd:[3840,2160]};
 const size=process.argv[2]??'compact';assert.ok(sizes[size]);
+const selection=process.argv[3]??'all';assert.ok(['all','cyclotron-only'].includes(selection));
+const selectedIds=selection==='all'?ids:ids.filter(id=>id.startsWith('cyclotron-'));
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),hash=b=>createHash('sha256').update(b).digest('hex');
 assert.equal(source,process.env.GITHUB_SHA);assert.equal(fs.existsSync('simulations/stse-em-launch-regen-brake'),false);
 const build=JSON.parse(fs.readFileSync('apps/web/dist/t02-build-provenance.json'));assert.equal(build.source,source);
@@ -33,6 +35,7 @@ function inspect(){
 const contrast=({fg,bg})=>{const lum=x=>x.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const a=lum(fg),b=lum(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);};
 try{
  for(const [i,id] of ids.entries()){
+ if(!selectedIds.includes(id))continue;
  const row={id,captures:[],issues:[],status:'HOLD'};report.rows.push(row);
  const [width,height]=sizes[size],ctx=await browser.newContext({viewport:{width,height},locale:'zh-CN',serviceWorkers:'block'}),page=await ctx.newPage();page.setDefaultTimeout(15000);
  page.on('pageerror',e=>report.errors.push({id,message:e.message}));page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)report.external.push(r.url());});
@@ -50,9 +53,17 @@ try{
    for(const o of overlays)if(overlap(b,o))issues.push({type:'mesh-overlay',o,b});
    for(const l of labels){if(l.left< -1||l.right>size.w+1||l.top< -1||l.bottom>size.h+1)issues.push({type:'label-clip',l});if(caption&&overlap(l,caption))issues.push({type:'label-caption',l});for(const o of overlays)if(overlap(l,o))issues.push({type:'label-overlay',l,o});}
   }
+  const title=await page.evaluate(()=>{
+    const t=document.querySelector('[data-testid=fullscreen-title]'),a=document.querySelector('[data-testid=presentation-stage-area]'),f=document.querySelector('[data-testid=fullscreen-formula]');
+    if(!t||!a||!t.firstElementChild)return null;
+    const c=t.firstElementChild,s=getComputedStyle(c),r=t.getBoundingClientRect(),q=c.getBoundingClientRect();
+    const lineHeight=Number.parseFloat(s.lineHeight)||Number.parseFloat(s.fontSize)*1.2;
+    return {text:c.textContent,width:r.width,areaWidth:a.clientWidth,lines:q.height/lineHeight,docked:f?.dataset.layout==='docked'&&!t.classList.contains('absolute')};
+  });
+  if(size==='phone'&&tag.endsWith('-direct')&&id.startsWith('cyclotron-')&&(!title?.docked||title.width<title.areaWidth*.65||title.lines>2.1))issues.push({type:'cyclotron-docked-title-excess-wrap',title});
   const picker=await page.getByTestId('story-deck-select').count()?await page.getByTestId('story-deck-select').evaluate(e=>({fg:getComputedStyle(e).color,bg:getComputedStyle(e).backgroundColor})):null;
   if(tag.startsWith('projector')&&picker&&contrast(picker)<4.5)issues.push({type:'picker-contrast',picker,ratio:contrast(picker)});
-  row.captures.push({tag,name,sha256:hash(buf),frame,picker,issues});row.issues.push(...issues.map(x=>({tag,...x})));save();
+  row.captures.push({tag,name,sha256:hash(buf),frame,title,picker,issues});row.issues.push(...issues.map(x=>({tag,...x})));save();
  };
  try{
   await page.goto(origin+'/PhysForge/?model='+model+'&preset='+id,{waitUntil:'networkidle'});
@@ -86,5 +97,5 @@ try{
   row.status=row.issues.length?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';
  }catch(e){row.error=String(e.stack??e);await shot('HOLD',false).catch(()=>{});if(report.errors.length)throw new Error('Page exception: '+JSON.stringify(report.errors));}finally{await ctx.close();save();}
  }
- report.status=report.rows.length===6&&report.rows.every(r=>r.status==='CAPTURED_REVIEW_PENDING')&&!report.external.length&&!report.errors.length?'CAPTURED_REVIEW_PENDING':'HOLD';assert.equal(report.status,'CAPTURED_REVIEW_PENDING');
+ report.status=report.rows.length===selectedIds.length&&report.rows.every(r=>r.status==='CAPTURED_REVIEW_PENDING')&&!report.external.length&&!report.errors.length?'CAPTURED_REVIEW_PENDING':'HOLD';assert.equal(report.status,'CAPTURED_REVIEW_PENDING');
 }finally{await browser.close();await new Promise(r=>server.close(r));save();}
