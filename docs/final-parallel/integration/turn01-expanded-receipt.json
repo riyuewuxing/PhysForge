@@ -1,0 +1,27 @@
+{
+  "source": "06b8340bbe00ed64ec1002a7035ed259b8dd953a",
+  "run": 47803567780,
+  "artifact": 16052935339,
+  "sha256": "7ae2e799b29afab2d2425ffb0b8f92d224886256081aa79be11887d5feebded1",
+  "crc": "PASS",
+  "files": 125,
+  "tests": 877,
+  "failures": 0,
+  "boundary": [],
+  "overlapWithInitial": 0,
+  "modelDirectoriesWithTests": 29,
+  "initialCatalogModels": 9,
+  "aliasDiscovery": [
+    "builder-circuit-mna",
+    "builder-composite-em-field",
+    "builder-mechanics-lab",
+    "builder-optics-ray"
+  ],
+  "aliasResolution": {
+    "builder-composite-em-field": "em-bounded-magnetic-field (initial already covered)",
+    "builder-circuit-mna": "circuit-dc-capacitor-mna",
+    "builder-mechanics-lab": "mech-free-sandbox",
+    "builder-optics-ray": "optics-ray-studio"
+  },
+  "scope": "isolated model and shared core complement, NOT full L3"
+}

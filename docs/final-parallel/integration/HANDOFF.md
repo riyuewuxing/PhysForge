@@ -7,3 +7,5 @@ Actual scoped validation source f2939442ece2d112fe52c90808356bc3bee4434d differs
 ## Incremental checkpoint
 
 Run 47801764501 terminal 15/15 PASS. All 15 ZIP hashes/CRC verified, 475 PNG and 5 HTML report-declared member hashes verified. 35 files/310 tests, 3 native contract assertions, both host typechecks, root/subpath E2E, 339723/339764 bytes gzip. Representative images reviewed, not full gold or 475-image signoff. See turn01-scoped-receipt.json. Expanded 42-model complement and core test workflow added; actual result pending. No product changes or strict promotion.
+
+Expanded run 47803567780 terminal PASS; independently checked 125 files, 877 assertions, no direct excluded reference, no overlap with 35 initial files. Four alias ID directories have no tests; B1 is covered in initial engine path, 3 legacy paths explicitly scheduled separately. New workflow also runs actual existing FORMULALAYOUT focus only, 42 safe model IDs/256 presets in four shards, no excluded execution. Results pending; no final promotion.
