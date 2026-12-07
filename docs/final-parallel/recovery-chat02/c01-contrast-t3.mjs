@@ -8,7 +8,7 @@ import {auditC01Frame} from './c01-oracle.mjs';
 const sizes={phone:[390,844],compact:[1024,571],hd:[1280,720],fhd:[1920,1080],qhd:[2560,1440],uhd:[3840,2160]};
 const group=process.argv[2],mode=process.argv[3]??'phone',native=mode==='native';
 assert.equal(group,'c01','C01 only');
-assert.ok(['phone','compact','uhd'].includes(mode),'contrast regression risk viewports');
+assert.ok(Object.keys(sizes).includes(mode),'contrast regression risk viewports');
 // C01 authored Story is checked separately; this script audits stock direct scenes.
 const targetId=process.argv[4];
 assert.ok(!targetId||(group==='s02'&&mode==='phone'&&targetId==='cyclotron-gap-classroom'),'unsupported narrowed case');
@@ -91,6 +91,18 @@ async function snap(page,row,tag){
  const name=row.id+'--'+tag+'.png',buf=await page.screenshot({path:path.join(out,name),animations:'disabled'});
  const issues=[];let physical=null;if(group==='c01'&&tag.includes('classroom-late')){try{physical=auditC01Frame(row.id,frame);}catch(e){issues.push({type:'independent-physical-anchor',error:String(e.stack??e)});}}if(!frame.raw.length)issues.push({type:'same-frame-observation-missing'});
  for(const t of frame.texts){if(t.right-t.left<1||t.bottom-t.top<1)continue;if(t.left< -1||t.right>frame.width+1||t.top< -1||t.bottom>frame.height+1)issues.push({type:'glyph-clip',t});for(const m of frame.masks)if(overlap(t,m))issues.push({type:'glyph-mask',t,mask:m.id});}
+ // Compare the actual painted HUD glyph bounds to the actual painted particle arcs.
+ const hudTexts=frame.texts.filter(t=>t.text.includes('出纸面')||t.text.includes('入纸面')||t.text.includes('B=0')||/^t=/.test(t.text)||/^v_d 漂移|^v_rot 圆周/.test(t.text));
+ const raw=frame.raw.find(([k])=>k==='b1RenderedParticles');
+ if(raw&&frame.stage==='simulation-canvas'){
+  const particles=JSON.parse(raw[1]).particles;
+  for(const p of particles){
+   const a=frame.arcs.find(a=>Math.abs(a.x-p.screen.x)<1&&Math.abs(a.y-p.screen.y)<1&&Math.abs(a.r-p.radius)<1);
+   if(!a)continue;
+   const box={left:a.x-a.r-1,right:a.x+a.r+1,top:a.y-a.r-1,bottom:a.y+a.r+1};
+   for(const t of hudTexts)if(overlap(t,box))issues.push({type:'particle-hud-overlap',id:p.id,text:t.text,box,glyph:t});
+  }
+ }
  for(const f of frame.formula)if(f.width>0&&f.scrollWidth>f.width+2)issues.push({type:'formula-overflow',f});
  for(let i=0;i<frame.texts.length;i++)for(let j=i+1;j<frame.texts.length;j++){const a=frame.texts[i],b=frame.texts[j];if(a.right-a.left>1&&b.right-b.left>1&&a.bottom-a.top>1&&b.bottom-b.top>1&&overlap(a,b))issues.push({type:'actual-glyph-pair',a,b});}
  if(group==='s02'&&row.id==='cyclotron-gap-classroom'&&tag.includes('story')){
