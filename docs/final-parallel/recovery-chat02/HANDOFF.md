@@ -1,3 +1,15 @@
+# Recovery Chat02 — actual Turn 3 latest verified checkpoint
+
+- Product/source 378893f0a315e96212d691217e1ef3c4199588b2; strict new **0/13**. Current unverified fixes explicitly retained; do not merge as delivery. Parallel Chat01 observed read-only 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c.
+- 47763428418 successful scoped: 120 actual 3D C01 mesh captures across six sizes, both themes, initial/late; independent max position 7.36e-10 m, max velocity 4.29e-10 m/s. 22 actual native SVG and 6x PNG downloads. 208 file hashes verified. Original C01 phone focusing late shows caption behind controls and small apparatus; PNG density missing.
+- 6cdacb5 fixes actual 600 DPI metadata only for C01/S02 download UI; 47765437390 green 22 PNG pHYs + CRC verified, 88 file hashes; unchanged dimensions and original SVG checks.
+- 47764411790 red: all 36 S02 rows HOLD, TDZ initialization-order regression in ThreeStage. 378893f moves isDeviceStage before query; axis run 47766001387 in progress. Fail-fast on page exception/phone gate before remaining five sizes.
+- 40004f7 adds C01 direct 3D dock and measured caption/axis fit, new caption-overlap assertion; 47765775873 running. Also fixes observed S02 flowmeter lower polarity over pipe in phone Story; original post-fix visual review pending. No physics law modified.
+- Prior green T3 47762914656 (110 PNG) and 47763709295 (90 PNG) remain scoped evidence, not final signatures.
+- Next: check two outstanding runs; fix real red without broadening scope, inspect originals including flowmeter, final per-row A–G strict decisions; S03 isolation remains HOLD. See receipt and regressions. Public GitHub Actions only; no mixed source, local MCP, private CI, main merge or deployment.
+
+---
+
 # Recovery Chat02 — actual Turn 3 incremental checkpoint
 
 - Product/source 9331bbb88e61d67e25ae06407978b8e7e8176610. Strict new 0/13; do not promote scoped passes automatically.

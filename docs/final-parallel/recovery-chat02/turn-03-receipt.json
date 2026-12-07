@@ -1,7 +1,7 @@
 {
   "turn": 3,
   "checkpoint": "incremental, not delivery",
-  "source": "9331bbb88e61d67e25ae06407978b8e7e8176610",
+  "source": "378893f0a315e96212d691217e1ef3c4199588b2",
   "strict_new": 0,
   "parallel_chat01": "6344624b0a1f54f99cfa43086d27ac9a9fb26b9c",
   "runs": [
@@ -16,8 +16,13 @@
     {
       "id": 47763428418,
       "source": "4462241f156f0477199f5a121e16f4f0821d991e",
-      "status": "in_progress observed",
-      "scope": "11 actual initial and late SVG/6x PNG; five C01 physical mesh cases across 6 risk viewports"
+      "status": "success scoped; 120 actual mesh captures, 22 initial/late SVG and 6x PNG downloads, 208 file hashes, no page/external errors; original phone C01 shows small apparatus and control occlusion of caption; all 22 PNG missing pHYs",
+      "scope": "11 actual initial and late SVG/6x PNG; five C01 physical mesh cases across 6 risk viewports",
+      "artifact": 16036220752,
+      "zipSha256": "00f73686d4070389e632a99bd3228bf96134efb643d26083d1a1c60fa988bb30",
+      "verifiedFiles": 208,
+      "maxPositionErrorM": 7.359544693598175e-10,
+      "maxVelocityErrorMps": 4.294688571778438e-10
     },
     {
       "id": 47763709295,
@@ -30,13 +35,39 @@
     {
       "id": 47764411790,
       "source": "9331bbb88e61d67e25ae06407978b8e7e8176610",
-      "status": "in_progress observed",
-      "scope": "six S02 risk viewports actual axis and readout clearance, actual orbit gesture"
+      "status": "failure; 36 HOLD rows, TDZ page exception Cannot access 'ct' before initialization; source declaration isDeviceStage below magneticAxisWidget",
+      "scope": "six S02 risk viewports actual axis and readout clearance, actual orbit gesture",
+      "artifact": 16035897557,
+      "zipSha256": "8b4d660e68fdd3c882a87c2828137258b630459a044c33f77daed702449e7191"
+    },
+    {
+      "id": 47765437390,
+      "source": "6cdacb57390451ab64b58c89a062e9d09113291b",
+      "status": "success scoped; 22 real downloaded 600 DPI PNG verified pHYs (23622,23622,1), every PNG chunk CRC correct, 88 file hashes, 11 initial/late SVG pairs, no external/page errors",
+      "artifact": 16036406321,
+      "zipSha256": "511411d370aef2786ec1ea8f75a69fddfa05fd70c2d2606664cc4a8caab63453",
+      "verifiedFiles": 88
+    },
+    {
+      "id": 47765775873,
+      "source": "40004f7df96d64dd225ef041c31d55bfd6f32069",
+      "status": "in_progress at checkpoint",
+      "scope": "C01 real direct 3D dock and actual caption/overlay check, phone compact UHD"
+    },
+    {
+      "id": 47766001387,
+      "source": "378893f0a315e96212d691217e1ef3c4199588b2",
+      "status": "in_progress at checkpoint",
+      "scope": "S02 initialization-order regression fix and axis/readout; real phone gate then remaining five sizes; flowmeter lower label fixed in source 40004f7, Story original review pending"
     }
   ],
   "notes": [
     "S03 Luna02 evidence inventory is archival only; integration receipt explicitly requires already isolated server. No positive runtime isolation; no mixed source accessed or run.",
     "Original C01 compact projector before/after focusing shows corrected green launch and blue radius handle ink. Prior original matrix extracted; not every original signed.",
-    "S02 compact MHD projector Story formula panel scroll verified by actual wheel; on original the last expression is partly visible initially and full scroll is required. Do not claim all expressions simultaneously visible."
+    "S02 compact MHD projector Story formula panel scroll verified by actual wheel; on original the last expression is partly visible initially and full scroll is required. Do not claim all expressions simultaneously visible.",
+    "S02 axis regression introduced in 9331bbb, root cause declaration order fixed 378893f; no runtime pass claimed yet.",
+    "C01 3D original phone focusing projector late: caption behind controls, tiny trajectory in remaining area. 40004f7 reserves title/formula/control lanes, measures actual caption+axis rect, adjusts direct auto fit only. S02 original phone flowmeter projector Story lower polarity crossed pipe line; 40004f7 moves lower glyph baseline below actual electrode; not requalified.",
+    "Print metadata absent in all 22 downloaded files at 4462241. 6cdacb adds optional PNG pHYs encoding, only C01/S02 UI calls it. Verified real download on 6cdacb. Other models keep original behavior; coordinate shared changes with Chat01.",
+    "No strict row signed; preserve failures. Public actions only, isolated fixture excludes mixed source. No final main merge/deploy."
   ]
 }

@@ -32,3 +32,10 @@ Observed original prior 3D screenshots apparatus/readout near dock. 8e3ee926 doc
 Original compact projector focusing at previous source had #4ade80 / #38bdf8 labels on light background, despite no glyph overlaps. d27adbf changes only C01 projector handle colors to #166534 / #075985. 47763709295 scoped green 90 original PNG, 57 actual color observations. No geometry/physics change. Original before/after inspected.
 ## T3-C01-02 — actual Three meshes vs engine state
 Previous 3D diagnostics primarily exposed engine fields; 4462241 observes actual mesh world positions and screen projections and audits against independent closed-form/segmented trajectory oracle. 47763428418 pending, also actual SVG/print PNG downloads for all eleven C01/S02 rows.
+
+
+## Turn 3 further observed regressions / exact checkpoints
+- PNG export: 47763428418, all 22 actual 6x downloads lack pHYs despite 600 DPI UI. 6cdacb5 scoped optional metadata, no raster re-encode; 47765437390 verifies all 22 density chunks 23622 px/m, CRC, 88 hashes. Other models unchanged by optional argument default.
+- C01 phone projector 3D focus late: original in artifact 16036220752, caption partially hidden by controls and excessive safe-region reserve. 40004f7 dock actual title/formula/control and measure live caption/axis; new caption-overlap gate 47765775873 pending. Existing 120 mesh oracle passes not sufficient for B.
+- S02 flowmeter phone projector Story original in 47757074538 risk-phone: lower polarity overlaps pipe lower line. 40004f7 lower baseline below actual electrode, pending original verification.
+- S02 9331bbb introduced TDZ at magneticAxisWidget query before isDeviceStage declaration. 47764411790 real runtime failure all 36 rows; artifact 16035897557 preserved. 378893f moves declaration before use, 47766001387 pending; add fail-fast browser exception gate to avoid repeated 15s waits. No strict sign until runtime green.
