@@ -21,8 +21,12 @@ export function resolveOpticsSliceCamera(params: OpticsParams, width: number, he
   const bounds=isInterface
     ? {minX:-TIR_WINDOW.halfWidth,maxX:TIR_WINDOW.halfWidth,minY:-TIR_WINDOW.halfHeight,maxY:TIR_WINDOW.halfHeight}
     : opticalScene(createInitialState(params),params).bounds;
-  const scale=Math.max(.1,Math.min(1.3,(lane-36)/((bounds.maxX-bounds.minX)*base),(h-(isInterface?84:70))/((bounds.maxY-bounds.minY)*base)));
-  return {scale,offsetX:lane*.5-w*.45-(bounds.minX+bounds.maxX)*.5*base*scale,
+  // The reference interface is right-biased within the measured unobscured
+  // workbench lane. Preserve the standalone/portrait/other-scene camera.
+  const hero=isInterface&&lane<w&&w>=900&&h>=440&&w>h;
+  const scale=Math.max(.1,Math.min(1.3,(lane-36)/((bounds.maxX-bounds.minX)*base),(h-(hero?56:isInterface?84:70))/((bounds.maxY-bounds.minY)*base)));
+  const bias=hero?Math.max(0,Math.min(lane*.105,(lane-(bounds.maxX-bounds.minX)*base*scale)/2-18)):0;
+  return {scale,offsetX:lane*.5+bias-w*.45-(bounds.minX+bounds.maxX)*.5*base*scale,
     offsetY:isInterface?-.025*h:(bounds.minY+bounds.maxY)*.5*base*scale};
 }
 

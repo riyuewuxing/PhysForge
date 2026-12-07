@@ -41,6 +41,22 @@ describe('B3 hero presentation geometry',()=>{
       }
     }
   });
+  it('uses the measured landscape reference lane without clipping any real ray or changing angles',()=>{
+    const width=972,height=509,lane=740;
+    for(const n1 of [1,1.5,2.4])for(const n2 of [1,1.33,2.4])for(const angle of [0,35,41,50,85]){
+      const p=resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema,{sceneMode:'tir-interface',incidentAngleDeg:angle,n1,n2,animateSweep:false});
+      const m=createWorldMapper({width,height,dpr:1,...resolveOpticsSliceCamera(p,width,height,lane)});
+      expect(m.toX(0)).toBeGreaterThan(lane/2+40);
+      expect(m.toX(-TIR_WINDOW.halfWidth)).toBeGreaterThan(12);
+      expect(m.toX(TIR_WINDOW.halfWidth)).toBeLessThan(lane-12);
+      for(const ray of createInitialState(p).rays){
+        const a=m.toScreen(ray.from.x,ray.from.y),b=m.toScreen(ray.to.x,ray.to.y);
+        for(const q of [a,b]){expect(q.x).toBeGreaterThan(12);expect(q.x).toBeLessThan(lane-12);expect(q.y).toBeGreaterThan(12);expect(q.y).toBeLessThan(height-12);}
+        expect(b.x-a.x).toBeCloseTo((ray.to.x-ray.from.x)*m.ppm,9);
+        expect(b.y-a.y).toBeCloseTo(-(ray.to.y-ray.from.y)*m.ppm,9);
+      }
+    }
+  });
   it('fits all five other optical presets using their real shared scene bounds',()=>{
     for(const preset of opticsRayStudioPlugin.presets.slice(1)){
       const p=resolvePluginParams<OpticsParams>(opticsRayStudioPlugin.paramSchema,preset.params);

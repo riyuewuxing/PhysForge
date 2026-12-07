@@ -1636,3 +1636,14 @@ input[type="range"].pf-slider::-moz-range-thumb {
 #root [data-testid="right-control-panel"] .pf-right-formula .katex { white-space: normal; }
 #root [data-testid="right-control-panel"] .pf-katex-row { padding-bottom: 7px; }
 @media (min-width:1000px) and (min-height:500px) and (orientation:landscape) { #root [data-testid="right-control-panel"] [data-testid="formula-card"] { margin-inline: calc(-6 * var(--pf-ref-unit)); padding-inline: calc(5 * var(--pf-ref-unit)); } }
+
+/* Direct landscape E10: the local helical approximation is the hero, while
+   the live Biot-Savart tokens and measured values remain in a native disclosure.
+   Keep every transport action, accessible name and existing hit-area minimum. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-formula"] { min-height:calc(196 * var(--pf-ref-unit)); padding:calc(12 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] .pf-e10-formula-detail { margin-top:calc(8 * var(--pf-ref-unit)); border-top:1px solid rgba(148,163,184,.25); padding-top:calc(6 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] .pf-e10-formula-detail > summary { font-size:calc(12 * var(--pf-ref-unit)); min-height:calc(28 * var(--pf-ref-unit)); line-height:calc(24 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-controls"] > :is([data-testid="btn-stage-fbd"],[data-testid="btn-toggle-story"],[data-testid="btn-stage-blackout"],[data-testid="btn-presenter"],[data-testid="btn-exit-fullscreen-speech"]) { display:grid; place-items:center; width:var(--pf-stage-hit); height:var(--pf-stage-hit); padding:0; }
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-controls"] > [data-testid="btn-view-3d-fullscreen"] { padding-inline:calc(6 * var(--pf-ref-unit)); }
+}

@@ -1664,7 +1664,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           pp.resistorR===1.5&&pp.rodResistance1===.5&&pp.rodResistance2===.5&&pp.externalForce===0&&
           pp.frictionMu===0&&pp.inclineDeg===0&&pp.v1Initial===4&&pp.v2Initial===0;
         const edgeFollow=!fresh&&!inductionStoryAutomatic&&ss.t>0&&(passiveUnequal||isStockConstantForceTwoRod(pp));
-        const next=model.fitInductionViewport(ss,pp,candidate,safe,edgeFollow);
+        let next=model.fitInductionViewport(ss,pp,candidate,safe,edgeFollow);
+        if(next&&referenceReframe){
+          // Match the upper apparatus lane as closely as the complete,
+          // connected battery circuit and its real annotations permit.
+          const bounds=model.inductionScreenBounds(ss,pp,next,safe);
+          const rise=Math.max(0,Math.min(v.height*.03,bounds.top-safe.top-10));
+          const raised={...next,offsetY:next.offsetY-rise};
+          if(model.inductionBoundsFit(ss,pp,raised,safe))next=raised;
+        }
         if(next){cameraRef.current=next;viewportRef.current=next;if(fresh)baseScaleRef.current=next.scale;setOverlayViewport(next);setZoomPercent(Math.round(next.scale/Math.max(1e-6,baseScaleRef.current)*100));}
       }
     }

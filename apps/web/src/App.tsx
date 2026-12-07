@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   Maximize2,
   Minimize2,
+  Monitor,
   MoveDiagonal2,
   Pause,
   PenTool,
@@ -110,14 +111,17 @@ const ClassroomApp: React.FC = () => {
   },[]);
   const [portraitViewport,setPortraitViewport]=useState(()=>window.matchMedia('(orientation: portrait)').matches);
   const wideLandscapeQuery = '(min-width: 1600px) and (orientation: landscape)';
+  const referenceLandscapeQuery = '(min-width: 1000px) and (min-height: 500px) and (orientation: landscape)';
+  const [referenceLandscape,setReferenceLandscape]=useState(()=>window.matchMedia(referenceLandscapeQuery).matches);
   const [wideLandscapeViewport,setWideLandscapeViewport]=useState(()=>window.matchMedia(wideLandscapeQuery).matches);
   useEffect(()=>{
     const query=window.matchMedia('(orientation: portrait)');
     const wide=window.matchMedia(wideLandscapeQuery);
-    const sync=()=>{setPortraitViewport(query.matches);setWideLandscapeViewport(wide.matches);};
-    sync();query.addEventListener('change',sync);wide.addEventListener('change',sync);
-    return ()=>{query.removeEventListener('change',sync);wide.removeEventListener('change',sync);};
-  },[wideLandscapeQuery]);
+    const reference=window.matchMedia(referenceLandscapeQuery);
+    const sync=()=>{setPortraitViewport(query.matches);setWideLandscapeViewport(wide.matches);setReferenceLandscape(reference.matches);};
+    sync();query.addEventListener('change',sync);wide.addEventListener('change',sync);reference.addEventListener('change',sync);
+    return ()=>{query.removeEventListener('change',sync);wide.removeEventListener('change',sync);reference.removeEventListener('change',sync);};
+  },[wideLandscapeQuery,referenceLandscapeQuery]);
   const [labFrames, setLabFrames] = useState<readonly RecordedTelemetryFrame[]>([]);
   const [presenterSession, setPresenterSession] = useState(() => new URLSearchParams(window.location.search).get('session'));
   const [presenterError, setPresenterError] = useState<string | null>(null);
@@ -244,6 +248,7 @@ const ClassroomApp: React.FC = () => {
     plugin.meta.id === 'astro-orbital-mechanics' && store.params.mode === 'hohmann-transfer';
   const portraitDockedControls=portraitViewport&&dockPresentationFormula;
   const dockPresentationControls=store.appMode === 'story' || c01DirectSpatial || s02DirectSpatial || portraitDockedControls || densePresentationLayout;
+  const e10CompactHero=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id==='em-3d-magnetic-fields' && store.params.geometryType==='finite-solenoid';
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -446,6 +451,7 @@ const ClassroomApp: React.FC = () => {
       data-testid="app-shell"
       data-model-id={plugin.meta.id}
       data-app-mode={store.appMode}
+      data-e10-compact-hero={e10CompactHero ? 'true' : undefined}
       data-e10-solenoid-presentation={store.appMode === 'stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' ? 'true' : undefined}
       data-e10-floating-controls={store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id === 'em-3d-magnetic-fields' && !dockPresentationControls ? 'true' : undefined}
       data-lesson-segment={store.lessonPresentation ? store.lessonPresentation.index : undefined}
@@ -944,17 +950,28 @@ const ClassroomApp: React.FC = () => {
           </div>
               {store.fullscreenPresentation && hasPresentationFormula && (
                 <div data-testid="fullscreen-formula" data-layout={dockPresentationFormula ? "docked" : "overlay"} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait || portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitChaosLayout || portraitHalfLifeLayout || portraitCapacitorLayout ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none ${(portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitHalfLifeLayout || portraitCapacitorLayout) ? 'max-sm:max-h-[18vh] portrait:max-h-[18vh]' : 'max-sm:max-h-[25vh] portrait:max-h-[25vh]'} max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:self-stretch` : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
-                  {liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
+                  {e10CompactHero && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
+                  {e10CompactHero ? <details data-testid="e10-formula-detail" className="pf-e10-formula-detail"><summary className="cursor-pointer select-none text-slate-200">定律与实时数值</summary><div className="mt-2">{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
                     <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} interactionFields={['builder-circuit-mna','circuit-dc-capacitor-mna','optics-wave-interference'].includes(plugin.meta.id)?plugin.getParamFields?.(store.params):undefined} highlightedId={highlightedFormulaId}
                       showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
                       paintedSelector={store.telemetry.paintedSelector}
                       onBegin={(key) => store.beginLiveFormula(plugin.meta.id, key, store.paramContextEpoch)}
                       onChange={(key, value) => store.updateLiveFormula(plugin.meta.id, key, value, store.paramContextEpoch)}
                       onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
-                    {plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
+                    {!e10CompactHero && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
                     {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
                   </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}
+                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}</div></details> : <>{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
+                    <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} interactionFields={['builder-circuit-mna','circuit-dc-capacitor-mna','optics-wave-interference'].includes(plugin.meta.id)?plugin.getParamFields?.(store.params):undefined} highlightedId={highlightedFormulaId}
+                      showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
+                      paintedSelector={store.telemetry.paintedSelector}
+                      onBegin={(key) => store.beginLiveFormula(plugin.meta.id, key, store.paramContextEpoch)}
+                      onChange={(key, value) => store.updateLiveFormula(plugin.meta.id, key, value, store.paramContextEpoch)}
+                      onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
+                    {!e10CompactHero && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
+                    {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
+                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
+                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}</>}
                 </div>
               )}
           </div>
@@ -983,19 +1000,19 @@ const ClassroomApp: React.FC = () => {
                     onClick={() => {
                       if (store.view3dEnabled) { store.setView3d(false); if (!store.autoFbdEnabled) store.toggleAutoFbd(); }
                       else store.toggleAutoFbd();
-                    }}>受力</button>
+                    }} aria-label="受力">{e10CompactHero ? <Activity aria-hidden="true" /> : '受力'}</button>
                 )}
                 {store.appMode === 'story' && decks.length > 1 && <select aria-label="选择教学分镜" data-testid="story-deck-select" value={store.activeDeckId ?? ''}
                   onChange={(event) => store.setAppMode('story', event.target.value)}
                   className="max-w-[140px] rounded-full bg-slate-800 px-2 py-1 text-xs text-slate-100">
                   {decks.map((deck) => <option key={deck.id} value={deck.id}>{deck.title}</option>)}
                 </select>}
-                {!store.lessonPresentation && <button type="button" data-testid="btn-toggle-story" disabled={!decks.length} onClick={() => store.setAppMode(store.appMode === 'story' ? 'stage' : 'story', decks[0]?.id)} className="rounded-full px-3 py-2 text-xs hover:bg-white/10 disabled:opacity-40">
-                  {store.appMode === 'story' ? '自由演说' : '分镜讲课'}
+                {!store.lessonPresentation && <button type="button" data-testid="btn-toggle-story" aria-label={store.appMode === 'story' ? '自由演说' : '分镜讲课'} title={store.appMode === 'story' ? '自由演说' : '分镜讲课'} disabled={!decks.length} onClick={() => store.setAppMode(store.appMode === 'story' ? 'stage' : 'story', decks[0]?.id)} className="rounded-full px-3 py-2 text-xs hover:bg-white/10 disabled:opacity-40">
+                  {e10CompactHero ? <BookOpen aria-hidden="true" /> : store.appMode === 'story' ? '自由演说' : '分镜讲课'}
                 </button>}
-                <button type="button" data-testid="btn-stage-blackout" onClick={store.toggleBlackout} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">黑屏</button>
-                <button type="button" data-testid="btn-presenter" disabled={store.isLessonTransitioning} onClick={openPresenter} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">副屏</button>
-                <button type="button" data-testid="btn-exit-fullscreen-speech" onClick={store.toggleFullscreenPresentation} className="rounded-full border border-white/10 px-3 py-2 text-xs hover:bg-white/10">退出全屏</button>
+                <button type="button" data-testid="btn-stage-blackout" aria-label="黑屏" title="黑屏" onClick={store.toggleBlackout} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">{e10CompactHero ? <EyeOff aria-hidden="true" /> : '黑屏'}</button>
+                <button type="button" data-testid="btn-presenter" aria-label="副屏" title="副屏" disabled={store.isLessonTransitioning} onClick={openPresenter} className="rounded-full px-3 py-2 text-xs hover:bg-white/10">{e10CompactHero ? <Monitor aria-hidden="true" /> : '副屏'}</button>
+                <button type="button" data-testid="btn-exit-fullscreen-speech" aria-label="退出全屏" title="退出全屏" onClick={store.toggleFullscreenPresentation} className="rounded-full border border-white/10 px-3 py-2 text-xs hover:bg-white/10">{e10CompactHero ? <Minimize2 aria-hidden="true" /> : '退出全屏'}</button>
               </div>
           </>}
         </section>

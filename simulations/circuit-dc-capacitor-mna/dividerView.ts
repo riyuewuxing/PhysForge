@@ -25,7 +25,11 @@ export function dividerDefaultCamera(width:number,height:number,reserveInspector
   const base=Math.max(1,Math.min(width,height)*.24);
   const usable=usableWidth===undefined?width-(reserveInspector&&width>=900?300:0):Math.max(1,Math.min(width,usableWidth));
   const scale=Math.max(.1,Math.min(1.05,(usable-36)/(5.0*base),(height-125)/(3.6*base)));
-  return {scale,offsetRatioX:(usable/2-(reserveInspector?.10:.075)*base*scale)/Math.max(1,width)-.45,offsetRatioY:-.035};
+  // Reference workbench composition only; never move the standalone or
+  // unmeasured camera, and cap the bias by the full schematic envelope.
+  const hero=usableWidth!==undefined&&reserveInspector&&usable<width&&width>=900&&height>=440&&width>height;
+  const bias=hero?Math.max(0,Math.min(usable*.06,(usable-5*base*scale)/2-18)):0;
+  return {scale,offsetRatioX:(usable/2+bias-(reserveInspector?.10:.075)*base*scale)/Math.max(1,width)-.45,offsetRatioY:-.035};
 }
 
 export function dividerPotentialColor(v:number,emf:number,paper=false):string {

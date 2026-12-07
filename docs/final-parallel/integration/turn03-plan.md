@@ -1,0 +1,3 @@
+# Turn 3 visual remediation pilot
+
+Start bfe8782; old product a2c54269. Direct landscape E10 local approximation first with native disclosure for all live Biot-Savart and measured values, icon-only secondary actions retaining names/test IDs/hit areas, right-biased camera candidate with existing measured bounds fallback. B3 workbench TIR camera scale/center only, test broad angle/refractive index cases; B2 measured divider lane offset only; E04 initial battery view safe upward bias. No solver/formula/token/export changes, no private runner or excluded model. Verify exact affected source, browser gold with existing P0 checks and new disclosure/interaction gate, both viewports and themes as applicable. No formal signoff until measured and reviewed.

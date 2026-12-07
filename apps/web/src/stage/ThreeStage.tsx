@@ -1343,7 +1343,13 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 const rightOfLegend={...broad,left:Math.max(broad.left,(legend?.right??broad.left)+12),top:b1Policy.presentation?broad.top:12};
                 const leftOfDock={...belowLegend,right:Math.min(right,(dock?.left??right)-12),bottom:rh-24};
                 const rightOfDock={...broad,left:Math.max(broad.left,(dock?.right??broad.left)+12,(legend?.right??broad.left)+12),bottom:rh-80};
-                const trials=shortStage?[rightOfLegend,...(dock?[rightOfDock]:[]),leftOfDock,broad,belowLegend,middle,narrow,fallback]:[broad,belowLegend,middle,narrow,fallback];
+                // In the direct reference landscape frame, bias the real
+                // coil toward the reference center without changing its geometry.
+                // The original broad fit is still a fallback if any measured
+                // body/overlay safety constraint fails.
+                const hero=mode==='body'&&container.closest('[data-e10-compact-hero="true"]')!==null;
+                const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.16))};
+                const trials=shortStage?[rightOfLegend,...(dock?[rightOfDock]:[]),leftOfDock,broad,belowLegend,middle,narrow,fallback]:[...(hero?[heroFrame]:[]),broad,belowLegend,middle,narrow,fallback];
                 // For the reset/initial teaching frame, reserve the actual
                 // symbolic vector tips and their labels with the coil. Do not
                 // follow the moving particle or reframe on integration steps.
