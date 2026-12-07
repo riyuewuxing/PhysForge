@@ -1,0 +1,165 @@
+name: PhysForge V4 Minkowski phone story formula scroll
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-session2011-t01-story.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  minkowski-story-reachability:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact isolated product for gold capture
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Run focused phone story touch audit
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {launchBrowser,startDistServer,selectPreset} from './scripts/visual-audit.mjs';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.equal(source,process.env.GITHUB_SHA);
+          const model='comp-relativity-quantum-tunneling',preset='minkowski-lorentz-twins';
+          const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'));
+          assert.equal(ledger.filter(r=>r[1]===model&&r[2]===preset&&r[9]!=='HOLD_ISOLATION').length,1);
+          const out='artifacts/minkowski-story';fs.mkdirSync(out,{recursive:true});
+          const report={source,product:'a4c50072e01b2454474adc9a37137a7b09939e4b',scope:'EMULATED_PHONE_STORY_FORMULA_TOUCH_REACHABILITY_NOT_HARDWARE',rows:[]};
+          const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
+          const {server,origin}=await startDistServer(),browser=await launchBrowser();
+          try{
+          for(const viewport of [{width:390,height:844},{width:430,height:932}])for(const theme of ['chalkboard','projector']){
+           const row={model,preset,viewport,theme,checks:[],errors:[],external:[],files:[]};report.rows.push(row);
+           const ctx=await browser.newContext({viewport,locale:'zh-CN',deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+           const page=await ctx.newPage();page.setDefaultTimeout(15000);
+           page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text())});
+           page.on('response',r=>{if(r.status()>=400)row.errors.push(r.status()+' '+r.url())});
+           page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)row.external.push(r.url());});
+           const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+           const shot=async tag=>{await settle();const name=viewport.width+'x'+viewport.height+'-'+theme+'-'+tag+'.png';const b=await page.screenshot({path:out+'/'+name,timeout:8000});row.files.push({name,sha256:hash(b)});};
+           const issue=(ok,label,data)=>row.checks.push({ok:!!ok,label,data});
+           try{
+            await page.goto(origin+'/PhysForge/?model='+model+'&preset='+preset,{waitUntil:'networkidle'});
+            await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
+            if(!await page.getByTestId('preset-select').count())await page.getByTestId('rail-btn-parameters').click();
+            await selectPreset(page,preset,true);
+            if(await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();
+            if(await page.locator('html').getAttribute('data-theme')!==theme){
+             await page.getByTestId('btn-tools-menu').click();await page.getByTestId('btn-theme').click();
+             await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+             if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
+            }
+            await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-toggle-story').click();
+            const hud=page.getByTestId('story-hud'),beats=hud.getByRole('button',{name:/第 \d+ 镜：/});
+            await beats.first().waitFor();issue(await beats.count()===3,'three story beats',await beats.count());await beats.nth(2).click();
+            await page.waitForFunction(()=>document.querySelector('[data-testid="story-progress"]')?.textContent==='3/3');
+            const panel=page.getByTestId('fullscreen-formula');await panel.waitFor({state:'visible'});await settle();await shot('initial');
+            issue(await panel.getAttribute('data-layout')==='docked','portrait formula dock');
+            const rows=panel.locator('.katex-display');const count=await rows.count();issue(count>0,'formula rows exist',count);
+            const inspect=async()=>panel.evaluate(n=>{const p=n.getBoundingClientRect();return {box:p.toJSON(),scrollTop:n.scrollTop,clientHeight:n.clientHeight,scrollHeight:n.scrollHeight,overflowY:getComputedStyle(n).overflowY,children:[...n.querySelectorAll('.katex-display')].map(e=>{const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2,hit=document.elementFromPoint(x,y);return {tex:e.querySelector('annotation')?.textContent??'',box:r.toJSON(),visible:r.top>=Math.max(0,p.top)-2&&r.bottom<=Math.min(innerHeight,p.bottom)+2,hit:!!hit&&e.contains(hit),clientWidth:e.clientWidth,scrollWidth:e.scrollWidth,errors:e.querySelectorAll('.katex-error').length};})};});
+            row.initial=await inspect();
+            const client=await ctx.newCDPSession(page);
+            const p=row.initial.box,x=Math.round(p.x+p.width*.55),y1=Math.round(Math.min(viewport.height-5,p.y+p.height*.82)),y2=Math.round(p.y+p.height*.23);
+            // Browser-generated touchscreen gestures, not synthetic scrollTop assignment.
+            for(let j=0;j<8;j++){
+             const a=await inspect();if(a.children.at(-1)?.visible&&a.children.at(-1)?.hit)break;
+             await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:y1}]});
+             for(let i=1;i<=8;i++){await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:Math.round(y1+(y2-y1)*i/8)}]});await page.waitForTimeout(30);}
+             await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(350);
+            }
+            row.afterTouch=await inspect();await shot('after-touch');
+            const last=row.afterTouch.children.at(-1);
+            issue(!!last&&last.visible&&last.hit&&last.errors===0,'last formula reached by actual touch',last);
+            if(!row.initial.children.at(-1)?.visible)issue(row.afterTouch.scrollTop>row.initial.scrollTop||last?.box.y<row.initial.children.at(-1).box.y,'touch scroll changes physical position');
+            // Independent all-row reachability, even if initial clipping is intentional.
+            for(let i=0;i<count;i++){await rows.nth(i).scrollIntoViewIfNeeded();const r=(await inspect()).children[i];issue(r.visible&&r.hit&&r.scrollWidth<=r.clientWidth+2&&r.errors===0&&!!r.tex,'all-row '+i,r);}
+            await shot('last-row');
+            await page.getByTestId('btn-toggle-story').click();await hud.waitFor({state:'hidden'});
+            await page.getByTestId('btn-exit-fullscreen-speech').click();await page.getByTestId('btn-fullscreen-speech').waitFor({state:'visible'});issue(true,'story exit and studio restored');
+           }catch(e){row.errors.push(String(e));try{await shot('failure')}catch{}}
+           finally{row.status=row.checks.length&&row.checks.every(c=>c.ok)&&!row.errors.length&&!row.external.length?'PASS':'FAIL';await ctx.close();save();console.log(JSON.stringify({viewport,theme,status:row.status,failed:row.checks.filter(c=>!c.ok),errors:row.errors}));}
+          }
+          }finally{await browser.close();await new Promise(r=>server.close(r));save();}
+          assert.equal(report.rows.length,4);assert.ok(report.rows.every(r=>r.status==='PASS'),'Minkowski real touch reachability red');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: session2011-t01-minkowski-story
+          path: |
+            artifacts/premerge/
+            artifacts/minkowski-story/
+          if-no-files-found: error
+          retention-days: 14
