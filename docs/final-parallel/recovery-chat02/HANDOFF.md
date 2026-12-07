@@ -1,3 +1,12 @@
+# Recovery Chat02 — new cluster actual Turn 3 CLOSED, conditional delivery (2026-12-07)
+
+- Final strict 11/13 (84.62%), C01 5/5 and S02 6/6; S03 two HOLD_ISOLATION. Historical 22/41 preserved, six transferred to Chat01. No new strict promotions or product edits. Product candidate c6e358fe1d767347481d9be05d95577a27f0428d remains unchanged.
+- Fresh branch and safe path metadata review found no new standalone civilian runtime in known Luna02, Dot, recovery01/02 deliveries. Luna02 selects presets after model load and explicitly requires an already isolated server. No mixed source read or execution. New conditional archive calculation agrees with three historical civilian observations; predicted blended first stop 6.166012349854724 s, actual first-stop/post-stop behavior NOT_RUN. Not a fresh physical runtime pass.
+- New integration preflight on exact three shared-stage blobs found 4 recovery01 and 15 recovery02 changed spans with zero base-line overlaps. Four paths also overlap old01 product; preserve old01 changes, both guarded recovery changes, and verify combined L2/L3. See TURN03-FINAL-BOUNDARY-REVIEW.md (bd4185a291c936ae22fc0a217cec990eba64c83a) and TURN02-INTEGRATION-DELIVERY.md. No integration or combined build run by this line. Chat01 read-only HEAD 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c, unchanged at latest check.
+- Stop: current actionable own-scope work complete. Remaining two require a demonstrated separate civilian-only product runtime, or explicit authorization for an independently isolated product replacement. Additional turns on unchanged source cannot establish that. Do not reopen the 11 signed rows or promote the two blocked rows. No main merge, deployment, local MCP, private Actions or cross-branch write. No CI triggered. Full per-path new hash inventory attempt hit tool-call limit; prior manifest and exact shared-file comparison saved. Active wall time unknown.
+
+---
+
 # Recovery Chat02 — new cluster actual Turn 2 CLOSED (2026-12-07)
 
 - User corrected premature stopping; resumed the same Turn 2 and continued through actual strict delivery. Final recovery strict **11/13 (84.62%)**: C01 5/5, S02 6/6. Historical 22/41 preserved, total 33 own signed, 6 transferred to Chat01, two S03 HOLD. Not 41/41 or final release. Ledger 74468fe030de9667ffc861e305385b6c58b28530.
