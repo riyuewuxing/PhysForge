@@ -1625,7 +1625,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const pp=pm as InductionParams,ss=drawState as InductionState;
       const hudTop=inductionStoryAutomatic?readInductionStoryHudTop():null;
       inductionStoryHudTopRef.current=hudTop;
-      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,hudTop]);
+      // Direct portrait presentation has its own docked formula lane. The canvas
+      // already excludes it and the reserved title; do not subtract them twice.
+      const portraitDirect=cur.presentationMode&&!requestedStoryDeckRef.current&&window.matchMedia('(orientation: portrait)').matches&&
+        document.querySelector('[data-testid="fullscreen-formula"]')?.getAttribute('data-layout')==='docked';
+      const key=JSON.stringify([cur.resetNonce,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,hudTop,portraitDirect]);
       const fresh=inductionSafeRef.current?.key!==key;
       if(fresh){
         const box=canvas.getBoundingClientRect();
@@ -1635,7 +1639,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const right=panelNode?.dataset.layout==='docked'?v.width-26:cur.presentationMode||cur.rightSidebarOpen?(panel&&panel.width>0?panel.left-box.left-16:v.width-300):v.width-26;
         const controlBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const bottom=hudTop===null?controlBottom:Math.min(controlBottom,hudTop-14);
-        inductionSafeRef.current={key,safe:{left:30,right,top:cur.presentationMode?90:28,bottom}};
+        inductionSafeRef.current={key,safe:portraitDirect
+          ?{left:30,right:v.width-26,top:28,bottom:Math.min(v.height-28,bottom)}
+          :{left:30,right,top:cur.presentationMode?90:28,bottom}};
       }
       const safe=inductionSafeRef.current!.safe;
       // The legacy opening camera reserves 320px for a desktop inspector.
@@ -1646,16 +1652,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         v.width>=900&&v.height>=360&&pp.rodMode==='single'&&pp.circuitLoad==='battery';
       const narrowReframe=fresh&&safe.right-safe.left<600&&!cur.presentationMode&&!requestedStoryDeckRef.current;
       let candidate=v;
-      if(narrowReframe||referenceReframe){
+      const portraitReframe=fresh&&portraitDirect;
+      if(narrowReframe||referenceReframe||portraitReframe){
         // The reference requires the genuine connected apparatus to use its
         // lane. Fit a generous seed with the existing isotropic bounds solver.
         // Do not distort rail width, hide the load, or change physical x/y.
-        const seed={...v,scale:referenceReframe?3.4:1.5};
+        const seed={...v,scale:referenceReframe||portraitReframe?3.4:1.5};
         const bounds=model.inductionScreenBounds(ss,pp,seed,safe);
         candidate={...seed,offsetX:seed.offsetX+(safe.left+safe.right-bounds.left-bounds.right)/2,
           offsetY:seed.offsetY+(safe.top+safe.bottom-bounds.top-bounds.bottom)/2};
       }
-      if(narrowReframe||referenceReframe||!model.inductionBoundsFit(ss,pp,v,safe)){
+      if(narrowReframe||referenceReframe||portraitReframe||!model.inductionBoundsFit(ss,pp,v,safe)){
         // Do not abruptly re-center an untouched, already running stock lesson
         // when only one edge reaches the lane. Manual, authored and fresh
         // layout camera ownership retain their existing behavior.
