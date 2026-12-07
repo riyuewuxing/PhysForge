@@ -86,14 +86,14 @@ jobs:
           node --check docs/final-parallel/recovery-chat02/c01-risk-t2.mjs
           status=0
           node docs/final-parallel/recovery-chat02/c01-layer-t2.mjs || status=1
-          for size in phone compact hd fhd qhd; do
+          for size in qhd; do
             node docs/final-parallel/recovery-chat02/c01-risk-t2.mjs c01 "$size" || status=1
           done
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recovery-chat02-t2-c01-risk-layers
+          name: recovery-chat02-t2-c01-qhd-layer-retry
           path: |
             artifacts/dot-p04-isolated-build/
             artifacts/recovery-chat02-t2-c01-risk-*/

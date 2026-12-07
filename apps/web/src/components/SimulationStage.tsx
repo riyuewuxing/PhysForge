@@ -1211,9 +1211,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(b1Automatic&&drawState!==null){
       const model=p as unknown as B1StagePlugin,cur=latestRef.current,vp=viewportRef.current;
       const safe=model.b1SafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
-      const useMeasuredUhd=cur.presentationMode&&vp.width>=3000&&vp.height>=1500;
+      const useMeasuredUhd=cur.presentationMode&&vp.width>=2300&&vp.height>=1100;
       if(useMeasuredUhd){
-        // Clear the actual 4K chrome with the full physical vector, not just its label.
+        // Clear the actual QHD/UHD chrome with the full physical vector, not just its label.
         // The authored Story and manual view bypass this auto-fit block.
         for(const rect of b1BackgroundOcclusionsRef.current){
           if(rect.top>vp.height*.65&&rect.right-rect.left>vp.width*.12)safe.bottom=Math.min(safe.bottom,rect.top-48);
@@ -1223,7 +1223,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
       const key=useMeasuredUhd?JSON.stringify([b1FitKey(vp),Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]):b1FitKey(vp);
       const now=performance.now(),fresh=key!==b1FitKeyRef.current;
-      // A full trail scan remains throttled. In UHD direct classroom, a cheap current
+      // A full trail scan remains throttled. In QHD/UHD direct classroom, a cheap current
       // particle/vector/field envelope must not wait 250ms to escape a real dock.
       const b1State=drawState as BoundedMagneticState,b1Params=pm as BoundedMagneticParams;
       const b1Layers=readDisplayedLayers();
