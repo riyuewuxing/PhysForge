@@ -1,0 +1,75 @@
+{
+  "product": "4c447c29af71188fed62a991688865210a835e8a",
+  "firstRun": 47814046372,
+  "correctedRun": 47814382341,
+  "correctedSource": "2c02f8ba67529a60d803a3104f2a6a06c3c09c01",
+  "scope": "isolated 42-model build; four flagship reference captures not final gold signoff",
+  "affectedTests": {
+    "files": 24,
+    "tests": 233,
+    "artifact": 16056063230,
+    "sha256": "5a7510936166536a3fe8069e51d622964f4bd435855cb5395d6f02aab77b1f95",
+    "hostTypechecks": "PASS"
+  },
+  "e2e": {
+    "root": {
+      "artifact": 16057456264,
+      "sha256": "9df7dc62241911b5e1e23930ad9241fc32f333b2c2a73c429d12bdbebc421c95",
+      "gzip": 340990
+    },
+    "subpath": {
+      "artifact": 16056303701,
+      "sha256": "effb42ee6cad4636e20b3c0c674a637f2be2e1fdc7f32c8492b6334082313d9b",
+      "gzip": 340990
+    },
+    "morphCasesEach": 6,
+    "errors": 0
+  },
+  "gold": {
+    "artifact": 16056677677,
+    "sha256": "cd8afbdc23a6b2fa4dd926bf6bfc9ab9b4e57267f9f6598433ec4a78dcd85600",
+    "screenshots": 10,
+    "memberHashes": "PASS",
+    "sourceProductLabels": "PASS",
+    "e10Card": [
+      172.03125,
+      195.984375
+    ],
+    "e10Bar": [
+      369.359375,
+      51.953125
+    ],
+    "body": [
+      288.02399,
+      172.07366,
+      644.71512,
+      448.50221
+    ],
+    "fitOverlaps": 0,
+    "all8ControlsAccessible": true,
+    "readoutReachable": true,
+    "detailParseErrors": 0,
+    "viewRoundTripAndExit": "PASS"
+  },
+  "p0": {
+    "artifact": 16057251816,
+    "sha256": "38b989dfb44c55e6c11bf09f5c1b7e013ca0e2013ac66d4b6e7bcbf95753c917",
+    "goldScenarios": [
+      "E04",
+      "B3",
+      "B2",
+      "E10"
+    ],
+    "f04Viewports": [
+      "1024x768",
+      "1440x900",
+      "1920x1080"
+    ],
+    "errors": 0,
+    "renderer": "SwiftShader software; NOT real hardware GPU",
+    "gpuPerformance": "600 samples, p50 133.3ms, p95 150ms; NOT real 60fps proof"
+  },
+  "visualReview": "four originals inspected; geometric improvements confirmed, E10 control bar still 369px vs target 256; no gold signoff",
+  "regression": "R6 wrong script corrected; first captures not interactive evidence",
+  "decision": "second E10-specific improvement: labeled native tools menu, centered readable math rows and safe framing bias; all source changes need revalidation"
+}
