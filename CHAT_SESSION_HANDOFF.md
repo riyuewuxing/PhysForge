@@ -292,3 +292,8 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 ### 最终集成会话簇 integration-20261207-final-tail · Turn 1 完成
 
 本线权威最新交接为 [docs/final-parallel/integration/HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)（6ef6de6b），[专项回执](docs/final-parallel/integration/session-final-tail-t01-receipt.json)（5ceaf38d），实际产品 6927379f0779a70ae9bc485c8b55741b120f7818。公开仓实际构建与三次运行均已终态；首次80项66通过14红，保留失败证据；修真实横向公式裁切和嵌套滚动审计后受影响33/33，47有效旧证据+33复验=80/80，349公式行、175次实际滚轮。B1五预设双模式10次实际绘制净空；X02同dist真实悬停/拖动两个宽屏2/2（23.46→25.46mm，另一测微量5.73不变），8图逐SHA；构建2文件25/25、类型及构建通过，dist648文件逐SHA。80旧全屏原图20组重审及高风险原图目视；非全量新产品原生逐图签字。当前严格176/258、候选256/258、2隔离保持，原四条并行分支无新提交，不派工。无本地MCP/私库CI/隔离模型执行/main合并/部署。实际工时未知，无后台Chat。下一实际Turn2执行四旗舰原图差异和逐键严格仲裁，再按影响范围补最终验证；不重复本轮已有效证据。
+
+
+### 最终集成会话簇 integration-20261207-final-tail · Turn 2 完成
+
+权威交接 [docs/final-parallel/integration/HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)；[Turn2回执](docs/final-parallel/integration/session-final-tail-t02-receipt.json) 1dd9c542，实际产品703fc2fc1628b7c08cf3f6e28198433cca017783。真实四旗舰参考原图/当前图比对，E04/B2/B3物理差异不盲仿，E10全高停靠接缝修复为真实角浮层（仅直接横屏3D有限螺线管），保留原场线、全域/特写、竖屏及手动相机。公开run47844247160 6/6、39定向测试、typecheck/build、648逐文件SHA；E10 12/12、184检查、36图，1024×571真实全画布，主体零遮挡，原图目视。四旗舰11+4图最新，仍非像素级gold签字。80候选原A–G回执/源码逐键绑定，15/15引擎相同、14独立preset文件相同（B1内联），6 SDK差异仅两个可选类型字段，物理核心未变。B1实际受影响单文件复验run47845068336 5/5、40检查、10图、2171942 bytes、零网络/错误和10次HUD零遮挡；其余251旧证据按独立导出宿主影响闭包复用。正式176/258、候选256/258、2隔离保持。下一实际Turn3最终共享域/当前产品回归和完整证据仲裁，仍须显式区分43全L3、真实设备/GPU/BYOK和gold未签。禁止私库CI/本地MCP/隔离模型执行/main合并/部署。无后台Chat；实际有效工时未知。
