@@ -1,4 +1,4 @@
-name: V4 Recovery Chat02 Turn 3 S02 physical axis and readout
+name: V4 Recovery Chat02 new cluster T1 S02 phone cyclotron title
 on:
   push:
     branches: ['cloud/v4-final-recovery-chat02']
@@ -84,16 +84,11 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/recovery-chat02/s02-axis-t3.mjs
           # Fail immediately on the first representative viewport if runtime is broken.
-          node docs/final-parallel/recovery-chat02/s02-axis-t3.mjs phone
-          status=0
-          for size in hd qhd uhd compact fhd; do
-            node docs/final-parallel/recovery-chat02/s02-axis-t3.mjs "$size" || status=1
-          done
-          exit "$status"
+          node docs/final-parallel/recovery-chat02/s02-axis-t3.mjs phone cyclotron-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recovery-chat02-t3-axis
+          name: recovery-chat02-t1-cyclotron-title
           path: |
             artifacts/dot-p04-isolated-build/
             artifacts/recovery-chat02-t3-s02-axis-*/
