@@ -1,0 +1,312 @@
+{
+  "turn": 1,
+  "status": "PREPARATION_ONLY_WAITING_SESSION2",
+  "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "frozen": {
+    "commit": "acba4b8fd3f1a577b977931c44519d78164930d4",
+    "blob": "9014c1e2d66138ae44312aade8f78586e7dabfc7",
+    "strict": 176,
+    "inScope": 258,
+    "excludedCount": 1,
+    "excludedStatus": "OUT_OF_SCOPE",
+    "excludedRowsCopied": 0
+  },
+  "sources": {
+    "old1": {
+      "head": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "product": "0030219c105ce90083fff312d59c0c443e0b5c59",
+      "ledgerBlob": "7e62658f0776c75a0d1b70e4b1386248ce51e569",
+      "strict": 41
+    },
+    "old2": {
+      "head": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "ledgerBlob": "d8ee63bb39252c9d98d2cdb5a55358cbfc8b99b7",
+      "strict": 22
+    },
+    "recovery1": {
+      "head": "0e1985f3801b52c6ae4f517cc5f1bc979e33debc",
+      "product": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+      "ledgerBlob": "a5c6daf66fe96a7459e09fc334a0b3e9e419cb43",
+      "strict": 6
+    },
+    "recovery2": {
+      "observedHead": "77d0af77a112055ea694c157352a452bf8a15a17",
+      "ledgerBlob": "047f646df3fd2a4f2cd631e1bcf9f61f8752aab7",
+      "strict": 0,
+      "hold": 13
+    }
+  },
+  "counts": {
+    "old1": 41,
+    "old2": 22,
+    "new1": 6,
+    "new2": 13,
+    "baseline": 176,
+    "independentStrict": 69,
+    "candidateHistoricalPlusIndependent": 245,
+    "formalStrict": 176,
+    "integratedStrict": 0,
+    "release": "NOT_RUN"
+  },
+  "reviewedHistoricalReceiptGroups": [
+    {
+      "owner": "old01",
+      "model": "em-3d-magnetic-fields",
+      "path": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "blob": "fff9952a80a35b51088b690a0565feb4605a4d95",
+      "source": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "count": 9,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/SimulationStage.tsx",
+        "apps/web/src/stage/e10SceneFocus.test.ts"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old01",
+      "model": "em-electrostatic-field",
+      "path": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "blob": "f52b945ae2baf5d938700eca457503208fac6881",
+      "source": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "count": 8,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/SimulationStage.tsx",
+        "apps/web/src/stage/ThreeStage.tsx",
+        "apps/web/src/stage/e10SceneFocus.test.ts"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old01",
+      "model": "exp-electrical-error-lab",
+      "path": "docs/final-parallel/chat01/t02-x02-strict-cloud-closure.json",
+      "blob": "c133d1e35c849a6f3673f1a6e8c7745166572c37",
+      "source": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+      "count": 4,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "apps/web/src/components/SimulationStage.tsx",
+        "apps/web/src/stage/e10SceneFocus.test.ts"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old01",
+      "model": "mech-collision-recoil",
+      "path": "docs/final-parallel/chat01/t02-m09-strict-cloud-closure.json",
+      "blob": "88d02b8f11aa0d5181edf2668ad9fff906e9f58d",
+      "source": "ef1a17edd9f68bc29060795b279a57d47d92faa8",
+      "count": 9,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "apps/web/src/components/SimulationStage.tsx",
+        "apps/web/src/stage/e10SceneFocus.test.ts"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old01",
+      "model": "modern-nuclear-recoil-decay",
+      "path": "docs/final-parallel/chat01/t02-n03-strict-cloud-closure.json",
+      "blob": "462c0b29d6b0146b998c6982f51b71e17128b6c8",
+      "source": "7436ec17da9d8a0fd5057aa037c5e1469f6f9959",
+      "count": 4,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "apps/web/src/stage/e10SceneFocus.test.ts"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old01",
+      "model": "thermo-cycles-kinetic-md",
+      "path": "docs/final-parallel/chat01/session02-turn01-f02-strict-cloud-closure.json",
+      "blob": "dce47004daf33c43d1594fd011b18718d8985c84",
+      "source": "0030219c105ce90083fff312d59c0c443e0b5c59",
+      "count": 7,
+      "directModelDelta": [],
+      "sharedDelta": [],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old02",
+      "model": "builder-custom-ode-lab",
+      "path": "docs/final-parallel/chat02/session02-turn01-c02-closure.json",
+      "blob": "c3fe1511760f810f557eb3087e0bdaa9001c680d",
+      "source": "7e3d88cf0c66e09bc612a5b0add76ea1896b3d0a",
+      "count": 4,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/SimulationStage.tsx"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old02",
+      "model": "comp-rigid-rolling-slip",
+      "path": "docs/final-parallel/chat02/session02-turn01-r01-closure.json",
+      "blob": "802acab4e70005a44cafa83c84d2ee7d1f436b8a",
+      "source": "5b26af37634ceab9ecf271815c9c57d146400815",
+      "count": 3,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/SimulationStage.tsx"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old02",
+      "model": "modern-photoelectric-compton",
+      "path": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "blob": "671ad34234721d20464127c495cc1fa6ee023848",
+      "source": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "count": 9,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/SimulationStage.tsx",
+        "apps/web/src/index.css",
+        "apps/web/src/stage/ThreeStage.tsx"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old02",
+      "model": "modern-rutherford-bohr",
+      "path": "docs/final-parallel/chat02/session02-turn01-n02-closure.json",
+      "blob": "8f5609cac20e6c810ec640920421a89068e5308b",
+      "source": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "count": 3,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/SimulationStage.tsx",
+        "apps/web/src/index.css",
+        "apps/web/src/stage/ThreeStage.tsx"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    },
+    {
+      "owner": "old02",
+      "model": "stse-tokamak-magnetic-mirror",
+      "path": "docs/final-parallel/chat02/session02-turn01-s01-closure.json",
+      "blob": "5bb2f26d6b155af2ab9cf522d754b8f03d76c02f",
+      "source": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+      "count": 3,
+      "directModelDelta": [],
+      "sharedDelta": [
+        "apps/web/src/App.tsx",
+        "apps/web/src/components/SimulationStage.tsx"
+      ],
+      "review": "historical signed receipt and direct-model diff checked; final shared host/export integration pending"
+    }
+  ],
+  "sharedConflictAnchors": {
+    "method": "actual GitHub unified diff insertion/deletion base anchors, not actual merge; recompute at fixed final heads",
+    "old1VsRecovery1": {
+      "base": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+      "paths": [
+        {
+          "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+          "anchors": [
+            1139,
+            1140
+          ],
+          "resolve": "union X02 electricalErrorSlice and S01 mirrorScope layer branches and separate testids; preserve F02 PV/MD, quantum fit, S01 dataset"
+        },
+        {
+          "path": "apps/web/src/App.tsx",
+          "anchors": [
+            222,
+            223
+          ],
+          "resolve": "union X02 portrait reserve, M09 portraitMechanics, R02 portraitChaos, S01 portraitFusion, N01/N02 formula ownership; align CSS and measured masks"
+        },
+        {
+          "path": "apps/web/src/components/SimulationStage.tsx",
+          "anchors": [],
+          "resolve": "semantic arbitration of old1 F02/E10/M09/X02 with old2 N01/N02/S01/R01/C02 and recovery1 exact P04 stock Story and compact label; preserve ownership/reset/manual/3D/non-ground guards"
+        },
+        {
+          "path": "apps/web/src/stage/ThreeStage.tsx",
+          "anchors": [],
+          "resolve": "preserve E10 measured legend and S01 fusion fit, review shared b1AutoFit"
+        }
+      ]
+    },
+    "recovery1VsRecovery2": {
+      "base": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "paths": [
+        {
+          "path": "apps/web/src/components/SimulationStage.tsx",
+          "anchors": [],
+          "resolve": "P04 generated Story camera and exact label clearance vs C01 live envelope / S02 own guards; no overlapping textual anchors in current snapshot; semantic review mandatory"
+        }
+      ]
+    }
+  },
+  "recovery2ObservedDelta": [
+    "apps/web/src/components/SimulationStage.tsx",
+    "apps/web/src/index.css",
+    "simulations/em-bounded-magnetic-field/plugin.ts",
+    "simulations/stse-em-devices-suite/p06-controls.test.ts"
+  ],
+  "recovery1Delta": [
+    "apps/web/src/components/SimulationStage.tsx",
+    "simulations/comp-chaos-normal-coriolis/geometry.ts",
+    "simulations/comp-chaos-normal-coriolis/plugin.ts",
+    "simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts",
+    "simulations/comp-relativity-quantum-tunneling/engine.test.ts",
+    "simulations/comp-relativity-quantum-tunneling/geometry.ts",
+    "simulations/comp-relativity-quantum-tunneling/q04-glyph-layout.test.ts"
+  ],
+  "sdkExport": {
+    "status": "STATIC_COMPATIBILITY_ONLY",
+    "checks": [
+      "optional svgLabelFontSize for arrow/block; unchanged legacy defaults 13/12; opt-in only",
+      "F02 authored text svgFontSize not affected by arrow/block wrapper",
+      "actual old1 native IR equality and affected old2 export labels after final merge",
+      "offline bundle excludes unrelated heavy packages; actual file:// control/state equivalence"
+    ]
+  },
+  "codexLuna02": {
+    "ref": "1c5f5ba379502d93b4db7b19fe8da2c66f9fbde1",
+    "receiptBlob": "62e569f2b69138bddd77073f566f9e30c153adef",
+    "decision": "Root/subpath wrappers call civilian-specific harness, syntax-only; no product changes or actual browser run. Do not import or execute mixed-module harness without established isolation; does not satisfy general root/subpath E2E."
+  },
+  "requiredFinal": [
+    "freeze final independent source SHAs; verify scope and branch not already owned",
+    "merge one common old2 ancestry, old1 and recovery1/2 selected deltas; avoid replay old2",
+    "actual conflict resolution, semantic guards; compare each approved model tree and shared contract",
+    "L2 affected controls, native, offline, 2D/3D, Story/manual, portrait and wide",
+    "L3 exact SHA all authorized typecheck/test/discovery/verify:packs/scenes/vault/build, root/subpath E2E, chunk and gzip, online/offline 43x8 applicable, four flagship visual gold",
+    "safe scope proof before any broad command; if mixed isolation impossible, affected gates HOLD/NOT_RUN, never claim full 258",
+    "real device/GPU/BYOK NOT_RUN unless actually available and authorized"
+  ],
+  "notDone": [
+    "final branch",
+    "actual merge",
+    "final typecheck/build/full tests",
+    "final root/subpath E2E",
+    "final visual gold",
+    "formal ledger promotion",
+    "device/GPU/BYOK"
+  ],
+  "operations": {
+    "main": false,
+    "deploy": false,
+    "otherBranchWrite": false,
+    "excludedExecution": false
+  }
+}

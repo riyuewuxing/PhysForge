@@ -18,3 +18,6 @@ Next: exact candidate public isolated P04 risk originals, native and file replay
 
 ### Turn 1 increment — R03 strict closure
 R05 47752823489 success, artifact 16031276028; verified ZIP SHA, CRC and 17 declared hashes, six desktop/phone file rows and two audits, zero errors/network. R03 originals reviewed incl. long double-barrier separation and static drag; 3 new strict rows, P04 6/6. Product 4e5af89293433bb09b217f6762013b06ec4f8bad; R05 source afb5cbba61b951f1673fda894658c3f521c97d42 only workflow/docs change. Formal 176/258 unchanged. Proceed to integration preflight, no integration signature yet.
+
+### Turn 1 increment — integration preflight
+Actual fixed-ledger partition validated: 258 in-scope keys, 176 baseline, 41 old01 +22 old02 +6 recovery01 independently signed, 13 recovery02 HOLD at 77d0af77a112055ea694c157352a452bf8a15a17. 245 historical+independent evidence candidates, NOT a formal integrated count. Reviewed 11 historical strict receipts (63 rows); actual receipt→line product comparisons show zero direct model file changes; shared changes retained for final L2/L3. Shared conflict anchors recomputed at current heads; exact per-file arbitration and candidate evidence map persisted. No final integration branch before session2 delivery. Root/subpath generic E2E preparation next.
