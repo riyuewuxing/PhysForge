@@ -3,6 +3,10 @@
 适用：V4 当前 Chat/Sol 施工线；不是 Dot、Work 或本地 Agent 的 Turn 规则。
 权威详细证据：[V4_CHAT_REMAINING_PROGRESS.md](docs/V4_CHAT_REMAINING_PROGRESS.md)；当前分工：[V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md](docs/V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md)；状态协议：[V4_AGENT_EXECUTION_STATUS_PROTOCOL.md](docs/V4_AGENT_EXECUTION_STATUS_PROTOCOL.md)；工程宪法：[AGENTS.md](AGENTS.md)。
 
+
+## 当前最终集成接管（2026-12-07，会话一新施工会话 Turn 1）
+本分支 cloud/v4-final-integration 的最新实际接管入口为 [HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)。先读此入口、REGRESSIONS.md、formula-red-queue.tsv 及三份回执和候选台账。历史会话簇编号不改；本接管独立标识为 Final integration Turn 1，未核实全局簇号不编造。产品 609dade254b7e5d58c95260984c197cba43c335a；旧一二交付已集成，176 正式签收冻结、256 候选证据、2 HOLD；177 文件/1301 断言通过但公式实际产品仍有 178 红，隔离原型 41/46 通过，未落入产品。下轮先关闭公式真实红项并全量复验，再完成可授权最终门禁。禁止将候选当作签收、访问本地 MCP、私库构建、main 合并或部署。用户新会话必须沿本分支最新检查点，不回到旧 Dot 交接。
+
 ## 会话簇机制
 - 当前会话登记为会话簇 004。每个真正的新 Chat 施工会话首次读取本文件并接手时登记下一簇（002、003……），从 Turn 1 开始；不是要求自动创建其他会话。当前会话内继续则沿用簇号递增 Turn；中断恢复沿用同一 Turn，不能虚增。用户决定何时换会话，通常约 5–6 Turn，不设强制退出轮次。
 - 每轮开工：核实实际分支 HEAD、工作区/任务归属、最新分工及防回归记录；读上一轮检查点；按状态协议检查 Hydrogen、Luna 各线真实进度。施工中在证据检查节点及结束前再次检查；阶段提交不是停工，不在 RUNNING 或 UNKNOWN 时重复派发、覆盖或中断原任务。

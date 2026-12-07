@@ -1,0 +1,34 @@
+{
+  "scope": "runner-only experiment; product unchanged; no promotion",
+  "product": "609dade254b7e5d58c95260984c197cba43c335a",
+  "baseline": {
+    "run": 47804028054,
+    "pass": 78,
+    "fail": 178,
+    "affectedModels": 34
+  },
+  "firstProbe": {
+    "run": 47805343069,
+    "status": "FAIL_TYPECHECK",
+    "diagnostic": "TS2345 optional regex capture; corrected with undefined guard"
+  },
+  "secondProbe": {
+    "run": 47805525115,
+    "job": 146582366039,
+    "source": "504fb411973c381c4d34c29d80aa3e697a421be8",
+    "artifact": 16053411657,
+    "sha256": "79dbedeab3732acd7cbace2c85c97906ec34c879e26ca6d7431fef58e1cb0b43",
+    "crc": "PASS",
+    "inventory": "exact 46 distinct previously failed authorized keys",
+    "pass": 41,
+    "fail": 5,
+    "failures": {
+      "astro-orbital-mechanics\thohmann-geo-transfer": "hohmann-dv 154/186",
+      "mech-spring-separation\tspring-initial-release": "numeric contact 154/223",
+      "em-lc-rlc-oscillation\trlc-series-resonance-peak": "lc-reference 154/156",
+      "em-lc-rlc-oscillation\trlc-detuned-driven": "lc-reference 154/156",
+      "em-lc-rlc-oscillation\tlc-zero-excitation": "lc-reference 154/156"
+    }
+  },
+  "decision": "Do not land experimental formatting. Need semantic equivalence and all 256 exact-key strict gate, then affected geometry/interaction/gold regression. Existing reference width/readability/thresholds unchanged."
+}
