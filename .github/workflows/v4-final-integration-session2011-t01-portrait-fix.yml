@@ -1,0 +1,179 @@
+name: PhysForge V4 E04 B2 direct portrait stage regression
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-session2011-t01-portrait-fix.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  portrait-stage:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ['em-induction-double-rod', 'builder-circuit-mna']
+    env:
+      PF_PORTRAIT_MODEL: ${{ matrix.model }}
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);assert.equal(visual.files['apps/web/src/App.tsx'],'e9778b33a40d33dbcc11cb9e7e851ef56472fc63');visual.files['apps/web/src/App.tsx']='d1d0faac57eb86309a11bf00eba55e44bd8805eb';
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact isolated product for gold capture
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify actual portrait direct stage and landscape nonregression
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {launchBrowser,startDistServer,selectPreset} from './scripts/visual-audit.mjs';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.equal(source,process.env.GITHUB_SHA);
+          const product='351a4296b1992ba7ae59c65f930bfcc85dfc71ca',model=process.env.PF_PORTRAIT_MODEL;
+          assert.ok(['em-induction-double-rod','builder-circuit-mna'].includes(model));
+          assert.equal(execFileSync('git',['rev-parse','HEAD:apps/web/src/App.tsx'],{encoding:'utf8'}).trim(),'d1d0faac57eb86309a11bf00eba55e44bd8805eb');
+          const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'));
+          const presets=ledger.filter(r=>r[1]===model&&r[9]==='INTEGRATED_SOURCE_PENDING_RUNTIME_AND_FINAL_GATES').map(r=>r[2]);
+          assert.equal(presets.length,model==='em-induction-double-rod'?6:9);
+          const rep=model==='em-induction-double-rod'?'single-rod-battery-drive':'divider-lamp-measurement';
+          const views=[{width:390,height:844},{width:430,height:932},{width:768,height:1024},{width:1024,height:571},{width:1440,height:900}];
+          const out='artifacts/portrait-stage';fs.mkdirSync(out,{recursive:true});
+          const report={source,product,model,scope:'DIRECT_PORTRAIT_E04_B2_ONLY_LANDSCAPE_NONREGRESSION',rows:[]};
+          const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
+          const {server,origin}=await startDistServer(),browser=await launchBrowser();
+          try{
+          for(const viewport of views)for(const preset of viewport.height>viewport.width?presets:[rep]){
+           const portrait=viewport.height>viewport.width,row={model,preset,viewport,portrait,checks:[],errors:[],external:[],files:[]};report.rows.push(row);
+           const ctx=await browser.newContext({viewport,locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block',hasTouch:viewport.width<=430,isMobile:viewport.width<=430});
+           const page=await ctx.newPage();page.setDefaultTimeout(15000);
+           page.on('pageerror',e=>row.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text())});
+           page.on('response',r=>{if(r.status()>=400)row.errors.push(r.status()+' '+r.url())});
+           page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)row.external.push(r.url());});
+           const settle=()=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+           const issue=(ok,label,data)=>row.checks.push({ok:!!ok,label,data});
+           const shot=async tag=>{await settle();const name=preset+'-'+viewport.width+'x'+viewport.height+'-'+tag+'.png';const b=await page.screenshot({path:out+'/'+name,timeout:8000});row.files.push({name,sha256:hash(b)});};
+           const measure=()=>page.evaluate(()=>{
+            const box=id=>{const n=document.querySelector('[data-testid="'+id+'"]');return n?.getBoundingClientRect().toJSON()??null;};
+            const panel=document.querySelector('[data-testid="fullscreen-formula"]'),stage=document.querySelector('[data-testid="simulation-canvas"]')??document.querySelector('[data-testid="three-stage-container"]'),title=document.querySelector('[data-testid="fullscreen-title"]');
+            const a=panel?.getBoundingClientRect(),b=stage?.getBoundingClientRect();
+            const overlap=a&&b?Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)):null;
+            return {layout:panel?.dataset.layout,formula:box('fullscreen-formula'),stage:stage?.getBoundingClientRect().toJSON(),title:box('fullscreen-title'),controls:box('fullscreen-controls'),overlap,titleScroll:title?.scrollWidth,titleClient:title?.clientWidth,formulaErrors:panel?.querySelectorAll('.katex-error').length??null,body:[innerWidth,innerHeight]};
+           });
+           try{
+            await page.goto(origin+'/PhysForge/?model='+model+'&preset='+preset,{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
+            if(!await page.getByTestId('right-control-panel').isVisible())await page.getByTestId('rail-btn-parameters').click();
+            await selectPreset(page,preset,true);issue(await page.getByTestId('preset-select').inputValue()===preset,'exact preset');
+            if(await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();
+            await page.getByTestId('btn-fullscreen-speech').click();
+            await page.getByTestId('fullscreen-formula').waitFor({state:'visible'});await settle();
+            row.geometry=await measure();
+            const g=row.geometry;
+            issue(g.layout===(portrait?'docked':'overlay'),'expected formula layout',g.layout);
+            issue(!!g.stage&&g.stage.width>0&&g.stage.height>0,'real stage geometry',g.stage);
+            if(portrait){
+             issue(g.overlap<=1,'no stage/formula overlap',g.overlap);
+             issue(g.stage.width>=viewport.width-16,'full-width portrait stage',g.stage.width);
+             issue(g.stage.height>=Math.min(260,viewport.height*.30),'usable stage height',g.stage.height);
+             issue(g.titleScroll<=g.titleClient+2,'title fully wraps',[g.titleScroll,g.titleClient]);
+             issue(g.formula.bottom<=g.controls.top+2,'formula/control disjoint',[g.formula.bottom,g.controls.top]);
+            }
+            issue(g.formulaErrors===0,'KaTeX errors',g.formulaErrors);
+            await shot('stage');
+            const rows=page.getByTestId('fullscreen-formula').locator('.pf-katex-row');
+            const count=await rows.count();issue(count>0,'formula rows exist',count);
+            for(let i=0;i<count;i++){
+             const n=rows.nth(i);await n.scrollIntoViewIfNeeded();
+             const data=await n.evaluate(e=>{
+              const r=e.getBoundingClientRect(),p=e.closest('[data-testid="fullscreen-formula"]'),b=p.getBoundingClientRect();let top=Math.max(0,b.top),bottom=Math.min(innerHeight,b.bottom);
+              for(let a=e.parentElement;a&&a!==p;a=a.parentElement){if(/auto|scroll|hidden|clip/.test(getComputedStyle(a).overflowY)){const q=a.getBoundingClientRect();top=Math.max(top,q.top);bottom=Math.min(bottom,q.bottom);}}
+              const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+              return {box:r.toJSON(),visible:r.top>=top-2&&r.bottom<=bottom+2,hit:!!hit&&e.contains(hit),width:e.clientWidth,scrollWidth:e.scrollWidth,font:parseFloat(getComputedStyle(e.querySelector('.katex')??e).fontSize),errors:e.querySelectorAll('.katex-error').length};
+             });issue(data.visible&&data.hit&&data.width>0&&data.scrollWidth<=data.width+2&&data.font>=12.5&&data.errors===0,'formula row '+i,data);
+            }
+            await shot('formula-bottom');
+            const exit=page.getByTestId('btn-exit-fullscreen-speech');
+            issue(await exit.isVisible(),'exit visible');await exit.click();await page.getByTestId('btn-fullscreen-speech').waitFor({state:'visible'});issue(true,'actual fullscreen exit');
+           }catch(e){row.errors.push(String(e));try{await shot('failure')}catch{}}
+           finally{row.status=row.checks.length&&row.checks.every(c=>c.ok)&&!row.errors.length&&!row.external.length?'PASS':'FAIL';await ctx.close();save();console.log(JSON.stringify({preset,viewport,status:row.status,failed:row.checks.filter(c=>!c.ok),errors:row.errors}));}
+          }
+          }finally{await browser.close();await new Promise(r=>server.close(r));save();}
+          assert.equal(report.rows.length,presets.length*3+2);assert.ok(report.rows.every(r=>r.status==='PASS'),'portrait stage regression red');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: session2011-t01-portrait-${{ matrix.model }}
+          path: |
+            artifacts/premerge/
+            artifacts/portrait-stage/
+          if-no-files-found: error
+          retention-days: 14
