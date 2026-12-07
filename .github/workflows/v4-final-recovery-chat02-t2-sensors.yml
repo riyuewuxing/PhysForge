@@ -1,4 +1,4 @@
-name: V4 Recovery Chat02 Turn 2 sensor closure
+name: V4 Recovery Chat02 new cluster T1 flowmeter label clearance
 on:
   push:
     branches: ['cloud/v4-final-recovery-chat02']
@@ -87,20 +87,17 @@ jobs:
           node --check docs/final-parallel/recovery-chat02/s02-hall-native-retry-t2.mjs
           node --check docs/final-parallel/recovery-chat02/s02-offline-t2.mjs
           status=0
-          node docs/final-parallel/recovery-chat02/s02-hall-native-retry-t2.mjs s02 native hall-electron-vs-hole || status=1
-          node docs/final-parallel/recovery-chat02/s02-sensors-t2.mjs || status=1
-          node docs/final-parallel/recovery-chat02/s02-offline-t2.mjs s02 || status=1
+          node docs/final-parallel/recovery-chat02/s02-offline-t2.mjs s02 flowmeter-open-circuit || status=1
           for size in phone compact hd fhd qhd uhd; do
-            node docs/final-parallel/recovery-chat02/s02-sensor-risk-t2.mjs s02 "$size" || status=1
+            node docs/final-parallel/recovery-chat02/s02-sensor-risk-t2.mjs s02 "$size" flowmeter-open-circuit || status=1
           done
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recovery-chat02-t2-sensors
+          name: recovery-chat02-t1-flowmeter-clearance
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/recovery-chat02-t2-hall-native-retry/
             artifacts/recovery-chat02-t2-sensor-*/
           if-no-files-found: error
           retention-days: 14
