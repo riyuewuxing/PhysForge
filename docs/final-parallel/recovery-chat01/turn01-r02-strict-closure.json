@@ -1,0 +1,110 @@
+{
+  "turn": 1,
+  "scope": "independent strict cloud P04 R02, isolated fixture; final integration NOT_RUN",
+  "product": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+  "sourceEvidence": {
+    "r01": "b56b788259b924d474914ce60d6a7413c738ad17",
+    "r02": "0a35399804b18427c508679cb91dee91bee2e21c",
+    "r04": "4e5af89293433bb09b217f6762013b06ec4f8bad"
+  },
+  "runs": [
+    47750714507,
+    47751395611,
+    47751952595
+  ],
+  "sourceReuse": "R04 product changes after R02 restricted to Minkowski small landscape and tests; prior R02 model, host for non-stock-story, native and file paths unchanged",
+  "phys": "turn01-r02-receipt.json",
+  "artifacts": {
+    "r01": {
+      "desktop": 16028924702,
+      "uhd": 16029293552,
+      "phone": 16030440098,
+      "controls": 16030227431,
+      "native": 16030136934,
+      "offline": 16029064841
+    },
+    "r02": {
+      "compact": 16029798788,
+      "wide": 16029629700,
+      "uhd": 16030049528,
+      "phone": 16029749040
+    },
+    "r04": {
+      "build": 16030665498,
+      "dist": 16029683759
+    }
+  },
+  "sha256": {
+    "desktop": "a0d7f9fd251580850c24735b9d54e87fb6b4fdafc4c034899b3bc7a5c5b71d97",
+    "uhd": "63ea1c55a8fc187d70d7c0cb016458bb08e301cb4da03f6fd2e4f91f8a5d2e2c",
+    "phone": "d9c3483c8f099e4ab6f99df2b4e99bd65c8ea57ba8c0503fb47306cb9034c003",
+    "controls": "4a171ff7710d23ac586decb13309bbfd623edc6ea0c44621b4d1a5b975a08f49",
+    "native": "e71de990ef9eaae6df587175aac72930114e352ddc95b1fcb220211a02f67732",
+    "offline": "4c1daf83f434c20fadd5120a0a98f50ffd9c04c842129a97b78fae4f5dc6fe52"
+  },
+  "rows": [
+    {
+      "id": "chaos-double-pendulum",
+      "A": "PASS independent historical raw physical sample recalculation with identical engine,presets,physics-core",
+      "B": "PASS combined 36 original captures per preset: both themes, six sizes, three modes; no glyph flags, exact t=0 and identical parameters; manually inspected repaired compact chalkboard Story, phone projector Story and actual late workbench originals",
+      "C": "PASS actual drawn coordinates from controls report, independent world mapper, same-frame state and visual anchors",
+      "D": "PASS real representative event/period from historical long browser sample, current step pause reset",
+      "E": "PASS actual initial/late native SVG download; original full resolution native raster reviewed, print labels >=16 and zero text collisions, unchanged paused state",
+      "F": "PASS actual drag or applicable focused parameter, layer, pan, zoom, reset, stock Story selection and same initial state across matrix",
+      "G": "PASS desktop/phone file no network, actual controls grid and play/pause/reset, offline phone originals reviewed without scaling",
+      "anchors": "absolute downward angle, equal rods, initial near-overlapping trajectories, actual first Poincare crossing at 3.45 s, drag bob1/bob2 clearance 64.16 px",
+      "manualOriginalMembers": [
+        "chaos-double-pendulum--chalkboard-story.png (R02 compact)",
+        "chaos-double-pendulum--projector-story.png (R02 phone)",
+        "chaos-double-pendulum--late.png (R01 controls)",
+        "chaos-double-pendulum--initial-native.png (R01 native)",
+        "chaos-double-pendulum--late-native.png (R01 native)",
+        "phone-chaos-double-pendulum-initial.png (R01 offline, 1:1 strip)"
+      ],
+      "status": "STRICT_SIGNED"
+    },
+    {
+      "id": "coupled-normal-modes-beat",
+      "A": "PASS independent historical raw physical sample recalculation with identical engine,presets,physics-core",
+      "B": "PASS combined 36 original captures per preset: both themes, six sizes, three modes; no glyph flags, exact t=0 and identical parameters; manually inspected repaired compact chalkboard Story, phone projector Story and actual late workbench originals",
+      "C": "PASS actual drawn coordinates from controls report, independent world mapper, same-frame state and visual anchors",
+      "D": "PASS real representative event/period from historical long browser sample, current step pause reset",
+      "E": "PASS actual initial/late native SVG download; original full resolution native raster reviewed, print labels >=16 and zero text collisions, unchanged paused state",
+      "F": "PASS actual drag or applicable focused parameter, layer, pan, zoom, reset, stock Story selection and same initial state across matrix",
+      "G": "PASS desktop/phone file no network, actual controls grid and play/pause/reset, offline phone originals reviewed without scaling",
+      "anchors": "two equal masses, three springs, signed x1/x2 wave trace, actual 1.25 s and modal energy labels",
+      "manualOriginalMembers": [
+        "coupled-normal-modes-beat--chalkboard-story.png (R02 compact)",
+        "coupled-normal-modes-beat--projector-story.png (R02 phone)",
+        "coupled-normal-modes-beat--late.png (R01 controls)",
+        "coupled-normal-modes-beat--initial-native.png (R01 native)",
+        "coupled-normal-modes-beat--late-native.png (R01 native)",
+        "phone-coupled-normal-modes-beat-initial.png (R01 offline, 1:1 strip)"
+      ],
+      "status": "STRICT_SIGNED"
+    },
+    {
+      "id": "coriolis-rotating-disk",
+      "A": "PASS independent historical raw physical sample recalculation with identical engine,presets,physics-core",
+      "B": "PASS combined 36 original captures per preset: both themes, six sizes, three modes; no glyph flags, exact t=0 and identical parameters; manually inspected repaired compact chalkboard Story, phone projector Story and actual late workbench originals",
+      "C": "PASS actual drawn coordinates from controls report, independent world mapper, same-frame state and visual anchors",
+      "D": "PASS real representative event/period from historical long browser sample, current step pause reset",
+      "E": "PASS actual initial/late native SVG download; original full resolution native raster reviewed, print labels >=16 and zero text collisions, unchanged paused state",
+      "F": "PASS actual drag or applicable focused parameter, layer, pan, zoom, reset, stock Story selection and same initial state across matrix",
+      "G": "PASS desktop/phone file no network, actual controls grid and play/pause/reset, offline phone originals reviewed without scaling",
+      "anchors": "two equal metric circular references, not physical boundary, actual t=1.85 s straight vs rotating trace and equal 1.665 m radii",
+      "manualOriginalMembers": [
+        "coriolis-rotating-disk--chalkboard-story.png (R02 compact)",
+        "coriolis-rotating-disk--projector-story.png (R02 phone)",
+        "coriolis-rotating-disk--late.png (R01 controls)",
+        "coriolis-rotating-disk--initial-native.png (R01 native)",
+        "coriolis-rotating-disk--late-native.png (R01 native)",
+        "phone-coriolis-rotating-disk-initial.png (R01 offline, 1:1 strip)"
+      ],
+      "status": "STRICT_SIGNED"
+    }
+  ],
+  "strictNew": 3,
+  "strictTotal": 3,
+  "limitations": "Manual visual review targeted original risk and native/late frames; all matrix glyph/member/state checks automated. No claims of physical device or BYOK qualification; no final integration."
+}
