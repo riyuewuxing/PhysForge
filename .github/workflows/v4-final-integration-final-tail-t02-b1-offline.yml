@@ -1,0 +1,91 @@
+name: PhysForge V4 final-tail affected B1 offline
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-final-tail-t02-b1-offline.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);assert.equal(visual.files['apps/web/src/App.tsx'],'e9778b33a40d33dbcc11cb9e7e851ef56472fc63');visual.files['apps/web/src/App.tsx']='474fb402dd40d8d87cb23c1f59dbfb0173e62480';assert.equal(visual.files['apps/web/src/components/SimulationStage.tsx'],'493574c92ce697da1b94a72870a99e1c5be4ee1b');visual.files['apps/web/src/components/SimulationStage.tsx']='6fd88b2f26b82253440ab3e0d49a88d212452239';visual.files['simulations/em-bounded-magnetic-field/plugin.ts']='3450920c70421207530601ee01db74fcfa1ae6bf';visual.files['apps/web/src/components/KatexFormulaCard.tsx']='542c32a70ceb10300e4606b834beef349c880855';visual.files['apps/web/src/index.css']='ab2558be4b8f6293769ad2775c59f2c20e9b743e';assert.equal(visual.files['apps/web/src/stage/ThreeStage.tsx'],'e93e71aa75b409f2fa7d136f9db70fef0e8be419');visual.files['apps/web/src/stage/ThreeStage.tsx']='8c7742cb5f460751eb0388753b8b96e843fe4498';
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/')||path==='simulations/em-bounded-magnetic-field/plugin.ts');assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Affected B1 actual single-file export and offline HUD
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check docs/final-parallel/integration/session-final-tail-t02-b1-offline.mjs
+          node docs/final-parallel/integration/session-final-tail-t02-b1-offline.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-tail-t02-b1-offline
+          path: artifacts/final-tail-t02-b1-offline/
+          if-no-files-found: error
+          retention-days: 14
