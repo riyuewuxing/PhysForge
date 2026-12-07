@@ -1,0 +1,87 @@
+name: PhysForge V4 formula product safe shared test closure
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-formula-shared.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  affected-shared-tests:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Formula semantic and affected shared host tests
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const files=['apps/web/src/components/compactFormulaLayout.test.ts','apps/web/src/presentation/liveFormulaEngine.test.ts','apps/web/src/presentation/liveFormulaSpecs.test.ts','apps/web/src/presentation/presenterSync.test.ts','apps/web/src/presentation/storyCamera.test.ts','apps/web/src/presentation/triMode.test.ts','apps/web/src/stage/measuredDiagramLane.test.ts'];
+          for(const p of files){assert.ok(fs.existsSync(p));assert.ok(!/stse-em-launch-regen-brake|stseEmLaunchRegenBrakePlugin/.test(fs.readFileSync(p,'utf8')),p);}
+          execFileSync('pnpm',['exec','vitest','run',...files,'--reporter=json','--outputFile=artifacts/premerge/actual-tests.json'],{stdio:'inherit'});
+          const r=JSON.parse(fs.readFileSync('artifacts/premerge/actual-tests.json'));assert.equal(r.success,true);
+          const seen=files.map(p=>{const row=r.testResults.find(x=>x.name.endsWith('/'+p));assert.ok(row&&row.assertionResults.length>0,p);assert.ok(row.assertionResults.every(x=>x.status==='passed'),p);return {path:p,tests:row.assertionResults.length};});
+          fs.writeFileSync('artifacts/premerge/actual-discovery.json',JSON.stringify({source:process.env.GITHUB_SHA,files:seen,total:r.numTotalTests},null,2));
+          JS
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-formula-product-shared-safe-tests
+          path: artifacts/premerge/
+          if-no-files-found: error
+          retention-days: 14

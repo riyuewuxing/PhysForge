@@ -8,3 +8,5 @@
 - Turn 2 R3: run 47807502773 all four fixture jobs failed before build, duplicate `anchor` declaration in augmented report patch. Rename audit-specific anchor, add node --check before apply; no product failure or browser result. Re-run only v2 gate.
 
 - R4 v2 47807760429: 252/256, 4 actual red keys; 2545 rendered rows, 174px content, no font below existing min, all original source strings exact. Fixed rod aligned row break inside ordinary parentheses left illegal TeX; 2 exact prose strings overflow. Preserve all red evidence. v3 addresses exact text boundaries and outer alignment rows, no math token substitution.
+
+- Turn2 R5: actual product run 47809342006 shared-tests job 146595415799 failed on preexecution scope assertion for presentationCamera.test.ts (direct excluded-model reference). No Vitest execution in this job. Retain explicit NOT_RUN_SCOPE for that file and run other seven separately; do not alter old test or registry scope.
