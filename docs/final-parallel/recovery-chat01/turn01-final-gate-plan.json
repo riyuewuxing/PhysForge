@@ -1,0 +1,74 @@
+{
+  "turn": 1,
+  "state": "PRECONDITION_WAITING_SESSION2",
+  "scopeManifest": {
+    "file": "candidate-execution-allowlist.json",
+    "safePresets": 256,
+    "safeModels": 42,
+    "conditionalCivilian": 2,
+    "outOfScopeCount": 1
+  },
+  "finalPreconditions": [
+    "session2 13-row independent ledger and exact delivery SHA, including explicit HOLD if civilian isolation cannot be established",
+    "recheck public repo, integration branch absence/ownership, CI triggers, exact source SHAs; no main/deploy",
+    "recompute candidate evidence map, 258 unique authorized rows; excluded remains OUT_OF_SCOPE in frozen ledger",
+    "never invoke broad command before proving exclusion/safe execution; a 42-model isolated fixture cannot be represented as full 43-model release"
+  ],
+  "L2": [
+    {
+      "domain": "shared host/Story/camera",
+      "check": "actual direct/classroom/stock+authored Story, 6 risk viewports both themes, manual camera ownership, affected 2D↔3D; retain independent state/event binding",
+      "state": "NOT_RUN_FINAL"
+    },
+    {
+      "domain": "shared SDK/export/renderer",
+      "check": "legacy fallback and explicit print size opt-ins, native initial/late actual exports, glyph/geometry and state equality, S01 clamp",
+      "state": "NOT_RUN_FINAL"
+    },
+    {
+      "domain": "offline",
+      "check": "actual file:// desktop+phone, model-only slices, controls/Story applicable, size, no network",
+      "state": "NOT_RUN_FINAL"
+    },
+    {
+      "domain": "type and tests",
+      "check": "exact discovery of affected packages/tests, nonzero assertions; no skipped tests or false total-count PASS",
+      "state": "NOT_RUN_FINAL"
+    }
+  ],
+  "L3": [
+    {
+      "command": "pnpm typecheck",
+      "state": "NOT_RUN"
+    },
+    {
+      "command": "pnpm test (exact tracked discovery, scope proof before run)",
+      "state": "NOT_RUN"
+    },
+    {
+      "command": "pnpm verify:packs && pnpm verify:scenes && pnpm verify:vault",
+      "state": "NOT_RUN"
+    },
+    {
+      "command": "pnpm build (root/subpath exact SHA; chunk isolation and entry gzip <350KiB)",
+      "state": "NOT_RUN"
+    },
+    {
+      "command": "PF_E2E_BASE_PATH=/ pnpm test:e2e:subpath",
+      "state": "NOT_RUN_FINAL; narrow smoke passed 47754175900"
+    },
+    {
+      "command": "PF_E2E_BASE_PATH=/PhysForge/ pnpm test:e2e:subpath",
+      "state": "NOT_RUN_FINAL; narrow smoke passed 47754175900"
+    },
+    {
+      "command": "43×8 applicable matrix and four gold reference comparisons (authorized-only selection)",
+      "state": "NOT_RUN; isolate civilian first, 42-model fixture cannot certify 43"
+    },
+    {
+      "command": "real device/GPU, BYOK applicable",
+      "state": "NOT_RUN; hardware/auth unavailable and no permission for user-device prompts"
+    }
+  ],
+  "releaseDecision": "No full PASS before actual final source and required gates. Keep unavailable or unsafe actions HOLD/NOT_RUN; no promotion of frozen formal ledger until exact integration evidence."
+}

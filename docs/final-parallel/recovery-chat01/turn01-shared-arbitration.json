@@ -1,0 +1,81 @@
+{
+  "turn": 1,
+  "status": "DRAFT_ARBITRATION_NOT_MERGED",
+  "basis": {
+    "baseline": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+    "old01": "0030219c105ce90083fff312d59c0c443e0b5c59",
+    "own": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+    "other": "77d0af77a112055ea694c157352a452bf8a15a17"
+  },
+  "drafts": [
+    {
+      "path": "apps/web/src/App.tsx",
+      "baselineBlob": "8ff1441b6d2594f33f18b6ec7ac2a72e92515b93",
+      "old01Blob": "95631b4f2b28f4781f54f847dd3a56926802d717",
+      "ownAndOtherBlob": "45c276f284737f0ab11eca85844b56c365fc62ff",
+      "baseAnchors": [
+        222,
+        223
+      ],
+      "resolution": "Starting from own/other exact line, prepend `(portraitViewport && plugin.meta.id === 'exp-electrical-error-lab') || ` to reservePresentationTitle, retaining portraitRollingLayout, portraitChaosLayout, portraitFusionLayout and all existing conditions. Add old01 mech-collision-recoil to portraitMechanicsLayout array only; preserve old02 remaining formula ownership.",
+      "verification": [
+        "all seven named model-specific portrait layout conditions remain",
+        "M09/X02/R01/R02/R03/S01/N01/N02 actual portrait direct+Story and chrome/lane geometry",
+        "manual/author camera unaffected"
+      ]
+    },
+    {
+      "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "baselineBlob": "85224dc8899e6d504fd74e962fae4238d184e4dc",
+      "old01Blob": "7685dd5de75fb323fc20434c16d00297291d8a38",
+      "ownAndOtherBlob": "cb56b8acb6d9b5118e0d193e15d439e15679d2e8",
+      "baseAnchors": [
+        1139,
+        1140
+      ],
+      "resolution": "Starting from own/other layer-section line, replace `(mirrorScope||equilibriumSlice` with `(electricalErrorSlice||mirrorScope||equilibriumSlice`, replace `data-testid={mirrorScope?'sf-s01-layers':` with `data-testid={electricalErrorSlice?'sf-x02-layers':mirrorScope?'sf-s01-layers':`. Both schema capability predicates already defined on all snapshots. Preserve all remaining cases and handlers. Also union separate old01 F02 compact-MD and valid-PV camera hunks; no conflict at current anchors.",
+      "verification": [
+        "X02 and S01 real offline layer hide/restore preserve state",
+        "F02 valid PV/MD fit and native, N01/N02/R02/R03/C02 actual file replay",
+        "size/lazy dependencies and no network"
+      ]
+    },
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "baseAnchors": [],
+      "resolution": "Actual current anchor intersections empty old01↔own and own↔other increment. Recompute after other final; retain exact guards across E01/E10/F02/M09/X02, N01/N02/R01/C02/S01, P04 and C01/S02. Specifically P04 generated reset-pause stock-only all viewport fit; restore only own applied camera; bob2 measured Poincare clearance; C01 measured UHD live envelope independent of Story/manual; S02 painted handle/readout telemetry independent of P04 labels.",
+      "verification": [
+        "all own six rows impacted Story and compact/native/file path",
+        "C01/S02 actual pointer and morph transitions",
+        "E10/F02 stock and authored camera, M09 actual full physical geometry",
+        "no stale data, view reset, time state, manual takeover"
+      ]
+    },
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "baseAnchors": [],
+      "resolution": "Union old01 E10 measured legend/title and exact stock portrait camera changes with old02 S01 measured safe bounds/orbit lifecycle and b1AutoFit; review old01 E10 and S01 guards independently.",
+      "verification": [
+        "E10 real vector/projection 3D↔2D, manual orbit",
+        "S01 true orbit, scope, reset, no camera takeover",
+        "C01 2D/3D return after other final"
+      ]
+    }
+  ],
+  "sharedRendererSDK": {
+    "status": "STATIC_CONTRACT_CHECKED_NO_FINAL_RUNTIME",
+    "changes": [
+      "AutoFbdOverlay optional clampLabelToViewport only opted in by S01; legacy path unchanged",
+      "DiagramPrimitive arrow/block optional svgLabelFontSize; no required field",
+      "svgRenderer fallback remains arrow 13/block 12; opt-in value used",
+      "resolvePluginDiagramIR wrapper uses audited model guards; F02 authored svgFontSize untouched; no changes outside authorized scope"
+    ],
+    "finalChecks": [
+      "old default serialization and explicit opt-in",
+      "affected native initial/late original with state equality",
+      "F02 authored primitive and print labels",
+      "legacy model label regression and opt-in S01 clamp"
+    ]
+  },
+  "limitations": "Textual preflight, not merged output. Recompute exact final source anchors and validate guards before commit. Do not use mixed module until separately established safe isolation."
+}

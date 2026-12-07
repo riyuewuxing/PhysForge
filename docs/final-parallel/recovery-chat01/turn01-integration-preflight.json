@@ -298,15 +298,24 @@
     "final branch",
     "actual merge",
     "final typecheck/build/full tests",
-    "final root/subpath E2E",
     "final visual gold",
     "formal ledger promotion",
-    "device/GPU/BYOK"
+    "device/GPU/BYOK",
+    "full final root/subpath E2E (narrow preflight passed)"
   ],
   "operations": {
     "main": false,
     "deploy": false,
     "otherBranchWrite": false,
     "excludedExecution": false
-  }
+  },
+  "routePreparation": {
+    "source": "02b367e82b0f555066577fce6a1f4a85f4131d08",
+    "run": 47754175900,
+    "receipt": "turn01-root-subpath-receipt.json",
+    "status": "PASS_SCOPED_ROUTE_PREFLIGHT_ONLY"
+  },
+  "arbitrationDraft": "turn01-shared-arbitration.json",
+  "finalGatePlan": "turn01-final-gate-plan.json",
+  "scopeManifest": "candidate-execution-allowlist.json"
 }

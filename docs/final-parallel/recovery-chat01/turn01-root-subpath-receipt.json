@@ -1,0 +1,41 @@
+{
+  "turn": 1,
+  "source": "02b367e82b0f555066577fce6a1f4a85f4131d08",
+  "productEquivalent": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+  "equivalence": "Only test infrastructure, evidence docs and recovery-only workflow changed after product SHA; root/subpath independent builds",
+  "scope": "ISOLATED_ROUTE_PREFLIGHT_NOT_FINAL_E2E",
+  "run": 47754175900,
+  "repository": "riyuewuxing/PhysForge",
+  "visibility": "public",
+  "runner": "ubuntu-latest",
+  "conclusion": "success",
+  "jobs": 2,
+  "syntaxChecks": "PASS both scripts",
+  "fixture": "sparse checkout omits mixed module; runner-only registry/catalog deletion proof; no deploy",
+  "root": {
+    "artifact": 16031577118,
+    "sha256": "d868aa9545f3729d2833ce4baf0938157bfe00ee19ec057da1b1819997bf5562",
+    "indexSha256": "719b22a41452f8ae7d5803158d2555c2bf014f769fa63a871529b4b56cc691f0",
+    "entryGzip": 338026,
+    "oppositeStatus": 404,
+    "rows": 3,
+    "doublePendulumTime": 0.15000000000000005,
+    "staticClock": 0,
+    "errors": 0,
+    "external": 0
+  },
+  "subpath": {
+    "artifact": 16031282105,
+    "sha256": "500ad01c5879be847c8d57ac8955ffa8f7c3d3a5fa22ef11fa7266d63b25bad4",
+    "indexSha256": "54e14503fffbfbd6a94771fa4019d2a33c655a687929100e448de9260d056af6",
+    "entryGzip": 338049,
+    "oppositeStatus": 404,
+    "rows": 3,
+    "doublePendulumTime": 0.14583333333333337,
+    "staticClock": 0,
+    "errors": 0,
+    "external": 0
+  },
+  "artifactVerification": "both ZIP SHA256 matched GitHub digest, CRC valid, six PNG member hashes matched reports; no manual release visual review claimed",
+  "fullE2E": "NOT_RUN, rerun both bases at final exact candidate"
+}

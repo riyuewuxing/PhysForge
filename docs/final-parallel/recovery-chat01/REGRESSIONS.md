@@ -12,3 +12,7 @@
 - 0a35399804b18427c508679cb91dee91bee2e21c / run 47751395611: 8 jobs success, r03 compact only fails two theme copies of Minkowski footer glyph pair. Actual original checked. Correct nonportrait footer y from -2.53 to -2.61 and extend bottom bounds -2.66 to -2.74. No physical coordinates altered. R03 Minkowski full size/mode matrix + native and R03 offline follow-up; other five preserve R01/R02 evidence subject to manual original review.
 
 - R03 run 47751797504 failed at the original desktop-bounds contract; artifact 16029768442, 1 assertion failed. Do not weaken it. Restrict the caption/bounds adjustment to canvas widths 480–1100; keep default/native/phone/wide unchanged. Add independent regression asserting the extra footer gap and unchanged TDSE and wide bounds. Only compact display rerun needed (previous native/offline product paths unchanged; verify offline impact separately if short landscape is reachable).
+
+## Turn 1 closing guards
+- R05 actual 1100px Minkowski file path intersected R04 guard; exact offline rerun 47752823489 PASS. Preserve width guard and original default/native contract, not broad label scaling. Both R02/R03 strictly signed only after source-bound evidence review.
+- Old root E2E was subpath-only; full gate now parameterized with opposite-path 404 and strict origin/prefix checks, narrow actual root/subpath preflight 47754175900 green. Narrow smoke must never replace full L3 E2E. Preserve mixed-module absence before any runtime execution; 42-model isolation cannot certify full 43.

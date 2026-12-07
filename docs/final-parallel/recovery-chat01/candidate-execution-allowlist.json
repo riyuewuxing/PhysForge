@@ -1,0 +1,1050 @@
+{
+  "kind": "PREPARATION_ONLY_NOT_EXECUTION",
+  "sourceLedgerBlob": "4791f78688ca447ec3e0a7d4d279422b136f7a7b",
+  "sourceLedgerCommit": "36b427948323ea4c9d1054a7dbf9f352ccae1bbe",
+  "safeCandidates": [
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "kepler-ellipse-second-law"
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "hohmann-geo-transfer"
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "solar-escape-velocity"
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "preset": "binary-lagrange-roche"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "divider-lamp-measurement"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-charging-curve"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-discharging-curve"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-circuit-max-power"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "bridge-capacitor-polarity"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-diode-iv"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-power-short-circuit"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "series-parallel-branches"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-lamp-iv"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "circle-magnetic-focusing"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "halfspace-rotating-circles"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "circle-scaling-circles"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "crossed-eb-cycloid"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "misconception-lorentz-work"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "harmonic-undamped"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "nonlinear-duffing-expr"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "kepler-elliptical-orbit"
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "preset": "lagrangian-driven-pendulum"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "elastic-equal-mass"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "inelastic-collision"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "incline-slide-impact"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "newtons-cradle-chain"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "atwood-udwadia-analytical"
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "preset": "ideal-spring-oscillator"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "tir-water-air"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "parallel-glass-slab"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "prism-dispersion"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "optical-fiber"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "double-slit-interference"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "thin-lens-real-image"
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "chaos-double-pendulum"
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coupled-normal-modes-beat"
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "preset": "coriolis-rotating-disk"
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "tdse-sub-barrier-tunneling"
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "tdse-double-barrier-resonance"
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "preset": "minkowski-lorentz-twins"
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "solid-sphere-slip-to-roll"
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "bowling-backspin-return"
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "preset": "four-rigid-bodies-incline-race"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "helmholtz-uniform-core-3d"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "single-loop-biot-savart"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-solenoid-3d"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-3d-helical-pitch"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-charge"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-field"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-zero-field"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-parallel-only"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-wire-reverse"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "square-wave-four-phases"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "oscilloscope-lissajous-2to1"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-tilted"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "sine-wave-acceleration"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-plate-contact"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-screen-miss"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-no-acceleration"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-zero"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-rod-compression"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sine-ac-neutral-plane"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "half-wave-rectifier-rms"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "duty-square-wave-rms"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "dc-ac-superposition"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "full-wave-rectifier-rms"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sawtooth-wave-rms"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "open-switch-distance-invariant"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "closed-switch-const-u"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-oil-drop-balance"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "top-plate-grounded-potential"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-free-fall"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-rise-contact"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reversed-polarity"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reference-double-gap"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "betatron-vortex-acceleration"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-solid-vs-slotted-pendulum"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "outer-region-1overr-decay"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-negative-charge"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-neutral-crossing"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-zero-ramp"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-zero-damping"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "dipole-opposite-charges"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "equal-same-sign-charges"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-three-point-trisection"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-capacitor-tube"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-reordered-potential"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-equal-potential"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-plate-contact"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-negative-charge"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-neutral"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-momentum-conservation"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-constant-force"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-capacitor"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-battery-drive"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "unequal-double-rod-momentum"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-ideal-cap-constant-force"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-free-energy-exchange"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-series-resonance-peak"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-damped-decay"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-critical-decay"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-overdamped-decay"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-detuned-driven"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-resonance"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-detuned"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-zero-excitation"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "primary-resistor-parallel-users"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "high-voltage-10x-vs-20x"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-dual-secondary"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-10x-reference"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-infeasible-request"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-zero-power"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-open-load"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "dual-opposite-field-2x-emf"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "triangle-loop-linear-emf"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "rotating-rod-cutting"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "faraday-copper-disk"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "wireframe-offgrid-flux"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-driven-power"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-reverse-drive"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "circle-gradient-flux"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "emf-voltmeter-across-source"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "half-bias-rg-bias"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "bulb-divider-vs-limit"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "caliper-micrometer-drill"
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-under-compensated-f-intercept"
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-over-compensated-a-intercept"
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-heavy-hanger-bend"
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "preset": "af-ideal-compensated-origin"
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-horizontal-startup"
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-inclined-downward-break"
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "conveyor-misconception-positive-friction"
+    },
+    {
+      "model": "mech-block-conveyor",
+      "preset": "plank-smooth-ground-momentum"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-equal-mass-elastic"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "elastic-1d-heavy-hits-light"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "bullet-hits-block"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-person-recoil"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-miss"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "oblique-grazing"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "bullet-exit"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "block-force-pair"
+    },
+    {
+      "model": "mech-collision-recoil",
+      "preset": "boat-zero-speed"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-friction-flip"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-breakout"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-steady"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-a-dominant"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "turntable-balanced"
+    },
+    {
+      "model": "mech-conical-turntable",
+      "preset": "conical-pendulum-rest"
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "boat-dock-winch"
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "ladder-sliding-wall"
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "wedge-vertical-rod"
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "preset": "dual-rope-asymmetric"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "dead-knot-triangle"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "active-pulley-symmetry"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "similar-triangle-support"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hemisphere-suspended-rope"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "hinged-rod-compression-tension"
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "preset": "fixed-rod-support-moment"
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "brake-safe-margin"
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "catchup-acceleration"
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "preset": "both-braking-lock"
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "flat-throw-onto-37deg"
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "semicircle-trough-hit"
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "oblique-safety-envelope"
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "preset": "oblique-escape-rim"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "small-angle-pendulum-reference"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "large-angle-nonisochronous"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "damped-phase-spiral"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "forced-resonance-peak"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "zero-angle-equilibrium"
+    },
+    {
+      "model": "mech-shm-resonance",
+      "preset": "undamped-resonance"
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "horizontal-natural-length-sep"
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "incline-spring-sep"
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "external-pull-early-sep"
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-recontact"
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-zero-tangent"
+    },
+    {
+      "model": "mech-spring-separation",
+      "preset": "spring-initial-release"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "smooth-dome-derail"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-subcritical"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "light-rod-full-loop"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-critical"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "outer-launch-release"
+    },
+    {
+      "model": "mech-vertical-circular",
+      "preset": "inner-loop-side-turn"
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "cloud-chamber-alpha-external"
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "cloud-chamber-beta-internal"
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "half-life-mc-ensemble"
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "preset": "chain-fission-control-rod"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-sodium-violet"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-red-below-cutoff"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-molybdenum-90deg"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-shutter-closed"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-same-frequency-bright"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-high-energy-stopped"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-forward-zero"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-backscatter"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-short-xray"
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "rutherford-gold-foil-scatter"
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-balmer-ensemble-vs-single"
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "preset": "bohr-photon-vs-electron-excitation"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-flat-fringes"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-concave-defect"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newtons-rings-standard"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-missing-order-3"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-zero-angle"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-convex-defect"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-bright-center"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-rational-missing"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-single-slit"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-overlap-invalid"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-dense-outer-rings"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "cyclotron-classic-vs-rel"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "hall-electron-vs-hole"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "mhd-peak-power"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "velocity-selector-spectrometer"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "cyclotron-gap-classroom"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "flowmeter-open-circuit"
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "slingshot-trailing-speedup"
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "slingshot-leading-braking"
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "kinetic-md-300-maxwell"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-ideal-cycle"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-thermo-cycle"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-400-pollen"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "md-fast-sample"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "carnot-crossed-reservoirs"
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "preset": "rect-pv-wide"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-pin-detach"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-tube-inverted-spill"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "vacuum-pump-boyle-strokes"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "cylinder-cooling-hit-pin"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-spill-conserved"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "mercury-horizontal-reference"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-injection-stages"
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "preset": "pump-zero-stroke"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-interference"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-single-slit-diffraction"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-obstacle-shadow-bend"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-refraction-snell"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-fast"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-overlap-invalid"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "transverse-slope-rule"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-startup"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-in-phase"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-anti-phase-misconception"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-moving-source"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-nodes"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "supersonic-mach-cone"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-left"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-node"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-causal-two-arrivals"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-sonic-boundary"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-offaxis"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-two-branches"
+    }
+  ],
+  "conditionalCivilian": [
+    {
+      "model": "stse-em-launch-regen-brake",
+      "preset": "ev-pure-em-regen-brake",
+      "status": "HOLD_NO_PROVEN_ISOLATION"
+    },
+    {
+      "model": "stse-em-launch-regen-brake",
+      "preset": "ev-blended-regen-mech",
+      "status": "HOLD_NO_PROVEN_ISOLATION"
+    }
+  ],
+  "outOfScope": {
+    "count": 1,
+    "source": "frozen formal ledger",
+    "status": "OUT_OF_SCOPE",
+    "copied": false
+  },
+  "executionGuard": "Before any runner, prove safe module absence/registry and catalog filtering, validate actual runtime model and preset allowlist. Conditional entries must not execute absent separate isolation evidence; scope list alone does not prove safe build or test discovery."
+}
