@@ -517,6 +517,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   showThreeRef.current = showThree;
   const storySpatialCommandRef = useRef<StorySpatialCommand | null>(null);
   const s02FlatMorphPendingRef=useRef(false);
+  const b1StockFlatMorphPendingRef=useRef(false);
   const storyCameraTweenRef = useRef<{ from: StoryView2D; to: StoryView2D; start: number; duration: number } | null>(null);
   const storyCameraUiAtRef = useRef(-Infinity);
   // E04's two running story beats explicitly follow the growing circuit
@@ -747,10 +748,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     inductionStoryMorphPendingRef.current=false;
     const stockDeviceFlat=s02FlatMorphPendingRef.current&&isStockS02Story(latestRef.current.plugin,requestedStoryDeckRef.current);
     s02FlatMorphPendingRef.current=false;
-    userTransformedViewRef.current=!(autoFrameStage&&b1Automatic===true)&&!authoredInductionFit&&!stockDeviceFlat;
+    const b1StockFlat=b1StockFlatMorphPendingRef.current&&latestRef.current.plugin.meta.id==='builder-composite-em-field'&&requestedStoryDeckRef.current===(latestRef.current.plugin as unknown as B1StagePlugin).storyDecks[0];
+    b1StockFlatMorphPendingRef.current=false;
+    userTransformedViewRef.current=!(autoFrameStage&&b1Automatic===true)&&!authoredInductionFit&&!stockDeviceFlat&&!b1StockFlat;
+    if(b1StockFlat){b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;}
     if(stockDeviceFlat)workbenchFitKeyRef.current='';
     if(autoFrameStage){
-      b1FitKeyRef.current=b1FitKey(aligned);b1FitAtRef.current=performance.now();
+      if(!b1StockFlat){b1FitKeyRef.current=b1FitKey(aligned);b1FitAtRef.current=performance.now();}
     }
     setZoomPercent(Math.round(100 * aligned.scale / Math.max(1e-6, baseScaleRef.current)));
     setOverlayViewport(aligned);
@@ -1206,8 +1210,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+    const b1Deck=p.meta.id==='builder-composite-em-field'?requestedStoryDeckRef.current:null;
+    const b1Beat=b1Deck&&b1Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const b1StockFlatStory=!!b1Deck&&b1Deck===(p as unknown as B1StagePlugin).storyDecks[0]&&
+      (b1Beat?.id==='b1-focus'||b1Beat?.id==='b1-scale')&&!showThreeRef.current&&!storyCameraTweenRef.current;
     const b1Automatic=p.meta.id==='builder-composite-em-field'&&!userTransformedViewRef.current&&
-       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
+       (!requestedStoryDeckRef.current||b1StockFlatStory)&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(b1Automatic&&drawState!==null){
       const model=p as unknown as B1StagePlugin,cur=latestRef.current,vp=viewportRef.current;
       const safe=model.b1SafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
@@ -3831,6 +3839,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           let view = camera.view2D && validStoryView2D(camera.view2D) ? camera.view2D : undefined;
           const spatialView = camera.view3D && validStoryView3D(camera.view3D) ? camera.view3D : undefined;
           const stockDevice=isStockS02Story(currentPlugin,requestedStoryDeckRef.current);
+          const stockB1=currentPlugin.meta.id==='builder-composite-em-field'&&requestedStoryDeckRef.current===(currentPlugin as unknown as B1StagePlugin).storyDecks[0]&&viewportRef.current.width>=2300&&viewportRef.current.height>=1100;
+          b1StockFlatMorphPendingRef.current=!!(stockB1&&spatialView?.morphT===1&&showThreeRef.current);
+          if(stockB1&&spatialView?.morphT===1&&!showThreeRef.current){
+            userTransformedViewRef.current=false;b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;
+            storyCallbacksRef.current.onStoryView3d?.(false);return;
+          }
           s02FlatMorphPendingRef.current=!!(stockDevice&&spatialView?.morphT===1&&showThreeRef.current);
           if(stockDevice&&spatialView?.morphT===1&&!showThreeRef.current){
             // In stock flat beats the apparatus, not a stale viewport pose, owns fit.
@@ -3892,6 +3906,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             workbenchFitKeyRef.current='';
             if(!s02FlatMorphPendingRef.current&&!storyCameraTweenRef.current)userTransformedViewRef.current=false;
           }
+          if(latestRef.current.plugin.meta.id==='builder-composite-em-field'&&storyDeck===(latestRef.current.plugin as unknown as B1StagePlugin).storyDecks[0]&&
+            viewportRef.current.width>=2300&&viewportRef.current.height>=1100&&(beat.id==='b1-focus'||beat.id==='b1-scale')&&!b1StockFlatMorphPendingRef.current&&!storyCameraTweenRef.current){
+            userTransformedViewRef.current=false;b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;
+          }
           storyCallbacksRef.current.onStoryBeat?.(index);
         },
         onAutoFreezeTriggered: (badge) => storyCallbacksRef.current.onStoryFreeze?.(badge)
@@ -3917,6 +3935,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       storySpatialCommandRef.current = null;
       inductionStoryFollowRef.current=false;inductionStoryMorphPendingRef.current=false;inductionStoryHudTopRef.current=null;
       s02FlatMorphPendingRef.current=false;
+      b1StockFlatMorphPendingRef.current=false;
       storyOwnerRef.current = undefined;
       storyParamsRef.current = null;
       storyDirtyRef.current = false;
