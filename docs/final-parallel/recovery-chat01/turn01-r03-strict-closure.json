@@ -1,0 +1,114 @@
+{
+  "turn": 1,
+  "scope": "independent strict cloud P04 R03; isolated fixture; final integration NOT_RUN",
+  "product": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+  "offlineSource": "afb5cbba61b951f1673fda894658c3f521c97d42",
+  "runs": [
+    47750714507,
+    47751395611,
+    47751952595,
+    47752823489
+  ],
+  "physicalEvidence": "turn01-r02-receipt.json",
+  "reuse": "R04 changes only Minkowski narrow landscape footer/bounds. R01 native, wide controls and long physical evidence unchanged; R02 Story camera applies only stock Story; R05 docs/workflow-only change reruns affected file width 1100.",
+  "artifacts": {
+    "r01": {
+      "desktop": 16029592603,
+      "uhd": 16029983312,
+      "phone": 16029822055,
+      "native": 16030440144,
+      "controls": 16029911877,
+      "offline": 16028889769
+    },
+    "r02": {
+      "compact": 16029433596,
+      "wide": 16030531165,
+      "uhd": 16029189426,
+      "phone": 16030650690
+    },
+    "r04": {
+      "compact": 16029573938,
+      "build": 16030665498,
+      "dist": 16029683759
+    },
+    "r05": {
+      "offline": 16031276028,
+      "build": 16029684810,
+      "dist": 16030581721
+    },
+    "historical": 15702699332
+  },
+  "sha256": {
+    "desktop": "54b73c19e975bcf781c54e3dbbc299053f64b0c6e1772c2ca73422b0e3e19d34",
+    "uhd": "cc6799451c1fb75771201bea35ea83f076b1a3147b7f707f340d0f69a3706a53",
+    "phone": "b5f33eaccdafe6ae86a3ef52948529de7898a097cbf849561aecd18824eee071",
+    "native": "726adb704f5220237419486ecd8f4dd6406152169a207741056c7762dd8ced73",
+    "controls": "45b04c4ed8a78825e0fa2ab73352c25af6835cca857205098713d3cb135133aa",
+    "r04Compact": "0ac40c020558c54bf7f95edf58255ec2be14fc10667f8d63c15037521695049b",
+    "r05Offline": "363709d92090edec8a9594c75bec0246f0a9c30f9eb3cd9790df7cdcc80a11e3",
+    "r05HTML": "c7c81802068eaad13e978c3b89fad87b307d9b3dd0ea525db9e74493404b8935"
+  },
+  "rows": [
+    {
+      "id": "tdse-sub-barrier-tunneling",
+      "A": "PASS independent historical long raw-state recalculation; unchanged engine/presets/core",
+      "B": "PASS 36/36 six widths dual-theme three-surface combined original captures, glyph/state checks; targeted compact Story and phone Story originals reviewed",
+      "C": "PASS three aligned independently scaled panels, actual 512-node density/complex state and potential support, late original and native export reviewed; region probabilities consistent with displayed fields",
+      "D": "PASS historical real long event and current step/pause/reset; long separation retains finite-box occupancy semantics",
+      "E": "PASS actual native SVG downloads and full-resolution raster originals (initial and applicable late), zero glyph collision, source-specific paused state",
+      "F": "PASS real drag/controls, layer, pan, zoom, reset and stock Story, current exact state",
+      "G": "PASS R05 real desktop/phone file HTML, six rows, no errors/network, both audits pass, CRC and all 17 declared hashes verified",
+      "manualOriginalMembers": [
+        "tdse-sub-barrier-tunneling--chalkboard-story.png (R02 or R04 compact)",
+        "tdse-sub-barrier-tunneling--projector-story.png (R02 phone)",
+        "tdse-sub-barrier-tunneling--initial-native.png (R01)",
+        "tdse-sub-barrier-tunneling--late-native.png (R01)",
+        "tdse-sub-barrier-tunneling--late.png (R01 controls)",
+        "phone-tdse-sub-barrier-tunneling-initial.png (R01 file)"
+      ],
+      "status": "STRICT_SIGNED"
+    },
+    {
+      "id": "tdse-double-barrier-resonance",
+      "A": "PASS independent historical long raw-state recalculation; unchanged engine/presets/core",
+      "B": "PASS 36/36 six widths dual-theme three-surface combined original captures, glyph/state checks; targeted compact Story and phone Story originals reviewed",
+      "C": "PASS three aligned independently scaled panels, actual 512-node density/complex state and potential support, late original and native export reviewed; region probabilities consistent with displayed fields",
+      "D": "PASS historical real long event and current step/pause/reset; long separation retains finite-box occupancy semantics",
+      "E": "PASS actual native SVG downloads and full-resolution raster originals (initial and applicable late), zero glyph collision, source-specific paused state",
+      "F": "PASS real drag/controls, layer, pan, zoom, reset and stock Story, current exact state",
+      "G": "PASS R05 real desktop/phone file HTML, six rows, no errors/network, both audits pass, CRC and all 17 declared hashes verified",
+      "manualOriginalMembers": [
+        "tdse-double-barrier-resonance--chalkboard-story.png (R02 or R04 compact)",
+        "tdse-double-barrier-resonance--projector-story.png (R02 phone)",
+        "tdse-double-barrier-resonance--initial-native.png (R01)",
+        "tdse-double-barrier-resonance--late-native.png (R01)",
+        "tdse-double-barrier-resonance--late.png (R01 controls)",
+        "double-k2-separation.png (historical real long event)",
+        "phone-tdse-double-barrier-resonance-initial.png (R01 file)"
+      ],
+      "status": "STRICT_SIGNED"
+    },
+    {
+      "id": "minkowski-lorentz-twins",
+      "A": "PASS independent historical long raw-state recalculation; unchanged engine/presets/core",
+      "B": "PASS 36/36 six widths dual-theme three-surface combined original captures, glyph/state checks; targeted compact Story and phone Story originals reviewed",
+      "C": "PASS equal metric axes, light cone ±1, real event drag (4,4)→(2,2), invariant zero and 10/8 proper-time paths checked in original",
+      "D": "PASS static event control; play/step disabled intentionally",
+      "E": "PASS actual native SVG downloads and full-resolution raster originals (initial and applicable late), zero glyph collision, source-specific paused state",
+      "F": "PASS real drag/controls, layer, pan, zoom, reset and stock Story, current exact state",
+      "G": "PASS R05 real desktop/phone file HTML, six rows, no errors/network, both audits pass, CRC and all 17 declared hashes verified",
+      "manualOriginalMembers": [
+        "minkowski-lorentz-twins--chalkboard-story.png (R02 or R04 compact)",
+        "minkowski-lorentz-twins--projector-story.png (R02 phone)",
+        "minkowski-lorentz-twins--initial-native.png (R01)",
+        "minkowski-lorentz-twins--drag.png (R01 controls)",
+        "desktop-minkowski-lorentz-twins-initial.png (R05 actual 1100px canvas)",
+        "phone-minkowski-lorentz-twins-initial.png (R01 file)"
+      ],
+      "status": "STRICT_SIGNED"
+    }
+  ],
+  "strictNew": 3,
+  "strictTotal": 6,
+  "limitations": "Targeted risk/native/late original visual review, not manual inspection of all matrix screenshots; automated glyph/state/member checks for complete matrix. Isolated build, no real-device/BYOK/final integration claim."
+}
