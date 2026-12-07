@@ -43,7 +43,7 @@ jobs:
           const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
           const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
           const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
-          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);assert.equal(visual.files['apps/web/src/App.tsx'],'e9778b33a40d33dbcc11cb9e7e851ef56472fc63');visual.files['apps/web/src/App.tsx']='d1d0faac57eb86309a11bf00eba55e44bd8805eb';
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);assert.equal(visual.files['apps/web/src/App.tsx'],'e9778b33a40d33dbcc11cb9e7e851ef56472fc63');visual.files['apps/web/src/App.tsx']='df60a1762b290255af47c78960351849a274ed2a';
           for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
           for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
           for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
@@ -97,9 +97,9 @@ jobs:
           import {launchBrowser,startDistServer,selectPreset} from './scripts/visual-audit.mjs';
           const hash=b=>createHash('sha256').update(b).digest('hex');
           const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.equal(source,process.env.GITHUB_SHA);
-          const product='351a4296b1992ba7ae59c65f930bfcc85dfc71ca',model=process.env.PF_PORTRAIT_MODEL;
+          const product='5251dd8fbc8840b999c56de955045c90457b092f',model=process.env.PF_PORTRAIT_MODEL;
           assert.ok(['em-induction-double-rod','builder-circuit-mna'].includes(model));
-          assert.equal(execFileSync('git',['rev-parse','HEAD:apps/web/src/App.tsx'],{encoding:'utf8'}).trim(),'d1d0faac57eb86309a11bf00eba55e44bd8805eb');
+          assert.equal(execFileSync('git',['rev-parse','HEAD:apps/web/src/App.tsx'],{encoding:'utf8'}).trim(),'df60a1762b290255af47c78960351849a274ed2a');
           const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'));
           const presets=ledger.filter(r=>r[1]===model&&r[9]==='INTEGRATED_SOURCE_PENDING_RUNTIME_AND_FINAL_GATES').map(r=>r[2]);
           assert.equal(presets.length,model==='em-induction-double-rod'?6:9);
@@ -135,6 +135,15 @@ jobs:
             if(await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();
             await page.getByTestId('btn-fullscreen-speech').click();
             await page.getByTestId('fullscreen-formula').waitFor({state:'visible'});await settle();
+            await page.waitForFunction(()=>{const p=document.querySelector('[data-testid="fullscreen-formula"]');return p&&p.querySelector('.katex')&&(!p.querySelector('[data-testid="live-formula-card"]')||Array.from(p.querySelectorAll('.pf-live-formula-markup')).every(x=>x.querySelector('.katex')));});
+            // Suspense may replace the fallback card with the live card. Wait for the real
+            // formula DOM to stabilize before capturing the count; include live markup and readouts.
+            let previous='',stable=0;
+            for(let attempt=0;attempt<24&&stable<4;attempt++){
+             const signature=await page.getByTestId('fullscreen-formula').evaluate(p=>Array.from(p.querySelectorAll('.pf-katex-row,.pf-live-formula-markup')).map(x=>x.className+'|'+x.getAttribute('data-testid')+'|'+x.querySelectorAll('.katex').length).join(';'));
+             stable=signature&&signature===previous?stable+1:0;previous=signature;await page.waitForTimeout(250);
+            }
+            issue(stable>=4,'stable rendered formula DOM',stable);
             row.geometry=await measure();
             const g=row.geometry;
             issue(g.layout===(portrait?'docked':'overlay'),'expected formula layout',g.layout);
@@ -148,7 +157,7 @@ jobs:
             }
             issue(g.formulaErrors===0,'KaTeX errors',g.formulaErrors);
             await shot('stage');
-            const rows=page.getByTestId('fullscreen-formula').locator('.pf-katex-row');
+            const rows=page.getByTestId('fullscreen-formula').locator('.pf-katex-row,.pf-live-formula-markup');
             const count=await rows.count();issue(count>0,'formula rows exist',count);
             for(let i=0;i<count;i++){
              const n=rows.nth(i);await n.scrollIntoViewIfNeeded();
