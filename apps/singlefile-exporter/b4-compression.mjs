@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { gzipSync, gunzipSync, constants as zlibConstants } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 
 const require = createRequire(import.meta.url);
 const wasmHeader = Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]);
@@ -63,16 +63,7 @@ export function compressRapierInitializer(code) {
   }
   const [, , base64] = matches[0];
   const wasm = Buffer.from(base64, 'base64');
-  // Keep the original gzip representation as the deterministic fallback.
-  // A larger zlib memory budget / filtered strategy can reduce the pinned
-  // WASM payload without changing a single executable byte or browser decoder.
-  const candidates = [gzipSync(wasm, { level: 9 })];
-  for (const memLevel of [7, 8, 9]) {
-    for (const strategy of [zlibConstants.Z_DEFAULT_STRATEGY, zlibConstants.Z_FILTERED]) {
-      candidates.push(gzipSync(wasm, { level: 9, memLevel, strategy }));
-    }
-  }
-  const compressed = candidates.reduce((best, next) => next.length < best.length ? next : best);
+  const compressed = gzipSync(wasm, { level: 9 });
   if (!wasm.subarray(0, 8).equals(wasmHeader) ||
       wasm.toString('base64') !== base64 ||
       !gunzipSync(compressed).equals(wasm)) {
@@ -138,9 +129,56 @@ export function reduceB4FontFallbacks(html) {
   return result;
 }
 
+
+/** Keep every KaTeX face and exact WOFF2 byte. The B4-only HTML encoding
+ * uses the existing radix85 codec to avoid base64 expansion; reconstruct
+ * the original CSS synchronously before the deferred application module.
+ * No font is removed, no external URL or second network dependency. */
+export function packB4KatexWoff2(html) {
+  const faces = [];
+  const stripped = html.replace(/@font-face\{[^}]+\}/g, face => {
+    const family = /font-family:([^;]+)/.exec(face)?.[1];
+    if (!family?.startsWith('KaTeX_')) return face;
+    const match = /data:font\/woff2;base64,([A-Za-z0-9+/=]+)/.exec(face);
+    if (!match || face.includes('data:font/woff;') || face.includes('data:font/ttf;')) {
+      throw new Error('Unexpected reduced KaTeX WOFF2 face');
+    }
+    const bytes = Buffer.from(match[1], 'base64');
+    if (bytes.toString('base64') !== match[1] || bytes.subarray(0, 4).toString('ascii') !== 'wOF2') {
+      throw new Error('Invalid canonical KaTeX WOFF2 payload');
+    }
+    const encoded = encodeB4Radix85(bytes);
+    if (!Buffer.from(__pfB4Decode85(encoded, bytes.length)).equals(bytes)) {
+      throw new Error('B4 KaTeX WOFF2 byte roundtrip failed');
+    }
+    const start = match.index + 'data:font/woff2;base64,'.length;
+    faces.push([face.slice(0, start), encoded, bytes.length, face.slice(start + match[1].length)]);
+    return '';
+  });
+  if (faces.length !== 20) throw new Error('Unexpected B4 packed KaTeX face inventory');
+  const data = JSON.stringify(faces);
+  if (/<\/script/i.test(data) || stripped.includes('pf-b4-katex-woff2-style')) {
+    throw new Error('Unsafe or duplicate B4 packed font payload');
+  }
+  const head = stripped.split('</head>');
+  if (head.length !== 2) throw new Error('Expected one generated B4 head');
+  // Use bounded chunks for String.fromCharCode. The original data URI and
+  // all CSS descriptors are recovered before React's first paint.
+  const script = '<script>(function(){const __pfB4Alphabet85=' +
+    JSON.stringify(__pfB4Alphabet85) + ';\n' + __pfB4Decode85.toString() +
+    '\nconst rows=' + data + ';\n' +
+    'const css=rows.map(([a,b,n,z])=>{const bytes=__pfB4Decode85(b,n);let bin="";for(let i=0;i<bytes.length;i+=16384)bin+=String.fromCharCode(...bytes.subarray(i,i+16384));return a+btoa(bin)+z}).join("");' +
+    'const el=document.createElement("style");el.id="pf-b4-katex-woff2-style";el.textContent=css;document.head.appendChild(el);})();</script>';
+  const result = head[0] + script + '</head>' + head[1];
+  if (Buffer.byteLength(result) >= Buffer.byteLength(html)) {
+    throw new Error('B4 lossless KaTeX packaging did not reduce size');
+  }
+  return result;
+}
+
 export function finalizeB4Html(html) {
   const packageDir = path.dirname(require.resolve('fflate/package.json'));
   const license = fs.readFileSync(path.join(packageDir, 'LICENSE'), 'utf8');
   if (license.includes('--') || !license.includes('MIT License')) throw new Error('Unexpected decoder license text');
-  return reduceB4FontFallbacks(html) + '\n<!-- fflate 0.8.3 (MIT)\n' + license + '\n-->\n';
+  return packB4KatexWoff2(reduceB4FontFallbacks(html)) + '\n<!-- fflate 0.8.3 (MIT)\n' + license + '\n-->\n';
 }
