@@ -3297,7 +3297,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             h.id === 'mass-ratio' && vp.width >= 1400 && vp.height >= 850
             ? b4AtwoodTypography(vp.width, vp.height) : null;
           const paperHandleColor = currentTheme === 'projector'
-            ? inductionForceHandle
+            ? p.meta.id==='builder-composite-em-field' && h.id==='launch-velocity' ? '#166534'
+              : p.meta.id==='builder-composite-em-field' && h.id==='field-scale' ? '#075985'
+              : inductionForceHandle
               ? '#166534'
               : p.meta.id === 'stse-em-devices-suite' && h.id === 'device-b-field'
                 ? '#075985'
