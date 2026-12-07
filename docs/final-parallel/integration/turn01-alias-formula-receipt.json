@@ -1,0 +1,70 @@
+{
+  "source": "68766c797abcd16ffcadc0aae7dc2b952057ce1a",
+  "product": "609dade254b7e5d58c95260984c197cba43c335a",
+  "run": 47804028054,
+  "alias": {
+    "artifact": 16051134832,
+    "sha256": "faecc7d9a359e9a8386bd68d0075c2693b1dc338d620c8258b26a49ad019eb08",
+    "files": 17,
+    "tests": 114,
+    "passed": 114,
+    "crc": "PASS",
+    "overlap": 0
+  },
+  "combinedTests": {
+    "modelAndCoreFiles": 177,
+    "assertions": 1301,
+    "failed": 0,
+    "catalogModelEngineDirectories": 42
+  },
+  "formula": {
+    "models": 42,
+    "presets": 256,
+    "passed": 78,
+    "failed": 178,
+    "affectedModels": 34,
+    "widthIssues": 492,
+    "verticalIssues": 12,
+    "errors": 0,
+    "externalRequests": 0,
+    "artifacts": [
+      {
+        "id": 16053135527,
+        "sha256": "bf59b2efaecf43f02016da11fcf5de7f7a1ad7ee5afd2ef3da9201e431e81145",
+        "pass": 7,
+        "fail": 56
+      },
+      {
+        "id": 16052536633,
+        "sha256": "8afdc5ff259743d01301f2860d6d31a2eb2e761778f7cc338ce95afe1ba38cec",
+        "pass": 26,
+        "fail": 37
+      },
+      {
+        "id": 16052732792,
+        "sha256": "a6847942f60ee1d48f54884a09cbba6587924e0ed279ae54cc8f70f8a5bec821",
+        "pass": 23,
+        "fail": 42
+      },
+      {
+        "id": 16050899553,
+        "sha256": "a0169371189f0c5e1602d5464975b4add0b34d99898aa640c730e17d375874cc",
+        "pass": 22,
+        "fail": 43
+      }
+    ],
+    "allZipCrcAndDigests": "PASS",
+    "keyCoverage": "exact 256 distinct expected model/preset keys",
+    "status": "FAIL_STRICT_NO_PROMOTION"
+  },
+  "cause": {
+    "rightPanel": "19.53125vw at 1024px; content rows 154px; no-wrap symbolic plus gathered/aligned math and minimum readable fit",
+    "unchangedFromOldChat02": {
+      "KatexFormulaCard": "a764116dce340a27fb670be84ce5c3794524e64a",
+      "useReferenceFormulaFit": "ac5b4cb95c3f752f7b0952cf420877cb073ffc5d"
+    },
+    "attribution": "Inherited shared layout mechanism; no exact old-run differential asserted",
+    "visual": "actual Kepler screenshot confirms hidden symbolic and numeric tails; scroll fallback intentional but current strict gate requires full visible width"
+  },
+  "status": "BLOCKED_FORMULA_AND_ISOLATION; no full L3"
+}
