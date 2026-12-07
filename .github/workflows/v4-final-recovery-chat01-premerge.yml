@@ -1,0 +1,94 @@
+name: Recovery Chat01 isolated premerge L2 rehearsal
+on:
+  push:
+    branches: ['cloud/v4-final-recovery-chat01']
+    paths: ['.github/workflows/v4-final-recovery-chat01-premerge.yml']
+permissions:
+  contents: read
+jobs:
+  premerge:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - name: Rehearse exact approved old Chat01 product changes
+        run: |
+          git fetch --no-tags --depth=1 origin 1c5cc8c1af52b80a4991894d48f4083a08fdcf32 0030219c105ce90083fff312d59c0c443e0b5c59
+          node docs/final-parallel/recovery-chat01/turn02-premerge.mjs
+      - run: pnpm install --frozen-lockfile
+      - name: Scoped test discovery and execution
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const dirs=['simulations/em-3d-magnetic-fields','simulations/em-electrostatic-field','simulations/exp-electrical-error-lab','simulations/mech-collision-recoil','simulations/modern-nuclear-recoil-decay','simulations/thermo-cycles-kinetic-md','simulations/comp-chaos-normal-coriolis','simulations/comp-relativity-quantum-tunneling','packages/export-studio/src'];
+          const files=dirs.flatMap(dir=>fs.readdirSync(dir).filter(n=>n.endsWith('.test.ts')).map(n=>dir+'/'+n)).concat('apps/web/src/stage/e10SceneFocus.test.ts').sort();
+          assert.ok(files.length>=27);
+          for(const f of files)assert.ok(!fs.readFileSync(f,'utf8').includes('stse-em-launch-regen-brake'),'excluded reference in '+f);
+          fs.writeFileSync('artifacts/premerge/expected-tests.json',JSON.stringify(files,null,2));
+          execFileSync('pnpm',['exec','vitest','run',...files,'--reporter=json','--outputFile=artifacts/premerge/tests.json'],{stdio:'inherit'});
+          const r=JSON.parse(fs.readFileSync('artifacts/premerge/tests.json'));assert.equal(r.success,true);
+          const seen=files.map(p=>{const row=r.testResults.find(x=>x.name.endsWith('/'+p));assert.ok(row&&row.assertionResults.length>0,p);assert.ok(row.assertionResults.every(x=>x.status==='passed'),p);return {path:p,tests:row.assertionResults.length};});
+          fs.writeFileSync('artifacts/premerge/discovery.json',JSON.stringify({source:process.env.GITHUB_SHA,files:seen,total:r.numTotalTests},null,2));
+          JS
+      - name: Build both affected host paths
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm --filter @physforge/web build
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {gzipSync} from 'node:zlib';import {createHash} from 'node:crypto';
+          const html=fs.readFileSync('apps/web/dist/index.html'),entry=html.toString().match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];assert.ok(entry);
+          const bytes=gzipSync(fs.readFileSync('apps/web/dist/assets/'+entry)).length;assert.ok(bytes<350*1024);
+          fs.writeFileSync('artifacts/premerge/build.json',JSON.stringify({source:process.env.GITHUB_SHA,scope:'ISOLATED_PREMERGE_ONLY',entryGzipBytes:bytes,indexSha256:createHash('sha256').update(html).digest('hex')},null,2));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovery-chat01-premerge-evidence
+          path: artifacts/premerge/
+          if-no-files-found: error
+          retention-days: 14

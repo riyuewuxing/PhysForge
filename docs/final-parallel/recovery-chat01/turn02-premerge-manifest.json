@@ -1,0 +1,97 @@
+{
+  "base": "1c5cc8c1af52b80a4991894d48f4083a08fdcf32",
+  "old": "0030219c105ce90083fff312d59c0c443e0b5c59",
+  "files": [
+    {
+      "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "status": "modified",
+      "sha": "7685dd5de75fb323fc20434c16d00297291d8a38"
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "status": "modified",
+      "sha": "95631b4f2b28f4781f54f847dd3a56926802d717"
+    },
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "status": "modified",
+      "sha": "c0a15af8a092961d94b2236f5886fbebc53cf091"
+    },
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "status": "modified",
+      "sha": "11169a504df31c4417bdf6d161bc399f2234c58e"
+    },
+    {
+      "path": "apps/web/src/stage/e10SceneFocus.test.ts",
+      "status": "added",
+      "sha": "566cc9dc16b39aea2330e22b531d459a069b1a51"
+    },
+    {
+      "path": "simulations/em-3d-magnetic-fields/native-worksheet.test.ts",
+      "status": "added",
+      "sha": "6b6193f6c74e441adadc33f6260ec1dd2614a769"
+    },
+    {
+      "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+      "status": "modified",
+      "sha": "f3888546232ef865789dcdd1816e96f1e15533e3"
+    },
+    {
+      "path": "simulations/em-3d-magnetic-fields/storyDecks.ts",
+      "status": "modified",
+      "sha": "5961eae6de7b0602b960d805697fe774338f382a"
+    },
+    {
+      "path": "simulations/em-electrostatic-field/live-equipotential.test.ts",
+      "status": "added",
+      "sha": "6f0c198429a4a1b049a68059415d4a45747e53e9"
+    },
+    {
+      "path": "simulations/em-electrostatic-field/plugin.ts",
+      "status": "modified",
+      "sha": "7c2878eefe2903519d14caa1d7aaf5c441fa9c69"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/geometry.ts",
+      "status": "modified",
+      "sha": "c9b396ab522448db04bc443a365eef718d3b9145"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/native-worksheet.test.ts",
+      "status": "added",
+      "sha": "ce9316d4e71be25c061a66d49d7162e3bdc8f4c0"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/diagram.ts",
+      "status": "modified",
+      "sha": "fc8e586cffc1874e9b9d3be7427fdf7c2d16a2c9"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/engine.test.ts",
+      "status": "modified",
+      "sha": "1e69b428fab8cdd3e9974c6b84cfe6288d3b9e1b"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/native-worksheet.test.ts",
+      "status": "added",
+      "sha": "851c090bf0791d786b0c30747b9a55ef2ef5f494"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/plugin.ts",
+      "status": "modified",
+      "sha": "5b156c398552cd2222b2b257bd6f21d964e10285"
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts",
+      "status": "modified",
+      "sha": "bfbc4d76dd40a41301f55d6ab536a6e184e13e0b"
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/sceneGeometry.ts",
+      "status": "modified",
+      "sha": "8a1467deab1570ea9da1d42c1ddea3d2cac53d2c"
+    }
+  ],
+  "scope": "runner-only preintegration of old Chat01 product changes onto recovery Chat01; excludes recovery Chat02 and mixed module; not final integration"
+}
