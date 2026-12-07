@@ -1,0 +1,219 @@
+{
+  "session": "integration-20261207-final-tail",
+  "turn": 1,
+  "baseline": "90a6cbf012fb95504eeeb4056f31274ce236bb0b",
+  "product": "6927379f0779a70ae9bc485c8b55741b120f7818",
+  "runtimePaths": {
+    "apps/web/src/App.tsx": "31e67c369960cf85f176cff163e78b36886d71bc",
+    "apps/web/src/components/KatexFormulaCard.tsx": "542c32a70ceb10300e4606b834beef349c880855",
+    "apps/web/src/components/SimulationStage.tsx": "6fd88b2f26b82253440ab3e0d49a88d212452239",
+    "apps/web/src/index.css": "762f24d7c3a7ba44945fe44a05f0227323c15be5",
+    "simulations/em-bounded-magnetic-field/plugin.ts": "3450920c70421207530601ee01db74fcfa1ae6bf"
+  },
+  "originalVisual": {
+    "run": 47819184370,
+    "product": "a4c50072 (prior version)",
+    "archives": [
+      16059327436,
+      16059911100,
+      16058888358,
+      16059262732
+    ],
+    "verifiedMembers": 512,
+    "review": "80 exact outstanding stage keys at 1024x571 original capture size assembled 4 per sheet, all 20 sheets visually inspected (display may downsample); selected original B1/B5/X02/E01/M09/N02/S02 and other high-risk views individually examined. Prior 160 stage/studio triage retained; not a new all-80 native pixel strict signature. B5 compact phase space, N02 physically scaled high-level spacing, modest T02/C01 composition, E10 gold framing still aesthetic review; no proven new independent overlap from this triage. Actual B1 and X02 corrected individual images inspected."
+  },
+  "first": {
+    "run": 47834553447,
+    "source": "fe8f96452db3b16a947993fd7abeb92e061273c1",
+    "product": "eb122f41d71af97675cd0e454f21d1032e9fbd7a",
+    "build": {
+      "artifact": 16064799361,
+      "sha256": "94a12aa154a685784f966bae773a400bbc50256ff5ceb0415299268e9a6d9dd5",
+      "tests": 24,
+      "files": 3,
+      "distArtifact": 16064269995
+    },
+    "keys": 80,
+    "pass": 66,
+    "fail": 14,
+    "formulaRows": 338,
+    "failedRows": 17,
+    "images": 65,
+    "archiveCRCAndImageSHA": true,
+    "artifacts": [
+      [
+        16067160397,
+        "0ef0c27fe9793ac2b8dd2a4626622488a2b539dbd3a365e4439a59aecce9646c",
+        12,
+        45,
+        18
+      ],
+      [
+        16066456390,
+        "731c72649779d9b39f6c25cd13c9d060b6df82ac05b8d859963dbd1d41352d52",
+        13,
+        58,
+        37
+      ],
+      [
+        16066576381,
+        "24199b1628957e7a6892491172a8982dd2a60535ebb1fe791bf9755fe0a102a6",
+        11,
+        47,
+        20
+      ],
+      [
+        16066069114,
+        "f336caa1cac4eb37f8d533359a5e54e70a6baa596d040ff0f3983b7b3f4abd93",
+        11,
+        47,
+        23
+      ]
+    ],
+    "artifactColumns": [
+      "id",
+      "sha256",
+      "retainedKeys",
+      "retainedFormulaRows",
+      "retainedRealWheelActions"
+    ],
+    "b1": {
+      "keys": 5,
+      "studioStageCases": 10,
+      "glyphCounts": [
+        13,
+        13,
+        10,
+        10,
+        13,
+        13,
+        81,
+        93,
+        65,
+        76
+      ],
+      "overlaps": 0,
+      "fix": "Measured legend reservation before illustrative E/B glyph paint; unchanged solver and event semantics."
+    }
+  },
+  "retry": {
+    "run": 47836373545,
+    "source": "80db162f6f3ea6df18fb1386cfb2cd3ff1a01c23",
+    "product": "6927379f0779a70ae9bc485c8b55741b120f7818",
+    "scope": "all affected 33 safe keys including all 14 prior red keys; four wheel shards success; initial instrument job separate harness red",
+    "keys": 33,
+    "pass": 33,
+    "formulaRows": 152,
+    "images": 25,
+    "sourceTeXComparisons": 40,
+    "archiveCRCAndImageSHA": true,
+    "artifacts": [
+      [
+        16067835697,
+        "a9d8ba26ff15e3057b6172aa6934305ca85c623b6f89cea4c76762c0b4637360",
+        8,
+        39,
+        23
+      ],
+      [
+        16067471028,
+        "be586edf51531a72abafeefd80e52deb8507add24b48b57b59a65ebe4a64cbf9",
+        9,
+        41,
+        17
+      ],
+      [
+        16066424183,
+        "dd334f8832e8a6cd395f80cc7b4ba48b2be57cf61e58c380141e892f7c439ba4",
+        8,
+        38,
+        20
+      ],
+      [
+        16066387480,
+        "565b6e2fb02a07fcf5feebcc4617171aa32c0be4c13882e3f1c75a4499bb78b5",
+        8,
+        34,
+        17
+      ]
+    ],
+    "artifactColumns": [
+      "id",
+      "sha256",
+      "keys",
+      "formulaRows",
+      "realWheelActions"
+    ],
+    "build": {
+      "artifact": 16066589747,
+      "sha256": "ed7b117d71a1890bc6a8784cd873476586f1681655f0cafd6625065a4dd8a2e8",
+      "tests": 25,
+      "files": 2,
+      "typecheck": "PASS",
+      "distArtifact": 16067566476,
+      "distSHA256": "7d34c3338994282a21a454f3b621e3663f7e54126634663b40b8c423a399d864",
+      "distFilesVerified": 648
+    }
+  },
+  "combined": {
+    "expectedKeys": 80,
+    "pass": 80,
+    "fail": 0,
+    "retained": 47,
+    "rerun": 33,
+    "formulaRows": 349,
+    "realWheelActions": 175,
+    "scope": "Stage formula reachability only, real wheel and DOM clip/hit tests at 1024x571; no all-key dynamic or strict signature. 47 retained by runtime scoped changes, not fresh same-source 80 run."
+  },
+  "x02": {
+    "firstArtifact": 16066454038,
+    "firstSHA256": "a363cd5d525cdac7989dd59c75af0b45570c91b2225a1adba729ffb34acfe5ab",
+    "firstStatus": "FAIL_HARNESS_ACCUMULATED_TEXT",
+    "firstImages": 6,
+    "run": 47837039643,
+    "source": "f29ba6b00fe1655f4cfa2016e898f15f1c61bd12",
+    "artifact": 16067702959,
+    "sha256": "7d8c8a4576931eb923f7d44064b8fd687642727a9d0ee4cc868fcfea0b5e4220",
+    "pass": 2,
+    "images": 8,
+    "viewports": [
+      [
+        1024,
+        571
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "caliperBeforeMm": 23.46,
+    "caliperAfterMm": 25.46,
+    "micrometerBeforeAfterMm": 5.73,
+    "physicalStateAndHoverChecks": "PASS",
+    "proof": "Verified identical prior dist 648 files; compare 80db162f..f29ba6b confirms three files all workflow/docs, no runtime delta. Latest authored header frame suffix 24 idle,25 hover,24 dragged idle,24 stage, both environments. Actual original repaired stage inspected."
+  },
+  "formal": {
+    "strict": 176,
+    "independent": 256,
+    "total": 258,
+    "isolationHolds": 2,
+    "increment": 0
+  },
+  "open": [
+    "four flagship reference gold parity and E10 framing, artistic differences vs physical constraints",
+    "exact per-key remaining strict adjudication (80)",
+    "full 43 L3/vault/camera and two isolated keys HOLD",
+    "physical GPU/device/BYOK not signed",
+    "source-changed full release and offline gate impact verification; 231/1670 and original 256/2552 formula evidence versioned, not repeated on product 6927379f"
+  ],
+  "boundary": {
+    "publicActionsOnly": true,
+    "localMCP": false,
+    "privateCI": false,
+    "excludedModelExecution": false,
+    "mainMerge": false,
+    "deploy": false,
+    "agentDispatch": false,
+    "activeDuration": "UNKNOWN_NOT_CONTINUOUSLY_SAMPLED"
+  }
+}
