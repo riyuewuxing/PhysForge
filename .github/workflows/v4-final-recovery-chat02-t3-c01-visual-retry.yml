@@ -1,4 +1,4 @@
-name: V4 Recovery Chat02 new cluster T1 C01 authored Story risk
+name: V4 Recovery Chat02 new cluster T1 C01 authored Story clearance retry
 on:
   push:
     branches: ['cloud/v4-final-recovery-chat02']
