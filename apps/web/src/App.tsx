@@ -246,14 +246,16 @@ const ClassroomApp: React.FC = () => {
     storyDeck?.id === 'wave-vibration-coupling:presets' &&
     (storyDeck.beats[store.storyBeatIndex]?.id === 'transverse-slope-rule' ||
       (store.storyBeatIndex < 0 && store.activePresetId === 'transverse-slope-rule'));
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (c01DirectSpatial || s02DirectSpatial || s02StockStory || densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  // The direct landscape solenoid uses a real corner overlay, not a full-height
+  // formula dock that cuts the WebGL stage and its field/background at a seam.
+  const e10CompactHero=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id==='em-3d-magnetic-fields' && store.params.geometryType==='finite-solenoid';
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && !e10CompactHero && (c01DirectSpatial || s02DirectSpatial || s02StockStory || densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
   // The Hohmann card has two stacked formulas plus a three-row readout.
   // Recover vertical padding only in its portrait dock; the math stays full size.
   const compactHohmannPortrait = dockPresentationFormula && portraitViewport &&
     plugin.meta.id === 'astro-orbital-mechanics' && store.params.mode === 'hohmann-transfer';
   const portraitDockedControls=portraitViewport&&dockPresentationFormula;
   const dockPresentationControls=store.appMode === 'story' || c01DirectSpatial || s02DirectSpatial || portraitDockedControls || densePresentationLayout;
-  const e10CompactHero=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id==='em-3d-magnetic-fields' && store.params.geometryType==='finite-solenoid';
   // Exact direct landscape models with measured stage TeX overflow; keep
   // story, portrait, workbench and the other models' formula layout untouched.
   const stageTailMainReflow=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation && ['builder-custom-ode-lab','mech-collision-recoil'].includes(plugin.meta.id);
