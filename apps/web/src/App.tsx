@@ -254,6 +254,13 @@ const ClassroomApp: React.FC = () => {
   const portraitDockedControls=portraitViewport&&dockPresentationFormula;
   const dockPresentationControls=store.appMode === 'story' || c01DirectSpatial || s02DirectSpatial || portraitDockedControls || densePresentationLayout;
   const e10CompactHero=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id==='em-3d-magnetic-fields' && store.params.geometryType==='finite-solenoid';
+  // Exact direct landscape models with measured stage TeX overflow; keep
+  // story, portrait, workbench and the other models' formula layout untouched.
+  const stageTailMainReflow=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation && ['builder-custom-ode-lab','mech-collision-recoil'].includes(plugin.meta.id);
+  const stageTailReadoutIds=referenceLandscape && store.appMode==='stage' && store.fullscreenPresentation
+    ? plugin.meta.id==='em-3d-magnetic-fields' ? ['uniform-helix-state']
+      : plugin.meta.id==='stse-tokamak-magnetic-mirror' ? ['magnetic-mirror-mu'] : []
+    : [];
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
@@ -457,6 +464,7 @@ const ClassroomApp: React.FC = () => {
       data-model-id={plugin.meta.id}
       data-app-mode={store.appMode}
       data-e10-compact-hero={e10CompactHero ? 'true' : undefined}
+      data-stage-tail-reflow={stageTailMainReflow||stageTailReadoutIds.length>0 ? 'true' : undefined}
       data-e10-solenoid-presentation={store.appMode === 'stage' && store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' ? 'true' : undefined}
       data-e10-floating-controls={store.fullscreenPresentation && store.view3dEnabled && plugin.meta.id === 'em-3d-magnetic-fields' && !dockPresentationControls ? 'true' : undefined}
       data-lesson-segment={store.lessonPresentation ? store.lessonPresentation.index : undefined}
@@ -956,7 +964,7 @@ const ClassroomApp: React.FC = () => {
               {store.fullscreenPresentation && hasPresentationFormula && (
                 <div data-testid="fullscreen-formula" data-layout={dockPresentationFormula ? "docked" : "overlay"} style={portraitFlagshipDirectLayout ? { marginTop: 4 } : undefined} className={`pf-presentation-formula z-20 min-w-0 overflow-auto rounded-2xl border border-white/15 bg-slate-950/75 px-4 ${compactHohmannPortrait || portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitChaosLayout || portraitHalfLifeLayout || portraitCapacitorLayout ? "py-2" : "py-4"} text-slate-100 shadow-2xl backdrop-blur-xl ${dockPresentationFormula ? `m-2 ${densePresentationLayout ? "w-[min(320px,31vw)]" : "w-[min(320px,25vw)]"} max-w-[36%] max-h-[calc(100%-1rem)] shrink-0 self-start max-sm:mt-0 max-sm:w-auto max-sm:max-w-none ${(portraitTransformerLayout || portraitInductionLayout || portraitQuantumLayout || portraitRutherfordLayout || portraitFusionLayout || portraitRollingLayout || portraitHalfLifeLayout || portraitCapacitorLayout) ? 'max-sm:max-h-[18vh] portrait:max-h-[18vh]' : 'max-sm:max-h-[25vh] portrait:max-h-[25vh]'} max-sm:self-stretch portrait:mt-0 portrait:w-auto portrait:max-w-none portrait:self-stretch` : "absolute right-6 top-6 w-[min(320px,38vw)] max-h-[65vh]"}`}>
                   {e10CompactHero && <div data-testid="e10-local-helical-hero"><KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact compactReflow showSubstituted={false} /></div>}
-                  {e10CompactHero ? <details data-testid="e10-formula-detail" className="pf-e10-formula-detail"><summary className="cursor-pointer select-none text-slate-200">定律与实时数值</summary><div className="mt-2">{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
+                  {e10CompactHero ? <details data-testid="e10-formula-detail" className="pf-e10-formula-detail"><summary className="cursor-pointer select-none text-slate-200">定律与实时数值</summary><div className="mt-2">{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}>
                     <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} interactionFields={['builder-circuit-mna','circuit-dc-capacitor-mna','optics-wave-interference'].includes(plugin.meta.id)?plugin.getParamFields?.(store.params):undefined} highlightedId={highlightedFormulaId}
                       showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
                       paintedSelector={store.telemetry.paintedSelector}
@@ -965,8 +973,8 @@ const ClassroomApp: React.FC = () => {
                       onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
                     {!e10CompactHero && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
                     {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}</div></details> : <>{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}>
+                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}
+                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} compactReflowIds={stageTailReadoutIds} />}</div></details> : <>{liveFormulas.length ? <Suspense fallback={<KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}>
                     <LazyLiveFormulaCard key={`${plugin.meta.id}:${store.paramContextEpoch}`} specs={liveFormulas} params={store.params} schema={plugin.paramSchema} interactionFields={['builder-circuit-mna','circuit-dc-capacitor-mna','optics-wave-interference'].includes(plugin.meta.id)?plugin.getParamFields?.(store.params):undefined} highlightedId={highlightedFormulaId}
                       showPaintedSelector={plugin.meta.id === 'stse-em-devices-suite' && store.params.device === 'velocity-selector' && !store.view3dEnabled}
                       paintedSelector={store.telemetry.paintedSelector}
@@ -975,8 +983,8 @@ const ClassroomApp: React.FC = () => {
                       onEnd={(key) => store.endLiveFormula(plugin.meta.id, key, store.paramContextEpoch)} />
                     {!e10CompactHero && plugin.meta.id === 'em-3d-magnetic-fields' && store.params.geometryType === 'finite-solenoid' && highlightedFormulaId !== 'local-helical-motion' && <KatexFormulaCard items={store.telemetry.formulaItems.filter(item => item.id === 'local-helical-motion')} compact showSubstituted={false} />}
                     {highlightedReadOnly.length > 0 && <KatexFormulaCard items={highlightedReadOnly} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact showSubstituted={false} highlightedId={highlightedFormulaId} />}
-                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} />}</>}
+                  </Suspense> : <KatexFormulaCard items={store.telemetry.formulaItems} compact compactReflow={stageTailMainReflow} showSubstituted={false} highlightedId={highlightedFormulaId} />}
+                  {!store.poeMasked && <StageFormulaReadouts key={plugin.meta.id} items={store.telemetry.formulaItems} compactReflowIds={stageTailReadoutIds} />}</>}
                 </div>
               )}
           </div>
