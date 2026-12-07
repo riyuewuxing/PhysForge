@@ -483,8 +483,17 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         width:part.width,height:part.height, hatch:part.material==='rail' });
     }
     for (const p of diagram.fields) primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:'dot',radius:0.04});
-    for (const cue of diagram.cues) primitives.push({kind:'arrow',x1:cue.x,y1:cue.y,x2:cue.x+cue.dx,y2:cue.y+cue.dy,label:cue.label});
-    for (const label of diagram.labels) primitives.push({kind:'text',...label,align:'middle',svgFontSize:16});
+    // Print-only caption placement: physical apparatus and arrow endpoints stay unchanged.
+    for (const cue of diagram.cues) {
+      const hallDrift=cue.id==='hall-carrier-drift';
+      primitives.push({kind:'arrow',x1:cue.x,y1:cue.y,x2:cue.x+cue.dx,y2:cue.y+cue.dy,...(hallDrift?{}:{label:cue.label})});
+      if(hallDrift)primitives.push({kind:'text',x:-.25,y:-.18,text:cue.label,align:'middle',svgFontSize:16});
+    }
+    for (const label of diagram.labels) {
+      if(label.text==='RF'&&state.cyclotron&&Math.abs(state.cyclotron.rfVoltageV)>1e-6)continue;
+      const terminal=isSensorDevice(params.device)&&/^(上|下) /.test(label.text);
+      primitives.push({kind:'text',...label,...(terminal?{x:1.35}:{}),align:'middle',svgFontSize:16});
+    }
     if(state.cyclotron){
       const history=cyclotronHistory(params,state.cyclotron);
       for(const arc of history)primitives.push({kind:'trajectory',points:arc.points.map(v=>deviceDiagramPoint(v.x,v.y)),strokeWidth:0.6});
@@ -493,7 +502,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     primitives.push({kind:'trajectory',points:state.trail.slice(-121).map(p=>deviceDiagramPoint(p.x,p.y)),strokeWidth:1.5});
     if(state.cyclotron){
       const sign=Math.sign(state.cyclotron.rfVoltageV);
-      if(Math.abs(state.cyclotron.rfVoltageV)>1e-6)primitives.push({kind:'arrow',x1:-0.25-sign*0.13,y1:0.94,x2:-0.25+sign*0.13,y2:0.94,label:'RF'});
+      if(Math.abs(state.cyclotron.rfVoltageV)>1e-6)primitives.push({kind:'arrow',x1:-0.25-sign*0.13,y1:1.04,x2:-0.25+sign*0.13,y2:1.04,label:'RF'});
     }
     const position=deviceDiagramPoint(state.particlePos.x,state.particlePos.y);
     primitives.push({kind:'circle',cx:position.x,cy:position.y,r:0.035,fill:true});
