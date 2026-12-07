@@ -1,4 +1,4 @@
-name: V4 Recovery Chat02 new cluster T1 C01 caption and projector contrast
+name: V4 Recovery Chat02 new cluster T1 C01 authored Story risk
 on:
   push:
     branches: ['cloud/v4-final-recovery-chat02']
@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  scoped-c01-spatial:
+  scoped-c01-story:
     strategy:
       fail-fast: false
       matrix:
@@ -86,25 +86,25 @@ jobs:
           run-id: 47505311002
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Actual C01 direct spatial geometry and dock title contrast
+      - name: Actual C01 authored Story physical and overlay clearance
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
-          node --check docs/final-parallel/recovery-chat02/c01-spatial-t3.mjs
+          node --check docs/final-parallel/recovery-chat02/c01-story-t1.mjs
           node --check docs/final-parallel/recovery-chat02/print-t3.mjs
           status=0
           for size in ${{ matrix.sizes }}; do
-            node docs/final-parallel/recovery-chat02/c01-spatial-t3.mjs "$size" || status=1
+            node docs/final-parallel/recovery-chat02/c01-story-t1.mjs "$size" || status=1
           done
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recovery-chat02-t1-c01-spatial-${{ matrix.batch }}
+          name: recovery-chat02-t1-c01-story-${{ matrix.batch }}
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/recovery-chat02-t3-c01-spatial-*/
+            artifacts/recovery-chat02-t1-c01-story-*/
           if-no-files-found: error
           retention-days: 14
