@@ -1,0 +1,89 @@
+{
+  "product": "609dade254b7e5d58c95260984c197cba43c335a",
+  "source": "f2939442ece2d112fe52c90808356bc3bee4434d",
+  "run": 47801764501,
+  "scope": "ISOLATED_INTEGRATED_42_MODEL_NOT_FINAL_L3",
+  "jobs": {
+    "passed": 15,
+    "total": 15
+  },
+  "tests": {
+    "files": 35,
+    "passed": 310,
+    "failed": 0,
+    "additionalNativeContract": 3
+  },
+  "hostTypechecks": "PASS",
+  "gzip": {
+    "root": 339723,
+    "subpath": 339764,
+    "limit": 358400
+  },
+  "runtime": {
+    "x02OfflineRows": 24,
+    "f02OfflineRows": 42,
+    "s01OfflineRows": 6,
+    "c01OfflineRows": 10,
+    "s02OfflineRows": 12,
+    "c01LayerRows": 5,
+    "c01StorySizes": 6,
+    "s02StockSizes": 6,
+    "p04StoryRows": 12
+  },
+  "artifacts": {
+    "ids": [
+      16050937499,
+      16051191937,
+      16051264205,
+      16051399021,
+      16051518051,
+      16051686570,
+      16051781362,
+      16051961062,
+      16052235336,
+      16052255193,
+      16052290044,
+      16052335943,
+      16052336040,
+      16052400711,
+      16051787374
+    ],
+    "archives": 15,
+    "zipHashAndCrc": "PASS",
+    "png": 475,
+    "html": 5,
+    "declaredMemberHashes": "PASS"
+  },
+  "e2e": {
+    "root": "PASS",
+    "subpath": "PASS",
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "externalRequests": 0,
+    "oppositeIndexStatus": 404,
+    "morphReportRowsEach": 6
+  },
+  "visualReview": {
+    "status": "SAMPLED_REVIEW_ONLY",
+    "reviewedContactSheets": [
+      "16051961062 phone S02 first 12",
+      "16051781362 phone C01",
+      "16052255193 phone R03",
+      "16051399021 UHD S02 second 12",
+      "16051264205 UHD C01"
+    ],
+    "originals": [
+      "16051781362 projector-beat-2.png",
+      "16052255193 Minkowski projector Story",
+      "16051961062 flowmeter projector workbench"
+    ],
+    "note": "Representative originals reviewed; Minkowski phone formula viewport clips lower line at scroll boundary, not independently proven reachable. No full 475-image visual signoff, no gold comparison claimed."
+  },
+  "formalStrict": 176,
+  "evidenceCandidates": 256,
+  "holdIsolation": 2,
+  "finalL3": "NOT_RUN",
+  "hardware": "NOT_RUN",
+  "byok": "NOT_RUN"
+}
