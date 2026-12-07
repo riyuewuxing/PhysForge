@@ -1,0 +1,65 @@
+{
+  "turn": 2,
+  "source": "d410d256c6fa3d435047b1c84d18c1b886dcfc1c",
+  "run": 47756196631,
+  "scope": "premerged disposable runner only",
+  "verified": {
+    "x02": {
+      "artifact": 16031748038,
+      "zipSha256": "b0a79b9ffcb4b85b342cbcea6f4a089c367aff66d9a96aab179af75d8d2f7b2d",
+      "rows": 24,
+      "layerRestore": 24,
+      "memberHashes": 54,
+      "errors": 0,
+      "external": 0
+    },
+    "s01": {
+      "artifact": 16031479670,
+      "zipSha256": "f8bf1543448c5b0f9a09cfdb6b4136f41476d459964c824308d91801d9539b55",
+      "rows": 6,
+      "layerRestore": 6,
+      "memberHashes": 7,
+      "errors": 0,
+      "external": 0
+    },
+    "f02": {
+      "artifact": 16032456528,
+      "zipSha256": "b47daf353bd6230934bccd9843a5b9e0a439395bc8857b8733b6efd8e1ac0272",
+      "rows": 42,
+      "layerRestore": 72,
+      "memberHashes": 62,
+      "errors": 0,
+      "external": 0
+    },
+    "p04": {
+      "artifact": 16031314487,
+      "zipSha256": "5a56a2d791a55c27d0c32e4a8add64a21656bdbf3508e2cb89316171b83bfd98",
+      "captures": 24,
+      "captureHashVerified": 24,
+      "issues": 0,
+      "errors": 0,
+      "external": 0,
+      "nativeContractTests": 3,
+      "distSha256": "4e53f95ef4e2a9e8e05f12584a112d941de6165b3973e33508b54ae12ac09854",
+      "entryGzipBytes": 338980,
+      "manualOriginals": [
+        "chat02-session02-p04-phone-r02-compact/chaos-double-pendulum--chalkboard-story.png",
+        "chat02-session02-p04-phone-r03-compact/tdse-double-barrier-resonance--chalkboard-story.png",
+        "chat02-session02-p04-phone-r03-compact/minkowski-lorentz-twins--chalkboard-story.png"
+      ],
+      "manualObservation": "Risk canvas diagrams and text no previous collision; existing formula dock is overflow-auto by source, bottom content out of viewport. Do not claim all content visible simultaneously or full scroll reachability verified; final actual scroll test needed."
+    }
+  },
+  "remaining": [],
+  "status": "PASS_ISOLATED_PREMERGE_RUNTIME_SCOPED",
+  "strictNew": 0,
+  "otherObserved": "f5658a031d0698a3152d968b6d69a54d780af995",
+  "otherStrict": 0,
+  "totals": {
+    "offlineRows": 72,
+    "layerRestores": 102,
+    "p04StoryCaptures": 24,
+    "sharedNativeContractTests": 3
+  },
+  "archiveVerification": "All four ZIP SHA256 matched service digests, CRC passed. X02 54, F02 62, S01 7 declared file hashes verified; P04 all 24 captures verified; scope premerge only."
+}

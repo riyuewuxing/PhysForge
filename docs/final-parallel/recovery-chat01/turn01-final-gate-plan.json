@@ -17,7 +17,7 @@
   "L2": [
     {
       "domain": "shared host/Story/camera",
-      "check": "actual direct/classroom/stock+authored Story, 6 risk viewports both themes, manual camera ownership, affected 2D↔3D; retain independent state/event binding",
+      "check": "actual direct/classroom/stock+authored Story, 6 risk viewports both themes, manual camera ownership, affected 2D↔3D; retain independent state/event binding; verify actual scroll reachability of compact fullscreen formula dock and preserve intentional scroll semantics",
       "state": "NOT_RUN_FINAL"
     },
     {
@@ -70,5 +70,11 @@
       "state": "NOT_RUN; hardware/auth unavailable and no permission for user-device prompts"
     }
   ],
-  "releaseDecision": "No full PASS before actual final source and required gates. Keep unavailable or unsafe actions HOLD/NOT_RUN; no promotion of frozen formal ledger until exact integration evidence."
+  "releaseDecision": "No full PASS before actual final source and required gates. Keep unavailable or unsafe actions HOLD/NOT_RUN; no promotion of frozen formal ledger until exact integration evidence.",
+  "premergeEvidence": {
+    "source": "3d2c14743eb4bc293dc26cb3613ba16c0c299c42",
+    "receipt": "turn02-premerge-receipt.json",
+    "runtime": "turn02-runtime-receipt.json",
+    "status": "SCOPED_PREMERGE_ONLY; final SHA gates NOT_RUN"
+  }
 }
