@@ -1,0 +1,140 @@
+{
+  "kind": "PF_V4_Q02_E05_STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "status": "STRICT_CLOUD_MODEL_REVIEW_PASS",
+  "scope": "E05 eight stock presets only; E06 remains HOLD",
+  "product": "c818a0f17eb9f834f91442ebc2c3f42b1a29f265",
+  "branch": "cloud/v4-c014-t03-q02-print-eddy-final",
+  "sourceDependency": "Between 256efd58 and c818a0f1 E05 plugin outside exportDiagramIR is byte-identical; engine, preset, singlefile host unchanged; SimulationStage changes guarded E06 only. E05 export identical to actual verified 7288053f; final E06-only contiguous trail correction does not affect E05.",
+  "strictCount": {
+    "was": 155,
+    "now": 163,
+    "total": 258,
+    "pending": 95,
+    "excluded": 1
+  },
+  "gateCoverage": {
+    "A": "Independent continuous physical oracle run47640720398 art15984255760/15984360412: Faraday, force, rotor emf/power/torque/work exact on recorded states, fall energy residual max 8.758969993749588e-9 J. Engine and presets identical.",
+    "B": "Six risk viewports x two themes x workbench/classroom/stock Story, run47645033941 direct E05 192 groups and run47645320092 Story E05 96 groups. Earlier fixed rotor labels current source; originals reviewed across E05 all eight: Turn2 compact projector last four, phone chalkboard first four; this turn compact projector dual-zone Story and phone reverse disk Story originals, plus actual late rotor/fall original PNG reviewed in Turn1. Field zones, signed marks, full conductor, labels and readouts legible; formula card scroll is intended, not a claim all formula text is simultaneously onscreen. Retain actual risk originals, not mere contact sheet.",
+    "C": "Current exact render actual Canvas primary geometry, same-state physical readouts, drags and layers at 7419e952 run47647478733; all E05 non-export bytes unchanged; export actual signed values and rod endpoint independently checked.",
+    "D": "All E05 actual uninterrupted representative intervals in run47640720398 (4 fall and 4 rotational) with actual transition samples, pause/step/reset and exact return; rotor display fix rebound run47642787801.",
+    "E": "Actual native SVG run47651058162 wire job success, 8 presets x initial/physical late, art15988691381, 16 SVG/16 preview/16 native 960x680 PNG, all SHA and CRC verified. Native glyphs 18–26 SVG units, no text overlaps/cuts or geometry outside reserved bands, signed Φ/EMF/current/force or torque/power and actual conductor endpoints; actual originals dual-zone initial, gradient fall late, reversed rotor late reviewed. No physical printer claim.",
+    "F": "Run47647478733 8 x 2 actual layer toggle, parameter drag round trip, pan, zoom, single step, physical/camera reset; stock Story all eight actual beat IDs/initial states, exit/return in run47645320092/47634031182. Unchanged E05 camera paths.",
+    "G": "Run47642787801 E05 eight stock presets both desktop and phone exact file://; closed-overlay supplement run47643169301. Rebuilt source-equivalent 7a694571 two HTML, actual phone/desktop fall and reversed disk smoke run47651584335, no HTTP/page errors, exact reset, canvas hit probes, byte length2165563 SHA0ab1eb5751b258988beed0ad9a9fe212c28b0f43af7b3fb9ed19592002fae182. Export-only change not used in standalone runtime; no rerun all unaffected presets."
+  },
+  "evidence": {
+    "physicalRun": 47640720398,
+    "directRun": 47645033941,
+    "storyRun": 47645320092,
+    "interactionRun": 47647478733,
+    "nativeRun": 47651058162,
+    "nativeArtifact": 15988691381,
+    "nativeZipSha256": "8c5c99781ad3bc810669b89c315a6dc908b911666e656f1dc4b4ad3928ef402e",
+    "nativeSource": "7288053f23cff042d730a5d02f84c07de09a1aec",
+    "offlineRun": 47651584335,
+    "offlineArtifacts": [
+      15988945591,
+      15988772022
+    ]
+  },
+  "presets": [
+    {
+      "id": "dual-opposite-field-2x-emf",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--dual-opposite-field-2x-emf--initial.svg",
+      "nativeLate": "em-wireframe-rotation--dual-opposite-field-2x-emf--late.svg"
+    },
+    {
+      "id": "triangle-loop-linear-emf",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--triangle-loop-linear-emf--initial.svg",
+      "nativeLate": "em-wireframe-rotation--triangle-loop-linear-emf--late.svg"
+    },
+    {
+      "id": "rotating-rod-cutting",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--rotating-rod-cutting--initial.svg",
+      "nativeLate": "em-wireframe-rotation--rotating-rod-cutting--late.svg"
+    },
+    {
+      "id": "faraday-copper-disk",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--faraday-copper-disk--initial.svg",
+      "nativeLate": "em-wireframe-rotation--faraday-copper-disk--late.svg"
+    },
+    {
+      "id": "wireframe-offgrid-flux",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--wireframe-offgrid-flux--initial.svg",
+      "nativeLate": "em-wireframe-rotation--wireframe-offgrid-flux--late.svg"
+    },
+    {
+      "id": "disk-driven-power",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--disk-driven-power--initial.svg",
+      "nativeLate": "em-wireframe-rotation--disk-driven-power--late.svg"
+    },
+    {
+      "id": "disk-reverse-drive",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--disk-reverse-drive--initial.svg",
+      "nativeLate": "em-wireframe-rotation--disk-reverse-drive--late.svg"
+    },
+    {
+      "id": "circle-gradient-flux",
+      "A": "PASS",
+      "B": "PASS_CLOUD_RISK_SCOPE",
+      "C": "PASS",
+      "D": "PASS_REPRESENTATIVE_TIMELINE",
+      "E": "PASS_NATIVE_VECTOR",
+      "F": "PASS",
+      "G": "PASS_SOURCE_EQUIVALENT",
+      "nativeInitial": "em-wireframe-rotation--circle-gradient-flux--initial.svg",
+      "nativeLate": "em-wireframe-rotation--circle-gradient-flux--late.svg"
+    }
+  ],
+  "notClaimed": [
+    "Physical hardware/projector/printer, whole-release L3, arbitrary non-stock parameter combinations, E06 or other model strict signoff."
+  ]
+}
