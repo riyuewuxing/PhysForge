@@ -1,0 +1,42 @@
+{
+  "turn": 3,
+  "checkpoint": "incremental, not delivery",
+  "source": "9331bbb88e61d67e25ae06407978b8e7e8176610",
+  "strict_new": 0,
+  "parallel_chat01": "6344624b0a1f54f99cfa43086d27ac9a9fb26b9c",
+  "runs": [
+    {
+      "id": 47762914656,
+      "source": "8e3ee92637e5851d1bc1b9ba3316747854f60594",
+      "status": "success scoped; 24 rows, 110 actual screenshots, no flagged geometry/picker/scroll issues; original phone MHD axis covers quantitative readout, later correction required",
+      "artifact": 16035562284,
+      "zipSha256": "112389cd8109d89983b444e3cfe501f93b13ed2240a738f4432b5bacc58405b3",
+      "verifiedPng": 110
+    },
+    {
+      "id": 47763428418,
+      "source": "4462241f156f0477199f5a121e16f4f0821d991e",
+      "status": "in_progress observed",
+      "scope": "11 actual initial and late SVG/6x PNG; five C01 physical mesh cases across 6 risk viewports"
+    },
+    {
+      "id": 47763709295,
+      "source": "d27adbf752cb908b1ac60c47fd103f0fdbd9492c",
+      "status": "success scoped: 15 risk rows, 90 PNG, 57 actual projector handle ink observations, max world position error 7.359544693598175e-10 m; no external or page errors",
+      "artifact": 16035314121,
+      "zipSha256": "3bdd831c425fb8b3b8c6eccad982d7a6d660f957560b9219f3480a8235c43973",
+      "verifiedPng": 90
+    },
+    {
+      "id": 47764411790,
+      "source": "9331bbb88e61d67e25ae06407978b8e7e8176610",
+      "status": "in_progress observed",
+      "scope": "six S02 risk viewports actual axis and readout clearance, actual orbit gesture"
+    }
+  ],
+  "notes": [
+    "S03 Luna02 evidence inventory is archival only; integration receipt explicitly requires already isolated server. No positive runtime isolation; no mixed source accessed or run.",
+    "Original C01 compact projector before/after focusing shows corrected green launch and blue radius handle ink. Prior original matrix extracted; not every original signed.",
+    "S02 compact MHD projector Story formula panel scroll verified by actual wheel; on original the last expression is partly visible initially and full scroll is required. Do not claim all expressions simultaneously visible."
+  ]
+}

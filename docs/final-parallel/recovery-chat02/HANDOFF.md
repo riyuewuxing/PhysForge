@@ -1,3 +1,15 @@
+# Recovery Chat02 — actual Turn 3 incremental checkpoint
+
+- Product/source 9331bbb88e61d67e25ae06407978b8e7e8176610. Strict new 0/13; do not promote scoped passes automatically.
+- 8e3ee926: S02 direct 3D separate lanes for title, formula, controls; device-only camera ownership + measured apparatus fit; projector Story select and compact dock. 47762914656 scoped green, 110 verified PNG in artifact 16035562284. Original phone MHD showed axis widget covers readout; 9331bbb fixes this and makes axis orientation follow physical xyz mapped to scene (x,z,-y), enlarges 4K readout. 47764411790 running at observation.
+- 4462241: C01 actual mesh world projection telemetry and independent oracle, 11 real initial/late SVG and PNG downloads harness. 47763428418 running at observation.
+- d27adbf: C01 launch and field scale projector handle ink, no geometry or physical changes. 47763709295 successful, 90 PNG hashes verified, 57 real painted label colors, max world error 7.36e-10 m.
+- S03 HOLD: archived Luna receipt explicitly requires isolated server; none proved. No mixed code access/execution.
+- Parallel Chat01 last read-only 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c.
+- Next: retrieve two outstanding artifacts, investigate any red; review original visual and native print evidence, sign rows only if A–G fully met. See turn-03-receipt.json.
+
+---
+
 # Recovery Chat02 — actual Turn 2 verified checkpoint
 
 - Product/source 287738cb176bf932ba13de54f503b9f7cb58df73. Strict new **0/13**. C01 risk matrix capture + physical oracle and actual layer controls now scoped green, but original matrix manual review remains. S02 three sensors captured and verified; actual 3D auto framing/readout concerns and projector Story deck contrast still HOLD. Compact MHD Story formula area needs manual scroll/readability review. No automatic strict promotion.
