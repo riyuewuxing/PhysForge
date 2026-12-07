@@ -1216,16 +1216,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // Clear the actual 4K chrome with the full physical vector, not just its label.
         // The authored Story and manual view bypass this auto-fit block.
         for(const rect of b1BackgroundOcclusionsRef.current){
-          if(rect.top>vp.height*.65&&rect.right-rect.left>vp.width*.12)safe.bottom=Math.min(safe.bottom,rect.top-24);
+          if(rect.top>vp.height*.65&&rect.right-rect.left>vp.width*.12)safe.bottom=Math.min(safe.bottom,rect.top-48);
           else if(rect.left>vp.width*.65&&rect.bottom-rect.top>vp.height*.08)safe.right=Math.min(safe.right,rect.left-24);
           else if(rect.bottom<vp.height*.27&&rect.left<vp.width*.45)safe.top=Math.max(safe.top,rect.bottom+18);
         }
       }
       const key=useMeasuredUhd?JSON.stringify([b1FitKey(vp),Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]):b1FitKey(vp);
       const now=performance.now(),fresh=key!==b1FitKeyRef.current;
-      if(fresh||now-b1FitAtRef.current>=250){
+      // A full trail scan remains throttled. In UHD direct classroom, a cheap current
+      // particle/vector/field envelope must not wait 250ms to escape a real dock.
+      const b1State=drawState as BoundedMagneticState,b1Params=pm as BoundedMagneticParams;
+      const b1Layers=readDisplayedLayers();
+      const urgent=useMeasuredUhd&&!model.b1BoundsInViewport(model.b1FrameBounds(b1State,b1Params,b1Layers,false),vp,safe);
+      if(fresh||urgent||now-b1FitAtRef.current>=250){
         b1FitKeyRef.current=key;b1FitAtRef.current=now;
-        const bounds=model.b1FrameBounds(drawState as BoundedMagneticState,pm as BoundedMagneticParams,readDisplayedLayers());
+        const bounds=model.b1FrameBounds(b1State,b1Params,b1Layers);
         if(fresh||!model.b1BoundsInViewport(bounds,vp,safe)){
           const next=model.b1FitViewport(bounds,vp,safe);
           cameraRef.current=next;viewportRef.current=next;

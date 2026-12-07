@@ -88,7 +88,7 @@ const paramSchema: readonly ParamFieldSpec<BoundedMagneticParams>[] = [
     unit: 'm/s',
     min: 0,
     max: 6,
-    step: 0.2,
+    step: 0.01,
     defaultValue: 2.4
   },
   {
@@ -186,7 +186,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 0,
         "max": 6,
-        "step": 0.2,
+        "step": 0.01,
         "precision": 2
       },
       {
@@ -319,7 +319,7 @@ export function b1VelocityDisplay(track:ParticleTrack,p:BoundedMagneticParams,la
 /** Include only visible physical content, not the artificial display window
  * of an infinite field. Huge auxiliary circles are intentionally allowed to
  * extend beyond the view rather than shrinking all real particles to dots. */
-export function b1FrameBounds(s:BoundedMagneticState,p:BoundedMagneticParams,layers:ReadonlySet<string>):B1Bounds{
+export function b1FrameBounds(s:BoundedMagneticState,p:BoundedMagneticParams,layers:ReadonlySet<string>,includeTrail=true):B1Bounds{
   let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
   const add=(x:number,y:number)=>{if(Number.isFinite(x)&&Number.isFinite(y)){
     minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
@@ -331,7 +331,7 @@ export function b1FrameBounds(s:BoundedMagneticState,p:BoundedMagneticParams,lay
   }
   for(const tr of s.particles){
     const pos=tr.state.position;add(pos.x,pos.y);
-    if(layers.has('trajectory'))for(const pt of tr.trail)add(pt.x,pt.y);
+    if(includeTrail&&layers.has('trajectory'))for(const pt of tr.trail)add(pt.x,pt.y);
     if(layers.has('eventPins')){if(tr.entryPoint)add(tr.entryPoint.x,tr.entryPoint.y);if(tr.exitPoint)add(tr.exitPoint.x,tr.exitPoint.y);}
     const d=b1VelocityDisplay(tr,p,layers);
     if(layers.has('velocityVector')&&(tr.id===0||s.particles.length<=5)||d.decomposition)
@@ -391,7 +391,7 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     const handles = [
       {
         id: 'launch-velocity',
-        label: `v₀=${params.initialSpeed.toFixed(1)}m/s`,
+        label: `v₀=${params.initialSpeed.toFixed(2)}m/s`,
         position: { x: pos.x + vel.x * 0.35, y: pos.y + vel.y * 0.35 },
         origin: { x: pos.x, y: pos.y },
         handleKind: 'vector' as const,
@@ -810,12 +810,15 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     }
 
     // 4. 粒子主体、速度矢量与配速法分解
+    const paintedParticles = [];
     for (const track of state.particles) {
       const p = toScreen(track.state.position.x, track.state.position.y);
       ctx.save();
       ctx.fillStyle = trackColor(track);
       ctx.beginPath();
-      ctx.arc(p.sx, p.sy, track.id === 0 ? 7 : 5.5, 0, Math.PI * 2);
+      const radius=track.id === 0 ? 7 : 5.5;
+      ctx.arc(p.sx, p.sy, radius, 0, Math.PI * 2);
+      paintedParticles.push({id:track.id,world:{x:track.state.position.x,y:track.state.position.y},velocity:{x:track.state.velocity.x,y:track.state.velocity.y},screen:{x:p.sx,y:p.sy},radius,color:trackColor(track),inField:track.inField,entryTime:track.entryTime??null,exitTime:track.exitTime??null});
       ctx.fill();
       ctx.strokeStyle = paper?'#0f172a':'#ffffff';
       ctx.lineWidth = 1.5;
@@ -853,6 +856,8 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
         );
       }
     }
+
+    if('dataset' in ctx.canvas)ctx.canvas.dataset.b1RenderedParticles=JSON.stringify({t:state.t,particles:paintedParticles});
 
     // The host supplies measured actual chrome, not guessed screen fractions.
     // Use one shared lane for the legend and event callout exclusions.
