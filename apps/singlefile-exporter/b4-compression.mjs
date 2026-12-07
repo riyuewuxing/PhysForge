@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { gzipSync, gunzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync, constants as zlibConstants } from 'node:zlib';
 
 const require = createRequire(import.meta.url);
 const wasmHeader = Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]);
@@ -63,7 +63,16 @@ export function compressRapierInitializer(code) {
   }
   const [, , base64] = matches[0];
   const wasm = Buffer.from(base64, 'base64');
-  const compressed = gzipSync(wasm, { level: 9 });
+  // Keep the original gzip representation as the deterministic fallback.
+  // A larger zlib memory budget / filtered strategy can reduce the pinned
+  // WASM payload without changing a single executable byte or browser decoder.
+  const candidates = [gzipSync(wasm, { level: 9 })];
+  for (const memLevel of [7, 8, 9]) {
+    for (const strategy of [zlibConstants.Z_DEFAULT_STRATEGY, zlibConstants.Z_FILTERED]) {
+      candidates.push(gzipSync(wasm, { level: 9, memLevel, strategy }));
+    }
+  }
+  const compressed = candidates.reduce((best, next) => next.length < best.length ? next : best);
   if (!wasm.subarray(0, 8).equals(wasmHeader) ||
       wasm.toString('base64') !== base64 ||
       !gunzipSync(compressed).equals(wasm)) {
