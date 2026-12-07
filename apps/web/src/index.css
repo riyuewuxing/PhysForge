@@ -1553,7 +1553,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
   #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="stse-em-devices-suite"]:has([data-testid="fullscreen-formula"] [data-formula-id="cyclotron-energy"]) [data-testid="fullscreen-formula"][data-layout="overlay"] {
     width:min(184px, 46vw);
   }
-  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="stse-em-devices-suite"]:has([data-testid="fullscreen-formula"] [data-formula-id="cyclotron-energy"]) [data-testid="fullscreen-title"] {
+  #root [data-testid="app-shell"][data-app-mode="stage"][data-model-id="stse-em-devices-suite"]:has([data-testid="fullscreen-formula"][data-layout="overlay"] [data-formula-id="cyclotron-energy"]) [data-testid="fullscreen-title"] {
     max-width:calc(100% - min(184px, 46vw) - 108px) !important;
   }
 }
