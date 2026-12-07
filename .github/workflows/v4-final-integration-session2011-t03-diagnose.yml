@@ -1,0 +1,185 @@
+name: PhysForge V4 B4 size diagnosis and offline physical edge gates
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-session2011-t03-diagnose.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  b4-diagnosis:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);assert.equal(visual.files['apps/web/src/App.tsx'],'e9778b33a40d33dbcc11cb9e7e851ef56472fc63');visual.files['apps/web/src/App.tsx']='df60a1762b290255af47c78960351849a274ed2a';assert.equal(visual.files['apps/web/src/components/SimulationStage.tsx'],'493574c92ce697da1b94a72870a99e1c5be4ee1b');visual.files['apps/web/src/components/SimulationStage.tsx']='3e0e69b89ce9b50f80ae8744ad6742b115d2a861';
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Measure raw B4 output without bypassing actual size gate
+        run: |
+          mkdir -p artifacts/b4-diagnosis
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {spawnSync} from 'node:child_process';
+          import {finalizeB4Html} from './apps/singlefile-exporter/b4-compression.mjs';
+          const p=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model','builder-mechanics-lab','--preset','elastic-equal-mass','--out','artifacts/b4-diagnosis/valid.html'],{encoding:'utf8',maxBuffer:20*1024*1024});
+          fs.writeFileSync('artifacts/b4-diagnosis/build.log',p.stdout+p.stderr);
+          const result={source:process.env.GITHUB_SHA,product:'9e9a5532163c12d61942407f549e81013b8937a1',exit:p.status};
+          if(p.status===0){result.actualBytes=fs.statSync('artifacts/b4-diagnosis/valid.html').size;result.status='PASS_SIZE';}
+          else {
+            assert.match(p.stderr,/B4 raw standalone HTML must be <2,500,000 bytes/);
+            const raw=fs.readFileSync('apps/singlefile-exporter/.tmp-build/mech-free-sandbox/index.html','utf8'),reduced=finalizeB4Html(raw);
+            const sizes=s=>[...s.matchAll(/<(script|style)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g)].map(m=>({kind:m[1],bytes:Buffer.byteLength(m[2]),fontDataBytes:[...m[2].matchAll(/data:font\/[a-z0-9]+;base64,([A-Za-z0-9+/=]+)/g)].reduce((a,x)=>a+x[1].length,0)}));
+            Object.assign(result,{status:'SIZE_RED_DIAGNOSED',raw:Buffer.byteLength(raw),reduced:Buffer.byteLength(reduced),components:sizes(reduced),hanFont:fs.statSync('apps/singlefile-exporter/typography/b4-standalone-han.woff2').size,notice:fs.statSync('apps/singlefile-exporter/typography/b4-standalone-han.OFL.txt').size});
+          }
+          fs.writeFileSync('artifacts/b4-diagnosis/report.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: session2011-t03-b4-diagnosis
+          path: artifacts/b4-diagnosis/
+          if-no-files-found: error
+          retention-days: 14
+  physical-exceptions:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);assert.equal(visual.files['apps/web/src/App.tsx'],'e9778b33a40d33dbcc11cb9e7e851ef56472fc63');visual.files['apps/web/src/App.tsx']='df60a1762b290255af47c78960351849a274ed2a';assert.equal(visual.files['apps/web/src/components/SimulationStage.tsx'],'493574c92ce697da1b94a72870a99e1c5be4ee1b');visual.files['apps/web/src/components/SimulationStage.tsx']='3e0e69b89ce9b50f80ae8744ad6742b115d2a861';
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: session2011-t03-offline-5
+          repository: riyuewuxing/PhysForge
+          run-id: 47827585483
+          github-token: ${{ github.token }}
+          path: artifacts/prior-offline
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify physical termination of original offline bundle
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check docs/final-parallel/integration/session2011-t03-exceptions.mjs
+          node docs/final-parallel/integration/session2011-t03-exceptions.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: session2011-t03-physical-exceptions
+          path: artifacts/edge-exceptions/
+          if-no-files-found: error
+          retention-days: 14
