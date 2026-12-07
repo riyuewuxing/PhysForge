@@ -1,0 +1,135 @@
+{
+  "session": "integration-20261207-2011",
+  "turn": 1,
+  "product": "a4c50072e01b2454474adc9a37137a7b09939e4b",
+  "scope": "42 safe model / 256 preset isolated runtime fixture, not formal strict",
+  "viewportReceipt": "session2011-t01-viewport-receipt.json",
+  "minkowski": {
+    "failedRun": 47818418805,
+    "failedArtifact": {
+      "id": 16059665752,
+      "sha256": "bba20f12f4ca468a09a600e9d12fc53b5f83e94f8b7c7eb7c6c0e59bfa7193b2"
+    },
+    "failure": "harness selector .katex-display matched no inline rows; actual touch movement observed; no product red inferred",
+    "source": "1c3fc90f237f98ce7f625d714b912e4de757ad6a",
+    "run": 47819041815,
+    "artifact": {
+      "id": 16059408562,
+      "sha256": "69940d61703874681289974652f95f5e17d917be60eb660bc36ff020f9dec115"
+    },
+    "zipCRC": true,
+    "memberHashes": 12,
+    "scenarios": 4,
+    "pass": 4,
+    "checks": 56,
+    "rows": 32,
+    "phoneEmulated": [
+      [
+        390,
+        844
+      ],
+      [
+        430,
+        932
+      ]
+    ],
+    "themes": [
+      "chalkboard",
+      "projector"
+    ],
+    "touch": "Actual CDP touch gesture, scroll change 267 or 244px; final cτ_stay=10,cτ_trip=8 visible and hit; exits story.",
+    "errors": 0,
+    "externalRequests": 0,
+    "realHardware": false
+  },
+  "allPresets": {
+    "source": "b5f22e5f7c4728de26eb2449c666bc20f17d3a42",
+    "run": 47819184370,
+    "jobsPassed": 4,
+    "models": 42,
+    "uniquePresets": 256,
+    "viewport": [
+      1024,
+      571
+    ],
+    "modes": [
+      "studio",
+      "stage"
+    ],
+    "captures": 512,
+    "verifiedPngSHA": 512,
+    "zipCRC": true,
+    "stepClicks": 213,
+    "stepUnavailable": 43,
+    "errors": 0,
+    "externalRequests": 0,
+    "status": "CAPTURED_NOT_SIGNED",
+    "visualReview": "Representative/contact-sheet review, not individual strict visual signoff",
+    "artifacts": [
+      {
+        "shard": 0,
+        "id": 16059327436,
+        "rows": 63,
+        "png": 126,
+        "sha256": "0bafcf2e060745207c2d4795e8b20cf934005bd189b1c448a8847492f5072d44"
+      },
+      {
+        "shard": 1,
+        "id": 16059911100,
+        "rows": 63,
+        "png": 126,
+        "sha256": "f272930215f05a827ac9c274355a7552bf794ba7ce3afacd0cddc86138799099"
+      },
+      {
+        "shard": 2,
+        "id": 16058888358,
+        "rows": 65,
+        "png": 130,
+        "sha256": "8c3895a8c7941b21812bed153b47d2901450d31ece4169dfd415ada304274d94"
+      },
+      {
+        "shard": 3,
+        "id": 16059262732,
+        "rows": 65,
+        "png": 130,
+        "sha256": "f8023f1ff61cf0d90c577f57554c1e2a5993e680c3b1d591190463979fe7c5a2"
+      }
+    ]
+  },
+  "portraitFirstAttempt": {
+    "product": "351a4296b1992ba7ae59c65f930bfcc85dfc71ca",
+    "source": "f06c50be26a1eeb8dfc199419da884df1b55f9a4",
+    "run": 47819726115,
+    "pass": 3,
+    "fail": 46,
+    "rows": 49,
+    "geometryFailure": "45 portrait cases canvas bottom extends 0.109–1px past formula top; retain strict zero overlap",
+    "harnessFailure": "12 E04 rows timeout or detached because lazy formula DOM replaces fallback. Inspect .pf-live-formula-markup as well as .pf-katex-row; stabilize count",
+    "artifacts": [
+      {
+        "id": 16060156435,
+        "sha256": "f4d6e090225738e32920ad76629996030d94993ec6400afeebd453dbb4da4122"
+      },
+      {
+        "id": 16058634398,
+        "sha256": "b100e7d4b409a8eb803eea615e7a1324acc38292c0a667ffcbb0ab6cdc0fb01d"
+      }
+    ],
+    "zipCRC": true
+  },
+  "portraitRetry": {
+    "product": "5251dd8fbc8840b999c56de955045c90457b092f",
+    "source": "662f8d2ade63394c1400235e28fdbb1d8f2b390e",
+    "appBlob": "df60a1762b290255af47c78960351849a274ed2a",
+    "status": "PENDING_ACTUAL_RESULT",
+    "change": "only portrait direct E04+B2: dock formula and reserve 4px top spacing; landscape and story predicates false. No physics edits."
+  },
+  "formalStrict": 176,
+  "evidenceCandidates": 256,
+  "holdIsolation": 2,
+  "fullL3": "NOT_RUN",
+  "gold": "NOT_SIGNED",
+  "vault": "NOT_RUN",
+  "deviceGPU": "NOT_RUN",
+  "BYOK": "NOT_RUN"
+}
