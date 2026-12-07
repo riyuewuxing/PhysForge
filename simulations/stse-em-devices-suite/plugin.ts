@@ -487,7 +487,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     for (const cue of diagram.cues) {
       const hallDrift=cue.id==='hall-carrier-drift';
       primitives.push({kind:'arrow',x1:cue.x,y1:cue.y,x2:cue.x+cue.dx,y2:cue.y+cue.dy,...(hallDrift?{}:{label:cue.label})});
-      if(hallDrift)primitives.push({kind:'text',x:-.25,y:-.18,text:cue.label,align:'middle',svgFontSize:16});
+      if(hallDrift)primitives.push({kind:'text',x:-.10,y:-.18,text:cue.label,align:'middle',svgFontSize:16});
     }
     for (const label of diagram.labels) {
       if(label.text==='RF'&&state.cyclotron&&Math.abs(state.cyclotron.rfVoltageV)>1e-6)continue;
