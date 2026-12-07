@@ -1,3 +1,19 @@
+# Recovery Chat02 — actual Turn 2 incremental checkpoint
+
+- User corrected session-cluster numbering: actual Turn 2. Strict **0/13** at this checkpoint; no final integration. Original 22/41 historical signatures retained.
+- Latest source 340786e091d5b874c1fc3d73dc3b523d1abae06a; latest product change 063cfe1cc191a717b96ca27680d295a1092abe9f. Public GitHub-hosted Actions only, no excluded S03 model accessed/executed.
+- 47755795642: S02 exact stock DOM 6/6, C01 and S02 true offline 22/22, 52/52 unit; C01 real 3D return successful, pan test clicked covered parameter panel.
+- 47756224847: 21/21 tests, 5/6 native pairs; eight actual geometry/event routes passed, including 829 classic gaps, 203 relativistic gaps, 11 low-energy gaps; Hall print clash identified.
+- 47756455291: five actual launch drags +.47 m/s and reset, three pure-B actual view/camera/event routes, actual three Story beats; remaining range/layer harness issue retained.
+- 47757074538: exact product source green scoped, 19 real sensor frames, three independent sensor formula/geometry/control routes, Hall native pair, 12 offline with 6 real B perturbations, 138 dual-theme risk captures. Original visual and applicable 3D camera review remains. Do not sign solely on automated glyph gates.
+- 47757347294 in progress at checkpoint: C01 remaining 5 viewport matrix and range/layer state test. Retrieve artifact and inspect reds before next product change.
+- Parallel Chat01 read-only fac9a66a6d56be646f1a749636e1d6ca070b0c74. Six strict rows reported by its own handoff; do not change its branch.
+- Next: review sensor originals and check stock 3D geometry/readout; close rows only if A–G satisfied. Finish C01 risk/interaction closure. S03 isolation remains HOLD. Exact active time not sampled.
+
+See turn-02-receipt.json and qualification.tsv.
+
+---
+
 # Recovery Chat02 — actual Turn 1 incremental checkpoint
 
 - Source: bae8c1bb809e7f2a5f9217fb3a97e539287cefe0. Branch created from 45094922fad6835d3fa49b5b915e5a121c963d5c; Dot observed 6e83024f05edb2f4268efd67fae49ce3709223a0. Public repository verified.

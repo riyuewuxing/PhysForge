@@ -11,3 +11,12 @@ Run 47750556314 artifact 16028894832, c01-interactions/report.json: halfspace-ro
 Same run, crossed-eb-cycloid projector classroom late v label intersects fullscreen formula. New run 47751076572 no glyph flags at sampled late states; verify different times/viewport, not automatically closed.
 ## T1-S02-01 — suspect parameter lattice mismatch
 Source inspection: speed min100 step500 not representing 200000/100000/1200; charge/mass decimal precision and hall density lattice. Need actual DOM evidence; no product conclusion yet.
+
+## T2-S02-01 — exact stock slider values
+0cb7786: speed step 100, Hall density step 1e22, physical q/m range step any + scientific display in S02 only. Real stock DOM 6/6, offline 12/12 in 47755795642; no physical constants rounded to coarse grid.
+## T2-C01-01 — actual return and hit target
+3D intentionally preserved on workbench return; actual 2D toggle verified. Pan target x=.88 covered by panel (47755795642). Hide panel and verify real target before drag; 47756455291 camera/pan passed, later range click remained red. Residual range keyboard/layer actual raster restoration run 47757347294 pending.
+## T2-S02-02 — print glyph vs hardware and duplicate RF
+f5658a0 fixes terminal signs crossing lower plate/conductors, removes duplicate RF, separates Hall drift label. 47756224847 Hall label collided with E_H; 063cfe1 moved drift x=-.10, actual native Hall pair green in 47757074538. Other five native pairs green at prior source; only Hall label position changed.
+## T2-S02-03 — applicable 3D visual review
+Prior 3D geometry/event script green, but manually oriented sensor screenshots have base/readout near dock. Do not infer strict visual pass; inspect stock auto camera and actual readout clearance independently.

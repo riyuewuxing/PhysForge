@@ -1,0 +1,52 @@
+{
+  "turn": 2,
+  "scope": "13 assigned only",
+  "strict_new": 0,
+  "source": "340786e091d5b874c1fc3d73dc3b523d1abae06a",
+  "latest_product": "063cfe1cc191a717b96ca27680d295a1092abe9f",
+  "parallel_chat01": "fac9a66a6d56be646f1a749636e1d6ca070b0c74",
+  "runs": [
+    {
+      "id": 47755795642,
+      "source": "0cb7786e0ec13e73b7147142a2068449b7c188e7",
+      "status": "failure overall; 52/52 unit, 6 exact S02 stock DOM, 22 file offline, C01 actual return green; pan click covered",
+      "artifact": 16032525093,
+      "sha256": "eb5f0a5e78273a212e9176d15a952d8dcf6b158719183b39cc2b5b9e6378b77a",
+      "verified_members": 67
+    },
+    {
+      "id": 47756224847,
+      "source": "f5658a031d0698a3152d968b6d69a54d780af995",
+      "status": "failure overall: Hall native clash; 21/21 unit, 5/6 native, 8 real geometry/event rows green",
+      "artifact": 16031664484,
+      "sha256": "6832132c691f13e844a011eb6406bda27f4c0ff0d4a6d3aac342466c3dfe5589",
+      "verified_members": 63
+    },
+    {
+      "id": 47756455291,
+      "source": "743c0f669d6b1d0973722b07b90e079745999872",
+      "status": "failure overall: residual panel range harness; five direct drags, camera/Story/physical event scoped green",
+      "artifact": 16032532421,
+      "sha256": "8660aed442ad9c7837d8349d2a6a76bfdd34a6983a4a1f1776746edffe6859e6",
+      "verified_members": 39
+    },
+    {
+      "id": 47757074538,
+      "source": "063cfe1cc191a717b96ca27680d295a1092abe9f",
+      "status": "success scoped: 3 sensors, 19 actual frames, native Hall pair, 12 offline incl 6 B changes, 138 risk screenshots; visual signoff pending",
+      "artifact": 16032607096,
+      "sha256": "8d16184e224b4d5f7220cd19e2a3c187b27a49d3c50d28263f46153efa4a1bee"
+    },
+    {
+      "id": 47757347294,
+      "source": "340786e091d5b874c1fc3d73dc3b523d1abae06a",
+      "status": "in_progress observed; residual C01 layers and 5 non-UHD risk viewports"
+    }
+  ],
+  "notes": [
+    "No strict signature from scoped CI.",
+    "No mixed S03 access/execution; isolation HOLD.",
+    "S02 earlier manually oriented 3D captures show base/readout near dock; investigate stock camera and original image before signature.",
+    "No exact active wall time measured."
+  ]
+}
