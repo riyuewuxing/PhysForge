@@ -1631,3 +1631,8 @@ input[type="range"].pf-slider::-moz-range-thumb {
 [data-theme="projector"] [data-testid="app-shell"][data-model-id="builder-composite-em-field"] [data-testid="presentation-stage-area"]:has([data-testid="b1-field-caption"]) > [data-testid="fullscreen-title"]:not(.absolute) > div:nth-child(2) {
   color: var(--pf-text-muted);
 }
+
+/* Workbench formula reflow: preserve inspector geometry and readable type. */
+#root [data-testid="right-control-panel"] .pf-right-formula .katex { white-space: normal; }
+#root [data-testid="right-control-panel"] .pf-katex-row { padding-bottom: 7px; }
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) { #root [data-testid="right-control-panel"] [data-testid="formula-card"] { margin-inline: calc(-6 * var(--pf-ref-unit)); padding-inline: calc(5 * var(--pf-ref-unit)); } }

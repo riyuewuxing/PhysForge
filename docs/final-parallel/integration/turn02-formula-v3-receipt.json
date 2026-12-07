@@ -1,0 +1,35 @@
+{
+  "probeSource": "13f5dcb70f5754ec18b94512a8e3d4ce595b9369",
+  "run": 47808502518,
+  "scope": "fixture-only predecessor to actual product",
+  "keys": 256,
+  "passed": 256,
+  "failed": 0,
+  "formulaRows": 2552,
+  "sourceStringChanges": 0,
+  "normalizedTokenMismatches": 0,
+  "fontUnder12_5": 0,
+  "samplePresets": 10,
+  "sampleReachableRows": 70,
+  "artifacts": [
+    {
+      "id": 16055012004,
+      "sha256": "21ee4ebe88844f0d7d280ba0f191626968770a0487812561d3787e5c4d7f8c28"
+    },
+    {
+      "id": 16054536797,
+      "sha256": "21faf9e40fde0c1adf9e6820b6d0cf4283c72515d68c32ce84d513640a7718a5"
+    },
+    {
+      "id": 16054688120,
+      "sha256": "acae824999b8cbf9a7f655c00a0ef8587ea830417b5f45ea14c6e68c43f85b7a"
+    },
+    {
+      "id": 16053329647,
+      "sha256": "5b073fda961bb35fa1ba48d9deff08f085b0c98841da5a47f33b551f46c70109"
+    }
+  ],
+  "archiveCrcAndSha256": "PASS",
+  "visual": "fixed-rod and zero-field original bottom screenshots inspected; no all-model visual/gold signature",
+  "decision": "land exact v3 helper and workbench opt-in; rename helper only, CSS comment only; actual product gate required"
+}

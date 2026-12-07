@@ -1,6 +1,7 @@
 import React, { useMemo, useRef } from 'react';
 import { useReferenceFormulaFit } from './useReferenceFormulaFit.js';
 import katex from 'katex';
+import { compactFormulaLines } from './compactFormulaLayout.js';
 import type { FormulaDisplayItem } from '@physforge/sim-sdk';
 
 interface KatexFormulaCardProps {
@@ -8,6 +9,7 @@ interface KatexFormulaCardProps {
   compact?: boolean;
   showSubstituted?: boolean;
   highlightedId?: string;
+  compactReflow?: boolean;
 }
 
 function renderLatex(latex: string): string {
@@ -44,7 +46,8 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
   items,
   compact = false,
   showSubstituted = true,
-  highlightedId
+  highlightedId,
+  compactReflow = false
 }) => {
   const card = useRef<HTMLDivElement>(null);
   useReferenceFormulaFit(card);
@@ -52,10 +55,10 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
     () =>
       items.map((item) => ({
         ...item,
-        baseHtml: renderLatex(item.latex),
-        subHtml: item.substitutedLatex ? renderLatex(item.substitutedLatex) : null
+        baseHtml: (compactReflow ? compactFormulaLines(item.latex) : [item.latex]).map(renderLatex),
+        subHtml: item.substitutedLatex ? (compactReflow ? compactFormulaLines(item.substitutedLatex) : [item.substitutedLatex]).map(renderLatex) : null
       })),
-    [items]
+    [items, compactReflow]
   );
 
   if (rendered.length === 0) return null;
@@ -72,19 +75,19 @@ export const KatexFormulaCard: React.FC<KatexFormulaCardProps> = ({
       }}
     >
       {rendered.map((item) => (
-        <div key={item.id} data-formula-id={item.id} data-highlighted={highlightedId === item.id ? "true" : undefined}
+        <div key={item.id} data-formula-id={item.id} data-source-latex={compactReflow ? item.latex : undefined} data-source-substituted-latex={compactReflow ? item.substitutedLatex : undefined} data-highlighted={highlightedId === item.id ? "true" : undefined}
           className={`space-y-1 ${highlightedId === item.id ? 'rounded-lg ring-2 ring-amber-300 bg-amber-400/10' : ''}`}>
           {!compact && <div className="text-xs" style={{ color: 'var(--pf-text-muted)' }}>{item.label}</div>}
-          <div
+          {item.baseHtml.map((html, i) => <div key={i}
             className={`pf-katex-row overflow-x-auto ${compact ? 'pf-right-formula text-slate-100' : 'text-sm'}`}
-            dangerouslySetInnerHTML={{ __html: item.baseHtml }}
-          />
-          {showSubstituted && item.subHtml && (
-            <div
+            dangerouslySetInnerHTML={{ __html: html }}
+          />)}
+          {showSubstituted && item.subHtml && item.subHtml.map((html,i) => (
+            <div key={i}
               className="pf-katex-row overflow-x-auto text-[11px] text-emerald-400/95"
-              dangerouslySetInnerHTML={{ __html: item.subHtml }}
+              dangerouslySetInnerHTML={{ __html: html }}
             />
-          )}
+          ))}
         </div>
       ))}
     </div>
