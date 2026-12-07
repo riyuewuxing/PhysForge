@@ -123,6 +123,22 @@ async function exportSvg(page,ctx,row,tag){
  const structure=await v.evaluate(()=>{const s=document.querySelector('svg'),b=s.getBoundingClientRect();return {width:b.width,height:b.height,elements:[...s.querySelectorAll('text,path,line,polyline,polygon,circle,rect')].filter(e=>!e.closest('defs')).map(e=>{const q=e.getBBox();return {tag:e.localName,text:e.textContent,attrs:Object.fromEntries([...e.attributes].map(a=>[a.name,a.value])),b:{left:q.x,top:q.y,right:q.x+q.width,bottom:q.y+q.height}};})};});assert.ok(structure.elements.length>0&&structure.width>0&&structure.height>0);
  await v.setViewportSize({width:Math.ceil(structure.width),height:Math.ceil(structure.height)});const name=prefix+'-native.png',buf=await v.screenshot({path:path.join(out,name)});row.files.push({name,sha256:hash(buf)});const issues=[],texts=structure.elements.filter(e=>e.tag==='text');for(const t of texts){if(t.b.left<0||t.b.top<0||t.b.right>structure.width||t.b.bottom>structure.height)issues.push({type:'text-clip',t});if(Number(t.attrs['font-size'])<16)issues.push({type:'small-print-text',t});}for(let i=0;i<texts.length;i++)for(let j=i+1;j<texts.length;j++){
  const a=texts[i],b=texts[j];if(overlap(a.b,b.b))issues.push({type:'native-glyph-pair',a:a.text,b:b.text});
+ }
+ if(group==='c01'){
+   // The original half-space diagram passed text/text checks while v touched
+   // a magnetic glyph. Test the actual downloaded SVG, not predicted labels.
+   const marks=structure.elements.filter(e=>e.tag==='circle'&&Number(e.attrs.r)===6.5&&Number(e.attrs['stroke-width'])===1.2);
+   const vectorText=texts.filter(e=>e.text==='v'||e.text==='E');
+   const arrowLines=structure.elements.filter(e=>e.tag==='line'&&e.attrs['marker-end']);
+   const trails=structure.elements.filter(e=>e.tag==='polyline');
+   const distance=(x,y,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,d2=dx*dx+dy*dy,t=d2?Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/d2)):0;return Math.hypot(x-x1-t*dx,y-y1-t*dy);};
+   if(!marks.length)issues.push({type:'missing-native-field-symbols'});
+   for(const m of marks){
+     const x=Number(m.attrs.cx),y=Number(m.attrs.cy),r=Number(m.attrs.r)+2;
+     for(const t of vectorText){const b=t.b;if(b.left<x+r&&b.right>x-r&&b.top<y+r&&b.bottom>y-r)issues.push({type:'native-field-symbol-vector-label',mark:m.attrs,label:t.text,bounds:b});}
+     for(const l of arrowLines){const a=l.attrs;if(distance(x,y,Number(a.x1),Number(a.y1),Number(a.x2),Number(a.y2))<r+1)issues.push({type:'native-field-symbol-arrow',mark:m.attrs,line:a});}
+     for(const line of trails){const pts=line.attrs.points.trim().split(/\s+/).map(p=>p.split(',').map(Number));if(pts.some((p,i)=>i>0&&distance(x,y,...pts[i-1],...p)<r+1))issues.push({type:'native-field-symbol-trajectory',mark:m.attrs});}
+   }
  }assert.equal(px.width,Math.round(structure.width*6));assert.equal(px.height,Math.round(structure.height*6));row.exports.push({tag,structure,issues,print600:px});
  }finally{await v.close();await page.getByTestId('btn-close-export-studio').click();}
 }
