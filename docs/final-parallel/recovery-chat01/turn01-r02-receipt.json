@@ -1,0 +1,71 @@
+{
+  "turn": 1,
+  "source": "0a35399804b18427c508679cb91dee91bee2e21c",
+  "run": 47751395611,
+  "scope": "isolated P04 story-only; 6 sizes × 2 themes × 6 presets",
+  "result": "8 jobs success, one r03 compact failure",
+  "r02": {
+    "allStoryJobs": "PASS_CAPTURE_PENDING_VISUAL",
+    "artifacts": {
+      "compact": 16029798788,
+      "uhd": 16030049528,
+      "phone": 16029749040
+    }
+  },
+  "r03": {
+    "wide": "PASS_CAPTURE_PENDING_VISUAL",
+    "uhd": 16029189426,
+    "phone": 16030650690,
+    "compact": 16029433596,
+    "remaining": "Minkowski both themes actual glyph pair: interval error vs lightcone footer; original chalkboard PNG visually inspected"
+  },
+  "strictNew": 0,
+  "physicsReuse": {
+    "historicalBuild": "e9fdce528c1aebd1e801fb43bc7727d615cbed01",
+    "physicsCoreSrcTree": "990cb1e7272e76d5a4753fed8d373599b8a139f3",
+    "sameCurrent": true,
+    "historicalArtifactPhotos": "18/18 SHA256 match",
+    "doublePendulum": {
+      "samples": 302,
+      "mainDriftMax": 1.6504236526190876e-9,
+      "shadowDriftMax": 1.32809983721067e-9,
+      "poincareCount": 13,
+      "rootResidualMax": 2.9168945480241397e-8,
+      "bracketWidthMax": 7.947285970153276e-9
+    },
+    "normalModes": {
+      "samples": 48,
+      "beatPeriod": 3.6782407461071136,
+      "maxAnalyticDisplacementError": 0.0000052934347542221705
+    },
+    "coriolis": {
+      "samples": 67,
+      "maxAnalyticPositionError": 5.589094757455172e-13,
+      "maxVelocityError": 7.265535968518001e-13
+    },
+    "tdse": {
+      "single": {
+        "samples": 109,
+        "normDriftMax": 1.5216716775512396e-12,
+        "regionClosure": 1.3322676295501878e-15,
+        "energyDrift": 3.0198066269804258e-12
+      },
+      "double": {
+        "samples": 109,
+        "normDriftMax": 1.4714895968381825e-12,
+        "regionClosure": 1.5543122344752192e-15,
+        "energyDrift": 2.9318769634301134e-12
+      },
+      "doubleK26": {
+        "samples": 92,
+        "normDriftMax": 1.1812772982011666e-12,
+        "regionClosure": 1.7763568394002505e-15,
+        "energyDrift": 3.927080882704104e-12
+      }
+    },
+    "lorentz": {
+      "cases": 3,
+      "maxIntervalError": 2.842170943040401e-14
+    }
+  }
+}

@@ -7,3 +7,6 @@
 
 ## Recovery Turn 1 — stock landscape Story
 - b56b788259b924d474914ce60d6a7413c738ad17 / run 47750714507: four desktop/UHD group jobs red; phone/native/control/offline green. See turn01-r01-receipt.json. Measured-lane override previously portrait-only; extend exact stock reset-pause deck guard to all positive viewport sizes. No physics change. Story-only follow-up preserves original full matrix; rerun every size/theme (including unchanged phone). Strict HOLD until original reviews and remaining gates close.
+
+## Recovery Turn 1 — R02 residual Minkowski compact
+- 0a35399804b18427c508679cb91dee91bee2e21c / run 47751395611: 8 jobs success, r03 compact only fails two theme copies of Minkowski footer glyph pair. Actual original checked. Correct nonportrait footer y from -2.53 to -2.61 and extend bottom bounds -2.66 to -2.74. No physical coordinates altered. R03 Minkowski full size/mode matrix + native and R03 offline follow-up; other five preserve R01/R02 evidence subject to manual original review.

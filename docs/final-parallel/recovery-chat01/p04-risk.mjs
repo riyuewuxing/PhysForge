@@ -14,7 +14,7 @@ assert.ok(group!=='c01'||mode!=='phone','C01 authored beats use the independent 
 const storyOnly=process.argv[4]==='story-only';
 assert.ok(!storyOnly||!native);
 const targetId=storyOnly?undefined:process.argv[4];
-assert.ok(!targetId,'no narrowed case in recovery fixture');
+assert.ok(!targetId||(group==='r03'&&targetId==='minkowski-lorentz-twins'),'only affected Minkowski preset may be narrowed');
 const out='artifacts/chat02-session02-p04-phone-'+group+(mode==='phone'?'':'-'+mode);
 const groups={
  c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
@@ -172,7 +172,7 @@ try{
   }catch(e){row.errors.push(String(e.stack??e));await snap(page,row,'HOLD').catch(()=>{});}finally{await ctx.close();save();}
  }
  }
- assert.equal(report.rows.length,3,'exact three P04 presets per group');
+ assert.equal(report.rows.length,targetId?1:3,'exact intended preset count');
  for(const row of report.rows){if(!row.errors.length){if(native){assert.equal(row.exports.length,row.id==='minkowski-lorentz-twins'?1:2,'native matrix incomplete');}else assert.equal(row.captures.length,storyOnly?2:6,'both themes × required presentation modes');}}
  report.status=report.rows.some(r=>r.errors.length||r.captures.some(c=>c.issues.length))||report.errors.length||report.external.length?'HOLD_CAPTURE_FAILURE':'CAPTURED_REVIEW_PENDING';
  assert.equal(report.status,'CAPTURED_REVIEW_PENDING');

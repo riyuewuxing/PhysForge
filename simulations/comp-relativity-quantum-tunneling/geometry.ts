@@ -17,7 +17,7 @@ export function relativityBounds(p:Params,v?:Pick<Viewport,'width'>):DiagramIR['
       ?{minX:-5.4,minY:-7.20,maxX:5.4,maxY:4.85}
       :{minX:-5.18,minY:-13.38,maxX:.98,maxY:4.25};
   }
-  return p.mode==='tdse-tunneling'?{minX:-4.4,minY:-2.65,maxX:4.1,maxY:2.66}:{minX:-4.55,minY:-2.66,maxX:4.55,maxY:2.66};
+  return p.mode==='tdse-tunneling'?{minX:-4.4,minY:-2.65,maxX:4.1,maxY:2.66}:{minX:-4.55,minY:-2.74,maxX:4.55,maxY:2.66};
 }
 export function relativityViewBounds(p:Params,v:Viewport){
   const b=relativityBounds(p,v),m=createWorldMapper(v),a=m.toScreen(b.minX,b.maxY),z=m.toScreen(b.maxX,b.minY);
@@ -150,7 +150,7 @@ export function relativityItems(s:State,p:Params,v?:Viewport):RelativityItem[]{
     dot(O,.028,'ink');dot(sx(E.x,E.y),.055,'green');text(X0+E.x*SR_SCALE-.10,E.y*SR_SCALE+.11,'E','green','end');
     text(X0,compact?-2.35:-2.17,'E=('+fmt(T.x)+', '+fmt(T.y)+')  →  E′=('+fmt(lor.xPrime)+', '+fmt(lor.ctPrime)+')','ink');
     text(X0,compact?-3.10:-2.36,causal+' · s²='+fmt(s2)+' · 跨系误差 '+lor.err.toExponential(2),'green');
-    text(X0,compact?-3.85:-2.53,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
+    text(X0,compact?-3.85:-2.61,clipped?'部分 S′ 投影超出显示窗，数值仍为精确变换':'光锥斜率 ±1 · 虚线为等坐标投影/不变曲线','muted');
     // Proper-time comparison on an explicitly joined two-leg path, c=1 units.
     const C=compact?X0:2.44,B=compact?-9.70:-1.47,tx=(x:number,ct:number)=>pt(C+SR_SCALE*x,B+SR_SCALE*ct);
     arrow(tx(-5.8,0),tx(5.8,0),'muted');arrow(tx(0,0),tx(0,11.3),'muted');

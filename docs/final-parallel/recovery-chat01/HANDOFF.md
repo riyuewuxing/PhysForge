@@ -8,3 +8,6 @@ Next: exact candidate public isolated P04 risk originals, native and file replay
 
 ### Turn 1 increment — R01 red and targeted R02
 - Candidate b56b788259b924d474914ce60d6a7413c738ad17 / public run 47750714507: build + eight review jobs green; desktop/UHD red on stock Story. Actual compact TDSE/double pendulum originals reviewed. Red receipt persisted. Scope of follow-up: exact stock Story camera fit on all viewport sizes; no model or non-Story changes; six-size dual-theme targeted Story rerun. Strict 0/6.
+
+### Turn 1 increment — R02 and R03
+- R02 exact product 0a35399804b18427c508679cb91dee91bee2e21c / run 47751395611: only Minkowski compact footer pair remains. Other five automatic Story matrices pass. Historical event raw samples independently recalculated, exact physics-core tree match; see turn01-r02-receipt.json. Original review still pending for final strict status. R03 fixes only Minkowski nonportrait footer and bounds and runs impacted display/native/offline checks.

@@ -105,8 +105,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [r02, r03]
-        suite: [story-compact, story-wide, story-uhd, story-phone]
+        group: [r03]
+        suite: [minkowski-compact, minkowski-wide, minkowski-native, minkowski-offline, minkowski-phone]
     env:
       VITE_BASE_PATH: /PhysForge/
       PF_GROUP: ${{ matrix.group }}
@@ -176,6 +176,11 @@ jobs:
           node --check docs/final-parallel/recovery-chat01/p04-offline.mjs
           status=0
           case "$PF_SUITE" in
+            minkowski-compact) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" compact minkowski-lorentz-twins || status=1 ;;
+            minkowski-wide) for view in hd fhd qhd uhd; do node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" "$view" minkowski-lorentz-twins || status=1; done ;;
+            minkowski-phone) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" phone minkowski-lorentz-twins || status=1 ;;
+            minkowski-native) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" native minkowski-lorentz-twins || status=1 ;;
+            minkowski-offline) node docs/final-parallel/recovery-chat01/p04-offline.mjs "$PF_GROUP" || status=1 ;;
             story-phone) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" phone story-only || status=1 ;;
             story-compact) node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" compact story-only || status=1 ;;
             story-wide) for view in hd fhd qhd; do node docs/final-parallel/recovery-chat01/p04-risk.mjs "$PF_GROUP" "$view" story-only || status=1; done ;;
