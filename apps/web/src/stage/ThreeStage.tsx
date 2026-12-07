@@ -1348,7 +1348,17 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 // The original broad fit is still a fallback if any measured
                 // body/overlay safety constraint fails.
                 const hero=mode==='body'&&container.closest('[data-e10-compact-hero="true"]')!==null;
-                const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.21)),right:panel?Math.min(belowLegend.right,panel.left-12):belowLegend.right};
+                // The hard 24px fit inset already reserves the conductor/arrow stroke.
+                // In the direct close-up do not reserve the same HUD clearance twice.
+                // A shallow real orbit exposes the finite coil length; only automatic
+                // body framing owns this pose, never the teacher or an authored Story.
+                if(hero){
+                  const target=controls.target.clone(),distance=camera.position.distanceTo(target);
+                  const direction=new THREE.Vector3().setFromSpherical(new THREE.Spherical(distance,1.45,.55));
+                  morph.syncFromOrbitPosition(target.clone().add(direction),target,camera.fov);
+                }
+                const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.21)),right:panel?Math.min(belowLegend.right,panel.left-12):belowLegend.right,
+                  top:Math.max(top,legend?.bottom??top),bottom:dock?Math.min(rh-24,dock.top):bottom};
                 const trials=shortStage?[rightOfLegend,...(dock?[rightOfDock]:[]),leftOfDock,broad,belowLegend,middle,narrow,fallback]:[...(hero?[heroFrame]:[]),broad,belowLegend,middle,narrow,fallback];
                 // For the reset/initial teaching frame, reserve the actual
                 // symbolic vector tips and their labels with the coil. Do not
@@ -1361,7 +1371,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 for(const trial of trials){
                   const minimum=shortStage?120:150;
                   if(trial.right-trial.left<minimum||trial.bottom-trial.top<minimum)continue;
-                  const bounds=fitFusionSpatialFrame(morph,cameraFitPoints,rw,rh,trial);
+                  const bounds=fitFusionSpatialFrame(morph,cameraFitPoints,rw,rh,trial,hero&&trial===heroFrame?{padding:52,minFill:.96}:undefined);
                   const view=morph.getActiveCamera();
                   if(!fusionScreenFits(bounds,trial,24)||magneticSceneObstacles.some(r=>e10ProjectedCloudOverlaps(cameraFitPoints,view,rw,rh,r,15)))continue;
                   magneticSceneSafe=trial;accepted=true;break;
