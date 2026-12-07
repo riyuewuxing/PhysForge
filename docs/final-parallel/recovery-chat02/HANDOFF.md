@@ -1,3 +1,13 @@
+# Recovery Chat02 — new cluster actual Turn 2 ongoing (2026-12-07)
+
+- User corrected premature termination; same Turn 2 continues. Strict new **3/13** (Hall, MHD, flowmeter); historical 22/41 retained. See TURN02-SENSOR-SIGNOFF.md and ledger commit 9e322a3. No strict claim for other rows yet.
+- 47774982841 passed all 3 jobs: 204 actual stock S02 PNGs / 36 risk rows, exact stock state both themes; 47775257973 passed actual UHD Story/manual/direct camera ownership (12 PNG). All referenced hashes verified. Original Hall capture state carryover corrected in abdf0d6; new evidence preserves exact stock electron state. See REGRESSIONS.md.
+- Original compact 2D halfspace projector late in artifact 16035314121 shows actual primary particle crossing field HUD glyphs (x≈204,y≈461). This is a real previously missed overlap. c6e358f modifies C01 render HUD lane only; fe6eeab exports existing segment-rectangle intersection. a0ef6b9 adds actual particle-vs-HUD glyph check. Public six-size run 47776981759 on 7a6d1502 in progress at observation. Product candidate c6e358fe1d767347481d9be05d95577a27f0428d, not yet accepted.
+- Public isolated file replay 47777175530 source072aaa36 queued at observation, adds real C01 initialSpeed and S02 particle B control (8 presets x 2 sizes). C01 prior file replay invalidated only in changed rendering path. Continue to retrieve and validate actual results, then sign remaining qualifying rows. No unrelated repeat tests.
+- S03 two civilian rows HOLD isolation. No mixed source access or execution, local MCP, private Actions, main merge, deployment or other branch write. Active wall time not sampled. This is a checkpoint, not turn closure.
+
+---
+
 # Recovery Chat02 — new cluster Turn 1 CLOSED (2026-12-07)
 
 - User explicitly instructed 收尾这个turn. Stop new work. Actual next turn is **Turn 2**, not continuation of Turn 1. Candidate product source b0e1adc772a6f20e04698a6dc5b6bb229b9ac956; subsequent ledger/regression/receipt commits documentation only.
