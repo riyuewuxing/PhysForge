@@ -1616,3 +1616,18 @@ input[type="range"].pf-slider::-moz-range-thumb {
 @media (min-width:1000px) and (max-height:760px) and (orientation:landscape) {
   #root [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="fullscreen-formula"][data-layout="docked"] { padding-block: 6px; }
 }
+
+/* C01 direct spatial presentation: the caption and physical axis occupy
+   disjoint measured lanes even when the reference unit scales on UHD.
+   The docked title sits on the paper shell, not on the dark WebGL canvas. */
+#root [data-testid="app-shell"][data-model-id="builder-composite-em-field"][data-app-mode="stage"] [data-testid="three-stage-container"] [data-testid="b1-field-caption"] {
+  right: max(88px, calc(60 * var(--pf-ref-unit, 1px) + 30px)) !important;
+  font-size: clamp(11px, calc(11 * var(--pf-ref-unit, 1px)), 44px) !important;
+}
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="builder-composite-em-field"] [data-testid="presentation-stage-area"]:has([data-testid="b1-field-caption"]) > [data-testid="fullscreen-title"]:not(.absolute) {
+  color: var(--pf-text);
+  filter: none;
+}
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="builder-composite-em-field"] [data-testid="presentation-stage-area"]:has([data-testid="b1-field-caption"]) > [data-testid="fullscreen-title"]:not(.absolute) > div:nth-child(2) {
+  color: var(--pf-text-muted);
+}
