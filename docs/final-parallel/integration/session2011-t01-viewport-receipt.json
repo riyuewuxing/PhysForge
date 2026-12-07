@@ -1,0 +1,93 @@
+{
+  "session": "integration-20261207-2011",
+  "turn": 1,
+  "product": "a4c50072e01b2454474adc9a37137a7b09939e4b",
+  "source": "044604e426aeed8504da775d488694dbf652268d",
+  "run": 47818085426,
+  "scope": "ISOLATED_CURRENT_PRODUCT_EMULATED_VIEWPORTS_NOT_DEVICE_OR_GOLD_SIGNOFF",
+  "jobs": {
+    "passed": 2,
+    "total": 2
+  },
+  "rows": {
+    "desktop": 16,
+    "phone": 28,
+    "total": 44
+  },
+  "checks": {
+    "desktop": 292,
+    "phone": 442,
+    "total": 734,
+    "formulaRows": 454,
+    "minFontPx": 13.31
+  },
+  "artifacts": [
+    {
+      "id": 16059620406,
+      "sha256": "6e2cbaa981e8311ced4d7d8de27f16065e3540bb4a085b2a21f2eab445654ef8",
+      "rows": 16,
+      "png": 48
+    },
+    {
+      "id": 16059302592,
+      "sha256": "49818665cb4ac011c2b2afec48f1ba1fac849df65ddd0a0b7438be6e46d8f9c1",
+      "rows": 28,
+      "png": 56
+    }
+  ],
+  "crcAndMemberSha": "PASS 104/104",
+  "pageErrors": 0,
+  "externalRequests": 0,
+  "viewports": {
+    "desktop": [
+      [
+        768,
+        1024
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "phone": [
+      [
+        390,
+        844
+      ],
+      [
+        430,
+        932
+      ]
+    ]
+  },
+  "interactions": [
+    "symbolic/numeric formula toggle",
+    "scroll actual row into view with pointer hit testing",
+    "inspector close/reopen",
+    "desktop fullscreen enter/exit"
+  ],
+  "visualReview": "104 originals verified by SHA; visual review sampled, not gold signoff",
+  "goldReview": {
+    "artifact": 16058315785,
+    "sha256": "8e9d0070a25a058913ca5f3c5314eb1a9e85ad0cf3133e9979ae99ebffb9e66c",
+    "memberSha": "11/11",
+    "review": "Actual source reference images and same-product screenshots inspected; gold remains NOT_SIGNED",
+    "observations": [
+      "E04 rails span x106..770 and y166..322 vs reference ~128..774 and y135..351; true source/current/force direction and chart differ intentionally; after play energy 3.764+19.518=23.282 J and BIL=3.045 N agrees displayed 3.04 N within rounding.",
+      "B3 actual interface x261..739 y178..305 and intersection x500 vs reference x288..775 and x505; actual angles agree Snell, reference ray pixel angles do not agree printed angles; preserve actual physics. Formula/readout panel taller; visual not identical.",
+      "B2 actual circuit includes explicit series internal resistor, true measurements and live I-U curve; source voltage, terminal voltage and lamp quantities differ from reference sample. Preserve topology. Reference positions/material and actual toolbar/chart differ.",
+      "E10 reference control and formula card geometry substantially matched. Actual right dock creates a visible vertical seam and peripheral field lines crop, extra scientifically necessary legends remain. No pixel perfect signoff."
+    ]
+  },
+  "formalStrict": 176,
+  "independentEvidence": 256,
+  "holdIsolation": 2
+}
