@@ -35,7 +35,7 @@ export function compactFormulaLines(source: string): string[] {
     }
     lines.push(line);return lines;
   };
-  if(outer){
+  if(outer && outer[2] !== undefined){
     const rows=split(outer[2], 'rows');
     if(rows.every(s=>s.trim().length>0))return rows.flatMap(s=>compactFormulaLines(s));
   }

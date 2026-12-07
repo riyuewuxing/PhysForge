@@ -1,0 +1,4 @@
+# Integration regressions / strict reds
+
+- R1: baseline-integrated 1024×768 right formula gate 78/256 PASS, 178 FAIL, 34 models; 492 horizontal and 12 vertical row violations, 154px content width, no runtime/network errors. Existing card and fit hook identical to old Chat02. Actual screenshot confirms clipped tails. No threshold change; preserve reference geometry and readable min, investigate semantic layout. Evidence: turn01-alias-formula-receipt.json, run 47804028054.
+- R2: fixture-only formula probe run 47805343069 failed at web typecheck, TS2345 capture index under noUncheckedIndexedAccess, not a product failure. Explicit undefined guard fixes type narrowing; rerun only this probe. No change to product or assertions. No PASS claimed before new result.
