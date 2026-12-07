@@ -68,7 +68,8 @@ export const ExportStudioDrawer: React.FC<ExportStudioDrawerProps> = ({
   };
 
   const handleDownloadPng = async (scale: 2 | 4 | 6) => {
-    const blob = await renderDiagramToPngBlob(diagramIr, scale);
+    const scopedPrint = plugin.meta.id === 'builder-composite-em-field' || plugin.meta.id === 'stse-em-devices-suite';
+    const blob = await renderDiagramToPngBlob(diagramIr, scale, scopedPrint ? scale * 100 : undefined);
     downloadBlob(blob, `${plugin.meta.id}-${scale * 100}dpi.png`);
     setStatusText(`已导出 ${scale * 100} DPI 高清白色试卷 PNG（${(blob.size / 1024).toFixed(1)} KB）`);
   };

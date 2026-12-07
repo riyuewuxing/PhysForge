@@ -1,0 +1,3 @@
+# Final integration — new session Turn 1 (2026-12-07)
+
+26 selected product/test paths merged onto recovery01 HEAD, 14 exact old01, 8 exact recovery02, 4 shared guarded merges. See turn01-source-merge.json for exact blobs. 256/258 historical+independent evidence candidates; formal 176/258 unchanged. S03 two HOLD_ISOLATION; excluded item remains out of scope. Integrated runtime NOT_RUN. Next: verify exact tree; isolated 42-model L2 tests, native/offline and root/subpath E2E; no broad mixed runtime or L3 promotion. No main/deploy/private Actions/local MCP. Source commit uses skip ci to avoid broad automatic builds; scoped public workflow separately. Actual elapsed time not sampled.

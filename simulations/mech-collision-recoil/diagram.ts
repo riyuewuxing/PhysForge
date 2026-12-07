@@ -1,4 +1,5 @@
 import type { DiagramPrimitive,DiagramExportOptions,ForceVectorItem,Viewport } from '@physforge/sim-sdk';
+import { collisionRecoilPresets } from './presets.js';
 import { computeObservables,createInitialState,type CollisionRecoilParams,type CollisionRecoilState } from './engine.js';
 type Point={x:number;y:number};
 type Bounds={minX:number;maxX:number;minY:number;maxY:number};
@@ -22,7 +23,7 @@ export function collisionDiagram(s:CollisionRecoilState,p:CollisionRecoilParams,
   const line=(a:Point,b:Point,role:CollisionRole,layer:Item['layer'],dashed=false)=>push({kind:'line',x1:a.x,y1:a.y,x2:b.x,y2:b.y,dashed},role,layer);
   const txt=(a:Point,text:string,role:CollisionRole,layer:Item['layer'])=>push({kind:'text',x:a.x,y:a.y,text,align:'middle'},role,layer);
   const dot=(a:Point,r:number,role:CollisionRole,layer:Item['layer'],fill=true,dashed=false)=>push({kind:'circle',cx:a.x,cy:a.y,r,fill,dashed},role,layer);
-  const arrow=(a:Point,b:Point,label:string,role:CollisionRole,layer:Item['layer'])=>{if(Math.hypot(b.x-a.x,b.y-a.y)>1e-11)push({kind:'arrow',x1:a.x,y1:a.y,x2:b.x,y2:b.y,label},role,layer);};
+  const arrow=(a:Point,b:Point,label:string,role:CollisionRole,layer:Item['layer'],dashed=false)=>{if(Math.hypot(b.x-a.x,b.y-a.y)>1e-11)push({kind:'arrow',x1:a.x,y1:a.y,x2:b.x,y2:b.y,label,...(dashed?{dashed:true}:{})},role,layer);};
   const poly=(points:readonly Point[],role:CollisionRole,layer:Item['layer'],closed=true)=>push({kind:'polyline',points,closed},role,layer);
   const R1=sphere?p.radius1:boat?.16:.035,R2=sphere?p.radius2:p.blockLength/2;
   let minX=Math.min(a.x-R1,b.x-R2,cm.x)-.52,maxX=Math.max(a.x+R1,b.x+R2,cm.x)+.52;
@@ -88,10 +89,23 @@ export function collisionDiagram(s:CollisionRecoilState,p:CollisionRecoilParams,
   const p1=v(o.px1!,o.py1!),p2=v(o.px2!,o.py2!),pt=add(p1,p2),xs=[0,p1.x,pt.x],ys=[0,p1.y,pt.y],mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
   const k=Math.min(W/Math.max(1e-9,Mx-mx),H/Math.max(1e-9,My-my),.52);
   const cx=(minX+maxX)/2,cy=maxY+H/2+.28,O=v(cx-k*(mx+Mx)/2,cy-k*(my+My)/2),P=add(O,mul(p1,k)),S=add(O,mul(pt,k));
-  arrow(O,P,'p₁','p1','momentumTriangle');arrow(P,S,'p₂','p2','momentumTriangle');arrow(O,S,'p总','total','momentumTriangle');
-  if(norm(pt)<1e-10)dot(O,.045,'total','momentumTriangle');
+  // For exact stock lessons, translated collinear vectors occupy distinct
+  // lanes. A translation changes neither direction nor shared momentum scale.
+  const stock=collisionRecoilPresets.some(spec=>Object.entries(spec.params).every(([key,value])=>p[key as keyof CollisionRecoilParams]===value));
+  const collinear=stock&&Math.abs(p1.x*p2.y-p1.y*p2.x)<=1e-11*Math.max(1,norm(p1)*norm(p2));
+  if(collinear){
+    const lane=.32;
+    const at=(q:Point,dy:number)=>v(q.x,q.y+dy);
+    if(norm(p1)>1e-10)arrow(at(O,-lane),at(P,-lane),'p₁','p1','momentumTriangle');
+    if(norm(p2)>1e-10)arrow(P,S,'p₂','p2','momentumTriangle');
+    if(norm(pt)>1e-10)arrow(at(O,lane),at(S,lane),'p总','total','momentumTriangle',true);
+    else {dot(at(O,lane),.045,'total','momentumTriangle');txt(at(O,lane+.15),norm(p1)+norm(p2)<1e-10?'p₁=p₂=p总=0':'p总=0','total','momentumTriangle');}
+  }else{
+    arrow(O,P,'p₁','p1','momentumTriangle');arrow(P,S,'p₂','p2','momentumTriangle');arrow(O,S,'p总','total','momentumTriangle');
+    if(norm(pt)<1e-10)dot(O,.045,'total','momentumTriangle');
+  }
   txt(v(cx,cy+H/2+.28),'动量矢量 · 地面惯性系','ink','momentumTriangle');
-  txt(v(cx,cy-H/2-.18),'p₁+p₂=p总（同一动量标尺）','guide','momentumTriangle');
+  txt(v(cx,cy-H/2-.18),collinear?'共线矢量平移分轨 · 同一标尺':'p₁+p₂=p总（同一动量标尺）','guide','momentumTriangle');
   if(s.impact&&sphere){
     const h=s.impact;
     txt(v(cx,cy+H/2+.45),'Jₙ='+h.impulse.toFixed(3)+' N·s','event','momentumTriangle');

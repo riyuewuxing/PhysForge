@@ -1,4 +1,4 @@
-import { layoutB1EventCallouts } from './eventCallouts.js';
+import { layoutB1EventCallouts, b1SegmentIntersectsRect } from './eventCallouts.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { magneticStoryDecks } from './storyDecks.js';
 import { backgroundSymbolVisible, electricMarkBounds, magneticMarkBounds } from './backgroundSymbolOcclusion.js';
@@ -88,7 +88,7 @@ const paramSchema: readonly ParamFieldSpec<BoundedMagneticParams>[] = [
     unit: 'm/s',
     min: 0,
     max: 6,
-    step: 0.2,
+    step: 0.01,
     defaultValue: 2.4
   },
   {
@@ -186,7 +186,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 0,
         "max": 6,
-        "step": 0.2,
+        "step": 0.01,
         "precision": 2
       },
       {
@@ -319,7 +319,7 @@ export function b1VelocityDisplay(track:ParticleTrack,p:BoundedMagneticParams,la
 /** Include only visible physical content, not the artificial display window
  * of an infinite field. Huge auxiliary circles are intentionally allowed to
  * extend beyond the view rather than shrinking all real particles to dots. */
-export function b1FrameBounds(s:BoundedMagneticState,p:BoundedMagneticParams,layers:ReadonlySet<string>):B1Bounds{
+export function b1FrameBounds(s:BoundedMagneticState,p:BoundedMagneticParams,layers:ReadonlySet<string>,includeTrail=true):B1Bounds{
   let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
   const add=(x:number,y:number)=>{if(Number.isFinite(x)&&Number.isFinite(y)){
     minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
@@ -331,7 +331,7 @@ export function b1FrameBounds(s:BoundedMagneticState,p:BoundedMagneticParams,lay
   }
   for(const tr of s.particles){
     const pos=tr.state.position;add(pos.x,pos.y);
-    if(layers.has('trajectory'))for(const pt of tr.trail)add(pt.x,pt.y);
+    if(includeTrail&&layers.has('trajectory'))for(const pt of tr.trail)add(pt.x,pt.y);
     if(layers.has('eventPins')){if(tr.entryPoint)add(tr.entryPoint.x,tr.entryPoint.y);if(tr.exitPoint)add(tr.exitPoint.x,tr.exitPoint.y);}
     const d=b1VelocityDisplay(tr,p,layers);
     if(layers.has('velocityVector')&&(tr.id===0||s.particles.length<=5)||d.decomposition)
@@ -391,7 +391,7 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     const handles = [
       {
         id: 'launch-velocity',
-        label: `v₀=${params.initialSpeed.toFixed(1)}m/s`,
+        label: `v₀=${params.initialSpeed.toFixed(2)}m/s`,
         position: { x: pos.x + vel.x * 0.35, y: pos.y + vel.y * 0.35 },
         origin: { x: pos.x, y: pos.y },
         handleKind: 'vector' as const,
@@ -514,7 +514,38 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     }
     primitives.push({kind:'text',x:minX+.15,y:maxY+.12,text:b1FieldCaption(params),align:'start',svgFontSize:16});
     primitives.push({kind:'text',x:minX+.15,y:minY-.65,text:b1StateCaption(state,params),align:'start',svgFontSize:16});
-    return {width:720,height:460,viewBox:{minX:minX-.1,minY:minY-.94,maxX:maxX+.1,maxY:maxY+.35},title:'有界磁场与复合场动态圆试卷配图',primitives};
+    const viewBox={minX:minX-.1,minY:minY-.94,maxX:maxX+.1,maxY:maxY+.35};
+    // Native print uses a fixed-pixel field glyph radius and arrow-label offset.
+    // Keep the physical boundary, trajectory, particles and vectors unchanged;
+    // omit only decorative magnetic samples where their ink would meet a label
+    // or physical stroke. A missing sample is not a hole in the field.
+    const printScale=Math.min((720-56)/(viewBox.maxX-viewBox.minX),(460-56)/(viewBox.maxY-viewBox.minY));
+    const primary=primitives.filter(p=>p.kind==='arrow'||p.kind==='trajectory'||(p.kind==='circle'&&!p.dashed));
+    const segmentDistance=(x:number,y:number,x1:number,y1:number,x2:number,y2:number)=>{
+      const dx=x2-x1,dy=y2-y1,d2=dx*dx+dy*dy;
+      const t=d2>0?Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/d2)):0;
+      return Math.hypot(x-x1-t*dx,y-y1-t*dy)*printScale;
+    };
+    const clear=primitives.filter(mark=>{
+      if(mark.kind!=='fieldMarker')return true;
+      const radius=(mark.radius??6.5)+3;
+      return !primary.some(p=>{
+        if(p.kind==='arrow'){
+          if(segmentDistance(mark.x,mark.y,p.x1,p.y1,p.x2,p.y2)<radius+5)return true;
+          if(!p.label)return false;
+          // Match svgRenderer's anchor and baseline, conservatively bounding
+          // the single-letter italic E/v at the native 16 px print size.
+          const dx=(mark.x-p.x2)*printScale,dy=(p.y2-mark.y)*printScale;
+          const lx=p.x2>=p.x1?8:-8,ly=p.y2<=p.y1?14:-6;
+          const left=p.x2>=p.x1?lx-3:lx-19,right=p.x2>=p.x1?lx+19:lx+3;
+          return dx+radius>=left&&dx-radius<=right&&dy+radius>=ly-20&&dy-radius<=ly+5;
+        }
+        if(p.kind==='circle')return Math.hypot(mark.x-p.cx,mark.y-p.cy)*printScale<radius+p.r*printScale+1;
+        if(p.kind==='trajectory')return p.points.some((q,i)=>i>0&&segmentDistance(mark.x,mark.y,p.points[i-1]!.x,p.points[i-1]!.y,q.x,q.y)<radius+1);
+        return false;
+      });
+    });
+    return {width:720,height:460,viewBox,title:'有界磁场与复合场动态圆试卷配图',primitives:clear};
   },
   renderMode: 'hybrid',
   paramSchema,
@@ -810,12 +841,15 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     }
 
     // 4. 粒子主体、速度矢量与配速法分解
+    const paintedParticles = [];
     for (const track of state.particles) {
       const p = toScreen(track.state.position.x, track.state.position.y);
       ctx.save();
       ctx.fillStyle = trackColor(track);
       ctx.beginPath();
-      ctx.arc(p.sx, p.sy, track.id === 0 ? 7 : 5.5, 0, Math.PI * 2);
+      const radius=track.id === 0 ? 7 : 5.5;
+      ctx.arc(p.sx, p.sy, radius, 0, Math.PI * 2);
+      paintedParticles.push({id:track.id,world:{x:track.state.position.x,y:track.state.position.y},velocity:{x:track.state.velocity.x,y:track.state.velocity.y},screen:{x:p.sx,y:p.sy},radius,color:trackColor(track),inField:track.inField,entryTime:track.entryTime??null,exitTime:track.exitTime??null});
       ctx.fill();
       ctx.strokeStyle = paper?'#0f172a':'#ffffff';
       ctx.lineWidth = 1.5;
@@ -854,21 +888,55 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
       }
     }
 
+    if('dataset' in ctx.canvas)ctx.canvas.dataset.b1RenderedParticles=JSON.stringify({t:state.t,particles:paintedParticles});
+
     // The host supplies measured actual chrome, not guessed screen fractions.
     // Use one shared lane for the legend and event callout exclusions.
     ctx.save();
-    ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='left';
+    // Scale the HUD, not the world geometry, on UHD browser canvases.
+    // Measure its obstacle rectangle with the same fonts and offsets used to draw it.
+    const uhdHud=viewport.width>=3000&&viewport.height>=1500;
+    const hudPx=uhdHud?24:12,hudLine=uhdHud?34:17,hudGap=uhdHud?14:0;
+    const hudFont=`600 ${hudPx}px system-ui,sans-serif`;
+    ctx.font=hudFont;ctx.textAlign='left';
     const decompositionLegend=params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0;
-    const hudWidth=Math.ceil(Math.max(ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width,decompositionLegend?71+ctx.measureText('v_rot 圆周分量').width:0))+4;
+    const legendDx=uhdHud?Math.ceil(ctx.measureText('v_d 漂移').width)+hudGap:71;
+    const hudWidth=Math.ceil(Math.max(ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width,decompositionLegend?legendDx+ctx.measureText('v_rot 圆周分量').width:0))+4;
     ctx.restore();
     const obstacles=viewport.backgroundSymbolOcclusions??[];
-    const preferredY=viewport.height-102;
-    const xs=[12,...obstacles.map(r=>r.right+10)];
-    const ys=[preferredY,...obstacles.map(r=>r.top-27)];
-    const candidates=xs.flatMap(x=>ys.map(y=>({x,y,box:{left:x-3,right:x+hudWidth,top:y-(decompositionLegend?32:16),bottom:y+21}})))
+    const topPad=(decompositionLegend?32:16)+(uhdHud?(decompositionLegend?33:16):0);
+    const bottomPad=hudLine+(uhdHud?10:4);
+    const preferredY=viewport.height-(uhdHud?151:102);
+    // Reserve real physical endpoints, velocity-vector strokes and event pins.
+    // Do not place the HUD across the actual moving particle or its trail.
+    const pointBox=(x:number,y:number,r:number)=>({left:x-r,right:x+r,top:y-r,bottom:y+r});
+    const physicalBoxes=paintedParticles.map(p=>pointBox(p.screen.x,p.screen.y,p.radius+3));
+    const onScreen=(p:{x:number;y:number})=>{const s=toScreen(p.x,p.y);return {x:s.sx,y:s.sy};};
+    const physicalTraces=activeLayers.has('trajectory')?state.particles.map(track=>track.trail.map(onScreen)):[];
+    for(const track of state.particles){
+      const p=onScreen(track.state.position),v=b1VelocityDisplay(track,params,activeLayers);
+      if(activeLayers.has('eventPins')){
+        for(const pin of [track.entryPoint,track.exitPoint])if(pin){const s=onScreen(pin);physicalBoxes.push(pointBox(s.x,s.y,10));}
+      }
+      if(activeLayers.has('velocityVector')&&(track.id===0||state.particles.length<=5)){
+        const scale=v.scale*pxPerMeter,tip={x:p.x+v.vx*scale,y:p.y-v.vy*scale};
+        physicalTraces.push([p,tip]);physicalBoxes.push(pointBox(tip.x,tip.y,track.id===0?22:12));
+      }
+      if(v.decomposition){
+        const scale=v.scale*pxPerMeter,drift={x:p.x+v.vd*scale,y:p.y},tip={x:drift.x+v.rx*scale,y:drift.y-v.ry*scale};
+        physicalTraces.push([p,drift,tip]);physicalBoxes.push(pointBox(drift.x,drift.y,12),pointBox(tip.x,tip.y,12));
+      }
+    }
+    const xs=[12,Math.max(12,viewport.width-hudWidth-12),Math.max(12,(viewport.width-hudWidth)/2),...obstacles.map(r=>r.right+10)];
+    const ys=[preferredY,topPad+12,viewport.height-bottomPad-12,Math.max(topPad+12,viewport.height/2),...obstacles.flatMap(r=>[r.top-bottomPad-6,r.bottom+topPad+6])];
+    const candidates=xs.flatMap(x=>ys.map(y=>({x,y,box:{left:x-3,right:x+hudWidth,top:y-topPad,bottom:y+bottomPad}})))
       .filter(({box})=>box.left>=0&&box.right<=viewport.width&&box.top>=0&&box.bottom<=viewport.height&&backgroundSymbolVisible(box,obstacles))
       .sort((a,b)=>Math.hypot(a.x-12,a.y-preferredY)-Math.hypot(b.x-12,b.y-preferredY));
-    const hud=candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-32,bottom:preferredY+21}};
+    const traceHits=(box:B1SafeRect)=>physicalTraces.some(trace=>trace.some((p,i)=>i>0&&b1SegmentIntersectsRect(trace[i-1]!,p,{left:box.left-3,right:box.right+3,top:box.top-3,bottom:box.bottom+3})));
+    const clear=candidates.filter(({box})=>backgroundSymbolVisible(box,physicalBoxes));
+    // Prefer a clear endpoint and trace lane; if a long user-edited trace
+    // spans the entire screen, retain the endpoint-safe lane rather than hide it.
+    const hud=clear.find(({box})=>!traceHits(box))??clear[0]??candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-(uhdHud?65:32),bottom:preferredY+bottomPad}};
     // 5. 临界出入界钉点
     if(!activeLayers.has('eventPins')&&'dataset' in ctx.canvas)delete ctx.canvas.dataset.b1EventCallouts;
     if (activeLayers.has('eventPins')) {
@@ -921,14 +989,14 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
       }
     }
     // Keep the coordinate/field convention outside the central trajectory and controls.
-    ctx.save();ctx.font='600 12px system-ui,sans-serif';ctx.textAlign='left';
+    ctx.save();ctx.font=hudFont;ctx.textAlign='left';
     ctx.fillStyle=paper?'#334155':'#cbd5e1';
     const {x,y}=hud;
     ctx.fillText(b1FieldCaption(params),x,y);
-    ctx.fillText(b1StateCaption(state,params),x,y+17);
+    ctx.fillText(b1StateCaption(state,params),x,y+hudLine);
     if(params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0){
-      ctx.fillStyle=paper?'#92400e':'#fbbf24';ctx.fillText('v_d 漂移',x,y-17);
-      ctx.fillStyle=paper?'#be185d':'#f472b6';ctx.fillText('v_rot 圆周分量',x+71,y-17);
+      ctx.fillStyle=paper?'#92400e':'#fbbf24';ctx.fillText('v_d 漂移',x,y-hudLine);
+      ctx.fillStyle=paper?'#be185d':'#f472b6';ctx.fillText('v_rot 圆周分量',x+legendDx,y-hudLine);
     }
     ctx.restore();
   }

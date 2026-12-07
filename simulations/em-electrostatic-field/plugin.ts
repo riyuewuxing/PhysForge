@@ -176,6 +176,37 @@ function contoursFor(p:ElectrostaticParams){
   if(contourCache?.key!==key)contourCache={key,value:extractElectrostaticIsolines(p)};
   return contourCache.value;
 }
+// Canvas dash phase restarts at every moveTo. Join only adjacent sampled
+// edges within a single potential level. Cache immutable contour topology;
+// the physics and the previously signed native SVG branch remain untouched.
+type ContourPoint = {x:number;y:number};
+type ContourSegment = {a:ContourPoint;b:ContourPoint};
+const contourChainsCache = new WeakMap<readonly ContourSegment[], readonly (readonly ContourPoint[])[]>();
+export function liveEquipotentialChains(edges: readonly ContourSegment[]): readonly (readonly ContourPoint[])[] {
+  const cached=contourChainsCache.get(edges);if(cached)return cached;
+  const key=(p:ContourPoint)=>p.x.toFixed(8)+','+p.y.toFixed(8);
+  const adj=new Map<string,number[]>(),seen=new Set<number>(),chains:ContourPoint[][]=[];
+  edges.forEach((edge,i)=>{for(const p of [edge.a,edge.b]){
+    const k=key(p),links=adj.get(k)??[];links.push(i);adj.set(k,links);
+  }});
+  const trace=(i:number,start:ContourPoint)=>{
+    let current=start,j=i;const chain=[start];
+    while(!seen.has(j)){
+      seen.add(j);const edge=edges[j]!;
+      current=key(edge.a)===key(current)?edge.b:edge.a;chain.push(current);
+      const links=adj.get(key(current))??[];
+      if(links.length!==2)break;
+      const next=links.find(n=>!seen.has(n));if(next===undefined)break;j=next;
+    }
+    chains.push(chain);
+  };
+  edges.forEach((edge,i)=>{if(seen.has(i))return;
+    if(adj.get(key(edge.a))?.length!==2)trace(i,edge.a);
+    else if(adj.get(key(edge.b))?.length!==2)trace(i,edge.b);
+  });
+  edges.forEach((edge,i)=>{if(!seen.has(i))trace(i,edge.a);});
+  contourChainsCache.set(edges,chains);return chains;
+}
 function linesFor(p:ElectrostaticParams){
   const key=fieldKey(p);
   if(lineCache?.key!==key)lineCache={key,value:traceFieldLines(p)};
@@ -422,6 +453,10 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const m = createWorldMapper(viewport);
     const labels: CanvasLabel[] = [];
     const stockCaptions = usesStockChargeCaptions(params);
+    const uniformCaptions = params.mode==='uniform-three-point';
+    const uniformFont = viewport.height>=1700?Math.max(20,Math.round(13*classroomMarkScale(viewport.width,viewport.height))):13;
+    const tubeInkScale = params.mode==='deflection-tube'&&viewport.height>=900?Math.max(1,classroomMarkScale(viewport.width,viewport.height)):1;
+    const tubeFont=Math.round(13*tubeInkScale);
     const captionFont = stockCaptions && viewport.height >= 1700
       ? Math.max(20, Math.round(14 * classroomMarkScale(viewport.width, viewport.height)))
       : 12;
@@ -431,7 +466,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     // Host chrome can overlap a full-size backing canvas in workbench mode.
     // Read actual bounds only for this preset; the standalone canvas has no
     // floating chrome. Never use guessed breakpoint panel widths.
-    const hostRects = isEqualStockPair(params) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
+    const hostRects = (isEqualStockPair(params)||uniformCaptions) && ctx.canvas?.dataset?.testid==='simulation-canvas' ? (() => {
       const canvas=ctx.canvas,b=canvas.getBoundingClientRect();
       if(!b.width||!b.height)return [];
       return Array.from(canvas.ownerDocument.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"],[data-testid="story-hud"]'))
@@ -441,7 +476,14 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         }).filter(r=>r.right>0&&r.left<viewport.width&&r.bottom>0&&r.top<viewport.height);
     })() : [];
     const captionObstacles: LabelObstacle[] | undefined = stockCaptions
-      ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : undefined;
+      ? [...(viewport.hostLabelObstacles ?? []), ...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))]  : undefined;
+    const uniformObstacles:LabelObstacle[] = uniformCaptions ? [...(viewport.hostLabelObstacles??[]),...hostRects.map(r=>({x:(r.left+r.right)/2,y:(r.top+r.bottom)/2,width:r.right-r.left,height:r.bottom-r.top}))] : [];
+    const reserveUniformPoint=(x:number,y:number,r:number)=>{if(uniformCaptions)uniformObstacles.push({x,y,width:2*(r+4),height:2*(r+4)});};
+    const reserveUniformSegment=(a:{x:number;y:number},b:{x:number;y:number},r:number)=>{
+      const n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/6));
+      for(let i=0;i<=n;i++)reserveUniformPoint(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n,r);
+    };
+    if(uniformCaptions&&activeLayers.has('particle')){const p=m.toScreen(state.px,state.py);reserveUniformPoint(p.x,p.y,Math.max(3,m.len(.04)));}
     // Only retain geometry within the label resolver's search radius. These
     // are obstacles for text placement, not changes to the sampled field.
     const captionSearch = 8 * Math.max(captionHeight + 5, 24) + 100;
@@ -469,10 +511,26 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const contours = contoursFor(params);
       ctx.strokeStyle = paper?'rgba(146,64,14,.65)':'rgba(251,191,36,.55)';
       ctx.lineWidth = 1.2;
-      ctx.setLineDash([4, 3]);
+      // Limit the visual change to the outstanding equal-charge / uniform
+      // families. The signed opposite-charge family retains its paint path.
+      const continuous = isEqualStockPair(params) || params.mode==='uniform-three-point';
+      ctx.setLineDash(continuous ? [5, 4] : [4, 3]);
       for (const c of contours) {
         ctx.beginPath();
-        for (const seg of c.segments) {
+        if(continuous){
+          for(const chain of liveEquipotentialChains(c.segments)){
+            const first=m.toScreen(chain[0]!.x,chain[0]!.y);
+            ctx.moveTo(first.x,first.y);
+            for(let i=1;i<chain.length;i++){
+              const p=chain[i]!,b=m.toScreen(p.x,p.y);ctx.lineTo(b.x,b.y);
+            }
+          }
+          // Retain exactly the previous caption obstacle samples.
+          if(captionObstacles)for(const seg of c.segments){
+            const a=m.toScreen(seg.a.x,seg.a.y),b=m.toScreen(seg.b.x,seg.b.y);
+            avoid(a.x,a.y,b.x,b.y,3.1);
+          }
+        }else for (const seg of c.segments) {
           const a = m.toScreen(seg.a.x, seg.a.y);
           const b = m.toScreen(seg.b.x, seg.b.y);
           ctx.moveTo(a.x, a.y);
@@ -529,15 +587,17 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           const start=m.toScreen(sol.construction.start.x,sol.construction.start.y),end=m.toScreen(sol.construction.end.x,sol.construction.end.y);
           ctx.strokeStyle=gold;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(start.x,start.y);ctx.lineTo(end.x,end.y);ctx.stroke();
           ctx.fillStyle=gold;ctx.beginPath();ctx.arc(end.x,end.y,3,0,Math.PI*2);ctx.fill();
-          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+15,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:'12px sans-serif'});
+          reserveUniformPoint(end.x,end.y,3);
+          if(sol.construction.fraction>0&&sol.construction.fraction<1)labels.push({id:'equal-constructed',x:end.x,y:end.y+uniformFont+7,text:'D ('+sol.construction.start.phi+'V)',color:gold,font:uniformFont+'px sans-serif',height:uniformFont+6});
         }
         const eMag=Math.hypot(sol.Ex,sol.Ey);
         if(eMag>0){
           const a=m.toScreen(0,0),b=m.toScreen(1.1*sol.Ex/eMag,1.1*sol.Ey/eMag);
           arrow(a.x,a.y,b.x,b.y,blue,3);
-          labels.push({id:'uniform-field-vector',x:b.x,y:b.y-12,text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:'13px sans-serif'});
+          reserveUniformSegment(a,b,3);reserveUniformPoint(b.x,b.y,8);
+          labels.push({id:'uniform-field-vector',x:b.x,y:b.y+(b.y>=a.y?1:-1)*(uniformFont+9),text:'E = '+eMag.toFixed(2)+' V/m',color:blue,font:uniformFont+'px sans-serif',height:uniformFont+6});
         }else{
-          const a=m.toScreen(0,1.5);labels.push({id:'zero-uniform',x:a.x,y:a.y,text:'E = 0 · 全平面等势',color:gold,font:'bold 14px sans-serif'});
+          const a=m.toScreen(0,1.5);labels.push({id:'zero-uniform',x:a.x,y:a.y,text:'E = 0 · 全平面等势',color:gold,font:'bold '+(uniformFont+1)+'px sans-serif',height:uniformFont+7});
         }
         for (const pt of pts) {
           const point = m.toScreen(pt.x, pt.y);
@@ -545,7 +605,8 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           ctx.beginPath();
           ctx.arc(point.x, point.y, Math.max(3,m.len(0.025)), 0, Math.PI * 2);
           ctx.fill();
-          labels.push({ id: `uniform-point-${pt.name[0]}`, x: point.x, y: point.y - m.len(0.1), text: pt.name, color: ink, font: '12px sans-serif' });
+          reserveUniformPoint(point.x,point.y,Math.max(3,m.len(.025)));
+          labels.push({ id: `uniform-point-${pt.name[0]}`, x: point.x, y: point.y - Math.max(m.len(.1),uniformFont+6), text: pt.name, color: ink, font: uniformFont+'px sans-serif',height:uniformFont+6 });
         }
       } else {
         // Parallel plates
@@ -567,13 +628,13 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           ctx.fillStyle=paper?'rgba(3,105,161,.07)':'rgba(56,189,248,.09)';ctx.fillRect(left.x,left.y,right.x-left.x,right.y-left.y);
           for(let i=0;i<5;i++){
             const x=-.8+i*.4,a=m.toScreen(x,-.60*sign),b=m.toScreen(x,.60*sign);
-            arrow(a.x,a.y,b.x,b.y,blue,1.4);
+            arrow(a.x,a.y,b.x,b.y,blue,1.4*tubeInkScale);
           }
         }
         for(const y of [-1,1]){
           const a=m.toScreen(-1,y),b=m.toScreen(1,y),c=y===sign?blue:y===-sign?gold:guide;
-          ctx.strokeStyle=c;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-          const mid=m.toScreen(0,y);labels.push({id:'plate-'+y,x:mid.x,y:mid.y+(y>0?-15:15),text:sign===0?'0 V':y===sign?'− 极板':'+ 极板',color:c,font:'bold 13px sans-serif'});
+          ctx.strokeStyle=c;ctx.lineWidth=5*tubeInkScale;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+          const mid=m.toScreen(0,y);labels.push({id:'plate-'+y,x:mid.x,y:mid.y+(y>0?-1:1)*(tubeFont+5),text:sign===0?'0 V':y===sign?'− 极板':'+ 极板',color:c,font:'bold '+tubeFont+'px sans-serif',height:tubeFont+4});
         }
         const axisA=m.toScreen(-1.6,0),axisB=m.toScreen(2.7,0);
         ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(axisA.x,axisA.y);ctx.lineTo(axisB.x,axisB.y);ctx.stroke();ctx.setLineDash([]);
@@ -739,7 +800,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       }
       ctx.restore();
     } else {
-      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, captionObstacles);
+      resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);
     }
     ctx.restore();
   },

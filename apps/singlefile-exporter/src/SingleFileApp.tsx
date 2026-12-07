@@ -100,6 +100,24 @@ function resolveSliceCamera(params:ParamRecord,width:number,height:number){
         offsetX:width/2-.45*width-.55*ppm,offsetY:0};
     }
   }
+  // The compact landscape MD stage shares height with its real scope.
+  // Maximize the usable diagram height instead of the default .24 ratio;
+  // preserve the 10px minimum text and the common isotropic particle scale.
+  if(thermalCycleSlice&&params.mode==='kinetic-md-box'&&width>=500&&height>=210&&height<=260){
+    const b={minX:-2.52,maxX:2.52,minY:-1.63,maxY:1.50};
+    const ppm=Math.min((width-24)/(b.maxX-b.minX),(height-8)/(b.maxY-b.minY));
+    if(Number.isFinite(ppm)&&ppm>0)return {scale:ppm/Math.max(1,.24*Math.min(width,height)),offsetX:width/2-.45*width,offsetY:(b.minY+b.maxY)/2*ppm};
+  }
+  // F02 static valid P–V path: the offline canvas can be taller than it is
+  // wide. The generic default ratio crops the pressure ticks and right ledger.
+  // Fit the whole authored diagram including numeric label slot extents, not
+  // merely the trajectory. Preserve the original MD/invalid-request camera.
+  if(thermalCycleSlice&&(params.mode==='cycle-rect-pv'||(params.mode==='cycle-carnot'&&Number(params.tHotK)>Number(params.tColdK)))){
+    const b={minX:-2.76,maxX:2.52,minY:-1.82,maxY:1.52};
+    const margin=12,base=Math.max(1,.24*Math.min(width,height));
+    const ppm=Math.min((width-2*margin)/(b.maxX-b.minX),(height-2*margin)/(b.maxY-b.minY));
+    if(Number.isFinite(ppm)&&ppm>0)return {scale:ppm/base,offsetX:width/2-.45*width-(b.minX+b.maxX)/2*ppm,offsetY:(b.minY+b.maxY)/2*ppm};
+  }
   if(deviceScope){
     // The standalone canvas already excludes its parameter panel and scope.
     // Fit the actual schematic/path geometry, with fixed-pixel clearance for
@@ -1138,7 +1156,7 @@ export const SingleFileApp: React.FC = () => {
           className={`shrink-0 p-3 overflow-y-auto space-y-3 ${tabletPortrait?'w-full max-h-[30vh] border-t':compactLayout?'border-l absolute inset-y-0 right-0 z-20 w-[min(320px,100%)] shadow-xl':'border-l w-80'}`}
           style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
         >
-          {(mirrorScope||equilibriumSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice)&&<section className="space-y-1 text-xs" data-testid={mirrorScope?'sf-s01-layers':nuclearSlice?'sf-f05-layers':atomicSlice?'sf-f04-layers':quantumSlice?'sf-f03-layers':thermalCycleSlice?'sf-f02-layers':thermoSlice?'sf-f01-layers':waveOpticsSlice?'sf-o01-layers':rippleSlice?'sf-ripple-layers':waveSlice?'sf-wave-layers':magneticSlice?'sf-magnetic-layers':lcSlice?'sf-lc-layers':transformerSlice?'sf-transformer-layers':generatorSlice?'sf-generator-layers':eddySlice?'sf-eddy-layers':wireSlice?'sf-wire-layers':acSlice?'sf-ac-layers':capacitorSlice?'sf-capacitor-layers':electroSlice?'sf-electro-layers':shmSlice?'sf-shm-layers':collisionSlice?'sf-collision-layers':springSlice?'sf-spring-layers':turntableSlice?'sf-turntable-layers':verticalSlice?'sf-vertical-layers':contactSlice?'sf-contact-layers':equilibriumSlice?'sf-equilibrium-layers':'sf-projectile-layers'}><div className="font-semibold">图解视图（不复位）</div>{targetPlugin.layers.map(layer=><label key={layer.id} className="flex gap-2 items-center"><input type="checkbox" data-testid={'sf-layer-'+layer.id} checked={activeLayers.includes(layer.id)} onChange={()=>setActiveLayers(ls=>ls.includes(layer.id)?ls.filter(id=>id!==layer.id):[...ls,layer.id])}/>{layer.label}</label>)}</section>}
+          {(electricalErrorSlice||mirrorScope||equilibriumSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice)&&<section className="space-y-1 text-xs" data-testid={electricalErrorSlice?'sf-x02-layers':mirrorScope?'sf-s01-layers':nuclearSlice?'sf-f05-layers':atomicSlice?'sf-f04-layers':quantumSlice?'sf-f03-layers':thermalCycleSlice?'sf-f02-layers':thermoSlice?'sf-f01-layers':waveOpticsSlice?'sf-o01-layers':rippleSlice?'sf-ripple-layers':waveSlice?'sf-wave-layers':magneticSlice?'sf-magnetic-layers':lcSlice?'sf-lc-layers':transformerSlice?'sf-transformer-layers':generatorSlice?'sf-generator-layers':eddySlice?'sf-eddy-layers':wireSlice?'sf-wire-layers':acSlice?'sf-ac-layers':capacitorSlice?'sf-capacitor-layers':electroSlice?'sf-electro-layers':shmSlice?'sf-shm-layers':collisionSlice?'sf-collision-layers':springSlice?'sf-spring-layers':turntableSlice?'sf-turntable-layers':verticalSlice?'sf-vertical-layers':contactSlice?'sf-contact-layers':equilibriumSlice?'sf-equilibrium-layers':'sf-projectile-layers'}><div className="font-semibold">图解视图（不复位）</div>{targetPlugin.layers.map(layer=><label key={layer.id} className="flex gap-2 items-center"><input type="checkbox" data-testid={'sf-layer-'+layer.id} checked={activeLayers.includes(layer.id)} onChange={()=>setActiveLayers(ls=>ls.includes(layer.id)?ls.filter(id=>id!==layer.id):[...ls,layer.id])}/>{layer.label}</label>)}</section>}
           <div className="text-xs font-bold" style={{color:"var(--pf-accent)"}}>课堂预设速切</div>
           {(waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake'))?<select data-testid={orbitCompareSlice?'sf-f07-presets':regenSlice?'sf-f06-presets':nuclearSlice?'sf-f05-presets':atomicSlice?'sf-f04-presets':quantumSlice?'sf-f03-presets':thermalCycleSlice?'sf-f02-presets':thermoSlice?'sf-f01-presets':'sf-o01-presets'} aria-label="课堂预设" value={activePresetId??''} onChange={e=>{
               const preset=targetPlugin.presets.find(p=>p.id===e.target.value);if(!preset)return;
@@ -1287,7 +1305,7 @@ export const SingleFileApp: React.FC = () => {
                     data-testid={'sf-param-'+field.key}
                     min={field.min}
                     max={field.max}
-                    step={effectiveStep}
+                    step={deviceScope&&['massKg','chargeC'].includes(field.key)?'any':effectiveStep}
                     value={typeof val === 'number' ? val : field.defaultValue}
                     onChange={(e) => {
                       const next = resolvePluginParams(targetPlugin.paramSchema, {

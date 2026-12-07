@@ -31,6 +31,13 @@ export const magnetic3dStoryDecks: readonly StoryDeck[] = [{
     { id: 'e10-project', title: '侧投影与空间轨迹', caption: '侧视只保留 z、y 坐标，深度信息被压平。',
       speakerNotes: '此镜独立重置至同一斜射初始条件并切到侧视。提醒学生不能把投影曲线当作真实空间运动，更不能据投影方向单独判断三维叉乘。',
       paramPatch: { ...uniform, vParallel: 1 }, paramTweenMs: 0, simAction: 'reset-play', camera: camera(1),
-      layerOverrides: { visibleLayerIds: layers, showFbd: true, referenceFrameId: 'ground', highlightFormulaId: 'uniform-gyro-frequency' } }
+      // The comparison ends at the same physical axial position as the
+      // preceding spatial beat. Keep the unbounded physical model available
+      // in free-play, but don't leave the authored projected subject offscreen.
+      autoFreeze: { observableKey: 'z', operator: '>=', threshold: 0.8, badgeText: '同一轴向位置 0.8 m · 对比侧投影' },
+      // The native handednessTriad already draws the true projected v, B
+      // and a_L. Do not duplicate a_L with the generic FBD or clip its long
+      // formula at the portrait boundary. Teachers may opt into FBD manually.
+      layerOverrides: { visibleLayerIds: layers, showFbd: false, referenceFrameId: 'ground', highlightFormulaId: 'uniform-gyro-frequency' } }
   ]
 }];

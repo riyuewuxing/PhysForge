@@ -1,0 +1,157 @@
+{
+  "session": "new integration session, actual Turn 1",
+  "state": "CANDIDATE_SOURCE_MERGED_NOT_RUNTIME_QUALIFIED",
+  "base": "6344624b0a1f54f99cfa43086d27ac9a9fb26b9c",
+  "recoveryBase": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "old01": "0030219c105ce90083fff312d59c0c443e0b5c59",
+  "recovery01Product": "4e5af89293433bb09b217f6762013b06ec4f8bad",
+  "recovery02Product": "c6e358fe1d767347481d9be05d95577a27f0428d",
+  "recovery02Delivery": "e213c119de4f55982bd04bc402f056fb1b250751",
+  "formalStrict": 176,
+  "independentEvidence": 256,
+  "total": 258,
+  "hold": [
+    "ev-pure-em-regen-brake",
+    "ev-blended-regen-mech"
+  ],
+  "excludedCount": 1,
+  "files": [
+    {
+      "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "sha": "4174cfa442fc1e6d159a702c39b99d2e98c8a3c6",
+      "kind": "guarded_merge"
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "sha": "bd37862bc24f10b9a09ac5c587510b006636e0f0",
+      "kind": "guarded_merge"
+    },
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "sha": "0cd1c5b4c358efc90165cdcbd94a858f1516aea8",
+      "kind": "guarded_merge"
+    },
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "sha": "56eb180908c2a53cd802de689a1cc532e86e299c",
+      "kind": "guarded_merge"
+    },
+    {
+      "path": "apps/web/src/stage/e10SceneFocus.test.ts",
+      "sha": "566cc9dc16b39aea2330e22b531d459a069b1a51",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/em-3d-magnetic-fields/native-worksheet.test.ts",
+      "sha": "6b6193f6c74e441adadc33f6260ec1dd2614a769",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/em-3d-magnetic-fields/plugin.ts",
+      "sha": "f3888546232ef865789dcdd1816e96f1e15533e3",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/em-3d-magnetic-fields/storyDecks.ts",
+      "sha": "5961eae6de7b0602b960d805697fe774338f382a",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/em-electrostatic-field/live-equipotential.test.ts",
+      "sha": "6f0c198429a4a1b049a68059415d4a45747e53e9",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/em-electrostatic-field/plugin.ts",
+      "sha": "7c2878eefe2903519d14caa1d7aaf5c441fa9c69",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/geometry.ts",
+      "sha": "c9b396ab522448db04bc443a365eef718d3b9145",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/native-worksheet.test.ts",
+      "sha": "ce9316d4e71be25c061a66d49d7162e3bdc8f4c0",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/diagram.ts",
+      "sha": "fc8e586cffc1874e9b9d3be7427fdf7c2d16a2c9",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/engine.test.ts",
+      "sha": "1e69b428fab8cdd3e9974c6b84cfe6288d3b9e1b",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/native-worksheet.test.ts",
+      "sha": "851c090bf0791d786b0c30747b9a55ef2ef5f494",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/mech-collision-recoil/plugin.ts",
+      "sha": "5b156c398552cd2222b2b257bd6f21d964e10285",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/q04-final-visual.test.ts",
+      "sha": "bfbc4d76dd40a41301f55d6ab536a6e184e13e0b",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/sceneGeometry.ts",
+      "sha": "8a1467deab1570ea9da1d42c1ddea3d2cac53d2c",
+      "kind": "old01_exact"
+    },
+    {
+      "path": "apps/web/src/components/RightControlPanel.tsx",
+      "sha": "b188b94cd93e82455615e804df28c220b52ac920",
+      "kind": "recovery02_exact"
+    },
+    {
+      "path": "apps/web/src/index.css",
+      "sha": "442961239d974676612c25e3364dcded58a244aa",
+      "kind": "recovery02_exact"
+    },
+    {
+      "path": "packages/export-studio/src/pngRenderer.ts",
+      "sha": "b80a111ac8e47088eeb272416e26048a43cf28ed",
+      "kind": "recovery02_exact"
+    },
+    {
+      "path": "apps/web/src/components/ExportStudioDrawer.tsx",
+      "sha": "56edd5ecf8ff611468bd2aa08c9b0a5d569f871c",
+      "kind": "recovery02_exact"
+    },
+    {
+      "path": "simulations/stse-em-devices-suite/p06-controls.test.ts",
+      "sha": "b175f72f96b064ef0c77c320be307415d90c0bd6",
+      "kind": "recovery02_exact"
+    },
+    {
+      "path": "simulations/stse-em-devices-suite/plugin.ts",
+      "sha": "744fc4d0a118631e1db53dae05098c32747cde7a",
+      "kind": "recovery02_exact"
+    },
+    {
+      "path": "simulations/em-bounded-magnetic-field/plugin.ts",
+      "sha": "d7a7974d43f46ebb35e2340de62560f0a7f63d8b",
+      "kind": "recovery02_exact"
+    },
+    {
+      "path": "simulations/em-bounded-magnetic-field/eventCallouts.ts",
+      "sha": "a5664d5f7a9880b3cd8b83e70ae4859c0ea5d162",
+      "kind": "recovery02_exact"
+    }
+  ],
+  "arbitration": [
+    "SingleFileApp: preserve X02 and S01 layer IDs and F02 offline host changes, plus recovery02 delta",
+    "App: explicit union of X02 portrait and C01/S02 direct spatial title guards; preserve other title guards",
+    "SimulationStage: nonoverlapping old01, recovery01 and recovery02 line changes",
+    "ThreeStage: nonoverlapping old01 and recovery02 line changes"
+  ],
+  "verification": "Exact selected source blobs and conflict-marker checks; no integrated build or runtime yet. Do not promote ledger. Safe 42-model isolated fixture only; full L3 HOLD. No main, deploy, private CI, local MCP, excluded execution."
+}

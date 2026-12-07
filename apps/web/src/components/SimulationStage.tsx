@@ -1,4 +1,6 @@
 import { isStockS02Story } from '../presentation/storyCamera.js';
+import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
+type E10StagePlugin=typeof import('../../../../simulations/em-3d-magnetic-fields/plugin.js').em3dMagneticFieldsPlugin;
 import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -517,6 +519,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   showThreeRef.current = showThree;
   const storySpatialCommandRef = useRef<StorySpatialCommand | null>(null);
   const s02FlatMorphPendingRef=useRef(false);
+  const b1StockFlatMorphPendingRef=useRef(false);
   const storyCameraTweenRef = useRef<{ from: StoryView2D; to: StoryView2D; start: number; duration: number } | null>(null);
   const storyCameraUiAtRef = useRef(-Infinity);
   // E04's two running story beats explicitly follow the growing circuit
@@ -749,10 +752,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     inductionStoryMorphPendingRef.current=false;
     const stockDeviceFlat=s02FlatMorphPendingRef.current&&isStockS02Story(latestRef.current.plugin,requestedStoryDeckRef.current);
     s02FlatMorphPendingRef.current=false;
-    userTransformedViewRef.current=!(autoFrameStage&&b1Automatic===true)&&!authoredInductionFit&&!stockDeviceFlat;
+    const b1StockFlat=b1StockFlatMorphPendingRef.current&&latestRef.current.plugin.meta.id==='builder-composite-em-field'&&requestedStoryDeckRef.current===(latestRef.current.plugin as unknown as B1StagePlugin).storyDecks[0];
+    b1StockFlatMorphPendingRef.current=false;
+    userTransformedViewRef.current=!(autoFrameStage&&b1Automatic===true)&&!authoredInductionFit&&!stockDeviceFlat&&!b1StockFlat;
+    if(b1StockFlat){b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;}
     if(stockDeviceFlat)workbenchFitKeyRef.current='';
     if(autoFrameStage){
-      b1FitKeyRef.current=b1FitKey(aligned);b1FitAtRef.current=performance.now();
+      if(!b1StockFlat){b1FitKeyRef.current=b1FitKey(aligned);b1FitAtRef.current=performance.now();}
     }
     setZoomPercent(Math.round(100 * aligned.scale / Math.max(1e-6, baseScaleRef.current)));
     setOverlayViewport(aligned);
@@ -998,21 +1004,28 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       return measuredDiagramLane(v.width,v.height,os);
     };
     const q02Lane=()=>{const v=viewportRef.current;return latestRef.current.presentationMode&&v.width<=500?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();};
-    // The direct tube and exact equal-charge phone workbench have finite
-    // critical teaching anchors. Keep authored Story/manual and the signed
-    // opposite-charge scene on their established independent cameras.
-    const electroEqualPhone=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
-      viewportRef.current.width<=500&&!latestRef.current.presentationMode&&
-      pm.q1MicroC===3&&pm.q2MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&
+    // E01: exact generated equal-charge/deflection reset-pause beats may borrow
+    // the measured direct fit. Authored cameras, signed opposite stock and manual views retain ownership.
+    const electroEqualStock=p.meta.id==='em-electrostatic-field'&&pm.mode==='dipole-point-charges'&&
+      viewportRef.current.width<=500&&pm.q1MicroC===3&&pm.q2MicroC===3&&pm.x1===-1.2&&pm.x2===1.2&&
       pm.testChargeRatio===-.4&&pm.v0x===2&&pm.v0y===-.3&&pm.startY===1;
+    const electroDeck=p.meta.id==='em-electrostatic-field'?requestedStoryDeckRef.current:null;
+    const electroBeat=electroDeck&&electroDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const electroEqualStory=!!electroDeck&&electroDeck.id==='em-electrostatic-field:presets'&&
+      electroBeat?.id==='equal-same-sign-charges'&&electroBeat.simAction==='reset-pause'&&!electroBeat.camera&&latestRef.current.presentationMode;
+    const electroTubePreset=electroBeat&&['deflection-capacitor-tube','deflection-plate-contact','deflection-negative-charge','deflection-neutral'].includes(electroBeat.id)?p.presets.find(x=>x.id===electroBeat.id):null;
+    const electroTubeStory=!!electroDeck&&electroDeck.id==='em-electrostatic-field:presets'&&!!electroBeat&&!!electroTubePreset&&
+      electroBeat.simAction==='reset-pause'&&!electroBeat.camera&&latestRef.current.presentationMode&&pm.mode==='deflection-tube'&&
+      Object.entries(electroTubePreset.params).every(([key,value])=>pm[key]===value);
+    const electroEqualPhone=electroEqualStock&&(!latestRef.current.presentationMode||electroEqualStory);
     const electroTubeDirect=p.meta.id==='em-electrostatic-field'&&(pm.mode==='deflection-tube'||electroEqualPhone)&&
-      !requestedStoryDeckRef.current&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
+      (!requestedStoryDeckRef.current||electroEqualStory||electroTubeStory)&&!userTransformedViewRef.current&&!storyCameraTweenRef.current&&
       !showThreeRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
     const priorTubeFit=electroTubeFitRef.current;
     if(priorTubeFit&&(!electroTubeDirect||cameraRef.current!==priorTubeFit.applied)){
       electroTubeFitRef.current=null;
       if(p.meta.id==='em-electrostatic-field'&&cameraRef.current===priorTubeFit.applied&&
-        !userTransformedViewRef.current&&!dragModeRef.current&&!storyCameraTweenRef.current&&!requestedStoryDeckRef.current){
+        !userTransformedViewRef.current&&!dragModeRef.current&&!storyCameraTweenRef.current){
         cameraRef.current=priorTubeFit.original;viewportRef.current={...viewportRef.current,...priorTubeFit.original};
         baseScaleRef.current=priorTubeFit.zoomBase;setOverlayViewport(viewportRef.current);setZoomPercent(100);
       }
@@ -1022,7 +1035,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const tool=canvas.ownerDocument.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
       if(tool&&tool.width>0&&tool.height>0)os.push({role:'dock',rect:{left:tool.left-box.left,right:tool.right-box.left,top:tool.top-box.top,bottom:tool.bottom-box.top}});
       const safe=v.width<=500?measuredInductionPortraitLane(v.width,v.height,os):measuredDiagramLane(v.width,v.height,os);
-      const key=JSON.stringify([pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
+      const key=JSON.stringify([pm.mode,v.width,v.height,cur.resetNonce,cur.presentationMode,electroEqualStory,electroTubeStory?electroBeat?.id:null,...Object.values(safe).map(x=>Math.round(x*4)/4)]);
       const old=electroTubeFitRef.current;
       if(old?.key!==key){
         const fit=electroEqualPhone?fitE01EqualStockPhone(v,safe):fitE01DeflectionDiagram(v,safe);
@@ -1096,6 +1109,26 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         });ctx.restore();
         const fit=fitNuclearClassroom(v,pm.mode,safe,content);
         if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
+      }
+    }
+    // F02 generated reset-pause beats have no authored pose. Their docked
+    // portrait canvas changes size after Story selection; fit the actual lane
+    // rather than reusing the previous landscape/default camera.
+    const thermalDeck=p.meta.id==='thermo-cycles-kinetic-md'?requestedStoryDeckRef.current:undefined;
+    const thermalBeat=thermalDeck&&thermalDeck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const thermalStockPhone=Boolean(thermalDeck?.id==='thermo-cycles-kinetic-md:presets'&&thermalBeat&&
+      p.presets.some(preset=>preset.id===thermalBeat.id)&&thermalBeat.simAction==='reset-pause'&&!thermalBeat.camera&&
+      latestRef.current.presentationMode&&viewportRef.current.width<=500&&
+      !userTransformedViewRef.current&&!showThreeRef.current&&!storyCameraTweenRef.current&&
+      latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current);
+    if(thermalStockPhone&&drawState!==null){
+      const v=viewportRef.current;
+      const key=JSON.stringify(['F02-stock-phone',thermalBeat?.id,pm.mode,v.width,v.height,latestRef.current.resetNonce]);
+      if(key!==workbenchFitKeyRef.current){
+        const initial={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
+        const fit=fitPresentationDiagram(p.meta.id,pm,initial);
+        if(fit){workbenchFitKeyRef.current=key;cameraRef.current=fit.camera;viewportRef.current=fit.camera;
+          baseScaleRef.current=fit.camera.scale;setOverlayViewport(fit.camera);setZoomPercent(100);}
       }
     }
     const workbenchAutomatic=['builder-circuit-mna','builder-optics-ray'].includes(p.meta.id)&&!userTransformedViewRef.current&&
@@ -1208,16 +1241,35 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         }
       }
     }
+    const b1Deck=p.meta.id==='builder-composite-em-field'?requestedStoryDeckRef.current:null;
+    const b1Beat=b1Deck&&b1Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
+    const b1StockFlatStory=!!b1Deck&&b1Deck===(p as unknown as B1StagePlugin).storyDecks[0]&&
+      (b1Beat?.id==='b1-focus'||b1Beat?.id==='b1-scale')&&!showThreeRef.current&&!storyCameraTweenRef.current;
     const b1Automatic=p.meta.id==='builder-composite-em-field'&&!userTransformedViewRef.current&&
-       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
+       (!requestedStoryDeckRef.current||b1StockFlatStory)&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(b1Automatic&&drawState!==null){
       const model=p as unknown as B1StagePlugin,cur=latestRef.current,vp=viewportRef.current;
-      const key=b1FitKey(vp);
+      const safe=model.b1SafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
+      const useMeasuredUhd=cur.presentationMode&&vp.width>=2300&&vp.height>=1100;
+      if(useMeasuredUhd){
+        // Clear the actual QHD/UHD chrome with the full physical vector, not just its label.
+        // The authored Story and manual view bypass this auto-fit block.
+        for(const rect of b1BackgroundOcclusionsRef.current){
+          if(rect.top>vp.height*.65&&rect.right-rect.left>vp.width*.12)safe.bottom=Math.min(safe.bottom,rect.top-48);
+          else if(rect.left>vp.width*.65&&rect.bottom-rect.top>vp.height*.08)safe.right=Math.min(safe.right,rect.left-24);
+          else if(rect.bottom<vp.height*.27&&rect.left<vp.width*.45)safe.top=Math.max(safe.top,rect.bottom+18);
+        }
+      }
+      const key=useMeasuredUhd?JSON.stringify([b1FitKey(vp),Math.round(safe.right),Math.round(safe.top),Math.round(safe.bottom)]):b1FitKey(vp);
       const now=performance.now(),fresh=key!==b1FitKeyRef.current;
-      if(fresh||now-b1FitAtRef.current>=250){
+      // A full trail scan remains throttled. In QHD/UHD direct classroom, a cheap current
+      // particle/vector/field envelope must not wait 250ms to escape a real dock.
+      const b1State=drawState as BoundedMagneticState,b1Params=pm as BoundedMagneticParams;
+      const b1Layers=readDisplayedLayers();
+      const urgent=useMeasuredUhd&&!model.b1BoundsInViewport(model.b1FrameBounds(b1State,b1Params,b1Layers,false),vp,safe);
+      if(fresh||urgent||now-b1FitAtRef.current>=250){
         b1FitKeyRef.current=key;b1FitAtRef.current=now;
-        const bounds=model.b1FrameBounds(drawState as BoundedMagneticState,pm as BoundedMagneticParams,readDisplayedLayers());
-        const safe=model.b1SafeRect(vp.width,vp.height,cur.presentationMode,!cur.oscilloscopeCollapsed);
+        const bounds=model.b1FrameBounds(b1State,b1Params,b1Layers);
         if(fresh||!model.b1BoundsInViewport(bounds,vp,safe)){
           const next=model.b1FitViewport(bounds,vp,safe);
           cameraRef.current=next;viewportRef.current=next;
@@ -1813,10 +1865,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(collisionAutomatic&&drawState!==null){
       const model=p as unknown as CollisionStagePlugin,cur=latestRef.current,v=viewportRef.current;
       const pp=pm as CollisionRecoilParams,ss=drawState as CollisionRecoilState;
-      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.mass1,pp.mass2,pp.radius1,pp.radius2,pp.impactParamB,pp.blockLength,pp.v10,pp.v20,pp.restitutionE,pp.dragForceF,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed]);
+      // The portrait formula is a bottom-docked sibling, not a full-height
+      // side inspector. A one-pixel boundary intersection must not destroy
+      // the entire usable width. Re-read the actual lane when its geometry
+      // changes, including lazy formula sizing and fullscreen transitions.
+      const measuredSafe=cur.presentationMode&&v.width<=500
+        ?measuredInductionPortraitLane(v.width,v.height,readMeasuredObstacles()):actualLane();
+      const key=JSON.stringify([cur.resetNonce,pp.mode,pp.mass1,pp.mass2,pp.radius1,pp.radius2,pp.impactParamB,pp.blockLength,pp.v10,pp.v20,pp.restitutionE,pp.dragForceF,v.width,v.height,cur.presentationMode,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,measuredSafe]);
       const fresh=collisionSafeRef.current?.key!==key;
       if(fresh){
-        collisionSafeRef.current={key,safe:actualLane()};
+        collisionSafeRef.current={key,safe:measuredSafe};
       }
       const safe=collisionSafeRef.current!.safe;
       if(fresh||!model.collisionBoundsFit(ss,pp,v,safe)){
@@ -3297,14 +3355,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (contactSharedLabels) resolveAndDrawLabels(ctx, contactSharedLabels, vp.width, vp.height, contactFbdObstacles);
 
       // V2 画布直操手柄渲染
+      if(p.meta.id==='stse-em-devices-suite')delete canvas.dataset.s02PaintedHandles;
       if (!masked && v2.getControlHandles) {
         const handles = v2.getControlHandles(drawState, pm, vp);
+        if(p.meta.id==='stse-em-devices-suite'){
+          const base=worldToScreen(0,0,vp),up=worldToScreen(0,1,vp);
+          canvas.dataset.s02PaintedHandles=JSON.stringify({width:vp.width,height:vp.height,pixelsPerMeter:Math.abs(up.y-base.y),
+            rows:handles.filter(h=>h.showWhenIdle!==false||h.id===hoveredHandleIdRef.current)
+              .map(h=>({id:h.id,label:h.label,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
+        }
         ctx.save();
         for (const h of handles) {
           const hm=classroomHandleMark(p.meta.id,vp,h.id);
           const sPos = worldToScreen(h.position.x, h.position.y, vp);
           const hovered = h.id === hoveredHandleIdRef.current;
-          const showHandle = h.showWhenIdle !== false || hovered;
+          // The stock E10 projection is a fixed comparison of the actual
+          // v, B and a_L directions. Its vPerp parameter rail happens to end
+          // exactly on the B arrowhead. Keep the same hit target and hover
+          // control, but don't paint the idle rail over that teaching vector.
+          const deck=requestedStoryDeckRef.current;
+          const e10ProjectionHandle=p.meta.id==='em-3d-magnetic-fields'&&h.id==='particle-vperp'&&
+            deck?.id==='e10-field-and-helix'&&(p as unknown as E10StagePlugin).storyDecks.includes(deck)&&
+            pm.geometryType==='uniform-helix'&&pm.qOverM===1&&pm.uniformBz===2&&pm.vPerp===1.5&&pm.vParallel===1;
+          const showHandle = (h.showWhenIdle !== false && !e10ProjectionHandle) || hovered;
           const dampedAngleInk=p.meta.id==='mech-shm-resonance'&&h.id==='initial-angle'&&isExactM11Damped(pm);
           const angleCaptionPx=dampedAngleInk?Math.max(13,Math.round(13*classroomMarkScale(vp.width,vp.height))):0;
           const angleClearance=dampedAngleInk ? .082*getPixelsPerMeter(vp)+12 : 0;
@@ -3321,7 +3394,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             h.id === 'mass-ratio' && vp.width >= 1400 && vp.height >= 850
             ? b4AtwoodTypography(vp.width, vp.height) : null;
           const paperHandleColor = currentTheme === 'projector'
-            ? inductionForceHandle
+            ? p.meta.id==='builder-composite-em-field' && h.id==='launch-velocity' ? '#166534'
+              : p.meta.id==='builder-composite-em-field' && h.id==='field-scale' ? '#075985'
+              : inductionForceHandle
               ? '#166534'
               : p.meta.id === 'stse-em-devices-suite' && h.id === 'device-b-field'
                 ? '#075985'
@@ -3417,6 +3492,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             (p.meta.id === 'wave-vibration-coupling' && h.id === 'wave-probe' && ['transverse','standing'].includes(String(pm.mode)) && readDisplayedLayers().has('probeParticle')) ||
             (p.meta.id === 'mech-conical-turntable' && ['radius-a','radius-b'].includes(h.id) && readDisplayedLayers().has('turntable')) ||
             (p.meta.id === 'mech-collision-recoil' && h.id === 'impact-b' && readDisplayedLayers().has('construction')) ||
+            (p.meta.id === 'exp-electrical-error-lab' && pm.mode==='caliper-micrometer' && vp.width<=600 && ['vernier-jaw','micrometer-thimble'].includes(h.id) && readDisplayedLayers().has('main')) ||
             (p.meta.id === 'wave-2d-ripple-fdtd' && h.id === 'slit-sep' && readDisplayedLayers().has('waveField')) ||
             (p.meta.id === 'optics-wave-interference' && h.id === 'wavelength-tune')
           );
@@ -3566,6 +3642,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='mech-vertical-circular'&&frame&&drawState!==null){canvas.dataset.verticalRendered=JSON.stringify({t:frame.t,mode:pm.trackMode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.verticalViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.verticalAutoFit=String(verticalAutomatic);}
     if(p.meta.id==='mech-conical-turntable'&&frame&&drawState!==null){canvas.dataset.turntableRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.turntableViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.turntableAutoFit=String(turntableAutomatic);}
     if(p.meta.id==='mech-spring-separation'&&frame&&drawState!==null){canvas.dataset.springRendered=JSON.stringify({t:frame.t,inclineDeg:pm.inclineDeg,initialComp:pm.initialComp,externalForce:pm.externalForce,...p.engine.computeObservables(drawState,pm)});canvas.dataset.springViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:springHorizontalStory,inclineStockStory:springInclineStory,recontactStockStory:springRecontactStory,earlyStockStory:springEarlyStory,tangentStockStory:springTangentStory,immediateStockStory:springImmediateStory,safe:springSafeRef.current?.safe});canvas.dataset.springAutoFit=String(springAutomatic);}
+    if(p.meta.id==='em-3d-magnetic-fields'&&frame&&drawState!==null){
+      const s=drawState as Magnetic3dState,pp=pm as Magnetic3dParams,point=worldToScreen(s.position.z,s.position.y,vp);
+      canvas.dataset.magneticRendered=JSON.stringify({t:s.t,geometryType:pp.geometryType,uniformBz:pp.uniformBz,qOverM:pp.qOverM,currentI:pp.currentI,vPerp:pp.vPerp,vParallel:pp.vParallel,radiusR:pp.radiusR,position:s.position,velocity:s.velocity,B:s.fieldDefined?s.bAtParticle:null,a:s.fieldDefined?s.lorentzForce:null,fieldDefined:s.fieldDefined,domainHalted:s.domainHalted,trailCount:s.trail.length});
+      canvas.dataset.e10FlatProjection=JSON.stringify({point,radiusPx:Math.max(.033,.04*Math.max(.2,pp.radiusR))*getPixelsPerMeter(vp),width:vp.width,height:vp.height});
+    }else{delete canvas.dataset.magneticRendered;delete canvas.dataset.e10FlatProjection;}
     if(p.meta.id==='em-wireframe-rotation'&&frame&&drawState!==null){
       const model=p as unknown as WireStagePlugin,st=drawState as WireframeState,b=model.wireDiagramBounds(st,pm as WireframeParams);
       canvas.dataset.wireRendered=JSON.stringify({t:frame.t,mode:pm.mode,loopShape:pm.loopShape,fieldProfile:pm.fieldProfile,magneticB:pm.magneticB,loopSizeL:pm.loopSizeL,omegaRadS:pm.omegaRadS,eventCount:st.events.length,...p.engine.computeObservables(drawState,pm)});
@@ -3601,7 +3682,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       trailStart:(drawState as GravityAssistRendezvousState).trail[0]?.t,
       readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
-    if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm)});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
+    if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm),...(pm.device==='cyclotron'?{cyclotronAnalyticalEnergyJ:(drawState as EmDevicesState).cyclotronAnalyticalEnergyJ}:{})});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
     if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode,vp),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:nuclearLane(),stockStory:nuclearStockStory});}else delete canvas.dataset.nuclearFraming;
     if(p.meta.id==='modern-rutherford-bohr'&&frame&&drawState!==null){canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='modern-photoelectric-compton'&&frame&&drawState!==null){
@@ -3637,7 +3718,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='em-electrostatic-field'&&frame&&drawState!==null){canvas.dataset.electroView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null){const b=pendulumDirectBounds(Number(pm.lengthL),String(pm.mode),Number(pm.initialAngleDeg)),l=worldToScreen(b.minX,b.maxY,vp),r=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.pendulumFraming=JSON.stringify({automatic:pendulumAutomatic,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,width:vp.width,height:vp.height,bounds:{left:l.x,top:l.y,right:r.x,bottom:r.y},lane:pendulumLane()});}else delete canvas.dataset.pendulumFraming;
     if(p.meta.id==='mech-shm-resonance'&&frame&&drawState!==null)canvas.dataset.shmRendered=JSON.stringify({t:frame.t,mode:pm.mode,lengthL:pm.lengthL,initialAngleDeg:pm.initialAngleDeg,gravityG:pm.gravityG,massM:pm.massM,dampingGamma:pm.dampingGamma,driveAccelAmp:pm.driveAccelAmp,driveOmega:pm.driveOmega,...p.engine.computeObservables(drawState,pm)});
-    if(p.meta.id==='mech-collision-recoil'&&frame&&drawState!==null){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...p.engine.computeObservables(drawState,pm)});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.collisionAutoFit=String(collisionAutomatic);}
+    if(p.meta.id==='mech-collision-recoil'&&frame&&drawState!==null){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...p.engine.computeObservables(drawState,pm)});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.collisionAutoFit=String(collisionAutomatic);canvas.dataset.collisionSafe=JSON.stringify(collisionSafeRef.current?.safe??null);canvas.dataset.collisionBoundsFit=String(collisionAutomatic&&!!collisionSafeRef.current&& (p as unknown as CollisionStagePlugin).collisionBoundsFit(drawState as CollisionRecoilState,pm as CollisionRecoilParams,vp,collisionSafeRef.current.safe));}
     if(p.meta.id==='mech-constrained-velocity'&&frame&&drawState!==null){canvas.dataset.constrainedRendered=JSON.stringify({t:frame.t,mode:pm.mode,...p.engine.computeObservables(drawState,pm)});canvas.dataset.constrainedViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.constrainedAutoFit=String(constrainedAutomatic);}
     if(frame&&drawState!==null&&(p.meta.id==='comp-chaos-normal-coriolis'||p.meta.id==='comp-relativity-quantum-tunneling')){
       const advanced=p.meta.id==='comp-chaos-normal-coriolis';
@@ -3855,8 +3936,23 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const spec = isSimulationPluginV3(currentPlugin) ? currentPlugin.spatial3D : undefined;
           const duration = storyCameraDuration(camera.durationMs);
           let view = camera.view2D && validStoryView2D(camera.view2D) ? camera.view2D : undefined;
-          const spatialView = camera.view3D && validStoryView3D(camera.view3D) ? camera.view3D : undefined;
+          let spatialView = camera.view3D && validStoryView3D(camera.view3D) ? camera.view3D : undefined;
+          const stockE10=currentPlugin.meta.id==='em-3d-magnetic-fields'&&storyDeck.id==='e10-field-and-helix'&&
+            !!(currentPlugin as unknown as E10StagePlugin).storyDecks.includes(storyDeck);
+          // Preserve the authored azimuth and polar angle. Only the exact
+          // stock portrait coil/circle beats need a lower subject to clear the
+          // measured title + vector legend, not a general camera override.
+          const e10StageWidth=stageBoxRef.current?.clientWidth??viewportRef.current.width;
+          if(stockE10&&spatialView?.morphT===0&&e10StageWidth<600&&latestRef.current.params.vParallel===0){
+            spatialView={...spatialView,target:[spatialView.target[0],spatialView.target[1]+.65,spatialView.target[2]]};
+          }
           const stockDevice=isStockS02Story(currentPlugin,requestedStoryDeckRef.current);
+          const stockB1=currentPlugin.meta.id==='builder-composite-em-field'&&requestedStoryDeckRef.current===(currentPlugin as unknown as B1StagePlugin).storyDecks[0]&&viewportRef.current.width>=2300&&viewportRef.current.height>=1100;
+          b1StockFlatMorphPendingRef.current=!!(stockB1&&spatialView?.morphT===1&&showThreeRef.current);
+          if(stockB1&&spatialView?.morphT===1&&!showThreeRef.current){
+            userTransformedViewRef.current=false;b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;
+            storyCallbacksRef.current.onStoryView3d?.(false);return;
+          }
           s02FlatMorphPendingRef.current=!!(stockDevice&&spatialView?.morphT===1&&showThreeRef.current);
           if(stockDevice&&spatialView?.morphT===1&&!showThreeRef.current){
             // In stock flat beats the apparatus, not a stale viewport pose, owns fit.
@@ -3918,6 +4014,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             workbenchFitKeyRef.current='';
             if(!s02FlatMorphPendingRef.current&&!storyCameraTweenRef.current)userTransformedViewRef.current=false;
           }
+          if(latestRef.current.plugin.meta.id==='builder-composite-em-field'&&storyDeck===(latestRef.current.plugin as unknown as B1StagePlugin).storyDecks[0]&&
+            viewportRef.current.width>=2300&&viewportRef.current.height>=1100&&(beat.id==='b1-focus'||beat.id==='b1-scale')&&!b1StockFlatMorphPendingRef.current&&!storyCameraTweenRef.current){
+            userTransformedViewRef.current=false;b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;
+          }
           storyCallbacksRef.current.onStoryBeat?.(index);
         },
         onAutoFreezeTriggered: (badge) => storyCallbacksRef.current.onStoryFreeze?.(badge)
@@ -3943,6 +4043,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       storySpatialCommandRef.current = null;
       inductionStoryFollowRef.current=false;inductionStoryMorphPendingRef.current=false;inductionStoryHudTopRef.current=null;
       s02FlatMorphPendingRef.current=false;
+      b1StockFlatMorphPendingRef.current=false;
       storyOwnerRef.current = undefined;
       storyParamsRef.current = null;
       storyDirtyRef.current = false;

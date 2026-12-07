@@ -142,6 +142,10 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
       const max = field.max ?? 100;
       const progress = max > min ? Math.max(0, Math.min(100, ((numberValue - min) / (max - min)) * 100)) : 0;
       const effectiveStep = classroomCompressionStep(plugin.meta.id==='mech-spring-separation',field.key,params,numberValue,field.step);
+      // S02 stock physical constants are not multiples of the coarse editing step.
+      // Native range 'any' preserves their actual value instead of silently rounding it.
+      const s02ExactConstant=plugin.meta.id==='stse-em-devices-suite'&&['massKg','chargeC'].includes(field.key);
+      const s02Scientific=s02ExactConstant||(plugin.meta.id==='stse-em-devices-suite'&&field.key==='hallDensityPerM3');
       const decimals = String(effectiveStep ?? '').split('.')[1]?.length ?? 1;
       const showForcedDriveFrequency=plugin.meta.id==='mech-shm-resonance'&&params.mode==='forced-resonance'&&field.key==='driveOmega';
       const showHallThicknessMm = plugin.meta.id === 'stse-em-devices-suite' &&
@@ -154,6 +158,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             <span data-testid={`param-value-${field.key}`} className="shrink-0 font-mono tabular-nums text-slate-100">
               {showHallThicknessMm
                 ? `${mToMm(numberValue).toFixed(2)} mm`
+                : s02Scientific ? `${numberValue.toPrecision(s02ExactConstant?12:6)} ${field.unit ?? ''}`
                 : showForcedDriveFrequency ? `${numberValue.toFixed(3)} ${field.unit ?? ''}`
                 : <>{plugin.meta.id==='builder-circuit-mna'&&field.key==='capacitance'&&numberValue<.01?numberValue.toPrecision(6):numberValue.toFixed(plugin.meta.id==='modern-nuclear-recoil-decay'&&field.key==='massDefectU'?6:Math.min(Math.max(decimals, 1), ['xrayWavelengthNm','targetVernierMm','targetMicrometerMm'].includes(field.key) ? 3 : 2))} {field.unit ?? ''}</>}
             </span>
@@ -164,7 +169,7 @@ export const RightControlPanel: React.FC<RightControlPanelProps> = ({
             data-testid={`param-slider-${field.key}`}
             min={field.min}
             max={field.max}
-            step={effectiveStep}
+            step={s02ExactConstant?'any':effectiveStep}
             value={numberValue}
             onChange={(event) => onUpdateParam(field.key, Number(event.target.value))}
             className="pf-slider pf-touch-target"

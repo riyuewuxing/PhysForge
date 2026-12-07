@@ -12,7 +12,7 @@ const pointBox=(p:ScreenPoint,r:number):SymbolRect=>({left:p.x-r,right:p.x+r,top
 
 // Clip a line segment to a padded axis-aligned label box. A bounding-box
 // intersection alone would incorrectly reject the empty corners of diagonal arcs.
-function intersects(a:ScreenPoint,b:ScreenPoint,r:SymbolRect){
+export function b1SegmentIntersectsRect(a:ScreenPoint,b:ScreenPoint,r:SymbolRect){
   let lo=0,hi=1;
   const dx=b.x-a.x,dy=b.y-a.y;
   for(const [p,q] of [[-dx,a.x-r.left],[dx,r.right-a.x],[-dy,a.y-r.top],[dy,r.bottom-a.y]] as const){
@@ -51,7 +51,7 @@ export function layoutB1EventCallouts(
         for(const [a,b] of segments){
           if(Math.max(a.x,b.x)<padded.left||Math.min(a.x,b.x)>padded.right
             ||Math.max(a.y,b.y)<padded.top||Math.min(a.y,b.y)>padded.bottom)continue;
-          if(intersects(a,b,padded))trackHits++;
+          if(b1SegmentIntersectsRect(a,b,padded))trackHits++;
         }
         const stemEnd={x:clamp(anchor.x,left,left+w),y:clamp(anchor.y,top,top+h)};
         const score=200*(trackHits>0?1:0)+5*trackHits+Math.hypot(stemEnd.x-anchor.x,stemEnd.y-anchor.y);

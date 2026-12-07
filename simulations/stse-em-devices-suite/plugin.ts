@@ -34,14 +34,14 @@ const paramSchema: readonly ParamFieldSpec<EmDevicesParams>[] = [
   { key: 'eFieldVPerM', kind: 'number', label: '电场强度 E', unit: 'V/m', defaultValue: 2e5, min: 1e4, max: 5e5, step: 1e4 },
   { key: 'bFieldT', kind: 'number', label: '主磁场 B', unit: 'T', defaultValue: 1.5, min: 0.2, max: 4.0, step: 0.1 },
   { key: 'bDeflectT', kind: 'number', label: '偏转磁场 B₂', unit: 'T', defaultValue: 0.5, min: 0.2, max: 2.0, step: 0.1 },
-  { key: 'particleSpeedMps', kind: 'number', label: '入射/流速 v', unit: 'm/s', defaultValue: 2e5, min: 100, max: 4e5, step: 500 },
+  { key: 'particleSpeedMps', kind: 'number', label: '入射/流速 v', unit: 'm/s', defaultValue: 2e5, min: 100, max: 4e5, step: 100 },
   { key: 'chargeC', kind: 'number', label: '粒子电荷 q', unit: 'C', defaultValue: 1.602176634e-19, min: 1e-20, max: 1e-18, step: 1e-20 },
   { key: 'massKg', kind: 'number', label: '粒子质量 m', unit: 'kg', defaultValue: 1.67262192369e-27, min: 1e-28, max: 1e-25, step: 1e-28 },
   { key: 'cyclotronRadiusM', kind: 'number', label: 'D 形盒半径 R_max', unit: 'm', defaultValue: 0.45, min: 0.15, max: 1.2, step: 0.05 },
   { key: 'cyclotronVoltageV', kind: 'number', label: '加速高频电压 U', unit: 'V', defaultValue: 25000, min: 5000, max: 60000, step: 5000 },
   { key: 'relativisticDetune', kind: 'boolean', label: '启用相对论质速失谐', defaultValue: false },
   { key: 'hallCurrentA', kind: 'number', label: '霍尔控制电流 I', unit: 'A', defaultValue: 3.0, min: 0.5, max: 8.0, step: 0.5 },
-  { key: 'hallDensityPerM3', kind: 'number', label: '载流子浓度 n', unit: '/m³', defaultValue: 2e24, min: 1e22, max: 1e26, step: 1e23 },
+  { key: 'hallDensityPerM3', kind: 'number', label: '载流子浓度 n', unit: '/m³', defaultValue: 2e24, min: 1e22, max: 1e26, step: 1e22 },
   { key: 'hallThicknessM', kind: 'number', label: '元件厚度 d', unit: 'm', defaultValue: 0.0005, min: 0.0002, max: 0.003, step: 0.0001 },
   {
     key: 'carrierType',
@@ -179,7 +179,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 100,
         "max": 400000,
-        "step": 500,
+        "step": 100,
         "precision": 0
       },
       {
@@ -241,7 +241,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "/m³",
         "min": 1e+22,
         "max": 1e+26,
-        "step": 1e+23,
+        "step": 1e+22,
         "precision": 3
       },
       {
@@ -293,7 +293,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 100,
         "max": 400000,
-        "step": 500,
+        "step": 100,
         "precision": 0
       }
     ],
@@ -377,7 +377,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 100,
         "max": 400000,
-        "step": 500,
+        "step": 100,
         "precision": 0
       },
       {
@@ -483,8 +483,17 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         width:part.width,height:part.height, hatch:part.material==='rail' });
     }
     for (const p of diagram.fields) primitives.push({kind:'fieldMarker',x:p.x,y:p.y,symbol:'dot',radius:0.04});
-    for (const cue of diagram.cues) primitives.push({kind:'arrow',x1:cue.x,y1:cue.y,x2:cue.x+cue.dx,y2:cue.y+cue.dy,label:cue.label});
-    for (const label of diagram.labels) primitives.push({kind:'text',...label,align:'middle',svgFontSize:16});
+    // Print-only caption placement: physical apparatus and arrow endpoints stay unchanged.
+    for (const cue of diagram.cues) {
+      const hallDrift=cue.id==='hall-carrier-drift';
+      primitives.push({kind:'arrow',x1:cue.x,y1:cue.y,x2:cue.x+cue.dx,y2:cue.y+cue.dy,...(hallDrift?{}:{label:cue.label})});
+      if(hallDrift)primitives.push({kind:'text',x:-.10,y:-.18,text:cue.label,align:'middle',svgFontSize:16});
+    }
+    for (const label of diagram.labels) {
+      if(label.text==='RF'&&state.cyclotron&&Math.abs(state.cyclotron.rfVoltageV)>1e-6)continue;
+      const terminal=isSensorDevice(params.device)&&/^(上|下) /.test(label.text);
+      primitives.push({kind:'text',...label,...(terminal?{x:1.35}:{}),align:'middle',svgFontSize:16});
+    }
     if(state.cyclotron){
       const history=cyclotronHistory(params,state.cyclotron);
       for(const arc of history)primitives.push({kind:'trajectory',points:arc.points.map(v=>deviceDiagramPoint(v.x,v.y)),strokeWidth:0.6});
@@ -493,7 +502,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     primitives.push({kind:'trajectory',points:state.trail.slice(-121).map(p=>deviceDiagramPoint(p.x,p.y)),strokeWidth:1.5});
     if(state.cyclotron){
       const sign=Math.sign(state.cyclotron.rfVoltageV);
-      if(Math.abs(state.cyclotron.rfVoltageV)>1e-6)primitives.push({kind:'arrow',x1:-0.25-sign*0.13,y1:0.94,x2:-0.25+sign*0.13,y2:0.94,label:'RF'});
+      if(Math.abs(state.cyclotron.rfVoltageV)>1e-6)primitives.push({kind:'arrow',x1:-0.25-sign*0.13,y1:1.04,x2:-0.25+sign*0.13,y2:1.04,label:'RF'});
     }
     const position=deviceDiagramPoint(state.particlePos.x,state.particlePos.y);
     primitives.push({kind:'circle',cx:position.x,cy:position.y,r:0.035,fill:true});
@@ -593,10 +602,10 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       if(params.device==='cyclotron'&&label.text.startsWith('D 形盒')&&viewport.presentationReadoutArea){
         baseline=Math.max(baseline,viewport.presentationReadoutArea.top+summaryPx+subPx+22);
       }
-      if(params.device==='mhd-generator'&&label.text.startsWith('下 ')){
+      if((params.device==='mhd-generator'||params.device==='em-flowmeter')&&label.text.startsWith('下 ')){
         // Clear the actual lower electrode and its conductor, in CSS pixels.
         // Leave the shared world geometry (including 3D and DiagramIR) intact.
-        const electrode=diagram.parts.find(part=>part.id==='mhd-electrode-lower');
+        const electrode=diagram.parts.find(part=>part.id===(params.device==='mhd-generator'?'mhd-electrode-lower':'flowmeter-lower-electrode'));
         if(electrode){
           const edge=m.toScreen(label.x,electrode.y-electrode.height/2).y;
           baseline=edge+ctx.measureText(label.text).actualBoundingBoxAscent+4*mark;
