@@ -1603,3 +1603,16 @@ input[type="range"].pf-slider::-moz-range-thumb {
     outline: 1px solid #64748b;
   }
 }
+
+/* S02: actual projector select is a dark utility in every landscape Story too. */
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"][data-app-mode="story"] [data-testid="story-deck-select"] {
+  background: #f8fafc !important; color: #1e293b !important; outline: 1px solid #64748b;
+}
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="story-deck-select"] option { background:#f8fafc; color:#1e293b; }
+/* Direct 3D title now occupies its own lane, just as in authored 3D Story. */
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) { color:var(--pf-text); filter:none; }
+[data-theme="projector"] [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="presentation-stage-area"]:has([data-testid="three-stage-container"] canvas) > [data-testid="fullscreen-title"]:not(.absolute) > div:nth-child(2) { color:var(--pf-text-muted); }
+/* S02 compact dock: retain all expressions and real scroll, without wasting vertical padding. */
+@media (min-width:1000px) and (max-height:760px) and (orientation:landscape) {
+  #root [data-testid="app-shell"][data-model-id="stse-em-devices-suite"] [data-testid="fullscreen-formula"][data-layout="docked"] { padding-block: 6px; }
+}

@@ -223,7 +223,8 @@ const ClassroomApp: React.FC = () => {
   // authored Story decks. The existing formula lane and camera own their
   // geometry; wrapping changes neither physical state nor desktop typography.
   const wrapPortraitTitle = portraitViewport;
-  const reservePresentationTitle = portraitRollingLayout || portraitChaosLayout || portraitFusionLayout || portraitCapacitorLayout || portraitHalfLifeLayout || portraitInductionLayout || s02StockStory || portraitGeneratorLayout || portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
+  const s02DirectSpatial = plugin.meta.id==='stse-em-devices-suite' && store.appMode==='stage' && store.view3dEnabled;
+  const reservePresentationTitle = s02DirectSpatial || portraitRollingLayout || portraitChaosLayout || portraitFusionLayout || portraitCapacitorLayout || portraitHalfLifeLayout || portraitInductionLayout || s02StockStory || portraitGeneratorLayout || portraitMechanicsLayout || ['em-transformer-grid','thermo-piston-gas-laws', 'em-electrostatic-field', 'em-ac-field-oscilloscope', 'builder-circuit-mna', 'stse-gravity-assist-rendezvous', 'exp-mechanics-error-lab', 'modern-photoelectric-compton', 'thermo-cycles-kinetic-md', 'stse-em-launch-regen-brake', 'builder-mechanics-lab'].includes(plugin.meta.id) || (plugin.meta.id === 'modern-rutherford-bohr' && store.params.mode === 'rutherford');
   // E04 authored spatial cameras own their pose; reserve actual canvas space rather than refitting behind an overlay.
   // On big landscape M07 Story, the overlay hides the sweep's right plotted endpoint.
   const dockTurntableStorySweep = wideLandscapeViewport && store.appMode === 'story' &&
@@ -235,13 +236,13 @@ const ClassroomApp: React.FC = () => {
     storyDeck?.id === 'wave-vibration-coupling:presets' &&
     (storyDeck.beats[store.storyBeatIndex]?.id === 'transverse-slope-rule' ||
       (store.storyBeatIndex < 0 && store.activePresetId === 'transverse-slope-rule'));
-  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (s02StockStory || densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
+  const dockPresentationFormula = store.fullscreenPresentation && hasPresentationFormula && (s02DirectSpatial || s02StockStory || densePresentationLayout || dockTurntableStorySweep || dockWaveSlopeStory || (store.appMode === 'story' && plugin.meta.id === 'em-induction-double-rod') || plugin.meta.id === 'em-3d-magnetic-fields' || plugin.meta.id === 'builder-optics-ray' || (portraitViewport && plugin.meta.id==='exp-mechanics-error-lab'));
   // The Hohmann card has two stacked formulas plus a three-row readout.
   // Recover vertical padding only in its portrait dock; the math stays full size.
   const compactHohmannPortrait = dockPresentationFormula && portraitViewport &&
     plugin.meta.id === 'astro-orbital-mechanics' && store.params.mode === 'hohmann-transfer';
   const portraitDockedControls=portraitViewport&&dockPresentationFormula;
-  const dockPresentationControls=store.appMode === 'story' || portraitDockedControls || densePresentationLayout;
+  const dockPresentationControls=store.appMode === 'story' || s02DirectSpatial || portraitDockedControls || densePresentationLayout;
   const highlightedFormulaId = storyDeck?.beats[store.storyBeatIndex]?.layerOverrides?.highlightFormulaId;
   const highlightedReadOnly = highlightedFormulaId && !liveFormulas.some((spec) => spec.id === highlightedFormulaId)
     ? store.telemetry.formulaItems.filter((item) => item.id === highlightedFormulaId) : [];
