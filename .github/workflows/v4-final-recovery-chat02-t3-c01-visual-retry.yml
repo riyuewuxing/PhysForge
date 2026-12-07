@@ -1,4 +1,4 @@
-name: V4 Recovery Chat02 Turn 3 C01 direct spatial visual retry
+name: V4 Recovery Chat02 new cluster T1 C01 caption and projector contrast
 on:
   push:
     branches: ['cloud/v4-final-recovery-chat02']
@@ -7,7 +7,17 @@ permissions:
   contents: read
   actions: read
 jobs:
-  scoped-s02-sensors:
+  scoped-c01-spatial:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: phone-compact
+            sizes: phone compact
+          - batch: hd-fhd
+            sizes: hd fhd
+          - batch: qhd-uhd
+            sizes: qhd uhd
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -76,7 +86,7 @@ jobs:
           run-id: 47505311002
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Actual C01 mesh trajectories and native print downloads
+      - name: Actual C01 direct spatial geometry and dock title contrast
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
@@ -85,14 +95,14 @@ jobs:
           node --check docs/final-parallel/recovery-chat02/c01-spatial-t3.mjs
           node --check docs/final-parallel/recovery-chat02/print-t3.mjs
           status=0
-          for size in phone compact uhd; do
+          for size in ${{ matrix.sizes }}; do
             node docs/final-parallel/recovery-chat02/c01-spatial-t3.mjs "$size" || status=1
           done
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recovery-chat02-t3-c01-visual-retry
+          name: recovery-chat02-t1-c01-spatial-${{ matrix.batch }}
           path: |
             artifacts/dot-p04-isolated-build/
             artifacts/recovery-chat02-t3-c01-spatial-*/
