@@ -23,7 +23,18 @@ function inspect(){
  if(!s||!r)return null;
  const local=e=>{const b=e.getBoundingClientRect();return {left:b.left-r.left,right:b.right-r.left,top:b.top-r.top,bottom:b.bottom-r.top};};
  const overlays=['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','floating-scope-dock','b1-field-caption','three-vector-legend','three-axis-widget'].flatMap(id=>{const e=document.querySelector('[data-testid='+id+']');return e&&e.getClientRects().length?[{id,...local(e)}]:[]});
- return {t:Number(s.dataset.b1RenderTime),time:Number(s.dataset.b1Time),bounds:JSON.parse(s.dataset.b1ScreenBounds||'null'),particles:JSON.parse(s.dataset.b1MeshParticles||'null'),overlays,morph:Number(s.dataset.morphT),size:{w:r.width,h:r.height},auto:s.dataset.b1AutoFit};
+ const title=document.querySelector('[data-testid=fullscreen-title]'), dockedTitle=title&&!title.classList.contains('absolute');
+ const luminance=color=>{
+  const ctx=document.createElement('canvas').getContext('2d');ctx.fillStyle=color;
+  const rgb=ctx.fillStyle;
+  const m=/^#([0-9a-f]{6})$/i.exec(rgb);if(!m)return null;
+  return [0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+ };
+ const bg=luminance(getComputedStyle(document.documentElement).getPropertyValue('--pf-bg').trim());
+ const titleInk=dockedTitle&&document.documentElement.dataset.theme==='projector'?[...title.children].slice(0,2).map(el=>{
+  const fg=luminance(getComputedStyle(el).color);return fg===null||bg===null?null:(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+ }):null;
+ return {titleInk,t:Number(s.dataset.b1RenderTime),time:Number(s.dataset.b1Time),bounds:JSON.parse(s.dataset.b1ScreenBounds||'null'),particles:JSON.parse(s.dataset.b1MeshParticles||'null'),overlays,morph:Number(s.dataset.morphT),size:{w:r.width,h:r.height},auto:s.dataset.b1AutoFit};
 }
 try{
  for(const id of ids){
@@ -37,6 +48,7 @@ try{
   const frame=await page.evaluate(inspect),name=id+'-'+tag+'.png',buf=await page.screenshot({path:path.join(output,name)});const issues=[];let physical=null;
   if(checkSpatial){
    const {particles,t,overlays,size}=frame;try{physical=auditC01Spatial(id,t,particles);}catch(e){issues.push({type:'independent-mesh-oracle',error:String(e)});}
+   if(frame.titleInk!==null&&(frame.titleInk.length!==2||frame.titleInk.some(r=>r===null||r<4.5)))issues.push({type:'docked-projector-title-contrast',ratios:frame.titleInk});
    const caption=overlays.find(o=>o.id==='b1-field-caption');
    if(!caption)issues.push({type:'missing-caption'});else for(const o of overlays)if(o!==caption&&overlap(caption,o))issues.push({type:'caption-overlap',o,caption});
    for(const p of particles){const b={left:p.screen.x-5,right:p.screen.x+5,top:p.screen.y-5,bottom:p.screen.y+5};
