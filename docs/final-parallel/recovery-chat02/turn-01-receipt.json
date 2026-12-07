@@ -1,0 +1,53 @@
+{
+  "turn": 1,
+  "checkpoint": "incremental",
+  "product": "bae8c1bb809e7f2a5f9217fb3a97e539287cefe0",
+  "startingBase": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "strictNew": 0,
+  "strictAssigned": 0,
+  "assigned": 13,
+  "historicalStrict": 22,
+  "historicalTotal": 41,
+  "parallelObserved": "0a35399804b18427c508679cb91dee91bee2e21c",
+  "runs": [
+    {
+      "id": 47750556314,
+      "source": "3ae44e311a218f8ea4b82ed1f49b8ed3452b1b3d",
+      "result": "failure",
+      "tests": "52/52",
+      "artifact": 16028894832,
+      "zipSha256": "d3e608ec50b596ef8cd940a7665ad077ce06fca4357db4c913dc162e47a95127",
+      "scoped": "S02 six pointer/layer; six phone captures; C01 interaction timeout and glyph mask"
+    },
+    {
+      "id": 47751076572,
+      "source": "bae8c1bb809e7f2a5f9217fb3a97e539287cefe0",
+      "result": "success",
+      "tests": "31/31",
+      "artifact": 16029039895,
+      "zipSha256": "3e7afb892332de099e10657f25b608b3ff8f042aa7f0c3551cdc5aacbf333827",
+      "scoped": "10 real late UHD captures; 34 actual painted particles; max world error 7.343e-10 m, velocity 4.295e-10 m/s, event 1.545e-10 s; all 30 PNG hashes verified"
+    }
+  ],
+  "prior": [
+    {
+      "run": 47707622244,
+      "zipSha256": "c13553fe5bbf8a75c8da17b336092379c31dbfef8dee76da4dbcc6871efed907",
+      "finding": "scaling projector late physical endpoint under bottom dock"
+    },
+    {
+      "run": 47712107664,
+      "zipSha256": "9ce538b67cc6878e39a68ad5f2fbea81782c7e05af446e685681e4db035cbb12"
+    },
+    {
+      "run": 47703250682,
+      "zipSha256": "ee95eb331ee41a86830b4b4fc4c7c56f8fdb5c8b4e582f3526c75740c15b4f2e"
+    },
+    {
+      "run": 47700606633,
+      "zipSha256": "659a4908f0d15c0e55254f531aba7158399ce569f71aa96dd334d2475d4ffc0c"
+    }
+  ],
+  "restrictions": "public ubuntu runner; isolated C01/S02 fixture omits entire mixed S03 model; no release, excluded-mode execution or cross-branch writes",
+  "wallTime": "not sampled"
+}
