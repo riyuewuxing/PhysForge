@@ -11,3 +11,5 @@ Next: exact candidate public isolated P04 risk originals, native and file replay
 
 ### Turn 1 increment — R02 and R03
 - R02 exact product 0a35399804b18427c508679cb91dee91bee2e21c / run 47751395611: only Minkowski compact footer pair remains. Other five automatic Story matrices pass. Historical event raw samples independently recalculated, exact physics-core tree match; see turn01-r02-receipt.json. Original review still pending for final strict status. R03 fixes only Minkowski nonportrait footer and bounds and runs impacted display/native/offline checks.
+
+- R03 source 15ca8aaade8a2948db6467b973e34c9936ce7334 failed existing desktop-bounds assertion, so no result promoted. R04 corrects scope to 480–1100px, preserves original test, adds targeted regression, compact browser rerun. Red artifact 16029768442.

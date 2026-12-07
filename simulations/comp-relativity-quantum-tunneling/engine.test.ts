@@ -91,6 +91,16 @@ describe('C03 compact presentation regression',()=>{
     expect(typeof semantics==='function'?semantics(p):semantics).toBe('static-analytic');
     expect(stepRelativityQuantum(s,p,2).nextState.t).toBe(0);
   });
+  it('reserves extra Minkowski footer separation only in short landscape viewports',()=>{
+    const p=getPreset(2),s=createInitialState(p),v:Viewport={...phone,width:1024,height:430,dpr:1};
+    const b=relativityBounds(p,v),labels=texts(p,s,v);
+    expect(b).toEqual({minX:-4.55,minY:-2.74,maxX:4.55,maxY:2.66});
+    const interval=labels.find(q=>q.text.includes('跨系误差'))!,footer=labels.find(q=>q.text.startsWith('光锥斜率'))!;
+    expect(interval.y-footer.y).toBeGreaterThanOrEqual(.24);
+    expect(footer.y-b.minY).toBeGreaterThan(.1);
+    expect(relativityBounds(p,{...v,width:1440})).toEqual(relativityBounds(p));
+    expect(relativityBounds(getPreset(0),v)).toEqual(relativityBounds(getPreset(0)));
+  });
   it('keeps the normal desktop bounds and complete desktop captions unchanged',()=>{
     const p=getPreset(2),s=createInitialState(p),labels=texts(p,s),b=relativityBounds(p);
     expect(b).toEqual({minX:-4.55,minY:-2.66,maxX:4.55,maxY:2.66});
