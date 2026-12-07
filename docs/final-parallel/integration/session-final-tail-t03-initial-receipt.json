@@ -1,0 +1,103 @@
+{
+  "session": "integration-20261207-final-tail",
+  "turn": 3,
+  "status": "INITIAL_REGRESSION_RED_E10_REPAIR_IN_PROGRESS",
+  "product": "703fc2fc1628b7c08cf3f6e28198433cca017783",
+  "source": "3c6bf6e38b5b2ab64679f276593ea1415ceca986",
+  "run": 47858885868,
+  "jobs": {
+    "success": 9,
+    "failure": 1
+  },
+  "tests": {
+    "files": 231,
+    "passed": 1670,
+    "packs": 6,
+    "questions": 20,
+    "scenes": 10,
+    "invariants": 23,
+    "independentZipDigestCRC": true
+  },
+  "formula": {
+    "models": 42,
+    "keys": 256,
+    "rows": 2552,
+    "minFontPx": 18,
+    "horizontalOverflow": 0,
+    "images": 20,
+    "independentZipDigestCRC": true
+  },
+  "red": {
+    "job": 146767264244,
+    "artifact": 16078510546,
+    "location": "scripts/visual-audit.mjs:4490",
+    "failure": "original E10 P0 hero-layout wait timed out; earlier current body occupies ~35% of full 1024px viewport, gate requires 43%; other conditions still require exact rerun; previous E04/B2/B3 progress retained",
+    "thresholdUnchanged": true
+  },
+  "artifacts": [
+    {
+      "id": 16078510546,
+      "name": "final-tail-t03-p0",
+      "digest": "sha256:d82b4fb1e9b531fd00f0e7ca0527ef8e70e5e4914d7760f34765b6118bc3a21d"
+    },
+    {
+      "id": 16078231143,
+      "name": "final-tail-t03-same-product-scoped",
+      "digest": "sha256:b1f9a4b2d1d498d4c16cd03d689174e4dbbe4c9980088cb5b118c970ffaed914"
+    },
+    {
+      "id": 16078196388,
+      "name": "final-tail-t03-formula-reference-0",
+      "digest": "sha256:bd2900eb2fce7d1bebaafb0e9c3297e6876cf15c533bac3fd7506db6f23e0ad7"
+    },
+    {
+      "id": 16076999525,
+      "name": "final-tail-t03-formula-reference-3",
+      "digest": "sha256:bbd4ed8b02b097c24cead4a7e02be68a20d50413cb2685dd70ef38a96ade0c4a"
+    },
+    {
+      "id": 16076937667,
+      "name": "final-tail-t03-e2e-subpath",
+      "digest": "sha256:7816979c01465c8d9d5a19df57d4abac29f492fa1b6a86271bf9993fe85031ca"
+    },
+    {
+      "id": 16076352995,
+      "name": "final-tail-t03-pwa-vault-subpath",
+      "digest": "sha256:25d6466be60a244468b364f88a060e23576bfaf7281378afcb6e0ba8e0b21a6f"
+    },
+    {
+      "id": 16076352984,
+      "name": "final-tail-t03-formula-reference-1",
+      "digest": "sha256:712a68677b5fbb1674627523863bd4af804e8350572dfeac208fea4fdacafb3b"
+    },
+    {
+      "id": 16076332699,
+      "name": "final-tail-t03-pwa-vault-root",
+      "digest": "sha256:0d3b66aa4a881e1dc39256dc160c53947885cb6edf39703760bbd394c89dcba4"
+    },
+    {
+      "id": 16076054902,
+      "name": "final-tail-t03-e2e-root",
+      "digest": "sha256:5cd85954bd78c3f4cd211496879d2cc8166b631204e9dc908246d47a6360e232"
+    },
+    {
+      "id": 16075983560,
+      "name": "final-tail-t03-formula-reference-2",
+      "digest": "sha256:5a5711e5f348e440ba33e154f18265371b829c289e71b42fc6ff4fce4c0a7ab8"
+    }
+  ],
+  "repair": {
+    "product": "97229ebbf2223f785ebc0f375100affe52f87bc3",
+    "source": "5307e0a7768ca06d268f2863f0795bab58627458",
+    "run": 47860114044,
+    "scope": "two runtime files; opt-in higher fill retains hard 24px margin, E10 auto direct hero pose only; no physics, ledger, or export change",
+    "status": "NOT_YET_ACCEPTED"
+  },
+  "formal": {
+    "frozen": 176,
+    "candidate": 256,
+    "total": 258,
+    "hold": 2
+  },
+  "constraints": "public isolated fixture only, no main/deploy/local/credential/excluded execution"
+}
