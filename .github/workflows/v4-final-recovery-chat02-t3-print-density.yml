@@ -1,4 +1,4 @@
-name: V4 Recovery Chat02 Turn 3 print density verification
+name: V4 Recovery Chat02 new cluster T1 C01 native field-mark clearance
 on:
   push:
     branches: ['cloud/v4-final-recovery-chat02']
@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  scoped-s02-sensors:
+  scoped-c01-native:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -76,7 +76,19 @@ jobs:
           run-id: 47505311002
           github-token: ${{ github.token }}
           path: artifacts/runner-fonts
-      - name: Actual C01 mesh trajectories and native print downloads
+      - name: Targeted C01 engine and geometry regression
+        run: |
+          mkdir -p artifacts/recovery-chat02-tests
+          pnpm exec vitest run simulations/em-bounded-magnetic-field --reporter=json --outputFile=artifacts/recovery-chat02-tests/tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const r=JSON.parse(fs.readFileSync('artifacts/recovery-chat02-tests/tests.json','utf8'));
+          assert.equal(r.success,true);assert.ok(r.numTotalTests>0);
+          for(const file of ['engine.test.ts','backgroundSymbolOcclusion.test.ts']){
+            const s=r.testResults.find(t=>t.name.endsWith('/'+file));assert.ok(s&&s.assertionResults.length>0&&s.assertionResults.every(a=>a.status==='passed'),file);
+          }
+          JS
+      - name: Actual C01 native SVG and 600 DPI print clearance
         run: |
           (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
@@ -84,16 +96,14 @@ jobs:
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/recovery-chat02/c01-spatial-t3.mjs
           node --check docs/final-parallel/recovery-chat02/print-t3.mjs
-          status=0
-          node docs/final-parallel/recovery-chat02/print-t3.mjs c01 native || status=1
-          node docs/final-parallel/recovery-chat02/print-t3.mjs s02 native || status=1
-          exit "$status"
+          node docs/final-parallel/recovery-chat02/print-t3.mjs c01 native
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: recovery-chat02-t3-print-density
+          name: recovery-chat02-t1-c01-native-clearance
           path: |
             artifacts/dot-p04-isolated-build/
-            artifacts/recovery-chat02-t3-print-*/
+            artifacts/recovery-chat02-t3-print-c01/
+            artifacts/recovery-chat02-tests/
           if-no-files-found: error
           retention-days: 14
