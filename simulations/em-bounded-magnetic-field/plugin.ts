@@ -514,7 +514,38 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     }
     primitives.push({kind:'text',x:minX+.15,y:maxY+.12,text:b1FieldCaption(params),align:'start',svgFontSize:16});
     primitives.push({kind:'text',x:minX+.15,y:minY-.65,text:b1StateCaption(state,params),align:'start',svgFontSize:16});
-    return {width:720,height:460,viewBox:{minX:minX-.1,minY:minY-.94,maxX:maxX+.1,maxY:maxY+.35},title:'有界磁场与复合场动态圆试卷配图',primitives};
+    const viewBox={minX:minX-.1,minY:minY-.94,maxX:maxX+.1,maxY:maxY+.35};
+    // Native print uses a fixed-pixel field glyph radius and arrow-label offset.
+    // Keep the physical boundary, trajectory, particles and vectors unchanged;
+    // omit only decorative magnetic samples where their ink would meet a label
+    // or physical stroke. A missing sample is not a hole in the field.
+    const printScale=Math.min((720-56)/(viewBox.maxX-viewBox.minX),(460-56)/(viewBox.maxY-viewBox.minY));
+    const primary=primitives.filter(p=>p.kind==='arrow'||p.kind==='trajectory'||(p.kind==='circle'&&!p.dashed));
+    const segmentDistance=(x:number,y:number,x1:number,y1:number,x2:number,y2:number)=>{
+      const dx=x2-x1,dy=y2-y1,d2=dx*dx+dy*dy;
+      const t=d2>0?Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/d2)):0;
+      return Math.hypot(x-x1-t*dx,y-y1-t*dy)*printScale;
+    };
+    const clear=primitives.filter(mark=>{
+      if(mark.kind!=='fieldMarker')return true;
+      const radius=(mark.radius??6.5)+3;
+      return !primary.some(p=>{
+        if(p.kind==='arrow'){
+          if(segmentDistance(mark.x,mark.y,p.x1,p.y1,p.x2,p.y2)<radius+5)return true;
+          if(!p.label)return false;
+          // Match svgRenderer's anchor and baseline, conservatively bounding
+          // the single-letter italic E/v at the native 16 px print size.
+          const dx=(mark.x-p.x2)*printScale,dy=(p.y2-mark.y)*printScale;
+          const lx=p.x2>=p.x1?8:-8,ly=p.y2<=p.y1?14:-6;
+          const left=p.x2>=p.x1?lx-3:lx-19,right=p.x2>=p.x1?lx+19:lx+3;
+          return dx+radius>=left&&dx-radius<=right&&dy+radius>=ly-20&&dy-radius<=ly+5;
+        }
+        if(p.kind==='circle')return Math.hypot(mark.x-p.cx,mark.y-p.cy)*printScale<radius+p.r*printScale+1;
+        if(p.kind==='trajectory')return p.points.some((q,i)=>i>0&&segmentDistance(mark.x,mark.y,p.points[i-1]!.x,p.points[i-1]!.y,q.x,q.y)<radius+1);
+        return false;
+      });
+    });
+    return {width:720,height:460,viewBox,title:'有界磁场与复合场动态圆试卷配图',primitives:clear};
   },
   renderMode: 'hybrid',
   paramSchema,
