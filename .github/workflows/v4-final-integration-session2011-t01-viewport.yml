@@ -1,0 +1,179 @@
+name: PhysForge V4 final integration viewport reachability
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-session2011-t01-viewport.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  viewport-reachability:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: phone
+          - group: desktop
+    env:
+      PF_VIEWPORT_GROUP: ${{ matrix.group }}
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Build exact isolated product for gold capture
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Run scoped viewport and actual scroll reachability
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {launchBrowser,startDistServer,selectPreset} from './scripts/visual-audit.mjs';
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          assert.equal(source,process.env.GITHUB_SHA);
+          const group=process.env.PF_VIEWPORT_GROUP;assert.ok(['phone','desktop'].includes(group));
+          const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'));
+          const flagship=['single-rod-battery-drive','tir-water-air','divider-lamp-measurement','finite-solenoid-3d'];
+          const samples=['uniform-zero-field','uniform-parallel-only','fixed-rod-support-moment','fdtd-overlap-invalid','hohmann-geo-transfer','spring-initial-release','rlc-series-resonance-peak','grating-missing-order-3','circle-magnetic-focusing','cyclotron-classic-vs-rel'];
+          const desired=group==='phone'?[...new Set([...flagship,...samples])]:flagship;
+          const keys=desired.map(preset=>{const hits=ledger.filter(r=>r[2]===preset);assert.equal(hits.length,1,preset);assert.notEqual(hits[0][9],'HOLD_ISOLATION');return {model:hits[0][1],preset}});
+          const views=group==='phone'?[{width:390,height:844},{width:430,height:932}]:[{width:768,height:1024},{width:1024,height:768},{width:1440,height:900},{width:1920,height:1080}];
+          const out='artifacts/viewport';fs.mkdirSync(out,{recursive:true});
+          const report={source,product:'a4c50072e01b2454474adc9a37137a7b09939e4b',group,scope:'SCOPED_VIEWPORT_AND_FORMULA_REACHABILITY_NOT_FINAL_VISUAL_SIGNATURE',views,keys,rows:[]};
+          const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
+          const {server,origin}=await startDistServer(),browser=await launchBrowser();
+          try{
+          for(const viewport of views)for(const k of keys){
+           const row={...k,viewport,status:'NOT_RUN',checks:[],errors:[],external:[],files:[]};report.rows.push(row);
+           const ctx=await browser.newContext({viewport,locale:'zh-CN',deviceScaleFactor:1,hasTouch:group==='phone',isMobile:group==='phone',serviceWorkers:'block'});
+           const page=await ctx.newPage();page.setDefaultTimeout(12000);
+           page.on('pageerror',e=>row.errors.push(e.message));
+           page.on('console',m=>{if(m.type()==='error')row.errors.push(m.text())});
+           page.on('response',r=>{if(r.status()>=400)row.errors.push(r.status()+' '+r.url())});
+           page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)row.external.push(r.url());});
+           const shot=async tag=>{await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});const name=k.preset+'-'+viewport.width+'x'+viewport.height+'-'+tag+'.png';const b=await page.screenshot({path:out+'/'+name,timeout:8000});row.files.push({name,sha256:hash(b)});};
+           const issue=(ok,label,data)=>{row.checks.push({ok:!!ok,label,data});};
+           const reach=async loc=>{await loc.scrollIntoViewIfNeeded();return loc.evaluate(n=>{const b=n.getBoundingClientRect(),r=n.closest('[data-testid="right-control-panel"]')?.getBoundingClientRect(),s=n.closest('.pf-parameter-scroll')?.getBoundingClientRect();const x=b.x+b.width/2,y=b.y+b.height/2,hit=document.elementFromPoint(x,y);return {box:[b.x,b.y,b.width,b.height],visible:!!r&&!!s&&b.top>=Math.max(0,r.top,s.top)-2&&b.bottom<=Math.min(innerHeight,r.bottom,s.bottom)+2&&b.left>=Math.max(0,r.left,s.left)-2&&b.right<=Math.min(innerWidth,r.right,s.right)+2,hit:!!hit&&n.contains(hit),width:n.clientWidth,scrollWidth:n.scrollWidth,height:n.clientHeight,scrollHeight:n.scrollHeight,scrollTop:n.closest('.pf-parameter-scroll')?.scrollTop??null,font:parseFloat(getComputedStyle(n.querySelector('.katex')??n).fontSize),katexErrors:n.querySelectorAll('.katex-error').length};});};
+           try{
+            await page.goto(origin+'/PhysForge/?model='+k.model+'&preset='+k.preset,{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,k.model);
+            const panel=page.getByTestId('right-control-panel');
+            if(!await panel.isVisible())await page.getByTestId('rail-btn-parameters').click();
+            await panel.waitFor({state:'visible'});
+            await selectPreset(page,k.preset,true);
+            issue(await page.getByTestId('preset-select').inputValue()===k.preset,'exact preset');
+            await shot('initial');
+            const card=page.getByTestId('formula-card'),toggle=page.getByTestId('btn-toggle-formula-values');
+            await card.waitFor({state:'visible'});
+            for(const numeric of [false,true]){
+             await toggle.scrollIntoViewIfNeeded();
+             if((await toggle.getAttribute('aria-pressed')==='true')!==numeric)await toggle.click();
+             issue((await toggle.getAttribute('aria-pressed')==='true')===numeric,'formula mode '+numeric);
+             const rows=card.locator('[data-formula-id] > .overflow-x-auto');
+             const count=await rows.count();issue(count>0,'formula rows nonempty '+numeric,count);
+             for(let i=0;i<count;i++){
+              const data=await reach(rows.nth(i));issue(data.visible&&data.hit&&data.width>0&&data.scrollWidth<=data.width+1&&data.height>0&&data.scrollHeight<=data.height+1&&data.font>=12.5&&data.katexErrors===0,'formula '+numeric+' row '+i,data);
+             }
+            }
+            await shot('formula-bottom');
+            const close=page.getByTestId('btn-close-parameter-panel');
+            await close.click();await panel.waitFor({state:'hidden'});
+            await page.getByTestId('rail-btn-parameters').click();await panel.waitFor({state:'visible'});
+            issue(true,'inspector close/reopen');
+            if(group==='desktop'){
+             await close.click();await panel.waitFor({state:'hidden'});
+             const full=page.getByTestId('btn-fullscreen-speech');
+             await full.click();await page.getByTestId('btn-exit-fullscreen-speech').waitFor({state:'visible'});
+             if(k.preset==='finite-solenoid-3d'){
+              await page.waitForFunction(()=>!!document.querySelector('[data-testid="three-stage-container"]')?.getAttribute('data-magnetic-rendered'));
+              const body=page.getByTestId('e10-frame-body');
+              if(await body.isVisible()){await body.click();await page.waitForFunction(()=>{const e=document.querySelector('[data-testid="three-stage-container"]');return JSON.parse(e?.dataset.e10SolenoidBounds??'null')?.mode==='body'});}
+             }
+             await shot('fullscreen');
+             await page.getByTestId('btn-exit-fullscreen-speech').click();await full.waitFor({state:'visible'});
+             issue(true,'fullscreen enter/exit');
+            }
+           }catch(e){row.errors.push(String(e));try{await shot('failure')}catch{}}
+           finally{row.status=row.checks.length&&row.checks.every(c=>c.ok)&&row.errors.length===0&&row.external.length===0?'PASS':'FAIL';await ctx.close();save();console.log(JSON.stringify({model:k.model,preset:k.preset,viewport,status:row.status,checks:row.checks.length,failed:row.checks.filter(c=>!c.ok),errors:row.errors}));}
+          }
+          }finally{await browser.close();await new Promise(r=>server.close(r));save();}
+          assert.equal(report.rows.length,keys.length*views.length);assert.ok(report.rows.every(r=>r.status==='PASS'),'viewport reachability failures; inspect report');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: session2011-t01-viewport-${{ matrix.group }}
+          path: |
+            artifacts/premerge/
+            artifacts/viewport/
+          if-no-files-found: error
+          retention-days: 14
