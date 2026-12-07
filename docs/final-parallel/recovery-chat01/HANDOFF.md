@@ -21,3 +21,6 @@ R05 47752823489 success, artifact 16031276028; verified ZIP SHA, CRC and 17 decl
 
 ### Turn 1 increment — integration preflight
 Actual fixed-ledger partition validated: 258 in-scope keys, 176 baseline, 41 old01 +22 old02 +6 recovery01 independently signed, 13 recovery02 HOLD at 77d0af77a112055ea694c157352a452bf8a15a17. 245 historical+independent evidence candidates, NOT a formal integrated count. Reviewed 11 historical strict receipts (63 rows); actual receipt→line product comparisons show zero direct model file changes; shared changes retained for final L2/L3. Shared conflict anchors recomputed at current heads; exact per-file arbitration and candidate evidence map persisted. No final integration branch before session2 delivery. Root/subpath generic E2E preparation next.
+
+### Turn 1 increment — generic route gate preparation
+Existing full E2E now accepts PF_E2E_BASE_PATH=/ or /PhysForge/ with strict opposite-path rejection and origin checks; default remains /PhysForge/. Separate narrow isolated browser smoke tests safe default E04 and two P04 routes, exact source, asset prefix, actual dynamic/static clocks, errors/network, gzip; both builds use sparse checkout and fixture registry/catalog only. Full E2E remains NOT_RUN on integration. No mixed-module execution. Public recovery-only workflow checks actual root and subpath; no deploy.

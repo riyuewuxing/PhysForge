@@ -6,7 +6,21 @@ import { chromium } from 'playwright';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(scriptDir, '../apps/web/dist');
-const basePrefix = '/PhysForge/';
+const basePrefix = process.env.PF_E2E_BASE_PATH ?? '/PhysForge/';
+if (basePrefix !== '/' && basePrefix !== '/PhysForge/') {
+  throw new Error('PF_E2E_BASE_PATH must be / or /PhysForge/');
+}
+const oppositeIndex = basePrefix === '/' ? '/PhysForge/index.html' : '/index.html';
+function isAllowedRoutePath(pathname) {
+  return basePrefix === '/'
+    ? pathname !== '/PhysForge' && !pathname.startsWith('/PhysForge/')
+    : pathname.startsWith(basePrefix);
+}
+function isAllowedRequest(requestUrl, origin) {
+  if (requestUrl.startsWith('data:') || requestUrl.startsWith('blob:')) return true;
+  const url = new URL(requestUrl);
+  return url.origin === origin && isAllowedRoutePath(url.pathname);
+}
 
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -40,9 +54,9 @@ function startSubpathServer() {
         return;
       }
 
-      if (!requestPath.startsWith(basePrefix)) {
+      if (!isAllowedRoutePath(requestPath)) {
         response.writeHead(404);
-        response.end(`Forbidden root path leak: ${requestPath}`);
+        response.end(`Forbidden cross-base path leak: ${requestPath}`);
         return;
       }
 
@@ -148,9 +162,9 @@ async function main() {
   const externalRequests = [];
 
   try {
-    const rootLeakResponse = await fetch(`${origin}/index.html`);
+    const rootLeakResponse = await fetch(origin + oppositeIndex);
     if (rootLeakResponse.status !== 404) {
-      throw new Error(`Root path must be rejected with 404, received ${rootLeakResponse.status}`);
+      throw new Error(`Opposite base path ${oppositeIndex} must be rejected with 404, received ${rootLeakResponse.status}`);
     }
 
     browser = await launchBrowser();
@@ -166,7 +180,7 @@ async function main() {
     });
     page.on('request', (request) => {
       const requestUrl = request.url();
-      if (!requestUrl.startsWith(origin) && !requestUrl.startsWith('data:') && !requestUrl.startsWith('blob:')) {
+      if (!isAllowedRequest(requestUrl, origin)) {
         externalRequests.push(requestUrl);
       }
     });
@@ -430,7 +444,7 @@ async function main() {
     presenter.on('pageerror', (error) => pageErrors.push(error.message));
     presenter.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
     presenter.on('response', (response) => { if (response.status() >= 400) failedResponses.push(`${response.status()} ${response.url()}`); });
-    presenter.on('request', (request) => { if (/^https?:/.test(request.url()) && !request.url().startsWith(origin + basePrefix)) externalRequests.push(request.url()); });
+    presenter.on('request', (request) => { if (!isAllowedRequest(request.url(), origin)) externalRequests.push(request.url()); });
     await presenter.getByTestId('presenter-view').waitFor({ timeout: 15000 });
     await presenter.waitForFunction(() => document.querySelector('[data-testid="presenter-connection"]')?.textContent === '主屏已连接');
     if (new URL(presenter.url()).pathname !== basePrefix || await presenter.getByTestId('simulation-canvas').count() || await presenter.getByTestId('three-stage-container').count()) {
@@ -476,7 +490,7 @@ async function main() {
       throw new Error(JSON.stringify({ consoleErrors, pageErrors, failedResponses, externalRequests }, null, 2));
     }
 
-    const report={candidate:process.env.CANDIDATE_SHA??null,directWebmBytes:directRecorderCheck.size,pngBytes:pngCheck.size,drawerWebmBytes:webmCheck.size,annotationPngBytes:annotationPng.length,morphReport,lifecycleAfter,consoleErrors,pageErrors,failedResponses,externalRequests};
+    const report={candidate:process.env.CANDIDATE_SHA??null,basePath:basePrefix,oppositeIndexStatus:rootLeakResponse.status,directWebmBytes:directRecorderCheck.size,pngBytes:pngCheck.size,drawerWebmBytes:webmCheck.size,annotationPngBytes:annotationPng.length,morphReport,lifecycleAfter,consoleErrors,pageErrors,failedResponses,externalRequests};
     if(process.env.PHYSFORGE_DELIVERY_REPORT){fs.mkdirSync(path.dirname(process.env.PHYSFORGE_DELIVERY_REPORT),{recursive:true});fs.writeFileSync(process.env.PHYSFORGE_DELIVERY_REPORT,JSON.stringify(report,null,2));}
     console.log('E2E_SUBPATH_AND_EXPORT: PASS',report);
     await context.close();
@@ -488,7 +502,11 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+export { basePrefix, oppositeIndex, isAllowedRequest, startSubpathServer, launchBrowser };
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
