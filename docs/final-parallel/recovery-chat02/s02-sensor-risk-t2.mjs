@@ -36,9 +36,15 @@ const {server,origin}=await startDistServer(),browser=await launchBrowser();
 const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report));
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
 function probe(){
- const proto=CanvasRenderingContext2D.prototype,frames=new WeakMap(),arcs=new WeakMap(),fill=proto.fillRect,txt=proto.fillText,arc=proto.arc;
- proto.fillRect=function(x,y,w,h,...a){const c=this.canvas,m=this.getTransform();if(c.dataset.testid==='simulation-canvas'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<3&&Math.abs(h*m.d-c.height)<3){frames.set(c,[]);arcs.set(c,[]);}return fill.call(this,x,y,w,h,...a)};
+ const proto=CanvasRenderingContext2D.prototype,frames=new WeakMap(),arcs=new WeakMap(),rects=new WeakMap(),fill=proto.fillRect,txt=proto.fillText,arc=proto.arc,rect=proto.rect;
+ proto.fillRect=function(x,y,w,h,...a){const c=this.canvas,m=this.getTransform();if(c.dataset.testid==='simulation-canvas'&&x===0&&y===0&&Math.abs(w*m.a-c.width)<3&&Math.abs(h*m.d-c.height)<3){frames.set(c,[]);arcs.set(c,[]);rects.set(c,[]);}return fill.call(this,x,y,w,h,...a)};
  proto.arc=function(x,y,r,...args){const c=this.canvas,rows=arcs.get(c),m=this.getTransform();if(rows){const b=c.getBoundingClientRect();rows.push({x:(m.a*x+m.c*y+m.e)*b.width/c.width,y:(m.b*x+m.d*y+m.f)*b.height/c.height,r:r*Math.hypot(m.a,m.b)*b.width/c.width,color:String(this.fillStyle)});}return arc.call(this,x,y,r,...args);};
+ proto.rect=function(x,y,w,h,...args){
+   const c=this.canvas,rows=rects.get(c),m=this.getTransform();
+   if(rows){const b=c.getBoundingClientRect(),scaleX=b.width/c.width,scaleY=b.height/c.height,pts=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([x,y])=>[(m.a*x+m.c*y+m.e)*scaleX,(m.b*x+m.d*y+m.f)*scaleY]);
+   rows.push({left:Math.min(...pts.map(p=>p[0])),right:Math.max(...pts.map(p=>p[0])),top:Math.min(...pts.map(p=>p[1])),bottom:Math.max(...pts.map(p=>p[1])),stroke:String(this.strokeStyle),lineWidth:this.lineWidth*Math.hypot(m.c,m.d)*scaleY});}
+   return rect.call(this,x,y,w,h,...args);
+ };
  proto.fillText=function(t,x,y,...a){const c=this.canvas,p=frames.get(c),m=this.getTransform();if(p){const b=c.getBoundingClientRect(),q=this.measureText(t),s=Number.isFinite(a[0])?Math.min(1,a[0]/Math.max(q.width,1e-9)):1,map=(x,y)=>[(m.a*x+m.c*y+m.e)*b.width/c.width,(m.b*x+m.d*y+m.f)*b.height/c.height];const l=map(x-q.actualBoundingBoxLeft*s,y-q.actualBoundingBoxAscent),r=map(x+q.actualBoundingBoxRight*s,y+q.actualBoundingBoxDescent);p.push({text:String(t),font:this.font,left:l[0],top:l[1],right:r[0],bottom:r[1]});}return txt.call(this,t,x,y,...a)};
  window.__restFrame=()=>{
   const visible=selector=>[...document.querySelectorAll(selector)].find(node=>{
@@ -55,7 +61,7 @@ function probe(){
     readout:e.querySelector('[data-testid=s02-spatial-readout]')?.textContent??'',
     canvas:[...e.querySelectorAll('canvas')].some(c=>c.width>0&&c.height>0)
   }:null;
-  return {raw,spatial,stage:e.dataset.testid,width:r.width,height:r.height,texts:frames.get(c)||[],arcs:arcs.get(c)||[],masks,formula};
+  return {raw,spatial,stage:e.dataset.testid,width:r.width,height:r.height,texts:frames.get(c)||[],arcs:arcs.get(c)||[],rects:rects.get(c)||[],masks,formula};
  };
 }
 const overlap=(a,b)=>a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;
@@ -91,6 +97,12 @@ async function snap(page,row,tag){
  const name=row.id+'--'+tag+'.png',buf=await page.screenshot({path:path.join(out,name),animations:'disabled'});
  const issues=[];let physical=null;if(group==='c01'&&mode==='uhd'&&tag.includes('classroom-late')){try{physical=auditC01Frame(row.id,frame);}catch(e){issues.push({type:'independent-physical-anchor',error:String(e.stack??e)});}}if(!frame.raw.length)issues.push({type:'same-frame-observation-missing'});
  for(const t of frame.texts){if(t.right-t.left<1||t.bottom-t.top<1)continue;if(t.left< -1||t.right>frame.width+1||t.top< -1||t.bottom>frame.height+1)issues.push({type:'glyph-clip',t});for(const m of frame.masks)if(overlap(t,m))issues.push({type:'glyph-mask',t,mask:m.id});}
+ if(row.id==='flowmeter-open-circuit'&&frame.stage==='simulation-canvas'){
+   const lower=frame.rects.filter(r=>['#b45309','#d97706'].includes(r.stroke)).sort((a,b)=>b.bottom-a.bottom)[0];
+   const polarity=frame.texts.find(t=>t.text.startsWith('下 '));
+   if(!lower||!polarity)issues.push({type:'flowmeter-electrode-or-polarity-missing'});
+   else if(polarity.top<lower.bottom+lower.lineWidth/2+1)issues.push({type:'flowmeter-lower-electrode-polarity-clearance',lower,polarity});
+ }
  for(const f of frame.formula)if(f.width>0&&f.scrollWidth>f.width+2)issues.push({type:'formula-overflow',f});
  for(let i=0;i<frame.texts.length;i++)for(let j=i+1;j<frame.texts.length;j++){const a=frame.texts[i],b=frame.texts[j];if(a.right-a.left>1&&b.right-b.left>1&&a.bottom-a.top>1&&b.bottom-b.top>1&&overlap(a,b))issues.push({type:'actual-glyph-pair',a,b});}
  if(group==='s02'&&row.id==='cyclotron-gap-classroom'&&tag.includes('story')){
