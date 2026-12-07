@@ -1,0 +1,99 @@
+{
+  "cluster": "new recovery Chat02 conversation",
+  "turn": 1,
+  "closed": true,
+  "stop_reason": "User explicitly requested Turn 1 close; no new work packages",
+  "source": "b0e1adc772a6f20e04698a6dc5b6bb229b9ac956",
+  "strict_new": 0,
+  "assigned_remaining": 13,
+  "historical_chat02_strict": 22,
+  "original_chat02_total": 41,
+  "parallel_chat01_readonly": "6344624b0a1f54f99cfa43086d27ac9a9fb26b9c",
+  "runs": [
+    {
+      "id": 47767095360,
+      "status": "success scoped",
+      "png": 120,
+      "artifacts": [
+        16036756629,
+        16036543023,
+        16036409889
+      ]
+    },
+    {
+      "id": 47766001387,
+      "status": "success scoped",
+      "png": 170,
+      "artifacts": [
+        16037251801
+      ]
+    },
+    {
+      "id": 47768499657,
+      "status": "success scoped",
+      "unit_tests": "31/31",
+      "native_pairs": 10,
+      "verified_members": 40,
+      "artifacts": [
+        16037671861
+      ]
+    },
+    {
+      "id": 47768662886,
+      "status": "success scoped",
+      "verified_members": 12,
+      "artifacts": [
+        16037476754
+      ]
+    },
+    {
+      "id": 47769315660,
+      "status": "success scoped",
+      "verified_members": 55,
+      "offline_rows": 2,
+      "artifacts": [
+        16037608469
+      ]
+    },
+    {
+      "id": 47769900279,
+      "status": "red preserved: two jobs failure, phone-compact success",
+      "artifacts": [
+        16038195559,
+        16038181852,
+        16038061204
+      ]
+    },
+    {
+      "id": 47770808879,
+      "status": "success scoped all 3 jobs",
+      "verified_members": 36,
+      "artifacts": [
+        {
+          "id": 16038780963,
+          "sha256": "e20dce76a8506140a9c7b9c19b637ceb9d6c82c0133dcb00e4116cc053869676"
+        },
+        {
+          "id": 16037969321,
+          "sha256": "0b61d9d68f58ae583b08d3dd3e19c224f49a8b5986ce9ad9c2838756091353f1"
+        },
+        {
+          "id": 16037404492,
+          "sha256": "a7b9ad8647f0d25e24f2d2ace638e99d609f123af38c15c0e1a432e4a88f7313"
+        }
+      ]
+    }
+  ],
+  "next": [
+    "Inspect latest C01 Story originals and close row-level A–G with existing evidence; verify impact of scoped camera change, including manual camera and direct preservation as needed.",
+    "Close S02 rows by original visual review and evidence mapping; no repeat of green matrices without new impact.",
+    "S03 two civilian presets remain HOLD because isolated runtime has not been demonstrated; preserve boundaries."
+  ],
+  "constraints": [
+    "public Actions only",
+    "no local MCP",
+    "no cross-line writes",
+    "no main merge or deployment"
+  ],
+  "active_wall_time": null
+}
