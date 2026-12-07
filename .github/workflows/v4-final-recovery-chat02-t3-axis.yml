@@ -83,8 +83,10 @@ jobs:
           fc-cache "$HOME/.local/share/fonts/physforge"
           if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
           node --check docs/final-parallel/recovery-chat02/s02-axis-t3.mjs
+          # Fail immediately on the first representative viewport if runtime is broken.
+          node docs/final-parallel/recovery-chat02/s02-axis-t3.mjs phone
           status=0
-          for size in phone hd qhd uhd compact fhd; do
+          for size in hd qhd uhd compact fhd; do
             node docs/final-parallel/recovery-chat02/s02-axis-t3.mjs "$size" || status=1
           done
           exit "$status"

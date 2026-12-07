@@ -336,12 +336,12 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     const isBoundedStage=plugin.meta.id==='builder-composite-em-field';
     const isOrbitStage=plugin.meta.id==='astro-orbital-mechanics';
     const isInductionStage=plugin.meta.id==='em-induction-double-rod';
+    const isDeviceStage=plugin.meta.id==='stse-em-devices-suite';
     const magneticAxisWidget = isMag3d||isBoundedStage||isTokamak3d||isDeviceStage ? container.querySelector<SVGSVGElement>('[data-magnetic-axis-widget]') : null;
 
     const width = Math.max(320, container.clientWidth);
     const height = Math.max(240, container.clientHeight);
     const scene = new THREE.Scene();
-    const isDeviceStage=plugin.meta.id==='stse-em-devices-suite';
     const magneticBackdrop=isMag3d||isDeviceStage||isBoundedStage||isTokamak3d||isOrbitStage?createMagneticBackdrop(isMag3d):null;
     scene.background = magneticBackdrop ?? new THREE.Color('#0b0f17');
     // An abstract electromagnetic field has no atmospheric attenuation.

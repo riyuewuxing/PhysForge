@@ -84,7 +84,7 @@ try{
    await selectPreset(page,id,true);if(await page.getByTestId('btn-close-parameter-panel').isVisible())await page.getByTestId('btn-close-parameter-panel').click();
   }
   row.status=row.issues.length?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';
- }catch(e){row.error=String(e.stack??e);await shot('HOLD',false).catch(()=>{});}finally{await ctx.close();save();}
+ }catch(e){row.error=String(e.stack??e);await shot('HOLD',false).catch(()=>{});if(report.errors.length)throw new Error('Page exception: '+JSON.stringify(report.errors));}finally{await ctx.close();save();}
  }
  report.status=report.rows.length===6&&report.rows.every(r=>r.status==='CAPTURED_REVIEW_PENDING')&&!report.external.length&&!report.errors.length?'CAPTURED_REVIEW_PENDING':'HOLD';assert.equal(report.status,'CAPTURED_REVIEW_PENDING');
 }finally{await browser.close();await new Promise(r=>server.close(r));save();}
