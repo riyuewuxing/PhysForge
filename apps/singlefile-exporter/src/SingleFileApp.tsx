@@ -1287,7 +1287,7 @@ export const SingleFileApp: React.FC = () => {
                     data-testid={'sf-param-'+field.key}
                     min={field.min}
                     max={field.max}
-                    step={effectiveStep}
+                    step={deviceScope&&['massKg','chargeC'].includes(field.key)?'any':effectiveStep}
                     value={typeof val === 'number' ? val : field.defaultValue}
                     onChange={(e) => {
                       const next = resolvePluginParams(targetPlugin.paramSchema, {

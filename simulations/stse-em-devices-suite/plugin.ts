@@ -34,14 +34,14 @@ const paramSchema: readonly ParamFieldSpec<EmDevicesParams>[] = [
   { key: 'eFieldVPerM', kind: 'number', label: '电场强度 E', unit: 'V/m', defaultValue: 2e5, min: 1e4, max: 5e5, step: 1e4 },
   { key: 'bFieldT', kind: 'number', label: '主磁场 B', unit: 'T', defaultValue: 1.5, min: 0.2, max: 4.0, step: 0.1 },
   { key: 'bDeflectT', kind: 'number', label: '偏转磁场 B₂', unit: 'T', defaultValue: 0.5, min: 0.2, max: 2.0, step: 0.1 },
-  { key: 'particleSpeedMps', kind: 'number', label: '入射/流速 v', unit: 'm/s', defaultValue: 2e5, min: 100, max: 4e5, step: 500 },
+  { key: 'particleSpeedMps', kind: 'number', label: '入射/流速 v', unit: 'm/s', defaultValue: 2e5, min: 100, max: 4e5, step: 100 },
   { key: 'chargeC', kind: 'number', label: '粒子电荷 q', unit: 'C', defaultValue: 1.602176634e-19, min: 1e-20, max: 1e-18, step: 1e-20 },
   { key: 'massKg', kind: 'number', label: '粒子质量 m', unit: 'kg', defaultValue: 1.67262192369e-27, min: 1e-28, max: 1e-25, step: 1e-28 },
   { key: 'cyclotronRadiusM', kind: 'number', label: 'D 形盒半径 R_max', unit: 'm', defaultValue: 0.45, min: 0.15, max: 1.2, step: 0.05 },
   { key: 'cyclotronVoltageV', kind: 'number', label: '加速高频电压 U', unit: 'V', defaultValue: 25000, min: 5000, max: 60000, step: 5000 },
   { key: 'relativisticDetune', kind: 'boolean', label: '启用相对论质速失谐', defaultValue: false },
   { key: 'hallCurrentA', kind: 'number', label: '霍尔控制电流 I', unit: 'A', defaultValue: 3.0, min: 0.5, max: 8.0, step: 0.5 },
-  { key: 'hallDensityPerM3', kind: 'number', label: '载流子浓度 n', unit: '/m³', defaultValue: 2e24, min: 1e22, max: 1e26, step: 1e23 },
+  { key: 'hallDensityPerM3', kind: 'number', label: '载流子浓度 n', unit: '/m³', defaultValue: 2e24, min: 1e22, max: 1e26, step: 1e22 },
   { key: 'hallThicknessM', kind: 'number', label: '元件厚度 d', unit: 'm', defaultValue: 0.0005, min: 0.0002, max: 0.003, step: 0.0001 },
   {
     key: 'carrierType',
@@ -179,7 +179,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 100,
         "max": 400000,
-        "step": 500,
+        "step": 100,
         "precision": 0
       },
       {
@@ -241,7 +241,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "/m³",
         "min": 1e+22,
         "max": 1e+26,
-        "step": 1e+23,
+        "step": 1e+22,
         "precision": 3
       },
       {
@@ -293,7 +293,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 100,
         "max": 400000,
-        "step": 500,
+        "step": 100,
         "precision": 0
       }
     ],
@@ -377,7 +377,7 @@ const liveFormulas: readonly LiveFormulaSpec[] = [
         "unit": "m/s",
         "min": 100,
         "max": 400000,
-        "step": 500,
+        "step": 100,
         "precision": 0
       },
       {
