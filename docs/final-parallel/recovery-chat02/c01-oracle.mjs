@@ -84,3 +84,10 @@ export function auditC01Frame(id,frame){
  }
  return result;
 }
+
+// Independent stock spatial oracle, with world positions from actual Three meshes.
+export function auditC01Spatial(id,t,particles){
+ const p=stock[id];assert.ok(p);assert.equal(particles.length,p.count);let maxPosition=0,maxVelocity=0;
+ for(const a of particles){const e=expected(p,a.id,t);const dx=Math.hypot(a.world.x-e.x,a.world.y-e.y,a.world.z),dv=Math.hypot(a.velocity.x-e.vx,a.velocity.y-e.vy);assert.ok(dx<=2e-5&&dv<=2e-5,'mesh/velocity analytic mismatch '+id+' '+a.id+' '+dx+' '+dv);maxPosition=Math.max(maxPosition,dx);maxVelocity=Math.max(maxVelocity,dv);}
+ return {t,maxPosition,maxVelocity,particles:particles.length};
+}

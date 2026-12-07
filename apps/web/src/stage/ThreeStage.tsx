@@ -1428,6 +1428,16 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         container.dataset.b1AutoFit=String(b1AutoFit&&b1Policy.allowed);
         const b=b1FrameBounds(b1,bp,frameLayers);
         container.dataset.b1ScreenBounds=JSON.stringify(b1ProjectedBounds(b,renderCamera,rw,rh));
+        // Observe the actual visible particle meshes at the rendered camera,
+        // independently of the engine state fields already published above.
+        container.dataset.b1MeshParticles=JSON.stringify(b1.particles.flatMap(track=>{
+          const mesh=scene.getObjectByName('b1-particle-'+track.id);
+          if(!mesh||!mesh.visible)return [];
+          const pos=mesh.getWorldPosition(new THREE.Vector3()),screen=pos.clone().project(renderCamera);
+          return [{id:track.id,world:{x:pos.x,y:pos.y,z:pos.z},
+            screen:{x:(screen.x+1)*rw/2,y:(1-screen.y)*rh/2},depth:screen.z,
+            velocity:track.state.velocity,entryTime:track.entryTime??null,exitTime:track.exitTime??null}];
+        }));
       }
       if (morph && morphPropsRef.current.morphTarget === 1 && morph.getMorphT() === 1 && !morph.isAnimating && !flatNotified) {
         flatNotified = true;
