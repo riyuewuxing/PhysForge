@@ -64,7 +64,7 @@
     "errors": 0,
     "externalRequests": 0,
     "status": "CAPTURED_NOT_SIGNED",
-    "visualReview": "Representative/contact-sheet review, not individual strict visual signoff",
+    "visualReview": "All 42 model representative studio/stage pairs reviewed in contact sheets; additional 40 case pairs in shard 0 sampled. Not all 512 individually signed; small/offset scene rendering remains in some presets, deliberate physical scale and reference differences must be judged individually.",
     "artifacts": [
       {
         "shard": 0,
@@ -121,8 +121,45 @@
     "product": "5251dd8fbc8840b999c56de955045c90457b092f",
     "source": "662f8d2ade63394c1400235e28fdbb1d8f2b390e",
     "appBlob": "df60a1762b290255af47c78960351849a274ed2a",
-    "status": "PENDING_ACTUAL_RESULT",
-    "change": "only portrait direct E04+B2: dock formula and reserve 4px top spacing; landscape and story predicates false. No physics edits."
+    "status": "PASS",
+    "change": "only portrait direct E04+B2: dock formula and reserve 4px top spacing; landscape and story predicates false. No physics edits.",
+    "run": 47820949142,
+    "jobsPassed": 2,
+    "rows": 49,
+    "pass": 49,
+    "portrait": 45,
+    "landscape": 4,
+    "checks": 758,
+    "formulaRows": 141,
+    "memberHashes": 98,
+    "zipCRC": true,
+    "minFontPx": 12.6,
+    "positiveCanvasToFormulaGapPx": [
+      3,
+      3.359375
+    ],
+    "minStageHeightPx": 449,
+    "errors": 0,
+    "externalRequests": 0,
+    "artifacts": [
+      {
+        "id": 16060427324,
+        "sha256": "c882803fb020e2978018da8c73243e3652a3a33a8762ea4c9fe5c7de22032cc8",
+        "rows": 20,
+        "checks": 314,
+        "formulaRows": 64,
+        "png": 40
+      },
+      {
+        "id": 16059578106,
+        "sha256": "fdf2da8f22e25599d266df352b9b48ca1c99a2cf2043fe807246e1768b3f03b6",
+        "rows": 29,
+        "checks": 444,
+        "formulaRows": 77,
+        "png": 58
+      }
+    ],
+    "note": "Actual tablet source images reviewed. E04 apparatus still occupies modest fraction of large portrait stage, not pixel gold. B2 circuit larger and fully separated. Scope only direct portrait E04/B2. No physical engine or camera edits."
   },
   "formalStrict": 176,
   "evidenceCandidates": 256,
