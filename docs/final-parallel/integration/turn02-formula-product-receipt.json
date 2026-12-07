@@ -1,0 +1,64 @@
+{
+  "product": "a2c54269c14e451364958708c081712de4c55184",
+  "actualFormulaSource": "bb4e0dd1b15a1b5cc75ba3ea21c9fff07503bb40",
+  "run": 47809342006,
+  "scope": "42 model isolated runtime; not final L3",
+  "formula": {
+    "keys": 256,
+    "pass": 256,
+    "fail": 0,
+    "rows": 2552,
+    "sourceChanges": 0,
+    "normalizedTokenMismatches": 0,
+    "fontUnderExistingMinimum": 0,
+    "samplePresets": 10,
+    "sampleRows": 66,
+    "artifactIds": [
+      16053788410,
+      16053734419,
+      16055331972,
+      16054008417
+    ],
+    "archiveCrcAndSha256": "PASS"
+  },
+  "shared": {
+    "scopeGuardedJob": 146595415799,
+    "status": "PREEXECUTION_BLOCKED",
+    "notRun": "apps/web/src/stage/presentationCamera.test.ts",
+    "reason": "direct excluded-model reference",
+    "safeRun": 47809492618,
+    "source": "05ae8ed11c78dd6aec4499efe3b447615221623c",
+    "artifact": 16055013178,
+    "sha256": "4883295cf1970987a6d1232b92a6e79c34a06eec24ed25ea7ebe9fb63f4610ea",
+    "files": 7,
+    "tests": 92,
+    "passed": 92,
+    "addedSemanticTests": 6,
+    "hostTypechecks": "PASS"
+  },
+  "e2e": {
+    "root": {
+      "artifact": 16054594933,
+      "sha256": "bda2b4f43a8fdd2273eed0ac07f2bceaf2ab1b2bd5640f3588c3a592e394c3d7",
+      "gzip": 340522,
+      "status": "PASS"
+    },
+    "subpath": {
+      "artifact": 16054624732,
+      "sha256": "165a8e6e26b4bfa01f4643d4534e4fceca1edccf2a27e9cb6f56cdafbde25756",
+      "gzip": 340535,
+      "status": "PASS"
+    },
+    "limit": 358400,
+    "morphRowsEach": 6,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResponses": 0,
+    "externalRequests": 0,
+    "archiveCrcAndSha256": "PASS"
+  },
+  "formalStrict": 176,
+  "independentEvidence": 256,
+  "holdIsolation": 2,
+  "finalL3": "NOT_RUN"
+}
