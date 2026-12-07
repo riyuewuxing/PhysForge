@@ -1,3 +1,12 @@
+# Recovery Chat02 — new conversation cluster, actual Turn 1 (2026-12-07)
+
+- User explicitly opened a new conversation and assigned Chat02; this is actual Turn 1, not previous cluster Turn 4. Inherit c09d8d10ab62362e7c452e17b7b2da4301c5d157 and candidate 378893f0a315e96212d691217e1ef3c4199588b2. Scope 13 remaining rows (C01 five, S02 six, S03 two civilian only). Original historical 22/41 signatures retained; Chat01 owns other six. Strict new 0/13 at entry.
+- Public repo visibility reverified via API; Chat01 read-only head 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c. No local MCP, private Actions, other branch writes or mixed S03 source access. No merge/deployment.
+- 47765775873 completed failure, artifact16037225196, ZIP CRC and server SHA256 03b969571f7ea482705dae988191cf47790c6415d00dd0e56e8f4316a4b97a9f, all 60 PNG SHA verified. Phone/compact 40 captures with zero automated issues; UHD 20/20 caption-axis overlap, measured caption right2749.61 vs axis left2656.20 (canvas width2903). Phone/UHD projector original focusing late shows white title on white dock; independent mesh oracle unchanged. Repair scoped caption lane and dock title contrast, preserve red and rerun only direct spatial impacted matrix.
+- 47766001387 S02 runtime retry still in_progress at last observation. Next: recover actual results, continue A–G review. S03 remains HOLD isolation. Actual wall-clock active duration not sampled. This entry is an opening checkpoint, not a completed Turn.
+
+---
+
 # Recovery Chat02 — actual Turn 3 latest verified checkpoint
 
 - Product/source 378893f0a315e96212d691217e1ef3c4199588b2; strict new **0/13**. Current unverified fixes explicitly retained; do not merge as delivery. Parallel Chat01 observed read-only 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c.
