@@ -1,3 +1,12 @@
+# Recovery Chat02 — new cluster actual Turn 2 CLOSED (2026-12-07)
+
+- User corrected premature stopping; resumed the same Turn 2 and continued through actual strict delivery. Final recovery strict **11/13 (84.62%)**: C01 5/5, S02 6/6. Historical 22/41 preserved, total 33 own signed, 6 transferred to Chat01, two S03 HOLD. Not 41/41 or final release. Ledger 74468fe030de9667ffc861e305385b6c58b28530.
+- Product candidate c6e358fe1d767347481d9be05d95577a27f0428d. Later differences test/workflow/docs only. Delivery package TURN02-INTEGRATION-DELIVERY.md, receipt new-cluster-turn-02-receipt.json, three per-model strict signoff documents. Public runs 47774982841,47775257973,47776981759,47777175530,47777757804 all completed; 12 jobs green, 507 actual PNG and 2 HTML report members verified, all archive SHA/CRC. Last HUD fix and actual offline/Story/layer tests passed, all five layer restore raster deltas zero. No known pending run from this turn.
+- Actual remaining blocker: S03 two civilian-only presets have no verified isolated product runtime; do not read/execute excluded mixed model source or claim fabricated certification. Remaining work requires isolation demonstrably respecting the existing scope. No other executable assigned work; C01/S02 integration candidate handed off in own branch. Chat01 last observed read-only 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c. No local MCP/private Actions/main merge/deployment/other branch writes.
+- Stop condition: completed all actionable assigned work; residual isolation boundary, not elapsed time or status-report count. Active wall time not measured. If user initiates another turn with a real new executable task, next actual turn is Turn 3; do not reopen already qualified unchanged paths by default.
+
+---
+
 # Recovery Chat02 — new cluster actual Turn 2 ongoing (2026-12-07)
 
 - User corrected premature termination; same Turn 2 continues. Strict new **3/13** (Hall, MHD, flowmeter); historical 22/41 retained. See TURN02-SENSOR-SIGNOFF.md and ledger commit 9e322a3. No strict claim for other rows yet.
