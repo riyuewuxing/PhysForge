@@ -1,3 +1,13 @@
+# Recovery Chat02 — new cluster Turn 1 CLOSED (2026-12-07)
+
+- User explicitly instructed 收尾这个turn. Stop new work. Actual next turn is **Turn 2**, not continuation of Turn 1. Candidate product source b0e1adc772a6f20e04698a6dc5b6bb229b9ac956; subsequent ledger/regression/receipt commits documentation only.
+- Strict new **0/13**; original historical 22/41 retained. 11 C01/S02 rows have substantially improved scoped evidence; 2 S03 remain HOLD isolation. No new strict signatures or integration delivery. Latest parallel Chat01 read-only HEAD 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c.
+- All six scoped corrective runs completed green: C01 direct 47767095360 (120 PNG), S02 axis 47766001387 (170 PNG), C01 native 47768499657 (31/31 tests, 10 native pairs, 40 verified members), S02 cyclotron title 47768662886 (12 verified PNG), S02 flowmeter 47769315660 (55 verified members, two offline rows), C01 authored story 47770808879 (36 PNG, 3/3 jobs). Old red story run47769900279 preserved. Latest story ZIP CRC and SHA and all referenced member hashes independently checked; no page/network errors. CAPTURED_REVIEW_PENDING is not strict PASS.
+- Updated qualification.tsv and REGRESSIONS.md. New machine-readable receipt new-cluster-turn-01-receipt.json lists exact sources/runs/artifacts. Next: review latest Story originals, check affected camera behavior and bind all existing evidence row by row; finish S02 strict closure and independently safe S03 isolation feasibility. Do not repeat previously green unchanged tests by default.
+- No local MCP, private Actions, main merge, deployment, or other branch write. User-requested stop, active wall time not measured. No known pending CI among these listed runs.
+
+---
+
 # Recovery Chat02 — new conversation cluster, Turn 1 continuation
 
 - Live head before this receipt baeb0dcd17f6c64bc140049c69d1c0593cb9edf1. Still actual Turn 1, strict new **0/13**; historical 22/41 retained. Parallel Chat01 read-only HEAD 6344624b0a1f54f99cfa43086d27ac9a9fb26b9c. Public visibility checked again.
