@@ -1209,12 +1209,27 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       const bp=frameParams as BoundedMagneticParams;
       const rw=renderer.domElement.clientWidth||width,rh=renderer.domElement.clientHeight||height;
       if(b1&&morph&&morph.getMorphT()===0&&!morph.isAnimating){
-        const key=JSON.stringify([bp.mode,bp.fieldScale,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed]);
+        const safe=b1SafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
+        // Direct presentation has a real separate title/formula/control lane.
+        // Fit the actual remaining canvas, not a second hypothetical overlay reserve.
+        if(b1Policy.presentation&&b1Policy.allowed){
+          Object.assign(safe,{left:12,right:rw-12,top:12,bottom:rh-12});
+          const cr=container.getBoundingClientRect();
+          for(const id of ['b1-field-caption','three-axis-widget','fullscreen-title','fullscreen-formula','fullscreen-controls']){
+            const el=document.querySelector<HTMLElement>('[data-testid="'+id+'"]'),r=el?.getBoundingClientRect();
+            if(!r||r.width<=0||r.height<=0||r.left>=cr.right||r.right<=cr.left||r.top>=cr.bottom||r.bottom<=cr.top)continue;
+            const l=r.left-cr.left,top=r.top-cr.top;
+            if(top>rh*.4)safe.bottom=Math.min(safe.bottom,top-12);
+            else if(l>rw*.45)safe.right=Math.min(safe.right,l-12);
+            else safe.top=Math.max(safe.top,r.bottom-cr.top+12);
+          }
+        }
+        const key=JSON.stringify([bp.mode,bp.fieldScale,rw,rh,b1Policy.presentation,b1Policy.scopeCollapsed,safe]);
         const fresh=key!==b1FramingKey;
         if(fresh){b1FramingKey=key;}
         if(b1AutoFit&&b1Policy.allowed&&(fresh||now-b1FramedAt>=250)){
           b1FramedAt=now;
-          const bounds=b1FrameBounds(b1,bp,frameLayers),safe=b1SafeRect(rw,rh,b1Policy.presentation,!b1Policy.scopeCollapsed);
+          const bounds=b1FrameBounds(b1,bp,frameLayers);
           if(fresh||!b1ProjectionFits(bounds,camera,rw,rh,safe)){
             morph.syncFromOrbitPosition(camera.position,controls.target,camera.fov);
             fitB1SpatialFrame(morph,bounds,rw,rh,safe);
@@ -1537,7 +1552,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       data-flow-rate={deviceState?.flowRateM3ps}
       className="relative w-full h-full min-h-[260px] rounded-xl overflow-hidden"
     >
-      {b1State&&<div data-testid="b1-field-caption" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 max-w-[38%] rounded-lg border border-white/10 bg-slate-950/80 px-2 py-1 text-[11px] text-slate-200`}><div>{b1FieldCaption(b1Params)}</div><div>{b1StateCaption(b1State,b1Params)}</div>{b1Params.mode==='crossed-eb'&&b1Params.charge!==0&&b1Params.magneticFieldZ!==0&&activeLayers.has('speedDecomposition')&&<div><span className="text-emerald-300">v</span> = <span className="text-amber-300">v_d</span> + <span className="text-pink-300">v_rot</span></div>}</div>}
+      {b1State&&<div data-testid="b1-field-caption" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded-lg border border-white/10 bg-slate-950/80 px-2 py-1 text-slate-200 break-words`} style={{right:'clamp(88px,4vw,154px)',fontSize:'clamp(11px,.6vw,23px)',lineHeight:1.35}}><div>{b1FieldCaption(b1Params)}</div><div>{b1StateCaption(b1State,b1Params)}</div>{b1Params.mode==='crossed-eb'&&b1Params.charge!==0&&b1Params.magneticFieldZ!==0&&activeLayers.has('speedDecomposition')&&<div><span className="text-emerald-300">v</span> = <span className="text-amber-300">v_d</span> + <span className="text-pink-300">v_rot</span></div>}</div>}
       {lossCone !== undefined && <div data-testid="mirror-loss-cone" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded-lg border border-white/10 bg-slate-950/85 px-3 py-2 text-[11px] text-slate-200`}>
         <div>中心速度空间 · θc≈{lossCone.toFixed(1)}°</div>
         <svg viewBox="0 0 104 60" width="104" height="60" aria-label="速度空间示意">

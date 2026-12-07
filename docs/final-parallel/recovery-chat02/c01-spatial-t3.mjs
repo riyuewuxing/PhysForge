@@ -22,7 +22,7 @@ function inspect(){
  const s=document.querySelector('[data-testid=three-stage-container]'),c=s?.querySelector('canvas'),r=c?.getBoundingClientRect();
  if(!s||!r)return null;
  const local=e=>{const b=e.getBoundingClientRect();return {left:b.left-r.left,right:b.right-r.left,top:b.top-r.top,bottom:b.bottom-r.top};};
- const overlays=['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','floating-scope-dock','b1-field-caption','three-vector-legend'].flatMap(id=>{const e=document.querySelector('[data-testid='+id+']');return e&&e.getClientRects().length?[{id,...local(e)}]:[]});
+ const overlays=['fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud','floating-scope-dock','b1-field-caption','three-vector-legend','three-axis-widget'].flatMap(id=>{const e=document.querySelector('[data-testid='+id+']');return e&&e.getClientRects().length?[{id,...local(e)}]:[]});
  return {t:Number(s.dataset.b1RenderTime),time:Number(s.dataset.b1Time),bounds:JSON.parse(s.dataset.b1ScreenBounds||'null'),particles:JSON.parse(s.dataset.b1MeshParticles||'null'),overlays,morph:Number(s.dataset.morphT),size:{w:r.width,h:r.height},auto:s.dataset.b1AutoFit};
 }
 try{
@@ -37,6 +37,8 @@ try{
   const frame=await page.evaluate(inspect),name=id+'-'+tag+'.png',buf=await page.screenshot({path:path.join(output,name)});const issues=[];let physical=null;
   if(checkSpatial){
    const {particles,t,overlays,size}=frame;try{physical=auditC01Spatial(id,t,particles);}catch(e){issues.push({type:'independent-mesh-oracle',error:String(e)});}
+   const caption=overlays.find(o=>o.id==='b1-field-caption');
+   if(!caption)issues.push({type:'missing-caption'});else for(const o of overlays)if(o!==caption&&overlap(caption,o))issues.push({type:'caption-overlap',o,caption});
    for(const p of particles){const b={left:p.screen.x-5,right:p.screen.x+5,top:p.screen.y-5,bottom:p.screen.y+5};
     if(Math.abs(p.depth)>1||b.left<0||b.right>size.w||b.top<0||b.bottom>size.h)issues.push({type:'particle-clip',p,size});
     for(const o of overlays)if(overlap(b,o))issues.push({type:'particle-overlay',p,o});

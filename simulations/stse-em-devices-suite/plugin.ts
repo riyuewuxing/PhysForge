@@ -602,10 +602,10 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       if(params.device==='cyclotron'&&label.text.startsWith('D 形盒')&&viewport.presentationReadoutArea){
         baseline=Math.max(baseline,viewport.presentationReadoutArea.top+summaryPx+subPx+22);
       }
-      if(params.device==='mhd-generator'&&label.text.startsWith('下 ')){
+      if((params.device==='mhd-generator'||params.device==='em-flowmeter')&&label.text.startsWith('下 ')){
         // Clear the actual lower electrode and its conductor, in CSS pixels.
         // Leave the shared world geometry (including 3D and DiagramIR) intact.
-        const electrode=diagram.parts.find(part=>part.id==='mhd-electrode-lower');
+        const electrode=diagram.parts.find(part=>part.id===(params.device==='mhd-generator'?'mhd-electrode-lower':'flowmeter-lower-electrode'));
         if(electrode){
           const edge=m.toScreen(label.x,electrode.y-electrode.height/2).y;
           baseline=edge+ctx.measureText(label.text).actualBoundingBoxAscent+4*mark;
