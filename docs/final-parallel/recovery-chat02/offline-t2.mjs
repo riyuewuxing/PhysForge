@@ -13,7 +13,7 @@ const groups={
 };
 const key=process.argv[2];
 assert.ok(['c01','s02'].includes(key),'outside recovery chat02 scope');
-const [model,...ids]=groups[key],out=path.resolve('artifacts/recovery-chat02-t2-offline-'+key),hash=b=>createHash('sha256').update(b).digest('hex');
+const [model,...allIds]=groups[key],ids=key==='s02'&&process.argv[3]==='--particles-only'?allIds.filter(id=>['cyclotron-classic-vs-rel','velocity-selector-spectrometer','cyclotron-gap-classroom'].includes(id)):allIds,out=path.resolve('artifacts/recovery-chat02-t2-offline-controls-'+key),hash=b=>createHash('sha256').update(b).digest('hex');
 fs.mkdirSync(out,{recursive:true});const file=path.join(out,model+'.html'),source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 assert.equal(source,process.env.GITHUB_SHA);
 assert.equal(fs.existsSync('simulations/stse-em-launch-regen-brake'),false);
@@ -50,6 +50,24 @@ try{
  if((await play.textContent()).includes('暂停'))await play.click();await page.waitForTimeout(100);const late=await state();row.late=late;assert.ok(late.t>.15);await shot(id,'late');
  await page.getByRole('button',{name:'复位',exact:true}).click();await atZero();await page.waitForTimeout(100);const reset=await state();assert.equal(reset.t,0);row.reset=reset;row.checks.push('actual play/pause/reset');
  }else{assert.equal(id,'minkowski-lorentz-twins','unexpected disabled play');row.checks.push('intentional static control');}
+ // Verify real input changes on the actual file:// bundle, not a mock or state injection.
+ if(key==='c01'){
+   await show();const input=page.getByTestId('sf-param-initialSpeed'),old=Number(await input.inputValue());
+   await input.press('ArrowRight');const value=Number(await input.inputValue());assert.ok(Math.abs(value-old-.01)<1e-9,'C01 offline launch step');
+   await hide();await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+   const changed=JSON.parse((await state()).data.b1RenderedParticles);assert.equal(changed.t,0);
+   const representative=changed.particles[id==='circle-scaling-circles'?Math.floor(changed.particles.length/2):0];
+   const measured=Math.hypot(representative.velocity.x,representative.velocity.y);assert.ok(Math.abs(measured-value)<1e-9,'C01 offline actual launch speed');
+   row.physicalControl={parameter:'initialSpeed',before:old,after:value,measured};await shot(id,'speed-change');await select(id);await atZero();await hide();
+ }else if(['cyclotron-classic-vs-rel','velocity-selector-spectrometer','cyclotron-gap-classroom'].includes(id)){
+   await show();const input=page.getByTestId('sf-param-bFieldT'),old=Number(await input.inputValue());
+   await input.press('ArrowRight');const value=Number(await input.inputValue());assert.ok(value>old,'S02 offline magnetic field step');
+   await hide();await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+   const observed=JSON.parse((await state()).data.deviceRendered);
+   assert.ok(Math.abs(observed.bFieldT-value)<1e-9,'S02 offline field readback');
+   const expected=observed.eFieldVPerM/value;assert.ok(Math.abs(observed.selectedSpeed-expected)<1e-8*Math.max(expected,1),'S02 E/B oracle');
+   row.physicalControl={parameter:'bFieldT',before:old,after:value,expected,measured:observed.selectedSpeed};await shot(id,'B-change');await select(id);await atZero();await hide();
+ }
  row.status='PASS_SCOPED';
  }catch(e){row.error=String(e.stack??e);await shot(id,'HOLD').catch(()=>{});}finally{save();}
  }
