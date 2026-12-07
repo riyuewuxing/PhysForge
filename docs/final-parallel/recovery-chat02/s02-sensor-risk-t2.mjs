@@ -10,14 +10,15 @@ const group=process.argv[2],mode=process.argv[3]??'phone',native=mode==='native'
 assert.equal(group,'s02','S02 only');
 assert.ok(Object.hasOwn(sizes,mode),'unsupported risk size');
 assert.ok(group!=='c01'||mode!=='phone','C01 authored beats use the independent Story audit');
-const targetId=process.argv[4];
+const stockOnly=process.argv[4]==='--stock-only';
+const targetId=stockOnly?undefined:process.argv[4];
 assert.ok(!targetId||targetId==='flowmeter-open-circuit','sensor risk group or targeted flowmeter only');
-const out='artifacts/recovery-chat02-t2-sensor-risk-'+mode;
+const out='artifacts/recovery-chat02-t2-'+(stockOnly?'stock-risk-':'sensor-risk-')+mode;
 const groups={
  c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
  r02:['comp-chaos-normal-coriolis','chaos-double-pendulum','coupled-normal-modes-beat','coriolis-rotating-disk'],
  r03:['comp-relativity-quantum-tunneling','tdse-sub-barrier-tunneling','tdse-double-barrier-resonance','minkowski-lorentz-twins'],
- s02:['stse-em-devices-suite','hall-electron-vs-hole','mhd-peak-power','flowmeter-open-circuit'],
+ s02:['stse-em-devices-suite',...(stockOnly?['cyclotron-classic-vs-rel','velocity-selector-spectrometer','cyclotron-gap-classroom']:[]),'hall-electron-vs-hole','mhd-peak-power','flowmeter-open-circuit'],
 };
 const deviceStory={
  'cyclotron-classic-vs-rel':['s02-particle-devices',4,'相对论失谐对照'],
@@ -31,7 +32,10 @@ const hash=b=>createHash('sha256').update(b).digest('hex'),source=execFileSync('
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const p=path.join(d,e.name);return e.isDirectory()?walk(p):e.name==='t02-build-provenance.json'?[]:[[path.relative(root,p),hash(fs.readFileSync(p))]];});
 assert.equal(build.source,source);assert.equal(build.distSha256,hash(JSON.stringify(walk(root))));assert.equal(build.indexSha256,hash(fs.readFileSync(root+'/index.html')));
 fs.mkdirSync(out,{recursive:true});
-const report={source,build,mode,group,rows:[],errors:[],external:[],status:'RUNNING'};
+const report={source,build,mode,group,stockOnly,rows:[],errors:[],external:[],status:'RUNNING'};
+assert.equal(source,process.env.GITHUB_SHA);
+assert.equal(fs.existsSync('simulations/stse-em-launch-regen-brake'),false);
+const stockDevice={'cyclotron-classic-vs-rel':'cyclotron','cyclotron-gap-classroom':'cyclotron','velocity-selector-spectrometer':'velocity-selector','hall-electron-vs-hole':'hall-sensor','mhd-peak-power':'mhd-generator','flowmeter-open-circuit':'em-flowmeter'};
 const {server,origin}=await startDistServer(),browser=await launchBrowser();
 const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report));
 const settle=page=>page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
@@ -95,7 +99,19 @@ async function snap(page,row,tag){
  }
  assert.ok(frame?.width>0&&frame?.height>0);
  const name=row.id+'--'+tag+'.png',buf=await page.screenshot({path:path.join(out,name),animations:'disabled'});
- const issues=[];let physical=null;if(group==='c01'&&mode==='uhd'&&tag.includes('classroom-late')){try{physical=auditC01Frame(row.id,frame);}catch(e){issues.push({type:'independent-physical-anchor',error:String(e.stack??e)});}}if(!frame.raw.length)issues.push({type:'same-frame-observation-missing'});
+ const issues=[];let physical=null;
+ if(stockOnly&&tag!=='HOLD'){
+   assert.equal(frame.stage,'simulation-canvas','stock flat scene must use Canvas');
+   const d=JSON.parse(frame.raw.find(([k])=>k==='deviceRendered')?.[1]??'null');
+   assert.ok(d,'stock rendered device missing');assert.equal(d.device,stockDevice[row.id]);assert.equal(d.demoTime??d.t,0,'stock state must be paused at zero');
+   if(row.id==='hall-electron-vs-hole')assert.ok(d.hallVoltageMv<0&&Math.abs(d.hallVoltageMv+14.979621778705832)<1e-8,'expected stock electron sign and magnitude');
+   if(row.id==='mhd-peak-power')assert.ok(Math.abs(d.mhdOutputWatt-288000)<1e-6,'expected stock matched load power');
+   if(row.id==='flowmeter-open-circuit')assert.ok(Math.abs(d.flowVoltageMv-20000)<1e-8&&Math.abs(d.flowRateM3ps-Math.PI)<1e-9,'expected stock open circuit');
+   if(row.id==='velocity-selector-spectrometer')assert.ok(Math.abs(d.selectedSpeed-200000)<1e-6,'expected stock selected speed');
+   if(row.id.startsWith('cyclotron-'))assert.equal(d.cyclotronGapCount,1,'expected initial gap kick');
+   const signature=JSON.stringify(d);if(row.stockSignature)assert.equal(signature,row.stockSignature,'same preset changed across view or theme');else row.stockSignature=signature;
+   physical={device:d.device,stockTime:d.demoTime??d.t,stockSignatureSha256:hash(signature)};
+ }if(group==='c01'&&mode==='uhd'&&tag.includes('classroom-late')){try{physical=auditC01Frame(row.id,frame);}catch(e){issues.push({type:'independent-physical-anchor',error:String(e.stack??e)});}}if(!frame.raw.length)issues.push({type:'same-frame-observation-missing'});
  for(const t of frame.texts){if(t.right-t.left<1||t.bottom-t.top<1)continue;if(t.left< -1||t.right>frame.width+1||t.top< -1||t.bottom>frame.height+1)issues.push({type:'glyph-clip',t});for(const m of frame.masks)if(overlap(t,m))issues.push({type:'glyph-mask',t,mask:m.id});}
  if(row.id==='flowmeter-open-circuit'&&frame.stage==='simulation-canvas'){
    const lower=frame.rects.filter(r=>['#b45309','#d97706'].includes(r.stroke)).sort((a,b)=>b.bottom-a.bottom)[0];
@@ -166,7 +182,7 @@ try{
     }
     row.status=row.exports.some(e=>e.issues.length)?'HOLD_OBSERVED':'CAPTURED_REVIEW_PENDING';
    }
-   else{await hide(page);for(const t of ['chalkboard','projector']){await theme(page,t);await snap(page,row,t+'-workbench');if(mode!=='phone'){await page.getByTestId('rail-btn-parameters').click();await settle(page);await snap(page,row,t+'-workbench-panel');await hide(page);}await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');if(mode==='uhd'&&key==='c01'){
+   else{await hide(page);for(const t of ['chalkboard','projector']){await open(page,model,id);await hide(page);await theme(page,t);await snap(page,row,t+'-workbench');if(mode!=='phone'){await page.getByTestId('rail-btn-parameters').click();await settle(page);await snap(page,row,t+'-workbench-panel');await hide(page);}await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('fullscreen-controls').waitFor();await snap(page,row,t+'-classroom');if(stockOnly){await page.getByTestId('btn-exit-fullscreen-speech').click();continue;}if(mode==='uhd'&&key==='c01'){
      if(key==='c01'){
        const play=page.getByTestId('fullscreen-controls').getByTestId('btn-play-pause');
        await play.click();
