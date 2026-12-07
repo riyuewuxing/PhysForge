@@ -1,0 +1,65 @@
+{
+  "product": "609dade254b7e5d58c95260984c197cba43c335a",
+  "probeSource": "e0cbcf67f3a2661bf4d0447c5e1c91b68045d6d1",
+  "run": 47807760429,
+  "scope": "runner-only; not product",
+  "keys": 256,
+  "pass": 252,
+  "fail": 4,
+  "originalSourceChanges": 0,
+  "actualRows": 2545,
+  "rowWidthPx": 174,
+  "minimumFontViolations": 0,
+  "tokenMismatchRows": 2,
+  "tokenMismatchCause": "KaTeX invalid fixed rod expression (one symbolic item measured twice)",
+  "red": [
+    [
+      "em-3d-magnetic-fields",
+      "uniform-zero-field",
+      "Chinese prose 174/261"
+    ],
+    [
+      "em-3d-magnetic-fields",
+      "uniform-parallel-only",
+      "Chinese prose 174/261"
+    ],
+    [
+      "mech-dynamic-equilibrium",
+      "fixed-rod-support-moment",
+      "invalid KaTeX cross-row plain parentheses"
+    ],
+    [
+      "wave-2d-ripple-fdtd",
+      "fdtd-overlap-invalid",
+      "Chinese prose 174/218"
+    ]
+  ],
+  "artifacts": [
+    {
+      "id": 16053482933,
+      "sha256": "1644b95f2a5bfcb9c1a6a666474c5c968f45d0f660c66a7027bfc401a14592ba",
+      "pass": 63,
+      "fail": 0
+    },
+    {
+      "id": 16053089642,
+      "sha256": "f79f628c07568baec246636e202718a448831150a7e614270b2148a2954ccfca",
+      "pass": 63,
+      "fail": 0
+    },
+    {
+      "id": 16055005168,
+      "sha256": "108f39a9a1f6747a0d3547b6a5cca7051b9a3e2cd1d97040914cb620c90e2e73",
+      "pass": 64,
+      "fail": 1
+    },
+    {
+      "id": 16054601209,
+      "sha256": "1ecb4db2a34272c669a27f9975773cacb5fd32bcd25e7ec51b629e00457b33e0",
+      "pass": 62,
+      "fail": 3
+    }
+  ],
+  "zipCrcAndDigest": "PASS",
+  "decision": "fix 2 exact prose rows and aligned row separator at brace/environment level, retest all 256; do not land v2"
+}
