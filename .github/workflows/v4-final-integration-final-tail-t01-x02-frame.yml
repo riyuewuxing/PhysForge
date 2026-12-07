@@ -1,0 +1,72 @@
+name: PhysForge V4 final-tail X02 latest paint verification from exact prior dist
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-final-tail-t01-x02-frame.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  instrument:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PF_TAIL_PRODUCT: '6927379f0779a70ae9bc485c8b55741b120f7818'
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-tail-t01-retry-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 47836373545
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: final-tail-t01-retry-build
+          repository: riyuewuxing/PhysForge
+          run-id: 47836373545
+          github-token: ${{ github.token }}
+          path: artifacts/premerge/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Actual ruler drag and idle label on verified shared dist
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git diff --name-only 80db162f6f3ea6df18fb1386cfb2cd3ff1a01c23 HEAD | grep -Ev '^(docs/final-parallel/integration/|\.github/workflows/)')" = ""
+          (cd apps/web/dist; sha256sum -c ../../../artifacts/premerge/dist.SHA256SUMS)
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node docs/final-parallel/integration/session-final-tail-t01-x02.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-tail-t01-x02-frame-retry
+          path: artifacts/final-tail-x02/
+          if-no-files-found: error
+          retention-days: 14
