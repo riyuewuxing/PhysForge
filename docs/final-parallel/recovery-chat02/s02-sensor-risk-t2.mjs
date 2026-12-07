@@ -11,7 +11,7 @@ assert.equal(group,'s02','S02 only');
 assert.ok(Object.hasOwn(sizes,mode),'unsupported risk size');
 assert.ok(group!=='c01'||mode!=='phone','C01 authored beats use the independent Story audit');
 const targetId=process.argv[4];
-assert.ok(!targetId,'sensor risk group only');
+assert.ok(!targetId||targetId==='flowmeter-open-circuit','sensor risk group or targeted flowmeter only');
 const out='artifacts/recovery-chat02-t2-sensor-risk-'+mode;
 const groups={
  c01:['builder-composite-em-field','circle-magnetic-focusing','halfspace-rotating-circles','circle-scaling-circles','crossed-eb-cycloid','misconception-lorentz-work'],
