@@ -689,6 +689,56 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     const paper=viewport.theme==='projector';
     const palette=['#0369a1','#be185d','#166534','#92400e','#6d28d9','#be123c','#0f766e'];
     const trackColor=(track:ParticleTrack)=>paper?palette[track.id%palette.length]!:track.color;
+    // The host supplies measured actual chrome, not guessed screen fractions.
+    // Use one shared lane for the legend and event callout exclusions.
+    ctx.save();
+    // Scale the HUD, not the world geometry, on UHD browser canvases.
+    // Measure its obstacle rectangle with the same fonts and offsets used to draw it.
+    const uhdHud=viewport.width>=3000&&viewport.height>=1500;
+    const hudPx=uhdHud?24:12,hudLine=uhdHud?34:17,hudGap=uhdHud?14:0;
+    const hudFont=`600 ${hudPx}px system-ui,sans-serif`;
+    ctx.font=hudFont;ctx.textAlign='left';
+    const decompositionLegend=params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0;
+    const legendDx=uhdHud?Math.ceil(ctx.measureText('v_d 漂移').width)+hudGap:71;
+    const hudWidth=Math.ceil(Math.max(ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width,decompositionLegend?legendDx+ctx.measureText('v_rot 圆周分量').width:0))+4;
+    ctx.restore();
+    const obstacles=viewport.backgroundSymbolOcclusions??[];
+    const topPad=(decompositionLegend?32:16)+(uhdHud?(decompositionLegend?33:16):0);
+    const bottomPad=hudLine+(uhdHud?10:4);
+    const preferredY=viewport.height-(uhdHud?151:102);
+    // Reserve real physical endpoints, velocity-vector strokes and event pins.
+    // Do not place the HUD across the actual moving particle or its trail.
+    const pointBox=(x:number,y:number,r:number)=>({left:x-r,right:x+r,top:y-r,bottom:y+r});
+    const physicalBoxes=state.particles.map(track=>{const p=toScreen(track.state.position.x,track.state.position.y);return pointBox(p.sx,p.sy,(track.id===0?7:5.5)+3);});
+    const onScreen=(p:{x:number;y:number})=>{const s=toScreen(p.x,p.y);return {x:s.sx,y:s.sy};};
+    const physicalTraces=activeLayers.has('trajectory')?state.particles.map(track=>track.trail.map(onScreen)):[];
+    for(const track of state.particles){
+      const p=onScreen(track.state.position),v=b1VelocityDisplay(track,params,activeLayers);
+      if(activeLayers.has('eventPins')){
+        for(const pin of [track.entryPoint,track.exitPoint])if(pin){const s=onScreen(pin);physicalBoxes.push(pointBox(s.x,s.y,10));}
+      }
+      if(activeLayers.has('velocityVector')&&(track.id===0||state.particles.length<=5)){
+        const scale=v.scale*pxPerMeter,tip={x:p.x+v.vx*scale,y:p.y-v.vy*scale};
+        physicalTraces.push([p,tip]);physicalBoxes.push(pointBox(tip.x,tip.y,track.id===0?22:12));
+      }
+      if(v.decomposition){
+        const scale=v.scale*pxPerMeter,drift={x:p.x+v.vd*scale,y:p.y},tip={x:drift.x+v.rx*scale,y:drift.y-v.ry*scale};
+        physicalTraces.push([p,drift,tip]);physicalBoxes.push(pointBox(drift.x,drift.y,12),pointBox(tip.x,tip.y,12));
+      }
+    }
+    const xs=[12,Math.max(12,viewport.width-hudWidth-12),Math.max(12,(viewport.width-hudWidth)/2),...obstacles.map(r=>r.right+10)];
+    const ys=[preferredY,topPad+12,viewport.height-bottomPad-12,Math.max(topPad+12,viewport.height/2),...obstacles.flatMap(r=>[r.top-bottomPad-6,r.bottom+topPad+6])];
+    const candidates=xs.flatMap(x=>ys.map(y=>({x,y,box:{left:x-3,right:x+hudWidth,top:y-topPad,bottom:y+bottomPad}})))
+      .filter(({box})=>box.left>=0&&box.right<=viewport.width&&box.top>=0&&box.bottom<=viewport.height&&backgroundSymbolVisible(box,obstacles))
+      .sort((a,b)=>Math.hypot(a.x-12,a.y-preferredY)-Math.hypot(b.x-12,b.y-preferredY));
+    const traceHits=(box:B1SafeRect)=>physicalTraces.some(trace=>trace.some((p,i)=>i>0&&b1SegmentIntersectsRect(trace[i-1]!,p,{left:box.left-3,right:box.right+3,top:box.top-3,bottom:box.bottom+3})));
+    const clear=candidates.filter(({box})=>backgroundSymbolVisible(box,physicalBoxes));
+    // Prefer a clear endpoint and trace lane; if a long user-edited trace
+    // spans the entire screen, retain the endpoint-safe lane rather than hide it.
+    const hud=clear.find(({box})=>!traceHits(box))??clear[0]??candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-(uhdHud?65:32),bottom:preferredY+bottomPad}};
+    // Background field glyphs are illustrative; reserve the measured HUD before drawing them.
+    const fieldGlyphOcclusions=[...obstacles,hud.box];
+    const fieldGlyphBoxes:B1SafeRect[]=[];
     // 坐标系微弱网格
     ctx.save();
     ctx.strokeStyle = paper?'rgba(51,65,85,0.10)':'rgba(148, 163, 184, 0.10)';
@@ -755,7 +805,9 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
         ctx.lineWidth = 1.4;
         for(const {x:wx,y:wy} of b1FieldSampleWindow(state,params).points){
               const p=toScreen(wx,wy);
-              if (!backgroundSymbolVisible(magneticMarkBounds(p.sx,p.sy), viewport.backgroundSymbolOcclusions)) continue;
+              const mark=magneticMarkBounds(p.sx,p.sy);
+              if (!backgroundSymbolVisible(mark, fieldGlyphOcclusions)) continue;
+              fieldGlyphBoxes.push(mark);
               ctx.beginPath();
               ctx.arc(p.sx, p.sy, 6, 0, Math.PI * 2);
               ctx.stroke();
@@ -781,12 +833,15 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
           const base=toScreen(x,y-.35*sgn);
           const tip=toScreen(x,y+.35*sgn);
           const mark=electricMarkBounds(base.sx,base.sy,tip.sy);
-          if(mark.left<0||mark.top<0||mark.right>viewport.width||mark.bottom>viewport.height||!backgroundSymbolVisible(mark, viewport.backgroundSymbolOcclusions)) continue;
+          if(mark.left<0||mark.top<0||mark.right>viewport.width||mark.bottom>viewport.height||!backgroundSymbolVisible(mark, fieldGlyphOcclusions)) continue;
+          fieldGlyphBoxes.push(mark);
           drawArrow(ctx, base.sx, base.sy, tip.sx, tip.sy, paper?'#92400e':'rgba(251, 191, 36, 0.78)', 'E');
         }
       }
       ctx.restore();
     }
+
+    if('dataset' in ctx.canvas)ctx.canvas.dataset.b1FieldHud=JSON.stringify({hud:hud.box,glyphs:fieldGlyphBoxes});
 
     // 2. 动态圆辅助圆与圆心
     if (activeLayers.has('larmorCircle')) {
@@ -890,53 +945,6 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
 
     if('dataset' in ctx.canvas)ctx.canvas.dataset.b1RenderedParticles=JSON.stringify({t:state.t,particles:paintedParticles});
 
-    // The host supplies measured actual chrome, not guessed screen fractions.
-    // Use one shared lane for the legend and event callout exclusions.
-    ctx.save();
-    // Scale the HUD, not the world geometry, on UHD browser canvases.
-    // Measure its obstacle rectangle with the same fonts and offsets used to draw it.
-    const uhdHud=viewport.width>=3000&&viewport.height>=1500;
-    const hudPx=uhdHud?24:12,hudLine=uhdHud?34:17,hudGap=uhdHud?14:0;
-    const hudFont=`600 ${hudPx}px system-ui,sans-serif`;
-    ctx.font=hudFont;ctx.textAlign='left';
-    const decompositionLegend=params.mode==='crossed-eb'&&activeLayers.has('speedDecomposition')&&params.charge!==0&&params.magneticFieldZ!==0;
-    const legendDx=uhdHud?Math.ceil(ctx.measureText('v_d 漂移').width)+hudGap:71;
-    const hudWidth=Math.ceil(Math.max(ctx.measureText(b1FieldCaption(params)).width,ctx.measureText(b1StateCaption(state,params)).width,decompositionLegend?legendDx+ctx.measureText('v_rot 圆周分量').width:0))+4;
-    ctx.restore();
-    const obstacles=viewport.backgroundSymbolOcclusions??[];
-    const topPad=(decompositionLegend?32:16)+(uhdHud?(decompositionLegend?33:16):0);
-    const bottomPad=hudLine+(uhdHud?10:4);
-    const preferredY=viewport.height-(uhdHud?151:102);
-    // Reserve real physical endpoints, velocity-vector strokes and event pins.
-    // Do not place the HUD across the actual moving particle or its trail.
-    const pointBox=(x:number,y:number,r:number)=>({left:x-r,right:x+r,top:y-r,bottom:y+r});
-    const physicalBoxes=paintedParticles.map(p=>pointBox(p.screen.x,p.screen.y,p.radius+3));
-    const onScreen=(p:{x:number;y:number})=>{const s=toScreen(p.x,p.y);return {x:s.sx,y:s.sy};};
-    const physicalTraces=activeLayers.has('trajectory')?state.particles.map(track=>track.trail.map(onScreen)):[];
-    for(const track of state.particles){
-      const p=onScreen(track.state.position),v=b1VelocityDisplay(track,params,activeLayers);
-      if(activeLayers.has('eventPins')){
-        for(const pin of [track.entryPoint,track.exitPoint])if(pin){const s=onScreen(pin);physicalBoxes.push(pointBox(s.x,s.y,10));}
-      }
-      if(activeLayers.has('velocityVector')&&(track.id===0||state.particles.length<=5)){
-        const scale=v.scale*pxPerMeter,tip={x:p.x+v.vx*scale,y:p.y-v.vy*scale};
-        physicalTraces.push([p,tip]);physicalBoxes.push(pointBox(tip.x,tip.y,track.id===0?22:12));
-      }
-      if(v.decomposition){
-        const scale=v.scale*pxPerMeter,drift={x:p.x+v.vd*scale,y:p.y},tip={x:drift.x+v.rx*scale,y:drift.y-v.ry*scale};
-        physicalTraces.push([p,drift,tip]);physicalBoxes.push(pointBox(drift.x,drift.y,12),pointBox(tip.x,tip.y,12));
-      }
-    }
-    const xs=[12,Math.max(12,viewport.width-hudWidth-12),Math.max(12,(viewport.width-hudWidth)/2),...obstacles.map(r=>r.right+10)];
-    const ys=[preferredY,topPad+12,viewport.height-bottomPad-12,Math.max(topPad+12,viewport.height/2),...obstacles.flatMap(r=>[r.top-bottomPad-6,r.bottom+topPad+6])];
-    const candidates=xs.flatMap(x=>ys.map(y=>({x,y,box:{left:x-3,right:x+hudWidth,top:y-topPad,bottom:y+bottomPad}})))
-      .filter(({box})=>box.left>=0&&box.right<=viewport.width&&box.top>=0&&box.bottom<=viewport.height&&backgroundSymbolVisible(box,obstacles))
-      .sort((a,b)=>Math.hypot(a.x-12,a.y-preferredY)-Math.hypot(b.x-12,b.y-preferredY));
-    const traceHits=(box:B1SafeRect)=>physicalTraces.some(trace=>trace.some((p,i)=>i>0&&b1SegmentIntersectsRect(trace[i-1]!,p,{left:box.left-3,right:box.right+3,top:box.top-3,bottom:box.bottom+3})));
-    const clear=candidates.filter(({box})=>backgroundSymbolVisible(box,physicalBoxes));
-    // Prefer a clear endpoint and trace lane; if a long user-edited trace
-    // spans the entire screen, retain the endpoint-safe lane rather than hide it.
-    const hud=clear.find(({box})=>!traceHits(box))??clear[0]??candidates[0]??{x:12,y:preferredY,box:{left:8,right:Math.min(viewport.width-8,hudWidth+12),top:preferredY-(uhdHud?65:32),bottom:preferredY+bottomPad}};
     // 5. 临界出入界钉点
     if(!activeLayers.has('eventPins')&&'dataset' in ctx.canvas)delete ctx.canvas.dataset.b1EventCallouts;
     if (activeLayers.has('eventPins')) {
