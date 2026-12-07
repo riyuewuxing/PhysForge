@@ -297,3 +297,8 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 ### 最终集成会话簇 integration-20261207-final-tail · Turn 2 完成
 
 权威交接 [docs/final-parallel/integration/HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)；[Turn2回执](docs/final-parallel/integration/session-final-tail-t02-receipt.json) 1dd9c542，实际产品703fc2fc1628b7c08cf3f6e28198433cca017783。真实四旗舰参考原图/当前图比对，E04/B2/B3物理差异不盲仿，E10全高停靠接缝修复为真实角浮层（仅直接横屏3D有限螺线管），保留原场线、全域/特写、竖屏及手动相机。公开run47844247160 6/6、39定向测试、typecheck/build、648逐文件SHA；E10 12/12、184检查、36图，1024×571真实全画布，主体零遮挡，原图目视。四旗舰11+4图最新，仍非像素级gold签字。80候选原A–G回执/源码逐键绑定，15/15引擎相同、14独立preset文件相同（B1内联），6 SDK差异仅两个可选类型字段，物理核心未变。B1实际受影响单文件复验run47845068336 5/5、40检查、10图、2171942 bytes、零网络/错误和10次HUD零遮挡；其余251旧证据按独立导出宿主影响闭包复用。正式176/258、候选256/258、2隔离保持。下一实际Turn3最终共享域/当前产品回归和完整证据仲裁，仍须显式区分43全L3、真实设备/GPU/BYOK和gold未签。禁止私库CI/本地MCP/隔离模型执行/main合并/部署。无后台Chat；实际有效工时未知。
+
+
+### 最终集成会话簇 integration-20261207-final-tail · Turn 3 限定终验闭环
+
+权威交接 [docs/final-parallel/integration/HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)，[最终回执](docs/final-parallel/integration/session-final-tail-t03-receipt.json) a32d5e1b、[逐键最终仲裁表](docs/final-parallel/integration/final-acceptance-ledger.tsv) 338968a5。实际产品97229ebbf2223f785ebc0f375100affe52f87bc3。初始run47858885868 9/10，原P0 E10占比红；保留原失败。修真实自动取景、保留24px硬净空及原43%门禁，最终run47860114044 **10/10**，231文件1670断言、6教研包20题、10场景23不变量、两路径构建各648逐哈希、E2E两路径、PWA/Vault18/18、E10十二行184检查36图、原P0 PASS（455.96/1024=44.53%）；公式42模型256预设2552行按影响闭包复用初始同域证据，离线256按版本化影响闭包保留。P0软件渲染非真机性能签收。恢复确切冻结台账9014c1e2（原集成产品基准陈旧155，历史固定176，恢复21既有签收与原回执，新增正式0），候选256/258、正式176/258、2隔离不变。所有本轮任务已终态；完整发布仍 HOLD，四旗舰真实金图尚未签、43全L3/Vault/混合相机隔离未跑、真实设备/GPU/BYOK未跑。禁止擅自合并main、部署、打标签、私库CI、本地MCP或隔离模块执行。真实工时未知，无后台Chat；后续按实际未闭门禁继续，不重复本轮已通过工作。
