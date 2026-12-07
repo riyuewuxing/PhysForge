@@ -203,7 +203,22 @@
   "dynamic": {
     "source": "e3b4ba5f2f7a0d45d1b9b3f7e9098e78d0919476",
     "run": 47825334763,
-    "status": "PENDING_ACTUAL_RESULT"
+    "status": "PASS",
+    "artifact": 16061583501,
+    "sha256": "49f9dde78451f73b908878e6dc37213cb2f15f7168ba742c8056eeeae95d7ce5",
+    "zipCRC": true,
+    "rows": 7,
+    "passed": 7,
+    "checks": 63,
+    "pngHashes": 14,
+    "automaticInitialAndRunningSafe": 7,
+    "actualWheelZoom": 7,
+    "pausedPhysicsUnchanged": 7,
+    "manualCameraRetainedDuringPhysics": 7,
+    "actualFullscreenExit": 7,
+    "errors": 0,
+    "externalRequests": 0,
+    "scope": "6 E04 presets at 768x1024 and battery at 390x844; actual browser wheel and real play/pause. Not physical touch hardware or long-time coverage."
   },
   "formalStrict": 176,
   "candidates": 256,
