@@ -1,0 +1,225 @@
+{
+  "session": "integration-20261207-2011",
+  "turn": 2,
+  "baseProduct": "5251dd8fbc8840b999c56de955045c90457b092f",
+  "product": "9e9a5532163c12d61942407f549e81013b8937a1",
+  "scope": "ISOLATED_42_MODEL_CANDIDATE_NOT_FINAL_L3",
+  "productChange": {
+    "path": "apps/web/src/components/SimulationStage.tsx",
+    "blob": "3e0e69b89ce9b50f80ae8744ad6742b115d2a861",
+    "change": "Fresh E04 automatic direct portrait reframe with docked formula; full width measured safe lane, title not reserved twice, centered isotropic seed and existing fit. No change to solver, formulas, registry, manual or story camera guards."
+  },
+  "portrait": {
+    "source": "9ca0d4ca98b94b3e29fce3d8bd04be3a8e672797",
+    "run": 47824000227,
+    "artifact": 16061957755,
+    "sha256": "b8443e7eff55b971b2e343a2f24ceca5965d7f30369b0c0c38ba8c9500a7d796",
+    "rows": 20,
+    "passed": 20,
+    "portrait": 18,
+    "landscape": 2,
+    "checks": 406,
+    "memberHashes": 40,
+    "crc": "PASS",
+    "annotatedHorizontalOccupancy": [
+      0.9401197598353157,
+      0.9719101119061234
+    ],
+    "maxVerticalCenterDeltaPx": 0,
+    "errors": 0,
+    "visual": "Actual tablet battery screenshot read; apparatus is visibly wide and centered without distortion. Bounds include annotations; not a physical apparatus-only area ratio."
+  },
+  "priorCaptureGeometry": {
+    "product": "a4c50072e01b2454474adc9a37137a7b09939e4b",
+    "source": "b5f22e5f7c4728de26eb2449c666bc20f17d3a42",
+    "run": 47819184370,
+    "artifacts": [
+      16059327436,
+      16059911100,
+      16058888358,
+      16059262732
+    ],
+    "keys": 256,
+    "pairChecks": [
+      {
+        "mode": "studio",
+        "a": "right-control-panel",
+        "b": "floating-scope-dock",
+        "count": 188,
+        "maxIntersectionArea": 0
+      },
+      {
+        "mode": "studio",
+        "a": "stage-tool-dock",
+        "b": "floating-scope-dock",
+        "count": 188,
+        "maxIntersectionArea": 0
+      },
+      {
+        "mode": "stage",
+        "a": "fullscreen-title",
+        "b": "fullscreen-formula",
+        "count": 256,
+        "maxIntersectionArea": 0
+      },
+      {
+        "mode": "stage",
+        "a": "fullscreen-controls",
+        "b": "fullscreen-formula",
+        "count": 256,
+        "maxIntersectionArea": 0
+      },
+      {
+        "mode": "stage",
+        "a": "fullscreen-title",
+        "b": "fullscreen-controls",
+        "count": 256,
+        "maxIntersectionArea": 0
+      }
+    ],
+    "componentBoundaryChecks": 1724,
+    "viewport": [
+      1024,
+      571
+    ],
+    "boundaryTolerancePx": 1,
+    "failed": 0,
+    "visualContactReview": "Additional 48 preset pairs from shard 1 contact sheets inspected (some overlap with prior representative review); no full-resolution all-key visual signoff. Several small apparatuses/labels remain; review individually. No new strict promotion."
+  },
+  "finalGate": {
+    "source": "c34af8d8d6cdeedefb559ed258eef34391b30991",
+    "run": 47824538260,
+    "jobs": {
+      "passed": 9,
+      "total": 9
+    },
+    "validationSourceOnly": [
+      ".github/workflows/v4-final-integration-session2011-t02-e04.yml",
+      ".github/workflows/v4-final-integration-session2011-t02-final.yml",
+      "docs/final-parallel/integration/session2011-t02-gold.mjs"
+    ],
+    "archivesCrcAndDigest": "PASS 9/9",
+    "formula": {
+      "keys": 256,
+      "passed": 256,
+      "rows": 2552,
+      "minFontPx": 18,
+      "reachableSampleRows": 66,
+      "errors": 0,
+      "viewport": [
+        1024,
+        571
+      ],
+      "artifacts": [
+        {
+          "id": 16061332071,
+          "sha256": "b8bbbff21be4b204ac6c8365fdb984affeac9f209514716b942c6ca8aee589da",
+          "keys": 63
+        },
+        {
+          "id": 16061239913,
+          "sha256": "4e7e034b5eee9593cc848fdceb40a64026592a1f61201d74439941c6b4279b0c",
+          "keys": 63
+        },
+        {
+          "id": 16061562819,
+          "sha256": "5427d5912820c0f30714133504835c463dd0d1259edc0c278f11d0c00244b323",
+          "keys": 65
+        },
+        {
+          "id": 16062695660,
+          "sha256": "fae9a119e6d76a5d7322b545c34bd63921ea15c4ec06a932fb6fad7841634aaf",
+          "keys": 65
+        }
+      ]
+    },
+    "sameProduct": {
+      "artifact": 16061913561,
+      "sha256": "edd2d50ff0e3927eb71d0310ba6a8840268fe909f362db2aa28d05f074319a06",
+      "files": 231,
+      "assertions": 1670,
+      "passed": 1670,
+      "unmockedFetchBlocked": true,
+      "teachingPacks": 6,
+      "physicsQuestions": 20,
+      "sceneFiles": 10,
+      "invariants": 23
+    },
+    "e2e": {
+      "root": {
+        "artifact": 16060683109,
+        "sha256": "5459ad90f85776dfcc3215ca021b23ae0a4b32ed0247015b8d8a62764d806580",
+        "gzip": 341170,
+        "indexSha256": "5ae547fa3532ef1102b4b232bbe69e2989ef0825c103729ba0f2d0fc0935bdd7",
+        "distSha256": "635fd0b40c095e344223b21f1765408ef9a2ea4b0e73ac2f8d7292432b699b4f"
+      },
+      "subpath": {
+        "artifact": 16060913591,
+        "sha256": "8486ed84f4a3b8914bb568b4fa5b29161af2e983fb900e4d6e6f9d37597966bc",
+        "gzip": 341180,
+        "indexSha256": "23d2f6a7823bcde581c63f3aa4f43fb707c82b06a2cd442a9e21be8720031d43",
+        "distSha256": "4b554be56e96653438e45c78634f08ecfa91faa8c87731b87b4dd16a9d487942"
+      },
+      "limit": 358400,
+      "morphEach": 6,
+      "errors": 0,
+      "externalRequests": 0
+    },
+    "p0": {
+      "artifact": 16061103432,
+      "sha256": "b488a29035bea65b5692d3f0d370ec644a06e96395e5a3783d344fb3013ed515",
+      "png": 62,
+      "svg": 6,
+      "summaryScreenshotMembers": 8,
+      "renderer": "SwiftShader software",
+      "frameSamples": 600,
+      "p50ms": 66.7,
+      "p95ms": 83.4,
+      "over33ms": 599,
+      "physicalGPU": "NOT_RUN",
+      "errors": 0
+    },
+    "gold": {
+      "artifact": 16062446637,
+      "sha256": "659edeb13564e3c0908ded2f498dce5d2deaec6cfe65c39d51a34b138cc65745",
+      "keys": 4,
+      "memberHashes": 11,
+      "card": [
+        172.03125,
+        195.984375
+      ],
+      "bar": [
+        255.984375,
+        51.953125
+      ],
+      "fitOverlaps": 0,
+      "menuControls": 4,
+      "detailsInside": true,
+      "parseErrors": 0,
+      "status": "CAPTURED_NOT_SIGNED",
+      "review": "Current vs prior 4 exact reference viewport screenshots visually compared; landscape composition substantially unchanged, expected dynamic values vary. Prior reference visual gaps remain (real E04 circuit/scope, B3 true angles, B2 real topology and chart, E10 dock seam and field crop). Not pixel identical or gold signed."
+    }
+  },
+  "dynamic": {
+    "source": "e3b4ba5f2f7a0d45d1b9b3f7e9098e78d0919476",
+    "run": 47825334763,
+    "status": "PENDING_ACTUAL_RESULT"
+  },
+  "formalStrict": 176,
+  "candidates": 256,
+  "holdIsolation": 2,
+  "fullL3": "NOT_RUN_SCOPE",
+  "vault43": "NOT_RUN_SCOPE",
+  "mixedCameraTest": "NOT_RUN_SCOPE",
+  "physicalDeviceGPU": "NOT_RUN",
+  "realBYOK": "NOT_RUN",
+  "parallel": {
+    "chat01": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+    "chat02": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+    "recovery01": "6344624b0a1f54f99cfa43086d27ac9a9fb26b9c",
+    "recovery02": "e213c119de4f55982bd04bc402f056fb1b250751",
+    "unchanged": true,
+    "dispatch": "none"
+  },
+  "duration": "unknown; no continuous active-time samples"
+}
