@@ -1620,7 +1620,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
 /* C01 direct spatial presentation: the caption and physical axis occupy
    disjoint measured lanes even when the reference unit scales on UHD.
    The docked title sits on the paper shell, not on the dark WebGL canvas. */
-#root [data-testid="app-shell"][data-model-id="builder-composite-em-field"][data-app-mode="stage"] [data-testid="three-stage-container"] [data-testid="b1-field-caption"] {
+#root [data-testid="app-shell"][data-model-id="builder-composite-em-field"]:is([data-app-mode="stage"],[data-app-mode="story"]) [data-testid="three-stage-container"] [data-testid="b1-field-caption"] {
   right: max(88px, calc(60 * var(--pf-ref-unit, 1px) + 30px)) !important;
   font-size: clamp(11px, calc(11 * var(--pf-ref-unit, 1px)), 44px) !important;
 }
