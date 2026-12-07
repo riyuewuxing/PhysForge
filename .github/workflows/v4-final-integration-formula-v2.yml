@@ -1,0 +1,135 @@
+name: PhysForge V4 formula reflow v2 full safe fixture (not release)
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-formula-v2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  semantic-reflow-v2:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 0
+            models: 'wave-vibration-coupling,mech-collision-recoil,thermo-piston-gas-laws,builder-mechanics-lab,mech-conical-turntable,mech-vertical-circular,astro-orbital-mechanics,exp-electrical-error-lab,mech-projectile-coupling,mech-kinematics-chase'
+            presets: 63
+          - shard: 1
+            models: 'optics-wave-interference,em-lc-rlc-oscillation,em-wireframe-rotation,thermo-cycles-kinetic-md,em-induction-double-rod,mech-spring-separation,builder-composite-em-field,exp-mechanics-error-lab,modern-nuclear-recoil-decay,modern-rutherford-bohr'
+            presets: 63
+          - shard: 2
+            models: 'builder-circuit-mna,em-ac-field-oscilloscope,modern-photoelectric-compton,em-transformer-grid,em-ac-generator-rms,mech-shm-resonance,wave-2d-ripple-fdtd,mech-block-conveyor,comp-chaos-normal-coriolis,comp-relativity-quantum-tunneling,stse-gravity-assist-rendezvous'
+            presets: 65
+          - shard: 3
+            models: 'em-3d-magnetic-fields,em-electrostatic-field,em-capacitor-millikan,em-eddy-vortex-field,builder-optics-ray,mech-dynamic-equilibrium,stse-em-devices-suite,builder-custom-ode-lab,mech-constrained-velocity,comp-rigid-rolling-slip,stse-tokamak-magnetic-mirror'
+            presets: 65
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PHYSFORGE_VISUAL_PHASE: online
+      PHYSFORGE_VISUAL_FOCUS: FORMULALAYOUT
+      PHYSFORGE_FORMULA_ALL_PRESETS: '1'
+      PHYSFORGE_FORMULA_MODELS: ${{ matrix.models }}
+      PF_EXPECTED_PRESETS: ${{ matrix.presets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim(),sha,path);}
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Apply v2 fixture-only semantic reflow
+        run: |
+          node docs/final-parallel/integration/apply-compact-formula-v2.mjs
+          git diff --check
+          git diff -- apps/web/src/components/KatexFormulaCard.tsx apps/web/src/components/RightControlPanel.tsx apps/web/src/index.css scripts/visual-audit.mjs > artifacts/premerge/probe.diff
+          pnpm --filter @physforge/web typecheck
+      - name: Build safe fixture and verify allowlist
+        run: |
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const rows=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'));
+          const models=process.env.PHYSFORGE_FORMULA_MODELS.split(',');
+          assert.ok(models.length&&new Set(models).size===models.length);assert.ok(!models.includes('stse-em-launch-regen-brake'));
+          const expected=rows.filter(r=>models.includes(r[1])).map(r=>r[1]+'/'+r[2]).sort();assert.equal(expected.length,Number(process.env.PF_EXPECTED_PRESETS));
+          fs.writeFileSync('artifacts/premerge/formula-expected.json',JSON.stringify({source:process.env.GITHUB_SHA,models,expected},null,2));
+          JS
+          pnpm --filter @physforge/web build
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Run existing explicit formula audit without lowering any assertion
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          status=0
+          node scripts/visual-audit.mjs || status=$?
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const expected=JSON.parse(fs.readFileSync('artifacts/premerge/formula-expected.json'));
+          const report=JSON.parse(fs.readFileSync('artifacts/ui-audit/summary-formula-layout.json'));
+          assert.deepEqual(report.models.sort(),expected.models.sort());assert.equal(report.allPresets,true);
+          const actual=report.results.map(r=>r.model+'/'+r.preset).sort();assert.deepEqual(actual,expected.expected);
+          fs.writeFileSync('artifacts/premerge/formula-receipt.json',JSON.stringify({source:process.env.GITHUB_SHA,scope:'ISOLATED_FORMULA_LAYOUT_NOT_FINAL_L3',models:report.models.length,passed:report.results.filter(r=>r.status==='PASS').length,total:expected.expected.length},null,2));
+          JS
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-formula-v2-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-audit/
+          if-no-files-found: error
+          retention-days: 14
