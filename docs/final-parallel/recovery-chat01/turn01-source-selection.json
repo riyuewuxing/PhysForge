@@ -1,0 +1,62 @@
+{
+  "turn": 1,
+  "base": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+  "observation": {
+    "oldChat01": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+    "oldChat02": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+    "dot": "6e83024f05edb2f4268efd67fae49ce3709223a0",
+    "stageReview": "9dd18ccf58e43eb410e4d9101d371198fa420abf",
+    "luna01": "e8c5d24685d901fc5f533f06bf3a3d8017dca410",
+    "codexLuna02": "1c5f5ba379502d93b4db7b19fe8da2c66f9fbde1"
+  },
+  "selection": [
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/geometry.ts",
+      "sha": "500b86fca7566cfce0a0f42f2afe471e0e3bfd62"
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "sha": "b7f96502bf09559e2ef74935df628ab9f43cf1b5"
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/q04-final-visual.test.ts",
+      "sha": "bfc9a11d3a6e9fbf95fda7ac1c20f7ab98610f65"
+    },
+    {
+      "path": "simulations/comp-relativity-quantum-tunneling/geometry.ts",
+      "sha": "42880a6d3129577b5e94e43bae483a7ce07a74fa"
+    },
+    {
+      "path": "simulations/comp-relativity-quantum-tunneling/q04-glyph-layout.test.ts",
+      "sha": "5626e4b39baff171129c36c79e9e35e9bfd525a0"
+    }
+  ],
+  "stage": {
+    "path": "apps/web/src/components/SimulationStage.tsx",
+    "baseStageReviewBlob": "79d08ce71f1334e3dc8a8c0d4a531a10f014b318",
+    "delta": "Only R18 exact model/handle label clearance; no C01 or S02 additions"
+  },
+  "unchangedPhysics": {
+    "R02": {
+      "engine": "38ad992b73c310b19296a37abc0a0967a520d9ee",
+      "presets": "092f44226fcf3f196a58602066b95b352492a174",
+      "spec": "e8e878aedc6a64380ff64ce6693df0851c30770c"
+    },
+    "R03": {
+      "engine": "68a9177ffd9d94b6af1a98e7bc1eee8ecdc1ff29",
+      "presets": "4a79915b641ebfda776f15d72b053c598978e247",
+      "spec": "7045f2f57325f765cc37172be72c4aef14f5298f"
+    },
+    "compared": [
+      "base",
+      "Dot",
+      "e9fdce528c1aebd1e801fb43bc7727d615cbed01"
+    ]
+  },
+  "deferred": [
+    "C01 and S02 Stage/CSS/model-specific changes belong to recovery Chat02",
+    "Codex Luna02 civilian root/subpath scripts: syntax only; actual E2E NOT_RUN; no absorption until isolation proven"
+  ],
+  "status": "SOURCE_SELECTION_NOT_QUALIFIED",
+  "strict": 0
+}
