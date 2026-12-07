@@ -13,7 +13,9 @@ const groups={
 };
 const key=process.argv[2];
 assert.equal(key,'s02','only S02 affected native export');
-const [model,...ids]=groups[key],out=path.resolve('artifacts/recovery-chat02-t2-sensor-offline-'+key),hash=b=>createHash('sha256').update(b).digest('hex');
+const [model,...allIds]=groups[key],targetId=process.argv[3];
+assert.ok(!targetId||targetId==='flowmeter-open-circuit');
+const ids=targetId?[targetId]:allIds,out=path.resolve('artifacts/recovery-chat02-t2-sensor-offline-'+key),hash=b=>createHash('sha256').update(b).digest('hex');
 fs.mkdirSync(out,{recursive:true});const file=path.join(out,model+'.html'),source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 assert.equal(source,process.env.GITHUB_SHA);
 assert.equal(fs.existsSync('simulations/stse-em-launch-regen-brake'),false);
