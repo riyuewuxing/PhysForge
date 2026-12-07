@@ -43,7 +43,7 @@ export const StageFormulaReadouts: React.FC<{ items: readonly FormulaDisplayItem
       <span>实时数值</span><span aria-hidden="true">{expanded ? '−' : '+'}</span>
     </button>
     {expanded && <div className="max-h-[24vh] space-y-1 overflow-y-auto text-center" data-testid="stage-formula-values">
-      {results.map(item => <StageReadoutLine key={item.id} id={item.id} latex={item.substitutedLatex!} compactReflow={compactReflowIds?.includes(item.id)} />)}
+      {results.map(item => <StageReadoutLine key={item.id} id={item.id} latex={item.substitutedLatex!} compactReflow={Boolean(compactReflowIds?.includes(item.id))} />)}
     </div>}
   </section>;
 };
