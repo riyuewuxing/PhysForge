@@ -1,0 +1,13 @@
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+const packs=["content/teaching-packs/circuit-dc-capacitor-mna.json","content/teaching-packs/em-bounded-magnetic-field.json","content/teaching-packs/em-induction-double-rod.json","content/teaching-packs/mech-block-conveyor.json","content/teaching-packs/optics-ray-studio.json","content/teaching-packs/wave-vibration-coupling.json"],scenes=["content/presets/comp-quantum-tunneling.scene.json","content/presets/em-bounded-magnetic-field.focusing.json","content/presets/gaokao-b2-nonlinear-bulb.json","content/presets/gaokao-e04-rod-capacitor.json","content/presets/gaokao-m06-vertical-derail.json","content/presets/gaokao-n01-photoelectric-stopping-voltage.json","content/presets/gaokao-o01-newton-rings.json","content/presets/gaokao-x02-half-deflection.json","content/presets/mech-block-conveyor.inclined.json","content/presets/modern-rutherford-gold.scene.json"];
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]).filter(p=>p.endsWith('.json')).sort();
+assert.deepEqual(walk('content/teaching-packs'),packs.sort());assert.deepEqual(walk('content/presets'),scenes.sort());
+const ledger=fs.readFileSync('docs/final-parallel/integration/candidate-evidence-ledger.tsv','utf8').trim().split('\n').slice(1).map(s=>s.split('\t')).filter(r=>r[1]!=='stse-em-launch-regen-brake');
+const models=new Set(ledger.map(r=>r[1])),keys=new Set(ledger.map(r=>r[1]+'/'+r[2]));assert.equal(models.size,42);assert.equal(keys.size,256);
+const aliases={'circuit-dc-capacitor-mna':'builder-circuit-mna','em-bounded-magnetic-field':'builder-composite-em-field','mech-free-sandbox':'builder-mechanics-lab','optics-ray-studio':'builder-optics-ray','comp-quantum-tunneling':'comp-relativity-quantum-tunneling'};
+const rows=[];
+for(const p of [...packs,...scenes]){
+ const b=fs.readFileSync(p);assert.ok(!/stse-em-launch-regen-brake|stseEmLaunchRegenBrakePlugin/.test(b.toString()),p);
+ const ids=[];const visit=x=>{if(!x||typeof x!=='object')return;for(const [k,v] of Object.entries(x)){if(/modelId$/i.test(k)){assert.equal(typeof v,'string');const canonical=aliases[v]??v;assert.ok(models.has(canonical),p+' '+v);ids.push(canonical);const key=k==='counterExampleModelId'?'counterExamplePresetId':'presetId';if(packs.includes(p)&&x[key])assert.ok(keys.has(canonical+'/'+x[key]),p+' '+x[key]);}else visit(v);}};visit(JSON.parse(b));assert.ok(ids.length,p);rows.push({path:p,sha256:createHash('sha256').update(b).digest('hex'),models:[...new Set(ids)]});
+}
+fs.writeFileSync('artifacts/premerge/content-scope.json',JSON.stringify({source:process.env.GITHUB_SHA,rows},null,2));

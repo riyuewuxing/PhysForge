@@ -1,0 +1,119 @@
+name: PhysForge V4 Turn 3 same-product scoped verification
+on:
+  push:
+    branches: ['cloud/v4-final-integration']
+    paths: ['.github/workflows/v4-final-integration-turn03-same-product.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  same-product-scoped:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare explicitly isolated browser fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';
+          const manifest=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn01-source-merge.json','utf8'));assert.equal(manifest.files.length,26);
+          const delta=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn02-product-manifest.json','utf8'));assert.equal(Object.keys(delta.files).length,5);
+          const read=path=>execFileSync('git',['rev-parse','HEAD:'+path],{encoding:'utf8'}).trim();
+          const visual=JSON.parse(fs.readFileSync('docs/final-parallel/integration/turn03-final-product-manifest.json','utf8'));assert.equal(Object.keys(visual.files).length,7);
+          for(const {path,sha} of manifest.files){assert.ok(!path.includes('launch-regen-brake'));assert.equal(read(path),visual.files[path]??delta.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(delta.files)){assert.ok(path.startsWith('apps/web/src/'));assert.equal(read(path),visual.files[path]??sha,path);}
+          for(const [path,sha] of Object.entries(visual.files)){assert.ok(path.startsWith('apps/web/src/')||path.startsWith('simulations/optics-ray-studio/')||path.startsWith('simulations/circuit-dc-capacitor-mna/'));assert.equal(read(path),sha,path);}
+
+          JS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovery-chat01-premerge-evidence
+          repository: riyuewuxing/PhysForge
+          run-id: 47801764501
+          github-token: ${{ github.token }}
+          path: artifacts/prior-discovery/0
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-remaining-model-core
+          repository: riyuewuxing/PhysForge
+          run-id: 47803567780
+          github-token: ${{ github.token }}
+          path: artifacts/prior-discovery/1
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-alias-engines
+          repository: riyuewuxing/PhysForge
+          run-id: 47804028054
+          github-token: ${{ github.token }}
+          path: artifacts/prior-discovery/2
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-formula-product-shared-safe-tests
+          repository: riyuewuxing/PhysForge
+          run-id: 47809492618
+          github-token: ${{ github.token }}
+          path: artifacts/prior-discovery/3
+      - uses: actions/download-artifact@v4
+        with:
+          name: integrated-host-complement
+          repository: riyuewuxing/PhysForge
+          run-id: 47810091184
+          github-token: ${{ github.token }}
+          path: artifacts/prior-discovery/4
+      - name: Re-execute exact previously verified 231-file allowlist
+        run: node docs/final-parallel/integration/turn03-same-product-tests.mjs
+      - name: Verify safe teaching content with original validators
+        run: |
+          node docs/final-parallel/integration/turn03-content-scope.mjs
+          set -o pipefail
+          pnpm verify:packs 2>&1 | tee artifacts/premerge/verify-packs.log
+          pnpm verify:scenes 2>&1 | tee artifacts/premerge/verify-scenes.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turn03-same-product-scoped
+          path: artifacts/premerge/
+          if-no-files-found: error
+          retention-days: 14
