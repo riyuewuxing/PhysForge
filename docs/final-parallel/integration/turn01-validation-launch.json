@@ -1,0 +1,24 @@
+{
+  "session": "final integration new cluster actual Turn 1",
+  "product": "609dade254b7e5d58c95260984c197cba43c335a",
+  "validationSource": "f2939442ece2d112fe52c90808356bc3bee4434d",
+  "run": 47801764501,
+  "repoVisibility": "public",
+  "runner": "ubuntu-latest (public repo standard hosted runner)",
+  "status": "IN_PROGRESS_LAST_OBSERVED",
+  "scopedJobs": 15,
+  "counts": {
+    "HISTORICAL_STRICT|baseline": 176,
+    "INDEPENDENT_STRICT|new2": 11,
+    "INDEPENDENT_STRICT|old2": 22,
+    "INDEPENDENT_STRICT|new1": 6,
+    "INDEPENDENT_STRICT|old1": 41,
+    "HOLD|new2": 2
+  },
+  "keys": 258,
+  "formalStrict": 176,
+  "candidateStrictEvidence": 256,
+  "finalIntegrationGate": "NOT_RUN/IN_PROGRESS_SCOPED",
+  "isolationHolds": 2,
+  "notes": "No formal promotion. Prior rehearsal evidence separate from current integrated candidate. No main/deploy or local MCP. No source change after product commit; only workflow, audit scripts and docs."
+}
