@@ -4,6 +4,9 @@
 权威详细证据：[V4_CHAT_REMAINING_PROGRESS.md](docs/V4_CHAT_REMAINING_PROGRESS.md)；当前分工：[V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md](docs/V4_CHAT_PARALLEL_DISPATCH_2026-12-04.md)；状态协议：[V4_AGENT_EXECUTION_STATUS_PROTOCOL.md](docs/V4_AGENT_EXECUTION_STATUS_PROTOCOL.md)；工程宪法：[AGENTS.md](AGENTS.md)。
 
 
+## 新最终集成会话 20261207-2011 · Turn 1（施工中）
+接手 HEAD c8e5e143126d5472430200dda36a79a2dceee7c5；产品 a4c50072e01b2454474adc9a37137a7b09939e4b。原会话一/二与恢复分支 HEAD 未变。新会话编号从 Turn 1 开始，独立标识 integration-20261207-2011（历史全局簇号记录不一致，不臆造顺序）。读取 AGENTS、HANDOFF、Turn3 receipt 后核对 public 仓。原四金图 11 个实图 ZIP 与逐图 SHA/CRC复验；真实参考对照仍有视觉差距。下一步本产品多视口、手机端公式可达性实测。禁止访问本地MCP、私库构建、main合并、部署或混合排除模块运行。正式176、候选256、隔离2不变。
+
 ## 当前最终集成接管（2026-12-07，会话一 Turn 3 已验收工作包）
 本分支 cloud/v4-final-integration 的最新接管入口为 [HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)。独立最终集成 Turn 3，实际产品 a4c50072e01b2454474adc9a37137a7b09939e4b；四旗舰实质视觉整改、E10 255.98px控制栏/195.98px公式卡和菜单真实交互通过；参考画幅256/256、双路径E2E、旧P0均通过。此前跨版本231文件/1669断言已在同一产品汇总复验为231/1670全通过；6教学包20题、10场景23不变量通过。详见 [turn03-final-receipt.json](docs/final-parallel/integration/turn03-final-receipt.json)。176正式签收冻结、256独立候选证据、2 HOLD_ISOLATION；四金图尚非最终逐像素签收。下一轮先做剩余实图审查及关键多画幅/手机可达性复验、最终安全证据整合；完整L3、43模型、vault、实机/GPU/BYOK仍未签收。禁止候选冒充正式签收、访问本地MCP、私库构建、main合并或部署。
 
