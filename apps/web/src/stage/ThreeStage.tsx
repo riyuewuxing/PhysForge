@@ -1348,7 +1348,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
                 // The original broad fit is still a fallback if any measured
                 // body/overlay safety constraint fails.
                 const hero=mode==='body'&&container.closest('[data-e10-compact-hero="true"]')!==null;
-                const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.26))};
+                const heroFrame={...belowLegend,left:Math.max(belowLegend.left,Math.round(rw*.21)),right:panel?Math.min(belowLegend.right,panel.left-12):belowLegend.right};
                 const trials=shortStage?[rightOfLegend,...(dock?[rightOfDock]:[]),leftOfDock,broad,belowLegend,middle,narrow,fallback]:[...(hero?[heroFrame]:[]),broad,belowLegend,middle,narrow,fallback];
                 // For the reset/initial teaching frame, reserve the actual
                 // symbolic vector tips and their labels with the coil. Do not
