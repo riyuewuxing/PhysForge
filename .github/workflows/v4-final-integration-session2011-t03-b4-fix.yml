@@ -69,7 +69,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Assert exact B4 compression source
         run: |
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/b4-compression.mjs)" = "1141cb2f27a164a79f8ea878bef500ed5e5e4661"
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/b4-compression.mjs)" = "8516e256d2af400bd9415099c39f299b4d1d35eb"
           node --check apps/singlefile-exporter/b4-compression.mjs
           node --check docs/final-parallel/integration/session2011-t03-b4-offline.mjs
       - uses: actions/download-artifact@v4
