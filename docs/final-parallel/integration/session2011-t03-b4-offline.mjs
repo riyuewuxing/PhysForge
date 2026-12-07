@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
 import {launchBrowser} from '../../../scripts/visual-audit.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();assert.equal(source,process.env.GITHUB_SHA);
@@ -17,7 +18,7 @@ assert.equal(new Set(safe.map(r=>r.model+'/'+r.preset)).size,256);
 const models=[...new Set(safe.map(r=>r.model))].sort();assert.equal(models.length,42);
 const target='builder-mechanics-lab';assert.ok(models.includes(target));const shards=[{models:[target],count:safe.filter(r=>r.model===target).length}];const shard=0;assert.equal(shards[0].count,6);
 const out=path.resolve('artifacts/b4-fixed-offline');fs.mkdirSync(out,{recursive:true});
-const report={source,product:'2ede4586e526c04e4bb9414eaa45e35af338b096',scope:'B4_ONLY_SIZE_FONT_AND_REAL_FILE_URL_REGRESSION',shard,shards,models:[],rows:[]};
+const report={source,product:'90a6cbf012fb95504eeeb4056f31274ce236bb0b',scope:'B4_ONLY_SIZE_FONT_AND_REAL_FILE_URL_REGRESSION',shard,shards,models:[],rows:[]};
 const save=()=>fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));
 const staticModels=new Set(['em-transformer-grid','optics-wave-interference','modern-photoelectric-compton','thermo-piston-gas-laws','thermo-cycles-kinetic-md','modern-rutherford-bohr','modern-nuclear-recoil-decay','comp-relativity-quantum-tunneling','exp-mechanics-error-lab']);
 const viewport={width:1440,height:900};
@@ -37,6 +38,13 @@ for(const model of shards[shard].models){
   assert.ok(html.includes(escape(license)),'exact original OFL notice');
   assert.ok(html.includes('pf-b4-standalone-han-sha256')&&html.includes(sha(font)));
   mr.fontSha256=sha(font);mr.licenseSha256=sha(Buffer.from(license));mr.sizeHeadroom=2500000-mr.htmlBytes;
+  const require=createRequire(path.resolve('apps/singlefile-exporter/package.json'));
+  const katexDir=path.dirname(require.resolve('katex'));
+  const css=fs.readFileSync(path.join(katexDir,'katex.min.css'),'utf8');
+  const fontFiles=[...css.matchAll(/url\(["']?(fonts\/[^)'"]+\.woff2)["']?\)/g)].map(m=>m[1]);
+  assert.equal(fontFiles.length,20,'original KaTeX WOFF2 inventory');
+  const expectedHashes=fontFiles.map(f=>sha(fs.readFileSync(path.join(katexDir,f)))).sort();
+
 
   ctx=await browser.newContext({viewport,offline:true,serviceWorkers:'block',acceptDownloads:true,locale:'zh-CN'});
   const page=await ctx.newPage();page.setDefaultTimeout(8000);
@@ -53,6 +61,15 @@ for(const model of shards[shard].models){
   await page.waitForFunction(()=>!!document.querySelector('[data-testid="sf-canvas"]')?.dataset.b4Rendered);
   const fontInfo=await page.evaluate(async()=>{const faces=await document.fonts.load('bold 13px "PhysForge B4 Standalone Han"','引擎状态');return faces.map(f=>({family:f.family,status:f.status}));});
   assert.ok(fontInfo.some(f=>f.status==='loaded'&&f.family.replace(/["']/g,'')==='PhysForge B4 Standalone Han'));mr.fontInfo=fontInfo;
+  const restoredCss=await page.locator('#pf-b4-katex-woff2-style').textContent();
+  assert.ok(restoredCss);
+  const restoredFaces=[...restoredCss.matchAll(/@font-face\{[^}]+\}/g)].map(m=>m[0]);
+  assert.equal(restoredFaces.length,20,'restored font face count');
+  const actualHashes=restoredFaces.map(face=>{assert.match(face,/font-family:KaTeX_/);const match=/data:font\/woff2;base64,([A-Za-z0-9+/=]+)/.exec(face);assert.ok(match);return sha(Buffer.from(match[1],'base64'));}).sort();
+  assert.deepEqual(actualHashes,expectedHashes,'all original KaTeX WOFF2 bytes recovered in browser');
+  mr.katexWoff2={count:20,expectedHashes,actualHashes,byteEquality:true};
+  assert.match(await shell.evaluate(n=>getComputedStyle(n).fontFamily),/PhysForge B4 Standalone Han/);
+
 
   await show();
   const picker=panel.getByRole('combobox',{name:'课堂预设',exact:true});
