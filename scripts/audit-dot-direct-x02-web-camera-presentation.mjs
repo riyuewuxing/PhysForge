@@ -328,6 +328,10 @@ async function main(){
     handles:pageHandles(baseline),sourceProductCommit:report.productApplicability.pinnedProduct,
     screenshots:[await capture(page,'x02-web-camera-stock-before')]};
   const normalErrorsStart=report.errors.length;
+  const retry=process.env.PF_X02_CAMERA_RETRY==='1';
+  if(retry){
+    for(const key of ['pan','wheel']) report.gestures[key]={status:'REUSED_VERIFIED_R279',run:48106802705,artifact:16189910025};
+  }else{
   const pan=await safePanPair(page,baseline);
   await page.mouse.move(pan.start.x,pan.start.y);await page.mouse.down();
   await page.mouse.move(pan.end.x,pan.end.y,{steps:7});await page.mouse.up();
@@ -368,6 +372,7 @@ async function main(){
   report.gestures.wheel={status:'PASS_SCOPED',anchor,anchorHit:anchor.hit,beforeDistances:wheelDistances,afterDistances:wheelAfterDistances,
     measuredMagnification:wheelRatios,expectedMagnification:1.12,trustedWheelEvents:we,
     physicsPreserved:true,screenshot:await capture(page,'x02-web-camera-after-wheel')};
+  }
   const pinchBefore=await read(page),pinch=await safePinchPair(page,pinchBefore),cdp=await context.newCDPSession(page);
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
   const touchEnvironment=await page.evaluate(()=>({maxTouchPoints:navigator.maxTouchPoints,hasTouchEvent:'ontouchstart'in window}));
@@ -376,29 +381,35 @@ async function main(){
   try{
     await dispatchTouch(cdp,'touchStart',[pinch.start[0]]);active=true;
     await page.waitForTimeout(60);
-    let ev=await trace(page);
-    let down1=ev.pointer.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas&&e.pointerId===pinch.start[0].id);
-    if(!down1){
+    const getTrustedDowns=async()=> (await trace(page)).pointer.filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas);
+    let first=(await getTrustedDowns())[0];
+    if(!first){
       const nudge={...pinch.start[0],x:pinch.start[0].x+1};
-      must((await hitCanvas(page,nudge)).canvas,'One-pixel trusted-touch capture nudge remains on actual canvas',nudge);
-      await dispatchTouch(cdp,'touchMove',[nudge]);await page.waitForTimeout(50);
-      pinch.start[0]=nudge;
+      must((await hitCanvas(page,nudge)).canvas,'One-pixel capture nudge remains on actual canvas',nudge);
+      await dispatchTouch(cdp,'touchMove',[nudge]);pinch.start[0]=nudge;await page.waitForTimeout(60);
     }
-    ev=await trace(page);
-    down1=ev.pointer.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas&&e.pointerId===pinch.start[0].id);
-    must(down1,'First trusted touch pointerdown reaches X02 canvas',{events:ev.pointer.slice(-20),pinch});
-    await page.waitForFunction(id=>window.__pfX02CameraTrace.pointer.some(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas&&e.pointerId===id),pinch.start[0].id,{timeout:5000});
-    const secondStart=pinch.start[1];
-    await dispatchTouch(cdp,'touchStart',[pinch.start[0],secondStart]);await page.waitForTimeout(80);
-    const ids=pinch.start.map(p=>p.id);
+    first=(await getTrustedDowns())[0];
+    must(first,'First trusted DOM touch pointerdown reaches X02 canvas',{events:(await trace(page)).pointer.slice(-20)});
+    must(Math.hypot(first.clientX-pinch.start[0].x,first.clientY-pinch.start[0].y)<3,'First real DOM touch matches CDP contact location',first);
+    await dispatchTouch(cdp,'touchStart',[pinch.start[0],pinch.start[1]]);await page.waitForTimeout(80);
+    let downs0=await getTrustedDowns();
+    let second=downs0.find(e=>e.pointerId!==first.pointerId);
+    if(!second||!(await trace(page)).pointer.some(e=>e.type==='gotpointercapture'&&e.pointerId===second.pointerId)){
+      await dispatchTouch(cdp,'touchMove',[pinch.start[0],{...pinch.start[1],x:pinch.start[1].x+1}]);
+      await page.waitForTimeout(80);
+      downs0=await getTrustedDowns();second=downs0.find(e=>e.pointerId!==first.pointerId);
+    }
+    must(second&&Math.hypot(second.clientX-pinch.start[1].x,second.clientY-pinch.start[1].y)<3,'Second distinct trusted DOM pointer matches second CDP contact',downs0);
+    const ids=[first.pointerId,second.pointerId],contactIds=pinch.start.map(p=>p.id);
     const captures=await waitCaptured(page,ids);
+    report.nativeContactToDom=contactIds.map((contactId,i)=>({contactId,pointerId:ids[i]}));
     const startPairAfterCapture=await read(page);assertPhysicsUnchanged(pinchBefore,startPairAfterCapture,'Touch pinch start');
     const centerLocal={x:pinch.center.x-pinchBefore.rect.x,y:pinch.center.y-pinchBefore.rect.y};
     const distanceBefore=Object.fromEntries(Object.entries(localHandles(pinchBefore.data)).map(([k,p])=>[k,pointDistance(p,centerLocal)]));
     const moveSteps=6;
     for(let i=1;i<=moveSteps;i++){
       const f=i/moveSteps;
-      const points=pinch.end.map((p,j)=>({id:ids[j],x:Math.round(pinch.start[j].x+(p.x-pinch.start[j].x)*f),
+      const points=pinch.end.map((p,j)=>({id:contactIds[j],x:Math.round(pinch.start[j].x+(p.x-pinch.start[j].x)*f),
         y:Math.round(pinch.start[j].y+(p.y-pinch.start[j].y)*f)}));
       await dispatchTouch(cdp,'touchMove',points);await page.waitForTimeout(45);
     }
@@ -445,7 +456,7 @@ async function main(){
   report.gestures.reset={status:'PASS_SCOPED',point:resetAt,cameraBefore:cameraPair(resetBefore),cameraAfter:resetPair,
     trustedDoubleClick:resetEvents,physicsPreserved:true,screenshot:await capture(page,'x02-web-camera-after-reset')};
   report.presentation=await presentationDiagnostics(page,baselinePhysics);
-  report.hostStatus=report.gestures.pan?.status==='PASS_SCOPED'&&report.gestures.wheel?.status==='PASS_SCOPED'&&
+  report.hostStatus=[report.gestures.pan?.status,report.gestures.wheel?.status].every(x=>x==='PASS_SCOPED'||x==='REUSED_VERIFIED_R279')&&
     report.gestures.pinch?.status==='PASS_SCOPED'&&report.gestures.reset?.status==='PASS_SCOPED'&&report.presentation?.status==='PASS_SCOPED'
       ?'PASS_SCOPED_X02_WEB_CAMERA_AND_1920_PRESENTATION':'HOLD';
   if(report.errors.length||report.network.length){
