@@ -1,0 +1,6 @@
+# R82 E01 exact disconnected geometry, R84 view evidence retry
+
+**42/42 model families represented, 74/256 scoped web, 75/256 scoped file and 71/256 both, 0/42 full.** Six original explicit safety holds remain. E01 has scoped physical evidence in both hosts for all nine stock presets; this does not include every per-preset viewport/presentation/hidden layer gate or a release.
+
+- R82 exact `834a1202281599d46c8d19e436bec49346596490` E01 [run 48033903207](https://github.com/riyuewuxing/PhysForge/actions/runs/48033903207), artifact 16154139290 SHA256 `dabdf6c4efad33af0644e8a5a11e7093cfe6c00d1b97130e80ac5c2edd911ca3`, ZIP CRC and all eight originals verified. [Original report](evidence/R82-E01-focused-file.json). Same-sign initial charge x −1.2→−1.1 verified by independent Coulomb inversion at actual t=0; trisection initial ordinate .5→.6 verified from rendered particle position. Exact existing layer gating and physical oracles passed. Earlier R77 web and six file rows reused; no fake new same-run web parity.
+- C01 R82 file job 147365639379 actually exited success, but artifact folder typo omitted report/screenshots from downloaded ZIP. R84 retests only disconnected alternate-stock gates using the hardened script and exact actual folder; web results from R82 are preserved separately and never inferred. No repeated dynamics.

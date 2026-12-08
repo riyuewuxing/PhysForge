@@ -1,0 +1,417 @@
+{
+  "source": "834a1202281599d46c8d19e436bec49346596490",
+  "createdAt": "2026-12-08T09:54:09.277Z",
+  "scope": {
+    "model": "em-electrostatic-field",
+    "eligibleStockPresets": [
+      "equal-same-sign-charges",
+      "uniform-three-point-trisection",
+      "uniform-reordered-potential",
+      "uniform-equal-potential",
+      "deflection-capacitor-tube",
+      "deflection-plate-contact",
+      "deflection-negative-charge",
+      "deflection-neutral"
+    ],
+    "selectedPresets": [
+      "equal-same-sign-charges",
+      "uniform-three-point-trisection"
+    ],
+    "selectedHosts": [
+      "file"
+    ],
+    "executionFilter": "E01_DIRECT_REPLAY=r77-file-holds; file host only",
+    "overallQualification": "NOT_RUN",
+    "reusedEvidence": {
+      "source": "R77 prior web and file run; this focused replay does not re-run prior passes",
+      "runId": 48032521524,
+      "artifactId": 16154644337,
+      "artifactSha256": "1bddec4ddac3cc0ec12738b505f3627f76fe4da4c34a4c487b7bed044dd75b65",
+      "webPassed": 8,
+      "priorFilePassed": 6,
+      "reusedFor": "all eight web cases and the six already-passing file cases"
+    },
+    "excludedByReuse": {
+      "preset": "dipole-opposite-charges",
+      "priorBothHostRun": 48020091231
+    },
+    "classification": {
+      "G": "dipole source positions x1/x2 and valid initial particle y0/v0 vector are geometry inputs; uniform sample-point potentials are not movable points; the tube entry and plate geometry are fixed model boundaries.",
+      "S": "source charge magnitudes and q/m or tube voltages are numeric inputs; local canvas editors are only the schema-approved q/m, point-potential, and tube-input groups.",
+      "D": "mode/preset is a discrete selection, never interpolated.",
+      "O": "electric field, potential, force, path, energy and contact/exit outcomes are outputs; no output is a direct manipulation input."
+    },
+    "physicalUnits": "Point-charge preset uses the engine normalized q*/r and E* convention (q values are in microC with the declared 1e-6 charge scale); the three-point plane and tube use V, V/m, C/kg, m, s, and m/s."
+  },
+  "products": {
+    "equal-same-sign-charges": {
+      "file": "artifacts/dot-direct-e01-stock/singlefile/e01-equal-same-sign-charges.html",
+      "bytes": 2198370,
+      "sha256": "48177ba6e6122d26cfd97ab3887bfcf2bee66030a972843626a5784ea20a7583"
+    },
+    "uniform-three-point-trisection": {
+      "file": "artifacts/dot-direct-e01-stock/singlefile/e01-uniform-three-point-trisection.html",
+      "bytes": 2198377,
+      "sha256": "b3bf782de232be7319d6668fba316961965ac75f94b690285df4a144722e8475"
+    }
+  },
+  "rows": [
+    {
+      "variant": "file",
+      "preset": "equal-same-sign-charges",
+      "mode": "dipole-point-charges",
+      "inputClassifications": {
+        "G": "dipole source positions x1/x2 and valid initial particle y0/v0 vector are geometry inputs; uniform sample-point potentials are not movable points; the tube entry and plate geometry are fixed model boundaries.",
+        "S": "source charge magnitudes and q/m or tube voltages are numeric inputs; local canvas editors are only the schema-approved q/m, point-potential, and tube-input groups.",
+        "D": "mode/preset is a discrete selection, never interpolated.",
+        "O": "electric field, potential, force, path, energy and contact/exit outcomes are outputs; no output is a direct manipulation input."
+      },
+      "visibleSemanticScalarAnchorsAtT0": {
+        "test-charge-ratio": {
+          "world": {
+            "x": -2.2,
+            "y": 1
+          },
+          "targetPagePx": {
+            "x": 200.3496,
+            "y": 186.26800000000003
+          },
+          "controlPagePx": {
+            "x": 212.34375,
+            "y": 124.265625,
+            "width": 23.609375,
+            "height": 30
+          },
+          "distancePx": 52.68403858847604
+        }
+      },
+      "directGeometry": {
+        "handleId": "q1-pos",
+        "fromWorld": {
+          "x": -1.2,
+          "y": 0
+        },
+        "toWorld": {
+          "x": -1.1,
+          "y": 0
+        },
+        "fromPagePx": {
+          "x": 319.2816,
+          "y": 305.20000000000005
+        },
+        "toPagePx": {
+          "x": 331.1748,
+          "y": 305.20000000000005
+        },
+        "readbackKey": "x1",
+        "readback": -1.1,
+        "readbackMethod": "unique schema-grid inverse of independent softened-Coulomb phi/Ex/Ey",
+        "readbackResidual": 0,
+        "viewport": {
+          "width": 1100,
+          "height": 583,
+          "scale": 0.85,
+          "offsetX": -44,
+          "offsetY": -58.300000000000004
+        },
+        "canvasRect": {
+          "x": 11,
+          "y": 72,
+          "width": 1100,
+          "height": 583
+        },
+        "elementAtStart": {
+          "testid": "sf-canvas",
+          "tag": "CANVAS"
+        }
+      },
+      "scalarEdits": [
+        {
+          "group": "test-charge-ratio",
+          "key": "testChargeRatio",
+          "rejected": 2.2,
+          "accepted": 0.4,
+          "stayedAtInitial": true
+        }
+      ],
+      "invalidEditsLeftModelUntouched": true,
+      "physicalOracle": "independent softened Coulomb sum plus fine-step RK4 and mirror-symmetry checks",
+      "actualTrace": {
+        "t": 0.16666666666666677,
+        "px": -1.8743539777300617,
+        "py": 0.9574838716716202,
+        "vx": 1.904958370027039,
+        "vy": -0.20190651799648507
+      },
+      "gating": {
+        "hiddenWhilePlaying": {
+          "test-charge-ratio": true
+        },
+        "restoredAfterReset": {
+          "test-charge-ratio": true
+        }
+      },
+      "outputFieldsRemainObservations": [
+        "phi",
+        "Ex",
+        "Ey",
+        "eMag",
+        "totalEnergy",
+        "energyResidual",
+        "tubePhase",
+        "terminal",
+        "yExit"
+      ],
+      "screenshotCount": 3,
+      "status": "SCOPED_PASS_PENDING_ROOT_RUN"
+    },
+    {
+      "variant": "file",
+      "preset": "uniform-three-point-trisection",
+      "mode": "uniform-three-point",
+      "inputClassifications": {
+        "G": "dipole source positions x1/x2 and valid initial particle y0/v0 vector are geometry inputs; uniform sample-point potentials are not movable points; the tube entry and plate geometry are fixed model boundaries.",
+        "S": "source charge magnitudes and q/m or tube voltages are numeric inputs; local canvas editors are only the schema-approved q/m, point-potential, and tube-input groups.",
+        "D": "mode/preset is a discrete selection, never interpolated.",
+        "O": "electric field, potential, force, path, energy and contact/exit outcomes are outputs; no output is a direct manipulation input."
+      },
+      "visibleSemanticScalarAnchorsAtT0": {
+        "test-charge-ratio": {
+          "world": {
+            "x": -1.2,
+            "y": 0.5
+          },
+          "targetPagePx": {
+            "x": 319.2816,
+            "y": 245.73399999999998
+          },
+          "controlPagePx": {
+            "x": 331.28125,
+            "y": 183.71875,
+            "width": 39.359375,
+            "height": 30
+          },
+          "distancePx": 56.69227599066211
+        },
+        "uniform-potential-a": {
+          "world": {
+            "x": -1.4,
+            "y": -0.9
+          },
+          "targetPagePx": {
+            "x": 295.49520000000007,
+            "y": 412.23879999999997
+          },
+          "controlPagePx": {
+            "x": 307.484375,
+            "y": 397.234375,
+            "width": 32.125,
+            "height": 30
+          },
+          "distancePx": 28.051675349009837
+        },
+        "uniform-potential-b": {
+          "world": {
+            "x": 0.2,
+            "y": 1.1
+          },
+          "targetPagePx": {
+            "x": 485.7864,
+            "y": 174.3748
+          },
+          "controlPagePx": {
+            "x": 497.78125,
+            "y": 159.359375,
+            "width": 32.15625,
+            "height": 30
+          },
+          "distancePx": 28.07297923771628
+        },
+        "uniform-potential-c": {
+          "world": {
+            "x": 1.5,
+            "y": -0.7
+          },
+          "targetPagePx": {
+            "x": 640.3979999999999,
+            "y": 388.45239999999995
+          },
+          "controlPagePx": {
+            "x": 652.390625,
+            "y": 373.4375,
+            "width": 32.296875,
+            "height": 30
+          },
+          "distancePx": 28.14106644459146
+        }
+      },
+      "directGeometry": {
+        "handleId": "initial-particle-y",
+        "fromWorld": {
+          "x": -1.2,
+          "y": 0.5
+        },
+        "toWorld": {
+          "x": -1.2,
+          "y": 0.6
+        },
+        "fromPagePx": {
+          "x": 319.2816,
+          "y": 245.73399999999998
+        },
+        "toPagePx": {
+          "x": 319.2816,
+          "y": 233.8408
+        },
+        "readbackKey": "startY",
+        "readback": 0.6,
+        "readbackMethod": "rendered t=0 particle ordinate py equals initial startY",
+        "readbackResidual": null,
+        "viewport": {
+          "width": 1100,
+          "height": 583,
+          "scale": 0.85,
+          "offsetX": -44,
+          "offsetY": -58.300000000000004
+        },
+        "canvasRect": {
+          "x": 11,
+          "y": 72,
+          "width": 1100,
+          "height": 583
+        },
+        "elementAtStart": {
+          "testid": "sf-canvas",
+          "tag": "CANVAS"
+        }
+      },
+      "scalarEdits": [
+        {
+          "group": "uniform-potential-a",
+          "key": "phiA",
+          "rejected": 11,
+          "accepted": 1,
+          "stayedAtInitial": true
+        },
+        {
+          "group": "uniform-potential-b",
+          "key": "phiB",
+          "rejected": 13,
+          "accepted": 5,
+          "stayedAtInitial": true
+        },
+        {
+          "group": "uniform-potential-c",
+          "key": "phiC",
+          "rejected": 21,
+          "accepted": 9,
+          "stayedAtInitial": true
+        }
+      ],
+      "invalidEditsLeftModelUntouched": true,
+      "physicalOracle": "independent non-collinear three-potential gradient plus exact constant-acceleration trace",
+      "actualTrace": {
+        "t": 0.15000000000000005,
+        "px": -1.059361313868613,
+        "py": 0.5007390510948924,
+        "vx": 0.8751824817518257,
+        "vy": 0.009854014598540128
+      },
+      "gating": {
+        "hiddenWhilePlaying": {
+          "test-charge-ratio": true,
+          "uniform-potential-a": true,
+          "uniform-potential-b": true,
+          "uniform-potential-c": true
+        },
+        "restoredAfterReset": {
+          "test-charge-ratio": true,
+          "uniform-potential-a": true,
+          "uniform-potential-b": true,
+          "uniform-potential-c": true
+        }
+      },
+      "outputFieldsRemainObservations": [
+        "phi",
+        "Ex",
+        "Ey",
+        "eMag",
+        "totalEnergy",
+        "energyResidual",
+        "tubePhase",
+        "terminal",
+        "yExit"
+      ],
+      "screenshotCount": 5,
+      "status": "SCOPED_PASS_PENDING_ROOT_RUN"
+    }
+  ],
+  "caseFailures": [],
+  "parityFailures": [],
+  "parity": {
+    "equal-same-sign-charges": {
+      "t0InputsAndReadoutsMatch": false,
+      "status": "NOT_RUN",
+      "reason": "focused replay intentionally exercised only the standalone file host; R77 web evidence is reused and no new same-run parity claim is made",
+      "reusedWebRunId": 48032521524
+    },
+    "uniform-three-point-trisection": {
+      "t0InputsAndReadoutsMatch": false,
+      "status": "NOT_RUN",
+      "reason": "focused replay intentionally exercised only the standalone file host; R77 web evidence is reused and no new same-run parity claim is made",
+      "reusedWebRunId": 48032521524
+    }
+  },
+  "images": [
+    {
+      "filename": "file-equal-same-sign-charges-geometry.png",
+      "sha256": "fa19bb3651cd1f3a1b032f2ee8da02fb4efc8ad91aa0a657004025e350f1ea0f",
+      "bytes": 212281
+    },
+    {
+      "filename": "file-equal-same-sign-charges-testChargeRatio-editor.png",
+      "sha256": "26d45f26a8e7c3717256cb5f5d8d86c5751e77774ab64f44d6411985035fa736",
+      "bytes": 211699
+    },
+    {
+      "filename": "file-equal-same-sign-charges-played.png",
+      "sha256": "bb8babddc625d5c0886a242ed5c7be15c113b1484179bb6af95a45220beae579",
+      "bytes": 224306
+    },
+    {
+      "filename": "file-uniform-three-point-trisection-geometry.png",
+      "sha256": "79dfede0c9ab182b6ba417e00702fd397692f16339d892833d3a8c94a7c4eae5",
+      "bytes": 166081
+    },
+    {
+      "filename": "file-uniform-three-point-trisection-phiA-editor.png",
+      "sha256": "0f91a972d2d6da4bf81903ad7eaf6a78e55bbb3353314901ab76836dc79b9ebc",
+      "bytes": 165932
+    },
+    {
+      "filename": "file-uniform-three-point-trisection-phiB-editor.png",
+      "sha256": "b550cc72683ad3488aef262f6a139941a60f2e6895583c16cd5eaaddccedd2d8",
+      "bytes": 167858
+    },
+    {
+      "filename": "file-uniform-three-point-trisection-phiC-editor.png",
+      "sha256": "c118962b4c679c8c43c3beea795039db202bc177ce43a7f9a597d78123637529",
+      "bytes": 167381
+    },
+    {
+      "filename": "file-uniform-three-point-trisection-played.png",
+      "sha256": "d71d9bb3004122f69b2c3d38f0eebb5f7fce71c9a2390edb4974dc4cdd0ff69e",
+      "bytes": 166896
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "failedResponses": [],
+  "status": "FOCUSED_REPLAY_PASS",
+  "globalChecks": {
+    "noPageErrors": true,
+    "noUnexpectedExternalRequests": true,
+    "noFailedResponses": true
+  },
+  "globalFailures": []
+}
