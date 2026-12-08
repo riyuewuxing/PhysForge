@@ -1,0 +1,693 @@
+{
+  "runId": "w02-direct-ui-web-luna-20261208",
+  "origin": "http://127.0.0.1:5173/PhysForge/?model=wave-2d-ripple-fdtd",
+  "browser": "Chromium / system / Playwright interaction harness",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "dpr": 1,
+  "build": {
+    "kind": "W02-only Vite singlefile exporter, local file artifact",
+    "sha256": "bccac8e413cef50ce5bcf894c99141646c384167c4ab5e9ad96f7878f164be19",
+    "bytes": 2189492
+  },
+  "sourceCommit": "6f1b2edc820208208f9f824d030131d3ebc554f8",
+  "pageErrors": [],
+  "nonLoopbackRequests": [],
+  "summaries": [
+    {
+      "preset": "fdtd-single-slit-diffraction",
+      "mode": "single-slit",
+      "method": "Chromium pointer events via page.mouse move/down/move/up on visible simulation canvas",
+      "handle": "slitWidthCells",
+      "targetValue": 10,
+      "coordinates": {
+        "canvasFrom": {
+          "x": 391.82196736453193,
+          "y": 336.9447352216749
+        },
+        "canvasTo": {
+          "x": 391.82196736453193,
+          "y": 334.251539408867
+        },
+        "pageFrom": {
+          "x": 465.94696736453193,
+          "y": 425.1322352216749
+        },
+        "pageTo": {
+          "x": 465.94696736453193,
+          "y": 422.439039408867
+        },
+        "worldFrom": {
+          "x": 0,
+          "y": 0.17500000000000002
+        },
+        "worldTo": {
+          "x": 0,
+          "y": 0.225
+        }
+      },
+      "actualPointerTrace": [
+        {
+          "type": "pointerdown",
+          "x": 465.94696044921875,
+          "y": 425.1322326660156,
+          "pointerType": "mouse",
+          "button": 0
+        },
+        {
+          "type": "pointerup",
+          "x": 465.94696044921875,
+          "y": 422.43902587890625,
+          "pointerType": "mouse",
+          "button": 0
+        }
+      ],
+      "before": {
+        "mode": "single-slit",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.08333333333333333,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 12,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitWidthCells": 8,
+          "slitSepCells": 28,
+          "refractiveIndexN": 1.6
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 8,
+          "separationCells": 0,
+          "apertures": [
+            {
+              "firstJ": 72,
+              "lastJ": 79,
+              "centerJ": 75.5,
+              "widthCells": 8
+            }
+          ],
+          "blockedRuns": [
+            {
+              "firstJ": 0,
+              "lastJ": 71
+            },
+            {
+              "firstJ": 80,
+              "lastJ": 149
+            }
+          ]
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "after": {
+        "mode": "single-slit",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.08333333333333333,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 12,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitWidthCells": 10,
+          "slitSepCells": 28,
+          "refractiveIndexN": 1.6
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 10,
+          "separationCells": 0,
+          "apertures": [
+            {
+              "firstJ": 71,
+              "lastJ": 80,
+              "centerJ": 75.5,
+              "widthCells": 10
+            }
+          ],
+          "blockedRuns": [
+            {
+              "firstJ": 0,
+              "lastJ": 70
+            },
+            {
+              "firstJ": 81,
+              "lastJ": 149
+            }
+          ]
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "screenshot": {
+        "file": "simulations/wave-2d-ripple-fdtd/evidence/w02-direct-web/fdtd-single-slit-diffraction.png",
+        "sha256": "beb6acfa26b579c81e2534cfc72ab7d4a4c0f2a57c563be63c43501956d05ed5",
+        "bytes": 392828,
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      }
+    },
+    {
+      "preset": "fdtd-obstacle-shadow-bend",
+      "mode": "obstacle-diffraction",
+      "method": "Chromium pointer events via page.mouse move/down/move/up on visible simulation canvas",
+      "handle": "obstacleHalfWidth",
+      "targetValue": 8,
+      "coordinates": {
+        "canvasFrom": {
+          "x": 391.82196736453193,
+          "y": 331.55834359605916
+        },
+        "canvasTo": {
+          "x": 391.82196736453193,
+          "y": 323.4787561576355
+        },
+        "pageFrom": {
+          "x": 465.94696736453193,
+          "y": 419.74584359605916
+        },
+        "pageTo": {
+          "x": 465.94696736453193,
+          "y": 411.6662561576355
+        },
+        "worldFrom": {
+          "x": 0,
+          "y": 0.275
+        },
+        "worldTo": {
+          "x": 0,
+          "y": 0.42500000000000004
+        }
+      },
+      "actualPointerTrace": [
+        {
+          "type": "pointerdown",
+          "x": 465.94696044921875,
+          "y": 419.745849609375,
+          "pointerType": "mouse",
+          "button": 0
+        },
+        {
+          "type": "pointerup",
+          "x": 465.94696044921875,
+          "y": 411.666259765625,
+          "pointerType": "mouse",
+          "button": 0
+        }
+      ],
+      "before": {
+        "mode": "obstacle-diffraction",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.08333333333333333,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 12,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitWidthCells": 5,
+          "slitSepCells": 28,
+          "refractiveIndexN": 1.6
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 11,
+          "separationCells": 0,
+          "apertures": [],
+          "blockedRuns": [
+            {
+              "firstJ": 70,
+              "lastJ": 80
+            }
+          ]
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "after": {
+        "mode": "obstacle-diffraction",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.08333333333333333,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 12,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitWidthCells": 8,
+          "slitSepCells": 28,
+          "refractiveIndexN": 1.6
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 17,
+          "separationCells": 0,
+          "apertures": [],
+          "blockedRuns": [
+            {
+              "firstJ": 67,
+              "lastJ": 83
+            }
+          ]
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "screenshot": {
+        "file": "simulations/wave-2d-ripple-fdtd/evidence/w02-direct-web/fdtd-obstacle-shadow-bend.png",
+        "sha256": "a67e98d75f25e968d3ac6eadeae8e17e30b13cf7287992949a8d74c270f5504e",
+        "bytes": 391298,
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      }
+    },
+    {
+      "preset": "fdtd-refraction-snell",
+      "mode": "refraction-prism",
+      "method": "native number input in visible direct scalar group, then Apply",
+      "control": "direct-scalar-refraction-medium / refractiveIndexN",
+      "action": {
+        "from": 1.75,
+        "to": 1.8
+      },
+      "before": {
+        "mode": "refraction-prism",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.08333333333333333,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 11,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitWidthCells": 6,
+          "slitSepCells": 28,
+          "refractiveIndexN": 1.75
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 0,
+          "separationCells": 0,
+          "apertures": [],
+          "blockedRuns": []
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "after": {
+        "mode": "refraction-prism",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.08333333333333333,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 11,
+          "waveSpeed": 1,
+          "amplitude": 1,
+          "slitWidthCells": 6,
+          "slitSepCells": 28,
+          "refractiveIndexN": 1.8
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 0,
+          "separationCells": 0,
+          "apertures": [],
+          "blockedRuns": []
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "screenshot": {
+        "file": "simulations/wave-2d-ripple-fdtd/evidence/w02-direct-web/fdtd-refraction-snell.png",
+        "sha256": "3ff5b4b3cee04b937b0856a43ee4ad1b3ee151bbd8d8fc1e508b2208a0f5fd6a",
+        "bytes": 392012,
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      }
+    },
+    {
+      "preset": "fdtd-double-slit-fast",
+      "mode": "double-slit",
+      "method": "Chromium pointer events via page.mouse move/down/move/up on visible simulation canvas",
+      "handle": "slitSepCells",
+      "targetValue": 34,
+      "coordinates": {
+        "canvasFrom": {
+          "x": 364.8900092364531,
+          "y": 305.9729833743843
+        },
+        "canvasTo": {
+          "x": 364.8900092364531,
+          "y": 300.5865917487685
+        },
+        "pageFrom": {
+          "x": 439.0150092364531,
+          "y": 394.1604833743843
+        },
+        "pageTo": {
+          "x": 439.0150092364531,
+          "y": 388.7740917487685
+        },
+        "worldFrom": {
+          "x": -0.5,
+          "y": 0.75
+        },
+        "worldTo": {
+          "x": -0.5,
+          "y": 0.8500000000000001
+        }
+      },
+      "actualPointerTrace": [
+        {
+          "type": "pointerdown",
+          "x": 439.0150146484375,
+          "y": 394.1604919433594,
+          "pointerType": "mouse",
+          "button": 0
+        },
+        {
+          "type": "pointerup",
+          "x": 439.0150146484375,
+          "y": 388.7740783691406,
+          "pointerType": "mouse",
+          "button": 0
+        }
+      ],
+      "before": {
+        "mode": "double-slit",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.16666666666666666,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 10,
+          "waveSpeed": 2,
+          "amplitude": 1,
+          "slitWidthCells": 5,
+          "slitSepCells": 30,
+          "refractiveIndexN": 1.6
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 5,
+          "separationCells": 30,
+          "apertures": [
+            {
+              "firstJ": 58,
+              "lastJ": 62,
+              "centerJ": 60,
+              "widthCells": 5
+            },
+            {
+              "firstJ": 88,
+              "lastJ": 92,
+              "centerJ": 90,
+              "widthCells": 5
+            }
+          ],
+          "blockedRuns": [
+            {
+              "firstJ": 0,
+              "lastJ": 57
+            },
+            {
+              "firstJ": 63,
+              "lastJ": 87
+            },
+            {
+              "firstJ": 93,
+              "lastJ": 149
+            }
+          ]
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "after": {
+        "mode": "double-slit",
+        "outerTime": 0,
+        "t": 0,
+        "fieldTime": 0,
+        "stepsRun": 0,
+        "solverDt": 0.004166666666666667,
+        "courantNumber": 0.16666666666666666,
+        "screenAverageSamples": 0,
+        "params": {
+          "wavelengthCells": 10,
+          "waveSpeed": 2,
+          "amplitude": 1,
+          "slitWidthCells": 5,
+          "slitSepCells": 34,
+          "refractiveIndexN": 1.6
+        },
+        "geometry": {
+          "valid": true,
+          "widthCells": 5,
+          "separationCells": 34,
+          "apertures": [
+            {
+              "firstJ": 56,
+              "lastJ": 60,
+              "centerJ": 58,
+              "widthCells": 5
+            },
+            {
+              "firstJ": 90,
+              "lastJ": 94,
+              "centerJ": 92,
+              "widthCells": 5
+            }
+          ],
+          "blockedRuns": [
+            {
+              "firstJ": 0,
+              "lastJ": 55
+            },
+            {
+              "firstJ": 61,
+              "lastJ": 89
+            },
+            {
+              "firstJ": 95,
+              "lastJ": 149
+            }
+          ]
+        },
+        "canvas": {
+          "x": 74.125,
+          "y": 88.1875,
+          "width": 1366,
+          "height": 812
+        },
+        "view": {
+          "width": 1366,
+          "height": 812,
+          "scale": 0.2763953009860306,
+          "offsetX": -222.8780326354681,
+          "offsetY": -59.62907943349754
+        },
+        "dpr": 1,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "screenshot": {
+        "file": "simulations/wave-2d-ripple-fdtd/evidence/w02-direct-web/fdtd-double-slit-fast.png",
+        "sha256": "aa39cc433fb18f9cc5bd220a44ee719cf8526c4dcd31ee0146ccb34eba5be68c",
+        "bytes": 391817,
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      }
+    }
+  ],
+  "scope": "W02 only; safe diffraction, shadow, refraction and fast double-slit direct controls",
+  "fileOrigin": {
+    "status": "HOLD",
+    "artifact": "temporary W02-only singlefile export /tmp/w02-direct.html",
+    "artifactSha256": "bccac8e413cef50ce5bcf894c99141646c384167c4ab5e9ad96f7878f164be19",
+    "artifactBytes": 2189492,
+    "attemptedUrl": "file:///tmp/w02-direct.html",
+    "browserError": "net::ERR_BLOCKED_BY_ADMINISTRATOR",
+    "visibleMessage": "This page is blocked. Your organization doesn’t allow you to view this site.",
+    "reason": "Cloud Chromium policy blocks top-level file URL navigation; no policy or browser security setting was changed."
+  },
+  "reusedEvidence": [
+    {
+      "path": "docs/final-parallel/direct-manipulation-dot/RECEIPT_R12.md",
+      "scope": "Existing ordinary double-slit direct slit-bound and local source-speed web/file evidence; reused without rerun."
+    },
+    {
+      "path": "docs/v4-w02-single-slit-dot-strict-cloud-closure.json",
+      "scope": "Existing single-slit numerical and visual closure; reused without rerunning physics."
+    },
+    {
+      "path": "docs/v4-w02-dot-fdtd-double-slit-fast-strict-closure.json",
+      "scope": "Existing fast double-slit numerical/file-web closure; reused without rerunning physics."
+    },
+    {
+      "path": "docs/v4-w02-dot-fdtd-obstacle-shadow-bend-strict-closure.json",
+      "scope": "Existing obstacle numerical/file-web closure; reused without rerunning physics."
+    },
+    {
+      "path": "docs/v4-w02-dot-refraction-strict-closure.json",
+      "scope": "Existing refraction numerical/file-web closure; reused without rerunning physics."
+    },
+    {
+      "path": "docs/v4-w02-invalid-overlap-dot-strict-cloud-closure.json",
+      "scope": "Existing invalid-geometry refusal closure; no direct control test because invalid geometry exposes no handles."
+    }
+  ],
+  "verification": {
+    "webDirectControls": "PASS for single-slit width, obstacle half-width, refraction refractive index, and fast double-slit separation.",
+    "fileOriginDirectControlParity": "HOLD because Chromium administrator policy blocks file:// navigation.",
+    "sourceChanges": "None; only evidence and receipt files are added.",
+    "solverRun": "No; all direct edits occurred at t=0 with zero integration steps and zero receiver samples.",
+    "externalRequests": [],
+    "pageErrors": []
+  },
+  "applicability": "The simulation is a linear scalar 2D acoustic-wave analogue with a finite-difference time-domain solver, a blocked obstacle mask, and a piecewise c0/n speed field. It is not a hydrodynamic free-surface water-wave model. The receiver reports finite-window mean squared displacement, not energy flux. This audit did not run the solver or claim any phase, diffraction outcome, or measured physical result."
+}
