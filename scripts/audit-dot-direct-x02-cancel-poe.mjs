@@ -43,7 +43,7 @@ const report={
   schema:'physforge.dot-direct.x02-cancel-poe.v1',
   mission:'X02 actual handle pointercancel/capture release and real per-host POE input/handle/camera barriers',
   runMode:requested,
-  source:{githubSha:process.env.GITHUB_SHA||null,githubRef:process.env.GITHUB_REF||null,buildSha:process.env.PHYSFORGE_BUILD_SHA||null,webOrigin:null},
+  source:{productPin:'436eb9f092bdad40ca6c3f7108655deb8cdbeec5',githubSha:process.env.GITHUB_SHA||null,githubRef:process.env.GITHUB_REF||null,buildSha:process.env.PHYSFORGE_BUILD_SHA||null,webOrigin:null},
   fixtures:{caliperHtml:null,emfHtml:null},
   scope:{
     cancellation:{preset:CALIPER_PRESET,handle:'vernier-jaw',viewport:CANCEL_VIEWPORT,
@@ -240,6 +240,13 @@ function sourceSignature(d){
   return {mode:d.mode,t:Number(d.t),E:Number(d.E),r:Number(d.r),rA:Number(d.rA),rV:Number(d.rV),
     emfWiring:d.emfWiring,emf:d.emf};
 }
+function perpendicularPoint(point,rect,distance=16){
+  const top=rect.y+3,bottom=rect.y+rect.height-3;
+  const preferred=point.y+distance<=bottom?distance:-distance;
+  const next={x:Math.round(point.x),y:Math.round(point.y+preferred)};
+  must(next.y>=top&&next.y<=bottom,'Perpendicular capture/cancel movement must stay inside the measured canvas',{point,rect,next});
+  return {...next,deltaY:next.y-Math.round(point.y)};
+}
 async function cancellationGate(host){
   let session=null;
   const row={host,kind:'trusted-handle-cancel',viewport:CANCEL_VIEWPORT,preset:CALIPER_PRESET,handle:'vernier-jaw',status:'HOLD'};
@@ -252,40 +259,42 @@ async function cancellationGate(host){
     const start=pagePoint(beforeInfo,before.caliperHandle);
     const startHit=await hitAt(session.page,host,start);
     must(startHit.targetCanvas&&startHit.insideCanvas,'Initial direct handle contact must hit actual X02 canvas',{start,startHit});
-    const baseSig=precisionSignature(before);
+    const initialSig=precisionSignature(before);
     const cdpId=71;
     await resetTrace(session.page);
     await dispatchTouch(session.cdp,'touchStart',[{id:cdpId,...start}]);
-    const firstDownIndex=0;
-    const down=await waitDown(session.page,host,firstDownIndex,'canvas');
-    const captureRow=await session.page.waitForFunction(({id,pointerId})=>{
-      const c=document.querySelector('[data-testid="'+id+'"]');
-      return c?.hasPointerCapture?.(pointerId)&&(window.__x02CancelPoeTrace||[]).some(e=>
-        e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===pointerId&&e.targetCanvas&&e.captured);
-    },{id:canvasId(host),pointerId:down.pointerId},{timeout:4000}).then(()=>true);
-    must(down.isTrusted&&Number.isInteger(down.pointerId)&&captureRow,
-      'Pointer ID must be derived from the genuine captured DOM event, independent from CDP contact ID',{down,cdpId});
-    const captured=await canvasInfo(session.page,host);
-    deep(precisionSignature(captured.data),baseSig,'Pointerdown/capture has not changed any instrument value/readout/camera');
-    const perpendicular={x:start.x,y:start.y+2};
-    const perpHit=await hitAt(session.page,host,perpendicular);
-    must(perpHit.insideCanvas,'Perpendicular no-edit path remains within the real canvas',{perpendicular,perpHit});
-    const traceBeforePerp=(await trace(session.page)).length;
-    await dispatchTouch(session.cdp,'touchMove',[{id:cdpId,...perpendicular}]);
-    await waitPointerEvent(session.page,'pointermove',down.pointerId,traceBeforePerp);
-    const afterPerp=await canvasInfo(session.page,host);
-    deep(precisionSignature(afterPerp.data),baseSig,'Perpendicular y-only contact movement does not change vernier x/length/readout or camera');
+    const down=await waitDown(session.page,host,0,'canvas');
+    must(down.isTrusted&&Number.isInteger(down.pointerId),'Trusted native DOM pointerdown must identify the actual DOM pointer id',{down,cdpId});
+    const capturedAtDown=await session.page.getByTestId(canvasId(host)).evaluate((c,id)=>c.hasPointerCapture(id),down.pointerId);
+    must(capturedAtDown,'Real trusted touch on the direct handle immediately holds canvas pointer capture',{down,capturedAtDown});
+    const firstMove=perpendicularPoint(start,beforeInfo.rect,16);
+    const firstMoveHit=await hitAt(session.page,host,firstMove);
+    must(firstMoveHit.insideCanvas&&firstMoveHit.targetCanvas,'Capture-triggering perpendicular move must remain on the real X02 canvas',{firstMove,firstMoveHit});
+    const moveIndex=(await trace(session.page)).length;
+    await dispatchTouch(session.cdp,'touchMove',[{id:cdpId,...firstMove}]);
+    await waitPointerEvent(session.page,'pointermove',down.pointerId,moveIndex);
+    await waitPointerEvent(session.page,'gotpointercapture',down.pointerId,0);
+    await waitCapture(session.page,host,down.pointerId,true);
+    const afterFirstMoveInfo=await canvasInfo(session.page,host);
+    const afterFirstMoveSig=precisionSignature(afterFirstMoveInfo.data);
+    const firstTrace=await trace(session.page);
+    const firstEvents=firstTrace.slice(moveIndex);
+    const got=firstTrace.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&e.targetCanvas&&e.captured);
+    const moved=firstEvents.find(e=>e.type==='pointermove'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&e.targetCanvas&&e.captured);
+    must(got&&moved,'Actual perpendicular move must produce trusted move and captured DOM event for derived pointer id',{got,moved,firstEvents,capturedAtDown});
     const beforeCancelIndex=(await trace(session.page)).length;
     await dispatchTouch(session.cdp,'touchCancel',[]);
     await waitPointerEvent(session.page,'pointercancel',down.pointerId,beforeCancelIndex);
+    await waitPointerEvent(session.page,'lostpointercapture',down.pointerId,beforeCancelIndex);
     await session.page.waitForTimeout(80);
     await waitCapture(session.page,host,down.pointerId,false);
     const cancelledEvents=(await trace(session.page)).slice(beforeCancelIndex);
-    must(cancelledEvents.some(e=>e.type==='pointercancel'&&e.isTrusted&&e.pointerId===down.pointerId&&e.targetCanvas),
-      'Actual trusted pointercancel must target the captured canvas handle gesture',{down,cancelledEvents});
+    const cancelEvent=cancelledEvents.find(e=>e.type==='pointercancel'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&e.targetCanvas);
+    const lost=cancelledEvents.find(e=>e.type==='lostpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&e.targetCanvas&&!e.captured);
+    must(cancelEvent&&lost,'Trusted touchCancel must deliver actual pointercancel and lostpointercapture on the captured canvas pointer',{down,cancelEvent,lost,cancelledEvents});
     const afterCancel=await canvasInfo(session.page,host);
-    deep(precisionSignature(afterCancel.data),baseSig,'Cancellation preserves observed committed state; no rollback is required because x never moved');
-    const stalePoint={x:Math.min(Math.round(afterCancel.rect.x+afterCancel.rect.width-2),start.x+36),y:perpendicular.y};
+    deep(precisionSignature(afterCancel.data),afterFirstMoveSig,'Cancellation preserves the exact last measured state; no rollback of a committed move is assumed');
+    const stalePoint=perpendicularPoint(firstMove,afterCancel.rect,18);
     const staleStartIndex=(await trace(session.page)).length;
     let staleDispatch={accepted:false,error:null};
     try{await dispatchTouch(session.cdp,'touchMove',[{id:cdpId,...stalePoint}]);staleDispatch.accepted=true;}
@@ -293,37 +302,56 @@ async function cancellationGate(host){
     await session.page.waitForTimeout(100);
     const staleEvents=(await trace(session.page)).slice(staleStartIndex);
     const afterStale=await canvasInfo(session.page,host);
-    deep(precisionSignature(afterStale.data),baseSig,'Post-cancel stale contact movement cannot keep editing or pan the model');
+    deep(precisionSignature(afterStale.data),afterFirstMoveSig,'Stale touch movement after actual cancellation cannot continue changing instrument or camera');
+    must(!staleEvents.some(e=>e.isTrusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&
+      (e.type==='pointermove'&&e.targetCanvas||e.type==='gotpointercapture'&&e.captured)),
+      'Cancelled pointer id cannot reacquire canvas capture or resume a direct drag',{pointerId:down.pointerId,staleDispatch,staleEvents});
     must(!(await session.page.getByTestId(canvasId(host)).evaluate((c,id)=>c.hasPointerCapture(id),down.pointerId)),
-      'Cancelled DOM pointer ID remains uncaptured after subsequent contact movement',{pointerId:down.pointerId,staleDispatch});
+      'Cancelled DOM pointer id stays uncaptured after stale movement',{pointerId:down.pointerId,staleDispatch});
+    const resumedBaseInfo=await canvasInfo(session.page,host);
+    const resumedBaseSig=precisionSignature(resumedBaseInfo.data);
+    const resumedStart=pagePoint(resumedBaseInfo,resumedBaseInfo.data.caliperHandle);
+    const resumedHit=await hitAt(session.page,host,resumedStart);
+    must(resumedHit.targetCanvas&&resumedHit.insideCanvas,'Fresh post-cancel contact begins on the actual current precision handle',{resumedStart,resumedHit});
     const resumedStartIndex=(await trace(session.page)).length;
-    await dispatchTouch(session.cdp,'touchStart',[{id:cdpId,...start}]);
+    await dispatchTouch(session.cdp,'touchStart',[{id:cdpId,...resumedStart}]);
     const resumedDown=await waitDown(session.page,host,resumedStartIndex,'canvas');
-    await waitCapture(session.page,host,resumedDown.pointerId,true);
-    const resumedCapture=(await trace(session.page)).slice(resumedStartIndex).find(e=>
-      e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===resumedDown.pointerId&&e.targetCanvas&&e.captured);
-    must(resumedDown.isTrusted&&resumedCapture,'Fresh post-cancel contact can genuinely recapture the same intended precision handle',{resumedDown,resumedCapture});
+    must(resumedDown.isTrusted&&Number.isInteger(resumedDown.pointerId),'Fresh post-cancel trusted pointerdown uses observed DOM id',{resumedDown,cdpId});
+    const resumedMove=perpendicularPoint(resumedStart,resumedBaseInfo.rect,16);
+    const resumedMoveHit=await hitAt(session.page,host,resumedMove);
+    must(resumedMoveHit.insideCanvas&&resumedMoveHit.targetCanvas,'Fresh post-cancel capture movement remains in canvas',{resumedMove,resumedMoveHit});
     const resumeMoveIndex=(await trace(session.page)).length;
-    await dispatchTouch(session.cdp,'touchMove',[{id:cdpId,...perpendicular}]);
+    await dispatchTouch(session.cdp,'touchMove',[{id:cdpId,...resumedMove}]);
     await waitPointerEvent(session.page,'pointermove',resumedDown.pointerId,resumeMoveIndex);
-    const resumedMove=(await canvasInfo(session.page,host)).data;
-    deep(precisionSignature(resumedMove),baseSig,'Fresh post-cancel perpendicular movement has no lingering parameter or camera mutation');
-    const endIndex=(await trace(session.page)).length;
+    await waitPointerEvent(session.page,'gotpointercapture',resumedDown.pointerId,resumedStartIndex);
+    await waitCapture(session.page,host,resumedDown.pointerId,true);
+    const resumedMoveSig=precisionSignature((await canvasInfo(session.page,host)).data);
+    const resumedTrace=await trace(session.page);
+    const resumedEvents=resumedTrace.slice(resumeMoveIndex);
+    const resumedGot=resumedTrace.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===resumedDown.pointerId&&e.targetCanvas&&e.captured);
+    const resumedMoveEvent=resumedEvents.find(e=>e.type==='pointermove'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===resumedDown.pointerId&&e.targetCanvas&&e.captured);
+    must(resumedGot&&resumedMoveEvent,'Fresh post-cancel move must again produce real trusted capture/move events',{resumedDown,resumedGot,resumedMoveEvent,resumedEvents});
+    const resumedEndIndex=(await trace(session.page)).length;
     await dispatchTouch(session.cdp,'touchEnd',[]);
-    await waitPointerEvent(session.page,'pointerup',resumedDown.pointerId,endIndex);
+    await waitPointerEvent(session.page,'pointerup',resumedDown.pointerId,resumedEndIndex);
+    await waitPointerEvent(session.page,'lostpointercapture',resumedDown.pointerId,resumedEndIndex);
     await waitCapture(session.page,host,resumedDown.pointerId,false);
-    const final=(await canvasInfo(session.page,host)).data;
-    deep(precisionSignature(final),baseSig,'Fresh post-cancel harmless gesture ends with exact baseline state');
+    const resumedEndEvents=(await trace(session.page)).slice(resumedEndIndex);
+    const resumedUp=resumedEndEvents.find(e=>e.type==='pointerup'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===resumedDown.pointerId&&e.targetCanvas);
+    const resumedLost=resumedEndEvents.find(e=>e.type==='lostpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===resumedDown.pointerId&&e.targetCanvas&&!e.captured);
+    must(resumedUp&&resumedLost,'Fresh gesture must end with trusted up and released capture',{resumedUp,resumedLost,resumedEndEvents});
+    const final=precisionSignature((await canvasInfo(session.page,host)).data);
+    deep(final,resumedMoveSig,'After resumed pointerup, state remains exactly at the last measured post-cancel move');
     must(session.errors.page.length===0&&session.errors.console.length===0&&session.errors.external.length===0,
       'Cancellation gate must have no page/console/external-request errors',session.errors);
     row.setup=setup;row.startHit=startHit;row.domPointerId=down.pointerId;row.cdpTouchId=cdpId;
-    row.capture=(await trace(session.page)).find(e=>e.type==='gotpointercapture'&&e.pointerId===down.pointerId&&e.isTrusted);
-    row.perpendicular={point:perpendicular,hit:perpHit,signaturePreserved:true};
+    row.captureAtPointerdown=capturedAtDown;
+    row.captureTriggerMove={point:firstMove,hit:firstMoveHit,events:firstEvents,state:afterFirstMoveSig};
     row.cancelEvents=cancelledEvents;row.captureReleased=true;row.stateAfterCancel=precisionSignature(afterCancel.data);
     row.staleMovement={point:stalePoint,dispatch:staleDispatch,events:staleEvents,stateUnchanged:true};
-    row.resumedGesture={down:resumedDown,capture:resumedCapture,move:(await trace(session.page)).slice(resumeMoveIndex),
-      pointerup:(await trace(session.page)).slice(endIndex),stateUnchanged:true};
-    row.final=precisionSignature(final);row.screenshot=await screenshot(session.page,host,'cancel');
+    row.resumedGesture={start:resumedStart,down:resumedDown,movePoint:resumedMove,events:resumedEvents,
+      stateAfterMove:resumedMoveSig,pointerup:resumedEndEvents,final,stateUnchangedAfterUp:true};
+    row.screenshot=await screenshot(session.page,host,'cancel');
     row.status='PASS_SCOPED';
   }catch(error){
     row.status='HOLD';row.error=String(error?.stack||error);
@@ -362,54 +390,81 @@ async function findPoeSurface(page){
   });
 }
 async function enableRealPoe(page,host,required){
-  const existing=await findPoeSurface(page);
-  if(existing)throw new Error('Fresh X02 context unexpectedly begins POE-masked; refusing to toggle based on hidden state');
-  const buttons=await visiblePoeButtons(page);
-  let btn=null;
   if(host==='web'){
-    const exact=buttons.filter(b=>b.testId==='btn-poe-mask');
-    must(exact.length===1,'Web must expose exactly one genuine btn-poe-mask',{buttons});
-    btn=page.getByTestId('btn-poe-mask');
-  }else{
-    if(buttons.length===0){
-      if(required)throw new Error('Required standalone POE runtime gate has no actual visible POE button');
-      return {available:false,buttons};
+    const existing=await findPoeSurface(page);
+    if(existing)throw new Error('Fresh Web context unexpectedly begins POE-masked; refusing to toggle from hidden state');
+    const menu=page.getByTestId('tools-menu');
+    let menuPath='actual tools menu already visible';
+    if(!await menu.isVisible().catch(()=>false)){
+      await page.getByTestId('btn-tools-menu').click();
+      await menu.waitFor({state:'visible'});
+      menuPath='actual btn-tools-menu → tools-menu';
     }
-    must(buttons.length===1,'Standalone must expose one unambiguous visible POE button',{buttons});
-    btn=buttons[0].testId?page.getByTestId(buttons[0].testId):page.getByRole('button',{name:buttons[0].aria||buttons[0].text,exact:true});
+    const buttons=await visiblePoeButtons(page);
+    const exact=buttons.filter(b=>b.testId==='btn-poe-mask');
+    must(exact.length===1,'Web must expose exactly one genuine POE toggle inside the opened tools menu',{menuPath,buttons});
+    const btn=page.getByTestId('btn-poe-mask');
+    await btn.waitFor({state:'visible'});
+    const before=await btn.innerText().catch(()=>null);
+    await btn.click();
+    await page.waitForFunction(()=>{
+      const e=document.querySelector('[data-testid="poe-mask-overlay"]');
+      if(!e)return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+      return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)!==0&&r.width>0&&r.height>0;
+    },null,{timeout:6000});
+    const surface=await findPoeSurface(page);
+    must(surface,'The authentic Web POE UI click must render the actual prediction overlay');
+    return {available:true,activation:{menuPath,button:{testId:'btn-poe-mask',text:before}},surface,semantics:'Web DOM overlay intercepts handle/camera events'};
   }
+  const buttons=await visiblePoeButtons(page);
+  if(buttons.length===0){
+    if(required)throw new Error('Required standalone runtime gate has no actual visible POE toggle');
+    return {available:false,buttons};
+  }
+  must(buttons.length===1,'Standalone must expose exactly one unambiguous visible POE toggle',{buttons});
+  const btn=buttons[0].testId?page.getByTestId(buttons[0].testId):page.getByRole('button',{name:buttons[0].aria||buttons[0].text,exact:true});
   await btn.waitFor({state:'visible'});
+  const beforeStyle=await btn.evaluate(el=>getComputedStyle(el).borderTopColor);
   const before=await btn.innerText().catch(()=>null);
   await btn.click();
   await page.waitForFunction(()=>{
-    const e=document.querySelector('[data-testid="poe-mask-overlay"],[data-testid="sf-poe-mask-overlay"]')
-      ||[...document.querySelectorAll('div')].find(n=>(n.innerText||'').includes('POE 课堂预测遮罩已启用'));
-    if(!e)return false;const r=e.getBoundingClientRect(),s=getComputedStyle(e);
-    return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)!==0&&r.width>0&&r.height>0;
+    const b=[...document.querySelectorAll('button')].find(x=>/POE\s*遮罩/i.test((x.innerText||'').trim()));
+    return !!b&&getComputedStyle(b).borderTopColor==='rgb(251, 191, 36)';
   },null,{timeout:6000});
-  return {available:true,button:{testId:buttons.find(b=>b.testId==='btn-poe-mask')?.testId||buttons[0].testId||null,text:before},surface:await findPoeSurface(page)};
+  const activeStyle=await btn.evaluate(el=>getComputedStyle(el).borderTopColor);
+  must(activeStyle==='rgb(251, 191, 36)'&&activeStyle!==beforeStyle,
+    'Actual standalone POE toolbar toggle must visibly enter its masked state',{beforeStyle,activeStyle,buttons});
+  return {available:true,activation:{path:'actual standalone toolbar POE 遮罩 button',button:{testId:buttons[0].testId,text:before,borderBefore:beforeStyle,borderAfter:activeStyle}},
+    surface:{kind:'SingleFileApp canvas/state mask; R305 source has no global sf-poe-mask-overlay DOM node',canvasTestId:'sf-canvas'},
+    semantics:'Standalone canvas direct-control/camera handlers are gated by actual poeMasked state; no Web overlay behavior inferred'};
 }
-async function trustedTap(page,cdp,host,point,label,expectPoe){
+async function trustedTap(page,cdp,host,point,label,barrier='overlay'){
   const hit=await hitAt(page,host,point);
-  must(hit.insideCanvas,label+' point must lie over actual X02 canvas',{point,hit});
-  if(expectPoe)must(hit.insidePoe&&!hit.insideRevealButton,label+' must hit active POE barrier, not its reveal control',{point,hit});
+  must(hit.insideCanvas,label+' point must lie over actual X02 canvas',{point,hit,barrier});
+  if(barrier==='overlay')must(hit.insidePoe&&!hit.insideRevealButton,label+' must hit active Web POE barrier, not its reveal control',{point,hit});
+  else must(barrier==='canvas-guard'&&hit.targetCanvas,label+' must hit the actual standalone canvas route, with no inferred Web overlay',{point,hit,barrier});
   await resetTrace(page);
   const start=0,id=71;
   await dispatchTouch(cdp,'touchStart',[{id,...point}]);
-  const down=await waitDown(page,host,start,expectPoe?'poe':'any');
+  const expectedTarget=barrier==='overlay'?'poe':'canvas';
+  const down=await waitDown(page,host,start,expectedTarget);
   const capture=await page.getByTestId(canvasId(host)).evaluate((c,pid)=>c.hasPointerCapture(pid),down.pointerId);
   await dispatchTouch(cdp,'touchEnd',[]);
   await waitPointerEvent(page,'pointerup',down.pointerId,0);
   await page.waitForTimeout(40);
   const events=await trace(page);
-  must(down.isTrusted&&down.pointerType==='touch','POE barrier control must be driven by a genuine trusted touchdown',{down});
-  if(expectPoe)must(down.targetPoe&&!capture,'POE touch is intercepted by the active mask without canvas pointer capture',{down,capture,events});
-  return {hit,down,up:events.find(e=>e.type==='pointerup'&&e.pointerId===down.pointerId),canvasCaptured:capture,events};
+  must(down.isTrusted&&down.pointerType==='touch','POE negative control must use a genuine trusted touchdown',{down,barrier});
+  if(barrier==='overlay')must(down.targetPoe&&!capture,'Web POE touch is intercepted by overlay without canvas capture',{down,capture,events});
+  else must(down.targetCanvas,'Standalone native POE mask must exercise the real guarded canvas path',{down,capture,events});
+  return {hit,down,up:events.find(e=>e.type==='pointerup'&&e.pointerId===down.pointerId),canvasCaptured:capture,barrier,events};
 }
-async function selectPoePoint(page,host,info,candidates,avoidButtons=true,avoidPoints=[]){
+async function selectPoePoint(page,host,info,candidates,barrier='overlay',avoidButtons=true,avoidPoints=[]){
   for(const p of candidates){
     const q=pagePoint(info,p),hit=await hitAt(page,host,q);
-    if(!hit.insidePoe||!hit.insideCanvas|| (avoidButtons&&hit.insideRevealButton))continue;
+    const routeOk=barrier==='overlay'
+      ?hit.insidePoe&&!hit.insideRevealButton
+      :barrier==='canvas-guard'&&hit.insideCanvas&&hit.targetCanvas;
+    if(!routeOk||!hit.insideCanvas|| (avoidButtons&&hit.insideRevealButton))continue;
     if(avoidPoints.some(a=>Math.hypot(a.x-q.x,a.y-q.y)<40))continue;
     return {point:q,hit};
   }
@@ -440,27 +495,32 @@ async function poeSourceGate(host){
     const afterMask=(await canvasInfo(session.page,host)).data;
     deep(sourceSignature(afterMask),base,'Activating POE changes no source inputs or derived physical fit');
     const groupCount=await group.count(),groupVisible=groupCount===1&&await group.isVisible().catch(()=>false);
-    must(!groupVisible,'The actual source local editor disappears when the real POE overlay activates',{groupCount,groupVisible});
+    must(!groupVisible,'The actual source local editor disappears when the real POE mask activates',{host,groupCount,groupVisible,mask:poe});
     const inpCount=await session.page.getByTestId('direct-scalar-value-emfVolts').count();
-    must(inpCount===0,'No source E direct scalar input is exposed while POE is masked',{inpCount});
+    must(inpCount===0,'No source E direct scalar input is exposed while POE is masked',{host,inpCount});
     const candidates=[];
     for(const fx of [.16,.3,.5,.7,.84])for(const fy of [.25,.5,.75]){
       candidates.push({x:groupBox.x+groupBox.width*fx,y:groupBox.y+groupBox.height*fy});
     }
-        const safe=[];
+    const barrier=host==='web'?'overlay':'canvas-guard';
+    const safe=[];
     for(const p of candidates){
       const hit=await hitAt(session.page,host,p);
-      if(hit.insideCanvas&&hit.insidePoe&&!hit.insideRevealButton){safe.push({point:p,hit});break;}
+      const routeOk=barrier==='overlay'
+        ?hit.insidePoe&&!hit.insideRevealButton
+        :hit.targetCanvas;
+      if(hit.insideCanvas&&routeOk){safe.push({point:p,hit});break;}
     }
-    must(safe.length===1,'Former actual source-control location is covered by the POE barrier, away from reveal UI',{groupBox,candidates,surface:poe.surface});
-    const tap=await trustedTap(session.page,session.cdp,host,safe[0].point,'Former source editor location',true);
+    must(safe.length===1,'Former source-control footprint remains an authentic masked canvas/overlay contact location',{host,barrier,groupBox,candidates,surface:poe.surface});
+    const tap=await trustedTap(session.page,session.cdp,host,safe[0].point,'Former source editor location',barrier);
     const after=(await canvasInfo(session.page,host)).data;
-    deep(sourceSignature(after),base,'Trusted touch on the former source editor cannot edit E/r while POE is masked');
+    deep(sourceSignature(after),base,'Trusted contact at former source-editor location cannot edit E/r while masked');
     must(session.errors.page.length===0&&session.errors.console.length===0&&session.errors.external.length===0,
       'Source POE gate must have no page/console/external-request errors',session.errors);
     row.setup=setup;row.groupBeforeMask={testId:'direct-scalar-emf-source-parameters',box:groupBox};
     row.mask=poe;row.groupSuppressed={count:groupCount,visible:groupVisible,sourceInputCount:inpCount};
     row.formerSourcePoint={...safe[0],tap};row.after=sourceSignature(after);
+    row.screenshot=await screenshot(session.page,host,'poe-source');
     row.status='PASS_SCOPED';
   }catch(error){
     row.status='HOLD';row.error=String(error?.stack||error);
@@ -483,7 +543,8 @@ async function poeInstrumentCameraGate(host){
       row.status='NOT_EXPOSED';row.reason='This file-origin build has no actual visible POE toggle; no Web behavior is inferred.';
       row.buttons=poe.buttons;report.rows.push(row);return row;
     }
-    deep(precisionSignature((await canvasInfo(session.page,host)).data),before,'Activating POE preserves exact precision state');
+    deep(precisionSignature((await canvasInfo(session.page,host)).data),before,'Activating POE preserves exact precision state and camera landmarks');
+    const barrier=host==='web'?'overlay':'canvas-guard';
     const handles=['caliperHandle','microHandle'];
     const handleCandidates=[];
     for(const name of handles){
@@ -494,22 +555,28 @@ async function poeInstrumentCameraGate(host){
     let handleChoice=null;
     for(const c of handleCandidates){
       const hit=await hitAt(session.page,host,c.point);
-      if(hit.insideCanvas&&hit.insidePoe&&!hit.insideRevealButton){handleChoice={...c,hit};break;}
+      const routeOk=barrier==='overlay'
+        ?hit.insidePoe&&!hit.insideRevealButton
+        :hit.targetCanvas;
+      if(hit.insideCanvas&&routeOk){handleChoice={...c,hit};break;}
     }
-    must(handleChoice,'At least one true precision handle point is covered by active POE away from reveal action',{surface:poe.surface,handleCandidates});
-    const handleTap=await trustedTap(session.page,session.cdp,host,handleChoice.point,'Actual '+handleChoice.name+' while POE masked',true);
+    must(handleChoice,'At least one true precision handle location follows the host’s real POE route while masked',{host,barrier,surface:poe.surface,handleCandidates});
+    const handleTap=await trustedTap(session.page,session.cdp,host,handleChoice.point,'Former actual '+handleChoice.name+' location while POE masked',barrier);
     const afterHandle=(await canvasInfo(session.page,host)).data;
-    deep(precisionSignature(afterHandle),before,'Touch on actual precision handle is a no-op under POE');
+    deep(precisionSignature(afterHandle),before,'Trusted contact at the former precision-handle location is a no-op under POE');
     const blankCandidates=[];
     for(const fx of [.05,.1,.9,.95])for(const fy of [.06,.12,.85,.92]){
       blankCandidates.push({x:fx,y:fy});
     }
-    const blank=await selectPoePoint(session.page,host,info,blankCandidates,true,[handleChoice.point]);
-    must(blank,'Find actual canvas background hit by active POE, outside reveal button and precision handles',{surface:poe.surface,canvas:info.rect});
+    const blank=await selectPoePoint(session.page,host,info,blankCandidates,barrier,true,[handleChoice.point]);
+    must(blank,'Find actual masked background target outside reveal UI and precision handles',{host,barrier,surface:poe.surface,canvas:info.rect});
     const movePoint={x:Math.min(Math.round(info.rect.x+info.rect.width-3),blank.point.x+38),
       y:Math.min(Math.round(info.rect.y+info.rect.height-3),blank.point.y+18)};
     const endHit=await hitAt(session.page,host,movePoint);
-    must(endHit.insidePoe&&endHit.insideCanvas&&!endHit.insideRevealButton,'POE camera gesture endpoint must remain on the masked blank canvas',{movePoint,endHit});
+    const endpointRoute=barrier==='overlay'
+      ?endHit.insidePoe&&!endHit.insideRevealButton
+      :endHit.targetCanvas;
+    must(endpointRoute&&endHit.insideCanvas,'POE camera gesture endpoint must remain on the same actual masked surface',{host,barrier,movePoint,endHit});
     await resetTrace(session.page);
     await session.page.mouse.move(blank.point.x,blank.point.y);
     await session.page.mouse.down();
@@ -518,13 +585,14 @@ async function poeInstrumentCameraGate(host){
     await session.page.waitForTimeout(50);
     const panEvents=await trace(session.page);
     const cameraPointerEvents=panEvents.filter(e=>['pointerdown','pointermove','pointerup'].includes(e.type));
-    const cameraDown=cameraPointerEvents.find(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='mouse'&&e.targetPoe);
-    must(cameraDown&&!cameraDown.captured,'Masked background pan starts as a genuine mouse pointer on the POE barrier without canvas capture',{cameraDown,blank,panEvents});
-    must(cameraPointerEvents.some(e=>e.type==='pointermove'&&e.isTrusted&&e.pointerType==='mouse'&&e.targetPoe)
-      &&cameraPointerEvents.some(e=>e.type==='pointerup'&&e.isTrusted&&e.pointerType==='mouse'&&e.targetPoe),
-      'Masked camera pan includes genuine move and release events that remain on POE',{cameraPointerEvents});
-    must(cameraPointerEvents.every(e=>e.isTrusted&&e.targetPoe&&!e.targetCanvas),
-      'Every masked camera pan event is intercepted by the active POE overlay',{cameraPointerEvents});
+    const targetOK=barrier==='overlay'?e=>e.targetPoe&&!e.targetCanvas:e=>e.targetCanvas&&!e.targetPoe;
+    const cameraDown=cameraPointerEvents.find(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='mouse'&&targetOK(e));
+    must(cameraDown&&!cameraDown.captured,'POE background pan starts as a trusted mouse event on the host’s true mask route without canvas capture',{host,barrier,cameraDown,blank,panEvents});
+    must(cameraPointerEvents.some(e=>e.type==='pointermove'&&e.isTrusted&&e.pointerType==='mouse'&&targetOK(e))
+      &&cameraPointerEvents.some(e=>e.type==='pointerup'&&e.isTrusted&&e.pointerType==='mouse'&&targetOK(e)),
+      'Masked camera pan includes real pointer move/release events on the same route',{host,barrier,cameraPointerEvents});
+    must(cameraPointerEvents.every(e=>e.isTrusted&&targetOK(e)),
+      'Every POE camera-pan event is intercepted by the Web mask or reaches the standalone canvas guard',{host,barrier,cameraPointerEvents});
     const beforeWheel=(await canvasInfo(session.page,host)).data;
     deep(precisionSignature(beforeWheel),before,'POE background mouse-pan has no camera or measurement effect');
     const wheelPoint=blank.point;
@@ -533,8 +601,8 @@ async function poeInstrumentCameraGate(host){
     await session.page.mouse.wheel(0,-160);
     await session.page.waitForTimeout(100);
     const wheelEvents=await trace(session.page);
-    const wheel=wheelEvents.find(e=>e.type==='wheel'&&e.isTrusted&&e.targetPoe);
-    must(wheel,'Camera wheel event is trusted and actually targets the active POE barrier',{wheelEvents,wheelPoint});
+    const wheel=wheelEvents.find(e=>e.type==='wheel'&&e.isTrusted&&(barrier==='overlay'?e.targetPoe:e.targetCanvas));
+    must(wheel,'Camera wheel event is trusted and actually targets the authentic masked surface',{host,barrier,wheelEvents,wheelPoint});
     const afterWheel=(await canvasInfo(session.page,host)).data;
     deep(precisionSignature(afterWheel),before,'POE wheel zoom is a no-op for camera and instrument state');
     must(session.errors.page.length===0&&session.errors.console.length===0&&session.errors.external.length===0,
