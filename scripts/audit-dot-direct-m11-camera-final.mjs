@@ -204,6 +204,7 @@ async function installEventWitness(page, file) {
       const item = { type, trusted:event.isTrusted,
         pointerId:Number.isFinite(event.pointerId)?event.pointerId:null,
         pointerType:event.pointerType||null, button:Number.isFinite(event.button)?event.button:null,
+        buttons:Number.isFinite(event.buttons)?event.buttons:null,
         clientX:Number.isFinite(event.clientX)?event.clientX:null, clientY:Number.isFinite(event.clientY)?event.clientY:null,
         deltaY:Number.isFinite(event.deltaY)?event.deltaY:null,
         targetTestId:target?.closest('[data-testid]')?.getAttribute('data-testid')||null,
@@ -248,14 +249,38 @@ function candidatePoints(snapshot, minimumClearance=96) {
   }).filter(point=>inRect(point,rect,28)&&point.clearancePx>=minimumClearance)
     .sort((a,b)=>b.clearancePx-a.clearancePx);
 }
-async function measuredBackground(page,file,snapshot,label,minimumClearance=96) {
+async function measuredBackground(page,file,snapshot,label,minimumClearance=96,options={}) {
   const tested=[];
-  for(const candidate of candidatePoints(snapshot,minimumClearance)) {
-    const hit=await hitCanvas(page,file,candidate);
-    tested.push({point:candidate,hit});
-    if(hit.isCanvas&&hit.cursor!=='pointer') return { ...candidate, hit, testedCandidates:tested };
+  if(!options.requireFreshNativeHover) {
+    for(const candidate of candidatePoints(snapshot,minimumClearance)) {
+      const hit=await hitCanvas(page,file,candidate);
+      tested.push({point:candidate,hit});
+      if(hit.isCanvas&&hit.cursor!=='pointer') return { ...candidate, hit, testedCandidates:tested };
+    }
+    throw new Error(label+' has no real unobscured M11 canvas point safely away from pivot-to-bob input; candidates='+JSON.stringify(tested.slice(0,8)));
   }
-  throw new Error(label+' has no real unobscured M11 canvas point safely away from pivot-to-bob input; candidates='+JSON.stringify(tested.slice(0,8)));
+  const id=canvasId(file);
+  // elementFromPoint alone does not move the native pointer, so :hover cursor
+  // state can still describe the previously dragged bob. This stricter branch
+  // is Web-follow-up-only and rechecks after a trusted, released mousemove.
+  await clearEvents(page);
+  for(const candidate of candidatePoints(snapshot,minimumClearance)) {
+    const before=await hitCanvas(page,file,candidate);
+    const probe={point:candidate,hitBeforeHover:before};
+    tested.push(probe);
+    if(!before.isCanvas)continue;
+    await page.mouse.move(candidate.x,candidate.y);
+    await waitTwoFrames(page);
+    const hit=await hitCanvas(page,file,candidate),events=await getEvents(page);
+    const hoverMove=[...events].reverse().find(event=>event.type==='pointermove'&&event.trusted&&
+      event.pointerType==='mouse'&&event.targetTestId===id&&event.hitTestId===id&&event.buttons===0&&
+      Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)&&
+      Math.hypot(event.clientX-candidate.x,event.clientY-candidate.y)<=1);
+    probe.hitAfterHover=hit;probe.hoverMove=hoverMove||null;
+    if(hit.isCanvas&&hoverMove&&hit.cursor!=='pointer')
+      return { ...candidate, hitBeforeHover:before, hit, hoverMove, testedCandidates:tested };
+  }
+  throw new Error(label+' has no real unobscured M11 canvas point with a trusted released pointermove and non-handle cursor after hover; candidates='+JSON.stringify(tested.slice(0,8)));
 }
 async function measuredPanPair(page,file,snapshot,delta={x:58,y:-42},minimumClearance=110) {
   const tested=[];
@@ -510,10 +535,21 @@ async function executeWebBobFollowup(page,errors,report,row) {
     markPhase(row,'post-camera-bob-edit','complete',{parameters:row.postCameraBob.parametersAfter,oracle:editOracle});
 
     // Separate camera-only double-click reset, with exact edited physics retained.
-    const resetTarget=await measuredBackground(page,false,afterDrag,'Web camera-reset background',100);
-    const cameraBeforeReset=camera(afterDrag.view),physicalBeforeReset=afterDrag.rendered;
+    const resetTarget=await measuredBackground(page,false,afterDrag,'Web camera-reset background',100,{requireFreshNativeHover:true});
+    assert.ok(resetTarget.hit.isCanvas,'camera-reset target remains a real canvas DOM hit after native hover');
+    assert.ok(resetTarget.clearancePx>=100,'camera-reset target remains at least 100 CSS px from the actual pendulum geometry');
+    assert.equal(resetTarget.hoverMove.targetTestId,WEB_CANVAS,'trusted hover pointermove targets the actual Web canvas');
+    assert.equal(resetTarget.hoverMove.hitTestId,WEB_CANVAS,'trusted hover pointermove hit-tests the actual Web canvas');
+    assert.equal(resetTarget.hoverMove.buttons,0,'background cursor probe uses a released pointer, not an active drag');
+    markPhase(row,'camera-reset-background','complete',{point:resetTarget,measuredCursor:resetTarget.hit.cursor,
+      trustedPointerMove:resetTarget.hoverMove,clearancePx:resetTarget.clearancePx});
+    const afterHover=await read(page,false);
+    samePhysical(afterDrag.rendered,afterHover.rendered,'released pointer hover over camera-reset background preserves edited physics');
+    sameCamera(afterDrag.view,afterHover.view,'released pointer hover over camera-reset background does not pan/zoom');
+    await capture(page,host,'03-camera-reset-background-hover',report,row);
+    const cameraBeforeReset=camera(afterHover.view),physicalBeforeReset=afterHover.rendered;
     await clearEvents(page);await page.mouse.dblclick(resetTarget.x,resetTarget.y,{delay:90});
-    await waitCameraChange(page,false,afterDrag.view,'Web camera-only reset');
+    await waitCameraChange(page,false,afterHover.view,'Web camera-only reset');
     await waitTwoFrames(page);
     const afterReset=await read(page,false),resetEvents=await getEvents(page);
     samePhysical(physicalBeforeReset,afterReset.rendered,'Web camera reset keeps edited physical state');
@@ -526,9 +562,9 @@ async function executeWebBobFollowup(page,errors,report,row) {
     const resetEventsOnCanvas=resetEvents.find(event=>event.type==='dblclick'&&event.trusted&&
       event.targetTestId===WEB_CANVAS);
     assert.ok(resetEventsOnCanvas,'trusted double-click is the actual Web canvas camera-reset input');
-    row.cameraOnlyReset={target:resetTarget,event:resetEventsOnCanvas,before:cameraBeforeReset,
+    row.cameraOnlyReset={target:resetTarget,backgroundHoverMove:resetTarget.hoverMove,event:resetEventsOnCanvas,before:cameraBeforeReset,
       after:camera(afterReset.view),modelResetRejected:true,physicsPreserved:true};
-    await capture(page,host,'03-camera-only-reset',report,row);
+    await capture(page,host,'04-camera-only-reset',report,row)
     await assertNoErrors(errors,host);
     row.status='PASS_SCOPED_M11_WEB_CAMERA_BOB_FOLLOWUP';
     markPhase(row,'web-bob-followup','complete',{cameraBefore:row.stockCamera,
