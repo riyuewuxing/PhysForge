@@ -24,7 +24,7 @@ em-induction-double-rod	single-rod-battery-drive	rodMode,circuitLoad,magneticB,r
 em-induction-double-rod	unequal-double-rod-momentum	rodMode,magneticB,railWidth,railWidth2,inclineDeg,mass1,mass2,resistorR,rodResistance1,rodResistance2,externalForce,frictionMu,v1Initial,v2Initial	rod1-inputs,rod2-inputs,field-B	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-induction-double-rod	single-rod-ideal-cap-constant-force	rodMode,circuitLoad,magneticB,railWidth,inclineDeg,mass1,resistorR,rodResistance1,capacitance,externalForce,frictionMu,v1Initial	rod1-inputs,field-B,single-load-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-block-conveyor	conveyor-horizontal-startup	systemMode,massBlock,muBlockCarrier,inclineDeg,beltVelocity,blockInitialV,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-mech-block-conveyor	conveyor-inclined-downward-break	systemMode,massBlock,muBlockCarrier,inclineDeg,beltVelocity,blockInitialV,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48013466210	Browser-native touch, acceleration and slip force
+mech-block-conveyor	conveyor-inclined-downward-break	systemMode,massBlock,muBlockCarrier,inclineDeg,beltVelocity,blockInitialV,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48013466210,48022645930	Browser-native touch, acceleration and slip force; native web/file
 mech-block-conveyor	conveyor-misconception-positive-friction	systemMode,massBlock,muBlockCarrier,inclineDeg,beltVelocity,blockInitialV,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-block-conveyor	plank-smooth-ground-momentum	systemMode,massBlock,massPlank,muBlockCarrier,muGround,blockInitialV,plankInitialV,externalForcePlank,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 builder-optics-ray	tir-water-air	sceneMode,incidentAngleDeg,n1,n2,slabThickness,prismApexDeg,fiberHalfWidth,wavelengthNm,slitSeparationMm,screenDistanceM,animateSweep,focalLengthM,objectDistanceM	interface	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616,48019719015	Initial geometry and related optics sampled per audit
@@ -55,13 +55,13 @@ builder-custom-ode-lab	lagrangian-driven-pendulum	template,stiffness,initialPos,
 mech-kinematics-chase	brake-safe-margin	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-kinematics-chase	catchup-acceleration	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018838265,48019482518,48020091359	initial conditions and independent played trajectory; native web/file
 mech-kinematics-chase	both-braking-lock	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-mech-dynamic-equilibrium	dead-knot-triangle	mode,mass,baseAngleDeg,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48013466210	Actual angle and force balance
+mech-dynamic-equilibrium	dead-knot-triangle	mode,mass,baseAngleDeg,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48013466210,48022645930	Actual angle and force balance; native web/file
 mech-dynamic-equilibrium	active-pulley-symmetry	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	similar-triangle-support	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	hemisphere-suspended-rope	mode,mass,sweepAngleDeg,radiusM,anchorHeightM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	hinged-rod-compression-tension	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	fixed-rod-support-moment	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,pullForceN,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-mech-constrained-velocity	boat-dock-winch	mode,driveSpeed,heightOrLength,initialAngleDeg,payloadMassKg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48013466210	Drive and velocity projection
+mech-constrained-velocity	boat-dock-winch	mode,driveSpeed,heightOrLength,initialAngleDeg,payloadMassKg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48013466210,48022645930	Drive and velocity projection; native web/file
 mech-constrained-velocity	ladder-sliding-wall	mode,driveSpeed,heightOrLength,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-constrained-velocity	wedge-vertical-rod	mode,driveSpeed,heightOrLength,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-constrained-velocity	dual-rope-asymmetric	mode,driveSpeed,heightOrLength,initialAngleDeg,secondarySpeedRatio,payloadMassKg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
@@ -77,7 +77,7 @@ mech-vertical-circular	outer-launch-release	trackMode,mass,radius,vLaunch,startA
 mech-vertical-circular	inner-loop-side-turn	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	turntable-friction-flip	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	turntable-breakout	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-mech-conical-turntable	conical-pendulum-steady	mode,omega,massA,pendulumLength	conical-pendulum-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-conical-turntable	conical-pendulum-steady	mode,omega,massA,pendulumLength	conical-pendulum-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48022858306	Real cone length change, independent tension/angle, live time guard
 mech-conical-turntable	turntable-a-dominant	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	turntable-balanced	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	conical-pendulum-rest	mode,omega,massA,pendulumLength	conical-pendulum-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
@@ -96,7 +96,7 @@ mech-collision-recoil	oblique-grazing	mode,mass1,mass2,v10,restitutionE,impactPa
 mech-collision-recoil	bullet-exit			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
 mech-collision-recoil	block-force-pair			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
 mech-collision-recoil	boat-zero-speed	mode,mass1,mass2,v10,blockLength		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-astro-orbital-mechanics	kepler-ellipse-second-law	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+astro-orbital-mechanics	kepler-ellipse-second-law	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48022372778	Real initial velocity ratio plus live measured classroom Kepler output and running guard
 astro-orbital-mechanics	hohmann-geo-transfer	mode,scaleRegime,r2OverR1,r1Ratio,simSpeed	hohmann-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 astro-orbital-mechanics	solar-escape-velocity	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 astro-orbital-mechanics	binary-lagrange-roche	mode,scaleRegime,massRatioQ,r1Ratio,simSpeed	binary-system-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
@@ -124,14 +124,14 @@ em-capacitor-millikan	millikan-rise-contact	switchMode,sourceVoltageU0,distanceM
 em-capacitor-millikan	capacitor-reversed-polarity	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled	capacitor-dielectric,capacitor-source-u0	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-capacitor-millikan	capacitor-reference-double-gap	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled,refDistanceMm,refAreaRatioS,refDielectricEr	capacitor-dielectric	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-field-oscilloscope	square-wave-four-phases	mode,periodT,accelA0		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-em-ac-field-oscilloscope	oscilloscope-lissajous-2to1	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	oscilloscope-lissajous-2to1	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48021466903,48022372778	Real CRT input and independent finite screen readback
 em-ac-field-oscilloscope	equivalent-gravity-tilted	mode,eqFieldAccelX,eqFieldAccelY,pendulumLengthL,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-field-oscilloscope	sine-wave-acceleration	mode,periodT,accelA0		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-field-oscilloscope	crt-plate-contact	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-field-oscilloscope	crt-screen-miss	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-field-oscilloscope	crt-no-acceleration	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-field-oscilloscope	equivalent-gravity-zero	mode,eqFieldAccelX,eqFieldAccelY,pendulumLengthL,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-em-ac-field-oscilloscope	equivalent-rod-compression	mode,eqFieldAccelX,eqFieldAccelY,pendulumLengthL,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	equivalent-rod-compression	mode,eqFieldAccelX,eqFieldAccelY,pendulumLengthL,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48021466903,48022372778	Real bob geometry and independent signed rod force
 em-wireframe-rotation	dual-opposite-field-2x-emf	mode,loopShape,fieldProfile,magneticB,loopSizeL,massM,resistanceR,zoneHeightH,initialVy,gravityEnabled	field-B,falling-loop-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-wireframe-rotation	triangle-loop-linear-emf	mode,loopShape,fieldProfile,magneticB,loopSizeL,massM,resistanceR,zoneHeightH,initialVy,gravityEnabled	field-B,falling-loop-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-wireframe-rotation	rotating-rod-cutting	mode,magneticB,loopSizeL,omegaRadS,resistanceR	field-B,rotation-rate,load-resistance	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48019482433	Local B and emf/current/torque/power
@@ -149,7 +149,7 @@ em-eddy-vortex-field	vortex-zero-ramp	mode,cylinderRadiusR,bDotRate,bField0,part
 em-eddy-vortex-field	eddy-zero-damping	mode,pendulumLengthL,solidDampingGamma,slottedDampingGamma,initialAngleDeg	solid-board-damping,slotted-board-damping	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-generator-rms	sine-ac-neutral-plane	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR	generator-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-generator-rms	half-wave-rectifier-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR	generator-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-em-ac-generator-rms	duty-square-wave-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR,dutyCycleD		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-generator-rms	duty-square-wave-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR,dutyCycleD		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48021466903,48022858306	Real D .25 to .30 and independent synthetic RMS; web inspector availability separately diagnosed
 em-ac-generator-rms	dc-ac-superposition	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR,dcOffsetV		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-generator-rms	full-wave-rectifier-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR	generator-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 em-ac-generator-rms	sawtooth-wave-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
@@ -195,7 +195,7 @@ optics-wave-interference	grating-rational-missing	mode,wavelengthNm,slitWidthMic
 optics-wave-interference	grating-single-slit	mode,wavelengthNm,slitWidthMicron,slitCountN	o01-grating-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 optics-wave-interference	grating-overlap-invalid	mode,wavelengthNm,slitWidthMicron,gratingPitchMicron,slitCountN	o01-grating-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 optics-wave-interference	newton-dense-outer-rings	mode,wavelengthNm,refractiveIndexN2,lensRadiusR,halfWaveLoss	o01-newton-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-thermo-piston-gas-laws	cylinder-pin-detach	mode,initialTempK,targetTempK,heatingRateKPerS,pinVolumeL,molesN,pistonAreaCm2,pistonMassKg	cylinder-gas-load	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	HOLD	48018838265,48019482518	Web physical inlet pin and ideal-gas pressure
+thermo-piston-gas-laws	cylinder-pin-detach	mode,initialTempK,targetTempK,heatingRateKPerS,pinVolumeL,molesN,pistonAreaCm2,pistonMassKg	cylinder-gas-load	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018838265,48019482518,48022186760	physical inlet pin and ideal-gas pressure; native web/file
 thermo-piston-gas-laws	mercury-tube-inverted-spill	mode,tubeTiltDeg,mercuryCm,tubeLengthCm,pistonAreaCm2,targetTempK	mercury-tube-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 thermo-piston-gas-laws	vacuum-pump-boyle-strokes	mode,pumpDirection,pumpStrokesK,tankVolumeL,pumpDeltaVL,targetTempK	pump-operation-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 thermo-piston-gas-laws	cylinder-cooling-hit-pin	mode,initialTempK,targetTempK,heatingRateKPerS,pinVolumeL,molesN,pistonAreaCm2,pistonMassKg	cylinder-gas-load	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
@@ -247,8 +247,8 @@ exp-electrical-error-lab	half-bias-rg-bias	mode,halfBiasSupplyV,rgTrueOhm	half-b
 exp-electrical-error-lab	bulb-divider-vs-limit	mode,bulbWiring,emfVolts,rheostatMaxOhm,rheostatTapFrac	bulb-source,bulb-rheostat-total	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018838265,48019482518	Both true slider wiring cases and independent diode-like lamp law
 exp-electrical-error-lab	caliper-micrometer-drill	mode,vernierDivisions,targetVernierMm,targetMicrometerMm		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 comp-rigid-rolling-slip	solid-sphere-slip-to-roll	scenario,shape,massKg,radiusM,v0Mps,omega0Radps,muK	slip-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48017662809	Local friction, physically observed transition and v=5 m/s
-comp-rigid-rolling-slip	bowling-backspin-return	scenario,shape,massKg,radiusM,v0Mps,omega0Radps,muK	slip-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-comp-rigid-rolling-slip	four-rigid-bodies-incline-race	scenario,shape,massKg,radiusM,inclineDeg	race-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-rigid-rolling-slip	bowling-backspin-return	scenario,shape,massKg,radiusM,v0Mps,omega0Radps,muK	slip-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48022186689	Actual signed velocity/rotation/radius, scalar validity and live reversing contact lock
+comp-rigid-rolling-slip	four-rigid-bodies-incline-race	scenario,shape,massKg,radiusM,inclineDeg	race-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48022186689	Actual track angle and signed rolling balance of four drawn bodies
 comp-chaos-normal-coriolis	chaos-double-pendulum	mode,m1Kg,m2Kg,l1M,l2M,theta1Deg,theta2Deg	pendulum-masses	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 comp-chaos-normal-coriolis	coupled-normal-modes-beat	mode,m1Kg,springKw,springKc,normalExcite	normal-mode-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48017138270	Native local coupling and frequencies
 comp-chaos-normal-coriolis	coriolis-rotating-disk	mode,diskOmegaRadps,puckSpeedMps	coriolis-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		

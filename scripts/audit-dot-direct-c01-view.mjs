@@ -25,17 +25,22 @@ try{
  const init=await now();near(init.physics.v,7,1e-8);
  const box=await canvas.boundingBox();
  assert.ok(box?.width>300&&box.height>260);
- const x=box.x+.76*box.width,y=box.y+.19*box.height;
+ const x=Math.round(box.x+.76*box.width),y=Math.round(box.y+.19*box.height);
  const hit=()=>p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.getAttribute('data-testid'),{x,y});
  assert.equal(await hit(),'sf-canvas');
  await p.mouse.move(x,y);assert.notEqual(await canvas.evaluate(e=>getComputedStyle(e).cursor),'pointer','background must not hit a handle');
  await shot('c01-automatic-view.png');
  await p.mouse.down();await p.mouse.move(x+33,y+24,{steps:6});await p.mouse.up();
  const pan=await now();near(pan.offsetX-init.offsetX,33);near(pan.offsetY-init.offsetY,24);near(pan.scale,init.scale,1e-10);
+ await canvas.evaluate(el=>el.addEventListener('wheel',e=>{
+    el.dataset.auditWheelPoint=JSON.stringify({x:e.clientX,y:e.clientY});
+ },{once:true}));
  await p.mouse.wheel(0,-160);
  await p.waitForFunction(s=>JSON.parse(document.querySelector('[data-testid="sf-canvas"]').dataset.measuredMechanics).scale>s,pan.scale);
  const wheel=await now();assert.ok(wheel.scale>pan.scale);
- const wx=x+33-box.x,wy=y+24-box.y;
+ const dispatched=await canvas.evaluate(el=>JSON.parse(el.dataset.auditWheelPoint||'null'));
+ assert.ok(dispatched&&Number.isFinite(dispatched.x)&&Number.isFinite(dispatched.y));
+ const wx=dispatched.x-box.x,wy=dispatched.y-box.y;
  const getWorld=(v)=>{const ppm=.24*Math.min(v.width,v.height)*v.scale;return [(wx-.45*v.width-v.offsetX)/ppm,(.5*v.height+v.offsetY-wy)/ppm];};
  const a=getWorld(pan),b=getWorld(wheel);near(a[0],b[0],1e-8);near(a[1],b[1],1e-8);
  const cx=box.x+.77*box.width,cy=box.y+.24*box.height;

@@ -1,4 +1,4 @@
-name: PhysForge Dot offline C01 view pan zoom native pinch pilot R40
+name: PhysForge Dot C01 exact native wheel coordinates and touch pinch R41
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
