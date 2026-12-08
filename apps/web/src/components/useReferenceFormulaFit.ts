@@ -44,6 +44,7 @@ export function useReferenceFormulaFit(ref: RefObject<HTMLElement | null>): void
     const fit = () => {
       pending = 0;
       if (disposed || !root.isConnected) return;
+      for (const row of clearance.keys()) if (!root.contains(row) && row !== root) restoreTop(row);
       const inHost = root.closest('[data-testid="right-control-panel"],[data-testid="fullscreen-formula"]');
       if (!inHost) return;
       const stage = inHost.getAttribute('data-testid') === 'fullscreen-formula';
