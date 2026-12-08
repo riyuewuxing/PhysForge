@@ -28,7 +28,7 @@ The audit runs only authored stock `plank-smooth-ground-momentum` at the initial
 1. One unambiguous native select with the exact authored option order and trusted keyboard/change events.
 2. The mode-specific editable fields appear for the active model and disappear for the inactive model, while shared authored values remain correct.
 3. The actual host canvas publishes the selected mode at `t=0`; the state remains paused and returns to its original plank readouts after switching back.
-4. Rendered friction, acceleration, energy, and contact state agree with an independent classroom Coulomb-friction calculation using classroom gravity `g=9.8 m/s²`: for this stock, `m1=2 kg`, `m2=4 kg`, `mu=0.2`, and `v1=6 m/s`; conveyor `v_belt=4 m/s`, plank `v2=0 m/s`. The expected initial block friction is `−3.92 N`, block acceleration `−1.96 m/s²`, and plank acceleration `+0.98 m/s²` the conveyor is a prescribed-velocity carrier with zero carrier acceleration.
+4. Rendered friction, acceleration, energy, and contact state agree with an independent classroom Coulomb-friction calculation using classroom gravity `g=9.8 m/s²`: for this stock, `m1=2 kg`, `m2=4 kg`, `mu=0.2`, and `v1=6 m/s`; conveyor `v_belt=4 m/s`, plank `v2=0 m/s`. The expected initial block friction is `−3.92 N`, block acceleration `−1.96 m/s²`, and plank acceleration `+0.98 m/s²`; the conveyor is a prescribed-velocity carrier with zero carrier acceleration.
 5. No page errors, external HTTP(S) requests, or failed requests; screenshots, exact offline HTML hash, source/product SHAs, source pins, and raw event trace are kept in the report.
 
 Commands for a standard public runner with the matching Web build and dependencies:
