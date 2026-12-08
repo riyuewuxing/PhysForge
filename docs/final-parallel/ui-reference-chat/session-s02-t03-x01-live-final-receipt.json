@@ -1,0 +1,70 @@
+{
+  "scope": "X01 four stock presets, actual rendered live/paused/reset narrow and desktop, native file://",
+  "product": "ffc84abeeafbd1623c1c70884267b081a4207fb5",
+  "source": "29226c21f31e0929145e847bbc0a240123760828",
+  "pluginBlob": "633c15aff8919bdfea4d87e42d3cd626352e3701",
+  "entry": "/PhysForge/assets/index-z_m5jdm9.js",
+  "run": 48052604972,
+  "jobs": {
+    "success": 4,
+    "total": 4
+  },
+  "unitTests": {
+    "files": 7,
+    "passed": 39,
+    "total": 39
+  },
+  "dist": {
+    "id": 16164251997,
+    "sha256": "eb6fdff71549588dee17bad6982f0cd4ae9350ebea16228d420b5e34f7cefc43",
+    "files": 648,
+    "manifest": "a9281c99099fa15d47ec2454e108011bad376e2bb7df1b0aa7124fd1240700af"
+  },
+  "proof": {
+    "id": 16163923000,
+    "sha256": "da1018630b1b5b6f8b6a0a3c86bbffb1309fb5c3ed437dc18b184201b1ebcdf5"
+  },
+  "reports": [
+    {
+      "id": 16164026250,
+      "sha256": "81584a714e86f9d115c62ab3e57cee2ffb21121808c64e57a3622f7e59b464cb",
+      "states": 128
+    },
+    {
+      "id": 16164876130,
+      "sha256": "6ed837d85f29c3c599b7493b6a5483732a63bb9ef7965bff8fbea5276f688ef5",
+      "states": 128
+    },
+    {
+      "id": 16163347583,
+      "sha256": "ea16ce5dd15bb27a2893daa85c6a4af6248a0781e3b533320a56c32cfeb83894",
+      "states": 96
+    }
+  ],
+  "html": {
+    "bytes": 2170187,
+    "sha256": "977053240908f3ab801dc7684a2808ca920c9384431d8c2d21bf11f02c16b1ab",
+    "bothShardsIdentical": true
+  },
+  "verified": {
+    "archivesCRCAndSHA": 5,
+    "distMembersSHA": 648,
+    "reportScreenshotSHA": 352,
+    "webStates": 256,
+    "offlineStates": 96,
+    "inkDefects": 0,
+    "externalRequests": 0,
+    "pageErrors": 0,
+    "physicalPlaybackPauseReset": true,
+    "independentDifference": true,
+    "exactOvercompensatedHeading": [
+      "理论 a₀=+0.5586 m/s²（F=0 未采点）",
+      "OLS 外推 a=+0.6086 m/s²"
+    ]
+  },
+  "redRuns": [
+    48051011912,
+    48052395967
+  ],
+  "limitations": "Scoped stock X01 visual/live/native pass, not arbitrary custom inputs, Story/manual, hardware, or final merged-source acceptance. Prior B5, shell/direct passes attributed to their own products. Formal admission unchanged."
+}
