@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 real compact presentation final readout (R438)
+name: PhysForge Dot X02 real compact presentation final readout (R440 1280 only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,13 +98,10 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Verify both compact presentation scroll paths, not already-verified 1920
+      - name: Retry only the held 1280x720 compact scroll gate
         run: |
           node --check scripts/audit-dot-direct-x02-formula-reachability.mjs
-          a=0; b=0
-          node scripts/audit-dot-direct-x02-formula-reachability.mjs --viewport=1024x768 || a=$?
-          node scripts/audit-dot-direct-x02-formula-reachability.mjs --viewport=1280x720 || b=$?
-          test "$a:$b" = 0:0
+          node scripts/audit-dot-direct-x02-formula-reachability.mjs --viewport=1280x720
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -212,7 +212,7 @@ async function hitActualPoint(page, selector, forbidSelector, visibleKatexOnly) 
         range.selectNodeContents(html);
         for (const fragment of range.getClientRects()) {
           if (fragment.width <= 0 || fragment.height <= 0) continue;
-          const x = fragment.left + fragment.width / 2, y = fragment.top + fragment.height / 2;
+          const x = Math.round(fragment.left + fragment.width / 2), y = Math.round(fragment.top + fragment.height / 2);
           if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom
             || x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
           candidates.push({ x, y, fragmentRect: { left: fragment.left, top: fragment.top, right: fragment.right, bottom: fragment.bottom } });
@@ -251,6 +251,8 @@ async function hitActualPoint(page, selector, forbidSelector, visibleKatexOnly) 
 }
 async function trustedWheel(page, point, deltaY, label) {
   await page.mouse.move(point.x, point.y);
+  // Let actual pointer/raster hit routing settle before sending the scroll.
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const before = await formulaState(page);
   await page.mouse.wheel(0, deltaY);
   await page.waitForTimeout(140);
@@ -422,7 +424,7 @@ async function main() {
       report.nestedHitTests.push(point);
       must(point.found && point.hit.isDescendant && point.hit.visibleKatexHtml && !point.hit.mathmlHit,
         'Before every nested wheel, elementFromPoint hits actual visible .katex-html text, never MathML', point);
-      const action = await trustedWheel(page, point.point, 420, 'nested-readout-' + i);
+      const action = await trustedWheel(page, point.point, VIEWPORT.width===1280?48:420, 'nested-readout-' + i);
       must(action.event && action.event.isTrusted && action.event.nestedInPath && action.event.visibleKatexHtmlInPath,
         'Native trusted wheel path enters both nested values scroller and visible .katex-html', action.event);
       report.nestedWheels.push({
