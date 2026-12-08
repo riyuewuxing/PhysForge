@@ -9,16 +9,17 @@ const chosen=process.argv[2],specs={
  e04:{model:'em-induction-double-rod',preset:'single-rod-capacitor',view:'inductionView',physics:'inductionRendered',group:'rod1-inputs',initial:s=>s.rodMode==='single'&&s.v1===4},
  b4:{model:'builder-mechanics-lab',preset:'elastic-equal-mass',view:'b4Viewport',physics:'b4Rendered',group:null,initial:s=>s.scenario==='elastic-collision'&&s.primaryVx>0}
 },spec=specs[chosen],html=process.argv[3],source=process.env.GITHUB_SHA;
+const webOnly=html==='--web-only';
 assert.ok(spec&&html);assert.match(source??'',/^[a-f0-9]{40}$/);
-const raw=fs.readFileSync(html),h=x=>createHash('sha256').update(x).digest('hex');
+const raw=webOnly?null:fs.readFileSync(html),h=x=>createHash('sha256').update(x).digest('hex');
 const out='artifacts/dot-direct-classroom-camera-'+chosen;
 fs.mkdirSync(out,{recursive:true});
-const report={source,model:spec.model,preset:spec.preset,scope:'Trusted pointer and 2-contact browser camera on a safe classroom preset. No actual device and no trace replay of already verified physics.',hostRows:[],html:{bytes:raw.length,sha256:h(raw)},status:'HOLD'};
+const report={source,model:spec.model,preset:spec.preset,scope:'Trusted pointer and 2-contact browser camera on a safe classroom preset. No actual device and no trace replay of already verified physics.',hostRows:[],html:raw?{bytes:raw.length,sha256:h(raw)}:null,status:'HOLD'};
 const near=(a,b,tol,label)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=tol,label+' '+a+' != '+b);
 const trans=v=>[v.scale,v.offsetX,v.offsetY];
 const site=await startDistServer(),browser=await launchBrowser();
 try{
- for(const offline of [false,true]){
+ for(const offline of webOnly?[false]:[false,true]){
   const host=offline?'file':'web',id=offline?'sf-canvas':'simulation-canvas',row={host,status:'HOLD',images:[],errors:[]};
   report.hostRows.push(row);
   const ctx=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,offline,hasTouch:true,locale:'zh-CN',serviceWorkers:'block'}),p=await ctx.newPage();p.setDefaultTimeout(9000);
@@ -87,7 +88,7 @@ try{
   finally{await ctx.close();}
  }
 }finally{
- report.status=report.hostRows.length===2&&report.hostRows.every(r=>r.status==='PASS_SCOPED')?'PASS_SCOPED':'HOLD';
+ report.status=report.hostRows.length===(webOnly?1:2)&&report.hostRows.every(r=>r.status==='PASS_SCOPED')?'PASS_SCOPED':'HOLD';
  fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report.hostRows.map(x=>[x.host,x.status,x.error])));
  await browser.close();await new Promise(r=>site.server.close(r));if(report.status==='HOLD')process.exitCode=1;
 }

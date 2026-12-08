@@ -14,6 +14,9 @@ const fixtures=[
   {preset:'newtons-cradle-chain',scenario:'newtons-cradle',groups:{'cradle-track-contact':'restitution'}},
 ];
 const source=process.env.GITHUB_SHA;
+const selection=process.argv[2];
+const tested=selection?fixtures.filter(f=>f.preset===selection):fixtures;
+assert.ok(tested.length);
 assert.match(source??'',/^[a-f0-9]{40}$/);
 const out=path.resolve('artifacts/dot-direct-b4-presentation'), hashes=b=>createHash('sha256').update(b).digest('hex');
 fs.mkdirSync(out,{recursive:true});
@@ -22,7 +25,7 @@ const report={source,status:'HOLD',scope:'Independent visual and native scalar a
 async function main(){
  const site=await startDistServer(),browser=await launchBrowser();
  try{
-  for(const f of fixtures){
+  for(const f of tested){
    const html=path.join(out,f.preset+'.html');
    const result=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',f.preset,'--out',html],{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
    assert.ok(!result.error&&result.status===0,String(result.error||result.stderr||result.stdout).slice(-2400));
@@ -82,7 +85,7 @@ async function main(){
     finally{await ctx.close();}
    }
   }
-  if(report.rows.length===32&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
+  if(report.rows.length===8*tested.length&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
  }finally{
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
   await browser.close();await new Promise(r=>site.server.close(r));
