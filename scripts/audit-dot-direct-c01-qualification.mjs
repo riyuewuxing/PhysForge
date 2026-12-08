@@ -455,6 +455,19 @@ async function testGeometryAndScalar(setup) {
   const geometry = [];
   geometry.push(await geometryDrag(setup, 'radiusM',
     { x: 0, y: 0.12 + 0.14 }, 0.14));
+  if (offline) {
+    const undo=setup.page.getByTestId('sf-rolling-undo'), redo=setup.page.getByTestId('sf-rolling-redo');
+    await undo.tap();
+    await waitParameter(setup.page,'radiusM',.12);
+    await waitFrame(setup.page,f=>Math.abs(f.rolling.R-.12)<1e-8&&f.rolling.t===0,'one Undo reverses the entire native drag');
+    assert.equal(await undo.isDisabled(),true,'a multipoint drag must create exactly one history entry');
+    assert.equal(await setup.page.locator('[data-preset-id="'+preset+'"]').getAttribute('aria-pressed'),'true','undo restores honest stock selection');
+    await redo.tap();
+    await waitParameter(setup.page,'radiusM',.14);
+    await waitFrame(setup.page,f=>Math.abs(f.rolling.R-.14)<1e-8&&f.rolling.t===0,'one Redo restores the complete drag');
+    assert.equal(await redo.isDisabled(),true,'no intermediate drag redo remains');
+    report.gestures.push({label:'file-radius-drag-is-one-undoable-transaction',restoredRadiusM:.12,redoneRadiusM:.14});
+  }
   geometry.push(await geometryDrag(setup, 'v0Mps',
     { x: -3 * SPEED_SCALE, y: 1.24 - 0.09 }, -3));
   geometry.push(await geometryDrag(setup, 'v0Mps',
@@ -531,6 +544,10 @@ async function testGeometryAndScalar(setup) {
     f.rolling.shape === 'solid-sphere' && f.rolling.m === 2 &&
     f.rolling.R === 0.12 && f.rolling.v0 === 7 && f.rolling.omega0 === 0 &&
     f.rolling.mu === 0.25 && f.rolling.t === 0, 'exact stock-preset restoration');
+  if(offline) {
+    assert.equal(await setup.page.getByTestId('sf-rolling-undo').isDisabled(),true,'stock reselect clears standalone undo scope');
+    assert.equal(await setup.page.getByTestId('sf-rolling-redo').isDisabled(),true,'stock reselect clears standalone redo scope');
+  }
   return snapshot;
 }
 async function findSpokeSegment(page, frame) {
@@ -781,8 +798,14 @@ async function testCompactWebNavigation(setup) {
     return { status: 'HOLD_REUSED_EVIDENCE_NOT_COMPACT' };
   }
   const { page, canvas } = setup;
+  const initialBox=await canvas.boundingBox();
   await page.setViewportSize({ width: 1024, height: 768 });
-  const compact = await waitFrame(page, f => f.mechanics.width > 0 && f.mechanics.height > 0, '1024x768 responsive frame');
+  await page.waitForFunction(({id,oldWidth})=>{
+    const el=document.querySelector('[data-testid="'+id+'"]');
+    const size=el?.getBoundingClientRect();
+    const current=el?.dataset.measuredMechanics?JSON.parse(el.dataset.measuredMechanics):null;
+    return !!size&&!!current&&Math.abs(size.width-oldWidth)>20&&Math.abs(size.width-current.width)<2;
+  },{id:canvasId,oldWidth:initialBox.width});
   const compactEvidence = await viewportAndBounds(page, canvas, '1024x768 web');
   const direct = page.getByTestId('direct-scalar-slip-properties');
   await direct.waitFor({ state: 'visible' });
@@ -800,7 +823,10 @@ async function testCompactWebNavigation(setup) {
     '1024px local editor input must remain within browser viewport: ' + JSON.stringify(editorBox));
   await closeGroup(page, opened.trigger);
 
-  const beforePan = await readFrame(page);
+  const resetView = page.getByTestId('btn-reset-view');
+  await resetView.click();
+  const compact = await waitFrame(page,f=>f.mechanics.automatic===true,'measured automatic compact camera before interaction');
+  const beforePan = compact;
   const blankCandidates = [[.91,.88],[.36,.72],[.27,.65],[.50,.72],[.67,.64],[.24,.27],[.58,.28]];
   const blankTargets = await page.evaluate(({box,candidates,id})=>candidates.map(([u,v])=>{
     const x=box.x+box.width*u,y=box.y+box.height*v;
@@ -842,10 +868,11 @@ async function testCompactWebNavigation(setup) {
   close(afterWheel.mechanics.physics.t, beforeWheel.mechanics.physics.t, 1e-9,
     'viewport zoom must not change physical time');
 
-  const resetView = page.getByTestId('btn-reset-view');
   await resetView.click();
-  const reset = await waitFrame(page, f => Math.abs(f.mechanics.scale - compact.mechanics.scale) < 1e-4,
+  const reset = await waitFrame(page, f => f.mechanics.automatic===true&&Math.abs(f.mechanics.scale - compact.mechanics.scale) < 1e-4,
     'reset view after compact zoom');
+  close(reset.mechanics.offsetX,compact.mechanics.offsetX,1e-4,'web compact auto-fit restore x');
+  close(reset.mechanics.offsetY,compact.mechanics.offsetY,1e-4,'web compact auto-fit restore y');
   close(reset.mechanics.physics.t, compact.mechanics.physics.t, 1e-9,
     'reset view does not alter physical state');
 
