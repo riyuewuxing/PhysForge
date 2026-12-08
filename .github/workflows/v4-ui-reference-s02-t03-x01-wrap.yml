@@ -8,7 +8,7 @@ permissions:
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PF_UI_PRODUCT: 'f9cd0dd93e2d3c4421d116591a77f18fcfe7e951'
+  PF_UI_PRODUCT: 'ffc84abeeafbd1623c1c70884267b081a4207fb5'
 jobs:
   build:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -38,7 +38,7 @@ jobs:
           test "$(git rev-parse HEAD:apps/web/src/components/useReferenceFormulaFit.ts)" = 3c7486614d4746d8cdd069d9984a249912546c61
           git diff --name-only c378e3381e5d7cc355694cf72ebc1079c81c5af3 HEAD | tee /tmp/pf-stage-delta.txt
           test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-x01-live-offline\.mjs$|\.github/workflows/v4-ui-reference-s02-t03-x01-(live|wrap)\.yml$|simulations/exp-mechanics-error-lab/plugin\.ts$)' /tmp/pf-stage-delta.txt)"
-          test "$(git rev-parse HEAD:simulations/exp-mechanics-error-lab/plugin.ts)" = 0a4d9eff4b853781392c3e990136ec40494bbfa4
+          test "$(git rev-parse HEAD:simulations/exp-mechanics-error-lab/plugin.ts)" = 633c15aff8919bdfea4d87e42d3cd626352e3701
           test "$(git rev-parse HEAD:apps/web/src/stage/b5HandleCaption.ts)" = 5eb4fca0b71a2c0d97d695afb9d6ab4dec7d1fd5
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8ef005be8106c0999015dc56c68493892bc2fd41
           test "$(git rev-parse HEAD:apps/web/src/stage/presentationCamera.ts)" = 5d54a77bb11cc2d9a15f4d016e3d9233e946aa2d
@@ -124,7 +124,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          test "$(git rev-parse HEAD:simulations/exp-mechanics-error-lab/plugin.ts)" = 0a4d9eff4b853781392c3e990136ec40494bbfa4
+          test "$(git rev-parse HEAD:simulations/exp-mechanics-error-lab/plugin.ts)" = 633c15aff8919bdfea4d87e42d3cd626352e3701
           test "$(git rev-parse HEAD:simulations/stse-gravity-assist-rendezvous/plugin.ts)" = f5415788991637ef101358857e615a5dafa6f416
           test "$(git rev-parse HEAD:simulations/builder-custom-ode-lab/plugin.ts)" = d37a46ed79fb2eb50d9018de46604e6e484f4cd3
           test "$(git rev-parse HEAD:apps/web/src/components/useReferenceFormulaFit.ts)" = 3c7486614d4746d8cdd069d9984a249912546c61
