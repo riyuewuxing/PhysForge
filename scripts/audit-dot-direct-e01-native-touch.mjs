@@ -533,8 +533,8 @@ async function auditScenario(run, scenario, cdp) {
     const fromPage = mapWorld(canvasRect, view, scenario.from);
     const targetPage = mapWorld(canvasRect, view, scenario.to);
     row.expectedPagePoints = { from: fromPage, to: targetPage };
-    const cdpInfo = await cdp.send('Browser.getVersion');
-    row.cdpBrowser = { product: cdpInfo.product, protocolVersion: cdpInfo.protocolVersion };
+    row.cdpMethod = 'Input.dispatchTouchEvent';
+    row.cdpSessionAttached = true;
 
     // First touch is cancelled before movement. It must acquire capture and
     // release it through pointercancel without changing the model at t=0.
