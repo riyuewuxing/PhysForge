@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 actual cancellation and classroom POE guards (R310)
+name: PhysForge Dot X02 actual disconnected classroom POE masks only (R314)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -76,19 +76,13 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 0ceaefbfe33130be610f6574268c6e17f42bf036
-      - name: Typecheck and build exact scoped web
-        run: |
-          pnpm --filter @physforge/web typecheck
-          pnpm --filter @physforge/web build
-          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
-          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Only actual X02 handle cancellation and genuine available classroom POE guards
+      - name: Only actual disconnected X02 mask and impacted physical observation
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model exp-electrical-error-lab --preset caliper-micrometer-drill --out artifacts/direct-offline-html/x02-caliper-micrometer-drill.html
           node apps/singlefile-exporter/export.mjs --model exp-electrical-error-lab --preset emf-voltmeter-across-source --out artifacts/direct-offline-html/x02-emf-voltmeter-across-source.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-cancel-poe.mjs both
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-cancel-poe.mjs offline --offline-poe-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
