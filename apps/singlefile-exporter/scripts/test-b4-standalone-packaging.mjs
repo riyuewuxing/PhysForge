@@ -57,10 +57,10 @@ assert.ok(checked.includes('<pre id="pf-b4-standalone-han-ofl">'),
 const rowsMatch = /const rows=(\[[\s\S]*?\]);\nconst css=/.exec(checked);
 assert.ok(rowsMatch, 'the existing synchronous B4 WOFF2 unpacker contains its rows');
 const rows = JSON.parse(rowsMatch[1]);
-const hanRows = rows.filter(([prefix]) => prefix.includes('font-family:\\"PhysForge B4 Standalone Han\\"'));
+const hanRows = rows.filter(([prefix]) => prefix.includes('font-family:"PhysForge B4 Standalone Han"'));
 assert.equal(hanRows.length, 1, 'exactly one approved B4 standalone font is packed');
 const [prefix, encoded, byteLength, suffix] = hanRows[0];
-assert.ok(prefix.startsWith('@font-face{font-family:\\"PhysForge B4 Standalone Han\\";src:url(data:font/woff2;base64,'));
+assert.ok(prefix.startsWith('@font-face{font-family:"PhysForge B4 Standalone Han";src:url(data:font/woff2;base64,'));
 assert.ok(suffix.endsWith(') format("woff2");font-style:normal;font-weight:400;font-display:swap}'));
 const recoveredFont = decode85(encoded, byteLength);
 assert.deepEqual(recoveredFont, font, 'the packed WOFF2 recovers byte-for-byte');
