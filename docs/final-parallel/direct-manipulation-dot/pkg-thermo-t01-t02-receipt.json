@@ -13,18 +13,19 @@
     "T01: stabilize cylinder diagram scale against the editable pin volume so geometric inverse mapping stays fixed during a drag.",
     "T02: prevent the Carnot high-temperature handle from crossing into T_H <= T_C; retain a recovery path from the explicit invalid preset.",
     "T02: gate MD initial-speed control to t=0 and to the visible mainView layer; no canvas controls for computed rectangular-cycle vertices or discrete pump stages.",
-    "T01/T02: add object-local scalar group metadata against SDK contract 350a54051bb09930de707f2675aa8d64e0f61723; geometry handles are not duplicated, Carnot T_C is withheld from the static group because its upper bound depends on T_H."
+    "T01/T02: add object-local scalar group metadata against SDK contract 350a54051bb09930de707f2675aa8d64e0f61723; geometry handles are not duplicated, Carnot T_C is withheld from the static group because its upper bound depends on T_H.",
+    "T01/T02: finite-input guards for all four handle callbacks; physical oracle assertions added for initial cylinder transition, tilt equilibrium, MD speed-square scaling, and Carnot recovery."
   ],
   "tests_added": [
     {
       "path": "simulations/thermo-piston-gas-laws/directManipulation.test.ts",
       "status": "NOT_RUN",
-      "reason": "NOT_RUN here: read-only subagent environment; these now also require composing the shared SDK contract commit 350a54051bb09930de707f2675aa8d64e0f61723 before the parent runs the exact scoped public validation."
+      "reason": "NOT_RUN here: read-only subagent environment; tests require composing the shared SDK contract commit 350a54051bb09930de707f2675aa8d64e0f61723 before the parent runs exact scoped public validation."
     },
     {
       "path": "simulations/thermo-cycles-kinetic-md/directManipulation.test.ts",
       "status": "NOT_RUN",
-      "reason": "NOT_RUN here: read-only subagent environment; these now also require composing the shared SDK contract commit 350a54051bb09930de707f2675aa8d64e0f61723 before the parent runs the exact scoped public validation."
+      "reason": "NOT_RUN here: read-only subagent environment; tests require composing the shared SDK contract commit 350a54051bb09930de707f2675aa8d64e0f61723 before the parent runs exact scoped public validation."
     }
   ],
   "browser_mouse_touch": "NOT_RUN",
@@ -32,6 +33,7 @@
   "formal_qualification": "UNCHANGED",
   "notes": [
     "Shared object-local scalar API and cross-model integration remain with the root; scalar candidates are recorded in pkg-thermo-t01-t02.md.",
-    "No physical hardware touch behavior, screenshot, offline HTML interaction, or L3 acceptance is claimed."
+    "No physical hardware touch behavior, screenshot, offline HTML interaction, or L3 acceptance is claimed.",
+    "Static timing is documented from the host static-model classification and engine reset semantics. Real browser drag oracles are specified in pkg-thermo-t01-t02.md but remain NOT_RUN."
   ]
 }

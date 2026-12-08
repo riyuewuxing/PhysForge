@@ -48,6 +48,9 @@ describe('T02 direct input handles', () => {
     expect(handle.requiredLayer).toBe('mainView');
     expect(handle.position.x).toBe(MD_SPEED_RAIL.x);
     expect(handle.onDrag({ x: MD_SPEED_RAIL.x, y: MD_SPEED_RAIL.y1 }).mdSpeedScale).toBe(2);
+    expect(handle.onDrag({ x: Number.NaN, y: Number.NaN }).mdSpeedScale).toBe(1);
+    const doubled = createInitialState({ ...params, mdSpeedScale: 2 });
+    expect(doubled.kineticEnergy / initial.kineticEnergy).toBeCloseTo(4, 12);
     const running = stepThermoCycleMd(initial, params, .001).nextState;
     expect(running.t).toBeGreaterThan(0);
     expect(thermoCyclesKineticMdPlugin.getControlHandles!(running, params)).toEqual([]);
@@ -60,6 +63,7 @@ describe('T02 direct input handles', () => {
     const validHandle = thermoCyclesKineticMdPlugin.getControlHandles!(validState, valid).find(h => h.id === 'carnot-t-hot')!;
     const lowestRail = validHandle.onDrag({ x: CARNOT_T_RAIL.x0, y: CARNOT_T_RAIL.y });
     expect(lowestRail.tHotK).toBe(500);
+    expect(validHandle.onDrag({ x: Number.NaN, y: Number.NaN }).tHotK).toBe(600);
     expect(Number(lowestRail.tHotK)).toBeGreaterThan(valid.tColdK);
     expect(createInitialState({ ...valid, tHotK: Number(lowestRail.tHotK) }).cycle.valid).toBe(true);
 
@@ -68,6 +72,10 @@ describe('T02 direct input handles', () => {
     const crossedHandle = thermoCyclesKineticMdPlugin.getControlHandles!(createInitialState(crossed), crossed).find(h => h.id === 'carnot-t-hot')!;
     const recover = crossedHandle.onDrag({ x: INVALID_T_AXIS.x0, y: INVALID_T_AXIS.yHot });
     expect(recover.tHotK).toBe(500);
-    expect(createInitialState({ ...crossed, tHotK: Number(recover.tHotK) }).cycle.valid).toBe(true);
+    expect(crossedHandle.onDrag({ x: Number.POSITIVE_INFINITY, y: Number.NaN }).tHotK).toBe(400);
+    const recovered = createInitialState({ ...crossed, tHotK: Number(recover.tHotK) });
+    expect(recovered.cycle.valid).toBe(true);
+    expect(recovered.cycle.carnotEfficiency).toBeCloseTo(1 - 450 / 500, 12);
+    expect(stepThermoCycleMd(recovered, { ...crossed, tHotK: 500 }, 1).nextState.t).toBe(0);
   });
 });

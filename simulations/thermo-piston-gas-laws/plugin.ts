@@ -145,6 +145,7 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
         position:{x:-.65,y},handleKind:'point',requiredLayer:'apparatus',
         hitSegment:{from:{x:-.77,y},to:{x:-.53,y}},
         onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {pinVolumeL:p.pinVolumeL};
           const requested=(wp.y-cylinder.bottom)/scale;
           return {pinVolumeL:Math.round(Math.max(3,Math.min(10,requested))/0.5)*0.5};
         }
@@ -161,6 +162,7 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
         position:tube.open,origin:center,handleKind:'angle',requiredLayer:'apparatus',
         hitSegment:{from:tube.closed,to:tube.open},
         onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {tubeTiltDeg:p.tubeTiltDeg};
           const dx=wp.x-center.x,dy=wp.y-center.y;
           if(Math.hypot(dx,dy)<1e-9)return {tubeTiltDeg:p.tubeTiltDeg};
           const angle=Math.atan2(dy,dx)*180/Math.PI;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { thermoPistonGasLawsPlugin } from './plugin.js';
-import { createInitialState, stepThermoGasLaws, type ThermoGasParams } from './engine.js';
+import { checkInvariants, createInitialState, stepThermoGasLaws, type ThermoGasParams } from './engine.js';
 import { makeThermoApparatus } from './sceneGeometry.js';
 
 const resolve = (overrides: Partial<ThermoGasParams>) =>
@@ -33,11 +33,21 @@ describe('T01 direct physical input handles', () => {
     expect(changedHandle.onDrag({ x: changedHandle.position.x, y: requestedY }).pinVolumeL).toBe(9);
     expect(handle.onDrag({ x: 0, y: -100 }).pinVolumeL).toBe(3);
     expect(handle.onDrag({ x: 0, y: 100 }).pinVolumeL).toBe(10);
+    expect(handle.onDrag({ x: Number.NaN, y: Number.NaN }).pinVolumeL).toBe(5);
+
+    const lowStop = resolve({ ...base, pinVolumeL: 3 });
+    const floating = createInitialState(lowStop);
+    expect(floating.mode).toBe('floating');
+    expect(floating.pressurePa).toBeCloseTo(120925, 6);
+    expect(floating.volumeM3).toBeCloseTo(0.004469217036840691, 12);
+    expect(checkInvariants(floating, floating, lowStop).every(report => report.passed)).toBe(true);
   });
 
   it('drags the actual mercury-tube axis to angle but never exposes the derived liquid interface', () => {
     const params = resolve({ mode: 'mercury-tube-tilt', tubeTiltDeg: -60, tubeLengthCm: 62, mercuryCm: 22, pistonAreaCm2: 10, targetTempK: 300 });
     const state = createInitialState(params);
+    expect(state.t).toBe(0);
+    expect(stepThermoGasLaws(state, params, 1).nextState.t).toBe(0);
     const handle = thermoPistonGasLawsPlugin.getControlHandles!(state, params).find(h => h.id === 'tube-tilt')!;
     const tube = makeThermoApparatus(state, params).tube!;
     expect(handle.position).toEqual(tube.open);
@@ -52,6 +62,12 @@ describe('T01 direct physical input handles', () => {
     expect(drag(-90)).toBe(-90);
     expect(drag(120)).toBe(90);
     expect(handle.onDrag(center).tubeTiltDeg).toBe(-60);
+    expect(handle.onDrag({ x: Number.POSITIVE_INFINITY, y: Number.NaN }).tubeTiltDeg).toBe(-60);
+
+    const changedParams = resolve({ ...params, tubeTiltDeg: 30 });
+    const changedState = createInitialState(changedParams);
+    expect(changedState.mercuryColumnCm).toBeGreaterThan(0);
+    expect(checkInvariants(changedState, changedState, changedParams).every(report => report.passed)).toBe(true);
   });
 
   it('exposes only mode-local scalar inputs and does not duplicate physical handles', () => {

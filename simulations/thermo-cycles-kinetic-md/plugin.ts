@@ -136,7 +136,10 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
         id:'md-speed-scale',label:'初始速率倍率 '+p.mdSpeedScale.toFixed(2)+'×',
         position:{x:MD_SPEED_RAIL.x,y:mdSpeedRailY(p.mdSpeedScale)},
         handleKind:'point',color:'#fbbf24',requiredLayer:'mainView',
-        onDrag:wp=>({mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y-MD_SPEED_RAIL.y0)/(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0)*1.5)*4)/4))})
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {mdSpeedScale:p.mdSpeedScale};
+          return {mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y-MD_SPEED_RAIL.y0)/(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0)*1.5)*4)/4))};
+        }
       }];
     }
     if(p.mode==='cycle-carnot'){
@@ -146,6 +149,7 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
         position:s.cycle.valid?{x:carnotRailX(p.tHotK),y:CARNOT_T_RAIL.y}:{x:invalidTemperatureX(p.tHotK),y:INVALID_T_AXIS.yHot},
         handleKind:'point',color:'#fb7185',requiredLayer:'mainView',
         onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {tHotK:p.tHotK};
           const requested=s.cycle.valid
             ?400+(wp.x-CARNOT_T_RAIL.x0)/(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0)*500
             :(wp.x-INVALID_T_AXIS.x0)/INVALID_T_AXIS.width*INVALID_T_AXIS.maxK;
