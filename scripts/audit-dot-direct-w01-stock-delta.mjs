@@ -8,7 +8,7 @@ import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
 const runMode = process.argv[2] || 'both';
 if (!['web', 'offline', 'both'].includes(runMode)) {
-  throw new Error('Usage: node scripts/audit-dot-direct-w01-stock-delta.mjs [web|offline|both]');
+  throw new Error('Usage: node scripts/audit-dot-direct-w01-stock-delta.mjs [web|offline|both] [preset-id]');
 }
 const MODEL = 'wave-vibration-coupling';
 const BASE_SHA = 'fe81d89ae721e57f5547e4c9c1c35bf745d4dbab';
@@ -23,6 +23,11 @@ const scenarios = [
   { preset:'causal-wavefront-left', mode:'transverse' },
   { preset:'interference-causal-two-arrivals', mode:'interference' }
 ];
+const scenarioFilter=process.argv[3]||process.env.PF_W01_STOCK_AUDIT_PRESET||null;
+if(scenarioFilter&&!scenarios.some(s=>s.preset===scenarioFilter)) {
+  throw new Error('Unknown scoped W01 preset filter: '+scenarioFilter);
+}
+const activeScenarios=scenarioFilter?scenarios.filter(s=>s.preset===scenarioFilter):scenarios;
 const report = {
   task:'W01 missing benign stock direct evidence only; four named presets, web/file; no other W01/Doppler/Mach or apparatus cases.',
   model:MODEL,
@@ -30,7 +35,8 @@ const report = {
   candidateSource:process.env.GITHUB_SHA || null,
   startedAt:new Date().toISOString(),
   runMode,
-  scopedPresets:scenarios.map(s=>s.preset),
+  scenarioFilter,
+  scopedPresets:activeScenarios.map(s=>s.preset),
   rows:[],
   screenshots:[],
   errors:[],
@@ -405,6 +411,17 @@ async function runCausalLeft(page,offline,row) {
   row.playbackSamples=[...pre.history,...post.history];
   await capture(page,offline?'file':'web',row.preset,'left-post-arrival',row);
 }
+async function selectQuarterPlaybackRate(page,row) {
+  const control=page.locator('select[aria-label="播放倍速"]:visible');
+  await control.waitFor({state:'visible'});
+  const options=await control.locator('option').evaluateAll(items=>items.map(item=>Number(item.value)));
+  assert.ok(options.includes(.25),'visible native playback-speed control must offer the actual 0.25x option');
+  const from=Number(await control.inputValue());
+  await control.selectOption('0.25');
+  const selected=Number(await control.inputValue());
+  assert.equal(selected,.25,'the visible app playback selector must actually hold 0.25x');
+  row.playbackRateChange={control:'select[aria-label="播放倍速"]:visible',from,to:selected,availableOptions:options,appliedAtSimulationTimeSeconds:(await read(page,false)).rendered.t,scope:'web second-arrival delta only'};
+}
 async function runCausalInterference(page,offline,row) {
   let state=await read(page,offline),p=state.rendered;
   assert.equal(p.mode,'interference');assert.equal(p.causalFront,true);
@@ -431,6 +448,7 @@ async function runCausalInterference(page,offline,row) {
   assertHistoryMatches(state,'causal interference first arrival');
   await capture(page,offline?'file':'web',row.preset,'one-arrival',row);
 
+  if(!offline)await selectQuarterPlaybackRate(page,row);
   const both=await advanceTo(page,offline,1.0,row,'causal-two-second-arrival');state=both.state;p=state.rendered;
   const expectedBoth=expectedInterference(p,p.t);
   recordTrace(row,'causal-two-both-arrivals-oracle',state,expectedBoth,{targetTimeSeconds:1.0});
@@ -488,11 +506,11 @@ async function main() {
   const browser=await launchBrowser();let site=null;
   try {
     if(runMode==='web'||runMode==='both')site=await startDistServer();
-    for(const scenario of scenarios) {
+    for(const scenario of activeScenarios) {
       if(runMode==='web'||runMode==='both')await runScenario(browser,site,false,scenario);
       if(runMode==='offline'||runMode==='both')await runScenario(browser,null,true,scenario);
     }
-    report.status=report.rows.length===scenarios.length*(runMode==='both'?2:1)&&report.rows.every(r=>r.status==='PASS_SCOPED')?'PASS_SCOPED':'HOLD';
+    report.status=report.rows.length===activeScenarios.length*(runMode==='both'?2:1)&&report.rows.every(r=>r.status==='PASS_SCOPED')?'PASS_SCOPED':'HOLD';
     report.finishedAt=new Date().toISOString();
     console.log(JSON.stringify({status:report.status,rows:report.rows.map(r=>({host:r.host,preset:r.preset,status:r.status})),errors:report.errors},null,2));
   } finally {
