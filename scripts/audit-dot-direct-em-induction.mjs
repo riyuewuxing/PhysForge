@@ -36,6 +36,7 @@ if (runMode === 'both') {
   fs.mkdirSync('artifacts/dot-direct-em-induction', { recursive: true });
   fs.writeFileSync('artifacts/dot-direct-em-induction/summary.json', JSON.stringify(summary, null, 2));
   console.log('E04/E05 WEB + FILE PARITY: PASS');
+  process.exit(0);
 }
 const offline = runMode === 'offline';
 const out = 'artifacts/dot-direct-em-induction-' + (offline ? 'offline' : 'web');
