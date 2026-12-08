@@ -338,7 +338,8 @@ try{
     rows.push(await successfulGeometry(browser,file,origin,exported,host));
     rows.push(await hiddenLayerGate(browser,file,origin,exported,host));
     rows.push(await postT0Gate(browser,file,origin,exported,host));
-    const errors=rows.flatMap(x=>x.errors);
+    const unexpectedNetwork=rows.flatMap(x=>x.network);
+    const errors=[...rows.flatMap(x=>x.errors),...unexpectedNetwork.map(url=>'unexpected external network request '+url)];
     const phaseNames=['geometry','hiddenLayer','timeGate'];
     const phases=Object.fromEntries(phaseNames.map(name=>[name,rows.find(x=>x.phases[name])?.phases[name]??{result:'MISSING'}]));
     const status=phaseNames.every(name=>phases[name].result==='PASS')&&errors.length===0?'PASS_SCOPED_NATIVE_GEOMETRY_GATES':'RED';
