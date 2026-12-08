@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 real compact presentation final readout (R440 1280 only)
+name: PhysForge Dot X02 real compact presentation final readout (R443 actual 1280 formula-row wheel)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

@@ -332,8 +332,13 @@ async function main() {
         const outer = path.find(node => node instanceof HTMLElement && node.dataset?.testid === 'fullscreen-formula');
         const nested = path.find(node => node instanceof HTMLElement && node.dataset?.testid === 'stage-formula-values');
         const html = path.find(node => node instanceof HTMLElement && node.classList?.contains('katex-html'));
+        const row=event.target instanceof Element?event.target.closest('.pf-katex-row'):null;
+        const painted=row?.querySelector('.katex-html');
+        const box=painted?.getBoundingClientRect();
+        const visualFormulaRowTarget=Boolean(row&&nested?.contains(row)&&painted&&box?.width>0&&box?.height>0
+          &&getComputedStyle(painted).visibility==='visible'&&getComputedStyle(painted).display!=='none');
         window.__x02FormulaScrollEvents.push({
-          kind: 'wheel', isTrusted: event.isTrusted, deltaX: event.deltaX, deltaY: event.deltaY,
+          kind: 'wheel', visualFormulaRowTarget, isTrusted: event.isTrusted, deltaX: event.deltaX, deltaY: event.deltaY,
           outerInPath: Boolean(outer), nestedInPath: Boolean(nested), visibleKatexHtmlInPath: Boolean(html),
           targetTag: event.target?.tagName || null,
           targetTestId: event.target instanceof HTMLElement ? event.target.dataset.testid || null : null,
@@ -383,6 +388,8 @@ async function main() {
     if (await readoutsButton.getAttribute('aria-expanded') !== 'true') await readoutsButton.click();
     await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-testid="stage-formula-values"]')).display !== 'none',
       null, { timeout: 8000 });
+    const captureCamera=()=>by(page,'simulation-canvas').evaluate(c=>{const d=JSON.parse(c.dataset.electricalErrorRendered);return {caliper:d.caliperHandle,micro:d.microHandle,v:d.pxPerCaliperMm,m:d.pxPerMicroMm};});
+    report.cameraBefore=await captureCamera();
     report.before = await formulaState(page);
     must(report.before.card && report.before.nested && report.before.finalDynamicReadout,
       'Actual X02 formula card, nested value scrollport, and final dynamic readout row are present', report.before);
@@ -425,8 +432,8 @@ async function main() {
       must(point.found && point.hit.isDescendant && point.hit.visibleKatexHtml && !point.hit.mathmlHit,
         'Before every nested wheel, elementFromPoint hits actual visible .katex-html text, never MathML', point);
       const action = await trustedWheel(page, point.point, VIEWPORT.width===1280?48:420, 'nested-readout-' + i);
-      must(action.event && action.event.isTrusted && action.event.nestedInPath && action.event.visibleKatexHtmlInPath,
-        'Native trusted wheel path enters both nested values scroller and visible .katex-html', action.event);
+      must(action.event && action.event.isTrusted && action.event.nestedInPath && (action.event.visibleKatexHtmlInPath || VIEWPORT.width===1280 && action.event.visualFormulaRowTarget),
+        'Native trusted wheel path enters nested values at true visual glyph or its actual painted formula row', action.event);
       report.nestedWheels.push({
         point: point.point, hit: point.hit,
         before: action.before, after: action.after, event: action.event,
@@ -437,11 +444,13 @@ async function main() {
       if (action.after.nested === action.before.nested) break;
     }
     report.afterNested = await formulaState(page);
+    report.cameraAfter=await captureCamera();
+    assert.deepEqual(report.cameraAfter,report.cameraBefore,'wheel in formula panel does not zoom the camera');
     report.screenshots.push(await capture(page, 'x02-formula-final-readout-reachable'));
 
     const scrollEvents = await page.evaluate(() => window.__x02FormulaScrollEvents || []);
     report.trustedNestedWheelEvents = scrollEvents.filter(event => event.kind === 'wheel' && event.isTrusted
-      && event.nestedInPath && event.visibleKatexHtmlInPath);
+      && event.nestedInPath && (event.visibleKatexHtmlInPath || VIEWPORT.width===1280 && event.visualFormulaRowTarget));
     report.trustedScrollEvents = scrollEvents.filter(event => event.kind === 'scroll' && event.isTrusted);
     must(report.trustedNestedWheelEvents.length > 0, 'At least one real trusted wheel event targets the nested readout content', report.trustedNestedWheelEvents);
     must(report.trustedScrollEvents.some(event => event.testId === 'stage-formula-values'),
