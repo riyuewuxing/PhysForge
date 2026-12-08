@@ -47,7 +47,7 @@ async function waitRendered(page, canvasId, predicate) {
     const e = document.querySelector('[data-testid="' + id + '"]');
     if (!e?.dataset.chaseRendered) return false;
     const q = JSON.parse(e.dataset.chaseRendered);
-    return code === 'ready' ? q.mode === 'brake-collision-avoid' && Number.isFinite(q.t) : q.t > 0;
+    return code === 'ready' ? Number.isFinite(q.t) : q.t > 0;
   }, { id: canvasId, code: predicate }, { timeout: 20000 });
 }
 function screenshot(page, canvasId, name, report) {
