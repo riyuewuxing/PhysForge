@@ -171,7 +171,7 @@ const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='selec
 const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
 const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
 const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
-const initialApparatusDrag=verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice;
+const initialApparatusDrag=verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 const rollingSlice=targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
 const relativitySlice=targetPlugin.paramSchema.some(f=>f.key==='lorentzBeta')&&targetPlugin.paramSchema.some(f=>f.key==='waveMomentumK0')&&targetPlugin.paramSchema.some(f=>f.key==='potentialShape');
@@ -478,7 +478,7 @@ export const SingleFileApp: React.FC = () => {
         const q=viewportRef.current;capacitorFitKey.current=JSON.stringify([p,q.width,q.height,q.scale,q.offsetX,q.offsetY]);
       }
     }
-    if(acSlice&&drawState!==null){
+    if(acSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as AcSlicePlugin,v=viewportRef.current,pp=pm as AcScopeParams,ss=drawState as AcScopeState;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.acScopeBoundsFit(ss,pp,v,safe)){const next=model.fitAcScopeViewport(ss,pp,v,safe);if(next)viewportRef.current=next;}
@@ -493,7 +493,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.eddyBoundsFit(ss,pp,v,safe)){const next=model.fitEddyViewport(ss,pp,v,safe);if(next)viewportRef.current=next;}
     }
-    if(generatorSlice&&drawState!==null){
+    if(generatorSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as GeneratorSlicePlugin,v=viewportRef.current,pp=pm as AcGeneratorParams;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.generatorBoundsFit(pp,v,safe)){const next=model.fitGeneratorViewport(pp,v,safe);if(next)viewportRef.current=next;}

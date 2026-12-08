@@ -1,0 +1,3 @@
+# R32 retained offline piston negative
+
+Run [48020727735](https://github.com/riyuewuxing/PhysForge/actions/runs/48020727735), source `230cff511f4533db58037229c9253bf0495e1c54`, [artifact 16148538615](https://github.com/riyuewuxing/PhysForge/actions/runs/48020727735/artifacts/16148538615), ZIP SHA-256 `7e9da1bc46640501bed18de427d08dc428b2d14eb8d413850b317892bd3ba38b` and CRC checked. Exact standalone cylinder stop still timed out waiting for a genuine pointer hover after proving the mapped location belonged to the canvas. Preserve the red; no threshold weakening and no new credit for T01 offline. The earlier independent T01 *web* proof remains. Continue independent E03/E07 package in R33 while diagnosing this restricted gap.
