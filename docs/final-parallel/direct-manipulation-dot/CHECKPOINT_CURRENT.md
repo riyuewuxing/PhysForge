@@ -38,3 +38,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R112 authoritative latest checkpoint
 
 [R108 verified E04 capacitor](RECEIPT_R108_R112.md), [R105 E01 touch](RECEIPT_R105_R107.md), [R107 B2 touch and remaining R110 delta](RECEIPT_R107_R110.md). Inventory: 42/42 represented; 90/256 web; 87/256 file and both; 1/42 narrowly strict C01 engineering candidate; six explicit holds. This supersedes earlier snapshot counts. R109/R110/R111 in-flight scopes are not counted before independent raw review.
+
+## R114 authoritative current checkpoint
+
+[R109/R111 independently reviewed results](RECEIPT_R109_R111_R114.md): 42/42 represented, 95/256 web and 92/256 file and both, C01 only full direct-specialty candidate, six explicit scope holds. Prior verified [R109/R110 native and B3 views](RECEIPT_R109_R110_R113.md) remain valid. W01 R113 and E01 R114 raw scoped evidence pending; no thermal/pendulum full candidate before missing modality gates.
