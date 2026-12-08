@@ -17,6 +17,18 @@ assert.deepEqual(presentModelDirs, [...allowedModels].sort(), 'the runtime check
 const catalogPath = path.join(simulationsRoot, 'catalog.ts');
 const registryPath = path.join(simulationsRoot, 'registry.ts');
 assert.ok(fs.existsSync(catalogPath) && fs.existsSync(registryPath), 'central catalog and registry sources are required');
+const exporterPath = path.resolve('apps/singlefile-exporter/export.mjs');
+const exporterSource = fs.readFileSync(exporterPath, 'utf8');
+const viteImport = "import { build } from 'vite';";
+const pluginImport = "import { createX01X02ImportStubPlugin } from '../../scripts/codex-x01-x02-module-stubs.mjs';";
+const pluginList = "plugins: [\n      ...(pluginDirName === \"mech-free-sandbox\" ? [b4CompressionPlugin()] : []),";
+assert.equal(exporterSource.split(viteImport).length - 1, 1, 'expected one Vite import in the single-file exporter');
+assert.ok(exporterSource.includes(pluginList), 'expected the single-file exporter build plugin list');
+assert.ok(!exporterSource.includes('createX01X02ImportStubPlugin'), 'single-file runner shim must not already be applied');
+const patchedExporter = exporterSource
+  .replace(viteImport, `${viteImport}\n${pluginImport}`)
+  .replace(pluginList, `plugins: [\n      createX01X02ImportStubPlugin(),\n      ...(pluginDirName === \"mech-free-sandbox\" ? [b4CompressionPlugin()] : []),`);
+fs.writeFileSync(exporterPath, patchedExporter, 'utf8');
 
 const catalog = `import type { ParamRecord, SimulationMeta, SimulationPlugin } from '@physforge/sim-sdk';
 
@@ -117,6 +129,11 @@ const report = {
     sha256: sha256(fs.readFileSync('scripts/vite-codex-x01-x02.config.mjs'))
   },
   webRuntimeMode: 'The public-runner Vite config stubs unrelated shared-store and 3D model imports; the real PhysForge web route and X01/X02 UI source stay intact.',
+  standaloneRuntimeMode: 'A runner-only Vite resolver stubs unrelated shared model imports for the existing SingleFileApp export code; the X01/X02 plugin and standalone UI source stay intact.',
+  exporterRunnerShim: {
+    path: 'apps/singlefile-exporter/export.mjs',
+    sha256: sha256(fs.readFileSync(exporterPath))
+  },
   runtimeFiles
 };
 fs.mkdirSync('artifacts/premerge', { recursive: true });

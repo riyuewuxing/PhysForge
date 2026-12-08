@@ -8,6 +8,7 @@ on:
       - 'scripts/audit-codex-luna-x01-x02.mjs'
       - 'scripts/prepare-codex-x01-x02-fixture.mjs'
       - 'scripts/vite-codex-x01-x02.config.mjs'
+      - 'scripts/codex-x01-x02-module-stubs.mjs'
       - 'simulations/exp-mechanics-error-lab/**'
       - 'simulations/exp-electrical-error-lab/**'
 
@@ -58,7 +59,7 @@ jobs:
       - name: Restrict runtime registry and catalog to X01 and X02
         run: |
           node scripts/prepare-codex-x01-x02-fixture.mjs
-          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          test "$(git diff --name-only | paste -sd , -)" = "apps/singlefile-exporter/export.mjs,simulations/catalog.ts,simulations/registry.ts"
           git diff --check
       - name: Build exact PhysForge web entry point
         run: |
