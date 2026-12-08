@@ -183,8 +183,8 @@ const deviceScope=targetPlugin.paramSchema.some(f=>f.key==='device'&&f.kind==='s
 const mirrorScope=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='magnetic-mirror')&&f.options.some(o=>o.value==='tokamak'));
 const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
 const initialApparatusDrag=inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
-// E01 shares camera-only native gesture handling with the existing C01 offline slice.
-const nativeCameraGestures=rollingSlice||electroSlice;
+// E01 and B2 opt in to the existing standalone camera-only gesture path.
+const nativeCameraGestures=rollingSlice||electroSlice||circuitSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Limit standalone induction gestures to the supported horizontal, passive-guide classroom setups.
 const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery')&&p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0)&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
@@ -1229,7 +1229,7 @@ export const SingleFileApp: React.FC = () => {
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&(!inductionScope||directPhaseAllowed(params))?'touch-none':''}`}
               onDoubleClick={e=>{
-                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||(electroSlice&&rollingViewGesture.current))return;
+                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||((electroSlice||circuitSlice)&&rollingViewGesture.current))return;
                 const v=viewportRef.current;rollingManualView.current=false;
                 viewportRef.current={...v,...resolveSliceCamera(latestRef.current.params,v.width,v.height)};
                 drawCanvas();e.preventDefault();
@@ -1415,7 +1415,7 @@ export const SingleFileApp: React.FC = () => {
                 type="button"
                 onClick={() => {
                   clearRollingHistory();
-                  if(electroSlice)rollingManualView.current=false;
+                  if(electroSlice||circuitSlice)rollingManualView.current=false;
                   setActivePresetId(preset.id);
                   setParams(resolvePluginParams(targetPlugin.paramSchema, preset.params));
                   if (preset.visibleLayers?.length) setActiveLayers([...preset.visibleLayers]);

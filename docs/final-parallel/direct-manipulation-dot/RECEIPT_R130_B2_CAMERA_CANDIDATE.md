@@ -1,0 +1,3 @@
+# R130 B2 offline camera opt-in candidate
+
+Only explicitly enables existing native standalone pan/cursor zoom/two-contact pinch/double-click camera reset for the B2 classroom circuit slice, preserving visible resistance handles and POE/active drag guards. B2 exact full native control roles already proven in R107/R110/R117/R127 with physical KCL/charge. These gestures operate only on the view; a stock preset resets its expected framing, and circuit solver and data model remain unchanged. No generic CSS/UI or formal V4 ledger change. Pending actual both-host anchored camera and post-transform resistance inverse proof.
