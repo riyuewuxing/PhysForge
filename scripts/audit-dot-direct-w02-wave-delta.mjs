@@ -79,10 +79,10 @@ const read=async(page,file)=>by(page,cid(file)).evaluate(el=>({
  buffer:[el.width,el.height]
 }));
 const paramsOf=r=>Object.fromEntries(PARAMS.filter(k=>r[k]!==undefined).map(k=>[k,r[k]]));
-function assertT0(r,label){
+function assertT0(r,label,n=1.75){
  assert.ok(r,label+' actual rendered sample exists');
  assert.equal(r.mode,'refraction-prism',label+' actual selected physical mode');
- close(r.refractiveIndexN,1.75,1e-9,label+' starts at exact stock value');
+ close(r.refractiveIndexN,n,1e-9,label+' starts at the exact expected index');
  close(r.waveSpeed,1,1e-9,label+' stock reference speed');
  close(r.wavelengthCells,11,0,label+' stock source wavelength cells');
  close(r.amplitude,1,1e-9,label+' stock source amplitude');
@@ -189,7 +189,7 @@ async function runWebCamera(page){
  }
  assert.ok(point,'found an unobscured actual canvas point outside direct handles');
  const before=await read(page,false),r0=before.rendered,v0=before.view;
- assertT0(r0,'Web camera precondition');
+ assertT0(r0,'Web camera after actual local edit',1.8);
  await installCameraTrace(page);
  await page.mouse.move(point.x,point.y);
  await page.waitForTimeout(60);
@@ -278,7 +278,12 @@ async function runHost(browser,host,origin,exported){
    transmittedSpeed:edited.rendered.transmittedSpeed,transmittedWavelength:edited.rendered.transmittedWavelength,
    frequency:edited.rendered.frequency,geometry:edited.rendered.geometry};
   row.inputScreenshot=await capture(page,file,'w02-refraction-n18-'+(file?'file':'web')+'-after-input');
-  if(!file)row.camera=await runWebCamera(page);
+  if(!file){
+   try{row.camera=await runWebCamera(page);}
+   catch(error){row.camera={status:'HOLD_WEB_CAMERA',error:String(error?.stack||error),
+    trace:await page.evaluate(()=>window.__w02WaveCameraTrace||null)};}
+   report.camera.web=row.camera;
+  }
   const play=await playButton(page,file);
   assert.equal(await play.isDisabled(),false,row.host+' actual FDTD Play control is enabled');
   await play.click();
@@ -361,8 +366,9 @@ try{
  }
  const expected=(includeWeb?1:0)+(includeFile?1:0);
  const passed=report.hosts.filter(x=>x.status==='PASS_SCOPED_N18_TRUE_FDTD_FINITE_RECEIVER').length;
- report.overall=report.hosts.length===expected&&passed===expected?'PASS_SCOPED_N18_TRUE_FDTD_WEB_FILE':'HOLD';
- if(report.overall.startsWith('PASS')&&report.camera.web.status==='PASS_WEB_NATIVE_BACKGROUND_PAN_AND_WHEEL_ZOOM'&&!fileCameraEnabled)
+ const cameraPassed=!includeWeb||report.camera.web.status==='PASS_WEB_NATIVE_BACKGROUND_PAN_AND_WHEEL_ZOOM';
+ report.overall=report.hosts.length===expected&&passed===expected&&cameraPassed?(SCOPE==='web'?'PASS_SCOPED_N18_TRUE_FDTD_WEB_ONLY':SCOPE==='file'?'PASS_SCOPED_N18_TRUE_FDTD_FILE_ONLY':'PASS_SCOPED_N18_TRUE_FDTD_WEB_FILE'):'HOLD';
+ if(SCOPE==='all'&&report.overall.startsWith('PASS')&&report.camera.web.status==='PASS_WEB_NATIVE_BACKGROUND_PAN_AND_WHEEL_ZOOM'&&!fileCameraEnabled)
   report.overall='PASS_SCOPED_N18_TRUE_FDTD_WEB_FILE_WITH_FILE_CAMERA_OPEN_GATE';
 }catch(error){report.overall='HOLD';report.errors.push(String(error?.stack||error));}
 finally{

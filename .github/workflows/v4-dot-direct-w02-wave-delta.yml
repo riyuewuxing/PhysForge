@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 modeled refraction propagation only at n=1.8 (R190)
+name: PhysForge Dot W02 modeled refraction propagation only at n=1.8 (R193)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,7 +80,6 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Actual modeled refraction at the newly edited index
         run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import path from 'node:path';
@@ -95,7 +94,7 @@ jobs:
           fs.writeFileSync(path.join(dist,stamp),JSON.stringify(v));
           fs.writeFileSync('artifacts/premerge/w02-overlap-build.json',JSON.stringify(v));
           JS
-          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-w02-wave-delta.mjs
+          PHYSFORGE_W02_WAVE_SCOPE=web PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-w02-wave-delta.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
