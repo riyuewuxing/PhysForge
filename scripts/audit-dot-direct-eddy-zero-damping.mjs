@@ -68,14 +68,14 @@ async function readFrame(page,canvasId){
   return page.getByTestId(canvasId).evaluate(el=>JSON.parse(el.dataset.eddyRendered||'null'));
 }
 async function waitFrame(page,canvasId,condition,label){
-  await page.waitForFunction(({id,test})=>{
-    const node=document.querySelector('[data-testid="'+id+'"]');
-    const frame=JSON.parse(node?.dataset.eddyRendered||'null');
-    return frame&&test(frame);
-  },{id:canvasId,test:condition},{timeout:12000});
-  const frame=await readFrame(page,canvasId);
-  assert.ok(frame&&frame.mode===MODE,label+' exact model mode');
-  return frame;
+  const deadline=Date.now()+12000;
+  let frame=null;
+  while(Date.now()<deadline){
+    frame=await readFrame(page,canvasId);
+    if(frame&&frame.mode===MODE&&condition(frame))return frame;
+    await page.waitForTimeout(50);
+  }
+  throw new Error(label+' timed out; last native rendered frame='+JSON.stringify(frame));
 }
 async function runToFourSeconds(page,canvasId,offline,label){
   const samples=[];
