@@ -186,6 +186,23 @@ describe('F01 geometry, equilibrium and exact boundary cases',()=>{
 });
 
 
+describe('T01 mercury local-input anchor transition',()=>{
+  it('uses a smooth diagonal clearance window and preserves ordinary-angle anchors',()=>{
+    const base=getPreset(1);
+    const cases:[number,number][]=[
+      [-90,.30],[-80,.30],[-75,.90],[-60,.90],[-55,.90],[-50,.30],[-45,.30],[0,.30],[30,.30],[90,.30]
+    ];
+    for(const [angleDeg,normalOffset] of cases){
+      const params={...base,tubeTiltDeg:angleDeg};
+      const group=thermoPistonGasLawsPlugin.getDirectScalarGroups!(params).find(item=>item.id==='mercury-tube-inputs');
+      expect(group).toBeDefined();
+      const theta=angleDeg*Math.PI/180;
+      expect(group!.position.x).toBeCloseTo(-1.15-normalOffset*Math.sin(theta),12);
+      expect(group!.position.y).toBeCloseTo(.01+normalOffset*Math.cos(theta),12);
+    }
+  });
+});
+
 describe('T01 inverted mercury stock schema and physical regression',()=>{
   it('resolves the named stock within its declared area range and independently predicts the overflow state',()=>{
     const authored=thermoGasPresets.find(p=>p.id==='mercury-tube-inverted-spill');

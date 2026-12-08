@@ -68,7 +68,7 @@ const report = {
   mission: 'T01 isolated one-case retry: mercury-tube-inverted-spill only',
   sourceBase: SOURCE_BASE,
   sourceBlobs: {
-    'simulations/thermo-piston-gas-laws/plugin.ts':'cc32b81c767f690d2a953ab7113ce724f2932707',
+    'simulations/thermo-piston-gas-laws/plugin.ts':'8b75a31dd24879522246d2e242daeac6f31da7f5',
     'simulations/thermo-piston-gas-laws/engine.ts':'d58f6c4fa4d2bad579d7a0ceec5f25a1b0ed6a2d',
     'simulations/thermo-piston-gas-laws/presets.ts':'5ddd84c456f80da4a90e70c70d600f4d4a813756',
     'simulations/thermo-piston-gas-laws/sceneGeometry.ts':'69946eaea3413192550f77d7e55a1d47db477173'

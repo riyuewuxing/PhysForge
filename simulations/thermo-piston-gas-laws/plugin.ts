@@ -85,10 +85,17 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
     }];
     if(p.mode==='mercury-tube-tilt'){
       const theta=p.tubeTiltDeg*Math.PI/180;
+      // The host protects the long angle handle with a conservative screen-space
+      // box. For steep negative oblique tilts, reserve an outward chip lane. The
+      // 5° linear edge ramps avoid a hard anchor toggle at -75°/-55°; the
+      // horizontal, positive, near-vertical and all other angles retain 0.30 m.
+      const entryRamp=Math.max(0,Math.min(1,(p.tubeTiltDeg+80)/5));
+      const exitRamp=Math.max(0,Math.min(1,(-50-p.tubeTiltDeg)/5));
+      const normalOffset=.30+.60*Math.min(entryRamp,exitRamp);
       return [{
         id:'mercury-tube-inputs',label:'封闭气体与管体条件',
         keys:['mercuryCm','tubeLengthCm','pistonAreaCm2','targetTempK'],
-        position:{x:-1.15-.30*Math.sin(theta),y:.01+.30*Math.cos(theta)},requiredLayer:'apparatus'
+        position:{x:-1.15-normalOffset*Math.sin(theta),y:.01+normalOffset*Math.cos(theta)},requiredLayer:'apparatus'
       }];
     }
     return [{
