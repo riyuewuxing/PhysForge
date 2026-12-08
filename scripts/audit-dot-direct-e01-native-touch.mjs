@@ -367,6 +367,15 @@ async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame
 }
 async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoint, beforeFrame) {
   await clearTouchTrace(page);
+  const initialFrame = await readFrame(page, run.canvasId);
+  const expectedField = scenario.key === 'x1'
+    ? readPointField({
+        q1MicroC: initialFrame.q1MicroC,
+        q2MicroC: initialFrame.q2MicroC,
+        x1: scenario.target,
+        x2: 1.2
+      }, initialFrame.px, initialFrame.py)
+    : null;
   const sourceElement = await elementAtPoint(page, run.canvasId, startPoint);
   assert.ok(sourceElement.isCanvas,
     'native touch drag begins on physical model geometry: ' + JSON.stringify(sourceElement));
@@ -409,6 +418,15 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   assert.equal(captureAfterRelease, false,
     run.variant + '/' + scenario.preset + ' pointer capture is released after native touchend');
 
+  await page.waitForFunction(({ id, key, target, field }) => {
+    const frame = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.electroRendered || 'null');
+    if (!frame || frame.t !== 0) return false;
+    if (key === 'startY') return Math.abs(Number(frame.py) - target) <= 1e-8;
+    return ['phi', 'Ex', 'Ey'].every(name => Number.isFinite(frame[name]) &&
+      Math.abs(Number(frame[name]) - Number(field[name])) <= 2e-8);
+  }, {
+    id: run.canvasId, key: scenario.key, target: scenario.target, field: expectedField
+  }, { timeout: 12000 });
   const frame = await readFrame(page, run.canvasId);
   assert.equal(frame.t, 0, run.variant + '/' + scenario.preset + ' native geometry edit remains an initial-state edit');
   assert.equal(frame.mode, scenario.mode, run.variant + '/' + scenario.preset + ' mode is unchanged after touch');
