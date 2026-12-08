@@ -1,4 +1,4 @@
-name: PhysForge Dot E05 ideal Faraday-disk native radius (R414)
+name: PhysForge Dot E05 ideal Faraday-disk native radius (R417)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

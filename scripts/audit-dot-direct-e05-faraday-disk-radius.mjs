@@ -197,13 +197,16 @@ try {
     }, canvasId);
     await takeScreenshot(page, 'faraday-disk-stock-radius-handle.png');
     await page.mouse.down();
-    await page.mouse.move(to.x, to.y, { steps: 12 });
+    for(let k=1;k<=12;k++){
+      const live=await readStage(page), point=worldToClient(live,1-.2*k/12,0);
+      await page.mouse.move(point.x,point.y);
+    }
     await page.mouse.up();
 
     await page.waitForFunction(({ id, name }) => {
       const el = document.querySelector('[data-testid="' + id + '"]');
       const d = JSON.parse(el?.dataset[name] || 'null');
-      return d && d.mode === 'faraday-disk' && d.t === 0 && d.loopSizeL === 0.8;
+      return d && d.mode === 'faraday-disk' && Math.abs(d.t)<1e-9 && Math.abs(d.loopSizeL-.8)<1e-8;
     }, { id: canvasId, name: renderedName });
     const actual = await readStage(page);
     const frame = actual.frame;

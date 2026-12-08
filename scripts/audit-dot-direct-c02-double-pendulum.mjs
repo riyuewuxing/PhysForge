@@ -217,7 +217,7 @@ async function run() {
         time: Number(root?.getAttribute('data-sample-time')),
         theta1: val('dpTheta1'),
         theta2: val('dpTheta2'),
-        energyJ: val('dpEnergyJ')
+        energyJ: JSON.parse(document.querySelector('[data-testid="'+(offline?'sf-canvas':'simulation-canvas')+'"]')?.dataset.advancedMechanicsRendered||'null')?.obs?.dpEnergyJ??NaN
       };
     }, { readoutId, offline });
     near('edited initial state t', initialAngles.time, 0, 1e-12);

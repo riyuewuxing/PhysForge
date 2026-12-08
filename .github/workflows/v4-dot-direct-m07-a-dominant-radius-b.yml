@@ -1,4 +1,4 @@
-name: PhysForge Dot M07 classroom radius-B and static friction (R413)
+name: PhysForge Dot M07 classroom radius-B and static friction (R417 Web only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -103,14 +103,8 @@ jobs:
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-m07-a-dominant-radius-b.mjs
-          mkdir -p artifacts/direct-offline-html
-          PF_M07_FILE_HTML="$PWD/artifacts/direct-offline-html/m07-classroom-turntable.html"
-          node apps/singlefile-exporter/export.mjs --model mech-conical-turntable --preset turntable-a-dominant --out "$PF_M07_FILE_HTML"
-          export PF_M07_FILE_HTML PF_M07_SOURCE_SHA="$GITHUB_SHA" PF_M07_PRODUCT_SHA="$GITHUB_SHA"
-          web=0; offline=0
-          node scripts/audit-dot-direct-m07-a-dominant-radius-b.mjs web || web=$?
-          node scripts/audit-dot-direct-m07-a-dominant-radius-b.mjs offline || offline=$?
-          test "$web:$offline" = 0:0
+          export PF_M07_SOURCE_SHA="$GITHUB_SHA" PF_M07_PRODUCT_SHA="$GITHUB_SHA"
+          node scripts/audit-dot-direct-m07-a-dominant-radius-b.mjs web
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -329,7 +329,7 @@ try{
       const b=e.target instanceof Element?e.target.closest('button'):null;
       if(!b)return;
       const label=(b.innerText||b.textContent||'').trim();
-      if(label.includes('单步')||label.includes('复位'))
+      if(label.includes('单步')||label.includes('前移')||label.includes('复位'))
         window.__m07ControlEvents.push({type:'click',label,isTrusted:e.isTrusted,time:e.timeStamp});
     },true);
   });
