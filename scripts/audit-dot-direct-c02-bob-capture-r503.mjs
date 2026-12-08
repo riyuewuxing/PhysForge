@@ -62,10 +62,21 @@ try{
    const dev=await ctx.newCDPSession(p);
    await dev.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...at,id:1}]});
    await dev.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:at.x+.5,y:at.y,id:1}]});
+   await settle();
+   const lastAccepted=await read();
+   near(lastAccepted.s.params.l1M,edit.s.params.l1M,'first rod stays unchanged during contact');
+   near(lastAccepted.s.params.l2M,edit.s.params.l2M,'second length unchanged for sub-step motion');
+   assert.ok(Math.abs(lastAccepted.s.params.theta2Deg-edit.s.params.theta2Deg)<=.8,'sub-pixel native movement may commit only a small allowed angle step');
+   assert.equal(lastAccepted.s.t,0);
    await dev.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+   await settle();
    const trace=await p.evaluate(()=>window.__c02Rod);const down=trace.find(e=>e.kind==='touch'&&e.trust&&e.id===id&&e.type==='pointerdown');assert.ok(down);
    for(const type of ['gotpointercapture','pointercancel','lostpointercapture'])assert.ok(trace.some(e=>e.type===type&&e.trust&&e.pid===down.pid),type+' for real active second rod');
-   assert.deepEqual(state((await read()).s),state(edit.s));row.cancel=trace.filter(e=>e.pid===down.pid);row.after=edit.s;
+   assert.deepEqual(state((await read()).s),state(lastAccepted.s),'cancel does not roll back the latest actual accepted edit');
+   const afterCancel=await read();
+   await p.mouse.move(at.x+22,at.y+16);await settle();
+   assert.deepEqual(state((await read()).s),state(afterCancel.s),'released contact does not mutate the physical state on later pointer movement');
+   row.cancel=trace.filter(e=>e.pid===down.pid);row.after=afterCancel.s;row.lastAccepted=lastAccepted.s;
    await snap('real-cancel-retains-initial-state');assert.deepEqual(row.errors,[]);row.status='PASS_SCOPED';
   }catch(e){row.error=String(e.stack??e);try{await snap('hold')}catch{}}
   finally{await ctx.close();}
