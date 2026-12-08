@@ -23,7 +23,7 @@ Script: [`scripts/audit-dot-direct-m05-mode-switch.mjs`](../../../scripts/audit-
 Script blob: `a06114fced5c9be67123b6b4fb8d6f183517f3b6`  
 Script commit: `d7db5da249d54e41e74e6e93a075f66759dfedc2`
 
-The audit runs only authored stock `plank-smooth-ground-momentum` at the initial time and operates the real native selector via trusted keyboard input, plank → conveyor → plank. It then takes one actual UI single-step in each mode, checks the independently predicted constant-acceleration kinematics and friction work/heat, and resets before switching modes. This is not a long-time trajectory replay. In either host it requires:
+The audit runs only authored stock `plank-smooth-ground-momentum` at the initial time and operates the real native selector via trusted keyboard input, plank → conveyor → plank. It then takes one actual UI single-step in each mode, checks the independently predicted constant-acceleration kinematics and friction heat, and resets before switching modes. This is not a long-time trajectory replay. In either host it requires:
 
 1. One unambiguous native select with the exact authored option order and trusted keyboard/change events.
 2. The mode-specific editable fields appear for the active model and disappear for the inactive model, while shared authored values remain correct.
