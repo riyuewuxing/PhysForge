@@ -1,0 +1,42 @@
+{
+  "session": 2,
+  "turn": 2,
+  "scope": "X01/S04 initial candidate rejected",
+  "source": "de0c93c10cbee3a3ca805c5e35e9abafc0f93032",
+  "product": "5f39ecc98fecc5c7fea352cf4d529e4764ba1f0d",
+  "run": 48044887068,
+  "entry": "/PhysForge/assets/index-CzlM0gW_.js",
+  "build": {
+    "dist": 16160651537,
+    "distSha256": "774491dfe852e059db7f7fab3703356794864ecb2a8f8929ef3050db1f10f6a3",
+    "proof": 16160786185,
+    "proofSha256": "04fad4603221ba05e956c947cbbbb279ed3fd01040e5f2340c9f3b6e4a1579a5",
+    "manifestSha256": "22ff96b8861388f43b21add016ea03863e40d2c65b7af356b51e5b3cdb5d450a",
+    "membersVerified": 648
+  },
+  "x01": {
+    "artifact": 16159659064,
+    "sha256": "c3291b547d780d754911ba94141c06f2f6a5b8060d6cb92c168695332da67da7",
+    "baselineStates": 48,
+    "baselineDefects": 52,
+    "candidateMeasuredStates": 42,
+    "candidateScreenshots": 36,
+    "candidateDefects": 88,
+    "issues": "4K studio baseline already 45px; candidate 60.75px creates new scope/inspector/handle conflicts and label text variants; six rows throw missing prior label lookup, preventing stage sample; rejected"
+  },
+  "s04": {
+    "artifact": 16161340189,
+    "sha256": "9a57866b401c7583b07ff902471bb76b8bdac121af626892669300c981d75b7f",
+    "pairedStates": 36,
+    "failed4K": 12,
+    "issues": "entity text studio38→45, stage33→38 <1.2x; no new overlap failure; title25→40/34"
+  },
+  "verifiedScreenshotHashes": 156,
+  "retry": {
+    "source": "e350a0c5584ec12fce4f7a3be02e225f6a990e02",
+    "product": "fe6d1997c8e13d814632ae2e2ad43543fe0168bc",
+    "run": 48045806845,
+    "status": "RUNNING_AT_OBSERVATION",
+    "fix": "X01 only increase small baseline fonts below25px; do not enlarge already-legible 45px studio, retain baseline measured layout otherwise. S04 increase entity-only size growth 2→4 term; test missing-prior guard retains failure and screenshots."
+  }
+}
