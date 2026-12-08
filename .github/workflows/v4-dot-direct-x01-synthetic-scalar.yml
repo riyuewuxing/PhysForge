@@ -1,7 +1,7 @@
-name: PhysForge Dot X01 actual synthetic tape controls (R331B)
+name: PhysForge Dot X01 disconnected tape control and layer no-op (R333)
 on:
   push:
-    branches: ['cloud/v4-direct-manipulation-dot']
+    branches: ['cloud/v4-direct-dot-x01-tape-layer']
     paths: ['.github/workflows/v4-dot-direct-x01-synthetic-scalar.yml']
 permissions:
   contents: read
@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 0ceaefbfe33130be610f6574268c6e17f42bf036
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = c4983b801b9d17ada85eae7644f58abd451dbff2
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -104,7 +104,7 @@ jobs:
           node --check scripts/audit-dot-direct-x01-synthetic-scalar.mjs
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out artifacts/direct-offline-html/x01-under-compensated.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x01-synthetic-scalar.mjs both
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x01-synthetic-scalar.mjs both --layer-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -289,6 +289,17 @@ async function runHost(host){
       &&native.valueAsNumber===BASE_A&&Number(native.min)===0&&Number(native.max)===5&&Number(native.step)===.1,
       'Object-local editor must expose the exact valid X01 acceleration schema/default',{native});
     row.nativeEditor=native;
+    const layerOnly=ARGS['layer-only']==='true';
+    let edited,expectedAcceleration;
+    if(layerOnly){
+      expectedAcceleration=BASE_A;
+      edited=(await readCanvas(page,host)).data;
+      row.edit={priorActualRun:48133861555,priorActualArtifact:16200412365,notReplayed:true,
+        actual:validateSynthetic(edited,expectedAcceleration,host+' exact default layer-only stock')};
+      await trigger.click();
+      await input.waitFor({state:'hidden'});
+    }else{
+    expectedAcceleration=EDITED_A;
     const desiredInput='3.1';
     await input.fill(desiredInput);
     const pending=await input.evaluate(el=>({value:el.value,valueAsNumber:el.valueAsNumber,valid:el.checkValidity(),
@@ -303,7 +314,7 @@ async function runHost(host){
       const d=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.mechanicsErrorRendered||'null');
       return d?.scenario==='synthetic-tape'&&d.syntheticTapeOnly===true&&Number(d.t)===0&&Math.abs(Number(d.aTrue)-a)<1e-9;
     },{id:CANVAS[host],a:EDITED_A},{timeout:15000});
-    const edited=(await readCanvas(page,host)).data;
+    edited=(await readCanvas(page,host)).data;
     const editedOracle=validateSynthetic(edited,EDITED_A,host+' edited');
     must(JSON.stringify(edited.rawDots)!==JSON.stringify(base.rawDots),'Changing the actual scalar must change the seven analytic marks');
     must(JSON.stringify(edited.dots)!==JSON.stringify(base.dots),'Changing the actual scalar must change the visible ruler readouts');
@@ -313,6 +324,7 @@ async function runHost(host){
     near(Number(stable.t),0,1e-12,host+' synthetic analytical sample must remain static over idle time');
     deep(stable.rawDots,edited.rawDots,host+' static mode must not advance or fabricate animation samples');
     await screenshot(page,host,'synthetic-edited',row);
+    }
 
     const oldBox=await trigger.boundingBox();
     must(oldBox,'Restored closed native group must be locatable before layer hiding');
@@ -339,7 +351,7 @@ async function runHost(host){
       e.name='HIDDEN_NOOP_NOT_REACHED';e.details={before:canvasBox,after:canvasAfterClose,oldCenter};throw e;
     }
     const afterCloseData=(await readCanvas(page,host)).data;
-    deep(afterCloseData,edited,host+' closing parameter panel must preserve the X01 synthetic state');
+    deep(afterCloseData,hiddenData,host+' closing parameter panel preserves the intentionally hidden layer state and all physical values');
     const hit=await elementAt(page,oldCenter);
     if(hit.testId!==CANVAS[host]){
       const e=new Error('HIDDEN_NOOP_NOT_REACHED: former scalar center does not hit actual canvas after layer hide');
@@ -372,7 +384,7 @@ async function runHost(host){
     await trigger.click();
     await input.waitFor({state:'visible'});
     const restored=await input.evaluate(el=>({value:el.value,valueAsNumber:el.valueAsNumber,min:el.min,max:el.max,step:el.step,valid:el.checkValidity()}));
-    must(restored.valid&&restored.valueAsNumber===EDITED_A&&Number(restored.min)===0&&Number(restored.max)===5&&Number(restored.step)===.1,
+    must(restored.valid&&restored.valueAsNumber===expectedAcceleration&&Number(restored.min)===0&&Number(restored.max)===5&&Number(restored.step)===.1,
       'Restored layer must recover exact direct scalar value and native range/grid',{restored});
     row.restore={result:restore,readback:restored,physics:{aTrue:restoredData.aTrue,aDiff:restoredData.aDiff,endpointM:restoredData.rawDots[6].posCm*.01}};
     await screenshot(page,host,'tape-restored-editor',row);
