@@ -61,7 +61,7 @@ const COMMON_KEYS=['t','vBlock','vCarrier','relativeDisplacement','relativeScrat
 const report={
   schema:'physforge.dot-direct.m05-native-mode-switch.v1',
   base:BASE,source:SOURCE,productUnderTest:PRODUCT,model:MODEL,preset:PRESET,host,viewport:VIEWPORT,
-  scope:'One already-covered classroom plank-smooth-ground-momentum stock only. Use the real native systemMode selector with trusted keyboard input to change plank→conveyor→plank in Web or disconnected file-origin; verify actual mode-specific editable parameter availability, rendered mode/readouts, t=0 lock and independent Coulomb-friction/acceleration/energy equations. No time evolution, new stock, vector drag, lock-phase replay, hardware or full-model acceptance.',
+  scope:'One already-covered classroom plank-smooth-ground-momentum stock only. Use the real native systemMode selector with trusted keyboard input to change plank→conveyor→plank in Web or disconnected file-origin; verify actual mode-specific editable parameter availability, rendered mode/readouts, t=0 lock, one native single-step in each mode and independent Coulomb-friction/kinematic/energy equations. No long-time evolution, new stock, vector drag, lock-phase replay, hardware or full-model acceptance.',
   sourcePins:[],baselineReceipts:{
     run48050148103:{artifact:16163625405,archiveSha256:'6ab4c19bb5be3ffa18d428afeadf7e271560664994772aa4508c1b1247f4492d',
       verifiedScope:'Web and disconnected file; conveyor-horizontal-startup, conveyor-misconception-positive-friction and plank-smooth-ground-momentum, stock/edited lock phases, native carrier/block vector deltas; PASS_SCOPED_M01_CONVEYOR_DELTA_ONLY. It did not test an actual systemMode selector transition.'},
@@ -230,25 +230,72 @@ async function operateMode(toMode,key){
   report.rows.push(row);
   return state;
 }
+function oneStepOracle(mode,dt){
+  const q=independent(mode);
+  const xBlock=q.vBlock*dt+0.5*q.accelerationBlock*dt*dt;
+  const xCarrier=q.vCarrier*dt+0.5*q.accelerationCarrier*dt*dt;
+  const vBlock=q.vBlock+q.accelerationBlock*dt;
+  const vCarrier=q.vCarrier+q.accelerationCarrier*dt;
+  const relativeDisplacement=xBlock-xCarrier;
+  const relativeScratch=Math.abs(relativeDisplacement);
+  const frictionHeat=Math.abs(q.frictionOnBlockN*relativeDisplacement);
+  const kineticEnergy=0.5*2*vBlock*vBlock+(mode==='plank'?0.5*4*vCarrier*vCarrier:0);
+  return {t:dt,xBlock,xCarrier,vBlock,vCarrier,relativeDisplacement,relativeScratch,
+    frictionOnBlockN:q.frictionOnBlockN,groundFrictionN:0,
+    accelerationBlock:q.accelerationBlock,accelerationCarrier:q.accelerationCarrier,
+    frictionHeat,groundHeat:0,kineticEnergy,potentialEnergy:0,totalMechanicalEnergy:kineticEnergy};
+}
+async function stepAndReset(mode){
+  const before=await readRendered(mode);
+  assert.equal(before.rendered.t,0,'single-step must begin from the explicitly locked initial state');
+  const step=offline?page.getByRole('button',{name:'单步',exact:true}):page.getByTestId('btn-step');
+  assert.equal(await step.count(),1,'authentic single-step control is absent or ambiguous');
+  await step.click();
+  await page.waitForFunction(({canvasId,mode})=>{
+    const c=document.querySelector('[data-testid="'+canvasId+'"]');
+    try{const d=JSON.parse(c?.dataset.contactRendered||'null');return d&&d.mode===mode&&Number.isFinite(d.t)&&d.t>0;}
+    catch{return false;}
+  },{canvasId:CANVAS_ID,mode},{timeout:10000});
+  const advanced=await page.getByTestId(CANVAS_ID).evaluate(c=>JSON.parse(c.dataset.contactRendered||'null'));
+  const dt=Number(advanced.t);
+  assert.ok(dt>0&&dt<=0.1,'one authentic step must advance a small, single integration interval; observed '+dt);
+  const expected=oneStepOracle(mode,dt);
+  for(const key of Object.keys(expected))close(advanced[key],expected[key],key+' independent one-step '+mode+' kinematic oracle',1e-7);
+  assert.ok(advanced.relativeDisplacement>0,'chosen short step crossed the relative-velocity event; use a smaller genuine step rather than relaxing the oracle');
+  const image=await capture('mode-'+mode+'-one-step-'+host);
+  report.screenshots.push(image);
+  const row={kind:'one-authentic-ui-step',mode,deltaTimeSeconds:dt,actual:Object.fromEntries(Object.keys(expected).map(k=>[k,advanced[k]])),
+    independentConstantAccelerationOracle:expected,screenshotSha256:image.sha256};
+  const reset=offline?page.getByRole('button',{name:'复位',exact:true}):page.getByTestId('btn-reset');
+  assert.equal(await reset.count(),1,'authentic reset control is absent or ambiguous');
+  await reset.click();
+  const restored=await inspectMode(mode);
+  for(const [key,value] of Object.entries(independent(mode)))
+    close(restored.rendered[key],value,'single-step reset state '+mode+' '+key);
+  row.resetRestoredInitialState=true;
+  report.rows.push(row);
+  return row;
+}
 async function run(){
   await prepare();
   const initial=await inspectMode('plank');
   const initialShot=await capture('mode-plank-before-'+host);
   report.screenshots.push(initialShot);
   report.initial={state:initial,screenshotSha256:initialShot.sha256};
+  await stepAndReset('plank');
   await operateMode('conveyor','Home');
+  await stepAndReset('conveyor');
   await operateMode('plank','End');
   const final=await inspectMode('plank');
   for(const key of COMMON_KEYS){
-    if(key==='t')close(final.rendered[key],initial.rendered[key],'restored plank initial state '+key);
-    else if(key!=='mode')close(final.rendered[key],initial.rendered[key],'restored plank initial state '+key);
+    close(final.rendered[key],initial.rendered[key],'restored plank initial state '+key);
   }
   assert.equal(final.mode,'plank','selector did not return to the exact original plank mode');
   report.final={state:final,restoredToSameInitialReadouts:true};
   assert.deepEqual(report.pageErrors,[],'browser page errors');
   assert.deepEqual(report.externalRequests,[],'external HTTP(S) requests were attempted');
   assert.deepEqual(report.requestFailures,[],'browser requests failed');
-  report.status='PASS_SCOPED_NATIVE_MODE_SELECTOR_AND_T0_PHYSICS';
+  report.status='PASS_SCOPED_NATIVE_MODE_SELECTOR_T0_AND_SINGLE_STEP_PHYSICS';
 }
 try{
   browser=await launchBrowser();
@@ -280,7 +327,7 @@ try{
 }finally{
   if(page){
     try{report.selectorEvents=await page.evaluate(()=>window.__m05SelectorEvents||[]);}catch{}
-    if(report.rows.length<3){
+    if(report.rows.length<4){
       try{
         const name='failure-'+host+'.png',bytes=await page.screenshot({path:path.join(OUT,name),animations:'disabled'});
         report.screenshots.push({file:name,bytes:bytes.length,sha256:SHA256(bytes),failureSnapshot:true});
