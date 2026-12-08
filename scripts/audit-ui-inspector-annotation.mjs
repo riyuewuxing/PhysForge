@@ -67,6 +67,8 @@ try{
     candidate(!info.overflow,id+' label/value clipped');
    }
    await toggle.scrollIntoViewIfNeeded();const t=await sample(toggle);row.measurements.formulaToggle=t;gate(t.hit,'formula toggle blocked');
+   if(touch)candidate(t.h>=43&&t.w>=43,'touch formula toggle undersized');
+   else if(land)candidate(t.h>=22*u-1&&Math.abs(t.font-11*u)<1.5,'desktop formula toggle not scaled');
    const ids=()=>formula.locator('[data-formula-id]').evaluateAll(es=>es.map(e=>e.dataset.formulaId));
    const before=await ids();gate(before.length>0,'no formula items');const pressed=await toggle.getAttribute('aria-pressed');
    await toggle.click();gate(await toggle.getAttribute('aria-pressed')!==pressed,'formula toggle did not change');
@@ -76,7 +78,7 @@ try{
    for(const q of fr)gate(q.h>0&&q.w>0&&q.font>0,'formula row not laid out');
    await shot('numeric-formula');await toggle.click();gate(await toggle.getAttribute('aria-pressed')===pressed,'formula toggle did not restore');
    const extra=scroller.locator('details').last();
-   if(await extra.count()){const summary=extra.locator('summary');if(!await extra.getAttribute('open')){await summary.scrollIntoViewIfNeeded();await summary.click();}gate(await extra.evaluate(e=>e.open),'extra parameters not reachable');row.measurements.extra=await sample(extra);}
+   if(await extra.count()){const summary=extra.locator('summary');if(!await extra.evaluate(e=>e.open)){await summary.scrollIntoViewIfNeeded();await summary.click();}gate(await extra.evaluate(e=>e.open),'extra parameters not reachable');row.measurements.extra=await sample(extra);}
    await scroller.evaluate(e=>e.scrollTop=e.scrollHeight);await settle();const bottom=await sample(scroller);row.measurements.bottom=bottom;
    gate(await scroller.evaluate(e=>e.scrollTop+e.clientHeight>=e.scrollHeight-2),'inspector bottom unreachable');
    await shot('inspector-bottom');await scroller.evaluate(e=>e.scrollTop=0);
