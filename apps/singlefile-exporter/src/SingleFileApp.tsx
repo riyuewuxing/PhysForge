@@ -617,6 +617,12 @@ export const SingleFileApp: React.FC = () => {
         if(atomicSlice)canvas.dataset.atomicHandles=JSON.stringify(handles.map(h=>({
           id:h.id,label:h.label,position:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)
         })));
+        if(waveOpticsSlice)canvas.dataset.o01DirectTargets=JSON.stringify({
+          mode:pm.mode,stateMode:(drawState as {mode?:string}).mode,time:frame?.t??null,masked,layers:[...layerSet],
+          viewport:{width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY},
+          handles:handles.map(h=>({id:h.id,label:h.label,world:h.position,screen:worldToScreen(h.position.x,h.position.y,vp),
+            paintEnabled:h.showWhenIdle!==false||directHoverRef.current===h.id}))
+        });
         if(thermalCycleSlice)canvas.dataset.thermalDirectTargets=JSON.stringify({
           time:frame?.t,playing:latestRef.current.isPlaying,scrub,masked,layers,
           handles:handles.map(h=>({id:h.id,world:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)}))

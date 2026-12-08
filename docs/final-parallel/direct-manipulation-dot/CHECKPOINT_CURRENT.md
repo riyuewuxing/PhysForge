@@ -70,3 +70,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R154 authoritative checkpoint
 
 [Exact W02/O01 proof and E01 product fix](RECEIPT_R154_W02_O01_E01_TOUCH.md): 115 scoped Web, 112 scoped file and both (43.75%), 42/42 representative, 1/42 complete, six holds. W02 four initial-control records and two O01 wedge offline proofs verified. E01 nearby touch sibling collision root fix and focused native test pending; B2 camera complete within scope, not full model.
+
+## R161 authoritative checkpoint
+
+[Exact updated evidence](RECEIPT_R161_B2_O01_M11_T02.md): 117 scoped Web, 112 file/both, 1/42 complete direct candidate. B2 18 UHD host/preset scopes, E01 touch fix pass, two Newton Web plus prior wedges; five T02 stable layers and four M11 native file captures. O01 file telemetry case remains pending; not official signoff.
