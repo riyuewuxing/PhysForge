@@ -18,8 +18,11 @@ const cfg={
 assert.ok(cfg&&source&&product&&entry);
 const keys=JSON.parse(fs.readFileSync('docs/final-parallel/ui-reference-chat/U4_REFERENCE_INVENTORY.json')).keys.filter(k=>k.model===model);
 assert.equal(keys.length,cfg.count);
-const out=path.resolve('artifacts/ui-camera-story-'+model);fs.mkdirSync(out,{recursive:true});
-const report={source,product,entry,model,scope:'ACTUAL_MANUAL_CAMERA_OWNERSHIP_AND_GENERATED_STORY_INK',rows:[],errors:[]};
+const retry=process.env.PF_CAMERA_STORY_RETRY==='1';
+const prior=retry?JSON.parse(fs.readFileSync('artifacts/prior-camera/ui-camera-story-'+model+'/report.json')):null;
+if(prior){assert.equal(prior.source,'7701c9e9c0c98132361f758e0f2f201d6629fd15');assert.equal(prior.product,product);assert.equal(prior.entry,entry);assert.equal(prior.model,model);assert.equal(prior.rows.length,4);}
+const out=path.resolve('artifacts/ui-camera-story-'+model+(retry?'-retry':''));fs.mkdirSync(out,{recursive:true});
+const report={source,product,entry,model,scope:retry?'GENERATED_STORY_RETRY_REUSE_VERIFIED_MANUAL':'ACTUAL_MANUAL_CAMERA_OWNERSHIP_AND_GENERATED_STORY_INK',priorSource:prior?.source??null,rows:[],errors:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const {server,origin}=await startDistServer(),browser=await launchBrowser();
 const physical=q=>{const {bounds,screenBounds,readoutLane,...values}=q;return values;};
@@ -47,6 +50,10 @@ function spy(model){
 try{
 for(const [width,height] of [[1024,571],[1733,864]])for(const theme of ['chalkboard','projector']){
  const row={width,height,theme,manual:[],story:[],issues:[],errors:[],external:[]};report.rows.push(row);
+ const prev=prior?.rows.find(r=>r.width===width&&r.height===height&&r.theme===theme);
+ if(retry){assert.ok(prev);assert.equal(prev.manual.length,keys.length);assert.ok(prev.manual.every(m=>m.states.length===4));row.manual=prev.manual;row.manualReused=true;
+  if(prev.story.length===keys.length&&!prev.errors.length&&!prev.issues.length&&!prev.external.length){row.story=prev.story;row.storyReused=true;continue;}
+ }
  const ctx=await browser.newContext({viewport:{width,height},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block'});
  try{
   await ctx.addInitScript(spy,model);
@@ -86,7 +93,7 @@ for(const [width,height] of [[1024,571],[1733,864]])for(const theme of ['chalkbo
   };
   const viewOf=s=>[s.view?.scale,s.view?.offsetX,s.view?.offsetY];
   const geometryEqual=(a,b)=>viewOf(a).every((n,i)=>Number.isFinite(n)&&Math.abs(n-viewOf(b)[i])<1e-6);
-  for(const k of keys){
+  if(!retry)for(const k of keys){
    await selectPreset(p,k.preset,true);assert.equal(await p.getByTestId('preset-select').inputValue(),k.preset);
    await p.getByTestId('btn-reset-view').click();
    const cases={preset:k.preset,states:[]};row.manual.push(cases);
@@ -111,7 +118,12 @@ for(const [width,height] of [[1024,571],[1733,864]])for(const theme of ['chalkbo
    await p.getByTestId('btn-reset-view').click();await p.waitForFunction(()=>document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent?.trim()==='100%');
    const reset=await capture(k.preset+'-reset',cases.states,true);assert.deepEqual(physical(reset.physics),physical(init.physics),'view reset changed physics');assert.ok(geometryEqual(reset,init),'reset did not recover initial camera');
   }
+  if(retry){await selectPreset(p,keys.at(-1).preset,true);await p.getByTestId('btn-reset-view').click();}
   await p.getByTestId('btn-fullscreen-speech').click();await p.getByTestId('btn-toggle-story').click();const hud=p.getByTestId('story-hud');await hud.waitFor();
+  // The lazy HUD can mount before the Story runner has assigned a beat.
+  // Wait for the actual progress and expected generated buttons together.
+  await p.getByTestId('story-progress').waitFor({state:'visible'});
+  await p.waitForFunction(n=>document.querySelectorAll('[data-testid=story-hud] button.pf-story-dot').length===n,keys.length);
   const deck=hud.locator('button.pf-story-dot');assert.equal(await deck.count(),keys.length,'generated Story inventory differs from stock presets');
   for(let i=0;i<keys.length;i++){
    const button=deck.nth(i);await button.click();await p.waitForFunction(({i,n})=>document.querySelector('[data-testid=story-progress]')?.textContent?.trim()===(i+1)+'/'+n,{i,n:keys.length});
