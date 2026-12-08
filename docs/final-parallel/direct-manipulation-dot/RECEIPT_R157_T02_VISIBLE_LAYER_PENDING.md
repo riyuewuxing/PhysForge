@@ -1,0 +1,3 @@
+# R157 T02 actual visible layer delta
+
+R153 found each checkbox center below the 1080 CSS px viewport after disclosure opened; no stable sample was therefore collected. Isolated audit `a59f0425e72f374f88b669b3969202f74d64be56` scrolls the actual layer toggle into view exactly once, records before/after geometry and scroll, verifies the actual pointer hit outside the canvas, and then requires that same exact scroll positions, geometry, camera, painted state and two successive captures remained stable for before, off and on. Hidden must differ; restored must byte-match baseline. Only immersive Web layer controls, preserving all already verified offline and other visual evidence. No model, shared UI, formal count or physics change; actual result pending.
