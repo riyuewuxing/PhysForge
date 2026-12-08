@@ -3053,21 +3053,24 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // the host. Keep both idle and hover slots free for visible handles so
       // a hover does not cause the surrounding labels to jump.
       const hostLabelObstacles: LabelObstacle[] = [];
-      if(measuredLaneModels.includes(p.meta.id))for(const {rect:r} of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
+      const largeCaptionViewport=Math.min(vp.width/1024,vp.height/571)>1.15;
+      const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&largeCaptionViewport;
+      const measuredOrbitCaption=p.meta.id==='stse-gravity-assist-rendezvous'&&pm.mode==='gravity-assist'&&largeCaptionViewport;
+      const measuredAdvancedCaption=p.meta.id==='comp-chaos-normal-coriolis'&&pm.mode==='double-pendulum'&&largeCaptionViewport&&!masked;
+      if(measuredLaneModels.includes(p.meta.id)||measuredAdvancedCaption||measuredOrbitCaption)for(const {rect:r} of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
         const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
         hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
       }
-      // B5 and N02 captions have their own screen-space reserve. The model resolver
+      // B5, N02 and S04 captions have their own screen-space reserve. The model resolver
       // sees the exact same idle/hover rectangle; picking still uses hm only.
-      const b5CaptionLayouts=new Map<string,B5HandleCaption>();
-      const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&Math.min(vp.width/1024,vp.height/571)>1.15;
-      if((p.meta.id==='builder-custom-ode-lab'||measuredAtomicCaption)&&!masked){
+      const measuredCaptionLayouts=new Map<string,B5HandleCaption>();
+      if((p.meta.id==='builder-custom-ode-lab'||measuredAtomicCaption||measuredOrbitCaption)&&!masked){
         const plugin=p as SimulationPluginV2<ParamRecord,unknown>;
         for(const h of visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet)){
-          if((measuredAtomicCaption?!['impact-param-b','probe-energy'].includes(h.id):h.id!=='initial-pos')||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
+          if((measuredAtomicCaption?!['impact-param-b','probe-energy'].includes(h.id):measuredOrbitCaption?h.id!=='impact-parameter':h.id!=='initial-pos')||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
           const point=worldToScreen(h.position.x,h.position.y,vp);
           const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles);
-          if(layout){b5CaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
+          if(layout){measuredCaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
         }
       }
       if((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')&&!masked){
@@ -3298,6 +3301,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
              }
              return native;})():undefined;
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, canvasControlHandles: !masked, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
+          ...(measuredAdvancedCaption ? { reportHostCaptionObstacle:(box:LabelObstacle)=>hostLabelObstacles.push(box) } : {}),
           ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
           ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
             ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),
@@ -3416,6 +3420,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             rows:handles.filter(h=>h.showWhenIdle!==false||h.id===hoveredHandleIdRef.current)
               .map(h=>({id:h.id,label:h.label,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
         }
+        // C02 paints anchored model labels rather than using the shared
+        // resolver. Use their actual ink report, then place the two captions.
+        // Do not feed the caption dimensions into pointer hit detection.
+        if(measuredAdvancedCaption){
+          for(const h of handles){
+            const point=worldToScreen(h.position.x,h.position.y,vp);
+            hostLabelObstacles.push({x:point.x,y:point.y,width:32,height:32});
+          }
+          for(const h of handles){
+            if(!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;
+            const point=worldToScreen(h.position.x,h.position.y,vp);
+            const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles);
+            if(layout){measuredCaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
+          }
+        }
         ctx.save();
         for (const h of handles) {
           const hm=classroomHandleMark(p.meta.id,vp,h.id);
@@ -3517,16 +3536,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               if(inboardCaption){ctx.textAlign='left';ctx.textBaseline='alphabetic';}
             }
           }
-          const b5Caption=b5CaptionLayouts.get(h.id);
-          if(showHandle&&b5Caption&&(hovered||h.showLabelWhenIdle!==false)){
-            const c=b5Caption;
+          const measuredCaption=measuredCaptionLayouts.get(h.id);
+          if(showHandle&&measuredCaption&&(hovered||h.showLabelWhenIdle!==false)){
+            const c=measuredCaption;
             ctx.save();ctx.textAlign='left';ctx.textBaseline='middle';
             ctx.font=hovered?c.hoverFont:c.idleFont;
             if(hovered){
               ctx.fillStyle='rgba(11,15,23,.92)';ctx.beginPath();
               ctx.roundRect(c.x,c.y,c.width,c.height,c.radius);ctx.fill();
             }
-            ctx.fillStyle=hovered?(h.color??'#7dd3fc'):currentTheme==='projector'?(measuredAtomicCaption&&h.id==='probe-energy'?'#92400e':'#075985'):handleColor;
+            ctx.fillStyle=hovered?(h.color??'#7dd3fc'):currentTheme==='projector'?(measuredOrbitCaption?'#166534':(measuredAtomicCaption&&h.id==='probe-energy')||(measuredAdvancedCaption&&h.id==='double-pendulum-bob2')?'#92400e':'#075985'):handleColor;
             ctx.fillText(h.label,c.x+c.padding,c.y+c.height/2);ctx.restore();
             continue;
           }
