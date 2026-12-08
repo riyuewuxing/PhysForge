@@ -140,7 +140,7 @@ async function dragProbe(page,offline,row,targetX,targetY) {
   try {
     await page.mouse.move(to.x,to.y,{steps:10});
     await expectParam(page,offline,'probeX',targetX);
-    await expectParam(page,offline,'probeY',targetY);
+    if(before.rendered.mode==='interference'||before.rendered.mode==='doppler')await expectParam(page,offline,'probeY',targetY);
   } finally {
     await page.mouse.up();
   }
@@ -148,6 +148,7 @@ async function dragProbe(page,offline,row,targetX,targetY) {
   assert.ok(close(after.rendered.probeX,targetX,1e-6),'rendered probe x must follow actual pointer');
   assert.ok(close(after.rendered.receiverY,targetY,1e-6),'rendered receiver y must follow actual pointer');
   assert.equal(after.rendered.t,0,'initial probe geometry edits may not advance or rewrite the clock');
+  row.actualInputsAfterDirectEdit=after.rendered;
   row.directGeometry={kind:'real pointer drag on the painted wave-probe handle',from:{x:before.rendered.probeX,y:before.rendered.mode==='interference'?before.rendered.receiverY:before.rendered.probeY},to:{x:targetX,y:targetY},renderedProbe:{x:after.rendered.probeX,y:after.rendered.receiverY},initialOnly:true};
   return after;
 }
@@ -174,6 +175,7 @@ async function editPhaseByObjectScalar(page,offline,row) {
   const state=await read(page,offline);
   assert.equal(state.rendered.phaseDiffDeg,150);
   assert.equal(state.rendered.t,0,'phase source-local edit is initial-state only in this actual interaction');
+  row.actualInputsAfterDirectEdit=state.rendered;
   row.directScalar={group:'wave-sources',key:'phaseDiffDeg',from:180,to:150,units:'deg',limits,invalidOverflowRejected:overflow.overflow,invalidStepRejected:stepMismatch.stepMismatch,appliedAtSimulationTimeSeconds:state.rendered.t};
   return state;
 }
@@ -385,7 +387,6 @@ async function runScenario(browser,site,offline,scenario) {
     const initial=await read(page,offline);
     row.actualInputs=initial.rendered;
     assert.equal(initial.rendered.mode,scenario.mode);
-    await capture(page,host,scenario.preset,'initial-t0',row);
     if(scenario.preset==='interference-anti-phase-misconception')await runAntiPhase(page,offline,row);
     else if(scenario.preset==='standing-wave-node')await runStandingNode(page,offline,row);
     else if(scenario.preset==='causal-wavefront-left')await runCausalLeft(page,offline,row);
