@@ -445,31 +445,57 @@ async function main() {
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
     const touchEnvironment = await page.evaluate(() => ({ maxTouchPoints: navigator.maxTouchPoints, hasTouch: 'ontouchstart' in window }));
     must(touchEnvironment.maxTouchPoints >= 2, 'Chromium CDP context exposes two touch points', touchEnvironment);
-    const ids = pinch.start.map(p => p.id);
+    const contactIds = pinch.start.map(p => p.id);
     let touchActive = false;
     try {
       await dispatchTouch(cdp, 'touchStart', [pinch.start[0]]);
       touchActive = true;
       await page.waitForTimeout(50);
-      let events = await trace(page);
-      let down = events.pointer.find(e => e.type === 'pointerdown' && e.trusted && e.pointerType === 'touch'
-        && e.targetCanvas && e.pointerId === pinch.start[0].id);
-      if (!down) {
+      const trustedDowns = async () => (await trace(page)).pointer.filter(e =>
+        e.type === 'pointerdown' && e.trusted && e.pointerType === 'touch' && e.targetCanvas);
+      const atContact = (event, point) =>
+        Math.hypot(Number(event.clientX) - point.x, Number(event.clientY) - point.y) < 3;
+      let first = (await trustedDowns()).find(e => atContact(e, pinch.start[0]));
+      if (!first) {
         const nudge = { ...pinch.start[0], x: pinch.start[0].x + 1 };
-        must((await hitCanvas(page, nudge)).exactCanvas, 'One-CSS-pixel touch capture nudge stays on canvas', nudge);
+        must((await hitCanvas(page, nudge)).exactCanvas, 'One-CSS-pixel first-contact nudge stays on actual sf-canvas', nudge);
         await dispatchTouch(cdp, 'touchMove', [nudge]);
-        await page.waitForTimeout(50);
         pinch.start[0] = nudge;
+        await page.waitForTimeout(60);
       }
-      events = await trace(page);
-      down = events.pointer.find(e => e.type === 'pointerdown' && e.trusted && e.pointerType === 'touch'
-        && e.targetCanvas && e.pointerId === pinch.start[0].id);
-      must(down, 'First actual trusted touch pointerdown reaches sf-canvas', { events: events.pointer.slice(-20), pinch });
-      await page.waitForFunction(id => window.__pfX02OfflineCameraTrace.pointer.some(e => e.type === 'gotpointercapture'
-        && e.trusted && e.pointerType === 'touch' && e.targetCanvas && e.pointerId === id), pinch.start[0].id, { timeout: 5000 });
+      first = (await trustedDowns()).find(e => atContact(e, pinch.start[0]));
+      must(first, 'First trusted DOM touch is observed at the first CDP contact location', {
+        events: (await trace(page)).pointer.slice(-20), contact: pinch.start[0]
+      });
+      await page.waitForFunction(id => window.__pfX02OfflineCameraTrace.pointer.some(e =>
+        e.type === 'gotpointercapture' && e.trusted && e.pointerType === 'touch'
+        && e.targetCanvas && e.pointerId === id), first.pointerId, { timeout: 5000 });
+
       await dispatchTouch(cdp, 'touchStart', [pinch.start[0], pinch.start[1]]);
       await page.waitForTimeout(80);
-      const captures = await waitCaptured(page, ids);
+      let trustedDownRecords = await trustedDowns();
+      let second = trustedDownRecords.find(e => e.pointerId !== first.pointerId && atContact(e, pinch.start[1]));
+      let secondCapture = second && (await trace(page)).pointer.some(e =>
+        e.type === 'gotpointercapture' && e.trusted && e.pointerType === 'touch'
+        && e.targetCanvas && e.pointerId === second.pointerId);
+      if (!second || !secondCapture) {
+        const nudge = { ...pinch.start[1], x: pinch.start[1].x + 1 };
+        must((await hitCanvas(page, nudge)).exactCanvas, 'One-CSS-pixel second-contact nudge stays on actual sf-canvas', nudge);
+        await dispatchTouch(cdp, 'touchMove', [pinch.start[0], nudge]);
+        pinch.start[1] = nudge;
+        await page.waitForTimeout(80);
+        trustedDownRecords = await trustedDowns();
+        second = trustedDownRecords.find(e => e.pointerId !== first.pointerId && atContact(e, pinch.start[1]));
+      }
+      must(second && second.pointerId !== first.pointerId && atContact(second, pinch.start[1]),
+        'Second distinct trusted DOM touch matches second CDP contact location', {
+          first, second, contacts: pinch.start, recentPointerEvents: (await trace(page)).pointer.slice(-24)
+        });
+      const domIds = [first.pointerId, second.pointerId];
+      const captures = await waitCaptured(page, domIds);
+      report.nativeContactToDom = contactIds.map((contactId, index) => ({
+        contactId, pointerId: domIds[index], contactPoint: pinch.start[index]
+      }));
       const started = await read(page);
       assertPhysical(beforePinch, started, 'Touch pinch start');
       const center = { x: pinch.center.x - beforePinch.rect.x, y: pinch.center.y - beforePinch.rect.y };
@@ -478,7 +504,7 @@ async function main() {
       for (let i = 1; i <= steps; i++) {
         const f = i / steps;
         const points = pinch.end.map((p, j) => ({
-          id: ids[j],
+          id: contactIds[j],
           x: Math.round(pinch.start[j].x + (p.x - pinch.start[j].x) * f),
           y: Math.round(pinch.start[j].y + (p.y - pinch.start[j].y) * f)
         }));
@@ -503,7 +529,7 @@ async function main() {
       near(pinchRatios.caliper, pinchRatios.micrometer, .07, 'Pinch uses one camera scale for both X02 instruments');
       must(pinchRatios.caliper > pinch.expectedScaleRatio - .10 && pinchRatios.caliper < pinch.expectedScaleRatio + .10,
         'Two-touch scale agrees with actual 92→124 CSS-pixel contact distance', { pinchRatios, expected: pinch.expectedScaleRatio });
-      const allTouch = (await trace(page)).pointer.filter(e => e.trusted && e.pointerType === 'touch' && ids.includes(e.pointerId));
+      const allTouch = (await trace(page)).pointer.filter(e => e.trusted && e.pointerType === 'touch' && domIds.includes(e.pointerId));
       const downs = allTouch.filter(e => e.type === 'pointerdown' && e.targetCanvas);
       const ups = allTouch.filter(e => e.type === 'pointerup' && e.targetCanvas);
       const cancels = allTouch.filter(e => e.type === 'pointercancel');
