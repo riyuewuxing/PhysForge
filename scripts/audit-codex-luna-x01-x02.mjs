@@ -263,27 +263,60 @@ const screenshot = async (page, host, row) => {
   report.screenshots.push({ file, bytes: bytes.length, sha256: sha256(bytes) });
   return { file, bytes: bytes.length, sha256: sha256(bytes) };
 };
+const pageDiagnostics = async page => page.evaluate(() => ({
+  url: location.href,
+  title: document.title,
+  readyState: document.readyState,
+  appShell: document.querySelector('[data-testid="app-shell"]')?.outerHTML.slice(0, 1200) ?? null,
+  canvasCount: document.querySelectorAll('[data-testid="simulation-canvas"],[data-testid="sf-canvas"]').length,
+  rootText: document.querySelector('#root')?.innerText.slice(0, 1200) ?? null,
+  rootHtml: document.querySelector('#root')?.innerHTML.slice(0, 2400) ?? null,
+  scripts: [...document.scripts].map(script => script.src).filter(Boolean)
+}));
 const openPage = async (host, row) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: 'zh-CN', serviceWorkers: 'block' });
   const page = await context.newPage();
   page.setDefaultTimeout(12000);
-  page.on('pageerror', error => report.errors.push({ host, preset: row.preset, type: 'pageerror', message: error.message }));
+  page.on('pageerror', error => report.errors.push({ host, preset: row.preset, type: 'pageerror', message: error.message, stack: error.stack }));
+  page.on('console', message => {
+    if (message.type() === 'error') report.errors.push({ host, preset: row.preset, type: 'console-error', message: message.text() });
+  });
+  page.on('requestfailed', request => report.errors.push({ host, preset: row.preset, type: 'request-failed', url: request.url(), failure: request.failure()?.errorText ?? null }));
   page.on('request', request => {
     if (!/^https?:/.test(request.url())) return;
     if (host !== 'web' || !request.url().startsWith(`${distServer.origin}/`)) {
       report.errors.push({ host, preset: row.preset, type: 'external-request', url: request.url() });
     }
   });
-  if (host === 'web') {
-    const id = modelIds[row.model];
-    await page.goto(`${distServer.origin}/PhysForge/?model=${id}`, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(expected => document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === expected, id, { timeout: 20000 });
-    await page.getByTestId('preset-select').selectOption(row.preset);
-  } else {
-    const html = htmlFiles.get(row.preset);
-    await page.goto(pathToFileURL(path.resolve(html)).href, { waitUntil: 'domcontentloaded' });
+  try {
+    if (host === 'web') {
+      const id = modelIds[row.model];
+      await page.goto(`${distServer.origin}/PhysForge/?model=${id}`, { waitUntil: 'domcontentloaded' });
+      try {
+        await page.waitForFunction(expected => document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === expected, id, { timeout: 20000 });
+      } catch (error) {
+        const screenshotEvidence = await screenshot(page, host, row);
+        const diagnostic = await pageDiagnostics(page);
+        const events = report.errors.filter(item => item.host === host && item.preset === row.preset);
+        throw new Error(`ENTRYPOINT_NOT_RENDERED: ${error.message}; diagnostics=${JSON.stringify(diagnostic)}; events=${JSON.stringify(events)}; screenshot=${screenshotEvidence.sha256}`);
+      }
+      await page.getByTestId('preset-select').selectOption(row.preset);
+    } else {
+      const html = htmlFiles.get(row.preset);
+      await page.goto(pathToFileURL(path.resolve(html)).href, { waitUntil: 'domcontentloaded' });
+    }
+    try {
+      await waitForDataset(page, host, row);
+    } catch (error) {
+      const screenshotEvidence = await screenshot(page, host, row);
+      const diagnostic = await pageDiagnostics(page);
+      const events = report.errors.filter(item => item.host === host && item.preset === row.preset);
+      throw new Error(`ENTRYPOINT_NOT_RENDERED: ${error.message}; diagnostics=${JSON.stringify(diagnostic)}; events=${JSON.stringify(events)}; screenshot=${screenshotEvidence.sha256}`);
+    }
+  } catch (error) {
+    await context.close();
+    throw error;
   }
-  await waitForDataset(page, host, row);
   const layerId = row.model === 'x01' ? 'tape' : 'main';
   const layerTestId = host === 'web' ? `${row.model}-layer-${layerId}` : `sf-layer-${layerId}`;
   const layer = page.getByTestId(layerTestId);
@@ -467,13 +500,19 @@ const runX02 = async (host, row) => {
 };
 
 try {
+  const failedEntrypoints = new Set();
   for (const host of ['web', 'offline']) {
     for (const row of cases) {
+      if (failedEntrypoints.has(host)) {
+        report.rows.push({ host, model: row.model, preset: row.preset, status: 'HOLD', error: 'Skipped after this entry point failed to render its first row.' });
+        continue;
+      }
       try {
         if (row.model === 'x01') await runX01(host, row);
         else await runX02(host, row);
       } catch (error) {
         report.rows.push({ host, model: row.model, preset: row.preset, status: 'HOLD', error: String(error?.stack ?? error) });
+        if (String(error?.message ?? error).includes('ENTRYPOINT_NOT_RENDERED')) failedEntrypoints.add(host);
       }
     }
   }
@@ -498,7 +537,8 @@ const concise = {
   schema: report.schema, status: report.status, sourceCommit: report.sourceCommit,
   webIndexHtml: report.webBuild.indexHtml, webOutputTreeSha256: report.webBuild.outputTree.sha256,
   standaloneHtml: Object.fromEntries(Object.entries(report.standaloneHtml).map(([id, record]) => [id, { bytes: record.bytes, sha256: record.sha256 }])),
-  rows: report.rows.map(row => ({ host: row.host, model: row.model, preset: row.preset, status: row.status, screenshot: row.screenshot?.sha256 ?? null, error: row.error ?? null }))
+  rows: report.rows.map(row => ({ host: row.host, model: row.model, preset: row.preset, status: row.status, screenshot: row.screenshot?.sha256 ?? null, error: row.error ?? null })),
+  errors: report.errors
 };
 fs.writeFileSync(path.join(outRoot, 'summary.json'), `${JSON.stringify(concise, null, 2)}\n`);
 console.log(JSON.stringify(concise));
