@@ -19,8 +19,12 @@ const report={source,product,host,entry,shard,scope:'X01_ACTUAL_LIVE_AND_RESET_T
 let server,origin,html;
 if(host==='offline'){
  html=path.join(out,'x01.html');
- const built=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',keys[0].preset,'--out',html],{encoding:'utf8',timeout:120000});
- assert.equal(built.status,0,built.stderr||built.error?.message||built.stdout);const bytes=fs.readFileSync(html);
+ if(process.env.PF_X01_HTML){const bytes=fs.readFileSync(process.env.PF_X01_HTML);assert.equal(sha(bytes),process.env.PF_X01_HTML_SHA256);fs.writeFileSync(html,bytes);}
+ else{
+  const built=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',keys[0].preset,'--out',html],{encoding:'utf8',timeout:120000});
+  assert.equal(built.status,0,built.stderr||built.error?.message||built.stdout);
+ }
+ const bytes=fs.readFileSync(html);
  report.html={file:'x01.html',bytes:bytes.length,sha256:sha(bytes)};
 }else({server,origin}=await startDistServer());
 const browser=await launchBrowser(),canvasId=host==='web'?'simulation-canvas':'sf-canvas';
@@ -56,9 +60,11 @@ try{for(const c of cases){
   if(host==='web'){
    await p.goto(origin+'/PhysForge/?model='+model+'&preset='+c.preset,{waitUntil:'domcontentloaded'});
    await p.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);
+   if(!await p.getByTestId('preset-select').isVisible()){await p.getByTestId('btn-tools-menu').click();await p.getByTestId('btn-tools-parameter-panel').click();}
    await p.getByTestId('preset-select').waitFor({state:'visible'});await selectPreset(p,c.preset,true);assert.equal(await p.getByTestId('preset-select').inputValue(),c.preset);
    if(await p.locator('html').getAttribute('data-theme')!==c.theme){await p.getByTestId('btn-tools-menu').click();await p.getByTestId('btn-theme').click();await p.waitForFunction(t=>document.documentElement.dataset.theme===t,c.theme);}
    if(await p.getByTestId('tools-menu').isVisible())await p.getByTestId('btn-tools-menu').click();
+   if(c.width<500&&await p.getByTestId('right-control-panel').isVisible()){await p.getByTestId('btn-tools-menu').click();await p.getByTestId('btn-tools-parameter-panel').click();}
    const actual=await p.evaluate(()=>[...document.scripts].map(e=>e.src).find(s=>/\/assets\/index-[^/]+\.js$/.test(s)));assert.equal(new URL(actual).pathname,entry);
   }else{
    await p.goto(pathToFileURL(html).href);await p.getByTestId('singlefile-shell').waitFor();assert.equal(await p.getByTestId('singlefile-shell').getAttribute('data-model-id'),model);
@@ -107,7 +113,7 @@ try{for(const c of cases){
    const running=await snap(mode,'running');assert.ok(running.physics.t>.12);
    await play.click();const paused=await snap(mode,'paused');assert.ok(paused.physics.t>=running.physics.t);await settle();assert.equal((await read()).t,paused.physics.t);
    for(const s of [running,paused])assert.deepEqual(physical(s.physics),physical(initial.physics),'visual edit changed physical tape or fit on playback');
-   const reset=transport.getByRole('button',{name:host==='web'?'重置':'复位',exact:true});await reset.click();
+   const reset=host==='web'?transport.getByTestId('btn-reset'):transport.getByRole('button',{name:'复位',exact:true});await reset.click();
    await p.waitForFunction(id=>JSON.parse(document.querySelector('[data-testid="'+id+'"]').dataset.mechanicsErrorRendered).t===0,canvasId);
    const restored=await snap(mode,'reset');assert.deepEqual(physical(restored.physics),physical(initial.physics));
   }
