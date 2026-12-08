@@ -14,7 +14,8 @@ export interface B5HandleCaption {
 
 /** One shared reservation/paint rectangle for the B5 initial phase point.
  * It describes caption ink only; never use it as a hit radius or drag target.
- * Compact/reference views keep their existing label layout.
+ * Compact views keep their existing label layout; reference desktop keeps
+ * its exact font sizes but uses collision-aware placement.
  */
 export function layoutB5HandleCaption(
   ctx: CanvasRenderingContext2D,
@@ -24,8 +25,9 @@ export function layoutB5HandleCaption(
   mark: number,
   obstacles: readonly LabelObstacle[]
 ): B5HandleCaption | null {
-  const scale=Math.min(vp.width/1024,vp.height/571);
-  if(!(scale>1.15))return null;
+  if(vp.width<600||vp.height<300)return null;
+  const rawScale=Math.min(vp.width/1024,vp.height/571);
+  const scale=rawScale>1.15?rawScale:1;
   const idleFont='bold '+Math.round(11*scale)+'px sans-serif';
   const hoverFont='bold '+Math.round(12*scale)+'px sans-serif';
   const padding=6*scale,margin=6;
