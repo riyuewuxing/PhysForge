@@ -1,0 +1,5 @@
+# R460 paired authentic native classroom disk radius evidence
+
+E05 disconnected-only exact [48181599625](https://github.com/riyuewuxing/PhysForge/actions/runs/48181599625), product source `185e9b8cb9ba523797442d7b267faec54835127a`, artifact 16227981259, ZIP `d4f625232e0fee64641d003aedcd1c6e1815fec76690bd58ff1149e18b44aa02`, report `125c32bbf84dc331e7abe3aeb2a3ab035a0f6088c1032d2de6024011e0f70b8b`, two original PNGs and exact HTML file `df2172091a7c0d055564e3c6eb4e8eaf6659e1483c4091f70ea8b8af76d9092a` verified. Real native direct loop-size radius changed 1→.8 m, trusted true canvas pointer capture and 12 frozen-camera samples mid-drag, correct represented values/independent analytic equations at t=0 with no history rewrite. Paired with earlier exact R454 Web pass, not repeated. Single safe authored case only, no wider E05 or physical device claim.
+
+E09 new candidate for one exact missing authored resonance stock, not previous detuned U_m or passive cases. Native R 2→3 Ω only, zero instantaneous startup current distinguished from steady periodic reference, independently closed-form early transient at six real rendered time samples. Pending public exact artifact.
