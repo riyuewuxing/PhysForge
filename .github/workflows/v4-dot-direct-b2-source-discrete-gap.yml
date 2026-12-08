@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 exact source and RC discrete finish (R248)
+name: PhysForge Dot B2 exact source and RC discrete finish (R251)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
