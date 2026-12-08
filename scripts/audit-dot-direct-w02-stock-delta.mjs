@@ -172,7 +172,8 @@ function assertT0Unchanged(before,after,targetKey,label){
  close(after.stepsRun,0,0,label+' does not advance the solver during direct change');
  close(after.screenAverageSamples,0,0,label+' does not fabricate screen samples');
  for(const k of PARAMS)if(k!==targetKey&&before[k]!==undefined)
-  close(after[k],before[k],1e-9,label+' leaves unrelated parameter '+k+' unchanged');
+  if(typeof before[k]==='number'&&typeof after[k]==='number')close(after[k],before[k],1e-9,label+' leaves unrelated parameter '+k+' unchanged');
+  else assert.equal(after[k],before[k],label+' leaves unrelated parameter '+k+' unchanged');
 }
 function exactGeometryOracle(row,r,label){
  const g=geometryFor(r);

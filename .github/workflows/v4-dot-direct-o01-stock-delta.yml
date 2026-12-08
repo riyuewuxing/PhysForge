@@ -1,4 +1,4 @@
-name: PhysForge Dot O01 measured pixel aperture and offline observable handles (R149)
+name: PhysForge Dot O01 measured pixel aperture and offline observable handles (R152 exact revised offline host pin)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

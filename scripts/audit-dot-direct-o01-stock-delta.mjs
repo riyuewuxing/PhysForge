@@ -21,7 +21,7 @@ const CONTROL_BLOBS={
   'simulations/optics-wave-interference/engine.ts':'d367b362ea9024128a56a06e35942a9fe539c27a',
   'simulations/optics-wave-interference/presets.ts':'c5eff48375cfe37128e4cceb4176df68e4c65ee6',
   'simulations/optics-wave-interference/sceneGeometry.ts':'ba3c79811da75305088087c0ca8ec9897683646f',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx':'9dcaf005d7b6fa6508e14086852675d8ef32d63e',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx':'fcce36421b2692421312c33d349948f5c314e13f',
   'apps/web/src/components/SimulationStage.tsx':'d923db097398eb6ce73749d4c35ff0f07ae9742f'
 };
 const CASES=[
