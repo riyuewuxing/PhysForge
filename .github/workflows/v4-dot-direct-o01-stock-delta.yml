@@ -1,4 +1,4 @@
-name: PhysForge Dot O01 Newton two-dimensional measured aperture (R159)
+name: PhysForge Dot O01 Newton-only file-origin actual rendered handle (R168)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -78,16 +78,16 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Actual standalone O01 classroom fixture and web source stamp
+      - name: Actual disconnected O01 model-mode transition fixture and source stamp
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          mkdir -p artifacts/o01-wedge-real-file
-          node apps/singlefile-exporter/export.mjs --model optics-wave-interference --preset air-wedge-concave-defect --out artifacts/o01-wedge-real-file/optics-wave-interference.html
-          (cd artifacts/o01-wedge-real-file; sha256sum optics-wave-interference.html > SHA256SUMS)
+          mkdir -p artifacts/o01-newton-file-r161
+          node apps/singlefile-exporter/export.mjs --model optics-wave-interference --preset air-wedge-concave-defect --out artifacts/o01-newton-file-r161/optics-wave-interference.html
+          (cd artifacts/o01-newton-file-r161; sha256sum optics-wave-interference.html > SHA256SUMS)
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import {createHash} from 'node:crypto';
-          const bytes=fs.readFileSync('artifacts/o01-wedge-real-file/optics-wave-interference.html');
+          const bytes=fs.readFileSync('artifacts/o01-newton-file-r161/optics-wave-interference.html');
           fs.writeFileSync('apps/web/dist/t02-build-provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,o01OfflineSha256:createHash('sha256').update(bytes).digest('hex')}));
           JS
           cp apps/web/dist/t02-build-provenance.json artifacts/premerge/
@@ -98,7 +98,7 @@ jobs:
           name: dot-direct-o01-stock-delta
           path: |
             artifacts/premerge/
-            artifacts/o01-wedge-real-file/
+            artifacts/o01-newton-file-r161/
             artifacts/o01-stock-direct-delta/
           if-no-files-found: error
           retention-days: 14

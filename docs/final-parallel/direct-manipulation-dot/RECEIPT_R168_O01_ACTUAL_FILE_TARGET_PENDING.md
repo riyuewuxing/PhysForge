@@ -1,0 +1,3 @@
+# R168 O01 Newton disconnected renderer witness
+
+Exact R161 product added renderer-local O01 telemetry, with no handle/camera/layer/raster/physics change. New audit `5369eb3f8bf3f14f541e287f86031564145bff45` tests only both missing Newton file-origin mode transitions with the same wedge-start exact fixture as prior runs, the actual renderer's declared/visible target in canvas CSS, same-source gold/white painted raster and real trusted hover and capture before accepting an inverse. A target absent/hidden in the raster is HOLD even if metadata exists. Properly serialized layer toggle is diagnostic only, never sufficient acceptance. Web two Newton and four prior wedge cases preserved and not repeated. No formal ledger change until exact durable evidence.
