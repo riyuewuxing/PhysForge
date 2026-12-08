@@ -23,12 +23,12 @@ Script: [`scripts/audit-dot-direct-m05-mode-switch.mjs`](../../../scripts/audit-
 Script blob: `a06114fced5c9be67123b6b4fb8d6f183517f3b6`  
 Script commit: `d7db5da249d54e41e74e6e93a075f66759dfedc2`
 
-The audit runs only authored stock `plank-smooth-ground-momentum` at the initial time and operates the real native selector via trusted keyboard input, plank → conveyor → plank. In either host it requires:
+The audit runs only authored stock `plank-smooth-ground-momentum` at the initial time and operates the real native selector via trusted keyboard input, plank → conveyor → plank. It then takes one actual UI single-step in each mode, checks the independently predicted constant-acceleration kinematics and friction work/heat, and resets before switching modes. This is not a long-time trajectory replay. In either host it requires:
 
 1. One unambiguous native select with the exact authored option order and trusted keyboard/change events.
 2. The mode-specific editable fields appear for the active model and disappear for the inactive model, while shared authored values remain correct.
-3. The actual host canvas publishes the selected mode at `t=0`; the state remains paused and returns to its original plank readouts after switching back.
-4. Rendered friction, acceleration, energy, and contact state agree with an independent classroom Coulomb-friction calculation using classroom gravity `g=9.8 m/s²`: for this stock, `m1=2 kg`, `m2=4 kg`, `mu=0.2`, and `v1=6 m/s`; conveyor `v_belt=4 m/s`, plank `v2=0 m/s`. The expected initial block friction is `−3.92 N`, block acceleration `−1.96 m/s²`, and plank acceleration `+0.98 m/s²`; the conveyor is a prescribed-velocity carrier with zero carrier acceleration.
+3. The actual host canvas publishes the selected mode at `t=0`; each single-step advances only a short interval; reset returns to the same `t=0` readouts before the next selector transition.
+4. Rendered friction, acceleration, energy, and contact state at `t=0`, plus one-step positions, velocities, relative slip, and friction heat, agree with independent classroom Coulomb-friction and constant-acceleration calculations using classroom gravity `g=9.8 m/s²`: for this stock, `m1=2 kg`, `m2=4 kg`, `mu=0.2`, and `v1=6 m/s`; conveyor `v_belt=4 m/s`, plank `v2=0 m/s`. The expected initial block friction is `−3.92 N`, block acceleration `−1.96 m/s²`, and plank acceleration `+0.98 m/s²`; the conveyor is a prescribed-velocity carrier with zero carrier acceleration.
 5. No page errors, external HTTP(S) requests, or failed requests; screenshots, exact offline HTML hash, source/product SHAs, source pins, and raw event trace are kept in the report.
 
 Commands for a standard public runner with the matching Web build and dependencies:
