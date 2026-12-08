@@ -1,0 +1,230 @@
+{
+  "scope": "B3 compact 1024x768 CSS viewport / DPR 2: prism apex G + 589nm-reference n1 S; double-slit wavelength, slit-spacing, and screen-distance S; web/file parity",
+  "source": "d5c0260e42cbfef7b8665400c5b7467bff144e13",
+  "viewport": {
+    "width": 1024,
+    "height": 768,
+    "deviceScaleFactor": 2
+  },
+  "reusedEvidence": [
+    "R2/R29 prior TIR/material, B3 geometry, and broad web/file cases; not repeated"
+  ],
+  "holds": [
+    "No physical touchscreen or hardware DPR test; browser-native mouse pointer only.",
+    "Only prism dispersion and double-slit modes are newly exercised; this is not full B3 A–G or model qualification.",
+    "No prism spectral-band pixel metrology, all six B3 presets, export, animation, or hidden-layer matrix is claimed.",
+    "Consumes an already-built public web dist and offline HTML fixture; this script does not build or invoke Actions."
+  ],
+  "hosts": {
+    "web": {
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "dpr": 2,
+        "onLine": true
+      },
+      "prism": {
+        "initial": {
+          "nYellow": 1.52,
+          "apexDeg": 60,
+          "incidentDeg": 45,
+          "deviationDeg": 39.261709172623554,
+          "expectedDeviationDeg": 39.26170917262357
+        },
+        "afterGeometry": {
+          "incidentDeg": 45,
+          "apexDeg": 50,
+          "nYellow": 1.52,
+          "deviationDeg": 30.183837754669106
+        },
+        "afterScalar": {
+          "incidentDeg": 45,
+          "apexDeg": 50,
+          "nYellow": 1.6,
+          "referenceWavelengthNm": 589,
+          "deviationDeg": 35.16276175049053,
+          "expectedDeviationDeg": 35.162761750490525
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2,
+          "onLine": true
+        },
+        "inputMethod": "native mouse on painted prism vertex + native mouse on local scalar button, numeric form entry and Apply"
+      },
+      "doubleSlit": {
+        "presetInputs": {
+          "wavelengthNm": 600,
+          "slitSeparationMm": 0.5,
+          "screenDistanceM": 1.5
+        },
+        "steps": [
+          {
+            "key": "wavelengthNm",
+            "value": 650,
+            "inputs": {
+              "wavelengthNm": 650,
+              "slitSeparationMm": 0.5,
+              "screenDistanceM": 1.5
+            },
+            "fringeSpacingMm": 1.95,
+            "expectedMm": 1.95
+          },
+          {
+            "key": "slitSeparationMm",
+            "value": 0.6,
+            "inputs": {
+              "wavelengthNm": 650,
+              "slitSeparationMm": 0.6,
+              "screenDistanceM": 1.5
+            },
+            "fringeSpacingMm": 1.6250000000000002,
+            "expectedMm": 1.625
+          },
+          {
+            "key": "screenDistanceM",
+            "value": 2,
+            "inputs": {
+              "wavelengthNm": 650,
+              "slitSeparationMm": 0.6,
+              "screenDistanceM": 2
+            },
+            "fringeSpacingMm": 2.166666666666667,
+            "expectedMm": 2.166666666666667
+          }
+        ],
+        "final": {
+          "wavelengthNm": 650,
+          "slitSeparationMm": 0.6,
+          "screenDistanceM": 2,
+          "fringeSpacingMm": 2.166666666666667
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2,
+          "onLine": true
+        },
+        "inputMethod": "native mouse on object-local scalar button, numeric form entry and Apply"
+      }
+    },
+    "offline": {
+      "viewport": {
+        "width": 1024,
+        "height": 768,
+        "dpr": 2,
+        "onLine": false
+      },
+      "prism": {
+        "initial": {
+          "nYellow": 1.52,
+          "apexDeg": 60,
+          "incidentDeg": 45,
+          "deviationDeg": 39.261709172623554,
+          "expectedDeviationDeg": 39.26170917262357
+        },
+        "afterGeometry": {
+          "incidentDeg": 45,
+          "apexDeg": 50,
+          "nYellow": 1.52,
+          "deviationDeg": 30.183837754669106
+        },
+        "afterScalar": {
+          "incidentDeg": 45,
+          "apexDeg": 50,
+          "nYellow": 1.6,
+          "referenceWavelengthNm": 589,
+          "deviationDeg": 35.16276175049053,
+          "expectedDeviationDeg": 35.162761750490525
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2,
+          "onLine": false
+        },
+        "inputMethod": "native mouse on painted prism vertex + native mouse on local scalar button, numeric form entry and Apply"
+      },
+      "doubleSlit": {
+        "presetInputs": {
+          "wavelengthNm": 600,
+          "slitSeparationMm": 0.5,
+          "screenDistanceM": 1.5
+        },
+        "steps": [
+          {
+            "key": "wavelengthNm",
+            "value": 650,
+            "inputs": {
+              "wavelengthNm": 650,
+              "slitSeparationMm": 0.5,
+              "screenDistanceM": 1.5
+            },
+            "fringeSpacingMm": 1.95,
+            "expectedMm": 1.95
+          },
+          {
+            "key": "slitSeparationMm",
+            "value": 0.6,
+            "inputs": {
+              "wavelengthNm": 650,
+              "slitSeparationMm": 0.6,
+              "screenDistanceM": 1.5
+            },
+            "fringeSpacingMm": 1.6250000000000002,
+            "expectedMm": 1.625
+          },
+          {
+            "key": "screenDistanceM",
+            "value": 2,
+            "inputs": {
+              "wavelengthNm": 650,
+              "slitSeparationMm": 0.6,
+              "screenDistanceM": 2
+            },
+            "fringeSpacingMm": 2.166666666666667,
+            "expectedMm": 2.166666666666667
+          }
+        ],
+        "final": {
+          "wavelengthNm": 650,
+          "slitSeparationMm": 0.6,
+          "screenDistanceM": 2,
+          "fringeSpacingMm": 2.166666666666667
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2,
+          "onLine": false
+        },
+        "inputMethod": "native mouse on object-local scalar button, numeric form entry and Apply"
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "host": "web",
+      "file": "web-prism-reference-589nm-1024x768-dpr2.png",
+      "sha256": "21b108f0ff2b85b9be5daa75aab46f4e4884b5b9d7d86d9a32508f15152b7535"
+    },
+    {
+      "host": "web",
+      "file": "web-double-slit-lambda-d-l-1024x768-dpr2.png",
+      "sha256": "f2571a0dabf96ad07cfc5a99313d08ad07fb97d6cef0ab742634e188813a6a54"
+    },
+    {
+      "host": "offline",
+      "file": "offline-prism-reference-589nm-1024x768-dpr2.png",
+      "sha256": "d230ab721d92eb3c77978d7e41a3ddc1301d21d0b7e26280058f43f605d86ec4"
+    },
+    {
+      "host": "offline",
+      "file": "offline-double-slit-lambda-d-l-1024x768-dpr2.png",
+      "sha256": "cc9ebbce82a886bb8a59bd070b6336b968cd5a85ea8828d8009bb91014e5dde8"
+    }
+  ],
+  "errors": [],
+  "status": "SCOPED_PASS"
+}

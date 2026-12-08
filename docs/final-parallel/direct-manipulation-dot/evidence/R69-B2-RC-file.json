@@ -1,0 +1,239 @@
+{
+  "source": "24c1a42b8e5b41dbb321f4f680703d3e7427d888",
+  "model": "builder-circuit-mna",
+  "host": "file",
+  "status": "PASS_SCOPED",
+  "images": [
+    {
+      "file": "rc-charging-curve-direct-initial.png",
+      "sha256": "97a6447d59e1b1c07e88dded2d4f7609b8ffec412b6a7ddba9e7929508cf7d3a",
+      "bytes": 140795
+    },
+    {
+      "file": "rc-charging-curve-paused-trajectory.png",
+      "sha256": "8012628e6d22a925eb33aadb562b6e0fdec5162b472c6ed3fad8aa509c574750",
+      "bytes": 156601
+    },
+    {
+      "file": "rc-discharging-curve-direct-initial.png",
+      "sha256": "aae36ba42a5c41978f871b5e09e9b11a9a0a4dce7239409315367592355d27e4",
+      "bytes": 139878
+    },
+    {
+      "file": "rc-discharging-curve-paused-trajectory.png",
+      "sha256": "f0f2dde812aace37b48c0826bd2019893f6f497b55754d07f665a7d66b7cfd60",
+      "bytes": 152737
+    }
+  ],
+  "rows": [
+    {
+      "preset": "rc-charging-curve",
+      "status": "PASS_SCOPED",
+      "stock": {
+        "t": 0,
+        "tau": 0.5,
+        "U": 0,
+        "I": 1,
+        "actual": {
+          "t": 0,
+          "topology": "rc-transient",
+          "totalCurrent": 1,
+          "terminalVoltage": 0,
+          "outputPower": 9,
+          "efficiency": 0,
+          "branchCurrent1": 1,
+          "branchCurrent2": 0,
+          "capVoltage": 0,
+          "capCurrent": 1,
+          "capCharge": 0,
+          "capacitorEnergy": 0,
+          "timeConstant": 0.5,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 9,
+          "sourceCurrent": 1
+        }
+      },
+      "initial": {
+        "t": 0,
+        "tau": 0.55,
+        "U": 0,
+        "I": 1.0909090909090908,
+        "actual": {
+          "t": 0,
+          "topology": "rc-transient",
+          "totalCurrent": 1.0909090909090908,
+          "terminalVoltage": 0,
+          "outputPower": 10.71074380165289,
+          "efficiency": 0,
+          "branchCurrent1": 1.0909090909090908,
+          "branchCurrent2": 0,
+          "capVoltage": 0,
+          "capCurrent": 1.0909090909090908,
+          "capCharge": 0,
+          "capacitorEnergy": 0,
+          "timeConstant": 0.55,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 9.818181818181818,
+          "sourceCurrent": 1.0909090909090908
+        }
+      },
+      "played": {
+        "t": 0.3666666666666666,
+        "tau": 0.55,
+        "U": 5.838994571608895,
+        "I": 0.5600914025810095,
+        "actual": {
+          "t": 0.3666666666666666,
+          "topology": "rc-transient",
+          "totalCurrent": 0.5600914025810094,
+          "terminalVoltage": 5.838994571608897,
+          "outputPower": 2.8233214132064615,
+          "efficiency": 0,
+          "branchCurrent1": 0.5600914025810094,
+          "branchCurrent2": 0,
+          "capVoltage": 5.838994571608897,
+          "capCurrent": 0.5600914025810094,
+          "capCharge": 0.2919497285804448,
+          "capacitorEnergy": 0.852346440181954,
+          "timeConstant": 0.55,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 10.879817194837981,
+          "sourceCurrent": 0.5600914025810094
+        }
+      },
+      "reset": {
+        "t": 0,
+        "tau": 0.55,
+        "U": 0,
+        "I": 1.0909090909090908,
+        "actual": {
+          "t": 0,
+          "topology": "rc-transient",
+          "totalCurrent": 1.0909090909090908,
+          "terminalVoltage": 0,
+          "outputPower": 10.71074380165289,
+          "efficiency": 0,
+          "branchCurrent1": 1.0909090909090908,
+          "branchCurrent2": 0,
+          "capVoltage": 0,
+          "capCurrent": 1.0909090909090908,
+          "capCharge": 0,
+          "capacitorEnergy": 0,
+          "timeConstant": 0.55,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 9.818181818181818,
+          "sourceCurrent": 1.0909090909090908
+        }
+      },
+      "html": {
+        "sha256": "aef80451ba7b9226670675a38ca71fe4e62ab4f6ae9c1cbf4f42eee0a12e6369",
+        "bytes": 2200745
+      }
+    },
+    {
+      "preset": "rc-discharging-curve",
+      "status": "PASS_SCOPED",
+      "stock": {
+        "t": 0,
+        "tau": 0.45,
+        "U": 10,
+        "I": -1.1111111111111112,
+        "actual": {
+          "t": 0,
+          "topology": "rc-transient",
+          "totalCurrent": -1.1111111111111112,
+          "terminalVoltage": 10,
+          "outputPower": 11.111111111111112,
+          "efficiency": 0,
+          "branchCurrent1": -1.1111111111111112,
+          "branchCurrent2": 0,
+          "capVoltage": 10,
+          "capCurrent": -1.1111111111111112,
+          "capCharge": 0.5,
+          "capacitorEnergy": 2.5,
+          "timeConstant": 0.45,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 0,
+          "sourceCurrent": 0
+        }
+      },
+      "initial": {
+        "t": 0,
+        "tau": 0.96,
+        "U": 10,
+        "I": -0.8333333333333334,
+        "actual": {
+          "t": 0,
+          "topology": "rc-transient",
+          "totalCurrent": -0.8333333333333334,
+          "terminalVoltage": 10,
+          "outputPower": 8.333333333333334,
+          "efficiency": 0,
+          "branchCurrent1": -0.8333333333333334,
+          "branchCurrent2": 0,
+          "capVoltage": 10,
+          "capCurrent": -0.8333333333333334,
+          "capCharge": 0.8,
+          "capacitorEnergy": 4,
+          "timeConstant": 0.96,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 0,
+          "sourceCurrent": 0
+        }
+      },
+      "played": {
+        "t": 0.36249999999999993,
+        "tau": 0.96,
+        "U": 6.855017914284717,
+        "I": -0.5712514928570598,
+        "actual": {
+          "t": 0.36249999999999993,
+          "topology": "rc-transient",
+          "totalCurrent": -0.5712514928570601,
+          "terminalVoltage": 6.855017914284721,
+          "outputPower": 3.9159392170970375,
+          "efficiency": 0,
+          "branchCurrent1": -0.5712514928570601,
+          "branchCurrent2": 0,
+          "capVoltage": 6.855017914284721,
+          "capCurrent": -0.5712514928570601,
+          "capCharge": 0.5484014331427777,
+          "capacitorEnergy": 1.879650824206578,
+          "timeConstant": 0.96,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 0,
+          "sourceCurrent": 0
+        }
+      },
+      "reset": {
+        "t": 0,
+        "tau": 0.96,
+        "U": 10,
+        "I": -0.8333333333333334,
+        "actual": {
+          "t": 0,
+          "topology": "rc-transient",
+          "totalCurrent": -0.8333333333333334,
+          "terminalVoltage": 10,
+          "outputPower": 8.333333333333334,
+          "efficiency": 0,
+          "branchCurrent1": -0.8333333333333334,
+          "branchCurrent2": 0,
+          "capVoltage": 10,
+          "capCurrent": -0.8333333333333334,
+          "capCharge": 0.8,
+          "capacitorEnergy": 4,
+          "timeConstant": 0.96,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 0,
+          "sourceCurrent": 0
+        }
+      },
+      "html": {
+        "sha256": "64953e8c2d13e815db1c5f090b8ecca807e7f4e86829b5035903870afcb5951d",
+        "bytes": 2200748
+      }
+    }
+  ],
+  "errors": []
+}
