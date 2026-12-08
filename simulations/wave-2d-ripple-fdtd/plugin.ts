@@ -8,7 +8,7 @@ import {
   stepWaveFdtd,
   type WaveFdtdParams,
   type WaveFdtdState,
-  DX,WALL_I
+  DX,WALL_I,SOURCE_I,SPONGE_CELLS
 } from './engine.js';
 
 const paramSchema: readonly ParamFieldSpec<WaveFdtdParams>[] = [
@@ -43,6 +43,12 @@ export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveF
   },
   paramSchema,
   getParamFields:p=>{const keys=['mode','wavelengthCells','waveSpeed','amplitude',...(p.mode==='double-slit'?['slitSepCells','slitWidthCells']:p.mode==='refraction-prism'?['refractiveIndexN']:['slitWidthCells'])];return keys.flatMap(k=>paramSchema.filter(f=>f.key===k)).map(f=>f.key==='slitWidthCells'?{...f,label:p.mode==='obstacle-diffraction'?'障碍物半宽（实际宽 2w+1 格）':'实际开口宽度'}:f);},
+  getDirectScalarGroups:p=>[
+    {id:'wave-source',label:'波源参数',keys:['wavelengthCells','waveSpeed','amplitude'],
+      position:{x:gridX(SOURCE_I)-.95,y:gridY(0)+.15},requiredLayer:'waveField'},
+    ...(p.mode==='refraction-prism'?[{id:'refraction-medium',label:'介质参数',keys:['refractiveIndexN'],
+      position:{x:gridX(WALL_I)-.75,y:gridY(0)+.15},requiredLayer:'waveField'}]:[])
+  ],
   presets: waveFdtdPresets,
   defaultView: {scale:(p,v)=>Math.min((v.width-60)/14,(v.height-60)/9)/(.24*Math.min(v.width,v.height)),minScale:.0001},
   engine: {
@@ -62,10 +68,52 @@ export const wave2dRippleFdtdPlugin = Object.assign(defineSimulationPlugin<WaveF
     {key:'peakScreenIntensity',label:'屏上峰值平均 u²',unit:'u²',color:'#4ade80'},
     {key:'courantNumber',label:'实际 CFL',unit:'',color:'#94a3b8'}
   ],
-  getControlHandles:(s,p)=>p.mode==='double-slit'&&s.geometry.valid&&s.geometry.apertures.length===2?[{
-    id:'slit-sep',label:'d='+s.geometry.separationCells+' 格',position:{x:gridX(WALL_I),y:gridY(s.geometry.apertures[0]!.centerJ)},handleKind:'point',color:'#fbbf24',
-    onDrag:wp=>({slitSepCells:Math.round(Math.max(14,Math.min(52,Math.abs(wp.y)/DX*2))/2)*2})
-  }]:[],
+  getControlHandles:(s,p)=>{
+    if(s.t!==0||!s.geometry.valid)return [];
+    const wallX=gridX(WALL_I),wallLeft=wallX-1.5*DX,wallRight=wallX+1.5*DX;
+    const aperture=s.geometry.apertures[0];
+    const widthMax=p.mode==='double-slit'?Math.min(20,s.geometry.separationCells-1):20;
+    const widthHandle=(aperture&&(p.mode==='double-slit'||p.mode==='single-slit'))?{
+      id:'slit-width',label:'a='+s.geometry.widthCells+' 格',
+      position:{x:wallX,y:gridY(aperture.firstJ)+DX/2},handleKind:'point' as const,color:'#fbbf24',
+      requiredLayer:'waveField',showLabelWhenIdle:false,
+      hitSegment:{from:{x:wallLeft,y:gridY(aperture.firstJ)+DX/2},to:{x:wallRight,y:gridY(aperture.firstJ)+DX/2}},
+      onDrag:(wp:{x:number;y:number})=>{
+        if(!Number.isFinite(wp.y))return {slitWidthCells:p.slitWidthCells};
+        const centerY=gridY(aperture.centerJ);
+        const width=Math.round(2*Math.abs(wp.y-centerY)/DX);
+        return {slitWidthCells:Math.max(3,Math.min(widthMax,width))};
+      }
+    }:undefined;
+    const separationA=s.geometry.apertures[0],separationB=s.geometry.apertures[1];
+    const separationHandle=p.mode==='double-slit'&&separationA&&separationB?{
+      id:'slit-sep',label:'d='+s.geometry.separationCells+' 格',
+      position:{x:wallX-.5,y:gridY(separationA.centerJ)},handleKind:'point' as const,color:'#fbbf24',
+      requiredLayer:'waveField',showLabelWhenIdle:false,
+      hitSegment:{from:{x:wallX-.5,y:gridY(separationA.centerJ)},to:{x:wallX-.5,y:gridY(separationB.centerJ)}},
+      onDrag:(wp:{x:number;y:number})=>{
+        if(!Number.isFinite(wp.y))return {slitSepCells:p.slitSepCells};
+        const midpoint=(gridY(separationA.centerJ)+gridY(separationB.centerJ))/2;
+        const halfSeparationCells=Math.round(Math.abs(wp.y-midpoint)/DX);
+        const minSeparation=Math.max(14,2*Math.floor(s.geometry.widthCells/2)+2);
+        return {slitSepCells:Math.max(minSeparation,Math.min(52,halfSeparationCells*2))};
+      }
+    }:undefined;
+    const obstacle=s.geometry.blockedRuns[0];
+    const obstacleHandle=p.mode==='obstacle-diffraction'&&obstacle?{
+      id:'obstacle-half-width',label:'w='+Math.floor((obstacle.lastJ-obstacle.firstJ)/2)+' 格',
+      position:{x:wallX,y:gridY(obstacle.firstJ)+DX/2},handleKind:'point' as const,color:'#fbbf24',
+      requiredLayer:'waveField',showLabelWhenIdle:false,
+      hitSegment:{from:{x:wallLeft,y:gridY(obstacle.firstJ)+DX/2},to:{x:wallRight,y:gridY(obstacle.firstJ)+DX/2}},
+      onDrag:(wp:{x:number;y:number})=>{
+        if(!Number.isFinite(wp.y))return {slitWidthCells:p.slitWidthCells};
+        const centerY=(gridY(obstacle.firstJ)+gridY(obstacle.lastJ))/2;
+        const halfWidth=Math.round(Math.abs(wp.y-centerY)/DX-.5);
+        return {slitWidthCells:Math.max(3,Math.min(20,halfWidth))};
+      }
+    }:undefined;
+    return [...(separationHandle?[separationHandle]:[]),...(widthHandle?[widthHandle]:[]),...(obstacleHandle?[obstacleHandle]:[])];
+  },
   sceneSerializer: {
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',

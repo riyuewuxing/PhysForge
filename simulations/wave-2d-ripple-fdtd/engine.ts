@@ -19,19 +19,39 @@ export interface WaveFdtdState{
   readonly fdtdRef:Readonly<{dt:number;uCurr:Float32Array;uPrev:Float32Array}>;
 }
 export function rippleGeometry(p:WaveFdtdParams):RippleGeometry{
-  const width=Math.max(1,Math.round(p.slitWidthCells)),sep=Math.max(1,Math.round(p.slitSepCells));
+  // Grid geometry is a discrete input, not a continuously rounded illustration.
+  // Preserve the requested values for an explicit invalid-state diagnostic and
+  // construct no aperture when the request is outside the declared grid domain.
+  const requestedWidth=p.slitWidthCells,requestedSeparation=p.slitSepCells;
+  const widthIsGridInput=Number.isSafeInteger(requestedWidth)&&requestedWidth>=3&&requestedWidth<=20;
+  const separationIsGridInput=Number.isSafeInteger(requestedSeparation)&&requestedSeparation>=14&&requestedSeparation<=52;
+  const width=widthIsGridInput?requestedWidth:0,sep=separationIsGridInput?requestedSeparation:0;
   const aperture=(firstJ:number):Aperture=>({firstJ,lastJ:firstJ+width-1,centerJ:firstJ+(width-1)/2,widthCells:width});
   const first=Math.round(CENTER_J-(width-1)/2-sep/2);
-  const apertures=p.mode==='double-slit'?[aperture(first),aperture(first+sep)]:p.mode==='single-slit'?[aperture(Math.round(CENTER_J-(width-1)/2))]:[];
-  const valid=p.mode!=='double-slit'||(sep>width&&apertures.every(a=>a.firstJ>=SPONGE_CELLS&&a.lastJ<GRID_NY-SPONGE_CELLS));
+  const candidates=p.mode==='double-slit'?[aperture(first),aperture(first+sep)]
+    :p.mode==='single-slit'?[aperture(Math.round(CENTER_J-(width-1)/2))]:[];
+  const insideActiveGrid=(a:Aperture)=>a.firstJ>=SPONGE_CELLS&&a.lastJ<GRID_NY-SPONGE_CELLS;
+  const valid=p.mode==='double-slit'
+    ? widthIsGridInput&&separationIsGridInput&&sep>width&&candidates.every(insideActiveGrid)
+    : p.mode==='single-slit'
+      ? widthIsGridInput&&candidates.every(insideActiveGrid)
+      : p.mode==='obstacle-diffraction'
+        ? widthIsGridInput&&CENTER_J-width>=SPONGE_CELLS&&CENTER_J+width<GRID_NY-SPONGE_CELLS
+        : true;
+  const apertures=valid?candidates:[];
   const boundaryI=Array.from({length:GRID_NY},(_,j)=>WALL_I+Math.round((j-CENTER_J)*.35));
-  const blocked=(j:number)=>p.mode==='refraction-prism'?false:p.mode==='obstacle-diffraction'?Math.abs(j-CENTER_J)<=width:valid&&!apertures.some(a=>j>=a.firstJ&&j<=a.lastJ);
+  const blocked=(j:number)=>p.mode==='refraction-prism'?false
+    :p.mode==='obstacle-diffraction'?valid&&Math.abs(j-CENTER_J)<=width
+      :valid&&!apertures.some(a=>j>=a.firstJ&&j<=a.lastJ);
   const blockedRuns:{firstJ:number;lastJ:number}[]=[];
   for(let j=0;j<GRID_NY;j++){
     if(!blocked(j))continue;const firstJ=j;while(j+1<GRID_NY&&blocked(j+1))j++;
     blockedRuns.push({firstJ,lastJ:j});
   }
-  return {valid,apertures:valid?apertures:[],blockedRuns,sourceFirstJ:p.mode==='refraction-prism'?CENTER_J-30:SPONGE_CELLS+2,sourceLastJ:p.mode==='refraction-prism'?CENTER_J+30:GRID_NY-SPONGE_CELLS-3,boundaryI,requestedWidth:width,requestedSeparation:sep,separationCells:p.mode==='double-slit'&&valid?sep:0,widthCells:valid?(p.mode==='obstacle-diffraction'?2*width+1:p.mode==='refraction-prism'?0:width):0};
+  return {valid,apertures,blockedRuns,sourceFirstJ:p.mode==='refraction-prism'?CENTER_J-30:SPONGE_CELLS+2,
+    sourceLastJ:p.mode==='refraction-prism'?CENTER_J+30:GRID_NY-SPONGE_CELLS-3,boundaryI,
+    requestedWidth,requestedSeparation,separationCells:p.mode==='double-slit'&&valid?sep:0,
+    widthCells:valid?(p.mode==='obstacle-diffraction'?2*width+1:p.mode==='refraction-prism'?0:width):0};
 }
 function config(p:WaveFdtdParams,g:RippleGeometry){
   const c=Math.max(.2,p.waveSpeed),h=OUTER_TICK/Math.max(1,Math.ceil(c*OUTER_TICK/(.45*DX)));
@@ -114,6 +134,7 @@ export function checkInvariants(s:WaveFdtdState):InvariantReport[]{
     report('真实内部步数与场时钟',Math.max(Math.abs(s.fieldTime-s.stepsRun*s.fdtdRef.dt),Math.max(0,-lag,lag-s.fdtdRef.dt)),1e-10),
     report('障碍物固定零位移',blocked,1e-12),
     report('全场峰值与实际网格',Math.abs(max-s.maxAmplitude),1e-7),
+    report('网格几何可实现',s.geometry.valid?0:1,0),
     report('接收屏实际平均样本数',Math.abs(s.screenAverageSamples-expectedCount),0)
   ];
 }

@@ -372,12 +372,28 @@ export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
   ],
   getControlHandles:(s,p)=>{
     if(s.t>0||s.terminal)return [];
-    const isBelt=p.systemMode==='conveyor',v=isBelt?p.beltVelocity:p.plankInitialV,origin=world(p,0,isBelt?-1.14:-.92);
-    return [{id:'carrier-initial-velocity',label:(isBelt?'v带':'v板₀')+'='+v.toFixed(1)+' m/s',position:world(p,.3*v,isBelt?-1.14:-.92),origin,handleKind:'vector',color:'#fbbf24',showWhenIdle:false,
-      onDrag:wp=>{const a=incline(p),v=Math.round(((wp.x-origin.x)*Math.cos(a)+(wp.y-origin.y)*Math.sin(a))/.3*2)/2;
-        const patch:Record<string,number>={};
-        patch[isBelt?'beltVelocity':'plankInitialV']=Math.max(isBelt?-6:-4,Math.min(6,v));
-        return patch;}}];
+    const isBelt=p.systemMode==='conveyor',a=incline(p),carrierV=s.vCarrier,blockV=s.vBlock;
+    const depth=isBelt ? 0.52 : 0.3,carrierN=-depth-0.62,scale=0.3;
+    const carrierOrigin=world(p,s.xCarrier,carrierN),carrierPosition=world(p,s.xCarrier+scale*carrierV,carrierN);
+    const blockOrigin=world(p,s.xBlock,.63),blockPosition=world(p,s.xBlock+scale*blockV,.63);
+    const projectedSpeed=(wp:{x:number;y:number},origin:{x:number;y:number})=>
+      Math.round(((wp.x-origin.x)*Math.cos(a)+(wp.y-origin.y)*Math.sin(a))/scale*2)/2;
+    return [
+      {id:'carrier-initial-velocity',label:(isBelt?'v带':'v板₀')+'='+carrierV.toFixed(1)+' m/s',position:carrierPosition,origin:carrierOrigin,
+        hitSegment:{from:carrierOrigin,to:carrierPosition},handleKind:'vector',color:'#fbbf24',showWhenIdle:true,requiredLayer:'forceAndVelocity',
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+          const speed=projectedSpeed(wp,carrierOrigin);
+          return Number.isFinite(speed)?{[isBelt?'beltVelocity':'plankInitialV']:Math.max(isBelt?-6:-4,Math.min(6,speed))}:{};
+        }},
+      {id:'block-initial-velocity',label:'v₁₀='+blockV.toFixed(1)+' m/s',position:blockPosition,origin:blockOrigin,
+        hitSegment:{from:blockOrigin,to:blockPosition},handleKind:'vector',color:'#38bdf8',showWhenIdle:true,requiredLayer:'forceAndVelocity',
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+          const speed=projectedSpeed(wp,blockOrigin);
+          return Number.isFinite(speed)?{blockInitialV:Math.max(-6,Math.min(8,speed))}:{};
+        }}
+    ];
   },
   getForceVectors:(s,p)=>{
     const a=incline(p),mg=p.massBlock*CLASSROOM_GRAVITY,N=mg*Math.cos(a),origin=blockCenter(s,p),f=s.frictionOnBlockN;

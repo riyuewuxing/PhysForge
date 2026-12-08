@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type CanvasLabel, type ControlHandle, type DiagramPrimitive, type LabelObstacle, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
 import { electrostaticPresets } from './presets.js';
 import { pointChargePotentialProfile } from './potentialProfile.js';
 import {
@@ -35,6 +35,7 @@ const paramSchema: readonly ParamFieldSpec<ElectrostaticParams>[] = [
   { key: 'v0x', kind: 'number', label: '试探初速 vx₀', unit: 'm/s', min: -4, max: 5, step: 0.2, defaultValue: 2.2 },
   { key: 'v0y', kind: 'number', label: '试探初速 vy₀', unit: 'm/s', min: -3, max: 3, step: 0.2, defaultValue: 0.2 },
   { key: 'startY', kind: 'number', label: '试探入射高度 y₀', unit: 'm', min: -1.6, max: 1.6, step: 0.1, defaultValue: 0.9 },
+
   { key: 'uAccelV', kind: 'number', label: '加速电压 U₁', unit: 'V', min: 4, max: 32, step: 2, defaultValue: 16 },
   { key: 'uDeflectV', kind: 'number', label: '偏转电压 U₂', unit: 'V', min: -16, max: 16, step: 1, defaultValue: 8 },
   { key: 'phiA', kind: 'number', label: 'A点电势 φA', unit: 'V', min: -10, max: 10, step: 1, defaultValue: 0 },
@@ -160,6 +161,15 @@ function isOppositeStockPair(p: ElectrostaticParams): boolean {
 function isEqualStockPair(p: ElectrostaticParams): boolean {
   return p.mode === 'dipole-point-charges' && p.q1MicroC === 3 && p.q2MicroC === 3;
 }
+
+function snapParam(value:number,min:number,max:number,step:number,digits:number):number{
+  const bounded=Math.max(min,Math.min(max,value));
+  return Number((min+Math.round((bounded-min)/step)*step).toFixed(digits));
+}
+
+// The displayed v0 arrow is a 0.18 s displacement equivalent, not a spatial
+// trajectory segment. Dragging its tip maps back to the exact velocity inputs.
+const INITIAL_VELOCITY_ARROW_SECONDS=0.18;
 function usesStockChargeCaptions(p: ElectrostaticParams): boolean {
   return isOppositeStockPair(p) || isEqualStockPair(p);
 }
@@ -287,31 +297,56 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       }
     ];
   },
-  getControlHandles: (_s, params) =>
-    params.mode === 'dipole-point-charges'
-      ? [
-          {
-            id: 'q1-pos',
-            label: `q₁=${params.q1MicroC}μC`,
-            position: { x: params.x1, y: 0 },
-            handleKind: 'point',
-            color: params.q1MicroC >= 0 ? '#f43f5e' : '#38bdf8',
-            // The diagram already has its signed mark. An idle filled point
-            // would cover it; hover and the hit area are still available.
-            ...(usesStockChargeCaptions(params) ? { showWhenIdle: false } : {}),
-            onDrag: (wp) => ({ x1: Number(Math.max(-2.2, Math.min(-0.3, wp.x)).toFixed(1)) })
-          },
-          {
-            id: 'q2-pos',
-            label: `q₂=${params.q2MicroC}μC`,
-            position: { x: params.x2, y: 0 },
-            handleKind: 'point',
-            color: params.q2MicroC >= 0 ? '#f43f5e' : '#38bdf8',
-            ...(usesStockChargeCaptions(params) ? { showWhenIdle: false } : {}),
-            onDrag: (wp) => ({ x2: Number(Math.max(0.3, Math.min(2.2, wp.x)).toFixed(1)) })
-          }
-        ]
-      : [],
+  getControlHandles: (state, params) => {
+    // Source and initial-condition edits are valid only before the trajectory
+    // acquires history. Never teleport a particle or rewrite its field mid-run.
+    if(state.t>1e-12)return [];
+    const handles:ControlHandle[]=[];
+    if(params.mode==='dipole-point-charges'){
+      handles.push(
+        {
+          id:'q1-pos',label:`q₁=${params.q1MicroC}μC`,position:{x:params.x1,y:0},handleKind:'point',
+          color:params.q1MicroC>=0?'#f43f5e':'#38bdf8',
+          // The source symbol is painted regardless of the optional field layers.
+          ...(usesStockChargeCaptions(params)?{showWhenIdle:false}:{}),
+          onDrag:wp=>({x1:snapParam(wp.x,-2.2,-.3,.1,1)})
+        },
+        {
+          id:'q2-pos',label:`q₂=${params.q2MicroC}μC`,position:{x:params.x2,y:0},handleKind:'point',
+          color:params.q2MicroC>=0?'#f43f5e':'#38bdf8',
+          ...(usesStockChargeCaptions(params)?{showWhenIdle:false}:{}),
+          onDrag:wp=>({x2:snapParam(wp.x,.3,2.2,.1,1)})
+        }
+      );
+    }
+    // The ideal tube's centerline entry is a fixed model boundary; its
+    // piecewise no-fringe-field potential is only energy-consistent there.
+    if(params.mode==='deflection-tube')return handles;
+    const initialX=params.mode==='uniform-three-point'?-1.2:-2.2;
+    handles.push({
+      id:'initial-particle-y',label:`y₀=${params.startY.toFixed(1)} m`,position:{x:initialX,y:params.startY},
+      handleKind:'point',color:'#4ade80',requiredLayer:'particle',showWhenIdle:false,
+      onDrag:wp=>({startY:snapParam(wp.y,-1.6,1.6,.1,1)})
+    });
+    const arrowLength=Math.hypot(params.v0x,params.v0y)*INITIAL_VELOCITY_ARROW_SECONDS;
+    // Keep the endpoint separate from the start-position handle. At very low
+    // speed the arrow is too short for unambiguous pointer/touch hit testing;
+    // the exact v0x/v0y inspector fields remain available in that case.
+    if(arrowLength>=.18){
+      const origin={x:initialX,y:params.startY};
+      const position={x:origin.x+params.v0x*INITIAL_VELOCITY_ARROW_SECONDS,y:origin.y+params.v0y*INITIAL_VELOCITY_ARROW_SECONDS};
+      handles.push({
+        id:'initial-velocity',label:`v₀=(${params.v0x.toFixed(1)}, ${params.v0y.toFixed(1)}) m/s · 0.18 s scale`,
+        position,origin,hitSegment:{from:origin,to:position},handleKind:'vector',color:'#4ade80',
+        requiredLayer:'particle',showWhenIdle:false,
+        onDrag:wp=>({
+          v0x:snapParam((wp.x-origin.x)/INITIAL_VELOCITY_ARROW_SECONDS,-4,5,.2,1),
+          v0y:snapParam((wp.y-origin.y)/INITIAL_VELOCITY_ARROW_SECONDS,-3,3,.2,1)
+        })
+      });
+    }
+    return handles;
+  },
   sceneSerializer: {
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',
@@ -659,6 +694,15 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     }
 
     if (activeLayers.has('particle')) {
+      if(state.t<=1e-12&&params.mode!=='deflection-tube'&&Math.hypot(params.v0x,params.v0y)*INITIAL_VELOCITY_ARROW_SECONDS>=.18){
+        const x0=params.mode==='uniform-three-point'?-1.2:-2.2,y0=params.startY;
+        const tipX=x0+params.v0x*INITIAL_VELOCITY_ARROW_SECONDS,tipY=y0+params.v0y*INITIAL_VELOCITY_ARROW_SECONDS;
+        const a=m.toScreen(x0,y0),b=m.toScreen(tipX,tipY),angle=Math.atan2(b.y-a.y,b.x-a.x),head=8;
+        ctx.strokeStyle=green;ctx.fillStyle=green;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.x-head*Math.cos(angle-Math.PI/6),b.y-head*Math.sin(angle-Math.PI/6));
+        ctx.lineTo(b.x-head*Math.cos(angle+Math.PI/6),b.y-head*Math.sin(angle+Math.PI/6));ctx.closePath();ctx.fill();
+        labels.push({id:'initial-v0',x:b.x+7,y:b.y-5,text:'v₀ (0.18 s scale)',color:green,font:'12px sans-serif'});
+      }
       if (state.trail.length > 1) {
         ctx.strokeStyle = green;
         ctx.lineWidth = 2.2;

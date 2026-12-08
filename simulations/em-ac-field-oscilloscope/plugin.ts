@@ -180,6 +180,30 @@ function initialView(p:AcScopeParams,v:{width:number;height:number}){
   const q=fitAcScopeViewport(createInitialState(p),p,full,{left:30,right:v.width-30,top:28,bottom:v.height-28})??full;
   return {scale:q.scale,offsetRatioX:q.offsetX/v.width,offsetRatioY:q.offsetY/v.height};
 }
+
+// qE/m is drawn with a fixed 0.1-world-unit-per-(m/s²) control scale, not as
+// a metric force-arrow length. The actual pendulum rod and bob remain metric.
+const EQ_FIELD_DRAW_SCALE=0.1;
+function snapToGrid(value:number,min:number,max:number,step:number,precision:number):number{
+  const bounded=Math.max(min,Math.min(max,value));
+  return Number((min+Math.round((bounded-min)/step)*step).toFixed(precision));
+}
+export function mapEquivalentFieldDrag(wp:{x:number;y:number},p:AcScopeParams){
+  return {
+    eqFieldAccelX:Number.isFinite(wp.x)?snapToGrid(wp.x/EQ_FIELD_DRAW_SCALE,-15,15,.1,1):p.eqFieldAccelX,
+    eqFieldAccelY:Number.isFinite(wp.y)?snapToGrid(wp.y/EQ_FIELD_DRAW_SCALE,-8,12,.1,1):p.eqFieldAccelY
+  };
+}
+export function mapEquivalentBobDrag(wp:{x:number;y:number},p:AcScopeParams){
+  if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {pendulumLengthL:p.pendulumLengthL,initialAngleDeg:p.initialAngleDeg};
+  const radius=Math.hypot(wp.x,wp.y);
+  if(!Number.isFinite(radius)||radius<1e-9)return {pendulumLengthL:p.pendulumLengthL,initialAngleDeg:p.initialAngleDeg};
+  const angleDeg=Math.atan2(wp.x,-wp.y)*180/Math.PI;
+  return {
+    pendulumLengthL:snapToGrid(radius,.5,2,.1,1),
+    initialAngleDeg:snapToGrid(angleDeg,-180,180,5,0)
+  };
+}
 export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<AcScopeParams, AcScopeState>({
   meta: {
     id: 'em-ac-field-oscilloscope',
@@ -235,23 +259,36 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
       getVelocity: (s,p)=>p.mode==='equivalent-gravity'?{x:equivalentMetrics(s,p).L*Math.cos(s.theta)*s.omega,y:equivalentMetrics(s,p).L*Math.sin(s.theta)*s.omega}:{x:0,y:0}
     }
   ],
-  getControlHandles: (_s, params) =>
-    params.mode === 'equivalent-gravity'
-      ? [
-          {
-            id: 'eq-field',
-            label: `qE/m=(${params.eqFieldAccelX.toFixed(1)}, ${params.eqFieldAccelY.toFixed(1)})`,
-            position: { x: params.eqFieldAccelX * 0.1, y: params.eqFieldAccelY * 0.1 },
-            handleKind: 'vector',
-            showWhenIdle:false,
-            color: '#38bdf8',
-            onDrag: (wp) => ({
-              eqFieldAccelX: Number(Math.max(-15, Math.min(15, wp.x * 10)).toFixed(1)),
-              eqFieldAccelY: Number(Math.max(-8, Math.min(12, wp.y * 10)).toFixed(1))
-            })
-          }
-        ]
-      : [],
+  getControlHandles: (state, params) => {
+    // Field/bob edits change the fixed Hamiltonian or initial conditions. Do
+    // not expose either control after the experiment has begun.
+    if(params.mode!=='equivalent-gravity'||state.t!==0)return [];
+    const e=equivalentMetrics(state,params);
+    return [
+      {
+        id:'eq-field',
+        label:`qE/m=(${params.eqFieldAccelX.toFixed(1)}, ${params.eqFieldAccelY.toFixed(1)}) m/s²`,
+        position:{x:params.eqFieldAccelX*EQ_FIELD_DRAW_SCALE,y:params.eqFieldAccelY*EQ_FIELD_DRAW_SCALE},
+        origin:{x:0,y:0},
+        handleKind:'vector',
+        requiredLayer:'mainStage',
+        showWhenIdle:false,
+        color:'#38bdf8',
+        onDrag:wp=>mapEquivalentFieldDrag(wp,params)
+      },
+      {
+        id:'eq-bob',
+        label:`L=${params.pendulumLengthL.toFixed(1)} m · θ=${params.initialAngleDeg.toFixed(0)}°`,
+        position:{x:e.x,y:e.y},
+        hitSegment:{from:{x:0,y:0},to:{x:e.x,y:e.y}},
+        handleKind:'point',
+        requiredLayer:'mainStage',
+        showWhenIdle:false,
+        color:'#60a5fa',
+        onDrag:wp=>mapEquivalentBobDrag(wp,params)
+      }
+    ];
+  },
   sceneSerializer: {
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',

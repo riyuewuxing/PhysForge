@@ -49,6 +49,23 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     const keys=p.mode==='kinetic-md-box'?['mode','brownianPollen','particleCountN','mdSpeedScale','seed']:p.mode==='cycle-carnot'?['mode','tHotK','tColdK','compressionRatioV2OverV1','molesN']:['mode','tColdK','compressionRatioV2OverV1','rectPressureRatio','molesN'];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
+  getDirectScalarGroups:p=>{
+    if(p.mode==='kinetic-md-box')return [{
+      id:'md-ensemble-inputs',label:'分子盒初始样本',
+      keys:['particleCountN','brownianPollen'],
+      position:{x:-2.18,y:.98},requiredLayer:'mainView'
+    }];
+    if(p.mode==='cycle-carnot')return [{
+      id:'carnot-cycle-scalars',label:'卡诺循环输入',
+      keys:['compressionRatioV2OverV1','molesN'],
+      position:{x:-2.05,y:.92},requiredLayer:'mainView'
+    }];
+    return [{
+      id:'rect-cycle-scalars',label:'矩形循环输入',
+      keys:['tColdK','compressionRatioV2OverV1','rectPressureRatio','molesN'],
+      position:{x:-2.05,y:.92},requiredLayer:'mainView'
+    }];
+  },
   engine:{createInitialState,step:stepThermoCycleMd,computeObservables,checkInvariants},
   layers:[
     {id:'mainView',label:'真实分子盒 / 循环路径',defaultVisible:true},
@@ -110,20 +127,43 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     });
     for(const draw of labels)draw();ctx.restore();
   },
-  getControlHandles:(s,p)=>p.mode==='kinetic-md-box'?[{
-    id:'md-speed-scale',label:'初速 '+p.mdSpeedScale.toFixed(2)+'×',position:{x:MD_SPEED_RAIL.x,y:mdSpeedRailY(p.mdSpeedScale)},handleKind:'point',color:'#fbbf24',
-    onDrag:wp=>({mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y-MD_SPEED_RAIL.y0)/(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0)*1.5)*4)/4))})
-  }]:p.mode==='cycle-carnot'?[{
-    id:'carnot-t-hot',label:'T_H='+p.tHotK.toFixed(0)+' K',
-    position:s.cycle.valid?{x:carnotRailX(p.tHotK),y:CARNOT_T_RAIL.y}:{x:invalidTemperatureX(p.tHotK),y:INVALID_T_AXIS.yHot},
-    handleKind:'point',color:'#fb7185',
-    onDrag:wp=>{
-      const requested=s.cycle.valid
-        ?400+(wp.x-CARNOT_T_RAIL.x0)/(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0)*500
-        :(wp.x-INVALID_T_AXIS.x0)/INVALID_T_AXIS.width*INVALID_T_AXIS.maxK;
-      return {tHotK:Math.max(400,Math.min(900,Math.round(requested/50)*50))};
+  getControlHandles:(s,p)=>{
+    if(p.mode==='kinetic-md-box'){
+      // mdSpeedScale changes only the initial ensemble; make reset/edit state
+      // explicit instead of allowing a running gas to be silently restarted.
+      if(s.t>0)return [];
+      return [{
+        id:'md-speed-scale',label:'初始速率倍率 '+p.mdSpeedScale.toFixed(2)+'×',
+        position:{x:MD_SPEED_RAIL.x,y:mdSpeedRailY(p.mdSpeedScale)},
+        handleKind:'point',color:'#fbbf24',requiredLayer:'mainView',
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {mdSpeedScale:p.mdSpeedScale};
+          return {mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y-MD_SPEED_RAIL.y0)/(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0)*1.5)*4)/4))};
+        }
+      }];
     }
-  }]:[],
+    if(p.mode==='cycle-carnot'){
+      const minimumHot=Math.max(400,(Math.floor(p.tColdK/50)+1)*50);
+      return [{
+        id:'carnot-t-hot',label:'高温热源 T_H='+p.tHotK.toFixed(0)+' K',
+        position:s.cycle.valid?{x:carnotRailX(p.tHotK),y:CARNOT_T_RAIL.y}:{x:invalidTemperatureX(p.tHotK),y:INVALID_T_AXIS.yHot},
+        handleKind:'point',color:'#fb7185',requiredLayer:'mainView',
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {tHotK:p.tHotK};
+          const requested=s.cycle.valid
+            ?400+(wp.x-CARNOT_T_RAIL.x0)/(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0)*500
+            :(wp.x-INVALID_T_AXIS.x0)/INVALID_T_AXIS.width*INVALID_T_AXIS.maxK;
+          const snapped=Math.round(requested/50)*50;
+          // Preserve T_H > T_C for a valid cycle, and let the crossed-reservoir
+          // preset recover only when the user reaches a schema-valid hot source.
+          return {tHotK:Math.max(minimumHot,Math.min(900,snapped))};
+        }
+      }];
+    }
+    // Rectangular-cycle inputs change the analytic path but are not output
+    // vertices to drag; use labelled scalar controls in the shared shell.
+    return [];
+  },
   formatFormulas:(s,p)=>{
     if(p.mode==='kinetic-md-box'){
       const o=computeObservables(s,p);
