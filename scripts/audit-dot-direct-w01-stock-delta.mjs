@@ -11,7 +11,7 @@ if (!['web', 'offline', 'both'].includes(runMode)) {
   throw new Error('Usage: node scripts/audit-dot-direct-w01-stock-delta.mjs [web|offline|both]');
 }
 const MODEL = 'wave-vibration-coupling';
-const BASE_SHA = '3880a80235e5fe7bfa86a2d1003ad7bca8ffd6e1';
+const BASE_SHA = 'fe81d89ae721e57f5547e4c9c1c35bf745d4dbab';
 const OUT = process.env.PF_W01_STOCK_AUDIT_OUT || 'artifacts/dot-direct-w01-stock-delta';
 const VIEWPORT = { width: 1440, height: 900 };
 const CANVAS = offline => offline ? 'sf-canvas' : 'simulation-canvas';
@@ -45,6 +45,19 @@ const report = {
 
 const close = (a,b,tol=1e-6) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a-b)<=tol;
 const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
+// Preserve actual native-input/readback frames before their following assertion can fail.
+function recordTrace(row,phase,state,expected=null,directInput=null) {
+  row.phase=phase;
+  row.trace ||= [];
+  row.trace.push({
+    capturedAt:new Date().toISOString(),
+    phase,
+    simulationTimeSeconds:Number.isFinite(state?.rendered?.t)?state.rendered.t:null,
+    actual:state?.rendered||null,
+    expected,
+    directInput
+  });
+}
 const canvasId = offline => CANVAS(offline);
 const paramId = (offline,key) => PARAM(offline,key);
 async function read(page,offline) {
@@ -129,7 +142,12 @@ async function openScenario(browser,site,offline,scenario,fixturePath) {
 async function dragProbe(page,offline,row,targetX,targetY) {
   const before=await read(page,offline);
   assert.ok(before.view&&before.rendered,'actual wave view and input state before geometry drag');
-  const from=xy(before,before.rendered.probeX,before.rendered.mode==='interference'?before.rendered.receiverY:before.rendered.probeY);
+  const mode=before.rendered.mode;
+  // In x-only standing/transverse modes the painted handle follows measured wave displacement;
+  // dragging y is not a receiver-coordinate edit and receiverY must remain unchanged.
+  const receiverYEditable=mode==='interference'||mode==='doppler';
+  const handleY=receiverYEditable?before.rendered.receiverY:before.rendered.probeY;
+  const from=xy(before,before.rendered.probeX,handleY);
   const to=xy(before,targetX,targetY);
   const id=canvasId(offline);
   const top=await page.evaluate(({x,y,id})=>document.elementFromPoint(x,y)?.getAttribute('data-testid')===id,{...from,id});
@@ -139,17 +157,44 @@ async function dragProbe(page,offline,row,targetX,targetY) {
   await page.mouse.down();
   try {
     await page.mouse.move(to.x,to.y,{steps:10});
-    await expectParam(page,offline,'probeX',targetX);
-    if(before.rendered.mode==='interference'||before.rendered.mode==='doppler')await expectParam(page,offline,'probeY',targetY);
   } finally {
     await page.mouse.up();
   }
+  let renderError=null;
+  try {
+    await page.waitForFunction(({id,targetX,targetY,receiverYEditable,priorReceiverY})=>{
+      const canvas=document.querySelector('[data-testid="'+id+'"]');
+      const state=JSON.parse(canvas?.dataset.waveRendered||'null');
+      return state&&Math.abs(state.probeX-targetX)<1e-6&&
+        (receiverYEditable?Math.abs(state.receiverY-targetY)<1e-6:Math.abs(state.receiverY-priorReceiverY)<1e-6);
+    },{id:canvasId(offline),targetX,targetY,receiverYEditable,priorReceiverY:before.rendered.receiverY});
+  } catch(error) { renderError=error; }
   const after=await read(page,offline);
-  assert.ok(close(after.rendered.probeX,targetX,1e-6),'rendered probe x must follow actual pointer');
-  assert.ok(close(after.rendered.receiverY,targetY,1e-6),'rendered receiver y must follow actual pointer');
-  assert.equal(after.rendered.t,0,'initial probe geometry edits may not advance or rewrite the clock');
+  const expected={probeX:targetX,receiverY:receiverYEditable?targetY:before.rendered.receiverY,t:0};
+  recordTrace(row,'native-probe-drag',after,expected,{
+    mode,editableCoordinates:receiverYEditable?['probeX','receiverY']:['probeX'],
+    before:{probeX:before.rendered.probeX,receiverY:before.rendered.receiverY,handleY},
+    pointerTargetWorld:{x:targetX,y:targetY}
+  });
   row.actualInputsAfterDirectEdit=after.rendered;
-  row.directGeometry={kind:'real pointer drag on the painted wave-probe handle',from:{x:before.rendered.probeX,y:before.rendered.mode==='interference'?before.rendered.receiverY:before.rendered.probeY},to:{x:targetX,y:targetY},renderedProbe:{x:after.rendered.probeX,y:after.rendered.receiverY},initialOnly:true};
+  if(renderError)throw renderError;
+  await expectParam(page,offline,'probeX',targetX);
+  if(receiverYEditable)await expectParam(page,offline,'probeY',targetY);
+  assert.ok(close(after.rendered.probeX,targetX,1e-6),'rendered probe x must follow actual pointer');
+  if(receiverYEditable) {
+    assert.ok(close(after.rendered.receiverY,targetY,1e-6),'editable receiver y must follow actual pointer in this mode');
+  } else {
+    assert.ok(close(after.rendered.receiverY,before.rendered.receiverY,1e-6),'this mode has an x-only probe handle; inactive receiver-y input must remain unchanged');
+  }
+  assert.equal(after.rendered.t,0,'initial probe geometry edits may not advance or rewrite the clock');
+  row.directGeometry={
+    kind:'real pointer drag on the painted wave-probe handle',
+    mode,editableCoordinates:receiverYEditable?['probeX','receiverY']:['probeX'],
+    from:{x:before.rendered.probeX,y:handleY},
+    pointerTargetWorld:{x:targetX,y:targetY},
+    renderedProbe:{x:after.rendered.probeX,receiverY:after.rendered.receiverY,displacementY:after.rendered.probeY},
+    initialOnly:true
+  };
   return after;
 }
 async function editPhaseByObjectScalar(page,offline,row) {
@@ -171,15 +216,27 @@ async function editPhaseByObjectScalar(page,offline,row) {
   await field.fill('150');
   assert.equal(await field.evaluate(el=>el.validity.valid),true,'valid phase input must satisfy the actual HTML constraints');
   await field.locator('xpath=..').getByRole('button',{name:'应用'}).click();
-  await expectParam(page,offline,'phaseDiffDeg',150);
+  const stateChecks=await Promise.allSettled([
+    expectParam(page,offline,'phaseDiffDeg',150),
+    page.waitForFunction(id=>{
+      const canvas=document.querySelector('[data-testid="'+id+'"]');
+      const state=JSON.parse(canvas?.dataset.waveRendered||'null');
+      return state&&state.phaseDiffDeg===150&&state.t===0;
+    },canvasId(offline))
+  ]);
   const state=await read(page,offline);
+  recordTrace(row,'initial-only-phase-scalar-readback',state,{phaseDiffDeg:150,t:0},{
+    group:'wave-sources',key:'phaseDiffDeg',from:180,to:150,units:'deg',limits,
+    invalidOverflowRejected:overflow.overflow,invalidStepRejected:stepMismatch.stepMismatch
+  });
+  for(const result of stateChecks)if(result.status==='rejected')throw result.reason;
   assert.equal(state.rendered.phaseDiffDeg,150);
   assert.equal(state.rendered.t,0,'phase source-local edit is initial-state only in this actual interaction');
   row.actualInputsAfterDirectEdit=state.rendered;
   row.directScalar={group:'wave-sources',key:'phaseDiffDeg',from:180,to:150,units:'deg',limits,invalidOverflowRejected:overflow.overflow,invalidStepRejected:stepMismatch.stepMismatch,appliedAtSimulationTimeSeconds:state.rendered.t};
   return state;
 }
-async function advanceTo(page,offline,targetTime) {
+async function advanceTo(page,offline,targetTime,row,phase) {
   const play=page.getByTestId(PLAY(offline));
   let current=await read(page,offline);
   const history=[];
@@ -190,25 +247,34 @@ async function advanceTo(page,offline,targetTime) {
     while(Date.now()<deadline) {
       await page.waitForTimeout(15);
       const next=await read(page,offline);
+      current=next;
       if(next.rendered&&Number.isFinite(next.rendered.t)&&next.rendered.t>last+1e-8) {
         history.push({capturedAt:new Date().toISOString(),t:next.rendered.t,probeY:next.rendered.probeY,activeCount:next.rendered.activeCount});
         last=next.rendered.t;
       }
-      if(next.rendered&&next.rendered.t>=targetTime) {current=next;break;}
+      if(next.rendered&&next.rendered.t>=targetTime)break;
     }
+    recordTrace(row,phase+'-reached-before-pause',current,{targetTimeSeconds:targetTime,minimumReached:true});
     assert.ok(current.rendered.t>=targetTime,'actual wave clock must reach requested check time '+targetTime);
     await play.click();
     await page.waitForTimeout(100);
     current=await read(page,offline);
+    recordTrace(row,phase+'-actual-paused-state',current,{targetTimeSeconds:targetTime,maximumOvershootSeconds:.16});
     assert.ok(current.rendered.t>=targetTime,'real pause must preserve the reached actual physical state');
     assert.ok(current.rendered.t-targetTime<=0.16,'pause should stop within a bounded fraction of a wave period');
+  } else {
+    recordTrace(row,phase+'-already-at-target',current,{targetTimeSeconds:targetTime,minimumReached:true});
   }
   return {state:current,history};
 }
 function expectedInterference(p,t) {
+  // Stage.waveRendered.probeY is the measured displacement from computeObservables;
+  // the independent geometric y-coordinate is serialized separately as receiverY.
   const half=p.sourceSeparation/2;
-  const r1=Math.hypot(p.probeX+half,p.probeY);
-  const r2=Math.hypot(p.probeX-half,p.probeY);
+  const receiverY=p.receiverY;
+  assert.ok(Number.isFinite(receiverY),'interference geometry must use the mode-specific receiverY coordinate, not the measured probe displacement');
+  const r1=Math.hypot(p.probeX+half,receiverY);
+  const r2=Math.hypot(p.probeX-half,receiverY);
   const c=p.wavelength*p.frequency,k=2*Math.PI/p.wavelength,omega=2*Math.PI*p.frequency;
   const active1=!p.causalFront||r1<=c*t+1e-10;
   const active2=!p.causalFront||r2<=c*t+1e-10;
@@ -243,6 +309,7 @@ async function runAntiPhase(page,offline,row) {
   let state=await read(page,offline),p=state.rendered;
   assert.equal(p.phaseDiffDeg,180);assert.equal(p.causalFront,false);
   const stock=expectedInterference(p,p.t);
+  recordTrace(row,'stock-antiphase-baseline',state,stock,{expectedSymmetry:'r1=r2; 180° source phase difference; displacement cancels'});
   assert.equal(p.activeCount,2);
   assert.ok(close(p.signedPathDifference,0,1e-8));
   assert.ok(close(p.analyticalAmplitude,0,1e-8));
@@ -252,14 +319,16 @@ async function runAntiPhase(page,offline,row) {
 
   state=await editPhaseByObjectScalar(page,offline,row);p=state.rendered;
   const atZero=expectedInterference(p,p.t);
+  recordTrace(row,'antiphase-phase150-at-t0',state,atZero,{nativeScalarEdit:{phaseDiffDeg:150},geometry:{x:p.probeX,y:p.receiverY}});
   assert.ok(close(p.signedPathDifference,atZero.signedPathDifference,1e-8));
   assert.ok(close(p.phaseAtProbeDeg,atZero.phaseAtProbeDeg,1e-7));
   assert.ok(close(p.analyticalAmplitude,atZero.analyticalAmplitude,1e-7),'phase-local edit must produce the independent interference envelope');
   assert.ok(close(p.probeY,atZero.probeY,1e-7),'rendered two-source state must match the signed phase oracle at t=0');
   await capture(page,offline?'file':'web',row.preset,'phase150-t0',row);
 
-  const advanced=await advanceTo(page,offline,.35);state=advanced.state;p=state.rendered;
+  const advanced=await advanceTo(page,offline,.35,row,'antiphase-playback');state=advanced.state;p=state.rendered;
   const expected=expectedInterference(p,p.t);
+  recordTrace(row,'antiphase-after-play-pause',state,expected,{targetTimeSeconds:.35});
   assert.equal(p.activeCount,2);
   assert.ok(close(p.analyticalAmplitude,expected.analyticalAmplitude,1e-7));
   assert.ok(close(p.probeY,expected.probeY,1e-7),'actual probe displacement after clock movement must match independent two-source phase sum');
@@ -272,6 +341,7 @@ async function runStandingNode(page,offline,row) {
   let state=await read(page,offline),p=state.rendered;
   assert.equal(p.mode,'standing');assert.equal(p.probeX,1);
   const node=expectedStanding(p,p.t);
+  recordTrace(row,'standing-node-stock-baseline',state,node,{expectedNodeX:p.wavelength/2});
   assert.ok(close(p.analyticalAmplitude,0,1e-10),'stock x=λ/2 probe is a true standing-wave node');
   assert.ok(close(p.probeY,node.probeY,1e-10),'stock node readout is exactly zero');
   assertHistoryMatches(state,'stock standing node');
@@ -279,13 +349,15 @@ async function runStandingNode(page,offline,row) {
 
   state=await dragProbe(page,offline,row,.8,0);p=state.rendered;
   const offNode=expectedStanding(p,p.t);
+  recordTrace(row,'standing-direct-x-edit-at-t0',state,offNode,{nativePointChange:{probeX:1,receiverY:p.receiverY},requestedX:.8});
   assert.ok(close(p.analyticalAmplitude,offNode.analyticalAmplitude,1e-8),'direct probe geometry must read the actual standing-wave envelope');
   assert.ok(p.analyticalAmplitude>.7&&p.analyticalAmplitude<.71,'moved probe is physically off the node at x=0.8 m');
   assert.ok(close(p.probeY,offNode.probeY,1e-7));
   await capture(page,offline?'file':'web',row.preset,'off-node-direct-t0',row);
 
-  const advanced=await advanceTo(page,offline,.50);state=advanced.state;p=state.rendered;
+  const advanced=await advanceTo(page,offline,.50,row,'standing-playback');state=advanced.state;p=state.rendered;
   const expected=expectedStanding(p,p.t);
+  recordTrace(row,'standing-after-play-pause',state,expected,{targetTimeSeconds:.50});
   assert.ok(close(p.analyticalAmplitude,expected.analyticalAmplitude,1e-8));
   assert.ok(close(p.probeY,expected.probeY,1e-7),'actual standing probe must follow its independent temporal phase at paused frame');
   assertHistoryMatches(state,'directly moved standing probe');
@@ -298,15 +370,18 @@ async function runCausalLeft(page,offline,row) {
   assert.equal(p.mode,'transverse');assert.equal(p.direction,'left');assert.equal(p.causalFront,true);
   assert.equal(p.probeX,-2.4);
   const before=expectedTransverse(p,p.t);
+  recordTrace(row,'causal-left-stock-baseline',state,before,{expectedArrivalTimeSeconds:Math.abs(p.probeX)/(p.frequency*p.wavelength)});
   assert.ok(close(p.analyticalAmplitude,0,1e-10));assert.ok(close(p.probeY,before.probeY,1e-10));
   await capture(page,offline?'file':'web',row.preset,'stock-left-startup-t0',row);
 
   state=await dragProbe(page,offline,row,-1.2,0);p=state.rendered;
   const arrival=expectedTransverse(p,p.t);
+  recordTrace(row,'causal-left-direct-x-edit-at-t0',state,arrival,{nativePointChange:{probeX:-2.4,receiverY:p.receiverY},requestedX:-1.2});
   assert.ok(close(arrival.arrivalTime,.6,1e-10),'leftward wave arrival must be |x|/c = 1.2/2 = 0.6 s');
   assert.ok(close(p.frontX,0,1e-10),'at t=0 the leftward causal front remains at source x=0');
-  const pre=await advanceTo(page,offline,.40);state=pre.state;p=state.rendered;
+  const pre=await advanceTo(page,offline,.40,row,'causal-left-pre-arrival');state=pre.state;p=state.rendered;
   const expectedBefore=expectedTransverse(p,p.t);
+  recordTrace(row,'causal-left-pre-arrival-readback',state,expectedBefore,{targetTimeSeconds:.40});
   assert.ok(p.t<expectedBefore.arrivalTime,'pre-arrival observation must remain before the actual causal front');
   assert.ok(close(p.frontX,expectedBefore.frontX,1e-7));
   assert.ok(close(p.analyticalAmplitude,0,1e-10));
@@ -314,8 +389,9 @@ async function runCausalLeft(page,offline,row) {
   assertHistoryMatches(state,'leftward pre-arrival probe');
   await capture(page,offline?'file':'web',row.preset,'left-pre-arrival',row);
 
-  const post=await advanceTo(page,offline,.80);state=post.state;p=state.rendered;
+  const post=await advanceTo(page,offline,.80,row,'causal-left-post-arrival');state=post.state;p=state.rendered;
   const expectedAfter=expectedTransverse(p,p.t);
+  recordTrace(row,'causal-left-post-arrival-readback',state,expectedAfter,{targetTimeSeconds:.80});
   assert.ok(p.t>expectedAfter.arrivalTime,'leftward causal front must have passed the moved probe');
   assert.ok(close(p.frontX,expectedAfter.frontX,1e-7));
   assert.ok(close(p.analyticalAmplitude,p.amplitude,1e-10));
@@ -334,17 +410,20 @@ async function runCausalInterference(page,offline,row) {
   assert.equal(p.mode,'interference');assert.equal(p.causalFront,true);
   assert.equal(p.probeX,.5);assert.equal(p.phaseDiffDeg,180);
   const initial=expectedInterference(p,p.t);
+  recordTrace(row,'causal-two-arrivals-stock-baseline',state,initial,{expectedSourceArrivalsSeconds:[initial.arrival1Seconds,initial.arrival2Seconds]});
   assert.equal(p.activeCount,0);assert.ok(close(p.analyticalAmplitude,0,1e-10));assert.ok(close(p.probeY,0,1e-10));
   await capture(page,offline?'file':'web',row.preset,'causal-two-stock-t0',row);
 
   state=await dragProbe(page,offline,row,.7,0);p=state.rendered;
   const geometry=expectedInterference(p,p.t);
+  recordTrace(row,'causal-two-arrivals-direct-x-edit-at-t0',state,geometry,{nativePointChange:{probeX:.5,receiverY:p.receiverY},requestedX:.7});
   assert.ok(close(geometry.arrival1Seconds,.9,1e-10));
   assert.ok(close(geometry.arrival2Seconds,1.3/3,1e-10));
   row.geometryArrivalTimes={source1Seconds:geometry.arrival1Seconds,source2Seconds:geometry.arrival2Seconds,signedPathDifferenceM:geometry.signedPathDifference};
 
-  const first=await advanceTo(page,offline,.60);state=first.state;p=state.rendered;
+  const first=await advanceTo(page,offline,.60,row,'causal-two-first-arrival');state=first.state;p=state.rendered;
   const one=expectedInterference(p,p.t);
+  recordTrace(row,'causal-two-first-arrival-oracle',state,one,{targetTimeSeconds:.60,geometricArrivalTimesSeconds:[one.arrival1Seconds,one.arrival2Seconds]});
   assert.equal(p.activeCount,1,'after the nearer source arrives, only one actual wave has reached the probe');
   assert.ok(p.t>one.arrival2Seconds&&p.t<one.arrival1Seconds,'one-arrival sample must lie strictly between the two geometric arrival times');
   assert.ok(close(p.analyticalAmplitude,one.analyticalAmplitude,1e-8));
@@ -352,8 +431,9 @@ async function runCausalInterference(page,offline,row) {
   assertHistoryMatches(state,'causal interference first arrival');
   await capture(page,offline?'file':'web',row.preset,'one-arrival',row);
 
-  const both=await advanceTo(page,offline,1.0);state=both.state;p=state.rendered;
+  const both=await advanceTo(page,offline,1.0,row,'causal-two-second-arrival');state=both.state;p=state.rendered;
   const expectedBoth=expectedInterference(p,p.t);
+  recordTrace(row,'causal-two-both-arrivals-oracle',state,expectedBoth,{targetTimeSeconds:1.0});
   assert.equal(p.activeCount,2);
   assert.ok(p.t>expectedBoth.arrival1Seconds&&p.t>expectedBoth.arrival2Seconds,'both actual source signals must have reached the moved probe');
   assert.ok(close(p.signedPathDifference,expectedBoth.signedPathDifference,1e-8));
@@ -386,6 +466,7 @@ async function runScenario(browser,site,offline,scenario) {
     row.pageErrors=opened.pageErrors;row.externalNetworkRequests=opened.network;
     const initial=await read(page,offline);
     row.actualInputs=initial.rendered;
+    recordTrace(row,'stock-preset-loaded',initial,{mode:scenario.mode,t:0,preset:scenario.preset});
     assert.equal(initial.rendered.mode,scenario.mode);
     if(scenario.preset==='interference-anti-phase-misconception')await runAntiPhase(page,offline,row);
     else if(scenario.preset==='standing-wave-node')await runStandingNode(page,offline,row);
@@ -396,7 +477,7 @@ async function runScenario(browser,site,offline,scenario) {
     row.status='PASS_SCOPED';row.completedAt=new Date().toISOString();
   } catch(error) {
     row.status='HOLD';
-    row.failure={phase:row.phase||'scenario',message:String(error?.message||error),stack:String(error?.stack||error),actualInputs:row.actualInputs,physicalChecks:row.physicalChecks,offlineFixture:row.offlineFixture||null,pageErrors:row.pageErrors,externalNetworkRequests:row.externalNetworkRequests};
+    row.failure={phase:row.phase||'scenario',message:String(error?.message||error),stack:String(error?.stack||error),actualInputs:row.actualInputs,physicalChecks:row.physicalChecks,trace:row.trace||[],offlineFixture:row.offlineFixture||null,pageErrors:row.pageErrors,externalNetworkRequests:row.externalNetworkRequests};
     report.errors.push({host,preset:scenario.preset,error:row.failure});
   } finally {
     if(ctx)await ctx.close();

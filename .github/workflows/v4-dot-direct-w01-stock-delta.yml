@@ -1,4 +1,4 @@
-name: PhysForge Dot four remaining classroom wave modes (R113 exact scoped stock)
+name: PhysForge Dot four remaining classroom wave modes (R118 separate geometric ordinate and physical wave readout)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
