@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 real open-Q reference inspector inputs (R302)
+name: PhysForge Dot E02 real open-Q reference inspector inputs (R305)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

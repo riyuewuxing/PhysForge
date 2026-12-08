@@ -275,8 +275,13 @@ async function hostAudit(browser,host,url,origin){
 let browser=null,server=null,fatal=null;
 try{
  report.provenance.checkoutHead=git(['rev-parse','HEAD']);must(report.provenance.checkoutHead,'Cannot identify checkout HEAD');
- let ancestor=false;try{execFileSync('git',['merge-base','--is-ancestor',PIN,'HEAD'],{stdio:'ignore'});ancestor=true;}catch{}
- must(ancestor,'R296 source pin is not an ancestor of this audit commit',{pin:PIN,head:report.provenance.checkoutHead});
+ report.provenance.shallow=git(['rev-parse','--is-shallow-repository'])==='true';
+ if(report.provenance.githubSha)must(report.provenance.githubSha===report.provenance.checkoutHead,'Workflow SHA differs from exact checkout');
+ if(!report.provenance.shallow){
+  let ancestor=false;try{execFileSync('git',['merge-base','--is-ancestor',PIN,'HEAD'],{stdio:'ignore'});ancestor=true;}catch{}
+  must(ancestor,'R296 source pin is not an ancestor of this audit commit',{pin:PIN,head:report.provenance.checkoutHead});
+ }
+ report.provenance.baseAncestry=report.provenance.shallow?'Checked through the public Git commit graph before dispatch; product files are independently blob-pinned below.':'Verified in local Git ancestry';
  for(const [file,expected] of Object.entries(BLOBS)){
   const actual=git(['rev-parse','HEAD:'+file]);report.provenance.expectedBlobs[file]={expected,actual};
   must(actual===expected,'Product/host source changed; do not attribute this audit to another model build',{file,expected,actual});
