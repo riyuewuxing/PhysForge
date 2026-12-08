@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
 const BASE='fb5953be4d12db9c23821825a3e64c3f3d1e1635';
@@ -147,12 +147,14 @@ async function verifyFrame(row,p,frame,label){
  must(frame.terminal===0,label+' unexpectedly reached finite support edge',{terminal:frame.terminal});
  if(p.systemMode==='conveyor'){
   must(frame.frictionOnBlockN>=0&&frame.xBlock>=-1e-8,label+' horizontal block friction should do non-negative work',{f:frame.frictionOnBlockN,x:frame.xBlock});
-  if(frame.t<o.lockTime-1e-5){must(frame.frictionOnBlockN>0&&frame.accelerationBlock>0,label+' pre-lock friction direction/acceleration');must(o.frictionWorkOnBlock>0,label+' independent friction work must be positive');}
+  if(frame.t<o.lockTime-1e-5){must(frame.frictionOnBlockN>0&&frame.accelerationBlock>0,label+' pre-lock friction direction/acceleration');must(o.frictionWorkOnBlock>0,label+' independent friction work must be positive');must(close(frame.frictionOnBlockN*frame.xBlock,frame.kineticEnergy-.5*p.massBlock*p.blockInitialV*p.blockInitialV,3e-4),label+' measured positive friction work equals block kinetic-energy gain',{work:frame.frictionOnBlockN*frame.xBlock,deltaK:frame.kineticEnergy-.5*p.massBlock*p.blockInitialV*p.blockInitialV});}
   must(close(frame.totalMechanicalEnergy+frame.frictionHeat,frame.carrierWork,3e-4),label+' motor work = block mechanical-energy gain + slip heat',{E:frame.totalMechanicalEnergy,Q:frame.frictionHeat,W:frame.carrierWork});
  }else{
   must(close(o.totalMomentum,o.initialMomentum,3e-4),label+' independent momentum conservation',{actual:o.totalMomentum,expected:o.initialMomentum});
-  must(close(frame.totalMomentum,o.initialMomentum,3e-4),label+' rendered total momentum',{actual:frame.totalMomentum,expected:o.initialMomentum});
-  must(close(frame.totalMechanicalEnergy+frame.frictionHeat,o.totalMechanicalEnergy+o.frictionHeat,3e-4),label+' isolated mechanical-energy loss equals internal friction heat');
+  const actualMomentum=p.massBlock*frame.vBlock+p.massPlank*frame.vCarrier;
+  must(close(actualMomentum,o.initialMomentum,3e-4),label+' momentum reconstructed from actual rendered constituent velocities',{actual:actualMomentum,expected:o.initialMomentum});
+  const initialEnergy=.5*p.massBlock*p.blockInitialV*p.blockInitialV+.5*p.massPlank*p.plankInitialV*p.plankInitialV;
+  must(close(frame.totalMechanicalEnergy+frame.frictionHeat,initialEnergy,3e-4),label+' isolated mechanical-energy loss equals internal friction heat',{E:frame.totalMechanicalEnergy,Q:frame.frictionHeat,E0:initialEnergy});
  }
  return{actual:frame,oracle:o,label};
 }
@@ -181,8 +183,9 @@ async function nativeVectorEdit(page,host,row){
  const after=await readState(page,host),actual=await readInput(page,host,row.edit.key),trace=await page.evaluate(()=>window.__m01Pointer||[]);
  const down=trace.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='mouse'),capture=trace.find(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='mouse'),up=trace.find(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='mouse');
  must(down&&capture&&up&&down.pointerId===capture.pointerId&&capture.pointerId===up.pointerId&&capture.captured,'Native pointer capture lifecycle did not complete on the model canvas',{trace});
- must(close(actual,row.edit.to,1e-8)&&close(after.frame[row.edit.key],row.edit.to,1e-8),'Direct vector did not change the intended schema parameter',{actual,rendered:after.frame[row.edit.key],target:row.edit.to});
- return{method:'Playwright real browser mouse; pointer events are trusted and capture is verified',handleId:row.edit.handle,parameter:row.edit.key,fromValue:row.edit.from,toValue:row.edit.to,requiredLayer:'forceAndVelocity',worldPoints:points,clientPoints:{from:a,to:b},hit,cursor,pointerTrace:trace,renderedAfter:after.frame,screenshot:await screenshot(page,host,row,'after-native-vector-drag')};
+ const renderedVelocity=row.edit.key==='beltVelocity'?after.frame.vCarrier:row.edit.key==='blockInitialV'?after.frame.vBlock:NaN;
+ must(close(actual,row.edit.to,1e-8)&&close(renderedVelocity,row.edit.to,1e-8),'Direct vector did not change the intended input and initial rendered velocity',{actual,renderedVelocity,target:row.edit.to});
+ return{method:'Playwright real browser mouse; pointer events are trusted and capture is verified',handleId:row.edit.handle,parameter:row.edit.key,fromValue:row.edit.from,toValue:row.edit.to,renderedVelocityAfter:renderedVelocity,requiredLayer:'forceAndVelocity',worldPoints:points,clientPoints:{from:a,to:b},hit,cursor,pointerTrace:trace,renderedAfter:after.frame,screenshot:await screenshot(page,host,row,'after-native-vector-drag')};
 }
 function directParams(row){
  const p={...row.params,systemMode:row.mode};
@@ -240,7 +243,7 @@ async function main(){
  report.provenance.head=git(['rev-parse','HEAD']);
  report.provenance.mergeBase=git(['merge-base','HEAD',BASE]);
  must(report.provenance.mergeBase===BASE,'Script must run on a descendant of the exact R136 source pin',{head:report.provenance.head,mergeBase:report.provenance.mergeBase,base:BASE});
- report.provenance.scriptSha256=hashFile(new URL(import.meta.url).pathname);
+ report.provenance.scriptSha256=hashFile(fileURLToPath(import.meta.url));
  for(const file of ['simulations/mech-block-conveyor/plugin.ts','simulations/mech-block-conveyor/engine.ts','simulations/mech-block-conveyor/diagram.ts','apps/web/src/components/SimulationStage.tsx','apps/singlefile-exporter/src/SingleFileApp.tsx']){
   report.provenance.sourceFiles[file]={blob:git(['rev-parse','HEAD:'+file]),sha256:hashFile(path.resolve(file))};
  }
@@ -263,10 +266,9 @@ async function main(){
   if(server)await new Promise(r=>server.server.close(r));
   report.outputs.screenshots=report.outputs.screenshots.map(x=>({...x,sha256:hashFile(path.resolve(OUT,x.path))}));
   report.completedAt=new Date().toISOString();
-  const file=path.join(OUT,'report.json');fs.writeFileSync(file,JSON.stringify(report,null,2));
-  report.outputs.report={path:path.relative(process.cwd(),file),bytes:fs.statSync(file).size,sha256:hashFile(file)};
-  fs.writeFileSync(file,JSON.stringify(report,null,2));
-  console.log(JSON.stringify(report,null,2));
+  const file=path.join(OUT,'report.json');report.outputs.report=path.relative(process.cwd(),file);report.outputs.reportSha256Sidecar=path.relative(process.cwd(),file+'.sha256');
+  fs.writeFileSync(file,JSON.stringify(report,null,2));const receiptSha=hashFile(file);fs.writeFileSync(file+'.sha256',receiptSha+'  report.json\\n');
+  console.log(JSON.stringify({report,receiptSha256:receiptSha},null,2));
  }
 }
 main().catch(e=>{report.status='HOLD';report.error=String(e.stack||e);process.exitCode=1;console.log(JSON.stringify(report,null,2));});
