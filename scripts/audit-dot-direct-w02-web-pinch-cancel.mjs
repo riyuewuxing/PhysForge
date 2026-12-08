@@ -397,9 +397,13 @@ async function runCancelNegativeControl(origin){
     const beforeCancel=await read(host.page);assert.deepEqual(physicalSnapshot(beforeCancel.rendered),physical,'Pre-cancel contact changed no physical state');
     const viewAtCancel=viewSignature(beforeCancel.view);
     const movesBefore=events.filter(e=>e.type==='pointermove'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===domId);
+    const captureBeforeCancel=events.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&
+      e.targetCanvas&&e.pointerId===domId)||null;
+    const liveBeforeCancel=await by(host.page,CANVAS).evaluate((el,id)=>el.hasPointerCapture(id),domId);
+    assert.ok(captureBeforeCancel&&liveBeforeCancel,'Actual canceled background pointer is captured before cancellation',
+      {captureBeforeCancel,liveBeforeCancel});
     gate.beforeCancel={domPointerId:domId,cdpContactId:801,contactIdsRemainDistinct:true,nudge,
-      pointerDown:down,actualView:viewAtCancel,preCancelTouchMoves:movesBefore,
-      captureEventSeen:events.some(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===domId)};
+      pointerDown:down,actualView:viewAtCancel,preCancelTouchMoves:movesBefore,captureBeforeCancel,liveBeforeCancel};
     await dispatchTouch(cdp,'touchCancel',[]);active=false;
     await host.page.waitForFunction(id=>{
       const e=window.__w02PinchCancelTrace?.pointer||[];
@@ -417,9 +421,10 @@ async function runCancelNegativeControl(origin){
     const postCancelMoves=afterTrace.pointer.filter(e=>e.type==='pointermove'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===domId&&e.time>cancel.time);
     assert.equal(postCancelMoves.length,0,'No touch movement is delivered after actual pointercancel');
     const live=await by(host.page,CANVAS).evaluate((el,id)=>el.hasPointerCapture(id),domId);
+    assert.ok(lost,'Canceled pointer emits trusted lostpointercapture on the actual DOM pointer ID');
     assert.equal(live,false,'Canceled pointer is no longer captured by the real W02 canvas');
     gate.status='PASS_SCOPED_WEB_POINTERCANCEL_NO_LATENT_MOTION';
-    gate.result={pointercancel:cancel,lostCapture:lost,captureBeforeCancel:gate.beforeCancel.captureEventSeen,
+    gate.result={pointercancel:cancel,lostCapture:lost,captureBeforeCancel:gate.beforeCancel.captureBeforeCancel,
       actualViewBeforeAndAfterCancel:viewAtCancel,postCancelMoves,liveCaptureAfterCancel:live,
       noPhysicalMutation:true,noMovementBetweenCancelAndSnapshot:true};
     gate.afterScreenshot=await capture(host.page,'w02-web-cancel-after');
