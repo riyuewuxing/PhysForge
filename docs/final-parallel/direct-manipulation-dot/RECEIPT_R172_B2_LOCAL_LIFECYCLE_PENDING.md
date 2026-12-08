@@ -1,0 +1,3 @@
+# R172 B2 real local input lifecycle retry
+
+R166's initial R₁ local interaction enters and submits, but previous audit then attempted DOM reads of type/range from the panel input after Apply had intentionally closed it. R172 `5b0d3c3c8af1c40683690da49247e99decd4b8b4` records those exact properties from the mounted before-Apply input. Actual local numeric change, real inspector sync and independent circuit state checks remain required; all four scoped currently HOLD until real verification. No product/editor effect, camera or UHD replay. The public run stays pinned to actual exact product and export.

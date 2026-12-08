@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 actual object-local R1 and linked R2 (R166)
+name: PhysForge Dot B2 local input lifecycle and independent fixed resistors (R172)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
