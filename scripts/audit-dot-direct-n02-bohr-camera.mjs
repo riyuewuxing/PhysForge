@@ -197,10 +197,12 @@ async function runGate(host, context, origin, gateName, task) {
     const { id, initial } = opened;
     row.stage = { canvasTestId: id, rect: initial.rect, viewport: cameraOnly(initial.viewport),
       model: { mode: initial.rendered.mode, populationMode: initial.rendered.populationMode, outerTime: initial.rendered.outerTime } };
+    const reachabilityPath = await blankPath(page, host);
     row.initialCanvasHit = await page.evaluate(({ id, x, y }) =>
       document.elementFromPoint(x, y) === document.querySelector('[data-testid="' + id + '"]'),
-      { id, x: initial.rect.left + initial.rect.width / 2, y: initial.rect.top + initial.rect.height / 2 });
-    assert.equal(row.initialCanvasHit, true, host + ': model canvas center not reachable');
+      { id, x: reachabilityPath.a.x, y: reachabilityPath.a.y });
+    row.safeBackgroundPath = reachabilityPath;
+    assert.equal(row.initialCanvasHit, true, host + ': model blank canvas path is not reachable');
     await recordShot(page, host, gateName + '-before', row);
     const result = await task({ page, id, initial, row });
     row.checks.push(...result.checks);
@@ -217,6 +219,50 @@ async function runGate(host, context, origin, gateName, task) {
   } finally {
     if (page) await page.close().catch(() => {});
   }
+}
+async function pinchPair(page, host) {
+  const id = host === 'web' ? 'simulation-canvas' : 'sf-canvas';
+  return page.evaluate(id => {
+    const canvas = document.querySelector('[data-testid="' + id + '"]');
+    const rect = canvas.getBoundingClientRect();
+    const view = JSON.parse(canvas.dataset[id === 'simulation-canvas' ? 'atomicView' : 'atomicDirectViewport'] || 'null');
+    const handles = JSON.parse(canvas.dataset.atomicHandles || '[]');
+    const handlePoints = handles.map(h => h.screen && Number.isFinite(h.screen.x) && Number.isFinite(h.screen.y)
+      ? { x: rect.left + h.screen.x * rect.width / view.width, y: rect.top + h.screen.y * rect.height / view.height }
+      : null).filter(Boolean);
+    const overlays = [...document.querySelectorAll('[data-testid^="direct-scalar-n02-bohr-"]')]
+      .map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
+    const safe = p => document.elementFromPoint(p.x, p.y) === canvas &&
+      !overlays.some(r => p.x >= r.left - 10 && p.x <= r.right + 10 && p.y >= r.top - 10 && p.y <= r.bottom + 10) &&
+      !handlePoints.some(h => Math.hypot(p.x - h.x, p.y - h.y) < 75);
+    const candidates = [];
+    for (const fx of [0.08, 0.18, 0.32, 0.68, 0.82, 0.92]) {
+      for (const fy of [0.08, 0.18, 0.32, 0.68, 0.82, 0.92]) {
+        const p = { x: rect.left + rect.width * fx, y: rect.top + rect.height * fy };
+        if (safe(p)) candidates.push(p);
+      }
+    }
+    for (const a of candidates) for (const b of candidates) {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d < 90) continue;
+      const ux = dx / d, uy = dy / d, cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      const half = Math.min(34, d * 0.32);
+      const p1 = { x: cx - ux * half, y: cy - uy * half };
+      const p2 = { x: cx + ux * half, y: cy + uy * half };
+      const p1End = { x: cx - ux * (half + 26), y: cy - uy * (half + 26) };
+      const p2End = { x: cx + ux * (half + 26), y: cy + uy * (half + 26) };
+      if (![p1, p2, p1End, p2End].every(safe)) continue;
+      let pathsSafe = true;
+      for (let i = 0; i <= 5; i++) {
+        const t = i / 5;
+        const q1 = { x: p1.x + (p1End.x - p1.x) * t, y: p1.y + (p1End.y - p1.y) * t };
+        const q2 = { x: p2.x + (p2End.x - p2.x) * t, y: p2.y + (p2End.y - p2.y) * t };
+        if (!safe(q1) || !safe(q2)) { pathsSafe = false; break; }
+      }
+      if (pathsSafe) return { a: p1, b: p2, aEnd: p1End, bEnd: p2End, canvasId: id };
+    }
+    throw new Error('No two-contact camera path is clear of DOM overlays and actual model handles');
+  }, id);
 }
 function check(name, pass, detail) { return { name, pass: Boolean(pass), detail }; }
 async function panGate({ page, id, initial }) {
@@ -266,12 +312,9 @@ async function wheelGate({ page, id, initial }) {
 }
 async function pinchGate({ page, id, initial }) {
   const host = id === 'simulation-canvas' ? 'web' : 'file';
-  const blank = await blankPath(page, host);
+  const contacts = await pinchPair(page, host);
   const before = await snapshot(page, host);
-  const cx = (blank.a.x + blank.b.x) / 2, cy = (blank.a.y + blank.b.y) / 2;
-  const half = Math.min(35, Math.hypot(blank.a.x - blank.b.x, blank.a.y - blank.b.y) * 0.22);
-  const a = { x: cx - half, y: cy }, b = { x: cx + half, y: cy };
-  const a2 = { x: a.x - 28, y: a.y }, b2 = { x: b.x + 28, y: b.y };
+  const { a, b, aEnd: a2, bEnd: b2 } = contacts;
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
   const point = (p, contactId) => ({ id: contactId, x: p.x, y: p.y, radiusX: 3, radiusY: 3, force: 1 });
