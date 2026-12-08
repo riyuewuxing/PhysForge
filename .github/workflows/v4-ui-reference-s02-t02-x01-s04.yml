@@ -8,7 +8,7 @@ permissions:
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PF_UI_PRODUCT: '5f39ecc98fecc5c7fea352cf4d529e4764ba1f0d'
+  PF_UI_PRODUCT: 'fe6d1997c8e13d814632ae2e2ad43543fe0168bc'
 jobs:
   build:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -34,8 +34,8 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          test "$(git rev-parse HEAD:simulations/exp-mechanics-error-lab/plugin.ts)" = 7a686c3543cddb183f38212c6e3226f5674223bb
-          test "$(git rev-parse HEAD:simulations/stse-gravity-assist-rendezvous/plugin.ts)" = 2ff35c3d1261d5bcaef3135f9606779e9df6342c
+          test "$(git rev-parse HEAD:simulations/exp-mechanics-error-lab/plugin.ts)" = 3450342afa04df8e0018b00eca08551aea9a5408
+          test "$(git rev-parse HEAD:simulations/stse-gravity-assist-rendezvous/plugin.ts)" = f5415788991637ef101358857e615a5dafa6f416
           test "$(git rev-parse HEAD:simulations/builder-custom-ode-lab/plugin.ts)" = d37a46ed79fb2eb50d9018de46604e6e484f4cd3
           test "$(git rev-parse HEAD:apps/web/src/components/useReferenceFormulaFit.ts)" = 3c7486614d4746d8cdd069d9984a249912546c61
           git diff --name-only a8dd1737bac9f7e90881db4c9f149ea587ee7c55 HEAD | tee /tmp/pf-stage-delta.txt
