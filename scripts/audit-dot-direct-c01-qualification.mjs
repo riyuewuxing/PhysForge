@@ -10,14 +10,7 @@ const model = 'comp-rigid-rolling-slip';
 const preset = 'solid-sphere-slip-to-roll';
 const canvasId = offline ? 'sf-canvas' : 'simulation-canvas';
 const out = 'artifacts/dot-direct-c01-qualification-' + (offline ? 'offline' : 'web');
-const gravity = 9.8;
 const SPEED_SCALE = 0.030;
-const coefficients = {
-  'solid-sphere': 0.4,
-  'solid-cylinder': 0.5,
-  'hollow-sphere': 2 / 3,
-  'thin-ring': 1
-};
 const report = {
   source: process.env.GITHUB_SHA ?? process.env.GITHUB_COMMIT ?? null,
   model,
@@ -42,10 +35,6 @@ function close(actual, expected, tolerance, label) {
   assert.ok(Number.isFinite(actual), label + ' is non-finite: ' + actual);
   assert.ok(Math.abs(actual - expected) <= tolerance,
     label + ' mismatch: actual=' + actual + ' expected=' + expected + ' tolerance=' + tolerance);
-}
-function near(actual, expected, tolerance = 1e-7) {
-  return Number.isFinite(actual) && Number.isFinite(expected) &&
-    Math.abs(actual - expected) <= tolerance * Math.max(1, Math.abs(expected));
 }
 function intersect(a, b) {
   return a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
@@ -729,6 +718,8 @@ async function testLayerContract(setup) {
   await page.waitForTimeout(150);
   assert.equal(await page.getByTestId('direct-scalar-slip-properties').isVisible(), true,
     'restoring main layer should restore its parameter anchor');
+  const resetView = page.getByTestId('btn-reset-view');
+  if (await resetView.count()) await resetView.click(); // Cleanup after the intentional hidden-layer pan; standalone camera-reset proof is reused from R41.
   report.gestures.push({ label: 'hide-show-required-main-layer', layerLabel: label, visibleHandleCount, hiddenHandleCount });
   return { status: 'PASS_SCOPED', layerLabel: label, visibleHandleCount, hiddenHandleCount };
 }
@@ -973,8 +964,9 @@ async function testFullscreen1440AndFit(setup) {
   return { evidence, fullscreen: full, scene, title, formula };
 }
 async function run() {
-  const setup = await appContext({ width: 1440, height: 900 }, 1);
+  let setup = null;
   try {
+    setup = await appContext({ width: 1440, height: 900 }, 1);
     const initial = await inspectInitialPreset(setup);
     await screenshot(setup.page, '1440-first-preset-initial');
     const inputs = await testGeometryAndScalar(setup);
@@ -1033,8 +1025,10 @@ async function run() {
     report.rows.push({ mode, status: 'HOLD', reason: String(error?.message ?? error) });
     process.exitCode = 1;
   } finally {
+    report.overallStatus = report.holds.length || report.rows.some(row => String(row.status).startsWith('HOLD')) ? 'HOLD' : 'PASS_SCOPED';
+    if (report.overallStatus === 'HOLD') process.exitCode = 1;
     fs.writeFileSync(out + '/report.json', JSON.stringify(report, null, 2));
-    await setup.context.close().catch(() => {});
+    if (setup) await setup.context.close().catch(() => {});
     await browser.close();
     if (site) await new Promise(resolve => site.server.close(resolve));
   }
