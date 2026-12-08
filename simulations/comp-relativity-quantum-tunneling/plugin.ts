@@ -151,13 +151,17 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
   ],
   getControlHandles:(s,p)=>{
     if(s.mode!==p.mode)return [];
-    if(p.mode==='minkowski-relativity')return [{id:'spacetime-event',label:'拖动事件 E',position:relativityEventPoint(p),handleKind:'point',showWhenIdle:false,color:'#4ade80',onDrag:world=>{
+    if(p.mode==='minkowski-relativity')return [{id:'spacetime-event',label:'拖动事件 E',position:relativityEventPoint(p),handleKind:'point',requiredLayer:'main',showWhenIdle:false,color:'#4ade80',onDrag:world=>{
+      if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {eventX:p.eventX,eventCt:p.eventCt};
       const o=relativityEventPoint({...p,eventX:0,eventCt:0}),x=(world.x-o.x)/.225,y=(world.y-o.y)/.225;
       return {eventX:Math.max(-6,Math.min(6,Math.round(x*2)/2)),eventCt:Math.max(-6,Math.min(8,Math.round(y*2)/2))};
     }}];
     if(s.t>1e-12||s.inputKey!==relativityQuantumInputKey(p))return [];
     const h=potentialHandle(s,p);
-    return [{id:'potential-height',label:'|V₀|='+p.barrierHeightV0.toFixed(1),position:h.point,handleKind:'point',color:'#fbbf24',onDrag:world=>({barrierHeightV0:h.onHeight(world.y)})}];
+    return [{id:'potential-height',label:'|V₀|='+p.barrierHeightV0.toFixed(1),position:h.point,handleKind:'point',requiredLayer:'main',color:'#fbbf24',onDrag:world=>{
+      if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {barrierHeightV0:p.barrierHeightV0};
+      return {barrierHeightV0:h.onHeight(world.y)};
+    }}];
   },
   // Generic Galilean translation frames cannot represent Lorentz boosts.
   referenceFrames:[],
