@@ -76,7 +76,9 @@ try{for(const c of cases){
   }else{
    await p.goto(pathToFileURL(html).href);await p.getByTestId('singlefile-shell').waitFor();assert.equal(await p.getByTestId('singlefile-shell').getAttribute('data-model-id'),model);
    const toggle=p.getByTestId('sf-toggle-parameters');if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();
-   const preset=p.locator('[data-preset-id="'+c.preset+'"]');await preset.click();assert.equal(await preset.getAttribute('aria-pressed'),'true');
+   const selectId=model==='modern-rutherford-bohr'?'sf-f04-presets':model==='stse-gravity-assist-rendezvous'?'sf-f07-presets':null;
+   if(selectId){const preset=p.getByTestId(selectId);await preset.selectOption(c.preset);assert.equal(await preset.inputValue(),c.preset);}
+   else{const preset=p.locator('[data-preset-id="'+c.preset+'"]');await preset.click();assert.equal(await preset.getAttribute('aria-pressed'),'true');}
    const theme=p.getByRole('button',{name:c.theme==='chalkboard'?'投影白底':'黑板深蓝',exact:true});if(await theme.isVisible())await theme.click();
    if(await toggle.getAttribute('aria-expanded')==='true')await toggle.click();
   }
