@@ -58,3 +58,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R137 authoritative checkpoint
 
 [R137 root receipt](RECEIPT_R137_CAMERA_B4_M01.md): 42/42 represented, 104 web, 101 file and both (39.5%), C01 1/42 full direct candidate, six scope holds. E01 focused native offline camera exercise proved; B4 ideal spring scoped both. M01 exact public run pending; no new full candidate claim.
+
+## R142 authoritative checkpoint
+
+[Independently checked R137–R141 results](RECEIPT_R142_M01_B4_O01_M11.md): 42/42 represented; 111 scoped Web, 104 file and both (40.6%); C01 1/42 full; six holds. No formal V4 change. M01 three classroom stocks now proved both; B4 two collision and O01 two wedge rows Web only additionally confirmed. M11 forced native touch proven separately. Other exact HOLD gates in receipt.
