@@ -46,3 +46,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R122 authoritative exact tally
 
 [R116–R118 review](RECEIPT_R116_R118_R122.md): 42/42 model representatives; 98/256 web; 96/256 file; 95/256 both; 1/42 C01 full direct candidate only; six holds separately. This supersedes earlier counts. E01 true mouse and native CDP geometry complete within evidence scope; remaining camera/ledger required before full claim. Pending M11/T02/B3 exact view and touch results must be checked via raw receipt.
+
+## R126 authoritative progress checkpoint
+
+[Exact R119–R124 reviewed results](RECEIPT_R119_R124_R126.md): 42/42 represented; 99/256 web; 99/256 file; 96/256 both; 1/42 C01 full direct candidate and six explicit holds. R125 E01 file camera opt-in only; R126 actual isolated camera/touch/view batch is pending. W02 and X01/X02 separate Luna Max cloud packages commissioned on R125; no result claims. Do not count planned or waiting runs.

@@ -1,6 +1,6 @@
 model	stock_rows	scoped_web_rows	scoped_file_rows	safety_hold_rows	full_direct_acceptance
 builder-composite-em-field	5	1	1	0	OPEN
-wave-vibration-coupling	13	8	9	0	OPEN
+wave-vibration-coupling	13	9	9	0	OPEN
 em-induction-double-rod	6	3	3	0	OPEN
 mech-block-conveyor	4	1	1	0	OPEN
 builder-optics-ray	6	6	6	0	OPEN
@@ -18,7 +18,7 @@ mech-collision-recoil	9	2	1	3	OPEN
 astro-orbital-mechanics	4	2	2	0	OPEN
 mech-shm-resonance	6	6	6	0	OPEN
 em-electrostatic-field	9	9	9	0	OPEN
-em-capacitor-millikan	8	1	1	0	OPEN
+em-capacitor-millikan	8	1	4	0	OPEN
 em-ac-field-oscilloscope	9	2	2	0	OPEN
 em-wireframe-rotation	8	1	1	0	OPEN
 em-eddy-vortex-field	7	2	2	0	OPEN

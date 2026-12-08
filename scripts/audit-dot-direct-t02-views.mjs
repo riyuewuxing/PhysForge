@@ -476,7 +476,7 @@ async function openContext(browserInstance, kind, width, height, dpr, offlineUrl
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
   const canvasId = offline ? "sf-canvas" : "simulation-canvas";
   await page.waitForFunction(id => Boolean(document.querySelector('[data-testid="' + id + '"]')?.getAttribute("data-thermal-rendered")), canvasId, { timeout: 30000 });
-  if (!offline) await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.getAttribute("data-model-id") === MODEL, null, { timeout: 30000 });
+  if (!offline) await page.waitForFunction(({ shellTestId, modelId }) => document.querySelector('[data-testid="' + shellTestId + '"]')?.getAttribute("data-model-id") === modelId, { shellTestId: "app-shell", modelId: MODEL }, { timeout: 30000 });
   return { context, page, errors, url };
 }
 async function runViewport(browserInstance, host, width, height, dpr, webOrigin, offlineUrl, mode) {

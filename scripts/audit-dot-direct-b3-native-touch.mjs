@@ -62,6 +62,7 @@ const report={
     'Exact screenshot hashes establish source and capture provenance; visual interpretation remains scoped to these two interactions.',
     'The runner needs a prebuilt public web dist and exact offline optics.html; this script does not build or invoke Actions.'
   ],
+  hosts:[],
   cases:[],
   screenshots:[],
   pageErrors:[],
@@ -554,7 +555,9 @@ try{
     report.holds.push('No t02-build-provenance.json was present; exact checkout is verified but web dist provenance is not independently stamped.');
   browser=await launchBrowser();
   site=await startDistServer();
-  for(const host of ['web','file'])for(const stock of STOCKS)await runOne(host,stock);
+  for(const host of ['web','file'])for(const stock of STOCKS){
+    try{await runOne(host,stock);}catch(error){report.cases.push({host,preset:stock.preset,status:'FAIL',error:String(error?.stack??error)});}
+  }
   if(report.pageErrors.length||report.externalRequests.length||report.failedResponses.length){
     for(const error of report.pageErrors)report.cases.push({status:'FAIL',error});
     for(const error of report.externalRequests)report.cases.push({status:'FAIL',error});
