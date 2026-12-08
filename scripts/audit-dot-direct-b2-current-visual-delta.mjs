@@ -53,6 +53,8 @@ const report = {
       { run: 48070332526, artifact: 16172925120, scope: 'R205 desktop Web RC/bridge charge-load proofs; nonlinear handled by later R213; no physics or desktop interaction replay' },
       { run: 48071741399, artifact: 16173097022, scope: 'R213 nonlinear Web native switch and independent IV proof; no replay' }
     ],
+    priorSetupOnlyFailure: { run: 48073354696, artifact: 16172558049,
+      classification: 'not chip-reachability evidence: mobile Web panel was not mounted and standalone preset buttons were behind the initially hidden panel; this revision uses the authored compact controls and records open-panel occlusion separately' },
     limitations: [
       'This proves only one B2 topology and two object-local initial-only controls at one compact browser viewport.',
       'Chromium CDP/Playwright touch is a trusted browser-emulated touch event, not a physical phone/tablet test.',
@@ -329,6 +331,11 @@ async function assertTouchTrace(page, startIndex, expected, label) {
   const touchStart = events.find(e => e.type === 'touchstart' && e.trusted && matches(e));
   const touchEnd = events.find(e => e.type === 'touchend' && e.trusted && matches(e));
   assert.ok(touchStart && touchEnd, label + ' has trusted native TouchEvent start/end at the actual control');
+  if (expected.tag) {
+    assert.equal(down.controlTag, expected.tag, label + ' pointerdown reached the exact native control type');
+    assert.equal(up.controlTag, expected.tag, label + ' pointerup remained on the exact native control type');
+    assert.equal(click.controlTag, expected.tag, label + ' trusted click reached the exact native control type');
+  }
   return { expected, down, up, click, touchStart, touchEnd, eventCount: events.length };
 }
 async function actualHitTest(page, point, expected) {
@@ -339,11 +346,15 @@ async function actualHitTest(page, point, expected) {
       controlTestId: control?.getAttribute?.('data-testid') || null, controlTag: control?.tagName || null,
       controlText: String(control?.innerText || control?.value || '').trim(), tag: el?.tagName || null };
   }, point);
+  assert.ok(expected && typeof expected === 'object', 'native hit expectation is explicit');
   if (expected.testId) {
     assert.ok(hit.testId === expected.testId || hit.controlTestId === expected.testId,
       'actual viewport elementFromPoint reaches intended target, got ' + JSON.stringify(hit));
-  } else {
+  }
+  if (expected.tag) {
     assert.equal(hit.controlTag, expected.tag, 'actual hit is the intended native control type: ' + JSON.stringify(hit));
+  }
+  if (Object.hasOwn(expected, 'text')) {
     assert.equal(hit.controlText, expected.text, 'actual hit is the exact intended visible control: ' + JSON.stringify(hit));
   }
   return hit;
@@ -353,10 +364,12 @@ async function tapMeasured(page, locator, expected, row, phase) {
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   assert.ok(point.x >= 0 && point.y >= 0 && point.x < VIEWPORT.width && point.y < VIEWPORT.height,
     phase + ' touch center is inside the actual compact viewport');
-  const hit = await actualHitTest(page, point, expected);
+  const expectation = typeof expected === 'string' ? { testId: expected } : { ...expected };
+  expectation.tag ??= await locator.evaluate(el => el.tagName);
+  const hit = await actualHitTest(page, point, expectation);
   const traceStart = await page.evaluate(() => window.__pfB2CompactTouchTrace.length);
   await page.touchscreen.tap(point.x, point.y);
-  const proof = await assertTouchTrace(page, traceStart, expected, phase);
+  const proof = await assertTouchTrace(page, traceStart, expectation, phase);
   row.touchProofs.push({ phase, box, point, hit, ...proof });
   return { box, point, proof };
 }
@@ -384,7 +397,7 @@ async function inspectGroup(page, group, file, frame, panelBox, viewport, row) {
   assert.ok(distanceFromAnchor <= 180, group.id + ' remains visually local to its exact authored world anchor, px=' + distanceFromAnchor);
   const panelOverlap = panelBox ? overlap(box, panelBox) : { width: 0, height: 0, area: 0 };
   assert.equal(panelOverlap.area, 0, group.id + ' actual native touch chip is not occluded by the open inspector');
-  const hit = await actualHitTest(page, center, ids.directGroup(group.id));
+  const hit = await actualHitTest(page, center, { testId: ids.directGroup(group.id), tag: 'BUTTON' });
   const textRect = await button.evaluate(el => {
     const r = document.createRange();
     r.selectNodeContents(el);
