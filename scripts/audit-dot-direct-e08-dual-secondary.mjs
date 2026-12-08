@@ -91,6 +91,8 @@ async function readActual(page, host) {
   const rootId = offline ? 'sf-transformer-readouts' : 'transformer-readouts';
   return page.evaluate(({ rootId, offline }) => {
     const root = document.querySelector('[data-testid="' + rootId + '"]');
+    const canvas = document.querySelector('[data-testid="' + (offline?'sf-canvas':'simulation-canvas') + '"]');
+    const frame=JSON.parse(canvas?.dataset.transformerRendered||'null');
     const prefix = offline ? 'sf-transformer-' : 'transformer-';
     const value = key => {
       const text = root?.querySelector('[data-testid="' + prefix + key + '"]')?.textContent || '';
@@ -98,6 +100,7 @@ async function readActual(page, host) {
       return match ? Number(match[0]) : NaN;
     };
     return {
+      frame,
       sampleTime: Number(root?.getAttribute('data-sample-time')),
       status: root?.querySelector('[data-testid="' + (offline ? 'sf-transformer-status' : 'transformer-status') + '"]')?.textContent?.trim() || '',
       uSourceV: value('uSourceV'),
@@ -146,7 +149,12 @@ function assertMatchesIndependentModel(actual, expected, label) {
   near(label + ' source effective value', actual.uSourceV, expected.u1);
   near(label + ' primary input power', actual.pTransformerInW, expected.pTotal);
   near(label + ' displayed secondary total power', actual.pUserW, expected.p2 + expected.p3);
-  near(label + ' primary-secondary power balance', actual.pTransformerInW, actual.u2 * actual.i2 + actual.u3 * actual.i3);
+  // The human panel values are rounded independently; multiplied rounded amperes are not an exact power oracle.
+  const f=actual.frame;
+  assert.ok(f&&f.t===0,'exact rendered transformer sample');
+  for(const key of ['u1','u2','u3','i1','i2','i3'])near(label+' exact sampled '+key,f[key],expected[key],1e-8);
+  for(const key of ['pTransformerInW','pUserW'])near(label+' exact sampled '+key,f[key],expected.pTotal,1e-8);
+  near(label+' exact primary-secondary power balance',f.pTransformerInW,f.u2*f.i2+f.u3*f.i3,1e-8);
   near(label + ' series-resistor loss', actual.pLineLossW, 0);
 }
 async function run() {

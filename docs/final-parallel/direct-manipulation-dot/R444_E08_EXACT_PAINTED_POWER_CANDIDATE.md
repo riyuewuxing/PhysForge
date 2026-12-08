@@ -1,0 +1,3 @@
+# R444 — E08 separate visible rounding and exact sample power
+
+After R441 fixed the real 27.5 Ω authoring mismatch, both hosts proceeded to the next guard. Existing test multiplied independently rounded two-decimal A and V strings (68.25 W), then imposed a ±.015 W threshold against the actual power label (68.18 W). This multiplication is not a valid exact oracle. Continue independent visible readout checks for each displayed value; additionally read the exact painted transformer frame and compare all voltages/currents, powers, and primary-secondary power balance at 1e−8. No product, tolerance or physical equation changed. Latest proof is pending exact artifact. Cut scope remains abstract educational ideal circuit, no hardware instructions.

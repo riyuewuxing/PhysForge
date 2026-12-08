@@ -1,4 +1,4 @@
-name: PhysForge Dot E08 classroom native dual secondary turns ratio (R441)
+name: PhysForge Dot E08 classroom native dual secondary turns ratio (R444 exact sampled power)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
