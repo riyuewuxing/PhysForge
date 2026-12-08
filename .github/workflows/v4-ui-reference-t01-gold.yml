@@ -1,0 +1,78 @@
+name: PhysForge V4 UI Turn 1 flagship reference comparison from verified dist
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-t01-gold.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gold:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PF_UI_PRODUCT: '43686adac1ea84ecc835bb51e8d55db29da937f4'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-B9Q1SL3V.js'
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-reference-t01-retry-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48011358600
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-reference-t01-retry-evidence
+          repository: riyuewuxing/PhysForge
+          run-id: 48011358600
+          github-token: ${{ github.token }}
+          path: artifacts/ui-t01-retry/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Current four flagship captures on verified shared dist
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only 06605cfe8000761ea349964ce853de797b82bbd9 HEAD | tee /tmp/pf-gold-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|\.github/workflows/v4-ui-reference-t01-gold\.yml$)' /tmp/pf-gold-delta.txt)"
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = 8f4c215238a19a08da5a85c6e29375a391c834f1
+          (cd apps/web/dist; sha256sum -c ../../../artifacts/ui-t01-retry/premerge/dist.SHA256SUMS)
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check docs/final-parallel/ui-reference-chat/session-t01-gold.mjs
+          node docs/final-parallel/ui-reference-chat/session-t01-gold.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-reference-t01-gold
+          path: artifacts/ui-reference-t01-gold/
+          if-no-files-found: error
+          retention-days: 14
