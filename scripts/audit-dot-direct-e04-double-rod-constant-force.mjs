@@ -74,7 +74,7 @@ async function runToThreeSeconds(page,canvasId,offline,label){
   const first=await readFrame(page,canvasId);
   const samples=first?[{t:first.t,x1:first.x1,x2:first.x2,v1:first.v1,v2:first.v2,current:first.current}]:[];
   await playButton(page,offline).click();
-  const deadline=Date.now()+12000;let last=-1;
+  const deadline=Date.now()+12000;let last=samples.at(-1)?.t??-1;
   while(Date.now()<deadline){
     const f=await readFrame(page,canvasId);
     if(f&&Number.isFinite(f.t)&&f.t>last+1e-6){
