@@ -1,0 +1,5 @@
+# R379: verified T01 classroom cylinder local initial-parameter evidence
+
+Public [run 48145632592](https://github.com/riyuewuxing/PhysForge/actions/runs/48145632592), exact source `af6c505091726069322ec61c88be7e262688faa8`, artifact 16205849630, ZIP SHA-256 `c6cd806284146d66c71bd49b1db6a1f262134add488fdc92411407e32825744d`. Root independently downloaded, CRC-checked and hash-matched every one of 12 original PNGs to their reports and exact offline HTML `57ae4eea91bc9894aa1f6dc9b873ddcd00805ea1db9cf3cb7f422c8accdf8ee0`. Report SHA-256: Web `af9a6c68b3f460284728474b4c3c156564ae6532171edb8a93c96701e978aa60`; file `65c7d45fee959fa3caf588f3f73869f276b22735b3db0c3158f8389a4d61ef19`.
+
+Both hosts passed all five scoped observations: real native 260→270 K at initial time, independent ideal-gas and one-way pin reaction, prior editor actually absent on nonzero pause, real reset kept the edited 270 K while restoring t=0, and a second native edit to 280 K succeeded. One safe authored classroom cylinder only. Its prior paired representative row is preserved and enriched; no count increase or further T01/V4 signature. Reuse separately proved cameras.
