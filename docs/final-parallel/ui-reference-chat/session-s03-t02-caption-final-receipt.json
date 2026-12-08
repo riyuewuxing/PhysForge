@@ -1,0 +1,119 @@
+{
+  "status": "PASS_SCOPED_CAPTION_CLEARANCE",
+  "session": 3,
+  "turn": 2,
+  "product": "5b77d6b31ef1d5357bce4768583579444beb6b2f",
+  "source": "3ba7a81d58d85dcfba5a681ff39fc1c16fbd9559",
+  "run": 48058361562,
+  "jobs": {
+    "passed": 8,
+    "total": 8
+  },
+  "entry": "/PhysForge/assets/index-4OWA6ZXW.js",
+  "dist": {
+    "artifact": 16166077096,
+    "members": 648,
+    "manifest": "d392446c945e5f5dcea3ebc51a7760e764cf386594b962f9213b7095f814ff24"
+  },
+  "proof": 16165424018,
+  "scopes": {
+    "N02": {
+      "pairs": 72,
+      "defects": [
+        4,
+        0
+      ],
+      "labelsPerPhase": 2016,
+      "arcsPerPhase": 204
+    },
+    "C02": {
+      "pairs": 60,
+      "defects": [
+        0,
+        0
+      ],
+      "labelsPerPhase": 744,
+      "arcsPerPhase": 324
+    },
+    "S04": {
+      "pairs": 60,
+      "defects": [
+        0,
+        0
+      ],
+      "labelsPerPhase": 360,
+      "arcsPerPhase": 226
+    },
+    "X01": {
+      "pairs": 96,
+      "defects": [
+        18,
+        0
+      ],
+      "labelsPerPhase": 3048,
+      "arcsPerPhase": 1392
+    }
+  },
+  "regressions": {
+    "shell": 18,
+    "optics": 29,
+    "wave": 19
+  },
+  "verification": {
+    "zipCRCAndSHA256": 9,
+    "distMemberSHA256": 648,
+    "captionPNGHashes": 576,
+    "eachCandidateSourceAndProductMatch": true,
+    "eachAuditManifestAndSourceMatch": true
+  },
+  "artifacts": [
+    {
+      "id": 16167425414,
+      "name": "ui-s03-t01-caption-final-cs-1",
+      "digest": "sha256:f3e545605634fc7a923bd77c0546bb22e57fccf880f34650391410f6485b8c30"
+    },
+    {
+      "id": 16167221632,
+      "name": "ui-s03-t01-caption-final-x01-1",
+      "digest": "sha256:1be1b9e1ce8cc7ea39643ae802102f472702cc8aee896ad896d8b44718738def"
+    },
+    {
+      "id": 16167185657,
+      "name": "ui-s03-t01-caption-final-regressions-0",
+      "digest": "sha256:6904aad4bd236ca35e5b0dba765a89dae9083a0e928e48d3578833febf5c6395"
+    },
+    {
+      "id": 16167060726,
+      "name": "ui-s03-t01-caption-final-n02-0",
+      "digest": "sha256:66f476324a8bae026c212f6127d119e048f3e312c85f3d491d3384220f18c501"
+    },
+    {
+      "id": 16166357082,
+      "name": "ui-s03-t01-caption-final-n02-1",
+      "digest": "sha256:2a482ec513bc33085ac2abeb4cfff697dd5287f958a762a203fd76f0b717a113"
+    },
+    {
+      "id": 16166077096,
+      "name": "ui-s03-t01-caption-final-dist",
+      "digest": "sha256:c45a84169556c5fce690e9b6ef78352451b3a68db83df119b0cbc38f6930be82"
+    },
+    {
+      "id": 16165994837,
+      "name": "ui-s03-t01-caption-final-cs-0",
+      "digest": "sha256:5abdd074028e35e58eb06b750a7cf8bbd80b737006697434eb1eb67e1c55aa82"
+    },
+    {
+      "id": 16165499645,
+      "name": "ui-s03-t01-caption-final-x01-0",
+      "digest": "sha256:e22be381f2879eaa8ccde6123aef249983ba934dbaa09d590c58b34bb77898d0"
+    },
+    {
+      "id": 16165424018,
+      "name": "ui-s03-t01-caption-final-build-proof",
+      "digest": "sha256:88494046500cd15294baae69a7ba03db1f6f2837909a0d4dc3d6b1a871950360"
+    }
+  ],
+  "limits": "Scoped desktop idle/hover clearance only; no new native drag, narrow/live/story/export or final integrated qualification.",
+  "formalAdmissionUnchanged": true,
+  "release": "HOLD"
+}
