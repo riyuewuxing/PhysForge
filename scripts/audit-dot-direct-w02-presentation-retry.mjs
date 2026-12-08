@@ -48,7 +48,10 @@ const by=(p,id)=>p.getByTestId(id);
 const read=async p=>by(p,'simulation-canvas').evaluate(el=>({
   state:JSON.parse(el.dataset.rippleRendered||'null'),view:JSON.parse(el.dataset.rippleView||'null'),
   rect:el.getBoundingClientRect().toJSON(),viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
-  backing:{width:el.width,height:el.height},css:{width:getComputedStyle(el).width,height:getComputedStyle(el).height}
+  backing:{width:el.width,height:el.height},css:{width:getComputedStyle(el).width,height:getComputedStyle(el).height},
+  ancestors:(()=>{const out=[];let n=el.parentElement;for(let i=0;n&&i<8;i++,n=n.parentElement){const r=n.getBoundingClientRect(),c=getComputedStyle(n);
+    out.push({tag:n.tagName,testId:n instanceof HTMLElement?n.dataset.testid??null:null,className:String(n.className||'').slice(0,120),
+      rect:r.toJSON(),overflowX:c.overflowX,overflowY:c.overflowY});if(n.dataset?.testid==='app-shell')break;}return out;})()
 }));
 const sync=async p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
 function modelStateCheck(sample,label){
@@ -172,6 +175,10 @@ function assessPhase(phase,kind){
     const over=phase.maxOverflowDevicePx??Infinity;
     if(over>1)failures.push('canvas CSS overflow exceeds one device pixel: '+over);
     if(over>0){
+      const parent=phase.sample.ancestors?.[0],v=phase.sample.viewport;
+      const pr=parent?.rect;
+      if(!pr||pr.left<0||pr.top<0||pr.right>v.width||pr.bottom>v.height)
+        failures.push('canvas parent is not fully inside viewport; mismatch cannot be classified as canvas-only outer backing boundary');
       if(!phase.rasterInk?.available)failures.push('fractional-boundary pixel audit unavailable');
       else{
         const bands=phase.rasterInk.clippedCandidateBands;
