@@ -172,8 +172,9 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
   getDirectScalarGroups:(p,v)=>{
     const groups:DirectScalarGroup[]=[];
     if(p.mode==='betatron-vortex'){
+      if(![p.cylinderRadiusR,p.particleInitRadius,p.bField0,p.bDotRate].every(Number.isFinite))return groups;
       const R=rFor(p),initial=createInitialState(p),follow=Math.hypot(initial.px,initial.py)>4*R;
-      if(!follow&&Number.isFinite(R)&&[p.bField0,p.bDotRate].every(Number.isFinite)&&(p.bField0!==0||p.bDotRate!==0)){
+      if(!follow&&(p.bField0!==0||p.bDotRate!==0)){
         // B glyphs are at (0, 0.42R); if B0=0 but dB/dt!=0, anchor to
         // the first actually painted induced-E ring instead.
         const position=p.bField0!==0?{x:0,y:.42*R}:{x:.48*R*Math.cos(Math.PI/5),y:.48*R*Math.sin(Math.PI/5)};
@@ -219,13 +220,17 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
     }
     if(p.mode==='eddy-damping-compare'&&[p.pendulumLengthL,p.initialAngleDeg].every(Number.isFinite)){
       const L=lFor(p),theta=p.initialAngleDeg*Math.PI/180,pivot=eddyPivot(-1,L,v),
-        end=eddyDisplayBob(-1,theta,L,v),mid={x:(pivot.x+end.x)/2,y:(pivot.y+end.y)/2};
+        end=eddyDisplayBob(-1,theta,L,v),mid={x:(pivot.x+end.x)/2,y:(pivot.y+end.y)/2},
+        ray={x:mid.x/L,y:mid.y/L},rayNorm2=ray.x*ray.x+ray.y*ray.y;
       return [
-        {id:'pendulum-length',label:'摆长 L='+p.pendulumLengthL.toFixed(1)+' m',position:mid,origin:pivot,
-          handleKind:'radius' as const,color:'#38bdf8',showWhenIdle:false,requiredLayer:'particle',
+        {id:'pendulum-length',label:'摆长 L='+p.pendulumLengthL.toFixed(1)+' m',position:mid,
+          handleKind:'point' as const,color:'#38bdf8',showWhenIdle:false,requiredLayer:'particle',
+          // The whole comparison layout is drawn linearly in L. Project onto the exact
+          // midpoint ray from the fixed diagram origin instead of a pivot that also moves with L.
           onDrag:(wp):Record<string,number>=>{
-            if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
-            const value=snapEddyInput(2*Math.hypot(wp.x-pivot.x,wp.y-pivot.y),.5,1.6,.1);
+            if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y)||!Number.isFinite(rayNorm2)||rayNorm2<=0)return {};
+            const raw=(wp.x*ray.x+wp.y*ray.y)/rayNorm2;
+            const value=snapEddyInput(raw,.5,1.6,.1);
             return value===undefined?{}:{pendulumLengthL:value};
           }},
         {id:'pendulum-angle',label:'初角='+p.initialAngleDeg+'°',position:end,origin:pivot,
