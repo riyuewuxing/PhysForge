@@ -128,7 +128,8 @@ async function freePinchPair(page,v,rect,handles){
         const pagePath=path.flat().map((p,i)=>({...toPage(p),id:'step-'+i}));
         const hits=await canvasHitTests(page,pagePath);
         if(hits.every(h=>h.targetCanvas&&h.insideCanvasRect))
-          return{a:{...a,id:41},b:{...b,id:42},path,hits,rejectedCandidates:rejected.slice(0,12)};
+          return{a:{...toPage(a),id:41},b:{...toPage(b),id:42},localA:a,localB:b,
+            path:pinchPath(toPage(a),toPage(b),1.3,8),hits,rejectedCandidates:rejected.slice(0,12)};
         if(rejected.length<12)rejected.push({points:pagePath,hits});
       }
     }
