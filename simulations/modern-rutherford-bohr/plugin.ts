@@ -205,9 +205,9 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
       return [{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_X,y:p.impactParamFm/65},origin:{x:IMPACT_RAIL_X,y:0},handleKind:'point',color:'#38bdf8',
         onDrag:world=>({impactParamFm:Math.max(-80,Math.min(80,Math.round(world.y*65/5)*5))})}];
     }
-    if(s.mode!=='bohr')return [];
-    return [{id:'probe-energy',label:'E='+p.probeEnergyEv.toFixed(2)+' eV',position:{x:PROBE_RAIL.x+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w,y:PROBE_RAIL.y},handleKind:'point',color:'#fbbf24',
-      onDrag:world=>({probeEnergyEv:Math.max(PROBE_RAIL.min,Math.min(PROBE_RAIL.max,Math.round((PROBE_RAIL.min+(world.x-PROBE_RAIL.x)/PROBE_RAIL.w*(PROBE_RAIL.max-PROBE_RAIL.min))*100)/100))})}];
+    if(s.mode!=='bohr'||!Number.isFinite(p.probeEnergyEv))return [];
+    return [{id:'probe-energy',label:'E='+p.probeEnergyEv.toFixed(2)+' eV',position:{x:PROBE_RAIL.x+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w,y:PROBE_RAIL.y},handleKind:'point',color:'#fbbf24',requiredLayer:'main',
+      onDrag:(world):Record<string,number>=>Number.isFinite(world.x)?({probeEnergyEv:Math.max(PROBE_RAIL.min,Math.min(PROBE_RAIL.max,Math.round((PROBE_RAIL.min+(world.x-PROBE_RAIL.x)/PROBE_RAIL.w*(PROBE_RAIL.max-PROBE_RAIL.min))*100)/100))}):{}}];
   },
   getForceVectors:s=>{
     if(s.mode!=='rutherford')return [];

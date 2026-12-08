@@ -51,6 +51,9 @@ describe('N02 mode-local inputs and initial-condition safety',()=>{
     expect(groups.flatMap(g=>g.keys)).not.toContain('probeEnergyEv'); // existing energy rail is the input
     const handles=modernRutherfordBohrPlugin.getControlHandles!(createInitialState(p),p);
     expect(handles.map(h=>h.id)).toEqual(['probe-energy']);
+    expect(handles[0]?.requiredLayer).toBe('main');
+    expect(handles[0]?.onDrag({x:Number.NaN,y:0})).toEqual({});
+    expect(modernRutherfordBohrPlugin.getControlHandles!(createInitialState(p),{...p,probeEnergyEv:NaN})).toEqual([]);
     const single=solveBohrTransitions({...p,populationMode:'single-atom'});
     const ensemble=solveBohrTransitions(p);
     expect(ensemble.spectralLines).toHaveLength(15);
