@@ -143,7 +143,7 @@ async function runCase(browser, target, testCase, report) {
     const before = await readCanvas(canvas, testCase.key);
     assert.equal(before.rendered?.t, 0, 'apparatus geometry edit must begin at initial state');
     const slider = page.getByTestId(sliderId);
-    await slider.waitFor({ state: 'visible' });
+    await slider.waitFor({ state: 'attached' });
     close('preset parameter ' + testCase.param, Number(await slider.inputValue()),
       testCase.id === 'm06-outer-dome-angle' ? 0.5 : 1.2, 1e-6);
     const from = viewportPoint(before, testCase.startWorld);

@@ -169,7 +169,8 @@ const lcSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'
 const magneticSlice=targetPlugin.paramSchema.some(f=>f.key==='geometryType'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-helix'));
 const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='doppler'));
 const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
-const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice;
+const initialApparatusDrag=verticalSlice||springSlice;
+const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
 const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
 const rollingSlice=targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
@@ -432,7 +433,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.contactBoundsFit(s,p,v,safe)){const next=model.fitContactViewport(s,p,v,safe);if(next)viewportRef.current=next;}
     }
-    if(verticalSlice&&drawState!==null){
+    if(verticalSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as VerticalSlicePlugin,v=viewportRef.current,s=drawState as VerticalCircularState,p=pm as VerticalCircularParams;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.verticalBoundsFit(s,p,v,safe)){const next=model.fitVerticalViewport(s,p,v,safe);if(next)viewportRef.current=next;}
@@ -442,7 +443,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.turntableBoundsFit(s,p,v,safe)){const next=model.fitTurntableViewport(s,p,v,safe);if(next)viewportRef.current=next;}
     }
-    if(springSlice&&drawState!==null){
+    if(springSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as SpringSlicePlugin,v=viewportRef.current,s=drawState as SpringSepState,p=pm as SpringSepParams;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.springBoundsFit(s,p,v,safe)){const next=model.fitSpringViewport(s,p,v,safe);if(next)viewportRef.current=next;}
@@ -562,7 +563,7 @@ export const SingleFileApp: React.FC = () => {
       // and coordinate mapper as the workbench.
       if(directCanvasSlice){
         const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
-        const handles=masked?[]:visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet);
+        const handles=masked||initialApparatusDrag&&(latestRef.current.isPlaying||scrub!==null||frame?.t!==0)?[]:visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet);
         const mark=Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571));
         ctx.save();
         for(const h of handles){
@@ -1135,7 +1136,8 @@ export const SingleFileApp: React.FC = () => {
                 if(!directCanvasSlice||e.button!==0||latestRef.current.poeMasked||directDragRef.current||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current;
                 const cur=latestRef.current,frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
-                const state=frame?.state??simStateRef.current;if(state===null)return;
+                const state=frame?.state??simStateRef.current;
+                if(state===null||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0))return;
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
                 const h=pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,{x:e.clientX-rect.left,y:e.clientY-rect.top},new Set(cur.activeLayers),
                   ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571))));
@@ -1149,6 +1151,7 @@ export const SingleFileApp: React.FC = () => {
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
                 const drag=directDragRef.current;
                 if(drag){
+                  if(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null))return;
                   if(drag.pointerId!==e.pointerId||drag.handle.requiredLayer&&!cur.activeLayers.includes(drag.handle.requiredLayer))return;
                   const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,vp));
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,...patch});
@@ -1159,7 +1162,8 @@ export const SingleFileApp: React.FC = () => {
                 }
                 if(e.pointerType==='touch')return;
                 const frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
-                const state=frame?.state??simStateRef.current;if(state===null)return;
+                const state=frame?.state??simStateRef.current;
+                if(state===null||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0))return;
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
                 const id=pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))?.id??null;

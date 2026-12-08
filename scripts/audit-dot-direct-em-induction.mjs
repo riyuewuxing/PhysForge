@@ -141,11 +141,11 @@ async function auditE04() {
     const expectedCurrent =
       (p.magneticB * (p.railWidth * p.v1Initial - effectiveL2 * p.v2Initial)) /
       Math.max(p.resistorR + p.rodResistance1 + p.rodResistance2, 1e-4);
-    const actual = await page.waitForFunction(id => {
+    const actual = await page.waitForFunction(({id,expected}) => {
       const e = document.querySelector('[data-testid="' + id + '"]');
       const d = JSON.parse(e?.dataset.inductionRendered || 'null');
-      return d?.rodMode === 'double' && d.t === 0 && Number.isFinite(d.current) ? d : false;
-    }, canvasId);
+      return d?.rodMode === 'double' && d.t===0&&Number.isFinite(d.current)&&Math.abs(d.current-expected)<1e-8?d:false;
+    },{id:canvasId,expected:expectedCurrent});
     const rendered = await actual.jsonValue();
     assert.ok(close(rendered.magneticB, p.magneticB));
     assert.ok(close(rendered.railWidth, p.railWidth));
@@ -180,11 +180,11 @@ async function auditE05() {
     const expectedCurrent = expectedEmf / Math.max(p.resistanceR, 0.05);
     const expectedTorque = -0.5 * p.magneticB * expectedCurrent * p.loopSizeL ** 2;
     const expectedPower = expectedEmf * expectedCurrent;
-    const actual = await page.waitForFunction(id => {
+    const actual = await page.waitForFunction(({id,expected}) => {
       const e = document.querySelector('[data-testid="' + id + '"]');
       const d = JSON.parse(e?.dataset.wireRendered || 'null');
-      return d?.mode === 'rotating-rod' && d.t === 0 && Number.isFinite(d.emfV) ? d : false;
-    }, canvasId);
+      return d?.mode === 'rotating-rod' && d.t===0&&Number.isFinite(d.emfV)&&Math.abs(d.emfV-expected)<1e-8?d:false;
+    },{id:canvasId,expected:expectedEmf});
     const rendered = await actual.jsonValue();
     assert.ok(close(rendered.magneticB, p.magneticB));
     assert.ok(close(rendered.emfV, expectedEmf), 'E05 rendered emf must satisfy the independent rotational motional-emf oracle');

@@ -1,4 +1,4 @@
-name: PhysForge Dot induction and mechanical apparatus browser parity R21
+name: PhysForge Dot apparatus parity after standalone gesture and frame corrections R23
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
