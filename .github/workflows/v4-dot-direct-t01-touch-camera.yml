@@ -1,4 +1,4 @@
-name: PhysForge Dot T01 one stock native touch camera and apparatus layer (R236)
+name: PhysForge Dot T01 one stock native touch camera and apparatus layer (R242)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = fc3724963d19be3a22fdea9eb156bf6e56940408
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 23dd31d02d0ba8a9c9064e4dd8475c1b647195f3
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -83,7 +83,7 @@ jobs:
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Actual Web ordered camera touch and apparatus only
-        run: PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t01-touch-camera.mjs
+        run: PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t01-touch-camera.mjs --web-hidden-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
