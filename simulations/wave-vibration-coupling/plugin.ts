@@ -337,6 +337,7 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
   ],
   telemetryChannels:channels,
   getTelemetryChannels:p=>(p.mode==='doppler'?['probeY','localFrequencyHz','probeVy','probeAy','arrivalCount']:p.mode==='standing'||p.mode==='interference'?['probeY','analyticalAmplitude','probeVy','probeAy']:['probeY','probeVy','probeAy','spatialSlope','analyticalAmplitude']).flatMap(k=>channels.filter(c=>c.key===k)),
+  // Δφ₀ is the S₂ source's initial phase, not a retarded-time substitute. Causal-front arrival remains derived from each source-to-probe path and c.
   getDirectScalarGroups: p => p.mode==='interference'
     ? [{ id:'wave-sources',label:'双波源参数',keys:['frequency','phaseDiffDeg','amplitude','wavelength','causalFront'],requiredLayer:'interferenceField',
       position:{x:-p.sourceSeparation/2,y:.48} }]
