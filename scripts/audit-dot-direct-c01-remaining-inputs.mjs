@@ -62,7 +62,8 @@ function equalJSON(actual, expected, label) {
   assert.deepEqual(JSON.parse(JSON.stringify(actual)), JSON.parse(JSON.stringify(expected)), label);
 }
 function frameSignature(frame) {
-  const p = frame.physics;
+  const p = frame.mechanics.physics;
+  assert.ok(p,'actual per-frame physics observables must be available');
   const r = frame.rolling;
   return {
     params: {

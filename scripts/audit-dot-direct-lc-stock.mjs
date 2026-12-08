@@ -177,7 +177,7 @@ async function expectInputs(page,values,{allowExactFrequencyDisplay=true}={}){
 }
 
 async function shot(page,row,name){
-  const file=name+'.png',bytes=await page.screenshot({path:path.join(out,file)});
+  const file=String(report.images.length+1).padStart(3,'0')+'-'+name+'.png',bytes=await page.screenshot({path:path.join(out,file)});
   const item={file,sha256:digest(bytes),capturedAt:createdAt(),preset:row.preset};
   report.images.push(item);row.images.push(item);
 }

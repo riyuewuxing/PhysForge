@@ -1,4 +1,4 @@
-name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R74 actual incline field and signed track
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R76 per-frame race pan invariance
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
