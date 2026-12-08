@@ -32,7 +32,7 @@ v_{xr}=v_0\cos(\Omega t)-\Omega v_0t\sin(\Omega t),\qquad
 v_{yr}=-v_0\sin(\Omega t)-\Omega v_0t\cos(\Omega t).
 \]
 
-Thus both frame radii are \(v_0t\); the Coriolis-acceleration magnitude is \(2|\Omega|\sqrt{v_{xr}^2+v_{yr}^2}\); and the centrifugal-acceleration magnitude is \(\Omega^2v_0t\). The harness reads actual native app telemetry after a true play interval, compares it against these independent expressions, and requires displayed position/velocity comparison errors at the UI's 0.001 precision to stay within one displayed unit. It does not import the simulator engine or claim an unmeasured device gesture.
+Thus both frame radii are \\(v_0t\\); the Coriolis-acceleration magnitude is \\(2|\\Omega|\\sqrt{v_{xr}^2+v_{yr}^2}\\); and the centrifugal-acceleration magnitude is \\(\\Omega^2v_0t\\). The harness reads actual native app telemetry after a true play interval and compares the displayed radii, acceleration magnitudes, and position/velocity errors against the independent expressions. The current UI telemetry does not expose signed \\(x_r,y_r,v_{xr},v_{yr}\\) components, so this scoped candidate does not directly verify signed curve/force-vector direction; that remains a separate gate. It does not import the simulator engine or claim an unmeasured device gesture.
 
 ## Runtime and limits
 
