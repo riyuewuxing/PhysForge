@@ -437,7 +437,7 @@ async function checkSwitch(page,file,row) {
   close(s.branchCurrent2,0,'no other discharge branch');
   close(s.capCharge,0.5,'Q=CV at initial discharge state');
   close(s.capacitorEnergy,2.5,'actual rendered capacitorEnergy equals U=1/2 CV² at initial discharge state');
-  close(s.rcTimeConstant,0.45,'tau=R1 C; disconnected source internal resistance is excluded');
+  close(s.timeConstant,0.45,'actual rendered timeConstant = R1 C; disconnected source internal resistance is excluded');
   close(s.sourceTerminalVoltage,0,'disconnected source terminal has no drive');
   close(s.sourceCurrent,0,'source is absent from the discharge loop');
   const inactiveE=page.getByTestId(ids(file).params('emf'));
