@@ -92,11 +92,26 @@ async function frame(page){
       rect:{x:r.x,y:r.y,width:r.width,height:r.height},cursor:getComputedStyle(el).cursor,id};
   },canvasId);
 }
-async function rawInput(page,key){
-  const el=page.getByTestId(paramId(key));await el.waitFor({state:'attached'});return el.inputValue();
+async function modeSelect(page){
+  let select;
+  if(offline){
+    const panel=page.getByTestId('sf-parameter-panel');
+    const label=panel.getByText('振荡模式',{exact:true});
+    await label.waitFor({state:'attached'});
+    assert.equal(await label.count(),1,'offline E09 must expose exactly one labeled mode selector');
+    select=label.locator('xpath=..').locator('select');
+  }else{
+    select=page.getByLabel('振荡模式',{exact:true});
+  }
+  await select.waitFor({state:'attached'});
+  assert.equal(await select.count(),1,'E09 must expose exactly one native mode selector');
+  assert.equal(await select.evaluate(el=>el.tagName),'SELECT','mode must remain a discrete native selection');
+  return select;
 }
 async function input(page,key){
-  const raw=await rawInput(page,key);return key==='mode'?raw:Number(raw);
+  if(key==='mode')return modeSelect(page).then(select=>select.inputValue());
+  const el=page.getByTestId(paramId(key));await el.waitFor({state:'attached'});
+  return Number(await el.inputValue());
 }
 async function expectInputs(page,values){
   for(const [key,value] of Object.entries(values)){
@@ -125,7 +140,12 @@ async function open(spec){
   }
   await page.waitForFunction(id=>{const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.lcRendered||'null');return s&&s.t===0;},canvasId);
   await expectInputs(page,{mode:spec.mode,...spec.stock});
-  return {ctx,page,openedAt};
+  const selectedMode=await input(page,'mode');
+  const renderedMode=(await frame(page)).state.mode;
+  assert.equal(selectedMode,spec.mode,spec.preset+' native mode selector must reflect the real stock-preset selection');
+  assert.equal(renderedMode,spec.mode,spec.preset+' rendered LC state must agree with the selector');
+  return {ctx,page,openedAt,modeProof:{selection:offline?'clicked actual stock preset button':'selected actual stock preset option',
+    selectorValue:selectedMode,renderedValue:renderedMode}};
 }
 async function openGroup(page){
   const trigger=page.getByTestId('direct-scalar-lc-circuit');
@@ -257,7 +277,9 @@ async function reset(page,row,modeValue,kind){
   else await page.getByTestId('btn-reset').first().click();
   await page.waitForFunction(id=>JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.lcRendered||'null')?.t===0,canvasId);
   const s=(await frame(page)).state;
-  assert.equal(await input(page,'mode'),modeValue,row.preset+' reset preserves discrete mode');
+  const selectedMode=await input(page,'mode');
+  assert.equal(selectedMode,modeValue,row.preset+' reset preserves discrete mode selector');
+  assert.equal(s.mode,modeValue,row.preset+' reset rendered mode agrees with selector');
   const inputs={};
   for(const key of ['inductanceH','capacitanceF','resistanceR','initialChargeC','driveVoltAmpUm','driveOmega']){
     const field=page.getByTestId(paramId(key));if(await field.count())inputs[key]=Number(await field.inputValue());
@@ -280,8 +302,8 @@ async function reset(page,row,modeValue,kind){
 function nearValue(a,b){return Number.isFinite(a)&&Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));}
 
 async function audit(spec){
-  const {ctx,page,openedAt}=await open(spec);
-  const row={preset:spec.preset,mode:spec.mode,openedAt,selectedAt:createdAt(),oracleDefinition:spec.oracle,
+  const {ctx,page,openedAt,modeProof}=await open(spec);
+  const row={preset:spec.preset,mode:spec.mode,modeProof,openedAt,selectedAt:createdAt(),oracleDefinition:spec.oracle,
     inputsBefore:{...spec.stock},interactions:[],images:[],timeline:{}};
   try{
     const initial=(await frame(page)).state;
