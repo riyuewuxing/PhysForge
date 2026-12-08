@@ -1,0 +1,21 @@
+{
+  "scope": "stage formula initial pilot, not studio or physical gate",
+  "product": "583c3ef398dd15ecf5edc70b4cd5e7bc74dff7d6",
+  "buildSource": "fcd19b132732945121ded084155d8957f75da0c7",
+  "testSource": "9283462e5fe228b29a171c935afd4c6b7ae46596",
+  "run": 48029545607,
+  "job": 147350702068,
+  "artifact": 16154291044,
+  "status": "FAIL",
+  "archiveSha256": "8a63243b02cb6b83124b17b6f315eb6a318a8a286250e11987e599aca3b789ab",
+  "reportSha256": "ec858404d8cbcc39b17c32e484c7c235d946c1fda72c064abb458f263c613da7",
+  "crc": "PASS",
+  "verifiedPNGs": 48,
+  "cases": 32,
+  "desktopCompleted": 24,
+  "desktopPass": 3,
+  "desktopInkExtentFailures": 21,
+  "mobileHarnessTimeouts": 8,
+  "maxObservedTopDeficitPx": 29.671875,
+  "notes": "Range-measured top ink envelope exceeds native scroll origin, especially at 4K. Not every range extent is a visible glyph clip; do not infer all glyphs cropped from DOM alone. Eight narrow cases failed before stage because preset inspector starts closed. Actual screenshots retained. Test-only mobile entry correction and measured stage-only top clearance needed, preserve studio strict gate and approved shell."
+}
