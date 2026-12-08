@@ -1,0 +1,107 @@
+name: PhysForge UI S02 T1 wide stage and live formula reachability
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s02-t01-wide-live.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  surfaces:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: wide
+            shard: 0
+          - mode: wide
+            shard: 1
+          - mode: wide
+            shard: 2
+          - mode: live
+            shard: 0
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_UI_PRODUCT: '4ff55f2b949757ed17af6fdac9974801c8713b70'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-CUU5SDlW.js'
+      PF_STAGE_FORMULA_MODE: ${{ matrix.mode }}
+      PF_STAGE_FORMULA_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-t04-stage-ink-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48031139686
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact source closure, 648 files and reference fonts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only d95f13d3ee809a7512220634df7b33ddbea66e3e HEAD | tee /tmp/pf-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-stage-formula\.mjs$|\.github/workflows/v4-ui-reference-s02-t01-(full-stage|wide-live)\.yml$)' /tmp/pf-delta.txt)"
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          mkdir -p artifacts/premerge
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo '5260d1b713ee662e7e2c916db7abdb09e9d75fe5d512a154aac436e489d3f612  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          grep -F "$PF_SHELL_EXPECTED_ENTRY" apps/web/dist/index.html > /dev/null
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Actual large-screen and playback stage formula ink
+        run: |
+          node --check scripts/audit-ui-stage-formula.mjs
+          node scripts/audit-ui-stage-formula.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const mode=process.env.PF_STAGE_FORMULA_MODE,shard=Number(process.env.PF_STAGE_FORMULA_SHARD);
+          const report=JSON.parse(fs.readFileSync('artifacts/ui-t04-stage-formula-'+mode+'-'+shard+'/report.json'));
+          assert.equal(report.status,'PASS');assert.equal(report.source,process.env.GITHUB_SHA);assert.equal(report.entry,process.env.PF_SHELL_EXPECTED_ENTRY);assert.equal(report.product,process.env.PF_UI_PRODUCT);
+          const inv=JSON.parse(fs.readFileSync('docs/final-parallel/ui-reference-chat/U4_REFERENCE_INVENTORY.json')).keys;
+          const variants=(keys,sizes)=>keys.flatMap(k=>sizes.flatMap(v=>['chalkboard','projector'].map(t=>[k.model,k.preset,v[0],v[1],t].join('/')))).sort();
+          const reps=[...new Set(inv.map(k=>k.model))].map(m=>inv.find(k=>k.model===m));
+          const live=inv.filter(k=>['fdtd-refraction-snell','kinetic-md-300-maxwell','tdse-sub-barrier-tunneling'].includes(k.preset));
+          const expected=mode==='wide'?variants(reps.filter((_,i)=>i%3===shard),[[1733,864],[3840,2160]]):variants(live,[[1024,571],[1733,864]]);
+          assert.equal(expected.length,mode==='wide'?56:12);
+          assert.deepEqual(report.rows.map(r=>[r.model,r.preset,r.width,r.height,r.theme].join('/')).sort(),expected);
+          assert.ok(report.rows.every(r=>!r.issues.length&&!r.errors.length&&!r.external.length&&(r.formulaLess||r.metrics.inkRows.length)));
+          if(mode==='live')assert.ok(report.rows.every(r=>r.live?.running>r.live?.before+.01&&r.live.paused>=r.live.running&&r.live.runningMetrics.inkRows.length&&r.live.pausedMetrics.inkRows.length));
+          if(mode==='wide')assert.ok(report.rows.filter(r=>r.width===3840&&r.theme==='chalkboard'&&!r.formulaLess).every(r=>r.screenshots.some(s=>s.file.endsWith('--wide-4k.png'))));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s02-t01-stage-${{ matrix.mode }}-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-t04-stage-formula-*/
+          if-no-files-found: error
+          retention-days: 14
