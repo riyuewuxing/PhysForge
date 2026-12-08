@@ -43,7 +43,7 @@ C01 uses u₀ = v₀ − ω₀R and I = c m R². In flat slip conversion the kin
 Coriolis has no physical disk boundary: the displayed circles are reference windows. Neither the reference radius nor an output path is treated as a boundary or control. Normal-mode controls retain the equal-mass equations ωs = √(kw/m) and ωa = √((kw + 2kc)/m), with m = m1 for each oscillator; the selector sets the actual authored initial displacement. Double-pendulum endpoint manipulation is restricted to t = 0; handles disappear once simulation time advances, preserve current physical inputs on non-finite/overflow pointer inverses, and require the painted `main` layer while preserving the existing two-handle IDs and layout.
 
 ### Focused assertions added
-`simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts` covers independent upper/lower rod angle-and-length inverses, rod-segment hit geometry, no mid-run double-pendulum initial handle, mode-specific local control groups, antisymmetric normal-mode initial state and its frequency oracle, Coriolis initial-velocity synchronization, a same-radius angle-only drag, painted-layer gating, and no-op preservation of values for invalid/overflow inverse pointers.
+`simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts` covers independent upper/lower rod angle-and-length inverses, rod-segment hit geometry, no mid-run double-pendulum initial handle, mode-specific local control groups, antisymmetric normal-mode initial state and its frequency oracle, Coriolis initial-velocity synchronization, the prior exact 45° angle-only physical case at fixed length, painted-layer gating, and no-op preservation of values for invalid/overflow inverse pointers.
 
 ## Acceptance boundary
 
