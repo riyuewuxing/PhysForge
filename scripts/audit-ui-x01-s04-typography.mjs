@@ -89,7 +89,7 @@ try{for(const c of cases){
      else gate(q.fontPx>=previous.fontPx-.1,'model label shrank '+q.text);
     }
     for(const d of state.defects)gate(prior.defects.includes(d),'new ink collision '+d);
-    if(c.width===3840){const targeted=l.filter(q=>q.role==='model'&&(shard===1||prior.labels.find(x=>x.role==='model'&&x.text===q.text).fontPx<25));gate(targeted.length>0||l.filter(q=>q.role==='model').every(q=>q.fontPx>=25),'no targeted or already-legible model labels');gate(targeted.every(q=>q.fontPx>=prior.labels.find(x=>x.role==='model'&&x.text===q.text).fontPx*1.2),'no material 4K enlargement of targeted labels');}
+    if(c.width===3840){const targeted=l.filter(q=>q.role==='model'&&(shard===1||(prior.labels.find(x=>x.role==='model'&&x.text===q.text)?.fontPx??0)<25));gate(targeted.length>0||l.filter(q=>q.role==='model').every(q=>q.fontPx>=25),'no targeted or already-legible model labels');gate(targeted.every(q=>{const p=prior.labels.find(x=>x.role==='model'&&x.text===q.text);return !!p&&q.fontPx>=p.fontPx*1.2;}),'no material 4K enlargement of targeted labels');}
    }
    const file=[c.preset,c.width+'x'+c.height,c.theme,mode].join('--')+'.png',png=await p.screenshot({path:path.join(out,file)});state.screenshot={file,sha256:sha(png)};
   }
