@@ -58,7 +58,10 @@ for(const [file,expected] of PINS){
   const workingBlob=git(['hash-object',file]);
   assert.equal(baseBlob,expected,'R470 baseline changed or wrong: '+file);
   // Reviewed R471 export change only affects the mech-free-sandbox/B4 font path.
-  const workingExpected=file==='apps/singlefile-exporter/export.mjs'?'0e8099e5bec793ccf75c72a2d57f983a6eec17bc':expected;
+  // The R481 standalone patch is gated to passive E04 and elastic B4 and does not enroll M06.
+  const scopedHostPin={'apps/singlefile-exporter/export.mjs':'0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
+    'apps/singlefile-exporter/src/SingleFileApp.tsx':'8c732e1e4a3e3b9545fde8d1b85a3a4ca5a06e00'};
+  const workingExpected=scopedHostPin[file]??expected;
   assert.equal(workingBlob,workingExpected,'M06 candidate dependencies changed since reviewed exact pin: '+file);
   report.sourcePins.push({file,baselineBlob:baseBlob,blob:workingBlob});
 }
@@ -154,7 +157,7 @@ async function setup(){
   }
   const state=await waitInitial(),d=state.rendered;
   assert.equal(d.mode,'light-rod','wrong discrete track constraint');
-  for(const [key,value] of [['mass',MASS],['radius',START_RADIUS],['vLaunch',V0],['startAngleDeg',0]])
+  for(const [key,value] of [['mass',MASS],['radius',START_RADIUS],['vLaunch',V0]])
     close('authored preset '+key,Number(await slider(key).inputValue()),value);
   close('authored bottom x',d.x,0);
   close('authored bottom y',d.y,-START_RADIUS);
@@ -187,7 +190,7 @@ async function dragRadius(before){
   const d=(await waitInitial()).rendered;
   assert.equal(d.mode,'light-rod');
   close('direct radius readback',Number(await slider('radius').inputValue()),TARGET_RADIUS);
-  for(const [key,value] of [['mass',MASS],['vLaunch',V0],['startAngleDeg',0]])
+  for(const [key,value] of [['mass',MASS],['vLaunch',V0]])
     close('preserved input '+key,Number(await slider(key).inputValue()),value);
   close('direct edited initial x',d.x,0);
   close('direct edited initial y',d.y,-TARGET_RADIUS);

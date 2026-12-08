@@ -274,7 +274,6 @@ async function main() {
         style.borderColor === 'rgb(251, 113, 133)';
     });
     report.evidence.push({ gate: 'real Auto-FBD control enabled', buttonText: (await fbd.innerText()).trim() });
-    if(await tools.getAttribute('aria-expanded')==='true') await tools.click();
 
     // Only advance the authored case enough to make both signed acceleration vectors nonzero.
     // No native numeric parameter, radius, or magnitude readout is edited or requalified here.
@@ -308,6 +307,7 @@ async function main() {
     assert.equal(stopped.params.diskOmegaRadps, 1.2);
     assert.equal(stopped.params.puckSpeedMps, 0.9);
     assert.equal(await active(), true);
+    if(await tools.getAttribute('aria-expanded')==='true') await tools.click();
 
     const trace = await page.evaluate(() => (window.__pfC02SignedArrowTrace || []).slice(-128));
     const latestByColor = {};
