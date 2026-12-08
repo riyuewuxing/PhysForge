@@ -200,6 +200,7 @@ async function editLengthThroughNativeKeyboard(){
     accelerationBlock:2.45,accelerationCarrier:0,kineticEnergy:0,potentialEnergy:0,relativeScratch:0,frictionHeat:0,carrierWork:0,terminal:0}))
     if(typeof value==='number')close(d[key],value,'initial finite-stock pre-motion state '+key);
   assert.equal(await readParam('carrierLengthM'),LENGTH,'native UI readback failed to retain 3m');
+  await page.waitForTimeout(80);
   const png=await canvas().evaluate(c=>c.toDataURL('image/png'));
   const hash=SHA256(Buffer.from(png.split(',')[1]||'','base64'));
   return {before:Number(before),after,events,nativeKeyCount:nativeKeys.length,nativeInputCount:nativeInputs.length,
@@ -344,6 +345,7 @@ async function run(){
     const events=await page.evaluate(i=>(window.__m05TransportEvents||[]).slice(i),clickStart);
     assert.ok(events.some(e=>e.type==='click'&&e.isTrusted&&e.label.includes('复位')),'offline reset was not a trusted visible reset click');
   }else{
+    const reset=page.getByTestId('btn-reset');
     assert.equal(await reset.count(),1,'authentic Web reset button unavailable');
     const clickStart=await page.evaluate(()=>window.__m05TransportEvents.length);
     await reset.click();
