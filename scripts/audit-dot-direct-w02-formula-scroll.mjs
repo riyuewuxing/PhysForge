@@ -152,7 +152,7 @@ async function main(){
     const seen=new Set();
     for(const a of current.lastRow.ancestorScrollports){
       const key=a.testId||a.className;
-      if(a.maxScrollTop>1&&!seen.has(key)){seen.add(key);scrollTargets.push(a);}
+      if(['auto','scroll'].includes(a.overflowY)&&a.maxScrollTop>1&&!seen.has(key)){seen.add(key);scrollTargets.push(a);}
     }
     for(const target of scrollTargets){
       if(current.lastRow.fullyVisible)break;
@@ -163,7 +163,8 @@ async function main(){
       await page.mouse.move(point.x,point.y);
       for(let step=0;step<wheelBudget&&!current.lastRow.fullyVisible;step++){
         const before=await panelState(page);
-        if(target.scrollTop>=target.maxScrollTop-1)break;
+        const liveTarget=before.lastRow.ancestorScrollports.find(a=>a.testId===target.testId&&a.className===target.className);
+        if(!liveTarget||liveTarget.scrollTop>=liveTarget.maxScrollTop-1)break;
         await page.mouse.wheel(0,delta);
         await page.waitForTimeout(120);
         const after=await panelState(page);
