@@ -4,7 +4,7 @@ Task: PhysForge V4 direct operation and physical reasonableness, `cloud/v4-direc
 
 ## Counts and ledger
 
-- [Model ledger](MODEL_DIRECT_PROGRESS.tsv) enumerates all 42 models. **39/42 (92.9%)** have at least one real, scoped browser interaction; **0/42** meet all applicable model/preset, web/file, state, multiple viewport and gesture acceptance. 256 stock rows include explicit hold entries; this is a source-fixture count, not a signoff denominator or confirmation about held modes.
+- [Model ledger](MODEL_DIRECT_PROGRESS.tsv) enumerates all 42 models. **42/42 (100% representative coverage)** have at least one real, scoped browser interaction; **0/42** meet all applicable model/preset, web/file, state, multiple viewport and gesture acceptance. 256 stock rows include explicit hold entries; this is a source-fixture count, not a signoff denominator or confirmation about held modes.
 - [Preset ledger](PRESET_DIRECT_PROGRESS.tsv) records 256 exact stock IDs, active field names/groups at source inventory pin `122e9bb45433e89cc2951e6393453bcd9eb739c7`, per-host named representative proof and run references. Enumerations are declarations, not physical classification or coverage; unresolved G/S/D/O and visual/risk cases remain open. For an applicable input or output require physical mapping/independence, genuine gesture, clock, layer, size, stage parity. Keep model and formal product ledgers separate.
 
 ## R28/R29 actual evidence
@@ -15,7 +15,7 @@ Task: PhysForge V4 direct operation and physical reasonableness, `cloud/v4-direc
 
 ## Latest focused progress
 
-[Latest scope](RECEIPT_R47.md) adds the verified E01-family N01 photoelectric, N02 Bohr, exact classroom trough M04, native web B5 oscillator, and missing B1 disconnected field proof. The classroom trough/N01/B5 details are in [R42/R43](RECEIPT_R42_R43.md), [R44](RECEIPT_R44.md), [R45/R46](RECEIPT_R45_R46.md); actual optical models do not add an extra unit beyond their distinct model keys. Awaiting just three representative model families (N03 synthetic half-life, C03 Minkowski, S04 idealized phase); C01 has 3/3 named representative presets and actual file pan/zoom/pinch, but full per-model parity and interaction gate remains open.
+[Latest scope](RECEIPT_R47.md) adds the verified N01 photoelectric, N02 Bohr, exact classroom trough M04, native web B5 oscillator, and missing B1 disconnected field proof. The classroom trough/N01/B5 details are in [R42/R43](RECEIPT_R42_R43.md), [R44](RECEIPT_R44.md), [R45/R46](RECEIPT_R45_R46.md); actual optical models do not add an extra unit beyond their distinct model keys. [R52 closes representative checks](RECEIPT_R51_R52.md) for synthetic N03, classroom C03, S04 and the offline B5 gap. This does not close the full gate. C01 has 3/3 named representative presets and actual file pan/zoom/pinch, but full per-model parity and interaction gate remains open.
 
 Outstanding exact runner pins without final reviewed evidence as of this commit:
 - R48 `b62b58318949b86f0008198e811bb24d2f958ae5`: [B5 disconnected physics 48024799925](https://github.com/riyuewuxing/PhysForge/actions/runs/48024799925) and [N03 actual panel/clock comparison 48024799849](https://github.com/riyuewuxing/PhysForge/actions/runs/48024799849).

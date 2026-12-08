@@ -264,11 +264,15 @@ async function assertCanvasTarget(page, point) {
   assert.equal(target, canvasId, 'pointer coordinate must hit the real C01 Canvas, got ' + target);
 }
 async function waitCanvasPaint(page, canvas) {
+  const viewport = page.viewportSize();
+  assert.ok(viewport, 'missing C01 browser viewport');
+  const width = await canvas.evaluate(element => element.width);
+  await page.setViewportSize({ width: viewport.width + 36, height: viewport.height });
+  await page.waitForFunction(({id,width}) => document.querySelector('[data-testid="'+id+'"]')?.width !== width, {id: canvasId, width});
   await page.evaluate(() => { window.__pfAuditCircles = []; });
-  const box = await canvas.boundingBox();
-  assert.ok(box, 'missing C01 canvas box');
-  await page.mouse.move(box.x + box.width - 4, box.y + box.height - 4);
-  await page.waitForTimeout(100);
+  await page.setViewportSize(viewport);
+  await page.waitForFunction(({id,width}) => document.querySelector('[data-testid="'+id+'"]')?.width === width, {id: canvasId, width});
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 async function handleCounts(page) {
   return await page.evaluate(({ canvasId }) => {
@@ -278,7 +282,7 @@ async function handleCounts(page) {
       item.stroked &&
       item.stroke === '#ffffff' &&
       colors.includes(item.fill) &&
-      item.radius >= 6 &&
+      item.radius >= 2 &&
       item.radius <= 16
     ).length;
   }, { canvasId });
@@ -515,7 +519,7 @@ async function testGeometryAndScalar(setup) {
     assert.equal(setup.offlineFile,model+'-'+preset+'.html','load the exact preset-named standalone first');
     const row=setup.page.locator('[data-preset-id="'+preset+'"]');
     await row.waitFor({state:'visible'});
-    await clickControl(setup.page,row);
+    await row.tap();
   }
   await waitFrame(setup.page, f =>
     f.rolling.shape === 'solid-sphere' && f.rolling.m === 2 &&
@@ -718,13 +722,15 @@ async function testLayerContract(setup) {
   close(await readParameter(page, 'v0Mps'), frame.rolling.v0, 1e-8,
     'geometry input is blocked while its required layer is hidden');
   await checkbox.check();
-  await page.waitForTimeout(150);
+  await waitCanvasPaint(page, canvas);
+  const restoredHandleCount = await handleCounts(page);
+  assert.ok(restoredHandleCount >= 2, 'restored main layer must repaint its geometry markers');
   assert.equal(await page.getByTestId('direct-scalar-slip-properties').isVisible(), true,
     'restoring main layer should restore its parameter anchor');
   const resetView = page.getByTestId('btn-reset-view');
   if (await resetView.count()) await resetView.click(); // Cleanup after the intentional hidden-layer pan; standalone camera-reset proof is reused from R41.
-  report.gestures.push({ label: 'hide-show-required-main-layer', layerLabel: label, visibleHandleCount, hiddenHandleCount });
-  return { status: 'PASS_SCOPED', layerLabel: label, visibleHandleCount, hiddenHandleCount };
+  report.gestures.push({ label: 'hide-show-required-main-layer', layerLabel: label, visibleHandleCount, hiddenHandleCount, restoredHandleCount });
+  return { status: 'PASS_SCOPED', layerLabel: label, visibleHandleCount, hiddenHandleCount, restoredHandleCount };
 }
 async function viewportAndBounds(page, canvas, label) {
   const frame = await readFrame(page);

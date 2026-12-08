@@ -6,7 +6,7 @@ mech-block-conveyor	4	1	1	0	OPEN
 builder-optics-ray	6	6	6	0	OPEN
 builder-mechanics-lab	6	1	1	0	OPEN
 builder-circuit-mna	9	1	0	0	OPEN
-builder-custom-ode-lab	4	1	0	0	OPEN
+builder-custom-ode-lab	4	1	1	0	OPEN
 mech-kinematics-chase	3	1	1	0	OPEN
 mech-dynamic-equilibrium	6	1	1	0	OPEN
 mech-constrained-velocity	4	1	1	0	OPEN
@@ -32,12 +32,12 @@ thermo-piston-gas-laws	8	1	1	0	OPEN
 thermo-cycles-kinetic-md	7	1	1	0	OPEN
 modern-photoelectric-compton	9	1	1	0	OPEN
 modern-rutherford-bohr	3	1	1	0	OPEN
-modern-nuclear-recoil-decay	4	0	0	1	OPEN
+modern-nuclear-recoil-decay	4	1	1	1	OPEN
 stse-tokamak-magnetic-mirror	3	1	0	0	OPEN
 stse-em-devices-suite	6	2	2	0	OPEN
-stse-gravity-assist-rendezvous	3	0	0	0	OPEN
+stse-gravity-assist-rendezvous	3	1	1	0	OPEN
 exp-mechanics-error-lab	4	1	1	0	OPEN
 exp-electrical-error-lab	4	1	1	0	OPEN
 comp-rigid-rolling-slip	3	3	3	0	OPEN
 comp-chaos-normal-coriolis	3	1	1	0	OPEN
-comp-relativity-quantum-tunneling	3	0	0	0	OPEN
+comp-relativity-quantum-tunneling	3	1	1	0	OPEN
