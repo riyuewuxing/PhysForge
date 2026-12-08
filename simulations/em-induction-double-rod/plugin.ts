@@ -10,7 +10,9 @@ import {
   createWorldMapper,
   defineSimulationPlugin,
   drawGlowVectorArrow,
+  type ControlHandle,
   type DiagramPrimitive,
+  type DirectScalarGroup,
   type ParamFieldSpec
 } from '@physforge/sim-sdk';
 import {
@@ -29,6 +31,18 @@ function isPassiveUnequalResistiveRods(p:InductionParams):boolean{
   return p.rodMode==='double'&&p.circuitLoad==='resistor'&&
     Math.abs(p.railWidth-getEffectiveL2(p))>1e-10&&p.externalForce===0&&
     p.frictionMu===0&&(p.inclineDeg??0)===0;
+}
+
+/** Direct gestures edit initial inputs only; changing a parameter after integration would
+ * silently rewrite the meaning of charge, impulse, work and event history. */
+function isDirectInitialState(s:InductionState):boolean {
+  return Number.isFinite(s.t)&&s.t===0&&s.events.length===0;
+}
+function snapDirectInput(raw:number,min:number,max:number,step:number):number|undefined {
+  if(!Number.isFinite(raw)||!Number.isFinite(min)||!Number.isFinite(max)||!Number.isFinite(step)||step<=0)return undefined;
+  const bounded=Math.max(min,Math.min(max,raw));
+  const decimals=(String(step).split('.')[1]??'').length;
+  return Number((min+Math.round((bounded-min)/step)*step).toFixed(decimals));
 }
 
 const paramSchema: readonly ParamFieldSpec<InductionParams>[] = [
@@ -381,6 +395,28 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     if (field.key === 'capacitance') return single && p.circuitLoad === 'capacitor';
     return true;
   }),
+  getDirectScalarGroups: p => {
+    const initial=createInitialState(p),g=inductionDiagramGeometry(initial,p);
+    const rod1Keys:string[]=['mass1','rodResistance1',...(p.externalForce===0||p.externalForce>5?['externalForce']:[])];
+    const groups:DirectScalarGroup[]=[
+      {id:'rod1-inputs',label:p.externalForce===0||p.externalForce>5?'杆 1 · 物性与外力':'杆 1 · 质量与内阻',keys:rod1Keys,
+        position:{x:g.x1,y:0},requiredLayer:'rods'}
+    ];
+    if(p.rodMode==='double')groups.push({
+      id:'rod2-inputs',label:'杆 2 · 质量与内阻',keys:['mass2','rodResistance2'],
+      position:{x:g.x2,y:0},requiredLayer:'rods'
+    });
+    const field=inductionFieldPoints(p).find(q=>q.x===0&&q.y===0);
+    if(Number.isFinite(p.magneticB)&&field)groups.push({
+      id:'field-B',label:'匀强磁场 B',keys:['magneticB'],position:{x:field.x,y:field.y},requiredLayer:'railsAndField'
+    });
+    if(p.rodMode==='single')groups.push({
+      id:'single-load-input',label:p.circuitLoad==='resistor'?'外接电阻 R':p.circuitLoad==='capacitor'?'电容 C':'电源 E',
+      keys:p.circuitLoad==='resistor'?['resistorR']:p.circuitLoad==='capacitor'?['capacitance']:['batteryEmf'],
+      position:{x:g.x2,y:0},requiredLayer:'rods'
+    });
+    return groups;
+  },
   presets: [
     {
       id: 'double-rod-momentum-conservation',
@@ -523,19 +559,51 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     { key: 'kineticEnergy', label: '总动能 Ek', unit: 'J', color: '#4ade80' },
     { key: 'jouleHeat', label: '累计焦耳热 Q', unit: 'J', color: '#fb7185' }
   ],
-  getControlHandles: (state, params) => params.externalForce > 0.05 ? [
-    {
-      id: 'external-force-rod1',
-      label: `F外=${params.externalForce.toFixed(1)}N`,
-      position: { x: rodDisplayX(state, state.x1) + Math.max(0.25, params.externalForce * 0.1), y: 0 },
-      origin: { x: rodDisplayX(state, state.x1), y: 0 },
-      handleKind: 'vector',
-      color: '#4ade80',
-      onDrag: (wp) => ({
-        externalForce: Number(Math.max(0, Math.min(12, (wp.x - rodDisplayX(state, state.x1)) * 10)).toFixed(1))
-      })
+  getControlHandles: (state, params, viewport) => {
+    if(!isDirectInitialState(state)||
+      ![state.x1,state.x2,params.railWidth,params.externalForce].every(Number.isFinite))return [];
+    const g=inductionDiagramGeometry(state,params),handles:ControlHandle[]=[];
+    const rail1:ControlHandle={
+      id:'rail-width-rod1',label:`L₁=${params.railWidth.toFixed(1)} m`,
+      position:g.rod1.end,origin:{x:g.x1,y:0},handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
+      onDrag:wp=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth:value};}
+    };
+    handles.push(rail1);
+    if(params.rodMode==='double'){
+      const width2=getEffectiveL2(params);
+      handles.push({
+        id:'rail-width-rod2',label:`L₂=${width2.toFixed(1)} m`,
+        position:g.rod2.end,origin:{x:g.x2,y:0},handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
+        onDrag:wp=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth2:value};}
+      });
     }
-  ] : [],
+    // The existing green force arrow has a 24 px/N scale and is capped at 120 px.
+    // Only expose its actual visible, invertible range. Larger forces stay precisely editable
+    // through the object-local numeric group / ordinary inspector instead of a saturated grip.
+    if(viewport&&params.externalForce>0&&params.externalForce<=5&&
+      [viewport.width,viewport.height,viewport.scale,viewport.offsetX,viewport.offsetY].every(Number.isFinite)&&
+      viewport.width>0&&viewport.height>0&&viewport.scale>0){
+      const pxPerWorld=createWorldMapper(viewport).len(1);
+      const safe=(viewport as typeof viewport & {inductionLabelSafe?:InductionSafeRect}).inductionLabelSafe;
+      const availableWidth=inductionAnnotationWidth(viewport.width,safe);
+      const compact=Math.max(.5,Math.min(1,availableWidth/600));
+      if(Number.isFinite(pxPerWorld)&&pxPerWorld>0&&Number.isFinite(compact)){
+        const origin={x:g.x1,y:-37/pxPerWorld};
+        const rendered=inductionArrowLength(params.externalForce,24,120,availableWidth);
+        handles.push({
+          id:'external-force-rod1',label:`F外=${params.externalForce.toFixed(1)} N`,
+          position:{x:origin.x+rendered/pxPerWorld,y:origin.y},origin,handleKind:'vector',
+          showWhenIdle:false,requiredLayer:'forceVectors',color:'#4ade80',
+          onDrag:wp=>{
+            if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+            const value=snapDirectInput((wp.x-origin.x)*pxPerWorld/(24*compact),0,5,.5);
+            return value===undefined?{}:{externalForce:value};
+          }
+        });
+      }
+    }
+    return handles;
+  },
   getForceVectors: (state, params) => {
     const BL1 = params.magneticB * params.railWidth;
     const fAmp = BL1 * state.current;
