@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 actual canvas camera and zoom inverse (R140)
+name: PhysForge Dot B2 active two-contact native camera delta (R144)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

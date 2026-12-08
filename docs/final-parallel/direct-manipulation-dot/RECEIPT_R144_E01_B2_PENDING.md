@@ -1,0 +1,5 @@
+# R144 E01 scoped UHD and B2 native camera delta
+
+E01 separately tests all nine exact stocks at 3840×2160 CSS pixels in Chromium browser-native Fullscreen API plus application presentation, and the actual disconnected file-origin large-display path. Preserves precise measured viewport/canvas backing, exact rendered physics unchanged, actual title geometry, full PNG and fixture hashes. This is no physical 4K hardware/projector claim. All compact layers/POE/physics/camera evidence reused. This targets a distinct gate, not a restatement of R90.
+
+B2 audit candidate `5035c35b7c802f97fa582fe218997eadbd0e3e0c`: actual R140 file click/pan preserved, now distinguish native active touches from changed contacts; require same trusted two active contacts and both pointer captures, and proceed to zoomed rail cursor inverse/KCL. Web correctly measures closed/unmounted right panel instead of waiting on its absent locator. No new credit until scoped original artifacts read. No product or Chat UI change in this commit.
