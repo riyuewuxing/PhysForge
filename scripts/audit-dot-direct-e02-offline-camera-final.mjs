@@ -96,7 +96,7 @@ function sourceContract(source){
  const fitBlock=fitAt<0?'':source.slice(fitAt,fitAt+900);
  const resetAt=source.indexOf('onDoubleClick={e=>{');
  const resetBlock=resetAt<0?'':source.slice(resetAt,resetAt+1200);
- const presetAt=source.indexOf('setActivePresetId(preset.id);');
+ const presetAt=source.lastIndexOf('setActivePresetId(preset.id);');
  const presetBlock=presetAt<0?'':source.slice(Math.max(0,presetAt-320),presetAt+320);
  const contract={
   nativeCameraExpression:native?.[1]?.trim()||'NOT_FOUND',
@@ -109,7 +109,7 @@ function sourceContract(source){
   presetSelectionClearsManualCamera:presetBlock.includes('capacitorSlice')&&presetBlock.includes('rollingManualView.current=false'),
   cursorAnchoredWheelPath:/if\s*\(\s*!nativeCameraGestures\s*\|\|\s*!canvas\s*\)\s*return/.test(source)&&
    source.includes('zoomViewportAtCursor')&&source.includes("addEventListener('wheel'"),
-  telemetryAvailable:source.includes('data-capacitor-rendered')&&source.includes('data-capacitor-view')
+  telemetryAvailable:source.includes('canvas.dataset.capacitorRendered=')&&source.includes('canvas.dataset.capacitorView=')
  };
  const required=['nativeCameraIncludesCapacitor','directCanvasIncludesCapacitor','capacitorAutoFitManualViewGuard',
   'capacitorDoubleClickActiveGestureGuard','distinctCameraReset','presetSelectionClearsManualCamera',
