@@ -614,6 +614,17 @@ export const opticsRayStudioPlugin = Object.assign(defineSimulationPlugin<Optics
     }
   },
   getControlHandles: opticalControlHandles,
+  getDirectScalarGroups: p => {
+    if (p.sceneMode === 'thin-lens-imaging') return [];
+    if (p.sceneMode === 'double-slit') return [{ id:'slits', label:'双缝参数', keys:['wavelengthNm','slitSeparationMm','screenDistanceM'],
+      requiredLayer:'medium', position:{x:-2.35,y:1.40} }];
+    if (p.sceneMode === 'parallel-slab') return [{ id:'slab', label:'玻璃折射率', keys:['n1'],
+      requiredLayer:'medium', position:{x:-2.5,y:0} }];
+    if (p.sceneMode === 'prism-dispersion') return [];
+    if (p.sceneMode === 'optical-fiber') return [{ id:'fiber', label:'光纤折射率', keys:['n1','n2'],
+      requiredLayer:'medium', position:{x:-2.4,y:p.fiberHalfWidth+.25} }];
+    return [{ id:'interface', label:'介质折射率', keys:['n1','n2'], requiredLayer:'medium', position:{x:1.43,y:1.12} }];
+  },
   sceneSerializer: {
     exportScene: (_state, params) => ({
       schemaVersion: '2.0',

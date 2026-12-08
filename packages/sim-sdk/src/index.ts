@@ -388,10 +388,21 @@ export interface PluginDefaultViewSpec<TParams extends ParamRecord = ParamRecord
   offsetRatioY?: number | ((params: TParams, viewport: { width: number; height: number }) => number);
 }
 
+/** Explicit numeric inputs at a visible apparatus anchor (world coordinates).
+ * Group controls edit initial conditions only; their values are never inferred from geometry. */
+export interface DirectScalarGroup {
+  readonly id: string;
+  readonly label: string;
+  readonly keys: readonly string[];
+  readonly position: { readonly x: number; readonly y: number };
+  readonly requiredLayer: string;
+}
+
 export interface SimulationPluginV2<TParams extends ParamRecord = ParamRecord, TState = unknown>
   extends SimulationPlugin<TParams, TState> {
   defaultView?: PluginDefaultViewSpec<TParams>;
   renderMode?: 'canvas2d' | 'three3d' | 'hybrid';
+  getDirectScalarGroups?: (params: TParams) => readonly DirectScalarGroup[];
   getControlHandles?: (state: TState, params: TParams, viewport?: Viewport) => ControlHandle[];
   getForceVectors?: (state: TState, params: TParams, activeLayers?: ReadonlySet<string>) => ForceVectorItem[];
   referenceFrames?: readonly ReferenceFrameSpec<TParams, TState>[];
@@ -412,6 +423,7 @@ export function isSimulationPluginV2<TParams extends ParamRecord, TState>(
   const candidate = plugin as SimulationPluginV2<TParams, TState>;
   return (
     typeof candidate.getControlHandles === 'function' ||
+    typeof candidate.getDirectScalarGroups === 'function' ||
     typeof candidate.getForceVectors === 'function' ||
     Array.isArray(candidate.referenceFrames) ||
     typeof candidate.sceneSerializer === 'object' ||

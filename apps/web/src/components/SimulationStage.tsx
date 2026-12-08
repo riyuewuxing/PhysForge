@@ -1,3 +1,4 @@
+import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';
 import { isStockS02Story } from '../presentation/storyCamera.js';
 import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-3d-magnetic-fields/engine.js';
 type E10StagePlugin=typeof import('../../../../simulations/em-3d-magnetic-fields/plugin.js').em3dMagneticFieldsPlugin;
@@ -472,6 +473,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   const paintedFlatCameraRef = useRef<{ modelId: string; frameId: string; params: ParamRecord; canvas: HTMLCanvasElement; view: StoryView2D } | null>(null);
   const paintedSpatialCameraRef = useRef<PaintedSpatialCamera | null>(null);
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
+  const directScalarRoot = useRef<HTMLDivElement | null>(null);
+  const directScalarSurface = useRef<DirectScalarSurface | null>(null);
   const spatial = isSimulationPluginV3(plugin) ? plugin.spatial3D : undefined;
   const [heldThreeId, setHeldThreeId] = useState<string | null>(() => view3dEnabled ? plugin.meta.id : null);
   const b1Stage=plugin.meta.id==='builder-composite-em-field';
@@ -3005,6 +3008,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     const { effectiveVp: vp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    if (directScalarRoot.current) {
+      const source = p as SimulationPluginV2<ParamRecord, unknown>;
+      const cur = latestRef.current;
+      directScalarSurface.current = {
+        source, params: pm, viewport: vp, layers: readDisplayedLayers(),
+        editable: frame !== null && frame.t === 0 && !cur.isPlaying && scrub === null && !masked && !requestedStoryDeckRef.current,
+      };
+      positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
+    }
     if (canvas.dataset.m11FollowCardLayout && (drawState === null || p.meta.id !== 'mech-shm-resonance' || pm.mode !== 'pendulum-compare' ||
         latestRef.current.activeFrameId !== 'shm-bob' || latestRef.current.presentationMode)) delete canvas.dataset.m11FollowCardLayout;
     let atwoodHud: ReturnType<typeof b4AtwoodStudioHudLanes> | undefined;
@@ -4961,6 +4973,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               if (canvas) canvas.style.cursor = 'grab';
             }}
           />
+        )}
+
+        {!showThree && !isPlaying && scrubTime === null && !poeMasked && !storyDeck && (plugin as SimulationPluginV2).getDirectScalarGroups && (
+          <DirectScalarControls key={plugin.meta.id+':'+String(params.mode??params.sceneMode??'')} source={plugin as SimulationPluginV2}
+            params={params} rootRef={directScalarRoot} surfaceRef={directScalarSurface}
+            onCommit={(key,value,label)=>{if (!latestRef.current.isPlaying && latestRef.current.scrubTime===null && readDisplayedFrame(plugin.meta.id)?.t===0)
+              onUpdateParamsBatch({[key]:value}, label);}} />
         )}
 
         {/* V2 实测工具箱叠加层（虚拟直尺 / 0.1° 量角器 / 三点圆规） */}

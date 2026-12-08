@@ -1,0 +1,20 @@
+# Object-local scalar pilot: B3 and W01
+
+Implementation: explicitly approved parameter groups are separate from geometric handles. A group is anchored to a painted world region and associated with a declared visible layer. Use the painted camera's CSS-pixel coordinates, keep the background unblocked except for the actual button/editor, and use the same schema's exact range, step, unit and ordinary parameter update. Inputs have an explicit Apply action; invalid values do not update the model. Workbench uses the existing undo stack. This first implementation is limited to paused t=0, not live source or engine edits. No controls over 3D, scrub, POE, or authored Story. Main UI design tokens and shell scaling untouched. Offline uses the same component and parameter schema.
+
+| Model / mode | Input audit (G geometry, S scalar, D discrete, O observed) | This change / remaining |
+|---|---|---|
+| B3 TIR | G incidence; S n1/n2; D sweep/mode; O reflected/transmitted direction, critical angle and flux | Local medium n1/n2; previous incidence gesture unchanged |
+| B3 glass slab | G incidence/thickness; S n1; D mode; O lateral shift, exit angle and intensity | Local glass n1; air index fixed by solver, no fake n2 grip |
+| B3 prism | G incidence/apex; D mode; O dispersion/deviation | Demonstration Cauchy relation uses fixed coefficients; n1/n2 not independent inputs for this solver |
+| B3 fiber | G incidence and core half-width; S n1/n2; D mode; O accept/refract | Local core/cladding indices |
+| B3 double slit | S wavelength, slit spacing, screen distance; D mode; O fringe spacing and screen intensity | Values at apparatus; drawn slit and screen geometry is intentionally schematic |
+| B3 lens | G focal length and object distance; D mode; O image distance and magnification | Reuse existing gestures; image remains computed |
+| W01 transverse | G probe x, A and λ on valid initial waveform; S frequency, A/λ for causal startup; D direction and causal-front switch; O displacements and wave speed | Local frequency; causal-start amplitude/λ and discrete controls still pending |
+| W01 standing | G probe x, initial A/λ; S frequency; D mode; O mode displacement and node/antinode results | Local frequency |
+| W01 interference | G symmetric source separation and independent receiver position; S f, phase, A and λ; D causal front; O path difference, arrival count, displacement | Local dual-source numeric inputs; native causal switch still pending |
+| W01 Doppler | G independent receiver x/y; S A/f/λ and source-to-wave speed ratio; D mode; O received frequency and branch count | Receives no new local parameter control in this batch; source placements must not imply moving an emitted front |
+
+Research: [PhET interview study](https://phet.colorado.edu/publications/archive/Phet%20Interview%20Paper.htm) supports grabbing recognizable objects and giving clear immediate feedback; this is a design prior, not PhysForge learning-effect evidence. [GeoGebra calculator's Move and Slider tools](https://www.geogebra.org/graphing) separate geometry edits and abstract scalar controls. [Falstad Circuit Simulator directions](https://www.falstad.com/circuit-java/directions.html) separate component-local property editing from scope outputs; no schematic size is turned into resistance. No third-party code, assets or UI snippets were copied. [PhET regular HTML licensing](https://phet.colorado.edu/en/licensing/) states CC BY-NC 4.0, and its [source overview](https://phet.colorado.edu/bs/about/source-code) notes many GPL simulation repositories. [GeoGebra license](https://www.geogebra.org/license) distinguishes source and other materials and limits regular redistribution of materials. [Falstad license notice](https://www.falstad.com/circuit/about.html) states GPL v2 or later. These references are design research only.
+
+Evidence gate: pending the isolated public workflow. Never count this checkpoint as model-level completion. Phase/frequency are independent source inputs; continuous-time semantics and native model geometry were not altered by this editor. Real hardware is NOT_RUN.

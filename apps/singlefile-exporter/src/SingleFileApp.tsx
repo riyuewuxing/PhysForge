@@ -1,3 +1,4 @@
+import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
 import { classroomCompressionStep } from '../../../simulations/mech-spring-separation/classroomCompression.js';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -339,6 +340,8 @@ export const SingleFileApp: React.FC = () => {
 
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const directScalarRoot = useRef<HTMLDivElement | null>(null);
+  const directScalarSurface = useRef<DirectScalarSurface | null>(null);
   const directDragRef=useRef<{pointerId:number;handle:ControlHandle}|null>(null);
   const directHoverRef=useRef<string|null>(null);
   const b4StandaloneHanRef = useRef<string | undefined>(undefined);
@@ -512,6 +515,11 @@ export const SingleFileApp: React.FC = () => {
       if(!model.transformerBoundsFit(v,safe)){const next=model.fitTransformerViewport(v,safe);if(next)viewportRef.current=next;}
     }
     const vp = viewportRef.current;
+    if (directScalarRoot.current) {
+      directScalarSurface.current = { source: targetPlugin as SimulationPluginV2, params: pm, viewport: vp, layers: new Set(layers),
+        editable: !!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked };
+      positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
+    }
     ctx.save();
     ctx.setTransform(vp.dpr, 0, 0, vp.dpr, 0, 0);
     ctx.fillStyle = th === 'projector' ? '#ffffff' : '#091220';
@@ -1161,6 +1169,17 @@ export const SingleFileApp: React.FC = () => {
               }}
               onPointerLeave={e=>{if(directCanvasSlice&&!directDragRef.current&&directHoverRef.current){directHoverRef.current=null;e.currentTarget.style.cursor='default';drawCanvas();}}}
             />
+            {!isPlaying && scrubTime === null && !poeMasked && (targetPlugin as SimulationPluginV2).getDirectScalarGroups && (
+              <DirectScalarControls key={String(params.mode??params.sceneMode??'')} source={targetPlugin as SimulationPluginV2}
+                params={params} rootRef={directScalarRoot} surfaceRef={directScalarSurface}
+                onCommit={(key,value)=>{
+                  const cur=latestRef.current,last=snapshotsRef.current.at(-1);
+                  if(cur.isPlaying||cur.scrubTime!==null||last?.t!==0)return;
+                  const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,[key]:value});
+                  if(next[key]===cur.params[key])return;
+                  setActivePresetId(null);setParams(next);setResetNonce(n=>n+1);
+                }}/>
+            )}
             {staticDivider&&!poeMasked&&(
               <button type="button" data-testid="sf-b2-scope-toggle" aria-expanded={dividerScopeOpen} aria-controls="sf-b2-scope-panel"
                 onClick={()=>setDividerScopeOpen(v=>!v)}
