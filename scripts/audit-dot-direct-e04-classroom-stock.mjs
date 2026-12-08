@@ -545,6 +545,17 @@ function validateSeries(row, p, samples, final) {
   };
 
   const maxCurrentDetail=maxExpectedCurrent===null?null:{errorA:maxCurrentErr,toleranceA:currentTolerance};
+  const invalidActualSample = samples.find(s => ![s.t,s.current,s.v1,s.x1].every(Number.isFinite)) || null;
+  failGate('actual rendered time/current/velocity/position samples are finite',
+    invalidActualSample === null,
+    {everySampleHasFinite:['timeSeconds','currentA','velocityMPerS','positionM']},
+    {invalidSample:invalidActualSample,sampleCount:samples.length},
+    row.preset+' native rendered samples must contain finite actual state readbacks');
+  failGate('native canvas frame trace contains no dataset parse errors',
+    (row.nativeFrameSampling?.parseErrors || []).length === 0,
+    {parseErrors:0},
+    {parseErrors:row.nativeFrameSampling?.parseErrors || []},
+    row.preset+' rendered canvas state must remain readable on each captured frame');
   failGate('actual rendered samples resolve the initial transient at at least 30 frames/s',
     Number.isFinite(maxEarlySampleGapSeconds) && maxEarlySampleGapSeconds <= 1/30 + 1e-6,
     {maxEarlySampleGapSecondsAtMost:1/30+1e-6,earlyWindowSeconds},
