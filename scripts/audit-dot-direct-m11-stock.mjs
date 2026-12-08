@@ -18,7 +18,7 @@ const VIEW_DATASET = 'pendulumFraming';
 const WIDTH = 1440;
 const HEIGHT = 900;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.resolve(ROOT, 'artifacts/dot-direct-m11-stock');
+const OUT = path.resolve(ROOT, process.argv.includes('--web-followup') ? 'artifacts/dot-direct-m11-web-followup' : 'artifacts/dot-direct-m11-stock');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const CASES = [
@@ -73,6 +73,11 @@ const CASES = [
     motion: 'undamped-exact-resonance'
   }
 ];
+
+const WEB_FOLLOWUP_PRESETS = new Set([
+  'large-angle-nonisochronous', 'damped-phase-spiral',
+  'forced-resonance-peak', 'zero-angle-equilibrium'
+]);
 
 function sourceRevision() {
   for (const value of [process.env.GITHUB_SHA, process.env.PHYSFORGE_AUDIT_SOURCE_SHA]) {
@@ -233,14 +238,59 @@ async function selectPreset(page, offline, preset) {
   }
   await waitForFrame(page, offline, 'initial', { mode: CASES.find(x => x.preset === preset).stock.mode });
 }
-async function openScalarGroup(page) {
-  const trigger = page.getByTestId('direct-scalar-pendulum-dynamic-inputs');
+async function openScalarGroup(page, report, preset, offline) {
+  const id = 'direct-scalar-pendulum-dynamic-inputs';
+  const query = '[data-testid="' + id + '"]';
+  const candidates = await page.locator(query).evaluateAll(nodes => nodes.map((el, index) => {
+    const rect = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    const ancestors = [];
+    for (let node = el; node && ancestors.length < 7; node = node.parentElement) {
+      const s = getComputedStyle(node), r = node.getBoundingClientRect();
+      ancestors.push({
+        tag: node.tagName, id: node.id || null, testId: node.getAttribute('data-testid'),
+        className: typeof node.className === 'string' ? node.className.slice(0, 120) : '',
+        hidden: node.hidden, display: s.display, visibility: s.visibility, opacity: s.opacity,
+        overflowX: s.overflowX, overflowY: s.overflowY,
+        rect: { x: r.x, y: r.y, width: r.width, height: r.height }
+      });
+    }
+    const centerX = rect.x + rect.width / 2, centerY = rect.y + rect.height / 2;
+    const hit = rect.width > 0 && rect.height > 0 ? document.elementFromPoint(centerX, centerY) : null;
+    return {
+      index, text: (el.textContent || '').trim(), ariaExpanded: el.getAttribute('aria-expanded'),
+      rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      display: style.display, visibility: style.visibility, opacity: style.opacity,
+      pointerEvents: style.pointerEvents, hidden: el.hidden,
+      centerHit: hit ? { tag: hit.tagName, testId: hit.getAttribute('data-testid') } : null,
+      ancestors
+    };
+  }));
+  const canvasState = await page.locator(selector(offline)).evaluate(el => {
+    const parse = value => { try { return value ? JSON.parse(value) : null; } catch { return null; } };
+    const r = el.getBoundingClientRect();
+    return {
+      tag: el.tagName, rect: { x: r.x, y: r.y, width: r.width, height: r.height },
+      backingSize: { width: el.width, height: el.height },
+      appModel: document.querySelector('[data-testid="app-shell"]')?.dataset.modelId || null,
+      pendulumViewport: parse(el.dataset.pendulumFraming),
+      renderedState: parse(el.dataset.shmRendered)
+    };
+  });
+  const visible = page.locator(query + ':visible');
+  const visibleCount = await visible.count();
+  report.scalarTriggerEvidence = {
+    preset, transport: offline ? 'file' : 'web', visibleCount, candidates, canvasState
+  };
+  assert.equal(visibleCount, 1, preset + ' requires exactly one visible local scalar trigger; DOM evidence: ' +
+    JSON.stringify(report.scalarTriggerEvidence));
+  const trigger = visible;
   await trigger.waitFor({ state: 'visible' });
   if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
   return trigger;
 }
 async function applyScalarAndCheck(page, offline, row, report) {
-  const trigger = await openScalarGroup(page);
+  const trigger = await openScalarGroup(page, report, row.preset, offline);
   const actualKeys = [];
   for (const key of row.groupKeys) {
     const input = page.getByTestId('direct-scalar-value-' + key);
@@ -266,6 +316,77 @@ async function applyScalarAndCheck(page, offline, row, report) {
   report.scalarInput = { key, value, groupKeys: actualKeys, absentKeys: row.absentKeys };
   return after;
 }
+async function inspectBobPaintAt(page, point, preset) {
+  return page.locator(selector(false)).evaluate((canvas, target) => {
+    const rect = canvas.getBoundingClientRect();
+    const ctx = canvas.getContext('2d', { willReadFrequently: true }) || canvas.getContext('2d');
+    const scaleX = canvas.width / Math.max(1, rect.width);
+    const scaleY = canvas.height / Math.max(1, rect.height);
+    const backingX = (target.x - rect.left) * scaleX;
+    const backingY = (target.y - rect.top) * scaleY;
+    const radiusCss = 18;
+    const halfX = Math.max(2, Math.ceil(radiusCss * scaleX));
+    const halfY = Math.max(2, Math.ceil(radiusCss * scaleY));
+    const cx = Math.round(backingX), cy = Math.round(backingY);
+    const x0 = Math.max(0, cx - halfX), y0 = Math.max(0, cy - halfY);
+    const x1 = Math.min(canvas.width - 1, cx + halfX), y1 = Math.min(canvas.height - 1, cy + halfY);
+    const base = {
+      tag: canvas.tagName, rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      backingSize: { width: canvas.width, height: canvas.height }, scaleX, scaleY,
+      candidatePage: { x: target.x, y: target.y }, candidateBacking: { x: backingX, y: backingY }
+    };
+    if (!ctx || x1 < x0 || y1 < y0) return { ...base, readable: false, reason: 'no readable 2D canvas context or empty bounds' };
+    const image = ctx.getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+    const isBluePaint = (r, g, b, a) => a > 80 && b > 100 && b - r > 24 && g - r > 14;
+    let patchBlue = 0, coreBlue = 0, sumX = 0, sumY = 0;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    let nearest = null;
+    const coreHalfX = Math.max(1, Math.round(5 * scaleX));
+    const coreHalfY = Math.max(1, Math.round(5 * scaleY));
+    for (let py = 0; py < image.height; py++) {
+      for (let px = 0; px < image.width; px++) {
+        const k = (py * image.width + px) * 4;
+        const r = image.data[k], g = image.data[k + 1], b = image.data[k + 2], a = image.data[k + 3];
+        if (!isBluePaint(r, g, b, a)) continue;
+        const bx = x0 + px, by = y0 + py;
+        const dx = (bx - backingX) / scaleX, dy = (by - backingY) / scaleY;
+        const d = Math.hypot(dx, dy);
+        if (d <= radiusCss) {
+          patchBlue++;
+          sumX += bx; sumY += by;
+          minX = Math.min(minX, bx); maxX = Math.max(maxX, bx);
+          minY = Math.min(minY, by); maxY = Math.max(maxY, by);
+        }
+        if (Math.abs(dx) <= 5 && Math.abs(dy) <= 5) coreBlue++;
+        if (!nearest || d < nearest.distanceCss) {
+          nearest = {
+            distanceCss: d,
+            page: { x: rect.left + (bx + .5) / scaleX, y: rect.top + (by + .5) / scaleY },
+            rgb: [r, g, b, a]
+          };
+        }
+      }
+    }
+    const pixel = ctx.getImageData(
+      Math.max(0, Math.min(canvas.width - 1, cx)),
+      Math.max(0, Math.min(canvas.height - 1, cy)), 1, 1).data;
+    return {
+      ...base, readable: true,
+      pixelAtCandidate: Array.from(pixel),
+      blueBobProbe: {
+        colorRule: 'alpha>80, B>100, B-R>24, G-R>14',
+        radiusCss, bluePixelsWithinRadius: patchBlue, bluePixelsWithinCore10x10: coreBlue,
+        boundsBacking: patchBlue ? { minX, maxX, minY, maxY } : null,
+        centroidPage: patchBlue ? {
+          x: rect.left + (sumX / patchBlue + .5) / scaleX,
+          y: rect.top + (sumY / patchBlue + .5) / scaleY
+        } : null,
+        nearestBluePixel: nearest
+      }
+    };
+  }, { x: point.x, y: point.y });
+}
+
 async function dragBob(page, offline, row, before, report) {
   const canvas = page.locator(selector(offline));
   const startWorld = {
@@ -279,6 +400,15 @@ async function dragBob(page, offline, row, before, report) {
   };
   const start = worldToPage(before, startWorld, row.preset + ' actual bob start');
   const end = worldToPage(before, targetWorld, row.preset + ' physical bob target');
+  if (!offline) {
+    const mappingEvidence = await inspectBobPaintAt(page, start, row.preset);
+    report.bobPaintMappingEvidence = mappingEvidence;
+    assert.ok(mappingEvidence.readable &&
+      mappingEvidence.blueBobProbe.bluePixelsWithinRadius >= 80 &&
+      mappingEvidence.blueBobProbe.bluePixelsWithinCore10x10 >= 20,
+      row.preset + ' pointer start must overlap the actual painted bob, not merely the canvas; pixel/transform evidence: ' +
+        JSON.stringify(mappingEvidence));
+  }
   const hit = await hitTest(page, offline, start);
   assert.ok(hit.isCanvas, row.preset + ' actual bob is obscured: ' + JSON.stringify(hit));
   await page.mouse.move(start.x, start.y);
@@ -542,9 +672,16 @@ async function openOffline(browser, file) {
   return { context, page, errors };
 }
 async function main() {
+  const webFollowup = process.argv.includes('--web-followup');
+  const selectedCases = webFollowup ? CASES.filter(row => WEB_FOLLOWUP_PRESETS.has(row.preset)) : CASES;
+  assert.equal(webFollowup ? selectedCases.length : CASES.length, webFollowup ? 4 : CASES.length,
+    'unexpected M11 audit case selection');
   fs.mkdirSync(OUT, { recursive: true });
   const report = {
-    mission: 'M11 safe stock direct-input coverage; five untested presets, reuse first named proof',
+    mission: webFollowup
+      ? 'M11 web-only diagnostic of four previously unverified direct-input cases; do not replay offline or prior pass'
+      : 'M11 safe stock direct-input coverage; five untested presets, reuse first named proof',
+    runMode: webFollowup ? 'WEB_ONLY_FOUR_UNVERIFIED_CASES' : 'FULL_WEB_AND_FILE',
     productBase: PRODUCT_BASE,
     sourceRevision: sourceRevision(),
     reusedPriorProof: {
@@ -554,11 +691,16 @@ async function main() {
       ledgerScope: 'real bob pose and initial energy plus web/file running energy readback',
       strictNamedBaseline: 'docs/v4-m11-dot-small-angle-strict-closure.json'
     },
-    freshScope: CASES.map(row => ({
+    freshScope: selectedCases.map(row => ({
       preset: row.preset, mode: row.stock.mode, scalarKeys: row.groupKeys, scalarEdit: row.scalar,
       directPose: row.pose, motionOracle: row.motion
     })),
-    notRun: [
+    notRun: webFollowup ? [
+      'small-angle-pendulum-reference direct proof is reused; not replayed.',
+      'undamped-resonance web direct proof is reused; not replayed.',
+      'All standalone/file-origin cases are intentionally NOT_RUN in this web-only follow-up.',
+      'Unlisted/custom M11 states and hardware or device acceptance are NOT_RUN.'
+    ] : [
       'small-angle-pendulum-reference was reused from its existing web/file direct proof, not repeated.',
       'Unlisted/custom M11 states and hardware or device acceptance are NOT_RUN.'
     ],
@@ -573,11 +715,13 @@ async function main() {
     serverInfo = await startDistServer();
     report.webOrigin = serverInfo.origin;
     web = await openWeb(browser, serverInfo.origin);
-    for (const row of CASES) await runCase(web.page, false, 'web', row, web.errors, report);
+    for (const row of selectedCases) await runCase(web.page, false, 'web', row, web.errors, report);
 
-    const file = await exportStandalone(report);
-    offline = await openOffline(browser, file);
-    for (const row of CASES) await runCase(offline.page, true, 'file', row, offline.errors, report);
+    if (!webFollowup) {
+      const file = await exportStandalone(report);
+      offline = await openOffline(browser, file);
+      for (const row of selectedCases) await runCase(offline.page, true, 'file', row, offline.errors, report);
+    }
   } finally {
     if (web) await web.context.close();
     if (offline) await offline.context.close();
