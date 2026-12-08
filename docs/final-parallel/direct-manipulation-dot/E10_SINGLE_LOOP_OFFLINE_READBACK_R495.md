@@ -13,8 +13,8 @@ The missing standalone witness is a simple, safe, ordinary `single-loop-biot-sav
 - Isolated branch: `cloud/v4-direct-dot-e10-singleloop-file-r495`
 - Exact product baseline: R495 `50d44d629384f2d3c0dfc64e53092daf2b6bc3a6`
 - New file only: [scripts/audit-dot-direct-e10-singleloop-offline-readback.mjs](https://github.com/riyuewuxing/PhysForge/blob/cloud/v4-direct-dot-e10-singleloop-file-r495/scripts/audit-dot-direct-e10-singleloop-offline-readback.mjs)
-- Script commit: `3783a6dc03defa1a712c7b9883906f08e386d087`
-- Script blob: `61c3d2cad876ae8ae89dd53743bbaaa2649105d6`
+- Script commit: `9ec78bf5d70d6bf0efc5156286b3ad7f05b520ff`
+- Script blob: `93355f0d373c61a807b052b361abc75a97ee17d6`
 - Scope: exact one safe classroom stock, WebGL-independent standalone `file://` only; 1440×900; browser routes block external HTTP(S); the run preserves the offline HTML hash, canvas/page screenshots, native event trail, independent vector residuals and machine-readable report.
 
-No model/product code, shared UI, workflow, ledger, or other model was changed. Exact GitHub script read-back passed `node --input-type=module --check`; the five exact-R495 source guards also pass in the read-only comparison. The offline export/build, browser runtime, screenshots, and artifact verification are **NOT_RUN** by this worker and must be run by the root's public workflow. Hardware, 3D ray picking, all nine E10 rows and formal A–G acceptance remain out of scope.
+No model/product code, shared UI, workflow, ledger, or other model was changed. Exact GitHub script read-back passed `node --input-type=module --check`; the five exact-R495 source guards also pass in the read-only comparison. The audit additionally requires the final visible current label to show `−2.5 A` and the actual Lorentz-acceleration vector to reverse sign, not just the magnetic field. The offline export/build, browser runtime, screenshots, and artifact verification are **NOT_RUN** by this worker and must be run by the root's public workflow. Hardware, 3D ray picking, all nine E10 rows and formal A–G acceptance remain out of scope.
