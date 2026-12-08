@@ -359,19 +359,24 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
     }];
     const quant=(x:number,min:number,max:number,step:number)=>Number(Math.max(min,Math.min(max,min+Math.round((x-min)/step)*step)).toFixed(6));
     // Initial-shape controls must not edit a moving material point or change phase.
-    // At t=0 the nearest crest and opposite trough have the exact quarter-wave positions.
+    // At t=0 the chosen crest and trough have exact quarter-wave positions.
     if(state.t===0&&(params.mode==='standing'||(params.mode==='transverse'&&!params.causalFront))){
       const standing=params.mode==='standing',sign=standing?-1:params.direction==='right'?1:-1,m=standing?2:1;
+      // Put both extrema on the opposite half-axis from the probe. The
+      // coefficients stay fixed throughout either drag, even at a new λ.
+      const side=params.probeX>=0?-1:1;
+      const crestCoeff=side===-sign?-sign/4:3*sign/4;
+      const troughCoeff=side===sign?sign/4:-3*sign/4;
       handles.push({
         id:'wave-amplitude',label:'纵向拖动波峰 · A='+params.amplitude.toFixed(2)+' m',
-        position:{x:-sign*params.wavelength/4,y:m*params.amplitude},
+        position:{x:crestCoeff*params.wavelength,y:m*params.amplitude},
         handleKind:'point',requiredLayer:'waveform',showLabelWhenIdle:false,color:'#fbbf24',
         onDrag:wp=>({amplitude:quant(wp.y/m,0,1.2,.05)})
       },{
         id:'wave-wavelength',label:'横向拖动波谷 · λ='+params.wavelength.toFixed(1)+' m',
-        position:{x:sign*params.wavelength/4,y:-m*params.amplitude},
+        position:{x:troughCoeff*params.wavelength,y:-m*params.amplitude},
         handleKind:'point',requiredLayer:'waveform',showLabelWhenIdle:false,color:'#67e8f9',
-        onDrag:wp=>({wavelength:quant(4*sign*wp.x,.5,4,.1)})
+        onDrag:wp=>({wavelength:quant(wp.x/troughCoeff,.5,4,.1)})
       });
     }
     // The model fixes the pair midpoint; dragging either source changes the

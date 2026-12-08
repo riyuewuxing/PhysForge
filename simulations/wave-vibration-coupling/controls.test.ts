@@ -16,15 +16,15 @@ describe('W01 direct physical controls',()=>{
      expect(w.onDrag(w.position)).toEqual({wavelength:p.wavelength});
      const n={...p,amplitude:Number(a.onDrag({x:a.position.x,y:(p.mode==='standing'?2:1)*.95}).amplitude)};
      expect(n.amplitude).toBe(.95);
-     expect(w.onDrag({x:Math.sign(w.position.x)*.8,y:w.position.y})).toEqual({wavelength:3.2});
+     expect(w.onDrag({x:w.position.x/p.wavelength*3.2,y:w.position.y})).toEqual({wavelength:3.2});
      expect(computeWaveSpeed({...p,wavelength:3.2})).toBeCloseTo(3.2*p.frequency,12);
    }
  });
  it('clamps and snaps initial-shape edits; hides them for causal startup, advancing state, and hidden waveform',()=>{
    expect(get(base,'wave-amplitude').onDrag({x:0,y:-9})).toEqual({amplitude:0});
    expect(get(base,'wave-amplitude').onDrag({x:0,y:9})).toEqual({amplitude:1.2});
-   expect(get(base,'wave-wavelength').onDrag({x:-9,y:0})).toEqual({wavelength:.5});
-   expect(get(base,'wave-wavelength').onDrag({x:9,y:0})).toEqual({wavelength:4});
+   expect(get(base,'wave-wavelength').onDrag({x:9,y:0})).toEqual({wavelength:.5});
+   expect(get(base,'wave-wavelength').onDrag({x:-9,y:0})).toEqual({wavelength:4});
    for(const hs of [handles({...base,causalFront:true}),handles(base,.1),visibleControlHandles(handles(base),new Set(['probeParticle']))])expect(hs.map(h=>h.id)).toEqual(['wave-probe']);
    expect(visibleControlHandles(handles(base),new Set(['waveform'])).map(h=>h.id)).toEqual(['wave-amplitude','wave-wavelength']);
  });
