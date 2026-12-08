@@ -24,9 +24,9 @@ const EXPECTED_SOURCE_BLOBS = {
   'simulations/em-ac-generator-rms/plugin.ts': '9134c45cbdd0a3d96729d7372e03fd66fd4b578a',
   'simulations/em-ac-generator-rms/engine.ts': '2d6b0aa7978e2771bdfdfd907e221f897334e06c',
   'simulations/em-ac-generator-rms/presets.ts': 'c16231567d1f286e0eee37d9dfa9f8d10853b942',
-  'apps/web/src/components/SimulationStage.tsx': '8f6f0c4ab4693862befe564236cf733295c02d83',
+  'apps/web/src/components/SimulationStage.tsx': '0cfa832339b32077386b0557726d98ce0d031bff',
   'apps/web/src/components/DirectScalarControls.tsx': 'ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': '61c3b962cc10f0b5bacf73eb25a4c34b05448349'
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': '2469c2b1247224906b1b499d477a8b72b74f94ea'
 };
 const report = {
   schema: 'physforge.dot-direct-e07-half-wave-r458.v1',
@@ -340,7 +340,7 @@ async function openHost(browser, site, host, fixture) {
       value: '0.6', valid: true, stepMismatch: false, rangeUnderflow: false, rangeOverflow: false
     }, host + ' requested 0.6 T is valid');
     await screenshot(page, host, 'editor-B-0-6-before-apply', row);
-    const form = group.locator('form').filter({ has: input });
+    const form = input.locator('xpath=ancestor::form[1]');
     await form.getByRole('button', { name: '应用', exact: true }).click();
     await page.waitForFunction(({ id }) => {
       const f = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.generatorRendered || 'null');

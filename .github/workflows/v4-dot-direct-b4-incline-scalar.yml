@@ -1,4 +1,4 @@
-name: PhysForge Dot half-wave and B4 Web incline evidence (R463)
+name: PhysForge Dot classroom half-wave, incline and rail presentation (R466)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -74,8 +74,8 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8f6f0c4ab4693862befe564236cf733295c02d83
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 61c3b962cc10f0b5bacf73eb25a4c34b05448349
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 0cfa832339b32077386b0557726d98ce0d031bff
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 2469c2b1247224906b1b499d477a8b72b74f94ea
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -98,23 +98,30 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Two independent classroom scopes from one exact public build
+      - name: Three independent scopes from one shared approved build
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node --check scripts/audit-dot-direct-e07-half-wave-r458.mjs
-          node --check scripts/audit-dot-direct-b4-incline-scalar-r450.mjs
-          e=0; b=0
+          for script in scripts/audit-dot-direct-e07-half-wave-r458.mjs scripts/audit-dot-direct-b4-incline-scalar-r450.mjs scripts/audit-dot-direct-e09-presentation.mjs; do node --check "$script"; done
+          mkdir -p artifacts/direct-offline-html
+          export PF_E09_PRESENTATION_HTML="$PWD/artifacts/direct-offline-html/e09-presentation.html"
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-detuned-driven --out "$PF_E09_PRESENTATION_HTML"
+          e=0; b=0; w=0; f=0
           timeout 180 node scripts/audit-dot-direct-e07-half-wave-r458.mjs both || e=$?
           timeout 120 node scripts/audit-dot-direct-b4-incline-scalar-r450.mjs web || b=$?
-          printf 'halfWave=%s\ninclineWeb=%s\n' "$e" "$b" > artifacts/premerge/classroom-result-codes.txt
-          test "$e:$b" = 0:0
+          timeout 120 node scripts/audit-dot-direct-e09-presentation.mjs web || w=$?
+          timeout 120 node scripts/audit-dot-direct-e09-presentation.mjs offline || f=$?
+          printf 'halfWave=%s\ninclineWeb=%s\nlcWeb=%s\nlcFile=%s\n' "$e" "$b" "$w" "$f" > artifacts/premerge/classroom-result-codes.txt
+          test "$e:$b:$w:$f" = 0:0:0:0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-half-wave-and-incline
+          name: dot-direct-half-wave-incline-lc-presentation
           path: |
             artifacts/premerge/
             artifacts/dot-direct-e07-half-wave-r458/
             artifacts/dot-direct-b4-incline-scalar-r450/
+            artifacts/dot-direct-e09-presentation-web/
+            artifacts/dot-direct-e09-presentation-offline/
+            artifacts/direct-offline-html/
           if-no-files-found: error
           retention-days: 14

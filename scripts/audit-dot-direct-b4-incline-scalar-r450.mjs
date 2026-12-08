@@ -23,9 +23,9 @@ const FIXTURES = path.join(OUT, 'fixtures');
 const EXPECTED_SOURCE_BLOBS = {
   'simulations/mech-free-sandbox/plugin.ts': '45c1d8134c1b5e2e28d4e6c48237266fc3552807',
   'simulations/mech-free-sandbox/engine.ts': '3cc2ea8708f7de962913bb5e4b024c220b8d212e',
-  'apps/web/src/components/SimulationStage.tsx': '8f6f0c4ab4693862befe564236cf733295c02d83',
+  'apps/web/src/components/SimulationStage.tsx': '0cfa832339b32077386b0557726d98ce0d031bff',
   'apps/web/src/components/DirectScalarControls.tsx': 'ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': '61c3b962cc10f0b5bacf73eb25a4c34b05448349'
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': '2469c2b1247224906b1b499d477a8b72b74f94ea'
 };
 const report = {
   schema: 'physforge.dot-direct-b4-incline-scalar-r450.v1',
@@ -367,7 +367,7 @@ async function runHost(browser, site, host, fixture) {
         item.validEditedInput.rangeOverflow === false);
       await screenshot(page, host, 'editor-' + edit.key + '-' + edit.text, row);
 
-      const form = group.locator('form').filter({ has: input });
+      const form = input.locator('xpath=ancestor::form[1]');
       await form.getByRole('button', { name: '应用', exact: true }).click();
       await page.waitForFunction(({ id, expectedAngle }) => {
         const el = document.querySelector('[data-testid="' + id + '"]');
