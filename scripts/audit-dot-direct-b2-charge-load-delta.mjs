@@ -105,14 +105,44 @@ async function ensureInspectorOpen(page) {
   const panelId = offline ? 'sf-parameter-panel' : 'right-control-panel';
   const panel = page.getByTestId(panelId);
   const wasVisible = await panel.isVisible().catch(() => false);
-  if (!wasVisible) {
-    const toggle = page.getByTestId(offline ? 'sf-toggle-parameters' : 'btn-tools-parameter-panel');
+  if (offline && !wasVisible) {
+    const toggle = page.getByTestId('sf-toggle-parameters');
     await toggle.waitFor({ state: 'visible' });
     const expanded = await toggle.getAttribute('aria-expanded');
     if (expanded !== 'true') await press(toggle);
     await panel.waitFor({ state: 'visible' });
+  } else if (!offline) {
+    // Use the authored visible pane; the current Web shell has no such tools-rail test ID.
+    await panel.waitFor({ state: 'visible' });
   }
-  return { host, panelId, wasVisible, visibleAfter: await panel.isVisible(), actualDisclosure: !wasVisible };
+  return { host, panelId, wasVisible, visibleAfter: await panel.isVisible(),
+    actualDisclosure: offline && !wasVisible,
+    openMethod: offline ? 'sf-toggle-parameters' : 'waited for authored right-control-panel' };
+}
+async function ensureWebParameterDetails(page, row = null) {
+  if (offline) return null;
+  const panel = page.getByTestId('right-control-panel');
+  await panel.waitFor({ state: 'visible' });
+  const disclosures = panel.locator('details').filter({ hasText: '更多参数与图层' });
+  assert.equal(await disclosures.count(), 1, 'one authored Web 更多参数与图层 details disclosure');
+  const disclosure = disclosures.first();
+  const summary = disclosure.locator('summary').first();
+  const summaryText = await summary.innerText();
+  assert.ok(summaryText.includes('更多参数与图层'), 'use the actual authored Web summary');
+  const wasOpen = await disclosure.evaluate(el => el.open);
+  if (row && !row.parameterDisclosure) {
+    row.parameterDisclosure = { host: 'web', summary: summaryText.trim(),
+      originallyOpen: wasOpen, openedByAudit: !wasOpen, openAfter: wasOpen, openCount: 0 };
+  }
+  if (!wasOpen) {
+    await press(summary);
+    assert.equal(await disclosure.evaluate(el => el.open), true, 'actual Web parameter details are open');
+    if (row?.parameterDisclosure) {
+      row.parameterDisclosure.openAfter = true;
+      row.parameterDisclosure.openCount += 1;
+    }
+  }
+  return disclosure;
 }
 async function captureCaseDiagnostics(page, phase) {
   return page.evaluate(({ canvasId, panelId, toggleId, phase }) => {
@@ -121,6 +151,7 @@ async function captureCaseDiagnostics(page, phase) {
       return { visible: s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0,
         rect: { x: r.x, y: r.y, width: r.width, height: r.height }, display: s.display, visibility: s.visibility };
     };
+    const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
     const parse = value => { try { return value ? JSON.parse(value) : null; } catch { return { parseError: true }; } };
     const canvas = document.querySelector('[data-testid="' + canvasId + '"]');
     const panel = document.querySelector('[data-testid="' + panelId + '"]');
@@ -134,22 +165,56 @@ async function captureCaseDiagnostics(page, phase) {
     }));
     const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"]')).map(el => ({
       id: el.id || '', checked: el.checked, labels: el.labels ? Array.from(el.labels).map(l => l.innerText).join(' | ') : '',
-      wrappedLabel: el.closest('label')?.innerText || '', parentText: el.parentElement?.innerText || '', ...visible(el)
+      wrappedLabel: el.closest('label')?.innerText || '', parentText: el.parentElement?.innerText || '',
+      ancestors: [el.parentElement, el.parentElement?.parentElement, el.parentElement?.parentElement?.parentElement]
+        .filter(Boolean).map(node => ({ tag: node.tagName, className: String(node.className || '').slice(0,160),
+          testId: node.getAttribute('data-testid'), text: normalize(node.innerText).slice(0,240),
+          checkboxCount: node.querySelectorAll('input[type="checkbox"]').length, ...visible(node) })),
+      ...visible(el)
     }));
+    const details = Array.from(panel?.querySelectorAll('details') || []).map(el => ({
+      open: el.open, summary: normalize(el.querySelector('summary')?.innerText), ...visible(el),
+      scrollers: [el.parentElement, el.parentElement?.parentElement].filter(Boolean).map(node => ({
+        tag: node.tagName, testId: node.getAttribute('data-testid'), scrollTop: node.scrollTop,
+        scrollHeight: node.scrollHeight, clientHeight: node.clientHeight
+      }))
+    }));
+    const targetCaptions = ['充电初态（取消为放电；重置时间）', '二极管（取消为灯泡）'].flatMap(caption =>
+      Array.from(panel?.querySelectorAll('*') || []).filter(el => normalize(el.innerText) === caption).map(el => ({
+        caption, tag: el.tagName, className: String(el.className || '').slice(0,160), ...visible(el),
+        ancestors: [el.parentElement, el.parentElement?.parentElement, el.parentElement?.parentElement?.parentElement]
+          .filter(Boolean).map(node => ({ tag: node.tagName, className: String(node.className || '').slice(0,160),
+            text: normalize(node.innerText).slice(0,240), checkboxCount: node.querySelectorAll('input[type="checkbox"]').length }))
+      })));
     return { phase, href: location.href, viewport: { width: innerWidth, height: innerHeight },
       canvas: canvas ? { ...visible(canvas), b2Rendered: parse(canvas.dataset.b2Rendered), b2View: parse(canvas.dataset.b2View) } : null,
       parameterPanel: panel ? visible(panel) : { missing: true },
       disclosure: toggle ? { ...visible(toggle), expanded: toggle.getAttribute('aria-expanded'), text: toggle.innerText } : { missing: true },
-      directButtons, parameters, checkboxes, bodyText: (document.body.innerText || '').slice(0, 1800) };
+      directButtons, parameters, checkboxes, details, targetCaptions,
+      bodyText: (document.body.innerText || '').slice(0, 1800) };
   }, { canvasId, panelId: offline ? 'sf-parameter-panel' : 'right-control-panel',
     toggleId: offline ? 'sf-toggle-parameters' : 'btn-tools-parameter-panel', phase });
 }
 function inputFor(page, key) {
   return page.getByTestId(paramId(key));
 }
-async function readParam(page, key) {
+async function readParam(page, key, row = null) {
   const input = inputFor(page, key);
+  await input.waitFor({ state: 'attached' });
+  if (!offline && !(await input.isVisible())) await ensureWebParameterDetails(page, row);
+  if (!offline) await input.scrollIntoViewIfNeeded();
   await input.waitFor({ state: 'visible' });
+  const bounds = await input.boundingBox();
+  if (!offline) {
+    const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    assert.ok(bounds && bounds.width > 0 && bounds.height > 0 &&
+      bounds.y >= -1 && bounds.y + bounds.height <= viewport.height + 1,
+    'actual Web parameter ' + key + ' is scrolled into the visible viewport: ' + JSON.stringify({ bounds, viewport }));
+    if (row) {
+      row.parameterReadbacks ??= [];
+      row.parameterReadbacks.push({ key, bounds, viewport, scrolledIntoView: true });
+    }
+  }
   const value = Number(await input.inputValue());
   assert.ok(Number.isFinite(value), 'actual inspector value for ' + key + ' is finite');
   return value;
@@ -312,14 +377,94 @@ async function applyDirectEdit(page, specEdit, expectedBefore, offline, row) {
   const inspectorId = paramId(specEdit.key);
   await page.waitForFunction(({ id, value }) => Number(document.querySelector('[data-testid="' + id + '"]')?.value) === value,
     { id: inspectorId, value: specEdit.value });
-  const readback = await readParam(page, specEdit.key);
+  const readback = await readParam(page, specEdit.key, row);
   close(readback, specEdit.value, 'post-apply persistent inspector readback for ' + specEdit.key);
   const record = { ...placement, valueBefore: constraints.before, applied: specEdit.value, native, inspectorReadback: readback };
   row.edits.push(record);
   await screenshot(page, row, 'after-' + specEdit.key);
   return record;
 }
-async function discoverSwitch(page, marker = /二极管|diode/i) {
+async function discoverSwitch(page, marker = /二极管|diode/i, row = null) {
+  if (!offline) {
+    const caption = /充电初态/.test(marker.source)
+      ? '充电初态（取消为放电；重置时间）'
+      : '二极管（取消为灯泡）';
+    const panel = page.getByTestId('right-control-panel');
+    await panel.waitFor({ state: 'visible' });
+    const captionText = page.getByText(caption, { exact: true }).first();
+    await captionText.waitFor({ state: 'visible' });
+    await captionText.scrollIntoViewIfNeeded();
+    const locateAssociation = () => page.evaluate(({ caption }) => {
+      const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
+      const visible = el => {
+        const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+        return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0;
+      };
+      const panel = document.querySelector('[data-testid="right-control-panel"]');
+      if (!panel) return { panelMissing: true, captionNodes: 0, candidates: [] };
+      const captionNodes = Array.from(panel.querySelectorAll('*')).filter(el =>
+        normalize(el.innerText) === caption && visible(el));
+      const allInputs = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+      const candidates = [];
+      for (const captionNode of captionNodes) {
+        let scope = captionNode;
+        while (scope && scope !== panel) {
+          const inputs = Array.from(scope.querySelectorAll('input[type="checkbox"]'));
+          if (inputs.length === 1) {
+            const input = inputs[0];
+            const cr = captionNode.getBoundingClientRect(), ir = input.getBoundingClientRect(), fr = scope.getBoundingClientRect();
+            candidates.push({
+              index: allInputs.indexOf(input), type: input.type, checked: input.checked,
+              caption, captionTag: captionNode.tagName,
+              captionRect: { x: cr.x, y: cr.y, width: cr.width, height: cr.height },
+              inputRect: { x: ir.x, y: ir.y, width: ir.width, height: ir.height },
+              fieldRect: { x: fr.x, y: fr.y, width: fr.width, height: fr.height },
+              fieldTag: scope.tagName, fieldClass: String(scope.className || '').slice(0,160),
+              fieldText: normalize(scope.innerText).slice(0,240),
+              fieldCheckboxCount: inputs.length, captionVisible: visible(captionNode), inputVisible: visible(input)
+            });
+            break;
+          }
+          scope = scope.parentElement;
+        }
+      }
+      const unique = new Map();
+      for (const candidate of candidates) if (candidate.index >= 0 && !unique.has(candidate.index)) unique.set(candidate.index, candidate);
+      return { panelMissing: false, captionNodes: captionNodes.length, candidates: Array.from(unique.values()) };
+    }, { caption });
+    let association = await locateAssociation();
+    assert.equal(association.panelMissing, false, 'visible actual Web parameter pane exists');
+    assert.ok(association.captionNodes > 0, 'exact rendered switch caption exists: ' + caption);
+    assert.equal(association.candidates.length, 1,
+      'exact switch caption maps through its smallest single-checkbox field row to one native checkbox: ' + JSON.stringify(association));
+    let match = association.candidates[0];
+    assert.equal(match.type, 'checkbox', 'switch field uses a native checkbox');
+    assert.ok(match.inputVisible && match.captionVisible, 'exact caption and associated native checkbox are rendered');
+    const inputs = page.locator('input[type="checkbox"]');
+    const locator = inputs.nth(match.index);
+    await locator.scrollIntoViewIfNeeded();
+    const bounds = await locator.boundingBox();
+    const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+    assert.ok(await locator.isVisible() && bounds && bounds.width > 0 && bounds.height > 0 &&
+      bounds.y >= -1 && bounds.y + bounds.height <= viewport.height + 1,
+    'actual native switch is scrolled into the visible viewport: ' + JSON.stringify({ caption, bounds, viewport }));
+    association = await locateAssociation();
+    assert.equal(association.candidates.length, 1, 'the same exact switch row remains unique after real scroll');
+    match = association.candidates[0];
+    assert.equal(match.index, Number(await locator.evaluate(el =>
+      Array.from(document.querySelectorAll('input[type="checkbox"]')).indexOf(el))),
+    'associated switch locator remains the same native input after scrolling');
+    assert.ok(Math.abs((match.captionRect.y + match.captionRect.height / 2) -
+      (match.inputRect.y + match.inputRect.height / 2)) <= 48,
+    'exact caption and checkbox share the same rendered control row');
+    if (row) {
+      row.switchAssociations ??= [];
+      row.switchAssociations.push({ caption, ...match, viewport,
+        associatedBy: 'smallest parameter-pane descendant containing exact caption and exactly one native checkbox' });
+    }
+    return { locator, label: captionText, labelVisible: true, inputVisible: true,
+      nativeType: match.type, current: Boolean(match.checked), description: caption, bounds, association: match };
+  }
   const inputs = page.locator('input[type="checkbox"]');
   const count = await inputs.count();
   const matches = [];
@@ -362,7 +507,7 @@ async function setSwitch(page, desired, record) {
     interaction: record.inputVisible ? 'Playwright check/uncheck of native visible checkbox' : 'click associated rendered label for native checkbox' };
 }
 async function run(spec) {
-  const row = { preset: spec.preset, topology: spec.topology, host, status: 'HOLD', phase: 'new-context', images: [], edits: [] };
+  const row = { preset: spec.preset, topology: spec.topology, host, status: 'HOLD', phase: 'new-context', images: [], edits: [], parameterReadbacks: [], switchAssociations: [] };
   const context = await browser.newContext({
     offline, hasTouch: true, locale: 'zh-CN', viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1, serviceWorkers: 'block'
@@ -405,7 +550,7 @@ async function run(spec) {
     row.phase = 'verify-stock-parameters';
     for (const [key, expected] of Object.entries(spec.params)) {
       if (key === 'switchClosed') continue;
-      close(await readParam(page, key), expected, 'exact stock parameter ' + key);
+      close(await readParam(page, key, row), expected, 'exact stock parameter ' + key);
     }
     let stock = fields((await frame()).state);
     assert.equal(stock.topology, spec.topology, 'true canvas state matches preset topology');
@@ -413,14 +558,14 @@ async function run(spec) {
     row.stockState = stock;
     if (spec.mode === 'rc-charge') {
       row.phase = 'verify-actual-rc-charge-switch';
-      const chargeSwitch = await discoverSwitch(page, /充电初态/i);
+      const chargeSwitch = await discoverSwitch(page, /充电初态/i, row);
       assert.equal(chargeSwitch.current, true, 'RC charging stock actually selects closed/charging initial mode');
       row.stockChargeSwitch = { label: chargeSwitch.description, bounds: chargeSwitch.bounds, nativeType: chargeSwitch.nativeType, checked: chargeSwitch.current };
     }
     await screenshot(page, row, 'stock');
     for (const item of spec.edits) {
       row.phase = 'read-stock-before-edit:' + item.key;
-      const before = await readParam(page, item.key);
+      const before = await readParam(page, item.key, row);
       close(before, item.key === 'r1' ? spec.params.r1 : item.key === 'capacitance' ? spec.params.capacitance : spec.params.sliderR,
         'selected stock value before direct edit');
       row.phase = 'direct-edit:' + item.key;
@@ -439,7 +584,7 @@ async function run(spec) {
     await screenshot(page, row, 'after-all-direct-edits');
     if (spec.mode === 'nonlinear-lamp') {
       row.phase = 'discover-actual-inspector-switch';
-      const toggle = await discoverSwitch(page, /二极管|diode/i);
+      const toggle = await discoverSwitch(page, /二极管|diode/i, row);
       assert.equal(toggle.current, false, 'nonlinear lamp stock selector begins in lamp state');
       row.switchBefore = { label: toggle.description, bounds: toggle.bounds, nativeType: toggle.nativeType, checked: toggle.current };
       row.switchTransitions = [];
@@ -477,7 +622,7 @@ async function run(spec) {
     await page.waitForFunction(({ id }) => JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.b2Rendered || 'null')?.t === 0,
       { id: canvasId });
     const reset = fields((await frame()).state);
-    for (const item of spec.edits) close(await readParam(page, item.key), item.value,
+    for (const item of spec.edits) close(await readParam(page, item.key, row), item.value,
       'reset retains exact object-local ' + item.key);
     row.phase = 'actual-dynamics';
     for (const item of spec.edits) assert.equal(await page.getByTestId('direct-scalar-' + item.group).isVisible(), true,
@@ -485,7 +630,7 @@ async function run(spec) {
     if (spec.mode === 'rc-charge') row.afterReset = assertRc(reset, p, 0, 'RC reset after dynamics preserves edited R1/C');
     else if (spec.mode === 'bridge-charge') row.afterReset = assertBridge(reset, p, 0, 'bridge reset after dynamics preserves edited C');
     else {
-      assert.equal((await discoverSwitch(page, /二极管|diode/i)).current, false, 'reset preserves final actual lamp selector choice');
+      assert.equal((await discoverSwitch(page, /二极管|diode/i, row)).current, false, 'reset preserves final actual lamp selector choice');
       row.afterReset = assertNonlinear(reset, p, 'lamp', 'nonlinear reset preserves Rp and lamp mode');
     }
     await screenshot(page, row, 'reset-with-edits-retained');
@@ -514,6 +659,21 @@ async function run(spec) {
       }
     } else if (row.inspectorDisclosure) {
       row.inspectorRestored = { originalVisible: true, restoredVisible: await page.getByTestId(row.inspectorDisclosure.panelId).isVisible().catch(() => false), actualDisclosureReversed: false };
+    }
+    if (!offline && row.parameterDisclosure?.openedByAudit) {
+      try {
+        const panel = page.getByTestId('right-control-panel');
+        const disclosure = panel.locator('details').filter({ hasText: '更多参数与图层' }).first();
+        if (await disclosure.count() && await disclosure.evaluate(el => el.open)) {
+          await press(disclosure.locator('summary').first());
+        }
+        const restoredClosed = await disclosure.evaluate(el => !el.open);
+        row.parameterDisclosure.restoredClosed = restoredClosed;
+        assert.equal(restoredClosed, true, 'audit restores authored details to its original collapsed state');
+      } catch (restoreError) {
+        row.parameterDisclosure.restoreError = String(restoreError.stack || restoreError);
+        row.status = 'HOLD';
+      }
     }
     await context.close();
   }

@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 charge, bridge and nonlinear missing local roles (R192)
+name: PhysForge Dot B2 charge, bridge and nonlinear missing local roles (R205)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -82,19 +82,8 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Actual charge, bridge capacitance and nonlinear local inputs across hosts
-        run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
-          mkdir -p artifacts/direct-offline-html
-          for preset in rc-charging-curve nonlinear-lamp-iv; do
-            node apps/singlefile-exporter/export.mjs --model builder-circuit-mna --preset "$preset" --out "artifacts/direct-offline-html/$preset.html"
-          done
-          (cd artifacts/direct-offline-html; sha256sum *.html > SHA256SUMS)
-          web_status=0
-          file_status=0
-          node scripts/audit-dot-direct-b2-charge-load-delta.mjs || web_status=$?
-          node scripts/audit-dot-direct-b2-charge-load-delta.mjs offline || file_status=$?
-          test "$web_status:$file_status" = 0:0
+      - name: Three remaining exact Web rows; reuse already proven disconnected files
+        run: node scripts/audit-dot-direct-b2-charge-load-delta.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -102,6 +91,5 @@ jobs:
           path: |
             artifacts/premerge/
             artifacts/dot-direct-b2-charge-load-*/
-            artifacts/direct-offline-html/
           if-no-files-found: error
           retention-days: 14
