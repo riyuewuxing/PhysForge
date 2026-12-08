@@ -1,4 +1,4 @@
-name: PhysForge Dot B3/W01 disconnected actual native camera (R336)
+name: PhysForge Dot B3/W01 disconnected actual native camera (R339)
 on:
   push:
     branches: ['cloud/v4-direct-dot-b3-w01-native-view']
@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 635f5a8dbb4771e23b62ce79679b8872078aea64
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = e03448356f9a6a127944a9e6d389a4d688c53c2e
       - name: Actual native file-only camera on two unchanged authored modes
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck

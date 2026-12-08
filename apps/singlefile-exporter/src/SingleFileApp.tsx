@@ -551,7 +551,7 @@ export const SingleFileApp: React.FC = () => {
       const model=targetPlugin as unknown as RippleSlicePlugin,v=viewportRef.current,safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.rippleBoundsFit(v,safe)){const next=model.fitRippleViewport(v,safe);if(next)viewportRef.current=next;}
     }
-    if(waveSlice&&drawState!==null&&!directDragRef.current){
+    if(waveSlice&&drawState!==null&&!directDragRef.current&&!rollingManualView.current){
       const model=targetPlugin as unknown as WaveSlicePlugin,v=viewportRef.current,pp=pm as WaveCouplingParams,safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.waveBoundsFit(pp,v,safe)){const next=model.fitWaveViewport(pp,v,safe);if(next)viewportRef.current=next;}
     }
