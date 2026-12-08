@@ -303,8 +303,11 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
     };
     const bounds = b5DisplayBounds(params,state);
     const labels: CanvasLabel[] = [];
-    const axisFontPx = Math.round(12 * mark);
-    const tickFontPx = Math.round(10.5 * mark);
+    // Typography follows available classroom CSS pixels, not the capped
+    // physical marker/line scale. Preserve the reference and compact layout.
+    const textScale = Math.max(mark, Math.min(viewport.width / 1024, viewport.height / 571));
+    const axisFontPx = Math.round(12 * textScale);
+    const tickFontPx = Math.round(10.5 * textScale);
     const axisFont = `600 ${axisFontPx}px system-ui, -apple-system, sans-serif`;
     const tickFont = `500 ${tickFontPx}px ui-monospace, SFMono-Regular, Menlo, monospace`;
     const inkColor = paper ? '#1e293b' : '#e2e8f0';
@@ -383,7 +386,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
         labels.push({
           id: `tick-x-${gx.toFixed(3)}`,
           x: pt.sx,
-          y: pt.sy + 12 * mark,
+          y: pt.sy + 12 * textScale,
           text: fmtTick(gx),
           color: mutedColor,
           font: tickFont
@@ -399,7 +402,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
         ctx.stroke();
         labels.push({
           id: `tick-y-${gy.toFixed(3)}`,
-          x: pt.sx - 16 * mark,
+          x: pt.sx - 16 * textScale,
           y: pt.sy,
           text: fmtTick(gy),
           color: mutedColor,
@@ -411,8 +414,8 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
       labels.push(
         {
           id: 'axis-x-title',
-          x: right.sx - 18 * mark,
-          y: right.sy - 14 * mark,
+          x: right.sx - 18 * textScale,
+          y: right.sy - 14 * textScale,
           text: xl,
           color: inkColor,
           font: axisFont,
@@ -420,8 +423,8 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
         },
         {
           id: 'axis-y-title',
-          x: top.sx + 28 * mark,
-          y: top.sy + 12 * mark,
+          x: top.sx + 28 * textScale,
+          y: top.sy + 12 * textScale,
           text: params.template==='kepler-2d'?yl:yl+' · 独立刻度',
           color: inkColor,
           font: axisFont,
@@ -475,7 +478,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
         labels.push({
           id: 'kepler-center-label',
           x: origin.x,
-          y: origin.y + coreR + 13 * mark,
+          y: origin.y + coreR + 13 * textScale,
           text: `中心体 (R=${KEPLER_CORE_RADIUS}m)`,
           color: paper ? '#92400e' : '#fcd34d',
           font: tickFont,
@@ -507,8 +510,8 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
           : `x=${state.x.toFixed(2)}, v=${state.vx.toFixed(2)}`;
     labels.push({
       id: 'phase-point-readout',
-      x: cur.sx + pointR + 48 * mark,
-      y: cur.sy - pointR - 10 * mark,
+      x: cur.sx + pointR + 48 * textScale,
+      y: cur.sy - pointR - 10 * textScale,
       text: stateTag,
       color: paper ? '#9d174d' : '#f9a8d4',
       font: tickFont,
@@ -516,6 +519,18 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
     });
     ctx.restore();
 
+    // The shared resolver defaults to a fixed 22px box. At large sizes
+    // reserve actual measured ink in the same collision-placement pass.
+    if (textScale > 1) {
+      ctx.save();
+      for (const label of labels) {
+        ctx.font = label.font ?? axisFont;
+        ctx.textBaseline = 'middle';
+        const ink = ctx.measureText(label.text);
+        label.height = Math.max(22, 2 * Math.max(ink.actualBoundingBoxAscent, ink.actualBoundingBoxDescent) + 8 * textScale);
+      }
+      ctx.restore();
+    }
     resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, viewport.hostLabelObstacles ?? []);
   }
 }),{b5DisplayBounds,b5ChartBounds,b5ChartOrdinateScale,fitB5Viewport,b5BoundsFit});
