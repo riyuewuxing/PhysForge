@@ -184,8 +184,14 @@ const editDirectScalar = async (page, host, groupId, key) => {
   const max = Number(await input.getAttribute('max'));
   const stepRaw = await input.getAttribute('step');
   const step = stepRaw && stepRaw !== 'any' ? Number(stepRaw) : 0.1;
-  let target = original + step;
-  if (target > max + 1e-9) target = original - step;
+  const stepBase = Number.isFinite(min) ? min : 0;
+  const stepIndex = (original - stepBase) / step;
+  const candidates = [...new Set([
+    stepBase + Math.floor(stepIndex) * step,
+    stepBase + Math.ceil(stepIndex) * step
+  ])].filter(value => Number.isFinite(value) && value >= min - 1e-9 && value <= max + 1e-9 && Math.abs(value - original) > 1e-9)
+    .sort((a, b) => Math.abs(a - original) - Math.abs(b - original));
+  const target = candidates[0];
   assert.ok(Number.isFinite(target) && target >= min - 1e-9 && target <= max + 1e-9 && Math.abs(target - original) > 1e-12,
     `No valid adjacent direct-scalar value available for ${key}`);
   await input.fill(String(Number(target.toFixed(9))));
@@ -321,7 +327,9 @@ const openPage = async (host, row) => {
   }
   const layerId = row.model === 'x01' ? 'tape' : 'main';
   const layerTestId = host === 'web' ? `${row.model}-layer-${layerId}` : `sf-layer-${layerId}`;
-  const layer = page.getByTestId(layerTestId);
+  const layer = host === 'web' && row.model === 'x02'
+    ? page.getByRole('checkbox', { name: /MNA 误差曲线/ })
+    : page.getByTestId(layerTestId);
   if (await layer.count()) {
     if (!(await layer.isChecked())) await layer.check();
   } else if (host === 'offline' && row.model === 'x01') {
