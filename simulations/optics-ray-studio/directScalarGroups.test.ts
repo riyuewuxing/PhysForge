@@ -27,6 +27,9 @@ describe('optics-ray-studio direct-input classification', () => {
       'thin-lens-imaging': [],
     };
 
+    const mediumLayer = opticsRayStudioPlugin.layers.find(layer => layer.id === 'medium');
+    expect(mediumLayer?.defaultVisible).toBe(true);
+
     for (const [sceneMode, keys] of Object.entries(expected) as Array<[OpticsParams['sceneMode'], string[]]>) {
       const groups = opticsRayStudioPlugin.getDirectScalarGroups?.({
         ...baseParams,
