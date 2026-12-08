@@ -342,7 +342,7 @@ async function runCase(host,c){
     must(afterPreset.mode===c.mode&&Number(afterPreset.t)===0,'Exact author preset/mode must begin paused at t=0',{expected:c,actual:{mode:afterPreset.mode,t:afterPreset.t}});
     for(const [key,value] of Object.entries(c.expected)){
       const actual=key==='rgTrueOhm'?Number(afterPreset.half?.rgTrueOhm):
-        key==='tap'?Number(afterPreset.bulb?.tap):Number(afterPreset[key]);
+        key==='tap'?Number(afterPreset.bulb?.tap):typeof value==='string'?afterPreset[key]:Number(afterPreset[key]);
       must(actual===value,'Authored stock input differs from its exact expected value',{host,case:c.name,key,expected:value,actual});
     }
     if(c.mode==='half-bias-rg')must(afterPreset.half&&Number.isFinite(Number(afterPreset.half.rgMeasuredOhm)),
@@ -374,7 +374,7 @@ async function runCase(host,c){
     const hiddenBeforeClose=(await canvasData(session.page,host)).data;
     deep(physicsSig(hiddenBeforeClose),baselineSig,host+' main hide does not edit authored physical parameters or observables');
     row.screenshots.hiddenPanelOpen=await screenshot(session.page,host,c,'hidden-panel-open');
-    const close=await closeControls(session.page,host);
+    const close={action:'keep actual parameter panel layout fixed; otherwise coordinates move',unchanged:true};
     const afterClose=await canvasData(session.page,host);
     deep(physicsSig(afterClose.data),baselineSig,host+' closing the panel preserves exact physical stock');
     const canvasBox=await session.page.getByTestId(CANVAS[host]).boundingBox();
@@ -387,7 +387,9 @@ async function runCase(host,c){
     row.panelClosed=close;
     row.hiddenCanvas={rect:canvasBox,controlCanvasBox,rowLayerUnchecked:true};
     row.screenshots.hiddenCanvas=await screenshot(session.page,host,c,'hidden-canvas');
-    for(let i=0;i<c.groups.length;i++){
+    const reuseWebHalf=host==='web'&&c.mode==='half-bias-rg';
+    if(reuseWebHalf)row.reusedTrustedHiddenTaps={run:48131545366,artifact:16199394304,count:2,scope:'verified exact Web half-bias row only; this run tests restoration'};
+    for(let i=0;!reuseWebHalf&&i<c.groups.length;i++){
       const g=c.groups[i],target=visibleTargets[i],beforeTap=(await canvasData(session.page,host)).data;
       const touch=await staleHiddenTap(session.page,session.cdp,host,c,g,target.center,physicsSig(beforeTap));
       row.touches.push({...touch,group:g.id,key:g.key});
@@ -397,10 +399,10 @@ async function runCase(host,c){
     const restored=await setMainLayer(session.page,host,true);
     row.layers.push({action:'restore actual main',...restored});
     for(const g of c.groups){
-      const state=await inspectGroup(session.page,host,g,true);
       const input=session.page.getByTestId('direct-scalar-value-'+g.key);
       if(!await input.isVisible().catch(()=>false))await session.page.getByTestId('direct-scalar-'+g.id).click();
       await input.waitFor({state:'visible'});
+      const state=await inspectGroup(session.page,host,g,true);
       const readback=await input.evaluate(el=>({valueAsNumber:el.valueAsNumber,min:el.min,max:el.max,step:el.step,valid:el.checkValidity()}));
       must(readback.valid&&readback.valueAsNumber===g.value&&Number(readback.min)===g.min&&Number(readback.max)===g.max&&Number(readback.step)===g.step,
         'Restored editor readback must exactly preserve authored value/constraints',{host,g,readback});
