@@ -423,9 +423,19 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     }
     if(compact){
       const mid=viewport.width/2;
-      compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65);
-      compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51);
-      if(!state.syntheticTapeOnly)compactText('summary-intercept',heavyLesson?'a=F/(M+F/g) · OLS 斜率≠1/M':lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
+      const intercept=heavyLesson?'a=F/(M+F/g) · OLS 斜率≠1/M':lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N';
+      ctx.save();ctx.font='11px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      const ink=ctx.measureText(intercept),parts=intercept.split(' · ');
+      const wrapIntercept=!state.syntheticTapeOnly&&parts.length>1&&
+        ink.actualBoundingBoxLeft+ink.actualBoundingBoxRight>viewport.width-8;
+      ctx.restore();
+      const extra=wrapIntercept?14*(parts.length-1):0;
+      compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65-extra);
+      compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51-extra);
+      if(!state.syntheticTapeOnly){
+        if(wrapIntercept)parts.forEach((part,i)=>compactText(i?'summary-intercept-continued-'+i:'summary-intercept',part,mid,tapeTop-37-extra+14*i));
+        else compactText('summary-intercept',intercept,mid,tapeTop-37);
+      }
       if(compactGraph){
         const yAxis=toScreen(-1.75,.52);
         compactText('axis-y','a / (m/s²)',yAxis.x,yAxis.y-10,ink,10,'left');
