@@ -155,7 +155,8 @@ async function run() {
     near('authored stock L', stock.inductanceH, 0.25, 1e-12);
     near('authored stock C', stock.capacitanceF, 0.1, 1e-12);
     near('authored stock R', stock.resistanceR, 0.8, 1e-12);
-    near('authored stock initial charge', stock.initialChargeC, 0, 1e-12);
+    // This stock omits initialChargeC: the dormant schema default is 0.5 C, but driven mode constructs a zero-charge state.
+    near('authored stock dormant charge setting', stock.initialChargeC, 0.5, 1e-12);
     near('authored stock source amplitude', stock.driveVoltAmpUm, 10, 1e-12);
     near('authored stock drive angular frequency', stock.driveOmega, 4, 1e-12);
 

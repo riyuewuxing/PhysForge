@@ -203,7 +203,8 @@ export function stepEddyVortex(s:EddyVortexState,p:EddyVortexParams,dt:number):S
 export function computeObservables(s:EddyVortexState,p:EddyVortexParams):Record<string,number>{
   if(p.mode==='eddy-damping-compare'){
     const L=length(p),solidEnergySpecific=pendulumEnergy(s.solidTheta,s.solidOmega,L),slottedEnergySpecific=pendulumEnergy(s.slottedTheta,s.slottedOmega,L);
-    return {t:s.t,solidAngleDeg:radToDeg(s.solidTheta),slottedAngleDeg:radToDeg(s.slottedTheta),solidOmega:s.solidOmega,slottedOmega:s.slottedOmega,
+    // Carry the exact authored/editable damping inputs with this sampled comparison; they are not solved outputs.
+    return {t:s.t,solidDampingGamma:p.solidDampingGamma,slottedDampingGamma:p.slottedDampingGamma,initialAngleDeg:p.initialAngleDeg,solidAngleDeg:radToDeg(s.solidTheta),slottedAngleDeg:radToDeg(s.slottedTheta),solidOmega:s.solidOmega,slottedOmega:s.slottedOmega,
       solidEnergySpecific,slottedEnergySpecific,solidHeatSpecific:s.solidHeatSpecific,slottedHeatSpecific:s.slottedHeatSpecific,
       solidResidualSpecific:solidEnergySpecific+s.solidHeatSpecific-s.initialPendulumEnergySpecific,slottedResidualSpecific:slottedEnergySpecific+s.slottedHeatSpecific-s.initialPendulumEnergySpecific,
       solidDampingOverlap:dampingOverlap(s.solidTheta),slottedDampingOverlap:dampingOverlap(s.slottedTheta)};
