@@ -198,6 +198,11 @@ async function nativeDrag(run, kind, from, to, prefix) {
     await cdp.detach();
   }
   const trace = await run.page.evaluate(() => window.__dotE01PointerTrace || []);
+  const row = report.rows[run.rowKey];
+  if (row) {
+    row.pointerTraces = row.pointerTraces || [];
+    row.pointerTraces.push({ label: prefix, createdAt: new Date().toISOString(), events: trace });
+  }
   const downs = trace.filter(item => item.type === 'pointerdown');
   const ups = trace.filter(item => item.type === 'pointerup');
   const moves = trace.filter(item => item.type === 'pointermove');
@@ -225,6 +230,10 @@ async function editViaVector(run, kind) {
   const start = worldToPage(startWorld, view, box);
   const end = worldToPage(endWorld, view, box);
   const initialPixelWitness = await greenArrowWitness(run, { x: before.vx, y: before.vy }, 'before-' + kind);
+  report.rows[run.rowKey].vectorInput = {
+    before, view, canvasBox: box, startWorld, endWorld, startPage: start, endPage: end,
+    inverseSeconds: 0.18, targetV0, startedAt: new Date().toISOString()
+  };
   const trace = await nativeDrag(run, kind, start, end, run.variant + '/' + kind + '/vector-edit');
   await run.page.waitForFunction(({ canvasId, vx, vy }) => {
     const frame = JSON.parse(document.querySelector('[data-testid="' + canvasId + '"]')?.dataset.electroRendered || 'null');
@@ -232,6 +241,7 @@ async function editViaVector(run, kind) {
   }, { canvasId: run.canvasId, vx: targetV0.x, vy: targetV0.y });
   await waitPaint(run.page);
   const after = await frameOf(run.page, run.canvasId);
+  report.rows[run.rowKey].vectorReadback = after;
   assert.equal(after.mode, 'uniform-three-point');
   assertNear(after.t, 0, 'direct v0 drag preserves initial time');
   assertNear(after.vx, targetV0.x, 'v0x recovered through 0.18 s endpoint inverse');
@@ -248,8 +258,10 @@ async function editViaVector(run, kind) {
     : { vx: 'param-slider-v0x', vy: 'param-slider-v0y' };
   const sliderX = run.page.getByTestId(selectors.vx);
   const sliderY = run.page.getByTestId(selectors.vy);
-  assert.equal(await sliderX.inputValue(), String(targetV0.x), 'v0x inspector slider synchronizes to vector drag');
-  assert.equal(await sliderY.inputValue(), String(targetV0.y), 'v0y inspector slider synchronizes to vector drag');
+  const sliderValues = { v0x: await sliderX.inputValue(), v0y: await sliderY.inputValue() };
+  report.rows[run.rowKey].sliderValues = sliderValues;
+  assert.equal(sliderValues.v0x, String(targetV0.x), 'v0x inspector slider synchronizes to vector drag');
+  assert.equal(sliderValues.v0y, String(targetV0.y), 'v0y inspector slider synchronizes to vector drag');
   const afterPixelWitness = await greenArrowWitness(run, targetV0, 'after-' + kind);
   await capture(run.page, run.variant + '-' + kind + '-e01-uniform-v0.png');
   await captureCanvas(run.page, run.canvasId, run.variant + '-' + kind + '-e01-uniform-v0-canvas.png');
@@ -277,6 +289,7 @@ async function checkNonzeroLocks(run, kind) {
     return frame && frame.t > 0.05;
   }, run.canvasId);
   const runningBefore = await frameOf(run.page, run.canvasId);
+  report.rows[run.rowKey].runningBefore = runningBefore;
   const view = await viewOf(run.page, run.canvasId);
   const box = await run.page.getByTestId(run.canvasId).boundingBox();
   assert.ok(view && box);
@@ -286,7 +299,9 @@ async function checkNonzeroLocks(run, kind) {
   const traceEnd = worldToPage(attemptedTip, view, box);
   const duringTrace = await nativeDrag(run, kind, traceStart, traceEnd, run.variant + '/' + kind + '/late-running-lock');
   const runningAfter = await frameOf(run.page, run.canvasId);
+  report.rows[run.rowKey].runningAfter = runningAfter;
   const runningContinuity = assertUniformKinematics(runningBefore, runningAfter, 'late running drag');
+  report.rows[run.rowKey].runningContinuity = runningContinuity;
   // Stop at a real nonzero state; sample twice to prove the clock actually paused.
   await play.click();
   await run.page.waitForTimeout(120);
@@ -303,6 +318,9 @@ async function checkNonzeroLocks(run, kind) {
   const pausedTrace = await nativeDrag(run, kind, oldPosition, newPosition, run.variant + '/' + kind + '/late-paused-lock');
   await waitPaint(run.page);
   const pausedAfter = await frameOf(run.page, run.canvasId);
+  report.rows[run.rowKey].pausedBefore = pausedBefore;
+  report.rows[run.rowKey].pausedStable = pausedStable;
+  report.rows[run.rowKey].pausedAfter = pausedAfter;
   for (const key of ['t', 'px', 'py', 'vx', 'vy']) assertNear(pausedAfter[key], pausedStable[key], 'late paused input cannot mutate physical state.' + key, 1e-10);
   const reset = run.offline ? run.page.getByRole('button', { name: '复位', exact: true }).first()
     : run.page.getByTestId('btn-reset').first();
@@ -351,7 +369,9 @@ async function openRun(browser, site, variant, kind, singlefile) {
     const frame = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.electroRendered || 'null');
     return frame && frame.t === 0 && frame.mode === 'uniform-three-point';
   }, canvasId);
-  const run = { page, context, site, variant, kind, offline, canvasId, singlefile };
+  const rowKey = variant + '-' + kind;
+  const run = { page, context, site, variant, kind, offline, canvasId, singlefile, rowKey };
+  report.rows[rowKey] = { status: 'RUNNING', variant, kind, preset, mode: 'uniform-three-point', startedAt: new Date().toISOString() };
   await installPointerTrace(run);
   return run;
 }
@@ -360,6 +380,8 @@ async function runOne(browser, site, variant, kind, singlefile) {
   try {
     await waitPaint(run.page);
     const before = await frameOf(run.page, run.canvasId);
+    report.rows[run.rowKey].initialFrame = before;
+    report.rows[run.rowKey].viewport = await viewOf(run.page, run.canvasId);
     assert.equal(before.mode, 'uniform-three-point');
     assertNear(before.t, 0, 'trisection initial frame time');
     assertNear(before.vx, 1.0, 'trisection initial vx0');
@@ -379,27 +401,40 @@ async function runOne(browser, site, variant, kind, singlefile) {
     const box = await run.page.getByTestId(run.canvasId).boundingBox();
     assert.ok(view && box && Number.isFinite(view.scale), 'native host viewport and canvas bounds');
     const baselineArrow = await greenArrowWitness(run, { x: before.vx, y: before.vy }, 'initial-' + variant + '-' + kind);
+    report.rows[run.rowKey].baselineArrow = baselineArrow;
     assert.ok(baselineArrow.shaftCssPx > 12, 'initial classroom v0 arrow has a measurable shaft, not a subpixel handle');
     await capture(run.page, variant + '-' + kind + '-e01-uniform-before.png');
     await captureCanvas(run.page, run.canvasId, variant + '-' + kind + '-e01-uniform-before-canvas.png');
     const layerOff = await setParticleLayer(run, false);
     const hiddenArrow = await greenArrowWitness(run, { x: before.vx, y: before.vy }, 'particle-hidden-' + variant + '-' + kind, false);
+    report.rows[run.rowKey].hiddenArrow = hiddenArrow;
     assert.ok(hiddenArrow.pixels < Math.max(2, baselineArrow.pixels * 0.25),
       'real v0 shaft disappears when its required particle layer is hidden: ' + JSON.stringify({ baselineArrow, hiddenArrow }));
     const layerOn = await setParticleLayer(run, true);
     const restoredArrow = await greenArrowWitness(run, { x: before.vx, y: before.vy }, 'particle-restored-' + variant + '-' + kind);
+    report.rows[run.rowKey].restoredArrow = restoredArrow;
     assert.ok(restoredArrow.pixels >= 4, 'particle layer restores actual painted v0 arrow');
 
     const edit = await editViaVector(run, kind);
+    report.rows[run.rowKey].vectorEdit = edit;
     const restrictions = await checkNonzeroLocks(run, kind);
-    report.rows[variant + '-' + kind] = {
-      preset, mode: 'uniform-three-point',
+    report.rows[run.rowKey].physicalPhaseLocks = restrictions;
+    Object.assign(report.rows[run.rowKey], {
+      status: 'PASS',
       input: 'native ' + kind + ' PointerEvents on canvas; handle initial-velocity; not inspector edit',
       layer: { off: layerOff, hiddenPixels: hiddenArrow, on: layerOn, restoredPixels: restoredArrow },
-      vectorEdit: edit,
-      physicalPhaseLocks: restrictions
-    };
+      finishedAt: new Date().toISOString()
+    });
     return { final: restrictions.resetFrame };
+  } catch (error) {
+    const row = report.rows[run.rowKey] || (report.rows[run.rowKey] = {});
+    row.status = 'FAIL';
+    row.error = String(error.stack || error);
+    row.failedAt = new Date().toISOString();
+    try { row.lastFrame = await frameOf(run.page, run.canvasId); } catch {}
+    try { row.lastViewport = await viewOf(run.page, run.canvasId); } catch {}
+    try { row.pointerEvents = await run.page.evaluate(() => window.__dotE01PointerTrace || []); } catch {}
+    throw error;
   } finally {
     await run.context.close();
   }
