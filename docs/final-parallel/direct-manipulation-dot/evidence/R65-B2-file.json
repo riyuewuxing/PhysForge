@@ -1,0 +1,141 @@
+{
+  "source": "4b2bfd09d28ebf1ed24aa693689d2629eb287ccd",
+  "model": "builder-circuit-mna",
+  "preset": "closed-circuit-max-power",
+  "transport": "disconnected file://",
+  "status": "PASS_SCOPED",
+  "images": [
+    {
+      "file": "offline-source-two-way-physical.png",
+      "sha256": "436c2b5f9c039782a7ff1038035b929ec928e92bbbfca7ef70787f02183287d7",
+      "bytes": 146330
+    }
+  ],
+  "errors": [],
+  "checks": [
+    {
+      "inputs": {
+        "e": 12,
+        "r": 2,
+        "load": 2
+      },
+      "state": {
+        "t": 0,
+        "topology": "closed-power",
+        "totalCurrent": 3,
+        "terminalVoltage": 6,
+        "outputPower": 18,
+        "efficiency": 0.5,
+        "branchCurrent1": 3,
+        "branchCurrent2": 0,
+        "capVoltage": 0,
+        "capCurrent": 0,
+        "capCharge": 0,
+        "capacitorEnergy": 0,
+        "solutionDefined": 1,
+        "sourceTerminalVoltage": 6,
+        "sourceCurrent": 3
+      },
+      "independent": {
+        "i": 3,
+        "u": 6,
+        "p": 18,
+        "eta": 0.5
+      }
+    },
+    {
+      "inputs": {
+        "e": 14,
+        "r": 2,
+        "load": 2
+      },
+      "state": {
+        "t": 0,
+        "topology": "closed-power",
+        "totalCurrent": 3.5,
+        "terminalVoltage": 7,
+        "outputPower": 24.5,
+        "efficiency": 0.5,
+        "branchCurrent1": 3.5,
+        "branchCurrent2": 0,
+        "capVoltage": 0,
+        "capCurrent": 0,
+        "capCharge": 0,
+        "capacitorEnergy": 0,
+        "solutionDefined": 1,
+        "sourceTerminalVoltage": 7,
+        "sourceCurrent": 3.5
+      },
+      "independent": {
+        "i": 3.5,
+        "u": 7,
+        "p": 24.5,
+        "eta": 0.5
+      }
+    },
+    {
+      "inputs": {
+        "e": 14,
+        "r": 3,
+        "load": 2
+      },
+      "state": {
+        "t": 0,
+        "topology": "closed-power",
+        "totalCurrent": 2.8,
+        "terminalVoltage": 5.6,
+        "outputPower": 15.679999999999998,
+        "efficiency": 0.39999999999999997,
+        "branchCurrent1": 2.8,
+        "branchCurrent2": 0,
+        "capVoltage": 0,
+        "capCurrent": 0,
+        "capCharge": 0,
+        "capacitorEnergy": 0,
+        "solutionDefined": 1,
+        "sourceTerminalVoltage": 5.6,
+        "sourceCurrent": 2.8
+      },
+      "independent": {
+        "i": 2.8,
+        "u": 5.6,
+        "p": 15.679999999999998,
+        "eta": 0.4
+      }
+    },
+    {
+      "inputs": {
+        "e": 13,
+        "r": 3,
+        "load": 2
+      },
+      "state": {
+        "t": 0,
+        "topology": "closed-power",
+        "totalCurrent": 2.5999999999999996,
+        "terminalVoltage": 5.2,
+        "outputPower": 13.519999999999998,
+        "efficiency": 0.39999999999999997,
+        "branchCurrent1": 2.5999999999999996,
+        "branchCurrent2": 0,
+        "capVoltage": 0,
+        "capCurrent": 0,
+        "capCharge": 0,
+        "capacitorEnergy": 0,
+        "solutionDefined": 1,
+        "sourceTerminalVoltage": 5.2,
+        "sourceCurrent": 2.5999999999999996
+      },
+      "independent": {
+        "i": 2.6,
+        "u": 5.2,
+        "p": 13.520000000000001,
+        "eta": 0.4
+      }
+    }
+  ],
+  "offlineFile": {
+    "bytes": 2200752,
+    "sha256": "f23582cbaea5f0a914523467ff279479ce29b07670b58d4f09db9ae4e25502e7"
+  }
+}

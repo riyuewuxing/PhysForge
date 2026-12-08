@@ -42,7 +42,7 @@ builder-mechanics-lab	ideal-spring-oscillator	scenario,restitution,massRatio,gra
 builder-circuit-mna	divider-lamp-measurement	topology,emf,internalR,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 builder-circuit-mna	rc-charging-curve	topology,emf,internalR,r1,capacitance,switchClosed	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 builder-circuit-mna	rc-discharging-curve	topology,r1,capacitance,switchClosed	capacitor	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-builder-circuit-mna	closed-circuit-max-power	topology,emf,internalR,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	PARTIAL_INPUT	48012310701	Input parity and web loaded circuit
+builder-circuit-mna	closed-circuit-max-power	topology,emf,internalR,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012310701,48029845340	Prior web loaded circuit retained; offline native voltage/internal-R control, two-way inspector and independent I/U/P/efficiency at t=0
 builder-circuit-mna	bridge-capacitor-polarity	topology,emf,internalR,r1,r2,sliderR,capacitance	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 builder-circuit-mna	nonlinear-diode-iv	topology,emf,internalR,sliderR,switchClosed	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 builder-circuit-mna	closed-power-short-circuit	topology,emf,internalR,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
