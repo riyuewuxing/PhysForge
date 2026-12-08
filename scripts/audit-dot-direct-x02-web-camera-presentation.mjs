@@ -401,7 +401,7 @@ async function main(){
     }
     must(second&&Math.hypot(second.clientX-pinch.start[1].x,second.clientY-pinch.start[1].y)<3,'Second distinct trusted DOM pointer matches second CDP contact',downs0);
     const ids=[first.pointerId,second.pointerId],contactIds=pinch.start.map(p=>p.id);
-    const captures=await waitCaptured(page,ids);
+    let captures=null;
     report.nativeContactToDom=contactIds.map((contactId,i)=>({contactId,pointerId:ids[i]}));
     const startPairAfterCapture=await read(page);assertPhysicsUnchanged(pinchBefore,startPairAfterCapture,'Touch pinch start');
     const centerLocal={x:pinch.center.x-pinchBefore.rect.x,y:pinch.center.y-pinchBefore.rect.y};
@@ -412,6 +412,16 @@ async function main(){
       const points=pinch.end.map((p,j)=>({id:contactIds[j],x:Math.round(pinch.start[j].x+(p.x-pinch.start[j].x)*f),
         y:Math.round(pinch.start[j].y+(p.y-pinch.start[j].y)*f)}));
       await dispatchTouch(cdp,'touchMove',points);await page.waitForTimeout(45);
+      if(i===1){
+        report.pendingPinch={nativeContactToDom:report.nativeContactToDom,points,observedDOM:(await trace(page)).pointer.filter(e=>e.pointerType==='touch')};
+        captures=await waitCaptured(page,ids).catch(async error=>{
+          report.pendingPinch.captureError=String(error?.stack||error);
+          report.pendingPinch.observedDOM=(await trace(page)).pointer.filter(e=>e.pointerType==='touch');
+          report.pendingPinch.liveCapture=await page.getByTestId(CANVAS).evaluate((el,ids)=>ids.map(id=>({id,captured:el.hasPointerCapture(id)})),ids);
+          await capture(page,'x02-web-pinch-capture-hold');
+          throw error;
+        });
+      }
     }
     await page.waitForFunction(({x,y})=>{
       const c=document.querySelector('[data-testid="simulation-canvas"]');let d=null;
