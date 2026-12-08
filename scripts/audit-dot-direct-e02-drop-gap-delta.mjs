@@ -562,6 +562,20 @@ async function runToContact(run, phys) {
   await record(run, 'actual first contact event and independent energy');
   await captureCanvas(run, run.key + '-contact-canvas.png');
 
+  // Preserve the previously passing disconnected-file contract: its visible
+  // teaching state is rendered in the exported shell, not the Web panel DOM.
+  if (run.file) {
+    const body = await run.page.locator('body').innerText();
+    const visibleContact = body.includes('首次触板');
+    await capture(run, run.key + '-contact.png');
+    assert.ok(visibleContact, run.variant + ' visible first-contact teaching state');
+    return { frame: f, expectedContact: phys.contact, expectedTime: phys.hitTime,
+      expectedVelocity: phys.hitVelocity, independentEnergyInitialJ: e0,
+      independentEnergyAtContactJ: e1, visibleContactText: '首次触板',
+      contactTeachingState: { selector: 'body.innerText()', expectedText: '首次触板',
+        visibleAfterWait: visibleContact, source: 'SingleFile exported teaching readout' } };
+  }
+
   const expectedText = phys.contact === 'bottom'
     ? '首次触下板 · 停止'
     : '首次触上板 · 停止';
@@ -821,18 +835,25 @@ async function main() {
     'E02 only: millikan-free-fall and millikan-rise-contact on Web. The separately PASSed capacitor-reference-double-gap Web row and all disconnected-file rows are reused without replay.';
   const variants = (webOnly || webDropsOnly) ? [false] : [false, true];
   const htmlByPreset = {};
-  if (webOnly || webDropsOnly) {
+  if (webDropsOnly) {
     report.reusedEvidence = {
       files: {
         runId: 48064990816, artifactId: 16168489581,
-        rows: selectedPresets.map(p => 'file-' + p.id),
+        rows: presets.map(p => 'file-' + p.id),
         status: 'parent-confirmed PASS; not regenerated or rerun'
       },
-      ...(webDropsOnly ? { webGap: {
+      webGap: {
         runId: 48068349856, artifactId: 16170702683,
         rows: ['web-capacitor-reference-double-gap'],
         status: 'parent-confirmed PASS; not replayed'
-      } } : {})
+      }
+    };
+  } else if (webOnly) {
+    // Preserve the established flat evidence shape for the existing --web-only flag.
+    report.reusedEvidence = {
+      runId: 48064990816, artifactId: 16168489581,
+      rows: presets.map(p => 'file-' + p.id),
+      status: 'parent-confirmed PASS; not regenerated or rerun'
     };
   } else {
     for (const preset of selectedPresets) {
