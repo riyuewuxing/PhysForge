@@ -96,7 +96,7 @@ function startDistServer(distDir) {
 
 const x01Cases = [
   { preset: 'af-over-compensated-a-intercept', scenario: 'over-compensated' },
-  { preset: 'af-heavy-hanger-bend', scenario: 'heavy-hanger' },
+  { preset: 'af-heavy-hanger-bend', scenario: 'heavy-hanger-bend' },
   { preset: 'af-ideal-compensated-origin', scenario: 'ideal-compensated' }
 ];
 const x02Cases = [
@@ -298,7 +298,8 @@ const openPage = async (host, row) => {
         const screenshotEvidence = await screenshot(page, host, row);
         const diagnostic = await pageDiagnostics(page);
         const events = report.errors.filter(item => item.host === host && item.preset === row.preset);
-        throw new Error(`ENTRYPOINT_NOT_RENDERED: ${error.message}; diagnostics=${JSON.stringify(diagnostic)}; events=${JSON.stringify(events)}; screenshot=${screenshotEvidence.sha256}`);
+        const failureKind = diagnostic.appShell ? 'MODEL_SELECTION_MISMATCH' : 'ENTRYPOINT_NOT_RENDERED';
+        throw new Error(`${failureKind}: ${error.message}; diagnostics=${JSON.stringify(diagnostic)}; events=${JSON.stringify(events)}; screenshot=${screenshotEvidence.sha256}`);
       }
       await page.getByTestId('preset-select').selectOption(row.preset);
     } else {
@@ -311,7 +312,8 @@ const openPage = async (host, row) => {
       const screenshotEvidence = await screenshot(page, host, row);
       const diagnostic = await pageDiagnostics(page);
       const events = report.errors.filter(item => item.host === host && item.preset === row.preset);
-      throw new Error(`ENTRYPOINT_NOT_RENDERED: ${error.message}; diagnostics=${JSON.stringify(diagnostic)}; events=${JSON.stringify(events)}; screenshot=${screenshotEvidence.sha256}`);
+      const failureKind = diagnostic.canvasCount === 0 ? 'ENTRYPOINT_NOT_RENDERED' : 'RENDERED_DATA_MISMATCH';
+      throw new Error(`${failureKind}: ${error.message}; diagnostics=${JSON.stringify(diagnostic)}; events=${JSON.stringify(events)}; screenshot=${screenshotEvidence.sha256}`);
     }
   } catch (error) {
     await context.close();
@@ -322,6 +324,10 @@ const openPage = async (host, row) => {
   const layer = page.getByTestId(layerTestId);
   if (await layer.count()) {
     if (!(await layer.isChecked())) await layer.check();
+  } else if (host === 'offline' && row.model === 'x01') {
+    const rendered = await parseCanvas(page, host, datasetKeys.x01);
+    assert.ok(Array.isArray(rendered.data.layers) && rendered.data.layers.includes(layerId),
+      `X01 standalone default layer ${layerId} must be visible when its UI exposes no layer checkbox`);
   } else {
     throw new Error(`Required visual layer checkbox ${layerTestId} is missing`);
   }
