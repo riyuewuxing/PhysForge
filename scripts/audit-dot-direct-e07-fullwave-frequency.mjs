@@ -274,6 +274,8 @@ try {
     assert.ok(close(atThreeQuarter.pInstW, loadExpected * loadExpected / 10, 1e-7));
     assert.ok(close(atThreeQuarter.uRmsV, rms, 1e-7));
     assert.ok(close(atThreeQuarter.pAvgW, avg, 1e-7));
+    assert.equal(await group.count(), 1,
+      'the native object-local group must remain mounted so hidden state is a real editability gate, not a missing selector');
     const locked = await group.isVisible().catch(() => false);
     assert.ok(!locked, 'object-local initial parameter group must be unavailable after physical time advances');
     await capture(page, 'fullwave-f05-source-negative-load-positive-phase.png');
