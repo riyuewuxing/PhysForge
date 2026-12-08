@@ -12,7 +12,7 @@ if (!['web', 'offline', 'both'].includes(runMode)) {
 }
 
 const MODEL = 'em-induction-double-rod';
-const BASE_SHA = '27d7d9b6ead4e56df473926c6e1c3aa3ff8eeb17';
+const BASE_SHA = '208e529af5b60e175a873f0fc2006c8d8c86cec4';
 const OUT = process.env.PF_E04_STOCK_AUDIT_OUT || 'artifacts/dot-direct-e04-stock-audit';
 const VIEWPORT = { width: 1440, height: 900 };
 const CANVAS = offline => offline ? 'sf-canvas' : 'simulation-canvas';
@@ -48,6 +48,7 @@ const report = {
   errors: [],
   crossHostComparisons: [],
   priorRunEvidence: { runId: 48035950932, artifactId: 16156581543, artifactZipSha256: '064abe4278ad7e5e62b6a2f20e045196bc8acdf2aac1a00d914f8ac5a8156f7f' },
+  priorNumericDiagnosticEvidence: { runId: 48038400610, artifactId: 16158175597, artifactZipSha256: '774f68ec3bc08ee001071836231cff42e257ea7fcc995d77c4d091080d5ba2ab', purpose: 'R97 actual rendered samples used to correct this audit oracle and integration endpoint; no product engine changes.' },
   diagnosticContract: 'Each attempted host/preset emits a row before assertions. On HOLD, preserve actual wall-clock and simulation timestamps, native input readbacks, expected/actual sampled states, independent integrals, and first failed expected-vs-actual gate. No oracle or tolerance is relaxed.',
   limitations: [
     'This audit covers only single-rod capacitor and battery-drive classroom presets; it is not full model acceptance.',
