@@ -3,9 +3,41 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
-const offline = process.argv[2] === 'offline';
+const runMode = process.argv[2] || 'web';
+if (!['web', 'offline', 'both'].includes(runMode)) throw new Error('Usage: node scripts/audit-dot-direct-em-induction.mjs [web|offline|both]');
+if (runMode === 'both') {
+  for (const phase of ['web', 'offline']) {
+    execFileSync(process.execPath, [path.resolve(process.argv[1]), phase], { stdio: 'inherit', env: process.env });
+  }
+  const web = JSON.parse(fs.readFileSync('artifacts/dot-direct-em-induction-web/report.json', 'utf8'));
+  const file = JSON.parse(fs.readFileSync('artifacts/dot-direct-em-induction-offline/report.json', 'utf8'));
+  const comparable = report => report.rows.map(row => ({
+    model: row.model, preset: row.preset, inputs: row.inputs,
+    effectiveL2: row.effectiveL2, expectedA: row.expectedA, renderedA: row.renderedA,
+    expected: row.expected, rendered: row.rendered
+  }));
+  assert.deepEqual(web.errors, []);
+  assert.deepEqual(file.errors, []);
+  assert.equal(web.rows.length, 2);
+  assert.equal(file.rows.length, 2);
+  assert.deepEqual(comparable(web), comparable(file), 'web and file:// exports must produce identical input, oracle, and rendered physics results');
+  const summary = {
+    source: process.env.GITHUB_SHA || null,
+    status: 'PASS_SCOPED',
+    comparison: 'E04/E05 identical finite inputs, independent analytic oracles, and rendered initial readbacks between web and file://',
+    web: 'artifacts/dot-direct-em-induction-web/report.json',
+    offline: 'artifacts/dot-direct-em-induction-offline/report.json',
+    rows: web.rows.length,
+    errors: []
+  };
+  fs.mkdirSync('artifacts/dot-direct-em-induction', { recursive: true });
+  fs.writeFileSync('artifacts/dot-direct-em-induction/summary.json', JSON.stringify(summary, null, 2));
+  console.log('E04/E05 WEB + FILE PARITY: PASS');
+}
+const offline = runMode === 'offline';
 const out = 'artifacts/dot-direct-em-induction-' + (offline ? 'offline' : 'web');
 const offlineE04 = process.env.PF_E04_OFFLINE_HTML || 'artifacts/direct-offline-html/e04.html';
 const offlineE05 = process.env.PF_E05_OFFLINE_HTML || 'artifacts/direct-offline-html/e05.html';
@@ -56,7 +88,8 @@ async function open(model, preset, html, touch = false) {
     await page.waitForFunction(({ id, modelId }) => {
       const e = document.querySelector('[data-testid="' + id + '"]');
       const d = JSON.parse(e?.dataset[modelId === 'em-induction-double-rod' ? 'inductionRendered' : 'wireRendered'] || 'null');
-      return d && d.t === 0 && d.mode !== undefined || d && d.t === 0 && d.rodMode === 'double';
+      if (!d || d.t !== 0) return false;
+      return modelId === 'em-induction-double-rod' ? d.rodMode === 'double' : d.mode === 'rotating-rod';
     }, { id: canvasId, modelId: model });
     return { ctx, page };
   } catch (e) {
