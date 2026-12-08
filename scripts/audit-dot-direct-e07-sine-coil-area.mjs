@@ -60,7 +60,7 @@ if(runMode==='both'){
     initialRendered:row.initialRendered,waveformEquation:row.waveformEquation});
   assert.deepEqual(comparable(web.rows[0]),comparable(file.rows[0]),
     'actual Web and disconnected hosts must agree for the same authored sine stock and native area input');
-  for(const row of [...web.rows[0].samples,...file.rows[0].samples]){
+  for(const row of [...web.samples,...file.samples]){
     assert.ok(Number.isFinite(row.referencePhase),'each host must retain its own measured rendered phase');
   }
   fs.mkdirSync('artifacts/dot-direct-e07-sine',{recursive:true});

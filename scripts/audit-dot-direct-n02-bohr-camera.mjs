@@ -17,6 +17,7 @@ const SOURCE = (process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEA
 const MODEL = 'modern-rutherford-bohr';
 const PRESET = 'bohr-balmer-ensemble-vs-single';
 const VIEW = { width: 1440, height: 900 };
+const delta=process.env.PF_N02_CAMERA_DELTA==='wheel-pinch';
 const OUT = path.resolve(ROOT, 'artifacts/dot-direct-n02-bohr-camera');
 const HTML = path.join(OUT, PRESET + '.html');
 const SHA = b => createHash('sha256').update(b).digest('hex');
@@ -26,7 +27,7 @@ const PINS = [
   ['simulations/modern-rutherford-bohr/engine.ts', 'aa2c016ab74e964281b4caf1081c1df26076fe26'],
   ['simulations/modern-rutherford-bohr/sceneGeometry.ts', 'c8ce65915553539ea1f5c938cb3b5ddb8274bef5'],
   ['apps/web/src/components/SimulationStage.tsx', '12aad4dfd6561d97d97941f969cce131f5cff8cb'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'a43f41847cbf10d6b1e14712ccc79b97143fce3a'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'b31d22fb0f9de92ac57fdda73d00aaced7432cbc'],
   ['apps/singlefile-exporter/export.mjs', '0e8099e5bec793ccf75c72a2d57f983a6eec17bc'],
   ['apps/web/src/stage/ViewportController.ts', 'caa92a4ebc74fe4be45a8c5e109e1f876a27c17b'],
   ['scripts/visual-audit.mjs', 'd16be8bfe52288d66dd30804c570b8ebee7d2c45']
@@ -94,7 +95,7 @@ function cameraTrace(page, canvasId) {
         deltaY: 'deltaY' in e ? e.deltaY : null, defaultPrevented: e.defaultPrevented
       };
       window.__n02CameraTrace.push(record);
-      if (type === 'wheel') queueMicrotask(() => { record.defaultPrevented = e.defaultPrevented; });
+      if (type === 'wheel') setTimeout(() => { record.defaultPrevented = e.defaultPrevented; },0);
     }, true);
   }, canvasId);
 }
@@ -318,13 +319,12 @@ async function pinchGate({ page, id, initial }) {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
   const point = (p, contactId) => ({ id: contactId, x: p.x, y: p.y, radiusX: 3, radiusY: 3, force: 1 });
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(a, 41)] });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point(a, 41), point(b, 42)] });
   for (let i = 1; i <= 5; i++) {
     const t = i / 5;
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [
-      point({ x: a.x + (a2.x - a.x) * t, y: a.y }, 41),
-      point({ x: b.x + (b2.x - b.x) * t, y: b.y }, 42)
+      point({ x: a.x + (a2.x - a.x) * t, y: a.y + (a2.y - a.y)*t }, 41),
+      point({ x: b.x + (b2.x - b.x) * t, y: b.y + (b2.y - b.y)*t }, 42)
     ] });
     await page.waitForTimeout(25);
   }
@@ -445,10 +445,10 @@ async function main() {
     return route.continue();
   });
   for (const [host, context] of [['web', webContext], ['file', fileContext]]) {
-    await runGate(host, context, server.origin, 'background-pan', panGate);
+    if(!delta) await runGate(host, context, server.origin, 'background-pan', panGate);
     await runGate(host, context, server.origin, 'anchored-wheel', wheelGate);
     await runGate(host, context, server.origin, 'two-contact-pinch', pinchGate);
-    await runGate(host, context, server.origin, 'camera-reset', resetGate);
+    if(!delta) await runGate(host, context, server.origin, 'camera-reset', resetGate);
   }
   await webContext.close().catch(() => {});
   await fileContext.close().catch(() => {});
@@ -456,8 +456,8 @@ async function main() {
   if (server.server) await new Promise(resolve => server.server.close(resolve));
   if (report.network.length) report.overall = 'HOLD_EXTERNAL_NETWORK';
   else if (report.pageErrors.length) report.overall = 'HOLD_BROWSER_ERRORS';
-  else if (report.hostRows.length === 8 && report.hostRows.every(r => r.status === 'SCOPED_PASS'))
-    report.overall = 'PASS_SCOPED_N02_BOHR_CAMERA_BOTH_HOSTS';
+  else if (report.hostRows.length === (delta?4:8) && report.hostRows.every(r => r.status === 'SCOPED_PASS'))
+    report.overall = delta?'PASS_SCOPED_N02_WHEEL_PINCH_BOTH_HOSTS':'PASS_SCOPED_N02_BOHR_CAMERA_BOTH_HOSTS';
   else report.overall = 'HOLD_N02_BOHR_CAMERA';
 }
 try { await main(); }
@@ -468,5 +468,5 @@ finally {
   await fs.writeFile(file, JSON.stringify(report, null, 2) + '\n');
   await fs.writeFile(path.join(OUT, 'report.sha256'), SHA(await fs.readFile(file)) + '  report.json\n');
   process.stdout.write(JSON.stringify(report, null, 2) + '\n');
-  if (report.overall !== 'PASS_SCOPED_N02_BOHR_CAMERA_BOTH_HOSTS') process.exitCode = 1;
+  if (!report.overall.startsWith('PASS_SCOPED_N02_')) process.exitCode = 1;
 }
