@@ -151,7 +151,7 @@ async function captureCaseDiagnostics(page, phase) {
       return { visible: s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0,
         rect: { x: r.x, y: r.y, width: r.width, height: r.height }, display: s.display, visibility: s.visibility };
     };
-    const normalize = value => String(value || '').replace(/\\s+/g, ' ').trim();
+    const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
     const parse = value => { try { return value ? JSON.parse(value) : null; } catch { return { parseError: true }; } };
     const canvas = document.querySelector('[data-testid="' + canvasId + '"]');
     const panel = document.querySelector('[data-testid="' + panelId + '"]');
@@ -395,7 +395,7 @@ async function discoverSwitch(page, marker = /二极管|diode/i, row = null) {
     await captionText.waitFor({ state: 'visible' });
     await captionText.scrollIntoViewIfNeeded();
     const locateAssociation = () => page.evaluate(({ caption }) => {
-      const normalize = value => String(value || '').replace(/\\s+/g, ' ').trim();
+      const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
       const visible = el => {
         const r = el.getBoundingClientRect(), s = getComputedStyle(el);
         return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0;
@@ -482,7 +482,7 @@ async function discoverSwitch(page, marker = /二极管|diode/i, row = null) {
   const found = matches[0];
   assert.equal(found.meta.type, 'checkbox', 'switch is an actual native checkbox');
   const inputVisible = await found.input.isVisible();
-  const byId = found.meta.id ? page.locator('label[for="' + found.meta.id.replace(/"/g, '\\\"') + '"]') : page.locator('label').filter({ hasText: marker }).first();
+  const byId = found.meta.id ? page.locator('label[for="' + found.meta.id.replace(/"/g, '\\"') + '"]') : page.locator('label').filter({ hasText: marker }).first();
   const semanticLabel = page.locator('label').filter({ hasText: marker }).first();
   const label = await byId.count() && await byId.isVisible().catch(() => false) ? byId : semanticLabel;
   const labelVisible = await label.count() ? await label.isVisible().catch(() => false) : false;
