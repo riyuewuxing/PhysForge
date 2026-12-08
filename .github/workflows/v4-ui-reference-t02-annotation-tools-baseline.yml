@@ -1,0 +1,78 @@
+name: PhysForge V4 UI Turn 2 annotation tool baseline
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-t02-annotation-tools-baseline.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gold:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PF_UI_PRODUCT: 'df597ed605c91c520305d1571e4e487cbbe69d91'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-RCLNYtr-.js'
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b00c4c45b2fc8ae8afeb5295ae6adeb491948d8
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-reference-t01-drawer-repair-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48013276587
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-reference-t01-drawer-repair-evidence
+          repository: riyuewuxing/PhysForge
+          run-id: 48013276587
+          github-token: ${{ github.token }}
+          path: artifacts/ui-t01-retry/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Actual drawing and internal chrome on verified baseline
+        run: |
+          test "$(git rev-parse HEAD)" = 8b00c4c45b2fc8ae8afeb5295ae6adeb491948d8
+          test ! -e simulations/stse-em-launch-regen-brake
+          git show "$GITHUB_SHA:scripts/audit-ui-annotation-tools.mjs" > scripts/audit-ui-annotation-tools.mjs
+          test "$(git hash-object scripts/audit-ui-annotation-tools.mjs)" = f04f5cb6baf8d6d80721c5ea7bdc3ee9ad116da6
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = 8f4c215238a19a08da5a85c6e29375a391c834f1
+          (cd apps/web/dist; sha256sum -c ../../../artifacts/ui-t01-retry/premerge/dist.SHA256SUMS)
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/audit-ui-annotation-tools.mjs
+          PF_UI_PHASE=baseline node scripts/audit-ui-annotation-tools.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-t02-annotation-tools-baseline
+          path: artifacts/ui-t02-annotation-tools-baseline/
+          if-no-files-found: error
+          retention-days: 14
