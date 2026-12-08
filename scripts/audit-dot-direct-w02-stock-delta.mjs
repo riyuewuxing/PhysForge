@@ -87,16 +87,6 @@ function assertInitial(s,expected,label){
  assert.ok(s.rect.width>0&&s.rect.height>0,label+' has actual painted canvas bounds');
  return r;
 }
-async function waitState(page,file,predicate,label){
- await page.waitForFunction(({id,predicateText})=>{
-  const c=document.querySelector('[data-testid="'+id+'"]');
-  const s=JSON.parse(c?.dataset.rippleRendered||'null');
-  if(!s)return false;
-  try{return Function('s','return ('+predicateText+')')(s);}catch{return false;}
- },{id:cId(file),predicateText:predicate},{timeout:18000}).catch(async error=>{
-  throw new Error(label+' rendered-state timeout: '+String(error));
- });
-}
 function worldToPage(s,world){
  const v=s.view,r=s.rect;
  assert.ok(v&&Number.isFinite(v.width)&&Number.isFinite(v.height)&&Number.isFinite(v.scale)&&v.scale>0,'no actual renderer viewport');
