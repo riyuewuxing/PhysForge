@@ -1,0 +1,60 @@
+{
+  "scope": "N02 actual paired idle/hover caption, 3 stock presets × 3 desktop sizes × 2 themes × 2 hosts × 2 pointer states",
+  "product": "32ed9425cb3555adf1016b01d28206d5e0ed6fb1",
+  "source": "68db504b2dbd7870f7f006f1efb8413a2f503ec3",
+  "entry": "/PhysForge/assets/index-BBSHbMrX.js",
+  "run": 48054749354,
+  "jobs": {
+    "success": 2,
+    "total": 4
+  },
+  "baseline": "ffc84abeeafbd1623c1c70884267b081a4207fb5",
+  "status": "REJECTED_REFERENCE_HOVER_CLEARANCE",
+  "states": {
+    "baseline": 72,
+    "candidate": 72,
+    "candidatePass": 68
+  },
+  "defects": {
+    "baseline": 4,
+    "candidate": 4,
+    "new": 0,
+    "detail": "1024 stage hover, both Bohr presets in both themes: E=12.09 eV vs tolerance, E=12.50 eV vs highest modeled level. All large caption sizes and geometry/identity checks pass."
+  },
+  "verified": {
+    "archivesCRCAndSHA": 5,
+    "distMembersSHA": 648,
+    "pairedScreenshotSHA": 144,
+    "captionModelRecordsPerPhase": 2016,
+    "arcRecordsPerPhase": 204,
+    "regressionReports": {
+      "shell": 18,
+      "optics": 29,
+      "wave": 19
+    }
+  },
+  "dist": {
+    "id": 16165520751,
+    "sha256": "1e2e09e4734c0c3e5abeea8d7d31aa0f1d531f5f96d3498ce6735b3d33e00074",
+    "manifest": "3f24635fcd56daa7628b759a9de3c3777b683dfeb2ccf9cd71efb2645e96b2d2"
+  },
+  "proof": {
+    "id": 16165820236,
+    "sha256": "9bf207097baf919faf7d15ca3055b7882540e617ebb03c891f8dedbb1fe5e8af"
+  },
+  "reports": [
+    {
+      "id": 16165680923,
+      "sha256": "0eb65f0d17c7efcd97808808dc23fc7471bd081173262fc47cd5e55a929e2c17"
+    },
+    {
+      "id": 16165765152,
+      "sha256": "a884de17628a1fbf8a2ac81104fb09d69bd39e454297b3881f6790f9cdcb6292"
+    },
+    {
+      "id": 16164102919,
+      "sha256": "fd61b6f8200e0ef9162b9d76beecb8870481acdc4076b6cecd82c7e0ec88889e"
+    }
+  ],
+  "correction": "70c86c026074fcf24abc425c74d3f233b4c46556 applies measured reservation at reference width without increasing reference fonts; combined C02/S04 candidate unverified."
+}
