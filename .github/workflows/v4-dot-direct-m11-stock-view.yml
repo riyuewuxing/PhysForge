@@ -1,4 +1,4 @@
-name: PhysForge Dot native M11 view matrix on representative stock (R99 actual presentation role and browser document)
+name: PhysForge Dot native M11 view matrix (R104 only five remaining stock presets)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -81,7 +81,7 @@ jobs:
       - name: Actual stock view layer and physical invariance
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-m11-stock-view.mjs
+          node scripts/audit-dot-direct-m11-stock-view.mjs --alternate-stock-matrix
       - uses: actions/upload-artifact@v4
         if: always()
         with:
