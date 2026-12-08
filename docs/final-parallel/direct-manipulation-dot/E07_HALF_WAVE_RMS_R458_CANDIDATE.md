@@ -8,7 +8,8 @@ This is an **isolated test candidate only**, not a product change or acceptance 
 - Branch: `cloud/v4-direct-dot-e07-half-wave-r458`
 - Audit script commit: `4c21401d3b26a1d79cf218bbdbeeb5951d9d6791`
 - No simulator, shared UI, workflow, or progress-ledger files were changed.
-- Static ESM syntax check passed on the authored script. The exact GitHub-readback check is recorded after fetch.
+- Exact script GitHub-readback blob: `ee73df9792d1942c0bdc0aa34511ebf6a02e6f21`. Node ESM syntax check rerun against that exact readback passed (exit 0). `git compare` from the base confirms exactly these two new files (audit script and receipt), with no product/workflow changes.
+- Independent static oracle arithmetic for B=0.6 T gives Eₘ=15.0796447372 V, Uᵣₘₛ=7.5398223686 V, Pavg=5.6848921350 W, and Q at t=0.125/0.375 s = 1.4212230338/2.8424460675 J. This checks only the analytic oracle, not actual simulator runtime.
 - Actual Web/file runtime, screenshots, public run, artifacts and runner evidence: **NOT_RUN** by this worker. Root must integrate/run this script before any runtime claim.
 
 ## Exact R458 ledger reconciliation
