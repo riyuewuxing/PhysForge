@@ -107,9 +107,8 @@ async function preset(page,host,id,expected){
   try{const s=JSON.parse(document.querySelector('[data-testid="'+cid+'"]')?.getAttribute('data-capacitor-rendered')||'null');
    return s&&s.t===0&&s.switchMode===p.switchMode&&s.groundMode===p.groundMode
     &&s.sourceVoltageU0===p.sourceVoltageU0&&s.distanceMm===p.distanceMm
-    &&s.refDistanceMm===p.refDistanceMm&&s.areaRatioS===p.areaRatioS
-    &&s.refAreaRatioS===p.refAreaRatioS&&s.dielectricEr===p.dielectricEr
-    &&s.refDielectricEr===p.refDielectricEr&&s.oilDropEnabled===p.oilDropEnabled;}catch{return false;}
+    &&s.areaRatioS===p.areaRatioS&&s.dielectricEr===p.dielectricEr
+    &&s.oilDropEnabled===p.oilDropEnabled;}catch{return false;}
  },{cid,p:expected},{timeout:12000});
 }
 async function paused(page,host){
@@ -124,7 +123,7 @@ async function visibleReadouts(page,host){
  if(host==='web')await page.getByTestId('btn-panel-detail-readouts').click();
  await section.scrollIntoViewIfNeeded();must(await section.isVisible(),'Capacitor readouts not visible',{host});
 }
-async function inputInfo(page,host,key){
+async function inputInfo(page,host,key,mode='open-const-q'){
  const id=tid(host,key),loc=page.getByTestId(id);
  must(await loc.count()===1,'Native range input missing',{host,key,id});
  await loc.scrollIntoViewIfNeeded();
@@ -137,8 +136,8 @@ async function inputInfo(page,host,key){
   caption=(await label.innerText()).trim();
  }else{
   const group=loc.locator('xpath=..'),text=await group.innerText();
-  const edit=EDITS.find(x=>x.key===key);
-  caption=edit?.label||'恒压电源 U₀';
+  const edit=mode==='open-const-q'?EDITS.find(x=>x.key===key):null;
+  caption=edit?.label||(key==='sourceVoltageU0'?'恒压电源 U₀':'');
   must(text.includes(caption),'Standalone visible adjacent caption mismatch',{key,caption,text});
   labelCount=await loc.evaluate(el=>el.labels?.length??0);
  }
@@ -162,7 +161,7 @@ async function openCheck(page,host,name,cInitial){
  const p=await paramsNow(page,host,'open-const-q'),s=await frame(page,host),m=calc(p);
  must(s.t===0&&s.switchMode==='open-const-q'&&s.groundMode==='bottom'&&s.oilDropEnabled===false,
   'Open-Q setup left t=0/static/bottom/ordinary capacitor',{host,name,state:{t:s.t,mode:s.switchMode,ground:s.groundMode,oil:s.oilDropEnabled}});
- for(const k of ['sourceVoltageU0','refDistanceMm','refAreaRatioS','refDielectricEr','distanceMm','areaRatioS','dielectricEr'])close(host+' '+name+' rendered '+k,s[k],p[k],1e-12);
+ for(const k of ['sourceVoltageU0','distanceMm','areaRatioS','dielectricEr'])close(host+' '+name+' rendered live '+k,s[k],p[k],1e-12);
  close(host+' '+name+' C',s.capacitancePF,m.C*1e12);
  close(host+' '+name+' Q',s.chargeNC,m.Q*1e9);
  close(host+' '+name+' Qref',s.referenceChargeNC,m.Q0*1e9);
@@ -213,7 +212,7 @@ async function closedOnly(page,host){
   if(host==='web')must(await page.locator('label[for="param-'+k+'"]').count()===0,'Closed-U mode retains historical caption',{host,key:k});
   absent[k]=count;
  }
- const u=await inputInfo(page,host,'sourceVoltageU0'),expected='恒压电源 U₀';
+ const u=await inputInfo(page,host,'sourceVoltageU0','closed-const-u'),expected='恒压电源 U₀';
  must(u.caption===expected,'Closed mode did not relabel Uref as live source U0',{host,caption:u.caption});
  const qref=page.getByTestId(prefix(host)+'referenceChargeNC');
  must(await qref.count()===0,'Closed-U mode shows stale reference-charge readout',{host});
@@ -254,6 +253,9 @@ async function hostAudit(browser,host,url,origin){
   await page.waitForFunction(id=>{try{const e=document.querySelector('[data-testid="'+id+'"]');const s=JSON.parse(e?.getAttribute('data-capacitor-rendered')||'null');return s&&s.t===0;}catch{return false;}},id,{timeout:20000});
   if(host==='web')await page.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')===m,MODEL,{timeout:20000});
   await preset(page,host,OPEN,STOCK);await moreParams(page,host);await visibleReadouts(page,host);
+  const stockParams=await paramsNow(page,host,'open-const-q');
+  for(const key of ['sourceVoltageU0','refDistanceMm','refAreaRatioS','refDielectricEr','distanceMm','areaRatioS','dielectricEr','probeFracP'])
+   close(host+' exact open-stock '+key,stockParams[key],STOCK[key],1e-12);
   const initial=await openCheck(page,host,'authored stock',null);
   out.openStock={preset:OPEN,...initial,screenshot:await screenshot(page,host,'open-stock')};
   const Cinitial=initial.oracle.C;
