@@ -1,0 +1,5 @@
+# R447 E08 exact native authored preset on both actual browser hosts
+
+[Run 48178846900](https://github.com/riyuewuxing/PhysForge/actions/runs/48178846900), exact source `db13f317534835908c8ebb8fcb0ccb41a8a0fa5c`, artifact 16225382341, archive SHA-256 `46fb005127ad5925888acae4e3590d5571f13c98cef22527065b00bd33b4594d`. Web report `d14e89da481ca0797ef07b15ca41f646df9459970e0952633025b93cc27c8021` and offline `3e177feaf10df155a974a7e1c669b4001156fbe0d14198190fd0d4deae655cc7`; each original PNG and exact disconnected HTML `bb37106d4baaba98014ea1c32c7c6a154fd5656d0b5578a948c3229ec4b9e1f0` matched. Authored R3 27.5 Ω both preserved after correcting native grid, trusted host interactions for stock teaching circuit and n2 2→3 (11 rejected), exact ideal RMS independent law yields 125 W; visible values separately checked with rounding. One exact classroom model preset only; E08 whole remains OPEN. No formal, device, or another host claim.
+
+Added a separate native M01 reachability audit at four CSS dimensions, same exact standard runner without other stock/physics replay. Runtime pending, unrelated to E08 credit.
