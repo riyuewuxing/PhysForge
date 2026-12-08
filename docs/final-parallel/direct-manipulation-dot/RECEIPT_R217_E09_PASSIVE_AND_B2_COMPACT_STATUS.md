@@ -1,0 +1,9 @@
+# R217: E09 remaining passive only; compact B2 audit still open
+
+[E09 exact R215 run 48073093939](https://github.com/riyuewuxing/PhysForge/actions/runs/48073093939), source `9546828f2bf6c5a8033172a9b06724b66c156a5f`, artifact `16173492936`, verified ZIP SHA-256 `9e1ebcaf91ff544a3162ed6dc2ecf09de89e77e5ba429800c75f24c8dc7c8c6a`. Root matched 40 original PNG hashes and exact offline HTML SHA-256 `98fa58e9f38b646945fd1178b02cda0e87b81174af184fd7795e5ffa8ccd5b1f`. Empty browser errors/networks. Both previously held stocks independently tested in Web and file, real t=0 parity and independently timed dynamics.
+- Corrections are passive-only schema grid alignment; actual .25 F stock remains .25. Critical edited R=2 Ω, L=.2 H, C=.2 F yields α=ω₀=5/s; overdamped edited R=3.4 Ω, L=.25 H, C=.25 F yields α=6.8/s>ω₀=4/s. Both use genuine native scalar edits and original physical equations. Actual Q/I, computed energy plus independently integrated Joule heat confirm the expected regime, pause lock, and reset preserving edited inputs. Earlier underdamped case kept, not repeated.
+- E09 is 7/9 representative each host; two already-outstanding driven presets remain outside this bounded retry. No full-model increment.
+
+[B2 compact R216 run 48073354696](https://github.com/riyuewuxing/PhysForge/actions/runs/48073354696), artifact `16172558049`, verified ZIP SHA-256 `bc9f59446961e639e36c824628f029bf6e1b7c1408f4c42b788e9f4fbaa80c09`; two original PNGs and actual file fixture observed. Important HOLD: at 560×800 Web initially has no mounted inspector and standalone parameters are hidden, so this run failed before touching chips. Not evidence of bad chip geometry, not scope PASS. Next compact run uses actual user-visible setup drawer if present or exact disconnected stock fixture.
+
+Totals 139 web,136 file,136 both (53.125%), same two complete and no formal changes. Work stays focused on closeout, not new generic breadth.
