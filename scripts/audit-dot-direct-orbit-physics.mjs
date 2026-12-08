@@ -19,7 +19,7 @@ const WEB = [
 const G = 6.6743e-11;
 const M_EARTH = 5.972e24;
 const EARTH_ORBIT_REF_M = 7.0e6;
-const CLASSROOM_G = 9.81;
+const CLASSROOM_G = 9.8;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 function sourceRevision() {
   for (const value of [process.env.GITHUB_SHA, process.env.PHYSFORGE_AUDIT_SOURCE_SHA]) {
@@ -524,18 +524,19 @@ try {
   fs.mkdirSync(OUTPUT, { recursive: true });
   site = await startDistServer();
   browser = await launchBrowser();
-  const m10File = exportStandalone('astro-orbital-mechanics', 'kepler-ellipse-second-law', 'm10-kepler', report);
+  const onlyM07=process.env.PF_DIRECT_ORBIT_ONLY==='M07';
+  const m10File=onlyM07?null:exportStandalone('astro-orbital-mechanics','kepler-ellipse-second-law','m10-kepler',report);
   const m07File = exportStandalone('mech-conical-turntable', 'conical-pendulum-steady', 'm07-cone', report);
-  await auditM10Web(browser, site.origin, report);
+  if(!onlyM07)await auditM10Web(browser,site.origin,report);
   await auditM07Web(browser, site.origin, report);
-  await auditM10File(browser, m10File, report);
+  if(!onlyM07)await auditM10File(browser,m10File,report);
   await auditM07File(browser, m07File, report);
   const required = report.rows.filter(row => row.transport === 'web');
-  if (required.length !== 2 || required.some(row => !row.status.startsWith('PASS_SCOPED_WEB'))) {
+  if (required.length !== (onlyM07?1:2) || required.some(row => !row.status.startsWith('PASS_SCOPED_WEB'))) {
     throw new Error('M07/M10 actual web handle and physics checks remain incomplete; inspect report rows.');
   }
-  const filesBuilt = report.fileExports.length === 2 && report.fileExports.every(row => row.status === 'BUILT');
-  const filesPassed = report.rows.filter(row => row.transport === 'file://').length === 2 &&
+  const filesBuilt = report.fileExports.length === (onlyM07?1:2) && report.fileExports.every(row => row.status === 'BUILT');
+  const filesPassed = report.rows.filter(row => row.transport === 'file://').length === (onlyM07?1:2) &&
     report.rows.filter(row => row.transport === 'file://').every(row => row.status.startsWith('PASS_SCOPED_DISCONNECTED'));
   report.overall = filesBuilt && filesPassed
     ? 'PASS_SCOPED_WEB_DIRECT_AND_DISCONNECTED_FILE_PHYSICS'

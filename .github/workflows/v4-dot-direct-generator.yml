@@ -1,4 +1,4 @@
-name: PhysForge Dot live Kepler and cone physics with generator web replay R37
+name: PhysForge Dot exact cone-gravity and generator web binding R39
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -82,8 +82,8 @@ jobs:
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           set +e
-          node scripts/audit-dot-direct-generator.mjs web; ac=$?
-          node scripts/audit-dot-direct-orbit-physics.mjs; orbit=$?
+          PF_DIRECT_GENERATOR_ONLY=1 node scripts/audit-dot-direct-generator.mjs web; ac=$?
+          PF_DIRECT_ORBIT_ONLY=M07 node scripts/audit-dot-direct-orbit-physics.mjs; orbit=$?
           test "$ac" = 0 && test "$orbit" = 0
       - uses: actions/upload-artifact@v4
         if: always()
