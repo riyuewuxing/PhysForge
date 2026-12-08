@@ -1,4 +1,4 @@
-name: PhysForge Dot native E01 pinch/inverse and B3 optical controls (R129)
+name: PhysForge Dot isolated T02 views and remaining E01 file camera checks (R132)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -78,24 +78,17 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Exact public classroom fixture exports
+      - name: Prepare actual T02 disconnected fixture
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
-          node apps/singlefile-exporter/export.mjs --model builder-optics-ray --preset tir-water-air --out artifacts/direct-offline-html/optics.html
-          (cd artifacts/direct-offline-html; sha256sum optics.html > SHA256SUMS)
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import { createHash } from 'node:crypto';
-          const bytes=fs.readFileSync('artifacts/direct-offline-html/optics.html');
-          fs.writeFileSync('apps/web/dist/t02-build-provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,b3OfflineSha256:createHash('sha256').update(bytes).digest('hex')}));
-          JS
-          cp apps/web/dist/t02-build-provenance.json artifacts/premerge/
-      - name: Actual E01, B3 and T02 browser deltas without replaying proven scopes
+          node apps/singlefile-exporter/export.mjs --model thermo-cycles-kinetic-md --preset kinetic-md-300-maxwell --out artifacts/direct-offline-html/thermo-cycles-kinetic-md.html
+          (cd artifacts/direct-offline-html; sha256sum thermo-cycles-kinetic-md.html > SHA256SUMS)
+      - name: Actual E01 file geometry and T02 view cases
         run: |
           status=0
-          PF_E01_CAMERA_DELTA=1 node scripts/audit-dot-direct-e01-camera-parity.mjs || status=1
-          node scripts/audit-dot-direct-b3-native-touch.mjs || status=1
+          PF_E01_CAMERA_DELTA=file-focus node scripts/audit-dot-direct-e01-camera-parity.mjs || status=1
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t02-views.mjs --offline-html=artifacts/direct-offline-html/thermo-cycles-kinetic-md.html || status=1
           exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -105,6 +98,6 @@ jobs:
             artifacts/premerge/
             artifacts/direct-offline-html/
             artifacts/dot-direct-e01-camera-parity/
-            artifacts/dot-direct-b3-native-touch/
+            artifacts/direct-t02-views/
           if-no-files-found: error
           retention-days: 14

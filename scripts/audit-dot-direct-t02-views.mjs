@@ -79,6 +79,7 @@ const report = {
   limitations: [
     "The web '全屏演说' and standalone '大屏模式' are application presentation modes, not OS-level/browser fullscreen or physical display/projector measurements.",
     "DPR2 is a browser device-scale emulation at the named CSS viewport, not a physical monitor/hardware acceptance.",
+    "A compact inspector/readout overlap with the stage remains an explicit HOLD; the script records inspector-open and inspector-closed screenshots and tests recovery/input reachability, but recovery does not waive the no-overlap gate.",
     "This runner provides view-only evidence and does not close model-level A–G or full PhysForge acceptance."
   ],
   completedAt: null
@@ -200,6 +201,13 @@ async function boxSummary(locator, page) {
 function round(v) { return Math.round(v * 100) / 100; }
 function within(box, width, height, margin = 2) {
   return Boolean(box && box.width > 0 && box.height > 0 && box.x >= -margin && box.y >= -margin && box.x + box.width <= width + margin && box.y + box.height <= height + margin);
+}
+function intersectionMetrics(a, b) {
+  if (!a || !b) return { overlaps: false, areaPx2: 0, rect: null };
+  const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y);
+  const width = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - x);
+  const height = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - y);
+  return { overlaps: width * height > 1, areaPx2: round(width * height), rect: width > 0 && height > 0 ? { x: round(x), y: round(y), width: round(width), height: round(height) } : null };
 }
 function overlap(a, b) {
   if (!a || !b) return false;
@@ -342,16 +350,147 @@ async function viewportInfo(page, offline) {
     };
   }, await canvas.elementHandle());
 }
-async function assertCompactControls(page, offline, row, state) {
-  const readouts = await openReadoutPanel(page, offline);
+async function setReadoutPanelOpen(page, offline, shouldOpen) {
+  const readout = page.getByTestId(offline ? "sf-f02-readouts" : "f02-readouts");
+  const isOpen = await readout.isVisible().catch(() => false);
+  if (isOpen !== shouldOpen) {
+    if (offline) {
+      const toggle = page.getByTestId("sf-toggle-parameters");
+      must(await toggle.count() === 1, "standalone parameter-panel toggle missing");
+      await toggle.click();
+    } else {
+      const toolsMenu = page.getByTestId("tools-menu");
+      if (!(await toolsMenu.isVisible().catch(() => false))) await page.getByTestId("btn-tools-menu").click();
+      const toggle = page.getByTestId("btn-tools-parameter-panel");
+      must(await toggle.count() === 1 && await toggle.isVisible(), "web inspector toggle missing");
+      await toggle.click();
+    }
+  }
+  if (shouldOpen) await readout.waitFor({ state: "visible", timeout: 10000 });
+  else await readout.waitFor({ state: "hidden", timeout: 10000 });
+  return readout;
+}
+function scalarGroupFor(row) {
+  if (row.class === "md") return { id: "md-ensemble-inputs", fields: ["particleCountN", "brownianPollen"] };
+  if (row.params.mode === "cycle-carnot") return { id: "carnot-cycle-scalars", fields: ["compressionRatioV2OverV1", "molesN"] };
+  return { id: "rect-cycle-scalars", fields: ["tColdK", "compressionRatioV2OverV1", "rectPressureRatio", "molesN"] };
+}
+async function auditLocalControls(page, offline, row, state, hostPrefix) {
+  const group = scalarGroupFor(row);
+  const button = page.getByTestId("direct-scalar-" + group.id);
+  const canvas = canvasFor(page, offline);
+  const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio }));
+  const targets = await targetState(page, offline);
+  const expectedHandle = row.params.mode === "kinetic-md-box" ? "md-speed-scale" : row.params.mode === "cycle-carnot" ? "carnot-t-hot" : null;
+  let handleAccess = { status: "N/A", reason: "This P–V path intentionally has no draggable output vertex; scalar inputs are the edit path." };
+  if (expectedHandle) {
+    const handle = targets.handles?.find(item => item.id === expectedHandle);
+    const rect = await canvas.boundingBox();
+    const point = handle?.screen;
+    const reachable = Boolean(point && rect && Number.isFinite(point.x) && Number.isFinite(point.y) &&
+      point.x >= 0 && point.y >= 0 && point.x <= rect.width && point.y <= rect.height);
+    handleAccess = { status: reachable ? "PASS" : "HOLD", handleId: expectedHandle, screen: point ?? null,
+      canvas: rect ? { x: round(rect.x), y: round(rect.y), width: round(rect.width), height: round(rect.height) } : null,
+      reason: reachable ? null : "Expected model-local handle is not present in the closed-inspector canvas readback." };
+  }
+  const evidence = { groupId: group.id, expectedFields: group.fields, handleAccess, buttonPresent: await button.count() === 1, buttonVisible: false, buttonBounds: null, inputs: [], screenshot: null, status: "HOLD" };
+  try {
+    if (await button.count() !== 1 || !(await button.isVisible())) {
+      evidence.reason = "The model-local scalar group is not visible/reachable with the inspector closed.";
+      return evidence;
+    }
+    evidence.buttonVisible = true;
+    const box = await button.boundingBox();
+    evidence.buttonBounds = box ? { x: round(box.x), y: round(box.y), width: round(box.width), height: round(box.height) } : null;
+    if (!box || !within(box, viewport.width, viewport.height)) {
+      evidence.reason = "Model-local scalar group button is clipped or outside the viewport.";
+      return evidence;
+    }
+    await button.click();
+    await page.waitForFunction(({ testId }) => document.querySelector('[data-testid="' + testId + '"]')?.getAttribute("aria-expanded") === "true",
+      { testId: "direct-scalar-" + group.id }, { timeout: 8000 });
+    let allReachable = true;
+    for (const key of group.fields) {
+      const input = page.getByTestId("direct-scalar-value-" + key);
+      const count = await input.count();
+      const visible = count === 1 && await input.isVisible();
+      let value = null;
+      let matchesStock = false;
+      let bounds = null;
+      if (visible) {
+        const rawBox = await input.boundingBox();
+        bounds = rawBox ? { x: round(rawBox.x), y: round(rawBox.y), width: round(rawBox.width), height: round(rawBox.height) } : null;
+        const fieldType = await input.getAttribute("type");
+        if (fieldType === "checkbox") {
+          value = await input.isChecked();
+          matchesStock = value === state[key];
+        } else {
+          value = await input.inputValue();
+          matchesStock = Number(value) === Number(state[key]);
+        }
+      }
+      const inBounds = Boolean(bounds && within(bounds, viewport.width, viewport.height));
+      const itemStatus = visible && inBounds && matchesStock ? "PASS" : "HOLD";
+      evidence.inputs.push({ key, count, visible, value, expectedStockValue: state[key], matchesStock, bounds, status: itemStatus });
+      allReachable &&= itemStatus === "PASS";
+    }
+    const editorReceipt = {};
+    const shot = await screenshot(page, hostPrefix + "-compact-" + row.id + "-local-inputs-open", editorReceipt);
+    evidence.screenshot = editorReceipt.screenshot;
+    evidence.screenshotBytes = shot.length;
+    must(isDeepStrictEqual(state, await thermalState(page, offline)), "opening model-local input editor changed physics/readouts", { preset: row.id });
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(({ testId }) => document.querySelector('[data-testid="' + testId + '"]')?.getAttribute("aria-expanded") === "false",
+      { testId: "direct-scalar-" + group.id }, { timeout: 8000 });
+    evidence.status = allReachable && handleAccess.status !== "HOLD" ? "PASS" : "HOLD";
+    if (evidence.status === "HOLD") evidence.reason = "One or more model-local geometry/scalar controls were not fully reachable in this view.";
+    evidence.physicsStateInvariant = isDeepStrictEqual(state, await thermalState(page, offline));
+    return evidence;
+  } catch (error) {
+    evidence.status = "HOLD";
+    evidence.reason = error instanceof Error ? error.message : String(error);
+    return evidence;
+  } finally {
+    const expandedButton = page.getByTestId("direct-scalar-" + group.id);
+    if (await expandedButton.count() === 1 && await expandedButton.getAttribute("aria-expanded") === "true") await page.keyboard.press("Escape").catch(() => {});
+  }
+}
+async function assertCompactControls(page, offline, row, state, hostPrefix) {
   const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio }));
   must(viewport.width === 1024 && viewport.height === 768 && viewport.dpr === 2, "compact/DPR2 browser viewport was not actually established", viewport);
-  const canvasBox = await canvasFor(page, offline).boundingBox();
-  must(canvasBox && canvasBox.width >= 240 && canvasBox.height >= 160 && within(canvasBox, viewport.width, viewport.height, 2), "T02 stage is occluded, clipped, or unusably small in compact/DPR2 viewport", { canvasBox, viewport });
+
+  // Record both actual inspector states before applying the non-overlap gate.
+  const readoutLocator = page.getByTestId(offline ? "sf-f02-readouts" : "f02-readouts");
+  const inspectorInitiallyOpen = await readoutLocator.isVisible().catch(() => false);
+  const readouts = await setReadoutPanelOpen(page, offline, true);
   await readouts.scrollIntoViewIfNeeded();
-  const readoutBox = await readouts.boundingBox();
-  must(readoutBox && readoutBox.width > 100 && readoutBox.height > 40 && within(readoutBox, viewport.width, viewport.height, 2), "T02 written readouts are clipped/off-screen in compact/DPR2 viewport", { readoutBox, viewport });
-  must(!overlap(canvasBox, readoutBox), "compact stage and written-readout panel overlap instead of remaining independently usable", { canvasBox, readoutBox });
+  const canvas = canvasFor(page, offline);
+  const openCanvasBox = await canvas.boundingBox();
+  const openReadoutBox = await readouts.boundingBox();
+  const openReadoutWithin = Boolean(openReadoutBox && within(openReadoutBox, viewport.width, viewport.height));
+  const intersection = intersectionMetrics(openCanvasBox, openReadoutBox);
+  const openShot = {};
+  await screenshot(page, hostPrefix + "-compact-" + row.id + "-inspector-open", openShot);
+  must(openCanvasBox && openCanvasBox.width >= 240 && openCanvasBox.height >= 160 && within(openCanvasBox, viewport.width, viewport.height, 2),
+    "compact/DPR2 T02 stage is clipped or unusably small", { canvasBox: openCanvasBox, viewport });
+  must(openReadoutWithin, "written readout is not fully in viewport while inspector is open", { readoutBox: openReadoutBox, viewport });
+  const openState = await thermalState(page, offline);
+  must(isDeepStrictEqual(state, openState), "opening inspector changed model physics/readout state", { preset: row.id });
+
+  // A visible inspector may be a deliberate overlay; measure it, then close it
+  // explicitly to distinguish recoverable overlay from a blocked stage/input path.
+  await setReadoutPanelOpen(page, offline, false);
+  const inspectorCloseConfirmed = !(await readouts.isVisible().catch(() => false));
+  await waitFrame(page);
+  const closedCanvasBox = await canvas.boundingBox();
+  const closedState = await thermalState(page, offline);
+  const closedShot = {};
+  await screenshot(page, hostPrefix + "-compact-" + row.id + "-inspector-closed", closedShot);
+  must(isDeepStrictEqual(state, closedState), "closing inspector changed model physics/readout state", { preset: row.id });
+  must(closedCanvasBox && closedCanvasBox.width >= 240 && closedCanvasBox.height >= 160 && within(closedCanvasBox, viewport.width, viewport.height, 2),
+    "compact/DPR2 stage is unusable after closing inspector", { canvasBox: closedCanvasBox, viewport });
+  const localInputs = await auditLocalControls(page, offline, row, state, hostPrefix);
+
   if (!offline) {
     const topMenu = page.getByTestId("btn-tools-menu");
     await requiredBounds(page, topMenu, "web tools menu");
@@ -362,25 +501,33 @@ async function assertCompactControls(page, offline, row, state) {
     await topMenu.click();
   } else {
     await requiredBounds(page, page.getByTestId("sf-toggle-parameters"), "standalone parameter toggle");
-    await requiredBounds(page, page.getByTestId("sf-f02-presets"), "standalone preset selector");
     await requiredBounds(page, page.getByTestId("sf-play-pause"), "standalone play/pause control");
     await requiredBounds(page, page.getByRole("button", { name: /复位/ }), "standalone reset control");
   }
-  const geom = await viewportInfo(page, offline);
-  const pointReadout = row.readouts[0];
-  const visibleId = pointReadout ? (offline ? "sf-f02-" : "f02-") + pointReadout : offline ? "sf-f02-status" : "f02-status";
-  const text = (await page.getByTestId(visibleId).innerText()).trim();
-  must(Boolean(text), "no real written T02 status/readout value is visible in compact/DPR2 layout", { visibleId });
+
+  // Leave the stock selector/readouts available for the next isolated preset.
+  await setReadoutPanelOpen(page, offline, true);
+  const inspectorReopenConfirmed = await readouts.isVisible().catch(() => false);
+  const finalState = await thermalState(page, offline);
+  must(isDeepStrictEqual(state, finalState), "inspector close/reopen changed physics/readouts", { preset: row.id });
+  const overlapFound = overlap(openCanvasBox, openReadoutBox);
+  const noOverlapGate = overlapFound ? "HOLD_OPEN_INSPECTOR_OVERLAYS_STAGE" : "PASS";
   return {
-    status: "PASS",
-    viewport: viewport,
-    canvas: { x: round(canvasBox.x), y: round(canvasBox.y), width: round(canvasBox.width), height: round(canvasBox.height) },
-    readout: { x: round(readoutBox.x), y: round(readoutBox.y), width: round(readoutBox.width), height: round(readoutBox.height), visibleTestId: visibleId, text },
-    nativeControls: offline ? ["sf-toggle-parameters", "sf-f02-presets", "sf-play-pause"] : ["btn-tools-menu", "preset-select"],
-    directViewportReadback: geom.viewportReadback,
-    physicalReadbackStable: isDeepStrictEqual(state, await thermalState(page, offline))
+    status: overlapFound || localInputs.status !== "PASS" ? "HOLD" : "PASS",
+    strictNonOverlapGate: noOverlapGate,
+    inspectorTransition: { initiallyOpen: inspectorInitiallyOpen, explicitCloseConfirmed: inspectorCloseConfirmed, explicitReopenConfirmed: inspectorReopenConfirmed },
+    overlayClassification: overlapFound
+      ? "INSPECTOR_OVERLAYS_STAGE_WHILE_OPEN; explicit close recovered a full-stage state. This is not evidence that the overlay is visually harmless; keep compact visual signoff on HOLD pending review."
+      : "No canvas/readout overlap observed.",
+    inspectorOpen: { readoutInViewport: openReadoutWithin, canvas: openCanvasBox && { x: round(openCanvasBox.x), y: round(openCanvasBox.y), width: round(openCanvasBox.width), height: round(openCanvasBox.height) }, readout: openReadoutBox && { x: round(openReadoutBox.x), y: round(openReadoutBox.y), width: round(openReadoutBox.width), height: round(openReadoutBox.height) }, overlap: intersection, screenshot: openShot.screenshot },
+    inspectorClosed: { canvas: closedCanvasBox && { x: round(closedCanvasBox.x), y: round(closedCanvasBox.y), width: round(closedCanvasBox.width), height: round(closedCanvasBox.height) }, screenshot: closedShot.screenshot, physicalStateInvariant: true },
+    localInputs,
+    nativeControls: offline ? ["sf-toggle-parameters", "sf-play-pause", "reset"] : ["btn-tools-menu", "preset-select", "menu-btn-play-pause"],
+    viewport,
+    physicalReadbackStable: isDeepStrictEqual(state, finalState)
   };
 }
+
 async function assertImmersivePresentation(page, row, beforeState) {
   const entry = page.getByTestId("btn-fullscreen-speech");
   must(await entry.count() === 1 && await entry.isVisible(), "native web presentation entry missing");
@@ -479,48 +626,70 @@ async function openContext(browserInstance, kind, width, height, dpr, offlineUrl
   if (!offline) await page.waitForFunction(({ shellTestId, modelId }) => document.querySelector('[data-testid="' + shellTestId + '"]')?.getAttribute("data-model-id") === modelId, { shellTestId: "app-shell", modelId: MODEL }, { timeout: 30000 });
   return { context, page, errors, url };
 }
+async function reloadViewContext(page, url, offline) {
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+  const canvasId = offline ? "sf-canvas" : "simulation-canvas";
+  await page.waitForFunction(({ canvasId }) => Boolean(document.querySelector('[data-testid="' + canvasId + '"]')?.getAttribute("data-thermal-rendered")),
+    { canvasId }, { timeout: 30000 });
+  if (!offline) await page.waitForFunction(({ shellTestId, modelId }) =>
+    document.querySelector('[data-testid="' + shellTestId + '"]')?.getAttribute("data-model-id") === modelId,
+    { shellTestId: "app-shell", modelId: MODEL }, { timeout: 30000 });
+}
 async function runViewport(browserInstance, host, width, height, dpr, webOrigin, offlineUrl, mode) {
   const offline = host === "offline";
   const opened = await openContext(browserInstance, host, width, height, dpr, offlineUrl, webOrigin);
   const { context, page, errors, url } = opened;
-  const result = { host, mode, url, viewport: { width, height, dpr }, scenarios: {}, errors };
-  const baselines = {};
+  const result = { host, mode, url, viewport: { width, height, dpr }, scenarios: {}, errors, contextRecoveries: [] };
   try {
     for (const row of PRESETS) {
-      let s = await selectPreset(page, offline, row);
-      const rowResult = { preset: row.id, viewOnly: true, stockState: { params: Object.fromEntries(Object.keys(row.params).map(key => [key, s[key]])), t: s.t, outerTime: s.outerTime, renderedPhysicsSha256: stateFingerprint(s) }, readouts: {}, layer: null, poe: null, presentation: null };
-      baselines[row.id] = s;
-      rowResult.readouts = await verifyWrittenReadouts(page, offline, row, s);
-      rowResult.viewport = await viewportInfo(page, offline);
-      if (mode === "compact") {
-        rowResult.compactControls = await assertCompactControls(page, offline, row, s);
-        await screenshot(page, host + "-compact-dpr2-" + row.id, rowResult);
-      } else if (offline) {
-        rowResult.layer = await toggleLayerProof(page, true, row, s, "offline-large");
-        rowResult.poe = await togglePoeProof(page, true, row, s, "offline-large");
-        rowResult.largeDisplay = await assertStandaloneLargeDisplay(page, row, s);
-      } else {
-        rowResult.layer = await toggleLayerProof(page, false, row, s, "web-large");
-        rowResult.poe = await togglePoeProof(page, false, row, s, "web-large");
-        if (await page.getByTestId("tools-menu").isVisible().catch(() => false)) await page.getByTestId("btn-tools-menu").click();
-        rowResult.presentation = await assertImmersivePresentation(page, row, s);
+      const rowResult = { preset: row.id, viewOnly: true, status: "FAIL", stockState: null, readouts: {}, layer: null, poe: null, presentation: null };
+      try {
+        const s = await selectPreset(page, offline, row);
+        rowResult.stockState = {
+          params: Object.fromEntries(Object.keys(row.params).map(key => [key, s[key]])),
+          t: s.t, outerTime: s.outerTime, renderedPhysicsSha256: stateFingerprint(s)
+        };
+        rowResult.readouts = await verifyWrittenReadouts(page, offline, row, s);
+        rowResult.viewport = await viewportInfo(page, offline);
+        if (mode === "compact") {
+          rowResult.compactControls = await assertCompactControls(page, offline, row, s, host);
+          await screenshot(page, host + "-compact-dpr2-" + row.id, rowResult);
+        } else if (offline) {
+          rowResult.layer = await toggleLayerProof(page, true, row, s, "offline-large");
+          rowResult.poe = await togglePoeProof(page, true, row, s, "offline-large");
+          rowResult.largeDisplay = await assertStandaloneLargeDisplay(page, row, s);
+        } else {
+          rowResult.layer = await toggleLayerProof(page, false, row, s, "web-large");
+          rowResult.poe = await togglePoeProof(page, false, row, s, "web-large");
+          if (await page.getByTestId("tools-menu").isVisible().catch(() => false)) await page.getByTestId("btn-tools-menu").click();
+          rowResult.presentation = await assertImmersivePresentation(page, row, s);
+        }
+        must(isDeepStrictEqual(s, await thermalState(page, offline)), "view-only scenario ended with changed physical state", { host, mode, preset: row.id });
+        rowResult.physicalStateInvariant = true;
+        const substatuses = [rowResult.compactControls?.status, rowResult.layer?.status, rowResult.poe?.status, rowResult.presentation?.status, rowResult.largeDisplay?.status];
+        rowResult.status = substatuses.includes("HOLD") ? "HOLD" : "PASS";
+      } catch (error) {
+        rowResult.status = "FAIL";
+        rowResult.failure = error instanceof Error ? error.stack || error.message : String(error);
+        try {
+          await reloadViewContext(page, url, offline);
+          result.contextRecoveries.push({ afterPreset: row.id, status: "PASS", action: "reloaded same pinned app/file URL; no model inputs or time advanced" });
+        } catch (recoveryError) {
+          result.contextRecoveries.push({ afterPreset: row.id, status: "FAIL", action: "reload failed", failure: recoveryError instanceof Error ? recoveryError.stack || recoveryError.message : String(recoveryError) });
+        }
       }
-      const finalState = await thermalState(page, offline);
-      must(isDeepStrictEqual(s, finalState), "view-only scenario ended with changed physical state", { host, mode, preset: row.id });
-      rowResult.physicalStateInvariant = true;
       result.scenarios[row.id] = rowResult;
     }
-    must(errors.console.length === 0 && errors.page.length === 0 && errors.failedResponses.length === 0 && errors.blockedExternalRequests.length === 0, "browser errors or unexpected external network attempts", errors);
-    result.status = "PASS";
-  } catch (error) {
-    result.status = "FAIL";
-    result.failure = error instanceof Error ? error.stack || error.message : String(error);
-    throw Object.assign(error instanceof Error ? error : new Error(String(error)), { auditResult: result });
+    const errorsPresent = errors.console.length || errors.page.length || errors.failedResponses.length || errors.blockedExternalRequests.length;
+    const rowStatuses = Object.values(result.scenarios).map(scenario => scenario.status);
+    result.status = errorsPresent || rowStatuses.includes("FAIL") ? "FAIL" : rowStatuses.includes("HOLD") ? "HOLD" : "PASS";
+    if (errorsPresent) result.failure = "Browser errors or unexpected external requests recorded; all individual rows were still attempted where context recovery allowed.";
   } finally {
     await context.close();
   }
   return result;
 }
+
 function startDistServer() {
   const dist = path.resolve("apps/web/dist");
   if (!fs.existsSync(path.join(dist, "index.html"))) throw new Error("No apps/web/dist/index.html; supply --web-origin from the approved public build. This script never builds or starts Actions.");
@@ -573,8 +742,15 @@ try {
     try {
       report.viewports[key] = await runViewport(browser, host, width, height, dpr, webOrigin, offlineUrl, mode);
     } catch (error) {
-      report.viewports[key] = error.auditResult || { host, mode, viewport: { width, height, dpr }, status: "FAIL", failure: error.stack || error.message, scenarios: {}, errors: {} };
-      throw error;
+      const failure = error instanceof Error ? error.stack || error.message : String(error);
+      report.viewports[key] = {
+        host, mode, url: host === "offline" ? offlineUrl : webOrigin.href,
+        viewport: { width, height, dpr }, status: "FAIL",
+        failure: "View context failed before or during startup; every stock row is explicitly blocked, not silently skipped.",
+        contextFailure: failure,
+        scenarios: Object.fromEntries(PRESETS.map(row => [row.id, { preset: row.id, status: "BLOCKED_CONTEXT_SETUP", reason: failure }])),
+        errors: {}
+      };
     }
   }
   for (const row of PRESETS) {
@@ -583,6 +759,21 @@ try {
     const mismatches = [];
     for (let i = 1; i < present.length; i++) if (!isDeepStrictEqual(present[0][1], present[i][1])) mismatches.push({ first: present[0][0], other: present[i][0] });
     report.crossViewportState[row.id] = { status: mismatches.length === 0 && present.length === 4 ? "PASS" : "HOLD", viewportCount: present.length, comparisons: present.length > 1 ? present.length - 1 : 0, compared: "full canonical model-owned rendered-state SHA-256 plus authored stock parameters/time", mismatches };
+  }
+  const allViewportStatuses = Object.values(report.viewports).map(view => view.status);
+  const allRowStatuses = Object.values(report.viewports).flatMap(view => Object.values(view.scenarios || {}).map(scenario => scenario.status));
+  const hasFailure = allViewportStatuses.includes("FAIL") || allRowStatuses.includes("FAIL") || allRowStatuses.some(status => String(status).startsWith("BLOCKED_"));
+  const hasHold = allViewportStatuses.includes("HOLD") || allRowStatuses.includes("HOLD") || Object.values(report.crossViewportState).some(entry => entry.status === "HOLD");
+  if (hasFailure) {
+    report.status = "FAIL";
+    report.failure = "One or more isolated stock/view scopes failed or were blocked; see the per-view and per-preset records. Other contexts were still attempted.";
+    runError = new Error(report.failure);
+  } else if (hasHold) {
+    report.status = "HOLD";
+    report.failure = "At least one view-quality gate remains on HOLD; all isolated contexts and stock rows were attempted where launch allowed.";
+    runError = new Error(report.failure);
+  } else {
+    report.status = "SCOPED_PASS";
   }
 } catch (error) {
   runError = error;

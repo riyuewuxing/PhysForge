@@ -50,3 +50,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R126 authoritative progress checkpoint
 
 [Exact R119–R124 reviewed results](RECEIPT_R119_R124_R126.md): 42/42 represented; 99/256 web; 99/256 file; 96/256 both; 1/42 C01 full direct candidate and six explicit holds. R125 E01 file camera opt-in only; R126 actual isolated camera/touch/view batch is pending. W02 and X01/X02 separate Luna Max cloud packages commissioned on R125; no result claims. Do not count planned or waiting runs.
+
+## R132 authoritative checkpoint
+
+[New exact E02 and B3/E01 receipts](RECEIPT_R128_R129_R132.md): 42/42 representative, 103/256 web, 100/256 file, 100/256 both (39.1%), one C01 strict direct candidate, six explicit scope holds. R131 actual M11 test and R132 E01 remaining native file/ T02 distinct visual gates remain pending. B2 all declared real rail roles both now proven, but R130 camera-only candidate awaits actual evidence. No central merge or official admission.

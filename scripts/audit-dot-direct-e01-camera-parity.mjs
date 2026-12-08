@@ -23,7 +23,8 @@ const report = {
     try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return null; }
   })(),
   startedAt: new Date().toISOString(), hosts: {}, parity: {}, export: null,
-  reusedCameraEvidence: process.env.PF_E01_CAMERA_DELTA === '1' ? { runId: 48046291935, artifactId: 16160663077, scope: 'verified actual web/file background pan, wheel anchor and DPR2' } : null,
+  reusedCameraEvidence: process.env.PF_E01_CAMERA_DELTA ? { runId: 48046291935, artifactId: 16160663077, scope: 'verified actual web/file background pan, wheel anchor and DPR2' } : null,
+  scopedFileFocusOnly: process.env.PF_E01_CAMERA_DELTA === 'file-focus',
   screenshots: [], pageErrors: [], consoleErrors: [], externalRequests: [], failedResponses: [], status: 'RUNNING'
 };
 const near = (a, b, label, tol = 1e-7) => assert.ok(Number.isFinite(a) && Math.abs(a - b) <= tol,
@@ -264,6 +265,24 @@ async function pinch(run) {
     await cdp.detach().catch(()=>{});
   }
 }
+async function focusQ1ForFileDelta(run) {
+  const {page,id,rect,host}=run,b=await read(page,id);
+  const q=worldToRect({x:b.frame.x1,y:0},rect,b.view);
+  assert.ok(inRect(q,rect,16),host+' stock q1 remains visible before focusing wheel');
+  const hit=await page.evaluate(({id,x,y})=>document.elementFromPoint(x,y)?.dataset?.testid===id,{id,x:q.x,y:q.y});
+  assert.equal(hit,true,host+' focus is on the actual painted q1 canvas');
+  await page.mouse.move(q.x,q.y); await page.mouse.wheel(0,-190);
+  await page.waitForFunction(({id,scale})=>{
+    const v=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.electroView||'null');
+    return v&&v.scale>scale+.01;
+  },{id,scale:b.view.scale},{timeout:5000});
+  const a=await read(page,id);const relocated=worldToRect({x:b.frame.x1,y:0},rect,a.view);
+  samePhysics(a.frame,b.frame,host+' focusing wheel leaves full electrostatic state unchanged');
+  near(relocated.x,q.x,host+' charge-centred anchor x',2);near(relocated.y,q.y,host+' charge-centred anchor y',2);
+  assert.ok(inRect(relocated,rect,16),host+' physically zoomed q1 remains reachable');
+  await capture(page,host,'03-focused-wheel-on-q1');
+  return { purpose:'live teacher setup for missing post-zoom edit, not replay of the previously approved generic wheel gate', from:camera(b.view),to:camera(a.view),cursor:q,actualCharge:relocated };
+}
 async function zoomedQ1(run) {
   const {page,id,rect,host}=run,b=await read(page,id),start=worldToRect({x:-1.2,y:0},rect,b.view),end=worldToRect({x:-.8,y:0},rect,b.view);
   assert.ok(inRect(start,rect,8)&&inRect(end,rect,8),host+' postzoom q1 target remains onscreen');
@@ -301,7 +320,8 @@ async function runHost(browser,site,file) {
     run=await open(browser,site,file); row.baseline={camera:camera(run.baseline.view),frame:run.baseline.frame,metrics:run.metrics};
     coulomb(run.baseline.frame);
     if(!report.reusedCameraEvidence){row.pan=await pan(run);row.wheel=await wheel(run);}
-    row.pinch=await pinch(run);
+    if(report.scopedFileFocusOnly)row.focusedZoom=await focusQ1ForFileDelta(run);
+    else row.pinch=await pinch(run);
     row.zoomedGeometry=await zoomedQ1(run);
     const finalFrame=(await read(run.page,run.id)).frame;
     row.reset=await reset(run,finalFrame); row.status='PASS';
@@ -331,9 +351,16 @@ async function main(){
   fs.mkdirSync(OUT,{recursive:true}); await buildFile();
   const site=await startDistServer(),browser=await launchBrowser();
   try{
-    const w=await runHost(browser,site,false),f=await runHost(browser,site,true);
-    parity();
-    assert.equal(w.status,'PASS'); assert.equal(f.status,'PASS');
+    if(report.scopedFileFocusOnly){
+      const f=await runHost(browser,site,true);
+      assert.equal(f.status,'PASS','file-only camera/geometry remaining scope is genuinely verified');
+      report.freshScope='file post-transform q1 and distinct camera reset only';
+      report.reusedTouchAndWeb={ runId:48047126584,artifactId:16160578967,scope:'verified web sequence and both-host pinch; no replay' };
+    }else{
+      const w=await runHost(browser,site,false),f=await runHost(browser,site,true);
+      parity();
+      assert.equal(w.status,'PASS'); assert.equal(f.status,'PASS');
+    }
     assert.deepEqual(report.pageErrors,[]); assert.deepEqual(report.consoleErrors,[]);
     assert.deepEqual(report.externalRequests,[]); assert.deepEqual(report.failedResponses,[]);
     report.status='PASS';
