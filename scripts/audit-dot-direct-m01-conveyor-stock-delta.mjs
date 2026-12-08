@@ -267,7 +267,7 @@ async function main(){
   report.outputs.screenshots=report.outputs.screenshots.map(x=>({...x,sha256:hashFile(path.resolve(OUT,x.path))}));
   report.completedAt=new Date().toISOString();
   const file=path.join(OUT,'report.json');report.outputs.report=path.relative(process.cwd(),file);report.outputs.reportSha256Sidecar=path.relative(process.cwd(),file+'.sha256');
-  fs.writeFileSync(file,JSON.stringify(report,null,2));const receiptSha=hashFile(file);fs.writeFileSync(file+'.sha256',receiptSha+'  report.json\\n');
+  fs.writeFileSync(file,JSON.stringify(report,null,2));const receiptSha=hashFile(file);fs.writeFileSync(file+'.sha256',receiptSha+'  report.json\n');
   console.log(JSON.stringify({report,receiptSha256:receiptSha},null,2));
  }
 }
