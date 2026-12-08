@@ -23,7 +23,21 @@ const report = {
   createdAt: new Date().toISOString(),
   scope: onlyFileTouch ? 'E01 uniform-three-point-trisection file-touch delta only; the three R151-passing routes are reused and not replayed' : 'E01 uniform-three-point-trisection direct v0 vector only; no dipole or y0 replay',
   selectedRoutes: onlyFileTouch ? ['file-touch'] : ['web-mouse', 'web-touch', 'file-mouse', 'file-touch'],
-  reusedEvidence: onlyFileTouch ? [{runId:48054326603,artifactId:16164452024,routes:{'web-mouse':'PASS','web-touch':'PASS','file-mouse':'PASS','file-touch':'FAIL: v0 vector endpoint selected initial-y handle'},replayed:false}] : [],
+  reusedEvidence: onlyFileTouch ? [{
+    runId: 48054326603, artifactId: 16164452024,
+    routes: { 'web-mouse': 'PASS', 'web-touch': 'PASS', 'file-mouse': 'PASS', 'file-touch': 'FAIL: v0 vector endpoint selected initial-y handle' },
+    replayed: false,
+    fileTouchIncident: {
+      canvas: { x: 11, y: 72, width: 1100, height: 583 },
+      viewport: { width: 1100, height: 583, scale: 0.85, offsetX: -44, offsetY: -58.3 },
+      touchDown: { x: 340.6893615723, y: 245.7339935303, isTrusted: true, pointerType: 'touch' },
+      y0AnchorDistanceCssPx: 21.40776, touchAnchorRadiusCssPx: 22,
+      before: { t: 0, px: -1.2, py: 0.5, vx: 1, vy: 0 },
+      after: { t: 0, px: -1.2, py: 0.7, vx: 1, vy: 0 },
+      sourceCause: 'point-first pickControlHandle scans initial-particle-y before the v0 vector; the v0 endpoint is within the larger touch radius',
+      references: ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'packages/sim-sdk/src/controlHandles.ts', 'simulations/em-electrostatic-field/plugin.ts']
+    }
+  }] : [],
   shortArrowFallback: { status: 'NOT_TESTED', note: 'No fallback claim is made by this receipt.' },
   products: {},
   rows: {},
