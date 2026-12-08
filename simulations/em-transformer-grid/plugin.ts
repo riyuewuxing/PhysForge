@@ -7,8 +7,7 @@ import {
   type DiagramPrimitive,
   type ParamFieldSpec,
   type Viewport,
-  type TelemetryChannelSpec,
-  type ParamValue
+  type TelemetryChannelSpec
 } from '@physforge/sim-sdk';
 import { transformerGridPresets } from './presets.js';
 import {
@@ -54,8 +53,6 @@ type Mark={primitive:DiagramPrimitive;tone:Tone;solid?:boolean};
 type SafeRect={left:number;right:number;top:number;bottom:number};
 const bounds={minX:-3.15,maxX:3.15,minY:-2.45,maxY:1.72};
 const portraitBounds={minX:-6.0,maxX:6.0,minY:-2.7,maxY:11.2};
-const rail={left:-2.25,right:2.25,y:-2.22};
-const pos=(p:TransformerGridParams)=>rail.left+(rail.right-rail.left)*(p.mode==='long-distance-grid'?(p.stepUpRatioK1-5)/35:p.primaryR0/30);
 const power=(w:number,grid:boolean)=>grid?(w/1000).toFixed(2)+' kW':w.toFixed(1)+' W';
 const isPortrait=(v:Viewport)=>v.width<900&&(v.height>v.width*1.15||(v.width<=500&&v.height>=.8*v.width));
 const activeBounds=(v:Viewport,p?:TransformerGridParams)=>isPortrait(v)&&p?portraitBounds:bounds;
@@ -98,11 +95,6 @@ function transformerPortraitScene(s:TransformerGridState,p:TransformerGridParams
   };
   const value=(v:number,u:string,d=1)=>v.toFixed(d)+' '+u;
   const trend=(now:number,ref:number)=>' '+(s.baseline.operatingPointValid===1?trendSymbol(now,ref):'基准无解');
-  const railMark=()=>{
-    line(rail.left,rail.y,rail.right,rail.y,'gold');
-    for(let j=0;j<=5;j++){const x=rail.left+(rail.right-rail.left)*j/5;line(x,rail.y-.05,x,rail.y+.05,'gold');}
-    dot(pos(p),rail.y,'gold',.08);
-  };
   if(layers.has('topology')){
     if(!grid){
       // Two spatial lanes: the coupled circuit at left, and its three
@@ -159,8 +151,6 @@ function transformerPortraitScene(s:TransformerGridState,p:TransformerGridParams
         label(0,-.78,'I₁²R₀='+power(c.pLineLossW,false)+' · η='+(c.efficiencyDefined===1?(c.efficiency*100).toFixed(2)+'%':'未定义'),'gold');
       }
       label(-3.1,-1.53,'基准：'+p.baselineParallelUsers+' 户 · S 断开','muted');
-      label(3.1,-1.53,'拖动滑轨调节 R₀（0–30 Ω）','muted');
-      railMark();
     }else{
       const valid=c.operatingPointValid===1,sendV=c.uSourceV*p.stepUpRatioK1;
       const iconX=-3.72,textX=1.78;
@@ -211,8 +201,6 @@ function transformerPortraitScene(s:TransformerGridState,p:TransformerGridParams
         }
         rect(barLeft,barY,barWidth,barH,'muted');
       }
-      label(0,-1.76,'拖动滑轨调节升压比 k₁（5–40）','muted');
-      railMark();
     }
   }
   return marks;
@@ -316,13 +304,6 @@ export function transformerScene(s:TransformerGridState,p:TransformerGridParams,
       rect(barLeft,y,barWidth,barH,'muted');label(0,y+.27,'零输入功率 · 效率未定义','muted');
     }
   }
-  if(grid||!layers.has('powerWaterfall')){
-    line(rail.left,rail.y,rail.right,rail.y,'gold');for(let j=0;j<=5;j++){const x=rail.left+(rail.right-rail.left)*j/5;line(x,rail.y-.04,x,rail.y+.04,'gold');}
-    dot(pos(p),rail.y,'gold');label(pos(p),rail.y+.14,grid?'k='+p.stepUpRatioK1:'R₀='+p.primaryR0+' Ω','gold');
-  }else{
-    // Multi-mode handle remains separate from the power bar and its label.
-    line(rail.left,rail.y,rail.right,rail.y,'gold');dot(pos(p),rail.y,'gold');
-  }
   return marks;
 }
 
@@ -334,6 +315,82 @@ const channels:readonly TelemetryChannelSpec[]=[
   {key:'pUserW',label:'用户功率',unit:'W',color:'#4ade80'},
   {key:'pLineLossW',label:'串联电阻损耗',unit:'W',color:'#f43f5e'}
 ];
+type TransformerDirectScalarGroup = {
+  readonly id: string;
+  readonly label: string;
+  readonly keys: readonly string[];
+  readonly position: { readonly x: number; readonly y: number };
+  readonly requiredLayer: 'topology';
+};
+
+/** Exact authored apparatus anchors for the V3 host's optional direct scalar chips.
+ * The viewport is optional so offline contract discovery defaults to landscape.
+ * Scalar editing changes explicit parameters only; it never infers winding turns from drawn coil geometry. */
+export function transformerDirectScalarGroups(
+  p: TransformerGridParams,
+  viewport?: { readonly width: number; readonly height: number }
+): readonly TransformerDirectScalarGroup[] {
+  const portrait = viewport !== undefined &&
+    viewport.width < 900 &&
+    (viewport.height > viewport.width * 1.15 ||
+      (viewport.width <= 500 && viewport.height >= 0.8 * viewport.width));
+  const group = (id: string, label: string, keys: readonly string[], position: { x: number; y: number }): TransformerDirectScalarGroup => ({
+    id, label, keys, position, requiredLayer: 'topology'
+  });
+  if (p.mode === 'long-distance-grid') {
+    const generator = portrait ? { x: -3.72, y: 9.05 } : { x: -2.58, y: 0.66 };
+    const lineResistor = portrait ? { x: -3.865, y: 5.30 } : { x: 0.66, y: 0.66 };
+    return [
+      group('e08-grid-generator', '发电机输入', ['sourceU0', 'genPowerKw'], generator),
+      group('e08-grid-line-resistor', '输电线电阻', ['lineResistanceR'], lineResistor)
+    ];
+  }
+
+  const source = portrait ? { x: -5.3, y: 8.36 } : { x: -2.8, y: 0.15 };
+  const primaryResistor = portrait ? { x: -4.475, y: 9.10 } : { x: -1.96, y: 1.10 };
+  const primaryCoil = portrait
+    ? transformerCoilMidpoint(-3.16, 9.10, 7.65, p.n1Ratio, -1, 0.12)
+    : transformerCoilMidpoint(-0.66, 1.10, -1.06, p.n1Ratio, -1, 0.14);
+  const secondary2Coil = portrait
+    ? transformerCoilMidpoint(-2.45, 6.40, 4.82, p.n2Ratio, 1, 0.12)
+    : transformerCoilMidpoint(0.10, 1.10, 0.05, p.n2Ratio, 1, 0.14);
+  const secondary2Load = portrait ? { x: -1.18, y: 5.60 } : { x: 2.75, y: 0.575 };
+  const secondary3Coil = portrait
+    ? transformerCoilMidpoint(-2.45, 3.25, 2.14, p.n3Ratio, 1, 0.12)
+    : transformerCoilMidpoint(0.10, -0.22, -1.12, p.n3Ratio, 1, 0.14);
+  const switchB = portrait ? -1.61 : 1.66;
+  const switchTop = portrait ? 3.25 : -0.22;
+  const switchGap = portrait ? 0.20 : 0.20;
+  const secondary3SwitchTip = { x: switchB, y: switchTop + (p.branch3Closed ? 0 : switchGap) };
+  const secondary3Load = portrait ? { x: -1.18, y: 2.755 } : { x: 2.75, y: 2.755 };
+  return [
+    group('e08-primary-source', '交流电源', ['sourceU0'], source),
+    group('e08-primary-resistor', '原边串联电阻', ['primaryR0'], primaryResistor),
+    group('e08-primary-coil', '原线圈匝比', ['n1Ratio'], primaryCoil),
+    group('e08-secondary2-coil', '副线圈 2 匝比', ['n2Ratio'], secondary2Coil),
+    group('e08-secondary2-load', '副路 2 负载', ['parallelUsersCount', 'loadR2'], secondary2Load),
+    group('e08-secondary3-coil', '副线圈 3 匝比', ['n3Ratio'], secondary3Coil),
+    group('e08-secondary3-switch', '副路 3 开关', ['branch3Closed'], secondary3SwitchTip),
+    group('e08-secondary3-load', '副路 3 负载', ['loadR3'], secondary3Load)
+  ];
+}
+
+function transformerCoilMidpoint(
+  x: number,
+  top: number,
+  bottom: number,
+  turns: number,
+  sign: number,
+  amplitude: number
+): { x: number; y: number } {
+  const n = Math.max(1, Math.round(turns));
+  const sample = n * 8;
+  return {
+    x: x + sign * amplitude * Math.abs(Math.sin(Math.PI * sample / 16)),
+    y: top - (top - bottom) * sample / (n * 16)
+  };
+}
+
 export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<TransformerGridParams,TransformerGridState>({
   meta:{id:'em-transformer-grid',title:'理想变压器动态分析与高压输电网 (E08)',textbookRef:'人教版 选择性必修二 第三章 第3–4节',
     curriculumTags:['物理观念','科学思维','科学探究'],difficulty:'高三一轮',version:'2.0.0'},
@@ -344,9 +401,6 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
   engine:{createInitialState,step:stepTransformerGrid,computeObservables,checkInvariants},
   layers:[{id:'topology',label:'实际场景拓扑',defaultVisible:true},{id:'powerWaterfall',label:'电源功率分配',defaultVisible:true}],
   telemetryChannels:channels,
-  getControlHandles:(_s,p)=>[{id:'transformer-adjust',label:p.mode==='long-distance-grid'?'k='+p.stepUpRatioK1:'R₀='+p.primaryR0+' Ω',
-    position:{x:pos(p),y:rail.y},handleKind:'point',showWhenIdle:false,color:'#fbbf24',
-    onDrag:(wp):Record<string,ParamValue>=>{const f=Math.max(0,Math.min(1,(wp.x-rail.left)/(rail.right-rail.left)));return p.mode==='long-distance-grid'?{stepUpRatioK1:5+5*Math.round(7*f)}:{primaryR0:2*Math.round(15*f)};}}],
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-transformer-grid',title:'理想变压器与高压输电',params:p}),importScene:dsl=>dsl.params as Partial<TransformerGridParams>},
   exportDiagramIR:(s,p)=>({width:940,height:510,viewBox:bounds,title:p.mode==='long-distance-grid'?'高压输电稳态功率流':'一原双副线圈稳态电路',
     primitives:transformerScene(s,p,new Set(['topology','powerWaterfall'])).map(m=>m.primitive)}),
@@ -403,14 +457,7 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
         ctx.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
       }
     });
-    // In portrait, the authored slider hint sits near the adjustable rail.
-    // Reserve the rail itself so collision resolution cannot relocate a
-    // readout onto the gold track when the canvas is short.
-    const fixedObstacles=portrait?(()=>{
-      const a=m.toScreen(rail.left,rail.y),b=m.toScreen(rail.right,rail.y);
-      return [{x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(b.x-a.x),height:8}];
-    })():[];
-    resolveAndDrawLabels(ctx,labels,v.width,v.height,fixedObstacles);ctx.restore();
+    resolveAndDrawLabels(ctx,labels,v.width,v.height);ctx.restore();
   },
   formatFormulas:(s,p)=>{
     const c=s.current,grid=p.mode==='long-distance-grid';
@@ -437,5 +484,5 @@ export const emTransformerGridPlugin=Object.assign(defineSimulationPlugin<Transf
        substitutedLatex:'\\begin{gathered}P_0='+c.pInW.toFixed(1)+'\\,\\mathrm W\\\\P_1='+c.pTransformerInW.toFixed(1)+'\\,\\mathrm W\\end{gathered}'}
     ];
   }
-}),{transformerDiagramBounds,fitTransformerViewport,transformerBoundsFit});
+}),{transformerDiagramBounds,fitTransformerViewport,transformerBoundsFit,getDirectScalarGroups:transformerDirectScalarGroups});
 export default emTransformerGridPlugin;

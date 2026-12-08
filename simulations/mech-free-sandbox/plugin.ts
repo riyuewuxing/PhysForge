@@ -109,7 +109,19 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
     offsetRatioY:(params,{width,height})=>params.scenario==='atwood-constrained'?-.06:
       params.scenario==='spring-oscillator'?b4SpringNaturalCamera(width,height).offsetY/height:0
   },
+  getDirectScalarGroups: p => {
+    // Only named classroom scenarios with independently rendered apparatus.
+    if(p.scenario==='atwood-constrained')return [{id:'atwood-load',label:'阿特伍德机参数',keys:['massRatio','gravity'],
+      requiredLayer:'bodies',position:{x:.52,y:.38}}];
+    if(p.scenario==='spring-oscillator')return [{id:'spring-stiffness',label:'弹簧参数',keys:['springK'],
+      requiredLayer:'bodies',position:{x:SPRING_EQUILIBRIUM_X-.72,y:.55}}];
+    if(p.scenario==='incline-slide')return [{id:'incline-apparatus',label:'斜面参数',keys:['inclineDeg','gravity','friction'],
+      requiredLayer:'bodies',position:{x:-1.6,y:-1.2+1.8*Math.sin(p.inclineDeg*Math.PI/180)-.1*Math.cos(p.inclineDeg*Math.PI/180)}}];
+    return [];
+  },
   getControlHandles: (state, params) => {
+    if(state.t>0)return [];
+
     const id=params.scenario==='elastic-collision'?'b2':params.scenario==='incline-slide'?'target':params.scenario==='atwood-constrained'?'atwood-right':undefined;
     const dyn=state.bodies.find(b=>b.id===id);
     if (!dyn) return [];
@@ -120,9 +132,10 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
         label: `m₂=${params.massRatio.toFixed(1)}kg`,
         position,
         handleKind: 'point',
+        requiredLayer:'bodies',
         color: '#f472b6',
         onDrag: (wp) => ({
-          massRatio: Math.max(.5,Math.min(5,Math.round((params.massRatio+2*(wp.y-position.y))*2)/2))
+          massRatio: Number.isFinite(wp.y)?Math.max(.5,Math.min(5,Math.round((params.massRatio+2*(wp.y-position.y))*2)/2)):params.massRatio
         })
       }
     ];

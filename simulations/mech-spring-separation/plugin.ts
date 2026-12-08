@@ -1,5 +1,5 @@
 import { degToRad } from '@physforge/physics-core';
-import { createWorldMapper,defineSimulationPlugin,resolveLabelBoxes,type CanvasLabel,type LabelObstacle,type ParamFieldSpec,type DiagramPrimitive } from '@physforge/sim-sdk';
+import { createWorldMapper,defineSimulationPlugin,resolveLabelBoxes,type CanvasLabel,type LabelObstacle,type ParamFieldSpec,type DiagramPrimitive,type ControlHandle,type ParamValue } from '@physforge/sim-sdk';
 import { springSepPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepSpringSeparation,type SpringSepParams,type SpringSepState } from './engine.js';
 import { springDiagram,springForceVectors,springCoordinates,springInitialView,fitSpringViewport,springBoundsFit,BLOCK_HEIGHT,BLOCK_WIDTH,type SpringRole } from './diagram.js';
@@ -199,10 +199,38 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     {key:'externalWork',label:'外力功 W',unit:'J',color:'#a78bfa'},
     {key:'s1',label:'m₁ 位移 s₁',unit:'m',color:'#4ade80'}
   ],
-  getControlHandles:(s,p)=>{
+  getControlHandles:(s,p):ControlHandle[]=>{
     if(s.t>0)return [];
     const {point,t}=springCoordinates(p);
-    return [{id:'initial-compression',label:'x₀='+String(p.initialComp)+' m',position:point(s.s1,BLOCK_HEIGHT+.16),handleKind:'point',color:'#38bdf8',onDrag:wp=>({initialComp:Number(Math.max(0,Math.min(1.8,-(wp.x*t.x+wp.y*t.y))).toFixed(1))})}];
+    const handles:ControlHandle[]=[];
+    const faceS=s.s1-BLOCK_WIDTH/2;
+    const faceBottom=point(faceS,0),faceTop=point(faceS,BLOCK_HEIGHT),faceCenter=point(faceS,BLOCK_HEIGHT/2);
+    handles.push({
+      id:'initial-compression',label:'x₀='+String(p.initialComp)+' m',
+      position:faceCenter,hitSegment:{from:faceBottom,to:faceTop},handleKind:'point',color:'#38bdf8',
+      onDrag:(wp):Record<string,ParamValue>=>{
+        if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+        const requested=-(wp.x*t.x+wp.y*t.y)-BLOCK_WIDTH/2;
+        if(!Number.isFinite(requested))return {};
+        return {initialComp:Number(Math.max(0,Math.min(1.8,Math.round(requested*10)/10)).toFixed(1))};
+      }
+    });
+    const surface=springDiagram(s,p).items.find(item=>item.role==='surface'&&item.primitive.kind==='line')?.primitive;
+    if(surface?.kind==='line'){
+      handles.push({
+        id:'incline-angle',label:'θ='+String(p.inclineDeg)+'°',
+        origin:{x:0,y:0},position:{x:surface.x2,y:surface.y2},handleKind:'angle',color:'#fbbf24',requiredLayer:'spring',
+        onDrag:(wp):Record<string,ParamValue>=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+          const radiusFromOrigin=Math.hypot(wp.x,wp.y);
+          if(!(Number.isFinite(radiusFromOrigin)&&radiusFromOrigin>1e-9))return {};
+          const degrees=Math.atan2(wp.y,wp.x)*180/Math.PI;
+          if(!Number.isFinite(degrees))return {};
+          return {inclineDeg:Math.max(0,Math.min(45,Math.round(degrees/5)*5))};
+        }
+      });
+    }
+    return handles;
   },
   getForceVectors:springForceVectors,
   referenceFrames: [
