@@ -164,7 +164,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     // The dense quantitative graph has fixed physical tick/cell anchors.
     // Grow text progressively without rescaling any world geometry.
     const textScale=Math.max(1,Math.min(viewport.width/1024,viewport.height/571));
-    const standardLegible=Math.round(baselineLegible*(1+.35*Math.min(1,Math.max(0,(textScale-1)/2)))*100)/100;
+    const standardLegible=baselineLegible>=25?baselineLegible:Math.round(baselineLegible*(1+.35*Math.min(1,Math.max(0,(textScale-1)/2)))*100)/100;
     const legible=idealLesson?Math.max(standardLegible,Math.min(34,Math.round(viewport.height/60))):standardLegible;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
@@ -411,7 +411,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',
       color:ink,font:lesson?'bold '+Math.max(13,legible)+'px ui-sans-serif, system-ui':'bold 13px ui-sans-serif, system-ui'});
     }
-    const measuredLabels=textScale>1?labels.map(label=>{
+    const measuredLabels=standardLegible>baselineLegible?labels.map(label=>{
       ctx.font=label.font??'11px ui-sans-serif, system-ui';ctx.textBaseline='middle';
       const ink=ctx.measureText(label.text);
       return {...label,height:Math.max(22,2*Math.max(ink.actualBoundingBoxAscent,ink.actualBoundingBoxDescent)+6*textScale)};
