@@ -4223,8 +4223,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (!canvasRef.current) return; // OrbitControls owns the wheel in 3D.
       storyCameraTweenRef.current = null;
       e.preventDefault();
-      const rect = box.getBoundingClientRect();
-      const cx = e.clientX - rect.left;
+      const x01 = latestRef.current.plugin.meta.id==='exp-mechanics-error-lab';
+      const rect = (x01?canvasRef.current:box).getBoundingClientRect();
+      // X01 draws its cart and graph from 45% of the canvas width. Translate
+      // that origin into the generic zoom helper's 50%-origin coordinates.
+      const cx = e.clientX - rect.left + (x01 ? .05*viewportRef.current.width : 0);
       const cy = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
       const next = zoomViewportAtCursor(
@@ -4928,7 +4931,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 const centerY = (first.y + second.y) * 0.5;
                 const zoomed = zoomViewportAtCursor(
                   pinch.camera,
-                  pinch.startX,
+                  pinch.startX + (plugin.meta.id==='exp-mechanics-error-lab' ? .05*viewportRef.current.width : 0),
                   pinch.startY,
                   viewportRef.current.width,
                   viewportRef.current.height,

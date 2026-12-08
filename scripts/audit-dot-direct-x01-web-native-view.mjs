@@ -107,6 +107,10 @@ for(const c of specs){
   const ids=[...new Set(mid.filter(x=>x.type==='pointerdown').map(x=>x.id))];assert.equal(ids.length,2);
   for(const id of ids)assert.ok(mid.some(e=>e.id===id&&e.type==='gotpointercapture'),'both real DOM contacts captured');
   near(pinched.v.scale/zoomed.v.scale,(pp.b2.x-pp.a2.x)/(pp.b.x-pp.a.x),.04,'independent two-contact pinch ratio');
+  const pinchBefore=cameraWorld(zoomed.v,(pp.a.x+pp.b.x)/2-zoomed.box.left,(pp.a.y+pp.b.y)/2-zoomed.box.top);
+  const pinchAfter=cameraWorld(pinched.v,(pp.a2.x+pp.b2.x)/2-pinched.box.left,(pp.a2.y+pp.b2.y)/2-pinched.box.top);
+  near(pinchAfter.x,pinchBefore.x,1e-6,'X01 independent pinch midpoint anchors x');
+  near(pinchAfter.y,pinchBefore.y,1e-6,'X01 independent pinch midpoint anchors y');
   await touch('touchEnd',[]);
   await p.waitForFunction(ids=>ids.every(id=>window.__cameraGate.pointer.some(x=>x.id===id&&x.type==='lostpointercapture'&&x.trusted)),ids);
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});
