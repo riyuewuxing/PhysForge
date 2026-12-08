@@ -104,9 +104,17 @@ function invalidWitness(s,label){
  assert.equal(r.geometryValid,0);assert.equal(g.valid,false);assert.deepEqual(g.apertures,[]);
  assert.deepEqual(g.blockedRuns,[]);assert.equal(g.widthCells,0);assert.equal(g.separationCells,0);
  assert.deepEqual([g.requestedWidth,g.requestedSeparation],[20,14]);
+ const first=Math.round(75-9.5-14/2),second=first+14;
+ const candidateA=[first,first+19],candidateB=[second,second+19];
+ const overlap=[Math.max(candidateA[0],candidateB[0]),Math.min(candidateA[1],candidateB[1])];
+ const candidateWitness={status:'independent requested-grid witness only; not valid/rendered apertures',
+  candidateA,candidateB,overlapRows:overlap,overlapCount:overlap[1]-overlap[0]+1};
+ assert.deepEqual([candidateA,candidateB,overlap,candidateWitness.overlapCount],[[59,78],[73,92],[73,78],6],
+  label+' requested geometry has six overlapping rows');
  noFalseWaves(r,label,true);
- return {params:parameters(r),validity:0,geometry:g,fieldTime:r.fieldTime,stepsRun:r.stepsRun,
-  screenAverageSamples:r.screenAverageSamples,apertures:[]};
+ return {params:parameters(r),validity:0,geometry:g,candidateGridWitness:candidateWitness,
+  sourceExpectedRefusalText:'缝宽 20 格 > 中心距 14 格 · 未启动求解',
+  fieldTime:r.fieldTime,stepsRun:r.stepsRun,screenAverageSamples:r.screenAverageSamples,apertures:[]};
 }
 function validWitness(s,sep,label){
  const r=s.rendered,g=r?.geometry;assert.ok(r&&g,label+' actual rendered model state exists');
