@@ -333,18 +333,26 @@ async function pinchGate({ page, id, initial }) {
   const events = await page.evaluate(() => window.__n02CameraTrace || []);
   const downs = events.filter(e => e.type === 'pointerdown' && e.trusted && e.targetCanvas && e.pointerType === 'touch');
   const captures = events.filter(e => e.type === 'gotpointercapture' && e.trusted && e.targetCanvas && e.pointerType === 'touch');
+  const moves = events.filter(e => e.type === 'pointermove' && e.trusted && e.targetCanvas && e.pointerType === 'touch');
   const changedScale = changed(before.viewport, afterMove.viewport, 'scale');
   const changedOffset = changed(before.viewport, afterMove.viewport, 'offsetX') || changed(before.viewport, afterMove.viewport, 'offsetY');
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await cdp.detach();
   const after = await snapshot(page, host);
   assertStaticSame(before, after, 'two-contact native pinch');
-  const distinct = new Set(downs.map(e => e.pointerId)).size === 2;
-  const capturedBoth = [...new Set(downs.map(e => e.pointerId))].every(pid => captures.some(e => e.pointerId === pid));
+  const pointerIds = [...new Set(downs.map(e => e.pointerId))];
+  const distinct = pointerIds.length === 2;
+  const movedBoth = pointerIds.every(pid => {
+    const down = downs.find(e => e.pointerId === pid);
+    return Boolean(down && moves.some(e => e.pointerId === pid &&
+      Math.hypot(e.clientX - down.clientX, e.clientY - down.clientY) > 8));
+  });
+  const capturedBoth = pointerIds.every(pid => captures.some(e => e.pointerId === pid));
   return { checks: [
     check('two trusted native contacts reached exact canvas with distinct DOM pointer ids', downs.length >= 2 && distinct,
       { downs, cdpContactIds: [41, 42] }),
-    check('both native pointers acquired real canvas capture', capturedBoth, { captures }),
+    check('both contacts made real native pointer movement', movedBoth, { moves, downs }),
+    check('both native pointers acquired real canvas capture by completed pinch', capturedBoth, { captures }),
     check('two-contact pinch changed camera scale or offset', changedScale || changedOffset,
       { before: cameraOnly(before.viewport), after: cameraOnly(afterMove.viewport) }),
     check('rendered Bohr readback unchanged at t=0', true, { mode: after.rendered.mode, outerTime: after.rendered.outerTime })
