@@ -188,9 +188,9 @@ async function receiver(p,file,row){
   return s?.mode==='double-slit'&&s.wavelengthCells===12&&s.waveSpeed===1.8&&s.stepsRun>0&&
    s.fieldTime>=s.averageStartTime&&s.screenAverageSamples>0;},canvasId(file),{timeout:90000,polling:100});
  await button.click();await p.waitForTimeout(120);await sync(p);const result=await read(p,file),r=result.r;
- close(r.wavelengthCells,12,0,row.host+' actual propagated wavelength input');close(r.waveSpeed,1.8,1e-12,row.host+' actual propagated speed');
- close(r.amplitude,1,1e-12,row.host+' amplitude remains independent');close(r.incidentWavelength,.6,1e-12,row.host+' λ=12·0.05m');
- close(r.frequency,3,1e-12,row.host+' f=c/λ');close(r.averageStartTime,Math.hypot(156*.05,59*.05)/1.8+2*.6/1.8,1e-8,row.host+' independent nominal receiver-window oracle');
+ near(r.wavelengthCells,12,0,row.host+' actual propagated wavelength input');near(r.waveSpeed,1.8,1e-12,row.host+' actual propagated speed');
+ near(r.amplitude,1,1e-12,row.host+' amplitude remains independent');near(r.incidentWavelength,.6,1e-12,row.host+' λ=12·0.05m');
+ near(r.frequency,3,1e-12,row.host+' f=c/λ');near(r.averageStartTime,Math.hypot(156*.05,59*.05)/1.8+2*.6/1.8,1e-8,row.host+' independent nominal receiver-window oracle');
  assert.ok(Number.isSafeInteger(r.screenAverageSamples)&&r.screenAverageSamples>0&&r.fieldTime>=r.averageStartTime,row.host+' true finite receiver sample window');
  assert.ok(Number.isFinite(r.averageFirstTime)&&r.averageFirstTime>=r.averageStartTime-1e-12,row.host+' valid first sample time');
  assert.equal(r.screenAverageSamples,Math.round((r.fieldTime-r.averageFirstTime)/r.solverDt)+1,row.host+' sample count equals actual solver ticks');
