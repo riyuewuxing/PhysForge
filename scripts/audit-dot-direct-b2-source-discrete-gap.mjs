@@ -16,8 +16,12 @@ const SERIES_FILE = path.join(OUT, 'singlefile', 'b2-series-parallel.html');
 const RC_FILE = path.join(OUT, 'singlefile', 'b2-rc-charging.html');
 const DIST = path.resolve('apps/web/dist');
 const arg = process.argv[2] || 'both';
-if (!['both', 'web', 'offline'].includes(arg)) throw new Error('usage: node scripts/audit-dot-direct-b2-source-discrete-gap.mjs [web|offline|both]');
-const HOSTS = arg === 'both' ? ['web', 'offline'] : [arg];
+const SWITCH_ONLY = arg.startsWith('rc-');
+const mode = SWITCH_ONLY ? arg.slice(3) : arg;
+if (!['both', 'web', 'offline'].includes(mode)) {
+  throw new Error('usage: node scripts/audit-dot-direct-b2-source-discrete-gap.mjs [web|offline|both|rc-both|rc-web|rc-offline]');
+}
+const HOSTS = mode === 'both' ? ['web', 'offline'] : [mode];
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const close = (actual, expected, label, tol = 2e-6) => {
   assert.ok(Number.isFinite(actual) && Number.isFinite(expected) &&
@@ -32,17 +36,17 @@ const ids = file => ({
   directValue: key => 'direct-scalar-value-' + key
 });
 const report = {
-  task: 'B2 residual source E/r object-local control and genuine RC charge→discharge discrete-switch transition; scoped only.',
+  task: SWITCH_ONLY ? 'B2 actual RC charge→discharge native switch only; source E/r and playback guard deliberately NOT_RUN in this continuation.' : 'B2 source E/r object-local control and genuine RC charge→discharge discrete-switch transition; scoped only.',
   model: MODEL,
   viewport: { ...VIEWPORT, dpr: 1, hasTouch: true, isMobile: false },
   sourceRevision: process.env.GITHUB_SHA || 'UNKNOWN',
   scope: {
     webAndDisconnectedFile: HOSTS,
-    sourceRole: { preset: SERIES_PRESET, group: 'circuit-source', keys: ['emf', 'internalR'], anchorWorld: { x: -1.70, y: 0 },
+    sourceRole: SWITCH_ONLY ? 'NOT_RUN; source E/r readbacks, physics oracle, and playback guard were explicitly excluded from this switch-only continuation.' : { preset: SERIES_PRESET, group: 'circuit-source', keys: ['emf', 'internalR'], anchorWorld: { x: -1.70, y: 0 },
       edits: { emf: { from: 12, to: 14, min: 0, max: 24, step: 1 }, internalR: { from: 2, to: 3, min: 0, max: 5, step: 0.1 } } },
-    sourceOracle: 'series-parallel-dynamic with fixed R1=4Ω, R2=6Ω, Rp=3Ω; independently recompute total/branch currents, source-terminal voltage, source power balance at t=0',
+    sourceOracle: SWITCH_ONLY ? 'NOT_RUN' : 'series-parallel-dynamic with fixed R1=4Ω, R2=6Ω, Rp=3Ω; independently recompute total/branch currents, source-terminal voltage, source power balance at t=0',
     rcSwitch: { fromPreset: RC_PRESET, input: 'actual native inspector switchClosed checkbox', to: 'open-source RC discharge', expectedAtReset: 'Vc=E; Ic=-E/R1; sourceCurrent=0; source terminal=0; source E/r omitted; only R1/C local group remains' },
-    guard: 'source scalar group editable only at the true paused reset epoch; verify group absent during playback and hidden after pause at t>0',
+    guard: SWITCH_ONLY ? 'NOT_RUN in this switch-only continuation; see prior source-role receipt.' : 'source scalar group editable only at the true paused reset epoch; verify group absent during playback and hidden after pause at t>0',
     hardware: 'NOT_RUN; Chromium Playwright trusted touch only',
     strictFullModelAcceptance: 'NOT_RUN'
   },
@@ -265,18 +269,150 @@ async function checkPlaybackGuards(page, file, row) {
   row.playGuard.afterPause={t:paused.state.t,chipCount:await sourceAfterPause.count(),chipVisible:pausedVisible};
   return paused.state.t;
 }
+async function ensureSwitchDetails(page,file,row) {
+  const panel = page.getByTestId(ids(file).panel);
+  await panel.waitFor({state:'visible'});
+  const disclosures = panel.locator('details').filter({hasText:'更多参数与图层'});
+  assert.equal(await disclosures.count(),1,'one authored 更多参数与图层 details disclosure');
+  const disclosure = disclosures.first();
+  const summary = disclosure.locator('summary').first();
+  const summaryText = (await summary.innerText()).trim();
+  assert.ok(summaryText.includes('更多参数与图层'),'use the actual authored disclosure summary');
+  const wasOpen = await disclosure.evaluate(el=>el.open);
+  if(row && !row.parameterDisclosure) row.parameterDisclosure = {
+    host:row.host,summary:summaryText,originallyOpen:wasOpen,openedByAudit:!wasOpen,
+    openAfter:wasOpen,openCount:0
+  };
+  if(!wasOpen){
+    await tap(page,summary,{tag:'SUMMARY'},row,'open actual 更多参数与图层 disclosure');
+    assert.equal(await disclosure.evaluate(el=>el.open),true,'native authored disclosure is open');
+    if(row?.parameterDisclosure){row.parameterDisclosure.openAfter=true;row.parameterDisclosure.openCount++;}
+  }
+  return disclosure;
+}
+async function switchCaptionAssociation(page,file) {
+  const panelId = ids(file).panel;
+  const caption = '充电初态（取消为放电；重置时间）';
+  return page.evaluate(({panelId,caption})=>{
+    const normalize=value=>String(value||'').replace(/\s+/g,' ').trim();
+    const visible=el=>{
+      if(!el)return false;
+      const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+      return s.display!=='none'&&s.visibility!=='hidden'&&r.width>0&&r.height>0;
+    };
+    const panel=document.querySelector('[data-testid="'+panelId+'"]');
+    if(!panel)return {panelMissing:true,caption,details:null,allCaptionCount:0,visibleCaptionCount:0,allInputCount:0,candidates:[]};
+    const disclosure=Array.from(panel.querySelectorAll('details')).find(el=>
+      normalize(el.querySelector('summary')?.innerText).includes('更多参数与图层'));
+    const allCaptionNodes=Array.from(panel.querySelectorAll('*')).filter(el=>normalize(el.textContent)===caption);
+    const captionNodes=allCaptionNodes.filter(el=>normalize(el.innerText)===caption&&visible(el));
+    const allInputs=Array.from(panel.querySelectorAll('input[type="checkbox"]'));
+    const candidates=[];
+    for(const captionNode of captionNodes){
+      let scope=captionNode;
+      while(scope&&scope!==panel){
+        const inputs=Array.from(scope.querySelectorAll('input[type="checkbox"]'));
+        if(inputs.length>1)break;
+        if(inputs.length===1){
+          const input=inputs[0],cr=captionNode.getBoundingClientRect(),ir=input.getBoundingClientRect(),fr=scope.getBoundingClientRect();
+          candidates.push({index:allInputs.indexOf(input),type:input.type,checked:input.checked,
+            caption,captionTag:captionNode.tagName,
+            captionRect:{x:cr.x,y:cr.y,width:cr.width,height:cr.height},
+            inputRect:{x:ir.x,y:ir.y,width:ir.width,height:ir.height},
+            fieldRect:{x:fr.x,y:fr.y,width:fr.width,height:fr.height},
+            fieldTag:scope.tagName,fieldClass:String(scope.className||'').slice(0,160),
+            fieldText:normalize(scope.innerText).slice(0,240),
+            fieldCheckboxCount:inputs.length,captionVisible:visible(captionNode),inputVisible:visible(input)});
+          break;
+        }
+        scope=scope.parentElement;
+      }
+    }
+    const unique=new Map();
+    for(const candidate of candidates)if(candidate.index>=0&&!unique.has(candidate.index))unique.set(candidate.index,candidate);
+    return {panelMissing:false,caption,
+      details:disclosure?{open:disclosure.open,summary:normalize(disclosure.querySelector('summary')?.innerText)}:null,
+      allCaptionCount:allCaptionNodes.length,visibleCaptionCount:captionNodes.length,
+      allInputCount:allInputs.length,candidates:Array.from(unique.values())};
+  },{panelId,caption});
+}
+async function scrollEvidence(locator) {
+  return locator.evaluate(el=>{
+    const scrollables=[];
+    for(let node=el;node&&node.nodeType===1;node=node.parentElement){
+      const style=getComputedStyle(node);
+      const max=node.scrollHeight-node.clientHeight;
+      if(max>1&&/(auto|scroll|overlay)/.test(style.overflowY)){
+        scrollables.push({tag:node.tagName,id:node.id||null,testId:node.getAttribute('data-testid'),
+          className:String(node.className||'').slice(0,140),scrollTop:node.scrollTop,maxScrollTop:max,
+          clientHeight:node.clientHeight,scrollHeight:node.scrollHeight,overflowY:style.overflowY});
+      }
+    }
+    return {windowScrollY:window.scrollY,scrollables};
+  });
+}
+async function discoverChargeSwitch(page,file,row) {
+  const disclosure=await ensureSwitchDetails(page,file,row);
+  let association=await switchCaptionAssociation(page,file);
+  assert.equal(association.panelMissing,false,'actual host parameter pane is present');
+  assert.equal(association.details?.open,true,'actual 更多参数与图层 details is open');
+  assert.equal(association.candidates.length,1,
+    'exact visible charge caption maps through its smallest one-checkbox row to one native checkbox: '+JSON.stringify(association));
+  let match=association.candidates[0];
+  assert.equal(match.type,'checkbox','charge/discharge switch is an actual native checkbox');
+  assert.ok(match.inputVisible&&match.captionVisible,'actual charge caption and associated switch are rendered');
+  const inputs=page.getByTestId(ids(file).panel).locator('input[type="checkbox"]');
+  const locator=inputs.nth(match.index);
+  const boundsBefore=await locator.boundingBox();
+  const scrollBefore=await scrollEvidence(locator);
+  await locator.scrollIntoViewIfNeeded();
+  const bounds=await locator.boundingBox();
+  const viewport=await page.evaluate(()=>({width:innerWidth,height:innerHeight,scrollY:scrollY}));
+  assert.ok(await locator.isVisible()&&bounds&&bounds.width>0&&bounds.height>0&&
+    bounds.x>=-1&&bounds.y>=-1&&bounds.x+bounds.width<=viewport.width+1&&bounds.y+bounds.height<=viewport.height+1,
+  'actual native charge switch is scrolled into viewport: '+JSON.stringify({boundsBefore,bounds,viewport,scrollBefore}));
+  const scrollAfter=await scrollEvidence(locator);
+  if(boundsBefore&&(boundsBefore.x < -1 || boundsBefore.y < -1 || boundsBefore.x+boundsBefore.width>viewport.width+1 ||
+      boundsBefore.y+boundsBefore.height>viewport.height+1)){
+    const moved=scrollBefore.windowScrollY!==scrollAfter.windowScrollY||
+      scrollBefore.scrollables.some((item,index)=>item.scrollTop!==scrollAfter.scrollables[index]?.scrollTop);
+    assert.ok(moved,'out-of-viewport switch required a real containing scroll operation: '+
+      JSON.stringify({scrollBefore,scrollAfter,boundsBefore,bounds}));
+  }
+  association=await switchCaptionAssociation(page,file);
+  assert.equal(association.candidates.length,1,'same exact caption remains uniquely associated after scroll');
+  match=association.candidates[0];
+  assert.equal(match.index,Number(await locator.evaluate((el,panelId)=>
+    Array.from(document.querySelectorAll('[data-testid="'+panelId+'"] input[type="checkbox"]')).indexOf(el),ids(file).panel)),
+  'associated visible checkbox remains the same native input');
+  assert.ok(Math.abs((match.captionRect.y+match.captionRect.height/2)-
+    (match.inputRect.y+match.inputRect.height/2))<=48,'caption and checkbox remain on the same visible control row');
+  const point={x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2};
+  const hit=await page.evaluate(({x,y})=>{
+    const node=document.elementFromPoint(x,y);
+    return {tag:node?.tagName||null,type:node?.type||null,checked:node?.checked??null,
+      testId:node?.getAttribute?.('data-testid')||null,
+      panelTestId:node?.closest?.('[data-testid]')?.getAttribute?.('data-testid')||null};
+  },point);
+  assert.equal(hit.tag,'INPUT','elementFromPoint at actual switch center reaches native input: '+JSON.stringify({point,hit,bounds}));
+  assert.equal(hit.type,'checkbox','native input hit-test is checkbox: '+JSON.stringify(hit));
+  if(row){
+    row.switchAssociations??=[];
+    row.switchAssociations.push({caption,...match,viewport,disclosureOpened:await disclosure.evaluate(el=>el.open),
+      boundsBefore,scrollBefore,bounds,scrollAfter,hit,point,
+      associatedBy:'exact rendered caption + smallest parameter-pane descendant containing exactly one native checkbox'});
+  }
+  return {locator,description:caption,nativeType:match.type,current:Boolean(match.checked),bounds,hit,point,association:match};
+}
 async function checkSwitch(page,file,row) {
-  const toggle = page.getByRole('checkbox',{name:/充电初态/});
-  assert.equal(await toggle.count(),1,'one actual accessible RC charge/discharge checkbox is available');
-  await toggle.waitFor({state:'visible'});
-  assert.equal(await toggle.isChecked(),true,'actual RC charge stock begins with closed/source-connected switch');
-  const toggleBox=await toggle.boundingBox();
+  const toggle=await discoverChargeSwitch(page,file,row);
+  assert.equal(await toggle.locator.isChecked(),true,'actual RC charge stock begins with closed/source-connected switch');
   row.rcChargeBefore=await readFrame(page,file,row,'RC charge before switch');
   assert.equal(row.rcChargeBefore.state.topology,'rc-transient','actual selected RC transient topology');
   close(row.rcChargeBefore.state.t,0,'charge switch starts at reset epoch');
   close(row.rcChargeBefore.state.capVoltage,0,'charge mode starts with uncharged capacitor');
-  const tapResult=await tap(page,toggle,{tag:'INPUT'},row,'toggle actual RC charge/discharge switchClosed');
-  assert.equal(await toggle.isChecked(),false,'actual native checkbox now means source-disconnected RC discharge');
+  const tapResult=await tap(page,toggle.locator,{tag:'INPUT'},row,'toggle actual RC charge/discharge switchClosed');
+  assert.equal(await toggle.locator.isChecked(),false,'actual native checkbox now means source-disconnected RC discharge');
   await page.waitForFunction(({canvasId})=>{
     const el=document.querySelector('[data-testid="'+canvasId+'"]');
     const state=JSON.parse(el?.dataset.b2Rendered||'null');
@@ -301,19 +437,21 @@ async function checkSwitch(page,file,row) {
   const inactiveR=page.getByTestId(ids(file).params('internalR'));
   assert.equal(await inactiveE.count(),0,'source E input is omitted when RC switch disconnects source');
   assert.equal(await inactiveR.count(),0,'source internal resistance is omitted when RC switch disconnects source');
-  row.rcSwitch={input:'actual inspector checkbox, trusted native touch',box:toggleBox,tap:tapResult,
+  row.rcSwitch={input:'native inspector checkbox, exact caption association, trusted touch',
+    box:toggle.bounds,tap:tapResult,hit:toggle.hit,point:toggle.point,
     chargeState:row.rcChargeBefore.state,dischargeState:s,
     independent:{initialVoltage:10,current:-10/9,charge:0.5,energy:2.5,timeConstant:0.45},
     inactiveInputs:{emfCount:await inactiveE.count(),internalRCount:await inactiveR.count()}};
   await takeShot(page,row.host,'rc-discharge-switch-closed-inspector',row);
   await closePanel(page,file,row);
-  const group = page.getByTestId(ids(file).directGroup('capacitor'));
+  const group=page.getByTestId(ids(file).directGroup('capacitor'));
   assert.equal(await group.count(),1,'RC discharge exposes its model-local capacitor/R1 group');
   await group.waitFor({state:'visible'});
-  assert.match(await group.innerText(),/放电回路参数|R₁|电容/, 'visible local group has discharge R1/C meaning');
+  assert.match(await group.innerText(),/放电回路参数|R₁|电容/,'visible local group has discharge R1/C meaning');
   assert.equal(await page.getByTestId(ids(file).directGroup('circuit-source')).count(),0,
     'no local source handle remains on the physically disconnected source');
-  const capTap=await tap(page,group,{testId:ids(file).directGroup('capacitor'),tag:'BUTTON'},row,'inspect RC discharge local group classification');
+  const capTap=await tap(page,group,{testId:ids(file).directGroup('capacitor'),tag:'BUTTON'},row,
+    'inspect RC discharge local group classification');
   const r1=page.getByTestId(ids(file).directValue('r1'));
   const capacitance=page.getByTestId(ids(file).directValue('capacitance'));
   await r1.waitFor({state:'visible'});
@@ -359,8 +497,6 @@ async function runSwitchWeb(page,file,row) {
   if(!file) await choosePreset(page,RC_PRESET,row);
   assert.equal((await readFrame(page,file,row,'RC charge stock')).state.topology,'rc-transient',
     'actual charge preset loaded through the host input path');
-  const source=await page.getByRole('checkbox',{name:/充电初态/}).isChecked();
-  assert.equal(source,true,'charge starting state is selected before discrete switch transition');
   row.presetSelections.push({preset:RC_PRESET,control:file?'public exporter --preset':'visible preset-select'});
   await checkSwitch(page,file,row);
 }
@@ -380,27 +516,36 @@ async function newPage(browser,file,site,fixture,host,row) {
 }
 async function runHost(browser,site,file) {
   const host=file?'offline':'web';
-  const row={host,preset:SERIES_PRESET,status:'HOLD',actions:[],images:[],sourceEdits:[],presetSelections:[]};
+  const row={host,preset:SWITCH_ONLY?RC_PRESET:SERIES_PRESET,status:'HOLD',mode:SWITCH_ONLY?'RC_SWITCH_ONLY':'SOURCE_AND_RC_SWITCH',
+    actions:[],images:[],sourceEdits:[],presetSelections:[],switchAssociations:[]};
   let context=null,page=null,rcContext=null,rcPage=null;
   try {
-    const created=await newPage(browser,file,site,SERIES_FILE,host,row);
-    context=created.context;page=created.page;
-    row.seriesFixture=report.fixtures[host].seriesParallel;
-    await auditSourceRole(page,file,row);
-    if(file){
-      const rcCreated=await newPage(browser,true,null,RC_FILE,host,row);
-      rcContext=rcCreated.context;rcPage=rcCreated.page;
-      row.rcFixture=report.fixtures[host].rcCharging;
-      await runSwitchWeb(rcPage,true,row);
+    if(SWITCH_ONLY){
+      const fixture=file?RC_FILE:SERIES_FILE;
+      const created=await newPage(browser,file,site,fixture,host,row);
+      context=created.context;page=created.page;
+      row.rcFixture=file?report.fixtures.offline.rcCharging:report.fixtures.web.rcCharging;
+      await runSwitchWeb(page,file,row);
+      row.status='PASS_SCOPED_B2_RC_SWITCH_ONLY';
+      row.statusExplanation='Only the actual RC charging→discharging inspector switch was exercised; source-role E/r and its playback guard were not rerun.';
     }else{
-      await runSwitchWeb(page,false,row);
+      const created=await newPage(browser,file,site,SERIES_FILE,host,row);
+      context=created.context;page=created.page;
+      row.seriesFixture=report.fixtures[host].seriesParallel;
+      await auditSourceRole(page,file,row);
+      if(file){
+        const rcCreated=await newPage(browser,true,null,RC_FILE,host,row);
+        rcContext=rcCreated.context;rcPage=rcCreated.page;
+        row.rcFixture=report.fixtures.offline.rcCharging;
+        await runSwitchWeb(rcPage,true,row);
+      }else await runSwitchWeb(page,false,row);
+      row.status='PASS_SCOPED_B2_SOURCE_AND_RC_DISCRETE';
+      row.statusExplanation='Only source E/r and the actual RC switch transition were tested; no full-model claim.';
     }
-    row.status='PASS_SCOPED_B2_SOURCE_AND_RC_DISCRETE';
-    row.statusExplanation='Only source E/r and the actual RC switch transition were tested; no full-model claim.';
   }catch(error){
     row.status='HOLD';row.error=String(error?.stack||error);
-    const target=file?(rcPage||page):(page);
-    if(target) try { await takeShot(target,host,'HOLD-partial',row); } catch {}
+    const target=rcPage||page;
+    if(target)try{await takeShot(target,host,'HOLD-partial',row);}catch{}
   }finally{
     if(rcContext)await rcContext.close().catch(()=>{});
     if(context)await context.close().catch(()=>{});
@@ -421,20 +566,24 @@ async function main(){
     if(HOSTS.includes('web')){
       const built=path.join(DIST,'index.html');assert.ok(fs.existsSync(built),'use existing public Web dist; this audit never builds');
       const bytes=fs.readFileSync(built);report.webDist={path:path.relative(process.cwd(),built),bytes:bytes.length,sha256:sha256(bytes)};
-      report.fixtures.web={seriesParallel:{model:MODEL,preset:SERIES_PRESET,source:'actual visible Web preset selector'},
-        rcCharging:{model:MODEL,preset:RC_PRESET,source:'actual visible Web preset selector'}};
+      report.fixtures.web={};
+      if(!SWITCH_ONLY)report.fixtures.web.seriesParallel={model:MODEL,preset:SERIES_PRESET,source:'actual visible Web preset selector'};
+      report.fixtures.web.rcCharging={model:MODEL,preset:RC_PRESET,source:'actual visible Web preset selector'};
       site=await startDistServer();report.webOrigin=site.origin;
     }
     if(HOSTS.includes('offline')){
-      report.fixtures.offline={seriesParallel:await exportFile(SERIES_PRESET,SERIES_FILE),rcCharging:await exportFile(RC_PRESET,RC_FILE)};
+      report.fixtures.offline={};
+      if(!SWITCH_ONLY)report.fixtures.offline.seriesParallel=await exportFile(SERIES_PRESET,SERIES_FILE);
+      report.fixtures.offline.rcCharging=await exportFile(RC_PRESET,RC_FILE);
     }
     browser=await launchBrowser();
     for(const host of HOSTS)await runHost(browser,site,host==='offline');
     const globalFailures=[];
     for(const key of ['pageErrors','consoleErrors','externalRequests','failedRequests','failedResponses'])if(report[key].length)globalFailures.push({key,values:report[key]});
     report.globalFailures=globalFailures;
-    report.status=report.rows.length===HOSTS.length&&report.rows.every(row=>row.status==='PASS_SCOPED_B2_SOURCE_AND_RC_DISCRETE')&&globalFailures.length===0
-      ? 'PASS_SCOPED_B2_SOURCE_AND_RC_DISCRETE':'HOLD';
+    const expectedStatus=SWITCH_ONLY?'PASS_SCOPED_B2_RC_SWITCH_ONLY':'PASS_SCOPED_B2_SOURCE_AND_RC_DISCRETE';
+    report.status=report.rows.length===HOSTS.length&&report.rows.every(row=>row.status===expectedStatus)&&globalFailures.length===0
+      ? expectedStatus:'HOLD';
     if(report.status!=='PASS_SCOPED_B2_SOURCE_AND_RC_DISCRETE')process.exitCode=1;
   }catch(error){
     report.status='HOLD';report.error=String(error?.stack||error);process.exitCode=1;
