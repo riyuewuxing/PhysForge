@@ -370,6 +370,18 @@ export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
     {key:'carrierWork',label:'外力/电机功 W',unit:'J',color:'#4ade80'},
     {key:'frictionOnBlockN',label:'有向摩擦力 f₁',unit:'N',color:'#fbbf24'}
   ],
+  getDirectScalarGroups:p=>{
+    const initial=createInitialState(p), geometry=blockCenter(initial,p);
+    const conveyor=p.systemMode==='conveyor';
+    return [
+      {id:'contact-block-properties',label:'物块质量与接触面摩擦',keys:['massBlock','muBlockCarrier'],
+        position:{x:geometry.x+.55,y:geometry.y+.78},requiredLayer:'block'},
+      {id:conveyor?'contact-conveyor-properties':'contact-plank-properties',
+        label:conveyor?'传送带倾角与承载边界':'木板惯性、地面摩擦与外力',
+        keys:conveyor?['inclineDeg','carrierLengthM']:['massPlank','muGround','externalForcePlank','carrierLengthM'],
+        position:world(p,initial.xCarrier-1.12,conveyor?-.88:-.76),requiredLayer:'carrier'}
+    ];
+  },
   getControlHandles:(s,p)=>{
     if(s.t>0||s.terminal)return [];
     const isBelt=p.systemMode==='conveyor',a=incline(p),carrierV=s.vCarrier,blockV=s.vBlock;
