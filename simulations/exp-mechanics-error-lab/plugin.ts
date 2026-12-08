@@ -99,6 +99,16 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
   timeSemantics:params=>params.scenario==='synthetic-tape'?'static-analytic':'evolving',
   getParamFields:params=>paramSchema.filter(f=>params.scenario==='synthetic-tape'?['scenario','syntheticAccelerationMps2','rulerOffsetCm'].includes(f.key):f.key!=='syntheticAccelerationMps2'),
   getTelemetryChannels:params=>params.scenario==='synthetic-tape'?tapeChannels:standardChannels,
+  // The synthetic tape has a visible apparatus and a genuine scalar initial
+  // condition. Other a-F inputs stay in the inspector because no cart, hanger,
+  // or incline is drawn in those views.
+  getDirectScalarGroups: params => params.scenario==='synthetic-tape' ? [{
+    id: 'synthetic-tape-acceleration',
+    label: '指定加速度 a',
+    keys: ['syntheticAccelerationMps2'],
+    position: { x: -1.6, y: tapeY + .22 },
+    requiredLayer: 'tape'
+  }] : [],
   engine: {
     createInitialState,
     step: stepMechanicsErrorLab,
@@ -128,6 +138,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       position: {x:g.zeroX,y:tapeY},
       handleKind: 'point',
       color: '#fbbf24',
+      requiredLayer: 'tape',
       onDrag: worldPos => ({rulerOffsetCm:Number(g.offsetAtX(worldPos.x).toFixed(1))})
     }];
   },

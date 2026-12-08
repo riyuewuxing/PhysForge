@@ -1,5 +1,5 @@
 import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec, type DiagramPrimitive, type Viewport } from '@physforge/sim-sdk';
-import { electricalDiagram, electricalItems, caliperX, microX, CALIPER_ZERO_X, CALIPER_MM_WORLD, CALIPER_RULER_Y, MICRO_ZERO_X, MICRO_MM_WORLD, MICRO_RULER_Y, type Role } from './geometry.js';
+import { electricalDiagram, electricalItems, caliperX, microX, CALIPER_ZERO_X, CALIPER_MM_WORLD, CALIPER_RULER_Y, MICRO_ZERO_X, MICRO_MM_WORLD, MICRO_RULER_Y, RHEOSTAT_DIVIDER_TOP, RHEOSTAT_DIVIDER_BOTTOM, RHEOSTAT_SERIES_TRACK_LEFT, RHEOSTAT_SERIES_TRACK_RIGHT, ELECTRICAL_DIRECT_ANCHORS, rheostatSliderPosition, type Role } from './geometry.js';
 import { electricalErrorPresets } from './presets.js';
 import {
   checkInvariants,
@@ -29,6 +29,9 @@ export function electricalCanvasTextSizes(viewport:Viewport,mode:ElectricalError
 function clamp(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
   return Math.max(min, Math.min(max, value));
+}
+function snap(value:number,step:number,digits:number):number{
+  return Number((Math.round(value/step)*step).toFixed(digits));
 }
 
 const paramSchema: readonly ParamFieldSpec<ElectricalErrorParams>[] = [
@@ -136,43 +139,65 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
     };
     return keys[params.mode].map(key=>telemetryChannels.find(f=>f.key===key)!);
   },
+  // Only independent scalar inputs are editable here; computed measurement
+  // outputs remain read-only in the visual scene.
+  getDirectScalarGroups: params => {
+    if(params.mode==='emf-inner-outer')return [{
+      id:'emf-source-parameters',label:'电源 E / r',keys:['emfVolts','rInternalOhm'],
+      position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'
+    }];
+    if(params.mode==='half-bias-rg')return [
+      {id:'half-bias-source',label:'电源 E',keys:['halfBiasSupplyV'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
+      {id:'half-bias-galvanometer',label:'表头 R_g',keys:['rgTrueOhm'],position:ELECTRICAL_DIRECT_ANCHORS.halfBiasGalvanometer,requiredLayer:'main'}
+    ];
+    if(params.mode==='bulb-iv-curve')return [
+      {id:'bulb-source',label:'电源 E',keys:['emfVolts'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
+      {id:'bulb-rheostat-total',label:'变阻器 R_p',keys:['rheostatMaxOhm'],
+        position:params.bulbWiring==='voltage-divider'?ELECTRICAL_DIRECT_ANCHORS.bulbDividerRheostat:ELECTRICAL_DIRECT_ANCHORS.bulbSeriesRheostat,
+        requiredLayer:'main'}
+    ];
+    return [];
+  },
   defaultView: {
     scale:(params,viewport)=>electricalCameraLayout(params.mode,viewport.width).scale,
     offsetRatioX:(params,viewport)=>electricalCameraLayout(params.mode,viewport.width).offsetRatioX,
     offsetRatioY:-.035
   },
   getControlHandles: (state, params) => {
-    if (params.mode !== 'caliper-micrometer') return [];
-    const divisions = Number(params.vernierDivisions) || 50;
-    const vernierStep = 1 / divisions;
+    if(params.mode==='bulb-iv-curve'){
+      const f=state.bulbOperatingPoint.tap,position=rheostatSliderPosition(params.bulbWiring,f);
+      return [{
+        id:'bulb-rheostat-slider',
+        label:'滑片 '+(100*f).toFixed(0)+'%',
+        position,handleKind:'point',color:'#f59e0b',requiredLayer:'main',
+        onDrag:(worldPos)=>{
+          const raw=params.bulbWiring==='voltage-divider'
+            ?(worldPos.y-RHEOSTAT_DIVIDER_BOTTOM)/(RHEOSTAT_DIVIDER_TOP-RHEOSTAT_DIVIDER_BOTTOM)
+            :(worldPos.x-RHEOSTAT_SERIES_TRACK_LEFT)/(RHEOSTAT_SERIES_TRACK_RIGHT-RHEOSTAT_SERIES_TRACK_LEFT);
+          return {rheostatTapFrac:snap(clamp(raw,0,1),.05,2)};
+        }
+      }];
+    }
+    if(params.mode!=='caliper-micrometer')return [];
     return [
       {
-        id: 'vernier-jaw',
-        label: `${state.instrument.vernierReadoutMm.toFixed(2)}mm`,
-        position: {
-          x: caliperX(state.instrument.vernierReadoutMm),
-          y: CALIPER_RULER_Y
-        },
-        handleKind: 'point',
-        color: '#a855f7',
-        onDrag: (worldPos) => {
-          const rawMm = clamp((worldPos.x - CALIPER_ZERO_X) / CALIPER_MM_WORLD, 0, 50);
-          const snappedMm = Math.round(rawMm / vernierStep) * vernierStep;
-          return { targetVernierMm: Number(snappedMm.toFixed(3)) };
+        id:'vernier-jaw',
+        label:'L='+params.targetVernierMm.toFixed(3)+'mm',
+        position:{x:caliperX(params.targetVernierMm),y:CALIPER_RULER_Y},
+        handleKind:'point',color:'#a855f7',requiredLayer:'main',
+        onDrag:(worldPos)=>{
+          const rawMm=clamp((worldPos.x-CALIPER_ZERO_X)/CALIPER_MM_WORLD,0,50);
+          return {targetVernierMm:snap(rawMm,.001,3)};
         }
       },
       {
-        id: 'micrometer-thimble',
-        label: `${state.instrument.microReadoutMm.toFixed(2)}mm`,
-        position: {
-          x: microX(state.instrument.microReadoutMm),
-          y: MICRO_RULER_Y
-        },
-        handleKind: 'point',
-        color: '#38bdf8',
-        onDrag: (worldPos) => {
-          const rawMm = clamp((worldPos.x - MICRO_ZERO_X) / MICRO_MM_WORLD, 0, 20);
-          return { targetMicrometerMm: Number((Math.round(rawMm / 0.01) * 0.01).toFixed(2)) };
+        id:'micrometer-thimble',
+        label:'L='+params.targetMicrometerMm.toFixed(3)+'mm',
+        position:{x:microX(params.targetMicrometerMm),y:MICRO_RULER_Y},
+        handleKind:'point',color:'#38bdf8',requiredLayer:'main',
+        onDrag:(worldPos)=>{
+          const rawMm=clamp((worldPos.x-MICRO_ZERO_X)/MICRO_MM_WORLD,0,20);
+          return {targetMicrometerMm:snap(rawMm,.001,3)};
         }
       }
     ];
@@ -250,8 +275,8 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
       emf:state.emfSummary,half:state.halfBias,halfSupply:params.halfBiasSupplyV,bulbWiring:params.bulbWiring,R:params.rheostatMaxOhm,
       bulb:state.bulbOperatingPoint,bulbCurve:state.bulbCurve,instrument:state.instrument,N:Number(params.vernierDivisions),
       targetV:params.targetVernierMm,targetM:params.targetMicrometerMm,
-      caliperHandle:screen(caliperX(state.instrument.vernierReadoutMm),CALIPER_RULER_Y),
-      microHandle:screen(microX(state.instrument.microReadoutMm),MICRO_RULER_Y),
+      caliperHandle:screen(caliperX(params.targetVernierMm),CALIPER_RULER_Y),
+      microHandle:screen(microX(params.targetMicrometerMm),MICRO_RULER_Y),
       pxPerCaliperMm:m.len(CALIPER_MM_WORLD),pxPerMicroMm:m.len(MICRO_MM_WORLD)
     });
   },
