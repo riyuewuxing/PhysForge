@@ -194,9 +194,9 @@ function seriesOracle(E, r, R1, R2, Rp) {
   return { parallel, current, terminal, parallelVoltage, branch1, branch2,
     outputPower: terminal * current, sourcePower: E * current, resistorLoss: loss };
 }
-async function checkSeriesOracle(page, file, row, label) {
+async function checkSeriesOracle(page, file, row, label, E = 14, r = 3) {
   const frame = await readFrame(page, file, row, label);
-  const s = frame.state, e = seriesOracle(14, 3, 4, 6, 3);
+  const s = frame.state, e = seriesOracle(E, r, 4, 6, 3);
   assert.equal(s.topology, 'series-parallel-dynamic', label + ' selected series-parallel mode');
   close(s.t, 0, label + ' source scalar edits remain reset-only');
   assert.equal(s.solutionDefined, 1, label + ' finite classroom solution');
@@ -344,7 +344,7 @@ async function auditSourceRole(page,file,row) {
   await closePanel(page,file,row);
   row.sourceAnchor={id:'circuit-source',world:{x:-1.70,y:0},layer:'schematic'};
   await editSourceScalar(page,file,row,'emf',12,14,{min:0,max:24,step:1});
-  await checkSeriesOracle(page,file,row,'after E=14 V');
+  await checkSeriesOracle(page,file,row,'after E=14 V',14,2);
   await editSourceScalar(page,file,row,'internalR',2,3,{min:0,max:5,step:0.1});
   row.seriesPhysics=await checkSeriesOracle(page,file,row,'after r=3 Ω');
   await takeShot(page,row.host,'series-source-edited-t0',row);
@@ -421,6 +421,8 @@ async function main(){
     if(HOSTS.includes('web')){
       const built=path.join(DIST,'index.html');assert.ok(fs.existsSync(built),'use existing public Web dist; this audit never builds');
       const bytes=fs.readFileSync(built);report.webDist={path:path.relative(process.cwd(),built),bytes:bytes.length,sha256:sha256(bytes)};
+      report.fixtures.web={seriesParallel:{model:MODEL,preset:SERIES_PRESET,source:'actual visible Web preset selector'},
+        rcCharging:{model:MODEL,preset:RC_PRESET,source:'actual visible Web preset selector'}};
       site=await startDistServer();report.webOrigin=site.origin;
     }
     if(HOSTS.includes('offline')){
