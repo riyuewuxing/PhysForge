@@ -264,6 +264,7 @@ function assertCaptureCycle(trace, phase, canvasId) {
   assert.ok(down && Number.isFinite(down.pointerId), phase + ' missing actual browser pointerdown with pointerType=touch');
   const got = eventOf(trace, 'gotpointercapture', down.pointerId);
   assert.ok(got, phase + ' did not acquire native pointer capture');
+  assert.equal(got.captureAtListener, true, phase + ' gotpointercapture event must report active native capture');
   assert.equal(got.targetTestId, down.targetTestId, phase + ' capture target differs from pointer-down target');
   assert.equal(down.targetTestId, canvasId, phase + ' pointer-down did not target the actual E01 canvas');
   return { pointerId: down.pointerId, down, got };
@@ -326,6 +327,10 @@ async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame
   await waitForTrace(page, 'cancel-release');
   await waitCaptureRelease(page, cycle.pointerId, run.canvasId);
   const trace = await getTrace(page);
+  assert.ok(trace.some(event => event.type === 'touchstart'), run.variant + '/' + scenario.preset + ' must record the browser-native touchstart');
+  assert.ok(trace.some(event => event.type === 'touchcancel'), run.variant + '/' + scenario.preset + ' must record the browser-native touchcancel');
+  assert.equal(trace.some(event => event.type === 'touchmove'), false,
+    run.variant + '/' + scenario.preset + ' cancellation test intentionally ends before any touch movement');
   const released = assertReleased(trace, cycle.pointerId, 'pointercancel',
     run.variant + '/' + scenario.preset + '/touchcancel');
   const after = await readFrame(page, run.canvasId);
@@ -393,6 +398,9 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   await dispatchNativeTouch(cdp, 'touchEnd', null, 202);
   await waitForTrace(page, 'up-release');
   const trace = await getTrace(page);
+  assert.ok(trace.some(event => event.type === 'touchstart'), run.variant + '/' + scenario.preset + ' must record native touchstart');
+  assert.ok(trace.some(event => event.type === 'touchmove'), run.variant + '/' + scenario.preset + ' must record native touchmove');
+  assert.ok(trace.some(event => event.type === 'touchend'), run.variant + '/' + scenario.preset + ' must record native touchend');
   const released = assertReleased(trace, cycle.pointerId, 'pointerup',
     run.variant + '/' + scenario.preset + '/touchend');
   await waitCaptureRelease(page, cycle.pointerId, run.canvasId);
@@ -538,6 +546,7 @@ async function auditScenario(run, scenario, cdp) {
     } catch (error) {
       row.cancelStatus = 'HOLD';
       row.cancelFailure = String(error.stack || error);
+      try { await dispatchNativeTouch(cdp, 'touchCancel', null, 101); } catch {}
     }
 
     // Reselect the same discrete preset after cancellation to prove that each
