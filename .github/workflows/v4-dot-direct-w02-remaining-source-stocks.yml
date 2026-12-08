@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 three remaining valid source and receiver stocks (R307)
+name: PhysForge Dot W02 three remaining valid source and receiver stocks (R313)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
