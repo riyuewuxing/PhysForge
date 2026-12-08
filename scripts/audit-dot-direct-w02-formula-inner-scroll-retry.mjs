@@ -74,6 +74,7 @@ async function state(p){
       }
     }
     const visibleFragments=last?.html.flatMap(x=>x.fragments)||[];
+    clips.push({testId:'__viewport__',overflowY:'viewport',top:0,bottom:innerHeight});
     const allVisible=visibleFragments.length>0&&visibleFragments.every(f=>clips.every(c=>f.top>=c.top-0.5&&f.bottom<=c.bottom+0.5));
     return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},state:d,
       outer:metrics(card),nested:metrics(values),rowCount:rows.length,visualRows,lastVisualRow:last,lastTextFragments:visibleFragments,
