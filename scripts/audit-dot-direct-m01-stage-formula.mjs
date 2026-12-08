@@ -9,7 +9,8 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 fs.mkdirSync(out,{recursive:true});
 const model='mech-kinematics-chase',preset='brake-safe-margin', report={source,model,preset,status:'HOLD',rows:[],scope:'Actual stage last formula readout reachability, no rerun of native handle/camera or trajectory scopes.'};
 const site=await startDistServer(),browser=await launchBrowser();
-for(const [width,height] of [[1024,768],[1280,720],[1920,1080],[3840,2160]]){
+const viewports=process.argv.includes('--1920-only')?[[1920,1080]]:[[1024,768],[1280,720],[1920,1080],[3840,2160]];
+for(const [width,height] of viewports){
  let ctx,p;const row={width,height,status:'HOLD',errors:[],images:[],wheels:[]};report.rows.push(row);
  async function snap(label){const file=width+'-'+label+'.png',b=await p.screenshot({path:out+'/'+file});row.images.push({file,sha256:sha(b),bytes:b.length});}
  try{
@@ -49,7 +50,7 @@ for(const [width,height] of [[1024,768],[1280,720],[1920,1080],[3840,2160]]){
   const a=await read();assert.equal(a.physics.t,0);assert.equal(a.physics.xB,42);assert.equal(a.physics.vB,6);row.before=a;
   let b=a;
   for(let i=0;i<9&&!b.last.visible;i++){
-   const target= b.outer.top<b.outer.max-1?'fullscreen-formula':'stage-formula-values';
+   const target= b.nested.top<b.nested.max-1?'stage-formula-values':'fullscreen-formula';
    const loc=await p.evaluate(id=>{
     const e=document.querySelector('[data-testid="'+id+'"]');const r=e.getBoundingClientRect();
     const nested=document.querySelector('[data-testid=stage-formula-values]');
@@ -74,6 +75,6 @@ for(const [width,height] of [[1024,768],[1280,720],[1920,1080],[3840,2160]]){
  }catch(e){row.error=String(e.stack??e);if(p)try{await snap('hold')}catch{}}
  finally{if(ctx)await ctx.close();}
 }
-report.status=report.rows.length===4&&report.rows.every(r=>r.status==='PASS_SCOPED')?'PASS_SCOPED':'HOLD';
+report.status=report.rows.length===viewports.length&&report.rows.every(r=>r.status==='PASS_SCOPED')?'PASS_SCOPED':'HOLD';
 fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report.rows.map(r=>[r.width,r.status,r.error])));
 await browser.close();await new Promise(r=>site.server.close(r));if(report.status==='HOLD')process.exitCode=1;

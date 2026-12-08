@@ -200,12 +200,15 @@ try {
       return el && getComputedStyle(el).cursor === 'pointer';
     }, canvasId);
     await takeScreenshot(page, 'faraday-disk-stock-radius-handle.png');
+    const capturedViews=[];
     await page.mouse.down();
-    for(let k=1;k<=12;k++){
+    try { for(let k=1;k<=12;k++){
       const live=await readStage(page), point=worldToClient(live,1-.2*k/12,0);
       await page.mouse.move(point.x,point.y);
-    }
-    await page.mouse.up();
+      const sample=await readStage(page);
+      capturedViews.push({seq:k, radius:sample.frame.loopSizeL,view:sample.view});
+    } } finally { await page.mouse.up(); }
+    report.capturedViews=capturedViews;
 
     await page.waitForFunction(({ id, name }) => {
       const el = document.querySelector('[data-testid="' + id + '"]');
@@ -253,7 +256,7 @@ try {
     assert.ok(events.some(e => e.type === 'pointerup' && e.trusted && e.pointerType === 'mouse'),
       'radius gesture must finish with the captured real pointer');
     for (const key of ['scale', 'offsetX', 'offsetY']) {
-      assert.ok(close(actual.view[key], initial.view[key], 1e-6),
+      assert.ok(capturedViews.length===12&&capturedViews.every(sample=>close(sample.view[key],initial.view[key],1e-6)),
         'canvas camera must remain frozen through direct radius edit (' + key + ')');
     }
 

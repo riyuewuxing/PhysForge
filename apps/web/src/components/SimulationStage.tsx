@@ -4910,7 +4910,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 if(h){
                   canvas.setPointerCapture?.(e.pointerId);
                   dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,
-                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')||(plugin.meta.id==='mech-shm-resonance'&&h.id==='initial-bob-pose')||(plugin.meta.id==='thermo-cycles-kinetic-md'&&h.id==='carnot-t-hot')?{...effectiveVp}:undefined };
+                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')||(plugin.meta.id==='mech-shm-resonance'&&h.id==='initial-bob-pose')||(plugin.meta.id==='thermo-cycles-kinetic-md'&&h.id==='carnot-t-hot')||(plugin.meta.id==='em-wireframe-rotation'&&latestRef.current.params.mode==='faraday-disk'&&h.id==='loop-size')?{...effectiveVp}:undefined };
                   hoveredHandleIdRef.current = h.id;
                   canvas.style.cursor = 'grabbing';
                   if(h.requiredLayer)renderFrameToCanvas();

@@ -532,7 +532,8 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.acScopeBoundsFit(ss,pp,v,safe)){const next=model.fitAcScopeViewport(ss,pp,v,safe);if(next)viewportRef.current=next;}
     }
-    if(wireSlice&&drawState!==null){
+    // Do not refit the classroom disk's camera between captured radius events.
+    if(wireSlice&&drawState!==null&&!(pm.mode==='faraday-disk'&&directDragRef.current)){
       const model=targetPlugin as unknown as WireSlicePlugin,v=viewportRef.current,pp=pm as WireframeParams,ss=drawState as WireframeState;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.wireBoundsFit(ss,pp,v,safe)){const next=model.fitWireViewport(ss,pp,v,safe);if(next)viewportRef.current=next;}
