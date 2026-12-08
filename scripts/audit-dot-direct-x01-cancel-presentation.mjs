@@ -66,11 +66,15 @@ function assertPhysicalInvariant(before,after,label){
 function zeroHandlePoint(info){
   const {state:d,view:v,box:r}=info;
   assert.ok(d&&v&&Number.isFinite(d.zeroX),'X01 real rendered zero position is missing');
-  assert.ok(Number.isFinite(v.width)&&Number.isFinite(v.height)&&v.scale>0,'X01 measured camera unavailable');
-  const ppm=.24*Math.min(v.width,v.height)*v.scale;
-  const sx=v.width*.45+v.offsetX+d.zeroX*ppm;
-  const sy=v.height*.5+v.offsetY-1.20*ppm;
-  return {x:r.x+sx*r.width/v.width,y:r.y+sy*r.height/v.height,world:{x:d.zeroX,y:1.20},ppm};
+  assert.ok(Number.isFinite(v.width)&&Number.isFinite(v.height)&&v.width>0&&v.height>0,'X01 measured camera unavailable');
+  assert.ok(Array.isArray(d.screenBounds)&&d.screenBounds.length===2,'actual rendered ruler/graph anchor telemetry is missing');
+  const bounds=d.screenBounds;
+  const ppm=(bounds[1].x-bounds[0].x)/3.5;
+  assert.ok(Number.isFinite(ppm)&&ppm>0,'actual screen-bounds scale is invalid');
+  const sx=bounds[0].x+(d.zeroX+1.75)*ppm;
+  const sy=bounds[0].y+(1.34-1.20)*ppm;
+  return {x:r.x+sx*r.width/v.width,y:r.y+sy*r.height/v.height,world:{x:d.zeroX,y:1.20},ppm,
+    sourceBounds:bounds,sourceOffset:d.offset};
 }
 async function stageHit(point){
   return await page.evaluate(({x,y})=>{
