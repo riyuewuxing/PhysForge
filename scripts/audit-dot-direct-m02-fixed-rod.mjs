@@ -200,10 +200,19 @@ async function runHost(host,origin){
     await formula.waitFor({state:'visible',timeout:10000});
     let readout=formula;
     if(host==='web'){
-      const button=page.getByTestId('btn-stage-readouts');
+      // Numeric stage formulas are intentionally under real presentation UI.
+      // Keep native handle, angle, and physical tests in the ordinary Web host.
+      await page.getByTestId('btn-fullscreen-speech').click();
+      const presentation=page.getByTestId('fullscreen-formula');
+      await presentation.waitFor({state:'visible'});
+      const retained=await waitForRendered(page,host,CASE.targetAngleDeg);
+      check(row,'entering true presentation keeps the exact paused fixed-rod observables',
+        retained.rendered.t===0&&Math.abs(retained.rendered.supportMomentNm-expected.supportMomentNm)<1e-6,
+        {actual:retained.rendered.supportMomentNm,time:retained.rendered.t});
+      const button=presentation.getByTestId('btn-stage-readouts');
       await button.waitFor({state:'visible'});
       if(await button.getAttribute('aria-expanded')!=='true')await button.click();
-      readout=page.getByTestId('stage-formula-values').locator('[data-readout-id="eq-moment"]');
+      readout=presentation.getByTestId('stage-formula-values').locator('[data-readout-id="eq-moment"]');
       await readout.waitFor({state:'visible'});
       await page.waitForFunction(value=>document.querySelector('[data-testid="stage-formula-values"] [data-readout-id="eq-moment"]')?.textContent?.includes(value),expected.supportMomentNm.toFixed(3),{timeout:10000});
     }
