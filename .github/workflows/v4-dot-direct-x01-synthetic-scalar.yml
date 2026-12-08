@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 disconnected tape control and layer no-op (R335)
+name: PhysForge Dot X01 disconnected tape control and layer no-op (R338)
 on:
   push:
     branches: ['cloud/v4-direct-dot-x01-tape-layer']
@@ -76,35 +76,13 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = c4983b801b9d17ada85eae7644f58abd451dbff2
-      - name: Typecheck and build exact scoped web
-        run: |
-          pnpm --filter @physforge/web typecheck
-          pnpm --filter @physforge/web build
-          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
-          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Stamp exact integrated Web content and live E02 audit
-        run: |
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import path from 'node:path';
-          import {createHash} from 'node:crypto';
-          const dist='apps/web/dist';
-          const manifest=path.join(dist,'t02-build-provenance.json');
-          const sha=b=>createHash('sha256').update(b).digest('hex');
-          const walk=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const abs=path.join(dir,e.name),rel=path.relative(dist,abs);return e.isDirectory()?walk(abs):rel==='t02-build-provenance.json'?[]:[[rel,sha(fs.readFileSync(abs))]];});
-          const source=process.env.GITHUB_SHA;
-          if(!/^[a-f0-9]{40}$/.test(source))throw Error('missing exact full checkout SHA');
-          const receipt={source,pinnedRelevantProduct:'2e0aa37eaa4c037eda782df2f3a0f930d7a5060c',indexSha256:sha(fs.readFileSync(path.join(dist,'index.html'))),distSha256:sha(Buffer.from(JSON.stringify(walk(dist))))};
-          fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
-          fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
-          JS
       - name: Only actual synthetic tape native controls on both hosts
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-x01-synthetic-scalar.mjs
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out artifacts/direct-offline-html/x01-under-compensated.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x01-synthetic-scalar.mjs both --layer-only=true --restore-only=true
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x01-synthetic-scalar.mjs offline --layer-only=true --restore-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

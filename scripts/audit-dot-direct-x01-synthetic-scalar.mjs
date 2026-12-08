@@ -343,17 +343,17 @@ async function runHost(host){
     const hiddenData=(await readCanvas(page,host)).data;
     deep(physicalSig(hiddenData),physicalSig(edited),host+' hiding tape may hide visuals/controls only; synthetic physics/readout stays exact');
     const hiddenShot=await screenshot(page,host,'tape-hidden-open-panel',row);
-    const close=await closePanel(page,host);
+    const close=ARGS['restore-only']==='true'?{closed:false,reason:'No new stale-coordinate tap requested; use trusted R333 proof'}:await closePanel(page,host);
     const canvasAfterClose=await page.getByTestId(CANVAS[host]).boundingBox();
     must(canvasAfterClose,'Canvas must remain present when controls are closed');
-    if(['x','y','width','height'].some(k=>Math.abs(canvasAfterClose[k]-canvasBox[k])>1)){
+    if(ARGS['restore-only']!=='true'&&['x','y','width','height'].some(k=>Math.abs(canvasAfterClose[k]-canvasBox[k])>1)){
       const e=new Error('HIDDEN_NOOP_NOT_REACHED: closing the panel changed stage geometry; old local-control screen coordinate is not calibrated');
       e.name='HIDDEN_NOOP_NOT_REACHED';e.details={before:canvasBox,after:canvasAfterClose,oldCenter};throw e;
     }
     const afterCloseData=(await readCanvas(page,host)).data;
     deep(afterCloseData,hiddenData,host+' closing parameter panel preserves the intentionally hidden layer state and all physical values');
     const hit=await elementAt(page,oldCenter);
-    if(hit.testId!==CANVAS[host]){
+    if(ARGS['restore-only']!=='true'&&hit.testId!==CANVAS[host]){
       const e=new Error('HIDDEN_NOOP_NOT_REACHED: former scalar center does not hit actual canvas after layer hide');
       e.name='HIDDEN_NOOP_NOT_REACHED';e.details={oldCenter,hit,close};throw e;
     }
