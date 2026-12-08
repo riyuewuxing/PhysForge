@@ -325,6 +325,7 @@ async function run() {
     }
   } finally {
     await browser.close();
+    if (site?.server) await new Promise(resolve => { site.server.close(resolve); site.server.closeAllConnections?.(); });
   }
   await fs.promises.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   process.stdout.write(JSON.stringify(report, null, 2) + '\n');

@@ -37,7 +37,8 @@ const paramSchema: readonly ParamFieldSpec<TransformerGridParams>[] = [
   { key: 'n2Ratio', kind: 'number', label: '副线圈1匝比 n₂', unit: '', min: 1, max: 10, step: 1, defaultValue: 1 },
   { key: 'n3Ratio', kind: 'number', label: '副线圈2匝比 n₃', unit: '', min: 1, max: 10, step: 1, defaultValue: 1 },
   { key: 'loadR2', kind: 'number', label: '单用户电阻 R₂', unit: 'Ω', min: 10, max: 100, step: 5, defaultValue: 50 },
-  { key: 'loadR3', kind: 'number', label: '第2副路电阻 R₃', unit: 'Ω', min: 10, max: 100, step: 5, defaultValue: 40 },
+  // Include the authored 27.5 Ω stock without native range coercion to 30 Ω.
+  { key: 'loadR3', kind: 'number', label: '第2副路电阻 R₃', unit: 'Ω', min: 10, max: 100, step: 2.5, defaultValue: 40 },
   { key: 'branch3Closed', kind: 'boolean', label: '闭合第 2 副路开关', defaultValue: true },
   { key: 'baselineParallelUsers', kind: 'number', label: '基准并联用户数', unit: '户', min: 1, max: 5, step: 1, defaultValue: 1 },
   { key: 'parallelUsersCount', kind: 'number', label: '当前并联用户数', unit: '户', min: 0, max: 6, step: 1, defaultValue: 2 },
