@@ -207,9 +207,10 @@ async function receiver(p,file,row){
  const expectedSamples=Math.max(0,r.stepsRun-firstEligibleTick+1);
  assert.ok(Number.isSafeInteger(r.screenAverageSamples)&&r.screenAverageSamples>0,row.host+' real positive receiver sample count');
  assert.equal(r.screenAverageSamples,expectedSamples,row.host+' actual sample count matches inclusive solver-tick lattice');
- const sampleWindowDuration=expectedSamples*r.solverDt;
- near(sampleWindowDuration,(r.stepsRun-firstEligibleTick+1)*r.solverDt,1e-12,
-   row.host+' physical receiver duration equals actual sampled solver ticks times dt');
+ const expectedSampleWindowDuration=expectedSamples*r.solverDt;
+ const sampleWindowDuration=r.screenAverageSamples*r.solverDt;
+ near(sampleWindowDuration,expectedSampleWindowDuration,1e-12,
+   row.host+' measured receiver duration from observed samples matches independent solver-tick lattice');
  if(r.screenAverageDuration!==undefined)near(r.screenAverageDuration,sampleWindowDuration,1e-10,
    row.host+' published receiver duration matches sampled tick lattice');
  assert.ok(Number.isFinite(r.courantNumber)&&r.courantNumber>0&&r.courantNumber<=.45+1e-12,row.host+' CFL bound under edited speed');
