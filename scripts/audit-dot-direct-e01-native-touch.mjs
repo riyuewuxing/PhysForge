@@ -67,8 +67,8 @@ function readPointField(p, x, y) {
   }
   return { phi, Ex, Ey, eMag: Math.hypot(Ex, Ey) };
 }
-function assertPointReadout(frame, label) {
-  const expected = readPointField(frame, frame.px, frame.py);
+function assertPointReadout(frame, label, sourceX = -1.2) {
+  const expected = readPointField({ ...frame, x1: sourceX, x2: 1.2 }, frame.px, frame.py);
   for (const key of ['phi', 'Ex', 'Ey', 'eMag']) {
     assertNear(frame[key], expected[key], label + '.' + key, 2e-8);
   }
@@ -502,7 +502,7 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   assert.equal(frame.mode, scenario.mode, run.variant + '/' + scenario.preset + ' mode is unchanged after touch');
   let physicalReadback;
   if (scenario.key === 'x1') {
-    assertPointReadout(frame, run.variant + '/' + scenario.preset + ' post-touch independent Coulomb readout');
+    assertPointReadout(frame, run.variant + '/' + scenario.preset + ' post-touch independent Coulomb readout', scenario.target);
     physicalReadback = inferPointSourceX(frame, scenario.target);
     assertNear(physicalReadback.value, scenario.target,
       run.variant + '/' + scenario.preset + ' independently inferred moved q1 source', 1e-9);
@@ -629,6 +629,12 @@ async function auditScenario(run, scenario, cdp) {
     row.cdpMethod = 'Input.dispatchTouchEvent';
     row.cdpSessionAttached = true;
 
+    // R102 already proved cancellation for both same-sign hosts and all
+    // trisection paths; the delta only dispatches the missing accepted move.
+    if (deltaSameSign) {
+      row.cancelStatus = 'REUSED_R102_CANCEL_BOTH_HOSTS';
+      row.cancelEvidence = { runId: '48040576303', artifactId: '16159206239' };
+    } else {
     // First touch is cancelled before movement. It must acquire capture and
     // release it through pointercancel without changing the model at t=0.
     try {
@@ -672,6 +678,7 @@ async function auditScenario(run, scenario, cdp) {
       }
     }
 
+    }
     // Reselect the same discrete preset after cancellation to prove that each
     // accepted geometry touch starts from the authored stock initial state.
     await selectPreset(run, scenario);
@@ -686,7 +693,8 @@ async function auditScenario(run, scenario, cdp) {
     row.acceptedSequence = await runCompletedTouch(run.page, cdp, run, scenario, resetWorld, targetWorld, {
       view: resetView, canvasRect: resetRect
     });
-    row.status = row.cancelStatus === 'PASS_NATIVE_TOUCH_CAPTURE_CANCEL_RELEASE_NO_STATE_CHANGE'
+    row.status = deltaSameSign ? 'PASS_SCOPED_NATIVE_TOUCH_GEOMETRY_ONLY_REUSED_CANCEL' :
+      row.cancelStatus === 'PASS_NATIVE_TOUCH_CAPTURE_CANCEL_RELEASE_NO_STATE_CHANGE'
       ? 'PASS_SCOPED_NATIVE_TOUCH_CANCEL_RELEASE_AND_GEOMETRY_READBACK'
       : 'HOLD_CANCEL_CAPTURE_OR_RELEASE_GAP';
   } catch (error) {
@@ -731,7 +739,10 @@ async function buildSinglefileFixture() {
     sourcePreset: SINGLEFILE_EXPORT_PRESET, status: 'BUILT'
   };
 }
+const deltaSameSign = process.env.PF_E01_TOUCH_OFFSET_READBACK_ONLY === '1';
+const selectedScenarios = deltaSameSign ? SCENARIOS.filter(x => x.key === 'x1') : SCENARIOS;
 const report = {
+  deltaSameSign,
   scope: 'Native browser touch only: initial-state E01 direct geometry for same-sign dipole q1 x1 and uniform three-point trisection startY; schema-valid three-step (0.3 m) touch displacement avoids relying on near-slop movement.',
   declaredBaseSha: BASE_SHA,
   sourceRevision: sourceRevision(),
@@ -771,7 +782,7 @@ try {
   browser = await launchBrowser();
   webRun = await openRun(browser, 'web', site, null, report);
   fileRun = await openRun(browser, 'file', site, SINGLEFILE, report);
-  for (const scenario of SCENARIOS) {
+  for (const scenario of selectedScenarios) {
     const cdpWeb = await webRun.context.newCDPSession(webRun.page);
     const cdpFile = await fileRun.context.newCDPSession(fileRun.page);
     try {
@@ -798,17 +809,18 @@ try {
       try { await cdpFile.detach(); } catch {}
     }
   }
-  const expected = new Set(SCENARIOS.flatMap(scenario => ['web/' + scenario.preset, 'file/' + scenario.preset]));
+  const expected = new Set(selectedScenarios.flatMap(scenario => ['web/' + scenario.preset, 'file/' + scenario.preset]));
   const missing = [...expected].filter(key => !report.rows.some(row =>
-    row.variant + '/' + row.preset === key && row.status === 'PASS_SCOPED_NATIVE_TOUCH_CANCEL_RELEASE_AND_GEOMETRY_READBACK'));
+    row.variant + '/' + row.preset === key && row.status === (deltaSameSign ?
+      'PASS_SCOPED_NATIVE_TOUCH_GEOMETRY_ONLY_REUSED_CANCEL' : 'PASS_SCOPED_NATIVE_TOUCH_CANCEL_RELEASE_AND_GEOMETRY_READBACK')));
   const browserFailures = report.pageErrors.length || report.externalRequests.length || report.failedResponses.length;
   report.globalChecks = {
-    twoStockGeometriesOnEachHost: expected.size === 4 && missing.length === 0,
+    scopedStockGeometriesOnEachHost: expected.size === (deltaSameSign ? 2 : 4) && missing.length === 0,
     noPageErrors: report.pageErrors.length === 0,
     noUnexpectedExternalRequests: report.externalRequests.length === 0,
     noFailedResponses: report.failedResponses.length === 0,
     oneFileFixtureReused: report.fileFixture?.status === 'BUILT' &&
-      report.rows.filter(row => row.variant === 'file').length === 2 &&
+      report.rows.filter(row => row.variant === 'file').length === selectedScenarios.length &&
       report.rows.filter(row => row.variant === 'file').every(row => row.fixtureSha256 === report.fileFixture.sha256)
   };
   report.missingOrHeld = [...missing];

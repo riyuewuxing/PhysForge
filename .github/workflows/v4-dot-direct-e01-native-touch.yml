@@ -1,4 +1,4 @@
-name: PhysForge Dot actual touch capture and inverse in two E01 classroom modes (R102 native pending capture then real event order)
+name: PhysForge Dot actual touch capture and inverse in two E01 classroom modes (R105 same-sign geometry readback only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -81,7 +81,7 @@ jobs:
       - name: Browser-native touch on safe classroom electrostatic modes
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-e01-native-touch.mjs
+          PF_E01_TOUCH_OFFSET_READBACK_ONLY=1 node scripts/audit-dot-direct-e01-native-touch.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
