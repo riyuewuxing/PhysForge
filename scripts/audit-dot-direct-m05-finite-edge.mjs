@@ -46,7 +46,7 @@ const PINS=[
   ['simulations/mech-block-conveyor/PHYSICS_SPEC.md','4d399e97401cb5c6f5b8678e6322ccaab0b182fd'],
   ['apps/web/src/App.tsx','474fb402dd40d8d87cb23c1f59dbfb0173e62480'],
   ['apps/web/src/store/useClassroomStore.ts','4fd6cc3af64a23ca680c89a3ae60fd7134877d4b'],
-  ['apps/web/src/components/RightControlPanel.tsx','6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730'],
+  ['apps/web/src/components/RightControlPanel.tsx','86b956bcd8a41234b0e5899e692ad25c7c2f581e'],
   ['apps/web/src/components/SimulationStage.tsx','8033019db7d1ec72382979e3f83303f9e10b43b1'],
   ['apps/singlefile-exporter/src/SingleFileApp.tsx','aa86241dcc7a2c46fa2d3a5ee7c6dfc217e6bb81'],
   ['apps/singlefile-exporter/export.mjs','95ebdc93b3b0e132f4d81fb29feed30c2842331a'],
@@ -54,6 +54,7 @@ const PINS=[
   ['scripts/visual-audit.mjs','d16be8bfe52288d66dd30804c570b8ebee7d2c45']
 ];
 const CURRENT_HOST_ONLY_OVERRIDES=Object.freeze({
+  'apps/singlefile-exporter/src/SingleFileApp.tsx':'80ff4ce87c04cf6c47714a83ab6db82ea30e9fab',
   'apps/web/src/components/RightControlPanel.tsx':'6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730',
   'apps/web/src/components/SimulationStage.tsx':'5c394eba7c545072546f1e785e127a362c3ceee6'
 });

@@ -1,4 +1,4 @@
-name: PhysForge Dot exact M05 classroom finite endpoint (R450)
+name: PhysForge Dot exact M05 classroom finite endpoint (R453 pins corrected)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -76,7 +76,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 5c394eba7c545072546f1e785e127a362c3ceee6
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = aa86241dcc7a2c46fa2d3a5ee7c6dfc217e6bb81
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 80ff4ce87c04cf6c47714a83ab6db82ea30e9fab
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck

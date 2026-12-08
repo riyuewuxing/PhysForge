@@ -220,7 +220,7 @@ async function assertRenderedReadouts(page, state, label) {
   ];
   const result = [];
   for (const [key, value, unit] of expected) {
-    const locator = page.getByTestId('b2-' + key);
+    const locator = page.getByTestId((page.url().startsWith('file:')?'sf-b2-':'b2-') + key);
     await locator.waitFor({ state: 'visible' });
     const text = (await locator.innerText()).replace(/\s+/g, ' ').trim();
     const match = text.match(/^([-+]?\d+(?:\.\d+)?)/);
@@ -279,7 +279,7 @@ async function switchLocator(page, file) {
     return inputs.map((input, index) => ({ input, index, label: input.closest('label') }))
       .filter(item => normalize(item.label?.innerText) === text)
       .map(item => ({ index: item.index, label: normalize(item.label?.innerText), checked: item.input.checked }));
-  }, caption);
+  }, caption(file));
   assert.equal(matches.length, 1, 'exact actual RC switch caption maps to one native checkbox: ' + JSON.stringify(matches));
   return { locator: panel.locator('input[type="checkbox"]').nth(matches[0].index), match: matches[0] };
 }
@@ -297,6 +297,7 @@ async function clickSwitch(page, file, row, expectedBefore, expectedAfter, phase
   const result = await switchLocator(page, file);
   const toggle = result.locator;
   assert.equal(await toggle.isChecked(), expectedBefore, phase + ' begins in exact expected switch state');
+  await toggle.scrollIntoViewIfNeeded();
   const box = await toggle.boundingBox();
   assert.ok(box && box.width > 0 && box.height > 0, phase + ' native checkbox has measured visible geometry');
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -341,7 +342,7 @@ async function clickSwitch(page, file, row, expectedBefore, expectedAfter, phase
   }
   const snapshot = checkState(state, expectedAfter, phase);
   row.phases.push({
-    phase, caption, switchBefore: expectedBefore, switchAfter: expectedAfter,
+    phase, caption:caption(file), switchBefore: expectedBefore, switchAfter: expectedAfter,
     native: { bounds: box, point, hit, pointerId: down.pointerId, events },
     state: snapshot, renderedReadouts: readouts,
     modelGroups: { circuitSource: sourceGroup, capacitorDischarge: capacitorGroup },
