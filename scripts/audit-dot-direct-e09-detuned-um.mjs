@@ -46,9 +46,11 @@ const near = (label, actual, expected, tolerance = 0.001) => {
     label + ': expected ' + expected + ' ± ' + tolerance + ', received ' + actual);
 };
 const readParam = async (page, host, key) => {
-  const field = page.getByTestId((host === 'file' ? 'sf-param-' : 'param-slider-') + key);
-  await field.waitFor({ state: 'attached' });
-  return field.inputValue();
+  // Enum and inactive numeric inspector controls need not have test IDs or be mounted.
+  // These are the parameter values attached by the product to the actually painted LC frame.
+  const rendered = await readRendered(page, host);
+  assert.ok(rendered && Object.hasOwn(rendered, key), 'missing rendered parameter ' + key);
+  return rendered[key];
 };
 async function readRendered(page, host) {
   const canvasId = host === 'file' ? 'sf-canvas' : 'simulation-canvas';
@@ -210,10 +212,10 @@ async function run() {
     assert.equal(await editor.evaluate(el => el.checkValidity()), true, '12 V must lie on the native 2 V lattice');
     const apply = editor.locator('xpath=..').getByRole('button', { name: '应用' });
     if (offline) await apply.tap(); else await apply.click();
-    const sourceId = (offline ? 'sf-param-' : 'param-slider-') + 'driveVoltAmpUm';
-    await page.waitForFunction(({ id, value }) =>
-      Number(document.querySelector('[data-testid="' + id + '"]')?.value) === value,
-      { id: sourceId, value: 12 });
+    await page.waitForFunction(id => {
+      const raw = document.querySelector('[data-testid="' + id + '"]')?.dataset.lcRendered;
+      return Boolean(raw) && JSON.parse(raw).driveVoltAmpUm === 12;
+    }, canvasId);
 
     const edited = {
       ...stock,

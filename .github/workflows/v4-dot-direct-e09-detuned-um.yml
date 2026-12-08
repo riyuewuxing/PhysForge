@@ -1,4 +1,4 @@
-name: PhysForge Dot E09 exact classroom detuned native amplitude (R420)
+name: PhysForge Dot E09 exact classroom detuned native amplitude (R425)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
