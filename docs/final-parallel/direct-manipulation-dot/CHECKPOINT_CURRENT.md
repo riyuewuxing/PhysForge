@@ -90,3 +90,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R182 authoritative checkpoint
 
 [Exact verified scopes](RECEIPT_R182_W02_E02_M11_EXACT.md): 124/256 Web, 124/256 file, 121/256 both (47.3%), 2/42 complete. W02 all stock representative now with a real invalid recovery; new E02 file only applied. M11 remaining native file camera opt-in not yet signed. No formal V4 change.
+
+## R186 authoritative checkpoint
+
+[R183–185 exact evidence](RECEIPT_R186_T01_THREE_STOCKS_AND_OPEN_CASES.md): 127/256 Web, 127/256 file, 124/256 both, complete C01/E01 (2/42). T01 three new; one exact remains. O01 grating and E02 Web held, scope fixes in progress.
