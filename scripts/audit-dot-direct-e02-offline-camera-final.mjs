@@ -24,6 +24,8 @@ import {launchBrowser} from './visual-audit.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const MODEL='em-capacitor-millikan';
 const PRESET='millikan-oil-drop-balance';
+const FLAGS=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{const i=x.indexOf('=');return[i<0?x.slice(2):x.slice(2,i),i<0?'true':x.slice(i+1)];}));
+const PINCH_RESET_ONLY=FLAGS['pinch-reset-only']==='true';
 const OUT=path.resolve(ROOT,'artifacts/dot-direct-e02-offline-camera-final');
 const SHA=bytes=>createHash('sha256').update(bytes).digest('hex');
 const PRODUCT_SOURCE=(process.env.PHYSFORGE_PRODUCT_SHA||'').trim();
@@ -40,7 +42,7 @@ const SOURCES=[
 const report={
  schema:'physforge.dot-direct.e02-offline-camera-final.v1',
  scope:'One disconnected millikan-oil-drop-balance standalone fixture; native background pan, cursor-anchored wheel zoom, two real browser touch contacts/pinch, and separate camera reset. No direct physics parameter is changed.',
- model:MODEL,preset:PRESET,host:'actual disconnected file:// SingleFile HTML',
+ model:MODEL,preset:PRESET,runMode:PINCH_RESET_ONLY?'pinch-reset-only':'full-camera-delta',host:'actual disconnected file:// SingleFile HTML',
  productSource:PRODUCT_SOURCE||'MISSING_ENV_PHYSFORGE_PRODUCT_SHA',sourceCommit:SOURCE_COMMIT,
  sourceFiles:[],sourceContract:null,export:null,browser:null,fixture:null,
  limitations:[
@@ -256,7 +258,7 @@ async function safePoint(page,rect,label){
 }
 async function safeTouchPair(page,rect){
  const fractions=[.50,.45,.55,.40,.60,.32,.68,.24,.76,.18,.82];
- for(const [fx,fy] of fractions)for(const [dx,dy] of [[52,0],[0,52],[42,18],[42,-18]]){
+ for(const fy of fractions)for(const fx of fractions)for(const [dx,dy] of [[52,0],[0,52],[42,18],[42,-18]]){
   const points=[
    {id:71,x:Math.round(rect.x+rect.width*fx-dx/2),y:Math.round(rect.y+rect.height*fy-dy/2)},
    {id:72,x:Math.round(rect.x+rect.width*fx+dx/2),y:Math.round(rect.y+rect.height*fy+dy/2)}
@@ -410,6 +412,54 @@ async function auditFile(browser,fixture){
    assert.ok(Number.isFinite(prepared.s[key]),'prepared rendered physical value is finite: '+key);
   row.prepared={rendered:baseline,inputs:inputBaseline,physicsDigest:baselineDigest,view:baselineView,fixtureOnly:{nativeSingleStepClicks:1,ongoingTrajectoryClaim:false},
    screenshot:await screenshot(page,'prepared-positive-time-state')};
+
+  if(PINCH_RESET_ONLY){
+   // The prior R243 run already verified pan and anchored wheel on this exact
+   // fixture. In focused mode, use no pan/wheel assertions or repeated host
+   // scopes: a fresh genuine native pinch itself creates the nonidentity camera
+   // that the separate reset must restore.
+   const pinch=await nativePinch(page,cdp,prepared.rect,baseline,inputBaseline,baselineDigest);
+   const pinched=await read(page);
+   assertPhysicalSame(pinched.s,baseline,'focused two-contact pinch');
+   await assertInputsSame(page,inputBaseline,'focused two-contact pinch');
+   assert.equal(stateDigest(pinched.s,await inputSnapshot(page)),baselineDigest,'focused pinch preserves physics-plus-input digest');
+   const pinchedStable=await waitCameraStable(page,pinched.v,'focused pinch');
+   row.gestures.pinch={status:'PASS_TWO_CONTACT_NATIVE_FILE_PINCH',...pinch,stableCamera:pinchedStable.v,
+    physicalStateUnchanged:true,hardwareTouch:'NOT_RUN_CDP_BROWSER_TOUCH_ONLY'};
+   const resetPoint=await safePoint(page,pinchedStable.rect,'focused camera reset target');
+   const beforeReset=await read(page);
+   assertPhysicalSame(beforeReset.s,baseline,'focused camera reset precondition');
+   await assertInputsSame(page,inputBaseline,'focused camera reset precondition');
+   assert.equal(stateDigest(beforeReset.s,await inputSnapshot(page)),baselineDigest,'focused pre-reset digest remains unchanged');
+   assert.ok(Math.abs(beforeReset.v.scale-baselineView.scale)>1e-4||Math.abs(beforeReset.v.offsetX-baselineView.offsetX)>1e-3||Math.abs(beforeReset.v.offsetY-baselineView.offsetY)>1e-3,
+    'actual native pinch created a nonidentity camera for the separate reset');
+   const resetStart=(await traces(page)).dblclick.length;
+   await page.mouse.move(resetPoint.x,resetPoint.y);
+   assert.notEqual(await canvas.evaluate(el=>getComputedStyle(el).cursor),'pointer','focused reset target is not a direct handle');
+   await page.mouse.dblclick(resetPoint.x,resetPoint.y,{delay:80});
+   await page.waitForFunction(({scale,offsetX,offsetY})=>{
+    const v=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.capacitorView||'null');
+    return v&&Math.abs(v.scale-scale)<1e-5&&Math.abs(v.offsetX-offsetX)<1e-4&&Math.abs(v.offsetY-offsetY)<1e-4;
+   },baselineView,{timeout:10000});
+   await page.waitForTimeout(120);
+   const reset=await read(page),resetEvents=(await traces(page)).dblclick.slice(resetStart);
+   assertPhysicalSame(reset.s,baseline,'focused separate camera-only reset');
+   await assertInputsSame(page,inputBaseline,'focused separate camera-only reset');
+   const resetDigest=stateDigest(reset.s,await inputSnapshot(page));
+   assert.equal(resetDigest,baselineDigest,'focused camera reset preserves physics-plus-input digest');
+   cameraSame(reset.v,baselineView,'focused camera reset restores authored starting view',1e-4);
+   assert.ok(resetEvents.some(e=>e.trusted),'focused reset is a genuine trusted browser double-click');
+   assert.ok(resetEvents.every(e=>e.x>=reset.rect.x&&e.x<=reset.rect.x+reset.rect.width&&e.y>=reset.rect.y&&e.y<=reset.rect.y+reset.rect.height),
+    'focused reset event lands inside actual canvas bounds');
+   row.gestures.reset={status:'PASS_DISTINCT_CAMERA_RESET_PHYSICS_UNCHANGED',physicsDigest:resetDigest,point:resetPoint,
+    before:beforeReset.v,after:reset.v,events:resetEvents,modelResetButtonUsed:false,physicalStateUnchanged:true,
+    screenshot:await screenshot(page,'after-focused-camera-reset')};
+   row.events=await traces(page);
+   assert.deepEqual(row.browserErrors,[],'focused standalone file page has no console/page errors');
+   assert.deepEqual(row.network,[],'focused disconnected file fixture makes no HTTP(S) requests');
+   row.status='PASS_SCOPED_DISCONNECTED_E02_CAMERA_ONLY';
+   return row;
+  }
 
   // Native background pan: use real hit-tests and reject active direct handles.
   const start=await safePoint(page,prepared.rect,'pan start');
