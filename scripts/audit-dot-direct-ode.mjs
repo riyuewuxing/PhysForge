@@ -141,7 +141,7 @@ const run=async(host)=>{
     const exprField=host==='web'?page.locator('#param-exprText'):page.getByTestId('sf-param-exprText');
     assert.equal(await exprField.count(),0,'Custom/untrusted expression input must remain absent for the harmonic template');
     const before=await parseState(page,host);
-    const pointerUsed=await dragInitial(page,host,before,host==='web');
+    const pointerUsed=await dragInitial(page,host,before,host==='web'||Boolean(before.view));
     const pointerReason=pointerUsed?'Native pointer moved the initial-state handle and the rendered state read back the requested x0/v0.':!before.view?'This host does not expose measured odeView coordinates; a faithful canvas pointer target is unavailable.':'No active canvas handle was reported at the measured initial-state point; no pointer result is claimed.';
     if(host==='offline')report.offlineDirectPointer={available:pointerUsed,reason:pointerReason};
     if(!pointerUsed){
