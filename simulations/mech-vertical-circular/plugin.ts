@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { verticalCircularStoryDecks } from './storyDecks.js';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec, type Viewport, type ControlHandle, type ParamValue } from '@physforge/sim-sdk';
 import { verticalDiagram,verticalForceVectors,verticalInitialView,fitVerticalViewport,verticalBoundsFit,type VerticalRole } from './diagram.js';
 import { flightSegmentBox,placeFlightContext,type FlightBox } from './flightContext.js';
 import { placeReleaseInset,releaseInsetGeometry } from './releaseInset.js';
@@ -335,16 +335,37 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     {key:'kineticEnergy',label:'动能 Eₖ',unit:'J',color:'#38bdf8'},
     {key:'potentialEnergy',label:'有向重力势能 Eₚ',unit:'J',color:'#f472b6'}
   ],
-  getControlHandles: (s, params) => s.t>0?[]:[
-    {
-      id: 'radius-handle',
-      label: `R=${params.radius.toFixed(1)}m`,
-      position: { x: params.radius, y: 0 },
-      handleKind: 'radius',
-      color: '#38bdf8',
-      onDrag: (wp) => ({ radius: Number(Math.max(0.8, Math.min(2.5, Math.hypot(wp.x, wp.y))).toFixed(1)) })
+  getControlHandles: (s, params):ControlHandle[] => {
+    if(s.t>0)return [];
+    const center={x:0,y:0};
+    const valid=(wp:{x:number;y:number})=>Number.isFinite(wp.x)&&Number.isFinite(wp.y);
+    const snap=(v:number,min:number,max:number,step:number)=>Number(Math.max(min,Math.min(max,min+Math.round((v-min)/step)*step)).toFixed(1));
+    const handles:ControlHandle[]=[{
+      id:'radius-handle',label:`R=${params.radius.toFixed(1)}m`,
+      origin:center,position:{x:params.radius,y:0},handleKind:'radius',color:'#38bdf8',requiredLayer:'track',
+      onDrag:(wp):Record<string,ParamValue>=>{
+        if(!valid(wp))return {};
+        const requested=Math.hypot(wp.x,wp.y);
+        return Number.isFinite(requested)?{radius:snap(requested,.8,2.5,.2)}:{};
+      }
+    }];
+    if(params.trackMode==='outer-dome'){
+      handles.push({
+        id:'start-angle',label:`θ₀=${params.startAngleDeg.toFixed(1)}°`,
+        origin:center,position:{x:s.x,y:s.y},handleKind:'angle',color:'#fbbf24',
+        onDrag:(wp):Record<string,ParamValue>=>{
+          if(!valid(wp))return {};
+          const radiusFromCenter=Math.hypot(wp.x,wp.y);
+          if(!(Number.isFinite(radiusFromCenter)&&radiusFromCenter>1e-9))return {};
+          const degrees=Math.atan2(wp.x,wp.y)*180/Math.PI;
+          if(!Number.isFinite(degrees))return {};
+          const requested=Math.max(0,Math.min(30,Math.round(degrees*2)/2));
+          return {startAngleDeg:requested};
+        }
+      });
     }
-  ],
+    return handles;
+  },
   getForceVectors:verticalForceVectors,
   referenceFrames: [
     {
