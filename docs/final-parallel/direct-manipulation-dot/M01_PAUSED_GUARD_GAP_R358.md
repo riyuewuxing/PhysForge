@@ -20,7 +20,7 @@
 No product, physics, host, UI, official ledger, Actions workflow or other model is changed. No state injection or direct parameter setter is used.
 
 ## Test status
-- **NOT_RUN**: no browser, public bundle run, HTML export, screenshot or runtime evidence has been produced by this worker. Syntax check is pending.
+- **NOT_RUN**: no browser, public bundle run, HTML export, screenshot or runtime evidence has been produced by this worker. Node v24 `node --check --input-type=module` passed after the readiness-predicate correction.
 - A passing scoped result would only close this paused initial-parameter guard for one named stock in two hosts; it would not close all M01 direct parameters or whole-model acceptance.
 
 ## Scope exclusions
