@@ -1,4 +1,4 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec,type LabelObstacle } from '@physforge/sim-sdk';
 import { advancedItems,advancedDiagram,advancedBounds,advancedViewBounds,fitAdvancedViewport,pendulumBobs,normalCenters,coriolisFrames,type Role } from './geometry.js';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import { chaosNormalCoriolisPresets } from './presets.js';
@@ -194,6 +194,9 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     const colors:Record<Role,string>=paper?{ink:'#172033',muted:'#64748b',main:'#0369a1',shadow:'#be123c',green:'#166534',warm:'#92400e'}:{ink:'#e2e8f0',muted:'#94a3b8',main:'#38bdf8',shadow:'#fb7185',green:'#4ade80',warm:'#fbbf24'};
     const trace=(points:readonly {x:number;y:number}[])=>{if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const z=m.toScreen(p.x,p.y);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y);});ctx.stroke();};
     let coriolisRadiusInkBottom=-Infinity;
+    // Optional host-only visual observation: report the exact text ink just
+    // painted so the double-pendulum caption avoids anchored teaching labels.
+    const reportInk=(vp as typeof vp & {reportHostCaptionObstacle?:(box:LabelObstacle)=>void}).reportHostCaptionObstacle;
     const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=Math.round(11*textScale))=>{
       const a=m.toScreen(x,y);
       ctx.save();ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';
@@ -216,7 +219,9 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
           ctx.restore();return;
         }
       }
-      ctx.fillText(t,a.x,a.y);ctx.restore();
+      ctx.fillText(t,a.x,a.y);
+      if(reportInk){const b=ctx.measureText(t);reportInk({x:a.x+(b.actualBoundingBoxRight-b.actualBoundingBoxLeft)/2,y:a.y+(b.actualBoundingBoxDescent-b.actualBoundingBoxAscent)/2,width:b.actualBoundingBoxRight+b.actualBoundingBoxLeft,height:b.actualBoundingBoxAscent+b.actualBoundingBoxDescent});}
+      ctx.restore();
     };
     const strokeScale=Math.max(1,mark*0.85);
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
