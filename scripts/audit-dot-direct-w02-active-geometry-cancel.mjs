@@ -282,10 +282,11 @@ async function runActiveCancel(file){
     const page=opened.page,initial=opened.initial;
     const touch=await openNativeTouch(page);cdp=touch.cdp;row.touchEnvironment=touch.info;
     const start=initial;
-    const gesture=geometryGesture(start,34,row.host+' active geometry move');
+    const gesture=geometryGesture(start,34,row.host+' active geometry final move');
+    const excursion=geometryGesture(start,42,row.host+' larger valid active geometry excursion');
     const startHit=await canvasHit(page,file,gesture.start.page),endHit=await canvasHit(page,file,gesture.end.page);
     assert.ok(startHit.exactCanvas&&endHit.exactCanvas,row.host+' actual start/end points hit-test to exact canvas');
-    row.route={gesture,startHit,endHit,cdpContactId:CONTACT_ID,coordinates:'trusted Input.dispatchTouchEvent; DOM pointerId observed separately'};
+    row.route={gesture,excursion,startHit,endHit,cdpContactId:CONTACT_ID,coordinates:'trusted Input.dispatchTouchEvent; DOM pointerId observed separately'};
     const original=snapshot(start);
     await dispatchTouch(cdp,'touchStart',[gesture.start.page]);contactActive=true;
     await page.waitForFunction(({x,y})=>(window.__w02ActiveGeometryCancelTrace||[]).some(e=>
@@ -301,11 +302,22 @@ async function runActiveCancel(file){
     assert.deepEqual(snapshot(await read(page,file)),original,row.host+' pointerdown alone leaves actual W02 state unchanged');
     row.pointerDown={domPointerId,cdpContactId:CONTACT_ID,isSeparateIdSource:true,event:down};
     const duration=18,steps=8;
+    const excursionHit=await canvasHit(page,file,excursion.end.page);
+    assert.ok(excursionHit.exactCanvas,row.host+' larger valid excursion remains on real canvas');
     for(let i=1;i<=steps;i++){
       const f=i/steps;
       await dispatchTouch(cdp,'touchMove',[{
-        x:gesture.start.page.x+(gesture.end.page.x-gesture.start.page.x)*f,
-        y:gesture.start.page.y+(gesture.end.page.y-gesture.start.page.y)*f
+        x:gesture.start.page.x+(excursion.end.page.x-gesture.start.page.x)*f,
+        y:gesture.start.page.y+(excursion.end.page.y-gesture.start.page.y)*f
+      }]);
+      await page.waitForTimeout(duration);
+    }
+    assertT0(await waitRenderedSep(page,file,42,row.host+' held finger reaches valid d=42'),42,row.host+' real excursion while same contact active');
+    for(let i=1;i<=steps;i++){
+      const f=i/steps;
+      await dispatchTouch(cdp,'touchMove',[{
+        x:excursion.end.page.x+(gesture.end.page.x-excursion.end.page.x)*f,
+        y:excursion.end.page.y+(gesture.end.page.y-excursion.end.page.y)*f
       }]);
       await page.waitForTimeout(duration);
     }
@@ -314,10 +326,10 @@ async function runActiveCancel(file){
     events=await trace(page);
     const pointerMoves=events.filter(e=>e.type==='pointermove'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&e.pointerId===domPointerId);
     assert.ok(pointerMoves.length>=1,row.host+' one or more trusted native touch pointermoves reached canvas');
-    const endMove=pointerMoves.find(e=>Math.hypot(e.clientX-gesture.end.page.x,e.clientY-gesture.end.page.y)<=3);
+    const endMove=pointerMoves.findLast(e=>Math.hypot(e.clientX-gesture.end.page.x,e.clientY-gesture.end.page.y)<=3);
     assert.ok(endMove,row.host+' actual final native pointermove reached target point');
     assert.ok(endMove.seq>down.seq,row.host+' actual movement occurred after real pointerdown');
-    const measuredMovePx=Math.hypot(endMove.clientX-down.clientX,endMove.clientY-down.clientY);
+    const measuredMovePx=Math.max(...pointerMoves.map(p=>Math.hypot(p.clientX-down.clientX,p.clientY-down.clientY)));
     assert.ok(measuredMovePx>=8,row.host+' active geometry touch moved a meaningful measured CSS distance',{measuredMovePx});
     const capture=events.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&
       e.targetCanvas&&e.pointerId===domPointerId);
