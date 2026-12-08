@@ -1,0 +1,697 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { launchBrowser, startDistServer, selectPreset as selectWebPreset } from './visual-audit.mjs';
+
+// M11 native-touch candidate gate. All touch input is sent through Chromium CDP
+// Input.dispatchTouchEvent; the DOM instrumentation below only observes events.
+const SOURCE_BASE = 'a5366e019497470d6dce63227646aa8a8a2a1f45';
+const MODEL = 'mech-shm-resonance';
+const WEB_CANVAS = 'simulation-canvas';
+const FILE_CANVAS = 'sf-canvas';
+const FRAME_DATASET = 'shmRendered';
+const VIEW_DATASET = 'pendulumFraming';
+const LAYER_ID = 'pendulum';
+const LAYER_LABEL = '非线性摆与等时性幽灵摆';
+const WIDTH = 1024;
+const HEIGHT = 768;
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.resolve(ROOT, 'artifacts/dot-direct-m11-native-touch');
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const CASES = [
+  {
+    preset: 'small-angle-pendulum-reference',
+    behavior: 'safe default 2° small-angle pendulum; native touch remains a modest classroom pose adjustment',
+    stock: { mode: 'pendulum-compare', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 2, dampingGamma: 0, driveAccelAmp: 0, driveOmega: 3.13 },
+    target: { lengthL: 1.4, initialAngleDeg: 6 }
+  },
+  {
+    preset: 'large-angle-nonisochronous',
+    behavior: '60° nonlinear free pendulum versus linear reference; robust visible bob displacement',
+    stock: { mode: 'pendulum-compare', lengthL: 1.2, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 60, dampingGamma: 0, driveAccelAmp: 0, driveOmega: 2.86 },
+    target: { lengthL: 1.4, initialAngleDeg: 55 }
+  },
+  {
+    preset: 'damped-phase-spiral',
+    behavior: 'damped-free state; initial pose is edited without advancing or erasing the dissipative model',
+    stock: { mode: 'damped-free', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 45, dampingGamma: 0.25, driveAccelAmp: 0, driveOmega: 3 },
+    target: { lengthL: 1.6, initialAngleDeg: 30 }
+  },
+  {
+    preset: 'forced-resonance-peak',
+    behavior: 'finite damped forced response; retain the independent drive and damping conditions',
+    stock: { mode: 'forced-resonance', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 2, dampingGamma: 0.45, driveAccelAmp: 0.8, driveOmega: 3.065 },
+    target: { lengthL: 1, initialAngleDeg: 14 }
+  },
+  {
+    preset: 'zero-angle-equilibrium',
+    behavior: 'zero-angle boundary equilibrium moved to a finite release angle; no artificial minimum start angle',
+    stock: { mode: 'pendulum-compare', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 0, dampingGamma: 0, driveAccelAmp: 0, driveOmega: 3 },
+    target: { lengthL: 1.4, initialAngleDeg: 15 }
+  }
+];
+const RESONANCE_NA = {
+  preset: 'undamped-resonance',
+  status: 'N/A_NOT_TOUCHED',
+  reason: 'Exact undamped linear resonance is a scalar singularity case, not a distinct touch-geometry oracle. This native-touch gate leaves it unchanged; R89 physics/geometry evidence is reused and no new resonance claim is made.'
+};
+
+function sourceRevision() {
+  for (const value of [process.env.GITHUB_SHA, process.env.PHYSFORGE_AUDIT_SOURCE_SHA]) {
+    if (value && /^[0-9a-f]{40}$/i.test(value.trim())) return value.trim();
+  }
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  } catch {
+    return 'UNKNOWN';
+  }
+}
+function close(label, actual, expected, tolerance = 2e-8) {
+  assert.ok(Number.isFinite(actual), label + ' is non-finite: ' + String(actual));
+  assert.ok(Math.abs(actual - expected) <= tolerance * Math.max(1, Math.abs(expected)),
+    label + ' expected ' + expected + ' ± relative ' + tolerance + ', got ' + actual);
+}
+function canvasSelector(offline) {
+  return '[data-testid="' + (offline ? FILE_CANVAS : WEB_CANVAS) + '"]';
+}
+function parseDataset(value) {
+  try { return value ? JSON.parse(value) : null; } catch { return null; }
+}
+async function readCanvas(page, offline) {
+  return page.locator(canvasSelector(offline)).evaluate((canvas, names) => {
+    const rect = canvas.getBoundingClientRect();
+    const parse = value => { try { return value ? JSON.parse(value) : null; } catch { return null; } };
+    return {
+      frame: parse(canvas.dataset[names.frame]),
+      viewport: parse(canvas.dataset[names.view]),
+      rect: { x: rect.x, y: rect.y, left: rect.left, right: rect.right,
+        top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height },
+      backing: { width: canvas.width, height: canvas.height },
+      devicePixelRatio: window.devicePixelRatio,
+      touchAction: getComputedStyle(canvas).touchAction
+    };
+  }, { frame: FRAME_DATASET, view: VIEW_DATASET });
+}
+async function waitForFrame(page, offline, expected) {
+  await page.waitForFunction(({ sel, frameName, mode, angle, length }) => {
+    const canvas = document.querySelector(sel);
+    let f;
+    try { f = JSON.parse(canvas?.dataset[frameName] || 'null'); } catch {}
+    return f && f.mode === mode && Math.abs(f.t) < 1e-12 &&
+      Math.abs(f.initialAngleDeg - angle) < 1e-8 && Math.abs(f.lengthL - length) < 1e-8;
+  }, { sel: canvasSelector(offline), frameName: FRAME_DATASET,
+    mode: expected.mode, angle: expected.initialAngleDeg, length: expected.lengthL }, { timeout: 15000 });
+}
+async function selectPreset(page, offline, row) {
+  if (offline) {
+    const toggle = page.getByTestId('sf-toggle-parameters');
+    assert.equal(await toggle.count(), 1, 'standalone M11 parameter panel control missing');
+    if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+    const item = page.locator('[data-testid="sf-preset-list"] [data-preset-id="' + row.preset + '"]');
+    assert.equal(await item.count(), 1, 'standalone exact M11 stock preset missing: ' + row.preset);
+    await item.click();
+    assert.equal(await item.getAttribute('aria-pressed'), 'true',
+      'standalone exact M11 preset selector did not activate ' + row.preset);
+  } else {
+    const selector = page.getByTestId('preset-select');
+    assert.equal(await selector.count(), 1, 'web M11 stock preset selector missing');
+    await selectWebPreset(page, row.preset, true);
+    assert.equal(await selector.inputValue(), row.preset, 'web selected a different M11 preset');
+  }
+  await waitForFrame(page, offline, row.stock);
+}
+function assertStock(frame, row, label) {
+  assert.ok(frame, label + ' missing actual M11 rendered state');
+  for (const [key, expected] of Object.entries(row.stock)) {
+    if (key === 'mode') assert.equal(frame[key], expected, label + ' stock mode');
+    else close(label + ' exact stock ' + key, Number(frame[key]), Number(expected), 2e-8);
+  }
+  close(label + ' reset time', Number(frame.t), 0, 1e-12);
+  close(label + ' initial angular velocity', Number(frame.omega), 0, 1e-12);
+  close(label + ' angle readback', Number(frame.thetaDeg), Number(row.stock.initialAngleDeg), 2e-8);
+  const expectedEnergy = row.stock.massM * row.stock.gravityG * row.stock.lengthL *
+    (1 - Math.cos(row.stock.initialAngleDeg * Math.PI / 180));
+  close(label + ' independent stock energy', Number(frame.mechanicalEnergy), expectedEnergy, 2e-8);
+}
+function worldToPage(snapshot, world, label) {
+  const view = snapshot.viewport, rect = snapshot.rect;
+  assert.ok(view && [view.width, view.height, view.scale, view.offsetX, view.offsetY]
+    .every(Number.isFinite) && view.scale > 0, label + ' missing measured pendulum viewport');
+  assert.ok(rect && rect.width > 0 && rect.height > 0, label + ' missing canvas CSS rectangle');
+  const ppm = Math.max(1e-6, Math.min(view.width, view.height) * 0.24 * view.scale);
+  const point = {
+    x: rect.left + (0.45 * view.width + view.offsetX + world.x * ppm) * rect.width / view.width,
+    y: rect.top + (0.5 * view.height + view.offsetY - world.y * ppm) * rect.height / view.height
+  };
+  assert.ok(point.x >= rect.left && point.x <= rect.right &&
+    point.y >= rect.top && point.y <= rect.bottom,
+  label + ' outside actual CSS canvas: ' + JSON.stringify({ point, rect }));
+  return point;
+}
+function bobWorld(frame) {
+  return { x: frame.lengthL * Math.sin(frame.thetaRad), y: -frame.lengthL * Math.cos(frame.thetaRad) };
+}
+function targetWorld(target) {
+  const angle = target.initialAngleDeg * Math.PI / 180;
+  return { x: target.lengthL * Math.sin(angle), y: -target.lengthL * Math.cos(angle) };
+}
+async function inspectPaint(page, offline, point, label) {
+  const result = await page.locator(canvasSelector(offline)).evaluate((canvas, target) => {
+    const rect = canvas.getBoundingClientRect();
+    const context = canvas.getContext('2d', { willReadFrequently: true }) || canvas.getContext('2d');
+    const sx = canvas.width / Math.max(1, rect.width), sy = canvas.height / Math.max(1, rect.height);
+    const x = (target.x - rect.left) * sx, y = (target.y - rect.top) * sy;
+    const cx = Math.round(x), cy = Math.round(y), radius = 18;
+    const rx = Math.ceil(radius * sx), ry = Math.ceil(radius * sy);
+    const x0 = Math.max(0, cx - rx), y0 = Math.max(0, cy - ry);
+    const x1 = Math.min(canvas.width - 1, cx + rx), y1 = Math.min(canvas.height - 1, cy + ry);
+    const output = { readable: Boolean(context), rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      candidatePage: target, candidateBacking: { x, y }, backing: { width: canvas.width, height: canvas.height },
+      devicePixelRatio: window.devicePixelRatio, radiusCss: radius };
+    if (!context || x1 < x0 || y1 < y0) return { ...output, blue: 0, coreBlue: 0 };
+    const image = context.getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+    let blue = 0, coreBlue = 0, nearest = null;
+    for (let py = 0; py < image.height; py++) for (let px = 0; px < image.width; px++) {
+      const k = (py * image.width + px) * 4;
+      const r = image.data[k], g = image.data[k + 1], b = image.data[k + 2], a = image.data[k + 3];
+      if (a > 80 && b > 100 && b - r > 24 && g - r > 14) {
+        const dx = (x0 + px - x) / sx, dy = (y0 + py - y) / sy;
+        const d = Math.hypot(dx, dy);
+        if (d <= radius) blue++;
+        if (Math.abs(dx) <= 5 && Math.abs(dy) <= 5) coreBlue++;
+        if (!nearest || d < nearest.distanceCss) nearest = { distanceCss: d, rgb: [r, g, b, a] };
+      }
+    }
+    return { ...output, blue, coreBlue, nearestBluePixel: nearest };
+  }, { x: point.x, y: point.y });
+  assert.ok(result.readable && result.blue >= 80 && result.coreBlue >= 20,
+    label + ' touch start is not on the real painted blue bob: ' + JSON.stringify(result));
+  return result;
+}
+async function actualHit(page, offline, point) {
+  return page.evaluate(({ sel, x, y }) => {
+    const canvas = document.querySelector(sel), target = document.elementFromPoint(x, y);
+    return { targetIsCanvas: target === canvas,
+      targetTestId: target?.getAttribute('data-testid') || null,
+      touchAction: canvas ? getComputedStyle(canvas).touchAction : null,
+      scroll: { x: window.scrollX, y: window.scrollY } };
+  }, { sel: canvasSelector(offline), x: point.x, y: point.y });
+}
+async function installNativeEventObserver(page, offline) {
+  await page.locator(canvasSelector(offline)).evaluate(canvas => {
+    const key = '__m11NativeTouchAuditEvents';
+    canvas[key] = [];
+    const record = event => {
+      const pointer = event.type.startsWith('pointer');
+      let captured = null;
+      if (pointer) {
+        try { captured = canvas.hasPointerCapture(event.pointerId); } catch {}
+      }
+      const changed = !pointer && event.changedTouches
+        ? Array.from(event.changedTouches).map(point => ({
+          identifier: point.identifier, clientX: point.clientX, clientY: point.clientY,
+          targetIsCanvas: point.target === canvas
+        })) : [];
+      canvas[key].push({
+        type: event.type, timeStamp: event.timeStamp, isTrusted: event.isTrusted,
+        pointerId: pointer ? event.pointerId : null,
+        pointerType: pointer ? event.pointerType : null,
+        isPrimary: pointer ? event.isPrimary : null,
+        buttons: pointer ? event.buttons : null,
+        clientX: pointer ? event.clientX : null,
+        clientY: pointer ? event.clientY : null,
+        targetIsCanvas: event.target === canvas,
+        targetTestId: event.target?.getAttribute?.('data-testid') || null,
+        hasPointerCapture: captured, changedTouches: changed
+      });
+    };
+    for (const type of ['pointerdown', 'gotpointercapture', 'pointermove', 'pointerup',
+      'pointercancel', 'lostpointercapture', 'touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+      canvas.addEventListener(type, record, { capture: true, passive: true });
+    }
+  });
+}
+async function readTrace(page, offline) {
+  return page.locator(canvasSelector(offline)).evaluate(canvas => canvas.__m11NativeTouchAuditEvents || []);
+}
+async function clearTrace(page, offline) {
+  await page.locator(canvasSelector(offline)).evaluate(canvas => { canvas.__m11NativeTouchAuditEvents = []; });
+}
+async function waitForTraceType(page, offline, type) {
+  await page.waitForFunction(({ sel, type }) =>
+    (document.querySelector(sel)?.__m11NativeTouchAuditEvents || []).some(row => row.type === type),
+  { sel: canvasSelector(offline), type }, { timeout: 7000 });
+}
+function touchPoint(point, id) {
+  return { id, x: point.x, y: point.y, radiusX: 2, radiusY: 2, rotationAngle: 0, force: 0.8 };
+}
+async function dispatchTouch(cdp, type, point, id) {
+  const touchPoints = point ? [touchPoint(point, id)] : [];
+  await cdp.send('Input.dispatchTouchEvent', { type, touchPoints, modifiers: 0 });
+}
+async function readCapture(page, offline, pointerId) {
+  return page.locator(canvasSelector(offline)).evaluate((canvas, id) => ({
+    pointerId: id,
+    hasPointerCapture: canvas.hasPointerCapture(id),
+    activePointerCapture: canvas.__m11NativeTouchAuditEvents?.some(event =>
+      event.pointerId === id && event.type === 'gotpointercapture')
+  }), pointerId);
+}
+function filterPointer(trace, pointerId) {
+  return trace.filter(event => event.pointerId === pointerId);
+}
+function assertOrdered(label, events, names) {
+  const positions = names.map(name => events.findIndex(event => event.type === name));
+  assert.ok(positions.every(position => position >= 0),
+    label + ' missing required native pointer events ' + JSON.stringify({ names, positions, events }));
+  assert.ok(positions.every((position, index) => index === 0 || position > positions[index - 1]),
+    label + ' native pointer event order mismatch ' + JSON.stringify({ names, positions, events }));
+  return positions;
+}
+async function dispatchStart(page, cdp, offline, point, id, label) {
+  await clearTrace(page, offline);
+  const hit = await actualHit(page, offline, point);
+  assert.ok(hit.targetIsCanvas, label + ' actual input point is obscured: ' + JSON.stringify(hit));
+  assert.equal(hit.scroll.x, 0, label + ' page unexpectedly horizontally scrolled');
+  assert.equal(hit.scroll.y, 0, label + ' page unexpectedly vertically scrolled');
+  await dispatchTouch(cdp, 'touchStart', point, id);
+  await waitForTraceType(page, offline, 'touchstart');
+  await waitForTraceType(page, offline, 'pointerdown');
+  const trace = await readTrace(page, offline);
+  const down = trace.find(event => event.type === 'pointerdown');
+  const touchstart = trace.find(event => event.type === 'touchstart');
+  assert.ok(down, label + ' missing native pointerdown');
+  assert.ok(touchstart, label + ' missing native DOM touchstart');
+  assert.equal(touchstart.targetIsCanvas, true, label + ' native touchstart target is not the actual canvas');
+  assert.equal(touchstart.isTrusted, true, label + ' touchstart is not a trusted browser event');
+  assert.equal(down.pointerType, 'touch', label + ' pointerdown is not Chromium touch');
+  assert.equal(down.targetIsCanvas, true, label + ' pointerdown target is not the actual canvas');
+  assert.equal(down.isTrusted, true, label + ' pointerdown is not a trusted browser event');
+  return { hit, down, trace };
+}
+async function runNoMoveCancel(host, row, report) {
+  const result = { id: host.name + '/' + row.preset + '/no-move-touch-cancel',
+    status: 'HOLD', scope: 'real native touchstart followed by explicit CDP touchCancel without any touchmove' };
+  try {
+    await selectPreset(host.page, host.offline, row);
+    const before = await readCanvas(host.page, host.offline);
+    assertStock(before.frame, row, result.id);
+    const startWorld = bobWorld(before.frame);
+    const start = worldToPage(before, startWorld, result.id + ' exact stock bob');
+    result.startPaint = await inspectPaint(host.page, host.offline, start, result.id);
+    result.viewport = before.viewport;
+    result.touchEnvironment = host.touchEnvironment;
+    await installNativeEventObserver(host.page, host.offline);
+    const id = 11;
+    const started = await dispatchStart(host.page, host.cdp, host.offline, start, id, result.id);
+    const captureAfterDown = await readCapture(host.page, host.offline, started.down.pointerId);
+    result.captureAfterDown = captureAfterDown;
+    assert.equal(captureAfterDown.hasPointerCapture, true,
+      result.id + ' stage did not expose pending/active pointer capture immediately after trusted touch pointerdown');
+    await dispatchTouch(host.cdp, 'touchCancel', null, id);
+    await waitForTraceType(host.page, host.offline, 'touchcancel');
+    await waitForTraceType(host.page, host.offline, 'pointercancel');
+    await waitForTraceType(host.page, host.offline, 'lostpointercapture');
+    const all = await readTrace(host.page, host.offline);
+    const pointer = filterPointer(all, started.down.pointerId);
+    result.nativeEventTrace = all;
+    result.pointerEventTrace = pointer;
+    const downIndex = pointer.findIndex(event => event.type === 'pointerdown');
+    const cancelIndex = pointer.findIndex(event => event.type === 'pointercancel');
+    const movesBeforeCancel = pointer.filter((event, index) =>
+      event.type === 'pointermove' && index > downIndex && index < cancelIndex);
+    assert.equal(movesBeforeCancel.length, 0,
+      result.id + ' cancellation was not a no-move cancellation: ' + JSON.stringify(movesBeforeCancel));
+    assertOrdered(result.id, pointer,
+      ['pointerdown', 'gotpointercapture', 'pointercancel', 'lostpointercapture']);
+    assert.equal(all.some(event => event.type === 'touchcancel' && event.isTrusted), true,
+      result.id + ' missing trusted native touchcancel');
+    assert.equal(pointer.some(event => event.type === 'pointerup'), false,
+      result.id + ' cancellation incorrectly reported a normal pointerup');
+    const after = await readCanvas(host.page, host.offline);
+    assert.deepEqual(after.frame, before.frame, result.id + ' no-move cancellation changed actual model state');
+    assert.deepEqual(after.viewport, before.viewport, result.id + ' no-move cancellation changed the camera');
+    result.captureAfterCancel = await readCapture(host.page, host.offline, started.down.pointerId);
+    assert.equal(result.captureAfterCancel.hasPointerCapture, false, result.id + ' lost-capture cleanup incomplete');
+    result.finalImage = await captureCanvas(host.page, host.offline, result.id, report);
+    result.status = 'PASS_TRUSTED_NO_MOVE_CANCEL_CAPTURE_RELEASED';
+  } catch (error) {
+    result.error = String(error?.stack || error);
+    result.traceOnHold = await readTrace(host.page, host.offline).catch(() => []);
+    try { result.failureImage = await captureCanvas(host.page, host.offline, result.id + '-HOLD', report); } catch {}
+  }
+  report.rows.push(result);
+}
+async function runTouchPose(host, row, report) {
+  const result = { id: host.name + '/' + row.preset + '/native-touch-pose',
+    status: 'HOLD', behavior: row.behavior, scope: 'trusted Chromium touch input to actual painted bob; exact inverse geometry and t=0 independent energy readback' };
+  try {
+    await selectPreset(host.page, host.offline, row);
+    const before = await readCanvas(host.page, host.offline);
+    assertStock(before.frame, row, result.id + ' stock');
+    const startWorld = bobWorld(before.frame);
+    const target = targetWorld(row.target);
+    const start = worldToPage(before, startWorld, result.id + ' painted bob');
+    const end = worldToPage(before, target, result.id + ' on-lattice target');
+    result.targetLocus = { startWorld, targetWorld: target, startPage: start, targetPage: end,
+      viewport: before.viewport, canvasRect: before.rect, expectedHandleId: 'initial-bob-pose',
+      layerRequirement: LAYER_ID, timeRequirement: 't must be exactly 0',
+      transform: 'measured pendulumFraming inverse: x=.45W+offsetX+worldX*ppm; y=.5H+offsetY-worldY*ppm; ppm=.24*min(W,H)*scale' };
+    result.startBobPaint = await inspectPaint(host.page, host.offline, start, result.id + ' stock bob');
+    result.targetHit = await actualHit(host.page, host.offline, start);
+    assert.ok(result.targetHit.targetIsCanvas, result.id + ' real painted bob target is obscured');
+    assert.equal(result.targetHit.touchAction, 'none',
+      result.id + ' direct-manipulation canvas must suppress browser touch scrolling/zoom via touch-action:none');
+    result.beforeFrame = before.frame;
+    result.beforeImage = await captureCanvas(host.page, host.offline, result.id + '-before', report);
+    await installNativeEventObserver(host.page, host.offline);
+    const id = 31;
+    const started = await dispatchStart(host.page, host.cdp, host.offline, start, id, result.id);
+    result.captureAfterDown = await readCapture(host.page, host.offline, started.down.pointerId);
+    assert.equal(result.captureAfterDown.hasPointerCapture, true,
+      result.id + ' no pending/active capture after trusted touch pointerdown');
+    await dispatchTouch(host.cdp, 'touchMove', end, id);
+    await waitForTraceType(host.page, host.offline, 'touchmove');
+    await waitForTraceType(host.page, host.offline, 'pointermove');
+    await pageWaitForPose(host.page, host.offline, row.target);
+    const moved = await readCanvas(host.page, host.offline);
+    result.duringDragFrame = moved.frame;
+    result.duringDragTrace = await readTrace(host.page, host.offline);
+    const nativeTouchMoves = result.duringDragTrace.filter(event => event.type === 'touchmove');
+    assert.ok(nativeTouchMoves.some(event => event.isTrusted && event.targetIsCanvas),
+      result.id + ' did not observe a trusted native touchmove on the actual canvas');
+    const pointerDuring = filterPointer(result.duringDragTrace, started.down.pointerId);
+    assertOrdered(result.id + ' captured move',
+      pointerDuring, ['pointerdown', 'gotpointercapture', 'pointermove']);
+    assert.ok(pointerDuring.some(event => event.type === 'pointermove' &&
+      event.pointerId === started.down.pointerId && event.pointerType === 'touch' &&
+      event.buttons > 0 && event.hasPointerCapture === true),
+    result.id + ' no trusted touch pointermove was observed while capture was active');
+    assert.equal(result.duringDragFrame.t, 0, result.id + ' geometry edit advanced physics time');
+    close(result.id + ' direct inverse length', Number(moved.frame.lengthL), row.target.lengthL, 1e-10);
+    close(result.id + ' direct inverse angle', Number(moved.frame.initialAngleDeg),
+      row.target.initialAngleDeg, 1e-10);
+    for (const [key, value] of Object.entries(row.stock)) {
+      if (key === 'mode' || key === 'lengthL' || key === 'initialAngleDeg') continue;
+      close(result.id + ' independent unchanged condition ' + key, Number(moved.frame[key]), Number(value), 2e-8);
+    }
+    await dispatchTouch(host.cdp, 'touchEnd', null, id);
+    await waitForTraceType(host.page, host.offline, 'touchend');
+    await waitForTraceType(host.page, host.offline, 'pointerup');
+    await waitForTraceType(host.page, host.offline, 'lostpointercapture');
+    const after = await readCanvas(host.page, host.offline);
+    result.afterFrame = after.frame;
+    result.afterTrace = await readTrace(host.page, host.offline);
+    const pointerAfter = filterPointer(result.afterTrace, started.down.pointerId);
+    assertOrdered(result.id + ' release',
+      pointerAfter, ['pointerdown', 'gotpointercapture', 'pointermove', 'pointerup', 'lostpointercapture']);
+    assert.equal(pointerAfter.some(event => event.type === 'pointercancel'), false,
+      result.id + ' normal drag was unexpectedly cancelled');
+    const params = { ...row.stock, ...row.target };
+    const angle = params.initialAngleDeg * Math.PI / 180;
+    const energy = params.massM * params.gravityG * params.lengthL * (1 - Math.cos(angle));
+    close(result.id + ' reset time', Number(after.frame.t), 0, 1e-12);
+    close(result.id + ' final angular velocity', Number(after.frame.omega), 0, 1e-12);
+    close(result.id + ' theta angle', Number(after.frame.thetaRad), angle, 2e-8);
+    close(result.id + ' independent kinetic energy', Number(after.frame.kineticEnergy), 0, 1e-12);
+    close(result.id + ' independent potential energy', Number(after.frame.potentialEnergy), energy, 2e-8);
+    close(result.id + ' independent mechanical energy', Number(after.frame.mechanicalEnergy), energy, 2e-8);
+    close(result.id + ' independent heat history', Number(after.frame.heatLostJ), 0, 1e-12);
+    close(result.id + ' independent work history', Number(after.frame.driveWorkJ), 0, 1e-12);
+    close(result.id + ' model residual at reset', Number(after.frame.energyResidual), 0, 2e-8);
+    assert.deepEqual(after.viewport, before.viewport,
+      result.id + ' camera changed during the captured physical geometry edit');
+    result.afterBobPaint = await inspectPaint(host.page, host.offline, end, result.id + ' final painted bob');
+    result.captureAfterRelease = await readCapture(host.page, host.offline, started.down.pointerId);
+    assert.equal(result.captureAfterRelease.hasPointerCapture, false,
+      result.id + ' pointer capture remained active after touchend');
+    result.afterImage = await captureCanvas(host.page, host.offline, result.id + '-after', report);
+    result.browserErrors = host.errors;
+    assert.deepEqual(host.errors, [], result.id + ' page/network error');
+    result.status = 'PASS_TRUSTED_NATIVE_TOUCH_CAPTURED_INVERSE_PHYSICS';
+  } catch (error) {
+    result.error = String(error?.stack || error);
+    result.traceOnHold = await readTrace(host.page, host.offline).catch(() => []);
+    result.browserErrors = host.errors;
+    try { result.failureImage = await captureCanvas(host.page, host.offline, result.id + '-HOLD', report); } catch {}
+  }
+  report.rows.push(result);
+}
+async function pageWaitForPose(page, offline, target) {
+  await page.waitForFunction(({ sel, name, target }) => {
+    const canvas = document.querySelector(sel);
+    let frame;
+    try { frame = JSON.parse(canvas?.dataset[name] || 'null'); } catch {}
+    return frame && frame.t === 0 &&
+      Math.abs(frame.lengthL - target.lengthL) < 1e-9 &&
+      Math.abs(frame.initialAngleDeg - target.initialAngleDeg) < 1e-9;
+  }, { sel: canvasSelector(offline), name: FRAME_DATASET, target }, { timeout: 7000 });
+}
+async function captureCanvas(page, offline, name, report) {
+  const bytes = await page.locator(canvasSelector(offline)).screenshot({ animations: 'disabled' });
+  const file = name.replace(/[^A-Za-z0-9._/-]+/g, '_') + '.png';
+  const absolute = path.join(OUT, file);
+  fs.mkdirSync(path.dirname(absolute), { recursive: true });
+  fs.writeFileSync(absolute, bytes);
+  report.images.push({ file: path.relative(ROOT, absolute), sha256: hash(bytes), bytes: bytes.length });
+  return { file: path.relative(ROOT, absolute), sha256: hash(bytes), bytes: bytes.length };
+}
+function watchPage(page, transport, origin, errors) {
+  page.on('pageerror', error => errors.push('pageerror: ' + error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push('console: ' + message.text());
+  });
+  page.on('request', request => {
+    if (!/^https?:/.test(request.url())) return;
+    if (transport === 'file') errors.push('unexpected HTTP(S) request from standalone file: ' + request.url());
+    else if (new URL(request.url()).origin !== origin) errors.push('unexpected web origin: ' + request.url());
+  });
+}
+async function openHost(browser, options) {
+  const context = await browser.newContext({
+    viewport: { width: WIDTH, height: HEIGHT },
+    deviceScaleFactor: 1,
+    hasTouch: true,
+    locale: 'zh-CN',
+    serviceWorkers: 'block'
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  const errors = [];
+  watchPage(page, options.offline ? 'file' : 'web', options.origin, errors);
+  if (options.offline) {
+    await page.goto(pathToFileURL(options.file).href, { waitUntil: 'domcontentloaded' });
+    await page.getByTestId('singlefile-shell').waitFor({ state: 'visible', timeout: 20000 });
+    await page.getByTestId(FILE_CANVAS).waitFor({ state: 'visible', timeout: 15000 });
+  } else {
+    const url = new URL('/PhysForge/', options.origin);
+    url.searchParams.set('model', MODEL);
+    await page.goto(url.toString(), { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(model =>
+      document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model,
+    MODEL, { timeout: 20000 });
+  }
+  const touchEnvironment = await page.evaluate(() => ({
+    maxTouchPoints: navigator.maxTouchPoints,
+    hasTouchEvent: 'ontouchstart' in window,
+    pointerCoarse: matchMedia('(pointer: coarse)').matches,
+    viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio }
+  }));
+  assert.ok(touchEnvironment.maxTouchPoints >= 1,
+    'Chromium context failed to expose native touch points: ' + JSON.stringify(touchEnvironment));
+  return { name: options.offline ? 'file' : 'web', offline: options.offline, context, page, cdp, errors, touchEnvironment };
+}
+async function ensureLayerCheckbox(page, offline) {
+  if (offline) {
+    const toggle = page.getByTestId('sf-toggle-parameters');
+    if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
+    return page.getByTestId('sf-layer-' + LAYER_ID);
+  }
+  const details = page.locator('details').filter({ hasText: '更多参数与图层' });
+  assert.equal(await details.count(), 1, 'web M11 layer controls missing');
+  if (!await details.evaluate(el => el.open)) await details.locator('summary').click();
+  return page.getByRole('checkbox', { name: LAYER_LABEL, exact: true });
+}
+async function runLayerLock(host, report) {
+  const row = CASES[0];
+  const result = { id: host.name + '/required-layer-lock', status: 'HOLD',
+    scope: 'actual native touch at t=0 while the direct handle requiredLayer=pendulum is hidden' };
+  try {
+    await selectPreset(host.page, host.offline, row);
+    const checkbox = await ensureLayerCheckbox(host.page, host.offline);
+    assert.equal(await checkbox.count(), 1, result.id + ' required layer checkbox missing');
+    assert.equal(await checkbox.isChecked(), true, result.id + ' required layer not visible in stock state');
+    const before = await readCanvas(host.page, host.offline);
+    const point = worldToPage(before, bobWorld(before.frame), result.id + ' original bob location');
+    result.paintBeforeHide = await inspectPaint(host.page, host.offline, point, result.id + ' visible bob');
+    await checkbox.uncheck();
+    assert.equal(await checkbox.isChecked(), false, result.id + ' could not hide required layer');
+    await host.page.waitForTimeout(60);
+    const hidden = await readCanvas(host.page, host.offline);
+    assert.equal(hidden.frame.t, 0, result.id + ' hidden-layer test must remain at reset time');
+    result.hiddenLayer = LAYER_ID;
+    result.hiddenPaint = await pixelCount(host.page, host.offline, point);
+    assert.equal(result.hiddenPaint.blue, 0, result.id + ' hidden required layer still paints the bob');
+    const target = worldToPage(hidden, targetWorld({ lengthL: 1.4, initialAngleDeg: 50 }),
+      result.id + ' no-handle target');
+    await installNativeEventObserver(host.page, host.offline);
+    const id = 79;
+    const start = await dispatchStart(host.page, host.cdp, host.offline, point, id, result.id);
+    await dispatchTouch(host.cdp, 'touchMove', target, id);
+    await waitForTraceAny(host.page, host.offline, ['pointermove', 'pointercancel']);
+    const trace = await readTrace(host.page, host.offline);
+    await dispatchTouch(host.cdp, 'touchEnd', null, id);
+    const after = await readCanvas(host.page, host.offline);
+    result.nativeEventTrace = trace;
+    result.beforeFrame = before.frame;
+    result.afterFrame = after.frame;
+    result.touchDownTarget = start.down.targetTestId;
+    for (const key of ['mode', 'lengthL', 'gravityG', 'massM', 'initialAngleDeg',
+      'dampingGamma', 'driveAccelAmp', 'driveOmega', 'thetaRad', 'omega', 't']) {
+      assert.deepEqual(after.frame[key], before.frame[key],
+        result.id + ' hidden required layer must not change physical field ' + key);
+    }
+    assert.equal(await checkbox.isChecked(), false, result.id + ' required layer visibility unexpectedly changed');
+    await checkbox.check();
+    assert.equal(await checkbox.isChecked(), true, result.id + ' could not restore required layer');
+    result.viewMayPan = !deepEqual(after.viewport, hidden.viewport);
+    result.finalImage = await captureCanvas(host.page, host.offline, result.id + '-restored', report);
+    result.browserErrors = host.errors;
+    assert.deepEqual(host.errors, [], result.id + ' page/network error');
+    result.status = 'PASS_HIDDEN_REQUIRED_LAYER_BLOCKS_TOUCH_GEOMETRY';
+  } catch (error) {
+    result.error = String(error?.stack || error);
+    result.traceOnHold = await readTrace(host.page, host.offline).catch(() => []);
+    try {
+      const checkbox = await ensureLayerCheckbox(host.page, host.offline);
+      if (await checkbox.count() && !await checkbox.isChecked()) await checkbox.check();
+    } catch {}
+  }
+  report.rows.push(result);
+}
+async function waitForTraceAny(page, offline, types) {
+  await page.waitForFunction(({ sel, names }) => {
+    const rows = document.querySelector(sel)?.__m11NativeTouchAuditEvents || [];
+    return rows.some(row => names.includes(row.type));
+  }, { sel: canvasSelector(offline), names: types }, { timeout: 7000 });
+}
+function deepEqual(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+async function pixelCount(page, offline, point) {
+  const result = await page.locator(canvasSelector(offline)).evaluate((canvas, target) => {
+    const rect = canvas.getBoundingClientRect();
+    const ctx = canvas.getContext('2d', { willReadFrequently: true }) || canvas.getContext('2d');
+    const sx = canvas.width / Math.max(1, rect.width), sy = canvas.height / Math.max(1, rect.height);
+    const cx = Math.round((target.x - rect.left) * sx), cy = Math.round((target.y - rect.top) * sy);
+    const rx = Math.ceil(18 * sx), ry = Math.ceil(18 * sy);
+    const x0 = Math.max(0, cx - rx), y0 = Math.max(0, cy - ry);
+    const x1 = Math.min(canvas.width - 1, cx + rx), y1 = Math.min(canvas.height - 1, cy + ry);
+    if (!ctx || x1 < x0 || y1 < y0) return { blue: 0 };
+    const image = ctx.getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+    let blue = 0;
+    for (let i = 0; i < image.data.length; i += 4) {
+      const r = image.data[i], g = image.data[i + 1], b = image.data[i + 2], a = image.data[i + 3];
+      if (a > 80 && b > 100 && b - r > 24 && g - r > 14) blue++;
+    }
+    return { blue, locus: { x: target.x, y: target.y } };
+  }, { x: point.x, y: point.y });
+  return result;
+}
+async function runHostCases(browser, options, report) {
+  let host;
+  try {
+    host = await openHost(browser, options);
+    report.hostEnvironments.push({ host: host.name, touch: host.touchEnvironment });
+    const cancelRow = CASES.find(row => row.preset === 'large-angle-nonisochronous');
+    await runNoMoveCancel(host, cancelRow, report);
+    for (const row of CASES) await runTouchPose(host, row, report);
+    await runLayerLock(host, report);
+  } finally {
+    if (host) {
+      await host.cdp.detach().catch(() => {});
+      await host.context.close();
+    }
+  }
+}
+function exportStandalone() {
+  const dir = path.join(OUT, 'exports');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'm11-large-angle-touch-native.html');
+  const output = execFileSync(process.execPath, [
+    path.resolve(ROOT, 'apps/singlefile-exporter/export.mjs'),
+    '--model', MODEL, '--preset', CASES[0].preset, '--out', file
+  ], { cwd: ROOT, encoding: 'utf8', timeout: 240000, maxBuffer: 12 * 1024 * 1024 });
+  assert.ok(fs.existsSync(file), 'standalone exporter did not create a file-origin M11 fixture');
+  const bytes = fs.readFileSync(file);
+  return { file, receipt: { file: path.relative(ROOT, file), bytes: bytes.length,
+    sha256: hash(bytes), stdout: output.trim().slice(-1000) } };
+}
+async function main() {
+  fs.mkdirSync(OUT, { recursive: true });
+  const report = {
+    mission: 'M11 trusted native Chromium touch candidate gate; actual CDP touchscreen input, true handle inverse/capture, no-move cancellation and required-layer lock',
+    sourceBase: SOURCE_BASE,
+    sourceRevision: sourceRevision(),
+    inputMethod: 'Playwright Chromium CDP Input.dispatchTouchEvent; no DOM-synthesized events and no model hooks',
+    viewport: { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, touchEnabled: true },
+    reusedEvidence: {
+      r109: { run: 48041942376, artifact: 16160115664,
+        scope: 'all five alternate M11 stock views across web/file and 70 original hashes reused; no repeated view matrix' },
+      r99: { run: 48039472226, artifact: 16158116101,
+        scope: 'large-angle alternate view sizes, presentation/file display, POE/layer and original evidence reused' },
+      r89: { run: 48035950820, artifact: 16156067160,
+        scope: 'M11 web/file mouse geometry, scalar, dynamics, independent physical evidence reused; no dynamics replay' }
+    },
+    candidates: CASES.map(row => ({ preset: row.preset, mode: row.stock.mode,
+      initialAngleDeg: row.stock.initialAngleDeg, target: row.target, behavior: row.behavior })),
+    notApplicable: [RESONANCE_NA],
+    notRun: [
+      'No time evolution or animation is used for successful geometry rows.',
+      'No complete A-G model acceptance, projector, user hardware, BYOK, or physical touchscreen device is claimed.',
+      'No resonance scalar value is edited or interpreted by this native-touch geometry gate.',
+      'No other model or excluded module is loaded or exercised.'
+    ],
+    hostEnvironments: [], rows: [], images: [], startedAt: new Date().toISOString()
+  };
+  let browser, serverInfo, standalone;
+  try {
+    browser = await launchBrowser();
+    serverInfo = await startDistServer();
+    report.webOrigin = serverInfo.origin;
+    await runHostCases(browser, { offline: false, origin: serverInfo.origin }, report);
+    standalone = exportStandalone();
+    report.standaloneExport = standalone.receipt;
+    await runHostCases(browser, { offline: true, file: standalone.file }, report);
+  } finally {
+    if (browser) await browser.close();
+    if (serverInfo) await new Promise((resolve, reject) =>
+      serverInfo.server.close(error => error ? reject(error) : resolve()));
+    report.finishedAt = new Date().toISOString();
+    fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(report, null, 2));
+  }
+  console.log(JSON.stringify(report, null, 2));
+  const holds = report.rows.filter(row => !row.status.startsWith('PASS'));
+  if (holds.length) {
+    console.error('DOT_DIRECT_M11_NATIVE_TOUCH: HOLD (' + holds.length + '/' + report.rows.length + ')');
+    process.exitCode = 1;
+  } else {
+    console.log('DOT_DIRECT_M11_NATIVE_TOUCH: PASS (' + report.rows.length + '/' + report.rows.length + ')');
+  }
+}
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}
