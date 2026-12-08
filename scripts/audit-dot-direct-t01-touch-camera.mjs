@@ -304,11 +304,11 @@ async function screenshot(page,c,label){
   report.artifacts.push(entry);return entry;
 }
 async function waitParams(page,expected){
-  await page.waitForFunction(expected=>{
-    const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+  await page.waitForFunction(({id,expected})=>{
+    const c=document.querySelector('[data-testid="'+id+'"]');
     try{const s=JSON.parse(c?.dataset.thermoRendered||'null');return s&&Object.entries(expected).every(([k,v])=>s[k]===v);}
     catch{return false;}
-  },expected,{timeout:12000});
+  },{id:CANVAS_ID,expected},{timeout:12000});
 }
 async function getLayerCheckbox(page){
   const details=page.locator('[data-testid="right-control-panel"] details').filter({hasText:'更多参数与图层'}).first();
@@ -337,11 +337,11 @@ async function runWeb(origin){
     const c=canvas(page);await c.waitFor({state:'visible'});await c.scrollIntoViewIfNeeded();
     const presetSelect=page.getByTestId('preset-select');must(await presetSelect.count()===1,'Web preset selector missing');
     await presetSelect.selectOption(PRESET);
-    await page.waitForFunction(()=>{
-      const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+    await page.waitForFunction(id=>{
+      const c=document.querySelector('[data-testid="'+id+'"]');
       try{const s=JSON.parse(c?.dataset.thermoRendered||'null');return s?.mode==='stop-pin-cylinder'&&s.pinVolumeL===5;}
       catch{return false;}
-    },null,{timeout:20000});
+    },CANVAS_ID,{timeout:20000});
     await setTouchTrace(page);
     const initial=await thermo(page),d0=await targets(page),v0=await view(page),box0=await c.boundingBox();
     must(box0,'Web canvas bounding rectangle missing');
@@ -383,11 +383,11 @@ async function runWeb(origin){
     must(visibleHandle,'Pin handle missing before layer hide',visibleTargets);
     const visiblePoint=await pagePoint(c,visibleHandle.screen,visibleView),visibleState=physical(await thermo(page)),visibleHash=await canvasBackingHash(c);
     await checkbox.uncheck();
-    await page.waitForFunction(()=>{
-      const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+    await page.waitForFunction(id=>{
+      const c=document.querySelector('[data-testid="'+id+'"]');
       try{const d=JSON.parse(c?.dataset.thermoDirectTargets||'null');return d&&!d.layers.includes('apparatus')&&!d.handles.some(h=>h.id==='pin-volume');}
       catch{return false;}
-    },null,{timeout:8000});
+    },CANVAS_ID,{timeout:8000});
     const hidden=await targets(page),hiddenHash=await canvasBackingHash(c);
     must(!hidden.layers.includes('apparatus')&&!hidden.handles.some(h=>h.id==='pin-volume'),
       'Hidden apparatus must remove its actual pin handle from direct targets',hidden);
@@ -400,11 +400,11 @@ async function runWeb(origin){
       'Native touch at former painted handle changed physical parameters/readouts', {before:visibleState,after:afterHiddenPhysical});
     must(JSON.stringify(hiddenView)===JSON.stringify(visibleView),'Hidden-layer no-op changed camera',{before:visibleView,after:hiddenView});
     await checkbox.check();
-    await page.waitForFunction(()=>{
-      const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+    await page.waitForFunction(id=>{
+      const c=document.querySelector('[data-testid="'+id+'"]');
       try{const d=JSON.parse(c?.dataset.thermoDirectTargets||'null');return d&&d.layers.includes('apparatus')&&d.handles.some(h=>h.id==='pin-volume');}
       catch{return false;}
-    },null,{timeout:8000});
+    },CANVAS_ID,{timeout:8000});
     const restored=await targets(page),restoredPhysical=physical(await thermo(page)),restoredHash=await canvasBackingHash(c);
     must(JSON.stringify(restoredPhysical)===JSON.stringify(visibleState),'Restoring apparatus layer changed physical state',{visibleState,restoredPhysical});
     must(hiddenHash!==restoredHash,'Apparatus hide/restore did not change the actual Canvas pixels',{hiddenHash,restoredHash});
