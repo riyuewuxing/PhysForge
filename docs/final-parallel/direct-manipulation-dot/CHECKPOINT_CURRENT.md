@@ -86,3 +86,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R178 authoritative checkpoint
 
 [Verified Newton disconnected + exact remaining gates](RECEIPT_R178_O01_NEWTON_FILE_AND_DELTAS.md): 123 Web and 120 file/both of 256 (46.9%), C01/E01 2/42 complete, six holds. O01 two Newton file exact now pass; grating work separate. Prior official V4 admission not changed.
+
+## R182 authoritative checkpoint
+
+[Exact verified scopes](RECEIPT_R182_W02_E02_M11_EXACT.md): 124/256 Web, 124/256 file, 121/256 both (47.3%), 2/42 complete. W02 all stock representative now with a real invalid recovery; new E02 file only applied. M11 remaining native file camera opt-in not yet signed. No formal V4 change.
