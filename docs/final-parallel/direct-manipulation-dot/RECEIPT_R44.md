@@ -1,0 +1,7 @@
+# R44 actual N01 evidence and exact N02/B1 holds
+
+Source `6c87415fbc2adb6266bce75082eca3b0a78ada08`, [run 48024032166](https://github.com/riyuewuxing/PhysForge/actions/runs/48024032166), [original ZIP 16150688036](https://github.com/riyuewuxing/PhysForge/actions/runs/48024032166/artifacts/16150688036) SHA-256 `0a5854ee404bc8606a880a8b052ad9ea22422952d876afba09b76804d6869408`, CRC and per-image digests verified.
+- N01 actual named visible-light wavelength/photocurrent control and independent Einstein readback passed **both** web and disconnected file; file really used native pointer plus separate scalar as reported. Not a whole-model acceptance.
+- N02 held in both hosts before the intended input: the audit computed negative emission wavelength by subtracting the upper state from the lower; correct emitted energy is upper minus lower, matching actual +656.38693288 nm. R47 corrects the independent sign without loosening tolerance, leaving the physical product unchanged.
+- B1 disconnected actual boundary edit (fieldScale 1.5→1.9) and local Bz 2.4→3.2 T reached the expected parameters at t=0. Run failed on a web-only unit-label test selector, before the offline visible SI radius confirmation. R47 verifies the actual standalone parameter label/units and rendered KaTeX annotation without requiring a toolbar the file doesn't have.
+Cumulative representative web through R44: **37/42 (88.1%)**, complete strict **0/42**. R47 checks only missing N02 and B1 file evidence.

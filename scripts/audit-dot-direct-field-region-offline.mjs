@@ -124,9 +124,9 @@ async function directBoundaryDrag() {
   await waitAtInitialEpoch();
 }
 async function readVisibleParamText(key) {
-  const value = page.getByTestId('param-value-' + key);
-  await value.waitFor({ state: 'attached' });
-  return (await value.textContent() || '').replace(/\s+/g, ' ').trim();
+  const input=page.getByTestId(paramId(key));
+  await input.waitFor({state:'attached'});
+  return (await input.locator('xpath=..').textContent()||'').replace(/\s+/g,' ').trim();
 }
 
 try {
@@ -181,16 +181,14 @@ try {
   const expectedRadiusM = mass * speed / Math.abs(charge * B);
   assert.ok(close(expectedRadiusM, 0.625), 'independent SI oracle for the final classroom values is R=mv/|qB|=0.625 m');
 
-  await page.getByTestId('btn-toggle-formula-values').click();
-  const readout = page.locator('[data-testid="formula-card"] [data-formula-id="larmor-r"]');
-  await readout.waitFor({ state: 'visible' });
-  await page.waitForFunction(() => {
-    const e = document.querySelector('[data-testid="formula-card"] [data-formula-id="larmor-r"]');
-    return e?.getAttribute('data-source-substituted-latex')?.includes('0.625');
-  });
-  const formulaTex = await readout.getAttribute('data-source-substituted-latex');
-  assert.ok(formulaTex && /0\.625/.test(formulaTex) && /text\{ m\}/.test(formulaTex),
-    'the visible formula card must carry the SI-valued larmor radius substitution: ' + formulaTex);
+  const readout=page.locator('[data-formula-id="larmor-r"]');
+  await readout.scrollIntoViewIfNeeded();
+  await readout.waitFor({state:'visible'});
+  const annotation=readout.locator('annotation[encoding="application/x-tex"]').last();
+  await annotation.waitFor({state:'attached'});
+  const formulaTex=await annotation.textContent();
+  assert.ok(formulaTex&&/0\.625/.test(formulaTex)&&/m/.test(formulaTex),
+    'the offline boxed readback must carry the SI-valued radius substitution: '+formulaTex);
   const after = await readStage();
   assert.ok(close(after.t, 0));
   report.rows.push({

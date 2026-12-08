@@ -1,4 +1,4 @@
-name: PhysForge Dot atomic and field-region native direct proof R44
+name: PhysForge Dot positive Bohr transition and native file field readback R47
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -85,7 +85,7 @@ jobs:
           pnpm --filter @physforge/singlefile-exporter run export --model=builder-composite-em-field --preset=misconception-lorentz-work --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/b1-lorentz-work.html"
           set +e
           node scripts/audit-dot-direct-field-region-offline.mjs; b=$?
-          node scripts/audit-dot-direct-atomic.mjs; a=$?
+          PF_DIRECT_ATOMIC_ONLY=N02 node scripts/audit-dot-direct-atomic.mjs; a=$?
           test "$a" = 0 && test "$b" = 0
       - uses: actions/upload-artifact@v4
         if: always()

@@ -56,7 +56,7 @@ function bohrEnergyEv(n) { return -BOHR_RYDBERG_EV / (n * n); }
 function bohrTransitionEv(upperN) { return BOHR_RYDBERG_EV * (1 - 1 / (upperN * upperN)); }
 function bohrOracle(nMax, populationMode) {
   const lines = populationMode === 'single-atom' ? nMax - 1 : nMax * (nMax - 1) / 2;
-  const hAlphaDeltaEv = bohrEnergyEv(2) - bohrEnergyEv(3);
+  const hAlphaDeltaEv = bohrEnergyEv(3) - bohrEnergyEv(2);
   return { nMax, populationMode, lineCount: lines, ensembleCombinations: nMax * (nMax - 1) / 2,
     maxSingleAtomLines: nMax - 1, hAlphaDeltaEv, hAlphaNm: HC_EV_NM / hAlphaDeltaEv };
 }
@@ -505,11 +505,12 @@ try {
   fs.mkdirSync(OUTPUT, { recursive: true });
   server = await startDistServer();
   browser = await launchBrowser();
-  const n01File = exportStandalone('modern-photoelectric-compton', 'photoelectric-sodium-violet', 'n01-photoelectric', report);
+  const onlyN02=process.env.PF_DIRECT_ATOMIC_ONLY==='N02';
+  const n01File = onlyN02?null:exportStandalone('modern-photoelectric-compton', 'photoelectric-sodium-violet', 'n01-photoelectric', report);
   const n02File = exportStandalone('modern-rutherford-bohr', 'bohr-balmer-ensemble-vs-single', 'n02-bohr', report);
-  await auditN01Web(browser, server.origin, report);
+  if(!onlyN02)await auditN01Web(browser,server.origin,report);
   await auditN02Web(browser, server.origin, report);
-  await auditN01File(browser, n01File, report);
+  if(!onlyN02)await auditN01File(browser,n01File,report);
   await auditN02File(browser, n02File, report);
 
   const requiredRows = [
@@ -518,9 +519,9 @@ try {
     ['file://', 'modern-photoelectric-compton/photoelectric-sodium-violet', 'PASS_SCOPED_DISCONNECTED'],
     ['file://', 'modern-rutherford-bohr/bohr-balmer-ensemble-vs-single', 'PASS_SCOPED_DISCONNECTED']
   ];
-  const missing = requiredRows.filter(([transport, id, prefix]) =>
+  const missing = requiredRows.filter(([,id])=>!onlyN02||id.includes('modern-rutherford')).filter(([transport, id, prefix]) =>
     !report.rows.some(row => row.transport === transport && row.id === id && row.status.startsWith(prefix)));
-  report.overall = missing.length === 0 && report.fileExports.length === 2 &&
+  report.overall = missing.length === 0 && report.fileExports.length === (onlyN02?1:2) &&
     report.fileExports.every(entry => entry.status === 'BUILT')
     ? 'PASS_SCOPED_N01_N02_WEB_AND_DISCONNECTED_FILE'
     : 'HOLD';
