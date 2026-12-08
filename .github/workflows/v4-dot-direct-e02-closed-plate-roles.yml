@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 actual native switch and potential reference (R280)
+name: PhysForge Dot E02 actual switch only from fresh compact stock (R286)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -75,26 +75,26 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 23dd31d02d0ba8a9c9064e4dd8475c1b647195f3
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 0ceaefbfe33130be610f6574268c6e17f42bf036
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Only actual E02 switch/ground roles and compact visibility
+      - name: Only fresh-stock native E02 switch and compact visibility
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/direct-offline-html/em-capacitor-millikan.html
-          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-mode-reference-roles.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
+          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-switch-mode-retry.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-e02-mode-reference-roles
+          name: dot-direct-e02-switch-mode-retry
           path: |
             artifacts/premerge/
             artifacts/direct-offline-html/
-            artifacts/dot-direct-e02-mode-reference-roles/
+            artifacts/dot-direct-e02-switch-mode-retry/
           if-no-files-found: error
           retention-days: 14
