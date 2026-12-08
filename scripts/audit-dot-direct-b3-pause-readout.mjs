@@ -1,0 +1,47 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {launchBrowser,startDistServer} from './visual-audit.mjs';
+const OUT='artifacts/dot-direct-b3-pause-readout',DIST='apps/web/dist';
+const SHA=b=>createHash('sha256').update(b).digest('hex'),by=(p,k)=>p.getByTestId(k);
+await fs.mkdir(OUT,{recursive:true});
+const report={scope:'Actual Web paused B3 optical frame and visible inspector time/angle/displacement synchronization; one exact classroom slab, no replay of full mode/sweep suite.',source:process.env.GITHUB_SHA,status:'HOLD',errors:[]};
+assert.match(report.source,/^[a-f0-9]{40}$/);
+const build=JSON.parse(await fs.readFile(path.join(DIST,'t02-build-provenance.json'),'utf8'));assert.equal(build.source,report.source);assert.equal(build.indexSha256,SHA(await fs.readFile(path.join(DIST,'index.html'))));report.build=build;
+const site=await startDistServer(),browser=await launchBrowser();
+let c;
+try{
+ c=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
+ await c.route('**/*',route=>{const u=new URL(route.request().url());if(/^https?:$/.test(u.protocol)&&u.origin!==site.origin){report.errors.push(u.href);return route.abort();}return route.continue();});
+ const p=await c.newPage();p.on('pageerror',e=>report.errors.push(String(e)));p.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())});
+ await p.goto(site.origin+'/PhysForge/?model=builder-optics-ray',{waitUntil:'domcontentloaded'});
+ await p.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')==='builder-optics-ray');
+ await by(p,'preset-select').selectOption('parallel-glass-slab');
+ if(!await by(p,'right-control-panel').isVisible())await by(p,'btn-tools-parameter-panel').click();
+ const canvas=by(p,'simulation-canvas'),group=by(p,'direct-scalar-slab');
+ const read=()=>canvas.evaluate(el=>JSON.parse(el.dataset.b3Rendered||'null'));
+ const near=(a,b,t,l)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=t,l+' actual='+a+' expected='+b);
+ await group.waitFor({state:'visible'});await group.click();
+ const x=by(p,'direct-scalar-value-animateSweep');assert.equal(await x.isChecked(),false);await x.click();await x.locator('xpath=ancestor::form').locator('button[type="submit"]').click();
+ const init=await read();assert.equal(init.mode,'parallel-slab');assert.equal(init.t,0);
+ const play=by(p,'btn-play-pause');await play.click();
+ await p.waitForFunction(()=>{try{return JSON.parse(document.querySelector('[data-testid="simulation-canvas"]').dataset.b3Rendered).t>=.74;}catch{return false;}});
+ await play.click();
+ await p.waitForFunction(()=>document.querySelector('[data-testid="btn-play-pause"]')?.getAttribute('aria-label')==='运行');
+ const final=await read();assert.ok(final.t>=.74);assert.notEqual(final.incidentAngleDeg,init.incidentAngleDeg);
+ const inputAngle=final.incidentAngleDeg*Math.PI/180,theta=Math.asin(Math.sin(inputAngle)/1.5),shift=Math.sin(inputAngle-theta)/Math.cos(theta);
+ near(final.refractedAngleDeg,theta*180/Math.PI,1e-8,'independent Snell law');
+ near(final.lateralShift,shift,1e-8,'independent parallel-slab shift');
+ const sidebar=async key=>Number.parseFloat(await by(p,'b3-'+key).innerText());
+ near(await sidebar('refractedAngleDeg'),final.refractedAngleDeg,.00051,'visible native refracted angle matches paused sample');
+ near(await sidebar('lateralShift'),final.lateralShift,.00051,'visible native lateral shift matches paused sample');
+ const shot=path.join(OUT,'b3-pause-physical-readout.png'),png=await p.screenshot({path:shot});
+ report.capture={path:shot,sha256:SHA(png)};
+ await p.waitForTimeout(220);assert.deepEqual(await read(),final,'actual settled pause remains a fixed displayed physical state');
+ near(await sidebar('lateralShift'),final.lateralShift,.00051,'settled sidebar retains identical final paused readout');
+ report.observed={t:final.t,thetaDeg:final.refractedAngleDeg,shiftM:final.lateralShift,sidebarAngle:await sidebar('refractedAngleDeg'),sidebarShift:await sidebar('lateralShift'),independentShift:shift};
+ assert.deepEqual(report.errors,[]);report.status='PASS_SCOPED_B3_PAUSE_NATIVE_DISPLAY_READOUT';
+}catch(e){report.failure=String(e?.stack||e);}
+finally{if(c)await c.close();await browser.close();await new Promise(r=>site.server.close(r));}
+const body=JSON.stringify(report,null,2)+'\n';await fs.writeFile(path.join(OUT,'report.json'),body);await fs.writeFile(path.join(OUT,'report.sha256'),SHA(Buffer.from(body))+'  report.json\n');console.log(JSON.stringify(report));if(report.status==='HOLD')process.exitCode=1;
