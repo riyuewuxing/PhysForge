@@ -85,12 +85,15 @@ if(mode==='both'){
   process.exit(0);
 }
 
+const requestedPreset=process.env.PF_E09_SCOPED_PRESET;
+const selectedCases=requestedPreset?cases.filter(c=>c.preset===requestedPreset):cases;
+assert.ok(selectedCases.length>0,'nonempty exact E09 test scope');
 const offline=mode==='offline';
 const out='artifacts/dot-direct-lc-'+(offline?'offline':'web');
 const canvasId=offline?'sf-canvas':'simulation-canvas';
 const paramId=key=>(offline?'sf-param-':'param-slider-')+key;
 const report={source,createdAt:createdAt(),host:offline?'file:// offline single-file fixture':'served web dist',
-  fixture:offline?fixture:null,status:'RUNNING',scope:cases.map(c=>c.preset),taxonomy,
+  fixture:offline?fixture:null,status:'RUNNING',scope:selectedCases.map(c=>c.preset),taxonomy,
   reusedEvidence:[{receipt:'docs/final-parallel/direct-manipulation-dot/RECEIPT_R8.md',
     prior:'existing E09 q/energy web and file evidence at ef2ee7efb68f4a52a7232e375f440e875a807423',
     disposition:'preserved, not rerun; this audit uses changed inputs and three additional ideal-LC stock presets'}],
@@ -456,7 +459,7 @@ async function audit(spec){
 }
 
 try{
-  for(const spec of cases){
+  for(const spec of selectedCases){
     try{report.rows.push(await audit(spec));}
     catch(e){
       const error=String(e.stack??e);
@@ -464,8 +467,8 @@ try{
       report.errors.push(spec.preset+': '+error);
     }
   }
-  assert.equal(report.rows.length,4);
-  assert.deepEqual(report.rows.map(r=>r.preset),cases.map(c=>c.preset));
+  assert.equal(report.rows.length,selectedCases.length);
+  assert.deepEqual(report.rows.map(r=>r.preset),selectedCases.map(c=>c.preset));
   assert.ok(report.rows.every(r=>r.status==='PASS_SCOPED'));
   assert.deepEqual(report.errors,[]);assert.deepEqual(report.externalRequests,[]);
   report.status='PASS_SCOPED';

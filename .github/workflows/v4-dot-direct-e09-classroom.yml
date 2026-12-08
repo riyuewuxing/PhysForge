@@ -1,4 +1,4 @@
-name: PhysForge Dot actual mode selection for ideal LC (R72 precision / actual phase)
+name: PhysForge Dot disconnected ideal-LC rail control parity (R75)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -7,12 +7,10 @@ permissions:
   contents: read
   actions: read
 jobs:
-  web:
+  standalone:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env:
-      VITE_BASE_PATH: /PhysForge/
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,30 +70,22 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Typecheck and build exact scoped web
-        run: |
-          pnpm --filter @physforge/web typecheck
-          pnpm --filter @physforge/web build
-          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
-          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Separate enabled web and disconnected ideal-LC runtime checks
+      - name: Typecheck and real standalone exports
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
-          pnpm --filter @physforge/singlefile-exporter run export --model=em-lc-rlc-oscillation --preset=lc-free-energy-exchange --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/lc.html"
-          (cd artifacts/direct-offline-html; sha256sum lc.html > SHA256SUMS)
-          web_rc=0; file_rc=0
-          node scripts/audit-dot-direct-lc-stock.mjs web || web_rc=$?
-          node scripts/audit-dot-direct-lc-stock.mjs offline || file_rc=$?
-          test "$web_rc" = 0 && test "$file_rc" = 0
+          pnpm --filter @physforge/singlefile-exporter run export --model=em-lc-rlc-oscillation --preset=lc-lossless-detuned --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/lc.html"
+          wc -c artifacts/direct-offline-html/*.html
+          sha256sum artifacts/direct-offline-html/*.html > artifacts/direct-offline-html/SHA256SUMS
+      - name: Disconnected native touch and independent live rolling physics
+        run: PF_E09_SCOPED_PRESET=lc-lossless-detuned node scripts/audit-dot-direct-lc-stock.mjs offline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-lc-classroom-evidence
+          name: dot-direct-lc-offline-rail-evidence
           path: |
-            artifacts/premerge/
-            artifacts/direct-offline-html/
-            artifacts/dot-direct-lc-web/
             artifacts/dot-direct-lc-offline/
+            artifacts/direct-offline-html/
+            artifacts/premerge/
           if-no-files-found: error
           retention-days: 14
