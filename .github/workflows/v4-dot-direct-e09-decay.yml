@@ -1,4 +1,4 @@
-name: PhysForge Dot E09 three passive classroom RLC exact dual hosts (R212)
+name: PhysForge Dot E09 remaining two passive classroom RLC exact dual hosts (R215)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -70,13 +70,15 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Build exact Web plus a disconnected fixture for the three passive stocks
+      - name: Verify mode-specific exact capacitor stock grid
+        run: pnpm exec vitest run simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts
+      - name: Build exact Web plus a disconnected fixture for the remaining two passive stocks
         run: |
           pnpm --filter @physforge/web typecheck
           pnpm --filter @physforge/web build
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
-          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-damped-decay --out artifacts/direct-offline-html/lc.html
+          node apps/singlefile-exporter/export.mjs --model em-lc-rlc-oscillation --preset rlc-critical-decay --out artifacts/direct-offline-html/lc.html
           (cd artifacts/direct-offline-html; sha256sum lc.html > SHA256SUMS)
       - name: Independent damped, critical and overdamped classroom browser physics
         run: PF_E09_LC_OFFLINE_HTML=artifacts/direct-offline-html/lc.html node scripts/audit-dot-direct-e09-decay.mjs both

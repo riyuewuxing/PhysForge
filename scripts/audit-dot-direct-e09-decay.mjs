@@ -1,5 +1,5 @@
-// Scoped E09 classroom passive-RLC decay audit.
-// Exercises only three passive decay stocks; it does not claim full E09/A–G acceptance,
+// Scoped E09 passive-RLC retry audit for only the two still-pending damped regimes.
+// The underdamped Web/file row already passed and is reused, not rerun. This does not claim full E09/A–G acceptance,
 // does not rerun the documented LC stocks, and never selects driven or excluded modes.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -29,10 +29,15 @@ const report = {
     model: 'E09 passive idealized RLC decay only; classroom circuit representation, not equipment design',
     excluded: 'No isolated S03 or other excluded module was read or exercised.',
     geometry: 'NOT_APPLICABLE: schematic circuit; only actual SI scalars are edited, no fictitious component drag',
-    skippedAndNotRepeated: ['lc-free-energy-exchange', 'lc-lossless-resonance', 'lc-lossless-detuned', 'lc-zero-excitation',
+    skippedAndNotRepeated: ['rlc-damped-decay', 'lc-free-energy-exchange', 'lc-lossless-resonance', 'lc-lossless-detuned', 'lc-zero-excitation',
       'rlc-series-resonance-peak', 'rlc-detuned-driven'],
     formalAcceptance: 'Scoped browser receipt only; not full E09/A–G signoff and no hardware claim.'
   },
+  reusedEvidence: [{
+    preset: 'rlc-damped-decay', runId: 48071882354, artifactId: 16172162550,
+    hosts: ['web', 'file'], originalImageCount: 22,
+    status: 'parent-verified PASS; reused without replay'
+  }],
   sourceContract: null, rows: [], images: [], errors: [], runtimeErrors: [], externalRequests: [], failedResponses: []
 };
 const directKeys = ['resistanceR', 'inductanceH', 'capacitanceF', 'initialChargeC'];
@@ -60,6 +65,7 @@ const presets = [
     reason: 'edited R remains above the overdamped boundary'
   }
 ];
+const selectedPresets = presets.filter(preset => preset.expectedRegime >= 2);
 
 function near(actual, expected, label, absTol = 1e-6, relTol = 2e-6) {
   assert.ok(Number.isFinite(actual) && Number.isFinite(expected) &&
@@ -87,6 +93,7 @@ function sourceContract() {
       engine.includes('alpha=R/(2*L)'),
     engineClassifiesCriticalAndOverdamped: engine.includes('Math.abs(alpha-w0)<=1e-12*Math.max(1,alpha,w0)') &&
       engine.includes('if(alpha>w0)return {naturalPeriod,dampingRegime:3}'),
+    dampedCapacitanceStepIsScoped: plugin.includes("field.key==='capacitanceF'?{...field,step:.01}:field"),
     criticalStockIsDistinctlyGuarded: src[paths[3]].includes('p.inductanceH!==.25') &&
       src[paths[3]].includes('s.dampingRegime!==2'),
     overdampedStockIsDistinctlyGuarded: src[paths[4]].includes('discriminant>0') &&
@@ -471,10 +478,10 @@ async function main() {
   report.sourceContract = sourceContract();
   const site = offline ? null : await startDistServer();
   const browser = await launchBrowser();
-  report.scope = presets.map(spec => spec.id);
+  report.scope = selectedPresets.map(spec => spec.id);
   try {
-    for (const spec of presets) await auditOne(browser, site, offline, spec, out);
-    report.status = report.rows.length === 3 && report.rows.every(row => row.status === 'PASS_SCOPED') &&
+    for (const spec of selectedPresets) await auditOne(browser, site, offline, spec, out);
+    report.status = report.rows.length === selectedPresets.length && report.rows.every(row => row.status === 'PASS_SCOPED') &&
       report.errors.length === 0 && report.runtimeErrors.length === 0 &&
       report.externalRequests.length === 0 && report.failedResponses.length === 0 ? 'PASS_SCOPED' : 'FAIL';
   } finally {
@@ -494,7 +501,7 @@ if (runMode === 'both') {
   const read = p => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
   const web = read('artifacts/dot-direct-e09-decay-web/report.json');
   const file = read('artifacts/dot-direct-e09-decay-offline/report.json');
-  const passed = r => Boolean(r && r.status === 'PASS_SCOPED' && r.rows?.length === 3 &&
+  const passed = r => Boolean(r && r.status === 'PASS_SCOPED' && r.rows?.length === selectedPresets.length &&
     r.rows.every(x => x.status === 'PASS_SCOPED') && r.errors?.length === 0);
   let parityError = null;
   if (passed(web) && passed(file)) {
@@ -513,13 +520,14 @@ if (runMode === 'both') {
     catch (error) { parityError = String(error?.stack || error); }
   }
   const summary = {
-    source, createdAt: createdAt(), scope: presets.map(x => x.id),
+    source, createdAt: createdAt(), scope: selectedPresets.map(x => x.id),
     status: Object.values(childResults).every(x => x.status === 0) && passed(web) && passed(file) && !parityError
       ? 'PASS_SCOPED' : 'FAIL',
     parity: parityError ? { status: 'FAIL', error: parityError } : passed(web) && passed(file)
       ? { status: 'PASS_SCOPED', basis: 'identical real native parameter readbacks, t=0 state, regime and reset; each host independently checked against analytic transient and Joule integral' }
       : { status: 'NOT_PASSED' },
-    childResults, webReport: 'artifacts/dot-direct-e09-decay-web/report.json',
+    childResults, reusedEvidence: web?.reusedEvidence || file?.reusedEvidence || [],
+    webReport: 'artifacts/dot-direct-e09-decay-web/report.json',
     offlineReport: 'artifacts/dot-direct-e09-decay-offline/report.json',
     webStatus: web?.status || 'NO_REPORT', offlineStatus: file?.status || 'NO_REPORT',
     webRows: web?.rows?.length || 0, offlineRows: file?.rows?.length || 0,
