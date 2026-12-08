@@ -146,6 +146,10 @@ async function snapshotPhase(p,name,actionError=null){
     phase.handle=measureHandle(phase.sample);
     phase.handleHit=await hitTest(p,phase.handle);
     phase.rasterInk=await canvasRaster(p,phase.cssOverflow);
+    if(phase.rasterInk?.available&&phase.rasterInk.inkPixels>0){
+      const cr=phase.sample.rect,ib=phase.rasterInk.inkBoundsCss;
+      phase.rasterInk.pageInkBounds={left:cr.left+ib.left,top:cr.top+ib.top,right:cr.left+ib.right,bottom:cr.top+ib.bottom};
+    }else if(phase.rasterInk?.available)phase.rasterInk.pageInkBounds=null;
     const title=by(p,'fullscreen-title');
     if(await title.count()){
       phase.title=await title.evaluate(el=>({rect:el.getBoundingClientRect().toJSON(),
