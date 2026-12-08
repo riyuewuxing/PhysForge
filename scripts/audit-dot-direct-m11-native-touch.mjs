@@ -407,7 +407,9 @@ function installNativeEventObserver(page, offline) {
       const record = event => {
         const targetCanvas = window.__m11NativeTouchAuditCanvas;
         if (!(targetCanvas instanceof HTMLCanvasElement)) return;
-        const pointer = event.type.startsWith('pointer');
+        // gotpointercapture/lostpointercapture are PointerEvents too, but their names do not start with "pointer".
+        // Identify every native PointerEvent by its actual finite pointerId; never infer or synthesize an ID.
+        const pointer = Number.isFinite(event.pointerId);
         const pointerId = pointer ? event.pointerId : null;
         const pointTarget = Number.isFinite(event.clientX)
           ? document.elementFromPoint(event.clientX, event.clientY) : null;
