@@ -604,3 +604,41 @@
     border-radius:calc(8 * var(--pf-sec-unit));
   }
 }
+
+/* U2 library board chrome: real baseline 36px at 1733 and 40px at UHD,
+   independent of our 1.51/3.75 reference unit. Scale only the library's
+   supported chrome size tokens in roomy landscape layouts. Do not scale
+   its root, canvas, CSS transform or input coordinate system. */
+@media screen and (min-width:1500px) and (min-height:750px) and (orientation:landscape) {
+  #root [data-testid="excalidraw-overlay"] .excalidraw {
+    --lg-button-size:max(44px,calc(36 * var(--pf-sec-unit)));
+    --default-button-size:max(44px,calc(32 * var(--pf-sec-unit)));
+    --lg-icon-size:calc(16 * var(--pf-sec-unit));
+    --default-icon-size:calc(16 * var(--pf-sec-unit));
+    --space-factor:calc(4 * var(--pf-sec-unit));
+    --editor-container-padding:calc(16 * var(--pf-sec-unit));
+  }
+  #root [data-testid="excalidraw-overlay"] .excalidraw .App-menu_top {
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:calc(12 * var(--pf-sec-unit));
+  }
+  #root [data-testid="excalidraw-overlay"] .excalidraw .App-menu_bottom {
+    bottom:calc(16 * var(--pf-sec-unit));
+    padding-inline:calc(16 * var(--pf-sec-unit));
+  }
+  #root [data-testid="excalidraw-overlay"] .excalidraw .App-toolbar__divider {
+    height:calc(24 * var(--pf-sec-unit));
+    margin-inline:calc(4 * var(--pf-sec-unit));
+  }
+  #root [data-testid="excalidraw-overlay"] .excalidraw .App-toolbar__extra-tools-trigger {
+    min-width:var(--lg-button-size);
+    min-height:var(--lg-button-size);
+  }
+  #root [data-testid="excalidraw-overlay"] .excalidraw .App-toolbar__extra-tools-trigger svg {
+    width:var(--lg-icon-size);
+    height:var(--lg-icon-size);
+  }
+  #root [data-testid="excalidraw-overlay"] .excalidraw .HintViewer {
+    font-size:calc(12 * var(--pf-sec-unit));
+  }
+}
