@@ -504,10 +504,30 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
   },
   exportDiagramIR: (state, params) => params.topology==='divider-lamp' ? exportDividerDiagram(params) : exportTopologyDiagram(state,params),
   paramSchema,
-  getDirectScalarGroups: p => p.topology==='rc-transient'&&!p.switchClosed
-    ? [{id:'capacitor',label:'放电回路参数',keys:['r1','capacitance'],requiredLayer:'schematic',position:{x:1.70,y:0}}]
-    : [{id:'circuit-source',label:'电源参数',keys:['emf','internalR'],requiredLayer:'schematic',
-      position:p.topology==='divider-lamp'?{x:-2.05,y:.167}:{x:-1.70,y:0}}],
+  getDirectScalarGroups: p => {
+    if(p.topology==='rc-transient'&&!p.switchClosed)
+      return [{id:'capacitor',label:'放电回路参数',keys:['r1','capacitance'],requiredLayer:'schematic',position:{x:1.70,y:0}}];
+    const group=(id:string,label:string,keys:readonly (keyof CircuitParams)[],x:number,y:number)=>({
+      id,label,keys,requiredLayer:'schematic',position:{x,y}
+    });
+    const groups=[group('circuit-source','电源参数',['emf','internalR'],
+      p.topology==='divider-lamp'?-2.05:-1.70,p.topology==='divider-lamp'?.167:0)];
+    // Exact symbol centers in topologyView, not an output or a duplicate rail.
+    if(p.topology==='series-parallel-dynamic'){
+      groups.push(group('circuit-r1','串联电阻 R₁',['r1'],-.04,1.12),
+        group('circuit-r2','左支路电阻 R₂',['r2'],.32,0));
+    }else if(p.topology==='rc-bridge-charge'){
+      groups.push(group('circuit-r1','左上电阻 R₁',['r1'],-.22,.555),
+        group('circuit-r2','R₂（两支路联动）',['r2'],1.70,-.555),
+        group('circuit-capacitance','电桥电容 C',['capacitance'],.74,0));
+    }else if(p.topology==='rc-transient'){
+      groups.push(group('circuit-r1','充电电阻 R₁',['r1'],.125,1.12),
+        group('circuit-capacitance','充电电容 C',['capacitance'],1.70,0));
+    }else if(p.topology==='nonlinear-lamp-diode'){
+      groups.push(group('circuit-linear-load','串联限流电阻 Rₚ',['sliderR'],.125,1.12));
+    }
+    return groups;
+  },
   // Persist exact SI values while preserving ordinary classroom slider ranges.
   getParamFields: p=>{
     const active=new Set<string>(activeCircuitParamKeys(p));
