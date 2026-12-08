@@ -36,8 +36,6 @@ const requested=process.argv.slice(2).find(a=>!a.startsWith('--'))||'both';
 if(!['both','web','offline'].includes(requested))
   throw new Error('Usage: node scripts/audit-dot-direct-x02-remaining-scalars.mjs [both|web|offline] [--emf-only] [--web-origin=...] [--offline-html=...] [--out=...]');
 const emfOnly=process.argv.includes('--emf-only');
-const activeModes=emfOnly?MODES.filter(mode=>mode.mode==='emf-inner-outer'):MODES;
-if(emfOnly&&activeModes.length!==1)throw new Error('The --emf-only retry requires exactly one authored E/r mode');
 const hosts=requested==='both'?['web','offline']:[requested];
 const outRoot=path.resolve(args.out||OUT);
 const offlineHtml=path.resolve(args['offline-html']||DEFAULT_OFFLINE);
@@ -66,6 +64,8 @@ const MODES=[
       {group:'bulb-rheostat-total',key:'rheostatMaxOhm',next:30,min:5,max:100,step:5,start:20}
     ],outputs:['bulbVoltageV','bulbCurrentA'],inputDefaults:{bulbWiring:'voltage-divider',tap:.5}}
 ];
+const activeModes=emfOnly?MODES.filter(mode=>mode.mode==='emf-inner-outer'):MODES;
+if(emfOnly&&activeModes.length!==1)throw new Error('The --emf-only retry requires exactly one authored E/r mode');
 const report={
   schema:'physforge.dot-direct.x02-remaining-scalars.v1',
   mission:'X02 remaining direct scalar input roles, mode-local absence/read-only controls, independent physical readback, compact vernier enum',
