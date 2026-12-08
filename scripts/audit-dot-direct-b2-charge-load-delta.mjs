@@ -280,23 +280,24 @@ async function discoverSwitch(page) {
     const input = inputs.nth(i);
     const meta = await input.evaluate(el => {
       const labels = el.labels ? Array.from(el.labels).map(x => x.innerText).join(' ') : '';
-      let node = el.closest('label') || el.parentElement;
-      let nearby = '';
-      for (let depth = 0; node && depth < 3; depth++, node = node.parentElement) nearby += ' ' + (node.innerText || '');
-      return { id: el.id || '', labels, nearby, checked: el.checked, type: el.type };
+      const wrappedLabel = el.closest('label')?.innerText || '';
+      const parentText = el.parentElement?.innerText || '';
+      return { id: el.id || '', labels, wrappedLabel, parentText, checked: el.checked, type: el.type };
     });
-    if (/二极管|diode/i.test(meta.labels + ' ' + meta.nearby)) matches.push({ input, meta, index: i });
+    if (/二极管|diode/i.test(meta.labels + ' ' + meta.wrappedLabel + ' ' + meta.parentText)) matches.push({ input, meta, index: i });
   }
   assert.equal(matches.length, 1, 'one visible inspector checkbox is semantically labelled for the diode/lamp model switch');
   const found = matches[0];
   const inputVisible = await found.input.isVisible();
-  const label = found.meta.id ? page.locator('label[for="' + found.meta.id.replace(/"/g, '\\"') + '"]') : page.locator('label').filter({ hasText: /二极管|diode/i }).first();
+  const byId = found.meta.id ? page.locator('label[for="' + found.meta.id.replace(/"/g, '\\"') + '"]') : page.locator('label').filter({ hasText: /二极管|diode/i }).first();
+  const semanticLabel = page.locator('label').filter({ hasText: /二极管|diode/i }).first();
+  const label = await byId.count() && await byId.isVisible().catch(() => false) ? byId : semanticLabel;
   const labelVisible = await label.count() ? await label.isVisible().catch(() => false) : false;
   assert.ok(inputVisible || labelVisible, 'actual user-facing switch control or its associated label is visible');
   const bounds = inputVisible ? await found.input.boundingBox() : await label.boundingBox();
   assert.ok(bounds && bounds.width > 0 && bounds.height > 0, 'visible toggle hit target has real screen bounds');
   return { locator: found.input, label, labelVisible, inputVisible,
-    current: Boolean(found.meta.checked), description: (found.meta.labels + ' ' + found.meta.nearby).trim(), bounds };
+    current: Boolean(found.meta.checked), description: (found.meta.labels + ' ' + found.meta.wrappedLabel + ' ' + found.meta.parentText).trim(), bounds };
 }
 async function setSwitch(page, desired, record) {
   const checked = await record.locator.isChecked();
