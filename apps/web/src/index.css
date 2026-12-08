@@ -1122,11 +1122,27 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
   #root [data-testid="floating-scope-dock"] .pf-scope-plot-frame { height: calc(90 * var(--pf-ref-unit)); }
   #root [data-testid="btn-expand-oscilloscope"] { bottom: calc(13 * var(--pf-ref-unit)); min-height: var(--pf-ui-hit); }
-  #root [data-testid="stage-tool-dock"] .pf-touch-target {
-    min-width: calc(36 * var(--pf-ref-unit)); min-height: calc(36 * var(--pf-ref-unit));
+  /* Reference 02: 176 x 68 dock, normalized to the full viewport. */
+  #root [data-testid="stage-tool-dock"] {
+    left: calc(15 * var(--pf-ref-unit));
+    bottom: calc(12 * var(--pf-ref-unit));
+    gap: calc(6 * var(--pf-ref-unit));
   }
-  #root [data-testid="stage-tool-dock"] svg { width: var(--pf-ui-icon); height: var(--pf-ui-icon); }
-  #root [data-testid="stage-tool-dock"] [data-testid="viewport-zoom-badge"] { font-size: calc(11 * var(--pf-ref-unit)); }
+  #root [data-testid="stage-tool-dock"] > .pf-floating-glass:has([data-testid="btn-tool-ruler"]) {
+    min-width: 17.1875vw;
+    min-height: calc(68 * var(--pf-ref-unit));
+    padding: calc(8 * var(--pf-ref-unit));
+    gap: calc(4 * var(--pf-ref-unit));
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="stage-tool-dock"] .pf-touch-target {
+    flex: 1 0 auto;
+    min-width: calc(36 * var(--pf-ref-unit)); min-height: calc(48 * var(--pf-ref-unit));
+    padding-inline: calc(4 * var(--pf-ref-unit));
+    border-radius: calc(9 * var(--pf-ref-unit));
+  }
+  #root [data-testid="stage-tool-dock"] svg { width: calc(22 * var(--pf-ref-unit)); height: calc(22 * var(--pf-ref-unit)); }
+  #root [data-testid="stage-tool-dock"] [data-testid="viewport-zoom-badge"] { font-size: calc(12 * var(--pf-ref-unit)); padding-inline-end: calc(3 * var(--pf-ref-unit)); }
   #root [data-testid="fullscreen-title"] > div:first-child { font-size: var(--pf-stage-title); font-weight: 500; }
   #root [data-testid="fullscreen-title"] > div:nth-child(2) { font-size: var(--pf-stage-caption); }
   #root [data-testid="fullscreen-title"].absolute { left: 6.64vw; top: calc(20 * var(--pf-ref-unit)); }
