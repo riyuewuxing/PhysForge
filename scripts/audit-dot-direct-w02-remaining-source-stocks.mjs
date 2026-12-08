@@ -360,7 +360,7 @@ async function runHost(browser,host,origin,exported,c){
   await o.context.close();contexts.pop();
 
   o=await open(browser,file,origin,exported,c,row);contexts.push(o.context);await traceInput(o.page);
-  const a=await apply(o.page,file,c,'amplitude',TARGET.amplitude,row,c.params);
+  await apply(o.page,file,c,'amplitude',TARGET.amplitude,row,c.params);
   row.currentOverrides={amplitude:TARGET.amplitude};
   const changed=await solverSample(o.page,file,c,row,c.firstNonzeroSolverTicks,row.host+' local A=1.2 matched sample');
   const ratio=changed.maxAmplitude/row.baseline.maxAmplitude;
@@ -370,7 +370,7 @@ async function runHost(browser,host,origin,exported,c){
   row.amplitudeOneStep={...changed,baselineMaxAmplitude:row.baseline.maxAmplitude,measuredRatio:ratio,
    expectedRatio:TARGET.amplitude/c.params.amplitude,
    oracle:'same stock, same time/tick, linear scalar wave equation and source prescription make field proportional to source A',
-   edit:a.edits.at(-1)};
+   edit:row.edits.at(-1)};
   row.shots.push(await shot(o.page,file,'amplitude-1_2-matched-step',row));
   await o.context.close();contexts.pop();
 
