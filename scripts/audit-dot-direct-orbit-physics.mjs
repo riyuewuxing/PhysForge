@@ -125,6 +125,23 @@ function m10IndependentReadback(v0Ratio, r1Ratio) {
     specificEnergyJPerKg: specificEnergy, semimajorAxisM: semiMajorAxis,
     eccentricity, periodS: period, periapsisM: semiMajorAxis * (1 - eccentricity) };
 }
+function assertM10Readback(readback, v0Ratio, r1Ratio, label) {
+  assert.ok(readback && readback.mode === 'kepler-ellipse', label + ' missing actual M10 physics snapshot');
+  const oracle = m10IndependentReadback(v0Ratio, r1Ratio);
+  close(label + ' frame initial position xNorm', readback.xNorm, 1, 1e-10);
+  close(label + ' frame initial position yNorm', readback.yNorm, 0, 1e-10);
+  close(label + ' frame initial vxNorm', readback.vxNorm, 0, 1e-10);
+  close(label + ' frame initial vyNorm', readback.vyNorm, v0Ratio, 1e-10);
+  close(label + ' actual rNorm', readback.rNorm, 1, 1e-10);
+  close(label + ' actual speedNorm', readback.speedNorm, v0Ratio, 1e-10);
+  close(label + ' independent dimensional radius rSI', readback.rSI, oracle.r1M, 1e-4);
+  close(label + ' independent dimensional speed speedSI', readback.speedSI, oracle.v0MPerS, 1e-6);
+  close(label + ' independent normalized energy', readback.energyNorm, 0.5 * v0Ratio * v0Ratio - 1, 1e-10);
+  close(label + ' independent angular momentum', readback.angularMomNorm, v0Ratio, 1e-10);
+  close(label + ' independent eccentricity', readback.eccentricity, oracle.eccentricity, 1e-10);
+  close(label + ' independent semi-major axis', readback.aSI, oracle.semimajorAxisM, 1e-4);
+  return oracle;
+}
 function m07IndependentReadback(lengthM, omegaRadS, massKg) {
   const threshold = Math.sqrt(CLASSROOM_G / lengthM);
   const cosTheta = CLASSROOM_G / (omegaRadS * omegaRadS * lengthM);
@@ -160,54 +177,66 @@ async function auditM10Web(browser, origin, report) {
     const canvas = page.getByTestId('simulation-canvas');
     await page.waitForFunction(() => {
       const c = document.querySelector('[data-testid="simulation-canvas"]');
-      return c?.dataset.m10Viewport && document.querySelector('[data-testid="param-slider-v0Ratio"]');
+      return c?.dataset.m10Viewport && c?.dataset.orbitDirectPhysics &&
+        document.querySelector('[data-testid="param-slider-v0Ratio"]');
     }, null, { timeout: 20000 });
     const initialRatio = await numberInput(page, 'v0Ratio');
     close('stock M10 direct input v0/vcirc', initialRatio, 1.2, 1e-6);
-    const initial = await readViewport(canvas, 'm10Viewport');
-    assert.ok(initial.viewport, 'M10 viewport missing');
-    const initialState = { x: 1, y: 0, vx: 0, vy: initialRatio };
-    const initialHandle = { x: initialState.x + 0.35 * initialState.vx,
-      y: initialState.y + 0.35 * initialState.vy };
-    row.initial = { view: initial.viewport, directHandleWorld: initialHandle };
-    row.beforeImage = await screenshot(page, 'm10-kepler-before', report);
+    const initial = await readSnapshot(canvas, 'orbitDirectPhysics', 'm10Viewport');
+    assert.ok(initial.rendered && initial.viewport, 'M10 physical snapshot or viewport missing');
+    const initialOracle = assertM10Readback(initial.rendered, initialRatio, await numberInput(page, 'r1Ratio'), 'M10 initial');
+    close('M10 initial physics time', initial.rendered.t, 0, 1e-10);
+    const speed = Math.hypot(initial.rendered.vxNorm, initial.rendered.vyNorm);
+    const tangent = { x: initial.rendered.vxNorm / speed, y: initial.rendered.vyNorm / speed };
+    const initialHandle = { x: initial.rendered.xNorm + 0.35 * initial.rendered.vxNorm,
+      y: initial.rendered.yNorm + 0.35 * initial.rendered.vyNorm };
     const targetRatio = 1.3;
-    const target = { x: initialState.x, y: 0.35 * targetRatio };
-    const pointer = await dragWorld(page, 'simulation-canvas', initial, initialHandle, target);
+    const target = { x: initial.rendered.xNorm + 0.35 * targetRatio * tangent.x,
+      y: initial.rendered.yNorm + 0.35 * targetRatio * tangent.y };
+    row.initialReadback = initial.rendered;
+    row.initialIndependentDimensionalReadback = initialOracle;
+    row.beforeImage = await screenshot(page, 'm10-kepler-before', report);
+    row.directPointer = await dragWorld(page, 'simulation-canvas', initial, initialHandle, target);
     await waitParam(page, 'v0Ratio', targetRatio);
     const observedRatio = await numberInput(page, 'v0Ratio');
     close('M10 actual direct mouse readback v0/vcirc', observedRatio, targetRatio, 1e-6);
     const observedR1Ratio = await numberInput(page, 'r1Ratio');
-    const dimensional = m10IndependentReadback(observedRatio, observedR1Ratio);
-    close('M10 independent conic eccentricity', dimensional.eccentricity, 0.69, 1e-10);
-    close('M10 independent periapsis', dimensional.periapsisM, dimensional.r1M, 1e-5);
+    const after = await readSnapshot(canvas, 'orbitDirectPhysics', 'm10Viewport');
+    assert.ok(after.rendered, 'M10 actual post-drag physics snapshot missing');
+    const dimensional = assertM10Readback(after.rendered, observedRatio, observedR1Ratio, 'M10 after direct drag');
+    close('M10 post-drag physics time remains initial', after.rendered.t, 0, 1e-10);
     assert.ok(dimensional.specificEnergyJPerKg < 0 && dimensional.eccentricity < 1,
       'M10 selected state must remain a bound ellipse');
-    row.directPointer = pointer;
     row.actualInput = { v0Ratio: observedRatio, r1Ratio: observedR1Ratio };
+    row.actualReadback = after.rendered;
     row.independentDimensionalReadback = dimensional;
-    row.modelStateReadbackBoundary = 'The web host exposes M10 camera viewport but no structured current engine snapshot; dimensional values are independently computed from the observed direct input, not claimed as a live engine readout.';
     row.afterInputImage = await screenshot(page, 'm10-kepler-after-input', report);
     assert.notEqual(row.afterInputImage, row.beforeImage, 'direct manipulation did not change the actual rendered canvas');
 
     await page.getByTestId('btn-play-pause').click();
-    await page.waitForTimeout(550);
+    await page.waitForFunction(() => {
+      const c = document.querySelector('[data-testid="simulation-canvas"]');
+      const q = JSON.parse(c?.dataset.orbitDirectPhysics || 'null');
+      return q && q.t > 0.05;
+    }, null, { timeout: 12000 });
     await page.getByTestId('btn-play-pause').click();
     await page.waitForTimeout(120);
+    const run = await readSnapshot(canvas, 'orbitDirectPhysics', 'm10Viewport');
+    assert.ok(run.rendered.t > 0.05, 'M10 time guard was not exercised at t > 0');
     row.afterRunImage = await screenshot(page, 'm10-kepler-after-run', report);
     assert.notEqual(row.afterRunImage, row.afterInputImage, 'M10 canvas did not visibly advance during playback');
-    const frozenInput = await numberInput(page, 'v0Ratio');
-    const now = await readViewport(canvas, 'm10Viewport');
-    const oldControlWorld = { x: 1, y: 0.35 * targetRatio };
-    const oldPoint = worldToPage(now, oldControlWorld);
+    const oldControlWorld = { x: initial.rendered.xNorm + 0.35 * targetRatio * tangent.x,
+      y: initial.rendered.yNorm + 0.35 * targetRatio * tangent.y };
+    const oldPoint = worldToPage(run, oldControlWorld);
     const guard = await cursorAt(page, 'simulation-canvas', oldPoint);
-    row.postTimeGuard = { inputBefore: frozenInput, cursor: guard.cursor, hitIsCanvas: guard.isCanvas };
+    row.postTimeGuard = { t: run.rendered.t, cursor: guard.cursor, hitIsCanvas: guard.isCanvas };
+    const frozenInput = await numberInput(page, 'v0Ratio');
     await page.mouse.down();
-    try {
-      await page.mouse.move(oldPoint.x + 24, oldPoint.y + 8, { steps: 1 });
-    } finally { await page.mouse.up(); }
+    try { await page.mouse.move(oldPoint.x + 24, oldPoint.y + 8, { steps: 1 }); }
+    finally { await page.mouse.up(); }
     await page.waitForTimeout(100);
-    close('M10 post-time direct guard preserves v0/vcirc', await numberInput(page, 'v0Ratio'), targetRatio, 1e-6);
+    close('M10 post-time direct guard preserves v0/vcirc', await numberInput(page, 'v0Ratio'), frozenInput, 1e-6);
+    assert.equal(frozenInput, targetRatio);
     assert.deepEqual(errors, [], 'unexpected external request or web page error');
     row.status = 'PASS_SCOPED_WEB_DIRECT_AND_INITIAL_TIME_GUARD';
   } catch (error) {
@@ -345,26 +374,68 @@ async function auditM07File(browser, exported, report) {
   const { context, page, errors, row } = session;
   try {
     await page.getByTestId('sf-turntable-readouts').waitFor({ state: 'visible' });
-    const stock = m07IndependentReadback(1.5, 3.6, 1);
+    const canvas = page.getByTestId('sf-canvas');
+    await page.waitForFunction(() => {
+      const c = document.querySelector('[data-testid="sf-canvas"]');
+      return c?.dataset.turntableRendered && c?.dataset.turntableViewport &&
+        document.querySelector('[data-testid="sf-param-pendulumLength"]');
+    }, null, { timeout: 20000 });
+    const before = await readSnapshot(canvas, 'turntableRendered', 'turntableViewport');
+    close('M07 offline initial time', before.rendered.t, 0, 1e-10);
+    assert.equal(before.rendered.mode, 'conical-pendulum');
+    const length0 = before.rendered.ropeLength;
+    const massKg = Number(await page.locator('[data-testid="sf-param-massA"]').evaluate(el => el.value));
+    const omega = Number(await page.locator('[data-testid="sf-param-omega"]').evaluate(el => el.value));
+    const targetLength = 1.8;
+    const origin = { x: 0, y: 1.1 };
+    const bob = { x: before.rendered.xA, y: before.rendered.yA };
+    const target = { x: origin.x + (bob.x - origin.x) * targetLength / length0,
+      y: origin.y + (bob.y - origin.y) * targetLength / length0 };
+    row.beforeImage = await screenshot(page, 'm07-cone-offline-before', report, 'sf-canvas');
+    row.directPointer = await dragWorld(page, 'sf-canvas', before, bob, target);
+    await waitParam(page, 'pendulumLength', targetLength, 'sf-param-');
+    const after = await readSnapshot(canvas, 'turntableRendered', 'turntableViewport');
+    close('M07 offline actual geometry length', after.rendered.ropeLength, targetLength, 1e-9);
+    const oracle = m07IndependentReadback(targetLength, omega, massKg);
+    close('M07 offline actual tension', after.rendered.tensionN, oracle.tensionN, 1e-8);
+    close('M07 offline actual angle', after.rendered.coneAngleDeg, oracle.thetaDeg, 1e-8);
+    close('M07 offline actual radius', after.rendered.rA, oracle.radiusM, 1e-8);
+    close('M07 offline vertical force balance', after.rendered.coneTensionY, oracle.verticalTensionN, 1e-8);
+    close('M07 offline period', after.rendered.period, oracle.periodS, 1e-8);
     const read = async key => Number((await page.getByTestId('sf-turntable-' + key).innerText()).match(/-?\d+(?:\.\d+)?/)?.[0]);
-    close('M07 file tension', await read('tensionN'), stock.tensionN, 0.0006);
-    close('M07 file angle', await read('coneAngleDeg'), stock.thetaDeg, 0.0006);
-    close('M07 file radius', await read('rA'), stock.radiusM, 0.0006);
-    close('M07 file period', await read('period'), stock.periodS, 0.0006);
-    row.actualReadback = { tensionN: await read('tensionN'), coneAngleDeg: await read('coneAngleDeg'),
-      rA: await read('rA'), period: await read('period') };
-    row.independentDimensionalReadback = stock;
-    row.directCanvasSupport = 'UNSUPPORTED_BY_SINGLEFILE_HOST: turntableSlice is not a directCanvasSlice; did not claim offline dragging';
-    row.beforeImage = await screenshot(page, 'm07-cone-offline', report, 'sf-canvas');
+    close('M07 visible offline tension readout', await read('tensionN'), oracle.tensionN, 0.0006);
+    close('M07 visible offline angle readout', await read('coneAngleDeg'), oracle.thetaDeg, 0.0006);
+    close('M07 visible offline radius readout', await read('rA'), oracle.radiusM, 0.0006);
+    close('M07 visible offline period readout', await read('period'), oracle.periodS, 0.0006);
+    row.actualReadback = after.rendered;
+    row.independentDimensionalReadback = oracle;
+    row.afterInputImage = await screenshot(page, 'm07-cone-offline-after-input', report, 'sf-canvas');
+    assert.notEqual(row.afterInputImage, row.beforeImage, 'offline direct geometry did not alter the apparatus');
+
     await page.getByTestId('sf-play-pause').click();
-    await page.waitForFunction(() => Number(document.querySelector('[data-testid="sf-turntable-readouts"]')?.dataset.sampleTime) > 0.05,
-      null, { timeout: 12000 });
+    await page.waitForFunction(() => {
+      const r = JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.turntableRendered || 'null');
+      return r && r.t > 0.05;
+    }, null, { timeout: 12000 });
     await page.getByTestId('sf-play-pause').click();
     await page.waitForTimeout(100);
+    const advanced = await readSnapshot(canvas, 'turntableRendered', 'turntableViewport');
+    assert.ok(advanced.rendered.t > 0.05, 'M07 standalone time guard not exercised at t > 0');
+    const currentLength = Number(await page.locator('[data-testid="sf-param-pendulumLength"]').evaluate(el => el.value));
+    const currentBob = { x: advanced.rendered.xA, y: advanced.rendered.yA };
+    const attempted = { x: origin.x + (currentBob.x - origin.x) * 1.1,
+      y: origin.y + (currentBob.y - origin.y) * 1.1 };
+    const currentPoint = worldToPage(advanced, currentBob);
+    const guard = await cursorAt(page, 'sf-canvas', currentPoint);
+    await page.mouse.down();
+    try { const to = worldToPage(advanced, attempted); await page.mouse.move(to.x, to.y, { steps: 1 }); }
+    finally { await page.mouse.up(); }
+    await page.waitForTimeout(100);
+    close('M07 offline post-time handle lockout', Number(await page.locator('[data-testid="sf-param-pendulumLength"]').evaluate(el => el.value)), currentLength, 1e-6);
+    row.postTimeGuard = { t: advanced.rendered.t, cursor: guard.cursor, actualLengthM: currentLength };
     assert.deepEqual(errors, [], 'disconnected M07 file made an external request or raised a page error');
-    row.afterRunTime = Number(await page.getByTestId('sf-turntable-readouts').getAttribute('data-sample-time'));
-    assert.ok(row.afterRunTime > 0.05, 'M07 offline sampled clock did not advance');
-    row.status = 'PASS_SCOPED_DISCONNECTED_PHYSICS_READOUT';
+    row.afterRunTime = advanced.rendered.t;
+    row.status = 'PASS_SCOPED_DISCONNECTED_DIRECT_PHYSICS_AND_TIME_GUARD';
   } catch (error) {
     row.error = String(error?.stack || error);
     row.browserErrors = errors;
@@ -376,29 +447,73 @@ async function auditM10File(browser, exported, report) {
   if (!session) return;
   const { context, page, errors, row } = session;
   try {
-    const initial = Number(await page.locator('[data-testid="sf-param-v0Ratio"]').evaluate(el => el.value));
-    close('M10 offline selected preset v0/vcirc', initial, 1.2, 1e-6);
-    assert.ok(await page.getByTestId('sf-scope-channels').count(), 'M10 file telemetry channel controls absent');
-    row.directCanvasSupport = 'UNSUPPORTED_BY_SINGLEFILE_HOST: astroScope is not a directCanvasSlice; did not claim offline dragging';
-    row.independentDimensionalReadback = m10IndependentReadback(initial, 1);
+    const canvas = page.getByTestId('sf-canvas');
+    await page.waitForFunction(() => {
+      const c = document.querySelector('[data-testid="sf-canvas"]');
+      return c?.dataset.orbitDirectPhysics && c?.dataset.m10Viewport &&
+        document.querySelector('[data-testid="sf-param-v0Ratio"]');
+    }, null, { timeout: 20000 });
+    const initialRatio = await numberInput(page, 'v0Ratio', 'sf-param-');
+    close('M10 offline selected preset v0/vcirc', initialRatio, 1.2, 1e-6);
+    const initial = await readSnapshot(canvas, 'orbitDirectPhysics', 'm10Viewport');
+    const initialR1Ratio = await numberInput(page, 'r1Ratio', 'sf-param-');
+    const initialOracle = assertM10Readback(initial.rendered, initialRatio, initialR1Ratio, 'M10 disconnected initial');
+    close('M10 offline initial time', initial.rendered.t, 0, 1e-10);
+    const speed = Math.hypot(initial.rendered.vxNorm, initial.rendered.vyNorm);
+    const tangent = { x: initial.rendered.vxNorm / speed, y: initial.rendered.vyNorm / speed };
+    const origin = { x: initial.rendered.xNorm, y: initial.rendered.yNorm };
+    const initialHandle = { x: origin.x + 0.35 * initial.rendered.vxNorm,
+      y: origin.y + 0.35 * initial.rendered.vyNorm };
+    const targetRatio = 1.3;
+    const target = { x: origin.x + 0.35 * targetRatio * tangent.x,
+      y: origin.y + 0.35 * targetRatio * tangent.y };
+    row.initialReadback = initial.rendered;
+    row.initialIndependentDimensionalReadback = initialOracle;
+    row.beforeImage = await screenshot(page, 'm10-kepler-offline-before', report, 'sf-canvas');
+    row.directPointer = await dragWorld(page, 'sf-canvas', initial, initialHandle, target);
+    await waitParam(page, 'v0Ratio', targetRatio, 'sf-param-');
+    const observed = await numberInput(page, 'v0Ratio', 'sf-param-');
+    close('M10 offline direct input readback', observed, targetRatio, 1e-6);
+    const after = await readSnapshot(canvas, 'orbitDirectPhysics', 'm10Viewport');
+    const oracle = assertM10Readback(after.rendered, observed, initialR1Ratio, 'M10 disconnected after drag');
+    close('M10 offline direct edit remains initial', after.rendered.t, 0, 1e-10);
+    row.actualReadback = after.rendered;
+    row.independentDimensionalReadback = oracle;
+    row.afterInputImage = await screenshot(page, 'm10-kepler-offline-after-input', report, 'sf-canvas');
+    assert.notEqual(row.afterInputImage, row.beforeImage, 'offline M10 direct input did not change rendered orbit');
+
     await page.getByTestId('sf-play-pause').click();
-    await page.waitForFunction(() => Number(document.querySelector('[data-testid="sf-summary-clock"]')?.dataset.sampleTime) > 0.05,
-      null, { timeout: 12000 });
+    await page.waitForFunction(() => {
+      const r = JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.orbitDirectPhysics || 'null');
+      return r && r.t > 0.05 && Number(document.querySelector('[data-testid="sf-summary-clock"]')?.dataset.sampleTime) > 0.05;
+    }, null, { timeout: 12000 });
     await page.getByTestId('sf-play-pause').click();
     await page.waitForTimeout(100);
-    const t = Number(await page.getByTestId('sf-summary-clock').getAttribute('data-sample-time'));
+    const advanced = await readSnapshot(canvas, 'orbitDirectPhysics', 'm10Viewport');
+    assert.ok(advanced.rendered.t > 0.05, 'M10 standalone time guard not exercised at t > 0');
+    const currentInput = await numberInput(page, 'v0Ratio', 'sf-param-');
+    const oldHandleWorld = { x: origin.x + 0.35 * targetRatio * tangent.x,
+      y: origin.y + 0.35 * targetRatio * tangent.y };
+    const oldPoint = worldToPage(advanced, oldHandleWorld);
+    const guard = await cursorAt(page, 'sf-canvas', oldPoint);
+    await page.mouse.down();
+    try { await page.mouse.move(oldPoint.x + 22, oldPoint.y + 10, { steps: 1 }); }
+    finally { await page.mouse.up(); }
+    await page.waitForTimeout(100);
+    close('M10 offline post-time handle lockout', await numberInput(page, 'v0Ratio', 'sf-param-'), currentInput, 1e-6);
+    assert.equal(currentInput, targetRatio);
+    assert.ok(await page.getByTestId('sf-scope-channels').count(), 'M10 file telemetry channel controls absent');
     const sampleCount = Number(await page.getByTestId('sf-uplot').getAttribute('data-sample-count'));
-    assert.ok(t > 0.05, 'M10 disconnected demo clock did not advance');
     assert.ok(Number.isFinite(sampleCount) && sampleCount > 0, 'M10 disconnected telemetry samples are absent');
-    row.offlineDemoTime = t;
+    row.postTimeGuard = { t: advanced.rendered.t, cursor: guard.cursor, v0Ratio: currentInput };
     row.telemetrySampleCount = sampleCount;
-    row.afterRunImage = await screenshot(page, 'm10-kepler-offline', report, 'sf-canvas');
+    row.afterRunImage = await screenshot(page, 'm10-kepler-offline-after-run', report, 'sf-canvas');
     assert.deepEqual(errors, [], 'disconnected M10 file made an external request or raised a page error');
-    row.status = 'PASS_SCOPED_DISCONNECTED_CLOCK_AND_TELEMETRY';
+    row.status = 'PASS_SCOPED_DISCONNECTED_DIRECT_PHYSICS_AND_TIME_GUARD';
   } catch (error) {
     row.error = String(error?.stack || error);
     row.browserErrors = errors;
-    try { row.failureImage = await screenshot(page, 'm10-kepler-offline-HOLD', report, 'sf-canvas'); } catch { /* keep first failure */ }
+    try { row.failureImage = await screenshot(page, 'm10-kepler-offline-HOLD', report, 'sf-canvas'); } catch { /* preserve first failure */ }
   } finally { report.rows.push(row); await context.close(); }
 }
 let site = null, browser = null, fatal = null;
