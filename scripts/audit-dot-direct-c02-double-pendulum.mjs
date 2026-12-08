@@ -46,7 +46,7 @@ const readNumber = async (page, id) => {
   return value;
 };
 const parseReadout = text => {
-  const match = String(text ?? '').trim().match(/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?/i);
+  const match = String(text ?? '').trim().match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
   assert.ok(match, 'missing numeric telemetry: ' + text);
   const value = Number(match[0]);
   assert.ok(Number.isFinite(value), 'non-finite telemetry: ' + text);
@@ -204,7 +204,7 @@ async function run() {
       const key = offline ? 'sf-f11-' : 'f11-';
       const val = id => {
         const text = root?.querySelector('[data-testid="' + key + id + '"]')?.textContent || '';
-        const match = text.trim().match(/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?/i);
+        const match = text.trim().match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
         return match ? Number(match[0]) : NaN;
       };
       return {
@@ -239,7 +239,7 @@ async function run() {
       const key = offline ? 'sf-f11-' : 'f11-';
       const value = name => {
         const text = root?.querySelector('[data-testid="' + key + name + '"]')?.textContent || '';
-        const match = text.trim().match(/^[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?/i);
+        const match = text.trim().match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
         return match ? Number(match[0]) : NaN;
       };
       return {
