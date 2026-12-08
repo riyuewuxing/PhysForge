@@ -1,0 +1,50 @@
+{
+  "turn": 4,
+  "scope": "R07 first candidate no-shrink and actual geometry screen; overall composition FAIL only active host selector duplicate, not final acceptance",
+  "product": "583c3ef398dd15ecf5edc70b4cd5e7bc74dff7d6",
+  "source": "fcd19b132732945121ded084155d8957f75da0c7",
+  "entry": "/PhysForge/assets/index-CZps2BkB.js",
+  "run": 48025682842,
+  "jobs": {
+    "build": "PASS",
+    "regressions": "PASS",
+    "composition": "FAIL_TEST_SELECTOR"
+  },
+  "dist": {
+    "id": 16150094814,
+    "sha256": "52dfde0ec37e7cc0e70a8479aa4f45be932076314e290e0925a408326c10a300",
+    "manifest": "fc3c39b9f29d7dd88c9e49f5c4ac0300537537a7b001c01147957d9ab10df505",
+    "files": 648,
+    "proof": 16151143088,
+    "proofSha256": "86b7d045810d779322f224dececf300c2016162a30ff2a7d1317cb3c276f39ed"
+  },
+  "composition": {
+    "id": 16151393658,
+    "sha256": "36552c37542cefd6364960161b897f0865f1c907e514450fa832b191f77eb396",
+    "report": "a5942ed3de6c46cc780729035dfffc7094c37d807840d5d7444a5e1252f4acbf",
+    "png": 80,
+    "states": 80,
+    "minRatio": 1,
+    "scaleGate": "80/80",
+    "rowsFailed": 4,
+    "reason": "strict duplicate getByTestId btn-play-pause includes hidden studio host in stage",
+    "actualStudioPlayback": 3,
+    "carnotDrag": "600 to 650 K same scale"
+  },
+  "regressions": {
+    "id": 16151764935,
+    "sha256": "7a6e50fb6d0d9985fed5c43edca4c9c254a4eb81b0515351bc936e5e0fa7be5f",
+    "shell": 18,
+    "optics": 29,
+    "wave": 19,
+    "verifiedPng": 98
+  },
+  "fixTest": "46dbc6c71482b461f991a53ae0ef50d6c507d443",
+  "wideRetry": {
+    "source": "02354adda35933663ba6c5d7f03ae59dd54b48cf",
+    "run": 48026426892,
+    "status": "in_progress",
+    "scope": "exact same dist, composition playback retry, 1024 reference states, 168 wide representative states, 256 formula presets, secondary and annotation gates"
+  },
+  "note": "Current source fetch at fixed prior handoff unexpectedly already reported mode-envelope and direct-title refinements that were not in T3 receipt. Record observed blobs and guard actual new build, no inferred history or overwrite; new modifications use actual inspected source. T3 baseline bytes pinned by SHA. No formal approval or release."
+}
