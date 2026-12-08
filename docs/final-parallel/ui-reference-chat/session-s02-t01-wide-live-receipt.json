@@ -1,0 +1,97 @@
+{
+  "run": 48035585656,
+  "conclusion": "4/4 jobs terminal success",
+  "source": "a46b679dfc24158b2b63abd634b1669a6db59aa0",
+  "product": "4ff55f2b949757ed17af6fdac9974801c8713b70",
+  "build": "d95f13d3ee809a7512220634df7b33ddbea66e3e",
+  "entry": "/PhysForge/assets/index-CUU5SDlW.js",
+  "manifest": "5260d1b713ee662e7e2c916db7abdb09e9d75fe5d512a154aac436e489d3f612",
+  "distMembers": 648,
+  "wide": {
+    "cases": 168,
+    "models": 42,
+    "viewports": [
+      [
+        1733,
+        864
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "themes": [
+      "chalkboard",
+      "projector"
+    ],
+    "inkRows": 763,
+    "png": 42,
+    "formulaLess": 0
+  },
+  "live": {
+    "cases": 12,
+    "models": [
+      "wave-2d-ripple-fdtd",
+      "thermo-cycles-kinetic-md",
+      "comp-relativity-quantum-tunneling"
+    ],
+    "viewports": [
+      [
+        1024,
+        571
+      ],
+      [
+        1733,
+        864
+      ]
+    ],
+    "themes": [
+      "chalkboard",
+      "projector"
+    ],
+    "inkRows": 228,
+    "png": 24,
+    "formulaLess": 0,
+    "actualClockAdvanceMin": 0.06249999999999999,
+    "actualClockAdvanceMax": 0.19583333333333353
+  },
+  "artifacts": [
+    {
+      "id": 16157315478,
+      "name": "wide-0",
+      "zipSha256": "56e566db1b2abaee7dbbcbb9727f3f8f92199fd3ae572ba474271a59fa1f875e",
+      "reportSha256": "cddcbdd642c3e8282099e2ca59d6190af1d8c654fbbc83cacb7ff0d658375b62",
+      "cases": 56,
+      "inkRows": 225,
+      "png": 14
+    },
+    {
+      "id": 16157365309,
+      "name": "wide-1",
+      "zipSha256": "c0219ecf804fc18a85e49fb8d5fa6f665f3024b72ee1b3751cf001257d485a1e",
+      "reportSha256": "898aaed4f3491e3cef02cbc92c3ba6f8ed6c5da0b2eb03ff92241edf786a20b2",
+      "cases": 56,
+      "inkRows": 284,
+      "png": 14
+    },
+    {
+      "id": 16156896684,
+      "name": "wide-2",
+      "zipSha256": "c6cf239f2bba041e8affc1e81eaca3a6dcd919966de0ef0bc2ba20383f8ee5d8",
+      "reportSha256": "3d52eb8c6471aa1153a988875ba389632a292b2d97c51e14fa896ddc5e8b07ab",
+      "cases": 56,
+      "inkRows": 254,
+      "png": 14
+    },
+    {
+      "id": 16155793510,
+      "name": "live-0",
+      "zipSha256": "bb19b201f43a1df91881e8c25221dc2b94103ae148ce4de769d1c619c2b69502",
+      "reportSha256": "03f3304d6368d5e8ce3892c376f5d6712eee713911eba1aa06ae361b9bfe07f2",
+      "cases": 12,
+      "inkRows": 228,
+      "png": 24
+    }
+  ],
+  "independentVerification": "All four ZIP digests match Actions, CRC clean, each manifest hash and 648-line count exact, exact source/product/entry, distinct Cartesian key sets, every 66 PNG SHA256, no issues/errors/external requests, no parse/ink defects, scroll reachability within existing 2px guard. Live checks before/running/paused on real canvas clock. No runtime edit; not hardware or full per-preset dynamic certification."
+}
