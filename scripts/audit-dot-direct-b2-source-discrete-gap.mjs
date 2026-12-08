@@ -45,7 +45,7 @@ const report = {
     sourceRole: SWITCH_ONLY ? 'NOT_RUN; source E/r readbacks, physics oracle, and playback guard were explicitly excluded from this switch-only continuation.' : { preset: SERIES_PRESET, group: 'circuit-source', keys: ['emf', 'internalR'], anchorWorld: { x: -1.70, y: 0 },
       edits: { emf: { from: 12, to: 14, min: 0, max: 24, step: 1 }, internalR: { from: 2, to: 3, min: 0, max: 5, step: 0.1 } } },
     sourceOracle: SWITCH_ONLY ? 'NOT_RUN' : 'series-parallel-dynamic with fixed R1=4Ω, R2=6Ω, Rp=3Ω; independently recompute total/branch currents, source-terminal voltage, source power balance at t=0',
-    rcSwitch: { fromPreset: RC_PRESET, input: 'actual native inspector switchClosed checkbox', to: 'open-source RC discharge', expectedAtReset: 'Vc=E; Ic=-E/R1; sourceCurrent=0; source terminal=0; source E/r omitted; only R1/C local group remains' },
+    rcSwitch: { fromPreset: RC_PRESET, input: 'actual native inspector switchClosed checkbox with host-specific exact visible caption and trusted touch', caption: { web: '充电初态（取消为放电；重置时间）', offline: '充电初态 / 二极管（取消：放电初态 / 灯泡）' }, to: 'open-source RC discharge', expectedAtReset: 'Vc=E; Ic=-E/R1; sourceCurrent=0; source terminal=0; source E/r omitted; only R1/C local group remains' },
     guard: SWITCH_ONLY ? 'NOT_RUN in this switch-only continuation; see prior source-role receipt.' : 'source scalar group editable only at the true paused reset epoch; verify group absent during playback and hidden after pause at t>0',
     hardware: 'NOT_RUN; Chromium Playwright trusted touch only',
     strictFullModelAcceptance: 'NOT_RUN'
@@ -297,7 +297,7 @@ async function ensureSwitchDetails(page,file,row) {
 }
 async function switchCaptionAssociation(page,file) {
   const panelId = ids(file).panel;
-  const caption = '充电初态（取消为放电；重置时间）';
+  const caption = file ? '充电初态 / 二极管（取消：放电初态 / 灯泡）' : '充电初态（取消为放电；重置时间）';
   return page.evaluate(({panelId,caption})=>{
     const normalize=value=>String(value||'').replace(/\s+/g,' ').trim();
     const visible=el=>{
@@ -357,7 +357,7 @@ async function scrollEvidence(locator) {
   });
 }
 async function discoverChargeSwitch(page,file,row) {
-  const caption='充电初态（取消为放电；重置时间）';
+  const caption=file?'充电初态 / 二极管（取消：放电初态 / 灯泡）':'充电初态（取消为放电；重置时间）';
   const disclosure=await ensureSwitchDetails(page,file,row);
   let association=await switchCaptionAssociation(page,file);
   assert.equal(association.panelMissing,false,'actual host parameter pane is present');
@@ -436,7 +436,7 @@ async function checkSwitch(page,file,row) {
   close(s.branchCurrent1,-10/9,'initial discharge R1 branch current');
   close(s.branchCurrent2,0,'no other discharge branch');
   close(s.capCharge,0.5,'Q=CV at initial discharge state');
-  close(s.capEnergy,2.5,'U=1/2 CV² at initial discharge state');
+  close(s.capacitorEnergy,2.5,'actual rendered capacitorEnergy equals U=1/2 CV² at initial discharge state');
   close(s.rcTimeConstant,0.45,'tau=R1 C; disconnected source internal resistance is excluded');
   close(s.sourceTerminalVoltage,0,'disconnected source terminal has no drive');
   close(s.sourceCurrent,0,'source is absent from the discharge loop');
