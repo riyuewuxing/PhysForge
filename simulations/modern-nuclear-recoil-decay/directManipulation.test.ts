@@ -51,7 +51,7 @@ describe('N03 benign direct scalar groups', () => {
 
   it('tracks the portrait graph translation in the host world frame', () => {
     const params = paramsAt(2);
-    const viewport = { width: 390, height: 844 } as Viewport;
+    const viewport = { width: 390, height: 844 } as unknown as Viewport;
     const shift = halfLifeGraphOffset(viewport);
     const group = modernNuclearRecoilDecayPlugin.getDirectScalarGroups!(params, viewport)[0]!;
     expect(group.position).toEqual({ x: 0.15 + shift.x, y: 0.9 + shift.y });
