@@ -243,7 +243,8 @@ async function touchFailureSnapshot(page, canvasId, context = {}) {
         canvas: canvas ? {
           testId: id, rect: rect.toJSON(), className: canvas.className,
           cursor: canvas.style.cursor, pointerEvents: getComputedStyle(canvas).pointerEvents,
-          touchAction: getComputedStyle(canvas).touchAction, captureStates
+          touchAction: getComputedStyle(canvas).touchAction, captureStates,
+          electroRendered: canvas.dataset.electroRendered || null
         } : null,
         requestedPoint: point || null,
         hitAtRequestedPoint: point ? (() => {
@@ -284,7 +285,12 @@ async function waitForTrace(page, predicate, timeout = 5000, canvasId = null, po
         (id === null || e.targetTestId === id));
       const samePointer = type => !!down && events.some(e => e.type === type && e.pointerId === down.pointerId);
       const gotCapture = !!down && events.some(e => e.type === 'gotpointercapture' && e.pointerId === down.pointerId);
-      if (source === 'down-capture') return !!down && gotCapture;
+      if (source === 'down-capture') {
+        // The pending capture already applies, but Chromium may emit
+        // gotpointercapture only before its next actual pointer event.
+        const start = events.find(e => e.type === 'touchstart');
+        return !!down && down.captureAfterDispatch === true && start?.activeTouches?.length === 1;
+      }
       if (source === 'cancel-release') return samePointer('pointercancel') && samePointer('lostpointercapture');
       if (source === 'up-release') return samePointer('pointerup') && samePointer('lostpointercapture');
       if (source === 'native-touch-move') {
@@ -379,15 +385,17 @@ async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame
   await dispatchNativeTouch(cdp, 'touchStart', startPoint, 101);
   await waitForTrace(page, 'down-capture', 5000, run.canvasId, startPoint);
   const traceDown = await getTrace(page);
-  const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/cancel start', run.canvasId);
+  const down = traceDown.find(event => event.type === 'pointerdown' && event.pointerType === 'touch');
   const canvasCapture = await page.getByTestId(run.canvasId).evaluate(
-    (el, pointerId) => el.hasPointerCapture(pointerId), cycle.pointerId);
+    (el, pointerId) => el.hasPointerCapture(pointerId), down.pointerId);
   assert.equal(canvasCapture, true, run.variant + '/' + scenario.preset + ' canvas must hold native touch capture before cancel');
   await dispatchNativeTouch(cdp, 'touchCancel', null, 101);
   await waitForTrace(page, 'cancel-release', 5000, run.canvasId, startPoint);
-  await waitCaptureRelease(page, cycle.pointerId, run.canvasId,
+  await waitCaptureRelease(page, down.pointerId, run.canvasId,
     run.variant + '/' + scenario.preset + '/cancel release');
   const trace = await getTrace(page);
+  const cycle = assertCaptureCycle(trace, run.variant + '/' + scenario.preset + '/cancel cycle', run.canvasId);
+  assert.ok(cycle.got.time >= cycle.down.time, 'native capture event must belong to the current pointerdown');
   assert.ok(trace.some(event => event.type === 'touchstart'), run.variant + '/' + scenario.preset + ' must record the browser-native touchstart');
   assert.ok(trace.some(event => event.type === 'touchcancel'), run.variant + '/' + scenario.preset + ' must record the browser-native touchcancel');
   assert.equal(trace.some(event => event.type === 'touchmove'), false,
@@ -443,15 +451,17 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   await dispatchNativeTouch(cdp, 'touchStart', startPoint, 202);
   await waitForTrace(page, 'down-capture', 5000, run.canvasId, startPoint);
   const traceDown = await getTrace(page);
-  const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/accepted start', run.canvasId);
+  const down = traceDown.find(event => event.type === 'pointerdown' && event.pointerType === 'touch');
   const capturedBeforeMove = await page.getByTestId(run.canvasId).evaluate(
-    (el, pointerId) => el.hasPointerCapture(pointerId), cycle.pointerId);
+    (el, pointerId) => el.hasPointerCapture(pointerId), down.pointerId);
   assert.equal(capturedBeforeMove, true, run.variant + '/' + scenario.preset + ' canvas capture persists during touch drag');
 
   await dispatchNativeTouch(cdp, 'touchMove', targetPoint, 202);
   await waitForTrace(page, 'native-touch-move', 5000, run.canvasId, targetPoint);
   const traceDuring = await getTrace(page);
-  const move = traceDuring.find(event => event.type === 'pointermove' && event.pointerType === 'touch');
+  const cycle = assertCaptureCycle(traceDuring, run.variant + '/' + scenario.preset + '/accepted cycle', run.canvasId);
+  assert.ok(cycle.got.time >= cycle.down.time, 'native capture event must belong to the current pointerdown');
+  const move = traceDuring.find(event => event.type === 'pointermove' && event.pointerType === 'touch' && event.pointerId === cycle.pointerId);
   assert.ok(move && move.targetTestId === run.canvasId,
     run.variant + '/' + scenario.preset + ' captured native touch move remains delivered to the model canvas');
   assert.equal(move.captureAtListener, true,
@@ -688,6 +698,13 @@ async function auditScenario(run, scenario, cdp) {
         point: row.expectedPagePoints?.to || row.expectedPagePoints?.from,
         error: String(error.stack || error)
       });
+    try {
+      // Failure must not leave a CDP touch contact across the next preset.
+      await dispatchNativeTouch(cdp, 'touchCancel', null, 202);
+      row.scenarioCleanup = await touchFailureSnapshot(run.page, run.canvasId, { phase: 'after final scope cleanup' });
+    } catch (cleanupError) {
+      row.scenarioCleanupError = String(cleanupError.stack || cleanupError);
+    }
     try {
       row.failureImage = await capture(run.page, run.variant, scenario.preset, 'HOLD', run.report);
     } catch (captureError) {

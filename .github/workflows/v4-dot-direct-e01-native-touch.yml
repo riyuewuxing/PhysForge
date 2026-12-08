@@ -1,4 +1,4 @@
-name: PhysForge Dot actual touch capture and inverse in two E01 classroom modes (R100 correlate native touch, canvas pointer capture, inverse and release)
+name: PhysForge Dot actual touch capture and inverse in two E01 classroom modes (R102 native pending capture then real event order)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
