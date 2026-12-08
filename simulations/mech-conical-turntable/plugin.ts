@@ -309,13 +309,54 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
   layers:[{id:'turntable',label:'实际圆盘 / 摆线与俯视',defaultVisible:true},{id:'forces',label:'实际受力矢量（同力标尺）',defaultVisible:true},{id:'construction',label:'几何与相对速度构造',defaultVisible:true},{id:'sweep',label:'静态可行域 f,T–ω² 图',defaultVisible:true}],
   telemetryChannels:[...diskChannels,...coneChannels.filter(c=>c.key!=='tensionN')],
   getTelemetryChannels:p=>p.mode==='turntable-dual'?diskChannels:coneChannels,
+  // Scalar groups expose only independent operating conditions. Radii/length remain
+  // object-local geometric handles so the host does not show duplicate controls.
+  getDirectScalarGroups:p=>p.mode==='turntable-dual'?[{
+    id:'turntable-operating-conditions',label:'圆盘初始条件',keys:['omega','massA','massB','mu'],
+    position:{x:0,y:-.78*diskRadius(p)},requiredLayer:'turntable'
+  }]:[{
+    id:'conical-pendulum-operating-conditions',label:'摆的初始条件',keys:['omega','massA'],
+    position:{x:0,y:1.1},requiredLayer:'turntable'
+  }],
   getControlHandles:(s,p)=>{
-    if(s.t>0)return [];
+    if(!Number.isFinite(s.t)||s.t!==0)return [];
+    const finitePoint=(q:{x:number;y:number})=>Number.isFinite(q.x)&&Number.isFinite(q.y);
+    const snapRadius=(r:number,min:number,max:number)=>Number((Math.round(Math.max(min,Math.min(max,r))*10)/10).toFixed(1));
     if(p.mode==='conical-pendulum'){
-      const origin={x:0,y:1.1};return [{id:'length',label:'L='+p.pendulumLength.toFixed(1)+'m',position:s.a,origin,handleKind:'radius',color:'#fbbf24',onDrag:wp=>({pendulumLength:Number(Math.max(.6,Math.min(2.5,Math.hypot(wp.x-origin.x,wp.y-origin.y))).toFixed(1))})}];
+      const origin={x:0,y:1.1};
+      if(!finitePoint(s.a)||!Number.isFinite(p.pendulumLength))return [];
+      return [{
+        id:'length',label:'L='+p.pendulumLength.toFixed(1)+'m',position:s.a,origin,
+        hitSegment:{from:origin,to:s.a},requiredLayer:'turntable',
+        handleKind:'radius',color:'#fbbf24',
+        onDrag:wp=>{
+          if(!finitePoint(wp))return {};
+          const raw=Math.hypot(wp.x-origin.x,wp.y-origin.y);
+          return Number.isFinite(raw)?{pendulumLength:snapRadius(raw,.6,2.5)}:{};
+        }
+      }];
     }
-    return [{id:'radius-a',label:'rA='+p.radiusA.toFixed(1)+'m',position:s.a,origin:{x:0,y:0},handleKind:'radius',color:'#38bdf8',onDrag:wp=>({radiusA:Number(Math.max(.2,Math.min(1.2,Math.hypot(wp.x,wp.y))).toFixed(1))})},
-      {id:'radius-b',label:'rB='+p.radiusB.toFixed(1)+'m',position:s.b,origin:{x:0,y:0},handleKind:'radius',color:'#f472b6',onDrag:wp=>({radiusB:Number(Math.max(.8,Math.min(2.4,Math.hypot(wp.x,wp.y))).toFixed(1))})}];
+    const origin={x:0,y:0};
+    if(!finitePoint(s.a)||!finitePoint(s.b)||!Number.isFinite(p.radiusA)||!Number.isFinite(p.radiusB))return [];
+    return [{
+      id:'radius-a',label:'rA='+p.radiusA.toFixed(1)+'m',position:s.a,origin,
+      hitSegment:{from:origin,to:s.a},requiredLayer:'construction',
+      handleKind:'radius',color:'#38bdf8',
+      onDrag:wp=>{
+        if(!finitePoint(wp))return {};
+        const raw=Math.hypot(wp.x,wp.y);
+        return Number.isFinite(raw)?{radiusA:snapRadius(raw,.2,1.2)}:{};
+      }
+    },{
+      id:'radius-b',label:'rB='+p.radiusB.toFixed(1)+'m',position:s.b,origin,
+      hitSegment:{from:origin,to:s.b},requiredLayer:'construction',
+      handleKind:'radius',color:'#f472b6',
+      onDrag:wp=>{
+        if(!finitePoint(wp))return {};
+        const raw=Math.hypot(wp.x,wp.y);
+        return Number.isFinite(raw)?{radiusB:snapRadius(raw,.8,2.4)}:{};
+      }
+    }];
   },
   getForceVectors:turntableForceVectors,
   referenceFrames:[{id:'turntable',label:'A / 摆球平移参考系',description:'只作坐标平移，不宣称惯性系。',getOrigin:s=>s.a,getVelocity:s=>s.va}],
