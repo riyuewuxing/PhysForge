@@ -1,0 +1,3 @@
+# R158 Web-only B2 UHD delta
+
+R155 already measured valid disconnected UHD presentation for all nine exact B2 stocks. Only Web is retried. Before entering, exact preset selector is verified; during immersive view, actual native browser fullscreen, canvas/title/control geometry, true t=0 circuit remain independently asserted; after exit, actual inspector reopens and the exact real inputs including original preset selector are verified **before** that panel is closed. The earlier harness queried the selector after unmount. Audit from `21bae90b44500b4d9067998701ccf227f6d3916c`; no change to shared UI, renderer or physics; no acceptance credit before genuine scoped output.
