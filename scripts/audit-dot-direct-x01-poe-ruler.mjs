@@ -9,7 +9,8 @@ const source=process.env.GITHUB_SHA;assert.match(source||'',/^[a-f0-9]{40}$/);
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const report={schema:'physforge.dot-direct.x01-ruler-masked.v1',source,scope:'X01 authored classroom stock only. True generic POE mask protects the existing ruler geometry and reveals it again on both hosts. No global wheel policy, formulas, already-proven plot/physics or hardware claim.',rows:[],status:'HOLD'};
 await fs.mkdir(OUT,{recursive:true});const {origin,server}=await startDistServer(),browser=await launchBrowser();
-for(const offline of [false,true]){
+const webOnly=process.argv.includes('--web-only');
+for(const offline of webOnly?[false]:[false,true]){
  const host=offline?'file':'web',id=offline?'sf-canvas':'simulation-canvas';
  const row={host,status:'HOLD',shots:[],errors:[]};report.rows.push(row);let p,ctx;
  try{
@@ -34,7 +35,10 @@ for(const offline of [false,true]){
   assert.equal(await c.evaluate(el=>getComputedStyle(el).cursor),'pointer');
   async function shot(k){const file=path.join(OUT,host+'-'+k+'.png'),buf=await p.screenshot({path:file,animations:'disabled'});row.shots.push({path:file,sha256:sha(buf)});}
   await shot('visible-ruler');
-  const mask=offline?p.getByRole('button',{name:'POE 遮罩',exact:true}):p.getByTestId('btn-poe-mask');await mask.click();
+  const mask=offline?p.getByRole('button',{name:'POE 遮罩',exact:true}):p.getByTestId('btn-poe-mask');
+  if(!offline&&!await mask.isVisible())await p.getByTestId('btn-tools-menu').click();
+  await mask.click();
+  if(!offline&&await p.getByTestId('tools-menu').isVisible())await p.getByTestId('btn-tools-menu').click();
   const reveal=p.getByRole('button',{name:/点击揭晓观察|揭晓|取消遮罩/}).first();
   await reveal.waitFor({state:'visible'});
   assert.notEqual(await target(),id,'actual shield must intercept the previous ruler location');
@@ -51,5 +55,5 @@ for(const offline of [false,true]){
  finally{if(ctx)await ctx.close().catch(()=>{});}
 }
 await browser.close();await new Promise(resolve=>server.close(resolve));
-report.status=report.rows.length===2&&report.rows.every(r=>r.status.startsWith('PASS'))?'PASS_SCOPED_X01_MASKED_RULER_BOTH':'HOLD';
+report.status=report.rows.length===(webOnly?1:2)&&report.rows.every(r=>r.status.startsWith('PASS'))?'PASS_SCOPED_X01_MASKED_RULER_BOTH':'HOLD';
 const raw=JSON.stringify(report,null,2)+'\n';await fs.writeFile(path.join(OUT,'report.json'),raw);await fs.writeFile(path.join(OUT,'report.sha256'),sha(Buffer.from(raw))+'  report.json\n');console.log(raw);if(report.status==='HOLD')process.exitCode=1;

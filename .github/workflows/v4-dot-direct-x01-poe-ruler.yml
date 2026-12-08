@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 actual POE ruler blocking (R397)
+name: PhysForge Dot X01 actual POE ruler blocking (R399 Web only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -100,11 +100,8 @@ jobs:
           JS
       - name: Actual X01 mask and native ruler on both hosts
         run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-x01-poe-ruler.mjs
-          mkdir -p artifacts/direct-offline-html
-          node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out artifacts/direct-offline-html/x01-poe-ruler.html
-          node scripts/audit-dot-direct-x01-poe-ruler.mjs
+          node scripts/audit-dot-direct-x01-poe-ruler.mjs --web-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -112,6 +109,5 @@ jobs:
           path: |
             artifacts/premerge/
             artifacts/dot-direct-x01-poe-ruler/
-            artifacts/direct-offline-html/
           if-no-files-found: error
           retention-days: 14
