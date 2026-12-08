@@ -1859,7 +1859,9 @@ input[type="range"].pf-slider::-moz-range-thumb {
   }
   #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row {
     margin-block:0;
-    padding-bottom:calc(3 * var(--pf-ref-unit));
+    /* Keep the previously qualified 7px KaTeX ink clearance. The first
+       T2 full formula audit found clipped descenders when reduced to 3u. */
+    padding-bottom:7px;
   }
   #root [data-testid="right-control-panel"] [data-testid="formula-card"] .pf-katex-row + .pf-katex-row {
     margin-block-start:calc(2 * var(--pf-ref-unit));
