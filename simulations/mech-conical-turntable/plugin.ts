@@ -329,7 +329,7 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
         id:'length',label:'L='+p.pendulumLength.toFixed(1)+'m',position:s.a,origin,
         hitSegment:{from:origin,to:s.a},requiredLayer:'turntable',
         handleKind:'radius',color:'#fbbf24',
-        onDrag:wp=>{
+        onDrag:(wp):Record<string,number>=>{
           if(!finitePoint(wp))return {};
           const raw=Math.hypot(wp.x-origin.x,wp.y-origin.y);
           return Number.isFinite(raw)?{pendulumLength:snapRadius(raw,.6,2.5)}:{};
@@ -342,7 +342,7 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
       id:'radius-a',label:'rA='+p.radiusA.toFixed(1)+'m',position:s.a,origin,
       hitSegment:{from:origin,to:s.a},requiredLayer:'construction',
       handleKind:'radius',color:'#38bdf8',
-      onDrag:wp=>{
+      onDrag:(wp):Record<string,number>=>{
         if(!finitePoint(wp))return {};
         const raw=Math.hypot(wp.x,wp.y);
         return Number.isFinite(raw)?{radiusA:snapRadius(raw,.2,1.2)}:{};
@@ -351,7 +351,7 @@ export const mechConicalTurntablePlugin=Object.assign(defineSimulationPlugin<Con
       id:'radius-b',label:'rB='+p.radiusB.toFixed(1)+'m',position:s.b,origin,
       hitSegment:{from:origin,to:s.b},requiredLayer:'construction',
       handleKind:'radius',color:'#f472b6',
-      onDrag:wp=>{
+      onDrag:(wp):Record<string,number>=>{
         if(!finitePoint(wp))return {};
         const raw=Math.hypot(wp.x,wp.y);
         return Number.isFinite(raw)?{radiusB:snapRadius(raw,.8,2.4)}:{};
