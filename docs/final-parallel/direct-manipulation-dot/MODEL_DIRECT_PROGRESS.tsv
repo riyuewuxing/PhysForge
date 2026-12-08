@@ -1,6 +1,6 @@
 model	stock_rows	scoped_web_rows	scoped_file_rows	safety_hold_rows	full_direct_acceptance
 builder-composite-em-field	5	1	1	0	OPEN
-wave-vibration-coupling	13	5	5	0	OPEN
+wave-vibration-coupling	13	8	9	0	OPEN
 em-induction-double-rod	6	3	3	0	OPEN
 mech-block-conveyor	4	1	1	0	OPEN
 builder-optics-ray	6	6	6	0	OPEN

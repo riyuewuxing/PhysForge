@@ -42,3 +42,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R114 authoritative current checkpoint
 
 [R109/R111 independently reviewed results](RECEIPT_R109_R111_R114.md): 42/42 represented, 95/256 web and 92/256 file and both, C01 only full direct-specialty candidate, six explicit scope holds. Prior verified [R109/R110 native and B3 views](RECEIPT_R109_R110_R113.md) remain valid. W01 R113 and E01 R114 raw scoped evidence pending; no thermal/pendulum full candidate before missing modality gates.
+
+## R122 authoritative exact tally
+
+[R116–R118 review](RECEIPT_R116_R118_R122.md): 42/42 model representatives; 98/256 web; 96/256 file; 95/256 both; 1/42 C01 full direct candidate only; six holds separately. This supersedes earlier counts. E01 true mouse and native CDP geometry complete within evidence scope; remaining camera/ledger required before full claim. Pending M11/T02/B3 exact view and touch results must be checked via raw receipt.
