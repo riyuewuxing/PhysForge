@@ -225,11 +225,26 @@ async function runT01(){
   });
   try{
     const before=await read(p,'thermoRendered');close(before.outerTime,0,1e-8,'T01 idle gate');
-    const fill=offline?'#67e8f9':'#38bdf8';
-    await waitPaintedHandle(p,fill);
-    const handle=await findPaintedHandle(cv,fill);
-    const point=await clientPoint(cv,{x:handle.x,y:handle.y});
-    const drag=await dragVisibleRailToValue(p,cv,point,'y','pinVolumeL',7,-1);
+    let drag;
+    if(offline){
+      // The real right stop is drawn at the cylinder wall; use the fixture's
+      // own rendered physical volume and the independent fixed display inverse.
+      const balancedP=101325+before.pistonMassKg*9.8/(before.pistonAreaCm2*1e-4);
+      const maxL=1.08*Math.max(before.pinVolumeL,before.volumeL,before.molesN*8.31446261815324*Math.max(before.initialTempK,before.targetTempK)*1000/balancedP);
+      const world=litres=>({x:-.65,y:-.96+litres*1.74/maxL});
+      const point=await mapWorldPoint(cv,'thermoDirectViewport',world(5)),end=await mapWorldPoint(cv,'thermoDirectViewport',world(7));
+      await assertCanvasHit(p,point);
+      await p.mouse.move(point.x,point.y);
+      await p.waitForFunction(id=>getComputedStyle(document.querySelector('[data-testid="'+id+'"]')).cursor==='pointer',canvasId);
+      await p.mouse.down();try{await p.mouse.move(end.x,end.y,{steps:8});}finally{await p.mouse.up();}
+      await waitParam(p,'pinVolumeL',7);
+      drag={from:point,to:end,value:7,physicalPin:true};
+    }else{
+      await waitPaintedHandle(p,'#38bdf8');
+      const handle=await findPaintedHandle(cv,'#38bdf8');
+      const point=await clientPoint(cv,{x:handle.x,y:handle.y});
+      drag=await dragVisibleRailToValue(p,cv,point,'y','pinVolumeL',7,-1);
+    }
     await edit(p,'cylinder-gas-load','molesN',.3);
     await p.waitForFunction(({canvasId})=>{
       const e=document.querySelector('[data-testid="'+canvasId+'"]');if(!e?.dataset.thermoRendered)return false;
@@ -345,7 +360,8 @@ async function runM11(){
   }finally{await ctx.close();}
 }
 
-const cases=[['T01',runT01],['T02',runT02],['M01',runM01],['M11',runM11]].filter(([id])=>offline||process.env.PF_THERMOKIN_WEB_GAPS!=='1'||id==='T02'||id==='M11');
+const cases=[['T01',runT01],['T02',runT02],['M01',runM01],['M11',runM11]].filter(([id])=>process.env.PF_DIRECT_CASE?id===process.env.PF_DIRECT_CASE:offline||process.env.PF_THERMOKIN_WEB_GAPS!=='1'||id==='T02'||id==='M11');
+assert.ok(cases.length>0,'at least one selected explicit case');
 for(const [name,fn] of cases){
   try{await fn();}
   catch(e){
