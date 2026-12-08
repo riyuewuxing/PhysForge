@@ -245,7 +245,7 @@ async function dragHot(page, offline, toHotK, fromColdK) {
   await page.mouse.up();
   const canvasId = offline ? 'sf-canvas' : 'simulation-canvas';
   await page.waitForFunction(({ canvasId, toHotK }) => JSON.parse(document.querySelector('[data-testid="' + canvasId + '"]')?.getAttribute('data-thermal-rendered') || 'null')?.tHotK === toHotK, { canvasId, toHotK }, { timeout: 10000 });
-  const after = thermalState(page, offline);
+  const after = await thermalState(page, offline);
   const physical = after.tHotK > after.tColdK ? checkValidCarnot(after) : checkInvalidCarnot(after);
   return { route: { ...route, endpointWorld: route.requested }, physical };
 }

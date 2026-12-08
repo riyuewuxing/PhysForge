@@ -1,4 +1,4 @@
-name: PhysForge Dot Carnot classroom stock alternate state (R91 exact thermal viewport and pinned hot drag)
+name: PhysForge Dot Carnot classroom stock alternate state (R93 awaited physical post-drag frame)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

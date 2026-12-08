@@ -45,7 +45,7 @@ function close(name, actual, expected, tolerance = 1e-8) {
     name + ' expected ' + expected + ' ± ' + tolerance + ', got ' + actual);
 }
 function readParamValue(page, key, prefix) {
-  return page.locator('[data-testid="' + prefix + key + '"]').evaluate(el => {
+  return page.locator(prefix==='param-slider-'?'[data-testid="'+prefix+key+'"], #param-'+key:'[data-testid="'+prefix+key+'"]').first().evaluate(el => {
     if ('value' in el) {
       const n = Number(el.value);
       return Number.isFinite(n) && el.tagName !== 'SELECT' ? n : el.value;
@@ -55,7 +55,8 @@ function readParamValue(page, key, prefix) {
 }
 async function waitParam(page, key, value, prefix) {
   await page.waitForFunction(({ name, expected, idPrefix }) => {
-    const input = document.querySelector('[data-testid="' + idPrefix + name + '"]');
+    const input = document.querySelector('[data-testid="' + idPrefix + name + '"]') ||
+      (idPrefix==='param-slider-'?document.getElementById('param-'+name):null);
     if (!input) return false;
     const actual = input.value;
     return typeof expected === 'number'

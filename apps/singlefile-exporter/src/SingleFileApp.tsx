@@ -611,6 +611,9 @@ export const SingleFileApp: React.FC = () => {
         const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
         const handles=masked||!directPhaseAllowed(pm)||initialApparatusDrag&&(latestRef.current.isPlaying||scrub!==null||frame?.t!==0)?[]:visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet);
         const mark=Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571));
+        if(atomicSlice)canvas.dataset.atomicHandles=JSON.stringify(handles.map(h=>({
+          id:h.id,label:h.label,position:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)
+        })));
         if(thermalCycleSlice)canvas.dataset.thermalDirectTargets=JSON.stringify({
           time:frame?.t,playing:latestRef.current.isPlaying,scrub,masked,layers,
           handles:handles.map(h=>({id:h.id,world:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)}))
