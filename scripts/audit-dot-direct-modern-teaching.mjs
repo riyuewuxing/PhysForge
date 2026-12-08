@@ -189,6 +189,7 @@ async function editInitialCount(run) {
 }
 async function verifyReadouts(run, frame) {
   const panel = run.page.getByTestId(run.offline ? 'sf-f05-readouts' : 'f05-readouts');
+  assert.ok(await panel.isVisible(), 'half-life sample and expectation readout panel is visible');
   await run.page.waitForFunction(({ id, t }) => {
     const node = document.querySelector('[data-testid="' + id + '"]');
     return node && Math.abs(Number(node.getAttribute('data-sample-time')) - t) <= 1e-10;
