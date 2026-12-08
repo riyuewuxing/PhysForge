@@ -25,6 +25,7 @@ const SOURCE_PINS=[
   ['simulations/thermo-piston-gas-laws/sceneGeometry.ts','69946eaea3413192550f77d7e55a1d47db477173'],
   ['packages/sim-sdk/src/visualKit.ts','fd2964fd757e77b2473f167a4df79a81a3540832'],
   ['apps/web/src/components/DirectScalarControls.tsx','ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8'],
+  ['apps/singlefile-exporter/export.mjs','95ebdc93b3b0e132f4d81fb29feed30c2842331a'],
   ['apps/singlefile-exporter/package.json','fbd199d834391e0b58b32aa9d12ba30bb269bad9'],
   ['scripts/visual-audit.mjs','d16be8bfe52288d66dd30804c570b8ebee7d2c45'],
   ['package.json','5a081f64af07ef1e07b9082db3aae743daece39e'],
@@ -265,6 +266,7 @@ async function runPinch(p,ctx,initialPhysical){
     const startDistance=pair.distance,endDistance=Math.hypot(endB.x-endA.x,endB.y-endA.y);
     const measuredRatio=moveView.scale/beforeView.scale,worldAfter=worldAt(moveView,center.x+shift.x,center.y+shift.y);
     row.touchKind='Chromium CDP Input.dispatchTouchEvent; not physical touchscreen evidence';
+    row.traceAfterMove=traceAfterMove;
     row.cdpContactIds=cdpIds;row.domPointerIds=domIds;row.pointerdown=pointerdowns;row.pointermove=pointermoves;
     row.gotpointercapture=got;row.lostpointercapture=lost;row.before=beforeView;row.afterMove=moveView;row.afterRelease=afterView;
     row.startPoints=[{x:startA.x,y:startA.y},{x:startB.x,y:startB.y}];
