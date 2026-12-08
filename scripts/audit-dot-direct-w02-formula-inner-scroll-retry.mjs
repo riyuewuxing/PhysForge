@@ -80,24 +80,46 @@ async function state(p){
       scrollportClips:clips,lastVisibleInsideAllClips:allVisible};
   });
 }
-async function pointInside(p,selector,forbidSelector=null){
-  return p.evaluate(({selector,forbidSelector})=>{
+async function pointInside(p,selector,forbidSelector=null,visibleKatexTextOnly=false){
+  return p.evaluate(({selector,forbidSelector,visibleKatexTextOnly})=>{
     const target=document.querySelector(selector),forbid=forbidSelector?document.querySelector(forbidSelector):null;
     if(!target)return {found:false,selector};
-    const r=target.getBoundingClientRect(),xs=[.08,.18,.35,.5,.65,.82,.92],ys=[.12,.25,.4,.5,.6,.75,.88],tries=[];
-    for(const fx of xs)for(const fy of ys){
-      const x=r.left+r.width*fx,y=r.top+r.height*fy;
-      if(x<0||y<0||x>=innerWidth||y>=innerHeight)continue;
-      const hit=document.elementFromPoint(x,y),closest=hit?.closest?.(selector);
-      const banned=forbid&&hit?.closest?.(forbidSelector);
-      const row={x,y,hitTag:hit?.tagName||null,hitClass:String(hit?.className||'').slice(0,100),
+    const r=target.getBoundingClientRect(),tries=[];
+    const points=[];
+    if(visibleKatexTextOnly){
+      for(const html of target.querySelectorAll('.katex-html')){
+        const style=getComputedStyle(html),box=html.getBoundingClientRect();
+        if(style.display==='none'||style.visibility==='hidden'||Number(style.opacity)===0||box.width<=0||box.height<=0)continue;
+        const range=document.createRange();range.selectNodeContents(html);
+        for(const frag of range.getClientRects()){
+          if(frag.width<=0||frag.height<=0)continue;
+          const x=frag.left+frag.width/2,y=frag.top+frag.height/2;
+          if(x<r.left||x>r.right||y<r.top||y>r.bottom||x<0||y<0||x>=innerWidth||y>=innerHeight)continue;
+          points.push({x,y,fragmentRect:{left:frag.left,top:frag.top,right:frag.right,bottom:frag.bottom}});
+        }
+      }
+    }else{
+      const xs=[.02,.04,.08,.18,.35,.5,.65,.82,.92,.96,.98],ys=[.04,.12,.25,.4,.5,.6,.75,.88,.96];
+      for(const fx of xs)for(const fy of ys){
+        const x=r.left+r.width*fx,y=r.top+r.height*fy;
+        if(x<0||y<0||x>=innerWidth||y>=innerHeight)continue;
+        points.push({x,y,fragmentRect:null});
+      }
+    }
+    for(const point of points){
+      const hit=document.elementFromPoint(point.x,point.y),closest=hit?.closest?.(selector);
+      const banned=forbid&&hit?.closest?.(forbidSelector),mathml=hit?.closest?.('.katex-mathml');
+      const visualHtml=hit?.closest?.('.katex-html');
+      const row={...point,hitTag:hit?.tagName||null,hitClass:String(hit?.className||'').slice(0,100),
         closestTestId:closest?.getAttribute('data-testid')||null,insideTarget:closest===target,
+        isDescendant:hit!==target&&target.contains(hit),visibleKatexHtml:Boolean(visualHtml),mathmlHit:Boolean(mathml),
         forbiddenHit:Boolean(banned),targetRect:r.toJSON()};
       tries.push(row);
-      if(closest===target&&!banned)return {found:true,point:{x,y},hit:row};
+      if(closest===target&&!banned&&!mathml&&(!visibleKatexTextOnly||row.isDescendant&&row.visibleKatexHtml))
+        return {found:true,point:{x:point.x,y:point.y},hit:row,method:visibleKatexTextOnly?'visible .katex-html text fragment + elementFromPoint':'measured elementFromPoint grid'};
     }
     return {found:false,selector,targetRect:r.toJSON(),tries};
-  },{selector,forbidSelector});
+  },{selector,forbidSelector,visibleKatexTextOnly});
 }
 async function trustedWheel(p,point,deltaY,label){
   await p.mouse.move(point.x,point.y);
@@ -185,14 +207,14 @@ async function main(){
     report.afterOuterScreenshot=await snap(p,'w02-inner-scroll-after-outer');
     assert.ok(report.afterOuter.outer.scrollTop>=report.afterOuter.outer.maxScrollTop-1,'outer formula scroller must reach its measured maximum before nested retry');
     assert.ok(report.afterOuter.nested.maxScrollTop>1,'nested live-values actually has vertical overflow');
-    const nestedPoint=await pointInside(p,'[data-testid="stage-formula-values"]');
+    const nestedPoint=await pointInside(p,'[data-testid="stage-formula-values"]',null,true);
     report.innerHitTests.push(nestedPoint);
-    assert.ok(nestedPoint.found,'elementFromPoint must resolve to a visible descendant whose closest stage-formula-values is the actual nested scrollport');
+    assert.ok(nestedPoint.found&&nestedPoint.hit.isDescendant&&nestedPoint.hit.visibleKatexHtml&&!nestedPoint.hit.mathmlHit,'elementFromPoint must hit visible KaTeX HTML text inside the actual nested scrollport, never hidden MathML');
     let current=report.afterOuter;
     for(let i=0;i<14&&current.nested.scrollTop<current.nested.maxScrollTop-1;i++){
-      const target=await pointInside(p,'[data-testid="stage-formula-values"]');
+      const target=await pointInside(p,'[data-testid="stage-formula-values"]',null,true);
       report.innerHitTests.push(target);
-      assert.ok(target.found,'fresh measured elementFromPoint must hit actual nested readout container before every wheel');
+      assert.ok(target.found&&target.hit.isDescendant&&target.hit.visibleKatexHtml&&!target.hit.mathmlHit,'fresh measured elementFromPoint must hit visible KaTeX HTML inside the nested readout before every wheel');
       const action=await trustedWheel(p,target.point,420,'inner-wheel-'+i);
       report.innerWheels.push({point:target.point,hit:target.hit,before:action.before,after:action.after,event:action.event,
         visibleLastRow:action.afterState.lastVisibleInsideAllClips,lastVisualRow:action.afterState.lastVisualRow});
