@@ -10,7 +10,7 @@ const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'artifacts/dot-direct-e01-native-touch');
 const SINGLEFILE = path.join(OUT, 'e01-native-touch-equal-same-sign.html');
 const MODEL = 'em-electrostatic-field';
-const BASE_SHA = '2efcdf0f09573cc7a1a742cb6754f24a2dde2e00';
+const BASE_SHA = '208e529af5b60e175a873f0fc2006c8d8c86cec4';
 const TOUCH_VIEWPORT = { width: 1440, height: 900 };
 const CANVAS = variant => variant === 'web' ? 'simulation-canvas' : 'sf-canvas';
 const VIEWPORT_DATASET = 'electroView';
@@ -23,8 +23,9 @@ const SCENARIOS = [
     mode: 'dipole-point-charges',
     key: 'x1',
     from: { x: -1.2, y: 0 },
-    to: { x: -1.1, y: 0 },
-    target: -1.1,
+    to: { x: -0.9, y: 0 },
+    target: -0.9,
+    touchDisplacementRationale: '0.3 m is three valid 0.1 m schema steps, large enough to avoid relying on a near-threshold native touch move; the same classroom dipole/source-position scope is preserved.',
     description: 'same-sign classroom dipole: move the authored q1 source position'
   },
   {
@@ -32,8 +33,9 @@ const SCENARIOS = [
     mode: 'uniform-three-point',
     key: 'startY',
     from: { x: -1.2, y: 0.5 },
-    to: { x: -1.2, y: 0.6 },
-    target: 0.6,
+    to: { x: -1.2, y: 0.8 },
+    target: 0.8,
+    touchDisplacementRationale: '0.3 m is three valid 0.1 m schema steps, large enough to avoid relying on a near-threshold native touch move; the same classroom initial-probe-position scope is preserved.',
     description: 'uniform three-potential classroom field: move only the initial probe ordinate'
   }
 ];
@@ -186,7 +188,14 @@ function installTouchTrace(page, canvasId) {
           localY: rect && Number.isFinite(event.clientY) ? event.clientY - rect.top : null,
           time: performance.now(),
           captureAtListener: Number.isFinite(event.pointerId) && canvas
-            ? canvas.hasPointerCapture(event.pointerId) : null
+            ? canvas.hasPointerCapture(event.pointerId) : null,
+          changedTouches: event.changedTouches ? Array.from(event.changedTouches, touch => ({
+            identifier: touch.identifier, clientX: touch.clientX, clientY: touch.clientY,
+            pageX: touch.pageX, pageY: touch.pageY, screenX: touch.screenX, screenY: touch.screenY
+          })) : [],
+          activeTouches: event.touches ? Array.from(event.touches, touch => ({
+            identifier: touch.identifier, clientX: touch.clientX, clientY: touch.clientY
+          })) : []
         };
         window.__e01NativeTouchTrace.push(record);
         if (Number.isFinite(event.pointerId)) {
@@ -213,6 +222,43 @@ function installTouchTrace(page, canvasId) {
 async function getTrace(page) {
   return page.evaluate(() => JSON.parse(JSON.stringify(window.__e01NativeTouchTrace || [])));
 }
+async function touchFailureSnapshot(page, canvasId, context = {}) {
+  try {
+    return await page.evaluate(({ id, context }) => {
+      const canvas = id ? document.querySelector('[data-testid="' + id + '"]') : null;
+      const rect = canvas?.getBoundingClientRect();
+      const trace = JSON.parse(JSON.stringify(window.__e01NativeTouchTrace || []));
+      const pointerIds = [...new Set(trace.filter(e => Number.isFinite(e.pointerId)).map(e => e.pointerId))];
+      const captureStates = Object.fromEntries(pointerIds.map(pointerId => {
+        try { return [pointerId, !!canvas?.hasPointerCapture(pointerId)]; }
+        catch { return [pointerId, null]; }
+      }));
+      const point = context.point;
+      return {
+        phase: context.phase || null,
+        error: context.error || null,
+        capturedAt: new Date().toISOString(),
+        page: { url: location.href, readyState: document.readyState, viewport: { width: innerWidth, height: innerHeight },
+          devicePixelRatio, maxTouchPoints: navigator.maxTouchPoints },
+        canvas: canvas ? {
+          testId: id, rect: rect.toJSON(), className: canvas.className,
+          cursor: canvas.style.cursor, pointerEvents: getComputedStyle(canvas).pointerEvents,
+          touchAction: getComputedStyle(canvas).touchAction, captureStates
+        } : null,
+        requestedPoint: point || null,
+        hitAtRequestedPoint: point ? (() => {
+          const hit = document.elementFromPoint(point.x, point.y);
+          return { testId: hit?.getAttribute?.('data-testid') || null, tag: hit?.tagName || null,
+            canvasHit: hit === canvas };
+        })() : null,
+        trace
+      };
+    }, { id: canvasId, context });
+  } catch (snapshotError) {
+    return { phase: context.phase || null, error: context.error || null,
+      snapshotError: String(snapshotError.stack || snapshotError), trace: await getTrace(page).catch(() => []) };
+  }
+}
 async function clearTouchTrace(page) {
   await page.evaluate(() => { window.__e01NativeTouchTrace = []; });
 }
@@ -230,30 +276,35 @@ async function elementAtPoint(page, canvasId, point) {
 function touchPoint(point, id) {
   return { x: point.x, y: point.y, id, radiusX: 2, radiusY: 2, force: 0.6 };
 }
-async function waitForTrace(page, predicate, timeout = 5000) {
-  await page.waitForFunction(source => {
-    const events = window.__e01NativeTouchTrace || [];
-    if (source === 'down-capture') {
-      return events.some(e => e.type === 'pointerdown' && e.pointerType === 'touch') &&
-        events.some(e => e.type === 'gotpointercapture');
-    }
-    if (source === 'cancel-release') {
-      return events.some(e => e.type === 'pointercancel' && e.pointerType === 'touch') &&
-        events.some(e => e.type === 'lostpointercapture');
-    }
-    if (source === 'up-release') {
-      return events.some(e => e.type === 'pointerup' && e.pointerType === 'touch') &&
-        events.some(e => e.type === 'lostpointercapture');
-    }
-    if (source === 'down-move-up') {
-      return events.some(e => e.type === 'pointerdown' && e.pointerType === 'touch') &&
-        events.some(e => e.type === 'gotpointercapture') &&
-        events.some(e => e.type === 'pointermove' && e.pointerType === 'touch') &&
-        events.some(e => e.type === 'pointerup' && e.pointerType === 'touch') &&
-        events.some(e => e.type === 'lostpointercapture');
-    }
-    return false;
-  }, predicate, { timeout });
+async function waitForTrace(page, predicate, timeout = 5000, canvasId = null, point = null) {
+  try {
+    await page.waitForFunction(({ source, id }) => {
+      const events = window.__e01NativeTouchTrace || [];
+      const down = events.find(e => e.type === 'pointerdown' && e.pointerType === 'touch' &&
+        (id === null || e.targetTestId === id));
+      const samePointer = type => !!down && events.some(e => e.type === type && e.pointerId === down.pointerId);
+      const gotCapture = !!down && events.some(e => e.type === 'gotpointercapture' && e.pointerId === down.pointerId);
+      if (source === 'down-capture') return !!down && gotCapture;
+      if (source === 'cancel-release') return samePointer('pointercancel') && samePointer('lostpointercapture');
+      if (source === 'up-release') return samePointer('pointerup') && samePointer('lostpointercapture');
+      if (source === 'native-touch-move') {
+        const start = events.find(e => e.type === 'touchstart');
+        const touchMove = events.find(e => e.type === 'touchmove' && e.changedTouches?.length);
+        const pointerMove = events.find(e => e.type === 'pointermove' && e.pointerType === 'touch' &&
+          e.pointerId === down?.pointerId && (id === null || e.targetTestId === id));
+        return !!down && gotCapture && !!start && !!touchMove && !!pointerMove &&
+          touchMove.time >= start.time &&
+          Math.abs(touchMove.changedTouches[0].clientX - pointerMove.clientX) <= 1 &&
+          Math.abs(touchMove.changedTouches[0].clientY - pointerMove.clientY) <= 1;
+      }
+      return false;
+    }, { source: predicate, id: canvasId }, { timeout });
+  } catch (error) {
+    const diagnostic = await touchFailureSnapshot(page, canvasId, {
+      phase: 'waitForTrace:' + predicate, point, error: String(error.stack || error)
+    });
+    throw attachDiagnostics(error, diagnostic);
+  }
 }
 function eventOf(trace, type, pointerId) {
   return trace.find(event => event.type === type &&
@@ -307,11 +358,18 @@ async function dispatchNativeTouch(session, type, point, id) {
   const points = point ? [touchPoint(point, id)] : [];
   await session.send('Input.dispatchTouchEvent', { type, touchPoints: points });
 }
-async function waitCaptureRelease(page, pointerId, canvasId) {
-  await page.waitForFunction(({ id, pointer }) => {
-    const canvas = document.querySelector('[data-testid="' + id + '"]');
-    return canvas && !canvas.hasPointerCapture(pointer);
-  }, { id: canvasId, pointer: pointerId }, { timeout: 5000 });
+async function waitCaptureRelease(page, pointerId, canvasId, phase = 'capture-release') {
+  try {
+    await page.waitForFunction(({ id, pointer }) => {
+      const canvas = document.querySelector('[data-testid="' + id + '"]');
+      return canvas && !canvas.hasPointerCapture(pointer);
+    }, { id: canvasId, pointer: pointerId }, { timeout: 5000 });
+  } catch (error) {
+    const diagnostic = await touchFailureSnapshot(page, canvasId, {
+      phase, error: String(error.stack || error)
+    });
+    throw attachDiagnostics(error, diagnostic);
+  }
 }
 async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame) {
   await clearTouchTrace(page);
@@ -319,15 +377,16 @@ async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame
   assert.ok(sourceElement.isCanvas,
     'native touch-cancel begins on the physical model handle canvas: ' + JSON.stringify(sourceElement));
   await dispatchNativeTouch(cdp, 'touchStart', startPoint, 101);
-  await waitForTrace(page, 'down-capture');
+  await waitForTrace(page, 'down-capture', 5000, run.canvasId, startPoint);
   const traceDown = await getTrace(page);
   const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/cancel start', run.canvasId);
   const canvasCapture = await page.getByTestId(run.canvasId).evaluate(
     (el, pointerId) => el.hasPointerCapture(pointerId), cycle.pointerId);
   assert.equal(canvasCapture, true, run.variant + '/' + scenario.preset + ' canvas must hold native touch capture before cancel');
   await dispatchNativeTouch(cdp, 'touchCancel', null, 101);
-  await waitForTrace(page, 'cancel-release');
-  await waitCaptureRelease(page, cycle.pointerId, run.canvasId);
+  await waitForTrace(page, 'cancel-release', 5000, run.canvasId, startPoint);
+  await waitCaptureRelease(page, cycle.pointerId, run.canvasId,
+    run.variant + '/' + scenario.preset + '/cancel release');
   const trace = await getTrace(page);
   assert.ok(trace.some(event => event.type === 'touchstart'), run.variant + '/' + scenario.preset + ' must record the browser-native touchstart');
   assert.ok(trace.some(event => event.type === 'touchcancel'), run.variant + '/' + scenario.preset + ' must record the browser-native touchcancel');
@@ -382,7 +441,7 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   assert.ok(sourceElement.isCanvas,
     'native touch drag begins on physical model geometry: ' + JSON.stringify(sourceElement));
   await dispatchNativeTouch(cdp, 'touchStart', startPoint, 202);
-  await waitForTrace(page, 'down-capture');
+  await waitForTrace(page, 'down-capture', 5000, run.canvasId, startPoint);
   const traceDown = await getTrace(page);
   const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/accepted start', run.canvasId);
   const capturedBeforeMove = await page.getByTestId(run.canvasId).evaluate(
@@ -390,9 +449,7 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   assert.equal(capturedBeforeMove, true, run.variant + '/' + scenario.preset + ' canvas capture persists during touch drag');
 
   await dispatchNativeTouch(cdp, 'touchMove', targetPoint, 202);
-  await page.waitForFunction(id => (window.__e01NativeTouchTrace || []).some(event =>
-    event.type === 'pointermove' && event.pointerType === 'touch' &&
-    event.targetTestId === id), run.canvasId, { timeout: 5000 });
+  await waitForTrace(page, 'native-touch-move', 5000, run.canvasId, targetPoint);
   const traceDuring = await getTrace(page);
   const move = traceDuring.find(event => event.type === 'pointermove' && event.pointerType === 'touch');
   assert.ok(move && move.targetTestId === run.canvasId,
@@ -407,14 +464,15 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   assertNear(moveWorld.y, scenario.to.y,
     run.variant + '/' + scenario.preset + ' browser-native touch world y matches requested geometry', 0.02);
   await dispatchNativeTouch(cdp, 'touchEnd', null, 202);
-  await waitForTrace(page, 'up-release');
+  await waitForTrace(page, 'up-release', 5000, run.canvasId, targetPoint);
   const trace = await getTrace(page);
   assert.ok(trace.some(event => event.type === 'touchstart'), run.variant + '/' + scenario.preset + ' must record native touchstart');
   assert.ok(trace.some(event => event.type === 'touchmove'), run.variant + '/' + scenario.preset + ' must record native touchmove');
   assert.ok(trace.some(event => event.type === 'touchend'), run.variant + '/' + scenario.preset + ' must record native touchend');
   const released = assertReleased(trace, cycle.pointerId, 'pointerup',
     run.variant + '/' + scenario.preset + '/touchend');
-  await waitCaptureRelease(page, cycle.pointerId, run.canvasId);
+  await waitCaptureRelease(page, cycle.pointerId, run.canvasId,
+    run.variant + '/' + scenario.preset + '/touchend release');
   const captureAfterRelease = await page.getByTestId(run.canvasId).evaluate(
     (el, pointerId) => el.hasPointerCapture(pointerId), cycle.pointerId);
   assert.equal(captureAfterRelease, false,
@@ -533,7 +591,8 @@ async function auditScenario(run, scenario, cdp) {
     fixtureSha256: run.variant === 'file' ? run.report.fileFixture?.sha256 || null : null,
     preset: scenario.preset,
     mode: scenario.mode,
-    geometryInput: { key: scenario.key, from: scenario.from, to: scenario.to, target: scenario.target },
+    geometryInput: { key: scenario.key, from: scenario.from, to: scenario.to, target: scenario.target,
+      touchDisplacementRationale: scenario.touchDisplacementRationale },
     status: 'HOLD',
     reselectedPreset: true
   };
@@ -548,6 +607,10 @@ async function auditScenario(run, scenario, cdp) {
       canvasPointerClass: await run.page.getByTestId(run.canvasId).getAttribute('class') };
     row.initialImage = await capture(run.page, run.variant, scenario.preset, 'before-touch', run.report);
     row.touchEnvironment = await installTouchTrace(run.page, run.canvasId);
+    row.nativeTouchDisplacement = {
+      worldUnits: Math.hypot(scenario.to.x - scenario.from.x, scenario.to.y - scenario.from.y),
+      rationale: scenario.touchDisplacementRationale
+    };
     row.worldToPageContract = 'CSS pixel mapping from measured electroView, 0.45 width origin, 0.50 height origin and 0.24*min(viewport)*scale';
     row.viewport = initialViewSnapshot(view, canvasRect);
     const fromPage = mapWorld(canvasRect, view, scenario.from);
@@ -566,7 +629,37 @@ async function auditScenario(run, scenario, cdp) {
     } catch (error) {
       row.cancelStatus = 'HOLD';
       row.cancelFailure = String(error.stack || error);
-      try { await dispatchNativeTouch(cdp, 'touchCancel', null, 101); } catch {}
+      row.cancelDiagnostics = error.e01Diagnostics ||
+        await touchFailureSnapshot(run.page, run.canvasId, {
+          phase: run.variant + '/' + scenario.preset + '/cancellation failure',
+          point: fromPage, error: String(error.stack || error)
+        });
+      try {
+        await dispatchNativeTouch(cdp, 'touchCancel', null, 101);
+        await run.page.waitForTimeout(100);
+        const diagnosticPointerIds = row.cancelDiagnostics?.trace
+          ?.filter(event => event.type === 'pointerdown' && event.pointerType === 'touch')
+          .map(event => event.pointerId) || [];
+        const cleanupPointerId = diagnosticPointerIds.at(-1);
+        if (Number.isFinite(cleanupPointerId)) {
+          try {
+            await waitCaptureRelease(run.page, cleanupPointerId, run.canvasId,
+              run.variant + '/' + scenario.preset + '/cleanup cancellation release');
+            row.cancelCleanupReleasedCapture = true;
+          } catch (releaseError) {
+            row.cancelCleanupReleasedCapture = false;
+            row.cancelCleanupReleaseError = String(releaseError.stack || releaseError);
+            row.cancelCleanupReleaseDiagnostics = releaseError.e01Diagnostics || null;
+          }
+        } else {
+          row.cancelCleanupReleasedCapture = 'NO_CAPTURED_POINTER_OBSERVED';
+        }
+        row.cancelCleanupSnapshot = await touchFailureSnapshot(run.page, run.canvasId, {
+          phase: run.variant + '/' + scenario.preset + '/after cleanup cancel', point: fromPage
+        });
+      } catch (cleanupError) {
+        row.cancelCleanupError = String(cleanupError.stack || cleanupError);
+      }
     }
 
     // Reselect the same discrete preset after cancellation to prove that each
@@ -589,7 +682,12 @@ async function auditScenario(run, scenario, cdp) {
   } catch (error) {
     row.status = 'HOLD';
     row.error = String(error.stack || error);
-    row.diagnostics = error.e01Diagnostics || null;
+    row.diagnostics = error.e01Diagnostics ||
+      await touchFailureSnapshot(run.page, run.canvasId, {
+        phase: run.variant + '/' + scenario.preset + '/scenario failure',
+        point: row.expectedPagePoints?.to || row.expectedPagePoints?.from,
+        error: String(error.stack || error)
+      });
     try {
       row.failureImage = await capture(run.page, run.variant, scenario.preset, 'HOLD', run.report);
     } catch (captureError) {
@@ -617,11 +715,11 @@ async function buildSinglefileFixture() {
   };
 }
 const report = {
-  scope: 'Native browser touch only: initial-state E01 direct geometry for same-sign dipole q1 x1 and uniform three-point trisection startY.',
+  scope: 'Native browser touch only: initial-state E01 direct geometry for same-sign dipole q1 x1 and uniform three-point trisection startY; schema-valid three-step (0.3 m) touch displacement avoids relying on near-slop movement.',
   declaredBaseSha: BASE_SHA,
   sourceRevision: sourceRevision(),
   createdAt: new Date().toISOString(),
-  touchMethod: 'Chromium CDP Input.dispatchTouchEvent touchStart/touchMove/touchEnd/touchCancel in hasTouch Chromium emulation at desktop CSS dimensions; events are required to report pointerType=touch.',
+  touchMethod: 'Chromium CDP Input.dispatchTouchEvent touchStart/touchMove/touchEnd/touchCancel in hasTouch Chromium emulation at desktop CSS dimensions; native touch/pointer events must correlate by order/coordinates and pointerId, with same-pointer capture and release.',
   modalities: {
     viewportCssPixels: TOUCH_VIEWPORT, deviceScaleFactor: 2,
     colorScheme: 'dark', isMobile: false, hasTouch: true,
