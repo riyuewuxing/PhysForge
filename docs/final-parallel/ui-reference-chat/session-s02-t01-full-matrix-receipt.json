@@ -11,8 +11,8 @@
   "proof": 16154562377,
   "manifestSha256": "5260d1b713ee662e7e2c916db7abdb09e9d75fe5d512a154aac436e489d3f612",
   "files": 648,
-  "verifiedArchives": 24,
-  "verifiedReportBoundPng": 1207,
+  "verifiedArchives": 25,
+  "verifiedReportBoundPng": 1401,
   "fullReferenceStates": 1024,
   "wideRepresentativeStates": 168,
   "studioFormulaCases": 256,
@@ -24,7 +24,22 @@
   "uniqueKeys": 256,
   "models": 42,
   "flagships": "4/4 CAPTURED_NOT_SIGNED; actual reference pairs manually reviewed, B3/B2 initial byte-identical raster vs previous qualified product",
-  "secondary": "separate terminal receipt pending",
+  "secondary": {
+    "cases": 12,
+    "inspectorAnnotation": 26,
+    "drawClear": 10,
+    "actualPairedExports": 2,
+    "otherExports": 2,
+    "artifact": 16155677760,
+    "sha256": "e6617e6d9431c1b6c4ec5629f2e026e7674850394361ca8cce2cd674cd2bda86",
+    "reports": {
+      "secondary": "44aec9fbf29a68c8a2f81cd42d8ffaebb68194c9964920987c7d70b1389482c8",
+      "annotation": "1b1dd7c88007944fe3814e562fbaffd22c91c730488d2d2e06d055a397f99751",
+      "inspector": "c0608d0ea71c3a25ab812d19e183c954de3eed6e1b9a24aa868d21a12953686c"
+    },
+    "reportBoundScreenshots": 194,
+    "exportFiles": 6
+  },
   "artifacts": [
     {
       "id": 16155586304,
@@ -105,6 +120,12 @@
       "bytes": 20152251
     },
     {
+      "id": 16155677760,
+      "name": "ui-s02-t01-secondary-0",
+      "sha256": "e6617e6d9431c1b6c4ec5629f2e026e7674850394361ca8cce2cd674cd2bda86",
+      "bytes": 86418464
+    },
+    {
       "id": 16154154242,
       "name": "ui-s02-t01-stage-0",
       "sha256": "f7f294605082197d2fbc26af4882a2243fe48b0ade64cc9f810dd4c645b4d3ed",
@@ -171,5 +192,7 @@
       "bytes": 17751377
     }
   ],
-  "limits": "No new runtime edits; exact manifest and source closure verified by runners and independently matched in all downloaded archives. ZIP CRC and report PNG hashes verified locally in cloud container, cross-check exact keys across stage/studio/screen and 42 representative wide models. Full stage matrix has measurement reports but no new per-row PNG; full screen matrix supplies screenshots. Scope not final integration, offline direct, actual devices/GPU, BYOK or excluded model."
+  "limits": "No new runtime edits; exact manifest and source closure verified by runners and independently matched in all downloaded archives. ZIP CRC and report PNG hashes verified locally in cloud container, cross-check exact keys across stage/studio/screen and 42 representative wide models. Full stage matrix has measurement reports but no new per-row PNG; full screen matrix supplies screenshots. Scope not final integration, offline direct, actual devices/GPU, BYOK or excluded model.",
+  "verifiedSecondaryExports": 6,
+  "status": "25/25 terminal success"
 }
