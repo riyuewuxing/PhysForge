@@ -120,7 +120,8 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
     const m=createWorldMapper(viewport),paper=viewport.theme==='projector';
     const mark=classroomMarkScale(viewport.width,viewport.height);
     const strokeScale=Math.max(1,mark*0.85);
-    const labelPx=Math.round(12*mark);
+    const textScale=Math.max(mark,Math.min(viewport.width/1024,viewport.height/571));
+    const labelPx=Math.round(12*textScale);
     const labelFont=`${labelPx}px sans-serif`;
     const palette=paper?{ink:'#0f172a',grid:'#94a3b8',path:'#0369a1',sample:'#be123c',nucleus:'#92400e',force:'#be123c',velocity:'#166534',energy:'#075985',uv:'#7e22ce',ir:'#9a3412',visible:'#0369a1',alert:'#be123c'}:
       {ink:'#e2e8f0',grid:'#64748b',path:'#38bdf8',sample:'#fb7185',nucleus:'#fbbf24',force:'#fb7185',velocity:'#4ade80',energy:'#67e8f9',uv:'#c084fc',ir:'#fb923c',visible:'#38bdf8',alert:'#fb7185'};
@@ -144,8 +145,9 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
           if(v.text==='b 调节轨'){fixed.push({text,color,x:m.toX(IMPACT_RAIL_X),y:layout.captionY-17});return;}
           if(v.x===IMPACT_RAIL_X-.09){fixed.push({text,color,x:m.toX(IMPACT_RAIL_X)-12,y:m.toY(v.y),align:'right'});return;}
         }
-        const q=m.toScreen(v.x,v.y);ctx.font=labelFont;const w=ctx.measureText(text).width;
-        labels.push({id:'atomic-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelPx+6});
+        const q=m.toScreen(v.x,v.y);ctx.font=labelFont;ctx.textBaseline='middle';const ink=ctx.measureText(text),w=ink.width;
+        const labelHeight=textScale>1?Math.max(labelPx+6,2*Math.max(ink.actualBoundingBoxAscent,ink.actualBoundingBoxDescent)+6*textScale):labelPx+6;
+        labels.push({id:'atomic-'+i,x:q.x+(v.align==='start'?w/2:v.align==='end'?-w/2:0),y:q.y,text,color,font:labelFont,height:labelHeight});
       }else if(v.kind==='line'){
         ctx.setLineDash(v.dashed?[4*strokeScale,4*strokeScale]:[]);drawLine(v.x1,v.y1,v.x2,v.y2,(tone==='grid'?1:1.7)*strokeScale);ctx.setLineDash([]);
       }else if(v.kind==='arrow'){
