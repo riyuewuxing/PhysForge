@@ -1,5 +1,5 @@
-// O01 scoped direct-delta audit for four previously unclosed, benign classroom presets.
-// Reuses existing flat-wedge proof; no old zero-angle, grating, or flat-contact cases are selected.
+// O01 scoped Newton direct-delta audit; reuses four completed wedge rows and tests only two Newton stocks.
+// No wedge, grating, flat-contact, or unrelated stock is selected in this run.
 // Trusted page.mouse PointerEvents probe model-local handles from recorded real ctx.arc paints; no guessed coordinates or DOM-synthetic events.
 // Newton profile acceptance compares actual source-raster cells to an independent exact-sag area integral, not point samples at requested loci.
 import assert from 'node:assert/strict';
@@ -10,7 +10,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-const BASE_SHA='246de7e81210225d02a8574d01178823dc7aeadf';
+const BASE_SHA='e08cc2604cdb0c76895bc0516dd8b6ddef85f106';
 const MODEL='optics-wave-interference';
 const VIEWPORT={width:1280,height:800};
 const DPR=1;
@@ -35,18 +35,33 @@ const CASES=[
    input:'lensRadiusR',initial:2.0,target:.5,wavelengthNm:589,refractiveIndexN2:1.0,handle:'newton-curvature'}
 ];
 const report={
-  scope:'O01 four named stock direct-geometry deltas; reuses the two approved wedge-Web rows from R139, tests the two wedge rows only on disconnected file://, and tests both Newton rows on web+file:// with independent exact-sag pixel-aperture integration; 1280x800 CSS DPR1',
+  scope:'O01 two Newton-ring stock direct-geometry deltas on web+disconnected file://; reuses all four previously passed wedge rows; independent exact-sag pixel-aperture integration on measured 2-D raster cells; 1280x800 CSS DPR1',
   sourceBase:BASE_SHA,source:null,controlBlobs:null,webBuild:null,fileFixture:null,
   reused:[
-    'Prior R127 flat air-wedge web/file proof is reused and not selected again.',
-    'Prior static wedge optical-profile and Newton phase/layout evidence are reused; this run is only direct-input delta for four named stocks.'
+    'All four approved R139/R152 wedge direct-delta passes are reused; this Newton-only run does not select a wedge preset.',
+    'Prior static Newton phase/layout evidence is reused; this run tests only the two Newton direct-input delta cases.'
   ],
-  reusedEvidence:[{run:48050499847,artifact:16162842612,rows:['air-wedge-concave-defect/web','wedge-convex-defect/web'],status:'PASS reused',scope:'R139 actual trusted Web pointer and physical delta rows; deliberately not rerun.'}],
-  exclusions:['No air-wedge-flat-fringes rerun.','The two approved wedge Web rows are reused and not rerun.','No wedge-zero-angle, single-slit/grating, dense-outer-ring, old zero-angle formula, or camera/display audit.'],
+  reusedEvidence:[
+    {run:48050499847,artifact:16162842612,rows:['air-wedge-concave-defect/web','wedge-convex-defect/web'],status:'PASS reused',scope:'R139 actual trusted Web pointer and physical delta rows; deliberately not rerun.'},
+    {run:48055225771,artifact:16164857881,rows:['air-wedge-concave-defect/file','wedge-convex-defect/file'],status:'PASS reused',scope:'R152 actual disconnected-file pointer and physical delta rows; deliberately not rerun.'}
+  ],
+  priorRunFindings:{
+    run:48055225771,artifact:16164857881,source:'root-inspected verified raw R152 report and raster',
+    webNewton:{presetRows:['newtons-rings-standard','newton-bright-center'],postEdit:{lensRadiusR:.5,raster:{width:239,height:239},
+      radialLine:{independentSamples:21,resolvedRadiusMm:0.8368200837,acceptedMaxIntensityCyclesPerPixel:0.2377822863,
+        firstExcluded:{px:140,py:119,radiusMm:0.8786610879,intensityCyclesPerPixel:0.2496714365}},
+      measuredPixelAperturePearsonCorrelation:[0.9999846693817876,0.9999846693817873],
+      disposition:'The previous failure was only the min-32 1-D count gate, not optical-profile mismatch. New 2-D cells preserve the .24/cell-resolution and >.90 correlation gates.'}},
+    fileNewton:{rawMainCanvasArcCalls:6,rawArcStyles:['#091220|#000000|1'],
+      paintModes:[null,'thin-film-wedge'],currentNewtonHandleArcCandidates:0,
+      disposition:'No current-Newton model-local handle paint was observed in R152. The new audit records live layer/mask/render state and may probe only the real apparatus-layer visibility refresh; no pass is inferred.'}
+  },
+  exclusions:['All four approved wedge direct-delta rows are reused; no wedge row is rerun.','No air-wedge-flat-fringes rerun.','No wedge-zero-angle, single-slit/grating, old zero-angle formula, or unrelated model audit.'],
   holds:[
     'This scoped audit is not full O01 A-G qualification or V4 signoff.',
     'Touchscreen hardware and physical display hardware are NOT_RUN; this audit uses trusted browser mouse PointerEvents.',
     'Exact source/build and disconnected file fixture hashes are reported and validated against the public export stamp.',
+    'The previous R152 file Newton marker absence remains an open standalone-host gap until a fresh real file-origin audit proves otherwise; toggling the actual apparatus layer is diagnostic only and cannot make the baseline row pass.',
     'No model change or acceptance credit is claimed here: root must run this public-branch harness; every PASS row must include raw painted arc/style/transform evidence, hover label, trusted input, before/after PNG and signed physical pixel trace.'
   ],
   cases:[],screenshots:[],pageErrors:[],externalRequests:[],failedResponses:[],status:'NOT_RUN'
@@ -222,12 +237,12 @@ async function installInstrumentation(context){
     window.__o01ReadPattern=(id,points)=>{
       const canvas=document.querySelector('[data-testid="'+id+'"]'),image=canvas&&patterns.get(canvas);
       if(!image)return null;
-      const ctx=image.getContext('2d');
+      const ctx=image.getContext('2d'),data=ctx.getImageData(0,0,image.width,image.height).data;
       return {width:image.width,height:image.height,points:points.map(({x,y})=>{
         const px=Math.max(0,Math.min(image.width-1,Math.floor(x)));
-        const py=Math.max(0,Math.min(image.height-1,Math.floor(y)));
-        const d=ctx.getImageData(px,py,1,1).data;
-        return {requestedX:x,requestedY:y,px,py,rgba:Array.from(d),brightness:Math.max(d[0],d[1],d[2])};
+        const py=Math.max(0,Math.min(image.height-1,Math.floor(y))),offset=4*(py*image.width+px);
+        const rgba=[data[offset],data[offset+1],data[offset+2],data[offset+3]];
+        return {requestedX:x,requestedY:y,px,py,rgba,brightness:Math.max(rgba[0],rgba[1],rgba[2])};
       })};
     };
     for(const type of ['pointerdown','pointermove','pointerup','gotpointercapture','lostpointercapture','pointercancel']){
@@ -582,31 +597,106 @@ function buildResolvedNewtonLine(state,meta){
     criterion:'independent sampling bound: no more than 0.24 intensity cycles per measured pixel (over 4.16 pixels per fringe)',
     apertureOrder:16,cells,firstUnderResolved};
 }
+function newtonIntensityPhaseRad(rMm,state){
+  const r=Math.abs(rMm)*1e-3,R=state.lensRadiusR;
+  const h=r*r/(R+Math.sqrt((R-r)*(R+r)));
+  return 2*Math.PI*state.refractiveIndexN2*h/(state.wavelengthNm*1e-9);
+}
+function newtonRadiusAtIntensityCycle(cycle,state){
+  const h=cycle*(state.wavelengthNm*1e-9)/(2*state.refractiveIndexN2);
+  return 1e3*Math.sqrt(Math.max(0,h*(2*state.lensRadiusR-h)));
+}
+function buildResolvedNewtonCloud(state,meta){
+  const max=Math.min(5,state.lensRadiusR*100),dxMm=2*max/meta.width,dyMm=2*max/meta.height;
+  const sectorCount=12,angles=Array.from({length:sectorCount},(_,i)=>i*2*Math.PI/sectorCount);
+  const fractions=[.125,.375,.625,.875],scanStep=Math.min(dxMm,dyMm)/2;
+  const windows=angles.map((angle,sector)=>{
+    let lastResolved=null,firstUnderResolved=null,priorKey='';
+    for(let radiusMm=0;radiusMm<max;radiusMm+=scanStep){
+      const x=radiusMm*Math.cos(angle),y=radiusMm*Math.sin(angle);
+      const px=Math.floor((x+max)/(2*max)*meta.width);
+      const py=Math.floor((y+max)/(2*max)*meta.height);
+      if(px<0||px>=meta.width||py<0||py>=meta.height)break;
+      const key=px+':'+py;if(key===priorKey)continue;priorKey=key;
+      const cell=newtonPixelCell(state,meta,px,py);
+      if(cell.rMm>max||cell.intensityCyclesPerPixel>.24){
+        firstUnderResolved={...cell,requestedRadiusMm:radiusMm,azimuthRad:angle,sector};break;
+      }
+      lastResolved={...cell,requestedRadiusMm:radiusMm,azimuthRad:angle,sector};
+    }
+    const resolvedCycles=lastResolved?newtonIntensityPhaseRad(lastResolved.rMm,state)/Math.PI:0;
+    return {sector,azimuthRad:angle,lastResolved,firstUnderResolved,resolvedIntensityCycles:resolvedCycles};
+  });
+  const seen=new Set(),samples=[],rejected={outsideResolvedWindow:0,overFrequency:0,duplicatePixel:0};
+  for(const window of windows){
+    if(!window.lastResolved)continue;
+    const fullCycles=window.resolvedIntensityCycles;
+    for(let order=0;order<Math.ceil(fullCycles);order++)for(const fraction of fractions){
+      const targetCycle=order+fraction;
+      if(targetCycle>=fullCycles)continue;
+      const targetRadiusMm=newtonRadiusAtIntensityCycle(targetCycle,state);
+      if(targetRadiusMm>window.lastResolved.rMm){rejected.outsideResolvedWindow++;continue;}
+      const x=targetRadiusMm*Math.cos(window.azimuthRad),y=targetRadiusMm*Math.sin(window.azimuthRad);
+      const px=Math.floor((x+max)/(2*max)*meta.width),py=Math.floor((y+max)/(2*max)*meta.height);
+      if(px<0||px>=meta.width||py<0||py>=meta.height){rejected.outsideResolvedWindow++;continue;}
+      const cell=newtonPixelCell(state,meta,px,py);
+      if(cell.rMm>max||cell.intensityCyclesPerPixel>.24){rejected.overFrequency++;continue;}
+      const key=px+':'+py;
+      if(seen.has(key)){rejected.duplicatePixel++;continue;}
+      seen.add(key);
+      samples.push({...cell,stratum:{sector:window.sector,azimuthRad:window.azimuthRad,
+        targetIntensityCycle:targetCycle,cycleOrder:order,phaseFraction:fraction,
+        targetRadiusMm,targetPhaseRad:targetCycle*Math.PI},
+        actualAzimuthRad:Math.atan2(cell.yCenterMm,cell.xCenterMm),
+        actualIntensityCycle:newtonIntensityPhaseRad(cell.rMm,state)/Math.PI});
+    }
+  }
+  const maxResolvedIntensityCycles=Math.max(0,...windows.map(w=>w.resolvedIntensityCycles));
+  return {schema:'physforge-o01-resolved-newton-2d-strata-v1',
+    strategy:'non-overlapping measured raster cells sampled by independent intensity-phase strata and 12 azimuth sectors',
+    raster:{width:meta.width,height:meta.height,physicalExtentMm:{minX:-max,maxX:max,minY:-max,maxY:max},
+      pixelFootprintMm:{dx:dxMm,dy:dyMm}},
+    criteria:{maxIntensityCyclesPerPixel:.24,minimumIndependentCells:32,minimumCorrelation:.90,
+      resolvedDefinition:'local exact-sphere intensity phase gradient across the rectangular pixel diagonal divided by 2π'},
+    phaseSampling:{cycleDefinition:'Newton field phase / π because sin²/cos² intensity repeats every π',
+      fractionsWithinEachIntensityCycle:fractions,
+      resolvedIntensityCyclesByAzimuth:windows.map(w=>({sector:w.sector,azimuthRad:w.azimuthRad,
+        resolvedIntensityCycles:w.resolvedIntensityCycles,lastResolvedCell:w.lastResolved,
+        firstUnderResolvedCell:w.firstUnderResolved})),
+      maximumResolvedIntensityCycles:maxResolvedIntensityCycles},
+    angularSectorCount:sectorCount,uniquePixelCount:samples.length,
+    nonoverlapInvariant:'each retained (px,py) appears exactly once; one pixel is one disjoint rectangular physical aperture',
+    rejected,windows,samples};
+}
 async function patternSnapshot(page,host,state,stock){
   const id=canvasId(host),points=buildPhysicalPoints(state);
   const meta=await page.evaluate(id=>window.__o01PatternMeta(id),id);
   assert.ok(meta&&meta.width>=32&&meta.height>=32,'actual painted interference raster is available for sampling');
   const fixedPixels=mapPhysicalToPixels(state,meta,points);
   const line=state.mode==='newtons-rings'?buildResolvedNewtonLine(state,meta):null;
-  const linePixels=line?line.cells.concat(line.firstUnderResolved?[line.firstUnderResolved]:[]).map(c=>({x:c.px+.1,y:c.py+.1})):[];
-  const allPixels=fixedPixels.concat(linePixels);
+  const cloud=state.mode==='newtons-rings'?buildResolvedNewtonCloud(state,meta):null;
+  const lineBoundaryCells=line?.firstUnderResolved?[line.firstUnderResolved]:[];
+  const cloudBoundaryCells=cloud?.windows.flatMap(w=>w.firstUnderResolved?[w.firstUnderResolved]:[])??[];
+  const linePixels=line?line.cells.concat(lineBoundaryCells).map(c=>({x:c.px+.1,y:c.py+.1})):[];
+  const cloudPixels=cloud?cloud.samples.map(c=>({x:c.px+.1,y:c.py+.1})):[];
+  const cloudBoundaryPixels=cloudBoundaryCells.map(c=>({x:c.px+.1,y:c.py+.1}));
+  const allPixels=fixedPixels.concat(linePixels,cloudPixels,cloudBoundaryPixels);
   const raw=await page.evaluate(({id,pixels})=>window.__o01ReadPattern(id,pixels),{id,pixels:allPixels});
   assert.ok(raw&&raw.width===meta.width&&raw.height===meta.height&&raw.points.length===allPixels.length,
-    'actual source-raster pixels returned for every measured physical coordinate');
-  assert.ok(raw.points.every(p=>p.rgba?.length===4&&p.rgba[3]===255&&Number.isFinite(p.brightness)),
-    'all selected source-raster samples are opaque native pixels with finite brightness');
-  const fixedRaw=raw.points.slice(0,fixedPixels.length);
-  const lineRaw=raw.points.slice(fixedPixels.length);
-  if(line){
-    const expectedLinePixels=line.cells.length+(line.firstUnderResolved?1:0);
-    assert.equal(lineRaw.length,expectedLinePixels,'Newton sample cells and raw pixel samples remain 1:1');
-    line.cells.forEach((cell,i)=>assert.equal(lineRaw[i].px,cell.px,'actual Newton raster column retained'));
-    line.cells.forEach((cell,i)=>assert.equal(lineRaw[i].py,cell.py,'actual Newton raster row retained'));
-    if(line.firstUnderResolved){
-      assert.equal(lineRaw.at(-1).px,line.firstUnderResolved.px,'first unresolved pixel is measured at the exact actual raster column');
-      assert.equal(lineRaw.at(-1).py,line.firstUnderResolved.py,'first unresolved pixel is measured at the exact actual raster row');
-    }
-  }
+    'actual source-raster pixels returned for every requested cell');
+  const fixedStart=0,lineStart=fixedStart+fixedPixels.length,cloudStart=lineStart+linePixels.length,
+    cloudBoundaryStart=cloudStart+cloudPixels.length;
+  const fixedRaw=raw.points.slice(fixedStart,lineStart);
+  const lineRaw=raw.points.slice(lineStart,cloudStart);
+  const cloudRaw=raw.points.slice(cloudStart,cloudBoundaryStart);
+  const cloudBoundaryRaw=raw.points.slice(cloudBoundaryStart);
+  assert.ok(fixedRaw.every(p=>p.rgba?.length===4&&p.rgba[3]===255&&Number.isFinite(p.brightness)),
+    'fixed-point diagnostics read actual opaque raster values');
+  if(line)assert.ok(lineRaw.slice(0,line.cells.length).every(p=>p.rgba?.[3]===255&&Number.isFinite(p.brightness)),
+    'all resolved 1-D diagnostic cells are actual opaque raster pixels');
+  if(cloud)assert.ok(cloudRaw.length===cloud.samples.length&&
+    cloudRaw.every(p=>p.rgba?.[3]===255&&Number.isFinite(p.brightness)),
+    'each retained 2-D cell is a measured opaque raster pixel');
   const fixed=points.map((point,i)=>{
     const pixel=fixedRaw[i];
     const max=state.mode==='thin-film-wedge'?20:Math.min(5,state.lensRadiusR*100);
@@ -616,22 +706,44 @@ async function patternSnapshot(page,host,state,stock){
     return {...point,...pixel,pixelCenterMm:center};
   });
   let newtonPixelEvidence=null;
-  if(line){
-    const samples=line.cells.map((cell,i)=>({...cell,rgba:lineRaw[i]?.rgba??null,
+  if(line&&cloud){
+    const lineSamples=line.cells.map((cell,i)=>({...cell,rgba:lineRaw[i]?.rgba??null,
       brightness:lineRaw[i]?.brightness??null,
       apertureMean:integrateNewtonPixelAperture(state,cell,line.apertureOrder)}));
-    const boundaryRaw=line.firstUnderResolved?lineRaw[line.cells.length]:null;
-    const trace={schema:'physforge-o01-independent-newton-aperture-v1',
+    const lineBoundaryRaw=line.firstUnderResolved?lineRaw[line.cells.length]:null;
+    const cloudSamples=cloud.samples.map((cell,i)=>({...cell,rgba:cloudRaw[i]?.rgba??null,
+      brightness:cloudRaw[i]?.brightness??null,
+      apertureMean:integrateNewtonPixelAperture(state,cell,16)}));
+    const cloudBoundaryIndex=new Map();
+    let bidx=0;
+    for(const w of cloud.windows){
+      if(w.firstUnderResolved)cloudBoundaryIndex.set(w.sector,cloudBoundaryRaw[bidx++]);
+    }
+    const cloudWindows=cloud.windows.map(w=>({...w,
+      firstUnderResolved:w.firstUnderResolved?{...w.firstUnderResolved,
+        rgba:cloudBoundaryIndex.get(w.sector)?.rgba??null,
+        brightness:cloudBoundaryIndex.get(w.sector)?.brightness??null}:null}));
+    const trace={schema:'physforge-o01-independent-newton-2d-aperture-v1',
       host,preset:stock?.preset??null,
       state:{mode:state.mode,wavelengthNm:state.wavelengthNm,refractiveIndexN2:state.refractiveIndexN2,
         lensRadiusR:state.lensRadiusR,halfWaveLoss:state.halfWaveLoss},
-      raster:{width:meta.width,height:meta.height,physicalExtentMm:{minX:-line.maxRadiusMm,maxX:line.maxRadiusMm,minY:-line.maxRadiusMm,maxY:line.maxRadiusMm},
-        pixelFootprintMm:{dx:2*line.maxRadiusMm/meta.width,dy:2*line.maxRadiusMm/meta.height}},
-      method:{kind:'independent uniform midpoint integration of exact spherical-sag two-beam intensity over each actual raster pixel footprint',
-        quadratureOrder:line.apertureOrder,rendererDisplayStatisticsReused:false,
-        criterion:line.criterion,selectedRow:line.row,selectedPixels:line.cells.length},
-      samples,boundaryUnderResolved:line.firstUnderResolved?{...line.firstUnderResolved,
-        rgba:boundaryRaw?.rgba??null,brightness:boundaryRaw?.brightness??null}:null};
+      raster:cloud.raster,
+      method:{kind:'independent uniform midpoint integration of exact spherical-sag two-beam intensity over each actual non-overlapping source-raster pixel footprint',
+        quadratureOrder:16,rendererDisplayStatisticsReused:false,
+        rendererHelpersReused:[],selection:'four intensity-phase fractions per resolved intensity cycle across twelve actual azimuth sectors',
+        lineDiagnosticCriterion:line.criterion,
+        strictSamplingCriterion:cloud.criteria,
+        fullRasterRead:'single source ImageData snapshot; every reported (px,py) maps to the exact measured source pixel'},
+      strict2d:{schema:cloud.schema,strategy:cloud.strategy,raster:cloud.raster,
+        criteria:cloud.criteria,phaseSampling:cloud.phaseSampling,angularSectorCount:cloud.angularSectorCount,
+        uniquePixelCount:cloud.uniquePixelCount,nonoverlapInvariant:cloud.nonoverlapInvariant,
+        rejected:cloud.rejected,windows:cloudWindows},
+      samples:cloudSamples,
+      radialLineDiagnostic:{row:line.row,pixelCount:line.cells.length,
+        firstUnderResolved:line.firstUnderResolved?{...line.firstUnderResolved,
+          rgba:lineBoundaryRaw?.rgba??null,brightness:lineBoundaryRaw?.brightness??null}:null,
+        samples:lineSamples,
+        note:line.cells.length<32?'Diagnostic only: insufficient 1-D sample count; strict profile uses independent 2-D cells.':'Diagnostic only: reported separately from strict 2-D profile.'}};
     newtonPixelEvidence={...trace,traceSha256:sha(JSON.stringify(trace))};
   }
   const rawPixelTrace={schema:'physforge-o01-raw-pixel-sample-v1',host,preset:stock?.preset??null,
@@ -644,8 +756,7 @@ async function patternSnapshot(page,host,state,stock){
 }
 function checkPattern(state,pattern,label){
   if(state.mode==='newtons-rings'){
-    const evidence=pattern.newtonPixelEvidence;
-    const rows=evidence?.samples??[];
+    const evidence=pattern.newtonPixelEvidence,rows=evidence?.samples??[];
     const predicted=rows.map(p=>p.apertureMean),observed=rows.map(p=>p.brightness);
     const fixed=pattern.points.filter(p=>Number.isFinite(p.brightness)&&
       Number.isFinite(p.pixelCenterMm?.xMm)&&Number.isFinite(p.pixelCenterMm?.yMm));
@@ -655,14 +766,33 @@ function checkPattern(state,pattern,label){
       predictedPatternIntensity(state,p.pixelCenterMm.xMm,p.pixelCenterMm.yMm)),fixedObserved);
     const maxRequestToCenterOffsetMm=fixed.length?Math.max(...fixed.map(p=>
       Math.hypot(p.xMm-p.pixelCenterMm.xMm,p.yMm-p.pixelCenterMm.yMm))):null;
-    return {model:'Newton rings independent pixel-aperture physical oracle',
+    const perAzimuth=evidence?.strict2d?.windows?.map(window=>{
+      const group=rows.filter(p=>p.stratum.sector===window.sector),a=group.map(p=>p.apertureMean),b=group.map(p=>p.brightness);
+      return {sector:window.sector,azimuthRad:window.azimuthRad,samples:group.length,
+        correlation:group.length>=2?correlation(a,b):null,
+        resolvedIntensityCycles:window.resolvedIntensityCycles};
+    })??[];
+    const maximumCycles=evidence?.strict2d?.phaseSampling?.maximumResolvedIntensityCycles??0;
+    const perRadialBand=Array.from({length:8},(_,band)=>{
+      const group=rows.filter(p=>Math.min(7,Math.floor(p.actualIntensityCycle/Math.max(maximumCycles,1e-12)*8))===band);
+      const a=group.map(p=>p.apertureMean),b=group.map(p=>p.brightness);
+      return {band,cycleRange:[maximumCycles*band/8,maximumCycles*(band+1)/8],samples:group.length,
+        correlation:group.length>=2?correlation(a,b):null};
+    });
+    const lineRows=evidence?.radialLineDiagnostic?.samples??[];
+    const lineA=lineRows.map(p=>p.apertureMean),lineB=lineRows.map(p=>p.brightness);
+    return {model:'Newton rings independent 2-D pixel-aperture physical oracle',
       correlation:correlation(predicted,observed),samples:rows.length,patternSize:pattern.meta,
-      intensityCyclesPerPixelMax:Math.max(...rows.map(p=>p.intensityCyclesPerPixel)),
-      resolvedRadiusMm:[rows[0]?.rMm,rows.at(-1)?.rMm],
-      quadratureOrder:evidence?.method?.quadratureOrder,traceSha256:evidence?.traceSha256,
-      boundaryUnderResolved:evidence?.boundaryUnderResolved,
-      observedBrightnessRange:rows.length?[Math.min(...observed),Math.max(...observed)]:null,
-      rasterLocusDiagnostic:{kind:'diagnostic only; never substitutes for the strict pixel-aperture oracle',
+      sampleCriterion:{minimumIndependentCells:32,actualIndependentCells:rows.length,nonOverlapping:true,
+        allSamplesOpaqueActualPixels:rows.every(p=>p.rgba?.[3]===255)},
+      maxIntensityCyclesPerPixel:Math.max(...rows.map(p=>p.intensityCyclesPerPixel)),
+      resolvedIntensityCyclesMax:maximumCycles,
+      resolvedRadiusMm:[Math.min(...rows.map(p=>p.rMm)),Math.max(...rows.map(p=>p.rMm))],
+      quadratureOrder:16,traceSha256:evidence?.traceSha256,
+      azimuthLocusCorrelations:perAzimuth,radialBandLocusCorrelations:perRadialBand,
+      radialLineDiagnostic:{samples:lineRows.length,correlation:lineRows.length>=2?correlation(lineA,lineB):null,
+        meets32SampleGate:lineRows.length>=32,usedForStrictGate:false},
+      rasterLocusDiagnostic:{kind:'diagnostic only; strict gate uses 2-D aperture means, never a requested-point or point-center substitute',
         requestedPhysicalPointCorrelation:requestedLocus,measuredPixelCenterPointCorrelation:actualPixelCenterLocus,
         maxRequestedToActualPixelCenterOffsetMm:maxRequestToCenterOffsetMm,
         rawPointTraceSha256:pattern.rawPixelTraceSha256}};
@@ -712,6 +842,79 @@ function assertDeltaPhysics(before,after,stock){
   return {firstDarkBeforeMm:r0,firstDarkAfterMm:r1,centerIntensityBefore:newtonIntensity(0,before).intensity,
     centerIntensityAfter:newtonIntensity(0,after).intensity,phaseBranch:stock.halfWaveLoss?'half-wave loss / center dark':'zero relative loss / center bright'};
 }
+async function captureHostContract(page,host,stock){
+  const id=canvasId(host);
+  const snapshot=await page.evaluate(({id,presetId,host})=>{
+    const canvas=document.querySelector('[data-testid="'+id+'"]');
+    const rect=canvas?.getBoundingClientRect();
+    let rendered=null;try{rendered=JSON.parse(canvas?.dataset.waveOpticsRendered||'null')}catch{}
+    const select=document.querySelector('[data-testid="'+presetId+'"]');
+    const layers=[...document.querySelectorAll('input[type="checkbox"][data-testid^="sf-layer-"]')]
+      .map(input=>({testId:input.dataset.testid,checked:input.checked,disabled:input.disabled}));
+    const maskText=[...document.querySelectorAll('button')].find(button=>
+      button.textContent?.includes('POE 预测阶段 · 点击揭晓观察'));
+    const contextMenu=[...document.querySelectorAll('button')].find(button=>button.textContent?.includes('POE 遮罩'));
+    const all=window.__o01ArcCalls.filter(a=>a.canvas===id);
+    const byPaintState={};
+    for(const a of all){
+      let stateKey='unparsed';try{const q=JSON.parse(a.datasetAtPaint||'null');stateKey=q?.mode??'null'}catch{}
+      byPaintState[stateKey]=(byPaintState[stateKey]||0)+1;
+    }
+    return {host,protocol:location.protocol,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
+      selectedPreset:select?.value??null,rendered,renderedKeys:rendered?Object.keys(rendered):[],
+      canvas:rect?{rect:{left:rect.left,top:rect.top,width:rect.width,height:rect.height},
+        backing:{width:canvas.width,height:canvas.height},client:{width:canvas.clientWidth,height:canvas.clientHeight}}:null,
+      requiredApparatusLayer:layers.find(layer=>layer.testId==='sf-layer-apparatus')??null,
+      layers,poeMaskOverlayVisible:!!maskText,
+      poeMaskControlText:contextMenu?.textContent?.trim()??null,
+      playPause:{disabled:document.querySelector('[data-testid="sf-play-pause"]')?.disabled??null,
+        text:document.querySelector('[data-testid="sf-play-pause"]')?.textContent?.trim()??null},
+      rawArcCallCount:all.length,arcCallsByPaintMode:byPaintState,
+      rawPaint:window.__o01PaintSnapshot(id)};
+  },{id,presetId:presetId(host),host});
+  snapshot.contractExpectations={mode:stock.mode,t:0,requiredVisibleLayer:'apparatus',
+    physicalInput:stock.input,initialValue:stock.initial};
+  return snapshot;
+}
+async function probeStandaloneNewtonLayerRefresh(page,stock){
+  if(stock.mode!=='newtons-rings')return {status:'NOT_APPLICABLE'};
+  const layer=page.getByTestId('sf-layer-apparatus');
+  if(await layer.count()!==1)return {status:'NO_APPARATUS_LAYER_CONTROL'};
+  const initialChecked=await layer.isChecked();
+  const initial=await captureHostContract(page,'file',stock);
+  const summarize=async(label)=>page.evaluate(({id,key,value})=>{
+    const rows=window.__o01ArcCalls.filter(a=>a.canvas===id);
+    const current=rows.filter(a=>{
+      try{const p=JSON.parse(a.datasetAtPaint||'null');
+        return p?.mode==='newtons-rings'&&p?.t===0&&Number.isFinite(p[key])&&Math.abs(p[key]-value)<1e-9;
+      }catch{return false}
+    });
+    return {label,rawArcCount:rows.length,currentNewtonStockArcCount:current.length,
+      currentNewtonStockArcs:current.slice(-40).map(a=>({r:a.r,fillStyle:a.fillStyle,strokeStyle:a.strokeStyle,
+        lineWidth:a.lineWidth,css:a.css,transform:a.transform,datasetAtPaint:a.datasetAtPaint}))};
+  },{id:canvasId('file'),key:stock.input,value:stock.initial});
+  const beforeToggle=await summarize('before-layer-refresh');
+  if(initialChecked){
+    await layer.uncheck();
+    await page.waitForFunction(()=>document.querySelector('[data-testid="sf-layer-apparatus"]')?.checked===false);
+    await settle(page);
+  }
+  await layer.check();
+  await page.waitForFunction(()=>document.querySelector('[data-testid="sf-layer-apparatus"]')?.checked===true);
+  await settle(page);
+  const afterToggle=await summarize('after-apparatus-layer-enabled');
+  const afterContract=await captureHostContract(page,'file',stock);
+  let hoverRefresh={status:'NOT_RUN'};
+  try{
+    const point=await actualHandlePoint(page,'file',stock);
+    hoverRefresh={status:'PAINTED_AFTER_LAYER_REFRESH',screen:{x:point.x,y:point.y},
+      local:{x:point.localX,y:point.localY},label:point.hoverLabel,paintTraceSha256:point.paintTraceSha256,
+      candidateAudit:point.candidateAudit};
+  }catch(error){hoverRefresh={status:'NO_EXACT_HOVER_HANDLE_AFTER_LAYER_REFRESH',
+    error:String(error?.message??error)};}
+  return {status:hoverRefresh.status==='PAINTED_AFTER_LAYER_REFRESH'?'LAYER_REFRESH_REQUIRED_OR_REPAINTED':'NO_LAYER_REFRESH_RECOVERY',
+    initialApparatusVisible:initialChecked,beforeToggle,afterToggle,initial,afterContract,hoverRefresh};
+}
 async function runCase(host,stock){
   const row={host,preset:stock.preset,mode:stock.mode,expectedGeometry:stock.handle,status:'RUNNING',
     viewport:VIEWPORT,dpr:DPR,images:[],nativeInputs:[],patterns:[]};
@@ -736,6 +939,7 @@ async function runCase(host,stock){
     row.before={state:state0,oracle:oracle0,paintedProfile:beforeFit,pattern:beforePattern,screenshot:beforeImage};
     // Persist the actual physical/raster observations first; a failing gate must not erase them.
     assertPatternCorrelation(beforeFit,'before '+host+'/'+stock.preset);
+    row.hostContractBeforeHandle=await captureHostContract(page,host,stock);
     const point=await actualHandlePoint(page,host,stock);
     row.actualHandle={id:stock.handle,screen:{x:point.x,y:point.y},local:{x:point.localX,y:point.localY},
       hit:point.hit,hoverLabel:point.hoverLabel,marker:point.marker,paint:point.paint,
@@ -797,9 +1001,10 @@ async function runCase(host,stock){
     row.status='FAIL';row.error=String(error?.stack??error);
     try{if(page&&context){
       row.failureState=await readState(page,host);
+      row.failureHostContract=await captureHostContract(page,host,stock);
       row.failureInput=await readInput(page,host,stock.input);
       const id=canvasId(host);
-      row.failurePaint=await page.evaluate(id=>window.__o01PaintSnapshot(id),id);
+      row.failurePaint=row.failureHostContract.rawPaint;
       row.failurePaintTraceSha256=sha(JSON.stringify(row.failurePaint));
       row.handleProbeAttempts=await page.evaluate(()=>window.__o01HandleProbeAttempts.slice());
       row.failurePointerTrace=await page.evaluate(()=>window.__o01Trace.slice());
@@ -809,6 +1014,14 @@ async function runCase(host,stock){
           row.failurePattern=await patternSnapshot(page,host,row.failureState,stock);
           row.failurePatternProfile=checkPattern(row.failureState,row.failurePattern,'failure '+host+'/'+stock.preset);
         }catch(profileError){row.failurePatternError=String(profileError?.stack??profileError);}
+      }
+      if(host==='file'&&stock.mode==='newtons-rings'){
+        try{
+          row.fileLayerRefreshDiagnostic=await probeStandaloneNewtonLayerRefresh(page,stock);
+          row.fileLayerRefreshScreenshot=await screenshot(page,host,stock,'HOLD-after-layer-refresh');
+          row.afterLayerRefreshPaint=await page.evaluate(id=>window.__o01PaintSnapshot(id),id);
+          row.afterLayerRefreshPaintTraceSha256=sha(JSON.stringify(row.afterLayerRefreshPaint));
+        }catch(refreshError){row.fileLayerRefreshDiagnostic={status:'DIAGNOSTIC_ERROR',error:String(refreshError?.stack??refreshError)};}
       }
     }}catch(captureError){row.failureCaptureError=String(captureError?.stack??captureError);}
   }finally{
@@ -825,7 +1038,7 @@ try{
     report.holds.push('No web build provenance stamp found; the runner checkout SHA is pinned but product dist source is not independently stamped.');
   browser=await launchBrowser();site=await startDistServer();
   for(const host of ['web','file'])for(const stock of CASES){
-    if(host==='web'&&stock.mode==='thin-film-wedge')continue;
+    if(stock.mode!=='newtons-rings')continue;
     await runCase(host,stock);
   }
   if(report.pageErrors.length||report.externalRequests.length||report.failedResponses.length){

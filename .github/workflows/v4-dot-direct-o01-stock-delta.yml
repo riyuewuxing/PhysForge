@@ -1,4 +1,4 @@
-name: PhysForge Dot O01 measured pixel aperture and offline observable handles (R152 exact revised offline host pin)
+name: PhysForge Dot O01 Newton two-dimensional measured aperture (R159)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -34,7 +34,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
-          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 5f8bda0399b43c3c2723d42ba9858b43031ebb45
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
           test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
           node --input-type=module <<'JS'
           import fs from 'node:fs';
