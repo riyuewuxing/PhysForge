@@ -78,7 +78,7 @@ function assertInitial(s,expected,label){
  assert.ok(s.rendered,'missing actual rendered W02 sample: '+label);
  const r=s.rendered;
  assert.equal(r.mode,expected.mode,label+' selected actual mode');
- for(const [k,v] of Object.entries(expected))close(r[k],v,1e-9,label+' preset '+k);
+ for(const [k,v] of Object.entries(expected))if(k!=='mode')close(r[k],v,1e-9,label+' preset '+k);
  close(r.fieldTime,0,1e-12,label+' begins at actual physical field time zero');
  close(r.stepsRun,0,0,label+' begins before any FDTD tick');
  close(r.screenAverageSamples,0,0,label+' has no invented screen average at t=0');
