@@ -1,0 +1,90 @@
+name: PhysForge Codex Luna X01 X02 direct audit
+
+on:
+  push:
+    branches: ['cloud/v4-direct-codex-luna-labs']
+    paths:
+      - '.github/workflows/v4-codex-luna-x01-x02-direct.yml'
+      - 'scripts/audit-codex-luna-x01-x02.mjs'
+      - 'scripts/prepare-codex-x01-x02-fixture.mjs'
+      - 'simulations/exp-mechanics-error-lab/**'
+      - 'simulations/exp-electrical-error-lab/**'
+
+permissions:
+  contents: read
+
+jobs:
+  x01-x02-public-audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout only the two authorized models and their UI/build dependencies
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: true
+          sparse-checkout: |
+            .github/workflows
+            apps/web
+            apps/singlefile-exporter
+            packages
+            scripts
+            simulations/exp-mechanics-error-lab
+            simulations/exp-electrical-error-lab
+      - name: Verify exact source and sparse safety boundary
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test -d simulations/exp-mechanics-error-lab
+          test -d simulations/exp-electrical-error-lab
+          test "$(find simulations -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" = 2
+          test -f simulations/catalog.ts
+          test -f simulations/registry.ts
+          node --version
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install only the web, standalone exporter, root audit, and their dependencies
+        run: pnpm install --frozen-lockfile --filter physforge --filter '@physforge/web...' --filter '@physforge/singlefile-exporter...'
+      - name: Install browser for public runner audit
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Restrict runtime registry and catalog to X01 and X02
+        run: |
+          node scripts/prepare-codex-x01-x02-fixture.mjs
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+      - name: Build exact PhysForge web entry point
+        run: pnpm --filter @physforge/web build
+        env:
+          VITE_BASE_PATH: /PhysForge/
+      - name: Export all six previously unrun stock rows as standalone HTML
+        run: |
+          mkdir -p artifacts/direct-offline-html
+          pnpm --filter @physforge/singlefile-exporter run export --model=exp-mechanics-error-lab --preset=af-over-compensated-a-intercept --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/x01-af-over-compensated-a-intercept.html"
+          pnpm --filter @physforge/singlefile-exporter run export --model=exp-mechanics-error-lab --preset=af-heavy-hanger-bend --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/x01-af-heavy-hanger-bend.html"
+          pnpm --filter @physforge/singlefile-exporter run export --model=exp-mechanics-error-lab --preset=af-ideal-compensated-origin --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/x01-af-ideal-compensated-origin.html"
+          pnpm --filter @physforge/singlefile-exporter run export --model=exp-electrical-error-lab --preset=emf-voltmeter-across-source --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/x02-emf-voltmeter-across-source.html"
+          pnpm --filter @physforge/singlefile-exporter run export --model=exp-electrical-error-lab --preset=half-bias-rg-bias --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/x02-half-bias-rg-bias.html"
+          pnpm --filter @physforge/singlefile-exporter run export --model=exp-electrical-error-lab --preset=caliper-micrometer-drill --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/x02-caliper-micrometer-drill.html"
+      - name: Audit direct interactions and independent measurements on web and file entry points
+        run: node scripts/audit-codex-luna-x01-x02.mjs
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+      - name: Preserve scoped evidence and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-luna-x01-x02-direct-evidence
+          path: |
+            artifacts/x01-x02-codex/
+            artifacts/direct-offline-html/
+            artifacts/premerge/
+          if-no-files-found: error
+          retention-days: 14
