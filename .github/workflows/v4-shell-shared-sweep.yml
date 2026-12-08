@@ -1,0 +1,71 @@
+name: PhysForge same-dist shared shell sweep
+on:
+  push:
+    branches: ['cloud/v4-shell-parity-20261208']
+    paths: ['.github/workflows/v4-shell-shared-sweep.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shared-shell:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      PF_SHELL_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: shell-parity-isolated-preview
+          repository: riyuewuxing/PhysForge
+          run-id: 48001440860
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify exact previously tested build
+        run: |
+          test ! -e simulations/stse-em-launch-regen-brake
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > /tmp/actual.SHA256SUMS
+          test "$(wc -l < /tmp/actual.SHA256SUMS)" -eq 648
+          echo '2e0c22fe7801736c06d2e7adcec2893185efd1185410f1b4ccad0bef4b1b4a6e  /tmp/actual.SHA256SUMS' | sha256sum -c -
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Same-dist actual shared shell geometry
+        run: node scripts/audit-shell-shared-sweep.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shell-shared-sweep-${{ matrix.shard }}
+          path: artifacts/shell-shared-sweep-${{ matrix.shard }}/
+          if-no-files-found: error
+          retention-days: 14
