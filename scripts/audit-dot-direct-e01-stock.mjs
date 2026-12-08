@@ -151,14 +151,15 @@ function assertPointReadout(frame, label) {
 }
 function assertEqualChargeSymmetry(frame, label) {
   assert.equal(frame.q1MicroC, frame.q2MicroC, label + ' equal positive charges');
-  assertNear(Number.isFinite(frame.x1) ? frame.x1 : -1.2,
-    -(Number.isFinite(frame.x2) ? frame.x2 : 1.2), label + ' mirrored source coordinates');
+  const x1 = Number.isFinite(frame.x1) ? frame.x1 : -1.2;
+  const x2 = Number.isFinite(frame.x2) ? frame.x2 : 1.2;
+  assertNear(x1, -x2, label + ' mirrored source coordinates');
   const middle = readPointField(frame, 0, 0);
   const above = readPointField(frame, 0, 0.6);
   const below = readPointField(frame, 0, -0.6);
   assertNear(middle.Ex, 0, label + ' midpoint Ex', 1e-12);
   assertNear(middle.Ey, 0, label + ' midpoint Ey', 1e-12);
-  assertNear(middle.phi, 2 * frame.q1MicroC / Math.sqrt(frame.x1 ** 2 + SOFTENING_SQ),
+  assertNear(middle.phi, 2 * frame.q1MicroC / Math.sqrt(x1 ** 2 + SOFTENING_SQ),
     label + ' softened Coulomb midpoint potential', 1e-12);
   assertNear(above.phi, below.phi, label + ' reflection-even potential', 1e-12);
   assertNear(above.Ex, 0, label + ' reflection-even Ex', 1e-12);
