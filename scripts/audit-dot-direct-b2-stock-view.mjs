@@ -141,6 +141,18 @@ async function pauseWebIfRunning(page){
   if((await toggle.innerText()).includes('暂停'))await toggle.click();
   await page.getByTestId('btn-tools-menu').click();
 }
+async function ensureWebParameterPanel(page){
+  const panel=page.getByTestId('right-control-panel');
+  if(await panel.count()&&await panel.isVisible())return;
+  const rail=page.getByTestId('rail-btn-parameters');
+  if(await rail.count()&&await rail.isVisible()){
+    if(await rail.getAttribute('aria-expanded')!=='true')await rail.click();
+  }else{
+    await openToolsForWeb(page);
+    await page.getByTestId('btn-tools-parameter-panel').click();
+  }
+  await panel.waitFor({state:'visible'});
+}
 async function selectPreset(page,preset){
   if(offline){
     const button=page.locator('[data-preset-id="'+preset.id+'"]');
@@ -148,6 +160,7 @@ async function selectPreset(page,preset){
     if(await button.getAttribute('aria-pressed')!=='true')await button.click();
     assert.equal(await button.getAttribute('aria-pressed'),'true','offline stock selection');
   }else{
+    await ensureWebParameterPanel(page);
     await page.getByTestId('preset-select').waitFor({state:'visible'});
     await page.getByTestId('preset-select').selectOption(preset.id);
   }
@@ -164,23 +177,14 @@ async function openCompactPanels(page){
     const scopeToggle=page.getByTestId('sf-b2-scope-toggle');
     if(await scopeToggle.count()&&await scopeToggle.isVisible()&&await scopeToggle.getAttribute('aria-expanded')!=='true')await scopeToggle.click();
     const scope=page.getByTestId('sf-b2-scope-panel');
-    if(await scope.count()&&await scope.isHidden())return {scope:'N/A-hidden-not-supported'};
+    const scopeStatus=await scope.count()?(await scope.isVisible()?'visible':'N/A-hidden-not-supported'):'N/A';
     const layer=page.getByTestId('sf-layer-schematic');
     await layer.waitFor({state:'visible'});
     if(!(await layer.isChecked()))await layer.check();
-    return {parameterPanel:'open',layerPanel:'sf-b2-layers open',scope:await scope.count()?(await scope.isVisible()?'visible':'hidden'):'N/A'};
+    return {parameterPanel:'open',layerPanel:'sf-b2-layers open',scope:scopeStatus};
   }
+  await ensureWebParameterPanel(page);
   const panel=page.getByTestId('right-control-panel');
-  if(!await panel.count()||!await panel.isVisible()){
-    const rail=page.getByTestId('rail-btn-parameters');
-    if(await rail.count()&&await rail.isVisible()){
-      if(await rail.getAttribute('aria-expanded')!=='true')await rail.click();
-    }else{
-      await openToolsForWeb(page);
-      await page.getByTestId('btn-tools-parameter-panel').click();
-    }
-  }
-  await panel.waitFor({state:'visible'});
   const detail=panel.locator('details').filter({hasText:'更多参数与图层'}).first();
   if(!(await detail.evaluate(el=>el.open)))await detail.locator('summary').click();
   const layer=page.getByRole('checkbox',{name:'交互电路图与节点电势'});
@@ -311,6 +315,7 @@ async function auditCompact(preset){
       row.screenshots.push(await screenshot(page,row,'poe-masked'));
       await overlay.getByRole('button',{name:'揭晓观察（Observe）'}).click();
       await overlay.waitFor({state:'hidden'});
+      if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
     }
     await settle(page);
     const revealed=await snapshotReadouts(page),revealedCanvas=await rawCanvas(page);
