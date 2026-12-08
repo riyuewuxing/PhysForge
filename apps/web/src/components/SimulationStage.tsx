@@ -3016,7 +3016,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const pendulumFrozen=p.meta.id==='mech-shm-resonance'&&b1Drag?.kind==='handle'&&b1Drag.handle.id==='initial-bob-pose'?b1Drag.frozen:undefined;
     const thermalFrozen=p.meta.id==='thermo-cycles-kinetic-md'&&b1Drag?.kind==='handle'&&b1Drag.handle.id==='carnot-t-hot'?b1Drag.frozen:undefined;
     const vp=b1Frozen??generatorFrozen??pendulumFrozen??thermalFrozen??effectiveVp;
-    if (directScalarRoot.current) {
+    // B3's object panel remounts after playback; keep the latest editability
+    // in the ref while it is unmounted so a late pause cannot reuse t=0.
+    if (directScalarRoot.current||p.meta.id==='builder-optics-ray') {
       const source = p as SimulationPluginV2<ParamRecord, unknown>;
       const cur = latestRef.current;
       const layers=readDisplayedLayers();
