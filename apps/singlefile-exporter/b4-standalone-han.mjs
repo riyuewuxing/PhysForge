@@ -15,7 +15,7 @@ const hash = b => createHash('sha256').update(b).digest('hex');
 const read = ext => fs.readFileSync(new URL(STEM + ext, import.meta.url));
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-/** Embed only in the completed B4 HTML, after the existing KaTeX reduction. */
+/** Add the licensed B4 Han face before finalization so the existing lossless WOFF2 packer handles it. */
 export function embedB4StandaloneHan(html) {
   assert.ok(html.includes('singlefile-shell') && html.includes('builder-mechanics-lab') && html.includes('sf-canvas'),
     'Only the generated B4 standalone shell may receive this font');
@@ -61,6 +61,27 @@ export function embedB4StandaloneHan(html) {
     UPSTREAM + '.</span><pre id="pf-b4-standalone-han-ofl">' +
     escape(license.toString('utf8')) + '</pre></template>';
   const result = pieces[0] + style + provenance + notice + '</head>' + pieces[1];
-  assert.ok(Buffer.byteLength(result, 'utf8') < HTML_LIMIT, 'B4 raw standalone HTML must be <2,500,000 bytes');
   return result;
 }
+
+/** Apply the unchanged strict raw-file size gate only after B4 WOFF2 packaging. */
+export function assertB4StandaloneHanHtmlLimit(html) {
+  assert.ok(html.includes('<style id="' + STYLE_ID + '">'), 'B4 standalone Han selector was lost');
+  assert.ok(html.includes('id="pf-b4-katex-woff2-style"'), 'B4 standalone WOFF2 finalizer did not run');
+  assert.ok(html.includes('font-family:\\"' + FAMILY + '\\"'), 'Packed B4 standalone Han face was lost');
+  const font = read('.woff2');
+  const fontSha = hash(font);
+  assert.ok(!html.includes('data:font/woff2;base64,' + font.toString('base64')),
+    'B4 standalone Han remained base64-expanded instead of radix85-packed');
+  assert.ok(html.includes('name="pf-b4-standalone-han-sha256" content="' + fontSha + '"'),
+    'B4 standalone Han font provenance was lost');
+  assert.ok(html.includes('name="pf-b4-standalone-han-ofl-sha256" content="' + OFL_SHA256 + '"'),
+    'B4 standalone Han OFL provenance was lost');
+  const license = read('.OFL.txt').toString('utf8');
+  assert.ok(html.includes('<pre id="pf-b4-standalone-han-ofl">' + escape(license) + '</pre>'),
+    'B4 standalone Han OFL notice bytes were lost');
+  const bytes = Buffer.byteLength(html, 'utf8');
+  assert.ok(bytes < HTML_LIMIT, 'B4 raw standalone HTML must be <2,500,000 bytes (got ' + bytes + ')');
+  return html;
+}
+
