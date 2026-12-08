@@ -1,0 +1,62 @@
+{
+  "session": "20261208-1521",
+  "turn": 1,
+  "scope": "shared secondary surfaces + R19 + B3/W01 regressions",
+  "common": "124348e74b2736cd0447469c83bb3003cadbac04",
+  "product": "43686adac1ea84ecc835bb51e8d55db29da937f4",
+  "cssBlob": "8f4c215238a19a08da5a85c6e29375a391c834f1",
+  "source": "06605cfe8000761ea349964ce853de797b82bbd9",
+  "run": 48011358600,
+  "job": 147289805374,
+  "status": "PASS_SCOPED",
+  "entry": "/PhysForge/assets/index-B9Q1SL3V.js",
+  "evidence": {
+    "id": 16145413005,
+    "sha256": "c423d7a6f3e55a07aa4257c8f3f5ad92d2e470755ee3a06243bf6c7905769b47",
+    "crc": "PASS",
+    "reports": [
+      [
+        "secondary",
+        12,
+        36,
+        "f75a902b60d6627d5132f75465feb2beb4873c2297d3a7662376c3661883c73f"
+      ],
+      [
+        "optics",
+        29,
+        27,
+        "0c878fe9c7025c97d8a6902a5e52c355dced75d87b13152ef0bf82a97af08b42"
+      ],
+      [
+        "wave",
+        19,
+        17,
+        "372e0db24208b06a51ff4f0ff0a0c5f66c1e34074d417027199bfa531885b085"
+      ],
+      [
+        "shell",
+        18,
+        54,
+        "cdfdae1d0b0d33f14268c6b69ddb3c089ff490f7e8c0b2da105feaf2ae7ac876"
+      ]
+    ],
+    "allPngHashesVerified": 134
+  },
+  "dist": {
+    "id": 16144819417,
+    "sha256": "da904916c4977a4c68d7c461c5bc614bc584a1cb4f1c7882efff59afc9015086",
+    "crc": "PASS",
+    "files": 648,
+    "allMemberSha256Verified": true,
+    "manifestSha256": "0fa77b3b3137a57f109c943866b07d9959494c426b01fd34ce94659e9ee33832"
+  },
+  "firstRed": {
+    "run": 48010587255,
+    "artifact": 16144918121,
+    "failedAssertions": 48,
+    "affectedRows": 12,
+    "reason": "old specific selector overrides new min-height",
+    "fix": "43686adac"
+  },
+  "release": "HOLD; formal 176/258 unchanged; previous candidate 256/258 unchanged; S03 excluded; hardware/BYOK untested; remaining visual and matrix work pending"
+}
