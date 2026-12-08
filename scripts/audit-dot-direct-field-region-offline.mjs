@@ -170,7 +170,7 @@ try {
   assert.ok(close(Number(await page.getByTestId(paramId('fieldScale')).inputValue()), 1.9),
     'editing B must preserve the independent rectangular field width');
   const fieldText = await readVisibleParamText('magneticFieldZ');
-  assert.ok(/3\.2\s*T/.test(fieldText),
+  assert.ok(/3\.20?\s*T/.test(fieldText),
     'the native parameter readback must show Bz=3.2 tesla, not merely an unlabelled scalar: ' + fieldText);
 
   const mass = Number(await page.getByTestId(paramId('mass')).inputValue());
