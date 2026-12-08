@@ -647,7 +647,7 @@ async function runTouchPose(host, row, report) {
       pointerDuring, ['pointerdown', 'gotpointercapture', 'pointermove']);
     assert.ok(pointerDuring.some(event => event.type === 'pointermove' &&
       event.pointerId === started.down.pointerId && event.pointerType === 'touch' &&
-      event.buttons > 0 && event.hasPointerCapture === true),
+      event.buttons > 0 && event.hasPointerCaptureAtDocumentCapture === true),
     result.id + ' no trusted touch pointermove was observed while capture was active');
     assert.equal(result.duringDragFrame.t, 0, result.id + ' geometry edit advanced physics time');
     close(result.id + ' direct inverse length', Number(moved.frame.lengthL), row.target.lengthL, 1e-10);
