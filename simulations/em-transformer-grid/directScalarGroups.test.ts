@@ -44,9 +44,13 @@ describe('E08 direct scalar apparatus anchors', () => {
       const visibleKeys = new Set(emTransformerGridPlugin.getParamFields!(p).map(field => field.key));
 
       expect(groups).toHaveLength(8);
+      const secondary3Load = groups.find(group => group.id === 'e08-secondary3-load')!;
+      // The landscape resistor spans x=2.66..2.84 and y=-0.78..-0.48;
+      // portrait's corresponding resistor is in a different authored lane.
+      expect(secondary3Load.position).toEqual(portrait ? { x: -1.18, y: 2.755 } : { x: 2.75, y: -0.63 });
       for (const group of groups) {
         expect(group.requiredLayer).toBe('topology');
-        expect(pointHitsVisiblePrimitive(group.position, marks)).toBe(true);
+        expect(pointHitsVisiblePrimitive(group.position, marks), `${group.id} anchor (${group.position.x}, ${group.position.y}) must hit an authored topology primitive`).toBe(true);
         for (const key of group.keys) expect(visibleKeys.has(key)).toBe(true);
       }
       expect(groups.flatMap(group => group.keys)).not.toContain('baselineParallelUsers');
@@ -76,7 +80,7 @@ describe('E08 direct scalar apparatus anchors', () => {
       expect(groups).toHaveLength(2);
       for (const group of groups) {
         expect(group.requiredLayer).toBe('topology');
-        expect(pointHitsVisiblePrimitive(group.position, marks)).toBe(true);
+        expect(pointHitsVisiblePrimitive(group.position, marks), `${group.id} anchor (${group.position.x}, ${group.position.y}) must hit an authored topology primitive`).toBe(true);
       }
     }
   });

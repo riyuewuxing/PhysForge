@@ -1,4 +1,4 @@
-name: PhysForge Dot Atwood and mechanical control acceptance R13
+name: PhysForge Dot Atwood and physical geometry retest R14
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

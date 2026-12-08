@@ -1,0 +1,3 @@
+# R13 red preserved, exact R14 retest
+
+R13 [48015572385](https://github.com/riyuewuxing/PhysForge/actions/runs/48015572385), web source [16147154139](https://github.com/riyuewuxing/PhysForge/actions/runs/48015572385/artifacts/16147154139), SHA verified: 15/16 scoped assertions. B4, M06, M07, M08, M10 new units pass; standalone compile stopped on inferred no-op return type in M07 and M10. Worker f71dcc4 explicitly types guarded return maps, no masks. E08 real landscape resistor R3 anchor was invalid because it reused the portrait ordinate 2.755 m; actual drawn shape center=(2.75, −0.63) m, repaired in c3e98bc, adds exact per-view assertions. R14 reruns these exact gates and Atwood actual browser/file tension, never weakens the size or scope guard.

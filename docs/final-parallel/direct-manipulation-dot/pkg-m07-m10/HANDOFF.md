@@ -60,10 +60,14 @@ Use the model's current `createWorldMapper(viewport)` for world-to-screen conver
 
 ## Commits / provenance
 
-Four commits are present ahead of base (branch compare: 4 ahead, 0 behind):
+The branch's initial model/test delivery consists of four commits, followed by a focused M07 test correction, the original handoff commit, two compiler-fix commits, and this handoff addendum:
 - M07 plugin: `e43bc98a1b4184d9433b2370f80807f6980d058c`
 - M10 plugin: `bf2b8256757f161c8383f6d53aee06f607ba5e76`
-- M07 focused tests: `ee4b387c632b2be340683fb15e21c146bc8b25f1`
+- M07 focused tests (initial): `ee4b387c632b2be340683fb15e21c146bc8b25f1`
 - M10 focused tests: `047bd46f4623eaffe8359307d8099427052ff100`
+- M07 feasible-oracle correction: `19aafda737e5e0e161782e85ae90d9788020e48c`
+- Original handoff: `96659075a57639da73c8c84bc5ff7a971ae96130`
+
+Follow-up compiler correction: M07 `03348f3e3cabd71945972741dafc6b2df36f6dc8` and M10 `68dfb0d8562a8d618afac6d912703ee6eccc250b` explicitly type all direct-drag callbacks as `Record<string,number>` so empty nonfinite-input no-op patches do not infer optional `undefined` values. This addresses the isolated R13 TS2322 report; the rerun remains with root.
 
 Final branch head should be verified from GitHub after this handoff commit. Formal acceptance, browser visuals, offline exports, physical-device testing, and full L3 were not performed here.
