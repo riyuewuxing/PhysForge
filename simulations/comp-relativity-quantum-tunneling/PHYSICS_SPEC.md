@@ -1,5 +1,11 @@
 # C03 狭义相对论时空图与一维量子波包隧穿（comp-relativity-quantum-tunneling）
 
+## Direct manipulation boundary
+
+The TDSE mode exposes independent initial wave-packet inputs (`waveMomentumK0`, `packetSigma`) and potential topology/width (`potentialShape`, `barrierWidth`) at the initial state. The existing potential-height point handle remains the sole direct graphical editor for `barrierHeightV0`. Its handle is withheld whenever the wavefunction is evolving or its state key no longer matches the selected inputs; the host's initial-frame direct scalar controls remain the only scalar route for those initial-state inputs. The Minkowski diagram exposes `lorentzBeta` on the displayed `ct′` observer axis and retains the event point for `eventX`/`eventCt`. This remains a static analytic comparison, never a simulated clock or flight.
+
+Only the visible `main` layer enables these controls.
+
 ## 1. 狭义相对论时空图（`mode = 'minkowski-relativity'`）
 - 洛伦兹变换：$(x', ct') = \gamma(x - \beta c t,\ c t - \beta x)$，严格校验固有时空间隔不变量 $\Delta s^2 = (ct)^2 - x^2$ 跨参考系相对误差 $< 10^{-10}$。
 - 同屏可视化光锥 $|x|=ct$、类时/类空不变双曲线、同时线倾斜与双生子佯谬世界线固有时对比。
