@@ -566,7 +566,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const rail1:ControlHandle={
       id:'rail-width-rod1',label:`L₁=${params.railWidth.toFixed(1)} m`,
       position:g.rod1.end,origin:{x:g.x1,y:0},handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
-      onDrag:wp=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth:value};}
+      onDrag:(wp):Record<string,number>=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth:value};}
     };
     handles.push(rail1);
     if(params.rodMode==='double'){
@@ -574,7 +574,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       handles.push({
         id:'rail-width-rod2',label:`L₂=${width2.toFixed(1)} m`,
         position:g.rod2.end,origin:{x:g.x2,y:0},handleKind:'radius',showWhenIdle:false,requiredLayer:'rods',
-        onDrag:wp=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth2:value};}
+        onDrag:(wp):Record<string,number>=>{const value=snapDirectInput(2*Math.abs(wp.y),.5,2,.1);return value===undefined?{}:{railWidth2:value};}
       });
     }
     // The existing green force arrow has a 24 px/N scale and is capped at 120 px.
@@ -594,7 +594,7 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
           id:'external-force-rod1',label:`F外=${params.externalForce.toFixed(1)} N`,
           position:{x:origin.x+rendered/pxPerWorld,y:origin.y},origin,handleKind:'vector',
           showWhenIdle:false,requiredLayer:'forceVectors',color:'#4ade80',
-          onDrag:wp=>{
+          onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
             const value=snapDirectInput((wp.x-origin.x)*pxPerWorld/(24*compact),0,5,.5);
             return value===undefined?{}:{externalForce:value};
