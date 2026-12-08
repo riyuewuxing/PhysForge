@@ -1,0 +1,3 @@
+# R103 file-origin induction input candidate
+
+Only the standalone host explicitly opts in the existing rod geometry handle for single-rod horizontal classroom capacitor or battery modes, with no external force, friction or tilt. It uses the existing `rods` visibility and initial t=0/gating, native pointer/cancel cleanup, engine mapper and reset pipeline. Other induction modes retain prior no-gesture touch behavior. No engine equations, presets, web CSS or other shared UI touched. This is a product candidate, not a browser result. Closed R99 battery file inspector evidence is unchanged in scope. Pending exact native file tests for both scoped presets plus layer and time gate checks.
