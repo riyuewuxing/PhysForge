@@ -184,3 +184,62 @@ describe('F01 geometry, equilibrium and exact boundary cases',()=>{
     }
   });
 });
+
+
+describe('T01 inverted mercury stock schema and physical regression',()=>{
+  it('resolves the named stock within its declared area range and independently predicts the overflow state',()=>{
+    const authored=thermoGasPresets.find(p=>p.id==='mercury-tube-inverted-spill');
+    if(!authored)throw new Error('Missing mercury-tube-inverted-spill stock preset');
+    expect(authored.params.pistonAreaCm2).toBe(20);
+    const areaField=thermoPistonGasLawsPlugin.paramSchema.find(field=>field.key==='pistonAreaCm2');
+    expect(areaField).toMatchObject({kind:'number',min:20,max:100,step:10,defaultValue:50});
+    const params=resolvePluginParams(thermoPistonGasLawsPlugin.paramSchema,authored.params);
+    expect(params.mode).toBe('mercury-tube-tilt');
+    expect(params.tubeTiltDeg).toBe(-60);
+    expect(params.tubeLengthCm).toBe(62);
+    expect(params.mercuryCm).toBe(22);
+    expect(params.targetTempK).toBe(300);
+    expect(params.pistonAreaCm2).toBe(20);
+
+    // Independent finite-tube geometry and equilibrium root, separate from
+    // solveMercuryTiltState: the full pre-spill air column exceeds the tube,
+    // then (L-h)(1+h sin(theta)/76)=l0 after liquid escapes.
+    const L=62,h0=22,theta=-60,T=300,areaM2=20e-4;
+    const l0=Math.min(30,L-h0-2),sin=Math.sin(theta*Math.PI/180);
+    const ratio=(h:number)=>1+h*sin/76;
+    const preSpillAir=l0/ratio(h0);
+    expect(preSpillAir+h0).toBeGreaterThan(L);
+    const f=(h:number)=>(L-h)*ratio(h)-l0;
+    expect(f(0)).toBeGreaterThan(0);
+    expect(f(h0)).toBeLessThan(0);
+    let lo=0,hi=h0;
+    for(let i=0;i<100;i++){
+      const mid=(lo+hi)/2;
+      if(f(mid)>0)lo=mid;else hi=mid;
+    }
+    const expectedMerc=(lo+hi)/2,expectedAir=L-expectedMerc,expectedSpill=h0-expectedMerc;
+    const expectedPressure=P_ATM*ratio(expectedMerc);
+    const expectedVolumeM3=expectedAir*.01*areaM2;
+    const expectedMoles=P_ATM*l0*.01*areaM2/(R_GAS*T);
+    const state=createInitialState(params);
+
+    expect(state.t).toBe(0);
+    expect(state.process).toBe('mercury-tube-tilt');
+    expect(state.mode).toBe('floating');
+    expect(state.overflowed).toBe(true);
+    expect(state.pressurePa).toBeCloseTo(expectedPressure,7);
+    expect(state.mercuryColumnCm).toBeCloseTo(expectedMerc,10);
+    expect(state.airColumnCm).toBeCloseTo(expectedAir,10);
+    expect(state.spilledMercuryCm).toBeCloseTo(expectedSpill,10);
+    expect(state.mercuryColumnCm+state.airColumnCm).toBeCloseTo(L,10);
+    expect(state.volumeM3).toBeCloseTo(expectedVolumeM3,12);
+    expect(state.molesN).toBeCloseTo(expectedMoles,12);
+    expect(state.initialMolesN).toBeCloseTo(expectedMoles,12);
+    expect(state.pressurePa*state.airColumnCm).toBeCloseTo(P_ATM*l0,7);
+    expect(state.pressurePa*state.volumeM3).toBeCloseTo(state.molesN*R_GAS*T,10);
+    expect(state.events).toEqual([]);
+    expect(state.pvHistory).toHaveLength(1);
+    expect(state.pvHistory[0]!.vL).toBeCloseTo(expectedVolumeM3*1000,10);
+    expect(state.pvHistory[0]!.pKPa).toBeCloseTo(expectedPressure/1000,10);
+  });
+});
