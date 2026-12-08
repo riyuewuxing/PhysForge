@@ -73,7 +73,7 @@ mech-vertical-circular	smooth-dome-derail	trackMode,mass,radius,vLaunch,startAng
 mech-vertical-circular	inner-loop-subcritical	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-vertical-circular	light-rod-full-loop	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-vertical-circular	inner-loop-critical	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-mech-vertical-circular	outer-launch-release	trackMode,mass,radius,vLaunch,startAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-vertical-circular	outer-launch-release	trackMode,mass,radius,vLaunch,startAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48169898206	Actual native classroom dome radius 1.6→1.8m, exact one-sided contact loss and constant-gravity single step, true reset on Web and disconnected file.
 mech-vertical-circular	inner-loop-side-turn	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	turntable-friction-flip	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	turntable-breakout	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
