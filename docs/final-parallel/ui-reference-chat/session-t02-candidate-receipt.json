@@ -1,0 +1,160 @@
+{
+  "product": "219f925f7a33f9b7e9ad66fa907d18dc08be5dbd",
+  "source": "5a74aaef0f70cecfb4b25f2273a54febc7d3d9f7",
+  "entry": "/PhysForge/assets/index-PS98SXb-.js",
+  "run": 48016383729,
+  "job": 147306335253,
+  "status": "success",
+  "scope": "UI candidate; not formal admission or all-preset visual signoff",
+  "artifacts": {
+    "evidence": {
+      "id": 16148082225,
+      "sha256": "63489a9f3887571e2fd68d9a308bd15fcea5c45033d1e058f12100daf7f422e3",
+      "verifiedPng": 349,
+      "verifiedOriginalReferences": 4
+    },
+    "dist": {
+      "id": 16148931019,
+      "sha256": "eeb23fd8ee51db3842f33d73d9695770f7223f812fdd9cacb71036814c51286d",
+      "verifiedFiles": 648
+    }
+  },
+  "gates": {
+    "inspectorAnnotation": 26,
+    "matrixPilotStates": 32,
+    "secondary": 12,
+    "optics": 29,
+    "wave": 19,
+    "R19Focused": 18,
+    "drawer": 30,
+    "flagshipActualCaptures": 4
+  },
+  "reports": {
+    "inspector": "3d6f4cd364c4701f0698a0cc79dc43fed338de978a6a9e362f39f5f4c0e152ed",
+    "pilot": "b1487bad570f9dfa329e53ce0fd74a22fa666f777949bd3e11cc50a4fe2ba8aa",
+    "secondary": "0a6ee7a4bc0435f2285eec3d9a4944633d301572500695506ce9fe14e7f9f81b",
+    "optics": "34fa1135e9a69dfd8221037952fee64abf5fa829e6970743c9d6280a30f58297",
+    "wave": "509783a44954e25fe096c989ecab650911579f6867f17a90d721b1ba3fe2cee9",
+    "R19": "0595e2bea1e2b099d7a191613352f5295e73a24e3a2920c8764a8dbfb430c048",
+    "gold": "9150d520883c36fe7b3422ad6ee0c5811c2f9c94f3dc7c2dd847184ebdece755",
+    "drawers": "9a6fa5a98d82420a35bc78c8dc8721ddd44f8235cacd1a7bb86661fb1dd99247"
+  },
+  "actual": {
+    "B3FormulaHeight1024": [
+      188.96875,
+      171.859375
+    ],
+    "B3FormulaHeight3840": [
+      570.28125,
+      616.53125
+    ],
+    "annotationClearAfter": [
+      44,
+      57.484375,
+      142.5
+    ],
+    "touchToggleAfter": 44,
+    "B3CleanPatchOriginal": [
+      [
+        60,
+        63,
+        72
+      ],
+      [
+        48,
+        51,
+        58
+      ],
+      [
+        51,
+        58,
+        65
+      ],
+      [
+        48,
+        51,
+        58
+      ],
+      [
+        47,
+        50,
+        58
+      ],
+      [
+        45,
+        48,
+        54
+      ]
+    ],
+    "B3CleanPatchBefore": [
+      [
+        69,
+        72,
+        79
+      ],
+      [
+        65,
+        67,
+        75
+      ],
+      [
+        66,
+        69,
+        76
+      ],
+      [
+        62,
+        65,
+        72
+      ],
+      [
+        61,
+        64,
+        71
+      ],
+      [
+        59,
+        61,
+        68
+      ]
+    ],
+    "B3CleanPatchAfter": [
+      [
+        58,
+        62,
+        69
+      ],
+      [
+        54,
+        57,
+        65
+      ],
+      [
+        55,
+        59,
+        66
+      ],
+      [
+        51,
+        55,
+        62
+      ],
+      [
+        50,
+        54,
+        61
+      ],
+      [
+        47,
+        50,
+        57
+      ]
+    ]
+  },
+  "remaining": [
+    "All 256 formula layout gate rerun; U3 model fit, all preset matrix",
+    "Library annotation tools remain undersized at 4K; separate probe",
+    "Inspector still scrolls and 4K formula card increased height due scale; not pixel-identical",
+    "No full admission, production deployment, hardware GPU/BYOK or excluded S03"
+  ]
+}
