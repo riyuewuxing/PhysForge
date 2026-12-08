@@ -1,4 +1,4 @@
-name: PhysForge Dot T01 actual inverted tube active stock only (R191)
+name: PhysForge Dot T01 actual inverted tube active stock only (R199)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,6 +72,9 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Test resolved T01 classroom stock and independent physics
+        run: |
+          pnpm exec vitest run simulations/thermo-piston-gas-laws/engine.test.ts
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck

@@ -35,7 +35,7 @@ export const thermoGasPresets: readonly PresetSpec<ThermoGasParams>[] = [
       molesN: 0.25,
       targetTempK: 300,
       heatingRateKPerS: 40,
-      pistonAreaCm2: 10,
+      pistonAreaCm2: 20,
       pistonMassKg: 5,
       pinVolumeL: 5.0,
       tubeTiltDeg: -60,
