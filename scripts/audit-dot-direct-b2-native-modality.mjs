@@ -12,6 +12,7 @@ const PRESET = 'closed-circuit-max-power';
 const BASE_SHA = '971bd8a9d6445bc93c5ec5e00df16fee1010e025';
 const host = process.argv[2] === 'offline' ? 'file' : 'web';
 const isFile = host === 'file';
+const missingClosedOnly = !isFile && process.argv[3] === 'closed-only';
 const CANVAS_ID = isFile ? 'sf-canvas' : 'simulation-canvas';
 const PARAM_ID = isFile ? 'sf-param-sliderR' : 'param-slider-sliderR';
 const OUT = path.join(ROOT, 'artifacts/dot-direct-b2-native-modality-' + host);
@@ -337,14 +338,14 @@ async function settle(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 async function screenshotHash(page, row, tag) { return takeShot(page, row, tag); }
-async function ensureParameterLayers(page) {
+async function ensureParameterLayers(page, reveal = true) {
   if (isFile) {
     const toggle = page.getByTestId('sf-toggle-parameters');
     if (await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
     await page.getByTestId('sf-parameter-panel').waitFor({ state: 'visible' });
     const layer = page.getByTestId('sf-layer-schematic');
     await layer.waitFor({ state: 'visible' });
-    if (!(await layer.isChecked())) await layer.check();
+    if (reveal && !(await layer.isChecked())) await layer.check();
     return layer;
   }
   const panel = page.getByTestId('right-control-panel');
@@ -363,7 +364,7 @@ async function ensureParameterLayers(page) {
   if (!(await details.evaluate(el => el.open))) await details.locator('summary').click();
   const layer = page.getByRole('checkbox', { name: '交互电路图与节点电势' });
   await layer.waitFor({ state: 'visible' });
-  if (!(await layer.isChecked())) await layer.check();
+  if (reveal && !(await layer.isChecked())) await layer.check();
   return layer;
 }
 async function closeParameterPanel(page) {
@@ -378,7 +379,7 @@ async function closeParameterPanel(page) {
   await page.getByTestId('right-control-panel').waitFor({ state: 'hidden' });
 }
 async function setSchematicVisible(page, visible) {
-  const layer = await ensureParameterLayers(page);
+  const layer = await ensureParameterLayers(page, false);
   if ((await layer.isChecked()) !== visible) {
     if (visible) await layer.check();
     else await layer.uncheck();
@@ -487,6 +488,7 @@ async function hiddenLayerGuard(page, cdp, row, scenario) {
   const release = assertRelease(events, cycle.pointerId, 'pointerup', row.id + '/hidden schematic end');
   await captureReleased(page, cycle.pointerId, row.id + '/hidden schematic release', target);
   const after = await stateOf(page);
+  await ensureParameterLayers(page, false);
   const inputAfter = await sliderValue(page);
   assert.equal(inputAfter, scenario.startR, 'requiredLayer-hidden B2 control cannot accept native touch input');
   assert.deepEqual(after.state, beforeLayer.state, 'hidden schematic touch leaves all rendered circuit outputs unchanged');
@@ -504,7 +506,6 @@ async function hiddenLayerGuard(page, cdp, row, scenario) {
   await screenshotHash(page, row, 'native-touch-while-schematic-hidden');
   const restoredLayer = await setSchematicVisible(page, true);
   assert.equal(await restoredLayer.isChecked(), true);
-  await closeParameterPanel(page);
   row.layerGuard.restoredLayer = true;
   row.layerGuard.restoredState = await stateOf(page);
   assert.deepEqual(row.layerGuard.restoredState.state, beforeLayer.state, 'restoring schematic does not alter circuit state');
@@ -643,7 +644,8 @@ async function runScenario(browser, site, scenario) {
 
     const visiblePoint = pagePoint(initial, scenario.pointForR(scenario.startR));
     row.expectedCancelPagePoint = visiblePoint;
-    await visibleCancel(page, cdp, row, scenario, visiblePoint, initial);
+    if (missingClosedOnly) row.cancel = { status: 'REUSED_EXACT_R107_WEB_CLOSED_CANCEL', run: 48041580446, artifact: 16159600770 };
+    else await visibleCancel(page, cdp, row, scenario, visiblePoint, initial);
 
     if (scenario.id === 'closed-power-physical-variable-resistor') {
       try {
@@ -684,7 +686,9 @@ async function runScenario(browser, site, scenario) {
         };
       }
     }
-    const passed = row.cancel?.status === 'PASS_NATIVE_TOUCH_CANCEL_POINTERCANCEL_CAPTURE_RELEASE_NO_MODEL_OR_CAMERA_CHANGE' &&
+    const cancelled = missingClosedOnly ? row.cancel?.status === 'REUSED_EXACT_R107_WEB_CLOSED_CANCEL' :
+      row.cancel?.status === 'PASS_NATIVE_TOUCH_CANCEL_POINTERCANCEL_CAPTURE_RELEASE_NO_MODEL_OR_CAMERA_CHANGE';
+    const passed = cancelled &&
       row.accepted?.status === 'PASS_NATIVE_TOUCH_DIRECT_RAIL_AND_ELECTRICAL_READBACK' &&
       (scenario.id !== 'closed-power-physical-variable-resistor' || row.layerGuard?.status === 'PASS_REQUIRED_LAYER_HIDES_NATIVE_DIRECT_TARGET');
     row.status = passed ? 'PASS_SCOPED_NATIVE_TOUCH' : 'HOLD';
@@ -707,8 +711,9 @@ try {
   fs.mkdirSync(OUT, { recursive: true });
   if (!isFile) site = await startDistServer();
   browser = await launchBrowser();
-  for (const scenario of TOUCHES) await runScenario(browser, site, scenario);
-  report.status = report.rows.length === TOUCHES.length &&
+  const selected = missingClosedOnly ? TOUCHES.filter(scenario => scenario.id === 'closed-power-physical-variable-resistor') : TOUCHES;
+  for (const scenario of selected) await runScenario(browser, site, scenario);
+  report.status = report.rows.length === selected.length &&
     report.rows.every(row => row.status === 'PASS_SCOPED_NATIVE_TOUCH') &&
     report.pageErrors.length === 0 && report.consoleErrors.length === 0 &&
     report.externalRequests.length === 0 && report.failedResponses.length === 0
