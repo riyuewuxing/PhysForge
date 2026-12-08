@@ -1,4 +1,4 @@
-name: PhysForge Dot M02 actual fixed classroom rod (R366B)
+name: PhysForge Dot M02 actual fixed classroom rod (R367)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

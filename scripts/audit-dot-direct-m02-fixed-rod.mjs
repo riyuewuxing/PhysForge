@@ -25,7 +25,7 @@ const PINS=[
   ['simulations/mech-dynamic-equilibrium/plugin.ts','87f1a31ff8b45b9187bf3bf74c08fbce2ae53f9e'],
   ['simulations/mech-dynamic-equilibrium/presets.ts','05a9a0d399732fc47b7b915aee114b8ca2be4c40'],
   ['simulations/mech-dynamic-equilibrium/engine.ts','1920d32059de8bbe4dbce4937f3d4d0d81aed3a2'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx','db285747697520d3d21ec90b6667101d9b6640c1'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx','7c2d8e9e69e54054f3a95994920d801c05187f3f'],
   ['apps/singlefile-exporter/export.mjs','95ebdc93b3b0e132f4d81fb29feed30c2842331a'],
   ['apps/web/src/App.tsx','474fb402dd40d8d87cb23c1f59dbfb0173e62480'],
   ['apps/web/src/components/RightControlPanel.tsx','efac3d0d7d139e90e03513148dd24e8ec9439a62'],
