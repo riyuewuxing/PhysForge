@@ -1,4 +1,4 @@
-name: PhysForge Dot four passive E02 capacitor presets (R123 exact both)
+name: PhysForge Dot four passive E02 capacitor presets (R128 web plus one missing file reference)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -84,7 +84,7 @@ jobs:
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset open-switch-distance-invariant --out artifacts/direct-offline-html/e02-capacitor-only.html
           (cd artifacts/direct-offline-html; sha256sum e02-capacitor-only.html > SHA256SUMS)
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-capacitor-stock-delta.mjs --offline-html=artifacts/direct-offline-html/e02-capacitor-only.html
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-capacitor-stock-delta.mjs --offline-html=artifacts/direct-offline-html/e02-capacitor-only.html --file-rows=top-plate-grounded-potential
       - uses: actions/upload-artifact@v4
         if: always()
         with:
