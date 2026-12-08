@@ -1,4 +1,4 @@
-name: PhysForge Dot E05 ideal Faraday-disk native radius (R417)
+name: PhysForge Dot native classroom Faraday disk radius (R451)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -74,8 +74,8 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 9b0a6ba349bfae3189a00fd85a12ae50b31bb763
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = a57f7e5b3e1762ed8d66df25ca39276a01783fa3
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 5c394eba7c545072546f1e785e127a362c3ceee6
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = aa86241dcc7a2c46fa2d3a5ee7c6dfc217e6bb81
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -98,24 +98,23 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Exact low-voltage classroom disk radius and independent flux
+      - name: True native ideal classroom rotating-disk radius only
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node --check scripts/audit-dot-direct-e05-faraday-disk-radius.mjs
+          node --check scripts/audit-dot-direct-e05-faraday-disk-radius-r444.mjs
           mkdir -p artifacts/direct-offline-html
-          PF_E05_FARADAY_DISK_OFFLINE_HTML="$PWD/artifacts/direct-offline-html/e05-faraday-disk.html"
+          export PF_E05_FARADAY_DISK_OFFLINE_HTML="$PWD/artifacts/direct-offline-html/e05-faraday-copper-disk.html"
           node apps/singlefile-exporter/export.mjs --model em-wireframe-rotation --preset faraday-copper-disk --out "$PF_E05_FARADAY_DISK_OFFLINE_HTML"
-          export PF_E05_FARADAY_DISK_OFFLINE_HTML
-          node scripts/audit-dot-direct-e05-faraday-disk-radius.mjs both
+          timeout 180 node scripts/audit-dot-direct-e05-faraday-disk-radius-r444.mjs both
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-e05-faraday-disk-radius
           path: |
             artifacts/premerge/
+            artifacts/dot-direct-e05-faraday-disk/
             artifacts/dot-direct-e05-faraday-disk-web/
             artifacts/dot-direct-e05-faraday-disk-offline/
-            artifacts/dot-direct-e05-faraday-disk/
             artifacts/direct-offline-html/
           if-no-files-found: error
           retention-days: 14
