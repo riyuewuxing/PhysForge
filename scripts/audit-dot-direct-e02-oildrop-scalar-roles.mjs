@@ -37,7 +37,7 @@ const ARGS=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')
   const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];
 }));
 if(ARGS.help==='true'){
-  console.log('Required --offline-html=/absolute/path/e02.html; optional --web-origin=http://127.0.0.1:4173, --out=... . Existing public build only; one safe stock, all three model-local oil-drop scalar roles.');
+  console.log('Required --offline-html=/absolute/path/e02.html; optional --web-origin=http://127.0.0.1:4173, --out=..., --retry-mass-drag-only=true. Existing public build only; retry flag skips the already-passed charge edit and uses exact stock n=2.');
   process.exit(0);
 }
 if(!ARGS['offline-html'])throw new Error('Missing --offline-html; disconnected file-origin verification is mandatory.');
@@ -56,6 +56,8 @@ const EDITS=[
   {key:'dropMassScale',value:1.2,min:'0.5',max:'2.5',step:'0.1',label:'油滴质量比 m/m₀',unit:''},
   {key:'stokesDrag',value:5,min:'0',max:'12',step:'1',label:'线性阻尼率 β',unit:'s⁻¹'}
 ];
+const RETRY_MASS_DRAG_ONLY=ARGS['retry-mass-drag-only']==='true';
+const ACTIVE_EDITS=RETRY_MASS_DRAG_ONLY?EDITS.filter(e=>e.key==='dropMassScale'||e.key==='stokesDrag'):EDITS;
 const SOURCE_FILES=[
  'simulations/em-capacitor-millikan/PHYSICS_SPEC.md',
  'simulations/em-capacitor-millikan/engine.ts',
@@ -68,7 +70,7 @@ const SOURCE_FILES=[
 ];
 const report={
  schema:'physforge.dot-direct.e02-oildrop-scalar-roles.v1',
- mission:'One ideal textbook Millikan-balance preset, actual local n/m/β controls plus one measured single-step against the exact linear-drag classroom ODE.',
+ mission:RETRY_MASS_DRAG_ONLY?'Retry only oil-drop mass-scale and damping controls, retaining exact stock n=2; one measured single-step checks the exact linear-drag classroom ODE.':'One ideal textbook Millikan-balance preset, actual local n/m/β controls plus one measured single-step against the exact linear-drag classroom ODE.',
  model:MODEL,preset:PRESET,
  safetyBoundary:[
   'This is an ideal educational model, not a real oil drop, vacuum chamber, high-voltage apparatus or laboratory procedure.',
@@ -76,15 +78,15 @@ const report={
   'The model intentionally omits buoyancy, Brownian motion, radius/viscosity inversion, apparatus response and a complete measurement history.'
  ],
  scope:[
-  'At t=0, use the actual visible oilDrop-bound local scalar group to edit n=2→3, massScale=1→1.2 and β=6→5; verify exact UI schema labels/units/ranges/steps, parameter sync, and initial-only physics readback after every edit.',
-  'After all three edits, activate the real authored Single Step control once; independently recompute capacitor field, integer charge, calibrated teaching mass, signed forces, effective linear drag, acceleration, terminal-speed prediction, height and velocity from the closed-form ODE at the actually observed t.'
+  RETRY_MASS_DRAG_ONLY?'Retry only massScale=1→1.2 and β=6→5 through the actual oilDrop-bound local scalar group; charge edit is NOT_RUN and the authored stock n=2 is retained. Confirm native input persistence, derived mass readback, and t=0 invariants.':'At t=0, use the actual visible oilDrop-bound local scalar group to edit n=2→3, massScale=1→1.2 and β=6→5; verify exact UI schema labels/units/ranges/steps, parameter sync, and initial-only physics readback after every edit.',
+  RETRY_MASS_DRAG_ONLY?'Activate the real authored Single Step control once at stock n=2; independently recompute capacitor field, charge, calibrated mass, signed forces, effective linear drag, acceleration, terminal-speed prediction, height and velocity from the closed-form ODE at the actually observed t.':'After all three edits, activate the real authored Single Step control once; independently recompute capacitor field, integer charge, calibrated teaching mass, signed forces, effective linear drag, acceleration, terminal-speed prediction, height and velocity from the closed-form ODE at the actually observed t.'
  ],
  exclusions:[
   'No alternate presets or D-mode switch/topology; no electrode/camera edits, second gesture, presentation matrix or full-model/A–G acceptance.',
   'No actual fluid, laboratory apparatus, device, high-voltage operational setting, physical touchscreen, other browser engine, hardware, or real-world charge/mass claim.',
   'No build, workflow/Actions invocation or product edit; S03 is excluded.'
  ],
- fixture:{stock:STOCK,edits:EDITS,simulationAction:'one actual authored Single Step (4×FIXED_DT); solve at measured render time, not assumed time'},
+ fixture:{stock:STOCK,edits:ACTIVE_EDITS,chargeEdit:RETRY_MASS_DRAG_ONLY?{status:'NOT_RUN',reason:'Retry-only mode preserves authored stock n=2; no charge edit is repeated.'}:{status:'IN_SCOPE',from:2,to:3},simulationAction:'one actual authored Single Step (4×FIXED_DT); solve at measured render time, not assumed time'},
  provenance:{pinnedProductBase:PINNED_PRODUCT,head:null,productBuildSha:process.env.PHYSFORGE_BUILD_SHA||null,productSourceSha:process.env.PHYSFORGE_PRODUCT_SHA||null,githubSha:process.env.GITHUB_SHA||null,sourceBlobs:{},standalone:{path:HTML,bytes:fs.statSync(HTML).size,sha256:null},webOrigin:ARGS['web-origin']||'existing public Web dist via visual-audit.mjs'},
  environments:{},crossHost:{},status:'HOLD',completedAt:null
 };
@@ -222,19 +224,35 @@ async function scalarEdit(page,host,edit,p){
   const form=input.locator('xpath=ancestor::form[1]');must(await form.count()===1,'local scalar form missing',{key:edit.key});
   await form.locator('button[type="submit"]').click();
   const id=host==='file'?'sf-canvas':'simulation-canvas';
-  await page.waitForFunction(({id,key,value})=>{
-    const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.getAttribute('data-capacitor-rendered')||'null');
-    return s&&s.t===0&&s[key]===value;
-  },{id,key:edit.key,value:edit.value},{timeout:12000});
+  const p2={...p,[edit.key]:edit.value};
+  const o=physicalOracle(p2,0);o.t=0;
+  const nativeInputId=(host==='file'?'sf-param-':'param-slider-')+edit.key;
+  await page.waitForFunction(({id,nativeInputId,key,value,expectedMassKg})=>{
+    const canvas=document.querySelector('[data-testid="'+id+'"]');
+    let s;try{s=JSON.parse(canvas?.getAttribute('data-capacitor-rendered')||'null');}catch{return false;}
+    const input=document.querySelector('[data-testid="'+nativeInputId+'"]');
+    // The authored source parameters massScale and β are not serialized in the
+    // model's canvas dataset. Confirm the actual parameter panel's controlled
+    // native input; for mass also require derived mass, while β's physical
+    // effect is disambiguated by the following real transient step.
+    if(!input||Number(input.value)!==value||!s||s.t!==0||s.oilDropEnabled!==true)return false;
+    if(key==='dropChargeSteps')return s.dropChargeSteps===value;
+    if(key==='dropMassScale')return Number.isFinite(s.dropMassKg)&&Math.abs(s.dropMassKg-expectedMassKg)<=1e-24;
+    return Number.isFinite(s.dropMassKg);
+  },{id,nativeInputId,key:edit.key,value:edit.value,expectedMassKg:o.dropMassKg},{timeout:12000});
   const after=await snap(page,host);
   assertSameExcept(before.state,after.state,edit.key,'direct local '+edit.key);
   await sameCamera(before.camera,after.camera,'direct local '+edit.key);
-  const p2={...p,[edit.key]:edit.value};
-  const o=physicalOracle(p2,0);o.t=0;
   checkFrame(after.state,o,'t=0 after '+edit.key);
-  close('visible parameter panel synchronization '+edit.key,await actualInput(page,host,edit.key),edit.value,1e-12);
+  const parameterReadback=await actualInput(page,host,edit.key);
+  close('visible native parameter panel synchronization '+edit.key,parameterReadback,edit.value,1e-12);
+  const physicalWitness=edit.key==='dropChargeSteps'
+    ?{kind:'serialized integer charge readback',dropChargeSteps:after.state.dropChargeSteps,dropChargeC:after.state.dropChargeC}
+    :edit.key==='dropMassScale'
+      ?{kind:'native parameter input plus derived mass',nativeInput:parameterReadback,dropMassKg:after.state.dropMassKg,expectedMassKg:o.dropMassKg}
+      :{kind:'native parameter input; β itself is intentionally absent from canvas source-param payload. At stock n=2, t=0 drag force is exactly zero; the following real step independently distinguishes damping in the ODE.',nativeInput:parameterReadback,zeroTimeDragForceN:after.state.dropDragForceN};
   return{status:'PASS',key:edit.key,value:edit.value,group:'millikan-drop-properties',inputSchema:attrs,
-    buttonRect:triggerBox,canvasRect:canvasBox,before:before.state,after:after.state,oracle:o,
+    buttonRect:triggerBox,canvasRect:canvasBox,before:before.state,after:after.state,oracle:o,physicalWitness,
     cameraBefore:before.camera,cameraAfter:after.camera,screenshot:await image(page,host,edit.key+'-local-input')};
 }
 async function visibleDropReadouts(page,host,state,oracle){
@@ -290,14 +308,14 @@ async function auditHost(browser,host,url,allowedOrigin){
     const initialOracle=physicalOracle(STOCK,0);initialOracle.t=0;checkFrame(initial.state,initialOracle,host+' stock');
     result.stock={params:STOCK,selectionDiagnostics:selection,readback:initial.state,oracle:initialOracle,screenshot:await image(page,host,'stock')};
     let p={...STOCK};
-    for(const edit of EDITS){
+    for(const edit of ACTIVE_EDITS){
       try{const proof=await scalarEdit(page,host,edit,p);result.edits.push(proof);p={...p,[edit.key]:edit.value};}
       catch(e){result.edits.push({status:'HOLD',key:edit.key,error:String(e.stack||e)});
         const current=await snap(page,host).catch(()=>null);
         if(current?.state)for(const editKey of ['dropChargeSteps','dropMassScale','stokesDrag'])if(editKey in current.state)p[editKey]=current.state[editKey];
       }
     }
-    const allInputsApplied=EDITS.every(e=>result.edits.some(x=>x.key===e.key&&x.status==='PASS'));
+    const allInputsApplied=ACTIVE_EDITS.every(e=>result.edits.some(x=>x.key===e.key&&x.status==='PASS'));
     if(allInputsApplied){
       const beforeStep=await snap(page,host);
       must(beforeStep.state.t===0,'single-step baseline no longer starts at t=0',{t:beforeStep.state.t});
