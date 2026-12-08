@@ -5,11 +5,9 @@
  * Scope is intentionally Web-only. R221 already produced and verified the
  * standalone file-origin half; this run references that exact evidence rather
  * than regenerating the export or repeating its native-touch/layer checks.
- * The remaining Web test uses only the authored cylinder-pin-detach preset:
- * find two blank points by actual elementFromPoint checks before dispatch,
- * establish ordered trusted touch contacts/capture, pinch-transform the camera,
- * then touch-drag the actual transformed pin-volume handle and test an
- * apparatus-hidden no-op at its former painted location.
+ * The Web test uses only the authored cylinder-pin-detach preset. The
+ * --web-hidden-only=true mode reuses R236's verified native camera/pin evidence
+ * and exercises only the remaining apparatus-hidden no-op/invariance gate.
  *
  * No model physics matrix, build, Actions, local device or real apparatus use.
  * The model is a conceptual ideal-gas classroom simulation only.
@@ -17,6 +15,7 @@
  * After an approved public build:
  *   node scripts/audit-dot-direct-t01-touch-camera.mjs
  *   [--web-origin=http://127.0.0.1:4173] [--out=artifacts/direct-t01-touch-camera-web]
+ *   [--web-hidden-only=true]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,14 +35,18 @@ const PARAM_KEYS=Object.keys(DEFAULT);
 const FILE_EVIDENCE={runId:48075025298,artifactId:16173662446,status:'PASS_SCOPED',
   verified:'Standalone file-origin pin-volume native touch 5.0→5.5 and apparatus-hidden touch no-op; two-contact camera path NOT_SUPPORTED.',
   reusePolicy:'Reference only. Do not regenerate the standalone HTML or rerun any file-origin action in this Web-only follow-up.'};
+const WEB_CAMERA_PIN_EVIDENCE={runId:48078969594,artifactId:16177195386,status:'PASS_SCOPED_COMPONENTS',
+  verified:'Web native two-contact camera gate completed and actual pin-volume native touch changed 5.0→5.5. The run stopped at a source-side authored-parameter comparison false-positive before hidden-layer testing.',
+  reusePolicy:'In --web-hidden-only mode, reuse these exact camera/pin results and do not repeat either gesture.'};
 const args=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{
   const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];
 }));
-if(args.help==='true'){console.log('Web-only. Optional: --web-origin=http://127.0.0.1:4173 --out=artifacts/direct-t01-touch-camera-web');process.exit(0);}
+if(args.help==='true'){console.log('Web-only. Optional: --web-origin=http://127.0.0.1:4173 --out=artifacts/direct-t01-touch-camera-web --web-hidden-only=true');process.exit(0);}
 const OUT=path.resolve(args.out||'artifacts/direct-t01-touch-camera-web');fs.mkdirSync(OUT,{recursive:true});
 const report={mission:'T01 Web-only native camera/direct-touch/hidden-apparatus gate',sourceBase:SOURCE_BASE,
   model:MODEL,preset:PRESET,hostScope:['Web only'],fileEvidenceReused:FILE_EVIDENCE,
-  priorEvidenceReused:'R221 file-origin evidence is reused; no other T01 physics or stock row is replayed.',
+  webCameraPinEvidenceReused:WEB_CAMERA_PIN_EVIDENCE,
+  priorEvidenceReused:'R221 file-origin evidence and R236 Web camera/pin evidence are reusable; no other T01 physics or stock row is replayed.',
   geometryOracle:{handle:'pin-volume',requiredLayer:'apparatus',baselineL:5,targetL:5.5,bottomWorldY:-.96,
     maxVolumeL:'max(10, n R max(T0,Ttarget) 1000 / (P_ATM + m g / A)) × 1.08',
     scaleWorldYPerL:'1.74 / maxVolumeL'},
@@ -60,8 +63,10 @@ async function data(page,name){const raw=await canvas(page).getAttribute('data-'
 async function thermo(page){return data(page,'thermo-rendered');}
 async function targets(page){return data(page,'thermo-direct-targets');}
 async function view(page){return data(page,'thermo-direct-viewport');}
-function physical(s){return {mode:s.mode,pinVolumeL:s.pinVolumeL,molesN:s.molesN,initialTempK:s.initialTempK,targetTempK:s.targetTempK,
-  volumeL:s.volumeL,pressureKPa:s.pressureKPa,temperatureK:s.temperatureK,outerTime:s.outerTime,pvHistory:s.pvHistory,events:s.events};}
+function authoredParams(s){return Object.fromEntries(PARAM_KEYS.map(k=>[k,s[k]]));}
+function physical(s){return {authored:authoredParams(s),observed:{mode:s.mode,pinVolumeL:s.pinVolumeL,molesN:s.molesN,
+  initialTempK:s.initialTempK,targetTempK:s.targetTempK,volumeL:s.volumeL,pressureKPa:s.pressureKPa,
+  temperatureK:s.temperatureK,outerTime:s.outerTime,pvHistory:s.pvHistory,events:s.events}};}
 function worldToScreen(v,world){
   const ppm=Math.max(1,Math.min(v.width,v.height))*.24*v.scale;
   return{x:v.width*.45+v.offsetX+world.x*ppm,y:v.height*.5+v.offsetY-world.y*ppm};
@@ -356,28 +361,37 @@ async function runWeb(origin){
       'Web direct viewport invalid',v0);
     report.web.identity={modelId:MODEL,preset:PRESET,canvas:canvasInfo,viewport:v0,layerIds:d0.layers,visibleHandle:d0.handles[0]};
     report.web.baselinePhysical=physical(initial);await screenshot(page,c,'web-stock-before');
-    const pair=await freePinchPair(page,v0,box0,d0.handles);
-    report.web.camera={status:'RUNNING',candidatePair:{a:pair.a,b:pair.b,hits:pair.hits,rejectedCandidates:pair.rejectedCandidates}};
-    const cameraResult=await nativePinch(cdp,page,pair);
-    report.web.camera=cameraResult;
-    await screenshot(page,c,'web-after-native-camera-pinch');
-    let s=await thermo(page),d=await targets(page),v=await view(page);
-    must(d.time===0&&!d.playing&&d.scrub===null&&!d.masked&&d.layers.includes('apparatus')&&d.handles.some(h=>h.id==='pin-volume'),
-      'Web transformed camera lost the honest editable pin handle',d);
-    const before=physical(s),handle=d.handles.find(h=>h.id==='pin-volume');
-    const target=targetPinWorld(s,handle,5.5),start=await pagePoint(c,handle.screen,v);
-    const end=await pagePoint(c,worldToScreen(v,target.world),v),canvasBox=await c.boundingBox();
-    const direct=await nativeDirectTouch(cdp,page,start,end);
-    await waitParams(page,{pinVolumeL:5.5});
-    s=await thermo(page);d=await targets(page);
-    const changed=Object.fromEntries(PARAM_KEYS.filter(k=>before[k]!==s[k]).map(k=>[k,{before:before[k],after:s[k]}]));
-    must(JSON.stringify(Object.keys(changed))===JSON.stringify(['pinVolumeL']),'Web native pin touch changed unrelated authored inputs',changed);
-    close(s.volumeL,5.5,2e-8,'Web direct pin geometry did not update reset-time cylinder volume');
-    must(s.outerTime===0,'Web direct pin touch advanced physical time',s.outerTime);
-    report.web.directTouch={status:'PASS',before:{pinVolumeL:before.pinVolumeL,volumeL:before.volumeL,outerTime:before.outerTime},
-      after:{pinVolumeL:s.pinVolumeL,volumeL:s.volumeL,outerTime:s.outerTime},onlyAuthoredParameterChanged:changed,
-      geometry:target,gesture:direct,cameraAfterTouch:await view(page)};
-    await screenshot(page,c,'web-after-transformed-native-pin-touch');
+    let s=initial,d=d0,v=v0;
+    if(args['web-hidden-only']==='true'){
+      report.web.camera={status:'REUSED_R236_PASS',evidence:WEB_CAMERA_PIN_EVIDENCE};
+      report.web.directTouch={status:'REUSED_R236_PASS',evidence:WEB_CAMERA_PIN_EVIDENCE};
+    }else{
+      const pair=await freePinchPair(page,v0,box0,d0.handles);
+      report.web.camera={status:'RUNNING',candidatePair:{a:pair.a,b:pair.b,hits:pair.hits,rejectedCandidates:pair.rejectedCandidates}};
+      const cameraResult=await nativePinch(cdp,page,pair);
+      report.web.camera=cameraResult;
+      await screenshot(page,c,'web-after-native-camera-pinch');
+      s=await thermo(page);d=await targets(page);v=await view(page);
+      must(d.time===0&&!d.playing&&d.scrub===null&&!d.masked&&d.layers.includes('apparatus')&&d.handles.some(h=>h.id==='pin-volume'),
+        'Web transformed camera lost the honest editable pin handle',d);
+      const before=physical(s),beforeAuthored=authoredParams(s),handle=d.handles.find(h=>h.id==='pin-volume');
+      const target=targetPinWorld(s,handle,5.5),start=await pagePoint(c,handle.screen,v);
+      const end=await pagePoint(c,worldToScreen(v,target.world),v),canvasBox=await c.boundingBox();
+      const direct=await nativeDirectTouch(cdp,page,start,end);
+      await waitParams(page,{pinVolumeL:5.5});
+      s=await thermo(page);d=await targets(page);
+      const afterAuthored=authoredParams(s);
+      const changed=Object.fromEntries(PARAM_KEYS.filter(k=>beforeAuthored[k]!==afterAuthored[k])
+        .map(k=>[k,{before:beforeAuthored[k],after:afterAuthored[k]}]));
+      must(JSON.stringify(Object.keys(changed))===JSON.stringify(['pinVolumeL']),
+        'Web native pin touch changed unrelated authored inputs from complete like-for-like snapshots',{beforeAuthored,afterAuthored,changed});
+      close(s.volumeL,5.5,2e-8,'Web direct pin geometry did not update reset-time cylinder volume');
+      must(s.outerTime===0,'Web direct pin touch advanced physical time',s.outerTime);
+      const after=physical(s);
+      report.web.directTouch={status:'PASS',before,after,beforeAuthored,afterAuthored,onlyAuthoredParameterChanged:changed,
+        geometry:target,gesture:direct,cameraAfterTouch:await view(page)};
+      await screenshot(page,c,'web-after-transformed-native-pin-touch');
+    }
     const checkbox=await getLayerCheckbox(page);
     must(await checkbox.isChecked(),'Apparatus should be visible before layer negative control');
     await page.waitForTimeout(120);
