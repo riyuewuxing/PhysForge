@@ -1,8 +1,9 @@
-import { resolvePluginParams } from '@physforge/sim-sdk';
+import { resolvePluginParams, type Viewport } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { modernNuclearRecoilDecayPlugin } from './plugin.js';
 import { nuclearRecoilPresets } from './presets.js';
 import { createInitialState } from './engine.js';
+import { halfLifeGraphOffset } from './portraitLayout.js';
 
 function paramsAt(index: number) {
   return resolvePluginParams(modernNuclearRecoilDecayPlugin.paramSchema, nuclearRecoilPresets[index]!.params);
@@ -46,6 +47,16 @@ describe('N03 benign direct scalar groups', () => {
     expect(curves.filter(curve => curve.points[0]?.x === initialPoint.x && curve.points[0]?.y === initialPoint.y).length).toBeGreaterThanOrEqual(2);
     expect(modernNuclearRecoilDecayPlugin.layers.some(layer => layer.id === group.requiredLayer && layer.defaultVisible)).toBe(true);
     expect(group.keys.every(key => modernNuclearRecoilDecayPlugin.getParamFields!(params).some(field => field.key === key))).toBe(true);
+  });
+
+  it('tracks the portrait graph translation in the host world frame', () => {
+    const params = paramsAt(2);
+    const viewport = { width: 390, height: 844 } as Viewport;
+    const shift = halfLifeGraphOffset(viewport);
+    const group = modernNuclearRecoilDecayPlugin.getDirectScalarGroups!(params, viewport)[0]!;
+    expect(group.position).toEqual({ x: 0.15 + shift.x, y: 0.9 + shift.y });
+    // Canvas graph rendering applies this same shift before mapping to pixels.
+    expect({ x: group.position.x - shift.x, y: group.position.y - shift.y }).toEqual({ x: 0.15, y: 0.9 });
   });
 
   it('keeps existing live field and half-life handles as the sole direct geometry controls', () => {
