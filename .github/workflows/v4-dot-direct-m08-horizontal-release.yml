@@ -1,4 +1,4 @@
-name: PhysForge Dot M08 classroom horizontal spring separation (R406)
+name: PhysForge Dot M08 classroom horizontal spring separation (R407)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

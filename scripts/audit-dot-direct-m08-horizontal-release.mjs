@@ -105,9 +105,10 @@ const assertRestState=(q,x,where)=>{
   close(q.s.energyResidual,0,1e-7,where+' energy residual');
   assert.equal(q.s.separated,0,where+': must remain in contact before release');
 };
+let screenshotSequence=0;
 const screenshot=async(page,name)=>{
   const b=await page.screenshot({animations:'disabled'});
-  const file=name+'.png';fs.writeFileSync(path.join(OUT,file),b);
+  const file=String(++screenshotSequence).padStart(3,'0')+'-'+name+'.png';fs.writeFileSync(path.join(OUT,file),b);
   return {file,sha256:sha(b)};
 };
 async function attachPointerTrace(page,host){

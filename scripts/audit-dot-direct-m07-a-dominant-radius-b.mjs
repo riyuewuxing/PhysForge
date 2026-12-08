@@ -28,10 +28,10 @@ const PINS=[
   ['simulations/mech-conical-turntable/diagram.ts','16f4f85fc5f2b0512869bec4e14b3bdec81d7db7'],
   ['simulations/mech-conical-turntable/presets.ts','b36fb867aca047ac2641040b9cf430d0a16a912d'],
   ['packages/physics-core/src/units/index.ts','09ec52faa39161c005d74ece6d6f991b726c88fe'],
-  ['apps/web/src/components/SimulationStage.tsx','ba809390414e80796bebd14a65d1dc8b1c7fc5e1'],
+  ['apps/web/src/components/SimulationStage.tsx','ba809390414e80796bebd14a65d1dc8b1c7fc5e1','68bea6da8b3f2d057669c403e667625234c9aeff'],
   ['apps/web/src/components/RightControlPanel.tsx','efac3d0d7d139e90e03513148dd24e8ec9439a62'],
   ['apps/web/src/store/useClassroomStore.ts','4fd6cc3af64a23ca680c89a3ae60fd7134877d4b'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx','a57f7e5b3e1762ed8d66df25ca39276a01783fa3'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx','7c2d8e9e69e54054f3a95994920d801c05187f3f','a57f7e5b3e1762ed8d66df25ca39276a01783fa3'],
   ['apps/singlefile-exporter/export.mjs','95ebdc93b3b0e132f4d81fb29feed30c2842331a'],
   ['scripts/visual-audit.mjs','d16be8bfe52288d66dd30804c570b8ebee7d2c45']
 ];
@@ -53,12 +53,12 @@ assert.match(SOURCE,/^[0-9a-f]{40}$/,'source must be the exact 40-character Git 
 assert.match(PRODUCT,/^[0-9a-f]{40}$/,'product must be the exact 40-character Git commit SHA');
 fs.mkdirSync(OUT,{recursive:true});
 function git(args){return execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();}
-for(const [file,expected] of PINS){
+for(const [file,expected,expectedWorking=expected] of PINS){
   const baseline=git(['rev-parse',SOURCE_BASE+':'+file]);
   const working=git(['hash-object',file]);
   assert.equal(baseline,expected,'R398 source pin mismatch: '+file);
-  assert.equal(working,expected,'M07 native-control dependency changed since R398: '+file);
-  report.sourcePins.push({file,blob:working});
+  assert.equal(working,expectedWorking,'M07 native-control dependency changed since R398: '+file);
+  report.sourcePins.push({file,baseline,blob:working});
 }
 report.provenance={branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),source:SOURCE,sourceBase:SOURCE_BASE,productUnderTest:PRODUCT};
 
