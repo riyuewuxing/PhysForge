@@ -1,0 +1,57 @@
+import type { LabelObstacle, Viewport } from '@physforge/sim-sdk';
+
+export interface B5HandleCaption {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  idleFont: string;
+  hoverFont: string;
+  padding: number;
+  radius: number;
+  obstacle: LabelObstacle;
+}
+
+/** One shared reservation/paint rectangle for the B5 initial phase point.
+ * It describes caption ink only; never use it as a hit radius or drag target.
+ * Compact/reference views keep their existing label layout.
+ */
+export function layoutB5HandleCaption(
+  ctx: CanvasRenderingContext2D,
+  vp: Pick<Viewport,'width'|'height'>,
+  point: {x:number;y:number},
+  text: string,
+  mark: number,
+  obstacles: readonly LabelObstacle[]
+): B5HandleCaption | null {
+  const scale=Math.min(vp.width/1024,vp.height/571);
+  if(!(scale>1.15))return null;
+  const idleFont='bold '+Math.round(11*scale)+'px sans-serif';
+  const hoverFont='bold '+Math.round(12*scale)+'px sans-serif';
+  const padding=6*scale,margin=6;
+  ctx.save();ctx.textAlign='left';ctx.textBaseline='middle';
+  ctx.font=idleFont;const idle=ctx.measureText(text);
+  ctx.font=hoverFont;const hover=ctx.measureText(text);
+  ctx.restore();
+  const width=Math.ceil(Math.max(idle.width,hover.width,idle.actualBoundingBoxRight,hover.actualBoundingBoxRight)+2*padding);
+  const height=Math.ceil(2*Math.max(idle.actualBoundingBoxAscent,idle.actualBoundingBoxDescent,hover.actualBoundingBoxAscent,hover.actualBoundingBoxDescent)+2*padding);
+  const gap=9*mark+5*scale;
+  const candidates=[
+    {x:point.x+gap,y:point.y+gap},
+    {x:point.x-width-gap,y:point.y+gap},
+    {x:point.x+gap,y:point.y-height-gap},
+    {x:point.x-width-gap,y:point.y-height-gap},
+    {x:point.x-width/2,y:point.y+gap},
+    {x:point.x-width/2,y:point.y-height-gap}
+  ];
+  for(const a of candidates){
+    const {x,y}=a;
+    if(x<margin||x+width>vp.width-margin||y<margin||y+height>vp.height-margin)continue;
+    if(obstacles.some(o=>x+width+2>o.x-o.width/2&&x-2<o.x+o.width/2&&y+height+2>o.y-o.height/2&&y-2<o.y+o.height/2))continue;
+    return {x,y,width,height,idleFont,hoverFont,padding,radius:Math.max(6,4*scale),
+      obstacle:{x:x+width/2,y:y+height/2,width:width+4,height:height+4}};
+  }
+  // No unsafe guessed displacement. The existing compact layout remains the
+  // fallback; the browser acceptance must still exercise the intended sizes.
+  return null;
+}
