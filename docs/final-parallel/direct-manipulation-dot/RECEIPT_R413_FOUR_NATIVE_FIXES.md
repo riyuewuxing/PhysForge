@@ -1,0 +1,6 @@
+# R413 four exact runtime corrections
+
+- O01 R412 trusted capture, real wedge edit, cancel/lostptr and unchanged t=0 reached. Audit alone named nonexistent `wedgeSpacingMm` rather than actual engine observable `wedgeFringeSpacingMm`. Corrected alias only; analytic tolerance unchanged.
+- M07 R410 offline reached one real static step but audit used undeclared canvas locator in later check; Web authored step uses `btn-step` / 前移 instead of standalone 单步. Keep event/oracles exact and inspect each native route.
+- E07 R411 independently confirmed the real source group opened; centre of number field was not pointer-accessible. R413 requires actual focused native number and Apply through trusted Tab/Enter after actual group pointer hit. This is deliberately keyboard reachability, not claimed pointer access for editor internals.
+- C02 R409 measured authored initial stock on both hosts, but mass button was hidden by legitimate anti-overlap logic because its anchor lay exactly on the rod handle segment. R413 places only the dual mass owner's compact anchor near the pivot on the opposite side from the authored bobs, so geometry retains control priority. No shared sizing or solver changes. Exact paired readback still required, no new signoff.

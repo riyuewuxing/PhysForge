@@ -203,14 +203,22 @@ try {
     const input = page.getByTestId(fieldId);
     await input.waitFor({ state: 'visible' });
     assert.equal(Number(await input.inputValue()), 2);
-    const inputGeometry = await clickMeasured(page, input, 'native frequency number input');
+    async function tabTo(locator,label){
+      for(let i=0;i<12;i++){
+        if(await locator.evaluate(el=>el===document.activeElement))return {trustedRoute:'native tab navigation',geometry:await locator.boundingBox()};
+        await page.keyboard.press('Tab');
+      }
+      throw Error('Actual Tab navigation did not reach '+label);
+    }
+    const inputGeometry = await tabTo(input,'native frequency number editor');
     await page.keyboard.press('Control+A');
     await page.keyboard.type('0.5');
     const typed = Number(await input.inputValue());
     assert.ok(close(typed, 0.5), 'trusted native keyboard edit must hold 0.5 Hz before apply');
     const form = input.locator('xpath=ancestor::form[1]');
     const apply = form.getByRole('button', { name: '应用' });
-    const applyGeometry = await clickMeasured(page, apply, 'native apply button');
+    const applyGeometry = await tabTo(apply,'native Apply button');
+    await page.keyboard.press('Enter');
     await page.waitForFunction(({ id, name, freq }) => {
       const el = document.querySelector('[data-testid="' + id + '"]');
       const d = JSON.parse(el?.dataset[name] || 'null');

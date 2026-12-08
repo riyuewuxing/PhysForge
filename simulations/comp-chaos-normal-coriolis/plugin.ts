@@ -117,8 +117,11 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     const state=createInitialState(p);
     if(p.mode==='double-pendulum'){
       const [b1]=pendulumBobs(state.dpState,p);
+      // The two actual rod hit segments must stay unobstructed. Place their
+      // shared mass control just beside the pivot, opposite the authored bobs.
+      const side=b1.x>=0?-1:1;
       return [{id:'pendulum-masses',label:'摆锤质量',keys:['m1Kg','m2Kg'],
-        position:{x:b1.x*.5,y:b1.y*.5},requiredLayer:'main'}];
+        position:{x:side*Math.max(.5,p.l1M*.55),y:.02},requiredLayer:'main'}];
     }
     if(p.mode==='normal-modes'){
       const [a,b]=normalCenters(state,p);

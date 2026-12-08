@@ -28,7 +28,7 @@ const PINS=[
   ['simulations/mech-conical-turntable/diagram.ts','16f4f85fc5f2b0512869bec4e14b3bdec81d7db7'],
   ['simulations/mech-conical-turntable/presets.ts','b36fb867aca047ac2641040b9cf430d0a16a912d'],
   ['packages/physics-core/src/units/index.ts','09ec52faa39161c005d74ece6d6f991b726c88fe'],
-  ['apps/web/src/components/SimulationStage.tsx','ba809390414e80796bebd14a65d1dc8b1c7fc5e1','68bea6da8b3f2d057669c403e667625234c9aeff'],
+  ['apps/web/src/components/SimulationStage.tsx','ba809390414e80796bebd14a65d1dc8b1c7fc5e1','9b0a6ba349bfae3189a00fd85a12ae50b31bb763'],
   ['apps/web/src/components/RightControlPanel.tsx','efac3d0d7d139e90e03513148dd24e8ec9439a62'],
   ['apps/web/src/store/useClassroomStore.ts','4fd6cc3af64a23ca680c89a3ae60fd7134877d4b'],
   ['apps/singlefile-exporter/src/SingleFileApp.tsx','7c2d8e9e69e54054f3a95994920d801c05187f3f','a57f7e5b3e1762ed8d66df25ca39276a01783fa3'],
@@ -250,12 +250,13 @@ async function dragRadiusB(before){
   return {startCss:start,endCss:end,hit,cursor:'pointer',events};
 }
 async function oneStaticStep(){
-  const step=page.getByRole('button',{name:'单步',exact:true});
+  const canvas=page.getByTestId(CANVAS_ID);
+  const step=offline?page.getByRole('button',{name:'单步',exact:true}):page.getByTestId('btn-step');
   assert.equal(await step.count(),1,'authentic single-step control absent or ambiguous');
   const before=await waitInitial(),controlStart=await page.evaluate(()=>window.__m07ControlEvents.length);
   await step.click();
   const click=await page.evaluate(i=>window.__m07ControlEvents.slice(i),controlStart);
-  assert.ok(click.some(e=>e.isTrusted&&e.label.includes('单步')),'single step was not an actual trusted UI click');
+  assert.ok(click.some(e=>e.isTrusted&&(offline?e.label.includes('单步'):e.label.includes('前移'))),'single step was not an actual trusted UI click');
   const d=await waitAdvanced(),dt=Number(d.t),angle=OMEGA*dt;
   assert.ok(dt>0&&dt<=.1,'unexpected single-step interval: '+dt);
   const expected={

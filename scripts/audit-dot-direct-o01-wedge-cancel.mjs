@@ -48,7 +48,7 @@ for(const offline of [false,true]){
   const restored=await read();await p.waitForTimeout(140);assert.deepEqual((await read()).s,restored.s);assert.deepEqual(restored.s,edited.s);
   assert.equal(restored.s.outerTime,0);assert.equal(restored.s.t,0);assert.equal(restored.s.wavelengthNm,base.s.wavelengthNm);assert.equal(restored.s.refractiveIndexN2,base.s.refractiveIndexN2);
   const oracle=base.s.wavelengthNm*1e-6/(2*base.s.refractiveIndexN2*Math.tan(dAngle*Math.PI/180));
-  assert.ok(Number.isFinite(restored.s.wedgeSpacingMm)&&Math.abs(restored.s.wedgeSpacingMm-oracle)<1e-5,'independent wedge fringe spacing');
+  assert.ok(Number.isFinite(restored.s.wedgeFringeSpacingMm)&&Math.abs(restored.s.wedgeFringeSpacingMm-oracle)<1e-5,'independent wedge fringe spacing');
   await snap('cancel-frozen-wedge');assert.deepEqual(row.errors,[]);row.actual={before:base.s,after:restored.s,spacingOracleMm:oracle,events:t2};row.status='PASS_SCOPED_O01_WEDGE_CANCEL';
  }catch(e){row.failure=String(e?.stack||e);if(p)try{const file=path.join(OUT,host+'-HOLD.png'),buf=await p.screenshot({path:file});row.shots.push({path:file,sha256:hash(buf)});}catch{}}
  finally{if(cdp)await cdp.detach().catch(()=>{});if(ctx)await ctx.close().catch(()=>{});}
