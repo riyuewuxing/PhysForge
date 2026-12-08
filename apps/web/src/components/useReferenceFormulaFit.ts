@@ -12,11 +12,41 @@ export function useReferenceFormulaFit(ref: RefObject<HTMLElement | null>): void
     if (!root) return;
     let pending = 0, disposed = false;
     let last = new WeakMap<HTMLElement, { width: number; text: string; base: number; fitted: number }>();
+    // A horizontal overflow container also clips vertical ink. The stage
+    // scales math independently of the parent line box, so tall glyphs may
+    // extend above the scroll origin. Reserve only the measured missing
+    // space; do not change the actual font, width, or authored TeX.
+    const clearance = new Map<HTMLElement, { original: string; priority: string; applied: string }>();
+    const restoreTop = (row: HTMLElement) => {
+      const previous = clearance.get(row);
+      if (!previous) return;
+      if (row.style.getPropertyValue('padding-top') === previous.applied) {
+        if (previous.original) row.style.setProperty('padding-top', previous.original, previous.priority);
+        else row.style.removeProperty('padding-top');
+      }
+      clearance.delete(row);
+    };
+    const fitStageInk = (row: HTMLElement, html: HTMLElement) => {
+      restoreTop(row);
+      const range = document.createRange();
+      range.selectNodeContents(html);
+      const ink = range.getBoundingClientRect();
+      const rowTop = row.getBoundingClientRect().top + row.clientTop;
+      const missing = rowTop - (ink.top + row.scrollTop);
+      if (!Number.isFinite(missing) || missing <= 0.5) return;
+      const base = parseFloat(getComputedStyle(row).paddingTop) || 0;
+      const original = row.style.getPropertyValue('padding-top');
+      const priority = row.style.getPropertyPriority('padding-top');
+      const applied = Math.ceil(base + missing + 1) + 'px';
+      row.style.setProperty('padding-top', applied, priority);
+      clearance.set(row, { original, priority, applied });
+    };
     const fit = () => {
       pending = 0;
       if (disposed || !root.isConnected) return;
       const inHost = root.closest('[data-testid="right-control-panel"],[data-testid="fullscreen-formula"]');
       if (!inHost) return;
+      const stage = inHost.getAttribute('data-testid') === 'fullscreen-formula';
       const rows = root.matches('.pf-katex-row,.pf-live-formula-markup') ? [root]
         : Array.from(root.querySelectorAll<HTMLElement>('.pf-katex-row,.pf-live-formula-markup'));
       const reference = window.matchMedia('(min-width:1000px) and (min-height:500px) and (orientation:landscape)').matches;
@@ -37,6 +67,7 @@ export function useReferenceFormulaFit(ref: RefObject<HTMLElement | null>): void
         const previous = last.get(math);
         if (previous && previous.width === available && previous.text === text && Math.abs(previous.base-base)<.05) {
           math.style.fontSize = previous.fitted < base-.05 ? previous.fitted + 'px' : '';
+          if (stage) fitStageInk(row, html); else restoreTop(row);
           continue;
         }
         const range = document.createRange();
@@ -56,6 +87,7 @@ export function useReferenceFormulaFit(ref: RefObject<HTMLElement | null>): void
         }
         last.set(math,{width:available,text,base,fitted});
         row.dataset.referenceFormulaFont = fitted.toFixed(2);
+        if (stage) fitStageInk(row, html); else restoreTop(row);
       }
     };
     const schedule = () => { if (!pending && !disposed) pending = requestAnimationFrame(fit); };
@@ -72,6 +104,7 @@ export function useReferenceFormulaFit(ref: RefObject<HTMLElement | null>): void
       disposed = true;
       if (pending) cancelAnimationFrame(pending);
       resize.disconnect();changes.disconnect();window.removeEventListener('resize',schedule);
+      for (const row of clearance.keys()) restoreTop(row);
       for (const node of root.querySelectorAll<HTMLElement>('.katex')) node.style.removeProperty('font-size');
     };
   },[ref]);
