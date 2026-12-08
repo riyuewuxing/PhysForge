@@ -1,0 +1,270 @@
+name: PhysForge UI S03 T3 exact latest UI matrix and affected camera Story
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s03-t03-final-matrix.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wide-audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: wide
+            shard: 0
+          - mode: wide
+            shard: 1
+          - mode: wide
+            shard: 2
+          - mode: secondary
+            shard: 0
+          - mode: gold
+            shard: 0
+          - mode: stage
+            shard: 0
+          - mode: stage
+            shard: 1
+          - mode: stage
+            shard: 2
+          - mode: stage
+            shard: 3
+          - mode: stage
+            shard: 4
+          - mode: stage
+            shard: 5
+          - mode: stage
+            shard: 6
+          - mode: stage
+            shard: 7
+          - mode: screen
+            shard: 0
+          - mode: screen
+            shard: 1
+          - mode: screen
+            shard: 2
+          - mode: screen
+            shard: 3
+          - mode: screen
+            shard: 4
+          - mode: screen
+            shard: 5
+          - mode: screen
+            shard: 6
+          - mode: screen
+            shard: 7
+          - mode: formula
+            shard: 0
+            models: 'wave-vibration-coupling,mech-collision-recoil,thermo-piston-gas-laws,builder-mechanics-lab,mech-conical-turntable,mech-vertical-circular,astro-orbital-mechanics,exp-electrical-error-lab,mech-projectile-coupling,mech-kinematics-chase'
+            presets: 63
+          - mode: formula
+            shard: 1
+            models: 'optics-wave-interference,em-lc-rlc-oscillation,em-wireframe-rotation,thermo-cycles-kinetic-md,em-induction-double-rod,mech-spring-separation,builder-composite-em-field,exp-mechanics-error-lab,modern-nuclear-recoil-decay,modern-rutherford-bohr'
+            presets: 63
+          - mode: formula
+            shard: 2
+            models: 'builder-circuit-mna,em-ac-field-oscilloscope,modern-photoelectric-compton,em-transformer-grid,em-ac-generator-rms,mech-shm-resonance,wave-2d-ripple-fdtd,mech-block-conveyor,comp-chaos-normal-coriolis,comp-relativity-quantum-tunneling,stse-gravity-assist-rendezvous'
+            presets: 65
+          - mode: formula
+            shard: 3
+            models: 'em-3d-magnetic-fields,em-electrostatic-field,em-capacitor-millikan,em-eddy-vortex-field,builder-optics-ray,mech-dynamic-equilibrium,stse-em-devices-suite,builder-custom-ode-lab,mech-constrained-velocity,comp-rigid-rolling-slip,stse-tokamak-magnetic-mirror'
+            presets: 65
+          - mode: camera
+            shard: 0
+            cameraModel: builder-custom-ode-lab
+          - mode: camera
+            shard: 1
+            cameraModel: modern-rutherford-bohr
+          - mode: camera
+            shard: 2
+            cameraModel: comp-chaos-normal-coriolis
+          - mode: camera
+            shard: 3
+            cameraModel: stse-gravity-assist-rendezvous
+          - mode: camera
+            shard: 4
+            cameraModel: exp-mechanics-error-lab
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_UI_PRODUCT: '23a3dccf289baa0de298c4cbdefc0d8a52b24f28'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-DlXw2wdo.js'
+      PF_UI_MATRIX_SHARD: ${{ matrix.shard }}
+      PHYSFORGE_VISUAL_PHASE: online
+      PHYSFORGE_VISUAL_FOCUS: FORMULALAYOUT
+      PHYSFORGE_FORMULA_ALL_PRESETS: '1'
+      PHYSFORGE_FORMULA_MODELS: ${{ matrix.models }}
+      PF_EXPECTED_PRESETS: ${{ matrix.presets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-s03-t03-compact-final-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48066042864
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact source closure, 648 files and reference fonts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only 2829c0211f5260bc60eb0e63bd36b32740f6cb7d HEAD | tee /tmp/pf-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|\.github/workflows/v4-ui-reference-s03-t03-final-matrix\.yml$|scripts/audit-ui-affected-camera-story\.mjs$)' /tmp/pf-delta.txt)"
+          echo '2829c0211f5260bc60eb0e63bd36b32740f6cb7d' > /tmp/pf-web-build-source.sha
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          mkdir -p artifacts/premerge
+          cp /tmp/pf-web-build-source.sha artifacts/premerge/web-build-source.sha
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo '85c17d042be7b977ace43a11cf16e996cea2da3c96a4913b48adf1bffc32ea56  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          grep -F "$PF_SHELL_EXPECTED_ENTRY" apps/web/dist/index.html > /dev/null
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Full actual stage formula disclosure and scroll reachability
+        if: matrix.mode == 'stage'
+        env:
+          PF_STAGE_FORMULA_MODE: full
+          PF_STAGE_FORMULA_SHARD: ${{ matrix.shard }}
+        run: |
+          node scripts/audit-ui-stage-formula.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const shard=Number(process.env.PF_STAGE_FORMULA_SHARD);
+          const expected=JSON.parse(fs.readFileSync('docs/final-parallel/ui-reference-chat/U4_REFERENCE_INVENTORY.json','utf8')).keys.filter((_,i)=>i%8===shard).flatMap(k=>['chalkboard','projector'].map(t=>k.model+'/'+k.preset+'/'+t)).sort();
+          const report=JSON.parse(fs.readFileSync('artifacts/ui-t04-stage-formula-full-'+shard+'/report.json','utf8'));
+          assert.equal(report.source,process.env.GITHUB_SHA);assert.equal(report.product,process.env.PF_UI_PRODUCT);assert.equal(report.entry,process.env.PF_SHELL_EXPECTED_ENTRY);assert.equal(report.status,'PASS');
+          assert.equal(expected.length,64);assert.deepEqual(report.rows.map(r=>r.model+'/'+r.preset+'/'+r.theme).sort(),expected);
+          assert.ok(report.rows.every(r=>r.width===1024&&r.height===571&&!r.errors.length&&!r.issues.length&&!r.external.length&&(r.formulaLess||r.metrics.inkRows.length>0)));
+          JS
+      - name: Four latest-source reference flagship captures
+        if: matrix.mode == 'gold'
+        run: node docs/final-parallel/ui-reference-chat/session-t01-gold.mjs
+      - name: All eligible reference viewport states
+        if: matrix.mode == 'screen'
+        run: node scripts/audit-ui-reference-matrix.mjs
+      - name: All 42 representative wide modes and themes
+        if: matrix.mode == 'wide'
+        env:
+          PF_UI_MATRIX_MODE: representative-wide
+        run: node scripts/audit-ui-reference-matrix.mjs
+      - name: Requalify common secondary surfaces and board
+        if: matrix.mode == 'secondary'
+        env:
+          PF_UI_PHASE: candidate
+        run: |
+          node scripts/audit-ui-secondary.mjs
+          node scripts/audit-ui-inspector-annotation.mjs
+          node scripts/audit-ui-annotation-tools.mjs
+      - name: Explicitly isolated formula fixture
+        if: matrix.mode == 'formula'
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - name: Augment existing audit report only, no product overlay
+        if: matrix.mode == 'formula'
+        run: |
+          node --check docs/final-parallel/integration/augment-formula-audit.mjs
+          node docs/final-parallel/integration/augment-formula-audit.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const p='scripts/visual-audit.mjs',s=fs.readFileSync(p,'utf8'),a='const viewport={width:1024,height:768},results=[],inventory=[];';
+          assert.ok(s.includes(a)&&s.indexOf(a)===s.lastIndexOf(a));fs.writeFileSync(p,s.replace(a,'const viewport={width:1024,height:571},results=[],inventory=[];'));
+          JS
+          git diff --check
+          test "$(git diff --name-only | paste -sd , -)" = "scripts/visual-audit.mjs,simulations/catalog.ts,simulations/registry.ts"
+          git diff -- scripts/visual-audit.mjs > artifacts/premerge/audit-only.diff
+      - name: Expected exact formula inventory
+        if: matrix.mode == 'formula'
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const rows=JSON.parse(fs.readFileSync('docs/final-parallel/ui-reference-chat/U4_REFERENCE_INVENTORY.json','utf8')).keys;
+          const models=process.env.PHYSFORGE_FORMULA_MODELS.split(',');
+          assert.ok(models.length&&new Set(models).size===models.length);assert.ok(!models.includes('stse-em-launch-regen-brake'));
+          const expected=rows.filter(r=>models.includes(r.model)).map(r=>r.model+'/'+r.preset).sort();assert.equal(expected.length,Number(process.env.PF_EXPECTED_PRESETS));
+          fs.writeFileSync('artifacts/premerge/formula-expected.json',JSON.stringify({source:process.env.GITHUB_SHA,models,expected},null,2));
+          JS
+      - name: Run existing explicit formula audit without lowering any assertion
+        if: matrix.mode == 'formula'
+        run: |
+          status=0
+          node scripts/visual-audit.mjs || status=$?
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const expected=JSON.parse(fs.readFileSync('artifacts/premerge/formula-expected.json'));
+          const report=JSON.parse(fs.readFileSync('artifacts/ui-audit/summary-formula-layout.json'));
+          assert.deepEqual(report.models.sort(),expected.models.sort());assert.equal(report.allPresets,true);
+          const actual=report.results.map(r=>r.model+'/'+r.preset).sort();assert.deepEqual(actual,expected.expected);
+          fs.writeFileSync('artifacts/premerge/formula-receipt.json',JSON.stringify({source:process.env.GITHUB_SHA,scope:'ISOLATED_FORMULA_LAYOUT_NOT_FINAL_L3',models:report.models.length,passed:report.results.filter(r=>r.status==='PASS').length,total:expected.expected.length},null,2));
+          JS
+          exit "$status"
+      - name: Real affected camera ownership and generated Story
+        if: matrix.mode == 'camera'
+        env:
+          PF_CAMERA_MODEL: ${{ matrix.cameraModel }}
+        run: |
+          node --check scripts/audit-ui-affected-camera-story.mjs
+          node scripts/audit-ui-affected-camera-story.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s03-t03-final-matrix-${{ matrix.mode }}-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-reference-matrix-*/
+            artifacts/ui-camera-story-*/
+            artifacts/ui-audit/
+            artifacts/ui-t04-stage-formula-*/
+            artifacts/ui-reference-t01-gold/
+            artifacts/ui-secondary-candidate/
+            artifacts/ui-t02-inspector-candidate/
+            artifacts/ui-t02-annotation-tools-candidate/
+          if-no-files-found: error
+          retention-days: 14
