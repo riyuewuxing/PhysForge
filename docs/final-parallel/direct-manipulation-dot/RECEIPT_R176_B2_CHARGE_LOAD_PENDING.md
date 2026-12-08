@@ -1,0 +1,3 @@
+# R176 B2 remaining actual charging, bridge C and series limit
+
+Run only the mode-specific missing controls now authored at R163. Exact candidate `cd32a34163167fcb99a9f013be3b2b46e87efa68` observes actual local charging R1/C and independent time constant/energy, exact bridge capacitor C changes with signed DC voltage/charge/energy, nonlinear series Rₚ number and real inspector diode/lamp discrete choice (separate from a nonexistent physical switch glyph). Both true Web and disconnected exact preset exports, raw manifests and screenshot hashes. R172 real R₁/R₂, all previously verified source/Rp-rail, camera and UHD evidence reused. No product or official acceptance change yet; preserve individual errors rather than consider runner alone an acceptance.
