@@ -273,7 +273,12 @@ async function ensureSwitchDetails(page,file,row) {
   const panel = page.getByTestId(ids(file).panel);
   await panel.waitFor({state:'visible'});
   const disclosures = panel.locator('details').filter({hasText:'更多参数与图层'});
-  assert.equal(await disclosures.count(),1,'one authored 更多参数与图层 details disclosure');
+  if(file){
+    assert.equal(await disclosures.count(),0,'standalone inspector uses separate native checkbox rows and has no 更多参数与图层 disclosure');
+    if(row)row.parameterDisclosure={host:'offline',status:'NOT_APPLICABLE; standalone inspector has separate native checkbox rows'};
+    return null;
+  }
+  assert.equal(await disclosures.count(),1,'one authored Web 更多参数与图层 details disclosure');
   const disclosure = disclosures.first();
   const summary = disclosure.locator('summary').first();
   const summaryText = (await summary.innerText()).trim();
@@ -352,10 +357,12 @@ async function scrollEvidence(locator) {
   });
 }
 async function discoverChargeSwitch(page,file,row) {
+  const caption='充电初态（取消为放电；重置时间）';
   const disclosure=await ensureSwitchDetails(page,file,row);
   let association=await switchCaptionAssociation(page,file);
   assert.equal(association.panelMissing,false,'actual host parameter pane is present');
-  assert.equal(association.details?.open,true,'actual 更多参数与图层 details is open');
+  if(file)assert.equal(association.details,null,'standalone inspector is not gated on a Web-only details disclosure');
+  else assert.equal(association.details?.open,true,'actual Web 更多参数与图层 details is open');
   assert.equal(association.candidates.length,1,
     'exact visible charge caption maps through its smallest one-checkbox row to one native checkbox: '+JSON.stringify(association));
   let match=association.candidates[0];
@@ -398,7 +405,7 @@ async function discoverChargeSwitch(page,file,row) {
   assert.equal(hit.type,'checkbox','native input hit-test is checkbox: '+JSON.stringify(hit));
   if(row){
     row.switchAssociations??=[];
-    row.switchAssociations.push({caption,...match,viewport,disclosureOpened:await disclosure.evaluate(el=>el.open),
+    row.switchAssociations.push({caption,...match,viewport,disclosureOpened:file?'NOT_APPLICABLE':await disclosure.evaluate(el=>el.open),
       boundsBefore,scrollBefore,bounds,scrollAfter,hit,point,
       associatedBy:'exact rendered caption + smallest parameter-pane descendant containing exactly one native checkbox'});
   }
