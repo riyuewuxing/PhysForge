@@ -1,4 +1,4 @@
-name: PhysForge Dot B4 exact classroom incline local scalars (R459)
+name: PhysForge Dot half-wave and B4 Web incline evidence (R463)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,17 +98,23 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Actual classroom incline geometry group and quantized scalar controls
+      - name: Two independent classroom scopes from one exact public build
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
+          node --check scripts/audit-dot-direct-e07-half-wave-r458.mjs
           node --check scripts/audit-dot-direct-b4-incline-scalar-r450.mjs
-          timeout 210 node scripts/audit-dot-direct-b4-incline-scalar-r450.mjs both
+          e=0; b=0
+          timeout 180 node scripts/audit-dot-direct-e07-half-wave-r458.mjs both || e=$?
+          timeout 120 node scripts/audit-dot-direct-b4-incline-scalar-r450.mjs web || b=$?
+          printf 'halfWave=%s\ninclineWeb=%s\n' "$e" "$b" > artifacts/premerge/classroom-result-codes.txt
+          test "$e:$b" = 0:0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-b4-incline-scalar
+          name: dot-direct-half-wave-and-incline
           path: |
             artifacts/premerge/
+            artifacts/dot-direct-e07-half-wave-r458/
             artifacts/dot-direct-b4-incline-scalar-r450/
           if-no-files-found: error
           retention-days: 14
