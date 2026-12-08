@@ -409,6 +409,7 @@ async function executeCameraCase(page,file,host,errors,report,row) {
       await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:moved.map(point=>touch(point,point.id))});
       await page.waitForTimeout(24);
     }
+    await waitCameraChange(page,file,afterPan.view,host+' genuine two-contact native pinch');
     const duringPinch=await read(page,file);
     assert.ok(duringPinch.view.scale>afterPan.view.scale,host+' genuine two-contact gesture zooms camera');
     close(duringPinch.view.scale/afterPan.view.scale,pinch.ratio,host+' pinch scale follows actual contact-separation ratio',0.06);
