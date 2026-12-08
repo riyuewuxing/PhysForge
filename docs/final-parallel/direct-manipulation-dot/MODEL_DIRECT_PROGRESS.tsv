@@ -18,7 +18,7 @@ mech-collision-recoil	9	2	1	3	OPEN
 astro-orbital-mechanics	4	2	2	0	OPEN
 mech-shm-resonance	6	6	6	0	OPEN
 em-electrostatic-field	9	9	9	0	PASS_DIRECT_SCOPE_CANDIDATE
-em-capacitor-millikan	8	6	8	0	OPEN
+em-capacitor-millikan	8	8	8	0	OPEN
 em-ac-field-oscilloscope	9	2	2	0	OPEN
 em-wireframe-rotation	8	1	1	0	OPEN
 em-eddy-vortex-field	7	2	2	0	OPEN
