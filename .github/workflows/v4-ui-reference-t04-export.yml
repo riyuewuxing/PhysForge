@@ -1,0 +1,82 @@
+name: PhysForge T4 native export preview and actual download proof
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-t04-export.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  surfaces:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_UI_PRODUCT: '583c3ef398dd15ecf5edc70b4cd5e7bc74dff7d6'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-CZps2BkB.js'
+      PF_UI_PHASE: candidate
+      PF_UI_DRAWER_GATE: candidate
+      PF_UI_EXPORT_SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-t04-r07-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48025682842
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact source closure, 648 files and reference fonts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only fcd19b132732945121ded084155d8957f75da0c7 HEAD | tee /tmp/pf-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-(composition|reference-matrix|annotation-tools|export-preview)\.mjs$|\.github/workflows/v4-ui-reference-t04-(wide|final-surfaces|export)\.yml$)' /tmp/pf-delta.txt)"
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          mkdir -p artifacts/premerge
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo 'fc3c39b9f29d7dd88c9e49f5c4ac0300537537a7b001c01147957d9ab10df505  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          grep -F "$PF_SHELL_EXPECTED_ENTRY" apps/web/dist/index.html > /dev/null
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Actual native SVG and PNG download and preview
+        run: node scripts/audit-ui-export-preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-t04-export-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-t04-export-preview-*/
+          if-no-files-found: error
+          retention-days: 14
