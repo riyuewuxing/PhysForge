@@ -92,7 +92,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
 >({
   meta: {
     id: 'stse-gravity-assist-rendezvous',
-    title: '深空引力弹弓与空间站交会对接 (S04)',
+    title: '深空引力弹弓与圆轨相位比较 (S04)',
     textbookRef: '人教版 必修第二册 第七章 · 天体变轨与深空探测 STSE',
     curriculumTags: ['物理观念', '科学思维', '科学态度与责任'],
     difficulty: '压轴专题',
@@ -121,26 +121,50 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     { key: 'deltaHelioEnergy', label: '局部比动能变化 ΔE', unit: '', color: '#4ade80' },
     { key: 'planetFrameSpeedRelErr', label: '行星系速率守恒误差', unit: '', color: '#fbbf24' }
   ],
+  getDirectScalarGroups:(params)=>{
+    if(params.mode==='gravity-assist'){
+      // Anchors stay in the physical world; SimulationStage's effective viewport
+      // projects the same world point into the selected observation frame.
+      return [{id:'gravity-assist-planet-inputs',label:'行星参数',keys:['muPlanet','planetOrbitRadius'],
+        position:{x:params.planetOrbitRadius,y:0},requiredLayer:'orbit'}];
+    }
+    return [{id:'rendezvous-burn-choice',label:'追踪舱初始切向速度方案',keys:['rendezvousBurn'],
+      position:{x:Math.cos(.08),y:Math.sin(.08)},requiredLayer:'orbit'}];
+  },
   getControlHandles: (state, params) => {
-    if (params.mode !== 'gravity-assist') return [];
-    const sign = params.flybySide === 'trailing' ? -1 : 1;
-    return [{
-      id: 'impact-parameter',
-      label: `b=${params.impactParam.toFixed(2)}`,
-      position: {
-        x: params.planetOrbitRadius - 3.2,
-        y: sign * params.impactParam
-      },
-      handleKind: 'point',
-      color: '#4ade80',
-      onDrag: (worldPos) => {
-        const signedDistance = worldPos.y;
-        return {
-          impactParam: Number(Math.max(0.15, Math.min(1.2, Math.abs(signedDistance))).toFixed(2)),
-          flybySide: signedDistance > 0 ? 'leading' : signedDistance < 0 ? 'trailing' : params.flybySide
-        };
-      }
-    }];
+    // Both handles encode initial conditions. Once the physical trajectory has moved,
+    // keep the visible controls from silently describing a trajectory that no longer exists.
+    if(Math.abs(state.t)>1e-12)return [];
+    if (params.mode === 'gravity-assist') {
+      const sign = params.flybySide === 'trailing' ? -1 : 1;
+      return [{
+        id: 'impact-parameter',
+        label: `b=${params.impactParam.toFixed(2)}`,
+        position: {x:params.planetOrbitRadius-3.2,y:sign*params.impactParam},
+        handleKind: 'point',
+        requiredLayer:'orbit',
+        color: '#4ade80',
+        onDrag: (worldPos) => {
+          const signedDistance = worldPos.y;
+          return {
+            impactParam: Number(Math.max(0.15, Math.min(1.2, Math.abs(signedDistance))).toFixed(2)),
+            flybySide: signedDistance > 0 ? 'leading' : signedDistance < 0 ? 'trailing' : params.flybySide
+          };
+        }
+      }];
+    }
+    const radius=Math.max(1e-12,Math.hypot(state.pos.x,state.pos.y));
+    const tangent={x:-state.pos.y/radius,y:state.pos.x/radius};
+    const sign=params.rendezvousBurn==='prograde-boost'?1:-1;
+    const position={x:state.pos.x+.42*state.vel.x,y:state.pos.y+.42*state.vel.y};
+    return [{id:'rendezvous-initial-tangential-speed',label:'拖动切向速度端点调整 Δv/v₀',
+      position,origin:state.pos,handleKind:'vector',requiredLayer:'orbit',showWhenIdle:false,showLabelWhenIdle:false,color:'#fcd34d',
+      onDrag:(world)=>{
+        const along=((world.x-state.pos.x)*tangent.x+(world.y-state.pos.y)*tangent.y)/.42;
+        const raw=sign*(along-1);
+        const value=Math.round(Math.max(.01,Math.min(.16,raw))*100)/100;
+        return {deltaVFraction:value};
+      }}];
   },
   referenceFrames: [
     {
@@ -166,7 +190,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',
       modelId: 'stse-gravity-assist-rendezvous',
-      title: '引力弹弓与空间站交会对接',
+      title: '引力弹弓与圆轨相位比较（非对接）',
       params
     }),
     importScene: (dsl) => dsl.params as Partial<GravityAssistRendezvousParams>
