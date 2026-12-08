@@ -130,6 +130,42 @@ export function fitThermalReferenceDiagram(viewport:Viewport,safe:Parameters<typ
   return fitAtomicCamera({...viewport,scale:4},thermalReferenceBounds(mode),[],safe);
 }
 
+/** Maximize the complete authored thermal envelope in a real empty rectangle.
+ * Enumerating obstacle edges is exact for axis-aligned rectangles. In particular,
+ * a small corner tool dock does not consume the entire bottom of the canvas.
+ * Bounds already reserve physical labels and handles; the extra chrome gap
+ * is scaled separately. No change to model coordinates or input mapping. */
+export function fitThermalReferenceObstacles(viewport:Viewport,mode:unknown,
+  obstacles:readonly {left:number;right:number;top:number;bottom:number}[]){
+  const unit=Math.min(viewport.width,viewport.height)/509;
+  const edge=mode==='kinetic-md-box'?Math.max(12,12*unit):Math.max(5,5*unit);
+  const outer={left:edge,right:viewport.width-edge,top:edge,bottom:viewport.height-edge};
+  const rects=obstacles.filter(r=>[r.left,r.right,r.top,r.bottom].every(Number.isFinite)&&
+    r.right>0&&r.left<viewport.width&&r.bottom>0&&r.top<viewport.height&&r.right>r.left&&r.bottom>r.top)
+    .map(r=>({left:Math.max(outer.left,r.left-edge),right:Math.min(outer.right,r.right+edge),
+      top:Math.max(outer.top,r.top-edge),bottom:Math.min(outer.bottom,r.bottom+edge)}))
+    .filter(r=>r.left<r.right&&r.top<r.bottom);
+  const xs=[...new Set([outer.left,outer.right,...rects.flatMap(r=>[r.left,r.right])])].sort((a,b)=>a-b);
+  const ys=[...new Set([outer.top,outer.bottom,...rects.flatMap(r=>[r.top,r.bottom])])].sort((a,b)=>a-b);
+  let best:ReturnType<typeof fitThermalReferenceDiagram>=null, bestDistance=Infinity;
+  const targetX=(outer.left+Math.min(outer.right,...rects.filter(r=>r.right>=outer.right-1).map(r=>r.left)))/2;
+  const targetY=(outer.top+outer.bottom)/2;
+  for(let i=0;i<xs.length-1;i++)for(let j=i+1;j<xs.length;j++){
+    if(xs[j]!-xs[i]!<300)continue;
+    for(let k=0;k<ys.length-1;k++)for(let l=k+1;l<ys.length;l++){
+      const safe={left:xs[i]!,right:xs[j]!,top:ys[k]!,bottom:ys[l]!};
+      if(safe.bottom-safe.top<220||rects.some(r=>Math.min(r.right,safe.right)-Math.max(r.left,safe.left)>1e-7&&Math.min(r.bottom,safe.bottom)-Math.max(r.top,safe.top)>1e-7))continue;
+      const fit=fitThermalReferenceDiagram(viewport,safe,mode);
+      if(!fit)continue;
+      const b=fit.contentBounds,distance=Math.hypot((b.left+b.right)/2-targetX,(b.top+b.bottom)/2-targetY);
+      if(!best||fit.camera.scale>best.camera.scale+1e-8||(Math.abs(fit.camera.scale-best.camera.scale)<=1e-8&&distance<bestDistance)){
+        best=fit;bestDistance=distance;
+      }
+    }
+  }
+  return best;
+}
+
 /** The shell reserves the title, formula and controls outside these canvases.
  * Fit the diagram in the actual stage, using the same transform for handles and physics.
  * A fixed pixel margin also protects strokes and the ordinary label hit targets.
