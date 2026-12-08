@@ -1,0 +1,3 @@
+# R166 B2 fixed-resistor actual-input delta
+
+R163 type checks and role unit gates passed. New exact browser audit `a17198199f4b7f5363ecd12dfeb60be0b71fe818` runs only series-parallel and bridge local fixed R₁/R₂ (both online and exact preset offline). Require measured hit target and chip/editor geometry before real local numeric input, exact actual inspector and rendered KCL/KVL/readout from independent resistor equations, preserved initial/time state contract, and both linked bridge lower arms driven by one R₂ input. Existing source/variable rail/camera/presentation/RC evidence is not replayed. New charge-C and nonlinear-number roles are not claimed by this particular test. No app/shared/physics changes in R166 and no full B2 status until raw results verified.
