@@ -1,0 +1,5 @@
+# R191 independent T01 retry and W02 standalone camera enablement
+
+T01 R183's six independent true Web/file passing rows are not replayed. Only the active inverted virtual tube stock retries. Actual inspector/renderer mode identification checks the active mercury values, transient/static expected state and not unrelated legacy heating/piston/pump keys, and fails with measured actual diagnostics. Restore actual safe authored controls and preserve independent classroom ideal gas/conservation reasoning. Candidate `10900a49ff87584e35544086d2f5d5b6e6834af3`; awaiting actual source/stamped file evidence.
+
+W02 standalone renderer lacked the background native camera opt-in. R191 opts only this approved classroom model into existing captured mouse/touch/wheel/reset; after a deliberate manual view the automatic fit is suppressed until actual camera reset or preset selection. Pure camera changes never alter FDTD state or inputs, and default automatic fits remain. W02 independently to be tested at true file origin; this commit claims no passes and has no styles, wave solver or UI design edits.
