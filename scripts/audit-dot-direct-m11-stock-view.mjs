@@ -22,7 +22,16 @@ const WIDTHS = [
 ];
 const LARGE = { id: 'large-display-1920x1080-dpr2', width: 1920, height: 1080, dpr: 2 };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.resolve(ROOT, 'artifacts/dot-direct-m11-stock-view');
+const ALT_MATRIX = process.argv.includes('--alternate-stock-matrix');
+const ALT_PRESET_ID = (() => {
+  const eq = process.argv.find(value => value.startsWith('--preset-id='));
+  if (eq) return eq.slice('--preset-id='.length);
+  const index = process.argv.indexOf('--preset-id');
+  return index >= 0 ? process.argv[index + 1] || null : null;
+})();
+const OUT = path.resolve(ROOT, ALT_MATRIX
+  ? 'artifacts/dot-direct-m11-stock-view-alternate' + (ALT_PRESET_ID ? '/' + ALT_PRESET_ID : '')
+  : 'artifacts/dot-direct-m11-stock-view');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const EXPECTED = {
   mode: 'pendulum-compare', lengthL: 1.2, gravityG: 9.8, massM: 1,
@@ -34,6 +43,49 @@ const PHYSICAL_READOUT_KEYS = [
   'kineticEnergy', 'potentialEnergy', 'mechanicalEnergy', 'heatLostJ', 'driveWorkJ',
   'energyResidual', 'measuredPeriod', 'measuredPeriodLinear', 'linearResponseAmplitude',
   'linearResponseDefined'
+];
+const ALTERNATE_BASE = '971bd8a9d6445bc93c5ec5e00df16fee1010e025';
+const ALT_STOCK_CASES = [
+  {
+    id: 'small-angle-pendulum-reference',
+    stock: { mode: 'pendulum-compare', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 2, dampingGamma: 0, driveAccelAmp: 0, driveOmega: 3.13 },
+    scalarKeys: ['gravityG', 'massM'],
+    absentKeys: ['dampingGamma', 'driveAccelAmp', 'driveOmega'],
+    visualClaim: 'small-angle nonlinear bob and linear ghost are coincident at reset; measure the actual blue bob'
+  },
+  {
+    id: 'damped-phase-spiral',
+    stock: { mode: 'damped-free', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 45, dampingGamma: 0.25, driveAccelAmp: 0, driveOmega: 3 },
+    scalarKeys: ['gravityG', 'massM', 'dampingGamma'],
+    absentKeys: ['driveAccelAmp', 'driveOmega'],
+    visualClaim: 'damped-free initial pendulum and mode-local damping control; no time evolution'
+  },
+  {
+    id: 'forced-resonance-peak',
+    stock: { mode: 'forced-resonance', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 2, dampingGamma: 0.45, driveAccelAmp: 0.8, driveOmega: 3.065 },
+    scalarKeys: ['gravityG', 'massM', 'dampingGamma', 'driveAccelAmp', 'driveOmega'],
+    absentKeys: [],
+    visualClaim: 'forced-damped initial bob, actual scalar controls and finite linear-response readout'
+  },
+  {
+    id: 'zero-angle-equilibrium',
+    stock: { mode: 'pendulum-compare', lengthL: 1, gravityG: 9.8, massM: 1,
+      initialAngleDeg: 0, dampingGamma: 0, driveAccelAmp: 0, driveOmega: 3 },
+    scalarKeys: ['gravityG', 'massM'],
+    absentKeys: ['dampingGamma', 'driveAccelAmp', 'driveOmega'],
+    visualClaim: 'true zero-angle equilibrium with coincident support/bob; no artificial minimum-angle offset'
+  },
+  {
+    id: 'undamped-resonance',
+    stock: { mode: 'forced-resonance', lengthL: 1, gravityG: 9, massM: 1,
+      initialAngleDeg: 0, dampingGamma: 0, driveAccelAmp: 0.8, driveOmega: 3 },
+    scalarKeys: ['gravityG', 'massM', 'dampingGamma', 'driveAccelAmp', 'driveOmega'],
+    absentKeys: [],
+    visualClaim: 'undamped linear resonance singularity stays undefined while real initial nonlinear bob is static'
+  }
 ];
 
 function sourceRevision() {
@@ -492,15 +544,15 @@ async function runPresentation(browser, origin, baseline, report) {
     if (opened) await opened.context.close();
   }
 }
-function exportStandalone(report) {
-  const file = path.join(OUT, 'm11-large-angle-native.html');
+function exportStandalone(report, preset = PRESET) {
+  const file = path.join(OUT, preset === PRESET ? 'm11-large-angle-native.html' : 'm11-' + preset + '-native.html');
   const output = execFileSync(process.execPath, [
     path.resolve(ROOT, 'apps/singlefile-exporter/export.mjs'),
-    '--model', MODEL, '--preset', PRESET, '--out', file
+    '--model', MODEL, '--preset', preset, '--out', file
   ], { cwd: ROOT, encoding: 'utf8', timeout: 240000, maxBuffer: 12 * 1024 * 1024 });
   assert.ok(fs.existsSync(file), 'standalone exporter did not create the requested HTML');
   const bytes = fs.readFileSync(file);
-  report.standaloneExport = { status: 'BUILT', file: path.relative(ROOT, file),
+  report.standaloneExport = { status: 'BUILT', preset, file: path.relative(ROOT, file),
     bytes: bytes.length, sha256: hash(bytes), stdout: output.trim().slice(-1200) };
   return file;
 }
@@ -552,7 +604,280 @@ async function runStandalone(browser, file, baseline, report) {
     if (opened) await opened.context.close();
   }
 }
+
+async function waitForAlternateStock(page, offline, row) {
+  await page.waitForFunction(({ canvasSelector, frameName, expected }) => {
+    const canvas = document.querySelector(canvasSelector);
+    let frame;
+    try { frame = JSON.parse(canvas?.dataset[frameName] || 'null'); } catch {}
+    if (!frame || frame.t !== 0 || frame.mode !== expected.mode) return false;
+    return Object.entries(expected).every(([key, value]) =>
+      key === 'mode' || (Number.isFinite(Number(frame[key])) &&
+        Math.abs(Number(frame[key]) - Number(value)) <= 1e-8 * Math.max(1, Math.abs(Number(value)))));
+  }, { canvasSelector: canvasSelector(offline), frameName: FRAME_DATASET,
+    expected: row.stock }, { timeout: 15000 });
+}
+async function selectAlternateStock(page, offline, row) {
+  if (offline) {
+    const toggle = page.getByTestId('sf-toggle-parameters');
+    if (await toggle.count() === 1 && await toggle.getAttribute('aria-expanded') !== 'true') {
+      await toggle.click();
+    }
+    const item = page.locator('[data-testid="sf-preset-list"] [data-preset-id="' + row.id + '"]');
+    assert.equal(await item.count(), 1, 'standalone exact stock selector missing ' + row.id);
+    await item.click();
+    await waitForAlternateStock(page, true, row);
+    assert.equal(await item.getAttribute('aria-pressed'), 'true',
+      'standalone exact stock selector did not mark ' + row.id + ' active');
+    return { transport: 'file', selectedPresetId: row.id,
+      ariaPressed: await item.getAttribute('aria-pressed') };
+  }
+  const control = page.getByTestId('preset-select');
+  assert.equal(await control.count(), 1, 'web exact stock select missing');
+  await selectWebPreset(page, row.id, true);
+  await waitForAlternateStock(page, false, row);
+  assert.equal(await control.inputValue(), row.id, 'web exact stock selector did not select ' + row.id);
+  return { transport: 'web', selectedPresetId: await control.inputValue() };
+}
+function assertAlternatePhysics(frame, row, label) {
+  assert.equal(frame.mode, row.stock.mode, label + ' mode');
+  for (const [key, value] of Object.entries(row.stock)) {
+    if (key === 'mode') continue;
+    close(label + ' selected stock ' + key, Number(frame[key]), Number(value), 2e-8);
+  }
+  close(label + ' remains at reset time', Number(frame.t), 0, 1e-12);
+  close(label + ' initial angular velocity', Number(frame.omega), 0, 1e-12);
+  const angle = Number(row.stock.initialAngleDeg) * Math.PI / 180;
+  const expectedEnergy = Number(row.stock.massM) * Number(row.stock.gravityG) *
+    Number(row.stock.lengthL) * (1 - Math.cos(angle));
+  close(label + ' independent zero-velocity gravitational-energy oracle',
+    Number(frame.kineticEnergy) + Number(frame.potentialEnergy), expectedEnergy, 3e-8);
+  close(label + ' zero-velocity kinetic energy', Number(frame.kineticEnergy), 0, 1e-12);
+  if (row.id === 'undamped-resonance') {
+    assert.equal(frame.linearResponseDefined, 0, label + ' must preserve the undefined linear singularity');
+    assert.equal(frame.linearResponseAmplitude, undefined,
+      label + ' must not replace the undefined singular response with a finite cap');
+  }
+}
+async function inspectAlternateScalarControls(page, row, offline, label) {
+  const trigger = page.locator('[data-testid="direct-scalar-pendulum-dynamic-inputs"]');
+  assert.equal(await trigger.count(), 1, label + ' M11 object-local scalar group missing');
+  assert.equal(await trigger.isVisible(), true, label + ' scalar group is not visible with pendulum layer active');
+  const before = await readCanvas(page, offline);
+  const readoutBefore = await readDisplayedReadout(page, offline);
+  await trigger.click();
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'true', label + ' local scalar editor did not open');
+  const values = {};
+  for (const key of row.scalarKeys) {
+    const input = page.getByTestId('direct-scalar-value-' + key);
+    assert.equal(await input.count(), 1, label + ' missing relevant local scalar ' + key);
+    assert.equal(await input.isVisible(), true, label + ' local scalar is hidden: ' + key);
+    assert.equal(await input.evaluate(el => el.checkValidity()), true, label + ' scalar schema rejected stock ' + key);
+    const value = await input.inputValue();
+    close(label + ' displayed scalar matches actual selected parameter ' + key,
+      Number(value), Number(row.stock[key]), 2e-8);
+    values[key] = value;
+  }
+  for (const key of row.absentKeys) {
+    assert.equal(await page.getByTestId('direct-scalar-value-' + key).count(), 0,
+      label + ' exposed irrelevant scalar ' + key);
+  }
+  await trigger.click();
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'false', label + ' local scalar editor did not close cleanly');
+  const after = await readCanvas(page, offline);
+  assertSamePhysical(label + ' opening/closing unedited local controls', after.frame, before.frame);
+  if (readoutBefore) assert.deepEqual(await readDisplayedReadout(page, offline), readoutBefore,
+    label + ' unedited local controls changed visible readout');
+  return { keys: row.scalarKeys, absentKeys: row.absentKeys, displayedValues: values,
+    unchangedPhysicalReadout: true, cleanlyReleased: true };
+}
+async function openWebForAlternate(browser, origin) {
+  const spec = { id: 'web-alternate-stock-1440x900-dpr1', width: 1440, height: 900, dpr: 1 };
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height }, deviceScaleFactor: spec.dpr,
+    locale: 'zh-CN', serviceWorkers: 'block'
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  const errors = [];
+  watchPage(page, 'web', origin, errors);
+  const url = new URL('/PhysForge/', origin);
+  url.searchParams.set('model', MODEL);
+  await page.goto(url.toString(), { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(model =>
+    document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model,
+    MODEL, { timeout: 20000 });
+  return { context, page, errors, spec };
+}
+async function openStandaloneForAlternate(browser, file) {
+  const spec = { id: 'native-file-alternate-stock-1920x1080-dpr2',
+    width: LARGE.width, height: LARGE.height, dpr: LARGE.dpr };
+  const context = await browser.newContext({
+    viewport: { width: spec.width, height: spec.height }, deviceScaleFactor: spec.dpr,
+    locale: 'zh-CN', serviceWorkers: 'block', offline: true
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  const errors = [];
+  watchPage(page, 'file', null, errors);
+  await page.goto(pathToFileURL(file).href, { waitUntil: 'domcontentloaded' });
+  await page.getByTestId('singlefile-shell').waitFor({ state: 'visible', timeout: 20000 });
+  await page.getByTestId(FILE_CANVAS).waitFor({ state: 'visible', timeout: 15000 });
+  await page.waitForFunction(() => {
+    try {
+      const f = JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.shmRendered || 'null');
+      return f && f.t === 0;
+    } catch { return false; }
+  }, null, { timeout: 15000 });
+  return { context, page, errors, spec };
+}
+async function recoverAlternateUi(page, offline) {
+  try {
+    if (offline) {
+      const reveal = page.getByRole('button', { name: 'POE 预测阶段 · 点击揭晓观察', exact: true });
+      if (await reveal.count() && await reveal.isVisible()) await reveal.click();
+    } else {
+      const mask = page.getByTestId('poe-mask-overlay');
+      if (await mask.count() && await mask.isVisible()) {
+        const reveal = page.getByRole('button', { name: '揭晓观察（Observe）', exact: true });
+        if (await reveal.count()) await reveal.click();
+      }
+    }
+    const group = page.locator('[data-testid="direct-scalar-pendulum-dynamic-inputs"]');
+    if (await group.count() && await group.isVisible() &&
+        await group.getAttribute('aria-expanded') === 'true') await group.click();
+    const checkbox = offline ? page.getByTestId('sf-layer-' + LAYER_ID)
+      : page.getByRole('checkbox', { name: LAYER_LABEL, exact: true });
+    if (await checkbox.count() && await checkbox.isVisible() && !await checkbox.isChecked()) await checkbox.check();
+    await page.mouse.up();
+  } catch {}
+}
+async function runAlternateStockCase(page, offline, row, errors, report, hostSpec) {
+  const transport = offline ? 'offline-file' : 'web';
+  const result = { id: row.id + '-' + transport, transport, status: 'HOLD',
+    scope: 'exact named stock selection, reset-time physical readout, actual painted bob, mode-local direct control schema, layer/POE visual toggles; no playback or geometry edits',
+    stock: row.stock, visualClaim: row.visualClaim, viewport: hostSpec };
+  try {
+    result.selectorProof = await selectAlternateStock(page, offline, row);
+    const initial = await readCanvas(page, offline);
+    await assertLayout(initial, hostSpec, result.id);
+    assertAlternatePhysics(initial.frame, row, result.id);
+    const readout = await readDisplayedReadout(page, offline);
+    assert.ok(readout?.visible && readout.text.length > 0, result.id + ' lacks an actual visible physical readout');
+    result.physicalReadout = physicalProjection(initial.frame);
+    result.visibleReadout = readout;
+    result.layout = { rect: initial.rect, backing: initial.backing, pixelRatio: initial.pixelRatio,
+      devicePixelRatio: initial.devicePixelRatio, viewport: initial.view,
+      document: initial.layout.document };
+    result.paintAtReset = await rasterBobProbe(page, offline, initial);
+    assert.ok(result.paintAtReset.readable, result.id + ' could not inspect the real model canvas');
+    assert.ok(result.paintAtReset.modelPointCss.x >= 0 &&
+      result.paintAtReset.modelPointCss.x <= initial.rect.width &&
+      result.paintAtReset.modelPointCss.y >= 0 &&
+      result.paintAtReset.modelPointCss.y <= initial.rect.height,
+      result.id + ' actual bob lies outside the painted canvas');
+    assert.ok(result.paintAtReset.bluePixelsRadius18Css >= 80 &&
+      result.paintAtReset.bluePixelsCore10Css >= 20,
+      result.id + ' actual blue bob is not present at the measured stock position');
+    result.relevantControls = await inspectAlternateScalarControls(page, row, offline, result.id);
+    const afterControls = await readCanvas(page, offline);
+    assertSamePhysical(result.id + ' after inspecting but not editing scalar controls',
+      afterControls.frame, initial.frame);
+    result.initialImage = await screenshot(page, 'm11-alternate-' + transport + '-' + row.id + '-initial', report);
+    await toggleLayerAndCheck(page, offline, result, report, initial, readout);
+    await togglePoeAndCheck(page, offline, result, report, initial, readout);
+    const finalFrame = await readCanvas(page, offline);
+    assertSamePhysical(result.id + ' after complete UI view matrix', finalFrame.frame, initial.frame);
+    assert.deepEqual(await readDisplayedReadout(page, offline), readout,
+      result.id + ' final readout differs after reversible layer/POE inspections');
+    result.finalImage = await screenshot(page, 'm11-alternate-' + transport + '-' + row.id + '-final', report);
+    result.errors = errors;
+    assert.deepEqual(errors, [], result.id + ' unexpected page/network errors');
+    result.releasedUi = await assertUiReleased(page, result.id);
+    result.status = 'PASS_ALTERNATE_STOCK_SELECTOR_CONTROLS_PAINT_INVARIANCE_' + transport.toUpperCase();
+  } catch (error) {
+    result.error = String(error?.stack || error);
+    result.errors = errors;
+    try { result.failureImage = await screenshot(page, 'm11-alternate-' + transport + '-' + row.id + '-HOLD', report); } catch {}
+  } finally {
+    await recoverAlternateUi(page, offline);
+    report.rows.push(result);
+  }
+}
+async function alternateStockMain() {
+  assert.ok(ALT_MATRIX, 'alternate stock mode requires --alternate-stock-matrix');
+  const selected = ALT_PRESET_ID
+    ? ALT_STOCK_CASES.filter(row => row.id === ALT_PRESET_ID)
+    : ALT_STOCK_CASES;
+  assert.equal(selected.length, ALT_PRESET_ID ? 1 : 5,
+    'unknown or incomplete alternate stock selection: ' + String(ALT_PRESET_ID));
+  assert.ok(!process.argv.includes('--web-followup') && !process.argv.includes('--pointer-diagnostic'),
+    'alternate stock matrix cannot be combined with an earlier M11 audit mode');
+  const report = {
+    mission: 'M11 alternate five-preset stock selector/view matrix; reuse R89 dynamics/geometry and R99 large-angle view evidence',
+    runMode: ALT_PRESET_ID ? 'ONE_EXACT_ALTERNATE_STOCK_PRESET' : 'FIVE_EXACT_ALTERNATE_STOCK_PRESETS',
+    sourceBase: ALTERNATE_BASE,
+    sourceRevision: sourceRevision(),
+    selectedPresetIds: selected.map(row => row.id),
+    reuse: {
+      r89: { run: 48035950820, artifact: 16156067160,
+        artifactSha256: 'e598805fe60115217f1ba977a05661d0a051e7a8664a61c395e75629b972b5da',
+        scope: 'six M11 stock states already have R89 direct physics/geometry evidence; no dynamics or direct geometry are repeated' },
+      r99: { run: 48039472226, artifact: 16158116101,
+        scope: 'large-angle representative view 5/5 across web compact/wide/DPR2, immersive app and native standalone; plus POE/layer and 21 originals reused without rerun' }
+    },
+    notRun: [
+      'R99 representative large-angle view rows are not rerun here.',
+      'No animation or physics dynamics are executed.',
+      'No direct mouse geometry gesture or numerical parameter edit is performed.',
+      'No view sizes beyond web 1440x900 DPR1 and native standalone 1920x1080 DPR2 are claimed for these alternate presets.',
+      'No strict A-G model acceptance, hardware/projector/user-device or BYOK acceptance is claimed.',
+      'No other model or excluded module is loaded or exercised.'
+    ],
+    viewMatrix: {
+      web: { width: 1440, height: 900, deviceScaleFactor: 1 },
+      standaloneFile: { width: LARGE.width, height: LARGE.height, deviceScaleFactor: LARGE.dpr, offline: true }
+    },
+    rows: [], images: [], startedAt: new Date().toISOString()
+  };
+  fs.mkdirSync(OUT, { recursive: true });
+  let browser, serverInfo, web, offline;
+  try {
+    browser = await launchBrowser();
+    serverInfo = await startDistServer();
+    report.webOrigin = serverInfo.origin;
+    web = await openWebForAlternate(browser, serverInfo.origin);
+    for (const row of selected) {
+      await runAlternateStockCase(web.page, false, row, web.errors, report, web.spec);
+    }
+    const exportPreset = selected[0].id;
+    const file = exportStandalone(report, exportPreset);
+    report.standaloneExport.initialPreset = exportPreset;
+    offline = await openStandaloneForAlternate(browser, file);
+    for (const row of selected) {
+      await runAlternateStockCase(offline.page, true, row, offline.errors, report, offline.spec);
+    }
+  } finally {
+    if (web) await web.context.close();
+    if (offline) await offline.context.close();
+    if (browser) await browser.close();
+    if (serverInfo) await new Promise((resolve, reject) =>
+      serverInfo.server.close(error => error ? reject(error) : resolve()));
+    report.finishedAt = new Date().toISOString();
+    fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(report, null, 2));
+  }
+  console.log(JSON.stringify(report, null, 2));
+  const holds = report.rows.filter(row => !row.status.startsWith('PASS'));
+  if (holds.length) {
+    console.error('DOT_DIRECT_M11_ALTERNATE_STOCK_VIEW: HOLD (' + holds.length + '/' + report.rows.length + ')');
+    process.exitCode = 1;
+  } else {
+    console.log('DOT_DIRECT_M11_ALTERNATE_STOCK_VIEW: PASS (' + report.rows.length + '/' + report.rows.length + ')');
+  }
+}
 async function main() {
+  if (ALT_MATRIX) return alternateStockMain();
+  assert.equal(ALT_PRESET_ID, null, '--preset-id requires --alternate-stock-matrix');
   fs.mkdirSync(OUT, { recursive: true });
   const report = {
     mission: 'M11 view-only gate: native web compact/wide/2x DPR, real app big-screen/presentation, and disconnected standalone large-display rendering; reuse R89 physics/geometry proofs',
