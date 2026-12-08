@@ -224,7 +224,15 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
   paramSchema,
   presets: waveOpticsPresets,
   defaultView:{scale:0.85},
-  getParamFields:(p)=>paramSchema.filter(f=>['mode','wavelengthNm',...(p.mode==='thin-film-wedge'?['refractiveIndexN2','wedgeAngleDeg','defectMode','halfWaveLoss']:p.mode==='newtons-rings'?['refractiveIndexN2','lensRadiusR','halfWaveLoss']:['slitWidthMicron','slitCountN',...(p.slitCountN>1?['gratingPitchMicron']:[])])].includes(f.key)).map(f=>f.kind==='number'&&f.key==='slitWidthMicron'&&p.slitWidthMicron<=12?{...f,max:12}:f.kind==='number'&&f.key==='gratingPitchMicron'&&p.gratingPitchMicron<=30?{...f,max:30}:f),
+  // Grating presets include exact 633 nm and 589 nm stock wavelengths. With min=400 nm,
+  // a 5 nm native-control step snaps these to 635/590 and marks number inputs step-invalid.
+  // Use 1 nm only for the grating controls: preserve the authored wavelength and physics,
+  // while leaving the shared/base 5 nm step for thin-film and Newton modes unchanged.
+  getParamFields:(p)=>paramSchema
+    .filter(f=>['mode','wavelengthNm',...(p.mode==='thin-film-wedge'?['refractiveIndexN2','wedgeAngleDeg','defectMode','halfWaveLoss']:p.mode==='newtons-rings'?['refractiveIndexN2','lensRadiusR','halfWaveLoss']:['slitWidthMicron','slitCountN',...(p.slitCountN>1?['gratingPitchMicron']:[])])].includes(f.key))
+    .map(f=>f.kind==='number'&&f.key==='wavelengthNm'&&p.mode==='single-slit-grating'?{...f,step:1}:
+      f.kind==='number'&&f.key==='slitWidthMicron'&&p.slitWidthMicron<=12?{...f,max:12}:
+      f.kind==='number'&&f.key==='gratingPitchMicron'&&p.gratingPitchMicron<=30?{...f,max:30}:f),
   engine: {
     createInitialState,
     step: stepWaveOptics,

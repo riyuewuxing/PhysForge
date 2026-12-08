@@ -1,4 +1,4 @@
-// O01 scoped four-stock grating direct-scalar audit (Web + disconnected SingleFile).
+// O01 scoped unresolved-stock grating direct-scalar audit (Web + disconnected SingleFile).
 // The slit/aperture drawing is proportional, not metric; this script never invents a geometric drag.
 // It exercises only the authored apparatus-local numeric controls, then checks exact Fraunhofer
 // observables and independently samples the actual painted profile at measured canvas pixels.
@@ -10,14 +10,14 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-const PRODUCT_BASE_SHA='28d03271a79b3edd198361aec127405d38c3dc76';
+const PRODUCT_BASE_SHA='29108f39208e9fb2bd31bf6dd1be97695e2b0b2a';
 const MODEL='optics-wave-interference';
-const BRANCH='cloud/v4-direct-dot-o01-grating-r188';
+const BRANCH='cloud/v4-direct-dot-o01-lambda-step1';
 const VIEWPORT={width:1440,height:900};
 const FILE_HTML=path.resolve(process.env.PHYSFORGE_O01_FILE_HTML||'artifacts/direct-offline-html/optics-wave-interference.html');
 const OUT=path.resolve('artifacts/o01-grating-direct-delta');
 const CONTROL_BLOBS={
-  'simulations/optics-wave-interference/plugin.ts':'60d3cbe238cd336c21b6539e1249313f91f1e6fb',
+  'simulations/optics-wave-interference/plugin.ts':'ddc250b310194cab7d08758c81c7e15b96a53f18',
   'simulations/optics-wave-interference/engine.ts':'d367b362ea9024128a56a06e35942a9fe539c27a',
   'simulations/optics-wave-interference/presets.ts':'c5eff48375cfe37128e4cceb4176df68e4c65ee6',
   'simulations/optics-wave-interference/sceneGeometry.ts':'ba3c79811da75305088087c0ca8ec9897683646f',
@@ -30,31 +30,33 @@ const STOCKS=[
   {preset:'grating-missing-order-3',name:'d/a=3 missing orders',
    initial:{wavelengthNm:633,slitWidthMicron:4,gratingPitchMicron:12,slitCountN:6},
    plan:'measure N=6 to N=4 visible profile delta; change a=4→6 μm to make d/a=2 and check actual missing second order'},
-  {preset:'grating-rational-missing',name:'rational d/a=2.5',
-   initial:{wavelengthNm:500,slitWidthMicron:2,gratingPitchMicron:5,slitCountN:6},
-   plan:'change wavelength 500→550 nm and d=5→6 μm; independently recompute available and missing integer orders'},
   {preset:'grating-single-slit',name:'N=1 single slit',
    initial:{wavelengthNm:589,slitWidthMicron:4,gratingPitchMicron:12,slitCountN:1},
    plan:'measure profile after a=4→8 μm and N=1→2; verify d field appears only in multi-slit mode'},
   {preset:'grating-overlap-invalid',name:'overlap boundary d<a',
-   initial:{wavelengthNm:633,slitWidthMicron:8,gratingPitchMicron:4,slitCountN:6},
-   plan:'retain invalid a=8,d=4; direct edit d=8 reaches valid equality; a=8.5 returns to invalid without coercion'}
+   // The authored preset omits wavelengthNm; plugin default is 589 nm.
+   initial:{wavelengthNm:589,slitWidthMicron:8,gratingPitchMicron:4,slitCountN:6},
+   plan:'retain invalid a=8,d=4 at authored default λ=589 nm; direct edit d=8 reaches valid equality; a=8.5 returns to invalid without coercion'}
 ];
 const report={
-  scope:'Only O01 single-slit/grating stocks listed below; real Web and disconnected file-origin inputs and output profile. This is not full O01 A–G qualification.',
+  scope:'Only the three unresolved O01 grating stocks listed below; real Web and disconnected file-origin inputs and output profile. The verified rational-ratio stock is reused, not rerun. This is not full O01 A–G qualification.',
+  reusedEvidence:[{preset:'grating-rational-missing',status:'PASS_SCOPED_CANDIDATE',runId:48069002933,artifactId:16171321643,
+    verifiedCoverage:'Web and disconnected file hosts; two scalar edits and three screenshots per host (verified R197 raw receipt).',reusedWithoutReplay:true}],
   branch:BRANCH,productBase:PRODUCT_BASE_SHA,source:null,controlBlobs:null,webBuild:null,fileFixture:null,
   authoredContract:{groupId:'o01-grating-inputs',anchorWorld:{x:-2.05,y:2.18},requiredLayer:'apparatus',
     keys:['wavelengthNm','slitWidthMicron','slitCountN','gratingPitchMicron when slitCountN>1'],
     geometry:'The apparatus drawing is explicitly proportional rather than metric; no fictitious slit-size or pitch drag is attempted.',
     output:'The plotted intensity curve is measured from the actual canvas backing pixels and compared against independent Fraunhofer equations.',
+    wavelengthStep:'Mode-local grating wavelength control uses integer 1 nm increments to retain exact authored 633 nm/589 nm values; thin-film and Newton modes retain the original 5 nm base step.',
     stockIds:STOCKS.map(s=>s.preset)},
   physicalContracts:{
     validDomain:'For N>1: d ≥ a; d<a is invalid and must not silently alter either entered dimension. Equality d=a is the exact valid boundary used by this model.',
     orderDomain:'kmax=floor(d/λ), with λ converted to micrometres; only positive integer orders k≤kmax are physically propagating in this 1-D far-field model.',
     missingOrder:'An order k is suppressed only when the single-slit zero a·sinθ=mλ coincides with grating maximum d·sinθ=kλ; equivalently k·a/d is a positive integer.',
     intensity:'I/I0=sinc²(πa q/λ)·[sinc(Nγ)/sinc(γ)]², γ=πd q/λ, with the multi-slit factor evaluated in its stable periodic form; N=1 reduces to the single-slit envelope.'},
-  exclusions:['No Newton/wedge row is rerun.','No geometric drag is invented for proportional slit graphics.',
-    'No product, shared UI, workflow, ledger, or formal admission change.','No Actions, private runner, local device, or hardware claim.'],
+  exclusions:['No Newton/wedge row is rerun.','grating-rational-missing is preserved from its verified R197 receipt and is not replayed.',
+    'No geometric drag is invented for proportional slit graphics.','No shared UI, workflow, ledger, or formal admission change.',
+    'No Actions, private runner, local device, or hardware claim.'],
   cases:[],images:[],externalRequests:[],pageErrors:[],failedResponses:[],rowFailures:[],hostFailures:[],hostDiagnostics:[],status:'NOT_RUN'
 };
 const canvasId=host=>host==='file'?'sf-canvas':'simulation-canvas';
@@ -82,6 +84,8 @@ function validateProductSource(){
     'group exposes wavelength, slit width and discrete N; d is included only for multiple slits');
   assert.ok(plugin.includes('A single-slit/grating picture is explicitly proportional, not metric;'),
     'no proportional schematic dimension is presented as a draggable metric size');
+  assert.ok(plugin.includes("f.key==='wavelengthNm'&&p.mode==='single-slit-grating'?{...f,step:1}:"),
+    'only the renderer-facing grating wavelength field uses a 1 nm step');
   const stamp=JSON.parse(fs.readFileSync('apps/web/dist/t02-build-provenance.json','utf8'));
   assert.equal(stamp.source,head,'Web artifact provenance pins the candidate source');
   const bytes=fs.readFileSync(FILE_HTML),digest=sha(bytes);
@@ -92,7 +96,7 @@ function validateProductSource(){
     directScalarGroupKeys:'wavelengthNm, slitWidthMicron, slitCountN; gratingPitchMicron iff slitCountN>1',
     gratingGetControlHandles:'returns [] for the single-slit/grating mode because the pictured apertures are proportional, not metric',
     groupPosition:'(-2.05, 2.18) world units; requires the visible apparatus layer',
-    directScalarInputType:'schema-constrained numeric fields; slitCountN has integer step 1'
+    directScalarInputType:'schema-constrained numeric fields; slitCountN has integer step 1; grating wavelength is integer step 1 nm only in grating mode'
   };
   return {head,blobs,stamp,file:{path:path.relative(process.cwd(),FILE_HTML),bytes:bytes.length,sha256:digest,source:head}};
 }
@@ -237,7 +241,7 @@ async function inspectLocalGroup(page,host,p,row){
   assert.ok(placement.error<=3.5,'measured scalar control is placed at an actual renderer-mapped object-local anchor');
   // O01 intentionally narrows each direct scalar's upper bound for the
   // classroom-scale regime; assert the actual dynamic getParamFields contract.
-  const specs={wavelengthNm:{min:400,max:700,step:5,unit:'nm'},
+  const specs={wavelengthNm:{min:400,max:700,step:1,unit:'nm'},
     slitWidthMicron:{min:1,max:p.slitWidthMicron<=12?12:50,step:.5,unit:'μm'},
     gratingPitchMicron:{min:4,max:p.gratingPitchMicron<=30?30:200,step:1,unit:'μm'},
     slitCountN:{min:1,max:12,step:1,unit:'条'}};
@@ -250,11 +254,13 @@ async function inspectLocalGroup(page,host,p,row){
     assert.ok(form.includes(unit),'model-local numeric value includes correct unit for '+key);
     fields[key]={value:Number(await input.inputValue()),type:await input.getAttribute('type'),
       min:await input.getAttribute('min'),max:await input.getAttribute('max'),step:await input.getAttribute('step'),
+      validity:await input.evaluate(el=>({valid:el.checkValidity(),stepMismatch:el.validity.stepMismatch})),
       label:form.replace(/\s+/g,' ').trim()};
     assert.equal(fields[key].type,'number','physical input is a precise numeric control: '+key);
     assert.ok(close(Number(fields[key].min),spec.min,1e-12)&&close(Number(fields[key].max),spec.max,1e-12)&&
       close(Number(fields[key].step),spec.step,1e-12),'direct scalar input preserves schema min/max/step for '+key);
     assert.ok(close(fields[key].value,p[key],1e-10),'direct local '+key+' matches actual current model input');
+    assert.ok(fields[key].validity.valid,'authored direct '+key+' value is valid under active mode-local constraints');
   }
   const pitchInput=page.getByTestId('direct-scalar-value-gratingPitchMicron');
   if(p.slitCountN===1)assert.equal(await pitchInput.count(),0,'d is omitted for the true N=1 single-slit limit');
@@ -381,14 +387,6 @@ async function runStock(page,host,stock){
     const lambda=lamUm(p),q1=lambda/p.gratingPitchMicron,q2=2*lambda/p.gratingPitchMicron;
     await samplePaintedProfile(page,host,row,p,q1,'first permitted grating maximum');
     await samplePaintedProfile(page,host,row,p,q2,'second order suppressed by a/d integer coincidence');
-  }else if(stock.preset==='grating-rational-missing'){
-    let q=await readCanvas(page,host);assertFrame(q.frame,p,row.preset+' before lambda edit');
-    await editScalar(page,host,row,p,'wavelengthNm',550);
-    assert.equal(row.edits.at(-1).frame.maxOrder,9,'550 nm and d=5 μm propagate only orders through k=9');
-    await editScalar(page,host,row,p,'gratingPitchMicron',6);
-    const lambda=lamUm(p),q3=3*lambda/p.gratingPitchMicron,q2=2*lambda/p.gratingPitchMicron;
-    await samplePaintedProfile(page,host,row,p,q3,'third order suppressed after changing d/a to 3');
-    await samplePaintedProfile(page,host,row,p,q2,'second order remains allowed after pitch edit');
   }else if(stock.preset==='grating-single-slit'){
     const before=await samplePaintedProfile(page,host,row,p,.05463,'single-slit envelope before width edit');
     await editScalar(page,host,row,p,'slitWidthMicron',8);
@@ -494,11 +492,11 @@ async function main(){
     try{await runHost(host);}
     catch(error){report.hostFailures.push({host,error:String(error?.stack||error)});}
   }
-  const complete=report.cases.length===8;
+  const complete=report.cases.length===6;
   const allPassed=complete&&report.cases.every(r=>r.status==='PASS_SCOPED_CANDIDATE'&&r.profileSamples.length>=2)&&
     report.hostFailures.length===0&&report.hostDiagnostics.length===0;
   report.status=allPassed?'PASS_SCOPED_CANDIDATE':'FAIL_OR_HOLD';
-  if(!allPassed)fatal=new Error('One or more of the eight independent O01 grating rows did not pass; see report.json failures for the remaining rows.');
+  if(!allPassed)fatal=new Error('One or more of the six unresolved O01 grating rows did not pass; see report.json for scoped row failures.');
 }
 try{await main();}
 catch(error){fatal=error;report.status='FAIL_OR_HOLD';report.fatal=String(error?.stack||error);}

@@ -18,6 +18,45 @@ function getPreset(idx: number): WaveOpticsParams {
   return resolvePluginParams(opticsWaveInterferencePlugin.paramSchema, waveOpticsPresets[idx]!.params);
 }
 
+describe('O01 mode-specific wavelength control increments',()=>{
+  it('uses integral 1 nm edits only in grating mode and retains every authored preset wavelength',()=>{
+    const exactGratingWavelengths=new Map<string,number>([
+      ['grating-missing-order-3',633],
+      ['grating-rational-missing',500],
+      ['grating-single-slit',589],
+      ['grating-overlap-invalid',589]
+    ]);
+    const gratingPresetIds:string[]=[];
+    for(const preset of waveOpticsPresets){
+      const params=resolvePluginParams(opticsWaveInterferencePlugin.paramSchema,preset.params);
+      expect(Number.isInteger(params.wavelengthNm)).toBe(true);
+      const wavelengthField=opticsWaveInterferencePlugin.getParamFields?.(params)
+        .find(field=>field.key==='wavelengthNm');
+      expect(wavelengthField).toMatchObject({
+        kind:'number',
+        unit:'nm',
+        step:params.mode==='single-slit-grating'?1:5
+      });
+      if(params.mode==='single-slit-grating'){
+        gratingPresetIds.push(preset.id);
+        expect(exactGratingWavelengths.has(preset.id)).toBe(true);
+        expect(params.wavelengthNm).toBe(exactGratingWavelengths.get(preset.id));
+        expect(opticsWaveInterferencePlugin.getDirectScalarGroups?.(params)
+          .find(group=>group.id==='o01-grating-inputs')?.keys).toContain('wavelengthNm');
+      }
+    }
+    expect([...gratingPresetIds].sort()).toEqual([...exactGratingWavelengths.keys()].sort());
+
+    // The shared/base schema stays at 5 nm for wedge/Newton; only the grating
+    // renderer-facing field spec is overridden. Parameter resolution clamps but
+    // does not quantize the requested physical wavelength.
+    expect(opticsWaveInterferencePlugin.paramSchema.find(field=>field.key==='wavelengthNm'))
+      .toMatchObject({kind:'number',unit:'nm',step:5});
+    const grating=getPreset(waveOpticsPresets.findIndex(preset=>preset.id==='grating-missing-order-3'));
+    expect(resolvePluginParams(opticsWaveInterferencePlugin.paramSchema,{...grating,wavelengthNm:632}).wavelengthNm).toBe(632);
+  });
+});
+
 describe('optics-wave-interference wedge, Newton rings & missing order (O01)', () => {
   it('verifies air wedge fringe spacing delta_x = lambda/(2 n tan alpha) within < 1e-6', () => {
     const p = getPreset(0);

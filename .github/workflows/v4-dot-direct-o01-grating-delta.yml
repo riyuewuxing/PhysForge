@@ -1,4 +1,4 @@
-name: PhysForge Dot O01 eight independent exact grating host rows (R197)
+name: PhysForge Dot O01 three remaining grating presets across both hosts (R209)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,6 +72,8 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Test model-local exact grating wavelengths without changing other modes
+        run: pnpm exec vitest run simulations/optics-wave-interference/engine.test.ts
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
