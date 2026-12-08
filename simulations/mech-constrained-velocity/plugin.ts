@@ -6,6 +6,7 @@ import {
   drawGlowVectorArrow,
   resolveAndDrawLabels,
   type CanvasLabel,
+  type ControlHandle,
   type DiagramPrimitive,
   type LabelObstacle,
   type ParamFieldSpec,
@@ -153,6 +154,44 @@ function handle(s:ConstrainedVelocityState){
   const position=s.mode==='wedge-rod'?{x:A.x,y:D*Math.tan(a)}:A;
   return {origin,position};
 }
+function prescribedSpeedHandle(s:ConstrainedVelocityState):ControlHandle{
+  const scale=.3;
+  let axis:Point,origin:Point,label:string;
+  if(s.mode==='rope-pull-boat'||s.mode==='dual-rope-pull'){
+    axis=s.constraints[0]!.unit;
+    const other=s.posB;
+    const normal={x:-axis.y,y:axis.x};
+    origin={x:(s.posA.x+other.x)/2+normal.x*.12*s.size,y:(s.posA.y+other.y)/2+normal.y*.12*s.size};
+    label=s.mode==='rope-pull-boat'?'u收=':'u₁收=';
+  }else if(s.mode==='ladder-wall'){
+    axis={x:0,y:-1};
+    origin={x:-.16*s.size,y:s.posA.y/2};
+    label='u_A↓=';
+  }else{
+    axis={x:1,y:0};
+    origin={x:s.posA.x+s.size/3,y:s.size*Math.tan(s.initialAngleDeg*Math.PI/180)/3};
+    label='v楔→=';
+  }
+  const position={x:origin.x+axis.x*scale*s.driveSpeed,y:origin.y+axis.y*scale*s.driveSpeed};
+  return {id:'prescribed-speed',label:label+s.driveSpeed.toFixed(1)+' m/s',origin,position,
+    hitSegment:{from:origin,to:position},handleKind:'vector',showWhenIdle:true,color:'#fb7185',
+    onDrag:wp=>{
+      const requested=((wp.x-origin.x)*axis.x+(wp.y-origin.y)*axis.y)/scale;
+      return {driveSpeed:Math.max(0,Math.min(5,Math.round(requested*2)/2))};
+    }};
+}
+function geometrySizeHandle(s:ConstrainedVelocityState):ControlHandle{
+  const D=s.size,a=s.initialAngleDeg*Math.PI/180,minimum=s.mode==='rope-pull-boat' ? 0.5 : 1;
+  const sizeFrom=(value:number)=>Number(Math.max(minimum,Math.min(4,minimum+Math.round((value-minimum)/.2)*.2)).toFixed(1));
+  const make=(position:Point,label:string,read:(wp:Point)=>number):ControlHandle=>({
+    id:'geometry-size',label,position,handleKind:'point',showWhenIdle:false,color:'#38bdf8',
+    onDrag:wp=>({heightOrLength:sizeFrom(read(wp))})
+  });
+  if(s.mode==='rope-pull-boat')return make(s.posB,'H='+D.toFixed(1)+' m',wp=>wp.y);
+  if(s.mode==='ladder-wall')return make(s.posB,'L='+D.toFixed(1)+' m',wp=>wp.x/Math.max(1e-12,Math.cos(a)));
+  if(s.mode==='wedge-rod')return make({x:s.posA.x+D,y:0},'D='+D.toFixed(1)+' m',wp=>wp.x-s.posA.x);
+  return make(s.anchorRight??{x:D,y:0},'D='+D.toFixed(1)+' m',wp=>wp.x-(s.posB?.x??0));
+}
 export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<ConstrainedVelocityParams,ConstrainedVelocityState>({
   meta:{id:'mech-constrained-velocity',title:'关联速度（绳拉船 / 靠墙杆 / 接触面分解）(M03)',textbookRef:'人教版 必修第二册 第五章 第1–2节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.1.0'},
   defaultView:{scale:(p,v)=>initialCamera(p,v).scale,offsetRatioX:(p,v)=>initialCamera(p,v).offsetRatioX,offsetRatioY:(p,v)=>initialCamera(p,v).offsetRatioY},
@@ -180,7 +219,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
           s.mode==='wedge-rod'?Math.atan2(Math.max(0,wp.y),Math.max(.001,h.origin.x-wp.x)):
           Math.atan2(Math.max(0,-wp.y),s.size/2);
         return {initialAngleDeg:Math.max(15,Math.min(75,Math.round(rad*180/Math.PI)))};
-      }}];
+      }},geometrySizeHandle(s),prescribedSpeedHandle(s)];
   },
   // The prescribed trajectory does not determine constraint forces. Only the
   // explicitly specified payload's gravity is known, never its net force.

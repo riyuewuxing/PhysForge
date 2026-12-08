@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type ControlHandle } from '@physforge/sim-sdk';
 import { equilibriumPresets } from './presets.js';
 import { activePulleyTriangleDrop } from './activePulleyTriangleLayout.js';
 import { auxiliaryItems, anglePlotItems, shiftedAnalysis, type AnalysisRole, type AnalysisItem } from './analysis.js';
@@ -199,6 +199,32 @@ export function equilibriumGeometry(s: EquilibriumState) {
   return {structure,arrows,triangle,scale};
 }
 
+function geometryInputHandles(s:EquilibriumState):ControlHandle[]{
+  const handles:ControlHandle[]=[];
+  const snap=(value:number,min:number,max:number,step:number)=>Number(Math.max(min,Math.min(max,min+Math.round((value-min)/step)*step)).toFixed(1));
+  if(s.mode==='dead-knot-rotate'){
+    const origin=s.point,position=shift(origin,s.direction1,1.48),alphaDeg=Math.atan2(-s.direction1.x,s.direction1.y)*180/Math.PI;
+    handles.push({id:'support-angle',label:'α='+alphaDeg.toFixed(0)+'°',origin,position,handleKind:'angle',showWhenIdle:false,color:'#38bdf8',
+      onDrag:wp=>({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(origin.x-wp.x,wp.y-origin.y)*180/Math.PI))),autoSweep:false})});
+  }
+  if(isRodMode(s.mode)&&s.rod){
+    const origin=s.point,pivot=s.rod.pivot,ratio=.6,alphaDeg=Math.atan2(s.rod.axis.y,s.rod.axis.x)*180/Math.PI;
+    handles.push({id:'rod-axis-angle',label:'α='+alphaDeg.toFixed(0)+'°',origin:pivot,position:origin,handleKind:'angle',showWhenIdle:false,color:'#38bdf8',
+      onDrag:wp=>({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(wp.y-pivot.y,wp.x-pivot.x)*180/Math.PI))),autoSweep:false})});
+    handles.push({id:'rod-length',label:'L='+s.rod.lengthM.toFixed(1)+' m',origin,position:{x:origin.x+ratio*(pivot.x-origin.x),y:origin.y+ratio*(pivot.y-origin.y)},
+      handleKind:'radius',showWhenIdle:false,color:'#4ade80',
+      onDrag:wp=>({rodLengthM:snap(Math.hypot(wp.x-origin.x,wp.y-origin.y)/ratio,.6,1.5,.1),autoSweep:false})});
+  }
+  if(s.mode==='hemisphere-suspension'&&s.sphere){
+    const radius=s.sphere.radius,height=s.sphere.height;
+    handles.push({id:'hemisphere-radius',label:'R='+radius.toFixed(1)+' m',origin:O,position:{x:0,y:-radius},handleKind:'radius',showWhenIdle:false,color:'#4ade80',
+      onDrag:wp=>({radiusM:snap(Math.hypot(wp.x,wp.y),.5,1.5,.1),autoSweep:false})});
+    handles.push({id:'anchor-height',label:'h='+height.toFixed(1)+' m',origin:{x:0,y:radius},position:s.sphere.anchor,handleKind:'vector',showWhenIdle:false,color:'#38bdf8',
+      onDrag:wp=>({anchorHeightM:snap(wp.y-radius,.2,1.2,.1),autoSweep:false})});
+  }
+  return handles;
+}
+
 export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumParams,EquilibriumState>({
   meta: { id:'mech-dynamic-equilibrium',title:'动态平衡几何图解（活结/死结/矢量三角形）(M02)',
     textbookRef:'人教版 必修第一册 第三章 第4节',curriculumTags:['物理观念','科学思维'],difficulty:'高三一轮',version:'2.2.0' },
@@ -219,11 +245,11 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
     {id:'angle-curve',label:'力—角度函数（优先于辅助圆）',defaultVisible:false}],
   telemetryChannels:[{key:'force1',label:'F₁ 张力/支持力',unit:'N',color:'#38bdf8'},
     {key:'force2',label:'F₂ 拉力/张力',unit:'N',color:'#f472b6'},{key:'angleDeg',label:'扫描角度',unit:'°',color:'#fbbf24'}],
-  getControlHandles:(s,p)=>[{
+  getControlHandles:(s,p)=>s.t>0?[]:[{
     id:'pull-angle',label:(s.mode==='dead-knot-rotate'||s.rod?'β=':'θ=')+s.activeAngleDeg.toFixed(0)+'°',
     position:s.sphere?s.point:shift(s.point,isSupport(s)?s.direction1:s.direction2,1.48),origin:s.sphere?O:s.point,handleKind:'angle',showWhenIdle:!s.sphere,color:'#f472b6',
     onDrag:wp=>({sweepAngleDeg:boundedAngle(s.mode,Math.round(Math.atan2(isSupport(s)?-wp.x:wp.y,isSupport(s)?wp.y:s.rod?-wp.x:wp.x)*180/Math.PI),p),autoSweep:false})
-  }],
+  },...geometryInputHandles(s)],
   getForceVectors:s=>{
     const result:ForceVectorItem[]=[{id:'mg',label:'mg',origin:s.point,force:s.gravity,color:'#fbbf24',category:'gravity',unit:'N'}];
     if(s.status==='balanced')result.unshift(
