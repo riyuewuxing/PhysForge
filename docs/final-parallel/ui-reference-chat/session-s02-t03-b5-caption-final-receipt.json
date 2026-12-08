@@ -1,0 +1,58 @@
+{
+  "session": 2,
+  "turn": 3,
+  "scope": "B5 stock desktop handle caption absolute clearance",
+  "product": "02c52b3bbd9e6b4758d4dae01e6620880e52532e",
+  "source": "c378e3381e5d7cc355694cf72ebc1079c81c5af3",
+  "entry": "/PhysForge/assets/index-DnUHKvhq.js",
+  "run": 48050836029,
+  "jobs": "4/4 terminal success",
+  "baseline": "5ea7402878f02e3d4071e346f060c2eaa97b7f4f",
+  "dist": {
+    "id": 16161159833,
+    "sha256": "84c0424e30b04cf4f49cc72d6da617a599c2ed2f44a70f60776511ba64b0e8b5",
+    "members": 648,
+    "manifestSha256": "638a140257db0e5d0765ab0c677cbd6bd5aa473deb2020dea0a8d79eedcde904"
+  },
+  "proof": {
+    "id": 16163845007,
+    "sha256": "0c113bde46df751484f4d425c523491a40299a21132b35760367bcebe09ba749"
+  },
+  "matrix": {
+    "artifacts": [
+      {
+        "id": 16162942647,
+        "sha256": "757d4f8426d8ff63a02f53f683bacfded7613b675a98c0bdfc638a6c6047d789"
+      },
+      {
+        "id": 16163552140,
+        "sha256": "651edaf41b242420362b754a8384336688c5a6f46ea305d6ed6b3d2a1dd25b78"
+      }
+    ],
+    "paired": 96,
+    "labelsPerPhase": 864,
+    "arcRecordsPerPhase": 276,
+    "baselineDefects": 30,
+    "pilotDefects": 14,
+    "finalDefects": 0,
+    "verifiedPng": 192,
+    "actualModelFontAndIdentityEqual": true,
+    "actualArcAndPhysicsViewEqual": true,
+    "fonts": {
+      "reference": "11/12 unchanged",
+      "studio1733": "11/12→15/16",
+      "stage1733": "11/12→17/18",
+      "studio4k": "11/12→37/40",
+      "stage4k": "11/12→41/45"
+    }
+  },
+  "regressions": {
+    "artifact": 16163343059,
+    "sha256": "eb449a747a503a23cbc953f0de0981469f978859d9948636e35c2365ca042f50",
+    "shell": 18,
+    "optics": 29,
+    "wave": 19
+  },
+  "verification": "five ZIP CRC/digests, all648 dist member hashes,192 paired PNG hashes; exact label and arc data; all large and reference stock desktop idle/hover zero measured defects",
+  "remaining": "B5 actual drag and disconnected hover after Dot merge; other host captions and real hardware; no formal acceptance change"
+}
