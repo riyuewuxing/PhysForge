@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-08",
+  "scope": "Model-local direct-input implementation for M01 mech-kinematics-chase and M11 mech-shm-resonance",
+  "repository": "riyuewuxing/PhysForge",
+  "visibility": "public",
+  "branch": "cloud/v4-direct-dot-m01-m11",
+  "base": "ba8c3ee696b9a75f796c7a24300b932f23a45ffe",
+  "productCommit": "5872a3c07c19816f0dd38df0a670343e6a16a7c2",
+  "changedFiles": [
+    "simulations/mech-kinematics-chase/plugin.ts",
+    "simulations/mech-kinematics-chase/directManipulation.test.ts",
+    "simulations/mech-shm-resonance/plugin.ts",
+    "simulations/mech-shm-resonance/directManipulation.test.ts"
+  ],
+  "implementation": {
+    "M01": {
+      "G": [
+        "xB0 via visible B-car body segment; t=0 only; 5..80m step1"
+      ],
+      "S": [
+        "vA0",
+        "aA",
+        "reactionTime",
+        "massA",
+        "vB0",
+        "aB",
+        "massB"
+      ],
+      "D": [
+        "legacy scenario string is preset provenance only; selector hidden because engine does not branch on it"
+      ],
+      "O": [
+        "current positions/velocities/accelerations, minGap, event roots"
+      ]
+    },
+    "M11": {
+      "G": [
+        "actual initial bob point maps to lengthL and initialAngleDeg, schema-quantized; t=0 only"
+      ],
+      "S": [
+        "gravityG",
+        "massM; dampingGamma in damped/forced; driveAccelAmp,driveOmega in forced"
+      ],
+      "D": [
+        "mode selection remains discrete inspector control"
+      ],
+      "O": [
+        "nonlinear state/energy, heat/work, events, reference-circle/analytic response outputs"
+      ]
+    }
+  },
+  "tests": {
+    "files": [
+      "simulations/mech-kinematics-chase/directManipulation.test.ts",
+      "simulations/mech-shm-resonance/directManipulation.test.ts"
+    ],
+    "command": "pnpm exec vitest run simulations/mech-kinematics-chase/directManipulation.test.ts simulations/mech-shm-resonance/directManipulation.test.ts",
+    "status": "NOT_RUN_READ_ONLY_SUBAGENT_ENVIRONMENT",
+    "reason": "Root will run approved public scoped tests on composed branch; subagent has no writable cloud checkout/runtime."
+  },
+  "browser": {
+    "status": "NOT_RUN",
+    "screenshots": 0,
+    "artifacts": [],
+    "oracles": "Expected world-coordinate actions and values are documented in pkg-m01-m11.md; no observation claimed."
+  },
+  "offlineFileUrl": "NOT_RUN",
+  "touchHardware": "NOT_RUN",
+  "formalQualification": "UNCHANGED_NOT_SIGNED",
+  "protectedBoundaries": [
+    "No shared host/UI/CI",
+    "No S03 or weapon-specific scope",
+    "No local MCP",
+    "No main merge/deploy/publish",
+    "No formal ledger changes"
+  ],
+  "status": "CODE_AND_TESTS_COMMITTED; SCOPED_VALIDATION_AND_BROWSER_ORACLES_PENDING"
+}

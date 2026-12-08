@@ -94,6 +94,18 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
   paramSchema,
   presets:rutherfordBohrPresets,
   getParamFields:p=>paramSchema.filter(f=>(p.mode==='rutherford'?['mode','alphaEnergyMev','targetZ','impactParamFm']:['mode','excitedLevelN','populationMode','probeKind','probeEnergyEv']).includes(f.key)),
+  getDirectScalarGroups:p=>p.mode==='rutherford'
+    ?[
+      {id:'n02-rutherford-alpha',label:'α 粒子初动能',keys:['alphaEnergyMev'],
+        position:{x:-2.66,y:1.48},requiredLayer:'main'},
+      {id:'n02-rutherford-target',label:'靶核电荷',keys:['targetZ'],
+        position:{x:-.64,y:-.30},requiredLayer:'main'}
+    ]:[
+      {id:'n02-bohr-emission',label:'发光原子',keys:['excitedLevelN','populationMode'],
+        position:{x:-2.35,y:2.62},requiredLayer:'main'},
+      {id:'n02-bohr-probe-kind',label:'基态探针类型',keys:['probeKind'],
+        position:{x:2.25,y:-3.55},requiredLayer:'main'}
+    ],
   timeSemantics:p=>p.mode==='bohr'?'static-analytic':'evolving',
   engine:{createInitialState,step:stepRutherfordBohr,computeObservables,checkInvariants},
   layers:[{id:'main',label:'真实轨迹 / 能级与光谱',defaultVisible:true}],
@@ -185,10 +197,18 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
     }
     resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,[...(viewport.hostLabelObstacles??[]),...handleObstacles,...fixed.map(v=>({x:v.x,y:v.y,width:ctx.measureText(v.text).width,height:labelPx+4}))]);ctx.restore();
   },
-  getControlHandles:(_s,p)=>p.mode==='rutherford'?[{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_X,y:p.impactParamFm/65},origin:{x:IMPACT_RAIL_X,y:0},handleKind:'point',color:'#38bdf8',
-    onDrag:world=>({impactParamFm:Math.max(-80,Math.min(80,Math.round(world.y*65/5)*5))})}]:
-    [{id:'probe-energy',label:'E='+p.probeEnergyEv.toFixed(2)+' eV',position:{x:PROBE_RAIL.x+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w,y:PROBE_RAIL.y},handleKind:'point',color:'#fbbf24',
-      onDrag:world=>({probeEnergyEv:Math.max(PROBE_RAIL.min,Math.min(PROBE_RAIL.max,Math.round((PROBE_RAIL.min+(world.x-PROBE_RAIL.x)/PROBE_RAIL.w*(PROBE_RAIL.max-PROBE_RAIL.min))*100)/100))})}],
+  getControlHandles:(s,p)=>{
+    // Rutherford inputs are initial conditions. Editing b after elapsed trajectory
+    // time would trigger the engine's input-key reset and visually teleport the α.
+    if(p.mode==='rutherford'){
+      if(s.mode!=='rutherford'||s.t!==0)return [];
+      return [{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_X,y:p.impactParamFm/65},origin:{x:IMPACT_RAIL_X,y:0},handleKind:'point',color:'#38bdf8',
+        onDrag:world=>({impactParamFm:Math.max(-80,Math.min(80,Math.round(world.y*65/5)*5))})}];
+    }
+    if(s.mode!=='bohr')return [];
+    return [{id:'probe-energy',label:'E='+p.probeEnergyEv.toFixed(2)+' eV',position:{x:PROBE_RAIL.x+(p.probeEnergyEv-PROBE_RAIL.min)/(PROBE_RAIL.max-PROBE_RAIL.min)*PROBE_RAIL.w,y:PROBE_RAIL.y},handleKind:'point',color:'#fbbf24',
+      onDrag:world=>({probeEnergyEv:Math.max(PROBE_RAIL.min,Math.min(PROBE_RAIL.max,Math.round((PROBE_RAIL.min+(world.x-PROBE_RAIL.x)/PROBE_RAIL.w*(PROBE_RAIL.max-PROBE_RAIL.min))*100)/100))})}];
+  },
   getForceVectors:s=>{
     if(s.mode!=='rutherford')return [];
     const p=s.sample,r=Math.hypot(p.x,p.y),mag=NUCLEAR_SCALE.forceUnit*s.rutherford.kappaDimless/(r*r);

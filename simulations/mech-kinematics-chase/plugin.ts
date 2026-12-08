@@ -106,7 +106,20 @@ function tickStep(span:number,minimumStep=0):number{
 export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<KinematicsChaseParams,KinematicsChaseState>({
   meta:{id:'mech-kinematics-chase',title:'运动学追及相遇与多过程图像 (M01)',textbookRef:'人教版 必修第一册 第二章 第4节',curriculumTags:['物理观念','科学思维','科学探究'],difficulty:'高三一轮',version:'2.0.0'},
   defaultView:{minScale:.001,scale:(p,{width,height})=>.58*width/(teachingExtent(p)*.24*Math.min(width,height)),offsetRatioX:-.30,offsetRatioY:-.07},
-  paramSchema,presets:kinematicsChasePresets,
+  paramSchema,
+  // scenario is legacy preset provenance: the analytic engine does not branch on it.
+  // Keep each teaching situation selectable through PresetSpec, not as a no-op physics input.
+  getParamFields:()=>paramSchema.filter(field=>field.key!=='scenario'),
+  presets:kinematicsChasePresets,
+  getDirectScalarGroups:p=>{
+    const {lane}=chaseSceneLayout(createInitialState(p),p);
+    return [
+      {id:'chase-a-initial-inputs',label:'A 车初始运动与合力假设',
+        keys:['vA0','aA','reactionTime','massA'],position:{x:0,y:lane},requiredLayer:'cars'},
+      {id:'chase-b-initial-inputs',label:'B 车初始运动与合力假设',
+        keys:['vB0','aB','massB'],position:{x:p.xB0,y:-lane},requiredLayer:'cars'}
+    ];
+  },
   engine:{createInitialState,step:stepKinematicsChase,computeObservables,checkInvariants},
   layers:[{id:'cars',label:'A/B 质点示意',defaultVisible:true},{id:'eventPins',label:'精确临界事件',defaultVisible:true}],
   telemetryChannels:[
@@ -126,7 +139,32 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
       {id:'net-force-b',label:'B 合力 (mB aB)',origin:{x:s.xB,y:-lane},force:{x:mb*s.aBCurrent,y:0},color:'#f472b6',category:'net' as const,unit:'N'}];
     return a.filter(f=>f.force.x!==0);
   },
-  getControlHandles:(s,p)=>s.t===0?[{id:'initial-gap',label:'初始间距',position:{x:s.xB,y:-chaseSceneLayout(s,p).lane},handleKind:'point',showWhenIdle:false,color:'#f472b6',onDrag:wp=>({xB0:Math.max(5,Math.min(80,Math.round(wp.x)))})}]:[],
+  getControlHandles:(s,p,viewport)=>{
+    if(s.t!==0)return [];
+    const {extent,lane}=chaseSceneLayout(s,p);
+    const position={x:p.xB0,y:-lane};
+    let hitSegment: {from:{x:number;y:number};to:{x:number;y:number}}|undefined;
+    if(viewport){
+      const m=createWorldMapper(viewport);
+      if(Number.isFinite(m.ppm)&&m.ppm>0){
+        const mark=chaseMarkScale(viewport);
+        const direct=(viewport as Viewport & {directApparatusMarks?:boolean}).directApparatusMarks===true;
+        const size=chaseCarGlyphSize(m.len(extent),m.len(lane),mark,direct);
+        const halfWidth=size/(2*m.ppm),bodyCenterY=position.y-size*.62*.11/m.ppm;
+        hitSegment={from:{x:position.x-halfWidth,y:bodyCenterY},to:{x:position.x+halfWidth,y:bodyCenterY}};
+      }
+    }
+    return [{
+      id:'initial-gap',label:'初始间距 xB₀='+p.xB0.toFixed(0)+' m',
+      position,handleKind:'point' as const,showWhenIdle:false,color:'#f472b6',requiredLayer:'cars',
+      ...(hitSegment?{hitSegment}:{}),
+      onDrag:wp=>{
+        if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {xB0:p.xB0};
+        const bounded=Math.max(5,Math.min(80,wp.x));
+        return {xB0:Math.round(bounded)};
+      }
+    }];
+  },
   referenceFrames:[{id:'car-a',label:'A车随动坐标（平移）',description:'仅平移原点；A 加速时为非惯性参考系。',getOrigin:s=>({x:s.xA,y:0}),getVelocity:s=>({x:s.vA,y:0})}],
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-kinematics-chase',title:'追及相遇多过程',params}),importScene:dsl=>dsl.params as Partial<KinematicsChaseParams>},
   exportDiagramIR:(s,p,options)=>{

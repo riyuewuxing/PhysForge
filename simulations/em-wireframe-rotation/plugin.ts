@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ControlHandle, type DiagramPrimitive, type DirectScalarGroup, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
 import { wireframePresets } from './presets.js';
 import {
   checkInvariants,
@@ -128,6 +128,26 @@ function outline(y:number,L:number,shape:WireframeParams['loopShape']):{x:number
   if(shape==='triangle')return [{x:0,y:y+r},{x:-r,y:y-r},{x:r,y:y-r},{x:0,y:y+r}];
   return [{x:-r,y:y+r},{x:r,y:y+r},{x:r,y:y-r},{x:-r,y:y-r},{x:-r,y:y+r}];
 }
+function isDirectInitialState(s:WireframeState):boolean{
+  return Number.isFinite(s.t)&&s.t===0&&s.events.length===0;
+}
+function snapDirectInput(raw:number,min:number,max:number,step:number):number|undefined{
+  if(!Number.isFinite(raw)||!Number.isFinite(min)||!Number.isFinite(max)||!Number.isFinite(step)||step<=0)return undefined;
+  const bounded=Math.max(min,Math.min(max,raw)),decimals=(String(step).split('.')[1]??'').length;
+  return Number((min+Math.round((bounded-min)/step)*step).toFixed(decimals));
+}
+function loopSizeAnchor(s:WireframeState,p:WireframeParams):{x:number;y:number}{
+  const L=p.loopSizeL,cy=s.centerY;
+  if(p.mode!=='wireframe-gravity-fall')return {x:L*Math.cos(s.angleRad),y:L*Math.sin(s.angleRad)};
+  if(p.loopShape==='circle')return {x:L/2,y:cy};
+  if(p.loopShape==='triangle')return {x:L/2,y:cy-L/2}; // real lower-right vertex of the base-down triangle
+  return {x:L/2,y:cy+L/2}; // real upper-right corner of the square
+}
+function fallFieldGlyphAnchor(p:WireframeParams):{x:number;y:number}{
+  const rows=p.fieldProfile==='linear-gradient'?6:3,H=p.zoneHeightH;
+  const extent=p.fieldProfile==='linear-gradient'?2*H:H;
+  return {x:-1.5+.5*3/7,y:-extent*(.5/rows)};
+}
 export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<WireframeParams, WireframeState>({
   meta: {
     id: 'em-wireframe-rotation',
@@ -184,10 +204,57 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
       : [],
   referenceFrames:[{id:'loop-comoving',label:'平动线框随动系',getOrigin:(s,p)=>({x:0,y:p.mode==='wireframe-gravity-fall'?s.centerY:0}),
     getVelocity:(s,p)=>({x:0,y:p.mode==='wireframe-gravity-fall'?s.vy:0})}],
+  getDirectScalarGroups:p=>{
+    const initial=createInitialState(p),groups:DirectScalarGroup[]=[];
+    if(Number.isFinite(p.magneticB)&&p.magneticB!==0){
+      const field=p.mode==='wireframe-gravity-fall'?fallFieldGlyphAnchor(p):{x:-.48*p.loopSizeL,y:.48*p.loopSizeL};
+      groups.push({id:'field-B',label:'可见磁场 B₀',keys:['magneticB'],position:field,requiredLayer:'fields'});
+    }
+    if(p.mode==='wireframe-gravity-fall'){
+      groups.push({id:'falling-loop-inputs',label:'闭合线框 · 质量与总电阻',keys:['massM','resistanceR'],
+        position:loopSizeAnchor(initial,p),requiredLayer:'conductor'});
+    }else{
+      groups.push({id:'rotation-rate',label:'转轴 · 恒速驱动 ω',keys:['omegaRadS'],
+        position:{x:0,y:0},requiredLayer:'conductor'});
+      groups.push({id:'load-resistance',label:'负载 · 总电阻 R',keys:['resistanceR'],
+        position:{x:1.92*p.loopSizeL,y:0},requiredLayer:'conductor'});
+    }
+    return groups;
+  },
   getControlHandles:(s,p)=>{
-    const fall=p.mode==='wireframe-gravity-fall',L=p.loopSizeL;
-    return [{id:'loop-size',label:(fall?'L=':'半径/全长=')+L.toFixed(1)+'m',position:fall?{x:L/2,y:s.centerY}:{x:L*Math.cos(s.angleRad),y:L*Math.sin(s.angleRad)},
-      handleKind:'radius',showWhenIdle:false,color:'#38bdf8',onDrag:wp=>({loopSizeL:Number(Math.max(.3,Math.min(1.4,fall?Math.abs(wp.x)*2:Math.hypot(wp.x,wp.y))).toFixed(1))})}];
+    if(!isDirectInitialState(s)||![s.centerY,s.angleRad,p.loopSizeL,p.zoneHeightH].every(Number.isFinite))return [];
+    const fall=p.mode==='wireframe-gravity-fall',L=p.loopSizeL,cy=s.centerY;
+    const controls:ControlHandle[]=[{
+      id:'loop-size',label:(fall?'线框边长 L=':p.mode==='faraday-disk'?'圆盘半径 L=':'转动杆全长 L=')+L.toFixed(1)+' m',
+      position:loopSizeAnchor(s,p),handleKind:'radius',showWhenIdle:false,color:'#38bdf8',requiredLayer:'conductor',
+      onDrag:wp=>{
+        if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+        const dx=wp.x,dy=wp.y-cy;
+        const raw=fall?(p.loopShape==='circle'?2*Math.hypot(dx,dy):Math.SQRT2*Math.hypot(dx,dy)):Math.hypot(wp.x,wp.y);
+        const value=snapDirectInput(raw,.3,1.4,.1);
+        return value===undefined?{}:{loopSizeL:value};
+      }
+    }];
+    if(fall){
+      const low=p.fieldProfile==='single-zone'?-p.zoneHeightH:-2*p.zoneHeightH;
+      const follows=s.centerY<low-2.5*L;
+      if(!follows){
+        const boundaryY=p.fieldProfile==='dual-opposite'?-p.zoneHeightH:low;
+        controls.push({
+          id:'field-zone-height',label:'磁场边界 H='+p.zoneHeightH.toFixed(1)+' m',
+          position:{x:-1.5,y:boundaryY},
+          hitSegment:{from:{x:-1.5,y:boundaryY},to:{x:1.5,y:boundaryY}},
+          handleKind:'point',showWhenIdle:false,requiredLayer:'fields',color:'#38bdf8',
+          onDrag:wp=>{
+            if(!Number.isFinite(wp.y))return {};
+            const divisor=p.fieldProfile==='linear-gradient'?2:1;
+            const value=snapDirectInput(Math.abs(wp.y)/divisor,.5,2,.1);
+            return value===undefined?{}:{zoneHeightH:value};
+          }
+        });
+      }
+    }
+    return controls;
   },
   sceneSerializer: {
     exportScene: (_s, params) => ({
