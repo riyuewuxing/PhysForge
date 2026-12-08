@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 exact native Web camera (R370)
+name: PhysForge Dot X01 exact native Web camera (R372)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -74,7 +74,7 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 33f6bf04b86ff0acb24bf360b54f074bfd23de27
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = ba809390414e80796bebd14a65d1dc8b1c7fc5e1
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 7c2d8e9e69e54054f3a95994920d801c05187f3f
       - name: Typecheck and build exact scoped web
         run: |

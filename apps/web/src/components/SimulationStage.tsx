@@ -4225,9 +4225,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       e.preventDefault();
       const x01 = latestRef.current.plugin.meta.id==='exp-mechanics-error-lab';
       const rect = (x01?canvasRef.current:box).getBoundingClientRect();
-      // X01 draws its cart and graph from 45% of the canvas width. Translate
-      // that origin into the generic zoom helper's 50%-origin coordinates.
-      const cx = e.clientX - rect.left + (x01 ? .05*viewportRef.current.width : 0);
+      // X01 geometry and the zoom helper both use the 45% canvas anchor;
+      // use the canvas rect, not the outer stage with its inset border.
+      const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
       const next = zoomViewportAtCursor(
@@ -4931,7 +4931,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 const centerY = (first.y + second.y) * 0.5;
                 const zoomed = zoomViewportAtCursor(
                   pinch.camera,
-                  pinch.startX + (plugin.meta.id==='exp-mechanics-error-lab' ? .05*viewportRef.current.width : 0),
+                  pinch.startX,
                   pinch.startY,
                   viewportRef.current.width,
                   viewportRef.current.height,
