@@ -171,7 +171,7 @@ const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='selec
 const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
 const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
 const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
-const initialApparatusDrag=verticalSlice||springSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice;
+const initialApparatusDrag=verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 const rollingSlice=targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
 const relativitySlice=targetPlugin.paramSchema.some(f=>f.key==='lorentzBeta')&&targetPlugin.paramSchema.some(f=>f.key==='waveMomentumK0')&&targetPlugin.paramSchema.some(f=>f.key==='potentialShape');
@@ -448,7 +448,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.springBoundsFit(s,p,v,safe)){const next=model.fitSpringViewport(s,p,v,safe);if(next)viewportRef.current=next;}
     }
-    if(collisionSlice&&drawState!==null){
+    if(collisionSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as CollisionSlicePlugin,v=viewportRef.current,s=drawState as CollisionRecoilState,p=pm as CollisionRecoilParams;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.collisionBoundsFit(s,p,v,safe)){const next=model.fitCollisionViewport(s,p,v,safe);if(next)viewportRef.current=next;}
