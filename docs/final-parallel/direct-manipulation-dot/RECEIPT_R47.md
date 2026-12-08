@@ -1,0 +1,6 @@
+# R47 measured positive Bohr readback and offline B1
+
+Exact pin `ec6ddbed262aa14179d448f17cd0dd8c50e05533`; [Run 48024551338](https://github.com/riyuewuxing/PhysForge/actions/runs/48024551338), [artifact 16149804475](https://github.com/riyuewuxing/PhysForge/actions/runs/48024551338/artifacts/16149804475), SHA-256 `1f0e1d9c8cffbb2368d2d38eb0411f464b60ee965fae2382c3243d83cc4b6e57`; digest/CRC and all 10 PNG hashes verified.
+- N02 named classroom Bohr probe-energy control: real both-host pointer plus independent readback and local ensemble vs. single-atom distinction, including physical positive H-alpha wavelength. This corrects the prior probe of a negative wavelength oracle without changing the engine.
+- B1 native disconnected actual rectangular field boundary enlarges 1.5→1.9 m; local Bz=3.2 T retains independent width; exact real offline parameter read and physical unit confirmed. Formula annotation derives 0.625 m from independent mv/|qB|; the audited initial state is not claimed to prove full entry/exit motion.
+- Combined prior real receipts support **39/42 representative web browser models**, with many independent file cases, **0/42 entire model direct qualification**. No main merge, physical hardware or formal admission. Recheck pending R48/R49 before attribute another pass.
