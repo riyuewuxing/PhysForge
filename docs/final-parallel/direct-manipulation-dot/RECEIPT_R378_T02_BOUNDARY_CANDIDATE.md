@@ -1,0 +1,3 @@
+# R378 T02 scoped classroom Carnot boundary candidate
+
+Luna Max isolated candidate `aeda573a2a310d47d2029d1a54cddd605af5a805` added only the attached audit, blob `2f580f6e11dfcc9285cb68385b3cd9611cd87b95`. The exact 15 source and dependency pins are retained. Root launches true Web and disconnected file. Scope: native T_C inspector and dependent hot-side limit, ratio invalid/valid edit, independent ideal cycle heat/work/efficiency, and safe crossed-reservoir model recovery. Reuses earlier camera evidence without replay. No model, formal ledger, or shared UI change, and not a pass until actual review.
