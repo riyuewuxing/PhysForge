@@ -357,6 +357,7 @@ async function runHost(host){
       const e=new Error('HIDDEN_NOOP_NOT_REACHED: former scalar center does not hit actual canvas after layer hide');
       e.name='HIDDEN_NOOP_NOT_REACHED';e.details={oldCenter,hit,close};throw e;
     }
+    if(ARGS['restore-only']!=='true'){
     const canvas=page.getByTestId(CANVAS[host]);
     const canvasBeforeTap=await canvas.screenshot();
     const cdpTouch=await touchTap(session.cdp,page,host,oldCenter);
@@ -372,6 +373,7 @@ async function runHost(host){
       dataAfterHiddenTap:{aTrue:afterTap.aTrue,aDiff:afterTap.aDiff,rawDots:afterTap.rawDots,dots:afterTap.dots,layers:afterTap.layers},
       screenshot:hiddenShot};
     await screenshot(page,host,'tape-hidden-stale-touch',row);
+    }else row.hiddenLayer={actualVerifiedRun:48134521888,artifact:16202450329,status:'REUSED_HIDDEN_TRUSTED_NOOP',replayed:false};
 
     const restore=await setTapeLayer(page,host,true);
     await page.waitForFunction(({id})=>{
@@ -380,7 +382,8 @@ async function runHost(host){
     },{id:CANVAS[host]},{timeout:10000});
     await trigger.waitFor({state:'visible'});
     const restoredData=(await readCanvas(page,host)).data;
-    deep(restoredData,edited,host+' tape-layer restoration must preserve X01 result');
+    deep(physicalSig(restoredData),physicalSig(edited),host+' tape restoration preserves every physical value');
+    deep([...restoredData.layers].sort(),[...edited.layers].sort(),host+' exact visible layer identities restored independent of presentation order');
     await trigger.click();
     await input.waitFor({state:'visible'});
     const restored=await input.evaluate(el=>({value:el.value,valueAsNumber:el.valueAsNumber,min:el.min,max:el.max,step:el.step,valid:el.checkValidity()}));

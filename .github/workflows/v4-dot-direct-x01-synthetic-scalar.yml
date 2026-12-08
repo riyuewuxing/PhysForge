@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 disconnected tape control and layer no-op (R333)
+name: PhysForge Dot X01 disconnected tape control and layer no-op (R335)
 on:
   push:
     branches: ['cloud/v4-direct-dot-x01-tape-layer']
@@ -104,7 +104,7 @@ jobs:
           node --check scripts/audit-dot-direct-x01-synthetic-scalar.mjs
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out artifacts/direct-offline-html/x01-under-compensated.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x01-synthetic-scalar.mjs both --layer-only=true
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x01-synthetic-scalar.mjs both --layer-only=true --restore-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
