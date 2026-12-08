@@ -30,3 +30,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R87 exact C01 direct-scope candidate
 
 [R87 closure receipt](RECEIPT_R87_C01_DIRECT_CANDIDATE.md). Exactly one of 42 model families meets this specialization's candidate gate; separate from official V4 admission. B2/E01 scoped coverage now complete for their nine stock cases but not all view/cancellation/presentation gates. 75 rows have dual-host scoped proofs; keep other modes and expected backend failures open. Only true in-flight work shall be rechecked.
+
+## R101 authoritative tally
+
+[R99–R101 receipt](RECEIPT_R99_R101.md): 42/42 represented, 89/256 web, 86/256 file and both, 1/42 narrowly complete direct-specialty candidate, 6 explicit scope holds. This supersedes older counts above. B2 compact 9/9 per host, M11 representative view and E04 battery scope verified. Capacitor remains gated on actual-series energy closure; R100 E01 native touch raw review pending. Do not regenerate existing valid evidence or count CI alone.
