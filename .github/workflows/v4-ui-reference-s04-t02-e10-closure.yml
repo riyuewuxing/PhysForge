@@ -1,0 +1,133 @@
+name: PhysForge UI S04 T2 E10 exact-dist affected scope closure
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s04-t02-e10-closure.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wide-audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: screen
+            shard: 0
+            width: 1024
+            height: 571
+          - mode: screen
+            shard: 1
+            width: 1733
+            height: 864
+          - mode: stage
+            shard: 0
+            width: 1024
+            height: 571
+          - mode: stage
+            shard: 1
+            width: 3840
+            height: 2160
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_UI_PRODUCT: 'f848830a1fe40f34b109c0a963bbe91e5d26894b'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-_y4d0pwx.js'
+      PF_UI_MATRIX_SHARD: ${{ matrix.shard }}
+      PF_E10_WIDTH: ${{ matrix.width }}
+      PF_E10_HEIGHT: ${{ matrix.height }}
+      PF_E10_SCOPE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-s04-t01-e10-transport-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48071332501
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact source closure, 648 files and reference fonts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only 5793d473b24a85a49619bce54040ff93af607208 HEAD | tee /tmp/pf-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|\.github/workflows/v4-ui-reference-s04-t02-e10-closure\.yml$)' /tmp/pf-delta.txt)"
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = ed0918ba43bf08cd9e50144509c4211e04fb7e20
+          echo '5793d473b24a85a49619bce54040ff93af607208' > /tmp/pf-web-build-source.sha
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          mkdir -p artifacts/premerge
+          cp /tmp/pf-web-build-source.sha artifacts/premerge/web-build-source.sha
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo '6bfd240085bc6e82fe948dcd2950d5b33a6477da9a945b3f43d16e1d05c3907f  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          grep -F "$PF_SHELL_EXPECTED_ENTRY" apps/web/dist/index.html > /dev/null
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Derive affected E10-only audit from unchanged strict gate
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const mode=process.env.PF_E10_SCOPE,w=Number(process.env.PF_E10_WIDTH),h=Number(process.env.PF_E10_HEIGHT);
+          const filename=mode==='screen'?'audit-ui-reference-matrix.mjs':'audit-ui-stage-formula.mjs';
+          const file='scripts/'+filename;
+          let s=fs.readFileSync(file,'utf8');
+          function replace(a,b){assert.equal(s.split(a).length,2,'exact audit anchor');s=s.replace(a,b)}
+          if(mode==='screen'){
+            replace('const keys=pilot?pilotKeys:wide?representatives.filter((_,i)=>i%3===shard):inv.keys.filter((_,i)=>i%8===shard);',"const keys=inv.keys.filter(k=>k.model==='em-3d-magnetic-fields');assert.equal(keys.length,9);");
+            replace('const width=wide?1733:1024,height=wide?864:571,u=Math.min(width/1024,height/571);','const width='+w+',height='+h+',u=Math.min(width/1024,height/571);');
+          }else{
+            const line=s.split('\n').find(l=>l.startsWith('const cases='));
+            assert.ok(line);replace(line,"const cases=variants(inventory.filter(k=>k.model==='em-3d-magnetic-fields'),[["+w+","+h+"]]);assert.equal(cases.length,18);");
+          }
+          fs.writeFileSync('scripts/.audit-e10-closure.mjs',s);
+          JS
+          node --check scripts/.audit-e10-closure.mjs
+          PF_STAGE_FORMULA_MODE=full PF_STAGE_FORMULA_SHARD="$PF_UI_MATRIX_SHARD" node scripts/.audit-e10-closure.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const mode=process.env.PF_E10_SCOPE,shard=process.env.PF_UI_MATRIX_SHARD,w=Number(process.env.PF_E10_WIDTH),h=Number(process.env.PF_E10_HEIGHT);
+          const p=mode==='screen'?'artifacts/ui-reference-matrix-'+shard+'/report.json':'artifacts/ui-t04-stage-formula-full-'+shard+'/report.json';
+          const r=JSON.parse(fs.readFileSync(p)),expected=JSON.parse(fs.readFileSync('docs/final-parallel/ui-reference-chat/U4_REFERENCE_INVENTORY.json')).keys.filter(k=>k.model==='em-3d-magnetic-fields').flatMap(k=>['chalkboard','projector'].map(t=>k.preset+'/'+t)).sort();
+          assert.equal(r.source,process.env.GITHUB_SHA);assert.equal(r.product,process.env.PF_UI_PRODUCT);assert.equal(r.entry,process.env.PF_SHELL_EXPECTED_ENTRY);
+          assert.equal(r.status,mode==='screen'?'PASS_SCREEN':'PASS');
+          assert.equal(expected.length,18);assert.deepEqual(r.rows.map(r=>r.preset+'/'+r.theme).sort(),expected);
+          assert.ok(r.rows.every(r=>r.model==='em-3d-magnetic-fields'&&r.width===w&&r.height===h&&!r.errors.length&&!r.external.length&&!r.issues.length));
+          if(mode==='screen')assert.ok(r.rows.every(r=>r.states.length===2&&r.states.every(s=>!s.issues.length&&s.screenshot?.sha256)));
+          else assert.ok(r.rows.every(r=>r.formulaLess||r.metrics.inkRows.length>0));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s04-t02-e10-closure-${{ matrix.mode }}-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-reference-matrix-*/
+            artifacts/ui-t04-stage-formula-*/
+          if-no-files-found: error
+          retention-days: 14
