@@ -4229,7 +4229,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (!canvasRef.current) return; // OrbitControls owns the wheel in 3D.
       // Models with a tested prediction mask must intercept background wheel as they do pointer input.
       // Do not cancel the current camera or change any viewport state while this mask owns the gesture.
-      if ((latestRef.current.plugin.meta.id==='exp-electrical-error-lab'||latestRef.current.plugin.meta.id==='mech-kinematics-chase')&&latestRef.current.poeMasked) {
+      if ((latestRef.current.plugin.meta.id==='exp-electrical-error-lab'||latestRef.current.plugin.meta.id==='mech-kinematics-chase'||latestRef.current.plugin.meta.id==='builder-circuit-mna')&&latestRef.current.poeMasked) {
         e.preventDefault();
         return;
       }
