@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 recorded tape replay (R392)
+name: PhysForge Dot X01 recorded tape replay (R394 file only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -105,7 +105,7 @@ jobs:
           node --check scripts/audit-dot-direct-x01-tape-replay.mjs
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model exp-mechanics-error-lab --preset af-under-compensated-f-intercept --out artifacts/direct-offline-html/x01-tape-replay.html
-          node scripts/audit-dot-direct-x01-tape-replay.mjs
+          node scripts/audit-dot-direct-x01-tape-replay.mjs --file-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

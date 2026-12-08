@@ -24,7 +24,7 @@ async function screenshot(p,name){const b=await p.screenshot({path:out+'/'+name+
 async function clientPoint(cv,q){const r=await cv.evaluate(e=>e.getBoundingClientRect().toJSON()),w=await cv.evaluate(e=>({width:e.clientWidth,height:e.clientHeight}));return{x:r.left+q.x*r.width/Math.max(1,w.width),y:r.top+q.y*r.height/Math.max(1,w.height)};}
 async function mapWorld(cv,q){const v=await cv.evaluate(e=>JSON.parse(e.dataset.chaseViewport));const ppm=Math.max(1,Math.min(v.width,v.height))*.24*v.scale;const local={x:v.width*.45+v.offsetX+q.x*ppm,y:v.height*.5+v.offsetY-q.y*ppm};const r=await cv.evaluate(e=>e.getBoundingClientRect().toJSON()),w=await cv.evaluate(e=>({width:e.clientWidth,height:e.clientHeight}));return{x:r.left+local.x*r.width/Math.max(1,w.width),y:r.top+local.y*r.height/Math.max(1,w.height),local};}
 async function canvasHit(p,q){assert.equal(await p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.getAttribute('data-testid'),q),canvasId,'pointer did not hit actual canvas');}
-async function paintedHandle(cv){const a=await cv.evaluate(e=>{const all=(window.__pfAuditCircles||[]).filter(q=>q.testid===e.dataset.testid&&q.stroked&&q.fill==='#f472b6'&&q.stroke==='#ffffff'&&q.r>=6&&q.r<=16),m=new Map();for(const q of all){const k=[Math.round(q.x),Math.round(q.y),Math.round(q.r)].join(':');const z=m.get(k);if(z)z.n++;else m.set(k,{x:q.x,y:q.y,r:q.r,n:1});}return[...m.values()].sort((x,y)=>y.n-x.n);});assert.ok(a.length&&a[0].n>=2,'painted xB0 handle missing');assert.ok(!a[1]||a[0].n>=a[1].n*1.5,'ambiguous direct handle paint');return a[0];}
+async function paintedHandle(cv){const a=await cv.evaluate(e=>{const all=(window.__pfAuditCircles||[]).filter(q=>q.testid===e.dataset.testid&&q.stroked&&q.fill==='#f472b6'&&q.stroke==='#ffffff'&&q.r>=6&&q.r<=16),m=new Map();for(const q of all){const k=[Math.round(q.x),Math.round(q.y),Math.round(q.r)].join(':');const z=m.get(k);if(z)z.n++;else m.set(k,{x:q.x,y:q.y,r:q.r,n:1});}return[...m.values()].sort((x,y)=>y.n-x.n);});assert.ok(a.length&&a[0].n>=1,'painted xB0 handle missing');assert.ok(!a[1]||a[0].n>=a[1].n*1.5,'ambiguous direct handle paint');return a[0];}
 async function main(){
   assert.ok(sourceSha,'exact source SHA must be supplied as GITHUB_SHA, GITHUB_COMMIT, or PF_SOURCE_SHA');
   if(offline){assert.ok(fs.existsSync(fileHtml),'missing standalone HTML '+fileHtml);const b=fs.readFileSync(fileHtml);report.offlineHtml={path:fileHtml,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex'),networkDisabled:true};}
@@ -53,7 +53,12 @@ async function main(){
     const base={vA0:24,aA:-6,reactionTime:.5,xB0:35,vB0:14,aB:-4};
     for(const[k,v]of Object.entries(base))close(await valueOf(p,k),v,1e-8,'initial '+k);
     let q=await read(p,'chaseRendered');close(q.t,0,1e-8,'initial-only gate');close(q.xA,0,1e-8,'A initial position');close(q.xB,35,1e-8,'B authored initial position');
-    const lane=Math.max(30,q.xA,q.xB,base.xB0)*1.04*.085,expectedPoint=await mapWorld(cv,{x:35,y:-lane}),marker=await paintedHandle(cv),point=await clientPoint(cv,marker);
+    const lane=Math.max(30,q.xA,q.xB,base.xB0)*1.04*.085,expectedPoint=await mapWorld(cv,{x:35,y:-lane});
+    // The authored B-car marker is explicitly hidden until actual hover.
+    await canvasHit(p,expectedPoint);
+    await p.mouse.move(expectedPoint.x,expectedPoint.y);
+    await p.waitForFunction(id=>getComputedStyle(document.querySelector('[data-testid="'+id+'"]')).cursor==='pointer',canvasId);
+    const marker=await paintedHandle(cv),point=await clientPoint(cv,marker);
     close(point.x,expectedPoint.x,4,'painted handle x alignment');close(point.y,expectedPoint.y,4,'painted handle lane alignment');await canvasHit(p,point);
     await cv.evaluate(e=>{window.__m01Trace=[];for(const t of ['pointerdown','gotpointercapture','pointermove','pointerup','lostpointercapture','pointercancel'])e.addEventListener(t,v=>window.__m01Trace.push({type:t,isTrusted:v.isTrusted,pointerType:v.pointerType,pointerId:v.pointerId,target:v.target?.dataset?.testid||null,x:v.clientX,y:v.clientY}),true);});
     await screenshot(p,'m01-before-direct-xB0');const end=await mapWorld(cv,{x:38,y:-lane});

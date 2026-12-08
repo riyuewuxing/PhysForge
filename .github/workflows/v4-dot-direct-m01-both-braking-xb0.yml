@@ -1,4 +1,4 @@
-name: PhysForge Dot M01 actual both-braking classroom stock (R393)
+name: PhysForge Dot M01 actual both-braking classroom stock (R394)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

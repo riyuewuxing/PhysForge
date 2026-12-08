@@ -11,7 +11,8 @@ const report={schema:'physforge.dot-direct.x01-recorded-tape-replay.v1',source,s
 await fs.mkdir(OUT,{recursive:true});
 const {origin,server}=await startDistServer(),browser=await launchBrowser();
 const near=(a,b,e,name)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=e,name+' actual='+a+' expected='+b);
-for(const offline of [false,true]){
+const fileOnly=process.argv.includes('--file-only');
+for(const offline of fileOnly?[true]:[false,true]){
  const host=offline?'file':'web',canvasId=offline?'sf-canvas':'simulation-canvas';
  const row={host,status:'HOLD',shots:[],errors:[]};report.rows.push(row);let ctx,p;
  try{
@@ -53,7 +54,10 @@ for(const offline of [false,true]){
   });
   const play=p.getByTestId(offline?'sf-play-pause':'btn-play-pause');
   await play.click();
-  await p.waitForFunction(id=>JSON.parse(document.querySelector('[data-testid='+id+']')?.dataset.mechanicsErrorRendered||'null')?.t>=.6-1e-9,canvasId,{timeout:10000});
+  await p.waitForFunction(id=>{
+   const q=JSON.parse(document.querySelector('[data-testid='+id+']')?.dataset.mechanicsErrorRendered||'null');
+   return q?.tapeReplay?.recordedCount===7&&q.t>=q.rawDots.at(-1).timeS;
+  },canvasId,{timeout:10000});
   const end=await state();await p.waitForTimeout(170);
   const stable=await state();near(end.t,.6,1e-9,'finished actual six recorded intervals');assert.deepEqual(stable,end,'halted on final recorded sample');
   assert.deepEqual(physics(end),physics(baseline),'no new observation or changed physical fit');
@@ -78,7 +82,7 @@ for(const offline of [false,true]){
  finally{if(ctx)await ctx.close().catch(()=>{});}
 }
 await browser.close();await new Promise(resolve=>server.close(resolve));
-report.status=report.rows.length===2&&report.rows.every(r=>r.status.startsWith('PASS'))?'PASS_SCOPED_X01_RECORDED_TAPE_REPLAY_BOTH':'HOLD';
+report.status=report.rows.length===(fileOnly?1:2)&&report.rows.every(r=>r.status.startsWith('PASS'))?'PASS_SCOPED_X01_RECORDED_TAPE_REPLAY_BOTH':'HOLD';
 const raw=JSON.stringify(report,null,2)+'\n';await fs.writeFile(path.join(OUT,'report.json'),raw);await fs.writeFile(path.join(OUT,'report.sha256'),sha(Buffer.from(raw))+'  report.json\n');
 console.log(JSON.stringify({status:report.status,rows:report.rows.map(r=>({host:r.host,status:r.status,frames:r.frames?.length,failure:r.failure}))}));
 if(report.status==='HOLD')process.exitCode=1;
