@@ -202,10 +202,16 @@ async function run(spec) {
     await press(button);
     const input = page.getByTestId('direct-scalar-value-' + specEdit.key);
     await input.waitFor({ state: 'visible' });
-    assert.equal(await input.getAttribute('type'), 'number', specEdit.key + ' is an explicit numeric SI parameter');
-    assert.equal(await input.getAttribute('min'), '1', specEdit.key + ' min follows native schema');
-    assert.equal(await input.getAttribute('max'), '20', specEdit.key + ' dynamic classroom max');
-    assert.equal(await input.getAttribute('step'), '1', specEdit.key + ' exact one-ohm lattice');
+    const nativeConstraints = {
+      type: await input.getAttribute('type'),
+      min: await input.getAttribute('min'),
+      max: await input.getAttribute('max'),
+      step: await input.getAttribute('step')
+    };
+    assert.equal(nativeConstraints.type, 'number', specEdit.key + ' is an explicit numeric SI parameter');
+    assert.equal(nativeConstraints.min, '1', specEdit.key + ' min follows native schema');
+    assert.equal(nativeConstraints.max, '20', specEdit.key + ' dynamic classroom max');
+    assert.equal(nativeConstraints.step, '1', specEdit.key + ' exact one-ohm lattice');
     const before = Number(await input.inputValue());
     assert.equal(before, specEdit.key === 'r1' ? (row.currentR1 ?? p.R1) : (row.currentR2 ?? p.R2),
       specEdit.key + ' editor starts at current actual value');
@@ -229,7 +235,7 @@ async function run(spec) {
     row.currentR1 = values.r1;
     row.currentR2 = values.r2;
     const editRecord = { ...placement, key: specEdit.key, before, applied: specEdit.value,
-      nativeConstraints: { min: await input.getAttribute('min'), max: await input.getAttribute('max'), step: await input.getAttribute('step') },
+      nativeConstraints,
       inspectorReadback: values, physics: verified };
     row.edits.push(editRecord);
     await screenshot(page, row, 'after-' + specEdit.key + '-' + specEdit.value);
