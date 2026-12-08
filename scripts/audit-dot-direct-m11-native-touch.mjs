@@ -343,8 +343,8 @@ async function holdSnapshot(host, result) {
   const current = await readCanvas(host.page, host.offline).catch(error => ({ readError: String(error), frame: null, viewport: null, rect: null }));
   const locus = result.targetLocus || {};
   const candidates = [
-    ['start', locus.startPage || locus.start || result.start],
-    ['target', locus.targetPage || locus.end || result.end]
+    ['start', locus.startPage || locus.candidateStartPage || locus.start || result.start],
+    ['target', locus.targetPage || locus.candidateTargetPage || locus.end || result.end]
   ].filter(([, point]) => point && Number.isFinite(point.x) && Number.isFinite(point.y));
   const pointHits = [];
   for (const [name, point] of candidates) {
