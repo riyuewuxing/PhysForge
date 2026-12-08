@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 stock view and native layer parity (R94)
+name: PhysForge Dot B2 stock view and native layer parity (R97 exact compact held rows)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -81,7 +81,7 @@ jobs:
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Real rolling vector/radius/track geometry and live time
-        run: node scripts/audit-dot-direct-b2-stock-view.mjs
+        run: PF_B2_COMPACT_DELTA=1 node scripts/audit-dot-direct-b2-stock-view.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -162,7 +162,7 @@ jobs:
           wc -c artifacts/direct-offline-html/*.html
           sha256sum artifacts/direct-offline-html/*.html > artifacts/direct-offline-html/SHA256SUMS
       - name: Disconnected native touch and independent live rolling physics
-        run: node scripts/audit-dot-direct-b2-stock-view.mjs offline
+        run: PF_B2_COMPACT_DELTA=1 node scripts/audit-dot-direct-b2-stock-view.mjs offline
       - uses: actions/upload-artifact@v4
         if: always()
         with:

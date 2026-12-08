@@ -12,7 +12,7 @@ if (!['web', 'offline', 'both'].includes(runMode)) {
 }
 
 const MODEL = 'em-induction-double-rod';
-const BASE_SHA = '1657373a3279d982e8b3ca3fd9919b90602e41fd';
+const BASE_SHA = '27d7d9b6ead4e56df473926c6e1c3aa3ff8eeb17';
 const OUT = process.env.PF_E04_STOCK_AUDIT_OUT || 'artifacts/dot-direct-e04-stock-audit';
 const VIEWPORT = { width: 1440, height: 900 };
 const CANVAS = offline => offline ? 'sf-canvas' : 'simulation-canvas';
@@ -46,6 +46,9 @@ const report = {
   rows: [],
   images: [],
   errors: [],
+  crossHostComparisons: [],
+  priorRunEvidence: { runId: 48035950932, artifactId: 16156581543, artifactZipSha256: '064abe4278ad7e5e62b6a2f20e045196bc8acdf2aac1a00d914f8ac5a8156f7f' },
+  diagnosticContract: 'Each attempted host/preset emits a row before assertions. On HOLD, preserve actual wall-clock and simulation timestamps, native input readbacks, expected/actual sampled states, independent integrals, and first failed expected-vs-actual gate. No oracle or tolerance is relaxed.',
   limitations: [
     'This audit covers only single-rod capacitor and battery-drive classroom presets; it is not full model acceptance.',
     'Standalone file-origin E04 does not expose the native canvas handle path. The file run records that unavailable gesture and verifies the equivalent physical rail-width change through the actual inspector range control.',
@@ -62,6 +65,47 @@ const finite = (v, label) => {
 };
 const readState = async (page, offline) =>
   page.getByTestId(CANVAS(offline)).evaluate(el => JSON.parse(el.dataset.inductionRendered || 'null'));
+
+function recordActualSample(row, state, source) {
+  const captured = new Date();
+  const item = {
+    source,
+    capturedAt: captured.toISOString(),
+    wallClockUnixMs: captured.getTime(),
+    simulationTimeSeconds: Number.isFinite(state?.t) ? state.t : null,
+    actual: {
+      x1Meters: Number.isFinite(state?.x1) ? state.x1 : null,
+      velocity1MPerS: Number.isFinite(state?.v1) ? state.v1 : null,
+      currentA: Number.isFinite(state?.current) ? state.current : null,
+      railWidthM: Number.isFinite(state?.railWidth) ? state.railWidth : null,
+      magneticBT: Number.isFinite(state?.magneticB) ? state.magneticB : null
+    }
+  };
+  row.actualSamples.push(item);
+  row.lastActualSample = item;
+  return item;
+}
+
+function recordFailure(row, error, phase) {
+  row.status = 'HOLD';
+  row.failedAt = new Date().toISOString();
+  const first = row.physicsDiagnostic?.firstFailedAssertion ||
+    row.energyReadoutDiagnostics?.firstFailedAssertion ||
+    row.firstFailureCandidate || null;
+  row.failure = {
+    phase: phase || row.currentPhase || null,
+    message: String(error?.message || error),
+    stack: String(error?.stack || ''),
+    firstFailedExpectedActual: first,
+    actualParameters: row.inputs || row.parameterReadbacks || null,
+    simulationTimestampsSeconds: (row.actualSamples || []).map(s => s.simulationTimeSeconds),
+    wallClockTimestamps: (row.actualSamples || []).map(s => ({ capturedAt:s.capturedAt, wallClockUnixMs:s.wallClockUnixMs })),
+    actualSampleCount: (row.actualSamples || []).length,
+    actualFinalRendered: row.finalRendered || row.lastActualSample || null,
+    independentIntegrals: row.physicsDiagnostic?.integrals || null,
+    energyClosure: row.physicsDiagnostic?.energyClosure || null
+  };
+}
 
 async function screenshot(page, host, preset, tag) {
   const file = path.join(OUT, 'images', host + '-' + preset + '-' + tag + '.png');
@@ -249,7 +293,6 @@ function integrateSamples(samples, R, E = 0) {
 }
 
 function validateSeries(row, p, samples, final) {
-  assert.ok(samples.length >= 12, row.preset + ' must produce enough real rendered time samples');
   const gaps = [];
   let maxCurrentErr = 0, maxSpeedErr = 0, maxPositionErr = 0, maxKvlErr = 0;
   const checked = samples.filter((_, i) => i === 0 || i === samples.length - 1 || i % Math.max(1, Math.floor(samples.length / 12)) === 0);
@@ -272,53 +315,174 @@ function validateSeries(row, p, samples, final) {
     ? capacitorOracle(p, final.t)
     : batteryOracle(p, final.t);
   const kineticActual = 0.5 * p.mass1 * final.v1 * final.v1;
+  const initialKinetic = 0.5 * p.mass1 * p.v1Initial * p.v1Initial;
+  const qFromKvl = p.load === 'capacitor'
+    ? p.capacitance * (endOracle.b * final.v1 - final.current * endOracle.R)
+    : null;
+  const capacitorEnergyFromCurrentIntegral = p.load === 'capacitor'
+    ? quadrature.charge * quadrature.charge / (2 * p.capacitance)
+    : null;
+  const capacitorEnergyFromKvl = p.load === 'capacitor'
+    ? qFromKvl * qFromKvl / (2 * p.capacitance)
+    : null;
   const energyResidual = p.load === 'capacitor'
-    ? kineticActual + endOracle.capacitor + quadrature.joule - 0.5 * p.mass1 * p.v1Initial * p.v1Initial
+    ? kineticActual + endOracle.capacitor + quadrature.joule - initialKinetic
     : kineticActual + quadrature.joule - quadrature.work;
 
-  assert.ok(maxCurrentErr <= 0.04 + 0.025 * Math.max(...checked.map(s => Math.abs(
-    (p.load === 'capacitor' ? capacitorOracle(p, s.t) : batteryOracle(p, s.t)).current
-  ))), row.preset + ' rendered current must match the independently derived transient');
-  assert.ok(maxSpeedErr <= 0.015, row.preset + ' rendered velocity must match the independent ODE solution');
-  assert.ok(maxPositionErr <= 0.025, row.preset + ' rendered displacement must match the independent integral of velocity');
-  assert.ok(maxKvlErr <= 0.06, row.preset + ' must preserve the signed Faraday/Kirchhoff loop equation');
-  assert.ok(Math.abs(energyResidual) <= (p.load === 'capacitor' ? 0.06 : 0.18),
-    row.preset + ' sampled electrical work and mechanical/storage energy must close');
+  const checkedSamples = checked.map(s => {
+    const expected = p.load === 'capacitor' ? capacitorOracle(p, s.t) : batteryOracle(p, s.t);
+    const actual = { timeSeconds:s.t, currentA:s.current, velocityMPerS:s.v1, positionM:s.x1 };
+    const predicted = {
+      currentA:expected.current,
+      velocityMPerS:expected.v,
+      positionM:expected.x
+    };
+    const loopResidualV = p.load === 'capacitor'
+      ? expected.b * s.v1 - s.current * expected.R - expected.q / p.capacitance
+      : p.batteryEmf - s.current * expected.R - expected.b * s.v1;
+    return {
+      timeSeconds:s.t,
+      actual,
+      expected:predicted,
+      residuals:{ currentA:s.current-expected.current, velocityMPerS:s.v1-expected.v,
+        positionM:s.x1-expected.x, signedLoopEquationV:loopResidualV }
+    };
+  });
+  const maxExpectedCurrent = checked.length
+    ? Math.max(...checked.map(s => Math.abs((p.load === 'capacitor'
+      ? capacitorOracle(p, s.t) : batteryOracle(p, s.t)).current)))
+    : null;
+  const currentTolerance = maxExpectedCurrent===null ? null : 0.04 + 0.025 * maxExpectedCurrent;
+  const endActual = {
+    timeSeconds:final.t,
+    x1Meters:final.x1,
+    velocityMPerS:final.v1,
+    currentA:final.current,
+    kineticEnergyJ:kineticActual
+  };
+  const energyClosure = p.load === 'capacitor'
+    ? {
+        model:'passive rod + capacitor + resistor; no source',
+        initialKineticJ:initialKinetic,
+        finalKineticJ:kineticActual,
+        capacitorEnergyFromIndependentAnalyticQJ:endOracle.capacitor,
+        capacitorEnergyFromSampledCurrentIntegralJ:capacitorEnergyFromCurrentIntegral,
+        capacitorEnergyFromActualSignedKvlJ:capacitorEnergyFromKvl,
+        qFromSampledCurrentIntegralC:quadrature.charge,
+        qFromActualSignedKvlC:qFromKvl,
+        qFromIndependentAnalyticTransientC:endOracle.q,
+        jouleHeatFromSampledCurrentIntegralJ:quadrature.joule,
+        sourceWorkJ:0,
+        closureResidualUsingAnalyticCapacitorEnergyJ:energyResidual,
+        closureResidualUsingSampledCurrentChargeJ:kineticActual+capacitorEnergyFromCurrentIntegral+quadrature.joule-initialKinetic,
+        closureResidualUsingSignedKvlChargeJ:kineticActual+capacitorEnergyFromKvl+quadrature.joule-initialKinetic
+      }
+    : {
+        model:'battery-driven rod + resistor; source work partitions to kinetic energy and Joule heat',
+        initialKineticJ:initialKinetic,
+        finalKineticJ:kineticActual,
+        sourceWorkFromSampledEIdtJ:quadrature.work,
+        jouleHeatFromSampledI2RdtJ:quadrature.joule,
+        sourceWorkFromIndependentAnalyticTransientJ:endOracle.sourceWork,
+        jouleHeatFromIndependentAnalyticTransientJ:endOracle.joule,
+        closureResidualUsingSampledIntegralsJ:energyResidual,
+        closureResidualUsingIndependentAnalyticIntegralsJ:kineticActual+endOracle.joule-endOracle.sourceWork
+      };
+  row.physicsDiagnostic = {
+    preset:row.preset,
+    parameters:p,
+    sampleCount:samples.length,
+    sampleTimesSeconds:samples.map(s=>s.t),
+    actualSampleTrace:row.actualSamples,
+    maxSampleGapSeconds:gaps.length?Math.max(...gaps):null,
+    checkedSampleReadbacks:checkedSamples,
+    maximumAbsoluteError:{currentA:maxCurrentErr,velocityMPerS:maxSpeedErr,positionM:maxPositionErr,signedKvlV:maxKvlErr},
+    tolerances:{currentA:currentTolerance,velocityMPerS:0.015,positionM:0.025,signedKvlV:0.06,
+      energyClosureJ:p.load==='capacitor'?0.06:0.18},
+    finalActual:endActual,
+    finalIndependentAnalytic:endOracle,
+    integrals:{...quadrature,
+      integrationMethod:'trapezoid over actual rendered samples; no interpolation or synthetic samples',
+      sampleTimesSeconds:samples.map(s=>s.t)},
+    energyClosure,
+    firstFailedAssertion:null
+  };
+  const failGate=(name,pass,expected,actual,message)=>{
+    const gate={name,expected,actual,passed:Boolean(pass)};
+    row.physicsDiagnostic.gates ||= [];
+    row.physicsDiagnostic.gates.push(gate);
+    if(!pass&&!row.physicsDiagnostic.firstFailedAssertion)row.physicsDiagnostic.firstFailedAssertion=gate;
+    assert.ok(pass,message);
+  };
+
+  const maxCurrentDetail=maxExpectedCurrent===null?null:{errorA:maxCurrentErr,toleranceA:currentTolerance};
+  failGate('rendered current vs independent transient',
+    samples.length>=12&&maxCurrentErr<=currentTolerance,
+    {sampleCountAtLeast:12,absoluteErrorAtMostA:currentTolerance},
+    {sampleCount:samples.length,maximumAbsoluteErrorA:maxCurrentErr},
+    row.preset+' rendered current must match the independently derived transient');
+  failGate('rendered velocity vs independent ODE solution',maxSpeedErr<=0.015,
+    {absoluteErrorAtMostMPerS:0.015},{maximumAbsoluteErrorMPerS:maxSpeedErr},
+    row.preset+' rendered velocity must match the independent ODE solution');
+  failGate('rendered displacement vs independent velocity integral',maxPositionErr<=0.025,
+    {absoluteErrorAtMostM:0.025},{maximumAbsoluteErrorM:maxPositionErr},
+    row.preset+' rendered displacement must match the independent integral of velocity');
+  failGate('signed Faraday/Kirchhoff loop equation',maxKvlErr<=0.06,
+    {absoluteResidualAtMostV:0.06},{maximumAbsoluteResidualV:maxKvlErr},
+    row.preset+' must preserve the signed Faraday/Kirchhoff loop equation');
+  failGate('sampled electrical/mechanical energy closure',
+    Math.abs(energyResidual)<=(p.load==='capacitor'?0.06:0.18),
+    {absoluteResidualAtMostJ:p.load==='capacitor'?0.06:0.18},
+    {residualJ:energyResidual,...energyClosure},
+    row.preset+' sampled electrical work and mechanical/storage energy must close');
 
   if (p.load === 'capacitor') {
-    const qIntegrated = quadrature.charge;
-    assert.ok(close(qIntegrated, endOracle.q, 0.025, 0.02),
+    const qIntegrated=quadrature.charge;
+    const chargePass=close(qIntegrated,endOracle.q,0.025,0.02);
+    failGate('sampled current integral vs capacitor charge',
+      chargePass,{qC:endOracle.q,absToleranceC:0.025,relativeTolerance:0.02},
+      {integratedChargeC:qIntegrated,integralDetails:quadrature},
       'measured current integral must agree with capacitor charge from the independent transient');
-    assert.ok(final.current > 0, 'passive motional emf must charge the capacitor in the stock direction');
-    assert.ok(final.v1 < p.v1Initial, 'the Lenz-law back-reaction must reduce the initial rod speed');
+    failGate('passive motional emf charges in stock direction',final.current>0,
+      {finalCurrentA:'> 0'},{finalCurrentA:final.current},
+      'passive motional emf must charge the capacitor in the stock direction');
+    failGate('Lenz back-reaction reduces initial speed',final.v1<p.v1Initial,
+      {finalVelocityMPerS:'< '+p.v1Initial},{finalVelocityMPerS:final.v1},
+      'the Lenz-law back-reaction must reduce the initial rod speed');
   } else {
-    assert.ok(final.current > 0, 'battery-drive current must initially supply positive work');
-    assert.ok(final.current < p.batteryEmf / (p.resistorR + p.rodResistance1),
+    failGate('battery-drive current is positive',final.current>0,
+      {finalCurrentA:'> 0'},{finalCurrentA:final.current},
+      'battery-drive current must initially supply positive work');
+    failGate('battery back-emf reduces current',final.current<p.batteryEmf/(p.resistorR+p.rodResistance1),
+      {finalCurrentA:'< '+(p.batteryEmf/(p.resistorR+p.rodResistance1))},
+      {finalCurrentA:final.current},
       'back-emf must reduce current below its zero-speed source value');
-    assert.ok(final.v1 > 0 && final.v1 < p.batteryEmf / endOracle.b,
+    failGate('driven rod approaches but does not overshoot terminal speed',
+      final.v1>0&&final.v1<p.batteryEmf/endOracle.b,
+      {velocityMPerS:'between 0 and '+(p.batteryEmf/endOracle.b)},
+      {velocityMPerS:final.v1},
       'the driven rod must accelerate toward, without overshooting, the motional-emf terminal speed');
-    assert.ok(quadrature.work > 0 && quadrature.joule > 0,
+    failGate('battery source work and Joule dissipation are positive',
+      quadrature.work>0&&quadrature.joule>0,
+      {sourceWorkJ:'> 0',jouleHeatJ:'> 0'},
+      {sourceWorkJ:quadrature.work,jouleHeatJ:quadrature.joule},
       'battery work and Joule dissipation must be positive in this powered case');
   }
 
   return {
-    samples: samples.length,
-    maxSampleGapSeconds: gaps.length ? Math.max(...gaps) : null,
-    checkedSamples: checked.length,
-    maximumAbsoluteError: {
-      currentA: maxCurrentErr,
-      velocityMPerS: maxSpeedErr,
-      positionM: maxPositionErr,
-      signedKvlV: maxKvlErr
-    },
-    finalRendered: final,
-    finalAnalytic: endOracle,
-    sampledIntegrals: quadrature,
-    energyClosureResidualJ: energyResidual
+    samples:samples.length,
+    maxSampleGapSeconds:gaps.length?Math.max(...gaps):null,
+    checkedSamples:checked.length,
+    maximumAbsoluteError:row.physicsDiagnostic.maximumAbsoluteError,
+    finalRendered:final,
+    finalAnalytic:endOracle,
+    sampledIntegrals:quadrature,
+    energyClosureResidualJ:energyResidual,
+    diagnostic:row.physicsDiagnostic
   };
 }
 
-async function readWebEnergyReadouts(page, p, final, physics) {
+async function readWebEnergyReadouts(page, p, final, physics, row) {
   const keys = p.load === 'capacitor'
     ? ['kineticEnergy', 'jouleHeat', 'capacitorEnergy']
     : ['kineticEnergy', 'jouleHeat', 'sourceWork'];
@@ -327,22 +491,36 @@ async function readWebEnergyReadouts(page, p, final, physics) {
     const field = page.getByTestId('e04-energy-' + key);
     await field.waitFor({ state: 'visible' });
     actual[key] = parseImageNumber(await field.innerText());
+    row.webEnergyReadouts = { ...(row.webEnergyReadouts||{}), ...actual };
   }
   const kinetic = 0.5 * p.mass1 * final.v1 * final.v1;
-  assert.ok(close(actual.kineticEnergy, kinetic, 0.0016), 'web K readout must reflect the actual rendered state');
-  assert.ok(close(actual.jouleHeat, physics.sampledIntegrals.joule, p.load === 'capacitor' ? 0.035 : 0.08),
+  row.energyReadoutDiagnostics = { checks:[], firstFailedAssertion:null };
+  const check=(name,actualValue,expectedValue,tolerance,message)=>{
+    const passed=close(actualValue,expectedValue,tolerance);
+    const item={name,actual:actualValue,expected:expectedValue,absoluteTolerance:tolerance,passed};
+    row.energyReadoutDiagnostics.checks.push(item);
+    if(!passed&&!row.energyReadoutDiagnostics.firstFailedAssertion)row.energyReadoutDiagnostics.firstFailedAssertion=item;
+    assert.ok(passed,message);
+  };
+  check('rendered kinetic energy vs actual final state',
+    actual.kineticEnergy,kinetic,0.0016,
+    'web K readout must reflect the actual rendered state');
+  check('rendered Joule heat vs independent I2R integration',
+    actual.jouleHeat,physics.sampledIntegrals.joule,p.load==='capacitor'?0.035:0.08,
     'web Joule-heat readout must agree with independent integration of real I(t)^2 R samples');
   if (p.load === 'capacitor') {
     const qFromKvl = p.capacitance * (physics.finalAnalytic.b * final.v1 - final.current * physics.finalAnalytic.R);
     const capEnergy = qFromKvl * qFromKvl / (2 * p.capacitance);
-    assert.ok(close(actual.capacitorEnergy, capEnergy, 0.003), 'web capacitor-energy readout must match charge recovered from signed KVL');
+    check('rendered capacitor energy vs charge recovered from signed KVL',
+      actual.capacitorEnergy,capEnergy,0.003,
+      'web capacitor-energy readout must match charge recovered from signed KVL');
   } else {
-    assert.ok(close(actual.sourceWork, physics.sampledIntegrals.work, 0.1),
+    check('rendered source work vs independent EI integration',
+      actual.sourceWork,physics.sampledIntegrals.work,0.1,
       'web source-work readout must match independent integration of E I(t)');
   }
   return actual;
 }
-
 async function openCase(browser, site, offline, preset, fixturePath) {
   const ctx = await browser.newContext({
     viewport: VIEWPORT,
@@ -388,27 +566,49 @@ async function openCase(browser, site, offline, preset, fixturePath) {
 
 async function runCase(browser, site, offline, config) {
   const host = offline ? 'file' : 'web';
-  const fixture = path.join(OUT, 'fixtures', config.preset + '.html');
-  if (offline) {
-    fs.mkdirSync(path.dirname(fixture), { recursive: true });
-    execFileSync(process.execPath, [
-      path.resolve('apps/singlefile-exporter/export.mjs'),
-      '--model', MODEL, '--preset', config.preset, '--out', fixture
-    ], { stdio: 'inherit' });
-  }
-
-  const opened = await openCase(browser, site, offline, config.preset, fixture);
-  const { ctx, page, pageErrors, network } = opened;
+  const row = {
+    host, model:MODEL, preset:config.preset, status:'RUNNING',
+    startedAt:new Date().toISOString(), currentPhase:'fixture',
+    checkpoints:[], actualSamples:[], webEnergyReadouts:null,
+    pageErrors:null, externalNetworkRequests:null
+  };
+  report.rows.push(row);
+  let ctx = null;
+  const checkpoint=(name, details={})=>{
+    const now=new Date();
+    row.currentPhase=name;
+    row.checkpoints.push({name,capturedAt:now.toISOString(),wallClockUnixMs:now.getTime(),...details});
+  };
+  let phase='fixture';
   try {
+    const fixture = path.join(OUT, 'fixtures', config.preset + '.html');
+    if (offline) {
+      fs.mkdirSync(path.dirname(fixture), { recursive: true });
+      execFileSync(process.execPath, [
+        path.resolve('apps/singlefile-exporter/export.mjs'),
+        '--model', MODEL, '--preset', config.preset, '--out', fixture
+      ], { stdio: 'inherit' });
+    }
+    phase='open-case';
+    checkpoint(phase,{host,preset:config.preset});
+    const opened = await openCase(browser, site, offline, config.preset, fixture);
+    ctx=opened.ctx;
+    const {page,pageErrors,network}=opened;
+    phase='stock-state';
     const start = await readState(page, offline);
+    row.stockRendered=start;
+    checkpoint(phase,{rendered:start});
     assert.equal(start.rodMode, 'single');
     assert.equal(start.t, 0);
     assert.ok(close(start.railWidth, 1.0, 1e-7), 'stock preset must begin with its authored one-metre rod');
 
+    phase='direct-input-edit';
     await editDirectScalar(page, offline, 'rod1-inputs', 'mass1', config.invalid.mass1, config.edit.mass1);
+    checkpoint('mass-edit-applied',{key:'mass1',value:config.edit.mass1,invalidCandidate:config.invalid.mass1});
     const loadKey = config.load === 'capacitor' ? 'capacitance' : 'batteryEmf';
     await editDirectScalar(page, offline, 'single-load-input', loadKey,
       config.invalid[loadKey], config.edit[loadKey]);
+    checkpoint('load-edit-applied',{key:loadKey,value:config.edit[loadKey],invalidCandidate:config.invalid[loadKey]});
 
     let geometry;
     if (offline) {
@@ -420,6 +620,8 @@ async function runCase(browser, site, offline, config) {
     } else {
       geometry = await dragWebRodWidth(page, config.edit.railWidth);
     }
+    row.geometryInteraction=geometry;
+    checkpoint('rod-geometry-applied',{geometry});
 
     const keys = [
       'magneticB', 'railWidth', 'mass1', 'resistorR', 'rodResistance1',
@@ -430,6 +632,7 @@ async function runCase(browser, site, offline, config) {
     const read = {};
     for (const key of keys) read[key] = await readParam(page, offline, key);
     read.load = config.load;
+    row.parameterReadbacks=read;
 
     assert.equal(read.mass1, config.edit.mass1);
     assert.equal(read.railWidth, config.edit.railWidth);
@@ -439,22 +642,44 @@ async function runCase(browser, site, offline, config) {
     assert.equal(read.inclineDeg, 0);
     assert.equal(read.rodResistance1, 0);
     const p = inputsFrom(read);
+    row.inputs=p;
     assert.ok(p.magneticB > 0 && p.resistorR > 0 && p.mass1 > 0,
       'all independent physical inputs must be finite and physically in the classroom range');
+    checkpoint('actual-parameter-readbacks',{inputs:p,readbacks:read});
 
     const afterEdits = await readState(page, offline);
+    row.afterEditsRendered=afterEdits;
     assert.equal(afterEdits.t, 0, 'direct edits are allowed only before simulation history begins');
     assert.ok(close(afterEdits.railWidth, p.railWidth, 1e-7));
     assert.ok(close(afterEdits.magneticB, p.magneticB, 1e-7));
+    recordActualSample(row,afterEdits,'post-edit initial rendered state');
     await screenshot(page, host, config.preset, 'direct-inputs-initial');
 
     const initialExpectedCurrent = config.load === 'capacitor'
       ? (p.magneticB * p.railWidth * p.v1Initial) / (p.resistorR + p.rodResistance1)
       : (read.batteryEmf - p.magneticB * p.railWidth * p.v1Initial) / (p.resistorR + p.rodResistance1);
-    assert.ok(close(afterEdits.current, initialExpectedCurrent, 1e-6),
+    const initialCurrentPass=close(afterEdits.current,initialExpectedCurrent,1e-6);
+    row.initialCurrentComparison={
+      timestamp:row.lastActualSample.capturedAt,
+      simulationTimeSeconds:afterEdits.t,
+      expectedCurrentA:initialExpectedCurrent,
+      actualCurrentA:afterEdits.current,
+      residualA:afterEdits.current-initialExpectedCurrent,
+      absoluteToleranceA:1e-6,
+      passed:initialCurrentPass
+    };
+    if(!initialCurrentPass)row.firstFailureCandidate={
+      name:'actual initial rendered current vs signed Faraday/source current',
+      expected:initialExpectedCurrent,actual:afterEdits.current,
+      timestamp:row.lastActualSample.capturedAt,simulationTimeSeconds:afterEdits.t,
+      toleranceA:1e-6
+    };
+    assert.ok(initialCurrentPass,
       'actual initial rendered current must have the correct signed Faraday/source circuit value');
 
     const samples = [afterEdits];
+    phase='transient-sampling';
+    checkpoint(phase,{targetTimeSeconds:config.targetTime,initialSample:row.lastActualSample});
     await page.getByTestId(PLAY(offline)).click();
     const deadline = Date.now() + 24000;
     let lastT = afterEdits.t;
@@ -463,46 +688,51 @@ async function runCase(browser, site, offline, config) {
       const state = await readState(page, offline);
       if (state && Number.isFinite(state.t) && state.t > lastT + 1e-7) {
         samples.push(state);
+        recordActualSample(row,state,'real rendered browser poll');
         lastT = state.t;
       }
       if (state && state.t >= config.targetTime) break;
     }
     const lastSeen = await readState(page, offline);
+    row.lastSeenBeforePause=lastSeen;
     assert.ok(lastSeen && lastSeen.t >= config.targetTime,
       config.preset + ' must render a continuous transient through t=' + config.targetTime + 's, reached ' + (lastSeen?.t ?? 'none'));
+    phase='pause-and-final-readback';
     await page.getByTestId(PLAY(offline)).click();
     await page.waitForTimeout(140);
     const final = await readState(page, offline);
+    row.finalRendered=final;
+    row.finalCapturedAt=new Date().toISOString();
+    recordActualSample(row,final,'paused final rendered state');
     assert.ok(final && final.t >= config.targetTime, 'pause must preserve the sampled physical state');
-
-    const row = {
-      host,
-      model: MODEL,
-      preset: config.preset,
-      inputs: p,
-      interactions: {
-        objectLocalScalars: [
-          { key: 'mass1', value: p.mass1, rejectedOutOfRange: config.invalid.mass1 },
-          { key: loadKey, value: p[loadKey], rejectedOutOfRange: config.invalid[loadKey] }
-        ],
-        rodGeometry: geometry,
-        actualInitialCurrentA: afterEdits.current,
-        initialOnly: afterEdits.t === 0
-      },
-      physics: validateSeries({ preset: config.preset }, p, samples, final),
-      webEnergyReadouts: null
+    row.playback={
+      requestedTargetTimeSeconds:config.targetTime,
+      reachedTargetTimeSeconds:lastSeen?.t??null,
+      finalPausedTimeSeconds:final?.t??null,
+      sampleCount:samples.length,
+      sampleTimesSeconds:samples.map(s=>s.t)
     };
-    if (!offline) row.webEnergyReadouts = await readWebEnergyReadouts(page, p, final, row.physics);
+    checkpoint('final-rendered-state',{final,playback:row.playback});
     await screenshot(page, host, config.preset, 'played-analytic-readback');
+
+    phase='independent-physics-oracles';
+    row.physics = validateSeries(row,p,samples,final);
+    if (!offline) row.webEnergyReadouts = await readWebEnergyReadouts(page,p,final,row.physics,row);
+    phase='page-error-and-network-check';
+    row.pageErrors=pageErrors;
+    row.externalNetworkRequests=network;
     if (pageErrors.length || network.length) {
       throw new Error(host + ' ' + config.preset + ' page errors/network requests: ' +
         JSON.stringify({ pageErrors, network }));
     }
-    row.pageErrors = pageErrors;
-    row.externalNetworkRequests = network;
-    report.rows.push(row);
+    row.status='PASS_SCOPED';
+    row.completedAt=new Date().toISOString();
+    checkpoint('case-complete',{status:row.status});
+  } catch (error) {
+    recordFailure(row,error,phase);
+    throw error;
   } finally {
-    await ctx.close();
+    if(ctx)await ctx.close();
   }
 }
 
@@ -523,22 +753,39 @@ async function main() {
       }
     }
     if (runMode === 'both') {
-      const comparable = report.rows.map(row => ({
-        host: row.host,
-        preset: row.preset,
-        inputs: row.inputs,
-        initialCurrentA: row.interactions.actualInitialCurrentA
-      }));
       for (const config of cases) {
-        const web = comparable.find(row => row.host === 'web' && row.preset === config.preset);
-        const file = comparable.find(row => row.host === 'file' && row.preset === config.preset);
-        assert.ok(web && file, config.preset + ' must have actual web and file-origin results');
-        assert.deepEqual(web.inputs, file.inputs, config.preset + ' inputs must match across hosts');
-        assert.ok(close(web.initialCurrentA, file.initialCurrentA, 1e-8),
-          config.preset + ' initial physical current must match across hosts');
+        const web=report.rows.find(row=>row.host==='web'&&row.preset===config.preset);
+        const file=report.rows.find(row=>row.host==='file'&&row.preset===config.preset);
+        if(!web||!file){
+          report.crossHostComparisons.push({preset:config.preset,status:'HOLD_MISSING_HOST_ROW',
+            webStatus:web?.status??'MISSING',fileStatus:file?.status??'MISSING'});
+          report.errors.push({host:'pair',preset:config.preset,phase:'cross-host-comparison',
+            error:'One or both actual host rows are missing; no formula or result comparison was inferred.'});
+          continue;
+        }
+        if(web.status!=='PASS_SCOPED'||file.status!=='PASS_SCOPED'){
+          report.crossHostComparisons.push({preset:config.preset,status:'BLOCKED_BY_HOST_FAILURE',
+            webStatus:web.status,fileStatus:file.status,
+            webFirstFailure:web.failure?.firstFailedExpectedActual??null,
+            fileFirstFailure:file.failure?.firstFailedExpectedActual??null});
+          continue;
+        }
+        const inputsMatch=JSON.stringify(web.inputs)===JSON.stringify(file.inputs);
+        const initialCurrentMatch=close(web.initialCurrentComparison?.actualCurrentA,
+          file.initialCurrentComparison?.actualCurrentA,1e-8);
+        const compare={preset:config.preset,status:'PASS',inputsMatch,initialCurrentMatch,
+          webInputs:web.inputs,fileInputs:file.inputs,
+          webInitialCurrentA:web.initialCurrentComparison?.actualCurrentA,
+          fileInitialCurrentA:file.initialCurrentComparison?.actualCurrentA};
+        report.crossHostComparisons.push(compare);
+        if(!inputsMatch||!initialCurrentMatch){
+          compare.status='HOLD_CROSS_HOST_MISMATCH';
+          report.errors.push({host:'pair',preset:config.preset,phase:'cross-host-comparison',
+            error:'Actual web/file inputs or initial currents differ.',comparison:compare});
+        }
       }
     }
-    if (report.errors.length) throw new Error('E04 scoped audit failures: ' + report.errors.length);
+    if (report.errors.length) { report.status='HOLD'; throw new Error('E04 scoped audit failures: ' + report.errors.length); }
     if (runMode === 'both' && report.rows.length !== 4) throw new Error('Expected two presets on two hosts');
     if (runMode !== 'both' && report.rows.length !== 2) throw new Error('Expected two scoped presets on one host');
     report.status = runMode === 'both' ? 'PASS_SCOPED_WEB_FILE' : 'PASS_SCOPED_' + runMode.toUpperCase();
@@ -554,6 +801,8 @@ async function main() {
 }
 
 main().catch(error => {
+  report.status='HOLD';
+  report.failureMessage=String(error?.stack||error);
   console.error(error);
   process.exitCode = 1;
 });

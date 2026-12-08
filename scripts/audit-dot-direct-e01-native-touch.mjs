@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, 'artifacts/dot-direct-e01-native-touch');
 const SINGLEFILE = path.join(OUT, 'e01-native-touch-equal-same-sign.html');
 const MODEL = 'em-electrostatic-field';
 const BASE_SHA = '2efcdf0f09573cc7a1a742cb6754f24a2dde2e00';
-const TOUCH_VIEWPORT = { width: 390, height: 844 };
+const TOUCH_VIEWPORT = { width: 1440, height: 900 };
 const CANVAS = variant => variant === 'web' ? 'simulation-canvas' : 'sf-canvas';
 const VIEWPORT_DATASET = 'electroView';
 const SOFTENING_SQ = 1e-4;
@@ -291,7 +291,9 @@ function assertInitialGeometry(frame, scenario, label) {
 }
 async function selectPreset(run, scenario) {
   if (run.variant === 'file') {
-    await run.page.locator('[data-preset-id="' + scenario.preset + '"]').click();
+    const toggle=run.page.getByTestId('sf-toggle-parameters');
+    if(await toggle.isVisible()&&await toggle.getAttribute('aria-expanded')!=='true')await toggle.tap();
+    await run.page.locator('[data-preset-id="' + scenario.preset + '"]').tap();
   } else {
     await run.page.getByTestId('preset-select').selectOption(scenario.preset);
   }
@@ -367,6 +369,15 @@ async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame
 }
 async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoint, beforeFrame) {
   await clearTouchTrace(page);
+  const initialFrame = await readFrame(page, run.canvasId);
+  const expectedField = scenario.key === 'x1'
+    ? readPointField({
+        q1MicroC: initialFrame.q1MicroC,
+        q2MicroC: initialFrame.q2MicroC,
+        x1: scenario.target,
+        x2: 1.2
+      }, initialFrame.px, initialFrame.py)
+    : null;
   const sourceElement = await elementAtPoint(page, run.canvasId, startPoint);
   assert.ok(sourceElement.isCanvas,
     'native touch drag begins on physical model geometry: ' + JSON.stringify(sourceElement));
@@ -409,6 +420,15 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   assert.equal(captureAfterRelease, false,
     run.variant + '/' + scenario.preset + ' pointer capture is released after native touchend');
 
+  await page.waitForFunction(({ id, key, target, field }) => {
+    const frame = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.electroRendered || 'null');
+    if (!frame || frame.t !== 0) return false;
+    if (key === 'startY') return Math.abs(Number(frame.py) - target) <= 1e-8;
+    return ['phi', 'Ex', 'Ey'].every(name => Number.isFinite(frame[name]) &&
+      Math.abs(Number(frame[name]) - Number(field[name])) <= 2e-8);
+  }, {
+    id: run.canvasId, key: scenario.key, target: scenario.target, field: expectedField
+  }, { timeout: 12000 });
   const frame = await readFrame(page, run.canvasId);
   assert.equal(frame.t, 0, run.variant + '/' + scenario.preset + ' native geometry edit remains an initial-state edit');
   assert.equal(frame.mode, scenario.mode, run.variant + '/' + scenario.preset + ' mode is unchanged after touch');
@@ -466,7 +486,7 @@ async function openRun(browser, variant, site, file, report) {
   const offline = variant === 'file';
   const canvasId = CANVAS(variant);
   const context = await browser.newContext({
-    viewport: TOUCH_VIEWPORT, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    viewport: TOUCH_VIEWPORT, deviceScaleFactor: 2, isMobile: false, hasTouch: true,
     locale: 'zh-CN', colorScheme: 'dark', offline, serviceWorkers: 'block'
   });
   const page = await context.newPage();
@@ -601,10 +621,10 @@ const report = {
   declaredBaseSha: BASE_SHA,
   sourceRevision: sourceRevision(),
   createdAt: new Date().toISOString(),
-  touchMethod: 'Chromium CDP Input.dispatchTouchEvent touchStart/touchMove/touchEnd/touchCancel in mobile+hasTouch emulation; events are required to report pointerType=touch.',
+  touchMethod: 'Chromium CDP Input.dispatchTouchEvent touchStart/touchMove/touchEnd/touchCancel in hasTouch Chromium emulation at desktop CSS dimensions; events are required to report pointerType=touch.',
   modalities: {
     viewportCssPixels: TOUCH_VIEWPORT, deviceScaleFactor: 2,
-    colorScheme: 'dark', isMobile: true, hasTouch: true,
+    colorScheme: 'dark', isMobile: false, hasTouch: true,
     hardwareDevice: 'NOT_RUN'
   },
   reuse: {
@@ -698,3 +718,4 @@ try {
   console.log(JSON.stringify(report, null, 2));
 }
 if (fatal) throw fatal;
+if (report.status==='HOLD') process.exitCode=1;
