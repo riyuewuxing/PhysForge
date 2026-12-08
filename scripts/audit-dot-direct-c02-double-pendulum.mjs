@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
 // Scoped C02 browser audit only: one safe authored double-pendulum classroom stock.
@@ -309,6 +309,7 @@ async function run() {
     report.errors = errors;
     fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     await context.close();
+    await browser.close();
   }
 }
 await run();
