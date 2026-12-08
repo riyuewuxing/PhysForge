@@ -73,6 +73,9 @@ function physicalSnapshot(rendered){
 function assertPhysicalSame(actual,baseline,label){
  assert.deepEqual(physicalSnapshot(actual),baseline,label+' changed no rendered physical input/state/output; camera is measured separately');
 }
+function stateDigest(rendered,parameters){
+ return SHA(Buffer.from(JSON.stringify({rendered:physicalSnapshot(rendered),parameters})));
+}
 async function inputSnapshot(page){
  return page.locator('[data-testid^="sf-param-"]').evaluateAll(elements=>elements.map(el=>({
   testId:el.getAttribute('data-testid'),tag:el.tagName,type:el.type||null,
@@ -281,7 +284,7 @@ async function waitTouchDown(page,count){
   return new Set(downs.map(e=>e.pointerId)).size>=count;
  },count,{timeout:4000});
 }
-async function nativePinch(page,cdp,rect,physicalBaseline,inputBaseline){
+async function nativePinch(page,cdp,rect,physicalBaseline,inputBaseline,baselineDigest){
  const chosen=await safeTouchPair(page,rect);
  let [a,b]=chosen.points;
  await page.evaluate(()=>{window.__e02CameraTrace.pointer=[];});
@@ -332,6 +335,8 @@ async function nativePinch(page,cdp,rect,physicalBaseline,inputBaseline){
  const after=await read(page),eventList=(await traces(page)).pointer;
  assertPhysicalSame(after.s,physicalBaseline,'two-contact native file pinch');
  await assertInputsSame(page,inputBaseline,'two-contact native file pinch');
+ const physicsDigest=stateDigest(after.s,await inputSnapshot(page));
+ assert.equal(physicsDigest,baselineDigest,'pinch preserves the hash of measured rendered state plus actual model input controls');
  const capturedEvents=eventList.filter(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'&&e.captured);
  const ups=eventList.filter(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch');
  assert.ok(ids.every(id=>capturedEvents.some(e=>e.pointerId===id)),'both native contacts are captured and witnessed');
@@ -341,7 +346,7 @@ async function nativePinch(page,cdp,rect,physicalBaseline,inputBaseline){
  close(anchorAfter.x,local.x,1.1,'pinch preserves horizontal scene point under contact centroid');
  close(anchorAfter.y,local.y,1.1,'pinch preserves vertical scene point under contact centroid');
  return{status:'PASS_TWO_TRUSTED_FILE_TOUCH_CONTACTS',before,after:after.v,factor,anchor,centroid:local,anchorAfter,
-  contacts:{start:[a,b],domHits:chosen.hits,firstDown,firstCaptured,capturedEvents,ups,nudge},
+  physicsDigest,contacts:{start:[a,b],domHits:chosen.hits,firstDown,firstCaptured,capturedEvents,ups,nudge},
   screenshot:await screenshot(page,'after-two-contact-pinch')};
 }
 async function waitCameraStable(page,expected,label){
@@ -387,7 +392,7 @@ async function auditFile(browser,fixture){
   await selectExactPreset(page);
   const initial=await read(page),baseView=initial.v,initialInputs=await inputSnapshot(page);
   assert.equal(initial.s.t,0,'exact selected stock starts at t=0');
-  row.initial={rendered:physicalSnapshot(initial.s),view:initial.v,rect:initial.rect,
+  row.initial={rendered:physicalSnapshot(initial.s),inputs:initialInputs,physicsDigest:stateDigest(initial.s,initialInputs),view:initial.v,rect:initial.rect,
    buffer:await canvas.evaluate(el=>[el.width,el.height])};
   row.initialScreenshot=await screenshot(page,'initial-stock');
   await installTrace(page);
@@ -397,12 +402,13 @@ async function auditFile(browser,fixture){
   await step.click();
   await waitState(page,'step');
   const prepared=await read(page),baseline=physicalSnapshot(prepared.s),baselineView=prepared.v,inputBaseline=await inputSnapshot(page);
+  const baselineDigest=stateDigest(prepared.s,inputBaseline);
   assert.deepEqual(inputBaseline,initialInputs,'single step changes physical time/state but leaves every authored parameter input unchanged');
   assert.ok(prepared.s.t>0,'one real click creates paused positive simulation time');
   for(const key of ['dropHeightMm','dropVyMmS','dropAcceleration','dropChargeC','dropMassKg',
    'dropElectricForceN','dropWeightN','fieldEy','voltageV','chargeNC','phiPV'])
    assert.ok(Number.isFinite(prepared.s[key]),'prepared rendered physical value is finite: '+key);
-  row.prepared={rendered:baseline,inputs:inputBaseline,view:baselineView,fixtureOnly:{nativeSingleStepClicks:1,ongoingTrajectoryClaim:false},
+  row.prepared={rendered:baseline,inputs:inputBaseline,physicsDigest:baselineDigest,view:baselineView,fixtureOnly:{nativeSingleStepClicks:1,ongoingTrajectoryClaim:false},
    screenshot:await screenshot(page,'prepared-positive-time-state')};
 
   // Native background pan: use real hit-tests and reject active direct handles.
@@ -429,8 +435,10 @@ async function auditFile(browser,fixture){
    'mouse pan captures the real browser pointer');
   assert.ok(panEvents.some(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='mouse'),
    'mouse pan releases the browser pointer');
+  const panDigest=stateDigest(panAfter.s,await inputSnapshot(page));
+  assert.equal(panDigest,baselineDigest,'pan preserves measured physics-plus-input digest');
   const panStable=await waitCameraStable(page,panAfter.v,'native pan');
-  row.gestures.pan={status:'PASS_NATIVE_BACKGROUND_PAN',start,end,domHits:panHits,
+  row.gestures.pan={status:'PASS_NATIVE_BACKGROUND_PAN',start,end,physicsDigest:panDigest,domHits:panHits,
    before:panBefore.v,after:panStable.v,events:panEvents.filter(e=>e.pointerType==='mouse'),
    physicalStateUnchanged:true,screenshot:await screenshot(page,'after-background-pan')};
 
@@ -449,17 +457,20 @@ async function auditFile(browser,fixture){
   close(anchored.x,wheelLocal.x,.9,'wheel keeps horizontal world anchor beneath cursor');
   close(anchored.y,wheelLocal.y,.9,'wheel keeps vertical world anchor beneath cursor');
   assert.ok(wheelEvents.some(e=>e.trusted&&e.targetCanvas&&e.deltaY<0),'wheel evidence is a trusted native event on canvas');
+  const wheelDigest=stateDigest(wheelAfter.s,await inputSnapshot(page));
+  assert.equal(wheelDigest,baselineDigest,'wheel preserves measured physics-plus-input digest');
   const wheelStable=await waitCameraStable(page,wheelAfter.v,'cursor-anchored wheel');
-  row.gestures.wheel={status:'PASS_NATIVE_CURSOR_ANCHORED_WHEEL',cursor:{...wheelPoint,local:wheelLocal},
+  row.gestures.wheel={status:'PASS_NATIVE_CURSOR_ANCHORED_WHEEL',physicsDigest:wheelDigest,cursor:{...wheelPoint,local:wheelLocal},
    worldAnchor,before:wheelBefore.v,after:wheelStable.v,worldAnchorAfter:anchored,events:wheelEvents,
    physicalStateUnchanged:true,screenshot:await screenshot(page,'after-cursor-anchored-wheel')};
 
   // Two actual browser touch contacts, with capture/release evidence and a
   // midpoint anchor check. The native path is fully disconnected file://.
-  const pinch=await nativePinch(page,cdp,wheelStable.rect,baseline,inputBaseline);
+  const pinch=await nativePinch(page,cdp,wheelStable.rect,baseline,inputBaseline,baselineDigest);
   const pinchCurrent=await read(page);
   assertPhysicalSame(pinchCurrent.s,baseline,'native two-contact pinch');
   await assertInputsSame(page,inputBaseline,'native two-contact pinch');
+  assert.equal(stateDigest(pinchCurrent.s,await inputSnapshot(page)),baselineDigest,'post-pinch physics-plus-input digest remains unchanged');
   const pinchStable=await waitCameraStable(page,pinchCurrent.v,'native pinch');
   row.gestures.pinch={status:'PASS_TWO_CONTACT_NATIVE_FILE_PINCH',...pinch,
    stableCamera:pinchStable.v,physicalStateUnchanged:true,hardwareTouch:'NOT_RUN_CDP_BROWSER_TOUCH_ONLY'};
@@ -470,6 +481,7 @@ async function auditFile(browser,fixture){
   const beforeReset=await read(page);
   assertPhysicalSame(beforeReset.s,baseline,'camera reset precondition');
   await assertInputsSame(page,inputBaseline,'camera reset precondition');
+  assert.equal(stateDigest(beforeReset.s,await inputSnapshot(page)),baselineDigest,'pre-reset physics-plus-input digest remains unchanged');
   assert.ok(Math.abs(beforeReset.v.scale-baselineView.scale)>1e-4||
    Math.abs(beforeReset.v.offsetX-baselineView.offsetX)>1e-3||Math.abs(beforeReset.v.offsetY-baselineView.offsetY)>1e-3,
    'there is a real nonidentity manual camera to reset');
@@ -485,11 +497,13 @@ async function auditFile(browser,fixture){
   const reset=await read(page),resetEvents=(await traces(page)).dblclick.slice(resetStart);
   assertPhysicalSame(reset.s,baseline,'separate camera-only reset');
   await assertInputsSame(page,inputBaseline,'separate camera-only reset');
+  const resetDigest=stateDigest(reset.s,await inputSnapshot(page));
+  assert.equal(resetDigest,baselineDigest,'reset preserves measured physics-plus-input digest');
   cameraSame(reset.v,baselineView,'camera reset returns to authored starting view',1e-4);
   assert.ok(resetEvents.some(e=>e.trusted),'camera reset is a real trusted browser double-click');
   assert.ok(resetEvents.every(e=>e.x>=reset.rect.x&&e.x<=reset.rect.x+reset.rect.width&&
    e.y>=reset.rect.y&&e.y<=reset.rect.y+reset.rect.height),'reset gesture lands inside actual canvas bounds');
-  row.gestures.reset={status:'PASS_DISTINCT_CAMERA_RESET_PHYSICS_UNCHANGED',point:resetPoint,
+  row.gestures.reset={status:'PASS_DISTINCT_CAMERA_RESET_PHYSICS_UNCHANGED',physicsDigest:resetDigest,point:resetPoint,
    before:beforeReset.v,after:reset.v,events:resetEvents,modelResetButtonUsed:false,
    physicalStateUnchanged:true,screenshot:await screenshot(page,'after-distinct-camera-reset')};
   row.events=await traces(page);
