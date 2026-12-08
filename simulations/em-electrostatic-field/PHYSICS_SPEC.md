@@ -6,13 +6,13 @@
 
 ## 2. 核心算法
 1. **点电荷叠加场 (`dipole-point-charges`)**：
-   - 双电荷 $q_1, q_2$ 位于 $(x_1, y_1), (x_2, y_2)$，软化长度 $\delta = 0.01\,\mathrm{m}$ 避免奇点：
+   - 双电荷 $q_1, q_2$ 固定在 x 轴的 $(x_1,0), (x_2,0)$，x₁/x₂ 的可编辑范围分别保持在负/正半轴以避免标签身份交换；软化长度 $\delta = 0.01\,\mathrm{m}$ 避免奇点：
      $$\varphi(\mathbf{r}) = \sum_{k=1}^{2} \frac{q_k}{\sqrt{|\mathbf{r}-\mathbf{r}_k|^2 + \delta^2}}, \qquad \mathbf{E}(\mathbf{r}) = -\nabla\varphi(\mathbf{r})$$
    - 调用 `@physforge/physics-core` 的 `extractIsolines` 提取等势线；从电荷周围按四阶 `stepRK4` 正/反向追踪静电电场线；试探粒子调用自适应 `integrateAdaptiveRK45` 推进轨迹。
 2. **匀强电场三点等分法 (`uniform-three-point`)**：
    - 给定不共线三点 $A, B, C$ 的电势 $\varphi_A, \varphi_B, \varphi_C$，通过线性梯度方程求解唯一匀强场强 $\mathbf{E}$，并在高/低电势顶点连线标注与目标中值点同电势的等分等势线（严格正交 $\mathbf{E}$）。
 3. **带电粒子偏转示波管极限 (`deflection-tube`)**：
-   - 加速电压 $U_1$ 与偏转板电压 $U_2$、板长 $L_p$、板间距 $d$，采用 `integrateAdaptiveRK45` 求解板内运动，检验出射偏转位移 $y_{\text{exit}} = \frac{U_2 L_p^2}{4 d U_1}$。
+   - 加速电压 $U_1$ 与偏转板电压 $U_2$、板长 $L_p$、板间距 $d$；入射高度固定为中心线 $y_0=0$，采用 `integrateAdaptiveRK45` 求解板内运动，检验有向出射偏转 $y_{\text{exit}}=\operatorname{sgn}(\eta)\,U_2 L_p^2/(4dU_1)$。该理想无边缘场片段不提供非零入射高度，以免把入口处的分段电势不连续伪装为自洽静电系统。
 
 ## 3. 单元测试与精度卡点
 1. 等势面切向量 $\hat{\mathbf{t}}_{\text{iso}}$ 与场强 $\mathbf{E}$ 夹角与 $90^\circ$ 偏差 `< 1°`；
