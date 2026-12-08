@@ -1,0 +1,383 @@
+#!/usr/bin/env node
+/**
+ * E02 direct-gesture delta audit only. It adds no product code and reruns none of
+ * the eight representative preset rows. It exercises a real Web Chromium
+ * two-contact pinch followed by camera-aware native touch handles and a live
+ * probe, plus a disconnected standalone native touch initial-drop/layer gate.
+ * It does NOT claim whole-model or formal A–G acceptance.
+ *
+ * Requires an already-built public web app and an exact standalone export:
+ *   node scripts/audit-dot-direct-e02-gesture-delta.mjs \
+ *     --offline-html=/absolute/path/em-capacitor-millikan.html \
+ *     [--web-origin=http://127.0.0.1:4173] [--out=artifacts/e02-gesture-delta]
+ * No build, Actions, user device, network fallback, or S03 activity.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {launchBrowser,startDistServer} from './visual-audit.mjs';
+
+const BASE='f740a770d883a9aca15244eb87a99994938329f8';
+const MODEL='em-capacitor-millikan';
+const PRESET='millikan-oil-drop-balance';
+const EPS0=8.8541878128e-12, AREA0=.04, G=9.81, E=1.602176634e-19, DISPLAY=70;
+const args=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{
+  const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];
+}));
+if(args.help==='true'){console.log('Required --offline-html=...; optional --web-origin=..., --out=.... Uses existing public build only.');process.exit(0);}
+if(!args['offline-html'])throw Error('Missing --offline-html; standalone proof must be a real disconnected file-origin run.');
+const html=path.resolve(args['offline-html']);
+if(!fs.existsSync(html)||!fs.statSync(html).isFile())throw Error('Standalone HTML missing: '+html);
+const OUT=path.resolve(args.out||'artifacts/dot-direct-e02-gesture-delta');fs.mkdirSync(OUT,{recursive:true});
+const report={
+ mission:'E02 nonduplicative direct-touch/camera delta; directional evidence only',
+ pinnedBase:BASE,model:MODEL,preset:PRESET,
+ scope:[
+  'Web: trusted two-contact native touch pinch on blank canvas; measured viewport changes while static physics is invariant.',
+  'Web: after pinch, native touch moves the visible plate-gap handle at t=0 and independently checks constant-U capacitor math.',
+  'Web: reset exact balance preset, advance then pause, native touch moves live P probe; only phiP may change.',
+  'Disconnected file: native touch moves oil-drop initial-height handle at t=0; hide oilDrop layer and prove touch no-op.'
+ ],
+ notRepeated:['eight representative E02 preset rows from earlier evidence','the existing mouse-only four-static-capacitor stock delta','the prior single-file late-time probe-only touch case'],
+ exclusions:['full E02 A–G/formal acceptance','physical touch hardware, other browser engines, compact/fullscreen/high-DPI','all excluded/unsafe modules and S03'],
+ provenance:{expectedBase:BASE,head:null,buildSha:process.env.PHYSFORGE_BUILD_SHA||null,sourceBlobs:{},standalone:{path:html,bytes:fs.statSync(html).size,sha256:null},scriptSha256:null,webOrigin:args['web-origin']||'existing public web dist via visual-audit.mjs'},
+ environments:{},completedAt:null,status:'HOLD'
+};
+const sourceFiles=[
+ 'simulations/em-capacitor-millikan/plugin.ts','simulations/em-capacitor-millikan/engine.ts',
+ 'simulations/em-capacitor-millikan/layout.ts','simulations/em-capacitor-millikan/presets.ts',
+ 'apps/web/src/components/SimulationStage.tsx','apps/singlefile-exporter/src/SingleFileApp.tsx'
+];
+function git(a){try{return execFileSync('git',a,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{return null;}}
+function sha(data){return createHash('sha256').update(data).digest('hex');}
+function fileHash(f){return{path:f,bytes:fs.statSync(f).size,sha256:sha(fs.readFileSync(f))};}
+function must(ok,msg,info){if(!ok)throw Error(msg+(info===undefined?'':': '+JSON.stringify(info)));}
+function close(name,a,b,tol=1e-8){must(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),Math.abs(b)),name,{actual:a,expected:b,tol});}
+function readJson(v,label){must(v,'Missing '+label);try{return JSON.parse(v);}catch(e){throw Error('Bad '+label+': '+String(e));}}
+function hostId(host){return host==='file'?'sf-canvas':'simulation-canvas';}
+function inputId(host,key){return (host==='file'?'sf-param-':'param-slider-')+key;}
+function readParam(s,key){const n=Number(s[key]);must(Number.isFinite(n),'Missing finite parameter '+key,{s});return n;}
+function waitForRendered(page,host,expected,timeout=15000){return page.waitForFunction(({id,expected})=>{
+  const c=document.querySelector('[data-testid="'+id+'"]');if(!c)return false;
+  const s=JSON.parse(c.dataset.capacitorRendered||'null');if(!s)return false;
+  if(expected.kind==='balance')return s.t===0&&s.oilDropEnabled===true&&s.switchMode==='closed-const-u'&&s.sourceVoltageU0===200&&s.distanceMm===20;
+  if(expected.kind==='gap')return s.t===0&&s.distanceMm===expected.distanceMm;
+  if(expected.kind==='timeAtLeast')return s.t>=expected.time;
+  if(expected.kind==='dropHeight')return s.t===0&&Math.abs(s.dropHeightMm-expected.heightMm)<1e-8;
+  if(expected.kind==='probe')return Math.abs(s.phiPV-(s.phiBottomV+s.voltageV*expected.fraction))<1e-8&&(expected.time===undefined||Math.abs(s.t-expected.time)<1e-8);
+  return false;
+},{id:hostId(host),expected},{timeout});}
+async function read(page,host){
+ const c=page.getByTestId(hostId(host)),[rendered,view,box]=await Promise.all([
+  c.getAttribute('data-capacitor-rendered'),c.getAttribute('data-capacitor-view'),c.boundingBox()
+ ]);
+ const s=readJson(rendered,'capacitorRendered'),v=readJson(view,'capacitorView');
+ must(box&&v.width>0&&v.height>0&&v.scale>0,'Measured canvas viewport missing',{box,v});
+ return{s,v,box};
+}
+async function value(page,host,key){
+ const e=page.getByTestId(inputId(host,key));must(await e.count()===1,'Parameter control missing',{host,key});
+ const n=Number(await e.inputValue());must(Number.isFinite(n),'Parameter control not numeric',{host,key,n});return n;
+}
+async function ensurePanel(page,host){
+ if(host==='web'){must(await page.getByTestId('right-control-panel').isVisible(),'Web control panel hidden');return;}
+ const p=page.getByTestId('sf-parameter-panel');
+ if(await p.getAttribute('hidden')!==null)await page.getByTestId('sf-toggle-parameters').click();
+ await page.waitForFunction(()=>{const p=document.querySelector('[data-testid="sf-parameter-panel"]');return p&&!p.hidden;});
+}
+async function selectBalance(page,host){
+ await ensurePanel(page,host);
+ if(host==='file')await page.locator('[data-testid="sf-preset-list"] [data-preset-id="'+PRESET+'"]').click();
+ else await page.getByTestId('preset-select').selectOption(PRESET,{force:true});
+ await waitForRendered(page,host,{kind:'balance'});
+ for(const [k,v] of Object.entries({distanceMm:20,probeFracP:.5,dropStartFrac:.5,dropChargeSteps:2,dropMassScale:1,stokesDrag:6}))
+  close('selected stock '+k,await value(page,host,k),v,1e-9);
+}
+function mapPoint(v,b,w){
+ const ppm=Math.max(1e-6,Math.min(v.width,v.height)*.24*v.scale);
+ return{x:b.x+(.45*v.width+v.offsetX+w.x*ppm)*b.width/v.width,
+        y:b.y+(.5*v.height+v.offsetY-w.y*ppm)*b.height/v.height};
+}
+function geometry(p){
+ const d=Math.max(.002,p.distanceMm/1000),h=d*DISPLAY/2;
+ const shift=3*(1-Math.max(.05,Math.min(1,p.areaRatioS))),left=-1.5+shift,right=1.5;
+ return{h,left,right,dropX:left+.65*(right-left),probeX:left+.25*(right-left)};
+}
+function expected(p){
+ const d=Math.max(.002,p.distanceMm/1000),area=AREA0*Math.max(.05,p.areaRatioS),er=Math.max(1,p.dielectricEr);
+ const C=EPS0*er*area/d,U=p.sourceVoltageU0;
+ const Q=C*U,Ey=-U/d,n=Math.max(0,Math.round(p.dropChargeSteps)),q=n===0?0:-n*E;
+ const mass=Math.max(.1,p.dropMassScale)*2*E*10000/G;
+ const accel=q*Ey/mass-G;
+ return{C,Q,U,Ey,q,mass,accel,phiBottom:p.groundMode==='bottom'?0:p.groundMode==='top'?-U:-U/2};
+}
+function eqStaticPhysics(label,before,after){
+ for(const k of ['t','distanceMm','areaRatioS','dielectricEr','switchMode','groundMode','sourceVoltageU0','dropHeightMm','dropVyMmS','dropAcceleration','dropChargeC','dropMassKg','dropElectricForceN','dropWeightN','fieldEy','voltageV','chargeNC'])
+  if(Object.hasOwn(before,k)&&Object.hasOwn(after,k)){if(typeof before[k]==='number'&&typeof after[k]==='number')close(label+' invariant '+k,after[k],before[k],1e-9);else must(after[k]===before[k],label+' invariant '+k,{before:before[k],after:after[k]});}
+}
+async function shown(page,host,key){
+ const e=page.getByTestId((host==='file'?'sf-capacitor-':'capacitor-')+key);
+ must(await e.count()===1&&await e.isVisible(),'Missing visible model readout '+key);
+ const txt=(await e.textContent())||'',m=txt.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/i);
+ must(m,'Non-numeric visible readout '+key,{txt});return{value:Number(m[0]),text:txt.trim()};
+}
+async function checkReadouts(page,host,s,p,label){
+ const o=expected(p);
+ for(const [key,expectedValue] of [['voltageV',o.U],['fieldEy',o.Ey],['chargeNC',o.Q*1e9],['dropHeightMm',p.distanceMm*p.dropStartFrac],['dropVyMmS',0]]){
+  const r=await shown(page,host,key);
+  // Display is rounded to 3 decimals (scientific notation accepted).
+  must(Math.abs(r.value-expectedValue)<=.0011*Math.max(1,Math.abs(expectedValue)),label+' visible readout diverges from independent oracle',{key,readout:r,expected:expectedValue});
+ }
+ close(label+' initial acceleration oracle',s.dropAcceleration,o.accel,2e-7);
+ close(label+' electric-force oracle',s.dropElectricForceN,o.q*o.Ey,2e-8);
+ close(label+' gravity-force oracle',s.dropWeightN,o.mass*G,2e-8);
+ must(Number.isFinite(s.phiPV)&&Number.isFinite(s.dropHeightMm),'Rendered physics contains non-finite values',{label,s});
+ return o;
+}
+async function attachEvents(page,host){
+ await page.evaluate(id=>{
+  const c=document.querySelector('[data-testid="'+id+'"]');if(!c)throw Error('canvas absent');
+  window.__e02TouchEvents=[];
+  for(const type of ['pointerdown','pointermove','gotpointercapture','pointerup','pointercancel'])
+   c.addEventListener(type,e=>window.__e02TouchEvents.push({type:e.type,trusted:e.isTrusted,pointerType:e.pointerType,pointerId:e.pointerId,
+    x:e.clientX,y:e.clientY,captured:c.hasPointerCapture?.(e.pointerId)||false}),true);
+ },hostId(host));
+}
+async function events(page){return page.evaluate(()=>window.__e02TouchEvents||[]);}
+async function touchDispatch(cdp,type,points=[]){
+ await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(p=>({x:Math.round(p.x),y:Math.round(p.y),id:p.id}))});
+}
+async function touchDrag(page,cdp,host,from,to,id){
+ await page.evaluate(()=>{window.__e02TouchEvents=[];});
+ await touchDispatch(cdp,'touchStart',[{...from,id}]);await page.waitForTimeout(70);
+ const steps=8;
+ for(let i=1;i<=steps;i++){
+  const u=i/steps;await touchDispatch(cdp,'touchMove',[{id,x:from.x+(to.x-from.x)*u,y:from.y+(to.y-from.y)*u}]);
+ }
+ await touchDispatch(cdp,'touchEnd',[]);await page.waitForTimeout(100);
+ const ev=await events(page),down=ev.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'),
+   cap=ev.find(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'),
+   up=ev.find(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch');
+ must(down&&cap&&up&&down.pointerId===cap.pointerId&&cap.pointerId===up.pointerId&&cap.captured,
+  'Trusted single-touch pointer/capture lifecycle incomplete',{ev});
+ return{events:[down,cap,up],from,to};
+}
+function inBoxes(p,boxes,pad=25){return boxes.some(b=>p.x>=b.left-pad&&p.x<=b.right+pad&&p.y>=b.top-pad&&p.y<=b.bottom+pad);}
+function freePinchPair(v,b){
+ for(const fy of [.14,.22,.78,.86])for(const fx of [.13,.20,.80,.87]){
+  const cx=fx*v.width,cy=fy*v.height;
+  const a={x:cx-34,y:cy-12},z={x:cx+34,y:cy+12};
+  if(a.x>12&&z.x<v.width-12&&a.y>12&&z.y<v.height-12&&!inBoxes(a,v.boxes)&&!inBoxes(z,v.boxes))
+   return[{x:b.x+a.x*b.width/v.width,y:b.y+a.y*b.height/v.height,id:41},
+          {x:b.x+z.x*b.width/v.width,y:b.y+z.y*b.height/v.height,id:42}];
+ }
+ throw Error('No two blank native-touch start points outside authored scene boxes.');
+}
+async function nativePinch(page,cdp,host){
+ const before=await read(page,host),points=freePinchPair(before.v,before.box);
+ await page.evaluate(()=>{window.__e02TouchEvents=[];});
+ await touchDispatch(cdp,'touchStart',points);await page.waitForTimeout(80);
+ for(let i=1;i<=8;i++){
+  const u=i/8,mid={x:(points[0].x+points[1].x)/2,y:(points[0].y+points[1].y)/2};
+  const half=34+(21*u);
+  await touchDispatch(cdp,'touchMove',[
+   {id:41,x:mid.x-half,y:mid.y-8*u},{id:42,x:mid.x+half,y:mid.y+8*u}
+  ]);
+ }
+ await touchDispatch(cdp,'touchEnd',[]);await page.waitForTimeout(200);
+ const after=await read(page,host),ev=await events(page);
+ const down=ev.filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'),
+  caps=ev.filter(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'),
+  ups=ev.filter(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch');
+ must(down.length>=2&&new Set(down.map(e=>e.pointerId)).size>=2,'Two distinct trusted touch pointerdowns absent',{down,ev});
+ must(caps.length>=2&&ups.length>=2,'Both native touch pointers were not captured/released',{caps,ups});
+ must(Math.abs(after.v.scale-before.v.scale)>.03||Math.abs(after.v.offsetX-before.v.offsetX)>2||Math.abs(after.v.offsetY-before.v.offsetY)>2,
+  'Real two-contact gesture did not change the measured camera',{before:before.v,after:after.v});
+ eqStaticPhysics('pinch must not mutate simulation',before.s,after.s);
+ return{before:before.v,after:after.v,points:points.map(p=>({x:p.x,y:p.y,id:p.id})),pointerEvents:{down,captured:caps,released:ups}};
+}
+async function setOilLayer(page,host,visible){
+ if(host==='file'){
+  const e=page.getByTestId('sf-layer-oilDrop');must(await e.count()===1,'Standalone oilDrop layer switch missing');
+  if(await e.isChecked()!==visible)await e.click();
+ }else{
+  const details=page.locator('details').filter({hasText:'更多参数与图层'}).first();
+  must(await details.count()===1,'Web layer disclosure missing');
+  if(!(await details.evaluate(e=>e.open)))await details.locator('summary').click();
+  const e=page.locator('[data-testid="right-control-panel"] label').filter({hasText:'密立根油滴与 P 点电势探针'}).locator('input[type="checkbox"]');
+  must(await e.count()===1,'Web oilDrop layer switch missing');
+  if(await e.isChecked()!==visible)await e.click();
+ }
+ await page.waitForTimeout(120);
+}
+async function canvasPoint(page,host,world){
+ const {v,b}=await read(page,host);return mapPoint(v,b,world);
+}
+async function canvasTarget(page,host,p,kind,fraction){
+ const {v,b}=await read(page,host),g=geometry(p),halfD=g.h;
+ let w;
+ if(kind==='drop')w={x:g.dropX,y:-halfD+2*halfD*p.dropStartFrac};
+ else if(kind==='probe')w={x:g.probeX,y:-halfD+2*halfD*p.probeFracP};
+ else if(kind==='gap')w={x:-1.74,y:halfD};
+ else throw Error('Unknown handle '+kind);
+ const toWorld=kind==='drop'?{x:g.dropX,y:-halfD+2*halfD*fraction}:
+  kind==='probe'?{x:g.probeX,y:-halfD+2*halfD*fraction}:
+  {x:-1.74,y:Math.max(.002,p.distanceMm/1000)*DISPLAY/2};
+ return{from:mapPoint(v,b,w),to:mapPoint(v,b,toWorld)};
+}
+async function screenshot(page,host,name){
+ const f=path.join(OUT,host+'-'+name+'.png'),bytes=await page.screenshot({path:f,fullPage:true});
+ return{...fileHash(f),bytes:bytes.length};
+}
+async function selectLayerHiddenNoop(page,cdp,host){
+ const before=await read(page,host),frac=await value(page,host,'dropStartFrac'),p={distanceMm:before.s.distanceMm,areaRatioS:before.s.areaRatioS,dropStartFrac:frac};
+ const g=geometry(p),from=mapPoint(before.v,before.box,{x:g.dropX,y:-g.h+2*g.h*frac});
+ await setOilLayer(page,host,false);
+ await page.mouse.move(from.x,from.y);await page.waitForTimeout(80);
+ const cursor=await page.getByTestId(hostId(host)).evaluate(e=>getComputedStyle(e).cursor);
+ must(cursor!=='pointer','Hidden oilDrop layer still advertises a draggable handle',{cursor,host});
+ await page.evaluate(()=>{window.__e02TouchEvents=[];});
+ await touchDispatch(cdp,'touchStart',[{...from,id:55}]);await touchDispatch(cdp,'touchEnd',[]);await page.waitForTimeout(100);
+ const after=await read(page,host),afterFrac=await value(page,host,'dropStartFrac'),ev=await events(page);
+ close('hidden oilDrop layer preserves initial-height parameter',afterFrac,frac,1e-12);
+ close('hidden oilDrop layer preserves actual drop height',after.s.dropHeightMm,before.s.dropHeightMm,1e-9);
+ must(ev.some(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'),'Hidden-layer negative control did not deliver a real touch',{ev});
+ await setOilLayer(page,host,true);
+ return{requiredLayer:'oilDrop',handle:'drop-initial-height',hiddenCursor:cursor,parameterBefore:frac,parameterAfter:afterFrac,
+  dropHeightBefore:before.s.dropHeightMm,dropHeightAfter:after.s.dropHeightMm,screenshot:await screenshot(page,host,'oil-layer-hidden-noop')};
+}
+async function auditWeb(browser,url,allowedOrigin){
+ const out={status:'HOLD',url,errors:{console:[],page:[],external:[]},checks:{}};
+ const ctx=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',hasTouch:true});
+ await ctx.route('**/*',r=>{let u;try{u=new URL(r.request().url());}catch{out.errors.external.push(r.request().url());return r.abort();}
+  if((u.protocol==='http:'||u.protocol==='https:')&&u.origin!==allowedOrigin){out.errors.external.push(u.href);return r.abort();}
+  return r.continue();});
+ const page=await ctx.newPage();page.setDefaultTimeout(12000);
+ page.on('console',m=>{if(m.type()==='error')out.errors.console.push(m.text());});page.on('pageerror',e=>out.errors.page.push(e.message));
+ try{
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(id=>{const c=document.querySelector('[data-testid="'+id+'"]');return c&&c.dataset.capacitorRendered&&c.dataset.capacitorView;},hostId('web'),{timeout:30000});
+  await selectBalance(page,'web');await attachEvents(page,'web');
+  const start=await read(page,'web');out.checks.stock={time:start.s.t,distanceMm:start.s.distanceMm,dropHeightMm:start.s.dropHeightMm,dropAcceleration:start.s.dropAcceleration,
+   physicsOracle:await checkReadouts(page,'web',start.s,{distanceMm:20,areaRatioS:1,dielectricEr:1,switchMode:'closed-const-u',sourceVoltageU0:200,groundMode:'bottom',dropChargeSteps:2,dropMassScale:1,dropStartFrac:.5},'Web balance stock'),
+   screenshot:await screenshot(page,'web','stock')};
+  const cdp=await ctx.newCDPSession(page);
+  out.checks.nativePinch=await nativePinch(page,cdp,'web');
+  out.checks.cameraAwareProbeBeforeTime={
+   ...await (async()=>{const before=await read(page,'web'),frac=await value(page,'web','probeFracP'),p={distanceMm:before.s.distanceMm,areaRatioS:before.s.areaRatioS,dropStartFrac:await value(page,'web','dropStartFrac'),probeFracP:frac};
+    const target=.70,pts=await canvasTarget(page,'web',p,'probe',target),gesture=await touchDrag(page,cdp,'web',pts.from,pts.to,51);
+    await waitForRendered(page,'web',{kind:'probe',fraction:target,time:0});
+    const after=await read(page,'web'),next=await value(page,'web','probeFracP');
+    close('probe snapped target',next,target,1e-9);
+    for(const k of ['t','distanceMm','dropHeightMm','dropVyMmS','dropAcceleration','fieldEy','chargeNC','dropChargeC','dropElectricForceN','dropWeightN'])close('camera-aware probe invariant '+k,after.s[k],before.s[k],1e-9);
+    must(Math.abs(after.s.phiPV-before.s.phiPV)>1,'P-point observation did not change visibly',{before:before.s.phiPV,after:after.s.phiPV});
+    return{fromFrac:frac,toFrac:next,before:before.s,after:after.s,pointer:gesture,screenshot:await screenshot(page,'web','camera-aware-probe-t0')};
+   })()
+  };
+  const gapBefore=await read(page,'web'),gapParams={distanceMm:gapBefore.s.distanceMm,areaRatioS:gapBefore.s.areaRatioS,dropStartFrac:await value(page,'web','dropStartFrac'),probeFracP:await value(page,'web','probeFracP'),dielectricEr:gapBefore.s.dielectricEr,switchMode:gapBefore.s.switchMode,sourceVoltageU0:gapBefore.s.sourceVoltageU0,groundMode:gapBefore.s.groundMode,dropChargeSteps:gapBefore.s.dropChargeSteps,dropMassScale:1};
+  const gapPts=await canvasTarget(page,'web',gapParams,'gap',24),gapGesture=await touchDrag(page,cdp,'web',gapPts.from,gapPts.to,52);
+  await waitForRendered(page,'web',{kind:'gap',distanceMm:24});
+  const gapAfter=await read(page,'web'),gapExpected=expected({...gapParams,distanceMm:24});
+  close('constant-voltage gap edit U',gapAfter.s.voltageV,gapExpected.U,1e-9);
+  close('constant-voltage gap edit E_y',gapAfter.s.fieldEy,gapExpected.Ey,1e-9);
+  close('constant-voltage gap edit Q',gapAfter.s.chargeNC,gapExpected.Q*1e9,1e-9);
+  close('constant-voltage gap edit height acceleration',gapAfter.s.dropAcceleration,gapExpected.accel,2e-7);
+  const afterGapView=gapAfter.v,beforeGapView=gapBefore.v;
+  must(Math.abs(afterGapView.scale-beforeGapView.scale)<1e-8&&Math.abs(afterGapView.offsetX-beforeGapView.offsetX)<1e-6&&Math.abs(afterGapView.offsetY-beforeGapView.offsetY)<1e-6,
+   'Manual camera was unexpectedly discarded by direct gap edit',{before:beforeGapView,after:afterGapView});
+  out.checks.cameraAwarePlateGap={before:gapBefore.s,after:gapAfter.s,oracle:gapExpected,pointer:gapGesture,viewPreserved:true,
+   visible:{voltage:await shown(page,'web','voltageV'),field:await shown(page,'web','fieldEy'),charge:await shown(page,'web','chargeNC')},screenshot:await screenshot(page,'web','camera-aware-gap-t0')};
+  await selectBalance(page,'web'); // restores the independently balanced stock and resets time.
+  await attachEvents(page,'web');
+  await page.getByTestId('btn-play-pause').first().click();
+  await waitForRendered(page,'web',{kind:'timeAtLeast',time:.12});
+  await page.getByTestId('btn-play-pause').first().click();await page.waitForTimeout(100);
+  const liveBefore=await read(page,'web');must(liveBefore.s.t>=.12&&liveBefore.s.oilDropEnabled,'Live probe case never reached an actual propagated time',{s:liveBefore.s});
+  const liveP={distanceMm:liveBefore.s.distanceMm,areaRatioS:liveBefore.s.areaRatioS,dropStartFrac:await value(page,'web','dropStartFrac'),probeFracP:await value(page,'web','probeFracP')};
+  const livePts=await canvasTarget(page,'web',liveP,'probe',.70),liveGesture=await touchDrag(page,cdp,'web',livePts.from,livePts.to,53);
+  await waitForRendered(page,'web',{kind:'probe',fraction:.70,time:liveBefore.s.t});
+  const liveAfter=await read(page,'web');close('live probe t frozen',liveAfter.s.t,liveBefore.s.t,1e-9);
+  for(const k of ['dropHeightMm','dropVyMmS','dropAcceleration','dropChargeC','dropElectricForceN','dropWeightN','fieldEy','chargeNC','voltageV'])
+   close('live probe must preserve '+k,liveAfter.s[k],liveBefore.s[k],1e-8);
+  must(Math.abs(liveAfter.s.phiPV-liveBefore.s.phiPV)>1,'Live probe φP did not change',{before:liveBefore.s.phiPV,after:liveAfter.s.phiPV});
+  out.checks.liveProbeAfterTime={time:liveBefore.s.t,before:liveBefore.s,after:liveAfter.s,pointer:liveGesture,
+   screenshot:await screenshot(page,'web','live-probe-after-time')};
+  must(!out.errors.console.length&&!out.errors.page.length&&!out.errors.external.length,'Web page errors or external requests detected',out.errors);
+  out.status='SCOPED_PASS';
+ }catch(e){out.failure=String(e.stack||e);out.status='HOLD';try{out.failureScreenshot=await screenshot(page,'web','HOLD');}catch{}}
+ finally{await ctx.close();}
+ return out;
+}
+async function auditFile(browser,fileUrl){
+ const out={status:'HOLD',url:fileUrl,errors:{console:[],page:[],external:[]},checks:{}};
+ const ctx=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',hasTouch:true});
+ await ctx.setOffline(true);
+ await ctx.route('**/*',r=>{let u;try{u=new URL(r.request().url());}catch{out.errors.external.push(r.request().url());return r.abort();}
+  if(u.protocol==='http:'||u.protocol==='https:'){out.errors.external.push(u.href);return r.abort();}
+  return r.continue();});
+ const page=await ctx.newPage();page.setDefaultTimeout(12000);
+ page.on('console',m=>{if(m.type()==='error')out.errors.console.push(m.text());});page.on('pageerror',e=>out.errors.page.push(e.message));
+ try{
+  await page.goto(fileUrl,{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(id=>{const c=document.querySelector('[data-testid="'+id+'"]');return c&&c.dataset.capacitorRendered&&c.dataset.capacitorView;},hostId('file'),{timeout:30000});
+  await selectBalance(page,'file');await attachEvents(page,'file');
+  const stock=await read(page,'file'),p={distanceMm:stock.s.distanceMm,areaRatioS:stock.s.areaRatioS,dielectricEr:stock.s.dielectricEr,
+   switchMode:stock.s.switchMode,groundMode:stock.s.groundMode,sourceVoltageU0:stock.s.sourceVoltageU0,
+   dropStartFrac:await value(page,'file','dropStartFrac'),probeFracP:await value(page,'file','probeFracP'),
+   dropChargeSteps:stock.s.dropChargeSteps,dropMassScale:1};
+  out.checks.stock={time:stock.s.t,dropHeightMm:stock.s.dropHeightMm,physicsOracle:await checkReadouts(page,'file',stock.s,p,'File balance stock'),
+   screenshot:await screenshot(page,'file','stock')};
+  const cdp=await ctx.newCDPSession(page);
+  const target=.65,pts=await canvasTarget(page,'file',p,'drop',target),gesture=await touchDrag(page,cdp,'file',pts.from,pts.to,61);
+  await waitForRendered(page,'file',{kind:'dropHeight',heightMm:p.distanceMm*target});
+  const moved=await read(page,'file'),newFrac=await value(page,'file','dropStartFrac');
+  close('standalone touch initial-height fraction',newFrac,target,1e-9);
+  close('standalone actual drop height',moved.s.dropHeightMm,p.distanceMm*target,1e-8);
+  close('standalone height edit leaves initial velocity zero',moved.s.dropVyMmS,0,1e-9);
+  const p2={...p,dropStartFrac:target};
+  const oracle=await checkReadouts(page,'file',moved.s,p2,'File after initial-height touch');
+  out.checks.nativeInitialDropHeight={before:stock.s,after:moved.s,parameterBefore:p.dropStartFrac,parameterAfter:newFrac,oracle,pointer:gesture,
+   screenshot:await screenshot(page,'file','initial-drop-height-touch')};
+  out.checks.hiddenLayerNoop=await selectLayerHiddenNoop(page,cdp,'file');
+  const singleFileSource=fs.readFileSync('apps/singlefile-exporter/src/SingleFileApp.tsx','utf8');
+  const cameraLine=singleFileSource.match(/const nativeCameraGestures\s*=\s*([^;]+);/);
+  const cameraEnabled=Boolean(cameraLine&&/\bcapacitorSlice\b/.test(cameraLine[1]));
+  out.capabilities={standaloneCameraGesture:'NOT_RUN',reason:cameraEnabled?'Source now includes capacitorSlice in its nativeCameraGestures allow-list; this audit deliberately does not infer support without exercising it.':'Pinned SingleFileApp nativeCameraGestures allow-list excludes capacitorSlice; standalone pinch/pan is not enabled by this source.'};
+  must(!out.errors.console.length&&!out.errors.page.length&&!out.errors.external.length,'Standalone page errors or network requests detected',out.errors);
+  out.status='SCOPED_PASS';
+ }catch(e){out.failure=String(e.stack||e);out.status='HOLD';try{out.failureScreenshot=await screenshot(page,'file','HOLD');}catch{}}
+ finally{await ctx.close();}
+ return out;
+}
+let server=null,browser=null,fatal=null;
+try{
+ report.provenance.head=git(['rev-parse','HEAD']);
+ for(const f of sourceFiles)report.provenance.sourceBlobs[f]=git(['rev-parse','HEAD:'+f]);
+ report.provenance.scriptSha256=sha(fs.readFileSync(fileURLToPath(import.meta.url)));
+ report.provenance.standalone.sha256=sha(fs.readFileSync(html));
+ if(!args['web-origin']){server=await startDistServer();args['web-origin']=server.origin;}
+ const origin=new URL(args['web-origin']);if(!['http:','https:'].includes(origin.protocol))throw Error('--web-origin must be HTTP(S).');
+ const web=new URL('/PhysForge/',origin);web.searchParams.set('model',MODEL);web.searchParams.set('audit','direct-e02-gesture-delta');
+ browser=await launchBrowser();
+ report.environments.web=await auditWeb(browser,web.href,origin.origin);
+ report.environments.file=await auditFile(browser,pathToFileURL(html).href);
+ const ok=report.environments.web.status==='SCOPED_PASS'&&report.environments.file.status==='SCOPED_PASS';
+ report.status=ok?'SCOPED_PASS':'HOLD';
+ report.limitations=[
+  'One Chromium browser context, 1440x900 CSS viewport and DPR 1; CDP-generated isTrusted touch pointer events are browser events, not physical touch hardware.',
+  'Standalone file camera gesture remains NOT_RUN/unsupported when the pinned nativeCameraGestures allow-list omits capacitorSlice; no silent mouse fallback.',
+  'Only the millikan-oil-drop-balance initial-state and live-observation roles are touched; this does not repeat/requalify any of the eight prior representative stock rows.',
+  'Build-to-source identity is UNKNOWN unless PHYSFORGE_BUILD_SHA is supplied and independently matched.',
+  'Full E02 A-G/whole-model strict acceptance, other browser engines, mobile layouts, full-screen/projector, high-DPI, and physical devices remain NOT_RUN.'
+ ];
+}catch(e){fatal=e;report.status='HOLD';report.failure=String(e.stack||e);}
+finally{
+ report.completedAt=new Date().toISOString();
+ try{report.outputs=fs.readdirSync(OUT).filter(n=>n.endsWith('.png')).map(n=>fileHash(path.join(OUT,n)));}catch{report.outputs=[];}
+ const f=path.join(OUT,'dot-direct-e02-gesture-delta.json');fs.writeFileSync(f,JSON.stringify(report,null,2));report.receipt=fileHash(f);
+ console.log(JSON.stringify(report,null,2));
+ if(browser)await browser.close();if(server?.server)await new Promise(r=>server.server.close(r));
+}
+if(fatal||report.status!=='SCOPED_PASS')process.exitCode=1;
