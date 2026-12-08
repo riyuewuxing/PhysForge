@@ -117,25 +117,16 @@ async function waitRendered(page,offline,predicate,label){
   for(const [k,v] of Object.entries(predicate))must(s[k]===v,label+' parameter/readback mismatch '+k,{actual:s[k],expected:v});
   return s;
 }
-async function waitTargets(page,offline,predicate,label){
-  const cid=offline?CANVAS.file:CANVAS.web;
-  await page.waitForFunction(({cid,predicate})=>{
-    const el=document.querySelector('[data-testid="'+cid+'"]');
-    try{return Boolean(el?.dataset.thermoDirectTargets)&&predicate(JSON.parse(el.dataset.thermoDirectTargets));}
-    catch{return false;}
-  },{cid,predicate:undefined},{timeout:5000}).catch(()=>{});
-  const d=await targets(page,offline);
-  must(predicate(d),label,d);
-  return d;
+async function canvasBackingHash(c){
+  const data=await c.evaluate(el=>el.toDataURL('image/png'));
+  return createHash('sha256').update(Buffer.from(data.slice(data.indexOf(',')+1),'base64')).digest('hex');
 }
 async function saveEvidence(page,c,host,label){
   const shot=path.join(OUT,host+'-'+label+'.png');
   const bytes=await page.screenshot({path:shot,fullPage:true});
   const png={host,label,path:shot,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};
   report.artifacts.push(png);
-  const canvasHash=await c.evaluate(el=>el.toDataURL('image/png'));
-  const backing=createHash('sha256').update(Buffer.from(canvasHash.slice(canvasHash.indexOf(',')+1),'base64')).digest('hex');
-  png.canvasBackingSha256=backing;
+  png.canvasBackingSha256=await canvasBackingHash(c);
   return png;
 }
 async function installTrace(page){
@@ -300,6 +291,7 @@ async function openHost(browser,host,offline,webOrigin){
       MODEL,{timeout:30000});
   }
   const cv=canvas(page,offline);await cv.waitFor({state:'visible'});
+  await cv.scrollIntoViewIfNeeded();
   const {s,d,v}=await selectorAndBaseline(page,offline);
   await page.waitForTimeout(80);
   return {host,offline,context,page,cv,cid:offline?CANVAS.file:CANVAS.web,errors,url,baseline:s,targetBaseline:d,viewportBaseline:v};
@@ -330,6 +322,7 @@ async function runHost(browser,host,offline,webOrigin){
     box0.testid=cid;
     const cameraBefore=await viewport(page,offline);
     const pinch=await nativePinch(context,page,box0,1.3,host+' native camera pinch');
+    await page.waitForTimeout(100);
     const cameraAfter=await viewport(page,offline);
     const physicalAfterPinch=physical(await state(page,offline));
     const cameraDelta={before:cameraBefore,after:cameraAfter,scaleChanged:Math.abs(cameraAfter.scale-cameraBefore.scale)>1e-4,
@@ -371,9 +364,13 @@ async function runHost(browser,host,offline,webOrigin){
       after:{pinVolumeL:current.pinVolumeL,volumeL:current.volumeL,outerTime:current.outerTime},
       onlyAuthoredParameterChanged:changed,gesture:input,geometry:world,cameraAfterTouch:await viewport(page,offline)};
     await saveEvidence(page,cv,host,'after-camera-transformed-native-touch');
-    const restoredCameraBeforeLayer=await viewport(page,offline),visibleStateBeforeLayer=physical(current);
     const checkbox=await layerCheckbox(page,offline);
     must(await checkbox.isChecked(),host+' apparatus layer should be restored/visible before masking');
+    await page.waitForTimeout(120);
+    const restoredCameraBeforeLayer=await viewport(page,offline);
+    const visibleLayerTargets=await targets(page,offline);
+    const visibleLayerHandle=visibleLayerTargets.handles?.find(q=>q.id==='pin-volume');
+    must(visibleLayerHandle,'visible apparatus handle missing before layer-mask test',visibleLayerTargets);
     await checkbox.uncheck();
     await page.waitForFunction(({cid})=>{
       const e=document.querySelector('[data-testid="'+cid+'"]');
@@ -383,8 +380,8 @@ async function runHost(browser,host,offline,webOrigin){
     const masked=await targets(page,offline);
     must(!masked.layers.includes('apparatus')&&!masked.handles.some(q=>q.id==='pin-volume'),
       host+' hidden apparatus still exposes pin-volume direct target',masked);
-    const maskedHash=await cv.evaluate(el=>createHashForCanvas(el));
-    const oldHandleLocal=postTouchHandle.screen,hiddenPagePoint=await pagePoint(cv,oldHandleLocal,restoredCameraBeforeLayer);
+    const maskedHash=await canvasBackingHash(cv);
+    const oldHandleLocal=visibleLayerHandle.screen,hiddenPagePoint=await pagePoint(cv,oldHandleLocal,restoredCameraBeforeLayer);
     const hiddenRect=await cv.boundingBox();hiddenRect.testid=cid;
     await saveEvidence(page,cv,host,'apparatus-hidden-before-noop');
     const hiddenBefore=physical(await state(page,offline));
@@ -409,7 +406,7 @@ async function runHost(browser,host,offline,webOrigin){
     const restoredPhysical=physical(await state(page,offline));
     must(JSON.stringify(restoredPhysical)===JSON.stringify(hiddenBefore),
       host+' restoring a display layer changed physical state',{before:hiddenBefore,after:restoredPhysical});
-    const restoredHash=await cv.evaluate(el=>createHashForCanvas(el));
+    const restoredHash=await canvasBackingHash(cv);
     must(maskedHash!==restoredHash,host+' hiding/restoring apparatus did not change rendered canvas');
     out.hiddenLayerNoOp={status:'PASS',layerId:'apparatus',hiddenLayers:masked.layers,hiddenHandles:masked.handles.map(q=>q.id),
       hiddenTap:hiddenTouch,unchangedParameters:{pinVolumeL:hiddenAfter.pinVolumeL},
@@ -430,10 +427,6 @@ async function runHost(browser,host,offline,webOrigin){
     }
   }finally{if(setup?.context)await setup.context.close();}
   return out;
-}
-function createHashForCanvas(el){
-  const data=el.toDataURL('image/png');
-  return data.slice(data.indexOf(',')+1);
 }
 async function main(){
   if(args['web-origin'])report.input.webOrigin=args['web-origin'].replace(/\/$/,'');
