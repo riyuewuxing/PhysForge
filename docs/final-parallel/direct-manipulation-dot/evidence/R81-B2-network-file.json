@@ -1,0 +1,277 @@
+{
+  "source": "351aa1ce283c9a040886341524f09cf73c309c4c",
+  "host": "file",
+  "status": "PASS_SCOPED",
+  "rows": [
+    {
+      "preset": "bridge-capacitor-polarity",
+      "status": "PASS_SCOPED",
+      "result": [
+        {
+          "R": 2,
+          "oracle": {
+            "I": 2.426966292134831,
+            "terminal": 10.786516853932584,
+            "branch1": 1.0786516853932584,
+            "branch2": 1.348314606741573,
+            "cV": -1.6179775280898874,
+            "Q": -0.16179775280898875,
+            "E": 0.13089256407019312
+          },
+          "state": {
+            "t": 0,
+            "topology": "rc-bridge-charge",
+            "totalCurrent": 2.4269662921348307,
+            "terminalVoltage": 10.786516853932584,
+            "outputPower": 26.178512814038623,
+            "efficiency": 0.8988764044943819,
+            "branchCurrent1": 1.0786516853932582,
+            "branchCurrent2": 1.3483146067415726,
+            "capVoltage": -1.6179775280898872,
+            "capCurrent": 0,
+            "capCharge": -0.16179775280898873,
+            "capacitorEnergy": 0.1308925640701931,
+            "solutionDefined": 1,
+            "sourceTerminalVoltage": 10.786516853932584,
+            "sourceCurrent": 2.4269662921348307
+          }
+        },
+        {
+          "R": 4,
+          "oracle": {
+            "I": 2.1818181818181817,
+            "terminal": 10.90909090909091,
+            "branch1": 1.090909090909091,
+            "branch2": 1.090909090909091,
+            "cV": 0,
+            "Q": 0,
+            "E": 0
+          },
+          "state": {
+            "t": 0,
+            "topology": "rc-bridge-charge",
+            "totalCurrent": 2.1818181818181808,
+            "terminalVoltage": 10.90909090909091,
+            "outputPower": 23.801652892561975,
+            "efficiency": 0.9090909090909092,
+            "branchCurrent1": 1.0909090909090908,
+            "branchCurrent2": 1.09090909090909,
+            "capVoltage": 0,
+            "capCurrent": 0,
+            "capCharge": 0,
+            "capacitorEnergy": 0,
+            "solutionDefined": 1,
+            "sourceTerminalVoltage": 10.90909090909091,
+            "sourceCurrent": 2.1818181818181808
+          }
+        },
+        {
+          "R": 8,
+          "oracle": {
+            "I": 1.8947368421052633,
+            "terminal": 11.052631578947368,
+            "branch1": 1.1052631578947367,
+            "branch2": 0.7894736842105263,
+            "cV": 1.8947368421052637,
+            "Q": 0.18947368421052638,
+            "E": 0.17950138504155136
+          },
+          "state": {
+            "t": 0,
+            "topology": "rc-bridge-charge",
+            "totalCurrent": 1.8947368421052628,
+            "terminalVoltage": 11.052631578947368,
+            "outputPower": 20.941828254847643,
+            "efficiency": 0.9210526315789475,
+            "branchCurrent1": 1.1052631578947367,
+            "branchCurrent2": 0.7894736842105261,
+            "capVoltage": 1.8947368421052628,
+            "capCurrent": 0,
+            "capCharge": 0.1894736842105263,
+            "capacitorEnergy": 0.1795013850415512,
+            "solutionDefined": 1,
+            "sourceTerminalVoltage": 11.052631578947368,
+            "sourceCurrent": 1.8947368421052628
+          }
+        }
+      ],
+      "gestures": [
+        {
+          "from": 2,
+          "to": 4,
+          "down": {
+            "x": 769.6575342465753,
+            "y": 309.83253424657534
+          },
+          "up": {
+            "x": 769.6575342465753,
+            "y": 301.11801369863014
+          },
+          "via": "mouse PointerEvents",
+          "cameraFrozen": true
+        },
+        {
+          "from": 4,
+          "to": 8,
+          "down": {
+            "x": 769.6575342465753,
+            "y": 301.11801369863014
+          },
+          "up": {
+            "x": 769.6575342465753,
+            "y": 283.6889726027398
+          },
+          "via": "mouse PointerEvents",
+          "cameraFrozen": true
+        }
+      ]
+    },
+    {
+      "preset": "series-parallel-branches",
+      "status": "PASS_SCOPED",
+      "result": [
+        {
+          "R": 3,
+          "oracle": {
+            "I": 1.5,
+            "terminal": 9,
+            "branch1": 0.5,
+            "branch2": 1
+          },
+          "state": {
+            "t": 0,
+            "topology": "series-parallel-dynamic",
+            "totalCurrent": 1.5,
+            "terminalVoltage": 9,
+            "outputPower": 13.5,
+            "efficiency": 0.75,
+            "branchCurrent1": 0.5,
+            "branchCurrent2": 1,
+            "capVoltage": 0,
+            "capCurrent": 0,
+            "capCharge": 0,
+            "capacitorEnergy": 0,
+            "solutionDefined": 1,
+            "sourceTerminalVoltage": 9,
+            "sourceCurrent": 1.5
+          }
+        },
+        {
+          "R": 6,
+          "oracle": {
+            "I": 1.3333333333333333,
+            "terminal": 9.333333333333334,
+            "branch1": 0.6666666666666666,
+            "branch2": 0.6666666666666666
+          },
+          "state": {
+            "t": 0,
+            "topology": "series-parallel-dynamic",
+            "totalCurrent": 1.3333333333333333,
+            "terminalVoltage": 9.333333333333334,
+            "outputPower": 12.444444444444445,
+            "efficiency": 0.7777777777777778,
+            "branchCurrent1": 0.6666666666666669,
+            "branchCurrent2": 0.6666666666666669,
+            "capVoltage": 0,
+            "capCurrent": 0,
+            "capCharge": 0,
+            "capacitorEnergy": 0,
+            "solutionDefined": 1,
+            "sourceTerminalVoltage": 9.333333333333334,
+            "sourceCurrent": 1.3333333333333333
+          }
+        },
+        {
+          "R": 9,
+          "oracle": {
+            "I": 1.25,
+            "terminal": 9.5,
+            "branch1": 0.75,
+            "branch2": 0.5
+          },
+          "state": {
+            "t": 0,
+            "topology": "series-parallel-dynamic",
+            "totalCurrent": 1.25,
+            "terminalVoltage": 9.5,
+            "outputPower": 11.875,
+            "efficiency": 0.7916666666666666,
+            "branchCurrent1": 0.7500000000000001,
+            "branchCurrent2": 0.5000000000000001,
+            "capVoltage": 0,
+            "capCurrent": 0,
+            "capCharge": 0,
+            "capacitorEnergy": 0,
+            "solutionDefined": 1,
+            "sourceTerminalVoltage": 9.5,
+            "sourceCurrent": 1.25
+          }
+        }
+      ],
+      "gestures": [
+        {
+          "from": 3,
+          "to": 6,
+          "down": {
+            "x": 769.6575342465753,
+            "y": 403.23746575342466
+          },
+          "up": {
+            "x": 769.6575342465753,
+            "y": 377.46212328767126
+          },
+          "via": "mouse PointerEvents",
+          "cameraFrozen": true
+        },
+        {
+          "from": 6,
+          "to": 9,
+          "down": {
+            "x": 769.6575342465753,
+            "y": 377.46212328767126
+          },
+          "up": {
+            "x": 769.6575342465753,
+            "y": 351.6867808219178
+          },
+          "via": "mouse PointerEvents",
+          "cameraFrozen": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "images": [
+    {
+      "filename": "bridge-capacitor-polarity-stock.png",
+      "sha256": "817d18a5b1a90cd4f72e297af6653861965c6c59f754f1e61753ce3ac5c755e1",
+      "bytes": 160844
+    },
+    {
+      "filename": "bridge-capacitor-polarity-edited-4.png",
+      "sha256": "3398d4f531bbb6e5420453bc666e31d963426c03812feab8bc572f18133c73af",
+      "bytes": 159792
+    },
+    {
+      "filename": "bridge-capacitor-polarity-edited-8.png",
+      "sha256": "8bf4c9b74ec70f8c24974b21d2a3a350a41ba72e782023bc0c77ae2b5c03e1c2",
+      "bytes": 161178
+    },
+    {
+      "filename": "series-parallel-branches-stock.png",
+      "sha256": "b21e608229294a0e7c322f5cea79a0a875181d15d23a5522b83ae41e71a49484",
+      "bytes": 145850
+    },
+    {
+      "filename": "series-parallel-branches-edited-6.png",
+      "sha256": "afe0a10f06e4cae0633ee81da6b1d791260b15e1237ce4170d72193b410ffc66",
+      "bytes": 146821
+    },
+    {
+      "filename": "series-parallel-branches-edited-9.png",
+      "sha256": "6c80c7bc43f93cd8972210b2a23077e6ded85e2a8baff2c8eeec3903f43eb05c",
+      "bytes": 146340
+    }
+  ]
+}

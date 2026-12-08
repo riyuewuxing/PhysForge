@@ -1,0 +1,6 @@
+# R81–R83 classroom network geometry receipts
+
+**42/42 model families represented, 74/256 scoped web, 73/256 scoped file, 69/256 both; 0/42 full.** Six original explicit safety holds remain.
+
+- [Run 48033527814](https://github.com/riyuewuxing/PhysForge/actions/runs/48033527814) exact product `351aa1ce283c9a040886341524f09cf73c309c4c`: [web](evidence/R81-B2-network-web.json) and [disconnected file](evidence/R81-B2-network-file.json) original reports, CRC plus all 12 unique original screenshot hashes verified. Native potentiometer geometry and right inspector agreed; holding pointer preserved camera, t=0. Bridge load resistance 2→4→8 Ω produced Q≈−0.161798→0→+0.189474 C with checked KCL and separate source load; series/parallel adjustment 3→6→9 Ω produced equal 2/3 A branch currents at equal loading, unequal elsewhere. R81 wires only those authored t=0 handlers in file mode. No general circuit edit-time claim.
+- R82 independent exact C01 view/mask/compact and DPR lenses, E01 two file geometry HOLDs, and M11 web actual anchor candidate are in flight. Prior original numeric/dynamic evidence retained. R83 starts only four remaining distinct ideal B2 stock loads (divider, diode, lamp, ideal undefined topology) using actual native scalar input and independent analytic/bracketed KCL. Does not claim circuit lab physical hardware or full model acceptance.

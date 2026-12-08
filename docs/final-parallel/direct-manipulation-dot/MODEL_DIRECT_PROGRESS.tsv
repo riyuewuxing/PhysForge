@@ -5,7 +5,7 @@ em-induction-double-rod	6	1	1	0	OPEN
 mech-block-conveyor	4	1	1	0	OPEN
 builder-optics-ray	6	6	6	0	OPEN
 builder-mechanics-lab	6	1	1	0	OPEN
-builder-circuit-mna	9	3	3	0	OPEN
+builder-circuit-mna	9	5	5	0	OPEN
 builder-custom-ode-lab	4	1	1	0	OPEN
 mech-kinematics-chase	3	1	1	0	OPEN
 mech-dynamic-equilibrium	6	1	1	0	OPEN
