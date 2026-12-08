@@ -84,9 +84,43 @@ function traceInput(p){return p.evaluate(()=>{window.__w02ScalarTrace={input:[],
 async function apply(p,file,key,value,row){
  const trigger=by(p,'direct-scalar-wave-source');await trigger.waitFor({state:'visible',timeout:12000});
  const bounds=await trigger.boundingBox(),canvas=await by(p,canvasId(file)).boundingBox();
- assert.ok(bounds&&bounds.width>=90&&bounds.height>=22,row.host+' painted local wave-source control');
- assert.ok(canvas&&bounds.x+bounds.width/2>=canvas.x&&bounds.x+bounds.width/2<=canvas.x+canvas.width&&
-  bounds.y+bounds.height/2>=canvas.y&&bounds.y+bounds.height/2<=canvas.y+canvas.height,row.host+' local control is visibly anchored inside the actual wave canvas');
+ assert.ok(bounds&&canvas,row.host+' source-control and drawing-canvas DOM boxes');
+ const measured=await trigger.evaluate(el=>{
+  const r=el.getBoundingClientRect(),style=getComputedStyle(el),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const points=[[cx,cy],[cx,r.top+2],[cx,r.bottom-2],[r.left+2,cy],[r.right-2,cy]];
+  const hits=points.map(([x,y])=>{const hit=document.elementFromPoint(x,y);return {x,y,tagName:hit?.tagName??null,
+    testId:hit instanceof HTMLElement?hit.dataset.testid??null:null,isExactButton:hit===el};});
+  return {tagName:el.tagName,type:el instanceof HTMLButtonElement?el.type:null,text:(el.innerText||el.textContent||'').trim(),
+    hidden:el.hidden,display:style.display,visibility:style.visibility,opacity:Number(style.opacity),
+    width:r.width,height:r.height,minHeightPx:Number.parseFloat(style.minHeight),
+    center:{x:cx,y:cy},rect:{left:r.left,top:r.top,right:r.right,bottom:r.bottom},
+    inViewport:r.left>=0&&r.top>=0&&r.right<=window.innerWidth&&r.bottom<=window.innerHeight,
+    hitSamples:hits};
+ });
+ row.sourceControl={host:row.host,tagName:measured.tagName,type:measured.type,text:measured.text,width:measured.width,
+  height:measured.height,computedMinHeightPx:measured.minHeightPx,center:measured.center,rect:measured.rect,
+  canvasRect:{left:canvas.x,top:canvas.y,right:canvas.x+canvas.width,bottom:canvas.y+canvas.height},
+  inViewport:measured.inViewport,hitSamples:measured.hitSamples};
+ assert.equal(measured.tagName,'BUTTON',row.host+' native local source control element');
+ assert.equal(measured.type,'button',row.host+' native non-submit local source control');
+ assert.equal(measured.text,'波源参数',row.host+' visible exact wave-source label');
+ assert.equal(measured.hidden,false,row.host+' wave-source control is not hidden');
+ assert.notEqual(measured.display,'none',row.host+' wave-source control is laid out');
+ assert.equal(measured.visibility,'visible',row.host+' wave-source control is visible');
+ assert.ok(measured.opacity>0,row.host+' wave-source control has visible opacity');
+ assert.ok(measured.width>0&&measured.height>0,row.host+' measured nonzero painted control dimensions');
+ near(measured.minHeightPx,30,.5,row.host+' actual 30px min-height control contract');
+ assert.ok(measured.height>=measured.minHeightPx-.5,row.host+' painted height honors its computed CSS min-height');
+ assert.ok(measured.inViewport,row.host+' whole source control remains in the visible browser viewport');
+ const edgeTolerance=1;
+ assert.ok(bounds.x>=canvas.x-edgeTolerance&&bounds.y>=canvas.y-edgeTolerance&&
+  bounds.x+bounds.width<=canvas.x+canvas.width+edgeTolerance&&bounds.y+bounds.height<=canvas.y+canvas.height+edgeTolerance,
+  row.host+' whole local control stays inside the actual visible drawing canvas');
+ assert.ok(measured.hitSamples.every(h=>h.isExactButton),row.host+' unobstructed elementFromPoint resolves the exact native BUTTON across center and edge-center samples');
+ assert.ok(canvas&&measured.center.x>=canvas.x&&measured.center.x<=canvas.x+canvas.width&&
+  measured.center.y>=canvas.y&&measured.center.y<=canvas.y+canvas.height,
+  row.host+' measured control center lies within the actual wave drawing area');
+ row.shots.push(await shot(p,file,'wave-source-control-visible'));
  await trigger.click();const input=by(p,'direct-scalar-value-'+key);await input.waitFor({state:'visible',timeout:7000});
  const specs={wavelengthCells:{min:6,max:20,step:1},waveSpeed:{min:.5,max:2,step:.1},amplitude:{min:0,max:1.5,step:.1}}[key];
  assert.ok(specs,'requested key is in W02 wave-source group');
