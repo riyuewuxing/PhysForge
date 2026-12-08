@@ -74,3 +74,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R161 authoritative checkpoint
 
 [Exact updated evidence](RECEIPT_R161_B2_O01_M11_T02.md): 117 scoped Web, 112 file/both, 1/42 complete direct candidate. B2 18 UHD host/preset scopes, E01 touch fix pass, two Newton Web plus prior wedges; five T02 stable layers and four M11 native file captures. O01 file telemetry case remains pending; not official signoff.
+
+## R171 authoritative checkpoint
+
+[E01 complete direct-specialty candidate and verified deltas](RECEIPT_R171_E01_COMPLETE_AND_EXACT_DELTAS.md): 2/42 complete (C01, E01), all 42 represented, 117 Web, 112 file/both of 256, six explicit holds; no formal V4 or release change. B2 new local fields remain pending; M11 remaining four Web and T02 remaining two immersed layer gates passed independently but those models remain open.
