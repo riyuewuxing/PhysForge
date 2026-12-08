@@ -160,7 +160,11 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const numericInkLesson=overLesson||heavyLesson||idealLesson;
     const lesson=exactUnderLesson(params)||numericInkLesson;
     const referenceInk=viewport.referenceChartLane?Math.max(12,Math.round(12*Math.min(viewport.width/972,viewport.height/514))):0;
-    const standardLegible=Math.max(referenceInk,lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10,Math.round(11*classroomMarkScale(viewport.width,viewport.height))));
+    const baselineLegible=Math.max(referenceInk,lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10,Math.round(11*classroomMarkScale(viewport.width,viewport.height))));
+    // The dense quantitative graph has fixed physical tick/cell anchors.
+    // Grow text progressively without rescaling any world geometry.
+    const textScale=Math.max(1,Math.min(viewport.width/1024,viewport.height/571));
+    const standardLegible=Math.round(baselineLegible*(1+.35*Math.min(1,Math.max(0,(textScale-1)/2)))*100)/100;
     const legible=idealLesson?Math.max(standardLegible,Math.min(34,Math.round(viewport.height/60))):standardLegible;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
@@ -407,7 +411,12 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',
       color:ink,font:lesson?'bold '+Math.max(13,legible)+'px ui-sans-serif, system-ui':'bold 13px ui-sans-serif, system-ui'});
     }
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    const measuredLabels=textScale>1?labels.map(label=>{
+      ctx.font=label.font??'11px ui-sans-serif, system-ui';ctx.textBaseline='middle';
+      const ink=ctx.measureText(label.text);
+      return {...label,height:Math.max(22,2*Math.max(ink.actualBoundingBoxAscent,ink.actualBoundingBoxDescent)+6*textScale)};
+    }):labels;
+    resolveAndDrawLabels(ctx,measuredLabels,viewport.width,viewport.height);ctx.restore();
     if(ctx.canvas?.dataset){if(compact)ctx.canvas.dataset.x01CompactLabels=JSON.stringify(compactBoxes);else delete ctx.canvas.dataset.x01CompactLabels;}
     const tape=tapeGeometry(state,params);
     if(state.syntheticTapeOnly){if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,syntheticTapeOnly:true,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,dots:tape.dots,rawDots:state.tapeDots,layers:[...activeLayers]});return;}
