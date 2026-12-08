@@ -161,7 +161,7 @@ function checkValidCarnot(s) {
 async function selectPreset(page, offline, id) {
   if (offline) {
     const list = page.locator('[data-testid="sf-preset-list"] [data-preset-id="' + id + '"]');
-    const select = page.locator('[data-testid="sf-preset-select"]');
+    const select = page.locator('[data-testid="sf-f02-presets"]');
     if (await list.count() && await list.isVisible()) await list.click();
     else if (await select.count()) await select.selectOption(id);
     else {
@@ -221,49 +221,20 @@ function handleWorld(tHotK, tColdK, validMapping = tHotK > tColdK) {
 async function getPointerRoute(page, offline, toHotK, tColdK) {
   const canvas = parseCanvas(page, offline), box = await canvas.boundingBox();
   must(box, 'canvas has no browser bounding box');
-  if (offline) {
-    const target = await canvas.getAttribute('data-thermo-direct-targets');
-    const viewport = await canvas.getAttribute('data-thermo-direct-viewport');
-    must(Boolean(target) && Boolean(viewport), 'offline HTML lacks native thermodynamic handle/viewport map; offline pointer acceptance cannot be inferred');
-    const d = JSON.parse(target), vp = JSON.parse(viewport), handle = d.handles?.find(h => h.id === 'carnot-t-hot');
-    must(handle && d.time === 0 && !d.playing && !d.scrub && !d.masked && d.layers?.includes('mainView'), 'offline native T_H handle is not active in the visible layer at reset state', d);
-    const start = { x: box.x + handle.screen.x, y: box.y + handle.screen.y };
-    const tHotK = (await thermalState(page, true)).tHotK;
-    const validMapping = tHotK > tColdK;
-    const worldTarget = handleWorld(toHotK, tColdK, validMapping);
-    const end = canvasPoint(box, vp, worldTarget);
-    return { start, end, mapping: 'SingleFile thermoDirectTargets + measured thermoDirectViewport', handle: { id: handle.id, world: handle.world, screen: handle.screen }, requested: worldTarget };
-  }
-  // A fresh web page starts with the plugin's authored default camera. The cursor-hit
-  // check below is the required live confirmation of the mapped point, not a claim
-  // based only on this source-derived expected coordinate.
-  const vp = await canvas.evaluate(el => ({ width: el.clientWidth, height: el.clientHeight, scale: 1.02,
-    offsetX: el.clientWidth * -0.03, offsetY: el.clientHeight * -0.04 }));
-  must(vp.width > 0 && vp.height > 0, 'web canvas viewport dimensions unavailable');
-  const current = await thermalState(page, false);
-  const validMapping = current.tHotK > tColdK;
-  const startWorld = handleWorld(current.tHotK, tColdK, validMapping);
-  const targetWorld = handleWorld(toHotK, tColdK, validMapping);
-  const start = canvasPoint(box, vp, startWorld);
-  const end = canvasPoint(box, vp, targetWorld);
-  // Require a genuine pointer hit on the predicted native handle. A small local search
-  // tolerates only raster/rounding differences; if no pointer cursor appears, stop.
-  let hit = null;
-  for (let radius = 0; radius <= 18 && !hit; radius += 3) {
-    const candidates = radius === 0 ? [[0, 0]] : [[radius, 0], [-radius, 0], [0, radius], [0, -radius],
-      [Math.round(radius * .707), Math.round(radius * .707)], [-Math.round(radius * .707), Math.round(radius * .707)],
-      [Math.round(radius * .707), -Math.round(radius * .707)], [-Math.round(radius * .707), -Math.round(radius * .707)]];
-    for (const [dx, dy] of candidates) {
-      const candidate = { x: start.x + dx, y: start.y + dy };
-      await page.mouse.move(candidate.x, candidate.y);
-      await page.waitForTimeout(30);
-      const cursor = await canvas.evaluate(el => el.style.cursor);
-      if (cursor === 'pointer') { hit = candidate; break; }
-    }
-  }
-  must(Boolean(hit), 'web native pointer could not hit mapped T_H control; refuse slider fallback or inferred evidence', { predicted: start, world: startWorld });
-  // Re-read the origin state to detect any unexpected parameter/camera changes during hover.
-  return { start: hit, end, mapping: 'source defaultView + rendered canvas viewport + live pointer-cursor hit', handle: { id: 'carnot-t-hot', world: startWorld }, requested: targetWorld, hitOffsetPx: { x: hit.x - start.x, y: hit.y - start.y } };
+  const target=await canvas.getAttribute('data-thermal-direct-targets');
+  const viewport=await canvas.getAttribute('data-thermal-direct-viewport');
+  must(Boolean(target)&&Boolean(viewport),'exact host is missing its native thermal viewport and rendered handles');
+  const d=JSON.parse(target),vp=JSON.parse(viewport),handle=d.handles?.find(h=>h.id==='carnot-t-hot');
+  must(handle&&d.time===0&&!d.playing&&!d.scrub&&!d.masked&&d.layers?.includes('mainView'),'native T_H handle is inactive in this exact host/state',d);
+  const start={x:box.x+handle.screen.x,y:box.y+handle.screen.y};
+  const current=await thermalState(page,offline);
+  const requested=handleWorld(toHotK,tColdK,current.tHotK>tColdK);
+  const end=canvasPoint(box,vp,requested);
+  const canvasHit=await page.evaluate(({x,y,id})=>document.elementFromPoint(x,y)?.dataset.testid===id,{...start,id:offline?'sf-canvas':'simulation-canvas'});
+  must(canvasHit,'actual native handle locus is occluded by classroom UI',{start,handle});
+  await page.mouse.move(start.x,start.y);
+  await page.waitForFunction(id=>document.querySelector('[data-testid="'+id+'"]')?.style.cursor==='pointer',offline?'sf-canvas':'simulation-canvas');
+  return {start,end,mapping:'actual host-scoped measured viewport and native handle',handle:{id:handle.id,world:handle.world,screen:handle.screen},requested};
 }
 async function dragHot(page, offline, toHotK, fromColdK) {
   const route = await getPointerRoute(page, offline, toHotK, fromColdK);
@@ -309,7 +280,7 @@ async function runEnvironment(browser, kind, url, allowedOrigin) {
     if (!offline) await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id') === 'thermo-cycles-kinetic-md', null, { timeout: 30000 });
     result.buildIdentity = {
       modelId: offline ? await page.locator('[data-testid="sf-canvas"]').getAttribute('data-model-id') : await page.getByTestId('app-shell').getAttribute('data-model-id'),
-      thermalDirectViewport: offline ? await page.locator('[data-testid="sf-canvas"]').getAttribute('data-thermo-direct-viewport') : null,
+      thermalDirectViewport: offline ? await page.locator('[data-testid="sf-canvas"]').getAttribute('data-thermal-direct-viewport') : null,
       canvasSize: await parseCanvas(page, offline).evaluate(el => ({ width: el.clientWidth, height: el.clientHeight, backingWidth: el.width, backingHeight: el.height }))
     };
     if (offline) {

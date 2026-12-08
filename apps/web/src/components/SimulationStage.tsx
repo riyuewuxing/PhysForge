@@ -3014,7 +3014,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     // Keep both the painted bob and its inverse on the same camera through
     // parameter-driven default-camera recalculation while this handle is held.
     const pendulumFrozen=p.meta.id==='mech-shm-resonance'&&b1Drag?.kind==='handle'&&b1Drag.handle.id==='initial-bob-pose'?b1Drag.frozen:undefined;
-    const vp=b1Frozen??generatorFrozen??pendulumFrozen??effectiveVp;
+    const thermalFrozen=p.meta.id==='thermo-cycles-kinetic-md'&&b1Drag?.kind==='handle'&&b1Drag.handle.id==='carnot-t-hot'?b1Drag.frozen:undefined;
+    const vp=b1Frozen??generatorFrozen??pendulumFrozen??thermalFrozen??effectiveVp;
     if (directScalarRoot.current) {
       const source = p as SimulationPluginV2<ParamRecord, unknown>;
       const cur = latestRef.current;
@@ -3728,6 +3729,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='thermo-cycles-kinetic-md'&&frame&&drawState!==null){
       const s=drawState as ThermoCycleMdState;
+      const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;
+      const thermal=p as SimulationPluginV2<ParamRecord,unknown>;
+      const liveHandles=active?visibleControlHandles(thermal.getControlHandles?.(drawState,pm,vp)??[],layers):[];
+      canvas.dataset.thermalDirectViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+      canvas.dataset.thermalDirectTargets=JSON.stringify({time:frame.t,playing:latestRef.current.isPlaying,scrub,masked,layers:[...layers],
+        handles:liveHandles.map(h=>({id:h.id,world:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
       canvas.dataset.thermalRendered=JSON.stringify({...pm,outerTime:frame.t,cycle:s.cycle,initialKineticEnergy:s.initialKineticEnergy,boxSize:s.boxSize,gasSpeeds:s.particles.filter(q=>q.mass===1).map(q=>Math.hypot(q.vx,q.vy)),pollenCount:s.particles.filter(q=>q.mass>2).length,wallGap:s.particles.reduce((m,q)=>Math.min(m,q.x-q.radius,q.y-q.radius,s.boxSize-q.x-q.radius,s.boxSize-q.y-q.radius),s.boxSize),trailCount:s.brownianTrail.length,...p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='thermo-piston-gas-laws'&&frame&&drawState!==null){
@@ -4872,7 +4879,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 if(h){
                   canvas.setPointerCapture?.(e.pointerId);
                   dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,
-                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')||(plugin.meta.id==='mech-shm-resonance'&&h.id==='initial-bob-pose')?{...effectiveVp}:undefined };
+                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')||(plugin.meta.id==='mech-shm-resonance'&&h.id==='initial-bob-pose')||(plugin.meta.id==='thermo-cycles-kinetic-md'&&h.id==='carnot-t-hot')?{...effectiveVp}:undefined };
                   hoveredHandleIdRef.current = h.id;
                   canvas.style.cursor = 'grabbing';
                   if(h.requiredLayer)renderFrameToCanvas();
