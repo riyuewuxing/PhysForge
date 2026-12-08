@@ -15,7 +15,7 @@ mech-vertical-circular	6	1	1	0	OPEN
 mech-conical-turntable	6	1	1	0	OPEN
 mech-spring-separation	6	1	1	0	OPEN
 mech-collision-recoil	9	2	1	3	OPEN
-astro-orbital-mechanics	4	1	1	0	OPEN
+astro-orbital-mechanics	4	2	2	0	OPEN
 mech-shm-resonance	6	1	1	0	OPEN
 em-electrostatic-field	9	1	1	0	OPEN
 em-capacitor-millikan	8	1	1	0	OPEN

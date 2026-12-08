@@ -98,7 +98,7 @@ mech-collision-recoil	block-force-pair			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded
 mech-collision-recoil	boat-zero-speed	mode,mass1,mass2,v10,blockLength		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 astro-orbital-mechanics	kepler-ellipse-second-law	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48022372778	Real initial velocity ratio plus live measured classroom Kepler output and running guard
 astro-orbital-mechanics	hohmann-geo-transfer	mode,scaleRegime,r2OverR1,r1Ratio,simSpeed	hohmann-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-astro-orbital-mechanics	solar-escape-velocity	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+astro-orbital-mechanics	solar-escape-velocity	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48028163001	Classroom normalized threshold orbit and bound state; native vector control and active-play lockout in real web/file
 astro-orbital-mechanics	binary-lagrange-roche	mode,scaleRegime,massRatioQ,r1Ratio,simSpeed	binary-system-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-shm-resonance	small-angle-pendulum-reference	mode,initialAngleDeg,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48019482518,48020091359	true point/bob, running energy; native web/file
 mech-shm-resonance	large-angle-nonisochronous	mode,initialAngleDeg,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
