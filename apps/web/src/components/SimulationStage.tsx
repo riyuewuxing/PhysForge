@@ -3057,13 +3057,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
         hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
       }
-      // B5 captions have their own screen-space reserve. The model resolver
+      // B5 and N02 captions have their own screen-space reserve. The model resolver
       // sees the exact same idle/hover rectangle; picking still uses hm only.
       const b5CaptionLayouts=new Map<string,B5HandleCaption>();
-      if(p.meta.id==='builder-custom-ode-lab'&&!masked){
+      const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&Math.min(vp.width/1024,vp.height/571)>1.15;
+      if((p.meta.id==='builder-custom-ode-lab'||measuredAtomicCaption)&&!masked){
         const plugin=p as SimulationPluginV2<ParamRecord,unknown>;
         for(const h of visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet)){
-          if(h.id!=='initial-pos'||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
+          if((measuredAtomicCaption?!['impact-param-b','probe-energy'].includes(h.id):h.id!=='initial-pos')||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
           const point=worldToScreen(h.position.x,h.position.y,vp);
           const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles);
           if(layout){b5CaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
@@ -3525,7 +3526,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.fillStyle='rgba(11,15,23,.92)';ctx.beginPath();
               ctx.roundRect(c.x,c.y,c.width,c.height,c.radius);ctx.fill();
             }
-            ctx.fillStyle=hovered?(h.color??'#7dd3fc'):currentTheme==='projector'?'#075985':handleColor;
+            ctx.fillStyle=hovered?(h.color??'#7dd3fc'):currentTheme==='projector'?(measuredAtomicCaption&&h.id==='probe-energy'?'#92400e':'#075985'):handleColor;
             ctx.fillText(h.label,c.x+c.padding,c.y+c.height/2);ctx.restore();
             continue;
           }
