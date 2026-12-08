@@ -1,4 +1,4 @@
-name: PhysForge Dot exact offline piston pin mapping replay R32
+name: PhysForge Dot offline piston painted-to-hit alignment and diagnostics R35
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

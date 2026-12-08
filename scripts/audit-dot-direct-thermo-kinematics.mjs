@@ -232,10 +232,21 @@ async function runT01(){
       const balancedP=101325+before.pistonMassKg*9.8/(before.pistonAreaCm2*1e-4);
       const maxL=1.08*Math.max(before.pinVolumeL,before.volumeL,before.molesN*8.31446261815324*Math.max(before.initialTempK,before.targetTempK)*1000/balancedP);
       const world=litres=>({x:-.65,y:-.96+litres*1.74/maxL});
-      const point=await mapWorldPoint(cv,'thermoDirectViewport',world(5)),end=await mapWorldPoint(cv,'thermoDirectViewport',world(7));
+      const projected=await mapWorldPoint(cv,'thermoDirectViewport',world(5)),end=await mapWorldPoint(cv,'thermoDirectViewport',world(7));
+      const targets=await cv.evaluate(el=>JSON.parse(el.dataset.thermoDirectTargets||'null'));
+      report.offlinePinDiagnostic={targets,projected,end,frame:before};
+      await screenshot(p,'t01-actual-stop-before');
+      const anchor=targets?.handles?.find(h=>h.id==='pin-volume');
+      assert.ok(anchor,'actual visible canvas target absent; inspect layer/time/POE report');
+      close(anchor.world.x,world(5).x,1e-8,'actual physical pin x');
+      close(anchor.world.y,world(5).y,1e-8,'actual independently predicted physical pin y');
+      const point=await clientPoint(cv,anchor.screen);
+      close(point.x,projected.x,1,'painted stop x with current DOM rect');
+      close(point.y,projected.y,1,'painted stop y with current DOM rect');
       await assertCanvasHit(p,point);
       await p.mouse.move(point.x,point.y);
-      await p.waitForFunction(id=>getComputedStyle(document.querySelector('[data-testid="'+id+'"]')).cursor==='pointer',canvasId);
+      report.offlinePinDiagnostic.cursor=await cv.evaluate(el=>getComputedStyle(el).cursor);
+      await p.waitForFunction(id=>getComputedStyle(document.querySelector('[data-testid="'+id+'"]')).cursor==='pointer',canvasId,{timeout:2500});
       await p.mouse.down();try{await p.mouse.move(end.x,end.y,{steps:8});}finally{await p.mouse.up();}
       await waitParam(p,'pinVolumeL',7);
       drag={from:point,to:end,value:7,physicalPin:true};
