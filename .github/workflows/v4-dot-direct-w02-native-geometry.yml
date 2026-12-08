@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 actual mode roles and presentation (R264)
+name: PhysForge Dot W02 actual Web big-screen and presentation only (R268)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -78,7 +78,7 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Standalone mode roles and actual Web presentation only
+      - name: Only unfinished W02 Web big-screen and app presentation
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -94,13 +94,13 @@ jobs:
           fs.writeFileSync(path.join(dist,stamp),JSON.stringify(v));
           fs.writeFileSync('artifacts/premerge/w02-overlap-build.json',JSON.stringify(v));
           JS
-          PF_W02_RETRY_ONLY=1 PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-w02-mode-roles-presentation.mjs
+          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-w02-presentation-retry.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-w02-mode-roles-presentation
+          name: dot-direct-w02-presentation-retry
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-w02-mode-roles-presentation/
+            artifacts/dot-direct-w02-presentation-retry/
           if-no-files-found: error
           retention-days: 14
