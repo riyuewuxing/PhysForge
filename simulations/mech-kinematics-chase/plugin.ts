@@ -36,6 +36,10 @@ function teachingExtent(p:KinematicsChaseParams):number {
   const q=stepKinematicsChase(createInitialState(p),p,10).nextState;
   return Math.max(30,q.xA,q.xB,p.xB0)*1.04;
 }
+// Display-only consequence of the explicit mass assumption; never feeds kinematics.
+function inferredChaseForces(s:KinematicsChaseState,p:KinematicsChaseParams){
+  return {inferredForceAN:(p.massA??1000)*s.aACurrent,inferredForceBN:(p.massB??1000)*s.aBCurrent};
+}
 /** Only the horizontal coordinate represents physical displacement. The two
  * schematic lanes expand with the displayed range to remain legible as the
  * automatic camera zooms out; Canvas, FBD, handles and DiagramIR share them. */
@@ -120,7 +124,8 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
         keys:['vB0','aB','massB'],position:{x:p.xB0,y:-lane},requiredLayer:'cars'}
     ];
   },
-  engine:{createInitialState,step:stepKinematicsChase,computeObservables,checkInvariants},
+  engine:{createInitialState,step:stepKinematicsChase,checkInvariants,
+    computeObservables:(s,p)=>({...computeObservables(s),...inferredChaseForces(s,p)})},
   layers:[{id:'cars',label:'A/B 质点示意',defaultVisible:true},{id:'eventPins',label:'精确临界事件',defaultVisible:true}],
   telemetryChannels:[
     {key:'vA',label:'A车速度 vA',unit:'m/s',color:'#38bdf8'},
@@ -134,9 +139,9 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
   ],
   // Masses are explicit adjustable assumptions, used solely for the inferred net force.
   getForceVectors:(s,p)=>{
-    const ma=p.massA??1000,mb=p.massB??1000,lane=chaseSceneLayout(s,p).lane;
-    const a=[{id:'net-force-a',label:'A 合力 (mA aA)',origin:{x:s.xA,y:lane},force:{x:ma*s.aACurrent,y:0},color:'#38bdf8',category:'net' as const,unit:'N'},
-      {id:'net-force-b',label:'B 合力 (mB aB)',origin:{x:s.xB,y:-lane},force:{x:mb*s.aBCurrent,y:0},color:'#f472b6',category:'net' as const,unit:'N'}];
+    const {inferredForceAN,inferredForceBN}=inferredChaseForces(s,p),lane=chaseSceneLayout(s,p).lane;
+    const a=[{id:'net-force-a',label:'A 合力 (mA aA)',origin:{x:s.xA,y:lane},force:{x:inferredForceAN,y:0},color:'#38bdf8',category:'net' as const,unit:'N'},
+      {id:'net-force-b',label:'B 合力 (mB aB)',origin:{x:s.xB,y:-lane},force:{x:inferredForceBN,y:0},color:'#f472b6',category:'net' as const,unit:'N'}];
     return a.filter(f=>f.force.x!==0);
   },
   getControlHandles:(s,p,viewport)=>{
