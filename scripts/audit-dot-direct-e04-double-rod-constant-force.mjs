@@ -71,7 +71,8 @@ async function capture(page,row,name){
   row.images.push({file,bytes:bytes.length,sha256:sha256(bytes)});
 }
 async function runToThreeSeconds(page,canvasId,offline,label){
-  const samples=[];
+  const first=await readFrame(page,canvasId);
+  const samples=first?[{t:first.t,x1:first.x1,x2:first.x2,v1:first.v1,v2:first.v2,current:first.current}]:[];
   await playButton(page,offline).click();
   const deadline=Date.now()+12000;let last=-1;
   while(Date.now()<deadline){
@@ -91,8 +92,20 @@ async function runToThreeSeconds(page,canvasId,offline,label){
   await page.waitForTimeout(160);
   const stable=await readFrame(page,canvasId);
   near(stable.t,paused.t,label+' actual pause holds the model frame',1e-10);
-  assert.ok(samples.length>=3&&new Set(samples.map(s=>s.t)).size>=3,label+' saw at least three advancing rendered frame times');
+  const lastRow=samples.at(-1);
+  if(!lastRow||stable.t>lastRow.t+1e-9)samples.push({t:stable.t,x1:stable.x1,x2:stable.x2,v1:stable.v1,v2:stable.v2,current:stable.current});
+  assert.ok(samples.length>=4&&new Set(samples.map(s=>s.t)).size>=4,label+' saw at least four advancing rendered frame times');
+  assert.ok(samples.every((s,i)=>i===0||s.t>samples[i-1].t),label+' recorded rendered times in strict order');
   return {frame:stable,samples};
+}
+function integrateRenderedJouleHeat(samples,R=2.5){
+  let heat=0;
+  for(let i=1;i<samples.length;i++){
+    const a=samples[i-1],b=samples[i],dt=b.t-a.t;
+    assert.ok(dt>0&&Number.isFinite(a.current)&&Number.isFinite(b.current),'actual rendered current samples are finite and ordered');
+    heat+=.5*R*(a.current*a.current+b.current*b.current)*dt;
+  }
+  return heat;
 }
 function compareOracle(frame,label){
   const q=oracle(frame.t),fields=['v1','v2','x1','x2','current'];
@@ -193,7 +206,15 @@ async function runHost(browser,site,offline,file){
 
     const run=await runToThreeSeconds(page,canvasId,offline,host+' edited F=8 N trajectory');
     const predicted=compareOracle(run.frame,host+' independent finite-resistance constant-force oracle');
-    row.dynamic={actual:{t:run.frame.t,x1:run.frame.x1,x2:run.frame.x2,v1:run.frame.v1,v2:run.frame.v2,current:run.frame.current},
+    const actualK=.5*2*run.frame.v1*run.frame.v1+.5*run.frame.v2*run.frame.v2;
+    const actualWork=8*(run.frame.x1-1.5);
+    const actualJouleHeat=integrateRenderedJouleHeat(run.samples);
+    const actualEnergyResidual=actualK+actualJouleHeat-actualWork;
+    near(actualJouleHeat,predicted.jouleHeat,host+' sampled actual-current Joule heat versus independent analytic integral',.03);
+    near(actualWork,predicted.externalWork,host+' rendered rod displacement versus independent external work',.03);
+    assert.ok(Math.abs(actualEnergyResidual)<.03,host+' sampled rendered-state mechanical energy plus Joule heat equals external work');
+    row.dynamic={actual:{t:run.frame.t,x1:run.frame.x1,x2:run.frame.x2,v1:run.frame.v1,v2:run.frame.v2,current:run.frame.current,
+      kineticEnergy:actualK,externalWork:actualWork,jouleHeatFromRenderedCurrent:actualJouleHeat,energyResidual:actualEnergyResidual},
       expected:predicted,samples:run.samples};
     assert.ok(run.samples.at(-1).t>run.samples[0].t,host+' observed monotonically advancing frames');
     const a1=(run.samples.at(-1).v1-run.samples.at(-2).v1)/(run.samples.at(-1).t-run.samples.at(-2).t);
