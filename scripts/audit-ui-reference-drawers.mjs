@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 const entry=process.env.PF_SHELL_EXPECTED_ENTRY,source=process.env.GITHUB_SHA;
+const strict=process.env.PF_UI_DRAWER_GATE==='candidate';
 assert.ok(entry&&source);
 const out='artifacts/ui-reference-t01-drawers';fs.mkdirSync(out,{recursive:true});
 const surfaces=[
@@ -15,7 +16,7 @@ const surfaces=[
  {id:'teaching-pack-drawer',trigger:'btn-teaching-pack-menu',close:'关闭教研面板',tabs:[]},
  {id:'ai-copilot-drawer',trigger:'btn-ai-copilot-menu',close:'关闭 AI 建模抽屉',tabs:[]}
 ];
-const report={source,entry,product:process.env.PF_UI_PRODUCT,scope:'ACTUAL_DRAWER_AUDIT_NOT_GOLD_SIGNOFF',rows:[],errors:[]};
+const report={source,entry,strict,product:process.env.PF_UI_PRODUCT,scope:'ACTUAL_DRAWER_AUDIT_NOT_GOLD_SIGNOFF',rows:[],errors:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const {server,origin}=await startDistServer(),browser=await launchBrowser();
 try{
@@ -52,11 +53,13 @@ try{
     await settle();
     const m=await shell.evaluate(e=>{
      const box=n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {x:r.x,y:r.y,w:r.width,h:r.height,font:parseFloat(c.fontSize),color:c.color,background:c.backgroundColor,scrollWidth:n.scrollWidth,clientWidth:n.clientWidth,scrollHeight:n.scrollHeight,clientHeight:n.clientHeight}};
-     const controls=[...e.querySelectorAll('button,input:not([type=hidden]),select,textarea')].filter(n=>n.checkVisibility({visibilityProperty:true,contentVisibilityAuto:true})).map(n=>({id:n.dataset.testid??n.getAttribute('aria-label')??n.textContent?.trim().slice(0,65)??n.tagName,tag:n.tagName,disabled:n.matches(':disabled'),...box(n)}));
+     const controls=[...e.querySelectorAll('button,input:not([type=hidden]),select,textarea')].filter(n=>n.checkVisibility({visibilityProperty:true,contentVisibilityAuto:true})).map(n=>({id:n.dataset.testid??n.getAttribute('aria-label')??n.textContent?.trim().slice(0,65)??n.tagName,tag:n.tagName,scaled:n.matches('.pf-sec-btn,.pf-sec-tab,.pf-sec-btn-primary,.pf-sec-btn-cyan,.pf-sec-btn-amber,.pf-sec-btn-danger,.pf-sec-input,.pf-sec-select,[data-testid="command-palette-input"]'),disabled:n.matches(':disabled'),...box(n)}));
      const header=e.querySelector('.pf-sec-header'),title=e.querySelector('.pf-sec-title');
      return {shell:box(e),header:header?box(header):null,title:title?box(title):null,controls};
     });
     m.tag=tag;m.smallControls=m.controls.filter(c=>!c.disabled&&c.h>0&&c.h<hit-1).map(c=>({id:c.id,h:c.h,font:c.font}));
+    m.smallScaledControls=m.controls.filter(c=>c.scaled&&!c.disabled&&c.h>0&&c.h<hit-1).map(c=>({id:c.id,h:c.h,font:c.font}));
+    if(strict&&m.smallScaledControls.length)row.issues.push(tag+': undersized scaled actions '+JSON.stringify(m.smallScaledControls));
     const b=m.shell;
     if(b.x<-1||b.y<-1||b.x+b.w>width+1||b.y+b.h>height+1)row.issues.push(tag+': shell outside viewport');
     if(b.scrollWidth>b.clientWidth+2)row.issues.push(tag+': shell horizontal overflow '+b.scrollWidth+'/'+b.clientWidth);
@@ -82,4 +85,4 @@ try{
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
  }
 }catch(e){report.errors.push(String(e));}
-finally{await browser.close();await new Promise(r=>server.close(r));report.status=report.errors.length||report.rows.length!==30||report.rows.some(r=>r.errors.length||r.external.length||r.issues.length)?'FAIL':'CAPTURED';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');if(report.status==='FAIL')process.exitCode=1;}
+finally{await browser.close();await new Promise(r=>server.close(r));report.status=report.errors.length||report.rows.length!==30||report.rows.some(r=>r.errors.length||r.external.length||r.issues.length)?'FAIL':strict?'PASS':'CAPTURED';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');if(report.status==='FAIL')process.exitCode=1;}
