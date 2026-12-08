@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 exact native gesture delta only (R223)
+name: PhysForge Dot E02 exact native gesture delta only (R231)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
