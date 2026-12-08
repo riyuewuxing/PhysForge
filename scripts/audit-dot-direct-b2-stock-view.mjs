@@ -303,7 +303,6 @@ async function auditCompact(preset){
       row.poeMaskedCanvasSha256=rawHash(maskCanvas);
       assert.ok(same(masked,before),'readouts/stock state unchanged under POE mask');
       assert.equal(row.poeMaskedCanvasSha256,row.baselineCanvasSha256,'POE overlay does not mutate underlying raw Canvas');
-      assert.equal(row.poeMaskedCanvasSha256,row.baselineCanvasSha256,'POE overlay does not mutate underlying raw Canvas');
       row.screenshots.push(await screenshot(page,row,'poe-masked'));
       await maskText.click();
       await maskText.waitFor({state:'hidden'});
@@ -315,6 +314,7 @@ async function auditCompact(preset){
       const masked=await snapshotReadouts(page),maskCanvas=await rawCanvas(page);
       row.poeMaskedCanvasSha256=rawHash(maskCanvas);
       assert.ok(same(masked,before),'readouts/stock state unchanged under POE mask');
+      assert.equal(row.poeMaskedCanvasSha256,row.baselineCanvasSha256,'POE overlay does not mutate underlying raw Canvas');
       row.screenshots.push(await screenshot(page,row,'poe-masked'));
       await overlay.getByRole('button',{name:'揭晓观察（Observe）'}).click();
       await overlay.waitFor({state:'hidden'});
