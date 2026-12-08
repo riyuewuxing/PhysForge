@@ -1,4 +1,14 @@
-# Read this first: direct manipulation handoff at R31
+# Read this first: direct-manipulation checkpoint, 2026-12-08 21:18 Beijing
+
+Latest engineering baseline for this checkpoint: R194 `af0d5d72cc4f1538308ef2a0df93f3ad66077ea8`. Use actual GitHub HEAD if newer. Only `cloud/v4-direct-manipulation-dot`; Chat owns general UI and eventual integration. No release/main change, private runners, excluded content or local user device usage.
+
+- [Stock ledger](PRESET_DIRECT_PROGRESS.tsv): **127/256 web, 127/256 disconnected HTML, 124/256 both (48.44%)**. All 42 models have ≥1 representative case; six scope holds are kept explicit. Full direct-specialty candidate: **2/42**, C01 and E01. Do not infer formal V4/A–G admission from any of these values.
+- Accepted evidence: [E01 full scope](RECEIPT_R171_E01_COMPLETE_AND_EXACT_DELTAS.md), [actual cloud X01/X02](RECEIPT_R173_CLOUD_LABS_AND_O01_FILE.md), [last stock ledger receipt](RECEIPT_R186_T01_THREE_STOCKS_AND_OPEN_CASES.md) and [W02 changed-index disconnected receiver](RECEIPT_R193_W02_CHANGED_INDEX_FILE.md). Two distinct cloud Luna tasks delivered W02 and X01/X02; no rerun required. Direct numeric X02 correction is already integrated.
+- R192 runs E02 Web-only after replacing the stale viewport selector with exact capacitor geometry; retain all 8 existing file cases. B2 reruns only five outstanding initial controls, retaining proven file bridge C. R193 reruns W02 Web only, preserving R190 disconnected physical proof; R194 isolates standalone camera gestures from propagation to avoid redundant testing.
+- Pending: M11 R187 stopped at a missing audit helper, not a demonstrated product failure. O01 R189 Web and file reports are held because of unresolved parameter-field contract/selector differences. T01 R191 revealed a real configured stock mismatch: authored 10 cm² was clamped to schema minimum 20 on both hosts. Pending corrections must retain genuine oracles; none grants new acceptance.
+- W01: only four currently untested moving-source classroom stocks are in the new isolated audit. Retain the other nine. Do not re-run old scopes as placeholders. Physical devices and official cross-line integration remain untested.
+
+## Historical R31 notes (not current totals)
 
 Task: PhysForge V4 direct operation and physical reasonableness, `cloud/v4-direct-manipulation-dot`. The parallel Chat owns common UI and final integration. See [MISSION](MISSION.md) for full gate, [protocol](../PARALLEL_UI_DIRECT_PROTOCOL.md) for precise split. Do not merge, release, use personal device/local MCP or open excluded modules.
 
