@@ -209,8 +209,8 @@ function geometryInputHandles(s:EquilibriumState):ControlHandle[]{
   }
   if(isRodMode(s.mode)&&s.rod){
     const origin=s.point,pivot=s.rod.pivot,ratio=.6,alphaDeg=Math.atan2(s.rod.axis.y,s.rod.axis.x)*180/Math.PI;
-    handles.push({id:'rod-axis-angle',label:'α='+alphaDeg.toFixed(0)+'°',origin:pivot,position:origin,handleKind:'angle',showWhenIdle:false,color:'#38bdf8',
-      onDrag:wp=>({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(wp.y-pivot.y,wp.x-pivot.x)*180/Math.PI))),autoSweep:false})});
+    handles.push({id:'rod-axis-angle',label:'α='+alphaDeg.toFixed(0)+'°',position:pivot,handleKind:'point',showWhenIdle:false,color:'#38bdf8',
+      onDrag:wp=>({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(origin.x-wp.x,origin.y-wp.y)*180/Math.PI))),autoSweep:false})});
     handles.push({id:'rod-length',label:'L='+s.rod.lengthM.toFixed(1)+' m',origin,position:{x:origin.x+ratio*(pivot.x-origin.x),y:origin.y+ratio*(pivot.y-origin.y)},
       handleKind:'radius',showWhenIdle:false,color:'#4ade80',
       onDrag:wp=>({rodLengthM:snap(Math.hypot(wp.x-origin.x,wp.y-origin.y)/ratio,.6,1.5,.1),autoSweep:false})});

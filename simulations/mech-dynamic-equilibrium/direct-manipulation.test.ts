@@ -41,8 +41,7 @@ describe('M02 direct equilibrium geometry control',()=>{
       const p:EquilibriumParams={mode,mass:2,baseAngleDeg:37,sweepAngleDeg:35,autoSweep:true,rodLengthM:1.2,pullForceN:8};
       const s=createInitialState(p),handles=model.getControlHandles!(s,p);
       const axis=handles.find(h=>h.id==='rod-axis-angle')!,length=handles.find(h=>h.id==='rod-length')!;
-      const pivot=createInitialState(p).rod!.pivot;
-      expect(axis.onDrag({x:pivot.x+1.2*Math.cos(a),y:pivot.y+1.2*Math.sin(a)})).toEqual({baseAngleDeg:50,autoSweep:false});
+      expect(axis.onDrag({x:-1.2*Math.cos(a),y:-1.2*Math.sin(a)})).toEqual({baseAngleDeg:50,autoSweep:false});
       const old=37*Math.PI/180;
       expect(length.onDrag({x:-.6*1.4*Math.cos(old),y:-.6*1.4*Math.sin(old)})).toEqual({rodLengthM:1.4,autoSweep:false});
     }
