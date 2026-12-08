@@ -38,7 +38,7 @@ const report={
   'Web: trusted two-contact native touch pinch on blank canvas; measured viewport changes while static physics is invariant.',
   'Web: after pinch, native touch moves the visible plate-gap handle at t=0 and independently checks constant-U capacitor math.',
   'Web: reset exact balance preset, advance then pause, native touch moves live P probe; only phiP may change.',
-  'Disconnected file: native touch moves oil-drop initial-height handle at t=0; hide oilDrop layer and prove touch no-op.'
+  'Disconnected file: native touch moves oil-drop initial-height handle at t=0; hide oilDrop layer and prove touch no-op; advance to t>0 and prove the initial-only handle no longer acts.'
  ],
  notRepeated:['eight representative E02 preset rows from earlier evidence','the existing mouse-only four-static-capacitor stock delta','the prior single-file late-time probe-only touch case'],
  exclusions:['full E02 A–G/formal acceptance','physical touch hardware, other browser engines, compact/fullscreen/high-DPI','all excluded/unsafe modules and S03'],
@@ -341,6 +341,21 @@ async function auditFile(browser,fileUrl){
   out.checks.nativeInitialDropHeight={before:stock.s,after:moved.s,parameterBefore:p.dropStartFrac,parameterAfter:newFrac,oracle,pointer:gesture,
    screenshot:await screenshot(page,'file','initial-drop-height-touch')};
   out.checks.hiddenLayerNoop=await selectLayerHiddenNoop(page,cdp,'file');
+  await page.getByTestId('sf-play-pause').first().click();
+  await waitForRendered(page,'file',{kind:'timeAtLeast',time:.12});
+  await page.getByTestId('sf-play-pause').first().click();await page.waitForTimeout(100);
+  const late=await read(page,'file'),lateFrac=await value(page,'file','dropStartFrac');
+  must(late.s.t>=.12,'Standalone initial-only case did not advance',{t:late.s.t});
+  const lg=geometry({...p,dropStartFrac:lateFrac}),latePoint=mapPoint(late.v,late.box,{x:lg.dropX,y:-lg.h+2*lg.h*lateFrac});
+  await page.evaluate(()=>{window.__e02TouchEvents=[];});
+  await touchDispatch(cdp,'touchStart',[{...latePoint,id:62}]);await touchDispatch(cdp,'touchEnd',[]);await page.waitForTimeout(100);
+  const afterLate=await read(page,'file'),afterLateFrac=await value(page,'file','dropStartFrac');
+  close('initial-height edit is unavailable after time starts',afterLateFrac,lateFrac,1e-12);
+  close('late forbidden edit preserves drop height',afterLate.s.dropHeightMm,late.s.dropHeightMm,1e-9);
+  close('late forbidden edit preserves simulation time',afterLate.s.t,late.s.t,1e-9);
+  out.checks.initialOnlyGate={time:late.s.t,parameterBefore:lateFrac,parameterAfter:afterLateFrac,
+   dropHeightBefore:late.s.dropHeightMm,dropHeightAfter:afterLate.s.dropHeightMm,events:await events(page),
+   screenshot:await screenshot(page,'file','initial-only-after-time-noop')};
   const singleFileSource=fs.readFileSync('apps/singlefile-exporter/src/SingleFileApp.tsx','utf8');
   const cameraLine=singleFileSource.match(/const nativeCameraGestures\s*=\s*([^;]+);/);
   const cameraEnabled=Boolean(cameraLine&&/\bcapacitorSlice\b/.test(cameraLine[1]));
