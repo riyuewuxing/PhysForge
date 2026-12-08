@@ -85,8 +85,8 @@ let browser=null,site=null,webOrigin=args['web-origin']||process.env.PF_X02_WEB_
 
 function must(ok,label,details){assert.ok(ok,label+(details===undefined?'':': '+JSON.stringify(details)));}
 function close(actual,expected,tolerance,label){must(Number.isFinite(actual)&&Number.isFinite(expected)&&Math.abs(actual-expected)<=tolerance,label,{actual,expected,tolerance});}
-function sig(d){return {mode:d.mode,t:d.t,E:d.E,r:d.r,rA:d.rA,rV:d.rV,halfSupply:d.halfSupply,
-  half:d.half,bulbWiring:d.bulbWiring,R:d.R,bulb:d.bulb,emf:d.emf};}
+function sig(d){return {mode:d.mode,t:d.t,E:d.E,r:d.r,rA:d.rA,rV:d.rV,emfWiring:d.emfWiring,halfSupply:d.halfSupply,
+  half:d.half,bulbWiring:d.bulbWiring,R:d.R,bulb:d.bulb,N:d.N,targetV:d.targetV,targetM:d.targetM,instrument:d.instrument,emf:d.emf};}
 async function canvasData(page,host){
   return page.getByTestId(CANVAS[host]).evaluate(el=>{
     const raw=el.dataset.electricalErrorRendered;
