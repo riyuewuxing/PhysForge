@@ -97,6 +97,18 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       ['mode','driveOmega','driveAccelAmp','dampingGamma','initialAngleDeg','lengthL','gravityG','massM'];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
+  getDirectScalarGroups: params => {
+    const keys=params.mode==='pendulum-compare'?['gravityG','massM']:
+      params.mode==='damped-free'?['gravityG','massM','dampingGamma']:
+      ['gravityG','massM','dampingGamma','driveAccelAmp','driveOmega'];
+    const label=params.mode==='forced-resonance'?'摆锤与驱动条件':
+      params.mode==='damped-free'?'摆锤与阻尼条件':'摆锤条件';
+    // Keep the badge opposite the authored left theory/reference card and outside the pivot support.
+    return [{
+      id:'pendulum-dynamic-inputs',label,keys,
+      position:{x:params.lengthL+.55,y:.30*params.lengthL},requiredLayer:'pendulum'
+    }];
+  },
   presets: shmResonancePresets,
   engine: {
     createInitialState,
@@ -150,21 +162,29 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
   },
   getControlHandles: (s, params) => {
     if(s.t!==0) return [];
-    const L = params.lengthL;
-    const rad = degToRad(params.initialAngleDeg);
-    return [
-      {
-        id: 'initial-angle',
-        label: `θ₀=${params.initialAngleDeg.toFixed(0)}°`,
-        position: { x: L * Math.sin(rad), y: -L * Math.cos(rad) },
-        handleKind: 'angle',
-        color: '#38bdf8',
-        onDrag: (wp) => {
-          const deg = Math.abs(radToDeg(Math.atan2(wp.x, -wp.y)));
-          return { initialAngleDeg: Number(Math.max(0, Math.min(90, deg)).toFixed(0)) };
-        }
+    const L=params.lengthL,rad=degToRad(params.initialAngleDeg);
+    const position={x:L*Math.sin(rad),y:-L*Math.cos(rad)};
+    return [{
+      id:'initial-bob-pose',
+      label:`初始摆球 θ₀=${params.initialAngleDeg.toFixed(0)}° · L=${params.lengthL.toFixed(1)} m`,
+      position,
+      hitSegment:{from:{x:0,y:0},to:position},
+      handleKind:'point',
+      requiredLayer:'pendulum',
+      showWhenIdle:false,
+      color:'#38bdf8',
+      onDrag:wp=>{
+        if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))
+          return {initialAngleDeg:params.initialAngleDeg,lengthL:params.lengthL};
+        const radius=Math.hypot(wp.x,wp.y);
+        const lengthL=radius < 1e-9 ? 0.4 : Number((Math.round(Math.max(.4,Math.min(3,radius))*10)/10).toFixed(1));
+        // The panel's angle domain is the displayed right-hand 0–90° half-plane.
+        // Crossing left of the pivot clamps at its actual 0° boundary; it never mirrors.
+        const rawDeg=radius<1e-9?params.initialAngleDeg:radToDeg(Math.atan2(wp.x,-wp.y));
+        const initialAngleDeg=Math.round(Math.max(0,Math.min(90,rawDeg)));
+        return {initialAngleDeg,lengthL};
       }
-    ];
+    }];
   },
   referenceFrames: [
     {
