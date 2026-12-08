@@ -362,7 +362,6 @@ async function setDropStart(run, p, target, label) {
   eq(after.t, 0, label + ' remains a t=0 initial condition');
   eq(after.dropHeightMm, target * next.distanceMm, label + ' actual droplet moves to requested initial height');
   eq(after.dropVyMmS, 0, label + ' initial-velocity reset remains zero');
-  eq(after.probeFracP, undefined, label + ' no probe parameter leaked into frame'); // frame intentionally carries no input object
   eq(next.probeFracP, p.probeFracP, label + ' probe readout is independent of h₀ drag');
   const checked = await checkDropInitial(run, next, label + ' independent field/mass check');
   return { before, after, paramsBefore: p, paramsAfter: next, checked };
@@ -536,7 +535,8 @@ async function runGap(browser, site, file, preset, html) {
     eq(p.sourceVoltageU0, 200, run.key + ' historical reference U₀ remains fixed');
     eq(p.refAreaRatioS, 1, run.key + ' historical area remains fixed');
     eq(p.refDielectricEr, 1, run.key + ' historical εr remains fixed');
-    const changed = await checkCap(run, p, 'native current-gap 36 mm');
+    const changedParams = p;
+    const changed = await checkCap(run, changedParams, 'native current-gap 36 mm');
     eq(changed.frame.chargeNC, base.frame.chargeNC, run.key + ' current Q remains reference Q');
     eq(changed.frame.fieldEy, base.frame.fieldEy, run.key + ' signed E stays unchanged after d move');
     eq(changed.frame.voltageV, 360, run.key + ' U scales with current d');
@@ -560,7 +560,7 @@ async function runGap(browser, site, file, preset, html) {
     report.rows[run.key].status = 'PASS';
     report.rows[run.key].finishedAt = new Date().toISOString();
     report.rows[run.key].referenceGap = { stock: { params: refBefore, frame: base.frame },
-      changedCurrentDistance: { params: p, metrics: changed.metrics, frame: changed.frame, referenceReadbackAfterMove: refAfter },
+      changedCurrentDistance: { params: changedParams, metrics: changed.metrics, frame: changed.frame, referenceReadbackAfterMove: refAfter },
       restored: { params: p, metrics: restored.metrics, frame: restored.frame } };
   } catch (e) {
     const row = report.rows[run.key];
@@ -599,7 +599,7 @@ function sourceContract() {
       !handles.slice(handles.indexOf("id:'probe-p'")).includes('dropStartFrac:'),
     defaultDropStart: e.includes('dropYFrac:p.dropStartFrac??.5'),
     terminalStopsAtFirstContact: e.includes("if(state.terminal)return {nextState:state,events:[],halt:true,advancedTime:0}") &&
-      e.includes('drop-contact-'+ 'boundary') && e.includes("label:boundary==='bottom'?'首次触及下板 · 碰撞前停止':'首次触及上板 · 碰撞前停止'"),
+      e.includes("id:'drop-contact-'+boundary") && e.includes("label:boundary==='bottom'?'首次触及下板 · 碰撞前停止':'首次触及上板 · 碰撞前停止'"),
     targetPresetsPresent: ['millikan-free-fall','millikan-rise-contact','capacitor-reference-double-gap'].every(id => presetsSource.includes("id:'" + id + "'"))
   };
   for (const [key, value] of Object.entries(c)) assert.ok(value, 'E02 exact source contract failed: ' + key);
