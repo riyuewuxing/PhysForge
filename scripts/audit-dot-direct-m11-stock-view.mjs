@@ -29,9 +29,8 @@ const ALT_PRESET_ID = (() => {
   const index = process.argv.indexOf('--preset-id');
   return index >= 0 ? process.argv[index + 1] || null : null;
 })();
-const OUT = path.resolve(ROOT, ALT_MATRIX
-  ? 'artifacts/dot-direct-m11-stock-view-alternate' + (ALT_PRESET_ID ? '/' + ALT_PRESET_ID : '')
-  : 'artifacts/dot-direct-m11-stock-view');
+const OUT = path.resolve(ROOT, 'artifacts/dot-direct-m11-stock-view',
+  ALT_MATRIX ? path.join('alternate-stock', ALT_PRESET_ID || '') : '');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const EXPECTED = {
   mode: 'pendulum-compare', lengthL: 1.2, gravityG: 9.8, massM: 1,
@@ -44,7 +43,7 @@ const PHYSICAL_READOUT_KEYS = [
   'energyResidual', 'measuredPeriod', 'measuredPeriodLinear', 'linearResponseAmplitude',
   'linearResponseDefined'
 ];
-const ALTERNATE_BASE = '971bd8a9d6445bc93c5ec5e00df16fee1010e025';
+const ALTERNATE_BASE = '2928034f05b48ebe5e086ce78e9ae37f12ed4fc1';
 const ALT_STOCK_CASES = [
   {
     id: 'small-angle-pendulum-reference',
@@ -190,8 +189,11 @@ async function screenshot(page, name, report) {
   await page.mouse.up();
   const bytes = await page.screenshot({ animations: 'disabled' });
   const file = name + '.png';
-  fs.writeFileSync(path.join(OUT, file), bytes);
-  report.images.push({ file, sha256: hash(bytes), bytes: bytes.length });
+  const destination = path.join(OUT, report.currentEvidenceSubdir || '', file);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.writeFileSync(destination, bytes);
+  report.images.push({ file: report.currentEvidenceSubdir
+    ? path.relative(ROOT, destination) : file, sha256: hash(bytes), bytes: bytes.length });
   return hash(bytes);
 }
 async function inspectLayout(page, offline, spec) {
@@ -544,16 +546,21 @@ async function runPresentation(browser, origin, baseline, report) {
     if (opened) await opened.context.close();
   }
 }
-function exportStandalone(report, preset = PRESET) {
-  const file = path.join(OUT, preset === PRESET ? 'm11-large-angle-native.html' : 'm11-' + preset + '-native.html');
+function exportStandalone(report, preset = PRESET, outputDir = OUT) {
+  fs.mkdirSync(outputDir, { recursive: true });
+  const file = path.join(outputDir, preset === PRESET ? 'm11-large-angle-native.html' : 'm11-' + preset + '-native.html');
   const output = execFileSync(process.execPath, [
     path.resolve(ROOT, 'apps/singlefile-exporter/export.mjs'),
     '--model', MODEL, '--preset', preset, '--out', file
   ], { cwd: ROOT, encoding: 'utf8', timeout: 240000, maxBuffer: 12 * 1024 * 1024 });
   assert.ok(fs.existsSync(file), 'standalone exporter did not create the requested HTML');
   const bytes = fs.readFileSync(file);
-  report.standaloneExport = { status: 'BUILT', preset, file: path.relative(ROOT, file),
+  const receipt = { status: 'BUILT', preset, file: path.relative(ROOT, file),
     bytes: bytes.length, sha256: hash(bytes), stdout: output.trim().slice(-1200) };
+  if (ALT_MATRIX) {
+    report.standaloneExports ??= [];
+    report.standaloneExports.push(receipt);
+  } else report.standaloneExport = receipt;
   return file;
 }
 async function runStandalone(browser, file, baseline, report) {
@@ -754,12 +761,15 @@ async function recoverAlternateUi(page, offline) {
 }
 async function runAlternateStockCase(page, offline, row, errors, report, hostSpec) {
   const transport = offline ? 'offline-file' : 'web';
+  report.currentEvidenceSubdir = ALT_PRESET_ID
+    ? (offline ? 'offline' : 'web')
+    : path.join('presets', row.id, offline ? 'offline' : 'web');
   const result = { id: row.id + '-' + transport, transport, status: 'HOLD',
     scope: 'exact named stock selection, reset-time physical readout, actual painted bob, mode-local direct control schema, layer/POE visual toggles; no playback or geometry edits',
     stock: row.stock, visualClaim: row.visualClaim, viewport: hostSpec };
   try {
     result.selectorProof = await selectAlternateStock(page, offline, row);
-    const initial = await readCanvas(page, offline);
+    const initial = await inspectLayout(page, offline, hostSpec);
     await assertLayout(initial, hostSpec, result.id);
     assertAlternatePhysics(initial.frame, row, result.id);
     const readout = await readDisplayedReadout(page, offline);
@@ -801,6 +811,7 @@ async function runAlternateStockCase(page, offline, row, errors, report, hostSpe
     try { result.failureImage = await screenshot(page, 'm11-alternate-' + transport + '-' + row.id + '-HOLD', report); } catch {}
   } finally {
     await recoverAlternateUi(page, offline);
+    delete report.currentEvidenceSubdir;
     report.rows.push(result);
   }
 }
@@ -838,7 +849,7 @@ async function alternateStockMain() {
       web: { width: 1440, height: 900, deviceScaleFactor: 1 },
       standaloneFile: { width: LARGE.width, height: LARGE.height, deviceScaleFactor: LARGE.dpr, offline: true }
     },
-    rows: [], images: [], startedAt: new Date().toISOString()
+    rows: [], images: [], standaloneExports: [], startedAt: new Date().toISOString()
   };
   fs.mkdirSync(OUT, { recursive: true });
   let browser, serverInfo, web, offline;
@@ -850,12 +861,14 @@ async function alternateStockMain() {
     for (const row of selected) {
       await runAlternateStockCase(web.page, false, row, web.errors, report, web.spec);
     }
-    const exportPreset = selected[0].id;
-    const file = exportStandalone(report, exportPreset);
-    report.standaloneExport.initialPreset = exportPreset;
-    offline = await openStandaloneForAlternate(browser, file);
     for (const row of selected) {
+      const outputDir = path.join(OUT, ALT_PRESET_ID ? 'offline'
+        : path.join('presets', row.id, 'offline'));
+      const file = exportStandalone(report, row.id, outputDir);
+      offline = await openStandaloneForAlternate(browser, file);
       await runAlternateStockCase(offline.page, true, row, offline.errors, report, offline.spec);
+      await offline.context.close();
+      offline = null;
     }
   } finally {
     if (web) await web.context.close();
