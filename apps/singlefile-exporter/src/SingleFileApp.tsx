@@ -670,7 +670,11 @@ export const SingleFileApp: React.FC = () => {
       }
       if(thermoSlice&&frame)canvas.dataset.thermoDirectViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       if(thermoSlice&&frame){const s=drawState as ThermoGasState;canvas.dataset.thermoRendered=JSON.stringify({...pm,outerTime:frame.t,pvHistory:s.pvHistory,pumpStages:s.pumpStages,events:s.events,...targetPlugin.engine.computeObservables(drawState,pm)});}
-      if(waveOpticsSlice&&frame)canvas.dataset.waveOpticsRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
+      if(waveOpticsSlice&&frame){
+        if(pm.mode==='single-slit-grating')canvas.dataset.o01GratingViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,dpr:vp.dpr});
+        else if(canvas.dataset.o01GratingViewport)delete canvas.dataset.o01GratingViewport;
+        canvas.dataset.waveOpticsRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
+      }
       if(opticalSlice&&frame)canvas.dataset.b3Rendered=JSON.stringify({t:frame.t,mode:pm.sceneMode,...frame.observables});
       if(circuitSlice&&frame){
         canvas.dataset.b2Rendered=JSON.stringify({t:frame.t,topology:pm.topology,...frame.observables});

@@ -1,0 +1,3 @@
+# R188 O01 grating actual renderer coordinate witness
+
+Web and disconnected standalone expose the exact data-o01-grating-viewport `{width,height,scale,offsetX,offsetY,dpr}` for classroom O01 grating only, taken from the same actual canvas renderer viewport. This does not create a physical handle from its schematic or change the visual layer, sizes, physics, Canvas transform, UI or readouts; it supplies exact coordinates so independent curve sampling can be audited against drawn pixels. Role evidence still requires actual visible legitimate locally authored inputs and independently reproduced optical behavior across both hosts. Scope of shared-file changes is exclusively O01 live-render readback. No model or admission credit until exact browser artifacts.

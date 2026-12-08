@@ -3750,6 +3750,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.thermoRendered=JSON.stringify({...pm,outerTime:frame.t,pvHistory:s.pvHistory,pumpStages:s.pumpStages,events:s.events,...p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='optics-wave-interference'&&frame&&drawState!==null){
+      if(pm.mode==='single-slit-grating')canvas.dataset.o01GratingViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,dpr:vp.dpr});
+      else if(canvas.dataset.o01GratingViewport)delete canvas.dataset.o01GratingViewport;
       canvas.dataset.waveOpticsRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='em-transformer-grid'&&frame&&drawState!==null){
