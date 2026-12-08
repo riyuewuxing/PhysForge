@@ -41,12 +41,14 @@ const argv = Object.fromEntries(process.argv.slice(2).filter(x => x.startsWith("
   return [key, x.includes("=") ? x.slice(x.indexOf("=") + 1) : "true"];
 }));
 if (argv.help === "true") {
-  console.log("Required --offline-html=/path/to/thermo-cycles-kinetic-md.html; optional --web-origin=http://127.0.0.1:4173 --out=artifacts/direct-t02-views");
+  console.log("Required --offline-html=/path/to/thermo-cycles-kinetic-md.html for --scope=full; optional --scope=web-immersive-layer-only (web 1920x1080 only, no offline/compact/POE/presentation rerun) --web-origin=http://127.0.0.1:4173 --out=artifacts/direct-t02-views");
   process.exit(0);
 }
-if (!argv["offline-html"]) throw new Error("Required --offline-html is missing; standalone behavior must not be inferred from web.");
-const offlineHtml = path.resolve(argv["offline-html"]);
-if (!fs.existsSync(offlineHtml) || !fs.statSync(offlineHtml).isFile()) throw new Error("Standalone HTML does not exist: " + offlineHtml);
+const requestedScope = argv.scope || "full";
+if (!["full", "web-immersive-layer-only"].includes(requestedScope)) throw new Error("Unsupported --scope: " + requestedScope);
+if (!argv["offline-html"] && requestedScope !== "web-immersive-layer-only") throw new Error("Required --offline-html is missing; standalone behavior must not be inferred from web.");
+const offlineHtml = argv["offline-html"] ? path.resolve(argv["offline-html"]) : null;
+if (offlineHtml && (!fs.existsSync(offlineHtml) || !fs.statSync(offlineHtml).isFile())) throw new Error("Standalone HTML does not exist: " + offlineHtml);
 const outDir = path.resolve(argv.out || "artifacts/direct-t02-views");
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -58,8 +60,11 @@ const mime = {
   ".woff": "font/woff", ".woff2": "font/woff2"
 };
 const report = {
-  mission: "T02 view-only native presentation, large-display and compact/DPR2 gap",
-  scope: "No parameter edits, simulation-time advancement, dynamics reruns, builds, Actions, or formal ledger writes.",
+  mission: requestedScope === "web-immersive-layer-only" ? "T02 web immersive view-layer exact-restore qualification" : "T02 view-only native presentation, large-display and compact/DPR2 gap",
+  scope: requestedScope === "web-immersive-layer-only"
+    ? "Only web 1920x1080 application immersive-view layer toggle/restore; no compact, standalone/offline, POE, presentation, physics replay, build, Actions, or formal ledger write."
+    : "No parameter edits, simulation-time advancement, dynamics reruns, builds, Actions, or formal ledger writes.",
+  auditScope: requestedScope,
   sourceBaseSha: SOURCE_BASE_SHA,
   model: MODEL,
   reusedPhysicsEvidence: {
@@ -68,7 +73,7 @@ const report = {
     crossedCarnot: { run: 48037274320, artifact: 16157327468, note: "Reuse previous 500/450 K validity/recovery evidence; no physical rerun." }
   },
   inputs: {
-    standaloneHtml: { path: offlineHtml, sha256: hashFile(offlineHtml), bytes: fs.statSync(offlineHtml).size },
+    standaloneHtml: offlineHtml ? { path: offlineHtml, sha256: hashFile(offlineHtml), bytes: fs.statSync(offlineHtml).size } : { status: "NOT_USED", reason: "Single-scope web immersive layer audit; no standalone/offline mode was opened." },
     webOrigin: argv["web-origin"] || "local apps/web/dist server",
     expectedBuildSha: process.env.PHYSFORGE_BUILD_SHA || null,
     sourceHead: gitHead(),
@@ -222,6 +227,13 @@ async function screenshot(page, name, reportNode, target = page) {
 async function imageHash(locator) {
   return hashBuffer(await locator.screenshot({ animations: "disabled" }));
 }
+function saveScreenshotBuffer(name, buffer, reportNode) {
+  const filename = name + ".png";
+  const pathName = path.join(outDir, filename);
+  fs.writeFileSync(pathName, buffer);
+  reportNode.screenshot = { path: pathName, sha256: hashBuffer(buffer), bytes: buffer.length };
+  return buffer;
+}
 async function waitFrame(page, count = 2) {
   await page.evaluate(async n => { for (let i = 0; i < n; i++) await new Promise(resolve => requestAnimationFrame(() => resolve())); }, count);
 }
@@ -235,6 +247,153 @@ async function waitLayer(page, offline, layerId, visible) {
     } catch { return false; }
   }, { canvasId, layerId, visible }, { timeout: 8000 });
 }
+function rectRecord(box) {
+  return box ? { x: box.x, y: box.y, width: box.width, height: box.height } : null;
+}
+async function webLayerGeometry(page, row) {
+  const canvas = page.getByTestId("simulation-canvas");
+  const panel = page.getByTestId("right-control-panel");
+  const details = page.locator("details").filter({ hasText: "更多参数与图层" });
+  const checkbox = page.locator("label").filter({ hasText: row.layerLabel }).locator('input[type="checkbox"]');
+  const [canvasBox, panelBox, detailsBox, checkboxBox, viewport, backing, detailsOpen, scroll] = await Promise.all([
+    canvas.boundingBox(), panel.boundingBox(), details.boundingBox(), checkbox.boundingBox(),
+    page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio })),
+    canvas.evaluate(el => ({ width: el.width, height: el.height, transform: getComputedStyle(el).transform })),
+    details.evaluate(el => el.open),
+    page.evaluate(() => ({ x: scrollX, y: scrollY }))
+  ]);
+  return {
+    viewport, scroll,
+    canvas: { rect: rectRecord(canvasBox), backing },
+    panel: rectRecord(panelBox),
+    disclosure: { rect: rectRecord(detailsBox), open: detailsOpen },
+    layerControl: rectRecord(checkboxBox)
+  };
+}
+async function webLayerPointerHit(page, point, row) {
+  return page.evaluate(({ x, y, labelText }) => {
+    const element = document.elementFromPoint(x, y);
+    const label = element?.closest("label");
+    return {
+      point: { x, y },
+      hit: element ? { tag: element.tagName, id: element.id || null, testId: element.getAttribute("data-testid"), role: element.getAttribute("role") } : null,
+      expectedLayerLabel: Boolean(label?.textContent?.includes(labelText)),
+      insideCanvas: Boolean(element?.closest('[data-testid="simulation-canvas"]'))
+    };
+  }, { x: point.x, y: point.y, labelText: row.layerLabel });
+}
+async function webLayerPointer(page, checkbox, row) {
+  const box = await checkbox.boundingBox();
+  must(Boolean(box && box.width > 0 && box.height > 0), "web layer checkbox has no measurable input bounds", { preset: row.id, layer: row.layer });
+  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await page.mouse.move(point.x, point.y);
+  await waitFrame(page, 2);
+  const hit = await webLayerPointerHit(page, point, row);
+  must(hit.expectedLayerLabel && !hit.insideCanvas, "normalized audit pointer did not land on the same non-canvas layer control", { preset: row.id, layer: row.layer, hit });
+  return { point, hit };
+}
+async function stableWebLayerFrame(page, row, pointer) {
+  let previous = null;
+  let last = null;
+  let lastBuffer = null;
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    // Keep hover context identical and let any layout/resize-driven canvas repaint settle.
+    await page.mouse.move(pointer.point.x, pointer.point.y);
+    await waitFrame(page, 2);
+    const layout = await webLayerGeometry(page, row);
+    const pointerHit = await webLayerPointerHit(page, pointer.point, row);
+    const state = await thermalState(page, false);
+    const targets = await targetState(page, false);
+    const buffer = await canvasFor(page, false).screenshot({ animations: "disabled" });
+    const sample = {
+      layout,
+      pointerHit,
+      renderedStateSha256: stateFingerprint(state),
+      targetsSha256: stateFingerprint(targets),
+      layerVisible: Array.isArray(targets.layers) && targets.layers.includes(row.layer),
+      pixelSha256: hashBuffer(buffer)
+    };
+    if (previous && isDeepStrictEqual(sample, previous)) {
+      return { stable: true, sample, buffer, matchingSamples: 2, attempts: attempt };
+    }
+    previous = sample;
+    last = sample;
+    lastBuffer = buffer;
+  }
+  return { stable: false, sample: last, buffer: lastBuffer, matchingSamples: 1, attempts: 12,
+    reason: "Canvas pixels, viewport/panel geometry, pointer hit target, or app-owned render readback did not match across two settled captures." };
+}
+async function toggleWebImmersiveLayerProof(page, row, beforeState, namePrefix, checkbox, pointer) {
+  const initialTargets = await targetState(page, false);
+  must(Array.isArray(initialTargets.layers) && initialTargets.layers.includes(row.layer), "native web layer state is not readable");
+  const beforeFrame = await stableWebLayerFrame(page, row, pointer);
+  if (!beforeFrame.stable) return {
+    status: "HOLD", layerId: row.layer, label: row.layerLabel,
+    sampling: { before: beforeFrame.sample, beforeStable: false, attempts: beforeFrame.attempts, reason: beforeFrame.reason },
+    limitation: "Baseline was not stable; layer was not toggled and no restore claim is made."
+  };
+  must(beforeFrame.sample.layerVisible, "authored web layer not visible in stable baseline", { preset: row.id, layer: row.layer });
+  must(isDeepStrictEqual(beforeState, await thermalState(page, false)), "stable baseline is not the stock physical state", { preset: row.id });
+  const beforeReceipt = {};
+  saveScreenshotBuffer(namePrefix + "-" + row.id + "-layer-" + row.layer + "-before-stable", beforeFrame.buffer, beforeReceipt);
+
+  await checkbox.uncheck();
+  await waitLayer(page, false, row.layer, false);
+  const hiddenFrame = await stableWebLayerFrame(page, row, pointer);
+  const hiddenState = await thermalState(page, false);
+  must(isDeepStrictEqual(beforeState, hiddenState), "turning off a view layer changed model physics/readouts", { preset: row.id });
+  const hiddenReceipt = {};
+  if (hiddenFrame.buffer) saveScreenshotBuffer(namePrefix + "-" + row.id + "-layer-" + row.layer + "-off-stable", hiddenFrame.buffer, hiddenReceipt);
+  await checkbox.check();
+  await waitLayer(page, false, row.layer, true);
+  const restoredFrame = await stableWebLayerFrame(page, row, pointer);
+  const restoredState = await thermalState(page, false);
+  must(isDeepStrictEqual(beforeState, restoredState), "restoring layer changed model physics/readouts", { preset: row.id });
+  const restoredReceipt = {};
+  if (restoredFrame.buffer) saveScreenshotBuffer(namePrefix + "-" + row.id + "-layer-" + row.layer + "-restored-stable", restoredFrame.buffer, restoredReceipt);
+
+  const beforeHash = beforeFrame.sample.pixelSha256;
+  const hiddenHash = hiddenFrame.sample?.pixelSha256 ?? null;
+  const restoredHash = restoredFrame.sample?.pixelSha256 ?? null;
+  const layoutUnchanged = Boolean(hiddenFrame.sample && restoredFrame.sample &&
+    isDeepStrictEqual(beforeFrame.sample.layout, hiddenFrame.sample.layout) &&
+    isDeepStrictEqual(beforeFrame.sample.layout, restoredFrame.sample.layout));
+  const pointerTargetUnchanged = Boolean(hiddenFrame.sample && restoredFrame.sample &&
+    isDeepStrictEqual(beforeFrame.sample.pointerHit, hiddenFrame.sample.pointerHit) &&
+    isDeepStrictEqual(beforeFrame.sample.pointerHit, restoredFrame.sample.pointerHit) &&
+    beforeFrame.sample.pointerHit.expectedLayerLabel && !beforeFrame.sample.pointerHit.insideCanvas);
+  const stableAll = beforeFrame.stable && hiddenFrame.stable && restoredFrame.stable;
+  const layerStatesCorrect = beforeFrame.sample.layerVisible === true &&
+    hiddenFrame.sample?.layerVisible === false && restoredFrame.sample?.layerVisible === true;
+  const changed = Boolean(hiddenHash && hiddenHash !== beforeHash);
+  const exactRestore = Boolean(restoredHash && restoredHash === beforeHash);
+  const status = stableAll && layerStatesCorrect && layoutUnchanged && pointerTargetUnchanged && changed && exactRestore ? "PASS" : "HOLD";
+  let limitation = null;
+  if (!stableAll) limitation = "At least one comparator did not settle to two identical pixel/state/geometry samples.";
+  else if (!layerStatesCorrect) limitation = "The stable app-owned layer visibility readback did not match on/off/on.";
+  else if (!layoutUnchanged) limitation = "Canvas viewport/backing size, panel/disclosure, or layer-control geometry changed between exact pixel comparators.";
+  else if (!pointerTargetUnchanged) limitation = "Pointer target/hover context was not identical across baseline, hidden, and restored captures.";
+  else if (!changed) limitation = "Layer toggle produced no stable canvas pixel delta; visual concealment is not established.";
+  else if (!exactRestore) limitation = "Stable hidden view changed, but restored canvas pixels are not byte-identical to the stable baseline.";
+  return {
+    status, layerId: row.layer, label: row.layerLabel,
+    beforePixelSha256: beforeHash, hiddenPixelSha256: hiddenHash, restoredPixelSha256: restoredHash,
+    viewChanged: changed, exactViewRestore: exactRestore,
+    stableSampling: {
+      before: { stable: beforeFrame.stable, attempts: beforeFrame.attempts, matchingSamples: beforeFrame.matchingSamples },
+      hidden: { stable: hiddenFrame.stable, attempts: hiddenFrame.attempts, matchingSamples: hiddenFrame.matchingSamples },
+      restored: { stable: restoredFrame.stable, attempts: restoredFrame.attempts, matchingSamples: restoredFrame.matchingSamples }
+    },
+    appLayerVisibilityCorrectOnOffOn: layerStatesCorrect,
+    viewportPanelAndControlGeometryUnchanged: layoutUnchanged,
+    pointerTargetAndHoverContextUnchanged: pointerTargetUnchanged,
+    normalizedPointer: pointer.point,
+    pointerHit: beforeFrame.sample.pointerHit,
+    physicalStateInvariant: true,
+    screenshots: [beforeReceipt.screenshot, hiddenReceipt.screenshot, restoredReceipt.screenshot].filter(Boolean),
+    limitation
+  };
+}
 async function toggleLayerProof(page, offline, row, beforeState, namePrefix) {
   const details = !offline ? page.locator("details").filter({ hasText: "更多参数与图层" }) : null;
   if (details) {
@@ -247,6 +406,10 @@ async function toggleLayerProof(page, offline, row, beforeState, namePrefix) {
   must(await checkbox.count() === 1 && await checkbox.isVisible(), "app-native T02 layer checkbox missing", { preset: row.id, layer: row.layer });
   const isChecked = await checkbox.isChecked();
   must(isChecked, "authored visible T02 layer was not initially checked", { preset: row.id, layer: row.layer });
+  if (!offline && requestedScope === "web-immersive-layer-only") {
+    const pointer = await webLayerPointer(page, checkbox, row);
+    return toggleWebImmersiveLayerProof(page, row, beforeState, namePrefix, checkbox, pointer);
+  }
   const canvas = canvasFor(page, offline);
   const beforeHash = await imageHash(canvas);
   const beforeTargets = await targetState(page, offline);
@@ -678,8 +841,14 @@ async function runViewport(browserInstance, host, width, height, dpr, webOrigin,
           params: Object.fromEntries(Object.keys(row.params).map(key => [key, s[key]])),
           t: s.t, outerTime: s.outerTime, renderedPhysicsSha256: stateFingerprint(s)
         };
-        rowResult.readouts = await verifyWrittenReadouts(page, offline, row, s);
         rowResult.viewport = await viewportInfo(page, offline);
+        if (requestedScope === "web-immersive-layer-only") {
+          rowResult.layer = await toggleLayerProof(page, false, row, s, "web-immersive-stable");
+          must(isDeepStrictEqual(s, await thermalState(page, false)), "single-scope layer audit changed physics/state", { preset: row.id });
+          rowResult.physicalStateInvariant = true;
+          rowResult.status = rowResult.layer.status;
+        } else {
+          rowResult.readouts = await verifyWrittenReadouts(page, offline, row, s);
         if (mode === "compact") {
           rowResult.compactControls = await assertCompactControls(page, offline, row, s, host);
           await screenshot(page, host + "-compact-dpr2-" + row.id, rowResult);
@@ -697,6 +866,7 @@ async function runViewport(browserInstance, host, width, height, dpr, webOrigin,
         rowResult.physicalStateInvariant = true;
         const substatuses = [rowResult.compactControls?.status, rowResult.layer?.status, rowResult.poe?.status, rowResult.presentation?.status, rowResult.largeDisplay?.status];
         rowResult.status = substatuses.includes("HOLD") ? "HOLD" : "PASS";
+        }
       } catch (error) {
         rowResult.status = "FAIL";
         rowResult.failure = error instanceof Error ? error.stack || error.message : String(error);
@@ -751,7 +921,7 @@ try {
   }
   const webOrigin = new URL(argv["web-origin"]);
   if (!/^https?:$/.test(webOrigin.protocol)) throw new Error("--web-origin must use HTTP(S).");
-  const offlineUrl = pathToFileURL(offlineHtml).href;
+  const offlineUrl = offlineHtml ? pathToFileURL(offlineHtml).href : null;
   const executable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?.trim();
   const candidates = [executable ? { executablePath: executable } : null, { channel: "chrome" }, { channel: "msedge" }, {}].filter(Boolean);
   let launchFailure;
@@ -766,7 +936,10 @@ try {
     ["offline", 1024, 768, 2, "compact"],
     ["offline", 1920, 1080, 2, "large-display"]
   ];
-  for (const [host, width, height, dpr, mode] of jobs) {
+  const selectedJobs = requestedScope === "web-immersive-layer-only"
+    ? jobs.filter(([host, , , , mode]) => host === "web" && mode === "immersive")
+    : jobs;
+  for (const [host, width, height, dpr, mode] of selectedJobs) {
     const key = host + "-" + mode;
     try {
       report.viewports[key] = await runViewport(browser, host, width, height, dpr, webOrigin, offlineUrl, mode);
@@ -783,6 +956,10 @@ try {
     }
   }
   for (const row of PRESETS) {
+    if (requestedScope === "web-immersive-layer-only") {
+      report.crossViewportState[row.id] = { status: "N/A", note: "Single web-immersive layer scope deliberately does not rerun or compare compact/offline viewports." };
+      continue;
+    }
     const entries = Object.entries(report.viewports).map(([key, result]) => [key, result.scenarios?.[row.id]?.stockState]);
     const present = entries.filter(([, state]) => state);
     const mismatches = [];

@@ -1,4 +1,4 @@
-name: PhysForge Dot T02 actual control flow and corresponding view witness (R146)
+name: PhysForge Dot T02 equal-camera stable immersive layer delta (R153)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -78,20 +78,15 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Exact T02 app presentation and disconnected large display
+      - name: Measure same-camera immutable T02 layer moments only
         run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
-          mkdir -p artifacts/direct-offline-html
-          node apps/singlefile-exporter/export.mjs --model thermo-cycles-kinetic-md --preset kinetic-md-300-maxwell --out artifacts/direct-offline-html/thermo-cycles-kinetic-md.html
-          (cd artifacts/direct-offline-html; sha256sum thermo-cycles-kinetic-md.html > SHA256SUMS)
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t02-views.mjs --offline-html=artifacts/direct-offline-html/thermo-cycles-kinetic-md.html
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t02-views.mjs --scope=web-immersive-layer-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-t02-views
           path: |
             artifacts/premerge/
-            artifacts/direct-offline-html/
             artifacts/direct-t02-views/
           if-no-files-found: error
           retention-days: 14
