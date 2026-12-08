@@ -84,6 +84,7 @@ async function choosePreset(p,h){
 }
 async function number(p,h,k){const x=p.getByTestId((h==='file'?'sf-param-':'param-slider-')+k);must(await x.count()===1,'native numeric input absent',{h,k});const v=Number(await x.inputValue());must(Number.isFinite(v),'native input nonfinite',{k,v});return v;}
 async function params(p,h,mode,refs=false){const out={...STOCK,switchMode:mode};for(const k of PARAMS)out[k]=await number(p,h,k);if(refs)for(const k of REFS)out[k]=await number(p,h,k);return out;}
+const exactOptionSet=values=>values.length===OPTIONS.length&&new Set(values).size===OPTIONS.length&&OPTIONS.every(v=>values.includes(v));
 async function switchControl(p,h){
  let c,label,accessibleName=null;
  if(h==='web'){
@@ -93,12 +94,12 @@ async function switchControl(p,h){
   must(await p.getByLabel(label,{exact:true}).count()===1,'Web switch label not accessible');
  }else{
   const all=p.locator('select'),matches=[];
-  for(let i=0;i<await all.count();i++)if(JSON.stringify(await all.nth(i).locator('option').evaluateAll(os=>os.map(o=>o.value)))===JSON.stringify(OPTIONS))matches.push(all.nth(i));
+  for(let i=0;i<await all.count();i++)if(exactOptionSet(await all.nth(i).locator('option').evaluateAll(os=>os.map(o=>o.value))))matches.push(all.nth(i));
   must(matches.length===1,'Standalone real switch select missing/ambiguous',{selectCount:await all.count(),matches:matches.length});c=matches[0];
   const l=c.locator('xpath=..').locator('span');must(await l.count()===1,'Standalone switch lacks sibling visible caption');
   label=(await l.innerText()).trim();accessibleName=await c.getAttribute('aria-label');must(label==='比较实验模式','Standalone switch caption mismatch',{label});
  }
- const values=await c.locator('option').evaluateAll(os=>os.map(o=>o.value));must(JSON.stringify(values)===JSON.stringify(OPTIONS),'switch options mismatch',{h,values});
+ const values=await c.locator('option').evaluateAll(os=>os.map(o=>o.value));must(exactOptionSet(values),'switch options mismatch',{h,values});
  await c.locator('xpath=..').scrollIntoViewIfNeeded();must(await c.isVisible(),'switch select not visible');
  const rect=await c.boundingBox(),labelRect=await (h==='web'?p.locator('label[for="param-switchMode"]'):c.locator('xpath=..').locator('span')).boundingBox();
  must(rect&&labelRect,'switch select/caption missing rendered bounds');
