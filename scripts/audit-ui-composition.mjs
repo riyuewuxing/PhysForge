@@ -13,6 +13,16 @@ const cases=keys.flatMap(k=>['chalkboard','projector'].map(theme=>({...k,theme,w
 for(const preset of ['rect-pv-thermo-cycle','kinetic-md-300-maxwell','fdtd-refraction-snell','tdse-sub-barrier-tunneling'])for(const theme of ['chalkboard','projector'])cases.push({...keys.find(k=>k.preset===preset),theme,width:1733,height:864});
 const out=path.resolve('artifacts/ui-t03-composition-'+phase);fs.mkdirSync(out,{recursive:true});
 const rows=[],errors=[],report={source:process.env.GITHUB_SHA,phase,entry,product,rows,errors};
+const basePath=process.env.PF_UI_BASELINE_REPORT;
+const baseline=basePath?JSON.parse(fs.readFileSync(basePath,'utf8')):null;
+if(baseline){
+ assert.equal(baseline.product,'2091781c5ee6c20dc0076f632a1adca9fb48c8b6');
+ assert.equal(baseline.status,'PASS');assert.equal(baseline.rows.length,40);
+}
+const key=(c,mode)=>[c.model,c.preset,c.width,c.height,c.theme,mode].join('/');
+const prior=new Map(baseline?.rows.flatMap(r=>r.states.map(s=>[key(r,s.mode),s.ppm]))??[]);
+if(baseline)assert.equal(prior.size,80);
+
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const {server,origin}=await startDistServer(),browser=await launchBrowser();
 try{
@@ -84,6 +94,12 @@ try{
     await ready();await settle();const q=await read();const state={mode,...q,screenshot:await shot(mode)};row.states.push(state);
     gate(!!q.entry&&new URL(q.entry).pathname===entry,'served entry mismatch');
     gate(q.physics&&Number.isFinite(q.ppm)&&q.ppm>0,'no actual scale/physics evidence '+mode);
+    if(baseline){
+     const old=prior.get(key(c,mode));gate(Number.isFinite(old)&&old>0,'missing exact baseline PPM');
+     state.baselinePpm=old;state.scaleRatio=q.ppm/old;
+     gate(Number.isFinite(state.scaleRatio)&&state.scaleRatio>=.999,'unjustified linear scale loss '+mode+': '+state.scaleRatio);
+    }
+
     if(phase==='candidate'&&c.model==='thermo-cycles-kinetic-md'){
      gate(q.view?.automatic===true,'thermal automatic fit not active');
      if(q.measuredPpm&&q.physics.cycle?.valid)gate(Math.abs(q.ppm-q.measuredPpm)<2,'actual text anchor spacing inconsistent with camera');
@@ -123,6 +139,9 @@ try{
       const reset=p.getByTestId('btn-reset-view');if(await reset.isVisible()){await reset.click();await settle();const restored=await read();state.manual.restored=restored.ppm;gate(Math.abs(restored.ppm-q.ppm)<1,'reset did not restore initial fit');}
       if(mode==='studio'){await selectPreset(p,c.preset,true);await ready();await settle();}
      }
+    }
+    if(baseline&&c.width===1024&&c.theme==='chalkboard'&&['kinetic-md-300-maxwell','fdtd-refraction-snell','tdse-sub-barrier-tunneling'].includes(c.preset)){
+     gate(!!state.manual?.run,'required actual playback ownership case did not execute '+mode);
     }
     if(phase==='candidate'&&c.preset==='carnot-ideal-cycle'&&c.width===1024&&c.theme==='chalkboard'&&mode==='studio'){
      const cv=q.canvas,v=q.view,ppm=q.ppm,point=(x,y)=>({x:cv.x+.45*v.width+v.offsetX+x*ppm,y:cv.y+.5*v.height+v.offsetY-y*ppm});
