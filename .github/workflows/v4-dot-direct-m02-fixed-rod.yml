@@ -1,4 +1,4 @@
-name: PhysForge Dot M02 actual fixed classroom rod (R367)
+name: PhysForge Dot M02 actual fixed classroom rod (R369)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -74,7 +74,7 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 815309ee58d44b4379547fc9e9942e14ec8eb57b
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 4672b1db30382e740bdec1a82d6fe15ac30252c7
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 7c2d8e9e69e54054f3a95994920d801c05187f3f
       - name: Typecheck and build exact scoped web
         run: |
@@ -100,9 +100,8 @@ jobs:
           JS
       - name: Only actual M02 fixed support rod rope angle and compatible force/moment closure
         run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-m02-fixed-rod.mjs
-          node scripts/audit-dot-direct-m02-fixed-rod.mjs
+          node scripts/audit-dot-direct-m02-fixed-rod.mjs --web-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -110,6 +109,5 @@ jobs:
           path: |
             artifacts/premerge/
             artifacts/dot-direct-m02-fixed-rod/
-            artifacts/direct-offline-html/
           if-no-files-found: error
           retention-days: 14

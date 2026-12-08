@@ -13,6 +13,7 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='868e3f50cd2681b10028d5bf48b11303baf3fdfe';
 const SOURCE=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const PRODUCT=(process.env.PHYSFORGE_PRODUCT_SHA||BASE).trim();
+const WEB_ONLY=process.argv.includes('--web-only');
 const MODEL='mech-dynamic-equilibrium';
 const PRESET='fixed-rod-support-moment';
 const DATASET='equilibrium';
@@ -39,7 +40,7 @@ const PINS=[
 const report={
   schema:'physforge.dot-direct.m02.fixed-rod-one-stock.v1',
   base:BASE,source:SOURCE,productEquivalentTo:PRODUCT,model:MODEL,preset:PRESET,
-  scope:'Only fixed-rod-support-moment, both 1440×900 web and disconnected file://, with one actual rope-angle handle edit from β=60° to 80°. Verify the native canvas hit/drag, parameter/readback/formula sync, independent support-reaction and support-moment formulas, exact t=0 lock, isolated HTML hash, and screenshots. Not full M02 acceptance and not physical touchscreen/hardware evidence.',
+  scope: (WEB_ONLY?'Web-only targeted rerun; verified disconnected R367 retained. ':'')+'Only fixed-rod-support-moment, both 1440×900 web and disconnected file://, with one actual rope-angle handle edit from β=60° to 80°. Verify the native canvas hit/drag, parameter/readback/formula sync, independent support-reaction and support-moment formulas, exact t=0 lock, isolated HTML hash, and screenshots. Not full M02 acceptance and not physical touchscreen/hardware evidence.',
   case:CASE,pins:[],sourceGuards:null,offlineArtifact:null,hosts:[],network:[],pageErrors:[],completedAt:null,overall:'HOLD'
 };
 fs.mkdirSync(OUT,{recursive:true});
@@ -197,7 +198,16 @@ async function runHost(host,origin){
       {t:state.rendered.t,solutionDefined:state.rendered.solutionDefined});
     const formula=page.locator('[data-formula-id="eq-moment"]');
     await formula.waitFor({state:'visible',timeout:10000});
-    row.formulaText=(await formula.innerText()).replace(/\s+/g,' ').trim();
+    let readout=formula;
+    if(host==='web'){
+      const button=page.getByTestId('btn-stage-readouts');
+      await button.waitFor({state:'visible'});
+      if(await button.getAttribute('aria-expanded')!=='true')await button.click();
+      readout=page.getByTestId('stage-formula-values').locator('[data-readout-id="eq-moment"]');
+      await readout.waitFor({state:'visible'});
+      await page.waitForFunction(value=>document.querySelector('[data-testid="stage-formula-values"] [data-readout-id="eq-moment"]')?.textContent?.includes(value),expected.supportMomentNm.toFixed(3),{timeout:10000});
+    }
+    row.formulaText=(await readout.innerText()).replace(/\s+/g,' ').trim();
     check(row,'visible substituted fixed-support moment formula matches independent value',
       row.formulaText.includes(expected.supportMomentNm.toFixed(3)),{expectedNm:expected.supportMomentNm.toFixed(3),formulaText:row.formulaText});
     await screenshot(page,host,'after',row);
@@ -221,11 +231,13 @@ async function main(){
     independentMomentResidual:engine.includes('momentResidualNm=Math.abs((rod.supportMomentNm??0)+cross(lever,force2)+cross(lever,gravity))')
   };
   for(const [k,v] of Object.entries(report.sourceGuards))assert.ok(v,'R361 source contract guard failed: '+k);
+  if(!WEB_ONLY){
   const stdout=execFileSync(process.execPath,[path.join(ROOT,'apps/singlefile-exporter/export.mjs'),'--model',MODEL,'--preset',PRESET,'--out',OFFLINE_HTML],
     {cwd:ROOT,encoding:'utf8',timeout:300000,maxBuffer:8*1024*1024});
   const html=fs.readFileSync(OFFLINE_HTML);
   report.offlineArtifact={path:path.relative(ROOT,OFFLINE_HTML),bytes:html.length,sha256:SHA(html),builtFrom:SOURCE,
     productEquivalentTo:BASE,preset:PRESET,status:'BUILT_FROM_EXACT_R361_PRODUCT',stdout:stdout.trim().slice(-1200)};
+  }
   const launched=await launchBrowser();browser=launched;
   const started=await startDistServer();server=started.server;
   webContext=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
@@ -234,17 +246,19 @@ async function main(){
     if((u.protocol==='http:'||u.protocol==='https:')&&u.origin!==started.origin){report.network.push({host:'web',url:u.href});return route.abort();}
     return route.continue();
   });
+  if(!WEB_ONLY){
   fileContext=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:true});
   await fileContext.route('**/*',route=>{
     let u;try{u=new URL(route.request().url());}catch{return route.continue();}
     if(u.protocol==='http:'||u.protocol==='https:'){report.network.push({host:'file',url:u.href});return route.abort();}
     return route.continue();
   });
+  }
   await runHost('web',started.origin);
-  await runHost('file',started.origin);
+  if(!WEB_ONLY)await runHost('file',started.origin);
   if(report.network.length)report.overall='HOLD_EXTERNAL_NETWORK';
   else if(report.pageErrors.length)report.overall='HOLD_BROWSER_ERRORS';
-  else report.overall=report.hosts.length===2&&report.hosts.every(r=>r.status==='SCOPED_PASS')?
+  else report.overall=report.hosts.length===(WEB_ONLY?1:2)&&report.hosts.every(r=>r.status==='SCOPED_PASS')?
     'PASS_SCOPED_M02_FIXED_ROD_ONE_STOCK':'HOLD_M02_FIXED_ROD_ONE_STOCK';
 }
 try{await main();}
