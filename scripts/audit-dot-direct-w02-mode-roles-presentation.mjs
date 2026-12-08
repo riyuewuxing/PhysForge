@@ -192,6 +192,11 @@ async function openWeb(browser,origin,row){
   await p.goto(origin+'/PhysForge/?model='+encodeURIComponent(MODEL),{waitUntil:'domcontentloaded'});
   await p.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,MODEL,{timeout:20000});
   await by(p,'preset-select').selectOption(BASE_PRESET);
+  if(await by(p,'right-control-panel').count()===0){
+    await by(p,'btn-tools-menu').click();
+    await by(p,'btn-tools-parameter-panel').click();
+    await by(p,'right-control-panel').waitFor({state:'visible',timeout:10000});
+  }
   await waitRendered(p,false,'double-slit');
   await sync(p);
   return {context,page:p};
@@ -224,7 +229,9 @@ async function setWebMode(p,mode,row){
   const selected=await select.inputValue(),sample=await read(p,false);
   assert.equal(selected,mode,'actual Web mode-select value reflects user selection');
   verifyMode(sample,mode,'Web mode select '+mode);
-  row.modeSelectTrace.push({selected,options});
+  const events=await p.evaluate(()=>window.__w02ModeSelectEvents||[]);
+  assert.ok(events.some(e=>e.value===mode&&e.type==='change'),'actual visible mode select emitted matching change event');
+  row.modeSelectTrace.push({selected,options,events:events.filter(e=>e.value===mode)});
   return sample;
 }
 async function editRefractionScalar(p,file,label,targetN){
@@ -268,6 +275,7 @@ async function runWeb(browser,origin){
     opened=await openWeb(browser,origin,row);const p=opened.page;
     await openModeDetails(p);
     const select=p.locator('#param-mode');await select.waitFor({state:'visible',timeout:12000});
+    await select.evaluate(el=>{window.__w02ModeSelectEvents=[];el.addEventListener('change',e=>window.__w02ModeSelectEvents.push({type:e.type,isTrusted:e.isTrusted,value:el.value}),true);});
     const initial=await read(p,false);verifyMode(initial,'double-slit','Web original authored fast stock');
     row.initial={preset:BASE_PRESET,params:{mode:initial.r.mode,wavelengthCells:initial.r.wavelengthCells,
       waveSpeed:initial.r.waveSpeed,amplitude:initial.r.amplitude,slitSepCells:initial.r.slitSepCells,
