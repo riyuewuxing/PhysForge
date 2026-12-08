@@ -7,6 +7,7 @@ on:
       - '.github/workflows/v4-codex-luna-x01-x02-direct.yml'
       - 'scripts/audit-codex-luna-x01-x02.mjs'
       - 'scripts/prepare-codex-x01-x02-fixture.mjs'
+      - 'scripts/vite-codex-x01-x02.config.mjs'
       - 'simulations/exp-mechanics-error-lab/**'
       - 'simulations/exp-electrical-error-lab/**'
 
@@ -60,7 +61,9 @@ jobs:
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
       - name: Build exact PhysForge web entry point
-        run: pnpm --filter @physforge/web build
+        run: |
+          cd apps/web
+          pnpm exec vite build --config ../../scripts/vite-codex-x01-x02.config.mjs
         env:
           VITE_BASE_PATH: /PhysForge/
       - name: Export all six previously unrun stock rows as standalone HTML

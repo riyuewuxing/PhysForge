@@ -112,6 +112,11 @@ const report = {
   includedModelDirectories: presentModelDirs,
   excludedModelAbsent: true,
   trimmedRuntimeRegistry: true,
+  targetOnlyWebBuildConfig: {
+    path: 'scripts/vite-codex-x01-x02.config.mjs',
+    sha256: sha256(fs.readFileSync('scripts/vite-codex-x01-x02.config.mjs'))
+  },
+  webRuntimeMode: 'The public-runner Vite config stubs unrelated shared-store and 3D model imports; the real PhysForge web route and X01/X02 UI source stay intact.',
   runtimeFiles
 };
 fs.mkdirSync('artifacts/premerge', { recursive: true });
