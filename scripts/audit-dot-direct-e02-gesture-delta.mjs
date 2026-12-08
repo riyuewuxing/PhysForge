@@ -280,7 +280,7 @@ async function canvasTarget(page,host,p,kind,fraction){
  else throw Error('Unknown handle '+kind);
  const toWorld=kind==='drop'?{x:g.dropX,y:-halfD+2*halfD*fraction}:
   kind==='probe'?{x:g.probeX,y:-halfD+2*halfD*fraction}:
-  {x:-1.74,y:Math.max(.002,p.distanceMm/1000)*DISPLAY/2};
+  {x:-1.74,y:Math.max(.002,fraction/1000)*DISPLAY/2};
  const from=mapPoint(v,box,w),to=mapPoint(v,box,toWorld);
  const targetHits=await canvasHitTests(page,host,[{id:'handle-start',...from},{id:'handle-destination',...to}]);
  must(targetHits.every(h=>h.targetCanvas&&h.insideCanvasRect),'Rendered direct-manipulation endpoints do not hit the actual canvas',{host,kind,targetHits,v,box});
