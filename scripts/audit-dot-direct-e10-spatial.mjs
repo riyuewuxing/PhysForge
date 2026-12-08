@@ -28,6 +28,7 @@ try {
  assert.equal(await p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.tagName,{x,y}),'CANVAS');
  await p.touchscreen.tap(x,y);
  const selected=p.getByTestId('e10-spatial-selected');await selected.getByText('粒子初始条件',{exact:true}).waitFor();
+ await p.waitForFunction(()=>document.querySelector('[data-testid="e10-spatial-overlay"]')?.dataset.overlap==='0');
  await shot('e10-actual-ray-pick.png');
  const field=p.getByTestId('e10-spatial-value-vPerp');await field.fill('1.8');
  await field.locator('xpath=..').getByRole('button',{name:'应用'}).tap();

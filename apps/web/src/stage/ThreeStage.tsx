@@ -268,12 +268,13 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [spatialPickArmed,setSpatialPickArmed]=useState(false);
   const [spatialTarget,setSpatialTarget]=useState<Magnetic3dDirectTarget['anchorKind']|null>(null);
+  const [spatialAnchor,setSpatialAnchor]=useState<{x:number;y:number}|null>(null);
   const spatialPickRef=useRef(false);
   const canPickRef=useRef(false);
   const mirrorSpatial=plugin.meta.id==='stse-tokamak-magnetic-mirror'&&params.mode==='magnetic-mirror';
   canPickRef.current=allowDirectInitialEdit&&morphTarget===0&&(plugin.meta.id==='em-3d-magnetic-fields'||mirrorSpatial);
   const armSpatial=(on:boolean)=>{spatialPickRef.current=on;setSpatialPickArmed(on);};
-  const dismissSpatial=()=>{armSpatial(false);setSpatialTarget(null);};
+  const dismissSpatial=()=>{armSpatial(false);setSpatialTarget(null);setSpatialAnchor(null);};
   useEffect(()=>{if(!canPickRef.current)dismissSpatial();},[allowDirectInitialEdit,morphTarget,mirrorSpatial,plugin]);
 
   const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');
@@ -510,12 +511,13 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       raycaster.setFromCamera(new THREE.Vector2(2*(event.clientX-rect.left)/rect.width-1,1-2*(event.clientY-rect.top)/rect.height),directRayCamera);
       const hit=raycaster.intersectObjects(geometry,false).find(x=>x.object.visible);
       if(!hit)return;
+      const anchor={x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height};
       if(isTokamak3d){
         const liveParams=(getFrameParams?.()??latestParamsRef.current) as TokamakMirrorParams;
         // Only the visible mesh of the educational magnetic-mirror particle.
         // No invisible projected-point hotspot and no editable apparatus.
         if(liveParams.mode==='magnetic-mirror'&&hit.object===marker){
-          setSpatialTarget('particle');armSpatial(false);
+          setSpatialTarget('particle');setSpatialAnchor(anchor);armSpatial(false);
         }
         return;
       }
@@ -524,7 +526,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       const p=(getFrameParams?.()??latestParamsRef.current) as Magnetic3dParams;
       const target=magnetic3dDirectTargetOracle(p).targets.find(x=>x.anchorKind===kind&&(!x.requiredLayer||layers.has(x.requiredLayer)));
       if(!target)return;
-      setSpatialTarget(kind);armSpatial(false);
+      setSpatialTarget(kind);setSpatialAnchor(anchor);armSpatial(false);
     };
     if(isMag3d||isTokamak3d)renderer.domElement.addEventListener('pointerdown',pickSpatial,true);
 
@@ -1673,7 +1675,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       {editSpatial&&<DirectSpatialInputs enabled={editSpatial} armed={spatialPickArmed} fields={spatialFields} params={params}
         testIdPrefix={mirrorSpatial?'s01-spatial':'e10-spatial'}
         pickHelp={mirrorSpatial?'点按可见磁镜粒子，空白处不改参数。':undefined}
-        label={targetSpatial?.label} onArm={()=>{setSpatialTarget(null);armSpatial(!spatialPickArmed);}}
+        anchor={spatialAnchor} label={targetSpatial?.label} onArm={()=>{setSpatialTarget(null);setSpatialAnchor(null);armSpatial(!spatialPickArmed);}}
         onDismiss={dismissSpatial} onCommit={(key,value,label)=>{
           if(!canPickRef.current||!targetSpatial?.keys.includes(key))return;
           onDirectInitialEdit?.(key,value,label);dismissSpatial();

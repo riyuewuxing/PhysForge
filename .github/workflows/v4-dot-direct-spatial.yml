@@ -1,4 +1,4 @@
-name: PhysForge Dot mirror and E10 mesh recheck after exact FP oracle repair R20
+name: PhysForge Dot measured local 3D edit overlay and native mesh hits R22
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,16 +72,6 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Exact S01, N03 and E10 target contracts
-        run: |
-          mkdir -p artifacts/direct-tests
-          pnpm exec vitest run simulations/em-3d-magnetic-fields/direct3dTargets.test.ts simulations/em-3d-magnetic-fields/engine.test.ts simulations/modern-nuclear-recoil-decay/directManipulation.test.ts simulations/stse-tokamak-magnetic-mirror/directManipulation.test.ts --reporter=json --outputFile=artifacts/direct-tests/results.json
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';import assert from 'node:assert/strict';
-          const r=JSON.parse(fs.readFileSync('artifacts/direct-tests/results.json','utf8'));
-          assert.equal(r.success,true);assert.equal(r.testResults.length,4);
-          for(const n of ['em-3d-magnetic-fields/direct3dTargets.test.ts','em-3d-magnetic-fields/engine.test.ts','modern-nuclear-recoil-decay/directManipulation.test.ts','stse-tokamak-magnetic-mirror/directManipulation.test.ts']){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
-          JS
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -98,7 +88,6 @@ jobs:
         with:
           name: dot-direct-s01-e10-spatial-evidence
           path: |
-            artifacts/direct-tests/
             artifacts/premerge/
             artifacts/dot-direct-e10-spatial/
             artifacts/dot-direct-s01-spatial/

@@ -1,17 +1,58 @@
-import {useId} from 'react';
+import {useId,useLayoutEffect,useRef} from 'react';
 import type {NumberParamSpec, ParamRecord} from '@physforge/sim-sdk';
 
 type Props = {
-  enabled: boolean; armed: boolean; label?:string; testIdPrefix?:string; pickHelp?:string;
+  enabled: boolean; armed: boolean; label?:string; testIdPrefix?:string; pickHelp?:string; anchor?:{x:number;y:number}|null;
   fields: readonly NumberParamSpec[]; params: ParamRecord;
   onArm: () => void; onDismiss: () => void;
   onCommit: (key:string,value:number,label:string)=>void;
 };
 
-export function DirectSpatialInputs({enabled,armed,label,fields,params,onArm,onDismiss,onCommit,testIdPrefix='e10-spatial',pickHelp='点按可见粒子、导体或中心场线，空白处不改参数。'}:Props){
+export function DirectSpatialInputs({enabled,armed,label,fields,params,onArm,onDismiss,onCommit,anchor,testIdPrefix='e10-spatial',pickHelp='点按可见粒子、导体或中心场线，空白处不改参数。'}:Props){
  const id=useId();
+ const overlayRef=useRef<HTMLDivElement|null>(null);
+ useLayoutEffect(()=>{
+  const panel=overlayRef.current,stage=panel?.parentElement;
+  if(!enabled||!panel||!stage)return;
+  const shell=stage.closest('[data-testid="app-shell"]')??stage;
+  const obstacles=Array.from(shell.querySelectorAll([
+    'right-control-panel','stage-tool-dock','floating-scope-dock','fullscreen-title',
+    'fullscreen-controls','fullscreen-formula','three-vector-legend','e10-focus-legend',
+    'mirror-loss-cone','three-axis-widget','s01-torus-status'
+  ].map(x=>'[data-testid="'+x+'"]').join(',')));
+  const place=()=>{
+   const v=stage.getBoundingClientRect(),{width:w,height:h}=panel.getBoundingClientRect();
+   const gap=12;
+   const avail=obstacles.map(e=>e.getBoundingClientRect())
+    .filter(r=>r.width>0&&r.height>0&&r.right>v.left&&r.left<v.right&&r.bottom>v.top&&r.top<v.bottom)
+    .map(r=>({l:r.left-v.left,t:r.top-v.top,r:r.right-v.left,b:r.bottom-v.top}));
+   const x=anchor?anchor.x*v.width:v.width*.52,y=anchor?anchor.y*v.height:gap;
+   if(anchor)avail.push({l:x-18,r:x+18,t:y-18,b:y+18});
+   const candidates=anchor
+    ? [[x+28,y-h*.36],[x-w-28,y-h*.36],[x+26,y+24],[x-w-26,y+24],[x-w/2,y-h-24]]
+    : [[x-w/2,y],[v.width*.34-w/2,y],[v.width*.70-w/2,y]];
+   for(const t of [gap,v.height*.22,v.height*.48,v.height-h-gap]){
+    for(const l of [gap,v.width*.30-w/2,v.width*.56-w/2,v.width*.74-w/2,v.width-w-gap])candidates.push([l,t]);
+   }
+   const score=(l:number,t:number)=>avail.reduce((a,b)=>a+
+    Math.max(0,Math.min(l+w+4,b.r)-Math.max(l-4,b.l))*Math.max(0,Math.min(t+h+4,b.b)-Math.max(t-4,b.t)),0);
+   let best={l:gap,t:gap,overlap:Infinity};
+   for(const [left=gap,top=gap] of candidates){
+    const l=Math.max(gap,Math.min(v.width-w-gap,left)),t=Math.max(gap,Math.min(v.height-h-gap,top));
+    const overlap=score(l,t);
+    if(overlap<best.overlap)best={l,t,overlap};
+    if(overlap===0)break;
+   }
+   panel.style.left=best.l+'px';panel.style.top=best.t+'px';
+   panel.dataset.overlap=String(best.overlap);
+  };
+  place();
+  const observer=new ResizeObserver(place);
+  [stage,panel,...obstacles].forEach(e=>observer.observe(e));
+  return ()=>observer.disconnect();
+ },[enabled,armed,anchor,label]);
  if(!enabled)return null;
- return <div style={{position:'absolute',left:12,bottom:18,zIndex:12,color:'var(--pf-text)',background:'var(--pf-surface-elevated)',
+ return <div ref={overlayRef} data-testid={testIdPrefix+'-overlay'} style={{position:'absolute',left:12,top:12,zIndex:12,color:'var(--pf-text)',background:'var(--pf-surface-elevated)',
    border:'1px solid var(--pf-border)',borderRadius:8,fontSize:12,padding:6,maxWidth:'min(230px, 90%)'}}
    onKeyDown={e=>{if(e.key==='Escape'){onDismiss();e.preventDefault();}if(e.key===' '||e.key==='Enter')e.stopPropagation();}}>
   <button type="button" data-testid={testIdPrefix+'-pick'} aria-pressed={armed} onClick={onArm} style={{padding:5}}>{armed?'取消点选':'点选场景参数'}</button>
