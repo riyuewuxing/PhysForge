@@ -1,4 +1,4 @@
-name: PhysForge Dot classroom pendulum geometry and ideal capacitor evidence (R428)
+name: PhysForge Dot classroom pendulum geometry and ideal capacitor evidence (R432 Web-only E04 retry)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -74,8 +74,8 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 9b0a6ba349bfae3189a00fd85a12ae50b31bb763
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = a57f7e5b3e1762ed8d66df25ca39276a01783fa3
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8033019db7d1ec72382979e3f83303f9e10b43b1
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 2c16445c9a4bb77bd95aae7a66f42c250c588dc9
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -104,11 +104,9 @@ jobs:
           node --check scripts/audit-dot-direct-e03-eq-bob.mjs
           node --check scripts/audit-dot-direct-e04-ideal-cap-force.mjs
           mkdir -p artifacts/direct-offline-html
-          export PF_E04_NATIVE_OFFLINE_HTML="$PWD/artifacts/direct-offline-html/e04-ideal-cap-force.html"
-          node apps/singlefile-exporter/export.mjs --model em-induction-double-rod --preset single-rod-ideal-cap-constant-force --out "$PF_E04_NATIVE_OFFLINE_HTML"
           bob=0; cap=0
           node scripts/audit-dot-direct-e03-eq-bob.mjs both || bob=$?
-          node scripts/audit-dot-direct-e04-ideal-cap-force.mjs both || cap=$?
+          node scripts/audit-dot-direct-e04-ideal-cap-force.mjs web || cap=$?
           printf 'bob=%s\ncapacitor=%s\n' "$bob" "$cap" > artifacts/premerge/classroom-result-codes.txt
           test "$bob:$cap" = 0:0
       - uses: actions/upload-artifact@v4

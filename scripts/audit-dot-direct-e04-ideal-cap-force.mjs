@@ -36,7 +36,8 @@ const near = (label, actual, expected, tol = 1e-8) => {
 const canvasId = offline => offline ? 'sf-canvas' : 'simulation-canvas';
 const paramId = (offline,key) => (offline ? 'sf-param-' : 'param-slider-') + key;
 const readParam = async (page,offline,key) => {
-  const input=page.getByTestId(paramId(offline,key));
+  const input=!offline&&(key==='rodMode'||key==='circuitLoad')
+    ?page.locator('select#param-'+key):page.getByTestId(paramId(offline,key));
   await input.waitFor({state:'attached'});
   const value=await input.inputValue();
   if(key==='rodMode'||key==='circuitLoad') return value;

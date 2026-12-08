@@ -146,8 +146,8 @@ async function openRun(browser, site, variant, htmlFile) {
       assert.equal(await page.getByTestId('singlefile-shell').getAttribute('data-model-id'), modelId);
       await page.locator('[data-preset-id="' + presetId + '"]').click();
     } else {
-      await page.waitForFunction(() =>
-        document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === modelId);
+      await page.waitForFunction(id =>
+        document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === id, modelId);
       await page.getByTestId('preset-select').selectOption(presetId);
     }
     await page.waitForFunction(({ canvas, mode }) => {
