@@ -2,7 +2,7 @@ name: PhysForge UI S03 T1 N02 C02 S04 X01 measured caption retry
 on:
   push:
     branches: ['cloud/v4-ui-reference-chat']
-    paths: ['.github/workflows/v4-ui-reference-s03-t01-measured-captions.yml']
+    paths: ['.github/workflows/v4-ui-reference-s03-t01-caption-final.yml']
 permissions:
   contents: read
   actions: read
