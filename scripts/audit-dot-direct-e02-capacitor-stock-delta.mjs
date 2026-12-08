@@ -211,8 +211,6 @@ if(args['reuse-file-report']){
  must(priorFileReport.model===MODEL,'Reuse report model mismatch',{model:priorFileReport.model});
  must(JSON.stringify(priorFileReport.provenance?.sourceBlobs||{})===JSON.stringify(report.provenance.sourceBlobs),'Reuse report product/host source blobs do not match this exact source.');
  must(priorFileReport.provenance?.standalone?.sha256===report.provenance.standalone.sha256,'Reuse report standalone HTML hash does not match this run.',{prior:priorFileReport.provenance?.standalone?.sha256,current:report.provenance.standalone.sha256});
- const priorRows=priorFileReport.environments?.file?.rows||{};
- for(const row of ROWS){if(SELECTED_ROWS.file.some(s=>s.id===row.id))continue;const old=priorRows[row.id];if(old?.status==='SCOPED_PASS'&&old.stock&&Array.isArray(old.actions)&&old.actions.length===row.actions.length&&old.actions.every(a=>a.status==='PASS_NATIVE_POINTER'))continue;}
  report.provenance.reusedFileEvidence={path:priorPath,sha256:hashFile(priorPath),runId:args['reuse-file-run']||null,artifactId:args['reuse-file-artifact']||null,standaloneSha256:priorFileReport.provenance.standalone.sha256,sourceBlobs:priorFileReport.provenance.sourceBlobs};
 }
 function recomputeHostStatus(host){
