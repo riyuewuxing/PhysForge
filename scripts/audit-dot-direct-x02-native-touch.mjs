@@ -23,7 +23,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
@@ -68,9 +68,6 @@ function must(ok,label,details){
 function close(actual,expected,tolerance,label){
   must(Number.isFinite(actual)&&Number.isFinite(expected)&&Math.abs(actual-expected)<=tolerance,
     label,{actual,expected,tolerance});
-}
-function modelDataExpr(id){
-  return 'const c=document.querySelector("[data-testid=\\"'+id+'\\"]"); if(!c?.dataset.electricalErrorRendered)return null; try{return JSON.parse(c.dataset.electricalErrorRendered)}catch{return null}';
 }
 async function canvasData(page,host){
   const id=CANVAS[host];
