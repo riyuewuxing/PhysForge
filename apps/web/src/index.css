@@ -1704,3 +1704,125 @@ input[type="range"].pf-slider::-moz-range-thumb {
     bottom:calc(12 * var(--pf-ref-unit));
   }
 }
+
+/* UI-reference U2: secondary surfaces inherit the same reference unit as
+   R19. These surfaces are not depicted in the four gold images; use their
+   typography, rhythm and glass vocabulary, not invented pixel targets.
+   Keep the approved outer shell, stage geometry and input semantics intact. */
+@media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  #root [data-testid="app-shell"] {
+    --pf-secondary-heading: calc(16 * var(--pf-ref-unit));
+    --pf-secondary-caption: calc(11 * var(--pf-ref-unit));
+    --pf-secondary-inset: calc(12 * var(--pf-ref-unit));
+    --pf-secondary-gap: calc(6 * var(--pf-ref-unit));
+    --pf-secondary-hit: max(44px, calc(38 * var(--pf-ref-unit)));
+  }
+  #root [data-testid="app-shell"] [data-testid="tools-menu"] {
+    right: var(--pf-ref-edge);
+    padding: var(--pf-secondary-inset);
+    border-radius: calc(12 * var(--pf-ref-unit));
+    max-height: calc(100dvh - var(--pf-shell-header) - var(--pf-ref-edge));
+    overscroll-behavior: contain;
+  }
+  #root [data-testid="tools-menu"] > div:first-child {
+    font-size: var(--pf-secondary-heading);
+    line-height: 1.3;
+    padding: 0 0 var(--pf-secondary-gap);
+    color: var(--pf-text);
+    letter-spacing: normal;
+  }
+  #root [data-testid="tools-menu"] > .grid { gap: var(--pf-secondary-gap); }
+  #root [data-testid="tools-menu"] :is(button,select) {
+    min-width: 0;
+    min-height: var(--pf-secondary-hit);
+    font-size: var(--pf-ui-body);
+    line-height: 1.35;
+    border-radius: calc(8 * var(--pf-ref-unit));
+    padding: calc(5 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    gap: var(--pf-secondary-gap);
+  }
+  #root [data-testid="tools-menu"] button > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #root [data-testid="tools-menu"] button > svg,
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass button > svg {
+    width: var(--pf-ui-icon);
+    height: var(--pf-ui-icon);
+    flex-shrink: 0;
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass {
+    padding: var(--pf-secondary-inset);
+    border-radius: calc(12 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-rail"] > div:last-child > .pf-floating-glass button {
+    min-height: var(--pf-secondary-hit);
+    padding: calc(5 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+    gap: var(--pf-secondary-gap);
+    line-height: 1.35;
+    color: var(--pf-text);
+    border-radius: calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child {
+    height: calc(48 * var(--pf-ref-unit));
+    padding-inline: var(--pf-secondary-inset);
+    gap: var(--pf-secondary-gap);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div {
+    min-width: 0;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:first-child {
+    font-size: var(--pf-secondary-heading);
+    line-height: 1.25;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > div > div:nth-child(2) {
+    font-size: var(--pf-secondary-caption);
+    line-height: 1.3;
+    color: var(--pf-text-muted);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > button {
+    width: var(--pf-secondary-hit);
+    min-height: var(--pf-secondary-hit);
+    height: var(--pf-secondary-hit);
+    flex-shrink: 0;
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:first-child > button > svg {
+    width: var(--pf-ui-icon);
+    height: var(--pf-ui-icon);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) {
+    padding: var(--pf-secondary-inset);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) > :not([hidden]) ~ :not([hidden]) {
+    margin-top: var(--pf-secondary-gap);
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) .grid {
+    gap: var(--pf-secondary-gap);
+  }
+  #root [data-testid="left-catalog-sidebar"] :is(input,select) {
+    min-height: var(--pf-secondary-hit);
+    height: auto;
+    border-radius: calc(8 * var(--pf-ref-unit));
+    padding: calc(5 * var(--pf-ref-unit)) calc(8 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(3) {
+    padding: var(--pf-secondary-inset);
+    overscroll-behavior: contain;
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] {
+    padding: var(--pf-secondary-inset);
+    border-radius: calc(10 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(2) {
+    font-size: var(--pf-secondary-caption);
+    line-height: 1.35;
+    color: var(--pf-text-muted);
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(3) {
+    gap: calc(4 * var(--pf-ref-unit));
+  }
+  #root [data-testid="left-catalog-sidebar"] [data-testid^="model-card-"] > div:nth-child(3) > span {
+    font-size: var(--pf-secondary-caption);
+    padding: calc(2 * var(--pf-ref-unit)) calc(6 * var(--pf-ref-unit));
+  }
+}
