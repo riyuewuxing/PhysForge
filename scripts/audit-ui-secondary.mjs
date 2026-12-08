@@ -31,6 +31,7 @@ try{
    await p.goto(url.toString(),{waitUntil:'domcontentloaded'});
    await p.waitForFunction(m=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===m,model);
    await p.getByTestId('preset-select').waitFor({state:'visible'});
+   if(model==='em-3d-magnetic-fields')await p.locator('[data-testid="three-stage-container"] canvas').waitFor({state:'visible'});
    const tools=p.getByTestId('btn-tools-menu'),menu=p.getByTestId('tools-menu');
    if(await p.locator('html').getAttribute('data-theme')!==theme){
     if(!await menu.isVisible())await tools.click();
