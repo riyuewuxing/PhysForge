@@ -1,0 +1,239 @@
+name: PhysForge UI S03 T2 S04 live readout clearance and N02 static retry
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s03-t02-s04-repair.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PF_UI_PRODUCT: '134654e3fabf00ebf9fd3c6682719fd9714efe5b'
+jobs:
+  build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only 3ba7a81d58d85dcfba5a681ff39fc1c16fbd9559 HEAD | tee /tmp/pf-stage-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-(dynamic-model-ink|b5-drag-caption)\.mjs$|\.github/workflows/v4-ui-reference-s03-t02-(dynamic|b5-drag|s04-repair)\.yml$|apps/web/src/components/SimulationStage\.tsx$|simulations/stse-gravity-assist-rendezvous/plugin\.ts$)' /tmp/pf-stage-delta.txt)"
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = c4ce625acae4f46a0c2e5fb16f5c5b4ee366c798
+          test "$(git rev-parse HEAD:simulations/stse-gravity-assist-rendezvous/plugin.ts)" = ee22a0f4535f7e9fedc2293e93eff380e8340c81
+          test "$(git rev-parse HEAD:apps/web/src/stage/b5HandleCaption.ts)" = f221cbefa9e4478417528c94a5b7951936163bdc
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck and build isolated web once
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run apps/web/src/stage/thermalReferenceFit.test.ts
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo "$GITHUB_SHA" > artifacts/premerge/source.sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-s03-t02-s04-repair-dist
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-s03-t02-s04-repair-build-proof
+          path: artifacts/premerge/
+          if-no-files-found: error
+          retention-days: 14
+  audit:
+    needs: build
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: modern-rutherford-bohr
+            host: web
+          - model: modern-rutherford-bohr
+            host: offline
+          - model: stse-gravity-assist-rendezvous
+            host: web
+          - model: stse-gravity-assist-rendezvous
+            host: offline
+          - model: stse-gravity-assist-rendezvous
+            host: caption
+          - model: protected
+            host: regression
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only 3ba7a81d58d85dcfba5a681ff39fc1c16fbd9559 HEAD | tee /tmp/pf-stage-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-(dynamic-model-ink|b5-drag-caption)\.mjs$|\.github/workflows/v4-ui-reference-s03-t02-(dynamic|b5-drag|s04-repair)\.yml$|apps/web/src/components/SimulationStage\.tsx$|simulations/stse-gravity-assist-rendezvous/plugin\.ts$)' /tmp/pf-stage-delta.txt)"
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = c4ce625acae4f46a0c2e5fb16f5c5b4ee366c798
+          test "$(git rev-parse HEAD:simulations/stse-gravity-assist-rendezvous/plugin.ts)" = ee22a0f4535f7e9fedc2293e93eff380e8340c81
+          test "$(git rev-parse HEAD:apps/web/src/stage/b5HandleCaption.ts)" = f221cbefa9e4478417528c94a5b7951936163bdc
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        if: matrix.host != 'offline'
+        with:
+          name: ui-s03-t02-s04-repair-dist
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        if: matrix.host != 'offline'
+        with:
+          name: ui-s03-t02-s04-repair-build-proof
+          path: artifacts/premerge/
+      - name: Verify exact built web bytes
+        if: matrix.host != 'offline'
+        run: |
+          test "$(cat artifacts/premerge/source.sha)" = "$GITHUB_SHA"
+          test "$(find apps/web/dist -type f | wc -l)" -eq "$(wc -l < artifacts/premerge/dist.SHA256SUMS)"
+          (cd apps/web/dist; sha256sum -c ../../../artifacts/premerge/dist.SHA256SUMS)
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/audit-ui-x01-live-offline.mjs
+          node --check scripts/audit-ui-dynamic-model-ink.mjs
+      - name: Exercise corrected time semantics and moving labels
+        if: matrix.host == 'web' || matrix.host == 'offline'
+        env:
+          PF_DYNAMIC_MODEL: ${{ matrix.model }}
+          PF_DYNAMIC_HOST: ${{ matrix.host }}
+          PF_DYNAMIC_SHARD: 0
+        run: |
+          echo "$GITHUB_SHA" > artifacts/premerge/source.sha
+          if [ "$PF_DYNAMIC_HOST" = offline ]; then pnpm --filter @physforge/singlefile-exporter typecheck; fi
+          node scripts/audit-ui-dynamic-model-ink.mjs
+      - uses: actions/download-artifact@v4
+        if: matrix.host == 'caption'
+        with:
+          name: ui-s03-t01-caption-final-cs-1
+          repository: riyuewuxing/PhysForge
+          run-id: 48058361562
+          github-token: ${{ github.token }}
+          path: artifacts/prior/
+      - name: Retain S04 initial caption and physical anchor contract
+        if: matrix.host == 'caption'
+        env:
+          PF_UI_PHASE: candidate
+          PF_TYPOGRAPHY_SHARD: 1
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const root='ui-c02-s04-handle-caption-baseline-1',dir='artifacts/prior/'+root,r=JSON.parse(fs.readFileSync(dir+'/report.json'));
+          assert.equal(r.source,'67fa2639b86c1b722e42d4bfcbf2187cdf01a88f');
+          assert.equal(r.product,'ffc84abeeafbd1623c1c70884267b081a4207fb5');
+          assert.equal(r.status,'PASS');
+          let n=0;for(const row of r.rows)for(const s of row.states){assert.equal(createHash('sha256').update(fs.readFileSync(dir+'/'+s.screenshot.file)).digest('hex'),s.screenshot.sha256);n++;}
+          assert.equal(n,60);fs.renameSync(dir,'artifacts/'+root);
+          JS
+          node scripts/audit-ui-c02-s04-handle-caption.mjs
+      - name: Protected R19 B3 W01 regression
+        if: matrix.host == 'regression'
+        run: |
+          node scripts/audit-shell-delivery-parity.mjs
+          node scripts/audit-direct-optics.mjs
+          node scripts/audit-direct-wave.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s03-t02-s04-repair-${{ matrix.model }}-${{ matrix.host }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-dynamic-*/
+            artifacts/ui-c02-s04-handle-caption-*/
+            artifacts/shell-delivery-parity/
+            artifacts/direct-optics-web/
+            artifacts/direct-wave-web/
+          if-no-files-found: error
+          retention-days: 14
