@@ -331,9 +331,9 @@ async function runActiveCancel(file){
     assert.ok(endMove.seq>down.seq,row.host+' actual movement occurred after real pointerdown');
     const measuredMovePx=Math.max(...pointerMoves.map(p=>Math.hypot(p.clientX-down.clientX,p.clientY-down.clientY)));
     assert.ok(measuredMovePx>=8,row.host+' active geometry touch moved a meaningful measured CSS distance',{measuredMovePx});
-    const capture=events.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&
+    const captureEvent=events.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&
       e.targetCanvas&&e.pointerId===domPointerId);
-    assert.ok(capture&&capture.seq>down.seq&&capture.seq<endMove.seq,row.host+' actual canvas acquired pointer capture for geometry gesture');
+    assert.ok(captureEvent&&captureEvent.seq>down.seq&&captureEvent.seq<endMove.seq,row.host+' actual canvas acquired pointer capture for geometry gesture');
     const liveCapture=await by(page,CANVAS(file)).evaluate((el,id)=>el.hasPointerCapture(id),domPointerId);
     assert.equal(events.some(e=>e.type==='pointerup'&&e.pointerId===domPointerId&&e.seq>down.seq),false,
       row.host+' touch contact remains active with no premature pointerup before cancellation');
@@ -347,7 +347,7 @@ async function runActiveCancel(file){
     assert.equal(state.rendered.stepsRun,0,row.host+' solver remains unadvanced during geometry change');
     row.activeBeforeCancel={state:snapshot(moved),geometry:state.apertures,liveCapture,
       domPointerId,cdpContactId:CONTACT_ID,pointerDown:down,lastRealMove:endMove,measuredMovePx,
-      gotPointerCapture:capture,pointerMoveCount:pointerMoves.length,
+      gotPointerCapture:captureEvent,pointerMoveCount:pointerMoves.length,
       screenshot:await capture(page,(file?'file':'web')+'-geometry-active-d34',row)};
     const activeSnapshot=snapshot(moved),activeView=clone(moved.view),activeSeq=events.length;
     await dispatchTouch(cdp,'touchCancel',[]);contactActive=false;

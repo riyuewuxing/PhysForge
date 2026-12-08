@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 actual active geometry touch cancellation (R322B)
+name: PhysForge Dot W02 actual active geometry touch cancellation (R325)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
