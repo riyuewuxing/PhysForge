@@ -23,7 +23,7 @@ try{for(const c of cases){
    const proto=CanvasRenderingContext2D.prototype;
    // Observational wrappers preserve all original draw arguments and return values.
    const capture=(method,orig)=>function(...args){
-    if(this.canvas?.getAttribute?.('data-testid')==='simulation-canvas'){
+    if(this.canvas?.getAttribute?.('data-testid')==='simulation-canvas'&&document.querySelector('[data-testid=fullscreen-controls]')?.getBoundingClientRect().width>0){
      const [text,x,y,maxWidth]=args,s=String(text),m=this.measureText(s),t=this.getTransform(),rect=this.canvas.getBoundingClientRect(),sx=rect.width/this.canvas.width,sy=rect.height/this.canvas.height;
      const points=[[x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent],[x+m.actualBoundingBoxRight,y-m.actualBoundingBoxAscent],[x-m.actualBoundingBoxLeft,y+m.actualBoundingBoxDescent],[x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent]].map(([a,b])=>({x:(t.a*a+t.c*b+t.e)*sx+rect.left,y:(t.b*a+t.d*b+t.f)*sy+rect.top}));
      const fontPx=Number(this.font.match(/([0-9.]+)px/)?.[1]??0);
