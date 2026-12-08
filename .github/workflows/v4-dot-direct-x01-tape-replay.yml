@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 recorded tape replay (R394 file only)
+name: PhysForge Dot X01 recorded tape replay (R395 file only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

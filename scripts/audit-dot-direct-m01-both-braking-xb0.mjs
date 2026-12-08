@@ -53,7 +53,10 @@ async function main(){
     const base={vA0:24,aA:-6,reactionTime:.5,xB0:35,vB0:14,aB:-4};
     for(const[k,v]of Object.entries(base))close(await valueOf(p,k),v,1e-8,'initial '+k);
     let q=await read(p,'chaseRendered');close(q.t,0,1e-8,'initial-only gate');close(q.xA,0,1e-8,'A initial position');close(q.xB,35,1e-8,'B authored initial position');
-    const lane=Math.max(30,q.xA,q.xB,base.xB0)*1.04*.085,expectedPoint=await mapWorld(cv,{x:35,y:-lane});
+    const aStop=base.vA0*base.reactionTime+base.vA0**2/(2*Math.abs(base.aA));
+    const bStop=base.xB0+base.vB0**2/(2*Math.abs(base.aB));
+    const lane=Math.max(30,aStop,bStop,base.xB0)*1.04*.085;
+    const expectedPoint=await mapWorld(cv,{x:35,y:-lane});
     // The authored B-car marker is explicitly hidden until actual hover.
     await canvasHit(p,expectedPoint);
     await p.mouse.move(expectedPoint.x,expectedPoint.y);

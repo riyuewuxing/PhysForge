@@ -74,7 +74,7 @@ for(const offline of fileOnly?[true]:[false,true]){
   }
   assert.equal(end.tapeReplay.recordedCount,7);
   await snap('final-actual-cursor');
-  await p.getByTestId(offline?'sf-reset':'btn-reset').click();
+  await (offline?p.getByRole('button',{name:'复位',exact:true}):p.getByTestId('btn-reset')).click();
   await p.waitForFunction(id=>JSON.parse(document.querySelector('[data-testid='+id+']')?.dataset.mechanicsErrorRendered||'null')?.t===0,canvasId);
   const reset=await state();assert.equal(reset.tapeReplay,undefined);assert.deepEqual(physics(reset),physics(baseline));await snap('real-reset');
   assert.deepEqual(row.errors,[]);row.status='PASS_SCOPED_X01_RECORDED_TAPE_REPLAY';
