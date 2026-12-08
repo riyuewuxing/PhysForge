@@ -25,5 +25,5 @@ No model source, shared UI, ledger, or workflow was edited. No Actions/build/bro
 
 - GitHub read-back of the exact script blob `92288f0b32e2b7b3276bb31c2fee1e3331e5c29f`: ESM syntax **PASS** with `node --input-type=module --check`.
 - Eight exact-R491 source guards (stock exists; wedge handle requires apparatus; shared/Web/file handle filtering uses active layers; Web and standalone checkbox/canvas contracts; separate fringes/intensity layers): **8/8 PASS** in a read-only source comparison.
-- Final isolated candidate branch head after receipt update: `6e02709bbfeb7d148e276feaf3627454dc7ab148` (verify branch tip before dispatch). This is a candidate commit only, not a product release.
+- The audit script commit is `480d0e9e593dcd2cc2e2f321cf9fb1cec84355c1`; the receipt records this candidate without promoting whole-model acceptance.
 - Browser, offline HTML, screenshots, and runtime report: **NOT_RUN** by this worker.
