@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
-const BASE_SHA = '3caeaaa36008b650e9e2984d21e2fd114940468c';
+const BASE_SHA = 'fb5953be4d12db9c23821825a3e64c3f3d1e1635';
 const MODEL = 'builder-mechanics-lab';
 const RUN_MODE = process.argv[2] || 'both';
 const PRESET_FILTER = process.argv[3] || 'all';
@@ -17,8 +17,9 @@ const SETUPS = [
   { id: 'inelastic-collision', restitution: 0, massRatio: 2 },
   { id: 'ideal-spring-oscillator', springK: 20 }
 ];
-const selected = PRESET_FILTER === 'all' ? SETUPS : SETUPS.filter(x => x.id === PRESET_FILTER);
-if (!['web', 'offline', 'both'].includes(RUN_MODE)) throw new Error('Usage: node scripts/audit-dot-direct-b4-stock-delta.mjs [web|offline|both] [all|elastic-equal-mass|inelastic-collision|ideal-spring-oscillator]');
+const selected = PRESET_FILTER === 'all' ? SETUPS : PRESET_FILTER === 'collision'
+  ? SETUPS.filter(x => x.id !== 'ideal-spring-oscillator') : SETUPS.filter(x => x.id === PRESET_FILTER);
+if (!['web', 'offline', 'both'].includes(RUN_MODE)) throw new Error('Usage: node scripts/audit-dot-direct-b4-stock-delta.mjs [web|offline|both] [collision|all|elastic-equal-mass|inelastic-collision|ideal-spring-oscillator]');
 if (!selected.length) throw new Error('Refusing out-of-scope B4 preset: ' + PRESET_FILTER);
 const HOSTS = RUN_MODE === 'both' ? ['web', 'offline'] : [RUN_MODE];
 const ROOT = process.cwd();
@@ -42,6 +43,7 @@ const report = {
       'The native simulation clock is used at 0.25x. Each paused sample records the actual timestamp and follow-up drift.',
       'file:// means disconnected standalone export; it is not physical-device/touch acceptance.'
     ],
+    standaloneViewportNote: 'At R136 the offline SingleFileApp exposes b4Rendered but not b4Viewport. Collision input geometry is derived only from actual canvas CSS dimensions plus the exact source-authored B4 collision camera (scale .58, offsetRatioX .05, offsetRatioY 0); the standalone host does not expose a live viewport dataset. No shared product telemetry is changed.',
     acceptanceLimit: 'Scoped model-input and physics receipt only. Full B4 acceptance, all A–G gates, hardware and strict ledger remain NOT_RUN.'
   },
   retainedEvidence: [
@@ -72,16 +74,30 @@ function persist() {
 }
 async function readState(page, host) {
   const id = canvasId(host);
-  return page.getByTestId(id).evaluate(el => {
+  return page.getByTestId(id).evaluate((el, hostName) => {
     const rect = el.getBoundingClientRect();
+    const frame = JSON.parse(el.dataset.b4Rendered || 'null');
+    let viewport = JSON.parse(el.dataset.b4Viewport || 'null');
+    let viewportSource = viewport ? 'canvas.dataset.b4Viewport' : null;
+    if (!viewport && hostName === 'offline' && frame?.scenario === 'elastic-collision') {
+      // SingleFileApp updates its private viewportRef from stageBox dimensions;
+      // the public CSS canvas size is the actual width/height used there.
+      // The named collision preset has the source-authored B4 defaultView:
+      // scale .58, offsetRatioX .05, offsetRatioY 0. Resolve these exact
+      // constants using the shared SDK's documented ratio convention.
+      const width = Math.max(1, Math.floor(el.clientWidth || rect.width));
+      const height = Math.max(1, Math.floor(el.clientHeight || rect.height));
+      viewport = { width, height, scale: 0.58, offsetX: width * 0.05, offsetY: 0 };
+      viewportSource = 'R136 source-derived collision camera: CSS canvas dimensions + B4 defaultView scale=.58, offsetRatioX=.05, offsetRatioY=0; no live standalone viewport telemetry';
+    }
     return {
-      frame: JSON.parse(el.dataset.b4Rendered || 'null'),
-      viewport: JSON.parse(el.dataset.b4Viewport || 'null'),
+      frame, viewport, viewportSource,
       rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+      cssCanvas: { width: el.clientWidth, height: el.clientHeight },
       backing: { width: el.width, height: el.height },
       cursor: getComputedStyle(el).cursor
     };
-  });
+  }, host);
 }
 async function readParam(page, host, key) {
   const input = page.getByTestId(paramId(host, key));
@@ -359,7 +375,9 @@ async function runCase(browser, site, host, setup, fixture) {
     } else {
       row.contactTime = (0.6 - (-1.8) - 0.25 - 0.25) / 2.6;
       await runCollision(page, host, setup, row, 'stockPhysics');
-      await page.getByRole('button', { name: '复位', exact: true }).click();
+      row.resetControl = host === 'web' ? 'data-testid=btn-reset (visible web button label: 重置)' : 'offline button accessible name: 复位';
+      if (host === 'web') await page.getByTestId('btn-reset').click();
+      else await page.getByRole('button', { name: '复位', exact: true }).click();
       await page.waitForFunction(id => {
         const f = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.b4Rendered || 'null');
         return f && f.t === 0 && f.scenario === 'elastic-collision';

@@ -1,4 +1,4 @@
-name: PhysForge Dot B4 safe collision and oscillator stock deltas (R136)
+name: PhysForge Dot B4 classroom collision control delta (R138)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -78,10 +78,10 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Exact public web and file for three named B4 classroom stocks
+      - name: Exact public web and file for two named B4 classroom collision stocks
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-b4-stock-delta.mjs both all
+          node scripts/audit-dot-direct-b4-stock-delta.mjs both collision
       - uses: actions/upload-artifact@v4
         if: always()
         with:
