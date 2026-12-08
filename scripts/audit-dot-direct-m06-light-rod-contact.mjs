@@ -357,6 +357,6 @@ try{
   if(browser)await browser.close();
   if(site)await new Promise(resolve=>site.server.close(resolve));
 }
-console.log(JSON.stringify({status:report.status,target,source,productUnderTest:PRODUCT,
+console.log(JSON.stringify({status:report.status,target,source:SOURCE,productUnderTest:PRODUCT,
   steps:report.stepRows.length,upperArc:report.rows?.[0]?.upper?.actual||null,
   screenshots:report.screenshots.map(x=>({file:x.file,sha256:x.sha256})),error:report.error||null}));
