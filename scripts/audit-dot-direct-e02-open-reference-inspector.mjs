@@ -188,18 +188,21 @@ async function edit(page,host,e){
  for(let i=0;i<e.n;i++){
   await f.loc.press(e.keyName);
   const expected=e.before+(e.after-e.before)*(i+1)/e.n;
-  await page.waitForFunction(({id,value})=>{const x=document.querySelector('[data-testid="'+id+'"]');return x&&Number(x.value)===value;},
+  await page.waitForFunction(({id,value})=>{const x=document.querySelector('[data-testid="'+id+'"]');return x&&Math.abs(Number(x.value)-value)<=1e-10;},
    {id:f.id,value:expected},{timeout:8000});
  }
  const value=Number(await page.getByTestId(f.id).inputValue());
  must(value===e.after,'Native keyboard edit did not land on the exact schema step',{host,key:e.key,value,expected:e.after});
  const events=await page.evaluate(()=>window.__e02RefEvents||[]),own=events.filter(x=>x.testId===f.id);
  const keys=own.filter(x=>x.type==='keydown'&&x.key===e.keyName&&x.trusted);
- const inputs=own.filter(x=>x.type==='input'&&x.trusted&&Number(x.value)===e.after);
- must(keys.length>=e.n&&inputs.length>=e.n,'Trusted native keyboard/input evidence incomplete',{host,key:e.key,keys:keys.length,inputs:inputs.length,events:own});
+ const inputs=own.filter(x=>x.type==='input'&&x.trusted);
+ const expectedSequence=Array.from({length:e.n},(_,i)=>e.before+(e.after-e.before)*(i+1)/e.n);
+ const actualSequence=inputs.map(x=>Number(x.value));
+ must(keys.length===e.n&&actualSequence.length===e.n&&expectedSequence.every((v,i)=>Math.abs(v-actualSequence[i])<=1e-10),
+  'Trusted native key/input sequence does not match each authored range step',{host,key:e.key,keys:keys.length,expectedSequence,actualSequence,events:own});
  return {key:e.key,label:e.label,role:e.role||'historical baseline only',before:f.value,after:value,
   caption:f.caption,semanticLabelCount:f.labelCount,attrs:f.attrs,keyPress:e.keyName,presses:e.n,
-  trustedKeydowns:keys.length,trustedInputEvents:inputs.length,events:own};
+  trustedKeydowns:keys.length,trustedInputEvents:inputs.length,expectedSequence,actualSequence,events:own};
 }
 async function closedOnly(page,host){
  await preset(page,host,CLOSED,{switchMode:'closed-const-u',groundMode:'bottom',sourceVoltageU0:200,distanceMm:16,
