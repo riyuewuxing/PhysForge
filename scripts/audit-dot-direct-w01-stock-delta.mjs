@@ -11,7 +11,7 @@ if (!['web', 'offline', 'both'].includes(runMode)) {
   throw new Error('Usage: node scripts/audit-dot-direct-w01-stock-delta.mjs [web|offline|both] [preset-id]');
 }
 const MODEL = 'wave-vibration-coupling';
-const BASE_SHA = 'fe81d89ae721e57f5547e4c9c1c35bf745d4dbab';
+const BASE_SHA = '4f15d22aeecd2fd4d78889f70a6c4afc181621d3';
 const OUT = process.env.PF_W01_STOCK_AUDIT_OUT || 'artifacts/dot-direct-w01-stock-delta';
 const VIEWPORT = { width: 1440, height: 900 };
 const CANVAS = offline => offline ? 'sf-canvas' : 'simulation-canvas';
