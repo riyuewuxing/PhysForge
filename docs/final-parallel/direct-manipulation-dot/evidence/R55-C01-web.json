@@ -1,0 +1,814 @@
+{
+  "source": "e98ebd174e45833ff3a40cfb3a43f03dbfa01cbf",
+  "model": "comp-rigid-rolling-slip",
+  "preset": "solid-sphere-slip-to-roll",
+  "mode": "web-browser-mouse-and-touch",
+  "reused": [
+    "R19: baseline sphere friction/transition evidence; deliberately not repeated",
+    "R36: backspin and incline-race dynamics; deliberately not repeated",
+    "R41 / 4e11351b540bdf84cf8c37d8563ce6c304f10181: standalone background pan, cursor-wheel zoom, two-contact camera pinch, and camera reset; reused without replay"
+  ],
+  "rows": [
+    {
+      "mode": "web-browser-mouse-and-touch",
+      "status": "PASS_SCOPED",
+      "viewport": "1440x900 + 1024x768",
+      "initial": {
+        "initial": {
+          "v0": 7,
+          "omega0": 0,
+          "radius": 0.12,
+          "mass": 2,
+          "shape": "solid-sphere",
+          "muK": 0.25
+        },
+        "shapeOptions": [
+          "solid-sphere",
+          "solid-cylinder",
+          "hollow-sphere",
+          "thin-ring"
+        ],
+        "massContract": {
+          "min": "0.5",
+          "max": "10",
+          "step": "0.5",
+          "type": "number"
+        },
+        "frictionContract": {
+          "min": "0",
+          "max": "0.8",
+          "step": "0.05",
+          "type": "number"
+        },
+        "initialMechanics": {
+          "t": 0,
+          "x": 0,
+          "v": 7,
+          "omegaR": 0,
+          "slipSpeed": 7,
+          "currentEnergyJ": 49,
+          "translationalEnergyJ": 49,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -4.9,
+          "accelerationMps2": -2.45,
+          "angularMomentumContact": 1.68,
+          "requiredStaticMu": 0
+        }
+      },
+      "inputs": {
+        "geometry": [
+          {
+            "key": "radiusM",
+            "start": {
+              "x": 605.1875,
+              "y": 360.17409916201115
+            },
+            "target": {
+              "x": 605.1875,
+              "y": 357.0909776536313
+            },
+            "expected": 0.14,
+            "parameter": 0.14,
+            "rendered": 0.14,
+            "t": 0
+          },
+          {
+            "key": "v0Mps",
+            "start": {
+              "x": 637.5602758379888,
+              "y": 219.89207053072624
+            },
+            "target": {
+              "x": 591.3134532122905,
+              "y": 219.89207053072624
+            },
+            "expected": -3,
+            "parameter": -3,
+            "rendered": -3,
+            "t": 0
+          },
+          {
+            "key": "v0Mps",
+            "start": {
+              "x": 591.3134532122905,
+              "y": 219.89207053072624
+            },
+            "target": {
+              "x": 644.4972992318436,
+              "y": 219.89207053072624
+            },
+            "expected": 8.5,
+            "parameter": 8.5,
+            "rendered": 8.5,
+            "t": 0
+          },
+          {
+            "key": "omega0Radps",
+            "start": {
+              "x": 605.1875,
+              "y": 270.7635754189944
+            },
+            "target": {
+              "x": 618.1366103351955,
+              "y": 270.7635754189944
+            },
+            "expected": -20,
+            "parameter": -20,
+            "rendered": -20,
+            "t": 0
+          },
+          {
+            "key": "omega0Radps",
+            "start": {
+              "x": 618.1366103351955,
+              "y": 270.7635754189944
+            },
+            "target": {
+              "x": 572.8147241620111,
+              "y": 270.7635754189944
+            },
+            "expected": 50,
+            "parameter": 50,
+            "rendered": 50,
+            "t": 0
+          }
+        ],
+        "scalar": {
+          "shape": [
+            "thin-ring",
+            "solid-cylinder"
+          ],
+          "massOffGrid": {
+            "valid": false,
+            "stepMismatch": true,
+            "min": "0.5",
+            "max": "10",
+            "step": "0.5"
+          },
+          "massUndoRedo": "tested"
+        }
+      },
+      "cancel": {
+        "status": "PASS_SCOPED",
+        "pointerId": 2,
+        "captured": true,
+        "valueAtCancel": 5,
+        "lifecycle": [
+          {
+            "type": "pointercancel",
+            "pointerId": 2,
+            "pointerType": "touch",
+            "time": 5269.399999999994
+          },
+          {
+            "type": "lostpointercapture",
+            "pointerId": 2,
+            "pointerType": "touch",
+            "time": 5271.199999999997
+          }
+        ]
+      },
+      "layer": {
+        "status": "PASS_SCOPED",
+        "layerLabel": "刚体滚轮与角线速度对照",
+        "visibleHandleCount": 3,
+        "hiddenHandleCount": 0,
+        "restoredHandleCount": 3
+      },
+      "viewport1024": {
+        "compactEvidence": {
+          "label": "1024x768 web",
+          "viewport": {
+            "x": 53,
+            "y": 63,
+            "width": 972,
+            "height": 706
+          },
+          "logical": {
+            "width": 972,
+            "height": 706,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 52.326145251396724,
+            "right": 702.6738547486033,
+            "top": 24.710000000000036,
+            "bottom": 535.29
+          }
+        },
+        "directAnchor": {
+          "x": 488.125,
+          "y": 315.15625,
+          "width": 64.015625,
+          "height": 30
+        },
+        "directInput": {
+          "x": 497.125,
+          "y": 376.15625,
+          "width": 157.984375,
+          "height": 22
+        },
+        "backgroundPan": {
+          "label": "web-background-mouse-pan-1024x768",
+          "blankTargets": [
+            {
+              "x": 937.52,
+              "y": 684.28,
+              "start": "DIV",
+              "end": "DIV",
+              "clear": false
+            },
+            {
+              "x": 402.91999999999996,
+              "y": 571.3199999999999,
+              "start": "simulation-canvas",
+              "end": "simulation-canvas",
+              "clear": true
+            },
+            {
+              "x": 315.44,
+              "y": 521.9000000000001,
+              "start": "simulation-canvas",
+              "end": "simulation-canvas",
+              "clear": true
+            },
+            {
+              "x": 539,
+              "y": 571.3199999999999,
+              "start": "simulation-canvas",
+              "end": "simulation-canvas",
+              "clear": true
+            },
+            {
+              "x": 704.24,
+              "y": 514.84,
+              "start": "simulation-canvas",
+              "end": "simulation-canvas",
+              "clear": true
+            },
+            {
+              "x": 286.28,
+              "y": 253.62,
+              "start": "simulation-canvas",
+              "end": "simulation-canvas",
+              "clear": true
+            },
+            {
+              "x": 616.76,
+              "y": 260.68,
+              "start": "simulation-canvas",
+              "end": "simulation-canvas",
+              "clear": true
+            }
+          ],
+          "chosen": {
+            "x": 402.91999999999996,
+            "y": 571.3199999999999,
+            "start": "simulation-canvas",
+            "end": "simulation-canvas",
+            "clear": true
+          },
+          "before": {
+            "offsetX": -59.900000000000034,
+            "offsetY": -68.72139664804469
+          },
+          "after": {
+            "offsetX": -87.90000000000003,
+            "offsetY": -88.72139664804469
+          }
+        },
+        "wheelZoom": {
+          "before": 0.8417145404381703,
+          "after": 0.9427202852907508,
+          "badgeBefore": "100%",
+          "badgeAfter": "100%"
+        },
+        "touchPinch": {
+          "label": "web-native-two-contact-pinch-1024x768",
+          "pointerDowns": [
+            {
+              "pointerId": 3,
+              "pointerType": "touch",
+              "target": "simulation-canvas",
+              "time": 6953.899999999994
+            },
+            {
+              "pointerId": 4,
+              "pointerType": "touch",
+              "target": "simulation-canvas",
+              "time": 6959.899999999994
+            }
+          ],
+          "before": {
+            "scale": 0.8417145404381703,
+            "offsetX": -59.900000000000034,
+            "offsetY": -68.72139664804469
+          },
+          "after": {
+            "scale": 1.441191516351744,
+            "offsetX": -289.47358490519156,
+            "offsetY": 33.18052634852853
+          }
+        },
+        "fullscreen": {
+          "label": "1024x768 fullscreen presentation",
+          "viewport": {
+            "x": 1,
+            "y": 1,
+            "width": 1024,
+            "height": 768
+          },
+          "logical": {
+            "width": 1024,
+            "height": 768,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 44.44325768156426,
+            "right": 790.5254923184357,
+            "top": 85.38,
+            "bottom": 671.12
+          }
+        },
+        "overlays": {
+          "scene": {
+            "left": 45.44325768156426,
+            "top": 86.38,
+            "right": 791.5254923184357,
+            "bottom": 672.12
+          },
+          "title": {
+            "left": 67.984375,
+            "top": 20,
+            "right": 313.578125,
+            "bottom": 59.5
+          },
+          "formula": {
+            "left": 835.96875,
+            "top": 16,
+            "right": 1008,
+            "bottom": 515.1875
+          },
+          "controls": {
+            "left": 325.984375,
+            "top": 699,
+            "right": 698.015625,
+            "bottom": 755
+          },
+          "canvas": {
+            "left": 1,
+            "top": 1,
+            "right": 1025,
+            "bottom": 769
+          }
+        }
+      },
+      "full1440": {
+        "evidence": {
+          "label": "1440x900 web",
+          "viewport": {
+            "x": 74.125,
+            "y": 88.1875,
+            "width": 1366,
+            "height": 812
+          },
+          "logical": {
+            "width": 1366,
+            "height": 812,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 179.58664804469277,
+            "right": 882.5383519553072,
+            "top": 28.41999999999996,
+            "bottom": 580.2987499999999
+          }
+        },
+        "fullscreen": {
+          "label": "1440x900 fullscreen",
+          "viewport": {
+            "x": 1,
+            "y": 1,
+            "width": 1440,
+            "height": 900
+          },
+          "logical": {
+            "width": 1440,
+            "height": 900,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 164.19526885474863,
+            "right": 1010.3984811452514,
+            "top": 112.5625,
+            "bottom": 776.90625
+          }
+        },
+        "scene": {
+          "left": 165.19526885474863,
+          "top": 113.5625,
+          "right": 1011.3984811452514,
+          "bottom": 777.90625
+        },
+        "title": {
+          "x": 95.609375,
+          "y": 28.125,
+          "width": 345.140625,
+          "height": 53.9375
+        },
+        "formula": {
+          "x": 1175.59375,
+          "y": 22.5,
+          "width": 241.90625,
+          "height": 585
+        }
+      },
+      "revolution": {
+        "geometry": [
+          {
+            "key": "v0Mps",
+            "start": {
+              "x": 637.5602758379888,
+              "y": 219.89207053072624
+            },
+            "target": {
+              "x": 632.935593575419,
+              "y": 219.89207053072624
+            },
+            "expected": 6,
+            "parameter": 6,
+            "rendered": 6,
+            "t": 0
+          },
+          {
+            "key": "omega0Radps",
+            "start": {
+              "x": 605.1875,
+              "y": 270.7635754189944
+            },
+            "target": {
+              "x": 577.439406424581,
+              "y": 270.7635754189944
+            },
+            "expected": 50,
+            "parameter": 50,
+            "rendered": 50,
+            "t": 0
+          }
+        ],
+        "t": 0.2000000000000002,
+        "thetaRad": 10.000000000000002,
+        "turns": 1.5915494309189537,
+        "omegaRadPerS": 50,
+        "viewAngleRad": -10.000000000000002,
+        "rollingMode": "pure-rolling",
+        "physics": {
+          "t": 0.2000000000000002,
+          "x": 1.1999999999999997,
+          "v": 6,
+          "omegaR": 6,
+          "slipSpeed": 0,
+          "currentEnergyJ": 50.4,
+          "translationalEnergyJ": 36,
+          "rotationalEnergyJ": 14.399999999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": 0,
+          "accelerationMps2": 0,
+          "angularMomentumContact": 2.016,
+          "requiredStaticMu": 0
+        },
+        "initialSpoke": {
+          "start": {
+            "x": 531.0625,
+            "y": 290.4853282122905
+          },
+          "tip": {
+            "x": 549.5612290502793,
+            "y": 290.4853282122905
+          },
+          "line": {
+            "from": {
+              "x": 531.0625,
+              "y": 290.4853282122905
+            },
+            "to": {
+              "x": 549.5612290502793,
+              "y": 290.4853282122905
+            },
+            "stroke": "#fb7185",
+            "width": 1.899999976158142,
+            "time": 967.3999999999942
+          },
+          "expectedAngle": 0,
+          "theta": 0
+        },
+        "finalSpoke": {
+          "start": {
+            "x": 692.9263791899441,
+            "y": 290.4853282122905
+          },
+          "tip": {
+            "x": 677.4046223197553,
+            "y": 280.42162908431607
+          },
+          "line": {
+            "from": {
+              "x": 692.9263791899441,
+              "y": 290.4853282122905
+            },
+            "to": {
+              "x": 677.4046223197553,
+              "y": 280.42162908431607
+            },
+            "stroke": "#4ade80",
+            "width": 1.899999976158142,
+            "time": 9685.800000000003
+          },
+          "expectedAngle": -10.000000000000002,
+          "theta": 10.000000000000002
+        },
+        "lateFrameGeometryEdit": "blocked"
+      },
+      "reset": {
+        "status": "PASS_SCOPED",
+        "beforeT": 0.2000000000000002,
+        "afterT": 0,
+        "preservedParams": {
+          "v0Mps": 6,
+          "omega0Radps": 50,
+          "radiusM": 0.12,
+          "massKg": 2,
+          "shape": "solid-sphere"
+        }
+      }
+    }
+  ],
+  "holds": [],
+  "errors": [],
+  "images": [
+    {
+      "file": "1440-first-preset-initial.png",
+      "sha256": "4f216ca5aafb93422e40eab6727a00000035222b7b2dc88014c28b09b66dcf0e",
+      "bytes": 440360
+    },
+    {
+      "file": "1440-first-preset-controls-restored.png",
+      "sha256": "e7bfb9b7976c9f1ca6756c46b6942a93abc2beb126cb5de4bab5332f1f233d85",
+      "bytes": 441282
+    },
+    {
+      "file": "1024-fullscreen-layout.png",
+      "sha256": "17557e303d0407e30f685e0dfaebf2cd3d48333c28a0f24275088e6144c024ea",
+      "bytes": 277623
+    },
+    {
+      "file": "1440-fullscreen-layout.png",
+      "sha256": "4dec53d06d1c7d2b578ecdd97be67cc0546cba4966cc79bb360f10f286312f11",
+      "bytes": 400149
+    },
+    {
+      "file": "360-degree-rendered-spoke.png",
+      "sha256": "0a4fa828b0f070cf5eaa4cad948052d13867a5bc82c11cb16b5d8a2508dd6e64",
+      "bytes": 437541
+    }
+  ],
+  "gestures": [
+    {
+      "label": "geometry-radiusM",
+      "pointerType": "mouse",
+      "start": {
+        "x": 605.1875,
+        "y": 360.17409916201115
+      },
+      "end": {
+        "x": 605.1875,
+        "y": 357.0909776536313
+      }
+    },
+    {
+      "label": "geometry-v0Mps",
+      "pointerType": "mouse",
+      "start": {
+        "x": 637.5602758379888,
+        "y": 219.89207053072624
+      },
+      "end": {
+        "x": 591.3134532122905,
+        "y": 219.89207053072624
+      }
+    },
+    {
+      "label": "geometry-v0Mps",
+      "pointerType": "mouse",
+      "start": {
+        "x": 591.3134532122905,
+        "y": 219.89207053072624
+      },
+      "end": {
+        "x": 644.4972992318436,
+        "y": 219.89207053072624
+      }
+    },
+    {
+      "label": "geometry-omega0Radps",
+      "pointerType": "mouse",
+      "start": {
+        "x": 605.1875,
+        "y": 270.7635754189944
+      },
+      "end": {
+        "x": 618.1366103351955,
+        "y": 270.7635754189944
+      }
+    },
+    {
+      "label": "geometry-omega0Radps",
+      "pointerType": "mouse",
+      "start": {
+        "x": 618.1366103351955,
+        "y": 270.7635754189944
+      },
+      "end": {
+        "x": 572.8147241620111,
+        "y": 270.7635754189944
+      }
+    },
+    {
+      "label": "captured-direct-handle-touch-cancel",
+      "pointerType": "touch",
+      "pointerId": 2,
+      "captured": true,
+      "lifecycle": [
+        {
+          "type": "pointercancel",
+          "pointerId": 2,
+          "pointerType": "touch",
+          "time": 5269.399999999994
+        },
+        {
+          "type": "lostpointercapture",
+          "pointerId": 2,
+          "pointerType": "touch",
+          "time": 5271.199999999997
+        }
+      ],
+      "pointerCancelObserved": true,
+      "lostPointerCaptureObserved": true
+    },
+    {
+      "label": "hidden-layer-cannot-edit-geometry",
+      "pointerType": "mouse",
+      "start": {
+        "x": 637.5602758379888,
+        "y": 219.89207053072624
+      },
+      "end": {
+        "x": 661.5602758379888,
+        "y": 219.89207053072624
+      }
+    },
+    {
+      "label": "hide-show-required-main-layer",
+      "layerLabel": "刚体滚轮与角线速度对照",
+      "visibleHandleCount": 3,
+      "hiddenHandleCount": 0,
+      "restoredHandleCount": 3
+    },
+    {
+      "label": "web-background-mouse-pan-1024x768",
+      "blankTargets": [
+        {
+          "x": 937.52,
+          "y": 684.28,
+          "start": "DIV",
+          "end": "DIV",
+          "clear": false
+        },
+        {
+          "x": 402.91999999999996,
+          "y": 571.3199999999999,
+          "start": "simulation-canvas",
+          "end": "simulation-canvas",
+          "clear": true
+        },
+        {
+          "x": 315.44,
+          "y": 521.9000000000001,
+          "start": "simulation-canvas",
+          "end": "simulation-canvas",
+          "clear": true
+        },
+        {
+          "x": 539,
+          "y": 571.3199999999999,
+          "start": "simulation-canvas",
+          "end": "simulation-canvas",
+          "clear": true
+        },
+        {
+          "x": 704.24,
+          "y": 514.84,
+          "start": "simulation-canvas",
+          "end": "simulation-canvas",
+          "clear": true
+        },
+        {
+          "x": 286.28,
+          "y": 253.62,
+          "start": "simulation-canvas",
+          "end": "simulation-canvas",
+          "clear": true
+        },
+        {
+          "x": 616.76,
+          "y": 260.68,
+          "start": "simulation-canvas",
+          "end": "simulation-canvas",
+          "clear": true
+        }
+      ],
+      "chosen": {
+        "x": 402.91999999999996,
+        "y": 571.3199999999999,
+        "start": "simulation-canvas",
+        "end": "simulation-canvas",
+        "clear": true
+      },
+      "before": {
+        "offsetX": -59.900000000000034,
+        "offsetY": -68.72139664804469
+      },
+      "after": {
+        "offsetX": -87.90000000000003,
+        "offsetY": -88.72139664804469
+      }
+    },
+    {
+      "label": "web-native-two-contact-pinch-1024x768",
+      "pointerDowns": [
+        {
+          "pointerId": 3,
+          "pointerType": "touch",
+          "target": "simulation-canvas",
+          "time": 6953.899999999994
+        },
+        {
+          "pointerId": 4,
+          "pointerType": "touch",
+          "target": "simulation-canvas",
+          "time": 6959.899999999994
+        }
+      ],
+      "before": {
+        "scale": 0.8417145404381703,
+        "offsetX": -59.900000000000034,
+        "offsetY": -68.72139664804469
+      },
+      "after": {
+        "scale": 1.441191516351744,
+        "offsetX": -289.47358490519156,
+        "offsetY": 33.18052634852853
+      }
+    },
+    {
+      "label": "geometry-v0Mps",
+      "pointerType": "mouse",
+      "start": {
+        "x": 637.5602758379888,
+        "y": 219.89207053072624
+      },
+      "end": {
+        "x": 632.935593575419,
+        "y": 219.89207053072624
+      }
+    },
+    {
+      "label": "geometry-omega0Radps",
+      "pointerType": "mouse",
+      "start": {
+        "x": 605.1875,
+        "y": 270.7635754189944
+      },
+      "end": {
+        "x": 577.439406424581,
+        "y": 270.7635754189944
+      }
+    },
+    {
+      "label": "late-frame-stale-geometry-is-not-editable",
+      "pointerType": "mouse",
+      "start": {
+        "x": 632.935593575419,
+        "y": 219.89207053072624
+      },
+      "end": {
+        "x": 650.935593575419,
+        "y": 219.89207053072624
+      }
+    }
+  ],
+  "overallStatus": "PASS_SCOPED"
+}

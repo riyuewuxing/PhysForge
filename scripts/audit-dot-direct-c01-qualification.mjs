@@ -731,6 +731,26 @@ async function testLayerContract(setup) {
   report.gestures.push({ label: 'hide-show-required-main-layer', layerLabel: label, visibleHandleCount, hiddenHandleCount, restoredHandleCount });
   return { status: 'PASS_SCOPED', layerLabel: label, visibleHandleCount, hiddenHandleCount, restoredHandleCount };
 }
+async function testPredictionMask(setup) {
+  const {page,canvas}=setup;
+  const frame=await readFrame(page);
+  const point=await handlePoint(page,canvas,frame,'v0Mps');
+  const mask=page.getByRole('button',{name:'POE 遮罩',exact:true});
+  const reopen=page.getByTestId('direct-scalar-slip-properties');
+  assert.equal(await reopen.isVisible(),true,'first verify the eligible scalar anchor');
+  await (offline?mask.tap():mask.click());
+  await reopen.waitFor({state:'hidden'});
+  const overlay=offline?page.getByRole('button',{name:/POE 预测阶段/}):page.getByTestId('poe-mask-overlay');
+  await overlay.waitFor({state:'visible'});
+  const target=await page.evaluate(({x,y})=>{const el=document.elementFromPoint(x,y);return {testId:el?.getAttribute('data-testid')??null,role:el?.getAttribute('role')??null,tag:el?.tagName??null};},point);
+  assert.notEqual(target.testId,canvasId,'prediction overlay must intercept the old editable handle');
+  close(await readParameter(page,'v0Mps'),frame.rolling.v0,1e-8,'prediction mask leaves input unchanged');
+  await screenshot(page,'1440-prediction-mask');
+  await (offline?mask.tap():mask.click());
+  await reopen.waitFor({state:'visible'});
+  await waitFrame(page,f=>Math.abs(f.rolling.v0-frame.rolling.v0)<1e-8&&f.rolling.t===frame.rolling.t,'observation restores the same physical state');
+  return {status:'PASS_SCOPED',maskedTarget:target,physicalTimeS:frame.rolling.t};
+}
 async function viewportAndBounds(page, canvas, label) {
   const frame = await readFrame(page);
   const r = frame.rolling;
@@ -919,6 +939,60 @@ async function testCompactWebNavigation(setup) {
     overlays
   };
 }
+async function testCompactFileGestures(setup) {
+  const { page,canvas,context }=setup;
+  await page.setViewportSize({width:1024,height:768});
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const evidence=await viewportAndBounds(page,canvas,'1024x768 file');
+  const box=await canvas.boundingBox();
+  const zoomAt={x:box.x+box.width*.76,y:box.y+box.height*.19};
+  await assertCanvasTarget(page,zoomAt);
+  const initial=await readFrame(page);
+  await page.mouse.move(zoomAt.x,zoomAt.y);
+  assert.notEqual(await canvas.evaluate(e=>getComputedStyle(e).cursor),'pointer','background is not a model handle');
+  await page.mouse.down();
+  await page.mouse.move(zoomAt.x+26,zoomAt.y+16,{steps:6});
+  await page.mouse.up();
+  const pan=await waitFrame(page,f=>Math.abs(f.mechanics.offsetX-initial.mechanics.offsetX)>20,'file compact background pan');
+  close(pan.mechanics.offsetX-initial.mechanics.offsetX,26,1,'actual compact pan x');
+  close(pan.mechanics.offsetY-initial.mechanics.offsetY,16,1,'actual compact pan y');
+  await page.mouse.move(zoomAt.x,zoomAt.y);
+  await page.mouse.wheel(0,-160);
+  const wheel=await waitFrame(page,f=>f.mechanics.scale>pan.mechanics.scale*1.10,'file compact pointer wheel');
+  const getWorld=f=>{
+    const v=f.mechanics, ppm=.24*Math.min(v.width,v.height)*v.scale;
+    return [(zoomAt.x-box.x-.45*v.width-v.offsetX)/ppm,(.5*v.height+v.offsetY-(zoomAt.y-box.y))/ppm];
+  };
+  const beforeWorld=getWorld(pan),afterWorld=getWorld(wheel);
+  close(afterWorld[0],beforeWorld[0],.01,'cursor-locked horizontal physical coordinate');
+  close(afterWorld[1],beforeWorld[1],.01,'cursor-locked vertical physical coordinate');
+  const center={x:box.x+.77*box.width,y:box.y+.24*box.height};
+  const pair=d=>[{x:center.x-d,y:center.y,id:74},{x:center.x+d,y:center.y,id:75}];
+  for(const point of pair(26))await assertCanvasTarget(page,point);
+  const cd=await context.newCDPSession(page);
+  const index=await page.evaluate(()=>window.__pfAuditPointers.length);
+  try{
+    await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:pair(26)});
+    for(let k=1;k<=8;k++) {
+      await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:pair(26+2*k)});
+      await page.waitForTimeout(18);
+    }
+    await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }finally{await cd.detach();}
+  const pinch=await waitFrame(page,f=>f.mechanics.scale>wheel.mechanics.scale*1.28,'file compact native two-contact pinch');
+  const started=await page.evaluate(({index,id})=>window.__pfAuditPointers.slice(index).filter(x=>x.pointerType==='touch'&&x.target===id),{index,id:canvasId});
+  assert.equal(new Set(started.map(x=>x.pointerId)).size,2,'two actual native browser touch PointerEvents');
+  close(pinch.mechanics.scale/wheel.mechanics.scale,42/26,.045,'pinch distance ratio');
+  assert.deepEqual(pinch.mechanics.physics,initial.mechanics.physics,'camera gestures leave time and all physical observables unchanged');
+  await screenshot(page,'1024-file-native-pan-wheel-pinch');
+  await page.mouse.dblclick(zoomAt.x,zoomAt.y);
+  const reset=await waitFrame(page,f=>Math.abs(f.mechanics.scale-initial.mechanics.scale)<1e-7,'file compact native camera reset');
+  close(reset.mechanics.offsetX,initial.mechanics.offsetX,1e-6,'file camera x reset');
+  close(reset.mechanics.offsetY,initial.mechanics.offsetY,1e-6,'file camera y reset');
+  assert.deepEqual(reset.mechanics.physics,initial.mechanics.physics);
+  return {evidence,panDelta:[pan.mechanics.offsetX-initial.mechanics.offsetX,pan.mechanics.offsetY-initial.mechanics.offsetY],
+    wheelRatio:wheel.mechanics.scale/pan.mechanics.scale,pinchRatio:pinch.mechanics.scale/wheel.mechanics.scale,touch:started,physicsUnchanged:true};
+}
 async function testResetSemantics(setup) {
   const { page } = setup;
   const before = await readFrame(page);
@@ -1002,6 +1076,7 @@ async function run() {
         'standalone preset reload after canceled pointer');
     }
     const layer = await testLayerContract(setup);
+    const predictionMask = await testPredictionMask(setup);
     const initialAfterLayer = await readFrame(setup.page);
     assert.equal(initialAfterLayer.rolling.scenario, 'flat-bowling-slip');
 
@@ -1018,6 +1093,7 @@ async function run() {
         inputs,
         cancel,
         layer,
+        predictionMask,
         viewport1024,
         full1440,
         revolution,
@@ -1027,19 +1103,18 @@ async function run() {
       const viewport = await testFullscreen1440AndFit(setup);
       const revolution = await runOneRevolution(setup);
       const reset = await testResetSemantics(setup);
-      await setup.page.setViewportSize({width:1024,height:768});
-      const compact=await viewportAndBounds(setup.page,setup.canvas,'1024x768 file after physics reset');
-      await screenshot(setup.page,'1024-file-after-reset');
-      report.holds.push({item:'standalone compact gesture parity',reason:'R41 captured actual camera gestures at its original viewport; this run measures compact bounds but does not claim all compact gestures.'});
+      const compact=await testCompactFileGestures(setup);
+      await screenshot(setup.page,'1024-file-after-camera-reset');
       report.rows.push({
         mode,
-        status: 'HOLD_WITH_SCOPED_PASSES',
+        status: report.holds.length ? 'HOLD_WITH_SCOPED_PASSES' : 'PASS_SCOPED',
         viewport: '1440x900 + 1024x768 standalone',
         compact,
         initial,
         inputs,
         cancel,
         layer,
+        predictionMask,
         viewport,
         revolution,
         reset

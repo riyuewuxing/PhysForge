@@ -1,0 +1,537 @@
+{
+  "source": "e98ebd174e45833ff3a40cfb3a43f03dbfa01cbf",
+  "model": "comp-rigid-rolling-slip",
+  "preset": "solid-sphere-slip-to-roll",
+  "mode": "standalone-file-touch",
+  "reused": [
+    "R19: baseline sphere friction/transition evidence; deliberately not repeated",
+    "R36: backspin and incline-race dynamics; deliberately not repeated",
+    "R41 / 4e11351b540bdf84cf8c37d8563ce6c304f10181: standalone background pan, cursor-wheel zoom, two-contact camera pinch, and camera reset; reused without replay"
+  ],
+  "rows": [
+    {
+      "mode": "standalone-file-touch",
+      "status": "HOLD_WITH_SCOPED_PASSES",
+      "viewport": {
+        "evidence": {
+          "label": "1440x900 file",
+          "viewport": {
+            "x": 11,
+            "y": 72,
+            "width": 1100,
+            "height": 583
+          },
+          "logical": {
+            "width": 1100,
+            "height": 583,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 106.59999999999997,
+            "right": 693.4000000000001,
+            "top": 51.464736842105225,
+            "bottom": 512.1542105263159
+          }
+        },
+        "bigScreen": {
+          "label": "1440x900 file increased display mode",
+          "viewport": {
+            "x": 11,
+            "y": 72,
+            "width": 1100,
+            "height": 583
+          },
+          "logical": {
+            "width": 1100,
+            "height": 583,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 106.59999999999997,
+            "right": 693.4000000000001,
+            "top": 51.464736842105225,
+            "bottom": 512.1542105263159
+          }
+        },
+        "scope": "native offline display mode; not browser/physical-device fullscreen"
+      },
+      "compact": {
+        "label": "1024x768 file after physics reset",
+        "viewport": {
+          "x": 11,
+          "y": 124,
+          "width": 684,
+          "height": 399
+        },
+        "logical": {
+          "width": 684,
+          "height": 399,
+          "dpr": 1
+        },
+        "viewBounds": {
+          "left": 159.00000000000003,
+          "right": 525,
+          "top": 49.43105263157895,
+          "bottom": 336.7731578947368
+        }
+      },
+      "initial": {
+        "initial": {
+          "v0": 7,
+          "omega0": 0,
+          "radius": 0.12,
+          "mass": 2,
+          "shape": "solid-sphere",
+          "muK": 0.25
+        },
+        "shapeOptions": [
+          "solid-sphere",
+          "solid-cylinder",
+          "hollow-sphere",
+          "thin-ring"
+        ],
+        "massContract": {
+          "min": "0.5",
+          "max": "10",
+          "step": "0.5",
+          "type": "number"
+        },
+        "frictionContract": {
+          "min": "0",
+          "max": "0.8",
+          "step": "0.05",
+          "type": "number"
+        },
+        "initialMechanics": {
+          "t": 0,
+          "x": 0,
+          "v": 7,
+          "omegaR": 0,
+          "slipSpeed": 7,
+          "currentEnergyJ": 49,
+          "translationalEnergyJ": 49,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -4.9,
+          "accelerationMps2": -2.45,
+          "angularMomentumContact": 1.68,
+          "requiredStaticMu": 0
+        }
+      },
+      "inputs": {
+        "geometry": [
+          {
+            "key": "radiusM",
+            "start": {
+              "x": 561,
+              "y": 332.58659217877096
+            },
+            "target": {
+              "x": 561,
+              "y": 329.64245810055866
+            },
+            "expected": 0.14,
+            "parameter": 0.14,
+            "rendered": 0.14,
+            "t": 0
+          },
+          {
+            "key": "v0Mps",
+            "start": {
+              "x": 591.913407821229,
+              "y": 198.62849162011176
+            },
+            "target": {
+              "x": 547.7513966480446,
+              "y": 198.62849162011176
+            },
+            "expected": -3,
+            "parameter": -3,
+            "rendered": -3,
+            "t": 0
+          },
+          {
+            "key": "v0Mps",
+            "start": {
+              "x": 547.7513966480446,
+              "y": 198.62849162011176
+            },
+            "target": {
+              "x": 598.5377094972067,
+              "y": 198.62849162011176
+            },
+            "expected": 8.5,
+            "parameter": 8.5,
+            "rendered": 8.5,
+            "t": 0
+          },
+          {
+            "key": "omega0Radps",
+            "start": {
+              "x": 561,
+              "y": 247.20670391061452
+            },
+            "target": {
+              "x": 573.3653631284916,
+              "y": 247.20670391061452
+            },
+            "expected": -20,
+            "parameter": -20,
+            "rendered": -20,
+            "t": 0
+          },
+          {
+            "key": "omega0Radps",
+            "start": {
+              "x": 573.3653631284916,
+              "y": 247.20670391061452
+            },
+            "target": {
+              "x": 530.086592178771,
+              "y": 247.20670391061452
+            },
+            "expected": 50,
+            "parameter": 50,
+            "rendered": 50,
+            "t": 0
+          }
+        ],
+        "scalar": {
+          "shape": [
+            "thin-ring",
+            "solid-cylinder"
+          ],
+          "massOffGrid": {
+            "valid": false,
+            "stepMismatch": true,
+            "min": "0.5",
+            "max": "10",
+            "step": "0.5"
+          },
+          "massUndoRedo": "tested"
+        }
+      },
+      "cancel": {
+        "status": "PASS_SCOPED",
+        "pointerId": 10,
+        "captured": true,
+        "valueAtCancel": 5,
+        "lifecycle": [
+          {
+            "type": "pointercancel",
+            "pointerId": 10,
+            "pointerType": "touch",
+            "time": 5585.199999999997
+          },
+          {
+            "type": "lostpointercapture",
+            "pointerId": 10,
+            "pointerType": "touch",
+            "time": 5586.0999999999985
+          }
+        ]
+      },
+      "layer": {
+        "status": "PASS_SCOPED",
+        "layerLabel": "刚体滚轮与角线速度对照",
+        "visibleHandleCount": 3,
+        "hiddenHandleCount": 0,
+        "restoredHandleCount": 3
+      },
+      "revolution": {
+        "geometry": [
+          {
+            "key": "v0Mps",
+            "start": {
+              "x": 438.0236842105263,
+              "y": 209.68315789473684
+            },
+            "target": {
+              "x": 434.16315789473686,
+              "y": 209.68315789473684
+            },
+            "expected": 6,
+            "parameter": 6,
+            "rendered": 6,
+            "t": 0
+          },
+          {
+            "key": "omega0Radps",
+            "start": {
+              "x": 411,
+              "y": 252.14894736842103
+            },
+            "target": {
+              "x": 387.83684210526314,
+              "y": 252.14894736842103
+            },
+            "expected": 50,
+            "parameter": 50,
+            "rendered": 50,
+            "t": 0
+          }
+        ],
+        "t": 0.2000000000000002,
+        "thetaRad": 10.000000000000002,
+        "turns": 1.5915494309189537,
+        "omegaRadPerS": 50,
+        "viewAngleRad": -10.000000000000002,
+        "rollingMode": "pure-rolling",
+        "physics": {
+          "t": 0.2000000000000002,
+          "x": 1.1999999999999997,
+          "v": 6,
+          "omegaR": 6,
+          "slipSpeed": 0,
+          "currentEnergyJ": 50.4,
+          "translationalEnergyJ": 36,
+          "rotationalEnergyJ": 14.399999999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": 0,
+          "accelerationMps2": 0,
+          "angularMomentumContact": 2.016,
+          "requiredStaticMu": 0
+        },
+        "initialSpoke": {
+          "start": {
+            "x": 400,
+            "y": 270.22789473684213
+          },
+          "tip": {
+            "x": 415.4421052631579,
+            "y": 270.22789473684213
+          },
+          "line": {
+            "from": {
+              "x": 400,
+              "y": 270.22789473684213
+            },
+            "to": {
+              "x": 415.4421052631579,
+              "y": 270.22789473684213
+            },
+            "stroke": "#fb7185",
+            "width": 1.899999976158142,
+            "time": 1223.699999999997
+          },
+          "expectedAngle": 0,
+          "theta": 0
+        },
+        "finalSpoke": {
+          "start": {
+            "x": 535.1184210526317,
+            "y": 270.22789473684213
+          },
+          "tip": {
+            "x": 522.1613901773142,
+            "y": 261.82706347710837
+          },
+          "line": {
+            "from": {
+              "x": 535.1184210526317,
+              "y": 270.22789473684213
+            },
+            "to": {
+              "x": 522.1613901773142,
+              "y": 261.82706347710837
+            },
+            "stroke": "#4ade80",
+            "width": 1.899999976158142,
+            "time": 3034.7999999999956
+          },
+          "expectedAngle": -10.000000000000002,
+          "theta": 10.000000000000002
+        },
+        "lateFrameGeometryEdit": "blocked"
+      },
+      "reset": {
+        "status": "PASS_SCOPED",
+        "beforeT": 0.2000000000000002,
+        "afterT": 0,
+        "preservedParams": {
+          "v0Mps": 6,
+          "omega0Radps": 50,
+          "radiusM": 0.12,
+          "massKg": 2,
+          "shape": "solid-sphere"
+        }
+      }
+    }
+  ],
+  "holds": [
+    {
+      "item": "standalone compact gesture parity",
+      "reason": "R41 captured actual camera gestures at its original viewport; this run measures compact bounds but does not claim all compact gestures."
+    }
+  ],
+  "errors": [],
+  "images": [
+    {
+      "file": "1440-first-preset-initial.png",
+      "sha256": "6f2b804dcf5ec8e66e4f8f50cf1d81bb498858966ed6556b681ce6975d463c67",
+      "bytes": 146195
+    },
+    {
+      "file": "1440-first-preset-controls-restored.png",
+      "sha256": "1601202f4afb0011a9713510b79979755b055246d57876291381abe00684d5c5",
+      "bytes": 146218
+    },
+    {
+      "file": "1440-file-large-display.png",
+      "sha256": "e410c640e7833c2e5d8a7520476703fdd2617443e45827d366d0c6398ff09411",
+      "bytes": 129624
+    },
+    {
+      "file": "360-degree-rendered-spoke.png",
+      "sha256": "de84689ff351478b09776ecb590d0d5527d16143f10391fc06000ec67ca04574",
+      "bytes": 133532
+    },
+    {
+      "file": "1024-file-after-reset.png",
+      "sha256": "7b919e393bf7edf452d2364d5bb04901aa274bc3a0c7d580dfa8850893848073",
+      "bytes": 115830
+    }
+  ],
+  "gestures": [
+    {
+      "label": "geometry-radiusM",
+      "pointerType": "touch",
+      "start": {
+        "x": 561,
+        "y": 332.58659217877096
+      },
+      "end": {
+        "x": 561,
+        "y": 329.64245810055866
+      }
+    },
+    {
+      "label": "geometry-v0Mps",
+      "pointerType": "touch",
+      "start": {
+        "x": 591.913407821229,
+        "y": 198.62849162011176
+      },
+      "end": {
+        "x": 547.7513966480446,
+        "y": 198.62849162011176
+      }
+    },
+    {
+      "label": "geometry-v0Mps",
+      "pointerType": "touch",
+      "start": {
+        "x": 547.7513966480446,
+        "y": 198.62849162011176
+      },
+      "end": {
+        "x": 598.5377094972067,
+        "y": 198.62849162011176
+      }
+    },
+    {
+      "label": "geometry-omega0Radps",
+      "pointerType": "touch",
+      "start": {
+        "x": 561,
+        "y": 247.20670391061452
+      },
+      "end": {
+        "x": 573.3653631284916,
+        "y": 247.20670391061452
+      }
+    },
+    {
+      "label": "geometry-omega0Radps",
+      "pointerType": "touch",
+      "start": {
+        "x": 573.3653631284916,
+        "y": 247.20670391061452
+      },
+      "end": {
+        "x": 530.086592178771,
+        "y": 247.20670391061452
+      }
+    },
+    {
+      "label": "captured-direct-handle-touch-cancel",
+      "pointerType": "touch",
+      "pointerId": 10,
+      "captured": true,
+      "lifecycle": [
+        {
+          "type": "pointercancel",
+          "pointerId": 10,
+          "pointerType": "touch",
+          "time": 5585.199999999997
+        },
+        {
+          "type": "lostpointercapture",
+          "pointerId": 10,
+          "pointerType": "touch",
+          "time": 5586.0999999999985
+        }
+      ],
+      "pointerCancelObserved": true,
+      "lostPointerCaptureObserved": true
+    },
+    {
+      "label": "hidden-layer-cannot-edit-geometry",
+      "pointerType": "touch",
+      "start": {
+        "x": 591.913407821229,
+        "y": 198.62849162011176
+      },
+      "end": {
+        "x": 615.913407821229,
+        "y": 198.62849162011176
+      }
+    },
+    {
+      "label": "hide-show-required-main-layer",
+      "layerLabel": "刚体滚轮与角线速度对照",
+      "visibleHandleCount": 3,
+      "hiddenHandleCount": 0,
+      "restoredHandleCount": 3
+    },
+    {
+      "label": "geometry-v0Mps",
+      "pointerType": "touch",
+      "start": {
+        "x": 438.0236842105263,
+        "y": 209.68315789473684
+      },
+      "end": {
+        "x": 434.16315789473686,
+        "y": 209.68315789473684
+      }
+    },
+    {
+      "label": "geometry-omega0Radps",
+      "pointerType": "touch",
+      "start": {
+        "x": 411,
+        "y": 252.14894736842103
+      },
+      "end": {
+        "x": 387.83684210526314,
+        "y": 252.14894736842103
+      }
+    },
+    {
+      "label": "late-frame-stale-geometry-is-not-editable",
+      "pointerType": "mouse",
+      "start": {
+        "x": 434.16315789473686,
+        "y": 209.68315789473684
+      },
+      "end": {
+        "x": 452.16315789473686,
+        "y": 209.68315789473684
+      }
+    }
+  ],
+  "overallStatus": "HOLD"
+}

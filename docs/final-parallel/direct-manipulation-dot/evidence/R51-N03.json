@@ -1,0 +1,192 @@
+{
+  "source": "8b8c0de591c125a1ecf774c03970617ffea5213d",
+  "createdAt": "2026-12-08T09:03:57.966Z",
+  "scope": "One synthetic classroom half-life ensemble preset only; no material/source use or design",
+  "preset": "half-life-mc-ensemble",
+  "model": "modern-nuclear-recoil-decay",
+  "target": {
+    "nucleiCountN0": 1216,
+    "seed": 20261122,
+    "halfLifeS": 2
+  },
+  "variants": {
+    "web": {
+      "initial": {
+        "mode": "half-life-mc",
+        "outerTime": 0,
+        "t": 0,
+        "nucleiCountN0": 1216,
+        "halfLifeS": 2,
+        "seed": 20261122,
+        "remainingCount": 1216,
+        "remainingFraction": 1,
+        "expectedRemainingCount": 1216
+      },
+      "checkpoint": {
+        "mode": "half-life-mc",
+        "outerTime": 1.9999999999999942,
+        "t": 1.9999999999999942,
+        "nucleiCountN0": 1216,
+        "halfLifeS": 2,
+        "seed": 20261122,
+        "remainingCount": 604,
+        "remainingFraction": 0.4967105263157895,
+        "expectedRemainingCount": 608.0000000000013
+      },
+      "independentSeededSampleCountAtOneHalfLife": 604,
+      "visibleReadouts": {
+        "sampleText": "604.000 个",
+        "meanText": "608.000 个",
+        "dataSampleTimeS": 1.9999999999999942
+      },
+      "initialReadouts": {
+        "sampleText": "1216.000 个",
+        "meanText": "1216.000 个",
+        "dataSampleTimeS": 0
+      },
+      "initialSampleAnchor": {
+        "logicalWorldAnchor": {
+          "x": 0.15,
+          "y": 0.9
+        },
+        "targetPagePx": {
+          "x": 603.5079949355433,
+          "y": 241.61870856353636
+        },
+        "chipPagePx": {
+          "x": 615.5,
+          "y": 226.609375,
+          "width": 90.21875,
+          "height": 30
+        },
+        "distancePx": 57.10138082727025
+      },
+      "timeTraceSamples": 121,
+      "resetRestoredInitialState": true,
+      "status": "PASS_SCOPED"
+    },
+    "file": {
+      "initial": {
+        "mode": "half-life-mc",
+        "outerTime": 0,
+        "t": 0,
+        "nucleiCountN0": 1216,
+        "halfLifeS": 2,
+        "seed": 20261122,
+        "remainingCount": 1216,
+        "remainingFraction": 1,
+        "expectedRemainingCount": 1216
+      },
+      "checkpoint": {
+        "mode": "half-life-mc",
+        "outerTime": 1.9999999999999942,
+        "t": 1.9999999999999942,
+        "nucleiCountN0": 1216,
+        "halfLifeS": 2,
+        "seed": 20261122,
+        "remainingCount": 604,
+        "remainingFraction": 0.4967105263157895,
+        "expectedRemainingCount": 608.0000000000013
+      },
+      "independentSeededSampleCountAtOneHalfLife": 604,
+      "visibleReadouts": {
+        "sampleText": "604.000 个",
+        "meanText": "608.000 个",
+        "dataSampleTimeS": 1.9999999999999942
+      },
+      "initialReadouts": {
+        "sampleText": "1216.000 个",
+        "meanText": "1216.000 个",
+        "dataSampleTimeS": 0
+      },
+      "initialSampleAnchor": {
+        "logicalWorldAnchor": {
+          "x": 0.15,
+          "y": 0.9
+        },
+        "targetPagePx": {
+          "x": 559.4274342105263,
+          "y": 240.83986842105264
+        },
+        "chipPagePx": {
+          "x": 571.421875,
+          "y": 225.828125,
+          "width": 90.21875,
+          "height": 30
+        },
+        "distancePx": 57.10381699699319
+      },
+      "timeTraceSamples": 121,
+      "resetRestoredInitialState": true,
+      "status": "PASS_SCOPED"
+    }
+  },
+  "parity": {
+    "nativePreset": "half-life-mc-ensemble",
+    "exactElapsedTimeS": 2,
+    "sampleCount": 604,
+    "theoreticalMeanCount": 608.0000000000013,
+    "matchingFields": [
+      "t",
+      "mode",
+      "nucleiCountN0",
+      "halfLifeS",
+      "seed",
+      "remainingCount",
+      "remainingFraction",
+      "expectedRemainingCount",
+      "outerTime"
+    ]
+  },
+  "screenshots": [
+    {
+      "file": "web-half-life-initial-sample.png",
+      "sha256": "c043ee710da084e86f7a8707f538325a46627947d3e0837405566ffe570976de",
+      "bytes": 480327
+    },
+    {
+      "file": "web-half-life-initial-sample-canvas.png",
+      "sha256": "06f92de743a4dc5bdf0ec9a266d9fc954c39fa7108c5926a51e09b5dc7fe240d",
+      "bytes": 428810
+    },
+    {
+      "file": "web-one-half-life.png",
+      "sha256": "e0607f5be8f3185a1e966047e110cdddb6da11ed45c811abde4ead9359e42c33",
+      "bytes": 488380
+    },
+    {
+      "file": "web-one-half-life-canvas.png",
+      "sha256": "a94cb24d86937c6ffc8481c25cafbf4920e1b27beb4873e2957efea3c2681207",
+      "bytes": 436759
+    },
+    {
+      "file": "file-half-life-initial-sample.png",
+      "sha256": "0c243790ce7400e960b1d35ecde4a03530aa54715d1a247907557fc8c2ba4984",
+      "bytes": 147074
+    },
+    {
+      "file": "file-half-life-initial-sample-canvas.png",
+      "sha256": "47a535c4845e56a8d10c157794580ed50aeb8a72bbd80c4eab7c86bdb5546c9d",
+      "bytes": 57395
+    },
+    {
+      "file": "file-one-half-life.png",
+      "sha256": "918ed8a56e23822342c8ea2c06df15dde95b748fce1e8f81a441299e133eee3e",
+      "bytes": 157462
+    },
+    {
+      "file": "file-one-half-life-canvas.png",
+      "sha256": "e2e9455bf2809bc2bd266f5a0456eb3c7c0bf818e6b8557d545eff90eda65a26",
+      "bytes": 56617
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "failedResponses": [],
+  "status": "PASS_SCOPED",
+  "singlefile": {
+    "file": "artifacts/dot-direct-modern-teaching/singlefile/half-life-mc-ensemble.html",
+    "bytes": 2178596,
+    "sha256": "f5ab3a55e4c8a1485508d9487e2102a9f0c1f953adb146318790d23b943b36a2"
+  }
+}

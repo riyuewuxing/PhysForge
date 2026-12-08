@@ -1,0 +1,59 @@
+{
+  "schema": "physforge.dot-direct-ode.v1",
+  "source": "8b8c0de591c125a1ecf774c03970617ffea5213d",
+  "branch": "cloud/v4-direct-manipulation-dot",
+  "requested": "offline",
+  "preset": "harmonic-undamped",
+  "template": "harmonic-custom",
+  "networkPolicy": "file:// with browser offline and HTTP(S) blocked",
+  "rows": [
+    {
+      "host": "offline",
+      "model": "builder-custom-ode-lab",
+      "preset": "harmonic-undamped",
+      "template": "harmonic-custom",
+      "input": "native browser pointer drag for x0/v0 + local numeric damping control",
+      "params": {
+        "mass": 1,
+        "stiffness": 16,
+        "damping": 0.4,
+        "driveAmp": 0,
+        "driveOmega": 2.8,
+        "initialPos": 1.2,
+        "initialVel": 0.6
+      },
+      "initialEnergyJ": 11.7,
+      "observedTimeS": 0.19583333333333353,
+      "expected": {
+        "x": 0.9609487323573163,
+        "v": -2.8690222913109698,
+        "energy": 11.503024183772688
+      },
+      "actual": {
+        "x": 0.9609487327990226,
+        "v": -2.869022289833838,
+        "energy": 11.503024186326078,
+        "solverValid": 1
+      },
+      "status": "PASS_SCOPED"
+    }
+  ],
+  "errors": [],
+  "images": [
+    {
+      "file": "offline-harmonic-damped.png",
+      "bytes": 127026,
+      "sha256": "4ee58463c3e8d1188b2ad09ce9c8734419fcc6de5146eebfaf64c3809ae7a64e"
+    }
+  ],
+  "offlineInput": {
+    "path": "/home/runner/work/PhysForge/PhysForge/artifacts/direct-offline-html/b5-harmonic-undamped.html",
+    "bytes": 2178087,
+    "sha256": "07f8502c4f6f56cc4dc6c9b645714020824cd442208886df78eb1157df6f7a02"
+  },
+  "offlineDirectPointer": {
+    "available": true,
+    "reason": "Native pointer moved the initial-state handle and the rendered state read back the requested x0/v0."
+  },
+  "result": "PASS_SCOPED"
+}
