@@ -4,11 +4,11 @@ import path from 'node:path';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { launchBrowser, startDistServer } from './visual-audit.mjs';
+import { launchBrowser } from './visual-audit.mjs';
 
 const ROOT = process.cwd();
 const MODEL = 'builder-circuit-mna';
-const BASE_SHA = 'fe81d89ae721e57f5547e4c9c1c35bf745d4dbab';
+const BASE_SHA = '4f15d22aeecd2fd4d78889f70a6c4afc181621d3';
 const OUT = path.join(ROOT, 'artifacts/dot-direct-b2-remaining-touch');
 const FILES = path.join(OUT, 'singlefile');
 const VIEWPORT = { width: 1440, height: 900 };
@@ -24,7 +24,7 @@ const SETUPS = [
   },
   {
     id: 'bridge-capacitor-polarity', topology: 'rc-bridge-charge',
-    emf: 12, internalR: 0.5, r1: 4, r2: 6, stock: 2, target: 8,
+    emf: 12, internalR: 0.5, r1: 4, r2: 6, stock: 2, target: 10,
     minY: 0.20, maxY: 0.91, capacitance: 0.1,
     physicalRole: 'Rp resistance on the bridge-specific rail; crosses Rp=R1 balance and reverses capacitor polarity'
   }
@@ -39,23 +39,25 @@ const report = {
   model: MODEL,
   scope: {
     onlyPresets: SETUPS.map(x => x.id),
-    hosts: ['web', 'file:// disconnected export'],
+    hosts: ['file:// disconnected export'],
+    executionMode: 'file-only retest; R117 web PASS rows are reused as historical evidence and are not rerun',
     modality: 'Chromium CDP Input.dispatchTouchEvent; actual touch and pointer event sequence; no synthetic DOM events or mouse fallback',
     viewport: { ...VIEWPORT, deviceScaleFactor: 2, isMobile: false, hasTouch: true },
     physicalInput: 'sliderR / Rp in ohms (0.5 Ω schema step); topology-specific handle position uses x=1.7 m and the model plugin range, never generic geometry scaling',
-    visibility: 'requiredLayer=schema is read from the actual host checkbox; touch occurs with the parameter panel closed, then the real host toolbar reopens it to verify sliderR and layer state',
+    visibility: 'requiredLayer=schematic is read from the actual host checkbox; touch occurs with the parameter panel closed, then the real host toolbar reopens it to verify sliderR and layer state',
     reused: [
       { receipt: 'RECEIPT_R107_R110.md', runId: 48041580446, artifactId: 16159600770, scope: 'closed-power/divider touch, capture/cancel and existing hidden-schematic gate; do not replay' },
       { receipt: 'RECEIPT_R107_R110.md', scope: 'R110 web-only actual parameter panel reopen after hidden-layer attempt; reuse event ordering and reopening procedure, no duplicate closed-power/divider tests' },
-      { receipt: 'R81/R107 existing rail evidence', scope: 'mouse rail physics on bridge and series-parallel; reused, no mouse replay' }
+      { receipt: 'R81/R107 existing rail evidence', scope: 'mouse rail physics on bridge and series-parallel; reused, no mouse replay' },
+      { receipt: 'R117 native-touch run', runId: 48043715794, artifactId: 16158518970, status: 'PASS_SCOPED_NATIVE_TOUCH', scope: 'web series-parallel and bridge touch rows reused only; this delta runs file:// rows only' }
     ],
-    notRepeated: ['closed-circuit-max-power', 'divider-lamp-measurement', 'native cancellation/release-only cases', 'broad stock views'],
+    notRepeated: ['closed-circuit-max-power', 'divider-lamp-measurement', 'native cancellation/release-only cases', 'broad stock views', 'R117 web native-touch PASS rows (reused, not rerun)'],
     honestNA: {
       'rc-transient': 'G rail is not applicable: model exposes initial-state numerical/scalar groups, not a semantically true movable geometry.',
       'nonlinear-lamp-diode': 'G rail is not applicable: topology-specific continuous geometry is not a physical input; retain discrete switch/load and scalar inputs.'
     },
     hardwareTouch: 'NOT_RUN; Chromium CDP touch emulation is not a physical phone/tablet test.',
-    strictModelAcceptance: 'NOT_RUN; these four scoped browser rows do not sign off the full B2 model.'
+    strictModelAcceptance: 'NOT_RUN; these two file-origin scoped browser rows do not sign off the full B2 model.'
   },
   webDist: null,
   fileFixtures: {},
@@ -190,12 +192,17 @@ function sameCamera(a, b, label) {
   for (const key of ['scale', 'offsetX', 'offsetY']) close(b.view[key], a.view[key], label + ' camera ' + key, 1e-9);
 }
 async function stateOf(page, canvasId) {
-  return page.getByTestId(canvasId).evaluate(el => ({
-    state: JSON.parse(el.dataset.b2Rendered || 'null'),
-    view: JSON.parse(el.dataset.b2View || 'null'),
-    rect: el.getBoundingClientRect().toJSON(),
-    canvas: { width: el.width, height: el.height, className: el.className }
-  }));
+  return page.getByTestId(canvasId).evaluate(el => {
+    const rect=el.getBoundingClientRect();
+    const view=JSON.parse(el.dataset.b2View || 'null');
+    const state=JSON.parse(el.dataset.b2Rendered || 'null');
+    return {
+      state, view, rect:rect.toJSON(),
+      canvas:{width:el.width,height:el.height,clientWidth:el.clientWidth,clientHeight:el.clientHeight,className:el.className},
+      style:{touchAction:getComputedStyle(el).touchAction,display:getComputedStyle(el).display},
+      browser:{devicePixelRatio,maxTouchPoints:navigator.maxTouchPoints}
+    };
+  });
 }
 async function sliderValue(page, host) {
   const value = Number(await page.getByTestId(PARAM(host)).inputValue());
@@ -216,6 +223,27 @@ async function takeShot(page, row, label) {
 async function canvasHash(page, canvasId) {
   const dataUrl = await page.getByTestId(canvasId).evaluate(el => el.toDataURL('image/png'));
   return sha256(Buffer.from(dataUrl.slice(dataUrl.indexOf(',') + 1), 'base64'));
+}
+async function canvasProbe(page,canvasId,pagePoint,expectedHex='#f472b6'){
+  return page.getByTestId(canvasId).evaluate((el,{point,hex})=>{
+    const rect=el.getBoundingClientRect(),ctx=el.getContext('2d');
+    const backingX=(point.x-rect.left)*el.width/rect.width,backingY=(point.y-rect.top)*el.height/rect.height;
+    const x=Math.floor(backingX),y=Math.floor(backingY),r=7;
+    const center=ctx?.getImageData(x,y,1,1).data;
+    const expected=[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
+    let exactExpectedPixels=0,sampled=0;
+    if(ctx){
+      const left=Math.max(0,x-r),top=Math.max(0,y-r),width=Math.min(el.width,x+r+1)-left,height=Math.min(el.height,y+r+1)-top;
+      const image=ctx.getImageData(left,top,width,height);sampled=width*height;
+      for(let py=0;py<height;py++)for(let px=0;px<width;px++){
+        const offset=(py*width+px)*4;
+        if(image.data[offset+3]>220&&image.data[offset]===expected[0]&&image.data[offset+1]===expected[1]&&image.data[offset+2]===expected[2])exactExpectedPixels++;
+      }
+    }
+    return {pagePoint:point,localCss:{x:point.x-rect.left,y:point.y-rect.top},backingPixel:{x:backingX,y:backingY},
+      centerRGBA:center?Array.from(center):null,expectedColor:hex,exactExpectedColorPixelsIn15x15:exactExpectedPixels,sampledPixels:sampled,
+      canvas:{width:el.width,height:el.height,clientWidth:el.clientWidth,clientHeight:el.clientHeight},rect:rect.toJSON()};
+  },{point:pagePoint,hex:expectedHex});
 }
 async function ensureParameterLayers(page, host) {
   if (host === 'file') {
@@ -257,9 +285,9 @@ async function closeParameterPanel(page, host) {
 async function installTrace(page, canvasId) {
   return page.evaluate(id => {
     const target = document.querySelector('[data-testid="' + id + '"]');
-    window.__b2R114NativeTouchTrace = [];
-    if (!window.__b2R114NativeTouchTraceInstalled) {
-      window.__b2R114NativeTouchTraceInstalled = true;
+    window.__b2R120FileNativeTouchTrace = [];
+    if (!window.__b2R120FileNativeTouchTraceInstalled) {
+      window.__b2R120FileNativeTouchTraceInstalled = true;
       const types = ['touchstart', 'touchmove', 'touchend', 'touchcancel',
         'pointerdown', 'pointermove', 'pointerup', 'pointercancel',
         'gotpointercapture', 'lostpointercapture'];
@@ -278,6 +306,16 @@ async function installTrace(page, canvasId) {
             ? document.elementFromPoint(event.clientX, event.clientY)?.getAttribute?.('data-testid') || null : null,
           localX: rect && Number.isFinite(event.clientX) ? event.clientX - rect.left : null,
           localY: rect && Number.isFinite(event.clientY) ? event.clientY - rect.top : null,
+          view: canvas ? JSON.parse(canvas.dataset.b2View || 'null') : null,
+          rendered: canvas ? JSON.parse(canvas.dataset.b2Rendered || 'null') : null,
+          canvasSize: canvas ? {width:canvas.width,height:canvas.height,clientWidth:canvas.clientWidth,clientHeight:canvas.clientHeight} : null,
+          inferredWorld: (()=>{
+            const v=canvas?JSON.parse(canvas.dataset.b2View||'null'):null;
+            if(!v||!rect||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return null;
+            const px=(event.clientX-rect.left)*v.width/rect.width,py=(event.clientY-rect.top)*v.height/rect.height;
+            const ppm=Math.min(v.width,v.height)*.24*v.scale;
+            return {x:(px-.45*v.width-v.offsetX)/ppm,y:(.5*v.height+v.offsetY-py)/ppm};
+          })(),
           time: performance.now(),
           captureAtListener: Number.isFinite(event.pointerId) && canvas
             ? canvas.hasPointerCapture(event.pointerId) : null,
@@ -285,11 +323,11 @@ async function installTrace(page, canvasId) {
             identifier: touch.identifier, clientX: touch.clientX, clientY: touch.clientY
           })) : []
         };
-        window.__b2R114NativeTouchTrace.push(item);
+        window.__b2R120FileNativeTouchTrace.push(item);
         if (Number.isFinite(event.pointerId)) queueMicrotask(() => {
           item.captureAfterDispatch = canvas ? canvas.hasPointerCapture(event.pointerId) : false;
         });
-        if (window.__b2R114NativeTouchTrace.length > 160) window.__b2R114NativeTouchTrace.shift();
+        if (window.__b2R120FileNativeTouchTrace.length > 160) window.__b2R120FileNativeTouchTrace.shift();
       };
       for (const type of types) document.addEventListener(type, record, true);
     }
@@ -302,10 +340,10 @@ async function installTrace(page, canvasId) {
   }, canvasId);
 }
 async function trace(page) {
-  return page.evaluate(() => JSON.parse(JSON.stringify(window.__b2R114NativeTouchTrace || [])));
+  return page.evaluate(() => JSON.parse(JSON.stringify(window.__b2R120FileNativeTouchTrace || [])));
 }
 async function clearTrace(page) {
-  await page.evaluate(() => { window.__b2R114NativeTouchTrace = []; });
+  await page.evaluate(() => { window.__b2R120FileNativeTouchTrace = []; });
 }
 function touchPoint(point, id) {
   return { x: point.x, y: point.y, id, radiusX: 4, radiusY: 4, force: 0.65 };
@@ -316,8 +354,9 @@ async function dispatchTouch(cdp, type, point, id) {
   });
 }
 async function waitNative(page, phase, point, canvasId) {
-  await page.waitForFunction(({ phase, id }) => {
-    const events = window.__b2R114NativeTouchTrace || [];
+  try {
+    await page.waitForFunction(({ phase, id }) => {
+    const events = window.__b2R120FileNativeTouchTrace || [];
     const down = events.find(e => e.type === 'pointerdown' && e.pointerType === 'touch' && e.targetTestId === id);
     const same = type => !!down && events.some(e => e.type === type && e.pointerId === down.pointerId);
     const got = !!down && events.some(e => e.type === 'gotpointercapture' &&
@@ -337,7 +376,14 @@ async function waitNative(page, phase, point, canvasId) {
     if (phase === 'up') return events.some(e => e.type === 'touchend') &&
       same('pointerup') && same('lostpointercapture');
     return false;
-  }, { phase, id: canvasId }, { timeout: 6000 });
+    }, { phase, id: canvasId }, { timeout: 6000 });
+  } catch (error) {
+    const diagnostics={phase,requestedPoint:point,events:await trace(page),snapshot:await stateOf(page,canvasId)};
+    const enriched=new Error(String(error?.stack||error)+'\\nNATIVE_WAIT_DIAGNOSTICS '+JSON.stringify(diagnostics));
+    enriched.name=error?.name||'Error';
+    enriched.nativeDiagnostics=diagnostics;
+    throw enriched;
+  }
   const events = await trace(page);
   const down = events.find(e => e.type === 'pointerdown' && e.pointerType === 'touch');
   if (phase === 'down') {
@@ -414,10 +460,12 @@ async function runScenario(browser, site, host, p, fixture) {
     rangeWorldY: { min: p.minY, max: p.maxY, formula: 'y=minY+(sliderR/20)*(maxY-minY)' },
     worldHandle: { id: 'slider-resistor', x: 1.7, unit: 'Ω', requiredLayer: 'schematic' },
     touchMethod: 'CDP Input.dispatchTouchEvent; native touch/pointer event parity; no synthetic DOM or mouse fallback',
+    nativeFallback: 'NOT_SUBSTITUTED: no mouse, script-dispatched DOM event, or fallback gesture is used in this file-only modality rerun',
     screenshots: []
   };
   const offline = host === 'file';
   const canvasId = CANVAS(host);
+  row.executionScope = host==='file' ? 'file:// disconnected standalone fixture only' : 'OUT_OF_SCOPE: file-only rerun must not execute web';
   let context = null, page = null, cdp = null;
   try {
     context = await browser.newContext({
@@ -459,6 +507,7 @@ async function runScenario(browser, site, host, p, fixture) {
     await closeParameterPanel(page, host);
     const before = await stateOf(page, canvasId);
     assert.deepEqual(before.state, beforeOpen.state, host + '/' + p.id + ' closing inspector does not alter circuit state');
+    row.preTouchCanvas = {view:before.view,rect:before.rect,canvas:before.canvas,style:before.style,browser:before.browser,rendered:before.state,pixelSha256:await canvasHash(page,canvasId)};
     const touchEnv = await installTrace(page, canvasId);
     assert.ok(touchEnv.maxTouchPoints >= 1, host + '/' + p.id + ' browser touch emulation is active');
     row.touchEnvironment = touchEnv;
@@ -472,7 +521,11 @@ async function runScenario(browser, site, host, p, fixture) {
       fromOhm: p.stock, toOhm: p.target, stepOhm: 0.5,
       from: startWorld, to: targetWorld,
       pagePoints: { start, target }, distanceCssPx: Math.hypot(target.x - start.x, target.y - start.y),
-      sourceGeometry: 'actual variable-resistor rail, x=1.7 m; its vertical position encodes sliderR per topology-specific model range'
+      sourceGeometry: 'actual variable-resistor rail, x=1.7 m; its vertical position encodes sliderR per topology-specific model range',
+      mappingOracle:{viewport:before.view,canvasRect:before.rect,
+        logicalToCss:{x:before.rect.width/before.view.width,y:before.rect.height/before.view.height},
+        inverseStart:pageToWorld(before,start),inverseTarget:pageToWorld(before,target),
+        pluginExpectedStart:startWorld,pluginExpectedTarget:targetWorld}
     };
     assert.ok(row.worldGesture.distanceCssPx > 28, host + '/' + p.id + ' touch gesture is not a small/slop-level motion');
     const startHit = await page.evaluate(({ id, point }) => {
@@ -493,16 +546,20 @@ async function runScenario(browser, site, host, p, fixture) {
     }, { id: canvasId, point: target });
     row.startHit = startHit;
     row.targetHit = targetHit;
+    row.handlePaintOracle={source:'model getControlHandles color #f472b6; standalone painter loops the returned visible handles at their world positions',
+      stockHandlePixel:await canvasProbe(page,canvasId,start,'#f472b6'),targetPositionPixelBeforeMove:await canvasProbe(page,canvasId,target,'#f472b6')};
     assert.equal(startHit.isCanvas, true, host + '/' + p.id + ' actual finger-down begins on the model canvas');
     assert.equal(targetHit.isCanvas, true, host + '/' + p.id + ' actual finger target remains on the model canvas');
     await takeShot(page, row, 'touch-start-panel-closed');
     await clearTrace(page);
     const touchId = 44;
     await dispatchTouch(cdp, 'touchStart', start, touchId);
+    row.currentPhase='native-down';
     const downEvents = await waitNative(page, 'down', start, canvasId);
     const down = downEvents.find(e => e.type === 'pointerdown' && e.pointerType === 'touch');
     assert.equal(await page.getByTestId(canvasId).evaluate((el, id) => el.hasPointerCapture(id), down.pointerId),
       true, host + '/' + p.id + ' pending native capture is active before the next touch event');
+    row.currentPhase='native-move-and-pointer-capture';
     await dispatchTouch(cdp, 'touchMove', target, touchId);
     const moveEvents = await waitNative(page, 'move', target, canvasId);
     const captureCycle = assertCaptureCycle(moveEvents, canvasId, host + '/' + p.id + ' accepted touch');
@@ -514,6 +571,9 @@ async function runScenario(browser, site, host, p, fixture) {
     close(inferredR, p.target, host + '/' + p.id + ' touch inverse sliderR from the actual pointer', 0.01);
     assert.ok(Math.hypot(pointerMove.clientX - start.x, pointerMove.clientY - start.y) > 28,
       host + '/' + p.id + ' actual native pointer movement exceeds small gesture slop');
+    row.pointerMoveTrace={actualPointerMove:pointerMove,actualWorld,inferredSliderROhms:inferredR,eventTrace:moveEvents};
+    row.afterNativeMove={state:await stateOf(page,canvasId),pixelSha256:await canvasHash(page,canvasId),
+      stockPositionPixel:await canvasProbe(page,canvasId,start,'#f472b6'),targetPositionPixel:await canvasProbe(page,canvasId,target,'#f472b6')};
     const touchMove = moveEvents.find(e => e.type === 'touchmove' && e.changedTouches?.length);
     assert.ok(touchMove, host + '/' + p.id + ' genuine TouchEvent touchmove exists');
     assert.equal(touchMove.changedTouches[0].identifier, touchId,
@@ -522,6 +582,7 @@ async function runScenario(browser, site, host, p, fixture) {
       Math.abs(touchMove.changedTouches[0].clientY - pointerMove.clientY) <= 1,
       host + '/' + p.id + ' real TouchEvent and captured PointerEvent coordinates agree');
 
+    row.currentPhase='awaiting-independent-electrical-readback';
     await page.waitForFunction(({ id, topology, expected }) => {
       const state = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.b2Rendered || 'null');
       return state && state.t === 0 && state.topology === topology &&
@@ -573,17 +634,24 @@ async function runScenario(browser, site, host, p, fixture) {
     row.finalPhysicalOracle = finalCheck;
     row.cameraFrozenDuringGesture = true;
     row.status = 'PASS_SCOPED_NATIVE_TOUCH';
+    row.currentPhase='completed';
     await takeShot(page, row, 'after-native-touch-panel-reopened');
     const pixels = await page.getByTestId(canvasId).evaluate(el => el.toDataURL('image/png'));
     row.actualCanvasPixelSha256 = sha256(Buffer.from(pixels.slice(pixels.indexOf(',') + 1), 'base64'));
     return row;
   } catch (error) {
     row.status = 'HOLD';
+    row.failurePhase=row.currentPhase||'precondition-or-setup';
     row.error = String(error.stack || error);
+    if(error?.nativeDiagnostics)row.nativeWaitDiagnostics=error.nativeDiagnostics;
     try {
       if (page) {
         row.failureTrace = await trace(page);
         row.failureSnapshot = await stateOf(page, canvasId);
+        row.failureCanvasPixelSha256=await canvasHash(page,canvasId);
+        if(row.worldGesture?.pagePoints)row.failureHandlePaint={
+          expectedStockPosition:await canvasProbe(page,canvasId,row.worldGesture.pagePoints.start,'#f472b6'),
+          requestedTargetPosition:await canvasProbe(page,canvasId,row.worldGesture.pagePoints.target,'#f472b6')};
         await takeShot(page, row, 'HOLD');
       }
     } catch {}
@@ -594,13 +662,11 @@ async function runScenario(browser, site, host, p, fixture) {
   }
 }
 async function main() {
-  let site = null, browser = null;
+  let browser = null;
   try {
     fs.mkdirSync(OUT, { recursive: true });
     fs.mkdirSync(FILES, { recursive: true });
-    const dist = path.join(ROOT, 'apps/web/dist/index.html');
-    assert.ok(fs.existsSync(dist), 'prebuilt public web dist is required; this audit does not build the web app');
-    report.webDist = { path: path.relative(ROOT, dist), sha256: sha256(fs.readFileSync(dist)) };
+    report.scope.execution = 'file-only; no web server/browser route is started. R117 web PASS evidence is cited only and not replayed.';
     const fixtures = new Map();
     for (const p of SETUPS) {
       const fixture = await buildFileFixture(p);
@@ -609,13 +675,10 @@ async function main() {
         path: path.relative(ROOT, fixture.filename), bytes: fixture.bytes, sha256: fixture.sha256
       };
     }
-    site = await startDistServer();
     browser = await launchBrowser();
-    for (const host of ['web', 'file']) {
-      for (const p of SETUPS) {
-        const fixture = fixtures.get(p.id);
-        report.rows.push(await runScenario(browser, site, host, p, fixture));
-      }
+    for (const p of SETUPS) {
+      const fixture = fixtures.get(p.id);
+      report.rows.push(await runScenario(browser, null, 'file', p, fixture));
     }
     const globalFailures = [];
     if (report.pageErrors.length) globalFailures.push({ check: 'pageErrors', values: report.pageErrors });
@@ -631,20 +694,20 @@ async function main() {
       noFailedResponses: report.failedResponses.length === 0
     };
     report.globalFailures = globalFailures;
-    if (report.rows.length !== 4 ||
+    if (report.rows.length !== 2 ||
         report.rows.some(row => row.status !== 'PASS_SCOPED_NATIVE_TOUCH') ||
         globalFailures.length) {
       report.status = 'HOLD';
       report.errors = {
         rowCount: report.rows.length,
-        expectedRows: 4,
+        expectedRows: 2,
         holds: report.rows.filter(row => row.status !== 'PASS_SCOPED_NATIVE_TOUCH').length,
         globalFailures: globalFailures.length
       };
       process.exitCode = 1;
     } else {
-      report.status = 'PASS_SCOPED_NATIVE_TOUCH_ONLY';
-      report.scope.execution = 'two additional G-capable topologies × actual web and disconnected file; scoped modality evidence only';
+      report.status = 'PASS_FILE_SCOPED_NATIVE_TOUCH_ONLY';
+      report.scope.execution = 'two G-capable topologies × file:// disconnected standalone only; R117 web PASS rows reused without replay; scoped modality evidence only';
     }
   } catch (error) {
     report.status = 'HOLD';
@@ -652,7 +715,7 @@ async function main() {
     process.exitCode = 1;
   } finally {
     if (browser) await browser.close();
-    if (site) await new Promise(resolve => site.server.close(resolve));
+
     report.finishedAt = new Date().toISOString();
     fs.mkdirSync(OUT, { recursive: true });
     fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));

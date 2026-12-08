@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 branch and bridge native touch delta (R117 exact both)
+name: PhysForge Dot B2 branch and bridge native touch delta (R127 file-only new native diagnostics)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
