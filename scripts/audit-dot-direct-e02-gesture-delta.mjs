@@ -19,7 +19,7 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-const BASE='f740a770d883a9aca15244eb87a99994938329f8';
+const BASE='69201dfa05308a19e6ce1ea31949ddd95a213d96';
 const MODEL='em-capacitor-millikan';
 const PRESET='millikan-oil-drop-balance';
 const EPS0=8.8541878128e-12, AREA0=.04, G=9.8, E=1.602176634e-19, DISPLAY=70;
@@ -114,7 +114,7 @@ function expected(p){
  return{C,Q,U,Ey,q,mass,accel,phiBottom:p.groundMode==='bottom'?0:p.groundMode==='top'?-U:-U/2};
 }
 function eqStaticPhysics(label,before,after){
- for(const k of ['t','distanceMm','areaRatioS','dielectricEr','switchMode','groundMode','sourceVoltageU0','dropHeightMm','dropVyMmS','dropAcceleration','dropChargeC','dropMassKg','dropElectricForceN','dropWeightN','fieldEy','voltageV','chargeNC'])
+ for(const k of ['t','distanceMm','areaRatioS','dielectricEr','switchMode','groundMode','sourceVoltageU0','dropHeightMm','dropVyMmS','dropAcceleration','dropChargeC','dropMassKg','dropElectricForceN','dropWeightN','fieldEy','voltageV','chargeNC','phiPV'])
   if(Object.hasOwn(before,k)&&Object.hasOwn(after,k)){if(typeof before[k]==='number'&&typeof after[k]==='number')close(label+' invariant '+k,after[k],before[k],1e-9);else must(after[k]===before[k],label+' invariant '+k,{before:before[k],after:after[k]});}
 }
 async function shown(page,host,key){
@@ -138,18 +138,31 @@ async function checkReadouts(page,host,s,p,label){
 }
 async function attachEvents(page,host){
  await page.evaluate(id=>{
-  const c=document.querySelector('[data-testid="'+id+'"]');if(!c)throw Error('canvas absent');
+  if(!document.querySelector('[data-testid="'+id+'"]'))throw Error('canvas absent');
   window.__e02TouchEvents=[];
-  for(const type of ['pointerdown','pointermove','gotpointercapture','pointerup','pointercancel'])
-   c.addEventListener(type,e=>window.__e02TouchEvents.push({type:e.type,trusted:e.isTrusted,pointerType:e.pointerType,pointerId:e.pointerId,
-    x:e.clientX,y:e.clientY,captured:c.hasPointerCapture?.(e.pointerId)||false}),true);
+  const types=['pointerdown','pointermove','gotpointercapture','lostpointercapture','pointerup','pointercancel'];
+  if(window.__e02TouchListener)for(const type of types)document.removeEventListener(type,window.__e02TouchListener,true);
+  window.__e02TouchTestId=id;
+  // Document capture records actual target identity even if an overlay intercepts.
+  window.__e02TouchListener=e=>{
+   const c=document.querySelector('[data-testid="'+window.__e02TouchTestId+'"]'),target=e.target,tag=target?.tagName||null;
+   window.__e02TouchEvents.push({type:e.type,trusted:e.isTrusted,pointerType:e.pointerType,pointerId:e.pointerId,
+    x:e.clientX,y:e.clientY,targetCanvas:target===c,targetTag:tag,targetTestId:target?.getAttribute?.('data-testid')||null,
+    targetClass:typeof target?.className==='string'?target.className:null,
+    captured:c?.hasPointerCapture?.(e.pointerId)||false});
+  };
+  for(const type of types)document.addEventListener(type,window.__e02TouchListener,true);
  },hostId(host));
 }
 async function events(page){return page.evaluate(()=>window.__e02TouchEvents||[]);}
 async function touchDispatch(cdp,type,points=[]){
- await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(p=>({x:Math.round(p.x),y:Math.round(p.y),id:p.id}))});
+ await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(p=>({
+  x:Math.round(p.x),y:Math.round(p.y),id:p.id,...(p.state?{state:p.state}:{}),radiusX:3,radiusY:3,force:1
+ }))});
 }
 async function touchDrag(page,cdp,host,from,to,id){
+ const hit=await canvasHitTests(page,host,[{id:'start',...from},{id:'end',...to}]);
+ must(hit.every(x=>x.targetCanvas&&x.insideCanvasRect),'Native direct-touch endpoints must hit the actual canvas',{host,hit});
  await page.evaluate(()=>{window.__e02TouchEvents=[];});
  await touchDispatch(cdp,'touchStart',[{...from,id}]);await page.waitForTimeout(70);
  const steps=8;
@@ -160,43 +173,89 @@ async function touchDrag(page,cdp,host,from,to,id){
  const ev=await events(page),down=ev.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'),
    cap=ev.find(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'),
    up=ev.find(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch');
- must(down&&cap&&up&&down.pointerId===cap.pointerId&&cap.pointerId===up.pointerId&&cap.captured,
-  'Trusted single-touch pointer/capture lifecycle incomplete',{ev});
- return{events:[down,cap,up],from,to};
+ must(down&&cap&&up&&down.pointerId===cap.pointerId&&cap.pointerId===up.pointerId&&cap.captured&&down.targetCanvas&&cap.targetCanvas,
+  'Trusted single-touch pointer/capture lifecycle incomplete or missed the actual canvas',{ev,hit});
+ return{events:[down,cap,up],from,to,hitTests:hit};
 }
 function inBoxes(p,boxes,pad=25){return boxes.some(b=>p.x>=b.left-pad&&p.x<=b.right+pad&&p.y>=b.top-pad&&p.y<=b.bottom+pad);}
-function freePinchPair(v,b){
- for(const fy of [.14,.22,.78,.86])for(const fx of [.13,.20,.80,.87]){
-  const cx=fx*v.width,cy=fy*v.height;
-  const a={x:cx-34,y:cy-12},z={x:cx+34,y:cy+12};
-  if(a.x>12&&z.x<v.width-12&&a.y>12&&z.y<v.height-12&&!inBoxes(a,v.boxes)&&!inBoxes(z,v.boxes))
-   return[{x:b.x+a.x*b.width/v.width,y:b.y+a.y*b.height/v.height,id:41},
-          {x:b.x+z.x*b.width/v.width,y:b.y+z.y*b.height/v.height,id:42}];
+async function canvasHitTests(page,host,points){
+ return page.evaluate(({id,points})=>{
+  const canvas=document.querySelector('[data-testid="'+id+'"]');
+  return points.map(p=>{
+   const target=document.elementFromPoint(p.x,p.y),r=canvas?.getBoundingClientRect();
+   return{id:p.id??null,label:p.label??null,x:p.x,y:p.y,targetCanvas:target===canvas,
+    insideCanvasRect:!!r&&p.x>=r.left&&p.x<=r.right&&p.y>=r.top&&p.y<=r.bottom,
+    targetTag:target?.tagName||null,targetTestId:target?.getAttribute?.('data-testid')||null,
+    targetClass:typeof target?.className==='string'?target.className:null,
+    canvasRect:r?{x:r.x,y:r.y,width:r.width,height:r.height}:null};
+  });
+ },{id:hostId(host),points});
+}
+async function freePinchPair(page,v,b){
+ const rejected=[];
+ for(const fy of [.12,.18,.24,.32,.50,.68,.76,.82,.88]){
+  for(const fx of [.12,.18,.24,.32,.50,.68,.76,.82,.88]){
+   for(const [dx,dy] of [[42,0],[36,12],[42,-12],[0,42],[0,52]]){
+    const a={x:fx*v.width-dx/2,y:fy*v.height-dy/2},z={x:fx*v.width+dx/2,y:fy*v.height+dy/2};
+    if(a.x<12||z.x>v.width-12||a.y<12||z.y>v.height-12||inBoxes(a,v.boxes)||inBoxes(z,v.boxes))continue;
+    const pair=[
+     {x:b.x+a.x*b.width/v.width,y:b.y+a.y*b.height/v.height,id:41},
+     {x:b.x+z.x*b.width/v.width,y:b.y+z.y*b.height/v.height,id:42}
+    ];
+    const hits=await canvasHitTests(page,'web',pair);
+    if(hits.every(h=>h.targetCanvas&&h.insideCanvasRect))return{points:pair,hits,rejectedCandidates:rejected.slice(0,16)};
+    if(rejected.length<16)rejected.push({points:pair.map(p=>({x:p.x,y:p.y,id:p.id})),hits});
+   }
+  }
  }
- throw Error('No two blank native-touch start points outside authored scene boxes.');
+ throw Error('No pair of real blank canvas points found for trusted two-contact pinch; inspected DOM targets are not the canvas.'+JSON.stringify(rejected));
+}
+async function waitForPinchContact(page,count,timeout=4000){
+ await page.waitForFunction(count=>{
+  const ev=window.__e02TouchEvents||[];
+  const down=ev.filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas);
+  const cap=ev.filter(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'&&e.captured);
+  return new Set(down.map(e=>e.pointerId)).size>=count&&new Set(cap.map(e=>e.pointerId)).size>=count;
+ },count,{timeout});
 }
 async function nativePinch(page,cdp,host){
- const before=await read(page,host),points=freePinchPair(before.v,before.box);
+ const before=await read(page,host),pair=await freePinchPair(page,before.v,before.box),points=pair.points;
+ await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
  await page.evaluate(()=>{window.__e02TouchEvents=[];});
- await touchDispatch(cdp,'touchStart',points);await page.waitForTimeout(80);
+ // Start and capture contact 1 first, then append contact 2 while contact 1 is
+ // explicitly stationary. This avoids simultaneous-start drops in the harness.
+ await touchDispatch(cdp,'touchStart',[{...points[0],state:'touchPressed'}]);
+ await waitForPinchContact(page,1);
+ await touchDispatch(cdp,'touchStart',[
+  {...points[0],state:'touchStationary'},
+  {...points[1],state:'touchPressed'}
+ ]);
+ await waitForPinchContact(page,2);
+ const downsBeforeMove=(await events(page)).filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch');
+ must(downsBeforeMove.length>=2&&new Set(downsBeforeMove.map(e=>e.pointerId)).size>=2&&downsBeforeMove.every(e=>e.targetCanvas),
+  'Two ordered trusted contacts did not both begin on the actual canvas',{downs:downsBeforeMove,hits:pair.hits});
  for(let i=1;i<=8;i++){
   const u=i/8,mid={x:(points[0].x+points[1].x)/2,y:(points[0].y+points[1].y)/2};
-  const half=34+(21*u);
+  const half=42+(23*u),dy=12*u;
   await touchDispatch(cdp,'touchMove',[
-   {id:41,x:mid.x-half,y:mid.y-8*u},{id:42,x:mid.x+half,y:mid.y+8*u}
+   {id:41,x:mid.x-half,y:mid.y-dy,state:'touchMoved'},
+   {id:42,x:mid.x+half,y:mid.y+dy,state:'touchMoved'}
   ]);
  }
  await touchDispatch(cdp,'touchEnd',[]);await page.waitForTimeout(200);
  const after=await read(page,host),ev=await events(page);
  const down=ev.filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'),
-  caps=ev.filter(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'),
+  caps=ev.filter(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'&&e.captured),
   ups=ev.filter(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch');
- must(down.length>=2&&new Set(down.map(e=>e.pointerId)).size>=2,'Two distinct trusted touch pointerdowns absent',{down,ev});
- must(caps.length>=2&&ups.length>=2,'Both native touch pointers were not captured/released',{caps,ups});
+ must(down.length>=2&&new Set(down.map(e=>e.pointerId)).size>=2&&down.every(e=>e.targetCanvas),
+  'Two distinct trusted touch pointerdowns on the canvas absent',{down,ev,hits:pair.hits});
+ must(caps.length>=2&&new Set(caps.map(e=>e.pointerId)).size>=2&&caps.every(e=>e.targetCanvas)&&ups.length>=2&&new Set(ups.map(e=>e.pointerId)).size>=2&&ups.every(e=>e.targetCanvas),
+  'Both native touch pointers were not captured and released distinctly',{caps,ups,ev});
  must(Math.abs(after.v.scale-before.v.scale)>.03||Math.abs(after.v.offsetX-before.v.offsetX)>2||Math.abs(after.v.offsetY-before.v.offsetY)>2,
   'Real two-contact gesture did not change the measured camera',{before:before.v,after:after.v});
  eqStaticPhysics('pinch must not mutate simulation',before.s,after.s);
- return{before:before.v,after:after.v,points:points.map(p=>({x:p.x,y:p.y,id:p.id})),pointerEvents:{down,captured:caps,released:ups}};
+ return{before:before.v,after:after.v,points:points.map(p=>({x:p.x,y:p.y,id:p.id})),domTargets:pair.hits,
+  rejectedCandidates:pair.rejectedCandidates,pointerEvents:{down,captured:caps,released:ups}};
 }
 async function setOilLayer(page,host,visible){
  if(host==='file'){
@@ -213,7 +272,7 @@ async function setOilLayer(page,host,visible){
  await page.waitForTimeout(120);
 }
 async function canvasTarget(page,host,p,kind,fraction){
- const {v,b}=await read(page,host),g=geometry(p),halfD=g.h;
+ const {v,box}=await read(page,host),g=geometry(p),halfD=g.h;
  let w;
  if(kind==='drop')w={x:g.dropX,y:-halfD+2*halfD*p.dropStartFrac};
  else if(kind==='probe')w={x:g.probeX,y:-halfD+2*halfD*p.probeFracP};
@@ -222,7 +281,10 @@ async function canvasTarget(page,host,p,kind,fraction){
  const toWorld=kind==='drop'?{x:g.dropX,y:-halfD+2*halfD*fraction}:
   kind==='probe'?{x:g.probeX,y:-halfD+2*halfD*fraction}:
   {x:-1.74,y:Math.max(.002,p.distanceMm/1000)*DISPLAY/2};
- return{from:mapPoint(v,b,w),to:mapPoint(v,b,toWorld)};
+ const from=mapPoint(v,box,w),to=mapPoint(v,box,toWorld);
+ const targetHits=await canvasHitTests(page,host,[{id:'handle-start',...from},{id:'handle-destination',...to}]);
+ must(targetHits.every(h=>h.targetCanvas&&h.insideCanvasRect),'Rendered direct-manipulation endpoints do not hit the actual canvas',{host,kind,targetHits,v,box});
+ return{from,to,targetHits,renderer:{view:v,box,worldFrom:w,worldTo:toWorld}};
 }
 async function screenshot(page,host,name){
  const f=path.join(OUT,host+'-'+name+'.png'),bytes=await page.screenshot({path:f,fullPage:true});
@@ -231,6 +293,8 @@ async function screenshot(page,host,name){
 async function selectLayerHiddenNoop(page,cdp,host){
  const before=await read(page,host),frac=await value(page,host,'dropStartFrac'),p={distanceMm:before.s.distanceMm,areaRatioS:before.s.areaRatioS,dropStartFrac:frac};
  const g=geometry(p),from=mapPoint(before.v,before.box,{x:g.dropX,y:-g.h+2*g.h*frac});
+ const visibleLayerTarget=await canvasHitTests(page,host,[{id:'visible-drop-handle',...from}]);
+ must(visibleLayerTarget.every(x=>x.targetCanvas&&x.insideCanvasRect),'Oil-drop handle location must hit the actual rendered canvas',{visibleLayerTarget});
  await setOilLayer(page,host,false);
  await page.mouse.move(from.x,from.y);await page.waitForTimeout(80);
  const cursor=await page.getByTestId(hostId(host)).evaluate(e=>getComputedStyle(e).cursor);
@@ -242,7 +306,7 @@ async function selectLayerHiddenNoop(page,cdp,host){
  close('hidden oilDrop layer preserves actual drop height',after.s.dropHeightMm,before.s.dropHeightMm,1e-9);
  must(ev.some(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'),'Hidden-layer negative control did not deliver a real touch',{ev});
  await setOilLayer(page,host,true);
- return{requiredLayer:'oilDrop',handle:'drop-initial-height',hiddenCursor:cursor,parameterBefore:frac,parameterAfter:afterFrac,
+ return{requiredLayer:'oilDrop',handle:'drop-initial-height',visibleLayerTarget,hiddenCursor:cursor,parameterBefore:frac,parameterAfter:afterFrac,
   dropHeightBefore:before.s.dropHeightMm,dropHeightAfter:after.s.dropHeightMm,screenshot:await screenshot(page,host,'oil-layer-hidden-noop')};
 }
 async function auditWeb(browser,url,allowedOrigin){
@@ -270,7 +334,7 @@ async function auditWeb(browser,url,allowedOrigin){
     close('probe snapped target',next,target,1e-9);
     for(const k of ['t','distanceMm','dropHeightMm','dropVyMmS','dropAcceleration','fieldEy','chargeNC','dropChargeC','dropElectricForceN','dropWeightN'])close('camera-aware probe invariant '+k,after.s[k],before.s[k],1e-9);
     must(Math.abs(after.s.phiPV-before.s.phiPV)>1,'P-point observation did not change visibly',{before:before.s.phiPV,after:after.s.phiPV});
-    return{fromFrac:frac,toFrac:next,before:before.s,after:after.s,pointer:gesture,screenshot:await screenshot(page,'web','camera-aware-probe-t0')};
+    return{fromFrac:frac,toFrac:next,before:before.s,after:after.s,targetHits:pts.targetHits,pointer:gesture,screenshot:await screenshot(page,'web','camera-aware-probe-t0')};
    })()
   };
   const gapBefore=await read(page,'web'),gapParams={distanceMm:gapBefore.s.distanceMm,areaRatioS:gapBefore.s.areaRatioS,dropStartFrac:await value(page,'web','dropStartFrac'),probeFracP:await value(page,'web','probeFracP'),dielectricEr:gapBefore.s.dielectricEr,switchMode:gapBefore.s.switchMode,sourceVoltageU0:gapBefore.s.sourceVoltageU0,groundMode:gapBefore.s.groundMode,dropChargeSteps:gapBefore.s.dropChargeSteps,dropMassScale:1};
@@ -284,7 +348,7 @@ async function auditWeb(browser,url,allowedOrigin){
   const afterGapView=gapAfter.v,beforeGapView=gapBefore.v;
   must(Math.abs(afterGapView.scale-beforeGapView.scale)<1e-8&&Math.abs(afterGapView.offsetX-beforeGapView.offsetX)<1e-6&&Math.abs(afterGapView.offsetY-beforeGapView.offsetY)<1e-6,
    'Manual camera was unexpectedly discarded by direct gap edit',{before:beforeGapView,after:afterGapView});
-  out.checks.cameraAwarePlateGap={before:gapBefore.s,after:gapAfter.s,oracle:gapExpected,pointer:gapGesture,viewPreserved:true,
+  out.checks.cameraAwarePlateGap={before:gapBefore.s,after:gapAfter.s,oracle:gapExpected,targetHits:gapPts.targetHits,pointer:gapGesture,viewPreserved:true,
    visible:{voltage:await shown(page,'web','voltageV'),field:await shown(page,'web','fieldEy'),charge:await shown(page,'web','chargeNC')},screenshot:await screenshot(page,'web','camera-aware-gap-t0')};
   await selectBalance(page,'web'); // restores the independently balanced stock and resets time.
   await attachEvents(page,'web');
@@ -299,7 +363,7 @@ async function auditWeb(browser,url,allowedOrigin){
   for(const k of ['dropHeightMm','dropVyMmS','dropAcceleration','dropChargeC','dropElectricForceN','dropWeightN','fieldEy','chargeNC','voltageV'])
    close('live probe must preserve '+k,liveAfter.s[k],liveBefore.s[k],1e-8);
   must(Math.abs(liveAfter.s.phiPV-liveBefore.s.phiPV)>1,'Live probe φP did not change',{before:liveBefore.s.phiPV,after:liveAfter.s.phiPV});
-  out.checks.liveProbeAfterTime={time:liveBefore.s.t,before:liveBefore.s,after:liveAfter.s,pointer:liveGesture,
+  out.checks.liveProbeAfterTime={time:liveBefore.s.t,before:liveBefore.s,after:liveAfter.s,targetHits:livePts.targetHits,pointer:liveGesture,
    screenshot:await screenshot(page,'web','live-probe-after-time')};
   must(!out.errors.console.length&&!out.errors.page.length&&!out.errors.external.length,'Web page errors or external requests detected',out.errors);
   out.status='SCOPED_PASS';
@@ -335,7 +399,7 @@ async function auditFile(browser,fileUrl){
   close('standalone height edit leaves initial velocity zero',moved.s.dropVyMmS,0,1e-9);
   const p2={...p,dropStartFrac:target};
   const oracle=await checkReadouts(page,'file',moved.s,p2,'File after initial-height touch');
-  out.checks.nativeInitialDropHeight={before:stock.s,after:moved.s,parameterBefore:p.dropStartFrac,parameterAfter:newFrac,oracle,pointer:gesture,
+  out.checks.nativeInitialDropHeight={before:stock.s,after:moved.s,parameterBefore:p.dropStartFrac,parameterAfter:newFrac,oracle,targetHits:pts.targetHits,pointer:gesture,
    screenshot:await screenshot(page,'file','initial-drop-height-touch')};
   out.checks.hiddenLayerNoop=await selectLayerHiddenNoop(page,cdp,'file');
   await page.getByTestId('sf-play-pause').first().click();
@@ -344,13 +408,15 @@ async function auditFile(browser,fileUrl){
   const late=await read(page,'file'),lateFrac=await value(page,'file','dropStartFrac');
   must(late.s.t>=.12,'Standalone initial-only case did not advance',{t:late.s.t});
   const lg=geometry({...p,dropStartFrac:lateFrac}),latePoint=mapPoint(late.v,late.box,{x:lg.dropX,y:-lg.h+2*lg.h*lateFrac});
+  const lateTarget=await canvasHitTests(page,'file',[{id:'late-initial-drop-handle',...latePoint}]);
+  must(lateTarget.every(x=>x.targetCanvas&&x.insideCanvasRect),'Late initial-only handle must target the actual canvas',{lateTarget});
   await page.evaluate(()=>{window.__e02TouchEvents=[];});
   await touchDispatch(cdp,'touchStart',[{...latePoint,id:62}]);await touchDispatch(cdp,'touchEnd',[]);await page.waitForTimeout(100);
   const afterLate=await read(page,'file'),afterLateFrac=await value(page,'file','dropStartFrac');
   close('initial-height edit is unavailable after time starts',afterLateFrac,lateFrac,1e-12);
   close('late forbidden edit preserves drop height',afterLate.s.dropHeightMm,late.s.dropHeightMm,1e-9);
   close('late forbidden edit preserves simulation time',afterLate.s.t,late.s.t,1e-9);
-  out.checks.initialOnlyGate={time:late.s.t,parameterBefore:lateFrac,parameterAfter:afterLateFrac,
+  out.checks.initialOnlyGate={time:late.s.t,parameterBefore:lateFrac,parameterAfter:afterLateFrac,targetHits:lateTarget,
    dropHeightBefore:late.s.dropHeightMm,dropHeightAfter:afterLate.s.dropHeightMm,events:await events(page),
    screenshot:await screenshot(page,'file','initial-only-after-time-noop')};
   const singleFileSource=fs.readFileSync('apps/singlefile-exporter/src/SingleFileApp.tsx','utf8');
@@ -379,7 +445,7 @@ try{
  report.status=ok?'SCOPED_PASS':'HOLD';
  report.limitations=[
   'One Chromium browser context, 1440x900 CSS viewport and DPR 1; CDP-generated isTrusted touch pointer events are browser events, not physical touch hardware.',
-  'Standalone file camera gesture remains NOT_RUN/unsupported when the pinned nativeCameraGestures allow-list omits capacitorSlice; no silent mouse fallback.',
+  'Standalone file camera gesture remains NOT_RUN; no silent mouse fallback.',
   'Only the millikan-oil-drop-balance initial-state and live-observation roles are touched; this does not repeat/requalify any of the eight prior representative stock rows.',
   'Build-to-source identity is UNKNOWN unless PHYSFORGE_BUILD_SHA is supplied and independently matched.',
   'Full E02 A-G/whole-model strict acceptance, other browser engines, mobile layouts, full-screen/projector, high-DPI, and physical devices remain NOT_RUN.'
