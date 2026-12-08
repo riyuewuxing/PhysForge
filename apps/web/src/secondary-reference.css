@@ -523,3 +523,38 @@
   [data-testid="analysis-lab-drawer"] .pf-sec-modal-shell,
   [data-testid="export-studio-drawer"] .pf-sec-modal-shell { min-height:0; }
 }
+
+/* UI-R03: actual drawer audit exposed 30u action targets and a 20u
+   palette input beside 38u shared menu targets. Scale action controls, not
+   data-table rows, native checkbox glyphs or the content preview itself.
+   The five drawers use the same layout unit and 44px minimum as the tools.
+   Keep annotation canvas chrome and print layouts outside this change. */
+@media screen and (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
+  :is(.pf-sec-modal-shell,.pf-sec-palette-shell,.pf-sec-drawer-shell) {
+    --pf-sec-action-hit: max(44px, calc(38 * var(--pf-sec-unit)));
+  }
+  :is(.pf-sec-modal-shell,.pf-sec-palette-shell,.pf-sec-drawer-shell)
+  :is(.pf-sec-btn,.pf-sec-tab,.pf-sec-btn-primary,.pf-sec-btn-cyan,.pf-sec-btn-amber,.pf-sec-btn-danger,.pf-sec-input,.pf-sec-select,[data-testid="command-palette-input"]) {
+    min-height:var(--pf-sec-action-hit);
+    min-width:0;
+  }
+  :is(.pf-sec-modal-shell,.pf-sec-palette-shell,.pf-sec-drawer-shell)
+  :is(.pf-sec-btn,.pf-sec-tab,.pf-sec-btn-primary,.pf-sec-btn-cyan,.pf-sec-btn-amber,.pf-sec-btn-danger) {
+    font-size:calc(13 * var(--pf-sec-unit));
+    padding-block:calc(5 * var(--pf-sec-unit));
+    overflow-wrap:anywhere;
+  }
+  :is(.pf-sec-modal-shell,.pf-sec-palette-shell,.pf-sec-drawer-shell) .pf-sec-header button[aria-label^="关闭"] {
+    min-width:var(--pf-sec-action-hit);
+    min-height:var(--pf-sec-action-hit);
+    flex-shrink:0;
+  }
+  :is(.pf-sec-modal-shell,.pf-sec-palette-shell,.pf-sec-drawer-shell) .pf-sec-title {
+    min-width:0; overflow-wrap:anywhere;
+  }
+  :is(.pf-sec-modal-shell,.pf-sec-palette-shell,.pf-sec-drawer-shell) .pf-sec-title > svg { flex-shrink:0; }
+  [data-testid="command-palette-input"] { min-width:0; }
+  [data-testid="teaching-pack-drawer"] .pf-sec-header > .no-print {
+    flex-wrap:wrap; justify-content:flex-end; min-width:0;
+  }
+}
