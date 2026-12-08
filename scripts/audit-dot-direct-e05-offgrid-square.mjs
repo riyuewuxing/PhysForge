@@ -26,9 +26,9 @@ const PINNED=[
   ['simulations/em-wireframe-rotation/direct-manipulation.test.ts','0d826b64dca56734fec5170d29049dca3a7067de'],
   ['apps/web/src/store/useClassroomStore.ts','4fd6cc3af64a23ca680c89a3ae60fd7134877d4b'],
   ['apps/web/src/components/RightControlPanel.tsx','6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730'],
-  ['apps/web/src/components/SimulationStage.tsx','12aad4dfd6561d97d97941f969cce131f5cff8cb'],
+  ['apps/web/src/components/SimulationStage.tsx','b6e3917f1bf28d82be2ef64effb9691ea6a36655'],
   ['apps/web/src/components/DirectScalarControls.tsx','ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx','b31d22fb0f9de92ac57fdda73d00aaced7432cbc'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx','2d3fae5d373e8dab3e648162656afa6eb17537ba'],
   ['apps/singlefile-exporter/export.mjs','0e8099e5bec793ccf75c72a2d57f983a6eec17bc'],
   ['scripts/visual-audit.mjs','d16be8bfe52288d66dd30804c570b8ebee7d2c45']
 ];
@@ -232,7 +232,7 @@ function checkEntryOracle(frame,params){
     emfV:frame.emfV,currentA:frame.currentA,ampereForceN:frame.ampereForceN,
     jouleHeatJ:q,kineticEnergyJ:kinetic,energyResidualJ:frame.energyResidualJ,
     independent:{fluxWb:flux,cuttingFactorWbPerM:gradient,emfV:emf,currentA:current,ampereForceN:force,
-      kineticJ:kinetic,jouleHeatJ:q,energyResidualJ}};
+      kineticJ:kinetic,jouleHeatJ:q,energyResidualJ:energyResidual}};
 }
 async function waitPaused(page){
   await page.waitForFunction(offline=>{
