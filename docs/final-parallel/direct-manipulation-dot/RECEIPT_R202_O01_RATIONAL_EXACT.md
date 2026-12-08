@@ -1,0 +1,7 @@
+# R202: independent rational grating proof in both real hosts
+
+[R197 run 48069002933](https://github.com/riyuewuxing/PhysForge/actions/runs/48069002933), source `3d1d9b86e6d152de98c9ed5a04d5c4cca5acca2e`, artifact `16171321643`, verified ZIP SHA-256 `776455a0cb7f63af462e272d47210e02cad6dbc2165e74119476a8a02d370156`. Matched six original PNGs and actual file-origin standalone HTML SHA-256 `91f4dd18b9b9ded4386eaf9e0d809c67712b706c4309df6cd9fead2f7517b59e`. No browser/external-resource errors. Only `grating-rational-missing` accepted, not whole red workflow.
+
+Actual model-local input with native Apply changes λ 500→550 nm then pitch d 5→6 μm. Inspector and drawn state agree. With a=2 μm, d/a changes 2.5→3, so allowable central profile remains centered and missing orders are now 3,6,9. Independently sampled true canvas second-order allowed intensity is within .00379 of the analytical reference across both hosts; third-order suppression within .00277. These are bounded sampled display errors, not rendered negative light values or full optical pass.
+
+Three other stock cases held. The invalid overlap stock actually rendered λ589 on both and must be compared against its authored preset; two earlier non-grid optical wavelengths hit slider-attribute synchronization assertions. Use exact follow-up, never repeat rational proof. No whole O01 or formal V4 admission. Ledgers validated at 129 Web,128 file,126 both and same two complete direct candidates.
