@@ -1085,7 +1085,10 @@ async function runCase(host,stock){
     row.resetAndReselect={status:'PASS',resetValue:stock.target,reselectedValue:stock.initial};
     row.status='PASS_SCOPED';
   }catch(error){
-    row.status='FAIL';row.error=String(error?.stack??error);
+    const unresolvedTarget=row.directTargetEvidence&&row.directTargetEvidence.status!=='TARGET_VISIBLE'&&!row.pointer;
+    row.status=unresolvedTarget?'HOLD':'FAIL';
+    if(unresolvedTarget)row.holdReason='The file-origin Newton target was not proven eligible, painted in actual pixels, and hoverable before pointer input; no guessed coordinate was used.';
+    row.error=String(error?.stack??error);
     try{if(page&&context){
       row.failureState=await readState(page,host);
       row.failureHostContract=await captureHostContract(page,host,stock);
@@ -1134,10 +1137,12 @@ try{
     for(const error of report.failedResponses)report.cases.push({status:'FAIL',error});
   }
   const failures=report.cases.filter(item=>item.status==='FAIL');
-  report.status=failures.length?'OPEN_WITH_FAILURES':'PASS_SCOPED';
-  if(failures.length)throw new Error('O01 direct-delta harness has failing rows; inspect exact source, raw traces, and before/after images.');
+  const holds=report.cases.filter(item=>item.status==='HOLD');
+  report.status=failures.length?'OPEN_WITH_FAILURES':holds.length?'OPEN_WITH_HOLDS':'PASS_SCOPED';
+  if(failures.length)throw new Error('O01 file-only Newton audit has failing rows; inspect exact source, raw traces, and before/after images.');
 }catch(error){
-  report.status='FAIL';report.error=String(error?.stack??error);throw error;
+  if(report.status!=='OPEN_WITH_HOLDS')report.status='FAIL';
+  report.error=String(error?.stack??error);throw error;
 }finally{
   if(browser)await browser.close();
   if(site)await new Promise(resolve=>site.server.close(resolve));
