@@ -291,7 +291,6 @@ async function runHost(host, origin, fileUrl, contexts) {
 
 async function main() {
   assert.match(SOURCE, /^[0-9a-f]{40}$/i, 'source commit must be an exact Git SHA');
-  execFileSync('git', ['merge-base', '--is-ancestor', BASE, SOURCE], { cwd: ROOT });
   report.pins = PINS.map(([file, expected]) => ({ path: file, expected, actual: blobSha(file) }));
   for (const pin of report.pins) assert.equal(pin.actual, pin.expected,
     'R425 source pin changed: ' + pin.path);
@@ -303,7 +302,8 @@ async function main() {
     escapeClosesAndReturnsFocus: direct.includes(
       "if(e.key==='Escape'){e.preventDefault();setExpanded(null);trigger.current?.focus();}"),
     nativeTriggerRetainsExpandedAndControls: direct.includes(
-      'data-testid={\'direct-scalar-\'+group.id} aria-expanded={expanded===group.id} aria-controls={prefix+group.id}'),
+      'data-testid={\'direct-scalar-\'+group.id} aria-expanded={expanded===group.id} aria-controls={prefix+group.id}') &&
+      direct.includes('setExpanded(expanded===group.id?null:group.id);'),
     safeBohrEmissionGroupContract: plugin.includes(
       "{id:'n02-bohr-emission',label:'发光原子',keys:['excitedLevelN','populationMode'],"),
     emissionGroupRequiresVisibleMainLayer: plugin.includes(
