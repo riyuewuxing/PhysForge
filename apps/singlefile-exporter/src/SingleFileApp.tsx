@@ -184,7 +184,7 @@ const mirrorScope=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='sel
 const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
 const initialApparatusDrag=relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
-const directPhaseAllowed=(p:ParamRecord)=>(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous');
+const directPhaseAllowed=(p:ParamRecord)=>(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom');
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
 const baseMeasuredScope=legacyScope||relativitySlice||advancedSlice||rollingSlice||electricalErrorSlice||mechanicsErrorSlice||circuitSlice||mechanicsSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||thermoSlice||thermalCycleSlice||atomicSlice||nuclearSlice||orbitCompareSlice;
@@ -703,7 +703,11 @@ export const SingleFileApp: React.FC = () => {
         canvas.dataset.b1Viewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
         canvas.dataset.b1Time=String(frame.t);
       }
-      if(odeSlice&&frame)canvas.dataset.odeView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+      if(odeSlice&&frame){
+        const model=targetPlugin as unknown as typeof import('../../../simulations/builder-custom-ode-lab/plugin.js').builderCustomOdeLabPlugin;
+        const physicalParams=pm as Parameters<typeof model.b5ChartOrdinateScale>[0];
+        canvas.dataset.odeView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,ordinateScale:model.b5ChartOrdinateScale(physicalParams)});
+      }
       if(odeSlice&&frame)canvas.dataset.odeRendered=JSON.stringify({t:frame.t,template:pm.template,...frame.observables});
       if(mechanicsSlice&&frame)canvas.dataset.b4Rendered=JSON.stringify({t:frame.t,scenario:pm.scenario,...frame.observables});
 

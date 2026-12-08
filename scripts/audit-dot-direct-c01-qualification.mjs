@@ -512,8 +512,10 @@ async function testGeometryAndScalar(setup) {
   if (await setup.page.getByTestId('preset-select').count()) {
     await setup.page.getByTestId('preset-select').selectOption(preset);
   } else {
-    assert.equal(setup.offlineFile, model + '-' + preset + '.html',
-      'standalone stock reset needs the exact preset-named export when no selector exists');
+    assert.equal(setup.offlineFile,model+'-'+preset+'.html','load the exact preset-named standalone first');
+    const row=setup.page.locator('[data-preset-id="'+preset+'"]');
+    await row.waitFor({state:'visible'});
+    await clickControl(setup.page,row);
   }
   await waitFrame(setup.page, f =>
     f.rolling.shape === 'solid-sphere' && f.rolling.m === 2 &&
@@ -627,7 +629,8 @@ async function testCancelLifecycle(setup) {
   const target = await pagePointForWorld(canvas, initial, { x: 5 * SPEED_SCALE, y: 1.24 - 0.09 });
   await assertCanvasTarget(page, start);
   await assertCanvasTarget(page, target);
-  const beforeCount = await page.evaluate(() => window.__pfAuditPointers.length);
+  const beforeCount=await page.evaluate(()=>window.__pfAuditPointers.length);
+  const beforeLifecycle=await page.evaluate(()=>window.__pfAuditPointerLifecycle.length);
   const session = await context.newCDPSession(page);
   let started = false;
   try {
@@ -653,14 +656,14 @@ async function testCancelLifecycle(setup) {
     started = false;
     await page.waitForFunction(({ index }) =>
       window.__pfAuditPointerLifecycle.slice(index).some(item => item.type === 'pointercancel'),
-      { index: beforeCount }, { timeout: 5000 });
+      { index: beforeLifecycle }, { timeout: 5000 });
     const afterCancel = await readParameter(page, 'v0Mps');
     await page.waitForTimeout(80);
     close(await readParameter(page, 'v0Mps'), afterCancel, 1e-8,
       'cancel must release the captured edit rather than apply delayed stale movement');
     const lifecycle = await page.evaluate(({ index }) =>
       window.__pfAuditPointerLifecycle.slice(index),
-      { index: beforeCount });
+      { index: beforeLifecycle });
     const canceled = lifecycle.filter(item => item.type === 'pointercancel');
     const lost = lifecycle.filter(item => item.type === 'lostpointercapture');
     if (!lost.length) report.holds.push({ item: 'lostpointercapture lifecycle', reason: 'this browser did not emit an observed lostpointercapture event after touchCancel; pointercancel is independently verified.' });

@@ -1,4 +1,4 @@
-name: PhysForge Dot half-life sample and theoretical mean at their actual times R48
+name: PhysForge Dot actual reset for educational half-life R51
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

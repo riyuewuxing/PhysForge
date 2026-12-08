@@ -302,7 +302,8 @@ async function runVariant(browser, site, variant, file) {
     await run.page.waitForTimeout(120);
     assert.deepEqual(await readSafeFrame(run.page, run.canvasId), checkpoint);
     // Real reset restores the authorized initial sample; it never changes the seed.
-    await run.page.getByRole('button', { name: '复位', exact: true }).click();
+    const resetControl=run.offline?run.page.getByRole('button',{name:'复位',exact:true}):run.page.getByTestId('btn-reset').first();
+    await resetControl.click();
     await run.page.waitForFunction(({ canvas, N0, seed }) => {
       const r = window.__pfN03HalfLifeRead?.(canvas);
       return r && r.t === 0 && r.nucleiCountN0 === N0 && r.seed === seed;

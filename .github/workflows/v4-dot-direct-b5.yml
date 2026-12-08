@@ -1,4 +1,4 @@
-name: PhysForge Dot disconnected harmonic actual template and analytic playback R48
+name: PhysForge Dot measured offline harmonic ordinate transform R51
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

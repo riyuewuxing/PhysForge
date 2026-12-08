@@ -1,4 +1,4 @@
-name: PhysForge Dot C01 qualification applicability matrix R49
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R51
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
