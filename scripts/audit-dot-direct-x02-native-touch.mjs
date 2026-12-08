@@ -18,6 +18,7 @@
  *
  * Usage:
  *   node scripts/audit-dot-direct-x02-native-touch.mjs both
+ *   node scripts/audit-dot-direct-x02-native-touch.mjs offline-current-limit
  *   [--web-origin=http://127.0.0.1:4173]
  *   [--offline-html=artifacts/direct-offline-html/x02-bulb-divider-vs-limit.html]
  *   [--out=artifacts/direct-x02-native-touch]
@@ -42,9 +43,14 @@ const args=Object.fromEntries(process.argv.slice(2).filter(a=>a.startsWith('--')
   return i<0?[a.slice(2),'true']:[a.slice(2,i),a.slice(i+1)];
 }));
 const requested=process.argv.slice(2).find(a=>!a.startsWith('--'))||'both';
-if(!['both','web','offline'].includes(requested)) throw new Error('Usage: node scripts/audit-dot-direct-x02-native-touch.mjs [both|web|offline] [--web-origin=...] [--offline-html=...] [--out=...]');
-const hosts=requested==='both'?['web','offline']:[requested];
-const outRoot=path.resolve(args.out||OUT);
+const offlineCurrentLimitOnly=requested==='offline-current-limit';
+if(!['both','web','offline','offline-current-limit'].includes(requested))
+  throw new Error('Usage: node scripts/audit-dot-direct-x02-native-touch.mjs [both|web|offline|offline-current-limit] [--web-origin=...] [--offline-html=...] [--out=...]');
+const hosts=requested==='both'?['web','offline']:offlineCurrentLimitOnly?['offline']:[requested];
+const wiringModes=offlineCurrentLimitOnly?['current-limit']:['voltage-divider','current-limit'];
+const skipPreviouslyVerifiedLayerNoop=offlineCurrentLimitOnly;
+const defaultOut=offlineCurrentLimitOnly?'artifacts/direct-x02-native-touch-offline-current-limit':OUT;
+const outRoot=path.resolve(args.out||defaultOut);
 const offlineHtml=path.resolve(args['offline-html']||offlineDefault);
 fs.mkdirSync(outRoot,{recursive:true});
 
@@ -53,9 +59,11 @@ const report={
   schema:'physforge.dot-direct.x02-native-touch.v1',
   mission:'Trusted mobile-width touch edit, camera landmark invariance, and hidden-main-layer no-op',
   scope:{model:MODEL,preset:PRESET,hosts,viewport:{width:WIDTH,height:HEIGHT,deviceScaleFactor:DPR,isMobile:true},
-    wiringModes:['voltage-divider','current-limit'],tap:{from:START,to:TARGET},
+    wiringModes,tap:{from:START,to:TARGET},runMode:requested,
     setupSequence:['open the authored compact controls','select/verify the exact seeded preset and actual visible native wiring select','close the actual panel and assert rendered physical-state invariance','touch the measured handle centre on the actual canvas','after pointerdown, use a one-CSS-pixel real same-route move only if trusted capture is not already observed; require same-pointer capture and verify actual stage telemetry before the main drag'],
     touchType:'Chromium CDP trusted touch events with two emulated touch points available; no physical device tested',
+    skippedBecauseAlreadyVerified:skipPreviouslyVerifiedLayerNoop?['Standalone voltage-divider touch and standalone main-layer hidden no-op are reused from R256; this run isolates only the fresh-fixture current-limit drag.']:[],
+    reusedEvidence:skipPreviouslyVerifiedLayerNoop?[{run:48085037704,artifact:16177748045,scope:'Web both bulb wirings and Web hidden-main no-op; standalone voltage-divider touch and standalone hidden-main no-op. Only standalone current-limit touch is newly tested here.'}]:[],
     excluded:['pinch/pan/wheel camera gestures','caliper-jaw and micrometer-thimble touch (remain a separate gate)',
       'all-mode whole-model acceptance','real lab hardware']},
   source:{githubSha:process.env.GITHUB_SHA||null,githubRef:process.env.GITHUB_REF||null,buildSha:process.env.PHYSFORGE_BUILD_SHA||null},
@@ -524,12 +532,12 @@ async function hiddenLayerNoop(host,page,cdp,lastInfo,lastPoint){
     cameraInvariant:true,status:'PASS_SCOPED'};
   report.rows.push(row);
 }
-async function runHost(host,origin){
+async function runHost(host,origin,{wiringModes:hostWiringModes=['voltage-divider','current-limit'],skipLayerNoop=false}={}){
   const session=await openHost(host,origin);
   report.hosts[host]={touchEnv:session.touchEnv,viewport:{width:WIDTH,height:HEIGHT,dpr:DPR},status:'RUNNING'};
   try{
     let latest=null;
-    for(const wiring of ['voltage-divider','current-limit']){
+    for(const wiring of hostWiringModes){
       try{
         if(latest)await reset(session.page,host);
         latest=await runWiring(host,session.page,session.cdp,wiring);
@@ -539,10 +547,10 @@ async function runHost(host,origin){
         report.hosts[host].status='HOLD';
       }
     }
-    if(latest){
+    if(latest&&!skipLayerNoop){
       try{await hiddenLayerNoop(host,session.page,session.cdp,latest.infoAfter,latest.lastPoint);}
       catch(error){report.rows.push({host,negativeControl:'hidden main-layer touch no-op',status:'HOLD',error:String(error?.stack||error)});report.hosts[host].status='HOLD';}
-    }else{
+    }else if(!latest){
       report.rows.push({host,negativeControl:'hidden main-layer touch no-op',status:'NOT_RUN',reason:'No visible touch gate reached this prerequisite'});
       report.hosts[host].status='HOLD';
     }
@@ -568,7 +576,7 @@ try{
   browser=await launchBrowser();
   report.hosts={};
   for(const host of hosts){
-    try{await runHost(host,webOrigin);}
+    try{await runHost(host,webOrigin,{wiringModes,skipLayerNoop:skipPreviouslyVerifiedLayerNoop});}
     catch(error){
       report.hosts[host]={status:'HOLD',error:String(error?.stack||error)};
       report.rows.push({host,status:'HOLD',error:String(error?.stack||error)});
@@ -582,7 +590,7 @@ try{
 }finally{
   report.completedAt=new Date().toISOString();
   fs.writeFileSync(path.join(outRoot,'report.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({status:report.status,hosts:report.hosts,rows:report.rows.map(r=>({host:r.host,wiring:r.wiring,negativeControl:r.negativeControl,status:r.status})),
+  console.log(JSON.stringify({status:report.status,runMode:requested,hosts:report.hosts,rows:report.rows.map(r=>({host:r.host,wiring:r.wiring,negativeControl:r.negativeControl,status:r.status})),
     output:path.join(outRoot,'report.json'),offlineHtml:report.files.offlineHtml,webOrigin:report.source.webOrigin},null,2));
   if(browser)await browser.close();
   if(site?.server)await new Promise(resolve=>site.server.close(resolve));
