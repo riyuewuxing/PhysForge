@@ -24,9 +24,10 @@ export function layoutB5HandleCaption(
   text: string,
   mark: number,
   obstacles: readonly LabelObstacle[],
-  searchRings=1
+  searchRings=1,
+  minimumWidth=600
 ): B5HandleCaption | null {
-  if(vp.width<600||vp.height<300)return null;
+  if(vp.width<minimumWidth||vp.height<300)return null;
   const rawScale=Math.min(vp.width/1024,vp.height/571);
   const scale=rawScale>1.15?rawScale:1;
   const idleFont='bold '+Math.round(11*scale)+'px sans-serif';
@@ -40,8 +41,8 @@ export function layoutB5HandleCaption(
   const height=Math.ceil(2*Math.max(idle.actualBoundingBoxAscent,idle.actualBoundingBoxDescent,hover.actualBoundingBoxAscent,hover.actualBoundingBoxDescent)+2*padding);
   const gap=9*mark+5*scale;
   const candidates:{x:number;y:number}[]=[];
-  // Only the calibrated-paper caption opts into extra rings; default B5,
-  // N02 and S04 keep the previously accepted six placements exactly.
+  // Calibrated-paper and opt-in portrait S04 may search extra rings;
+  // every other call keeps the previously accepted six placements exactly.
   for(let ring=0;ring<searchRings;ring++){
     const g=gap+ring*Math.max(12,16*scale);
     candidates.push(
