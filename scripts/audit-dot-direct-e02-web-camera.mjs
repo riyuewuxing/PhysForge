@@ -80,6 +80,7 @@ const close=(a,b,t,msg)=>must(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a
 function git(args){try{return execFileSync('git',args,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{return null;}}
 function rect(r){return{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};}
 function camera(v){return{scale:v.scale,offsetX:v.offsetX,offsetY:v.offsetY,width:v.width,height:v.height};}
+function stateSha(rendered){return SHA(Buffer.from(JSON.stringify(rendered)));}
 function anchor(v,cursorX,cursorY){
  const dx=cursorX-v.width*.45,dy=cursorY-v.height*.5;
  return{x:(dx-v.offsetX)/v.scale,y:(dy-v.offsetY)/v.scale};
@@ -206,13 +207,15 @@ async function safeBackgroundPoint(page,view){
 function assertPhysicalInvariant(before,after,label){
  assertStock(after,label);
  assert.deepEqual(after,before,label+' complete data-capacitor-rendered state is unchanged');
+ return stateSha(after);
 }
 async function runWeb(page){
  const row={host:'Web',model:MODEL,preset:PRESET,expectedFullPresetParameters:STOCK_PARAMS,status:'HOLD',baseline:null,pan:null,wheel:null,reset:null,
   nativeTrace:null,errors:[]};
  try{
   const base=await selectActualStock(page);
-  row.baseline={rendered:base.rendered,view:camera(base.view),boxes:base.view.boxes,canvasRect:rect(base.canvasRect),buffer:base.canvasBuffer};
+  const baselineStateSha=stateSha(base.rendered);
+  row.baseline={rendered:base.rendered,renderedStateSha256:baselineStateSha,view:camera(base.view),boxes:base.view.boxes,canvasRect:rect(base.canvasRect),buffer:base.canvasBuffer};
   report.snapshots.baseline=row.baseline;
   assertStock(base.rendered,'baseline');
   must(base.rendered.t===0&&base.view.width===Math.floor(base.canvasRect.width)&&base.view.height===Math.floor(base.canvasRect.height),
@@ -233,13 +236,14 @@ async function runWeb(page){
   await page.waitForFunction(({oldX,oldY})=>{try{const v=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorView||'null');
    return v&&(Math.abs(v.offsetX-oldX)>2||Math.abs(v.offsetY-oldY)>2);}catch{return false;}},
    {oldX:base.view.offsetX,oldY:base.view.offsetY},{timeout:8000});
-  const panned=await read(page);assertPhysicalInvariant(base.rendered,panned.rendered,'after native pan');
+  const panned=await read(page),panStateSha=assertPhysicalInvariant(base.rendered,panned.rendered,'after native pan');
+  assert.equal(panStateSha,baselineStateSha,'pan preserves SHA-256 of complete rendered physical state');
   close(panned.view.scale,base.view.scale,.001,'pan leaves camera scale invariant');
   close(panned.view.offsetX,base.view.offsetX+dx,2,'native horizontal pan matches physical pointer delta');
   close(panned.view.offsetY,base.view.offsetY+dy,2,'native vertical pan matches physical pointer delta');
   row.pan={start:panStart,end:panEnd,expectedDelta:{x:dx,y:dy},cameraBefore:camera(base.view),cameraAfter:camera(panned.view),
-   renderedStateDigestEqual:true,renderedState:panned.rendered};
-  report.snapshots.afterPan={rendered:panned.rendered,view:camera(panned.view),boxes:panned.view.boxes,canvasRect:rect(panned.canvasRect),buffer:panned.canvasBuffer};
+   renderedStateDigestEqual:true,renderedStateSha256:panStateSha,renderedState:panned.rendered};
+  report.snapshots.afterPan={rendered:panned.rendered,renderedStateSha256:panStateSha,view:camera(panned.view),boxes:panned.view.boxes,canvasRect:rect(panned.canvasRect),buffer:panned.canvasBuffer};
   row.panScreenshot=await capture(page,'e02-closed-stock-web-camera-pan');
 
   const zoomPoint=await safeBackgroundPoint(page,panned.view);
@@ -256,7 +260,8 @@ async function runWeb(page){
   await page.mouse.wheel(0,-120);
   await page.waitForFunction(({scale})=>{try{const v=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorView||'null');
    return v&&v.scale>scale+1e-4;}catch{return false;}},{scale:panned.view.scale},{timeout:8000});
-  const zoomed=await read(page);assertPhysicalInvariant(base.rendered,zoomed.rendered,'after anchored wheel zoom');
+  const zoomed=await read(page),zoomStateSha=assertPhysicalInvariant(base.rendered,zoomed.rendered,'after anchored wheel zoom');
+  assert.equal(zoomStateSha,baselineStateSha,'wheel zoom preserves SHA-256 of complete rendered physical state');
   must(zoomed.view.scale>panned.view.scale,'trusted wheel actually changes camera scale');
   const anchorAfter=anchor(zoomed.view,cx,cy);
   close(anchorAfter.x,anchorBefore.x,1e-6,'wheel preserves cursor anchored camera-space x');
@@ -265,8 +270,8 @@ async function runWeb(page){
   close(zoomed.view.height,panned.view.height,0,'wheel does not resize virtual viewport height');
   row.wheel={point:zoomPoint,stageRect,cameraBefore:camera(panned.view),cameraAfter:camera(zoomed.view),
    cursorLocal:{x:cx,y:cy},cameraSpaceAnchorBefore:anchorBefore,cameraSpaceAnchorAfter:anchorAfter,
-   defaultPreventedExpected:true,renderedStateDigestEqual:true,renderedState:zoomed.rendered};
-  report.snapshots.afterWheel={rendered:zoomed.rendered,view:camera(zoomed.view),boxes:zoomed.view.boxes,canvasRect:rect(zoomed.canvasRect),buffer:zoomed.canvasBuffer};
+   defaultPreventedExpected:true,renderedStateDigestEqual:true,renderedStateSha256:zoomStateSha,renderedState:zoomed.rendered};
+  report.snapshots.afterWheel={rendered:zoomed.rendered,renderedStateSha256:zoomStateSha,view:camera(zoomed.view),boxes:zoomed.view.boxes,canvasRect:rect(zoomed.canvasRect),buffer:zoomed.canvasBuffer};
   row.wheelScreenshot=await capture(page,'e02-closed-stock-web-camera-wheel');
 
   const reset=page.getByTestId('btn-reset-view');
@@ -275,7 +280,8 @@ async function runWeb(page){
   await page.waitForFunction(({scale,offsetX,offsetY})=>{try{const v=JSON.parse(document.querySelector('[data-testid="simulation-canvas"]')?.dataset.capacitorView||'null');
    return v&&Math.abs(v.scale-scale)<1e-4&&Math.abs(v.offsetX-offsetX)<.5&&Math.abs(v.offsetY-offsetY)<.5;}catch{return false;}},
    {scale:base.view.scale,offsetX:base.view.offsetX,offsetY:base.view.offsetY},{timeout:8000});
-  const resetState=await read(page);assertPhysicalInvariant(base.rendered,resetState.rendered,'after separate camera reset');
+  const resetState=await read(page),resetStateSha=assertPhysicalInvariant(base.rendered,resetState.rendered,'after separate camera reset');
+  assert.equal(resetStateSha,baselineStateSha,'camera reset preserves SHA-256 of complete rendered physical state');
   close(resetState.view.scale,base.view.scale,1e-4,'camera reset restores initial stock scale');
   close(resetState.view.offsetX,base.view.offsetX,.5,'camera reset restores initial horizontal offset');
   close(resetState.view.offsetY,base.view.offsetY,.5,'camera reset restores initial vertical offset');
@@ -290,7 +296,7 @@ async function runWeb(page){
    'exactly one trusted cancelable wheel reached canvas and Stage consumed it',trace.wheel);
   must(trace.click.some(e=>e.trusted&&e.targetResetButton),'separate camera reset is activated by trusted real-button click');
   row.nativeTrace=trace;report.events={pan:row.pan,wheel:row.wheel,reset:{button:'btn-reset-view',cameraBefore:camera(zoomed.view),cameraAfter:camera(resetState.view),renderedStateDigestEqual:true,trustedClick:true}};
-  report.snapshots.afterReset={rendered:resetState.rendered,view:camera(resetState.view),boxes:resetState.view.boxes,canvasRect:rect(resetState.canvasRect),buffer:resetState.canvasBuffer};
+  report.snapshots.afterReset={rendered:resetState.rendered,renderedStateSha256:resetStateSha,view:camera(resetState.view),boxes:resetState.view.boxes,canvasRect:rect(resetState.canvasRect),buffer:resetState.canvasBuffer};
   row.resetScreenshot=await capture(page,'e02-closed-stock-web-camera-reset');
   must(report.browserErrors.length===0,'browser console/page-error list empty',report.browserErrors);
   must(report.externalRequests.length===0,'no external network requests were made',report.externalRequests);
