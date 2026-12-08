@@ -1,4 +1,4 @@
-name: PhysForge Dot M11 exact discrete mode and scalar schema (R219)
+name: PhysForge Dot M11 exact discrete mode and scalar schema (R225)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

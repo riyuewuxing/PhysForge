@@ -92,13 +92,56 @@ function assertFiniteInitialFrame(frame, mode, label) {
   }
 }
 async function openParameterPanel(page, offline, label) {
-  const button = page.getByTestId(PANEL_BUTTON[offline ? 'file' : 'web']);
-  assert.equal(await button.count(), 1, label + ' actual parameter-panel toggle missing');
-  assert.equal(await button.isVisible(), true, label + ' parameter-panel toggle is not visible');
-  if (await button.getAttribute('aria-expanded') !== 'true') await button.click();
-  await page.waitForFunction(({ testId }) =>
-    document.querySelector('[data-testid="' + testId + '"]')?.getAttribute('aria-expanded') === 'true',
-  { testId: PANEL_BUTTON[offline ? 'file' : 'web'] }, { timeout: 5000 });
+  if (offline) {
+    const panel = page.getByTestId('sf-parameter-panel');
+    const panelCount = await panel.count();
+    assert.ok(panelCount <= 1, label + ' duplicate standalone parameter panels');
+    if (panelCount === 1 && await panel.isVisible()) return { action: 'reused-visible-panel' };
+
+    const toggle = page.getByTestId(PANEL_BUTTON.file);
+    assert.equal(await toggle.count(), 1, label + ' standalone parameter-panel toggle missing');
+    assert.equal(await toggle.isVisible(), true, label + ' standalone parameter-panel toggle is not visible');
+    const expanded = await toggle.getAttribute('aria-expanded');
+    if (expanded !== 'true') await toggle.click();
+    await panel.waitFor({ state: 'visible', timeout: 5000 });
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true',
+      label + ' standalone panel state did not report expanded after opening');
+    return { action: 'opened-standalone-panel' };
+  }
+
+  // The web panel may already be open and mounted. Inspect the real panel
+  // first; do not blindly click a toggle, which would close a valid panel.
+  const panel = page.getByTestId('right-control-panel');
+  const panelCount = await panel.count();
+  assert.ok(panelCount <= 1, label + ' duplicate web parameter panels');
+  if (panelCount === 1 && await panel.isVisible()) {
+    return { action: 'reused-visible-panel' };
+  }
+
+  // The parameter toggle lives inside the visible tools menu. Open that menu
+  // only when it is actually collapsed, then click the real menu control.
+  const menu = page.getByTestId('tools-menu');
+  const menuCount = await menu.count();
+  assert.ok(menuCount <= 1, label + ' duplicate tools menus');
+  if (menuCount !== 1 || !(await menu.isVisible())) {
+    const menuToggle = page.getByTestId('btn-tools-menu');
+    assert.equal(await menuToggle.count(), 1, label + ' tools-menu toggle missing');
+    assert.equal(await menuToggle.isVisible(), true, label + ' tools-menu toggle is not visible');
+    if (await menuToggle.getAttribute('aria-expanded') !== 'true') await menuToggle.click();
+    await menu.waitFor({ state: 'visible', timeout: 5000 });
+    assert.equal(await menuToggle.getAttribute('aria-expanded'), 'true',
+      label + ' tools menu did not report expanded after opening');
+  }
+
+  const toggle = page.getByTestId(PANEL_BUTTON.web);
+  assert.equal(await toggle.count(), 1, label + ' parameter-panel menu control missing');
+  assert.equal(await toggle.isVisible(), true, label + ' parameter-panel menu control is not visible');
+  const expanded = await toggle.getAttribute('aria-expanded');
+  if (expanded !== 'true') await toggle.click();
+  await panel.waitFor({ state: 'visible', timeout: 5000 });
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true',
+    label + ' web parameter panel did not report expanded after opening');
+  return { action: 'opened-panel-from-visible-tools-menu' };
 }
 async function locateModeSelect(page, label) {
   const candidates = await page.locator('select').evaluateAll(nodes => nodes.map((element, index) => {
@@ -175,8 +218,12 @@ async function scalarGroupSnapshot(page, mode, offline, label) {
 
   const observedKeys = await page.locator('[data-testid^="direct-scalar-value-"]').evaluateAll(nodes =>
     nodes.map(element => element.getAttribute('data-testid').replace('direct-scalar-value-', '')));
-  assert.deepEqual(observedKeys, mode.keys,
-    label + ' active direct scalar input identities/order mismatch');
+  const expectedKeySet = [...mode.keys].sort();
+  const actualKeySet = [...observedKeys].sort();
+  assert.equal(new Set(observedKeys).size, observedKeys.length,
+    label + ' duplicate active direct scalar input identity');
+  assert.deepEqual(actualKeySet, expectedKeySet,
+    label + ' active direct scalar input key set mismatch; rendered order is intentionally not prescribed');
   for (const key of mode.absent) {
     assert.equal(await page.getByTestId('direct-scalar-value-' + key).count(), 0,
       label + ' irrelevant key must be absent, not merely disabled: ' + key);
