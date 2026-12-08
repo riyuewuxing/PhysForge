@@ -20,13 +20,14 @@ const CONTACT_ID=801; // CDP ID only; the DOM pointer ID is observed independent
 const OUT=path.resolve(ROOT,'artifacts/dot-direct-w02-web-cancel-retry-r293');
 const SOURCE=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const PRODUCT_PIN='755b9ad5357cf1eef33ac1bb2c37930f42aa6364'; // exact R293 product
-const PRODUCT=(process.env.PHYSFORGE_PRODUCT_SHA||PRODUCT_PIN).trim();
+const PRODUCT=(process.env.PHYSFORGE_PRODUCT_SHA||SOURCE).trim();
+const R293_WEB_PRODUCT_BLOBS=[["simulations/wave-2d-ripple-fdtd/diagram.ts","011d912b31c36c3e291675483c094631fe87aa08"],["simulations/wave-2d-ripple-fdtd/engine.ts","249281de6a20c9126877c1688bfbcd80c23ab7bb"],["simulations/wave-2d-ripple-fdtd/plugin.ts","e66ddf0ea920f5cea4fb97fd1938325ee2ac5218"],["simulations/wave-2d-ripple-fdtd/presets.ts","87b6a694cb87f231f85840c55d1087746b991bca"],["apps/web/src/components/SimulationStage.tsx","f1f7df16aabd1a8d5e8d9f0312f275704ad9a815"],["apps/web/src/App.tsx","474fb402dd40d8d87cb23c1f59dbfb0173e62480"],["apps/web/src/index.css","a50d601152c5f906aef2a2725f907eb4f9eb9ac1"],["packages/sim-sdk/src/controlHandles.ts","27fb029fe8df212b028ec4f9c239353bfa63d46b"]];
 const SHA=b=>createHash('sha256').update(b).digest('hex');
 const report={
   schema:'physforge.dot-direct.w02-web-cancel-retry-r293.v1',
   scope:'Cancellation retry only: actual trusted Web pointercancel negative control for W02 exact authored fdtd-refraction-snell at t=0, 1440x900, exact R293 product. One 18 CSS px background movement establishes real input threshold/capture; camera is snapshotted afterward. No pinch/reset replay, receiver, scalar edit, file://, presentation, pan/wheel acceptance replay, or product/shared UI changes.',
   model:MODEL,preset:PRESET,host:'public Web only',viewport:VIEWPORT,
-  sourceCommit:SOURCE,productSource:PRODUCT,requestedProduct:(process.env.PHYSFORGE_PRODUCT_SHA||PRODUCT_PIN).trim(),build:null,
+  sourceCommit:SOURCE,productSource:PRODUCT,requestedProduct:PRODUCT,r293ProductContentBase:PRODUCT_PIN,build:null,
   priorEvidence:{receipt:'R292 run 48111549933 / artifact 16190319989',
     pinch:'PASS_SCOPED_WEB_PINCH',cameraOnlyReset:'PASS_SCOPED_WEB_CAMERA_ONLY_RESET',
     cancellation:'HOLD: single touch did not emit gotpointercapture after only tiny movement; no product defect claimed.',
@@ -332,9 +333,11 @@ async function runCancelRetry(origin){
 }
 async function main(){
   if(!/^[0-9a-f]{40}$/i.test(SOURCE))throw new Error('Audit source must be pinned to full Git SHA');
-  assert.equal(PRODUCT,PRODUCT_PIN,'Refusing to run against anything except exact R293 product');
+  assert.equal(PRODUCT,SOURCE,'Web product build must be stamped with the exact integrated checkout');
+  report.r293WebDependencyPins=R293_WEB_PRODUCT_BLOBS.map(([path,expected])=>({path,expected,actual:execFileSync('git',['rev-parse','HEAD:'+path],{cwd:ROOT,encoding:'utf8'}).trim()}));
+  for(const p of report.r293WebDependencyPins)assert.equal(p.actual,p.expected,'R293 pinned Web product file differs: '+p.path);
   report.build=verifyBuild();
-  assert.equal(report.build.status,'VERIFIED','Exact Web build provenance matches R293 product SHA');
+  assert.equal(report.build.status,'VERIFIED','Exact integrated Web build provenance matches pinned R293 product content');
   const started=await startDistServer();site=started;browser=await launchBrowser();
   report.browser=browser.version();report.webOrigin=site.origin;
   await runCancelRetry(site.origin);
