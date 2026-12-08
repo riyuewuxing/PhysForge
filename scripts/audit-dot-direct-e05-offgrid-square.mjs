@@ -95,7 +95,7 @@ const report={
   source:SOURCE,baseline:BASELINE,host:offline?'disconnected file:// SingleFile host':'served Web host',
   fixture:offline?offlineHtml:null,model:MODEL,preset:PRESET,viewport:VIEWPORT,
   scope:'One benign ideal classroom rectangular closed-loop stock entering one uniform field; trusted local total-R edit at t=0 and independent non-boundary partial-overlap Faraday/Lenz/Ohm/energy readback. No real apparatus or hardware.',
-  sourcePins,errors:[],events:[],images:[],rows:[],status:'HOLD'
+  sourcePins,controls:[],errors:[],events:[],images:[],rows:[],status:'HOLD'
 };
 fs.mkdirSync(out,{recursive:true});
 const site=offline?null:await startDistServer();
