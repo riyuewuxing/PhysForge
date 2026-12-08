@@ -3009,7 +3009,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
 
-    const { effectiveVp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    const { effectiveVp, frameOrigin, projectionOrigin } = computeEffectiveViewport(baseVp, drawState);
     const generatorFrozen=p.meta.id==='em-ac-generator-rms'&&b1Drag?.kind==='handle'?b1Drag.frozen:undefined;
     const vp=b1Frozen??generatorFrozen??effectiveVp;
     if (directScalarRoot.current) {
@@ -3714,7 +3714,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if(p.meta.id==='stse-gravity-assist-rendezvous'&&frame&&drawState!==null){canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:latestRef.current.activeFrameId,frameOrigin,
       trailCount:(drawState as GravityAssistRendezvousState).trail.length,
       trailStart:(drawState as GravityAssistRendezvousState).trail[0]?.t,
-      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory});}
+      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,stockStory:orbitStockStory,observationFrame:latestRef.current.activeFrameId,frameOrigin,projectionOrigin});}
     if(p.meta.id==='stse-em-launch-regen-brake'&&pm.mode==='regen-brake'&&frame&&drawState!==null){canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});}
     if(p.meta.id==='stse-em-devices-suite'&&frame&&drawState!==null){canvas.dataset.deviceRendered=JSON.stringify({device:pm.device,demoTime:frame.t,...p.engine.computeObservables(drawState,pm),...(pm.device==='cyclotron'?{cyclotronAnalyticalEnergyJ:(drawState as EmDevicesState).cyclotronAnalyticalEnergyJ}:{})});if(deviceFrame&&deviceSafe){const b=deviceFrame.bounds,a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.deviceFraming=JSON.stringify({automatic:deviceAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:deviceSafe,readout:deviceReadoutArea});}else delete canvas.dataset.deviceFraming;}else delete canvas.dataset.deviceFraming;
     if(p.meta.id==='modern-nuclear-recoil-decay'&&frame&&drawState!==null){canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});const b=nuclearClassroomBounds(pm.mode,vp),a=worldToScreen(b.minX,b.maxY,vp),z=worldToScreen(b.maxX,b.minY,vp);canvas.dataset.nuclearFraming=JSON.stringify({automatic:nuclearAutomatic,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:{left:a.x,right:z.x,top:a.y,bottom:z.y},lane:nuclearLane(),stockStory:nuclearStockStory});}else delete canvas.dataset.nuclearFraming;

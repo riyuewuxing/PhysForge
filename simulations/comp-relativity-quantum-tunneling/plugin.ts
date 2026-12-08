@@ -139,6 +139,9 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
       else if(d.kind==='text'){const q=m.toScreen(d.x,d.y);ctx.font='500 '+Math.max(10,Math.min(Math.round(15*mark),m.len(.105)))+'px system-ui,sans-serif';ctx.textAlign=d.align==='start'?'left':d.align==='end'?'right':'center';ctx.textBaseline='middle';ctx.fillText(d.text,q.x,q.y);}
     }
     ctx.restore();
+    if(ctx.canvas?.dataset&&p.mode==='minkowski-relativity'){
+      ctx.canvas.dataset.relativityQuantumViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+    }
     if(ctx.canvas?.dataset)ctx.canvas.dataset.relativityQuantumRendered=JSON.stringify({t:s.t,mode:p.mode,params:p,bounds:relativityViewBounds(p,vp),obs:computeObservables(s),
       ...(p.mode==='tdse-tunneling'?{support:potentialSupport(s.potential),N:TDSE_GRID_N,dx:TDSE_DX,energy:s.energyExpectation,initialEnergy:s.initialEnergy,peakDensity:Math.max(...Array.from(s.psiRe,(v,j)=>v*v+s.psiIm[j]!**2))}:
       {event:relativityEventPoint(p),lorentz:solveLorentzInterval(p.lorentzBeta,p.eventX,p.eventCt),turn:{x:5*p.lorentzBeta,ct:5},reunion:{x:0,ct:10}})});

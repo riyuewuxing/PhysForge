@@ -182,8 +182,9 @@ const inductionScope=targetPlugin.paramSchema.some(f=>f.key==='rodMode')&&target
 const deviceScope=targetPlugin.paramSchema.some(f=>f.key==='device'&&f.kind==='select'&&f.options.some(o=>o.value==='hall-sensor')&&f.options.some(o=>o.value==='mass-spectrometer'));
 const mirrorScope=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='magnetic-mirror')&&f.options.some(o=>o.value==='tokamak'));
 const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
-const initialApparatusDrag=boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
+const initialApparatusDrag=relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
+const directPhaseAllowed=(p:ParamRecord)=>(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous');
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
 const baseMeasuredScope=legacyScope||relativitySlice||advancedSlice||rollingSlice||electricalErrorSlice||mechanicsErrorSlice||circuitSlice||mechanicsSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||thermoSlice||thermalCycleSlice||atomicSlice||nuclearSlice||orbitCompareSlice;
@@ -567,6 +568,7 @@ export const SingleFileApp: React.FC = () => {
         const origin=relative?{x:obs.bodyX??0,y:obs.bodyY??0}:{x:0,y:0},ppm=getPixelsPerMeter(vp);
         const observationFrameId=relative?'planet-frame':'ground';
         targetPlugin.renderCanvas(ctx,drawState,pm,{...vp,theme:th,observationFrameId,offsetX:vp.offsetX-origin.x*ppm,offsetY:vp.offsetY+origin.y*ppm},layerSet);
+        if(frame)canvas.dataset.orbitCompareViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX-origin.x*ppm,offsetY:vp.offsetY+origin.y*ppm,observationFrame:observationFrameId,frameOrigin:origin,projectionOrigin:origin});
         if(frame)canvas.dataset.orbitCompareRendered=JSON.stringify({mode:pm.mode,flybySide:pm.flybySide,rendezvousBurn:pm.rendezvousBurn,outerTime:frame.t,observationFrame:observationFrameId,frameOrigin:origin,...obs});
       }else if(inductionScope)targetPlugin.renderCanvas(ctx,drawState,pm,{...vp,theme:th,...{inductionLabelSafe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}}},layerSet);
       else {
@@ -585,7 +587,7 @@ export const SingleFileApp: React.FC = () => {
       // and coordinate mapper as the workbench.
       if(directCanvasSlice){
         const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
-        const handles=masked||initialApparatusDrag&&(latestRef.current.isPlaying||scrub!==null||frame?.t!==0)?[]:visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet);
+        const handles=masked||!directPhaseAllowed(pm)||initialApparatusDrag&&(latestRef.current.isPlaying||scrub!==null||frame?.t!==0)?[]:visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet);
         const mark=Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571));
         if(thermoSlice)canvas.dataset.thermoDirectTargets=JSON.stringify({
           time:frame?.t,playing:latestRef.current.isPlaying,scrub,masked,layers,
@@ -1212,7 +1214,7 @@ export const SingleFileApp: React.FC = () => {
                   }
                 }
                 if(directDragRef.current)return;
-                const allowed=state!==null&&!(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0));
+                const allowed=state!==null&&directPhaseAllowed(cur.params)&&!(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0));
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
                 const h=allowed?pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))):undefined;
@@ -1249,7 +1251,7 @@ export const SingleFileApp: React.FC = () => {
                 }
                 const drag=directDragRef.current;
                 if(drag){
-                  if(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||simulationTimeRef.current!==0))return;
+                  if(!directPhaseAllowed(cur.params)||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||simulationTimeRef.current!==0))return;
                   if(drag.pointerId!==e.pointerId||drag.handle.requiredLayer&&!cur.activeLayers.includes(drag.handle.requiredLayer))return;
                   const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,vp));
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,...patch});
@@ -1261,7 +1263,7 @@ export const SingleFileApp: React.FC = () => {
                 if(e.pointerType==='touch')return;
                 const frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
                 const state=frame?.state??simStateRef.current;
-                if(state===null||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0))return;
+                if(state===null||!directPhaseAllowed(cur.params)||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0))return;
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
                 const id=pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))?.id??null;
