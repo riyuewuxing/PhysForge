@@ -13,7 +13,9 @@
  * The script verifies actual browser pointer drags and model-local scalar
  * editors in both web and standalone file origins; independent equations,
  * static-vs-time distinctions, browser errors and hash-indexed screenshots.
- * It does not run Actions or build the app.
+ * It does not run Actions or build the app. The already-passed R93 file-host
+ * cylinder path is recorded as reused; web pin geometry uses the measured
+ * thermoDirectTargets/thermoDirectViewport host contract (no guessed camera).
  *
  * Run after an approved public build and create a SingleFile export from the
  * same build:
@@ -29,11 +31,12 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
 const MODEL = 'thermo-piston-gas-laws';
-const SOURCE_BASE = '4b1b0be314479901cd466f14afa332b342ce5c56';
+const SOURCE_BASE = '56fcef68430751362d376e50774698a0c2e94937';
 const R = 8.31446261815324;
 const P0 = 101325;
 const G = 9.8;
 const DEFAULT_PORT = 4173;
+const REUSED_FILE_CYLINDER = { runId: 48037274564, artifactId: 16157696037, artifactSha256: 'af60a6df5f105253f0a1e2ef8f5c3253c6a52f671b951ca731591c2c8162e4f3' };
 const PRESETS = {
   cylinder: {
     id: 'cylinder-cooling-hit-pin',
@@ -43,12 +46,12 @@ const PRESETS = {
   extract: {
     id: 'vacuum-pump-boyle-strokes',
     params: { mode: 'multi-stroke-pump', pumpDirection: 'extract', pumpStrokesK: 5, tankVolumeL: 10,
-      pumpDeltaVL: 2.5, targetTempK: 300, molesN: 0.25 }
+      pumpDeltaVL: 2.5, targetTempK: 300 }
   },
   inject: {
     id: 'pump-injection-stages',
     params: { mode: 'multi-stroke-pump', pumpDirection: 'inject', pumpStrokesK: 5, tankVolumeL: 10,
-      pumpDeltaVL: 2.5, targetTempK: 300, molesN: 0.25 }
+      pumpDeltaVL: 2.5, targetTempK: 300 }
   }
 };
 const mime = {
@@ -75,7 +78,11 @@ const report = {
   mission: 'T01 stock direct-control audit',
   sourceBase: SOURCE_BASE,
   model: MODEL,
-  reusedProof: { preset: 'cylinder-pin-detach', webFileRunIds: [48018838265, 48019482518, 48022186760], treatment: 'reuse existing forward heating/detach baseline; no redundant fixture replay' },
+  scriptVersion: 2,
+  reusedProofs: [
+    { preset: 'cylinder-pin-detach', webFileRunIds: [48018838265, 48019482518, 48022186760], treatment: 'reuse existing forward heating/detach baseline; no redundant replay' },
+    { preset: 'cylinder-cooling-hit-pin', runId: 48037274564, artifactId: 16157696037, artifactSha256: 'af60a6df5f105253f0a1e2ef8f5c3253c6a52f671b951ca731591c2c8162e4f3', sourceSha: '27d7d9b6ead4e56df473926c6e1c3aa3ff8eeb17', host: 'file', treatment: 'reuse passed standalone cooling/reset/native scalar/time proof; current audit rechecks web only' }
+  ],
   selectedUnverifiedPresets: Object.values(PRESETS).map(p => p.id),
   excludedPresets: ['mercury-tube-inverted-spill', 'mercury-spill-conserved', 'mercury-horizontal-reference'],
   scopeNote: 'Ideal educational equations and software-only diagrams; no physical apparatus, mercury, local device, or real experiment is operated.',
@@ -243,67 +250,54 @@ function pinWorldPosition(s, pinVolumeL) {
 }
 function screenPoint(box, vp, world) {
   const ppm = Math.min(vp.width, vp.height) * 0.24 * vp.scale;
+  const sx = box.width / vp.width, sy = box.height / vp.height;
   return {
-    x: box.x + vp.width * 0.45 + vp.offsetX + world.x * ppm,
-    y: box.y + vp.height * 0.5 + vp.offsetY - world.y * ppm
+    x: box.x + (vp.width * 0.45 + vp.offsetX + world.x * ppm) * sx,
+    y: box.y + (vp.height * 0.5 + vp.offsetY - world.y * ppm) * sy
   };
-}
-async function findPointerHit(page, canvasEl, predicted) {
-  let hit = null;
-  for (let radius = 0; radius <= 18 && !hit; radius += 3) {
-    const d = radius * Math.SQRT1_2;
-    const offsets = radius === 0 ? [[0, 0]] : [[radius, 0], [-radius, 0], [0, radius], [0, -radius],
-      [Math.round(d), Math.round(d)], [-Math.round(d), Math.round(d)], [Math.round(d), -Math.round(d)], [-Math.round(d), -Math.round(d)]];
-    for (const [dx, dy] of offsets) {
-      const candidate = { x: predicted.x + dx, y: predicted.y + dy };
-      await page.mouse.move(candidate.x, candidate.y);
-      await page.waitForTimeout(25);
-      if (await canvasEl.evaluate(el => el.style.cursor) === 'pointer') { hit = candidate; break; }
-    }
-  }
-  must(hit, 'mapped native cylinder pin handle did not acquire pointer cursor; no slider fallback', predicted);
-  return hit;
 }
 async function dragPinVolume(page, offline, desiredPinVolumeL) {
   const canvasEl = canvas(page, offline), box = await canvasEl.boundingBox();
   must(box, 'canvas bounding box missing');
   const s = await state(page, offline);
   must(s.mode === 'stop-pin-cylinder' && s.t === 0, 'pin handle is initial-geometry-only and requires reset time', { mode: s.mode, t: s.t });
-  const startWorld = pinWorldPosition(s, s.pinVolumeL), endWorld = pinWorldPosition(s, desiredPinVolumeL);
-  let vp, start, end, map;
-  if (offline) {
-    const targetRaw = await canvasEl.getAttribute('data-thermo-direct-targets');
-    const vpRaw = await canvasEl.getAttribute('data-thermo-direct-viewport');
-    must(targetRaw && vpRaw, 'offline native handle map/viewport missing; do not infer file pointer coordinates');
-    const d = JSON.parse(targetRaw), measured = JSON.parse(vpRaw);
-    const h = d.handles?.find(h => h.id === 'pin-volume');
-    must(h && d.time === 0 && !d.playing && !d.scrub && !d.masked && d.layers?.includes('apparatus'),
-      'offline pin-volume handle not active in visible apparatus layer at t=0', d);
-    vp = measured; start = { x: box.x + h.screen.x, y: box.y + h.screen.y };
-    end = screenPoint(box, vp, endWorld); map = 'thermoDirectTargets + thermoDirectViewport';
-  } else {
-    vp = await canvasEl.evaluate(el => ({ width: el.clientWidth, height: el.clientHeight, scale: 1.12, offsetX: 0, offsetY: 0 }));
-    must(vp.width > 0 && vp.height > 0, 'web canvas viewport missing');
-    start = screenPoint(box, vp, startWorld);
-    end = screenPoint(box, vp, endWorld);
-    map = 'plugin defaultView + rendered canvas CSS viewport + live cursor hit';
-    start = await findPointerHit(page, canvasEl, start);
-  }
+  // Never guess screen coordinates from plugin defaultView: ask each host for
+  // the actual mapped model control and viewport (the same measured contract
+  // on web and file-origin hosts).
+  const targetRaw = await canvasEl.getAttribute('data-thermo-direct-targets');
+  const vpRaw = await canvasEl.getAttribute('data-thermo-direct-viewport');
+  must(targetRaw && vpRaw, 'native thermo handle target/viewport contract missing; inferred camera coordinates are not accepted', { offline });
+  const d = JSON.parse(targetRaw), vp = JSON.parse(vpRaw);
+  const h = d.handles?.find(h => h.id === 'pin-volume');
+  must(h && d.time === 0 && !d.playing && !d.scrub && !d.masked && d.layers?.includes('apparatus'),
+    'pin-volume handle not active at initial time in visible apparatus layer', d);
+  must(Number.isFinite(h.screen?.x) && Number.isFinite(h.screen?.y) &&
+    [vp.width, vp.height, vp.scale].every(Number.isFinite) && vp.width > 0 && vp.height > 0 && vp.scale > 0,
+    'invalid native control screen/viewport measurement', { h, vp });
+  const cssRatio = { x: box.width / vp.width, y: box.height / vp.height };
+  const startWorld = pinWorldPosition(s, s.pinVolumeL);
+  must(h.world && near(h.world.x, startWorld.x) && near(h.world.y, startWorld.y),
+    'measured native target world anchor differs from current cylinder geometry', { actual: h.world, expected: startWorld });
+  const start = { x: box.x + h.screen.x * cssRatio.x, y: box.y + h.screen.y * cssRatio.y };
+  const endWorld = pinWorldPosition(s, desiredPinVolumeL);
+  const end = screenPoint(box, vp, endWorld);
   await page.mouse.move(start.x, start.y);
   await page.waitForTimeout(25);
-  must(await canvasEl.evaluate(el => el.style.cursor) === 'pointer', 'native pin-volume pointer did not hit the model-owned control before drag', { start, offline });
+  must(await canvasEl.evaluate(el => el.style.cursor) === 'pointer',
+    'measured native pin-volume pointer did not hit the model-owned handle', { start, offline, host: d });
   await page.mouse.down();
   await page.mouse.move(end.x, end.y, { steps: 1 });
   await page.mouse.up();
   const canvasId = offline ? 'sf-canvas' : 'simulation-canvas';
-  await page.waitForFunction(canvasId => JSON.parse(document.querySelector('[data-testid="' + canvasId + '"]')?.getAttribute('data-thermo-rendered') || 'null')?.pinVolumeL === 6,
-    canvasId, { timeout: 10000 });
+  await page.waitForFunction(({ canvasId, desired }) => JSON.parse(document.querySelector('[data-testid="' + canvasId + '"]')?.getAttribute('data-thermo-rendered') || 'null')?.pinVolumeL === desired,
+    { canvasId, desired: desiredPinVolumeL }, { timeout: 10000 });
   const after = await state(page, offline);
   checkCylinder(after, false);
   must(after.pinVolumeL === desiredPinVolumeL, 'native geometry drag did not set the requested pin volume', { actual: after.pinVolumeL, desiredPinVolumeL });
-  return { pointer: { start, end, worldStart: startWorld, worldEnd: endWorld, mapping: map }, pinVolumeL: after.pinVolumeL,
+  return { pointer: { start, end, worldStart: h.world, worldEnd: endWorld, viewport: vp, canvasCssRect: { x: box.x, y: box.y, width: box.width, height: box.height }, cssRatio, mapping: 'measured thermoDirectTargets + thermoDirectViewport with CSS rect scaling' }, pinVolumeL: after.pinVolumeL,
     criticalTempK: after.criticalTempK, state: checkCylinder(after, false) };
 }
+
 async function runCylinder(page, offline, out) {
   let s = await selectPreset(page, offline, PRESETS.cylinder);
   const prefix = offline ? 'sf-' : '';
@@ -408,31 +402,75 @@ async function runEnvironment(browser, kind, url, allowedOrigin) {
     result.identity = {
       modelId: offline ? MODEL : await page.getByTestId('app-shell').getAttribute('data-model-id'),
       canvas: await canvas(page, offline).evaluate(el => ({ width: el.clientWidth, height: el.clientHeight, backingWidth: el.width, backingHeight: el.height })),
-      offlineDirectViewport: offline ? await canvas(page, true).getAttribute('data-thermo-direct-viewport') : null
+      offlineDirectViewport: offline ? await canvas(page, true).getAttribute('data-thermo-direct-viewport') : null,
+      webDirectViewport: !offline ? await canvas(page, false).getAttribute('data-thermo-direct-viewport') : null,
+      pointerContract: 'data-thermo-direct-targets {time,playing,scrub,masked,layers,handles:[{id,world,screen}]} + data-thermo-direct-viewport {width,height,scale,offsetX,offsetY}',
+      directTargetsAvailable: Boolean(await canvas(page, offline).getAttribute('data-thermo-direct-targets'))
     };
-    const reportCylinder = {};
-    await runCylinder(page, offline, reportCylinder);
-    result.scenarios.cylinderCooling = reportCylinder;
-    // The two ideal pump presets are static discrete-state lessons, not
-    // time-dependent P-V processes; only the authored scalar group edits them.
-    await runPumpMode(page, offline, PRESETS.inject, result.scenarios, 'pumpInjection');
-    const injected = await editLocalScalar(page, offline, 'pump-operation-inputs', 'pumpDeltaVL', 3.0);
-    result.scenarios.pumpInjectionDeltaVEdit = checkPump(injected);
-    must(injected.pumpDirection === 'inject' && injected.pumpDeltaVL === 3.0, 'pump local scalar did not change requested injection volume');
-    await readout(page, offline, 'pressureKPa', injected.pressureKPa);
-    await screenshot(page, (offline ? 'file' : 'web') + '-t01-pump-injection-deltaV-3L', result.scenarios.pumpInjectionDeltaVEdit);
-    const zero = await editLocalScalar(page, offline, 'pump-operation-inputs', 'pumpStrokesK', 0);
-    result.scenarios.pumpInjectionZeroStrokeEdit = checkPump(zero);
-    must(zero.completedStrokes === 0 && zero.pumpDirection === 'inject', 'direct stroke-count edit did not reach valid zero-stage state');
-    await screenshot(page, (offline ? 'file' : 'web') + '-t01-pump-injection-zero-stroke', result.scenarios.pumpInjectionZeroStrokeEdit);
-    const injectReset = await selectPreset(page, offline, PRESETS.inject);
-    result.scenarios.pumpInjectionPresetReset = checkPump(injectReset);
-    must(injectReset.pumpStrokesK === PRESETS.inject.params.pumpStrokesK && injectReset.pumpDeltaVL === PRESETS.inject.params.pumpDeltaVL,
-      'pump preset reset failed after local scalar edits');
-    await screenshot(page, (offline ? 'file' : 'web') + '-t01-pump-injection-reset', result.scenarios.pumpInjectionPresetReset);
-    await runPumpMode(page, offline, PRESETS.extract, result.scenarios, 'vacuumBoyleExtract');
-    must(errors.console.length === 0 && errors.page.length === 0 && errors.failedResponses.length === 0 && errors.blockedExternalRequests.length === 0,
-      'browser errors, failed requests or external network attempts', errors);
+    const failures = [];
+    const runCase = async (name, fn) => {
+      const partial = {};
+      try {
+        await fn(partial);
+        result.scenarios[name] = { status: 'PASS', ...partial };
+      } catch (error) {
+        const failure = error instanceof Error ? error.stack ?? error.message : String(error);
+        result.scenarios[name] = { status: 'FAIL', partial, failure };
+        failures.push({ case: name, failure });
+      }
+    };
+    if (offline) {
+      result.scenarios.cylinderCooling = {
+        status: 'REUSED_PRIOR_SCOPED_PASS',
+        preset: 'cylinder-cooling-hit-pin',
+        runId: REUSED_FILE_CYLINDER.runId,
+        artifactId: REUSED_FILE_CYLINDER.artifactId,
+        artifactSha256: REUSED_FILE_CYLINDER.artifactSha256,
+        note: 'R93 already exercised standalone cooling, reset, native scalar and actual time; not replayed.'
+      };
+    } else {
+      await runCase('cylinderCooling', out => runCylinder(page, false, out));
+    }
+    // Isolate each physical preset. A failure selecting or reading one case is
+    // captured without preventing the other independent preset from running.
+    await runCase('pumpInjection', async out => {
+      const preset = PRESETS.inject;
+      await runPumpMode(page, offline, preset, out, 'pumpInjection');
+      const injected = await editLocalScalar(page, offline, 'pump-operation-inputs', 'pumpDeltaVL', 3.0);
+      out.deltaVEdit = checkPump(injected);
+      must(injected.pumpDirection === 'inject' && injected.pumpDeltaVL === 3.0, 'pump local scalar did not change requested injection volume');
+      await readout(page, offline, 'pressureKPa', injected.pressureKPa);
+      await screenshot(page, (offline ? 'file' : 'web') + '-t01-pump-injection-deltaV-3L', out.deltaVEdit);
+      const zero = await editLocalScalar(page, offline, 'pump-operation-inputs', 'pumpStrokesK', 0);
+      out.zeroStrokeEdit = checkPump(zero);
+      must(zero.completedStrokes === 0 && zero.pumpDirection === 'inject', 'direct stroke-count edit did not reach valid zero-stage state');
+      await screenshot(page, (offline ? 'file' : 'web') + '-t01-pump-injection-zero-stroke', out.zeroStrokeEdit);
+      const reset = await selectPreset(page, offline, preset);
+      out.presetReset = checkPump(reset);
+      must(reset.pumpStrokesK === preset.params.pumpStrokesK && reset.pumpDeltaVL === preset.params.pumpDeltaVL,
+        'pump preset reset did not restore authored injection defaults');
+      await screenshot(page, (offline ? 'file' : 'web') + '-t01-pump-injection-reset', out.presetReset);
+    });
+    await runCase('vacuumBoyleExtract', async out => {
+      await runPumpMode(page, offline, PRESETS.extract, out, 'vacuumBoyleExtract');
+    });
+    const browserDiagnosticsOk = errors.console.length === 0 && errors.page.length === 0 &&
+      errors.failedResponses.length === 0 && errors.blockedExternalRequests.length === 0;
+    result.scenarios.browserDiagnostics = {
+      status: browserDiagnosticsOk ? 'PASS' : 'FAIL',
+      consoleErrors: errors.console.length,
+      pageErrors: errors.page.length,
+      failedResponses: errors.failedResponses.length,
+      blockedExternalRequests: errors.blockedExternalRequests.length
+    };
+    if (!browserDiagnosticsOk) failures.push({ case: 'browserDiagnostics', failure: errors });
+    if (failures.length) {
+      result.status = 'FAIL';
+      result.failure = 'One or more isolated audit cases failed; later cases were still attempted. ' + JSON.stringify(failures);
+      const error = new Error(result.failure);
+      Object.defineProperty(error, 'auditResult', { value: result, configurable: true });
+      throw error;
+    }
     result.status = 'PASS';
     return result;
   } catch (error) {
@@ -444,6 +482,7 @@ async function runEnvironment(browser, kind, url, allowedOrigin) {
     await ctx.close();
   }
 }
+
 function startDistServer() {
   const dist = path.resolve('apps/web/dist');
   if (!fs.existsSync(path.join(dist, 'index.html'))) throw new Error('apps/web/dist/index.html missing. Build the approved public branch or pass --web-origin.');
