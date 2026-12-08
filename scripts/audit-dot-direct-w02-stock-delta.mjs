@@ -326,6 +326,8 @@ async function runRow(browser,host,row,origin,exported){
   assert.ok(after,'edited actual renderer state is present');
   assertT0Unchanged(before,after,row.key,row.id+' '+host);
   result.input=inputEvidence;
+  for(const key of ['scale','offsetX','offsetY'])close(afterSnapshot.view[key],beforeSnapshot.view[key],1e-10,
+   row.id+' camera remains fixed during the native parameter edit ('+key+')');
   result.after={params:stateParams(after),geometry:after.geometry,
    fieldTime:after.fieldTime,stepsRun:after.stepsRun,screenAverageSamples:after.screenAverageSamples,
    actualViewport:afterSnapshot.view,canvasRect:afterSnapshot.rect,buffer:afterSnapshot.canvas};
@@ -346,6 +348,7 @@ async function runRow(browser,host,row,origin,exported){
   result.status='RED';
   result.error=String(error?.stack||error);
   if(session.page&&!session.page.isClosed()){
+   try{result.pointerFailureTrace=await session.page.evaluate(()=>window.__w02DirectPointerTrace||[]);}catch{}
    try{result.failureState=await read(session.page,host==='file');}catch{}
    try{result.failureImage=await screenshot(session.page,host,row.id+'-'+host+'-failure');}catch{}
    try{result.failurePage=await fullScreenshot(session.page,row.id+'-'+host+'-failure');}catch{}
