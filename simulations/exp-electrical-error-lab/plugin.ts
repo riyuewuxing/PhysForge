@@ -31,7 +31,10 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 function snap(value:number,step:number,digits:number):number{
-  return Number((Math.round(value/step)*step).toFixed(digits));
+  const units=value/step;
+  // Recover decimal-grid midpoints such as 0.375 / 0.05 that can round to 7.499999999999999 in binary.
+  const nearest=Math.round(units+Number.EPSILON*Math.max(1,Math.abs(units))*4);
+  return Number((nearest*step).toFixed(digits));
 }
 
 const paramSchema: readonly ParamFieldSpec<ElectricalErrorParams>[] = [
