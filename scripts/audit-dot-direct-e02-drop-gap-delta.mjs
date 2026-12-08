@@ -112,15 +112,16 @@ async function param(run, key) {
     if (!wasOpen) {
       await summary.click();
       openedByAudit = true;
-      await disclosure.waitFor({ state: 'visible' });
-      assert.equal(await disclosure.evaluate(el => el.open), true,
-        key + ' opened the authored parameter disclosure');
-      await input.waitFor({ state: 'visible' });
     }
     report.rows[run.key].detailsReadbacks = report.rows[run.key].detailsReadbacks || [];
   }
   let value;
   try {
+    if (openedByAudit && disclosure) {
+      await disclosure.waitFor({ state: 'visible' });
+      assert.equal(await disclosure.evaluate(el => el.open), true,
+        key + ' opened the authored parameter disclosure');
+    }
     if (!run.file) await input.waitFor({ state: 'visible' });
     const raw = Number(await input.inputValue());
     let display;
@@ -132,7 +133,7 @@ async function param(run, key) {
   } finally {
     if (openedByAudit && disclosure) {
       const summary = disclosure.locator('summary').first();
-      await summary.click();
+      if (await disclosure.evaluate(el => el.open)) await summary.click();
       await run.page.waitForTimeout(40);
       await paint(run.page);
       const closed = await disclosure.evaluate(el => !el.open);
