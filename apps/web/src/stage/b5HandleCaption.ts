@@ -23,7 +23,8 @@ export function layoutB5HandleCaption(
   point: {x:number;y:number},
   text: string,
   mark: number,
-  obstacles: readonly LabelObstacle[]
+  obstacles: readonly LabelObstacle[],
+  searchRings=1
 ): B5HandleCaption | null {
   if(vp.width<600||vp.height<300)return null;
   const rawScale=Math.min(vp.width/1024,vp.height/571);
@@ -38,14 +39,21 @@ export function layoutB5HandleCaption(
   const width=Math.ceil(Math.max(idle.width,hover.width,idle.actualBoundingBoxRight,hover.actualBoundingBoxRight)+2*padding);
   const height=Math.ceil(2*Math.max(idle.actualBoundingBoxAscent,idle.actualBoundingBoxDescent,hover.actualBoundingBoxAscent,hover.actualBoundingBoxDescent)+2*padding);
   const gap=9*mark+5*scale;
-  const candidates=[
-    {x:point.x+gap,y:point.y+gap},
-    {x:point.x-width-gap,y:point.y+gap},
-    {x:point.x+gap,y:point.y-height-gap},
-    {x:point.x-width-gap,y:point.y-height-gap},
-    {x:point.x-width/2,y:point.y+gap},
-    {x:point.x-width/2,y:point.y-height-gap}
-  ];
+  const candidates:{x:number;y:number}[]=[];
+  // Only the calibrated-paper caption opts into extra rings; default B5,
+  // N02 and S04 keep the previously accepted six placements exactly.
+  for(let ring=0;ring<searchRings;ring++){
+    const g=gap+ring*Math.max(12,16*scale);
+    candidates.push(
+      {x:point.x+g,y:point.y+g},
+      {x:point.x-width-g,y:point.y+g},
+      {x:point.x+g,y:point.y-height-g},
+      {x:point.x-width-g,y:point.y-height-g},
+      {x:point.x-width/2,y:point.y+g},
+      {x:point.x-width/2,y:point.y-height-g}
+    );
+    if(ring>0)candidates.push({x:point.x+g,y:point.y-height/2},{x:point.x-width-g,y:point.y-height/2});
+  }
   for(const a of candidates){
     const {x,y}=a;
     if(x<margin||x+width>vp.width-margin||y<margin||y+height>vp.height-margin)continue;
