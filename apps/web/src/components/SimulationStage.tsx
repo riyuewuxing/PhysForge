@@ -3173,7 +3173,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // The S02 readout is screen-space, not world-space. Keep it below the
       // fullscreen title and left of the formula card using the shell's layout
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
-      const directOrbitReadout=p.meta.id==='stse-gravity-assist-rendezvous'&&!requestedStoryDeckRef.current?finiteLane():undefined;
+      // S04's title uses the real overlapping header/panel lane. A portrait
+      // docked formula sibling can briefly intersect the canvas by a border pixel;
+      // it must not collapse the readout's horizontal allocation to the left edge.
+      const directOrbitCandidate=p.meta.id==='stse-gravity-assist-rendezvous'&&!requestedStoryDeckRef.current?finiteLane():undefined;
+      const directOrbitReadout=directOrbitCandidate&&directOrbitCandidate.right-directOrbitCandidate.left>=Math.min(220,vp.width*.6)
+        ? directOrbitCandidate
+        : directOrbitCandidate?orbitReadoutLaneRef.current??{left:16,right:Math.max(16,vp.width-16),top:12}:undefined;
       const presentationReadoutArea = (directOrbitReadout?{left:directOrbitReadout.left,right:directOrbitReadout.right,top:directOrbitReadout.top}:undefined) ?? deviceReadoutArea ?? (p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
         : (p.meta.id === 'stse-gravity-assist-rendezvous' || p.meta.id === 'astro-orbital-mechanics') ? orbitReadoutLaneRef.current : collisionReadoutLane);
