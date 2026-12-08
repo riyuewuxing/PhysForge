@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 charge, bridge and nonlinear missing local roles (R205)
+name: PhysForge Dot B2 charge, bridge and nonlinear missing local roles (R211)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -82,7 +82,7 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Three remaining exact Web rows; reuse already proven disconnected files
+      - name: One remaining exact Web nonlinear row; reuse already proven disconnected files
         run: node scripts/audit-dot-direct-b2-charge-load-delta.mjs
       - uses: actions/upload-artifact@v4
         if: always()
