@@ -103,6 +103,13 @@ export function createX01X02ImportStubPlugin() {
       }
       if (!id.startsWith(virtualPrefix)) return null;
       const key = decodeURIComponent(id.slice(virtualPrefix.length));
+      const normalizedKey = key.replaceAll(path.sep, '/');
+      if (normalizedKey.endsWith('/simulations/mech-conical-turntable/scopeStyle.js')) {
+        return 'export const m07TensionEnergyScopeStyle = () => null;\n';
+      }
+      if (normalizedKey.endsWith('/simulations/mech-spring-separation/classroomCompression.js')) {
+        return 'export const classroomCompressionStep = (_enabled, _key, _params, _value, step) => step;\n';
+      }
       const names = importedNames.get(key) ?? new Set();
       const named = [...names].filter(name => name !== 'default' && name !== '*');
       const declarations = named.map(name => `export const ${name} = undefined;`).join('\n');
