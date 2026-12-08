@@ -1,0 +1,74 @@
+{
+  "turn": 1,
+  "product": "df597ed605c91c520305d1571e4e487cbbe69d91",
+  "source": "8b00c4c45b2fc8ae8afeb5295ae6adeb491948d8",
+  "entry": "/PhysForge/assets/index-RCLNYtr-.js",
+  "run": 48013276587,
+  "job": 147296119787,
+  "status": "PASS_SCOPED",
+  "css": {
+    "index": "8f4c215238a19a08da5a85c6e29375a391c834f1",
+    "secondary": "714c8db6a899769b98549a61a4e0a2a40931ec53"
+  },
+  "evidence": {
+    "id": 16147405093,
+    "sha256": "4497a622523ceecb34f87152b49813037446a9358941ad7257a61900e604e52f",
+    "crc": "PASS",
+    "verifiedPng": 221,
+    "reports": [
+      [
+        "secondary",
+        12,
+        36,
+        "b51a7a1aefad7377da8b674076ac564a07a0ce9aebedb43185f9b180580aeceb"
+      ],
+      [
+        "optics",
+        29,
+        27,
+        "d4288d048a9605f27e73ca84aedc876d5732f1a3994931ee6fb596723a276ffb"
+      ],
+      [
+        "wave",
+        19,
+        17,
+        "1e292aca8021dad235eb37862dc4bf8c346df372c303869257be5154b89be209"
+      ],
+      [
+        "shell",
+        18,
+        54,
+        "43bc05bf9ef6e0def9bb913b9b49fff263e934366a9539d6511cf37eb78dc83f"
+      ],
+      [
+        "gold_capture_not_signoff",
+        4,
+        15,
+        "b3c4822a28cbea4e7ba294c5ae70ed2528bb31bf771516298b9af01e37f10587"
+      ],
+      [
+        "drawers",
+        30,
+        72,
+        "71d997fa45ba1f02b63c33b96de16d999120c85ebb23f7ba67ca1307e7f1fdb0"
+      ]
+    ],
+    "drawerStates": 72,
+    "undersizedScaledActions": 0
+  },
+  "dist": {
+    "id": 16145134997,
+    "sha256": "56ca24685903567860bbb331d540b55400e1d3f6bfcf26a82220a7b544d1da8d",
+    "crc": "PASS",
+    "verifiedMembers": 648,
+    "manifestSha256": "0468c3e87993ba2ca8e4aabe2e2ef1a5aae36d76d0580aeb3ac0fafe13b01124"
+  },
+  "parallel": {
+    "dot": "2be3b9bed1afb2f13ea4d8ba275caa8d4d9b9db7",
+    "dotChangedFiles": 76,
+    "overlap": [],
+    "execution": "UNKNOWN"
+  },
+  "remaining": "U2 inspector/annotation/fullscreen details; U3 composition; U4 matrix script unrun 256 keys x 4 states; U5 integration, no formal promotion, release HOLD",
+  "stop": "explicit user request to close Turn 1"
+}
