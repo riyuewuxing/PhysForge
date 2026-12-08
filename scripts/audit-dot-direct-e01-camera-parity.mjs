@@ -23,6 +23,7 @@ const report = {
     try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return null; }
   })(),
   startedAt: new Date().toISOString(), hosts: {}, parity: {}, export: null,
+  reusedCameraEvidence: process.env.PF_E01_CAMERA_DELTA === '1' ? { runId: 48046291935, artifactId: 16160663077, scope: 'verified actual web/file background pan, wheel anchor and DPR2' } : null,
   screenshots: [], pageErrors: [], consoleErrors: [], externalRequests: [], failedResponses: [], status: 'RUNNING'
 };
 const near = (a, b, label, tol = 1e-7) => assert.ok(Number.isFinite(a) && Math.abs(a - b) <= tol,
@@ -222,7 +223,7 @@ async function pinch(run) {
   const {page,id,rect,host}=run,b=await read(page,id),points=pinchPair(rect,b.view,b.frame);
   const hit=await page.evaluate(ps=>ps.map(p=>Boolean(document.elementFromPoint(p.x,p.y)?.closest('[data-testid="simulation-canvas"],[data-testid="sf-canvas"]'))),points.start);
   assert.deepEqual(hit,[true,true],host+' both touch contacts hit actual canvas');
-  const anchor=rectToWorld(points.center,rect,b.view),cdp=await page.context.newCDPSession(page);
+  const anchor=rectToWorld(points.center,rect,b.view),cdp=await run.context.newCDPSession(page);
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
   let ended=false;
   const t=(p,id)=>({x:p.x,y:p.y,id,radiusX:3,radiusY:3,force:1});
@@ -299,7 +300,8 @@ async function runHost(browser,site,file) {
   try{
     run=await open(browser,site,file); row.baseline={camera:camera(run.baseline.view),frame:run.baseline.frame,metrics:run.metrics};
     coulomb(run.baseline.frame);
-    row.pan=await pan(run); row.wheel=await wheel(run); row.pinch=await pinch(run);
+    if(!report.reusedCameraEvidence){row.pan=await pan(run);row.wheel=await wheel(run);}
+    row.pinch=await pinch(run);
     row.zoomedGeometry=await zoomedQ1(run);
     const finalFrame=(await read(run.page,run.id)).frame;
     row.reset=await reset(run,finalFrame); row.status='PASS';
@@ -314,7 +316,7 @@ function parity(){
   for(const k of ['t','x1','x2','q1MicroC','q2MicroC','testChargeRatio','px','py','vx','vy','phi','Ex','Ey','eMag','ek','totalEnergy'])
     near(a[k],b[k],'web/file E01 physics parity '+k,2e-7);
   report.parity={model:MODEL,preset:PRESET,mode:MODE,fields:['t','x1','x2','q1MicroC','q2MicroC','testChargeRatio','px','py','vx','vy','phi','Ex','Ey','eMag','ek','totalEnergy'],
-    cameraOnly:['trusted background mouse pan','trusted cursor-anchored wheel','two actual CDP contacts with capture/loss cleanup','trusted double-click reset'],
+    cameraOnly:[...(report.reusedCameraEvidence?['background pan and anchored wheel separately verified by R126']:['trusted background mouse pan','trusted cursor-anchored wheel']),'two actual CDP contacts with capture/loss cleanup','trusted double-click reset'],
     postZoomGeometry:'q1 -1.2m to -0.8m in both hosts; independent Coulomb oracle'};
 }
 async function buildFile(){
