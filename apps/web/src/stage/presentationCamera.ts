@@ -119,9 +119,15 @@ export function fitDenseWorkbenchDiagram(id: string, p: ParamRecord, viewport: V
  * is authoritative, not the plugin's small natural view or obsolete gutters.
  * This helper has no camera ownership; the caller must exclude manual views,
  * Story, replay, alternate frames and active parameter handles. */
-export function fitThermalReferenceDiagram(viewport:Viewport,safe:Parameters<typeof fitAtomicCamera>[3]){
+export function thermalReferenceBounds(mode:unknown):AtomicCameraWorldBounds{
+  // The Carnot temperature control has a rail at y=-1.66. The rectangular
+  // cycle has no such rail (last captions at -1.27); MD ends at -1.47.
+  // Keep enough room for real label ink and fixed handle marks.
+  return {...THERMAL_BOUNDS,minY:mode==='cycle-rect-pv'?-1.48:mode==='kinetic-md-box'?-1.66:THERMAL_BOUNDS.minY};
+}
+export function fitThermalReferenceDiagram(viewport:Viewport,safe:Parameters<typeof fitAtomicCamera>[3],mode?:unknown){
   if(viewport.width<600||viewport.height<340||safe.right-safe.left<300||safe.bottom-safe.top<220)return null;
-  return fitAtomicCamera({...viewport,scale:4},THERMAL_BOUNDS,[],safe);
+  return fitAtomicCamera({...viewport,scale:4},thermalReferenceBounds(mode),[],safe);
 }
 
 /** The shell reserves the title, formula and controls outside these canvases.
