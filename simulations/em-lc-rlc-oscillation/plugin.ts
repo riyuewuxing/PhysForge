@@ -224,7 +224,7 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
       ['energyElectricJ','energyMagneticJ','chargeQ','currentI','totalEmEnergyJ','uCapV','uIndV'];
     return keys.flatMap(k=>channels.filter(c=>c.key===k));
   },
-  getDirectScalarGroups:p=>[{id:'lc-circuit',label:'电振荡回路参数',requiredLayer:'circuit',position:{x:-2.73,y:.06},
+  getDirectScalarGroups:p=>[{id:'lc-circuit',label:'电振荡参数',requiredLayer:'circuit',position:{x:-3.60,y:.48},
     keys:p.mode==='rlc-ac-resonance'?['capacitanceF','inductanceH','resistanceR','driveVoltAmpUm']:p.mode==='rlc-damped'
       ?['capacitanceF','inductanceH','resistanceR','initialChargeC']:['capacitanceF','inductanceH','initialChargeC']}],
   getControlHandles:(s,p)=>p.mode==='rlc-ac-resonance'&&s.t===0?[{id:'drive-omega',label:'ω='+p.driveOmega.toFixed(2)+' rad/s',position:{x:freqX(p.driveOmega),y:rail.y},handleKind:'point',requiredLayer:'phasorPlot',showWhenIdle:false,color:'#fbbf24',

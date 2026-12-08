@@ -2,7 +2,7 @@ import { layoutB1EventCallouts, b1SegmentIntersectsRect } from './eventCallouts.
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { magneticStoryDecks } from './storyDecks.js';
 import { backgroundSymbolVisible, electricMarkBounds, magneticMarkBounds } from './backgroundSymbolOcclusion.js';
-import { defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type Viewport, createWorldMapper, classroomMarkScale } from '@physforge/sim-sdk';
+import { defineSimulationPlugin, type ControlHandle, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type Viewport, createWorldMapper, classroomMarkScale } from '@physforge/sim-sdk';
 import {
   checkInvariants,
   computeLarmorCircleForTrack,
@@ -381,47 +381,50 @@ export const emBoundedMagneticFieldPlugin = Object.assign(defineSimulationPlugin
     difficulty: '压轴专题',
     version: '2.0.0'
   },
+  getDirectScalarGroups: p => {
+    const fields=['magneticFieldZ',...(p.mode==='crossed-eb'?['electricFieldY']:[])];
+    const beam=['mass','charge',...(p.family==='single'?[]:['beamCount'])];
+    if(p.family==='scaling'||p.family==='rotating'||p.family==='focusing')beam.push('initialSpeed');
+    if(p.family==='scaling'||p.family==='rotating'||(p.family==='focusing'&&p.mode!=='circular'))beam.push('launchAngleDeg');
+    return [{ id:'field-settings',label:'场区参数',keys:fields,requiredLayer:'fieldRegion',
+      position:{x:p.mode==='half-space'?1:p.mode==='rectangular'?p.fieldScale*.65:0,y:p.mode==='circular'?p.fieldScale*.55:.55} },
+      { id:'beam-settings',label:'粒子束参数',keys:beam,requiredLayer:'trajectory',
+        position:{x:p.mode==='crossed-eb'?-1:-Math.max(.35,p.fieldScale*.65),y:-.62} }];
+  },
   getControlHandles: (state, params) => {
     const primary = state.particles[0];
-    if (!primary) return [];
+    if (!primary || state.t!==0) return [];
     const pos = primary.state.position;
-    // This handle edits the launch parameter, not the instantaneous velocity.
-    const launchAngle=params.launchAngleDeg*Math.PI/180;
-    const vel={x:params.initialSpeed*Math.cos(launchAngle),y:params.initialSpeed*Math.sin(launchAngle)};
-    const handles = [
-      {
-        id: 'launch-velocity',
-        label: `v₀=${params.initialSpeed.toFixed(2)}m/s`,
-        position: { x: pos.x + vel.x * 0.35, y: pos.y + vel.y * 0.35 },
-        origin: { x: pos.x, y: pos.y },
-        handleKind: 'vector' as const,
-        color: '#4ade80',
-        onDrag: (worldPos: { x: number; y: number }) => {
-          const dx = (worldPos.x - pos.x) / 0.35;
-          const dy = (worldPos.y - pos.y) / 0.35;
-          const speed = Math.max(0, Math.min(6, Math.hypot(dx, dy)));
-          const deg = Math.max(-60, Math.min(60, (Math.atan2(dy, dx) * 180) / Math.PI));
-          return {
-            initialSpeed: Number(speed.toFixed(2)),
-            launchAngleDeg: Math.round(deg / 5) * 5
-          };
+    const handles:ControlHandle[]=[];
+    // Family scaling/rotation edits a base input, not the first member's
+    // drawn speed or direction. Expose numeric group instead of a false arrow.
+    if(params.family==='single'||params.family==='translating'){
+      const origin={x:pos.x,y:pos.y},vel=primary.state.velocity;
+      const position={x:pos.x+vel.x*.35,y:pos.y+vel.y*.35};
+      handles.push({
+        id:'launch-velocity',label:`v₀=${params.initialSpeed.toFixed(2)} m/s`,position,origin,
+        hitSegment:{from:origin,to:position},handleKind:'vector',requiredLayer:'velocityVector',color:'#4ade80',
+        onDrag: wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {initialSpeed:params.initialSpeed,launchAngleDeg:params.launchAngleDeg};
+          const dx=(wp.x-pos.x)/.35,dy=(wp.y-pos.y)/.35,r=Math.hypot(dx,dy);
+          const speed=Number(Math.max(0,Math.min(6,r)).toFixed(2));
+          const angle=speed===0?params.launchAngleDeg:Math.round(Math.max(-60,Math.min(60,Math.atan2(dy,dx)*180/Math.PI))/5)*5;
+          return {initialSpeed:speed,launchAngleDeg:angle};
         }
-      },
-      {
-        id: 'field-scale',
-        label: `${params.mode==='rectangular'?'W':'R'}=${params.fieldScale.toFixed(1)}m`,
-        position: { x: params.fieldScale, y: 0 },
-        handleKind: 'radius' as const,
-        color: '#38bdf8',
-        onDrag: (worldPos: { x: number; y: number }) => ({
-          fieldScale: Number(Math.max(0.5, Math.min(2.5, Math.hypot(worldPos.x, worldPos.y))).toFixed(1))
-        })
-      }
-    ];
-    // Launch controls belong to the launch state. The sliders remain available
-    // during flight, but a moving particle must not carry a fake v0 vector.
-    const visible=params.mode==='circular'||params.mode==='rectangular'?handles:handles.slice(0,1);
-    return state.t===0?visible:visible.filter(h=>h.id!=='launch-velocity');
+      });
+    }
+    if(params.mode==='circular'||params.mode==='rectangular'){
+      const w=params.fieldScale,rect=params.mode==='rectangular',position={x:w,y:0};
+      handles.push({
+        id:'field-scale',label:`${rect?'W':'R'}=${w.toFixed(1)} m`,position,handleKind:'radius',requiredLayer:'fieldRegion',color:'#38bdf8',
+        ...(rect?{hitSegment:{from:{x:w,y:-.8*w},to:{x:w,y:.8*w}}}:{}),
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {fieldScale:w};
+          return {fieldScale:Number(Math.max(.5,Math.min(2.5,rect?wp.x:Math.hypot(wp.x,wp.y))).toFixed(1))};
+        }
+      });
+    }
+    return handles;
   },
   getForceVectors: (state, params) => {
     const primary = state.particles[0];

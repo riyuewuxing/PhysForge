@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
+const onlyLc=process.env.PF_CIRCUIT_ONLY_LC==='1';
 const offline=process.argv[2]==='offline',site=offline?null:await startDistServer(),browser=await launchBrowser();
 const name=offline?'offline':'web',out='artifacts/dot-direct-circuit-'+name;
 fs.mkdirSync(out,{recursive:true});
@@ -35,6 +36,7 @@ async function edit(p,group,key,value,touch=false){
  assert.equal(Number(await input.inputValue()),value);
 }
 try{
+ if(!onlyLc){
  const {ctx,p}=await prepare('builder-circuit-mna','closed-circuit-max-power','circuit.html');
  try{
   await edit(p,'circuit-source','emf',16);
@@ -45,6 +47,7 @@ try{
   report.rows.push({model:'B2',physicalOracle:offline?'parameter parity only':'I=E/(R+r)=4 A, terminal voltage 8 V',emf:16,R:2,r:2});
   await shot(p,'b2-voltage-after');
  }finally{await ctx.close();}
+ }
  const lc=await prepare('em-lc-rlc-oscillation','lc-free-energy-exchange','lc.html',true);
  try{
   await edit(lc.p,'lc-circuit','initialChargeC',.8,true);
@@ -56,6 +59,6 @@ try{
   report.rows.push({model:'E09',physicalOracle:'At initial q=.8C, I=0, C=.1F, electric energy=q²/(2C)=3.2 J'});
   await shot(lc.p,'e09-charge-after');
  }finally{await lc.ctx.close();}
- assert.equal(report.rows.length,2);assert.deepEqual(report.errors,[]);
+ assert.equal(report.rows.length,onlyLc?1:2);assert.deepEqual(report.errors,[]);
 }catch(e){report.error=String(e.stack??e);throw e;}
 finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await browser.close();if(site)await new Promise(r=>site.server.close(r));}
