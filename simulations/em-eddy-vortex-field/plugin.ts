@@ -218,7 +218,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           }}
       ];
     }
-    if(p.mode==='eddy-damping-compare'&&[p.pendulumLengthL,s.solidTheta,s.slottedTheta].every(Number.isFinite)){
+    if(p.mode==='eddy-damping-compare'&&[p.pendulumLengthL,p.initialAngleDeg,s.solidTheta,s.slottedTheta].every(Number.isFinite)){
       const L=lFor(p),theta=s.solidTheta,pivot=eddyPivot(-1,L,v),
         end=eddyDisplayBob(-1,theta,L,v),mid={x:(pivot.x+end.x)/2,y:(pivot.y+end.y)/2},
         ray={x:mid.x/L,y:mid.y/L},rayNorm2=ray.x*ray.x+ray.y*ray.y;
