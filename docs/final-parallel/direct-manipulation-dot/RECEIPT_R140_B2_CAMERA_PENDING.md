@@ -1,0 +1,3 @@
+# R140 B2 actual canvas camera retry
+
+R135 run 48048481711, original artifact 16160898349. The web test targeted a covered screen point; the file harness threw from a local binding named like the evidence capture helper. The isolated script `ff691e0a87254dd37c7b8bb8b80d0006df7bd87f` verifies actual closed panels, checks every candidate against the actual canvas, preserves native gesture/capture and capacitor/circuit physics assertions with zoom, and distinguishes real captured drag from a stationary click. No product or global UI changes. Do not replay verified unzoomed rails or qualify any R140 case before exact output inspection.
