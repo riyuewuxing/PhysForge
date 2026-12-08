@@ -1,4 +1,4 @@
-name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R72 live race input/state round trip
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R74 actual incline field and signed track
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

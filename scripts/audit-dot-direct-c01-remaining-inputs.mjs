@@ -157,7 +157,7 @@ async function setLocal(page, groupId, key, value, select = false) {
   await waitMain(page, key, value);
   const current = await waitFrame(page, frame => select
     ? frame.rolling[key === 'shape' ? 'shape' : key] === value
-    : Math.abs(Number(frame.rolling[key === 'massKg' ? 'm' : key === 'radiusM' ? 'R' : key]) - Number(value)) < 1e-8,
+    : Math.abs(Number(frame.rolling[key === 'massKg' ? 'm' : key === 'radiusM' ? 'R' : key === 'inclineDeg' ? 'incline' : key]) - Number(value)) < 1e-8,
     'local edit reflected in model output: ' + key);
   await openGroup(page, groupId, [key]);
   const observed = await page.getByTestId('direct-scalar-value-' + key).inputValue();
@@ -181,7 +181,7 @@ async function stepMainRange(page, key, target) {
   await field.focus();
   for (let i = 0; i < Math.abs(n); i++) await field.press(n > 0 ? 'ArrowRight' : 'ArrowLeft');
   await waitMain(page, key, target);
-  return await waitFrame(page, frame => Math.abs(Number(frame.rolling[key === 'massKg' ? 'm' : key === 'radiusM' ? 'R' : key]) - target) < 1e-8,
+  return await waitFrame(page, frame => Math.abs(Number(frame.rolling[key === 'massKg' ? 'm' : key === 'radiusM' ? 'R' : key === 'inclineDeg' ? 'incline' : key]) - target) < 1e-8,
     'main numeric inspector reflected in model: ' + key);
 }
 async function screenshot(page, label) {
