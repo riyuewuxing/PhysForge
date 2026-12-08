@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
-const TASK_BASE = 'fb5953be4d12db9c23821825a3e64c3f3d1e1635';
+const TASK_BASE = '246de7e81210225d02a8574d01178823dc7aeadf';
 const MODEL = 'builder-circuit-mna';
 const PRESET = 'series-parallel-branches';
 const TOPOLOGY = 'series-parallel-dynamic';
@@ -33,10 +33,14 @@ const report = {
     onlyPreset: PRESET,
     hosts: ['web', 'file:// disconnected standalone'],
     viewport: { ...VIEWPORT, deviceScaleFactor: 2, hasTouch: true, isMobile: false },
-    sequence: ['safe background click', 'native mouse background pan', 'two-contact native touch pinch', 'cursor-anchored wheel zoom', 'one actual Rp handle drag after changed camera', 'trusted double-click camera reset'],
+    sequence: {
+      web: ['verified panel closure and real canvas hit-test candidates', 'safe background click', 'native mouse pan', 'two-contact native touch pinch', 'cursor-anchored wheel zoom', 'one actual Rp handle drag after changed camera', 'trusted double-click camera reset'],
+      file: ['reuse verified R140 file-origin background click/pan', 'two-contact native touch pinch', 'cursor-anchored wheel zoom', 'one actual Rp handle drag after changed camera', 'trusted double-click camera reset']
+    },
     reused: [
       { runId: 48046348691, artifactId: 16160558246, receipt: 'R127', scope: 'file-origin 3→9 Ω series-parallel and 2→10 Ω bridge native rail verification; reused, not repeated as unzoomed rail evidence' },
       { runId: 48043715794, artifactId: 16158518970, receipt: 'R117', scope: 'web native-touch series-parallel/bridge PASS; reused, no rail replay' },
+      { runId: 48050544939, artifactId: 16160884917, receipt: 'R140', scope: 'standalone file-origin B2 safe background click/pan with actual trusted pointer/capture trace succeeded; reused because R141 changed only M11 workflow/script/receipt files, no B2/camera product dependencies' },
       { receipt: 'R110 and prior B2 stock-view recordings', scope: 'existing panel reopen/visibility and stock display evidence reused; no broad preset or stock-view batch replay' }
     ],
     geometry: 'B2 series-parallel-dynamic model handle only: actual sliderR (Rp) on the plugin rail at x=1.7 m; y=−0.7 + (Rp/20)×1.4 m. Camera projection uses measured b2View plus measured canvas CSS rect after the parameter panel is closed; not a fixed screen coordinate.',
@@ -278,9 +282,16 @@ async function closeInspector(page,file) {
     if(await close.isVisible())await close.click();
     await page.getByTestId(panelId).waitFor({state:'hidden'});
   }
-  const panel=page.getByTestId(panelId);
-  assert.equal(await panel.isVisible(),false,(file?'file':'web')+' real parameter panel is closed before canvas interaction');
-  const box=await panel.boundingBox();
+  const panelState=await page.evaluate(id=>{
+    const node=document.querySelector('[data-testid="'+id+'"]');
+    if(!node)return {present:false,visible:false,rect:null,display:null,visibility:null,opacity:null,pointerEvents:null,ariaExpanded:null};
+    const style=getComputedStyle(node),r=node.getBoundingClientRect();
+    const intersects=r.width>0&&r.height>0&&r.right>0&&r.bottom>0&&r.left<innerWidth&&r.top<innerHeight;
+    return {present:true,visible:style.display!=='none'&&style.visibility!=='hidden'&&Number(style.opacity)>0&&intersects,
+      rect:r.toJSON(),display:style.display,visibility:style.visibility,opacity:style.opacity,pointerEvents:style.pointerEvents,
+      ariaExpanded:node.getAttribute('aria-expanded')};
+  },panelId);
+  assert.equal(panelState.visible,false,(file?'file':'web')+' actual DOM panel is unmounted or visually closed before canvas interaction');
   let toolsMenuProof=null;
   if(!file){
     const toolsMenu=page.getByTestId('tools-menu');
@@ -300,7 +311,7 @@ async function closeInspector(page,file) {
     if(await rail.count())ariaExpanded=await rail.getAttribute('aria-expanded');
   }
   if(ariaExpanded!==null)assert.equal(ariaExpanded,'false',(file?'file':'web')+' parameter-panel control confirms closed state');
-  return {panelId,visible:false,boundingBox:box,ariaExpanded,toolsMenuProof,verifiedAt:'after hidden-state wait plus overlay-menu check'};
+  return {panelId,panelState,ariaExpanded,toolsMenuProof,verifiedAt:'direct DOM visibility/hit-test overlay check after hidden-state wait'};
 }
 async function settle(page) {
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -356,7 +367,8 @@ async function witnessEvents(page,file) {
         captureAtListener:Number.isFinite(event.pointerId)&&canvas?canvas.hasPointerCapture(event.pointerId):null,
         localX:rect&&Number.isFinite(event.clientX)?event.clientX-rect.left:null,
         localY:rect&&Number.isFinite(event.clientY)?event.clientY-rect.top:null,
-        touches:event.changedTouches?Array.from(event.changedTouches,t=>({identifier:t.identifier,clientX:t.clientX,clientY:t.clientY})):[],
+        touches:event.touches?Array.from(event.touches,t=>({identifier:t.identifier,clientX:t.clientX,clientY:t.clientY})):[],
+        changedTouches:event.changedTouches?Array.from(event.changedTouches,t=>({identifier:t.identifier,clientX:t.clientX,clientY:t.clientY})):[],
         time:performance.now()};
       window.__b2CameraTrace.push(item);
       if(Number.isFinite(event.pointerId))queueMicrotask(()=>{
@@ -509,7 +521,12 @@ async function nativePinch(run,beforePinch) {
     const down=startEvents.filter(item=>item.type==='pointerdown'&&item.pointerType==='touch'&&item.targetTestId===canvasId);
     const pointerIds=[...new Set(down.map(item=>item.pointerId))];
     assert.equal(pointerIds.length,2,host+' two actual native touch pointer ids reach model canvas');
-    assert.ok(startEvents.some(item=>item.type==='touchstart'&&item.trusted&&item.touches.length===2),host+' trusted two-contact TouchEvent start exists');
+    const twoContactStart=startEvents.find(item=>item.type==='touchstart'&&item.trusted&&item.touches.length===2&&item.changedTouches.length>=1);
+    assert.ok(twoContactStart,host+' trusted TouchEvent start reports two active contacts (TouchEvent.touches), with at least one changed contact');
+    for(const expected of points.start){
+      const nearest=twoContactStart.touches.reduce((best,touch)=>Math.min(best,Math.hypot(touch.clientX-expected.x,touch.clientY-expected.y)),Infinity);
+      assert.ok(nearest<=2,host+' active TouchEvent contact maps to a real dispatched start point within 2 CSS px');
+    }
     const captures=await page.getByTestId(canvasId).evaluate((el,ids)=>ids.map(pointerId=>({pointerId,captured:el.hasPointerCapture(pointerId)})),pointerIds);
     assert.deepEqual(captures.map(item=>item.captured),[true,true],host+' both actual touch pointers remain captured by model canvas');
     const atStart=await read(page,file);sameCamera(beforePinch.view,atStart.view,host+' two-finger touchstart alone does not mutate camera');
@@ -533,7 +550,7 @@ async function nativePinch(run,beforePinch) {
     close(anchorAfter.x,anchorBefore.x,host+' pinch midpoint world x is fixed',0.02);
     close(anchorAfter.y,anchorBefore.y,host+' pinch midpoint world y is fixed',0.02);
     samePhysics(beforePinch.rendered,afterMove.rendered,host+' native two-finger pinch');
-    const moveTouch=moveEvents.filter(item=>item.type==='touchmove'&&item.trusted&&item.touches.length===2);
+    const moveTouch=moveEvents.filter(item=>item.type==='touchmove'&&item.trusted&&item.touches.length===2&&item.changedTouches.length>=1);
     assert.ok(moveTouch.length>0,host+' trusted native touchmove exists');
     for(const pointerId of pointerIds){
       const capture=moveEvents.find(item=>item.type==='gotpointercapture'&&item.pointerId===pointerId&&item.targetTestId===canvasId);
@@ -561,7 +578,7 @@ async function nativePinch(run,beforePinch) {
     });
     row.detail.pinch={center:points.center,start:points.start,end:points.end,startDistance:points.startDistance,
       endDistance:points.endDistance,expectedRatio:ratioExpected,actualRatio:afterEnd.view.scale/atStart.view.scale,
-      worldAnchorBefore:anchorBefore,worldAnchorAfter:anchorAfter,captures,cleanup,
+      worldAnchorBefore:anchorBefore,worldAnchorAfter:anchorAfter,captures,cleanup,twoContactStart,
       measuredHitTests:points.hitTests,testedCandidates:points.testedCandidates,events:endEvents,
       before:camera(beforePinch.view),after:camera(afterEnd.view),physicsPreserved:true};
     await capture(page,host,row,'03-two-contact-native-pinch');
@@ -680,13 +697,26 @@ async function runHost(browser,site,file) {
   try{
     run=await contextPage(browser,site,file,row);report.hostsRun[host]=row;
     row.initialCamera=run.initialView;
-    const afterPan=await safeClickAndPan(run);
+    let afterPan;
+    if(file){
+      row.detail.reusedR140FileBackgroundClickPan={runId:48050544939,artifactId:16160884917,
+        sourceHead:'4e551cae0a9186ba55d7dce055af065eef6aa334',
+        sourceDiffToR141:['.github/workflows/v4-dot-direct-m11-native-touch.yml',
+          'docs/final-parallel/direct-manipulation-dot/RECEIPT_R141_M11_MOTION_PENDING.md',
+          'scripts/audit-dot-direct-m11-native-touch.mjs'],
+        decision:'reuse verified file click/pan evidence; no repeated background gesture, start this independent fresh native-pinch check at stock camera',
+        repeated:false};
+      afterPan=run.baseline;
+    }else afterPan=await safeClickAndPan(run);
     const afterPinch=await nativePinch(run,afterPan);
     const afterWheel=await wheelZoom(run,afterPinch);
     const edit=await postCameraRpEdit(run,afterWheel);
     const reset=await resetCamera(run,run.baseline,edit.after);
     row.status='PASS_SCOPED_B2_CAMERA_AND_POSTCAMERA_RP_KCL';
-    row.summary={cameraGestures:'background click/pan + captured native two-finger pinch + cursor-anchored wheel',postCameraRp:'3→9 Ω',KCL:'branchCurrent1+branchCurrent2=totalCurrent',reset:'trusted double-click restores actual baseline camera without resetting Rp'};
+    row.summary={cameraGestures:file?'R140 reused file click/pan + captured native two-finger pinch + cursor-anchored wheel':
+      'background click/pan + captured native two-finger pinch + cursor-anchored wheel',
+      postCameraRp:'3→9 Ω',KCL:'branchCurrent1+branchCurrent2=totalCurrent',
+      reset:'trusted double-click restores actual baseline camera without resetting Rp'};
   }catch(error){
     row.status='HOLD';row.error=String(error?.stack||error);
     try{if(run?.page){row.failureSnapshot=await read(run.page,file);row.failureEvents=await events(run.page);await capture(run.page,host,row,'HOLD');}}catch{}
