@@ -44,6 +44,12 @@ export function fusionDisplayPoint(point: { x: number; y: number; z: number }, m
   return mode === 'tokamak' ? { x: point.x, y: point.y, z: point.z } : { x: point.z, y: point.y, z: -point.x };
 }
 type Point3={x:number;y:number;z:number};
+/** Exact physical XYZ location of the t=0 particle used by a future Three.js
+ * ray-picking host. This is a target oracle, not a fabricated 2D drag handle. */
+export function fusionInitialParticleTarget(params: TokamakMirrorParams): Point3 {
+  const position = createInitialState(params).position;
+  return { x: position.x, y: position.y, z: position.z };
+}
 export function fusionGeometryKey(p:TokamakMirrorParams):string{
   return p.mode==='magnetic-mirror'?[p.mode,p.mirrorLengthM,p.coilHalfSpanM].join(':'):[p.mode,p.majorRadiusM,p.safetyFactorQ].join(':');
 }
