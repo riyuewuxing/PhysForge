@@ -35,13 +35,14 @@ const CASES=[
    input:'lensRadiusR',initial:2.0,target:.5,wavelengthNm:589,refractiveIndexN2:1.0,handle:'newton-curvature'}
 ];
 const report={
-  scope:'O01 four named stock direct-geometry deltas; trusted web/file pointer input plus independent exact-sag Newton pixel-aperture integration at measured source-raster cell centers; 1280x800 CSS DPR1',
+  scope:'O01 four named stock direct-geometry deltas; reuses the two approved wedge-Web rows from R139, tests the two wedge rows only on disconnected file://, and tests both Newton rows on web+file:// with independent exact-sag pixel-aperture integration; 1280x800 CSS DPR1',
   sourceBase:BASE_SHA,source:null,controlBlobs:null,webBuild:null,fileFixture:null,
   reused:[
     'Prior R127 flat air-wedge web/file proof is reused and not selected again.',
     'Prior static wedge optical-profile and Newton phase/layout evidence are reused; this run is only direct-input delta for four named stocks.'
   ],
-  exclusions:['No air-wedge-flat-fringes rerun.','No wedge-zero-angle, single-slit/grating, dense-outer-ring, old zero-angle formula, or camera/display audit.'],
+  reusedEvidence:[{run:48050499847,artifact:16162842612,rows:['air-wedge-concave-defect/web','wedge-convex-defect/web'],status:'PASS reused',scope:'R139 actual trusted Web pointer and physical delta rows; deliberately not rerun.'}],
+  exclusions:['No air-wedge-flat-fringes rerun.','The two approved wedge Web rows are reused and not rerun.','No wedge-zero-angle, single-slit/grating, dense-outer-ring, old zero-angle formula, or camera/display audit.'],
   holds:[
     'This scoped audit is not full O01 A-G qualification or V4 signoff.',
     'Touchscreen hardware and physical display hardware are NOT_RUN; this audit uses trusted browser mouse PointerEvents.',
@@ -823,7 +824,10 @@ try{
   if(provenance.webBuild.status==='UNSTAMPED')
     report.holds.push('No web build provenance stamp found; the runner checkout SHA is pinned but product dist source is not independently stamped.');
   browser=await launchBrowser();site=await startDistServer();
-  for(const host of ['web','file'])for(const stock of CASES)await runCase(host,stock);
+  for(const host of ['web','file'])for(const stock of CASES){
+    if(host==='web'&&stock.mode==='thin-film-wedge')continue;
+    await runCase(host,stock);
+  }
   if(report.pageErrors.length||report.externalRequests.length||report.failedResponses.length){
     for(const error of report.pageErrors)report.cases.push({status:'FAIL',error});
     for(const error of report.externalRequests)report.cases.push({status:'FAIL',error});
