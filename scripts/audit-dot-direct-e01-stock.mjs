@@ -116,6 +116,8 @@ const report = {
   },
   products: {},
   rows: [],
+  caseFailures: [],
+  parityFailures: [],
   parity: {},
   images: [],
   pageErrors: [],
@@ -264,6 +266,46 @@ function mapWorld(canvasBox, view, world) {
     y: canvasBox.y + (0.50 * view.height + view.offsetY - world.y * ppm) * canvasBox.height / view.height
   };
 }
+function pageToWorld(canvasBox, view, point) {
+  const ppm = Math.max(1e-6, Math.min(view.width, view.height) * 0.24 * view.scale);
+  const x = (point.x - canvasBox.x) * view.width / canvasBox.width;
+  const y = (point.y - canvasBox.y) * view.height / canvasBox.height;
+  return {
+    x: (x - (0.45 * view.width + view.offsetX)) / ppm,
+    y: (0.50 * view.height + view.offsetY - y) / ppm
+  };
+}
+function inferPointSourceX(frame, expectedX) {
+  // electroRendered intentionally exports physical readouts, not the editable
+  // x1 parameter. Infer x1 from the three independent t=0 Coulomb readouts.
+  // The peer q2 remains at the stock x2=+1.2 m in this one scoped geometry case.
+  const min = -2.2, max = -0.3, step = 0.1;
+  const candidates = [];
+  for (let index = 0; index <= Math.round((max - min) / step); index++) {
+    const x1 = Number((min + index * step).toFixed(1));
+    const prediction = readPointField({
+      q1MicroC: frame.q1MicroC, q2MicroC: frame.q2MicroC, x1, x2: 1.2
+    }, frame.px, frame.py);
+    const residual = Math.max(
+      Math.abs(Number(frame.phi) - prediction.phi),
+      Math.abs(Number(frame.Ex) - prediction.Ex),
+      Math.abs(Number(frame.Ey) - prediction.Ey)
+    );
+    candidates.push({ x1, residual });
+  }
+  candidates.sort((a, b) => a.residual - b.residual);
+  const best = candidates[0];
+  const matches = candidates.filter(candidate => candidate.residual <= 2e-8);
+  assert.ok(best && best.residual <= 2e-8,
+    'independent Coulomb field inversion must identify a schema-grid q1 x1; best=' + JSON.stringify(best));
+  assert.equal(matches.length, 1,
+    'independent Coulomb field inversion must uniquely identify q1 x1; matches=' + JSON.stringify(matches));
+  return {
+    value: best.x1, expected: expectedX, matchesExpected: Math.abs(best.x1 - expectedX) <= 1e-9,
+    method: 'unique schema-grid inverse of independent softened-Coulomb phi/Ex/Ey',
+    residual: best.residual, matchCount: matches.length, topCandidates: candidates.slice(0, 3)
+  };
+}
 async function assertGroupAnchors(run, scenario) {
   const canvas = run.page.getByTestId(run.canvasId);
   const view = await canvas.evaluate(el => JSON.parse(el.dataset.electroView || 'null'));
@@ -302,24 +344,114 @@ async function dragGeometry(run, gesture) {
   const box = await canvas.boundingBox();
   assert.ok(view && box, 'visible world map exists before geometry gesture');
   const from = mapWorld(box, view, gesture.from), to = mapWorld(box, view, gesture.to);
+  const before = await readFrame(run.page, run.canvasId);
+  const expectedField = gesture.key === 'x1'
+    ? readPointField({ q1MicroC: before.q1MicroC, q2MicroC: before.q2MicroC, x1: gesture.value, x2: 1.2 }, before.px, before.py)
+    : null;
   const element = await run.page.evaluate(({ x, y }) => {
     const node = document.elementFromPoint(x, y);
     return { testid: node?.dataset.testid || null, tag: node?.tagName || null };
   }, from);
-  assert.equal(element.testid, run.canvasId, 'geometry gesture starts on the real canvas rather than a panel overlay');
-  await run.page.mouse.move(from.x, from.y);
-  await run.page.waitForFunction(id => getComputedStyle(document.querySelector('[data-testid="' + id + '"]')).cursor === 'pointer',
-    run.canvasId, { timeout: 5000 });
-  await run.page.mouse.down();
-  try { await run.page.mouse.move(to.x, to.y, { steps: 10 }); }
-  finally { await run.page.mouse.up(); }
-  await run.page.waitForFunction(({ id, key, value }) => {
-    const frame = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.electroRendered || 'null');
-    return frame && Math.abs(Number(frame[key]) - value) < 1e-8 && frame.t === 0;
-  }, { id: run.canvasId, key: gesture.key, value: gesture.value });
-  const actual = await readFrame(run.page, run.canvasId);
-  assertNear(actual[gesture.key], gesture.value, run.preset + ' direct geometric ' + gesture.key, 1e-8);
-  return { handleId: gesture.id, fromWorld: gesture.from, toWorld: gesture.to, readbackKey: gesture.key, readback: actual[gesture.key] };
+  await run.page.evaluate(id => {
+    const canvas = document.querySelector('[data-testid="' + id + '"]');
+    window.__e01DirectPointerTrace = [];
+    const record = event => {
+      const rect = canvas?.getBoundingClientRect();
+      const hit = document.elementFromPoint(event.clientX, event.clientY);
+      window.__e01DirectPointerTrace.push({
+        type: event.type, pointerType: event.pointerType || null,
+        clientX: event.clientX, clientY: event.clientY, buttons: event.buttons,
+        targetTestId: event.target?.dataset?.testid || null,
+        hitTestId: hit?.dataset?.testid || null,
+        localX: rect ? event.clientX - rect.left : null,
+        localY: rect ? event.clientY - rect.top : null
+      });
+      if (window.__e01DirectPointerTrace.length > 80) window.__e01DirectPointerTrace.shift();
+    };
+    for (const type of ['pointerdown', 'pointermove', 'pointerup']) document.addEventListener(type, record, true);
+  }, run.canvasId);
+  let phase = 'start-hit';
+  try {
+    assert.equal(element.testid, run.canvasId, 'geometry gesture starts on the real canvas rather than a panel overlay');
+    await run.page.mouse.move(from.x, from.y);
+    phase = 'pointer-down';
+    await run.page.waitForFunction(id => getComputedStyle(document.querySelector('[data-testid="' + id + '"]')).cursor === 'pointer',
+      run.canvasId, { timeout: 5000 });
+    await run.page.mouse.down();
+    phase = 'dragging';
+    try { await run.page.mouse.move(to.x, to.y, { steps: 10 }); }
+    finally { await run.page.mouse.up(); }
+    phase = 'waiting-for-physical-readback';
+    await run.page.waitForFunction(({ id, key, value, expectedField }) => {
+      const frame = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.electroRendered || 'null');
+      if (!frame || frame.t !== 0) return false;
+      if (key === 'x1') {
+        // x1 is not in the exported frame; verify the independently predicted
+        // field from the moved source instead of waiting on a nonexistent key.
+        return ['phi', 'Ex', 'Ey'].every(field => Number.isFinite(frame[field]) &&
+          Math.abs(Number(frame[field]) - expectedField[field]) <= 2e-8);
+      }
+      if (key === 'startY') return Math.abs(Number(frame.py) - value) < 1e-8;
+      return false;
+    }, { id: run.canvasId, key: gesture.key, value: gesture.value, expectedField }, { timeout: 12000 });
+    const actual = await readFrame(run.page, run.canvasId);
+    let readback;
+    if (gesture.key === 'x1') {
+      readback = inferPointSourceX(actual, gesture.value);
+      assertNear(readback.value, gesture.value, run.preset + ' direct q1 x1 from independent field inversion', 1e-9);
+    } else if (gesture.key === 'startY') {
+      readback = { value: actual.py, method: 'rendered t=0 particle ordinate py equals initial startY' };
+      assertNear(readback.value, gesture.value, run.preset + ' direct initial particle y', 1e-8);
+    } else {
+      throw new Error('No independent rendered-state readback oracle is defined for ' + gesture.key);
+    }
+    return {
+      handleId: gesture.id, fromWorld: gesture.from, toWorld: gesture.to,
+      fromPagePx: from, toPagePx: to, readbackKey: gesture.key,
+      readback: readback.value, readbackMethod: readback.method,
+      readbackResidual: readback.residual ?? null,
+      viewport: view, canvasRect: box, elementAtStart: element
+    };
+  } catch (error) {
+    const observed = await readFrame(run.page, run.canvasId).catch(() => null);
+    const browserState = await run.page.evaluate(id => {
+      const canvas = document.querySelector('[data-testid="' + id + '"]');
+      const rect = canvas?.getBoundingClientRect();
+      let frame = null, view = null;
+      try { frame = JSON.parse(canvas?.dataset.electroRendered || 'null'); } catch {}
+      try { view = JSON.parse(canvas?.dataset.electroView || 'null'); } catch {}
+      const pointerTrace = Array.isArray(window.__e01DirectPointerTrace) ? window.__e01DirectPointerTrace : [];
+      return {
+        browserViewport: { width: innerWidth, height: innerHeight, devicePixelRatio, orientation: screen.orientation?.type || null },
+        canvasRect: rect ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height } : null,
+        view, frame, pointerTrace: pointerTrace.slice(-32)
+      };
+    }, run.canvasId).catch(e => ({ diagnosticReadError: String(e) }));
+    const pointerTrace = (browserState.pointerTrace || []).map(event => ({
+      ...event,
+      inferredWorld: Number.isFinite(event.clientX) && Number.isFinite(event.clientY) && box && view
+        ? pageToWorld(box, view, { x: event.clientX, y: event.clientY }) : null
+    }));
+    let inferredGeometry = null;
+    if (observed && gesture.key === 'x1') {
+      try { inferredGeometry = inferPointSourceX(observed, gesture.value); }
+      catch (inferenceError) { inferredGeometry = { status: 'HOLD', message: String(inferenceError.message) }; }
+    } else if (observed && gesture.key === 'startY') {
+      inferredGeometry = { value: observed.py, expected: gesture.value, method: 'rendered t=0 particle ordinate py' };
+    }
+    const diagnostics = {
+      phase, gesture, expectedPagePx: { from, to }, expectedWorld: { from: gesture.from, to: gesture.to },
+      worldToCanvasContract: 'CSS page coordinates -> canvas-local view.width/view.height -> 0.45w + offsetX; 0.50h + offsetY; ppm=min(view.width,view.height)*0.24*scale',
+      elementAtStart: element, frameBefore: before, frameObserved: browserState.frame || observed,
+      inferredGeometry, viewport: browserState.view || view, canvasRect: browserState.canvasRect || box,
+      browserViewport: browserState.browserViewport || null, pointerTrace
+    };
+    error.e01Diagnostics = diagnostics;
+    try { await capture(run, run.variant + '-' + run.preset + '-geometry-failure.png'); }
+    catch (screenshotError) { diagnostics.screenshotError = String(screenshotError); }
+    error.message = String(error.message || error) + ' | E01 geometry diagnostics=' + JSON.stringify(diagnostics);
+    throw error;
+  }
 }
 async function openVariant(browser, site, variant, scenario, file) {
   const offline = variant === 'file';
@@ -564,19 +696,68 @@ async function main() {
     site = await startDistServer();
     browser = await launchBrowser();
     for (const scenario of CASES) {
-      const web = await runCase(browser, site, 'web', scenario, null);
-      const file = await runCase(browser, site, 'file', scenario, files.get(scenario.preset));
-      compareParity(web.initial, file.initial, scenario.preset);
-      report.parity[scenario.preset] = {
-        t0InputsAndReadoutsMatch: true,
-        liveTraceIndependentlyVerifiedIn: ['web', 'file'],
-        parityScope: 'same named stock preset and initial edited input state; trace correctness is checked independently per host, not asserted at identical wall-clock frame'
-      };
+      const pair = {};
+      for (const variant of ['web', 'file']) {
+        try {
+          pair[variant] = await runCase(browser, site, variant, scenario,
+            variant === 'web' ? null : files.get(scenario.preset));
+        } catch (error) {
+          const failure = {
+            variant, preset: scenario.preset, mode: scenario.mode, status: 'HOLD',
+            message: String(error.message || error),
+            stack: String(error.stack || error),
+            diagnostics: error.e01Diagnostics || null
+          };
+          report.caseFailures.push(failure);
+          report.rows.push({
+            variant, preset: scenario.preset, mode: scenario.mode,
+            status: 'HOLD', failedAt: error.e01Diagnostics?.phase || 'case',
+            failure: failure.message,
+            actualObservedGeometry: failure.diagnostics?.inferredGeometry || null
+          });
+          console.error('E01 case HOLD; continuing remaining stock cases: ' +
+            variant + '/' + scenario.preset + ': ' + failure.message);
+        }
+      }
+      if (pair.web && pair.file) {
+        try {
+          compareParity(pair.web.initial, pair.file.initial, scenario.preset);
+          report.parity[scenario.preset] = {
+            t0InputsAndReadoutsMatch: true,
+            liveTraceIndependentlyVerifiedIn: ['web', 'file'],
+            parityScope: 'same named stock preset and initial edited input state; trace correctness is checked independently per host, not asserted at identical wall-clock frame'
+          };
+        } catch (error) {
+          const failure = { preset: scenario.preset, status: 'HOLD', message: String(error.message || error), stack: String(error.stack || error) };
+          report.parityFailures.push(failure);
+          console.error('E01 file/web parity HOLD; continuing remaining stock cases: ' + failure.message);
+        }
+      } else {
+        report.parity[scenario.preset] = {
+          t0InputsAndReadoutsMatch: false, status: 'NOT_RUN',
+          reason: 'both host-specific cases did not produce verified initial results'
+        };
+      }
     }
-    assert.deepEqual(report.pageErrors, []);
-    assert.deepEqual(report.externalRequests, []);
-    assert.deepEqual(report.failedResponses, []);
-    report.status = 'PASS';
+    const globalFailures = [];
+    if (report.pageErrors.length) globalFailures.push({ check: 'pageErrors', values: report.pageErrors });
+    if (report.externalRequests.length) globalFailures.push({ check: 'externalRequests', values: report.externalRequests });
+    if (report.failedResponses.length) globalFailures.push({ check: 'failedResponses', values: report.failedResponses });
+    report.globalChecks = {
+      noPageErrors: report.pageErrors.length === 0,
+      noUnexpectedExternalRequests: report.externalRequests.length === 0,
+      noFailedResponses: report.failedResponses.length === 0
+    };
+    report.globalFailures = globalFailures;
+    if (report.caseFailures.length || report.parityFailures.length || globalFailures.length) {
+      report.status = 'FAIL';
+      report.errors = {
+        caseFailures: report.caseFailures.length,
+        parityFailures: report.parityFailures.length,
+        globalFailures: globalFailures.length
+      };
+      process.exitCode = 1;
+    } else report.status = 'PASS';
   } catch (error) {
     report.status = 'FAIL';
     report.error = String(error.stack || error);
