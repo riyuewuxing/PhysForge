@@ -10,7 +10,8 @@ const chosen=process.argv[2],specs={
  b4:{model:'builder-mechanics-lab',preset:'elastic-equal-mass',view:'b4Viewport',physics:'b4Rendered',group:null,initial:s=>s.scenario==='elastic-collision'&&s.primaryVx>0},
  b5:{model:'builder-custom-ode-lab',preset:'harmonic-undamped',view:'odeView',physics:'odeRendered',group:'b5-model-inputs',initial:s=>s.template==='harmonic-custom'&&s.x===1.5},
  m03:{model:'mech-constrained-velocity',preset:'dual-rope-asymmetric',view:'constrainedViewport',physics:'constrainedRendered',group:'m03-right-rope',initial:s=>s.mode==='dual-rope-pull'&&s.xA===1.5},
- c02:{model:'comp-chaos-normal-coriolis',preset:'coupled-normal-modes-beat',view:'advancedMechanicsView',physics:'advancedMechanicsRendered',group:'normal-mode-inputs',initial:s=>s.mode==='normal-modes'&&s.params.normalExcite==='single-beat'}
+ c02:{model:'comp-chaos-normal-coriolis',preset:'coupled-normal-modes-beat',view:'advancedMechanicsView',physics:'advancedMechanicsRendered',group:'normal-mode-inputs',initial:s=>s.mode==='normal-modes'&&s.params.normalExcite==='single-beat'},
+ m02:{model:'mech-dynamic-equilibrium',preset:'dead-knot-triangle',view:'equilibriumViewport',physics:'equilibriumRendered',group:null,initial:s=>s.angleDeg===37&&s.solutionDefined===1}
 },spec=specs[chosen],html=process.argv[3],source=process.env.GITHUB_SHA;
 const webOnly=html==='--web-only';
 assert.ok(spec&&html);assert.match(source??'',/^[a-f0-9]{40}$/);
