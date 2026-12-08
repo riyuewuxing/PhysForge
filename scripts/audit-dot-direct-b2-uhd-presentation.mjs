@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
-const BASE = '1341b847b095d6b80e88ff665f2c914eda6bcf00';
+const BASE = '5a293395c90fa0a6606747ce800fc1658441a2a7';
 const MODEL = 'builder-circuit-mna';
 const VIEWPORT = { width: 3840, height: 2160 };
 const OUT = path.resolve(process.env.PF_B2_UHD_PRESENTATION_OUT || 'artifacts/dot-direct-b2-uhd-presentation');
@@ -24,8 +24,8 @@ const PRESETS = [
   { id:'series-parallel-branches', topology:'series-parallel-dynamic' },
   { id:'nonlinear-lamp-iv', topology:'nonlinear-lamp-diode' }
 ];
-const requestedHost = process.argv[2] || 'both';
-if (!['both','web','offline'].includes(requestedHost)) throw new Error('usage: node audit-dot-direct-b2-uhd-presentation.mjs [both|web|offline]');
+const requestedHost = process.argv[2] || 'web';
+if (!['both','web','offline'].includes(requestedHost)) throw new Error('usage: node audit-dot-direct-b2-uhd-presentation.mjs [web|offline|both]');
 const HOSTS = requestedHost === 'both' ? ['web','offline'] : [requestedHost];
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const report = {
@@ -40,6 +40,7 @@ const report = {
     hosts:['web: trusted app button requests native document fullscreen','file: disconnected standalone app big-screen mode'],
     checks:['true CSS viewport and DPR1 canvas backing bounds','visible in-bounds title and presentation controls','native fullscreen/app large-display entry and exit','exact B2 rendered-state, mode, t=0 and actual parameter identity before/during/after presentation','PNG dimensions and SHA-256','disconnected file fixture SHA-256 and external/page/network error capture'],
     reused:['R99 compact/POE/layer and presentation-independent scoped evidence','R150 matching-layout trusted double-click camera reset for both hosts'],
+    reusedOfflineR155:{runId:48056462853,artifactId:16164074586,sourceRevision:'5a293395c90fa0a6606747ce800fc1658441a2a7',status:'PASS_SCOPED_PRESENTATION_ONLY',presets:9,rerun:false,scope:'verified offline nine-preset UHD app big-screen results reused; the repair defaults to web-only'},
     notRepeated:['compact viewport','POE/layer qualification','camera gestures/reset','physics/model-wide A-G qualification'],
     hardwareTouch:'NOT_RUN; browser touch emulation or CSS-DPR1 browser rendering is not a physical-device test.',
     fullB2Acceptance:'NOT_RUN; this is limited to the nine preset presentation states, not the full direct-manipulation or scientific qualification gate.'
@@ -308,11 +309,17 @@ async function runOne(browser,site,file,preset) {
     const afterParameterRead=await readCanvas(page,file);
     assert.deepEqual(afterParameterRead.rendered,baseline.rendered,host+'/'+preset.id+' parameter-panel read preserves exact rendered mode/time/data');
     row.restored.parameterPanelReadback=row.restoredParams;
-    const selectedAfter=file
-      ?{id:preset.id,ariaPressed:await page.locator('[data-preset-id="'+preset.id+'"]').getAttribute('aria-pressed')}
-      :{id:await page.getByTestId('preset-select').inputValue()};
-    assert.equal(selectedAfter.id,preset.id,host+'/'+preset.id+' preset identity remains unchanged after presentation');
-    if(file)assert.equal(selectedAfter.ariaPressed,'true',host+'/'+preset.id+' offline app still marks the exact preset selected');
+    let selectedAfter;
+    if(file) {
+      selectedAfter={id:preset.id,ariaPressed:await page.locator('[data-preset-id="'+preset.id+'"]').getAttribute('aria-pressed'),
+        observedVia:'actual offline preset button after app big-screen exit'};
+      assert.equal(selectedAfter.ariaPressed,'true',host+'/'+preset.id+' offline app still marks the exact preset selected');
+    } else {
+      const restoredPreset=row.restoredParams.find(input=>input.testId==='preset-select');
+      assert.ok(restoredPreset,'actual reopened web parameter panel exposes the real preset selector');
+      assert.equal(restoredPreset.value,preset.id,host+'/'+preset.id+' exact actual preset selection is read from the reopened panel snapshot before it is closed');
+      selectedAfter={id:restoredPreset.value,observedVia:'actual reopened web parameter panel readback before close'};
+    }
     row.selectedPresetAfter=selectedAfter;
     row.status='PASS_SCOPED_PRESENTATION_ONLY';
   } catch(error) {
