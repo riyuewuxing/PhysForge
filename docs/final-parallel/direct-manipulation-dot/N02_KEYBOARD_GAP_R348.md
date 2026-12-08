@@ -20,7 +20,7 @@ For the preset's authored 12.5 eV probe and single-atom n=4 spectrum:
 The candidate script records actual DOM selector/readback, `isTrusted` key events (ArrowUp/Down, Tab, Enter), model-rendered state, Web/file screenshots and hashes, file HTML hash/size, and external-request/page-error holds. It does not use state injection or call the hidden param update function.
 
 ## Actual test status
-- Candidate source added at `scripts/audit-dot-direct-n02-keyboard.mjs`.
+- Candidate source added at `scripts/audit-dot-direct-n02-keyboard.mjs`; Node v24 `node --check --input-type=module` passed after the syntax-fix commit.
 - **NOT_RUN**: no browser, build, export, screenshot, or runtime evidence has been produced by this worker. A valid scoped pass requires the actual public Web bundle and a standalone file opened offline; the script's HOLD status must be preserved until those real rows pass.
 - This candidate is not N02 whole-model acceptance and does not change the official ledger or admission.
 
