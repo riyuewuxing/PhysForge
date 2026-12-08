@@ -1,0 +1,3 @@
+# R189 actual grating viewport and all distinct rows
+
+R184 could not proceed because a real Web-render grating coordinate field was absent; proportional grating legitimately has no native geometry drag. R188 published exact rendering viewport on both hosts (no layout/physics changes). New isolated audit `4377a7fb21a7b886bbb99481e27a6e081cc8610f` polls that exact measured mapping, preserves actual local scalar/inspector inputs and independent diffracted pixel oracle, and attempts all eight exact Web/file rows even on per-case failure. Exact generated offline fixture/source SHA required. Prior true O01 wedge and Newton scope untouched and not replayed. Only additional scope credit after genuine raw evidence.
