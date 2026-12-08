@@ -84,7 +84,15 @@ async function fullModes(size,label){
    await drag(p,'probeX',.9,[0,1.4],[.9,1],label+'-07-probe',['probeX',.9]);
    await expectParam(p,'probeY',1);
    await expectRender(p,'signedPathDifference',Math.hypot(.9-1.2,1)-Math.hypot(.9+1.2,1),1e-6);
-   const slider=p.getByTestId(paramId('sourceSeparation'));await slider.focus();await slider.press('ArrowRight');
+   const slider=p.getByTestId(paramId('sourceSeparation'));
+   if(!offline){
+     const details=p.getByTestId('right-control-panel').locator('details').filter({hasText:'更多参数与图层'});
+     await details.locator('summary').scrollIntoViewIfNeeded();
+     if(!await details.evaluate(e=>e.open))await details.locator('summary').click();
+   }
+   await slider.scrollIntoViewIfNeeded();await slider.focus();
+   assert.ok(await slider.evaluate(e=>document.activeElement===e),'actual range input receives focus');
+   await slider.press('ArrowRight');
    await expectParam(p,'sourceSeparation',2.6);await expectRender(p,'sourceSeparation',2.6);
    report.rows.push({label:label+'-08-inspector-to-model',status:'PASS'});
    await preset(p,'causal-wavefront-startup','transverse');
