@@ -17,9 +17,17 @@ export const RHEOSTAT_DIVIDER_BOTTOM=.32;
 // Its active wiper-to-right-terminal segment therefore uses that same full world span.
 export const RHEOSTAT_SERIES_TRACK_LEFT=-1.73;
 export const RHEOSTAT_SERIES_TRACK_RIGHT=1.73;
+export const EMF_AMMETER_FROM_X=-.53;
+export const EMF_AMMETER_TO_X=.43;
+export const EMF_VOLTMETER_ACROSS_SOURCE_X=-.82;
+export const EMF_VOLTMETER_SERIES_X=.82;
+const EMF_VOLTMETER_CENTER_Y=(RHEOSTAT_DIVIDER_TOP+RHEOSTAT_DIVIDER_BOTTOM)/2;
 export const ELECTRICAL_DIRECT_ANCHORS={
   source:pt(-1.73,.81),
   halfBiasGalvanometer:pt(-.48,.81),
+  emfAmmeter:pt((EMF_AMMETER_FROM_X+EMF_AMMETER_TO_X)/2,RHEOSTAT_DIVIDER_TOP),
+  emfVoltmeterAcrossSource:pt(EMF_VOLTMETER_ACROSS_SOURCE_X,EMF_VOLTMETER_CENTER_Y),
+  emfVoltmeterSeries:pt(EMF_VOLTMETER_SERIES_X,EMF_VOLTMETER_CENTER_Y),
   bulbDividerRheostat:pt(RHEOSTAT_DIVIDER_X,RHEOSTAT_DIVIDER_TOP+.32),
   bulbSeriesRheostat:pt(0,RHEOSTAT_DIVIDER_TOP+.32)
 } as const;
@@ -65,11 +73,11 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
   }
   if(q.mode==='emf-inner-outer'){
     supply(q.emfVolts);
-    const nT=-.82,a0=-.53,nL=.43;
+    const nT=EMF_VOLTMETER_ACROSS_SOURCE_X,a0=EMF_AMMETER_FROM_X,nL=EMF_AMMETER_TO_X;
     element('resistor',pt(L,T),pt(nT,T));text((L+nT)/2,T+.16,'r='+fmt(q.rInternalOhm)+' Ω');
     line(nT,T,a0,T);element('ammeter',pt(a0,T),pt(nL,T));text((a0+nL)/2,T+.16,'R_A='+fmt(q.rAmmeterOhm)+' Ω');
     line(nL,T,R,T);element('resistor',pt(R,T),pt(R,B));text(R-.15,.83,'R_L','ink','end');
-    const vx=q.emfWiring==='voltmeter-across-source'?nT:.82;
+    const vx=q.emfWiring==='voltmeter-across-source'?EMF_VOLTMETER_ACROSS_SOURCE_X:EMF_VOLTMETER_SERIES_X;
     element('voltmeter',pt(vx,T),pt(vx,B));text(vx+.15,.58,'R_V='+fmt(q.rVoltmeterOhm)+' Ω','ink','start');
     dot(vx,T,'ink');dot(vx,B,'ink');
     const e=s.emfSummary;

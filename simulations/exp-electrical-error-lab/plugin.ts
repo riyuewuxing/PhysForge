@@ -145,10 +145,16 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
   // Only independent scalar inputs are editable here; computed measurement
   // outputs remain read-only in the visual scene.
   getDirectScalarGroups: params => {
-    if(params.mode==='emf-inner-outer')return [{
-      id:'emf-source-parameters',label:'电源 E / r',keys:['emfVolts','rInternalOhm'],
-      position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'
-    }];
+    if(params.mode==='emf-inner-outer')return [
+      {id:'emf-source-parameters',label:'电源 E / r',keys:['emfVolts','rInternalOhm'],
+        position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
+      {id:'emf-ammeter-resistance',label:'电流表 R_A',keys:['rAmmeterOhm'],
+        position:ELECTRICAL_DIRECT_ANCHORS.emfAmmeter,requiredLayer:'main'},
+      {id:'emf-voltmeter-resistance',label:'电压表 R_V',keys:['rVoltmeterOhm'],
+        position:params.emfWiring==='voltmeter-across-source'
+          ?ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterAcrossSource
+          :ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterSeries,requiredLayer:'main'}
+    ];
     if(params.mode==='half-bias-rg')return [
       {id:'half-bias-source',label:'电源 E',keys:['halfBiasSupplyV'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
       {id:'half-bias-galvanometer',label:'表头 R_g',keys:['rgTrueOhm'],position:ELECTRICAL_DIRECT_ANCHORS.halfBiasGalvanometer,requiredLayer:'main'}
