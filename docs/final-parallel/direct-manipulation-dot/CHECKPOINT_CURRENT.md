@@ -62,3 +62,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R142 authoritative checkpoint
 
 [Independently checked R137–R141 results](RECEIPT_R142_M01_B4_O01_M11.md): 42/42 represented; 111 scoped Web, 104 file and both (40.6%); C01 1/42 full; six holds. No formal V4 change. M01 three classroom stocks now proved both; B4 two collision and O01 two wedge rows Web only additionally confirmed. M11 forced native touch proven separately. Other exact HOLD gates in receipt.
+
+## R145 authoritative checkpoint
+
+[Actual R143/R144 results](RECEIPT_R145_B4_E01_UHD.md): 42/42 represented, 111 Web, 106 file and both (41.4%), C01 1/42 complete, six scope holds. B4 both classroom collisions now scoped both hosts; all E01 UHD web+file additional views passed without changing representative counts. Other gates remain open.
