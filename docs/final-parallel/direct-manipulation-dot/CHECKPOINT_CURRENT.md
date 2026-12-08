@@ -82,3 +82,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R173 authoritative checkpoint
 
 [Two-cloud scoped lab evidence and O01 rerun](RECEIPT_R173_CLOUD_LABS_AND_O01_FILE.md): 123 Web, 118 file/both, 2/42 complete, six holds. Six X01/X02 both rows independently verified and true X02 0.1 Ω precision fix integrated; only Newton disconnected live rerun pending. No formal V4 change.
+
+## R178 authoritative checkpoint
+
+[Verified Newton disconnected + exact remaining gates](RECEIPT_R178_O01_NEWTON_FILE_AND_DELTAS.md): 123 Web and 120 file/both of 256 (46.9%), C01/E01 2/42 complete, six holds. O01 two Newton file exact now pass; grating work separate. Prior official V4 admission not changed.
