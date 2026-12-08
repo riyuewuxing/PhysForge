@@ -1,4 +1,4 @@
-name: PhysForge Dot two classroom induction transients (R99 source/capacitor energy on matching time intervals)
+name: PhysForge Dot E04 passive classroom rod (R106 high-cadence actual capacitor frames)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -81,7 +81,7 @@ jobs:
       - name: Browser and disconnected low-risk classroom induction
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-e04-classroom-stock.mjs
+          node scripts/audit-dot-direct-e04-classroom-stock.mjs both capacitor-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
