@@ -62,13 +62,26 @@ async function openDetails(page){
 async function installTrace(page,file){
  const id=cid(file),slider=pid(file,'slitSepCells');
  await page.evaluate(({id,slider})=>{
-  const c=document.querySelector('[data-testid="'+id+'"]'),f=document.querySelector('[data-testid="'+slider+']');
-  window.__w02PlayClicks=[];window.__w02InputTrace=[];window.__w02PointerTrace=[];
+  const c=document.querySelector('[data-testid="'+id+'"]'),input=document.querySelector('[data-testid="'+slider+'"]');
+  if(!input)throw new Error('authored separation slider missing before native keyboard recovery: '+slider);
+  window.__w02InputBinding={selector:'[data-testid="'+slider+'"]',testId:input.getAttribute('data-testid'),
+   tagName:input.tagName,inputType:input.getAttribute('type'),initialValue:String(input.value)};
+  window.__w02PlayClicks=[];window.__w02InputTrace={keydown:[],input:[],change:[]};
+  window.__w02RawInputTrace={keydown:[],input:[],change:[]};window.__w02PointerTrace=[];
   document.addEventListener('click',e=>{if(e.target?.closest('[data-testid="btn-play-pause"],[data-testid="sf-play-pause"]'))
    window.__w02PlayClicks.push({trusted:e.isTrusted,time:performance.now()});},true);
-  for(const type of ['keydown','input','change'])document.addEventListener(type,e=>{
-   if(e.target===f)window.__w02InputTrace.push({type,trusted:e.isTrusted,key:e.key||null,value:String(f.value),time:performance.now()});
-  },true);
+  // Capture by stable data-testid, not a stale input-node identity: React may
+  // replace the controlled range node after each value commit.
+  const record=(type,e)=>{
+   const target=e.target instanceof Element?e.target:null,active=document.activeElement instanceof Element?document.activeElement:null;
+   const value=target&&('value' in target)?String(target.value):null;
+   const event={type,trusted:e.isTrusted,key:e.key||null,code:e.code||null,targetTag:target?.tagName||null,
+    targetTestId:target?.getAttribute('data-testid')||null,activeTag:active?.tagName||null,
+    activeTestId:active?.getAttribute('data-testid')||null,value,time:performance.now()};
+   window.__w02RawInputTrace[type].push(event);
+   if(event.targetTestId===slider)window.__w02InputTrace[type].push(event);
+  };
+  for(const type of ['keydown','input','change'])document.addEventListener(type,e=>record(type,e),true);
   for(const type of ['pointerdown','pointermove','gotpointercapture','lostpointercapture','pointerup','pointercancel'])
    document.addEventListener(type,e=>{if(e.target===c||c?.hasPointerCapture?.(e.pointerId))
     window.__w02PointerTrace.push({type,trusted:e.isTrusted,targetCanvas:e.target===c,pointerId:e.pointerId,
@@ -232,11 +245,20 @@ async function runHost(browser,host,origin,exported){
   await page.waitForFunction(id=>Number(document.querySelector('[data-testid="'+id+'"]')?.value)===22,
    pid(file,'slitSepCells'),{timeout:10000});
   await waitSample(page,file,22,20,'native parameter recovery');
-  const inputEvents=await page.evaluate(()=>window.__w02InputTrace||[]);
-  assert.ok(inputEvents.some(e=>e.type==='keydown'&&e.key==='ArrowRight'&&e.trusted),'recovery uses trusted keyboard input');
-  assert.ok(inputEvents.filter(e=>e.type==='input'&&e.trusted).length>=4,'range control emits four real input events');
-  row.recoveryInput={key:'slitSepCells',from:14,to:Number(await sepControl.inputValue()),steps:4,step:2,
-   trustedEventTrace:inputEvents};
+  const eventTrace=await page.evaluate(()=>({binding:window.__w02InputBinding||null,
+   targeted:window.__w02InputTrace||{},raw:window.__w02RawInputTrace||{}}));
+  const keydownTrace=eventTrace.targeted.keydown||[],inputTrace=eventTrace.targeted.input||[];
+  const trustedArrowRights=keydownTrace.filter(e=>e.key==='ArrowRight'&&e.trusted);
+  assert.equal(trustedArrowRights.length,4,'four trusted native ArrowRight keydowns reach the authored slider');
+  assert.ok(trustedArrowRights.every(e=>e.targetTestId===pid(file,'slitSepCells')),'trusted keydowns target the actual authored slider');
+  const trustedInputEvents=inputTrace.filter(e=>e.trusted);
+  assert.deepEqual(trustedInputEvents.map(e=>Number(e.value)),[16,18,20,22],
+   'four trusted native range input events record each real 2-cell movement');
+  const observedSliderValue=Number(await sepControl.inputValue());
+  assert.equal(observedSliderValue,22,'native range value actually reaches 22');
+  row.recoveryInput={key:'slitSepCells',from:14,to:observedSliderValue,steps:4,step:2,
+   inputBinding:eventTrace.binding, trustedKeydownTrace:trustedArrowRights,
+   trustedInputTrace:trustedInputEvents,rawKeydownTrace:eventTrace.raw.keydown||[],rawInputTrace:eventTrace.raw.input||[]};
   const valid22=await read(page,file);row.valid22=validWitness(valid22,22,'minimum valid recovery '+row.host);
   unchangedInputs(initial.rendered,valid22.rendered,'slider recovery '+row.host);
   row.valid22.image=await image(page,file,'w02-valid22-'+(file?'file':'web'));
@@ -259,7 +281,8 @@ async function runHost(browser,host,origin,exported){
  }catch(error){
   row.status='RED';row.error=String(error?.stack||error);
   if(page&&!page.isClosed()){
-   try{row.inputFailureTrace=await page.evaluate(()=>window.__w02InputTrace||[]);}catch{}
+   try{row.inputFailureTrace=await page.evaluate(()=>({binding:window.__w02InputBinding||null,
+    targeted:window.__w02InputTrace||null,raw:window.__w02RawInputTrace||null}));}catch{}
    try{row.pointerFailureTrace=await page.evaluate(()=>window.__w02PointerTrace||[]);}catch{}
    try{row.failureState=await read(page,host==='file');}catch{}
    try{row.images.failure=await image(page,host==='file','w02-invalid-'+(file?'file':'web')+'-failure');}catch{}

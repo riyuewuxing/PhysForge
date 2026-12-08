@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 exact paused control and input recovery (R177)
+name: PhysForge Dot W02 trusted separation keyboard across DOM lifecycle (R180)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
