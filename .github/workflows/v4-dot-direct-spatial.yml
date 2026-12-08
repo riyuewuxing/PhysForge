@@ -1,4 +1,4 @@
-name: PhysForge Dot magnetic mirror and E10 actual mesh ray pick R18
+name: PhysForge Dot mirror and E10 mesh recheck after exact FP oracle repair R20
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,7 +80,7 @@ jobs:
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const r=JSON.parse(fs.readFileSync('artifacts/direct-tests/results.json','utf8'));
           assert.equal(r.success,true);assert.equal(r.testResults.length,4);
-          for(const n of ['em-3d-magnetic-fields/direct3dTargets.test.ts','em-3d-magnetic-fields/engine.test.ts']){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
+          for(const n of ['em-3d-magnetic-fields/direct3dTargets.test.ts','em-3d-magnetic-fields/engine.test.ts','modern-nuclear-recoil-decay/directManipulation.test.ts','stse-tokamak-magnetic-mirror/directManipulation.test.ts']){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
           JS
       - name: Typecheck and build exact scoped web
         run: |

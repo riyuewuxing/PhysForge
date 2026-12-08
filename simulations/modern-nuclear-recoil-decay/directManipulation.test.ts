@@ -56,7 +56,8 @@ describe('N03 benign direct scalar groups', () => {
     const group = modernNuclearRecoilDecayPlugin.getDirectScalarGroups!(params, viewport)[0]!;
     expect(group.position).toEqual({ x: 0.15 + shift.x, y: 0.9 + shift.y });
     // Canvas graph rendering applies this same shift before mapping to pixels.
-    expect({ x: group.position.x - shift.x, y: group.position.y - shift.y }).toEqual({ x: 0.15, y: 0.9 });
+    expect(Math.abs(group.position.x - shift.x - 0.15)).toBeLessThanOrEqual(Number.EPSILON);
+    expect(Math.abs(group.position.y - shift.y - 0.9)).toBeLessThanOrEqual(Number.EPSILON);
   });
 
   it('keeps existing live field and half-life handles as the sole direct geometry controls', () => {
