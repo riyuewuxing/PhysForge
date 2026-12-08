@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import {
+  activeCircuitParamKeys,
   circuitDcCapacitorMnaPlugin,
   drawCurrentParticles,
   drawShortCircuitBanner,
@@ -65,6 +66,7 @@ describe('circuit-dc-capacitor-mna visual helpers', () => {
     expect(handle).toBeDefined();
     expect(handle?.position.x).toBeCloseTo(1.7, 2);
     expect(handle?.position.y).toBeCloseTo(0, 2);
+    expect(handle?.requiredLayer).toBe('schematic');
     expect(handle?.onDrag({ x: 1.7, y: -0.7 }).sliderR).toBe(0);
     expect(handle?.onDrag({ x: 1.7, y: 0.7 }).sliderR).toBe(20);
   });
@@ -83,6 +85,49 @@ describe('circuit-dc-capacitor-mna visual helpers', () => {
     expect(handle?.position.y).toBeCloseTo(0.167, 3);
     expect(handle?.onDrag({ x: 0.17, y: -1.093 }).sliderR).toBe(0);
     expect(handle?.onDrag({ x: 0.17, y: 1.427 }).sliderR).toBe(20);
+  });
+
+  it('exposes only inputs used by each circuit topology and drops disconnected RC source controls', () => {
+    const cases = [
+      ['divider-lamp', true, ['topology', 'emf', 'internalR', 'sliderR']],
+      ['closed-power', true, ['topology', 'emf', 'internalR', 'sliderR']],
+      ['series-parallel-dynamic', true, ['topology', 'emf', 'internalR', 'r1', 'r2', 'sliderR']],
+      ['rc-transient', true, ['topology', 'emf', 'internalR', 'r1', 'capacitance', 'switchClosed']],
+      ['rc-transient', false, ['topology', 'r1', 'capacitance', 'switchClosed']],
+      ['rc-bridge-charge', true, ['topology', 'emf', 'internalR', 'r1', 'r2', 'sliderR', 'capacitance']],
+      ['nonlinear-lamp-diode', true, ['topology', 'emf', 'internalR', 'sliderR', 'switchClosed']]
+    ] as const;
+    for (const [topology, switchClosed, expected] of cases) {
+      const params = resolvePluginParams<CircuitParams>(circuitDcCapacitorMnaPlugin.paramSchema, { topology, switchClosed });
+      expect(activeCircuitParamKeys(params)).toEqual(expected);
+      expect(circuitDcCapacitorMnaPlugin.getParamFields?.(params).map(field => field.key)).toEqual(expected);
+    }
+  });
+
+  it('keeps all vertical Rp drags on their real component axis, clamped and quantized by 0.5 Ω', () => {
+    const cases = [
+      { topology: 'closed-power', low: -.7, high: .7 },
+      { topology: 'series-parallel-dynamic', low: -.7, high: .7 },
+      { topology: 'rc-bridge-charge', low: .2, high: .91 }
+    ] as const;
+    for (const item of cases) {
+      const params = resolvePluginParams<CircuitParams>(circuitDcCapacitorMnaPlugin.paramSchema, {
+        topology: item.topology,
+        emf: 12,
+        internalR: 2,
+        r1: 4,
+        r2: 6,
+        sliderR: 10
+      });
+      const handle = circuitDcCapacitorMnaPlugin.getControlHandles?.(createInitialState(params), params)[0];
+      expect(handle?.requiredLayer).toBe('schematic');
+      expect(handle?.position.x).toBeCloseTo(1.7, 12);
+      expect(handle?.position.y).toBeCloseTo((item.low + item.high) / 2, 12);
+      expect(handle?.onDrag({ x: Number.NaN, y: item.low - 1 }).sliderR).toBe(0);
+      expect(handle?.onDrag({ x: Number.NaN, y: item.high + 1 }).sliderR).toBe(20);
+      expect(handle?.onDrag({ x: Number.NaN, y: item.low + (item.high - item.low) * 10.25 / 20 }).sliderR).toBe(10.5);
+      expect(handle?.onDrag({ x: 1.7, y: Number.NaN }).sliderR).toBe(10);
+    }
   });
 
   it('keeps the wiper label clear of the top and bottom wires without moving the drag target', () => {
