@@ -4229,14 +4229,14 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (!canvasRef.current) return; // OrbitControls owns the wheel in 3D.
       // Models with a tested prediction mask must intercept background wheel as they do pointer input.
       // Do not cancel the current camera or change any viewport state while this mask owns the gesture.
-      if ((latestRef.current.plugin.meta.id==='exp-electrical-error-lab'||latestRef.current.plugin.meta.id==='mech-kinematics-chase'||latestRef.current.plugin.meta.id==='builder-circuit-mna'||latestRef.current.plugin.meta.id==='em-lc-rlc-oscillation')&&latestRef.current.poeMasked) {
+      if ((latestRef.current.plugin.meta.id==='exp-electrical-error-lab'||latestRef.current.plugin.meta.id==='mech-kinematics-chase'||latestRef.current.plugin.meta.id==='builder-circuit-mna'||latestRef.current.plugin.meta.id==='em-lc-rlc-oscillation'||latestRef.current.plugin.meta.id==='thermo-piston-gas-laws'||latestRef.current.plugin.meta.id==='mech-block-conveyor')&&latestRef.current.poeMasked) {
         e.preventDefault();
         return;
       }
       storyCameraTweenRef.current = null;
       e.preventDefault();
       const id = latestRef.current.plugin.meta.id;
-      const canvasAnchored = id==='exp-mechanics-error-lab'||id==='optics-wave-interference'||id==='mech-kinematics-chase'||id==='em-lc-rlc-oscillation';
+      const canvasAnchored = id==='exp-mechanics-error-lab'||id==='optics-wave-interference'||id==='mech-kinematics-chase'||id==='em-lc-rlc-oscillation'||id==='mech-block-conveyor';
       const rect = (canvasAnchored?canvasRef.current:box).getBoundingClientRect();
       // Keep native cursors aligned to the real painted surface, not the
       // outer stage inset for these scoped classroom models.
