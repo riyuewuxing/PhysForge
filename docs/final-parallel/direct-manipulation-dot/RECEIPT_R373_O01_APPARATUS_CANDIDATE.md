@@ -1,0 +1,3 @@
+# O01 real apparatus layer gate candidate (R373)
+
+Luna Max isolated source `12ec6b18062ca2a100025289a735c9c2d2abc08d` added only the audit; exact candidate blob `03fbed7f8d62c637443393f8d6315330a1717961`. Root compared known accepted O01 behavior and re-pinned the single shared Stage blob to `ba809390414e80796bebd14a65d1dc8b1c7fc5e1` after X01-only telemetry/camera edits. The only O01 test here is two hosts on the exact grating stock, authentic apparatus layer checkbox hide and restore, actual hit testing, and preserved independent fringes/readouts. R161's old diagnostic did not run successfully; no replay of representative physics or automatic whole-model admission.
