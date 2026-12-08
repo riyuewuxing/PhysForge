@@ -81,7 +81,7 @@ mech-conical-turntable	conical-pendulum-steady	mode,omega,massA,pendulumLength	c
 mech-conical-turntable	turntable-a-dominant	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	turntable-balanced	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-conical-turntable	conical-pendulum-rest	mode,omega,massA,pendulumLength	conical-pendulum-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-mech-spring-separation	horizontal-natural-length-sep	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-spring-separation	horizontal-natural-length-sep	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48171564836	Exact true native compression drag sequence and observed contact-to-free motion, independent energy and spring separation analytic witnesses both hosts.
 mech-spring-separation	incline-spring-sep	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018541624	Actual compression and common acceleration
 mech-spring-separation	external-pull-early-sep	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-spring-separation	spring-recontact	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		

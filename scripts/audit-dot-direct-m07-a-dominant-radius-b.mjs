@@ -179,7 +179,7 @@ async function setup(){
   report.setupEvents.push({kind:'exact-authored-stock',preset:PRESET,host:target,offlineHtml:htmlRecord});
   const state=await waitInitial();
   assert.equal(state.rendered.mode,'turntable-dual','wrong M07 physical mode');
-  for(const [key,want] of [['omega',OMEGA],['massA',MASS_A],['massB',MASS_B],['radiusA',RADIUS_A],['radiusB',RADIUS_B],['mu',MU]])
+  for(const [key,want] of [['omega',OMEGA],['massA',MASS_A],['massB',MASS_B],['radiusA',RADIUS_A],['radiusB',RADIUS_B_START],['mu',MU]])
     close('authored parameter '+key,Number(await slider(key).inputValue()),want);
   return state;
 }
