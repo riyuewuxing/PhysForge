@@ -1,4 +1,4 @@
-name: PhysForge Dot E01 true short-arrow and signed precise inputs (R162)
+name: PhysForge Dot E01 true stock ratio and individual boundary rows (R169)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

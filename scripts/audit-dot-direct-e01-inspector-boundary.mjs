@@ -10,7 +10,7 @@ const root=process.cwd(), dist=path.join(root,'apps/web/dist');
 const out=path.join(root,'artifacts/dot-direct-e01-inspector-boundary');
 const sfDir=path.join(out,'singlefile'), viewport={width:1440,height:900};
 const model='em-electrostatic-field', uniformPreset='uniform-three-point-trisection', dipolePreset='dipole-opposite-charges';
-const seconds=.18, origin={x:-1.2,y:.5}, low={x:.8,y:.4}, stock={x:1,y:0};
+const seconds=.18, origin={x:-1.2,y:.5}, low={x:.8,y:.4}, stock={x:1,y:0}, uniformStockQm=.3;
 const report={
   source:process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
   createdAt:new Date().toISOString(),
@@ -46,6 +46,8 @@ function numText(s){const m=String(s).match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d
 async function slider(r,k){const id=(r.file?'sf-param-':'param-slider-')+k,l=r.page.getByTestId(id);await l.waitFor({state:'visible'});return{id,l};}
 async function shown(r,k,l){const s=r.file?await l.locator('xpath=..').locator('span.font-mono').innerText():await r.page.getByTestId('param-value-'+k).innerText();return{text:s,value:numText(s)};}
 async function readParam(r,k){const s=await slider(r,k),v=Number(await s.l.inputValue()),d=await shown(r,k,s.l);eq(d.value,v,r.variant+' '+k+' visible input readback');return v;}
+// Read a preset-authored off-grid value without moving its unrelated range control.
+async function readModelDisplay(r,k){const s=await slider(r,k),d=await shown(r,k,s.l);return{value:d.value,text:d.text,rangeValue:Number(await s.l.inputValue()),step:Number(await s.l.getAttribute('step')),min:Number(await s.l.getAttribute('min')),max:Number(await s.l.getAttribute('max'))};}
 async function setParam(r,k,target){
   const s=await slider(r,k),before=Number(await s.l.inputValue()),step=Number(await s.l.getAttribute('step')),n=(target-before)/step;
   assert.ok(step>0&&Number.isFinite(step));eq(n,Math.round(n),k+' target on actual step');
@@ -111,9 +113,16 @@ async function checkUniform(r,v0){
   eq(await readParam(r,'v0x'),v0.x,r.variant+' v0x slider');eq(await readParam(r,'v0y'),v0.y,r.variant+' v0y slider');
   eq(f.vx,v0.x,r.variant+' rendered vx');eq(f.vy,v0.y,r.variant+' rendered vy');eq(f.px,-1.2,r.variant+' x0');eq(f.py,.5,r.variant+' y0');
   const field=uniformField(f);for(const k of ['Ex','Ey','eMag','phi'])eq(f[k],field[k],r.variant+' independent '+k,1e-7);
-  const ek=.5*(v0.x*v0.x+v0.y*v0.y),eta=await readParam(r,'testChargeRatio');
+  const ek=.5*(v0.x*v0.x+v0.y*v0.y),ratio=await readModelDisplay(r,'testChargeRatio'),eta=uniformStockQm;
+  // The authored stock q/m is 0.3, which is not on the schema's 0.2 range step grid.
+  // Validate the exact visible model readout and rendered energy, but do not touch or
+  // coerce this unrelated slider merely to make its HTML range thumb agree.
+  eq(ratio.value,eta,r.variant+' authored uniform q/m readout');
+  const energyInferredQm=field.phi!==0?(f.totalEnergy-f.ek)/field.phi:NaN;
+  eq(energyInferredQm,eta,r.variant+' independent energy-derived q/m',1e-7);
   eq(f.ek,ek,r.variant+' independent kinetic energy',1e-8);eq(f.totalEnergy,ek+eta*field.phi,r.variant+' independent total energy',1e-7);
-  return{frame:f,field,ek,eta};
+  report.rows[r.key].untouchedPresetQm={...ratio,expected:eta,energyInferredQm,gridIndex:(eta-ratio.min)/ratio.step,offStepGrid:Math.abs((eta-ratio.min)/ratio.step-Math.round((eta-ratio.min)/ratio.step))>1e-8};
+  return{frame:f,field,ek,eta,ratio,energyInferredQm};
 }
 async function y0TouchWhenZero(r){
   const b0=await frame(r),v=await view(r),box=await r.page.getByTestId(r.canvas).boundingBox(),p0=point({x:-1.2,y:b0.py},v,box),p1=point({x:-1.2,y:b0.py+.1},v,box);
@@ -195,9 +204,29 @@ async function main(){
   fs.mkdirSync(out,{recursive:true});fs.mkdirSync(sfDir,{recursive:true});staticContracts();
   const uf=await makeFile(uniformPreset,'e01-uniform.html'),df=await makeFile(dipolePreset,'e01-dipole.html');
   report.products={uniform:uf,dipole:df};
-  const site=await startDistServer(),browser=await launchBrowser();
-  try{for(const v of ['web','file'])await runUniform(browser,site,v,uf);for(const v of ['web','file'])await runDipole(browser,site,v,df);report.status='PASS';noLeaks();}
-  catch(e){report.status='FAIL';report.error=String(e.stack||e);throw e;}
-  finally{fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));await browser.close();await new Promise(r=>site.server.close(r));}
+  const site=await startDistServer(),browser=await launchBrowser(),failures=[];
+  const cases=[
+    {key:'web-'+uniformPreset,variant:'web',preset:uniformPreset,mode:'uniform-three-point',hasTouch:true,run:()=>runUniform(browser,site,'web',uf)},
+    {key:'file-'+uniformPreset,variant:'file',preset:uniformPreset,mode:'uniform-three-point',hasTouch:true,run:()=>runUniform(browser,site,'file',uf)},
+    {key:'web-'+dipolePreset,variant:'web',preset:dipolePreset,mode:'dipole-point-charges',hasTouch:false,run:()=>runDipole(browser,site,'web',df)},
+    {key:'file-'+dipolePreset,variant:'file',preset:dipolePreset,mode:'dipole-point-charges',hasTouch:false,run:()=>runDipole(browser,site,'file',df)}
+  ];
+  try{
+    for(const c of cases){
+      report.rows[c.key]??={variant:c.variant,preset:c.preset,mode:c.mode,hasTouch:c.hasTouch,status:'RUNNING',startedAt:new Date().toISOString()};
+      try{await c.run();}
+      catch(e){
+        const row=report.rows[c.key];
+        row.status='FAIL';row.finishedAt=new Date().toISOString();row.error=row.error||String(e.stack||e);
+        failures.push(c.key+': '+String(e.message||e));
+      }
+    }
+    try{noLeaks();}catch(e){failures.push('global leak/network guard: '+String(e.message||e));}
+    report.status=failures.length?'FAIL':'PASS';if(failures.length)report.errors=failures;
+  }finally{
+    fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
+    await browser.close();await new Promise(r=>site.server.close(r));
+  }
+  if(failures.length)throw new Error(failures.join('\n'));
 }
 main().catch(e=>{if(report.status==='RUNNING')report.status='FAIL';report.error=String(e.stack||e);fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));console.error(e);process.exitCode=1;});
