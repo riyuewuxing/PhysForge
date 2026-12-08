@@ -10,6 +10,7 @@ import {
   type DiagramPrimitive,
   type LabelObstacle,
   type ParamFieldSpec,
+  type ParamValue,
   type TelemetryChannelSpec,
   type Viewport
 } from '@physforge/sim-sdk';
@@ -175,7 +176,7 @@ function prescribedSpeedHandle(s:ConstrainedVelocityState):ControlHandle{
   const position={x:origin.x+axis.x*scale*s.driveSpeed,y:origin.y+axis.y*scale*s.driveSpeed};
   return {id:'prescribed-speed',label:label+s.driveSpeed.toFixed(1)+' m/s',origin,position,requiredLayer:'geometry',
     hitSegment:{from:origin,to:position},handleKind:'vector',showWhenIdle:true,color:'#fb7185',
-    onDrag:wp=>{
+    onDrag:(wp):Record<string,ParamValue>=>{
       if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
       const requested=((wp.x-origin.x)*axis.x+(wp.y-origin.y)*axis.y)/scale;
       if(!Number.isFinite(requested))return {};
@@ -187,7 +188,7 @@ function geometrySizeHandle(s:ConstrainedVelocityState):ControlHandle{
   const sizeFrom=(value:number)=>Number(Math.max(minimum,Math.min(4,minimum+Math.round((value-minimum)/.2)*.2)).toFixed(1));
   const make=(position:Point,label:string,read:(wp:Point)=>number):ControlHandle=>({
     id:'geometry-size',label,position,handleKind:'point',showWhenIdle:false,color:'#38bdf8',requiredLayer:'geometry',
-    onDrag:wp=>{
+    onDrag:(wp):Record<string,ParamValue>=>{
       if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
       const requested=read(wp);
       return Number.isFinite(requested)?{heightOrLength:sizeFrom(requested)}:{};
@@ -219,7 +220,7 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
     if(s.t>0)return []; // This is an initial-configuration control, not a moving constraint.
     const h=handle(s);
     return [{id:'initial-angle',label:'θ₀='+s.initialAngleDeg+'°',...h,handleKind:'angle',showWhenIdle:false,color:'#fbbf24',requiredLayer:'geometry',
-      onDrag:wp=>{
+      onDrag:(wp):Record<string,ParamValue>=>{
         if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
         const rad=s.mode==='rope-pull-boat'?Math.atan2(s.size,Math.max(.001,wp.x)):
           s.mode==='ladder-wall'?Math.asin(Math.max(0,Math.min(1,wp.y/s.size))):

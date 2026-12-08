@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type ControlHandle } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type DiagramPrimitive, type ParamFieldSpec, type ForceVectorItem, type ControlHandle, type ParamValue } from '@physforge/sim-sdk';
 import { equilibriumPresets } from './presets.js';
 import { activePulleyTriangleDrop } from './activePulleyTriangleLayout.js';
 import { auxiliaryItems, anglePlotItems, shiftedAnalysis, type AnalysisRole, type AnalysisItem } from './analysis.js';
@@ -206,15 +206,15 @@ function geometryInputHandles(s:EquilibriumState):ControlHandle[]{
   if(s.mode==='dead-knot-rotate'){
     const origin=s.point,position=shift(origin,s.direction1,1.48),alphaDeg=Math.atan2(-s.direction1.x,s.direction1.y)*180/Math.PI;
     handles.push({id:'support-angle',label:'α='+alphaDeg.toFixed(0)+'°',origin,position,handleKind:'angle',showWhenIdle:false,color:'#38bdf8',requiredLayer:'ropes',
-      onDrag:wp=>validWorldPoint(wp)?({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(origin.x-wp.x,wp.y-origin.y)*180/Math.PI))),autoSweep:false}):{}});
+      onDrag:(wp):Record<string,ParamValue>=>validWorldPoint(wp)?({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(origin.x-wp.x,wp.y-origin.y)*180/Math.PI))),autoSweep:false}):{}});
   }
   if(isRodMode(s.mode)&&s.rod){
     const origin=s.point,pivot=s.rod.pivot,ratio=.6,alphaDeg=Math.atan2(s.rod.axis.y,s.rod.axis.x)*180/Math.PI;
     handles.push({id:'rod-axis-angle',label:'α='+alphaDeg.toFixed(0)+'°',position:pivot,handleKind:'point',showWhenIdle:false,color:'#38bdf8',requiredLayer:'ropes',
-      onDrag:wp=>validWorldPoint(wp)?({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(origin.x-wp.x,origin.y-wp.y)*180/Math.PI))),autoSweep:false}):{}});
+      onDrag:(wp):Record<string,ParamValue>=>validWorldPoint(wp)?({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(origin.y-wp.y,origin.x-wp.x)*180/Math.PI))),autoSweep:false}):{}});
     handles.push({id:'rod-length',label:'L='+s.rod.lengthM.toFixed(1)+' m',origin,position:{x:origin.x+ratio*(pivot.x-origin.x),y:origin.y+ratio*(pivot.y-origin.y)},
       handleKind:'radius',showWhenIdle:false,color:'#4ade80',requiredLayer:'ropes',
-      onDrag:wp=>{
+      onDrag:(wp):Record<string,ParamValue>=>{
         if(!validWorldPoint(wp))return {};
         const requested=Math.hypot(wp.x-origin.x,wp.y-origin.y)/ratio;
         return Number.isFinite(requested)?{rodLengthM:snap(requested,.6,1.5,.1),autoSweep:false}:{};
@@ -223,13 +223,13 @@ function geometryInputHandles(s:EquilibriumState):ControlHandle[]{
   if(s.mode==='hemisphere-suspension'&&s.sphere){
     const radius=s.sphere.radius,height=s.sphere.height;
     handles.push({id:'hemisphere-radius',label:'R='+radius.toFixed(1)+' m',origin:O,position:{x:0,y:-radius},handleKind:'radius',showWhenIdle:false,color:'#4ade80',requiredLayer:'ropes',
-      onDrag:wp=>{
+      onDrag:(wp):Record<string,ParamValue>=>{
         if(!validWorldPoint(wp))return {};
         const requested=Math.hypot(wp.x,wp.y);
         return Number.isFinite(requested)?{radiusM:snap(requested,.5,1.5,.1),autoSweep:false}:{};
       }});
     handles.push({id:'anchor-height',label:'h='+height.toFixed(1)+' m',origin:{x:0,y:radius},position:s.sphere.anchor,handleKind:'vector',showWhenIdle:false,color:'#38bdf8',requiredLayer:'ropes',
-      onDrag:wp=>{
+      onDrag:(wp):Record<string,ParamValue>=>{
         if(!validWorldPoint(wp))return {};
         const requested=wp.y-radius;
         return Number.isFinite(requested)?{anchorHeightM:snap(requested,.2,1.2,.1),autoSweep:false}:{};
@@ -261,7 +261,7 @@ export const mechDynamicEquilibriumPlugin = defineSimulationPlugin<EquilibriumPa
   getControlHandles:(s,p)=>s.t>0?[]:[{
     id:'pull-angle',label:(s.mode==='dead-knot-rotate'||s.rod?'β=':'θ=')+s.activeAngleDeg.toFixed(0)+'°',
     position:s.sphere?s.point:shift(s.point,isSupport(s)?s.direction1:s.direction2,1.48),origin:s.sphere?O:s.point,handleKind:'angle',showWhenIdle:!s.sphere,color:'#f472b6',requiredLayer:'ropes',
-    onDrag:wp=>validWorldPoint(wp)?({sweepAngleDeg:boundedAngle(s.mode,Math.round(Math.atan2(isSupport(s)?-wp.x:wp.y,isSupport(s)?wp.y:s.rod?-wp.x:wp.x)*180/Math.PI),p),autoSweep:false}):{}
+    onDrag:(wp):Record<string,ParamValue>=>validWorldPoint(wp)?({sweepAngleDeg:boundedAngle(s.mode,Math.round(Math.atan2(isSupport(s)?-wp.x:wp.y,isSupport(s)?wp.y:s.rod?-wp.x:wp.x)*180/Math.PI),p),autoSweep:false}):{}
   },...geometryInputHandles(s)],
   getForceVectors:s=>{
     const result:ForceVectorItem[]=[{id:'mg',label:'mg',origin:s.point,force:s.gravity,color:'#fbbf24',category:'gravity',unit:'N'}];
