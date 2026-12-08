@@ -1,0 +1,165 @@
+{
+  "schema": "physforge-shell-parity-receipt-v1",
+  "date": "2026-12-08",
+  "turn": 1,
+  "status": "SCOPED_SHARED_SHELL_PARITY_PASS_RELEASE_HOLD",
+  "base": "0b6273d1b86474c3635df40a30867e7dd4afee23",
+  "product_css_commit": "bbf5f8041843f284ee961164409a8a3954970f36",
+  "product_css_blob": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+  "build_source": "7d69f59f8017071cebfe2eed6c86e4b5c7aa09c1",
+  "build_run": 48001440860,
+  "build_job": 147257261320,
+  "build_artifact": 16141338791,
+  "entry": "/PhysForge/assets/index-BQ6N7Qvb.js",
+  "css": "/PhysForge/assets/index-CLtpkmXz.css",
+  "dist_files": 648,
+  "dist_manifest_sha256": "2e0c22fe7801736c06d2e7adcec2893185efd1185410f1b4ccad0bef4b1b4a6e",
+  "dist_zip_sha256": "572a16bdc38a663cfc5c48ae080801f16050042afbaf7f6e05a244f38b7ccfd1",
+  "dist_independently_verified": true,
+  "reference": {
+    "raster": [
+      1024,
+      571
+    ],
+    "rail": 52,
+    "inspector": 200,
+    "toolDock": [
+      176,
+      68
+    ],
+    "scope": 369,
+    "transport": 208,
+    "ratio_tolerance": 0.003,
+    "tool_height_tolerance_px": 3
+  },
+  "focused": {
+    "passed": 18,
+    "total": 18,
+    "evidence_artifact": 16141807149,
+    "report_sha256": "0339993fa35a3e9ada49586b89382d3801848e50f99d7aff433a899f0f1b4931",
+    "verified_pngs": 54,
+    "models": [
+      "builder-optics-ray",
+      "wave-vibration-coupling",
+      "em-induction-double-rod"
+    ],
+    "sizes": [
+      [
+        1024,
+        571
+      ],
+      [
+        1729,
+        863
+      ],
+      [
+        1733,
+        864
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2560,
+        1440
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "checks": [
+      "entry identity",
+      "effective reference token",
+      "component geometry",
+      "no overlap",
+      "tool hit and clicks",
+      "catalog open/close",
+      "fullscreen entry/exit"
+    ]
+  },
+  "shared_sweep": {
+    "source": "2af15fe4c85e20ca0f6e8f7f4aaeef337bd9d1ad",
+    "run": 48002485090,
+    "passed": 78,
+    "total": 78,
+    "models": 39,
+    "sizes": [
+      [
+        1024,
+        571
+      ],
+      [
+        1733,
+        864
+      ]
+    ],
+    "visible_scope_rows": 62,
+    "verified_pngs": 78,
+    "artifacts": [
+      {
+        "shard": 0,
+        "id": 16142321414,
+        "report_sha256": "0ea3064a7ec504347ce1708324b4097d2005c76bc28452ebcc05bbbe388c3285"
+      },
+      {
+        "shard": 1,
+        "id": 16142565126,
+        "report_sha256": "a626efbdca9cd8fc035fbaf7b9f5c94d3570caed369cef543fa8e2e3354c6798"
+      },
+      {
+        "shard": 2,
+        "id": 16141679065,
+        "report_sha256": "2b101d8788dd856a880def7b6490ea06acb246971e3d34033e36f6ea83069422"
+      }
+    ],
+    "same_dist": true
+  },
+  "combined": {
+    "cases": 96,
+    "passed": 96,
+    "unique_model_defaults": 42,
+    "verified_pngs": 132
+  },
+  "observed": {
+    "optics_1729x863": {
+      "rail": 87.796875,
+      "inspector": 337.6875,
+      "tool_dock": [
+        297.171875,
+        102.765625
+      ],
+      "catalog": 553.265625,
+      "transport": 351.203125
+    },
+    "wave_1733x864": {
+      "rail": 88,
+      "inspector": 338.46875,
+      "tool_dock": [
+        297.859375,
+        102.890625
+      ],
+      "scope": 624.48
+    }
+  },
+  "release_gate_candidate": "e01372c04cbf1d04f2d7557a622ac68c09cadc0e",
+  "release_gate_actual_deployment_test": "NOT_RUN",
+  "main": "30a8787454967049c373d80c4e18064dbbe1978e",
+  "public_pages_stale": true,
+  "production_deploy": false,
+  "main_merge": false,
+  "private_actions": false,
+  "local_mcp_after_user_stop": false,
+  "hold_isolation_preserved": true,
+  "formal_qualification": "176/258 frozen; 256/258 prior candidate evidence; no new formal signoff",
+  "limits": [
+    "42-model isolated fixture, not a release of all 43 models",
+    "Scoped shell geometry/default states, not all presets, every secondary page or pixel-identical gold",
+    "Selected exact-size original captures reviewed visually; all 132 screenshot hashes and ZIP CRC checked, not all visually adjudicated",
+    "No user hardware/GPU/BYOK acceptance",
+    "No main merge or Pages deployment; old public site remains old",
+    "Final actual release workflow not exercised without release authorization"
+  ],
+  "next": "Keep release hold. For authorized release, enforce actual served entry and geometry pre/post deployment; preserve isolation, gold and hardware gates."
+}
