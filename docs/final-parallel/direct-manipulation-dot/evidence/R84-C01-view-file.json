@@ -1,0 +1,761 @@
+{
+  "source": "10e27a03a8155e6c11737640d8f48b82e09ba431",
+  "model": "comp-rigid-rolling-slip",
+  "host": "disconnected-file",
+  "scope": [
+    "bowling-backspin-return",
+    "four-rigid-bodies-incline-race"
+  ],
+  "limits": [
+    "Native browser and disconnected-file test only; physical projector/device acceptance is not claimed",
+    "DPR2 is separately measured at 1440x900 CSS for each preset"
+  ],
+  "reused": [
+    "R19 stock sphere and friction evidence; no repeat",
+    "R36 web/file backspin and race physical-event evidence; no repeat",
+    "R41 standalone camera gestures; no repeat",
+    "R76 exact web/file C01 remaining-input audit; no repeat"
+  ],
+  "rows": [
+    {
+      "preset": "bowling-backspin-return",
+      "host": "disconnected-file",
+      "status": "PASS_SCOPED",
+      "initialReadout": {
+        "inputs": {
+          "scenario": "flat-bowling-slip",
+          "shape": "solid-sphere",
+          "massKg": 2,
+          "physicalRadiusM": 0.12,
+          "v0Mps": 4,
+          "omega0Radps": -120,
+          "muK": 0.3,
+          "t": 0
+        },
+        "physicsReadout": {
+          "t": 0,
+          "x": 0,
+          "v": 4,
+          "omegaR": -14.399999999999999,
+          "slipSpeed": 18.4,
+          "currentEnergyJ": 98.94399999999999,
+          "translationalEnergyJ": 16,
+          "rotationalEnergyJ": 82.94399999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -5.88,
+          "accelerationMps2": -2.94,
+          "angularMomentumContact": -0.4223999999999999,
+          "requiredStaticMu": 0
+        },
+        "visibleFormulaIds": [
+          "rolling-slip",
+          "rolling-friction",
+          "rolling-transition",
+          "rolling-momentum",
+          "rolling-heat"
+        ],
+        "viewBounds": {
+          "left": 214.36871508379892,
+          "right": 885.6312849162011,
+          "top": 28,
+          "bottom": 555
+        }
+      },
+      "layerMask": {
+        "layerLabel": "刚体滚轮与角线速度对照",
+        "visibleHash": "a5ee8baa4ecd012ec84156c139623432f12b4fa3e42f47d7768040a1232daf16",
+        "hiddenHash": "805a53ab1e356ca067034c8a854b6ad78fa3462ff90876686e0a2ecdedea9591",
+        "restoredHash": "a5ee8baa4ecd012ec84156c139623432f12b4fa3e42f47d7768040a1232daf16",
+        "predictionMask": "masked controls; reveal restores t=0 physical state",
+        "readoutBefore": {
+          "t": 0,
+          "x": 0,
+          "v": 4,
+          "omegaR": -14.399999999999999,
+          "slipSpeed": 18.4,
+          "currentEnergyJ": 98.94399999999999,
+          "translationalEnergyJ": 16,
+          "rotationalEnergyJ": 82.94399999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -5.88,
+          "accelerationMps2": -2.94,
+          "angularMomentumContact": -0.4223999999999999,
+          "requiredStaticMu": 0
+        },
+        "readoutAfter": {
+          "t": 0,
+          "x": 0,
+          "v": 4,
+          "omegaR": -14.399999999999999,
+          "slipSpeed": 18.4,
+          "currentEnergyJ": 98.94399999999999,
+          "translationalEnergyJ": 16,
+          "rotationalEnergyJ": 82.94399999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -5.88,
+          "accelerationMps2": -2.94,
+          "angularMomentumContact": -0.4223999999999999,
+          "requiredStaticMu": 0
+        }
+      },
+      "display": {
+        "1440x900": {
+          "label": "bowling-backspin-return-1440x900-disconnected-regular",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 11,
+            "y": 72,
+            "width": 1100,
+            "height": 583
+          },
+          "logical": {
+            "width": 1100,
+            "height": 583,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 214.36871508379892,
+            "right": 885.6312849162011,
+            "top": 28,
+            "bottom": 555
+          },
+          "largeDisplay": {
+            "label": "bowling-backspin-return-1440x900-disconnected-large-display",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "canvas": {
+              "x": 11,
+              "y": 72,
+              "width": 1100,
+              "height": 583
+            },
+            "logical": {
+              "width": 1100,
+              "height": 583,
+              "dpr": 1
+            },
+            "viewBounds": {
+              "left": 214.36871508379892,
+              "right": 885.6312849162011,
+              "top": 28,
+              "bottom": 555
+            },
+            "container": {
+              "bounds": {
+                "left": 0,
+                "top": 0,
+                "right": 1440,
+                "bottom": 900
+              },
+              "text": "刚体定轴转动与滑滚转换 (C01)\n离线课堂单文件切片 · 人教版 选择性必修一 & 强基竞赛 · 刚体转动与滑滚 · t = 0.000 s\n收起参数\n运行\n单步\n复位\n0.1x\n0.25x\n0.5x\n1x\n2x\n频闪\nPOE 遮罩\n黑板深蓝\n大屏模式\n滑滚参数\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n运行或单步后显示真实采样曲线\n课堂预设速切\n水平实心球平动打滑转纯滚（t_c = 2v₀/7μg, v_c = 5v₀/7）\n“回旋保龄球”强倒旋抛投：减速止步后逆向滚回起点\n四刚体同斜面纯滚动竞速：实心球最快 vs 薄圆环最慢\n有向接触点速度\n𝑢\n=\n𝑣\n−\n𝜔\n𝑅\nu=v−ωR\n𝑢\n=\n18.4000\n \nm\n/\ns\nu=18.4000 m/s\n动摩擦反抗滑移；纯滚水平面无摩擦\n𝑓\n=\n−\n𝜇\n𝑘\n𝑚\n𝑔\nsgn\n⁡\n(\n𝑢\n)\nf=−μ\nk\n\t​\n\nmgsgn(u)\n𝑓\n=\n−\n5.880\n \nN\nf=−5.880 N\n纯滚转换时刻（μk>0）\n𝑡\n𝑐\n=\n∣\n𝑣\n0\n−\n𝜔\n0\n𝑅\n∣\n𝜇\n𝑘\n𝑔\n(\n1\n+\n1\n/\n𝑐\n)\nt\nc\n\t​\n\n=\nμ\nk\n\t​\n\ng(1+1/c)\n∣v\n0\n\t​\n\n−ω\n0\n\t​\n\nR∣\n\t​\n\n𝑡\n𝑐\n=\n1.78814\n \ns\nt\nc\n\t​\n\n=1.78814 s\n水平固定接触高度角动量\n𝐿\n\t\n=\n𝑚\n𝑅\n𝑣\n+\n𝐼\n𝜔\n\n\n\t\n=\nc\no\nn\ns\nt\n.\nL\n\t​\n\n=mRv+Iω\n=const.\n\t​\n\n𝐿\n=\n−\n0.4224\n \nk\ng\n \nm\n2\n/\ns\nL=−0.4224 kgm\n2\n/s\n滑动耗散与机械能闭合\n𝑄\n=\n𝑚\n𝑐\n(\n𝑢\n0\n2\n−\n𝑢\n2\n)\n2\n(\n1\n+\n𝑐\n)\nQ=\n2(1+c)\nmc(u\n0\n2\n\t​\n\n−u\n2\n)\n\t​\n\n𝑄\n=\n0.000\n \nJ\nQ=0.000 J\n撤销物体编辑\n重做物体编辑\n刚体滚轮与角线速度对照\n参数调节\n竞赛物理场景\n水平打滑→纯滚动转换 (Hybrid)\n四刚体同斜面纯滚动竞速\n刚体构型 I = c m R²\n实心球 (c = 2/5)\n实心圆柱 (c = 1/2)\n空心球壳 (c = 2/3)\n薄圆环 (c = 1)\n质量 m\n2 kg\n半径 R\n0.12 m\n初质心速度 v₀\n4 m/s\n初角速度 ω₀\n-120 rad/s\n滑动摩擦因数 μₖ（仅打滑段生效）\n0.3"
+            }
+          }
+        },
+        "1024x768": {
+          "label": "bowling-backspin-return-1024x768-disconnected-regular",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "canvas": {
+            "x": 11,
+            "y": 124,
+            "width": 684,
+            "height": 399
+          },
+          "logical": {
+            "width": 684,
+            "height": 399,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 123.55307262569835,
+            "right": 560.4469273743016,
+            "top": 28,
+            "bottom": 371
+          },
+          "largeDisplay": {
+            "label": "bowling-backspin-return-1024x768-disconnected-large-display",
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "canvas": {
+              "x": 11,
+              "y": 124,
+              "width": 684,
+              "height": 399
+            },
+            "logical": {
+              "width": 684,
+              "height": 399,
+              "dpr": 1
+            },
+            "viewBounds": {
+              "left": 123.55307262569835,
+              "right": 560.4469273743016,
+              "top": 28,
+              "bottom": 371
+            },
+            "container": {
+              "bounds": {
+                "left": 0,
+                "top": 0,
+                "right": 1024,
+                "bottom": 768
+              },
+              "text": "刚体定轴转动与滑滚转换 (C01)\n离线课堂单文件切片 · 人教版 选择性必修一 & 强基竞赛 · 刚体转动与滑滚 · t = 0.000 s\n收起参数\n运行\n单步\n复位\n0.1x\n0.25x\n0.5x\n1x\n2x\n频闪\nPOE 遮罩\n黑板深蓝\n大屏模式\n滑滚参数\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n运行或单步后显示真实采样曲线\n课堂预设速切\n水平实心球平动打滑转纯滚（t_c = 2v₀/7μg, v_c = 5v₀/7）\n“回旋保龄球”强倒旋抛投：减速止步后逆向滚回起点\n四刚体同斜面纯滚动竞速：实心球最快 vs 薄圆环最慢\n有向接触点速度\n𝑢\n=\n𝑣\n−\n𝜔\n𝑅\nu=v−ωR\n𝑢\n=\n18.4000\n \nm\n/\ns\nu=18.4000 m/s\n动摩擦反抗滑移；纯滚水平面无摩擦\n𝑓\n=\n−\n𝜇\n𝑘\n𝑚\n𝑔\nsgn\n⁡\n(\n𝑢\n)\nf=−μ\nk\n\t​\n\nmgsgn(u)\n𝑓\n=\n−\n5.880\n \nN\nf=−5.880 N\n纯滚转换时刻（μk>0）\n𝑡\n𝑐\n=\n∣\n𝑣\n0\n−\n𝜔\n0\n𝑅\n∣\n𝜇\n𝑘\n𝑔\n(\n1\n+\n1\n/\n𝑐\n)\nt\nc\n\t​\n\n=\nμ\nk\n\t​\n\ng(1+1/c)\n∣v\n0\n\t​\n\n−ω\n0\n\t​\n\nR∣\n\t​\n\n𝑡\n𝑐\n=\n1.78814\n \ns\nt\nc\n\t​\n\n=1.78814 s\n水平固定接触高度角动量\n𝐿\n\t\n=\n𝑚\n𝑅\n𝑣\n+\n𝐼\n𝜔\n\n\n\t\n=\nc\no\nn\ns\nt\n.\nL\n\t​\n\n=mRv+Iω\n=const.\n\t​\n\n𝐿\n=\n−\n0.4224\n \nk\ng\n \nm\n2\n/\ns\nL=−0.4224 kgm\n2\n/s\n滑动耗散与机械能闭合\n𝑄\n=\n𝑚\n𝑐\n(\n𝑢\n0\n2\n−\n𝑢\n2\n)\n2\n(\n1\n+\n𝑐\n)\nQ=\n2(1+c)\nmc(u\n0\n2\n\t​\n\n−u\n2\n)\n\t​\n\n𝑄\n=\n0.000\n \nJ\nQ=0.000 J\n撤销物体编辑\n重做物体编辑\n刚体滚轮与角线速度对照\n参数调节\n竞赛物理场景\n水平打滑→纯滚动转换 (Hybrid)\n四刚体同斜面纯滚动竞速\n刚体构型 I = c m R²\n实心球 (c = 2/5)\n实心圆柱 (c = 1/2)\n空心球壳 (c = 2/3)\n薄圆环 (c = 1)\n质量 m\n2 kg\n半径 R\n0.12 m\n初质心速度 v₀\n4 m/s\n初角速度 ω₀\n-120 rad/s\n滑动摩擦因数 μₖ（仅打滑段生效）\n0.3"
+            }
+          }
+        }
+      },
+      "dpr2": {
+        "status": "PASS_SCOPED",
+        "deviceScaleFactor": 2,
+        "cssViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "bounds": {
+          "label": "bowling-backspin-return-1440x900-dpr2-disconnected-file",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 11,
+            "y": 72,
+            "width": 1100,
+            "height": 583
+          },
+          "logical": {
+            "width": 1100,
+            "height": 583,
+            "dpr": 2
+          },
+          "viewBounds": {
+            "left": 214.36871508379892,
+            "right": 885.6312849162011,
+            "top": 28,
+            "bottom": 555
+          }
+        },
+        "readout": {
+          "inputs": {
+            "scenario": "flat-bowling-slip",
+            "shape": "solid-sphere",
+            "massKg": 2,
+            "physicalRadiusM": 0.12,
+            "v0Mps": 4,
+            "omega0Radps": -120,
+            "muK": 0.3,
+            "t": 0
+          },
+          "physicsReadout": {
+            "t": 0,
+            "x": 0,
+            "v": 4,
+            "omegaR": -14.399999999999999,
+            "slipSpeed": 18.4,
+            "currentEnergyJ": 98.94399999999999,
+            "translationalEnergyJ": 16,
+            "rotationalEnergyJ": 82.94399999999999,
+            "potentialEnergyJ": 0,
+            "dissipatedEnergyJ": 0,
+            "frictionN": -5.88,
+            "accelerationMps2": -2.94,
+            "angularMomentumContact": -0.4223999999999999,
+            "requiredStaticMu": 0
+          },
+          "visibleFormulaIds": [
+            "rolling-slip",
+            "rolling-friction",
+            "rolling-transition",
+            "rolling-momentum",
+            "rolling-heat"
+          ],
+          "viewBounds": {
+            "left": 214.36871508379892,
+            "right": 885.6312849162011,
+            "top": 28,
+            "bottom": 555
+          }
+        }
+      },
+      "finalReadout": {
+        "t": 0,
+        "x": 0,
+        "v": 4,
+        "omegaR": -14.399999999999999,
+        "slipSpeed": 18.4,
+        "currentEnergyJ": 98.94399999999999,
+        "translationalEnergyJ": 16,
+        "rotationalEnergyJ": 82.94399999999999,
+        "potentialEnergyJ": 0,
+        "dissipatedEnergyJ": 0,
+        "frictionN": -5.88,
+        "accelerationMps2": -2.94,
+        "angularMomentumContact": -0.4223999999999999,
+        "requiredStaticMu": 0
+      }
+    },
+    {
+      "preset": "four-rigid-bodies-incline-race",
+      "host": "disconnected-file",
+      "status": "PASS_SCOPED",
+      "initialReadout": {
+        "inputs": {
+          "scenario": "incline-race",
+          "shape": "solid-sphere",
+          "massKg": 1.5,
+          "physicalRadiusM": 0.12,
+          "v0Mps": 0,
+          "omega0Radps": 0,
+          "muK": 0.3,
+          "t": 0
+        },
+        "physicsReadout": {
+          "t": 0,
+          "x": 0,
+          "v": 0,
+          "omegaR": 0,
+          "slipSpeed": 0,
+          "currentEnergyJ": 0,
+          "translationalEnergyJ": 0,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -1.7749966993109376,
+          "accelerationMps2": 2.9583278321848963,
+          "angularMomentumContact": 0,
+          "requiredStaticMu": 0.13323075947285676
+        },
+        "visibleFormulaIds": [
+          "rolling-inertia",
+          "rolling-incline",
+          "rolling-static",
+          "rolling-energy"
+        ],
+        "viewBounds": {
+          "left": 299.67500000000007,
+          "right": 800.3249999999999,
+          "top": 28,
+          "bottom": 555
+        }
+      },
+      "layerMask": {
+        "layerLabel": "刚体滚轮与角线速度对照",
+        "visibleHash": "bc69e01a1e8e9c5312def7aa3f66751d695b9c1effebc7c1a9ae35f90b0c774a",
+        "hiddenHash": "805a53ab1e356ca067034c8a854b6ad78fa3462ff90876686e0a2ecdedea9591",
+        "restoredHash": "bc69e01a1e8e9c5312def7aa3f66751d695b9c1effebc7c1a9ae35f90b0c774a",
+        "predictionMask": "masked controls; reveal restores t=0 physical state",
+        "readoutBefore": {
+          "t": 0,
+          "x": 0,
+          "v": 0,
+          "omegaR": 0,
+          "slipSpeed": 0,
+          "currentEnergyJ": 0,
+          "translationalEnergyJ": 0,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -1.7749966993109376,
+          "accelerationMps2": 2.9583278321848963,
+          "angularMomentumContact": 0,
+          "requiredStaticMu": 0.13323075947285676
+        },
+        "readoutAfter": {
+          "t": 0,
+          "x": 0,
+          "v": 0,
+          "omegaR": 0,
+          "slipSpeed": 0,
+          "currentEnergyJ": 0,
+          "translationalEnergyJ": 0,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -1.7749966993109376,
+          "accelerationMps2": 2.9583278321848963,
+          "angularMomentumContact": 0,
+          "requiredStaticMu": 0.13323075947285676
+        }
+      },
+      "display": {
+        "1440x900": {
+          "label": "four-rigid-bodies-incline-race-1440x900-disconnected-regular",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 11,
+            "y": 72,
+            "width": 1100,
+            "height": 583
+          },
+          "logical": {
+            "width": 1100,
+            "height": 583,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 299.67500000000007,
+            "right": 800.3249999999999,
+            "top": 28,
+            "bottom": 555
+          },
+          "largeDisplay": {
+            "label": "four-rigid-bodies-incline-race-1440x900-disconnected-large-display",
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "canvas": {
+              "x": 11,
+              "y": 72,
+              "width": 1100,
+              "height": 583
+            },
+            "logical": {
+              "width": 1100,
+              "height": 583,
+              "dpr": 1
+            },
+            "viewBounds": {
+              "left": 299.67500000000007,
+              "right": 800.3249999999999,
+              "top": 28,
+              "bottom": 555
+            },
+            "container": {
+              "bounds": {
+                "left": 0,
+                "top": 0,
+                "right": 1440,
+                "bottom": 900
+              },
+              "text": "刚体定轴转动与滑滚转换 (C01)\n离线课堂单文件切片 · 人教版 选择性必修一 & 强基竞赛 · 刚体转动与滑滚 · t = 0.000 s\n收起参数\n运行\n单步\n复位\n0.1x\n0.25x\n0.5x\n1x\n2x\n频闪\nPOE 遮罩\n黑板深蓝\n大屏模式\n刚体参数\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n运行或单步后显示真实采样曲线\n课堂预设速切\n水平实心球平动打滑转纯滚（t_c = 2v₀/7μg, v_c = 5v₀/7）\n“回旋保龄球”强倒旋抛投：减速止步后逆向滚回起点\n四刚体同斜面纯滚动竞速：实心球最快 vs 薄圆环最慢\n转动惯量\n𝐼\n=\n𝑐\n𝑚\n𝑅\n2\nI=cmR\n2\n𝐼\n=\n0.0086\n \nk\ng\n \nm\n2\nI=0.0086 kgm\n2\n静摩擦充足的纯滚加速度\n𝑎\n=\n𝑔\nsin\n⁡\n𝜃\n1\n+\n𝑐\na=\n1+c\ngsinθ\n\t​\n\n𝑎\n=\n2.958\n \nm\n/\ns\n2\na=2.958 m/s\n2\n静摩擦条件（不是动摩擦因数）\n𝜇\n𝑠\n≥\n𝑐\ntan\n⁡\n𝜃\n1\n+\n𝑐\nμ\ns\n\t​\n\n≥\n1+c\nctanθ\n\t​\n\n𝜇\n𝑠\n≥\n0.1332\nμ\ns\n\t​\n\n≥0.1332\n平动、转动及重力势能\n\t\n1\n2\n𝑚\n𝑣\n2\n+\n1\n2\n𝐼\n𝜔\n2\n\n\n\t\n−\n𝑚\n𝑔\n𝑠\nsin\n⁡\n𝜃\n=\n0\n\t​\n\n2\n1\n\t​\n\nmv\n2\n+\n2\n1\n\t​\n\nIω\n2\n−mgssinθ=0\n\t​\n\n撤销物体编辑\n重做物体编辑\n刚体滚轮与角线速度对照\n参数调节\n竞赛物理场景\n水平打滑→纯滚动转换 (Hybrid)\n四刚体同斜面纯滚动竞速\n刚体构型 I = c m R²\n实心球 (c = 2/5)\n实心圆柱 (c = 1/2)\n空心球壳 (c = 2/3)\n薄圆环 (c = 1)\n质量 m\n1.5 kg\n实际物理半径 R（图标不按比例）\n0.12 m\n斜面倾角 θ\n25 °"
+            }
+          }
+        },
+        "1024x768": {
+          "label": "four-rigid-bodies-incline-race-1024x768-disconnected-regular",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "canvas": {
+            "x": 11,
+            "y": 124,
+            "width": 684,
+            "height": 399
+          },
+          "logical": {
+            "width": 684,
+            "height": 399,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 179.07500000000002,
+            "right": 504.92499999999995,
+            "top": 28,
+            "bottom": 371
+          },
+          "largeDisplay": {
+            "label": "four-rigid-bodies-incline-race-1024x768-disconnected-large-display",
+            "viewport": {
+              "width": 1024,
+              "height": 768
+            },
+            "canvas": {
+              "x": 11,
+              "y": 124,
+              "width": 684,
+              "height": 399
+            },
+            "logical": {
+              "width": 684,
+              "height": 399,
+              "dpr": 1
+            },
+            "viewBounds": {
+              "left": 179.07500000000002,
+              "right": 504.92499999999995,
+              "top": 28,
+              "bottom": 371
+            },
+            "container": {
+              "bounds": {
+                "left": 0,
+                "top": 0,
+                "right": 1024,
+                "bottom": 768
+              },
+              "text": "刚体定轴转动与滑滚转换 (C01)\n离线课堂单文件切片 · 人教版 选择性必修一 & 强基竞赛 · 刚体转动与滑滚 · t = 0.000 s\n收起参数\n运行\n单步\n复位\n0.1x\n0.25x\n0.5x\n1x\n2x\n频闪\nPOE 遮罩\n黑板深蓝\n大屏模式\n刚体参数\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n质心速度 v (m/s)\n边缘转动线速度 ωR (m/s)\n触地相对滑速 v-ωR (m/s)\n机械能 E (J)\n滑动耗散能 Q (J)\n运行或单步后显示真实采样曲线\n课堂预设速切\n水平实心球平动打滑转纯滚（t_c = 2v₀/7μg, v_c = 5v₀/7）\n“回旋保龄球”强倒旋抛投：减速止步后逆向滚回起点\n四刚体同斜面纯滚动竞速：实心球最快 vs 薄圆环最慢\n转动惯量\n𝐼\n=\n𝑐\n𝑚\n𝑅\n2\nI=cmR\n2\n𝐼\n=\n0.0086\n \nk\ng\n \nm\n2\nI=0.0086 kgm\n2\n静摩擦充足的纯滚加速度\n𝑎\n=\n𝑔\nsin\n⁡\n𝜃\n1\n+\n𝑐\na=\n1+c\ngsinθ\n\t​\n\n𝑎\n=\n2.958\n \nm\n/\ns\n2\na=2.958 m/s\n2\n静摩擦条件（不是动摩擦因数）\n𝜇\n𝑠\n≥\n𝑐\ntan\n⁡\n𝜃\n1\n+\n𝑐\nμ\ns\n\t​\n\n≥\n1+c\nctanθ\n\t​\n\n𝜇\n𝑠\n≥\n0.1332\nμ\ns\n\t​\n\n≥0.1332\n平动、转动及重力势能\n\t\n1\n2\n𝑚\n𝑣\n2\n+\n1\n2\n𝐼\n𝜔\n2\n\n\n\t\n−\n𝑚\n𝑔\n𝑠\nsin\n⁡\n𝜃\n=\n0\n\t​\n\n2\n1\n\t​\n\nmv\n2\n+\n2\n1\n\t​\n\nIω\n2\n−mgssinθ=0\n\t​\n\n撤销物体编辑\n重做物体编辑\n刚体滚轮与角线速度对照\n参数调节\n竞赛物理场景\n水平打滑→纯滚动转换 (Hybrid)\n四刚体同斜面纯滚动竞速\n刚体构型 I = c m R²\n实心球 (c = 2/5)\n实心圆柱 (c = 1/2)\n空心球壳 (c = 2/3)\n薄圆环 (c = 1)\n质量 m\n1.5 kg\n实际物理半径 R（图标不按比例）\n0.12 m\n斜面倾角 θ\n25 °"
+            }
+          }
+        }
+      },
+      "dpr2": {
+        "status": "PASS_SCOPED",
+        "deviceScaleFactor": 2,
+        "cssViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "bounds": {
+          "label": "four-rigid-bodies-incline-race-1440x900-dpr2-disconnected-file",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 11,
+            "y": 72,
+            "width": 1100,
+            "height": 583
+          },
+          "logical": {
+            "width": 1100,
+            "height": 583,
+            "dpr": 2
+          },
+          "viewBounds": {
+            "left": 299.67500000000007,
+            "right": 800.3249999999999,
+            "top": 28,
+            "bottom": 555
+          }
+        },
+        "readout": {
+          "inputs": {
+            "scenario": "incline-race",
+            "shape": "solid-sphere",
+            "massKg": 1.5,
+            "physicalRadiusM": 0.12,
+            "v0Mps": 0,
+            "omega0Radps": 0,
+            "muK": 0.3,
+            "t": 0
+          },
+          "physicsReadout": {
+            "t": 0,
+            "x": 0,
+            "v": 0,
+            "omegaR": 0,
+            "slipSpeed": 0,
+            "currentEnergyJ": 0,
+            "translationalEnergyJ": 0,
+            "rotationalEnergyJ": 0,
+            "potentialEnergyJ": 0,
+            "dissipatedEnergyJ": 0,
+            "frictionN": -1.7749966993109376,
+            "accelerationMps2": 2.9583278321848963,
+            "angularMomentumContact": 0,
+            "requiredStaticMu": 0.13323075947285676
+          },
+          "visibleFormulaIds": [
+            "rolling-inertia",
+            "rolling-incline",
+            "rolling-static",
+            "rolling-energy"
+          ],
+          "viewBounds": {
+            "left": 299.67500000000007,
+            "right": 800.3249999999999,
+            "top": 28,
+            "bottom": 555
+          }
+        }
+      },
+      "finalReadout": {
+        "t": 0,
+        "x": 0,
+        "v": 0,
+        "omegaR": 0,
+        "slipSpeed": 0,
+        "currentEnergyJ": 0,
+        "translationalEnergyJ": 0,
+        "rotationalEnergyJ": 0,
+        "potentialEnergyJ": 0,
+        "dissipatedEnergyJ": 0,
+        "frictionN": -1.7749966993109376,
+        "accelerationMps2": 2.9583278321848963,
+        "angularMomentumContact": 0,
+        "requiredStaticMu": 0.13323075947285676
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "bowling-backspin-return-1440x900-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440x900-stock.png",
+      "sha256": "e0d9243ed477c48691867c34875928233630b46102b7017249f45ea743812876",
+      "bytes": 147510
+    },
+    {
+      "name": "bowling-backspin-return-1440-main-layer-visible",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440-main-layer-visible.png",
+      "sha256": "a5ee8baa4ecd012ec84156c139623432f12b4fa3e42f47d7768040a1232daf16",
+      "bytes": 38436
+    },
+    {
+      "name": "bowling-backspin-return-1440-main-layer-hidden",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440-main-layer-hidden.png",
+      "sha256": "805a53ab1e356ca067034c8a854b6ad78fa3462ff90876686e0a2ecdedea9591",
+      "bytes": 3736
+    },
+    {
+      "name": "bowling-backspin-return-1440-main-layer-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440-main-layer-restored.png",
+      "sha256": "a5ee8baa4ecd012ec84156c139623432f12b4fa3e42f47d7768040a1232daf16",
+      "bytes": 38436
+    },
+    {
+      "name": "bowling-backspin-return-1440-prediction-mask",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440-prediction-mask.png",
+      "sha256": "f8b97545eff11a3de30536425b8258508d606aafac597f2279b00febe0571c86",
+      "bytes": 130039
+    },
+    {
+      "name": "bowling-backspin-return-1440-mask-revealed",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440-mask-revealed.png",
+      "sha256": "eabac63735faecdd847c141ca13ded00ea0865b09d641a18e9d6f6c87e781e3c",
+      "bytes": 133591
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-disconnected-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440x900-disconnected-regular.png",
+      "sha256": "a99fa869a51d946e2f92785ecbbbe4f699a1f5ac8db43226ee3606e296444032",
+      "bytes": 133604
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-disconnected-large-display",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440x900-disconnected-large-display.png",
+      "sha256": "99d57f8e9498b8c4fe5a73197401884b6704801dec701d5fb5005e3abbf5be35",
+      "bytes": 133926
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-disconnected-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440x900-disconnected-restored.png",
+      "sha256": "038557fa4932a2f4a268a91d2540d99fff1de04aee238fcf8f6661e97351a295",
+      "bytes": 133303
+    },
+    {
+      "name": "bowling-backspin-return-1024x768-disconnected-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1024x768-disconnected-regular.png",
+      "sha256": "baf8c3c88cbcf91c39156c022ec349643b99a1832a51a1d600defb1ac79ed6ba",
+      "bytes": 116772
+    },
+    {
+      "name": "bowling-backspin-return-1024x768-disconnected-large-display",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1024x768-disconnected-large-display.png",
+      "sha256": "5ecb48cd2f36f12cd9ebaafdd15f32511040a9e6401f1096200489425c4f4d4f",
+      "bytes": 117409
+    },
+    {
+      "name": "bowling-backspin-return-1024x768-disconnected-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1024x768-disconnected-restored.png",
+      "sha256": "baf8c3c88cbcf91c39156c022ec349643b99a1832a51a1d600defb1ac79ed6ba",
+      "bytes": 116772
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-dpr2-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/bowling-backspin-return-1440x900-dpr2-stock.png",
+      "sha256": "096b8554beff10e5acfc9a54dd7639fa61e1a5f1bb852e2b1397889e0ef10e28",
+      "bytes": 358410
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440x900-stock.png",
+      "sha256": "3a7914f92a957748c7f405fb28b8698429bf57c591d4fbaf7fbf19da581cb51e",
+      "bytes": 158628
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-main-layer-visible",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440-main-layer-visible.png",
+      "sha256": "bc69e01a1e8e9c5312def7aa3f66751d695b9c1effebc7c1a9ae35f90b0c774a",
+      "bytes": 47435
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-main-layer-hidden",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440-main-layer-hidden.png",
+      "sha256": "805a53ab1e356ca067034c8a854b6ad78fa3462ff90876686e0a2ecdedea9591",
+      "bytes": 3736
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-main-layer-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440-main-layer-restored.png",
+      "sha256": "bc69e01a1e8e9c5312def7aa3f66751d695b9c1effebc7c1a9ae35f90b0c774a",
+      "bytes": 47435
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-prediction-mask",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440-prediction-mask.png",
+      "sha256": "1448a59f3c97e6373fc38424f16e3487fbdbef0994e96d2fdfc7961dc28fd2a9",
+      "bytes": 154168
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-mask-revealed",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440-mask-revealed.png",
+      "sha256": "0e4e569fc76fef525949a632c8d27381290f4a0fb543fef61bf9d32755c9274f",
+      "bytes": 158922
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-disconnected-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440x900-disconnected-regular.png",
+      "sha256": "0e4e569fc76fef525949a632c8d27381290f4a0fb543fef61bf9d32755c9274f",
+      "bytes": 158922
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-disconnected-large-display",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440x900-disconnected-large-display.png",
+      "sha256": "7b46378203180712f8d8528c078bdb295b9a47c3378f92a6a55db318d2709eea",
+      "bytes": 159229
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-disconnected-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440x900-disconnected-restored.png",
+      "sha256": "3a7914f92a957748c7f405fb28b8698429bf57c591d4fbaf7fbf19da581cb51e",
+      "bytes": 158628
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1024x768-disconnected-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1024x768-disconnected-regular.png",
+      "sha256": "29f5d71461e0b59aa83473e43ab52584a85102fc04c4402d2973068c964377c8",
+      "bytes": 132001
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1024x768-disconnected-large-display",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1024x768-disconnected-large-display.png",
+      "sha256": "f5860d1ca73316e853d79218722af1c6d313be6199e344c765519276615c3f89",
+      "bytes": 132656
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1024x768-disconnected-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1024x768-disconnected-restored.png",
+      "sha256": "29f5d71461e0b59aa83473e43ab52584a85102fc04c4402d2973068c964377c8",
+      "bytes": 132001
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-dpr2-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-disconnected-file/four-rigid-bodies-incline-race-1440x900-dpr2-stock.png",
+      "sha256": "746e5623708f456d7b0a4f20bcdf094a9f82b60e9d6e2c08d74a197b901e8355",
+      "bytes": 392496
+    }
+  ],
+  "holds": [],
+  "errors": [],
+  "network": [],
+  "overallStatus": "PASS_SCOPED"
+}

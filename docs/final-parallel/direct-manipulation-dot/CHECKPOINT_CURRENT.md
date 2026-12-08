@@ -26,3 +26,7 @@ Outstanding exact runner pins without final reviewed evidence as of this commit:
 [R53–R56 receipt](RECEIPT_R53_R56.md) records actual C01 dual-host layer/undo/reset and real rendered rolling on the first preset, and contains linked original PNGs and JSON. R56 first uncovered delayed web tool-menu mounting and a compact-file test that compared auto-fit reset to a deliberately panned manual reference; its original run 48027666927 remains archived. R57 enters the actual menu and takes the compact baseline after native auto-fit reset. Model qualification remains 0/42. Work packages on C01 other presets, E09, M10, B3 and W01 are isolated; do not count their changes until actually landed and runtime validated. No additional project is active under this task.
 
 Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable web/file RC and compact B3 raw evidence. Still no full-model signatures. Review pending distinct cases from that receipt rather than widening rapidly or rerunning unchanged evidence.
+
+## R87 exact C01 direct-scope candidate
+
+[R87 closure receipt](RECEIPT_R87_C01_DIRECT_CANDIDATE.md). Exactly one of 42 model families meets this specialization's candidate gate; separate from official V4 admission. B2/E01 scoped coverage now complete for their nine stock cases but not all view/cancellation/presentation gates. 75 rows have dual-host scoped proofs; keep other modes and expected backend failures open. Only true in-flight work shall be rechecked.

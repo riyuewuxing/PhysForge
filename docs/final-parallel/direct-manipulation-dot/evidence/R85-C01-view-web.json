@@ -1,0 +1,889 @@
+{
+  "source": "11575c365c90f20490dc202154358734cd6c4960",
+  "model": "comp-rigid-rolling-slip",
+  "host": "web",
+  "scope": [
+    "bowling-backspin-return",
+    "four-rigid-bodies-incline-race"
+  ],
+  "limits": [
+    "Native browser and disconnected-file test only; physical projector/device acceptance is not claimed",
+    "DPR2 is separately measured at 1440x900 CSS for each preset"
+  ],
+  "reused": [
+    "R19 stock sphere and friction evidence; no repeat",
+    "R36 web/file backspin and race physical-event evidence; no repeat",
+    "R41 standalone camera gestures; no repeat",
+    "R76 exact web/file C01 remaining-input audit; no repeat"
+  ],
+  "rows": [
+    {
+      "preset": "bowling-backspin-return",
+      "host": "web",
+      "status": "PASS_SCOPED",
+      "initialReadout": {
+        "inputs": {
+          "scenario": "flat-bowling-slip",
+          "shape": "solid-sphere",
+          "massKg": 2,
+          "physicalRadiusM": 0.12,
+          "v0Mps": 4,
+          "omega0Radps": -120,
+          "muK": 0.3,
+          "t": 0
+        },
+        "physicsReadout": {
+          "t": 0,
+          "x": 0,
+          "v": 4,
+          "omegaR": -14.399999999999999,
+          "slipSpeed": 18.4,
+          "currentEnergyJ": 98.94399999999999,
+          "translationalEnergyJ": 16,
+          "rotationalEnergyJ": 82.94399999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -5.88,
+          "accelerationMps2": -2.94,
+          "angularMomentumContact": -0.4223999999999999,
+          "requiredStaticMu": 0
+        },
+        "visibleFormulaIds": [
+          "rolling-slip",
+          "rolling-friction",
+          "rolling-transition",
+          "rolling-momentum",
+          "rolling-heat"
+        ],
+        "viewBounds": {
+          "left": 179.58664804469277,
+          "right": 882.5383519553072,
+          "top": 28.41999999999996,
+          "bottom": 580.2987499999999
+        }
+      },
+      "layerMask": {
+        "layerLabel": "刚体滚轮与角线速度对照",
+        "visibleHash": "c586646ba64f9db9c5c1cea80f2ccbc7e65d474b8a1d7e5d3e156fde6c72c985",
+        "hiddenHash": "c354344d821dc1e75e98c8965b4af7f2ed7ec7239fe0508c05fde138e89c5db4",
+        "restoredHash": "c586646ba64f9db9c5c1cea80f2ccbc7e65d474b8a1d7e5d3e156fde6c72c985",
+        "predictionMask": "masked controls; reveal restores t=0 physical state",
+        "readoutBefore": {
+          "t": 0,
+          "x": 0,
+          "v": 4,
+          "omegaR": -14.399999999999999,
+          "slipSpeed": 18.4,
+          "currentEnergyJ": 98.94399999999999,
+          "translationalEnergyJ": 16,
+          "rotationalEnergyJ": 82.94399999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -5.88,
+          "accelerationMps2": -2.94,
+          "angularMomentumContact": -0.4223999999999999,
+          "requiredStaticMu": 0
+        },
+        "readoutAfter": {
+          "t": 0,
+          "x": 0,
+          "v": 4,
+          "omegaR": -14.399999999999999,
+          "slipSpeed": 18.4,
+          "currentEnergyJ": 98.94399999999999,
+          "translationalEnergyJ": 16,
+          "rotationalEnergyJ": 82.94399999999999,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -5.88,
+          "accelerationMps2": -2.94,
+          "angularMomentumContact": -0.4223999999999999,
+          "requiredStaticMu": 0
+        }
+      },
+      "presentation": {
+        "1440x900": {
+          "label": "bowling-backspin-return-1440x900-regular",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 74.125,
+            "y": 88.1875,
+            "width": 1366,
+            "height": 812
+          },
+          "logical": {
+            "width": 1366,
+            "height": 812,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 179.58664804469277,
+            "right": 882.5383519553072,
+            "top": 28.41999999999996,
+            "bottom": 580.2987499999999
+          },
+          "presentation": {
+            "native": {
+              "ok": true,
+              "active": true,
+              "element": "HTML"
+            },
+            "bounds": {
+              "label": "bowling-backspin-return-1440x900",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "canvas": {
+                "x": 1,
+                "y": 1,
+                "width": 1440,
+                "height": 900
+              },
+              "logical": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "viewBounds": {
+                "left": 164.19526885474863,
+                "right": 1010.3984811452514,
+                "top": 112.5625,
+                "bottom": 776.90625
+              },
+              "overlays": {
+                "canvas": {
+                  "left": 1,
+                  "top": 1,
+                  "right": 1441,
+                  "bottom": 901
+                },
+                "scene": {
+                  "left": 165.19526885474863,
+                  "top": 113.5625,
+                  "right": 1011.3984811452514,
+                  "bottom": 777.90625
+                },
+                "title": {
+                  "left": 95.609375,
+                  "top": 28.125,
+                  "right": 440.75,
+                  "bottom": 82.0625
+                },
+                "formula": {
+                  "left": 1175.59375,
+                  "top": 22.5,
+                  "right": 1417.5,
+                  "bottom": 607.5
+                },
+                "controls": {
+                  "left": 473.375,
+                  "top": 809.40625,
+                  "right": 966.625,
+                  "bottom": 881.71875
+                },
+                "fullscreenElement": "HTML",
+                "fullscreenEnabled": true
+              }
+            }
+          }
+        },
+        "1024x768": {
+          "label": "bowling-backspin-return-1024x768-regular",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "canvas": {
+            "x": 53,
+            "y": 63,
+            "width": 972,
+            "height": 706
+          },
+          "logical": {
+            "width": 972,
+            "height": 706,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 52.326145251396724,
+            "right": 702.6738547486033,
+            "top": 24.710000000000036,
+            "bottom": 535.29
+          },
+          "presentation": {
+            "native": {
+              "ok": true,
+              "active": true,
+              "element": "HTML"
+            },
+            "bounds": {
+              "label": "bowling-backspin-return-1024x768",
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "canvas": {
+                "x": 1,
+                "y": 1,
+                "width": 1024,
+                "height": 768
+              },
+              "logical": {
+                "width": 1024,
+                "height": 768,
+                "dpr": 1
+              },
+              "viewBounds": {
+                "left": 41.89577164804473,
+                "right": 793.0729783519553,
+                "top": 85.38,
+                "bottom": 675.12
+              },
+              "overlays": {
+                "canvas": {
+                  "left": 1,
+                  "top": 1,
+                  "right": 1025,
+                  "bottom": 769
+                },
+                "scene": {
+                  "left": 42.89577164804473,
+                  "top": 86.38,
+                  "right": 794.0729783519553,
+                  "bottom": 676.12
+                },
+                "title": {
+                  "left": 67.984375,
+                  "top": 20,
+                  "right": 313.578125,
+                  "bottom": 59.5
+                },
+                "formula": {
+                  "left": 835.96875,
+                  "top": 16,
+                  "right": 1008,
+                  "bottom": 515.1875
+                },
+                "controls": {
+                  "left": 335.984375,
+                  "top": 703,
+                  "right": 688.015625,
+                  "bottom": 755
+                },
+                "fullscreenElement": "HTML",
+                "fullscreenEnabled": true
+              }
+            }
+          }
+        }
+      },
+      "dpr2": {
+        "status": "PASS_SCOPED",
+        "deviceScaleFactor": 2,
+        "cssViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "bounds": {
+          "label": "bowling-backspin-return-1440x900-dpr2-web",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 74.125,
+            "y": 88.1875,
+            "width": 1366,
+            "height": 812
+          },
+          "logical": {
+            "width": 1366,
+            "height": 812,
+            "dpr": 2
+          },
+          "viewBounds": {
+            "left": 179.58664804469277,
+            "right": 882.5383519553072,
+            "top": 28.41999999999996,
+            "bottom": 580.2987499999999
+          }
+        },
+        "readout": {
+          "inputs": {
+            "scenario": "flat-bowling-slip",
+            "shape": "solid-sphere",
+            "massKg": 2,
+            "physicalRadiusM": 0.12,
+            "v0Mps": 4,
+            "omega0Radps": -120,
+            "muK": 0.3,
+            "t": 0
+          },
+          "physicsReadout": {
+            "t": 0,
+            "x": 0,
+            "v": 4,
+            "omegaR": -14.399999999999999,
+            "slipSpeed": 18.4,
+            "currentEnergyJ": 98.94399999999999,
+            "translationalEnergyJ": 16,
+            "rotationalEnergyJ": 82.94399999999999,
+            "potentialEnergyJ": 0,
+            "dissipatedEnergyJ": 0,
+            "frictionN": -5.88,
+            "accelerationMps2": -2.94,
+            "angularMomentumContact": -0.4223999999999999,
+            "requiredStaticMu": 0
+          },
+          "visibleFormulaIds": [
+            "rolling-slip",
+            "rolling-friction",
+            "rolling-transition",
+            "rolling-momentum",
+            "rolling-heat"
+          ],
+          "viewBounds": {
+            "left": 179.58664804469277,
+            "right": 882.5383519553072,
+            "top": 28.41999999999996,
+            "bottom": 580.2987499999999
+          }
+        }
+      },
+      "finalReadout": {
+        "t": 0,
+        "x": 0,
+        "v": 4,
+        "omegaR": -14.399999999999999,
+        "slipSpeed": 18.4,
+        "currentEnergyJ": 98.94399999999999,
+        "translationalEnergyJ": 16,
+        "rotationalEnergyJ": 82.94399999999999,
+        "potentialEnergyJ": 0,
+        "dissipatedEnergyJ": 0,
+        "frictionN": -5.88,
+        "accelerationMps2": -2.94,
+        "angularMomentumContact": -0.4223999999999999,
+        "requiredStaticMu": 0
+      }
+    },
+    {
+      "preset": "four-rigid-bodies-incline-race",
+      "host": "web",
+      "status": "PASS_SCOPED",
+      "initialReadout": {
+        "inputs": {
+          "scenario": "incline-race",
+          "shape": "solid-sphere",
+          "massKg": 1.5,
+          "physicalRadiusM": 0.12,
+          "v0Mps": 0,
+          "omega0Radps": 0,
+          "muK": 0.3,
+          "t": 0
+        },
+        "physicsReadout": {
+          "t": 0,
+          "x": 0,
+          "v": 0,
+          "omegaR": 0,
+          "slipSpeed": 0,
+          "currentEnergyJ": 0,
+          "translationalEnergyJ": 0,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -1.7749966993109376,
+          "accelerationMps2": 2.9583278321848963,
+          "angularMomentumContact": 0,
+          "requiredStaticMu": 0.13323075947285676
+        },
+        "visibleFormulaIds": [
+          "rolling-inertia",
+          "rolling-incline",
+          "rolling-static",
+          "rolling-energy"
+        ],
+        "viewBounds": {
+          "left": 268.92009375000004,
+          "right": 793.20490625,
+          "top": 28.41999999999996,
+          "bottom": 580.2987499999999
+        }
+      },
+      "layerMask": {
+        "layerLabel": "刚体滚轮与角线速度对照",
+        "visibleHash": "5f2fa20206214b038fb0f83d07e9acb0fde4d021e0b2e4403d1ca7e03cc387b5",
+        "hiddenHash": "c354344d821dc1e75e98c8965b4af7f2ed7ec7239fe0508c05fde138e89c5db4",
+        "restoredHash": "5f2fa20206214b038fb0f83d07e9acb0fde4d021e0b2e4403d1ca7e03cc387b5",
+        "predictionMask": "masked controls; reveal restores t=0 physical state",
+        "readoutBefore": {
+          "t": 0,
+          "x": 0,
+          "v": 0,
+          "omegaR": 0,
+          "slipSpeed": 0,
+          "currentEnergyJ": 0,
+          "translationalEnergyJ": 0,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -1.7749966993109376,
+          "accelerationMps2": 2.9583278321848963,
+          "angularMomentumContact": 0,
+          "requiredStaticMu": 0.13323075947285676
+        },
+        "readoutAfter": {
+          "t": 0,
+          "x": 0,
+          "v": 0,
+          "omegaR": 0,
+          "slipSpeed": 0,
+          "currentEnergyJ": 0,
+          "translationalEnergyJ": 0,
+          "rotationalEnergyJ": 0,
+          "potentialEnergyJ": 0,
+          "dissipatedEnergyJ": 0,
+          "frictionN": -1.7749966993109376,
+          "accelerationMps2": 2.9583278321848963,
+          "angularMomentumContact": 0,
+          "requiredStaticMu": 0.13323075947285676
+        }
+      },
+      "presentation": {
+        "1440x900": {
+          "label": "four-rigid-bodies-incline-race-1440x900-regular",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 74.125,
+            "y": 88.1875,
+            "width": 1366,
+            "height": 812
+          },
+          "logical": {
+            "width": 1366,
+            "height": 812,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 268.92009375000004,
+            "right": 793.20490625,
+            "top": 28.41999999999996,
+            "bottom": 580.2987499999999
+          },
+          "presentation": {
+            "native": {
+              "ok": true,
+              "active": true,
+              "element": "HTML"
+            },
+            "bounds": {
+              "label": "four-rigid-bodies-incline-race-1440x900",
+              "viewport": {
+                "width": 1440,
+                "height": 900
+              },
+              "canvas": {
+                "x": 1,
+                "y": 1,
+                "width": 1440,
+                "height": 900
+              },
+              "logical": {
+                "width": 1440,
+                "height": 900,
+                "dpr": 1
+              },
+              "viewBounds": {
+                "left": 271.73359375000007,
+                "right": 902.8601562499999,
+                "top": 112.5625,
+                "bottom": 776.90625
+              },
+              "overlays": {
+                "canvas": {
+                  "left": 1,
+                  "top": 1,
+                  "right": 1441,
+                  "bottom": 901
+                },
+                "scene": {
+                  "left": 272.73359375000007,
+                  "top": 113.5625,
+                  "right": 903.8601562499999,
+                  "bottom": 777.90625
+                },
+                "title": {
+                  "left": 95.609375,
+                  "top": 28.125,
+                  "right": 440.75,
+                  "bottom": 82.0625
+                },
+                "formula": {
+                  "left": 1175.59375,
+                  "top": 22.5,
+                  "right": 1417.5,
+                  "bottom": 607.5
+                },
+                "controls": {
+                  "left": 473.375,
+                  "top": 809.40625,
+                  "right": 966.625,
+                  "bottom": 881.71875
+                },
+                "fullscreenElement": "HTML",
+                "fullscreenEnabled": true
+              }
+            }
+          }
+        },
+        "1024x768": {
+          "label": "four-rigid-bodies-incline-race-1024x768-regular",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          },
+          "canvas": {
+            "x": 53,
+            "y": 63,
+            "width": 972,
+            "height": 706
+          },
+          "logical": {
+            "width": 972,
+            "height": 706,
+            "dpr": 1
+          },
+          "viewBounds": {
+            "left": 134.97450000000006,
+            "right": 620.0255,
+            "top": 24.710000000000036,
+            "bottom": 535.29
+          },
+          "presentation": {
+            "native": {
+              "ok": true,
+              "active": true,
+              "element": "HTML"
+            },
+            "bounds": {
+              "label": "four-rigid-bodies-incline-race-1024x768",
+              "viewport": {
+                "width": 1024,
+                "height": 768
+              },
+              "canvas": {
+                "x": 1,
+                "y": 1,
+                "width": 1024,
+                "height": 768
+              },
+              "logical": {
+                "width": 1024,
+                "height": 768,
+                "dpr": 1
+              },
+              "viewBounds": {
+                "left": 137.35787500000004,
+                "right": 697.610875,
+                "top": 85.38000000000005,
+                "bottom": 675.12
+              },
+              "overlays": {
+                "canvas": {
+                  "left": 1,
+                  "top": 1,
+                  "right": 1025,
+                  "bottom": 769
+                },
+                "scene": {
+                  "left": 138.35787500000004,
+                  "top": 86.38000000000005,
+                  "right": 698.610875,
+                  "bottom": 676.12
+                },
+                "title": {
+                  "left": 67.984375,
+                  "top": 20,
+                  "right": 313.578125,
+                  "bottom": 59.5
+                },
+                "formula": {
+                  "left": 835.96875,
+                  "top": 16,
+                  "right": 1008,
+                  "bottom": 515.1875
+                },
+                "controls": {
+                  "left": 335.984375,
+                  "top": 703,
+                  "right": 688.015625,
+                  "bottom": 755
+                },
+                "fullscreenElement": "HTML",
+                "fullscreenEnabled": true
+              }
+            }
+          }
+        }
+      },
+      "dpr2": {
+        "status": "PASS_SCOPED",
+        "deviceScaleFactor": 2,
+        "cssViewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "bounds": {
+          "label": "four-rigid-bodies-incline-race-1440x900-dpr2-web",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "canvas": {
+            "x": 74.125,
+            "y": 88.1875,
+            "width": 1366,
+            "height": 812
+          },
+          "logical": {
+            "width": 1366,
+            "height": 812,
+            "dpr": 2
+          },
+          "viewBounds": {
+            "left": 268.92009375000004,
+            "right": 793.20490625,
+            "top": 28.41999999999996,
+            "bottom": 580.2987499999999
+          }
+        },
+        "readout": {
+          "inputs": {
+            "scenario": "incline-race",
+            "shape": "solid-sphere",
+            "massKg": 1.5,
+            "physicalRadiusM": 0.12,
+            "v0Mps": 0,
+            "omega0Radps": 0,
+            "muK": 0.3,
+            "t": 0
+          },
+          "physicsReadout": {
+            "t": 0,
+            "x": 0,
+            "v": 0,
+            "omegaR": 0,
+            "slipSpeed": 0,
+            "currentEnergyJ": 0,
+            "translationalEnergyJ": 0,
+            "rotationalEnergyJ": 0,
+            "potentialEnergyJ": 0,
+            "dissipatedEnergyJ": 0,
+            "frictionN": -1.7749966993109376,
+            "accelerationMps2": 2.9583278321848963,
+            "angularMomentumContact": 0,
+            "requiredStaticMu": 0.13323075947285676
+          },
+          "visibleFormulaIds": [
+            "rolling-inertia",
+            "rolling-incline",
+            "rolling-static",
+            "rolling-energy"
+          ],
+          "viewBounds": {
+            "left": 268.92009375000004,
+            "right": 793.20490625,
+            "top": 28.41999999999996,
+            "bottom": 580.2987499999999
+          }
+        }
+      },
+      "finalReadout": {
+        "t": 0,
+        "x": 0,
+        "v": 0,
+        "omegaR": 0,
+        "slipSpeed": 0,
+        "currentEnergyJ": 0,
+        "translationalEnergyJ": 0,
+        "rotationalEnergyJ": 0,
+        "potentialEnergyJ": 0,
+        "dissipatedEnergyJ": 0,
+        "frictionN": -1.7749966993109376,
+        "accelerationMps2": 2.9583278321848963,
+        "angularMomentumContact": 0,
+        "requiredStaticMu": 0.13323075947285676
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "bowling-backspin-return-1440x900-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440x900-stock.png",
+      "sha256": "4293343f0defa71b1e1bfbe4e5d10b2ed1f91c51ee859c73bea8a626b6e30e21",
+      "bytes": 441369
+    },
+    {
+      "name": "bowling-backspin-return-1440-main-layer-visible",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440-main-layer-visible.png",
+      "sha256": "0289b13368df966a8ab44b52f4ba77d6e7424d32107acb11e7d2f34a66347531",
+      "bytes": 385609
+    },
+    {
+      "name": "bowling-backspin-return-1440-main-layer-hidden",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440-main-layer-hidden.png",
+      "sha256": "a7be69f54269eb289d1402dfe4aa42fd850610de3f77d7183d7f904e9a23e7d5",
+      "bytes": 344393
+    },
+    {
+      "name": "bowling-backspin-return-1440-main-layer-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440-main-layer-restored.png",
+      "sha256": "36215b4cc960b45d788549b55e882279f48d78403e59efbcf8467c78cafad74d",
+      "bytes": 383434
+    },
+    {
+      "name": "bowling-backspin-return-1440-prediction-mask",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440-prediction-mask.png",
+      "sha256": "2efeba6a046a35eb180c417cecd6adfa166c9d39cc08865dbeec1f29c68a384d",
+      "bytes": 272048
+    },
+    {
+      "name": "bowling-backspin-return-1440-mask-revealed",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440-mask-revealed.png",
+      "sha256": "6c7cf39fdc77c4a81b8184546853db0ed6ee018519ad4a797182f27008c4d128",
+      "bytes": 436464
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440x900-regular.png",
+      "sha256": "0b60cba229b4a13752c18158de30d2d73ecb3a54fb778c4869abce80a83565a6",
+      "bytes": 436262
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-browser-presentation",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440x900-browser-presentation.png",
+      "sha256": "9a2dc52aedc5981249ad10c120b242101836af689e33d39c689dd24fbfc5b3be",
+      "bytes": 403596
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-after-presentation-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440x900-after-presentation-restored.png",
+      "sha256": "4293343f0defa71b1e1bfbe4e5d10b2ed1f91c51ee859c73bea8a626b6e30e21",
+      "bytes": 441369
+    },
+    {
+      "name": "bowling-backspin-return-1024x768-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1024x768-regular.png",
+      "sha256": "55d431d778da98fdd011ff9e86c65206c2dd879bf9073197438d93b72b6b4890",
+      "bytes": 311392
+    },
+    {
+      "name": "bowling-backspin-return-1024x768-browser-presentation",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1024x768-browser-presentation.png",
+      "sha256": "fd6b5e4464bea62935323fbd29d876d15e070a35daea1372841129464b24a0c5",
+      "bytes": 282394
+    },
+    {
+      "name": "bowling-backspin-return-1024x768-after-presentation-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1024x768-after-presentation-restored.png",
+      "sha256": "55d431d778da98fdd011ff9e86c65206c2dd879bf9073197438d93b72b6b4890",
+      "bytes": 311392
+    },
+    {
+      "name": "bowling-backspin-return-1440x900-dpr2-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/bowling-backspin-return-1440x900-dpr2-stock.png",
+      "sha256": "968bbae4726fde73aea278826ac3c95ec83e97800305259efeb88da40b54b52f",
+      "bytes": 1206747
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440x900-stock.png",
+      "sha256": "df44dda5f3aa019e58ed8f96007a0fe6f72910ab2a207a8488a05da9ce912aef",
+      "bytes": 440245
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-main-layer-visible",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440-main-layer-visible.png",
+      "sha256": "2d4c717da52a00591834265a97fa5bb9ee090aa9412b96ab7e3c8b9445d9e3a8",
+      "bytes": 389316
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-main-layer-hidden",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440-main-layer-hidden.png",
+      "sha256": "f5f81f854d5bec87a8638cd2cfc0955abbc72529ca8cafcb6521f0ced8a8a404",
+      "bytes": 337671
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-main-layer-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440-main-layer-restored.png",
+      "sha256": "bc04950bda4da46a1ca840dacd94eee4bc9f5128fbcf4d3d183b380efd6d6c18",
+      "bytes": 377788
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-prediction-mask",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440-prediction-mask.png",
+      "sha256": "09b7b9a1f7e29c183687e4a44569921bf8948c3c861022524ccbee33a062f969",
+      "bytes": 266839
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440-mask-revealed",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440-mask-revealed.png",
+      "sha256": "acd55d9302799f568a7d594c95b557539134c8a681081df556963e59f3516a66",
+      "bytes": 432397
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440x900-regular.png",
+      "sha256": "656fc5194c108af942a580cf4b20dab3039ec0fef46e89875deca446e9080f1c",
+      "bytes": 432193
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-browser-presentation",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440x900-browser-presentation.png",
+      "sha256": "d0a2cfa85b0e8216a61c6347c3240c7ffb330e04c0e6ff3f60a211674b120578",
+      "bytes": 401026
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-after-presentation-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440x900-after-presentation-restored.png",
+      "sha256": "0664b8d4337d7fc70b88a24a7398146b1d86778db17027def3e88605a8c21e3d",
+      "bytes": 440243
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1024x768-regular",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1024x768-regular.png",
+      "sha256": "e44d421405914bd20a0ecccca8eb6de0cfa6d2df79ec352a439ff8eae850edeb",
+      "bytes": 313051
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1024x768-browser-presentation",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1024x768-browser-presentation.png",
+      "sha256": "82cee023294e2eb1ee37d9039d0361c3a5a15aa7bd05ab357e041adc250d368b",
+      "bytes": 279169
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1024x768-after-presentation-restored",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1024x768-after-presentation-restored.png",
+      "sha256": "e44d421405914bd20a0ecccca8eb6de0cfa6d2df79ec352a439ff8eae850edeb",
+      "bytes": 313051
+    },
+    {
+      "name": "four-rigid-bodies-incline-race-1440x900-dpr2-stock",
+      "path": "artifacts/dot-direct-c01-stock-view-gates-web/four-rigid-bodies-incline-race-1440x900-dpr2-stock.png",
+      "sha256": "d623031168e9fbf2a39ef3ea4450c25971a98ae783c835f695f5339a95273320",
+      "bytes": 1219253
+    }
+  ],
+  "holds": [],
+  "errors": [],
+  "network": [],
+  "overallStatus": "PASS_SCOPED"
+}

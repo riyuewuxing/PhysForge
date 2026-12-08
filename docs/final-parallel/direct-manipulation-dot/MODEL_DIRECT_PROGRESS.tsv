@@ -5,7 +5,7 @@ em-induction-double-rod	6	1	1	0	OPEN
 mech-block-conveyor	4	1	1	0	OPEN
 builder-optics-ray	6	6	6	0	OPEN
 builder-mechanics-lab	6	1	1	0	OPEN
-builder-circuit-mna	9	7	7	0	OPEN
+builder-circuit-mna	9	9	9	0	OPEN
 builder-custom-ode-lab	4	1	1	0	OPEN
 mech-kinematics-chase	3	1	1	0	OPEN
 mech-dynamic-equilibrium	6	1	1	0	OPEN
@@ -38,6 +38,6 @@ stse-em-devices-suite	6	2	2	0	OPEN
 stse-gravity-assist-rendezvous	3	1	1	0	OPEN
 exp-mechanics-error-lab	4	1	1	0	OPEN
 exp-electrical-error-lab	4	1	1	0	OPEN
-comp-rigid-rolling-slip	3	3	3	0	OPEN
+comp-rigid-rolling-slip	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
 comp-chaos-normal-coriolis	3	1	1	0	OPEN
 comp-relativity-quantum-tunneling	3	1	1	0	OPEN

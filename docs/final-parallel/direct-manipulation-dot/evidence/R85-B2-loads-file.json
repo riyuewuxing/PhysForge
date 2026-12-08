@@ -1,0 +1,155 @@
+{
+  "source": "11575c365c90f20490dc202154358734cd6c4960",
+  "scope": "known ideal classroom circuits only; no hardware",
+  "host": "file",
+  "errors": [],
+  "rows": [
+    {
+      "preset": "nonlinear-diode-iv",
+      "status": "PASS_SCOPED",
+      "exported": {
+        "bytes": 2201061,
+        "sha256": "783d92afe86ea04f8ecf7c6972cd61aa4f152adb86d8857ef670c59af7faff01"
+      },
+      "before": {
+        "actual": {
+          "t": 0,
+          "topology": "nonlinear-lamp-diode",
+          "totalCurrent": 0.40997870027017463,
+          "terminalVoltage": 0.6952236471631665,
+          "outputPower": 0.2850268872610455,
+          "efficiency": 0.13904472943263332,
+          "branchCurrent1": 0.4099787002701742,
+          "branchCurrent2": 0,
+          "capVoltage": 0,
+          "capCurrent": 0,
+          "capCharge": 0,
+          "capacitorEnergy": 0,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 4.7950106498649125,
+          "sourceCurrent": 0.40997870027017463
+        },
+        "independent": {
+          "I": 0.4099787002701742,
+          "U": 0.6952236471631665,
+          "P": 0.2850268872610452,
+          "eta": 0.1390447294326333
+        }
+      },
+      "after": {
+        "actual": {
+          "t": 0,
+          "topology": "nonlinear-lamp-diode",
+          "totalCurrent": 0.5047020868293315,
+          "terminalVoltage": 0.7006280882920197,
+          "outputPower": 0.3536084582522275,
+          "efficiency": 0.11677134804866995,
+          "branchCurrent1": 0.5047020868293307,
+          "branchCurrent2": 0,
+          "capVoltage": 0,
+          "capCurrent": 0,
+          "capCharge": 0,
+          "capacitorEnergy": 0,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 5.747648956585334,
+          "sourceCurrent": 0.5047020868293315
+        },
+        "independent": {
+          "I": 0.5047020868293307,
+          "U": 0.7006280882920197,
+          "P": 0.3536084582522269,
+          "eta": 0.11677134804866997
+        }
+      },
+      "edit": [
+        "emf",
+        6
+      ]
+    },
+    {
+      "preset": "nonlinear-lamp-iv",
+      "status": "PASS_SCOPED",
+      "exported": {
+        "bytes": 2201060,
+        "sha256": "07eb121cc9f8bbd0747df56125bb9bcce08dd724a8d36f930742afaacd68d7a7"
+      },
+      "before": {
+        "actual": {
+          "t": 0,
+          "topology": "nonlinear-lamp-diode",
+          "totalCurrent": 0.3301220648149014,
+          "terminalVoltage": 1.533718319443535,
+          "outputPower": 0.5063142584591404,
+          "efficiency": 0.306743663888707,
+          "branchCurrent1": 0.33012206481490136,
+          "branchCurrent2": 0,
+          "capVoltage": 0,
+          "capCurrent": 0,
+          "capCharge": 0,
+          "capacitorEnergy": 0,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 4.834938967592549,
+          "sourceCurrent": 0.3301220648149014
+        },
+        "independent": {
+          "I": 0.33012206481490136,
+          "U": 1.533718319443535,
+          "P": 0.5063142584591402,
+          "eta": 0.306743663888707
+        }
+      },
+      "after": {
+        "actual": {
+          "t": 0,
+          "topology": "nonlinear-lamp-diode",
+          "totalCurrent": 0.3857886209038656,
+          "terminalVoltage": 1.9492194805094116,
+          "outputPower": 0.7519866952246753,
+          "efficiency": 0.3248699134182353,
+          "branchCurrent1": 0.3857886209038655,
+          "branchCurrent2": 0,
+          "capVoltage": 0,
+          "capCurrent": 0,
+          "capCharge": 0,
+          "capacitorEnergy": 0,
+          "solutionDefined": 1,
+          "sourceTerminalVoltage": 5.8071056895480675,
+          "sourceCurrent": 0.3857886209038656
+        },
+        "independent": {
+          "I": 0.3857886209038655,
+          "U": 1.9492194805094116,
+          "P": 0.7519866952246751,
+          "eta": 0.3248699134182353
+        }
+      },
+      "edit": [
+        "emf",
+        6
+      ]
+    }
+  ],
+  "images": [
+    {
+      "filename": "nonlinear-diode-iv-stock.png",
+      "sha256": "9776b98a9eee2dafa5db065005832a7a5ec353ef78973f5a9810612a2610cadb",
+      "bytes": 144802
+    },
+    {
+      "filename": "nonlinear-diode-iv-after-local-source.png",
+      "sha256": "e400768ea1352802fa17f86634de9c649ac6ae24f7f94432399688ef1711b4a7",
+      "bytes": 144485
+    },
+    {
+      "filename": "nonlinear-lamp-iv-stock.png",
+      "sha256": "64e72a709797a672a9467d7f077e2a6c66eb21e9de459e01acb9c7df10433496",
+      "bytes": 155423
+    },
+    {
+      "filename": "nonlinear-lamp-iv-after-local-source.png",
+      "sha256": "25ba744be7e64c8c8db9c71277c90890a4a99312f11725b3f99c3c15be45153c",
+      "bytes": 155705
+    }
+  ],
+  "status": "PASS_SCOPED"
+}
