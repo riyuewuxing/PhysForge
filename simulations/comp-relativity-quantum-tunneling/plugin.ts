@@ -10,6 +10,7 @@ import {
   createInitialState,
   solveLorentzInterval,
   stepRelativityQuantum,
+  relativityQuantumInputKey,
   type RelativityQuantumParams,
   type RelativityQuantumState
 } from './engine.js';
@@ -142,12 +143,19 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
       ...(p.mode==='tdse-tunneling'?{support:potentialSupport(s.potential),N:TDSE_GRID_N,dx:TDSE_DX,energy:s.energyExpectation,initialEnergy:s.initialEnergy,peakDensity:Math.max(...Array.from(s.psiRe,(v,j)=>v*v+s.psiIm[j]!**2))}:
       {event:relativityEventPoint(p),lorentz:solveLorentzInterval(p.lorentzBeta,p.eventX,p.eventCt),turn:{x:5*p.lorentzBeta,ct:5},reunion:{x:0,ct:10}})});
   },
+  getDirectScalarGroups:(p)=>p.mode==='tdse-tunneling'?[ 
+    {id:'tdse-initial-packet',label:'初始波包',keys:['waveMomentumK0','packetSigma'],position:{x:-1.296,y:.10},requiredLayer:'main'},
+    {id:'tdse-potential-topology',label:'势场结构',keys:['potentialShape','barrierWidth'],position:{x:0,y:-1.10+.10*p.barrierHeightV0},requiredLayer:'main'}
+  ]:[
+    {id:'minkowski-boost-speed',label:'参考系速度 β',keys:['lorentzBeta'],position:{x:-2.1+2*p.lorentzBeta,y:2},requiredLayer:'main'}
+  ],
   getControlHandles:(s,p)=>{
+    if(s.mode!==p.mode)return [];
     if(p.mode==='minkowski-relativity')return [{id:'spacetime-event',label:'拖动事件 E',position:relativityEventPoint(p),handleKind:'point',showWhenIdle:false,color:'#4ade80',onDrag:world=>{
       const o=relativityEventPoint({...p,eventX:0,eventCt:0}),x=(world.x-o.x)/.225,y=(world.y-o.y)/.225;
       return {eventX:Math.max(-6,Math.min(6,Math.round(x*2)/2)),eventCt:Math.max(-6,Math.min(8,Math.round(y*2)/2))};
     }}];
-    if(s.t>1e-12)return [];
+    if(s.t>1e-12||s.inputKey!==relativityQuantumInputKey(p))return [];
     const h=potentialHandle(s,p);
     return [{id:'potential-height',label:'|V₀|='+p.barrierHeightV0.toFixed(1),position:h.point,handleKind:'point',color:'#fbbf24',onDrag:world=>({barrierHeightV0:h.onHeight(world.y)})}];
   },
