@@ -1,4 +1,4 @@
-name: PhysForge Dot four O01 wedge and Newton browser deltas (R133)
+name: PhysForge Dot four O01 wedge and Newton browser deltas with static paint witness (R139)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

@@ -342,7 +342,11 @@ async function clearTrace(page){
 }
 async function actualHandlePoint(page,host,stock){
   const id=canvasId(host);
-  await page.evaluate(()=>{window.__o01HandleMarks.length=0;window.__o01TextInk.length=0;});
+  // O01 stocks are static at t=0. Keep the marker calls already captured from
+  // the real current canvas paint; clearing them and waiting for another frame
+  // can block forever when no redraw is scheduled. Hover/readback below proves
+  // that the sampled paint point is the active mode-local handle.
+  await page.evaluate(()=>{window.__o01TextInk.length=0;});
   await page.waitForFunction(id=>window.__o01HandleMarks?.some(m=>m.canvas===id),id,{timeout:10000});
   const marks=await page.evaluate(id=>window.__o01HandleMarks.filter(m=>m.canvas===id),id);
   assert.ok(marks.length>0,'pinned O01 direct marker geometry is visibly painted');
@@ -357,12 +361,15 @@ async function actualHandlePoint(page,host,stock){
   },{id,x:point.x,y:point.y});
   assert.ok(hit.canvasHit,'candidate model-local direct marker must hit the actual canvas');
   await page.mouse.move(point.x,point.y);
-  const prefix=stock.mode==='thin-film-wedge'?'α=':'R=';
-  await page.waitForFunction(({id,prefix})=>window.__o01TextInk?.some(q=>q.canvas===id&&q.text.startsWith(prefix)),
-    {id,prefix},{timeout:6000});
+  const expectedState=await readState(page,host);
+  const expectedLabel=stock.mode==='thin-film-wedge'
+    ?`α=${expectedState.wedgeAngleDeg.toFixed(3)}°`
+    :`R=${expectedState.lensRadiusR.toFixed(2)} m`;
+  await page.waitForFunction(({id,expectedLabel})=>window.__o01TextInk?.some(q=>q.canvas===id&&q.text===expectedLabel),
+    {id,expectedLabel},{timeout:6000});
   const labels=await page.evaluate(id=>window.__o01TextInk.filter(q=>q.canvas===id),id);
-  assert.ok(labels.some(q=>q.text.startsWith(prefix)),'hover on the actual painted marker reveals its authored local control label');
-  return {...point,hit,hoverLabel:labels.at(-1)};
+  assert.ok(labels.some(q=>q.text===expectedLabel),'hover resolves the exact active O01 model-local handle and value');
+  return {...point,hit,hoverLabel:labels.at(-1),expectedLabel};
 }
 async function pointerDown(page,host,point){
   await clearTrace(page);

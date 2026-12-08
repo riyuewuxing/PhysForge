@@ -1,0 +1,3 @@
+# R139 O01 static paint witness retry
+
+R133 run 48048334827, original ZIP 16161982227 checked against GitHub's SHA-256 (382c164828dc3d2f2edc5583abe30b58ce123eb7f235f9591fd5924802f59b55). All four stock cases each host timed out waiting for an actually painted tool marker. The audit was clearing prior real paint records in a static mode and requiring a second paint. Isolated script update `36687cfd8ebde77e85342a619a888b5ae1d1effd` retains only actually observed marker records and additionally demands the exact live α or R hover readout after hitting the real canvas. No fallback coordinates, no product changes. R139 runs just those eight missing rows; no previous flat row replay. No acceptance credit while pending.
