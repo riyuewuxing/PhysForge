@@ -162,10 +162,12 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     if(params.mode!=='double-pendulum'||state.t>1e-12)return [];
     const [bob1,bob2]=pendulumBobs(state.dpState,params);
     const polarFrom=(x:number,y:number)=>{
-      const theta=(Math.atan2(x,-y)*180)/Math.PI;
+      if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+      const radius=Math.hypot(x,y),theta=(Math.atan2(x,-y)*180)/Math.PI;
+      if(!Number.isFinite(radius)||radius<1e-12||!Number.isFinite(theta))return null;
       return {
         thetaDeg:snapStep(theta,10,175,.1,1),
-        lengthM:snapStep(Math.hypot(x,y),.5,1.8,.1,1)
+        lengthM:snapStep(radius,.5,1.8,.1,1)
       };
     };
     return [
@@ -176,9 +178,10 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         hitSegment:{from:{x:0,y:0},to:bob1},
         handleKind: 'point',
         color: '#38bdf8',
+        requiredLayer:'main',
         onDrag: (worldPos) => {
           const input=polarFrom(worldPos.x,worldPos.y);
-          return {theta1Deg:input.thetaDeg,l1M:input.lengthM};
+          return input?{theta1Deg:input.thetaDeg,l1M:input.lengthM}:{theta1Deg:params.theta1Deg,l1M:params.l1M};
         }
       },
       {
@@ -188,9 +191,10 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         hitSegment:{from:bob1,to:bob2},
         handleKind: 'point',
         color: '#fbbf24',
+        requiredLayer:'main',
         onDrag: (worldPos) => {
           const input=polarFrom(worldPos.x-bob1.x,worldPos.y-bob1.y);
-          return {theta2Deg:input.thetaDeg,l2M:input.lengthM};
+          return input?{theta2Deg:input.thetaDeg,l2M:input.lengthM}:{theta2Deg:params.theta2Deg,l2M:params.l2M};
         }
       }
     ];

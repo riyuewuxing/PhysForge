@@ -24,7 +24,7 @@
 C01 uses u₀ = v₀ − ω₀R and I = c m R². In flat slip conversion the kinetic-friction transition is tc = |u₀| / [μk g (1 + 1/c)]. The rolling speed follows the conserved contact angular-momentum relation vc = (v₀ + cRω₀)/(1 + c). For incline race, ideal rolling acceleration is a = g sin(θ)/(1 + c); the static-friction sufficiency condition remains separate from μk. The body-radius handle follows the rendered circle; race icon size is explicitly not treated as a physical ruler.
 
 ### Focused assertions added
-`simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts` covers vector inverses and schema snapping, radius mapping/bounds, actual track-angle mapping and step snapping, hidden initial handles after time advances, and context-specific scalar keys/labels. Existing engine tests remain untouched.
+`simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts` covers vector inverses and schema snapping, radius mapping/bounds, actual track-angle mapping and step snapping, hidden initial handles after time advances, context-specific scalar keys/labels, and preservation of current parameters for non-finite/overflow inverse pointers. Every handle is gated by the painted `main` layer. Existing engine tests remain untouched.
 
 ## C02 — double pendulum / normal modes / Coriolis
 
@@ -40,10 +40,10 @@ C01 uses u₀ = v₀ − ω₀R and I = c m R². In flat slip conversion the kin
 | Coriolis `diskOmegaRadps,puckSpeedMps` | S | Object-local initial-condition group at the inertial panel's puck launch point. Schema retains Ω ∈ [−3,3] rad/s (0.2 step) and v₀ ∈ [0,2] m/s (0.1 step). |
 | Poincaré points, normal-mode trajectories/frequencies/energies, Coriolis paths, frame errors and accelerations | O | Derived displays/measurements, not manipulable forces or output trajectories. |
 
-Coriolis has no physical disk boundary: the displayed circles are reference windows. Neither the reference radius nor an output path is treated as a boundary or control. Normal-mode controls retain the equal-mass equations ωs = √(kw/m) and ωa = √((kw + 2kc)/m), with m = m1 for each oscillator; the selector sets the actual authored initial displacement. Double-pendulum endpoint manipulation is restricted to t = 0; handles disappear once simulation time advances, preserving the existing two-handle IDs and layout.
+Coriolis has no physical disk boundary: the displayed circles are reference windows. Neither the reference radius nor an output path is treated as a boundary or control. Normal-mode controls retain the equal-mass equations ωs = √(kw/m) and ωa = √((kw + 2kc)/m), with m = m1 for each oscillator; the selector sets the actual authored initial displacement. Double-pendulum endpoint manipulation is restricted to t = 0; handles disappear once simulation time advances, preserve current physical inputs on non-finite/overflow pointer inverses, and require the painted `main` layer while preserving the existing two-handle IDs and layout.
 
 ### Focused assertions added
-`simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts` covers independent upper/lower rod angle-and-length inverses, rod-segment hit geometry, no mid-run double-pendulum initial handle, mode-specific local control groups, antisymmetric normal-mode initial state and its frequency oracle, and Coriolis initial-velocity synchronization.
+`simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts` covers independent upper/lower rod angle-and-length inverses, rod-segment hit geometry, no mid-run double-pendulum initial handle, mode-specific local control groups, antisymmetric normal-mode initial state and its frequency oracle, Coriolis initial-velocity synchronization, a same-radius angle-only drag, painted-layer gating, and no-op preservation of values for invalid/overflow inverse pointers.
 
 ## Acceptance boundary
 

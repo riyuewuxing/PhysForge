@@ -29,6 +29,19 @@ describe('C02 direct manipulation contract',()=>{
     expect(Object.keys(second).sort()).toEqual(['l2M','theta2Deg']);
   });
 
+  it('keeps rod length fixed for an angle-only drag and preserves values for invalid inverses',()=>{
+    const p=params(0,{mode:'double-pendulum',l1M:1.2,l2M:1.1,theta1Deg:135,theta2Deg:120});
+    const state=createInitialState(p),handles=plugin.getControlHandles?.(state,p)??[];
+    const angle=42.3*Math.PI/180;
+    const sameRadius=handles[0]!.onDrag({x:p.l1M*Math.sin(angle),y:-p.l1M*Math.cos(angle)});
+    expect(sameRadius.l1M).toBe(p.l1M);
+    expect(Number(sameRadius.theta1Deg)).toBeCloseTo(42.3,8);
+    expect(handles[0]!.onDrag({x:Number.NaN,y:0})).toEqual({theta1Deg:p.theta1Deg,l1M:p.l1M});
+    expect(handles[0]!.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({theta1Deg:p.theta1Deg,l1M:p.l1M});
+    expect(handles[1]!.onDrag({x:Number.POSITIVE_INFINITY,y:0})).toEqual({theta2Deg:p.theta2Deg,l2M:p.l2M});
+    expect(handles.every(h=>h.requiredLayer==='main')).toBe(true);
+  });
+
   it('preserves only-reset initial condition editing for the double-pendulum handles',()=>{
     const p=params(0,{mode:'double-pendulum'});
     const state=createInitialState(p);

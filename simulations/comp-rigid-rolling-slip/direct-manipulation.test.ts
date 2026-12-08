@@ -31,6 +31,19 @@ describe('C01 direct manipulation contract',()=>{
     expect(radius.onDrag({x:body.center.x,y:body.center.y+9}).radiusM).toBe(.3);
   });
 
+  it('preserves the current input when an inverse pointer is non-finite or overflows',()=>{
+    const p=params(0,{scenario:'flat-bowling-slip',v0Mps:7,radiusM:.12,omega0Radps:20});
+    const handles=plugin.getControlHandles?.(createInitialState(p),p)??[];
+    expect(handles.find(h=>h.id==='initial-velocity')!.onDrag({x:Number.POSITIVE_INFINITY,y:0}).v0Mps).toBe(p.v0Mps);
+    expect(handles.find(h=>h.id==='initial-omega')!.onDrag({x:Number.MAX_VALUE,y:0}).omega0Radps).toBe(p.omega0Radps);
+    expect(handles.find(h=>h.id==='body-radius')!.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE}).radiusM).toBe(p.radiusM);
+
+    const race=params(0,{scenario:'incline-race',inclineDeg:20}),raceState=createInitialState(race),raceBody=rollingScene(raceState,race).selected;
+    const angle=plugin.getControlHandles?.(raceState,race).find(h=>h.id==='incline-angle')!;
+    expect(angle.onDrag({x:Number.NaN,y:0}).inclineDeg).toBe(race.inclineDeg);
+    expect(angle.onDrag({x:(raceBody.trackStart.x+raceBody.trackEnd.x)/2,y:(raceBody.trackStart.y+raceBody.trackEnd.y)/2}).inclineDeg).toBe(race.inclineDeg);
+  });
+
   it('maps the actual race-track line angle to the incline grid and prevents mid-run initial edits',()=>{
     const p=params(0,{scenario:'incline-race',inclineDeg:20});
     const state=createInitialState(p),body=rollingScene(state,p).selected;
