@@ -19,14 +19,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'apps/web/dist');
 const MODEL = 'exp-electrical-error-lab';
 const PRESET = 'caliper-micrometer-drill';
-const VIEWPORT = { width: 1920, height: 1080 };
-const OUT = path.resolve(ROOT, 'artifacts/direct-x02-formula-reachability');
+const viewportFlag = process.argv.find(arg=>arg.startsWith('--viewport='))?.slice(11) || '1920x1080';
+const allowedViewports={'1920x1080':[1920,1080],'1024x768':[1024,768],'1280x720':[1280,720]};
+if(!Object.hasOwn(allowedViewports,viewportFlag))throw new Error('Not an approved X02 presentation size: '+viewportFlag);
+const [viewportWidth,viewportHeight]=allowedViewports[viewportFlag];
+const VIEWPORT = { width: viewportWidth, height: viewportHeight };
+const OUT = path.resolve(ROOT, 'artifacts/direct-x02-formula-reachability', ...(viewportFlag==='1920x1080'?[]:[viewportFlag]));
 const SOURCE = (process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()).trim();
 const PRODUCT = (process.env.PHYSFORGE_PRODUCT_SHA || SOURCE).trim();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const report = {
   schema: 'physforge.dot-direct.x02-formula-reachability.v1',
-  scope: 'Single Web X02 caliper-micrometer-drill preset at 1920×1080 product presentation. Measure actual visible KaTeX HTML only; use trusted wheel first on outer formula panel, then hit-tested visible .katex-html inside nested dynamic readout, until the final dynamic row fits every clipping scrollport and viewport. No camera work, instrument gesture, physics step, or parameter edit.',
+  scope: `Single Web X02 caliper-micrometer-drill preset at ${viewportFlag} product presentation. Measure actual visible KaTeX HTML only; use trusted wheel first on outer formula panel, then hit-tested visible .katex-html inside nested dynamic readout, until the final dynamic row fits every clipping scrollport and viewport. No camera work, instrument gesture, physics step, or parameter edit.`,
   sourceCommit: SOURCE,
   productSource: PRODUCT,
   pinnedBase: 'R288 3c17688ea7352df94124a7cf118d3093d5de40b0',
@@ -368,7 +372,7 @@ async function main() {
       trustedClicks: (window.__x02FormulaScrollEvents || []).filter(event => event.kind === 'presentation-click' && event.isTrusted)
     }));
     must(report.presentation.viewport.width === VIEWPORT.width && report.presentation.viewport.height === VIEWPORT.height,
-      'Exact 1920×1080 presentation viewport', report.presentation.viewport);
+      'Exact selected presentation viewport', report.presentation.viewport);
     must(report.presentation.topbarVisible === false && report.presentation.trustedClicks.length > 0,
       'In-app presentation mode is entered through actual trusted control', report.presentation);
 
