@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 trusted keyboard switch of authored comparison (R322)
+name: PhysForge Dot E02 trusted ground-reference keyboard gate (R326)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,19 +98,19 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Only genuine keyboard switch through real select and physical readback
+      - name: Only genuine E02 ground-reference keyboard transitions and independent physics
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/direct-offline-html/em-capacitor-millikan.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-switch-mode-keyboard.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-switch-mode-keyboard.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html --ground-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-e02-switch-mode-keyboard
+          name: dot-direct-e02-ground-keyboard
           path: |
             artifacts/premerge/
             artifacts/direct-offline-html/
-            artifacts/dot-direct-e02-switch-mode-keyboard/
+            artifacts/dot-direct-e02-ground-keyboard/
           if-no-files-found: error
           retention-days: 14

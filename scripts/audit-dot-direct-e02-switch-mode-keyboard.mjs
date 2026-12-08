@@ -36,12 +36,13 @@ const OPTIONS=['closed-const-u','open-const-q'];
 const ARGS=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];}));
 if(ARGS.help==='true'){console.log('Needs --offline-html=/absolute/path/e02.html. Optional --web-origin and --out. Tests only native switch mode closed→open→closed on Web and file://, compact 1280x720.');process.exit(0);}
 if(!ARGS['offline-html'])throw Error('Missing --offline-html; file-origin verification is required.');
+const GROUND_ONLY=ARGS['ground-only']==='true';
 const HTML=path.resolve(ARGS['offline-html']);
 if(!fs.existsSync(HTML)||!fs.statSync(HTML).isFile())throw Error('Standalone HTML missing: '+HTML);
-const OUT=path.resolve(ARGS.out||'artifacts/dot-direct-e02-switch-mode-keyboard');fs.mkdirSync(OUT,{recursive:true});
+const OUT=path.resolve(ARGS.out||(GROUND_ONLY?'artifacts/dot-direct-e02-ground-keyboard':'artifacts/dot-direct-e02-switch-mode-keyboard'));fs.mkdirSync(OUT,{recursive:true});
 const report={schema:'physforge.dot-direct.e02-switch-mode-retry.v1',
-  scope:['Fresh exact closed-switch-const-u stock and actual native switchMode closed→open→closed on Web and disconnected standalone.','Independent C/Q/U/E/φ/energy/reference oracle.','Native switch selector and visible caption within compact 1280x720; full presentation is NOT_RUN.'],
-  boundaries:['No ground-mode transitions; bottom grounding is an exact-stock precondition only.','No oil-drop motion/toggle, no apparatus, no product/UI/workflow/ledger edits, no Actions, no full E02 acceptance.','No preset substitutes for a native switch selector; missing selector is HOLD.'],
+  scope:GROUND_ONLY?['Native physical ground position select typed by keyboard. Distinguish reference shift from real voltage/field/energy changes, Web/file.']:['Fresh exact closed-switch-const-u stock and actual native switchMode closed→open→closed on Web and disconnected standalone.','Independent C/Q/U/E/φ/energy/reference oracle.','Native switch selector and visible caption within compact 1280x720; full presentation is NOT_RUN.'],
+  boundaries:GROUND_ONLY?['Ground only; no oil-motion, switch state edit, product or hardware claims.']:['No ground-mode transitions; bottom grounding is an exact-stock precondition only.','No oil-drop motion/toggle, no apparatus, no product/UI/workflow/ledger edits, no Actions, no full E02 acceptance.','No preset substitutes for a native switch selector; missing selector is HOLD.'],
   reusedEvidence:[{source:'Parent-confirmed R280 E02',status:'reused',detail:'Actual bottom stock and bottom→top→none ground sequence passed on both hosts; not repeated.'},{source:'Parent-confirmed R275 E02',status:'reused',detail:'Charge, mass, damping and actual one-step passed both hosts; not repeated.'}],
   model:MODEL,preset:PRESET,productBase:PRODUCT_BASE,compactViewport:VIEW,environments:{},crossHost:{},status:'HOLD',completedAt:null,
   provenance:{head:null,expectedSourceBlobs:{},sourceFiles:[],offlineHtml:{path:HTML,bytes:fs.statSync(HTML).size,sha256:null},buildSha:process.env.PHYSFORGE_BUILD_SHA||null,productSha:process.env.PHYSFORGE_PRODUCT_SHA||null}};
@@ -62,7 +63,7 @@ function calc(p){
 }
 function check(s,p,label){
  const m=calc(p);must(s.t===0,label+' time changed',{t:s.t});
- must(s.switchMode===p.switchMode&&s.groundMode==='bottom',label+' mode/ground mismatch',{mode:s.switchMode,ground:s.groundMode});
+ must(s.switchMode===p.switchMode&&s.groundMode===p.groundMode,label+' mode/ground mismatch',{mode:s.switchMode,ground:s.groundMode});
  must(s.oilDropEnabled===false,label+' stock unexpectedly enabled oil drop');
  for(const [n,a,b] of [['C pF',s.capacitancePF,m.c*1e12],['Q nC',s.chargeNC,m.q*1e9],['U V',s.voltageV,m.u],['signed Ey V/m',s.fieldEy,m.ey],['bottom φ',s.phiBottomV,m.bot],['top φ',s.phiTopV,m.top],['probe φ',s.phiPV,m.phi],['energy µJ',s.storedEnergyUJ,m.energy*1e6]])near(label+' '+n,a,b);
  if(p.switchMode==='open-const-q'){must(Object.hasOwn(s,'referenceChargeNC'),label+' lacks Qref');near(label+' Qref',s.referenceChargeNC,m.rq*1e9);near(label+' Q=Qref',s.chargeNC,s.referenceChargeNC);}
@@ -146,6 +147,44 @@ async function audit(browser,h,url,origin){
   must(Math.abs(c0.q-c0.rq)>Math.max(1e-12,Math.abs(c0.q)*.05),'fixture does not distinguish current Q from Qref');
   r.preset={id:PRESET,freshNativeMode:await native.c.inputValue(),groundMode:'bottom',params:cp,state:initial,oracle:c0,viewport:VIEW,screenshot:await snap(p,h,'fresh-closed-stock')};
   r.readbacks.push({case:'fresh closed U stock',params:cp,state:initial,oracle:c0});
+  if(GROUND_ONLY){
+   const available=['bottom','top','none'];
+   let ground=null;
+   if(h==='web')ground=p.locator('#param-groundMode');
+   else{
+    const choices=p.locator('select'),matched=[];
+    for(let i=0;i<await choices.count();i++){
+     const e=choices.nth(i),v=await e.locator('option').evaluateAll(a=>a.map(x=>x.value));
+     if(v.length===3&&available.every(k=>v.includes(k)))matched.push(e);
+    }
+    must(matched.length===1,'one genuine standalone ground select found',matched.length);ground=matched[0];
+   }
+   must(await ground.count()===1,'one genuine ground select is present',{h});
+   await ground.scrollIntoViewIfNeeded();must(await ground.isVisible(),'actual ground input is visible',{h});
+   const order=await ground.locator('option').evaluateAll(a=>a.map(e=>e.value));
+   must(order.length===3&&available.every(k=>order.includes(k)),'exact ground author options',{h,order});
+   await ground.evaluate(el=>{window.__groundKeyEvents=[];el.addEventListener('change',e=>window.__groundKeyEvents.push({value:e.target.value,isTrusted:e.isTrusted}));});
+   r.ground=[];
+   for(const value of ['top','none','top','bottom']){
+    const before=await ground.inputValue(),delta=order.indexOf(value)-order.indexOf(before);
+    must(Math.abs(delta)===1,'next keyboard step is adjacent in actual authored option order',{h,value,before,order});
+    const key=delta>0?'ArrowDown':'ArrowUp';
+    await ground.focus();await ground.press(key);
+    await p.waitForFunction(({id,value})=>{const c=document.querySelector('[data-testid="'+id+'"]');try{
+     const z=JSON.parse(c.dataset.capacitorRendered);
+     return z.groundMode===value&&z.switchMode==='closed-const-u'&&z.t===0;
+    }catch{return false;}},{id:h==='file'?'sf-canvas':'simulation-canvas',value},{timeout:9000});
+    const z=await state(p,h),m=check(z,{...cp,groundMode:value},h+' trusted ground '+value);
+    must(await ground.inputValue()===value,'native ground value persists',{h,value});
+    for(const n of ['voltageV','chargeNC','capacitancePF','fieldEy','storedEnergyUJ','t'])near('ground does not change '+n,z[n],initial[n],1e-12);
+    r.ground.push({value,key,oracle:m,figure:await snap(p,h,'ground-'+value+'-'+r.ground.length)});
+   }
+   const events=await p.evaluate(()=>window.__groundKeyEvents);
+   must(events.length===4&&events.every((a,i)=>a.isTrusted&&a.value===r.ground[i].value),'four independently trusted real keyboard transitions',{h,events});
+   r.groundEvents=events;
+   r.status=Object.values(r.errors).every(x=>x.length===0)?'SCOPED_PASS':'HOLD';
+   return r;
+  }
   r.switchMode.push(await setMode(p,h,'open-const-q'));
   const op=await params(p,h,'open-const-q',true);
   for(const k of PARAMS)near('open mode retained '+k,op[k],STOCK[k],1e-12);
