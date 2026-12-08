@@ -142,7 +142,7 @@ async function keyboardSwitchToPhoton(page, transport, reportRow) {
   await group.waitFor({ state: 'visible', timeout: 8000 });
   await group.click();
   const select = page.getByTestId('direct-scalar-value-probeKind');
-  await select.waitFor({ state: 'visible', timeout: 5000);
+  await select.waitFor({ state: 'visible', timeout: 5000 });
   const shape = await select.evaluate(el => ({
     tag: el.tagName, value: el.value,
     options: el.tagName === 'SELECT' ? Array.from(el.options, option => option.value) : []
