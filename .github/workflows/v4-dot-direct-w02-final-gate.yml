@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 exact wave source final-role gate (R241)
+name: PhysForge Dot W02 exact wave source final-role gate (R249)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

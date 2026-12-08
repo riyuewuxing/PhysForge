@@ -191,16 +191,39 @@ async function receiver(p,file,row){
  near(r.wavelengthCells,12,0,row.host+' actual propagated wavelength input');near(r.waveSpeed,1.8,1e-12,row.host+' actual propagated speed');
  near(r.amplitude,1,1e-12,row.host+' amplitude remains independent');near(r.incidentWavelength,.6,1e-12,row.host+' λ=12·0.05m');
  near(r.frequency,3,1e-12,row.host+' f=c/λ');near(r.averageStartTime,Math.hypot(156*.05,59*.05)/1.8+2*.6/1.8,1e-8,row.host+' independent nominal receiver-window oracle');
- assert.ok(Number.isSafeInteger(r.screenAverageSamples)&&r.screenAverageSamples>0&&r.fieldTime>=r.averageStartTime,row.host+' true finite receiver sample window');
- assert.ok(Number.isFinite(r.averageFirstTime)&&r.averageFirstTime>=r.averageStartTime-1e-12,row.host+' valid first sample time');
- assert.equal(r.screenAverageSamples,Math.round((r.fieldTime-r.averageFirstTime)/r.solverDt)+1,row.host+' sample count equals actual solver ticks');
+ assert.ok(Number.isSafeInteger(r.stepsRun)&&r.stepsRun>0&&Number.isFinite(r.solverDt)&&r.solverDt>0&&
+   Number.isFinite(r.averageStartTime)&&Number.isFinite(r.fieldTime)&&r.fieldTime>=r.averageStartTime,
+   row.host+' actual finite receiver clock and solver lattice');
+ near(r.fieldTime,r.stepsRun*r.solverDt,1e-10,row.host+' field time equals actual internal solver ticks');
+ // The double-slit rendered state publishes the independent nominal threshold,
+ // dt and current tick, but not averageFirstTime. Reconstruct the first sampled
+ // tick from the engine's actual contract: k*dt >= averageStartTime.
+ let firstEligibleTick=Math.ceil(r.averageStartTime/r.solverDt);
+ while(firstEligibleTick>0&&(firstEligibleTick-1)*r.solverDt>=r.averageStartTime)firstEligibleTick--;
+ while(firstEligibleTick*r.solverDt<r.averageStartTime)firstEligibleTick++;
+ assert.ok(Number.isSafeInteger(firstEligibleTick)&&firstEligibleTick>0&&
+   (firstEligibleTick-1)*r.solverDt<r.averageStartTime&&firstEligibleTick*r.solverDt>=r.averageStartTime,
+   row.host+' independently derived first eligible receiver tick');
+ const expectedSamples=Math.max(0,r.stepsRun-firstEligibleTick+1);
+ assert.ok(Number.isSafeInteger(r.screenAverageSamples)&&r.screenAverageSamples>0,row.host+' real positive receiver sample count');
+ assert.equal(r.screenAverageSamples,expectedSamples,row.host+' actual sample count matches inclusive solver-tick lattice');
+ const expectedSampleWindowDuration=expectedSamples*r.solverDt;
+ const sampleWindowDuration=r.screenAverageSamples*r.solverDt;
+ near(sampleWindowDuration,expectedSampleWindowDuration,1e-12,
+   row.host+' measured receiver duration from observed samples matches independent solver-tick lattice');
+ if(r.screenAverageDuration!==undefined)near(r.screenAverageDuration,sampleWindowDuration,1e-10,
+   row.host+' published receiver duration matches sampled tick lattice');
  assert.ok(Number.isFinite(r.courantNumber)&&r.courantNumber>0&&r.courantNumber<=.45+1e-12,row.host+' CFL bound under edited speed');
  assert.ok(Number.isFinite(r.centerScreenIntensity)&&r.centerScreenIntensity>=0&&Number.isFinite(r.peakScreenIntensity)&&r.peakScreenIntensity>0,row.host+' real finite-window receiver values');
  assert.ok(Array.isArray(r.screenField)&&r.screenField.length===150&&r.screenField.every(Number.isFinite),row.host+' finite receiver field');
  assert.ok(Array.isArray(r.screenIntensity)&&r.screenIntensity.length===150&&r.screenIntensity.every(x=>Number.isFinite(x)&&x>=0),row.host+' finite mean-square data');
  return {params:params(r),fieldTime:r.fieldTime,outerTime:r.t,stepsRun:r.stepsRun,solverDt:r.solverDt,courantNumber:r.courantNumber,
-  averageStartTime:r.averageStartTime,averageFirstTime:r.averageFirstTime,screenAverageSamples:r.screenAverageSamples,
-  centerScreenIntensity:r.centerScreenIntensity,peakScreenIntensity:r.peakScreenIntensity,view:result.view,physicalOracle:'finite-window mean-square displacement only'};
+  averageStartTime:r.averageStartTime,receiverSamplingLattice:{firstEligibleTick,firstSampleTime:firstEligibleTick*r.solverDt,
+   lastSampleTick:r.stepsRun,lastSampleTime:r.fieldTime,expectedSampleCount:expectedSamples,observedSampleCount:r.screenAverageSamples,
+   sampleWindowDuration,contract:'inclusive actual solver ticks k with k*dt >= averageStartTime; duration N*dt'},
+  screenAverageSamples:r.screenAverageSamples,screenAverageDuration:sampleWindowDuration,
+  centerScreenIntensity:r.centerScreenIntensity,peakScreenIntensity:r.peakScreenIntensity,view:result.view,
+  physicalOracle:'finite-window mean-square displacement only'};
 }
 async function runHost(browser,host,origin,exported){
  const file=host==='file',row={host:file?'file:// standalone, disconnected':'Web',preset:PRESET,status:'HOLD',errors:[],network:[],edits:[],shots:[]},contexts=[];
