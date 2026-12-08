@@ -36,8 +36,8 @@ modern-nuclear-recoil-decay	4	1	1	1	OPEN
 stse-tokamak-magnetic-mirror	3	1	0	0	OPEN
 stse-em-devices-suite	6	2	2	0	OPEN
 stse-gravity-assist-rendezvous	3	1	1	0	OPEN
-exp-mechanics-error-lab	4	1	1	0	OPEN
-exp-electrical-error-lab	4	1	1	0	OPEN
+exp-mechanics-error-lab	4	4	4	0	OPEN
+exp-electrical-error-lab	4	4	4	0	OPEN
 comp-rigid-rolling-slip	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
 comp-chaos-normal-coriolis	3	1	1	0	OPEN
 comp-relativity-quantum-tunneling	3	1	1	0	OPEN

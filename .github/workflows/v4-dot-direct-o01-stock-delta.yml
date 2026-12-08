@@ -1,4 +1,4 @@
-name: PhysForge Dot O01 Newton-only file-origin actual rendered handle (R168)
+name: PhysForge Dot O01 Newton actual fill stroke and trusted input (R173)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

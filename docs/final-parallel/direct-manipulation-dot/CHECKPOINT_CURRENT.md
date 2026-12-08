@@ -78,3 +78,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R171 authoritative checkpoint
 
 [E01 complete direct-specialty candidate and verified deltas](RECEIPT_R171_E01_COMPLETE_AND_EXACT_DELTAS.md): 2/42 complete (C01, E01), all 42 represented, 117 Web, 112 file/both of 256, six explicit holds; no formal V4 or release change. B2 new local fields remain pending; M11 remaining four Web and T02 remaining two immersed layer gates passed independently but those models remain open.
+
+## R173 authoritative checkpoint
+
+[Two-cloud scoped lab evidence and O01 rerun](RECEIPT_R173_CLOUD_LABS_AND_O01_FILE.md): 123 Web, 118 file/both, 2/42 complete, six holds. Six X01/X02 both rows independently verified and true X02 0.1 Ω precision fix integrated; only Newton disconnected live rerun pending. No formal V4 change.
