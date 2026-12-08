@@ -134,7 +134,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
   getControlHandles: (state, params) => {
     // Both handles encode initial conditions. Once the physical trajectory has moved,
     // keep the visible controls from silently describing a trajectory that no longer exists.
-    if(Math.abs(state.t)>1e-12)return [];
+    if(!Number.isFinite(state.t)||Math.abs(state.t)>1e-12)return [];
     if (params.mode === 'gravity-assist') {
       const sign = params.flybySide === 'trailing' ? -1 : 1;
       return [{
@@ -145,6 +145,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
         requiredLayer:'orbit',
         color: '#4ade80',
         onDrag: (worldPos) => {
+          if(!Number.isFinite(worldPos.x)||!Number.isFinite(worldPos.y))return {impactParam:params.impactParam,flybySide:params.flybySide};
           const signedDistance = worldPos.y;
           return {
             impactParam: Number(Math.max(0.15, Math.min(1.2, Math.abs(signedDistance))).toFixed(2)),
@@ -153,17 +154,29 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
         }
       }];
     }
-    const radius=Math.max(1e-12,Math.hypot(state.pos.x,state.pos.y));
-    const tangent={x:-state.pos.y/radius,y:state.pos.x/radius};
+    const {x:px,y:py}=state.pos,{x:vx,y:vy}=state.vel;
+    if(![px,py,vx,vy].every(Number.isFinite))return [];
+    // Normalize after scaling so finite large coordinates do not overflow Math.hypot.
+    const position={x:px+.42*vx,y:py+.42*vy};
+    if(!Number.isFinite(position.x)||!Number.isFinite(position.y))return [];
+    const coordinateScale=Math.max(Math.abs(px),Math.abs(py));
+    if(!(coordinateScale>0))return [];
+    const scaledX=px/coordinateScale,scaledY=py/coordinateScale;
+    const radius=Math.hypot(scaledX,scaledY);
+    if(!Number.isFinite(radius)||radius<=0)return [];
+    const tangent={x:-scaledY/radius,y:scaledX/radius};
     const sign=params.rendezvousBurn==='prograde-boost'?1:-1;
-    const position={x:state.pos.x+.42*state.vel.x,y:state.pos.y+.42*state.vel.y};
     return [{id:'rendezvous-initial-tangential-speed',label:'拖动切向速度端点调整 Δv/v₀',
       position,origin:state.pos,handleKind:'vector',requiredLayer:'orbit',showWhenIdle:false,showLabelWhenIdle:false,color:'#fcd34d',
       onDrag:(world)=>{
-        const along=((world.x-state.pos.x)*tangent.x+(world.y-state.pos.y)*tangent.y)/.42;
+        if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {deltaVFraction:params.deltaVFraction};
+        const dx=world.x-state.pos.x,dy=world.y-state.pos.y;
+        const along=(dx*tangent.x+dy*tangent.y)/.42;
+        if(!Number.isFinite(along))return {deltaVFraction:params.deltaVFraction};
         const raw=sign*(along-1);
+        if(!Number.isFinite(raw))return {deltaVFraction:params.deltaVFraction};
         const value=Math.round(Math.max(.01,Math.min(.16,raw))*100)/100;
-        return {deltaVFraction:value};
+        return Number.isFinite(value)?{deltaVFraction:value}:{deltaVFraction:params.deltaVFraction};
       }}];
   },
   referenceFrames: [
