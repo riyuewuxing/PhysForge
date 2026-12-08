@@ -1,0 +1,45 @@
+# X02 whole-scope evidence reconciliation (R314–R430)
+
+Snapshot/base: public branch `cloud/v4-direct-manipulation-dot` at R431 `d8c6af3ec4716b16feb0831768dba4fd528275c9`. This note is an isolated evidence reconciliation, not a new test, product change, ledger edit, or signoff. It supersedes older matrix sentences saying that X02 pointer-cancel and POE gates were still untested, but does not promote X02 to whole-model acceptance.
+
+## Model scope reviewed
+
+X02 is `exp-electrical-error-lab`, with four authored classroom stocks and four modes:
+
+| Stock / mode | Direct input roles | Read-only outputs |
+|---|---|---|
+| `emf-voltmeter-across-source` / `emf-inner-outer` | E, r, RA, RV; D wiring: `voltmeter-across-source` / `ammeter-in-series` | fitted E/r and MNA circuit observations |
+| `half-bias-rg-bias` / `half-bias-rg` | supply E, true galvanometer resistance Rg | measured Rg, half-current and bias error |
+| `bulb-divider-vs-limit` / `bulb-iv-curve` | E, rheostat total Rp, G wiper fraction; D wiring: divider / current-limit | nonlinear lamp I/V/P, sweep and operating point |
+| `caliper-micrometer-drill` / `caliper-micrometer` | independent true vernier and micrometer lengths; D division count N ∈ {10,20,50} | quantized vernier/micrometer readings and difference |
+
+No computed output is an edit handle. The visible object positions and readout marks are not substitute inputs.
+
+## Reconciled proof by gate
+
+| Gate | Evidence already established | Boundaries |
+|---|---|---|
+| Physical direct interaction / both circuit topologies | R173 independently checked real bulb-slider mouse edits in both topologies on Web and disconnected `file://`, with nonlinear lamp/KCL oracle. R256/R258 extended the same actual rheostat to trusted browser touch; both topologies were covered across the two hosts, including the file current-limit retry. R297 added actual E/Rp edits in the current-limit stock. | These are classroom simulations and browser touch emulation, not real electrical apparatus. |
+| E/r source and meter scalars | R233 covered RA/RV controls in both E/r wiring cases on Web and file, with schema-valid values and fitted readback. R273 covered default-topology E/r source inputs; R297 covered alternate-topology E/r source inputs. Independent fit/MNA readbacks were used. | No claim that scalar fields are valid edits in other modes; role exposure is mode-local. |
+| Half-bias and bulb scalar roles | R266 covered half-bias E/Rg and bulb E/Rp in divider mode on Web/file. R297 covered E/Rp in current-limit mode. R324/R330 cover actual main-layer hide/no-op/restore and role/default checks for the half-bias and bulb groups on both hosts. | R330 is a scoped layer/role receipt, not full formal admission. |
+| Precision-instrument geometry, discrete enum and readouts | R263 covered trusted actual touch drags of the vernier jaw and micrometer thimble on Web/file, independent 1/N and 0.01 mm readout oracles, stationary counterpart, and hidden-main no-op. R266 covered 50→20 divisions; R300/R303 covered 50→10 with the independent 23.5 mm vernier readout. | No handle edits the readout; true specimen lengths remain separate from quantized output. |
+| Pointer cancellation / capture release | R310 actual trusted pointer-cancel and lost-pointer-capture on the precision jaw on both Web and file; cancellation was followed by invariance checks. This is already real runtime evidence, not a source-only inference. | Do not infer rollback of a committed edit; the gate checks no unintended post-cancel continuation. Not rerun here. |
+| Hidden main layer | R233 meter-specific hide/show and initial-state/reset; R258 bulb slider hidden-main no-op; R324 and R330 actual X02 scalar role hide/restore checks both hosts; R263 precision handles hidden-main no-op both hosts. | Exact scopes remain receipt-specific; this is not proof of arbitrary layer behavior across every UI state. |
+| POE teaching mask | R314 independently verified from the original artifact ZIP: run 48124903303, artifact 16197765895, ZIP SHA-256 `ed28070d19873c3b577629168dd873f9135bc7e6f17c77eb025fbe00ed43dc04`. Actual disconnected file host only: trusted overlay-target touch at former source control and actual precision handle plus background pan/wheel produced no source, instrument, readout or camera mutation at t=0. Cancellation was explicitly reused from R310; Web was NOT_RUN in R314. R310 had found a Web masked-wheel camera mutation (1.12×), so it remained a real HOLD. R430 then fixed only that Web gesture guard and reran only the failed gate: run 48176489712, artifact 16225590449, ZIP SHA-256 `c74621689141e8d005447304824e752940b262dd52b533816a1793e10c3aaf5f`; actual trusted wheel landed on the visible POE overlay, the full precision/camera signature stayed unchanged. The ZIP and report JSON were independently hashed/read. | R430 is scoped Web POE-wheel evidence; the file POE result comes from R314, not inference from Web. Neither receipt by itself is a whole-model signature. |
+| Camera, presentation and viewport | R279/R283 prove Web background pan/wheel/pinch and reset; R284/R287 prove the corresponding disconnected-file camera gestures. R290 proves the last micrometer formula/readout row can be reached through actual nested KaTeX scroll at 1920×1080 without changing instrument state. R233 includes compact 1024×768 Web; R220 is a large 3840×2160 offline visibility-only spot. Standard 1440×900 is used in several scoped runs. | Not a full all-controls × all-resolutions matrix; R220 is visibility only. Current R431 host changes have no X02-specific rerun in this receipt. |
+| Light trace / optical path | Not applicable to X02: its rendered content is an electrical-error lab and precision measuring instruments, with no light-ray/tracing model. No optical pass is claimed. | Do not import B3/optics evidence into X02. |
+| Continuous animation / time evolution | X02's four authored cases are static circuit/MNA and instrument-reading lessons; the accepted direct-input proofs are initial-state / t=0 checks, not continuous-run animation evidence. | No animation-completion claim is made. Any future temporal X02 feature would require its own evidence. |
+| Physical hardware | NOT_RUN: no physical phone, touchscreen, real meter, lamp, rheostat or caliper was accessed. Browser `touch` means trusted Chromium-emulated touch events only. | Hardware/device/BYOK or real-world apparatus signoff remains outside the observed evidence. |
+
+### Independent archive verification performed for this note
+
+- R314 ZIP length was 2,501,393 bytes and SHA-256 was `ed28070d19873c3b577629168dd873f9135bc7e6f17c77eb025fbe00ed43dc04`, matching the artifact digest. The report JSON SHA-256 was `fe79a45fd48c4bce9db0d8a8e3a229c92e70d987c322cdb313b3a789348376c1`; source screenshot `8501a68a70c05a7e9618917eb654f63c0d4b6ae90e4264dca5300d963690e3d0`; masked-handle/camera screenshot `ee3fbed532c250a49a3c924085c763f6f8dce1f83600f13332849003f28ffaa2`; source and caliper standalone HTML hashes `1424565fe942b22b8ccb56cc6435e698b93ca640f2376c7a74d7a0a76f57d910` and `e86915efe6111db41c261c7bad946639a5bf933e212a52ebdb42bda54ebbe975`.
+- R430 ZIP digest matches its artifact metadata. Its report JSON SHA-256 is `6b5a6b012a9ff43a722e6fb51269302e7167c70508917749f5722eef92c89f68`; captured Web overlay screenshot SHA-256 `db6e303a03652cd94d116cd339997750734ee0c3bca01a19eefe3e67776f1022`. The scoped report states `PASS_SCOPED_WEB_POE_WHEEL_ONLY`, with page errors, console errors, and external requests empty. No artifact evidence is copied into this note; original Actions artifacts remain the evidence source.
+
+## Current ownership and disposition
+
+The exact shared protocol at `docs/final-parallel/PARALLEL_UI_DIRECT_PROTOCOL.md` (blob `28e52c552fee4776e5c916e07c7d6000b98e40ea`) assigns CSS, common tokens, panel/layout/font/toolbars/sidebar, label placement and display scale to Chat. Dot may change shared hosts only for hit detection, events, gestures, parameter sync and necessary interaction primitives, not Chat dimensions/layout. R430's narrow POE wheel guard addresses gesture semantics only. This reconciliation changes no shared host, CSS, product, workflow or canonical ledger.
+
+At current R431, the canonical model row still reads X02 = four stock rows, four scoped Web representatives, four scoped file representatives, zero safety holds, and whole direct acceptance `OPEN`. The four preset rows remain `OPEN_PRESERVE_EXISTING_EVIDENCE`. R431 added M01-specific shared-host behavior after R430; X02 was not rerun on R431, so this note does not certify the latest integrated host build.
+
+**Disposition: keep X02 whole-model acceptance OPEN.** The receipts close the previously identified X02 touch/cancellation, POE, camera and major mode-local control gaps within their explicit scopes. Remaining closure is a current-HEAD reconciliation/qualification decision, plus physical hardware and full all-resolution testing if required by the final V4 gate. No full X02 A–G, L3, formal V4 admission, hardware, optical or animation pass is asserted.
