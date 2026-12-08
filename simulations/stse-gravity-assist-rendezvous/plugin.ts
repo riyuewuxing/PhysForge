@@ -302,8 +302,21 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const mid=safe?(safe.left+safe.right)/2:viewport.width*.5;
     const top=Math.max(12,safe?.top??12);
     const width=Math.max(120,(safe?safe.right-safe.left:viewport.width)-24);
-    ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+readoutSize,width);
-    ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+readoutSize*2.3,width);
+    // The moving entity captions must reserve the real screen-space header
+    // ink, not just the world trajectory. Keep text and all physical points.
+    const paintReadout=(text:string,y:number,color:string,readoutFont:string)=>{
+      ctx.fillStyle=color;ctx.font=readoutFont;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+      const metrics=ctx.measureText(text);
+      const left=mid-metrics.actualBoundingBoxLeft,right=mid+metrics.actualBoundingBoxRight;
+      const upper=y-metrics.actualBoundingBoxAscent,lower=y+metrics.actualBoundingBoxDescent;
+      ctx.fillText(text,mid,y,width);
+      // Natural ink is a conservative reservation even if maxWidth condenses
+      // the glyphs. Padding accounts for the antialiased edge of the ink.
+      const padding=Math.max(3,2*textScale);
+      obstacles.push({x:(left+right)/2,y:(upper+lower)/2,width:right-left+2*padding,height:lower-upper+2*padding});
+    };
+    paintReadout(title,top+readoutSize,ink,'600 '+font);
+    paintReadout('t* = '+state.t.toFixed(3)+' | '+line,top+readoutSize*2.3,muted,font);
     const measured=labels.map(label=>{
       if(textScale<=1)return {...label,height:Math.max(22,Math.ceil((label.font===entityFont&&entityMark>1?entitySize:size)*1.25))};
       ctx.font=label.font??entityFont;ctx.textBaseline='middle';
