@@ -1,4 +1,4 @@
-name: PhysForge Dot classroom electrostatic stock fields (R77 rendered position and independent case continuation)
+name: PhysForge Dot classroom electrostatic stock fields (R80 two exact disconnected geometry HOLDs)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,16 +72,10 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Typecheck and build exact scoped web
-        run: |
-          pnpm --filter @physforge/web typecheck
-          pnpm --filter @physforge/web build
-          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
-          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Real scoped browser and disconnected stock checks
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-e01-stock.mjs
+          E01_DIRECT_REPLAY=r77-file-holds node scripts/audit-dot-direct-e01-stock.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

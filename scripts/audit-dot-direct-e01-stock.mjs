@@ -99,12 +99,36 @@ const CASES = [
   }
 ];
 
+// Exact R77 retry only: set E01_DIRECT_REPLAY=r77-file-holds to exercise the
+// two known failing standalone-file cases. This intentionally reuses all R77
+// web successes and six file successes instead of duplicating those runs.
+const R77_FILE_HOLD_PRESETS = new Set([
+  'equal-same-sign-charges',
+  'uniform-three-point-trisection'
+]);
+const FOCUSED_OFFLINE_REPLAY = process.env.E01_DIRECT_REPLAY === 'r77-file-holds';
+const ACTIVE_CASES = FOCUSED_OFFLINE_REPLAY
+  ? CASES.filter(row => R77_FILE_HOLD_PRESETS.has(row.preset))
+  : CASES;
+const ACTIVE_VARIANTS = FOCUSED_OFFLINE_REPLAY ? ['file'] : ['web', 'file'];
+
 const report = {
   source: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   createdAt: new Date().toISOString(),
   scope: {
     model: MODEL,
     eligibleStockPresets: CASES.map(row => row.preset),
+    selectedPresets: ACTIVE_CASES.map(row => row.preset),
+    selectedHosts: ACTIVE_VARIANTS,
+    executionFilter: FOCUSED_OFFLINE_REPLAY ? 'E01_DIRECT_REPLAY=r77-file-holds; file host only' : 'unfiltered stock audit',
+    overallQualification: FOCUSED_OFFLINE_REPLAY ? 'NOT_RUN' : 'NOT_CLAIMED_BY_THIS_REPORT',
+    reusedEvidence: FOCUSED_OFFLINE_REPLAY ? {
+      source: 'R77 prior web and file run; this focused replay does not re-run prior passes',
+      runId: 48032521524, artifactId: 16154644337,
+      artifactSha256: '1bddec4ddac3cc0ec12738b505f3627f76fe4da4c34a4c487b7bed044dd75b65',
+      webPassed: 8, priorFilePassed: 6,
+      reusedFor: 'all eight web cases and the six already-passing file cases'
+    } : null,
     excludedByReuse: { preset: 'dipole-opposite-charges', priorBothHostRun: 48020091231 },
     classification: {
       G: 'dipole source positions x1/x2 and valid initial particle y0/v0 vector are geometry inputs; uniform sample-point potentials are not movable points; the tube entry and plate geometry are fixed model boundaries.',
@@ -688,16 +712,16 @@ async function main() {
     fs.mkdirSync(OUT, { recursive: true });
     fs.mkdirSync(SINGLEFILES, { recursive: true });
     const files = new Map();
-    for (const scenario of CASES) {
+    for (const scenario of ACTIVE_CASES) {
       const product = await buildSinglefile(scenario, 'e01-' + scenario.preset + '.html');
       report.products[scenario.preset] = product;
       files.set(scenario.preset, path.join(ROOT, product.file));
     }
     site = await startDistServer();
     browser = await launchBrowser();
-    for (const scenario of CASES) {
+    for (const scenario of ACTIVE_CASES) {
       const pair = {};
-      for (const variant of ['web', 'file']) {
+      for (const variant of ACTIVE_VARIANTS) {
         try {
           pair[variant] = await runCase(browser, site, variant, scenario,
             variant === 'web' ? null : files.get(scenario.preset));
@@ -732,6 +756,12 @@ async function main() {
           report.parityFailures.push(failure);
           console.error('E01 file/web parity HOLD; continuing remaining stock cases: ' + failure.message);
         }
+      } else if (FOCUSED_OFFLINE_REPLAY) {
+        report.parity[scenario.preset] = {
+          t0InputsAndReadoutsMatch: false, status: 'NOT_RUN',
+          reason: 'focused replay intentionally exercised only the standalone file host; R77 web evidence is reused and no new same-run parity claim is made',
+          reusedWebRunId: 48032521524
+        };
       } else {
         report.parity[scenario.preset] = {
           t0InputsAndReadoutsMatch: false, status: 'NOT_RUN',
@@ -757,7 +787,7 @@ async function main() {
         globalFailures: globalFailures.length
       };
       process.exitCode = 1;
-    } else report.status = 'PASS';
+    } else report.status = FOCUSED_OFFLINE_REPLAY ? 'FOCUSED_REPLAY_PASS' : 'PASS';
   } catch (error) {
     report.status = 'FAIL';
     report.error = String(error.stack || error);
