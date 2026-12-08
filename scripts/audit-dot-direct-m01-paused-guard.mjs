@@ -117,6 +117,10 @@ async function openFile(browser, fileUrl, errors) {
 async function checkStock(page, transport, canvasId) {
   const sliders = transport === 'web' ? 'param-slider-' : 'sf-param-';
   await waitRendered(page, canvasId, 'ready');
+  if(transport==='web'){
+    const more=page.getByTestId('right-control-panel').locator('summary').filter({hasText:'更多参数与图层'});
+    if(await more.count()===1&&await more.locator('xpath=..').getAttribute('open')===null)await more.click();
+  }
   const values = {};
   for (const [key, expected] of Object.entries({
     vA0: 20, aA: -4, reactionTime: 0.4, xB0: 42, vB0: 6, aB: 0
@@ -156,14 +160,25 @@ async function advanceAndPause(page, transport, canvasId) {
   assert.notEqual(paused.rendered.t, initial.rendered.t, 'M01 time did not advance');
   return paused;
 }
-async function attemptInitialEditAfterPause(page, transport, canvasId, row, report) {
+async function attemptInitialEditAfterPause(page, transport, canvasId, row, report, initialPoint) {
   const baseline = 20, attempted = 21;
   const sliders = transport === 'web' ? 'param-slider-' : 'sf-param-';
   const parameter = page.getByTestId(sliders + 'vA0');
   const before = await readRendered(page, canvasId);
   assert.ok(before.rendered.t > 0, 'guard attempt must occur at a paused non-zero model time');
   const group = page.getByTestId('direct-scalar-chase-a-initial-inputs');
-  await group.waitFor({ state: 'visible', timeout: 8000 });
+  if(!await group.isVisible()){
+    const target=await page.evaluate(pt=>document.elementFromPoint(pt.x,pt.y)?.dataset.testid||null,initialPoint);
+    assert.equal(target,canvasId,'after actual pause the former initial-only trigger point is exposed as canvas');
+    const edit=page.getByTestId('direct-scalar-value-vA0');assert.equal(await edit.isVisible(),false,'nonzero paused state does not expose the initial-only editor');
+    await page.mouse.click(initialPoint.x,initialPoint.y);
+    const after=await readRendered(page,canvasId),value=await parameter.inputValue();
+    assert.deepEqual(physicsSignature(after.rendered),physicsSignature(before.rendered),'native tap at hidden initial-only trigger cannot alter paused state');
+    assert.equal(Number(value),baseline);
+    assert.equal(await group.isVisible(),false);assert.equal(await edit.isVisible(),false);
+    row.attempt={field:'vA0',baseline,appliedParameter:Number(value),hiddenAfterTimeAdvance:true,oldTriggerPoint:initialPoint,actualCanvasTarget:target,physicsPreserved:true};
+    return;
+  }
   const field = page.getByTestId('direct-scalar-value-vA0');
   await field.waitFor({ state: 'visible', timeout: 5000 });
   assert.equal(await field.inputValue(), String(baseline), 'local group did not start from the authored vA0');
@@ -234,11 +249,15 @@ async function runTransport(browser, transport, origin, fileUrl, report) {
     row.stock = stock.values;
     row.initialPhysics = physicsSignature(stock.initial.rendered);
     row.stockImage = await screenshot(page, canvasId, 'm01-' + transport + '-initial-stock', report);
+    const loc=page.getByTestId('direct-scalar-chase-a-initial-inputs');
+    await loc.waitFor({state:'visible'});
+    const initialPoint=await loc.evaluate(el=>{const b=el.getBoundingClientRect();return {x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2)};});
+    assert.equal(await page.evaluate(pt=>document.elementFromPoint(pt.x,pt.y)?.closest('button')?.dataset.testid,initialPoint),'direct-scalar-chase-a-initial-inputs');
     const paused = await advanceAndPause(page, transport, canvasId);
     row.pausedTime = paused.rendered.t;
     row.pausedPhysics = physicsSignature(paused.rendered);
     row.pausedImage = await screenshot(page, canvasId, 'm01-' + transport + '-paused-nonzero', report);
-    await attemptInitialEditAfterPause(page, transport, canvasId, row, report);
+    await attemptInitialEditAfterPause(page, transport, canvasId, row, report, initialPoint);
     assert.deepEqual(errors, [], transport + ' raised a page error or requested a network resource outside its allowed origin');
     row.errors = errors;
     row.status = 'PASS_SCOPED_M01_' + transport.toUpperCase() + '_PAUSED_INITIAL_GUARD';
