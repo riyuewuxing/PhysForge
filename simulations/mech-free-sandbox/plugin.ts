@@ -115,6 +115,8 @@ export const mechFreeSandboxPlugin = defineSimulationPlugin<SandboxParams, Sandb
       requiredLayer:'bodies',position:{x:.52,y:.38}}];
     if(p.scenario==='spring-oscillator')return [{id:'spring-stiffness',label:'弹簧参数',keys:['springK'],
       requiredLayer:'bodies',position:{x:SPRING_EQUILIBRIUM_X-.72,y:.55}}];
+    if(p.scenario==='newtons-cradle')return [{id:'cradle-track-contact',label:'球链接触参数',keys:['restitution'],
+      requiredLayer:'bodies',position:{x:-.72,y:-.34}}];
     if(p.scenario==='incline-slide')return [{id:'incline-apparatus',label:'斜面参数',keys:['inclineDeg','gravity','friction'],
       requiredLayer:'bodies',position:{x:-1.6,y:-1.2+1.8*Math.sin(p.inclineDeg*Math.PI/180)-.1*Math.cos(p.inclineDeg*Math.PI/180)}}];
     return [];
