@@ -135,12 +135,12 @@ async function capture(page, transport, key, phase, report) {
 }
 async function openScalarGroup(page, offline, report, key) {
   const query = '[data-testid="direct-scalar-pendulum-dynamic-inputs"]';
-  const candidates = await page.locator(query).evaluateAll(elements => elements.map((element, index) => {
+  const candidates = await page.locator(query).evaluateAll((elements, isOffline) => elements.map((element, index) => {
     const rect = element.getBoundingClientRect();
     const style = getComputedStyle(element);
     const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     const hit = rect.width > 0 && rect.height > 0 ? document.elementFromPoint(x, y) : null;
-    const canvas = document.querySelector(offline ? '[data-testid="sf-canvas"]' : '[data-testid="simulation-canvas"]');
+    const canvas = document.querySelector(isOffline ? '[data-testid="sf-canvas"]' : '[data-testid="simulation-canvas"]');
     const cr = canvas?.getBoundingClientRect();
     return {
       index, text: (element.textContent || '').trim(), ariaExpanded: element.getAttribute('aria-expanded'),
@@ -151,7 +151,7 @@ async function openScalarGroup(page, offline, report, key) {
       canvasRect: cr ? { x: cr.x, y: cr.y, width: cr.width, height: cr.height } : null,
       canvasViewport: (() => { try { return JSON.parse(canvas?.dataset.pendulumFraming || 'null'); } catch { return null; } })()
     };
-  }));
+  }), offline);
   const trigger = page.locator(query + ':visible');
   assert.equal(await trigger.count(), 1, key + ' requires exactly one visible object-local M11 scalar group: ' +
     JSON.stringify(candidates));
@@ -227,7 +227,8 @@ async function runCase(page, offline, transport, scalar, errors, report) {
     const expected = { ...stockParams, [key]: scalar.value };
     await waitFrame(page, offline, expected);
     const after = (await readFrame(page, offline)).rendered;
-    assertStock({ ...after, ...expected }, result.id + ' parameter identity');
+    assert.equal(after.mode, STOCK.mode, result.id + ' mode changed unexpectedly');
+    close(result.id + ' stays at t=0 after scalar commit', after.t, 0, 1e-12);
     for (const [param, value] of Object.entries(expected)) {
       if (typeof value === 'number') close(result.id + ' exact model parameter ' + param, after[param], value, 1e-10);
       else assert.equal(after[param], value, result.id + ' exact model parameter ' + param);
