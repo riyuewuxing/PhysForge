@@ -16,11 +16,28 @@ const preset = 'uniform-three-point-trisection';
 const canvasIdFor = variant => variant === 'web' ? 'simulation-canvas' : 'sf-canvas';
 const targetV0 = { x: 1.8, y: 1.0 };
 const eta = 0.3;
+const onlyFileTouch = process.argv.includes('--only-file-touch') || process.env.DOT_E01_UNIFORM_V0_ONLY === 'file-touch';
 const origin = { x: -1.2, y: 0.5 };
 const report = {
   source: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
   createdAt: new Date().toISOString(),
-  scope: 'E01 uniform-three-point-trisection direct v0 vector only; no dipole or y0 replay',
+  scope: onlyFileTouch ? 'E01 uniform-three-point-trisection file-touch delta only; the three R151-passing routes are reused and not replayed' : 'E01 uniform-three-point-trisection direct v0 vector only; no dipole or y0 replay',
+  selectedRoutes: onlyFileTouch ? ['file-touch'] : ['web-mouse', 'web-touch', 'file-mouse', 'file-touch'],
+  reusedEvidence: onlyFileTouch ? [{
+    runId: 48054326603, artifactId: 16164452024,
+    routes: { 'web-mouse': 'PASS', 'web-touch': 'PASS', 'file-mouse': 'PASS', 'file-touch': 'FAIL: v0 vector endpoint selected initial-y handle' },
+    replayed: false,
+    fileTouchIncident: {
+      canvas: { x: 11, y: 72, width: 1100, height: 583 },
+      viewport: { width: 1100, height: 583, scale: 0.85, offsetX: -44, offsetY: -58.3 },
+      touchDown: { x: 340.6893615723, y: 245.7339935303, isTrusted: true, pointerType: 'touch' },
+      y0AnchorDistanceCssPx: 21.40776, touchAnchorRadiusCssPx: 22,
+      before: { t: 0, px: -1.2, py: 0.5, vx: 1, vy: 0 },
+      after: { t: 0, px: -1.2, py: 0.7, vx: 1, vy: 0 },
+      sourceCause: 'point-first pickControlHandle scans initial-particle-y before the v0 vector; the v0 endpoint is within the larger touch radius',
+      references: ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'packages/sim-sdk/src/controlHandles.ts', 'simulations/em-electrostatic-field/plugin.ts']
+    }
+  }] : [],
   shortArrowFallback: { status: 'NOT_TESTED', note: 'No fallback claim is made by this receipt.' },
   products: {},
   rows: {},
@@ -162,6 +179,8 @@ async function installPointerTrace(run) {
   }, run.canvasId);
 }
 async function nativeDrag(run, kind, from, to, prefix) {
+  // Keep each physical gesture's trusted PointerEvent trace independently attributable.
+  await run.page.evaluate(() => { window.__dotE01PointerTrace = []; });
   if (kind === 'mouse') {
     await run.page.mouse.move(from.x, from.y);
     await run.page.mouse.down();
@@ -229,19 +248,38 @@ async function editViaVector(run, kind) {
   };
   const start = worldToPage(startWorld, view, box);
   const end = worldToPage(endWorld, view, box);
+  const particleOriginPage = worldToPage(origin, view, box);
+  const particleOriginDistanceCssPx = Math.hypot(start.x - particleOriginPage.x, start.y - particleOriginPage.y);
   const initialPixelWitness = await greenArrowWitness(run, { x: before.vx, y: before.vy }, 'before-' + kind);
   report.rows[run.rowKey].vectorInput = {
     before, view, canvasBox: box, startWorld, endWorld, startPage: start, endPage: end,
-    inverseSeconds: 0.18, targetV0, startedAt: new Date().toISOString()
+    inverseSeconds: 0.18, targetV0,
+    nearbyParticleOrigin: { world: origin, page: particleOriginPage, distanceCssPx: particleOriginDistanceCssPx, touchRadiusCssPx: 22 },
+    startedAt: new Date().toISOString()
   };
   const trace = await nativeDrag(run, kind, start, end, run.variant + '/' + kind + '/vector-edit');
-  await run.page.waitForFunction(({ canvasId, vx, vy }) => {
-    const frame = JSON.parse(document.querySelector('[data-testid="' + canvasId + '"]')?.dataset.electroRendered || 'null');
-    return frame && frame.t === 0 && Math.abs(frame.vx - vx) < 1e-8 && Math.abs(frame.vy - vy) < 1e-8;
-  }, { canvasId: run.canvasId, vx: targetV0.x, vy: targetV0.y });
+  // Record what the native input actually selected before any v0 assertion.
   await waitPaint(run.page);
   const after = await frameOf(run.page, run.canvasId);
-  report.rows[run.rowKey].vectorReadback = after;
+  report.rows[run.rowKey].vectorAttemptReadback = after;
+  report.rows[run.rowKey].vectorAttemptDiagnosis = {
+    expectedV0: targetV0,
+    actualV0: { x: after.vx, y: after.vy },
+    expectedOrigin: origin,
+    actualPosition: { x: after.px, y: after.py },
+    pointerType: kind,
+    vectorEndpointStartDistanceFromParticleOriginCssPx: particleOriginDistanceCssPx,
+    touchAnchorRadiusCssPx: kind === 'touch' ? 22 : null,
+    likelyCompetingHandle: kind === 'touch' && particleOriginDistanceCssPx <= 22 ? 'initial-particle-y' : null
+  };
+  await capture(run.page, run.variant + '-' + kind + '-e01-uniform-v0-attempt.png');
+  await captureCanvas(run.page, run.canvasId, run.variant + '-' + kind + '-e01-uniform-v0-attempt-canvas.png');
+  if (!near(after.vx, targetV0.x, 1e-8) || !near(after.vy, targetV0.y, 1e-8)) {
+    throw new Error('Native ' + kind + ' v0-vector edit did not change both v0 components. Actual=' +
+      JSON.stringify({ vx: after.vx, vy: after.vy, px: after.px, py: after.py, t: after.t }) +
+      '; expected=' + JSON.stringify(targetV0) + '; touch-target diagnostics=' +
+      JSON.stringify(report.rows[run.rowKey].vectorAttemptDiagnosis));
+  }
   assert.equal(after.mode, 'uniform-three-point');
   assertNear(after.t, 0, 'direct v0 drag preserves initial time');
   assertNear(after.vx, targetV0.x, 'v0x recovered through 0.18 s endpoint inverse');
@@ -375,6 +413,38 @@ async function openRun(browser, site, variant, kind, singlefile) {
   await installPointerTrace(run);
   return run;
 }
+async function verifyOriginTouchHandle(run) {
+  const before = await frameOf(run.page, run.canvasId);
+  const view = await viewOf(run.page, run.canvasId);
+  const box = await run.page.getByTestId(run.canvasId).boundingBox();
+  assert.ok(view && box, 'file-touch origin witness has native viewport');
+  const initialY = before.py;
+  const movedY = Number((initialY + 0.1).toFixed(2));
+  const start = worldToPage({ x: origin.x, y: initialY }, view, box);
+  const raised = worldToPage({ x: origin.x, y: movedY }, view, box);
+  const trace = await nativeDrag(run, 'touch', start, raised, 'file/touch/exact-particle-origin-y0-witness');
+  await waitPaint(run.page);
+  const moved = await frameOf(run.page, run.canvasId);
+  report.rows[run.rowKey].originHandleWitness = {
+    before, touchedWorld: { x: origin.x, y: initialY }, movedWorld: { x: origin.x, y: movedY },
+    startPage: start, endPage: raised, pointerTrace: trace, afterMove: moved
+  };
+  assertNear(moved.py, movedY, 'exact origin touch still selects startY handle');
+  assertNear(moved.vx, before.vx, 'origin handle touch preserves v0x');
+  assertNear(moved.vy, before.vy, 'origin handle touch preserves v0y');
+  assertNear(moved.px, before.px, 'origin handle touch preserves particle x0');
+  const restoreStart = worldToPage({ x: origin.x, y: moved.py }, view, box);
+  const restoreEnd = worldToPage({ x: origin.x, y: initialY }, view, box);
+  const restoreTrace = await nativeDrag(run, 'touch', restoreStart, restoreEnd, 'file/touch/exact-particle-origin-y0-restore');
+  await waitPaint(run.page);
+  const restored = await frameOf(run.page, run.canvasId);
+  Object.assign(report.rows[run.rowKey].originHandleWitness, { restoreStart, restoreEnd, restoreTrace, afterRestore: restored });
+  assertNear(restored.py, initialY, 'origin handle touch restores exact startY');
+  assertNear(restored.vx, before.vx, 'origin restore preserves v0x');
+  assertNear(restored.vy, before.vy, 'origin restore preserves v0y');
+  assertNear(restored.t, 0, 'origin touch witness remains initial-state only');
+  return { initialY, movedY, restoredY: restored.py, vectorUnchanged: restored.vx === before.vx && restored.vy === before.vy };
+}
 async function runOne(browser, site, variant, kind, singlefile) {
   const run = await openRun(browser, site, variant, kind, singlefile);
   try {
@@ -415,6 +485,9 @@ async function runOne(browser, site, variant, kind, singlefile) {
     report.rows[run.rowKey].restoredArrow = restoredArrow;
     assert.ok(restoredArrow.pixels >= 4, 'particle layer restores actual painted v0 arrow');
 
+    if (variant === 'file' && kind === 'touch') {
+      report.rows[run.rowKey].originHandleWitnessResult = await verifyOriginTouchHandle(run);
+    }
     const edit = await editViaVector(run, kind);
     report.rows[run.rowKey].vectorEdit = edit;
     const restrictions = await checkNonzeroLocks(run, kind);
@@ -469,25 +542,37 @@ async function main() {
   const browser = await launchBrowser();
   try {
     const results = {};
-    for (const variant of ['web', 'file']) {
-      for (const kind of ['mouse', 'touch']) {
-        results[variant + '-' + kind] = await runOne(browser, site, variant, kind, file);
-      }
+    const routes = onlyFileTouch ? [['file', 'touch']] :
+      ['web', 'file'].flatMap(variant => ['mouse', 'touch'].map(kind => [variant, kind]));
+    for (const [variant, kind] of routes) {
+      results[variant + '-' + kind] = await runOne(browser, site, variant, kind, file);
     }
     const fields = ['t', 'px', 'py', 'vx', 'vy', 'Ex', 'Ey', 'eMag', 'phi', 'ek', 'totalEnergy'];
-    for (const key of fields) {
-      assertNear(results['web-mouse'].final[key], results['web-touch'].final[key], 'web mouse/touch final parity.' + key, 1e-8);
-      assertNear(results['file-mouse'].final[key], results['file-touch'].final[key], 'file mouse/touch final parity.' + key, 1e-8);
-      assertNear(results['web-mouse'].final[key], results['file-mouse'].final[key], 'web/file final parity.' + key, 1e-8);
+    if (onlyFileTouch) {
+      report.parity = {
+        tested: ['file-touch'],
+        reusedFromRun: 48054326603,
+        reusedArtifact: 16164452024,
+        reusedRoutesNotReplayed: ['web-mouse', 'web-touch', 'file-mouse'],
+        finalPhysicalFields: fields,
+        directInputs: ['v0x', 'v0y'],
+        allReturnToT0OnReset: true
+      };
+    } else {
+      for (const key of fields) {
+        assertNear(results['web-mouse'].final[key], results['web-touch'].final[key], 'web mouse/touch final parity.' + key, 1e-8);
+        assertNear(results['file-mouse'].final[key], results['file-touch'].final[key], 'file mouse/touch final parity.' + key, 1e-8);
+        assertNear(results['web-mouse'].final[key], results['file-mouse'].final[key], 'web/file final parity.' + key, 1e-8);
+      }
+      report.parity = {
+        tested: ['web-mouse', 'web-touch', 'file-mouse', 'file-touch'],
+        sharedPreset: preset,
+        mode: 'uniform-three-point',
+        finalPhysicalFields: fields,
+        directInputs: ['v0x', 'v0y'],
+        allReturnToT0OnReset: true
+      };
     }
-    report.parity = {
-      tested: ['web-mouse', 'web-touch', 'file-mouse', 'file-touch'],
-      sharedPreset: preset,
-      mode: 'uniform-three-point',
-      finalPhysicalFields: fields,
-      directInputs: ['v0x', 'v0y'],
-      allReturnToT0OnReset: true
-    };
     report.status = 'PASS';
     assertNoLeaks();
   } catch (error) {

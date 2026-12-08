@@ -244,6 +244,8 @@ export interface ControlHandle {
   handleKind: 'point' | 'vector' | 'angle' | 'radius';
   /** Optional actual world-space object segment, in addition to its anchor. */
   hitSegment?: { from: { x: number; y: number }; to: { x: number; y: number } };
+  /** For overlapping sibling anchors only, select the nearest CSS-pixel anchor instead of array order. */
+  nearestAnchorGroup?: string;
   /** Hidden physical layer must not leave an invisible interaction target. */
   requiredLayer?: string;
   /** A compact idle marker can rely on an existing diagram label; hover still reveals the value. */

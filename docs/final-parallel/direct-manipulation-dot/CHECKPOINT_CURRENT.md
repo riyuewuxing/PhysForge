@@ -66,3 +66,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R145 authoritative checkpoint
 
 [Actual R143/R144 results](RECEIPT_R145_B4_E01_UHD.md): 42/42 represented, 111 Web, 106 file and both (41.4%), C01 1/42 complete, six scope holds. B4 both classroom collisions now scoped both hosts; all E01 UHD web+file additional views passed without changing representative counts. Other gates remain open.
+
+## R154 authoritative checkpoint
+
+[Exact W02/O01 proof and E01 product fix](RECEIPT_R154_W02_O01_E01_TOUCH.md): 115 scoped Web, 112 scoped file and both (43.75%), 42/42 representative, 1/42 complete, six holds. W02 four initial-control records and two O01 wedge offline proofs verified. E01 nearby touch sibling collision root fix and focused native test pending; B2 camera complete within scope, not full model.

@@ -325,7 +325,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
     const initialX=params.mode==='uniform-three-point'?-1.2:-2.2;
     handles.push({
       id:'initial-particle-y',label:`y₀=${params.startY.toFixed(1)} m`,position:{x:initialX,y:params.startY},
-      handleKind:'point',color:'#4ade80',requiredLayer:'particle',showWhenIdle:false,
+      handleKind:'point',color:'#4ade80',requiredLayer:'particle',showWhenIdle:false,nearestAnchorGroup:'initial-particle',
       onDrag:wp=>({startY:snapParam(wp.y,-1.6,1.6,.1,1)})
     });
     const arrowLength=Math.hypot(params.v0x,params.v0y)*INITIAL_VELOCITY_ARROW_SECONDS;
@@ -337,7 +337,7 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
       const position={x:origin.x+params.v0x*INITIAL_VELOCITY_ARROW_SECONDS,y:origin.y+params.v0y*INITIAL_VELOCITY_ARROW_SECONDS};
       handles.push({
         id:'initial-velocity',label:`v₀=(${params.v0x.toFixed(1)}, ${params.v0y.toFixed(1)}) m/s · 0.18 s scale`,
-        position,origin,hitSegment:{from:origin,to:position},handleKind:'vector',color:'#4ade80',
+        position,origin,hitSegment:{from:origin,to:position},handleKind:'vector',color:'#4ade80',nearestAnchorGroup:'initial-particle',
         requiredLayer:'particle',showWhenIdle:false,
         onDrag:wp=>({
           v0x:snapParam((wp.x-origin.x)/INITIAL_VELOCITY_ARROW_SECONDS,-4,5,.2,1),

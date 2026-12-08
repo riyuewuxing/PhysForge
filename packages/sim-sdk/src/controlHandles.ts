@@ -15,15 +15,26 @@ export function visibleControlHandles(handles: readonly ControlHandle[], layers:
   return handles.filter(h=>!h.requiredLayer||layers.has(h.requiredLayer));
 }
 
-/** Preserve legacy point-first order; only opt-in physical segments add a new hit area. */
+/** Anchors still beat segments. Legacy anchor order is unchanged unless adjacent siblings opt in. */
 export function pickControlHandle(handles: readonly ControlHandle[], viewport: Viewport, point: Point,
   layers: ReadonlySet<string>, radius: (handle: ControlHandle)=>number): ControlHandle|undefined {
   const visible=visibleControlHandles(handles,layers);
-  const anchor=visible.find(h=>{
+  const anchorDistance=(h:ControlHandle)=>{
     const a=worldToScreen(h.position.x,h.position.y,viewport);
-    return Math.hypot(point.x-a.x,point.y-a.y)<=radius(h);
-  });
-  if(anchor)return anchor;
+    return Math.hypot(point.x-a.x,point.y-a.y);
+  };
+  const anchor=visible.find(h=>anchorDistance(h)<=radius(h));
+  if(anchor){
+    if(!anchor.nearestAnchorGroup)return anchor;
+    let closest=anchor,bestDistance=anchorDistance(anchor);
+    for(const h of visible){
+      if(h===anchor||h.nearestAnchorGroup!==anchor.nearestAnchorGroup)continue;
+      const d=anchorDistance(h);
+      // Stable array order only breaks exact ties; unrelated handles keep legacy priority.
+      if(d<=radius(h)&&d<bestDistance){closest=h;bestDistance=d;}
+    }
+    return closest;
+  }
   let nearest: ControlHandle|undefined, best=Infinity;
   for(const h of visible){
     if(!h.hitSegment)continue;
