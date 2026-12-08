@@ -1,4 +1,4 @@
-name: PhysForge Dot B4 classroom collision control delta (R138)
+name: PhysForge Dot B4 offline classroom collision direct input (R143)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -81,7 +81,7 @@ jobs:
       - name: Exact public web and file for two named B4 classroom collision stocks
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-b4-stock-delta.mjs both collision
+          node scripts/audit-dot-direct-b4-stock-delta.mjs offline collision
       - uses: actions/upload-artifact@v4
         if: always()
         with:

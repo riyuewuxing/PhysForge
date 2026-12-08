@@ -43,7 +43,7 @@ const report = {
       'The native simulation clock is used at 0.25x. Each paused sample records the actual timestamp and follow-up drift.',
       'file:// means disconnected standalone export; it is not physical-device/touch acceptance.'
     ],
-    standaloneViewportNote: 'At R136 the offline SingleFileApp exposes b4Rendered but not b4Viewport. Collision input geometry is derived only from actual canvas CSS dimensions plus the exact source-authored B4 collision camera (scale .58, offsetRatioX .05, offsetRatioY 0); the standalone host does not expose a live viewport dataset. No shared product telemetry is changed.',
+    standaloneViewportNote: 'R143 uses required live B4 collision canvas viewport from the renderer on both hosts; no guessed fallback transform.',
     acceptanceLimit: 'Scoped model-input and physics receipt only. Full B4 acceptance, all A–G gates, hardware and strict ledger remain NOT_RUN.'
   },
   retainedEvidence: [
@@ -77,19 +77,9 @@ async function readState(page, host) {
   return page.getByTestId(id).evaluate((el, hostName) => {
     const rect = el.getBoundingClientRect();
     const frame = JSON.parse(el.dataset.b4Rendered || 'null');
-    let viewport = JSON.parse(el.dataset.b4Viewport || 'null');
-    let viewportSource = viewport ? 'canvas.dataset.b4Viewport' : null;
-    if (!viewport && hostName === 'offline' && frame?.scenario === 'elastic-collision') {
-      // SingleFileApp updates its private viewportRef from stageBox dimensions;
-      // the public CSS canvas size is the actual width/height used there.
-      // The named collision preset has the source-authored B4 defaultView:
-      // scale .58, offsetRatioX .05, offsetRatioY 0. Resolve these exact
-      // constants using the shared SDK's documented ratio convention.
-      const width = Math.max(1, Math.floor(el.clientWidth || rect.width));
-      const height = Math.max(1, Math.floor(el.clientHeight || rect.height));
-      viewport = { width, height, scale: 0.58, offsetX: width * 0.05, offsetY: 0 };
-      viewportSource = 'R136 source-derived collision camera: CSS canvas dimensions + B4 defaultView scale=.58, offsetRatioX=.05, offsetRatioY=0; no live standalone viewport telemetry';
-    }
+    const viewport = JSON.parse(el.dataset.b4Viewport || 'null');
+    const viewportSource = viewport ? 'canvas.dataset.b4Viewport' : null;
+
     return {
       frame, viewport, viewportSource,
       rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
