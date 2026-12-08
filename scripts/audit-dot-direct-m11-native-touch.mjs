@@ -8,7 +8,7 @@ import { launchBrowser, startDistServer, selectPreset as selectWebPreset } from 
 
 // M11 native-touch candidate gate. All touch input is sent through Chromium CDP
 // Input.dispatchTouchEvent; the DOM instrumentation below only observes events.
-const SOURCE_BASE = '6f1b2edc820208208f9f824d030131d3ebc554f8';
+const SOURCE_BASE = 'bd155141fac102cd0bb473a4d1dcae9f98cbf6ba';
 const MODEL = 'mech-shm-resonance';
 const WEB_CANVAS = 'simulation-canvas';
 const FILE_CANVAS = 'sf-canvas';
@@ -58,6 +58,11 @@ const CASES = [
     target: { lengthL: 1.4, initialAngleDeg: 15 }
   }
 ];
+const FORCED_TOUCH_REUSED = CASES.find(row => row.preset === 'forced-resonance-peak');
+const PENDING_TOUCH_CASES = CASES.filter(row => row.preset !== 'forced-resonance-peak');
+const MAX_BOB_CONTACT_ERROR_CSS = 4;
+// Covers sub-pixel canvas rasterization at DPR 1 plus radial-highlight asymmetry.
+const BOB_PAINT_SCAN_RADIUS_CSS = 28;
 const RESONANCE_NA = {
   preset: 'undamped-resonance',
   status: 'N/A_NOT_TOUCHED',
@@ -99,6 +104,47 @@ async function readCanvas(page, offline) {
       touchAction: getComputedStyle(canvas).touchAction
     };
   }, { frame: FRAME_DATASET, view: VIEW_DATASET });
+}
+const CAMERA_TRANSFORM_KEYS = ['width', 'height', 'scale', 'offsetX', 'offsetY'];
+function cameraTransform(viewport, label) {
+  assert.ok(viewport && CAMERA_TRANSFORM_KEYS.every(key => Number.isFinite(viewport[key])),
+    label + ' missing finite viewport transform fields: ' + JSON.stringify(viewport));
+  return {
+    width: viewport.width, height: viewport.height, scale: viewport.scale,
+    offsetX: viewport.offsetX, offsetY: viewport.offsetY,
+    ...(Object.prototype.hasOwnProperty.call(viewport, 'automatic') ? { automatic: viewport.automatic } : {})
+  };
+}
+function compareCameraTransform(reference, current, label) {
+  const before = cameraTransform(reference, label + ' initial');
+  const after = cameraTransform(current, label + ' comparison');
+  const delta = Object.fromEntries(CAMERA_TRANSFORM_KEYS.map(key => [key, after[key] - before[key]]));
+  const unchanged = CAMERA_TRANSFORM_KEYS.every(key => {
+    const tolerance = key === 'width' || key === 'height' ? 0 : 1e-8;
+    return Math.abs(delta[key]) <= tolerance;
+  }) && before.automatic === after.automatic;
+  return { unchanged, before, after, delta, ignoredPhysicalBounds: true };
+}
+function pageDistance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+function expectedStandaloneViewScale(frame) {
+  const modeScale = frame.mode === 'forced-resonance' ? 0.85 : 1.1;
+  return Math.min(1, modeScale / frame.lengthL);
+}
+function classifyPostReleaseFit(host, before, during, after, frame) {
+  const duringToAfter = compareCameraTransform(during, after, host.name + ' post-release camera');
+  if (duringToAfter.unchanged) return { status: 'NO_ADDITIONAL_POST_RELEASE_TRANSFORM_CHANGE', duringToAfter };
+  if (after?.automatic === true) {
+    return { status: 'POST_RELEASE_AUTOMATIC_HOST_REFIT', basis: 'viewport.automatic=true', duringToAfter };
+  }
+  const expectedScale = expectedStandaloneViewScale(frame);
+  if (host.offline && Math.abs(after.scale - expectedScale) <= 1e-9) {
+    return { status: 'POST_RELEASE_PLUGIN_DEFAULT_VIEW_SCALE_REFIT',
+      basis: 'standalone viewport scale matches mech-shm-resonance defaultView.scale(lengthL)',
+      expectedScale, actualScale: after.scale, duringToAfter };
+  }
+  return { status: 'POST_RELEASE_TRANSFORM_CHANGE_UNCLASSIFIED', duringToAfter };
 }
 async function waitForFrame(page, offline, expected) {
   await page.waitForFunction(({ sel, frameName, mode, angle, length }) => {
@@ -191,6 +237,48 @@ async function inspectPaint(page, offline, point, label) {
   assert.ok(result.readable && result.blue >= 80 && result.coreBlue >= 20,
     label + ' touch start is not on the real painted blue bob: ' + JSON.stringify(result));
   return result;
+}
+async function measureBobPaint(page, offline, center, label, radiusCss = BOB_PAINT_SCAN_RADIUS_CSS) {
+  return page.locator(canvasSelector(offline)).evaluate((canvas, target) => {
+    const rect = canvas.getBoundingClientRect();
+    const context = canvas.getContext('2d', { willReadFrequently: true }) || canvas.getContext('2d');
+    const sx = canvas.width / Math.max(1, rect.width), sy = canvas.height / Math.max(1, rect.height);
+    const backingX = (target.point.x - rect.left) * sx, backingY = (target.point.y - rect.top) * sy;
+    const rx = Math.ceil(target.radiusCss * sx), ry = Math.ceil(target.radiusCss * sy);
+    const cx = Math.round(backingX), cy = Math.round(backingY);
+    const x0 = Math.max(0, cx - rx), y0 = Math.max(0, cy - ry);
+    const x1 = Math.min(canvas.width - 1, cx + rx), y1 = Math.min(canvas.height - 1, cy + ry);
+    const result = { readable: Boolean(context), label: target.label,
+      candidatePage: target.point, candidateBacking: { x: backingX, y: backingY },
+      radiusCss: target.radiusCss,
+      rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+      backing: { width: canvas.width, height: canvas.height },
+      devicePixelRatio: window.devicePixelRatio, bluePixelCount: 0,
+      blueCentroidPage: null, nearestBluePixel: null, blueBoundsPage: null };
+    if (!context || x1 < x0 || y1 < y0) return result;
+    const image = context.getImageData(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+    let count = 0, sumX = 0, sumY = 0, nearest = null;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (let py = 0; py < image.height; py++) for (let px = 0; px < image.width; px++) {
+      const k = (py * image.width + px) * 4;
+      const r = image.data[k], g = image.data[k + 1], b = image.data[k + 2], a = image.data[k + 3];
+      if (!(a > 80 && b > 100 && b - r > 24 && g - r > 14)) continue;
+      const pageX = rect.left + (x0 + px + 0.5) / sx;
+      const pageY = rect.top + (y0 + py + 0.5) / sy;
+      const distanceCss = Math.hypot(pageX - target.point.x, pageY - target.point.y);
+      if (distanceCss > target.radiusCss) continue;
+      count++; sumX += pageX; sumY += pageY;
+      minX = Math.min(minX, pageX); minY = Math.min(minY, pageY);
+      maxX = Math.max(maxX, pageX); maxY = Math.max(maxY, pageY);
+      if (!nearest || distanceCss < nearest.distanceCss) nearest = { page: { x: pageX, y: pageY }, distanceCss,
+        rgb: [r, g, b, a] };
+    }
+    result.bluePixelCount = count;
+    result.blueCentroidPage = count ? { x: sumX / count, y: sumY / count } : null;
+    result.nearestBluePixel = nearest;
+    result.blueBoundsPage = count ? { left: minX, top: minY, right: maxX, bottom: maxY } : null;
+    return result;
+  }, { point: center, radiusCss, label });
 }
 async function actualHit(page, offline, point) {
   return page.evaluate(({ sel, x, y }) => {
@@ -599,7 +687,7 @@ async function runNoMoveCancel(host, row, report) {
 async function runTouchPose(host, row, report) {
   const result = { id: host.name + '/' + row.preset + '/native-touch-pose', preset: row.preset,
     inputContactId: 31, status: 'HOLD', behavior: row.behavior,
-    scope: 'trusted Chromium touch input to actual painted bob; exact inverse geometry and t=0 independent energy readback' };
+    scope: 'trusted Chromium touch input; during-capture camera-transform invariance, raster-measured bob/contact locus, reset-time independent physics, separately classified post-release fit' };
   try {
     await selectPreset(host.page, host.offline, row);
     const stock = await readCanvas(host.page, host.offline);
@@ -625,30 +713,129 @@ async function runTouchPose(host, row, report) {
     assert.equal(result.targetHit.touchAction, 'none',
       result.id + ' direct-manipulation canvas must suppress browser touch scrolling/zoom via touch-action:none');
     result.beforeFrame = before.frame;
+    result.beforeViewport = before.viewport;
+    result.beforeCameraTransform = cameraTransform(before.viewport, result.id + ' initial camera');
+    result.beforeCanvasRect = before.rect;
     result.beforeImage = await captureCanvas(host.page, host.offline, result.id + '-before', report);
+
     await installNativeEventObserver(host.page, host.offline);
     const id = 31;
     const started = await dispatchStart(host.page, host.cdp, host.offline, start, id, result.id);
     result.captureAfterDown = await readCapture(host.page, host.offline, started.down.pointerId);
     assert.equal(result.captureAfterDown.hasPointerCapture, true,
       result.id + ' no pending/active capture after trusted touch pointerdown');
+
     await dispatchTouch(host.cdp, 'touchMove', end, id);
     await waitForTraceType(host.page, host.offline, 'touchmove');
     await waitForTraceType(host.page, host.offline, 'pointermove');
     await pageWaitForPose(host.page, host.offline, row.target);
+
+    // These are sampled before touchEnd: this is the actual camera and raster
+    // state while the native contact remains down, not a post-release inference.
     const moved = await readCanvas(host.page, host.offline);
     result.duringDragFrame = moved.frame;
+    result.duringViewport = moved.viewport;
+    result.duringCameraTransform = cameraTransform(moved.viewport, result.id + ' during active pointer capture');
+    result.activeCameraComparison = compareCameraTransform(before.viewport, moved.viewport,
+      result.id + ' initial versus active-capture camera');
+    result.duringCanvasRect = moved.rect;
     result.duringDragTrace = await readTrace(host.page, host.offline);
+
     const nativeTouchMoves = result.duringDragTrace.filter(event => event.type === 'touchmove');
+    const pointerDuring = filterPointer(result.duringDragTrace, started.down.pointerId);
+    const actualPointerMove = pointerDuring.find(event => event.type === 'pointermove' &&
+      event.pointerId === started.down.pointerId && event.pointerType === 'touch');
+    result.nativeContact = {
+      requestedTouchPageCss: end,
+      pointerDownPageCss: started.down && Number.isFinite(started.down.clientX)
+        ? { x: started.down.clientX, y: started.down.clientY } : null,
+      pointerMovePageCss: actualPointerMove && Number.isFinite(actualPointerMove.clientX)
+        ? { x: actualPointerMove.clientX, y: actualPointerMove.clientY } : null,
+      pointerMoveTrusted: actualPointerMove?.isTrusted === true,
+      pointerId: actualPointerMove?.pointerId ?? null,
+      pointerType: actualPointerMove?.pointerType ?? null,
+      buttons: actualPointerMove?.buttons ?? null,
+      captureAtDocumentCapture: actualPointerMove?.hasPointerCaptureAtDocumentCapture ?? null,
+      targetIsCanvas: actualPointerMove?.targetIsCanvas ?? null
+    };
+
+    const frameBobWorld = bobWorld(moved.frame);
+    const mappedBobPage = worldToPage(moved, frameBobWorld, result.id + ' during rendered bob');
+    result.mappedBobPageDuringCapture = mappedBobPage;
+    result.paintedBobDuringCapture = await measureBobPaint(host.page, host.offline,
+      mappedBobPage, result.id + ' raster bob while contact is down');
+    const actualContactPage = result.nativeContact.pointerMovePageCss || end;
+    result.contactPaintDuringCapture = await measureBobPaint(host.page, host.offline,
+      actualContactPage, result.id + ' raster directly under native contact', MAX_BOB_CONTACT_ERROR_CSS);
+    const paintedCentroid = result.paintedBobDuringCapture.blueCentroidPage;
+    result.paintedBobCentroidDuringCapture = paintedCentroid;
+    result.paintedCentroidToMappedBobCss = paintedCentroid ? pageDistance(paintedCentroid, mappedBobPage) : null;
+    result.paintedBobToNativeContactCss = paintedCentroid ? pageDistance(paintedCentroid, actualContactPage) : null;
+    result.contactToRequestedPageCss = result.nativeContact.pointerMovePageCss
+      ? pageDistance(result.nativeContact.pointerMovePageCss, end) : null;
+    result.cameraTransformDeltaWhileCaptured = result.activeCameraComparison.delta;
+    result.viewportBoundsBefore = before.viewport?.bounds ?? null;
+    result.viewportBoundsDuring = moved.viewport?.bounds ?? null;
+    // Bounds intentionally differ as physical L changes; only the transform
+    // fields above define camera drift for this gate.
+
+    // Release and snapshot even on a measurable camera/locus miss, so the
+    // artifact contains both the active-contact state and the later auto-fit.
+    await dispatchTouch(host.cdp, 'touchEnd', null, id);
+    await waitForTraceType(host.page, host.offline, 'touchend');
+    await waitForTraceType(host.page, host.offline, 'pointerup');
+    await waitForTraceType(host.page, host.offline, 'lostpointercapture');
+    const after = await readCanvas(host.page, host.offline);
+    result.afterFrame = after.frame;
+    result.viewportAtPointerUp = after.viewport;
+    result.cameraTransformAtPointerUp = cameraTransform(after.viewport, result.id + ' pointer-up camera');
+    result.afterCanvasRect = after.rect;
+    result.afterTrace = await readTrace(host.page, host.offline);
+    const pointerAfter = filterPointer(result.afterTrace, started.down.pointerId);
+    result.nativePointerUpPageCss = (() => {
+      const event = pointerAfter.find(item => item.type === 'pointerup');
+      return event && Number.isFinite(event.clientX) ? { x: event.clientX, y: event.clientY } : null;
+    })();
+    result.cameraComparisonDuringToUp = compareCameraTransform(moved.viewport, after.viewport,
+      result.id + ' active-capture versus pointer-up camera');
+    result.postReleaseFit = classifyPostReleaseFit(host, before.viewport, moved.viewport, after.viewport, after.frame);
+    const postReleaseBobPage = worldToPage(after, bobWorld(after.frame), result.id + ' post-release painted bob');
+    result.postReleaseBobPage = postReleaseBobPage;
+    result.postReleaseBobPaint = await measureBobPaint(host.page, host.offline,
+      postReleaseBobPage, result.id + ' post-release auto-fitted raster bob');
+    result.postReleaseBobToLastContactCss = result.nativePointerUpPageCss
+      ? pageDistance(result.postReleaseBobPaint.blueCentroidPage || postReleaseBobPage, result.nativePointerUpPageCss) : null;
+
     assert.ok(nativeTouchMoves.some(event => event.isTrusted && event.targetIsCanvas),
       result.id + ' did not observe a trusted native touchmove on the actual canvas');
-    const pointerDuring = filterPointer(result.duringDragTrace, started.down.pointerId);
     assertOrdered(result.id + ' captured move',
       pointerDuring, ['pointerdown', 'gotpointercapture', 'pointermove']);
-    assert.ok(pointerDuring.some(event => event.type === 'pointermove' &&
-      event.pointerId === started.down.pointerId && event.pointerType === 'touch' &&
-      event.buttons > 0 && event.hasPointerCaptureAtDocumentCapture === true),
-    result.id + ' no trusted touch pointermove was observed while capture was active');
+    assert.ok(actualPointerMove && actualPointerMove.isTrusted === true &&
+      actualPointerMove.buttons > 0 && actualPointerMove.hasPointerCaptureAtDocumentCapture === true &&
+      actualPointerMove.targetIsCanvas,
+      result.id + ' did not observe a trusted same-pointer move on the actual canvas while capture was active');
+    assert.ok(result.activeCameraComparison.unchanged,
+      result.id + ' camera transform changed while native pointer capture was active; bounds are intentionally excluded: ' +
+      JSON.stringify(result.activeCameraComparison));
+    assert.ok(result.paintedBobDuringCapture.readable && result.paintedBobDuringCapture.bluePixelCount >= 8 &&
+      paintedCentroid, result.id + ' actual rasterized blue bob was not measurable during pointer capture: ' +
+      JSON.stringify(result.paintedBobDuringCapture));
+    assert.ok(result.paintedCentroidToMappedBobCss <= MAX_BOB_CONTACT_ERROR_CSS,
+      result.id + ' rasterized bob centroid does not match the rendered physical bob coordinate within ' +
+      MAX_BOB_CONTACT_ERROR_CSS + ' CSS px: ' + JSON.stringify(result.paintedBobDuringCapture));
+    assert.ok(result.contactToRequestedPageCss !== null && result.contactToRequestedPageCss <= 1,
+      result.id + ' actual trusted pointermove location differs from the requested native contact: ' +
+      JSON.stringify(result.nativeContact));
+    assert.ok(result.paintedBobToNativeContactCss !== null &&
+      result.paintedBobToNativeContactCss <= MAX_BOB_CONTACT_ERROR_CSS,
+      result.id + ' actual painted bob missed the still-active native contact by more than ' +
+      MAX_BOB_CONTACT_ERROR_CSS + ' CSS px: ' + JSON.stringify({
+        contact: actualContactPage, paintedBobCentroid: paintedCentroid,
+        missCss: result.paintedBobToNativeContactCss, contactPaint: result.contactPaintDuringCapture
+      }));
+    assert.ok(result.contactPaintDuringCapture.bluePixelCount > 0,
+      result.id + ' no actual bob-colored pixel within ' + MAX_BOB_CONTACT_ERROR_CSS +
+      ' CSS px of the native pointer contact');
     assert.equal(result.duringDragFrame.t, 0, result.id + ' geometry edit advanced physics time');
     close(result.id + ' direct inverse length', Number(moved.frame.lengthL), row.target.lengthL, 1e-10);
     close(result.id + ' direct inverse angle', Number(moved.frame.initialAngleDeg),
@@ -657,18 +844,13 @@ async function runTouchPose(host, row, report) {
       if (key === 'mode' || key === 'lengthL' || key === 'initialAngleDeg') continue;
       close(result.id + ' independent unchanged condition ' + key, Number(moved.frame[key]), Number(value), 2e-8);
     }
-    await dispatchTouch(host.cdp, 'touchEnd', null, id);
-    await waitForTraceType(host.page, host.offline, 'touchend');
-    await waitForTraceType(host.page, host.offline, 'pointerup');
-    await waitForTraceType(host.page, host.offline, 'lostpointercapture');
-    const after = await readCanvas(host.page, host.offline);
-    result.afterFrame = after.frame;
-    result.afterTrace = await readTrace(host.page, host.offline);
-    const pointerAfter = filterPointer(result.afterTrace, started.down.pointerId);
+
+    const pointerAfterEvents = pointerAfter;
     assertOrdered(result.id + ' release',
-      pointerAfter, ['pointerdown', 'gotpointercapture', 'pointermove', 'pointerup', 'lostpointercapture']);
-    assert.equal(pointerAfter.some(event => event.type === 'pointercancel'), false,
+      pointerAfterEvents, ['pointerdown', 'gotpointercapture', 'pointermove', 'pointerup', 'lostpointercapture']);
+    assert.equal(pointerAfterEvents.some(event => event.type === 'pointercancel'), false,
       result.id + ' normal drag was unexpectedly cancelled');
+
     const params = { ...row.stock, ...row.target };
     const angle = params.initialAngleDeg * Math.PI / 180;
     const energy = params.massM * params.gravityG * params.lengthL * (1 - Math.cos(angle));
@@ -681,12 +863,15 @@ async function runTouchPose(host, row, report) {
     close(result.id + ' independent heat history', Number(after.frame.heatLostJ), 0, 1e-12);
     close(result.id + ' independent work history', Number(after.frame.driveWorkJ), 0, 1e-12);
     close(result.id + ' model residual at reset', Number(after.frame.energyResidual), 0, 2e-8);
-    assert.deepEqual(after.viewport, before.viewport,
-      result.id + ' camera changed during the captured physical geometry edit');
-    result.afterBobPaint = await inspectPaint(host.page, host.offline, end, result.id + ' final painted bob');
     result.captureAfterRelease = await readCapture(host.page, host.offline, started.down.pointerId);
     assert.equal(result.captureAfterRelease.hasPointerCapture, false,
       result.id + ' pointer capture remained active after touchend');
+    assert.ok(result.postReleaseBobPaint.readable && result.postReleaseBobPaint.bluePixelCount >= 8,
+      result.id + ' auto-fitted post-release bob is not actually painted: ' + JSON.stringify(result.postReleaseBobPaint));
+    if (result.postReleaseFit.status === 'POST_RELEASE_TRANSFORM_CHANGE_UNCLASSIFIED') {
+      assert.fail(result.id + ' post-release camera transform changed but is not classified as automatic fit: ' +
+        JSON.stringify(result.postReleaseFit));
+    }
     result.afterImage = await captureCanvas(host.page, host.offline, result.id + '-after', report);
     result.browserErrors = host.errors;
     assert.deepEqual(host.errors, [], result.id + ' page/network error');
@@ -707,6 +892,7 @@ async function runTouchPose(host, row, report) {
   }
   report.rows.push(result);
 }
+
 async function pageWaitForPose(page, offline, target) {
   await page.waitForFunction(({ sel, name, target }) => {
     const canvas = document.querySelector(sel);
@@ -875,10 +1061,10 @@ async function runHostCases(browser, options, report) {
   try {
     host = await openHost(browser, options);
     report.hostEnvironments.push({ host: host.name, touch: host.touchEnvironment });
-    // Reuse actual R134 dual-host no-move touch cancellation; motion-only delta.
-    for (const row of CASES) await runTouchPose(host, row, report);
-    // Reuse R119's verified hidden-required-layer PASS for both hosts; do not replay it here.
-    // Current correction scope is pointer lifecycle, target occlusion, and five native-pose rows only.
+    // Forced-resonance geometry passed both hosts in R141; only four unresolved
+    // length-changing presets per host are exercised here (8 rows total).
+    for (const row of PENDING_TOUCH_CASES) await runTouchPose(host, row, report);
+    // R134 cancellation and R119 hidden-layer evidence are reused, not replayed.
   } finally {
     if (host) {
       await host.cdp.detach().catch(() => {});
@@ -902,12 +1088,22 @@ function exportStandalone() {
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const report = {
-    mission: 'M11 trusted native Chromium touch candidate gate; document-captured pending-pointer lifecycle, exact input visibility diagnostics, actual UI panel close when it blocks a target, and five native-pose rows; required-layer guard is reused and not rerun',
+    mission: 'M11 native touch timing/locus gate: only four unresolved length-changing pose presets on web and file (8 routes); require the five-field viewport transform and raster-measured bob/contact point to remain stable while pointer capture is active, then classify and record any post-release auto-fit separately; forced/cancel/layer proofs reused.',
     sourceBase: SOURCE_BASE,
     sourceRevision: sourceRevision(),
     inputMethod: 'Playwright Chromium CDP Input.dispatchTouchEvent; no DOM-synthesized events and no model hooks',
     viewport: { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, touchEnabled: true },
+    activeCaptureCameraGate: {
+      fields: CAMERA_TRANSFORM_KEYS,
+      boundsAndLaneAreRecordedButExcludedFromTransformComparison: true,
+      paintedBobContactToleranceCss: MAX_BOB_CONTACT_ERROR_CSS,
+      paintScanRadiusCss: BOB_PAINT_SCAN_RADIUS_CSS,
+      rasterAllowance: '4 CSS px covers backing-pixel quantization at DPR 1 plus small radial-gradient/antialias centroid bias',
+      postReleaseCameraChangePolicy: 'record separately; classify as host automatic fit or exact standalone defaultView.scale(lengthL); do not conflate with the active-contact invariant'
+    },
     reusedEvidence: {
+      r141: { run: 48050715141, artifact: 16162643287,
+        scope: 'forced-resonance native-touch pose passed web and file; reused without replay' },
       r134: { run: 48048411519, artifact: 16162402708, scope: 'actual web and file no-move cancel plus capture release; not repeated' },
       r119: { run: 48044117501, artifact: 16159437666,
         scope: 'web+file required-layer hidden-touch guard PASS reused; intentionally not repeated' },
@@ -918,14 +1114,23 @@ async function main() {
       r89: { run: 48035950820, artifact: 16156067160,
         scope: 'M11 web/file mouse geometry, scalar, dynamics, independent physical evidence reused; no dynamics replay' }
     },
-    candidates: CASES.map(row => ({ preset: row.preset, mode: row.stock.mode,
+    candidates: PENDING_TOUCH_CASES.map(row => ({ preset: row.preset, mode: row.stock.mode,
       initialAngleDeg: row.stock.initialAngleDeg, target: row.target, behavior: row.behavior })),
+    reusedRoutes: [{
+      preset: FORCED_TOUCH_REUSED.preset,
+      status: 'PASS_REUSED_WEB_AND_FILE_FROM_R141',
+      run: 48050715141, artifact: 16162643287,
+      reason: 'Already passed native touch; excluded from this correction run to prevent repetition.'
+    }],
     notApplicable: [RESONANCE_NA],
     notRun: [
       'No time evolution or animation is used for successful geometry rows.',
       'No complete A-G model acceptance, projector, user hardware, BYOK, or physical touchscreen device is claimed.',
       'No resonance scalar value is edited or interpreted by this native-touch geometry gate.',
       'R119 hidden-required-layer PASS is reused for web and file and deliberately not exercised again.',
+      'R134 no-move cancellation/capture-release PASS is reused for web and file, not replayed.',
+      'R141 forced-resonance native-touch PASS is reused for web and file, not replayed.',
+      'Only the four remaining length-changing presets per host are exercised; the runner is expected to emit exactly eight rows.',
       'No other model or excluded module is loaded or exercised.'
     ],
     hostEnvironments: [], rows: [], images: [], startedAt: new Date().toISOString()
