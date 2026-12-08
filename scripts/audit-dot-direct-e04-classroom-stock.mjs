@@ -57,6 +57,7 @@ const report = {
   crossHostComparisons: [],
   priorRunEvidence: { runId: 48035950932, artifactId: 16156581543, artifactZipSha256: '064abe4278ad7e5e62b6a2f20e045196bc8acdf2aac1a00d914f8ac5a8156f7f' },
   priorNumericDiagnosticEvidence: { runId: 48038400610, artifactId: 16158175597, artifactZipSha256: '774f68ec3bc08ee001071836231cff42e257ea7fcc995d77c4d091080d5ba2ab', purpose: 'R97 actual rendered samples used to correct this audit oracle and integration endpoint; no product engine changes.' },
+  priorQuadratureDiagnosticEvidence: { runId: 48039472395, artifactId: 16157063194, purpose: 'R99 actual traces: battery passed on both hosts; capacitor pointwise current/velocity/KVL passed, but sampled Joule quadrature exceeded the unchanged 0.06 J limit with sparse early samples.' },
   diagnosticContract: 'Each attempted host/preset emits a row before assertions. On HOLD, preserve actual wall-clock and simulation timestamps, native input readbacks, expected/actual sampled states, independent integrals, and first failed expected-vs-actual gate. No oracle or tolerance is relaxed.',
   samplingContract: 'Transient physics samples are only distinct actual simulation states read from the rendered canvas dataset on each requestAnimationFrame callback, plus the actual pre-play and paused terminal readbacks. No synthetic/interpolated points are used. For the 0.1394 s capacitor time constant, the existing Joule quadrature gate needs actual state gaps no larger than 20 ms (50 Hz); slower sampling must HOLD or use a separate real native step capture, never synthetic points. A capacitor-only filter is available for scoped replay.',
   limitations: [
@@ -565,7 +566,7 @@ function validateSeries(row, p, samples, final) {
     Number.isFinite(maxSampleGapSeconds) && maxSampleGapSeconds <= 0.020001,
     {maxSampleGapSecondsAtMost:0.020001},
     {maxSampleGapSeconds,sampleCount:samples.length},
-    row.preset+' actual render samples must not skip more than one 30 Hz frame');
+    row.preset+' actual render samples must not skip more than one 20 ms interval');
   failGate('rendered current vs independent transient',
     samples.length>=12&&maxCurrentErr<=currentTolerance,
     {sampleCountAtLeast:12,absoluteErrorAtMostA:currentTolerance},
