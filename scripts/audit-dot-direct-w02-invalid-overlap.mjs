@@ -116,6 +116,10 @@ function invalidWitness(s,label){
   sourceExpectedRefusalText:'缝宽 20 格 > 中心距 14 格 · 未启动求解',
   fieldTime:r.fieldTime,stepsRun:r.stepsRun,screenAverageSamples:r.screenAverageSamples,apertures:[]};
 }
+function unchangedInputs(before,after,label){
+ for(const key of ['mode','wavelengthCells','waveSpeed','amplitude','slitWidthCells','refractiveIndexN'])
+  assert.equal(after[key],before[key],label+' leaves unrelated input '+key+' unchanged');
+}
 function validWitness(s,sep,label){
  const r=s.rendered,g=r?.geometry;assert.ok(r&&g,label+' actual rendered model state exists');
  assert.equal(r.mode,'double-slit');assert.equal(r.geometryValid,1);assert.equal(g.valid,true);
@@ -224,12 +228,14 @@ async function runHost(browser,host,origin,exported){
   row.recoveryInput={key:'slitSepCells',from:14,to:Number(await sepControl.inputValue()),steps:4,step:2,
    trustedEventTrace:inputEvents};
   const valid22=await read(page,file);row.valid22=validWitness(valid22,22,'minimum valid recovery '+row.host);
+  unchangedInputs(initial.rendered,valid22.rendered,'slider recovery '+row.host);
   row.valid22.image=await image(page,file,'w02-valid22-'+(file?'file':'web'));
   row.valid22.pageImage=await image(page,file,'w02-valid22-'+(file?'file':'web'),true);
   assert.notEqual(row.invalid.image.sha256,row.valid22.image.sha256,'invalid diagnostic visually changes to two apertures');
   await assertPaused(page,file,row,'slider recovery');
   const valid24=await dragValidHandle(page,file,valid22,row);
   row.valid24=validWitness(valid24,24,'post-recovery native handle '+row.host);
+  unchangedInputs(initial.rendered,valid24.rendered,'native-handle recovery '+row.host);
   row.valid24.image=await image(page,file,'w02-valid24-'+(file?'file':'web'));
   row.valid24.pageImage=await image(page,file,'w02-valid24-'+(file?'file':'web'),true);
   assert.notEqual(row.valid22.image.sha256,row.valid24.image.sha256,'direct handle changes the painted separation');
