@@ -1,0 +1,3 @@
+# R155 B2 nine distinct UHD presentation rows per host
+
+R99's compact, layer and prediction scope and R150 actual camera reset remain reused. Candidate `01aea7abcd84d221dbee762c9683fbc19b6fc93b` verifies all nine B2 exact stock presets at true CSS 3840×2160 DPR1, both real native browser fullscreen via trusted activation and actual disconnected standard big-screen mode. It measures actual canvas/backing/title and relevant controls, exact rendered t=0 circuit and active inputs/preset unchanged, original PNG and file fixture SHA, no external or page errors. No repeat of existing compact, POE, camera, or numerical physics. No physical projector/4K device, no new acceptance credit before exact proof. Shared SDK guard pins the accepted source known on R154, not removed.
