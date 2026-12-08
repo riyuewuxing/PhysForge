@@ -198,7 +198,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
   getControlHandles:(s,p,v)=>{
     if(!isDirectInitialEddyState(s))return [];
     if(p.mode==='betatron-vortex'){
-      if(![p.cylinderRadiusR,p.particleInitRadius].every(Number.isFinite))return [];
+      if(![s.px,s.py,p.cylinderRadiusR,p.particleInitRadius].every(Number.isFinite))return [];
       const R=rFor(p);
       return [
         {id:'cyl-radius',label:'R='+p.cylinderRadiusR.toFixed(1)+' m',position:{x:0,y:R},handleKind:'radius' as const,
@@ -209,7 +209,7 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
             return value===undefined?{}:{cylinderRadiusR:value};
           }},
         {id:'particle-initial-radius',label:'r₀='+p.particleInitRadius.toFixed(1)+' m',
-          position:{x:p.particleInitRadius,y:0},handleKind:'radius' as const,color:'#4ade80',
+          position:{x:s.px,y:s.py},handleKind:'radius' as const,color:'#4ade80',
           showWhenIdle:false,requiredLayer:'particle',
           onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
@@ -218,8 +218,8 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
           }}
       ];
     }
-    if(p.mode==='eddy-damping-compare'&&[p.pendulumLengthL,p.initialAngleDeg].every(Number.isFinite)){
-      const L=lFor(p),theta=p.initialAngleDeg*Math.PI/180,pivot=eddyPivot(-1,L,v),
+    if(p.mode==='eddy-damping-compare'&&[p.pendulumLengthL,s.solidTheta,s.slottedTheta].every(Number.isFinite)){
+      const L=lFor(p),theta=s.solidTheta,pivot=eddyPivot(-1,L,v),
         end=eddyDisplayBob(-1,theta,L,v),mid={x:(pivot.x+end.x)/2,y:(pivot.y+end.y)/2},
         ray={x:mid.x/L,y:mid.y/L},rayNorm2=ray.x*ray.x+ray.y*ray.y;
       return [
