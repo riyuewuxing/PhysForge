@@ -268,7 +268,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [spatialPickArmed,setSpatialPickArmed]=useState(false);
   const [spatialTarget,setSpatialTarget]=useState<Magnetic3dDirectTarget['anchorKind']|null>(null);
-  const [spatialAnchor,setSpatialAnchor]=useState<{x:number;y:number}|null>(null);
+  const [spatialAnchor,setSpatialAnchor]=useState<{x:number;y:number;vectors:readonly {l:number;t:number;r:number;b:number}[]}|null>(null);
   const spatialPickRef=useRef(false);
   const canPickRef=useRef(false);
   const mirrorSpatial=plugin.meta.id==='stse-tokamak-magnetic-mirror'&&params.mode==='magnetic-mirror';
@@ -511,7 +511,20 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       raycaster.setFromCamera(new THREE.Vector2(2*(event.clientX-rect.left)/rect.width-1,1-2*(event.clientY-rect.top)/rect.height),directRayCamera);
       const hit=raycaster.intersectObjects(geometry,false).find(x=>x.object.visible);
       if(!hit)return;
-      const anchor={x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height};
+      const vectors=[velocityArrow,magneticFieldArrow,lorentzForceArrow].flatMap(arrow=>{
+        if(!arrow.visible||!directRayCamera)return [];
+        // Project the actual rendered arrow world bounds, not an icon-size guess.
+        const box=new THREE.Box3().setFromObject(arrow,true);
+        if(box.isEmpty())return [];
+        const points:THREE.Vector3[]=[];
+        for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
+          points.push(new THREE.Vector3(x,y,z).project(directRayCamera));
+        }
+        if(points.some(p=>![p.x,p.y,p.z].every(Number.isFinite)))return [];
+        const xs=points.map(p=>(1+p.x)/2),ys=points.map(p=>(1-p.y)/2);
+        return [{l:Math.min(...xs),t:Math.min(...ys),r:Math.max(...xs),b:Math.max(...ys)}];
+      });
+      const anchor={x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height,vectors};
       if(isTokamak3d){
         const liveParams=(getFrameParams?.()??latestParamsRef.current) as TokamakMirrorParams;
         // Only the visible mesh of the educational magnetic-mirror particle.

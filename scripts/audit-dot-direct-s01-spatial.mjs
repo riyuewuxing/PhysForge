@@ -35,7 +35,7 @@ try{
  const selected=page.getByTestId('s01-spatial-selected');await selected.getByText('磁镜粒子初始条件',{exact:true}).waitFor();
  const field=page.getByTestId('s01-spatial-value-pitchAngleDeg');
  near(Number(await field.inputValue()),52);
- await page.waitForFunction(()=>document.querySelector('[data-testid="s01-spatial-overlay"]')?.dataset.overlap==='0');
+ await page.waitForFunction(()=>{const d=document.querySelector('[data-testid="s01-spatial-overlay"]')?.dataset;return d?.overlap==='0'&&Number(d.vectorObstacles)>=2;});
  await shot('mirror-mesh-selected.png');
  await field.fill('60');await field.locator('xpath=..').getByRole('button',{name:'应用'}).tap();
  await selected.waitFor({state:'hidden'});

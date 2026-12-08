@@ -2,7 +2,7 @@ import {useId,useLayoutEffect,useRef} from 'react';
 import type {NumberParamSpec, ParamRecord} from '@physforge/sim-sdk';
 
 type Props = {
-  enabled: boolean; armed: boolean; label?:string; testIdPrefix?:string; pickHelp?:string; anchor?:{x:number;y:number}|null;
+  enabled: boolean; armed: boolean; label?:string; testIdPrefix?:string; pickHelp?:string; anchor?:{x:number;y:number;vectors:readonly {l:number;t:number;r:number;b:number}[]}|null;
   fields: readonly NumberParamSpec[]; params: ParamRecord;
   onArm: () => void; onDismiss: () => void;
   onCommit: (key:string,value:number,label:string)=>void;
@@ -27,7 +27,13 @@ export function DirectSpatialInputs({enabled,armed,label,fields,params,onArm,onD
     .filter(r=>r.width>0&&r.height>0&&r.right>v.left&&r.left<v.right&&r.bottom>v.top&&r.top<v.bottom)
     .map(r=>({l:r.left-v.left,t:r.top-v.top,r:r.right-v.left,b:r.bottom-v.top}));
    const x=anchor?anchor.x*v.width:v.width*.52,y=anchor?anchor.y*v.height:gap;
-   if(anchor)avail.push({l:x-18,r:x+18,t:y-18,b:y+18});
+   if(anchor){
+    avail.push({l:x-18,r:x+18,t:y-18,b:y+18});
+    for(const b of anchor.vectors){
+      avail.push({l:b.l*v.width-12,t:b.t*v.height-12,r:b.r*v.width+12,b:b.b*v.height+12});
+    }
+   }
+   panel.dataset.vectorObstacles=String(anchor?.vectors.length??0);
    const candidates=anchor
     ? [[x+28,y-h*.36],[x-w-28,y-h*.36],[x+26,y+24],[x-w-26,y+24],[x-w/2,y-h-24]]
     : [[x-w/2,y],[v.width*.34-w/2,y],[v.width*.70-w/2,y]];
