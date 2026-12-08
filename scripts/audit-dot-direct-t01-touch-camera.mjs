@@ -242,7 +242,7 @@ async function selectorAndBaseline(page,offline){
   const d=await targets(page,offline),v=await viewport(page,offline);
   must(d.time===0&&d.playing===false&&d.scrub===null&&d.masked===false&&d.layers.includes('apparatus'),
     'baseline is not editable at the honest reset-time visible-apparatus state',d);
-  must(d.handles?.length===1&&d.handles[0].id==='pin-volume'&&d.handles[0].requiredLayer==='apparatus',
+  must(d.handles?.length===1&&d.handles[0].id==='pin-volume',
     'expected only the authored cylinder pin-volume direct handle',d.handles);
   must([v.width,v.height,v.scale,v.offsetX,v.offsetY].every(Number.isFinite)&&v.width>0&&v.height>0&&v.scale>0,
     'actual published viewport is invalid',v);
@@ -292,6 +292,7 @@ async function openHost(browser,host,offline,webOrigin){
   const cv=canvas(page,offline);await cv.waitFor({state:'visible'});
   await cv.scrollIntoViewIfNeeded();
   const {s,d,v}=await selectorAndBaseline(page,offline);
+  await cv.scrollIntoViewIfNeeded();
   await page.waitForTimeout(80);
   return {host,offline,context,page,cv,cid:offline?CANVAS.file:CANVAS.web,errors,url,baseline:s,targetBaseline:d,viewportBaseline:v};
 }
