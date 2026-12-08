@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, type ControlHandle, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, isClosedVoltageStudy, isOpenDistanceStudy } from './layout.js';
 import { capacitorMillikanPresets } from './presets.js';
 import {
@@ -44,12 +44,18 @@ const paramSchema: readonly ParamFieldSpec<CapacitorMillikanParams>[] = [
   { key: 'dielectricEr', kind: 'number', label: '相对介电常数 εr', unit: '', min: 1, max: 6, step: 0.5, defaultValue: 1 },
   { key: 'refDielectricEr', kind: 'number', label: '断开前参考 εr0', unit: '', min: 1, max: 6, step: 0.5, defaultValue: 1 },
   { key: 'probeFracP', kind: 'number', label: '探针点 P 高度比', unit: '', min: 0.1, max: 0.9, step: 0.05, defaultValue: 0.4 },
+  { key: 'dropStartFrac', kind: 'number', label: '油滴初始高度比 h₀/d', unit: '', min: 0.1, max: 0.9, step: 0.05, defaultValue: 0.5 },
   { key: 'oilDropEnabled', kind: 'boolean', label: '开启密立根油滴', defaultValue: false },
   { key: 'dropChargeSteps', kind: 'number', label: '油滴多余电子数 n（q=−ne）', unit: '', min: 0, max: 5, step: 1, defaultValue: 2 },
   { key: 'dropMassScale', kind: 'number', label: '油滴质量比 m/m₀', unit: '', min: 0.5, max: 2.5, step: 0.1, defaultValue: 1 },
   { key: 'stokesDrag', kind: 'number', label: '线性阻尼率 β', unit: 's⁻¹', min: 0, max: 12, step: 1, defaultValue: 6 }
 ];
 
+
+function snapCapacitorParam(value:number,min:number,max:number,step:number,digits:number):number{
+  const bounded=Math.max(min,Math.min(max,value));
+  return Number((min+Math.round((bounded-min)/step)*step).toFixed(digits));
+}
 
 const liveFormulas: readonly LiveFormulaSpec[] = [{
   "id": "parallel-capacitance",
@@ -117,7 +123,7 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
   getParamFields:p=>{
     const keys=['switchMode','sourceVoltageU0','distanceMm','areaRatioS','dielectricEr','groundMode','probeFracP','oilDropEnabled',
       ...(p.switchMode==='open-const-q'?['refDistanceMm','refAreaRatioS','refDielectricEr']:[]),
-      ...(p.oilDropEnabled?['dropChargeSteps','dropMassScale','stokesDrag']:[])];
+      ...(p.oilDropEnabled?['dropStartFrac','dropChargeSteps','dropMassScale','stokesDrag']:[])];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key).map(f=>f.key==='sourceVoltageU0'?{...f,label:p.switchMode==='open-const-q'?'断开前参考电压 Uref':'恒压电源 U₀'}:f));
   },
   presets: capacitorMillikanPresets,
@@ -150,16 +156,50 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
     getOrigin:(s,p)=>{const g=capacitorGeometry(p);return {x:g.dropX,y:-g.halfD+2*g.halfD*s.dropYFrac};},
     getVelocity:s=>({x:0,y:s.dropVy*DISPLAY_LENGTH_PER_M})
   }],
-  getControlHandles:(_s,p)=>{
+  getControlHandles:(state,p)=>{
     const g=capacitorGeometry(p);
-    return [
-      {id:'top-plate-dist',label:'d='+p.distanceMm+'mm',position:{x:g.topRight-.2,y:g.halfD},handleKind:'point',color:'#38bdf8',
-        showWhenIdle:false,onDrag:wp=>({distanceMm:Math.round(Math.max(8,Math.min(40,Math.abs(wp.y)*2000/DISPLAY_LENGTH_PER_M)))})},
-      {id:'top-plate-area',label:'S/S₀='+p.areaRatioS.toFixed(2),position:{x:g.topLeft,y:g.halfD},handleKind:'point',color:'#38bdf8',
-        showWhenIdle:false,onDrag:wp=>({areaRatioS:Number(Math.max(.3,Math.min(1,(1.5-wp.x)/3)).toFixed(2))})},
-      {id:'probe-p',label:'P ('+(p.probeFracP*100).toFixed(0)+'%)',position:{x:g.probeX,y:-g.halfD+p.probeFracP*2*g.halfD},
-        handleKind:'point',showWhenIdle:false,color:'#f472b6',onDrag:wp=>({probeFracP:Number(Math.max(.1,Math.min(.9,(wp.y+g.halfD)/(2*g.halfD))).toFixed(2))})}
-    ];
+    const handles:ControlHandle[]=[];
+    const initial=state.t<=1e-12&&!state.terminal;
+    const canEditPlates=initial||!p.oilDropEnabled;
+    if(canEditPlates){
+      // This is the visible dimension line, not a free-floating plate proxy.
+      // In the static capacitor study the apparatus can be swept at any time;
+      // moving plates during a live drop would need a moving-boundary work model.
+      handles.push(
+        {id:'top-plate-dist',label:'d='+p.distanceMm+' mm',position:{x:-1.74,y:g.halfD},handleKind:'point',
+          hitSegment:{from:{x:-1.74,y:-g.halfD},to:{x:-1.74,y:g.halfD}},requiredLayer:'plates',
+          color:'#38bdf8',showWhenIdle:false,
+          onDrag:wp=>({distanceMm:snapCapacitorParam(Math.abs(wp.y)*2000/DISPLAY_LENGTH_PER_M,8,40,1,0)})},
+        {id:'top-plate-area',label:'S/S₀='+p.areaRatioS.toFixed(2),position:{x:g.topLeft,y:g.halfD},
+          handleKind:'point',requiredLayer:'plates',color:'#38bdf8',showWhenIdle:false,
+          onDrag:wp=>({areaRatioS:snapCapacitorParam((1.5-wp.x)/3,.3,1,.05,2)})}
+      );
+    }
+    if(initial&&p.oilDropEnabled){
+        const y=-g.halfD+2*g.halfD*(p.dropStartFrac??.5);
+        handles.push({id:'drop-initial-height',label:'h₀/d='+(p.dropStartFrac??.5).toFixed(2),
+          position:{x:g.dropX,y},handleKind:'point',requiredLayer:'oilDrop',color:'#f59e0b',showWhenIdle:false,
+          onDrag:wp=>({dropStartFrac:snapCapacitorParam((wp.y+g.halfD)/(2*g.halfD),.1,.9,.05,2)})});
+    }
+    if(p.groundMode!=='none'){
+      const top={x:g.topRight+.2,y:g.halfD+.17},bottom={x:1.7,y:-g.halfD-.17};
+      const current=p.groundMode==='top'?top:bottom;
+      const plate=p.groundMode==='top'?{x:g.topRight,y:g.halfD}:{x:1.5,y:-g.halfD};
+      handles.push({id:'ground-terminal',label:'接地端 · 拖至'+(p.groundMode==='top'?'下半区接下板':'上半区接上板'),
+        position:current,hitSegment:{from:plate,to:current},handleKind:'point',
+        requiredLayer:'plates',color:'#fbbf24',showWhenIdle:false,
+        // A discrete top/bottom topology switch: crossing the physical mid-plane
+        // changes the endpoint exactly once; no intermediate ground position exists.
+        onDrag:wp=>({groundMode:wp.y>=0?'top':'bottom'})
+      });
+    }
+    // P is an explicitly defined observation point. Moving it changes only
+    // φP/readout, not E, plate charge, the oil-drop force or its trajectory.
+    handles.push({id:'probe-p',label:'P ('+(p.probeFracP*100).toFixed(0)+'%)',
+      position:{x:g.probeX,y:-g.halfD+p.probeFracP*2*g.halfD},handleKind:'point',
+      requiredLayer:'oilDrop',showWhenIdle:false,color:'#f472b6',
+      onDrag:wp=>({probeFracP:snapCapacitorParam((wp.y+g.halfD)/(2*g.halfD),.1,.9,.05,2)})});
+    return handles;
   },
   sceneSerializer: {
     exportScene: (_s, params) => ({
