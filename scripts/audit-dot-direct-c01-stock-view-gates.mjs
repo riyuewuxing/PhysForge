@@ -113,8 +113,9 @@ async function assertViewBounds(page, label) {
   close(box.width * m.dpr, await canvas.evaluate(el => el.width), 2.1, label + ' backing width = CSS × DPR');
   close(box.height * m.dpr, await canvas.evaluate(el => el.height), 2.1, label + ' backing height = CSS × DPR');
   const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
-  assert.ok(box.left >= -1 && box.top >= -1 && box.right <= viewport.width + 1 && box.bottom <= viewport.height + 1,
-    label + ': canvas is outside browser viewport: ' + JSON.stringify({ box, viewport }));
+  const pageBox = { left: box.x, top: box.y, right: box.x + box.width, bottom: box.y + box.height };
+  assert.ok(pageBox.left >= -1 && pageBox.top >= -1 && pageBox.right <= viewport.width + 1 && pageBox.bottom <= viewport.height + 1,
+    label + ': canvas is outside browser viewport: ' + JSON.stringify({ pageBox, viewport }));
   return { label, viewport, canvas: box, logical: { width: m.width, height: m.height, dpr: m.dpr }, viewBounds: r };
 }
 async function appContext(preset, viewport = { width: 1440, height: 900 }, deviceScaleFactor = 1) {
