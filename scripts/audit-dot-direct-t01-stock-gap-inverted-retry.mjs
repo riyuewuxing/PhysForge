@@ -26,7 +26,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
 const MODEL = 'thermo-piston-gas-laws';
-const SOURCE_BASE = '10afc2147d8ad464d8784d9379d2b5798da69d3d';
+const SOURCE_BASE = '565ee02d801a75d956eb8e8a361400d12331f943';
 const R = 8.31446261815324;
 const P0 = 101325;
 const DEFAULT_PORT = 4173;
@@ -37,7 +37,7 @@ const PRESETS = {
     // recorded here, but only getParamFields for mercury mode are expected in
     // the active state/UI; `molesN` is derived from the horizontal reference.
     params: { mode:'mercury-tube-tilt', molesN:.25, targetTempK:300, heatingRateKPerS:40,
-      pistonAreaCm2:10, pistonMassKg:5, pinVolumeL:5, tubeTiltDeg:-60, mercuryCm:22, tubeLengthCm:62,
+      pistonAreaCm2:20, pistonMassKg:5, pinVolumeL:5, tubeTiltDeg:-60, mercuryCm:22, tubeLengthCm:62,
       tankVolumeL:10, pumpDeltaVL:2, pumpStrokesK:3, pumpDirection:'extract' },
     scalarEdit: { key:'targetTempK', value:320 },
     angleTargetDeg: -55
@@ -70,11 +70,11 @@ const report = {
   sourceBlobs: {
     'simulations/thermo-piston-gas-laws/plugin.ts':'cc32b81c767f690d2a953ab7113ce724f2932707',
     'simulations/thermo-piston-gas-laws/engine.ts':'d58f6c4fa4d2bad579d7a0ceec5f25a1b0ed6a2d',
-    'simulations/thermo-piston-gas-laws/presets.ts':'43564792f87971b6ac709befbdb94e422172751c',
+    'simulations/thermo-piston-gas-laws/presets.ts':'5ddd84c456f80da4a90e70c70d600f4d4a813756',
     'simulations/thermo-piston-gas-laws/sceneGeometry.ts':'69946eaea3413192550f77d7e55a1d47db477173'
   },
   model: MODEL,
-  scriptVersion: 2,
+  scriptVersion: 3,
   selectedUnverifiedPresets: Object.values(PRESETS).map(p => p.id),
   reusedPriorRun: {
     runId:48066058924, artifactId:16170860404,
