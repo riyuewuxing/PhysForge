@@ -227,7 +227,10 @@ async function advanceNeutral(run, initial, label) {
   assertNear(frame.px, initial.px + initial.vx * frame.t, label + ' independent neutral x(t)=x0+vx0t', 3e-5);
   assertNear(frame.py, initial.py + initial.vy * frame.t, label + ' independent neutral y(t)=y0+vy0t', 3e-5);
   const field = compareField(frame, label + ' Faraday-field oracle at true rendered position');
-  assert.ok(field.eVortexMag > 1e-8, label + ': nonzero induced field is present during neutral crossing');
+  // The actual authored neutral stock has beta=0. Only the edited phase
+  // has nonzero beta; preserve this independent negative control.
+  if(initial.bDotRate===0) assertNear(field.eVortexMag,0,label+' zero authored induction');
+  else assert.ok(field.eVortexMag > 1e-8,label+' nonzero edited induction around the neutral particle');
   const force = forcePerMassOracle(frame);
   for (const key of ['electricX', 'electricY', 'magneticX', 'magneticY', 'totalX', 'totalY']) {
     assertNear(force[key], 0, label + ' exact neutral force ' + key);
