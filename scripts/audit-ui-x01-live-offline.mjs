@@ -88,6 +88,9 @@ try{for(const c of cases){
    const gate=(ok,msg)=>{if(!ok)row.issues.push(mode+'/'+tag+':'+msg);};
    gate(l.filter(q=>q.role==='model').length>=20,'missing diagram ink');
    gate(l.filter(q=>/^x[0-6]=/.test(q.text)).length===7,'seven reading values not present');
+   if(host==='web'&&mode==='studio'&&c.width===390&&c.preset.includes('over')){
+    gate(l.some(q=>q.text.includes('理论 a₀=+0.5586 m/s²（F=0 未采点）'))&&l.some(q=>q.text.includes('OLS 外推 a=+0.6086 m/s²')),'wrapped intercept retains both exact quantities');
+   }
    for(let i=0;i<l.length;i++){
     const b=l[i].box,cv=state.canvas;
     if(b.left<cv.left-1||b.right>cv.right+1||b.top<cv.top-1||b.bottom>cv.bottom+1)state.defects.push('edge:'+ids[i]);
