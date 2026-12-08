@@ -8,7 +8,7 @@ permissions:
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PF_UI_PRODUCT: '593ea1adf7d6f6d91ea627188f114eb3eefdd952'
+  PF_UI_PRODUCT: '02c52b3bbd9e6b4758d4dae01e6620880e52532e'
 jobs:
   build:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -37,7 +37,8 @@ jobs:
           test "$(git rev-parse HEAD:simulations/builder-custom-ode-lab/plugin.ts)" = d37a46ed79fb2eb50d9018de46604e6e484f4cd3
           test "$(git rev-parse HEAD:apps/web/src/components/useReferenceFormulaFit.ts)" = 3c7486614d4746d8cdd069d9984a249912546c61
           git diff --name-only 061b08f7680aa34d6a9853779148bcc54f047f43 HEAD | tee /tmp/pf-stage-delta.txt
-          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-b5-handle-caption\.mjs$|\.github/workflows/v4-ui-reference-s02-t03-b5-caption\.yml$|apps/web/src/(components/SimulationStage\.tsx|stage/b5HandleCaption\.ts)$)' /tmp/pf-stage-delta.txt)"
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-(b5-handle-caption|x01-live-offline)\.mjs$|\.github/workflows/v4-ui-reference-s02-t03-b5-caption\.yml$|apps/web/src/(components/SimulationStage\.tsx|stage/b5HandleCaption\.ts)$)' /tmp/pf-stage-delta.txt)"
+          test "$(git rev-parse HEAD:apps/web/src/stage/b5HandleCaption.ts)" = 5eb4fca0b71a2c0d97d695afb9d6ab4dec7d1fd5
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8ef005be8106c0999015dc56c68493892bc2fd41
           test "$(git rev-parse HEAD:apps/web/src/stage/presentationCamera.ts)" = 5d54a77bb11cc2d9a15f4d016e3d9233e946aa2d
           test "$(git rev-parse HEAD:apps/web/src/components/ExcalidrawOverlay.tsx)" = 72401f058299d82e7416615238df401aea83e5a9
@@ -148,39 +149,23 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Preserve newly verified candidate dist
-        if: matrix.mode == 'typography'
-        run: mv apps/web/dist apps/web/dist-candidate
       - uses: actions/download-artifact@v4
         if: matrix.mode == 'typography'
         with:
-          name: ui-s02-t03-x01-dist
+          name: ui-s02-t03-b5-caption-typography-${{ matrix.shard }}
           repository: riyuewuxing/PhysForge
-          run-id: 48048788252
+          run-id: 48049927915
           github-token: ${{ github.token }}
-          path: apps/web/dist/
-      - name: Verify baseline and capture exact paired browser matrix
-        if: matrix.mode == 'typography'
-        env:
-          PF_UI_PHASE: baseline
-          PF_UI_PRODUCT: '5ea7402878f02e3d4071e346f060c2eaa97b7f4f'
-          PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-OlDSu7Ou.js'
-          PF_B5_SHARD: ${{ matrix.shard }}
-        run: |
-          test "$(find apps/web/dist -type f | wc -l)" -eq 648
-          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > /tmp/b5-baseline.SHA256SUMS
-          echo '2827a588db141bc406c8a97db3b942ead55065a9cf55eaf1e496248b53df98fb  /tmp/b5-baseline.SHA256SUMS' | sha256sum -c
-          node --check scripts/audit-ui-b5-handle-caption.mjs
-          node scripts/audit-ui-b5-handle-caption.mjs
-      - name: Restore candidate and assert no newly introduced label defects
+          path: artifacts/
+      - name: Verify frozen baseline report and every screenshot; require absolute clearance
         if: matrix.mode == 'typography'
         env:
           PF_UI_PHASE: candidate
           PF_B5_SHARD: ${{ matrix.shard }}
         run: |
-          rm -rf apps/web/dist
-          mv apps/web/dist-candidate apps/web/dist
-          (cd apps/web/dist; sha256sum -c ../../../artifacts/premerge/dist.SHA256SUMS)
+          node --check scripts/audit-ui-b5-handle-caption.mjs
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";import {createHash} from "node:crypto";const root="artifacts/ui-b5-handle-caption-baseline-"+process.env.PF_B5_SHARD;const r=JSON.parse(fs.readFileSync(root+"/report.json"));assert.equal(r.product,"5ea7402878f02e3d4071e346f060c2eaa97b7f4f");assert.equal(r.source,"aaeb240ae8ccc71d2f66804ebe2ee6e8db324d9e");assert.equal(r.rows.length,12);let n=0;for(const a of r.rows)for(const s of a.states){assert.equal(createHash("sha256").update(fs.readFileSync(root+"/"+s.screenshot.file)).digest("hex"),s.screenshot.sha256);n++;}assert.equal(n,48);'
+          rm -rf artifacts/ui-b5-handle-caption-candidate-${{ matrix.shard }}
           node scripts/audit-ui-b5-handle-caption.mjs
       - name: R19 shell and actual B3/W01 direct regression
         if: matrix.mode == 'regressions'
