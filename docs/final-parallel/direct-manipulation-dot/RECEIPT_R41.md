@@ -1,0 +1,5 @@
+# R41 real offline camera pilot
+
+[Run 48023486878](https://github.com/riyuewuxing/PhysForge/actions/runs/48023486878), exact candidate `4e11351b540bdf84cf8c37d8563ce6c304f10181`; [original archive 16151290720](https://github.com/riyuewuxing/PhysForge/actions/runs/48023486878/artifacts/16151290720), SHA-256 `709235c44bc8f4408c9266e355c8e3dc622c78d883739623f181c466ed1ddcf5`, CRC and two original image hashes verified. C01 standalone `solid-sphere-slip-to-roll`: real background pan Δ=(33,24) CSS px, exact native wheel-applied anchor conservation at zoom ×1.2712491503, real two-contact browser-native pinch ×1.6956521739, and independent double-click camera reset. Physical state/clock/inputs identical. Wider full model acceptance not implied; remaining isolation and gestures in qualification harness, plus real hardware NOT_RUN.
+
+R43 publishes exact actual view metadata only on the educational N03 half-life graph and existing N01/N02 classroom controls; verifies N03 only. Other modes are not audited by that script. No physical source handling, real device or release.

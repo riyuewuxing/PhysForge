@@ -182,7 +182,7 @@ const inductionScope=targetPlugin.paramSchema.some(f=>f.key==='rodMode')&&target
 const deviceScope=targetPlugin.paramSchema.some(f=>f.key==='device'&&f.kind==='select'&&f.options.some(o=>o.value==='hall-sensor')&&f.options.some(o=>o.value==='mass-spectrometer'));
 const mirrorScope=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='magnetic-mirror')&&f.options.some(o=>o.value==='tokamak'));
 const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
-const initialApparatusDrag=projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
+const initialApparatusDrag=quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
@@ -618,6 +618,8 @@ export const SingleFileApp: React.FC = () => {
         const origin={x:.45*view.width+view.offsetX,y:.5*view.height+view.offsetY};
         canvas.dataset.deviceFraming=JSON.stringify({width:view.width,height:view.height,ppm,bounds:{left:origin.x+b.minX*ppm,right:origin.x+b.maxX*ppm,top:origin.y-b.maxY*ppm,bottom:origin.y-b.minY*ppm}});
       }
+      if(nuclearSlice&&frame&&pm.mode==='half-life-mc')canvas.dataset.nuclearFraming=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+      if((quantumSlice||atomicSlice)&&frame)canvas.dataset[quantumSlice?'quantumDirectViewport':'atomicDirectViewport']=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       if(nuclearSlice&&frame)canvas.dataset.nuclearRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(atomicSlice&&frame)canvas.dataset.atomicRendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       if(mirrorScope&&frame)canvas.dataset.s01Rendered=JSON.stringify({...pm,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
