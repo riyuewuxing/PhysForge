@@ -1,5 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { defineSimulationPlugin, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { defineSimulationPlugin, type ParamFieldSpec, type TelemetryChannelSpec, type ControlHandle } from '@physforge/sim-sdk';
 import {waveExport,renderWaveDiagram,fitWaveViewport,waveBoundsFit,waveDiagramBounds} from './diagram.js';
 import {
   checkInvariants,
@@ -345,8 +345,9 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
         : (params.mode === 'standing'
           ? evaluateStandingWave(params.probeX, state.t, params).y
           : evaluateTransverseWave(params.probeX, state.t, params).y);
-    return [{
+    const handles:ControlHandle[]=[{
       id: 'wave-probe',
+      requiredLayer:'probeParticle',
       label: `探针 Px=${params.probeX.toFixed(1)}`,
       position: { x: params.probeX, y: probeY },
       handleKind: 'point',
@@ -356,6 +357,33 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
         ...(params.mode==='interference'||params.mode==='doppler'?{probeY:Number(Math.max(-2.5,Math.min(2.5,wp.y)).toFixed(1))}:{})
       })
     }];
+    const quant=(x:number,min:number,max:number,step:number)=>Number(Math.max(min,Math.min(max,min+Math.round((x-min)/step)*step)).toFixed(6));
+    // Initial-shape controls must not edit a moving material point or change phase.
+    // At t=0 the nearest crest and opposite trough have the exact quarter-wave positions.
+    if(state.t===0&&(params.mode==='standing'||(params.mode==='transverse'&&!params.causalFront))){
+      const standing=params.mode==='standing',sign=standing?-1:params.direction==='right'?1:-1,m=standing?2:1;
+      handles.push({
+        id:'wave-amplitude',label:'纵向拖动波峰 · A='+params.amplitude.toFixed(2)+' m',
+        position:{x:-sign*params.wavelength/4,y:m*params.amplitude},
+        handleKind:'point',requiredLayer:'waveform',showLabelWhenIdle:false,color:'#fbbf24',
+        onDrag:wp=>({amplitude:quant(wp.y/m,0,1.2,.05)})
+      },{
+        id:'wave-wavelength',label:'横向拖动波谷 · λ='+params.wavelength.toFixed(1)+' m',
+        position:{x:sign*params.wavelength/4,y:-m*params.amplitude},
+        handleKind:'point',requiredLayer:'waveform',showLabelWhenIdle:false,color:'#67e8f9',
+        onDrag:wp=>({wavelength:quant(4*sign*wp.x,.5,4,.1)})
+      });
+    }
+    // The model fixes the pair midpoint; dragging either source changes the
+    // actual separation, not an independent coordinate that the engine lacks.
+    if(params.mode==='interference')for(const sign of [-1,1]){
+      handles.push({id:sign<0?'wave-source-left':'wave-source-right',
+        label:'拖动波源 · 对称间距 d='+params.sourceSeparation.toFixed(1)+' m',
+        position:{x:sign*params.sourceSeparation/2,y:0},handleKind:'point',
+        showLabelWhenIdle:false,color:'#fbbf24',
+        onDrag:wp=>({sourceSeparation:quant(2*sign*wp.x,1,6,.2)})});
+    }
+    return handles;
   },
   referenceFrames: [
     {

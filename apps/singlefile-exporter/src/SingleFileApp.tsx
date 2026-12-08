@@ -166,6 +166,7 @@ const transformerSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==
 const lcSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='lc-undamped'));
 const magneticSlice=targetPlugin.paramSchema.some(f=>f.key==='geometryType'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-helix'));
 const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='doppler'));
+const directCanvasSlice=opticalSlice||waveSlice;
 const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
 const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
 const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
@@ -338,8 +339,8 @@ export const SingleFileApp: React.FC = () => {
 
   const stageBoxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const opticalDragRef=useRef<{pointerId:number;handle:ControlHandle}|null>(null);
-  const opticalHoverRef=useRef<string|null>(null);
+  const directDragRef=useRef<{pointerId:number;handle:ControlHandle}|null>(null);
+  const directHoverRef=useRef<string|null>(null);
   const b4StandaloneHanRef = useRef<string | undefined>(undefined);
   const uplotWrapRef = useRef<HTMLDivElement | null>(null);
   const circuitScopeEmptyRef = useRef<HTMLDivElement | null>(null);
@@ -496,7 +497,7 @@ export const SingleFileApp: React.FC = () => {
       const model=targetPlugin as unknown as RippleSlicePlugin,v=viewportRef.current,safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.rippleBoundsFit(v,safe)){const next=model.fitRippleViewport(v,safe);if(next)viewportRef.current=next;}
     }
-    if(waveSlice&&drawState!==null){
+    if(waveSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as WaveSlicePlugin,v=viewportRef.current,pp=pm as WaveCouplingParams,safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.waveBoundsFit(pp,v,safe)){const next=model.fitWaveViewport(pp,v,safe);if(next)viewportRef.current=next;}
     }
@@ -545,15 +546,15 @@ export const SingleFileApp: React.FC = () => {
             ? { ...vp, theme: th } : vp;
         targetPlugin.renderCanvas(ctx, drawState, pm, sceneViewport, layerSet);
       }
-      // Standalone B3 uses the same plugin contract and coordinate mapper as
-      // the workbench; only this explicitly enabled slice gains pointer editing.
-      if(opticalSlice){
+      // The explicitly opted-in standalone slices use the same physical handles
+      // and coordinate mapper as the workbench.
+      if(directCanvasSlice){
         const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
         const handles=masked?[]:visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet);
         const mark=Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571));
         ctx.save();
         for(const h of handles){
-          const a=worldToScreen(h.position.x,h.position.y,vp),hover=opticalHoverRef.current===h.id;
+          const a=worldToScreen(h.position.x,h.position.y,vp),hover=directHoverRef.current===h.id;
           if(h.showWhenIdle===false&&!hover)continue;
           ctx.beginPath();ctx.arc(a.x,a.y,(hover?9:7)*mark,0,Math.PI*2);
           ctx.fillStyle=h.color??'#67e8f9';ctx.fill();ctx.strokeStyle=th==='projector'?'#334155':'#ffffff';ctx.lineWidth=2*mark;ctx.stroke();
@@ -565,7 +566,7 @@ export const SingleFileApp: React.FC = () => {
           }
         }
         ctx.restore();
-        canvas.dataset.b3View=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+        if(opticalSlice)canvas.dataset.b3View=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       }
       if(regenSlice&&pm.mode==='regen-brake'&&frame)canvas.dataset.regenRendered=JSON.stringify({mode:pm.mode,v0Mps:pm.v0Mps,loadResOhm:pm.loadResOhm,mechBrakeN:pm.mechBrakeN,aeroDragCoeff:pm.aeroDragCoeff,outerTime:frame.t,...targetPlugin.engine.computeObservables(drawState,pm)});
       // Read the same rendered snapshot used by Canvas, not the live integrator.
@@ -738,7 +739,7 @@ export const SingleFileApp: React.FC = () => {
   // integration still uses rAF and the existing throttled React summaries.
   useLayoutEffect(() => {
     const camera = resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height);
-    if(!opticalDragRef.current)viewportRef.current = { ...viewportRef.current, ...camera };
+    if(!directDragRef.current)viewportRef.current = { ...viewportRef.current, ...camera };
     if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);
     const init = targetPlugin.engine.createInitialState(params);
     const obs0 = targetPlugin.engine.computeObservables(init, params);
@@ -1114,9 +1115,9 @@ export const SingleFileApp: React.FC = () => {
             className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
-            <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${opticalSlice?'touch-none':''}`}
+            <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice?'touch-none':''}`}
               onPointerDown={e=>{
-                if(!opticalSlice||e.button!==0||latestRef.current.poeMasked||opticalDragRef.current)return;
+                if(!directCanvasSlice||e.button!==0||latestRef.current.poeMasked||directDragRef.current)return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current;
                 const cur=latestRef.current,frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
                 const state=frame?.state??simStateRef.current;if(state===null)return;
@@ -1124,14 +1125,14 @@ export const SingleFileApp: React.FC = () => {
                 const h=pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,{x:e.clientX-rect.left,y:e.clientY-rect.top},new Set(cur.activeLayers),
                   ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571))));
                 if(!h)return;
-                canvas.setPointerCapture?.(e.pointerId);opticalDragRef.current={pointerId:e.pointerId,handle:h};opticalHoverRef.current=h.id;
+                canvas.setPointerCapture?.(e.pointerId);directDragRef.current={pointerId:e.pointerId,handle:h};directHoverRef.current=h.id;
                 canvas.style.cursor='grabbing';drawCanvas();
               }}
               onPointerMove={e=>{
-                if(!opticalSlice||latestRef.current.poeMasked)return;
+                if(!directCanvasSlice||latestRef.current.poeMasked)return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current,cur=latestRef.current;
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
-                const drag=opticalDragRef.current;
+                const drag=directDragRef.current;
                 if(drag){
                   if(drag.pointerId!==e.pointerId||drag.handle.requiredLayer&&!cur.activeLayers.includes(drag.handle.requiredLayer))return;
                   const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,vp));
@@ -1145,20 +1146,20 @@ export const SingleFileApp: React.FC = () => {
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
                 const id=pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))?.id??null;
-                if(opticalHoverRef.current!==id){opticalHoverRef.current=id;drawCanvas();}
+                if(directHoverRef.current!==id){directHoverRef.current=id;drawCanvas();}
                 canvas.style.cursor=id?'pointer':'default';
               }}
               onPointerUp={e=>{
-                if(opticalDragRef.current?.pointerId!==e.pointerId)return;
-                opticalDragRef.current=null;opticalHoverRef.current=null;e.currentTarget.style.cursor='default';
+                if(directDragRef.current?.pointerId!==e.pointerId)return;
+                directDragRef.current=null;directHoverRef.current=null;e.currentTarget.style.cursor='default';
                 viewportRef.current={...viewportRef.current,...resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height)};drawCanvas();
               }}
               onPointerCancel={e=>{
-                if(opticalDragRef.current?.pointerId!==e.pointerId)return;
-                opticalDragRef.current=null;opticalHoverRef.current=null;e.currentTarget.style.cursor='default';
+                if(directDragRef.current?.pointerId!==e.pointerId)return;
+                directDragRef.current=null;directHoverRef.current=null;e.currentTarget.style.cursor='default';
                 viewportRef.current={...viewportRef.current,...resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height)};drawCanvas();
               }}
-              onPointerLeave={e=>{if(opticalSlice&&!opticalDragRef.current&&opticalHoverRef.current){opticalHoverRef.current=null;e.currentTarget.style.cursor='default';drawCanvas();}}}
+              onPointerLeave={e=>{if(directCanvasSlice&&!directDragRef.current&&directHoverRef.current){directHoverRef.current=null;e.currentTarget.style.cursor='default';drawCanvas();}}}
             />
             {staticDivider&&!poeMasked&&(
               <button type="button" data-testid="sf-b2-scope-toggle" aria-expanded={dividerScopeOpen} aria-controls="sf-b2-scope-panel"
