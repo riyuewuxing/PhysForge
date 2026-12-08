@@ -7,7 +7,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
-const TASK_BASE = '83cb68906bed91f6e9f31a8d63e86cae37daa167';
+const TASK_BASE = 'fb5953be4d12db9c23821825a3e64c3f3d1e1635';
 const MODEL = 'builder-circuit-mna';
 const PRESET = 'series-parallel-branches';
 const TOPOLOGY = 'series-parallel-dynamic';
@@ -102,30 +102,61 @@ function inRect(point, rect, margin = 12) {
 function pointClearance(point, handle) {
   return Math.hypot(point.x - handle.x, point.y - handle.y);
 }
-function blankPoint(snapshot, Rp, minimum = 84) {
-  const rect = snapshot.rect;
-  const handle = worldToPage(handleWorld(Rp), snapshot);
-  for (const [fx, fy] of [[0.16,0.84],[0.18,0.70],[0.82,0.83],[0.86,0.70],[0.12,0.52],[0.88,0.52],[0.24,0.90],[0.76,0.90]]) {
-    const point = { x: rect.x + rect.width * fx, y: rect.y + rect.height * fy };
-    const clearance = pointClearance(point, handle);
-    if (inRect(point, rect, 24) && clearance >= minimum) return { ...point, fx, fy, clearance };
-  }
-  throw new Error('No safe measured background point at least ' + minimum + ' CSS px from the actual B2 Rp handle');
-}
-function blankPinch(snapshot, Rp) {
+const BACKGROUND_FRACTIONS = [
+  [0.10,0.18],[0.24,0.18],[0.42,0.18],[0.62,0.18],[0.80,0.18],[0.92,0.18],
+  [0.10,0.35],[0.24,0.35],[0.42,0.35],[0.62,0.35],[0.80,0.35],[0.92,0.35],
+  [0.10,0.55],[0.24,0.55],[0.42,0.55],[0.62,0.55],[0.80,0.55],[0.92,0.55],
+  [0.10,0.78],[0.24,0.78],[0.42,0.78],[0.62,0.78],[0.80,0.78],[0.92,0.78]
+];
+function backgroundCandidatePoints(snapshot, Rp, minimum = 84) {
   const rect = snapshot.rect, handle = worldToPage(handleWorld(Rp), snapshot);
-  const startDistance = 100, endDistance = 110;
-  for (const [fx, fy] of [[0.20,0.78],[0.18,0.68],[0.82,0.78],[0.84,0.68],[0.15,0.86]]) {
-    const center = { x: rect.x + rect.width * fx, y: rect.y + rect.height * fy };
-    const start = [{ x:center.x-startDistance/2,y:center.y },{ x:center.x+startDistance/2,y:center.y }];
-    const end = [{ x:center.x-endDistance/2,y:center.y },{ x:center.x+endDistance/2,y:center.y }];
-    const points = [...start,...end];
-    const clearances = points.map(point => pointClearance(point,handle));
-    if (points.every(point => inRect(point,rect,28)) && Math.min(...clearances) >= 62) {
-      return { center,start,end,startDistance,endDistance,ratio:endDistance/startDistance,clearancePx:Math.min(...clearances) };
-    }
+  return BACKGROUND_FRACTIONS.map(([fx,fy]) => {
+    const point = { x: rect.x + rect.width * fx, y: rect.y + rect.height * fy };
+    return { ...point, fx, fy, clearance: pointClearance(point, handle) };
+  }).filter(point => inRect(point, rect, 24) && point.clearance >= minimum)
+    .sort((a,b) => b.clearance-a.clearance);
+}
+async function measuredCanvasPoint(page, file, snapshot, Rp, minimum = 84, label = 'background') {
+  const tested = [];
+  for (const point of backgroundCandidatePoints(snapshot, Rp, minimum)) {
+    const hit = await hitCanvas(page,file,point);
+    tested.push({x:point.x,y:point.y,fx:point.fx,fy:point.fy,clearance:point.clearance,...hit});
+    if (hit.isCanvas) return { ...point, hitTest:hit, testedCandidates:tested, targetLabel:label };
   }
-  throw new Error('No measured native two-contact background region clears the actual B2 Rp handle by 62 CSS px');
+  throw new Error('No actual elementFromPoint-visible canvas '+label+' point survived '+tested.length+
+    ' measured candidates; candidates='+JSON.stringify(tested.slice(0,8)));
+}
+async function measuredCanvasPanPair(page,file,snapshot,Rp,delta={x:46,y:-34}) {
+  const tested=[];
+  for(const start of backgroundCandidatePoints(snapshot,Rp,84)){
+    const end={x:start.x+delta.x,y:start.y+delta.y};
+    if(!inRect(end,snapshot.rect,24)||pointClearance(end,worldToPage(handleWorld(Rp),snapshot))<84)continue;
+    const startHit=await hitCanvas(page,file,start),endHit=await hitCanvas(page,file,end);
+    tested.push({start:{x:start.x,y:start.y,fx:start.fx,fy:start.fy,hit:startHit},
+      end:{x:end.x,y:end.y,hit:endHit}});
+    if(startHit.isCanvas&&endHit.isCanvas)return {start,end,delta,startHit,endHit,testedCandidates:tested};
+  }
+  throw new Error('No measured pan pair has unobscured actual canvas hit-tests at both endpoints; candidates='+
+    JSON.stringify(tested.slice(0,8)));
+}
+async function measuredCanvasPinch(page,file,snapshot,Rp) {
+  const rect=snapshot.rect,handle=worldToPage(handleWorld(Rp),snapshot),tested=[];
+  const startDistance=100,endDistance=110;
+  for(const [fx,fy] of [[0.16,0.18],[0.50,0.18],[0.84,0.18],[0.16,0.42],[0.84,0.42],
+    [0.16,0.66],[0.84,0.66],[0.16,0.82],[0.50,0.82],[0.84,0.82],[0.32,0.52],[0.68,0.52]]){
+    const center={x:rect.x+rect.width*fx,y:rect.y+rect.height*fy};
+    const start=[{x:center.x-startDistance/2,y:center.y},{x:center.x+startDistance/2,y:center.y}];
+    const end=[{x:center.x-endDistance/2,y:center.y},{x:center.x+endDistance/2,y:center.y}];
+    const points=[...start,...end],clearances=points.map(point=>pointClearance(point,handle));
+    if(!points.every(point=>inRect(point,rect,28))||Math.min(...clearances)<62)continue;
+    const hits=[];
+    for(const point of points)hits.push(await hitCanvas(page,file,point));
+    tested.push({center,clearancePx:Math.min(...clearances),hits});
+    if(hits.every(hit=>hit.isCanvas))return {center,start,end,startDistance,endDistance,
+      ratio:endDistance/startDistance,clearancePx:Math.min(...clearances),hitTests:hits,testedCandidates:tested};
+  }
+  throw new Error('No real two-contact pinch candidate has all start/end points above 62 CSS px from Rp and hit-tested to canvas; candidates='+
+    JSON.stringify(tested.slice(0,8)));
 }
 function expectedCircuit(params, Rp) {
   assert.ok(Rp > 0 && params.r2 > 0, 'series-parallel DC oracle requires positive branch resistances');
@@ -236,15 +267,40 @@ async function ensureInspectorAndLayer(page, file) {
   return {panel:'web right-control-panel',layerChecked:await layer.isChecked()};
 }
 async function closeInspector(page,file) {
+  const panelId=file?'sf-parameter-panel':'right-control-panel';
+  const toggleId=file?'sf-toggle-parameters':null;
   if(file){
-    const toggle=page.getByTestId('sf-toggle-parameters');
+    const toggle=page.getByTestId(toggleId);
     if(await toggle.getAttribute('aria-expanded')==='true')await toggle.click();
-    await page.getByTestId('sf-parameter-panel').waitFor({state:'hidden'});
+    await page.getByTestId(panelId).waitFor({state:'hidden'});
   }else{
     const close=page.getByTestId('btn-close-parameter-panel');
     if(await close.isVisible())await close.click();
-    await page.getByTestId('right-control-panel').waitFor({state:'hidden'});
+    await page.getByTestId(panelId).waitFor({state:'hidden'});
   }
+  const panel=page.getByTestId(panelId);
+  assert.equal(await panel.isVisible(),false,(file?'file':'web')+' real parameter panel is closed before canvas interaction');
+  const box=await panel.boundingBox();
+  let toolsMenuProof=null;
+  if(!file){
+    const toolsMenu=page.getByTestId('tools-menu');
+    if(await toolsMenu.count()&&await toolsMenu.isVisible()){
+      const toggle=page.getByTestId('btn-tools-menu');
+      if(await toggle.count()&&await toggle.isVisible()){
+        await toggle.click();
+        await toolsMenu.waitFor({state:'hidden'});
+      }
+    }
+    toolsMenuProof={present:await toolsMenu.count()>0,visible:await toolsMenu.count()?await toolsMenu.isVisible():false};
+  }
+  let ariaExpanded=null;
+  if(toggleId)ariaExpanded=await page.getByTestId(toggleId).getAttribute('aria-expanded');
+  else{
+    const rail=page.getByTestId('rail-btn-parameters');
+    if(await rail.count())ariaExpanded=await rail.getAttribute('aria-expanded');
+  }
+  if(ariaExpanded!==null)assert.equal(ariaExpanded,'false',(file?'file':'web')+' parameter-panel control confirms closed state');
+  return {panelId,visible:false,boundingBox:box,ariaExpanded,toolsMenuProof,verifiedAt:'after hidden-state wait plus overlay-menu check'};
 }
 async function settle(page) {
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -312,19 +368,21 @@ async function witnessEvents(page,file) {
 }
 async function clearEvents(page){await page.evaluate(()=>{window.__b2CameraTrace=[];});}
 async function events(page){return page.evaluate(()=>JSON.parse(JSON.stringify(window.__b2CameraTrace||[])));}
-function assertCaptureRelease(ev,canvasId,pointerType,label) {
+function assertCaptureRelease(ev,canvasId,pointerType,label,{requireCapturedMove=true}={}) {
   const down=ev.find(item=>item.type==='pointerdown'&&item.pointerType===pointerType&&item.targetTestId===canvasId);
   assert.ok(down&&down.trusted,label+' trusted '+pointerType+' pointerdown targets canvas');
   const got=ev.find(item=>item.type==='gotpointercapture'&&item.pointerId===down.pointerId&&item.targetTestId===canvasId);
   assert.ok(got&&got.trusted,label+' browser-issued gotpointercapture for same pointer');
-  const moves=ev.filter(item=>item.type==='pointermove'&&item.pointerId===down.pointerId&&item.targetTestId===canvasId);
-  assert.ok(moves.length>0,label+' same captured pointer moves on canvas');
   const up=ev.find(item=>item.type==='pointerup'&&item.pointerId===down.pointerId);
   const lost=ev.find(item=>item.type==='lostpointercapture'&&item.pointerId===down.pointerId);
   assert.ok(up&&up.trusted,label+' trusted pointerup for same pointer');
   assert.ok(lost&&lost.trusted,label+' trusted lostpointercapture after release');
   assert.ok(lost.time>=up.time,label+' capture release follows pointerup');
-  return {pointerId:down.pointerId,down,got,moveCount:moves.length,up,lost};
+  const allMoves=ev.filter(item=>item.type==='pointermove'&&item.pointerId===down.pointerId&&item.targetTestId===canvasId);
+  const capturedMoves=allMoves.filter(item=>item.time>=got.time&&item.time<=up.time&&item.captureAtListener===true);
+  if(requireCapturedMove)assert.ok(capturedMoves.length>0,label+' real same-pointer movement occurs while canvas holds pointer capture');
+  return {pointerId:down.pointerId,down,got,allMoveCount:allMoves.length,capturedMoveCount:capturedMoves.length,
+    capturedMoves,up,lost,captureMoveRequired:requireCapturedMove};
 }
 async function waitCameraChange(page,file,before,kind) {
   const id=hostCanvas(file);
@@ -373,7 +431,8 @@ async function contextPage(browser,site,file,row) {
   close(initial.rendered.t,0,host+' initial t=0');
   const stockOracle=verifyRenderedCircuit(initial,inputs,3,host+' actual stock independent oracle');
   await capture(page,host,row,'00-stock-panel-open');
-  await closeInspector(page,file);await settle(page);
+  const panelClosedProof=await closeInspector(page,file);
+  await settle(page);
   const baseline=await read(page,file);
   assert.deepEqual(baseline.rendered,initial.rendered,host+' closing inspector leaves circuit physics unchanged');
   await witnessEvents(page,file);
@@ -392,24 +451,24 @@ async function contextPage(browser,site,file,row) {
     actualStockParams:inputs,actualInputSnapshot:paramsSnapshot,stockRenderedOracle:stockOracle,
     baselineCamera:camera(baseline.view),baselineViewport:{view:baseline.view,canvasRect:baseline.rect,canvas:baseline.canvas,style:baseline.style},
     measuredActualPaintedRpHandle:{world:handleWorld(3),page:actualHandle,pixel:marker,clearanceReference:'all background start/end/touch points are measured relative to this rendered handle'},
-    canvasMetrics,screenshots:[],status:'RUNNING'};
+    panelClosedProof,canvasMetrics,screenshots:[],status:'RUNNING'};
   row.baseline= {camera:camera(baseline.view),rendered:baseline.rendered};
   row.detail=rowData;
   return {host,file,context,page,row,baseline,inputs,paramsSnapshot,canvasId:hostCanvas(file),initialView:camera(baseline.view)};
 }
 async function safeClickAndPan(run) {
   const {page,file,host,row,baseline,canvasId}=run;
-  const point=blankPoint(baseline,3,84);
+  const point=await measuredCanvasPoint(page,file,baseline,3,84,'safe background click');
   assert.equal((await hitCanvas(page,file,point)).isCanvas,true,host+' real safe click target lies on actual canvas');
   const preClick=await read(page,file);
   await clearEvents(page);await page.mouse.click(point.x,point.y);
   await page.waitForTimeout(50);const postClick=await read(page,file);const clickEvents=await events(page);
   sameCamera(preClick.view,postClick.view,host+' safe background click leaves camera unchanged');
   samePhysics(preClick.rendered,postClick.rendered,host+' safe background click');
-  assertCaptureRelease(clickEvents,canvasId,'mouse',host+' safe background click');
+  const clickCapture=assertCaptureRelease(clickEvents,canvasId,'mouse',host+' safe background click',{requireCapturedMove:false});
   await capture(page,host,row,'01-safe-background-click');
-  const panStart=blankPoint(postClick,3,84),delta={x:46,y:-34};
-  const panEnd={x:panStart.x+delta.x,y:panStart.y+delta.y};
+  const panPair=await measuredCanvasPanPair(page,file,postClick,3,{x:46,y:-34});
+  const panStart=panPair.start,panEnd=panPair.end,delta=panPair.delta;
   assert.ok(inRect(panEnd,postClick.rect,24),host+' background-pan destination remains inside canvas');
   assert.equal((await hitCanvas(page,file,panStart)).isCanvas,true,host+' pan begins on canvas');
   assert.equal((await hitCanvas(page,file,panEnd)).isCanvas,true,host+' pan ends on canvas');
@@ -418,21 +477,22 @@ async function safeClickAndPan(run) {
   await page.mouse.move(panEnd.x,panEnd.y,{steps:6});await page.mouse.up();
   await waitCameraChange(page,file,before,'pan');
   const after=await read(page,file),panEvents=await events(page);
-  const capture=assertCaptureRelease(panEvents,canvasId,'mouse',host+' background pan');
+  const panPointerCapture=assertCaptureRelease(panEvents,canvasId,'mouse',host+' background pan');
   const scaleX=before.view.width/before.rect.width,scaleY=before.view.height/before.rect.height;
   close(after.view.scale,before.view.scale,host+' pan preserves zoom',1e-8);
   close(after.view.offsetX-before.view.offsetX,delta.x*scaleX,host+' pan world-view x follows CSS displacement',1e-5);
   close(after.view.offsetY-before.view.offsetY,delta.y*scaleY,host+' pan world-view y follows CSS displacement',1e-5);
   samePhysics(before.rendered,after.rendered,host+' background pan');
-  row.detail.backgroundClick={point,clearanceFromRpHandlePx:point.clearance,events:clickEvents,physicsPreserved:true,cameraPreserved:true};
+  row.detail.backgroundClick={point,clearanceFromRpHandlePx:point.clearance,hitTest:point.hitTest,testedCandidates:point.testedCandidates,events:clickEvents,pointerCapture:clickCapture,physicsPreserved:true,cameraPreserved:true};
   row.detail.pan={start:panStart,end:panEnd,deltaCss:delta,expectedLogicalOffsetDelta:{x:delta.x*scaleX,y:delta.y*scaleY},
-    before:camera(before.view),after:camera(after.view),pointerCapture:capture,events:panEvents,physicsPreserved:true};
+    candidateSearch:{startHit:panPair.startHit,endHit:panPair.endHit,testedCandidates:panPair.testedCandidates},
+    before:camera(before.view),after:camera(after.view),pointerCapture:panPointerCapture,events:panEvents,physicsPreserved:true};
   await capture(page,host,row,'02-background-pan');
   return after;
 }
 async function nativePinch(run,beforePinch) {
   const {page,file,host,row,canvasId,context}=run;
-  const points=blankPinch(beforePinch,3);
+  const points=await measuredCanvasPinch(page,file,beforePinch,3);
   for(const [i,point] of [...points.start,...points.end].entries()){
     assert.ok(inRect(point,beforePinch.rect,26),host+' pinch contact '+i+' remains on actual canvas');
     assert.equal((await hitCanvas(page,file,point)).isCanvas,true,host+' pinch contact '+i+' hits the canvas');
@@ -501,7 +561,8 @@ async function nativePinch(run,beforePinch) {
     });
     row.detail.pinch={center:points.center,start:points.start,end:points.end,startDistance:points.startDistance,
       endDistance:points.endDistance,expectedRatio:ratioExpected,actualRatio:afterEnd.view.scale/atStart.view.scale,
-      worldAnchorBefore:anchorBefore,worldAnchorAfter:anchorAfter,captures,cleanup,events:endEvents,
+      worldAnchorBefore:anchorBefore,worldAnchorAfter:anchorAfter,captures,cleanup,
+      measuredHitTests:points.hitTests,testedCandidates:points.testedCandidates,events:endEvents,
       before:camera(beforePinch.view),after:camera(afterEnd.view),physicsPreserved:true};
     await capture(page,host,row,'03-two-contact-native-pinch');
     return afterEnd;
@@ -512,7 +573,7 @@ async function nativePinch(run,beforePinch) {
   }
 }
 async function wheelZoom(run,beforeWheel) {
-  const {page,file,host,row}=run,point=blankPoint(beforeWheel,3,82),worldBefore=pageToWorld(point,beforeWheel);
+  const {page,file,host,row}=run,point=await measuredCanvasPoint(page,file,beforeWheel,3,82,'wheel anchor'),worldBefore=pageToWorld(point,beforeWheel);
   assert.equal((await hitCanvas(page,file,point)).isCanvas,true,host+' wheel anchor is an actual clear canvas point');
   await clearEvents(page);await page.mouse.move(point.x,point.y);await page.mouse.wheel(0,-80);
   await page.waitForFunction(({id,scale})=>{
@@ -527,7 +588,7 @@ async function wheelZoom(run,beforeWheel) {
   samePhysics(beforeWheel.rendered,after.rendered,host+' cursor-anchored wheel');
   const wheelEvent=ev.find(item=>item.type==='wheel'&&item.trusted);
   assert.ok(wheelEvent,host+' browser reports a trusted real wheel event');
-  row.detail.wheel={point,worldBefore,worldAfter,before:camera(beforeWheel.view),after:camera(after.view),trustedEvent:wheelEvent,physicsPreserved:true};
+  row.detail.wheel={point,hitTest:point.hitTest,testedCandidates:point.testedCandidates,worldBefore,worldAfter,before:camera(beforeWheel.view),after:camera(after.view),trustedEvent:wheelEvent,physicsPreserved:true};
   await capture(page,host,row,'04-cursor-anchored-wheel');
   return after;
 }
@@ -544,7 +605,7 @@ async function postCameraRpEdit(run,beforeEdit) {
   const paramsBefore=await readInputs(page,file),inputsBefore=modelParamsFromInputs(paramsBefore,file);
   assert.equal(inputsBefore.sliderR,3,host+' actual Rp is still stock 3 Ω after camera gestures');
   samePhysics(beforeEdit.rendered,(await read(page,file)).rendered,host+' opening actual panel after camera');
-  await closeInspector(page,file);await settle(page);
+  const panelClosedAfterCamera=await closeInspector(page,file);await settle(page);
   const measured=await read(page,file);
   const startMeasured=worldToPage(from,measured),targetMeasured=worldToPage(to,measured);
   assert.ok(inRect(startMeasured,measured.rect,24)&&inRect(targetMeasured,measured.rect,24),host+' actual post-panel-closure view keeps inverse targets visible');
@@ -582,13 +643,13 @@ async function postCameraRpEdit(run,beforeEdit) {
     beforeView:camera(before.view),afterView:camera(after.view),actualInverse:{pointer:terminalMove,world,inferredRp},
     actualRpInputBefore:inputsBefore.sliderR,actualRpInputAfter:inputsAfter.sliderR,
     actualPaintedHandleBefore:pixel,actualPaintedHandleAfter:targetPixel,
-    initialParams:inputsBefore,finalParams:inputsAfter,panel,pointerCapture,events:editEvents,
+    initialParams:inputsBefore,finalParams:inputsAfter,panel,panelClosedAfterCamera,pointerCapture,events:editEvents,
     independentDCKclOracle:oracle,physicsChangedByGeometry:true,cameraPreserved:true};
   row.postEditExpected=expected;row.postEditRendered=after.rendered;row.postEditInput=inputsAfter;
   return {after,inputsAfter,panel};
 }
 async function resetCamera(run,baseline,afterEdit) {
-  const {page,file,host,row}=run,point=blankPoint(afterEdit,9,82);
+  const {page,file,host,row}=run,point=await measuredCanvasPoint(page,file,afterEdit,9,82,'camera reset double-click');
   assert.ok(inRect(point,afterEdit.rect,24),host+' camera-reset double-click target remains on canvas');
   assert.equal((await hitCanvas(page,file,point)).isCanvas,true,host+' camera reset uses actual canvas');
   await clearEvents(page);await page.mouse.dblclick(point.x,point.y,{delay:90});
@@ -607,7 +668,8 @@ async function resetCamera(run,baseline,afterEdit) {
   assert.equal(finalParams.sliderR,9,host+' actual Rp remains 9 Ω after camera-only reset');
   const finalRead=await read(page,file);
   samePhysics(reset.rendered,finalRead.rendered,host+' opening parameter panel after reset preserves electrical state');
-  row.detail.cameraReset={before:camera(afterEdit.view),after:camera(reset.view),expectedStockCamera:camera(baseline.view),
+  row.detail.cameraReset={point,hitTest:point.hitTest,testedCandidates:point.testedCandidates,
+    before:camera(afterEdit.view),after:camera(reset.view),expectedStockCamera:camera(baseline.view),
     method:'trusted canvas dblclick',event:dbl,physicsAfterReset:reset.rendered,finalParams,panel};
   row.detail.status='PASS_SCOPED_B2_CAMERA_AND_POSTCAMERA_RP_KCL';
   row.status=row.detail.status;
