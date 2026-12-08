@@ -314,7 +314,7 @@ async function main(){
   const engine=readSource('simulations/thermo-cycles-kinetic-md/engine.ts');
   report.sourceGuards={
     dependentTemperatureSchema:plugin.includes("key: 'tHotK'")&&plugin.includes("min: 400, max: 900, step: 50")&&plugin.includes("key: 'tColdK'")&&plugin.includes("min: 200, max: 450, step: 25"),
-    carnotGroupExcludesBothTemperatures:plugin.includes("id:'carnot-cycle-scalars'")&&plugin.includes("keys:['compressionRatioV2Over1','molesN']"),
+    carnotGroupExcludesBothTemperatures:plugin.includes("id:'carnot-cycle-scalars'")&&plugin.includes("keys:['compressionRatioV2OverV1','molesN']"),
     hotRailHasStrictDependentMinimum:plugin.includes("const minimumHot=Math.max(400,(Math.floor(p.tColdK/50)+1)*50)")&&plugin.includes("tHotK:Math.max(minimumHot,Math.min(900,snapped))"),
     invalidCycleOmitsEfficiencyReadouts:engine.includes("if(!c.valid)return {t:0,cycleValid:0};")
   };
