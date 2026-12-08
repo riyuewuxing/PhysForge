@@ -255,15 +255,31 @@ async function webLayerGeometry(page, row) {
   const panel = page.getByTestId("right-control-panel");
   const details = page.locator("details").filter({ hasText: "更多参数与图层" });
   const checkbox = page.locator("label").filter({ hasText: row.layerLabel }).locator('input[type="checkbox"]');
-  const [canvasBox, panelBox, detailsBox, checkboxBox, viewport, backing, detailsOpen, scroll] = await Promise.all([
+  const [canvasBox, panelBox, detailsBox, checkboxBox, viewport, backing, detailsOpen, scroll, scrollAncestors] = await Promise.all([
     canvas.boundingBox(), panel.boundingBox(), details.boundingBox(), checkbox.boundingBox(),
     page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio })),
     canvas.evaluate(el => ({ width: el.width, height: el.height, transform: getComputedStyle(el).transform })),
     details.evaluate(el => el.open),
-    page.evaluate(() => ({ x: scrollX, y: scrollY }))
+    page.evaluate(() => ({ x: scrollX, y: scrollY })),
+    checkbox.evaluate(el => {
+      const ancestors = [];
+      for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+        const style = getComputedStyle(parent);
+        const overflowX = style.overflowX, overflowY = style.overflowY;
+        const scrollableX = /(auto|scroll)/.test(overflowX) && parent.scrollWidth > parent.clientWidth;
+        const scrollableY = /(auto|scroll)/.test(overflowY) && parent.scrollHeight > parent.clientHeight;
+        if (scrollableX || scrollableY) ancestors.push({
+          tag: parent.tagName, id: parent.id || null, testId: parent.getAttribute("data-testid"),
+          overflowX, overflowY, scrollLeft: parent.scrollLeft, scrollTop: parent.scrollTop,
+          clientWidth: parent.clientWidth, clientHeight: parent.clientHeight,
+          scrollWidth: parent.scrollWidth, scrollHeight: parent.scrollHeight
+        });
+      }
+      return ancestors;
+    })
   ]);
   return {
-    viewport, scroll,
+    viewport, scroll, scrollAncestors,
     canvas: { rect: rectRecord(canvasBox), backing },
     panel: rectRecord(panelBox),
     disclosure: { rect: rectRecord(detailsBox), open: detailsOpen },
@@ -283,14 +299,23 @@ async function webLayerPointerHit(page, point, row) {
   }, { x: point.x, y: point.y, labelText: row.layerLabel });
 }
 async function webLayerPointer(page, checkbox, row) {
+  const beforeBox = await checkbox.boundingBox();
+  const scrollBefore = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
+  // The actual checkbox may be below the viewport after opening the disclosure.
+  // Scroll it into view exactly once, before the baseline; no comparator scrolls.
+  await checkbox.scrollIntoViewIfNeeded();
+  await waitFrame(page, 2);
   const box = await checkbox.boundingBox();
   must(Boolean(box && box.width > 0 && box.height > 0), "web layer checkbox has no measurable input bounds", { preset: row.id, layer: row.layer });
+  const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }));
+  must(within(box, viewport.width, viewport.height), "web layer checkbox remained outside the viewport after the single pre-baseline scroll", { preset: row.id, layer: row.layer, box, viewport });
+  const scrollAtBaseline = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   await page.mouse.move(point.x, point.y);
   await waitFrame(page, 2);
   const hit = await webLayerPointerHit(page, point, row);
   must(hit.expectedLayerLabel && !hit.insideCanvas, "normalized audit pointer did not land on the same non-canvas layer control", { preset: row.id, layer: row.layer, hit });
-  return { point, hit };
+  return { point, hit, scrolledIntoViewOnceBeforeBaseline: true, originalBounds: rectRecord(beforeBox), visibleBounds: rectRecord(box), scrollBefore, scrollAtBaseline };
 }
 async function stableWebLayerFrame(page, row, pointer) {
   let previous = null;
@@ -844,6 +869,7 @@ async function runViewport(browserInstance, host, width, height, dpr, webOrigin,
         rowResult.viewport = await viewportInfo(page, offline);
         if (requestedScope === "web-immersive-layer-only") {
           rowResult.layer = await toggleLayerProof(page, false, row, s, "web-immersive-stable");
+          rowResult.viewport = await viewportInfo(page, false);
           must(isDeepStrictEqual(s, await thermalState(page, false)), "single-scope layer audit changed physics/state", { preset: row.id });
           rowResult.physicalStateInvariant = true;
           rowResult.status = rowResult.layer.status;
