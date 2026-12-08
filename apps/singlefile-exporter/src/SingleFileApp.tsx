@@ -185,7 +185,7 @@ const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&target
 const initialApparatusDrag=inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||wireSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
-const nativeCameraGestures=chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
+const nativeCameraGestures=lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Limit standalone induction gestures to the supported horizontal, passive-guide classroom setups.
 const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery')&&p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0)&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
@@ -556,7 +556,7 @@ export const SingleFileApp: React.FC = () => {
       const model=targetPlugin as unknown as WaveSlicePlugin,v=viewportRef.current,pp=pm as WaveCouplingParams,safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.waveBoundsFit(pp,v,safe)){const next=model.fitWaveViewport(pp,v,safe);if(next)viewportRef.current=next;}
     }
-    if(lcSlice&&drawState!==null){
+    if(lcSlice&&drawState!==null&&!directDragRef.current&&!rollingManualView.current){
       const model=targetPlugin as unknown as LcSlicePlugin,v=viewportRef.current;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.lcBoundsFit(v,safe)){const next=model.fitLcViewport(v,safe);if(next)viewportRef.current=next;}
@@ -879,7 +879,7 @@ export const SingleFileApp: React.FC = () => {
       e.preventDefault();
       rollingManualView.current=true;
       const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?v.height:1);
-      viewportRef.current={...v,...zoomViewportAtCursor(v,e.clientX-r.left,e.clientY-r.top,v.width,v.height,Math.exp(-Math.max(-600,Math.min(600,delta))*.0015),chaseSlice?(targetPlugin as SimulationPluginV2<ParamRecord,unknown>).defaultView?.minScale:undefined)};
+      viewportRef.current={...v,...zoomViewportAtCursor(v,e.clientX-r.left,e.clientY-r.top,v.width,v.height,Math.exp(-Math.max(-600,Math.min(600,delta))*.0015),(lcSlice||chaseSlice)?(targetPlugin as SimulationPluginV2<ParamRecord,unknown>).defaultView?.minScale:undefined)};
       drawCanvas();
     };
     canvas.addEventListener('wheel',wheel,{passive:false});
@@ -1246,7 +1246,7 @@ export const SingleFileApp: React.FC = () => {
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&(!(inductionScope||mechanicsSlice)||directPhaseAllowed(params))?'touch-none':''}`}
               onDoubleClick={e=>{
-                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||((chaseSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice)&&rollingViewGesture.current)||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
+                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||((lcSlice||chaseSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice)&&rollingViewGesture.current)||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const v=viewportRef.current;rollingManualView.current=false;
                 viewportRef.current={...v,...resolveSliceCamera(latestRef.current.params,v.width,v.height)};
                 drawCanvas();e.preventDefault();
@@ -1295,7 +1295,7 @@ export const SingleFileApp: React.FC = () => {
                   const a=points.get(gesture.ids[0]),b=points.get(gesture.ids[1]);
                   if(!a||!b)return;
                   const zoom=Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))/gesture.distance;
-                  const q=zoomViewportAtCursor(gesture.camera,gesture.x,gesture.y,vp.width,vp.height,zoom,chaseSlice?(targetPlugin as SimulationPluginV2<ParamRecord,unknown>).defaultView?.minScale:undefined);
+                  const q=zoomViewportAtCursor(gesture.camera,gesture.x,gesture.y,vp.width,vp.height,zoom,(lcSlice||chaseSlice)?(targetPlugin as SimulationPluginV2<ParamRecord,unknown>).defaultView?.minScale:undefined);
                   viewportRef.current={...vp,...q,offsetX:q.offsetX+(a.x+b.x)/2-gesture.x,offsetY:q.offsetY+(a.y+b.y)/2-gesture.y};
                   rollingManualView.current=true;drawCanvas();return;
                 }
@@ -1433,7 +1433,7 @@ export const SingleFileApp: React.FC = () => {
                 type="button"
                 onClick={() => {
                   clearRollingHistory();
-                  if(chaseSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||thermoSlice||thermalCycleSlice)rollingManualView.current=false;
+                  if(lcSlice||chaseSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||thermoSlice||thermalCycleSlice)rollingManualView.current=false;
                   setActivePresetId(preset.id);
                   setParams(resolvePluginParams(targetPlugin.paramSchema, preset.params));
                   if (preset.visibleLayers?.length) setActiveLayers([...preset.visibleLayers]);
