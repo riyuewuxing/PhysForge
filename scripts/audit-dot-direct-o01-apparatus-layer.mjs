@@ -13,6 +13,7 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='a7afac1b55354ebebefeb55558e6f2e55ab9c10d';
 const SOURCE=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const PRODUCT=(process.env.PHYSFORGE_PRODUCT_SHA||BASE).trim();
+const WEB_ONLY=process.argv.includes('--web-only');
 const MODEL='optics-wave-interference';
 const PRESET='grating-rational-missing';
 const GROUP='o01-grating-inputs';
@@ -70,6 +71,11 @@ async function waitRendered(page,host){
     try{const d=JSON.parse(c.dataset.waveOpticsRendered||'null');return d?.mode==='single-slit-grating'&&d?.t===0&&d?.outerTime===0&&d?.gratingValid===1;}catch{return false;}
   },selector(host),{timeout:18000});
   return readRendered(page,host);
+}
+async function rawCanvasHash(page,host){
+  const png=await page.locator(selector(host)).evaluate(canvas=>canvas.toDataURL('image/png'));
+  assert.ok(png.startsWith('data:image/png;base64,'),'actual canvas backing store is available');
+  return SHA(Buffer.from(png.split(',')[1],'base64'));
 }
 async function capture(page,host,label,row){
   const bytes=await page.locator(selector(host)).screenshot({animations:'disabled'});
@@ -152,6 +158,7 @@ async function runHost(host,origin){
     const curve=await getLayerCheckbox(page,host,'intensityCurve');
     check(row,'three stock layers start visible',await apparatus.isChecked()&&await fringes.isChecked()&&await curve.isChecked(),
       {apparatus:await apparatus.isChecked(),fringes:await fringes.isChecked(),intensityCurve:await curve.isChecked()});
+    const beforePixels=await rawCanvasHash(page,host);
     const beforeImage=await capture(page,host,'before',row);
 
     await apparatus.uncheck();
@@ -173,6 +180,8 @@ async function runHost(host,origin){
       row.hidden.groupVisible===false&&hiddenHit===false,{point,groupVisible:row.hidden.groupVisible,hit:hiddenHit});
     check(row,'hiding the apparatus leaves the grating physics, inputs and t=0 unchanged',
       JSON.stringify(row.hidden.rendered)===JSON.stringify(row.before),{before:row.before,hidden:row.hidden.rendered});
+    const hiddenPixels=await rawCanvasHash(page,host);
+    check(row,'hiding the real apparatus changes painted backing pixels',hiddenPixels!==beforePixels,{beforePixels,hiddenPixels});
     await capture(page,host,'apparatus-hidden',row);
 
     await apparatus.check();
@@ -193,7 +202,9 @@ async function runHost(host,origin){
     check(row,'layer hide/restore is reversible and leaves every model readback unchanged',
       JSON.stringify(restored)===JSON.stringify(row.before),{before:row.before,restored});
     const restoredImage=await capture(page,host,'restored',row);
-    row.imageComparison={before:beforeImage.sha256,restored:restoredImage.sha256,exactSameCanvas:beforeImage.sha256===restoredImage.sha256};
+    const restoredPixels=await rawCanvasHash(page,host);
+    row.imageComparison={beforePixels,hiddenPixels,restoredPixels,exactSameCanvas:beforePixels===restoredPixels,
+      beforeCompositedScreenshot:beforeImage.sha256,restoredCompositedScreenshot:restoredImage.sha256};
     check(row,'restored static optical canvas pixels return byte-identically to the original view',
       row.imageComparison.exactSameCanvas,row.imageComparison);
     row.status=row.checks.every(c=>c.pass)?'SCOPED_PASS':'HOLD';
@@ -220,11 +231,13 @@ async function main(){
     fileHostPassesActiveLayerSetToDirectSurface:fileApp.includes("layers:layerSet")
   };
   for(const [key,value] of Object.entries(report.sourceGuards))assert.ok(value,'R366 source contract guard failed: '+key);
+  if(!WEB_ONLY){
   const stdout=execFileSync(process.execPath,[path.join(ROOT,'apps/singlefile-exporter/export.mjs'),'--model',MODEL,'--preset',PRESET,'--out',OFFLINE_HTML],
     {cwd:ROOT,encoding:'utf8',timeout:300000,maxBuffer:8*1024*1024});
   const html=fs.readFileSync(OFFLINE_HTML);
   report.offlineArtifact={path:path.relative(ROOT,OFFLINE_HTML),bytes:html.length,sha256:SHA(html),builtFrom:SOURCE,productEquivalentTo:BASE,
     model:MODEL,preset:PRESET,status:'BUILT_FROM_EXACT_R366_PRODUCT',stdout:stdout.trim().slice(-1000)};
+  }
   const launched=await launchBrowser();browser=launched;
   const started=await startDistServer();server=started.server;
   webContext=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
@@ -233,17 +246,19 @@ async function main(){
     if((u.protocol==='http:'||u.protocol==='https:')&&u.origin!==started.origin){report.network.push({host:'web',url:u.href});return route.abort();}
     return route.continue();
   });
+  if(!WEB_ONLY){
   fileContext=await browser.newContext({viewport:VIEWPORT,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:true});
   await fileContext.route('**/*',route=>{
     let u;try{u=new URL(route.request().url());}catch{return route.continue();}
     if(u.protocol==='http:'||u.protocol==='https:'){report.network.push({host:'file',url:u.href});return route.abort();}
     return route.continue();
   });
+  }
   await runHost('web',started.origin);
-  await runHost('file',started.origin);
+  if(!WEB_ONLY)await runHost('file',started.origin);
   if(report.network.length)report.overall='HOLD_EXTERNAL_NETWORK';
   else if(report.pageErrors.length)report.overall='HOLD_BROWSER_ERRORS';
-  else report.overall=report.hosts.length===2&&report.hosts.every(r=>r.status==='SCOPED_PASS')?
+  else report.overall=report.hosts.length===(WEB_ONLY?1:2)&&report.hosts.every(r=>r.status==='SCOPED_PASS')?
     'PASS_SCOPED_O01_APPARATUS_LAYER_GATE':'HOLD_O01_APPARATUS_LAYER_GATE';
 }
 try{await main();}
