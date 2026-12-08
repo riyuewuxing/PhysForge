@@ -23,10 +23,12 @@ const MODEL='em-capacitor-millikan';
 const PRESET='closed-switch-const-u';
 const VIEW={width:1440,height:900};
 const DIST=path.join(ROOT,'apps/web/dist');
-const OUT=path.resolve(ROOT,'artifacts/dot-direct-e02-probe-layer-cancel');
 const ARGS=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{
  const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];
 }));
+const OIL_ONLY=ARGS['oil-toggle-only']==='true';
+const OUT=path.resolve(ROOT,OIL_ONLY?'artifacts/dot-direct-e02-oil-toggle':'artifacts/dot-direct-e02-probe-layer-cancel');
+const PASS=OIL_ONLY?'PASS_SCOPED_E02_NATIVE_OIL_TOGGLE_WEB_FILE':'PASS_SCOPED_E02_PROBE_LAYER_AND_POINTER_CANCEL_WEB_FILE';
 const PRODUCT_SOURCE=(process.env.PHYSFORGE_PRODUCT_SHA||BASE).trim();
 const SOURCE_COMMIT=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const SHA=b=>createHash('sha256').update(b).digest('hex');
@@ -51,7 +53,7 @@ const STOCK={switchMode:'closed-const-u',groundMode:'bottom',sourceVoltageU0:200
 const EPS0=8.8541878128e-12,AREA0=.04;
 const report={
  schema:'physforge.dot-direct.e02-probe-layer-cancel.v1',
- mission:'One exact closed-switch-const-u E02 classroom stock in real Web and disconnected file hosts: hide/show the authored P-probe layer, verify hidden-layer direct-edit suppression, then cancel a meaningful native touch drag and preserve its last committed probe value.',
+ mission:OIL_ONLY?'Actual authored oil-drop switch false → true → false on both hosts; plate physics and paused initial state invariant.':'One exact closed-switch-const-u E02 classroom stock in real Web and disconnected file hosts: hide/show the authored P-probe layer, verify hidden-layer direct-edit suppression, then cancel a meaningful native touch drag and preserve its last committed probe value.',
  model:MODEL,preset:PRESET,productSourcePin:BASE,sourceCommit:SOURCE_COMMIT,
  hostClaims:{web:false,file:false},webBuild:null,standalone:null,browser:null,webOrigin:null,
  exactStock:STOCK,status:'HOLD',hosts:[],errors:[],
@@ -289,6 +291,44 @@ async function runHost(browser,host,url,origin){
   const initial=await selectExactStock(page,host);
   row.steps.stock={rendered:initial.rendered,view:camera(initial.view),renderedSha256:stateSha(initial.rendered),probeFracP:await readParam(page,host,'probeFracP')};
   row.screenshots.push(await screenshot(page,host,'01-visible-stock'));
+  if(OIL_ONLY){
+   await ensurePanel(page,host);
+   if(host==='web')await ensureWebLayersExpanded(page);
+   const panel=by(page,host==='web'?'right-control-panel':'sf-parameter-panel');
+   const control=panel.getByRole('checkbox',{name:'开启密立根油滴',exact:true});
+   must(await control.count()===1&&await control.isVisible()&&await control.isEnabled(),'one real enabled Oil toggle is visible',{host});
+   assert.equal(await control.isChecked(),false,host+' exact starting toggle state is false');
+   must(!initial.view.boxes.some(b=>b.id==='drop-dot'),host+' disabled stock has no painted oil drop');
+   await control.evaluate(el=>{window.__e02OilEvents=[];for(const type of ['click','change'])el.addEventListener(type,e=>window.__e02OilEvents.push({type,trusted:e.isTrusted,checked:e.target.checked}));});
+   const sameKeys=['t','referenceChargeNC','chargeNC','voltageV','capacitancePF','fieldEy','phiPV','phiBottomV','phiTopV','storedEnergyUJ','distanceMm','sourceVoltageU0','areaRatioS','dielectricEr'];
+   const pre=Object.fromEntries(sameKeys.map(k=>[k,initial.rendered[k]]));
+   const history=[];
+   for(const enabled of [true,false]){
+    await control.click();
+    await page.waitForFunction(({id,enabled})=>{const c=document.querySelector('[data-testid="'+id+'"]');try{
+     const x=JSON.parse(c.dataset.capacitorRendered),v=JSON.parse(c.dataset.capacitorView);
+     return x.oilDropEnabled===enabled&&v.boxes.some(b=>b.id==='drop-dot')===enabled;
+    }catch{return false;}},{id:canvasId(host),enabled},{timeout:8000});
+    const now=await read(page,host);
+    assert.equal(await control.isChecked(),enabled,host+' live boolean input agrees with rendered state');
+    assertIndependentPhysics({...now.rendered,oilDropEnabled:false},.5,host+' oil switch preserves stage physics');
+    assert.deepEqual(Object.fromEntries(sameKeys.map(k=>[k,now.rendered[k]])),pre,host+' t=0 and all plate/probe observables preserved');
+    const box=now.view.boxes.find(b=>b.id==='drop-dot');
+    if(enabled){
+     const top=findBox(now.view,'top-plate'),bottom=findBox(now.view,'bottom-plate');
+     const y=(box.top+box.bottom)/2;
+     must(y>top.bottom&&y<bottom.top,host+' actual modeled drop paints between plates',{y,top,bottom});
+    }
+    history.push({enabled,paintedDrop:Boolean(box),plateInvariant:pre,box:box||null});
+    row.screenshots.push(await screenshot(page,host,enabled?'02-oil-enabled':'03-oil-disabled'));
+   }
+   const events=await page.evaluate(()=>window.__e02OilEvents);
+   assert.deepEqual(events.filter(e=>e.type==='change').map(e=>[e.trusted,e.checked]),[[true,true],[true,false]],host+' native user change events match both toggles');
+   must(row.errors.page.length===0&&row.errors.console.length===0&&row.errors.external.length===0&&row.errors.http.length===0,host+' no browser/external errors',row.errors);
+   row.steps.oilToggle={history,events};
+   row.status='PASS_SCOPED_E02_NATIVE_OIL_TOGGLE_'+host.toUpperCase();
+   return row;
+  }
   await installEvents(page,host);
 
   // 1. Real authored oilDrop/P-probe layer hide; geometry and observation remain physical, not a reset.
@@ -460,7 +500,7 @@ try{
  const [web,file]=await Promise.all([runHost(browser,'web',webUrl.href,report.webOrigin),runHost(browser,'file',fileUrl,report.webOrigin)]);
  report.hostClaims={web:web.status.startsWith('PASS'),file:file.status.startsWith('PASS')};
  report.hosts=[web,file];
- report.status=report.hostClaims.web&&report.hostClaims.file?'PASS_SCOPED_E02_PROBE_LAYER_AND_POINTER_CANCEL_WEB_FILE':'HOLD';
+ report.status=report.hostClaims.web&&report.hostClaims.file?PASS:'HOLD';
 }catch(error){report.status='HOLD';report.errors.push(String(error?.stack||error));}
 finally{
  if(browser)await browser.close().catch(()=>{});
@@ -470,7 +510,7 @@ finally{
  fs.writeFileSync(path.join(OUT,'report.sha256'),SHA(fs.readFileSync(rp))+'  report.json\n');
  console.log(JSON.stringify({status:report.status,source:SOURCE_COMMIT,product:PRODUCT_SOURCE,
   standalone:report.standalone,webBuild:report.webBuild,hosts:report.hosts.map(h=>({host:h.host,status:h.status,error:h.error,
-   layerHide:h.steps.layerHide,hiddenProbeNoOp:h.steps.hiddenProbeNoOp,layerShow:h.steps.layerShow,
+   oilToggle:h.steps.oilToggle,layerHide:h.steps.layerHide,hiddenProbeNoOp:h.steps.hiddenProbeNoOp,layerShow:h.steps.layerShow,
    meaningfulTouchMove:h.steps.meaningfulTouchMove,touchCancel:h.steps.touchCancel})),errors:report.errors},null,2));
 }
-if(report.status!=='PASS_SCOPED_E02_PROBE_LAYER_AND_POINTER_CANCEL_WEB_FILE')process.exitCode=1;
+if(report.status!==PASS)process.exitCode=1;

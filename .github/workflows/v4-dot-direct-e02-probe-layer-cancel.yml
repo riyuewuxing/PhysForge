@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 actual probe hit, touch cancel and anchored Web camera (R315)
+name: PhysForge Dot E02 native E02 model oil toggle only (R317)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,25 +98,19 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Only actual E02 probe layer and contact lifecycle
+      - name: Only actual E02 oil toggle with physical invariants
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/direct-offline-html/em-capacitor-millikan.html
-          PHYSFORGE_PRODUCT_SHA=165a1f3b5914ea32f71a9c6045cdd84748b1c9b6 node scripts/audit-dot-direct-e02-probe-layer-cancel.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
-      - name: Separate Web camera check on the same exact build
-        if: always()
-        run: |
-          test -e apps/web/dist/t02-build-provenance.json
-          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-web-camera.mjs
+          PHYSFORGE_PRODUCT_SHA=165a1f3b5914ea32f71a9c6045cdd84748b1c9b6 node scripts/audit-dot-direct-e02-probe-layer-cancel.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html --oil-toggle-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-e02-probe-layer-cancel
+          name: dot-direct-e02-oil-toggle
           path: |
             artifacts/premerge/
             artifacts/direct-offline-html/
-            artifacts/dot-direct-e02-probe-layer-cancel/
-            artifacts/dot-direct-e02-web-camera/
+            artifacts/dot-direct-e02-oil-toggle/
           if-no-files-found: error
           retention-days: 14
