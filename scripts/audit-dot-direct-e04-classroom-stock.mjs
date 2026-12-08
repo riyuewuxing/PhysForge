@@ -7,8 +7,12 @@ import { execFileSync } from 'node:child_process';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
 const runMode = process.argv[2] || 'both';
+const caseFilter = process.argv[3] || 'all';
 if (!['web', 'offline', 'both'].includes(runMode)) {
-  throw new Error('Usage: node scripts/audit-dot-direct-e04-classroom-stock.mjs [web|offline|both]');
+  throw new Error('Usage: node scripts/audit-dot-direct-e04-classroom-stock.mjs [web|offline|both] [all|capacitor-only]');
+}
+if (!['all', 'capacitor-only'].includes(caseFilter)) {
+  throw new Error('The optional preset filter must be all or capacitor-only');
 }
 
 const MODEL = 'em-induction-double-rod';
@@ -35,6 +39,9 @@ const cases = [
     invalid: { mass1: 6, batteryEmf: 13 }
   }
 ];
+const selectedCases = caseFilter === 'capacitor-only'
+  ? cases.filter(c => c.preset === 'single-rod-capacitor')
+  : cases;
 
 const report = {
   task: 'E04 classroom single-rod presets; scoped evidence only (not full A–G qualification)',
@@ -42,7 +49,8 @@ const report = {
   pinnedSource: BASE_SHA,
   candidateSource: process.env.GITHUB_SHA || null,
   startedAt: new Date().toISOString(),
-  presets: cases.map(c => c.preset),
+  presetFilter: caseFilter,
+  presets: selectedCases.map(c => c.preset),
   rows: [],
   images: [],
   errors: [],
@@ -50,6 +58,7 @@ const report = {
   priorRunEvidence: { runId: 48035950932, artifactId: 16156581543, artifactZipSha256: '064abe4278ad7e5e62b6a2f20e045196bc8acdf2aac1a00d914f8ac5a8156f7f' },
   priorNumericDiagnosticEvidence: { runId: 48038400610, artifactId: 16158175597, artifactZipSha256: '774f68ec3bc08ee001071836231cff42e257ea7fcc995d77c4d091080d5ba2ab', purpose: 'R97 actual rendered samples used to correct this audit oracle and integration endpoint; no product engine changes.' },
   diagnosticContract: 'Each attempted host/preset emits a row before assertions. On HOLD, preserve actual wall-clock and simulation timestamps, native input readbacks, expected/actual sampled states, independent integrals, and first failed expected-vs-actual gate. No oracle or tolerance is relaxed.',
+  samplingContract: 'Transient physics samples are only distinct actual simulation states read from the rendered canvas dataset on each requestAnimationFrame callback, plus the actual pre-play and paused terminal readbacks. No synthetic/interpolated points are used. A capacitor-only filter is available for scoped replay.',
   limitations: [
     'This audit covers only single-rod capacitor and battery-drive classroom presets; it is not full model acceptance.',
     'Standalone file-origin E04 does not expose the native canvas handle path. The file run records that unavailable gesture and verifies the equivalent physical rail-width change through the actual inspector range control.',
@@ -106,6 +115,93 @@ function recordFailure(row, error, phase) {
     independentIntegrals: row.physicsDiagnostic?.integrals || null,
     energyClosure: row.physicsDiagnostic?.energyClosure || null
   };
+}
+
+const FRAME_TRACE_KEY = '__PF_E04_NATIVE_FRAME_TRACE__';
+
+async function startNativeFrameSampling(page, offline) {
+  const armed = await page.evaluate(async ({ testId, traceKey }) => {
+    const canvas = document.querySelector('[data-testid="' + testId + '"]');
+    if (!canvas) throw new Error('Cannot start native frame sampling; rendered canvas is missing: ' + testId);
+    const trace = {
+      active: true,
+      startedAt: new Date().toISOString(),
+      startedWallClockUnixMs: Date.now(),
+      frameCallbackCount: 0,
+      samples: [],
+      lastSimulationTimeSeconds: null
+    };
+    window[traceKey] = trace;
+    const tick = () => {
+      if (!trace.active) return;
+      trace.frameCallbackCount += 1;
+      let state = null;
+      try { state = JSON.parse(canvas.dataset.inductionRendered || 'null'); }
+      catch (error) { trace.parseErrors = (trace.parseErrors || []).concat(String(error)); }
+      if (state && Number.isFinite(state.t) &&
+          (trace.lastSimulationTimeSeconds === null || state.t > trace.lastSimulationTimeSeconds + 1e-9)) {
+        const now = new Date();
+        trace.samples.push({
+          source: 'requestAnimationFrame snapshot of actual rendered canvas dataset',
+          capturedAt: now.toISOString(),
+          wallClockUnixMs: now.getTime(),
+          frameCallbackTimeMs: performance.now(),
+          simulationTimeSeconds: state.t,
+          actual: {
+            x1Meters: Number.isFinite(state.x1) ? state.x1 : null,
+            velocity1MPerS: Number.isFinite(state.v1) ? state.v1 : null,
+            currentA: Number.isFinite(state.current) ? state.current : null,
+            railWidthM: Number.isFinite(state.railWidth) ? state.railWidth : null,
+            magneticBT: Number.isFinite(state.magneticB) ? state.magneticB : null
+          }
+        });
+        trace.lastSimulationTimeSeconds = state.t;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    await new Promise(resolve => requestAnimationFrame(() => resolve(true)));
+    return {
+      armed: true,
+      canvasTestId: testId,
+      firstActualSimulationTimeSeconds: trace.samples[0]?.simulationTimeSeconds ?? null,
+      firstFrameCapturedAt: trace.samples[0]?.capturedAt ?? null,
+      frameCallbackCountAtArm: trace.frameCallbackCount
+    };
+  }, { testId: CANVAS(offline), traceKey: FRAME_TRACE_KEY });
+  assert.ok(armed.armed && armed.frameCallbackCountAtArm >= 1,
+    'native requestAnimationFrame sampler must be armed before Play');
+  return armed;
+}
+
+async function stopNativeFrameSampling(page) {
+  return page.evaluate(traceKey => {
+    const trace = window[traceKey];
+    if (!trace) throw new Error('Native frame sampler disappeared before Pause');
+    trace.active = false;
+    const stopped = new Date();
+    return {
+      startedAt: trace.startedAt,
+      startedWallClockUnixMs: trace.startedWallClockUnixMs,
+      stoppedAt: stopped.toISOString(),
+      stoppedWallClockUnixMs: stopped.getTime(),
+      frameCallbackCount: trace.frameCallbackCount,
+      parseErrors: trace.parseErrors || [],
+      samples: trace.samples
+    };
+  }, FRAME_TRACE_KEY);
+}
+
+function mapNativeFrameSamples(frameTrace, initialTime, finalTime) {
+  return frameTrace.samples
+    .filter(sample => sample.simulationTimeSeconds > initialTime + 1e-9 &&
+      sample.simulationTimeSeconds <= finalTime + 1e-9)
+    .map(sample => ({
+      t: sample.simulationTimeSeconds,
+      current: sample.actual.currentA,
+      v1: sample.actual.velocity1MPerS,
+      x1: sample.actual.x1Meters
+    }));
 }
 
 async function screenshot(page, host, preset, tag) {
@@ -396,7 +492,7 @@ function validateSeries(row, p, samples, final) {
     parameters:p,
     sampleCount:samples.length,
     sampleTimesSeconds:samples.map(s=>s.t),
-    actualSampleTrace:row.actualSamples,
+    actualSampleTrace:row.nativeFrameSampling?.samples || row.actualSamples,
     maxSampleGapSeconds:gaps.length?Math.max(...gaps):null,
     checkedSampleReadbacks:checkedSamples,
     maximumAbsoluteError:{currentA:maxCurrentErr,velocityMPerS:maxSpeedErr,positionM:maxPositionErr,signedKvlV:maxKvlErr},
@@ -680,9 +776,10 @@ async function runCase(browser, site, offline, config) {
     assert.ok(initialCurrentPass,
       'actual initial rendered current must have the correct signed Faraday/source circuit value');
 
-    const samples = [afterEdits];
+    const pollSamples = [afterEdits];
     phase='transient-sampling';
     checkpoint(phase,{targetTimeSeconds:config.targetTime,initialSample:row.lastActualSample});
+    row.nativeFrameSamplerArmed = await startNativeFrameSampling(page, offline);
     await page.getByTestId(PLAY(offline)).click();
     const deadline = Date.now() + 24000;
     let lastT = afterEdits.t;
@@ -690,7 +787,7 @@ async function runCase(browser, site, offline, config) {
       await page.waitForTimeout(20);
       const state = await readState(page, offline);
       if (state && Number.isFinite(state.t) && state.t > lastT + 1e-7) {
-        samples.push(state);
+        pollSamples.push(state);
         recordActualSample(row,state,'real rendered browser poll');
         lastT = state.t;
       }
@@ -708,6 +805,26 @@ async function runCase(browser, site, offline, config) {
     row.finalCapturedAt=new Date().toISOString();
     recordActualSample(row,final,'paused final rendered state');
     assert.ok(final && final.t >= config.targetTime, 'pause must preserve the sampled physical state');
+    const frameTrace = await stopNativeFrameSampling(page);
+    const frameGaps = frameTrace.samples.slice(1).map((sample, i) =>
+      sample.simulationTimeSeconds - frameTrace.samples[i].simulationTimeSeconds);
+    const frameWallGaps = frameTrace.samples.slice(1).map((sample, i) =>
+      sample.wallClockUnixMs - frameTrace.samples[i].wallClockUnixMs);
+    row.nativeFrameSampling = {
+      method: 'requestAnimationFrame snapshot of existing rendered canvas data; distinct actual simulation timestamps only',
+      canvasTestId: CANVAS(offline),
+      startedAt: frameTrace.startedAt,
+      startedWallClockUnixMs: frameTrace.startedWallClockUnixMs,
+      stoppedAt: frameTrace.stoppedAt,
+      stoppedWallClockUnixMs: frameTrace.stoppedWallClockUnixMs,
+      frameCallbackCount: frameTrace.frameCallbackCount,
+      distinctActualStateCount: frameTrace.samples.length,
+      maxDistinctStateGapSeconds: frameGaps.length ? Math.max(...frameGaps) : null,
+      maxWallClockSampleGapMs: frameWallGaps.length ? Math.max(...frameWallGaps) : null,
+      parseErrors: frameTrace.parseErrors,
+      samples: frameTrace.samples
+    };
+    const samples = [afterEdits, ...mapNativeFrameSamples(frameTrace, afterEdits.t, final.t)];
     const previousSample=samples[samples.length-1];
     assert.ok(!previousSample || final.t >= previousSample.t - 1e-9,
       'paused terminal state must not precede the latest actual transient sample');
@@ -723,6 +840,9 @@ async function runCase(browser, site, offline, config) {
       reachedTargetTimeSeconds:lastSeen?.t??null,
       finalPausedTimeSeconds:final?.t??null,
       sampleCount:samples.length,
+      nativeFrameSampleCount:row.nativeFrameSampling.distinctActualStateCount,
+      nativeFrameMaxGapSeconds:row.nativeFrameSampling.maxDistinctStateGapSeconds,
+      pollSampleCount:pollSamples.length,
       sampleTimesSeconds:samples.map(s=>s.t)
     };
     checkpoint('final-rendered-state',{final,playback:row.playback});
@@ -755,7 +875,7 @@ async function main() {
   let site = null;
   try {
     if (runMode === 'web' || runMode === 'both') site = await startDistServer();
-    for (const config of cases) {
+    for (const config of selectedCases) {
       if (runMode === 'web' || runMode === 'both') {
         try { await runCase(browser, site, false, config); }
         catch (e) { report.errors.push({ host: 'web', preset: config.preset, error: String(e.stack || e) }); }
@@ -766,7 +886,7 @@ async function main() {
       }
     }
     if (runMode === 'both') {
-      for (const config of cases) {
+      for (const config of selectedCases) {
         const web=report.rows.find(row=>row.host==='web'&&row.preset===config.preset);
         const file=report.rows.find(row=>row.host==='file'&&row.preset===config.preset);
         if(!web||!file){
@@ -799,8 +919,8 @@ async function main() {
       }
     }
     if (report.errors.length) { report.status='HOLD'; throw new Error('E04 scoped audit failures: ' + report.errors.length); }
-    if (runMode === 'both' && report.rows.length !== 4) throw new Error('Expected two presets on two hosts');
-    if (runMode !== 'both' && report.rows.length !== 2) throw new Error('Expected two scoped presets on one host');
+    const expectedRows = selectedCases.length * (runMode === 'both' ? 2 : 1);
+    if (report.rows.length !== expectedRows) throw new Error('Expected ' + expectedRows + ' scoped rows, got ' + report.rows.length);
     report.status = runMode === 'both' ? 'PASS_SCOPED_WEB_FILE' : 'PASS_SCOPED_' + runMode.toUpperCase();
     report.finishedAt = new Date().toISOString();
     console.log('E04 SCOPED DIRECT CLASSROOM AUDIT: ' + report.status);
