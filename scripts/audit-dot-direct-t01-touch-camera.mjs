@@ -160,14 +160,14 @@ async function waitCapture(page,ids,timeout=2000){
     return ids.every(id=>!!c?.hasPointerCapture?.(id)&&e.some(q=>q.type==='gotpointercapture'&&q.trusted&&q.pointerType==='touch'&&q.targetCanvas&&q.pointerId===id&&q.captured));
   },{id:CANVAS_ID,ids},{timeout});
 }
-async function nativePinch(context,page,pair){
+async function nativePinch(cdp,page,pair){
   const touchEnv=await page.evaluate(()=>({
     maxTouchPoints:navigator.maxTouchPoints,hasTouchEvent:'ontouchstart'in window,
     pointerCoarse:matchMedia('(pointer: coarse)').matches
   }));
   must(touchEnv.maxTouchPoints>=2,'Web Chromium touch emulation does not expose two points',touchEnv);
   await clearTrace(page);
-  const cdp=await context.newCDPSession(page);let active=false,first={...pair.a},second={...pair.b},nudge1=null,nudge2=null;
+  let active=false,first={...pair.a},second={...pair.b},nudge1=null,nudge2=null;
   try{
     await touchDispatch(cdp,'touchStart',[first]);active=true;
     await waitForCanvasDowns(page,1);
@@ -229,7 +229,6 @@ async function nativePinch(context,page,pair){
       physicsInvariant:true,events};
   }finally{
     if(active)await touchDispatch(cdp,'touchCancel',[]).catch(()=>{});
-    await cdp.detach();
   }
 }
 function targetPinWorld(startState,handle,targetL){
@@ -241,11 +240,11 @@ function targetPinWorld(startState,handle,targetL){
   close(handle.world.y,expectedStart,1e-9,'R214 runtime pin world position differs from authored cylinder geometry');
   return{world:{x:handle.world.x,y:-.96+targetL*dyPerL},dyPerL,maxVolumeL:vmax,expectedStartY:expectedStart};
 }
-async function nativeDirectTouch(context,page,start,end){
+async function nativeDirectTouch(cdp,page,start,end){
   const hits=await canvasHitTests(page,[{label:'handle-start',...start},{label:'handle-end',...end}]);
   must(hits.every(h=>h.targetCanvas&&h.insideCanvasRect),'Native pin touch endpoint misses canvas',{hits});
   await clearTrace(page);
-  const cdp=await context.newCDPSession(page);let active=false,point={...start},nudge=null;
+  let active=false,point={...start},nudge=null;
   try{
     await touchDispatch(cdp,'touchStart',[{...point,id:51}]);active=true;
     await waitForCanvasDowns(page,1);
@@ -277,21 +276,20 @@ async function nativeDirectTouch(context,page,start,end){
     return{pointerDown:down,capturedPointer:captured,pointerUp:up,nudge,from:start,to:end,hits,events};
   }finally{
     if(active)await touchDispatch(cdp,'touchCancel',[]).catch(()=>{});
-    await cdp.detach();
   }
 }
-async function nativeHiddenTap(context,page,point){
+async function nativeHiddenTap(cdp,page,point){
   const hit=(await canvasHitTests(page,[{label:'hidden-former-handle',...point}]))[0];
   must(hit.targetCanvas&&hit.insideCanvasRect,'Hidden handle coordinate no longer maps to the canvas',{hit});
   await clearTrace(page);
-  const cdp=await context.newCDPSession(page);let active=false;
+  let active=false;
   try{
     await touchDispatch(cdp,'touchStart',[{...point,id:61}]);active=true;await page.waitForTimeout(40);
     await touchDispatch(cdp,'touchEnd',[]);active=false;await page.waitForTimeout(120);
     const events=await trace(page),down=events.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch');
     must(down&&down.targetCanvas,'Hidden-layer negative control did not deliver a trusted touch to the canvas',{hit,events});
     return{pointerDown:down,hit,events};
-  }finally{if(active)await touchDispatch(cdp,'touchCancel',[]).catch(()=>{});await cdp.detach();}
+  }finally{if(active)await touchDispatch(cdp,'touchCancel',[]).catch(()=>{});}
 }
 async function canvasBackingHash(c){
   const data=await c.evaluate(el=>el.toDataURL('image/png'));
@@ -322,6 +320,7 @@ async function runWeb(origin){
   report.input.webOrigin=origin;report.input.runnerHead=gitHead();
   const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',hasTouch:true,offline:false,serviceWorkers:'block'});
   const page=await context.newPage();page.setDefaultTimeout(15000);
+  let cdp=null;
   const errors={page:[],console:[],external:[]};report.web.errors=errors;
   page.on('pageerror',e=>errors.page.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.console.push(m.text());});
@@ -332,6 +331,9 @@ async function runWeb(origin){
     return route.continue();
   });
   try{
+    cdp=await context.newCDPSession(page);
+    await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+    report.web.touchEmulation={status:'CONFIGURED_BEFORE_NAVIGATION',maxTouchPoints:2,samePageSessionUsedForAllTouchEvents:true};
     await page.goto(origin+'/PhysForge/?model='+MODEL,{waitUntil:'domcontentloaded',timeout:30000});
     await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')===id,MODEL,{timeout:30000});
     const c=canvas(page);await c.waitFor({state:'visible'});await c.scrollIntoViewIfNeeded();
@@ -356,7 +358,7 @@ async function runWeb(origin){
     report.web.baselinePhysical=physical(initial);await screenshot(page,c,'web-stock-before');
     const pair=await freePinchPair(page,v0,box0,d0.handles);
     report.web.camera={status:'RUNNING',candidatePair:{a:pair.a,b:pair.b,hits:pair.hits,rejectedCandidates:pair.rejectedCandidates}};
-    const cameraResult=await nativePinch(context,page,pair);
+    const cameraResult=await nativePinch(cdp,page,pair);
     report.web.camera=cameraResult;
     await screenshot(page,c,'web-after-native-camera-pinch');
     let s=await thermo(page),d=await targets(page),v=await view(page);
@@ -365,7 +367,7 @@ async function runWeb(origin){
     const before=physical(s),handle=d.handles.find(h=>h.id==='pin-volume');
     const target=targetPinWorld(s,handle,5.5),start=await pagePoint(c,handle.screen,v);
     const end=await pagePoint(c,worldToScreen(v,target.world),v),canvasBox=await c.boundingBox();
-    const direct=await nativeDirectTouch(context,page,start,end);
+    const direct=await nativeDirectTouch(cdp,page,start,end);
     await waitParams(page,{pinVolumeL:5.5});
     s=await thermo(page);d=await targets(page);
     const changed=Object.fromEntries(PARAM_KEYS.filter(k=>before[k]!==s[k]).map(k=>[k,{before:before[k],after:s[k]}]));
@@ -393,7 +395,7 @@ async function runWeb(origin){
       'Hidden apparatus must remove its actual pin handle from direct targets',hidden);
     const hiddenPoint=visiblePoint;
     await screenshot(page,c,'web-apparatus-hidden');
-    const hiddenTouch=await nativeHiddenTap(context,page,hiddenPoint);
+    const hiddenTouch=await nativeHiddenTap(cdp,page,hiddenPoint);
     await page.waitForTimeout(120);
     const afterHidden=await thermo(page),afterHiddenPhysical=physical(afterHidden),hiddenView=await view(page);
     must(JSON.stringify(afterHiddenPhysical)===JSON.stringify(visibleState),
@@ -418,7 +420,7 @@ async function runWeb(origin){
     report.web.status='HOLD';report.web.failure=String(error?.stack||error);
     failed.push(String(error?.message||error));
     try{await screenshot(page,canvas(page),'web-failure-state');}catch{}
-  }finally{await context.close();}
+  }finally{if(cdp)await cdp.detach();await context.close();}
 }
 async function main(){
   const requested=args['web-origin']?args['web-origin'].replace(/\/$/,''):null;
