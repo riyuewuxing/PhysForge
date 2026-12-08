@@ -310,6 +310,7 @@ async function run() {
     fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     await context.close();
     await browser.close();
+    if (site?.server) await new Promise(resolve => { site.server.close(resolve); site.server.closeAllConnections?.(); });
   }
 }
 await run();

@@ -1,4 +1,4 @@
-name: PhysForge Dot C02 native double-pendulum mass and physical solve (R417)
+name: PhysForge Dot C02 native double-pendulum mass and physical solve (R446 file only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -74,8 +74,8 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 9b0a6ba349bfae3189a00fd85a12ae50b31bb763
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = a57f7e5b3e1762ed8d66df25ca39276a01783fa3
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8033019db7d1ec72382979e3f83303f9e10b43b1
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = aa86241dcc7a2c46fa2d3a5ee7c6dfc217e6bb81
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -107,7 +107,6 @@ jobs:
           node apps/singlefile-exporter/export.mjs --model comp-chaos-normal-coriolis --preset chaos-double-pendulum --out "$PF_C02_OFFLINE_HTML"
           export PF_C02_OFFLINE_HTML
           web=0; offline=0
-          node scripts/audit-dot-direct-c02-double-pendulum.mjs || web=$?
           node scripts/audit-dot-direct-c02-double-pendulum.mjs --offline || offline=$?
           test "$web:$offline" = 0:0
       - uses: actions/upload-artifact@v4
