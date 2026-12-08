@@ -54,3 +54,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R132 authoritative checkpoint
 
 [New exact E02 and B3/E01 receipts](RECEIPT_R128_R129_R132.md): 42/42 representative, 103/256 web, 100/256 file, 100/256 both (39.1%), one C01 strict direct candidate, six explicit scope holds. R131 actual M11 test and R132 E01 remaining native file/ T02 distinct visual gates remain pending. B2 all declared real rail roles both now proven, but R130 camera-only candidate awaits actual evidence. No central merge or official admission.
+
+## R137 authoritative checkpoint
+
+[R137 root receipt](RECEIPT_R137_CAMERA_B4_M01.md): 42/42 represented, 104 web, 101 file and both (39.5%), C01 1/42 full direct candidate, six scope holds. E01 focused native offline camera exercise proved; B4 ideal spring scoped both. M01 exact public run pending; no new full candidate claim.
