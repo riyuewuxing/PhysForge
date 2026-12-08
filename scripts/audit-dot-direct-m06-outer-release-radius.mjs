@@ -61,7 +61,7 @@ for(const [file,expected] of PINS){
   assert.equal(workingBlob,expected,'M06 candidate dependencies changed since pinned R395: '+file);
   report.sourcePins.push({file,blob:workingBlob});
 }
-report.provenance={branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),source,sourceBase:SOURCE_BASE,productUnderTest:PRODUCT};
+report.provenance={branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),source:SOURCE,sourceBase:SOURCE_BASE,productUnderTest:PRODUCT};
 
 let site=null,browser=null,context=null,page=null;
 const sliderId=key=>(offline?'sf-param-':'param-slider-')+key;
