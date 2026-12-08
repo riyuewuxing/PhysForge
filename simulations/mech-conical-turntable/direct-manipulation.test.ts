@@ -10,7 +10,7 @@ const preset=(id:string)=>resolvePluginParams(plugin.paramSchema,conicalTurntabl
 
 describe('M07 initialized-apparatus direct manipulation',()=>{
   it('edits actual disk radii only through visible radial construction and rebuilds a valid taut-rope initial state',()=>{
-    const p=preset('turntable-balanced'),s=createInitialState(p);
+    const p=preset('turntable-friction-flip'),s=createInitialState(p);
     const handles=plugin.getControlHandles!(s,p),a=handles.find(h=>h.id==='radius-a')!,b=handles.find(h=>h.id==='radius-b')!;
     expect(a.requiredLayer).toBe('construction');
     expect(a.position).toEqual(s.a);
@@ -18,11 +18,11 @@ describe('M07 initialized-apparatus direct manipulation',()=>{
     expect(a.hitSegment).toEqual({from:{x:0,y:0},to:s.a});
     expect(b.requiredLayer).toBe('construction');
     expect(b.position).toEqual(s.b);
-    expect(a.onDrag({x:.94,y:0})).toEqual({radiusA:.9});
+    expect(a.onDrag({x:-.94,y:0})).toEqual({radiusA:.9});
     expect(a.onDrag({x:Infinity,y:0})).toEqual({});
-    expect(b.onDrag({x:0,y:0})).toEqual({radiusB:.8});
+    expect(b.onDrag({x:.8,y:0})).toEqual({radiusB:.8});
 
-    const changed={...p,...a.onDrag({x:.94,y:0}),...b.onDrag({x:0,y:0})};
+    const changed={...p,...a.onDrag({x:-.94,y:0}),...b.onDrag({x:.8,y:0})};
     const next=createInitialState(changed);
     expect(next.rA).toBeCloseTo(changed.radiusA,12);
     expect(next.rB).toBeCloseTo(changed.radiusB,12);
