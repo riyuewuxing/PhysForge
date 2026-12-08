@@ -211,7 +211,9 @@ export const mechProjectileCouplingPlugin = Object.assign(defineSimulationPlugin
         color:'#c4b5fd',
         onDrag:(wp:{x:number;y:number})=>{
           if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {troughRadius:params.troughRadius};
-          const raw=Math.hypot(wp.x-radius,wp.y);
+          // Left lip stays at x=0, half-width R, right lip x=2R.
+          // Moving vertically does not resize a horizontal lip control.
+          const raw=wp.x/2;
           const bounded=Math.max(1,Math.min(5,raw));
           return {troughRadius:Math.round(bounded*2)/2};
         }
@@ -266,6 +268,15 @@ export const mechProjectileCouplingPlugin = Object.assign(defineSimulationPlugin
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const d=projectileDiagram(s,p),m=createWorldMapper(vp),paper=vp.theme==='projector';
+    if(ctx.canvas?.dataset){
+      const arc=p.mode==='semicircle-trough'&&p.launchAngleDeg===0&&layers.has('surface')
+        ?d.items.find(item=>item.role==='surface'&&item.primitive.kind==='arc')?.primitive:undefined;
+      if(arc?.kind==='arc')ctx.canvas.dataset.classroomTrough=JSON.stringify({
+        t:s.t,arc:{cx:arc.cx,cy:arc.cy,r:arc.r},
+        state:{x:s.x,y:s.y,vx:s.vx,vy:s.vy,kineticEnergy:computeObservables(s,p).kineticEnergy},
+        viewport:{width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY}
+      });else delete ctx.canvas.dataset.classroomTrough;
+    }
     const mark=Math.max(1,Math.min(3,vp.width/1280,vp.height/720));
     const fontPx=Math.round(13*mark),boldFont='bold '+fontPx+'px sans-serif',regularFont=fontPx+'px sans-serif',labelHeight=Math.round(fontPx+10*mark);
     const bgColor=paper?'rgba(255,255,255,0.88)':'rgba(11,15,23,0.78)';

@@ -67,7 +67,8 @@ describe('M04 safe classroom direct-manipulation candidate',()=>{
     const radius=plugin.getControlHandles!(sTrough,pTrough).find(h=>h.id==='trough-radius')!;
     expect(radius.position).toEqual({x:2*pTrough.troughRadius,y:0});
     expect(radius.origin).toEqual({x:pTrough.troughRadius,y:0});
-    expect(radius.onDrag({x:4,y:0})).toEqual({troughRadius:1.5});
+    expect(radius.onDrag({x:4,y:0})).toEqual({troughRadius:2});
+    expect(radius.onDrag({x:4,y:3})).toEqual({troughRadius:2});
     expect(radius.onDrag({x:100,y:0})).toEqual({troughRadius:5});
     expect(radius.onDrag({x:0,y:Number.NaN})).toEqual({troughRadius:pTrough.troughRadius});
   });
