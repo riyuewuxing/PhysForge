@@ -58,7 +58,7 @@ const report = {
   priorRunEvidence: { runId: 48035950932, artifactId: 16156581543, artifactZipSha256: '064abe4278ad7e5e62b6a2f20e045196bc8acdf2aac1a00d914f8ac5a8156f7f' },
   priorNumericDiagnosticEvidence: { runId: 48038400610, artifactId: 16158175597, artifactZipSha256: '774f68ec3bc08ee001071836231cff42e257ea7fcc995d77c4d091080d5ba2ab', purpose: 'R97 actual rendered samples used to correct this audit oracle and integration endpoint; no product engine changes.' },
   diagnosticContract: 'Each attempted host/preset emits a row before assertions. On HOLD, preserve actual wall-clock and simulation timestamps, native input readbacks, expected/actual sampled states, independent integrals, and first failed expected-vs-actual gate. No oracle or tolerance is relaxed.',
-  samplingContract: 'Transient physics samples are only distinct actual simulation states read from the rendered canvas dataset on each requestAnimationFrame callback, plus the actual pre-play and paused terminal readbacks. No synthetic/interpolated points are used. A capacitor-only filter is available for scoped replay.',
+  samplingContract: 'Transient physics samples are only distinct actual simulation states read from the rendered canvas dataset on each requestAnimationFrame callback, plus the actual pre-play and paused terminal readbacks. No synthetic/interpolated points are used. For the 0.1394 s capacitor time constant, the existing Joule quadrature gate needs at most one 60 Hz state interval; slower sampling must HOLD or use a separate real native step capture, never synthetic points. A capacitor-only filter is available for scoped replay.',
   limitations: [
     'This audit covers only single-rod capacitor and battery-drive classroom presets; it is not full model acceptance.',
     'Standalone file-origin E04 does not expose the native canvas handle path. The file run records that unavailable gesture and verifies the equivalent physical rail-width change through the actual inspector range control.',
@@ -521,7 +521,7 @@ function validateSeries(row, p, samples, final) {
     parameters:p,
     sampleCount:samples.length,
     sampleTimesSeconds:samples.map(s=>s.t),
-    samplingCadence:{ source:'actual rendered canvas dataset snapshots', earlyWindowSeconds, maxEarlySampleGapSeconds, maxSampleGapSeconds, maximumAllowedGapSeconds:1/30+1e-6 },
+    samplingCadence:{ source:'actual rendered canvas dataset snapshots', earlyWindowSeconds, maxEarlySampleGapSeconds, maxSampleGapSeconds, maximumAllowedGapSeconds:1/60+1e-6 },
     actualSampleTrace:row.nativeFrameSampling?.samples || row.actualSamples,
     maxSampleGapSeconds:gaps.length?Math.max(...gaps):null,
     checkedSampleReadbacks:checkedSamples,
@@ -556,14 +556,14 @@ function validateSeries(row, p, samples, final) {
     {parseErrors:0},
     {parseErrors:row.nativeFrameSampling?.parseErrors || []},
     row.preset+' rendered canvas state must remain readable on each captured frame');
-  failGate('actual rendered samples resolve the initial transient at at least 30 frames/s',
-    Number.isFinite(maxEarlySampleGapSeconds) && maxEarlySampleGapSeconds <= 1/30 + 1e-6,
-    {maxEarlySampleGapSecondsAtMost:1/30+1e-6,earlyWindowSeconds},
+  failGate('actual rendered samples resolve the initial transient at at least 60 frames/s',
+    Number.isFinite(maxEarlySampleGapSeconds) && maxEarlySampleGapSeconds <= 1/60 + 1e-6,
+    {maxEarlySampleGapSecondsAtMost:1/60+1e-6,earlyWindowSeconds},
     {maxEarlySampleGapSeconds,earlyWindowSeconds,sampleTimesSeconds:samples.filter(s=>s.t<=earlyWindowSeconds+1e-9).map(s=>s.t)},
     row.preset+' actual rendered states must sample the rapidly changing initial transient at native-frame cadence');
-  failGate('actual rendered transient samples contain no gap beyond one 30 Hz frame',
-    Number.isFinite(maxSampleGapSeconds) && maxSampleGapSeconds <= 1/30 + 1e-6,
-    {maxSampleGapSecondsAtMost:1/30+1e-6},
+  failGate('actual rendered transient samples contain no gap beyond one 60 Hz update',
+    Number.isFinite(maxSampleGapSeconds) && maxSampleGapSeconds <= 1/60 + 1e-6,
+    {maxSampleGapSecondsAtMost:1/60+1e-6},
     {maxSampleGapSeconds,sampleCount:samples.length},
     row.preset+' actual render samples must not skip more than one 30 Hz frame');
   failGate('rendered current vs independent transient',
