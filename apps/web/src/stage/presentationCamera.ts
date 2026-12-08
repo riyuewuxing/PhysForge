@@ -115,6 +115,15 @@ export function fitDenseWorkbenchDiagram(id: string, p: ParamRecord, viewport: V
   return fitAtomicCamera(id==='modern-photoelectric-compton'&&quantumPortrait(viewport)?{...viewport,scale:4}:viewport, bounds, [], safe);
 }
 
+/** Direct, wide reference thermal composition: the real measured free lane
+ * is authoritative, not the plugin's small natural view or obsolete gutters.
+ * This helper has no camera ownership; the caller must exclude manual views,
+ * Story, replay, alternate frames and active parameter handles. */
+export function fitThermalReferenceDiagram(viewport:Viewport,safe:Parameters<typeof fitAtomicCamera>[3]){
+  if(viewport.width<600||viewport.height<340||safe.right-safe.left<300||safe.bottom-safe.top<220)return null;
+  return fitAtomicCamera({...viewport,scale:4},THERMAL_BOUNDS,[],safe);
+}
+
 /** The shell reserves the title, formula and controls outside these canvases.
  * Fit the diagram in the actual stage, using the same transform for handles and physics.
  * A fixed pixel margin also protects strokes and the ordinary label hit targets.
