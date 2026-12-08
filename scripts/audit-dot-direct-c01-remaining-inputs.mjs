@@ -163,7 +163,7 @@ async function setLocal(page, groupId, key, value, select = false) {
   const observed = await page.getByTestId('direct-scalar-value-' + key).inputValue();
   assert.equal(observed, String(value), 'local scalar failed to persist: ' + key);
   await closeGroup(page, opened.trigger);
-  return { key, value: String(value), model: current.rolling[key === 'massKg' ? 'm' : key === 'radiusM' ? 'R' : key] };
+  return { ...current, key, value: String(value), model: current.rolling[key === 'massKg' ? 'm' : key === 'radiusM' ? 'R' : key] };
 }
 async function setMainSelect(page, key, value) {
   const field = mainParam(page, key);
@@ -632,7 +632,7 @@ async function runRace() {
     const boundsRing = assertRaceBounds(f, 'race local shape edit');
     const highlightRing = await assertLabelsAndHighlight(page, f, 'race selected thin ring');
     const anchorRing = await assertLocalAnchor(page, canvas, f, 'race selected thin ring');
-    assert.ok(Math.abs(anchorRing.anchor.y - anchor0.anchor.y) > 50,
+    assert.ok(Math.abs(anchorRing.body.y - anchor0.body.y) > 50,
       'object-local selector moves to the newly selected body row');
     await screenshot(page, 'race-local-selected-thin-ring');
 

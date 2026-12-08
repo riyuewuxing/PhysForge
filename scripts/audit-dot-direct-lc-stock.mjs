@@ -54,19 +54,33 @@ const cases=[
 ];
 
 if(mode==='both'){
-  for(const phase of ['web','offline'])execFileSync(process.execPath,[path.resolve(process.argv[1]),phase],{stdio:'inherit',env:process.env});
-  const web=JSON.parse(fs.readFileSync('artifacts/dot-direct-lc-web/report.json','utf8'));
-  const file=JSON.parse(fs.readFileSync('artifacts/dot-direct-lc-offline/report.json','utf8'));
-  assert.deepEqual(web.errors,[]);assert.deepEqual(file.errors,[]);
-  assert.equal(web.rows.length,4);assert.equal(file.rows.length,4);
-  const comparable=r=>r.rows.map(x=>({preset:x.preset,mode:x.mode,inputs:x.inputs,initial:x.initialAfterEdit,
-    eventKinds:x.interactions.map(e=>e.kind),zero:x.zeroBaseline?{inputs:x.zeroBaseline.inputs,initial:x.zeroBaseline.initial}:null}));
-  assert.deepEqual(comparable(web),comparable(file),'web/file selected inputs and t=0 readbacks must agree; timed samples are independently formula-checked in each host');
+  const childErrors={};
+  for(const phase of ['web','offline']){
+    try{execFileSync(process.execPath,[path.resolve(process.argv[1]),phase],{stdio:'inherit',env:process.env});}
+    catch(e){childErrors[phase]=String(e.stack??e);}
+  }
+  const readReport=path=>{try{return JSON.parse(fs.readFileSync(path,'utf8'));}catch(e){return null;}};
+  const web=readReport('artifacts/dot-direct-lc-web/report.json'),file=readReport('artifacts/dot-direct-lc-offline/report.json');
+  const hostPass=r=>Boolean(r&&r.status==='PASS_SCOPED'&&r.rows?.length===4&&r.rows.every(x=>x.status==='PASS_SCOPED')&&r.errors?.length===0);
+  let parityError=null;
+  if(hostPass(web)&&hostPass(file)){
+    const comparable=r=>r.rows.map(x=>({preset:x.preset,mode:x.mode,inputs:x.inputs,initial:x.initialAfterEdit,
+      eventKinds:x.interactions.map(e=>e.kind),zero:x.zeroBaseline?{inputs:x.zeroBaseline.inputs,initial:x.zeroBaseline.initial}:null}));
+    try{assert.deepEqual(comparable(web),comparable(file),'web/file selected inputs and t=0 readbacks must agree; timed states are independently formula-checked in each host');}
+    catch(e){parityError=String(e.stack??e);}
+  }
+  const status=Object.keys(childErrors).length===0&&hostPass(web)&&hostPass(file)&&parityError===null?'PASS_SCOPED':'FAIL';
   fs.mkdirSync('artifacts/dot-direct-lc',{recursive:true});
-  fs.writeFileSync('artifacts/dot-direct-lc/summary.json',JSON.stringify({source,createdAt:createdAt(),status:'PASS_SCOPED',
-    scope:cases.map(c=>c.preset),parity:'native web and file:// input/readback parity; timed states checked independently',
+  fs.writeFileSync('artifacts/dot-direct-lc/summary.json',JSON.stringify({source,createdAt:createdAt(),status,
+    scope:cases.map(c=>c.preset),parity:status==='PASS_SCOPED'?'native web and file:// input/readback parity; timed states independently formula-checked':'NOT_PASSED',
     web:'artifacts/dot-direct-lc-web/report.json',offline:'artifacts/dot-direct-lc-offline/report.json',
+    webStatus:web?.status??'NO_REPORT',offlineStatus:file?.status??'NO_REPORT',hostErrors:childErrors,parityError,
+    failedRows:{web:web?.rows?.filter(x=>x.status!=='PASS_SCOPED').map(x=>({preset:x.preset,status:x.status,error:x.error}))??[],
+      offline:file?.rows?.filter(x=>x.status!=='PASS_SCOPED').map(x=>({preset:x.preset,status:x.status,error:x.error}))??[]},
+    frequencyPhase:{web:web?.rows?.filter(x=>x.frequencyPhase).map(x=>({preset:x.preset,...x.frequencyPhase}))??[],
+      offline:file?.rows?.filter(x=>x.frequencyPhase).map(x=>({preset:x.preset,...x.frequencyPhase}))??[]},
     rows:4,taxonomy,unsupported,strictSignoff:false},null,2));
+  if(status!=='PASS_SCOPED')throw new Error('E09 web/file run ended FAIL; both host phases ran where possible and per-preset failures are preserved in summary.json');
   console.log('E09 ideal-LC web/file input and analytic parity: PASS_SCOPED; not formal signoff');
   process.exit(0);
 }
@@ -113,13 +127,52 @@ async function input(page,key){
   const el=page.getByTestId(paramId(key));await el.waitFor({state:'attached'});
   return Number(await el.inputValue());
 }
-async function expectInputs(page,values){
-  for(const [key,value] of Object.entries(values)){
-    const actual=await input(page,key);
-    if(typeof value==='number')near(actual,value,'native input '+key,1e-9);
-    else assert.equal(actual,value,'native input '+key);
-  }
+const numericFieldsByMode={
+  'lc-undamped':['initialChargeC','inductanceH','capacitanceF'],
+  'rlc-damped':['resistanceR','inductanceH','capacitanceF','initialChargeC'],
+  'rlc-ac-resonance':['driveOmega','resistanceR','driveVoltAmpUm','inductanceH','capacitanceF']
+};
+const allNumericFields=['inductanceH','capacitanceF','resistanceR','initialChargeC','driveVoltAmpUm','driveOmega'];
+function isExactResonance(p){
+  return p?.mode==='rlc-ac-resonance'&&Number.isFinite(p.inductanceH)&&Number.isFinite(p.capacitanceF)&&
+    Number.isFinite(p.driveOmega)&&Math.abs(p.driveOmega-1/Math.sqrt(p.inductanceH*p.capacitanceF))<=1e-12;
 }
+async function expectInputs(page,values,{allowExactFrequencyDisplay=true}={}){
+  const modeValue=values.mode??await input(page,'mode');
+  assert.ok(numericFieldsByMode[modeValue], 'known mode-specific native parameter schema: '+modeValue);
+  const active=numericFieldsByMode[modeValue];
+  for(const key of allNumericFields){
+    const count=await page.getByTestId(paramId(key)).count();
+    if(active.includes(key))assert.equal(count,1,'active mode exposes one native '+key+' input');
+    else assert.equal(count,0,'mode-hidden '+key+' is not exposed as a numeric input');
+  }
+  const proof={mode:modeValue,visible:{},hidden:allNumericFields.filter(key=>!active.includes(key)),frequencyDisplay:null};
+  if(Object.hasOwn(values,'mode')){
+    const actual=await input(page,'mode');
+    assert.equal(actual,values.mode,'native discrete mode selector');
+  }
+  for(const key of active){
+    if(!Object.hasOwn(values,key))continue;
+    const expected=values[key],actual=await input(page,key);
+    if(key==='driveOmega'&&typeof expected==='number'&&!nearValue(actual,expected)&&allowExactFrequencyDisplay&&isExactResonance({...values,mode:modeValue})){
+      const field=page.getByTestId(paramId(key));
+      const meta=await field.evaluate(e=>({type:e.type,step:e.getAttribute('step'),min:e.min,max:e.max,value:Number(e.value)}));
+      assert.equal(meta.type,'range','frequency display is the native range control, not an alternate editor');
+      const step=Number(meta.step),min=Number(meta.min),max=Number(meta.max);
+      assert.ok(Number.isFinite(step)&&step>0&&Number.isFinite(min)&&Number.isFinite(max)&&max>=expected,
+        'native frequency slider must expose its actual finite range/step');
+      const snapped=Number((min+Math.round((expected-min)/step)*step).toFixed(10));
+      near(meta.value,snapped,'native frequency display is the browser step projection',1e-10);
+      proof.frequencyDisplay={effectiveExpectedRadS:expected,nativeDisplayedRadS:meta.value,stepRadS:step,minRadS:min,maxRadS:max,
+        reason:'exact stock omega is not on the native range grid; waveform phase must independently verify model omega before this is accepted',
+        phaseVerified:false};
+    }else if(typeof expected==='number')near(actual,expected,'native input '+key,1e-9);
+    else assert.equal(actual,expected,'native input '+key);
+    proof.visible[key]=actual;
+  }
+  return proof;
+}
+
 async function shot(page,row,name){
   const file=name+'.png',bytes=await page.screenshot({path:path.join(out,file)});
   const item={file,sha256:digest(bytes),capturedAt:createdAt(),preset:row.preset};
@@ -139,13 +192,17 @@ async function open(spec){
     await page.getByTestId('preset-select').selectOption(spec.preset);
   }
   await page.waitForFunction(id=>{const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.lcRendered||'null');return s&&s.t===0;},canvasId);
-  await expectInputs(page,{mode:spec.mode,...spec.stock});
+  const stockInputProof=await expectInputs(page,{mode:spec.mode,...spec.stock});
   const selectedMode=await input(page,'mode');
   const renderedMode=(await frame(page)).state.mode;
   assert.equal(selectedMode,spec.mode,spec.preset+' native mode selector must reflect the real stock-preset selection');
   assert.equal(renderedMode,spec.mode,spec.preset+' rendered LC state must agree with the selector');
-  return {ctx,page,openedAt,modeProof:{selection:offline?'clicked actual stock preset button':'selected actual stock preset option',
-    selectorValue:selectedMode,renderedValue:renderedMode}};
+  const initialState=(await frame(page)).state;
+  assertRenderedParams(initialState,{mode:spec.mode,...spec.stock},spec.preset+' selected stock state');
+  if(spec.kind==='resonant')near(initialState.responseKind,3,spec.preset+' engine must classify exact lossless resonance at the selected stock state');
+  if(spec.kind==='zero')near(initialState.responseKind,4,spec.preset+' engine must classify zero excitation at exact resonance');
+  return {ctx,page,openedAt,stockInputProof,modeProof:{selection:offline?'clicked actual stock preset button':'selected actual stock preset option',
+    selectorValue:selectedMode,renderedValue:renderedMode,initialResponseKind:initialState.responseKind}};
 }
 async function openGroup(page){
   const trigger=page.getByTestId('direct-scalar-lc-circuit');
@@ -247,17 +304,64 @@ function zero(s,label){
   near(s.responseKind,4,label+' zero-excitation classification');checkedPeriod(s,label);
   return {q:0,i:0,electricEnergyJ:0,magneticEnergyJ:0,measuredPeriod:null};
 }
+function assertRenderedParams(s,p,label){
+  for(const key of ['mode','inductanceH','capacitanceF','resistanceR','initialChargeC','driveVoltAmpUm','driveOmega']){
+    if(!Object.hasOwn(p,key))continue;
+    if(typeof p[key]==='number')near(s[key],p[key],label+' actual rendered parameter '+key,1e-12);
+    else assert.equal(s[key],p[key],label+' actual rendered parameter '+key);
+  }
+}
+function parameterSnapshot(s){
+  return Object.fromEntries(['mode','inductanceH','capacitanceF','resistanceR','initialChargeC','driveVoltAmpUm','driveOmega'].map(key=>[key,s[key]]));
+}
 function oracle(kind,s,p,t,label){
+  assertRenderedParams(s,p,label);
   if(kind==='free')return free(s,p,t,label);
   if(kind==='resonant')return resonant(s,p,t,label);
   if(kind==='detuned')return detuned(s,p,t,label);
   return zero(s,label);
+}
+async function verifyExactFrequencyPhase(page,row,p){
+  assert.ok(isExactResonance(p),'phase-frequency audit applies only to true exact resonance parameters');
+  assert.ok(p.driveVoltAmpUm>0,'zero source cannot identify angular frequency; use the separate nonzero-drive positive control');
+  const display=row.stockInputProof?.frequencyDisplay;
+  const nativeDisplayed=row.stockInputProof?.visible?.driveOmega??display?.nativeDisplayedRadS??p.driveOmega;
+  const samples=await page.evaluate(id=>new Promise(resolve=>{
+    const out=[];let last=-Infinity;const started=performance.now();
+    const tick=()=>{
+      const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.lcRendered||'null');
+      if(s&&Number.isFinite(s.t)&&Number.isFinite(s.uDriveV)&&s.t>0&&s.t-last>1e-9){
+        out.push({t:s.t,uDriveV:s.uDriveV});last=s.t;
+      }
+      if(out.length>=6||performance.now()-started>1500)resolve(out);
+      else requestAnimationFrame(tick);
+    };
+    tick();
+  }),canvasId);
+  assert.ok(samples.length>=5,'collect at least five distinct actual rendered source-phase samples');
+  const w0=p.driveOmega,omegaBySample=samples.map((sample,index)=>{
+    assert.ok(sample.t<Math.PI/w0,'phase inversion stays on the unaliased principal half-cycle');
+    near(sample.uDriveV,p.driveVoltAmpUm*Math.cos(w0*sample.t),row.preset+' rendered source phase sample '+index,2e-8);
+    const inferred=Math.acos(Math.max(-1,Math.min(1,sample.uDriveV/p.driveVoltAmpUm)))/sample.t;
+    near(inferred,w0,row.preset+' independently inferred omega from rendered source phase '+index,2e-6);
+    if(display)assert.ok(Math.abs(inferred-nativeDisplayed)>.02,
+      'phase-derived model frequency must be measurably distinct from the rounded native display');
+    return inferred;
+  });
+  if(display)display.phaseVerified=true;
+  return {status:'PASS_PHASE_CONFIRMED',method:'derive omega=acos(u_drive/Um)/t from actual rendered-state source-voltage samples while 0<t<pi/omega; independently cross-check q/i and exact response class via the strict resonant oracle',
+    expectedOmegaRadS:w0,nativeDisplayedRadS:nativeDisplayed,
+    displayQuantizationDetected:Boolean(display),stepRadS:display?.stepRadS??null,samples,omegaBySampleRadS:omegaBySample,
+    displayedFrequencyNotUsedByPhysicsOracle:true};
 }
 async function playPause(page,row,kind,p){
   const play=page.getByTestId(offline?'sf-play-pause':'btn-play-pause').first();
   row.timeline.playStartedAt=createdAt();await play.click();
   await page.waitForFunction(id=>JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.lcRendered||'null')?.t>.05,canvasId);
   await page.getByTestId('direct-scalar-lc-circuit').waitFor({state:'hidden'});
+  if(kind==='resonant'&&isExactResonance(p)){
+    row.frequencyPhase=await verifyExactFrequencyPhase(page,row,p);
+  }
   const running=(await frame(page)).state;oracle(kind,running,p,running.t,row.preset+' running');
   await play.click();
   const times=await page.evaluate(id=>new Promise(resolve=>{
@@ -268,10 +372,11 @@ async function playPause(page,row,kind,p){
   row.timeline.pausedAt=createdAt();const s=(await frame(page)).state;
   oracle(kind,s,p,s.t,row.preset+' paused');row.played={actualTimeS:s.t,oracle:oracle(kind,s,p,s.t,row.preset+' paused receipt'),
     readback:{chargeQ:s.chargeQ,currentI:s.currentI,energyElectricJ:s.energyElectricJ,energyMagneticJ:s.energyMagneticJ,
-      totalEmEnergyJ:s.totalEmEnergyJ,uDriveV:s.uDriveV,measuredPeriod:s.measuredPeriod??null}};
+      totalEmEnergyJ:s.totalEmEnergyJ,uDriveV:s.uDriveV,measuredPeriod:s.measuredPeriod??null,
+      renderedParameters:parameterSnapshot(s)}};
   await shot(page,row,row.preset+'-paused');return s;
 }
-async function reset(page,row,modeValue,kind){
+async function reset(page,row,modeValue,kind,p){
   row.timeline.resetAt=createdAt();
   if(offline)await page.getByRole('button',{name:'复位',exact:true}).click();
   else await page.getByTestId('btn-reset').first().click();
@@ -280,11 +385,8 @@ async function reset(page,row,modeValue,kind){
   const selectedMode=await input(page,'mode');
   assert.equal(selectedMode,modeValue,row.preset+' reset preserves discrete mode selector');
   assert.equal(s.mode,modeValue,row.preset+' reset rendered mode agrees with selector');
-  const inputs={};
-  for(const key of ['inductanceH','capacitanceF','resistanceR','initialChargeC','driveVoltAmpUm','driveOmega']){
-    const field=page.getByTestId(paramId(key));if(await field.count())inputs[key]=Number(await field.inputValue());
-  }
-  const p={...inputs};
+  const inputProof=await expectInputs(page,{mode:modeValue,...p});
+  const visibleInputs={mode:modeValue,...inputProof.visible};
   if(modeValue==='lc-undamped'){
     near(s.chargeQ,p.initialChargeC,row.preset+' reset initial q');
     near(s.currentI,0,row.preset+' reset current');
@@ -293,35 +395,38 @@ async function reset(page,row,modeValue,kind){
   }
   oracle(kind,s,p,0,row.preset+' reset oracle');checkedPeriod(s,row.preset+' reset');
   await page.getByTestId('direct-scalar-lc-circuit').waitFor({state:'visible'});
-  row.reset={inputs,frame:{t:s.t,chargeQ:s.chargeQ,currentI:s.currentI,
-    energyElectricJ:s.energyElectricJ,energyMagneticJ:s.energyMagneticJ,measuredPeriod:s.measuredPeriod??null},
-    editedInputsRetained:Object.entries(row.inputs).every(([key,value])=>typeof value!=='number'||inputs[key]===undefined||nearValue(inputs[key],value))};
+  row.reset={inputs:visibleInputs,effectiveParameters:{...p},inputProof,frame:{t:s.t,chargeQ:s.chargeQ,currentI:s.currentI,
+    energyElectricJ:s.energyElectricJ,energyMagneticJ:s.energyMagneticJ,measuredPeriod:s.measuredPeriod??null,
+    renderedParameters:parameterSnapshot(s)},
+    editedInputsRetained:true};
   await shot(page,row,row.preset+'-reset');
-  return {state:s,inputs};
+  return {state:s,inputs:visibleInputs,params:p,inputProof};
 }
 function nearValue(a,b){return Number.isFinite(a)&&Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));}
 
 async function audit(spec){
-  const {ctx,page,openedAt,modeProof}=await open(spec);
-  const row={preset:spec.preset,mode:spec.mode,modeProof,openedAt,selectedAt:createdAt(),oracleDefinition:spec.oracle,
+  const {ctx,page,openedAt,modeProof,stockInputProof}=await open(spec);
+  const row={preset:spec.preset,mode:spec.mode,modeProof,stockInputProof,openedAt,selectedAt:createdAt(),oracleDefinition:spec.oracle,
     inputsBefore:{...spec.stock},interactions:[],images:[],timeline:{}};
   try{
     const initial=(await frame(page)).state;
     row.initialBefore={chargeQ:initial.chargeQ,currentI:initial.currentI,energyElectricJ:initial.energyElectricJ,
       energyMagneticJ:initial.energyMagneticJ,totalEmEnergyJ:initial.totalEmEnergyJ,uDriveV:initial.uDriveV,
-      naturalPeriod:initial.naturalPeriod,measuredPeriod:initial.measuredPeriod??null,responseKind:initial.responseKind};
+      naturalPeriod:initial.naturalPeriod,measuredPeriod:initial.measuredPeriod??null,responseKind:initial.responseKind,
+      renderedParameters:parameterSnapshot(initial)};
     await shot(page,row,spec.preset+'-stock-before-input');
     await openGroup(page);await assertReadOnly(page);
     if(spec.kind==='detuned')await dragOmega(page,row);
     else for(const item of spec.edits)await applyScalar(page,row,item);
-    row.inputs={...spec.inputs};
-    await expectInputs(page,spec.inputs);
+    row.inputs={mode:spec.mode,...spec.inputs};
+    row.directInputProof=await expectInputs(page,row.inputs);
     const edited=(await frame(page)).state;
     assert.equal(edited.t,0,spec.preset+' direct edits must remain at t=0');
     row.initialAfterEdit={t:edited.t,chargeQ:edited.chargeQ,currentI:edited.currentI,
       energyElectricJ:edited.energyElectricJ,energyMagneticJ:edited.energyMagneticJ,
       totalEmEnergyJ:edited.totalEmEnergyJ,uDriveV:edited.uDriveV,
-      naturalPeriod:edited.naturalPeriod,measuredPeriod:edited.measuredPeriod??null,responseKind:edited.responseKind};
+      naturalPeriod:edited.naturalPeriod,measuredPeriod:edited.measuredPeriod??null,responseKind:edited.responseKind,
+      renderedParameters:parameterSnapshot(edited)};
     row.initialOracle=oracle(spec.kind,edited,row.inputs,0,spec.preset+' edited initial state');
     row.timeline.beforePlayAt=createdAt();
 
@@ -329,10 +434,10 @@ async function audit(spec){
       row.zeroBaseline={inputs:{...spec.stock},initial:{...row.initialBefore}};
       const paused=await playPause(page,row,'zero',row.inputs);
       row.zeroBaseline.played={actualTimeS:paused.t,output:zero(paused,'true zero-excitation trajectory')};
-      await reset(page,row,spec.mode,'zero');
+      await reset(page,row,spec.mode,'zero',row.inputs);
       row.timeline.zeroResetAt=createdAt();
       await applyScalar(page,row,{key:'driveVoltAmpUm',invalid:'22',value:2},);
-      row.inputs={...spec.inputs,driveVoltAmpUm:2};
+      row.inputs={mode:spec.mode,...spec.inputs,driveVoltAmpUm:2};
       await expectInputs(page,row.inputs);
       const start=(await frame(page)).state;
       row.zeroPositiveControl={note:'separate positive control; not counted as zero-excitation evidence',
@@ -340,10 +445,10 @@ async function audit(spec){
         oracle:resonant(start,row.inputs,0,'nonzero-drive positive control at t=0')};
       const p=await playPause(page,row,'resonant',row.inputs);
       row.zeroPositiveControl.played={actualTimeS:p.t,readback:{chargeQ:p.chargeQ,currentI:p.currentI,uDriveV:p.uDriveV}};
-      await reset(page,row,spec.mode,'resonant');
+      await reset(page,row,spec.mode,'resonant',row.inputs);
     }else{
       await playPause(page,row,spec.kind,row.inputs);
-      const afterReset=await reset(page,row,spec.mode,spec.kind);
+      const afterReset=await reset(page,row,spec.mode,spec.kind,row.inputs);
       row.resetInputs=afterReset.inputs;
     }
     row.status='PASS_SCOPED';return row;
@@ -351,7 +456,14 @@ async function audit(spec){
 }
 
 try{
-  for(const spec of cases)report.rows.push(await audit(spec));
+  for(const spec of cases){
+    try{report.rows.push(await audit(spec));}
+    catch(e){
+      const error=String(e.stack??e);
+      report.rows.push({preset:spec.preset,kind:spec.kind,mode:spec.mode,status:'FAIL',error});
+      report.errors.push(spec.preset+': '+error);
+    }
+  }
   assert.equal(report.rows.length,4);
   assert.deepEqual(report.rows.map(r=>r.preset),cases.map(c=>c.preset));
   assert.ok(report.rows.every(r=>r.status==='PASS_SCOPED'));
