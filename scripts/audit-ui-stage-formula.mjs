@@ -28,12 +28,20 @@ try{for(const c of cases){
   const capture=async label=>{const file=[c.model,c.preset,c.width+'x'+c.height,c.theme,label].join('--')+'.png',png=await p.screenshot({path:path.join(out,file)});row.screenshots.push({file,sha256:sha(png)});};
   await p.goto(origin+'/PhysForge/?model='+encodeURIComponent(c.model)+'&preset='+encodeURIComponent(c.preset),{waitUntil:'domcontentloaded'});
   await p.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,c.model);
+  if(!await p.getByTestId('preset-select').isVisible()){
+   await p.getByTestId('btn-tools-menu').click();
+   await p.getByTestId('btn-tools-parameter-panel').click();
+  }
   await p.getByTestId('preset-select').waitFor({state:'visible'});await selectPreset(p,c.preset,true);
   assert.equal(await p.getByTestId('preset-select').inputValue(),c.preset);
   if(await p.locator('html').getAttribute('data-theme')!==c.theme){await p.getByTestId('btn-tools-menu').click();await p.getByTestId('btn-theme').click();await p.waitForFunction(t=>document.documentElement.dataset.theme===t,c.theme);}
   if(await p.getByTestId('tools-menu').isVisible())await p.getByTestId('btn-tools-menu').click();
   const actual=await p.evaluate(()=>[...document.scripts].map(e=>e.src).find(s=>/\/assets\/index-[^/]+\.js$/.test(s)));
   assert.equal(new URL(actual).pathname,entry);
+  if(c.width<500&&await p.getByTestId('right-control-panel').isVisible()){
+   await p.getByTestId('btn-tools-menu').click();
+   await p.getByTestId('btn-tools-parameter-panel').click();
+  }
   await p.getByTestId('btn-fullscreen-speech').click();await p.getByTestId('btn-exit-fullscreen-speech').waitFor({state:'visible'});await settle();
   const panel=p.getByTestId('fullscreen-formula');
   // A formula-less stage is legitimate only if the source studio has no formula item.
