@@ -1,3 +1,4 @@
+import { CLASSROOM_GRAVITY } from '@physforge/physics-core';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { verticalCircularStoryDecks } from './storyDecks.js';
 import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type ParamFieldSpec, type Viewport, type ControlHandle, type ParamValue } from '@physforge/sim-sdk';
@@ -335,6 +336,15 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     {key:'kineticEnergy',label:'动能 Eₖ',unit:'J',color:'#38bdf8'},
     {key:'potentialEnergy',label:'有向重力势能 Eₚ',unit:'J',color:'#f472b6'}
   ],
+  getDirectScalarGroups:p=>{
+    if(p.trackMode!=='inner-loop'||p.startAngleDeg!==0||!Number.isFinite(p.radius)||p.radius<=0||!Number.isFinite(p.vLaunch))return [];
+    const normalizedEnergy=p.vLaunch*p.vLaunch/(CLASSROOM_GRAVITY*p.radius);
+    // Only the two authored classroom contact limits; mass changes reaction,
+    // not the starting velocity or the active contact branch.
+    if(Math.abs(normalizedEnergy-5)>1e-8&&Math.abs(normalizedEnergy-2)>1e-8)return [];
+    return [{id:'m06-contact-mass',label:'轨道质点质量',keys:['mass'],
+      position:{x:.32*p.radius,y:-.78*p.radius},requiredLayer:'track'}];
+  },
   getControlHandles: (s, params):ControlHandle[] => {
     if(s.t>0)return [];
     const center={x:0,y:0};
