@@ -1,4 +1,4 @@
-name: PhysForge Dot O01 Newton actual fill stroke and trusted input (R173)
+name: PhysForge Dot Newton actual fill/stroke with exact exported path (R174)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -91,7 +91,8 @@ jobs:
           fs.writeFileSync('apps/web/dist/t02-build-provenance.json',JSON.stringify({source:process.env.GITHUB_SHA,o01OfflineSha256:createHash('sha256').update(bytes).digest('hex')}));
           JS
           cp apps/web/dist/t02-build-provenance.json artifacts/premerge/
-          node scripts/audit-dot-direct-o01-stock-delta.mjs
+          test -s artifacts/o01-newton-file-r161/optics-wave-interference.html
+          PHYSFORGE_O01_FILE_HTML=artifacts/o01-newton-file-r161/optics-wave-interference.html node scripts/audit-dot-direct-o01-stock-delta.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
