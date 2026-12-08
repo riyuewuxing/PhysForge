@@ -24,7 +24,7 @@ em-wireframe-rotation	8	1	1	0	OPEN
 em-eddy-vortex-field	7	2	2	0	OPEN
 em-ac-generator-rms	6	1	1	0	OPEN
 em-transformer-grid	7	1	1	0	OPEN
-em-lc-rlc-oscillation	9	4	4	0	OPEN
+em-lc-rlc-oscillation	9	5	5	0	OPEN
 em-3d-magnetic-fields	9	1	0	0	OPEN
 wave-2d-ripple-fdtd	6	6	6	0	OPEN
 optics-wave-interference	11	6	6	0	OPEN
