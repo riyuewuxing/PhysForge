@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 disconnected native camera only (R243)
+name: PhysForge Dot E02 disconnected native camera only (R247)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -76,7 +76,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 23dd31d02d0ba8a9c9064e4dd8475c1b647195f3
           pnpm --filter @physforge/singlefile-exporter typecheck
-          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-offline-camera-final.mjs
+          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-offline-camera-final.mjs --pinch-reset-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
