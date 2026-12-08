@@ -49,7 +49,7 @@ describe('O01 direct input contract',()=>{
   it('inverts the visible spherical lens sag at a fixed physical radius without editing the computed rings',()=>{
     const p=getPreset('newtons-rings-standard'),state=createInitialState(p),rMm=2.5,rM=rMm*1e-3,base=.78;
     const handle=opticsWaveInterferencePlugin.getControlHandles!(state,p).find(row=>row.id==='newton-curvature')!;
-    const profile=makeOpticsProfile(p),sample=makeOpticsApparatus(p).gapSamples!.find(row=>row.xMm===rMm*1000)!;
+    const profile=makeOpticsProfile(p),sample=makeOpticsApparatus(p).gapSamples!.find(row=>row.xMm===rMm)!;
     expect(handle.position.x).toBeCloseTo(-1.15+2.06*rMm/(2*profile.max),12);
     expect(handle.position.y).toBeCloseTo(sample.upperY,12);
     const targetRadius=3.25,targetSag=rM*rM/(targetRadius+Math.sqrt(targetRadius*targetRadius-rM*rM));
@@ -58,7 +58,7 @@ describe('O01 direct input contract',()=>{
     if(typeof change!=='number')throw new Error('Newton sag drag did not return a numeric radius');
     expect(change).toBe(targetRadius);
     const edited={...p,lensRadiusR:change},editedApparatus=makeOpticsApparatus(edited);
-    const editedSample=editedApparatus.gapSamples!.find(row=>row.xMm===rMm*1000)!;
+    const editedSample=editedApparatus.gapSamples!.find(row=>row.xMm===rMm)!;
     expect(editedSample.upperY).toBeCloseTo(targetY,12);
     const opticalPath=p.wavelengthNm*1e-9/(2*p.refractiveIndexN2);
     const expectedFirstDark=1000*Math.sqrt(opticalPath*(2*change-opticalPath));
