@@ -4223,10 +4223,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if (!canvasRef.current) return; // OrbitControls owns the wheel in 3D.
       storyCameraTweenRef.current = null;
       e.preventDefault();
-      const x01 = latestRef.current.plugin.meta.id==='exp-mechanics-error-lab';
-      const rect = (x01?canvasRef.current:box).getBoundingClientRect();
-      // X01 geometry and the zoom helper both use the 45% canvas anchor;
-      // use the canvas rect, not the outer stage with its inset border.
+      const id = latestRef.current.plugin.meta.id;
+      const canvasAnchored = id==='exp-mechanics-error-lab'||id==='optics-wave-interference';
+      const rect = (canvasAnchored?canvasRef.current:box).getBoundingClientRect();
+      // Keep native cursors aligned to the real painted surface, not the
+      // outer stage inset; these two classroom scopes have exact witnesses.
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;

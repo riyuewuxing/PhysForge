@@ -1,4 +1,4 @@
-name: PhysForge Dot O01 authored grating Web native camera (R403)
+name: PhysForge Dot O01 authored grating Web native camera (R406)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -74,7 +74,7 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = ba809390414e80796bebd14a65d1dc8b1c7fc5e1
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 68bea6da8b3f2d057669c403e667625234c9aeff
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = a57f7e5b3e1762ed8d66df25ca39276a01783fa3
       - name: Typecheck and build exact scoped web
         run: |

@@ -20,7 +20,7 @@ const PINS=[
   ['simulations/mech-spring-separation/engine.ts','fde1fa39b9b0813e693f34c1a458f575975b87ae'],
   ['simulations/mech-spring-separation/diagram.ts','ce32a3fcd70cf1c3603e84e13fe31d4156969889'],
   ['simulations/mech-spring-separation/presets.ts','f2f14ccf9fcbf4974bf932be92dbef5db16cfdfd'],
-  ['apps/web/src/components/SimulationStage.tsx','ba809390414e80796bebd14a65d1dc8b1c7fc5e1'],
+  ['apps/web/src/components/SimulationStage.tsx','68bea6da8b3f2d057669c403e667625234c9aeff'],
   ['apps/web/src/components/RightControlPanel.tsx','efac3d0d7d139e90e03513148dd24e8ec9439a62'],
   ['apps/singlefile-exporter/src/SingleFileApp.tsx','a57f7e5b3e1762ed8d66df25ca39276a01783fa3'],
   ['apps/singlefile-exporter/export.mjs','95ebdc93b3b0e132f4d81fb29feed30c2842331a'],
@@ -135,13 +135,13 @@ async function nativeCompressionDrag(page,host,hostReport,target){
   const eventStart=(await page.evaluate(()=>window.__m08PointerEvents.length));
   const hoverPng=await screenshot(page,host.id+'-compression-handle-'+String(target).replace('.','-')+'-hover');
   await page.mouse.down();
-  await page.waitForFunction(()=>window.__m08PointerEvents.some(e=>e.type==='gotpointercapture'&&e.isTrusted),null,{timeout:10000});
   for(let i=1;i<=12;i++){
     const f=i/12,wx=startWorld.x+(targetWorld.x-startWorld.x)*f,wy=startWorld.y+(targetWorld.y-startWorld.y)*f;
     const pt=await toClient(page,host,wx,wy);
     const b=pt.rect;
     assert.ok(pt.x>b.left+2&&pt.x<b.right-2&&pt.y>b.top+2&&pt.y<b.bottom-2,host.id+': drag left actual canvas before reaching handle target');
     await page.mouse.move(pt.x,pt.y,{steps:1});
+    if(i===1)await page.waitForFunction(()=>window.__m08PointerEvents.some(e=>e.type==='gotpointercapture'&&e.isTrusted),null,{timeout:10000});
     await page.waitForTimeout(16);
   }
   const finalTarget=await toClient(page,host,targetWorld.x,targetWorld.y);
