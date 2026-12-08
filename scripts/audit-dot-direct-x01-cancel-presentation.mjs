@@ -132,7 +132,7 @@ async function dispatchTouch(type,id,point){
   const points=point?[{id,x:point.x,y:point.y,radiusX:2,radiusY:2,rotationAngle:0,force:.7}]:[];
   await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points,modifiers:0});
 }
-async function requireCaptureForTouch(point,contactId){
+async function beginNativeTouch(point,contactId){
   await page.evaluate(()=>{window.__x01CancelTrace=[];});
   await dispatchTouch('touchStart',contactId,point);
   await page.waitForFunction(()=>window.__x01CancelTrace?.some(e=>e.type==='pointerdown'&&e.pointerType==='touch'&&e.trusted),null,{timeout:5000});
@@ -141,10 +141,9 @@ async function requireCaptureForTouch(point,contactId){
   assert.ok(down.targetCanvas,'real touch did not begin on the intended X01 canvas');
   near(down.x,point.x,1,'trusted pointerdown client x');
   near(down.y,point.y,1,'trusted pointerdown client y');
-  await page.waitForFunction(id=>window.__x01CancelTrace?.some(e=>e.type==='gotpointercapture'&&e.pointerId===id&&e.pointerType==='touch'&&e.trusted),down.pointerId,{timeout:5000});
-  const capture=(await trace()).find(e=>e.type==='gotpointercapture'&&e.pointerId===down.pointerId);
-  assert.ok(capture?.trusted&&capture.targetCanvas,'same actual DOM pointer must be captured by X01 canvas');
-  return {cdpContactId:contactId,domPointerId:down.pointerId,down,capture};
+  // A browser reports pending pointer capture at the next actual pointer
+  // event, not during an idle wait immediately after pointerdown.
+  return {cdpContactId:contactId,domPointerId:down.pointerId,down};
 }
 async function endTouch(point,id,expected){
   await dispatchTouch('touchEnd',id,null);
@@ -208,7 +207,7 @@ async function run(){
   const hiddenCursor=await page.getByTestId(CANVAS).evaluate(el=>getComputedStyle(el).cursor);
   assert.equal(hiddenCursor,'grab','tape-layer-off must remove the ruler-origin pointer hit');
   const hiddenBeforeTouch=await read();
-  const hiddenTouch=await requireCaptureForTouch(hiddenPoint,91);
+  const hiddenTouch=await beginNativeTouch(hiddenPoint,91);
   const hiddenTouchData={...hiddenTouch,beforeState:hiddenBeforeTouch.state,offset:hiddenBeforeTouch.state.offset};
   const hiddenUp=await endTouch(hiddenPoint,91,hiddenTouchData);
   const hiddenAfter=await read();
@@ -216,7 +215,7 @@ async function run(){
   near(hiddenAfter.state.offset,hiddenBeforeTouch.state.offset,1e-10,'hidden stale ruler-origin contact is no-op');
   report.rows.push({phase:'hidden-ruler-origin-hit',status:'PASS_SCOPED',layer:hiddenLayer,formerPoint:hiddenPoint,
     cursor:hiddenCursor,contact:{domPointerId:hiddenTouch.domPointerId,trustedDown:hiddenTouch.down.trusted,
-      capture:!!hiddenTouch.capture,up:!!hiddenUp.trace.find(e=>e.type==='pointerup'&&e.pointerId===hiddenTouch.domPointerId)},
+      captureObserved:!!hiddenUp.trace.find(e=>e.type==='gotpointercapture'&&e.pointerId===hiddenTouch.domPointerId),up:!!hiddenUp.trace.find(e=>e.type==='pointerup'&&e.pointerId===hiddenTouch.domPointerId)},
     offsetBefore:hiddenBeforeTouch.state.offset,offsetAfter:hiddenAfter.state.offset});
   await screenshot('02-hidden-ruler-origin-noop');
   await setTapeLayer(true);
@@ -227,7 +226,7 @@ async function run(){
   await page.waitForTimeout(80);
   assert.equal(await page.getByTestId(CANVAS).evaluate(el=>getComputedStyle(el).cursor),'pointer',
     'restored ruler layer must restore actual hit');
-  const activeTouch=await requireCaptureForTouch(activePoint,92);
+  const activeTouch=await beginNativeTouch(activePoint,92);
   const beforeGesture=await read();
   assert.equal(beforeGesture.state.offset,restored.state.offset);
   const movedPoint={x:activePoint.x+12,y:activePoint.y};
@@ -241,6 +240,8 @@ async function run(){
   assert.notEqual(beforeCancel.state.offset,restored.state.offset,'captured ruler drag must produce an actual pre-cancel measurement-frame update');
   assertPhysicalInvariant(restored.state,beforeCancel.state,'ruler offset is coordinate-only');
   const activeEvents=await trace();
+  const activeCapture=activeEvents.find(e=>e.type==='gotpointercapture'&&e.pointerId===activeTouch.domPointerId);
+  assert.ok(activeCapture?.trusted&&activeCapture.targetCanvas,'active ruler DOM pointer is genuinely captured on its first move');
   assert.ok(activeEvents.some(e=>e.type==='pointermove'&&e.pointerId===activeTouch.domPointerId&&e.trusted&&e.captured),
     'a real captured DOM pointermove must precede cancellation');
   const offsetAtCancel=beforeCancel.state.offset;
@@ -266,7 +267,7 @@ async function run(){
   assert.equal(settled.state.t,0,'paused authored physical experiment remains at t=0');
   assert.equal(await playControl.getAttribute('aria-label'),'运行','pointercancel must leave the physical experiment paused');
   report.rows.push({phase:'captured-ruler-pointercancel',status:'PASS_SCOPED',domPointerId:activeTouch.domPointerId,
-    cdpContactId:92,events:{down:activeTouch.down,gotpointercapture:activeTouch.capture,
+    cdpContactId:92,events:{down:activeTouch.down,gotpointercapture:activeCapture,
       lastCapturedMove:activeEvents.filter(e=>e.type==='pointermove'&&e.pointerId===activeTouch.domPointerId).at(-1),
       cancel,lostpointercapture:lost},offsetBefore:restored.state.offset,offsetAtCancel,offsetAfter:settled.state.offset,
     physicalInvariant:true,noPostCancelMutation:true});
