@@ -240,7 +240,6 @@ async function runPinchAndReset(origin){
     let currentA={...startA},currentB={...startB};
     const domPointerIds=[];
     let events=(await getTrace(host.page)).pointer;
-    const firstContactCount=events.filter(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='touch').length;
     await dispatchTouch(cdp,'touchStart',[{...currentA}]);contactsActive=true;
     await host.page.waitForTimeout(80);
     let downA=nearPointerEvent((await getTrace(host.page)).pointer,'pointerdown',currentA,[]);
@@ -279,7 +278,7 @@ async function runPinchAndReset(origin){
     const center={x:(currentA.x+currentB.x)/2,y:(currentA.y+currentB.y)/2};
     const dx=currentB.x-currentA.x,dy=currentB.y-currentA.y,dist=Math.hypot(dx,dy);
     assert.ok(dist>50,'Actual two-contact start span is distinct and measurable');
-    const ux=dx/dist,uy=dy/dist,targetHalf=dist*.5*pair.expectedScaleRatio;
+    const ux=dx/dist,uy=dy/dist,actualExpectedRatio=pair.endDistance/dist,targetHalf=dist*.5*actualExpectedRatio;
     const endA={x:center.x-ux*targetHalf,y:center.y-uy*targetHalf,id:CONTACT_IDS[0]};
     const endB={x:center.x+ux*targetHalf,y:center.y+uy*targetHalf,id:CONTACT_IDS[1]};
     const firstMoveA={x:center.x-ux*(dist*.5+1),y:center.y-uy*(dist*.5+1),id:CONTACT_IDS[0]};
@@ -317,13 +316,13 @@ async function runPinchAndReset(origin){
     },{id:CANVAS,scale:gate.pinchStartView.scale},{timeout:8000});
     const during=await read(host.page);assert.deepEqual(physicalSnapshot(during.rendered),physical,'Pinch preserves every rendered physical field');
     const measuredRatio=Number(during.view.scale)/gate.pinchStartView.scale;
-    close(measuredRatio,pair.expectedScaleRatio,.12,'W02 camera scale follows the actual two-contact separation ratio');
+    close(measuredRatio,actualExpectedRatio,.12,'W02 camera scale follows the actual two-contact separation ratio');
     assert.ok(measuredRatio>1.12,'Two real contacts produce measurable camera magnification');
-    gate.pinch={status:'PASS_SCOPED_WEB_PINCH',touchEnvironment:touch.info,contactIdsAreSeparateFromDomPointerIds:true,
+    gate.pinch={status:'PINCH_METRICS_PASS_PENDING_RELEASE',touchEnvironment:touch.info,contactIdsAreSeparateFromDomPointerIds:true,
       nativeContactToDom:gate.nativeContactToDom,firstRealMovement:{firstMoveA,firstMoveB},
       captureAfterFirstRealMove:gate.captureAfterFirstRealMove,
       startView:gate.pinchStartView,endView:viewSignature(during.view),measuredScaleRatio:measuredRatio,
-      expectedScaleRatio:pair.expectedScaleRatio,physicalStateUnchanged:true,
+      expectedScaleRatio:actualExpectedRatio,physicalStateUnchanged:true,
       screenshot:await capture(host.page,'w02-web-pinch-after')};
     await dispatchTouch(cdp,'touchEnd',[]);contactsActive=false;await host.page.waitForTimeout(120);
     const afterEndTrace=await getTrace(host.page);
@@ -336,6 +335,7 @@ async function runPinchAndReset(origin){
       'Both captured DOM pointers release on actual touch end',{pointerUps,lost,liveAfterEnd});
     const afterEnd=await read(host.page);assert.deepEqual(physicalSnapshot(afterEnd.rendered),physical,'Touch release changes no physical state');
     gate.pinch.release={status:'PASS_SCOPED_BOTH_POINTERS_RELEASE',pointerUps,lost,liveAfterEnd};
+    gate.pinch.status='PASS_SCOPED_WEB_PINCH';
     gate.pinch.screenshotAfterRelease=await capture(host.page,'w02-web-pinch-released');
     const resetPoint=await findBackgroundPoint(host.page,afterEnd);
     const resetBefore=viewSignature(afterEnd.view);
@@ -369,7 +369,7 @@ async function runPinchAndReset(origin){
   report.gates.webPinch=gate.pinch;report.gates.webCameraReset=gate.reset;
 }
 async function runCancelNegativeControl(origin){
-  const gate={status:'HOLD'},host=null;let cdp,active=false;
+  const gate={status:'HOLD'};let host=null,cdp,active=false;
   try{
     host=await openW02Page(browser,origin,'W02 Web pointercancel negative control');
     const touch=await enableTouch(host.context,host.page);cdp=touch.cdp;
