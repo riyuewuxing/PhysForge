@@ -1,3 +1,4 @@
+import { createInitialState, stepMechanicsErrorLab, tapeReplayFrame } from './engine.js';
 import { resolvePluginParams, type SimulationPluginV2 } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
 import { expMechanicsErrorLabPlugin } from './plugin.js';
@@ -46,5 +47,27 @@ describe('X01 direct manipulation contract',()=>{
     expect(groups).toEqual([]);
     const outputs=['aTrueMps2','aDiffMeasuredMps2','diffErrorMps2','slopeFit','interceptFitA','interceptFitF','rSquared'];
     expect(groups.flatMap(g=>g.keys).some(key=>outputs.includes(key))).toBe(false);
+  });
+});
+
+
+describe('X01 real recorded paper tape playback',()=>{
+  it('interpolates the display cursor only, keeps seven raw readings and ends at the last real sample',()=>{
+    const initial=createInitialState(base);
+    expect(tapeReplayFrame(initial)).toBeNull();
+    const q=stepMechanicsErrorLab(initial,base,.15);
+    const a=initial.tapeDots[1]!,b=initial.tapeDots[2]!;
+    const mid=tapeReplayFrame(q.nextState)!;
+    expect(mid.leftIndex).toBe(1);expect(mid.rightIndex).toBe(2);expect(mid.recordedCount).toBe(2);
+    expect(mid.displayPositionCm).toBeCloseTo((a.posCm+b.posCm)/2,12);
+    expect(q.nextState.tapeDots).toBe(initial.tapeDots);
+    const last=stepMechanicsErrorLab(q.nextState,base,1);
+    expect(last.nextState.t).toBeCloseTo(.6,12);expect(last.advancedTime).toBeCloseTo(.45,12);expect(last.halt).toBe(true);
+    expect(tapeReplayFrame(last.nextState)?.recordedCount).toBe(7);
+    expect(tapeReplayFrame(last.nextState)?.displayPositionCm).toBeCloseTo(initial.tapeDots[6]!.posCm,12);
+    expect(stepMechanicsErrorLab(last.nextState,base,.1).advancedTime).toBe(0);
+    const synthetic={...base,scenario:'synthetic-tape' as const};
+    const q2=stepMechanicsErrorLab(createInitialState(synthetic),synthetic,.1);
+    expect(q2.nextState.t).toBe(0);expect(tapeReplayFrame(q2.nextState)).toBeNull();
   });
 });

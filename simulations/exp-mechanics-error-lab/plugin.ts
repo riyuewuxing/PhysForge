@@ -9,6 +9,7 @@ import {
   computeObservables,
   createInitialState,
   stepMechanicsErrorLab,
+  tapeReplayFrame,
   type MechanicsErrorParams,
   type MechanicsErrorState
 } from './engine.js';
@@ -301,6 +302,8 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const a=project(x1,y1),b=project(x2,y2);
       ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
     };
+    const replay=activeLayers.has('tape') ? tapeReplayFrame(state) : null;
+    let replayPainted: { x:number;y:number } | null=null;
     ctx.save();
     if(activeLayers.has('tape')){
       const g=tapeGeometry(state,params), a=toScreen(g.x(g.min),tapeY+.14),b=toScreen(g.x(g.max),tapeY-.32);
@@ -331,6 +334,13 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         }
       }
       ctx.strokeStyle='#d97706';ctx.lineWidth=2;line(g.zeroX,tapeY+.14,g.zeroX,tapeY-.32);
+      if(replay){
+        const q=toScreen(g.x(replay.displayPositionCm),tapeY-.19);
+        replayPainted=q;
+        ctx.save();ctx.strokeStyle='#0369a1';ctx.lineWidth=2.2;
+        ctx.beginPath();ctx.arc(q.x,q.y,7,0,Math.PI*2);ctx.stroke();
+        ctx.restore();
+      }
       if(compact)compactText('tape-note','50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
       else if(!shortSide&&!pinnedHead)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
     }
@@ -423,7 +433,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const tape=tapeGeometry(state,params);
     if(state.syntheticTapeOnly){if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,syntheticTapeOnly:true,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,dots:tape.dots,rawDots:state.tapeDots,layers:[...activeLayers]});return;}
     const graph=afGeometry(state,params);
-    if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,M:params.cartMassKg,m:params.hangerMassKg,theta:params.trackTiltDeg,f:params.frictionForceN,noise:params.readingNoiseMm,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,fitA:state.interceptFitA,fitF:state.interceptFitF,rSquared:state.rSquared,analyticA:state.analyticInterceptA,analyticF:state.analyticInterceptF,offset:tape.offset,zeroX:tape.zeroX,scale:tape.scale,dots:tape.dots,rawDots:state.tapeDots,curve:state.afCurve,graphZero:graph.map(0,0),graphBounds:graph.bounds,graphRange:{fMax:graph.fMax,aMin:graph.aMin,aMax:graph.aMax},measured:graph.data.measured.map(q=>graph.map(q.f,q.a)),screenBounds:[toScreen(-1.75,1.34),toScreen(1.75,-1.10)],layers:[...activeLayers]});
+    if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,M:params.cartMassKg,m:params.hangerMassKg,theta:params.trackTiltDeg,f:params.frictionForceN,noise:params.readingNoiseMm,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,fitA:state.interceptFitA,fitF:state.interceptFitF,rSquared:state.rSquared,analyticA:state.analyticInterceptA,analyticF:state.analyticInterceptF,offset:tape.offset,zeroX:tape.zeroX,scale:tape.scale,dots:tape.dots,rawDots:state.tapeDots,curve:state.afCurve,graphZero:graph.map(0,0),graphBounds:graph.bounds,graphRange:{fMax:graph.fMax,aMin:graph.aMin,aMax:graph.aMax},measured:graph.data.measured.map(q=>graph.map(q.f,q.a)),screenBounds:[toScreen(-1.75,1.34),toScreen(1.75,-1.10)],layers:[...activeLayers],...(replayPainted&&replay?{tapeReplay:{...replay,screen:replayPainted}}:{})});
   },
   formatFormulas: (state) => state.syntheticTapeOnly?[{id:'synthetic-tape-motion',label:'无噪声合成纸带（非实测）',latex:'x(t)=0.15t+\\tfrac12 at^2',substitutedLatex:`x(0.6)=${(state.tapeDots[6]!.posCm*.01).toFixed(4)}\\text{ m}`},{id:'synthetic-tape-diff',label:'六段逐差（T=0.10 s）',latex:'a=\\frac{(s_4+s_5+s_6)-(s_1+s_2+s_3)}{9T^2}',substitutedLatex:`a=${state.aDiffMeasuredMps2.toFixed(4)}\\text{ m/s}^2`}]:[
     {

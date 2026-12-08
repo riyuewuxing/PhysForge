@@ -185,6 +185,19 @@ export function createInitialState(params: MechanicsErrorParams): MechanicsError
   return { t: 0, ...solveMechanicsErrorAnalysis(params) };
 }
 
+/** A presentation cursor through already-generated paper-tape readings.
+ * Linear between samples for playback only; it is not an extra observation. */
+export function tapeReplayFrame(state: MechanicsErrorState) {
+  const dots=state.tapeDots;
+  if(state.syntheticTapeOnly||state.t<=0||dots.length<2)return null;
+  const last=dots[dots.length-1]!, timeS=Math.min(state.t,last.timeS);
+  const upper=dots.findIndex((d,i)=>i>0&&d.timeS>=timeS);
+  const right=dots[upper<0?dots.length-1:upper]!,left=dots[(upper<0?dots.length-1:upper)-1]!;
+  const fraction=Math.max(0,Math.min(1,(timeS-left.timeS)/(right.timeS-left.timeS)));
+  return {timeS,leftIndex:left.index,rightIndex:right.index,recordedCount:dots.filter(d=>d.timeS<=timeS+1e-10).length,
+    displayPositionCm:left.posCm+(right.posCm-left.posCm)*fraction};
+}
+
 export function stepMechanicsErrorLab(
   state: MechanicsErrorState,
   params: MechanicsErrorParams,
@@ -193,10 +206,13 @@ export function stepMechanicsErrorLab(
   if (!Number.isFinite(dt) || dt < 0) throw new Error(`Invalid dt: ${dt}`);
   if(params.scenario==='synthetic-tape')return {nextState:createInitialState(params),events:[],advancedTime:0,halt:true};
   if (dt === 0) return { nextState: state, events: [] };
-  return {
-    nextState: { t: state.t + dt, ...solveMechanicsErrorAnalysis(params) },
-    events: []
-  };
+  const end=state.tapeDots.at(-1)?.timeS??0;
+  const nextTime=Math.min(end,state.t+dt);
+  const advancedTime=Math.max(0,nextTime-state.t);
+  // The experiment is a replay of the six measured intervals, not an
+  // indefinitely running cart. Finish on the actual last recorded sample.
+  if(advancedTime===0)return {nextState:state,events:[],advancedTime:0,halt:true};
+  return {nextState:{...state,t:nextTime},events:[],advancedTime,halt:nextTime>=end};
 }
 
 export function computeObservables(state: MechanicsErrorState): Record<string, number> {
