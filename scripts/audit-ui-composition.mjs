@@ -22,8 +22,14 @@ try{
   try{
    // Inspect real native Canvas text calls, without changing their arguments.
    await ctx.addInitScript(()=>{
-    const original=CanvasRenderingContext2D.prototype.fillText;const trace=new WeakMap();
+    const original=CanvasRenderingContext2D.prototype.fillText,fill=CanvasRenderingContext2D.prototype.fillRect;const trace=new WeakMap();
     Object.defineProperty(window,'__pfTextTrace',{value:trace});
+    // Discard historical labels at the host's actual full-frame background
+    // paint; do not confuse labels from a previous model with current ink.
+    CanvasRenderingContext2D.prototype.fillRect=function(x,y,w,h){
+     if(this.canvas.dataset.testid==='simulation-canvas'&&x===0&&y===0&&w>=this.canvas.clientWidth-1&&h>=this.canvas.clientHeight-1)trace.delete(this.canvas);
+     return fill.call(this,x,y,w,h);
+    };
     CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...tail){
      if(this.canvas.dataset.testid==='simulation-canvas'){
       let map=trace.get(this.canvas);if(!map){map=new Map();trace.set(this.canvas,map);}
@@ -87,8 +93,15 @@ try{
      // Some existing C03/W02 authored bounds are conservative. Check all
      // real overlays, not a nominal viewport. Candidate checks retain 1px tolerance.
      const overlap=(a,b)=>b&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
-     if(phase==='candidate'&&c.model==='thermo-cycles-kinetic-md')for(const [id,r] of Object.entries(q.obstacles))gate(!overlap(b,r),'thermal scene overlaps '+id+' '+mode);
-     if(c.model==='wave-2d-ripple-fdtd'&&q.view?.safe){const s=q.view.safe;gate(b.left>=s.left-1&&b.right<=s.right+1&&b.top>=s.top-1&&b.bottom<=s.bottom+1,'W02 bounds escaped qualified safe lane');}
+     if(phase==='candidate'&&c.model==='thermo-cycles-kinetic-md'){
+      for(const [id,r] of Object.entries(q.obstacles))gate(!overlap(b,r),'thermal scene overlaps '+id+' '+mode);
+      gate(q.labels.length>5,'missing current-frame thermal labels');
+      for(const label of q.labels){
+       gate(label.left>=-1&&label.right<=cv.width+1&&label.top>=-1&&label.bottom<=cv.height+1,'thermal label clipped '+label.text);
+       for(const [id,r] of Object.entries(q.obstacles))gate(!overlap(label,r),'thermal label overlaps '+id+' '+label.text);
+      }
+     }
+     if(c.model==='wave-2d-ripple-fdtd'&&q.view?.safe){const s=q.view.safe;gate(b.left>=s.left-1&&b.right<=s.right+1&&b.top>=s.top-1&&b.bottom<=s.bottom+1,'W02 bounds escaped qualified safe lane');if(phase==='candidate'&&mode==='stage')gate(!overlap(b,q.obstacles['fullscreen-title'])&&!overlap(b,q.obstacles['fullscreen-controls']),'W02 intersects actual fullscreen chrome');}
     }
     if(c.width===1024&&c.theme==='chalkboard'&&['kinetic-md-300-maxwell','rect-pv-thermo-cycle','fdtd-refraction-snell','tdse-sub-barrier-tunneling'].includes(c.preset)){
      // Real wheel zoom away from overlays; manual view must not be reclaimed.
@@ -96,9 +109,30 @@ try{
      if(await p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.tagName==='CANVAS',pt)){
       await p.mouse.move(pt.x,pt.y);await p.mouse.wheel(0,-120);await settle();let zoom=await read();state.manual={before:q.ppm,after:zoom.ppm};
       gate(Math.abs(zoom.ppm-q.ppm)>q.ppm*.02,'actual wheel did not change camera');
-      const step=p.getByTestId('btn-step-once');if(await step.isVisible()&&await step.isEnabled()){await step.click();await settle();const advanced=await read();state.manual.afterStep=advanced.ppm;gate(Math.abs(advanced.ppm-zoom.ppm)<1e-5,'manual camera reclaimed after physics step');}
+      const play=p.getByTestId('btn-play-pause');
+      if(await play.isVisible()&&await play.isEnabled()){
+       const getTime=o=>o.outerTime??o.t;
+       const before=getTime(zoom.physics);await play.click();
+       await p.waitForFunction(({model,before})=>{const e=document.querySelector('[data-testid=simulation-canvas]');const k=model==='thermo-cycles-kinetic-md'?'thermalRendered':model==='wave-2d-ripple-fdtd'?'rippleRendered':'relativityQuantumRendered';const q=JSON.parse(e?.dataset[k]??'{}');return (q.outerTime??q.t)>before+.01;},{model:c.model,before});
+       await play.click();await settle();const advanced=await read();
+       state.manual.run={before,after:getTime(advanced.physics),ppm:advanced.ppm};
+       gate(getTime(advanced.physics)>before,'physics did not advance');
+       gate(Math.abs(advanced.ppm-zoom.ppm)<1e-5,'manual camera reclaimed during actual play/pause');
+       if(zoom.view&&advanced.view)gate(Math.abs(advanced.view.offsetX-zoom.view.offsetX)<1e-5&&Math.abs(advanced.view.offsetY-zoom.view.offsetY)<1e-5,'manual pan reclaimed');
+      }
       const reset=p.getByTestId('btn-reset-view');if(await reset.isVisible()){await reset.click();await settle();const restored=await read();state.manual.restored=restored.ppm;gate(Math.abs(restored.ppm-q.ppm)<1,'reset did not restore initial fit');}
+      if(mode==='studio'){await selectPreset(p,c.preset,true);await ready();await settle();}
      }
+    }
+    if(phase==='candidate'&&c.preset==='carnot-ideal-cycle'&&c.width===1024&&c.theme==='chalkboard'&&mode==='studio'){
+     const cv=q.canvas,v=q.view,ppm=q.ppm,point=(x,y)=>({x:cv.x+.45*v.width+v.offsetX+x*ppm,y:cv.y+.5*v.height+v.offsetY-y*ppm});
+     const railStart=point(-1.85,-1.66),railEnd=point(-.25,-1.66),from=point(-1.85+(q.physics.tHotK-400)/500*1.6,-1.66),to=point(-1.85+(650-400)/500*1.6,-1.66);
+     for(const pt of [railStart,railEnd,from,to])gate(await p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.tagName==='CANVAS',pt),'Carnot temperature rail obstructed');
+     await p.mouse.move(from.x,from.y);await p.mouse.down();await p.mouse.move(to.x,to.y,{steps:8});await p.mouse.up();
+     await p.waitForFunction(()=>JSON.parse(document.querySelector('[data-testid=simulation-canvas]')?.dataset.thermalRendered??'{}').tHotK===650);
+     const changed=await read();state.carnotDrag={from,to,before:q.physics.tHotK,after:changed.physics.tHotK,scale:changed.ppm};
+     gate(Math.abs(changed.ppm-q.ppm)<1e-5,'Carnot camera changed during parameter drag');
+     await selectPreset(p,c.preset,true);await ready();await settle();
     }
    }
   }catch(e){row.errors.push(String(e));}
