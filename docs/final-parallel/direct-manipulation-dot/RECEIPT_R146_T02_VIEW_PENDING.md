@@ -1,0 +1,3 @@
+# R146 T02 view-control audit recovery
+
+T02-only test changes from `7c16e21fed96ffb8c1097cff62e364702f68383b`. Actual source mounts the Web inspector after the permanent parameter-rail action, and the preset selector belongs inside that panel; the test now measures after the true reopen. In offline large-display the authored button retains 大屏模式; assert the real native application shell mode enter and exit. Test close of the local scalar editor through its real group trigger and assert physics unchanged. Earlier R132 Web exact layer backing hash remains HOLD if not restored; don't count equal numerical state as equal pixels. Earlier standalone and Web scalar/physics coverage remains unchanged. New exact pending visual/mode scope only, no protected, product or UI changes.

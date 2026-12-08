@@ -1,4 +1,4 @@
-name: PhysForge Dot actual T02 presentation and compact readouts (R120 view-only)
+name: PhysForge Dot T02 actual control flow and corresponding view witness (R146)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

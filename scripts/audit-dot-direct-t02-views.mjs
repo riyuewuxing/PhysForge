@@ -129,33 +129,23 @@ async function waitForPreset(page, offline, row) {
   return s;
 }
 async function selectPreset(page, offline, row) {
+  // The preset select is inside the actual parameter panel on both hosts.
+  // Drive it through its real open state, not a nested readout's visibility.
+  await setReadoutPanelOpen(page, offline, true);
   if (offline) {
-    const toggle = page.getByTestId("sf-toggle-parameters");
-    if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
     const select = page.getByTestId("sf-f02-presets");
-    must(await select.count() === 1 && await select.isVisible(), "standalone F02 stock selector missing");
+    must(await select.count() === 1 && await select.isVisible(), "standalone F02 stock selector missing in the open parameter panel");
     await select.selectOption(row.id);
   } else {
     const select = page.getByTestId("preset-select");
-    must(await select.count() === 1 && await select.isVisible(), "web stock selector missing");
-    await select.selectOption(row.id, { force: true });
+    must(await select.count() === 1 && await select.isVisible(), "web stock selector missing in the open parameter panel");
+    await select.selectOption(row.id);
   }
   return waitForPreset(page, offline, row);
 }
 async function openReadoutPanel(page, offline) {
-  if (offline) {
-    const toggle = page.getByTestId("sf-toggle-parameters");
-    if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
-  } else {
-    const readouts = page.getByTestId("f02-readouts");
-    if (!(await readouts.count()) || !(await readouts.isVisible())) {
-      const menu = page.getByTestId("btn-tools-menu");
-      if (await page.getByTestId("tools-menu").count() === 0 || !(await page.getByTestId("tools-menu").isVisible())) await menu.click();
-      const openPanel = page.getByTestId("btn-tools-parameter-panel");
-      must(await openPanel.count() === 1, "web inspector toggle missing");
-      if (await openPanel.getAttribute("aria-expanded") !== "true") await openPanel.click();
-    }
-  }
+  // f02-readouts is a child of the parameter panel; inspect the actual root.
+  await setReadoutPanelOpen(page, offline, true);
   const section = page.getByTestId(offline ? "sf-f02-readouts" : "f02-readouts");
   await section.waitFor({ state: "visible", timeout: 10000 });
   return section;
@@ -351,21 +341,27 @@ async function viewportInfo(page, offline) {
   }, await canvas.elementHandle());
 }
 async function setReadoutPanelOpen(page, offline, shouldOpen) {
-  const readout = page.getByTestId(offline ? "sf-f02-readouts" : "f02-readouts");
-  const isOpen = await readout.isVisible().catch(() => false);
+  const panel = page.getByTestId(offline ? "sf-parameter-panel" : "right-control-panel");
+  const isOpen = await panel.isVisible().catch(() => false);
   if (isOpen !== shouldOpen) {
     if (offline) {
       const toggle = page.getByTestId("sf-toggle-parameters");
-      must(await toggle.count() === 1, "standalone parameter-panel toggle missing");
-      await toggle.click();
+      must(await toggle.count() === 1 && await toggle.isVisible(), "standalone parameter-panel toggle missing");
+      const expanded = await toggle.getAttribute("aria-expanded");
+      if ((expanded === "true") !== shouldOpen) await toggle.click();
+    } else if (shouldOpen) {
+      // Persistent rail control is available at compact width.
+      const toggle = page.getByTestId("rail-btn-parameters");
+      must(await toggle.count() === 1 && await toggle.isVisible(), "web parameter rail control missing");
+      if (await toggle.getAttribute("aria-expanded") !== "true") await toggle.click();
     } else {
-      const toolsMenu = page.getByTestId("tools-menu");
-      if (!(await toolsMenu.isVisible().catch(() => false))) await page.getByTestId("btn-tools-menu").click();
-      const toggle = page.getByTestId("btn-tools-parameter-panel");
-      must(await toggle.count() === 1 && await toggle.isVisible(), "web inspector toggle missing");
-      await toggle.click();
+      const close = page.getByTestId("btn-close-parameter-panel");
+      must(await close.count() === 1 && await close.isVisible(), "web parameter-panel close control missing");
+      await close.click();
     }
   }
+  await panel.waitFor({ state: shouldOpen ? "visible" : "hidden", timeout: 10000 });
+  const readout = page.getByTestId(offline ? "sf-f02-readouts" : "f02-readouts");
   if (shouldOpen) await readout.waitFor({ state: "visible", timeout: 10000 });
   else await readout.waitFor({ state: "hidden", timeout: 10000 });
   return readout;
@@ -439,9 +435,12 @@ async function auditLocalControls(page, offline, row, state, hostPrefix) {
     evidence.screenshot = editorReceipt.screenshot;
     evidence.screenshotBytes = shot.length;
     must(isDeepStrictEqual(state, await thermalState(page, offline)), "opening model-local input editor changed physics/readouts", { preset: row.id });
-    await page.keyboard.press("Escape");
+    // Escape is handled only while focus is inside this editor. The audit
+    // reads controls without focusing one; use the real trigger to close it.
+    await button.click();
     await page.waitForFunction(({ testId }) => document.querySelector('[data-testid="' + testId + '"]')?.getAttribute("aria-expanded") === "false",
       { testId: "direct-scalar-" + group.id }, { timeout: 8000 });
+    evidence.editorCloseAction = "clicked the same object-local group trigger; no field was applied";
     evidence.status = allReachable && handleAccess.status !== "HOLD" ? "PASS" : "HOLD";
     if (evidence.status === "HOLD") evidence.reason = "One or more model-local geometry/scalar controls were not fully reachable in this view.";
     evidence.physicsStateInvariant = isDeepStrictEqual(state, await thermalState(page, offline));
@@ -452,16 +451,16 @@ async function auditLocalControls(page, offline, row, state, hostPrefix) {
     return evidence;
   } finally {
     const expandedButton = page.getByTestId("direct-scalar-" + group.id);
-    if (await expandedButton.count() === 1 && await expandedButton.getAttribute("aria-expanded") === "true") await page.keyboard.press("Escape").catch(() => {});
+    if (await expandedButton.count() === 1 && await expandedButton.getAttribute("aria-expanded") === "true") await expandedButton.click().catch(() => {});
   }
 }
 async function assertCompactControls(page, offline, row, state, hostPrefix) {
   const viewport = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio }));
   must(viewport.width === 1024 && viewport.height === 768 && viewport.dpr === 2, "compact/DPR2 browser viewport was not actually established", viewport);
 
-  // Record both actual inspector states before applying the non-overlap gate.
-  const readoutLocator = page.getByTestId(offline ? "sf-f02-readouts" : "f02-readouts");
-  const inspectorInitiallyOpen = await readoutLocator.isVisible().catch(() => false);
+  // Record the actual panel root state before applying the non-overlap gate.
+  const panel = page.getByTestId(offline ? "sf-parameter-panel" : "right-control-panel");
+  const inspectorInitiallyOpen = await panel.isVisible().catch(() => false);
   const readouts = await setReadoutPanelOpen(page, offline, true);
   await readouts.scrollIntoViewIfNeeded();
   const canvas = canvasFor(page, offline);
@@ -480,7 +479,7 @@ async function assertCompactControls(page, offline, row, state, hostPrefix) {
   // A visible inspector may be a deliberate overlay; measure it, then close it
   // explicitly to distinguish recoverable overlay from a blocked stage/input path.
   await setReadoutPanelOpen(page, offline, false);
-  const inspectorCloseConfirmed = !(await readouts.isVisible().catch(() => false));
+  const inspectorCloseConfirmed = !(await panel.isVisible().catch(() => false));
   await waitFrame(page);
   const closedCanvasBox = await canvas.boundingBox();
   const closedState = await thermalState(page, offline);
@@ -492,9 +491,13 @@ async function assertCompactControls(page, offline, row, state, hostPrefix) {
   const localInputs = await auditLocalControls(page, offline, row, state, hostPrefix);
 
   if (!offline) {
+    // The local-input audit deliberately closed the inspector. Reopen it
+    // before measuring the preset dropdown, which is a child of that panel.
+    await setReadoutPanelOpen(page, offline, true);
+    await requiredBounds(page, page.getByTestId("right-control-panel"), "web parameter panel");
     const topMenu = page.getByTestId("btn-tools-menu");
     await requiredBounds(page, topMenu, "web tools menu");
-    await requiredBounds(page, page.getByTestId("preset-select"), "web preset selector");
+    await requiredBounds(page, page.getByTestId("preset-select"), "web preset selector in open panel");
     await topMenu.click();
     const playInMenu = page.getByTestId("menu-btn-play-pause");
     await requiredBounds(page, playInMenu, "web play/pause control in tools menu");
@@ -507,7 +510,7 @@ async function assertCompactControls(page, offline, row, state, hostPrefix) {
 
   // Leave the stock selector/readouts available for the next isolated preset.
   await setReadoutPanelOpen(page, offline, true);
-  const inspectorReopenConfirmed = await readouts.isVisible().catch(() => false);
+  const inspectorReopenConfirmed = await panel.isVisible().catch(() => false);
   const finalState = await thermalState(page, offline);
   must(isDeepStrictEqual(state, finalState), "inspector close/reopen changed physics/readouts", { preset: row.id });
   const overlapFound = overlap(openCanvasBox, openReadoutBox);
@@ -575,18 +578,25 @@ async function assertImmersivePresentation(page, row, beforeState) {
   };
 }
 async function assertStandaloneLargeDisplay(page, row, beforeState) {
-  const toggle = page.getByRole("button", { name: "大屏模式", exact: false });
-  must(await toggle.count() === 1 && await toggle.isVisible(), "standalone in-app large-display toggle missing");
+  const shell = page.getByTestId("singlefile-shell");
+  must(await shell.count() === 1 && await shell.isVisible(), "standalone shell missing");
+  const toggle = page.getByRole("button", { name: "大屏模式", exact: true });
+  must(await toggle.count() === 1 && await toggle.isVisible(), "standalone in-app large-display mode button missing");
+  const initialClass = await shell.evaluate(node => node.classList.contains("big-screen-mode"));
   const before = await viewportInfo(page, true);
   await toggle.click();
-  const exit = page.getByRole("button", { name: "退出大屏", exact: false });
-  await exit.waitFor({ state: "visible", timeout: 8000 });
+  await page.waitForFunction(expected => {
+    const root = document.querySelector('[data-testid="singlefile-shell"]');
+    return Boolean(root) && root.classList.contains("big-screen-mode") !== expected;
+  }, initialClass, { timeout: 8000 });
+  const activeClass = await shell.evaluate(node => node.classList.contains("big-screen-mode"));
+  must(activeClass !== initialClass, "clicking standalone large-display button did not toggle its authored big-screen-mode class", { initialClass, activeClass });
   const canvasBox = await canvasFor(page, true).boundingBox();
   const pageSize = await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio }));
   must(canvasBox && canvasBox.width >= pageSize.width * 0.5 && canvasBox.height >= pageSize.height * 0.35 && within(canvasBox, pageSize.width, pageSize.height, 2), "standalone large-display canvas is clipped/unusable", { canvasBox, pageSize });
   const afterState = await thermalState(page, true);
   must(isDeepStrictEqual(beforeState, afterState), "standalone large-display mode changed physical state", { preset: row.id });
-  const exitBox = await requiredBounds(page, exit, "standalone exit-large-display control");
+  const toggleBox = await requiredBounds(page, toggle, "standalone large-display mode toggle");
   const playBox = await requiredBounds(page, page.getByTestId("sf-play-pause"), "standalone play/pause control in large-display mode");
   const resetBox = await requiredBounds(page, page.getByRole("button", { name: /复位/ }), "standalone reset control in large-display mode");
   const readout = page.getByTestId("sf-f02-readouts");
@@ -596,10 +606,29 @@ async function assertStandaloneLargeDisplay(page, row, beforeState) {
   const after = await viewportInfo(page, true);
   const large = {};
   await screenshot(page, "offline-large-display-" + row.id, large);
-  await exit.click();
-  await page.getByRole("button", { name: "大屏模式", exact: false }).waitFor({ state: "visible", timeout: 8000 });
+  // The actual authored button keeps the same label in both states. Restore
+  // through the same control and verify the shell class returns to baseline.
+  await toggle.click();
+  await page.waitForFunction(expected => {
+    const root = document.querySelector('[data-testid="singlefile-shell"]');
+    return Boolean(root) && root.classList.contains("big-screen-mode") === expected;
+  }, initialClass, { timeout: 8000 });
+  must(await shell.evaluate(node => node.classList.contains("big-screen-mode")) === initialClass, "standalone large-display class did not restore to its original state");
   must(isDeepStrictEqual(beforeState, await thermalState(page, true)), "leaving standalone large-display mode changed physical state", { preset: row.id });
-  return { status: "PASS", kind: "standalone app large-display mode, not hardware/projector", before, after, pageSize, canvas: { x: round(canvasBox.x), y: round(canvasBox.y), width: round(canvasBox.width), height: round(canvasBox.height) }, controlsInBounds: [exitBox, playBox, resetBox, readoutBox], screenshot: large.screenshot, physicalInvariantEnteringAndExiting: true };
+  return {
+    status: "PASS",
+    kind: "standalone app big-screen text mode (big-screen-mode class), not browser/OS fullscreen or physical display",
+    initialClass,
+    activeClass,
+    before,
+    after,
+    pageSize,
+    canvas: { x: round(canvasBox.x), y: round(canvasBox.y), width: round(canvasBox.width), height: round(canvasBox.height) },
+    controlsInBounds: [toggleBox, playBox, resetBox, readoutBox],
+    screenshot: large.screenshot,
+    physicalInvariantEnteringAndExiting: true,
+    viewModeRestored: true
+  };
 }
 async function openContext(browserInstance, kind, width, height, dpr, offlineUrl, webOrigin) {
   const offline = kind === "offline";
