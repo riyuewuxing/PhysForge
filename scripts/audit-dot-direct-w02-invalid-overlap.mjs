@@ -167,7 +167,7 @@ async function dragValidHandle(page,file,snapshot,row){
  await page.waitForFunction(({webId,fileId})=>Number(document.querySelector('[data-testid="'+webId+'"]')?.value)===24||
   Number(document.querySelector('[data-testid="'+fileId+'"]')?.value)===24,
   {webId:pid(false,'slitSepCells'),fileId:pid(true,'slitSepCells')},{timeout:12000});
- await waitSample(page,file,'double-slit',24,20,'valid separation handle');
+ await waitSample(page,file,24,20,'valid separation handle');
  row.nativeHandle={id:'slit-sep',fromWorld,toWorld,from,to,hit,targetSeparationCells:24,pointerTrace:traces};
  return read(page,file);
 }
@@ -209,7 +209,7 @@ async function runHost(browser,host,origin,exported){
   for(let i=0;i<4;i++)await sepControl.press('ArrowRight');
   await page.waitForFunction(id=>Number(document.querySelector('[data-testid="'+id+'"]')?.value)===22,
    pid(file,'slitSepCells'),{timeout:10000});
-  await waitSample(page,file,'double-slit',22,20,'native parameter recovery');
+  await waitSample(page,file,22,20,'native parameter recovery');
   const inputEvents=await page.evaluate(()=>window.__w02InputTrace||[]);
   assert.ok(inputEvents.some(e=>e.type==='keydown'&&e.key==='ArrowRight'&&e.trusted),'recovery uses trusted keyboard input');
   assert.ok(inputEvents.filter(e=>e.type==='input'&&e.trusted).length>=4,'range control emits four real input events');
