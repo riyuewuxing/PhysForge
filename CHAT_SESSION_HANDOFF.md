@@ -307,3 +307,7 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 ### 云端通用UI回归专项 shell-parity-20261208 · Turn 1
 
 用户要求停止本地MCP，改纯云端。独立分支 `cloud/v4-shell-parity-20261208` 基于 `0b6273d1`。实际修复CSS `bbf5f804`，R19 已记录真实线上旧部署与新版工具台仍随大屏变小的两个原因。公开 run48001440860 类型检查/构建/真实交互18/18（6视口×3模型），dist648文件独立逐哈希；同dist run48002485090 39其余模型×2关键视口78/78，合计42模型默认态96/96、132截图逐SHA/ZIP CRC。真实1729宽左栏87.8、右栏337.7、工具台297.2；1733宽示波器624.5。候选发布流程新增实际入口与比例前后双门禁；未执行正式部署。权威[专项回执](docs/final-parallel/integration/session-shell-parity-20261208-t01-receipt.json) `36ba5170`，详细[交接](docs/final-parallel/integration/HANDOFF.md) `7c1ad13f`。正式176/258、候选256/258、2隔离冻结不变；未验全部预设、全部二级界面及像素级gold、43全L3、硬件/GPU/BYOK。main仍30a87874，旧公开页面未更新。两次公开工作流全部终态；本轮实际工作时长未知，不再使用用户本地环境；无后台Chat。仅本专项闭环，完整发布HOLD，不擅自合并main或部署。
+
+
+### 2026-12-08 — 用户决定双线专项交接（L0）
+- 新的专项唯一入口：docs/final-parallel/PARALLEL_UI_DIRECT_PROTOCOL.md。两线共用产品基准 124348e74b2736cd0447469c83bb3003cadbac04，从本次文档提交建立独立分支，保留最新 B3/W01 与 R19。UI Chat：cloud/v4-ui-reference-chat，docs/final-parallel/ui-reference-chat/HANDOFF.md + MISSION.md，新会话 Turn 1；Dot：cloud/v4-direct-manipulation-dot，docs/final-parallel/direct-manipulation-dot/MISSION.md + HANDOFF.md，自主选择模型/子代理，负责全部42允许模型的直接操作及科学合理性。用户启动后各线实际施工；不套旧夜间固定代理/Chat 固定20分钟规则。共享文件分区，最终 Chat 仲裁集成。已核实最后 W01 web19/19、offline10/10；B3 web29/29、offline13/13、R19 focused18/18。见 integration/session-direct-wave-20261208-receipt.json；原集成 b40c 未动，main 未动，无发布。无新构建、无本地调用、无正式签收变更。旧会话只交接，不再同时施工两线。

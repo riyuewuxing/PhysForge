@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-08",
+  "scope": "W01 direct controls and B3/R19 regression; handoff closure",
+  "source_product": "d34654570ef83b5a34e2b37ca6008184257f42e7",
+  "offline_source": "299346946f441f981695720f0bbde7c3ad2013ee",
+  "web_source": "59880ad04a794c8e7bce89ada9f536cd5cdf9f03",
+  "handoff_source": "124348e74b2736cd0447469c83bb3003cadbac04",
+  "status": "SCOPED_PASS_NOT_FULL_MODEL_OR_RELEASE",
+  "initial": {
+    "run": 48007162051,
+    "web_job": 147276049435,
+    "web": "FAIL after seven successful W01 gestures; closed inspector keyboard test timeout",
+    "red_artifact": 16144041201,
+    "offline_job": 147276049080,
+    "offline": "PASS",
+    "artifact": 16143507441,
+    "artifact_digest": "54ab4311054c40705da030137688e9c967eafddd938dd60a7f21a386f78d1c65",
+    "optics": 13,
+    "wave": 10,
+    "bytes": {
+      "optics": 2180278,
+      "wave": 2183212,
+      "b4": 2484493
+    }
+  },
+  "retry": {
+    "run": 48007683680,
+    "job": 147277734990,
+    "conclusion": "success",
+    "wave": {
+      "pass": 19,
+      "total": 19
+    },
+    "optics": {
+      "pass": 29,
+      "total": 29
+    },
+    "shell": {
+      "pass": 18,
+      "total": 18
+    },
+    "unit": "4 explicitly required optics/wave engine and control test files passed discovery and assertion checks; no unverified test count",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "evidence": 16144131692,
+    "evidence_digest": "fa0dde4c9128a361d710902be7f5e823dd34a0f514d7ed0b49787a56f484a603",
+    "dist": 16143757489,
+    "dist_digest": "d6d8b21040ed5a28e8f3526c34377a0178843feaef615a9dbe61fb8b4513b120"
+  },
+  "source_equivalence": "29934694→59880ad0 compare: only new retry workflow, design doc and audit-direct-wave.mjs test precondition change; 124348e7 adds docs. Same runtime; offline result may be reused for this product.",
+  "verified_this_handoff": "GitHub exact workflow step statuses, job log rows/counts, artifact metadata and source comparison; no new independent final zip/SHA image review claimed. Prior B3 receipt retains its independent evidence.",
+  "remaining": [
+    "B3/W01 remaining applicable scalar controls; full per-mode/parameter coverage",
+    "40 other allowed models' direct interaction audit/implementation and validation",
+    "final cross-line merge and shared regression",
+    "hardware, full L3 and formal release not accepted"
+  ],
+  "restrictions": "public only, no local, isolation remains, no main/deploy, no formal promotion"
+}

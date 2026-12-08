@@ -116,3 +116,7 @@ Actual final scoped candidate **97229ebbf2223f785ebc0f375100affe52f87bc3**; [fin
 - Candidate deploy-pages.yml e01372c0 adds public/main-only guard and actual served geometry preflight before deploy, actual official entry + geometry after deploy. No official release executed or validated by this workflow. Public Pages and main remain old (30a87874); no claim that user live website has changed. Formal frozen 176/258; prior candidate evidence 256/258; 2 isolated keys preserved. Full gold (including all typography/material details), all presets, every secondary panel, full43 L3/Vault/mixed-camera, hardware/GPU and real BYOK not accepted. No excluded module execution, no private CI, no deployment, tag or main merge. User local MCP suspended after explicit instruction; all subsequent build/test on GitHub public runner. Actual work duration not sampled. Both launched workflows terminal; no ongoing Chat work.
 
 Next: no repeat of valid scoped tests without changed dependency; if release authorized, retain remaining gates and perform preflight + live gate on exact published entry. Keep full release HOLD until authorized gates met.
+
+
+## 2026-12-08 — 双线移交（L0）
+W01 retry48007683680 terminal success，B3 29/29 web、W01 19/19 web、R19 18/18；同运行时离线前次 B3 13/13、W01 10/10。见 session-direct-wave-20261208-receipt.json。用户认可 R19 视觉并重新划分 UI 与全模型直接操作；共同基准 124348e74b2736cd0447469c83bb3003cadbac04，专项入口 ../PARALLEL_UI_DIRECT_PROTOCOL.md。Chat UI cloud/v4-ui-reference-chat，Dot cloud/v4-direct-manipulation-dot。两线继承本基准，无 main 发布。各自目录滚动交接，不并发改本文件；最终 Chat 统一集成。正式准入冻结与隔离边界维持。

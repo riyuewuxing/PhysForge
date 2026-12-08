@@ -1,0 +1,7 @@
+# Dot 接手检查点 — 2026-12-08
+
+分支 cloud/v4-direct-manipulation-dot；共同产品基准 124348e74b2736cd0447469c83bb3003cadbac04。读 [MISSION.md](MISSION.md) 与 [共同协议](../PARALLEL_UI_DIRECT_PROTOCOL.md)，随后读 ../integration/DIRECT_MANIPULATION_PLAN.md 的42模型初步源码盘点。该盘点并非实测全覆盖；所有适用模式/参数逐项实证。
+
+B3 已实现入射光段、玻璃砖厚度、棱镜顶角、纤芯半宽、物距和焦距；run48005366093 18/18 单测、29/29 web、13/13 offline、18/18 shell。W01 已实现初始波峰/波谷的 A/λ、对称双波源 d、探针。run48007162051 离线通过10/10 W01 和13/13 B3；web 初轮在右面板折叠未聚焦时失败，保留红证据。修正测试前置后 run48007683680 19/19 W01、29/29 B3、18/18 R19，类型/构建/四测试文件通过。运行时源码未再改；见 ../integration/session-direct-wave-20261208-receipt.json 和 session-direct-manipulation-20261208-t02-receipt.json。离线制品 B3 2180278、W01 2183212、B4 2484493 bytes（B4仅导出大小，非新交互验收）。
+
+下一步：B3/W01 余下合理标量、共享对象局部数值控件及其余40模型；按全42台账和实际能力自主分工，不重复已通过且无依赖变化的手势。Chat 线独立负责 UI，不修改公共视觉 token 和全局尺度。共同产品的 CSS 是 R19 用户已认可版。只使用公开仓云端，保留隔离/正式准入和发布 HOLD；不访问本地、不派未经核实的代理。尚未启动 Dot 或实际创建任何代理；用户将用启动提示词启动。
