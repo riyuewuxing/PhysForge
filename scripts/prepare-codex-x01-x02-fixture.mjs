@@ -9,7 +9,7 @@ const simulationsRoot = path.resolve('simulations');
 const excludedModel = path.join(simulationsRoot, 'stse-em-launch-regen-brake');
 assert.ok(!fs.existsSync(excludedModel), 'the excluded S03 simulation must be absent from the sparse checkout');
 const presentModelDirs = fs.readdirSync(simulationsRoot, { withFileTypes: true })
-  .filter(entry => entry.isDirectory())
+  .filter(entry => entry.isDirectory() && entry.name !== 'node_modules')
   .map(entry => entry.name)
   .sort();
 assert.deepEqual(presentModelDirs, [...allowedModels].sort(), 'the runtime checkout must contain only X01 and X02 model directories');

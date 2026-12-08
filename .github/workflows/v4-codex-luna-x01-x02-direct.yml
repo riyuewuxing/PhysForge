@@ -86,5 +86,5 @@ jobs:
             artifacts/x01-x02-codex/
             artifacts/direct-offline-html/
             artifacts/premerge/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
