@@ -332,7 +332,7 @@ async function main() {
       { runs: [48041942376], scope: 'alternate-stock layer/POE/control view checks' },
       { runs: [48044117501, 48048411519, 48050715141], scope: 'hidden-layer, no-move cancellation, and forced-resonance native touch' },
       { runs: [48058842119, 48061028197], scope: 'four file and four remaining web native pose/capture/locus; no replay' },
-      { runs: [48041942376], scope: 'alternate-stock view matrix and SHA-verified originals' }
+      { runs: [48039472226, 48041942376], scope: 'large-angle presentation/standalone view plus alternate-stock view matrix and SHA-verified originals' }
     ],
     notRun: [
       'No bob geometry edits, motion, playback, reset, camera gesture, touch, layer toggle, view matrix, or strict A–G replay.',
