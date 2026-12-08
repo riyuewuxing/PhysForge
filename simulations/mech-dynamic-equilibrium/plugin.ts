@@ -214,14 +214,26 @@ function geometryInputHandles(s:EquilibriumState):ControlHandle[]{
       onDrag:wp=>validWorldPoint(wp)?({baseAngleDeg:Math.max(15,Math.min(75,Math.round(Math.atan2(origin.x-wp.x,origin.y-wp.y)*180/Math.PI))),autoSweep:false}):{}});
     handles.push({id:'rod-length',label:'L='+s.rod.lengthM.toFixed(1)+' m',origin,position:{x:origin.x+ratio*(pivot.x-origin.x),y:origin.y+ratio*(pivot.y-origin.y)},
       handleKind:'radius',showWhenIdle:false,color:'#4ade80',requiredLayer:'ropes',
-      onDrag:wp=>validWorldPoint(wp)?({rodLengthM:snap(Math.hypot(wp.x-origin.x,wp.y-origin.y)/ratio,.6,1.5,.1),autoSweep:false}):{}});
+      onDrag:wp=>{
+        if(!validWorldPoint(wp))return {};
+        const requested=Math.hypot(wp.x-origin.x,wp.y-origin.y)/ratio;
+        return Number.isFinite(requested)?{rodLengthM:snap(requested,.6,1.5,.1),autoSweep:false}:{};
+      }});
   }
   if(s.mode==='hemisphere-suspension'&&s.sphere){
     const radius=s.sphere.radius,height=s.sphere.height;
     handles.push({id:'hemisphere-radius',label:'R='+radius.toFixed(1)+' m',origin:O,position:{x:0,y:-radius},handleKind:'radius',showWhenIdle:false,color:'#4ade80',requiredLayer:'ropes',
-      onDrag:wp=>validWorldPoint(wp)?({radiusM:snap(Math.hypot(wp.x,wp.y),.5,1.5,.1),autoSweep:false}):{}});
+      onDrag:wp=>{
+        if(!validWorldPoint(wp))return {};
+        const requested=Math.hypot(wp.x,wp.y);
+        return Number.isFinite(requested)?{radiusM:snap(requested,.5,1.5,.1),autoSweep:false}:{};
+      }});
     handles.push({id:'anchor-height',label:'h='+height.toFixed(1)+' m',origin:{x:0,y:radius},position:s.sphere.anchor,handleKind:'vector',showWhenIdle:false,color:'#38bdf8',requiredLayer:'ropes',
-      onDrag:wp=>validWorldPoint(wp)?({anchorHeightM:snap(wp.y-radius,.2,1.2,.1),autoSweep:false}):{}});
+      onDrag:wp=>{
+        if(!validWorldPoint(wp))return {};
+        const requested=wp.y-radius;
+        return Number.isFinite(requested)?{anchorHeightM:snap(requested,.2,1.2,.1),autoSweep:false}:{};
+      }});
   }
   return handles;
 }
