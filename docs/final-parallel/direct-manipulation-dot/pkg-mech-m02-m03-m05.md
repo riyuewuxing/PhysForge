@@ -15,7 +15,7 @@ This is a scoped implementation receipt, not a claim of full V4 model or browser
 | `hinged-rod` | `mode` D; `mass` S; rod `baseAngleDeg` and `rodLengthM` G; pull `sweepAngleDeg` G; `autoSweep` D | `rod-axis-angle` drags the actual support pivot along the rod-length arc around the fixed load point; `rod-length` follows an interior point on the rod radius; `pull-angle` follows the rope. |
 | `fixed-rod` | Same as hinged rod plus prescribed `pullForceN` S | Same actual-angle and rod-radius maps; `pullForceN` remains an exact scalar field. |
 
-All M02 handles declare `requiredLayer: ropes`, so hiding the actual model-geometry layer removes the affordance with its source geometry. Nonfinite drag coordinates produce an empty patch. All M02 controls are available only at `t=0`. A drag sets `autoSweep=false`; after animation begins the controls disappear rather than silently changing an initial condition in a running demonstration. Mass and prescribed force remain scalar entries. Derived tensions, reaction, moment, and residual are output/observation O and are not draggable inputs.
+All M02 handles declare `requiredLayer: ropes`, so hiding the actual model-geometry layer removes the affordance with its source geometry. Nonfinite drag coordinates or a nonfinite inverse result (including overflowing radius calculations) produce an empty patch. All M02 controls are available only at `t=0`. A drag sets `autoSweep=false`; after animation begins the controls disappear rather than silently changing an initial condition in a running demonstration. Mass and prescribed force remain scalar entries. Derived tensions, reaction, moment, and residual are output/observation O and are not draggable inputs.
 
 ## M03 — constrained velocity
 

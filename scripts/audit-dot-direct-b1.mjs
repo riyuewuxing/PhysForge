@@ -32,6 +32,10 @@ try{
  await p.mouse.down();
  try{
    for(let i=1;i<=8;i++){const q=between(a,b,i/8,i/8);await p.mouse.move(q.x,q.y);}
+   const held=await read();report.held={from:a,to:b,initial:s,held,
+     fieldValue:await p.getByTestId('param-slider-fieldScale').inputValue()};
+   await capture('b1-while-dragged.png');
+   for(const k of ['scale','offsetX','offsetY'])assert.ok(close(s.v[k],held.v[k]),'camera must not move during a field-width drag: '+k);
    await waitParam('fieldScale',1.9);
  }finally{await p.mouse.up();}
  const post=await read();assert.ok(close(post.t,0));
@@ -43,5 +47,5 @@ try{
  report.rows.push({gesture:'physical field-local independent scalar',B:3.2,unchangedWidth:1.9});
  await waitParam('fieldScale',1.9);await capture('b1-local-field.png');
  assert.equal(report.rows.length,2);assert.deepEqual(report.errors,[]);
-}catch(e){report.error=String(e.stack??e);throw e;}
+}catch(e){report.error=String(e.stack??e);try{await capture('b1-HOLD.png');}catch{}throw e;}
 finally{fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await ctx.close();await browser.close();await new Promise(r=>site.server.close(r));}

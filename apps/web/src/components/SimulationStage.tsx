@@ -770,7 +770,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
   };
   const dragModeRef = useRef<
     | { kind: 'pan'; lastX: number; lastY: number }
-    | { kind: 'handle'; handle: ControlHandle }
+    | { kind: 'handle'; handle: ControlHandle; pointerId: number; frozen?: Viewport }
     | null
   >(null);
   const hoveredHandleIdRef = useRef<string | null>(null);
@@ -1250,7 +1250,9 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const b1Beat=b1Deck&&b1Deck===storyOwnerRef.current?storyRunnerRef.current?.getCurrentBeat():null;
     const b1StockFlatStory=!!b1Deck&&b1Deck===(p as unknown as B1StagePlugin).storyDecks[0]&&
       (b1Beat?.id==='b1-focus'||b1Beat?.id==='b1-scale')&&!showThreeRef.current&&!storyCameraTweenRef.current;
-    const b1Automatic=p.meta.id==='builder-composite-em-field'&&!userTransformedViewRef.current&&
+    const b1Drag=dragModeRef.current;
+    const b1Frozen=p.meta.id==='builder-composite-em-field'&&b1Drag?.kind==='handle'?b1Drag.frozen:undefined;
+    const b1Automatic=p.meta.id==='builder-composite-em-field'&&!b1Frozen&&!userTransformedViewRef.current&&
        (!requestedStoryDeckRef.current||b1StockFlatStory)&&latestRef.current.activeFrameId==='ground'&&scrub===null;
     if(b1Automatic&&drawState!==null){
       const model=p as unknown as B1StagePlugin,cur=latestRef.current,vp=viewportRef.current;
@@ -3007,7 +3009,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       }
     }
 
-    const { effectiveVp: vp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    const { effectiveVp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
+    const vp=b1Frozen??effectiveVp;
     if (directScalarRoot.current) {
       const source = p as SimulationPluginV2<ParamRecord, unknown>;
       const cur = latestRef.current;
@@ -3788,7 +3791,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       canvas.dataset.s01Rendered=JSON.stringify({t:f.t,position:f.position,velocity:f.velocity,bField:f.bField,escaped:f.escaped,reflectionCount:f.reflectionCount,escapeEvent:f.escapeEvent,lastReflection:f.lastReflection,trailLength:f.trail.length,muDev:f.maxMuRelDev,vParallel:(f.velocity.x*f.bField.x+f.velocity.y*f.bField.y+f.velocity.z*f.bField.z)/Math.max(1e-12,Math.hypot(f.bField.x,f.bField.y,f.bField.z)),mode:pm.mode});
     }
     if(p.meta.id==='builder-composite-em-field'&&frame){
-      const v=viewportRef.current;
+      const v=vp;
       canvas.dataset.b1AutoFit=String(b1Automatic);
       canvas.dataset.b1Viewport=JSON.stringify({scale:v.scale,offsetX:v.offsetX,offsetY:v.offsetY,width:v.width,height:v.height});
       canvas.dataset.b1Time=String(frame.t);
@@ -4848,7 +4851,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                   handle=>Math.max(e.pointerType==='touch'&&handle.requiredLayer?22:0,14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id)));
                 if(h){
                   canvas.setPointerCapture?.(e.pointerId);
-                  dragModeRef.current = { kind: 'handle', handle: h };
+                  dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,
+                    frozen:plugin.meta.id==='builder-composite-em-field'?{...effectiveVp}:undefined };
                   hoveredHandleIdRef.current = h.id;
                   canvas.style.cursor = 'grabbing';
                   if(h.requiredLayer)renderFrameToCanvas();
@@ -4923,9 +4927,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               }
               if (mode.kind === 'handle') {
                 const frame = readDisplayedFrame(plugin.meta.id);
-                if (!frame || latestRef.current.poeMasked || (mode.handle.requiredLayer&&!readDisplayedLayers().has(mode.handle.requiredLayer))) return;
+                if (mode.pointerId!==e.pointerId || !frame || latestRef.current.poeMasked || (mode.handle.requiredLayer&&!readDisplayedLayers().has(mode.handle.requiredLayer))) return;
+                if(mode.frozen&&(latestRef.current.isPlaying||latestRef.current.scrubTime!==null||frame.t!==0||mode.frozen.width!==viewportRef.current.width||mode.frozen.height!==viewportRef.current.height))return;
                 const { effectiveVp } = computeEffectiveViewport(viewportRef.current, frame.state);
-                const world = screenToWorld(sx, sy, effectiveVp);
+                const world = screenToWorld(sx, sy, mode.frozen??effectiveVp);
                 onUpdateParamsBatch(mode.handle.onDrag(world), `拖拽手柄 ${mode.handle.label}`);
               } else {
                 const dx = e.clientX - mode.lastX;
@@ -4945,23 +4950,31 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               }
             }}
             onPointerUp={(e) => {
+              const held=dragModeRef.current;
+              if(held?.kind==='handle'&&held.pointerId!==e.pointerId)return;
+              if(held?.kind==='handle'&&held.frozen){b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;}
+
               activePointersRef.current.delete(e.pointerId);
               if (activePointersRef.current.size < 2) pinchGestureRef.current = null;
               dragModeRef.current = null;
               if (e.pointerType === 'touch') hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = hoveredHandleIdRef.current ? 'pointer' : 'grab';
-              if(plugin.meta.id==='builder-optics-ray')renderFrameToCanvas();
+              if(plugin.meta.id==='builder-optics-ray'||(held?.kind==='handle'&&held.frozen))renderFrameToCanvas();
               if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerCancel={(e) => {
+              const held=dragModeRef.current;
+              if(held?.kind==='handle'&&held.pointerId!==e.pointerId)return;
+              if(held?.kind==='handle'&&held.frozen){b1FitKeyRef.current='';b1FitAtRef.current=-Infinity;}
+
               activePointersRef.current.clear();
               pinchGestureRef.current = null;
               dragModeRef.current = null;
               hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = 'grab';
-              if(plugin.meta.id==='builder-optics-ray')renderFrameToCanvas();
+              if(plugin.meta.id==='builder-optics-ray'||(held?.kind==='handle'&&held.frozen))renderFrameToCanvas();
               if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerLeave={(e) => {

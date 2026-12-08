@@ -49,11 +49,13 @@ describe('M02 direct equilibrium geometry control',()=>{
       expect(axis.onDrag({x:-1.2*Math.cos(a),y:-1.2*Math.sin(a)})).toEqual({baseAngleDeg:50,autoSweep:false});
       const old=37*Math.PI/180;
       expect(length.onDrag({x:-.6*1.4*Math.cos(old),y:-.6*1.4*Math.sin(old)})).toEqual({rodLengthM:1.4,autoSweep:false});
+      expect(length.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({});
     }
 
     const sphere:EquilibriumParams={mode:'hemisphere-suspension',mass:2,baseAngleDeg:37,sweepAngleDeg:35,autoSweep:true,radiusM:1,anchorHeightM:.6};
     const ss=createInitialState(sphere),sphereHandles=model.getControlHandles!(ss,sphere);
     expect(sphereHandles.find(h=>h.id==='hemisphere-radius')!.onDrag({x:0,y:-1.3})).toEqual({radiusM:1.3,autoSweep:false});
+    expect(sphereHandles.find(h=>h.id==='hemisphere-radius')!.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({});
     expect(sphereHandles.find(h=>h.id==='anchor-height')!.onDrag({x:0,y:2})).toEqual({anchorHeightM:1,autoSweep:false});
   });
 });

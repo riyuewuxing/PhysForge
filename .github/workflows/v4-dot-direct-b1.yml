@@ -1,4 +1,4 @@
-name: PhysForge Dot B1 and LC source-scoped acceptance R6
+name: PhysForge Dot B1 drag-camera and LC clearance R8
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -83,6 +83,7 @@ jobs:
           for(const n of ['em-bounded-magnetic-field/direct-manipulation.test.ts','em-bounded-magnetic-field/engine.test.ts','em-lc-rlc-oscillation/direct-manipulation.test.ts']){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
           JS
       - name: Typecheck and build exact scoped web
+        id: web_build
         run: |
           pnpm --filter @physforge/web typecheck
           pnpm --filter @physforge/web build
@@ -90,6 +91,9 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Actual B1 edge and field control
         run: node scripts/audit-dot-direct-b1.mjs
+      - name: Real M02 M03 M05 direct mechanics
+        if: ${{ !cancelled() && steps.web_build.outcome == 'success' }}
+        run: node scripts/audit-dot-direct-mechanics.mjs
       - name: LC apparatus label clearance and initial charge readout
         run: PF_CIRCUIT_ONLY_LC=1 node scripts/audit-dot-direct-circuit.mjs
       - uses: actions/upload-artifact@v4
@@ -100,6 +104,7 @@ jobs:
             artifacts/direct-tests/
             artifacts/premerge/
             artifacts/dot-direct-b1-web/
+            artifacts/dot-direct-mechanics-web/
             artifacts/dot-direct-circuit-web/
           if-no-files-found: error
           retention-days: 14
