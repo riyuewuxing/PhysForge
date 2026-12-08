@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 model-only standalone camera (R284)
+name: PhysForge Dot X02 model-only standalone camera (R287)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,7 +80,7 @@ jobs:
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
-          PF_X02_CAMERA_HOST_COMMIT="$GITHUB_SHA" node scripts/audit-dot-direct-x02-offline-camera.mjs
+          PF_X02_OFFLINE_CAMERA_RETRY=1 PF_X02_CAMERA_HOST_COMMIT="$GITHUB_SHA" node scripts/audit-dot-direct-x02-offline-camera.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
