@@ -81,7 +81,8 @@ function traceInput(p){return p.evaluate(()=>{window.__w02ScalarTrace={input:[],
   if(id.startsWith('direct-scalar-value-'))window.__w02ScalarTrace.input.push({trusted:e.isTrusted,id,value:('value' in el)?String(el.value):null});},true);
  document.addEventListener('click',e=>{const el=e.target instanceof Element?e.target:null,b=el?.closest('button[type="submit"]');
   if(b)window.__w02ScalarTrace.apply.push({trusted:e.isTrusted,text:(b.innerText||'').trim()});},true);});}
-async function apply(p,file,key,value,row){
+async function apply(p,file,key,value,row,expectedBefore){
+ t0(await read(p,file),row.host+' before direct '+key,expectedBefore);
  const trigger=by(p,'direct-scalar-wave-source');await trigger.waitFor({state:'visible',timeout:12000});
  const bounds=await trigger.boundingBox(),canvas=await by(p,canvasId(file)).boundingBox();
  assert.ok(bounds&&canvas,row.host+' source-control and drawing-canvas DOM boxes');
@@ -131,7 +132,7 @@ async function apply(p,file,key,value,row){
  const form=input.locator('xpath=ancestor::form'),button=form.locator('button[type="submit"]');
  assert.equal((await button.innerText()).trim(),'应用',key+' is committed through actual Apply control');await button.click();
  await waitRange(p,file,key,value,row.host+' '+key);const sample=await waitT0(p,file,{[key]:value},row.host+' '+key);
- t0(sample,row.host+' direct '+key,{[key]:value});const events=await p.evaluate(({before,key})=>({
+ t0(sample,row.host+' direct '+key,{...expectedBefore,[key]:value});const events=await p.evaluate(({before,key})=>({
    input:window.__w02ScalarTrace.input.slice(before.input).filter(e=>e.id==='direct-scalar-value-'+key),
    apply:window.__w02ScalarTrace.apply.slice(before.apply)}),{before,key});
  assert.ok(events.input.some(e=>e.trusted),row.host+' real trusted numeric input event');
@@ -203,12 +204,13 @@ async function receiver(p,file,row){
 }
 async function runHost(browser,host,origin,exported){
  const file=host==='file',row={host:file?'file:// standalone, disconnected':'Web',preset:PRESET,status:'HOLD',errors:[],network:[],edits:[],shots:[]},contexts=[];
+ const directStock={wavelengthCells:10,waveSpeed:2,amplitude:1,slitSepCells:30,slitWidthCells:5};
  try{
   let o=await open(browser,file,origin,exported,row);contexts.push(o.context);
   const base=stepEvidence(await step(o.page,file,row.host+' authored A=1'),row.host+' baseline');row.baseline=base;
   row.shots.push(await shot(o.page,file,'baseline-step'));await o.context.close();contexts.pop();
   o=await open(browser,file,origin,exported,row);contexts.push(o.context);await traceInput(o.page);
-  const a=await apply(o.page,file,'amplitude',1.2,row);const at0=a.r;
+  const a=await apply(o.page,file,'amplitude',1.2,row,directStock);const at0=a.r;
   near(at0.waveSpeed,2,1e-12,row.host+' amplitude-only physical match speed');near(at0.wavelengthCells,10,0,row.host+' amplitude-only match wavelength');
   row.shots.push(await shot(o.page,file,'amplitude-1_2-t0'));
   const amp=stepEvidence(await step(o.page,file,row.host+' edited A=1.2'),row.host+' changed amplitude');
@@ -217,9 +219,10 @@ async function runHost(browser,host,origin,exported){
   row.amplitude={...amp,baselineMaxAmplitude:base.maxAmplitude,ratio,expectedRatio:1.2,oracle:'same input state and time step; linear scalar wave equation gives field proportional to A'};
   await o.context.close();contexts.pop();
   o=await open(browser,file,origin,exported,row);contexts.push(o.context);await traceInput(o.page);
-  let s=await apply(o.page,file,'wavelengthCells',12,row);near(s.r.incidentWavelength,.6,1e-12,row.host+' edited wavelength in metres');
+  let s=await apply(o.page,file,'wavelengthCells',12,row,directStock);near(s.r.incidentWavelength,.6,1e-12,row.host+' edited wavelength in metres');
   near(s.r.frequency,2/.6,1e-12,row.host+' frequency after wavelength change');
-  s=await apply(o.page,file,'waveSpeed',1.8,row);near(s.r.incidentWavelength,.6,1e-12,row.host+' speed edit preserves wavelength');
+  const wavelength12={...directStock,wavelengthCells:12};
+   s=await apply(o.page,file,'waveSpeed',1.8,row,wavelength12);near(s.r.incidentWavelength,.6,1e-12,row.host+' speed edit preserves wavelength');
   near(s.r.frequency,3,1e-12,row.host+' frequency after independent c edit');
   assert.ok(s.r.solverDt>0&&s.r.courantNumber>0&&s.r.courantNumber<=.45+1e-12,row.host+' solver step and CFL before run');
   row.shots.push(await shot(o.page,file,'lambda-12-c-1_8-t0'));
