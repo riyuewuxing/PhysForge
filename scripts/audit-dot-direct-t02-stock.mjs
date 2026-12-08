@@ -312,16 +312,22 @@ async function runEnvironment(browser, kind, url, allowedOrigin) {
       thermalDirectViewport: offline ? await page.locator('[data-testid="sf-canvas"]').getAttribute('data-thermo-direct-viewport') : null,
       canvasSize: await parseCanvas(page, offline).evaluate(el => ({ width: el.clientWidth, height: el.clientHeight, backingWidth: el.width, backingHeight: el.height }))
     };
-    const play = page.getByTestId(offline ? 'sf-play-pause' : 'btn-play-pause');
-    must(await play.isDisabled(), 'static Carnot process incorrectly permits fictitious time evolution');
     if (offline) {
       const toggle = page.getByTestId('sf-toggle-parameters');
       if (await toggle.count() && await toggle.getAttribute('aria-expanded') !== 'true') await toggle.click();
     }
+    // The initial route may land on the kinetic-MD preset, where running is
+    // correctly enabled. Verify the exact static Carnot preset/readback first.
     let s = await selectPreset(page, offline, IDEAL_PRESET.id);
+    must(s.mode === 'cycle-carnot' && s.tHotK === IDEAL_PRESET.tHotK && s.tColdK === IDEAL_PRESET.tColdK &&
+      s.molesN === IDEAL_PRESET.molesN && s.compressionRatioV2OverV1 === IDEAL_PRESET.compressionRatioV2OverV1,
+      'expected ideal Carnot preset was not selected/rendered', { mode: s.mode, tHotK: s.tHotK, tColdK: s.tColdK, molesN: s.molesN, r: s.compressionRatioV2OverV1 });
+    const idealPhysical = checkValidCarnot(s);
+    const play = page.getByTestId(offline ? 'sf-play-pause' : 'btn-play-pause');
+    must(await play.isDisabled(), 'selected static Carnot process incorrectly permits fictitious time evolution');
     const f02Status = page.getByTestId(offline ? 'sf-f02-status' : 'f02-status');
     await f02Status.waitFor({ state: 'visible' });
-    result.scenarios.idealInitialReusedBaseline = checkValidCarnot(s);
+    result.scenarios.idealInitialReusedBaseline = idealPhysical;
     await screenshot(page, kind + '-carnot-ideal-baseline.png', result.scenarios.idealInitialReusedBaseline);
     const edited = await changeMolesLocally(page, offline);
     result.scenarios.idealLocalMolesEdit = checkValidCarnot(edited);
@@ -351,6 +357,7 @@ async function runEnvironment(browser, kind, url, allowedOrigin) {
   } catch (error) {
     result.status = 'FAIL';
     result.failure = error instanceof Error ? error.stack ?? error.message : String(error);
+    if (error instanceof Error) Object.defineProperty(error, 'auditResult', { value: result, configurable: true });
     throw error;
   } finally {
     await ctx.close();
@@ -399,9 +406,29 @@ try {
   const webUrl = new URL(args['web-origin']);
   webUrl.searchParams.set('model', MODEL);
   webUrl.searchParams.set('audit', 'direct-t02-stock');
-  report.environments.web = await runEnvironment(browser, 'web', webUrl.href, webOriginUrl.origin);
-  report.environments.offline = await runEnvironment(browser, 'offline', pathToFileURL(offlineHtml).href, null);
-  report.status = 'PASS';
+  const hostJobs = [
+    ['web', webUrl.href, webOriginUrl.origin],
+    ['offline', pathToFileURL(offlineHtml).href, null]
+  ];
+  const hostFailures = [];
+  for (const [kind, target, origin] of hostJobs) {
+    try {
+      report.environments[kind] = await runEnvironment(browser, kind, target, origin);
+    } catch (error) {
+      const message = error instanceof Error ? error.stack ?? error.message : String(error);
+      report.environments[kind] = error instanceof Error && error.auditResult
+        ? error.auditResult
+        : { mode: kind, url: target, status: 'FAIL', failure: message, scenarios: {} };
+      hostFailures.push({ mode: kind, failure: message });
+    }
+  }
+  if (hostFailures.length) {
+    report.status = 'FAIL';
+    report.failure = 'One or more environment audits failed; results for both hosts are preserved under environments. ' + JSON.stringify(hostFailures);
+    runError = new Error(report.failure);
+  } else {
+    report.status = 'PASS';
+  }
 } catch (error) {
   runError = error;
   report.status = 'FAIL';
