@@ -1,5 +1,7 @@
 # Read this first: direct-manipulation checkpoint, 2026-12-08 21:18 Beijing
 
+**Current direct-specialty ledger: 4/42 (C01, E01, E02, M11), 139/256 dual-host representative.** [E02 scoped signoff](E02_WHOLE_MODEL_DIRECT_EVIDENCE_MATRIX.md). Existing dated lines below are historical check-ins, not the latest status. Official V4 admission is unchanged.
+
 Latest engineering baseline for this checkpoint: R194 `af0d5d72cc4f1538308ef2a0df93f3ad66077ea8`. Use actual GitHub HEAD if newer. Only `cloud/v4-direct-manipulation-dot`; Chat owns general UI and eventual integration. No release/main change, private runners, excluded content or local user device usage.
 
 - [Stock ledger](PRESET_DIRECT_PROGRESS.tsv): **142/256 web, 139/256 disconnected HTML, 139/256 both (54.30%)**. All 42 models have ≥1 representative case; six scope holds are kept explicit. Full direct-specialty candidate: **3/42**, C01, E01 and M11. Do not infer formal V4/A–G admission from any of these values.
