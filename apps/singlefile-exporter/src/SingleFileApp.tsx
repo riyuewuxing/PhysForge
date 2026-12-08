@@ -46,6 +46,7 @@ type EddySlicePlugin=typeof import('../../../simulations/em-eddy-vortex-field/pl
 import type {AcGeneratorParams} from '../../../simulations/em-ac-generator-rms/engine.js';
 type GeneratorSlicePlugin=typeof import('../../../simulations/em-ac-generator-rms/plugin.js').emAcGeneratorRmsPlugin;
 type LcSlicePlugin=typeof import('../../../simulations/em-lc-rlc-oscillation/plugin.js').emLcRlcOscillationPlugin;
+import {zoomViewportAtCursor} from '../../web/src/stage/ViewportController.js';
 import type {WaveCouplingParams,WaveCouplingState} from '../../../simulations/wave-vibration-coupling/engine.js';
 type WaveSlicePlugin=typeof import('../../../simulations/wave-vibration-coupling/plugin.js').waveVibrationCouplingPlugin;
 import type {WaveFdtdState} from '../../../simulations/wave-2d-ripple-fdtd/engine.js';
@@ -346,6 +347,10 @@ export const SingleFileApp: React.FC = () => {
   const directScalarSurface = useRef<DirectScalarSurface | null>(null);
   const directDragRef=useRef<{pointerId:number;handle:ControlHandle}|null>(null);
   const directHoverRef=useRef<string|null>(null);
+  const rollingManualView=useRef(false);
+  const rollingPointers=useRef(new Map<number,{x:number;y:number}>());
+  const rollingViewGesture=useRef<null|{kind:'pan';pointerId:number;lastX:number;lastY:number}
+    |{kind:'pinch';ids:readonly [number,number];x:number;y:number;distance:number;camera:Viewport}>(null);
   const b4StandaloneHanRef = useRef<string | undefined>(undefined);
   const uplotWrapRef = useRef<HTMLDivElement | null>(null);
   const circuitScopeEmptyRef = useRef<HTMLDivElement | null>(null);
@@ -403,6 +408,23 @@ export const SingleFileApp: React.FC = () => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  const finishDirectPointer=(canvas:HTMLCanvasElement,id:number)=>{
+    const gesture=rollingViewGesture.current;
+    if(rollingSlice)rollingPointers.current.delete(id);
+    const finishedView=gesture?.kind==='pinch'?gesture.ids.includes(id):gesture?.pointerId===id;
+    if(finishedView)rollingViewGesture.current=null;
+    const finishedDirect=directDragRef.current?.pointerId===id;
+    if(!finishedView&&!finishedDirect)return;
+    if(finishedDirect){
+      directDragRef.current=null;directHoverRef.current=null;
+      if(!rollingManualView.current){
+        const vp=viewportRef.current;
+        viewportRef.current={...vp,...resolveSliceCamera(latestRef.current.params,vp.width,vp.height)};
+      }
+    }
+    canvas.style.cursor='default';drawCanvas();
+  };
+
   const drawCanvas = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -453,7 +475,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.collisionBoundsFit(s,p,v,safe)){const next=model.fitCollisionViewport(s,p,v,safe);if(next)viewportRef.current=next;}
     }
-    if(rollingSlice&&drawState!==null&&!directDragRef.current){
+    if(rollingSlice&&drawState!==null&&!directDragRef.current&&!rollingManualView.current){
       const model=targetPlugin as unknown as RollingSlicePlugin,v=viewportRef.current,p=pm as RigidRollingParams;
       const next=model.fitRollingViewport(p,v,{left:26,right:v.width-26,top:28,bottom:v.height-28});
       if(next)viewportRef.current=next;
@@ -761,7 +783,7 @@ export const SingleFileApp: React.FC = () => {
   // integration still uses rAF and the existing throttled React summaries.
   useLayoutEffect(() => {
     const camera = resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height);
-    if(!directDragRef.current)viewportRef.current = { ...viewportRef.current, ...camera };
+    if(!directDragRef.current&&!rollingManualView.current)viewportRef.current = { ...viewportRef.current, ...camera };
     if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);
     const init = targetPlugin.engine.createInitialState(params);
     const obs0 = targetPlugin.engine.computeObservables(init, params);
@@ -781,6 +803,23 @@ export const SingleFileApp: React.FC = () => {
     if(capacitorSlice&&latestRef.current.scrubTime===null){drawCanvas();emitSummary(true);}
   },[params.probeFracP,params.groundMode]);
   useEffect(()=>()=>{if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);},[]);
+
+  useEffect(()=>{
+    const canvas=canvasRef.current;
+    if(!rollingSlice||!canvas)return;
+    const wheel=(e:WheelEvent)=>{
+      if(latestRef.current.poeMasked||directDragRef.current||rollingViewGesture.current)return;
+      const r=canvas.getBoundingClientRect(),v=viewportRef.current;
+      if(!Number.isFinite(e.deltaY)||e.deltaY===0)return;
+      e.preventDefault();
+      rollingManualView.current=true;
+      const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?v.height:1);
+      viewportRef.current={...v,...zoomViewportAtCursor(v,e.clientX-r.left,e.clientY-r.top,v.width,v.height,Math.exp(-Math.max(-600,Math.min(600,delta))*.0015))};
+      drawCanvas();
+    };
+    canvas.addEventListener('wheel',wheel,{passive:false});
+    return ()=>canvas.removeEventListener('wheel',wheel);
+  },[]);
 
   // Preserve the exact final integration sample on pause. A frame may have
   // advanced fewer than SNAPSHOT_INTERVAL seconds since the last plot sample.
@@ -1141,16 +1180,43 @@ export const SingleFileApp: React.FC = () => {
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice?'touch-none':''}`}
+              onDoubleClick={e=>{
+                if(!rollingSlice||latestRef.current.poeMasked||directDragRef.current)return;
+                const v=viewportRef.current;rollingManualView.current=false;
+                viewportRef.current={...v,...resolveSliceCamera(latestRef.current.params,v.width,v.height)};
+                drawCanvas();e.preventDefault();
+              }}
               onPointerDown={e=>{
-                if(!directCanvasSlice||e.button!==0||latestRef.current.poeMasked||directDragRef.current||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
+                if(!directCanvasSlice||e.button!==0||latestRef.current.poeMasked||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current;
                 const cur=latestRef.current,frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
                 const state=frame?.state??simStateRef.current;
-                if(state===null||initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0))return;
+                const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
+                const pointers=rollingPointers.current;
+                if(rollingSlice&&e.pointerType==='touch'){
+                  if(pointers.size>=2)return;
+                  pointers.set(e.pointerId,pos);canvas.setPointerCapture?.(e.pointerId);
+                  if(pointers.size===2){
+                    const [a,b]=[...pointers.entries()];
+                    if(!a||!b)return;
+                    directDragRef.current=null;directHoverRef.current=null;
+                    rollingViewGesture.current={kind:'pinch',ids:[a[0],b[0]],x:(a[1].x+b[1].x)/2,y:(a[1].y+b[1].y)/2,distance:Math.max(1,Math.hypot(a[1].x-b[1].x,a[1].y-b[1].y)),camera:{...vp}};
+                    canvas.style.cursor='grabbing';drawCanvas();return;
+                  }
+                }
+                if(directDragRef.current)return;
+                const allowed=state!==null&&!(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||frame?.t!==0));
                 const plugin=targetPlugin as SimulationPluginV2<ParamRecord,unknown>;
-                const h=pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,{x:e.clientX-rect.left,y:e.clientY-rect.top},new Set(cur.activeLayers),
-                  ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571))));
-                if(!h)return;
+                const h=allowed?pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
+                  ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))):undefined;
+                if(!h){
+                  if(rollingSlice){
+                    canvas.setPointerCapture?.(e.pointerId);
+                    rollingViewGesture.current={kind:'pan',pointerId:e.pointerId,lastX:pos.x,lastY:pos.y};
+                    directHoverRef.current=null;canvas.style.cursor='grabbing';
+                  }
+                  return;
+                }
                 canvas.setPointerCapture?.(e.pointerId);directDragRef.current={pointerId:e.pointerId,handle:h};directHoverRef.current=h.id;
                 canvas.style.cursor='grabbing';drawCanvas();
               }}
@@ -1158,9 +1224,25 @@ export const SingleFileApp: React.FC = () => {
                 if(!directCanvasSlice||latestRef.current.poeMasked)return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current,cur=latestRef.current;
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
+                const points=rollingPointers.current,gesture=rollingViewGesture.current;
+                if(rollingSlice&&points.has(e.pointerId))points.set(e.pointerId,pos);
+                if(rollingSlice&&gesture?.kind==='pinch'){
+                  const a=points.get(gesture.ids[0]),b=points.get(gesture.ids[1]);
+                  if(!a||!b)return;
+                  const zoom=Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))/gesture.distance;
+                  const q=zoomViewportAtCursor(gesture.camera,gesture.x,gesture.y,vp.width,vp.height,zoom);
+                  viewportRef.current={...vp,...q,offsetX:q.offsetX+(a.x+b.x)/2-gesture.x,offsetY:q.offsetY+(a.y+b.y)/2-gesture.y};
+                  rollingManualView.current=true;drawCanvas();return;
+                }
+                if(rollingSlice&&gesture?.kind==='pan'&&gesture.pointerId===e.pointerId){
+                  const dx=pos.x-gesture.lastX,dy=pos.y-gesture.lastY;
+                  gesture.lastX=pos.x;gesture.lastY=pos.y;
+                  if(dx||dy){viewportRef.current={...vp,offsetX:vp.offsetX+dx,offsetY:vp.offsetY+dy};rollingManualView.current=true;drawCanvas();}
+                  return;
+                }
                 const drag=directDragRef.current;
                 if(drag){
-                  if(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null))return;
+                  if(initialApparatusDrag&&(cur.isPlaying||cur.scrubTime!==null||simulationTimeRef.current!==0))return;
                   if(drag.pointerId!==e.pointerId||drag.handle.requiredLayer&&!cur.activeLayers.includes(drag.handle.requiredLayer))return;
                   const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,vp));
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,...patch});
@@ -1179,16 +1261,9 @@ export const SingleFileApp: React.FC = () => {
                 if(directHoverRef.current!==id){directHoverRef.current=id;drawCanvas();}
                 canvas.style.cursor=id?'pointer':'default';
               }}
-              onPointerUp={e=>{
-                if(directDragRef.current?.pointerId!==e.pointerId)return;
-                directDragRef.current=null;directHoverRef.current=null;e.currentTarget.style.cursor='default';
-                viewportRef.current={...viewportRef.current,...resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height)};drawCanvas();
-              }}
-              onPointerCancel={e=>{
-                if(directDragRef.current?.pointerId!==e.pointerId)return;
-                directDragRef.current=null;directHoverRef.current=null;e.currentTarget.style.cursor='default';
-                viewportRef.current={...viewportRef.current,...resolveSliceCamera(latestRef.current.params,viewportRef.current.width,viewportRef.current.height)};drawCanvas();
-              }}
+              onPointerUp={e=>finishDirectPointer(e.currentTarget,e.pointerId)}
+              onPointerCancel={e=>finishDirectPointer(e.currentTarget,e.pointerId)}
+              onLostPointerCapture={e=>finishDirectPointer(e.currentTarget,e.pointerId)}
               onPointerLeave={e=>{if(directCanvasSlice&&!directDragRef.current&&directHoverRef.current){directHoverRef.current=null;e.currentTarget.style.cursor='default';drawCanvas();}}}
             />
             {!isPlaying && scrubTime === null && !poeMasked && (targetPlugin as SimulationPluginV2).getDirectScalarGroups && (
