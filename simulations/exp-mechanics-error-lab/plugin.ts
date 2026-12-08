@@ -1,4 +1,4 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type LabelObstacle, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { mechanicsErrorPresets } from './presets.js';
 import { exactHeavyHangerLesson, heavyHangerSummary } from './heavyHangerLesson.js';
 import { exactIdealCompensatedLesson, idealCompensatedIntercepts } from './idealCompensatedLesson.js';
@@ -153,6 +153,17 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const projector=viewport.theme==='projector';
     const ink=projector?'#172033':'#e2e8f0';
     const labels:CanvasLabel[]=[];
+    // Report only the ink already painted, never relocate calibrated ticks.
+    const reportInk=(viewport as typeof viewport & {reportHostCaptionObstacle?:(box:LabelObstacle)=>void}).reportHostCaptionObstacle;
+    const reportBounds=(left:number,top:number,right:number,bottom:number)=>{
+      if(reportInk&&[left,top,right,bottom].every(Number.isFinite))
+        reportInk({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
+    };
+    const reportText=(text:string,x:number,y:number)=>{
+      if(!reportInk)return;
+      const b=ctx.measureText(text);
+      reportBounds(x-b.actualBoundingBoxLeft,y-b.actualBoundingBoxAscent,x+b.actualBoundingBoxRight,y+b.actualBoundingBoxDescent);
+    };
     const compact=viewport.width<600;
     const overLesson=exactOverCompensatedLesson(params);
     const heavyLesson=exactHeavyHangerLesson(params);
@@ -177,6 +188,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const top=Number.isFinite(metrics.actualBoundingBoxAscent)?y-metrics.actualBoundingBoxAscent:y-size/2;
       const bottom=Number.isFinite(metrics.actualBoundingBoxDescent)?y+metrics.actualBoundingBoxDescent:y+size/2;
       compactBoxes.push({id,text,left,right,top,bottom});
+      reportBounds(left,top,right,bottom);
       ctx.fillText(text,x,y);ctx.restore();
     };
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
@@ -328,7 +340,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const anchored=(x:number,y:number,text:string,align:CanvasTextAlign='center',size=10,color=ink,project=toScreen)=>{
       const q=project(x,y);
       ctx.save();ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
-      ctx.font=size+'px ui-sans-serif, system-ui';ctx.fillText(text,q.x,q.y);ctx.restore();
+      ctx.font=size+'px ui-sans-serif, system-ui';ctx.fillText(text,q.x,q.y);reportText(text,q.x,q.y);ctx.restore();
     };
     const line=(x1:number,y1:number,x2:number,y2:number,project=toScreen)=>{
       const a=project(x1,y1),b=project(x2,y2);
@@ -338,6 +350,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     if(activeLayers.has('tape')){
       const g=tapeGeometry(state,params), a=toScreen(g.x(g.min),tapeY+.14),b=toScreen(g.x(g.max),tapeY-.32);
       ctx.fillStyle='#e2e8f0';ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
+      reportBounds(a.x,a.y,b.x,b.y);
       ctx.strokeStyle='#334155';ctx.lineWidth=1;
       for(const t of g.ticks){
         line(t.x,tapeY+.12,t.x,tapeY+(t.major?-.015:.045));
@@ -453,7 +466,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       }
     }else if(referenceHeader){
       ctx.save();ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';
-      ctx.font='bold '+summaryCss+'px ui-sans-serif, system-ui';ctx.fillText(fineSummary,referenceHeader.x,referenceHeader.summaryY);
+      ctx.font='bold '+summaryCss+'px ui-sans-serif, system-ui';ctx.fillText(fineSummary,referenceHeader.x,referenceHeader.summaryY);reportText(fineSummary,referenceHeader.x,referenceHeader.summaryY);
       ctx.restore();
       compactText('reference-note',referenceHeader.note,referenceHeader.x,referenceHeader.noteY,ink,legible);
     }else if(shortSide||pinnedHead){
@@ -471,7 +484,17 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const ink=ctx.measureText(label.text);
       return {...label,height:Math.max(22,2*Math.max(ink.actualBoundingBoxAscent,ink.actualBoundingBoxDescent)+6*textScale)};
     }):labels;
-    resolveAndDrawLabels(ctx,measuredLabels,viewport.width,viewport.height);ctx.restore();
+    resolveAndDrawLabels(ctx,measuredLabels,viewport.width,viewport.height);
+    if(reportInk){
+      ctx.save();
+      const boxes=resolveLabelBoxes(measuredLabels,(text,font)=>{
+        ctx.font=font??'600 13px system-ui, sans-serif';return ctx.measureText(text).width;
+      },viewport.width,viewport.height);
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const box of boxes){ctx.font=box.font??'600 13px system-ui, sans-serif';reportText(box.text,box.x,box.y);}
+      ctx.restore();
+    }
+    ctx.restore();
     if(ctx.canvas?.dataset){if(compact)ctx.canvas.dataset.x01CompactLabels=JSON.stringify(compactBoxes);else delete ctx.canvas.dataset.x01CompactLabels;}
     const tape=tapeGeometry(state,params);
     if(state.syntheticTapeOnly){if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,syntheticTapeOnly:true,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,dots:tape.dots,rawDots:state.tapeDots,layers:[...activeLayers]});return;}
