@@ -17,7 +17,9 @@ export function makeThermoApparatus(s:ThermoGasState,p:ThermoGasParams):ThermoAp
   const poly=(points:Point[],role:Region['role'])=>{regions.push({points,role});primitives.push({kind:'polyline',points,closed:true});};
   if(p.mode==='stop-pin-cylinder'){
     const x=-1.13,bottom=-.96,half=.48,top=1.06;
-    const maxVolumeL=Math.max(p.pinVolumeL,s.volumeM3*1000,s.initialVolumeM3*1000,s.molesN*R_GAS*Math.max(p.initialTempK,p.targetTempK)*1000/computeCylinderEquilibriumPressure(p))*1.08;
+    // Keep the cylinder chart scale stable while the stop is dragged. The
+    // schema caps V₀ at 10 L; the thermal bound is independent of that input.
+    const maxVolumeL=Math.max(10,p.molesN*R_GAS*Math.max(p.initialTempK,p.targetTempK)*1000/computeCylinderEquilibriumPressure(p))*1.08;
     const scale=1.74/maxVolumeL,gasY=bottom+s.volumeM3*1000*scale,pinY=bottom+p.pinVolumeL*scale;
     poly(box(x-half,bottom,half*2,gasY-bottom),'gas');poly(box(x-half,gasY,half*2,.11),'piston');
     line({x:x-half,y:top},{x:x-half,y:bottom});line({x:x-half,y:bottom},{x:x+half,y:bottom});line({x:x+half,y:bottom},{x:x+half,y:top});
@@ -114,8 +116,4 @@ export function makeThermoPlot(s:ThermoGasState,p:ThermoGasParams):ThermoPlot{
   else if(kind==='equilibrium-scan')label((x0+x1)/2,1.14,'p·l = p₀·l₀');
   else label((x0+x1)/2,1.14,'n = '+s.molesN.toFixed(4)+' mol');
   return {points,current:now,raw,xMax,yMax,xLabel,yLabel:'P / kPa',title,kind,primitives};
-}
-export function thermoControl(p:ThermoGasParams){
-  const y=p.mode==='mercury-tube-tilt'?p.tubeTiltDeg/90:p.mode==='multi-stroke-pump'?(p.pumpStrokesK-5)/5:(p.targetTempK-400)/200;
-  return {position:{x:-.025,y},label:p.mode==='mercury-tube-tilt'?'θ='+p.tubeTiltDeg+'°':p.mode==='multi-stroke-pump'?'k='+Math.round(p.pumpStrokesK):'T目标='+p.targetTempK+' K'};
 }

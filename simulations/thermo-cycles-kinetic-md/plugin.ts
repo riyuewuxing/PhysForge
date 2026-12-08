@@ -110,20 +110,39 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     });
     for(const draw of labels)draw();ctx.restore();
   },
-  getControlHandles:(s,p)=>p.mode==='kinetic-md-box'?[{
-    id:'md-speed-scale',label:'初速 '+p.mdSpeedScale.toFixed(2)+'×',position:{x:MD_SPEED_RAIL.x,y:mdSpeedRailY(p.mdSpeedScale)},handleKind:'point',color:'#fbbf24',
-    onDrag:wp=>({mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y-MD_SPEED_RAIL.y0)/(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0)*1.5)*4)/4))})
-  }]:p.mode==='cycle-carnot'?[{
-    id:'carnot-t-hot',label:'T_H='+p.tHotK.toFixed(0)+' K',
-    position:s.cycle.valid?{x:carnotRailX(p.tHotK),y:CARNOT_T_RAIL.y}:{x:invalidTemperatureX(p.tHotK),y:INVALID_T_AXIS.yHot},
-    handleKind:'point',color:'#fb7185',
-    onDrag:wp=>{
-      const requested=s.cycle.valid
-        ?400+(wp.x-CARNOT_T_RAIL.x0)/(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0)*500
-        :(wp.x-INVALID_T_AXIS.x0)/INVALID_T_AXIS.width*INVALID_T_AXIS.maxK;
-      return {tHotK:Math.max(400,Math.min(900,Math.round(requested/50)*50))};
+  getControlHandles:(s,p)=>{
+    if(p.mode==='kinetic-md-box'){
+      // mdSpeedScale changes only the initial ensemble; make reset/edit state
+      // explicit instead of allowing a running gas to be silently restarted.
+      if(s.t>0)return [];
+      return [{
+        id:'md-speed-scale',label:'初始速率倍率 '+p.mdSpeedScale.toFixed(2)+'×',
+        position:{x:MD_SPEED_RAIL.x,y:mdSpeedRailY(p.mdSpeedScale)},
+        handleKind:'point',color:'#fbbf24',requiredLayer:'mainView',
+        onDrag:wp=>({mdSpeedScale:Math.max(.5,Math.min(2,Math.round((.5+(wp.y-MD_SPEED_RAIL.y0)/(MD_SPEED_RAIL.y1-MD_SPEED_RAIL.y0)*1.5)*4)/4))})
+      }];
     }
-  }]:[],
+    if(p.mode==='cycle-carnot'){
+      const minimumHot=Math.max(400,(Math.floor(p.tColdK/50)+1)*50);
+      return [{
+        id:'carnot-t-hot',label:'高温热源 T_H='+p.tHotK.toFixed(0)+' K',
+        position:s.cycle.valid?{x:carnotRailX(p.tHotK),y:CARNOT_T_RAIL.y}:{x:invalidTemperatureX(p.tHotK),y:INVALID_T_AXIS.yHot},
+        handleKind:'point',color:'#fb7185',requiredLayer:'mainView',
+        onDrag:wp=>{
+          const requested=s.cycle.valid
+            ?400+(wp.x-CARNOT_T_RAIL.x0)/(CARNOT_T_RAIL.x1-CARNOT_T_RAIL.x0)*500
+            :(wp.x-INVALID_T_AXIS.x0)/INVALID_T_AXIS.width*INVALID_T_AXIS.maxK;
+          const snapped=Math.round(requested/50)*50;
+          // Preserve T_H > T_C for a valid cycle, and let the crossed-reservoir
+          // preset recover only when the user reaches a schema-valid hot source.
+          return {tHotK:Math.max(minimumHot,Math.min(900,snapped))};
+        }
+      }];
+    }
+    // Rectangular-cycle inputs change the analytic path but are not output
+    // vertices to drag; use labelled scalar controls in the shared shell.
+    return [];
+  },
   formatFormulas:(s,p)=>{
     if(p.mode==='kinetic-md-box'){
       const o=computeObservables(s,p);

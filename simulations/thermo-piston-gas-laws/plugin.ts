@@ -7,11 +7,10 @@ import {
   type CanvasLabel,
   type DiagramPrimitive,
   type ForceVectorItem,
-  type ParamFieldSpec,
-  type ParamValue
+  type ParamFieldSpec
 } from '@physforge/sim-sdk';
 import { thermoGasPresets } from './presets.js';
-import { makeThermoApparatus, makeThermoPlot, thermoControl } from './sceneGeometry.js';
+import { makeThermoApparatus, makeThermoPlot } from './sceneGeometry.js';
 import {
   checkInvariants,
   CM_HG_TO_PA,
@@ -112,10 +111,47 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
     {key:'temperatureK',label:'温度 T',unit:'K',color:'#fbbf24'},
     {key:'workByGasJ',label:'气体对外做功 W',unit:'J',color:'#f472b6'}
   ],
-  getControlHandles:(_s,p)=>[{id:'thermo-control',...thermoControl(p),handleKind:'point',color:'#fbbf24',
-    onDrag:(wp):Record<string,ParamValue>=>p.mode==='mercury-tube-tilt'?{tubeTiltDeg:Math.round(Math.max(-90,Math.min(90,wp.y*90))/5)*5}:
-    p.mode==='multi-stroke-pump'?{pumpStrokesK:Math.round(Math.max(0,Math.min(10,5+5*wp.y)))}:
-    {targetTempK:Math.round(Math.max(200,Math.min(600,400+200*wp.y))/10)*10}}],
+  getControlHandles:(s,p)=>{
+    if(p.mode==='stop-pin-cylinder'){
+      // The lower-stop line is a real geometric input. Keep its world-to-volume
+      // scale independent of V₀ so a drag does not chase a moving auto-fit.
+      if(s.t>0)return [];
+      const cylinder=makeThermoApparatus(s,p).cylinder;
+      if(!cylinder)return [];
+      const scale=1.74/cylinder.maxVolumeL;
+      const y=cylinder.pinY;
+      return [{
+        id:'pin-volume',label:'卡口限位容积 V₀='+p.pinVolumeL.toFixed(1)+' L',
+        position:{x:-.65,y},handleKind:'point',requiredLayer:'apparatus',
+        hitSegment:{from:{x:-.77,y},to:{x:-.53,y}},
+        onDrag:wp=>{
+          const requested=(wp.y-cylinder.bottom)/scale;
+          return {pinVolumeL:Math.round(Math.max(3,Math.min(10,requested))/0.5)*0.5};
+        }
+      }];
+    }
+    if(p.mode==='mercury-tube-tilt'){
+      // The drawn tube axis itself is the angle control; the liquid interface
+      // remains a derived result and is never directly dragged.
+      const tube=makeThermoApparatus(s,p).tube;
+      if(!tube)return [];
+      const center={x:(tube.closed.x+tube.open.x)/2,y:(tube.closed.y+tube.open.y)/2};
+      return [{
+        id:'tube-tilt',label:'玻璃管倾角 θ='+p.tubeTiltDeg.toFixed(0)+'°',
+        position:tube.open,origin:center,handleKind:'angle',requiredLayer:'apparatus',
+        hitSegment:{from:tube.closed,to:tube.open},
+        onDrag:wp=>{
+          const dx=wp.x-center.x,dy=wp.y-center.y;
+          if(Math.hypot(dx,dy)<1e-9)return {tubeTiltDeg:p.tubeTiltDeg};
+          const angle=Math.atan2(dy,dx)*180/Math.PI;
+          return {tubeTiltDeg:Math.round(Math.max(-90,Math.min(90,angle))/5)*5};
+        }
+      }];
+    }
+    // Pump strokes are a discrete count of completed operations; the chart
+    // is computed output and is intentionally not a draggable input.
+    return [];
+  },
   sceneSerializer:{
     exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'thermo-piston-gas-laws',title:'气体实验定律与活塞模型',params}),
     importScene:dsl=>dsl.params as Partial<ThermoGasParams>
@@ -168,12 +204,6 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
       draw(apparatus.primitives,'app-',ink);
     }
     if(layers.has('pvCurve'))draw(makeThermoPlot(s,p).primitives,'plot-',accent);
-    const control=thermoControl(p),q=m.toScreen(control.position.x,control.position.y);
-    const controlRadius=Math.min(12,Math.max(7,Math.round(viewport.height/115)));
-    line(control.position.x,-1,control.position.x,1,projector?'#92400e':'#fbbf24',1.8);
-    ctx.beginPath();ctx.arc(q.x,q.y,controlRadius,0,2*Math.PI);ctx.fillStyle=projector?'#92400e':'#fbbf24';ctx.fill();
-    ctx.strokeStyle=projector?'#fff':'#111827';ctx.lineWidth=1.4*strokeScale;ctx.stroke();
-    const label=m.toScreen(control.position.x,-1.34);labels.push({id:'control',x:label.x,y:label.y,text:control.label,color:projector?'#92400e':'#fbbf24',font:bodyFont});
     resolveAndDrawLabels(ctx,[...teachingLabels,...labels],viewport.width,viewport.height,viewport.hostLabelObstacles??[]);ctx.restore();
   },
   formatFormulas:(s,p)=>{

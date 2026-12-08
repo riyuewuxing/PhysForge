@@ -1,0 +1,36 @@
+{
+  "task": "T01/T02 direct manipulation package",
+  "branch": "cloud/v4-direct-dot-thermo",
+  "base_sha": "5f5794813570600eab652db16c335ef8057e3fe3",
+  "created_at_utc_date": "2026-12-08",
+  "scope": [
+    "simulations/thermo-piston-gas-laws/**",
+    "simulations/thermo-cycles-kinetic-md/**",
+    "docs/final-parallel/direct-manipulation-dot/pkg-thermo-t01-t02.md"
+  ],
+  "changes": [
+    "T01: replace the arbitrary shared control rail with the real lower-stop geometry handle and tube-axis angle handle; gate evolving cylinder handle to t=0 and require apparatus layer.",
+    "T01: stabilize cylinder diagram scale against the editable pin volume so geometric inverse mapping stays fixed during a drag.",
+    "T02: prevent the Carnot high-temperature handle from crossing into T_H <= T_C; retain a recovery path from the explicit invalid preset.",
+    "T02: gate MD initial-speed control to t=0 and to the visible mainView layer; no canvas controls for computed rectangular-cycle vertices or discrete pump stages."
+  ],
+  "tests_added": [
+    {
+      "path": "simulations/thermo-piston-gas-laws/directManipulation.test.ts",
+      "status": "NOT_RUN",
+      "reason": "The subagent environment is read-only and has no checkout; parent must run the exact scoped public cloud validation."
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/directManipulation.test.ts",
+      "status": "NOT_RUN",
+      "reason": "The subagent environment is read-only and has no checkout; parent must run the exact scoped public cloud validation."
+    }
+  ],
+  "browser_mouse_touch": "NOT_RUN",
+  "offline_file_url": "NOT_RUN",
+  "formal_qualification": "UNCHANGED",
+  "notes": [
+    "Shared object-local scalar API and cross-model integration remain with the root; scalar candidates are recorded in pkg-thermo-t01-t02.md.",
+    "No physical hardware touch behavior, screenshot, offline HTML interaction, or L3 acceptance is claimed."
+  ]
+}
