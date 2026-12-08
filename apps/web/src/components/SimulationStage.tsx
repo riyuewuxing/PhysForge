@@ -3053,10 +3053,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // the host. Keep both idle and hover slots free for visible handles so
       // a hover does not cause the surrounding labels to jump.
       const hostLabelObstacles: LabelObstacle[] = [];
-      const largeCaptionViewport=Math.min(vp.width/1024,vp.height/571)>1.15;
-      const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&largeCaptionViewport;
-      const measuredOrbitCaption=p.meta.id==='stse-gravity-assist-rendezvous'&&pm.mode==='gravity-assist'&&largeCaptionViewport;
-      const measuredAdvancedCaption=p.meta.id==='comp-chaos-normal-coriolis'&&pm.mode==='double-pendulum'&&largeCaptionViewport&&!masked;
+      const measuredCaptionViewport=vp.width>=600&&vp.height>=300;
+      const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&measuredCaptionViewport;
+      const measuredOrbitCaption=p.meta.id==='stse-gravity-assist-rendezvous'&&pm.mode==='gravity-assist'&&measuredCaptionViewport;
+      const measuredAdvancedCaption=p.meta.id==='comp-chaos-normal-coriolis'&&pm.mode==='double-pendulum'&&measuredCaptionViewport&&!masked;
       if(measuredLaneModels.includes(p.meta.id)||measuredAdvancedCaption||measuredOrbitCaption)for(const {rect:r} of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
         const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
         hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
