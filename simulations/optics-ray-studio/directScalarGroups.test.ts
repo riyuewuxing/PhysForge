@@ -49,6 +49,12 @@ describe('optics-ray-studio direct-input classification', () => {
     const n1 = opticsRayStudioPlugin.paramSchema.find(field => field.key === 'n1');
     expect(n1?.label).toContain('折射率');
     expect(n1?.label).toContain('589 nm');
+    expect(n1?.kind).toBe('number');
+    if(n1?.kind!=='number')throw Error('n1 must expose actual numeric lattice');
+    const prism=opticsRayStudioPlugin.presets.find(p=>p.id==='prism-dispersion');
+    const stock=prism?.params.n1;
+    expect(stock).toBe(1.52);
+    expect(((stock as number)-n1.min)/n1.step).toBeCloseTo(52,9);
   });
 
   it('maps all three double-slit inputs to the independent paraxial fringe-spacing oracle', () => {

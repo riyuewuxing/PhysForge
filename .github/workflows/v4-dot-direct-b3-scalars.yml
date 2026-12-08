@@ -1,4 +1,4 @@
-name: PhysForge Dot B3 optical scalar types and fringe spacing (R62)
+name: PhysForge Dot B3 optical scalar types and fringe spacing (R70 exact prism lattice)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

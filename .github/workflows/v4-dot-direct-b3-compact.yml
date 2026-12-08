@@ -1,4 +1,4 @@
-name: PhysForge Dot prism and double-slit compact input at DPR2 (R68)
+name: PhysForge Dot prism and double-slit compact input at DPR2 (R70 exact prism lattice)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

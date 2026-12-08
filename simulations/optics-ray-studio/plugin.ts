@@ -253,7 +253,7 @@ const paramSchema: readonly ParamFieldSpec<OpticsParams>[] = [
     unit: '',
     min: 1.0,
     max: 2.2,
-    step: 0.05,
+    step: 0.01,
     defaultValue: 1.5
   },
   {
