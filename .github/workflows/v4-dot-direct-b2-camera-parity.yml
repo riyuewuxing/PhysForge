@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 active two-contact native camera delta (R144)
+name: PhysForge Dot B2 standalone and web focused native reset (R150)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -78,16 +78,16 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Exact public browser and disconnected B2 camera comparison
+      - name: Actual matched-layout B2 camera reset only
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-b2-camera-parity.mjs
+          node scripts/audit-dot-direct-b2-reset-only.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-b2-camera-parity
+          name: dot-direct-b2-reset-only
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-b2-camera-parity/
+            artifacts/dot-direct-b2-reset-only/
           if-no-files-found: error
           retention-days: 14
