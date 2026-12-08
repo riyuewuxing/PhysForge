@@ -20,6 +20,8 @@ const PRODUCT=(process.env.PHYSFORGE_PRODUCT_SHA||PRODUCT_PIN).trim();
 const SOURCE=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const VIEWPORT={width:1024,height:768};
 const DPR=2;
+const WEB_ONLY=process.argv.includes('--web-only');
+const PASS=WEB_ONLY?'PASS_SCOPED_NATIVE_SCENE_MODE_ROLE_SWITCH_WEB_ONLY':'PASS_SCOPED_NATIVE_SCENE_MODE_ROLE_SWITCH_WEB_AND_DISCONNECTED_FILE';
 const OUT=path.resolve(ROOT,'artifacts/dot-direct-b3-native-mode-switch');
 const DIST=path.resolve(ROOT,'apps/web/dist');
 const OFFLINE_HTML=path.join(OUT,'standalone-optics-exact-source.html');
@@ -142,7 +144,14 @@ async function modeSelect(page,file){
     ? page.locator('span').filter({hasText:'光学实验模式'}).locator('xpath=following-sibling::select[1]')
     : page.locator('#param-sceneMode');
   assert.equal(await locator.count(),1,file?'standalone adjacent mode selector is unique':'Web native mode selector id is unique');
+  if(!file&&!await locator.isVisible()){
+    const panel=by(page,'right-control-panel');
+    if(!await panel.isVisible())await by(page,'btn-tools-parameter-panel').click();
+    const more=locator.locator('xpath=ancestor::details[1]');
+    if(await more.count()===1&&await more.getAttribute('open')===null)await more.locator('summary').first().click();
+  }
   await locator.waitFor({state:'visible',timeout:12000});
+  await locator.scrollIntoViewIfNeeded();
   const data=await locator.evaluate(el=>({
     tag:el.tagName,value:el.value,id:el.id||null,ariaLabel:el.getAttribute('aria-label'),
     associatedLabels:Array.from(el.labels||[]).map(x=>x.textContent?.trim()||''),
@@ -340,7 +349,8 @@ async function exportStandaloneFixture(){
 async function main(){
   assert.equal(PRODUCT,PRODUCT_PIN,'Exact R320 product pin required');
   await verifyProductPins();
-  await exportStandaloneFixture();
+  if(!WEB_ONLY)await exportStandaloneFixture();
+  else report.fileFixture={status:'NOT_RUN_REUSED_R330',run:48133170177,artifact:16201545311};
   const plugin=fs.readFileSync(path.join(ROOT,'simulations/optics-ray-studio/plugin.ts'),'utf8');
   const contract=fs.readFileSync(path.join(ROOT,'simulations/optics-ray-studio/directScalarGroups.test.ts'),'utf8');
   assert.ok(plugin.includes("id:'slits', label:'双缝参数'")&&plugin.includes("sceneMode === 'thin-lens-imaging'")&&
@@ -352,9 +362,9 @@ async function main(){
   const started=await startDistServer();server=started.server;origin=started.origin;
   browser=await launchBrowser();report.browser=browser.version();report.webOrigin=origin;
   report.hosts.push(await openHost(false));
-  report.hosts.push(await openHost(true));
-  const ok=report.hosts.length===2&&report.hosts.every(h=>h.status==='PASS_SCOPED_NATIVE_SCENE_MODE_ROLE_SWITCH');
-  report.overall=ok?'PASS_SCOPED_NATIVE_SCENE_MODE_ROLE_SWITCH_WEB_AND_DISCONNECTED_FILE':'HOLD';
+  if(!WEB_ONLY)report.hosts.push(await openHost(true));
+  const ok=report.hosts.length===(WEB_ONLY?1:2)&&report.hosts.every(h=>h.status==='PASS_SCOPED_NATIVE_SCENE_MODE_ROLE_SWITCH');
+  report.overall=ok?PASS:'HOLD';
 }
 try{await main();}
 catch(e){report.overall='HOLD';report.fatal=String(e?.stack||e);}
@@ -369,5 +379,5 @@ finally{
       screenshots:h.screenshots})),fatal:report.fatal,report:out},null,2)+'\n');
   if(browser)await browser.close().catch(()=>{});
   if(server)await new Promise(resolve=>server.close(resolve));
-  if(report.overall!=='PASS_SCOPED_NATIVE_SCENE_MODE_ROLE_SWITCH_WEB_AND_DISCONNECTED_FILE')process.exitCode=1;
+  if(report.overall!==PASS)process.exitCode=1;
 }

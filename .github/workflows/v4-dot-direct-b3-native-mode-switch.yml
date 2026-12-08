@@ -1,4 +1,4 @@
-name: PhysForge Dot B3 actual six native modes (R330)
+name: PhysForge Dot B3 actual six native modes (R331)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,11 +98,10 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Only actual B3 scene-mode keyboard and optical group visibility
+      - name: Only remaining Web B3 scene-mode keyboard visibility
         run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-b3-native-mode-switch.mjs
-          PHYSFORGE_PRODUCT_SHA=396e9cf93acdf31126575a0104e3c0f43348d78e node scripts/audit-dot-direct-b3-native-mode-switch.mjs
+          PHYSFORGE_PRODUCT_SHA=396e9cf93acdf31126575a0104e3c0f43348d78e node scripts/audit-dot-direct-b3-native-mode-switch.mjs --web-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
