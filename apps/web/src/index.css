@@ -1799,7 +1799,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
   #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) .grid {
     gap: var(--pf-secondary-gap);
   }
-  #root [data-testid="left-catalog-sidebar"] :is(input,select) {
+  #root [data-testid="left-catalog-sidebar"] > div:nth-child(2) :is(input,select) {
     min-height: var(--pf-secondary-hit);
     height: auto;
     border-radius: calc(8 * var(--pf-ref-unit));
