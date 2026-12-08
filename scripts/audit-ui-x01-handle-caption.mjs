@@ -88,6 +88,12 @@ try{for(const c of cases){
    const scale=Math.min(state.view.width/1024,state.view.height/571),expected=Math.round((interaction==='hover'?12:11)*(phase==='candidate'&&scale>1.15?scale:1));
    const host=l.filter(q=>q.role==='host');gate(host.length===1&&host[0].text===state.handles[0]?.label,'missing or changed actual control caption');gate(host.every(q=>Math.abs(q.fontPx-expected)<=.1),'incorrect actual caption font '+expected);
    if(old){
+    // The calibrated paper occupies exactly x=-1.75..1.75, y=.88..1.34.
+    // The actual render's readback supplies both projected endpoints.
+    const [a,b]=state.view.screenBounds,cv=state.canvas;
+    const paper={left:cv.left+a.x,right:cv.left+b.x,top:cv.top+a.y,bottom:cv.top+a.y+(.46/2.44)*(b.y-a.y)};
+    state.paper=paper;
+    gate(host.every(q=>!intersects(q.box,paper)),'host caption overlaps actual calibrated paper');
     const prior=old.rows.find(r=>key(r)===key(c))?.states.find(s=>s.mode===mode&&s.interaction===interaction);assert.ok(prior);
     gate(JSON.stringify(state.view)===JSON.stringify(prior.view),'camera/world mapping changed');
     gate(JSON.stringify(state.physics)===JSON.stringify(prior.physics),'initial physics changed');
