@@ -400,7 +400,9 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
     const rod1Keys:string[]=['mass1','rodResistance1',...(p.externalForce===0||p.externalForce>5?['externalForce']:[])];
     const groups:DirectScalarGroup[]=[
       {id:'rod1-inputs',label:p.externalForce===0||p.externalForce>5?'杆 1 · 物性与外力':'杆 1 · 质量与内阻',keys:rod1Keys,
-        position:{x:g.x1,y:0},requiredLayer:'rods'}
+        // Single-rod stock positions can coincide with the field's centre.
+        // Separate the anchored triggers without moving the rod or its handle.
+        position:{x:g.x1,y:p.rodMode==='single'?Math.max(.70,p.railWidth*.5+.24):0},requiredLayer:'rods'}
     ];
     if(p.rodMode==='double')groups.push({
       id:'rod2-inputs',label:'杆 2 · 质量与内阻',keys:['mass2','rodResistance2'],

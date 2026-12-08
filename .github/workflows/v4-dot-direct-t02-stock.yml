@@ -1,4 +1,4 @@
-name: PhysForge Dot Carnot classroom stock alternate state (R86)
+name: PhysForge Dot Carnot classroom stock alternate state (R89 exact preset before static play guard)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

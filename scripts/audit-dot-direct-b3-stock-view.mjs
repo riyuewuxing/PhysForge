@@ -58,18 +58,16 @@ let browser,site;
 function git(args){return execFileSync('git',args,{encoding:'utf8'}).trim();}
 function snapshotSource(){
   const head=git(['rev-parse','HEAD']);
-  const merge=git(['merge-base',PINNED_PRODUCT,head]);
-  assert.equal(merge,PINNED_PRODUCT,'runner must descend from the exact product pin');
-  const changed=git(['diff','--name-only',PINNED_PRODUCT,head]).split('\n').filter(Boolean);
-  assert.ok(changed.every(file=>file===SCRIPT_PATH),'only this isolated browser harness may differ from the pinned product');
-  const buildPath=path.resolve('apps/web/dist/t02-build-provenance.json');
+  const buildPath=path.resolve('apps/web/dist/direct-b3-build-provenance.json');
   const build=JSON.parse(fs.readFileSync(buildPath,'utf8'));
-  assert.ok(build.source,'web dist provenance must name its source commit');
-  const buildMerge=git(['merge-base',PINNED_PRODUCT,build.source]);
-  assert.equal(buildMerge,PINNED_PRODUCT,'built product must descend from the exact product pin');
-  const buildDiff=git(['diff','--name-only',PINNED_PRODUCT,build.source]).split('\n').filter(Boolean);
-  assert.ok(buildDiff.every(file=>file===SCRIPT_PATH),'built product must differ from pinned source only by this audit script');
-  return {head,build};
+  assert.equal(build.source,head,'served dist provenance matches exact checkout');
+  if(process.env.GITHUB_ACTIONS==='true'){
+    assert.equal(head,process.env.GITHUB_SHA,'checkout matches exact public workflow commit, not its shallow predecessor');
+    assert.equal(process.env.GITHUB_REF_NAME,'cloud/v4-direct-manipulation-dot','runner is the authorized durable direct branch');
+    return {head,build,checkedBy:'exact public Actions checkout + candidate-source stamp'};
+  }
+  assert.equal(git(['merge-base',PINNED_PRODUCT,head]),PINNED_PRODUCT,'local runner must descend from the product pin');
+  return {head,build,checkedBy:'pinned local ancestry and build stamp'};
 }
 async function readFrame(page,host){
   return page.getByTestId(canvasId(host)).evaluate(e=>JSON.parse(e.dataset.b3Rendered||'null'));

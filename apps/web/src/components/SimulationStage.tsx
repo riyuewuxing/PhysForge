@@ -3011,7 +3011,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const { effectiveVp, frameOrigin, projectionOrigin } = computeEffectiveViewport(baseVp, drawState);
     const generatorFrozen=p.meta.id==='em-ac-generator-rms'&&b1Drag?.kind==='handle'?b1Drag.frozen:undefined;
-    const vp=b1Frozen??generatorFrozen??effectiveVp;
+    // Keep both the painted bob and its inverse on the same camera through
+    // parameter-driven default-camera recalculation while this handle is held.
+    const pendulumFrozen=p.meta.id==='mech-shm-resonance'&&b1Drag?.kind==='handle'&&b1Drag.handle.id==='initial-bob-pose'?b1Drag.frozen:undefined;
+    const vp=b1Frozen??generatorFrozen??pendulumFrozen??effectiveVp;
     if (directScalarRoot.current) {
       const source = p as SimulationPluginV2<ParamRecord, unknown>;
       const cur = latestRef.current;
@@ -4869,7 +4872,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 if(h){
                   canvas.setPointerCapture?.(e.pointerId);
                   dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,
-                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')?{...effectiveVp}:undefined };
+                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')||(plugin.meta.id==='mech-shm-resonance'&&h.id==='initial-bob-pose')?{...effectiveVp}:undefined };
                   hoveredHandleIdRef.current = h.id;
                   canvas.style.cursor = 'grabbing';
                   if(h.requiredLayer)renderFrameToCanvas();
@@ -4993,6 +4996,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               if (canvas) canvas.style.cursor = 'grab';
               if(plugin.meta.id==='builder-optics-ray'||(held?.kind==='handle'&&held.frozen))renderFrameToCanvas();
               if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
+            }}
+            onLostPointerCapture={(e) => {
+              const held=dragModeRef.current;
+              if(plugin.meta.id!=='mech-shm-resonance'||held?.kind!=='handle'||held.pointerId!==e.pointerId||held.handle.id!=='initial-bob-pose')return;
+              activePointersRef.current.delete(e.pointerId);
+              if(activePointersRef.current.size<2)pinchGestureRef.current=null;
+              dragModeRef.current=null;hoveredHandleIdRef.current=null;
+              e.currentTarget.style.cursor='grab';
+              renderFrameToCanvas();
             }}
             onPointerLeave={(e) => {
               if (e.pointerType === 'touch' || dragModeRef.current) return;
