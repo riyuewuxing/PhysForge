@@ -153,7 +153,7 @@ async function pointOnCanvas(page,box,choices,label){
  for(const [fx,fy] of choices){
   const p={x:Math.round(box.x+box.width*fx),y:Math.round(box.y+box.height*fy)};
   const hit=await page.evaluate(({x,y})=>{
-   const canvas=document.querySelector('[data-testid="sf-canvas]'),target=document.elementFromPoint(x,y);
+   const canvas=document.querySelector('[data-testid="sf-canvas"]'),target=document.elementFromPoint(x,y);
    return {targetCanvas:target===canvas,targetTag:target?.tagName||null,targetTestId:target?.getAttribute('data-testid')||null};
   },p);
   if(hit.targetCanvas)return {...p,hit};
@@ -162,7 +162,7 @@ async function pointOnCanvas(page,box,choices,label){
 }
 async function assertCameraStable(page,expected,label){
  await page.waitForFunction(({scale,offsetX,offsetY})=>{
-  const c=document.querySelector('[data-testid="sf-canvas]'),v=JSON.parse(c?.dataset.rippleView||'null');
+  const c=document.querySelector('[data-testid="sf-canvas"]'),v=JSON.parse(c?.dataset.rippleView||'null');
   return v&&Math.abs(v.scale-scale)<1e-5&&Math.abs(v.offsetX-offsetX)<1e-4&&Math.abs(v.offsetY-offsetY)<1e-4;
  },expected,{timeout:7000});
  const after=await read(page);
