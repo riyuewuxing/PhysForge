@@ -151,7 +151,7 @@ import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonan
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { halfLifeRail, halfLifePortrait } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
-import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
+import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitThermalReferenceDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
@@ -1164,9 +1164,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const denseWorkbenchAutomatic=(p.meta.id==='thermo-cycles-kinetic-md'||p.meta.id==='modern-photoelectric-compton')&&
       !latestRef.current.presentationMode&&!showThreeRef.current&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
-    if(denseWorkbenchAutomatic&&drawState!==null){
+    // UI U3: use the actual uncovered wide thermal lane. Static cycles have
+    // no scope at all; a legacy 166px reservation wastes real teaching space.
+    // Keep existing camera ownership guards and all narrow/Story layouts.
+    const thermalReferenceAutomatic=p.meta.id==='thermo-cycles-kinetic-md'&&
+      window.matchMedia('(min-width:1000px) and (min-height:500px) and (orientation:landscape)').matches&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&
+      latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if((denseWorkbenchAutomatic||thermalReferenceAutomatic)&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([p.meta.id,pm.mode,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);
+      const key=JSON.stringify([p.meta.id,pm.mode,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce,cur.presentationMode]);
       if(key!==workbenchFitKeyRef.current){
         workbenchFitKeyRef.current=key;
         const box=canvas.getBoundingClientRect();
@@ -1181,7 +1188,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           if(tools&&tools.height>0&&tools.top<box.bottom&&tools.bottom>box.top)dockTop=Math.min(dockTop,tools.top-box.top);
         }
         const natural={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
-        const fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);
+        let fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);
+        if(thermalReferenceAutomatic){
+          const obstacles=readMeasuredObstacles();
+          if(!cur.presentationMode){
+            const tools=document.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
+            if(tools&&tools.width>0&&tools.height>0)obstacles.push({role:'dock',rect:{left:tools.left-box.left,right:tools.right-box.left,top:tools.top-box.top,bottom:tools.bottom-box.top}});
+          }
+          const lane=measuredDiagramLane(v.width,v.height,obstacles);
+          const inset=Math.max(24,Math.min(v.width,v.height)*.035);
+          const safe={left:Math.max(inset,lane.left),right:Math.min(v.width-inset,lane.right),top:Math.max(inset,lane.top),bottom:Math.min(v.height-inset,lane.bottom)};
+          fit=fitThermalReferenceDiagram(natural,safe)??(cur.presentationMode?fitPresentationDiagram(p.meta.id,pm,natural):fit);
+        }
         const next=fit?.camera??natural;
         cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;
         setOverlayViewport(next);setZoomPercent(100);
@@ -2426,7 +2444,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const baselineBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const bottom=rippleStockStory?Math.min(baselineBottom,v.height-16,hud&&hud.height>0?hud.top-box.top-16:v.height-16):baselineBottom;
         const title=rippleStockStory&&(rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory||rippleFastStockStory||rippleObstacleStockStory)?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
-        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        // W02 direct wide stage: measure the actual title instead of always
+        // reserving 90px. Preserve the exact previously qualified Story lane.
+        const directTitle=cur.presentationMode&&!requestedStoryDeckRef.current&&v.width>=1000&&v.height>=500&&v.width>v.height
+          ?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const top=directTitle&&directTitle.height>0
+          ?Math.max(24,directTitle.bottom-box.top+Math.max(12,v.height*.025))
+          :cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
         rippleSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=rippleSafeRef.current!.safe;
@@ -3708,6 +3732,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='thermo-cycles-kinetic-md'&&frame&&drawState!==null){
       const s=drawState as ThermoCycleMdState;
+      canvas.dataset.thermalView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:presentationDiagramBounds(p.meta.id,pm,vp),automatic:thermalReferenceAutomatic||denseWorkbenchAutomatic});
       canvas.dataset.thermalRendered=JSON.stringify({...pm,outerTime:frame.t,cycle:s.cycle,initialKineticEnergy:s.initialKineticEnergy,boxSize:s.boxSize,gasSpeeds:s.particles.filter(q=>q.mass===1).map(q=>Math.hypot(q.vx,q.vy)),pollenCount:s.particles.filter(q=>q.mass>2).length,wallGap:s.particles.reduce((m,q)=>Math.min(m,q.x-q.radius,q.y-q.radius,s.boxSize-q.x-q.radius,s.boxSize-q.y-q.radius),s.boxSize),trailCount:s.brownianTrail.length,...p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='thermo-piston-gas-laws'&&frame&&drawState!==null){
