@@ -22,7 +22,7 @@ import {launchBrowser,startDistServer} from './visual-audit.mjs';
 const BASE='f740a770d883a9aca15244eb87a99994938329f8';
 const MODEL='em-capacitor-millikan';
 const PRESET='millikan-oil-drop-balance';
-const EPS0=8.8541878128e-12, AREA0=.04, G=9.81, E=1.602176634e-19, DISPLAY=70;
+const EPS0=8.8541878128e-12, AREA0=.04, G=9.8, E=1.602176634e-19, DISPLAY=70;
 const args=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{
   const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];
 }));
@@ -48,6 +48,7 @@ const report={
 const sourceFiles=[
  'simulations/em-capacitor-millikan/plugin.ts','simulations/em-capacitor-millikan/engine.ts',
  'simulations/em-capacitor-millikan/layout.ts','simulations/em-capacitor-millikan/presets.ts',
+ 'packages/physics-core/src/units/index.ts',
  'apps/web/src/components/SimulationStage.tsx','apps/singlefile-exporter/src/SingleFileApp.tsx'
 ];
 function git(a){try{return execFileSync('git',a,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{return null;}}
@@ -58,7 +59,6 @@ function close(name,a,b,tol=1e-8){must(Number.isFinite(a)&&Number.isFinite(b)&&M
 function readJson(v,label){must(v,'Missing '+label);try{return JSON.parse(v);}catch(e){throw Error('Bad '+label+': '+String(e));}}
 function hostId(host){return host==='file'?'sf-canvas':'simulation-canvas';}
 function inputId(host,key){return (host==='file'?'sf-param-':'param-slider-')+key;}
-function readParam(s,key){const n=Number(s[key]);must(Number.isFinite(n),'Missing finite parameter '+key,{s});return n;}
 function waitForRendered(page,host,expected,timeout=15000){return page.waitForFunction(({id,expected})=>{
   const c=document.querySelector('[data-testid="'+id+'"]');if(!c)return false;
   const s=JSON.parse(c.dataset.capacitorRendered||'null');if(!s)return false;
@@ -211,9 +211,6 @@ async function setOilLayer(page,host,visible){
   if(await e.isChecked()!==visible)await e.click();
  }
  await page.waitForTimeout(120);
-}
-async function canvasPoint(page,host,world){
- const {v,b}=await read(page,host);return mapPoint(v,b,world);
 }
 async function canvasTarget(page,host,p,kind,fraction){
  const {v,b}=await read(page,host),g=geometry(p),halfD=g.h;
