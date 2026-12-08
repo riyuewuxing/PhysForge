@@ -1097,9 +1097,30 @@ async function testFullscreen1440AndFit(setup) {
   await page.getByTestId('btn-fullscreen-speech').waitFor({ state: 'visible' });
   return { evidence, fullscreen: full, scene, title, formula };
 }
+async function testDprTwo() {
+  const hiDpi=await appContext({width:1280,height:820},2);
+  try {
+    const {page,canvas}=hiDpi;
+    const actual=await viewportAndBounds(page,canvas,'1280×820 native desktop CSS with 2× backing DPR');
+    assert.equal(actual.logical.dpr,2,'app needs to render at full requested backing density');
+    const before=await readFrame(page);
+    const changed=await geometryDrag(hiDpi,'radiusM',{x:0,y:before.rolling.R+0.14},0.14);
+    const after=await readFrame(page);
+    close(after.rolling.R,.14,1e-8,'2x DPR hit uses CSS pixels and physical inverse');
+    close(after.rolling.q.I,0.4*after.rolling.m*.14*.14,1e-9,'rotational inertia synchronizes through geometry');
+    close(after.rolling.t,0,1e-9,'DPR/direct inverse does not start physics');
+    await screenshot(page,'1280x820-dpr2-radius-after');
+    report.rows.push({mode,status:'PASS_SCOPED',scope:'DPR2 native pointer/inverse; not physical-device evidence',actual,changed});
+  } finally { await hiDpi.context.close(); }
+}
 async function run() {
   let setup = null;
   try {
+    if(process.env.PF_C01_DPR_ONLY==='1'){
+      await testDprTwo();
+      assert.deepEqual(report.errors, [], 'page, console or external request errors');
+      return;
+    }
     setup = await appContext({ width: 1440, height: 900 }, 1);
     const initial = await inspectInitialPreset(setup);
     await screenshot(setup.page, '1440-first-preset-initial');
