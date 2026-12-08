@@ -163,3 +163,39 @@ describe('X01 synthetic tape has no elapsed-time controls', () => {
     get().undoParam();expect(get().oscilloscopeCollapsed).toBe(true);
   });
 });
+
+describe('W01 native mode core-layer transition', () => {
+  const get=useClassroomStore.getState;
+  const initial=get();
+  afterEach(()=>useClassroomStore.setState(initial));
+  it('adds only the newly entered family core, preserving all other layer choices and paused state', async()=>{
+    await get().applyExternalState('wave-vibration-coupling','transverse-slope-rule');
+    const layers=get().activeLayers.slice();
+    expect(layers).not.toContain('interferenceField');
+    expect(layers).not.toContain('dopplerFronts');
+    const before=get().params;
+    get().updateParam('mode','interference');
+    expect(get().activeLayers).toEqual([...layers,'interferenceField']);
+    expect(get().activePresetId).toBeNull();
+    expect(get().isPlaying).toBe(false);
+    expect(get().params).toEqual({...before,mode:'interference'});
+    get().updateParam('mode','doppler');
+    expect(get().activeLayers).toEqual([...layers,'interferenceField','dopplerFronts']);
+  });
+  it('does not re-enable a hidden layer on unrelated edits or within the same mode family',async()=>{
+    await get().applyExternalState('wave-vibration-coupling','transverse-slope-rule');
+    useClassroomStore.setState({activeLayers:['probeParticle']});
+    get().updateParam('frequency',1.5);
+    expect(get().activeLayers).toEqual(['probeParticle']);
+    get().updateParam('mode','standing');
+    expect(get().activeLayers).toEqual(['probeParticle']);
+    get().updateParam('mode','interference');
+    expect(get().activeLayers).toEqual(['probeParticle','interferenceField']);
+    get().undoParam();
+    expect(get().params.mode).toBe('standing');
+    expect(get().activeLayers).toEqual(['probeParticle','interferenceField','waveform']);
+    get().redoParam();
+    expect(get().params.mode).toBe('interference');
+    expect(get().activeLayers).toEqual(['probeParticle','interferenceField','waveform']);
+  });
+});
