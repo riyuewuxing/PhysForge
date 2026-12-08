@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 actual Web touch cancellation only (R301)
+name: PhysForge Dot W02 actual Web touch cancellation only (R303)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

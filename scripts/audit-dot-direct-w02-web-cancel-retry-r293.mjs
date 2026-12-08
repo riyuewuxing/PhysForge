@@ -85,7 +85,7 @@ async function installTrace(page){
       const canvas=getCanvas();
       let captured=false;
       try{captured=!!(canvas&&e.pointerId!==undefined&&canvas.hasPointerCapture(e.pointerId));}catch{}
-      window.__w02PinchCancelTrace.pointer.push({
+      window.__w02CancelRetryTrace.pointer.push({
         type,isTrusted:e.isTrusted,pointerType:e.pointerType||null,pointerId:e.pointerId??null,
         targetCanvas:e.target===canvas,
         insideCanvas:e.target===canvas||!!(e.target instanceof Element&&e.target.closest?.('[data-testid="simulation-canvas"]')===canvas),
@@ -96,13 +96,13 @@ async function installTrace(page){
       document.addEventListener(type,record(type),true);
     document.addEventListener('dblclick',e=>{
       const canvas=getCanvas();
-      window.__w02PinchCancelTrace.pointer.push({type:'dblclick',isTrusted:e.isTrusted,
+      window.__w02CancelRetryTrace.pointer.push({type:'dblclick',isTrusted:e.isTrusted,
         targetCanvas:e.target===canvas,clientX:e.clientX,clientY:e.clientY,time:performance.now()});
     },true);
   });
 }
 async function getTrace(page){
-  return page.evaluate(()=>JSON.parse(JSON.stringify(window.__w02PinchCancelTrace||{pointer:[] })));
+  return page.evaluate(()=>JSON.parse(JSON.stringify(window.__w02CancelRetryTrace||{pointer:[] })));
 }
 async function capture(page,label){
   const file=path.join(OUT,label+'.png'),bytes=await page.screenshot({path:file,fullPage:false,animations:'disabled'});
@@ -154,7 +154,7 @@ function nearPointerEvent(events,type,point,usedIds=[]){
 }
 async function waitPointerDown(page,point,usedIds=[],timeout=4000){
   await page.waitForFunction(({point,usedIds})=>{
-    const events=window.__w02PinchCancelTrace?.pointer||[];
+    const events=window.__w02CancelRetryTrace?.pointer||[];
     return events.some(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&
       !usedIds.includes(e.pointerId)&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY)&&
       Math.hypot(e.clientX-point.x,e.clientY-point.y)<=3);
@@ -255,7 +255,7 @@ async function runCancelRetry(origin){
     // It exists only to establish the native camera/capture path, not to claim
     // a standalone pan acceptance result.
     await dispatchTouch(cdp,'touchMove',[{...route.end,id:CONTACT_ID}]);
-    await host.page.waitForFunction(({id,p})=>(window.__w02PinchCancelTrace?.pointer||[]).some(e=>
+    await host.page.waitForFunction(({id,p})=>(window.__w02CancelRetryTrace?.pointer||[]).some(e=>
       e.type==='pointermove'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&e.pointerId===id&&
       Math.hypot(e.clientX-p.x,e.clientY-p.y)<=3),{id:domId,p:route.end},{timeout:7000});
     let events=(await getTrace(host.page)).pointer;
@@ -264,7 +264,7 @@ async function runCancelRetry(origin){
     assert.ok(move,'Trusted actual touch pointermove reaches hit-tested end coordinate');
     const movedPx=Math.hypot(move.clientX-down.clientX,move.clientY-down.clientY);
     assert.ok(movedPx>=15,'Actual movement clearly exceeds browser threshold',{movedPx,required:18});
-    await host.page.waitForFunction(id=>(window.__w02PinchCancelTrace?.pointer||[]).some(e=>
+    await host.page.waitForFunction(id=>(window.__w02CancelRetryTrace?.pointer||[]).some(e=>
       e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&e.pointerId===id),
       domId,{timeout:5000});
     events=(await getTrace(host.page)).pointer;
@@ -288,10 +288,13 @@ async function runCancelRetry(origin){
       screenshot:await capture(host.page,'w02-web-cancel-retry-after-movement')};
 
     await dispatchTouch(cdp,'touchCancel',[]);active=false;
-    await host.page.waitForFunction(id=>(window.__w02PinchCancelTrace?.pointer||[]).some(e=>
+    await host.page.waitForFunction(id=>(window.__w02CancelRetryTrace?.pointer||[]).some(e=>
       e.type==='pointercancel'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&e.pointerId===id),
       domId,{timeout:7000});
-    await host.page.waitForTimeout(300);
+    await host.page.waitForTimeout(140);
+    // An independent genuine, no-button hover asks the stage to consume no new drag.
+    await host.page.mouse.move(route.start.x,route.start.y);
+    await host.page.waitForTimeout(160);
     const afterTrace=await getTrace(host.page);
     const cancel=afterTrace.pointer.find(e=>e.type==='pointercancel'&&e.isTrusted&&e.pointerType==='touch'&&
       e.targetCanvas&&e.pointerId===domId);
