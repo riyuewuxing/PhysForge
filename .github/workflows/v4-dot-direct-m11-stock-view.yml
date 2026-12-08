@@ -1,4 +1,4 @@
-name: PhysForge Dot native M11 view matrix on representative stock (R98 explicit browser host context)
+name: PhysForge Dot native M11 view matrix on representative stock (R99 actual presentation role and browser document)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

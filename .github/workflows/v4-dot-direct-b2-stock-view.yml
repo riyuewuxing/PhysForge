@@ -1,4 +1,4 @@
-name: PhysForge Dot B2 stock view and native layer parity (R97 exact compact held rows)
+name: PhysForge Dot B2 stock view and native layer parity (R99 native compact panel and reveal workflow)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

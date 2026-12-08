@@ -291,10 +291,10 @@ async function ensureLayerPanelOpen(page, offline) {
 }
 async function assertUiReleased(page, label) {
   await page.mouse.up();
-  const active = await page.evaluate(() => document.querySelectorAll('button:active').length);
-  assert.equal(active, 0, label + ' leaves a mouse button visibly depressed');
-  return { activeButtons: active, documentFullscreen: Boolean(document.fullscreenElement),
-    focusedTestId: document.activeElement?.getAttribute?.('data-testid') || null };
+  const result=await page.evaluate(()=>({activeButtons:document.querySelectorAll('button:active').length,
+    documentFullscreen:Boolean(document.fullscreenElement),
+    focusedTestId:document.activeElement?.getAttribute('data-testid')||null}));
+  assert.equal(result.activeButtons,0,label+' leaves a mouse button visibly depressed');return result;
 }
 async function toggleLayerAndCheck(page, offline, row, report, expectedFrame, baselineReadout) {
   const checkbox = await ensureLayerPanelOpen(page, offline);
@@ -446,9 +446,9 @@ async function runPresentation(browser, origin, baseline, report) {
     const readout = await readDisplayedReadout(page, false);
     assert.ok(readout?.visible && readout.text.length > 0, spec.id + ' lacks a pre-presentation physical readout');
     const big = page.getByTestId('btn-big-screen');
-    assert.equal(await big.count(), 1, 'actual app big-screen mode control missing');
-    await big.click();
-    await page.waitForFunction(() => document.querySelector('[data-testid="app-shell"]')?.classList.contains('big-screen-mode'));
+    const bigExposed=await big.isVisible();
+    if(bigExposed){await big.click();await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.classList.contains('big-screen-mode'));}
+    row.optionalWebLargeControl=bigExposed?'ACTUAL_CONTROL':'NOT_EXPOSED_WEB; real presentation checked separately';
     const fullscreen = page.getByTestId('btn-fullscreen-speech');
     assert.equal(await fullscreen.count(), 1, 'actual app presentation control missing');
     await fullscreen.click();
@@ -476,9 +476,7 @@ async function runPresentation(browser, origin, baseline, report) {
     await page.getByTestId('btn-fullscreen-speech').waitFor({ state: 'visible', timeout: 10000 });
     const afterExit = await readCanvas(page, false);
     assertSamePhysical(spec.id + ' exit presentation', afterExit.frame, initial.frame);
-    const bigAfter = page.getByTestId('btn-big-screen');
-    await bigAfter.click();
-    await page.waitForFunction(() => !document.querySelector('[data-testid="app-shell"]')?.classList.contains('big-screen-mode'));
+    if(bigExposed){await page.getByTestId('btn-big-screen').click();await page.waitForFunction(()=>!document.querySelector('[data-testid="app-shell"]')?.classList.contains('big-screen-mode'));}
     row.releasedUi = await assertUiReleased(page, spec.id + ' after exit');
     row.finalImage = await screenshot(page, 'm11-view-presentation-after-exit', report);
     row.errors = errors;

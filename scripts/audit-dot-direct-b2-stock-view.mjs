@@ -176,8 +176,8 @@ async function openCompactPanels(page){
     const toggle=page.getByTestId('sf-toggle-parameters');
     if(await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
     await page.getByTestId('sf-parameter-panel').waitFor({state:'visible'});
-    const scopeToggle=page.getByTestId('sf-b2-scope-toggle');
-    if(await scopeToggle.count()&&await scopeToggle.isVisible()&&await scopeToggle.getAttribute('aria-expanded')!=='true')await scopeToggle.click();
+    // An optionally docked scope can lie behind the compact parameters panel.
+    // This check measures the schematic and layer/POE inputs, not scope docking.
     const scope=page.getByTestId('sf-b2-scope-panel');
     const scopeStatus=await scope.count()?(await scope.isVisible()?'visible':'N/A-hidden-not-supported'):'N/A';
     const layer=page.getByTestId('sf-layer-schematic');
@@ -311,8 +311,12 @@ async function auditCompact(preset){
       // Prediction intentionally suppresses some paintings; physical readouts
       // stay invariant and the exact raw backing must return on reveal.
       row.screenshots.push(await screenshot(page,row,'poe-masked'));
+      const toggle=page.getByTestId('sf-toggle-parameters');
+      const panelWasOpen=await toggle.getAttribute('aria-expanded')==='true';
+      if(panelWasOpen)await toggle.click();
       await maskText.click();
       await maskText.waitFor({state:'hidden'});
+      if(panelWasOpen)await toggle.click();
     }else{
       await openToolsForWeb(page);
       await page.getByTestId('btn-poe-mask').click();
@@ -325,9 +329,13 @@ async function auditCompact(preset){
       // Prediction intentionally suppresses some paintings; physical readouts
       // stay invariant and the exact raw backing must return on reveal.
       row.screenshots.push(await screenshot(page,row,'poe-masked'));
+      const closePanel=page.getByTestId('btn-close-parameter-panel');
+      const panelWasOpen=await closePanel.isVisible();
+      if(panelWasOpen)await closePanel.click();
       await overlay.getByRole('button',{name:/揭晓观察/}).click();
       await overlay.waitFor({state:'hidden'});
-      if(await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();
+      if(panelWasOpen)await ensureWebParameterPanel(page);
+      if(await page.getByTestId('btn-strobe').isVisible())await page.getByTestId('btn-tools-menu').click();
     }
     await settle(page);
     const revealed=await snapshotReadouts(page),revealedCanvas=await rawCanvas(page);
