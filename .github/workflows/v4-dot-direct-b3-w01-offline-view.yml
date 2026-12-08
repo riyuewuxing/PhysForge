@@ -1,4 +1,4 @@
-name: PhysForge Dot B3/W01 disconnected actual native camera (R334)
+name: PhysForge Dot B3/W01 disconnected actual native camera (R334 verify)
 on:
   push:
     branches: ['cloud/v4-direct-dot-b3-w01-native-view']
@@ -81,7 +81,7 @@ jobs:
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node --check scripts/audit-dot-direct-b3-w01-offline-view.mjs
-          node apps/singlefile-exporter/export.mjs --model builder-optics-ray --preset parallel-slab-offset --out artifacts/direct-offline-html/b3-slab.html
+          node apps/singlefile-exporter/export.mjs --model builder-optics-ray --preset parallel-glass-slab --out artifacts/direct-offline-html/b3-slab.html
           node apps/singlefile-exporter/export.mjs --model wave-vibration-coupling --preset transverse-slope-rule --out artifacts/direct-offline-html/w01-transverse.html
           node scripts/audit-dot-direct-b3-w01-offline-view.mjs
       - uses: actions/upload-artifact@v4
