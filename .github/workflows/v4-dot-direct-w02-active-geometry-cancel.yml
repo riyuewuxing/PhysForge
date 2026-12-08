@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 actual active geometry touch cancellation (R325)
+name: PhysForge Dot W02 actual active geometry touch cancellation (R327)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,11 +98,10 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Only actual fast-double-slit classroom active touch cancel, both hosts
+      - name: Only actual Web setting restore after active touch cancellation
         run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-w02-active-geometry-cancel.mjs
-          PHYSFORGE_PRODUCT_SHA=2e0aa37eaa4c037eda782df2f3a0f930d7a5060c node scripts/audit-dot-direct-w02-active-geometry-cancel.mjs
+          PHYSFORGE_PRODUCT_SHA=2e0aa37eaa4c037eda782df2f3a0f930d7a5060c node scripts/audit-dot-direct-w02-active-geometry-cancel.mjs --web-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

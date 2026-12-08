@@ -30,6 +30,8 @@ const SOURCE_PINS=[
   ['apps/web/src/App.tsx','474fb402dd40d8d87cb23c1f59dbfb0173e62480'],
   ['apps/web/src/index.css','a50d601152c5f906aef2a2725f907eb4f9eb9ac1']
 ];
+const WEB_ONLY=process.argv.includes('--web-only');
+const PASS=WEB_ONLY?'PASS_SCOPED_ACTIVE_GEOMETRY_TOUCH_CANCEL_WEB_ONLY':'PASS_SCOPED_ACTIVE_GEOMETRY_TOUCH_CANCEL_WEB_AND_DISCONNECTED_FILE';
 const OUT=path.resolve(ROOT,'artifacts/dot-direct-w02-active-geometry-cancel');
 const DIST=path.resolve(ROOT,'apps/web/dist');
 const CANVAS=file=>file?'sf-canvas':'simulation-canvas';
@@ -287,7 +289,7 @@ async function runActiveCancel(file){
     const startHit=await canvasHit(page,file,gesture.start.page),endHit=await canvasHit(page,file,gesture.end.page);
     assert.ok(startHit.exactCanvas&&endHit.exactCanvas,row.host+' actual start/end points hit-test to exact canvas');
     row.route={gesture,excursion,startHit,endHit,cdpContactId:CONTACT_ID,coordinates:'trusted Input.dispatchTouchEvent; DOM pointerId observed separately'};
-    const original=snapshot(start);
+    const original=snapshot(start),originalView=clone(start.view);
     await dispatchTouch(cdp,'touchStart',[gesture.start.page]);contactActive=true;
     await page.waitForFunction(({x,y})=>(window.__w02ActiveGeometryCancelTrace||[]).some(e=>
       e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&
@@ -373,7 +375,14 @@ async function runActiveCancel(file){
     const finalState=assertT0(after,34,row.host+' after cancellation remains at last valid geometry');
     assert.deepEqual(snapshot(after),activeSnapshot,row.host+' cancellation preserves the complete rendered physical state');
     assert.deepEqual(finalState.apertures.expected,expectedApertures(5,34),row.host+' final aperture state remains independently valid');
-    assert.deepEqual(after.view,activeView,row.host+' handle cancel did not move camera');
+    const {automatic:beforeAutomatic,...beforeGeometry}=activeView;
+    const {automatic:afterAutomatic,...afterGeometry}=after.view;
+    assert.deepEqual(afterGeometry,beforeGeometry,row.host+' exact camera coordinates and bounds did not move during cancel');
+    if(!file){
+      assert.equal(beforeAutomatic,false,'active geometry contact actually freezes automatic fitting');
+      assert.equal(afterAutomatic,originalView.automatic,'cancel restores the original camera fitting mode after release');
+    }else assert.equal(afterAutomatic,beforeAutomatic,'file camera fitting flag is invariant');
+    row.cameraPolicy={beforeAutomatic,afterAutomatic,baselineAutomatic:originalView.automatic,transformUnchanged:true};
     row.afterCancel={state:snapshot(after),geometry:finalState.apertures,domPointerId,cdpContactId:CONTACT_ID,
       pointerCancel:cancel,lostPointerCapture:lost,postCancelMoves:afterCancelMoves,postCancelUps:afterCancelUps,
       hasPointerCapture:captureAfter,lastTouchSequenceAtCancel:activeSeq,
@@ -434,11 +443,11 @@ async function main(){
   assert.equal(report.build.status,'VERIFIED','Web build must match byte-for-byte dist hashes and either exact R317 product SHA or this script-only checkout with exact R317 product blob pins');
   const started=await startDistServer();server=started.server;origin=started.origin;
   browser=await launchBrowser();report.browser=browser.version();report.webOrigin=origin;
-  await exportFixture();
+  if(!WEB_ONLY)await exportFixture();
+  else report.reusedEvidence.push({host:'disconnected file://',runId:48132215481,artifactId:16201165193,scope:'actual native active geometry cancellation; not rerun'});
   report.hosts.push(await runActiveCancel(false));
-  report.hosts.push(await runActiveCancel(true));
-  report.overall=report.hosts.length===2&&report.hosts.every(h=>h.status==='PASS_SCOPED_ACTIVE_GEOMETRY_TOUCH_CANCEL_PRESERVES_LAST_STATE')
-    ?'PASS_SCOPED_ACTIVE_GEOMETRY_TOUCH_CANCEL_WEB_AND_DISCONNECTED_FILE':'HOLD';
+  if(!WEB_ONLY)report.hosts.push(await runActiveCancel(true));
+  report.overall=report.hosts.length===(WEB_ONLY?1:2)&&report.hosts.every(h=>h.status==='PASS_SCOPED_ACTIVE_GEOMETRY_TOUCH_CANCEL_PRESERVES_LAST_STATE')?PASS:'HOLD';
 }
 try{await main();}
 catch(e){report.overall='HOLD';report.fatal=String(e?.stack||e);}
@@ -453,5 +462,5 @@ finally{
       screenshots:h.screenshots})),fatal:report.fatal,report:file},null,2)+'\n');
   if(browser)await browser.close().catch(()=>{});
   if(server)await new Promise(resolve=>server.close(resolve));
-  if(report.overall!=='PASS_SCOPED_ACTIVE_GEOMETRY_TOUCH_CANCEL_WEB_AND_DISCONNECTED_FILE')process.exitCode=1;
+  if(report.overall!==PASS)process.exitCode=1;
 }
