@@ -238,7 +238,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         const count=2*(d.coils??10),amp=d.amplitude??.06,pts=[{x:d.x1,y:d.y1}];
         for(let i=1;i<count;i++){const t=i/count,k=(i%2?1:-1)*amp;pts.push({x:d.x1+t*dx-k*dy/l,y:d.y1+t*dy+k*dx/l});}
         pts.push({x:d.x2,y:d.y2});trace(pts);
-      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round(15*textScale),m.len(.105))));
+      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round(15*textScale),m.len(.105*(1+.34*Math.min(1,Math.max(0,(textScale-1)/2)))))));
     }
     ctx.restore();
     if(ctx.canvas?.dataset)ctx.canvas.dataset.advancedMechanicsRendered=JSON.stringify({
