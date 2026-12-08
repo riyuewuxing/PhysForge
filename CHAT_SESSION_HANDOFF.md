@@ -302,3 +302,8 @@ E01最终浮层候选bfe8e9d7/run47488293969 8/8，真实原图确认1024剖面�
 ### 最终集成会话簇 integration-20261207-final-tail · Turn 3 限定终验闭环
 
 权威交接 [docs/final-parallel/integration/HANDOFF.md](docs/final-parallel/integration/HANDOFF.md)，[最终回执](docs/final-parallel/integration/session-final-tail-t03-receipt.json) a32d5e1b、[逐键最终仲裁表](docs/final-parallel/integration/final-acceptance-ledger.tsv) 338968a5。实际产品97229ebbf2223f785ebc0f375100affe52f87bc3。初始run47858885868 9/10，原P0 E10占比红；保留原失败。修真实自动取景、保留24px硬净空及原43%门禁，最终run47860114044 **10/10**，231文件1670断言、6教研包20题、10场景23不变量、两路径构建各648逐哈希、E2E两路径、PWA/Vault18/18、E10十二行184检查36图、原P0 PASS（455.96/1024=44.53%）；公式42模型256预设2552行按影响闭包复用初始同域证据，离线256按版本化影响闭包保留。P0软件渲染非真机性能签收。恢复确切冻结台账9014c1e2（原集成产品基准陈旧155，历史固定176，恢复21既有签收与原回执，新增正式0），候选256/258、正式176/258、2隔离不变。所有本轮任务已终态；完整发布仍 HOLD，四旗舰真实金图尚未签、43全L3/Vault/混合相机隔离未跑、真实设备/GPU/BYOK未跑。禁止擅自合并main、部署、打标签、私库CI、本地MCP或隔离模块执行。真实工时未知，无后台Chat；后续按实际未闭门禁继续，不重复本轮已通过工作。
+
+
+### 云端通用UI回归专项 shell-parity-20261208 · Turn 1
+
+用户要求停止本地MCP，改纯云端。独立分支 `cloud/v4-shell-parity-20261208` 基于 `0b6273d1`。实际修复CSS `bbf5f804`，R19 已记录真实线上旧部署与新版工具台仍随大屏变小的两个原因。公开 run48001440860 类型检查/构建/真实交互18/18（6视口×3模型），dist648文件独立逐哈希；同dist run48002485090 39其余模型×2关键视口78/78，合计42模型默认态96/96、132截图逐SHA/ZIP CRC。真实1729宽左栏87.8、右栏337.7、工具台297.2；1733宽示波器624.5。候选发布流程新增实际入口与比例前后双门禁；未执行正式部署。权威[专项回执](docs/final-parallel/integration/session-shell-parity-20261208-t01-receipt.json) `36ba5170`，详细[交接](docs/final-parallel/integration/HANDOFF.md) `7c1ad13f`。正式176/258、候选256/258、2隔离冻结不变；未验全部预设、全部二级界面及像素级gold、43全L3、硬件/GPU/BYOK。main仍30a87874，旧公开页面未更新。两次公开工作流全部终态；本轮实际工作时长未知，不再使用用户本地环境；无后台Chat。仅本专项闭环，完整发布HOLD，不擅自合并main或部署。
