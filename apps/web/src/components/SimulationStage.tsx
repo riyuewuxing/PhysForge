@@ -151,7 +151,7 @@ import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonan
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { halfLifeRail, halfLifePortrait } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
-import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitThermalReferenceDiagram, thermalReferenceBounds, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
+import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitThermalReferenceObstacles, thermalReferenceBounds, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
@@ -1195,17 +1195,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const tools=document.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
             if(tools&&tools.width>0&&tools.height>0)obstacles.push({role:'dock',rect:{left:tools.left-box.left,right:tools.right-box.left,top:tools.top-box.top,bottom:tools.bottom-box.top}});
           }
-          // The thermal bounds include authored captions/controls. Use a
-          // modest additional pixel margin around actual overlapping chrome.
-          const edge=Math.max(12,Math.min(v.width,v.height)*.024);
-          const safe={left:edge,right:v.width-edge,top:edge,bottom:v.height-edge};
-          for(const {role,rect:r} of obstacles){
-            if(r.right<=0||r.left>=v.width||r.bottom<=0||r.top>=v.height)continue;
-            if(role==='panel')safe.right=Math.min(safe.right,r.left-edge);
-            else if(role==='dock')safe.bottom=Math.min(safe.bottom,r.top-edge);
-            else safe.top=Math.max(safe.top,r.bottom+edge);
-          }
-          fit=fitThermalReferenceDiagram(natural,safe,pm.mode)??(cur.presentationMode?fitPresentationDiagram(p.meta.id,pm,natural):fit);
+          fit=fitThermalReferenceObstacles(natural,pm.mode,obstacles.map(o=>o.rect))??(cur.presentationMode?fitPresentationDiagram(p.meta.id,pm,natural):fit);
         }
         const next=fit?.camera??natural;
         cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;
