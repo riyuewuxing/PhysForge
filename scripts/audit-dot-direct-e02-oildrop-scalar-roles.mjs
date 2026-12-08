@@ -158,15 +158,40 @@ async function selectStock(page,host){
     const b=page.locator('[data-testid="sf-preset-list"] [data-preset-id="'+PRESET+'"]');
     must(await b.count()===1,'exact file preset control absent');await b.click();
   }else{
-    const s=page.getByTestId('preset-select');must(await s.count()===1,'exact Web preset selector absent');await s.selectOption(PRESET,{force:true});
+    const selector=page.getByTestId('preset-select');must(await selector.count()===1,'exact Web preset selector absent');await selector.selectOption(PRESET,{force:true});
   }
   const id=host==='file'?'sf-canvas':'simulation-canvas';
-  await page.waitForFunction(({id,p})=>{
-    const c=document.querySelector('[data-testid="'+id+'"]'),s=JSON.parse(c?.getAttribute('data-capacitor-rendered')||'null');
-    return s&&s.t===0&&s.oilDropEnabled===true&&s.switchMode===p.switchMode
-      &&s.sourceVoltageU0===p.sourceVoltageU0&&s.distanceMm===p.distanceMm
-      &&s.dropChargeSteps===p.dropChargeSteps&&s.dropMassScale===p.dropMassScale&&s.stokesDrag===p.stokesDrag;
-  },{id,p:STOCK},{timeout:20000});
+  try{
+    // capacitorRendered exposes n but not source params dropMassScale or
+    // stokesDrag. Wait only on declared telemetry, then verify the omitted
+    // authored inputs in the actual native parameter panel.
+    await page.waitForFunction(({id,p})=>{
+      const c=document.querySelector('[data-testid="'+id+'"]');
+      let s;try{s=JSON.parse(c?.getAttribute('data-capacitor-rendered')||'null');}catch{return false;}
+      return s&&s.t===0&&s.oilDropEnabled===true&&s.switchMode===p.switchMode
+        &&s.sourceVoltageU0===p.sourceVoltageU0&&s.distanceMm===p.distanceMm
+        &&s.dropChargeSteps===p.dropChargeSteps;
+    },{id,p:STOCK},{timeout:12000});
+  }catch(e){
+    const observed=await snap(page,host).catch(err=>({error:String(err)}));
+    const ui={};
+    for(const key of ['dropStartFrac','dropChargeSteps','dropMassScale','stokesDrag']){
+      try{ui[key]=await actualInput(page,host,key);}catch(err){ui[key]={error:String(err)};}
+    }
+    throw Error('Exact authored oil-drop preset telemetry did not converge; explicit observed fixture diagnostics attached: '+JSON.stringify({host,preset:PRESET,expected:{switchMode:STOCK.switchMode,sourceVoltageU0:STOCK.sourceVoltageU0,distanceMm:STOCK.distanceMm,oilDropEnabled:STOCK.oilDropEnabled,dropChargeSteps:STOCK.dropChargeSteps},observed,visibleParameterInputs:ui,waitFailure:String(e)}));
+  }
+  const measured=await snap(page,host);
+  const expectedTelemetry={t:0,oilDropEnabled:true,switchMode:STOCK.switchMode,
+    sourceVoltageU0:STOCK.sourceVoltageU0,distanceMm:STOCK.distanceMm,dropChargeSteps:STOCK.dropChargeSteps};
+  for(const [key,value] of Object.entries(expectedTelemetry))
+    must(Object.is(measured.state[key],value),'selected safe stock telemetry mismatch '+key,{host,preset:PRESET,expected:value,actual:measured.state[key],rendered:measured.state});
+  const uiParams={};
+  for(const key of ['dropStartFrac','dropChargeSteps','dropMassScale','stokesDrag']){
+    uiParams[key]=await actualInput(page,host,key);
+    close('authored preset parameter '+key,uiParams[key],STOCK[key],1e-12);
+  }
+  return{selectedPresetControl:host==='file'?'exact data-preset-id '+PRESET:'exact preset-select option '+PRESET,
+    expectedTelemetry,observedTelemetry:measured.state,actualVisibleParameterInputs:uiParams};
 }
 async function image(page,host,name){
   const f=path.join(OUT,host+'-'+name+'.png'),b=await page.screenshot({path:f,fullPage:true});
@@ -258,12 +283,12 @@ async function auditHost(browser,host,url,allowedOrigin){
     const id=host==='file'?'sf-canvas':'simulation-canvas';
     await page.waitForFunction(id=>{const e=document.querySelector('[data-testid="'+id+'"]');return Boolean(e?.getAttribute('data-capacitor-rendered')&&e?.getAttribute('data-capacitor-view'));},id,{timeout:30000});
     if(host==='web')await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')===model,MODEL,{timeout:20000});
-    await selectStock(page,host);
+    const selection=await selectStock(page,host);
     const initial=await snap(page,host);
     must(initial.state.t===0&&initial.state.oilDropEnabled===true,'fixture is not safe, authored, static t=0 oil-drop stock');
     for(const [k,v] of Object.entries(STOCK))if(k in initial.state)must(Object.is(initial.state[k],v),'preset parameter mismatch '+k,{actual:initial.state[k],expected:v});
     const initialOracle=physicalOracle(STOCK,0);initialOracle.t=0;checkFrame(initial.state,initialOracle,host+' stock');
-    result.stock={params:STOCK,readback:initial.state,oracle:initialOracle,screenshot:await image(page,host,'stock')};
+    result.stock={params:STOCK,selectionDiagnostics:selection,readback:initial.state,oracle:initialOracle,screenshot:await image(page,host,'stock')};
     let p={...STOCK};
     for(const edit of EDITS){
       try{const proof=await scalarEdit(page,host,edit,p);result.edits.push(proof);p={...p,[edit.key]:edit.value};}
