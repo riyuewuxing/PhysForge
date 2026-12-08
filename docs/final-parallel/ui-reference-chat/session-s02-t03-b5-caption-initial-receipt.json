@@ -1,0 +1,65 @@
+{
+  "session": 2,
+  "turn": 3,
+  "scope": "B5 large desktop handle caption pilot, reference historical overlap still OPEN",
+  "product": "593ea1adf7d6f6d91ea627188f114eb3eefdd952",
+  "source": "aaeb240ae8ccc71d2f66804ebe2ee6e8db324d9e",
+  "entry": "/PhysForge/assets/index-BA74Ac2e.js",
+  "run": 48049927915,
+  "jobs": "4/4 terminal success",
+  "baseline": "5ea7402878f02e3d4071e346f060c2eaa97b7f4f",
+  "dist": {
+    "id": 16161952998,
+    "sha256": "6f1a8b18f49517c33b7c9e269b097b086084481ad874f80d7e9aefd71b0e5ae7",
+    "members": 648,
+    "manifestSha256": "ad2175160934d4f47a8ea971641bf55814cb2c1f9be8d49f55f1d8b866b0f3c2"
+  },
+  "proof": {
+    "id": 16163115866,
+    "sha256": "7999b0b7923767435ad4e0786a9598c58dc429ff2acc80517e4978ee520f2ac3"
+  },
+  "matrix": {
+    "artifacts": [
+      {
+        "id": 16163271768,
+        "sha256": "777c4371454e4191ce785fb63d45cc0c83dfe6ea5c1390361c51e453ae635692"
+      },
+      {
+        "id": 16162592947,
+        "sha256": "241228c4e5a1b550e57a661e5825ed667dd40359607da92552d9a3b76308dbec"
+      }
+    ],
+    "paired": 96,
+    "labelsPerPhase": 864,
+    "arcRecordsPerPhase": 276,
+    "baselineDefects": 30,
+    "candidateDefects": 14,
+    "largeCandidateDefects": 0,
+    "referenceCandidateDefects": 14,
+    "newDefects": 0,
+    "verifiedPng": 192,
+    "actualModelFontAndIdentityEqual": true,
+    "actualArcAndPhysicsViewEqual": true,
+    "fonts": {
+      "reference": "11/12 unchanged",
+      "studio1733": "11/12→15/16",
+      "stage1733": "11/12→17/18",
+      "studio4k": "11/12→37/40",
+      "stage4k": "11/12→41/45"
+    }
+  },
+  "regressions": {
+    "artifact": 16162657722,
+    "sha256": "ca4a55e5bd77441f561d0f8fb103ac96c49d2864ae82f1e24e6374e297b030af",
+    "shell": 18,
+    "optics": 29,
+    "wave": 19
+  },
+  "retry": {
+    "product": "02c52b3bbd9e6b4758d4dae01e6620880e52532e",
+    "source": "c378e3381e5d7cc355694cf72ebc1079c81c5af3",
+    "run": 48050836029,
+    "status": "RUNNING_AT_OBSERVATION",
+    "gate": "absolute zero all desktop; reference fonts unchanged; reuse actual baseline screenshots"
+  }
+}
