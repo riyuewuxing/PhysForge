@@ -242,6 +242,12 @@ export interface ControlHandle {
   /** 世界坐标系手柄锚点 */
   position: { x: number; y: number };
   handleKind: 'point' | 'vector' | 'angle' | 'radius';
+  /** Optional actual world-space object segment, in addition to its anchor. */
+  hitSegment?: { from: { x: number; y: number }; to: { x: number; y: number } };
+  /** Hidden physical layer must not leave an invisible interaction target. */
+  requiredLayer?: string;
+  /** A compact idle marker can rely on an existing diagram label; hover still reveals the value. */
+  showLabelWhenIdle?: boolean;
   /** 默认为真；已有场景符号充当手柄时可隐藏静止态标记。 */
   showWhenIdle?: boolean;
   /** 矢量或角度手柄的基准原点（用于绘制牵引虚线与计算夹角） */
@@ -525,6 +531,7 @@ export function defineSimulationPlugin<TParams extends ParamRecord, TState>(
 }
 
 export * from './visualKit.js';
+export * from './controlHandles.js';
 
 export * from './v3Types.js';
 export * from './storyRunner.js';

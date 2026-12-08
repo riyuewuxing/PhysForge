@@ -1,4 +1,5 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
+import { opticalControlHandles } from './controls.js';
 import { opticalScene, SLIT_SCREEN, type OpticalMark } from './sceneGeometry.js';
 import { TIR_WINDOW,drawTirMediumWindow,drawTirHeroRay,drawTirHitRing,resolveOpticsSliceCamera,tirCriticalEquation,resolveTirInkScale } from './visualStyle.js';
 import { degToRad } from '@physforge/physics-core';
@@ -612,47 +613,7 @@ export const opticsRayStudioPlugin = Object.assign(defineSimulationPlugin<Optics
       return (b.minY+b.maxY)*.5*base*scale/height;
     }
   },
-  getControlHandles: (state, params) => {
-    if (params.sceneMode === 'thin-lens-imaging') {
-      const u = params.objectDistanceM ?? 1.2;
-      return [
-        {
-          id: 'object-distance',
-          label: `物距 u=${u.toFixed(2)}m`,
-          position: { x: -u, y: 0.55 },
-          handleKind: 'point',
-          showWhenIdle: false,
-          color: '#fbbf24',
-          onDrag: (wp) => ({
-            objectDistanceM: Number(Math.max(0.25, Math.min(2.5, -wp.x)).toFixed(2))
-          })
-        }
-      ];
-    }
-    if(params.sceneMode==='double-slit')return [];
-    if(params.sceneMode!=='tir-interface'){
-      const ray=state.rays[0];if(!ray)return [];
-      return [{id:'incident-angle',label:'入射角 '+state.activeAngleDeg.toFixed(0)+'°',position:ray.from,handleKind:'point',color:'#fbbf24',showWhenIdle:false,onDrag:wp=>{
-        const dx=ray.to.x-wp.x,dy=ray.to.y-wp.y;
-        const angle=params.sceneMode==='parallel-slab'?Math.atan2(dx,-dy):params.sceneMode==='optical-fiber'?Math.atan2(dy,dx):Math.atan2(dy,dx)+degToRad(params.prismApexDeg)/2;
-        return {incidentAngleDeg:Math.max(0,Math.min(85,Math.round(angle*180/Math.PI))),animateSweep:false};
-      }}];
-    }
-    return [
-      {
-        id: 'incident-angle',
-        label: `θ₁=${state.activeAngleDeg.toFixed(0)}°`,
-        position: { x: 0, y: 0 },
-        handleKind: 'angle',
-        color: '#fbbf24',
-        showWhenIdle: false,
-        onDrag: (wp) => {
-          const ang = Math.max(0, Math.min(85, Math.round((Math.atan2(-wp.x, Math.max(0.05, wp.y)) * 180) / Math.PI)));
-          return { incidentAngleDeg: ang, animateSweep: false };
-        }
-      }
-    ];
-  },
+  getControlHandles: opticalControlHandles,
   sceneSerializer: {
     exportScene: (_state, params) => ({
       schemaVersion: '2.0',

@@ -120,7 +120,7 @@ import type {ThermoCycleMdState} from '../../../../simulations/thermo-cycles-kin
 import type {ThermoGasState} from '../../../../simulations/thermo-piston-gas-laws/engine.js';
 import type {GravityAssistRendezvousState} from '../../../../simulations/stse-gravity-assist-rendezvous/engine.js';
 import { useClassroomStore, type ClassroomTheme, type TelemetrySummary } from '../store/useClassroomStore.js';
-import { classroomMarkScale, isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle } from '@physforge/sim-sdk';
+import { classroomMarkScale, isSimulationPluginV3, resolvePluginParams, resolveAndDrawLabels, pickControlHandle, visibleControlHandles, type CanvasLabel, type LabelObstacle } from '@physforge/sim-sdk';
 import type {
   StoryDeck,
   StoryRunner,
@@ -166,6 +166,7 @@ const LazyThreeStage = React.lazy(() =>
 // Match the local classroom mark size for the audited model handles.
 // World positions and drag-to-parameter transforms remain unchanged.
 function classroomHandleMark(modelId:string,vp:Pick<Viewport,'width'|'height'>,handleId?:string):number {
+  if(modelId==='builder-optics-ray')return Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571));
   // N03 controls are screen-space semantic markers, not world lengths.
   if(modelId==='modern-nuclear-recoil-decay'&&handleId)return Math.max(1,Math.min(2.5,vp.width/1000,vp.height/600));
   if(modelId==='stse-em-devices-suite')return Math.max(1,Math.min(2.2,vp.width/1200,vp.height/680));
@@ -1133,7 +1134,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     const workbenchAutomatic=['builder-circuit-mna','builder-optics-ray'].includes(p.meta.id)&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null;
-    if(workbenchAutomatic&&drawState!==null){
+    const opticalHandleDrag=p.meta.id==='builder-optics-ray'&&dragModeRef.current?.kind==='handle';
+    if(workbenchAutomatic&&drawState!==null&&!opticalHandleDrag){
       const cur=latestRef.current,v=viewportRef.current;
       const key=JSON.stringify([p.meta.id,v.width,v.height,pm.topology,pm.sceneMode,cur.presentationMode,cur.rightSidebarOpen,cur.resetNonce,p.meta.id==='builder-circuit-mna'?cur.oscilloscopeCollapsed:null]);
       if(key!==workbenchFitKeyRef.current){
@@ -3372,7 +3374,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // V2 画布直操手柄渲染
       if(p.meta.id==='stse-em-devices-suite')delete canvas.dataset.s02PaintedHandles;
       if (!masked && v2.getControlHandles) {
-        const handles = v2.getControlHandles(drawState, pm, vp);
+        const handles = visibleControlHandles(v2.getControlHandles(drawState, pm, vp),readDisplayedLayers());
         if(p.meta.id==='stse-em-devices-suite'){
           const base=worldToScreen(0,0,vp),up=worldToScreen(0,1,vp);
           canvas.dataset.s02PaintedHandles=JSON.stringify({width:vp.width,height:vp.height,pixelsPerMeter:Math.abs(up.y-base.y),
@@ -3543,7 +3545,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             ctx.fillStyle=currentTheme==='projector'?(h.id==='device-e-field'?'#92400e':'#075985'):(h.color??'#7dd3fc');
             ctx.fillText(h.label,(deviceLane.left+deviceLane.right)/2,deviceSafe.bottom+(h.id==='device-e-field'?16:34)*mark,deviceLane.right-deviceLane.left-8);
             ctx.textAlign='left';
-          } else if (showHandle && !redundantAnchoredLabel) {
+          } else if (showHandle && h.showLabelWhenIdle!==false && !redundantAnchoredLabel) {
             // Keep the sampled voltage annotation off the I-U curve and axis.
             const isPhotoelectricSample = plugin.meta.id === 'modern-photoelectric-compton' && h.id === 'anode-voltage-point';
             const textMetrics = ctx.measureText(h.label);
@@ -4829,16 +4831,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               const state = readDisplayedFrame(plugin.meta.id)?.state ?? null;
               const { effectiveVp } = computeEffectiveViewport(viewportRef.current, state);
               if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0) {
-                const handles = v2.getControlHandles(state, latestRef.current.params, effectiveVp);
-                for (const h of handles) {
-                  const hs = worldToScreen(h.position.x, h.position.y, effectiveVp);
-                  if (Math.hypot(hs.x - sx, hs.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp,h.id)) {
-                    canvas.setPointerCapture?.(e.pointerId);
-                    dragModeRef.current = { kind: 'handle', handle: h };
-                    hoveredHandleIdRef.current = h.id;
-                    canvas.style.cursor = 'grabbing';
-                    return;
-                  }
+                const h=pickControlHandle(v2.getControlHandles(state, latestRef.current.params, effectiveVp),effectiveVp,{x:sx,y:sy},readDisplayedLayers(),
+                  handle=>Math.max(e.pointerType==='touch'&&handle.requiredLayer?22:0,14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id)));
+                if(h){
+                  canvas.setPointerCapture?.(e.pointerId);
+                  dragModeRef.current = { kind: 'handle', handle: h };
+                  hoveredHandleIdRef.current = h.id;
+                  canvas.style.cursor = 'grabbing';
+                  if(h.requiredLayer)renderFrameToCanvas();
+                  return;
                 }
               }
               canvas.setPointerCapture?.(e.pointerId);
@@ -4897,11 +4898,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 const { effectiveVp } = computeEffectiveViewport(viewportRef.current, state);
                 let nearestId: string | null = null;
                 if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles) {
-                  nearestId = v2.getControlHandles(state, latestRef.current.params, effectiveVp)
-                    .find((handle) => {
-                      const handleScreen = worldToScreen(handle.position.x, handle.position.y, effectiveVp);
-                      return Math.hypot(handleScreen.x - sx, handleScreen.y - sy) <= 14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id);
-                    })?.id ?? null;
+                  nearestId = pickControlHandle(v2.getControlHandles(state, latestRef.current.params, effectiveVp),effectiveVp,
+                    {x:sx,y:sy},readDisplayedLayers(),h=>14*classroomHandleMark(plugin.meta.id,effectiveVp,h.id))?.id??null;
                 }
                 if (nearestId !== hoveredHandleIdRef.current) {
                   hoveredHandleIdRef.current = nearestId;
@@ -4912,7 +4910,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               }
               if (mode.kind === 'handle') {
                 const frame = readDisplayedFrame(plugin.meta.id);
-                if (!frame || latestRef.current.poeMasked) return;
+                if (!frame || latestRef.current.poeMasked || (mode.handle.requiredLayer&&!readDisplayedLayers().has(mode.handle.requiredLayer))) return;
                 const { effectiveVp } = computeEffectiveViewport(viewportRef.current, frame.state);
                 const world = screenToWorld(sx, sy, effectiveVp);
                 onUpdateParamsBatch(mode.handle.onDrag(world), `拖拽手柄 ${mode.handle.label}`);
@@ -4940,6 +4938,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               if (e.pointerType === 'touch') hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = hoveredHandleIdRef.current ? 'pointer' : 'grab';
+              if(plugin.meta.id==='builder-optics-ray')renderFrameToCanvas();
               if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerCancel={(e) => {
@@ -4949,6 +4948,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               hoveredHandleIdRef.current = null;
               const canvas = canvasRef.current;
               if (canvas) canvas.style.cursor = 'grab';
+              if(plugin.meta.id==='builder-optics-ray')renderFrameToCanvas();
               if((chaseStage||cradleStage||contactStage||verticalStage||turntableStage||springStage||collisionStage||rollingStage||advancedStage||relativityStage||capacitorStage||acStage||wireStage||eddyStage||generatorStage||lcStage||waveStage||rippleStage||transformerStage||orbitCompareStage||m10KeplerStage||m10HohmannStage||plugin.meta.id==='mech-constrained-velocity'||plugin.meta.id==='mech-projectile-coupling')&&!userTransformedViewRef.current)renderFrameToCanvas();
             }}
             onPointerLeave={(e) => {
