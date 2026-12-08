@@ -82,7 +82,7 @@ async function hitTest(p,point){
   },{x:point.page.x,y:point.page.y}).catch(e=>({error:String(e)}));
 }
 async function canvasRaster(p,overflow){
-  return p.evaluate(({overflowX,overflowY})=>{
+  return p.evaluate(({overflowX,overflowY,overflowLeft,overflowTop})=>{
     const el=document.querySelector('[data-testid="simulation-canvas"]');
     try{
       const ctx=el?.getContext('2d');if(!el||!ctx)return {available:false,reason:'canvas 2D context unavailable'};
@@ -104,18 +104,25 @@ async function canvasRaster(p,overflow){
       const ratioX=w/Math.max(1,el.getBoundingClientRect().width),ratioY=h/Math.max(1,el.getBoundingClientRect().height);
       const bandX=Math.min(w,Math.max(2,Math.ceil(overflowX*ratioX)+1));
       const bandY=Math.min(h,Math.max(2,Math.ceil(overflowY*ratioY)+1));
+      const bandLeft=Math.min(w,Math.max(2,Math.ceil(overflowLeft*ratioX)+1));
+      const bandTop=Math.min(h,Math.max(2,Math.ceil(overflowTop*ratioY)+1));
+      let leftBandInk=0,topBandInk=0;
       for(let y=0;y<h;y++)for(let x=0;x<w;x++){
         const i=(y*w+x)*4;if(!isInk(i))continue;
         inkPixels++;if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;
         if(x>=w-bandX)rightBandInk++;if(y>=h-bandY)bottomBandInk++;
+        if(x<bandLeft)leftBandInk++;if(y<bandTop)topBandInk++;
       }
       return {available:true,backing:{width:w,height:h},devicePixelRatio:devicePixelRatio,
         modalCornerBackgroundRGBA:bg,cornerFrequency:corner.get(bgKey),
-        inkBounds:{minX,minY,maxX,maxY},inkPixels,clippedCandidateBands:{rightBandPixels:bandX,bottomBandPixels:bandY,
-          rightBandInk,bottomBandInk},canvasCssRect:el.getBoundingClientRect().toJSON(),
+        inkBounds:{minX,minY,maxX,maxY},inkBoundsCss:{left:minX*el.getBoundingClientRect().width/w,
+          top:minY*el.getBoundingClientRect().height/h,right:(maxX+1)*el.getBoundingClientRect().width/w,
+          bottom:(maxY+1)*el.getBoundingClientRect().height/h},inkPixels,
+        clippedCandidateBands:{leftBandPixels:bandLeft,topBandPixels:bandTop,rightBandPixels:bandX,bottomBandPixels:bandY,
+          leftBandInk,topBandInk,rightBandInk,bottomBandInk},canvasCssRect:el.getBoundingClientRect().toJSON(),
         threshold:'Pixel differs by >18 in any RGBA channel from modal four-corner canvas background.'};
     }catch(e){return {available:false,reason:String(e)};}
-  },{overflowX:overflow.right,overflowY:overflow.bottom});
+  },{overflowX:overflow.right,overflowY:overflow.bottom,overflowLeft:overflow.left,overflowTop:overflow.top});
 }
 async function snapshotPhase(p,name,actionError=null){
   const phase={name,status:'MEASURED_NOT_ASSESSED',actionError:actionError?String(actionError):null,errors:[]};
@@ -167,10 +174,18 @@ function assessPhase(phase,kind){
     if(over>0){
       if(!phase.rasterInk?.available)failures.push('fractional-boundary pixel audit unavailable');
       else{
-        if(phase.rasterInk.clippedCandidateBands.rightBandInk>0)failures.push('visible non-background raster ink exists in right candidate-clipping band');
-        if(phase.rasterInk.clippedCandidateBands.bottomBandInk>0)failures.push('visible non-background raster ink exists in bottom candidate-clipping band');
+        const bands=phase.rasterInk.clippedCandidateBands;
+        if(bands.leftBandInk>0)failures.push('visible non-background raster ink exists in left candidate-clipping band');
+        if(bands.topBandInk>0)failures.push('visible non-background raster ink exists in top candidate-clipping band');
+        if(bands.rightBandInk>0)failures.push('visible non-background raster ink exists in right candidate-clipping band');
+        if(bands.bottomBandInk>0)failures.push('visible non-background raster ink exists in bottom candidate-clipping band');
       }
     }
+    const dpr=phase.sample.viewport.dpr;
+    if(phase.screenshot?.pngPixels&&(
+      phase.screenshot.pngPixels.width!==Math.round(phase.sample.viewport.width*dpr)||
+      phase.screenshot.pngPixels.height!==Math.round(phase.sample.viewport.height*dpr)))
+      failures.push('persisted screenshot pixel dimensions do not equal measured viewport×DPR');
     if(kind==='fullscreen'){
       if(!phase.title?.visible)failures.push('fullscreen presentation title is not visible');
       if(!phase.titleInsideViewport)failures.push('presentation title is outside the app viewport');
