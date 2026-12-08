@@ -408,6 +408,13 @@ function validateSeries(row, p, samples, final) {
     }
   }
   for (let i = 1; i < samples.length; i++) gaps.push(samples[i].t - samples[i - 1].t);
+  const earlyWindowSeconds = Math.min(0.20, final.t);
+  const earlyGaps = [];
+  for (let i = 1; i < samples.length; i++) {
+    if (samples[i].t <= earlyWindowSeconds + 1e-9) earlyGaps.push(samples[i].t - samples[i - 1].t);
+  }
+  const maxEarlySampleGapSeconds = earlyGaps.length ? Math.max(...earlyGaps) : null;
+  const maxSampleGapSeconds = gaps.length ? Math.max(...gaps) : null;
   const quadrature = integrateSamples(samples, p.resistorR + p.rodResistance1,
     p.load === 'battery' ? p.batteryEmf : 0);
   const endOracle = p.load === 'capacitor'
@@ -492,6 +499,7 @@ function validateSeries(row, p, samples, final) {
     parameters:p,
     sampleCount:samples.length,
     sampleTimesSeconds:samples.map(s=>s.t),
+    samplingCadence:{ source:'actual rendered canvas dataset snapshots', earlyWindowSeconds, maxEarlySampleGapSeconds, maxSampleGapSeconds, maximumAllowedGapSeconds:1/30+1e-6 },
     actualSampleTrace:row.nativeFrameSampling?.samples || row.actualSamples,
     maxSampleGapSeconds:gaps.length?Math.max(...gaps):null,
     checkedSampleReadbacks:checkedSamples,
@@ -515,6 +523,16 @@ function validateSeries(row, p, samples, final) {
   };
 
   const maxCurrentDetail=maxExpectedCurrent===null?null:{errorA:maxCurrentErr,toleranceA:currentTolerance};
+  failGate('actual rendered samples resolve the initial transient at at least 30 frames/s',
+    Number.isFinite(maxEarlySampleGapSeconds) && maxEarlySampleGapSeconds <= 1/30 + 1e-6,
+    {maxEarlySampleGapSecondsAtMost:1/30+1e-6,earlyWindowSeconds},
+    {maxEarlySampleGapSeconds,earlyWindowSeconds,sampleTimesSeconds:samples.filter(s=>s.t<=earlyWindowSeconds+1e-9).map(s=>s.t)},
+    row.preset+' actual rendered states must sample the rapidly changing initial transient at native-frame cadence');
+  failGate('actual rendered transient samples contain no gap beyond one 30 Hz frame',
+    Number.isFinite(maxSampleGapSeconds) && maxSampleGapSeconds <= 1/30 + 1e-6,
+    {maxSampleGapSecondsAtMost:1/30+1e-6},
+    {maxSampleGapSeconds,sampleCount:samples.length},
+    row.preset+' actual render samples must not skip more than one 30 Hz frame');
   failGate('rendered current vs independent transient',
     samples.length>=12&&maxCurrentErr<=currentTolerance,
     {sampleCountAtLeast:12,absoluteErrorAtMostA:currentTolerance},
