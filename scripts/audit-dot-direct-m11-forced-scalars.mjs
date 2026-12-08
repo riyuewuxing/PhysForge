@@ -147,6 +147,7 @@ async function openScalarGroup(page, offline, report, key) {
       rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
       visibleStyle: { display: style.display, visibility: style.visibility, pointerEvents: style.pointerEvents },
       centerHit: hit ? { tag: hit.tagName, testId: hit.getAttribute('data-testid') } : null,
+      centerHitInTrigger: Boolean(hit && element.contains(hit)),
       canvasRect: cr ? { x: cr.x, y: cr.y, width: cr.width, height: cr.height } : null,
       canvasViewport: (() => { try { return JSON.parse(canvas?.dataset.pendulumFraming || 'null'); } catch { return null; } })()
     };
@@ -157,9 +158,8 @@ async function openScalarGroup(page, offline, report, key) {
   const evidence = candidates.find(candidate => candidate.index === 0);
   assert.ok(evidence && evidence.rect.width > 0 && evidence.rect.height > 0,
     key + ' scalar trigger has no measurable hit rectangle');
-  assert.ok(evidence.centerHit && (evidence.centerHit.testId === 'direct-scalar-pendulum-dynamic-inputs' ||
-    evidence.centerHit.tag === 'BUTTON'), key + ' scalar trigger center is occluded or not a real button hit: ' +
-    JSON.stringify(evidence.centerHit));
+  assert.equal(evidence.centerHitInTrigger, true, key + ' scalar trigger center is occluded or misses its actual button: ' +
+    JSON.stringify(evidence));
   report.trigger = evidence;
   if (await trigger.getAttribute('aria-expanded') !== 'true') await trigger.click();
   for (const scalar of ['gravityG', 'massM', 'dampingGamma', 'driveAccelAmp', 'driveOmega']) {
@@ -332,7 +332,7 @@ async function main() {
       { runs: [48041942376], scope: 'alternate-stock layer/POE/control view checks' },
       { runs: [48044117501, 48048411519, 48050715141], scope: 'hidden-layer, no-move cancellation, and forced-resonance native touch' },
       { runs: [48058842119, 48061028197], scope: 'four file and four remaining web native pose/capture/locus; no replay' },
-      { runs: [48040892880], scope: 'alternate-stock view matrix and SHA-verified originals' }
+      { runs: [48041942376], scope: 'alternate-stock view matrix and SHA-verified originals' }
     ],
     notRun: [
       'No bob geometry edits, motion, playback, reset, camera gesture, touch, layer toggle, view matrix, or strict A–G replay.',
