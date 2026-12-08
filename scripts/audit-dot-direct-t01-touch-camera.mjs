@@ -1,451 +1,442 @@
 #!/usr/bin/env node
 /**
- * One-stock T01 native touch/camera and apparatus-layer gate.
+ * T01 Web-only native camera/direct-touch/layer qualification.
  *
- * Uses only the authored cylinder-pin-detach teaching preset. It reuses all
- * prior T01 thermo/cylinder physics evidence and does not repeat its physical
- * oracle. This script adds one actual Web two-finger camera transform followed
- * by a native touch drag on the transformed pin-volume handle, then a layer-off
- * native touch no-op. The disconnected SingleFile host is checked for the same
- * direct touch and layer gate; its source contract excludes thermoSlice from
- * nativeCameraGestures, so unchanged camera state is reported as unsupported
- * only when trusted touch events were actually observed on its Canvas.
+ * Scope is intentionally Web-only. R221 already produced and verified the
+ * standalone file-origin half; this run references that exact evidence rather
+ * than regenerating the export or repeating its native-touch/layer checks.
+ * The remaining Web test uses only the authored cylinder-pin-detach preset:
+ * find two blank points by actual elementFromPoint checks before dispatch,
+ * establish ordered trusted touch contacts/capture, pinch-transform the camera,
+ * then touch-drag the actual transformed pin-volume handle and test an
+ * apparatus-hidden no-op at its former painted location.
  *
- * After an approved public build and same-build standalone export:
- *   node scripts/audit-dot-direct-t01-touch-camera.mjs --offline-html=/abs/path/T01.html
- *   [--web-origin=http://127.0.0.1:4173] [--out=artifacts/direct-t01-touch-camera]
+ * No model physics matrix, build, Actions, local device or real apparatus use.
+ * The model is a conceptual ideal-gas classroom simulation only.
  *
- * This runner does not build, invoke Actions, access a local device, or make
- * real-material/laboratory recommendations.
+ * After an approved public build:
+ *   node scripts/audit-dot-direct-t01-touch-camera.mjs
+ *   [--web-origin=http://127.0.0.1:4173] [--out=artifacts/direct-t01-touch-camera-web]
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
-const MODEL = 'thermo-piston-gas-laws';
-const PRESET = 'cylinder-pin-detach';
-const BASE = '69201dfa05308a19e6ce1ea31949ddd95a213d96';
-const CANVAS = { web: 'simulation-canvas', file: 'sf-canvas' };
-const AUTHORED_KEYS = ['mode','molesN','initialTempK','targetTempK','heatingRateKPerS',
-  'pistonAreaCm2','pistonMassKg','pinVolumeL','tubeTiltDeg','mercuryCm','tubeLengthCm',
-  'tankVolumeL','pumpDeltaVL','pumpStrokesK','pumpDirection'];
-const DEFAULT = {
-  mode:'stop-pin-cylinder', molesN:0.25, initialTempK:260, targetTempK:420,
-  heatingRateKPerS:60, pistonAreaCm2:50, pistonMassKg:10, pinVolumeL:5,
-  tubeTiltDeg:0, mercuryCm:20, tubeLengthCm:75, tankVolumeL:10,
-  pumpDeltaVL:2, pumpStrokesK:3, pumpDirection:'extract'
-};
-const R = 8.31446261815324, P_ATM = 101325, G = 9.8;
-const args = Object.fromEntries(process.argv.slice(2).filter(x => x.startsWith('--')).map(x => {
-  const key = x.slice(2).split('=', 1)[0];
-  return [key, x.includes('=') ? x.slice(x.indexOf('=') + 1) : 'true'];
+const MODEL='thermo-piston-gas-laws', PRESET='cylinder-pin-detach';
+const SOURCE_BASE='69201dfa05308a19e6ce1ea31949ddd95a213d96';
+const CANVAS_ID='simulation-canvas';
+const R=8.31446261815324, P_ATM=101325, G=9.8;
+const DEFAULT={mode:'stop-pin-cylinder',molesN:.25,initialTempK:260,targetTempK:420,heatingRateKPerS:60,
+  pistonAreaCm2:50,pistonMassKg:10,pinVolumeL:5,tubeTiltDeg:0,mercuryCm:20,tubeLengthCm:75,
+  tankVolumeL:10,pumpDeltaVL:2,pumpStrokesK:3,pumpDirection:'extract'};
+const PARAM_KEYS=Object.keys(DEFAULT);
+const FILE_EVIDENCE={runId:48075025298,artifactId:16173662446,status:'PASS_SCOPED',
+  verified:'Standalone file-origin pin-volume native touch 5.0→5.5 and apparatus-hidden touch no-op; two-contact camera path NOT_SUPPORTED.',
+  reusePolicy:'Reference only. Do not regenerate the standalone HTML or rerun any file-origin action in this Web-only follow-up.'};
+const args=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{
+  const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];
 }));
-if (args.help === 'true') {
-  console.log('Required: --offline-html=/abs/path/T01.html. Optional: --web-origin=http://127.0.0.1:4173 --out=artifacts/direct-t01-touch-camera');
-  process.exit(0);
-}
-if (!args['offline-html']) throw new Error('Required --offline-html is missing; file-origin behavior cannot be inferred.');
-const offlineHtml = path.resolve(args['offline-html']);
-if (!fs.existsSync(offlineHtml) || !fs.statSync(offlineHtml).isFile()) throw new Error('Standalone HTML not found: ' + offlineHtml);
-const OUT = path.resolve(args.out || 'artifacts/direct-t01-touch-camera');
-fs.mkdirSync(OUT, { recursive: true });
-
-const report = {
-  mission:'T01 single-stock native touch / camera transform / hidden apparatus no-op',
-  sourceBase:BASE, model:MODEL, preset:PRESET,
-  reuse:'Prior cylinder-pin-detach physics and T01 stock evidence are reused; this runner does not repeat an independent thermodynamic qualification.',
-  cameraContract:{
-    web:'Generic SimulationStage native two-touch pinch updates the stage camera.',
-    standalone:'SingleFileApp nativeCameraGestures excludes thermoSlice. Runtime reports unsupported only if trusted touch pointer events reach sf-canvas while the viewport remains unchanged.'
-  },
-  input:{
-    offlineHtml:{path:offlineHtml,sha256:hashFile(offlineHtml),bytes:fs.statSync(offlineHtml).size},
-    webOrigin:args['web-origin']||'local apps/web/dist static server',
-    expectedBuildSha:process.env.PHYSFORGE_BUILD_SHA||null,
-    runnerHead:gitHead()
-  },
-  geometryOracle:{
-    handle:'pin-volume',requiredLayer:'apparatus',baselineL:5,targetL:5.5,
-    bottomWorldY:-0.96,maxVolumeL:'max(10, n R max(T0,Ttarget) 1000 / (P_ATM + m g / A)) × 1.08',
-    scaleWorldYPerL:'1.74 / maxVolumeL',
-    note:'Only the authored stock pin-volume input is changed; no history/derived path is dragged.'
-  },
-  hosts:{}, artifacts:[], completedAt:null
-};
-
-let browser = null, site = null, failures = [];
-function hashFile(file){return createHash('sha256').update(fs.readFileSync(file)).digest('hex');}
+if(args.help==='true'){console.log('Web-only. Optional: --web-origin=http://127.0.0.1:4173 --out=artifacts/direct-t01-touch-camera-web');process.exit(0);}
+const OUT=path.resolve(args.out||'artifacts/direct-t01-touch-camera-web');fs.mkdirSync(OUT,{recursive:true});
+const report={mission:'T01 Web-only native camera/direct-touch/hidden-apparatus gate',sourceBase:SOURCE_BASE,
+  model:MODEL,preset:PRESET,hostScope:['Web only'],fileEvidenceReused:FILE_EVIDENCE,
+  priorEvidenceReused:'R221 file-origin evidence is reused; no other T01 physics or stock row is replayed.',
+  geometryOracle:{handle:'pin-volume',requiredLayer:'apparatus',baselineL:5,targetL:5.5,bottomWorldY:-.96,
+    maxVolumeL:'max(10, n R max(T0,Ttarget) 1000 / (P_ATM + m g / A)) × 1.08',
+    scaleWorldYPerL:'1.74 / maxVolumeL'},
+  input:{expectedBuildSha:process.env.PHYSFORGE_BUILD_SHA||null,runnerHead:null,webOrigin:null},
+  web:{status:'PENDING',camera:{status:'PENDING'},directTouch:{status:'PENDING'},hiddenLayerNoOp:{status:'PENDING'},errors:null},
+  artifacts:[],completedAt:null};
+let browser=null,site=null,failed=[];
+function hashFile(f){return createHash('sha256').update(fs.readFileSync(f)).digest('hex');}
 function gitHead(){try{return execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();}catch{return null;}}
 function must(ok,label,actual){if(!ok)throw new Error(label+(actual===undefined?'':': '+JSON.stringify(actual)));}
-function close(a,b,tol,label){must(Number.isFinite(a)&&Math.abs(a-b)<=tol,label,{actual:a,expected:b,tolerance:tol});}
-function canvas(page,offline){return page.getByTestId(offline?CANVAS.file:CANVAS.web);}
-async function readJsonAttr(c,name){const raw=await c.getAttribute('data-'+name);must(raw,'Canvas missing data-'+name);return JSON.parse(raw);}
-async function state(page,offline){return readJsonAttr(canvas(page,offline),'thermo-rendered');}
-async function targets(page,offline){return readJsonAttr(canvas(page,offline),'thermo-direct-targets');}
-async function viewport(page,offline){return readJsonAttr(canvas(page,offline),'thermo-direct-viewport');}
+function close(actual,expected,tol,label){must(Number.isFinite(actual)&&Math.abs(actual-expected)<=tol,label,{actual,expected,tolerance:tol});}
+const canvas=page=>page.getByTestId(CANVAS_ID);
+async function data(page,name){const raw=await canvas(page).getAttribute('data-'+name);must(raw,'Web canvas missing data-'+name);return JSON.parse(raw);}
+async function thermo(page){return data(page,'thermo-rendered');}
+async function targets(page){return data(page,'thermo-direct-targets');}
+async function view(page){return data(page,'thermo-direct-viewport');}
 function physical(s){return {mode:s.mode,pinVolumeL:s.pinVolumeL,molesN:s.molesN,initialTempK:s.initialTempK,targetTempK:s.targetTempK,
-  volumeL:s.volumeL,pressureKPa:s.pressureKPa,temperatureK:s.temperatureK,outerTime:s.outerTime,
-  pvHistory:s.pvHistory,events:s.events};}
-function viewPoint(v,world){
-  const ppm=Math.max(1,Math.min(v.width,v.height))*0.24*v.scale;
-  return {x:v.width*0.45+v.offsetX+world.x*ppm,y:v.height*0.5+v.offsetY-world.y*ppm};
+  volumeL:s.volumeL,pressureKPa:s.pressureKPa,temperatureK:s.temperatureK,outerTime:s.outerTime,pvHistory:s.pvHistory,events:s.events};}
+function worldToScreen(v,world){
+  const ppm=Math.max(1,Math.min(v.width,v.height))*.24*v.scale;
+  return{x:v.width*.45+v.offsetX+world.x*ppm,y:v.height*.5+v.offsetY-world.y*ppm};
 }
 async function pagePoint(c,local,v){
-  const rect=await c.evaluate(e=>e.getBoundingClientRect().toJSON());
-  return {x:rect.left+local.x*rect.width/v.width,y:rect.top+local.y*rect.height/v.height};
+  const r=await c.evaluate(e=>e.getBoundingClientRect().toJSON());
+  return{x:r.left+local.x*r.width/v.width,y:r.top+local.y*r.height/v.height};
 }
-async function assertCanvasHit(page,cid,point,label){
-  const hit=await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.getAttribute('data-testid')||null,point);
-  must(hit===cid,label+' must hit the real Canvas, not a panel/overlay',{point,hit,expected:cid});
+async function canvasHitTests(page,points){
+  return page.evaluate(({id,points})=>{
+    const c=document.querySelector('[data-testid="'+id+'"]'),r=c?.getBoundingClientRect();
+    return points.map(p=>{
+      const t=document.elementFromPoint(p.x,p.y);
+      return{id:p.id??null,label:p.label??null,x:p.x,y:p.y,targetCanvas:t===c,insideCanvasRect:!!r&&p.x>=r.left&&p.x<=r.right&&p.y>=r.top&&p.y<=r.bottom,
+        targetTag:t?.tagName||null,targetTestId:t?.getAttribute?.('data-testid')||null,
+        targetClass:typeof t?.className==='string'?t.className:null,
+        canvasRect:r?{x:r.x,y:r.y,width:r.width,height:r.height}:null};
+    });
+  },{id:CANVAS_ID,points});
 }
-async function waitRendered(page,offline,predicate,label){
-  const cid=offline?CANVAS.file:CANVAS.web;
-  await page.waitForFunction(({cid,keys,target})=>{
-    const el=document.querySelector('[data-testid="'+cid+'"]');
-    if(!el?.dataset.thermoRendered)return false;
-    try{
-      const s=JSON.parse(el.dataset.thermoRendered);
-      return keys.every(k=>s[k]===target[k]);
-    }catch{return false;}
-  },{cid,keys:Object.keys(predicate),target:predicate},{timeout:15000});
-  const s=await state(page,offline);
-  for(const [k,v] of Object.entries(predicate))must(s[k]===v,label+' parameter/readback mismatch '+k,{actual:s[k],expected:v});
-  return s;
+async function assertCanvasHit(page,point,label){
+  const hit=(await canvasHitTests(page,[{label,...point}]))[0];
+  must(hit.targetCanvas&&hit.insideCanvasRect,label+' must target the actual Web canvas',{hit});
+  return hit;
+}
+function setTouchTrace(page){
+  return page.evaluate(id=>{
+    const types=['pointerdown','pointermove','gotpointercapture','lostpointercapture','pointerup','pointercancel'];
+    if(window.__pfTouchListener)for(const t of types)document.removeEventListener(t,window.__pfTouchListener,true);
+    window.__pfTouchCanvasId=id;window.__pfTouchTrace=[];
+    window.__pfTouchListener=e=>{
+      if(e.pointerType!=='touch')return;
+      const c=document.querySelector('[data-testid="'+window.__pfTouchCanvasId+'"]');
+      window.__pfTouchTrace.push({type:e.type,trusted:e.isTrusted,pointerType:e.pointerType,pointerId:e.pointerId,
+        x:e.clientX,y:e.clientY,targetCanvas:e.target===c,targetTestId:e.target?.getAttribute?.('data-testid')||null,
+        captured:!!c?.hasPointerCapture?.(e.pointerId),time:performance.now()});
+    };
+    for(const t of types)document.addEventListener(t,window.__pfTouchListener,true);
+  },CANVAS_ID);
+}
+async function trace(page){return page.evaluate(()=>window.__pfTouchTrace||[]);}
+async function clearTrace(page){await page.evaluate(()=>{window.__pfTouchTrace=[];});}
+function inHandleKeepout(p,handles,radius=44){
+  return handles.some(h=>h.screen&&Math.hypot(p.x-h.screen.x,p.y-h.screen.y)<radius);
+}
+function pinchPath(a,b,ratio=1.3,steps=8){
+  const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2,dx=(b.x-a.x)/2,dy=(b.y-a.y)/2,rows=[];
+  for(let i=0;i<=steps;i++){
+    const f=1+(ratio-1)*i/steps;
+    rows.push([{x:cx-dx*f,y:cy-dy*f},{x:cx+dx*f,y:cy+dy*f}]);
+  }
+  return rows;
+}
+async function freePinchPair(page,v,rect,handles){
+  const rejected=[];
+  for(const fy of [.12,.18,.24,.32,.50,.68,.76,.82,.88]){
+    for(const fx of [.12,.18,.24,.32,.50,.68,.76,.82,.88]){
+      for(const [dx,dy] of [[48,0],[42,12],[42,-12],[0,48],[0,56]]){
+        const a={x:fx*v.width-dx/2,y:fy*v.height-dy/2},b={x:fx*v.width+dx/2,y:fy*v.height+dy/2};
+        if(a.x<12||b.x>v.width-12||a.y<12||b.y>v.height-12)continue;
+        const path=pinchPath(a,b,1.3,8);
+        if(path.flat().some(p=>inHandleKeepout(p,handles)))continue;
+        const toPage=p=>({x:rect.x+p.x*rect.width/v.width,y:rect.y+p.y*rect.height/v.height});
+        const pagePath=path.flat().map((p,i)=>({...toPage(p),id:'step-'+i}));
+        const hits=await canvasHitTests(page,pagePath);
+        if(hits.every(h=>h.targetCanvas&&h.insideCanvasRect))
+          return{a:{...toPage(a),id:41},b:{...toPage(b),id:42},localA:a,localB:b,
+            path:pinchPath(toPage(a),toPage(b),1.3,8),hits,rejectedCandidates:rejected.slice(0,12)};
+        if(rejected.length<12)rejected.push({points:pagePath,hits});
+      }
+    }
+  }
+  throw new Error('No safe two-contact path remained after actual elementFromPoint/Canvas-bounds filtering: '+JSON.stringify(rejected));
+}
+async function touchDispatch(cdp,type,points=[]){
+  await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(p=>({x:Math.round(p.x),y:Math.round(p.y),id:p.id,
+    radiusX:2,radiusY:2,rotationAngle:0,force:.8})),modifiers:0});
+}
+async function waitForCanvasDowns(page,count,timeout=4000){
+  try{await page.waitForFunction(count=>{
+    const e=window.__pfTouchTrace||[],d=e.filter(x=>x.type==='pointerdown'&&x.trusted&&x.pointerType==='touch'&&x.targetCanvas);
+    return new Set(d.map(x=>x.pointerId)).size>=count;
+  },count,{timeout});}
+  catch(e){throw new Error('Trusted Web canvas touch pointerdown count '+count+' absent: '+String(e)+' trace='+JSON.stringify(await trace(page)));}
+}
+async function captureState(page,ids){
+  return page.evaluate(({id,ids})=>{
+    const c=document.querySelector('[data-testid="'+id+'"]'),e=window.__pfTouchTrace||[];
+    return ids.map(pointerId=>({pointerId,hasPointerCapture:!!c?.hasPointerCapture?.(pointerId),
+      gotPointerCapture:e.some(q=>q.type==='gotpointercapture'&&q.trusted&&q.pointerType==='touch'&&q.targetCanvas&&q.pointerId===pointerId&&q.captured)}));
+  },{id:CANVAS_ID,ids});
+}
+async function waitCapture(page,ids,timeout=2000){
+  await page.waitForFunction(({id,ids})=>{
+    const c=document.querySelector('[data-testid="'+id+'"]'),e=window.__pfTouchTrace||[];
+    return ids.every(id=>!!c?.hasPointerCapture?.(id)&&e.some(q=>q.type==='gotpointercapture'&&q.trusted&&q.pointerType==='touch'&&q.targetCanvas&&q.pointerId===id&&q.captured));
+  },{id:CANVAS_ID,ids},{timeout});
+}
+async function nativePinch(context,page,pair){
+  const touchEnv=await page.evaluate(()=>({
+    maxTouchPoints:navigator.maxTouchPoints,hasTouchEvent:'ontouchstart'in window,
+    pointerCoarse:matchMedia('(pointer: coarse)').matches
+  }));
+  must(touchEnv.maxTouchPoints>=2,'Web Chromium touch emulation does not expose two points',touchEnv);
+  await clearTrace(page);
+  const cdp=await context.newCDPSession(page);let active=false,first={...pair.a},second={...pair.b},nudge1=null,nudge2=null;
+  try{
+    await touchDispatch(cdp,'touchStart',[first]);active=true;
+    await waitForCanvasDowns(page,1);
+    let downs=(await trace(page)).filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas);
+    must(downs.length>=1,'First trusted contact did not hit actual Web canvas',{downs,hits:pair.hits,trace:await trace(page)});
+    const id1=downs.at(-1).pointerId;
+    let cap=await captureState(page,[id1]);
+    if(!cap[0]?.hasPointerCapture||!cap[0]?.gotPointerCapture){
+      nudge1={...first,x:first.x+1,y:first.y+1};
+      const hit=(await canvasHitTests(page,[{label:'first-capture-nudge',...nudge1}]))[0];
+      must(hit.targetCanvas&&hit.insideCanvasRect,'One-pixel capture nudge left actual canvas',{hit});
+      await touchDispatch(cdp,'touchMove',[nudge1]);first=nudge1;
+      await page.waitForTimeout(60);cap=await captureState(page,[id1]);
+    }
+    must(cap[0]?.hasPointerCapture&&cap[0]?.gotPointerCapture,'First ordered touch lacks observed Canvas pointer capture',{cap,trace:await trace(page),hits:pair.hits,nudge1});
+    const secondHit=(await canvasHitTests(page,[{label:'second-contact',...second}]))[0];
+    must(secondHit.targetCanvas&&secondHit.insideCanvasRect,'Second prefiltered contact no longer targets Canvas',{secondHit});
+    await touchDispatch(cdp,'touchStart',[first,second]);
+    await waitForCanvasDowns(page,2);
+    downs=(await trace(page)).filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas);
+    const ids=[...new Set(downs.map(e=>e.pointerId))].slice(0,2);
+    must(downs.length>=2&&ids.length===2,'Two ordered trusted contact downs did not both land on Web canvas',{downs,hits:pair.hits});
+    cap=await captureState(page,ids);
+    if(!cap.every(e=>e.hasPointerCapture&&e.gotPointerCapture)){
+      nudge2={first:{...first,x:first.x+1,y:first.y+1},second:{...second,x:second.x+1,y:second.y+1}};
+      const hits=await canvasHitTests(page,[{label:'first-capture-nudge',...nudge2.first},{label:'second-capture-nudge',...nudge2.second}]);
+      must(hits.every(h=>h.targetCanvas&&h.insideCanvasRect),'Capture nudge left actual canvas',{hits});
+      await touchDispatch(cdp,'touchMove',[nudge2.first,nudge2.second]);
+      first=nudge2.first;second=nudge2.second;
+      await page.waitForTimeout(60);cap=await captureState(page,ids);
+    }
+    must(cap.length===2&&cap.every(e=>e.hasPointerCapture&&e.gotPointerCapture),
+      'Both trusted contacts lack actual pointer capture before pinch',{cap,trace:await trace(page),hits:pair.hits});
+    const cameraBefore=await view(page),physicsBefore=physical(await thermo(page));
+    const pPath=pinchPath(first,second,1.3,8);
+    for(let i=1;i<pPath.length;i++){
+      const points=pPath[i];
+      const hits=await canvasHitTests(page,points.map((p,j)=>({label:'pinch-'+i+'-'+j,...p})));
+      must(hits.every(h=>h.targetCanvas&&h.insideCanvasRect),'Pinch motion left the DOM-verified canvas',{hits});
+      await touchDispatch(cdp,'touchMove',[{...points[0],id:first.id},{...points[1],id:second.id}]);
+      await page.waitForTimeout(25);
+    }
+    await touchDispatch(cdp,'touchEnd',[]);active=false;await page.waitForTimeout(200);
+    const cameraAfter=await view(page),physicsAfter=physical(await thermo(page)),events=await trace(page);
+    const downsFinal=events.filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch');
+    const captures=events.filter(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'&&e.captured);
+    const ups=events.filter(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch');
+    must(downsFinal.length>=2&&new Set(downsFinal.map(e=>e.pointerId)).size>=2&&downsFinal.every(e=>e.targetCanvas),
+      'Two distinct trusted touch downs on the actual Web canvas were not observed',{downsFinal,events});
+    must(captures.length>=2&&new Set(captures.map(e=>e.pointerId)).size>=2&&captures.every(e=>e.targetCanvas),
+      'Both trusted Web touch contacts were not independently captured',{captures,events});
+    must(ups.length>=2&&new Set(ups.map(e=>e.pointerId)).size>=2&&ups.every(e=>e.targetCanvas),
+      'Both trusted Web touch contacts were not independently released',{ups,events});
+    must(Math.abs(cameraAfter.scale-cameraBefore.scale)>.03,'Two-contact Web pinch did not produce a measurable scale change',{cameraBefore,cameraAfter});
+    must(JSON.stringify(physicsBefore)===JSON.stringify(physicsAfter),'Native camera pinch changed T01 thermodynamic state',{physicsBefore,physicsAfter});
+    return{status:'PASS',touchEnvironment:touchEnv,selectedPair:{a:pair.a,b:pair.b,domHits:pair.hits,rejectedCandidates:pair.rejectedCandidates},
+      startup:{firstPointerDown:downsFinal[0],orderedDistinctPointerIds:[...new Set(downsFinal.map(e=>e.pointerId))].slice(0,2),nudge1,nudge2},
+      pointerLifecycle:{downs:downsFinal,captures,ups},cameraBefore,cameraAfter,scaleDelta:cameraAfter.scale-cameraBefore.scale,
+      physicsInvariant:true,events};
+  }finally{
+    if(active)await touchDispatch(cdp,'touchCancel',[]).catch(()=>{});
+    await cdp.detach();
+  }
+}
+function targetPinWorld(startState,handle,targetL){
+  const areaM2=startState.pistonAreaCm2*1e-4;
+  const peq=P_ATM+startState.pistonMassKg*G/areaM2;
+  const vmax=Math.max(10,startState.molesN*R*Math.max(startState.initialTempK,startState.targetTempK)*1000/peq)*1.08;
+  const dyPerL=1.74/vmax;
+  const expectedStart=-.96+startState.pinVolumeL*dyPerL;
+  close(handle.world.y,expectedStart,1e-9,'R214 runtime pin world position differs from authored cylinder geometry');
+  return{world:{x:handle.world.x,y:-.96+targetL*dyPerL},dyPerL,maxVolumeL:vmax,expectedStartY:expectedStart};
+}
+async function nativeDirectTouch(context,page,start,end){
+  const hits=await canvasHitTests(page,[{label:'handle-start',...start},{label:'handle-end',...end}]);
+  must(hits.every(h=>h.targetCanvas&&h.insideCanvasRect),'Native pin touch endpoint misses canvas',{hits});
+  await clearTrace(page);
+  const cdp=await context.newCDPSession(page);let active=false,point={...start},nudge=null;
+  try{
+    await touchDispatch(cdp,'touchStart',[{...point,id:51}]);active=true;
+    await waitForCanvasDowns(page,1);
+    let events=await trace(page),down=events.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch'&&e.targetCanvas);
+    must(down,'Actual direct pin touch did not begin on Web canvas',{events,hits});
+    let cap=await captureState(page,[down.pointerId]);
+    const length=Math.hypot(end.x-start.x,end.y-start.y);
+    const ux=length?((end.x-start.x)/length):0,uy=length?((end.y-start.y)/length):0;
+    if(!cap[0]?.hasPointerCapture||!cap[0]?.gotPointerCapture){
+      nudge={x:start.x+ux,y:start.y+uy,id:51};
+      const h=(await canvasHitTests(page,[{label:'pin-handle-capture-nudge',...nudge}]))[0];
+      must(h.targetCanvas&&h.insideCanvasRect,'Direct-touch capture nudge left canvas',{h});
+      await touchDispatch(cdp,'touchMove',[nudge]);point=nudge;await page.waitForTimeout(60);
+      cap=await captureState(page,[down.pointerId]);
+    }
+    must(cap[0]?.hasPointerCapture&&cap[0]?.gotPointerCapture,'Direct pin touch did not capture the trusted pointer',{cap,events:await trace(page)});
+    const steps=6;
+    for(let i=1;i<=steps;i++){
+      const q=i/steps,p={id:51,x:start.x+(end.x-start.x)*q,y:start.y+(end.y-start.y)*q};
+      const h=(await canvasHitTests(page,[{label:'pin-drag-'+i,...p}]))[0];
+      must(h.targetCanvas&&h.insideCanvasRect,'Direct pin touch left actual canvas',{h});
+      await touchDispatch(cdp,'touchMove',[p]);await page.waitForTimeout(35);
+    }
+    await touchDispatch(cdp,'touchEnd',[]);active=false;await page.waitForTimeout(120);
+    events=await trace(page);
+    const up=events.find(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId);
+    const captured=events.find(e=>e.type==='gotpointercapture'&&e.trusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&e.captured);
+    must(down.targetCanvas&&captured?.targetCanvas&&up?.targetCanvas,'Direct touch lifecycle did not stay on actual canvas',{down,captured,up,events});
+    return{pointerDown:down,capturedPointer:captured,pointerUp:up,nudge,from:start,to:end,hits,events};
+  }finally{
+    if(active)await touchDispatch(cdp,'touchCancel',[]).catch(()=>{});
+    await cdp.detach();
+  }
+}
+async function nativeHiddenTap(context,page,point){
+  const hit=(await canvasHitTests(page,[{label:'hidden-former-handle',...point}]))[0];
+  must(hit.targetCanvas&&hit.insideCanvasRect,'Hidden handle coordinate no longer maps to the canvas',{hit});
+  await clearTrace(page);
+  const cdp=await context.newCDPSession(page);let active=false;
+  try{
+    await touchDispatch(cdp,'touchStart',[{...point,id:61}]);active=true;await page.waitForTimeout(40);
+    await touchDispatch(cdp,'touchEnd',[]);active=false;await page.waitForTimeout(120);
+    const events=await trace(page),down=events.find(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch');
+    must(down&&down.targetCanvas,'Hidden-layer negative control did not deliver a trusted touch to the canvas',{hit,events});
+    return{pointerDown:down,hit,events};
+  }finally{if(active)await touchDispatch(cdp,'touchCancel',[]).catch(()=>{});await cdp.detach();}
 }
 async function canvasBackingHash(c){
   const data=await c.evaluate(el=>el.toDataURL('image/png'));
   return createHash('sha256').update(Buffer.from(data.slice(data.indexOf(',')+1),'base64')).digest('hex');
 }
-async function saveEvidence(page,c,host,label){
-  const shot=path.join(OUT,host+'-'+label+'.png');
-  const bytes=await page.screenshot({path:shot,fullPage:true});
-  const png={host,label,path:shot,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length};
-  report.artifacts.push(png);
-  png.canvasBackingSha256=await canvasBackingHash(c);
-  return png;
+async function screenshot(page,c,label){
+  const file=path.join(OUT,label+'.png'),bytes=await page.screenshot({path:file,fullPage:true});
+  const entry={label,path:file,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,
+    canvasBackingSha256:await canvasBackingHash(c)};
+  report.artifacts.push(entry);return entry;
 }
-async function installTrace(page){
-  await page.addInitScript(()=>{
-    Object.defineProperty(window,'__pfDirectTouchTrace',{value:[],writable:true,configurable:true});
-    for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
-      document.addEventListener(type,e=>{
-        if(e.pointerType==='touch')window.__pfDirectTouchTrace.push({
-          type,pointerId:e.pointerId,pointerType:e.pointerType,isTrusted:e.isTrusted,
-          target:e.target?.getAttribute?.('data-testid')||null,x:e.clientX,y:e.clientY,time:performance.now()
-        });
-      },true);
-    }
-  });
-}
-async function readTrace(page){return page.evaluate(()=>window.__pfDirectTouchTrace||[]);}
-function touchPoint(p,id){return {x:p.x,y:p.y,id,radiusX:4,radiusY:4,force:1};}
-async function nativePinch(context,page,canvasBox,ratio,label){
-  const start=[{x:canvasBox.x+canvasBox.width*0.78,y:canvasBox.y+canvasBox.height*0.84},
-    {x:canvasBox.x+canvasBox.width*0.92,y:canvasBox.y+canvasBox.height*0.84}];
-  await assertCanvasHit(page,canvasBox.testid,{x:start[0].x,y:start[0].y},label+' first contact');
-  await assertCanvasHit(page,canvasBox.testid,{x:start[1].x,y:start[1].y},label+' second contact');
-  const center={x:(start[0].x+start[1].x)/2,y:(start[0].y+start[1].y)/2};
-  const end=start.map(p=>({x:center.x+(p.x-center.x)*ratio,y:center.y+(p.y-center.y)*ratio}));
-  const traceBefore=(await readTrace(page)).length, session=await context.newCDPSession(page);
-  let active=false;
-  try{
-    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[touchPoint(start[0],11),touchPoint(start[1],12)]});active=true;
-    await page.waitForTimeout(50);
-    for(let step=1;step<=5;step++){
-      const q=step/5;
-      await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[
-        touchPoint({x:start[0].x+(end[0].x-start[0].x)*q,y:start[0].y+(end[0].y-start[0].y)*q},11),
-        touchPoint({x:start[1].x+(end[1].x-start[1].x)*q,y:start[1].y+(end[1].y-start[1].y)*q},12)
-      ]});
-      await page.waitForTimeout(25);
-    }
-    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});active=false;
-  }finally{
-    if(active)await session.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]}).catch(()=>{});
-    await session.detach();
-  }
-  const trace=(await readTrace(page)).slice(traceBefore);
-  const downs=trace.filter(e=>e.type==='pointerdown'&&e.target===canvasBox.testid&&e.isTrusted);
-  const moves=trace.filter(e=>e.type==='pointermove'&&e.target===canvasBox.testid&&e.isTrusted);
-  return {start,end,trustedCanvasTouchDowns:downs.length,trustedCanvasTouchMoves:moves.length,
-    pointerTypes:[...new Set(trace.map(e=>e.pointerType))],trace};
-}
-async function nativeTouchDrag(context,page,canvasBox,start,end,label){
-  await assertCanvasHit(page,canvasBox.testid,start,label+' touch start');
-  await assertCanvasHit(page,canvasBox.testid,end,label+' touch end');
-  const traceBefore=(await readTrace(page)).length,session=await context.newCDPSession(page);
-  let active=false,pointer=null,captured=false;
-  try{
-    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[touchPoint(start,21)]});active=true;
-    await page.waitForTimeout(35);
-    pointer=(await readTrace(page)).slice(traceBefore).find(e=>e.type==='pointerdown')||null;
-    must(pointer&&pointer.target===canvasBox.testid&&pointer.pointerType==='touch'&&pointer.isTrusted,
-      label+' did not deliver a trusted native touch pointerdown to Canvas',pointer);
-    captured=await page.getByTestId(canvasBox.testid).evaluate((el,id)=>el.hasPointerCapture(id),pointer.pointerId);
-    must(captured,label+' direct handle must capture its native pointer',{pointerId:pointer.pointerId,captured});
-    for(let step=1;step<=6;step++){
-      const q=step/6;
-      await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[touchPoint({
-        x:start.x+(end.x-start.x)*q,y:start.y+(end.y-start.y)*q
-      },21)]});
-      await page.waitForTimeout(35);
-    }
-    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});active=false;
-  }finally{
-    if(active)await session.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]}).catch(()=>{});
-    await session.detach();
-  }
-  return {pointer,captured,trace:(await readTrace(page)).slice(traceBefore),start,end};
-}
-async function nativeTouchTap(context,page,canvasBox,point,label){
-  await assertCanvasHit(page,canvasBox.testid,point,label+' former handle point');
-  const traceBefore=(await readTrace(page)).length,session=await context.newCDPSession(page);
-  let active=false;
-  try{
-    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[touchPoint(point,31)]});active=true;
-    await page.waitForTimeout(50);
-    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});active=false;
-  }finally{
-    if(active)await session.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]}).catch(()=>{});
-    await session.detach();
-  }
-  const trace=(await readTrace(page)).slice(traceBefore);
-  const down=trace.find(e=>e.type==='pointerdown');
-  must(down&&down.target===canvasBox.testid&&down.pointerType==='touch'&&down.isTrusted,
-    label+' did not deliver a trusted hidden-layer touch to Canvas',down);
-  return {pointer:down,trace,point};
-}
-async function selectorAndBaseline(page,offline){
-  if(offline){
-    const toggle=page.getByTestId('sf-toggle-parameters');
-    if(await toggle.count()&&await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
-    const choice=page.getByTestId('sf-f01-presets');
-    must(await choice.count()===1,'standalone T01 preset selector missing');
-    await choice.selectOption(PRESET);
-  }else{
-    const choice=page.getByTestId('preset-select');
-    must(await choice.count()===1,'Web preset selector missing');
-    await choice.selectOption(PRESET);
-  }
-  const cid=offline?CANVAS.file:CANVAS.web;
-  await page.waitForFunction(({cid})=>{
-    const e=document.querySelector('[data-testid="'+cid+'"]');
-    try{const s=JSON.parse(e?.dataset.thermoRendered||'null');return s?.mode==='stop-pin-cylinder'&&s.pinVolumeL===5;}
+async function waitParams(page,expected){
+  await page.waitForFunction(expected=>{
+    const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+    try{const s=JSON.parse(c?.dataset.thermoRendered||'null');return s&&Object.entries(expected).every(([k,v])=>s[k]===v);}
     catch{return false;}
-  },{cid},{timeout:20000});
-  const s=await state(page,offline);
-  for(const [k,v] of Object.entries(DEFAULT))must(s[k]===v,'authored cylinder-pin-detach baseline mismatch '+k,{actual:s[k],expected:v});
-  const d=await targets(page,offline),v=await viewport(page,offline);
-  must(d.time===0&&d.playing===false&&d.scrub===null&&d.masked===false&&d.layers.includes('apparatus'),
-    'baseline is not editable at the honest reset-time visible-apparatus state',d);
-  must(d.handles?.length===1&&d.handles[0].id==='pin-volume',
-    'expected only the authored cylinder pin-volume direct handle',d.handles);
-  must([v.width,v.height,v.scale,v.offsetX,v.offsetY].every(Number.isFinite)&&v.width>0&&v.height>0&&v.scale>0,
-    'actual published viewport is invalid',v);
-  return {s,d,v};
+  },expected,{timeout:12000});
 }
-async function layerCheckbox(page,offline){
-  if(offline){
-    const toggle=page.getByTestId('sf-toggle-parameters');
-    if(await toggle.count()&&await toggle.getAttribute('aria-expanded')!=='true')await toggle.click();
-    const box=page.getByTestId('sf-layer-apparatus');
-    must(await box.count()===1,'standalone apparatus layer checkbox missing');
-    return box;
-  }
+async function getLayerCheckbox(page){
   const details=page.locator('[data-testid="right-control-panel"] details').filter({hasText:'更多参数与图层'}).first();
   await details.waitFor({state:'visible',timeout:10000});
-  if(!(await details.evaluate(el=>el.open)))await details.locator('summary').click();
+  if(!(await details.evaluate(e=>e.open)))await details.locator('summary').click();
   const box=details.locator('label').filter({hasText:'实际状态装置图'}).locator('input[type="checkbox"]');
   must(await box.count()===1,'Web apparatus layer checkbox missing');
   return box;
 }
-async function openHost(browser,host,offline,webOrigin){
-  const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',hasTouch:true,offline,serviceWorkers:'block'});
+async function runWeb(origin){
+  report.input.webOrigin=origin;report.input.runnerHead=gitHead();
+  const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',hasTouch:true,offline:false,serviceWorkers:'block'});
   const page=await context.newPage();page.setDefaultTimeout(15000);
-  const errors={page:[],console:[],external:[]};
+  const errors={page:[],console:[],external:[]};report.web.errors=errors;
   page.on('pageerror',e=>errors.page.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.console.push(m.text());});
-  page.on('request',r=>{
-    if(/^https?:/.test(r.url())){
-      const allow=offline?null:webOrigin;
-      if(!allow||new URL(r.url()).origin!==new URL(allow).origin)errors.external.push(r.url());
-    }
-  });
-  if(webOrigin)await context.route('**/*',route=>{
+  page.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==new URL(origin).origin)errors.external.push(r.url());});
+  await context.route('**/*',route=>{
     const u=new URL(route.request().url());
-    if(/^https?:$/.test(u.protocol)&&u.origin!==new URL(webOrigin).origin){errors.external.push(u.href);return route.abort();}
+    if(/^https?:$/.test(u.protocol)&&u.origin!==new URL(origin).origin){errors.external.push(u.href);return route.abort();}
     return route.continue();
   });
-  await installTrace(page);
-  const url=offline?pathToFileURL(offlineHtml).href:webOrigin+'/PhysForge/?model='+MODEL;
-  await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
-  await page.waitForFunction(({cid})=>Boolean(document.querySelector('[data-testid="'+cid+'"]')?.dataset.thermoRendered),
-    {cid:offline?CANVAS.file:CANVAS.web},{timeout:30000});
-  if(!offline){
-    await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')===id,
-      MODEL,{timeout:30000});
-  }
-  const cv=canvas(page,offline);await cv.waitFor({state:'visible'});
-  await cv.scrollIntoViewIfNeeded();
-  const {s,d,v}=await selectorAndBaseline(page,offline);
-  await cv.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(80);
-  return {host,offline,context,page,cv,cid:offline?CANVAS.file:CANVAS.web,errors,url,baseline:s,targetBaseline:d,viewportBaseline:v};
-}
-function targetWorldYAfterPinMove(startState,currentHandle,targetL){
-  const areaM2=startState.pistonAreaCm2*1e-4;
-  const equilibrium=P_ATM+startState.pistonMassKg*G/areaM2;
-  const maxVolume=Math.max(10,startState.molesN*R*Math.max(startState.initialTempK,startState.targetTempK)*1000/equilibrium)*1.08;
-  const scale=1.74/maxVolume;
-  return {worldY:-0.96+targetL*scale,scaleWorldYPerL:scale,maxVolumeL:maxVolume,
-    inferredStartY:-0.96+startState.pinVolumeL*scale,reportedStartY:currentHandle.world.y};
-}
-async function runHost(browser,host,offline,webOrigin){
-  const out={host,mode:offline?'file-origin':'web',status:'RUNNING',url:null,errors:null,
-    camera:{status:'PENDING'},directTouch:{status:'PENDING'},hiddenLayerNoOp:{status:'PENDING'},screenshots:[]};
-  report.hosts[host]=out;
-  let setup=null;
   try{
-    setup=await openHost(browser,host,offline,webOrigin);
-    out.url=setup.url;
-    const {page,cv,cid,context}=setup;
-    out.identity={modelId:offline?MODEL:await page.getByTestId('app-shell').getAttribute('data-model-id'),
-      canvas:await cv.evaluate(e=>({width:e.clientWidth,height:e.clientHeight,backingWidth:e.width,backingHeight:e.height})),
-      initialViewport:setup.viewportBaseline,layers:setup.targetBaseline.layers,visibleHandle:setup.targetBaseline.handles[0]};
-    await saveEvidence(page,cv,host,'stock-before-gesture');
-    const physicalBefore=physical(await state(page,offline));
-    const box0=await cv.boundingBox();must(box0,'simulation canvas has no visible bounding rectangle');
-    box0.testid=cid;
-    const cameraBefore=await viewport(page,offline);
-    const pinch=await nativePinch(context,page,box0,1.3,host+' native camera pinch');
-    await page.waitForTimeout(100);
-    const cameraAfter=await viewport(page,offline);
-    const physicalAfterPinch=physical(await state(page,offline));
-    const cameraDelta={before:cameraBefore,after:cameraAfter,scaleChanged:Math.abs(cameraAfter.scale-cameraBefore.scale)>1e-4,
-      offsetsChanged:Math.abs(cameraAfter.offsetX-cameraBefore.offsetX)>1e-3||Math.abs(cameraAfter.offsetY-cameraBefore.offsetY)>1e-3};
-    const pinchEventsOk=pinch.trustedCanvasTouchDowns>=2&&pinch.trustedCanvasTouchMoves>=2;
-    if(cameraDelta.scaleChanged||cameraDelta.offsetsChanged){
-      must(pinchEventsOk,host+' viewport changed without two trusted Canvas touch contacts',pinch);
-      must(JSON.stringify(physicalAfterPinch)===JSON.stringify(physicalBefore),host+' camera gesture altered thermodynamic state',{
-        before:physicalBefore,after:physicalAfterPinch});
-      out.camera={status:'PASS',gesture:pinch,delta:cameraDelta,physicsInvariant:true};
-    }else if(offline&&pinchEventsOk){
-      out.camera={status:'NOT_SUPPORTED',reason:'Two trusted native touch contacts and moves reached sf-canvas, but its published viewport remained unchanged; standalone host source omits thermoSlice from nativeCameraGestures.',gesture:pinch,delta:cameraDelta,physicsInvariant:JSON.stringify(physicalAfterPinch)===JSON.stringify(physicalBefore)};
-    }else{
-      out.camera={status:'HOLD',reason:'Camera gesture was not proven; camera state did not change and trusted canvas contacts were insufficient.',gesture:pinch,delta:cameraDelta};
-    }
-    await saveEvidence(page,cv,host,'after-camera-gesture');
-    let current=await state(page,offline),d=await targets(page,offline),v=await viewport(page,offline);
-    let h=d.handles?.find(q=>q.id==='pin-volume');
-    must(h&&d.time===0&&!d.playing&&d.scrub===null&&!d.masked&&d.layers.includes('apparatus'),
-      host+' transformed view no longer exposes the reset-time apparatus pin handle',d);
-    const beforeTouch={...current};
-    const targetPinL=5.5;
-    const world=targetWorldYAfterPinMove(current,h,targetPinL);
-    close(world.inferredStartY,h.world.y,1e-9,host+' runtime pin geometry differs from independent authored geometry');
-    const startLocal=h.screen;
-    const endLocal=viewPoint(v,{x:h.world.x,y:world.worldY});
-    const rect=await cv.boundingBox();rect.testid=cid;
-    const start=await pagePoint(cv,startLocal,v),end=await pagePoint(cv,endLocal,v);
-    const input=await nativeTouchDrag(context,page,rect,start,end,host+' native direct pin-volume touch');
-    await waitRendered(page,offline,{pinVolumeL:targetPinL},host+' direct handle touch');
-    current=await state(page,offline);
-    const changed=Object.fromEntries(AUTHORED_KEYS.filter(k=>beforeTouch[k]!==current[k]).map(k=>[k,{before:beforeTouch[k],after:current[k]}]));
-    must(JSON.stringify(Object.keys(changed))===JSON.stringify(['pinVolumeL']),host+' direct touch changed unrelated authored inputs',changed);
-    close(current.volumeL,targetPinL,2e-8,host+' reset-time gas volume does not follow the pin limit');
-    must(current.outerTime===0,'direct pin touch advanced physical time',current.outerTime);
-    const postTouchTargets=await targets(page,offline),postTouchHandle=postTouchTargets.handles?.find(q=>q.id==='pin-volume');
-    must(postTouchHandle&&postTouchTargets.layers.includes('apparatus'),host+' handle disappeared after a valid direct touch',postTouchTargets);
-    out.directTouch={status:'PASS',before:{pinVolumeL:beforeTouch.pinVolumeL,volumeL:beforeTouch.volumeL,outerTime:beforeTouch.outerTime},
-      after:{pinVolumeL:current.pinVolumeL,volumeL:current.volumeL,outerTime:current.outerTime},
-      onlyAuthoredParameterChanged:changed,gesture:input,geometry:world,cameraAfterTouch:await viewport(page,offline)};
-    await saveEvidence(page,cv,host,'after-camera-transformed-native-touch');
-    const checkbox=await layerCheckbox(page,offline);
-    must(await checkbox.isChecked(),host+' apparatus layer should be restored/visible before masking');
+    await page.goto(origin+'/PhysForge/?model='+MODEL,{waitUntil:'domcontentloaded',timeout:30000});
+    await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.getAttribute('data-model-id')===id,MODEL,{timeout:30000});
+    const c=canvas(page);await c.waitFor({state:'visible'});await c.scrollIntoViewIfNeeded();
+    const presetSelect=page.getByTestId('preset-select');must(await presetSelect.count()===1,'Web preset selector missing');
+    await presetSelect.selectOption(PRESET);
+    await page.waitForFunction(()=>{
+      const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+      try{const s=JSON.parse(c?.dataset.thermoRendered||'null');return s?.mode==='stop-pin-cylinder'&&s.pinVolumeL===5;}
+      catch{return false;}
+    },null,{timeout:20000});
+    await setTouchTrace(page);
+    const initial=await thermo(page),d0=await targets(page),v0=await view(page),box0=await c.boundingBox();
+    must(box0,'Web canvas bounding rectangle missing');
+    const canvasInfo=await c.evaluate(e=>({width:e.clientWidth,height:e.clientHeight,backingWidth:e.width,backingHeight:e.height}));
+    for(const [key,value] of Object.entries(DEFAULT))must(initial[key]===value,'Web authored cylinder-pin-detach baseline mismatch '+key,{actual:initial[key],expected:value});
+    must(d0.time===0&&!d0.playing&&d0.scrub===null&&!d0.masked&&d0.layers.includes('apparatus'),
+      'Web stock not at reset-time visible-apparatus state',d0);
+    must(d0.handles?.length===1&&d0.handles[0].id==='pin-volume','Web stock should expose only the pin-volume handle',d0.handles);
+    must([v0.width,v0.height,v0.scale,v0.offsetX,v0.offsetY].every(Number.isFinite)&&v0.width>0&&v0.height>0&&v0.scale>0,
+      'Web direct viewport invalid',v0);
+    report.web.identity={modelId:MODEL,preset:PRESET,canvas:canvasInfo,viewport:v0,layerIds:d0.layers,visibleHandle:d0.handles[0]};
+    report.web.baselinePhysical=physical(initial);await screenshot(page,c,'web-stock-before');
+    const pair=await freePinchPair(page,v0,box0,d0.handles);
+    report.web.camera={status:'RUNNING',candidatePair:{a:pair.a,b:pair.b,hits:pair.hits,rejectedCandidates:pair.rejectedCandidates}};
+    const cameraResult=await nativePinch(context,page,pair);
+    report.web.camera=cameraResult;
+    await screenshot(page,c,'web-after-native-camera-pinch');
+    let s=await thermo(page),d=await targets(page),v=await view(page);
+    must(d.time===0&&!d.playing&&d.scrub===null&&!d.masked&&d.layers.includes('apparatus')&&d.handles.some(h=>h.id==='pin-volume'),
+      'Web transformed camera lost the honest editable pin handle',d);
+    const before=physical(s),handle=d.handles.find(h=>h.id==='pin-volume');
+    const target=targetPinWorld(s,handle,5.5),start=await pagePoint(c,handle.screen,v);
+    const end=await pagePoint(c,worldToScreen(v,target.world),v),canvasBox=await c.boundingBox();
+    const direct=await nativeDirectTouch(context,page,start,end);
+    await waitParams(page,{pinVolumeL:5.5});
+    s=await thermo(page);d=await targets(page);
+    const changed=Object.fromEntries(PARAM_KEYS.filter(k=>before[k]!==s[k]).map(k=>[k,{before:before[k],after:s[k]}]));
+    must(JSON.stringify(Object.keys(changed))===JSON.stringify(['pinVolumeL']),'Web native pin touch changed unrelated authored inputs',changed);
+    close(s.volumeL,5.5,2e-8,'Web direct pin geometry did not update reset-time cylinder volume');
+    must(s.outerTime===0,'Web direct pin touch advanced physical time',s.outerTime);
+    report.web.directTouch={status:'PASS',before:{pinVolumeL:before.pinVolumeL,volumeL:before.volumeL,outerTime:before.outerTime},
+      after:{pinVolumeL:s.pinVolumeL,volumeL:s.volumeL,outerTime:s.outerTime},onlyAuthoredParameterChanged:changed,
+      geometry:target,gesture:direct,cameraAfterTouch:await view(page)};
+    await screenshot(page,c,'web-after-transformed-native-pin-touch');
+    const checkbox=await getLayerCheckbox(page);
+    must(await checkbox.isChecked(),'Apparatus should be visible before layer negative control');
     await page.waitForTimeout(120);
-    const restoredCameraBeforeLayer=await viewport(page,offline);
-    const visibleLayerTargets=await targets(page,offline);
-    const visibleLayerHandle=visibleLayerTargets.handles?.find(q=>q.id==='pin-volume');
-    must(visibleLayerHandle,'visible apparatus handle missing before layer-mask test',visibleLayerTargets);
+    const visibleView=await view(page),visibleTargets=await targets(page),visibleHandle=visibleTargets.handles.find(h=>h.id==='pin-volume');
+    must(visibleHandle,'Pin handle missing before layer hide',visibleTargets);
+    const visiblePoint=await pagePoint(c,visibleHandle.screen,visibleView),visibleState=physical(await thermo(page)),visibleHash=await canvasBackingHash(c);
     await checkbox.uncheck();
-    await page.waitForFunction(({cid})=>{
-      const e=document.querySelector('[data-testid="'+cid+'"]');
-      try{const d=JSON.parse(e?.dataset.thermoDirectTargets||'null');return d&&!d.layers.includes('apparatus')&&!d.handles.some(h=>h.id==='pin-volume');}
+    await page.waitForFunction(()=>{
+      const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+      try{const d=JSON.parse(c?.dataset.thermoDirectTargets||'null');return d&&!d.layers.includes('apparatus')&&!d.handles.some(h=>h.id==='pin-volume');}
       catch{return false;}
-    },{cid},{timeout:7000});
-    const masked=await targets(page,offline);
-    must(!masked.layers.includes('apparatus')&&!masked.handles.some(q=>q.id==='pin-volume'),
-      host+' hidden apparatus still exposes pin-volume direct target',masked);
-    const maskedHash=await canvasBackingHash(cv);
-    const oldHandleLocal=visibleLayerHandle.screen,hiddenPagePoint=await pagePoint(cv,oldHandleLocal,restoredCameraBeforeLayer);
-    const hiddenRect=await cv.boundingBox();hiddenRect.testid=cid;
-    await saveEvidence(page,cv,host,'apparatus-hidden-before-noop');
-    const hiddenBefore=physical(await state(page,offline));
-    const hiddenTouch=await nativeTouchTap(context,page,hiddenRect,hiddenPagePoint,host+' hidden-layer no-op');
+    },null,{timeout:8000});
+    const hidden=await targets(page),hiddenHash=await canvasBackingHash(c);
+    must(!hidden.layers.includes('apparatus')&&!hidden.handles.some(h=>h.id==='pin-volume'),
+      'Hidden apparatus must remove its actual pin handle from direct targets',hidden);
+    const hiddenPoint=visiblePoint;
+    await screenshot(page,c,'web-apparatus-hidden');
+    const hiddenTouch=await nativeHiddenTap(context,page,hiddenPoint);
     await page.waitForTimeout(120);
-    const hiddenAfter=await state(page,offline),hiddenAfterPhysical=physical(hiddenAfter);
-    must(JSON.stringify(hiddenAfterPhysical)===JSON.stringify(hiddenBefore),host+' touch at a hidden apparatus marker changed physical state',{
-      before:hiddenBefore,after:hiddenAfter});
-    must(hiddenAfter.pinVolumeL===current.pinVolumeL,host+' hidden apparatus touch changed pin volume',{before:current.pinVolumeL,after:hiddenAfter.pinVolumeL});
-    const hiddenCameraAfter=await viewport(page,offline);
-    must(JSON.stringify(hiddenCameraAfter)===JSON.stringify(restoredCameraBeforeLayer),
-      host+' zero-motion hidden tap changed the camera',{before:restoredCameraBeforeLayer,after:hiddenCameraAfter});
+    const afterHidden=await thermo(page),afterHiddenPhysical=physical(afterHidden),hiddenView=await view(page);
+    must(JSON.stringify(afterHiddenPhysical)===JSON.stringify(visibleState),
+      'Native touch at former painted handle changed physical parameters/readouts', {before:visibleState,after:afterHiddenPhysical});
+    must(JSON.stringify(hiddenView)===JSON.stringify(visibleView),'Hidden-layer no-op changed camera',{before:visibleView,after:hiddenView});
     await checkbox.check();
-    await page.waitForFunction(({cid})=>{
-      const e=document.querySelector('[data-testid="'+cid+'"]');
-      try{const d=JSON.parse(e?.dataset.thermoDirectTargets||'null');return d&&d.layers.includes('apparatus')&&d.handles.some(h=>h.id==='pin-volume');}
+    await page.waitForFunction(()=>{
+      const c=document.querySelector('[data-testid="'+CANVAS_ID+'"]');
+      try{const d=JSON.parse(c?.dataset.thermoDirectTargets||'null');return d&&d.layers.includes('apparatus')&&d.handles.some(h=>h.id==='pin-volume');}
       catch{return false;}
-    },{cid},{timeout:7000});
-    const restored=await targets(page,offline);
-    must(restored.layers.includes('apparatus')&&restored.handles.some(q=>q.id==='pin-volume'),
-      host+' apparatus layer restore did not return the model-local input',restored);
-    const restoredPhysical=physical(await state(page,offline));
-    must(JSON.stringify(restoredPhysical)===JSON.stringify(hiddenBefore),
-      host+' restoring a display layer changed physical state',{before:hiddenBefore,after:restoredPhysical});
-    const restoredHash=await canvasBackingHash(cv);
-    must(maskedHash!==restoredHash,host+' hiding/restoring apparatus did not change rendered canvas');
-    out.hiddenLayerNoOp={status:'PASS',layerId:'apparatus',hiddenLayers:masked.layers,hiddenHandles:masked.handles.map(q=>q.id),
-      hiddenTap:hiddenTouch,unchangedParameters:{pinVolumeL:hiddenAfter.pinVolumeL},
-      unchangedPhysics:{pressureKPa:hiddenAfter.pressureKPa,volumeL:hiddenAfter.volumeL,temperatureK:hiddenAfter.temperatureK,outerTime:hiddenAfter.outerTime},
-      cameraUnchanged:true,restoredHandle:restored.handles.find(q=>q.id==='pin-volume'),canvasBackingSha256:{hidden:maskedHash,restored:restoredHash}};
-    await saveEvidence(page,cv,host,'apparatus-restored');
-    out.errors=setup.errors;
-    out.status=(out.camera.status==='PASS'||(offline&&out.camera.status==='NOT_SUPPORTED'))&&out.directTouch.status==='PASS'&&out.hiddenLayerNoOp.status==='PASS'&&
-      !setup.errors.page.length&&!setup.errors.external.length?'PASS_SCOPED':'HOLD';
-    if(out.status!=='PASS_SCOPED')failures.push(host+' scoped gates incomplete: '+out.status);
+    },null,{timeout:8000});
+    const restored=await targets(page),restoredPhysical=physical(await thermo(page)),restoredHash=await canvasBackingHash(c);
+    must(JSON.stringify(restoredPhysical)===JSON.stringify(visibleState),'Restoring apparatus layer changed physical state',{visibleState,restoredPhysical});
+    must(hiddenHash!==restoredHash,'Apparatus hide/restore did not change the actual Canvas pixels',{hiddenHash,restoredHash});
+    report.web.hiddenLayerNoOp={status:'PASS',layerId:'apparatus',hiddenLayers:hidden.layers,hiddenHandles:hidden.handles.map(h=>h.id),
+      formerHandleScreen:visibleHandle.screen,hiddenTouch,unchangedPhysical:afterHiddenPhysical,cameraUnchanged:true,
+      canvasBackingSha256:{visible:visibleHash,hidden:hiddenHash,restored:restoredHash},restoredHandle:restored.handles.find(h=>h.id==='pin-volume')};
+    await screenshot(page,c,'web-apparatus-restored');
+    must(errors.page.length===0&&errors.external.length===0,'Web browser errors or blocked external requests occurred',errors);
+    report.web.status='PASS_SCOPED_WEB_ONLY';
   }catch(error){
-    out.status='FAIL';
-    out.error=String(error?.stack||error);
-    out.errors=setup?.errors||out.errors;
-    failures.push(host+': '+String(error?.message||error));
-    if(setup?.page&&setup?.cv){
-      try{await saveEvidence(setup.page,setup.cv,host,'failure-state');}catch{}
-    }
-  }finally{if(setup?.context)await setup.context.close();}
-  return out;
+    report.web.status='HOLD';report.web.failure=String(error?.stack||error);
+    failed.push(String(error?.message||error));
+    try{await screenshot(page,canvas(page),'web-failure-state');}catch{}
+  }finally{await context.close();}
 }
 async function main(){
-  if(args['web-origin'])report.input.webOrigin=args['web-origin'].replace(/\/$/,'');
-  else{site=await startDistServer();report.input.webOrigin=site.origin;}
+  const requested=args['web-origin']?args['web-origin'].replace(/\/$/,''):null;
+  site=requested?null:await startDistServer();const webOrigin=requested||site.origin;
+  report.input.webOrigin=webOrigin;report.input.runnerHead=gitHead();
   browser=await launchBrowser();
-  await runHost(browser,'web',false,report.input.webOrigin);
-  await runHost(browser,'file',true,report.input.webOrigin);
+  await runWeb(webOrigin);
 }
 try{await main();}
-catch(error){failures.push('runner: '+String(error?.stack||error));report.runnerError=String(error?.stack||error);}
+catch(error){failed.push('runner: '+String(error?.stack||error));report.runnerFailure=String(error?.stack||error);}
 finally{
   report.completedAt=new Date().toISOString();
-  const fileCameraUnsupported=report.hosts.file?.camera?.status==='NOT_SUPPORTED';
-  report.status=failures.length?'HOLD':fileCameraUnsupported?'PASS_SCOPED_WITH_FILE_CAMERA_LIMITATION':'PASS_SCOPED';
-  report.failures=failures;
-  const reportPath=path.join(OUT,'report.json');
-  fs.writeFileSync(reportPath,JSON.stringify(report,null,2));
-  console.log(JSON.stringify({status:report.status,report:reportPath,hosts:Object.fromEntries(Object.entries(report.hosts).map(([k,v])=>[k,{status:v.status,camera:v.camera?.status,directTouch:v.directTouch?.status,hiddenLayerNoOp:v.hiddenLayerNoOp?.status}]))},null,2));
+  report.status=failed.length?'HOLD':'PASS_SCOPED_WEB_ONLY';
+  report.failures=failed;
+  const reportPath=path.join(OUT,'report.json');fs.writeFileSync(reportPath,JSON.stringify(report,null,2));
+  console.log(JSON.stringify({status:report.status,report:reportPath,fileEvidenceReused:FILE_EVIDENCE,
+    web:{status:report.web.status,camera:report.web.camera?.status,directTouch:report.web.directTouch?.status,hiddenLayerNoOp:report.web.hiddenLayerNoOp?.status}},null,2));
   if(browser)await browser.close();
   if(site?.server)await new Promise(resolve=>site.server.close(resolve));
-  if(failures.length)process.exitCode=1;
+  if(failed.length)process.exitCode=1;
 }
