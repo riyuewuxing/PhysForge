@@ -1489,6 +1489,14 @@ export const SingleFileApp: React.FC = () => {
           ))}
 
 
+          {rollingSlice&&<label className="pf-touch-target flex items-center gap-2 text-xs">
+            <input type="checkbox" data-testid="sf-layer-main" checked={activeLayers.includes('main')}
+              onChange={event=>{
+                const visible=event.currentTarget.checked;
+                setActiveLayers(previous=>visible?[...new Set([...previous,'main'])]:previous.filter(id=>id!=='main'));
+              }}/>
+            刚体滚轮与角线速度对照
+          </label>}
           <div className="text-xs font-bold text-sky-400">参数调节</div>
           {(targetPlugin.getParamFields?.(params)??targetPlugin.paramSchema).filter(field=>circuitSlice?(CIRCUIT_FIELDS[String(params.topology)]??[]).includes(field.key):opticalSlice?(OPTICAL_FIELDS[String(params.sceneMode)]??[]).includes(field.key):mechanicsSlice?(MECHANICS_FIELDS[String(params.scenario)]??[]).includes(field.key):true).map((field) => {
             const val = params[field.key] ?? field.defaultValue;

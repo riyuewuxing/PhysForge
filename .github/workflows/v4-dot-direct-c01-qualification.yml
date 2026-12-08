@@ -1,4 +1,4 @@
-name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R52
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R53 cross-host layer visibility
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

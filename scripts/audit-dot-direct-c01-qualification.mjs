@@ -687,22 +687,14 @@ async function testCancelLifecycle(setup) {
   }
 }
 async function testLayerContract(setup) {
-  if (offline) {
-    report.holds.push({
-      item: 'standalone hidden-layer interaction',
-      reason: 'the offline bundle may omit the classroom layer panel; no standalone layer pass will be claimed unless a real checkbox is present and testable.'
-    });
-  }
   const { page, canvas } = setup;
   const details = page.locator('[data-testid="right-control-panel"] details').filter({ hasText: '更多参数与图层' }).first();
-  if (!await details.count()) {
-    report.holds.push({ item: mode + ' hidden layer', reason: 'layer controls are not exposed in this actual page mode.' });
-    return { status: 'HOLD_UNSUPPORTED' };
+  if (!offline) {
+    await details.waitFor({ state: 'visible' });
+    await details.locator('summary').click();
   }
-  const summary = details.locator('summary');
-  await summary.click();
-  const checkbox = details.locator('input[type="checkbox"]');
-  assert.equal(await checkbox.count(), 1, 'C01 must expose its single physical display layer');
+  const checkbox = offline ? page.getByTestId('sf-layer-main') : details.locator('input[type="checkbox"]');
+  assert.equal(await checkbox.count(), 1, 'C01 must expose its single physical display layer on ' + mode);
   const label = await checkbox.locator('xpath=..').innerText();
   assert.match(label, /刚体滚轮与角线速度对照/);
   assert.equal(await checkbox.isChecked(), true, 'C01 main layer default must be visible');
@@ -718,7 +710,8 @@ async function testLayerContract(setup) {
   assert.equal(hiddenHandleCount, 0, 'hidden main layer must hide its direct geometry markers');
   assert.equal(await page.getByTestId('direct-scalar-slip-properties').isVisible(), false,
     'object-local scalar editor requires the visible main layer');
-  await mouseDrag(page, vStart, { x: vStart.x + 24, y: vStart.y }, 'hidden-layer-cannot-edit-geometry');
+  if (offline) await touchDrag(setup.context, page, vStart, { x: vStart.x + 24, y: vStart.y }, 'hidden-layer-cannot-edit-geometry');
+  else await mouseDrag(page, vStart, { x: vStart.x + 24, y: vStart.y }, 'hidden-layer-cannot-edit-geometry');
   close(await readParameter(page, 'v0Mps'), frame.rolling.v0, 1e-8,
     'geometry input is blocked while its required layer is hidden');
   await checkbox.check();
