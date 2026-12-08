@@ -12,7 +12,7 @@ const out = 'artifacts/dot-direct-c01-remaining-inputs-' + (offline ? 'offline' 
 const shapes = [
   { id: 'solid-sphere', name: '实心球', c: 0.4 },
   { id: 'solid-cylinder', name: '实心圆柱', c: 0.5 },
-  { id: 'hollow-sphere', name: '空心球壳', c: 2 / 3 },
+  { id: 'hollow-sphere', name: '空心薄球壳', c: 2 / 3 },
   { id: 'thin-ring', name: '薄圆环', c: 1 }
 ];
 const report = {

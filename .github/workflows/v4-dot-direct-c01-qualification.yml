@@ -1,4 +1,4 @@
-name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R66 race label and object anchor visibility
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R68 actual hollow-thin-shell Canvas label
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
