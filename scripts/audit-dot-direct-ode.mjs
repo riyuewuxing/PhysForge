@@ -137,7 +137,8 @@ const run=async(host)=>{
     }
     await waitOde(page,host,{t:0,x:1.5,v:0});
     const templateSelect=host==='web'?page.locator('#param-template'):page.getByTestId('sf-param-template');
-    assert.equal(await templateSelect.inputValue(),'harmonic-custom','Only the safe built-in harmonic oscillator may run');
+    const template=await templateSelect.count()?await templateSelect.inputValue():(await parseState(page,host)).data.template;
+    assert.equal(template,'harmonic-custom','Only the safe built-in harmonic oscillator may run');
     const exprField=host==='web'?page.locator('#param-exprText'):page.getByTestId('sf-param-exprText');
     assert.equal(await exprField.count(),0,'Custom/untrusted expression input must remain absent for the harmonic template');
     const before=await parseState(page,host);

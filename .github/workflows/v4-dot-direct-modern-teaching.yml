@@ -1,4 +1,4 @@
-name: PhysForge Dot half-life exact native sample-count lattice R46
+name: PhysForge Dot half-life sample and theoretical mean at their actual times R48
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

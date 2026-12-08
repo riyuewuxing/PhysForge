@@ -288,15 +288,15 @@ async function runVariant(browser, site, variant, file) {
     assert.equal(initial.t, 0);
     assert.equal(initial.remainingCount, targetN0);
     assert.equal(initial.expectedRemainingCount, targetN0);
+    const initialReadouts=await verifyReadouts(run,initial);
     await capture(run, variant + '-half-life-initial-sample', initial);
     const trace = [initial];
     const checkpoint = await stepToOneHalfLife(run, trace);
     await run.page.getByTestId('direct-scalar-n03-half-life-initial-sample').waitFor({ state: 'hidden' });
     const visible = await verifyReadouts(run, checkpoint);
-    const initialReadouts = await verifyReadouts(run, initial);
     assert.equal(checkpoint.remainingCount, independentCount(targetN0, fixedSeed, halfLifeS, halfLifeS));
-    assert.equal(checkpoint.remainingCount, 599, 'synthetic sample staircase is not silently replaced by the mean of 600');
-    close(checkpoint.expectedRemainingCount, 600, 1e-8, 'theoretical count is 600 at one half-life');
+    assert.notEqual(checkpoint.remainingCount,targetN0/2,'this fixed-seed sample should differ from the theoretical half-life mean');
+    close(checkpoint.expectedRemainingCount,targetN0/2,1e-8,'the theoretical mean is half of the exact edited initial ensemble');
     await capture(run, variant + '-one-half-life', checkpoint);
     // The paused UI holds both the integer sample and theory at the same true time.
     await run.page.waitForTimeout(120);
@@ -312,7 +312,7 @@ async function runVariant(browser, site, variant, file) {
     assert.equal(reset.remainingCount, targetN0);
     await run.page.getByTestId('direct-scalar-n03-half-life-initial-sample').waitFor({ state: 'visible' });
     report.variants[variant] = {
-      initial, checkpoint, independentSeededSampleCountAtOneHalfLife: 599,
+      initial, checkpoint, independentSeededSampleCountAtOneHalfLife: independentCount(targetN0,fixedSeed,halfLifeS,halfLifeS),
       visibleReadouts: visible, initialReadouts, initialSampleAnchor: anchor,
       timeTraceSamples: trace.length, resetRestoredInitialState: true,
       status: 'PASS_SCOPED'
