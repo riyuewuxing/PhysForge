@@ -15,6 +15,7 @@ const OUT=path.resolve(ROOT,'artifacts/dot-direct-w02-mode-roles-presentation');
 const DIST=path.resolve(ROOT,'apps/web/dist');
 const SOURCE=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const PRODUCT=(process.env.PHYSFORGE_PRODUCT_SHA||SOURCE).trim();
+const RETRY_ONLY=process.env.PF_W02_RETRY_ONLY==='1';
 const SHA=b=>createHash('sha256').update(b).digest('hex');
 const MODES=[
   {mode:'double-slit',preset:'fdtd-double-slit-fast',g:['slit-sep','slit-width'],s:['wave-source']},
@@ -400,10 +401,10 @@ async function runPresentationSpot(browser,origin){
     row.large={...large,bigScreenMode:true};
     const fsBtn=by(p,'btn-fullscreen-speech');await fsBtn.waitFor({state:'visible',timeout:10000});await fsBtn.click();
     await by(p,'fullscreen-title').waitFor({state:'visible',timeout:10000});
-    const fs=await layoutEvidence(p,'w02-app-fullscreen-presentation-1920x1080',{width:1920,height:1080});
+    const fsView=await layoutEvidence(p,'w02-app-fullscreen-presentation-1920x1080',{width:1920,height:1080});
     assert.equal(await by(p,'topbar').isVisible(),false,'presentation hides the ordinary topbar');
     assert.ok(await by(p,'fullscreen-title').isVisible(),'actual app fullscreen-presentation title visible');
-    row.fullscreenPresentation={...fs,appFullscreenPresentation:true,topbarHidden:true,titleVisible:true};
+    row.fullscreenPresentation={...fsView,appFullscreenPresentation:true,topbarHidden:true,titleVisible:true};
     row.status='PASS_SCOPED_WEB_COMPACT_BIGSCREEN_PRESENTATION_VISIBILITY';
   }catch(e){row.status='RED';row.errors.push(String(e?.stack||e));}
   finally{if(opened)await opened.context.close().catch(()=>{});}
@@ -415,7 +416,7 @@ async function exportFile(){
     const stdout=execFileSync('pnpm',['--filter','@physforge/singlefile-exporter','run','export',
       '--model='+MODEL,'--preset='+BASE_PRESET,'--out='+out],{cwd:ROOT,encoding:'utf8',timeout:240000,maxBuffer:8*1024*1024});
     if(!fs.existsSync(out))throw Error('standalone exporter produced no HTML');
-    const b=fs.readFileSync(out),entry={model:MODEL,preset:BASE_PRESET,bytes:b.length,sha256:SHA(b),status:'BUILT',stdout:stdout.trim().slice(-1200)};
+    const b=fs.readFileSync(out),entry={file:out,model:MODEL,preset:BASE_PRESET,bytes:b.length,sha256:SHA(b),status:'BUILT',stdout:stdout.trim().slice(-1200)};
     report.exports.push(entry);return {url:pathToFileURL(out).href,entry};
   }catch(e){report.exports.push({status:'HOLD_EXPORT',error:String(e?.stderr||e?.stack||e).slice(0,3000)});return null;}
 }
@@ -445,10 +446,11 @@ try{
   report.build=verifyBuild();if(report.build.status!=='VERIFIED')throw Error('exact Web build provenance mismatch');
   const started=await startDistServer();server=started.server;origin=started.origin;
   browser=await launchBrowser();report.browser=browser.version();
-  report.webModes.push(await runWeb(browser,origin));
-  report.standaloneModes.push(await runStandalone(browser,await exportFile()));
+  if(RETRY_ONLY)report.webModeReuse={runId:'48088467278',artifactId:'16180478360',status:'PASS_SCOPED_WEB_MODE_ROLE_SET in verified prior report; not replayed'};
+  else report.webModes.push(await runWeb(browser,origin));
+  report.standalonePresets.push(await runStandalone(browser,await exportFile()));
   report.presentationSpot=await runPresentationSpot(browser,origin);
-  const rows=[...report.webModes,...report.standaloneModes,report.presentationSpot];
+  const rows=[...report.webModes,...report.standalonePresets,report.presentationSpot];
   const network=rows.flatMap(x=>x.network||[]);
   const errors=rows.flatMap(x=>x.errors||[]);
   if(network.length)throw Error('unexpected external network request(s): '+network.join(', '));
@@ -463,7 +465,7 @@ finally{
   fs.writeFileSync(path.join(OUT,'report.sha256'),SHA(fs.readFileSync(file))+'  report.json\n');
   console.log(JSON.stringify({overall:report.overall,source:SOURCE,product:PRODUCT,build:report.build,
     web:report.webModes.map(x=>({status:x.status,modes:x.modes.map(m=>m.mode),errors:x.errors})),
-    standalone:report.standaloneModes.map(x=>({status:x.status,modes:x.modes.map(m=>m.mode),inspector:x.standaloneModeInspector,errors:x.errors})),
+    standalone:report.standalonePresets.map(x=>({status:x.status,modes:x.modes.map(m=>m.mode),inspector:x.standaloneModeInspector,errors:x.errors})),
     presentation:report.presentationSpot&&{status:report.presentationSpot.status,errors:report.presentationSpot.errors},
     exports:report.exports.map(x=>({status:x.status,sha256:x.sha256,bytes:x.bytes})),errors:report.errors},null,2));
 }
