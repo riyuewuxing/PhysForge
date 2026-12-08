@@ -1,0 +1,5 @@
+# R106 high-cadence review and R108 quarter-speed exact delta
+
+[R106 run 48041210855](https://github.com/riyuewuxing/PhysForge/actions/runs/48041210855/artifacts/16159026533), exact `3880a80235e5fe7bfa86a2d1003ad7bca8ffd6e1`; ZIP digest `sha256:7566158cffaf0a4d7c57bba884ebc085931bf89e13d7df226eec350bb4a55b7b`, CRC and four original PNG SHA verified. Real elapsed rendering at 1× resolved the energy residual to 0.0301971 J web / 0.0305791 J file, inside 0.06 J. Strict raw status remains HOLD: early real simulation-time gap 0.0208333 s web exceeds 0.020001; later file gap 0.0333333 s exceeds same cadence bound. No ledger credit from R106.
+
+R108 selects 0.25 via actual product playback control (value asserted) on both hosts. Real Play/Pause and actual distinct rendered state samples remain required; independent transient/energy comparisons use simulated timestamps, not wall-clock speed. Exact physical parameters, cadence, quadrature, oracles and 0.06 J gate unchanged. Battery proven R99 not repeated. File native handle and layer checks remain a separate outstanding case. No pass presumed.

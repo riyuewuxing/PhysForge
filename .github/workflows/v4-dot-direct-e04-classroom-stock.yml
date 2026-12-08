@@ -1,4 +1,4 @@
-name: PhysForge Dot E04 passive classroom rod (R106 high-cadence actual capacitor frames)
+name: PhysForge Dot E04 passive classroom rod (R108 built-in quarter-speed for gap-complete actual rendering)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

@@ -833,6 +833,14 @@ async function runCase(browser, site, offline, config) {
     const pollSamples = [afterEdits];
     phase='transient-sampling';
     checkpoint(phase,{targetTimeSeconds:config.targetTime,initialSample:row.lastActualSample});
+    if (config.load === 'capacitor') {
+      // This is the real UI playback option. Reduce simulated time per
+      // visible frame, not physics step accuracy or the sampling threshold.
+      const playback = page.locator('select[aria-label="播放倍速"]:visible');
+      await playback.selectOption('0.25');
+      assert.equal(await playback.inputValue(), '0.25', 'native quarter-speed selected for dense capacitor frame coverage');
+      row.nativeUiPlaybackRate = { value: 0.25, source: 'actual 播放倍速 select; preserves physical-time independent oracle' };
+    }
     row.nativeFrameSamplerStartAttempted = true;
     row.nativeFrameSamplerArmed = await startNativeFrameSampling(page, offline);
     await page.getByTestId(PLAY(offline)).click();
