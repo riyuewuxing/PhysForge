@@ -1,6 +1,7 @@
 // O01 scoped direct-delta audit for four previously unclosed, benign classroom presets.
 // Reuses existing flat-wedge proof; no old zero-angle, grating, or flat-contact cases are selected.
-// Trusted page.mouse PointerEvents operate actual painted model-local handles; no DOM-synthetic events.
+// Trusted page.mouse PointerEvents probe model-local handles from recorded real ctx.arc paints; no guessed coordinates or DOM-synthetic events.
+// Newton profile acceptance compares actual source-raster cells to an independent exact-sag area integral, not point samples at requested loci.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +10,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-const BASE_SHA='3caeaaa36008b650e9e2984d21e2fd114940468c';
+const BASE_SHA='246de7e81210225d02a8574d01178823dc7aeadf';
 const MODEL='optics-wave-interference';
 const VIEWPORT={width:1280,height:800};
 const DPR=1;
@@ -18,7 +19,10 @@ const OUT=path.resolve('artifacts/o01-stock-direct-delta');
 const CONTROL_BLOBS={
   'simulations/optics-wave-interference/plugin.ts':'60d3cbe238cd336c21b6539e1249313f91f1e6fb',
   'simulations/optics-wave-interference/engine.ts':'d367b362ea9024128a56a06e35942a9fe539c27a',
-  'simulations/optics-wave-interference/presets.ts':'c5eff48375cfe37128e4cceb4176df68e4c65ee6'
+  'simulations/optics-wave-interference/presets.ts':'c5eff48375cfe37128e4cceb4176df68e4c65ee6',
+  'simulations/optics-wave-interference/sceneGeometry.ts':'ba3c79811da75305088087c0ca8ec9897683646f',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx':'9dcaf005d7b6fa6508e14086852675d8ef32d63e',
+  'apps/web/src/components/SimulationStage.tsx':'d923db097398eb6ce73749d4c35ff0f07ae9742f'
 };
 const CASES=[
   {preset:'air-wedge-concave-defect',mode:'thin-film-wedge',defectMode:'pit',halfWaveLoss:true,
@@ -31,17 +35,19 @@ const CASES=[
    input:'lensRadiusR',initial:2.0,target:.5,wavelengthNm:589,refractiveIndexN2:1.0,handle:'newton-curvature'}
 ];
 const report={
-  scope:'O01 four named stock direct-geometry deltas only; real trusted pointer input in web and disconnected file hosts, 1280x800 CSS DPR1',
+  scope:'O01 four named stock direct-geometry deltas; reuses the two approved wedge-Web rows from R139, tests the two wedge rows only on disconnected file://, and tests both Newton rows on web+file:// with independent exact-sag pixel-aperture integration; 1280x800 CSS DPR1',
   sourceBase:BASE_SHA,source:null,controlBlobs:null,webBuild:null,fileFixture:null,
   reused:[
     'Prior R127 flat air-wedge web/file proof is reused and not selected again.',
     'Prior static wedge optical-profile and Newton phase/layout evidence are reused; this run is only direct-input delta for four named stocks.'
   ],
-  exclusions:['No air-wedge-flat-fringes rerun.','No wedge-zero-angle, single-slit/grating, dense-outer-ring, old zero-angle formula, or camera/display audit.'],
+  reusedEvidence:[{run:48050499847,artifact:16162842612,rows:['air-wedge-concave-defect/web','wedge-convex-defect/web'],status:'PASS reused',scope:'R139 actual trusted Web pointer and physical delta rows; deliberately not rerun.'}],
+  exclusions:['No air-wedge-flat-fringes rerun.','The two approved wedge Web rows are reused and not rerun.','No wedge-zero-angle, single-slit/grating, dense-outer-ring, old zero-angle formula, or camera/display audit.'],
   holds:[
     'This scoped audit is not full O01 A-G qualification or V4 signoff.',
     'Touchscreen hardware and physical display hardware are NOT_RUN; this audit uses trusted browser mouse PointerEvents.',
-    'Exact source/build and disconnected file fixture hashes are reported and validated against the public export stamp.'
+    'Exact source/build and disconnected file fixture hashes are reported and validated against the public export stamp.',
+    'No model change or acceptance credit is claimed here: root must run this public-branch harness; every PASS row must include raw painted arc/style/transform evidence, hover label, trusted input, before/after PNG and signed physical pixel trace.'
   ],
   cases:[],screenshots:[],pageErrors:[],externalRequests:[],failedResponses:[],status:'NOT_RUN'
 };
@@ -143,20 +149,34 @@ async function installInstrumentation(context){
   await context.addInitScript(()=>{
     const canvasIds=new Set(['simulation-canvas','sf-canvas']);
     const isO01=canvas=>canvas&&canvasIds.has(canvas.dataset?.testid);
-    const trace=[];
-    const marks=[];
-    const texts=[];
+    const trace=[],marks=[],texts=[],arcCalls=[];
     const patterns=new WeakMap();
     window.__o01Trace=trace;window.__o01HandleMarks=marks;window.__o01TextInk=texts;
+    window.__o01ArcCalls=arcCalls;window.__o01HandleProbeAttempts=[];
     const cvColor=value=>String(value).replace(/\s/g,'').toLowerCase();
     const arc=CanvasRenderingContext2D.prototype.arc;
     CanvasRenderingContext2D.prototype.arc=function(x,y,r,start,end,...rest){
       if(isO01(this.canvas)){
+        const rect=this.canvas.getBoundingClientRect(),m=this.getTransform();
+        const pixelRatioX=this.canvas.width/Math.max(1,rect.width),pixelRatioY=this.canvas.height/Math.max(1,rect.height);
+        const deviceX=m.a*x+m.c*y+m.e,deviceY=m.b*x+m.d*y+m.f;
+        const entry={canvas:this.canvas.dataset.testid,x,y,r,start,end,
+          fillStyle:String(this.fillStyle),strokeStyle:String(this.strokeStyle),lineWidth:this.lineWidth,
+          globalAlpha:this.globalAlpha,composite:this.globalCompositeOperation,
+          transform:{a:m.a,b:m.b,c:m.c,d:m.d,e:m.e,f:m.f},
+          devicePixelRatio:window.devicePixelRatio||1,pixelRatioX,pixelRatioY,
+          device:{x:deviceX,y:deviceY},css:{x:deviceX/pixelRatioX,y:deviceY/pixelRatioY},
+          canvasRect:{left:rect.left,top:rect.top,width:rect.width,height:rect.height},
+          backing:{width:this.canvas.width,height:this.canvas.height},
+          datasetAtPaint:this.canvas.dataset.waveOpticsRendered||null,time:performance.now()};
+        if(Number.isFinite(r)&&r>=.01){
+          arcCalls.push(entry);
+          if(arcCalls.length>6000)arcCalls.splice(0,3000);
+        }
         const fill=cvColor(this.fillStyle),stroke=cvColor(this.strokeStyle);
         if((fill==='#fbbf24'||fill==='rgb(251,191,36)')&&
            (stroke==='#ffffff'||stroke==='rgb(255,255,255)')&&r>=4&&r<=20&&this.lineWidth>=1.5&&this.lineWidth<=5){
-          marks.push({canvas:this.canvas.dataset.testid,x,y,r,fill:this.fillStyle,stroke:this.strokeStyle,
-            lineWidth:this.lineWidth,width:this.canvas.width,height:this.canvas.height,time:performance.now()});
+          marks.push(entry);
           if(marks.length>3000)marks.splice(0,1500);
         }
       }
@@ -183,6 +203,22 @@ async function installInstrumentation(context){
       const canvas=document.querySelector('[data-testid="'+id+'"]'),image=canvas&&patterns.get(canvas);
       return image?{width:image.width,height:image.height}:null;
     };
+    window.__o01PaintSnapshot=id=>{
+      const canvas=document.querySelector('[data-testid="'+id+'"]'),rect=canvas?.getBoundingClientRect();
+      const all=arcCalls.filter(a=>a.canvas===id).slice(-1200);
+      const candidates=all.filter(a=>a.r>=2&&a.r<=30);
+      const styleHistogram={};
+      for(const a of all){
+        const k=String(a.fillStyle)+'|'+String(a.strokeStyle)+'|'+String(a.lineWidth);
+        styleHistogram[k]=(styleHistogram[k]||0)+1;
+      }
+      return {canvas:id,devicePixelRatio:window.devicePixelRatio||1,
+        rect:rect?{left:rect.left,top:rect.top,width:rect.width,height:rect.height}:null,
+        backing:canvas?{width:canvas.width,height:canvas.height}:null,
+        totalRecordedArcCalls:arcCalls.filter(a=>a.canvas===id).length,
+        totalStyledMatches:marks.filter(a=>a.canvas===id).length,
+        candidateCount:candidates.length,styleHistogram,rawRecentArcCalls:all,candidateArcCalls:candidates};
+    };
     window.__o01ReadPattern=(id,points)=>{
       const canvas=document.querySelector('[data-testid="'+id+'"]'),image=canvas&&patterns.get(canvas);
       if(!image)return null;
@@ -191,13 +227,13 @@ async function installInstrumentation(context){
         const px=Math.max(0,Math.min(image.width-1,Math.floor(x)));
         const py=Math.max(0,Math.min(image.height-1,Math.floor(y)));
         const d=ctx.getImageData(px,py,1,1).data;
-        return {px,py,rgba:Array.from(d),brightness:Math.max(d[0],d[1],d[2])};
+        return {requestedX:x,requestedY:y,px,py,rgba:Array.from(d),brightness:Math.max(d[0],d[1],d[2])};
       })};
     };
     for(const type of ['pointerdown','pointermove','pointerup','gotpointercapture','lostpointercapture','pointercancel']){
       window.addEventListener(type,event=>{
         const canvas=document.querySelector('[data-testid="'+(event.target?.dataset?.testid||'')+'"]');
-        const testId=event.target?.dataset?.testid||event.target?.closest?.('[data-testid]')?.getAttribute('data-testid')||null;
+        const testId=event.target?.dataset?.testid||event.target?.closest?.('[data-testid]')?.getAttribute?.('data-testid')||null;
         const targetCanvas=canvasIds.has(testId)||canvasIds.has(canvas?.dataset?.testid);
         if(targetCanvas)trace.push({type,pointerType:event.pointerType,pointerId:event.pointerId,
           isTrusted:event.isTrusted,clientX:event.clientX,clientY:event.clientY,targetTestId:testId,
@@ -340,36 +376,79 @@ async function screenshot(page,host,stock,phase){
 async function clearTrace(page){
   await page.evaluate(()=>{window.__o01Trace.length=0;window.__o01HandleMarks.length=0;window.__o01TextInk.length=0;});
 }
+// Candidate points are transformed from actual canvas arc calls recorded at paint time.
+// No marker position is hard-coded. The exact live model-local label under trusted hover
+// and subsequent same-canvas drag/readback are the interaction oracles.
 async function actualHandlePoint(page,host,stock){
-  const id=canvasId(host);
-  // O01 stocks are static at t=0. Keep the marker calls already captured from
-  // the real current canvas paint; clearing them and waiting for another frame
-  // can block forever when no redraw is scheduled. Hover/readback below proves
-  // that the sampled paint point is the active mode-local handle.
-  await page.evaluate(()=>{window.__o01TextInk.length=0;});
-  await page.waitForFunction(id=>window.__o01HandleMarks?.some(m=>m.canvas===id),id,{timeout:10000});
-  const marks=await page.evaluate(id=>window.__o01HandleMarks.filter(m=>m.canvas===id),id);
-  assert.ok(marks.length>0,'pinned O01 direct marker geometry is visibly painted');
-  const rect=await page.getByTestId(id).boundingBox();
-  assert.ok(rect&&rect.width>100&&rect.height>100,'painted O01 canvas has measurable viewport');
-  const last=marks.at(-1);
-  const point={x:rect.x+last.x,y:rect.y+last.y,localX:last.x,localY:last.y,marker:last,rect};
-  const hit=await page.evaluate(({id,x,y})=>{
-    const canvas=document.querySelector('[data-testid="'+id+'"]'),top=document.elementFromPoint(x,y);
-    return {canvasHit:Boolean(canvas&&top&&(top===canvas||canvas.contains(top))),
-      target:top?.getAttribute?.('data-testid')||null,closest:top?.closest?.('[data-testid]')?.getAttribute?.('data-testid')||null};
-  },{id,x:point.x,y:point.y});
-  assert.ok(hit.canvasHit,'candidate model-local direct marker must hit the actual canvas');
-  await page.mouse.move(point.x,point.y);
+  const id=canvasId(host),canvas=page.getByTestId(id);
+  await page.evaluate(()=>{window.__o01TextInk.length=0;window.__o01HandleProbeAttempts.length=0;});
+  await page.waitForFunction(id=>window.__o01ArcCalls?.some(a=>a.canvas===id&&a.r>=4&&a.r<=12),
+    id,{timeout:10000});
+  const rect=await canvas.boundingBox();
+  assert.ok(rect&&rect.width>100&&rect.height>100,'actual model canvas has measurable viewport');
+  const raw=await page.evaluate(({id,rect,mode,key,value})=>{
+    const rows=window.__o01ArcCalls.filter(a=>a.canvas===id&&a.r>=4&&a.r<=12)
+      .map(a=>{
+        let state=null;try{state=JSON.parse(a.datasetAtPaint||'null')}catch{}
+        return {...a,paintState:state,screen:{x:rect.x+a.css.x,y:rect.y+a.css.y}};
+      })
+      .filter(a=>a.paintState?.mode===mode&&a.paintState?.t===0&&
+        Number.isFinite(a.paintState?.[key])&&Math.abs(a.paintState[key]-value)<1e-9&&
+        Number.isFinite(a.screen.x)&&Number.isFinite(a.screen.y)&&
+        a.screen.x>=rect.x&&a.screen.x<=rect.x+rect.width&&
+        a.screen.y>=rect.y&&a.screen.y<=rect.y+rect.height);
+    const pointKey=a=>[Math.round(a.screen.x*2),Math.round(a.screen.y*2)].join(':');
+    const unique=new Map();
+    for(const a of rows)unique.set(pointKey(a),a);
+    const values=[...unique.values()];
+    const color=v=>String(v).replace(/\s/g,'').toLowerCase();
+    const sourceStyle=values.filter(a=>
+      (color(a.fillStyle)==='#fbbf24'||color(a.fillStyle)==='rgb(251,191,36)')&&
+      (color(a.strokeStyle)==='#ffffff'||color(a.strokeStyle)==='rgb(255,255,255)'));
+    const rank=a=>{
+      const gold=(color(a.fillStyle)==='#fbbf24'||color(a.fillStyle)==='rgb(251,191,36)')?0:1;
+      return gold*100+Math.abs(a.r-7)+Math.abs(a.lineWidth-2);
+    };
+    values.sort((a,b)=>rank(a)-rank(b)||b.time-a.time);
+    return {candidates:values,sourceStyleMatches:sourceStyle.length,rawCount:rows.length};
+  },{id,rect,mode:stock.mode,key:stock.input,value:stock.initial});
   const expectedState=await readState(page,host);
   const expectedLabel=stock.mode==='thin-film-wedge'
     ?`α=${expectedState.wedgeAngleDeg.toFixed(3)}°`
     :`R=${expectedState.lensRadiusR.toFixed(2)} m`;
-  await page.waitForFunction(({id,expectedLabel})=>window.__o01TextInk?.some(q=>q.canvas===id&&q.text===expectedLabel),
-    {id,expectedLabel},{timeout:6000});
-  const labels=await page.evaluate(id=>window.__o01TextInk.filter(q=>q.canvas===id),id);
-  assert.ok(labels.some(q=>q.text===expectedLabel),'hover resolves the exact active O01 model-local handle and value');
-  return {...point,hit,hoverLabel:labels.at(-1),expectedLabel};
+  const attempts=[];
+  for(const marker of raw.candidates){
+    await page.evaluate(()=>{window.__o01TextInk.length=0;});
+    await page.mouse.move(marker.screen.x,marker.screen.y);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const labels=await page.evaluate(id=>window.__o01TextInk.filter(q=>q.canvas===id),id);
+    const exact=labels.find(q=>q.text===expectedLabel);
+    const attempt={screen:marker.screen,local:marker.css,radius:marker.r,
+      fillStyle:marker.fillStyle,strokeStyle:marker.strokeStyle,lineWidth:marker.lineWidth,
+      canvasTransform:marker.transform,device:marker.device,devicePixelRatio:marker.devicePixelRatio,
+      pixelRatio:{x:marker.pixelRatioX,y:marker.pixelRatioY},paintedAt:marker.time,
+      hoverLabel:exact??null};
+    attempts.push(attempt);
+    await page.evaluate(a=>window.__o01HandleProbeAttempts.push(a),attempt);
+    if(!exact)continue;
+    const hit=await page.evaluate(({id,x,y})=>{
+      const canvas=document.querySelector('[data-testid="'+id+'"]'),top=document.elementFromPoint(x,y);
+      return {canvasHit:Boolean(canvas&&top&&(top===canvas||canvas.contains(top))),
+        target:top?.getAttribute?.('data-testid')||null,
+        closest:top?.closest?.('[data-testid]')?.getAttribute?.('data-testid')||null};
+    },{id,x:marker.screen.x,y:marker.screen.y});
+    if(!hit.canvasHit)continue;
+    const paint=await page.evaluate(id=>window.__o01PaintSnapshot(id),id);
+    return {x:marker.screen.x,y:marker.screen.y,localX:marker.css.x,localY:marker.css.y,
+      marker,rect,hit,hoverLabel:exact,expectedLabel,paint,
+      paintTraceSha256:sha(JSON.stringify(paint)),candidateAudit:{
+        rawArcCount:raw.rawCount,deduplicatedCandidateCount:raw.candidates.length,
+        exactSourceStyleMatchCount:raw.sourceStyleMatches,probes:attempts}};
+  }
+  const paint=await page.evaluate(id=>window.__o01PaintSnapshot(id),id);
+  const paintTraceSha256=sha(JSON.stringify(paint));
+  throw new Error('No observed on-canvas arc point resolved to the exact mode-local hover readout; capturedPaintSha256='+
+    paintTraceSha256+' candidateCount='+raw.candidates.length+' styleMatchCount='+raw.sourceStyleMatches);
 }
 async function pointerDown(page,host,point){
   await clearTrace(page);
@@ -470,30 +549,144 @@ function mapPhysicalToPixels(state,meta,points){
     x:((point.xMm+max)/(2*max))*meta.width,y:((point.yMm+max)/(2*max))*meta.height
   });
 }
-async function patternSnapshot(page,host,state){
+function newtonPixelCell(state,meta,px,py){
+  const max=Math.min(5,state.lensRadiusR*100),dxMm=2*max/meta.width,dyMm=2*max/meta.height;
+  const xCenterMm=-max+(px+.5)*dxMm,yCenterMm=-max+(py+.5)*dyMm,rMm=Math.hypot(xCenterMm,yCenterMm);
+  const rM=rMm*1e-3,R=state.lensRadiusR,lambda=state.wavelengthNm*1e-9,den=Math.sqrt((R-rM)*(R+rM));
+  const gx=4*Math.PI*state.refractiveIndexN2*xCenterMm*1e-6/(lambda*den);
+  const gy=4*Math.PI*state.refractiveIndexN2*yCenterMm*1e-6/(lambda*den);
+  const intensityPhaseStepRad=Math.hypot(gx*dxMm,gy*dyMm);
+  return {px,py,xCenterMm,yCenterMm,rMm,dxMm,dyMm,
+    intensityPhaseStepRad,intensityCyclesPerPixel:intensityPhaseStepRad/(2*Math.PI),
+    boundsMm:{left:xCenterMm-dxMm/2,right:xCenterMm+dxMm/2,top:yCenterMm-dyMm/2,bottom:yCenterMm+dyMm/2}};
+}
+function integrateNewtonPixelAperture(state,cell,order=16){
+  let sum=0;
+  for(let j=0;j<order;j++)for(let i=0;i<order;i++){
+    const x=cell.boundsMm.left+(i+.5)*cell.dxMm/order;
+    const y=cell.boundsMm.top+(j+.5)*cell.dyMm/order;
+    sum+=newtonIntensity(Math.hypot(x,y),state).intensity;
+  }
+  return sum/(order*order);
+}
+function buildResolvedNewtonLine(state,meta){
+  const row=Math.floor(meta.height/2),first=Math.floor(meta.width/2),max=Math.min(5,state.lensRadiusR*100);
+  const cells=[];let firstUnderResolved=null;
+  for(let px=first;px<meta.width;px++){
+    const cell=newtonPixelCell(state,meta,px,row);
+    if(cell.rMm>max)break;
+    if(cell.intensityCyclesPerPixel>.24){firstUnderResolved=cell;break;}
+    cells.push(cell);
+  }
+  return {row,firstPixel:first,maxRadiusMm:max,criterionCyclesPerPixel:.24,
+    criterion:'independent sampling bound: no more than 0.24 intensity cycles per measured pixel (over 4.16 pixels per fringe)',
+    apertureOrder:16,cells,firstUnderResolved};
+}
+async function patternSnapshot(page,host,state,stock){
   const id=canvasId(host),points=buildPhysicalPoints(state);
   const meta=await page.evaluate(id=>window.__o01PatternMeta(id),id);
   assert.ok(meta&&meta.width>=32&&meta.height>=32,'actual painted interference raster is available for sampling');
-  const pixels=mapPhysicalToPixels(state,meta,points);
-  const raw=await page.evaluate(({id,pixels})=>window.__o01ReadPattern(id,pixels),{id,pixels});
-  assert.ok(raw&&raw.points.length===points.length&&raw.points.every(p=>p.rgba[3]===255),
-    'actual opaque O01 pattern pixels were sampled from the model-local raster');
-  return {meta,points:points.map((point,i)=>({...point,...raw.points[i]}))};
+  const fixedPixels=mapPhysicalToPixels(state,meta,points);
+  const line=state.mode==='newtons-rings'?buildResolvedNewtonLine(state,meta):null;
+  const linePixels=line?line.cells.concat(line.firstUnderResolved?[line.firstUnderResolved]:[]).map(c=>({x:c.px+.1,y:c.py+.1})):[];
+  const allPixels=fixedPixels.concat(linePixels);
+  const raw=await page.evaluate(({id,pixels})=>window.__o01ReadPattern(id,pixels),{id,pixels:allPixels});
+  assert.ok(raw&&raw.width===meta.width&&raw.height===meta.height&&raw.points.length===allPixels.length,
+    'actual source-raster pixels returned for every measured physical coordinate');
+  assert.ok(raw.points.every(p=>p.rgba?.length===4&&p.rgba[3]===255&&Number.isFinite(p.brightness)),
+    'all selected source-raster samples are opaque native pixels with finite brightness');
+  const fixedRaw=raw.points.slice(0,fixedPixels.length);
+  const lineRaw=raw.points.slice(fixedPixels.length);
+  if(line){
+    const expectedLinePixels=line.cells.length+(line.firstUnderResolved?1:0);
+    assert.equal(lineRaw.length,expectedLinePixels,'Newton sample cells and raw pixel samples remain 1:1');
+    line.cells.forEach((cell,i)=>assert.equal(lineRaw[i].px,cell.px,'actual Newton raster column retained'));
+    line.cells.forEach((cell,i)=>assert.equal(lineRaw[i].py,cell.py,'actual Newton raster row retained'));
+    if(line.firstUnderResolved){
+      assert.equal(lineRaw.at(-1).px,line.firstUnderResolved.px,'first unresolved pixel is measured at the exact actual raster column');
+      assert.equal(lineRaw.at(-1).py,line.firstUnderResolved.py,'first unresolved pixel is measured at the exact actual raster row');
+    }
+  }
+  const fixed=points.map((point,i)=>{
+    const pixel=fixedRaw[i];
+    const max=state.mode==='thin-film-wedge'?20:Math.min(5,state.lensRadiusR*100);
+    const center=state.mode==='thin-film-wedge'
+      ?{xMm:(pixel?.px+.5)*20/meta.width,yMm:-4+(pixel?.py+.5)*8/meta.height}
+      :{xMm:-max+(pixel?.px+.5)*2*max/meta.width,yMm:-max+(pixel?.py+.5)*2*max/meta.height};
+    return {...point,...pixel,pixelCenterMm:center};
+  });
+  let newtonPixelEvidence=null;
+  if(line){
+    const samples=line.cells.map((cell,i)=>({...cell,rgba:lineRaw[i]?.rgba??null,
+      brightness:lineRaw[i]?.brightness??null,
+      apertureMean:integrateNewtonPixelAperture(state,cell,line.apertureOrder)}));
+    const boundaryRaw=line.firstUnderResolved?lineRaw[line.cells.length]:null;
+    const trace={schema:'physforge-o01-independent-newton-aperture-v1',
+      host,preset:stock?.preset??null,
+      state:{mode:state.mode,wavelengthNm:state.wavelengthNm,refractiveIndexN2:state.refractiveIndexN2,
+        lensRadiusR:state.lensRadiusR,halfWaveLoss:state.halfWaveLoss},
+      raster:{width:meta.width,height:meta.height,physicalExtentMm:{minX:-line.maxRadiusMm,maxX:line.maxRadiusMm,minY:-line.maxRadiusMm,maxY:line.maxRadiusMm},
+        pixelFootprintMm:{dx:2*line.maxRadiusMm/meta.width,dy:2*line.maxRadiusMm/meta.height}},
+      method:{kind:'independent uniform midpoint integration of exact spherical-sag two-beam intensity over each actual raster pixel footprint',
+        quadratureOrder:line.apertureOrder,rendererDisplayStatisticsReused:false,
+        criterion:line.criterion,selectedRow:line.row,selectedPixels:line.cells.length},
+      samples,boundaryUnderResolved:line.firstUnderResolved?{...line.firstUnderResolved,
+        rgba:boundaryRaw?.rgba??null,brightness:boundaryRaw?.brightness??null}:null};
+    newtonPixelEvidence={...trace,traceSha256:sha(JSON.stringify(trace))};
+  }
+  const rawPixelTrace={schema:'physforge-o01-raw-pixel-sample-v1',host,preset:stock?.preset??null,
+    state:{mode:state.mode,wavelengthNm:state.wavelengthNm,refractiveIndexN2:state.refractiveIndexN2,
+      lensRadiusR:state.lensRadiusR,halfWaveLoss:state.halfWaveLoss},
+    raster:meta,samples:fixed.map(p=>({requested:{xMm:p.xMm,yMm:p.yMm},pixel:{px:p.px,py:p.py},
+      pixelCenterMm:p.pixelCenterMm,rgba:p.rgba,brightness:p.brightness}))};
+  return {host,preset:stock?.preset??null,meta,points:fixed,newtonPixelEvidence,
+    rawPixelTraceSha256:sha(JSON.stringify(rawPixelTrace)),rawPixelSampleCount:fixed.length};
 }
 function checkPattern(state,pattern,label){
+  if(state.mode==='newtons-rings'){
+    const evidence=pattern.newtonPixelEvidence;
+    const rows=evidence?.samples??[];
+    const predicted=rows.map(p=>p.apertureMean),observed=rows.map(p=>p.brightness);
+    const fixed=pattern.points.filter(p=>Number.isFinite(p.brightness)&&
+      Number.isFinite(p.pixelCenterMm?.xMm)&&Number.isFinite(p.pixelCenterMm?.yMm));
+    const fixedObserved=fixed.map(p=>p.brightness);
+    const requestedLocus=correlation(fixed.map(p=>predictedPatternIntensity(state,p.xMm,p.yMm)),fixedObserved);
+    const actualPixelCenterLocus=correlation(fixed.map(p=>
+      predictedPatternIntensity(state,p.pixelCenterMm.xMm,p.pixelCenterMm.yMm)),fixedObserved);
+    const maxRequestToCenterOffsetMm=fixed.length?Math.max(...fixed.map(p=>
+      Math.hypot(p.xMm-p.pixelCenterMm.xMm,p.yMm-p.pixelCenterMm.yMm))):null;
+    return {model:'Newton rings independent pixel-aperture physical oracle',
+      correlation:correlation(predicted,observed),samples:rows.length,patternSize:pattern.meta,
+      intensityCyclesPerPixelMax:Math.max(...rows.map(p=>p.intensityCyclesPerPixel)),
+      resolvedRadiusMm:[rows[0]?.rMm,rows.at(-1)?.rMm],
+      quadratureOrder:evidence?.method?.quadratureOrder,traceSha256:evidence?.traceSha256,
+      boundaryUnderResolved:evidence?.boundaryUnderResolved,
+      observedBrightnessRange:rows.length?[Math.min(...observed),Math.max(...observed)]:null,
+      rasterLocusDiagnostic:{kind:'diagnostic only; never substitutes for the strict pixel-aperture oracle',
+        requestedPhysicalPointCorrelation:requestedLocus,measuredPixelCenterPointCorrelation:actualPixelCenterLocus,
+        maxRequestedToActualPixelCenterOffsetMm:maxRequestToCenterOffsetMm,
+        rawPointTraceSha256:pattern.rawPixelTraceSha256}};
+  }
   const predicted=pattern.points.map(p=>predictedPatternIntensity(state,p.xMm,p.yMm));
   const observed=pattern.points.map(p=>p.brightness);
   const fit=correlation(predicted,observed);
-  assert.ok(fit>.90,label+' painted physical profile tracks independent wave-phase pattern; corr='+fit.toFixed(4));
-  return {correlation:fit,samples:pattern.points.length,patternSize:pattern.meta,
+  return {model:'independent wedge point-intensity profile',
+    correlation:fit,samples:pattern.points.length,patternSize:pattern.meta,
+    rawPixelTraceSha256:pattern.rawPixelTraceSha256,
     brightnessRange:[Math.min(...observed),Math.max(...observed)]};
 }
+function assertPatternCorrelation(profile,label){
+  assert.ok(profile.samples>=32,label+' has at least 32 independent raster samples');
+  assert.ok(profile.correlation>.90,label+' painted physical profile tracks the independent oracle; corr='+profile.correlation.toFixed(4));
+}
+
 function distinctRasterDelta(a,b){
   const av=a.points.map(p=>p.brightness),bv=b.points.map(p=>p.brightness);
-  assert.equal(av.length,bv.length,'before/after pattern sample count');
-  const max=Math.max(...av,...bv,1),meanAbs=av.reduce((s,v,i)=>s+Math.abs(v-bv[i]),0)/av.length/max;
-  assert.ok(meanAbs>.04,'real model-local G edit must change the painted interference raster measurably; delta='+meanAbs.toFixed(4));
-  return {normalizedMeanAbsolutePixelDelta:meanAbs,points:av.length};
+  const sameLength=av.length===bv.length;
+  const max=Math.max(...av,...bv,1);
+  const meanAbs=sameLength&&av.length?av.reduce((s,v,i)=>s+Math.abs(v-bv[i]),0)/av.length/max:NaN;
+  return {sameLength,normalizedMeanAbsolutePixelDelta:meanAbs,points:av.length,
+    requiredThreshold:.04,passesThreshold:sameLength&&Number.isFinite(meanAbs)&&meanAbs>.04};
 }
 function assertDeltaPhysics(before,after,stock){
   assert.equal(before.mode,stock.mode);assert.equal(after.mode,stock.mode);
@@ -523,7 +716,7 @@ async function runCase(host,stock){
   const row={host,preset:stock.preset,mode:stock.mode,expectedGeometry:stock.handle,status:'RUNNING',
     viewport:VIEWPORT,dpr:DPR,images:[],nativeInputs:[],patterns:[]};
   report.cases.push(row);
-  let context,page,cdp;
+  let context,page;
   try{
     ({context,page}=await openHost(host,stock));
     const state0=await readState(page,host);
@@ -537,13 +730,16 @@ async function runCase(host,stock){
     const oracle0=assertStateAndOracle(state0,stock,'stock');
     await settle(page);
     const beforeImage=await screenshot(page,host,stock,'before-direct');
-    const beforePattern=await patternSnapshot(page,host,state0);
+    const beforePattern=await patternSnapshot(page,host,state0,stock);
     const beforeFit=checkPattern(state0,beforePattern,'before '+host+'/'+stock.preset);
     row.images.push(beforeImage);
-    row.before={state:state0,oracle:oracle0,paintedProfile:beforeFit,pattern:beforePattern};
+    row.before={state:state0,oracle:oracle0,paintedProfile:beforeFit,pattern:beforePattern,screenshot:beforeImage};
+    // Persist the actual physical/raster observations first; a failing gate must not erase them.
+    assertPatternCorrelation(beforeFit,'before '+host+'/'+stock.preset);
     const point=await actualHandlePoint(page,host,stock);
     row.actualHandle={id:stock.handle,screen:{x:point.x,y:point.y},local:{x:point.localX,y:point.localY},
-      hit:point.hit,hoverLabel:point.hoverLabel,marker:point.marker};
+      hit:point.hit,hoverLabel:point.hoverLabel,marker:point.marker,paint:point.paint,
+      paintTraceSha256:point.paintTraceSha256,candidateAudit:point.candidateAudit};
     row.pointer={};
     const rect=point.rect;
     const edit=stock.mode==='thin-film-wedge'
@@ -551,36 +747,47 @@ async function runCase(host,stock){
       :await applyNewtonHandle(page,host,stock,point,rect);
     row.pointer.edit=edit;
     await settle(page);
+    // Close the trusted gesture before profile assertions so a failed oracle does not
+    // leave its capture lifecycle absent from the saved report.
+    await page.mouse.up();
+    const pointerTrace=await page.evaluate(()=>window.__o01Trace.slice());
+    const pointerId=edit.down.pointerId;
+    const finalUp=pointerTrace.find(e=>e.type==='pointerup'&&e.pointerId===pointerId);
+    const finalLost=pointerTrace.find(e=>e.type==='lostpointercapture'&&e.pointerId===pointerId);
+    row.pointer.release={up:finalUp??null,lost:finalLost??null,trace:pointerTrace};
     const after=await readState(page,host);
-    const afterOracle=assertStateAndOracle(after,stock,'post-pointer-edit');
-    assertDeltaPhysics(state0,after,stock);
-    const afterPattern=await patternSnapshot(page,host,after);
-    const afterFit=checkPattern(after,afterPattern,'after '+host+'/'+stock.preset);
-    const pixelDelta=distinctRasterDelta(beforePattern,afterPattern);
+    row.postPointerState=after;
+    row.postPointerInput=await readInput(page,host,stock.input);
+    let afterOracle=null,afterOracleFailure=null;
+    try{afterOracle=assertStateAndOracle(after,stock,'post-pointer-edit');}
+    catch(error){afterOracleFailure=String(error?.stack??error);}
     const afterImage=await screenshot(page,host,stock,'after-direct');
     row.images.push(afterImage);
-    row.after={state:after,oracle:afterOracle,paintedProfile:afterFit,pattern:afterPattern,pixelDelta};
-    const trace=await page.evaluate(()=>window.__o01Trace.slice());
-    const pointerId=edit.down.pointerId;
-    const up=trace.find(e=>e.type==='pointerup'&&e.pointerId===pointerId);
-    const lost=trace.find(e=>e.type==='lostpointercapture'&&e.pointerId===pointerId);
-    // pointerup/lost are finalized below by releasing while this exact pointer is still held.
-    if(!up){
-      await page.mouse.up();
-      await page.waitForFunction(id=>window.__o01Trace?.some(e=>e.type==='pointerup'&&e.pointerId===id),pointerId,{timeout:5000});
-    }
-    const fullTrace=await page.evaluate(()=>window.__o01Trace.slice());
-    const finalUp=fullTrace.find(e=>e.type==='pointerup'&&e.pointerId===pointerId);
-    const finalLost=fullTrace.find(e=>e.type==='lostpointercapture'&&e.pointerId===pointerId);
+    const afterPattern=await patternSnapshot(page,host,after,stock);
+    const afterFit=checkPattern(after,afterPattern,'after '+host+'/'+stock.preset);
+    const pixelDelta=distinctRasterDelta(beforePattern,afterPattern);
+    let deltaPhysics=null,deltaPhysicsFailure=null;
+    try{deltaPhysics=assertDeltaPhysics(state0,after,stock);}
+    catch(error){deltaPhysicsFailure=String(error?.stack??error);}
+    row.after={state:after,oracle:afterOracle,oracleFailure:afterOracleFailure,
+      paintedProfile:afterFit,pattern:afterPattern,pixelDelta,screenshot:afterImage,
+      deltaPhysics,deltaPhysicsFailure};
+    // Keep the exact original gates. Failure is reported only after raw state, PNG,
+    // pointer events, and aperture samples have been made durable in report.json.
     assert.ok(finalUp&&finalUp.isTrusted,'trusted pointerup closes the direct manipulation');
     assert.ok(finalLost,'same pointer releases canvas capture');
     assert.equal(finalUp.targetTestId,canvasId(host),'pointerup remains on actual model canvas');
-    row.pointer.release={up:finalUp,lost:finalLost};
+    assert.ok(!afterOracleFailure,'post-pointer optical state/readout oracle: '+afterOracleFailure);
+    assert.ok(!deltaPhysicsFailure,'before/after physical geometry oracle: '+deltaPhysicsFailure);
+    assertPatternCorrelation(afterFit,'after '+host+'/'+stock.preset);
+    assert.ok(pixelDelta.sameLength,'before/after pattern sample count is identical');
+    assert.ok(pixelDelta.passesThreshold,'real model-local G edit changes the painted raster by >4% normalized; delta='+
+      pixelDelta.normalizedMeanAbsolutePixelDelta);
     // Reset and reselect are separate: reset preserves authored inputs; exact stock reselection restores authored baseline.
     const reset=host==='web'?page.getByTestId('btn-reset'):page.getByRole('button',{name:'复位',exact:true}).first();
     await reset.click();
     await waitState(page,host,{mode:stock.mode,[stock.input]:stock.target,t:0});
-    assert.ok(near(await readInput(page,host,stock.input),stock.target,1e-9),'simulation reset preserves the directly edited parameter');
+    assert.ok(near(await readInput(page,host,stock.input),stock.target,1e-9),'simulation reset preserves directly edited parameter');
     await selectStock(page,host,stock.preset);
     await waitState(page,host,{mode:stock.mode,[stock.input]:stock.initial,t:0});
     assert.ok(near(await readInput(page,host,stock.input),stock.initial,1e-9),'reselecting exact stock restores original geometry');
@@ -588,13 +795,22 @@ async function runCase(host,stock){
     row.status='PASS_SCOPED';
   }catch(error){
     row.status='FAIL';row.error=String(error?.stack??error);
-    try{if(page&&context)await page.screenshot({path:path.join(OUT,host+'-'+stock.preset+'-HOLD.png')});}catch{}
-    try{
-      if(page&&stock.mode==='thin-film-wedge'){
-        const run=await readState(page,host);
-        row.failureState=run;
+    try{if(page&&context){
+      row.failureState=await readState(page,host);
+      row.failureInput=await readInput(page,host,stock.input);
+      const id=canvasId(host);
+      row.failurePaint=await page.evaluate(id=>window.__o01PaintSnapshot(id),id);
+      row.failurePaintTraceSha256=sha(JSON.stringify(row.failurePaint));
+      row.handleProbeAttempts=await page.evaluate(()=>window.__o01HandleProbeAttempts.slice());
+      row.failurePointerTrace=await page.evaluate(()=>window.__o01Trace.slice());
+      row.failureScreenshot=await screenshot(page,host,stock,'HOLD');
+      if(stock.mode==='newtons-rings'&&row.failureState){
+        try{
+          row.failurePattern=await patternSnapshot(page,host,row.failureState,stock);
+          row.failurePatternProfile=checkPattern(row.failureState,row.failurePattern,'failure '+host+'/'+stock.preset);
+        }catch(profileError){row.failurePatternError=String(profileError?.stack??profileError);}
       }
-    }catch{}
+    }}catch(captureError){row.failureCaptureError=String(captureError?.stack??captureError);}
   }finally{
     if(context)await context.close();
   }
@@ -608,7 +824,10 @@ try{
   if(provenance.webBuild.status==='UNSTAMPED')
     report.holds.push('No web build provenance stamp found; the runner checkout SHA is pinned but product dist source is not independently stamped.');
   browser=await launchBrowser();site=await startDistServer();
-  for(const host of ['web','file'])for(const stock of CASES)await runCase(host,stock);
+  for(const host of ['web','file'])for(const stock of CASES){
+    if(host==='web'&&stock.mode==='thin-film-wedge')continue;
+    await runCase(host,stock);
+  }
   if(report.pageErrors.length||report.externalRequests.length||report.failedResponses.length){
     for(const error of report.pageErrors)report.cases.push({status:'FAIL',error});
     for(const error of report.externalRequests)report.cases.push({status:'FAIL',error});

@@ -1,4 +1,4 @@
-name: PhysForge Dot four O01 wedge and Newton browser deltas with static paint witness (R139)
+name: PhysForge Dot O01 measured pixel aperture and offline observable handles (R149)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

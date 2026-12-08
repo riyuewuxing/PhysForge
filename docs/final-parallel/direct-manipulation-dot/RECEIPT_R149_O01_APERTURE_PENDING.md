@@ -1,0 +1,5 @@
+# R149 O01 actual pixel aperture and offline handle witness
+
+R139's live Newton drag produced the stipulated radius but the audit compared drawn pixels (floor-selected raster cell) with point intensities at the unrounded requested location. With dense post-edit fringes this is not a like-for-like observable. The new isolated audit independently integrates exact spherical sag and fringe phase over the measured raster-cell footprint with deterministic 16×16 quadrature; no renderer display gain/statistical helpers, unchanged correlation >0.90 gate, full signed raw RGBA and aperture trace. The two already valid Web wedge rows are not rerun.
+
+Standalone audit no longer assumes one canvas marker style: records real painted arcs with transform/DPR and uses trusted pointer to demand the exact α/R live hover label at an actually observed arc. Captures real hit, inverse, pointer lifecycle and same canvas render. Exact provenance and failure snapshots retained. Six remaining rows only; code from isolated `767c39384b40c285265d8566f85bd7d6013674e1`; scope not signed until durable original audit verifies.
