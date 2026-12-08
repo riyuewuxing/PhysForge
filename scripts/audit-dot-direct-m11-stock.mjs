@@ -18,7 +18,12 @@ const VIEW_DATASET = 'pendulumFraming';
 const WIDTH = 1440;
 const HEIGHT = 900;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.resolve(ROOT, process.argv.includes('--web-followup') ? 'artifacts/dot-direct-m11-web-followup' : 'artifacts/dot-direct-m11-stock');
+const OUT = path.resolve(ROOT, process.argv.includes('--pointer-diagnostic')
+  ? 'artifacts/dot-direct-m11-pointer-diagnostic'
+  : process.argv.includes('--web-followup')
+    ? 'artifacts/dot-direct-m11-web-followup'
+    : 'artifacts/dot-direct-m11-stock');
+const POINTER_DIAGNOSTIC_PRESETS = new Set(['large-angle-nonisochronous', 'forced-resonance-peak']);
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const CASES = [
@@ -465,6 +470,194 @@ async function pauseIfRunning(page, offline) {
   const label = (await play.getAttribute('aria-label') || '') + ' ' + await play.innerText();
   if (/暂停/.test(label)) await play.click();
 }
+
+async function installM11PointerTrace(page) {
+  await page.locator(selector(false)).evaluate((canvas, names) => {
+    const key = '__physforgeM11PointerTrace';
+    canvas[key] = [];
+    const parse = value => {
+      try { return value ? JSON.parse(value) : null; } catch { return null; }
+    };
+    const record = (type, phase, eventData) => {
+      const rect = canvas.getBoundingClientRect();
+      const viewport = parse(canvas.dataset[names.view]);
+      const frame = parse(canvas.dataset[names.frame]);
+      const sx = eventData.clientX - rect.left;
+      const sy = eventData.clientY - rect.top;
+      let world = null;
+      if (viewport && Number.isFinite(viewport.width) && Number.isFinite(viewport.height) &&
+          Number.isFinite(viewport.scale) && viewport.scale > 0 && rect.width > 0 && rect.height > 0) {
+        const x = sx * viewport.width / rect.width;
+        const y = sy * viewport.height / rect.height;
+        const ppm = Math.max(1e-6, Math.min(viewport.width, viewport.height) * 0.24 * viewport.scale);
+        world = {
+          x: (x - (0.45 * viewport.width + viewport.offsetX)) / ppm,
+          y: -((y - (0.5 * viewport.height + viewport.offsetY)) / ppm)
+        };
+      }
+      let captured = false;
+      try { captured = canvas.hasPointerCapture(eventData.pointerId); } catch {}
+      const entry = {
+        type, phase, at: performance.now(),
+        pointerId: eventData.pointerId, pointerType: eventData.pointerType,
+        button: eventData.button, buttons: eventData.buttons,
+        client: { x: eventData.clientX, y: eventData.clientY },
+        canvasCss: { x: sx, y: sy },
+        computedWorld: world,
+        targetTestId: eventData.targetTestId,
+        hasPointerCapture: captured,
+        cursorInline: canvas.style.cursor || null,
+        cursorComputed: getComputedStyle(canvas).cursor,
+        rendered: frame,
+        viewport
+      };
+      canvas[key].push(entry);
+      if (canvas[key].length > 300) canvas[key].splice(0, canvas[key].length - 300);
+    };
+    const types = ['pointermove', 'pointerdown', 'gotpointercapture', 'pointerup',
+      'lostpointercapture', 'pointercancel'];
+    for (const type of types) {
+      for (const capture of [true, false]) {
+        canvas.addEventListener(type, event => {
+          const data = {
+            pointerId: event.pointerId, pointerType: event.pointerType,
+            button: event.button, buttons: event.buttons,
+            clientX: event.clientX, clientY: event.clientY,
+            targetTestId: event.target?.getAttribute?.('data-testid') || null
+          };
+          record(type, capture ? 'native-capture-before-react' : 'native-target-before-root-react', data);
+          requestAnimationFrame(() => record(type, 'post-react-frame', data));
+        }, { capture, passive: true });
+      }
+    }
+    canvas.dataset.m11PointerTraceInstalled = 'true';
+  }, { frame: FRAME_DATASET, view: VIEW_DATASET });
+}
+
+async function runPointerDiagnosticCase(page, row, errors, report) {
+  const result = {
+    id: MODEL + '/' + row.preset,
+    transport: 'web',
+    status: 'DIAGNOSTIC_HOLD',
+    scope: 'native pointer phase/capture and exact measured-locus diagnosis for two previously unverified benign M11 geometry gestures; not a full acceptance row'
+  };
+  try {
+    await selectPreset(page, false, row.preset);
+    const before = await currentFrame(page, false);
+    assert.ok(before.rendered && before.viewport, row.preset + ' missing actual frame/viewport');
+    for (const [key, expected] of Object.entries(row.stock)) {
+      if (key === 'mode') assert.equal(before.rendered[key], expected, row.preset + ' stock mode');
+      else close(row.preset + ' source stock ' + key, before.rendered[key], expected, 2e-8);
+    }
+    const independent = assertInitialPhysics(before.rendered, row.stock, row.preset + ' pointer diagnostic source');
+    const startWorld = {
+      x: before.rendered.lengthL * Math.sin(before.rendered.thetaRad),
+      y: -before.rendered.lengthL * Math.cos(before.rendered.thetaRad)
+    };
+    const angle = row.pose.angleDeg * Math.PI / 180;
+    const targetWorld = {
+      x: row.pose.lengthL * Math.sin(angle),
+      y: -row.pose.lengthL * Math.cos(angle)
+    };
+    const start = worldToPage(before, startWorld, row.preset + ' exact current bob');
+    const end = worldToPage(before, targetWorld, row.preset + ' physically valid target bob');
+    const v = before.viewport;
+    const rect = before.rect;
+    const ppm = Math.max(1e-6, Math.min(v.width, v.height) * 0.24 * v.scale);
+    const worldToCanvasCss = point => ({
+      x: (0.45 * v.width + v.offsetX + point.x * ppm) * rect.width / v.width,
+      y: (0.5 * v.height + v.offsetY - point.y * ppm) * rect.height / v.height
+    });
+    const targetCanvasCss = worldToCanvasCss(targetWorld);
+    const targetLocus = {
+      world: targetWorld,
+      canvasCss: targetCanvasCss,
+      normalizedCanvas: { x: targetCanvasCss.x / rect.width, y: targetCanvasCss.y / rect.height },
+      viewport: v,
+      viewportWorldBounds: v.bounds ?? v.worldBounds ?? v.lane ?? null,
+      insideActualCanvas: targetCanvasCss.x >= 0 && targetCanvasCss.x <= rect.width &&
+        targetCanvasCss.y >= 0 && targetCanvasCss.y <= rect.height,
+      page: end
+    };
+    result.presetFrame = before.rendered;
+    result.independentInitialPhysics = independent;
+    result.locus = { startWorld, target: targetLocus, pageStart: start, canvasRect: rect,
+      expectedHandleId: 'initial-bob-pose',
+      mapping: 'same measured pendulumFraming inverse used by worldToPage; target is validated inside the actual CSS canvas' };
+    assert.ok(targetLocus.insideActualCanvas, row.preset + ' target bob is not on the actual canvas lattice: ' + JSON.stringify(targetLocus));
+    const paint = await inspectBobPaintAt(page, start, row.preset);
+    result.startBobRasterProbe = paint;
+    assert.ok(paint.readable && paint.blueBobProbe.bluePixelsWithinRadius >= 80 &&
+      paint.blueBobProbe.bluePixelsWithinCore10x10 >= 20,
+      row.preset + ' must begin on the actual painted blue bob; raster proof: ' + JSON.stringify(paint));
+    const directHit = await hitTest(page, false, start);
+    result.elementHit = directHit;
+    assert.ok(directHit.isCanvas, row.preset + ' bob is obscured: ' + JSON.stringify(directHit));
+    await installM11PointerTrace(page);
+    const canvas = page.locator(selector(false));
+    await page.mouse.move(start.x, start.y);
+    await page.waitForTimeout(150);
+    const hover = await canvas.evaluate(el => ({
+      inlineCursor: el.style.cursor || null,
+      computedCursor: getComputedStyle(el).cursor,
+      trace: el.__physforgeM11PointerTrace || []
+    }));
+    result.hoverPickEvidence = {
+      ...hover,
+      interpretation: hover.computedCursor === 'pointer'
+        ? 'Stage cursor indicates its pickControlHandle selected a direct handle at this measured bob locus.'
+        : 'No pointer cursor was observed at the measured bob; canvas hit alone does not establish a direct-handle pick.'
+    };
+    if (hover.computedCursor === 'pointer') {
+      await page.mouse.down();
+      try {
+        await page.mouse.move(end.x, end.y, { steps: 5 });
+      } finally {
+        await page.mouse.up();
+      }
+      await page.waitForTimeout(120);
+    } else {
+      result.gestureDisposition = 'NOT_ATTEMPTED: no direct-handle hover selection; avoided turning the diagnostic into a camera-pan gesture';
+    }
+    const after = await currentFrame(page, false);
+    result.afterPointerFrame = after.rendered;
+    result.finalViewport = after.viewport;
+    result.nativePointerTrace = await canvas.evaluate(el => el.__physforgeM11PointerTrace || []);
+    result.nativeCaptureSummary = {
+      pointerDownCount: result.nativePointerTrace.filter(e => e.type === 'pointerdown' && e.phase === 'native-capture-before-react').length,
+      gotPointerCaptureCount: result.nativePointerTrace.filter(e => e.type === 'gotpointercapture').length,
+      capturedDuringMoveCount: result.nativePointerTrace.filter(e => e.type === 'pointermove' && e.hasPointerCapture).length,
+      lostPointerCaptureCount: result.nativePointerTrace.filter(e => e.type === 'lostpointercapture').length,
+      pointerMovesWhilePressed: result.nativePointerTrace.filter(e => e.type === 'pointermove' && e.buttons > 0).length,
+      cursorValues: [...new Set(result.nativePointerTrace.map(e => e.cursorComputed))]
+    };
+    result.parameterDelta = {
+      lengthL: after.rendered.lengthL - before.rendered.lengthL,
+      initialAngleDeg: after.rendered.initialAngleDeg - before.rendered.initialAngleDeg
+    };
+    result.directInverseReadback = {
+      expected: { lengthL: row.pose.lengthL, initialAngleDeg: row.pose.angleDeg },
+      actual: { lengthL: after.rendered.lengthL, initialAngleDeg: after.rendered.initialAngleDeg },
+      exactExpectedPoseObserved: Math.abs(after.rendered.lengthL - row.pose.lengthL) < 1e-10 &&
+        Math.abs(after.rendered.initialAngleDeg - row.pose.angleDeg) < 1e-10,
+      stayedAtResetTime: after.rendered.t === 0
+    };
+    result.browserErrors = errors;
+    result.failureImage = await capture(page, false, 'm11-' + row.preset + '-pointer-diagnostic', report);
+    if (result.hoverPickEvidence.computedCursor === 'pointer' &&
+        result.directInverseReadback.exactExpectedPoseObserved &&
+        result.directInverseReadback.stayedAtResetTime && errors.length === 0) {
+      result.status = 'PASS_POINTER_DIAGNOSTIC_DIRECT_INVERSE';
+    }
+  } catch (error) {
+    result.error = String(error?.stack || error);
+    result.browserErrors = errors;
+    try { result.failureImage = await capture(page, false, 'm11-' + row.preset + '-pointer-diagnostic-HOLD', report); } catch {}
+  } finally {
+    report.rows.push(result);
+  }
+}
+
 async function runCase(page, offline, transport, row, errors, report) {
   const result = {
     id: MODEL + '/' + row.preset, transport, status: 'HOLD',
@@ -672,16 +865,24 @@ async function openOffline(browser, file) {
   return { context, page, errors };
 }
 async function main() {
+  const pointerDiagnostic = process.argv.includes('--pointer-diagnostic');
   const webFollowup = process.argv.includes('--web-followup');
-  const selectedCases = webFollowup ? CASES.filter(row => WEB_FOLLOWUP_PRESETS.has(row.preset)) : CASES;
-  assert.equal(webFollowup ? selectedCases.length : CASES.length, webFollowup ? 4 : CASES.length,
+  assert.ok(!(pointerDiagnostic && webFollowup), 'choose one M11 audit mode');
+  const selectedCases = pointerDiagnostic
+    ? CASES.filter(row => POINTER_DIAGNOSTIC_PRESETS.has(row.preset))
+    : webFollowup ? CASES.filter(row => WEB_FOLLOWUP_PRESETS.has(row.preset)) : CASES;
+  assert.equal(pointerDiagnostic ? selectedCases.length : webFollowup ? selectedCases.length : CASES.length,
+    pointerDiagnostic ? 2 : webFollowup ? 4 : CASES.length,
     'unexpected M11 audit case selection');
   fs.mkdirSync(OUT, { recursive: true });
   const report = {
-    mission: webFollowup
-      ? 'M11 web-only diagnostic of four previously unverified direct-input cases; do not replay offline or prior pass'
-      : 'M11 safe stock direct-input coverage; five untested presets, reuse first named proof',
-    runMode: webFollowup ? 'WEB_ONLY_FOUR_UNVERIFIED_CASES' : 'FULL_WEB_AND_FILE',
+    mission: pointerDiagnostic
+      ? 'M11 web-only native pointer-phase/capture and measured target-locus diagnosis for two prior direct-geometry HOLDs'
+      : webFollowup
+        ? 'M11 web-only diagnostic of four previously unverified direct-input cases; do not replay offline or prior pass'
+        : 'M11 safe stock direct-input coverage; five untested presets, reuse first named proof',
+    runMode: pointerDiagnostic ? 'WEB_ONLY_TWO_NATIVE_POINTER_DIAGNOSTICS' : webFollowup ? 'WEB_ONLY_FOUR_UNVERIFIED_CASES' : 'FULL_WEB_AND_FILE',
+    auditScriptBase: '351aa1ce283c9a040886341524f09cf73c309c4c',
     productBase: PRODUCT_BASE,
     sourceRevision: sourceRevision(),
     reusedPriorProof: {
@@ -695,7 +896,11 @@ async function main() {
       preset: row.preset, mode: row.stock.mode, scalarKeys: row.groupKeys, scalarEdit: row.scalar,
       directPose: row.pose, motionOracle: row.motion
     })),
-    notRun: webFollowup ? [
+    notRun: pointerDiagnostic ? [
+      'Only two safe M11 web geometry rows are sampled. No offline/file cases or scalar-only checks are run.',
+      'Damped-phase-spiral and zero-angle-equilibrium web checks are excluded here because the preceding run showed their visible scalar trigger absent; the root owns the model-anchor correction.',
+      'Playback, reset, strict qualification, custom presets and hardware are NOT_RUN by this diagnostic.'
+    ] : webFollowup ? [
       'small-angle-pendulum-reference direct proof is reused; not replayed.',
       'undamped-resonance web direct proof is reused; not replayed.',
       'All standalone/file-origin cases are intentionally NOT_RUN in this web-only follow-up.',
@@ -715,9 +920,13 @@ async function main() {
     serverInfo = await startDistServer();
     report.webOrigin = serverInfo.origin;
     web = await openWeb(browser, serverInfo.origin);
-    for (const row of selectedCases) await runCase(web.page, false, 'web', row, web.errors, report);
+    if (pointerDiagnostic) {
+      for (const row of selectedCases) await runPointerDiagnosticCase(web.page, row, web.errors, report);
+    } else {
+      for (const row of selectedCases) await runCase(web.page, false, 'web', row, web.errors, report);
+    }
 
-    if (!webFollowup) {
+    if (!webFollowup && !pointerDiagnostic) {
       const file = await exportStandalone(report);
       offline = await openOffline(browser, file);
       for (const row of selectedCases) await runCase(offline.page, true, 'file', row, offline.errors, report);
@@ -734,10 +943,10 @@ async function main() {
   console.log(JSON.stringify(report, null, 2));
   const holds = report.rows.filter(row => !row.status.startsWith('PASS'));
   if (holds.length) {
-    console.error('DOT_DIRECT_M11_STOCK: HOLD (' + holds.length + '/' + report.rows.length + ')');
+    console.error((pointerDiagnostic ? 'DOT_DIRECT_M11_POINTER_DIAGNOSTIC' : 'DOT_DIRECT_M11_STOCK') + ': HOLD (' + holds.length + '/' + report.rows.length + ')');
     process.exitCode = 1;
   } else {
-    console.log('DOT_DIRECT_M11_STOCK: PASS (' + report.rows.length + '/' + report.rows.length + ')');
+    console.log((pointerDiagnostic ? 'DOT_DIRECT_M11_POINTER_DIAGNOSTIC' : 'DOT_DIRECT_M11_STOCK') + ': PASS (' + report.rows.length + '/' + report.rows.length + ')');
   }
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
