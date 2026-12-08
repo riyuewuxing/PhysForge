@@ -120,12 +120,14 @@ function solveCollision(m2, e, u1 = 2.6, u2 = 0) {
 function assertCollisionSamples(row, label, massRatio, restitution, samples) {
   const analytic = solveCollision(massRatio, restitution);
   assert.ok(close(samples.before.actualT, 0.5, 0.10), label + ' pre-contact actual simulation time');
+  assert.ok(close(samples.before.pauseDrift, 0, 1e-6), label + ' pre-contact paused clock is stable');
   assert.ok(samples.before.actualT < row.contactTime, label + ' pre-contact sample precedes first contact');
   assert.ok(close(samples.before.frame.primaryVx, 2.6, 0.08), label + ' pre-contact primary velocity');
   assert.ok(close(samples.before.frame.secondaryVx, 0, 0.08), label + ' pre-contact secondary velocity');
   assert.ok(close(samples.before.frame.totalMomentumX, 2.6, 0.08), label + ' pre-contact total momentum');
   assert.ok(close(samples.before.frame.kineticEnergy, 3.38, 0.12), label + ' pre-contact kinetic energy');
   assert.ok(close(samples.after.actualT, 1.0, 0.12), label + ' post-contact actual simulation time');
+  assert.ok(close(samples.after.pauseDrift, 0, 1e-6), label + ' post-contact paused clock is stable');
   assert.ok(samples.after.actualT > row.contactTime, label + ' post-contact sample follows first contact');
   assert.ok(samples.after.frame.rapierActive === 1 && samples.after.frame.engineUnavailable === 0, label + ' real Rapier collision engine is active');
   assert.ok(close(samples.after.frame.primaryVx, analytic.v1, 0.15), label + ' independent 1D collision primary velocity');
@@ -201,7 +203,9 @@ async function runCollision(page, host, setup, row, phaseLabel) {
   await screenshot(page, host, setup.id, phaseLabel + '-initial', row);
   row.clock = { speed: await setSpeed(page) };
   const before = await sampleAt(page, host, 0.5, phaseLabel + '-pre-contact', row);
+  await screenshot(page, host, setup.id, phaseLabel + '-pre-contact', row);
   const after = await sampleAt(page, host, 1.0, phaseLabel + '-post-contact', row);
+  await screenshot(page, host, setup.id, phaseLabel + '-post-contact', row);
   row[phaseLabel].samples = { before, after };
 }
 async function dragCollisionMass(page, host, setup, row) {
@@ -317,7 +321,7 @@ async function runSpring(page, host, setup, row) {
     assertions.push(() => assert.ok(close(s.frame.springPotentialEnergy, uEnergy, 3e-5), host + '/' + s.label + ' spring potential energy'));
     assertions.push(() => assert.ok(close(s.frame.springMechanicalEnergy, 19.53125, 5e-5), host + '/' + s.label + ' total oscillator energy'));
   }
-  row.pendingAssertions = assertions;
+  return assertions;
 }
 async function runCase(browser, site, host, setup, fixture) {
   const row = {
@@ -350,7 +354,7 @@ async function runCase(browser, site, host, setup, fixture) {
     row.actualInitial = await readState(page, host);
     await screenshot(page, host, setup.id, 'loaded-stock', row);
     if (setup.id === 'ideal-spring-oscillator') {
-      await runSpring(page, host, setup, row);
+      row._pendingAssertions = await runSpring(page, host, setup, row);
     } else {
       row.contactTime = (0.6 - (-1.8) - 0.25 - 0.25) / 2.6;
       await runCollision(page, host, setup, row, 'stockPhysics');
@@ -368,7 +372,9 @@ async function runCase(browser, site, host, setup, fixture) {
       };
       row.clock = { speed: await setSpeed(page) };
       const before = await sampleAt(page, host, 0.5, 'edited-pre-contact', row);
+      await screenshot(page, host, setup.id, 'edited-pre-contact', row);
       const after = await sampleAt(page, host, 1.0, 'edited-post-contact', row);
+      await screenshot(page, host, setup.id, 'edited-post-contact', row);
       row.editedPhysics.samples = { before, after };
     }
     await screenshot(page, host, setup.id, 'final', row);
@@ -376,7 +382,7 @@ async function runCase(browser, site, host, setup, fixture) {
 
     const assertions = [];
     if (setup.id === 'ideal-spring-oscillator') {
-      assertions.push(...(row.pendingAssertions || []));
+      assertions.push(...(row._pendingAssertions || []));
     } else {
       const stockParams = row.stockPhysics.params;
       const expectedStock = setup;
@@ -391,6 +397,7 @@ async function runCase(browser, site, host, setup, fixture) {
       assertions.push(() => assert.ok(row.directInput.pointerTrace.some(e => e.type === 'pointerdown') && row.directInput.pointerTrace.some(e => e.type === 'pointermove') && row.directInput.pointerTrace.some(e => e.type === 'pointerup'), host + '/' + setup.id + ' actual browser pointer sequence captured'));
       assertions.push(() => assert.ok(row.directInput.pointerTrace.every(e => e.pointerType === 'mouse' && e.target === canvasId(host)), host + '/' + setup.id + ' captured native pointer events target the model canvas'));
       assertions.push(() => assert.ok(close(row.directInput.actualInputAfter, row.directInput.actualInputBefore + 0.5, 0.01), host + '/' + setup.id + ' actual local mass-ratio handle readback'));
+      assertions.push(() => assert.ok(row.directInput.frameAfter.t === 0 && close(row.directInput.frameAfter.totalMomentumX, 2.6, 0.03) && close(row.directInput.frameAfter.kineticEnergy, 3.38, 0.03), host + '/' + setup.id + ' mass edit is an initial-only input and preserves the initial physical state'));
       assertions.push(() => assert.equal(row.editedPhysics.params.restitution, stockParams.restitution, host + '/' + setup.id + ' direct mass change preserves stock restitution'));
       assertions.push(() => assertCollisionSamples(row, host + '/' + setup.id + '/direct-edited', row.editedPhysics.params.massRatio, row.editedPhysics.params.restitution, row.editedPhysics.samples));
     }
@@ -399,7 +406,7 @@ async function runCase(browser, site, host, setup, fixture) {
     assertions.push(() => assert.deepEqual(row.failedRequests, [], host + '/' + setup.id + ' failed resource requests'));
     assertions.push(() => assert.deepEqual(row.externalHttpRequests, [], host + '/' + setup.id + ' no external network dependency'));
     assertions.forEach(fn => fn());
-    delete row.pendingAssertions;
+    delete row._pendingAssertions;
     row.status = 'PASS_SCOPED_PHYSICS_AND_INPUT';
   } catch (error) {
     row.status = 'HOLD';
