@@ -1,0 +1,257 @@
+model	preset	scanned_active_input_keys	scanned_scalar_groups	full_direct_qualification	web_representative	file_representative	run_ids	verified_scope
+builder-composite-em-field	circle-magnetic-focusing	mode,family,mass,charge,magneticFieldZ,electricFieldY,initialSpeed,launchAngleDeg,fieldScale,beamCount	field-settings,beam-settings	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-composite-em-field	halfspace-rotating-circles	mode,family,mass,charge,magneticFieldZ,electricFieldY,initialSpeed,launchAngleDeg,fieldScale,beamCount	field-settings,beam-settings	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-composite-em-field	circle-scaling-circles	mode,family,mass,charge,magneticFieldZ,electricFieldY,initialSpeed,launchAngleDeg,fieldScale,beamCount	field-settings,beam-settings	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-composite-em-field	crossed-eb-cycloid	mode,family,mass,charge,magneticFieldZ,electricFieldY,initialSpeed,launchAngleDeg,fieldScale,beamCount	field-settings,beam-settings	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-composite-em-field	misconception-lorentz-work	mode,family,mass,charge,magneticFieldZ,electricFieldY,initialSpeed,launchAngleDeg,fieldScale,beamCount	field-settings,beam-settings	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48013466210	Field boundary actual edge drag and independent local readback
+wave-vibration-coupling	transverse-slope-rule	mode,amplitude,frequency,wavelength,direction,causalFront,probeX	wave-frequency	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616	Actual initial geometry and scoped waveform readback
+wave-vibration-coupling	causal-wavefront-startup	mode,amplitude,frequency,wavelength,direction,causalFront,probeX	wave-frequency	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616,48019719015	Actual initial geometry and scoped waveform readback
+wave-vibration-coupling	interference-in-phase	mode,amplitude,frequency,wavelength,sourceSeparation,phaseDiffDeg,causalFront,probeX,probeY	wave-sources	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616	Actual initial geometry and scoped waveform readback
+wave-vibration-coupling	interference-anti-phase-misconception	mode,amplitude,frequency,wavelength,sourceSeparation,phaseDiffDeg,causalFront,probeX,probeY	wave-sources	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-vibration-coupling	doppler-moving-source	mode,amplitude,frequency,wavelength,sourceSpeedRatio,probeX,probeY	moving-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-vibration-coupling	standing-wave-nodes	mode,amplitude,frequency,wavelength,probeX	wave-frequency	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616	Actual initial geometry and scoped waveform readback
+wave-vibration-coupling	supersonic-mach-cone	mode,amplitude,frequency,wavelength,sourceSpeedRatio,probeX,probeY	moving-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-vibration-coupling	causal-wavefront-left	mode,amplitude,frequency,wavelength,direction,causalFront,probeX	wave-frequency	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-vibration-coupling	standing-wave-node	mode,amplitude,frequency,wavelength,probeX	wave-frequency	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-vibration-coupling	interference-causal-two-arrivals	mode,amplitude,frequency,wavelength,sourceSeparation,phaseDiffDeg,causalFront,probeX,probeY	wave-sources	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-vibration-coupling	doppler-sonic-boundary	mode,amplitude,frequency,wavelength,sourceSpeedRatio,probeX,probeY	moving-source	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48011160653	Local source-speed ratio
+wave-vibration-coupling	doppler-offaxis	mode,amplitude,frequency,wavelength,sourceSpeedRatio,probeX,probeY	moving-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-vibration-coupling	doppler-two-branches	mode,amplitude,frequency,wavelength,sourceSpeedRatio,probeX,probeY	moving-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-induction-double-rod	double-rod-momentum-conservation	rodMode,magneticB,railWidth,railWidth2,inclineDeg,mass1,mass2,resistorR,rodResistance1,rodResistance2,externalForce,frictionMu,v1Initial,v2Initial	rod1-inputs,rod2-inputs,field-B	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48019482433	Local rod resistance and exact 3.6 to 3 A
+em-induction-double-rod	double-rod-constant-force	rodMode,magneticB,railWidth,railWidth2,inclineDeg,mass1,mass2,resistorR,rodResistance1,rodResistance2,externalForce,frictionMu,v1Initial,v2Initial	rod1-inputs,rod2-inputs,field-B	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-induction-double-rod	single-rod-capacitor	rodMode,circuitLoad,magneticB,railWidth,inclineDeg,mass1,resistorR,rodResistance1,capacitance,externalForce,frictionMu,v1Initial	rod1-inputs,field-B,single-load-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-induction-double-rod	single-rod-battery-drive	rodMode,circuitLoad,magneticB,railWidth,inclineDeg,mass1,resistorR,rodResistance1,batteryEmf,externalForce,frictionMu,v1Initial	rod1-inputs,field-B,single-load-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-induction-double-rod	unequal-double-rod-momentum	rodMode,magneticB,railWidth,railWidth2,inclineDeg,mass1,mass2,resistorR,rodResistance1,rodResistance2,externalForce,frictionMu,v1Initial,v2Initial	rod1-inputs,rod2-inputs,field-B	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-induction-double-rod	single-rod-ideal-cap-constant-force	rodMode,circuitLoad,magneticB,railWidth,inclineDeg,mass1,resistorR,rodResistance1,capacitance,externalForce,frictionMu,v1Initial	rod1-inputs,field-B,single-load-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-block-conveyor	conveyor-horizontal-startup	systemMode,massBlock,muBlockCarrier,inclineDeg,beltVelocity,blockInitialV,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-block-conveyor	conveyor-inclined-downward-break	systemMode,massBlock,muBlockCarrier,inclineDeg,beltVelocity,blockInitialV,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48013466210	Browser-native touch, acceleration and slip force
+mech-block-conveyor	conveyor-misconception-positive-friction	systemMode,massBlock,muBlockCarrier,inclineDeg,beltVelocity,blockInitialV,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-block-conveyor	plank-smooth-ground-momentum	systemMode,massBlock,massPlank,muBlockCarrier,muGround,blockInitialV,plankInitialV,externalForcePlank,carrierLengthM		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-optics-ray	tir-water-air	sceneMode,incidentAngleDeg,n1,n2,slabThickness,prismApexDeg,fiberHalfWidth,wavelengthNm,slitSeparationMm,screenDistanceM,animateSweep,focalLengthM,objectDistanceM	interface	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616,48019719015	Initial geometry and related optics sampled per audit
+builder-optics-ray	parallel-glass-slab	sceneMode,incidentAngleDeg,n1,n2,slabThickness,prismApexDeg,fiberHalfWidth,wavelengthNm,slitSeparationMm,screenDistanceM,animateSweep,focalLengthM,objectDistanceM	slab	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616	Initial geometry and related optics sampled per audit
+builder-optics-ray	prism-dispersion	sceneMode,incidentAngleDeg,n1,n2,slabThickness,prismApexDeg,fiberHalfWidth,wavelengthNm,slitSeparationMm,screenDistanceM,animateSweep,focalLengthM,objectDistanceM	prism	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616	Initial geometry and related optics sampled per audit
+builder-optics-ray	optical-fiber	sceneMode,incidentAngleDeg,n1,n2,slabThickness,prismApexDeg,fiberHalfWidth,wavelengthNm,slitSeparationMm,screenDistanceM,animateSweep,focalLengthM,objectDistanceM	fiber	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616	Initial geometry and related optics sampled per audit
+builder-optics-ray	double-slit-interference	sceneMode,incidentAngleDeg,n1,n2,slabThickness,prismApexDeg,fiberHalfWidth,wavelengthNm,slitSeparationMm,screenDistanceM,animateSweep,focalLengthM,objectDistanceM	slits	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48011160653,48012092616	Local slit spacing and fringe equation
+builder-optics-ray	thin-lens-real-image	sceneMode,incidentAngleDeg,n1,n2,slabThickness,prismApexDeg,fiberHalfWidth,wavelengthNm,slitSeparationMm,screenDistanceM,animateSweep,focalLengthM,objectDistanceM		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012092616	Initial geometry and related optics sampled per audit
+builder-mechanics-lab	elastic-equal-mass	scenario,restitution,massRatio,gravity,friction,inclineDeg,springK		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-mechanics-lab	inelastic-collision	scenario,restitution,massRatio,gravity,friction,inclineDeg,springK		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-mechanics-lab	incline-slide-impact	scenario,restitution,massRatio,gravity,friction,inclineDeg,springK	incline-apparatus	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-mechanics-lab	newtons-cradle-chain	scenario,restitution,massRatio,gravity,friction,inclineDeg,springK		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-mechanics-lab	atwood-udwadia-analytical	scenario,restitution,massRatio,gravity,friction,inclineDeg,springK	atwood-load	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48016223612	2.5 kg gives 14 N in actual prepared file
+builder-mechanics-lab	ideal-spring-oscillator	scenario,restitution,massRatio,gravity,friction,inclineDeg,springK	spring-stiffness	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	divider-lamp-measurement	topology,emf,internalR,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	rc-charging-curve	topology,emf,internalR,r1,capacitance,switchClosed	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	rc-discharging-curve	topology,r1,capacitance,switchClosed	capacitor	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	closed-circuit-max-power	topology,emf,internalR,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	PARTIAL_INPUT	48012310701	Input parity and web loaded circuit
+builder-circuit-mna	bridge-capacitor-polarity	topology,emf,internalR,r1,r2,sliderR,capacitance	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	nonlinear-diode-iv	topology,emf,internalR,sliderR,switchClosed	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	closed-power-short-circuit	topology,emf,internalR,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	series-parallel-branches	topology,emf,internalR,r1,r2,sliderR	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-circuit-mna	nonlinear-lamp-iv	topology,emf,internalR,sliderR,switchClosed	circuit-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-custom-ode-lab	harmonic-undamped	template,stiffness,initialPos,initialVel,mass,damping,driveAmp,driveOmega	b5-model-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-custom-ode-lab	nonlinear-duffing-expr	template,exprText,initialPos,initialVel,mass,stiffness,damping,driveAmp,driveOmega	b5-model-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-custom-ode-lab	kepler-elliptical-orbit	template,stiffness,initialPos,initialVel,mass	b5-model-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+builder-custom-ode-lab	lagrangian-driven-pendulum	template,stiffness,initialPos,initialVel,mass,damping,driveAmp,driveOmega	b5-model-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-kinematics-chase	brake-safe-margin	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-kinematics-chase	catchup-acceleration	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	HOLD	48018838265,48019482518	Web initial conditions and independent played trajectory; offline replay pending
+mech-kinematics-chase	both-braking-lock	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-dynamic-equilibrium	dead-knot-triangle	mode,mass,baseAngleDeg,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48013466210	Actual angle and force balance
+mech-dynamic-equilibrium	active-pulley-symmetry	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-dynamic-equilibrium	similar-triangle-support	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-dynamic-equilibrium	hemisphere-suspended-rope	mode,mass,sweepAngleDeg,radiusM,anchorHeightM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-dynamic-equilibrium	hinged-rod-compression-tension	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-dynamic-equilibrium	fixed-rod-support-moment	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,pullForceN,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-constrained-velocity	boat-dock-winch	mode,driveSpeed,heightOrLength,initialAngleDeg,payloadMassKg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48013466210	Drive and velocity projection
+mech-constrained-velocity	ladder-sliding-wall	mode,driveSpeed,heightOrLength,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-constrained-velocity	wedge-vertical-rod	mode,driveSpeed,heightOrLength,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-constrained-velocity	dual-rope-asymmetric	mode,driveSpeed,heightOrLength,initialAngleDeg,secondarySpeedRatio,payloadMassKg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-projectile-coupling	flat-throw-onto-37deg	mode,v0,inclineDeg,dragCoeff,mass	m04-incline-particle-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-projectile-coupling	semicircle-trough-hit	mode,v0,launchAngleDeg,troughRadius,dragCoeff,mass	m04-trough-particle-mass	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-projectile-coupling	oblique-safety-envelope			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
+mech-projectile-coupling	oblique-escape-rim			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
+mech-vertical-circular	smooth-dome-derail	trackMode,mass,radius,vLaunch,startAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018541624	Actual mass handle and normal reaction
+mech-vertical-circular	inner-loop-subcritical	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-vertical-circular	light-rod-full-loop	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-vertical-circular	inner-loop-critical	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-vertical-circular	outer-launch-release	trackMode,mass,radius,vLaunch,startAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-vertical-circular	inner-loop-side-turn	trackMode,mass,radius,vLaunch		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-conical-turntable	turntable-friction-flip	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-conical-turntable	turntable-breakout	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-conical-turntable	conical-pendulum-steady	mode,omega,massA,pendulumLength	conical-pendulum-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-conical-turntable	turntable-a-dominant	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-conical-turntable	turntable-balanced	mode,omega,massA,massB,radiusA,radiusB,mu	turntable-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-conical-turntable	conical-pendulum-rest	mode,omega,massA,pendulumLength	conical-pendulum-operating-conditions	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-spring-separation	horizontal-natural-length-sep	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-spring-separation	incline-spring-sep	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018541624	Actual compression and common acceleration
+mech-spring-separation	external-pull-early-sep	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-spring-separation	spring-recontact	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-spring-separation	spring-zero-tangent	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-spring-separation	spring-initial-release	mass1,mass2,springK,inclineDeg,initialComp,externalForce		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-collision-recoil	oblique-equal-mass-elastic	mode,mass1,mass2,v10,restitutionE,impactParamB,radius1,radius2		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48019719015	Real vector/rim initial values, momentum and contact event
+mech-collision-recoil	elastic-1d-heavy-hits-light	mode,mass1,mass2,v10,v20,restitutionE,radius1,radius2		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	PARTIAL_PHYSICS	48019719015	Web real control; file played original only and did not test direct pointer
+mech-collision-recoil	bullet-hits-block			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
+mech-collision-recoil	boat-person-recoil	mode,mass1,mass2,v10,blockLength		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-collision-recoil	oblique-miss	mode,mass1,mass2,v10,restitutionE,impactParamB,radius1,radius2		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-collision-recoil	oblique-grazing	mode,mass1,mass2,v10,restitutionE,impactParamB,radius1,radius2		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-collision-recoil	bullet-exit			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
+mech-collision-recoil	block-force-pair			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
+mech-collision-recoil	boat-zero-speed	mode,mass1,mass2,v10,blockLength		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+astro-orbital-mechanics	kepler-ellipse-second-law	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+astro-orbital-mechanics	hohmann-geo-transfer	mode,scaleRegime,r2OverR1,r1Ratio,simSpeed	hohmann-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+astro-orbital-mechanics	solar-escape-velocity	mode,scaleRegime,v0Ratio,r1Ratio,simSpeed	kepler-orbit-scale	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+astro-orbital-mechanics	binary-lagrange-roche	mode,scaleRegime,massRatioQ,r1Ratio,simSpeed	binary-system-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-shm-resonance	small-angle-pendulum-reference	mode,initialAngleDeg,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	HOLD	48019482518	Web true point/bob, running energy; offline host resolving
+mech-shm-resonance	large-angle-nonisochronous	mode,initialAngleDeg,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-shm-resonance	damped-phase-spiral	mode,initialAngleDeg,dampingGamma,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-shm-resonance	forced-resonance-peak	mode,driveOmega,driveAccelAmp,dampingGamma,initialAngleDeg,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-shm-resonance	zero-angle-equilibrium	mode,initialAngleDeg,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-shm-resonance	undamped-resonance	mode,driveOmega,driveAccelAmp,dampingGamma,initialAngleDeg,lengthL,gravityG,massM	pendulum-dynamic-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	dipole-opposite-charges	mode,q1MicroC,q2MicroC,testChargeRatio,x1,x2,v0x,v0y,startY	test-charge-ratio	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	equal-same-sign-charges	mode,q1MicroC,q2MicroC,testChargeRatio,x1,x2,v0x,v0y,startY	test-charge-ratio	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	uniform-three-point-trisection	mode,phiA,phiB,phiC,testChargeRatio,v0x,v0y,startY	test-charge-ratio,uniform-potential-a,uniform-potential-b,uniform-potential-c	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	deflection-capacitor-tube	mode,uAccelV,uDeflectV,testChargeRatio	tube-entry-inputs,tube-deflection-voltage	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	uniform-reordered-potential	mode,phiA,phiB,phiC,testChargeRatio,v0x,v0y,startY	test-charge-ratio,uniform-potential-a,uniform-potential-b,uniform-potential-c	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	uniform-equal-potential	mode,phiA,phiB,phiC,testChargeRatio,v0x,v0y,startY	test-charge-ratio,uniform-potential-a,uniform-potential-b,uniform-potential-c	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	deflection-plate-contact	mode,uAccelV,uDeflectV,testChargeRatio	tube-entry-inputs,tube-deflection-voltage	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	deflection-negative-charge	mode,uAccelV,uDeflectV,testChargeRatio	tube-entry-inputs,tube-deflection-voltage	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-electrostatic-field	deflection-neutral	mode,uAccelV,uDeflectV,testChargeRatio	tube-entry-inputs,tube-deflection-voltage	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-capacitor-millikan	open-switch-distance-invariant	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled,refDistanceMm,refAreaRatioS,refDielectricEr	capacitor-dielectric	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-capacitor-millikan	closed-switch-const-u	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled	capacitor-dielectric,capacitor-source-u0	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-capacitor-millikan	millikan-oil-drop-balance	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled,dropStartFrac,dropChargeSteps,dropMassScale,stokesDrag	capacitor-dielectric,capacitor-source-u0,millikan-drop-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48015167069	Observer-only edit retains time/field and independent potential
+em-capacitor-millikan	top-plate-grounded-potential	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled,refDistanceMm,refAreaRatioS,refDielectricEr	capacitor-dielectric	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-capacitor-millikan	millikan-free-fall	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled,dropStartFrac,dropChargeSteps,dropMassScale,stokesDrag	capacitor-dielectric,capacitor-source-u0,millikan-drop-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-capacitor-millikan	millikan-rise-contact	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled,dropStartFrac,dropChargeSteps,dropMassScale,stokesDrag	capacitor-dielectric,capacitor-source-u0,millikan-drop-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-capacitor-millikan	capacitor-reversed-polarity	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled	capacitor-dielectric,capacitor-source-u0	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-capacitor-millikan	capacitor-reference-double-gap	switchMode,sourceVoltageU0,distanceMm,areaRatioS,dielectricEr,groundMode,probeFracP,oilDropEnabled,refDistanceMm,refAreaRatioS,refDielectricEr	capacitor-dielectric	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	square-wave-four-phases	mode,periodT,accelA0		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	oscilloscope-lissajous-2to1	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	equivalent-gravity-tilted	mode,eqFieldAccelX,eqFieldAccelY,pendulumLengthL,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	sine-wave-acceleration	mode,periodT,accelA0		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	crt-plate-contact	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	crt-screen-miss	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	crt-no-acceleration	mode,uAccelV,uXMaxV,uYMaxV,periodT,freqRatioYOverX,phaseDeltaDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	equivalent-gravity-zero	mode,eqFieldAccelX,eqFieldAccelY,pendulumLengthL,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-field-oscilloscope	equivalent-rod-compression	mode,eqFieldAccelX,eqFieldAccelY,pendulumLengthL,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-wireframe-rotation	dual-opposite-field-2x-emf	mode,loopShape,fieldProfile,magneticB,loopSizeL,massM,resistanceR,zoneHeightH,initialVy,gravityEnabled	field-B,falling-loop-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-wireframe-rotation	triangle-loop-linear-emf	mode,loopShape,fieldProfile,magneticB,loopSizeL,massM,resistanceR,zoneHeightH,initialVy,gravityEnabled	field-B,falling-loop-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-wireframe-rotation	rotating-rod-cutting	mode,magneticB,loopSizeL,omegaRadS,resistanceR	field-B,rotation-rate,load-resistance	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48019482433	Local B and emf/current/torque/power
+em-wireframe-rotation	faraday-copper-disk	mode,magneticB,loopSizeL,omegaRadS,resistanceR	field-B,rotation-rate,load-resistance	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-wireframe-rotation	wireframe-offgrid-flux	mode,loopShape,fieldProfile,magneticB,loopSizeL,massM,resistanceR,zoneHeightH,initialVy,gravityEnabled	field-B,falling-loop-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-wireframe-rotation	disk-driven-power	mode,magneticB,loopSizeL,omegaRadS,resistanceR	field-B,rotation-rate,load-resistance	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-wireframe-rotation	disk-reverse-drive	mode,magneticB,loopSizeL,omegaRadS,resistanceR	field-B,rotation-rate,load-resistance	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-wireframe-rotation	circle-gradient-flux	mode,loopShape,fieldProfile,magneticB,loopSizeL,massM,resistanceR,zoneHeightH,initialVy,gravityEnabled	field-B,falling-loop-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-eddy-vortex-field	betatron-vortex-acceleration	mode,cylinderRadiusR,bDotRate,bField0,particleChargeRatio,particleInitRadius	vortex-field-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48019719015	Real local field ramp and independent inside-core readback
+em-eddy-vortex-field	eddy-solid-vs-slotted-pendulum	mode,pendulumLengthL,solidDampingGamma,slottedDampingGamma,initialAngleDeg	solid-board-damping,slotted-board-damping	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-eddy-vortex-field	outer-region-1overr-decay	mode,cylinderRadiusR,bDotRate,bField0,particleChargeRatio,particleInitRadius	vortex-field-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48019719015	Real local field ramp and independent outside-core readback
+em-eddy-vortex-field	vortex-negative-charge	mode,cylinderRadiusR,bDotRate,bField0,particleChargeRatio,particleInitRadius	vortex-field-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-eddy-vortex-field	vortex-neutral-crossing	mode,cylinderRadiusR,bDotRate,bField0,particleChargeRatio,particleInitRadius	vortex-field-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-eddy-vortex-field	vortex-zero-ramp	mode,cylinderRadiusR,bDotRate,bField0,particleChargeRatio,particleInitRadius	vortex-field-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-eddy-vortex-field	eddy-zero-damping	mode,pendulumLengthL,solidDampingGamma,slottedDampingGamma,initialAngleDeg	solid-board-damping,slotted-board-damping	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-generator-rms	sine-ac-neutral-plane	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR	generator-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-generator-rms	half-wave-rectifier-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR	generator-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-generator-rms	duty-square-wave-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR,dutyCycleD		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-generator-rms	dc-ac-superposition	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR,dcOffsetV		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-generator-rms	full-wave-rectifier-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR	generator-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-ac-generator-rms	sawtooth-wave-rms	waveform,turnsN,magneticB,coilAreaS,freqHz,loadR		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-transformer-grid	primary-resistor-parallel-users	mode,branch3Closed,primaryR0,parallelUsersCount,sourceU0,n1Ratio,n2Ratio,n3Ratio,loadR2,loadR3,baselineParallelUsers	e08-primary-source,e08-primary-resistor,e08-primary-coil,e08-secondary2-coil,e08-secondary2-load,e08-secondary3-coil,e08-secondary3-switch,e08-secondary3-load	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-transformer-grid	high-voltage-10x-vs-20x	mode,stepUpRatioK1,genPowerKw,sourceU0,lineResistanceR	e08-grid-generator,e08-grid-line-resistor	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-transformer-grid	multi-tap-dual-secondary	mode,branch3Closed,primaryR0,parallelUsersCount,sourceU0,n1Ratio,n2Ratio,n3Ratio,loadR2,loadR3,baselineParallelUsers	e08-primary-source,e08-primary-resistor,e08-primary-coil,e08-secondary2-coil,e08-secondary2-load,e08-secondary3-coil,e08-secondary3-switch,e08-secondary3-load	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-transformer-grid	grid-10x-reference	mode,stepUpRatioK1,genPowerKw,sourceU0,lineResistanceR	e08-grid-generator,e08-grid-line-resistor	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-transformer-grid	grid-infeasible-request	mode,stepUpRatioK1,genPowerKw,sourceU0,lineResistanceR	e08-grid-generator,e08-grid-line-resistor	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-transformer-grid	grid-zero-power	mode,stepUpRatioK1,genPowerKw,sourceU0,lineResistanceR	e08-grid-generator,e08-grid-line-resistor	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-transformer-grid	multi-tap-open-load	mode,branch3Closed,primaryR0,parallelUsersCount,sourceU0,n1Ratio,n2Ratio,n3Ratio,loadR2,loadR3,baselineParallelUsers	e08-primary-source,e08-primary-resistor,e08-primary-coil,e08-secondary2-coil,e08-secondary2-load,e08-secondary3-coil,e08-secondary3-switch,e08-secondary3-load	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	lc-free-energy-exchange	mode,initialChargeC,inductanceH,capacitanceF	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48012310701,48013466210	Local charge and independent field energy
+em-lc-rlc-oscillation	rlc-series-resonance-peak	mode,driveOmega,resistanceR,driveVoltAmpUm,inductanceH,capacitanceF	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	rlc-damped-decay	mode,resistanceR,inductanceH,capacitanceF,initialChargeC	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	rlc-critical-decay	mode,resistanceR,inductanceH,capacitanceF,initialChargeC	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	rlc-overdamped-decay	mode,resistanceR,inductanceH,capacitanceF,initialChargeC	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	rlc-detuned-driven	mode,driveOmega,resistanceR,driveVoltAmpUm,inductanceH,capacitanceF	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	lc-lossless-resonance	mode,driveOmega,resistanceR,driveVoltAmpUm,inductanceH,capacitanceF	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	lc-lossless-detuned	mode,driveOmega,resistanceR,driveVoltAmpUm,inductanceH,capacitanceF	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-lc-rlc-oscillation	lc-zero-excitation	mode,driveOmega,resistanceR,driveVoltAmpUm,inductanceH,capacitanceF	lc-circuit	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	helmholtz-uniform-core-3d	geometryType,currentI,radiusR,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	single-loop-biot-savart	geometryType,currentI,radiusR,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	finite-solenoid-3d	geometryType,currentI,radiusR,solenoidTurns,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	uniform-3d-helical-pitch	geometryType,uniformBz,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48017767466,48018255943,48019595367	Actual particle sphere touch with timing guard
+em-3d-magnetic-fields	uniform-negative-charge	geometryType,uniformBz,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	uniform-negative-field	geometryType,uniformBz,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	uniform-zero-field	geometryType,uniformBz,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	uniform-parallel-only	geometryType,uniformBz,qOverM,vPerp,vParallel		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+em-3d-magnetic-fields	finite-wire-reverse	geometryType,currentI,qOverM,vPerp,vParallel,radiusR		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-2d-ripple-fdtd	fdtd-double-slit-interference	mode,wavelengthCells,waveSpeed,amplitude,slitSepCells,slitWidthCells	wave-source	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48015167069	Actual slit bounds and local source speed
+wave-2d-ripple-fdtd	fdtd-single-slit-diffraction	mode,wavelengthCells,waveSpeed,amplitude,slitWidthCells	wave-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-2d-ripple-fdtd	fdtd-obstacle-shadow-bend	mode,wavelengthCells,waveSpeed,amplitude,slitWidthCells	wave-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-2d-ripple-fdtd	fdtd-refraction-snell	mode,wavelengthCells,waveSpeed,amplitude,refractiveIndexN	wave-source,refraction-medium	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-2d-ripple-fdtd	fdtd-double-slit-fast	mode,wavelengthCells,waveSpeed,amplitude,slitSepCells,slitWidthCells	wave-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+wave-2d-ripple-fdtd	fdtd-overlap-invalid	mode,wavelengthCells,waveSpeed,amplitude,slitSepCells,slitWidthCells	wave-source	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	air-wedge-flat-fringes	mode,wavelengthNm,refractiveIndexN2,wedgeAngleDeg,defectMode,halfWaveLoss	o01-wedge-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48015167069	Local wavelength and fringe spacing
+optics-wave-interference	air-wedge-concave-defect	mode,wavelengthNm,refractiveIndexN2,wedgeAngleDeg,defectMode,halfWaveLoss	o01-wedge-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	newtons-rings-standard	mode,wavelengthNm,refractiveIndexN2,lensRadiusR,halfWaveLoss	o01-newton-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	grating-missing-order-3	mode,wavelengthNm,slitWidthMicron,gratingPitchMicron,slitCountN	o01-grating-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	wedge-zero-angle	mode,wavelengthNm,refractiveIndexN2,wedgeAngleDeg,defectMode,halfWaveLoss	o01-wedge-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	wedge-convex-defect	mode,wavelengthNm,refractiveIndexN2,wedgeAngleDeg,defectMode,halfWaveLoss	o01-wedge-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	newton-bright-center	mode,wavelengthNm,refractiveIndexN2,lensRadiusR,halfWaveLoss	o01-newton-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	grating-rational-missing	mode,wavelengthNm,slitWidthMicron,gratingPitchMicron,slitCountN	o01-grating-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	grating-single-slit	mode,wavelengthNm,slitWidthMicron,slitCountN	o01-grating-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	grating-overlap-invalid	mode,wavelengthNm,slitWidthMicron,gratingPitchMicron,slitCountN	o01-grating-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+optics-wave-interference	newton-dense-outer-rings	mode,wavelengthNm,refractiveIndexN2,lensRadiusR,halfWaveLoss	o01-newton-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-piston-gas-laws	cylinder-pin-detach	mode,initialTempK,targetTempK,heatingRateKPerS,pinVolumeL,molesN,pistonAreaCm2,pistonMassKg	cylinder-gas-load	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	HOLD	48018838265,48019482518	Web physical inlet pin and ideal-gas pressure
+thermo-piston-gas-laws	mercury-tube-inverted-spill	mode,tubeTiltDeg,mercuryCm,tubeLengthCm,pistonAreaCm2,targetTempK	mercury-tube-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-piston-gas-laws	vacuum-pump-boyle-strokes	mode,pumpDirection,pumpStrokesK,tankVolumeL,pumpDeltaVL,targetTempK	pump-operation-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-piston-gas-laws	cylinder-cooling-hit-pin	mode,initialTempK,targetTempK,heatingRateKPerS,pinVolumeL,molesN,pistonAreaCm2,pistonMassKg	cylinder-gas-load	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-piston-gas-laws	mercury-spill-conserved	mode,tubeTiltDeg,mercuryCm,tubeLengthCm,pistonAreaCm2,targetTempK	mercury-tube-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-piston-gas-laws	mercury-horizontal-reference	mode,tubeTiltDeg,mercuryCm,tubeLengthCm,pistonAreaCm2,targetTempK	mercury-tube-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-piston-gas-laws	pump-injection-stages	mode,pumpDirection,pumpStrokesK,tankVolumeL,pumpDeltaVL,targetTempK	pump-operation-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-piston-gas-laws	pump-zero-stroke	mode,pumpDirection,pumpStrokesK,tankVolumeL,pumpDeltaVL,targetTempK	pump-operation-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-cycles-kinetic-md	kinetic-md-300-maxwell	mode,brownianPollen,particleCountN,mdSpeedScale,seed	md-ensemble-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-cycles-kinetic-md	carnot-ideal-cycle	mode,tHotK,tColdK,compressionRatioV2OverV1,molesN	carnot-cycle-scalars	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	HOLD	48019482518	Web physical rail, thermal efficiency and energy balance
+thermo-cycles-kinetic-md	rect-pv-thermo-cycle	mode,tColdK,compressionRatioV2OverV1,rectPressureRatio,molesN	rect-cycle-scalars	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-cycles-kinetic-md	md-400-pollen	mode,brownianPollen,particleCountN,mdSpeedScale,seed	md-ensemble-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-cycles-kinetic-md	md-fast-sample	mode,brownianPollen,particleCountN,mdSpeedScale,seed	md-ensemble-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-cycles-kinetic-md	carnot-crossed-reservoirs	mode,tHotK,tColdK,compressionRatioV2OverV1,molesN	carnot-cycle-scalars	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+thermo-cycles-kinetic-md	rect-pv-wide	mode,tColdK,compressionRatioV2OverV1,rectPressureRatio,molesN	rect-cycle-scalars	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	photoelectric-sodium-violet	mode,cathodeMetal,wavelengthNm,intensityRel,anodeVoltageV,freezeRefEnabled,refWavelengthNm,refIntensityRel	n01-photo-source,n01-photo-cathode,n01-photo-reference	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	photoelectric-red-below-cutoff	mode,cathodeMetal,wavelengthNm,intensityRel,anodeVoltageV,freezeRefEnabled	n01-photo-source,n01-photo-cathode,n01-photo-reference	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	compton-molybdenum-90deg	mode,xrayWavelengthNm,scatterAngleDeg	n01-compton-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	photoelectric-shutter-closed	mode,cathodeMetal,wavelengthNm,intensityRel,anodeVoltageV,freezeRefEnabled,refWavelengthNm,refIntensityRel	n01-photo-source,n01-photo-cathode,n01-photo-reference	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	photoelectric-same-frequency-bright	mode,cathodeMetal,wavelengthNm,intensityRel,anodeVoltageV,freezeRefEnabled,refWavelengthNm,refIntensityRel	n01-photo-source,n01-photo-cathode,n01-photo-reference	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	photoelectric-high-energy-stopped	mode,cathodeMetal,wavelengthNm,intensityRel,anodeVoltageV,customWorkFunctionEv,freezeRefEnabled	n01-photo-source,n01-photo-cathode,n01-photo-reference	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	compton-forward-zero	mode,xrayWavelengthNm,scatterAngleDeg	n01-compton-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	compton-backscatter	mode,xrayWavelengthNm,scatterAngleDeg	n01-compton-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-photoelectric-compton	compton-short-xray	mode,xrayWavelengthNm,scatterAngleDeg	n01-compton-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-rutherford-bohr	rutherford-gold-foil-scatter	mode,alphaEnergyMev,targetZ,impactParamFm	n02-rutherford-alpha,n02-rutherford-target	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-rutherford-bohr	bohr-balmer-ensemble-vs-single	mode,excitedLevelN,populationMode,probeKind,probeEnergyEv	n02-bohr-emission,n02-bohr-probe-kind	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-rutherford-bohr	bohr-photon-vs-electron-excitation	mode,excitedLevelN,populationMode,probeKind,probeEnergyEv	n02-bohr-emission,n02-bohr-probe-kind	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-nuclear-recoil-decay	cloud-chamber-alpha-external	mode,decayKind,magneticFieldT,massDefectU,parentZ,parentMassU	n03-decay-initial-condition	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-nuclear-recoil-decay	cloud-chamber-beta-internal	mode,decayKind,magneticFieldT,massDefectU,parentZ,parentMassU	n03-decay-initial-condition	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-nuclear-recoil-decay	half-life-mc-ensemble	mode,nucleiCountN0,halfLifeS,seed	n03-half-life-initial-sample	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+modern-nuclear-recoil-decay	chain-fission-control-rod			HOLD_EXCLUDED_SCOPE	HOLD	HOLD		Excluded from this scoped replay; no further direct implementation here
+stse-tokamak-magnetic-mirror	mirror-trapped-bounce	mode,b0Tesla,mirrorLengthM,coilHalfSpanM,pitchAngleDeg,speed0,qOverM		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	NOT_RUN	48017767466,48018255943,48019595367	Actual educational magnetic-mirror particle pick
+stse-tokamak-magnetic-mirror	mirror-loss-cone-escape	mode,b0Tesla,mirrorLengthM,coilHalfSpanM,pitchAngleDeg,speed0,qOverM		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-tokamak-magnetic-mirror	tokamak-helical-confinement	mode,b0Tesla,pitchAngleDeg,speed0,qOverM,majorRadiusM,safetyFactorQ		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-em-devices-suite	cyclotron-classic-vs-rel	device,eFieldVPerM,bFieldT,bDeflectT,particleSpeedMps,chargeC,massKg,cyclotronRadiusM,cyclotronVoltageV,relativisticDetune,hallCurrentA,hallDensityPerM3,hallThicknessM,carrierType,mhdDuctWidthM,mhdDuctAreaM2,mhdPlasmaResOhmM,mhdLoadOhm,flowDiameterM	cyclotron-rf-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-em-devices-suite	hall-electron-vs-hole	device,eFieldVPerM,bFieldT,bDeflectT,particleSpeedMps,chargeC,massKg,cyclotronRadiusM,cyclotronVoltageV,relativisticDetune,hallCurrentA,hallDensityPerM3,hallThicknessM,carrierType,mhdDuctWidthM,mhdDuctAreaM2,mhdPlasmaResOhmM,mhdLoadOhm,flowDiameterM	hall-material-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	HOLD	48019482518	Web exact signed Hall and flow analogs, file pending
+stse-em-devices-suite	mhd-peak-power	device,eFieldVPerM,bFieldT,bDeflectT,particleSpeedMps,chargeC,massKg,cyclotronRadiusM,cyclotronVoltageV,relativisticDetune,hallCurrentA,hallDensityPerM3,hallThicknessM,carrierType,mhdDuctWidthM,mhdDuctAreaM2,mhdPlasmaResOhmM,mhdLoadOhm,flowDiameterM	mhd-channel-inputs,mhd-load-input	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-em-devices-suite	velocity-selector-spectrometer	device,eFieldVPerM,bFieldT,bDeflectT,particleSpeedMps,chargeC,massKg,cyclotronRadiusM,cyclotronVoltageV,relativisticDetune,hallCurrentA,hallDensityPerM3,hallThicknessM,carrierType,mhdDuctWidthM,mhdDuctAreaM2,mhdPlasmaResOhmM,mhdLoadOhm,flowDiameterM	beam-particle-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-em-devices-suite	cyclotron-gap-classroom	device,eFieldVPerM,bFieldT,bDeflectT,particleSpeedMps,chargeC,massKg,cyclotronRadiusM,cyclotronVoltageV,relativisticDetune,hallCurrentA,hallDensityPerM3,hallThicknessM,carrierType,mhdDuctWidthM,mhdDuctAreaM2,mhdPlasmaResOhmM,mhdLoadOhm,flowDiameterM	cyclotron-rf-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-em-devices-suite	flowmeter-open-circuit	device,eFieldVPerM,bFieldT,bDeflectT,particleSpeedMps,chargeC,massKg,cyclotronRadiusM,cyclotronVoltageV,relativisticDetune,hallCurrentA,hallDensityPerM3,hallThicknessM,carrierType,mhdDuctWidthM,mhdDuctAreaM2,mhdPlasmaResOhmM,mhdLoadOhm,flowDiameterM	flowmeter-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	HOLD	48019482518	Web exact signed Hall and flow analogs, file pending
+stse-gravity-assist-rendezvous	slingshot-trailing-speedup	mode,flybySide,muPlanet,planetOrbitRadius,impactParam	gravity-assist-planet-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-gravity-assist-rendezvous	slingshot-leading-braking	mode,flybySide,muPlanet,planetOrbitRadius,impactParam	gravity-assist-planet-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+stse-gravity-assist-rendezvous	rendezvous-prograde-paradox	mode,rendezvousBurn,deltaVFraction	rendezvous-burn-choice	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+exp-mechanics-error-lab	af-under-compensated-f-intercept	scenario,cartMassKg,hangerMassKg,trackTiltDeg,frictionForceN,readingNoiseMm,seed,rulerOffsetCm,phyphoxOverlayCsv		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018838265,48019482518	Actual ruler origin, fixed physical tape points, independent acceleration
+exp-mechanics-error-lab	af-over-compensated-a-intercept	scenario,cartMassKg,hangerMassKg,trackTiltDeg,frictionForceN,readingNoiseMm,seed,rulerOffsetCm,phyphoxOverlayCsv		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+exp-mechanics-error-lab	af-heavy-hanger-bend	scenario,cartMassKg,hangerMassKg,trackTiltDeg,frictionForceN,readingNoiseMm,seed,rulerOffsetCm,phyphoxOverlayCsv		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+exp-mechanics-error-lab	af-ideal-compensated-origin	scenario,cartMassKg,hangerMassKg,trackTiltDeg,frictionForceN,readingNoiseMm,seed,rulerOffsetCm,phyphoxOverlayCsv		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+exp-electrical-error-lab	emf-voltmeter-across-source	mode,emfWiring,emfVolts,rInternalOhm,rAmmeterOhm,rVoltmeterOhm	emf-source-parameters	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+exp-electrical-error-lab	half-bias-rg-bias	mode,halfBiasSupplyV,rgTrueOhm	half-bias-source,half-bias-galvanometer	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+exp-electrical-error-lab	bulb-divider-vs-limit	mode,bulbWiring,emfVolts,rheostatMaxOhm,rheostatTapFrac	bulb-source,bulb-rheostat-total	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018838265,48019482518	Both true slider wiring cases and independent diode-like lamp law
+exp-electrical-error-lab	caliper-micrometer-drill	mode,vernierDivisions,targetVernierMm,targetMicrometerMm		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-rigid-rolling-slip	solid-sphere-slip-to-roll	scenario,shape,massKg,radiusM,v0Mps,omega0Radps,muK	slip-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48017662809	Local friction, physically observed transition and v=5 m/s
+comp-rigid-rolling-slip	bowling-backspin-return	scenario,shape,massKg,radiusM,v0Mps,omega0Radps,muK	slip-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-rigid-rolling-slip	four-rigid-bodies-incline-race	scenario,shape,massKg,radiusM,inclineDeg	race-properties	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-chaos-normal-coriolis	chaos-double-pendulum	mode,m1Kg,m2Kg,l1M,l2M,theta1Deg,theta2Deg	pendulum-masses	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-chaos-normal-coriolis	coupled-normal-modes-beat	mode,m1Kg,springKw,springKc,normalExcite	normal-mode-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48017138270	Native local coupling and frequencies
+comp-chaos-normal-coriolis	coriolis-rotating-disk	mode,diskOmegaRadps,puckSpeedMps	coriolis-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-relativity-quantum-tunneling	tdse-sub-barrier-tunneling	mode,potentialShape,barrierHeightV0,barrierWidth,waveMomentumK0,packetSigma	tdse-initial-packet,tdse-potential-topology	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-relativity-quantum-tunneling	tdse-double-barrier-resonance	mode,potentialShape,barrierHeightV0,barrierWidth,waveMomentumK0,packetSigma	tdse-initial-packet,tdse-potential-topology	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+comp-relativity-quantum-tunneling	minkowski-lorentz-twins	mode,lorentzBeta,eventX,eventCt	minkowski-boost-speed	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
