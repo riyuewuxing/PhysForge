@@ -9,13 +9,14 @@ const pt=(x:number,y:number):Point=>({x,y});
 export const CALIPER_ZERO_X=-1.85, CALIPER_MM_WORLD=.034, CALIPER_RULER_Y=.76;
 export const MICRO_ZERO_X=-1.85, MICRO_MM_WORLD=.082, MICRO_RULER_Y=-1.04;
 export const caliperX=(mm:number)=>CALIPER_ZERO_X+mm*CALIPER_MM_WORLD;
+export const microX=(mm:number)=>MICRO_ZERO_X+mm*MICRO_MM_WORLD;
 export const RHEOSTAT_DIVIDER_X=-.25;
 export const RHEOSTAT_DIVIDER_TOP=1.30;
 export const RHEOSTAT_DIVIDER_BOTTOM=.32;
-// The series-mode variable-resistor body is 0.30 world units wide in the
-// existing circuit renderer; its movable contact stays on that real body.
-export const RHEOSTAT_SERIES_TRACK_LEFT=-.15;
-export const RHEOSTAT_SERIES_TRACK_RIGHT=.15;
+// The series-mode resistor element spans the existing top circuit run from L to R.
+// Its active wiper-to-right-terminal segment therefore uses that same full world span.
+export const RHEOSTAT_SERIES_TRACK_LEFT=-1.73;
+export const RHEOSTAT_SERIES_TRACK_RIGHT=1.73;
 export const ELECTRICAL_DIRECT_ANCHORS={
   source:pt(-1.73,.81),
   halfBiasGalvanometer:pt(-.48,.81),

@@ -36,7 +36,7 @@ describe('X02 direct apparatus manipulation contract',()=>{
     expect(handle?.position).toEqual(rheostatSliderPosition(wiring,.35));
     const atFraction=(f:number)=>wiring==='voltage-divider'
       ?{x:handle!.position.x,y:.32+f*(1.30-.32)}
-      :{x:-.15+f*(.15-(-.15)),y:1.30};
+      :{x:-1.73+f*(1.73-(-1.73)),y:1.30};
     expect(Number(handle?.onDrag(atFraction(0)).rheostatTapFrac)).toBe(0);
     expect(Number(handle?.onDrag(atFraction(.375)).rheostatTapFrac)).toBe(.4);
     expect(Number(handle?.onDrag(atFraction(1)).rheostatTapFrac)).toBe(1);
@@ -69,8 +69,8 @@ describe('X02 direct apparatus manipulation contract',()=>{
       expect(resistor.kind).toBe('circuitElement');
       if(resistor.kind==='circuitElement'){
         expect(resistor.x1).toBeCloseTo(rheostatSliderPosition(wiring,.35).x,12);
-        expect(resistor.x2).toBeCloseTo(.15,12);
-        expect((resistor.x2-resistor.x1)/(.15-(-.15))).toBeCloseTo(.65,12);
+        expect(resistor.x2).toBeCloseTo(1.73,12);
+        expect((resistor.x2-resistor.x1)/(1.73-(-1.73))).toBeCloseTo(.65,12);
       }
     }
     for(const f of [0,.35,1]){
