@@ -120,6 +120,16 @@ async function readNumber(page, key) {
   await field.waitFor({ state: 'attached' });
   return Number(await field.inputValue());
 }
+async function readLocalSelect(page, group, key) {
+  const trigger = page.getByTestId('direct-scalar-' + group);
+  await trigger.waitFor({ state: 'visible' });
+  await trigger.click();
+  const field = page.getByTestId('direct-scalar-value-' + key);
+  await field.waitFor({ state: 'visible' });
+  const value = await field.inputValue();
+  await trigger.click();
+  return value;
+}
 async function editLocalScalar(page, group, key, invalidValue, validValue) {
   const trigger = page.getByTestId('direct-scalar-' + group);
   await trigger.waitFor({ state: 'visible' });
@@ -153,7 +163,7 @@ async function auditHallSensor() {
       magneticFieldT: await readNumber(page, 'bFieldT'),
       densityPerM3: await readNumber(page, 'hallDensityPerM3'),
       thicknessM: await readNumber(page, 'hallThicknessM'),
-      carrierType: await page.getByTestId(paramId('carrierType')).inputValue()
+      carrierType: await readLocalSelect(page, 'hall-material-inputs', 'carrierType')
     };
     const chargeSign = inputs.carrierType === 'electron' ? -1 : inputs.carrierType === 'hole' ? 1 : NaN;
     assert.ok(Number.isFinite(chargeSign), 'preset must expose a signed Hall carrier type');
