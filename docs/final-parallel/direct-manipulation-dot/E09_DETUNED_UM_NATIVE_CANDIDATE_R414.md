@@ -22,7 +22,7 @@ For the selected authored `rlc-detuned-driven` stock, R=.8 Ω, L=.25 H, C=.1 F, 
 1. Confirms exact preset parameters, mode and t=0 rendered/native readbacks.
 2. Opens the model's actual visible scalar group, inspects the native numeric control contract (0–20 V, 2 V step), rejects off-grid 11 V without altering the simulation, then applies valid 12 V.
 3. Verifies the edit stays at t=0, preserves q=i=0, does not change L/C/R/ω/q₀, and updates the actual source and inductor voltages.
-4. Independently computes Xₗ=ωL=1 Ω, X꜀=1/(ωC)=2.5 Ω, ΔX=−1.5 Ω, |Z|=1.7 Ω, Iₘ=Uₘ/|Z| (5.882353→7.058824 A), and phase atan2(ΔX,R)=−1.080839 rad. It checks actual canvas telemetry and visible readouts against these values. A 20% Uₘ change should yield a 20% linear change in the reference current while leaving impedance and phase unchanged.
+4. Independently computes Xₗ=ωL=1 Ω, X꜀=1/(ωC)=2.5 Ω, ΔX=−1.5 Ω, |Z|=1.7 Ω, Iₘ=Uₘ/|Z| (5.882353→7.058824 A), and phase atan2(ΔX,R)=−1.080839 rad. It checks actual canvas telemetry and visible readouts against these values. A 20% Uₘ increase should yield a 20% linear increase in the reference current while leaving impedance and phase unchanged.
 5. Records before/after PNGs with SHA-256, full readbacks, offline fixture hash, page errors and external-request checks. Any failed assertion emits a HOLD report and screenshot rather than a pass.
 
 The harness does **not** advance time, move `driveOmega`, or repeat existing frequency/phase/transient runs.
@@ -30,7 +30,7 @@ The harness does **not** advance time, move `driveOmega`, or repeat existing fre
 ## Evidence intentionally reused, not replayed
 
 - R414 current E09 ledger: `lc-lossless-resonance` and `lc-lossless-detuned` already have paired direct interactions in runs `48030998120`, `48031805851`, and `48032819381`; the latter includes actual Web/file frequency-rail drag and independent detuned oracle.
-- Existing historical `rlc-detuned-driven` transient/media and phase receipts: `47469114447` and `47469390812`, including the distinct 4→8 rad/s frequency/phase observation. Those are physics-history evidence; this candidate adds only the presently missing current native `Uₘ) direct-scalar scope and does not duplicate their waveforms or time-domain run.
+- Existing historical `rlc-detuned-driven` transient/media and phase receipts: `47469114447` and `47469390812`, including the distinct 4→8 rad/s frequency/phase observation. Those are physics-history evidence; this candidate adds only the presently missing current native `Uₘ direct-scalar scope and does not duplicate their waveforms or time-domain run.
 
 ## Commands for a root-owned public runner
 
