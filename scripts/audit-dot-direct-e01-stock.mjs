@@ -300,9 +300,9 @@ function inferPointSourceX(frame, expectedX) {
     'independent Coulomb field inversion must identify a schema-grid q1 x1; best=' + JSON.stringify(best));
   assert.equal(matches.length, 1,
     'independent Coulomb field inversion must uniquely identify q1 x1; matches=' + JSON.stringify(matches));
-  assertNear(best.x1, expectedX, 'independently inferred q1 x1 from t=0 phi/Ex/Ey', 1e-9);
   return {
-    value: best.x1, method: 'unique schema-grid inverse of independent softened-Coulomb phi/Ex/Ey',
+    value: best.x1, expected: expectedX, matchesExpected: Math.abs(best.x1 - expectedX) <= 1e-9,
+    method: 'unique schema-grid inverse of independent softened-Coulomb phi/Ex/Ey',
     residual: best.residual, matchCount: matches.length, topCandidates: candidates.slice(0, 3)
   };
 }
@@ -396,8 +396,10 @@ async function dragGeometry(run, gesture) {
     }, { id: run.canvasId, key: gesture.key, value: gesture.value, expectedField }, { timeout: 12000 });
     const actual = await readFrame(run.page, run.canvasId);
     let readback;
-    if (gesture.key === 'x1') readback = inferPointSourceX(actual, gesture.value);
-    else if (gesture.key === 'startY') {
+    if (gesture.key === 'x1') {
+      readback = inferPointSourceX(actual, gesture.value);
+      assertNear(readback.value, gesture.value, run.preset + ' direct q1 x1 from independent field inversion', 1e-9);
+    } else if (gesture.key === 'startY') {
       readback = { value: actual.py, method: 'rendered t=0 particle ordinate py equals initial startY' };
       assertNear(readback.value, gesture.value, run.preset + ' direct initial particle y', 1e-8);
     } else {
