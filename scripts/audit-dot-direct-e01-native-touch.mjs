@@ -259,13 +259,13 @@ function eventOf(trace, type, pointerId) {
   return trace.find(event => event.type === type &&
     (pointerId === undefined || event.pointerId === pointerId));
 }
-function assertCaptureCycle(trace, phase) {
+function assertCaptureCycle(trace, phase, canvasId) {
   const down = trace.find(event => event.type === 'pointerdown' && event.pointerType === 'touch');
   assert.ok(down && Number.isFinite(down.pointerId), phase + ' missing actual browser pointerdown with pointerType=touch');
   const got = eventOf(trace, 'gotpointercapture', down.pointerId);
   assert.ok(got, phase + ' did not acquire native pointer capture');
   assert.equal(got.targetTestId, down.targetTestId, phase + ' capture target differs from pointer-down target');
-  assert.equal(down.targetTestId, 'simulation-canvas', phase + ' pointer-down did not target the actual E01 canvas');
+  assert.equal(down.targetTestId, canvasId, phase + ' pointer-down did not target the actual E01 canvas');
   return { pointerId: down.pointerId, down, got };
 }
 function assertReleased(trace, pointerId, releaseType, phase) {
@@ -304,11 +304,11 @@ async function dispatchNativeTouch(session, type, point, id) {
   const points = point ? [touchPoint(point, id)] : [];
   await session.send('Input.dispatchTouchEvent', { type, touchPoints: points });
 }
-async function waitCaptureRelease(page, pointerId) {
+async function waitCaptureRelease(page, pointerId, canvasId) {
   await page.waitForFunction(({ id, pointer }) => {
     const canvas = document.querySelector('[data-testid="' + id + '"]');
     return canvas && !canvas.hasPointerCapture(pointer);
-  }, { id: 'simulation-canvas', pointer: pointerId }, { timeout: 5000 });
+  }, { id: canvasId, pointer: pointerId }, { timeout: 5000 });
 }
 async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame) {
   await clearTouchTrace(page);
@@ -318,13 +318,13 @@ async function runCancellation(page, cdp, run, scenario, startPoint, beforeFrame
   await dispatchNativeTouch(cdp, 'touchStart', startPoint, 101);
   await waitForTrace(page, 'down-capture');
   const traceDown = await getTrace(page);
-  const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/cancel start');
+  const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/cancel start', run.canvasId);
   const canvasCapture = await page.getByTestId(run.canvasId).evaluate(
     (el, pointerId) => el.hasPointerCapture(pointerId), cycle.pointerId);
   assert.equal(canvasCapture, true, run.variant + '/' + scenario.preset + ' canvas must hold native touch capture before cancel');
   await dispatchNativeTouch(cdp, 'touchCancel', null, 101);
   await waitForTrace(page, 'cancel-release');
-  await waitCaptureRelease(page, cycle.pointerId);
+  await waitCaptureRelease(page, cycle.pointerId, run.canvasId);
   const trace = await getTrace(page);
   const released = assertReleased(trace, cycle.pointerId, 'pointercancel',
     run.variant + '/' + scenario.preset + '/touchcancel');
@@ -368,7 +368,7 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   await dispatchNativeTouch(cdp, 'touchStart', startPoint, 202);
   await waitForTrace(page, 'down-capture');
   const traceDown = await getTrace(page);
-  const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/accepted start');
+  const cycle = assertCaptureCycle(traceDown, run.variant + '/' + scenario.preset + '/accepted start', run.canvasId);
   const capturedBeforeMove = await page.getByTestId(run.canvasId).evaluate(
     (el, pointerId) => el.hasPointerCapture(pointerId), cycle.pointerId);
   assert.equal(capturedBeforeMove, true, run.variant + '/' + scenario.preset + ' canvas capture persists during touch drag');
@@ -386,12 +386,20 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
   const moveWorld = pageToWorld(beforeFrame.canvasRect, beforeFrame.view, {
     x: move.clientX, y: move.clientY
   });
+  assertNear(moveWorld.x, scenario.to.x,
+    run.variant + '/' + scenario.preset + ' browser-native touch world x matches requested geometry', 0.02);
+  assertNear(moveWorld.y, scenario.to.y,
+    run.variant + '/' + scenario.preset + ' browser-native touch world y matches requested geometry', 0.02);
   await dispatchNativeTouch(cdp, 'touchEnd', null, 202);
   await waitForTrace(page, 'up-release');
   const trace = await getTrace(page);
   const released = assertReleased(trace, cycle.pointerId, 'pointerup',
     run.variant + '/' + scenario.preset + '/touchend');
-  await waitCaptureRelease(page, cycle.pointerId);
+  await waitCaptureRelease(page, cycle.pointerId, run.canvasId);
+  const captureAfterRelease = await page.getByTestId(run.canvasId).evaluate(
+    (el, pointerId) => el.hasPointerCapture(pointerId), cycle.pointerId);
+  assert.equal(captureAfterRelease, false,
+    run.variant + '/' + scenario.preset + ' pointer capture is released after native touchend');
 
   const frame = await readFrame(page, run.canvasId);
   assert.equal(frame.t, 0, run.variant + '/' + scenario.preset + ' native geometry edit remains an initial-state edit');
@@ -428,7 +436,7 @@ async function runCompletedTouch(page, cdp, run, scenario, startPoint, targetPoi
     requestedWorldTarget: scenario.to,
     expectedPointerRelease: released.release,
     releaseCaptureEvent: released.lost,
-    hasCaptureAfterRelease: await page.getByTestId(run.canvasId).evaluate((el, p) => el.hasPointerCapture(p), cycle.pointerId),
+    hasCaptureAfterRelease: captureAfterRelease,
     physicalReadback,
     renderedReadback: {
       mode: frame.mode, t: frame.t, px: frame.px, py: frame.py,
@@ -494,6 +502,7 @@ function attachDiagnostics(error, diagnostics) {
 async function auditScenario(run, scenario, cdp) {
   const row = {
     variant: run.variant,
+    fixtureSha256: run.variant === 'file' ? run.report.fileFixture?.sha256 || null : null,
     preset: scenario.preset,
     mode: scenario.mode,
     geometryInput: { key: scenario.key, from: scenario.from, to: scenario.to, target: scenario.target },
