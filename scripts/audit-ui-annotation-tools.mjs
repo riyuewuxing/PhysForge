@@ -47,13 +47,21 @@ try{
    await shot('before');
    const download=async name=>{const dp=p.waitForEvent('download');await p.getByTestId('export-annotated-png').click();const dl=await dp;const file=[width+'x'+height,touch?'touch':'pointer',theme,name].join('--')+'.png';await dl.saveAs(path.join(out,file));const b=fs.readFileSync(path.join(out,file));gate(b.subarray(0,8).toString('hex')==='89504e470d0a1a0a','invalid PNG export');row.exports.push({file,sha256:sha(b),width:b.readUInt32BE(16),height:b.readUInt32BE(20),bytes:b.length});};
    if(width===1024&&!touch)await download('empty-export');
-   await button.click();gate(await free.isChecked(),'free draw tool not selected');
+   if(touch)await button.tap();else await button.click();gate(await free.isChecked(),'free draw tool not selected');
    const region=await ed.evaluate(e=>{const a=e.getBoundingClientRect();for(const y of [.55,.48,.65,.4])for(const x of [.45,.4,.5,.35]){const r={x:Math.floor(a.x+a.width*x),y:Math.floor(a.y+a.height*y),width:Math.floor(a.width*.12),height:Math.floor(a.height*.13)};const hit=(x,y)=>document.elementFromPoint(x,y)?.tagName==='CANVAS';if(hit(r.x+10,r.y+10)&&hit(r.x+r.width-10,r.y+r.height-10)&&hit(r.x+r.width/2,r.y+r.height/2))return r;}return null;});
    assert.ok(region,'no safe drawable canvas region');row.region=region;
    const clip=async name=>{const file=[width+'x'+height,touch?'touch':'pointer',theme,name].join('--')+'.png';const b=await p.screenshot({clip:region,path:path.join(out,file)});row.screenshots.push({file,sha256:sha(b)});return sha(b);};
    const before=await clip('region-empty');
    const x=region.x+12,y=region.y+12;
-   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(region.x+region.width-12,y+region.height*.35,{steps:12});await p.mouse.move(x+region.width*.4,region.y+region.height-12,{steps:12});await p.mouse.up();await p.mouse.move(4,4);await settle();
+   if(touch){
+    const cd=await ctx.newCDPSession(p);
+    const dispatch=(type,points)=>cd.send('Input.dispatchTouchEvent',{type,touchPoints:points.map(([x,y])=>({x,y,id:1,radiusX:2,radiusY:2,force:1}))});
+    await dispatch('touchStart',[[x,y]]);
+    const targets=[[region.x+region.width-12,y+region.height*.35],[x+region.width*.4,region.y+region.height-12]];
+    let prev=[x,y];for(const target of targets){for(let i=1;i<=12;i++)await dispatch('touchMove',[[prev[0]+(target[0]-prev[0])*i/12,prev[1]+(target[1]-prev[1])*i/12]]);prev=target;}
+    await dispatch('touchEnd',[]);await cd.detach();
+   }else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(region.x+region.width-12,y+region.height*.35,{steps:12});await p.mouse.move(x+region.width*.4,region.y+region.height-12,{steps:12});await p.mouse.up();await p.mouse.move(4,4);}
+   await settle();
    const drawn=await clip('region-drawn');gate(before!==drawn,'draw did not alter canvas region');await shot('drawn');
    if(width===1024&&!touch)await download('drawn-export');
    if(row.exports.length===2){const [a,b]=row.exports;gate(a.sha256!==b.sha256&&a.width===b.width&&a.height===b.height,'nonempty export unchanged or dimensions changed');}
