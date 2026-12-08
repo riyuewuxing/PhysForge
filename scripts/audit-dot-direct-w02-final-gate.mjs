@@ -83,13 +83,17 @@ function traceInput(p){return p.evaluate(()=>{window.__w02ScalarTrace={input:[],
   if(b)window.__w02ScalarTrace.apply.push({trusted:e.isTrusted,text:(b.innerText||'').trim()});},true);});}
 async function apply(p,file,key,value,row){
  const trigger=by(p,'direct-scalar-wave-source');await trigger.waitFor({state:'visible',timeout:12000});
- const bounds=await trigger.boundingBox();assert.ok(bounds&&bounds.width>=90&&bounds.height>=22,row.host+' painted local wave-source control');
+ const bounds=await trigger.boundingBox(),canvas=await by(p,canvasId(file)).boundingBox();
+ assert.ok(bounds&&bounds.width>=90&&bounds.height>=22,row.host+' painted local wave-source control');
+ assert.ok(canvas&&bounds.x+bounds.width/2>=canvas.x&&bounds.x+bounds.width/2<=canvas.x+canvas.width&&
+  bounds.y+bounds.height/2>=canvas.y&&bounds.y+bounds.height/2<=canvas.y+canvas.height,row.host+' local control is visibly anchored inside the actual wave canvas');
  await trigger.click();const input=by(p,'direct-scalar-value-'+key);await input.waitFor({state:'visible',timeout:7000});
  const specs={wavelengthCells:{min:6,max:20,step:1},waveSpeed:{min:.5,max:2,step:.1},amplitude:{min:0,max:1.5,step:.1}}[key];
  assert.ok(specs,'requested key is in W02 wave-source group');
  for(const name of ['min','max','step'])near(Number(await input.getAttribute(name)),specs[name],1e-12,key+' keeps authored '+name);
  const before=await p.evaluate(()=>({input:window.__w02ScalarTrace.input.length,apply:window.__w02ScalarTrace.apply.length}));
  await input.fill(String(value));assert.equal(Number(await input.inputValue()),value,key+' visible numeric value before Apply');
+ row.shots.push(await shot(p,file,key+'-editor-open'));
  const form=input.locator('xpath=ancestor::form'),button=form.locator('button[type="submit"]');
  assert.equal((await button.innerText()).trim(),'应用',key+' is committed through actual Apply control');await button.click();
  await waitRange(p,file,key,value,row.host+' '+key);const sample=await waitT0(p,file,{[key]:value},row.host+' '+key);
