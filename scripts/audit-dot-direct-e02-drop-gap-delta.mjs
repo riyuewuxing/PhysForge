@@ -335,7 +335,11 @@ async function drag(run, fromWorld, toWorld, label) {
     trace.events.some(e => e.type === 'pointerup') &&
     trace.events.filter(e => e.type === 'pointermove').length >= 4,
     label + ' real native canvas pointer sequence');
-  for (const e of trace.events) assert.equal(e.trusted, true, label + ' trusted event');
+  for (const e of trace.events) {
+    assert.equal(e.trusted, true, label + ' trusted event');
+    assert.equal(e.pointerType, 'mouse', label + ' native mouse pointer');
+    assert.equal(e.targetCanvas, true, label + ' actual canvas target');
+  }
   const result = { label, fromWorld, toWorld, fromPage: from, toPage: to,
     viewBefore: view, canvasBounds: box, trace };
   report.rows[run.key].gestures.push(result);
