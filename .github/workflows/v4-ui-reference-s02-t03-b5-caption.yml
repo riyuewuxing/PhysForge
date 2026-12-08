@@ -1,0 +1,202 @@
+name: PhysForge UI S02 T3 B5 handle caption qualification
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s02-t03-b5-caption.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PF_UI_PRODUCT: '593ea1adf7d6f6d91ea627188f114eb3eefdd952'
+jobs:
+  build:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:simulations/builder-custom-ode-lab/plugin.ts)" = d37a46ed79fb2eb50d9018de46604e6e484f4cd3
+          test "$(git rev-parse HEAD:apps/web/src/components/useReferenceFormulaFit.ts)" = 3c7486614d4746d8cdd069d9984a249912546c61
+          git diff --name-only 061b08f7680aa34d6a9853779148bcc54f047f43 HEAD | tee /tmp/pf-stage-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-b5-handle-caption\.mjs$|\.github/workflows/v4-ui-reference-s02-t03-b5-caption\.yml$|apps/web/src/(components/SimulationStage\.tsx|stage/b5HandleCaption\.ts)$)' /tmp/pf-stage-delta.txt)"
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8ef005be8106c0999015dc56c68493892bc2fd41
+          test "$(git rev-parse HEAD:apps/web/src/stage/presentationCamera.ts)" = 5d54a77bb11cc2d9a15f4d016e3d9233e946aa2d
+          test "$(git rev-parse HEAD:apps/web/src/components/ExcalidrawOverlay.tsx)" = 72401f058299d82e7416615238df401aea83e5a9
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = cbe8d3ba7d07b4507b105ae3c05c1ed8533dca42
+          test "$(git rev-parse HEAD:apps/web/src/secondary-reference.css)" = 84370155017d758304fd1f17287f1b80ba087157
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 5f8bda0399b43c3c2723d42ba9858b43031ebb45
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck and build isolated web once
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm exec vitest run apps/web/src/stage/thermalReferenceFit.test.ts
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo "$GITHUB_SHA" > artifacts/premerge/source.sha
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-s02-t03-b5-caption-dist
+          path: apps/web/dist/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui-s02-t03-b5-caption-build-proof
+          path: artifacts/premerge/
+          if-no-files-found: error
+          retention-days: 14
+  audit:
+    needs: build
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: typography
+            shard: 0
+          - mode: typography
+            shard: 1
+          - mode: regressions
+            shard: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-s02-t03-b5-caption-dist
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-s02-t03-b5-caption-build-proof
+          path: artifacts/premerge/
+      - name: Verify exact source and dist bytes
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(cat artifacts/premerge/source.sha)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(find apps/web/dist -type f | wc -l)" -eq "$(wc -l < artifacts/premerge/dist.SHA256SUMS)"
+          (cd apps/web/dist; sha256sum -c ../../../artifacts/premerge/dist.SHA256SUMS)
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Preserve newly verified candidate dist
+        if: matrix.mode == 'typography'
+        run: mv apps/web/dist apps/web/dist-candidate
+      - uses: actions/download-artifact@v4
+        if: matrix.mode == 'typography'
+        with:
+          name: ui-s02-t03-x01-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48048788252
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify baseline and capture exact paired browser matrix
+        if: matrix.mode == 'typography'
+        env:
+          PF_UI_PHASE: baseline
+          PF_UI_PRODUCT: '5ea7402878f02e3d4071e346f060c2eaa97b7f4f'
+          PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-OlDSu7Ou.js'
+          PF_B5_SHARD: ${{ matrix.shard }}
+        run: |
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > /tmp/b5-baseline.SHA256SUMS
+          echo '2827a588db141bc406c8a97db3b942ead55065a9cf55eaf1e496248b53df98fb  /tmp/b5-baseline.SHA256SUMS' | sha256sum -c
+          node --check scripts/audit-ui-b5-handle-caption.mjs
+          node scripts/audit-ui-b5-handle-caption.mjs
+      - name: Restore candidate and assert no newly introduced label defects
+        if: matrix.mode == 'typography'
+        env:
+          PF_UI_PHASE: candidate
+          PF_B5_SHARD: ${{ matrix.shard }}
+        run: |
+          rm -rf apps/web/dist
+          mv apps/web/dist-candidate apps/web/dist
+          (cd apps/web/dist; sha256sum -c ../../../artifacts/premerge/dist.SHA256SUMS)
+          node scripts/audit-ui-b5-handle-caption.mjs
+      - name: R19 shell and actual B3/W01 direct regression
+        if: matrix.mode == 'regressions'
+        run: |
+          node scripts/audit-shell-delivery-parity.mjs
+          node scripts/audit-direct-optics.mjs
+          node scripts/audit-direct-wave.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s02-t03-b5-caption-${{ matrix.mode }}-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-b5-handle-caption-*/
+            artifacts/shell-delivery-parity/
+            artifacts/direct-optics-web/
+            artifacts/direct-wave-web/
+          if-no-files-found: error
+          retention-days: 14
