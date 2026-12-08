@@ -20,3 +20,10 @@ Source at R491 declares the wedge's actual `wedge-angle` point handle with `requ
 - Scope: exact classroom `air-wedge-flat-fringes` at t=0, both actual Web and disconnected file://. Confirms trusted layer-checkbox changes; actual handle hit cursor present → absent → restored at the same mapped point; active fringe/intensity layers survive; optical params/readbacks and camera remain unchanged; hiding changes canvas pixels, restoring recovers the original canvas pixels exactly. Every gate is source-pinned and the script preserves per-host screenshots and a hash-indexed report.
 
 No model source, shared UI, ledger, or workflow was edited. No Actions/build/browser was launched by this worker. Runtime evidence and artifact verification remain **NOT_RUN** and must be performed by the root's public runner; hardware and formal A–G acceptance remain outside this scoped audit.
+
+## Candidate verification
+
+- GitHub read-back of the exact script blob `92288f0b32e2b7b3276bb31c2fee1e3331e5c29f`: ESM syntax **PASS** with `node --input-type=module --check`.
+- Eight exact-R491 source guards (stock exists; wedge handle requires apparatus; shared/Web/file handle filtering uses active layers; Web and standalone checkbox/canvas contracts; separate fringes/intensity layers): **8/8 PASS** in a read-only source comparison.
+- Final isolated candidate branch head after receipt update: `6e02709bbfeb7d148e276feaf3627454dc7ab148` (verify branch tip before dispatch). This is a candidate commit only, not a product release.
+- Browser, offline HTML, screenshots, and runtime report: **NOT_RUN** by this worker.
