@@ -183,6 +183,22 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
         fixed.push({...v,x,y});
       });
       ctx.font=labelFont;ctx.textBaseline='middle';
+      // In a short portrait canvas the rail's lowest signed tick can reach
+      // the caption row. Move only the caption's ink, never the rail/ticks.
+      const railCaption=fixed.find(v=>v.text==='b 调节轨');
+      if(railCaption){
+        ctx.textAlign='center';
+        const c=ctx.measureText(railCaption.text);
+        let captionLeft=railCaption.x-c.actualBoundingBoxLeft;
+        for(const tick of fixed.filter(v=>v.align==='right'&&/^-?\d+$/.test(v.text))){
+          ctx.textAlign='right';const t=ctx.measureText(tick.text);
+          const verticalOverlap=railCaption.y-c.actualBoundingBoxAscent<tick.y+t.actualBoundingBoxDescent+2&&railCaption.y+c.actualBoundingBoxDescent>tick.y-t.actualBoundingBoxAscent-2;
+          const tickRight=tick.x+t.actualBoundingBoxRight;
+          if(verticalOverlap&&captionLeft<tickRight+4&&railCaption.x+c.actualBoundingBoxRight>tick.x-t.actualBoundingBoxLeft-4){
+            railCaption.x+=tickRight+4-captionLeft;captionLeft=tickRight+4;
+          }
+        }
+      }
       for(const v of fixed){ctx.textAlign=v.align??'center';ctx.fillStyle=v.color;ctx.fillText(v.text,v.x,v.y);}
     }
     resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height,[...(viewport.hostLabelObstacles??[]),...handleObstacles,...fixed.map(v=>({x:v.x,y:v.y,width:ctx.measureText(v.text).width,height:labelPx+4}))]);ctx.restore();
