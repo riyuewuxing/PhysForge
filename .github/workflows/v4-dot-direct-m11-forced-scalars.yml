@@ -1,4 +1,4 @@
-name: PhysForge Dot M11 forced experimental local g, m and damping (R175)
+name: PhysForge Dot M11 actual standalone context and forced scalar readback (R179)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
