@@ -11,8 +11,8 @@ Existing E04 evidence is preserved and not replayed: the ledger already records 
 - Script: `scripts/audit-dot-direct-e04-double-rod-constant-force.mjs`
 - Branch: `cloud/v4-direct-dot-e04-double-rod-constant-force-audit`
 - Base: R466 `9f0bfcf75ec32a4d89b5c93d7b706038d55060ec`
-- Script commit: `a7d4ffab2940dbf00ad5e7585d87cdec8928d4ae`
-- Script Git blob: `114eb44cffd4975ef5ea31660af4a637925d1781`
+- Script commit: `75b0fa22e3c713b9801d6278dc6f1ce229f8307c`
+- Script Git blob: `e123f97d3aa60e69f1741169fbb2211241daa453`
 - It pins R466 E04 plugin, engine and physics specification blobs: `0ca031e5ebb5651f276ed99f52efae72c5a40ee4`, `b2996c6de0c09d216932c87e8a1ba4fbd12cc2d9`, and `f0bcbb6be51c2dde9f038c0cffaaf0980ebf38be`. A changed E04 source requires review before running.
 
 The harness covers the exact preset on built Web and a disconnected single-file copy, verifies the actual initial equal-width, horizontal, frictionless two-rod state, then uses the visible rod-1 local control and native valid input to change only the external force from the authored 6 N to 8 N. It requires ordinary 1× playback, actual advancing/pause readback, the native reset back to the authored 6 N stock, a trusted control/input/submit trace, page/console/network checks, and screenshot plus exported HTML hashes. It checks the rendered `x₁,x₂,v₁,v₂,I` against an independent closed-form finite-resistance solution at the actual paused time. It adds no production/UI/ledger change and performs no physical apparatus operation.
@@ -30,7 +30,7 @@ With `d∞=F/(m₁λ)`, the independent solution is
 `v₂=a[t-(1-e^{-λt})/λ]`,
 `v₁=v₂+d∞(1-e^{-λt})`,
 `I=(BL/R_\text{tot})d∞(1-e^{-λt})`,
-where `a=F/(m₁+m₂)`. Position, cumulative Joule heat and external work are independently derived in the script. At exactly 3 s, these equations predict approximately `v₁=8.970447 m/s`, `v₂=6.059106 m/s`, `I=1.746805 A`, `x₁=15.744113 m`, `x₂=7.811773 m`; these are predictions, not measured product/browser data.
+where `a=F/(m₁+m₂)`. Position, cumulative Joule heat and external work are independently derived in the script. It also trapezoid-integrates the actual rendered current samples to estimate product-path Joule heat, compares that and force-times-rendered-displacement with the analytic solution, and checks the measured kinetic-energy plus integrated heat against measured external work. At exactly 3 s, these equations predict approximately `v₁=8.970447 m/s`, `v₂=6.059106 m/s`, `I=1.746805 A`, `x₁=15.744113 m`, `x₂=7.811773 m`; these are predictions, not measured product/browser data.
 
 Initially, `I=0`, so rod 1 accelerates at `F/m₁=4 m/s²` and rod 2 at zero; the shared asymptotic acceleration is `F/(m₁+m₂)=8/3 m/s²`, with `I→1.777778 A`. The test explicitly treats these as a finite-time approach to a limit, not an exactly reached finite-time steady state. Independent analytic energy accounting checks `ΔK+Q_\text{Joule}=W_\text{ext}`; the predicted residual at 3 s is numerical round-off only.
 
