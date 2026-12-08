@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-08",
+  "scope": "B3 geometry direct manipulation and shared hit-test host",
+  "base": "b40c348c654481c52abac917c5add66c24422692",
+  "product": "d451c83ab77cdcd1628556954c63a1306645fbdb",
+  "testedHead": "c9d591aa07f19404c59dfbdb9c19873978c23e41",
+  "run": 48005366093,
+  "results": {
+    "unit": {
+      "pass": 18,
+      "total": 18
+    },
+    "web": {
+      "pass": 29,
+      "total": 29,
+      "errors": 0,
+      "verifiedPng": 27,
+      "artifact": 16142304005
+    },
+    "offline": {
+      "pass": 13,
+      "total": 13,
+      "errors": 0,
+      "verifiedPng": 13,
+      "artifact": 16142188446,
+      "opticsBytes": 2180249,
+      "opticsSHA256": "6bbe001deff8e3910cad4bbd0fee4a714cc0deff9ed18524f0e04ea7b69877c3",
+      "b4Bytes": 2484464,
+      "b4SHA256": "e657f91d3a733df7fc34ad92122335d3277f2937da299867268ce521bad7346c"
+    },
+    "shell": {
+      "pass": 18,
+      "total": 18
+    },
+    "dist": {
+      "artifact": 16143301509
+    }
+  },
+  "physicalChecks": [
+    "35°→60°→20° with n1=1.5, n2=1, critical angle 41.810314895778596°, 60° TIR R=1 T=0, 20° refracted 30.865882473087268°",
+    "slab angle and thickness",
+    "prism apex and incidence",
+    "fiber width and incidence",
+    "lens object exactly at focus and virtual/real image transitions"
+  ],
+  "verified": "Both evidence archives CRC, all 40 optical PNG hashes; actual 1729×863 TIR and lens focus frames inspected; offline optics SHA matches manifest. B4 size cap build only, not fresh B4 full interaction. Shell geometry 18/18 from report. Dist artifact not independently downloaded in this checkpoint.",
+  "limitations": [
+    "Only B3 physical controls freshly verified; no claim other models' controls fully covered",
+    "abstract scalar parameters still inspector/formula controls; schematic double-slit coordinates not physical",
+    "no actual touchscreen hardware signature; native CDP touch events tested",
+    "no full 42-model same-source regression or release approval",
+    "176/258 formal frozen; 256/258 prior candidate evidence; 2 isolated HOLD"
+  ],
+  "restrictions": [
+    "public-only runner",
+    "no local MCP",
+    "no excluded module execution",
+    "no main merge/deploy/tag"
+  ],
+  "duration": "unknown"
+}
