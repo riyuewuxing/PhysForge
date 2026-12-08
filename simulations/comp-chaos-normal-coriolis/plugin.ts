@@ -190,10 +190,11 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
   renderCanvas:(ctx,s,p,vp,layers)=>{
     if(!layers.has('main'))return;
     const m=createWorldMapper(vp),paper=vp.theme==='projector',mark=classroomMarkScale(vp.width,vp.height);
+    const textScale=Math.max(mark,Math.min(vp.width/1024,vp.height/571));
     const colors:Record<Role,string>=paper?{ink:'#172033',muted:'#64748b',main:'#0369a1',shadow:'#be123c',green:'#166534',warm:'#92400e'}:{ink:'#e2e8f0',muted:'#94a3b8',main:'#38bdf8',shadow:'#fb7185',green:'#4ade80',warm:'#fbbf24'};
     const trace=(points:readonly {x:number;y:number}[])=>{if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const z=m.toScreen(p.x,p.y);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y);});ctx.stroke();};
     let coriolisRadiusInkBottom=-Infinity;
-    const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=Math.round(11*mark))=>{
+    const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=Math.round(11*textScale))=>{
       const a=m.toScreen(x,y);
       ctx.save();ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';
       if(p.mode==='coriolis-disk'&&vp.width<430&&t.startsWith('r='))
@@ -237,7 +238,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         const count=2*(d.coils??10),amp=d.amplitude??.06,pts=[{x:d.x1,y:d.y1}];
         for(let i=1;i<count;i++){const t=i/count,k=(i%2?1:-1)*amp;pts.push({x:d.x1+t*dx-k*dy/l,y:d.y1+t*dy+k*dx/l});}
         pts.push({x:d.x2,y:d.y2});trace(pts);
-      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round(15*mark),m.len(.105))));
+      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round(15*textScale),m.len(.105))));
     }
     ctx.restore();
     if(ctx.canvas?.dataset)ctx.canvas.dataset.advancedMechanicsRendered=JSON.stringify({
