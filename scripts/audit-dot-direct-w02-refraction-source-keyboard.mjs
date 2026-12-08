@@ -208,11 +208,11 @@ async function editSourceScalar(page,file,row,key,value,expectedBefore){
   await waitReadback(page,file,key,value,row.host+' applied '+key);
   const sample=await waitRefraction(page,file,row.host+' applied '+key,next);
   const state=assertRefraction(sample,row.host+' applied '+key,next);
-  const events=await page.evaluate(beforeTrace=>({
+  const events=await page.evaluate(({beforeTrace,key})=>({
     input:window.__w02RefractionTrace.input.slice(beforeTrace.input)
       .filter(e=>e.id==='direct-scalar-value-'+key),
     apply:window.__w02RefractionTrace.apply.slice(beforeTrace.apply)
-  }),beforeTrace);
+  }),{beforeTrace,key});
   assert.ok(events.input.some(e=>e.trusted&&Number(e.value)===value),row.host+' actual trusted native input event for '+key);
   assert.ok(events.apply.some(e=>e.trusted&&e.text==='应用'),row.host+' actual trusted Apply click for '+key);
   row.edits.push({key,value,state,events,inspectorValue:await by(page,rangeId(file,key)).inputValue()});

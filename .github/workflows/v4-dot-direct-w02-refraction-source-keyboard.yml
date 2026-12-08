@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 refraction native mode and source gate (R337)
+name: PhysForge Dot W02 refraction native mode and source gate (R341)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
