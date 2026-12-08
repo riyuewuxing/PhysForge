@@ -9,8 +9,10 @@
  * camera-landmark invariance. It then touches the former visible handle after
  * hiding the actual main layer and requires a no-op.
  *
- * Runs against a built public Web preview and/or the existing standalone
- * offline HTML. Chromium CDP touch events become trusted browser PointerEvents;
+ * Selects the Web preset only after opening its authored compact toolbar menu
+ * and parameter drawer; standalone uses the already-seeded exact fixture and
+ * the visible sf-toggle-parameters control. Both paths close the real panel
+ * before touching the canvas. Chromium CDP touch events become trusted browser PointerEvents;
  * this is touch emulation, NOT a physical phone/tablet touchscreen test.
  * No build, Actions dispatch, shared UI or model-code edit is performed.
  *
@@ -52,6 +54,7 @@ const report={
   mission:'Trusted mobile-width touch edit, camera landmark invariance, and hidden-main-layer no-op',
   scope:{model:MODEL,preset:PRESET,hosts,viewport:{width:WIDTH,height:HEIGHT,deviceScaleFactor:DPR,isMobile:true},
     wiringModes:['voltage-divider','current-limit'],tap:{from:START,to:TARGET},
+    setupSequence:['open the authored compact controls','select/verify the exact seeded preset and actual visible native wiring select','close the actual panel and assert rendered physical-state invariance','touch the measured handle centre on the actual canvas'],
     touchType:'Chromium CDP trusted touch events; no physical device tested',
     excluded:['pinch/pan/wheel camera gestures','caliper-jaw and micrometer-thimble touch (remain a separate gate)',
       'all-mode whole-model acceptance','real lab hardware']},
@@ -230,30 +233,122 @@ function independentBulbPoint(E,R,wiring,f){
     RseriesOhm:wiring==='current-limit'?Rtop:null,
     kclResidualA:Math.abs(residual(voltageV))};
 }
+async function openControls(page,host){
+  const panel=host==='offline'?page.getByTestId('sf-parameter-panel'):page.getByTestId('right-control-panel');
+  const before={count:await panel.count(),visible:await panel.isVisible().catch(()=>false)};
+  if(before.visible)return {opened:false,path:'parameter panel was already visible',before};
+  if(host==='web'){
+    const menu=page.getByTestId('tools-menu');
+    if(!await menu.isVisible().catch(()=>false)){
+      const menuToggle=page.getByTestId('btn-tools-menu');
+      await menuToggle.waitFor({state:'visible'});
+      await menuToggle.click();
+    }
+    await menu.waitFor({state:'visible'});
+    const parameterToggle=menu.getByTestId('btn-tools-parameter-panel');
+    await parameterToggle.waitFor({state:'visible'});
+    await parameterToggle.click();
+    await panel.waitFor({state:'visible'});
+    return {opened:true,path:'btn-tools-menu → tools-menu → btn-tools-parameter-panel',
+      before,controls:{menuToggle:'btn-tools-menu',panelToggle:'btn-tools-parameter-panel'}};
+  }
+  const toggle=page.getByTestId('sf-toggle-parameters');
+  await toggle.waitFor({state:'visible'});
+  const expandedBefore=await toggle.getAttribute('aria-expanded');
+  await toggle.click();
+  await panel.waitFor({state:'visible'});
+  const expandedAfter=await toggle.getAttribute('aria-expanded');
+  must(expandedAfter==='true','Standalone authored parameter control did not open the real panel',{expandedBefore,expandedAfter});
+  return {opened:true,path:'visible sf-toggle-parameters',before,expandedBefore,expandedAfter};
+}
+function x02PhysicalSignature(d){
+  return {mode:d.mode,bulbWiring:d.bulbWiring,E:d.E,R:d.R,t:d.t,bulb:d.bulb};
+}
+async function closeControls(page,host,expectedData){
+  const panel=host==='offline'?page.getByTestId('sf-parameter-panel'):page.getByTestId('right-control-panel');
+  must(await panel.isVisible().catch(()=>false),'Actual '+host+' parameter panel must be open before its authored close control is used');
+  const before=await canvasData(page,host);
+  const beforePhysical=x02PhysicalSignature(before.data);
+  if(expectedData)assert.deepEqual(beforePhysical,x02PhysicalSignature(expectedData),
+    host+' panel interaction preserved the selected preset/wiring and physical state before close');
+  let closeControl;
+  if(host==='web'){
+    closeControl=page.getByTestId('btn-close-parameter-panel');
+    await closeControl.waitFor({state:'visible'});
+    await closeControl.click();
+    await panel.waitFor({state:'detached'});
+  }else{
+    closeControl=page.getByTestId('sf-toggle-parameters');
+    await closeControl.waitFor({state:'visible'});
+    await closeControl.click();
+    await panel.waitFor({state:'hidden'});
+    must(await closeControl.getAttribute('aria-expanded')==='false',
+      'Standalone authored parameter toggle did not close the panel');
+  }
+  const after=await canvasData(page,host);
+  const afterPhysical=x02PhysicalSignature(after.data);
+  assert.deepEqual(afterPhysical,beforePhysical,host+' closing the authored parameter panel changes neither physical state nor camera inputs');
+  return {path:host==='web'?'btn-close-parameter-panel':'sf-toggle-parameters',
+    beforePhysical,afterPhysical,panelVisibleAfter:await panel.isVisible().catch(()=>false),
+    canvasRectAfterClose:after.rect,access:host==='web'?'authored toolbar menu and parameter panel controls':'authored standalone header parameter toggle'};
+}
 async function layerCheckbox(page,host){
+  const panel=host==='offline'?page.getByTestId('sf-parameter-panel'):page.getByTestId('right-control-panel');
+  must(await panel.isVisible().catch(()=>false),'Actual parameter panel must be open before layer control lookup',{host});
   if(host==='offline'){
     const box=page.getByTestId('sf-layer-main');
     must(await box.count()===1,'Standalone actual main-layer checkbox missing');
-    return box;
+    await box.waitFor({state:'visible'});
+    return {box,disclosure:null};
   }
-  const panel=page.getByTestId('right-control-panel');
-  await panel.waitFor({state:'attached',timeout:12000});
   const details=panel.locator('details').filter({hasText:'更多参数与图层'}).first();
   await details.waitFor({state:'attached',timeout:12000});
-  if(!(await details.evaluate(e=>e.open)))await details.locator('summary').click();
+  const wasOpen=await details.evaluate(e=>e.open);
+  if(!wasOpen)await details.locator('summary').click();
+  await details.waitFor({state:'visible'});
+  must(await details.evaluate(e=>e.open),'Actual Web layer disclosure did not open');
   const box=details.getByRole('checkbox',{name:'MNA 误差曲线 / 刻度尺视图',exact:true});
   must(await box.count()===1,'Web actual X02 main-layer checkbox missing');
-  return box;
+  await box.waitFor({state:'visible'});
+  return {box,disclosure:{summary:'更多参数与图层',originallyOpen:wasOpen,open:await details.evaluate(e=>e.open)}};
 }
 async function selectWiring(page,host,wiring){
+  const access=await openControls(page,host);
+  let presetEvidence;
+  if(host==='web'){
+    const preset=page.getByTestId('preset-select');
+    await preset.waitFor({state:'visible'});
+    await preset.selectOption(PRESET);
+    const actualPreset=await preset.inputValue();
+    must(actualPreset===PRESET,'Web exact bulb preset was not selected through the visible authored preset selector',{actualPreset});
+    presetEvidence={path:'visible native preset-select',value:actualPreset,tag:await preset.evaluate(el=>el.tagName)};
+  }else{
+    const presetButton=page.locator('[data-preset-id="'+PRESET+'"]');
+    await presetButton.waitFor({state:'visible'});
+    const selected=await presetButton.getAttribute('aria-pressed');
+    must(selected==='true','Standalone fixture must already be seeded with the exact bulb preset; do not select a hidden or duplicate preset',{selected});
+    presetEvidence={path:'exporter-seeded active preset; visibly verified without reselecting',id:PRESET,ariaPressed:selected};
+  }
   const selector=host==='web'?page.locator('#param-bulbWiring'):page.getByTestId('sf-param-bulbWiring');
   await selector.waitFor({state:'visible'});
+  const selectTag=await selector.evaluate(el=>el.tagName);
+  must(selectTag==='SELECT','X02 wiring topology must be selected using the visible native select',{host,selectTag});
+  const beforeSelection=await selector.inputValue();
   await selector.selectOption(wiring);
+  const wiringReadback=await selector.inputValue();
+  must(wiringReadback===wiring,'Actual authored topology select did not read back requested wiring',{host,wiringReadback,wiring});
   await waitForMode(page,host,wiring);
-  const info=await canvasData(page,host),d=info.data;
+  const chosen=await canvasData(page,host),d=chosen.data;
   must(Number(d.t)===0,'X02 bulb touch must start from reset time zero',{t:d.t,wiring});
   close(Number(d.bulb.tap),START,1e-9,'X02 authored reset wiper');
-  return info;
+  must(d.mode==='bulb-iv-curve'&&d.bulbWiring===wiring,'Rendered X02 topology must match the actual native select',{host,mode:d.mode,bulbWiring:d.bulbWiring,wiring});
+  const closed=await closeControls(page,host,d);
+  const afterClose=await canvasData(page,host);
+  assert.deepEqual(x02PhysicalSignature(afterClose.data),x02PhysicalSignature(d),
+    host+' stage-entry rendered state agrees with native preset/topology readback after the panel closes');
+  return {...afterClose,controlAccess:{panel:access.path,preset:presetEvidence,
+    wiring:{path:host==='web'?'visible #param-bulbWiring':'visible sf-param-bulbWiring',
+      before:beforeSelection,selected:wiringReadback,tag:selectTag},closed}};
 }
 async function reset(page,host){
   const byTestId=page.getByTestId('btn-reset');
@@ -289,22 +384,23 @@ async function openHost(host,origin){
   const touchEnv=await page.evaluate(()=>({maxTouchPoints:navigator.maxTouchPoints,
     hasTouchEvent:'ontouchstart'in window,pointerCoarse:matchMedia('(pointer: coarse)').matches}));
   must(touchEnv.maxTouchPoints>=1,'Browser did not expose an emulated touch point',touchEnv);
+  let seededPreset=null;
   if(host==='web'){
     must(origin,'Web origin was not provided');
     await page.goto(origin+'/PhysForge/?model='+MODEL,{waitUntil:'domcontentloaded',timeout:30000});
     await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,MODEL,{timeout:30000});
-    await page.getByTestId('preset-select').selectOption(PRESET);
   }else{
     must(fs.existsSync(offlineHtml),'Missing standalone X02 file '+offlineHtml);
     const bytes=fs.readFileSync(offlineHtml);
     report.files.offlineHtml={path:offlineHtml,bytes:bytes.length,sha256:sha(bytes)};
     await page.goto(pathToFileURL(offlineHtml).href,{waitUntil:'domcontentloaded',timeout:30000});
+    seededPreset={source:'existing standalone fixture; do not regenerate or reselect',sha256:report.files.offlineHtml.sha256};
   }
   const canvas=page.getByTestId(CANVAS[host]);
   await canvas.waitFor({state:'visible',timeout:12000});
   await canvas.scrollIntoViewIfNeeded();
   await attachTrace(page,host);
-  return {context,page,cdp,canvas,touchEnv,errors};
+  return {context,page,cdp,canvas,touchEnv,errors,seededPreset};
 }
 async function screenshot(page,host,label){
   const file=path.join(outRoot,host+'-'+label+'.png');
@@ -336,7 +432,7 @@ async function runWiring(host,page,cdp,wiring){
   close(afterCam.caliperHandle.y,beforeCam.caliperHandle.y,.2,'Camera landmark y changed during direct touch');
   await screenshot(page,host,'bulb-'+wiring);
   const row={host,wiring,preset:PRESET,viewport:{width:WIDTH,height:HEIGHT,dpr:DPR},touchEnv:report.hosts[host].touchEnv,
-    from:START,to:TARGET,pointerLifecycle:lifecycle,
+    controlAccess:info.controlAccess,from:START,to:TARGET,pointerLifecycle:lifecycle,
     before:{t:before.t,E:before.E,R:before.R,bulb:before.bulb,camera:beforeCam},
     after:{t:after.t,E:after.E,R:after.R,bulb:after.bulb,camera:afterCam},
     independentOracle:oracle,cameraInvariant:true,status:'PASS_SCOPED'};
@@ -345,11 +441,14 @@ async function runWiring(host,page,cdp,wiring){
 }
 async function hiddenLayerNoop(host,page,cdp,lastInfo,lastPoint){
   const before=lastInfo.data,camBefore=cameraSignature(before);
-  const box=await layerCheckbox(page,host);
+  const access=await openControls(page,host);
+  const layer=await layerCheckbox(page,host),box=layer.box;
   must(await box.isChecked(),'X02 main layer must be visible before negative control',{host});
   await screenshot(page,host,'main-visible-before-hide');
   await box.uncheck();
   must(!(await box.isChecked()),'X02 main layer did not hide',{host});
+  const hiddenUiState=(await canvasData(page,host)).data;
+  const hiddenClose=await closeControls(page,host,hiddenUiState);
   await page.waitForTimeout(80);
   await screenshot(page,host,'main-hidden');
   const tap=await trustedTap(cdp,page,host,lastPoint);
@@ -361,11 +460,18 @@ async function hiddenLayerNoop(host,page,cdp,lastInfo,lastPoint){
   close(camAfter.pxPerCaliperMm,camBefore.pxPerCaliperMm,.01,'Hidden-layer tap changed camera scale');
   close(camAfter.caliperHandle.x,camBefore.caliperHandle.x,.2,'Hidden-layer tap changed camera landmark x');
   close(camAfter.caliperHandle.y,camBefore.caliperHandle.y,.2,'Hidden-layer tap changed camera landmark y');
-  await box.check();
-  must(await box.isChecked(),'X02 main layer did not restore',{host});
+  const restoreAccess=await openControls(page,host);
+  const restoreLayer=await layerCheckbox(page,host),restoreBox=restoreLayer.box;
+  must(!(await restoreBox.isChecked()),'Hidden main-layer state must persist after reopening controls',{host});
+  await restoreBox.check();
+  must(await restoreBox.isChecked(),'X02 main layer did not restore',{host});
+  const restoredState=(await canvasData(page,host)).data;
+  const restoredClose=await closeControls(page,host,restoredState);
   await page.waitForTimeout(80);
   await screenshot(page,host,'main-restored');
   const row={host,negativeControl:'trusted touch tap on former bulb-slider handle after hiding layer main',
+    setup:{openedPanel:access.path,layerDisclosure:layer.disclosure,closedPanel:hiddenClose.path,
+      restoredPanel:restoreAccess.path,restoredDisclosure:restoreLayer.disclosure,restoredClosedPanel:restoredClose.path},
     pointerLifecycle:tap,unchangedPhysical:{mode:after.mode,bulbWiring:after.bulbWiring,E:after.E,R:after.R,t:after.t,bulb:after.bulb},
     cameraInvariant:true,status:'PASS_SCOPED'};
   report.rows.push(row);
