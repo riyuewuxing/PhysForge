@@ -47,8 +47,29 @@ describe('X02 direct apparatus manipulation contract',()=>{
     expect(groups.flatMap(group=>group.keys).sort()).toEqual(['emfVolts','rAmmeterOhm','rInternalOhm','rVoltmeterOhm'].sort());
     expect(groups.flatMap(group=>group.keys)).not.toContain('eFittedV');
     const fields=plugin.getParamFields?.(p)??[];
-    expect(fields.find(field=>field.key==='rAmmeterOhm')).toMatchObject({min:.05,max:2,step:.1});
-    expect(fields.find(field=>field.key==='rVoltmeterOhm')).toMatchObject({min:20,max:3000,step:50});
+    expect(fields.find(field=>field.key==='rAmmeterOhm')).toMatchObject({min:.05,max:2,step:.05});
+    expect(fields.find(field=>field.key==='rVoltmeterOhm')).toMatchObject({min:20,max:3000,step:10});
+  });
+
+  it.each(['voltmeter-across-source','ammeter-in-series'] as const)('keeps the authored E/r meter stock and supported direct edits on the native browser step grid in %s topology',wiring=>{
+    const p=preset(0,{emfWiring:wiring});
+    const fields=plugin.getParamFields?.(p)??[];
+    expect(p.rAmmeterOhm).toBe(.4);
+    expect(p.rVoltmeterOhm).toBe(150);
+    const cases=[
+      {key:'rAmmeterOhm' as const,values:[p.rAmmeterOhm,.85,1.15],min:.05,max:2,step:.05},
+      {key:'rVoltmeterOhm' as const,values:[p.rVoltmeterOhm,270,320],min:20,max:3000,step:10}
+    ];
+    for(const item of cases){
+      const field=fields.find(candidate=>candidate.key===item.key);
+      expect(field?.kind).toBe('number');
+      if(!field||field.kind!=='number')throw new Error('Expected active E/r number field '+item.key);
+      expect(field).toMatchObject({min:item.min,max:item.max,step:item.step});
+      for(const value of item.values){
+        const nativeStepIndex=(value-item.min)/item.step;
+        expect(Math.abs(nativeStepIndex-Math.round(nativeStepIndex))).toBeLessThan(1e-9);
+      }
+    }
   });
 
   it('does not expose meter controls outside the E/r measurement mode',()=>{
