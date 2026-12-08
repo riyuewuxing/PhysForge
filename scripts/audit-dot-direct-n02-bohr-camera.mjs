@@ -400,7 +400,7 @@ async function main() {
   const fileApp = sourceText('apps/singlefile-exporter/src/SingleFileApp.tsx');
   const native = fileApp.match(/const nativeCameraGestures=([^;]+);/);
   const direct = fileApp.match(/const directCanvasSlice=([^;]+);/);
-  const resizeUpdate = fileApp.match(/const updateSize = \(\) => \{([\\s\\S]*?)\\n    \};\\n    updateSize\(\);/);
+  const resizeUpdate = fileApp.match(/const updateSize = \(\) => \{([\s\S]*?)\n    \};\n    updateSize\(\);/);
   report.sourceDiagnosis = {
     safeBohrPresetPresent: sourceText('simulations/modern-rutherford-bohr/presets.ts').includes('bohr-balmer-ensemble-vs-single'),
     bohrIsStaticAnalytic: plugin.includes("timeSemantics:p=>p.mode==='bohr'?'static-analytic':'evolving'"),
