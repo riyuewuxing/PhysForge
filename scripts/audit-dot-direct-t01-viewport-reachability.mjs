@@ -207,6 +207,11 @@ async function testPinCorridor(page,offline,row,phase) {
     phase+' native pin handle unavailable or blocked by state/layer',targets);
   must([vp.width,vp.height,vp.scale,vp.offsetX,vp.offsetY].every(Number.isFinite)&&vp.width>0&&vp.height>0&&vp.scale>0,
     phase+' invalid measured host viewport',vp);
+  must(h.world&&near(h.world.x,-.65)&&Number.isFinite(h.world.y)&&Number.isFinite(h.screen?.x)&&Number.isFinite(h.screen?.y),
+    phase+' actual pin target coordinates are invalid',h);
+  const actualCenter=screenFromWorld(vp,h.world);
+  must(Math.abs(actualCenter.x-h.screen.x)<1.5&&Math.abs(actualCenter.y-h.screen.y)<1.5,
+    phase+' measured host transform does not map the model-owned pin center', {actualCenter,reported:h.screen,viewport:vp});
   const worldEnds=[{x:-.77,y:h.world.y},{x:-.65,y:h.world.y},{x:-.53,y:h.world.y}];
   const cssRatio={x:box.width/vp.width,y:box.height/vp.height};
   const points=worldEnds.map((world,index)=>{
