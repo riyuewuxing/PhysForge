@@ -36,6 +36,52 @@ describe('stse-gravity-assist-rendezvous invariants (S04)', () => {
     expect(handle?.onDrag({x:0,y:1.4})).toEqual({impactParam:1.2,flybySide:'leading'});
   });
 
+  it('declares independent direct scalar groups with correct teaching-mode and reference-frame anchors',()=>{
+    const plugin=stseGravityAssistRendezvousPlugin,p=getPreset(0),s=createInitialState(p);
+    const viewport={width:1280,height:720,dpr:1,scale:1,offsetX:0,offsetY:0,observationFrameId:'planet-frame' as const};
+    const groups=plugin.getDirectScalarGroups?.(p,viewport)??[];
+    expect(groups).toHaveLength(1);
+    expect(groups[0]!.keys).toEqual(['muPlanet','planetOrbitRadius']);
+    expect(groups[0]!.requiredLayer).toBe('orbit');
+    expect(groups[0]!.position).toEqual({x:p.planetOrbitRadius,y:0});
+    const heliocentric={...viewport,observationFrameId:'heliocentric' as const};
+    expect(plugin.getDirectScalarGroups?.(p,heliocentric)?.[0]!.position).toEqual(groups[0]!.position);
+    expect(groups[0]!.keys).not.toContain('impactParam');
+    const active=new Set((plugin.getParamFields?.(p)??plugin.paramSchema).map(f=>f.key));
+    expect(groups[0]!.keys.every(k=>active.has(k))).toBe(true);
+    const h=plugin.getControlHandles!(s,p,viewport).find(x=>x.id==='impact-parameter');
+    expect(h?.position).toEqual({x:p.planetOrbitRadius-3.2,y:-p.impactParam});
+    expect(h!.position.x-s.planetPos.x).toBeCloseTo(-3.2,12);
+    expect(h!.position.y-s.planetPos.y).toBeCloseTo(-p.impactParam,12);
+    expect(h?.requiredLayer).toBe('orbit');
+    const worldPoint={x:h!.position.x,y:.7};
+    expect(h!.onDrag(worldPoint)).toMatchObject({impactParam:.7,flybySide:'leading'});
+    const advanced=stepGravityAssistRendezvous(s,p,.1).nextState;
+    expect(plugin.getControlHandles!(advanced,p,viewport)).toEqual([]);
+    const rp=getPreset(2),rpGroups=plugin.getDirectScalarGroups?.(rp,viewport)??[];
+    expect(rpGroups.map(x=>x.keys)).toEqual([['rendezvousBurn']]);
+    const activeRendezvous=new Set((plugin.getParamFields?.(rp)??plugin.paramSchema).map(f=>f.key));
+    expect(rpGroups.flatMap(x=>x.keys).every(k=>activeRendezvous.has(k))).toBe(true);
+    expect(rpGroups.flatMap(x=>x.keys)).not.toContain('deltaVFraction');
+    expect(rpGroups[0]!.position.x).toBeCloseTo(Math.cos(.08),12);
+    expect(rpGroups[0]!.position.y).toBeCloseTo(Math.sin(.08),12);
+  });
+  it('maps the displayed orbital velocity endpoint to tangential Δv for both signs without adding radial velocity',()=>{
+    const plugin=stseGravityAssistRendezvousPlugin,base=getPreset(2);
+    for(const burn of ['prograde-boost','retro-lower-catchup'] as const){
+      const p={...base,rendezvousBurn:burn},s=createInitialState(p);
+      const h=plugin.getControlHandles!(s,p).find(x=>x.id==='rendezvous-initial-tangential-speed')!;
+      expect(h.requiredLayer).toBe('orbit');
+      expect(h.handleKind).toBe('vector');
+      expect(h.position.x).toBeCloseTo(s.pos.x+.42*s.vel.x,12);
+      expect(h.position.y).toBeCloseTo(s.pos.y+.42*s.vel.y,12);
+      const sign=burn==='prograde-boost'?1:-1;
+      const target={x:s.pos.x+1.7,y:s.pos.y+.42*(1+sign*.10)};
+      expect(h.onDrag(target).deltaVFraction).toBe(.1);
+      const advanced=stepGravityAssistRendezvous(s,p,.1).nextState;
+      expect(plugin.getControlHandles!(advanced,p)).toEqual([]);
+    }
+  });
   it('conserves planet-frame encounter speed (< 1e-5) while speeding up trailing vs slowing down leading flybys', () => {
     const trailing = getPreset(0);
     let stT = createInitialState(trailing);
