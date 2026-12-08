@@ -1,0 +1,75 @@
+name: PhysForge UI S03 T1 X01 exact baseline hover
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s03-t01-x01-caption-baseline.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-s02-t03-x01-wrap-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48052604972
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact baseline and prepare fonts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > /tmp/x01-baseline.SHA256SUMS
+          echo 'a9281c99099fa15d47ec2454e108011bad376e2bb7df1b0aa7124fd1240700af  /tmp/x01-baseline.SHA256SUMS' | sha256sum -c
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Capture stock baseline idle and actual hover
+        env:
+          PF_UI_PHASE: baseline
+          PF_UI_PRODUCT: 'ffc84abeeafbd1623c1c70884267b081a4207fb5'
+          PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-z_m5jdm9.js'
+          PF_TYPOGRAPHY_SHARD: ${{ matrix.shard }}
+        run: |
+          node --check scripts/audit-ui-x01-handle-caption.mjs
+          node scripts/audit-ui-x01-handle-caption.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s03-t01-x01-caption-baseline-${{ matrix.shard }}
+          path: artifacts/ui-x01-handle-caption-*/
+          if-no-files-found: error
+          retention-days: 14
