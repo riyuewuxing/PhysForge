@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 held E/r source roles only (R273)
+name: PhysForge Dot X02 real Web background camera and presentation (R279)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -82,19 +82,14 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Only previously held X02 E and r source roles
-        run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
-          mkdir -p artifacts/direct-offline-html
-          node apps/singlefile-exporter/export.mjs --model exp-electrical-error-lab --preset bulb-divider-vs-limit --out artifacts/direct-offline-html/x02-bulb-divider-vs-limit.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-remaining-scalars.mjs both --emf-only
+      - name: Only X02 live Web camera gestures and presentation
+        run: PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-web-camera-presentation.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-x02-remaining-scalars
+          name: dot-direct-x02-web-camera-presentation
           path: |
             artifacts/premerge/
-            artifacts/direct-offline-html/
-            artifacts/direct-x02-remaining-scalars/
+            artifacts/direct-x02-web-camera-presentation/
           if-no-files-found: error
           retention-days: 14
