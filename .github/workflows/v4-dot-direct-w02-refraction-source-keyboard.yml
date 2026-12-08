@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 refraction native mode and source gate (R341)
+name: PhysForge Dot W02 refraction native mode and source gate (R343)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 0ceaefbfe33130be610f6574268c6e17f42bf036
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = e03448356f9a6a127944a9e6d389a4d688c53c2e
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -94,7 +94,7 @@ jobs:
           const walk=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const abs=path.join(dir,e.name),rel=path.relative(dist,abs);return e.isDirectory()?walk(abs):rel==='t02-build-provenance.json'?[]:[[rel,sha(fs.readFileSync(abs))]];});
           const source=process.env.GITHUB_SHA;
           if(!/^[a-f0-9]{40}$/.test(source))throw Error('missing exact full checkout SHA');
-          const receipt={source,pinnedRelevantProduct:'91f7d801c7037004a7779a48cf87bf2b6c3b5bd3',indexSha256:sha(fs.readFileSync(path.join(dist,'index.html'))),distSha256:sha(Buffer.from(JSON.stringify(walk(dist))))};
+          const receipt={source,pinnedRelevantProduct:'59db305dd0682101abc32d6d222561ba9d2c5737',indexSha256:sha(fs.readFileSync(path.join(dist,'index.html'))),distSha256:sha(Buffer.from(JSON.stringify(walk(dist))))};
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
@@ -102,7 +102,7 @@ jobs:
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-w02-refraction-source-keyboard.mjs
-          PHYSFORGE_PRODUCT_SHA=91f7d801c7037004a7779a48cf87bf2b6c3b5bd3 node scripts/audit-dot-direct-w02-refraction-source-keyboard.mjs
+          PHYSFORGE_PRODUCT_SHA=59db305dd0682101abc32d6d222561ba9d2c5737 node scripts/audit-dot-direct-w02-refraction-source-keyboard.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

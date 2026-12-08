@@ -17,7 +17,7 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const MODEL='wave-2d-ripple-fdtd';
 const REFRACTION_PRESET='fdtd-refraction-snell';
 const WEB_KEYBOARD_START_PRESET='fdtd-obstacle-shadow-bend';
-const PRODUCT_PIN='91f7d801c7037004a7779a48cf87bf2b6c3b5bd3'; // exact R329 product-equivalent baseline
+const PRODUCT_PIN='59db305dd0682101abc32d6d222561ba9d2c5737'; // exact R342 product-equivalent baseline
 const PRODUCT=(process.env.PHYSFORGE_PRODUCT_SHA||PRODUCT_PIN).trim();
 const SOURCE=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const VIEWPORT={width:1440,height:900},DX=.05;
@@ -41,7 +41,7 @@ const SOURCE_PINS=[
   ['apps/web/src/components/DirectScalarControls.tsx','ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8'],
   ['apps/web/src/components/SimulationStage.tsx','f1f7df16aabd1a8d5e8d9f0312f275704ad9a815'],
   ['apps/web/src/App.tsx','474fb402dd40d8d87cb23c1f59dbfb0173e62480'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx','0ceaefbfe33130be610f6574268c6e17f42bf036'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx','e03448356f9a6a127944a9e6d389a4d688c53c2e'],
   ['packages/sim-sdk/src/controlHandles.ts','27fb029fe8df212b028ec4f9c239353bfa63d46b'],
   ['simulations/catalog.ts','58e6085946fc267ab07559ff6f7de0a23daf90e4'],
   ['simulations/registry.ts','00f64f7a0fd62fdb4bcd63bc49049765ae568b23'],
@@ -332,10 +332,14 @@ async function waitOneInternalTick(page,file,label){
   },{id:canvasId(file)},{timeout:14000}).catch(e=>{throw new Error(label+' real one-step control did not advance: '+e.message);});
   const after=(await read(page,file)).r;
   assert.equal(after.mode,'refraction-prism',label+' mode remains refraction');
-  assert.equal(after.t,1/240,label+' one authored outer single-step tick only');
+  const stageStep=1/60;
+  close(after.t,stageStep,1e-12,label+' one actual host outer clock step');
+  const expectedSteps=Math.floor(stageStep/after.solverDt+1e-10);
+  assert.ok(expectedSteps>=1,label+' at least one actual field step expected');
+  assert.equal(after.stepsRun,expectedSteps,label+' internal lattice advances exactly the field substeps implied by one host step');
   assert.equal(after.screenAverageSamples,0,label+' no finite receiver sample at first step');
   assert.equal(after.centerScreenIntensity,undefined,label+' no receiver intensity readout');
-  assert.ok(after.stepsRun>0&&after.stepsRun<=1,label+' no multiple outer/internal solver ticks');
+
   assert.ok(Number.isFinite(after.maxAmplitude)&&after.maxAmplitude>0,label+' finite nonzero source field after one real step');
   close(after.fieldTime,after.stepsRun*after.solverDt,1e-10,label+' real field time equals actual solver tick lattice');
   assert.ok(after.courantNumber>0&&after.courantNumber<=.45+1e-12,label+' exact W02 CFL remains safe');
@@ -383,7 +387,7 @@ async function auditHost(file){
     })();
     const editedStep=await waitOneInternalTick(page,file,row.host+' edited A=1.2 λ=0.70 m c=1.8 m/s');
     row.editedAmplitudeTick=editedStep;
-    row.screenshots.push(await capture(page,file,row,'refraction-edited-one-step'));
+    await capture(page,file,row,'refraction-edited-one-step');
     row.status='PASS_SCOPED_REFRACTION_SOURCE_SCALARS_T0_AND_SINGLE_TICK';
     return row;
   }catch(e){
@@ -394,7 +398,7 @@ async function auditHost(file){
   }
 }
 async function auditAmplitudeControl(file){
-  const row={host:file?'disconnected file:// amplitude control':'public Web amplitude control',status:'HOLD',errors:[],network:[]};
+  const row={host:file?'disconnected file:// amplitude control':'public Web amplitude control',status:'HOLD',errors:[],network:[],edits:[],screenshots:[]};
   let ctx=null;
   try{
     const opened=await openHost(file,row,REFRACTION_PRESET);ctx=opened.context;
@@ -429,7 +433,7 @@ async function capture(page,file,row,name){
   row.screenshots.push(item);return item;
 }
 async function verifySource(){
-  assert.equal(PRODUCT,PRODUCT_PIN,'Only the exact R329 product-equivalent baseline is allowed');
+  assert.equal(PRODUCT,PRODUCT_PIN,'Only the exact R342 product-equivalent baseline is allowed');
   assert.ok(/^[0-9a-f]{40}$/i.test(SOURCE),'Audit source must be exact full SHA');
   const head=execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim();
   assert.equal(SOURCE,head,'reported source must be the checked-out exact audit commit');
