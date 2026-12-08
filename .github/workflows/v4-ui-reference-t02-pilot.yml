@@ -59,7 +59,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
           git diff --name-only 8b00c4c45b2fc8ae8afeb5295ae6adeb491948d8 HEAD | tee /tmp/pf-gold-delta.txt
-          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-reference-matrix\.mjs$|\.github/workflows/v4-ui-reference-matrix-pilot\.yml$)' /tmp/pf-gold-delta.txt)"
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-reference-matrix\.mjs$|\.github/workflows/v4-ui-reference-t02-pilot\.yml$)' /tmp/pf-gold-delta.txt)"
           test "$(find apps/web/dist -type f | wc -l)" -eq 648
           test "$(git rev-parse HEAD:apps/web/src/index.css)" = 8f4c215238a19a08da5a85c6e29375a391c834f1
           (cd apps/web/dist; sha256sum -c ../../../artifacts/ui-t01-retry/premerge/dist.SHA256SUMS)
