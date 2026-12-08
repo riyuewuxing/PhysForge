@@ -168,16 +168,25 @@ async function readCanvas(page,host){
   }));
 }
 async function waitFrame(page,host,params){
-  await page.waitForFunction(({id,p})=>{
-    const c=document.querySelector('[data-testid="'+id+'"]'),f=JSON.parse(c?.dataset.waveOpticsRendered||'null');
-    return !!f&&f.mode==='single-slit-grating'&&f.outerTime===0&&
-      Object.entries(p).every(([k,v])=>Number(f[k])===Number(v));
-  },{id:canvasId(host),p:params});
+  try{
+    await page.waitForFunction(({id,p})=>{
+      const c=document.querySelector('[data-testid="'+id+'"]'),f=JSON.parse(c?.dataset.waveOpticsRendered||'null');
+      return !!f&&f.mode==='single-slit-grating'&&f.outerTime===0&&
+        Object.entries(p).every(([k,v])=>Number(f[k])===Number(v));
+    },{id:canvasId(host),p:params},{timeout:12000});
+  }catch(error){
+    const observed=await readCanvas(page,host).catch(()=>null),frame=observed?.frame;
+    const paramsSeen=frame?Object.fromEntries(Object.keys(params).map(k=>[k,frame[k]])):null;
+    throw new Error('timed out waiting for t=0 O01 grating parameters; expected '+JSON.stringify(params)+
+      '; observed '+JSON.stringify({mode:frame?.mode,outerTime:frame?.outerTime,params:paramsSeen})+
+      '; '+String(error?.message||error));
+  }
   return readCanvas(page,host);
 }
 async function selectPreset(page,host,preset){
-  if(host==='file')await page.locator('[data-preset-id="'+preset+'"]').click();
-  else await page.getByTestId(presetId(host)).selectOption(preset);
+  // Both hosts expose the authored O01 preset selector; do not assume the
+  // generic button-list fixture used by other standalone models.
+  await page.getByTestId(presetId(host)).selectOption(preset);
 }
 async function screenshot(page,host,preset,phase,row){
   const name=host+'-'+preset+'-'+phase+'.png';
@@ -226,9 +235,11 @@ async function inspectLocalGroup(page,host,p,row){
   const placement=candidates.map((point,index)=>({index,error:Math.hypot(point.x-local.x,point.y-local.y)}))
     .sort((a,b)=>a.error-b.error)[0];
   assert.ok(placement.error<=3.5,'measured scalar control is placed at an actual renderer-mapped object-local anchor');
+  // O01 intentionally narrows each direct scalar's upper bound for the
+  // classroom-scale regime; assert the actual dynamic getParamFields contract.
   const specs={wavelengthNm:{min:400,max:700,step:5,unit:'nm'},
-    slitWidthMicron:{min:1,max:50,step:.5,unit:'μm'},
-    gratingPitchMicron:{min:4,max:200,step:1,unit:'μm'},
+    slitWidthMicron:{min:1,max:p.slitWidthMicron<=12?12:50,step:.5,unit:'μm'},
+    gratingPitchMicron:{min:4,max:p.gratingPitchMicron<=30?30:200,step:1,unit:'μm'},
     slitCountN:{min:1,max:12,step:1,unit:'条'}};
   const fields={};
   for(const key of expectedKeys(p)){
@@ -276,7 +287,9 @@ async function editScalar(page,host,row,p,key,value){
   const box=await input.boundingBox();
   const apply=input.locator('xpath=..').getByRole('button',{name:'应用'});
   assert.ok(box&&await apply.isVisible(),'real local scalar editor is visible and operable');
-  await input.press('Enter');
+  // Click the actual visible Apply control so the test does not depend on
+  // implicit Enter-submit behavior across web and standalone form hosts.
+  await apply.click();
   const next=await waitFrame(page,host,{...p,[key]:Number(value)});
   p[key]=Number(value);
   const out=assertFrame(next.frame,p,row.preset+' after '+key);
@@ -402,7 +415,7 @@ async function runStock(page,host,stock){
     assert.equal((await readCanvas(page,host)).frame.gratingPitchMicron,4,'invalid editor attempt does not mutate the live physical input');
     row.invalidScalarAttempt={key:'gratingPitchMicron',attempt:3.5,validity,liveValueAfterRejectedAttempt:4};
     await pitch.fill('8');assert.ok(await pitch.evaluate(el=>el.checkValidity()),'exact d=a is schema valid');
-    await pitch.press('Enter');
+    await pitch.locator('xpath=..').getByRole('button',{name:'应用'}).click();
     const equal=await waitFrame(page,host,{...p,gratingPitchMicron:8});
     p.gratingPitchMicron=8;
     assertFrame(equal.frame,p,row.preset+' exact equality d=a');
