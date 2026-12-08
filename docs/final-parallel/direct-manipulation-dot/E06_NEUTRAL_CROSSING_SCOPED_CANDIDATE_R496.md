@@ -25,7 +25,7 @@ The harness records screenshots, the disconnected fixture hash, page errors, ext
 - Current MODEL_DIRECT_PROGRESS.tsv blob: 68869fadf73a986ad30f924cdd60235806af75d0.
 - Existing E06 damping receipt R432_DAMPING_DETUNING_INDUCTION_SCOPED_RECEIPT.md blob: c3fd23b19b14b0591eab4f6449eaf50a4352246c; it records solid-board damping on both hosts at run 48175950594 and specifically says reset preserves the user’s edit. This candidate therefore expects reset to return to t=0 while preserving the edited bDotRate, not to restore the authored value.
 - Earlier E06 field audit script scripts/audit-dot-direct-eddy.mjs blob: cc76c0758baf82c3533a917cd9c10e439cad197a; its already-paired scopes are the inside-core and outside 1/r Faraday-field cases. This candidate does not repeat them.
-- New harness blob on this candidate branch: 7ac5f87ee47407f110c2122c25f33739a2ed2a72.
+- New harness blob on this candidate branch after adding a rendered-model no-op assertion for an invalid native value: f8637878457bfdfc7eb3c20599625fa59d0e516e. That correction is in commit bf51de3199ba8ff2eef3fb67d6477ca04259a7f8.
 
 ## Verification status
 
