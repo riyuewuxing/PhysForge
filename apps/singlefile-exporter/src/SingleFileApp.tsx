@@ -185,7 +185,7 @@ const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&target
 const initialApparatusDrag=inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
-const nativeCameraGestures=rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||thermoSlice||thermalCycleSlice;
+const nativeCameraGestures=rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Limit standalone induction gestures to the supported horizontal, passive-guide classroom setups.
 const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery')&&p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0)&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
@@ -1245,7 +1245,7 @@ export const SingleFileApp: React.FC = () => {
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&(!(inductionScope||mechanicsSlice)||directPhaseAllowed(params))?'touch-none':''}`}
               onDoubleClick={e=>{
-                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||((electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||thermoSlice||thermalCycleSlice)&&rollingViewGesture.current)||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
+                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||((electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice)&&rollingViewGesture.current)||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const v=viewportRef.current;rollingManualView.current=false;
                 viewportRef.current={...v,...resolveSliceCamera(latestRef.current.params,v.width,v.height)};
                 drawCanvas();e.preventDefault();
@@ -1416,6 +1416,7 @@ export const SingleFileApp: React.FC = () => {
           <div className="text-xs font-bold" style={{color:"var(--pf-accent)"}}>课堂预设速切</div>
           {(waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake'))?<select data-testid={orbitCompareSlice?'sf-f07-presets':regenSlice?'sf-f06-presets':nuclearSlice?'sf-f05-presets':atomicSlice?'sf-f04-presets':quantumSlice?'sf-f03-presets':thermalCycleSlice?'sf-f02-presets':thermoSlice?'sf-f01-presets':'sf-o01-presets'} aria-label="课堂预设" value={activePresetId??''} onChange={e=>{
               const preset=targetPlugin.presets.find(p=>p.id===e.target.value);if(!preset)return;
+              if(waveOpticsSlice)rollingManualView.current=false;
               setActivePresetId(preset.id);setParams(resolvePluginParams(targetPlugin.paramSchema,preset.params));
               if(preset.visibleLayers?.length)setActiveLayers([...preset.visibleLayers]);
               setIsPlaying(false);setScrubTime(null);setResetNonce(n=>n+1);
