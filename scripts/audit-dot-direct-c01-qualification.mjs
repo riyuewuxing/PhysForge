@@ -735,10 +735,13 @@ async function testPredictionMask(setup) {
   const {page,canvas}=setup;
   const frame=await readFrame(page);
   const point=await handlePoint(page,canvas,frame,'v0Mps');
-  const mask=page.getByRole('button',{name:'POE 遮罩',exact:true});
   const reopen=page.getByTestId('direct-scalar-slip-properties');
   assert.equal(await reopen.isVisible(),true,'first verify the eligible scalar anchor');
-  await (offline?mask.tap():mask.click());
+  if(offline) await page.getByRole('button',{name:'POE 遮罩',exact:true}).tap();
+  else {
+    await page.getByTestId('btn-tools-menu').click();
+    await page.getByTestId('btn-poe-mask').click();
+  }
   await reopen.waitFor({state:'hidden'});
   const overlay=offline?page.getByRole('button',{name:/POE 预测阶段/}):page.getByTestId('poe-mask-overlay');
   await overlay.waitFor({state:'visible'});
@@ -746,7 +749,8 @@ async function testPredictionMask(setup) {
   assert.notEqual(target.testId,canvasId,'prediction overlay must intercept the old editable handle');
   close(await readParameter(page,'v0Mps'),frame.rolling.v0,1e-8,'prediction mask leaves input unchanged');
   await screenshot(page,'1440-prediction-mask');
-  await (offline?mask.tap():mask.click());
+  if(offline) await overlay.tap();
+  else await overlay.getByRole('button',{name:/揭晓观察/}).click();
   await reopen.waitFor({state:'visible'});
   await waitFrame(page,f=>Math.abs(f.rolling.v0-frame.rolling.v0)<1e-8&&f.rolling.t===frame.rolling.t,'observation restores the same physical state');
   return {status:'PASS_SCOPED',maskedTarget:target,physicalTimeS:frame.rolling.t};
@@ -947,6 +951,10 @@ async function testCompactFileGestures(setup) {
   const box=await canvas.boundingBox();
   const zoomAt={x:box.x+box.width*.76,y:box.y+box.height*.19};
   await assertCanvasTarget(page,zoomAt);
+  // The preceding hidden-layer audit intentionally panned with the camera in
+  // manual mode. Acquire a real compact auto-fit baseline, not that manual pose.
+  await page.mouse.dblclick(zoomAt.x,zoomAt.y);
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   const initial=await readFrame(page);
   await page.mouse.move(zoomAt.x,zoomAt.y);
   assert.notEqual(await canvas.evaluate(e=>getComputedStyle(e).cursor),'pointer','background is not a model handle');
@@ -984,6 +992,7 @@ async function testCompactFileGestures(setup) {
   assert.equal(new Set(started.map(x=>x.pointerId)).size,2,'two actual native browser touch PointerEvents');
   close(pinch.mechanics.scale/wheel.mechanics.scale,42/26,.045,'pinch distance ratio');
   assert.deepEqual(pinch.mechanics.physics,initial.mechanics.physics,'camera gestures leave time and all physical observables unchanged');
+  report.gestures.push({label:'file-native-compact-camera-motion',panDelta:[pan.mechanics.offsetX-initial.mechanics.offsetX,pan.mechanics.offsetY-initial.mechanics.offsetY],wheelRatio:wheel.mechanics.scale/pan.mechanics.scale,pinchRatio:pinch.mechanics.scale/wheel.mechanics.scale,touch:started,physicsUnchanged:true});
   await screenshot(page,'1024-file-native-pan-wheel-pinch');
   await page.mouse.dblclick(zoomAt.x,zoomAt.y);
   const reset=await waitFrame(page,f=>Math.abs(f.mechanics.scale-initial.mechanics.scale)<1e-7,'file compact native camera reset');
@@ -1077,6 +1086,7 @@ async function run() {
     }
     const layer = await testLayerContract(setup);
     const predictionMask = await testPredictionMask(setup);
+    report.gestures.push({label:'prediction-mask-and-reveal',...predictionMask});
     const initialAfterLayer = await readFrame(setup.page);
     assert.equal(initialAfterLayer.rolling.scenario, 'flat-bowling-slip');
 

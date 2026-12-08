@@ -20,3 +20,7 @@ Task: PhysForge V4 direct operation and physical reasonableness, `cloud/v4-direc
 Outstanding exact runner pins without final reviewed evidence as of this commit:
 - R48 `b62b58318949b86f0008198e811bb24d2f958ae5`: [B5 disconnected physics 48024799925](https://github.com/riyuewuxing/PhysForge/actions/runs/48024799925) and [N03 actual panel/clock comparison 48024799849](https://github.com/riyuewuxing/PhysForge/actions/runs/48024799849).
 - R49 `3c9d9e38c61b9979b101f403363941cc32b06ac2`: [C03/S04 48024875442](https://github.com/riyuewuxing/PhysForge/actions/runs/48024875442) and [C01 actual qualification gap matrix 48024875542](https://github.com/riyuewuxing/PhysForge/actions/runs/48024875542). Reuse R36 and R41 exact proof rather than automatically rebuilding. No full qualification count, no release.
+
+## R57 live handoff
+
+[R53–R56 receipt](RECEIPT_R53_R56.md) records actual C01 dual-host layer/undo/reset and real rendered rolling on the first preset, and contains linked original PNGs and JSON. R56 first uncovered delayed web tool-menu mounting and a compact-file test that compared auto-fit reset to a deliberately panned manual reference; its original run 48027666927 remains archived. R57 enters the actual menu and takes the compact baseline after native auto-fit reset. Model qualification remains 0/42. Work packages on C01 other presets, E09, M10, B3 and W01 are isolated; do not count their changes until actually landed and runtime validated. No additional project is active under this task.
