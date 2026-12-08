@@ -39,7 +39,7 @@ const args=Object.fromEntries(process.argv.slice(2).filter(a=>a.startsWith('--')
   const i=a.indexOf('=');
   return i<0?[a.slice(2),'true']:[a.slice(2,i),a.slice(i+1)];
 }));
-const requested=args.hosts||args._?.[0]||process.argv[2]||'both';
+const requested=process.argv.slice(2).find(a=>!a.startsWith('--'))||'both';
 if(!['both','web','offline'].includes(requested)) throw new Error('Usage: node scripts/audit-dot-direct-x02-native-touch.mjs [both|web|offline] [--web-origin=...] [--offline-html=...] [--out=...]');
 const hosts=requested==='both'?['web','offline']:[requested];
 const outRoot=path.resolve(args.out||OUT);
@@ -152,16 +152,16 @@ async function dispatchTouch(cdp,type,point){
   const points=point?[{x:point.x,y:point.y,id:71,radiusX:2,radiusY:2,rotationAngle:0,force:.8}]:[];
   await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:points,modifiers:0});
 }
-async function waitForPointerDown(page,host){
+async function waitForPointerDown(page,host,requireCapture=true){
   const id=CANVAS[host];
-  await page.waitForFunction(id=>{
+  await page.waitForFunction(({id,requireCapture})=>{
     const c=document.querySelector('[data-testid="'+id+'"]');
-    return (window.__x02TouchTrace||[]).some(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&c?.hasPointerCapture?.(e.pointerId));
-  },id,{timeout:4000});
-  return page.evaluate(id=>{
+    return (window.__x02TouchTrace||[]).some(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&(!requireCapture||c?.hasPointerCapture?.(e.pointerId)));
+  },{id,requireCapture},{timeout:4000});
+  return page.evaluate(({id,requireCapture})=>{
     const c=document.querySelector('[data-testid="'+id+'"]');
-    return (window.__x02TouchTrace||[]).find(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&c?.hasPointerCapture?.(e.pointerId))||null;
-  },id);
+    return (window.__x02TouchTrace||[]).find(e=>e.type==='pointerdown'&&e.isTrusted&&e.pointerType==='touch'&&e.targetCanvas&&(!requireCapture||c?.hasPointerCapture?.(e.pointerId)))||null;
+  },{id,requireCapture});
 }
 async function waitForCapture(page,host,pointerId){
   await page.waitForFunction(({id,pointerId})=>{
@@ -203,7 +203,7 @@ async function trustedTap(cdp,page,host,point){
   let active=false;
   try{
     await dispatchTouch(cdp,'touchStart',point);active=true;
-    const down=await waitForPointerDown(page,host);
+    const down=await waitForPointerDown(page,host,false);
     await dispatchTouch(cdp,'touchEnd',null);active=false;
     await page.waitForTimeout(100);
     const events=await touchTrace(page);
