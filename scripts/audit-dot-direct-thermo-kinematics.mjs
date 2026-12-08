@@ -206,7 +206,7 @@ async function dragPendulumPose(p,cv,desired){
   return {from:start,to:await mapWorldPoint(cv,'pendulumFraming',desired.world),worldStart:startWorld,worldTarget:desired.world,iterations};
 }
 async function playUntil(p,key,threshold){
-  const play=p.getByTestId('btn-play-pause').first();
+  const play=p.getByTestId(offline?'sf-play-pause':'btn-play-pause').first();
   await play.click();
   try{
     await p.waitForFunction(({canvasId,key,threshold})=>{
@@ -225,8 +225,9 @@ async function runT01(){
   });
   try{
     const before=await read(p,'thermoRendered');close(before.outerTime,0,1e-8,'T01 idle gate');
-    await waitPaintedHandle(p,'#38bdf8');
-    const handle=await findPaintedHandle(cv,'#38bdf8');
+    const fill=offline?'#67e8f9':'#38bdf8';
+    await waitPaintedHandle(p,fill);
+    const handle=await findPaintedHandle(cv,fill);
     const point=await clientPoint(cv,{x:handle.x,y:handle.y});
     const drag=await dragVisibleRailToValue(p,cv,point,'y','pinVolumeL',7,-1);
     await edit(p,'cylinder-gas-load','molesN',.3);
@@ -252,10 +253,23 @@ async function runT02(){
   });
   try{
     const before=await read(p,'thermalRendered');close(before.outerTime,0,1e-8,'T02 static cycle');
-    await waitPaintedHandle(p,'#fb7185');
-    const handle=await findPaintedHandle(cv,'#fb7185');
-    const point=await clientPoint(cv,{x:handle.x,y:handle.y});
-    const drag=await dragVisibleRailToValue(p,cv,point,'x','tHotK',700,1);
+    let drag;
+    if(offline){
+      const world=k=>({x:-1.85+(k-400)*1.6/500,y:-1.66});
+      const point=await mapWorldPoint(cv,'thermalDirectViewport',world(600));
+      const end=await mapWorldPoint(cv,'thermalDirectViewport',world(700));
+      await assertCanvasHit(p,point);
+      await p.mouse.move(point.x,point.y);
+      await p.waitForFunction(id=>getComputedStyle(document.querySelector('[data-testid="'+id+'"]')).cursor==='pointer',canvasId);
+      await p.mouse.down();try{await p.mouse.move(end.x,end.y,{steps:8});}finally{await p.mouse.up();}
+      await waitParam(p,'tHotK',700);
+      drag={from:point,to:end,value:700,physicalRail:true};
+    }else{
+      await waitPaintedHandle(p,'#fb7185');
+      const handle=await findPaintedHandle(cv,'#fb7185');
+      const point=await clientPoint(cv,{x:handle.x,y:handle.y});
+      drag=await dragVisibleRailToValue(p,cv,point,'x','tHotK',700,1);
+    }
     await edit(p,'carnot-cycle-scalars','compressionRatioV2OverV1',2.8);
     await p.waitForFunction(({canvasId})=>{
       const e=document.querySelector('[data-testid="'+canvasId+'"]');if(!e?.dataset.thermalRendered)return false;

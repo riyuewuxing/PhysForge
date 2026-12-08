@@ -181,7 +181,7 @@ async function openVariant(browser, site, variant, model, preset, file) {
     const frame = JSON.parse(canvas?.dataset[key] || 'null');
     return frame && frame.t === 0 && frame.mode === mode;
   }, { id: canvasId, key: datasetKey, mode: model === 'em-electrostatic-field' ? 'dipole-point-charges' : 'multi-tap-transformer' });
-  return { page, context, canvasId, datasetKey, offline, model, preset };
+  return { page, context, canvasId, datasetKey, offline, model, preset, variant };
 }
 async function verifyInitialOnly(page, canvasId, datasetKey, directGroupId, offline) {
   const play = page.getByTestId(offline ? 'sf-play-pause' : 'btn-play-pause').first();
@@ -287,7 +287,10 @@ async function runE08(browser, site, variant, file) {
     assert.ok(after.pOutW > before.pOutW, 'total delivered secondary power increases for this tested load change');
     await capture(page, variant + '-e08-r3-load-power.png');
     await captureCanvas(page, canvasId, variant + '-e08-canvas.png');
-    const gating = await verifyInitialOnly(page, canvasId, datasetKey, 'e08-secondary3-load', offline);
+    const play=page.getByTestId(offline?'sf-play-pause':'btn-play-pause').first();
+    assert.ok(await play.isDisabled(),'analytical transformer must not enable simulation playback');
+    const gating={clock:'static analytic',playDisabled:true,timeRemainsZero:after.t===0};
+    assert.equal(gating.timeRemainsZero,true);
     report.rows['e08-' + variant] = {
       preset: 'primary-resistor-parallel-users', directGroup: 'e08-secondary3-load',
       changedKey: 'loadR3', from: 40, to: 20, resistorPixels,

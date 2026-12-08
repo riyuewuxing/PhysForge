@@ -102,7 +102,7 @@ async function open(preset, modelDevice, html) {
     await page.waitForFunction(({ id, device }) => {
       const canvas = document.querySelector('[data-testid="' + id + '"]');
       const frame = JSON.parse(canvas?.dataset.deviceRendered || 'null');
-      return frame?.device === device && frame.demoTime === 0;
+      return frame?.device === device && (frame.demoTime??frame.outerTime) === 0;
     }, { id: canvasId, device: modelDevice });
     return { ctx, page };
   } catch (error) {
@@ -171,7 +171,7 @@ async function auditHallSensor() {
       (Math.max(1e20, inputs.densityPerM3) * 1.602176634e-19 * Math.max(1e-5, inputs.thicknessM)) * 1000;
     const rendered = await page.waitForFunction(id => {
       const frame = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.deviceRendered || 'null');
-      return frame?.device === 'hall-sensor' && frame.demoTime === 0 &&
+      return frame?.device === 'hall-sensor' && (frame.demoTime??frame.outerTime) === 0 &&
         Number.isFinite(frame.hallVoltageMv) ? frame : false;
     }, canvasId).then(handle => handle.jsonValue());
     assert.equal(inputs.carrierType, 'electron', 'the representative Hall case must retain the N-type electron preset');
@@ -189,7 +189,7 @@ async function auditHallSensor() {
       inputs,
       expected: { hallVoltageMv: expectedMv },
       rendered: { hallCurrentA: rendered.hallCurrentA, hallVoltageMv: rendered.hallVoltageMv },
-      initialEpoch: rendered.demoTime === 0,
+      initialEpoch: (rendered.demoTime??rendered.outerTime) === 0,
       parity: offline ? 'file:// offline fixture' : 'web fixture'
     });
     await screenshot(page, 'hall-electron-signed-voltage.png');
@@ -212,7 +212,7 @@ async function auditFlowmeter() {
     const expectedRate = Math.PI * inputs.diameterM ** 2 * inputs.speedMps / 4;
     const rendered = await page.waitForFunction(id => {
       const frame = JSON.parse(document.querySelector('[data-testid="' + id + '"]')?.dataset.deviceRendered || 'null');
-      return frame?.device === 'em-flowmeter' && frame.demoTime === 0 &&
+      return frame?.device === 'em-flowmeter' && (frame.demoTime??frame.outerTime) === 0 &&
         Number.isFinite(frame.flowVoltageMv) && Number.isFinite(frame.flowRateM3ps) ? frame : false;
     }, canvasId).then(handle => handle.jsonValue());
     assert.ok(inputs.magneticFieldT > 0 && inputs.speedMps > 0 && inputs.diameterM > 0);
@@ -231,7 +231,7 @@ async function auditFlowmeter() {
       inputs,
       expected: { flowVoltageMv: expectedVoltageMv, flowRateM3ps: expectedRate },
       rendered: { flowVoltageMv: rendered.flowVoltageMv, flowRateM3ps: rendered.flowRateM3ps },
-      initialEpoch: rendered.demoTime === 0,
+      initialEpoch: (rendered.demoTime??rendered.outerTime) === 0,
       parity: offline ? 'file:// offline fixture' : 'web fixture'
     });
     await screenshot(page, 'flowmeter-positive-voltage-and-rate.png');

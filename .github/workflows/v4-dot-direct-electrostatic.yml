@@ -1,4 +1,4 @@
-name: PhysForge Dot Coulomb-transformer browser and standalone types recheck R27
+name: PhysForge Dot exact electrostatic and static transformer host parity R30
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

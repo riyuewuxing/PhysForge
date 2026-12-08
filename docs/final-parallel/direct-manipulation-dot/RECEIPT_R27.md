@@ -1,0 +1,8 @@
+# R27 real targeted replay evidence
+
+Exact source `c4a6f1179a7fa07da05ea2afea0381641b31050a`. Standalone declaration order repaired; no A–G signoff.
+- [48019482433](https://github.com/riyuewuxing/PhysForge/actions/runs/48019482433) both jobs green, [web 16149356403](https://github.com/riyuewuxing/PhysForge/actions/runs/48019482433/artifacts/16149356403) and [file 16148013493](https://github.com/riyuewuxing/PhysForge/actions/runs/48019482433/artifacts/16148013493) ZIP SHA/CRC and original image digests matched. E04: 3.6→3.0 A after 0.5→1 Ω on rod 1. E05: B=2 T, actual 4 V / 8 A / −8 N m / 32 W matched analytic values, with exact R=.5 Ω (range projected .6). Both native local web/file.
+- [48019482518](https://github.com/riyuewuxing/PhysForge/actions/runs/48019482518) [web 16149311768](https://github.com/riyuewuxing/PhysForge/actions/runs/48019482518/artifacts/16149311768) and [file 16149117183](https://github.com/riyuewuxing/PhysForge/actions/runs/48019482518/artifacts/16149117183) SHA/CRC checked. T02 and M11 web real physics passed, as did S02 Hall and flow. X01 and both X02 wiring modes passed web R24 and disconnected native file R27. File rows for S02/T01/T02/M01/M11 were not passed. Exact tests now target offline clock/control names and actual host frame mapping; do not repeat passed web sequences for these four.
+- [48019482443](https://github.com/riyuewuxing/PhysForge/actions/runs/48019482443) retained E01 both-host physics reports and an E08 web result that did not finish: the audit tried to play a static transformer. One E01 editor filename collided, so R30 requires unique archives and recheck before adding E01 to counted coverage.
+
+R27 scoped representative **27/42 (64.3%)**, full **0/42**. R30 pending both workflows.
