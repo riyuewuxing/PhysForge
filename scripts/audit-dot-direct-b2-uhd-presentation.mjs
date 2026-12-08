@@ -296,10 +296,16 @@ async function runOne(browser,site,file,preset) {
     const restored=await readCanvas(page,file);
     row.restoredCanvas=checkCanvas(restored,host+'/'+preset.id+' restored 4K app');
     assert.deepEqual(restored.rendered,baseline.rendered,host+'/'+preset.id+' presentation exit preserves exact stock rendered mode/time/data');
+    row.restored={topology:restored.rendered.topology,time:restored.rendered.t,rendered:restored.rendered};
+    await capture(page,host,preset.id,'restored-3840x2160',row);
+    await openParams(page,file);
     row.restoredParams=await readParams(page,file);
     assert.deepEqual(row.restoredParams,row.initialParams,host+'/'+preset.id+' exact real panel parameter values survive presentation and restore');
-    row.restored={topology:restored.rendered.topology,time:restored.rendered.t,rendered:restored.rendered,params:row.restoredParams};
-    await capture(page,host,preset.id,'restored-3840x2160',row);
+    await closeParams(page,file);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    const afterParameterRead=await readCanvas(page,file);
+    assert.deepEqual(afterParameterRead.rendered,baseline.rendered,host+'/'+preset.id+' parameter-panel read preserves exact rendered mode/time/data');
+    row.restored.parameterPanelReadback=row.restoredParams;
     row.status='PASS_SCOPED_PRESENTATION_ONLY';
   } catch(error) {
     row.status='HOLD';
@@ -326,30 +332,39 @@ async function main() {
     fs.mkdirSync(OUT,{recursive:true});
     const wantsWeb=HOSTS.includes('web'),wantsOffline=HOSTS.includes('offline');
     if(wantsWeb) {
-      const distFile=path.join(DIST,'index.html');
-      assert.ok(fs.existsSync(distFile),'use already-built public web dist; this audit does not invoke a web build');
-      report.webDist={path:path.relative(process.cwd(),distFile),bytes:fs.statSync(distFile).size,sha256:sha256(fs.readFileSync(distFile))};
-      site=await startDistServer();report.webOrigin=site.origin;
+      try {
+        const distFile=path.join(DIST,'index.html');
+        assert.ok(fs.existsSync(distFile),'use already-built public web dist; this audit does not invoke a web build');
+        report.webDist={path:path.relative(process.cwd(),distFile),bytes:fs.statSync(distFile).size,sha256:sha256(fs.readFileSync(distFile))};
+        site=await startDistServer();report.webOrigin=site.origin;
+      } catch(error) { report.webSetupError=String(error?.stack||error); }
     }
     if(wantsOffline) {
-      fs.mkdirSync(path.dirname(FIXTURE),{recursive:true});
-      const result=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',MODEL,'--out',FIXTURE],
-        {encoding:'utf8',timeout:240000,maxBuffer:8*1024*1024});
-      if(result.error||result.status!==0)throw new Error('public standalone B2 export failed: '+String(result.stderr||result.stdout||result.error||'unknown').slice(-3000));
-      const bytes=fs.readFileSync(FIXTURE);
-      fixtureReady=true;
-      report.fileFixture={path:path.relative(process.cwd(),FIXTURE),bytes:bytes.length,sha256:sha256(bytes),
-        model:MODEL,export:'singlefile-exporter, all nine stock presets retained, no network at runtime'};
+      try {
+        fs.mkdirSync(path.dirname(FIXTURE),{recursive:true});
+        const result=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',MODEL,'--out',FIXTURE],
+          {encoding:'utf8',timeout:240000,maxBuffer:8*1024*1024});
+        if(result.error||result.status!==0)throw new Error('public standalone B2 export failed: '+String(result.stderr||result.stdout||result.error||'unknown').slice(-3000));
+        const bytes=fs.readFileSync(FIXTURE);
+        fixtureReady=true;
+        report.fileFixture={path:path.relative(process.cwd(),FIXTURE),bytes:bytes.length,sha256:sha256(bytes),
+          model:MODEL,export:'singlefile-exporter, all nine stock presets retained, no network at runtime'};
+      } catch(error) { report.fileFixtureError=String(error?.stack||error); }
     }
     browser=await launchBrowser();
     for(const host of HOSTS) {
       for(const preset of PRESETS) {
         if(host==='offline'&&!fixtureReady) {
           const row={host,preset:preset.id,topology:preset.topology,status:'HOLD',
-            error:'standalone fixture was not produced; this host is not qualified'};
+            error:'standalone fixture setup failed: '+String(report.fileFixtureError||'fixture unavailable')};
           report.rows.push(row);continue;
         }
-        report.rows.push(await runOne(browser,site,host==='offline',preset));
+        if(host==='web'&&!site) {
+          const row={host,preset:preset.id,topology:preset.topology,status:'HOLD',
+            error:'web dist/server setup failed: '+String(report.webSetupError||'web site unavailable')};
+          report.rows.push(row);continue;
+        }
+        await runOne(browser,site,host==='offline',preset);
       }
     }
     const failures=[];
