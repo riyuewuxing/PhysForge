@@ -1,0 +1,153 @@
+name: PhysForge UI S03 T2 live and native ink regression
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s03-t02-dynamic.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  VITE_BASE_PATH: /PhysForge/
+  PF_UI_PRODUCT: '5b77d6b31ef1d5357bce4768583579444beb6b2f'
+jobs:
+  audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: modern-rutherford-bohr
+            host: web
+            shard: 0
+          - model: modern-rutherford-bohr
+            host: offline
+            shard: 0
+          - model: comp-chaos-normal-coriolis
+            host: web
+            shard: 0
+          - model: comp-chaos-normal-coriolis
+            host: offline
+            shard: 0
+          - model: stse-gravity-assist-rendezvous
+            host: web
+            shard: 0
+          - model: stse-gravity-assist-rendezvous
+            host: offline
+            shard: 0
+          - model: exp-mechanics-error-lab
+            host: web
+            shard: 0
+          - model: exp-mechanics-error-lab
+            host: web
+            shard: 1
+          - model: exp-mechanics-error-lab
+            host: offline
+            shard: 0
+          - model: exp-mechanics-error-lab
+            host: offline
+            shard: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only 3ba7a81d58d85dcfba5a681ff39fc1c16fbd9559 HEAD | tee /tmp/pf-stage-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-dynamic-model-ink\.mjs$|\.github/workflows/v4-ui-reference-s03-t02-dynamic\.yml$)' /tmp/pf-stage-delta.txt)"
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = e0d7e8f97a588e80461e3d6a4a87c98a3f56bf37
+          test "$(git rev-parse HEAD:apps/web/src/stage/b5HandleCaption.ts)" = f221cbefa9e4478417528c94a5b7951936163bdc
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        if: matrix.host == 'web'
+        with:
+          name: ui-s03-t01-caption-final-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48058361562
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify frozen web artifact
+        if: matrix.host == 'web'
+        run: |
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo 'd392446c945e5f5dcea3ebc51a7760e764cf386594b962f9213b7095f814ff24  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          echo '3ba7a81d58d85dcfba5a681ff39fc1c16fbd9559' > artifacts/premerge/web-build-source.sha
+          echo 'PF_SHELL_EXPECTED_ENTRY=/PhysForge/assets/index-4OWA6ZXW.js' >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+          node --check scripts/audit-ui-x01-live-offline.mjs
+          node --check scripts/audit-ui-dynamic-model-ink.mjs
+      - name: Exercise exact runtime playback and reset
+        env:
+          PF_DYNAMIC_MODEL: ${{ matrix.model }}
+          PF_DYNAMIC_HOST: ${{ matrix.host }}
+          PF_DYNAMIC_SHARD: ${{ matrix.shard }}
+          PF_X01_HOST: ${{ matrix.host }}
+          PF_X01_SHARD: ${{ matrix.shard }}
+        run: |
+          echo "$GITHUB_SHA" > artifacts/premerge/source.sha
+          if [ "$PF_DYNAMIC_HOST" = offline ]; then pnpm --filter @physforge/singlefile-exporter typecheck; fi
+          if [ "$PF_DYNAMIC_MODEL" = exp-mechanics-error-lab ]; then
+            node scripts/audit-ui-x01-live-offline.mjs
+          else
+            node scripts/audit-ui-dynamic-model-ink.mjs
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s03-t02-dynamic-${{ matrix.model }}-${{ matrix.host }}-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-dynamic-*/
+            artifacts/ui-x01-live-*/
+          if-no-files-found: error
+          retention-days: 14
