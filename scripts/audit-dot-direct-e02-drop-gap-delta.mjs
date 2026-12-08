@@ -298,13 +298,19 @@ function plateWorld(distanceMm) {
 }
 async function beginTrace(run, gesture) {
   await run.page.getByTestId(run.canvas).evaluate((el, label) => {
-    window.__e02Trace = { label, events: [] };
-    for (const type of ['pointerdown', 'pointermove', 'pointerup']) {
-      el.addEventListener(type, e => window.__e02Trace.events.push({
-        type: e.type, trusted: e.isTrusted, pointerType: e.pointerType,
-        x: e.clientX, y: e.clientY, targetCanvas: e.target === el
-      }), true);
+    if (!el.__e02TraceInstalled) {
+      el.__e02TraceInstalled = true;
+      for (const type of ['pointerdown', 'pointermove', 'pointerup']) {
+        el.addEventListener(type, e => {
+          const trace = window.__e02Trace;
+          if (trace) trace.events.push({
+            type: e.type, trusted: e.isTrusted, pointerType: e.pointerType,
+            x: e.clientX, y: e.clientY, targetCanvas: e.target === el
+          });
+        }, true);
+      }
     }
+    window.__e02Trace = { label, events: [] };
   }, gesture);
 }
 async function drag(run, fromWorld, toWorld, label) {
@@ -342,6 +348,7 @@ async function setProbe(run, p, target, label) {
   await drag(run, probeWorld(p, old), probeWorld(p, target), label);
   const next = await capacitorParams(run);
   eq(next.probeFracP, target, label + ' direct P readout');
+  eq(next.dropStartFrac, p.dropStartFrac, label + ' live probe preserves reset-only droplet h₀/d');
   const after = await frame(run);
   const metrics = capMetrics(next);
   eq(after.phiPV, metrics.phiPV, label + ' P potential changes by position only');
