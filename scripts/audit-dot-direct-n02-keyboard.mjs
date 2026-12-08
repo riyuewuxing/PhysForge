@@ -197,6 +197,12 @@ async function keyboardSwitchToPhoton(page, transport, reportRow) {
 }
 async function assertPhotonState(page, canvasId, energyTestId, initial, row, transport) {
   const select = page.getByTestId('direct-scalar-value-probeKind');
+  if(!await select.isVisible()){
+    const group=page.getByTestId('direct-scalar-n02-bohr-probe-kind');
+    await group.waitFor({state:'visible'});
+    await group.click();
+  }
+  await select.waitFor({state:'visible'});
   assert.equal(await select.inputValue(), 'photon', 'native mode select readback differs after keyboard commit');
   const energy = Number(await page.getByTestId(energyTestId).inputValue());
   close('probe energy retained across native mode change', energy, 12.5, 1e-6);
