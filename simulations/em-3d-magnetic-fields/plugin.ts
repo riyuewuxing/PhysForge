@@ -285,6 +285,94 @@ const magneticChannels:readonly TelemetryChannelSpec[]=[
   {key:'ke',label:'比动能',unit:'J/kg',color:'#4ade80'},
   {key:'vDotF',label:'磁力比功率 v·a',unit:'W/kg',color:'#f472b6'}
 ];
+export type Magnetic3dDirectTarget = {
+  readonly id: string;
+  readonly label: string;
+  readonly keys: readonly string[];
+  /** Physical model XYZ, before the ThreeStage display rotation. */
+  readonly anchor: { readonly x: number; readonly y: number; readonly z: number };
+  readonly anchorKind: 'conductor' | 'particle' | 'uniform-field-line';
+  /** Set only when the visible 3D layer gates the target. The particle marker is always visible. */
+  readonly requiredLayer?: 'conductors' | 'fieldLines3d';
+};
+
+export type Magnetic3dDirectTargetOracle = {
+  readonly modelId: 'em-3d-magnetic-fields';
+  readonly coordinateFrame: 'physical-model-xyz';
+  readonly editPolicy: 'initial-parameters-only-at-t-zero';
+  /** The shared ThreeStage must ray-pick these exact visible objects before exposing a control. */
+  readonly requiresThreeRayPicker: true;
+  readonly targets: readonly Magnetic3dDirectTarget[];
+};
+
+/** Model-local, geometry-backed 3D target oracle for the future ThreeStage ray-picker.
+ * This is intentionally not a 2D ControlHandle: the Canvas z-y projection cannot represent
+ * x-directed v⊥ and its rendered velocity-vector lengths are explicitly direction-only. */
+export function magnetic3dDirectTargetOracle(params: Magnetic3dParams): Magnetic3dDirectTargetOracle {
+  const targets: Magnetic3dDirectTarget[] = [];
+  const particle = createInitialState(params);
+  const particleKeys = ['qOverM', 'vPerp', 'vParallel'];
+  if (params.geometryType === 'straight-wire') particleKeys.push('radiusR');
+  targets.push({
+    id: 'e10-particle-initial-conditions',
+    label: '粒子初始条件',
+    keys: particleKeys,
+    anchor: { ...particle.position },
+    anchorKind: 'particle'
+  });
+
+  if (params.geometryType === 'uniform-helix') {
+    if (params.uniformBz !== 0) {
+      const centreLine = getMagneticDisplayFieldLines(params).find(line =>
+        line.length >= 2 && line.every(point => Math.abs(point.x) < 1e-10 && Math.abs(point.y) < 1e-10)
+      );
+      if (centreLine && centreLine.length >= 2) {
+        const first = centreLine[0]!;
+        const last = centreLine[centreLine.length - 1]!;
+        const anchor = { x: (first.x + last.x) / 2, y: (first.y + last.y) / 2, z: (first.z + last.z) / 2 };
+        targets.push({
+          id: 'e10-uniform-field',
+          label: '匀强磁场',
+          keys: ['uniformBz'],
+          anchor,
+          anchorKind: 'uniform-field-line',
+          requiredLayer: 'fieldLines3d'
+        });
+      }
+    }
+    return {
+      modelId: 'em-3d-magnetic-fields',
+      coordinateFrame: 'physical-model-xyz',
+      editPolicy: 'initial-parameters-only-at-t-zero',
+      requiresThreeRayPicker: true,
+      targets
+    };
+  }
+
+  const paths = buildMagneticConductorPaths(params);
+  const centralSegment = paths[0]?.[Math.floor((paths[0]?.length ?? 0) / 2)];
+  if (centralSegment) {
+    const keys = ['currentI'];
+    if (['single-loop', 'helmholtz-coil', 'finite-solenoid', 'parallel-wires'].includes(params.geometryType)) keys.push('radiusR');
+    if (params.geometryType === 'finite-solenoid') keys.push('solenoidTurns');
+    targets.push({
+      id: 'e10-current-carrying-conductor',
+      label: '实际载流线圈 / 导线',
+      keys,
+      anchor: { ...centralSegment.a },
+      anchorKind: 'conductor',
+      requiredLayer: 'conductors'
+    });
+  }
+  return {
+    modelId: 'em-3d-magnetic-fields',
+    coordinateFrame: 'physical-model-xyz',
+    editPolicy: 'initial-parameters-only-at-t-zero',
+    requiresThreeRayPicker: true,
+    targets
+  };
+}
+
 export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Magnetic3dParams, Magnetic3dState>({
   meta: {
     id: 'em-3d-magnetic-fields',
@@ -392,25 +480,6 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
     if(noForce)drawCaption(boundaryCaption,v.height-projectionFont/2-6);
     resolveAndDrawLabels(ctx,labels,v.width,v.height,reserved);ctx.restore();
   },
-  getControlHandles: (state, params) => {
-    const origin = {
-      x: state.position.z,
-      y: state.position.y
-    };
-    return [
-      {
-        id: 'particle-vperp',
-        label: `v⊥=${params.vPerp.toFixed(1)} m/s`,
-        position: { x: origin.x + Math.max(0.15, params.vPerp * 0.35), y: origin.y },
-        origin,
-        handleKind: 'vector',
-        color: '#38bdf8',
-        onDrag: (world) => ({
-          vPerp: Number(Math.max(0, Math.min(3, Math.round((Math.hypot(world.x - origin.x, world.y - origin.y) / 0.35) * 5) / 5)).toFixed(1))
-        })
-      }
-    ];
-  },
   getForceVectors: (state) => {
     if(!state.fieldDefined)return [];
     const origin = {
@@ -477,7 +546,7 @@ export const em3dMagneticFieldsPlugin = Object.assign(defineSimulationPlugin<Mag
     }, currentField];
     return [currentField];
   }
-}), { storyDecks: magnetic3dStoryDecks, liveFormulas, resolveMagneticSliceCamera, spatial3D: { flattenPlane: 'xy' as const, defaultVisibleHeight: 4.8, sceneDepthRadius: 6,
+}), { storyDecks: magnetic3dStoryDecks, liveFormulas, resolveMagneticSliceCamera, getDirect3DTargetOracle: magnetic3dDirectTargetOracle, spatial3D: { flattenPlane: 'xy' as const, defaultVisibleHeight: 4.8, sceneDepthRadius: 6,
   default3DAzimuthRad: 0.46, default3DPolarRad: 1.30 } });
 
 export default em3dMagneticFieldsPlugin;

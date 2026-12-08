@@ -1,0 +1,3 @@
+# E10 3D direct picking candidate
+
+Only the opt-in E10 initial-state viewer is affected. A named explicit edit button arms the next native pointer ray instead of taking over ordinary orbit/drag/pinch. The active camera and actual visible rendered particle sphere, conductor meshes and center magnetic field tube are authoritative. No hit proxies or drag on direction-only velocity glyphs. The proper input, such as v⊥, remains numeric with its real schema unit and range. Play, late state, scrub, POE and authored Story disable editing; actual browser WebGL/touch proof is pending. Existing standby 2D/standalone retains its inspector, with the old fake 2D transverse vector removed. No release, physical device/GPU or whole-model acceptance claim.
