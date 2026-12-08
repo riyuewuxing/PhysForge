@@ -60,7 +60,7 @@ mech-dynamic-equilibrium	active-pulley-symmetry	mode,mass,sweepAngleDeg,autoSwee
 mech-dynamic-equilibrium	similar-triangle-support	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	hemisphere-suspended-rope	mode,mass,sweepAngleDeg,radiusM,anchorHeightM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	hinged-rod-compression-tension	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
-mech-dynamic-equilibrium	fixed-rod-support-moment	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,pullForceN,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-dynamic-equilibrium	fixed-rod-support-moment	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,pullForceN,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48143591183,48144473505	Native rope angle 60 to 80 degrees on Web and disconnected HTML; independent reactions, moment and t=0, authored numerical formula visible (Web presentation, file embedded).
 mech-constrained-velocity	boat-dock-winch	mode,driveSpeed,heightOrLength,initialAngleDeg,payloadMassKg		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48013466210,48022645930	Drive and velocity projection; native web/file
 mech-constrained-velocity	ladder-sliding-wall	mode,driveSpeed,heightOrLength,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-constrained-velocity	wedge-vertical-rod	mode,driveSpeed,heightOrLength,initialAngleDeg		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
