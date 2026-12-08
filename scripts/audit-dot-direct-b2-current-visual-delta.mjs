@@ -53,6 +53,8 @@ const report = {
       { run: 48070332526, artifact: 16172925120, scope: 'R205 desktop Web RC/bridge charge-load proofs; nonlinear handled by later R213; no physics or desktop interaction replay' },
       { run: 48071741399, artifact: 16173097022, scope: 'R213 nonlinear Web native switch and independent IV proof; no replay' }
     ],
+    priorSetupOnlyFailure: { run: 48073354696, artifact: 16172558049,
+      classification: 'not chip-reachability evidence: mobile Web panel was not mounted and standalone preset buttons were behind the initially hidden panel; this revision uses the authored compact controls and records open-panel occlusion separately' },
     limitations: [
       'This proves only one B2 topology and two object-local initial-only controls at one compact browser viewport.',
       'Chromium CDP/Playwright touch is a trusted browser-emulated touch event, not a physical phone/tablet test.',
