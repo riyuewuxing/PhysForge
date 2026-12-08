@@ -52,3 +52,7 @@ Optional scope: PHYSFORGE_W02_SOURCE_SCOPE=web, file, or all. Default is all.
 - The source-scalar check uses one exact stock only; evidence does not transfer automatically to other five stocks/modes. The ordinary double-slit row retains its prior evidence and is not silently promoted.
 - This package does not establish every applicable G/S/D/O role across the complete W02 mode/preset set, all viewport/fullscreen screenshots, physical touchscreen behavior, hardware acceptance, or formal V4/A–G admission.
 - No canonical ledger, workflow/Actions, common UI host, main branch, or release is modified. Strict W02 model status remains OPEN until the parent reviews all remaining applicable role/view gates.
+
+## Durable recovery pointer
+
+Candidate branch: cloud/v4-direct-dot-w02-closeout. Audit implementation first persisted at commit 1c76e2b58eeedf8aeb7139bde51359a27b2e54f9, parented directly on R217 6b368970481cd5f17dd8e11e7994a8a00c827727. That commit contains the W02 audit and this map; the following recovery-only documentation commit adds this pointer. Syntax check passed with Node's module parser. No browser/public-runner execution is claimed; root must run and inspect the report and image artifacts before any PASS.
