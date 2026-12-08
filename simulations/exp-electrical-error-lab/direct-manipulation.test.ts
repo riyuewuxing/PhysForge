@@ -27,6 +27,38 @@ describe('X02 direct apparatus manipulation contract',()=>{
     expect(plugin.getDirectScalarGroups?.(cases[3]!)).toEqual([]);
   });
 
+  it.each(['voltmeter-across-source','ammeter-in-series'] as const)('anchors both meter-resistance inputs to the rendered devices in %s topology',wiring=>{
+    const p=preset(0,{emfWiring:wiring}),s=createInitialState(p),items=electricalItems(s,p,1024);
+    const groups=plugin.getDirectScalarGroups?.(p)??[];
+    const byId=new Map(groups.map(group=>[group.id,group]));
+    const ammeter=items.find(i=>i.primitive.kind==='circuitElement'&&i.primitive.element==='ammeter')?.primitive;
+    const voltmeter=items.find(i=>i.primitive.kind==='circuitElement'&&i.primitive.element==='voltmeter')?.primitive;
+    expect(ammeter?.kind).toBe('circuitElement');
+    expect(voltmeter?.kind).toBe('circuitElement');
+    expect(byId.get('emf-ammeter-resistance')?.keys).toEqual(['rAmmeterOhm']);
+    expect(byId.get('emf-voltmeter-resistance')?.keys).toEqual(['rVoltmeterOhm']);
+    const center=(item:typeof ammeter)=>{
+      if(!item||item.kind!=='circuitElement')throw new Error('Expected the actual rendered meter symbol');
+      return {x:(item.x1+item.x2)/2,y:(item.y1+item.y2)/2};
+    };
+    expect(byId.get('emf-ammeter-resistance')?.position).toEqual(center(ammeter));
+    expect(byId.get('emf-voltmeter-resistance')?.position).toEqual(center(voltmeter));
+    for(const group of groups)expect(group.requiredLayer).toBe('main');
+    expect(groups.flatMap(group=>group.keys).sort()).toEqual(['emfVolts','rAmmeterOhm','rInternalOhm','rVoltmeterOhm'].sort());
+    expect(groups.flatMap(group=>group.keys)).not.toContain('eFittedV');
+    const fields=plugin.getParamFields?.(p)??[];
+    expect(fields.find(field=>field.key==='rAmmeterOhm')).toMatchObject({min:.05,max:2,step:.1});
+    expect(fields.find(field=>field.key==='rVoltmeterOhm')).toMatchObject({min:20,max:3000,step:50});
+  });
+
+  it('does not expose meter controls outside the E/r measurement mode',()=>{
+    for(const p of [preset(1),preset(2),preset(3)]){
+      const ids=(plugin.getDirectScalarGroups?.(p)??[]).map(group=>group.id);
+      expect(ids).not.toContain('emf-ammeter-resistance');
+      expect(ids).not.toContain('emf-voltmeter-resistance');
+    }
+  });
+
   it.each(['voltage-divider','current-limit'] as const)('reversibly maps the visible rheostat slider in %s mode with exact 0.05 steps',wiring=>{
     const p=preset(2,{bulbWiring:wiring,rheostatTapFrac:.35});
     const state=createInitialState(p);
