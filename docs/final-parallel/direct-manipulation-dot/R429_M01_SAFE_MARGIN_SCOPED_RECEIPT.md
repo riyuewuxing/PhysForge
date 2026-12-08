@@ -1,0 +1,5 @@
+# R429 — M01 authored safe-gap stock, Web and disconnected file
+
+[Exact run 48175640090](https://github.com/riyuewuxing/PhysForge/actions/runs/48175640090), exact source `1627f0a0d68c3138156cf4f0c6d98027bddcb044`, artifact 16225010243, archive SHA-256 `c6a8744abc6e8cc81a33e699fc91de46043f1b96acb03599877b8560dd7edd91`. Independently verified archive CRC, six original screenshots, two report hashes (`484537eb0d15199d23be6c6f9324f298f76c82b9d11b4ae759554a7ca67a436b` and `5fa6a0caa9c77cb2f3aa23d5bcc68a0fe66fb1a0a38e9322dcc14a91c70e32a3`), and the exact disconnected HTML `0e25e8a0de0c1d3f5840ce9914e255803166ecffdb622ee78eea6e8eddd5d225`.
+
+Trusted browser gesture on the physical classroom rendering moves initial B position 42→40 m. An independent piecewise calculation predicts co-speed at 3.9 s, minimum spacing 9.9 m, A locks at x=58 m and B continues 6 m/s; both observed, with no meet. All three authored stocks now have scoped both-host evidence. Full implementation/interaction and presentation closure are not inferred; M01 remains OPEN. No formal-ledger or product edits in this receipt.
