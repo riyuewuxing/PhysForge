@@ -33,7 +33,18 @@ for(const c of specs){
   },c);}
   await p.waitForFunction(c=>{const el=document.querySelector('[data-testid="sf-canvas"]');try{return JSON.parse(el.dataset[c.render]).scenario===c.mode&&JSON.parse(el.dataset[c.view]).scale>0;}catch{return false;}},c);
   const base=await read();assert.equal(base.state.scenario,c.mode);assert.equal(base.state.t,0);
-  function assertState(next){assert.deepEqual(next.state,base.state,c.code+' entire paused admissible physics and actual geometry data preserved');}
+  function assertState(next){
+   const {screenBounds:bounds,...actual}=next.state;
+   const {screenBounds:baseBounds,...expected}=base.state;
+   assert.deepEqual(actual,expected,'X01 complete real paused physical state, dots and world geometry invariant');
+   assert.ok(Array.isArray(bounds)&&bounds.length===2&&baseBounds?.length===2,'painted ruler/graph envelope telemetry exists');
+   const pm=.24*Math.min(next.v.width,next.v.height)*next.v.scale;
+   for(let i=0;i<2;i++){
+    const anchor=[[-1.75,1.34],[1.75,-1.10]][i];
+    near(bounds[i].x,.45*next.v.width+next.v.offsetX+anchor[0]*pm,1e-5,'projected X01 bounds x follows measured camera');
+    near(bounds[i].y,.5*next.v.height+next.v.offsetY-anchor[1]*pm,1e-5,'projected X01 bounds y follows measured camera');
+   }
+  }
   async function snap(name){const file=path.join(OUT,c.code+'-'+name+'.png'),b=await p.screenshot({path:file});row.shots.push({path:file,sha256:SHA(b)});}
   await canvas.evaluate(el=>{
    window.__cameraGate={pointer:[],wheel:[],dbl:[]};
