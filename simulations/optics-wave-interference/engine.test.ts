@@ -20,7 +20,7 @@ function getPreset(idx: number): WaveOpticsParams {
 
 describe('O01 mode-specific wavelength control increments',()=>{
   it('uses integral 1 nm edits only in grating mode and retains every authored preset wavelength',()=>{
-    const exactGratingWavelengths=new Map([
+    const exactGratingWavelengths=new Map<string,number>([
       ['grating-missing-order-3',633],
       ['grating-rational-missing',500],
       ['grating-single-slit',589],
