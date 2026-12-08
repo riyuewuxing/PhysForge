@@ -35,7 +35,9 @@ const browser=await launchBrowser(),canvasId=host==='web'?'simulation-canvas':'s
 const elapsed=q=>q.outerTime??q.t;
 const stable=q=>{const {bounds,readoutLane,screenBounds,...v}=q;return v;};
 try{for(const c of cases){
- const row={...c,issues:[],errors:[],external:[],states:[]};report.rows.push(row);
+ const staticAnalytic=model==='modern-rutherford-bohr'&&c.preset.startsWith('bohr-');
+ const times=model==='stse-gravity-assist-rendezvous'?[.12,.8,1.5,2.2]:[.12];
+ const row={...c,timeSemantics:staticAnalytic?'static-analytic':'evolving',expectedStates:(host==='web'?2:1)*(staticAnalytic?2:times.length+3),issues:[],errors:[],external:[],states:[]};report.rows.push(row);
  const ctx=await browser.newContext({offline:host==='offline',viewport:{width:c.width,height:c.height},locale:'zh-CN',deviceScaleFactor:1,serviceWorkers:'block'});
  try{
   await ctx.addInitScript(({model})=>{
@@ -110,10 +112,21 @@ try{for(const c of cases){
    const initial=await snap(mode,'initial');assert.equal(elapsed(initial.physics),0);
    const transport=host==='web'?p.getByTestId(mode==='stage'?'fullscreen-controls':'topbar'):p;
    const play=transport.getByTestId(host==='web'?'btn-play-pause':'sf-play-pause');
-   assert.ok(await play.isEnabled()&&await play.isVisible());await play.click();
-   const advance=({id,key})=>{const q=JSON.parse(document.querySelector('[data-testid="'+id+'"]').dataset[key]);return (q.outerTime??q.t)>.12;};
-   await p.waitForFunction(advance,{id:canvasId,key:datasetKey});
-   const running=await snap(mode,'running');assert.ok(elapsed(running.physics)>.12);
+   assert.ok(await play.isVisible());
+   if(staticAnalytic){
+     assert.equal(initial.physics.mode,'bohr');
+     assert.equal(await play.isEnabled(),false,'static-analytic Bohr must not expose physical time evolution');
+     const still=await snap(mode,'static-disabled');assert.deepEqual(stable(still.physics),stable(initial.physics));
+     continue;
+   }
+   assert.ok(await play.isEnabled());await play.click();
+   const advance=({id,key,target})=>{const q=JSON.parse(document.querySelector('[data-testid="'+id+'"]').dataset[key]);return (q.outerTime??q.t)>target;};
+   let running;
+   for(let i=0;i<times.length;i++){
+     const target=Math.max(times[i],running?elapsed(running.physics)+.12:0);
+     await p.waitForFunction(advance,{id:canvasId,key:datasetKey,target});
+     running=await snap(mode,i===0?'running':'running-'+i);assert.ok(elapsed(running.physics)>target);
+   }
    await play.click();const paused=await snap(mode,'paused');assert.ok(elapsed(paused.physics)>=elapsed(running.physics));await settle();assert.equal(elapsed(await read()),elapsed(paused.physics));
    const reset=host==='web'?transport.getByTestId('btn-reset'):transport.getByRole('button',{name:'复位',exact:true});await reset.click();
    await p.waitForFunction(({id,key})=>{const q=JSON.parse(document.querySelector('[data-testid="'+id+'"]').dataset[key]);return (q.outerTime??q.t)===0;},{id:canvasId,key:datasetKey});
@@ -123,4 +136,4 @@ try{for(const c of cases){
  }catch(e){row.errors.push(String(e));}finally{await ctx.close();fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');}
  console.log(c.preset,c.width,c.theme,row.states.map(s=>({mode:s.mode,tag:s.tag,defects:s.defects.length})),row.errors,row.issues);
 }}catch(e){report.errors.push(String(e));}
-finally{await browser.close();if(server)await new Promise(r=>server.close(r));report.status=report.errors.length||report.rows.length!==cases.length||report.rows.some(r=>r.errors.length||r.issues.length||r.external.length||r.states.length!==(host==='web'?8:4))?'FAIL':'PASS';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');if(report.status==='FAIL')process.exitCode=1;}
+finally{await browser.close();if(server)await new Promise(r=>server.close(r));report.status=report.errors.length||report.rows.length!==cases.length||report.rows.some(r=>r.errors.length||r.issues.length||r.external.length||r.states.length!==r.expectedStates)?'FAIL':'PASS';fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');if(report.status==='FAIL')process.exitCode=1;}
