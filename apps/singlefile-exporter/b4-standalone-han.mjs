@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
-import { encodeB4Radix85 } from './b4-compression.mjs';
 
 const STEM = './typography/b4-standalone-han';
 const FAMILY = 'PhysForge B4 Standalone Han';
