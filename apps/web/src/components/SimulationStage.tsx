@@ -3057,6 +3057,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&measuredCaptionViewport;
       const measuredOrbitCaption=p.meta.id==='stse-gravity-assist-rendezvous'&&pm.mode==='gravity-assist'&&measuredCaptionViewport;
       const measuredAdvancedCaption=p.meta.id==='comp-chaos-normal-coriolis'&&pm.mode==='double-pendulum'&&measuredCaptionViewport&&!masked;
+      const measuredPaperCaption=p.meta.id==='exp-mechanics-error-lab'&&pm.scenario!=='synthetic-tape'&&measuredCaptionViewport&&!masked;
+      const measuredPaintedInk:LabelObstacle[]=[];
       if(measuredLaneModels.includes(p.meta.id)||measuredAdvancedCaption||measuredOrbitCaption)for(const {rect:r} of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
         const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
         hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
@@ -3301,7 +3303,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
              }
              return native;})():undefined;
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, canvasControlHandles: !masked, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
-          ...(measuredAdvancedCaption ? { reportHostCaptionObstacle:(box:LabelObstacle)=>hostLabelObstacles.push(box) } : {}),
+          ...((measuredAdvancedCaption||measuredPaperCaption) ? { reportHostCaptionObstacle:(box:LabelObstacle)=>measuredPaintedInk.push(box) } : {}),
           ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
           ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
             ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),
@@ -3423,16 +3425,21 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         // C02 paints anchored model labels rather than using the shared
         // resolver. Use their actual ink report, then place the two captions.
         // Do not feed the caption dimensions into pointer hit detection.
-        if(measuredAdvancedCaption){
-          for(const h of handles){
+        if(measuredAdvancedCaption||measuredPaperCaption){
+          const markers=new Map(handles.map(h=>{
             const point=worldToScreen(h.position.x,h.position.y,vp);
-            hostLabelObstacles.push({x:point.x,y:point.y,width:32,height:32});
-          }
+            return [h.id,{x:point.x,y:point.y,width:32,height:32}] as const;
+          }));
+          const reserved:LabelObstacle[]=[...hostLabelObstacles,...measuredPaintedInk];
           for(const h of handles){
-            if(!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;
+            if(measuredPaperCaption?h.id!=='tape-ruler-origin':!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;
             const point=worldToScreen(h.position.x,h.position.y,vp);
-            const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles);
-            if(layout){measuredCaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
+            // Own marker already has the helper's explicit radial gap.
+            // Its redundant 32px square incorrectly rejected every 1.35x
+            // position at 1733px; other markers remain reserved.
+            const otherMarkers=[...markers].filter(([id])=>id!==h.id).map(([,box])=>box);
+            const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),[...reserved,...otherMarkers],measuredPaperCaption?8:1);
+            if(layout){measuredCaptionLayouts.set(h.id,layout);reserved.push(layout.obstacle);}
           }
         }
         ctx.save();
