@@ -187,11 +187,15 @@ const initialApparatusDrag=inductionScope||relativitySlice||orbitCompareSlice||b
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
 const nativeCameraGestures=inductionScope||mechanicsSlice||atomicSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
-// Native rod points are only available in passive, smooth, horizontal classroom setups.
-const passiveInductionGuide=(p:ParamRecord)=>p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0;
+// Only reviewed smooth, horizontal classroom rod layouts get native geometry.
+const horizontalInductionGuide=(p:ParamRecord)=>p.frictionMu===0&&p.inclineDeg===0;
+const passiveInductionGuide=(p:ParamRecord)=>p.externalForce===0&&horizontalInductionGuide(p);
 const passiveInductionSingle=(p:ParamRecord)=>passiveInductionGuide(p)&&p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery');
-const passiveInductionDouble=(p:ParamRecord)=>passiveInductionGuide(p)&&p.rodMode==='double'&&p.circuitLoad==='resistor';
-const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||passiveInductionSingle(p)||passiveInductionDouble(p))&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
+const classroomInductionDouble=(p:ParamRecord)=>horizontalInductionGuide(p)&&p.rodMode==='double'&&p.circuitLoad==='resistor'&&
+  typeof p.externalForce==='number'&&p.externalForce>=0&&p.externalForce<=8;
+const classroomInductionDrivenCap=(p:ParamRecord)=>horizontalInductionGuide(p)&&p.rodMode==='single'&&p.circuitLoad==='capacitor'&&
+  p.resistorR===0&&p.rodResistance1===0&&typeof p.externalForce==='number'&&p.externalForce>0&&p.externalForce<=5;
+const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||passiveInductionSingle(p)||classroomInductionDouble(p)||classroomInductionDrivenCap(p))&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
 // Keep the additional camera behavior inside the already eligible classroom slices.
 const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&
   (!inductionScope||passiveInductionSingle(p))&&(!mechanicsSlice||directPhaseAllowed(p))&&(!atomicSlice||p.mode==='bohr');
