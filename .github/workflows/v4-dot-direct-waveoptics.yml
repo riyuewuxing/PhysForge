@@ -1,4 +1,4 @@
-name: PhysForge Dot real readback without reset and waveoptics retry R10
+name: PhysForge Dot preserve slice isolation and real observation R12
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -75,12 +75,12 @@ jobs:
       - name: Exact no-reset policy and affected experimental tests
         run: |
           mkdir -p artifacts/direct-tests
-          pnpm exec vitest run apps/web/src/stage/directObservation.test.ts simulations/exp-electrical-error-lab/direct-manipulation.test.ts simulations/em-capacitor-millikan/direct-manipulation.test.ts --reporter=json --outputFile=artifacts/direct-tests/results.json
+          pnpm exec vitest run apps/web/src/stage/directObservation.test.ts simulations/exp-electrical-error-lab/direct-manipulation.test.ts simulations/em-capacitor-millikan/direct-manipulation.test.ts simulations/em-induction-double-rod/direct-manipulation.test.ts simulations/em-wireframe-rotation/direct-manipulation.test.ts --reporter=json --outputFile=artifacts/direct-tests/results.json
           node --input-type=module <<'JS'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const r=JSON.parse(fs.readFileSync('artifacts/direct-tests/results.json','utf8'));
-          assert.equal(r.success,true);assert.equal(r.testResults.length,3);
-          for(const n of ['apps/web/src/stage/directObservation.test.ts', 'simulations/exp-electrical-error-lab/direct-manipulation.test.ts', 'simulations/em-capacitor-millikan/direct-manipulation.test.ts']){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
+          assert.equal(r.success,true);assert.equal(r.testResults.length,5);
+          for(const n of ['apps/web/src/stage/directObservation.test.ts', 'simulations/exp-electrical-error-lab/direct-manipulation.test.ts', 'simulations/em-capacitor-millikan/direct-manipulation.test.ts',"simulations/em-induction-double-rod/direct-manipulation.test.ts","simulations/em-wireframe-rotation/direct-manipulation.test.ts"]){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
           JS
       - name: Typecheck and build exact scoped web
         run: |

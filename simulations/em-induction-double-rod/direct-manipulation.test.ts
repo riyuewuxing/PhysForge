@@ -53,7 +53,10 @@ describe('E04 direct apparatus controls',()=>{
     const double=params({rodMode:'double',magneticB:1.5});
     const dg=emInductionDoubleRodPlugin.getDirectScalarGroups!(double);
     expect(dg.map(g=>g.id)).toEqual(['rod1-inputs','rod2-inputs','field-B']);
-    expect(dg.find(g=>g.id==='rod1-inputs')?.keys).toEqual(['mass1','rodResistance1']);
+    expect(dg.find(g=>g.id==='rod1-inputs')?.keys).toEqual(['mass1','rodResistance1','externalForce']); // Zero-force arrow is not painted, so keep F editable on the rod.
+    const visibleForce=params({rodMode:'double',externalForce:2.5});
+    expect(emInductionDoubleRodPlugin.getDirectScalarGroups!(visibleForce).find(g=>g.id==='rod1-inputs')?.keys)
+      .toEqual(['mass1','rodResistance1']); // A nonzero, uncapped arrow already edits F directly.
     const highForce=params({rodMode:'double',externalForce:6});
     expect(emInductionDoubleRodPlugin.getDirectScalarGroups!(highForce).find(g=>g.id==='rod1-inputs')?.keys)
       .toEqual(['mass1','rodResistance1','externalForce']);

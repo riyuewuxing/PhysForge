@@ -1154,7 +1154,7 @@ export const SingleFileApp: React.FC = () => {
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,...patch});
                   if(!Object.keys(patch).some(k=>next[k]!==cur.params[k]))return;
                   setActivePresetId(null);setScrubTime(null);setParams(next);
-                  if(!isDirectObservationPatch(targetPlugin.meta.id,cur.params,next)){setIsPlaying(false);setResetNonce(n=>n+1);}
+                  if(!isDirectObservationPatch(capacitorSlice,cur.params,next)){setIsPlaying(false);setResetNonce(n=>n+1);}
                   return;
                 }
                 if(e.pointerType==='touch')return;
@@ -1416,7 +1416,7 @@ export const SingleFileApp: React.FC = () => {
                       });
                       setActivePresetId(null);
                       setParams(next);
-                      if(isDirectObservationPatch(targetPlugin.meta.id,params,next)){setScrubTime(null);return;}
+                      if(isDirectObservationPatch(capacitorSlice,params,next)){setScrubTime(null);return;}
                     if(legacyScope||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&next.mode==='regen-brake')){setIsPlaying(false);setScrubTime(null);}
                       setResetNonce((n) => n + 1);
                     }}
@@ -1457,7 +1457,7 @@ export const SingleFileApp: React.FC = () => {
                   onChange={(e) => {
                     const next=resolvePluginParams(targetPlugin.paramSchema,{...params,[field.key]:e.target.value});
                     setParams(next);
-                    if(isDirectObservationPatch(targetPlugin.meta.id,params,next)){setActivePresetId(null);setScrubTime(null);return;}
+                    if(isDirectObservationPatch(capacitorSlice,params,next)){setActivePresetId(null);setScrubTime(null);return;}
                     if(legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
                     setResetNonce((n) => n + 1);
                   }}

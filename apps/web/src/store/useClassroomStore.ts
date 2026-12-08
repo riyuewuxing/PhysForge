@@ -461,7 +461,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     const resolved = resolvePluginParams(plugin.paramSchema, merged);
     const changed = plugin.paramSchema.filter(field => resolved[field.key] !== cur.params[field.key]);
     if (!changed.length) return;
-    if (!cur.lessonPresentation && liveFormulaGesture===null && isDirectObservationPatch(plugin.meta.id,cur.params,resolved)) {
+    if (!cur.lessonPresentation && liveFormulaGesture===null && isDirectObservationPatch(plugin.meta.id==='em-capacitor-millikan',cur.params,resolved)) {
       paramCommandStack.push({modelId:plugin.meta.id,label,beforeParams:cur.params,afterParams:resolved});
       set({activePresetId:null,params:resolved,scrubTime:null,
         canUndo:paramCommandStack.canUndo(plugin.meta.id),canRedo:paramCommandStack.canRedo(plugin.meta.id)});
@@ -498,7 +498,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     if (liveFormulaGesture) get().endLiveFormula(liveFormulaGesture.modelId, liveFormulaGesture.key, liveFormulaGesture.epoch);
     const entry = paramCommandStack.undo(cur.selectedPluginId);
     if (!entry) return;
-    if (isDirectObservationPatch(cur.loadedPlugin.meta.id,cur.params,entry.beforeParams)) {
+    if (isDirectObservationPatch(cur.loadedPlugin.meta.id==='em-capacitor-millikan',cur.params,entry.beforeParams)) {
       set({activePresetId:null,params:entry.beforeParams,scrubTime:null,
         canUndo:paramCommandStack.canUndo(cur.selectedPluginId),canRedo:paramCommandStack.canRedo(cur.selectedPluginId)});
       return;
@@ -523,7 +523,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     if (liveFormulaGesture) get().endLiveFormula(liveFormulaGesture.modelId, liveFormulaGesture.key, liveFormulaGesture.epoch);
     const entry = paramCommandStack.redo(cur.selectedPluginId);
     if (!entry) return;
-    if (isDirectObservationPatch(cur.loadedPlugin.meta.id,cur.params,entry.afterParams)) {
+    if (isDirectObservationPatch(cur.loadedPlugin.meta.id==='em-capacitor-millikan',cur.params,entry.afterParams)) {
       set({activePresetId:null,params:entry.afterParams,scrubTime:null,
         canUndo:paramCommandStack.canUndo(cur.selectedPluginId),canRedo:paramCommandStack.canRedo(cur.selectedPluginId)});
       return;

@@ -227,7 +227,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
     const controls:ControlHandle[]=[{
       id:'loop-size',label:(fall?'线框边长 L=':p.mode==='faraday-disk'?'圆盘半径 L=':'转动杆全长 L=')+L.toFixed(1)+' m',
       position:loopSizeAnchor(s,p),handleKind:'radius',showWhenIdle:false,color:'#38bdf8',requiredLayer:'conductor',
-      onDrag:wp=>{
+      onDrag:(wp):Record<string,number>=>{
         if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
         const dx=wp.x,dy=wp.y-cy;
         const raw=fall?(p.loopShape==='circle'?2*Math.hypot(dx,dy):Math.SQRT2*Math.hypot(dx,dy)):Math.hypot(wp.x,wp.y);
@@ -245,7 +245,7 @@ export const emWireframeRotationPlugin = Object.assign(defineSimulationPlugin<Wi
           position:{x:-1.5,y:boundaryY},
           hitSegment:{from:{x:-1.5,y:boundaryY},to:{x:1.5,y:boundaryY}},
           handleKind:'point',showWhenIdle:false,requiredLayer:'fields',color:'#38bdf8',
-          onDrag:wp=>{
+          onDrag:(wp):Record<string,number>=>{
             if(!Number.isFinite(wp.y))return {};
             const divisor=p.fieldProfile==='linear-gradient'?2:1;
             const value=snapDirectInput(Math.abs(wp.y)/divisor,.5,2,.1);
