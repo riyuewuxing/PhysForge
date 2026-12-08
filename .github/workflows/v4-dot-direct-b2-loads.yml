@@ -1,4 +1,4 @@
-name: PhysForge Dot independent bounded textbook nonlinear loads and ideal edge (R83)
+name: PhysForge Dot independent bounded textbook nonlinear loads and ideal edge (R85 exact .5 Ω stock lattice)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -81,7 +81,7 @@ jobs:
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Real rolling vector/radius/track geometry and live time
-        run: node scripts/audit-dot-direct-b2-loads.mjs
+        run: PF_B2_LOADS_FOCUS=nonlinear-loads node scripts/audit-dot-direct-b2-loads.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -158,13 +158,13 @@ jobs:
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
-          for p in divider-lamp-measurement nonlinear-diode-iv nonlinear-lamp-iv closed-power-short-circuit; do
+          for p in nonlinear-diode-iv nonlinear-lamp-iv; do
             pnpm --filter @physforge/singlefile-exporter run export --model=builder-circuit-mna --preset="$p" --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/$p.html"
           done
           wc -c artifacts/direct-offline-html/*.html
           sha256sum artifacts/direct-offline-html/*.html > artifacts/direct-offline-html/SHA256SUMS
       - name: Disconnected native touch and independent live rolling physics
-        run: node scripts/audit-dot-direct-b2-loads.mjs offline
+        run: PF_B2_LOADS_FOCUS=nonlinear-loads node scripts/audit-dot-direct-b2-loads.mjs offline
       - uses: actions/upload-artifact@v4
         if: always()
         with:

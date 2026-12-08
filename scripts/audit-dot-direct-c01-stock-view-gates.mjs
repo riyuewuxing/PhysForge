@@ -244,10 +244,15 @@ async function verifyLayerMaskAndRestore(setup, preset) {
   const triggerId = preset.scenario === 'flat-bowling-slip' ? 'direct-scalar-slip-properties' : 'direct-scalar-race-properties';
   const anchor = page.getByTestId(triggerId);
   await anchor.waitFor({ state: 'visible' });
-  const before = await readFrame(page);
-  await pausePaint(page);
-  const visibleHash = await canvasClipHash(page, canvas, preset.id + '-1440-main-layer-visible');
   const checkbox = await mainLayerControl(page);
+  // Open the inspector section before the baseline. Its DOM/panel overlay is
+  // included in screenshot clips, but is not a change to the painted diagram.
+  const digestBacking=async()=>createHash('sha256').update(await canvas.evaluate(el=>el.toDataURL('image/png'))).digest('hex');
+  await page.mouse.move(3,3);
+  await pausePaint(page);
+  const before = await readFrame(page);
+  const visibleHash = await digestBacking();
+  await canvasClipHash(page, canvas, preset.id + '-1440-main-layer-visible');
   assert.equal(await checkbox.count(), 1, preset.id + ' must expose one main display layer control');
   const layerLabel = await checkbox.locator('xpath=..').innerText();
   assert.match(layerLabel, /刚体滚轮与角线速度对照/);
@@ -255,12 +260,16 @@ async function verifyLayerMaskAndRestore(setup, preset) {
   await checkbox.uncheck();
   await pausePaint(page);
   assert.equal(await anchor.isVisible(), false, 'main-layer hidden state must hide object-local anchor');
-  const hiddenHash = await canvasClipHash(page, canvas, preset.id + '-1440-main-layer-hidden');
+  const hiddenHash = await digestBacking();
+  await canvasClipHash(page, canvas, preset.id + '-1440-main-layer-hidden');
   assert.notEqual(hiddenHash, visibleHash, 'hiding physical layer must visibly change the actual canvas');
   await checkbox.check();
   await pausePaint(page);
   assert.equal(await anchor.isVisible(), true, 'restoring main layer must restore anchor');
-  const restoredHash = await canvasClipHash(page, canvas, preset.id + '-1440-main-layer-restored');
+  await page.mouse.move(3,3);
+  await pausePaint(page);
+  const restoredHash = await digestBacking();
+  await canvasClipHash(page, canvas, preset.id + '-1440-main-layer-restored');
   assert.equal(restoredHash, visibleHash, 'restored main layer should render the exact initial physical view');
   const afterLayer = await readFrame(page);
   assert.deepEqual(afterLayer.mechanics.physics, before.mechanics.physics, 'layer toggle must not change physical readouts');

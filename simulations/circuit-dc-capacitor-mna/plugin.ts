@@ -171,7 +171,8 @@ const paramSchema: readonly ParamFieldSpec<CircuitParams>[] = [
     unit: 'Ω',
     min: 0,
     max: 10000,
-    step: 0.2,
+    // Keep stock 0.5 Ω exactly selectable; native range inputs round off-grid values.
+    step: 0.1,
     defaultValue: 1
   },
   {
@@ -512,7 +513,7 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
     const active=new Set<string>(activeCircuitParamKeys(p));
     return paramSchema.filter(f=>active.has(f.key)).map(f=>{
       if(f.kind!=='number')return f;
-      if(f.key==='internalR')return {...f,max:p.internalR<=5?5:10000,step:p.internalR<=5?.2:1};
+      if(f.key==='internalR')return {...f,max:p.internalR<=5?5:10000,step:p.internalR<=5?.1:1};
       if(f.key==='r1')return {...f,max:p.r1<=20?20:10000};
       if(f.key==='capacitance')return p.capacitance<.01?{...f,min:1e-6,max:.01,step:.000001}:{...f,min:.01};
       return f;

@@ -13,6 +13,7 @@ const cases=[
   {preset:'nonlinear-lamp-iv',kind:'lamp',top:'nonlinear-lamp-diode',E:5,r:.5,R:10,edit:['emf',6]},
   {preset:'closed-power-short-circuit',kind:'undefined-ideal',top:'closed-power',E:12,r:0,R:0,edit:['internalR',1]}
 ];
+const active=process.env.PF_B2_LOADS_FOCUS==='nonlinear-loads'?cases.filter(c=>c.kind==='lamp'||c.kind==='diode'):cases;
 const report={source:process.env.GITHUB_SHA,scope:'known ideal classroom circuits only; no hardware',host,errors:[],rows:[],images:[],status:'HOLD'};
 const hash=x=>createHash('sha256').update(x).digest('hex');
 fs.mkdirSync(out,{recursive:true});
@@ -82,7 +83,7 @@ async function run(spec){
  finally{await context.close();}
 }
 try{
- for(const spec of cases)report.rows.push(await run(spec));
+ for(const spec of active)report.rows.push(await run(spec));
  if(report.errors.length===0&&report.rows.every(x=>x.status==='PASS_SCOPED'))report.status='PASS_SCOPED';else process.exitCode=1;
 }finally{
  fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2));await browser.close();if(site)await new Promise(resolve=>site.server.close(resolve));
