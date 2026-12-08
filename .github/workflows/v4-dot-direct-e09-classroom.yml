@@ -1,4 +1,4 @@
-name: PhysForge Dot disconnected ideal-LC rail control parity (R75)
+name: PhysForge Dot disconnected ideal-LC rail control parity (R78 native DOM frequency field and rendered readback)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

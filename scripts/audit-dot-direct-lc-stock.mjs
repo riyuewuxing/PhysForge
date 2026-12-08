@@ -263,8 +263,8 @@ async function dragOmega(page,row){
     await page.mouse.move(b.x,b.y,{steps:12});
     await page.waitForFunction(({id,value})=>{
       const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.lcRendered||'null');
-      const p=document.querySelector('[data-testid="param-slider-driveOmega"]');
-      return s?.t===0&&p&&Math.abs(Number(p.value)-value)<1e-9;
+      const p=document.querySelector('[data-testid="param-slider-driveOmega"],[data-testid="sf-param-driveOmega"]');
+      return s?.t===0&&p&&Math.abs(Number(p.value)-value)<1e-9&&Math.abs(s.driveOmega-value)<1e-9;
     },{id:canvasId,value:4.2});
     await expectInputs(page,{driveOmega:4.2});
     const after=await frame(page);
