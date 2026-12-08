@@ -1,4 +1,4 @@
-name: PhysForge Dot classroom electrostatic stock fields (R80 two exact disconnected geometry HOLDs)
+name: PhysForge Dot classroom electrostatic stock fields (R82 disconnected runner with no web dist)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

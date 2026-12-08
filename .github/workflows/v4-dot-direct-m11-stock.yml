@@ -1,4 +1,4 @@
-name: PhysForge Dot classroom pendulum and oscillator stock (R79 four exact web-only HOLDs)
+name: PhysForge Dot classroom pendulum and oscillator stock (R82 real web pendulum scalar anchor)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

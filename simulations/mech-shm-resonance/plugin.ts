@@ -97,17 +97,28 @@ export const mechShmResonancePlugin = defineSimulationPlugin<ShmResonanceParams,
       ['mode','driveOmega','driveAccelAmp','dampingGamma','initialAngleDeg','lengthL','gravityG','massM'];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
-  getDirectScalarGroups: params => {
+  getDirectScalarGroups: (params,viewport) => {
     const keys=params.mode==='pendulum-compare'?['gravityG','massM']:
       params.mode==='damped-free'?['gravityG','massM','dampingGamma']:
       ['gravityG','massM','dampingGamma','driveAccelAmp','driveOmega'];
     const label=params.mode==='forced-resonance'?'摆锤与驱动条件':
       params.mode==='damped-free'?'摆锤与阻尼条件':'摆锤条件';
-    // Keep the badge opposite the authored left theory/reference card and outside the pivot support.
-    return [{
-      id:'pendulum-dynamic-inputs',label,keys,
-      position:{x:params.lengthL+.55,y:.30*params.lengthL},requiredLayer:'pendulum'
-    }];
+    // Keep the badge opposite the left theory card. Some close-fit preset
+    // cameras put the nominal world badge above or beyond the backing canvas.
+    // Reproject just the local badge into the right-hand stage lane in those
+    // views; neither the painted bob nor the parameter inverse moves.
+    const preferred={x:params.lengthL+.55,y:.30*params.lengthL};
+    let position=preferred;
+    if(viewport){
+      const mapper=createWorldMapper(viewport),at=mapper.toScreen(preferred.x,preferred.y);
+      if(at.x<5||at.x>viewport.width-5||at.y<5||at.y>viewport.height-5){
+        const x=Math.max(5,Math.min(viewport.width-5,.72*viewport.width));
+        const y=Math.max(5,Math.min(viewport.height-5,.20*viewport.height));
+        const origin=mapper.toScreen(0,0);
+        position={x:(x-origin.x)/mapper.ppm,y:(origin.y-y)/mapper.ppm};
+      }
+    }
+    return [{id:'pendulum-dynamic-inputs',label,keys,position,requiredLayer:'pendulum'}];
   },
   presets: shmResonancePresets,
   engine: {

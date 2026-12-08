@@ -1,4 +1,4 @@
-name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R76 per-frame race pan invariance
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R82 alternate stock view, layer and presentation
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,14 +80,14 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Real DPR2 input and remaining stock rolling presets
         run: |
-          node scripts/audit-dot-direct-c01-remaining-inputs.mjs
+          node scripts/audit-dot-direct-c01-stock-view-gates.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-c01-qualification-web-evidence
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-c01-remaining-inputs-web/
+            artifacts/dot-direct-c01-stock-view-gates-web/
           if-no-files-found: error
           retention-days: 14
   standalone:
@@ -164,13 +164,13 @@ jobs:
           sha256sum artifacts/direct-offline-html/*.html > artifacts/direct-offline-html/SHA256SUMS
       - name: Disconnected DPR2 touch and remaining stock rolling presets
         run: |
-          node scripts/audit-dot-direct-c01-remaining-inputs.mjs offline
+          node scripts/audit-dot-direct-c01-stock-view-gates.mjs offline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-c01-qualification-offline-evidence
           path: |
-            artifacts/dot-direct-c01-remaining-inputs-offline/
+            artifacts/dot-direct-c01-stock-view-gates-file/
             artifacts/direct-offline-html/
             artifacts/premerge/
           if-no-files-found: error

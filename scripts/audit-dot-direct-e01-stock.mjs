@@ -707,9 +707,9 @@ async function buildSinglefile(scenario, filename) {
 async function main() {
   let site = null, browser = null;
   try {
-    assert.ok(fs.existsSync(path.join(ROOT, 'apps/web/dist/index.html')),
-      'apps/web/dist/index.html is required; build the public web app before running this audit');
     fs.mkdirSync(OUT, { recursive: true });
+    if(ACTIVE_VARIANTS.includes('web'))assert.ok(fs.existsSync(path.join(ROOT, 'apps/web/dist/index.html')),
+      'apps/web/dist/index.html is required in web mode');
     fs.mkdirSync(SINGLEFILES, { recursive: true });
     const files = new Map();
     for (const scenario of ACTIVE_CASES) {
@@ -717,7 +717,7 @@ async function main() {
       report.products[scenario.preset] = product;
       files.set(scenario.preset, path.join(ROOT, product.file));
     }
-    site = await startDistServer();
+    if(ACTIVE_VARIANTS.includes('web'))site = await startDistServer();
     browser = await launchBrowser();
     for (const scenario of ACTIVE_CASES) {
       const pair = {};
