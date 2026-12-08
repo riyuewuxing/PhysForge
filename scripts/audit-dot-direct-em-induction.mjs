@@ -132,11 +132,22 @@ async function auditE04() {
   const preset = 'double-rod-momentum-conservation';
   const { ctx, page } = await open('em-induction-double-rod', preset, offlineE04, false);
   try {
+    const original=await page.waitForFunction(id=>{
+      const e=document.querySelector('[data-testid="'+id+'"]'),d=JSON.parse(e?.dataset.inductionRendered||'null');
+      return d?.rodMode==='double'&&d.t===0&&Math.abs(d.current-3.6)<1e-8?d:false;
+    },canvasId);
+    report.e04Original=await original.jsonValue();
     await editScalar(page, 'rod1-inputs', 'rodResistance1', 3.1, 1.0);
     const p = {};
     for (const key of ['magneticB', 'railWidth', 'railWidth2', 'v1Initial', 'v2Initial', 'resistorR', 'rodResistance1', 'rodResistance2']) {
       p[key] = await readParam(page, key);
     }
+    // Exact stock input R=1.5 Ω is off the HTML range lattice (step .2).
+    // The range element may report 1.6, not the underlying preset value.
+    const stockResistorFromRange=p.resistorR;
+    assert.ok(close(stockResistorFromRange,1.5)||close(stockResistorFromRange,1.6));
+    p.resistorR=1.5;
+    report.e04Sampling={stockResistorFromRange,appliedInputs:p};
     const effectiveL2 = p.railWidth2 > 0 ? p.railWidth2 : p.railWidth;
     const expectedCurrent =
       (p.magneticB * (p.railWidth * p.v1Initial - effectiveL2 * p.v2Initial)) /

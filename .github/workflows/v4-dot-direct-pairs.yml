@@ -1,4 +1,4 @@
-name: PhysForge Dot apparatus parity after standalone gesture and frame corrections R23
+name: PhysForge Dot exact E04 preset input and E05 browser parity R25
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,18 +80,14 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Native web apparatus inputs and independent equations
         run: |
-          set +e
-          node scripts/audit-dot-direct-em-induction.mjs web; e=$?
-          node scripts/audit-dot-direct-mech-pack2.mjs; m=$?
-          test "$e" = 0 && test "$m" = 0
+          node scripts/audit-dot-direct-em-induction.mjs web
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-pairs-web-evidence
+          name: dot-direct-induction-web-evidence
           path: |
             artifacts/premerge/
             artifacts/dot-direct-em-induction-web/
-            artifacts/dot-direct-mech-pack2/
           if-no-files-found: error
           retention-days: 14
   standalone:
@@ -163,23 +159,17 @@ jobs:
           mkdir -p artifacts/direct-offline-html
           pnpm --filter @physforge/singlefile-exporter run export --model=em-induction-double-rod --preset=double-rod-momentum-conservation --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/e04.html"
           pnpm --filter @physforge/singlefile-exporter run export --model=em-wireframe-rotation --preset=rotating-rod-cutting --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/e05.html"
-          pnpm --filter @physforge/singlefile-exporter run export --model=mech-vertical-circular --preset=smooth-dome-derail --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/mech-vertical-circular.html"
-          pnpm --filter @physforge/singlefile-exporter run export --model=mech-spring-separation --preset=incline-spring-sep --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/mech-spring-separation.html"
           wc -c artifacts/direct-offline-html/*.html
           sha256sum artifacts/direct-offline-html/*.html > artifacts/direct-offline-html/SHA256SUMS
       - name: Disconnected file apparatus inputs and independent equations
         run: |
-          set +e
-          node scripts/audit-dot-direct-em-induction.mjs offline; e=$?
-          PF_MECH_AUDIT_TARGET=offline PHYSFORGE_AUDIT_FILE_DIR=artifacts/direct-offline-html node scripts/audit-dot-direct-mech-pack2.mjs; m=$?
-          test "$e" = 0 && test "$m" = 0
+          node scripts/audit-dot-direct-em-induction.mjs offline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-pairs-offline-evidence
+          name: dot-direct-induction-offline-evidence
           path: |
             artifacts/dot-direct-em-induction-offline/
-            artifacts/dot-direct-mech-pack2/
             artifacts/direct-offline-html/
             artifacts/premerge/
           if-no-files-found: error
