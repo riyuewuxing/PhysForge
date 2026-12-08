@@ -25,6 +25,7 @@ type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mecha
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
 import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 import { turntableHandleScale, turntableLengthCaption } from '../stage/turntableHandleLayout.js';
+import { layoutB5HandleCaption, type B5HandleCaption } from '../stage/b5HandleCaption.js';
 import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4AtwoodStudioHud.js';
 import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady } from '../stage/b4ClassroomHan.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
@@ -3056,6 +3057,18 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
         hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
       }
+      // B5 captions have their own screen-space reserve. The model resolver
+      // sees the exact same idle/hover rectangle; picking still uses hm only.
+      const b5CaptionLayouts=new Map<string,B5HandleCaption>();
+      if(p.meta.id==='builder-custom-ode-lab'&&!masked){
+        const plugin=p as SimulationPluginV2<ParamRecord,unknown>;
+        for(const h of visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet)){
+          if(h.id!=='initial-pos'||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
+          const point=worldToScreen(h.position.x,h.position.y,vp);
+          const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles);
+          if(layout){b5CaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
+        }
+      }
       if((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')&&!masked){
         const hm=classroomHandleMark(p.meta.id,vp),springHandle=p.meta.id==='mech-spring-separation';
         const box=(left:number,top:number,right:number,bottom:number)=>hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
@@ -3502,6 +3515,19 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.font = 'bold '+Math.round((hovered?12:11)*hm)+'px sans-serif';
               if(inboardCaption){ctx.textAlign='left';ctx.textBaseline='alphabetic';}
             }
+          }
+          const b5Caption=b5CaptionLayouts.get(h.id);
+          if(showHandle&&b5Caption&&(hovered||h.showLabelWhenIdle!==false)){
+            const c=b5Caption;
+            ctx.save();ctx.textAlign='left';ctx.textBaseline='middle';
+            ctx.font=hovered?c.hoverFont:c.idleFont;
+            if(hovered){
+              ctx.fillStyle='rgba(11,15,23,.92)';ctx.beginPath();
+              ctx.roundRect(c.x,c.y,c.width,c.height,c.radius);ctx.fill();
+            }
+            ctx.fillStyle=hovered?(h.color??'#7dd3fc'):currentTheme==='projector'?'#075985':handleColor;
+            ctx.fillText(h.label,c.x+c.padding,c.y+c.height/2);ctx.restore();
+            continue;
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
