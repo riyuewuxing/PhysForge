@@ -198,8 +198,9 @@ async function runWebCamera(page){
  const from={x:point.x,y:point.y},to={x:point.x+44,y:point.y+27};
  await page.mouse.down();
  try{await page.mouse.move(to.x,to.y,{steps:10});}finally{await page.mouse.up();}
- await page.waitForFunction(()=>{const e=document.querySelector('[data-testid="simulation-canvas"]');
-  const v=JSON.parse(e?.dataset.rippleView||'null');return v&&Number.isFinite(v.offsetX)&&Number.isFinite(v.offsetY);},null,{timeout:6000});
+ await page.waitForFunction(({x,y})=>{const e=document.querySelector('[data-testid="simulation-canvas"]');
+  const v=JSON.parse(e?.dataset.rippleView||'null');return v&&((Math.abs(v.offsetX-x)>2)||(Math.abs(v.offsetY-y)>2));},
+  {x:v0.offsetX,y:v0.offsetY},{timeout:6000});
  const pan=await read(page,false),p0=pan.view;
  assert.ok(Math.abs(p0.offsetX-v0.offsetX)>2||Math.abs(p0.offsetY-v0.offsetY)>2,'trusted background drag actually pans the renderer camera');
  const pointer=await page.evaluate(()=>window.__w02WaveCameraTrace?.pointer||[]);
