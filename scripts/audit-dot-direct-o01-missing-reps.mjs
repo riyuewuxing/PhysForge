@@ -118,7 +118,7 @@ async function setupPage(host,caseSpec,origin){
     const preset=page.getByTestId('sf-o01-presets');
     await preset.selectOption(caseSpec.preset);
   }
-  const rendered=await waitRendered(page,host,caseSpec.initial);
+  const rendered=await waitRendered(page,host,{...caseSpec.initial,mode:caseSpec.mode});
   const play=page.getByTestId(host==='web'?'btn-play-pause':'sf-play-pause');
   return {page,rendered,play};
 }
