@@ -3758,6 +3758,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       if(pm.mode==='single-slit-grating')canvas.dataset.o01GratingViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,dpr:vp.dpr});
       else if(canvas.dataset.o01GratingViewport)delete canvas.dataset.o01GratingViewport;
       canvas.dataset.waveOpticsRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(drawState,pm)});
+      const optics=p as SimulationPluginV2<ParamRecord,unknown>,layers=readDisplayedLayers();
+      const direct=frame.t===0&&!masked&&!latestRef.current.isPlaying&&scrub===null;
+      const handles=direct?visibleControlHandles(optics.getControlHandles?.(drawState,pm,vp)??[],layers):[];
+      canvas.dataset.o01DirectTargets=JSON.stringify({mode:pm.mode,time:frame.t,masked,layers:[...layers],
+        viewport:{width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY},
+        handles:handles.map(h=>({id:h.id,world:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
     }
     if(p.meta.id==='em-transformer-grid'&&frame&&drawState!==null){
       const model=p as unknown as TransformerStagePlugin,b=model.transformerDiagramBounds(vp,pm as TransformerGridParams);
