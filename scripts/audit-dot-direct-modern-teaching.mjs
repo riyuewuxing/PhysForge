@@ -139,10 +139,10 @@ async function openVariant(browser, site, variant, file) {
     if (offline) {
       await page.getByTestId('singlefile-shell').waitFor();
       assert.equal(await page.getByTestId('singlefile-shell').getAttribute('data-model-id'), model);
-      await page.locator('[data-preset-id="' + preset + '"]').click();
+      await page.getByTestId('sf-f05-presets').selectOption(preset);
     } else {
-      await page.waitForFunction(() =>
-        document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model);
+      await page.waitForFunction(id =>
+        document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === id, model);
       await page.getByTestId('preset-select').selectOption(preset);
     }
     await page.evaluate(() => {
