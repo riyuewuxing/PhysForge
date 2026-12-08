@@ -4227,6 +4227,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (!box) return;
     const handleWheel = (e: WheelEvent) => {
       if (!canvasRef.current) return; // OrbitControls owns the wheel in 3D.
+      // X02's prediction overlay must intercept background wheel just as it does pointer input.
+      // Do not cancel the current camera or change any viewport state while this mask owns the gesture.
+      if (latestRef.current.plugin.meta.id==='exp-electrical-error-lab'&&latestRef.current.poeMasked) {
+        e.preventDefault();
+        return;
+      }
       storyCameraTweenRef.current = null;
       e.preventDefault();
       const id = latestRef.current.plugin.meta.id;

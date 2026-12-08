@@ -545,6 +545,28 @@ async function poeInstrumentCameraGate(host){
     }
     deep(precisionSignature((await canvasInfo(session.page,host)).data),before,'Activating POE preserves exact precision state and camera landmarks');
     const barrier='overlay';
+    if(args['web-poe-wheel-only']==='true'){
+      const candidates=[];
+      for(const fx of [.05,.1,.9,.95])for(const fy of [.06,.12,.85,.92])candidates.push({x:fx*info.width,y:fy*info.height});
+      const former=['caliperHandle','microHandle'].filter(k=>info.data[k]).map(k=>pagePoint(info,info.data[k]));
+      const blank=await selectPoePoint(session.page,host,info,candidates,barrier,true,former);
+      must(blank,'Actual Web masked canvas background, not the reveal or a former handle');
+      await resetTrace(session.page);
+      await session.page.mouse.move(blank.point.x,blank.point.y);
+      await session.page.mouse.wheel(0,-160);
+      await session.page.waitForTimeout(100);
+      const events=await trace(session.page);
+      const wheel=events.find(e=>e.type==='wheel'&&e.isTrusted&&e.targetPoe&&!e.targetCanvas);
+      must(wheel,'Trusted wheel targeted the visible prediction overlay',events);
+      const after=precisionSignature((await canvasInfo(session.page,host)).data);
+      deep(after,before,'Masked Web wheel must change neither camera nor physical instrument');
+      must(session.errors.page.length===0&&session.errors.console.length===0&&session.errors.external.length===0,
+        'Wheel-only POE gate runtime errors',session.errors);
+      row.setup=setup;row.mask=poe;row.backgroundCamera={wheelPoint:blank.point,wheel,signaturePreserved:true};
+      row.before=before;row.final=after;
+      row.screenshot=await screenshot(session.page,host,'poe-wheel-only');
+      row.status='PASS_SCOPED';report.rows.push(row);return row;
+    }
     const handles=['caliperHandle','microHandle'];
     const handleCandidates=[];
     for(const name of handles){
@@ -627,6 +649,13 @@ async function screenshot(page,host,label){
 }
 async function main(){
   if(args['offline-poe-only']==='true' && requested!=='offline') throw new Error('offline-poe-only requires offline host');
+  if(args['web-poe-wheel-only']==='true'){
+    if(requested!=='web')throw new Error('web-poe-wheel-only requires web host');
+    const actual=await poeInstrumentCameraGate('web');
+    report.hosts.web={poeWheel:actual.status,cancellation:'REUSED_R310',poeSource:'REUSED_R310'};
+    report.status=actual.status==='PASS_SCOPED'?'PASS_SCOPED_WEB_POE_WHEEL_ONLY':'HOLD';
+    return;
+  }
   for(const host of hosts){
     if(host==='offline'){
       if(fs.existsSync(caliperHtml)){
