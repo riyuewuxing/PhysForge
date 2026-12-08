@@ -74,6 +74,7 @@ async function state(p){
       }
     }
     const visibleFragments=last?.html.flatMap(x=>x.fragments)||[];
+    clips.push({testId:'__viewport__',overflowY:'viewport',top:0,bottom:innerHeight});
     const allVisible=visibleFragments.length>0&&visibleFragments.every(f=>clips.every(c=>f.top>=c.top-0.5&&f.bottom<=c.bottom+0.5));
     return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},state:d,
       outer:metrics(card),nested:metrics(values),rowCount:rows.length,visualRows,lastVisualRow:last,lastTextFragments:visibleFragments,
@@ -137,7 +138,7 @@ async function main(){
     const f=path.join(ROOT,rel),s=fs.readFileSync(f,'utf8');
     (report.sourceContract??={files:[]}).files.push(fileSha(rel));
     if(rel.endsWith('App.tsx'))assert.ok(s.includes('data-testid="fullscreen-formula"')&&s.includes('overflow-auto')&&s.includes('max-h-[65vh]'),'outer formula scroll source contract');
-    else assert.ok(s.includes('data-testid="stage-formula-values"')&&s.includes('overflow-y-auto')&&s.includes('.katex-html'),'inner scroll and visible KaTeX source contract');
+    else assert.ok(s.includes('data-testid="stage-formula-values"')&&s.includes('overflow-y-auto')&&s.includes('katex.renderToString'),'inner scroll and generated KaTeX source contract');
   }
   report.sourceContract.result='Outer fullscreen formula card and nested live-value region are authored vertical scrollers; evidence measures visible .katex-html only and excludes .katex-mathml.';
   report.build=verifyBuild();assert.equal(report.build.status,'VERIFIED','exact Web build provenance');
