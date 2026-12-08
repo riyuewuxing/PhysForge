@@ -200,12 +200,15 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const labels:CanvasLabel[]=[];
     const size=Math.max(12,Math.min(25,viewport.height*.016));
     const weight=Math.max(2,Math.min(6,viewport.height*.003));
-    const font=size+'px system-ui, "Noto Sans CJK SC", sans-serif';
+    // Text follows the available CSS viewport; apparatus and velocity glyphs retain size.
+    const textScale=Math.max(1,Math.min(viewport.width/1024,viewport.height/571));
+    const readoutSize=Math.max(size,Math.round(12*textScale));
+    const font=readoutSize+'px system-ui, "Noto Sans CJK SC", sans-serif';
     // Scale real classroom entity labels separately from the fixed readout lane.
     // Compact rendering and the actual world geometry remain unchanged.
     const entityMark=classroomMarkScale(viewport.width,viewport.height);
-    const entitySize=Math.round(size*entityMark);
-    const entityFont=entityMark>1?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
+    const entitySize=Math.max(Math.round(size*entityMark),Math.round(12*textScale+2*(textScale-1)));
+    const entityFont=entityMark>1||entitySize>readoutSize?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
     const obstacles:LabelObstacle[]=[...(viewport.hostLabelObstacles??[])];
     const storyOrbitClearance=params.mode==='rendezvous'&&(viewport as typeof viewport & {orbitProgradeStoryClearance?: boolean}).orbitProgradeStoryClearance===true;
     const reserveOpticalInk=entityMark>1||storyOrbitClearance;
@@ -229,7 +232,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
         }
       }
       ctx.fillStyle=paper?'#b45309':'#fbbf24';ctx.beginPath();ctx.arc(c.x,c.y,Math.max(4*entityMark,m.len(.07)),0,Math.PI*2);ctx.fill();
-      labels.push({id:'central',x:c.x,y:c.y+17*entityMark,text:'中心体（符号）',color:muted,font:`${Math.round(12*entityMark)}px ui-sans-serif, system-ui`});
+      labels.push({id:'central',x:c.x,y:c.y+17*entityMark,text:'中心体（符号）',color:muted,font:`${Math.round(12*Math.max(entityMark,textScale))}px ui-sans-serif, system-ui`});
     }
     // Every stored point is real, and the moving frame uses the planet
     // position of that point's own instant. Append the actual current endpoint.
@@ -275,14 +278,14 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const arrowLength=Math.hypot(tip.x-craft.x,tip.y-craft.y);
     if(arrowLength>Math.max(5,size*.39)*1.8){
       drawGlowVectorArrow(ctx,craft.x,craft.y,tip.x,tip.y,velocityHue,Math.max(1.8,weight*.8),Math.min(size*.8,arrowLength*.27));
-      labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font:entityFont});
+      labels.push({id:'velocity',x:tip.x,y:tip.y-Math.max(clearance,entitySize*1.4),text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),color:velocityHue,font:entityFont});
       if(reserveOpticalInk)reserveSegment(craft,tip,Math.max(6,weight*1.35));
     }
     if(reserveOpticalInk||direct){
       obstacles.push({x:body.x,y:body.y,width:2*(bodyRadius+5),height:2*(bodyRadius+5)});
       obstacles.push({x:craft.x,y:craft.y,width:2*(probeRadius+5),height:2*(probeRadius+5)});
     }
-    const entityClearance=entityMark>1?Math.max(clearance,entitySize*1.4):clearance;
+    const entityClearance=entityMark>1||textScale>1?Math.max(clearance,entitySize*1.4):clearance;
     const central=m.toScreen(0,0),dx=body.x-central.x,dy=body.y-central.y;
     const orbitRadius=Math.hypot(dx,dy);
     const bodyCaption=closePair?{x:body.x-48*entityMark,y:body.y-25*entityMark}:storyOrbitClearance&&orbitRadius>0?
@@ -299,9 +302,14 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     const mid=safe?(safe.left+safe.right)/2:viewport.width*.5;
     const top=Math.max(12,safe?.top??12);
     const width=Math.max(120,(safe?safe.right-safe.left:viewport.width)-24);
-    ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+size,width);
-    ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+size*2.3,width);
-    const measured=labels.map(label=>({...label,height:Math.max(22,Math.ceil((label.font===entityFont&&entityMark>1?entitySize:size)*1.25))}));
+    ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+readoutSize,width);
+    ctx.fillStyle=muted;ctx.font=font;ctx.fillText('t* = '+state.t.toFixed(3)+' | '+line,mid,top+readoutSize*2.3,width);
+    const measured=labels.map(label=>{
+      if(textScale<=1)return {...label,height:Math.max(22,Math.ceil((label.font===entityFont&&entityMark>1?entitySize:size)*1.25))};
+      ctx.font=label.font??entityFont;ctx.textBaseline='middle';
+      const ink=ctx.measureText(label.text);
+      return {...label,height:Math.max(22,2*Math.max(ink.actualBoundingBoxAscent,ink.actualBoundingBoxDescent)+6*textScale)};
+    });
     if(closePair){
       // Resolve the final caption boxes first. Leaders connect the resolved
       // labels to the actual object centers, not to offset/fictitious orbits.
