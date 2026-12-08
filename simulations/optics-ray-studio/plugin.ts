@@ -613,7 +613,8 @@ export const opticsRayStudioPlugin = Object.assign(defineSimulationPlugin<Optics
       return (b.minY+b.maxY)*.5*base*scale/height;
     }
   },
-  getControlHandles: opticalControlHandles,
+  // These handles edit authored apparatus/input geometry, not a live observation.
+  getControlHandles: (state,params) => state.t===0?opticalControlHandles(state,params):[],
   getDirectScalarGroups: p => {
     if (p.sceneMode === 'thin-lens-imaging') return [];
     if (p.sceneMode === 'double-slit') return [{ id:'slits', label:'双缝参数', keys:['wavelengthNm','slitSeparationMm','screenDistanceM'],

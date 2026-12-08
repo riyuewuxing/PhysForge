@@ -4873,7 +4873,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               const v2 = plugin as SimulationPluginV2<ParamRecord, unknown>;
               const state = readDisplayedFrame(plugin.meta.id)?.state ?? null;
               const { effectiveVp } = computeEffectiveViewport(viewportRef.current, state);
-              if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0 && (!capacitorStage||latestRef.current.scrubTime===null)) {
+              if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0 && (!capacitorStage||latestRef.current.scrubTime===null) && (plugin.meta.id!=='builder-optics-ray'||(!latestRef.current.isPlaying&&latestRef.current.scrubTime===null))) {
                 const h=pickControlHandle(v2.getControlHandles(state, latestRef.current.params, effectiveVp),effectiveVp,{x:sx,y:sy},readDisplayedLayers(),
                   handle=>Math.max(e.pointerType==='touch'&&handle.requiredLayer?22:0,14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id)));
                 if(h){
@@ -4955,6 +4955,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               if (mode.kind === 'handle') {
                 const frame = readDisplayedFrame(plugin.meta.id);
                 if (mode.pointerId!==e.pointerId || !frame || latestRef.current.poeMasked || (mode.handle.requiredLayer&&!readDisplayedLayers().has(mode.handle.requiredLayer))) return;
+                if(plugin.meta.id==='builder-optics-ray'&&(latestRef.current.isPlaying||latestRef.current.scrubTime!==null||frame.t!==0))return;
                 if(mode.frozen&&(latestRef.current.isPlaying||latestRef.current.scrubTime!==null||frame.t!==0||mode.frozen.width!==viewportRef.current.width||mode.frozen.height!==viewportRef.current.height))return;
                 const { effectiveVp } = computeEffectiveViewport(viewportRef.current, frame.state);
                 const world = screenToWorld(sx, sy, mode.frozen??effectiveVp);
