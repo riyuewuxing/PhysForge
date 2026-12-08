@@ -193,6 +193,12 @@ async function editFieldRate(run, initial) {
   await input.fill(String(invalid));
   assert.equal(await input.evaluate(el => el.validity.valid), false,
     run.variant + ': field rate rejects a native value above the authored schema maximum');
+  const afterInvalid = await readFrame(run.page, run.canvasId);
+  assert.equal(afterInvalid.t, 0, run.variant + ': invalid native input cannot advance the model');
+  assertNear(afterInvalid.bDotRate, initial.bDotRate,
+    run.variant + ': out-of-range field rate leaves the rendered model unchanged');
+  assert.equal(afterInvalid.particleChargeRatio, 0,
+    run.variant + ': rejected input preserves the neutral state');
   await input.fill(String(grid.candidates[0]));
   assert.equal(await input.evaluate(el => el.validity.valid), true,
     run.variant + ': new field rate is valid on the native HTML schema grid');
