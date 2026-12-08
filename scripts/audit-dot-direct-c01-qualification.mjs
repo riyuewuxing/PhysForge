@@ -507,12 +507,18 @@ async function testGeometryAndScalar(setup) {
     await waitFrame(setup.page, f => Math.abs(f.rolling.m - 2.5) < 1e-8, 'redo restores exact mass');
     await setup.page.getByTestId('btn-tools-menu').click();
   } else {
-    report.holds.push({
-      item: 'standalone undo/redo affordance',
-      reason: 'R41 standalone camera receipt does not establish an exposed undo/redo command; this mode will not be treated as parity unless the actual exported page exposes and passes it.'
-    });
+    const undo = setup.page.getByTestId('sf-rolling-undo');
+    const redo = setup.page.getByTestId('sf-rolling-redo');
+    assert.equal(await undo.isDisabled(), false, 'direct standalone scalar commit must be undoable');
+    await undo.tap();
+    await waitParameter(setup.page, 'massKg', 2);
+    await waitFrame(setup.page, f => Math.abs(f.rolling.m - 2) < 1e-8 && f.rolling.t === 0, 'native undo restores exact initial mass');
+    assert.equal(await redo.isDisabled(), false, 'standalone undo must enable redo');
+    await redo.tap();
+    await waitParameter(setup.page, 'massKg', 2.5);
+    await waitFrame(setup.page, f => Math.abs(f.rolling.m - 2.5) < 1e-8 && f.rolling.t === 0, 'native redo restores exact initial mass');
   }
-  const snapshot = { geometry, scalar: { shape: ['thin-ring', 'solid-cylinder'], massOffGrid: invalid, massUndoRedo: offline ? 'HOLD_UNSUPPORTED' : 'tested' } };
+  const snapshot = { geometry, scalar: { shape: ['thin-ring', 'solid-cylinder'], massOffGrid: invalid, massUndoRedo: 'tested' } };
   if (await setup.page.getByTestId('preset-select').count()) {
     await setup.page.getByTestId('preset-select').selectOption(preset);
   } else {

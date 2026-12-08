@@ -346,7 +346,29 @@ export const SingleFileApp: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const directScalarRoot = useRef<HTMLDivElement | null>(null);
   const directScalarSurface = useRef<DirectScalarSurface | null>(null);
-  const directDragRef=useRef<{pointerId:number;handle:ControlHandle}|null>(null);
+  const directDragRef=useRef<{pointerId:number;handle:ControlHandle;historyCaptured?:boolean}|null>(null);
+  type RollingEdit={params:ParamRecord;presetId:string|null};
+  const rollingHistory=useRef<{undo:RollingEdit[];redo:RollingEdit[]}>({undo:[],redo:[]});
+  const rememberRollingEdit=(before:ParamRecord)=>{
+    if(!rollingSlice)return;
+    const history=rollingHistory.current;
+    history.undo.push({params:before,presetId:activePresetId});
+    if(history.undo.length>50)history.undo.shift();
+    history.redo.length=0;
+  };
+  const clearRollingHistory=()=>{
+    if(rollingSlice)rollingHistory.current={undo:[],redo:[]};
+  };
+  const replayRollingEdit=(direction:'undo'|'redo')=>{
+    if(!rollingSlice||latestRef.current.isPlaying||poeMasked||scrubTime!==null||
+      simulationTimeRef.current!==0||directDragRef.current)return;
+    const history=rollingHistory.current,next=history[direction].pop();
+    if(!next)return;
+    history[direction==='undo'?'redo':'undo'].push({params:latestRef.current.params,presetId:activePresetId});
+    setActivePresetId(next.presetId);
+    setParams(next.params);
+    setResetNonce(v=>v+1);
+  };
   const directHoverRef=useRef<string|null>(null);
   const rollingManualView=useRef(false);
   const rollingPointers=useRef(new Map<number,{x:number;y:number}>());
@@ -1260,6 +1282,7 @@ export const SingleFileApp: React.FC = () => {
                   const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,vp));
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,...patch});
                   if(!Object.keys(patch).some(k=>next[k]!==cur.params[k]))return;
+                  if(rollingSlice&&!drag.historyCaptured){rememberRollingEdit(cur.params);drag.historyCaptured=true;}
                   setActivePresetId(null);setScrubTime(null);setParams(next);
                   if(!isDirectObservationPatch(capacitorSlice,cur.params,next)){setIsPlaying(false);setResetNonce(n=>n+1);}
                   return;
@@ -1287,6 +1310,7 @@ export const SingleFileApp: React.FC = () => {
                   if(cur.isPlaying||cur.scrubTime!==null||last?.t!==0)return;
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,[key]:value});
                   if(next[key]===cur.params[key])return;
+                  rememberRollingEdit(cur.params);
                   setActivePresetId(null);setParams(next);setResetNonce(n=>n+1);
                 }}/>
             )}
@@ -1377,6 +1401,7 @@ export const SingleFileApp: React.FC = () => {
                 aria-pressed={preset.id === activePresetId}
                 type="button"
                 onClick={() => {
+                  clearRollingHistory();
                   setActivePresetId(preset.id);
                   setParams(resolvePluginParams(targetPlugin.paramSchema, preset.params));
                   if (preset.visibleLayers?.length) setActiveLayers([...preset.visibleLayers]);
@@ -1489,6 +1514,13 @@ export const SingleFileApp: React.FC = () => {
           ))}
 
 
+          {rollingSlice&&<div className="flex flex-wrap gap-2">
+            {(['undo','redo'] as const).map(direction=><button key={direction} type="button"
+              data-testid={'sf-rolling-'+direction}
+              className="pf-touch-target rounded border px-2 text-xs disabled:opacity-40"
+              disabled={rollingHistory.current[direction].length===0||isPlaying||poeMasked||scrubTime!==null||summary.t!==0}
+              onClick={()=>replayRollingEdit(direction)}>{direction==='undo'?'撤销物体编辑':'重做物体编辑'}</button>)}
+          </div>}
           {rollingSlice&&<label className="pf-touch-target flex items-center gap-2 text-xs">
             <input type="checkbox" data-testid="sf-layer-main" checked={activeLayers.includes('main')}
               onChange={event=>{
@@ -1523,6 +1555,7 @@ export const SingleFileApp: React.FC = () => {
                         ...params,
                         [field.key]: Number(e.target.value)
                       });
+                      clearRollingHistory();
                       setActivePresetId(null);
                       setParams(next);
                       if(isDirectObservationPatch(capacitorSlice,params,next)){setScrubTime(null);return;}
@@ -1542,6 +1575,7 @@ export const SingleFileApp: React.FC = () => {
                     type="checkbox"
                     checked={typeof val === 'boolean' ? val : field.defaultValue}
                     onChange={(e) => {
+                      clearRollingHistory();
                       setParams(
                         resolvePluginParams(targetPlugin.paramSchema, {
                           ...params,
@@ -1565,6 +1599,8 @@ export const SingleFileApp: React.FC = () => {
                   value={typeof val === 'string' ? val : field.defaultValue}
                   onChange={(e) => {
                     const next=resolvePluginParams(targetPlugin.paramSchema,{...params,[field.key]:e.target.value});
+                    clearRollingHistory();
+                    if(rollingSlice)setActivePresetId(null);
                     setParams(next);
                     if(isDirectObservationPatch(capacitorSlice,params,next)){setActivePresetId(null);setScrubTime(null);return;}
                     if(legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
