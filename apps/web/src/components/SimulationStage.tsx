@@ -3865,7 +3865,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     notify({
       t: activeSnap.t,
-      observables: activeSnap.observables ?? p.engine.computeObservables(activeSnap.state, pm),
+      observables: p.meta.id==='em-capacitor-millikan'&&latestRef.current.scrubTime===null
+        ? p.engine.computeObservables(activeSnap.state, pm) : activeSnap.observables ?? p.engine.computeObservables(activeSnap.state, pm),
       events: eventsRef.current,
       invariants,
       formulaItems,
@@ -3905,6 +3906,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     storyRunnerRef.current?.cancelTween();
     resetEngine();
   }, [plugin.meta.id, resetNonce]);
+  useLayoutEffect(()=>{
+    const cur=latestRef.current;
+    if(cur.plugin.meta.id!=='em-capacitor-millikan'||cur.scrubTime!==null||simStateResetNonceRef.current!==cur.resetNonce)return;
+    // Re-label the current probe reading without rewriting recorded historical samples or resetting the droplet.
+    renderFrameToCanvas();emitTelemetrySummary(true);
+  },[plugin.meta.id,params.probeFracP,params.groundMode]);
   useEffect(()=>()=>{if(simStateRef.current!==null)disposeStateRef.current?.(simStateRef.current);},[]);
 
   const flushStoryParams = (modelId: string, nowMs: number, force = false) => {
@@ -4846,7 +4853,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               const v2 = plugin as SimulationPluginV2<ParamRecord, unknown>;
               const state = readDisplayedFrame(plugin.meta.id)?.state ?? null;
               const { effectiveVp } = computeEffectiveViewport(viewportRef.current, state);
-              if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0) {
+              if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0 && (!capacitorStage||latestRef.current.scrubTime===null)) {
                 const h=pickControlHandle(v2.getControlHandles(state, latestRef.current.params, effectiveVp),effectiveVp,{x:sx,y:sy},readDisplayedLayers(),
                   handle=>Math.max(e.pointerType==='touch'&&handle.requiredLayer?22:0,14*classroomHandleMark(plugin.meta.id,effectiveVp,handle.id)));
                 if(h){

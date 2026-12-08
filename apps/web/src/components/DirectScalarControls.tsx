@@ -13,7 +13,7 @@ export type DirectScalarSurface = {
 
 export function positionDirectScalarControls(root: HTMLDivElement | null, surface: DirectScalarSurface | null) {
   if (!root) return;
-  const groups = surface?.editable ? surface.source.getDirectScalarGroups?.(surface.params) ?? [] : [];
+  const groups = surface?.editable ? surface.source.getDirectScalarGroups?.(surface.params,surface.viewport) ?? [] : [];
   for (const child of root.children) {
     if (!(child instanceof HTMLElement)) continue;
     const group = groups.find(item => item.id === child.dataset.scalarGroup);
@@ -90,7 +90,7 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
           onSubmit={e=>{
             e.preventDefault();
             const surface=surfaceRef.current;
-            const active=surface?.source===source&&surface.source.getDirectScalarGroups?.(surface.params).some(g=>g.id===group.id&&g.keys.includes(field.key));
+            const active=surface?.source===source&&surface.source.getDirectScalarGroups?.(surface.params,surface.viewport).some(g=>g.id===group.id&&g.keys.includes(field.key));
             if(!surface?.editable||!active||!surface.layers.has(group.requiredLayer)){setExpanded(null);return;}
             const input=e.currentTarget.elements.namedItem(field.key);
             let value:number | boolean | string;

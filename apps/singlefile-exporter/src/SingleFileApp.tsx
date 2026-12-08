@@ -1,3 +1,4 @@
+import { isDirectObservationPatch } from '../../web/src/stage/directObservation.js';
 import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from '../../web/src/components/DirectScalarControls.js';
 import { m07TensionEnergyScopeStyle } from '../../../simulations/mech-conical-turntable/scopeStyle.js';
 import { classroomCompressionStep } from '../../../simulations/mech-spring-separation/classroomCompression.js';
@@ -168,7 +169,7 @@ const lcSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'
 const magneticSlice=targetPlugin.paramSchema.some(f=>f.key==='geometryType'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-helix'));
 const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='doppler'));
 const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
-const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice;
+const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice;
 const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
 const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
 const rollingSlice=targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
@@ -466,7 +467,7 @@ export const SingleFileApp: React.FC = () => {
       const next=model.fitRelativityViewport(p,v,{left:26,right:v.width-26,top:28,bottom:v.height-28});
       if(next)viewportRef.current=next;
     }
-    if(capacitorSlice&&drawState!==null){
+    if(capacitorSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as CapacitorSlicePlugin,v=viewportRef.current,p=pm as CapacitorMillikanParams;
       const key=JSON.stringify([p,v.width,v.height,v.scale,v.offsetX,v.offsetY]);
       if(capacitorFitKey.current!==key){
@@ -655,7 +656,7 @@ export const SingleFileApp: React.FC = () => {
         const model=targetPlugin as unknown as CapacitorSlicePlugin;
         ctx.save();const layout=model.capacitorLayout(drawState as CapacitorMillikanState,pm as CapacitorMillikanParams,vp,layerSet,(text,font)=>{ctx.font=font;return ctx.measureText(text).width;});ctx.restore();
         canvas.dataset.capacitorView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,boxes:layout.boxes,safe:{left:26,right:vp.width-26,top:28,bottom:vp.height-28}});
-        canvas.dataset.capacitorRendered=JSON.stringify({t:frame.t,switchMode:pm.switchMode,groundMode:pm.groundMode,sourceVoltageU0:pm.sourceVoltageU0,distanceMm:pm.distanceMm,areaRatioS:pm.areaRatioS,dielectricEr:pm.dielectricEr,oilDropEnabled:pm.oilDropEnabled,dropChargeSteps:pm.dropChargeSteps,...frame.observables});}
+        canvas.dataset.capacitorRendered=JSON.stringify({t:frame.t,switchMode:pm.switchMode,groundMode:pm.groundMode,sourceVoltageU0:pm.sourceVoltageU0,distanceMm:pm.distanceMm,areaRatioS:pm.areaRatioS,dielectricEr:pm.dielectricEr,oilDropEnabled:pm.oilDropEnabled,dropChargeSteps:pm.dropChargeSteps,...(scrub===null?targetPlugin.engine.computeObservables(drawState,pm):frame.observables)});}
       if(electroSlice&&frame){canvas.dataset.electroView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});canvas.dataset.electroRendered=JSON.stringify({t:frame.t,mode:pm.mode,q1MicroC:pm.q1MicroC,q2MicroC:pm.q2MicroC,phiA:pm.phiA,phiB:pm.phiB,phiC:pm.phiC,testChargeRatio:pm.testChargeRatio,uAccelV:pm.uAccelV,uDeflectV:pm.uDeflectV,...frame.observables});}
       if(shmSlice&&frame)canvas.dataset.shmRendered=JSON.stringify({t:frame.t,mode:pm.mode,lengthL:pm.lengthL,initialAngleDeg:pm.initialAngleDeg,gravityG:pm.gravityG,massM:pm.massM,dampingGamma:pm.dampingGamma,driveAccelAmp:pm.driveAccelAmp,driveOmega:pm.driveOmega,...frame.observables});
       if(collisionSlice&&frame){canvas.dataset.collisionRendered=JSON.stringify({t:frame.t,mode:pm.mode,impactParamB:pm.impactParamB,blockLength:pm.blockLength,v10:pm.v10,dragForceF:pm.dragForceF,...frame.observables});canvas.dataset.collisionViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});}
@@ -735,7 +736,7 @@ export const SingleFileApp: React.FC = () => {
     if (!snap || initialStateRef.current === null) return;
     setSummary({
       t: snap.t,
-      observables: snap.observables,
+      observables: capacitorSlice&&latestRef.current.scrubTime===null ? targetPlugin.engine.computeObservables(snap.state,latestRef.current.params) : snap.observables,
       events: eventsRef.current,
       invariants: targetPlugin.engine.checkInvariants
         ? targetPlugin.engine.checkInvariants(snap.state, initialStateRef.current, latestRef.current.params)
@@ -766,6 +767,9 @@ export const SingleFileApp: React.FC = () => {
     syncPlot();
     emitSummary(true);
   }, [resetNonce]);
+  useLayoutEffect(()=>{
+    if(capacitorSlice&&latestRef.current.scrubTime===null){drawCanvas();emitSummary(true);}
+  },[params.probeFracP,params.groundMode]);
   useEffect(()=>()=>{if(simStateRef.current!==null)targetPlugin.engine.disposeState?.(simStateRef.current);},[]);
 
   // Preserve the exact final integration sample on pause. A frame may have
@@ -1128,7 +1132,7 @@ export const SingleFileApp: React.FC = () => {
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice?'touch-none':''}`}
               onPointerDown={e=>{
-                if(!directCanvasSlice||e.button!==0||latestRef.current.poeMasked||directDragRef.current)return;
+                if(!directCanvasSlice||e.button!==0||latestRef.current.poeMasked||directDragRef.current||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current;
                 const cur=latestRef.current,frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
                 const state=frame?.state??simStateRef.current;if(state===null)return;
@@ -1149,7 +1153,9 @@ export const SingleFileApp: React.FC = () => {
                   const patch=drag.handle.onDrag(screenToWorld(pos.x,pos.y,vp));
                   const next=resolvePluginParams(targetPlugin.paramSchema,{...cur.params,...patch});
                   if(!Object.keys(patch).some(k=>next[k]!==cur.params[k]))return;
-                  setActivePresetId(null);setIsPlaying(false);setScrubTime(null);setParams(next);setResetNonce(n=>n+1);return;
+                  setActivePresetId(null);setScrubTime(null);setParams(next);
+                  if(!isDirectObservationPatch(targetPlugin.meta.id,cur.params,next)){setIsPlaying(false);setResetNonce(n=>n+1);}
+                  return;
                 }
                 if(e.pointerType==='touch')return;
                 const frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
@@ -1410,6 +1416,7 @@ export const SingleFileApp: React.FC = () => {
                       });
                       setActivePresetId(null);
                       setParams(next);
+                      if(isDirectObservationPatch(targetPlugin.meta.id,params,next)){setScrubTime(null);return;}
                     if(legacyScope||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&next.mode==='regen-brake')){setIsPlaying(false);setScrubTime(null);}
                       setResetNonce((n) => n + 1);
                     }}
@@ -1448,12 +1455,9 @@ export const SingleFileApp: React.FC = () => {
                   data-testid={legacyScope||relativitySlice||advancedSlice||rollingSlice||electricalErrorSlice||mechanicsErrorSlice||atomicSlice||nuclearSlice||regenSlice||orbitCompareSlice?'sf-param-'+field.key:undefined}
                   value={typeof val === 'string' ? val : field.defaultValue}
                   onChange={(e) => {
-                    setParams(
-                      resolvePluginParams(targetPlugin.paramSchema, {
-                        ...params,
-                        [field.key]: e.target.value
-                      })
-                    );
+                    const next=resolvePluginParams(targetPlugin.paramSchema,{...params,[field.key]:e.target.value});
+                    setParams(next);
+                    if(isDirectObservationPatch(targetPlugin.meta.id,params,next)){setActivePresetId(null);setScrubTime(null);return;}
                     if(legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
                     setResetNonce((n) => n + 1);
                   }}

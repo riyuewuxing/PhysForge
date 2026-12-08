@@ -1,3 +1,4 @@
+import { isDirectObservationPatch } from '../stage/directObservation.js';
 import { create } from 'zustand';
 import type { LessonDocumentV1 } from '@physforge/workspace-vault';
 import {
@@ -460,6 +461,12 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     const resolved = resolvePluginParams(plugin.paramSchema, merged);
     const changed = plugin.paramSchema.filter(field => resolved[field.key] !== cur.params[field.key]);
     if (!changed.length) return;
+    if (!cur.lessonPresentation && liveFormulaGesture===null && isDirectObservationPatch(plugin.meta.id,cur.params,resolved)) {
+      paramCommandStack.push({modelId:plugin.meta.id,label,beforeParams:cur.params,afterParams:resolved});
+      set({activePresetId:null,params:resolved,scrubTime:null,
+        canUndo:paramCommandStack.canUndo(plugin.meta.id),canRedo:paramCommandStack.canRedo(plugin.meta.id)});
+      return;
+    }
     const interruptedGesture = liveFormulaGesture !== null;
     if (liveFormulaGesture) get().endLiveFormula(liveFormulaGesture.modelId, liveFormulaGesture.key, liveFormulaGesture.epoch);
     const contextChanged = interruptedGesture || changed.some(field => field.kind !== 'number');
@@ -491,6 +498,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     if (liveFormulaGesture) get().endLiveFormula(liveFormulaGesture.modelId, liveFormulaGesture.key, liveFormulaGesture.epoch);
     const entry = paramCommandStack.undo(cur.selectedPluginId);
     if (!entry) return;
+    if (isDirectObservationPatch(cur.loadedPlugin.meta.id,cur.params,entry.beforeParams)) {
+      set({activePresetId:null,params:entry.beforeParams,scrubTime:null,
+        canUndo:paramCommandStack.canUndo(cur.selectedPluginId),canRedo:paramCommandStack.canRedo(cur.selectedPluginId)});
+      return;
+    }
     set((s) => ({
       activePresetId: null,
       params: entry.beforeParams,
@@ -511,6 +523,11 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     if (liveFormulaGesture) get().endLiveFormula(liveFormulaGesture.modelId, liveFormulaGesture.key, liveFormulaGesture.epoch);
     const entry = paramCommandStack.redo(cur.selectedPluginId);
     if (!entry) return;
+    if (isDirectObservationPatch(cur.loadedPlugin.meta.id,cur.params,entry.afterParams)) {
+      set({activePresetId:null,params:entry.afterParams,scrubTime:null,
+        canUndo:paramCommandStack.canUndo(cur.selectedPluginId),canRedo:paramCommandStack.canRedo(cur.selectedPluginId)});
+      return;
+    }
     set((s) => ({
       activePresetId: null,
       params: entry.afterParams,
