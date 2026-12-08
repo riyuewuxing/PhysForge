@@ -223,8 +223,9 @@ async function runHost(browser,site,offline,file){
     await page.getByTestId('direct-scalar-rod2-inputs').click();
     const resetMass=page.getByTestId('direct-scalar-value-mass2');
     await resetMass.waitFor({state:'visible'});
-    assert.equal(Number(await resetMass.inputValue()),2,'time reset preserves the edited classroom rod mass');
-    row.reset={t:reset.t,x1:reset.x1,x2:reset.x2,v1:reset.v1,v2:reset.v2,current:reset.current,mass2EditorReadback:1};
+    const mass2EditorReadback=Number(await resetMass.inputValue());
+    assert.equal(mass2EditorReadback,2,'time reset preserves the edited classroom rod mass');
+    row.reset={t:reset.t,x1:reset.x1,x2:reset.x2,v1:reset.v1,v2:reset.v2,current:reset.current,mass2EditorReadback};
     await resetMass.press('Escape');
     await capture(page,row,'reset-time-with-edited-mass');
     assert.deepEqual(row.errors,[],host+' no browser or console errors');
