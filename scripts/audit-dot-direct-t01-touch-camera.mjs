@@ -159,8 +159,8 @@ async function waitCapture(page,ids,timeout=2000){
     return ids.every(id=>!!c?.hasPointerCapture?.(id)&&e.some(q=>q.type==='gotpointercapture'&&q.trusted&&q.pointerType==='touch'&&q.targetCanvas&&q.pointerId===id&&q.captured));
   },{id:CANVAS_ID,ids},{timeout});
 }
-async function nativePinch(context,page,rect,v,directHandles){
-  const pair=await freePinchPair(page,v,rect,directHandles),touchEnv=await page.evaluate(()=>({
+async function nativePinch(context,page,pair){
+  const touchEnv=await page.evaluate(()=>({
     maxTouchPoints:navigator.maxTouchPoints,hasTouchEvent:'ontouchstart'in window,
     pointerCoarse:matchMedia('(pointer: coarse)').matches
   }));
@@ -317,9 +317,7 @@ async function getLayerCheckbox(page){
   must(await box.count()===1,'Web apparatus layer checkbox missing');
   return box;
 }
-async function runWeb(){
-  const webOrigin=args['web-origin']?args['web-origin'].replace(/\/$/,''):null;
-  site=webOrigin?null:await startDistServer();const origin=webOrigin||site.origin;
+async function runWeb(origin){
   report.input.webOrigin=origin;report.input.runnerHead=gitHead();
   const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',hasTouch:true,offline:false,serviceWorkers:'block'});
   const page=await context.newPage();page.setDefaultTimeout(15000);
@@ -356,10 +354,8 @@ async function runWeb(){
     report.web.identity={modelId:MODEL,preset:PRESET,canvas:canvasInfo,viewport:v0,layerIds:d0.layers,visibleHandle:d0.handles[0]};
     report.web.baselinePhysical=physical(initial);await screenshot(page,c,'web-stock-before');
     const pair=await freePinchPair(page,v0,box0,d0.handles);
-    report.web.camera={status:'RUNNING',touchEnvironment:await page.evaluate(()=>({maxTouchPoints:navigator.maxTouchPoints,
-      hasTouchEvent:'ontouchstart'in window,pointerCoarse:matchMedia('(pointer: coarse)').matches})),
-      candidatePair:{a:pair.a,b:pair.b,hits:pair.hits,rejectedCandidates:pair.rejectedCandidates}};
-    const cameraResult=await nativePinch(context,page,box0,v0,d0.handles);
+    report.web.camera={status:'RUNNING',candidatePair:{a:pair.a,b:pair.b,hits:pair.hits,rejectedCandidates:pair.rejectedCandidates}};
+    const cameraResult=await nativePinch(context,page,pair);
     report.web.camera=cameraResult;
     await screenshot(page,c,'web-after-native-camera-pinch');
     let s=await thermo(page),d=await targets(page),v=await view(page);
@@ -394,7 +390,7 @@ async function runWeb(){
     const hidden=await targets(page),hiddenHash=await canvasBackingHash(c);
     must(!hidden.layers.includes('apparatus')&&!hidden.handles.some(h=>h.id==='pin-volume'),
       'Hidden apparatus must remove its actual pin handle from direct targets',hidden);
-    const hiddenRect=await c.boundingBox(),hiddenPoint=visiblePoint;
+    const hiddenPoint=visiblePoint;
     await screenshot(page,c,'web-apparatus-hidden');
     const hiddenTouch=await nativeHiddenTap(context,page,hiddenPoint);
     await page.waitForTimeout(120);
@@ -424,11 +420,11 @@ async function runWeb(){
   }finally{await context.close();}
 }
 async function main(){
-  const origin=args['web-origin']?args['web-origin'].replace(/\/$/,''):null;
-  site=origin?null:await startDistServer();const webOrigin=origin||site.origin;
+  const requested=args['web-origin']?args['web-origin'].replace(/\/$/,''):null;
+  site=requested?null:await startDistServer();const webOrigin=requested||site.origin;
   report.input.webOrigin=webOrigin;report.input.runnerHead=gitHead();
   browser=await launchBrowser();
-  await runWeb();
+  await runWeb(webOrigin);
 }
 try{await main();}
 catch(error){failed.push('runner: '+String(error?.stack||error));report.runnerFailure=String(error?.stack||error);}
