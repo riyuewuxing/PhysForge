@@ -184,7 +184,7 @@ async function installTrace(page){
  });
 }
 async function safeBackgroundPoint(page,view){
- const canvas=page.getByTestId('simulation-canvas'),b=await canvas.boundingBox();
+ const canvas=page.getByTestId('simulation-canvas'),b=await canvas.evaluate(el=>el.getBoundingClientRect().toJSON());
  must(b&&b.width>260&&b.height>240,'actual visible E02 canvas has enough area for safe camera interaction');
  const candidates=[
   [.035,.035],[.965,.035],[.035,.965],[.965,.965],
