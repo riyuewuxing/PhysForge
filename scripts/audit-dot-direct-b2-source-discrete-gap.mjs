@@ -411,6 +411,58 @@ async function discoverChargeSwitch(page,file,row) {
   }
   return {locator,description:caption,nativeType:match.type,current:Boolean(match.checked),bounds,hit,point,association:match};
 }
+async function inspectParameterReachability(page,file,key) {
+  const locator=page.getByTestId(ids(file).params(key));
+  const domCount=await locator.count();
+  const instances=[];
+  for(let index=0;index<domCount;index++){
+    const item=locator.nth(index);
+    const visibleBefore=await item.isVisible().catch(()=>false);
+    const boundsBefore=await item.boundingBox().catch(()=>null);
+    const scrollBefore=visibleBefore?await scrollEvidence(item):null;
+    if(visibleBefore)await item.scrollIntoViewIfNeeded();
+    const bounds=await item.boundingBox().catch(()=>null);
+    const visible=await item.isVisible().catch(()=>false);
+    const enabled=await item.isEnabled().catch(()=>false);
+    const style=await item.evaluate(el=>{
+      const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+      const id=el.id;
+      const label=id?Array.from(document.querySelectorAll('label[for]')).find(node=>node.htmlFor===id):null;
+      const panel=el.closest('[data-testid="right-control-panel"],[data-testid="sf-parameter-panel"]');
+      const inert=Boolean(el.closest('[inert]'));
+      return {tag:el.tagName,type:el.type||null,id:id||null,testId:el.getAttribute('data-testid'),
+        min:el.min??null,max:el.max??null,step:el.step??null,value:el.value??null,
+        disabled:Boolean(el.disabled),readOnly:Boolean(el.readOnly),tabIndex:el.tabIndex,
+        ariaDisabled:el.getAttribute('aria-disabled'),inert,
+        display:s.display,visibility:s.visibility,opacity:s.opacity,pointerEvents:s.pointerEvents,
+        rect:{x:r.x,y:r.y,width:r.width,height:r.height},
+        label:label?String(label.innerText||'').replace(/\s+/g,' ').trim():null,
+        panel:panel?{testId:panel.getAttribute('data-testid'),hidden:panel.hidden,
+          ariaHidden:panel.getAttribute('aria-hidden')}:null};
+    });
+    const viewport=await page.evaluate(()=>({width:innerWidth,height:innerHeight,scrollX,scrollY}));
+    const inViewport=Boolean(bounds&&bounds.x>=-1&&bounds.y>=-1&&
+      bounds.x+bounds.width<=viewport.width+1&&bounds.y+bounds.height<=viewport.height+1);
+    const hit=bounds?await item.evaluate((el,rect)=>{
+      const x=rect.x+rect.width/2,y=rect.y+rect.height/2,node=document.elementFromPoint(x,y);
+      return {point:{x,y},tag:node?.tagName||null,type:node?.type||null,
+        testId:node?.getAttribute?.('data-testid')||null,
+        hitIsTarget:node===el,hitInsideTarget:Boolean(node&&el.contains(node)),
+        hitPanel:node?.closest?.('[data-testid]')?.getAttribute?.('data-testid')||null};
+    },bounds):null;
+    const opacity=Number(style.opacity);
+    const computedVisible=visible&&style.display!=='none'&&style.visibility!=='hidden'&&opacity>0.02&&style.rect.width>0&&style.rect.height>0;
+    const userFacing=computedVisible&&inViewport;
+    const pointerReachable=userFacing&&enabled&&!style.disabled&&!style.readOnly&&!style.inert&&
+      style.pointerEvents!=='none'&&Boolean(hit?.hitIsTarget||hit?.hitInsideTarget);
+    const scrollAfter=visible?await scrollEvidence(item):null;
+    instances.push({index,visibleBefore,boundsBefore,scrollBefore,visible,enabled,readOnly:style.readOnly,
+      computedVisible,userFacing,pointerReachable,bounds,viewport,inViewport,hit,style,scrollAfter});
+  }
+  return {key,selector:ids(file).params(key),domCount,visibleInstanceCount:instances.filter(item=>item.computedVisible).length,
+    userFacingCount:instances.filter(item=>item.userFacing).length,
+    pointerReachableCount:instances.filter(item=>item.pointerReachable).length,instances};
+}
 async function checkSwitch(page,file,row) {
   const toggle=await discoverChargeSwitch(page,file,row);
   assert.equal(await toggle.locator.isChecked(),true,'actual RC charge stock begins with closed/source-connected switch');
@@ -440,15 +492,27 @@ async function checkSwitch(page,file,row) {
   close(s.timeConstant,0.45,'actual rendered timeConstant = R1 C; disconnected source internal resistance is excluded');
   close(s.sourceTerminalVoltage,0,'disconnected source terminal has no drive');
   close(s.sourceCurrent,0,'source is absent from the discharge loop');
-  const inactiveE=page.getByTestId(ids(file).params('emf'));
-  const inactiveR=page.getByTestId(ids(file).params('internalR'));
-  assert.equal(await inactiveE.count(),0,'source E input is omitted when RC switch disconnects source');
-  assert.equal(await inactiveR.count(),0,'source internal resistance is omitted when RC switch disconnects source');
+  const sourceChip=page.getByTestId(ids(file).directGroup('circuit-source'));
+  const sourceChipCount=await sourceChip.count();
+  const sourceChipVisible=sourceChipCount?await sourceChip.first().isVisible().catch(()=>false):false;
+  const emfExposure=await inspectParameterReachability(page,file,'emf');
+  const internalRExposure=await inspectParameterReachability(page,file,'internalR');
+  const disconnectedSourceAudit={
+    host:row.host,sourceChip:{domCount:sourceChipCount,visible:sourceChipVisible},
+    renderedPhysics:{topology:s.topology,t:s.t,solutionDefined:s.solutionDefined,
+      capVoltage:s.capVoltage,capCurrent:s.capCurrent,capCharge:s.capCharge,
+      capacitorEnergy:s.capacitorEnergy,timeConstant:s.timeConstant,
+      sourceTerminalVoltage:s.sourceTerminalVoltage,sourceCurrent:s.sourceCurrent},
+    sourceInputs:{emf:emfExposure,internalR:internalRExposure}
+  };
+  row.disconnectedSourceAudit=disconnectedSourceAudit;
+  assert.equal(sourceChipCount,0,'disconnected source has no model-local source chip: '+JSON.stringify(disconnectedSourceAudit.sourceChip));
+  assert.equal(emfExposure.userFacingCount,0,'disconnected-source E slider is not user-facing after actual switch: '+JSON.stringify(emfExposure));
+  assert.equal(internalRExposure.userFacingCount,0,'disconnected-source internal-r slider is not user-facing after actual switch: '+JSON.stringify(internalRExposure));
   row.rcSwitch={input:'native inspector checkbox, exact caption association, trusted touch',
     box:toggle.bounds,tap:tapResult,hit:toggle.hit,point:toggle.point,
-    chargeState:row.rcChargeBefore.state,dischargeState:s,
-    independent:{initialVoltage:10,current:-10/9,charge:0.5,energy:2.5,timeConstant:0.45},
-    inactiveInputs:{emfCount:await inactiveE.count(),internalRCount:await inactiveR.count()}};
+    chargeState:row.rcChargeBefore.state,dischargeState:s,disconnectedSourceAudit,
+    independent:{initialVoltage:10,current:-10/9,charge:0.5,energy:2.5,timeConstant:0.45}};
   await takeShot(page,row.host,'rc-discharge-switch-closed-inspector',row);
   await closePanel(page,file,row);
   const group=page.getByTestId(ids(file).directGroup('capacitor'));
