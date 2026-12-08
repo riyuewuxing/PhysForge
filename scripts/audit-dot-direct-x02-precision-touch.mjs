@@ -39,7 +39,7 @@ if(!['both','web','offline'].includes(requested))
 const hosts=requested==='both'?['web','offline']:[requested];
 const outRoot=path.resolve(args.out||OUT);
 const offlineHtml=path.resolve(args['offline-html']||DEFAULT_OFFLINE);
-const webOrigin=args['web-origin']||process.env.PF_X02_WEB_ORIGIN||null;
+let webOrigin=args['web-origin']||process.env.PF_X02_WEB_ORIGIN||null;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={
   schema:'physforge.dot-direct.x02-precision-touch.v1',

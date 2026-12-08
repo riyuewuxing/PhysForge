@@ -20,3 +20,9 @@
 Add params.switchClosed to the dependency array of the RightControlPanel.tsx useMemo that computes displayFields. No circuit-model change or broad filtering refactor is indicated. The shared component belongs to the UI construction line; this branch does **not** edit it.
 
 After the UI owner integrates the change, rerun only Web RC switching (rc-web) and reuse the offline PASS. Expected post-switch state: no user-facing E/r fields and no source-local chip, while rendered discharge readbacks remain V_C=10 V, I_C=-10/9 A, Q=0.5 C, U_C=2.5 J, and τ=0.45 s. Do not claim whole-B2 or PhysForge acceptance from this delta.
+
+## Actual Web reproduction (R259)
+
+[Run 48088107662](https://github.com/riyuewuxing/PhysForge/actions/runs/48088107662), artifact 16178999488, exact candidate `7e158ccabeff4bbfe65aaddde8f95798beb18c6c`. Archive SHA-256 `5a5ac5fe84e7ae97ac54922ef57fbdb67edfee8c9acaf041b209fcfa700e63f1` and actual 1440×900 HOLD screenshot SHA-256 `bbda20fd3efae2711df112502d5f62bbb9cac4c7accb447ec54482ad4fe14121` independently verified.
+
+Trusted touch toggled charging to disconnected discharge. At t=0 the capacitor is at 10 V, 0.5 C, 2.5 J with −1.111111 A discharge current, zero source current/terminal contribution and 0.45 s time constant. The on-canvas source chip correctly disappears. The Web inspector nevertheless exposes exactly one enabled, non-read-only, visible, pointer-reachable slider for each of E and r in the existing scrollable panel. Real center hit-testing lands on both respective slider inputs. This confirms a Web UI leak, not a failed circuit solve, and B2 remains HOLD. The file-only discharge passed R255 and was not rerun. Recommended to the separate UI owner: refresh field memo when switchClosed changes, or use its equivalent new field derivation in the UI branch; after integration replay only R259 and check the reconnect path preserves source presentation. Shared UI remains unchanged in this branch.

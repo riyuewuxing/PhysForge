@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 actual precision instrument touch (R260)
+name: PhysForge Dot X02 actual precision instrument touch (R263)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
