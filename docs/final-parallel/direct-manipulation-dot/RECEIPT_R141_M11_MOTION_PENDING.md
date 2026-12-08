@@ -1,0 +1,3 @@
+# R141 M11 native touch motion witness
+
+The initial R134 run 48048411519 / artifact 16162402708 genuinely proved the no-move cancel/release on both hosts. In each of ten otherwise HELD pose traces the trusted pointermove arrived with the same ID and document-capture true; the harness checked a missing field name before reaching the remaining physics gates. R141 fixes only that trace predicate and excludes already verified cancellation and hidden layer cases from rerun. Geometry, finite-state, true capture lifecycle and independent physical gates remain. No product edit or new acceptance credit while pending.

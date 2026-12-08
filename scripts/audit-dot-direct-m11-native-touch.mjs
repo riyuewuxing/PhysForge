@@ -647,7 +647,7 @@ async function runTouchPose(host, row, report) {
       pointerDuring, ['pointerdown', 'gotpointercapture', 'pointermove']);
     assert.ok(pointerDuring.some(event => event.type === 'pointermove' &&
       event.pointerId === started.down.pointerId && event.pointerType === 'touch' &&
-      event.buttons > 0 && event.hasPointerCapture === true),
+      event.buttons > 0 && event.hasPointerCaptureAtDocumentCapture === true),
     result.id + ' no trusted touch pointermove was observed while capture was active');
     assert.equal(result.duringDragFrame.t, 0, result.id + ' geometry edit advanced physics time');
     close(result.id + ' direct inverse length', Number(moved.frame.lengthL), row.target.lengthL, 1e-10);
@@ -875,8 +875,7 @@ async function runHostCases(browser, options, report) {
   try {
     host = await openHost(browser, options);
     report.hostEnvironments.push({ host: host.name, touch: host.touchEnvironment });
-    const cancelRow = CASES.find(row => row.preset === 'large-angle-nonisochronous');
-    await runNoMoveCancel(host, cancelRow, report);
+    // Reuse actual R134 dual-host no-move touch cancellation; motion-only delta.
     for (const row of CASES) await runTouchPose(host, row, report);
     // Reuse R119's verified hidden-required-layer PASS for both hosts; do not replay it here.
     // Current correction scope is pointer lifecycle, target occlusion, and five native-pose rows only.
@@ -909,6 +908,7 @@ async function main() {
     inputMethod: 'Playwright Chromium CDP Input.dispatchTouchEvent; no DOM-synthesized events and no model hooks',
     viewport: { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, touchEnabled: true },
     reusedEvidence: {
+      r134: { run: 48048411519, artifact: 16162402708, scope: 'actual web and file no-move cancel plus capture release; not repeated' },
       r119: { run: 48044117501, artifact: 16159437666,
         scope: 'web+file required-layer hidden-touch guard PASS reused; intentionally not repeated' },
       r109: { run: 48041942376, artifact: 16160115664,
