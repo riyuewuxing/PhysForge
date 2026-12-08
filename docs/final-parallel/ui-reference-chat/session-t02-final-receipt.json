@@ -1,0 +1,135 @@
+{
+  "session": "20261208-1521",
+  "turn": 2,
+  "scope": "U2 scoped shared UI, full formula requalification, U4 preliminary 1024-state geometry/render baseline; not gold/admission/release",
+  "product": "2091781c5ee6c20dc0076f632a1adca9fb48c8b6",
+  "source": "4f5006fd385e0a8fb6bb6ab7d0bf187b87a5cf7e",
+  "entry": "/PhysForge/assets/index-9ro3ANX3.js",
+  "run": 48019228876,
+  "status": "7/7 public jobs success",
+  "runtimeBlobs": {
+    "apps/web/src/index.css": "cbe8d3ba7d07b4507b105ae3c05c1ed8533dca42",
+    "apps/web/src/secondary-reference.css": "84370155017d758304fd1f17287f1b80ba087157",
+    "apps/web/src/components/ExcalidrawOverlay.tsx": "72401f058299d82e7416615238df401aea83e5a9"
+  },
+  "artifacts": [
+    {
+      "name": "dist",
+      "id": 16149580552,
+      "sha256": "1ba5e4ab9b296f8088d00b8f54f7b34cedda0b525d54783de89c4e1004dfc1f3",
+      "files": 648
+    },
+    {
+      "name": "build-proof",
+      "id": 16149138378,
+      "sha256": "d3a65e804143e233329a985c7f90f5292c31e8b3fbddb3afdb468ed6c794d25f",
+      "manifestSha256": "581c9f23a092c7c41dc8fa0ec335d60f1b957c3a4698b674900ec0ba62fac62c"
+    },
+    {
+      "name": "annotation-0",
+      "id": 16149670484,
+      "sha256": "2ec1d33cceea05458ab67b9e45a9a245797b3fcf372023969a10b34e44ea4d7f",
+      "verifiedPng": 164
+    },
+    {
+      "name": "regressions-0",
+      "id": 16149442664,
+      "sha256": "9f2867bb63797983f76bf256813af0bcf53fbadbef69e65cf904bdc884b93335",
+      "verifiedPng": 109,
+      "unchangedOriginals": 4
+    },
+    {
+      "name": "formula-0",
+      "id": 16147799131,
+      "sha256": "06459a34df3865b055fb284b2c34b9e46adc8b3f677907446f1dc873e2070884",
+      "rows": 63
+    },
+    {
+      "name": "formula-1",
+      "id": 16148753135,
+      "sha256": "9eeb0531e69a7faf20ed1ccb1e750c5b7624e55735b50ab25512dafa674b8178",
+      "rows": 63
+    },
+    {
+      "name": "formula-2",
+      "id": 16149465511,
+      "sha256": "a172a945fda20d3c67ec5a9c400afe31e5a9c09d33a5bdd04eb1ca73363d54c5",
+      "rows": 65
+    },
+    {
+      "name": "formula-3",
+      "id": 16148748121,
+      "sha256": "66cc42dd2993a5d72a17882f9ae9661bc2e0dc66c6b02dacfa793525979a0360",
+      "rows": 65
+    }
+  ],
+  "reports": {
+    "annotationTools": "691173025f699f75bcae0515abbb63e7831c0403a66013cbbf84c641681564ea",
+    "inspector": "2c00d4c16c5af07da6fc85761af016dab9f74de870cf85fd1e6debd697ce9e19",
+    "R19": "79c08ed9c974d7fb13912795404bbf798e346019ef76e4d09419ba76ffd260d5",
+    "optics": "106e2f914fa0c07baa0d67939b584a7e273dfc17057998900520f88027273809",
+    "wave": "f0909706a452d7c4b9d385712cff44a22f31fd473948b6f886917be7ddf9ee2c",
+    "gold": "f02d401ddd5d9945733f37a58d43506cdad57830520cc88df0912c29ab3c5d79",
+    "formula": [
+      "08322eee9490321ef131b40a6b8c2ae5ac9c3cf2c037d477a45e36e365145e5a",
+      "bcf174fc81491c83040679ae14cbc4b45581fd7399866493a0d6e150085c4b97",
+      "2d603dac71b21c51a9a5b4481ba8ada5ff5c21a441e86e00844bd1b68729b222",
+      "a3262c07e1cab6286091d7b7e101186d02c9cb3221c376dfb95b38947a56fca0"
+    ]
+  },
+  "gates": {
+    "formulaPresets": 256,
+    "formulaRows": 2552,
+    "minFontPx": 18,
+    "reachableSampleRows": 66,
+    "formulaErrors": 0,
+    "annotationRealDrawClear": 10,
+    "annotationClearByteExact": 10,
+    "annotationNonemptyExportPosition": 2,
+    "inspector": 26,
+    "R19Focused": 18,
+    "optics": 29,
+    "wave": 19,
+    "actualFlagshipCaptures": 4
+  },
+  "actual": {
+    "annotationFreeDrawButtonsBefore": [
+      36,
+      36,
+      40
+    ],
+    "after": [
+      36,
+      54.46875,
+      135
+    ],
+    "widths": [
+      1024,
+      1733,
+      3840
+    ],
+    "annotationExportDiffBbox": {
+      "minX": 444,
+      "minY": 312,
+      "maxX": 538,
+      "maxY": 355
+    },
+    "expectedRegion": {
+      "minX": 436,
+      "minY": 304.015625,
+      "maxX": 552,
+      "maxY": 362.015625
+    },
+    "clearAlphaBefore": 0,
+    "clearAlphaAfter": 0,
+    "allClearRegionsByteExact": true
+  },
+  "scopeLimitations": [
+    "Only two 1024 desktop nonempty export placement cases; no actual device/hardware GPU verification; touch uses real CDP touch events in emulated viewport.",
+    "1024 matrix full geometry/render pass is on preceding 219f925 product; final U3/U4 runtime requires rerun, not gold signed.",
+    "Prior scoped drawers and secondary tests on 219f925 passed; last product changes limited to restore old math clearance plus board-specific CSS and overlay code.",
+    "Do not modify Dot-owned direct gestures or merge until its independently verified delivery.",
+    "Formal 176/258 and candidate 256/258 unchanged, held S03 excluded, release HOLD."
+  ],
+  "verification": "all eight archives CRC; 648 dist hashes; 273 report-bound PNG hashes + four unchanged original reference PNGs; full formula report exact 256 unique keys. No runtime state inferred from CI alone."
+}
