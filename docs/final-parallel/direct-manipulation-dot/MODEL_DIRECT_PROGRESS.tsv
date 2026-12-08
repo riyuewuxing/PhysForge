@@ -7,7 +7,7 @@ builder-optics-ray	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 builder-mechanics-lab	6	4	4	0	OPEN
 builder-circuit-mna	9	9	9	0	OPEN
 builder-custom-ode-lab	4	1	1	0	OPEN
-mech-kinematics-chase	3	3	3	0	OPEN
+mech-kinematics-chase	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-dynamic-equilibrium	6	3	3	0	OPEN
 mech-constrained-velocity	4	2	2	0	OPEN
 mech-projectile-coupling	4	1	1	2	OPEN
@@ -20,7 +20,7 @@ mech-shm-resonance	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-electrostatic-field	9	9	9	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-capacitor-millikan	8	8	8	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-ac-field-oscilloscope	9	3	3	0	OPEN
-em-wireframe-rotation	8	1	1	0	OPEN
+em-wireframe-rotation	8	2	1	0	OPEN
 em-eddy-vortex-field	7	3	3	0	OPEN
 em-ac-generator-rms	6	2	2	0	OPEN
 em-transformer-grid	7	2	2	0	OPEN
@@ -39,5 +39,5 @@ stse-gravity-assist-rendezvous	3	1	1	0	OPEN
 exp-mechanics-error-lab	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
 exp-electrical-error-lab	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
 comp-rigid-rolling-slip	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
-comp-chaos-normal-coriolis	3	2	2	0	OPEN
+comp-chaos-normal-coriolis	3	3	3	0	OPEN
 comp-relativity-quantum-tunneling	3	1	1	0	OPEN
