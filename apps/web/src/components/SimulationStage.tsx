@@ -4236,10 +4236,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       storyCameraTweenRef.current = null;
       e.preventDefault();
       const id = latestRef.current.plugin.meta.id;
-      const canvasAnchored = id==='exp-mechanics-error-lab'||id==='optics-wave-interference';
+      const canvasAnchored = id==='exp-mechanics-error-lab'||id==='optics-wave-interference'||id==='mech-kinematics-chase';
       const rect = (canvasAnchored?canvasRef.current:box).getBoundingClientRect();
       // Keep native cursors aligned to the real painted surface, not the
-      // outer stage inset; these two classroom scopes have exact witnesses.
+      // outer stage inset for these scoped classroom models.
       const cx = e.clientX - rect.left;
       const cy = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
