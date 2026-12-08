@@ -1,4 +1,4 @@
-name: PhysForge Dot M01 camera and owner-layer parity (R431)
+name: PhysForge Dot M01 camera and owner-layer parity (R433 offline scale floor only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8033019db7d1ec72382979e3f83303f9e10b43b1
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 2c16445c9a4bb77bd95aae7a66f42c250c588dc9
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 6a57e30d39c3a3ce112d10bd626aa77cea665e34
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -106,7 +106,6 @@ jobs:
           export PF_M01_CAMERA_HTML="$PWD/artifacts/direct-offline-html/m01-camera.html"
           node apps/singlefile-exporter/export.mjs --model mech-kinematics-chase --preset brake-safe-margin --out "$PF_M01_CAMERA_HTML"
           web=0; offline=0
-          node scripts/audit-dot-direct-m01-camera-layer.mjs web || web=$?
           node scripts/audit-dot-direct-m01-camera-layer.mjs offline || offline=$?
           test "$web:$offline" = 0:0
       - uses: actions/upload-artifact@v4

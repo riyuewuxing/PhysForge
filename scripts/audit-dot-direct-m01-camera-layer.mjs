@@ -74,6 +74,7 @@ try {
   const panned=await view();near(panned.scale,camera.scale);near(panned.offsetX-camera.offsetX,24,1);near(panned.offsetY-camera.offsetY,12,1);
   await page.mouse.move(p.x,p.y);await page.mouse.wheel(0,-135);await waitScale(panned.scale);
   const wheeled=await view();assert.ok(wheeled.scale>panned.scale);
+  if(file)near(wheeled.scale/panned.scale,Math.exp(135*.0015),1e-6); // No inherited .1 floor jump on the wide chase track.
   const rect=await cv.boundingBox(), local={x:p.x-rect.x,y:p.y-rect.y};
   for(const [key,at,fraction] of [['offsetX',local.x,.45],['offsetY',local.y,.50]]){
     const size=key==='offsetX'?'width':'height';

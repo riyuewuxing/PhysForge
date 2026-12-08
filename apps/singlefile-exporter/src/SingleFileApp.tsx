@@ -878,7 +878,7 @@ export const SingleFileApp: React.FC = () => {
       e.preventDefault();
       rollingManualView.current=true;
       const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?v.height:1);
-      viewportRef.current={...v,...zoomViewportAtCursor(v,e.clientX-r.left,e.clientY-r.top,v.width,v.height,Math.exp(-Math.max(-600,Math.min(600,delta))*.0015))};
+      viewportRef.current={...v,...zoomViewportAtCursor(v,e.clientX-r.left,e.clientY-r.top,v.width,v.height,Math.exp(-Math.max(-600,Math.min(600,delta))*.0015),chaseSlice?(targetPlugin as SimulationPluginV2<ParamRecord,unknown>).defaultView?.minScale:undefined)};
       drawCanvas();
     };
     canvas.addEventListener('wheel',wheel,{passive:false});
@@ -1294,7 +1294,7 @@ export const SingleFileApp: React.FC = () => {
                   const a=points.get(gesture.ids[0]),b=points.get(gesture.ids[1]);
                   if(!a||!b)return;
                   const zoom=Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))/gesture.distance;
-                  const q=zoomViewportAtCursor(gesture.camera,gesture.x,gesture.y,vp.width,vp.height,zoom);
+                  const q=zoomViewportAtCursor(gesture.camera,gesture.x,gesture.y,vp.width,vp.height,zoom,chaseSlice?(targetPlugin as SimulationPluginV2<ParamRecord,unknown>).defaultView?.minScale:undefined);
                   viewportRef.current={...vp,...q,offsetX:q.offsetX+(a.x+b.x)/2-gesture.x,offsetY:q.offsetY+(a.y+b.y)/2-gesture.y};
                   rollingManualView.current=true;drawCanvas();return;
                 }
