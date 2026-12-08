@@ -400,6 +400,7 @@ async function main() {
   const fileApp = sourceText('apps/singlefile-exporter/src/SingleFileApp.tsx');
   const native = fileApp.match(/const nativeCameraGestures=([^;]+);/);
   const direct = fileApp.match(/const directCanvasSlice=([^;]+);/);
+  const resizeUpdate = fileApp.match(/const updateSize = \(\) => \{([\\s\\S]*?)\\n    \};\\n    updateSize\(\);/);
   report.sourceDiagnosis = {
     safeBohrPresetPresent: sourceText('simulations/modern-rutherford-bohr/presets.ts').includes('bohr-balmer-ensemble-vs-single'),
     bohrIsStaticAnalytic: plugin.includes("timeSemantics:p=>p.mode==='bohr'?'static-analytic':'evolving'"),
@@ -408,7 +409,10 @@ async function main() {
     standaloneDirectCanvasEligibility: direct?.[1] ?? 'NOT_FOUND',
     standaloneNativeCameraEligibility: native?.[1] ?? 'NOT_FOUND',
     standaloneN02CameraEligibilityMissing: Boolean(native && !native[1].includes('atomicSlice')),
-    diagnosis: 'On this exact baseline the standalone canvas is in initialApparatusDrag/directCanvasSlice, but atomicSlice is absent from nativeCameraGestures. The standalone pointer pan/pinch, wheel listener, and double-click reset are gated by nativeCameraGestures. This is a source diagnosis; behavior still requires actual browser evidence.'
+    standaloneResizeReappliesDefaultCameraWithoutManualViewGuard: Boolean(resizeUpdate &&
+      resizeUpdate[1].includes('resolveSliceCamera(latestRef.current.params,width,height)') &&
+      !resizeUpdate[1].includes('rollingManualView')),
+    diagnosis: 'On this exact baseline the standalone canvas is in initialApparatusDrag/directCanvasSlice, but atomicSlice is absent from nativeCameraGestures. The standalone pointer pan/pinch, wheel listener, and double-click reset are gated by nativeCameraGestures. In addition, ResizeObserver updateSize reapplies resolveSliceCamera without checking rollingManualView, so a resize resets any manual camera. No N02 per-frame auto-fit was found in the idle draw path. These are source diagnoses; runtime behavior still requires actual browser evidence.'
   };
   assert.ok(report.sourceDiagnosis.safeBohrPresetPresent && report.sourceDiagnosis.bohrIsStaticAnalytic &&
     report.sourceDiagnosis.webPublishesActualBohrCamera && report.sourceDiagnosis.standalonePublishesActualBohrCamera,
