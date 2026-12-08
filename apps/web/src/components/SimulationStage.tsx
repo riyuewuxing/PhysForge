@@ -3729,6 +3729,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const s=drawState as PhotoelectricComptonState;canvas.dataset.quantumRendered=JSON.stringify({...pm,outerTime:frame.t,...p.engine.computeObservables(s,pm)});
       canvas.dataset.quantumView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:presentationDiagramBounds(p.meta.id,pm,vp)});
     }
+    if(p.meta.id==='exp-mechanics-error-lab'){
+      canvas.dataset.x01DirectViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+    }else if(canvas.dataset.x01DirectViewport){
+      delete canvas.dataset.x01DirectViewport;
+    }
     if(p.meta.id==='thermo-cycles-kinetic-md'&&frame&&drawState!==null){
       const s=drawState as ThermoCycleMdState;
       const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;
