@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer } from './visual-audit.mjs';
 
 const offline = process.argv[2] === 'offline';
-const host = offline ? 'file' : 'web';
+if (offline) throw new Error('This R205 follow-up is deliberately Web-only; preserve and reuse the existing file-host rows.');
+const host = 'web';
 const model = 'builder-circuit-mna';
 const base = 'ce7a90467cc90e132ec5455601815437470aec41';
 const root = process.cwd();
@@ -41,8 +42,16 @@ const allCases = [
     ]
   }
  ];
-const cases = offline ? allCases.filter(item => item.preset !== 'bridge-capacitor-polarity') : allCases;
-const reusedFileBridge = offline ? [{ preset: 'bridge-capacitor-polarity', status: 'REUSED_PASS_SCOPED_B2_CHARGE_LOAD', run: 48063680117, artifact: 16169162488 }] : [];
+// R205 passed every row except nonlinear-lamp-iv on Web. Never replay the two Web
+// passes or any file-host scenario in this focused delta.
+const cases = allCases.filter(item => item.preset === 'nonlinear-lamp-iv');
+const reusedHostRows = [
+  { preset: 'rc-charging-curve', host: 'web', status: 'REUSED_PASS_SCOPED_B2_CHARGE_LOAD', run: 48070332526, artifact: 16172925120 },
+  { preset: 'bridge-capacitor-polarity', host: 'web', status: 'REUSED_PASS_SCOPED_B2_CHARGE_LOAD', run: 48070332526, artifact: 16172925120 },
+  { preset: 'rc-charging-curve', host: 'file', status: 'REUSED_PASS_SCOPED_B2_CHARGE_LOAD_NOT_RUN', run: 48070332526, artifact: 16172925120 },
+  { preset: 'bridge-capacitor-polarity', host: 'file', status: 'REUSED_PASS_SCOPED_B2_CHARGE_LOAD_NOT_RUN', run: 48070332526, artifact: 16172925120 },
+  { preset: 'nonlinear-lamp-iv', host: 'file', status: 'REUSED_PASS_SCOPED_B2_CHARGE_LOAD_NOT_RUN', run: 48070332526, artifact: 16172925120 }
+];
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const report = {
@@ -53,8 +62,9 @@ const report = {
   status: 'HOLD',
   scope: {
     cases: cases.map(item => item.preset),
-    hostMatrix: offline ? { bridgeCapacitance: 'REUSED_PASS_NOT_RUN', otherCases: 'RUN' } : { allThreeCases: 'RUN' },
-    reusedHostRows: reusedFileBridge,
+    hostMatrix: { web: { nonlinearLamp: 'RUN_THIS_DELTA', rcCharge: 'REUSED_PASS_R205', bridgeCharge: 'REUSED_PASS_R205' },
+      file: { allThreeRows: 'REUSED_PASS_R205_NOT_RUN' } },
+    reusedHostRows,
     directRoles: [
       'RC charging R1 and C object-local initial-only controls with independent exact RC transient oracle',
       'DC bridge C object-local initial-only control with independent bridge KCL/KVL/Q/energy oracle',
@@ -391,9 +401,8 @@ async function discoverSwitch(page, marker = /二极管|diode/i, row = null) {
       : '二极管（取消为灯泡）';
     const panel = page.getByTestId('right-control-panel');
     await panel.waitFor({ state: 'visible' });
-    const captionText = page.getByText(caption, { exact: true }).first();
-    await captionText.waitFor({ state: 'visible' });
-    await captionText.scrollIntoViewIfNeeded();
+    // Resolve from the real native checkbox outward, not page.getByText().first():
+    // the app can retain a duplicate hidden caption while a visible row owns the live switch.
     const locateAssociation = () => page.evaluate(({ caption }) => {
       const normalize = value => String(value || '').replace(/\s+/g, ' ').trim();
       const visible = el => {
@@ -401,15 +410,18 @@ async function discoverSwitch(page, marker = /二极管|diode/i, row = null) {
         return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0;
       };
       const panel = document.querySelector('[data-testid="right-control-panel"]');
-      if (!panel) return { panelMissing: true, captionNodes: 0, candidates: [] };
-      const captionNodes = Array.from(panel.querySelectorAll('*')).filter(el =>
-        normalize(el.innerText) === caption && visible(el));
-      const allInputs = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+      if (!panel) return { panelMissing: true, disclosure: null, allCaptionCount: 0, renderedCaptionCount: 0, candidates: [] };
+      const allCaptionNodes = Array.from(panel.querySelectorAll('*')).filter(el => normalize(el.textContent) === caption);
+      const captionNodes = allCaptionNodes.filter(el => normalize(el.innerText) === caption && visible(el));
+      const details = Array.from(panel.querySelectorAll('details')).find(el =>
+        normalize(el.querySelector('summary')?.innerText).includes('更多参数与图层'));
+      const allInputs = Array.from(panel.querySelectorAll('input[type="checkbox"]'));
       const candidates = [];
       for (const captionNode of captionNodes) {
         let scope = captionNode;
         while (scope && scope !== panel) {
           const inputs = Array.from(scope.querySelectorAll('input[type="checkbox"]'));
+          if (inputs.length > 1) break;
           if (inputs.length === 1) {
             const input = inputs[0];
             const cr = captionNode.getBoundingClientRect(), ir = input.getBoundingClientRect(), fr = scope.getBoundingClientRect();
@@ -430,17 +442,30 @@ async function discoverSwitch(page, marker = /二极管|diode/i, row = null) {
       }
       const unique = new Map();
       for (const candidate of candidates) if (candidate.index >= 0 && !unique.has(candidate.index)) unique.set(candidate.index, candidate);
-      return { panelMissing: false, captionNodes: captionNodes.length, candidates: Array.from(unique.values()) };
+      return { panelMissing: false,
+        disclosure: details ? { open: details.open, summary: normalize(details.querySelector('summary')?.innerText) } : null,
+        allCaptionCount: allCaptionNodes.length, renderedCaptionCount: captionNodes.length,
+        candidates: Array.from(unique.values()) };
     }, { caption });
     let association = await locateAssociation();
+    let disclosureRetry = null;
+    if (!association.panelMissing && association.candidates.length === 0) {
+      // If the actual field is inside the authored collapsed details, open only
+      // that summary and retry the exact-caption/single-checkbox mapping.
+      const wasOpen = association.disclosure?.open ?? null;
+      await ensureWebParameterDetails(page, row);
+      association = await locateAssociation();
+      disclosureRetry = { reason: 'no visible exact-caption checkbox row before authored disclosure', wasOpen,
+        nowOpen: association.disclosure?.open ?? null };
+    }
     assert.equal(association.panelMissing, false, 'visible actual Web parameter pane exists');
-    assert.ok(association.captionNodes > 0, 'exact rendered switch caption exists: ' + caption);
     assert.equal(association.candidates.length, 1,
-      'exact switch caption maps through its smallest single-checkbox field row to one native checkbox: ' + JSON.stringify(association));
+      'exact switch caption maps through its smallest visible single-checkbox field row to one native checkbox: ' +
+      JSON.stringify({ ...association, disclosureRetry }));
     let match = association.candidates[0];
     assert.equal(match.type, 'checkbox', 'switch field uses a native checkbox');
-    assert.ok(match.inputVisible && match.captionVisible, 'exact caption and associated native checkbox are rendered');
-    const inputs = page.locator('input[type="checkbox"]');
+    assert.ok(match.inputVisible && match.captionVisible, 'actual caption and associated native checkbox are rendered');
+    const inputs = page.locator('[data-testid="right-control-panel"] input[type="checkbox"]');
     const locator = inputs.nth(match.index);
     await locator.scrollIntoViewIfNeeded();
     const bounds = await locator.boundingBox();
@@ -452,17 +477,17 @@ async function discoverSwitch(page, marker = /二极管|diode/i, row = null) {
     assert.equal(association.candidates.length, 1, 'the same exact switch row remains unique after real scroll');
     match = association.candidates[0];
     assert.equal(match.index, Number(await locator.evaluate(el =>
-      Array.from(document.querySelectorAll('input[type="checkbox"]')).indexOf(el))),
+      Array.from(document.querySelectorAll('[data-testid="right-control-panel"] input[type="checkbox"]')).indexOf(el))),
     'associated switch locator remains the same native input after scrolling');
     assert.ok(Math.abs((match.captionRect.y + match.captionRect.height / 2) -
       (match.inputRect.y + match.inputRect.height / 2)) <= 48,
     'exact caption and checkbox share the same rendered control row');
     if (row) {
       row.switchAssociations ??= [];
-      row.switchAssociations.push({ caption, ...match, viewport,
-        associatedBy: 'smallest parameter-pane descendant containing exact caption and exactly one native checkbox' });
+      row.switchAssociations.push({ caption, ...match, viewport, disclosureRetry,
+        associatedBy: 'smallest parameter-pane descendant containing exact rendered caption and exactly one native checkbox' });
     }
-    return { locator, label: captionText, labelVisible: true, inputVisible: true,
+    return { locator, label: null, labelVisible: match.captionVisible, inputVisible: true,
       nativeType: match.type, current: Boolean(match.checked), description: caption, bounds, association: match };
   }
   const inputs = page.locator('input[type="checkbox"]');
