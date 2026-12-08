@@ -67,6 +67,9 @@ describe('E06 direct classroom apparatus controls', () => {
     // The comparison layout is linear in L: drag maps by projection onto the actual midpoint ray.
     const targetLength = 1.4, scale = targetLength / p.pendulumLengthL;
     expect(length.onDrag({ x: midpoint.x * scale, y: midpoint.y * scale }).pendulumLengthL).toBe(targetLength);
+    const rayScale = 5 / p.pendulumLengthL;
+    expect(length.onDrag({ x: midpoint.x * rayScale, y: midpoint.y * rayScale }).pendulumLengthL).toBe(1.6);
+    expect(length.onDrag({ x: -midpoint.x, y: -midpoint.y }).pendulumLengthL).toBe(0.5);
     const targetAngle = eddyDisplayBob(-1, -20 * Math.PI / 180, p.pendulumLengthL);
     expect(angle.onDrag(targetAngle).initialAngleDeg).toBe(-20);
     const clampAngle = eddyDisplayBob(-1, 90 * Math.PI / 180, p.pendulumLengthL);
