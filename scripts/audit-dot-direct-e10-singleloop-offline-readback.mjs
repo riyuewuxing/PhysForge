@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {launchBrowser} from './visual-audit.mjs';
 
-// One offline O10 readback gate on the ordinary classroom circular current loop.
+// One offline E10 readback gate on the ordinary classroom circular current loop.
 // This is a scalar/UI-output audit only, not the still-pending ThreeStage ray-picker.
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='50d44d629384f2d3c0dfc64e53092daf2b6bc3a6';
