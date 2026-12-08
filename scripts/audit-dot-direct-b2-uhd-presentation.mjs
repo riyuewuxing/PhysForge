@@ -292,6 +292,8 @@ async function runOne(browser,site,file,preset) {
       await page.waitForFunction(()=>!document.fullscreenElement);
     }
 
+    if(file)assert.equal(await page.getByTestId('singlefile-shell').evaluate(el=>el.classList.contains('big-screen-mode')),false,'offline app exits its large-display mode');
+    else assert.equal(await page.evaluate(()=>Boolean(document.fullscreenElement)),false,'web app exits native browser fullscreen');
     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     const restored=await readCanvas(page,file);
     row.restoredCanvas=checkCanvas(restored,host+'/'+preset.id+' restored 4K app');
@@ -306,6 +308,12 @@ async function runOne(browser,site,file,preset) {
     const afterParameterRead=await readCanvas(page,file);
     assert.deepEqual(afterParameterRead.rendered,baseline.rendered,host+'/'+preset.id+' parameter-panel read preserves exact rendered mode/time/data');
     row.restored.parameterPanelReadback=row.restoredParams;
+    const selectedAfter=file
+      ?{id:preset.id,ariaPressed:await page.locator('[data-preset-id="'+preset.id+'"]').getAttribute('aria-pressed')}
+      :{id:await page.getByTestId('preset-select').inputValue()};
+    assert.equal(selectedAfter.id,preset.id,host+'/'+preset.id+' preset identity remains unchanged after presentation');
+    if(file)assert.equal(selectedAfter.ariaPressed,'true',host+'/'+preset.id+' offline app still marks the exact preset selected');
+    row.selectedPresetAfter=selectedAfter;
     row.status='PASS_SCOPED_PRESENTATION_ONLY';
   } catch(error) {
     row.status='HOLD';
