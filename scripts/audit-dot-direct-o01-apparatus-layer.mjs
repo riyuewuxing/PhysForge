@@ -216,7 +216,7 @@ async function main(){
       plugin.includes("{ id: 'fringes', label: '波长示意色 · 归一化干涉/衍射图样', defaultVisible: true }")&&
       plugin.includes("{ id: 'intensityCurve', label: '中心截面归一化光强 I/I₀', defaultVisible: true }"),
     overlayHidesWhenRequiredLayerAbsent:controls.includes("!surface.layers.has(group.requiredLayer)")&&controls.includes("child.hidden = true"),
-    webPassesActiveLayerSetToDirectSurface:stage.includes("layers:layerSet"),
+    webPassesActiveLayerSetToDirectSurface:/const layers\s*=\s*readDisplayedLayers\(\);[\s\S]{0,650}?directScalarSurface\.current\s*=\s*\{source, params:pm, viewport:vp, layers, editable/.test(stage),
     fileHostPassesActiveLayerSetToDirectSurface:fileApp.includes("layers:layerSet")
   };
   for(const [key,value] of Object.entries(report.sourceGuards))assert.ok(value,'R366 source contract guard failed: '+key);
