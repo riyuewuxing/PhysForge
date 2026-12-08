@@ -7,7 +7,8 @@ import {launchBrowser,startDistServer,selectPreset} from './visual-audit.mjs';
 
 const chosen=process.argv[2],specs={
  e04:{model:'em-induction-double-rod',preset:'single-rod-capacitor',view:'inductionView',physics:'inductionRendered',group:'rod1-inputs',initial:s=>s.rodMode==='single'&&s.v1===4},
- b4:{model:'builder-mechanics-lab',preset:'elastic-equal-mass',view:'b4Viewport',physics:'b4Rendered',group:null,initial:s=>s.scenario==='elastic-collision'&&s.primaryVx>0}
+ b4:{model:'builder-mechanics-lab',preset:'elastic-equal-mass',view:'b4Viewport',physics:'b4Rendered',group:null,initial:s=>s.scenario==='elastic-collision'&&s.primaryVx>0},
+ b5:{model:'builder-custom-ode-lab',preset:'harmonic-undamped',view:'odeView',physics:'odeRendered',group:'b5-model-inputs',initial:s=>s.template==='harmonic-custom'&&s.x===1.5}
 },spec=specs[chosen],html=process.argv[3],source=process.env.GITHUB_SHA;
 const webOnly=html==='--web-only';
 assert.ok(spec&&html);assert.match(source??'',/^[a-f0-9]{40}$/);
