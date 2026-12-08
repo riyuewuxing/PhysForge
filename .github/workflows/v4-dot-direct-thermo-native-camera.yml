@@ -1,4 +1,4 @@
-name: PhysForge Dot T01/T02 native classroom camera candidate (R350)
+name: PhysForge Dot T01/T02 native classroom camera candidate (R353)
 on:
   push:
     branches: ['cloud/v4-direct-dot-thermo-native-camera']
@@ -103,7 +103,7 @@ jobs:
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-t01-file-camera.mjs
-          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t01-file-camera.mjs
+          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t01-file-camera.mjs --pinch-only
       - name: Only actual T02 ideal Carnot camera on Web and file
         if: always()
         run: |

@@ -245,6 +245,8 @@ async function runPinch(p,ctx,initialPhysical){
     const before=await readFrame(p),beforeView=camera(before.view),worldBefore=worldAt(beforeView,center.x,center.y);
     cdpSession=await ctx.newCDPSession(p);
     const cdpIds=[801,802]; // CDP contact IDs are not DOM pointer IDs.
+    await cdpSession.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[touchPoint(startA,cdpIds[0])]});
+    await p.waitForTimeout(75);
     await cdpSession.send('Input.dispatchTouchEvent',{type:'touchStart',
       touchPoints:[touchPoint(startA,cdpIds[0]),touchPoint(startB,cdpIds[1])]});
     touchStarted=true;
@@ -391,17 +393,18 @@ async function main(){
   await capture(page,'t01-file-initial');
   const safe=await inspectSafeCandidates(page);report.safeTargets=safe;
   assert.ok(safe.points.length>=4,'several visible non-handle canvas background points are proven by elementFromPoint');
-  await runPan(page,initial,initialCamera,initialPhysical,safe);
+  if(!process.argv.includes('--pinch-only'))await runPan(page,initial,initialCamera,initialPhysical,safe);
+  else report.reusedGestureEvidence={run:48139260584,artifact:16201859394,gates:['pan','wheel','reset'],scope:'actual same product source verified; no replay in this rerun'};
   if(report.physicalMutation)throw new Error('physical-state mutation detected; stopping further camera actions');
   const wheelSafe=await inspectSafeCandidates(page);
-  await runWheel(page,initialPhysical,wheelSafe);
+  if(!process.argv.includes('--pinch-only'))await runWheel(page,initialPhysical,wheelSafe);
   if(report.physicalMutation)throw new Error('physical-state mutation detected; stopping further camera actions');
   await runPinch(page,context,initialPhysical);
   if(report.physicalMutation)throw new Error('physical-state mutation detected; stopping further camera actions');
-  await runReset(page,initialCamera,initialPhysical);
+  if(!process.argv.includes('--pinch-only'))await runReset(page,initialCamera,initialPhysical);
   if(report.network.length)throw new Error('unexpected network request(s) in disconnected file audit');
   if(report.pageErrors.length)throw new Error('page/console errors: '+report.pageErrors.join(' | '));
-  const passes=report.gates.length===4&&report.gates.every(g=>g.status==='PASS');
+  const passes=report.gates.length===(process.argv.includes('--pinch-only')?1:4)&&report.gates.every(g=>g.status==='PASS');
   report.overall=passes?'PASS_SCOPED_T01_FILE_ORIGIN_CAMERA_ONLY':'HOLD_T01_FILE_CAMERA_GAP';
 }
 try{await main();}

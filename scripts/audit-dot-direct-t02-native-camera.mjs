@@ -267,6 +267,7 @@ async function runHost(browser, file, origin) {
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
     await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 2 });
+    if(file){await context.setOffline(true);await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});}
     page.setDefaultTimeout(14000);
     page.on("pageerror", e => row.errors.push("pageerror: " + e.message));
     page.on("console", m => { if (m.type() === "error") row.errors.push("console: " + m.text()); });
@@ -394,7 +395,7 @@ async function runHost(browser, file, origin) {
 
     const wheelPoint = await safePoint(page, file, afterPan, host + " cursor-anchored wheel zoom", [initialSafe, panEnd]);
     const beforeWheel = await readFrame(page, file);
-    const worldBefore = worldAt(beforeWheel.view, beforeWheel.box, wheelPoint);
+
     await page.evaluate(id => {
       const canvas = document.querySelector('[data-testid="' + id + '"]');
       canvas.addEventListener("wheel", e => {
@@ -411,7 +412,10 @@ async function runHost(browser, file, origin) {
     const wheelEvent = await page.evaluate(() => window.__pfT02Wheel || null);
     assert.ok(wheelEvent?.trusted && wheelEvent.targetCanvas && wheelEvent.deltaY < 0, host + " trusted wheel event hit the actual canvas");
     assert.ok(afterWheel.view.scale > beforeWheel.view.scale, host + " true wheel zoom changed model camera scale");
-    const wheelWorld = worldAt(afterWheel.view, afterWheel.box, { x: wheelEvent.x, y: wheelEvent.y });
+    const actualWheelPoint={x:wheelEvent.x,y:wheelEvent.y};
+    near(actualWheelPoint.x,wheelPoint.x,1,'actual rounded native event hits the requested cursor point');near(actualWheelPoint.y,wheelPoint.y,1,'actual rounded wheel y');
+    const worldBefore=worldAt(beforeWheel.view,beforeWheel.box,actualWheelPoint);
+    const wheelWorld=worldAt(afterWheel.view,afterWheel.box,actualWheelPoint);
     near(wheelWorld.x, worldBefore.x, 1e-8, host + " cursor-anchored wheel preserves world x at actual event point");
     near(wheelWorld.y, worldBefore.y, 1e-8, host + " cursor-anchored wheel preserves world y at actual event point");
     assert.deepEqual(afterWheel.rendered, baseline.rendered, host + " wheel zoom leaves exact T02 physical outputs unchanged");
