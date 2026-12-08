@@ -270,10 +270,11 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
   const [spatialTarget,setSpatialTarget]=useState<Magnetic3dDirectTarget['anchorKind']|null>(null);
   const spatialPickRef=useRef(false);
   const canPickRef=useRef(false);
-  canPickRef.current=allowDirectInitialEdit&&morphTarget===0&&plugin.meta.id==='em-3d-magnetic-fields';
+  const mirrorSpatial=plugin.meta.id==='stse-tokamak-magnetic-mirror'&&params.mode==='magnetic-mirror';
+  canPickRef.current=allowDirectInitialEdit&&morphTarget===0&&(plugin.meta.id==='em-3d-magnetic-fields'||mirrorSpatial);
   const armSpatial=(on:boolean)=>{spatialPickRef.current=on;setSpatialPickArmed(on);};
   const dismissSpatial=()=>{armSpatial(false);setSpatialTarget(null);};
-  useEffect(()=>{if(!allowDirectInitialEdit||morphTarget!==0)dismissSpatial();},[allowDirectInitialEdit,morphTarget]);
+  useEffect(()=>{if(!canPickRef.current)dismissSpatial();},[allowDirectInitialEdit,morphTarget,mirrorSpatial,plugin]);
 
   const [e10Mode,setE10Mode]=useState<E10FrameMode>('body');
   const [e10Automatic,setE10Automatic]=useState(initialB1AutoFit&&b1AutoFitAllowed);
@@ -494,20 +495,30 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     if (particleGlow) marker.add(particleGlow.sprite);
     const magneticOccluders:THREE.Mesh[]=[];
     const directFieldGeometry:THREE.Mesh[]=[];
+    const fusionOpaqueGeometry:THREE.Mesh[]=[];
     const raycaster=new THREE.Raycaster();
     let directRayCamera:THREE.Camera|null=null;
     const pickSpatial=(event:PointerEvent)=>{
-      if(!isMag3d||!spatialPickRef.current||event.button!==0||!canPickRef.current||!directRayCamera||morph?.isAnimating)return;
-      const current=readState() as Magnetic3dState|null;
+      if((!isMag3d&&!isTokamak3d)||!spatialPickRef.current||event.button!==0||!event.isPrimary||!canPickRef.current||!directRayCamera||morph?.isAnimating)return;
+      const current=readState() as Magnetic3dState|TokamakMirrorState|null;
       if(!current||current.t!==0)return;
       // Capture only the explicit edit mode. Ordinary selection, drag and pinch still belong to OrbitControls.
       event.preventDefault();event.stopImmediatePropagation();
       const rect=renderer.domElement.getBoundingClientRect();
       if(!rect.width||!rect.height)return;
-      const geometry=[...(marker.visible?[marker]:[]),...magneticOccluders,...directFieldGeometry];
+      const geometry=[...(marker.visible?[marker]:[]),...(isMag3d?[...magneticOccluders,...directFieldGeometry]:fusionOpaqueGeometry)];
       raycaster.setFromCamera(new THREE.Vector2(2*(event.clientX-rect.left)/rect.width-1,1-2*(event.clientY-rect.top)/rect.height),directRayCamera);
       const hit=raycaster.intersectObjects(geometry,false).find(x=>x.object.visible);
       if(!hit)return;
+      if(isTokamak3d){
+        const liveParams=(getFrameParams?.()??latestParamsRef.current) as TokamakMirrorParams;
+        // Only the visible mesh of the educational magnetic-mirror particle.
+        // No invisible projected-point hotspot and no editable apparatus.
+        if(liveParams.mode==='magnetic-mirror'&&hit.object===marker){
+          setSpatialTarget('particle');armSpatial(false);
+        }
+        return;
+      }
       const kind=hit.object===marker?'particle':magneticOccluders.includes(hit.object as THREE.Mesh)?'conductor':'uniform-field-line';
       const layers=readLayers();
       const p=(getFrameParams?.()??latestParamsRef.current) as Magnetic3dParams;
@@ -515,9 +526,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       if(!target)return;
       setSpatialTarget(kind);armSpatial(false);
     };
-    if(isMag3d)renderer.domElement.addEventListener('pointerdown',pickSpatial,true);
+    if(isMag3d||isTokamak3d)renderer.domElement.addEventListener('pointerdown',pickSpatial,true);
 
     const e10Projection=isMag3d?new E10ParticleProjection():null;
+    const mirrorProjection=isTokamak3d?new E10ParticleProjection():null;
     const e10Ring=isMag3d?document.createElement('div'):null;
     if(e10Ring){
       e10Ring.dataset.testid='e10-occlusion-ring';e10Ring.setAttribute('aria-hidden','true');
@@ -894,6 +906,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
           lastConfigSig = configSignature;
           disposeGroupChildren(staticGroup);
           magneticOccluders.length=0;
+          fusionOpaqueGeometry.length=0;
           directFieldGeometry.length=0;
 
           if (isMag3d) grid.position.y = -1.2 * Math.max(0.2, (curParams as Magnetic3dParams).radiusR);
@@ -915,6 +928,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
               const copper=isMag3d?e10CopperMaterial():coilCopperMaterial();
               const conductor=new THREE.Mesh(tubeGeo,copper);
               if(isMag3d){conductor.name='e10-conductor';tubeGeo.computeBoundingBox();magneticOccluders.push(conductor);}
+              else if(isTokamak3d){tubeGeo.computeBoundingBox();fusionOpaqueGeometry.push(conductor);}
               staticGroup.add(conductor);
               // Signed conventional current markers along real conductor tangents.
               if(isMag3d&&magneticParams.currentI!==0&&(!closed||renderedConductorCount%Math.max(1,Math.ceil(paths.length/4))===0)){
@@ -1028,7 +1042,7 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       dispose: () => {
         cancelAnimationFrame(rafId);
         renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
-        if(isMag3d)renderer.domElement.removeEventListener('pointerdown',pickSpatial,true);
+        if(isMag3d||isTokamak3d)renderer.domElement.removeEventListener('pointerdown',pickSpatial,true);
         renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
         controls.removeEventListener('change', markDirty);
         if(isDeviceStage)controls.removeEventListener('start',lockDeviceCamera);
@@ -1455,7 +1469,10 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
         separateWorldLabels(renderer.domElement.clientWidth || width, renderer.domElement.clientHeight || height);
       }
       const renderCamera = morph?.getActiveCamera() ?? camera;
-      if(isMag3d)directRayCamera=renderCamera;
+      if(isMag3d||isTokamak3d)directRayCamera=renderCamera;
+      if(mirrorProjection&&marker.visible&&latestState&&canPickRef.current&&(latestState as TokamakMirrorState).t===0){
+        container.dataset.s01ParticleProjection=JSON.stringify(mirrorProjection.read(marker.position,marker.scale.x,renderCamera,fusionOpaqueGeometry,rw,rh));
+      }else if(mirrorProjection)delete container.dataset.s01ParticleProjection;
       if(isMag3d&&e10Ring&&e10Projection&&latestState){
         const p=e10Projection.read(marker.position,marker.scale.x,renderCamera,magneticOccluders,rw,rh);
         const show=p.visible&&p.occluded&&(morph?.getMorphT()??0)<.999;
@@ -1565,9 +1582,13 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
     && typeof simState === 'object'
     ? simState as Magnetic3dState
     : null;
-  const editSpatial=Boolean(allowDirectInitialEdit&&morphTarget===0&&magnetic3dState?.t===0);
-  const targetSpatial=editSpatial&&spatialTarget?magnetic3dDirectTargetOracle(params as Magnetic3dParams).targets
-    .find(t=>t.anchorKind===spatialTarget&&(!t.requiredLayer||activeLayers.has(t.requiredLayer))):undefined;
+  const mirrorState=mirrorSpatial?simState as TokamakMirrorState|null:null;
+  const editSpatial=Boolean(canPickRef.current&&(magnetic3dState?.t===0||mirrorState?.t===0));
+  const targetSpatial=editSpatial&&spatialTarget
+    ? mirrorSpatial ? {label:'磁镜粒子初始条件',keys:['pitchAngleDeg','speed0']}
+      : magnetic3dDirectTargetOracle(params as Magnetic3dParams).targets
+        .find(t=>t.anchorKind===spatialTarget&&(!t.requiredLayer||activeLayers.has(t.requiredLayer)))
+    : undefined;
   const spatialFields=(plugin.getParamFields?.(params)??plugin.paramSchema)
     .filter((f):f is NumberParamSpec=>f.kind==='number'&&Boolean(targetSpatial?.keys.includes(f.key)));
   const b1State=plugin.meta.id==='builder-composite-em-field'?simState as BoundedMagneticState|null:null;
@@ -1650,6 +1671,8 @@ export const ThreeStage: React.FC<ThreeStageProps> = ({
       {plugin.meta.id === 'stse-em-devices-suite' && <div data-testid="s02-spatial-readout" className={`pointer-events-none absolute ${presentationMode?'bottom-3':'bottom-[78px]'} left-3 z-10 rounded bg-slate-950/90 p-2 text-slate-200 break-words`} style={{right:'clamp(88px,4vw,154px)',fontSize:'clamp(11px,.6vw,23px)',lineHeight:1.35}}>{deviceFlight?flightReadout(deviceFlight):cyclotron?cyclotronReadout(params as EmDevicesParams,cyclotron):deviceState&&isSensorDevice((params as EmDevicesParams).device)?sensorReadout(deviceState,params as EmDevicesParams)+' · 蓝色箭头 B 出剖面 · 稳态示意': '归一化原理示意 · 蓝色箭头 B 垂直剖面 · 定量值见公式区'}{cyclotron&&cyclotron.arcIndex>=8&&<div className="mt-1 text-amber-200/80">浅色：抽样历史圆弧 · 亮色：最近实际轨迹</div>}</div>}
       {plugin.meta.id === 'astro-orbital-mechanics' && <div className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-slate-950/80 p-2 text-[11px] text-slate-200">轨道使用归一化长度 · 天体尺寸为示意{params.mode === 'binary-lagrange' && activeLayers.has('corotatingView') ? ' · 共转系按各采样时刻变换历史轨迹' : params.mode === 'hohmann-transfer' ? ' · 橙色标记为引擎记录的点火' : ''}</div>}
       {editSpatial&&<DirectSpatialInputs enabled={editSpatial} armed={spatialPickArmed} fields={spatialFields} params={params}
+        testIdPrefix={mirrorSpatial?'s01-spatial':'e10-spatial'}
+        pickHelp={mirrorSpatial?'点按可见磁镜粒子，空白处不改参数。':undefined}
         label={targetSpatial?.label} onArm={()=>{setSpatialTarget(null);armSpatial(!spatialPickArmed);}}
         onDismiss={dismissSpatial} onCommit={(key,value,label)=>{
           if(!canPickRef.current||!targetSpatial?.keys.includes(key))return;

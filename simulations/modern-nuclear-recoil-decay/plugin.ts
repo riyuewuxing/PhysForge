@@ -141,6 +141,31 @@ export const modernNuclearRecoilDecayPlugin = defineSimulationPlugin<
     p.mode === 'half-life-mc' ? ['mode','nucleiCountN0','halfLifeS','seed'] :
     ['mode','kEffectiveRaw','controlRodAbsorption']
   ).flatMap(key => paramSchema.filter(f=>f.key===key)),
+  // The decay source and the initial half-life sample are the only directly
+  // addressable scalar groups in this benign N03 slice. The host opens explicit
+  // parameter values at t=0; no value is inferred from a drawn trajectory.
+  getDirectScalarGroups: (p, viewport) => {
+    if (p.mode === 'cloud-chamber-recoil') return [{
+      id: 'n03-decay-initial-condition',
+      label: '衰变初始条件',
+      keys: ['decayKind', 'parentZ', 'parentMassU', 'massDefectU'],
+      position: { x: 0, y: 0 },
+      requiredLayer: 'main'
+    }];
+    if (p.mode === 'half-life-mc') {
+      // Portrait rendering translates the graph in screen space; convert its
+      // exact t=0 endpoint back into the base world frame for the host overlay.
+      const shift = halfLifeGraphOffset(viewport);
+      return [{
+        id: 'n03-half-life-initial-sample',
+        label: 't=0 初始样本',
+        keys: ['nucleiCountN0'],
+        position: { x: 0.15 + shift.x, y: 0.9 + shift.y },
+        requiredLayer: 'main'
+      }];
+    }
+    return [];
+  },
   getTelemetryChannels: p => p.mode === 'half-life-mc'
     ? [{ key: 'remainingCount', label: '样本未衰变核数', unit: '个', color: '#38bdf8' },
        { key: 'expectedRemainingCount', label: '理论期望核数', unit: '个', color: '#f59e0b' }]

@@ -4813,10 +4813,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               b1ScopeCollapsed={oscilloscopeCollapsed}
               onMorphProgress={onMorphProgress}
               onMorphFlat={completeFlatMorph}
-              allowDirectInitialEdit={!isPlaying&&scrubTime===null&&!poeMasked&&!storyDeck&&plugin.meta.id==='em-3d-magnetic-fields'}
+              allowDirectInitialEdit={!isPlaying&&scrubTime===null&&!poeMasked&&!storyDeck&&
+                (plugin.meta.id==='em-3d-magnetic-fields'||plugin.meta.id==='stse-tokamak-magnetic-mirror')}
               onDirectInitialEdit={(key,value,label)=>{
                 const cur=latestRef.current;
-                if(cur.plugin.meta.id==='em-3d-magnetic-fields'&&!cur.isPlaying&&!cur.poeMasked&&cur.scrubTime===null&&
+                const eligible=cur.plugin.meta.id==='em-3d-magnetic-fields'||
+                  (cur.plugin.meta.id==='stse-tokamak-magnetic-mirror'&&(key==='pitchAngleDeg'||key==='speed0'));
+                if(eligible&&!cur.isPlaying&&!cur.poeMasked&&cur.scrubTime===null&&
                    !requestedStoryDeckRef.current&&readDisplayedFrame(plugin.meta.id)?.t===0)onUpdateParamsBatch({[key]:value},label);
               }}
               onWebGLFallback={() => { setHeldThreeId(null); onWebGLFallback?.(); }}
