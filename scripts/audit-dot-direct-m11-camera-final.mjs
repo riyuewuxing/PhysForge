@@ -43,6 +43,10 @@ function sourceRevision() {
   try { return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim(); }
   catch { return 'UNKNOWN'; }
 }
+function markPhase(row, name, status = 'complete', details = {}) {
+  if (!Array.isArray(row.phases)) row.phases = [];
+  row.phases.push({ name, status, at: new Date().toISOString(), ...details });
+}
 function close(actual, expected, label, tolerance = 1e-7) {
   assert.ok(Number.isFinite(Number(actual)) && Number.isFinite(Number(expected)) &&
     Math.abs(Number(actual) - Number(expected)) <= tolerance * Math.max(1, Math.abs(Number(expected))),
@@ -313,13 +317,18 @@ async function openWeb(browser,origin,row) {
     locale:'zh-CN',serviceWorkers:'block',hasTouch:true,isMobile:false});
   const page=await context.newPage();page.setDefaultTimeout(15000);
   const errors=[];watchPage(page,'web',origin,errors);
-  const url=new URL('/PhysForge/',origin);url.searchParams.set('model',MODEL);
-  await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,
-    MODEL,{timeout:20000});
-  await selectWebPreset(page,PRESET,true);await waitInitial(page,false);
-  row.appOpen={url:url.toString(),model:MODEL,preset:PRESET};
-  return {context,page,errors};
+  try {
+    const url=new URL('/PhysForge/',origin);url.searchParams.set('model',MODEL);
+    await page.goto(url.toString(),{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,
+      MODEL,{timeout:20000});
+    await selectWebPreset(page,PRESET,true);await waitInitial(page,false);
+    row.appOpen={url:url.toString(),model:MODEL,preset:PRESET};
+    return {context,page,errors};
+  } catch(error) {
+    error.auditHost={context,page,errors};
+    throw error;
+  }
 }
 function exportStandalone(report) {
   fs.mkdirSync(path.dirname(FILE_HTML),{recursive:true});
@@ -335,21 +344,28 @@ async function openFile(browser,file,row) {
     locale:'zh-CN',serviceWorkers:'block',offline:true,hasTouch:true,isMobile:false});
   const page=await context.newPage();page.setDefaultTimeout(15000);
   const errors=[];watchPage(page,'file',null,errors);
-  await page.goto(pathToFileURL(file).href,{waitUntil:'domcontentloaded'});
-  await page.getByTestId('singlefile-shell').waitFor({state:'visible',timeout:20000});
-  await page.getByTestId(FILE_CANVAS).waitFor({state:'visible',timeout:15000});
-  const preset=page.locator('[data-testid="sf-preset-list"] [data-preset-id="'+PRESET+'"]');
-  assert.equal(await preset.count(),1,'standalone contains exact large-angle stock selector');
-  if(await preset.getAttribute('aria-pressed')!=='true')await preset.click();
-  await waitInitial(page,true);
-  row.appOpen={url:'file:// disconnected standalone',model:MODEL,preset:PRESET};
-  return {context,page,errors};
+  try {
+    await page.goto(pathToFileURL(file).href,{waitUntil:'domcontentloaded'});
+    await page.getByTestId('singlefile-shell').waitFor({state:'visible',timeout:20000});
+    await page.getByTestId(FILE_CANVAS).waitFor({state:'visible',timeout:15000});
+    const preset=page.locator('[data-testid="sf-preset-list"] [data-preset-id="'+PRESET+'"]');
+    assert.equal(await preset.count(),1,'standalone contains exact large-angle stock selector');
+    if(await preset.getAttribute('aria-pressed')!=='true')await preset.click();
+    await waitInitial(page,true);
+    row.appOpen={url:'file:// disconnected standalone',model:MODEL,preset:PRESET};
+    return {context,page,errors};
+  } catch(error) {
+    error.auditHost={context,page,errors};
+    throw error;
+  }
 }
 async function executeCameraCase(page,file,host,errors,report,row) {
-  row.status='HOLD';
+  row.status='HOLD';markPhase(row,'case','started');
   const panel=await closePanels(page,file);assert.equal(panel.visible,false,host+' parameter panel truly closed before camera baseline');
+  markPhase(row,'panel-close','complete',panel);
   await waitTwoFrames(page);
   const baseline=await read(page,file);
+  markPhase(row,'stock-baseline','measured',{camera:camera(baseline.view),rect:baseline.rect,physical:baseline.rendered});
   assert.ok(baseline.rendered&&baseline.view&&baseline.rect.width>300&&baseline.rect.height>240,host+' real M11 canvas/frame/view available');
   for(const [key,value] of Object.entries(STOCK)) {
     if(typeof value==='string')assert.equal(baseline.rendered[key],value,host+' exact named stock '+key);
@@ -363,6 +379,7 @@ async function executeCameraCase(page,file,host,errors,report,row) {
   await installEventWitness(page,file);
 
   // Real mouse pan on a measured, unobscured background point; camera only.
+  markPhase(row,'background-pan','started');
   const panPair=await measuredPanPair(page,file,baseline);
   assert.equal((await hitCanvas(page,file,panPair.start)).isCanvas,true,host+' pan starts at actual canvas');
   assert.equal((await hitCanvas(page,file,panPair.end)).isCanvas,true,host+' pan ends at actual canvas');
@@ -371,7 +388,8 @@ async function executeCameraCase(page,file,host,errors,report,row) {
   await page.mouse.move(panPair.end.x,panPair.end.y,{steps:7});await page.mouse.up();
   await waitCameraChange(page,file,prePan.view,host+' trusted background pan');
   const afterPan=await read(page,file),panTrace=await assertPointerPanTrace(page,file,host+' background pan');
-  samePhysics(prePan.rendered,afterPan.rendered,host+' background pan');
+  samePhysical(prePan.rendered,afterPan.rendered,host+' background pan');
+  markPhase(row,'background-pan','complete',{cameraBefore:camera(prePan.view),cameraAfter:camera(afterPan.view)});
   close(afterPan.view.scale,prePan.view.scale,host+' pan preserves camera zoom',1e-7);
   assert.ok(Math.hypot(afterPan.view.offsetX-prePan.view.offsetX,afterPan.view.offsetY-prePan.view.offsetY)>1,
     host+' actual mouse pan changes measured offsets');
@@ -379,9 +397,9 @@ async function executeCameraCase(page,file,host,errors,report,row) {
   await capture(page,host,'01-background-pan',report,row);
 
   // Native two-contact browser pinch; verify real pointer IDs/capture and world anchor.
+  markPhase(row,'native-pinch','started');
   const pinch=await measuredPinch(page,file,afterPan);
   const anchorBefore=pageToWorld(pinch.center,afterPan),cdp=await page.context().newCDPSession(page);
-  let touchEnded=false;
   const touch=(point,id)=>({x:point.x,y:point.y,id,radiusX:4,radiusY:4,force:0.7});
   try {
     await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
@@ -400,7 +418,7 @@ async function executeCameraCase(page,file,host,errors,report,row) {
       ids.map(pointerId=>({pointerId,captured:canvas.hasPointerCapture(pointerId)})),pointerIds);
     assert.deepEqual(captures.map(item=>item.captured),[true,true],host+' both pinch pointers are captured by actual canvas');
     sameCamera((await read(page,file)).view,afterPan.view,host+' touchstart alone does not alter camera');
-    samePhysics((await read(page,file)).rendered,afterPan.rendered,host+' native touchstart preserves physics');
+    samePhysical((await read(page,file)).rendered,afterPan.rendered,host+' native touchstart preserves physics');
     const steps=6;
     for(let i=1;i<=steps;i++){
       const f=i/steps;
@@ -416,7 +434,7 @@ async function executeCameraCase(page,file,host,errors,report,row) {
     const anchorAfter=pageToWorld(pinch.center,duringPinch);
     close(anchorAfter.x,anchorBefore.x,host+' native pinch midpoint world x remains anchored',0.025);
     close(anchorAfter.y,anchorBefore.y,host+' native pinch midpoint world y remains anchored',0.025);
-    samePhysics(afterPan.rendered,duringPinch.rendered,host+' native pinch');
+    samePhysical(afterPan.rendered,duringPinch.rendered,host+' native pinch');
     const moveEvents=await getEvents(page);
     const trustedMoves=moveEvents.filter(event=>event.type==='touchmove'&&event.trusted&&event.touchCount===2);
     assert.ok(trustedMoves.length>0,host+' native trusted two-contact touchmove recorded');
@@ -426,13 +444,13 @@ async function executeCameraCase(page,file,host,errors,report,row) {
       assert.ok(got,host+' browser-issued capture for same pinch pointer '+pointerId);
       assert.ok(move&&move.captureAtListener===true,host+' same captured touch pointer moved on model canvas '+pointerId);
     }
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});touchEnded=true;
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await page.waitForFunction(({selector,ids})=>{
       const canvas=document.querySelector(selector);return canvas&&ids.every(id=>!canvas.hasPointerCapture(id));
     },{selector:canvasSel(file),ids:pointerIds},{timeout:5000});
     const afterPinch=await read(page,file),endEvents=await getEvents(page);
     sameCamera(afterPinch.view,duringPinch.view,host+' touchend only releases pointers');
-    samePhysics(afterPan.rendered,afterPinch.rendered,host+' native pinch completion');
+    samePhysical(afterPan.rendered,afterPinch.rendered,host+' native pinch completion');
     assert.ok(endEvents.some(event=>event.type==='touchend'&&event.trusted),host+' trusted touchend confirms normal pinch cleanup');
     assert.equal(endEvents.some(event=>event.type==='pointercancel'&&event.pointerType==='touch'),false,
       host+' pinch ended normally without pointercancel');
@@ -446,7 +464,9 @@ async function executeCameraCase(page,file,host,errors,report,row) {
       before:camera(afterPan.view),during:camera(duringPinch.view),after:camera(afterPinch.view),
       worldAnchorBefore:anchorBefore,worldAnchorAfter:anchorAfter,physicsUnchanged:true};
     await capture(page,host,'02-native-two-contact-pinch',report,row);
+    markPhase(row,'native-pinch','complete',{pointerIds,cameraBefore:camera(afterPan.view),cameraDuring:camera(duringPinch.view),cameraAfter:camera(afterPinch.view)});
     // Wheel zoom must be a real trusted wheel with cursor-anchored world position.
+    markPhase(row,'cursor-wheel','started');
     const wheelPoint=await measuredBackground(page,file,afterPinch,host+' wheel anchor',90);
     const wheelAnchorBefore=pageToWorld(wheelPoint,afterPinch);
     assert.equal((await hitCanvas(page,file,wheelPoint)).isCanvas,true,host+' wheel point hits actual canvas');
@@ -457,15 +477,17 @@ async function executeCameraCase(page,file,host,errors,report,row) {
     const wheelAnchorAfter=pageToWorld(wheelPoint,afterWheel);
     close(wheelAnchorAfter.x,wheelAnchorBefore.x,host+' wheel anchor world x',0.025);
     close(wheelAnchorAfter.y,wheelAnchorBefore.y,host+' wheel anchor world y',0.025);
-    samePhysics(afterPinch.rendered,afterWheel.rendered,host+' cursor-anchored wheel');
+    samePhysical(afterPinch.rendered,afterWheel.rendered,host+' cursor-anchored wheel');
     const wheelEvent=wheelEvents.find(event=>event.type==='wheel'&&event.trusted&&event.targetTestId===canvasId(file));
     assert.ok(wheelEvent,host+' trusted wheel targets actual M11 canvas');
     row.wheel={point:wheelPoint,event:wheelEvent,worldBefore:wheelAnchorBefore,worldAfter:wheelAnchorAfter,
       before:camera(afterPinch.view),after:camera(afterWheel.view),physicsUnchanged:true};
     await capture(page,host,'03-cursor-anchored-wheel',report,row);
+    markPhase(row,'cursor-wheel','complete',{cameraBefore:camera(afterPinch.view),cameraAfter:camera(afterWheel.view),worldAnchorBefore:wheelAnchorBefore,worldAnchorAfter:wheelAnchorAfter});
 
     // Real native mouse drag of the actual bob after transformed camera.
     assert.ok(cameraChanged(baseline.view,afterWheel.view),host+' camera has truly transformed before physical edit');
+    markPhase(row,'post-transform-bob-edit','started');
     const paramsBefore={...STOCK},from=bobWorld(afterWheel.rendered);
     const start=worldToPage(from,afterWheel);
     const targetParams={...STOCK,...EDIT};
@@ -516,9 +538,11 @@ async function executeCameraCase(page,file,host,errors,report,row) {
       cameraBefore:camera(beforeDrag.view),cameraDuring:camera(duringDrag.view),cameraAfter:camera(afterDrag.view),
       pointerEvents:editTrace,physicsChangeWasIntentional:true};
     await capture(page,host,'04-post-camera-actual-bob-edit',report,row);
+    markPhase(row,'post-transform-bob-edit','complete',{parameters:row.postCameraBob.parametersAfter,camera:camera(afterDrag.view),oracle:editOracle});
 
     // Canvas double-click resets only the camera. Model reset is explicitly
     // rejected by exact post-edit parameters and physical readback below.
+    markPhase(row,'camera-only-reset','started');
     const resetTarget=await measuredBackground(page,file,afterDrag,host+' camera-only reset target',100);
     const cameraBeforeReset=camera(afterDrag.view);
     const physicalBeforeReset=afterDrag.rendered;
@@ -526,7 +550,7 @@ async function executeCameraCase(page,file,host,errors,report,row) {
     await waitCameraChange(page,file,afterDrag.view,host+' canvas camera reset');
     await waitTwoFrames(page);
     const afterReset=await read(page,file),resetEvents=await getEvents(page);
-    samePhysics(physicalBeforeReset,afterReset.rendered,host+' camera reset must preserve edited M11 physical state');
+    samePhysical(physicalBeforeReset,afterReset.rendered,host+' camera reset must preserve edited M11 physical state');
     close(afterReset.rendered.t,0,host+' camera reset must not advance physics time',1e-12);
     close(afterReset.rendered.lengthL,EDIT.lengthL,host+' camera reset does not invoke model reset length');
     close(afterReset.rendered.initialAngleDeg,EDIT.initialAngleDeg,host+' camera reset does not invoke model reset angle');
@@ -536,14 +560,18 @@ async function executeCameraCase(page,file,host,errors,report,row) {
     row.cameraOnlyReset={target:resetTarget,event:dbl,before:cameraBeforeReset,after:camera(afterReset.view),
       modelResetRejected:true,physicsPreserved:true,physicalFrame:afterReset.rendered};
     await capture(page,host,'05-camera-only-reset',report,row);
+    markPhase(row,'camera-only-reset','complete',{cameraBefore:cameraBeforeReset,cameraAfter:camera(afterReset.view),physicalStatePreserved:true});
+    await assertNoErrors(errors,host);
     row.status='PASS_SCOPED_M11_CAMERA_PARITY';
   } catch(error) {
+    markPhase(row,'case','failed',{error:String(error?.message||error)});
     row.error=String(error?.stack||error);
     row.failureSnapshot=await read(page,file).catch(()=>null);
     row.failureEvents=await getEvents(page).catch(()=>[]);
     try { await capture(page,host,'HOLD',report,row); } catch {}
   } finally {
     row.browserErrors=errors;
+    markPhase(row,'case','finished',{status:row.status,browserErrorCount:errors.length});
     report.hosts.push(row);
   }
 }
@@ -553,7 +581,7 @@ async function main() {
     productBase:PRODUCT_BASE,sourceRevision:sourceRevision(),standaloneRoutePrerequisite:CAMERA_ROUTE_FIX,
     model:MODEL,preset:PRESET,mode:MODE,
     reusedEvidence:[
-      {runs:[48064424653],scope:'R179 all six M11 direct scalar role deltas passed Web/file; reused, no scalar re-run'},
+      {runs:[48063610745],scope:'R179 all six M11 direct scalar role deltas passed Web/file; reused, no scalar re-run'},
       {runs:[48035950820,48039472226,48041942376],scope:'M11 real mouse geometry/dynamics and stock view/presentation coverage; reused, no motion or view re-run'},
       {runs:[48044117501,48048411519,48050715141,48058842119,48061028197],
         scope:'M11 layer/cancel/forced touch and actual bob capture/locus on both hosts; reused, no capture replay'}
@@ -570,15 +598,48 @@ async function main() {
     browser=await launchBrowser();
     serverInfo=await startDistServer();
     report.webOrigin=serverInfo.origin;
-    exportPath=exportStandalone(report);
-    const webRow={host:'web',status:'RUNNING',screenshots:[]};
-    const web=await openWeb(browser,serverInfo.origin,webRow);
-    try{await executeCameraCase(web.page,false,'web',web.errors,report,webRow);await assertNoErrors(web.errors,'web');}
-    finally{await web.context.close();}
-    const fileRow={host:'file',status:'RUNNING',screenshots:[]};
-    const offline=await openFile(browser,exportPath,fileRow);
-    try{await executeCameraCase(offline.page,true,'file',offline.errors,report,fileRow);await assertNoErrors(offline.errors,'file');}
-    finally{await offline.context.close();}
+    const webRow={host:'web',status:'RUNNING',screenshots:[],phases:[]};
+    let web;
+    try {
+      markPhase(webRow,'host-open','started');
+      web=await openWeb(browser,serverInfo.origin,webRow);
+      markPhase(webRow,'host-open','complete',webRow.appOpen);
+      await executeCameraCase(web.page,false,'web',web.errors,report,webRow);
+      if(!report.hosts.includes(webRow))report.hosts.push(webRow);
+    } catch(error) {
+      web=web||error?.auditHost;
+      webRow.status='HOLD';webRow.error=String(error?.stack||error);
+      markPhase(webRow,'host-open','failed',{error:String(error?.message||error)});
+      if(web?.page) {
+        webRow.failureSnapshot=await read(web.page,false).catch(()=>null);
+        webRow.browserErrors=web.errors;
+        try{await capture(web.page,'web','HOST-OPEN-HOLD',report,webRow);}catch{}
+      }
+      if(!report.hosts.includes(webRow))report.hosts.push(webRow);
+    } finally { if(web?.context)await web.context.close(); }
+
+    const fileRow={host:'file',status:'RUNNING',screenshots:[],phases:[]};
+    let offline;
+    try {
+      markPhase(fileRow,'standalone-export','started');
+      exportPath=exportStandalone(report);
+      markPhase(fileRow,'standalone-export','complete',{sha256:report.standalone.sha256,bytes:report.standalone.bytes});
+      markPhase(fileRow,'host-open','started');
+      offline=await openFile(browser,exportPath,fileRow);
+      markPhase(fileRow,'host-open','complete',fileRow.appOpen);
+      await executeCameraCase(offline.page,true,'file',offline.errors,report,fileRow);
+      if(!report.hosts.includes(fileRow))report.hosts.push(fileRow);
+    } catch(error) {
+      offline=offline||error?.auditHost;
+      fileRow.status='HOLD';fileRow.error=String(error?.stack||error);
+      markPhase(fileRow,'host-or-export','failed',{error:String(error?.message||error)});
+      if(offline?.page) {
+        fileRow.failureSnapshot=await read(offline.page,true).catch(()=>null);
+        fileRow.browserErrors=offline.errors;
+        try{await capture(offline.page,'file','HOST-OPEN-HOLD',report,fileRow);}catch{}
+      }
+      if(!report.hosts.includes(fileRow))report.hosts.push(fileRow);
+    } finally { if(offline?.context)await offline.context.close(); }
   } finally {
     if(browser)await browser.close();
     if(serverInfo)await new Promise((resolve,reject)=>serverInfo.server.close(error=>error?reject(error):resolve()));
