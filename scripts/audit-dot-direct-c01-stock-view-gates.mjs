@@ -341,6 +341,7 @@ async function enterNativePresentation(page, preset, label) {
     report.holds.push({ preset, label, item: 'browser-native Fullscreen API', evidence: native });
   }
   const bounds = await presentationBounds(page, label);
+  if (native.ok) assert.ok(bounds.overlays.fullscreenElement, label + ': native Fullscreen API state did not persist through presentation layout');
   await image(page, label + '-browser-presentation');
   return { native, bounds };
 }
@@ -411,21 +412,23 @@ async function verifyOfflineDisplays(setup, preset) {
   return outputs;
 }
 async function verifyDpr2(preset) {
-  const setup = await appContext(preset, { width: 1440, height: 900 }, 2);
+  let setup;
   try {
+    setup = await appContext(preset, { width: 1440, height: 900 }, 2);
     const readout = await assertStockReadout(setup, preset);
     const bounds = await assertViewBounds(setup.page, preset.id + '-1440x900-dpr2-' + host);
     assert.equal(bounds.logical.dpr, 2, 'DPR2 run must use a real 2x backing store');
     await image(setup.page, preset.id + '-1440x900-dpr2-stock');
     return { status: 'PASS_SCOPED', deviceScaleFactor: 2, cssViewport: { width: 1440, height: 900 }, bounds, readout };
   } finally {
-    await setup.context.close().catch(() => {});
+    if (setup) await setup.context.close().catch(() => {});
   }
 }
 async function runPreset(preset) {
-  const setup = await appContext(preset);
-  const { page } = setup;
+  let setup;
   try {
+    setup = await appContext(preset);
+    const { page } = setup;
     const readout = await assertStockReadout(setup, preset);
     const row = { preset: preset.id, host, status: 'PENDING', initialReadout: readout };
     await image(page, preset.id + '-1440x900-stock');
@@ -451,7 +454,7 @@ async function runPreset(preset) {
     report.errors.push({ preset: preset.id, kind: 'audit-failure', message: String(error?.stack ?? error) });
     report.rows.push({ preset: preset.id, host, status: 'HOLD', reason: String(error?.message ?? error) });
   } finally {
-    await setup.context.close().catch(() => {});
+    if (setup) await setup.context.close().catch(() => {});
   }
 }
 try {
