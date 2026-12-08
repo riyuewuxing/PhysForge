@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mergeConfig } from 'vite';
 import baseConfig from '../apps/web/vite.config.ts';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -104,7 +103,8 @@ const isolatedImportPlugin = {
   }
 };
 
-export default mergeConfig(baseConfig, {
+export default {
+  ...baseConfig,
   root: webRoot,
-  plugins: [isolatedImportPlugin]
-});
+  plugins: [...(baseConfig.plugins ?? []), isolatedImportPlugin]
+};
