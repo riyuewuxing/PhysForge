@@ -1,4 +1,4 @@
-name: PhysForge Dot E01 remaining source and velocity roles (R114 exact both)
+name: PhysForge Dot E01 remaining source and velocity roles (R116 native touch only, no mouse replay)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -81,13 +81,13 @@ jobs:
       - name: Exact residual geometry in ordinary classroom dipole
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-e01-remaining-geometry.mjs
+          PF_DIRECT_E01_TOUCH=1 node scripts/audit-dot-direct-e01-remaining-geometry.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-e01-remaining-geometry
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-e01-remaining-geometry/
+            artifacts/dot-direct-e01-q2-vector-touch/
           if-no-files-found: error
           retention-days: 14
