@@ -94,9 +94,10 @@ async function main(){
   report.build=verifyBuild();assert.equal(report.build.status,'VERIFIED','exact Web build provenance must match product source SHA');
   const app=fs.readFileSync(path.join(ROOT,'apps/web/src/App.tsx'),'utf8');
   assert.ok(app.includes('data-testid="btn-fullscreen-speech"'),'actual in-app presentation control must exist');
-  const started=await startDistServer();const server=started.server,origin=started.origin;
-  const browser=await launchBrowser();let context;
+  let server=null,browser=null,context=null,origin=null;
   try{
+    const started=await startDistServer();server=started.server;origin=started.origin;
+    browser=await launchBrowser();
     report.browser=browser.version();
     context=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
     const page=await context.newPage();page.setDefaultTimeout(18000);
@@ -195,8 +196,8 @@ async function main(){
     report.status=report.before.lastRow.fullyVisible?'PASS_SCOPED_LAST_ROW_ALREADY_VISIBLE':'PASS_SCOPED_TRUSTED_WHEEL_REVEALS_LAST_ROW';
   }finally{
     if(context)await context.close().catch(()=>{});
-    await browser.close().catch(()=>{});
-    await new Promise(resolve=>server.close(resolve));
+    if(browser)await browser.close().catch(()=>{});
+    if(server)await new Promise(resolve=>server.close(resolve));
   }
 }
 try{await main();}
