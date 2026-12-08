@@ -10,11 +10,11 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser} from './visual-audit.mjs';
 
-const BASE_SHA='0439c360866d347aa818b4229f2089163ddb8c7e';
+const BASE_SHA='ce7a90467cc90e132ec5455601815437470aec41';
 const MODEL='optics-wave-interference';
 const VIEWPORT={width:1280,height:800};
 const DPR=1;
-const FILE_HTML=path.resolve(process.env.PHYSFORGE_O01_FILE_HTML||'artifacts/o01-newton-file-r161/optics-wave-interference.html');
+const FILE_HTML=path.resolve(process.env.PHYSFORGE_O01_FILE_HTML||'artifacts/o01-newton-file-r170/optics-wave-interference.html');
 const OUT=path.resolve('artifacts/o01-stock-direct-delta');
 const CONTROL_BLOBS={
   'simulations/optics-wave-interference/plugin.ts':'60d3cbe238cd336c21b6539e1249313f91f1e6fb',
@@ -43,8 +43,12 @@ const report={
     {run:48050499847,artifact:16162842612,rows:['air-wedge-concave-defect/web','wedge-convex-defect/web'],status:'PASS reused',scope:'R139 actual Web wedge rows, not rerun.'},
     {run:48055225771,artifact:16164857881,rows:['air-wedge-concave-defect/file','wedge-convex-defect/file'],status:'PASS reused',scope:'R152 actual disconnected-file wedge rows, not rerun.'}
   ],
-  priorFileNewtonHold:{run:48055225771,artifact:16164857881,
-    status:'HOLD',finding:'File Newton presets were selected at t=0, R=2m, apparatus checked, no POE mask, 940x667 canvas DPR1; six earlier arcs were wedge-only, with no current-Newton marker. The R159 layer diagnostic failed before running due to an unbound label in page.evaluate; this script fixes that serialization.'},
+  priorFileNewtonFindings:[
+    {run:48061620529,artifact:16166874470,rows:['newtons-rings-standard/file','newton-bright-center/file'],status:'HOLD',
+      finding:'R168 observed exact Newton telemetry at t=0/R=2m with apparatus visible, and telemetry screen (336.5968200,222.6896207) aligned at distance 0 with an r=7 arc whose telemetry handle was newton-curvature and paintEnabled=true. The arc-time fill/stroke and waveOpticsRendered snapshot were stale from the previous wedge frame; actual fill/stroke styles and target-pixel colors were not yet independently captured.'},
+    {run:48055225771,artifact:16164857881,rows:['newtons-rings-standard/file','newton-bright-center/file'],status:'HOLD',
+      finding:'Earlier R152 file rows had selected Newton state and apparatus, but recorded arcs were wedge-only; R159 diagnostic then stopped at an unbound page.evaluate label. This audit captures styles at actual fill/stroke and fixes label serialization.'}
+  ],
   exclusions:[
     'No Web Newton rerun.',
     'No wedge, grating, flat-contact, or unrelated preset is selected.',
@@ -160,6 +164,12 @@ async function installInstrumentation(context){
     window.__o01Trace=trace;window.__o01HandleMarks=marks;window.__o01TextInk=texts;
     window.__o01ArcCalls=arcCalls;window.__o01HandleProbeAttempts=[];
     const cvColor=value=>String(value).replace(/\s/g,'').toLowerCase();
+    const activePathArcs=new WeakMap();
+    const beginPath=CanvasRenderingContext2D.prototype.beginPath;
+    CanvasRenderingContext2D.prototype.beginPath=function(...args){
+      if(isO01(this.canvas))activePathArcs.set(this,[]);
+      return beginPath.call(this,...args);
+    };
     const arc=CanvasRenderingContext2D.prototype.arc;
     CanvasRenderingContext2D.prototype.arc=function(x,y,r,start,end,...rest){
       if(isO01(this.canvas)){
@@ -177,16 +187,48 @@ async function installInstrumentation(context){
           datasetAtPaint:this.canvas.dataset.waveOpticsRendered||null,directTargetsAtPaint:this.canvas.dataset.o01DirectTargets||null,time:performance.now()};
         if(Number.isFinite(r)&&r>=.01){
           arcCalls.push(entry);
+          const pending=activePathArcs.get(this)||[];
+          pending.push(entry);activePathArcs.set(this,pending);
           if(arcCalls.length>6000)arcCalls.splice(0,3000);
-        }
-        const fill=cvColor(this.fillStyle),stroke=cvColor(this.strokeStyle);
-        if((fill==='#fbbf24'||fill==='rgb(251,191,36)')&&
-           (stroke==='#ffffff'||stroke==='rgb(255,255,255)')&&r>=4&&r<=20&&this.lineWidth>=1.5&&this.lineWidth<=5){
-          marks.push(entry);
-          if(marks.length>3000)marks.splice(0,1500);
         }
       }
       return arc.call(this,x,y,r,start,end,...rest);
+    };
+    const fill=CanvasRenderingContext2D.prototype.fill;
+    CanvasRenderingContext2D.prototype.fill=function(...args){
+      if(isO01(this.canvas)){
+        const pending=activePathArcs.get(this)||[],style=String(this.fillStyle);
+        for(const entry of pending){
+          entry.fillStyleAtFill=style;entry.lineWidthAtFill=this.lineWidth;
+          entry.globalAlphaAtFill=this.globalAlpha;
+          entry.datasetAtFill=this.canvas.dataset.waveOpticsRendered||null;
+          entry.directTargetsAtFill=this.canvas.dataset.o01DirectTargets||null;
+          entry.fillTime=performance.now();
+        }
+      }
+      return fill.call(this,...args);
+    };
+    const stroke=CanvasRenderingContext2D.prototype.stroke;
+    CanvasRenderingContext2D.prototype.stroke=function(...args){
+      if(isO01(this.canvas)){
+        const pending=activePathArcs.get(this)||[],style=String(this.strokeStyle);
+        for(const entry of pending){
+          entry.strokeStyleAtStroke=style;entry.lineWidthAtStroke=this.lineWidth;
+          entry.globalAlphaAtStroke=this.globalAlpha;
+          entry.datasetAtStroke=this.canvas.dataset.waveOpticsRendered||null;
+          entry.directTargetsAtStroke=this.canvas.dataset.o01DirectTargets||null;
+          entry.strokeTime=performance.now();
+          const fillColor=cvColor(entry.fillStyleAtFill||'');
+          const normalizedStroke=cvColor(style);
+          if((fillColor==='#fbbf24'||fillColor==='rgb(251,191,36)')&&
+             (normalizedStroke==='#ffffff'||normalizedStroke==='rgb(255,255,255)')&&
+             entry.r>=4&&entry.r<=20&&this.lineWidth>=1.5&&this.lineWidth<=5){
+            marks.push(entry);
+            if(marks.length>3000)marks.splice(0,1500);
+          }
+        }
+      }
+      return stroke.call(this,...args);
     };
     const fillText=CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.fillText=function(text,x,y,...rest){
@@ -215,7 +257,7 @@ async function installInstrumentation(context){
       const candidates=all.filter(a=>a.r>=2&&a.r<=30);
       const styleHistogram={};
       for(const a of all){
-        const k=String(a.fillStyle)+'|'+String(a.strokeStyle)+'|'+String(a.lineWidth);
+        const k=String(a.fillStyleAtFill??a.fillStyle)+'|'+String(a.strokeStyleAtStroke??a.strokeStyle)+'|'+String(a.lineWidthAtStroke??a.lineWidth);
         styleHistogram[k]=(styleHistogram[k]||0)+1;
       }
       return {canvas:id,devicePixelRatio:window.devicePixelRatio||1,
@@ -409,30 +451,43 @@ async function inspectStandaloneNewtonTarget(page,stock){
     for(const arc of all){
       let paintState=null,paintTargets=null;
       try{paintState=JSON.parse(arc.datasetAtPaint||'null')}catch{}
-      try{paintTargets=JSON.parse(arc.directTargetsAtPaint||'null')}catch{}
+      const targetRaw=arc.directTargetsAtStroke||arc.directTargetsAtFill||arc.directTargetsAtPaint||null;
+      try{paintTargets=JSON.parse(targetRaw||'null')}catch{}
       const paintHandle=Array.isArray(paintTargets?.handles)?paintTargets.handles.find(h=>h?.id===handleId):null;
       if(!paintHandle)continue;
       const targetScreen=paintHandle.screen;
       if(!Number.isFinite(targetScreen?.x)||!Number.isFinite(targetScreen?.y))continue;
       const distance=Math.hypot(arc.css.x-targetScreen.x,arc.css.y-targetScreen.y);
-      const gold=colour(arc.fillStyle)==='#fbbf24'||colour(arc.fillStyle)==='rgb(251,191,36)';
-      const white=colour(arc.strokeStyle)==='#ffffff'||colour(arc.strokeStyle)==='rgb(255,255,255)';
-      arcs.push({distance,arc,paintState,paintTargets,paintHandle,gold,white});
+      const fillStyle=arc.fillStyleAtFill??null;
+      const strokeStyle=arc.strokeStyleAtStroke??null;
+      const lineWidth=arc.lineWidthAtStroke??null;
+      const gold=colour(fillStyle)==='#fbbf24'||colour(fillStyle)==='rgb(251,191,36)';
+      const white=colour(strokeStyle)==='#ffffff'||colour(strokeStyle)==='rgb(255,255,255)';
+      const telemetryAtPaint=Boolean(paintTargets?.mode===expectedMode&&paintTargets?.stateMode===expectedMode&&
+        paintTargets?.time===0&&paintTargets?.masked===false&&Array.isArray(paintTargets?.layers)&&
+        paintTargets.layers.includes('apparatus'));
+      const handleAtPaint=Boolean(paintHandle?.paintEnabled===true&&paintHandle.label===expectedLabel&&
+        Number.isFinite(paintHandle.world?.x)&&Number.isFinite(paintHandle.world?.y)&&
+        Math.hypot(paintHandle.screen.x-targetScreen.x,paintHandle.screen.y-targetScreen.y)<1e-9);
+      const sameCurrentTarget=Boolean(target&&Math.hypot(paintHandle.screen.x-target.screen.x,
+        paintHandle.screen.y-target.screen.y)<=.25&&Math.hypot(paintHandle.world.x-target.world.x,
+        paintHandle.world.y-target.world.y)<=1e-9);
+      arcs.push({distance,arc,paintState,paintTargets,paintHandle,fillStyle,strokeStyle,lineWidth,
+        gold,white,telemetryAtPaint,handleAtPaint,sameCurrentTarget});
     }
     arcs.sort((a,b)=>a.distance-b.distance);
-    const matched=arcs.filter(x=>x.distance<=.75&&x.gold&&x.white&&x.paintHandle?.paintEnabled===true&&
-      x.paintState?.mode===expectedMode&&x.paintState?.t===0&&
-      Number.isFinite(x.paintState?.[expectedInput])&&Math.abs(x.paintState[expectedInput]-expectedValue)<1e-9);
+    const matched=arcs.filter(x=>x.distance<=.75&&x.gold&&x.white&&x.lineWidth>=1.5&&x.lineWidth<=5&&
+      x.telemetryAtPaint&&x.handleAtPaint&&x.sameCurrentTarget&&x.arc.r>=4&&x.arc.r<=20);
     const best=matched[0]??null;
-    let pixelPatch={status:'NO_MATCHING_PAINT_ARC'};
+    let pixelPatch={status:'NO_MATCHING_FILLED_AND_STROKED_PAINT_ARC'};
     if(best&&canvas&&actualRect){
       try{
         const ctx=canvas.getContext('2d'),ratioX=canvas.width/Math.max(1,actualRect.width),ratioY=canvas.height/Math.max(1,actualRect.height);
         const tr=best.arc.transform;
         const radiusCssX=best.arc.r*Math.hypot(tr.a,tr.b)/ratioX;
         const radiusCssY=best.arc.r*Math.hypot(tr.c,tr.d)/ratioY;
-        const lineCssX=best.arc.lineWidth*Math.hypot(tr.a,tr.b)/ratioX;
-        const lineCssY=best.arc.lineWidth*Math.hypot(tr.c,tr.d)/ratioY;
+        const lineCssX=best.lineWidth*Math.hypot(tr.a,tr.b)/ratioX;
+        const lineCssY=best.lineWidth*Math.hypot(tr.c,tr.d)/ratioY;
         const cxFloat=target.screen.x*ratioX,cyFloat=target.screen.y*ratioY;
         const cx=Math.round(cxFloat),cy=Math.round(cyFloat);
         const rx=Math.max(2,Math.ceil(Math.max(radiusCssX+lineCssX+2,radiusCssY+lineCssY+2)*ratioX));
@@ -455,6 +510,7 @@ async function inspectStandaloneNewtonTarget(page,stock){
         }
         pixelPatch={status:'SAMPLED',ratio:{x:ratioX,y:ratioY},centerBacking:{x:cxFloat,y:cyFloat,nearestPixel:{x:cx,y:cy}},
           markerCssRadius:{x:radiusCssX,y:radiusCssY},markerCssLineWidth:{x:lineCssX,y:lineCssY},
+          actualFillStyle:best.fillStyle,actualStrokeStyle:best.strokeStyle,
           sampleRectBacking:{left,top,right,bottom},sampledPixels,goldCorePixels,whiteStrokePixels,
           goldCoreVisible:goldCorePixels>0,whiteStrokeVisible:whiteStrokePixels>0,
           visible:goldCorePixels>0&&whiteStrokePixels>0};
@@ -482,13 +538,19 @@ async function inspectStandaloneNewtonTarget(page,stock){
       viewportMeasured,canvasRect:actualRect?{left:actualRect.left,top:actualRect.top,width:actualRect.width,height:actualRect.height}:null,
       backing:canvas?{width:canvas.width,height:canvas.height}:null,
       arcCandidates:arcs.slice(0,20).map(x=>({distance:x.distance,css:x.arc.css,r:x.arc.r,
-        fillStyle:x.arc.fillStyle,strokeStyle:x.arc.strokeStyle,lineWidth:x.arc.lineWidth,
-        transform:x.arc.transform,paintState:x.paintState,paintHandle:x.paintHandle})),
+        fillStyleAtArc:x.arc.fillStyle,fillStyleAtFill:x.fillStyle,
+        strokeStyleAtArc:x.arc.strokeStyle,strokeStyleAtStroke:x.strokeStyle,lineWidthAtArc:x.arc.lineWidth,
+        lineWidthAtStroke:x.lineWidth,directTargetsAtPaint:x.paintTargets,
+        paintStateFromPreviousDataset:x.paintState,telemetryAtPaint:x.telemetryAtPaint,
+        handleAtPaint:x.handleAtPaint,sameCurrentTarget:x.sameCurrentTarget})),
       matchedPaintArcs:matched.slice(0,10).map(x=>({distance:x.distance,css:x.arc.css,r:x.arc.r,
-        fillStyle:x.arc.fillStyle,strokeStyle:x.arc.strokeStyle,lineWidth:x.arc.lineWidth,
-        transform:x.arc.transform,paintState:x.paintState,paintHandle:x.paintHandle})),
+        fillStyleAtArc:x.arc.fillStyle,fillStyleAtFill:x.fillStyle,
+        strokeStyleAtArc:x.arc.strokeStyle,strokeStyleAtStroke:x.strokeStyle,
+        lineWidthAtArc:x.arc.lineWidth,lineWidthAtStroke:x.lineWidth,
+        transform:x.arc.transform,directTargetsAtPaint:x.paintTargets,
+        paintStateFromPreviousDataset:x.paintState})),
       pixelPatch,rawArcCount:all.length,layerNames:layers,mode:targets?.mode,stateMode:targets?.stateMode,
-      time:targets?.time,masked:targets?.masked,selectedPreset};
+      time:targets?.time,masked:targets?.masked};
   },{id:'sf-canvas',handleId:stock.handle,expectedMode:stock.mode,expectedPreset:stock.preset,
     expectedInput:stock.input,expectedValue:stock.initial,expectedLabel});
   return {status:observed.status,expectedLabel,contract,targetObservation:observed};
@@ -932,9 +994,16 @@ async function captureHostContract(page,host,stock){
       byPaintState[stateKey]=(byPaintState[stateKey]||0)+1;
     }
     const parsedAtPaint=all.slice(-40).map(a=>{
-      let direct=null;try{direct=JSON.parse(a.directTargetsAtPaint||'null')}catch{}
-      return {css:a.css,r:a.r,fillStyle:a.fillStyle,strokeStyle:a.strokeStyle,lineWidth:a.lineWidth,
-        transform:a.transform,datasetAtPaint:a.datasetAtPaint,directTargetsAtPaint:direct};
+      let directAtArc=null,directAtFill=null,directAtStroke=null;
+      try{directAtArc=JSON.parse(a.directTargetsAtPaint||'null')}catch{}
+      try{directAtFill=JSON.parse(a.directTargetsAtFill||'null')}catch{}
+      try{directAtStroke=JSON.parse(a.directTargetsAtStroke||'null')}catch{}
+      return {css:a.css,r:a.r,fillStyleAtArc:a.fillStyle,fillStyleAtFill:a.fillStyleAtFill??null,
+        strokeStyleAtArc:a.strokeStyle,strokeStyleAtStroke:a.strokeStyleAtStroke??null,
+        lineWidthAtArc:a.lineWidth,lineWidthAtFill:a.lineWidthAtFill??null,lineWidthAtStroke:a.lineWidthAtStroke??null,
+        transform:a.transform,datasetAtArc:a.datasetAtPaint,datasetAtFill:a.datasetAtFill??null,
+        datasetAtStroke:a.datasetAtStroke??null,directTargetsAtArc:directAtArc,
+        directTargetsAtFill:directAtFill,directTargetsAtStroke:directAtStroke};
     });
     return {host,protocol:location.protocol,viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
       selectedPreset:select?.value??null,rendered,renderedRaw,renderedKeys:rendered?Object.keys(rendered):[],
@@ -962,15 +1031,23 @@ async function probeStandaloneNewtonLayerRefresh(page,stock){
   const summarize=async(label)=>page.evaluate(({id,key,value,label})=>{
     const rows=window.__o01ArcCalls.filter(a=>a.canvas===id);
     const current=rows.filter(a=>{
-      try{const p=JSON.parse(a.datasetAtPaint||'null');
-        return p?.mode==='newtons-rings'&&p?.t===0&&Number.isFinite(p[key])&&Math.abs(p[key]-value)<1e-9;
+      try{
+        const raw=a.directTargetsAtStroke||a.directTargetsAtFill||a.directTargetsAtPaint||'null';
+        const p=JSON.parse(raw),handle=p?.handles?.find(h=>h?.id==='newton-curvature');
+        return p?.mode==='newtons-rings'&&p?.stateMode==='newtons-rings'&&p?.time===0&&
+          p?.masked===false&&p?.layers?.includes('apparatus')&&handle?.paintEnabled===true&&
+          handle?.label==='R='+Number(value).toFixed(2)+' m';
       }catch{return false}
     });
     let targets=null;try{targets=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.o01DirectTargets||'null')}catch{}
     return {label,rawArcCount:rows.length,currentNewtonStockArcCount:current.length,
-      currentNewtonStockArcs:current.slice(-40).map(a=>({r:a.r,fillStyle:a.fillStyle,strokeStyle:a.strokeStyle,
-        lineWidth:a.lineWidth,css:a.css,transform:a.transform,datasetAtPaint:a.datasetAtPaint,
-        directTargetsAtPaint:a.directTargetsAtPaint})),directTargets:targets};
+      currentNewtonStockArcs:current.slice(-40).map(a=>({r:a.r,
+        fillStyleAtArc:a.fillStyle,fillStyleAtFill:a.fillStyleAtFill??null,
+        strokeStyleAtArc:a.strokeStyle,strokeStyleAtStroke:a.strokeStyleAtStroke??null,
+        lineWidthAtArc:a.lineWidth,lineWidthAtStroke:a.lineWidthAtStroke??null,css:a.css,transform:a.transform,
+        datasetAtArc:a.datasetAtPaint,datasetAtFill:a.datasetAtFill??null,datasetAtStroke:a.datasetAtStroke??null,
+        directTargetsAtArc:a.directTargetsAtPaint,directTargetsAtFill:a.directTargetsAtFill??null,
+        directTargetsAtStroke:a.directTargetsAtStroke??null})),directTargets:targets};
   },{id:canvasId('file'),key:stock.input,value:stock.initial,label});
   const beforeToggle=await summarize('before-layer-refresh');
   if(initialChecked){
@@ -1140,6 +1217,7 @@ try{
   const holds=report.cases.filter(item=>item.status==='HOLD');
   report.status=failures.length?'OPEN_WITH_FAILURES':holds.length?'OPEN_WITH_HOLDS':'PASS_SCOPED';
   if(failures.length)throw new Error('O01 file-only Newton audit has failing rows; inspect exact source, raw traces, and before/after images.');
+  if(holds.length)throw new Error('O01 file-only Newton audit remains HOLD; standalone target eligibility or actual pixels/hover have not been proven.');
 }catch(error){
   if(report.status!=='OPEN_WITH_HOLDS')report.status='FAIL';
   report.error=String(error?.stack??error);throw error;
