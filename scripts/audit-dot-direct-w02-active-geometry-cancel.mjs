@@ -281,7 +281,10 @@ async function runActiveCancel(file){
     opened=await openHost(file);Object.assign(row,opened.row);
     const page=opened.page,initial=opened.initial;
     const touch=await openNativeTouch(page);cdp=touch.cdp;row.touchEnvironment=touch.info;
-    const start=initial;
+    await sync(page);
+    const start=await read(page,file);
+    assertT0(start,30,row.host+' baseline after touch setup');
+    assert.deepEqual(snapshot(start),snapshot(initial),row.host+' touch emulation setup does not change physical state');
     const gesture=geometryGesture(start,34,row.host+' active geometry move');
     const startHit=await canvasHit(page,file,gesture.start.page),endHit=await canvasHit(page,file,gesture.end.page);
     assert.ok(startHit.exactCanvas&&endHit.exactCanvas,row.host+' actual start/end points hit-test to exact canvas');
