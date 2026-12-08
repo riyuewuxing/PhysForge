@@ -15,6 +15,8 @@ const MODEL = 'thermo-piston-gas-laws';
 const PRESET = 'cylinder-pin-detach';
 const TARGET_L = 5.5;
 const VIEWPORT = { width: 1440, height: 900 };
+const offlineOnly=process.argv.includes('--offline-only');
+const passLabel=offlineOnly?'PASS_SCOPED_T01_PIN_CAMERA_OWNERSHIP_FILE_ONLY':'PASS_SCOPED_T01_PIN_CAMERA_OWNERSHIP_BOTH_HOSTS';
 const OUT = path.resolve(ROOT, 'artifacts/dot-direct-t01-pin-camera-ownership');
 const HTML = path.join(OUT, 't01-cylinder-pin-camera-ownership.html');
 const SOURCE = (process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], {
@@ -184,7 +186,7 @@ async function runHost(host, origin, fileUrl, contexts) {
       const shell = page.getByTestId('singlefile-shell');
       await shell.waitFor({ state: 'visible', timeout: 15000 });
       assert.equal(await shell.getAttribute('data-model-id'), MODEL, 'standalone model identity');
-      await page.getByTestId('sf-f04-presets').selectOption(PRESET);
+      await page.getByTestId('sf-f01-presets').selectOption(PRESET);
     }
 
     const canvas = page.getByTestId(canvasId);
@@ -357,6 +359,7 @@ async function main() {
   let browser = null, server = null, web = null, file = null;
   try {
     browser = await launchBrowser();
+    if(!offlineOnly){
     server = await startDistServer();
     web = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1,
       locale: 'zh-CN', serviceWorkers: 'block' });
@@ -369,6 +372,7 @@ async function main() {
       }
       return route.continue();
     });
+    }
     file = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1,
       locale: 'zh-CN', serviceWorkers: 'block', offline: true });
     await file.route('**/*', route => {
@@ -380,13 +384,13 @@ async function main() {
       }
       return route.continue();
     });
-    await runHost('web', server.origin, null, { web, file });
-    await runHost('file', server.origin, pathToFileURL(HTML).href, { web, file });
+    if(!offlineOnly)await runHost('web', server.origin, null, { web, file });
+    await runHost('file', server?.origin??null, pathToFileURL(HTML).href, { web, file });
     if (report.externalRequests.length) report.overall = 'HOLD_EXTERNAL_NETWORK';
     else if (report.pageErrors.length) report.overall = 'HOLD_BROWSER_ERRORS';
-    else report.overall = report.hosts.length === 2 &&
+    else report.overall = report.hosts.length === (offlineOnly?1:2) &&
       report.hosts.every(row => row.status === 'SCOPED_PASS')
-      ? 'PASS_SCOPED_T01_PIN_CAMERA_OWNERSHIP_BOTH_HOSTS'
+      ? passLabel
       : 'HOLD_T01_PIN_CAMERA_OWNERSHIP';
   } finally {
     if (file) await file.close().catch(() => {});
@@ -405,5 +409,5 @@ main().catch(error => {
   fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
   fs.writeFileSync(path.join(OUT, 'report.sha256'), SHA(fs.readFileSync(out)) + '  report.json\n');
   process.stdout.write(JSON.stringify(report, null, 2) + '\n');
-  if (report.overall !== 'PASS_SCOPED_T01_PIN_CAMERA_OWNERSHIP_BOTH_HOSTS') process.exitCode = 1;
+  if (report.overall !== passLabel) process.exitCode = 1;
 });

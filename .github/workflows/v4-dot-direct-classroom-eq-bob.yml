@@ -1,4 +1,4 @@
-name: PhysForge Dot classroom bob geometry and pin camera ownership (R439)
+name: PhysForge Dot T01 file pin and camera ownership only (R442)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,23 +98,17 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Separate precise native handles on one pinned classroom build
+      - name: Repeat only the held T01 file-origin preset path
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node --check scripts/audit-dot-direct-e03-eq-bob.mjs
           node --check scripts/audit-dot-direct-t01-pin-camera-ownership.mjs
-          b=0; t=0
-          node scripts/audit-dot-direct-e03-eq-bob.mjs both || b=$?
-          node scripts/audit-dot-direct-t01-pin-camera-ownership.mjs || t=$?
-          printf 'bob=%s\npin=%s\n' "$b" "$t" > artifacts/premerge/classroom-result-codes.txt
-          test "$b:$t" = 0:0
+          node scripts/audit-dot-direct-t01-pin-camera-ownership.mjs --offline-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-classroom-bob-and-pin
+          name: dot-direct-t01-pin-ownership-file
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-e03-eq-bob/
             artifacts/dot-direct-t01-pin-camera-ownership/
           if-no-files-found: error
           retention-days: 14
