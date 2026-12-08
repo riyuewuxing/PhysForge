@@ -281,6 +281,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
       }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round(15*mark),m.len(.105))));
     }
     ctx.restore();
+    if(ctx.canvas?.dataset)ctx.canvas.dataset.advancedMechanicsView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
     if(ctx.canvas?.dataset)ctx.canvas.dataset.advancedMechanicsRendered=JSON.stringify({
       t:s.t,mode:p.mode,bounds:advancedViewBounds(s,p,vp),params:p,obs:computeObservables(s,p),
       ...(p.mode==='double-pendulum'?{bobs:pendulumBobs(s.dpState,p),shadow:pendulumBobs(s.dpShadow,p),state:s.dpState,shadowState:s.dpShadow,points:s.poincarePts}

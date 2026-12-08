@@ -9,7 +9,8 @@ const chosen=process.argv[2],specs={
  e04:{model:'em-induction-double-rod',preset:'single-rod-capacitor',view:'inductionView',physics:'inductionRendered',group:'rod1-inputs',initial:s=>s.rodMode==='single'&&s.v1===4},
  b4:{model:'builder-mechanics-lab',preset:'elastic-equal-mass',view:'b4Viewport',physics:'b4Rendered',group:null,initial:s=>s.scenario==='elastic-collision'&&s.primaryVx>0},
  b5:{model:'builder-custom-ode-lab',preset:'harmonic-undamped',view:'odeView',physics:'odeRendered',group:'b5-model-inputs',initial:s=>s.template==='harmonic-custom'&&s.x===1.5},
- m03:{model:'mech-constrained-velocity',preset:'dual-rope-asymmetric',view:'constrainedViewport',physics:'constrainedRendered',group:'m03-right-rope',initial:s=>s.mode==='dual-rope-pull'&&s.xA===1.5}
+ m03:{model:'mech-constrained-velocity',preset:'dual-rope-asymmetric',view:'constrainedViewport',physics:'constrainedRendered',group:'m03-right-rope',initial:s=>s.mode==='dual-rope-pull'&&s.xA===1.5},
+ c02:{model:'comp-chaos-normal-coriolis',preset:'coupled-normal-modes-beat',view:'advancedMechanicsView',physics:'advancedMechanicsRendered',group:'normal-mode-inputs',initial:s=>s.mode==='normal-modes'&&s.params.normalExcite==='single-beat'}
 },spec=specs[chosen],html=process.argv[3],source=process.env.GITHUB_SHA;
 const webOnly=html==='--web-only';
 assert.ok(spec&&html);assert.match(source??'',/^[a-f0-9]{40}$/);
@@ -29,7 +30,7 @@ try{
   p.on('request',r=>{if(/^https?:/.test(r.url())&&(offline||!r.url().startsWith(site.origin+'/')))row.errors.push(r.url());});
   const cv=p.getByTestId(id),read=()=>cv.evaluate((el,{view,physics})=>({r:el.getBoundingClientRect().toJSON(),v:JSON.parse(el.dataset[view]||'null'),s:JSON.parse(el.dataset[physics]||'null')}),{view:spec.view,physics:spec.physics});
   const capture=async tag=>{const file=host+'-'+tag+'.png',buf=await p.screenshot({path:out+'/'+file});row.images.push({file,bytes:buf.length,sha256:h(buf)});};
-  const stable=s=>chosen==='b4'?Object.fromEntries(Object.entries(s).filter(([key])=>key!=='rapierActive')):s;
+  const stable=s=>['b4','c02'].includes(chosen)?Object.fromEntries(Object.entries(s).filter(([key])=>key!==(chosen==='b4'?'rapierActive':'bounds'))):s;
   async function scaleChange(prior){await p.waitForFunction(({id,key,prior})=>Math.abs(JSON.parse(document.querySelector('[data-testid="'+id+'"]').dataset[key]).scale-prior)>1e-5,{id,key:spec.view,prior},{timeout:3500});return (await read()).v;}
   try {
    await p.goto(offline?pathToFileURL(resolve(html)).href:site.origin+'/PhysForge/?model='+spec.model);

@@ -27,7 +27,7 @@ const PINS=[
   ['simulations/em-3d-magnetic-fields/plugin.ts','44dc821161ba4601464d202c88b8fb362268a4ff'],
   ['simulations/em-3d-magnetic-fields/engine.ts','63abd781e78423ba7d718c91cabe807105805ed5'],
   ['simulations/em-3d-magnetic-fields/presets.ts','9a96f1632662e0e3310340f3448e90c4dbc53493'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx','0298080b2eacff90d462f9d57d6bab190a317946'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx','d4b1591e94235e97a26d4aa10b488d8105913a6f'],
   ['apps/singlefile-exporter/export.mjs','0e8099e5bec793ccf75c72a2d57f983a6eec17bc'],
   ['apps/singlefile-exporter/package.json','fbd199d834391e0b58b32aa9d12ba30bb269bad9'],
   ['scripts/visual-audit.mjs','d16be8bfe52288d66dd30804c570b8ebee7d2c45'],
@@ -254,7 +254,8 @@ async function main(){
     canvasHash:await canvasHash()};
   check('reversing current reverses B and the Lorentz force but preserves field magnitude, speed and kinetic energy',
     dot(vector({x:p0.bxT,y:p0.byT,z:p0.bzT}),vector({x:p1.bxT,y:p1.byT,z:p1.bzT}))<0&&
-    Math.abs(norm(vector(p0.velocity))-norm(vector(p1.velocity)))<1e-12&&
+    dot(report.before.state.actualA,report.after.state.actualA)<0&&
+    Math.abs(norm(vector({x:p0.vx,y:p0.vy,z:p0.vz}))-norm(vector({x:p1.vx,y:p1.vy,z:p1.vz})))<1e-12&&
     Math.abs(Number(p0.ke)-Number(p1.ke))<1e-12&&
     Math.abs(afterMagnitudeNum-beforeMagnitudeNum)<0.001,
     {before:{B:{x:p0.bxT,y:p0.byT,z:p0.bzT},ke:p0.ke,velocity:p0.velocity,magnitude:beforeMagnitude},
