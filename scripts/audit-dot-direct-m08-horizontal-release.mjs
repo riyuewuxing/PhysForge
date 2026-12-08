@@ -22,7 +22,7 @@ const PINS=[
   ['simulations/mech-spring-separation/presets.ts','f2f14ccf9fcbf4974bf932be92dbef5db16cfdfd'],
   ['apps/web/src/components/SimulationStage.tsx','ba809390414e80796bebd14a65d1dc8b1c7fc5e1'],
   ['apps/web/src/components/RightControlPanel.tsx','efac3d0d7d139e90e03513148dd24e8ec9439a62'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx','7c2d8e9e69e54054f3a95994920d801c05187f3f'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx','a57f7e5b3e1762ed8d66df25ca39276a01783fa3'],
   ['apps/singlefile-exporter/export.mjs','95ebdc93b3b0e132f4d81fb29feed30c2842331a'],
   ['packages/sim-sdk/src/visualKit.ts','fd2964fd757e77b2473f167a4df79a81a3540832']
 ];

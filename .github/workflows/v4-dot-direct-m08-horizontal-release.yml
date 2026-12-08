@@ -1,4 +1,4 @@
-name: PhysForge Dot M08 classroom horizontal spring separation (R400)
+name: PhysForge Dot M08 classroom horizontal spring separation (R403)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -18,6 +18,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          fetch-depth: 24
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -75,7 +76,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = ba809390414e80796bebd14a65d1dc8b1c7fc5e1
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 7c2d8e9e69e54054f3a95994920d801c05187f3f
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = a57f7e5b3e1762ed8d66df25ca39276a01783fa3
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
