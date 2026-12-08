@@ -1,4 +1,4 @@
-name: PhysForge Dot T02 visible same-control stable immersive layer (R157)
+name: PhysForge Dot T02 two exact raster restoration pending rows (R167)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,7 +80,7 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Measure same-camera immutable T02 layer moments only
         run: |
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t02-views.mjs --scope=web-immersive-layer-only
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t02-views.mjs --scope=web-immersive-layer-pending-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
