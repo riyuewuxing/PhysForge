@@ -58,6 +58,8 @@ describe('C01 direct manipulation contract',()=>{
   it('keeps local scalars honest about the schematic race icon and active slip physics',()=>{
     const flat=params(0,{scenario:'flat-bowling-slip'});
     const race=params(0,{scenario:'incline-race'});
+    const body=rollingScene(createInitialState(flat),flat).selected;
+    expect(plugin.getDirectScalarGroups?.(flat)[0]?.position).toEqual({x:body.center.x+body.radius+.20,y:body.center.y});
     expect(plugin.getDirectScalarGroups?.(flat)[0]?.keys).toEqual(['shape','massKg','muK']);
     expect(plugin.getParamFields?.(flat).find(f=>f.key==='muK')?.label).toContain('仅打滑段生效');
     expect(plugin.getDirectScalarGroups?.(race)[0]?.keys).toEqual(['shape','massKg','radiusM']);

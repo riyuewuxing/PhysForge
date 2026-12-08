@@ -84,8 +84,9 @@ async function run(c,i){
  }finally{await ctx.close();}
 }
 try{
- for(let i=0;i<cases.length;i++)await run(cases[i],i);
- assert.equal(report.rows.length,cases.length);
+ const indices=process.env.PF_DIRECT_COMPOUND_ONLY==='c01'?[0]:[0,1];
+ for(const i of indices)await run(cases[i],i);
+ assert.equal(report.rows.length,indices.length);
  assert.ok(report.rows.every(r=>r.status==='PASS_SCOPED'),JSON.stringify(report.rows));
  assert.deepEqual(report.errors,[]);
 }finally{

@@ -1,0 +1,7 @@
+# R17 real browser red preserved; isolated C01 recheck R19
+
+Exact R17 source `48c6cf57c3ef79d5e53da2b1464808d3c936fa79`; [Run 48017138270](https://github.com/riyuewuxing/PhysForge/actions/runs/48017138270). Web [16148452270](https://github.com/riyuewuxing/PhysForge/actions/runs/48017138270/artifacts/16148452270), offline [16149045190](https://github.com/riyuewuxing/PhysForge/actions/runs/48017138270/artifacts/16149045190). Both original archive SHA-256 values/CRC verified; browser JSON and C01 web HOLD image inspected.
+
+- C02 coupled normal modes: local edit k_c=10→16 N/m on the painted masses/spring, with mouse online and browser-native touch in fully disconnected file://. Rendered angular frequencies were 5 and 7.54983443527075 rad/s, independently √25 and √(25+2×16), with original mass, k_w, excitation and t=0 retained. Scoped proof only.
+- C01 solid sphere: web and file both retained a genuine failure, the friction control was hidden. Its original anchor projected between the actual radius corridor and the angular/linear velocity rails; the shared layout function correctly refused to steal those targets. R19 moves only the flat-slip group beside the actual body rim. No host dimension, event solver, physical constants or hit thresholds changed.
+- R19 repeats C01 only. Its browser script seeks the actual post-edit transition, conservation of contact-point velocity, and actual matched velocity, not merely an accepted click. C02 evidence is retained, not re-run. No model-wide acceptance.
