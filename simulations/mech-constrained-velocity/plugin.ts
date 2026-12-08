@@ -173,10 +173,12 @@ function prescribedSpeedHandle(s:ConstrainedVelocityState):ControlHandle{
     label='v楔→=';
   }
   const position={x:origin.x+axis.x*scale*s.driveSpeed,y:origin.y+axis.y*scale*s.driveSpeed};
-  return {id:'prescribed-speed',label:label+s.driveSpeed.toFixed(1)+' m/s',origin,position,
+  return {id:'prescribed-speed',label:label+s.driveSpeed.toFixed(1)+' m/s',origin,position,requiredLayer:'geometry',
     hitSegment:{from:origin,to:position},handleKind:'vector',showWhenIdle:true,color:'#fb7185',
     onDrag:wp=>{
+      if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
       const requested=((wp.x-origin.x)*axis.x+(wp.y-origin.y)*axis.y)/scale;
+      if(!Number.isFinite(requested))return {};
       return {driveSpeed:Math.max(0,Math.min(5,Math.round(requested*2)/2))};
     }};
 }
@@ -184,8 +186,12 @@ function geometrySizeHandle(s:ConstrainedVelocityState):ControlHandle{
   const D=s.size,a=s.initialAngleDeg*Math.PI/180,minimum=s.mode==='rope-pull-boat' ? 0.5 : 1;
   const sizeFrom=(value:number)=>Number(Math.max(minimum,Math.min(4,minimum+Math.round((value-minimum)/.2)*.2)).toFixed(1));
   const make=(position:Point,label:string,read:(wp:Point)=>number):ControlHandle=>({
-    id:'geometry-size',label,position,handleKind:'point',showWhenIdle:false,color:'#38bdf8',
-    onDrag:wp=>({heightOrLength:sizeFrom(read(wp))})
+    id:'geometry-size',label,position,handleKind:'point',showWhenIdle:false,color:'#38bdf8',requiredLayer:'geometry',
+    onDrag:wp=>{
+      if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+      const requested=read(wp);
+      return Number.isFinite(requested)?{heightOrLength:sizeFrom(requested)}:{};
+    }
   });
   if(s.mode==='rope-pull-boat')return make(s.posB,'H='+D.toFixed(1)+' m',wp=>wp.y);
   if(s.mode==='ladder-wall')return make(s.posB,'L='+D.toFixed(1)+' m',wp=>wp.x/Math.max(1e-12,Math.cos(a)));
@@ -212,8 +218,9 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
   getControlHandles:s=>{
     if(s.t>0)return []; // This is an initial-configuration control, not a moving constraint.
     const h=handle(s);
-    return [{id:'initial-angle',label:'θ₀='+s.initialAngleDeg+'°',...h,handleKind:'angle',showWhenIdle:false,color:'#fbbf24',
+    return [{id:'initial-angle',label:'θ₀='+s.initialAngleDeg+'°',...h,handleKind:'angle',showWhenIdle:false,color:'#fbbf24',requiredLayer:'geometry',
       onDrag:wp=>{
+        if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
         const rad=s.mode==='rope-pull-boat'?Math.atan2(s.size,Math.max(.001,wp.x)):
           s.mode==='ladder-wall'?Math.asin(Math.max(0,Math.min(1,wp.y/s.size))):
           s.mode==='wedge-rod'?Math.atan2(Math.max(0,wp.y),Math.max(.001,h.origin.x-wp.x)):

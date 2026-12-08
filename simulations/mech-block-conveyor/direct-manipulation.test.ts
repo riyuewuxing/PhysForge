@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { visibleControlHandles } from '@physforge/sim-sdk';
 import { degToRad } from '@physforge/physics-core';
 import { createInitialState, stepBlockConveyor, type BlockConveyorParams } from './engine.js';
 import { contactDiagram, world } from './diagram.js';
@@ -18,7 +19,11 @@ describe('M05 direct initial velocity controls',()=>{
     for(const mode of ['conveyor','plank'] as const)for(const angle of [0,37]){
       const p=paramsFor(mode,angle,-1.5,2.5),s=createInitialState(p),handles=model.getControlHandles!(s,p);
       const carrier=handles.find(h=>h.id==='carrier-initial-velocity'),block=handles.find(h=>h.id==='block-initial-velocity');
-      expect(handles).toHaveLength(2);expect(carrier).toBeDefined();expect(block).toBeDefined();
+      expect(handles).toHaveLength(2);expect(handles.every(h=>h.requiredLayer==='forceAndVelocity')).toBe(true);
+      expect(visibleControlHandles(handles,new Set(['forceAndVelocity']))).toEqual(handles);
+      expect(visibleControlHandles(handles,new Set())).toHaveLength(0);
+      for(const h of handles){expect(h.onDrag({x:Number.NaN,y:0})).toEqual({});expect(h.onDrag({x:Number.POSITIVE_INFINITY,y:0})).toEqual({});}
+      expect(carrier).toBeDefined();expect(block).toBeDefined();
       if(!carrier||!block)throw new Error('missing independent initial-velocity control');
       const depth=mode==='conveyor' ? 0.52 : 0.3,carrierN=-depth-0.62;
       const c0=world(p,s.xCarrier,carrierN),c1=world(p,s.xCarrier+.3*s.vCarrier,carrierN);

@@ -380,12 +380,19 @@ export const mechBlockConveyorPlugin = Object.assign(defineSimulationPlugin<
       Math.round(((wp.x-origin.x)*Math.cos(a)+(wp.y-origin.y)*Math.sin(a))/scale*2)/2;
     return [
       {id:'carrier-initial-velocity',label:(isBelt?'v带':'v板₀')+'='+carrierV.toFixed(1)+' m/s',position:carrierPosition,origin:carrierOrigin,
-        hitSegment:{from:carrierOrigin,to:carrierPosition},handleKind:'vector',color:'#fbbf24',showWhenIdle:true,
-        onDrag:wp=>{const speed=projectedSpeed(wp,carrierOrigin);
-          return {[isBelt?'beltVelocity':'plankInitialV']:Math.max(isBelt?-6:-4,Math.min(6,speed))};}},
+        hitSegment:{from:carrierOrigin,to:carrierPosition},handleKind:'vector',color:'#fbbf24',showWhenIdle:true,requiredLayer:'forceAndVelocity',
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+          const speed=projectedSpeed(wp,carrierOrigin);
+          return Number.isFinite(speed)?{[isBelt?'beltVelocity':'plankInitialV']:Math.max(isBelt?-6:-4,Math.min(6,speed))}:{};
+        }},
       {id:'block-initial-velocity',label:'v₁₀='+blockV.toFixed(1)+' m/s',position:blockPosition,origin:blockOrigin,
-        hitSegment:{from:blockOrigin,to:blockPosition},handleKind:'vector',color:'#38bdf8',showWhenIdle:true,
-        onDrag:wp=>({blockInitialV:Math.max(-6,Math.min(8,projectedSpeed(wp,blockOrigin)))})}
+        hitSegment:{from:blockOrigin,to:blockPosition},handleKind:'vector',color:'#38bdf8',showWhenIdle:true,requiredLayer:'forceAndVelocity',
+        onDrag:wp=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+          const speed=projectedSpeed(wp,blockOrigin);
+          return Number.isFinite(speed)?{blockInitialV:Math.max(-6,Math.min(8,speed))}:{};
+        }}
     ];
   },
   getForceVectors:(s,p)=>{

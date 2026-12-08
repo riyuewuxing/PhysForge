@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { visibleControlHandles } from '@physforge/sim-sdk';
 import { createInitialState, stepConstrainedVelocity, type ConstrainedMode, type ConstrainedVelocityParams } from './engine.js';
 import { mechConstrainedVelocityPlugin } from './plugin.js';
 
@@ -25,6 +26,10 @@ describe('M03 direct constraint geometry and prescribed-speed controls',()=>{
     for(const mode of modes){
       const p:ConstrainedVelocityParams={mode,driveSpeed:1.5,heightOrLength:2.4,initialAngleDeg:40,secondarySpeedRatio:.6};
       const s=createInitialState(p),handles=model.getControlHandles!(s,p);
+      expect(handles).toHaveLength(3);expect(handles.every(h=>h.requiredLayer==='geometry')).toBe(true);
+      expect(visibleControlHandles(handles,new Set(['geometry']))).toEqual(handles);
+      expect(visibleControlHandles(handles,new Set())).toHaveLength(0);
+      for(const h of handles){expect(h.onDrag({x:Number.NaN,y:0})).toEqual({});expect(h.onDrag({x:0,y:Number.POSITIVE_INFINITY})).toEqual({});}
       const size=handles.find(h=>h.id==='geometry-size'),speed=handles.find(h=>h.id==='prescribed-speed');
       expect(size,mode).toBeDefined();expect(speed,mode).toBeDefined();
       if(!size||!speed)throw new Error('missing direct geometry/input control for '+mode);
