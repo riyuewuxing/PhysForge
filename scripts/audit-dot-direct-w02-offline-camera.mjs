@@ -194,7 +194,7 @@ async function exportStandalone(){
  }
 }
 async function runFile(browser,exported){
- const row={host:'file:// disconnected standalone',model:MODEL,preset:PRESET,status:'HOLD',network:[],browserErrors:[],events:null};
+ const row={host:'file:// disconnected standalone',model:MODEL,preset:PRESET,status:'HOLD',network:[],browserErrors:[],events:null,gestures:{}};
  let context,page,cdp;
  try{
   assert.ok(exported?.url,'exact standalone W02 HTML was built');

@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 exact standalone native camera only (R194)
+name: PhysForge Dot W02 exact standalone native camera only (R196)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
