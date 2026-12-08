@@ -46,7 +46,7 @@ describe('E08 direct scalar apparatus anchors', () => {
       expect(groups).toHaveLength(8);
       for (const group of groups) {
         expect(group.requiredLayer).toBe('topology');
-        expect(pointHitsVisiblePrimitive(group.position, marks)).toBe(true);
+        expect(pointHitsVisiblePrimitive(group.position, marks), `${group.id} anchor (${group.position.x}, ${group.position.y}) must hit an authored topology primitive`).toBe(true);
         for (const key of group.keys) expect(visibleKeys.has(key)).toBe(true);
       }
       expect(groups.flatMap(group => group.keys)).not.toContain('baselineParallelUsers');
@@ -76,7 +76,7 @@ describe('E08 direct scalar apparatus anchors', () => {
       expect(groups).toHaveLength(2);
       for (const group of groups) {
         expect(group.requiredLayer).toBe('topology');
-        expect(pointHitsVisiblePrimitive(group.position, marks)).toBe(true);
+        expect(pointHitsVisiblePrimitive(group.position, marks), `${group.id} anchor (${group.position.x}, ${group.position.y}) must hit an authored topology primitive`).toBe(true);
       }
     }
   });
