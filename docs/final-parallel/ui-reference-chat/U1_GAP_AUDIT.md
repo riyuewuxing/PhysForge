@@ -35,3 +35,15 @@ Further five drawers baseline public run48012479919, 30/30 open/close/tab cases,
 2. U2 remaining panel hierarchy, formula cards, visual material/typography, fullscreen controls. Confirm gap via current runtime and exact semantic reachability; distinguish known prior gates from new visual-only refinements.
 3. U3 visual composition and subject safety for actual presets; do not alter physical engines/gesture logic. Coordinate shared files with Dot if necessary.
 4. U4 all applicable presets/dual themes and stage/secondary/export checks; prior 42 defaults only, not all presets. No new strict admission. U5 integration only after Dot independently completes and delivers actual evidence.
+
+## Session 02 Turn 1 — same-build gold rereview
+
+Product 4ff55f2b949757ed17af6fdac9974801c8713b70, exact build d95f13d3ee809a7512220634df7b33ddbea66e3e, actual 1024x571 captures in public run48033894815 artifact16156420052, ZIP SHA256 eda06b2792a7bda4412e3e653192d965ac7ee16c083cd901ca68e537aac46e7f. Four original/current pairs opened and visually reviewed. B3/B2 initial screenshots are byte-identical to previous 583c3ef3 product captures; dynamic E04/E10 screenshots differ, so no whole-image regression claim for different simulation states. The exact originals, images and report hashes are covered by session-s02-t01-full-matrix-receipt.json.
+
+- E04: left 52, right 200, scope 369, transport 208 meet approved sizes; right panel height ~478 vs original 397 due to real formulas/energy accounting. Rail/rod composition and live physical charts differ; do not synthesize concept trajectories or remove the measured readouts.
+- B3: right width 200, height ~487 vs 397. Actual incident/refraction angles 35°/59.4° and visible source control differ from concept ray geometry. Preserve physical ray direction and gesture ownership.
+- B2: right width 200, height ~487 vs 375. Real MNA topology/measurements/explicit equations differ from illustration. Preserve reachability and physical validity.
+- E10: stage 1024x571, formula overlay (835.984,15.984,172.031,195.984), close to original edge measurement (835,15,172,196); playback width 255.98 passes approved 256±4 gate though original illustration ~239x61; actual height ~51.95. Coil and field composition differ. Visible body/close-up fit is not a claim that all domain field lines fit. Some arrow/legend layering remains a visual review item, not a demonstrated physics defect.
+- Clean right-panel edge patches at multiple vertical offsets in the top material region now generally differ by ~0–5 RGB levels/channel rather than old large mixed-content ROI difference. Lower samples are not comparable where formula blocks begin at different heights. No new arbitrary material darkening or font reduction. These are raster observations, not inferred exact CSS colors.
+
+All four captured, **NOT pixel-perfect gold signoff**. Existing required semantics/ratio contract controls; remaining nonidentical content must not be erased merely to imitate illustrative originals. Final combined-product review remains U5.
