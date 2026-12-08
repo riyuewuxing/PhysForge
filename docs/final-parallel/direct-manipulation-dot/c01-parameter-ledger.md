@@ -34,7 +34,7 @@ For the race, ideal no-slip acceleration is a_i=g sin(theta)/(1+c_i), distance s
 
 The new runner intentionally excludes solid-sphere-slip-to-roll from its execution list. Its unchanged R19 web-mouse/file-touch receipt is retained as representative physics evidence only; it does not validate the direct geometry handles or the other two presets.
 
-The runner will exercise bowling-backspin-return and four-rigid-bodies-incline-race in both web and disconnected file contexts. Web uses native mouse events; file mode uses browser-native touch pointer events. Both assert that down/move lands on the actual simulation canvas, and report the observed pointerType.
+The runner will exercise bowling-backspin-return and four-rigid-bodies-incline-race in both web and disconnected file contexts. Web uses native mouse events; file mode uses browser-native touch pointer events. Both assert that down/move lands on the actual simulation canvas, and report the observed pointerType. File mode accepts named exports at artifacts/direct-offline-html/comp-rigid-rolling-slip-bowling-backspin-return.html and artifacts/direct-offline-html/comp-rigid-rolling-slip-four-rigid-bodies-incline-race.html; if absent, its generic C01 HTML must provide a preset selector.
 
 Backspin scripted edits:
 1. At t=0, drag the real signed initial-velocity, initial-omega, and body-radius markers to v0=5.0 m/s, omega0=-100 rad/s, R=0.16 m. These are geometry inputs, not canvas pans.
@@ -43,7 +43,7 @@ Backspin scripted edits:
 4. After time advances, assert that the actual scalar group and painted initial handles disappear; stale-pointer movement must not alter initial values.
 
 Race scripted edits:
-1. At t=0, drag the actual selected sphere track to theta=30 degrees.
+1. At t=0, drag the actual selected sphere track to 32 degrees and verify the model snaps the geometry gesture to the 5-degree grid at 30 degrees.
 2. Verify race-properties contains exactly shape, massKg and radiusM. Reject off-grid R=0.13 m (the schema lattice from min 0.06 by 0.02) without changing R. Apply shape=thin-ring, mass=2.5 kg and physical R=0.16 m; assert hidden/irrelevant v0, omega0 and muK are not presented as live fields.
 3. From a live t>0 frame, independently calculate the selected thin-ring acceleration 2.45 m/s^2, s=0.5at^2, v=at and requiredStaticMu=tan(30 degrees)/2. Read back the actual host-computed selected mechanics and the four actually painted text rows; check each shape's a, s and v, with the expected sphere > cylinder > hollow-sphere > ring ordering.
 4. After playback, assert the local scalar group and direct angle marker are unavailable and pointer movement on the former marker does not change theta.
