@@ -502,6 +502,7 @@ async function executeCameraCase(page,file,host,errors,report,row) {
     sameCamera(beforeDrag.view,duringDrag.view,host+' actual bob inverse edit keeps transformed camera stable');
     await page.mouse.up();await waitTwoFrames(page);
     await waitFrameParams(page,file,targetParams);
+    const editTrace=await assertPointerPanTrace(page,file,host+' actual post-camera bob edit');
     const afterDrag=await read(page,file);
     sameCamera(beforeDrag.view,afterDrag.view,host+' after release camera remains stable following bob edit');
     const editOracle=physicalOracle(afterDrag.rendered,targetParams,host+' actual post-camera bob edit independent oracle');
@@ -513,7 +514,7 @@ async function executeCameraCase(page,file,host,errors,report,row) {
       paintedBob:painted,startHit,parametersBefore:paramsBefore,parametersAfter:{lengthL:afterDrag.rendered.lengthL,
         initialAngleDeg:afterDrag.rendered.initialAngleDeg},physicalOracle:editOracle,
       cameraBefore:camera(beforeDrag.view),cameraDuring:camera(duringDrag.view),cameraAfter:camera(afterDrag.view),
-      pointerEvents:await getEvents(page),physicsChangeWasIntentional:true};
+      pointerEvents:editTrace,physicsChangeWasIntentional:true};
     await capture(page,host,'04-post-camera-actual-bob-edit',report,row);
 
     // Canvas double-click resets only the camera. Model reset is explicitly
