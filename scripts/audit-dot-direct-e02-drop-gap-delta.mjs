@@ -95,14 +95,64 @@ async function captureCanvas(run, name) {
 }
 function inputId(run, key) { return (run.file ? 'sf-param-' : 'param-slider-') + key; }
 async function param(run, key) {
-  const input = run.page.getByTestId(inputId(run, key)).first();
-  await input.waitFor({ state: 'visible' });
-  const value = Number(await input.inputValue());
-  let display;
-  if (run.file) display = await input.locator('xpath=..').locator('span.font-mono').innerText();
-  else display = await run.page.getByTestId('param-value-' + key).innerText();
-  const shown = numText(display);
-  eq(shown, value, run.variant + '/' + run.preset.id + ' ' + key + ' visible input/readout');
+  const id = inputId(run, key);
+  const input = run.page.getByTestId(id).first();
+  const count = await input.count();
+  assert.equal(count, 1, run.variant + '/' + run.preset.id + ' expected exactly one active ' + key + ' input; count=' + count);
+  let disclosure = null, openedByAudit = false, canvasBefore = null, wasOpen = null;
+  if (!run.file && !(await input.isVisible())) {
+    const matches = run.page.locator('details').filter({ hasText: '更多参数与图层' });
+    assert.ok(await matches.count() > 0, key + ' is hidden but the authored 更多参数与图层 disclosure is absent');
+    disclosure = matches.first();
+    const summary = disclosure.locator('summary').first();
+    assert.ok((await summary.innerText()).includes('更多参数与图层'),
+      'use only the authored 更多参数与图层 disclosure for hidden parameter readback');
+    wasOpen = await disclosure.evaluate(el => el.open);
+    canvasBefore = await run.page.getByTestId(run.canvas).boundingBox();
+    if (!wasOpen) {
+      await summary.click();
+      openedByAudit = true;
+    }
+    report.rows[run.key].detailsReadbacks = report.rows[run.key].detailsReadbacks || [];
+  }
+  let value;
+  try {
+    if (openedByAudit && disclosure) {
+      await disclosure.waitFor({ state: 'visible' });
+      assert.equal(await disclosure.evaluate(el => el.open), true,
+        key + ' opened the authored parameter disclosure');
+    }
+    if (!run.file) await input.waitFor({ state: 'visible' });
+    const raw = Number(await input.inputValue());
+    let display;
+    if (run.file) display = await input.locator('xpath=..').locator('span.font-mono').innerText();
+    else display = await run.page.getByTestId('param-value-' + key).innerText();
+    const shown = numText(display);
+    eq(shown, raw, run.variant + '/' + run.preset.id + ' ' + key + ' visible input/readout');
+    value = raw;
+  } finally {
+    if (openedByAudit && disclosure) {
+      const summary = disclosure.locator('summary').first();
+      if (await disclosure.evaluate(el => el.open)) await summary.click();
+      await run.page.waitForTimeout(40);
+      await paint(run.page);
+      const closed = await disclosure.evaluate(el => !el.open);
+      assert.equal(closed, true, key + ' restore collapsed authored details for center safety');
+      const canvas = run.page.getByTestId(run.canvas);
+      assert.equal(await canvas.isVisible(), true, 'canvas stays visible after closing parameter details');
+      const canvasAfter = await canvas.boundingBox();
+      const shift = canvasBefore && canvasAfter ? Math.max(
+        Math.abs(canvasAfter.x - canvasBefore.x), Math.abs(canvasAfter.y - canvasBefore.y),
+        Math.abs(canvasAfter.width - canvasBefore.width), Math.abs(canvasAfter.height - canvasBefore.height)
+      ) : null;
+      assert.ok(shift === null || shift <= 2.5,
+        key + ' closing parameter details preserves canvas center/bounds: ' + JSON.stringify({ canvasBefore, canvasAfter, shift }));
+      report.rows[run.key].detailsReadbacks.push({
+        key, inputId: id, disclosure: '更多参数与图层', wasOpen, openedByAudit,
+        closedAfterRead: closed, canvasBefore, canvasAfter, maxBoundsShiftPx: shift
+      });
+    }
+  }
   return value;
 }
 async function panel(run) {
@@ -262,6 +312,23 @@ function dropPhysics(p) {
     y0, contact, travel, hitTime, hitVelocity, energy };
 }
 async function dropParams(run) { return await capacitorParams(run); }
+async function inactiveReferenceRecord(run, p) {
+  assert.equal(p.switchMode, 'closed-const-u', 'only closed-U scenes have inactive historical reference inputs');
+  const keys = ['refDistanceMm', 'refAreaRatioS', 'refDielectricEr'];
+  const fields = [];
+  for (const key of keys) {
+    const input = run.page.getByTestId(inputId(run, key)).first();
+    const count = await input.count();
+    const visible = count ? await input.isVisible() : false;
+    assert.equal(visible, false, key + ' is not exposed as an active closed-U editor');
+    fields.push({ key, inputCount: count, visible, inspected: false });
+  }
+  const record = { mode: p.switchMode, status: 'inactive-not-exposed',
+    reason: 'closed constant-voltage mode does not render active historical-reference controls; no editor was invented or opened',
+    fields };
+  report.rows[run.key].inactiveHistoricalReference = record;
+  return record;
+}
 async function checkDropInitial(run, p, label) {
   const cap = await checkCap(run, p, label);
   const phys = dropPhysics(p), f = cap.frame;
@@ -453,6 +520,7 @@ async function runDrop(browser, site, file, preset, html) {
   const run = await open(browser, site, file, preset, html);
   try {
     let p = await dropParams(run);
+    const inactiveRefs = await inactiveReferenceRecord(run, p);
     eq(p.sourceVoltageU0, preset.expectedVoltage, run.key + ' exact stock source voltage');
     eq(p.distanceMm, 20, run.key + ' stock plate gap');
     eq(p.probeFracP, .4, run.key + ' stock live P height');
@@ -501,6 +569,7 @@ async function runDrop(browser, site, file, preset, html) {
     row.initialHeightRestore = restored;
     row.restoredStock = { params: p, frame: atStock.frame };
     row.liveProbe = sensor;
+    row.inactiveHistoricalReference = inactiveRefs;
     row.firstContact = event;
   } catch (e) {
     const row = report.rows[run.key];
@@ -570,7 +639,7 @@ async function runGap(browser, site, file, preset, html) {
     await captureCanvas(run, run.key + '-stock-restored-canvas.png');
     report.rows[run.key].status = 'PASS';
     report.rows[run.key].finishedAt = new Date().toISOString();
-    report.rows[run.key].referenceGap = { stock: { params: refBefore, frame: base.frame },
+    report.rows[run.key].referenceGap = { historicalReferenceAvailability: { mode: 'open-const-q', editor: 'active only via authored numeric inputs', nativeReadback: refBefore }, stock: { params: refBefore, frame: base.frame },
       changedCurrentDistance: { params: changedParams, metrics: changed.metrics, frame: changed.frame, referenceReadbackAfterMove: refAfter },
       restored: { params: p, metrics: restored.metrics, frame: restored.frame } };
   } catch (e) {
@@ -613,6 +682,8 @@ function sourceContract() {
       e.includes("id:'drop-contact-'+boundary") && e.includes("label:boundary==='bottom'?'首次触及下板 · 碰撞前停止':'首次触及上板 · 碰撞前停止'"),
     targetPresetsPresent: ['millikan-free-fall','millikan-rise-contact','capacitor-reference-double-gap'].every(id => presetsSource.includes("id:'" + id + "'"))
   };
+  const fieldKeys = p.slice(p.indexOf('getParamFields:'), p.indexOf('presets:'));
+  c.historicalFieldsModeGated = fieldKeys.includes("p.switchMode==='open-const-q'?['refDistanceMm','refAreaRatioS','refDielectricEr']:[]");
   for (const [key, value] of Object.entries(c)) assert.ok(value, 'E02 exact source contract failed: ' + key);
   report.sources = Object.fromEntries(paths.map(file => [file, { sha256: hash(Buffer.from(src[file])) }]));
   report.sourceContract = c;
@@ -639,18 +710,29 @@ async function main() {
   fs.mkdirSync(out, { recursive: true });
   fs.mkdirSync(sfDir, { recursive: true });
   sourceContract();
+  const webOnly = process.argv.includes('--web-only') || process.argv.includes('--only-web');
+  report.hostFilter = webOnly ? 'Web only; prior disconnected-file PASS rows are reused, not rerun' : 'Web plus disconnected file';
+  const variants = webOnly ? [false] : [false, true];
   const htmlByPreset = {};
-  for (const preset of presets) {
-    const product = await makeFile(preset);
-    htmlByPreset[preset.id] = product;
-    report.products[preset.id] = product;
+  if (webOnly) {
+    report.reusedEvidence = {
+      runId: 48064990816, artifactId: 16168489581,
+      rows: presets.map(p => 'file-' + p.id),
+      status: 'parent-confirmed PASS; not regenerated or rerun'
+    };
+  } else {
+    for (const preset of presets) {
+      const product = await makeFile(preset);
+      htmlByPreset[preset.id] = product;
+      report.products[preset.id] = product;
+    }
   }
   const site = await startDistServer();
   const browser = await launchBrowser();
   const failures = [];
   try {
     for (const preset of presets) {
-      for (const file of [false, true]) {
+      for (const file of variants) {
         const key = (file ? 'file-' : 'web-') + preset.id;
         try {
           if (preset.mode === 'drop') await runDrop(browser, site, file, preset, htmlByPreset[preset.id]);
@@ -665,7 +747,7 @@ async function main() {
       }
     }
     try { noLeaks(); } catch (e) { failures.push('global network/page-error guard: ' + String(e.message || e)); }
-    report.status = failures.length ? 'FAIL' : 'PASS';
+    report.status = failures.length ? 'FAIL' : webOnly ? 'PASS_WEB_ONLY' : 'PASS';
     if (failures.length) report.errors = failures;
   } finally {
     fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2));

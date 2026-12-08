@@ -1,0 +1,3 @@
+# R185 E02 actual Web-only inspector disclosure
+
+Three exact R181 disconnected file scopes already passed and are not replayed. In actual Web some enabled fields are in the authored real 更多参数与图层 disclosure. Open it only around actual readback, restore initial collapsed UI and check stage geometry before trusted drags. Independent historical reference settings are not editable when the active physical constraint does not expose them. Actual live and reset-only roles, physics oracle, exact render state and three safe classroom setups unchanged. Exact audit `c18d04bedb6604aa7772e7c1eb2843990365f5b9`; actual Web proof pending.

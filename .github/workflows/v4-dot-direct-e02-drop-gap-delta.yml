@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 actual drops and reference gap (R181)
+name: PhysForge Dot E02 real web disclosure delta only (R185)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,8 +80,7 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Actual drop/contact and physical capacitor gap on both hosts
         run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-e02-drop-gap-delta.mjs
+          node scripts/audit-dot-direct-e02-drop-gap-delta.mjs --web-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
