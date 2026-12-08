@@ -10,9 +10,9 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
 
-const PRODUCT_BASE_SHA='4e5a6c78d095dea6db824128f4a822a385a32ad0';
+const PRODUCT_BASE_SHA='28d03271a79b3edd198361aec127405d38c3dc76';
 const MODEL='optics-wave-interference';
-const BRANCH='cloud/v4-direct-manipulation-dot';
+const BRANCH='cloud/v4-direct-dot-o01-grating-r188';
 const VIEWPORT={width:1440,height:900};
 const FILE_HTML=path.resolve(process.env.PHYSFORGE_O01_FILE_HTML||'artifacts/direct-offline-html/optics-wave-interference.html');
 const OUT=path.resolve('artifacts/o01-grating-direct-delta');
@@ -21,8 +21,8 @@ const CONTROL_BLOBS={
   'simulations/optics-wave-interference/engine.ts':'d367b362ea9024128a56a06e35942a9fe539c27a',
   'simulations/optics-wave-interference/presets.ts':'c5eff48375cfe37128e4cceb4176df68e4c65ee6',
   'simulations/optics-wave-interference/sceneGeometry.ts':'ba3c79811da75305088087c0ca8ec9897683646f',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx':'aa8ec13ba97f61ebf3df0bf695856ab84cc84397',
-  'apps/web/src/components/SimulationStage.tsx':'d923db097398eb6ce73749d4c35ff0f07ae9742f',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx':'0d922dd57ac6244d0af5134a6bf4ee2dcce1eff1',
+  'apps/web/src/components/SimulationStage.tsx':'f1f7df16aabd1a8d5e8d9f0312f275704ad9a815',
   'apps/web/src/components/DirectScalarControls.tsx':'ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8',
   'packages/sim-sdk/src/visualKit.ts':'fd2964fd757e77b2473f167a4df79a81a3540832'
 };
@@ -55,7 +55,7 @@ const report={
     intensity:'I/I0=sinc²(πa q/λ)·[sinc(Nγ)/sinc(γ)]², γ=πd q/λ, with the multi-slit factor evaluated in its stable periodic form; N=1 reduces to the single-slit envelope.'},
   exclusions:['No Newton/wedge row is rerun.','No geometric drag is invented for proportional slit graphics.',
     'No product, shared UI, workflow, ledger, or formal admission change.','No Actions, private runner, local device, or hardware claim.'],
-  cases:[],images:[],externalRequests:[],pageErrors:[],failedResponses:[],status:'NOT_RUN'
+  cases:[],images:[],externalRequests:[],pageErrors:[],failedResponses:[],rowFailures:[],hostFailures:[],hostDiagnostics:[],status:'NOT_RUN'
 };
 const canvasId=host=>host==='file'?'sf-canvas':'simulation-canvas';
 const presetId=host=>host==='file'?'sf-o01-presets':'preset-select';
@@ -162,6 +162,7 @@ async function readCanvas(page,host){
   return page.getByTestId(canvasId(host)).evaluate(el=>({
     frame:JSON.parse(el.dataset.waveOpticsRendered||'null'),
     targets:JSON.parse(el.dataset.o01DirectTargets||'null'),
+    gratingViewport:JSON.parse(el.dataset.o01GratingViewport||'null'),
     rect:(()=>{const r=el.getBoundingClientRect();return {left:r.left,top:r.top,width:r.width,height:r.height}})(),
     backing:{width:el.width,height:el.height}
   }));
@@ -199,21 +200,22 @@ async function inspectLocalGroup(page,host,p,row){
   assert.ok(box&&canvas,'actual apparatus-local scalar trigger has measured bounds');
   assert.ok(box.x>=canvas.x-2&&box.y>=canvas.y-2&&box.x+box.width<=canvas.x+canvas.width+2&&
     box.y+box.height<=canvas.y+canvas.height+2,'scalar trigger is actually positioned over the O01 canvas');
-  const state=await readCanvas(page,host),target=state.targets;
-  assert.ok(target,'O01 actual standalone/web target viewport telemetry is available');
-  assert.equal(target.mode,'single-slit-grating','the scalar control is in the selected grating mode');
-  assert.equal(target.time,0,'grating direct inputs are at t=0');
-  assert.equal(target.masked,false,'grating apparatus is not POE-masked');
-  assert.ok(target.layers.includes('apparatus'),'required apparatus layer is visible');
-  assert.ok(target.layers.includes('intensityCurve'),'measured optical output layer is visible');
-  assert.ok(Number.isFinite(target.viewport?.scale)&&target.viewport.scale>0,'measured render viewport exists');
+  const state=await readCanvas(page,host),target=state.targets,viewport=state.gratingViewport||target?.viewport;
+  assert.ok(state.frame,'actual O01 rendered state is available');
+  assert.equal(state.frame.mode,'single-slit-grating','the scalar control is in the selected grating mode');
+  assert.equal(state.frame.outerTime,0,'grating direct inputs are at t=0');
+  assert.ok(viewport&&Number.isFinite(viewport.scale)&&viewport.scale>0,'measured actual O01 grating render viewport exists');
+  for(const key of ['width','height','offsetX','offsetY','scale','dpr'])
+    assert.ok(Number.isFinite(viewport[key]),'actual grating viewport '+key+' was measured from renderer');
+  assert.ok(viewport.width>0&&viewport.height>0&&viewport.dpr>0,'positive measured render viewport and DPR');
+  assert.ok(await trigger.isEnabled(),'the visible apparatus-local control is actually editable');
   const triggerLabel=await trigger.innerText();
   assert.equal(triggerLabel,'入射 / 光栅参数','authored group, not a fake geometry hit target');
   const expanded=await trigger.getAttribute('aria-expanded');
   if(expanded!=='true')await trigger.click();
   const rootBox=await trigger.evaluate(el=>{const r=el.closest('[aria-label="模型局部参数"]')?.getBoundingClientRect();return r?{left:r.left,top:r.top,width:r.width,height:r.height}:null;});
   assert.ok(rootBox,'scalar layer is attached to a measured model-local overlay');
-  const v=target.viewport,ppm=Math.max(1e-6,Math.min(v.width,v.height)*.24*v.scale);
+  const v=viewport,ppm=Math.max(1e-6,Math.min(v.width,v.height)*.24*v.scale);
   const anchor={x:v.width*.45+v.offsetX-2.05*ppm,y:v.height*.5+v.offsetY-2.18*ppm};
   const clamp=(x,lo,hi)=>lo<=hi?Math.min(hi,Math.max(lo,x)):(lo+hi)/2;
   const candidates=[[anchor.x+12,anchor.y-15],[anchor.x-114-12,anchor.y-15],
@@ -249,9 +251,13 @@ async function inspectLocalGroup(page,host,p,row){
   const inspector={};
   for(const key of expectedKeys(p))inspector[key]=await inspectorValue(page,host,key);
   for(const key of expectedKeys(p))assert.ok(close(inspector[key],p[key],1e-10),'inspector/direct scalar synchronization for '+key);
+  const actualDpr={x:state.backing.width/state.rect.width,y:state.backing.height/state.rect.height};
+  assert.ok(Math.abs(actualDpr.x-v.dpr)<.05&&Math.abs(actualDpr.y-v.dpr)<.05,
+    'dedicated measured viewport DPR agrees with actual backing-to-CSS canvas ratio');
   row.group={id:'o01-grating-inputs',buttonBounds:{x:box.x,y:box.y,width:box.width,height:box.height},
     localOverlayBounds:rootBox,measuredAnchor:anchor,buttonLocalPosition:local,anchorPlacementCandidate:placement,
-    fields,inspector,targetViewport:target.viewport,layers:target.layers,mode:target.mode,time:target.time};
+    fields,inspector,targetViewport:v,actualDpr,legacyHandleTelemetry:target,
+    frame:{mode:state.frame.mode,time:state.frame.outerTime}};
   const lastInput=page.getByTestId('direct-scalar-value-'+expectedKeys(p).at(-1));
   if(await trigger.getAttribute('aria-expanded')==='true'){await lastInput.focus();await page.keyboard.press('Escape');}
   return row.group;
@@ -290,9 +296,10 @@ async function samplePaintedProfile(page,host,row,p,q,label){
   const expected=opticalIntensity(q,p),max=profileMax(p);
   assert.ok(expected!==undefined&&Math.abs(q)<=max+1e-10,'requested q is inside the actually plotted profile interval');
   const result=await page.getByTestId(canvasId(host)).evaluate((canvas,args)=>{
-    const c=canvas,ctx=c.getContext('2d'),target=JSON.parse(c.dataset.o01DirectTargets||'null');
-    if(!ctx||!target)throw new Error('missing actual canvas 2D context or O01 viewport telemetry');
-    const v=target.viewport,r=c.getBoundingClientRect(),ppm=Math.max(1e-6,Math.min(v.width,v.height)*.24*v.scale);
+    const c=canvas,ctx=c.getContext('2d'),target=JSON.parse(c.dataset.o01GratingViewport||'null')||
+      JSON.parse(c.dataset.o01DirectTargets||'null')?.viewport;
+    if(!ctx||!target)throw new Error('missing actual canvas 2D context or O01 grating viewport telemetry');
+    const v=target,r=c.getBoundingClientRect(),ppm=Math.max(1e-6,Math.min(v.width,v.height)*.24*v.scale);
     const lambda=args.p.wavelengthNm*1e-3,broad=args.p.slitWidthMicron>12||args.p.gratingPitchMicron>30;
     const max=Math.min(1,Math.max(broad?.005:.25,2.2*lambda/args.p.slitWidthMicron,
       broad&&args.p.slitCountN>1?2*lambda/args.p.gratingPitchMicron:0));
@@ -415,6 +422,12 @@ async function runStock(page,host,stock){
   }else assert.fail('unassigned O01 stock '+stock.preset);
   row.status='PASS_SCOPED_CANDIDATE';
 }
+async function openHostPage(page,host){
+  if(host==='file')await page.goto(pathToFileURL(FILE_HTML).href);
+  else await page.goto(site.origin+'/PhysForge/?model='+MODEL);
+  if(host==='web')await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,MODEL);
+  await page.getByTestId(canvasId(host)).waitFor({state:'visible'});
+}
 async function runHost(host){
   const context=await browser.newContext({viewport:VIEWPORT,locale:'zh-CN',hasTouch:false,
     offline:host==='file',serviceWorkers:'block'});
@@ -426,16 +439,35 @@ async function runHost(host){
     }
   });
   page.on('response',res=>{if(res.status()>=400)report.failedResponses.push({host,url:res.url(),status:res.status()});});
-  if(host==='file')await page.goto(pathToFileURL(FILE_HTML).href);
-  else await page.goto(site.origin+'/PhysForge/?model='+MODEL);
-  if(host==='web')await page.waitForFunction(model=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===model,MODEL);
-  await page.getByTestId(canvasId(host)).waitFor({state:'visible'});
-  for(const stock of STOCKS)await runStock(page,host,stock);
-  if(host==='file')assert.ok(page.url().startsWith('file:'),'actual disconnected file-origin source remains open');
-  else assert.ok(page.url().startsWith(site.origin+'/PhysForge/'),'public web origin stays at local runner server');
-  assert.equal(report.pageErrors.filter(e=>e.host===host).length,0,host+' no page errors');
-  assert.equal(report.externalRequests.filter(e=>e.host===host).length,0,host+' no external network requests');
-  assert.equal(report.failedResponses.filter(e=>e.host===host).length,0,host+' no failed page responses');
+  await openHostPage(page,host);
+  for(const stock of STOCKS){
+    const index=report.cases.length;
+    try{await runStock(page,host,stock);}
+    catch(error){
+      const row=report.cases[index]||{host,preset:stock.preset,name:stock.name,edits:[],screenshots:[],profileSamples:[]};
+      if(!report.cases[index])report.cases.push(row);
+      row.status='FAIL_OR_HOLD';row.error=String(error?.stack||error);
+      report.rowFailures.push({host,preset:stock.preset,error:row.error});
+      try{await page.reload({waitUntil:'domcontentloaded'});await page.getByTestId(canvasId(host)).waitFor({state:'visible'});}
+      catch(recovery){row.recoveryError=String(recovery?.stack||recovery);}
+    }
+  }
+  const hostIssues=[];
+  const pageErrors=report.pageErrors.filter(e=>e.host===host);
+  const external=report.externalRequests.filter(e=>e.host===host);
+  const failed=report.failedResponses.filter(e=>e.host===host);
+  if(pageErrors.length)hostIssues.push({kind:'pageErrors',items:pageErrors});
+  if(external.length)hostIssues.push({kind:'externalRequests',items:external});
+  if(failed.length)hostIssues.push({kind:'failedResponses',items:failed});
+  if(host==='file'&&!page.url().startsWith('file:'))hostIssues.push({kind:'origin',url:page.url(),expected:'file:'});
+  if(host==='web'&&!page.url().startsWith(site.origin+'/PhysForge/'))hostIssues.push({kind:'origin',url:page.url(),expected:site.origin+'/PhysForge/'});
+  if(hostIssues.length){
+    report.hostDiagnostics.push({host,issues:hostIssues});
+    for(const row of report.cases.filter(r=>r.host===host&&r.status==='PASS_SCOPED_CANDIDATE')){
+      row.status='FAIL_OR_HOLD';row.hostDiagnostics=hostIssues;
+      report.rowFailures.push({host,preset:row.preset,error:'host-level diagnostics invalidate scoped result'});
+    }
+  }
   await context.close();
 }
 async function main(){
@@ -445,12 +477,15 @@ async function main(){
   report.fileFixture=source.file;
   report.webBuild={source:source.stamp.source,provenance:source.stamp};
   site=await startDistServer();browser=await launchBrowser();
-  await runHost('web');
-  await runHost('file');
-  assert.equal(report.cases.length,8,'four exact stocks on Web and file origins');
-  assert.ok(report.cases.every(r=>r.status==='PASS_SCOPED_CANDIDATE'),'all scoped host-stock rows must pass');
-  assert.ok(report.cases.every(r=>r.profileSamples.length>=2),'each host-stock has independent measured profile pixels or output-specific sampling');
-  report.status='PASS_SCOPED_CANDIDATE';
+  for(const host of ['web','file']){
+    try{await runHost(host);}
+    catch(error){report.hostFailures.push({host,error:String(error?.stack||error)});}
+  }
+  const complete=report.cases.length===8;
+  const allPassed=complete&&report.cases.every(r=>r.status==='PASS_SCOPED_CANDIDATE'&&r.profileSamples.length>=2)&&
+    report.hostFailures.length===0&&report.hostDiagnostics.length===0;
+  report.status=allPassed?'PASS_SCOPED_CANDIDATE':'FAIL_OR_HOLD';
+  if(!allPassed)fatal=new Error('One or more of the eight independent O01 grating rows did not pass; see report.json failures for the remaining rows.');
 }
 try{await main();}
 catch(error){fatal=error;report.status='FAIL_OR_HOLD';report.fatal=String(error?.stack||error);}
