@@ -1,4 +1,4 @@
-name: PhysForge Dot rolling, compound modes, devices and classroom collisions source R16
+name: PhysForge Dot compound, orbital and classroom mechanics source contracts R21
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -62,11 +62,11 @@ jobs:
       - name: Exact package tests (new mode and physics contracts)
         run: |
           mkdir -p artifacts/direct-packages
-          pnpm exec vitest run simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts simulations/em-eddy-vortex-field/direct-manipulation.test.ts simulations/stse-em-devices-suite/direct-manipulation.test.ts simulations/mech-collision-recoil/direct-manipulation.test.ts --reporter=json --outputFile=artifacts/direct-packages/results.json
+          pnpm exec vitest run simulations/comp-relativity-quantum-tunneling/engine.test.ts simulations/stse-gravity-assist-rendezvous/engine.test.ts simulations/mech-projectile-coupling/direct-manipulation.test.ts --reporter=json --outputFile=artifacts/direct-packages/results.json
           node --input-type=module <<'JS'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const report=JSON.parse(fs.readFileSync('artifacts/direct-packages/results.json','utf8'));
-          const paths=["simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts","simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts","simulations/em-eddy-vortex-field/direct-manipulation.test.ts","simulations/stse-em-devices-suite/direct-manipulation.test.ts","simulations/mech-collision-recoil/direct-manipulation.test.ts"];
+          const paths=["simulations/comp-relativity-quantum-tunneling/engine.test.ts","simulations/stse-gravity-assist-rendezvous/engine.test.ts","simulations/mech-projectile-coupling/direct-manipulation.test.ts"];
           assert.ok(report.success);assert.equal(report.testResults.length,paths.length);
           for(const n of paths){const f=report.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length&&f.assertionResults.every(t=>t.status==='passed'),n);}
           JS

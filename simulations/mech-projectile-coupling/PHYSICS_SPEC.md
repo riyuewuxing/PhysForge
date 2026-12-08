@@ -18,3 +18,12 @@ Canvas、SVG/TikZ 的 DiagramIR 共用同一物理坐标几何源：真实下半
 在线自动取景依据全真空名义域及实际采样扩展、实测右面板/底部示波器安全矩形；不覆盖手动平移、缩放或分镜/随动参考系。初始速度手柄与共享箭头端点同坐标，只在初始状态编辑；当前速度不能被误作初始速度输入。暂停、终止后同步真实画布、顶栏、末曲线样本。
 
 V4 取景修正：真空半圆槽以 $t_{\max}=\min(v_{0y}/g,2R/v_{0x})$（$v_{0x}>0$）给出右槽口以内的保守最大高度；若更早撞击仍包住所有真实轨迹及完整下半圆。存在阻力时保留原真空顶点上界。相机/导出统一等比例坐标，不延伸到出界后未建模轨迹，不改事件积分或速度。
+
+
+## H24 classroom direct-manipulation candidate (M04)
+
+- Scope is deliberately limited to the horizontal classroom throw onto an incline (`mode='incline-flat'`) and the horizontal, zero-launch-angle semicircle-trough case (`mode='semicircle-trough' && launchAngleDeg===0`). The initial-velocity arrow edits only its schema-lattice speed and cannot introduce a new angle by vertical pointer motion.
+- In incline mode, the directly hit `surface` segment maps its slope to `inclineDeg` (15°–60°, 1° step); the same drawn segment is the hit target. In the trough case, the real right-rim point maps radius from the actual center to the schema range and 0.5 m step. The incline scalar group exposes mass and quadratic drag; the trough scalar group exposes mass. These are labelled controls at the initial particle anchor, not changes inferred from apparent particle size.
+- Initial-condition handles are returned only at finite t=0 and require their real visible layer (`construction` for the initial velocity arrow, `surface` for slope/radius). The host scalar controls are initial-frame-only. Non-finite pointer coordinates return the current valid input instead of NaN.
+- `safety-envelope` and non-horizontal trough presets remain `HOLD_DIRECT_MANIPULATION_NOT_AUDITED`: this candidate adds no direct controls to those rows and does not claim their direct-interaction acceptance. No engine equations, event contract, output readouts, DiagramIR or rendering geometry changed.
+- This is a source/test candidate only. Scoped tests, browser interactions, screenshots, offline file:// exercise and strict A–G gates remain pending; no acceptance or formal ledger change is implied.

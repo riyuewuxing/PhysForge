@@ -92,6 +92,7 @@ function inputKey(p:RelativityQuantumParams):string{
   return p.mode==='tdse-tunneling'?JSON.stringify([p.mode,p.potentialShape,p.barrierHeightV0,p.barrierWidth,p.waveMomentumK0,p.packetSigma]):
     JSON.stringify([p.mode,p.lorentzBeta,p.eventX,p.eventCt]);
 }
+export { inputKey as relativityQuantumInputKey };
 export function potentialSupport(V:Float64Array):{first:number;last:number;left:number;right:number;empty:boolean}{
   const first=V.findIndex(v=>v!==0);
   if(first<0){const mid=Math.ceil(-TDSE_X_MIN/TDSE_DX);return {first:mid,last:mid-1,left:0,right:0,empty:true};}

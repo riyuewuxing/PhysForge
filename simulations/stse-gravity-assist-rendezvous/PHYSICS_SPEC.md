@@ -1,5 +1,7 @@
 # S04 局部二体掠飞与圆轨相位比较（教学近似）
 
+Direct manipulation is limited to model inputs at the initial-state boundary: the signed impact-parameter marker edits the existing `impactParam`/`flybySide` inputs; the velocity-vector endpoint edits only the tangential `deltaVFraction` and projects away radial pointer motion. Numeric controls expose independent local parameters without duplicating those graphical variables. The direct handle and scalar-group anchors remain in absolute model-world coordinates. The confirmed `SimulationStage.computeEffectiveViewport` applies the same frame translation to the painted body, craft, trajectory, and these controls; do not subtract the origin a second time. At the initial flyby state, the planet-frame screen coordinates are therefore exactly `(-3.2, ±b)` relative to the painted planet marker at `(0, 0)`. Handles are removed after time advances, and all controls require the visible `orbit` layer. The phase-comparison mode remains explicitly **not an actual rendezvous or docking simulation**.
+
 - 掠飞：行星按局部匀速平移，忽略太阳引力及潮汐；在行星平移系积分二体中心力。不是完整三体动力学。有限距离瞬时速度随位置变化；现有历史等效速率残差是换算至初始半径后的能量诊断，不是无穷远实测速率。局部惯性系能量显示为比动能。
 - 相位比较：中心体归一化引力参数为1，目标初相在坐标及角度中一致；追踪舱连续相角按积分样本累加；首个目标周期的角差取该时刻真实样本。仅用于周期与参考系教学，不是实际交会对接方案。
 

@@ -213,6 +213,37 @@ describe('F12 independently specified scattering and Lorentz evidence (prepared 
     expect(sc.map(c=>c.key)).not.toContain('reflectionProb');
     expect(tc.find(c=>c.key==='reflectionProb')?.label).not.toMatch(/反射率/);
   });
+  it('offers mode-local direct inputs and locks evolving TDSE geometry to its matching initial state',()=>{
+    const plugin=compRelativityQuantumTunnelingPlugin,td=getPreset(0),tdState=createInitialState(td);
+    const tdGroups=plugin.getDirectScalarGroups?.(td)??[];
+    expect(tdGroups.map(g=>g.keys)).toEqual([['waveMomentumK0','packetSigma'],['potentialShape','barrierWidth']]);
+    const activeTd=new Set((plugin.getParamFields?.(td)??plugin.paramSchema).map(f=>f.key));
+    expect(tdGroups.flatMap(g=>g.keys).every(k=>activeTd.has(k))).toBe(true);
+    expect(tdGroups.flatMap(g=>g.keys)).not.toContain('barrierHeightV0');
+    const potentialHandle=plugin.getControlHandles!(tdState,td).find(h=>h.id==='potential-height')!;
+    expect(potentialHandle.requiredLayer).toBe('main');
+    expect(potentialHandle.onDrag({x:Number.NaN,y:potentialHandle.position.y})).toEqual({barrierHeightV0:td.barrierHeightV0});
+    expect(potentialHandle.onDrag({x:potentialHandle.position.x,y:Number.POSITIVE_INFINITY})).toEqual({barrierHeightV0:td.barrierHeightV0});
+    expect(potentialHandle.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({barrierHeightV0:5});
+    const moved=stepRelativityQuantum(tdState,td,.05).nextState;
+    expect(moved.t).toBeGreaterThan(0);
+    expect(plugin.getControlHandles!(moved,td)).toEqual([]);
+    expect(plugin.getControlHandles!(tdState,{...td,barrierWidth:td.barrierWidth+.2})).toEqual([]);
+    expect(plugin.getControlHandles!(tdState,{...td,mode:'minkowski-relativity'})).toEqual([]);
+    const sr=getPreset(2),srGroups=plugin.getDirectScalarGroups?.(sr)??[];
+    expect(srGroups.map(g=>g.keys)).toEqual([['lorentzBeta']]);
+    expect(srGroups[0]!.position).toEqual({x:-2.1+2*sr.lorentzBeta,y:2});
+    const activeSr=new Set((plugin.getParamFields?.(sr)??plugin.paramSchema).map(f=>f.key));
+    expect(srGroups.flatMap(g=>g.keys).every(k=>activeSr.has(k))).toBe(true);
+    expect(srGroups.flatMap(g=>g.keys)).not.toContain('eventX');
+    const eventHandle=plugin.getControlHandles!(createInitialState(sr),sr).find(h=>h.id==='spacetime-event')!;
+    expect(eventHandle.requiredLayer).toBe('main');
+    expect(eventHandle.onDrag({x:Number.NaN,y:eventHandle.position.y})).toEqual({eventX:sr.eventX,eventCt:sr.eventCt});
+    expect(eventHandle.onDrag({x:eventHandle.position.x,y:Number.POSITIVE_INFINITY})).toEqual({eventX:sr.eventX,eventCt:sr.eventCt});
+    expect(eventHandle.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({eventX:6,eventCt:8});
+    const semantics=plugin.timeSemantics;
+    expect(typeof semantics==='function'?semantics(sr):semantics).toBe('static-analytic');
+  });
   it('exports actual potential as well as full-resolution probability density in the tunneling diagram',()=>{
     const p={...getPreset(0),potentialShape:'double-barrier' as const},s=createInitialState(p);
     const d=compRelativityQuantumTunnelingPlugin.exportDiagramIR!(s,p);

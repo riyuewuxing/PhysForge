@@ -92,7 +92,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
 >({
   meta: {
     id: 'stse-gravity-assist-rendezvous',
-    title: '深空引力弹弓与空间站交会对接 (S04)',
+    title: '深空引力弹弓与圆轨相位比较 (S04)',
     textbookRef: '人教版 必修第二册 第七章 · 天体变轨与深空探测 STSE',
     curriculumTags: ['物理观念', '科学思维', '科学态度与责任'],
     difficulty: '压轴专题',
@@ -121,26 +121,63 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     { key: 'deltaHelioEnergy', label: '局部比动能变化 ΔE', unit: '', color: '#4ade80' },
     { key: 'planetFrameSpeedRelErr', label: '行星系速率守恒误差', unit: '', color: '#fbbf24' }
   ],
+  getDirectScalarGroups:(params)=>{
+    if(params.mode==='gravity-assist'){
+      // Anchors stay in the physical world; SimulationStage's effective viewport
+      // projects the same world point into the selected observation frame.
+      return [{id:'gravity-assist-planet-inputs',label:'行星参数',keys:['muPlanet','planetOrbitRadius'],
+        position:{x:params.planetOrbitRadius,y:0},requiredLayer:'orbit'}];
+    }
+    return [{id:'rendezvous-burn-choice',label:'追踪舱初始切向速度方案',keys:['rendezvousBurn'],
+      position:{x:Math.cos(.08),y:Math.sin(.08)},requiredLayer:'orbit'}];
+  },
   getControlHandles: (state, params) => {
-    if (params.mode !== 'gravity-assist') return [];
-    const sign = params.flybySide === 'trailing' ? -1 : 1;
-    return [{
-      id: 'impact-parameter',
-      label: `b=${params.impactParam.toFixed(2)}`,
-      position: {
-        x: params.planetOrbitRadius - 3.2,
-        y: sign * params.impactParam
-      },
-      handleKind: 'point',
-      color: '#4ade80',
-      onDrag: (worldPos) => {
-        const signedDistance = worldPos.y;
-        return {
-          impactParam: Number(Math.max(0.15, Math.min(1.2, Math.abs(signedDistance))).toFixed(2)),
-          flybySide: signedDistance > 0 ? 'leading' : signedDistance < 0 ? 'trailing' : params.flybySide
-        };
-      }
-    }];
+    // Both handles encode initial conditions. Once the physical trajectory has moved,
+    // keep the visible controls from silently describing a trajectory that no longer exists.
+    if(!Number.isFinite(state.t)||Math.abs(state.t)>1e-12)return [];
+    if (params.mode === 'gravity-assist') {
+      const sign = params.flybySide === 'trailing' ? -1 : 1;
+      return [{
+        id: 'impact-parameter',
+        label: `b=${params.impactParam.toFixed(2)}`,
+        position: {x:params.planetOrbitRadius-3.2,y:sign*params.impactParam},
+        handleKind: 'point',
+        requiredLayer:'orbit',
+        color: '#4ade80',
+        onDrag: (worldPos) => {
+          if(!Number.isFinite(worldPos.x)||!Number.isFinite(worldPos.y))return {impactParam:params.impactParam,flybySide:params.flybySide};
+          const signedDistance = worldPos.y;
+          return {
+            impactParam: Number(Math.max(0.15, Math.min(1.2, Math.abs(signedDistance))).toFixed(2)),
+            flybySide: signedDistance > 0 ? 'leading' : signedDistance < 0 ? 'trailing' : params.flybySide
+          };
+        }
+      }];
+    }
+    const {x:px,y:py}=state.pos,{x:vx,y:vy}=state.vel;
+    if(![px,py,vx,vy].every(Number.isFinite))return [];
+    // Normalize after scaling so finite large coordinates do not overflow Math.hypot.
+    const position={x:px+.42*vx,y:py+.42*vy};
+    if(!Number.isFinite(position.x)||!Number.isFinite(position.y))return [];
+    const coordinateScale=Math.max(Math.abs(px),Math.abs(py));
+    if(!(coordinateScale>0))return [];
+    const scaledX=px/coordinateScale,scaledY=py/coordinateScale;
+    const radius=Math.hypot(scaledX,scaledY);
+    if(!Number.isFinite(radius)||radius<=0)return [];
+    const tangent={x:-scaledY/radius,y:scaledX/radius};
+    const sign=params.rendezvousBurn==='prograde-boost'?1:-1;
+    return [{id:'rendezvous-initial-tangential-speed',label:'拖动切向速度端点调整 Δv/v₀',
+      position,origin:state.pos,handleKind:'vector',requiredLayer:'orbit',showWhenIdle:false,showLabelWhenIdle:false,color:'#fcd34d',
+      onDrag:(world)=>{
+        if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {deltaVFraction:params.deltaVFraction};
+        const dx=world.x-state.pos.x,dy=world.y-state.pos.y;
+        const along=(dx*tangent.x+dy*tangent.y)/.42;
+        if(!Number.isFinite(along))return {deltaVFraction:params.deltaVFraction};
+        const raw=sign*(along-1);
+        if(!Number.isFinite(raw))return {deltaVFraction:params.deltaVFraction};
+        const value=Math.round(Math.max(.01,Math.min(.16,raw))*100)/100;
+        return Number.isFinite(value)?{deltaVFraction:value}:{deltaVFraction:params.deltaVFraction};
+      }}];
   },
   referenceFrames: [
     {
@@ -166,7 +203,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',
       modelId: 'stse-gravity-assist-rendezvous',
-      title: '引力弹弓与空间站交会对接',
+      title: '引力弹弓与圆轨相位比较（非对接）',
       params
     }),
     importScene: (dsl) => dsl.params as Partial<GravityAssistRendezvousParams>

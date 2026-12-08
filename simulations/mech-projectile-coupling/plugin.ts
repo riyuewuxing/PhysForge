@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
 import { CLASSROOM_GRAVITY, degToRad } from '@physforge/physics-core';
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ControlHandle, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { projectileCouplingPresets } from './presets.js';
 import { projectileDiagram,projectileInitialView,fitProjectileViewport,projectileBoundsFit,vacuumFarthest,projectileVelocityScale,type ProjectileRole } from './diagram.js';
 import {
@@ -147,24 +147,77 @@ export const mechProjectileCouplingPlugin = Object.assign(defineSimulationPlugin
     { key: 'y', label: '竖直位移 y', unit: 'm', color: '#f472b6' },
     { key: 'totalMechanicalEnergy', label: '机械能 E', unit: 'J', color: '#4ade80' }
   ],
+  getDirectScalarGroups:(params)=>{
+    if(params.mode==='incline-flat')return [{
+      id:'m04-incline-particle-inputs',label:'质点与阻力参数',keys:['mass','dragCoeff'],
+      position:{x:0,y:0},requiredLayer:'surface'
+    }];
+    if(params.mode==='semicircle-trough'&&params.launchAngleDeg===0)return [{
+      id:'m04-trough-particle-mass',label:'质点质量',keys:['mass'],
+      position:{x:0,y:0},requiredLayer:'surface'
+    }];
+    return [];
+  },
   getControlHandles: (s, params) => {
-    if(s.t>0||s.termination)return [];
-    const a = params.mode === 'incline-flat' ? 0 : degToRad(params.launchAngleDeg),k=projectileVelocityScale(s,params);
-    return [
+    // This package deliberately covers only ordinary horizontal textbook cases.
+    // Oblique safety-envelope and escape-rim presets are left untouched/HOLD.
+    const approved=params.mode==='incline-flat'||(params.mode==='semicircle-trough'&&params.launchAngleDeg===0);
+    if(!approved||!Number.isFinite(s.t)||s.t>1e-12||s.termination)return [];
+    const a = params.mode === 'incline-flat' ? 0 : degToRad(params.launchAngleDeg);
+    const k=projectileVelocityScale(s,params);
+    const handles:ControlHandle[]=[
       {
         id: 'launch-vec',
         label: `v₀=${params.v0.toFixed(1)} m/s`,
         position: { x: params.v0 * Math.cos(a) * k, y: params.v0 * Math.sin(a) * k },
         origin: { x: 0, y: 0 },
-        handleKind: 'vector',
+        handleKind: 'vector' as const,
+        requiredLayer:'construction',
         color: '#4ade80',
         showWhenIdle:false,
-        onDrag: (wp) => ({
-          v0:Math.max(1,Math.min(14,Math.round((params.mode==='incline-flat'?Math.max(0,wp.x):Math.hypot(wp.x,wp.y))/k*2)/2)),
-          ...(params.mode==='incline-flat'?{}:{launchAngleDeg:Math.max(0,Math.min(85,Math.round(Math.atan2(Math.max(0,wp.y),Math.max(.001,wp.x))*180/Math.PI/5)*5))})
+        onDrag: (wp:{x:number;y:number}) => ({
+          // These classroom cases are horizontal throws: vertical pointer motion cannot change the initial direction.
+          v0:Number.isFinite(wp.x)?Math.max(1,Math.min(14,Math.round(Math.max(0,wp.x)/k*2)/2)):params.v0
         })
       }
     ];
+    if(params.mode==='incline-flat'){
+      const tan=Math.tan(degToRad(params.inclineDeg));
+      const endX=Math.max(2*params.v0*params.v0*tan/CLASSROOM_GRAVITY,s.x);
+      const end={x:endX,y:-endX*tan};
+      handles.push({
+        id:'incline-angle',
+        label:`θ=${params.inclineDeg}°`,
+        position:end,
+        hitSegment:{from:{x:0,y:0},to:end},
+        handleKind:'point' as const,
+        requiredLayer:'surface',
+        color:'#c4b5fd',
+        onDrag:(wp:{x:number;y:number})=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {inclineDeg:params.inclineDeg};
+          const angle=Math.atan2(Math.max(0,-wp.y),Math.max(.001,wp.x))*180/Math.PI;
+          return {inclineDeg:Math.max(15,Math.min(60,Math.round(angle)))};
+        }
+      });
+    }else{
+      const radius=Math.max(.5,params.troughRadius);
+      handles.push({
+        id:'trough-radius',
+        label:`R=${params.troughRadius.toFixed(1)} m`,
+        position:{x:2*radius,y:0},
+        origin:{x:radius,y:0},
+        handleKind:'radius' as const,
+        requiredLayer:'surface',
+        color:'#c4b5fd',
+        onDrag:(wp:{x:number;y:number})=>{
+          if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {troughRadius:params.troughRadius};
+          const raw=Math.hypot(wp.x-radius,wp.y);
+          const bounded=Math.max(1,Math.min(5,raw));
+          return {troughRadius:Math.round(bounded*2)/2};
+        }
+      });
+    }
+    return handles;
   },
   getForceVectors: (state, params) => {
     const spd = Math.hypot(state.vx, state.vy);
