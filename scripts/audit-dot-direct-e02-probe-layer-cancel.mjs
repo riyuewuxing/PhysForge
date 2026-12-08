@@ -193,12 +193,14 @@ async function selectExactStock(page,host){
 }
 function rect(r){return{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height};}
 function findBox(view,id){const b=view.boxes.find(x=>x.id===id);must(b,'actual capacitor layout has box '+id);return b;}
-function localProbePoint(view,f){
+function localProbePoint(view,f,currentFraction=f){
  const top=findBox(view,'top-plate'),bottom=findBox(view,'bottom-plate');
  const topY=top.bottom-2,bottomY=bottom.top+2;
  const left=top.left+2,right=top.right-2;
  must(right>left&&bottomY>topY,'actual visible plates provide finite probe geometry',{top,bottom});
- return{x:left+.25*(right-left),y:bottomY-f*(bottomY-topY),gapPx:bottomY-topY,plateEdgeY:{top:topY,bottom:bottomY}};
+ const dot=findBox(view,'probe-dot');
+ const center={x:(dot.left+dot.right)/2,y:(dot.top+dot.bottom)/2};
+ return{x:center.x,y:-(f-currentFraction)*(bottomY-topY)+center.y,gapPx:bottomY-topY,plateEdgeY:{top:topY,bottom:bottomY},paintedProbeCenter:center};
 }
 function screenPoint(local,snap){
  return{x:snap.rect.left+local.x*snap.rect.width/snap.view.width,
@@ -300,7 +302,7 @@ async function runHost(browser,host,url,origin){
    hiddenLayerStillHasObservationReadout:typeof hidden.rendered.phiPV==='number'};
 
   // At the former live marker, an actual native drag must be treated only as background camera input.
-  const formerLocal=localProbePoint(hidden.view,fracBeforeHide),formerScreen=screenPoint(formerLocal,hidden);
+  const formerLocal=localProbePoint(beforeHide.view,fracBeforeHide),formerScreen=screenPoint(formerLocal,hidden);
   const startHit=await hitTest(page,host,formerScreen);
   must(startHit.targetCanvas&&startHit.canvasCursor!=='pointer','hidden probe position is a real canvas background point, not a live handle or overlay',startHit);
   await page.mouse.move(formerScreen.x,formerScreen.y);await page.waitForTimeout(60);
@@ -350,7 +352,7 @@ async function runHost(browser,host,url,origin){
 
   // 3. Trusted one-contact probe move, then actual CDP touchCancel. The completed edit is retained.
   const current=await read(page,host),start=screenPoint(localProbePoint(current.view,.5),current);
-  const mid=screenPoint(localProbePoint(current.view,.55),current),last=screenPoint(localProbePoint(current.view,.60),current);
+  const mid=screenPoint(localProbePoint(current.view,.55,.5),current),last=screenPoint(localProbePoint(current.view,.60,.5),current);
   const beforeTouch=current.rendered,beforeTouchParam=await readParam(page,host,'probeFracP');
   close(beforeTouchParam,.5,1e-12,host+' cancellation starts at stock probe fraction');
   const targetHit=await hitTest(page,host,start);must(targetHit.targetCanvas,'native touch starts on actual painted probe canvas point',targetHit);
@@ -412,6 +414,7 @@ async function runHost(browser,host,url,origin){
   const released=await by(page,canvasId(host)).evaluate((el,id)=>!el.hasPointerCapture(id),pointerId);
   must(released,host+' browser canvas no longer holds canceled actual pointer',{pointerId});
   assertIndependentPhysics(afterCancel.rendered,.60,host+' after touchcancel, last committed readout retained');
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});
   const committedCoords=screenPoint(localProbePoint(afterCancel.view,.60),afterCancel);
   await page.mouse.move(committedCoords.x,committedCoords.y);await page.waitForTimeout(80);
   const rearmed=await hitTest(page,host,committedCoords);

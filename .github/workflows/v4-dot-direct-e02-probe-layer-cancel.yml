@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 actual active probe cancellation and hidden-layer guard (R311)
+name: PhysForge Dot E02 actual probe hit, touch cancel and anchored Web camera (R315)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -104,6 +104,11 @@ jobs:
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/direct-offline-html/em-capacitor-millikan.html
           PHYSFORGE_PRODUCT_SHA=165a1f3b5914ea32f71a9c6045cdd84748b1c9b6 node scripts/audit-dot-direct-e02-probe-layer-cancel.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
+      - name: Separate Web camera check on the same exact build
+        if: always()
+        run: |
+          test -e apps/web/dist/t02-build-provenance.json
+          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-web-camera.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -112,5 +117,6 @@ jobs:
             artifacts/premerge/
             artifacts/direct-offline-html/
             artifacts/dot-direct-e02-probe-layer-cancel/
+            artifacts/dot-direct-e02-web-camera/
           if-no-files-found: error
           retention-days: 14

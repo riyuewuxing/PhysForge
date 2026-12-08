@@ -250,10 +250,8 @@ async function runWeb(page){
   const stageRect=rect(await page.getByTestId('stage-canvas-box').evaluate(el=>el.getBoundingClientRect().toJSON()));
   must(zoomPoint.x>=stageRect.left&&zoomPoint.x<=stageRect.right&&zoomPoint.y>=stageRect.top&&zoomPoint.y<=stageRect.bottom,
    'wheel target is within actual stage event listener bounds',{zoomPoint,stageRect});
-  const cx=zoomPoint.x-stageRect.left,cy=zoomPoint.y-stageRect.top;
   must(Math.abs(panned.view.width-stageRect.width)<=2&&Math.abs(panned.view.height-stageRect.height)<=2,
    'wheel event local position maps to actual Viewport dimensions',{viewport:[panned.view.width,panned.view.height],stage:[stageRect.width,stageRect.height]});
-  const anchorBefore=anchor(panned.view,cx,cy);
   await page.mouse.move(zoomPoint.x,zoomPoint.y);await page.waitForTimeout(60);
   const wheelHit=await page.evaluate(({x,y})=>{const el=document.elementFromPoint(x,y),c=document.querySelector('[data-testid="simulation-canvas"]');return{onCanvas:el===c,cursor:c?getComputedStyle(c).cursor:null};},zoomPoint);
   must(wheelHit.onCanvas&&wheelHit.cursor==='grab','wheel cursor is over true canvas background, not a model handle or UI overlay',wheelHit);
@@ -263,13 +261,18 @@ async function runWeb(page){
   const zoomed=await read(page),zoomStateSha=assertPhysicalInvariant(base.rendered,zoomed.rendered,'after anchored wheel zoom');
   assert.equal(zoomStateSha,baselineStateSha,'wheel zoom preserves SHA-256 of complete rendered physical state');
   must(zoomed.view.scale>panned.view.scale,'trusted wheel actually changes camera scale');
-  const anchorAfter=anchor(zoomed.view,cx,cy);
+  const actual=await page.evaluate(()=>window.__e02WebCameraTrace?.wheel??[]);
+  must(actual.length===1&&actual[0].trusted&&actual[0].targetCanvas&&actual[0].defaultPrevented&&
+   Math.abs(actual[0].x-zoomPoint.x)<=1&&Math.abs(actual[0].y-zoomPoint.y)<=1,
+   'actual trusted wheel event resolves requested position within one CSS pixel',actual);
+  const cx=actual[0].x-stageRect.left,cy=actual[0].y-stageRect.top;
+  const anchorBefore=anchor(panned.view,cx,cy),anchorAfter=anchor(zoomed.view,cx,cy);
   close(anchorAfter.x,anchorBefore.x,1e-6,'wheel preserves cursor anchored camera-space x');
   close(anchorAfter.y,anchorBefore.y,1e-6,'wheel preserves cursor anchored camera-space y');
   close(zoomed.view.width,panned.view.width,0,'wheel does not resize virtual viewport width');
   close(zoomed.view.height,panned.view.height,0,'wheel does not resize virtual viewport height');
   row.wheel={point:zoomPoint,stageRect,cameraBefore:camera(panned.view),cameraAfter:camera(zoomed.view),
-   cursorLocal:{x:cx,y:cy},cameraSpaceAnchorBefore:anchorBefore,cameraSpaceAnchorAfter:anchorAfter,
+   trustedWheelClient:{x:actual[0].x,y:actual[0].y},cursorLocal:{x:cx,y:cy},cameraSpaceAnchorBefore:anchorBefore,cameraSpaceAnchorAfter:anchorAfter,
    defaultPreventedExpected:true,renderedStateDigestEqual:true,renderedStateSha256:zoomStateSha,renderedState:zoomed.rendered};
   report.snapshots.afterWheel={rendered:zoomed.rendered,renderedStateSha256:zoomStateSha,view:camera(zoomed.view),boxes:zoomed.view.boxes,canvasRect:rect(zoomed.canvasRect),buffer:zoomed.canvasBuffer};
   row.wheelScreenshot=await capture(page,'e02-closed-stock-web-camera-wheel');
