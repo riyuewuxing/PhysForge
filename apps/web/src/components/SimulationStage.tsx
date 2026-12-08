@@ -151,7 +151,7 @@ import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonan
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { halfLifeRail, halfLifePortrait } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
-import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitThermalReferenceDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
+import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitThermalReferenceDiagram, thermalReferenceBounds, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
@@ -1195,10 +1195,17 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             const tools=document.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
             if(tools&&tools.width>0&&tools.height>0)obstacles.push({role:'dock',rect:{left:tools.left-box.left,right:tools.right-box.left,top:tools.top-box.top,bottom:tools.bottom-box.top}});
           }
-          const lane=measuredDiagramLane(v.width,v.height,obstacles);
-          const inset=Math.max(24,Math.min(v.width,v.height)*.035);
-          const safe={left:Math.max(inset,lane.left),right:Math.min(v.width-inset,lane.right),top:Math.max(inset,lane.top),bottom:Math.min(v.height-inset,lane.bottom)};
-          fit=fitThermalReferenceDiagram(natural,safe)??(cur.presentationMode?fitPresentationDiagram(p.meta.id,pm,natural):fit);
+          // The thermal bounds include authored captions/controls. Use a
+          // modest additional pixel margin around actual overlapping chrome.
+          const edge=Math.max(12,Math.min(v.width,v.height)*.024);
+          const safe={left:edge,right:v.width-edge,top:edge,bottom:v.height-edge};
+          for(const {role,rect:r} of obstacles){
+            if(r.right<=0||r.left>=v.width||r.bottom<=0||r.top>=v.height)continue;
+            if(role==='panel')safe.right=Math.min(safe.right,r.left-edge);
+            else if(role==='dock')safe.bottom=Math.min(safe.bottom,r.top-edge);
+            else safe.top=Math.max(safe.top,r.bottom+edge);
+          }
+          fit=fitThermalReferenceDiagram(natural,safe,pm.mode)??(cur.presentationMode?fitPresentationDiagram(p.meta.id,pm,natural):fit);
         }
         const next=fit?.camera??natural;
         cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;
@@ -2449,7 +2456,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const directTitle=cur.presentationMode&&!requestedStoryDeckRef.current&&v.width>=1000&&v.height>=500&&v.width>v.height
           ?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
         const top=directTitle&&directTitle.height>0
-          ?Math.max(24,directTitle.bottom-box.top+Math.max(12,v.height*.025))
+          ?Math.max(24,directTitle.bottom-box.top+Math.max(2,2*v.height/571))
           :cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
         rippleSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
@@ -3732,7 +3739,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='thermo-cycles-kinetic-md'&&frame&&drawState!==null){
       const s=drawState as ThermoCycleMdState;
-      canvas.dataset.thermalView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:presentationDiagramBounds(p.meta.id,pm,vp),automatic:thermalReferenceAutomatic||denseWorkbenchAutomatic});
+      canvas.dataset.thermalView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:thermalReferenceAutomatic?thermalReferenceBounds(pm.mode):presentationDiagramBounds(p.meta.id,pm,vp),automatic:thermalReferenceAutomatic||denseWorkbenchAutomatic});
       canvas.dataset.thermalRendered=JSON.stringify({...pm,outerTime:frame.t,cycle:s.cycle,initialKineticEnergy:s.initialKineticEnergy,boxSize:s.boxSize,gasSpeeds:s.particles.filter(q=>q.mass===1).map(q=>Math.hypot(q.vx,q.vy)),pollenCount:s.particles.filter(q=>q.mass>2).length,wallGap:s.particles.reduce((m,q)=>Math.min(m,q.x-q.radius,q.y-q.radius,s.boxSize-q.x-q.radius,s.boxSize-q.y-q.radius),s.boxSize),trailCount:s.brownianTrail.length,...p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='thermo-piston-gas-laws'&&frame&&drawState!==null){
