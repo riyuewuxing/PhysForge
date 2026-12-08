@@ -1,4 +1,4 @@
-name: PhysForge Dot object scalar controls and geometry precedence R2
+name: PhysForge Dot direct parameter discovery and discrete controls R3
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,15 +72,17 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Real catalog parameter declarations across the isolated 42 models
+        run: PF_DIRECT_CATALOG_AUDIT=1 node scripts/run-direct-parameters.mjs
       - name: Exact optics engine and direct control tests
         run: |
           mkdir -p artifacts/direct-tests
-          pnpm exec vitest run simulations/optics-ray-studio/engine.test.ts simulations/optics-ray-studio/controls.test.ts simulations/wave-vibration-coupling/engine.test.ts simulations/wave-vibration-coupling/controls.test.ts --reporter=json --outputFile=artifacts/direct-tests/results.json
+          pnpm exec vitest run simulations/optics-ray-studio/engine.test.ts simulations/optics-ray-studio/controls.test.ts simulations/wave-vibration-coupling/engine.test.ts simulations/wave-vibration-coupling/controls.test.ts simulations/circuit-dc-capacitor-mna/plugin.test.ts simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts --reporter=json --outputFile=artifacts/direct-tests/results.json
           node --input-type=module <<'JS'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const r=JSON.parse(fs.readFileSync('artifacts/direct-tests/results.json','utf8'));
-          assert.equal(r.success,true);assert.equal(r.testResults.length,4);
-          for(const n of ['optics-ray-studio/engine.test.ts','optics-ray-studio/controls.test.ts','wave-vibration-coupling/engine.test.ts','wave-vibration-coupling/controls.test.ts']){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
+          assert.equal(r.success,true);assert.equal(r.testResults.length,6);
+          for(const n of ['optics-ray-studio/engine.test.ts','optics-ray-studio/controls.test.ts','wave-vibration-coupling/engine.test.ts','wave-vibration-coupling/controls.test.ts','circuit-dc-capacitor-mna/plugin.test.ts','em-lc-rlc-oscillation/direct-manipulation.test.ts']){const f=r.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length>0&&f.assertionResults.every(t=>t.status==='passed'),n);}
           JS
       - name: Typecheck and build exact scoped web
         run: |
@@ -103,6 +105,7 @@ jobs:
           path: |
             artifacts/direct-tests/
             artifacts/premerge/
+            artifacts/direct-model-param-discovery/
             artifacts/dot-direct-scalar-web/
             artifacts/direct-optics-web/
             artifacts/direct-wave-web/

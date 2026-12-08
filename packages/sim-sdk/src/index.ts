@@ -388,7 +388,7 @@ export interface PluginDefaultViewSpec<TParams extends ParamRecord = ParamRecord
   offsetRatioY?: number | ((params: TParams, viewport: { width: number; height: number }) => number);
 }
 
-/** Explicit numeric inputs at a visible apparatus anchor (world coordinates).
+/** Explicit numeric or discrete inputs at a visible apparatus anchor (world coordinates).
  * Group controls edit initial conditions only; their values are never inferred from geometry. */
 export interface DirectScalarGroup {
   readonly id: string;

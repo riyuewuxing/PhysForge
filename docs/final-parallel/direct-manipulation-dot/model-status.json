@@ -1,7 +1,12 @@
 {
   "scope": 42,
-  "definition": "Full per-parameter browser and physics contract; legacy presence and pilot tests do not count as complete",
   "fullPass": 0,
+  "modelEvidence": {
+    "B3": "R2 scoped browser/file geometry and 5 mixed B3/W01 object-local cases; still not full per parameter",
+    "W01": "R2 scoped browser/file geometry and independent fλ/cancellation; still not full per parameter",
+    "B2": "Candidate model audit/panel conditions+geometry tests; R3 not verified",
+    "E09": "Candidate initial-only properly quantized drive frequency plus tests; R3 not verified"
+  },
   "models": [
     {
       "id": "B1",
@@ -304,7 +309,7 @@
       "model": "exp-mechanics-error-lab",
       "legacySourceInventoryOnly": "tape-ruler-origin",
       "acceptance": "OPEN_NOT_FULL",
-      "owner": null,
+      "owner": "internal-experiments",
       "pilot": null
     },
     {
@@ -312,7 +317,7 @@
       "model": "exp-electrical-error-lab",
       "legacySourceInventoryOnly": "vernier-jaw, micrometer-thimble",
       "acceptance": "OPEN_NOT_FULL",
-      "owner": null,
+      "owner": "internal-experiments",
       "pilot": null
     },
     {

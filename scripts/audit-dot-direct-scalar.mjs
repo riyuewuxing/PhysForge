@@ -48,6 +48,44 @@ async function check(model, file, cases, touch) {
       },{canvasId,c:{...c,inspector:(offline?'sf-param-':'param-slider-')+c.key}});
       report.rows.push({key:c.key,value:Number(c.value),output:c.output,expected:c.expected,also:c.also??null,initialState:true,input:touch?'browser touch + number entry':'mouse + keyboard'});
     }
+    if (model==='wave-vibration-coupling') {
+      const trigger=page.getByTestId('direct-scalar-wave-frequency');
+      const open=async()=>{if(touch)await trigger.tap();else await trigger.click();};
+      const apply=async id=>{
+        const e=page.getByTestId('direct-scalar-value-'+id);
+        const b=e.locator('xpath=..').getByRole('button',{name:'应用'});
+        if(touch)await b.tap();else await b.click();
+      };
+      const rendered=async (key,value)=>await page.waitForFunction(({canvasId,key,value})=>{
+        const frame=JSON.parse(document.querySelector('[data-testid="'+canvasId+'"]')?.dataset.waveRendered||'null');
+        return frame?.[key]===value;
+      },{canvasId,key,value});
+      await open();
+      const causal=page.getByTestId('direct-scalar-value-causalFront');
+      assert.equal(await causal.isChecked(),false);
+      await causal.check();await apply('causalFront');
+      await rendered('causalFront',true);
+      // The real causal wave has not reached the positive-x probe at t=0.
+      await rendered('t',0);await rendered('probeY',0);
+      report.rows.push({key:'causalFront',value:true,initialState:true,actualProbeDisplacement:0});
+      await open();const direction=page.getByTestId('direct-scalar-value-direction');
+      await direction.selectOption('left');await apply('direction');await rendered('direction','left');
+      report.rows.push({key:'direction',value:'left',initialState:true});
+      if(!offline){
+        const details=page.getByTestId('right-control-panel').locator('details').filter({hasText:'更多参数与图层'});
+        if(!await details.evaluate(el=>el.open))await details.locator('summary').click();
+        const layer=details.getByRole('checkbox',{name:'当前时刻 y-x 波形',exact:true});
+        await layer.uncheck();await trigger.waitFor({state:'hidden'});await layer.check();await trigger.waitFor({state:'visible'});
+        report.rows.push({key:'waveform',layerControlsNoInvisibleHits:true});
+      }
+      const play=page.getByTestId(offline?'sf-play-pause':'btn-play-pause').first();
+      await play.click();await trigger.waitFor({state:'hidden'});
+      await page.waitForFunction(id=>JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.waveRendered||'null')?.t>.05,canvasId);
+      await play.click();await trigger.waitFor({state:'hidden'});
+      if(offline)await page.getByRole('button',{name:'复位',exact:true}).click();else await page.getByTestId('btn-reset').first().click();
+      await rendered('t',0);await trigger.waitFor({state:'visible'});
+      report.rows.push({key:'initial-only',runningBlocked:true,pausedLateBlocked:true,resetRestores:true});
+    }
   } finally { await ctx.close(); }
 }
 try {
@@ -57,10 +95,10 @@ try {
   ],false);
   await check('wave-vibration-coupling','wave.html',[
     {preset:'interference-in-phase',group:'wave-sources',key:'phaseDiffDeg',value:'180',invalid:'375',output:'phaseDiffDeg',expected:180,also:{key:'analyticalAmplitude',value:0},frame:'waveRendered',mode:'interference'},
-    {preset:'doppler-sonic-boundary',group:'moving-source',key:'sourceSpeedRatio',value:'0.8',invalid:'1.25',output:'sourceSpeedRatio',expected:0.8,frame:'waveRendered',mode:'doppler'},
+    {preset:'doppler-sonic-boundary',group:'moving-source',key:'sourceSpeedRatio',value:'0.8',invalid:'1.25',output:'sourceSpeedRatio',expected:0.8,also:{key:'sourceSpeed',value:2.4},frame:'waveRendered',mode:'doppler'},
     {preset:'transverse-slope-rule',group:'wave-frequency',key:'frequency',value:'1.7',invalid:'0.1',output:'frequency',expected:1.7,also:{key:'waveSpeed',value:1.7*2.4},frame:'waveRendered',mode:'transverse'},
   ],true);
-  assert.equal(report.rows.length,5);
+  assert.equal(report.rows.length,offline?8:9);
   assert.deepEqual(report.errors,[]);
 } catch(e) {
   report.error=String(e.stack??e);

@@ -413,6 +413,25 @@ export function resolveCircuitSliceCamera(params:CircuitParams,width:number,heig
   return {scale:camera.scale,offsetX:camera.offsetRatioX*width,offsetY:camera.offsetRatioY*height};
 }
 
+/** Editable circuit inputs for the selected topology. Derived voltages, currents,
+ * powers, and capacitor readouts remain outputs; disconnected source values are
+ * deliberately omitted in the open-switch RC discharge state. */
+const activeKeysByTopology = {
+  'divider-lamp': ['topology', 'emf', 'internalR', 'sliderR'],
+  'closed-power': ['topology', 'emf', 'internalR', 'sliderR'],
+  'series-parallel-dynamic': ['topology', 'emf', 'internalR', 'r1', 'r2', 'sliderR'],
+  'rc-transient': ['topology', 'emf', 'internalR', 'r1', 'capacitance', 'switchClosed'],
+  'rc-bridge-charge': ['topology', 'emf', 'internalR', 'r1', 'r2', 'sliderR', 'capacitance'],
+  'nonlinear-lamp-diode': ['topology', 'emf', 'internalR', 'sliderR', 'switchClosed']
+} as const satisfies Record<CircuitParams['topology'], readonly (keyof CircuitParams)[]>;
+
+export function activeCircuitParamKeys(params: CircuitParams): readonly (keyof CircuitParams)[] {
+  const keys = activeKeysByTopology[params.topology];
+  return params.topology === 'rc-transient' && !params.switchClosed
+    ? keys.filter(key => key !== 'emf' && key !== 'internalR')
+    : keys;
+}
+
 /** The web workbench overlays its inspector; fit the measured unobscured
  * lane without changing the canvas, world coordinates or standalone camera. */
 export function resolveCircuitWorkbenchCamera(params:CircuitParams,width:number,height:number,usableWidth:number,safeBottom?:number){
@@ -462,6 +481,7 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
       },
       handleKind: 'point',
       showWhenIdle: !dividerLamp,
+      requiredLayer: 'schematic',
       color: '#f472b6',
       onDrag: (worldPos) => {
         const value = Number.isFinite(worldPos.y)
@@ -483,14 +503,21 @@ export const circuitDcCapacitorMnaPlugin = Object.assign(defineSimulationPlugin<
   },
   exportDiagramIR: (state, params) => params.topology==='divider-lamp' ? exportDividerDiagram(params) : exportTopologyDiagram(state,params),
   paramSchema,
+  getDirectScalarGroups: p => p.topology==='rc-transient'&&!p.switchClosed
+    ? [{id:'capacitor',label:'放电回路参数',keys:['r1','capacitance'],requiredLayer:'schematic',position:{x:1.70,y:0}}]
+    : [{id:'circuit-source',label:'电源参数',keys:['emf','internalR'],requiredLayer:'schematic',
+      position:p.topology==='divider-lamp'?{x:-2.05,y:.167}:{x:-1.70,y:0}}],
   // Persist exact SI values while preserving ordinary classroom slider ranges.
-  getParamFields: p=>paramSchema.map(f=>{
-    if(f.kind!=='number')return f;
-    if(f.key==='internalR')return {...f,max:p.internalR<=5?5:10000,step:p.internalR<=5?.2:1};
-    if(f.key==='r1')return {...f,max:p.r1<=20?20:10000};
-    if(f.key==='capacitance')return p.capacitance<.01?{...f,min:1e-6,max:.01,step:.000001}:{...f,min:.01};
-    return f;
-  }),
+  getParamFields: p=>{
+    const active=new Set<string>(activeCircuitParamKeys(p));
+    return paramSchema.filter(f=>active.has(f.key)).map(f=>{
+      if(f.kind!=='number')return f;
+      if(f.key==='internalR')return {...f,max:p.internalR<=5?5:10000,step:p.internalR<=5?.2:1};
+      if(f.key==='r1')return {...f,max:p.r1<=20?20:10000};
+      if(f.key==='capacitance')return p.capacitance<.01?{...f,min:1e-6,max:.01,step:.000001}:{...f,min:.01};
+      return f;
+    });
+  },
   presets: [
     {
       id: 'divider-lamp-measurement',

@@ -338,11 +338,11 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
   telemetryChannels:channels,
   getTelemetryChannels:p=>(p.mode==='doppler'?['probeY','localFrequencyHz','probeVy','probeAy','arrivalCount']:p.mode==='standing'||p.mode==='interference'?['probeY','analyticalAmplitude','probeVy','probeAy']:['probeY','probeVy','probeAy','spatialSlope','analyticalAmplitude']).flatMap(k=>channels.filter(c=>c.key===k)),
   getDirectScalarGroups: p => p.mode==='interference'
-    ? [{ id:'wave-sources',label:'双波源参数',keys:['frequency','phaseDiffDeg','amplitude','wavelength'],requiredLayer:'interferenceField',
+    ? [{ id:'wave-sources',label:'双波源参数',keys:['frequency','phaseDiffDeg','amplitude','wavelength','causalFront'],requiredLayer:'interferenceField',
       position:{x:-p.sourceSeparation/2,y:.48} }]
     : p.mode==='doppler' ? [{ id:'moving-source',label:'运动波源参数',keys:['frequency','amplitude','wavelength','sourceSpeedRatio'],
         requiredLayer:'dopplerFronts',position:{x:-2,y:.62} }]
-    : [{ id:'wave-frequency',label:'波源参数',keys:p.mode==='transverse'&&p.causalFront?['frequency','amplitude','wavelength']:['frequency'],
+    : [{ id:'wave-frequency',label:'波源参数',keys:p.mode==='transverse'?(p.causalFront?['frequency','amplitude','wavelength','causalFront','direction']:['frequency','causalFront','direction']):['frequency'],
         requiredLayer:'waveform',position:{x:-3.55,y:Math.max(.45,(p.mode==='standing'?2:1)*p.amplitude)+.75} }],
   getControlHandles: (state, params) => {
     const probeY = params.mode === 'interference'

@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
-import { worldToScreen, type ControlHandle, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
+import { worldToScreen, type ControlHandle, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 
 export type DirectScalarSurface = {
   source: SimulationPluginV2;
@@ -59,7 +59,7 @@ type Props = {
   params: ParamRecord;
   rootRef: MutableRefObject<HTMLDivElement | null>;
   surfaceRef: MutableRefObject<DirectScalarSurface | null>;
-  onCommit: (key: string, value: number, label: string) => void;
+  onCommit: (key: string, value: number | boolean | string, label: string) => void;
 };
 
 export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCommit }: Props) {
@@ -70,7 +70,7 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
   useLayoutEffect(() => positionDirectScalarControls(rootRef.current, surfaceRef.current));
   if (!groups.length) return null;
   const declarations = source.getParamFields?.(params) ?? source.paramSchema;
-  const fields = declarations.filter((field): field is NumberParamSpec => field.kind === 'number');
+  const fields = declarations.filter(field => field.kind !== 'select' || field.customTextMaxLength === undefined);
   return <div ref={rootRef} aria-label="模型局部参数" style={{position:'absolute',inset:0,zIndex:11,pointerEvents:'none'}}>
     {groups.map(group => <div key={group.id} data-scalar-group={group.id} hidden style={{position:'absolute',width:114,pointerEvents:'none'}}>
       <button type="button" data-testid={'direct-scalar-'+group.id} aria-expanded={expanded===group.id} aria-controls={prefix+group.id}
@@ -93,14 +93,26 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
             const active=surface?.source===source&&surface.source.getDirectScalarGroups?.(surface.params).some(g=>g.id===group.id&&g.keys.includes(field.key));
             if(!surface?.editable||!active||!surface.layers.has(group.requiredLayer)){setExpanded(null);return;}
             const input=e.currentTarget.elements.namedItem(field.key);
-            if(!(input instanceof HTMLInputElement)||!input.checkValidity())return;
-            const value=input.valueAsNumber;
-            if(Number.isFinite(value)&&value>=field.min&&value<=field.max&&value!==surface.params[field.key])onCommit(field.key,value,field.label);
+            let value:number | boolean | string;
+            if(field.kind==='select'){
+              if(!(input instanceof HTMLSelectElement)||!field.options.some(o=>o.value===input.value))return;
+              value=input.value;
+            }else{
+              if(!(input instanceof HTMLInputElement)||!input.checkValidity())return;
+              value=field.kind==='boolean'?input.checked:input.valueAsNumber;
+              if(field.kind==='number'&&(!Number.isFinite(value)||Number(value)<field.min||Number(value)>field.max))return;
+            }
+            if(value!==surface.params[field.key])onCommit(field.key,value,field.label);
             setExpanded(null);trigger.current?.focus();
           }}>
-          <label style={{gridColumn:'1 / -1'}} htmlFor={prefix+field.key}>{field.label}{field.unit?' ('+field.unit+')':''}</label>
+          <label style={{gridColumn:'1 / -1'}} htmlFor={prefix+field.key}>{field.label}{field.kind==='number'&&field.unit?' ('+field.unit+')':''}</label>
+          {field.kind==='select'?<select id={prefix+field.key} data-testid={'direct-scalar-value-'+field.key} name={field.key}
+            defaultValue={String(params[field.key])} style={{width:'100%',minWidth:0,background:'var(--pf-canvas-bg)',color:'var(--pf-text)'}}>
+            {field.options.map(option=><option key={option.value} value={option.value}>{option.label}</option>)}
+          </select>:field.kind==='boolean'?<input id={prefix+field.key} data-testid={'direct-scalar-value-'+field.key} name={field.key}
+            type="checkbox" defaultChecked={params[field.key]===true} style={{justifySelf:'start',width:19,height:19}}/>:
           <input id={prefix+field.key} data-testid={'direct-scalar-value-'+field.key} name={field.key} type="number" required min={field.min} max={field.max} step={field.step}
-            defaultValue={Number(params[field.key])} style={{width:'100%',minWidth:0,border:'1px solid var(--pf-border)',padding:'2px 4px',background:'var(--pf-canvas-bg)',color:'var(--pf-text)'}}/>
+            defaultValue={Number(params[field.key])} style={{width:'100%',minWidth:0,border:'1px solid var(--pf-border)',padding:'2px 4px',background:'var(--pf-canvas-bg)',color:'var(--pf-text)'}}/>}
           <button type="submit" style={{border:'1px solid var(--pf-border)',borderRadius:4,padding:'1px 6px'}}>应用</button>
         </form>)}
       </div>}

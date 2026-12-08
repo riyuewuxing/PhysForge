@@ -45,7 +45,17 @@ type Mark={primitive:DiagramPrimitive;tone:Tone;solid?:boolean;glow?:boolean;slo
 type SafeRect={left:number;right:number;top:number;bottom:number};
 const bounds={minX:-3.15,maxX:3.15,minY:-2.46,maxY:1.65};
 const rail={left:-2.6,right:2.6,y:-2.18};
-const freqX=(w:number)=>rail.left+(rail.right-rail.left)*(w-1)/34;
+const DRIVE_OMEGA_MIN=1,DRIVE_OMEGA_MAX=35,DRIVE_OMEGA_STEP=.1;
+const freqX=(w:number)=>rail.left+(rail.right-rail.left)*(w-DRIVE_OMEGA_MIN)/(DRIVE_OMEGA_MAX-DRIVE_OMEGA_MIN);
+/** Map the visible drive-frequency rail onto the inspector's 0.1 rad/s grid.
+ * Invalid pointer samples preserve the last valid input rather than poisoning
+ * the oscillator with NaN. */
+export function driveOmegaFromWorldX(worldX:number,currentOmega:number):number{
+  if(!Number.isFinite(worldX))return Number.isFinite(currentOmega)?currentOmega:DRIVE_OMEGA_MIN;
+  const raw=DRIVE_OMEGA_MIN+(worldX-rail.left)/(rail.right-rail.left)*(DRIVE_OMEGA_MAX-DRIVE_OMEGA_MIN);
+  const bounded=Math.max(DRIVE_OMEGA_MIN,Math.min(DRIVE_OMEGA_MAX,raw));
+  return Number((DRIVE_OMEGA_MIN+Math.round((bounded-DRIVE_OMEGA_MIN)/DRIVE_OMEGA_STEP)*DRIVE_OMEGA_STEP).toFixed(1));
+}
 const dampLabels=['无阻尼','欠阻尼','临界阻尼','过阻尼'];
 // Stock passive circuit, including resistance edits that remain genuinely underdamped.
 // The engine has no adjustable initial current; its stock epoch starts from rest.
@@ -214,8 +224,11 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
       ['energyElectricJ','energyMagneticJ','chargeQ','currentI','totalEmEnergyJ','uCapV','uIndV'];
     return keys.flatMap(k=>channels.filter(c=>c.key===k));
   },
-  getControlHandles:(_s,p)=>p.mode==='rlc-ac-resonance'?[{id:'drive-omega',label:'ω='+p.driveOmega.toFixed(2),position:{x:freqX(p.driveOmega),y:rail.y},handleKind:'point',showWhenIdle:false,color:'#fbbf24',
-    onDrag:wp=>({driveOmega:Math.round(Math.max(1,Math.min(35,1+(wp.x-rail.left)/(rail.right-rail.left)*34))*10)/10})}]:[],
+  getDirectScalarGroups:p=>[{id:'lc-circuit',label:'电振荡回路参数',requiredLayer:'circuit',position:{x:-2.73,y:.06},
+    keys:p.mode==='rlc-ac-resonance'?['capacitanceF','inductanceH','resistanceR','driveVoltAmpUm']:p.mode==='rlc-damped'
+      ?['capacitanceF','inductanceH','resistanceR','initialChargeC']:['capacitanceF','inductanceH','initialChargeC']}],
+  getControlHandles:(s,p)=>p.mode==='rlc-ac-resonance'&&s.t===0?[{id:'drive-omega',label:'ω='+p.driveOmega.toFixed(2)+' rad/s',position:{x:freqX(p.driveOmega),y:rail.y},handleKind:'point',requiredLayer:'phasorPlot',showWhenIdle:false,color:'#fbbf24',
+    onDrag:wp=>({driveOmega:driveOmegaFromWorldX(wp.x,p.driveOmega)})}]:[],
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-lc-rlc-oscillation',title:'LC 电磁振荡与 RLC 谐振',params:p}),importScene:dsl=>dsl.params as Partial<LcRlcParams>},
   exportDiagramIR:(s,p)=>({width:960,height:530,viewBox:bounds,title:stockCriticalRate(s,p)!==null?'RLC 临界阻尼：非振荡衰减与能量':
       stockOverdampedRates(s,p)?'RLC 过阻尼：非振荡衰减与能量':
