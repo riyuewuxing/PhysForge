@@ -18,6 +18,8 @@ export type CapacitorMillikanParams = {
   dielectricEr: number;
   refDielectricEr: number;
   probeFracP: number;
+  /** Initial droplet height as a fraction of the plate gap; omitted legacy scenes default to mid-gap. */
+  dropStartFrac?: number;
   oilDropEnabled: boolean;
   dropChargeSteps: number; // number of excess electrons
   dropMassScale: number;
@@ -81,7 +83,7 @@ function stateMetrics(p:CapacitorMillikanParams){
 }
 
 export function createInitialState(p:CapacitorMillikanParams):CapacitorMillikanState{
-  return {t:0,dropYFrac:.5,dropVy:0,...stateMetrics(p),terminal:null,events:[]};
+  return {t:0,dropYFrac:p.dropStartFrac??.5,dropVy:0,...stateMetrics(p),terminal:null,events:[]};
 }
 
 type Drop={y:number;v:number};
