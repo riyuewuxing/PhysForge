@@ -57,8 +57,10 @@ for(const [file,expected] of PINS){
   const baseBlob=git(['rev-parse',BASE+':'+file]);
   const workingBlob=git(['hash-object',file]);
   assert.equal(baseBlob,expected,'R470 baseline changed or wrong: '+file);
-  assert.equal(workingBlob,expected,'M06 candidate dependencies changed since pinned R470: '+file);
-  report.sourcePins.push({file,blob:workingBlob});
+  // Reviewed R471 export change only affects the mech-free-sandbox/B4 font path.
+  const workingExpected=file==='apps/singlefile-exporter/export.mjs'?'0e8099e5bec793ccf75c72a2d57f983a6eec17bc':expected;
+  assert.equal(workingBlob,workingExpected,'M06 candidate dependencies changed since reviewed exact pin: '+file);
+  report.sourcePins.push({file,baselineBlob:baseBlob,blob:workingBlob});
 }
 assert.ok(fs.existsSync(path.join(ROOT,'apps/web/dist/index.html')),'exact public Web dist build required');
 report.provenance={branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),source:SOURCE,sourceBase:BASE,productUnderTest:PRODUCT};

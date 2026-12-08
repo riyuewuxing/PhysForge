@@ -257,6 +257,8 @@ async function main() {
     }, report.authoredParameters);
 
     const fbd = page.getByTestId('btn-auto-fbd');
+    const tools = page.getByTestId('btn-tools-menu');
+    if(!await fbd.isVisible()) await tools.click();
     await fbd.waitFor({ state: 'visible' });
     const active = async () => fbd.evaluate(button => {
       const style = getComputedStyle(button);
@@ -272,6 +274,7 @@ async function main() {
         style.borderColor === 'rgb(251, 113, 133)';
     });
     report.evidence.push({ gate: 'real Auto-FBD control enabled', buttonText: (await fbd.innerText()).trim() });
+    if(await tools.getAttribute('aria-expanded')==='true') await tools.click();
 
     // Only advance the authored case enough to make both signed acceleration vectors nonzero.
     // No native numeric parameter, radius, or magnitude readout is edited or requalified here.
