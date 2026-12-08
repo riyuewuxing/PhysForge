@@ -70,9 +70,9 @@ async function readCanvas(page, offline) {
       cssStyle: { width: canvas.style.width, height: canvas.style.height },
       pixelRatio: { x: canvas.width / Math.max(1, rect.width), y: canvas.height / Math.max(1, rect.height) },
       devicePixelRatio: window.devicePixelRatio,
-      model: document.querySelector(offline ? '[data-testid="singlefile-shell"]' : '[data-testid="app-shell"]')?.dataset.modelId || null
+      model: document.querySelector(names.offline ? '[data-testid="singlefile-shell"]' : '[data-testid="app-shell"]')?.dataset.modelId || null
     };
-  }, { frame: FRAME_DATASET, view: VIEW_DATASET });
+  }, { frame: FRAME_DATASET, view: VIEW_DATASET, offline });
 }
 async function waitForInitial(page, offline) {
   await page.waitForFunction(({ canvasSelector, frameName, viewName, expected }) => {
@@ -258,7 +258,7 @@ async function rasterBobProbe(page, offline, snapshot) {
     return { readable: true, modelPointCss: { x: localX, y: localY },
       backingPoint: { x: cx, y: cy }, bluePixelsRadius18Css: blue,
       bluePixelsCore10Css: coreBlue, centerPixel: Array.from(center) };
-  }, { frame: FRAME_DATASET, view: VIEW_DATASET });
+  }, { frame: FRAME_DATASET, view: VIEW_DATASET, offline });
 }
 async function scalarGroupState(page) {
   const locator = page.locator('[data-testid="direct-scalar-pendulum-dynamic-inputs"]');

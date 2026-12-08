@@ -1,4 +1,4 @@
-name: PhysForge Dot three ideal classroom thermodynamic presets (R93)
+name: PhysForge Dot three ideal classroom thermodynamic presets (R98 measured world capture and sourced pump stock)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

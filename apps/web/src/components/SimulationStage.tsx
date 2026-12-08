@@ -3741,6 +3741,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='thermo-piston-gas-laws'&&frame&&drawState!==null){
       const s=drawState as ThermoGasState;
+      const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;
+      const thermodynamics=p as SimulationPluginV2<ParamRecord,unknown>;
+      const handles=active?visibleControlHandles(thermodynamics.getControlHandles?.(drawState,pm,vp)??[],layers):[];
+      canvas.dataset.thermoDirectViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
+      canvas.dataset.thermoDirectTargets=JSON.stringify({time:frame.t,playing:latestRef.current.isPlaying,scrub,masked,layers:[...layers],
+        handles:handles.map(h=>({id:h.id,world:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
       canvas.dataset.thermoRendered=JSON.stringify({...pm,outerTime:frame.t,pvHistory:s.pvHistory,pumpStages:s.pumpStages,events:s.events,...p.engine.computeObservables(drawState,pm)});
     }
     if(p.meta.id==='optics-wave-interference'&&frame&&drawState!==null){
