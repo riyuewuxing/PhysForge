@@ -12,8 +12,6 @@ Public run [48181949855](https://github.com/riyuewuxing/PhysForge/actions/runs/4
 
 At R462 the B4 Han face is added **after** `finalizeB4Html` has already run its B4-only lossless WOFF2 packer. The 55,360-byte approved WOFF2 therefore enters HTML as 73,816 base64 characters and bypasses the existing radix85 packing step. Original asset metadata: WOFF2 SHA-256 `8a55c80eddf0e9e4aad7962ff843f7360afc531f`; OFL SHA-256 `6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2`.
 
-For the unchanged bytes, the existing alphabet-85 codec uses 69,200 characters for that 55,360-byte face, a calculated 4,616-byte payload reduction before fixed JSON/prefix overhead. This is a measured codec-size calculation, **not** a measured complete-HTML result. The exact runner must still establish whether the candidate clears the whole-file limit.
-
 ## Candidate change
 
 - The B4-only export path stages the same validated Han font before the existing B4 finalizer, then applies the identical strict `< 2,500,000` byte gate to the completed output.
@@ -21,8 +19,9 @@ For the unchanged bytes, the existing alphabet-85 codec uses 69,200 characters f
 - The font, manifest, glyph coverage, copyright notice, OFL bytes, provenance hashes, and threshold are unchanged. No global runtime host, physics engine, model UI, workflow, or canonical ledger was changed. `export.mjs` changes only the B4-specific branch ordering and post-pack assertion.
 - Added `apps/singlefile-exporter/scripts/test-b4-standalone-packaging.mjs`, a synthetic packaging regression that checks the exact packaged WOFF2 round trip, codec length, retained OFL/provenance and B4-only call order. It is deliberately not represented as a complete app build.
 
-## Verification
+## Verification and remaining gate
 
-- Source changes and local regression harness are candidates for root integration.
-- Full standalone export/build, resulting byte count, actual Web/file browser tests, screenshots, artifact verification, and formal B4 qualification: **NOT_RUN** in this worker task. No Actions were dispatched.
-- Do not mark the B4 preset or model passed based on this packaging candidate. Root should run the exact R462-integrated exporter; if the result still reaches the unchanged size gate, retain the HOLD and investigate another lossless B4-only size reduction rather than weakening the limit.
+- **PASS, source syntax:** `node --check --input-type=module -` on the exact GitHub-read-back `b4-compression.mjs`, `b4-standalone-han.mjs`, `export.mjs`, and synthetic regression source.
+- **PASS, codec-only byte roundtrip:** executed the exact encoder and decoder function bodies from the candidate packer against the original GitHub-read-back WOFF2 payload (SHA above). The payload signature was `wOF2`; 55,360 input bytes recovered byte-for-byte; radix85 output was 69,200 characters versus 73,816 base64 characters, an exact 4,616-character payload reduction.
+- The committed synthetic regression script itself, full standalone export/build, final whole-file size, actual Web/file browser tests, screenshots, artifact verification, and formal B4 qualification: **NOT_RUN** in this worker task. No Actions were dispatched.
+- Do not mark the B4 preset or model passed based on this packaging candidate. Root should run the exact integrated exporter; if the result still reaches the unchanged size gate, retain the HOLD and investigate another lossless B4-only size reduction rather than weakening the limit.
