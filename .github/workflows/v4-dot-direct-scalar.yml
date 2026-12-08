@@ -1,4 +1,4 @@
-name: PhysForge Dot direct parameter discovery and discrete controls R3
+name: PhysForge Dot direct discrete controls and catalog import fix R4
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,8 +72,6 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Real catalog parameter declarations across the isolated 42 models
-        run: PF_DIRECT_CATALOG_AUDIT=1 node scripts/run-direct-parameters.mjs
       - name: Exact optics engine and direct control tests
         run: |
           mkdir -p artifacts/direct-tests
@@ -98,6 +96,8 @@ jobs:
         run: node scripts/audit-direct-wave.mjs
       - name: Preserve approved shared shell geometry
         run: node scripts/audit-shell-delivery-parity.mjs
+      - name: Real catalog parameter declarations across the isolated 42 models
+        run: PF_DIRECT_CATALOG_AUDIT=1 node scripts/run-direct-parameters.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

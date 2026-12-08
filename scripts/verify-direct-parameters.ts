@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { isSimulationPluginV2, resolvePluginParams } from '@physforge/sim-sdk';
+import { isSimulationPluginV2, resolvePluginParams } from '../packages/sim-sdk/src/index.js';
 import { loadSimulationById, simulationCatalog } from '../simulations/catalog.js';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
