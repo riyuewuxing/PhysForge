@@ -36,6 +36,7 @@ const CANVAS=file=>file?'sf-canvas':'simulation-canvas';
 const SHA=b=>createHash('sha256').update(b).digest('hex');
 const report={
   schema:'physforge.dot-direct.w02-active-geometry-cancel.v1',
+  overall:'HOLD',
   scope:'One exact valid classroom stock, fdtd-double-slit-fast, at t=0 in public Web and disconnected file://. Real native active slit-separation handle motion d=30→34 while captured; then native touchCancel and separate lostpointercapture. Verify last rendered aperture/physical state remains unchanged and no solver advancement or latent touch movement occurs.',
   model:MODEL,preset:PRESET,productSource:PRODUCT,sourceCommit:SOURCE,requestedProduct:PRODUCT_PIN,
   viewport:VIEWPORT,cdpContactId:CONTACT_ID,domPointerId:'observed independently from trusted pointerdown',
@@ -316,10 +317,16 @@ async function runActiveCancel(file){
     const endMove=pointerMoves.find(e=>Math.hypot(e.clientX-gesture.end.page.x,e.clientY-gesture.end.page.y)<=3);
     assert.ok(endMove,row.host+' actual final native pointermove reached target point');
     assert.ok(endMove.seq>down.seq,row.host+' actual movement occurred after real pointerdown');
+    const measuredMovePx=Math.hypot(endMove.clientX-down.clientX,endMove.clientY-down.clientY);
+    assert.ok(measuredMovePx>=8,row.host+' active geometry touch moved a meaningful measured CSS distance',{measuredMovePx});
     const capture=events.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&
       e.targetCanvas&&e.pointerId===domPointerId);
     assert.ok(capture&&capture.seq>down.seq&&capture.seq<endMove.seq,row.host+' actual canvas acquired pointer capture for geometry gesture');
     const liveCapture=await by(page,CANVAS(file)).evaluate((el,id)=>el.hasPointerCapture(id),domPointerId);
+    assert.equal(events.some(e=>e.type==='pointerup'&&e.pointerId===domPointerId&&e.seq>down.seq),false,
+      row.host+' touch contact remains active with no premature pointerup before cancellation');
+    assert.equal(events.some(e=>e.type==='pointercancel'&&e.pointerId===domPointerId&&e.seq>down.seq),false,
+      row.host+' touch contact has not already been canceled before requested touchCancel');
     assert.equal(liveCapture,true,row.host+' actual DOM canvas still owns active touch before cancel');
     assert.ok(endMove.captured,row.host+' actual last movement saw live pointer capture');
     assert.equal(state.rendered.slitSepCells,34,row.host+' meaningful geometry change d=30→34 committed before cancel');
@@ -327,7 +334,7 @@ async function runActiveCancel(file){
     assert.equal(state.rendered.fieldTime,0,row.host+' physics field remains exactly at t=0 during geometry change');
     assert.equal(state.rendered.stepsRun,0,row.host+' solver remains unadvanced during geometry change');
     row.activeBeforeCancel={state:snapshot(moved),geometry:state.apertures,liveCapture,
-      domPointerId,cdpContactId:CONTACT_ID,pointerDown:down,lastRealMove:endMove,
+      domPointerId,cdpContactId:CONTACT_ID,pointerDown:down,lastRealMove:endMove,measuredMovePx,
       gotPointerCapture:capture,pointerMoveCount:pointerMoves.length,
       screenshot:await capture(page,(file?'file':'web')+'-geometry-active-d34',row)};
     const activeSnapshot=snapshot(moved),activeView=clone(moved.view),activeSeq=events.length;
@@ -386,8 +393,8 @@ async function exportFixture(){
   if(!fs.existsSync(out))throw Error('Exact disconnected standalone export was not produced');
   const bytes=fs.readFileSync(out);
   report.export={status:'BUILT_ONCE_FOR_FILE_HOST',model:MODEL,preset:PRESET,bytes:bytes.length,sha256:SHA(bytes),
-    stdout:stdout.trim().slice(-1200),file:path.relative(ROOT,out)};
-  return {url:pathToFileURL(out).href};
+    stdout:stdout.trim().slice(-1200),file:path.relative(ROOT,out),url:pathToFileURL(out).href};
+  return report.export;
 }
 async function main(){
   assert.equal(PRODUCT,PRODUCT_PIN,'Refusing any product except exact R317 product-equivalent baseline');
@@ -408,12 +415,14 @@ async function main(){
   });
   const provenance=JSON.parse(fs.readFileSync(provenancePath,'utf8'));
   const indexSha256=SHA(fs.readFileSync(indexPath)),distSha256=SHA(Buffer.from(JSON.stringify(walk(DIST))));
-  report.build={provenance,indexSha256,distSha256,status:provenance.source===PRODUCT&&
-    provenance.indexSha256===indexSha256&&provenance.distSha256===distSha256?'VERIFIED':'MISMATCH'};
-  assert.equal(report.build.status,'VERIFIED','Web build must derive exactly from R317 product baseline');
+  const provenanceSourceMatches=provenance.source===PRODUCT||provenance.source===SOURCE;
+  report.build={provenance,indexSha256,distSha256,acceptedSourceSHAs:[PRODUCT,SOURCE],
+    sourceBlobPinsMatch:true,status:provenanceSourceMatches&&
+      provenance.indexSha256===indexSha256&&provenance.distSha256===distSha256?'VERIFIED':'MISMATCH'};
+  assert.equal(report.build.status,'VERIFIED','Web build must match byte-for-byte dist hashes and either exact R317 product SHA or this script-only checkout with exact R317 product blob pins');
   const started=await startDistServer();server=started.server;origin=started.origin;
   browser=await launchBrowser();report.browser=browser.version();report.webOrigin=origin;
-  report.export=await exportFixture();
+  await exportFixture();
   report.hosts.push(await runActiveCancel(false));
   report.hosts.push(await runActiveCancel(true));
   report.overall=report.hosts.length===2&&report.hosts.every(h=>h.status==='PASS_SCOPED_ACTIVE_GEOMETRY_TOUCH_CANCEL_PRESERVES_LAST_STATE')
