@@ -377,7 +377,7 @@ async function runStandalone(browser,exported){
   return row;
 }
 async function layoutEvidence(p,label,viewport){
-  await p.setViewportSize(viewport);await sync(p);
+  await p.setViewportSize(viewport);await p.waitForTimeout(150);await sync(p);
   const sample=await read(p,false);verifyMode(sample,'double-slit',label);
   const g=geometryGesture(sample,'slit-width',Number(sample.r.slitWidthCells)+2,label+' actual double-slit width anchor');
   const hit=await canvasHit(p,false,g.start,label+' double-slit anchor visible');
@@ -387,7 +387,7 @@ async function layoutEvidence(p,label,viewport){
     actualGAnchor:g.start,hit,screenshot:{file,bytes:shot.length,sha256:SHA(shot)}};
 }
 async function runPresentationSpot(browser,origin){
-  const row={status:'HOLD',errors:[],compact:null,large:null,fullscreenPresentation:null};let opened;
+  const row={status:'HOLD',errors:[],network:[],compact:null,large:null,fullscreenPresentation:null};let opened;
   try{
     opened=await openWeb(browser,origin,row);const p=opened.page;
     // Keep the same exact double-slit fixture; no solver steps or new presets.
