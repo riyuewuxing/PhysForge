@@ -1,7 +1,7 @@
-name: PhysForge Dot W01 real native discrete controls on Web/file (R329)
+name: PhysForge Dot W01 mode layer transition scoped candidate (R332)
 on:
   push:
-    branches: ['cloud/v4-direct-manipulation-dot']
+    branches: ['cloud/v4-direct-dot-w01-layer-transition']
     paths: ['.github/workflows/v4-dot-direct-w01-discrete-keyboard.yml']
 permissions:
   contents: read
@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 0ceaefbfe33130be610f6574268c6e17f42bf036
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 03810d56dc601b7b888e3866fb47396c00beef53
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -98,10 +98,13 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
+      - name: Verify focused W01 store contract
+        run: pnpm exec vitest run apps/web/src/store/useClassroomStore.test.ts
       - name: Only actual W01 modal and causal discrete controls at t=0
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
+          test "$(git rev-parse HEAD:apps/web/src/store/useClassroomStore.ts)" = 4fd6cc3af64a23ca680c89a3ae60fd7134877d4b
           test "$(git rev-parse HEAD:simulations/wave-vibration-coupling/plugin.ts)" = ce6d83ea835fb3c94a52b3c7b073a24870717071
           test "$(git rev-parse HEAD:simulations/wave-vibration-coupling/engine.ts)" = 537f61863b659607af66596db356bd36d2f29bea
           test "$(git rev-parse HEAD:simulations/wave-vibration-coupling/diagram.ts)" = 9024df17b1bb9dc9a2c86d78736004df8c0c397c

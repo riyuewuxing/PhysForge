@@ -169,6 +169,14 @@ interface ClassroomStore {
   setTelemetry: (summary: TelemetrySummary) => void;
 }
 
+function w01ModeLayerTransition(modelId: string, before: unknown, after: unknown, activeLayers: string[]): { activeLayers?: string[] } {
+  if (modelId !== 'wave-vibration-coupling' || before === after) return {};
+  const coreFor = (mode: unknown) => mode === 'interference' ? 'interferenceField' : mode === 'doppler' ? 'dopplerFronts' : 'waveform';
+  const core = coreFor(after);
+  if (coreFor(before) === core || activeLayers.includes(core)) return {};
+  return { activeLayers: [...activeLayers, core] };
+}
+
 function getDefaultLayers(plugin: AnySimulationPlugin, visibleLayers?: string[]): string[] {
   if (visibleLayers && visibleLayers.length > 0) {
     return [...visibleLayers];
@@ -479,6 +487,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       activePresetId: null,
       params: resolved,
+      ...w01ModeLayerTransition(plugin.meta.id, s.params.mode, resolved.mode, s.activeLayers),
       scrubTime: null,
       autoFreezeBadge: null,
       paramContextEpoch: s.paramContextEpoch + (contextChanged ? 1 : 0),
@@ -506,6 +515,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       activePresetId: null,
       params: entry.beforeParams,
+      ...w01ModeLayerTransition(s.loadedPlugin.meta.id, s.params.mode, entry.beforeParams.mode, s.activeLayers),
       ...(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario!==entry.beforeParams.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.beforeParams)}:{}),
       ...((s.loadedPlugin.meta.id==='thermo-piston-gas-laws'||s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'||s.loadedPlugin.meta.id==='modern-rutherford-bohr'||s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling')?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.beforeParams)}:{}),
       scrubTime: null,
@@ -531,6 +541,7 @@ export const useClassroomStore = create<ClassroomStore>((set, get) => ({
     set((s) => ({
       activePresetId: null,
       params: entry.afterParams,
+      ...w01ModeLayerTransition(s.loadedPlugin.meta.id, s.params.mode, entry.afterParams.mode, s.activeLayers),
       ...(s.loadedPlugin.meta.id==='exp-mechanics-error-lab'&&s.params.scenario!==entry.afterParams.scenario?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.afterParams)}:{}),
       ...((s.loadedPlugin.meta.id==='thermo-piston-gas-laws'||s.loadedPlugin.meta.id==='thermo-cycles-kinetic-md'||s.loadedPlugin.meta.id==='modern-rutherford-bohr'||s.loadedPlugin.meta.id==='comp-relativity-quantum-tunneling')?{isPlaying:false,oscilloscopeCollapsed:isNonTimeSeriesModel(s.loadedPlugin.meta.id,entry.afterParams)}:{}),
       scrubTime: null,

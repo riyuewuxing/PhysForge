@@ -1631,6 +1631,12 @@ export const SingleFileApp: React.FC = () => {
                     clearRollingHistory();
                     if(rollingSlice)setActivePresetId(null);
                     setParams(next);
+                    if(waveSlice && field.key==='mode' && params.mode!==next.mode){
+                      const coreFor=(mode:unknown)=>mode==='interference'?'interferenceField':mode==='doppler'?'dopplerFronts':'waveform';
+                      const core=coreFor(next.mode);
+                      if(coreFor(params.mode)!==core)setActiveLayers(old=>old.includes(core)?old:[...old,core]);
+                      setActivePresetId(null);
+                    }
                     if(isDirectObservationPatch(capacitorSlice,params,next)){setActivePresetId(null);setScrubTime(null);return;}
                     if(legacyScope||mechanicsErrorSlice){setActivePresetId(null);}if(legacyScope||mechanicsErrorSlice||relativitySlice||advancedSlice||rollingSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&(params.mode==='regen-brake'||(field.key==='mode'&&e.target.value==='regen-brake')))){setIsPlaying(false);setScrubTime(null);}
                     setResetNonce((n) => n + 1);
