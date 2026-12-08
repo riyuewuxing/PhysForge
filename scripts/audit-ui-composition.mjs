@@ -125,7 +125,7 @@ try{
      if(await p.evaluate(({x,y})=>document.elementFromPoint(x,y)?.tagName==='CANVAS',pt)){
       await p.mouse.move(pt.x,pt.y);await p.mouse.wheel(0,-120);await settle();let zoom=await read();state.manual={before:q.ppm,after:zoom.ppm};
       gate(Math.abs(zoom.ppm-q.ppm)>q.ppm*.02,'actual wheel did not change camera');
-      const play=p.getByTestId('btn-play-pause');
+      const play=p.getByTestId(mode==='stage'?'fullscreen-controls':'topbar-transport').getByTestId('btn-play-pause');
       if(await play.isVisible()&&await play.isEnabled()){
        const getTime=o=>o.outerTime??o.t;
        const before=getTime(zoom.physics);await play.click();
