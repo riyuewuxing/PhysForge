@@ -121,6 +121,15 @@ function initialView(p:AcGeneratorParams,v:{width:number;height:number}){
   const q=fitGeneratorViewport(p,full,{left:26,right:v.width-26,top:24,bottom:v.height-24})??full;
   return {scale:q.scale,offsetRatioX:q.offsetX/v.width,offsetRatioY:q.offsetY/v.height};
 }
+
+export function dutyRailVisible(p:AcGeneratorParams,layers:ReadonlySet<string>):boolean{
+  return p.waveform==='duty-square'&&layers.has('powerFill');
+}
+export function dutyCycleFromRailX(x:number,left:number,right:number,current:number):number{
+  if(!Number.isFinite(x)||!Number.isFinite(left)||!Number.isFinite(right)||right<=left)return current;
+  const ratio=Math.max(0,Math.min(1,(x-left)/(right-left)));
+  return Number((Math.round(20*ratio)/20).toFixed(2));
+}
 const isStockSyntheticClassroom=(p:AcGeneratorParams):boolean=>p.turnsN===10&&p.magneticB===.5&&p.coilAreaS===.2&&p.freqHz===2&&p.loadR===10&&
       ((p.waveform==='duty-square'&&p.dcOffsetV===0)||(p.waveform==='dc-plus-sine'&&p.dcOffsetV===10&&p.dutyCycleD===.5)||
        (p.waveform==='sawtooth'&&p.dcOffsetV===0&&p.dutyCycleD===.5));
@@ -159,12 +168,22 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
     {key:'sourceEmfV',label:'参考线圈源电动势 e',unit:'V',color:'#60a5fa'},
     {key:'fluxWb',label:'参考单匝磁通 Φ',unit:'Wb',color:'#4ade80'}
   ],
-  getControlHandles:(_s,p)=>{
-    if(p.waveform!=='duty-square')return [];
+  getDirectScalarGroups:p=>isGeneratorLoad(p)?[{
+    id:'generator-source',
+    label:'发电机输入',
+    keys:['turnsN','magneticB','coilAreaS','freqHz'],
+    position:{x:centerX,y:0},
+    requiredLayer:'coil3d'
+  }]:[],
+  getControlHandles:(s,p)=>{
+    // Duty changes alter the source law and accumulated Q. Only expose the
+    // rail before time advances; the host applies this input from the x phase axis.
+    if(p.waveform!=='duty-square'||s.t!==0)return [];
     const g=graph(p);
     return [{id:'duty-cycle',label:'D='+Math.round(p.dutyCycleD*100)+'%',
-      position:{x:phaseX(p,p.dutyCycleD),y:railY},handleKind:'point',color:'#fbbf24',showWhenIdle:false,
-      onDrag:wp=>({dutyCycleD:Math.round(20*Math.max(0,Math.min(1,(wp.x-g.left)/(g.right-g.left))))/20})}];
+      position:{x:phaseX(p,p.dutyCycleD),y:railY},handleKind:'point',color:'#fbbf24',
+      requiredLayer:'powerFill',showWhenIdle:false,
+      onDrag:wp=>({dutyCycleD:dutyCycleFromRailX(wp.x,g.left,g.right,p.dutyCycleD)})}];
   },
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-ac-generator-rms',title:'交流电与有效值推导',params:p}),
     importScene:dsl=>dsl.params as Partial<AcGeneratorParams>},
@@ -277,7 +296,7 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
         (s.uPeakV>0?(p.waveform==='half-wave'?' · Tᵤ=T':p.waveform==='full-wave'?' · Tᵤ='+(1/(2*p.freqHz)).toFixed(2)+' s':''):''):'f=0 · 无有限周期';
       label('phase-axis',mid,layout.phaseAxisY,phaseCaption,muted,'11px sans-serif');
     }
-    if(p.waveform==='duty-square'){
+    if(dutyRailVisible(p,layers)){
       const g=graph(p,layout);line([{x:g.left,y:layout.railY},{x:g.right,y:layout.railY}],gold,2);
       for(const f of [0,.25,.5,.75,1]){const x=phaseX(p,f,layout);line([{x,y:layout.railY-.035},{x,y:layout.railY+.035}],gold);}
       const x=phaseX(p,p.dutyCycleD,layout),q=m.toScreen(x,layout.railY);ctx.fillStyle=gold;ctx.beginPath();ctx.arc(q.x,q.y,4.5,0,2*Math.PI);ctx.fill();
