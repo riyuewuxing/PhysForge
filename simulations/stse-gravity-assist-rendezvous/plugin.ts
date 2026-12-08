@@ -207,7 +207,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     // Scale real classroom entity labels separately from the fixed readout lane.
     // Compact rendering and the actual world geometry remain unchanged.
     const entityMark=classroomMarkScale(viewport.width,viewport.height);
-    const entitySize=Math.max(Math.round(size*entityMark),Math.round(12*textScale+2*(textScale-1)));
+    const entitySize=Math.max(Math.round(size*entityMark),Math.round(12*textScale+4*(textScale-1)));
     const entityFont=entityMark>1||entitySize>readoutSize?entitySize+'px system-ui, "Noto Sans CJK SC", sans-serif':font;
     const obstacles:LabelObstacle[]=[...(viewport.hostLabelObstacles??[])];
     const storyOrbitClearance=params.mode==='rendezvous'&&(viewport as typeof viewport & {orbitProgradeStoryClearance?: boolean}).orbitProgradeStoryClearance===true;
