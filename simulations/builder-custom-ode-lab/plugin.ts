@@ -246,7 +246,7 @@ export const builderCustomOdeLabPlugin = Object.assign(defineSimulationPlugin<Cu
     id:'initial-pos',
     label:params.template==='kepler-2d'?'初始半径':params.template==='lagrangian-pendulum'?'初始角相点':'初始相点',
     position:b5ChartPoint(params,state.x,params.template==='kepler-2d'?0:state.vx),
-    handleKind:'point',color:'#38bdf8',
+    handleKind:'point',color:'#38bdf8',requiredLayer:'axes',
     onDrag:(wp):Record<string,number>=>{if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};if(params.template==='kepler-2d')return {initialPos:Math.round(Math.max(.4,Math.min(2.5,wp.x))*10)/10};return {initialPos:Math.round(Math.max(-2.5,Math.min(2.5,wp.x))*10)/10,initialVel:Math.round(Math.max(-4,Math.min(4,wp.y*b5ChartOrdinateScale(params)))*10)/10};}
   }]:[],
   sceneSerializer: {
