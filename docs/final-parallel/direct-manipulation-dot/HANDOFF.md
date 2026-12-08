@@ -1,11 +1,11 @@
 # Dot 接手检查点 — 2026-12-08
 
-## Current checkpoint R491
+## Current checkpoint R494
 
-- Exact direct-specialty ledger: **15/42 whole**, **169/256 paired**, **172 Web**, **169 file**; separate from formal V4, no hold reclassification. No code outside the direct lane was changed.
+- Exact direct-specialty ledger: **16/42 whole**, **170/256 paired**, **173 Web**, **170 file**; separate from formal V4, no hold reclassification. No code outside the direct lane was changed.
 - E04 6/6 paired, R479 records 16/16 real Stage/native-file presentation across four sizes and 2/2 actual active touch capture/cancel with owning layer. Remaining general background camera and unsupported point-role contract are open; report serialization defect for earlier reset has been corrected without editing the original archive.
 - B4 6/6 paired, new local restitution validated vs actual four-ball contact on both hosts; raw standalone 2,497,386 bytes and 11/11 discovered tests. Full model presentation/contract not yet closed; do not repeat exact rail exit or existing signed evidence.
-- See [E04 verified scope](E04_PRESENTATION_CAPTURE_AND_RETRY_R479.md) and [B4 cradle witness](R480_B4_CRADLE_PAIRED.md). [C02/M06 scoped audit](R485_C02_SIGNED_M06_BILATERAL.md) verified; no duplicate C02 stock count. [E04 native double point, B5 driven inputs and R481 partials](R487_E04_POINT_B5_DRIVEN_AND_R481_PARTIALS.md) verified, [R491](R491_E07_IDEAL_SINE_AND_CAMERA_DELTAS.md) verifies R486 camera/spring matrix and E07 ideal sine (4/6). N02 verified pan/reset only; wheel/pinch focused retry, B4 layer cancellation and E04 driven width pending.
+- See [E04 verified scope](E04_PRESENTATION_CAPTURE_AND_RETRY_R479.md) and [B4 cradle witness](R480_B4_CRADLE_PAIRED.md). [C02/M06 scoped audit](R485_C02_SIGNED_M06_BILATERAL.md) verified; no duplicate C02 stock count. [E04 native double point, B5 driven inputs and R481 partials](R487_E04_POINT_B5_DRIVEN_AND_R481_PARTIALS.md) verified, [R491](R491_E07_IDEAL_SINE_AND_CAMERA_DELTAS.md) verifies R486 camera/spring matrix and E07 ideal sine (4/6). [R493](R493_B4_OWNER_E04_WIDTH_N02_CAMERA.md) verifies N02 safe Bohr camera, B4 active capture and driven E04 width roles. R494 closes B4 and pairs B5’s last scope; E04 final point roles and E05 square-loop audit still awaiting exact result.
 
 分支 cloud/v4-direct-manipulation-dot；共同产品基准 124348e74b2736cd0447469c83bb3003cadbac04。读 [MISSION.md](MISSION.md) 与 [共同协议](../PARALLEL_UI_DIRECT_PROTOCOL.md)，随后读 ../integration/DIRECT_MANIPULATION_PLAN.md 的42模型初步源码盘点。该盘点并非实测全覆盖；所有适用模式/参数逐项实证。
 
