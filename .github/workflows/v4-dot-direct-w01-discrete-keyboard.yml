@@ -1,4 +1,4 @@
-name: PhysForge Dot W01 mode layer transition scoped candidate (R332)
+name: PhysForge Dot W01 mode layer transition scoped candidate (R332 verify)
 on:
   push:
     branches: ['cloud/v4-direct-dot-w01-layer-transition']
