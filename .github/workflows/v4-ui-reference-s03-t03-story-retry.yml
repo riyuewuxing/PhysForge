@@ -1,0 +1,140 @@
+name: PhysForge UI S03 T3 generated Story readiness retry
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s03-t03-story-retry.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  wide-audit:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: camera
+            shard: 0
+            cameraModel: builder-custom-ode-lab
+          - mode: camera
+            shard: 1
+            cameraModel: modern-rutherford-bohr
+          - mode: camera
+            shard: 2
+            cameraModel: comp-chaos-normal-coriolis
+          - mode: camera
+            shard: 3
+            cameraModel: stse-gravity-assist-rendezvous
+          - mode: camera
+            shard: 4
+            cameraModel: exp-mechanics-error-lab
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_UI_PRODUCT: '23a3dccf289baa0de298c4cbdefc0d8a52b24f28'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-DlXw2wdo.js'
+      PF_UI_MATRIX_SHARD: ${{ matrix.shard }}
+      PHYSFORGE_VISUAL_PHASE: online
+      PHYSFORGE_VISUAL_FOCUS: FORMULALAYOUT
+      PHYSFORGE_FORMULA_ALL_PRESETS: '1'
+      PHYSFORGE_FORMULA_MODELS: ${{ matrix.models }}
+      PF_EXPECTED_PRESETS: ${{ matrix.presets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-s03-t03-compact-final-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48066042864
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact source closure, 648 files and reference fonts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only 7701c9e9c0c98132361f758e0f2f201d6629fd15 HEAD | tee /tmp/pf-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|\.github/workflows/v4-ui-reference-s03-t03-story-retry\.yml$|scripts/audit-ui-affected-camera-story\.mjs$)' /tmp/pf-delta.txt)"
+          echo '2829c0211f5260bc60eb0e63bd36b32740f6cb7d' > /tmp/pf-web-build-source.sha
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          mkdir -p artifacts/premerge
+          cp /tmp/pf-web-build-source.sha artifacts/premerge/web-build-source.sha
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo '85c17d042be7b977ace43a11cf16e996cea2da3c96a4913b48adf1bffc32ea56  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          grep -F "$PF_SHELL_EXPECTED_ENTRY" apps/web/dist/index.html > /dev/null
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-s03-t03-final-matrix-camera-${{ matrix.shard }}
+          repository: riyuewuxing/PhysForge
+          run-id: 48067495976
+          github-token: ${{ github.token }}
+          path: artifacts/prior-camera/
+      - name: Verify all retained real manual and completed Story evidence
+        env:
+          PF_CAMERA_MODEL: ${{ matrix.cameraModel }}
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+          const model=process.env.PF_CAMERA_MODEL,dir='artifacts/prior-camera/ui-camera-story-'+model,r=JSON.parse(fs.readFileSync(dir+'/report.json'));
+          assert.equal(r.source,'7701c9e9c0c98132361f758e0f2f201d6629fd15');assert.equal(r.product,process.env.PF_UI_PRODUCT);assert.equal(r.entry,process.env.PF_SHELL_EXPECTED_ENTRY);
+          const expected=JSON.parse(fs.readFileSync('docs/final-parallel/ui-reference-chat/U4_REFERENCE_INVENTORY.json')).keys.filter(k=>k.model===model).map(k=>k.preset);
+          assert.equal(r.rows.length,4);
+          const physical=s=>{const {bounds,screenBounds,readoutLane,...v}=s.physics;return v;};
+          let manual=0,story=0;
+          for(const row of r.rows){
+            assert.deepEqual(row.manual.map(m=>m.preset),expected);assert.equal(row.external.length,0);assert.equal(row.issues.length,0);
+            for(const m of row.manual){
+              assert.equal(m.states.length,4);const [a,b,c,d]=m.states;
+              assert.ok(b.view.scale>a.view.scale);assert.ok(Math.abs(c.view.offsetX-b.view.offsetX-24)<1&&Math.abs(c.view.offsetY-b.view.offsetY-18)<1);
+              for(const s of [b,c,d])assert.deepEqual(physical(s),physical(a));
+              assert.ok(['scale','offsetX','offsetY'].every(k=>Math.abs(a.view[k]-d.view[k])<1e-6));assert.equal(a.defects.length,0);assert.equal(d.defects.length,0);
+              for(const s of m.states){assert.equal(createHash('sha256').update(fs.readFileSync(dir+'/'+s.screenshot.file)).digest('hex'),s.screenshot.sha256);manual++;}
+            }
+            for(const s of row.story){assert.equal(createHash('sha256').update(fs.readFileSync(dir+'/'+s.screenshot.file)).digest('hex'),s.screenshot.sha256);story++;}
+          }
+          assert.equal(manual,expected.length*16);
+          fs.writeFileSync('artifacts/premerge/reused-camera.json',JSON.stringify({model,priorSource:r.source,manual,story},null,2));
+          JS
+      - name: Retry only unfinished generated Story layouts
+        env:
+          PF_CAMERA_MODEL: ${{ matrix.cameraModel }}
+          PF_CAMERA_STORY_RETRY: '1'
+        run: |
+          node --check scripts/audit-ui-affected-camera-story.mjs
+          node scripts/audit-ui-affected-camera-story.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s03-t03-story-retry-${{ matrix.shard }}
+          path: |
+            artifacts/premerge/
+            artifacts/ui-camera-story-*-retry/
+          if-no-files-found: error
+          retention-days: 14
