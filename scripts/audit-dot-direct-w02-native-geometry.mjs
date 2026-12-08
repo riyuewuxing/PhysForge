@@ -208,7 +208,9 @@ async function setWaveLayer(p,file,visible,label){
     assert.equal(await cb.isChecked(),visible,label+' actual standalone waveField checkbox');
   }else{
     const summary=p.locator('summary').filter({hasText:'更多参数与图层'}).first();
-    await summary.waitFor({state:'visible',timeout:10000});await summary.click();
+    await summary.waitFor({state:'visible',timeout:10000});
+    const detailsOpen=await summary.evaluate(el=>el.parentElement instanceof HTMLDetailsElement?el.parentElement.open:false);
+    if(!detailsOpen)await summary.click();
     const cb=p.getByLabel('2D 波面振幅伪彩场 u(x,y)',{exact:true});
     await cb.waitFor({state:'visible',timeout:10000});
     if(await cb.isChecked()!==visible){if(visible)await cb.check();else await cb.uncheck();}
