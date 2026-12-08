@@ -53,6 +53,13 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
+/** Keep direct manipulation on the same declared numeric grid as the right panel. */
+function snapStep(value: number, min: number, max: number, step: number, digits: number): number {
+  const bounded = clamp(value, min, max);
+  const count = Math.round((bounded - min) / step + 1e-10);
+  return Number(clamp(min + count * step, min, max).toFixed(digits));
+}
+
 const channels:readonly TelemetryChannelSpec[]=[
   {key:'dpEnergyDriftRel',label:'双摆能量最大相对漂移',unit:'',color:'#4ade80'},
   {key:'dpDivergenceRad',label:'两初值主值角距',unit:'rad',color:'#f43f5e'},
@@ -106,6 +113,22 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
   telemetryChannels:channels,
   getParamFields:p=>paramSchema.filter(f=>modeKeys[p.mode].includes(f.key)).map(f=>p.mode==='normal-modes'&&f.key==='m1Kg'?{...f,label:'每个振子的质量 m'}:f),
   getTelemetryChannels:p=>channels.filter(c=>channelKeys[p.mode].includes(c.key)),
+  getDirectScalarGroups:(p)=>{
+    const state=createInitialState(p);
+    if(p.mode==='double-pendulum'){
+      const [b1]=pendulumBobs(state.dpState,p);
+      return [{id:'pendulum-masses',label:'摆锤质量',keys:['m1Kg','m2Kg'],
+        position:{x:b1.x*.5,y:b1.y*.5},requiredLayer:'main'}];
+    }
+    if(p.mode==='normal-modes'){
+      const [a,b]=normalCenters(state,p);
+      return [{id:'normal-mode-inputs',label:'简正模初值与弹簧',keys:['normalExcite','m1Kg','springKw','springKc'],
+        position:{x:(a.x+b.x)/2,y:(a.y+b.y)/2+.24},requiredLayer:'main'}];
+    }
+    const frames=coriolisFrames(state,p);
+    return [{id:'coriolis-inputs',label:'旋转系初始条件',keys:['diskOmegaRadps','puckSpeedMps'],
+      position:{x:frames.left.x,y:frames.left.y+.22},requiredLayer:'main'}];
+  },
   defaultView:{
     scale:(p,v)=>{const b=advancedBounds(createInitialState(p),p),base=Math.max(1,.24*Math.min(v.width,v.height)),w=v.width-(v.width>=900?300:0);return Math.max(.035,Math.min((w-48)/(b.maxX-b.minX)/base,(v.height-210)/(b.maxY-b.minY)/base));},
     offsetRatioX:(p,v)=>{const b=advancedBounds(createInitialState(p),p),base=Math.max(1,.24*Math.min(v.width,v.height)),w=v.width-(v.width>=900?300:0),ppm=Math.max(.035*base,Math.min((w-48)/(b.maxX-b.minX),(v.height-210)/(b.maxY-b.minY)));return (w/2-.45*v.width-(b.maxX+b.minX)*ppm/2)/Math.max(1,v.width);},
@@ -138,26 +161,41 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
   getControlHandles: (state, params) => {
     if(params.mode!=='double-pendulum'||state.t>1e-12)return [];
     const [bob1,bob2]=pendulumBobs(state.dpState,params);
-    const angleFrom = (x: number, y: number) => {
-      const thetaDeg = (Math.atan2(x, -y) * 180) / Math.PI;
-      return Number(clamp(thetaDeg, 10, 175).toFixed(1));
+    const polarFrom=(x:number,y:number)=>{
+      if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+      const radius=Math.hypot(x,y),theta=(Math.atan2(x,-y)*180)/Math.PI;
+      if(!Number.isFinite(radius)||radius<1e-12||!Number.isFinite(theta))return null;
+      return {
+        thetaDeg:snapStep(theta,10,175,.1,1),
+        lengthM:snapStep(radius,.5,1.8,.1,1)
+      };
     };
     return [
       {
         id: 'double-pendulum-bob1',
         label: `θ₁=${params.theta1Deg.toFixed(1)}°`,
         position: bob1,
+        hitSegment:{from:{x:0,y:0},to:bob1},
         handleKind: 'point',
         color: '#38bdf8',
-        onDrag: (worldPos) => ({ theta1Deg: angleFrom(worldPos.x, worldPos.y) })
+        requiredLayer:'main',
+        onDrag: (worldPos) => {
+          const input=polarFrom(worldPos.x,worldPos.y);
+          return input?{theta1Deg:input.thetaDeg,l1M:input.lengthM}:{theta1Deg:params.theta1Deg,l1M:params.l1M};
+        }
       },
       {
         id: 'double-pendulum-bob2',
         label: `θ₂=${params.theta2Deg.toFixed(1)}°`,
         position: bob2,
+        hitSegment:{from:bob1,to:bob2},
         handleKind: 'point',
         color: '#fbbf24',
-        onDrag: (worldPos) => ({ theta2Deg: angleFrom(worldPos.x - bob1.x, worldPos.y - bob1.y) })
+        requiredLayer:'main',
+        onDrag: (worldPos) => {
+          const input=polarFrom(worldPos.x-bob1.x,worldPos.y-bob1.y);
+          return input?{theta2Deg:input.thetaDeg,l2M:input.lengthM}:{theta2Deg:params.theta2Deg,l2M:params.l2M};
+        }
       }
     ];
   },

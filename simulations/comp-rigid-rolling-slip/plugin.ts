@@ -18,6 +18,13 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
+/** Snap to the control's schema grid, including binary floating-point half steps. */
+function snapStep(value: number, min: number, max: number, step: number, digits: number): number {
+  const bounded = clamp(value, min, max);
+  const count = Math.round((bounded - min) / step + 1e-10);
+  return Number(clamp(min + count * step, min, max).toFixed(digits));
+}
+
 const paramSchema: readonly ParamFieldSpec<RigidRollingParams>[] = [
   {
     key: 'scenario',
@@ -76,7 +83,23 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
     { key: 'currentEnergyJ', label: '机械能 E', unit: 'J', color: '#4ade80' },
     { key: 'dissipatedEnergyJ', label: '滑动耗散能 Q', unit: 'J', color: '#fb923c' }
   ],
-  getParamFields: p=>paramSchema.filter(f=>(p.scenario==='incline-race'?['scenario','shape','massKg','radiusM','inclineDeg']:['scenario','shape','massKg','radiusM','v0Mps','omega0Radps','muK']).includes(f.key)),
+  getParamFields: p=>{
+    const keys=p.scenario==='incline-race'
+      ?['scenario','shape','massKg','radiusM','inclineDeg']
+      :['scenario','shape','massKg','radiusM','v0Mps','omega0Radps','muK'];
+    return paramSchema.filter(f=>keys.includes(f.key)).map(f=>{
+      if(p.scenario==='incline-race'&&f.key==='radiusM')return {...f,label:'实际物理半径 R（图标不按比例）'};
+      if(f.key==='muK')return {...f,label:'滑动摩擦因数 μₖ（仅打滑段生效）'};
+      return f;
+    });
+  },
+  getDirectScalarGroups:p=>{
+    const state=createInitialState(p),scene=rollingScene(state,p),b=scene.selected;
+    const position={x:b.center.x,y:b.center.y+b.radius+.14};
+    return p.scenario==='incline-race'
+      ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main'}]
+      :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main'}];
+  },
   defaultView: {
     scale:(p,v)=>{
       const base=Math.max(1,Math.min(v.width,v.height)*.24),usable=v.width-(v.width>=900?300:0);
@@ -88,13 +111,44 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
     offsetRatioY:-.01
   },
   getControlHandles:(state,p)=>{
-    if(p.scenario!=='flat-bowling-slip'||state.t>1e-12)return [];
+    if(state.t>1e-12)return [];
+    const scene=rollingScene(state,p),body=scene.selected;
+    if(p.scenario==='incline-race'){
+      const origin={x:(body.trackStart.x+body.trackEnd.x)/2,y:(body.trackStart.y+body.trackEnd.y)/2};
+      return [{
+        id:'incline-angle',label:'θ='+p.inclineDeg.toFixed(0)+'°',position:body.trackEnd,origin,
+        hitSegment:{from:body.trackStart,to:body.trackEnd},handleKind:'angle',color:'#fbbf24',requiredLayer:'main',
+        onDrag:pos=>{
+          if(!Number.isFinite(pos.x)||!Number.isFinite(pos.y))return {inclineDeg:p.inclineDeg};
+          const dx=pos.x-origin.x,dy=pos.y-origin.y,reach=Math.hypot(dx,dy);
+          if(!Number.isFinite(dx)||!Number.isFinite(dy)||!Number.isFinite(reach)||reach<1e-12)return {inclineDeg:p.inclineDeg};
+          const deg=Math.atan2(-dy,dx)*180/Math.PI;
+          return Number.isFinite(deg)?{inclineDeg:snapStep(deg,5,45,5,0)}:{inclineDeg:p.inclineDeg};
+        }
+      }];
+    }
     const R=Math.max(.05,p.radiusM),vy=V_LANE-.09,wy=W_LANE-.09;
+    const radiusTip={x:body.center.x,y:body.center.y+body.radius};
     return [
-      {id:'initial-velocity',label:'v₀',position:{x:p.v0Mps*SPEED_SCALE,y:vy},origin:{x:0,y:vy},handleKind:'vector',color:'#38bdf8',
-        onDrag:pos=>({v0Mps:Number(clamp(pos.x/SPEED_SCALE,-10,15).toFixed(2))})},
-      {id:'initial-omega',label:'−ω₀R',position:{x:-p.omega0Radps*R*SPEED_SCALE,y:wy},origin:{x:0,y:wy},handleKind:'vector',color:'#fbbf24',
-        onDrag:pos=>({omega0Radps:Number(clamp(-pos.x/(R*SPEED_SCALE),-150,100).toFixed(2))})}
+      {id:'initial-velocity',label:'v₀',position:{x:p.v0Mps*SPEED_SCALE,y:vy},origin:{x:0,y:vy},handleKind:'vector',color:'#38bdf8',requiredLayer:'main',
+        onDrag:pos=>{
+          if(!Number.isFinite(pos.x)||!Number.isFinite(pos.y))return {v0Mps:p.v0Mps};
+          const value=pos.x/SPEED_SCALE;
+          return Number.isFinite(value)?{v0Mps:snapStep(value,-10,15,.5,1)}:{v0Mps:p.v0Mps};
+        }},
+      {id:'initial-omega',label:'−ω₀R',position:{x:-p.omega0Radps*R*SPEED_SCALE,y:wy},origin:{x:0,y:wy},handleKind:'vector',color:'#fbbf24',requiredLayer:'main',
+        onDrag:pos=>{
+          if(!Number.isFinite(pos.x)||!Number.isFinite(pos.y))return {omega0Radps:p.omega0Radps};
+          const value=-pos.x/(R*SPEED_SCALE);
+          return Number.isFinite(value)?{omega0Radps:snapStep(value,-150,100,10,0)}:{omega0Radps:p.omega0Radps};
+        }},
+      {id:'body-radius',label:'R='+p.radiusM.toFixed(2)+' m',position:radiusTip,origin:body.center,
+        hitSegment:{from:body.center,to:radiusTip},handleKind:'radius',color:'#4ade80',requiredLayer:'main',
+        onDrag:pos=>{
+          if(!Number.isFinite(pos.x)||!Number.isFinite(pos.y))return {radiusM:p.radiusM};
+          const radius=Math.hypot(pos.x-body.center.x,pos.y-body.center.y);
+          return Number.isFinite(radius)?{radiusM:snapStep(radius,.06,.30,.02,2)}:{radiusM:p.radiusM};
+        }}
     ];
   },
   getForceVectors:(s,p):ForceVectorItem[]=>{

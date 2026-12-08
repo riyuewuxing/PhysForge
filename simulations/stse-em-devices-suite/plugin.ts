@@ -3,7 +3,7 @@ import { flightReadout } from './particleFlight.js';
 import { cyclotronReadout, cyclotronHistory, CYCL_DISPLAY_RADIUS } from './cyclotronFlight.js';
 import { deviceTeachingMark, deviceDiagramPoint, getDeviceSchematic, deeOutline, deviceCueColor, deviceClassroomGeometry, placeMhdLoadCaption, placeMhdDuctCaption } from './deviceGeometry.js';
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, type ControlHandle, type DirectScalarGroup, type DiagramPrimitive, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { emDevicesPresets } from './presets.js';
 import {
   checkInvariants,
@@ -60,6 +60,15 @@ const paramSchema: readonly ParamFieldSpec<EmDevicesParams>[] = [
   { key: 'flowDiameterM', kind: 'number', label: '流量计管径 D', unit: 'm', defaultValue: 0.2, min: 0.05, max: 0.6, step: 0.05 }
 ];
 
+function snapDeviceInput(raw:number,min:number,max:number,step:number):number|undefined{
+  if(![raw,min,max,step].every(Number.isFinite)||step<=0||min>max)return undefined;
+  const bounded=Math.max(min,Math.min(max,raw)),decimals=(String(step).split('.')[1]??'').length;
+  return Number((min+Math.round((bounded-min)/step)*step).toFixed(decimals));
+}
+/** Do not rewrite an integrated beam, cyclotron, or sensor history through an initial-input drag. */
+function isDirectInitialDeviceState(state:EmDevicesState):boolean{
+  return Number.isFinite(state.t)&&state.t===0;
+}
 
 /** KaTeX-friendly notation for microscopic and macroscopic SI readouts. */
 function scientificLatex(value: number): string {
@@ -695,34 +704,78 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     paintReadout(state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放', y + summaryPx + 5);
     ctx.restore();
   },
-  getControlHandles: (_state, params) => {
-    const controlsDeflectionField = params.device === 'mass-spectrometer';
-    const magneticMin = 0.2;
-    const magneticMax = controlsDeflectionField ? 2 : 4;
-    const magneticField = controlsDeflectionField ? params.bDeflectT : params.bFieldT;
-    return [
-      {
-        id: 'device-b-field',
-        label: `B=${magneticField.toFixed(1)} T`,
-        position: { x: 1.28, y: -0.6 + ((magneticField - magneticMin) / (magneticMax - magneticMin)) * 1.2 },
-        handleKind: 'point' as const,
-        color: '#38bdf8',
-        onDrag: (world: { x: number; y: number }): Record<string, number> => {
-          const value = Number(Math.max(magneticMin, Math.min(magneticMax, Math.round((magneticMin + ((world.y + 0.6) / 1.2) * (magneticMax - magneticMin)) * 10) / 10)).toFixed(1));
-          return controlsDeflectionField ? { bDeflectT: value } : { bFieldT: value };
+  getDirectScalarGroups:(params)=>{
+    const groups:DirectScalarGroup[]=[];
+    const finiteKeys=(keys:readonly (keyof EmDevicesParams)[])=>keys.every(key=>{
+      const value=params[key];return typeof value==='number'&&Number.isFinite(value);
+    });
+    const anchor=(partId:string)=>{
+      const part=getDeviceSchematic(params.device,params).parts.find(item=>item.id===partId);
+      return part&&Number.isFinite(part.x)&&Number.isFinite(part.y)?{x:part.x,y:part.y}:undefined;
+    };
+    if(params.device==='velocity-selector'||params.device==='mass-spectrometer'){
+      const keys=['particleSpeedMps','chargeC','massKg'] as const;
+      if(finiteKeys(keys)&&params.chargeC>0&&params.massKg>0){
+        const initial=createInitialState(params),position=deviceDiagramPoint(initial.particlePos.x,initial.particlePos.y);
+        if([position.x,position.y].every(Number.isFinite))
+          groups.push({id:'beam-particle-inputs',label:'入射粒子 · v / q / m',keys,position,requiredLayer:'main'});
+      }
+    }else if(params.device==='cyclotron'){
+      if(finiteKeys(['cyclotronVoltageV'])&&typeof params.relativisticDetune==='boolean'){
+        // The location is the painted RF crossing above the actual D-gap, not the static D-radius sketch.
+        groups.push({id:'cyclotron-rf-inputs',label:'RF 缝隙 · 加速电压 / 失谐',keys:['cyclotronVoltageV','relativisticDetune'],
+          position:{x:-.25,y:CYCL_DISPLAY_RADIUS+.12},requiredLayer:'main'});
+      }
+    }else if(params.device==='hall-sensor'){
+      const keys=['hallCurrentA','hallDensityPerM3','hallThicknessM'] as const,position=anchor('hall-semiconductor');
+      if(position&&finiteKeys(keys)&&(params.carrierType==='electron'||params.carrierType==='hole'))
+        groups.push({id:'hall-material-inputs',label:'霍尔元件 · I / n / d / 载流子',keys:[...keys,'carrierType'],position,requiredLayer:'main'});
+    }else if(params.device==='mhd-generator'){
+      const ductKeys=['particleSpeedMps','mhdDuctWidthM','mhdDuctAreaM2','mhdPlasmaResOhmM'] as const;
+      const duct=anchor('mhd-duct');
+      if(duct&&finiteKeys(ductKeys))
+        groups.push({id:'mhd-channel-inputs',label:'导电流体通道 · v / d / S / ρ',keys:ductKeys,position:duct,requiredLayer:'main'});
+      const load=anchor('mhd-load');
+      if(load&&finiteKeys(['mhdLoadOhm']))
+        groups.push({id:'mhd-load-input',label:'外负载电阻 R',keys:['mhdLoadOhm'],position:load,requiredLayer:'main'});
+    }else if(params.device==='em-flowmeter'){
+      const keys=['particleSpeedMps','flowDiameterM'] as const,position=anchor('flowmeter-pipe');
+      if(position&&finiteKeys(keys))
+        groups.push({id:'flowmeter-inputs',label:'测量管 · 流速 / 管径',keys,position,requiredLayer:'main'});
+    }
+    return groups;
+  },
+  getControlHandles:(state,params)=>{
+    if(!isDirectInitialDeviceState(state)||![params.bFieldT,params.bDeflectT,params.eFieldVPerM].every(Number.isFinite))return [];
+    const controlsDeflectionField=params.device==='mass-spectrometer',magneticMin=.2,
+      magneticMax=controlsDeflectionField?2:4,magneticField=controlsDeflectionField?params.bDeflectT:params.bFieldT;
+    const controls:ControlHandle[]=[{
+      id:'device-b-field',label:`B=${magneticField.toFixed(1)} T`,
+      position:{x:1.28,y:-.6+((magneticField-magneticMin)/(magneticMax-magneticMin))*1.2},
+      handleKind:'point',color:'#38bdf8',requiredLayer:'main',
+      // Preserve the original B-rail calibration: y=−0.6…+0.6 maps to the full
+      // device-appropriate schema range; non-finite pointer samples are a no-op.
+      onDrag:(world):Record<string,number>=>{
+        if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {};
+        const value=snapDeviceInput(magneticMin+((world.y+.6)/1.2)*(magneticMax-magneticMin),magneticMin,magneticMax,.1);
+        if(value===undefined)return {};
+        return controlsDeflectionField?{bDeflectT:value}:{bFieldT:value};
+      }
+    }];
+    if(params.device==='velocity-selector'){
+      controls.push({
+        id:'device-e-field',label:`E=${(params.eFieldVPerM/1e5).toFixed(1)}×10⁵ V/m`,
+        position:{x:-1.65,y:-.6+((params.eFieldVPerM-1e4)/4.9e5)*1.2},
+        handleKind:'point',color:'#fbbf24',requiredLayer:'main',
+        // Preserve the prior E-rail calibration and its 10⁴ V/m schema step.
+        onDrag:(world):Record<string,number>=>{
+          if(!Number.isFinite(world.x)||!Number.isFinite(world.y))return {};
+          const value=snapDeviceInput(1e4+((world.y+.6)/1.2)*4.9e5,1e4,5e5,1e4);
+          return value===undefined?{}:{eFieldVPerM:value};
         }
-      },
-      ...(params.device === 'velocity-selector' ? [{
-        id: 'device-e-field',
-        label: `E=${(params.eFieldVPerM / 1e5).toFixed(1)}×10⁵ V/m`,
-        position: { x: -1.65, y: -0.6 + ((params.eFieldVPerM - 1e4) / 4.9e5) * 1.2 },
-        handleKind: 'point' as const,
-        color: '#fbbf24',
-        onDrag: (world: { x: number; y: number }) => ({
-          eFieldVPerM: Math.max(1e4, Math.min(5e5, Math.round((1e4 + ((world.y + 0.6) / 1.2) * 4.9e5) / 1e4) * 1e4))
-        })
-      }] : [])
-    ];
+      });
+    }
+    return controls;
   },
   getForceVectors: (state, params) => {
     if(state.cyclotron){

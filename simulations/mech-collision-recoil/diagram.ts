@@ -4,12 +4,41 @@ import { computeObservables,createInitialState,type CollisionRecoilParams,type C
 type Point={x:number;y:number};
 type Bounds={minX:number;maxX:number;minY:number;maxY:number};
 export type CollisionSafeRect={left:number;right:number;top:number;bottom:number};
-export type CollisionRole='track'|'body1'|'body2'|'block'|'boat'|'person'|'velocity1'|'velocity2'|'p1'|'p2'|'total'|'axis'|'ink'|'guide'|'event'|'ghost'|'force'|'heat'|'cm';
+export type CollisionRole='track'|'body1'|'body2'|'block'|'boat'|'person'|'velocity1'|'velocity2'|'p1'|'p2'|'total'|'axis'|'ink'|'guide'|'event'|'ghost'|'force'|'heat'|'cm'|'directInput';
 type Item={primitive:DiagramPrimitive;role:CollisionRole;layer:'bodies'|'momentumTriangle'|'cmLine'|'construction'|'forces'|'always'};
 const v=(x:number,y:number):Point=>({x,y});
 const add=(a:Point,b:Point)=>v(a.x+b.x,a.y+b.y);
 const mul=(a:Point,k:number)=>v(a.x*k,a.y*k);
 const norm=(a:Point)=>Math.hypot(a.x,a.y);
+
+export const COLLISION_INPUT_WORLD_METERS_PER_MPS=.08;
+export const COLLISION_RESTITUTION_RAIL_WORLD_LENGTH=.8;
+export interface CollisionDirectControlGeometry{
+  readonly v10Start:Point;readonly v10Tip:Point;readonly v10RangeEnd:Point;
+  readonly v20Start?:Point;readonly v20Tip?:Point;readonly v20Min?:Point;readonly v20Max?:Point;
+  readonly restitutionStart:Point;readonly restitutionTip:Point;readonly restitutionEnd:Point;
+}
+/** Stable model-local control geometry for the benign sphere-collision modes only. */
+export function collisionDirectControlGeometry(s:CollisionRecoilState,p:CollisionRecoilParams):CollisionDirectControlGeometry|null{
+  if(s.t!==0||(p.mode!=='collision-1d'&&p.mode!=='collision-2d-oblique'))return null;
+  const M=p.mass1+p.mass2,cm=v((p.mass1*s.x1+p.mass2*s.x2)/M,(p.mass1*s.y1+p.mass2*s.y2)/M);
+  const minX=Math.min(s.x1-p.radius1,s.x2-p.radius2,cm.x)-.52;
+  const maxX=Math.max(s.x1+p.radius1,s.x2+p.radius2,cm.x)+.52;
+  const maxY=Math.max(s.y1+p.radius1,s.y2+p.radius2,cm.y)+.68;
+  const v10Start=v(s.x1,s.y1-p.radius1-.45),v10RangeEnd=v(v10Start.x+10*COLLISION_INPUT_WORLD_METERS_PER_MPS,v10Start.y);
+  const v10Tip=v(v10Start.x+p.v10*COLLISION_INPUT_WORLD_METERS_PER_MPS,v10Start.y);
+  const restitutionStart=v(maxX-COLLISION_RESTITUTION_RAIL_WORLD_LENGTH,maxY-.24);
+  const restitutionEnd=v(restitutionStart.x+COLLISION_RESTITUTION_RAIL_WORLD_LENGTH,restitutionStart.y);
+  const restitutionTip=v(restitutionStart.x+p.restitutionE*COLLISION_RESTITUTION_RAIL_WORLD_LENGTH,restitutionStart.y);
+  if(p.mode==='collision-1d'){
+    const v20Start=v(s.x2,s.y2-p.radius2-.45),half=5*COLLISION_INPUT_WORLD_METERS_PER_MPS;
+    return {v10Start,v10Tip,v10RangeEnd,v20Start,
+      v20Tip:v(v20Start.x+p.v20*COLLISION_INPUT_WORLD_METERS_PER_MPS,v20Start.y),
+      v20Min:v(v20Start.x-half,v20Start.y),v20Max:v(v20Start.x+half,v20Start.y),
+      restitutionStart,restitutionTip,restitutionEnd};
+  }
+  return {v10Start,v10Tip,v10RangeEnd,restitutionStart,restitutionTip,restitutionEnd};
+}
 export function collisionForceVectors(s:CollisionRecoilState,p:CollisionRecoilParams):ForceVectorItem[]{
   if(p.mode!=='bullet-block'||s.bulletPhase!=='penetrating'||p.dragForceF===0)return [];
   // Horizontal internal pair only. No fictitious finite collision force
@@ -26,6 +55,29 @@ export function collisionDiagram(s:CollisionRecoilState,p:CollisionRecoilParams,
   const arrow=(a:Point,b:Point,label:string,role:CollisionRole,layer:Item['layer'],dashed=false)=>{if(Math.hypot(b.x-a.x,b.y-a.y)>1e-11)push({kind:'arrow',x1:a.x,y1:a.y,x2:b.x,y2:b.y,label,...(dashed?{dashed:true}:{})},role,layer);};
   const poly=(points:readonly Point[],role:CollisionRole,layer:Item['layer'],closed=true)=>push({kind:'polyline',points,closed},role,layer);
   const R1=sphere?p.radius1:boat?.16:.035,R2=sphere?p.radius2:p.blockLength/2;
+  // These are explicit input controls, separate from the adaptive output arrows below.
+  // Their fixed conversion is printed so dragging remains an invertible parameter edit.
+  const directControl=collisionDirectControlGeometry(s,p);
+  if(directControl){
+    const tick=(a:Point)=>line(v(a.x,a.y-.055),v(a.x,a.y+.055),'directInput','construction');
+    line(directControl.restitutionStart,directControl.restitutionEnd,'directInput','construction');
+    tick(directControl.restitutionStart);tick(directControl.restitutionEnd);
+    dot(directControl.restitutionTip,.034,'directInput','construction');
+    txt(v(directControl.restitutionStart.x,directControl.restitutionStart.y+.16),'e=0','directInput','construction');
+    txt(v(directControl.restitutionEnd.x,directControl.restitutionEnd.y+.16),'e=1','directInput','construction');
+    line(v(a.x,a.y-R1),directControl.v10Start,'guide','construction',true);
+    line(directControl.v10Start,directControl.v10RangeEnd,'guide','construction',true);
+    arrow(directControl.v10Start,directControl.v10Tip,'v₁₀','directInput','construction');
+    dot(directControl.v10Tip,.034,'directInput','construction');
+    txt(v(directControl.v10Start.x+.40,directControl.v10Start.y-.15),'v₁₀ input · 1 m/s = 0.08 m','directInput','construction');
+    if(directControl.v20Start&&directControl.v20Tip&&directControl.v20Min&&directControl.v20Max){
+      line(v(b.x,b.y-R2),directControl.v20Start,'guide','construction',true);
+      line(directControl.v20Min,directControl.v20Max,'guide','construction',true);
+      arrow(directControl.v20Start,directControl.v20Tip,'v₂₀','directInput','construction');
+      dot(directControl.v20Tip,.034,'directInput','construction');
+      txt(v(directControl.v20Start.x,directControl.v20Start.y-.15),'v₂₀ signed input','directInput','construction');
+    }
+  }
   let minX=Math.min(a.x-R1,b.x-R2,cm.x)-.52,maxX=Math.max(a.x+R1,b.x+R2,cm.x)+.52;
   const minY=Math.min(a.y-R1,b.y-(sphere?R2:.32),cm.y)-.62,maxY=Math.max(a.y+R1,b.y+(sphere?R2:.52),cm.y)+.68;
   // Keep true world coordinates; include the event only while it remains

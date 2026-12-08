@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DiagramPrimitive, type DirectScalarGroup, type ParamFieldSpec, type TelemetryChannelSpec, type Viewport } from '@physforge/sim-sdk';
 import { eddyVortexPresets } from './presets.js';
 import {
   checkInvariants,
@@ -62,6 +62,20 @@ export interface EddySafeRect{left:number;right:number;top:number;bottom:number}
 const rFor=(p:EddyVortexParams)=>Math.max(.2,p.cylinderRadiusR);
 const lFor=(p:EddyVortexParams)=>Math.max(.4,p.pendulumLengthL);
 const bob=(side:number,th:number,L:number)=>({x:side*1.4*L+L*Math.sin(th),y:.5*L-L*Math.cos(th)});
+function snapEddyInput(raw:number,min:number,max:number,step:number):number|undefined{
+  if(![raw,min,max,step].every(Number.isFinite)||step<=0||min>max)return undefined;
+  const bounded=Math.max(min,Math.min(max,raw)),decimals=(String(step).split('.')[1]??'').length;
+  return Number((min+Math.round((bounded-min)/step)*step).toFixed(decimals));
+}
+/** Physical/history inputs may only change on the unadvanced scene. */
+function isDirectInitialEddyState(s:EddyVortexState):boolean{
+  return Number.isFinite(s.t)&&s.t===0&&s.events.length===0;
+}
+function plateScalarAnchor(side:number,th:number,L:number,v?:Pick<Viewport,'width'|'height'>){
+  const q=eddyDisplayBob(side,th,L,v);
+  // The painted board spans ±0.22L horizontally and ±0.15L vertically.
+  return {x:q.x+.15*L,y:q.y-.09*L};
+}
 // Diagram-only placement: preserve both physical pendulum lengths and angles.
 export function eddyPortrait(v?:Pick<Viewport,'width'|'height'>){return !!v&&v.width<=500&&v.height>=1.25*v.width;}
 // Keep the two apparatus columns legible on a short, narrow Canvas (e.g. 370x334
@@ -155,13 +169,81 @@ export const emEddyVortexFieldPlugin=Object.assign(defineSimulationPlugin<EddyVo
   },
   referenceFrames:[{id:'eddy-probe',label:'试探粒子随动（仅涡旋）',
     getOrigin:(s,p)=>p.mode==='betatron-vortex'?{x:s.px,y:s.py}:{x:0,y:0},getVelocity:(s,p)=>p.mode==='betatron-vortex'?{x:s.vx,y:s.vy}:{x:0,y:0}}],
-  getControlHandles:(_s,p,v)=>{
-    if(p.mode==='betatron-vortex')return [
-      {id:'cyl-radius',label:'R='+p.cylinderRadiusR.toFixed(1)+'m',position:{x:p.cylinderRadiusR,y:0},handleKind:'radius',color:'#38bdf8',showWhenIdle:false,
-        onDrag:wp=>({cylinderRadiusR:Number(Math.max(.4,Math.min(1.8,Math.hypot(wp.x,wp.y))).toFixed(1))})}];
-    const L=lFor(p),pivot=eddyPivot(-1,L,v),point=eddyDisplayBob(-1,p.initialAngleDeg*Math.PI/180,L,v);
-    return [{id:'pendulum-angle',label:'初角='+p.initialAngleDeg+'°',position:point,handleKind:'angle',color:'#fbbf24',showWhenIdle:false,
-      onDrag:wp=>({initialAngleDeg:Math.round(Math.max(-60,Math.min(60,Math.atan2(wp.x-pivot.x,pivot.y-wp.y)*180/Math.PI))/5)*5})}];
+  getDirectScalarGroups:(p,v)=>{
+    const groups:DirectScalarGroup[]=[];
+    if(p.mode==='betatron-vortex'){
+      if(![p.cylinderRadiusR,p.particleInitRadius,p.bField0,p.bDotRate].every(Number.isFinite))return groups;
+      const R=rFor(p),initial=createInitialState(p),follow=Math.hypot(initial.px,initial.py)>4*R;
+      if(!follow&&(p.bField0!==0||p.bDotRate!==0)){
+        // B glyphs are at (0, 0.42R); if B0=0 but dB/dt!=0, anchor to
+        // the first actually painted induced-E ring instead.
+        const position=p.bField0!==0?{x:0,y:.42*R}:{x:.48*R*Math.cos(Math.PI/5),y:.48*R*Math.sin(Math.PI/5)};
+        groups.push({id:'vortex-field-inputs',label:'柱内磁场 · B₀ / dB/dt',keys:['bField0','bDotRate'],position,requiredLayer:'vortexRings'});
+      }
+    }else if(p.mode==='eddy-damping-compare'){
+      const L=lFor(p),theta=p.initialAngleDeg*Math.PI/180;
+      if(Number.isFinite(L)&&Number.isFinite(theta)){
+        if(Number.isFinite(p.solidDampingGamma)){
+          groups.push({id:'solid-board-damping',label:'整块铜板 · 等效阻尼率 γ',keys:['solidDampingGamma'],
+            position:plateScalarAnchor(-1,theta,L,v),requiredLayer:'particle'});
+        }
+        if(Number.isFinite(p.slottedDampingGamma)){
+          groups.push({id:'slotted-board-damping',label:'开槽铜板 · 等效阻尼率 γ',keys:['slottedDampingGamma'],
+            position:plateScalarAnchor(1,theta,L,v),requiredLayer:'particle'});
+        }
+      }
+    }
+    return groups;
+  },
+  getControlHandles:(s,p,v)=>{
+    if(!isDirectInitialEddyState(s))return [];
+    if(p.mode==='betatron-vortex'){
+      if(![s.px,s.py,p.cylinderRadiusR,p.particleInitRadius].every(Number.isFinite))return [];
+      const R=rFor(p);
+      return [
+        {id:'cyl-radius',label:'R='+p.cylinderRadiusR.toFixed(1)+' m',position:{x:0,y:R},handleKind:'radius' as const,
+          color:'#38bdf8',showWhenIdle:false,requiredLayer:'vortexRings',
+          onDrag:(wp):Record<string,number>=>{
+            if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+            const value=snapEddyInput(Math.hypot(wp.x,wp.y),.4,1.8,.1);
+            return value===undefined?{}:{cylinderRadiusR:value};
+          }},
+        {id:'particle-initial-radius',label:'r₀='+p.particleInitRadius.toFixed(1)+' m',
+          position:{x:s.px,y:s.py},handleKind:'radius' as const,color:'#4ade80',
+          showWhenIdle:false,requiredLayer:'particle',
+          onDrag:(wp):Record<string,number>=>{
+            if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+            const value=snapEddyInput(Math.hypot(wp.x,wp.y),.3,1.8,.1);
+            return value===undefined?{}:{particleInitRadius:value};
+          }}
+      ];
+    }
+    if(p.mode==='eddy-damping-compare'&&[p.pendulumLengthL,p.initialAngleDeg,s.solidTheta,s.slottedTheta].every(Number.isFinite)){
+      const L=lFor(p),theta=s.solidTheta,pivot=eddyPivot(-1,L,v),
+        end=eddyDisplayBob(-1,theta,L,v),mid={x:(pivot.x+end.x)/2,y:(pivot.y+end.y)/2},
+        ray={x:mid.x/L,y:mid.y/L},rayNorm2=ray.x*ray.x+ray.y*ray.y;
+      return [
+        {id:'pendulum-length',label:'摆长 L='+p.pendulumLengthL.toFixed(1)+' m',position:mid,
+          handleKind:'point' as const,color:'#38bdf8',showWhenIdle:false,requiredLayer:'particle',
+          // The whole comparison layout is drawn linearly in L. Project onto the exact
+          // midpoint ray from the fixed diagram origin instead of a pivot that also moves with L.
+          onDrag:(wp):Record<string,number>=>{
+            if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y)||!Number.isFinite(rayNorm2)||rayNorm2<=0)return {};
+            const raw=(wp.x*ray.x+wp.y*ray.y)/rayNorm2;
+            const value=snapEddyInput(raw,.5,1.6,.1);
+            return value===undefined?{}:{pendulumLengthL:value};
+          }},
+        {id:'pendulum-angle',label:'初角='+p.initialAngleDeg+'°',position:end,origin:pivot,
+          handleKind:'angle' as const,color:'#fbbf24',showWhenIdle:false,requiredLayer:'particle',
+          onDrag:(wp):Record<string,number>=>{
+            if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
+            const degrees=Math.atan2(wp.x-pivot.x,pivot.y-wp.y)*180/Math.PI;
+            const value=snapEddyInput(degrees,-60,60,5);
+            return value===undefined?{}:{initialAngleDeg:value};
+          }}
+      ];
+    }
+    return [];
   },
   sceneSerializer:{exportScene:(_s,p)=>({schemaVersion:'2.0',modelId:'em-eddy-vortex-field',title:'感生涡旋电场与电磁阻尼',params:p}),
     importScene:dsl=>dsl.params as Partial<EddyVortexParams>},

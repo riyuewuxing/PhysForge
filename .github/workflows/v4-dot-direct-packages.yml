@@ -1,4 +1,4 @@
-name: PhysForge Dot atomic, motion and induction source acceptance R11
+name: PhysForge Dot rolling, compound modes, devices and classroom collisions source R16
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -62,11 +62,11 @@ jobs:
       - name: Exact package tests (new mode and physics contracts)
         run: |
           mkdir -p artifacts/direct-packages
-          pnpm exec vitest run simulations/modern-photoelectric-compton/directManipulation.test.ts simulations/modern-rutherford-bohr/directManipulation.test.ts simulations/mech-kinematics-chase/directManipulation.test.ts simulations/mech-shm-resonance/directManipulation.test.ts simulations/em-induction-double-rod/direct-manipulation.test.ts simulations/em-wireframe-rotation/direct-manipulation.test.ts --reporter=json --outputFile=artifacts/direct-packages/results.json
+          pnpm exec vitest run simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts simulations/em-eddy-vortex-field/direct-manipulation.test.ts simulations/stse-em-devices-suite/direct-manipulation.test.ts simulations/mech-collision-recoil/direct-manipulation.test.ts --reporter=json --outputFile=artifacts/direct-packages/results.json
           node --input-type=module <<'JS'
           import fs from 'node:fs';import assert from 'node:assert/strict';
           const report=JSON.parse(fs.readFileSync('artifacts/direct-packages/results.json','utf8'));
-          const paths=["simulations/modern-photoelectric-compton/directManipulation.test.ts","simulations/modern-rutherford-bohr/directManipulation.test.ts","simulations/mech-kinematics-chase/directManipulation.test.ts","simulations/mech-shm-resonance/directManipulation.test.ts","simulations/em-induction-double-rod/direct-manipulation.test.ts","simulations/em-wireframe-rotation/direct-manipulation.test.ts"];
+          const paths=["simulations/comp-rigid-rolling-slip/direct-manipulation.test.ts","simulations/comp-chaos-normal-coriolis/direct-manipulation.test.ts","simulations/em-eddy-vortex-field/direct-manipulation.test.ts","simulations/stse-em-devices-suite/direct-manipulation.test.ts","simulations/mech-collision-recoil/direct-manipulation.test.ts"];
           assert.ok(report.success);assert.equal(report.testResults.length,paths.length);
           for(const n of paths){const f=report.testResults.find(t=>t.name.endsWith('/'+n));assert.ok(f&&f.assertionResults.length&&f.assertionResults.every(t=>t.status==='passed'),n);}
           JS

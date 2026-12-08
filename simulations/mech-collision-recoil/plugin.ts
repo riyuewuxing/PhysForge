@@ -1,7 +1,7 @@
-import { classroomMarkScale,createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type DiagramPrimitive,type DiagramExportOptions,type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale,createWorldMapper,defineSimulationPlugin,resolveAndDrawLabels,type DiagramPrimitive,type DiagramExportOptions,type ParamFieldSpec,type TelemetryChannelSpec,type ControlHandle,type ParamValue } from '@physforge/sim-sdk';
 import { collisionRecoilPresets } from './presets.js';
 import { checkInvariants,computeObservables,createInitialState,stepCollisionRecoil,type CollisionRecoilParams,type CollisionRecoilState } from './engine.js';
-import { collisionDiagram,collisionForceVectors,collisionInitialView,fitCollisionViewport,collisionBoundsFit,type CollisionRole } from './diagram.js';
+import { collisionDiagram,collisionForceVectors,collisionInitialView,fitCollisionViewport,collisionBoundsFit,collisionDirectControlGeometry,COLLISION_INPUT_WORLD_METERS_PER_MPS,COLLISION_RESTITUTION_RAIL_WORLD_LENGTH,type CollisionRole } from './diagram.js';
 const paramSchema: readonly ParamFieldSpec<CollisionRecoilParams>[] = [
   {
     key: 'mode',
@@ -93,7 +93,59 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
   getTelemetryChannels:p=>p.mode==='boat-recoil'?[relPos,relSpeed,cm,px,vx1,vx2,ek]:p.mode==='bullet-block'?[depth,heat,relSpeed,px,ek,vx1,vx2]:[px,py,ek,heat,vx1,vx2,cm],
   getForceVectors:collisionForceVectors,
   referenceFrames:[{id:'cm',label:'质心平移参考系',description:'真实二维质心平移；动量矢量图仍标明地面惯性系。',getOrigin:(s,p)=>({x:(p.mass1*s.x1+p.mass2*s.x2)/(p.mass1+p.mass2),y:(p.mass1*s.y1+p.mass2*s.y2)/(p.mass1+p.mass2)}),getVelocity:(s,p)=>({x:s.pInitX/(p.mass1+p.mass2),y:s.pInitY/(p.mass1+p.mass2)})}],
-  getControlHandles:(s,p)=>p.mode==='collision-2d-oblique'&&s.t===0?[{id:'impact-b',label:'b='+p.impactParamB.toFixed(2)+'m',position:{x:s.x1,y:s.y1},handleKind:'point',color:'#4ade80',onDrag:wp=>({impactParamB:Number(Math.max(-1.2,Math.min(1.2,wp.y)).toFixed(2))})}]:[],
+  getControlHandles:(s,p):ControlHandle[]=>{
+    if(s.t!==0)return [];
+    const geometry=collisionDirectControlGeometry(s,p);
+    if(!geometry)return [];
+    const finite=(wp:{x:number;y:number})=>Number.isFinite(wp.x)&&Number.isFinite(wp.y);
+    const snap=(value:number,min:number,max:number,step:number):number|null=>{
+      const steps=(value-min)/step;
+      if(!Number.isFinite(steps))return null;
+      return Number(Math.max(min,Math.min(max,min+Math.round(steps)*step)).toFixed(2));
+    };
+    const handles:ControlHandle[]=[
+      {id:'initial-v10',label:'v₁₀='+p.v10.toFixed(1)+' m/s',origin:geometry.v10Start,position:geometry.v10Tip,
+        hitSegment:{from:geometry.v10Start,to:geometry.v10RangeEnd},handleKind:'vector',color:'#14b8a6',requiredLayer:'construction',showWhenIdle:false,
+        onDrag:(wp):Record<string,ParamValue>=>{
+          if(!finite(wp))return {};
+          const requested=(wp.x-geometry.v10Start.x)/COLLISION_INPUT_WORLD_METERS_PER_MPS;
+          if(!Number.isFinite(requested))return {};
+          const value=snap(requested,0,10,.5);
+          return value===null?{}:{v10:value};
+        }},
+      {id:'restitution-e',label:'e='+p.restitutionE.toFixed(2),position:geometry.restitutionTip,
+        hitSegment:{from:geometry.restitutionStart,to:geometry.restitutionEnd},handleKind:'point',color:'#14b8a6',requiredLayer:'construction',showWhenIdle:false,
+        onDrag:(wp):Record<string,ParamValue>=>{
+          if(!finite(wp))return {};
+          const requested=(wp.x-geometry.restitutionStart.x)/COLLISION_RESTITUTION_RAIL_WORLD_LENGTH;
+          if(!Number.isFinite(requested))return {};
+          const value=snap(requested,0,1,.05);
+          return value===null?{}:{restitutionE:value};
+        }}
+    ];
+    if(p.mode==='collision-2d-oblique'){
+      handles.push({id:'impact-b',label:'b='+p.impactParamB.toFixed(2)+' m',position:{x:s.x1,y:s.y1},handleKind:'point',
+        color:'#4ade80',requiredLayer:'bodies',
+        onDrag:(wp):Record<string,ParamValue>=>{
+          if(!finite(wp))return {};
+          const value=snap(wp.y,-1.2,1.2,.02);
+          return value===null?{}:{impactParamB:value};
+        }});
+    }
+    const v20Start=geometry.v20Start,v20Tip=geometry.v20Tip,v20Min=geometry.v20Min,v20Max=geometry.v20Max;
+    if(p.mode==='collision-1d'&&v20Start&&v20Tip&&v20Min&&v20Max){
+      handles.push({id:'initial-v20',label:'v₂₀='+p.v20.toFixed(1)+' m/s',origin:v20Start,position:v20Tip,
+        hitSegment:{from:v20Min,to:v20Max},handleKind:'vector',color:'#fb7185',requiredLayer:'construction',showWhenIdle:false,
+        onDrag:(wp):Record<string,ParamValue>=>{
+          if(!finite(wp))return {};
+          const requested=(wp.x-v20Start.x)/COLLISION_INPUT_WORLD_METERS_PER_MPS;
+          if(!Number.isFinite(requested))return {};
+          const value=snap(requested,-5,5,.5);
+          return value===null?{}:{v20:value};
+        }});
+    }
+    return handles;
+  },
   sceneSerializer:{exportScene:(_s,params)=>({schemaVersion:'2.0',modelId:'mech-collision-recoil',title:'碰撞与反冲',params}),importScene:dsl=>dsl.params as Partial<CollisionRecoilParams>},
   exportDiagramIR:collisionNativeWorksheet,
   formatFormulas:(s,p)=>{
@@ -107,7 +159,7 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
   },
   renderCanvas:(ctx,s,p,vp,layers)=>{
     const m=createWorldMapper(vp),d=collisionDiagram(s,p),paper=vp.theme==='projector',mark=classroomMarkScale(vp.width,vp.height),fontPx=Math.round(13*mark);
-    const palette:Record<CollisionRole,string>=paper?{track:'#64748b',body1:'#0369a1',body2:'#be185d',block:'#92400e',boat:'#0369a1',person:'#be185d',velocity1:'#0369a1',velocity2:'#be185d',p1:'#0369a1',p2:'#be185d',total:'#166534',axis:'#475569',ink:'#0f172a',guide:'#64748b',event:'#b45309',ghost:'#94a3b8',force:'#9d174d',heat:'#b45309',cm:'#be185d'}:{track:'#64748b',body1:'#38bdf8',body2:'#f472b6',block:'#d97706',boat:'#38bdf8',person:'#f472b6',velocity1:'#38bdf8',velocity2:'#f472b6',p1:'#38bdf8',p2:'#f472b6',total:'#4ade80',axis:'#cbd5e1',ink:'#e2e8f0',guide:'#94a3b8',event:'#fbbf24',ghost:'#64748b',force:'#c4b5fd',heat:'#fbbf24',cm:'#fb7185'};
+    const palette:Record<CollisionRole,string>=paper?{track:'#64748b',body1:'#0369a1',body2:'#be185d',block:'#92400e',boat:'#0369a1',person:'#be185d',velocity1:'#0369a1',velocity2:'#be185d',p1:'#0369a1',p2:'#be185d',total:'#166534',axis:'#475569',ink:'#0f172a',guide:'#64748b',event:'#b45309',ghost:'#94a3b8',force:'#9d174d',heat:'#b45309',cm:'#be185d',directInput:'#0f766e'}:{track:'#64748b',body1:'#38bdf8',body2:'#f472b6',block:'#d97706',boat:'#38bdf8',person:'#f472b6',velocity1:'#38bdf8',velocity2:'#f472b6',p1:'#38bdf8',p2:'#f472b6',total:'#4ade80',axis:'#cbd5e1',ink:'#e2e8f0',guide:'#94a3b8',event:'#fbbf24',ghost:'#64748b',force:'#c4b5fd',heat:'#fbbf24',cm:'#fb7185',directInput:'#2dd4bf'};
     const labels:Array<{id:string;x:number;y:number;text:string;color:string;font:string}>=[];
     for(const [i,{primitive:q,role,layer}] of d.items.entries()){
       if(layer!=='always'&&!layers.has(layer))continue;
