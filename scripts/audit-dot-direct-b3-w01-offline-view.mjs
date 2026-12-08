@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import {launchBrowser} from './visual-audit.mjs';
 const OUT='artifacts/dot-direct-b3-w01-offline-view';
 await fs.mkdir(OUT,{recursive:true});
+const WAVE_ONLY=process.argv.includes('--w01-only');
 const specs=[
  {code:'B3',model:'builder-optics-ray',view:'b3View',render:'b3Rendered',mode:'parallel-slab',file:'artifacts/direct-offline-html/b3-slab.html'},
  {code:'W01',model:'wave-vibration-coupling',view:'waveView',render:'waveRendered',mode:'transverse',file:'artifacts/direct-offline-html/w01-transverse.html'}
-];
+].filter(x=>!WAVE_ONLY||x.code==='W01');
 const SHA=b=>createHash('sha256').update(b).digest('hex');
 const report={schema:'physforge.direct.b3-w01.offline-view.v1',source:process.env.GITHUB_SHA,scope:'Only disconnected file camera gestures in safe authored B3 slab and W01 classroom transverse at t=0. No existing geometry or wave solver assumptions repeated.',rows:[],status:'HOLD'};
 assert.match(report.source,/^[0-9a-f]{40}$/);
@@ -65,7 +66,14 @@ for(const c of specs){
   await snap('baseline');
   const pan=(await blank()).a,dx=47,dy=31;
   await p.mouse.move(pan.x,pan.y);await p.mouse.down();
-  try{await p.mouse.move(pan.x+dx,pan.y+dy,{steps:8});}finally{await p.mouse.up();}
+  try{
+   for(let i=1;i<=4;i++){await p.mouse.move(pan.x+dx*i/4,pan.y+dy*i/4);await p.waitForTimeout(90);}
+  }finally{await p.mouse.up();}
+  row.panEvents=(await trace()).pointer.slice();
+  await p.waitForFunction(({k,x,y})=>{const d=JSON.parse(document.querySelector('[data-testid="sf-canvas"]').dataset[k]);
+   return Math.abs(d.offsetX-x)<1&&Math.abs(d.offsetY-y)<1;
+  },{k:c.view,x:base.v.offsetX+dx,y:base.v.offsetY+dy},{timeout:2500}).catch(()=>{});
+  row.panTelemetry=await read();
   const panned=await read();assertState(panned);
   near(panned.v.offsetX,base.v.offsetX+dx,1,c.code+' true pan dx');
   near(panned.v.offsetY,base.v.offsetY+dy,1,c.code+' true pan dy');
@@ -104,7 +112,7 @@ for(const c of specs){
  finally{if(cdp)await cdp.detach().catch(()=>{});if(ctx)await ctx.close().catch(()=>{});}
 }
 await browser.close();
-report.status=report.rows.length===2&&report.rows.every(r=>r.status.startsWith('PASS'))?'PASS_SCOPED_DISCONNECTED_B3_W01_NATIVE_CAMERA':'HOLD';
+report.status=report.rows.length===specs.length&&report.rows.every(r=>r.status.startsWith('PASS'))?(WAVE_ONLY?'PASS_SCOPED_DISCONNECTED_W01_NATIVE_CAMERA':'PASS_SCOPED_DISCONNECTED_B3_W01_NATIVE_CAMERA'):'HOLD';
 const output=JSON.stringify(report,null,2)+'\n';
 await fs.writeFile(path.join(OUT,'report.json'),output);await fs.writeFile(path.join(OUT,'report.sha256'),SHA(Buffer.from(output))+'  report.json\n');
 console.log(JSON.stringify({status:report.status,rows:report.rows.map(r=>({code:r.code,status:r.status,steps:Object.keys(r.steps),failure:r.failure}))},null,2));
