@@ -1,4 +1,4 @@
-name: PhysForge Dot M11 pendulum native touch phase gates (R131 occlusion and native witness, no hidden-layer replay)
+name: PhysForge Dot M11 pendulum native touch phase gates (R134 trusted capture lifecycle fields, no hidden-layer replay)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
