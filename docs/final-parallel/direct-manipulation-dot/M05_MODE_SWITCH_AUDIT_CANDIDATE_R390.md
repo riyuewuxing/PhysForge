@@ -19,7 +19,7 @@ Those receipts do not demonstrate an actual discrete `systemMode` transition bet
 
 ## Candidate audit
 
-Script: [`scripts/audit-dot-direct-m05-mode-switch.mjs`](../../../../scripts/audit-dot-direct-m05-mode-switch.mjs)  
+Script: [`scripts/audit-dot-direct-m05-mode-switch.mjs`](../../../scripts/audit-dot-direct-m05-mode-switch.mjs)  
 Script blob: `a06114fced5c9be67123b6b4fb8d6f183517f3b6`  
 Script commit: `d7db5da249d54e41e74e6e93a075f66759dfedc2`
 
