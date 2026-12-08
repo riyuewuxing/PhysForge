@@ -318,6 +318,7 @@ async function main(){
     for(const host of ['web','offline'])report.rows.push(await runHost(host,browser,site,html));
     const ok=report.rows.length===2&&report.rows.every(r=>r.status==='PASS_SCOPED_B2_CONNECTED_SOURCE_E_R');
     report.status=ok?'PASS_SCOPED_B2_CONNECTED_SOURCE_E_R':'HOLD';
+    if(report.status!=='PASS_SCOPED_B2_CONNECTED_SOURCE_E_R')process.exitCode=1;
   }catch(error){report.status='HOLD';report.fatal=String(error?.stack||error);}
   finally{
     if(browser)await browser.close().catch(()=>{});
