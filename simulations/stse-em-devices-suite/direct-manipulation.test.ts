@@ -22,6 +22,7 @@ describe('S02 classroom electromagnetic device direct controls', () => {
     expect(b.requiredLayer).toBe('main');
     expect(b.onDrag({ x: 1.28, y: 0.6 })).toEqual({ bFieldT: 4 });
     expect(b.onDrag({ x: 1.28, y: -0.6 })).toEqual({ bFieldT: 0.2 });
+    expect(b.onDrag({ x: 1.28, y: 0 })).toEqual({ bFieldT: 2.1 });
     expect(b.onDrag({ x: Number.NaN, y: 0.4 })).toEqual({});
     expect(b.onDrag({ x: 1.28, y: Number.POSITIVE_INFINITY })).toEqual({});
 
@@ -29,6 +30,7 @@ describe('S02 classroom electromagnetic device direct controls', () => {
     expect(e.position.y).toBeCloseTo(-0.6 + ((200000 - 10000) / 490000) * 1.2, 12);
     expect(e.onDrag({ x: -1.65, y: 0.6 })).toEqual({ eFieldVPerM: 500000 });
     expect(e.onDrag({ x: -1.65, y: -0.6 })).toEqual({ eFieldVPerM: 10000 });
+    expect(e.onDrag({ x: -1.65, y: 0 })).toEqual({ eFieldVPerM: 260000 });
     expect(e.onDrag({ x: Number.NaN, y: 0 })).toEqual({});
 
     const advanced = stepEmDevices(s, p, 0.001).nextState;
