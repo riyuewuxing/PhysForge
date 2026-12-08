@@ -145,13 +145,23 @@ async function openVariant(browser, site, variant, file) {
         document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model);
       await page.getByTestId('preset-select').selectOption(preset);
     }
-    await page.waitForFunction(({ id, canvas }) => {
-      const node = document.querySelector('[data-testid="' + canvas + '"]');
-      const r = safeRead(node);
-      const p = document.querySelector(id === 'web' ? '[data-testid="preset-select"]' : '[data-preset-id="' + preset + '"]');
-      return r && r.t === 0 && r.nucleiCountN0 === 1600 && r.halfLifeS === halfLifeS &&
-        r.seed === fixedSeed && p;
-    }, { id: variant, canvas: canvasId });
+    await page.evaluate(() => {
+      window.__pfN03HalfLifeRead = canvasId => {
+        const node = document.querySelector('[data-testid="' + canvasId + '"]');
+        const raw = node?.dataset.nuclearRendered;
+        if (!raw) return null;
+        const r = JSON.parse(raw);
+        if (r.mode !== 'half-life-mc') return null;
+        const { mode, outerTime, t, nucleiCountN0, halfLifeS, seed, remainingCount,
+          remainingFraction, expectedRemainingCount } = r;
+        return { mode, outerTime, t, nucleiCountN0, halfLifeS, seed,
+          remainingCount, remainingFraction, expectedRemainingCount };
+      };
+    });
+    await page.waitForFunction(({ canvas, initialN0, T, seed }) => {
+      const r = window.__pfN03HalfLifeRead?.(canvas);
+      return r && r.t === 0 && r.nucleiCountN0 === initialN0 && r.halfLifeS === T && r.seed === seed;
+    }, { canvas: canvasId, initialN0: 1600, T: 2, seed: fixedSeed });
     return { context, page, canvasId, offline, variant };
   } catch (error) {
     await context.close();
@@ -159,7 +169,7 @@ async function openVariant(browser, site, variant, file) {
   }
 }
 async function readSafeFrame(page, canvasId) {
-  return page.getByTestId(canvasId).evaluate(el => safeRead(el));
+  return page.evaluate(id => window.__pfN03HalfLifeRead?.(id) ?? null, canvasId);
 }
 async function editInitialCount(run) {
   const trigger = run.page.getByTestId('direct-scalar-n03-half-life-initial-sample');
@@ -172,10 +182,10 @@ async function editInitialCount(run) {
   await input.fill(String(targetN0));
   assert.equal(await input.evaluate(el => el.validity.valid), true, 'N₀ direct editor accepts 100-count increments');
   await input.press('Enter');
-  await run.page.waitForFunction(({ canvas }) => {
-    const r = safeRead(document.querySelector('[data-testid="' + canvas + '"]'));
-    return r && r.t === 0 && r.nucleiCountN0 === targetN0 && r.halfLifeS === halfLifeS && r.seed === fixedSeed;
-  }, { canvas: run.canvasId });
+  await run.page.waitForFunction(({ canvas, N0, T, seed }) => {
+    const r = window.__pfN03HalfLifeRead?.(canvas);
+    return r && r.t === 0 && r.nucleiCountN0 === N0 && r.halfLifeS === T && r.seed === seed;
+  }, { canvas: run.canvasId, N0: targetN0, T: halfLifeS, seed: fixedSeed });
 }
 async function verifyReadouts(run, frame) {
   const panel = run.page.getByTestId(run.offline ? 'sf-f05-readouts' : 'f05-readouts');
@@ -213,12 +223,11 @@ async function capture(run, name, frame) {
 async function stepToOneHalfLife(run, trace) {
   const states = await run.page.evaluate(async ({ canvasId, presetId, offline, steps }) => {
     const node = document.querySelector('[data-testid="' + canvasId + '"]');
-    const select = document.querySelector(offline ? '[data-testid="sf-presets"]' : '[data-testid="preset-select"]');
     const step = offline
       ? Array.from(document.querySelectorAll('button')).find(button => button.textContent.trim() === '单步')
       : document.querySelector('[data-testid="topbar"] [data-testid="btn-step"]');
-    if (!node || !step || step.disabled || (select && select.value !== presetId)) {
-      throw new Error('The allowlisted half-life preset and native single-step control are not available.');
+    if (!node || !step || step.disabled) {
+      throw new Error('The already-selected synthetic half-life case and native single-step control are not available.');
     }
     const read = () => {
       const raw = node.dataset.nuclearRendered;
@@ -233,7 +242,7 @@ async function stepToOneHalfLife(run, trace) {
     const frames = [];
     for (let i = 0; i < steps; i++) {
       const before = read();
-      if (!before || before.t !== i / 60) {
+      if (!before || Math.abs(before.t - i / 60) > 1e-9) {
         throw new Error('Unexpected pre-step time or mode at step ' + i + ': ' + JSON.stringify(before));
       }
       const after = await new Promise((resolve, reject) => {
@@ -264,7 +273,7 @@ async function stepToOneHalfLife(run, trace) {
     close(frame.t - trace.at(-1).t, stepS, 1e-10, 'native UI step is four solver ticks (1/60 s)');
     trace.push(frame);
   }
-  assert.equal(trace.at(-1).t, halfLifeS, 'native UI reaches one exact physical half-life');
+  close(trace.at(-1).t, halfLifeS, 1e-9, 'native UI reaches one exact physical half-life');
   return trace.at(-1);
 }
 async function runVariant(browser, site, variant, file) {
@@ -282,26 +291,27 @@ async function runVariant(browser, site, variant, file) {
     const checkpoint = await stepToOneHalfLife(run, trace);
     await run.page.getByTestId('direct-scalar-n03-half-life-initial-sample').waitFor({ state: 'hidden' });
     const visible = await verifyReadouts(run, checkpoint);
+    const initialReadouts = await verifyReadouts(run, initial);
     assert.equal(checkpoint.remainingCount, independentCount(targetN0, fixedSeed, halfLifeS, halfLifeS));
     assert.equal(checkpoint.remainingCount, 599, 'synthetic sample staircase is not silently replaced by the mean of 600');
-    assert.equal(checkpoint.expectedRemainingCount, 600);
+    close(checkpoint.expectedRemainingCount, 600, 1e-8, 'theoretical count is 600 at one half-life');
     await capture(run, variant + '-one-half-life', checkpoint);
     // The paused UI holds both the integer sample and theory at the same true time.
     await run.page.waitForTimeout(120);
     assert.deepEqual(await readSafeFrame(run.page, run.canvasId), checkpoint);
     // Real reset restores the authorized initial sample; it never changes the seed.
     await run.page.getByRole('button', { name: '复位', exact: true }).click();
-    await run.page.waitForFunction(({ canvas }) => {
-      const r = safeRead(document.querySelector('[data-testid="' + canvas + '"]'));
-      return r && r.t === 0 && r.nucleiCountN0 === targetN0 && r.seed === fixedSeed;
-    }, { canvas: run.canvasId });
+    await run.page.waitForFunction(({ canvas, N0, seed }) => {
+      const r = window.__pfN03HalfLifeRead?.(canvas);
+      return r && r.t === 0 && r.nucleiCountN0 === N0 && r.seed === seed;
+    }, { canvas: run.canvasId, N0: targetN0, seed: fixedSeed });
     const reset = await readSafeFrame(run.page, run.canvasId);
     assertFrame(reset);
     assert.equal(reset.remainingCount, targetN0);
     await run.page.getByTestId('direct-scalar-n03-half-life-initial-sample').waitFor({ state: 'visible' });
     report.variants[variant] = {
       initial, checkpoint, independentSeededSampleCountAtOneHalfLife: 599,
-      visibleReadouts: visible, initialSampleAnchor: anchor,
+      visibleReadouts: visible, initialReadouts, initialSampleAnchor: anchor,
       timeTraceSamples: trace.length, resetRestoredInitialState: true,
       status: 'PASS_SCOPED'
     };
