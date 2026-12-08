@@ -1,0 +1,118 @@
+{
+  "turn": 4,
+  "product": "583c3ef398dd15ecf5edc70b4cd5e7bc74dff7d6",
+  "buildSource": "fcd19b132732945121ded084155d8957f75da0c7",
+  "source": "02354adda35933663ba6c5d7f03ae59dd54b48cf",
+  "entry": "/PhysForge/assets/index-CZps2BkB.js",
+  "run": 48026426892,
+  "terminal": "17/17 success",
+  "dist": {
+    "id": 16150094814,
+    "manifest": "fc3c39b9f29d7dd88c9e49f5c4ac0300537537a7b001c01147957d9ab10df505",
+    "files": 648
+  },
+  "gates": {
+    "screenStates": 1024,
+    "wideRepresentativeStates": 168,
+    "models": 42,
+    "formulaPresets": 256,
+    "compositionStates": 80,
+    "minScaleRatio": 1,
+    "actualPlayback": 6,
+    "carnotDrag": "600 to 650 K; scale unchanged",
+    "secondary": 12,
+    "inspector": 26,
+    "annotation": 10,
+    "verifiedPng": 1472,
+    "archivesVerified": 17
+  },
+  "artifacts": [
+    {
+      "name": "ui-t04-wide-screen-0",
+      "id": 16152776518,
+      "sha256": "07906b97e496587c85f6e327bda84ed6877472354f892b1d2460363998d6e65f"
+    },
+    {
+      "name": "ui-t04-wide-screen-1",
+      "id": 16152995274,
+      "sha256": "1cfd4ee4632020fbc48fa2e6614548ab034a2a78cfe382f9b3b17a619eb703b4"
+    },
+    {
+      "name": "ui-t04-wide-screen-2",
+      "id": 16152570752,
+      "sha256": "9a8d255eed364bba18606cf455bc559640a9fd8edfb38f884a245501611a92de"
+    },
+    {
+      "name": "ui-t04-wide-screen-3",
+      "id": 16151263443,
+      "sha256": "9a93dae23cab1a3b86965341f41f77580e8fcbce0479623cfe775b1adae35917"
+    },
+    {
+      "name": "ui-t04-wide-screen-4",
+      "id": 16151023911,
+      "sha256": "d1f71b6fadf70e76aea77a270f75742c5043da62ba7bcdbe4a20e24955fac741"
+    },
+    {
+      "name": "ui-t04-wide-screen-5",
+      "id": 16151234299,
+      "sha256": "b6c123ab9c45e2f24b5019dd25c929ec5e7a0a954022aa45da8a5196d7299c20"
+    },
+    {
+      "name": "ui-t04-wide-screen-6",
+      "id": 16150569647,
+      "sha256": "e16f480b52e2dcbd45918f58fe88465bee313981f3a40ffee2cebe66378ad95c"
+    },
+    {
+      "name": "ui-t04-wide-screen-7",
+      "id": 16152226683,
+      "sha256": "49380e3f089fed2aa92c4ee2898a294f9e5286bbddcff5e5caa715ee1280cc15"
+    },
+    {
+      "name": "ui-t04-wide-wide-0",
+      "id": 16151128700,
+      "sha256": "2cd5ead202cf848636b75d5c7f2b0d174aa66b25a2c7ce39b7f38d5d917d75f5"
+    },
+    {
+      "name": "ui-t04-wide-wide-1",
+      "id": 16152053699,
+      "sha256": "1d4dce52348d42ff6bf13cc7668514f912796df9652360e907926e13aac89282"
+    },
+    {
+      "name": "ui-t04-wide-wide-2",
+      "id": 16152990204,
+      "sha256": "6234c1b3cb5a2eada3a52469872bd18f4811a9ccc6ecb936b8ba7622fdc68611"
+    },
+    {
+      "name": "ui-t04-wide-formula-0",
+      "id": 16152710577,
+      "sha256": "b54b802cd8ea72cdd55bb7f1ed0d6d71c4c8a9edc442c3ee41881a2ef4884270"
+    },
+    {
+      "name": "ui-t04-wide-formula-1",
+      "id": 16153215498,
+      "sha256": "657335c0cf3bdd4fdb7efdaf8be8aeb6fd958582c267bbdc4c57aee55bd5cdf6"
+    },
+    {
+      "name": "ui-t04-wide-formula-2",
+      "id": 16152822055,
+      "sha256": "b808775a2d5e02733c643c65b94772e29b177d5d643066761fda5d37c4f76af2"
+    },
+    {
+      "name": "ui-t04-wide-formula-3",
+      "id": 16152710601,
+      "sha256": "2a4c00372d0093e0b8378663f4e55f251b0b6fcb01d5637b7663ae7ab4295236"
+    },
+    {
+      "name": "ui-t04-wide-composition-0",
+      "id": 16150769354,
+      "sha256": "dfdf47992edf91cd6ac95875466ba7d4abca4151db729a3d9f85e34603ef02c6"
+    },
+    {
+      "name": "ui-t04-wide-secondary-0",
+      "id": 16152527606,
+      "sha256": "f91e44130e987eb8f5c80f05a63dd56383ae4f15184131f0c7cc475a5e078a67"
+    }
+  ],
+  "compositionReport": "119c6dd4eb7141c2b1122dd3c5e2dd4eb830da51c14149ec6b7c36d141dec201",
+  "limits": "All states are rendered layout/geometry screen; 256 unique inventory matches formula keys. Formula ink and actual selected playback and annotation only within named scoped cases. Not all dynamic modes or standalone or pixel-perfect gold signed. Formal admission and release unchanged. R07 scoped closed."
+}
