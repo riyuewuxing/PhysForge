@@ -1,4 +1,4 @@
-name: PhysForge Dot M11 exact fundamental camera gestures and bob (R207)
+name: PhysForge Dot M11 exact fundamental camera gestures and bob (R212)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
