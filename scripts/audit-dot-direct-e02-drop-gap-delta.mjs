@@ -113,10 +113,8 @@ async function param(run, key) {
       await summary.click();
       openedByAudit = true;
       await disclosure.waitFor({ state: 'visible' });
-      await run.page.waitForFunction(id => {
-        const e = document.querySelector('[data-testid="' + id + '"]');
-        return !!e && e.open === true;
-      }, await disclosure.getAttribute('data-testid') || '');
+      assert.equal(await disclosure.evaluate(el => el.open), true,
+        key + ' opened the authored parameter disclosure');
       await input.waitFor({ state: 'visible' });
     }
     report.rows[run.key].detailsReadbacks = report.rows[run.key].detailsReadbacks || [];
@@ -711,17 +709,25 @@ async function main() {
   fs.mkdirSync(out, { recursive: true });
   fs.mkdirSync(sfDir, { recursive: true });
   sourceContract();
-  const htmlByPreset = {};
-  for (const preset of presets) {
-    const product = await makeFile(preset);
-    htmlByPreset[preset.id] = product;
-    report.products[preset.id] = product;
-  }
-  const site = await startDistServer();
-  const browser = await launchBrowser();
   const webOnly = process.argv.includes('--web-only') || process.argv.includes('--only-web');
   report.hostFilter = webOnly ? 'Web only; prior disconnected-file PASS rows are reused, not rerun' : 'Web plus disconnected file';
   const variants = webOnly ? [false] : [false, true];
+  const htmlByPreset = {};
+  if (webOnly) {
+    report.reusedEvidence = {
+      runId: 48064990816, artifactId: 16168489581,
+      rows: presets.map(p => 'file-' + p.id),
+      status: 'parent-confirmed PASS; not regenerated or rerun'
+    };
+  } else {
+    for (const preset of presets) {
+      const product = await makeFile(preset);
+      htmlByPreset[preset.id] = product;
+      report.products[preset.id] = product;
+    }
+  }
+  const site = await startDistServer();
+  const browser = await launchBrowser();
   const failures = [];
   try {
     for (const preset of presets) {
