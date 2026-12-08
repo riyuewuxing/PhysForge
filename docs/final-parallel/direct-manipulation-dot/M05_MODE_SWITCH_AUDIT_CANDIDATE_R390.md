@@ -20,8 +20,8 @@ Those receipts do not demonstrate an actual discrete `systemMode` transition bet
 ## Candidate audit
 
 Script: [`scripts/audit-dot-direct-m05-mode-switch.mjs`](../../../scripts/audit-dot-direct-m05-mode-switch.mjs)  
-Script blob: `a06114fced5c9be67123b6b4fb8d6f183517f3b6`  
-Script commit: `d7db5da249d54e41e74e6e93a075f66759dfedc2`
+Script blob: `14f6ac03ffd562698d14154337499862191a3ef5`  
+Script commit: `2c6e1d9925f11f8daf8d80bc7f4bb3592541b2a0`
 
 The audit runs only authored stock `plank-smooth-ground-momentum` at the initial time and operates the real native selector via trusted keyboard input, plank → conveyor → plank. It then takes one actual UI single-step in each mode, checks the independently predicted constant-acceleration kinematics and friction heat, and resets before switching modes. This is not a long-time trajectory replay. In either host it requires:
 
