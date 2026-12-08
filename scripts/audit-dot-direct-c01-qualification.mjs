@@ -777,7 +777,16 @@ async function testCompactWebNavigation(setup) {
   await closeGroup(page, opened.trigger);
 
   const beforePan = await readFrame(page);
-  const blank = { x: stage.x + stage.width * 0.91, y: stage.y + stage.height * 0.88 };
+  const blankCandidates = [[.91,.88],[.36,.72],[.27,.65],[.50,.72],[.67,.64],[.24,.27],[.58,.28]];
+  const blankTargets = await page.evaluate(({box,candidates,id})=>candidates.map(([u,v])=>{
+    const x=box.x+box.width*u,y=box.y+box.height*v;
+    const el=document.elementFromPoint(x,y);
+    const end=document.elementFromPoint(x-28,y-20);
+    return {x,y,start:el?.getAttribute('data-testid')||el?.tagName||null,end:end?.getAttribute('data-testid')||end?.tagName||null,
+      clear:el?.getAttribute('data-testid')===id&&end?.getAttribute('data-testid')===id};
+  }),{box:stage,candidates:blankCandidates,id:canvasId});
+  const blank=blankTargets.find(item=>item.clear);
+  assert.ok(blank, 'no compact live background pointer lane: '+JSON.stringify(blankTargets));
   await assertCanvasTarget(page, blank);
   await page.mouse.move(blank.x, blank.y);
   await page.mouse.down();
@@ -790,6 +799,8 @@ async function testCompactWebNavigation(setup) {
   close(afterPan.rolling.v0, beforePan.rolling.v0, 1e-9, 'background pan leaves v0 unchanged');
   report.gestures.push({
     label: 'web-background-mouse-pan-1024x768',
+    blankTargets,
+    chosen: blank,
     before: { offsetX: beforePan.mechanics.offsetX, offsetY: beforePan.mechanics.offsetY },
     after: { offsetX: afterPan.mechanics.offsetX, offsetY: afterPan.mechanics.offsetY }
   });
@@ -823,6 +834,7 @@ async function testCompactWebNavigation(setup) {
   await assertCanvasTarget(page, touchStart[0]);
   await assertCanvasTarget(page, touchStart[1]);
   const beforePinch = await readFrame(page);
+  const pinchStartIndex = await page.evaluate(()=>window.__pfAuditPointers.length);
   const session = await setup.context.newCDPSession(page);
   try {
     await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: touchStart });
@@ -847,9 +859,9 @@ async function testCompactWebNavigation(setup) {
   close(afterPinch.mechanics.physics.t, beforePinch.mechanics.physics.t, 1e-9,
     'two-contact pinch must not advance physics time');
   close(afterPinch.rolling.v0, beforePinch.rolling.v0, 1e-9, 'two-contact pinch leaves physical inputs unchanged');
-  const pinchPointers = await page.evaluate(({ canvasId }) => (window.__pfAuditPointers || []).filter(
+  const pinchPointers = await page.evaluate(({ canvasId,index }) => (window.__pfAuditPointers || []).slice(index).filter(
     item => item.target === canvasId && item.pointerType === 'touch'
-  ), { canvasId });
+  ), { canvasId,index:pinchStartIndex });
   assert.ok(pinchPointers.length >= 2, 'browser must dispatch two real touch PointerEvents to the canvas');
   report.gestures.push({
     label: 'web-native-two-contact-pinch-1024x768',
@@ -909,16 +921,9 @@ async function testCompactWebNavigation(setup) {
 }
 async function testResetSemantics(setup) {
   const { page } = setup;
-  if (offline) {
-    report.holds.push({
-      item: 'standalone reset command semantics',
-      reason: 'standalone UI controls are not assumed equivalent to App store reset; use R41 camera-reset evidence only for the camera, not physics reset.'
-    });
-    return { status: 'HOLD_UNSUPPORTED' };
-  }
   const before = await readFrame(page);
   const t = before.mechanics.physics.t;
-  if (t <= 1e-4) return { status: 'NOT_APPLICABLE_AT_T0' };
+  assert.ok(t > 1e-4, 'physics reset requires a truly advanced state');
   const params = {
     v0Mps: await readParameter(page, 'v0Mps'),
     omega0Radps: await readParameter(page, 'omega0Radps'),
@@ -926,7 +931,8 @@ async function testResetSemantics(setup) {
     massKg: await readParameter(page, 'massKg'),
     shape: before.rolling.shape
   };
-  await page.getByTestId('btn-reset').first().click();
+  if (offline) await page.getByRole('button',{name:'复位',exact:true}).tap();
+  else await page.getByTestId('btn-reset').first().click();
   const reset = await waitFrame(page, f => Math.abs(f.mechanics.physics.t) < 1e-9, 'simulation reset to t=0');
   for (const [key, expected] of Object.entries(params)) {
     if (key === 'shape') assert.equal(reset.rolling.shape, expected, 'simulation reset preserves changed shape');
@@ -938,13 +944,20 @@ async function testFullscreen1440AndFit(setup) {
   const { page, canvas } = setup;
   await page.setViewportSize({ width: 1440, height: 900 });
   await waitFrame(page, f => f.mechanics.width > 0 && f.mechanics.height > 0, '1440x900 resize');
-  const evidence = await viewportAndBounds(page, canvas, '1440x900 web');
+  const evidence = await viewportAndBounds(page, canvas, offline?'1440x900 file':'1440x900 web');
   if (offline) {
-    report.holds.push({
-      item: 'standalone fullscreen mode',
-      reason: 'standalone exports may not include presentation chrome; no fullscreen parity is claimed unless its actual bundle exposes the control.'
-    });
-    return { evidence, fullscreen: 'HOLD_UNSUPPORTED_IN_STANDALONE' };
+    const entry=page.getByRole('button',{name:'大屏模式',exact:true});
+    const before=await readFrame(page);
+    await entry.tap();
+    await page.locator('.big-screen-mode').waitFor({state:'visible'});
+    const big=await viewportAndBounds(page,canvas,'1440x900 file increased display mode');
+    const shown=await readFrame(page);
+    close(shown.rolling.t,before.rolling.t,1e-10,'presentation entry preserves physics time');
+    close(shown.rolling.v0,before.rolling.v0,1e-10,'presentation entry preserves initial speed');
+    await screenshot(page,'1440-file-large-display');
+    await entry.tap();
+    await page.locator('.big-screen-mode').waitFor({state:'detached'});
+    return {evidence,bigScreen:big,scope:'native offline display mode; not browser/physical-device fullscreen'};
   }
   const entry = page.getByTestId('btn-fullscreen-speech');
   assert.equal(await entry.count(), 1, 'web presentation entry must exist');
@@ -1014,10 +1027,15 @@ async function run() {
       const viewport = await testFullscreen1440AndFit(setup);
       const revolution = await runOneRevolution(setup);
       const reset = await testResetSemantics(setup);
+      await setup.page.setViewportSize({width:1024,height:768});
+      const compact=await viewportAndBounds(setup.page,setup.canvas,'1024x768 file after physics reset');
+      await screenshot(setup.page,'1024-file-after-reset');
+      report.holds.push({item:'standalone compact gesture parity',reason:'R41 captured actual camera gestures at its original viewport; this run measures compact bounds but does not claim all compact gestures.'});
       report.rows.push({
         mode,
         status: 'HOLD_WITH_SCOPED_PASSES',
-        viewport: '1440x900 standalone; 1024px and standalone command parity are explicitly held',
+        viewport: '1440x900 + 1024x768 standalone',
+        compact,
         initial,
         inputs,
         cancel,
@@ -1030,6 +1048,7 @@ async function run() {
     assert.deepEqual(report.errors, [], 'page errors, console errors or external requests detected');
   } catch (error) {
     report.errors.push({ mode, kind: 'audit-failure', message: String(error?.stack ?? error) });
+    if(setup) await screenshot(setup.page,'failure-current-viewport').catch(()=>{});
     report.rows.push({ mode, status: 'HOLD', reason: String(error?.message ?? error) });
     process.exitCode = 1;
   } finally {
