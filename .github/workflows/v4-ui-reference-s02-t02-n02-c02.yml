@@ -8,7 +8,7 @@ permissions:
   actions: read
 env:
   VITE_BASE_PATH: /PhysForge/
-  PF_UI_PRODUCT: 'c14cb6edee76b6b3a9bbd430007a1d9b50bfa201'
+  PF_UI_PRODUCT: '289e51416acf2f10b69fc555762d065935e57e60'
 jobs:
   build:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
@@ -35,11 +35,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git rev-parse HEAD:simulations/modern-rutherford-bohr/plugin.ts)" = 76fdda87b182398670d04c5971bf781a6f56aa40
-          test "$(git rev-parse HEAD:simulations/comp-chaos-normal-coriolis/plugin.ts)" = adc15ae2aa7f91c11d529033aba442e54b7824c2
+          test "$(git rev-parse HEAD:simulations/comp-chaos-normal-coriolis/plugin.ts)" = ae9f8fc1c486e60f3e3139c6f4d2487eca385247
           test "$(git rev-parse HEAD:simulations/builder-custom-ode-lab/plugin.ts)" = d37a46ed79fb2eb50d9018de46604e6e484f4cd3
           test "$(git rev-parse HEAD:apps/web/src/components/useReferenceFormulaFit.ts)" = 3c7486614d4746d8cdd069d9984a249912546c61
           git diff --name-only 4aeb5a964c84aff010c73c64adbf3c723e6c2874 HEAD | tee /tmp/pf-stage-delta.txt
-          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-n02-c02-typography\.mjs$|\.github/workflows/v4-ui-reference-s02-t02-n02-c02\.yml$|simulations/(modern-rutherford-bohr|comp-chaos-normal-coriolis)/plugin\.ts$)' /tmp/pf-stage-delta.txt)"
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-(n02-c02-typography|b5-offline-typography)\.mjs$|\.github/workflows/v4-ui-reference-s02-t02-(n02-c02|b5-offline)\.yml$|simulations/(modern-rutherford-bohr|comp-chaos-normal-coriolis)/plugin\.ts$)' /tmp/pf-stage-delta.txt)"
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = a5719cbac1756b460357b56f33483f9769278e21
           test "$(git rev-parse HEAD:apps/web/src/stage/presentationCamera.ts)" = 5d54a77bb11cc2d9a15f4d016e3d9233e946aa2d
           test "$(git rev-parse HEAD:apps/web/src/components/ExcalidrawOverlay.tsx)" = 72401f058299d82e7416615238df401aea83e5a9
