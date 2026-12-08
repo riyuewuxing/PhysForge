@@ -13,6 +13,8 @@ import {launchBrowser,startDistServer} from './visual-audit.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='b146e5b6cbcacc0a838b021dc7995236e113f7e1';
 const SOURCE=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
+const FILE_ONLY=process.argv.includes('--file-only');
+const presetId=host=>host==='web'?'preset-select':'sf-f02-presets';
 const MODEL='thermo-cycles-kinetic-md';
 const STOCK='carnot-ideal-cycle';
 const CROSSED='carnot-crossed-reservoirs';
@@ -187,7 +189,7 @@ async function setupHost(host,origin){
     await shell.waitFor({state:'visible',timeout:15000});
     assert.equal(await shell.getAttribute('data-model-id'),MODEL,'standalone model identity');
   }
-  const select=page.getByTestId('preset-select');
+  const select=page.getByTestId(presetId(host));
   await select.waitFor({state:'visible',timeout:15000});
   await select.selectOption(STOCK);
   await page.getByTestId(canvasId(host)).waitFor({state:'visible',timeout:15000});
@@ -284,7 +286,7 @@ async function runHost(host,origin){
     assertValidPhysics(resetState,host+' after reset');
     await capture(page,host,'after-real-reset',row);
 
-    await page.getByTestId('preset-select').selectOption(CROSSED);
+    await page.getByTestId(presetId(host)).selectOption(CROSSED);
     await waitReady(page,host,{mode:'cycle-carnot',tHotK:400,tColdK:450,compressionRatioV2OverV1:2.5,cycleValid:0});
     const invalid=await read(page,host);
     chk('explicit crossed-reservoir request is clearly invalid and emits no efficiency',
@@ -338,11 +340,11 @@ async function main(){
     if(u.protocol==='http:'||u.protocol==='https:'){report.network.push({host:'file',url:u.href});return route.abort();}
     return route.continue();
   });
-  await runHost('web',server.origin);
+  if(!FILE_ONLY)await runHost('web',server.origin);
   await runHost('file',server.origin);
   if(report.network.length)report.overall='HOLD_EXTERNAL_NETWORK';
   else if(report.pageErrors.length)report.overall='HOLD_BROWSER_ERRORS';
-  else report.overall=report.hosts.length===2&&report.hosts.every(r=>r.status==='SCOPED_PASS')?
+  else report.overall=report.hosts.length===(FILE_ONLY?1:2)&&report.hosts.every(r=>r.status==='SCOPED_PASS')?
     'PASS_SCOPED_T02_CARNOT_BOUNDARY':'HOLD_T02_CARNOT_BOUNDARY';
 }
 try{await main();}

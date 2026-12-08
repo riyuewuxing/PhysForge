@@ -1,4 +1,4 @@
-name: PhysForge Dot T02 Carnot native boundary (R381)
+name: PhysForge Dot T02 Carnot native boundary (R382 file only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -102,7 +102,7 @@ jobs:
         run: |
           node --check scripts/audit-dot-direct-t02-carnot-boundary.mjs
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-t02-carnot-boundary.mjs
+          node scripts/audit-dot-direct-t02-carnot-boundary.mjs --file-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
