@@ -261,6 +261,30 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       }
       return null;
     })();
+    // The wide workbench's two descriptive rows need not share the ruler's
+    // vertical strip. Use measured ink above and below the physical paper;
+    // retain every ruler mark and the actual zero-handle anchor.
+    const referenceHeader=(()=>{
+      if(!lane||!lessonTape||!lesson||compact||pinnedHead||viewport.height<300)return null;
+      const left=Math.max(8,lane.left),right=Math.min(viewport.width-8,lane.right),x=(left+right)/2;
+      const note=heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm';
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='bold '+summaryCss+'px ui-sans-serif, system-ui';const h=ctx.measureText(fineSummary);
+      ctx.font=legible+'px ui-sans-serif, system-ui';const n=ctx.measureText(note);
+      const rulerAsc=Math.max(0,...lessonTape.ticks.filter(t=>t.major).map(t=>ctx.measureText(Number(t.reading.toPrecision(5)).toString()+' cm').actualBoundingBoxAscent));
+      ctx.restore();
+      const summaryY=6+h.actualBoundingBoxAscent;
+      const paperBottom=toScreen(0,tapeY-.32).y;
+      const noteY=paperBottom+5+n.actualBoundingBoxAscent;
+      const rulerTop=tapeTop-m.len(.05)-rulerAsc;
+      const fits=(m:TextMetrics,y:number)=>x-m.actualBoundingBoxLeft>=left&&x+m.actualBoundingBoxRight<=right&&
+        y-m.actualBoundingBoxAscent>=4&&y+m.actualBoundingBoxDescent<=viewport.height-4&&
+        !(viewport.hostLabelObstacles??[]).some(o=>x+m.actualBoundingBoxRight+2>o.x-o.width/2&&x-m.actualBoundingBoxLeft-2<o.x+o.width/2&&y+m.actualBoundingBoxDescent+2>o.y-o.height/2&&y-m.actualBoundingBoxAscent-2<o.y+o.height/2);
+      if(summaryY+h.actualBoundingBoxDescent+3>rulerTop||!fits(h,summaryY)||!fits(n,noteY))return null;
+      // Note sits below the paper, not across its tick numbers. Keep it
+      // above the highest plotted data curve; its center is not a data anchor.
+      return {x,summaryY,noteY,note};
+    })();
     // A real short standalone canvas can have less than 80px below a
     // 145px-wide chart despite ample unused width at its right edge.
     // Only use this side slot when the readings stay within the viewport.
@@ -275,11 +299,27 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const legendTop=shortSide?rightTop:standardLegendY,csvTop=shortSide?rightCsvY:standardCsvY;
     const readTop=shortSide?rightReadTop:(state.csvOverlayPoints.length?csvTop:legendTop)+legible+6;
     const bandX=shortSide?rightX:footerX,bandW=shortSide?rightWidth:footerWidth;
-    const bandMid=bandX+bandW/2,legendCols=shortSide?2:3,readingCols=shortSide?rightReadCols:4;
+    const bandMid=bandX+bandW/2,legendCols=shortSide?2:3;
+    const normalReadingCols=shortSide?rightReadCols:4;
+    const readoutObstacles=viewport.hostLabelObstacles??[];
+    const readingCellsFit=(cols:number,y:number)=>{
+      if(!lessonTape||readWidth+6>bandW/cols)return false;
+      ctx.save();ctx.font=legible+'px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      const fits=lessonTape.dots.every(d=>{
+        const x=bandX+bandW*((d.index%cols)+.5)/cols,cy=y+Math.floor(d.index/cols)*readStep,b=ctx.measureText(labelText(d.index,d.reading));
+        return !readoutObstacles.some(o=>x+b.actualBoundingBoxRight+2>o.x-o.width/2&&x-b.actualBoundingBoxLeft-2<o.x+o.width/2&&cy+b.actualBoundingBoxDescent+2>o.y-o.height/2&&cy-b.actualBoundingBoxAscent-2<o.y+o.height/2);
+      });ctx.restore();return fits;
+    };
+    // A seven-cell readout band is not a physical ruler. Reflow the complete
+    // sequence into one row if the actual scope covers the second row.
+    const oneRowReadings=!!lane&&!!lessonTape&&stockLegend&&!shortSide&&
+      !readingCellsFit(normalReadingCols,readTop)&&readingCellsFit(lessonTape.dots.length,readTop-4);
+    const readingCols=oneRowReadings?lessonTape!.dots.length:normalReadingCols;
+    const readingTop=oneRowReadings?readTop-4:readTop;
     // When seven physical cells cannot fit 12px labels, use a verified
     // readout band. The paper itself and its hit targets stay put.
     const readAsBand=!!lessonTape&&stockLegend&&readWidth+6>nativePlotWidth/7&&
-      readWidth+6<=bandW/readingCols&&readTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;
+      readWidth+6<=bandW/readingCols&&readingTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;
     const put=(id:string,x:number,y:number,text:string,color=ink,font='11px ui-sans-serif, system-ui')=>{
       const q=(id.startsWith('axis-')?graphToScreen:toScreen)(x,y),r=lesson&&font==='11px ui-sans-serif, system-ui'?legible+'px ui-sans-serif, system-ui':font;
       labels.push({id,x:q.x,y:q.y,text,color,font:r});
@@ -325,7 +365,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       }
       ctx.strokeStyle='#d97706';ctx.lineWidth=2;line(g.zeroX,tapeY+.14,g.zeroX,tapeY-.32);
       if(compact)compactText('tape-note','50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
-      else if(!shortSide&&!pinnedHead)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
+      else if(!shortSide&&!pinnedHead&&!referenceHeader)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
     }
     if(state.syntheticTapeOnly){
       put('tape-law',0,.23,'x(t) = 0.15t + ½at² · SI',ink,'bold 16px ui-sans-serif, system-ui');
@@ -378,7 +418,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     if(readAsBand&&lessonTape){
       for(const d of lessonTape.dots){
         const row=Math.floor(d.index/readingCols),col=d.index%readingCols;
-        compactText('under-reading-'+d.index,labelText(d.index,d.reading),bandX+bandW*(col+.5)/readingCols,readTop+row*readStep,ink,legible);
+        compactText('under-reading-'+d.index,labelText(d.index,d.reading),bandX+bandW*(col+.5)/readingCols,readingTop+row*readStep,ink,legible);
       }
     }
     if(compact){
@@ -401,6 +441,11 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           compactText('reading-'+d.index,labelText(d.index,d.reading),viewport.width*(col+.5)/4,rowTop+row*14,ink,lesson?legible:11);
         }
       }
+    }else if(referenceHeader){
+      ctx.save();ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='bold '+summaryCss+'px ui-sans-serif, system-ui';ctx.fillText(fineSummary,referenceHeader.x,referenceHeader.summaryY);
+      ctx.restore();
+      compactText('reference-note',referenceHeader.note,referenceHeader.x,referenceHeader.noteY,ink,legible);
     }else if(shortSide||pinnedHead){
       const headerX=pinnedHead?.centerX??viewport.width/2;
       compactText('under-pinned-summary',fineSummary,headerX,pinnedHead?.summaryY??shortSummaryY,ink,summaryCss);
