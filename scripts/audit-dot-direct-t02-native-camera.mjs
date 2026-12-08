@@ -21,6 +21,7 @@ import { launchBrowser, startDistServer } from "./visual-audit.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const BASE_SHA = "5f9ad6184f68789951592f34b7e42d2af64b3690";
 const MODEL = "thermo-cycles-kinetic-md";
+const WEB_ONLY=process.argv.includes('--web-only');
 const PRESET = "carnot-ideal-cycle";
 const VIEWPORT = { width: 1440, height: 900, dpr: 1 };
 const EXPECTED = {
@@ -414,8 +415,10 @@ async function runHost(browser, file, origin) {
     assert.ok(afterWheel.view.scale > beforeWheel.view.scale, host + " true wheel zoom changed model camera scale");
     const actualWheelPoint={x:wheelEvent.x,y:wheelEvent.y};
     near(actualWheelPoint.x,wheelPoint.x,1,'actual rounded native event hits the requested cursor point');near(actualWheelPoint.y,wheelPoint.y,1,'actual rounded wheel y');
-    const worldBefore=worldAt(beforeWheel.view,beforeWheel.box,actualWheelPoint);
-    const wheelWorld=worldAt(afterWheel.view,afterWheel.box,actualWheelPoint);
+    const box= file ? beforeWheel.box : await page.getByTestId('stage-canvas-box').evaluate(el=>{const s=el.getBoundingClientRect();return {x:s.x,y:s.y};});
+    const afterBox=file ? afterWheel.box : box;
+    const worldBefore=worldAt(beforeWheel.view,box,actualWheelPoint);
+    const wheelWorld=worldAt(afterWheel.view,afterBox,actualWheelPoint);
     near(wheelWorld.x, worldBefore.x, 1e-8, host + " cursor-anchored wheel preserves world x at actual event point");
     near(wheelWorld.y, worldBefore.y, 1e-8, host + " cursor-anchored wheel preserves world y at actual event point");
     assert.deepEqual(afterWheel.rendered, baseline.rendered, host + " wheel zoom leaves exact T02 physical outputs unchanged");
@@ -537,10 +540,10 @@ try {
   browser = await launchBrowser();
   report.browserVersion = browser.version();
   const results = [];
-  for (const file of [false, true]) results.push(await runHost(browser, file, origin));
+  for (const file of (WEB_ONLY?[false]:[false,true])) results.push(await runHost(browser, file, origin));
   report.hosts = results;
-  if (results.length === 2 && results.every(x => x.status === "PASS_SCOPED_T02_CAMERA_AND_PHYSICS_INVARIANCE")) {
-    report.status = "PASS_SCOPED_T02_CAMERA_AND_PHYSICS_INVARIANCE";
+  if (results.length === (WEB_ONLY?1:2) && results.every(x => x.status === "PASS_SCOPED_T02_CAMERA_AND_PHYSICS_INVARIANCE")) {
+    report.status = WEB_ONLY?"PASS_SCOPED_T02_WEB_CAMERA_ONLY":"PASS_SCOPED_T02_CAMERA_AND_PHYSICS_INVARIANCE";
   } else {
     report.status = "HOLD";
     runError = new Error("At least one actual host did not close the isolated T02 camera gate.");

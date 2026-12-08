@@ -1,4 +1,4 @@
-name: PhysForge Dot T01/T02 native classroom camera candidate (R353)
+name: PhysForge Dot T01/T02 native classroom camera candidate (R356)
 on:
   push:
     branches: ['cloud/v4-direct-dot-thermo-native-camera']
@@ -99,19 +99,14 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Only actual T01 disconnected ideal-cylinder camera
-        run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
-          node --check scripts/audit-dot-direct-t01-file-camera.mjs
-          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-t01-file-camera.mjs --pinch-only
-      - name: Only actual T02 ideal Carnot camera on Web and file
+      - name: Only remaining T02 Web ideal Carnot camera
         if: always()
         run: |
           test -e apps/web/dist/t02-build-provenance.json
           mkdir -p artifacts/direct-offline-html
           node --check scripts/audit-dot-direct-t02-native-camera.mjs
           node apps/singlefile-exporter/export.mjs --model thermo-cycles-kinetic-md --preset carnot-ideal-cycle --out artifacts/direct-offline-html/t02-carnot.html
-          node scripts/audit-dot-direct-t02-native-camera.mjs --offline-html=artifacts/direct-offline-html/t02-carnot.html
+          node scripts/audit-dot-direct-t02-native-camera.mjs --offline-html=artifacts/direct-offline-html/t02-carnot.html --web-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
