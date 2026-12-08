@@ -48,7 +48,7 @@ assert.ok(staged.includes('data:font/woff2;base64,' + font.toString('base64')),
   'the original font is staged for the B4-only finalizer');
 const finalized = finalizeB4Html(staged);
 const checked = assertB4StandaloneHanHtmlLimit(finalized);
-assert.ok(checked.length < staged.length, 'the B4 finalizer reduces this synthetic fixture');
+assert.ok(Buffer.byteLength(checked, 'utf8') < Buffer.byteLength(staged, 'utf8'), 'the B4 finalizer reduces this synthetic fixture');
 assert.ok(!checked.includes('data:font/woff2;base64,' + font.toString('base64')),
   'the full standalone font is not left base64-expanded');
 assert.ok(checked.includes('<pre id="pf-b4-standalone-han-ofl">'),
