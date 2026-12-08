@@ -78,6 +78,17 @@ describe('stse-gravity-assist-rendezvous invariants (S04)', () => {
       const sign=burn==='prograde-boost'?1:-1;
       const target={x:s.pos.x+1.7,y:s.pos.y+.42*(1+sign*.10)};
       expect(h.onDrag(target).deltaVFraction).toBe(.1);
+      expect(h.onDrag({x:Number.NaN,y:target.y})).toEqual({deltaVFraction:p.deltaVFraction});
+      expect(h.onDrag({x:Number.POSITIVE_INFINITY,y:target.y})).toEqual({deltaVFraction:p.deltaVFraction});
+      expect(h.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({deltaVFraction:p.deltaVFraction});
+      expect(plugin.getControlHandles!({...s,pos:{x:Number.NaN,y:s.pos.y}},p)).toEqual([]);
+      const extremeState={...s,pos:{x:Number.MAX_VALUE,y:Number.MAX_VALUE}};
+      const extremeHandle=plugin.getControlHandles!(extremeState,p).find(x=>x.id==='rendezvous-initial-tangential-speed')!;
+      expect(Number.isFinite(extremeHandle.position.x)&&Number.isFinite(extremeHandle.position.y)).toBe(true);
+      expect(extremeHandle.onDrag({x:-Number.MAX_VALUE,y:0})).toEqual({deltaVFraction:p.deltaVFraction});
+      expect(h.onDrag({x:Number.NaN,y:target.y}).deltaVFraction).toBe(p.deltaVFraction);
+      expect(h.onDrag({x:Number.POSITIVE_INFINITY,y:target.y}).deltaVFraction).toBe(p.deltaVFraction);
+      expect(h.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE}).deltaVFraction).toBe(p.deltaVFraction);
       const advanced=stepGravityAssistRendezvous(s,p,.1).nextState;
       expect(plugin.getControlHandles!(advanced,p)).toEqual([]);
     }
@@ -140,6 +151,9 @@ describe('stse-gravity-assist-rendezvous invariants (S04)', () => {
     expect(handle).toBeDefined();
     expect(handle?.onDrag({ x: handle.position.x, y: 0.7 })['flybySide']).toBe('leading');
     expect(handle?.onDrag({ x: handle.position.x, y: -0.7 })['flybySide']).toBe('trailing');
+    expect(handle?.onDrag({ x: Number.NaN, y: 0.7 })).toEqual({impactParam:params.impactParam,flybySide:params.flybySide});
+    expect(handle?.onDrag({ x: handle!.position.x, y: Number.POSITIVE_INFINITY })).toEqual({impactParam:params.impactParam,flybySide:params.flybySide});
+    expect(handle?.onDrag({ x: handle!.position.x, y: Number.MAX_VALUE })).toEqual({impactParam:1.2,flybySide:'leading'});
   });
 });
 
