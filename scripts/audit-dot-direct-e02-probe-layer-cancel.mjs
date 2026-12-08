@@ -26,9 +26,9 @@ const DIST=path.join(ROOT,'apps/web/dist');
 const ARGS=Object.fromEntries(process.argv.slice(2).filter(x=>x.startsWith('--')).map(x=>{
  const k=x.slice(2).split('=',1)[0];return[k,x.includes('=')?x.slice(x.indexOf('=')+1):'true'];
 }));
-const OIL_ONLY=ARGS['oil-toggle-only']==='true';
-const OUT=path.resolve(ROOT,OIL_ONLY?'artifacts/dot-direct-e02-oil-toggle':'artifacts/dot-direct-e02-probe-layer-cancel');
-const PASS=OIL_ONLY?'PASS_SCOPED_E02_NATIVE_OIL_TOGGLE_WEB_FILE':'PASS_SCOPED_E02_PROBE_LAYER_AND_POINTER_CANCEL_WEB_FILE';
+const OIL_ONLY=ARGS['oil-toggle-only']==='true',POE_ONLY=ARGS['poe-only']==='true';
+const OUT=path.resolve(ROOT,POE_ONLY?'artifacts/dot-direct-e02-poe':OIL_ONLY?'artifacts/dot-direct-e02-oil-toggle':'artifacts/dot-direct-e02-probe-layer-cancel');
+const PASS=POE_ONLY?'PASS_SCOPED_E02_NATIVE_POE_WEB_FILE':OIL_ONLY?'PASS_SCOPED_E02_NATIVE_OIL_TOGGLE_WEB_FILE':'PASS_SCOPED_E02_PROBE_LAYER_AND_POINTER_CANCEL_WEB_FILE';
 const PRODUCT_SOURCE=(process.env.PHYSFORGE_PRODUCT_SHA||BASE).trim();
 const SOURCE_COMMIT=(process.env.GITHUB_SHA||execFileSync('git',['rev-parse','HEAD'],{cwd:ROOT,encoding:'utf8'}).trim()).trim();
 const SHA=b=>createHash('sha256').update(b).digest('hex');
@@ -53,7 +53,7 @@ const STOCK={switchMode:'closed-const-u',groundMode:'bottom',sourceVoltageU0:200
 const EPS0=8.8541878128e-12,AREA0=.04;
 const report={
  schema:'physforge.dot-direct.e02-probe-layer-cancel.v1',
- mission:OIL_ONLY?'Actual authored oil-drop switch false → true → false on both hosts; plate physics and paused initial state invariant.':'One exact closed-switch-const-u E02 classroom stock in real Web and disconnected file hosts: hide/show the authored P-probe layer, verify hidden-layer direct-edit suppression, then cancel a meaningful native touch drag and preserve its last committed probe value.',
+ mission:POE_ONLY?'Native E02 observation probe masked and revealed without altering plate physics or camera; no wheel gate claimed.':OIL_ONLY?'Actual authored oil-drop switch false → true → false on both hosts; plate physics and paused initial state invariant.':'One exact closed-switch-const-u E02 classroom stock in real Web and disconnected file hosts: hide/show the authored P-probe layer, verify hidden-layer direct-edit suppression, then cancel a meaningful native touch drag and preserve its last committed probe value.',
  model:MODEL,preset:PRESET,productSourcePin:BASE,sourceCommit:SOURCE_COMMIT,
  hostClaims:{web:false,file:false},webBuild:null,standalone:null,browser:null,webOrigin:null,
  exactStock:STOCK,status:'HOLD',hosts:[],errors:[],
@@ -291,6 +291,65 @@ async function runHost(browser,host,url,origin){
   const initial=await selectExactStock(page,host);
   row.steps.stock={rendered:initial.rendered,view:camera(initial.view),renderedSha256:stateSha(initial.rendered),probeFracP:await readParam(page,host,'probeFracP')};
   row.screenshots.push(await screenshot(page,host,'01-visible-stock'));
+  if(POE_ONLY){
+   const actualOverlay=page.locator(host==='web'?'[data-testid="poe-mask-overlay"]':'button').filter(host==='web'?{}:{hasText:'POE 预测阶段 · 点击揭晓观察'});
+   const webButton=async()=>{
+    if(!await by(page,'tools-menu').isVisible())await by(page,'btn-tools-menu').click();
+    const b=by(page,'btn-poe-mask');await b.waitFor({state:'visible'});return b;
+   };
+   const toggleOn=host==='web'?await webButton():page.getByRole('button',{name:'POE 遮罩',exact:true});
+   must(await toggleOn.count()===1&&await toggleOn.isVisible(),'one actual POE toggle',{host});
+   assert.equal(await actualOverlay.isVisible(),false,host+' fresh stock is not masked');
+   await toggleOn.click();
+   await actualOverlay.waitFor({state:'visible'});
+   if(host==='web'&&await by(page,'tools-menu').isVisible())await by(page,'btn-tools-menu').click();
+   const masked=await read(page,host);
+   assert.deepEqual(masked.rendered,initial.rendered,host+' activating mask does not change capacitor observation');
+   const local=localProbePoint(masked.view,.5),basePt=screenPoint(local,masked);
+   const hit=await page.evaluate(({point,host})=>{
+    const t=document.elementFromPoint(point.x,point.y);
+    const reveal=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='POE 预测阶段 · 点击揭晓观察');
+    const mask=host==='web'?document.querySelector('[data-testid="poe-mask-overlay"]'):reveal?.parentElement;
+    return{inside:!!mask&&mask.contains(t),revealButton:!!reveal&&reveal.contains(t),point};
+   },{point:basePt,host});
+   must(hit.inside&&!hit.revealButton,host+' actual overlay intercepts old probe point without activating reveal',hit);
+   await page.evaluate(host=>{
+    window.__e02PoeEvents=[];for(const ev of ['pointerdown','pointermove','pointerup'])document.addEventListener(ev,e=>{
+     const reveal=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='POE 预测阶段 · 点击揭晓观察');
+     const el=host==='web'?document.querySelector('[data-testid="poe-mask-overlay"]'):reveal?.parentElement;
+     if(el&&el.contains(e.target))window.__e02PoeEvents.push({type:e.type,trusted:e.isTrusted,pointer:e.pointerType,x:e.clientX,y:e.clientY,buttons:e.buttons});
+    },true);
+   },host);
+   const dest=screenPoint(localProbePoint(masked.view,.60,.5),masked);
+   await page.mouse.move(basePt.x,basePt.y);await page.mouse.down();
+   try{await page.mouse.move(dest.x,dest.y,{steps:6});}finally{await page.mouse.up();}
+   const protectedState=await read(page,host);
+   assert.deepEqual(protectedState.rendered,masked.rendered,host+' masked actual native drag cannot change P or physics');
+   assert.deepEqual(camera(protectedState.view),camera(masked.view),host+' this masked pointer drag does not pan the camera');
+   const events=await page.evaluate(()=>window.__e02PoeEvents);
+   must(events.some(e=>e.type==='pointerdown'&&e.trusted)&&events.some(e=>e.type==='pointermove'&&e.trusted&&e.buttons>0),
+    host+' actual trusted pressed motion reached the real prediction overlay',{events});
+   row.screenshots.push(await screenshot(page,host,'02-masked-P'));
+   if(host==='web'){await (await webButton()).click();if(await by(page,'tools-menu').isVisible())await by(page,'btn-tools-menu').click();}
+   else await actualOverlay.click();
+   await actualOverlay.waitFor({state:'hidden'});
+   const revealed=await read(page,host);
+   assert.deepEqual(revealed.rendered,masked.rendered,host+' revealing same observation preserves t=0, fields and P');
+   const start=screenPoint(localProbePoint(revealed.view,.5),revealed),end=screenPoint(localProbePoint(revealed.view,.60,.5),revealed);
+   const canvas=await hitTest(page,host,start);must(canvas.targetCanvas,'reveal restores the actual canvas hit route',{host,canvas});
+   await page.mouse.move(start.x,start.y);await page.mouse.down();
+   try{await page.mouse.move(end.x,end.y,{steps:8});}finally{await page.mouse.up();}
+   await waitParamAndProbe(page,host,.60);
+   const edited=await read(page,host);
+   assertIndependentPhysics(edited.rendered,.60,host+' after actual revealed probe drag');
+   for(const k of ['chargeNC','voltageV','fieldEy','storedEnergyUJ','t'])assert.equal(edited.rendered[k],revealed.rendered[k],host+' preserves '+k);
+   assert.deepEqual(camera(edited.view),camera(revealed.view),host+' revealed probe edits observation, not camera');
+   row.screenshots.push(await screenshot(page,host,'03-revealed-P-edited'));
+   must(row.errors.page.length===0&&row.errors.console.length===0&&row.errors.external.length===0&&row.errors.http.length===0,host+' no browser/external errors',row.errors);
+   row.steps.poe={hit,events,before:masked.rendered.phiPV,afterMaskedDrag:protectedState.rendered.phiPV,afterRevealEdit:edited.rendered.phiPV};
+   row.status='PASS_SCOPED_E02_NATIVE_POE_'+host.toUpperCase();
+   return row;
+  }
   if(OIL_ONLY){
    await ensurePanel(page,host);
    if(host==='web')await ensureWebLayersExpanded(page);
@@ -510,7 +569,7 @@ finally{
  fs.writeFileSync(path.join(OUT,'report.sha256'),SHA(fs.readFileSync(rp))+'  report.json\n');
  console.log(JSON.stringify({status:report.status,source:SOURCE_COMMIT,product:PRODUCT_SOURCE,
   standalone:report.standalone,webBuild:report.webBuild,hosts:report.hosts.map(h=>({host:h.host,status:h.status,error:h.error,
-   oilToggle:h.steps.oilToggle,layerHide:h.steps.layerHide,hiddenProbeNoOp:h.steps.hiddenProbeNoOp,layerShow:h.steps.layerShow,
+   poe:h.steps.poe,oilToggle:h.steps.oilToggle,layerHide:h.steps.layerHide,hiddenProbeNoOp:h.steps.hiddenProbeNoOp,layerShow:h.steps.layerShow,
    meaningfulTouchMove:h.steps.meaningfulTouchMove,touchCancel:h.steps.touchCancel})),errors:report.errors},null,2));
 }
 if(report.status!==PASS)process.exitCode=1;
