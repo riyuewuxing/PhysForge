@@ -1,0 +1,86 @@
+{
+  "session": 3,
+  "turn": 3,
+  "status": "READ_ONLY_PINNED_PREFLIGHT_NOT_MERGE",
+  "base": "124348e74b2736cd0447469c83bb3003cadbac04",
+  "ui": "23a3dccf289baa0de298c4cbdefc0d8a52b24f28",
+  "dot": "fa37e16f893df058b0e6578e1ffc69a83fa3d1d6",
+  "method": "Exact Git tree metadata for apps, packages and non-held model roots; compare runtime blobs in changed shared model directories. Line LCS of exact six blobs per branch; zero-based half-open intervals converted to 1-based context. This is not a merge execution.",
+  "apps": {
+    "uiChanged": 8,
+    "dotChanged": 8,
+    "sharedRuntimeFiles": 1
+  },
+  "packages": {
+    "uiTreeUnchanged": true
+  },
+  "models": {
+    "uiChangedRoots": 5,
+    "dotChangedRoots": 42,
+    "sharedPluginFiles": 5
+  },
+  "files": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "base": "9b27771b53d75d34dfc713aadb77b7204d1f727a",
+      "ui": "81d04dd50986d2232ccc046a8d580f902300f497",
+      "dot": "f1f7df16aabd1a8d5e8d9f0312f275704ad9a815",
+      "hunks": {
+        "ui": 14,
+        "dot": 23
+      },
+      "sharedInsertion": {
+        "baseBeforeLine": 3711,
+        "ui": "thermalView",
+        "dot": "thermalDirectViewport, thermalDirectTargets and real control visibility",
+        "resolution": "Retain both readback insertions in thermal scope; do not overwrite either."
+      }
+    },
+    {
+      "path": "simulations/builder-custom-ode-lab/plugin.ts",
+      "base": "40623f7591da7749f7f9d8b28df6fa4195efd5ec",
+      "ui": "d37a46ed79fb2eb50d9018de46604e6e484f4cd3",
+      "dot": "b8fae90adc2ea69d394b369f70e7db4b5e87ff3c",
+      "uiHunks": 8,
+      "dotHunks": 2,
+      "overlaps": 0
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "base": "b7f96502bf09559e2ef74935df628ab9f43cf1b5",
+      "ui": "7bfebcf80acd5ab80b08f3d422574e8183398b20",
+      "dot": "ec333a2c76aa0a66150eb8d7e271824e98058dbe",
+      "uiHunks": 5,
+      "dotHunks": 7,
+      "overlaps": 0
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "base": "b707cbdb0cf7667bc283f2a6b78f19fc01f3e673",
+      "ui": "d80a0e4a2fb59dcfaacb447fa5e80f4f124408bb",
+      "dot": "23322076f858357f83a03bc857ad41fbd00c88f5",
+      "uiHunks": 14,
+      "dotHunks": 2,
+      "overlaps": 0
+    },
+    {
+      "path": "simulations/modern-rutherford-bohr/plugin.ts",
+      "base": "cf2a0463520ca42dc8a37172ee1b4d0cb68f97be",
+      "ui": "46fa2c49a37896f2d84209676eaba767e48ef88d",
+      "dot": "9c063b4cd70a85c05cd2304b9302d892252445cf",
+      "uiHunks": 3,
+      "dotHunks": 2,
+      "overlaps": 0
+    },
+    {
+      "path": "simulations/stse-gravity-assist-rendezvous/plugin.ts",
+      "base": "a7b9a6834b550593d53a1b7574dadcf698ae5dbf",
+      "ui": "ee22a0f4535f7e9fedc2293e93eff380e8340c81",
+      "dot": "2314854ab3b1a86753aadf5d06eb3375547dee7d",
+      "uiHunks": 6,
+      "dotHunks": 4,
+      "overlaps": 0
+    }
+  ],
+  "limits": "Pinned preflight only; Dot remains active. No merge, no tests of combined runtime, no held-module subtree read, no final delivery claim. Recompute if Dot HEAD changes."
+}
