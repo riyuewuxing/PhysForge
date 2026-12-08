@@ -181,7 +181,7 @@ const inductionScope=targetPlugin.paramSchema.some(f=>f.key==='rodMode')&&target
 const deviceScope=targetPlugin.paramSchema.some(f=>f.key==='device'&&f.kind==='select'&&f.options.some(o=>o.value==='hall-sensor')&&f.options.some(o=>o.value==='mass-spectrometer'));
 const mirrorScope=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='magnetic-mirror')&&f.options.some(o=>o.value==='tokamak'));
 const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
-const initialApparatusDrag=astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
+const initialApparatusDrag=equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
@@ -428,7 +428,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.inductionBoundsFit(s,p,v,safe)){const next=model.fitInductionViewport(s,p,v,safe);if(next)viewportRef.current=next;}
     }
-    if(contactSlice&&drawState!==null){
+    if(contactSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as ContactSlicePlugin,v=viewportRef.current,s=drawState as BlockConveyorState,p=pm as BlockConveyorParams;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.contactBoundsFit(s,p,v,safe)){const next=model.fitContactViewport(s,p,v,safe);if(next)viewportRef.current=next;}
@@ -672,6 +672,7 @@ export const SingleFileApp: React.FC = () => {
       if(equilibriumSlice&&frame){canvas.dataset.equilibriumRendered=JSON.stringify({t:frame.t,...frame.observables});canvas.dataset.equilibriumView=layerSet.has('angle-curve')?'angle-curve':layerSet.has('aux-circle')?'aux-circle':layerSet.has('triangle')?'triangle':'none';}
       if(projectileSlice&&frame)canvas.dataset.projectileRendered=JSON.stringify({t:frame.t,mode:pm.mode,...frame.observables});
       if(constrainedSlice&&frame)canvas.dataset.constrainedRendered=JSON.stringify({t:frame.t,mode:pm.mode,...frame.observables});
+      if((equilibriumSlice||constrainedSlice)&&frame)canvas.dataset[equilibriumSlice?'equilibriumViewport':'constrainedViewport']=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});
       if(odeSlice&&frame)canvas.dataset.odeRendered=JSON.stringify({t:frame.t,template:pm.template,...frame.observables});
       if(mechanicsSlice&&frame)canvas.dataset.b4Rendered=JSON.stringify({t:frame.t,scenario:pm.scenario,...frame.observables});
 
