@@ -338,7 +338,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       return [{
         id:'periapsis-speed',label:vLabel,position,origin,hitSegment:{from:origin,to:position},
         requiredLayer:'orbit',handleKind:'vector',color:'#4ade80',
-        onDrag:(wp)=>{
+        onDrag:(wp):Record<string,number>=>{
           if(!finitePoint(wp))return {};
           // Project onto the actual initialized tangent. Radial pointer noise
           // cannot rotate the initial velocity or create a fictitious radial burn.
@@ -356,7 +356,7 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
         id:'target-r2',label:`r₂/r₁=${r2.toFixed(1)}`,position,origin,
         hitSegment:{from:{x:-r2,y:-halfTangent},to:{x:-r2,y:halfTangent}},
         requiredLayer:'orbit',handleKind:'radius',color:'#fbbf24',
-        onDrag:(wp)=>{
+        onDrag:(wp):Record<string,number>=>{
           if(!finitePoint(wp))return {};
           const raw=Math.hypot(wp.x-origin.x,wp.y-origin.y);
           return Number.isFinite(raw)?{r2OverR1:Number((Math.round(Math.max(1.2,Math.min(3.5,raw))*10)/10).toFixed(1))}:{};
