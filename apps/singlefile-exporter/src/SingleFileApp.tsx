@@ -185,10 +185,13 @@ const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&target
 const initialApparatusDrag=inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||wireSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
-const nativeCameraGestures=contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
+const nativeCameraGestures=inductionScope||mechanicsSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Limit standalone induction gestures to the supported horizontal, passive-guide classroom setups.
 const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery')&&p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0)&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
+// Keep the additional camera behavior inside the already eligible classroom slices.
+const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&
+  (!(inductionScope||mechanicsSlice)||directPhaseAllowed(p));
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
 const baseMeasuredScope=legacyScope||relativitySlice||advancedSlice||rollingSlice||electricalErrorSlice||mechanicsErrorSlice||circuitSlice||mechanicsSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||thermoSlice||thermalCycleSlice||atomicSlice||nuclearSlice||orbitCompareSlice;
@@ -472,7 +475,7 @@ export const SingleFileApp: React.FC = () => {
         const next=model.chaseFitViewport(s,p,v,safe);if(next)viewportRef.current=next;
       }
     }
-    if(inductionScope&&drawState!==null){
+    if(inductionScope&&drawState!==null&&!directDragRef.current&&!rollingManualView.current){
       const model=targetPlugin as unknown as InductionSlicePlugin,v=viewportRef.current,s=drawState as InductionState,p=pm as InductionParams;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.inductionBoundsFit(s,p,v,safe)){const next=model.fitInductionViewport(s,p,v,safe);if(next)viewportRef.current=next;}
@@ -873,7 +876,7 @@ export const SingleFileApp: React.FC = () => {
     const canvas=canvasRef.current;
     if(!nativeCameraGestures||!canvas)return;
     const wheel=(e:WheelEvent)=>{
-      if(latestRef.current.poeMasked||directDragRef.current||rollingViewGesture.current||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
+      if(!nativeCameraAllowed(latestRef.current.params)||latestRef.current.poeMasked||directDragRef.current||rollingViewGesture.current||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
       const r=canvas.getBoundingClientRect(),v=viewportRef.current;
       if(!Number.isFinite(e.deltaY)||e.deltaY===0)return;
       e.preventDefault();
@@ -1246,7 +1249,7 @@ export const SingleFileApp: React.FC = () => {
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&(!(inductionScope||mechanicsSlice)||directPhaseAllowed(params))?'touch-none':''}`}
               onDoubleClick={e=>{
-                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||((contactSlice||lcSlice||chaseSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice)&&rollingViewGesture.current)||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
+                if(!nativeCameraAllowed(latestRef.current.params)||latestRef.current.poeMasked||directDragRef.current||rollingViewGesture.current||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const v=viewportRef.current;rollingManualView.current=false;
                 viewportRef.current={...v,...resolveSliceCamera(latestRef.current.params,v.width,v.height)};
                 drawCanvas();e.preventDefault();
@@ -1258,7 +1261,7 @@ export const SingleFileApp: React.FC = () => {
                 const state=frame?.state??simStateRef.current;
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
                 const pointers=rollingPointers.current;
-                if(nativeCameraGestures&&e.pointerType==='touch'){
+                if(nativeCameraAllowed(cur.params)&&e.pointerType==='touch'){
                   if(pointers.size>=2)return;
                   pointers.set(e.pointerId,pos);canvas.setPointerCapture?.(e.pointerId);
                   if(pointers.size===2){
@@ -1275,7 +1278,7 @@ export const SingleFileApp: React.FC = () => {
                 const h=allowed?pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))):undefined;
                 if(!h){
-                  if(nativeCameraGestures){
+                  if(nativeCameraAllowed(cur.params)){
                     canvas.setPointerCapture?.(e.pointerId);
                     rollingViewGesture.current={kind:'pan',pointerId:e.pointerId,lastX:pos.x,lastY:pos.y};
                     directHoverRef.current=null;canvas.style.cursor='grabbing';
@@ -1290,8 +1293,8 @@ export const SingleFileApp: React.FC = () => {
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current,cur=latestRef.current;
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
                 const points=rollingPointers.current,gesture=rollingViewGesture.current;
-                if(nativeCameraGestures&&points.has(e.pointerId))points.set(e.pointerId,pos);
-                if(nativeCameraGestures&&gesture?.kind==='pinch'){
+                if(nativeCameraAllowed(cur.params)&&points.has(e.pointerId))points.set(e.pointerId,pos);
+                if(nativeCameraAllowed(cur.params)&&gesture?.kind==='pinch'){
                   const a=points.get(gesture.ids[0]),b=points.get(gesture.ids[1]);
                   if(!a||!b)return;
                   const zoom=Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))/gesture.distance;
@@ -1299,7 +1302,7 @@ export const SingleFileApp: React.FC = () => {
                   viewportRef.current={...vp,...q,offsetX:q.offsetX+(a.x+b.x)/2-gesture.x,offsetY:q.offsetY+(a.y+b.y)/2-gesture.y};
                   rollingManualView.current=true;drawCanvas();return;
                 }
-                if(nativeCameraGestures&&gesture?.kind==='pan'&&gesture.pointerId===e.pointerId){
+                if(nativeCameraAllowed(cur.params)&&gesture?.kind==='pan'&&gesture.pointerId===e.pointerId){
                   const dx=pos.x-gesture.lastX,dy=pos.y-gesture.lastY;
                   gesture.lastX=pos.x;gesture.lastY=pos.y;
                   if(dx||dy){viewportRef.current={...vp,offsetX:vp.offsetX+dx,offsetY:vp.offsetY+dy};rollingManualView.current=true;drawCanvas();}
@@ -1417,7 +1420,7 @@ export const SingleFileApp: React.FC = () => {
           <div className="text-xs font-bold" style={{color:"var(--pf-accent)"}}>课堂预设速切</div>
           {(waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake'))?<select data-testid={orbitCompareSlice?'sf-f07-presets':regenSlice?'sf-f06-presets':nuclearSlice?'sf-f05-presets':atomicSlice?'sf-f04-presets':quantumSlice?'sf-f03-presets':thermalCycleSlice?'sf-f02-presets':thermoSlice?'sf-f01-presets':'sf-o01-presets'} aria-label="课堂预设" value={activePresetId??''} onChange={e=>{
               const preset=targetPlugin.presets.find(p=>p.id===e.target.value);if(!preset)return;
-              if(waveOpticsSlice)rollingManualView.current=false;
+              if(waveOpticsSlice||inductionScope||mechanicsSlice)rollingManualView.current=false;
               setActivePresetId(preset.id);setParams(resolvePluginParams(targetPlugin.paramSchema,preset.params));
               if(preset.visibleLayers?.length)setActiveLayers([...preset.visibleLayers]);
               setIsPlaying(false);setScrubTime(null);setResetNonce(n=>n+1);
@@ -1433,7 +1436,7 @@ export const SingleFileApp: React.FC = () => {
                 type="button"
                 onClick={() => {
                   clearRollingHistory();
-                  if(contactSlice||lcSlice||chaseSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||thermoSlice||thermalCycleSlice)rollingManualView.current=false;
+                  if(nativeCameraGestures)rollingManualView.current=false;
                   setActivePresetId(preset.id);
                   setParams(resolvePluginParams(targetPlugin.paramSchema, preset.params));
                   if (preset.visibleLayers?.length) setActiveLayers([...preset.visibleLayers]);
