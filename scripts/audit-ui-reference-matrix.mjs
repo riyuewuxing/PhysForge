@@ -9,19 +9,21 @@ const inv=JSON.parse(fs.readFileSync('docs/final-parallel/ui-reference-chat/U4_R
 assert.equal(inv.keys.length,256);assert.equal(new Set(inv.keys.map(k=>k.model)).size,42);
 assert.equal(new Set(inv.keys.map(k=>k.model+'::'+k.preset)).size,256);
 assert.ok(!inv.keys.some(k=>k.model==='stse-em-launch-regen-brake'));
-const shard=Number(process.env.PF_UI_MATRIX_SHARD??0),pilot=process.env.PF_UI_MATRIX_MODE==='pilot';
-assert.ok(Number.isInteger(shard)&&shard>=0&&shard<8);
+const shard=Number(process.env.PF_UI_MATRIX_SHARD??0),pilot=process.env.PF_UI_MATRIX_MODE==='pilot',wide=process.env.PF_UI_MATRIX_MODE==='representative-wide';
+assert.ok(Number.isInteger(shard)&&shard>=0&&shard<(wide?3:8));
 const pilotModels=['builder-optics-ray','builder-circuit-mna','em-induction-double-rod','em-3d-magnetic-fields','builder-mechanics-lab','wave-2d-ripple-fdtd','thermo-cycles-kinetic-md','comp-relativity-quantum-tunneling'];
 const pilotKeys=pilotModels.map(m=>inv.keys.find(k=>k.model===m));
 assert.ok(pilotKeys.every(Boolean));
-const keys=pilot?pilotKeys:inv.keys.filter((_,i)=>i%8===shard);
+const representatives=[...new Set(inv.keys.map(k=>k.model))].map(model=>inv.keys.find(k=>k.model===model));
+assert.equal(representatives.length,42);
+const keys=pilot?pilotKeys:wide?representatives.filter((_,i)=>i%3===shard):inv.keys.filter((_,i)=>i%8===shard);
 const entry=process.env.PF_SHELL_EXPECTED_ENTRY,product=process.env.PF_UI_PRODUCT;
 assert.ok(entry&&product);
-const out=path.resolve('artifacts/ui-reference-matrix-'+(pilot?'pilot':shard));fs.mkdirSync(out,{recursive:true});
-const report={source:process.env.GITHUB_SHA,product,entry,pilot,shard,scope:'RENDER_AND_GEOMETRY_SCREEN_NOT_GOLD_OR_PHYSICS_SIGNOFF',rows:[],errors:[]};
+const out=path.resolve('artifacts/ui-reference-matrix-'+(pilot?'pilot':wide?'wide-'+shard:shard));fs.mkdirSync(out,{recursive:true});
+const report={source:process.env.GITHUB_SHA,product,entry,pilot,wide,shard,scope:'RENDER_AND_GEOMETRY_SCREEN_NOT_GOLD_OR_PHYSICS_SIGNOFF',rows:[],errors:[]};
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const {server,origin}=await startDistServer(),browser=await launchBrowser();
-const width=1024,height=571;
+const width=wide?1733:1024,height=wide?864:571,u=Math.min(width/1024,height/571);
 try{
  for(const k of keys)for(const theme of ['chalkboard','projector']){
   const row={...k,theme,width,height,issues:[],errors:[],external:[],states:[]};report.rows.push(row);
@@ -66,9 +68,9 @@ try{
     ratio('left-catalog-rail',52/1024);ratio('right-control-panel',200/1024);ratio('topbar-transport',208/1024);
     const circuit=!!b['b2-component-toolbar'];
     if(!g.toolRow)issue('missing tool row');
-    else{if(circuit?g.toolRow.ratio<176/1024-.003:Math.abs(g.toolRow.ratio-176/1024)>.003)issue('tool width');if(Math.abs(g.toolRow.h-68)>3)issue('tool height');}
-    if(b['floating-scope-dock'])ratio('floating-scope-dock',circuit?Math.min(369,g.scopeParent-200-4*16-280)/1024:369/1024);
-    for(const id of ['btn-tool-ruler','btn-tool-protractor','btn-reset-view'])if(!g.hits[id]?.hit||g.hits[id].h<46)issue(id+' blocked/undersized');
+    else{if(circuit?g.toolRow.ratio<176/1024-.003:Math.abs(g.toolRow.ratio-176/1024)>.003)issue('tool width');if(Math.abs(g.toolRow.h-68*u)>3)issue('tool height');}
+    if(b['floating-scope-dock'])ratio('floating-scope-dock',circuit?Math.min(369*width/1024,g.scopeParent-200*width/1024-4*16*u-280*u)/width:369/1024);
+    for(const id of ['btn-tool-ruler','btn-tool-protractor','btn-reset-view'])if(!g.hits[id]?.hit||g.hits[id].h<48*u-2)issue(id+' blocked/undersized');
     const overlap=(a,b)=>a&&b&&Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>2&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>2;
     for(const [a,c] of [['stage-tool-dock','floating-scope-dock'],['right-control-panel','floating-scope-dock'],['stage-tool-dock','right-control-panel']])if(overlap(b[a],b[c]))issue(a+' overlaps '+c);
    }else if(!g.hits['btn-exit-fullscreen-speech']?.hit)issue('fullscreen exit blocked');
