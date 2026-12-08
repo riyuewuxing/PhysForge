@@ -183,6 +183,8 @@ const deviceScope=targetPlugin.paramSchema.some(f=>f.key==='device'&&f.kind==='s
 const mirrorScope=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='magnetic-mirror')&&f.options.some(o=>o.value==='tokamak'));
 const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='kepler-ellipse')&&f.options.some(o=>o.value==='binary-lagrange'));
 const initialApparatusDrag=inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
+// E01 shares camera-only native gesture handling with the existing C01 offline slice.
+const nativeCameraGestures=rollingSlice||electroSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Limit standalone induction gestures to the supported horizontal, passive-guide classroom setups.
 const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery')&&p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0)&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
@@ -434,7 +436,7 @@ export const SingleFileApp: React.FC = () => {
 
   const finishDirectPointer=(canvas:HTMLCanvasElement,id:number)=>{
     const gesture=rollingViewGesture.current;
-    if(rollingSlice)rollingPointers.current.delete(id);
+    if(nativeCameraGestures)rollingPointers.current.delete(id);
     const finishedView=gesture?.kind==='pinch'?gesture.ids.includes(id):gesture?.pointerId===id;
     if(finishedView)rollingViewGesture.current=null;
     const finishedDirect=directDragRef.current?.pointerId===id;
@@ -852,7 +854,7 @@ export const SingleFileApp: React.FC = () => {
 
   useEffect(()=>{
     const canvas=canvasRef.current;
-    if(!rollingSlice||!canvas)return;
+    if(!nativeCameraGestures||!canvas)return;
     const wheel=(e:WheelEvent)=>{
       if(latestRef.current.poeMasked||directDragRef.current||rollingViewGesture.current)return;
       const r=canvas.getBoundingClientRect(),v=viewportRef.current;
@@ -1227,7 +1229,7 @@ export const SingleFileApp: React.FC = () => {
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&(!inductionScope||directPhaseAllowed(params))?'touch-none':''}`}
               onDoubleClick={e=>{
-                if(!rollingSlice||latestRef.current.poeMasked||directDragRef.current)return;
+                if(!nativeCameraGestures||latestRef.current.poeMasked||directDragRef.current||(electroSlice&&rollingViewGesture.current))return;
                 const v=viewportRef.current;rollingManualView.current=false;
                 viewportRef.current={...v,...resolveSliceCamera(latestRef.current.params,v.width,v.height)};
                 drawCanvas();e.preventDefault();
@@ -1239,7 +1241,7 @@ export const SingleFileApp: React.FC = () => {
                 const state=frame?.state??simStateRef.current;
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
                 const pointers=rollingPointers.current;
-                if(rollingSlice&&e.pointerType==='touch'){
+                if(nativeCameraGestures&&e.pointerType==='touch'){
                   if(pointers.size>=2)return;
                   pointers.set(e.pointerId,pos);canvas.setPointerCapture?.(e.pointerId);
                   if(pointers.size===2){
@@ -1256,7 +1258,7 @@ export const SingleFileApp: React.FC = () => {
                 const h=allowed?pickControlHandle(plugin.getControlHandles?.(state,cur.params,vp)??[],vp,pos,new Set(cur.activeLayers),
                   ()=>Math.max(e.pointerType==='touch'?22:0,14*Math.max(1,Math.min(2.5,vp.width/1000,vp.height/571)))):undefined;
                 if(!h){
-                  if(rollingSlice){
+                  if(nativeCameraGestures){
                     canvas.setPointerCapture?.(e.pointerId);
                     rollingViewGesture.current={kind:'pan',pointerId:e.pointerId,lastX:pos.x,lastY:pos.y};
                     directHoverRef.current=null;canvas.style.cursor='grabbing';
@@ -1271,8 +1273,8 @@ export const SingleFileApp: React.FC = () => {
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current,cur=latestRef.current;
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
                 const points=rollingPointers.current,gesture=rollingViewGesture.current;
-                if(rollingSlice&&points.has(e.pointerId))points.set(e.pointerId,pos);
-                if(rollingSlice&&gesture?.kind==='pinch'){
+                if(nativeCameraGestures&&points.has(e.pointerId))points.set(e.pointerId,pos);
+                if(nativeCameraGestures&&gesture?.kind==='pinch'){
                   const a=points.get(gesture.ids[0]),b=points.get(gesture.ids[1]);
                   if(!a||!b)return;
                   const zoom=Math.max(1,Math.hypot(b.x-a.x,b.y-a.y))/gesture.distance;
@@ -1280,7 +1282,7 @@ export const SingleFileApp: React.FC = () => {
                   viewportRef.current={...vp,...q,offsetX:q.offsetX+(a.x+b.x)/2-gesture.x,offsetY:q.offsetY+(a.y+b.y)/2-gesture.y};
                   rollingManualView.current=true;drawCanvas();return;
                 }
-                if(rollingSlice&&gesture?.kind==='pan'&&gesture.pointerId===e.pointerId){
+                if(nativeCameraGestures&&gesture?.kind==='pan'&&gesture.pointerId===e.pointerId){
                   const dx=pos.x-gesture.lastX,dy=pos.y-gesture.lastY;
                   gesture.lastX=pos.x;gesture.lastY=pos.y;
                   if(dx||dy){viewportRef.current={...vp,offsetX:vp.offsetX+dx,offsetY:vp.offsetY+dy};rollingManualView.current=true;drawCanvas();}
@@ -1413,6 +1415,7 @@ export const SingleFileApp: React.FC = () => {
                 type="button"
                 onClick={() => {
                   clearRollingHistory();
+                  if(electroSlice)rollingManualView.current=false;
                   setActivePresetId(preset.id);
                   setParams(resolvePluginParams(targetPlugin.paramSchema, preset.params));
                   if (preset.visibleLayers?.length) setActiveLayers([...preset.visibleLayers]);
