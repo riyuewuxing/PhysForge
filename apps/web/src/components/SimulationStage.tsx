@@ -3055,7 +3055,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       const hostLabelObstacles: LabelObstacle[] = [];
       const measuredCaptionViewport=vp.width>=600&&vp.height>=300;
       const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&measuredCaptionViewport;
-      const measuredOrbitCaption=p.meta.id==='stse-gravity-assist-rendezvous'&&pm.mode==='gravity-assist'&&measuredCaptionViewport;
+      // S04 moving probe labels must also reserve the fixed impact handle on portrait canvases.
+      const measuredOrbitCaption=p.meta.id==='stse-gravity-assist-rendezvous'&&pm.mode==='gravity-assist'&&vp.width>=300&&vp.height>=300;
       const measuredAdvancedCaption=p.meta.id==='comp-chaos-normal-coriolis'&&pm.mode==='double-pendulum'&&measuredCaptionViewport&&!masked;
       const measuredPaperCaption=p.meta.id==='exp-mechanics-error-lab'&&pm.scenario!=='synthetic-tape'&&measuredCaptionViewport&&!masked;
       const measuredPaintedInk:LabelObstacle[]=[];
