@@ -250,12 +250,16 @@ async function stepAndReset(mode){
   assert.equal(before.rendered.t,0,'single-step must begin from the explicitly locked initial state');
   const step=offline?page.getByRole('button',{name:'单步',exact:true}):page.getByTestId('btn-step');
   assert.equal(await step.count(),1,'authentic single-step control is absent or ambiguous');
+  const stepEventStart=await page.evaluate(()=>window.__m05ControlEvents.length);
   await step.click();
   await page.waitForFunction(({canvasId,mode})=>{
     const c=document.querySelector('[data-testid="'+canvasId+'"]');
     try{const d=JSON.parse(c?.dataset.contactRendered||'null');return d&&d.mode===mode&&Number.isFinite(d.t)&&d.t>0;}
     catch{return false;}
   },{canvasId:CANVAS_ID,mode},{timeout:10000});
+  const stepEvents=await page.evaluate(i=>window.__m05ControlEvents.slice(i),stepEventStart);
+  assert.ok(stepEvents.some(e=>e.isTrusted&&(e.id==='btn-step'||e.label.includes('单步'))),
+    'single-step was not recorded as an actual trusted UI click');
   const advanced=await page.getByTestId(CANVAS_ID).evaluate(c=>JSON.parse(c.dataset.contactRendered||'null'));
   const dt=Number(advanced.t);
   assert.ok(dt>0&&dt<=0.1,'one authentic step must advance a small, single integration interval; observed '+dt);
@@ -265,13 +269,18 @@ async function stepAndReset(mode){
   const image=await capture('mode-'+mode+'-one-step-'+host);
   report.screenshots.push(image);
   const row={kind:'one-authentic-ui-step',mode,deltaTimeSeconds:dt,actual:Object.fromEntries(Object.keys(expected).map(k=>[k,advanced[k]])),
-    independentConstantAccelerationOracle:expected,screenshotSha256:image.sha256};
+    independentConstantAccelerationOracle:expected,trustedStepClick:stepEvents,screenshotSha256:image.sha256};
   const reset=offline?page.getByRole('button',{name:'复位',exact:true}):page.getByTestId('btn-reset');
   assert.equal(await reset.count(),1,'authentic reset control is absent or ambiguous');
+  const resetEventStart=await page.evaluate(()=>window.__m05ControlEvents.length);
   await reset.click();
+  const resetEvents=await page.evaluate(i=>window.__m05ControlEvents.slice(i),resetEventStart);
+  assert.ok(resetEvents.some(e=>e.isTrusted&&(e.id==='btn-reset'||e.label.includes('复位'))),
+    'reset was not recorded as an actual trusted UI click');
   const restored=await inspectMode(mode);
   for(const [key,value] of Object.entries(independent(mode)))
     close(restored.rendered[key],value,'single-step reset state '+mode+' '+key);
+  row.trustedResetClick=resetEvents;
   row.resetRestoredInitialState=true;
   report.rows.push(row);
   return row;
@@ -305,7 +314,16 @@ try{
   page.setDefaultTimeout(10000);
   await page.addInitScript(()=>{
     Object.defineProperty(window,'__m05SelectorEvents',{value:[],writable:false,configurable:false});
+    Object.defineProperty(window,'__m05ControlEvents',{value:[],writable:false,configurable:false});
     const belongs=e=>e.target instanceof HTMLSelectElement&&Array.from(e.target.options).some(o=>o.value==='conveyor')&&Array.from(e.target.options).some(o=>o.value==='plank');
+    document.addEventListener('click',e=>{
+      const b=e.target instanceof Element?e.target.closest('button'):null;
+      if(!b)return;
+      const id=b.getAttribute('data-testid')||'';
+      const label=(b.innerText||b.textContent||'').trim();
+      if(id==='btn-step'||id==='btn-reset'||label.includes('单步')||label.includes('复位'))
+        window.__m05ControlEvents.push({type:'click',id,label,isTrusted:e.isTrusted,time:e.timeStamp});
+    },true);
     for(const type of ['keydown','input','change'])
       document.addEventListener(type,e=>{
         if(!belongs(e))return;
@@ -326,7 +344,7 @@ try{
   process.exitCode=1;
 }finally{
   if(page){
-    try{report.selectorEvents=await page.evaluate(()=>window.__m05SelectorEvents||[]);}catch{}
+    try{report.selectorEvents=await page.evaluate(()=>window.__m05SelectorEvents||[]);report.controlEvents=await page.evaluate(()=>window.__m05ControlEvents||[]);}catch{}
     if(report.rows.length<4){
       try{
         const name='failure-'+host+'.png',bytes=await page.screenshot({path:path.join(OUT,name),animations:'disabled'});
