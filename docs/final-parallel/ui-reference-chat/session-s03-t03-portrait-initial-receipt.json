@@ -1,0 +1,117 @@
+{
+  "session": 3,
+  "turn": 3,
+  "scope": "Turn2 exact repair run reviewed at Turn3 recovery",
+  "status": "PARTIAL_PASS_REMAINING_PORTRAIT_COLLISIONS",
+  "source": "7e0af21bc5f4681712c2d6ff79bab00ad4be4116",
+  "product": "134654e3fabf00ebf9fd3c6682719fd9714efe5b",
+  "run": 48063065711,
+  "jobs": {
+    "passed": 5,
+    "total": 7
+  },
+  "dist": {
+    "artifact": 16169166371,
+    "members": 648,
+    "manifest": "c30bbf922c8ba5ba7b48f04f4d52b9aa91d56b1b5ac731c12f9709424d06b60d",
+    "entry": "/PhysForge/assets/index-D_aSEXAo.js"
+  },
+  "scopes": {
+    "N02": {
+      "web": {
+        "states": 96,
+        "defects": 0,
+        "status": "PASS"
+      },
+      "offline": {
+        "states": 48,
+        "defects": 8,
+        "clear": 40,
+        "status": "FAIL",
+        "html": "521ac696e46c56d598016073bb1bce0703fca350ea9e0cadc2dc4f3da00758e8",
+        "root": "390px native fixed signed tick -80 overlaps fixed b 调节轨 caption"
+      }
+    },
+    "S04": {
+      "desktopCaption": {
+        "pairs": 60,
+        "defects": 0,
+        "status": "PASS"
+      },
+      "web": {
+        "states": 252,
+        "defects": 4,
+        "clear": 248,
+        "status": "FAIL",
+        "root": "390px fullscreen two flyby presets both themes running-2: 探测器 and b=0.38 overlap; desktop-only caption reservation excluded 390px"
+      },
+      "offline": {
+        "states": 126,
+        "defects": 0,
+        "status": "PASS",
+        "html": "02e06054edfc4edee7778eaa578a1fc1f4457b98e1c3b049968b0eb4964bd149"
+      }
+    },
+    "protected": {
+      "shell": 18,
+      "optics": 29,
+      "wave": 19,
+      "status": "PASS"
+    }
+  },
+  "verification": {
+    "zipCRCAndSHA256": 8,
+    "distSHA256": 648,
+    "reportStatePNGHashes": 642,
+    "nativeHTMLHashes": 2
+  },
+  "artifacts": [
+    {
+      "id": 16169620320,
+      "name": "ui-s03-t02-s04-repair-build-proof",
+      "digest": "sha256:59f8bd3c74b03c198c4a90732e69452da4e9a3f042ba5ab9a22d3a45afa4e3ff"
+    },
+    {
+      "id": 16169166371,
+      "name": "ui-s03-t02-s04-repair-dist",
+      "digest": "sha256:ebde7a09a26242d19486d6a757d15a58c12a493ee330fbb41fc19987f0aa9a5d"
+    },
+    {
+      "id": 16168906319,
+      "name": "ui-s03-t02-s04-repair-stse-gravity-assist-rendezvous-caption",
+      "digest": "sha256:879e5ee970226ab774729c5f05583e4b875707f4a5e416bb6157ff50f0a59eab"
+    },
+    {
+      "id": 16168767888,
+      "name": "ui-s03-t02-s04-repair-modern-rutherford-bohr-web",
+      "digest": "sha256:4e196f925162df8f277c58ea906397e70894bdf078fb75ac3a71be7638109bbf"
+    },
+    {
+      "id": 16168706932,
+      "name": "ui-s03-t02-s04-repair-protected-regression",
+      "digest": "sha256:ba39164d0160e35c4754a0c9b277d6ddd8241401a75b173d71cc6dc9f4287f96"
+    },
+    {
+      "id": 16168542601,
+      "name": "ui-s03-t02-s04-repair-stse-gravity-assist-rendezvous-offline",
+      "digest": "sha256:2618b9bcc3dc81ad0a9b34273bf5ff83494f820ae142b8f72ca26be885102777"
+    },
+    {
+      "id": 16168398273,
+      "name": "ui-s03-t02-s04-repair-stse-gravity-assist-rendezvous-web",
+      "digest": "sha256:4f645ad2378d7c87ca4cbcdad4b566b9e03b6eee80c0f0dc3d2d1efd1e9581b5"
+    },
+    {
+      "id": 16167478767,
+      "name": "ui-s03-t02-s04-repair-modern-rutherford-bohr-offline",
+      "digest": "sha256:a690465e4689f202b6212f0edfca6dcff250a76e7cc755cb703902a16a26725c"
+    }
+  ],
+  "retry": {
+    "product": "9746a808e491e8cf67bd13c8865495d39f0c2c29",
+    "source": "132fb75c7d440a8bd4d207f6b9f2014445dfd1e2",
+    "run": 48064738418,
+    "status": "PENDING"
+  },
+  "release": "HOLD"
+}
