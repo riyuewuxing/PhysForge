@@ -1,0 +1,35 @@
+{
+  "turn": 2,
+  "scope": "U4 initial dual-theme studio/stage geometry/render pilot; NOT final gold, physics, running graph, or admission",
+  "product": "df597ed605c91c520305d1571e4e487cbbe69d91",
+  "buildSource": "8b00c4c45b2fc8ae8afeb5295ae6adeb491948d8",
+  "testSource": "4862a6f14547d6750a3929fb2a569b0e85e228a4",
+  "entry": "/PhysForge/assets/index-RCLNYtr-.js",
+  "run": 48015244485,
+  "job": 147302612388,
+  "report": "PASS_SCREEN",
+  "keys": 8,
+  "themes": 2,
+  "states": 32,
+  "issues": 0,
+  "pageErrors": 0,
+  "external": 0,
+  "artifact": {
+    "id": 16147017039,
+    "sha256": "f2ec9c9568dcd0b3565205c417f6787f22ae547b01bb805e6792d7810f0e662b",
+    "reportSha256": "4440e1346acddb77cf04174d0e0d0544c46232eba10f28a9c8a9870a74dab6a2",
+    "crc": "PASS",
+    "verifiedPng": 32
+  },
+  "firstRed": {
+    "run": 48015225270,
+    "source": "5deec731b179c4b5764dd6b3613f0883223a8a2c",
+    "reason": "CI allowlist workflow path mismatch in authored YAML, not runtime product; fixed path only, no thresholds relaxed"
+  },
+  "visualReview": [
+    "32 actual images retained; 16 dark-mode thumbnails reviewed as contact sheet, not gold.",
+    "W02/F02/C03 smaller central plot occupancy and substantial model/telemetry gaps remain U3; do not shrink annotation font or alter physics to solve.",
+    "Initial-state scope waiting for samples is not a running waveform test; retain separate actual B3/W01 tests and add running states where needed."
+  ],
+  "remaining": "U2 candidate build and full matrix on final source; not transferable if runtime changes"
+}
