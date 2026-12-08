@@ -17,7 +17,7 @@ const VIEWPORT={width:1440,height:900};
 const FILE_HTML=path.resolve(process.env.PHYSFORGE_O01_FILE_HTML||'artifacts/direct-offline-html/optics-wave-interference.html');
 const OUT=path.resolve('artifacts/o01-grating-direct-delta');
 const CONTROL_BLOBS={
-  'simulations/optics-wave-interference/plugin.ts':'bbff560cc49245a2fbe9f039595c5ee2829902c9',
+  'simulations/optics-wave-interference/plugin.ts':'ddc250b310194cab7d08758c81c7e15b96a53f18',
   'simulations/optics-wave-interference/engine.ts':'d367b362ea9024128a56a06e35942a9fe539c27a',
   'simulations/optics-wave-interference/presets.ts':'c5eff48375cfe37128e4cceb4176df68e4c65ee6',
   'simulations/optics-wave-interference/sceneGeometry.ts':'ba3c79811da75305088087c0ca8ec9897683646f',
