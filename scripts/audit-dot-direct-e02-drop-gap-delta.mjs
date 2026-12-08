@@ -555,14 +555,79 @@ async function runToContact(run, phys) {
   const e0 = phys.energy(phys.y0, 0), e1 = phys.energy(yContact, phys.hitVelocity);
   eq(e1, e0, run.variant + ' independent mechanical plus electric energy at first contact',
     Math.max(1e-30, Math.abs(e0) * 1e-8));
-  const body = await run.page.locator('body').innerText();
-  assert.ok(body.includes('首次触板'), run.variant + ' visible first-contact teaching state');
+
+  // The canvas frame is authoritative for the physical event. Capture it before
+  // waiting for the React teaching readout, which can paint on the next frame.
+  await paint(run.page);
   await record(run, 'actual first contact event and independent energy');
-  await capture(run, run.key + '-contact.png');
   await captureCanvas(run, run.key + '-contact-canvas.png');
+
+  // Preserve the previously passing disconnected-file contract: its visible
+  // teaching state is rendered in the exported shell, not the Web panel DOM.
+  if (run.file) {
+    const body = await run.page.locator('body').innerText();
+    const visibleContact = body.includes('首次触板');
+    await capture(run, run.key + '-contact.png');
+    assert.ok(visibleContact, run.variant + ' visible first-contact teaching state');
+    return { frame: f, expectedContact: phys.contact, expectedTime: phys.hitTime,
+      expectedVelocity: phys.hitVelocity, independentEnergyInitialJ: e0,
+      independentEnergyAtContactJ: e1, visibleContactText: '首次触板',
+      contactTeachingState: { selector: 'body.innerText()', expectedText: '首次触板',
+        visibleAfterWait: visibleContact, source: 'SingleFile exported teaching readout' } };
+  }
+
+  const expectedText = phys.contact === 'bottom'
+    ? '首次触下板 · 停止'
+    : '首次触上板 · 停止';
+  const readout = run.page.getByTestId('capacitor-readouts');
+  const heading = readout.locator('.font-semibold').first();
+  const selector = '[data-testid="capacitor-readouts"] .font-semibold';
+  const startedAt = Date.now();
+  const readoutCount = await readout.count();
+  const visibleBeforeWait = readoutCount > 0 && await readout.isVisible();
+  const firstText = visibleBeforeWait ? (await heading.innerText()).trim() : null;
+  const teachingState = {
+    selector, expectedText, readoutCount, visibleBeforeWait, firstText,
+    source: 'RightControlPanel E02 terminal/dropContact heading',
+    waitTimeoutMs: 2000,
+    startedAt: new Date().toISOString()
+  };
+  report.rows[run.key].contactTeachingState = teachingState;
+
+  let waitError = null;
+  try {
+    await run.page.waitForFunction(({ expected }) => {
+      const section = document.querySelector('[data-testid="capacitor-readouts"]');
+      const heading = section?.querySelector('.font-semibold');
+      if (!section || !heading || !section.getClientRects().length) return false;
+      const style = getComputedStyle(section);
+      return style.display !== 'none' && style.visibility !== 'hidden' &&
+        heading.textContent?.trim() === expected;
+    }, { expected: expectedText }, { timeout: teachingState.waitTimeoutMs });
+  } catch (error) {
+    waitError = String(error?.message || error);
+  }
+
+  const visibleAfterWait = readoutCount > 0 && await readout.isVisible();
+  const actualText = visibleAfterWait ? (await heading.innerText()).trim() : null;
+  teachingState.visibleAfterWait = visibleAfterWait;
+  teachingState.actualText = actualText;
+  teachingState.waitedMs = Date.now() - startedAt;
+  teachingState.waitError = waitError;
+  report.rows[run.key].contactTeachingState = teachingState;
+  // Keep an actual full-page image even when the UI never reaches the expected
+  // visible state; it distinguishes a stale DOM assertion from missing display.
+  await capture(run, run.key + '-contact.png');
+  assert.ok(visibleAfterWait,
+    run.variant + ' E02 capacitor-readouts heading must be visible after first contact: ' +
+      JSON.stringify(teachingState));
+  assert.equal(actualText, expectedText,
+    run.variant + ' direction-specific first-contact teaching readout: ' +
+      JSON.stringify(teachingState));
   return { frame: f, expectedContact: phys.contact, expectedTime: phys.hitTime,
     expectedVelocity: phys.hitVelocity, independentEnergyInitialJ: e0,
-    independentEnergyAtContactJ: e1, visibleContactText: body.includes('首次触板') };
+    independentEnergyAtContactJ: e1, visibleContactText: actualText,
+    contactTeachingState: teachingState };
 }
 async function runDrop(browser, site, file, preset, html) {
   const run = await open(browser, site, file, preset, html);
@@ -759,17 +824,39 @@ async function main() {
   fs.mkdirSync(sfDir, { recursive: true });
   sourceContract();
   const webOnly = process.argv.includes('--web-only') || process.argv.includes('--only-web');
-  report.hostFilter = webOnly ? 'Web only; prior disconnected-file PASS rows are reused, not rerun' : 'Web plus disconnected file';
-  const variants = webOnly ? [false] : [false, true];
+  const webDropsOnly = process.argv.includes('--web-drops-only') || process.argv.includes('--web-only-drops');
+  const selectedPresets = webDropsOnly ? presets.filter(p => p.mode === 'drop') : presets;
+  report.selectedPresets = selectedPresets.map(p => p.id);
+  report.hostFilter = webDropsOnly
+    ? 'Two Web-only drop stocks; R192 Web gap PASS and prior file PASS receipts are reused, not rerun'
+    : webOnly ? 'Web only; prior disconnected-file PASS rows are reused, not rerun'
+      : 'Web plus disconnected file';
+  if (webDropsOnly) report.scope =
+    'E02 only: millikan-free-fall and millikan-rise-contact on Web. The separately PASSed capacitor-reference-double-gap Web row and all disconnected-file rows are reused without replay.';
+  const variants = (webOnly || webDropsOnly) ? [false] : [false, true];
   const htmlByPreset = {};
-  if (webOnly) {
+  if (webDropsOnly) {
+    report.reusedEvidence = {
+      files: {
+        runId: 48064990816, artifactId: 16168489581,
+        rows: presets.map(p => 'file-' + p.id),
+        status: 'parent-confirmed PASS; not regenerated or rerun'
+      },
+      webGap: {
+        runId: 48068349856, artifactId: 16170702683,
+        rows: ['web-capacitor-reference-double-gap'],
+        status: 'parent-confirmed PASS; not replayed'
+      }
+    };
+  } else if (webOnly) {
+    // Preserve the established flat evidence shape for the existing --web-only flag.
     report.reusedEvidence = {
       runId: 48064990816, artifactId: 16168489581,
       rows: presets.map(p => 'file-' + p.id),
       status: 'parent-confirmed PASS; not regenerated or rerun'
     };
   } else {
-    for (const preset of presets) {
+    for (const preset of selectedPresets) {
       const product = await makeFile(preset);
       htmlByPreset[preset.id] = product;
       report.products[preset.id] = product;
@@ -779,7 +866,7 @@ async function main() {
   const browser = await launchBrowser();
   const failures = [];
   try {
-    for (const preset of presets) {
+    for (const preset of selectedPresets) {
       for (const file of variants) {
         const key = (file ? 'file-' : 'web-') + preset.id;
         try {
@@ -795,7 +882,7 @@ async function main() {
       }
     }
     try { noLeaks(); } catch (e) { failures.push('global network/page-error guard: ' + String(e.message || e)); }
-    report.status = failures.length ? 'FAIL' : webOnly ? 'PASS_WEB_ONLY' : 'PASS';
+    report.status = failures.length ? 'FAIL' : webDropsOnly ? 'PASS_WEB_DROPS_ONLY' : webOnly ? 'PASS_WEB_ONLY' : 'PASS';
     if (failures.length) report.errors = failures;
   } finally {
     fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2));
