@@ -66,6 +66,17 @@ export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPl
     const keys=p.mode==='compton'?['mode','xrayWavelengthNm','scatterAngleDeg']:['mode','cathodeMetal','wavelengthNm','intensityRel','anodeVoltageV',...(p.cathodeMetal==='custom'?['customWorkFunctionEv']:[]),'freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
+  getDirectScalarGroups:p=>p.mode==='compton'
+    ?[{id:'n01-compton-input',label:'入射 X 光子',keys:['xrayWavelengthNm'],
+       position:{x:COMPTON_ORIGIN.x-.82,y:.38},requiredLayer:'apparatus'}]
+    :[
+      {id:'n01-photo-source',label:'光源强度',keys:['intensityRel'],
+        position:{x:-2.15,y:.15},requiredLayer:'apparatus'},
+      {id:'n01-photo-cathode',label:'阴极材料',keys:['cathodeMetal',...(p.cathodeMetal==='custom'?['customWorkFunctionEv']:[])],
+        position:{x:-1.55,y:1.12},requiredLayer:'apparatus'},
+      {id:'n01-photo-reference',label:'同材料参考',keys:['freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])],
+        position:{x:2.25,y:.35},requiredLayer:'characteristic'}
+    ],
   timeSemantics:'static-analytic',
   engine:{createInitialState,step:stepPhotoelectricCompton,computeObservables,checkInvariants},
   layers:[
@@ -126,6 +137,7 @@ export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPl
     for(const draw of labels)draw();ctx.restore();
   },
   getControlHandles:(s,p,viewport)=>{
+    if(s.mode!==p.mode)return [];
     const a=quantumPanelOffset(p.mode,'apparatus',viewport),g=quantumPanelOffset(p.mode,'characteristic',viewport);
     if(p.mode==='compton'){
       const v=comptonMomentumVectors(s.compton,p.scatterAngleDeg);
