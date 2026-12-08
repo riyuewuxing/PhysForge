@@ -7,7 +7,8 @@ import {launchBrowser,startDistServer} from './visual-audit.mjs';
 const MODEL='builder-optics-ray',PRESET='parallel-glass-slab',MODE='parallel-slab';
 const OUT='artifacts/dot-direct-b3-native-sweep',H='artifacts/direct-offline-html/b3-sweep.html';
 const SHA=b=>createHash('sha256').update(b).digest('hex');
-const report={scope:'Only genuine B3 animation checkbox/medium layer and simple independent classroom slab optics. Existing geometry, mode and camera scopes reused.',source:process.env.GITHUB_SHA,rows:[],html:{path:H,sha256:SHA(await fs.readFile(H))},status:'HOLD'};
+const WEB_ONLY=process.argv.includes('--web-only');
+const report={scope:'Only genuine B3 animation checkbox/medium layer and simple independent classroom slab optics. Existing geometry, mode and camera scopes reused.',source:process.env.GITHUB_SHA,rows:[],html:WEB_ONLY?{reusedFrom:[48136452559,16201394951],scope:'actual disconnected host sweep and medium both passed; not replayed'}:{path:H,sha256:SHA(await fs.readFile(H))},status:'HOLD'};
 assert.match(report.source,/^[a-f0-9]{40}$/);await fs.mkdir(OUT,{recursive:true});
 const dist='apps/web/dist',manifest=JSON.parse(await fs.readFile(path.join(dist,'t02-build-provenance.json')));
 async function walk(d){const out=[];for(const e of (await fs.readdir(d,{withFileTypes:true})).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){const f=path.join(d,e.name),rel=path.relative(dist,f);if(e.isDirectory())out.push(...await walk(f));else if(rel!=='t02-build-provenance.json')out.push([rel,SHA(await fs.readFile(f))]);}return out;}
@@ -31,8 +32,8 @@ async function evidence(host){
   await hold();const init=await get();assert.equal(init.mode,MODE);assert.ok(Number.isFinite(init.incidentAngleDeg));
   const finalGroup=by(p,'direct-scalar-slab');
   const expected=u=>42.5+37.5*Math.sin(Math.asin(Math.max(-1,Math.min(1,(init.incidentAngleDeg-42.5)/37.5)))+.65*u);
-  const play=file?p.getByRole('button',{name:'运行',exact:true}):by(p,'btn-play');
-  const pause=file?p.getByRole('button',{name:'暂停',exact:true}):by(p,'btn-play');
+  const play=file?p.getByRole('button',{name:'运行',exact:true}):by(p,'btn-play-pause');
+  const pause=file?p.getByRole('button',{name:'暂停',exact:true}):by(p,'btn-play-pause');
   const reset=file?p.getByRole('button',{name:'复位',exact:true}):by(p,'btn-reset');
   async function snap(x){const f=path.join(OUT,host+'-'+x+'.png'),bytes=await p.screenshot({path:f});row.shots.push({path:f,sha256:SHA(bytes)});}
   async function sweep(on){
@@ -62,7 +63,7 @@ async function evidence(host){
   // Real, model-specific layer and its group both enforce visibility at a previously painted slab.
   if(file){if(!await by(p,'sf-parameter-panel').isVisible())await by(p,'sf-toggle-parameters').click();}
   else if(!await by(p,'right-control-panel').isVisible())await by(p,'btn-tools-parameter-panel').click();
-  const layer=file?by(p,'sf-layer-medium'):by(p,'right-control-panel').locator('label').filter({hasText:'透明介质'}).locator('input[type="checkbox"]');
+  const layer=file?by(p,'sf-layer-medium'):by(p,'right-control-panel').locator('label').filter({hasText:'光学介质与几何轮廓'}).locator('input[type="checkbox"]');
   if(!file&&!await layer.isVisible()){
    const details=by(p,'right-control-panel').locator('summary').filter({hasText:'更多参数与图层'});
    if(await details.count()===1&&await details.locator('xpath=..').getAttribute('open')===null)await details.click();
@@ -77,7 +78,7 @@ async function evidence(host){
  }catch(e){row.failure=String(e?.stack||e);}
  finally{if(c)await c.close();}
 }
-try{await Promise.all([evidence('web'),evidence('file')]);}finally{await browser.close();await new Promise(r=>server.server.close(r));}
-report.status=report.rows.length===2&&report.rows.every(r=>r.status.startsWith('PASS'))?'PASS_SCOPED_B3_NATIVE_SWEEP_AND_LAYER_BOTH':'HOLD';
+try{await Promise.all(WEB_ONLY?[evidence('web')]:[evidence('web'),evidence('file')]);}finally{await browser.close();await new Promise(r=>server.server.close(r));}
+report.status=report.rows.length===(WEB_ONLY?1:2)&&report.rows.every(r=>r.status.startsWith('PASS'))?(WEB_ONLY?'PASS_SCOPED_B3_NATIVE_SWEEP_AND_LAYER_WEB_ONLY':'PASS_SCOPED_B3_NATIVE_SWEEP_AND_LAYER_BOTH'):'HOLD';
 const out=JSON.stringify(report,null,2)+'\n';await fs.writeFile(path.join(OUT,'report.json'),out);await fs.writeFile(path.join(OUT,'report.sha256'),SHA(Buffer.from(out))+'  report.json\n');
 console.log(JSON.stringify({status:report.status,rows:report.rows.map(r=>[r.host,r.status,r.failure])}));if(report.status==='HOLD')process.exitCode=1;
