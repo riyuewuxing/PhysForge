@@ -78,7 +78,7 @@ async function traceSetup(page){
       },true);
   });
 }
-async function trustedTap(page,locator,expectedTestId,host,label){
+async function trustedTap(page,locator,expectedTestId,host,label,expectedTag){
   const box=await locator.boundingBox();
   assert.ok(box&&box.width>0&&box.height>0,label+' visible geometry');
   const point={x:box.x+box.width/2,y:box.y+box.height/2};
@@ -90,6 +90,7 @@ async function trustedTap(page,locator,expectedTestId,host,label){
   },point);
   if(expectedTestId)assert.ok(hit.testId===expectedTestId||hit.ancestorTestId===expectedTestId,
     label+' exact real elementFromPoint target: '+JSON.stringify(hit));
+  if(expectedTag)assert.equal(hit.tag,expectedTag,label+' real elementFromPoint native tag: '+JSON.stringify(hit));
   const before=await page.evaluate(()=>window.__b2SourceTrace.length);
   await page.touchscreen.tap(point.x,point.y);
   const events=await page.evaluate(i=>window.__b2SourceTrace.slice(i),before);
@@ -98,8 +99,9 @@ async function trustedTap(page,locator,expectedTestId,host,label){
   const up=events.find(e=>e.type==='pointerup'&&e.trusted&&e.pointerType==='touch'&&matches(e));
   const touchStart=events.find(e=>e.type==='touchstart'&&e.trusted&&matches(e));
   const touchEnd=events.find(e=>e.type==='touchend'&&e.trusted&&matches(e));
-  assert.ok(down&&up&&down.pointerId===up.pointerId&&touchStart&&touchEnd,label+' uses genuine same-contact trusted touch');
-  return {box,point,hit,down,up,touchStart,touchEnd,events};
+  const click=events.find(e=>e.type==='click'&&e.trusted&&matches(e));
+  assert.ok(down&&up&&down.pointerId===up.pointerId&&touchStart&&touchEnd&&click,label+' uses genuine same-contact trusted touch and native click');
+  return {box,point,hit,down,up,touchStart,touchEnd,click,events};
 }
 async function openPanel(page,file,row){
   const id=ids(file),panel=page.getByTestId(id.panel);
@@ -107,7 +109,7 @@ async function openPanel(page,file,row){
   if(file){
     const toggle=page.getByTestId('sf-toggle-parameters');
     await toggle.waitFor({state:'visible'});
-    const evidence=await trustedTap(page,toggle,'sf-toggle-parameters','file','open standalone inspector');
+    const evidence=await trustedTap(page,toggle,'sf-toggle-parameters','file','open standalone inspector','BUTTON');
     await panel.waitFor({state:'visible'});
     row.uiActions.push({name:'open inspector',evidence});
   }else{
@@ -115,12 +117,12 @@ async function openPanel(page,file,row){
     if(!await menu.isVisible().catch(()=>false)){
       const toggle=page.getByTestId('btn-tools-menu');
       await toggle.waitFor({state:'visible'});
-      const evidence=await trustedTap(page,toggle,'btn-tools-menu','web','open Web tools menu');
+      const evidence=await trustedTap(page,toggle,'btn-tools-menu','web','open Web tools menu','BUTTON');
       row.uiActions.push({name:'open Web menu',evidence});
     }
     menu=page.getByTestId('tools-menu');await menu.waitFor({state:'visible'});
     const command=menu.getByTestId('btn-tools-parameter-panel');
-    const evidence=await trustedTap(page,command,'btn-tools-parameter-panel','web','open Web parameter panel');
+    const evidence=await trustedTap(page,command,'btn-tools-parameter-panel','web','open Web parameter panel','BUTTON');
     await panel.waitFor({state:'visible'});
     row.uiActions.push({name:'open inspector',evidence});
   }
@@ -129,7 +131,7 @@ async function closePanel(page,file,row){
   const id=ids(file),panel=page.getByTestId(id.panel);
   if(!await panel.isVisible().catch(()=>false))return;
   const control=page.getByTestId(file?'sf-toggle-parameters':'btn-close-parameter-panel');
-  const evidence=await trustedTap(page,control,file?'sf-toggle-parameters':'btn-close-parameter-panel',file?'file':'web','close inspector');
+  const evidence=await trustedTap(page,control,file?'sf-toggle-parameters':'btn-close-parameter-panel',file?'file':'web','close inspector','BUTTON');
   if(file)await panel.waitFor({state:'hidden'});else await panel.waitFor({state:'detached'});
   row.uiActions.push({name:'close inspector',evidence});
 }
@@ -167,12 +169,12 @@ function verifyPhysics(s,E,r,label){
     totalCurrent:s.totalCurrent,terminalVoltage:s.terminalVoltage,branchCurrent1:s.branchCurrent1,
     branchCurrent2:s.branchCurrent2,outputPower:s.outputPower},independent:x};
 }
-async function setSourceScalar(page,file,row,key,from,to,schema){
+async function setSourceScalar(page,file,row,key,from,to,schema,targetE,targetR){
   const id=ids(file),chip=page.getByTestId(id.group);
   await chip.waitFor({state:'visible'});
   const label=(await chip.innerText()).trim();
   assert.match(label,/电源/,'direct group label describes physical source');
-  const trigger=await trustedTap(page,chip,id.group,file?'file':'web','open source input '+key);
+  const trigger=await trustedTap(page,chip,id.group,file?'file':'web','open source input '+key,'BUTTON');
   const input=page.getByTestId(id.scalar(key));
   await input.waitFor({state:'visible'});
   const attrs=await input.evaluate(el=>{
@@ -188,7 +190,7 @@ async function setSourceScalar(page,file,row,key,from,to,schema){
   close(Number(attrs.step),schema.step,key+' exact schema grid');
   assert.equal(attrs.valid,true,key+' initial value is native-valid');
   assert.ok(attrs.label.some(x=>x.length>0),key+' editor has an actual associated readable label');
-  const focus=await trustedTap(page,input,id.scalar(key),file?'file':'web','focus native '+key);
+  const focus=await trustedTap(page,input,id.scalar(key),file?'file':'web','focus native '+key,'INPUT');
   await page.keyboard.press('Control+A');await page.keyboard.type(String(to));
   const typed=await input.evaluate(el=>({value:el.value,valueAsNumber:el.valueAsNumber,valid:el.checkValidity(),
     stepMismatch:el.validity.stepMismatch,underflow:el.validity.rangeUnderflow,overflow:el.validity.rangeOverflow}));
@@ -197,12 +199,15 @@ async function setSourceScalar(page,file,row,key,from,to,schema){
   close(typed.valueAsNumber,to,key+' actual keyboard-entered value');
   const apply=input.locator('xpath=..').getByRole('button',{name:'应用',exact:true});
   await apply.waitFor({state:'visible'});
-  const applied=await trustedTap(page,apply,null,file?'file':'web','apply native '+key);
-  await page.waitForFunction(({canvasId,value,key})=>{
+  const applied=await trustedTap(page,apply,null,file?'file':'web','apply native '+key,'BUTTON');
+  const expected=oracle(targetE,targetR);
+  await page.waitForFunction(({canvasId,expected})=>{
     const el=document.querySelector('[data-testid="'+canvasId+'"]');
     let d;try{d=JSON.parse(el?.dataset.b2Rendered||'null')}catch{return false}
-    return d&&d.topology==='series-parallel-dynamic'&&Number(d.t)===0&&Number(d[key])===value;
-  },{canvasId:id.canvas,value:to,key:key==='emf'?'sourceEmf':'internalR'},{timeout:10000}).catch(()=>{});
+    return d&&d.topology==='series-parallel-dynamic'&&Number(d.t)===0&&
+      ['totalCurrent','terminalVoltage','branchCurrent1','branchCurrent2','outputPower'].every(k=>
+        Number.isFinite(Number(d[k]))&&Math.abs(Number(d[k])-expected[k])<1e-6);
+  },{canvasId:id.canvas,expected},{timeout:10000});
   row.edits.push({key,from,to,schema,groupLabel:label,trigger,attrs,typed,focus,apply:applied});
   return await readFrame(page,file);
 }
@@ -241,7 +246,6 @@ async function runHost(host,browser,site,fixture){
     await traceSetup(page);
     const initial=await readFrame(page,file);
     close(initial.t,0,host+' stock is at reset epoch');
-    const initialParams=file?{emf:12,internalR:2}:null;
     await openPanel(page,file,row);
     const e=await revealParam(page,file,'emf',row),r=await revealParam(page,file,'internalR',row);
     const stockE=Number(await e.inputValue()),stockR=Number(await r.inputValue());
@@ -249,10 +253,10 @@ async function runHost(host,browser,site,fixture){
     row.stockInspector={emf:stockE,internalR:stockR,source:'actual native inspector'};
     await closePanel(page,file,row);
     let frame=initial;
-    frame=await setSourceScalar(page,file,row,'emf',12,14,{min:0,max:24,step:1});
+    frame=await setSourceScalar(page,file,row,'emf',12,14,{min:0,max:24,step:1},14,2);
     const afterE=verifyPhysics(frame,14,2,host+' after local E=14 V');
     row.afterE=afterE;
-    frame=await setSourceScalar(page,file,row,'internalR',2,3,{min:0,max:5,step:.1});
+    frame=await setSourceScalar(page,file,row,'internalR',2,3,{min:0,max:5,step:.1},14,3);
     row.afterR=verifyPhysics(frame,14,3,host+' after local r=3 Ω');
     const shotPath=path.join(OUT,host+'-source-edit.png');
     const bytes=await page.screenshot({path:shotPath,animations:'disabled'});
