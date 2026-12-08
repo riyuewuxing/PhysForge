@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 bulb native touch and layer guard (R252)
+name: PhysForge Dot X02 bulb native touch and layer guard (R256)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

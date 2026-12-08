@@ -54,8 +54,8 @@ const report={
   mission:'Trusted mobile-width touch edit, camera landmark invariance, and hidden-main-layer no-op',
   scope:{model:MODEL,preset:PRESET,hosts,viewport:{width:WIDTH,height:HEIGHT,deviceScaleFactor:DPR,isMobile:true},
     wiringModes:['voltage-divider','current-limit'],tap:{from:START,to:TARGET},
-    setupSequence:['open the authored compact controls','select/verify the exact seeded preset and actual visible native wiring select','close the actual panel and assert rendered physical-state invariance','touch the measured handle centre on the actual canvas'],
-    touchType:'Chromium CDP trusted touch events; no physical device tested',
+    setupSequence:['open the authored compact controls','select/verify the exact seeded preset and actual visible native wiring select','close the actual panel and assert rendered physical-state invariance','touch the measured handle centre on the actual canvas','after pointerdown, use a one-CSS-pixel real same-route move only if trusted capture is not already observed; require same-pointer capture and verify actual stage telemetry before the main drag'],
+    touchType:'Chromium CDP trusted touch events with two emulated touch points available; no physical device tested',
     excluded:['pinch/pan/wheel camera gestures','caliper-jaw and micrometer-thimble touch (remain a separate gate)',
       'all-mode whole-model acceptance','real lab hardware']},
   source:{githubSha:process.env.GITHUB_SHA||null,githubRef:process.env.GITHUB_REF||null,buildSha:process.env.PHYSFORGE_BUILD_SHA||null},
@@ -169,16 +169,44 @@ async function waitForCapture(page,host,pointerId){
     return c?.hasPointerCapture?.(pointerId)&&(window.__x02TouchTrace||[]).some(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===pointerId&&e.targetCanvas&&e.captured);
   },{id:CANVAS[host],pointerId},{timeout:3000});
 }
-async function touchDrag(cdp,page,host,start,end){
+async function captureAlreadyObserved(page,host,pointerId){
+  return page.evaluate(({id,pointerId})=>{
+    const c=document.querySelector('[data-testid="'+id+'"]');
+    return Boolean(c?.hasPointerCapture?.(pointerId)&&(window.__x02TouchTrace||[]).some(e=>
+      e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===pointerId&&e.targetCanvas&&e.captured));
+  },{id:CANVAS[host],pointerId});
+}
+async function touchDrag(cdp,page,host,start,end,wiring){
   await clearTrace(page);
   const startHit=await verifyCanvasHit(page,host,start,'touch start');
   const endHit=await verifyCanvasHit(page,host,end,'touch end');
   let active=false,point={...start};
   try{
     await dispatchTouch(cdp,'touchStart',point);active=true;
-    const down=await waitForPointerDown(page,host);
+    const down=await waitForPointerDown(page,host,false);
+    // Most canvases capture during pointerdown. If this real same-pointer
+    // capture was not observed yet, send one genuine CSS-pixel step along the
+    // measured handle route, then require trusted capture before the main drag.
+    let nudge=null;
+    if(!await captureAlreadyObserved(page,host,down.pointerId)){
+      const dx=end.x-start.x,dy=end.y-start.y;
+      nudge=Math.abs(dx)>=Math.abs(dy)
+        ?{x:start.x+Math.sign(dx||1),y:start.y}
+        :{x:start.x,y:start.y+Math.sign(dy||1)};
+      await verifyCanvasHit(page,host,nudge,'one-CSS-pixel pointer-capture nudge');
+      await dispatchTouch(cdp,'touchMove',nudge);point=nudge;
+      await page.waitForTimeout(30);
+    }
     await waitForCapture(page,host,down.pointerId);
-    const points=[];
+    const captureTelemetry=(await canvasData(page,host)).data;
+    must(captureTelemetry.mode==='bulb-iv-curve'&&captureTelemetry.bulbWiring===wiring,
+      'Pointer capture must remain in the selected actual X02 bulb topology',{expected:wiring,observed:captureTelemetry.bulbWiring});
+    must(Number(captureTelemetry.t)===0,'Touch capture may not advance simulation time',captureTelemetry.t);
+    const captureTap=Number(captureTelemetry.bulb?.tap);
+    must(Number.isFinite(captureTap)&&captureTap>=START-1e-9&&captureTap<=TARGET+1e-9&&
+      Math.abs(captureTap/0.05-Math.round(captureTap/0.05))<1e-8,
+      'Capture step must retain a valid grid point on the intended slider path',{captureTap,START,TARGET});
+    const points=nudge?[nudge]:[];
     for(let i=1;i<=8;i++){
       const q=i/8,p={x:Math.round(start.x+(end.x-start.x)*q),y:Math.round(start.y+(end.y-start.y)*q)};
       await verifyCanvasHit(page,host,p,'touch drag step '+i);
@@ -192,7 +220,27 @@ async function touchDrag(cdp,page,host,start,end){
     const up=events.find(e=>e.type==='pointerup'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&e.targetCanvas);
     const capture=events.find(e=>e.type==='gotpointercapture'&&e.isTrusted&&e.pointerType==='touch'&&e.pointerId===down.pointerId&&e.targetCanvas&&e.captured);
     must(down?.isTrusted&&capture&&up,'Trusted touch lifecycle did not stay captured on the actual canvas',{down,capture,up,events});
-    return {startHit,endHit,down,capture,up,points,events};
+    return {startHit,endHit,down,capture,up,captureNudge:{sent:Boolean(nudge),point:nudge,
+      telemetry:{mode:captureTelemetry.mode,wiring:captureTelemetry.bulbWiring,t:captureTelemetry.t,tap:captureTap,
+        voltageV:captureTelemetry.bulb?.voltageV,currentA:captureTelemetry.bulb?.currentA}},points,events};
+  }catch(error){
+    const events=await touchTrace(page).catch(()=>[]);
+    const dom=await page.evaluate(({id,pointerId,points})=>{
+      const canvas=document.querySelector('[data-testid="'+id+'"]');
+      const rect=canvas?.getBoundingClientRect();
+      const hit=p=>{const el=document.elementFromPoint(p.x,p.y);return {x:p.x,y:p.y,
+        tag:el?.tagName||null,testId:el?.closest?.('[data-testid]')?.getAttribute('data-testid')||el?.getAttribute?.('data-testid')||null,
+        text:String(el?.innerText||el?.value||'').trim().slice(0,120)};};
+      return {viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},
+        canvas:rect?{x:rect.x,y:rect.y,width:rect.width,height:rect.height}:null,
+        canvasStyle:canvas?{touchAction:getComputedStyle(canvas).touchAction,pointerEvents:getComputedStyle(canvas).pointerEvents}:null,
+        rendered:canvas?.dataset.electricalErrorRendered||null,
+        pointerCapture:pointerId===null?null:canvas?.hasPointerCapture?.(pointerId)??false,
+        hits:points.map(hit),activeElement:document.activeElement?.getAttribute?.('data-testid')||document.activeElement?.tagName||null};
+    },{id:CANVAS[host],pointerId:events.find(e=>e.type==='pointerdown')?.pointerId??null,points:[start,...(nudge?[nudge]:[]),end]})
+      .catch(e=>({captureError:String(e)}));
+    error.x02TouchDiagnostics={host,wiring,start,end,nudge,events,dom};
+    throw error;
   }finally{
     if(active)await dispatchTouch(cdp,'touchCancel',null).catch(()=>{});
   }
@@ -380,10 +428,10 @@ async function openHost(host,origin){
     }
     return route.continue();
   });
-  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
   const touchEnv=await page.evaluate(()=>({maxTouchPoints:navigator.maxTouchPoints,
     hasTouchEvent:'ontouchstart'in window,pointerCoarse:matchMedia('(pointer: coarse)').matches}));
-  must(touchEnv.maxTouchPoints>=1,'Browser did not expose an emulated touch point',touchEnv);
+  must(touchEnv.maxTouchPoints>=2,'Browser did not expose the configured two-point touch capability',touchEnv);
   let seededPreset=null;
   if(host==='web'){
     must(origin,'Web origin was not provided');
@@ -413,7 +461,7 @@ async function runWiring(host,page,cdp,wiring){
   const start=pagePoint(info,x02WorldToCanvas(before,rheostatWorld(wiring,START)));
   const end=pagePoint(info,x02WorldToCanvas(before,rheostatWorld(wiring,TARGET)));
   await verifyCanvasHit(page,host,start,'visible handle center');
-  const lifecycle=await touchDrag(cdp,page,host,start,end);
+  const lifecycle=await touchDrag(cdp,page,host,start,end,wiring);
   await page.waitForFunction(({id,wiring,target})=>{
     const c=document.querySelector('[data-testid="'+id+'"]');
     let d=null;try{d=JSON.parse(c?.dataset.electricalErrorRendered||'null')}catch{}
@@ -486,7 +534,8 @@ async function runHost(host,origin){
         if(latest)await reset(session.page,host);
         latest=await runWiring(host,session.page,session.cdp,wiring);
       }catch(error){
-        report.rows.push({host,wiring,status:'HOLD',error:String(error?.stack||error)});
+        report.rows.push({host,wiring,status:'HOLD',error:String(error?.stack||error),
+          actualFailureTrace:error?.x02TouchDiagnostics||null});
         report.hosts[host].status='HOLD';
       }
     }
