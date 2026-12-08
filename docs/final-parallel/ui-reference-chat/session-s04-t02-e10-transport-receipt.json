@@ -1,0 +1,104 @@
+{
+  "session": 4,
+  "turn": 2,
+  "scope": "E10_HERO_FRAME_SCOPED_PASS_NOT_GOLD_SIGNOFF",
+  "product": "f848830a1fe40f34b109c0a963bbe91e5d26894b",
+  "source": "5793d473b24a85a49619bce54040ff93af607208",
+  "previousProduct": "23a3dccf289baa0de298c4cbdefc0d8a52b24f28",
+  "run": 48071332501,
+  "public": true,
+  "jobs": {
+    "build": 147494655474,
+    "gold": 147495299819,
+    "transport": 147495299859,
+    "regression": 147495299992
+  },
+  "allJobsSuccess": true,
+  "entry": "/PhysForge/assets/index-_y4d0pwx.js",
+  "dist": {
+    "artifact": 16172586400,
+    "memberCount": 648,
+    "manifestSha256": "6bfd240085bc6e82fe948dcd2950d5b33a6477da9a945b3f43d16e1d05c3907f"
+  },
+  "archives": [
+    {
+      "id": 16172830904,
+      "sha256": "c8bb995dda36c72b13c05f4440d4048c1df7bf777d04afb48063647d18f7659c"
+    },
+    {
+      "id": 16172586400,
+      "sha256": "976d43295ab27b587b1e7d0b0fee90c9ff94ce9515ed77a4312404e07d095303"
+    },
+    {
+      "id": 16172189780,
+      "sha256": "924aa529d55b94cf6736465a83b323a66a7333a92f9ad9636e2ade8c7fc2da4f"
+    },
+    {
+      "id": 16172134945,
+      "sha256": "a9125b315cf4e4503447282b24d2ac69226ece48fd37ae2d6c36a959b0855a2d"
+    },
+    {
+      "id": 16171429131,
+      "sha256": "707e086d3795d9f4d8b4b17275bd2cb0a529f897e7970b2f982dfb3dce90c30c"
+    }
+  ],
+  "verification": "Five independent ZIP CRC and digest checks, exact 648-member manifest and bytes, 24 transport + 98 protected regression + 11 actual gold +4 original gold PNG hashes; all matching source and entry. Four pairs visually rereviewed, NOT signed literal gold.",
+  "transport": {
+    "passed": 12,
+    "total": 12,
+    "dimensions": [
+      [
+        1024,
+        571
+      ],
+      [
+        1729,
+        863
+      ],
+      [
+        1733,
+        864
+      ],
+      [
+        1920,
+        1080
+      ],
+      [
+        2560,
+        1440
+      ],
+      [
+        3840,
+        2160
+      ]
+    ],
+    "themes": [
+      "chalkboard",
+      "projector"
+    ],
+    "frame1024": {
+      "x": 384.0078125,
+      "y": 497.03125,
+      "width": 255.984375,
+      "height": 60.984375
+    },
+    "fitOverlaps": 0,
+    "bodyWidthBefore": 449.70206357742757,
+    "bodyWidthAfter": 439.391483285845,
+    "bodyWidthDeltaPercent": -2.29276,
+    "decision": "Height matches 61u and y497; approved width 256u kept instead of concept239. Existing camera safe envelope reacts to taller frame, modest body reduction with no overlap; no camera or gesture code altered."
+  },
+  "protected": {
+    "shell": 18,
+    "optics": 29,
+    "wave": 19
+  },
+  "gold": {
+    "status": "CAPTURED_NOT_SIGNED",
+    "initialStudioScreenshotsByteIdenticalAllFour": true,
+    "originalArtifact": 16171920196,
+    "remaining": "Actual E04/B3/B2 inspector heights differ because of actual content, E10 real field/legend/coil and 256u approved width differ. Do not remove physically required content or controls to imitate concept."
+  },
+  "dotObserved": "9546828f2bf6c5a8033172a9b06724b66c156a5f",
+  "limits": "No full new merged product, no hardware or formal promotion; prior full matrix attributed to prior source until dependency closure and scoped E10 all-preset check."
+}
