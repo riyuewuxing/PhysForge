@@ -51,7 +51,9 @@ try{
    const region=await ed.evaluate(e=>{const a=e.getBoundingClientRect();for(const y of [.55,.48,.65,.4])for(const x of [.45,.4,.5,.35]){const r={x:Math.floor(a.x+a.width*x),y:Math.floor(a.y+a.height*y),width:Math.floor(a.width*.12),height:Math.floor(a.height*.13)};const hit=(x,y)=>document.elementFromPoint(x,y)?.tagName==='CANVAS';if(hit(r.x+10,r.y+10)&&hit(r.x+r.width-10,r.y+r.height-10)&&hit(r.x+r.width/2,r.y+r.height/2))return r;}return null;});
    assert.ok(region,'no safe drawable canvas region');row.region=region;
    const clip=async name=>{const file=[width+'x'+height,touch?'touch':'pointer',theme,name].join('--')+'.png';const b=await p.screenshot({clip:region,path:path.join(out,file)});row.screenshots.push({file,sha256:sha(b)});return sha(b);};
-   const before=await clip('region-empty');
+   const alpha=()=>ed.locator('canvas.excalidraw__canvas.static').evaluate(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>0)n++;return {nonTransparent:n,width:c.width,height:c.height};});
+   const before=await clip('region-empty');row.alpha={before:await alpha()};
+   gate(row.alpha.before.nonTransparent===0,'initial drawing canvas not transparent');
    const x=region.x+12,y=region.y+12;
    if(touch){
     const cd=await ctx.newCDPSession(p);
@@ -62,10 +64,35 @@ try{
     await dispatch('touchEnd',[]);await cd.detach();
    }else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(region.x+region.width-12,y+region.height*.35,{steps:12});await p.mouse.move(x+region.width*.4,region.y+region.height-12,{steps:12});await p.mouse.up();await p.mouse.move(4,4);}
    await settle();
-   const drawn=await clip('region-drawn');gate(before!==drawn,'draw did not alter canvas region');await shot('drawn');
+   const drawn=await clip('region-drawn');gate(before!==drawn,'draw did not alter canvas region');row.alpha.drawn=await alpha();gate(row.alpha.drawn.nonTransparent>0,'no actual painted annotation pixels');await shot('drawn');
    if(width===1024&&!touch)await download('drawn-export');
-   if(row.exports.length===2){const [a,b]=row.exports;gate(a.sha256!==b.sha256&&a.width===b.width&&a.height===b.height,'nonempty export unchanged or dimensions changed');}
-   await overlay.getByRole('button',{name:'清空板书',exact:true}).click();await settle();const cleared=await clip('region-cleared');gate(cleared===before,'clear did not restore same region');await shot('cleared');
+   if(row.exports.length===2){
+    const [a,b]=row.exports;gate(a.sha256!==b.sha256&&a.width===b.width&&a.height===b.height,'nonempty export unchanged or dimensions changed');
+    const sim=await p.getByTestId('simulation-canvas').boundingBox();assert.ok(sim);row.simRect=sim;
+    const urls=[a,b].map(q=>'data:image/png;base64,'+fs.readFileSync(path.join(out,q.file)).toString('base64'));
+    row.exportDiff=await p.evaluate(async urls=>{
+     const rasters=await Promise.all(urls.map(async u=>{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);return {w:c.width,h:c.height,data:ctx.getImageData(0,0,c.width,c.height).data};}));
+     const [a,b]=rasters;let minX=a.w,minY=a.h,maxX=-1,maxY=-1,count=0;
+     for(let i=0;i<a.data.length;i+=4)if(Math.max(...[0,1,2,3].map(k=>Math.abs(a.data[i+k]-b.data[i+k])))>10){const n=i/4,x=n%a.w,y=Math.floor(n/a.w);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);count++;}
+     return {minX,minY,maxX,maxY,count};
+    },urls);
+    const sx=a.width/sim.width,sy=a.height/sim.height;
+    const expected={minX:(region.x-sim.x)*sx,minY:(region.y-sim.y)*sy,maxX:(region.x+region.width-sim.x)*sx,maxY:(region.y+region.height-sim.y)*sy};
+    row.expectedExportRegion=expected;const d=row.exportDiff;
+    gate(d.count>20&&d.minX>=expected.minX-8*sx&&d.maxX<=expected.maxX+8*sx&&d.minY>=expected.minY-8*sy&&d.maxY<=expected.maxY+8*sy,'export annotation pixels misplaced relative to simulation');
+   }
+   await overlay.getByRole('button',{name:'清空板书',exact:true}).click();await settle();
+   const cleared=await clip('region-cleared');row.regionRestoredByteExact=cleared===before;row.alpha.cleared=await alpha();
+   gate(row.alpha.cleared.nonTransparent===0,'clear left opaque background or painted annotation pixels');
+   if(!row.regionRestoredByteExact){
+    const prefix=[width+'x'+height,touch?'touch':'pointer',theme].join('--')+'--';
+    const urls=['region-empty','region-cleared'].map(n=>'data:image/png;base64,'+fs.readFileSync(path.join(out,prefix+n+'.png')).toString('base64'));
+    row.clearRegionDiff=await p.evaluate(async urls=>{const a=await Promise.all(urls.map(async u=>{const im=new Image();im.src=u;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);return g.getImageData(0,0,c.width,c.height).data;}));let changed=0;for(let i=0;i<a[0].length;i+=4)if(Math.max(...[0,1,2,3].map(k=>Math.abs(a[0][i+k]-a[1][i+k])))>10)changed++;return {changed,pixels:a[0].length/4};},urls);
+    // A transparent static layer plus near-identical background is required.
+    // Allow a few antialiased UI pixels, never opaque replacement of the model.
+    gate(row.clearRegionDiff.changed<=Math.max(4,row.clearRegionDiff.pixels*.01),'clear did not restore physical backdrop');
+   }
+   await shot('cleared');
    await overlay.getByRole('button',{name:'退出板书',exact:true}).click();await overlay.waitFor({state:'hidden'});
   }catch(e){row.errors.push(String(e));}
   finally{await ctx.close();}
