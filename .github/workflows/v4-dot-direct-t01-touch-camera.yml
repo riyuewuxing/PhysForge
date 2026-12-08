@@ -1,4 +1,4 @@
-name: PhysForge Dot T01 one stock native touch camera and apparatus layer (R227)
+name: PhysForge Dot T01 one stock native touch camera and apparatus layer (R230)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -90,6 +90,6 @@ jobs:
           name: dot-direct-t01-touch-camera-web
           path: |
             artifacts/premerge/
-            artifacts/direct-t01-touch-camera/
+            artifacts/direct-t01-touch-camera-web/
           if-no-files-found: error
           retention-days: 14
