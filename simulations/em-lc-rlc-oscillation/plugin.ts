@@ -213,8 +213,17 @@ export const emLcRlcOscillationPlugin=Object.assign(defineSimulationPlugin<LcRlc
     curriculumTags:['物理观念','科学思维','科学探究'],difficulty:'高三一轮',version:'2.0.0'},
   defaultView:{minScale:.0001,scale:(_p,v)=>initialView(v).scale,offsetRatioX:(_p,v)=>initialView(v).offsetRatioX,offsetRatioY:(_p,v)=>initialView(v).offsetRatioY},
   paramSchema,presets:lcRlcPresets,
-  getParamFields:p=>(p.mode==='rlc-ac-resonance'?['mode','driveOmega','resistanceR','driveVoltAmpUm','inductanceH','capacitanceF']:
-    p.mode==='rlc-damped'?['mode','resistanceR','inductanceH','capacitanceF','initialChargeC']:['mode','initialChargeC','inductanceH','capacitanceF']).flatMap(k=>paramSchema.filter(f=>f.key===k)),
+  getParamFields:p=>{
+    const keys=p.mode==='rlc-ac-resonance'?['mode','driveOmega','resistanceR','driveVoltAmpUm','inductanceH','capacitanceF']:
+      p.mode==='rlc-damped'?['mode','resistanceR','inductanceH','capacitanceF','initialChargeC']:['mode','initialChargeC','inductanceH','capacitanceF'];
+    const fields=keys.flatMap(k=>paramSchema.filter(f=>f.key===k));
+    // The passive RLC stocks include C=0.25 F, which is off the global C step of 0.02 F.
+    // A mode-local 0.01 F step makes that authored value exactly reachable without changing
+    // the LC or driven-RLC control grid or any physical equations.
+    return p.mode==='rlc-damped'
+      ?fields.map(field=>field.key==='capacitanceF'?{...field,step:.01}:field)
+      :fields;
+  },
   engine:{createInitialState,step:stepLcRlcOscillation,computeObservables,checkInvariants},
   layers:[{id:'circuit',label:'真实 LC/RLC 回路',defaultVisible:true},{id:'energyBars',label:'电磁能与功—热账本',defaultVisible:true},{id:'phasorPlot',label:'受迫解析阻抗与响应参考',defaultVisible:true}],
   telemetryChannels:channels,
