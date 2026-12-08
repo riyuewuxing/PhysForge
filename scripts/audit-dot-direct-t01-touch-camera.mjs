@@ -19,7 +19,6 @@
  * real-material/laboratory recommendations.
  */
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -346,7 +345,7 @@ async function runHost(browser,host,offline,webOrigin){
     const beforeTouch={...current};
     const targetPinL=5.5;
     const world=targetWorldYAfterPinMove(current,h,targetPinL);
-    close(world.inferredStartY,h.world.y,0.03,host+' runtime pin geometry differs from independent authored geometry');
+    close(world.inferredStartY,h.world.y,1e-9,host+' runtime pin geometry differs from independent authored geometry');
     const startLocal=h.screen;
     const endLocal=viewPoint(v,{x:h.world.x,y:world.worldY});
     const rect=await cv.boundingBox();rect.testid=cid;
@@ -439,7 +438,8 @@ try{await main();}
 catch(error){failures.push('runner: '+String(error?.stack||error));report.runnerError=String(error?.stack||error);}
 finally{
   report.completedAt=new Date().toISOString();
-  report.status=failures.length?'HOLD':'PASS_SCOPED_WITH_FILE_CAMERA_LIMITATION';
+  const fileCameraUnsupported=report.hosts.file?.camera?.status==='NOT_SUPPORTED';
+  report.status=failures.length?'HOLD':fileCameraUnsupported?'PASS_SCOPED_WITH_FILE_CAMERA_LIMITATION':'PASS_SCOPED';
   report.failures=failures;
   const reportPath=path.join(OUT,'report.json');
   fs.writeFileSync(reportPath,JSON.stringify(report,null,2));
