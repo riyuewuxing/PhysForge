@@ -167,8 +167,8 @@ const transformerSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==
 const lcSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='lc-undamped'));
 const magneticSlice=targetPlugin.paramSchema.some(f=>f.key==='geometryType'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-helix'));
 const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='doppler'));
-const directCanvasSlice=opticalSlice||waveSlice;
 const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
+const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice;
 const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
 const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
 const rollingSlice=targetPlugin.paramSchema.some(f=>f.key==='omega0Radps')&&targetPlugin.paramSchema.some(f=>f.key==='shape')&&targetPlugin.paramSchema.some(f=>f.key==='muK');
@@ -496,7 +496,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.generatorBoundsFit(pp,v,safe)){const next=model.fitGeneratorViewport(pp,v,safe);if(next)viewportRef.current=next;}
     }
-    if(rippleSlice&&drawState!==null){
+    if(rippleSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as RippleSlicePlugin,v=viewportRef.current,safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.rippleBoundsFit(v,safe)){const next=model.fitRippleViewport(v,safe);if(next)viewportRef.current=next;}
     }

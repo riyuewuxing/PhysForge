@@ -864,6 +864,36 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         latex:normalized?'K+\\eta\\varphi^*=\\mathrm{const}':'K+q\\varphi=\\mathrm{const}',substitutedLatex:'E_{\\rm tot}='+o.totalEnergy!.toFixed(4)+'\\,\\mathrm J'}
     ];
   }
-}), { liveFormulas });
+}), {
+  liveFormulas,
+  getDirectScalarGroups:(params:ElectrostaticParams):readonly {
+    readonly id:string;readonly label:string;readonly keys:readonly string[];
+    readonly position:{readonly x:number;readonly y:number};readonly requiredLayer:string;
+  }[]=>{
+    const initialParticle=params.mode==='deflection-tube'?{x:-1.4,y:0}:
+      params.mode==='uniform-three-point'?{x:-1.2,y:params.startY}:{x:-2.2,y:params.startY};
+    const groups:{
+      readonly id:string;readonly label:string;readonly keys:readonly string[];
+      readonly position:{readonly x:number;readonly y:number};readonly requiredLayer:string;
+    }[]=[];
+    if(params.mode==='deflection-tube'){
+      groups.push({id:'tube-entry-inputs',label:'入射参数',keys:['testChargeRatio','uAccelV'],
+        position:initialParticle,requiredLayer:'particle'});
+      groups.push({id:'tube-deflection-voltage',label:'U₂',keys:['uDeflectV'],
+        position:{x:0,y:1},requiredLayer:'fieldLines'});
+    }else{
+      groups.push({id:'test-charge-ratio',label:params.mode==='dipole-point-charges'?'η':'q/m',
+        keys:['testChargeRatio'],position:initialParticle,requiredLayer:'particle'});
+    }
+    if(params.mode==='uniform-three-point'){
+      groups.push(
+        {id:'uniform-potential-a',label:'φA',keys:['phiA'],position:{x:-1.4,y:-.9},requiredLayer:'fieldLines'},
+        {id:'uniform-potential-b',label:'φB',keys:['phiB'],position:{x:.2,y:1.1},requiredLayer:'fieldLines'},
+        {id:'uniform-potential-c',label:'φC',keys:['phiC'],position:{x:1.5,y:-.7},requiredLayer:'fieldLines'}
+      );
+    }
+    return groups;
+  }
+});
 
 export default emElectrostaticFieldPlugin;

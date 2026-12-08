@@ -360,6 +360,34 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
       {id:'drop-dynamics',label:state.terminal?'首次触板，碰撞前终止':'有向油滴运动方程',latex:'\\dot v=qE_y/m-g-\\beta v',substitutedLatex:'\\begin{aligned}v&='+o.dropVyMmS!.toFixed(3)+'\\,\\mathrm{mm/s}\\\\a&='+o.dropAcceleration!.toFixed(3)+'\\,\\mathrm{m/s^2}\\end{aligned}'});
     return items;
   }
-}), { liveFormulas,capacitorLayout,capacitorContentBounds,fitCapacitorViewport,capacitorBoundsFit,displayLengthPerM:DISPLAY_LENGTH_PER_M });
+}), {
+  liveFormulas,capacitorLayout,capacitorContentBounds,fitCapacitorViewport,capacitorBoundsFit,displayLengthPerM:DISPLAY_LENGTH_PER_M,
+  getDirectScalarGroups:(p:CapacitorMillikanParams):readonly {
+    readonly id:string;readonly label:string;readonly keys:readonly string[];
+    readonly position:{readonly x:number;readonly y:number};readonly requiredLayer:string;
+  }[]=>{
+    const g=capacitorGeometry(p);
+    const groups:{
+      readonly id:string;readonly label:string;readonly keys:readonly string[];
+      readonly position:{readonly x:number;readonly y:number};readonly requiredLayer:string;
+    }[]=[
+      {id:'capacitor-dielectric',label:'εr',keys:['dielectricEr'],
+        position:{x:(g.left+g.right)/2,y:0},requiredLayer:'plates'}
+    ];
+    // U0 is closed-source voltage across the visible plate pair, not the
+    // historical reference voltage used in the open, disconnected study.
+    if(p.switchMode==='closed-const-u'){
+      groups.push({id:'capacitor-source-u0',label:'U₀',keys:['sourceVoltageU0'],
+        position:{x:0,y:g.halfD+.35},requiredLayer:'plates'});
+    }
+    if(p.oilDropEnabled){
+      const fraction=p.dropStartFrac??.5;
+      groups.push({id:'millikan-drop-properties',label:'油滴参数',
+        keys:['dropChargeSteps','dropMassScale','stokesDrag'],
+        position:{x:g.dropX,y:-g.halfD+2*g.halfD*fraction},requiredLayer:'oilDrop'});
+    }
+    return groups;
+  }
+});
 
 export default emCapacitorMillikanPlugin;

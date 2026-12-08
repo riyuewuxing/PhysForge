@@ -9,7 +9,25 @@ const pt=(x:number,y:number):Point=>({x,y});
 export const CALIPER_ZERO_X=-1.85, CALIPER_MM_WORLD=.034, CALIPER_RULER_Y=.76;
 export const MICRO_ZERO_X=-1.85, MICRO_MM_WORLD=.082, MICRO_RULER_Y=-1.04;
 export const caliperX=(mm:number)=>CALIPER_ZERO_X+mm*CALIPER_MM_WORLD;
-export const microX=(mm:number)=>MICRO_ZERO_X+mm*MICRO_MM_WORLD;
+export const RHEOSTAT_DIVIDER_X=-.25;
+export const RHEOSTAT_DIVIDER_TOP=1.30;
+export const RHEOSTAT_DIVIDER_BOTTOM=.32;
+// The series-mode variable-resistor body is 0.30 world units wide in the
+// existing circuit renderer; its movable contact stays on that real body.
+export const RHEOSTAT_SERIES_TRACK_LEFT=-.15;
+export const RHEOSTAT_SERIES_TRACK_RIGHT=.15;
+export const ELECTRICAL_DIRECT_ANCHORS={
+  source:pt(-1.73,.81),
+  halfBiasGalvanometer:pt(-.48,.81),
+  bulbDividerRheostat:pt(RHEOSTAT_DIVIDER_X,RHEOSTAT_DIVIDER_TOP+.32),
+  bulbSeriesRheostat:pt(0,RHEOSTAT_DIVIDER_TOP+.32)
+} as const;
+export function rheostatSliderPosition(wiring:'voltage-divider'|'current-limit',fraction:number):Point{
+  const f=Math.max(0,Math.min(1,Number.isFinite(fraction)?fraction:0));
+  return wiring==='voltage-divider'
+    ? pt(RHEOSTAT_DIVIDER_X,RHEOSTAT_DIVIDER_BOTTOM+f*(RHEOSTAT_DIVIDER_TOP-RHEOSTAT_DIVIDER_BOTTOM))
+    : pt(RHEOSTAT_SERIES_TRACK_LEFT+f*(RHEOSTAT_SERIES_TRACK_RIGHT-RHEOSTAT_SERIES_TRACK_LEFT),RHEOSTAT_DIVIDER_TOP);
+}
 const fmt=(n:number,d=3)=>Number(n.toFixed(d)).toString();
 const nice=(max:number)=>{const raw=Math.max(1e-9,max/5),p=10**Math.floor(Math.log10(raw)),v=raw/p;return (v<=1?1:v<=2?2:v<=5?5:10)*p;};
 type Element=Extract<DiagramPrimitive,{kind:'circuitElement'}>['element'];
@@ -23,7 +41,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
   const dot=(x:number,y:number,role:Role='selected',r=.022)=>add({kind:'circle',cx:x,cy:y,r,fill:true},role);
   const element=(e:Element,a:Point,b:Point)=>add({kind:'circuitElement',element:e,x1:a.x,y1:a.y,x2:b.x,y2:b.y});
   const rect=(x:number,y:number,width:number,height:number,role:Role='muted')=>add({kind:'rect',x,y,width,height},role);
-  const T=1.30,B=.32,L=-1.73,R=1.73;
+  const T=RHEOSTAT_DIVIDER_TOP,B=RHEOSTAT_DIVIDER_BOTTOM,L=-1.73,R=1.73;
   function supply(E:number){
     // The first terminal of the shared SVG battery primitive is its long (+) plate.
     element('battery',pt(L,T),pt(L,B));text(L+.27,.83,'E='+fmt(E,2)+' V','ink','start');
@@ -69,17 +87,32 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     const f=s.bulbOperatingPoint.tap;
     supply(q.emfVolts);
     if(q.bulbWiring==='voltage-divider'){
-      const x=-.25,y=.81,rt=(1-f)*q.rheostatMaxOhm,rb=f*q.rheostatMaxOhm;
+      const slider=rheostatSliderPosition(q.bulbWiring,f);
+      const x=RHEOSTAT_DIVIDER_X,y=slider.y,rt=(1-f)*q.rheostatMaxOhm,rb=f*q.rheostatMaxOhm;
       line(L,T,x,T);
       if(rt>0)element('resistor',pt(x,T),pt(x,y));else line(x,T,x,y);
       if(rb>0)element('resistor',pt(x,y),pt(x,B));else line(x,y,x,B);
       text(x-.13,1.10,'R上='+fmt(rt)+' Ω','ink','end');text(x-.13,.52,'R下='+fmt(rb)+' Ω','ink','end');
-      line(x,y,R,y);element('lamp',pt(R,y),pt(R,B));dot(x,y,'selected');dot(x,B,'ink');
-      text(R-.15,.56,'L','ink','end');
+      // Keep the lamp symbol a fixed, nonzero size at the f=0 short-circuit
+      // endpoint; route the slider lead above the symbol instead of through it.
+      const lampTop=.20,lampBottom=-.04,leadX=R-.36;
+      line(x,y,leadX,y);line(leadX,y,leadX,lampTop);line(leadX,lampTop,R,lampTop);
+      element('lamp',pt(R,lampTop),pt(R,lampBottom));line(R,lampBottom,R,B);
+      dot(x,y,'selected');dot(x,B,'ink');
+      text(R-.15,.08,'L','ink','end');
     }else{
-      const rs=(1-f)*q.rheostatMaxOhm;
-      if(rs>0)element('resistor',pt(L,T),pt(R,T));else line(L,T,R,T);
-      text(0,T+.16,'R串='+fmt(rs)+' Ω');element('lamp',pt(R,T),pt(R,B));text(R-.15,.83,'L','ink','end');
+      const rs=(1-f)*q.rheostatMaxOhm,slider=rheostatSliderPosition(q.bulbWiring,f);
+      // The full muted track is the physical body; only the segment from the
+      // wiper to the fixed terminal at R is in series with the lamp.
+      line(L,T,R,T,'muted',false,.014);
+      line(L,T,slider.x,T);
+      if(rs>0)element('resistor',pt(slider.x,T),pt(R,T));else line(slider.x,T,R,T);
+      line(slider.x,T-.15,slider.x,T-.02,'selected');
+      dot(slider.x,T,'selected',.03);
+      text(0,T+.16,'R串='+fmt(rs)+' Ω');
+      const lampTop=.20,lampBottom=-.04;
+      line(R,T,R,lampTop);element('lamp',pt(R,lampTop),pt(R,lampBottom));line(R,lampBottom,R,B);
+      text(R-.15,.08,'L','ink','end');
     }
     const o=s.bulbOperatingPoint,pts=s.bulbCurve;
     text(0,compact?.14:.04,'滑片 '+fmt(100*f,1)+'%   U='+fmt(o.voltageV,4)+' V   I='+fmt(o.currentA,4)+' A   P='+fmt(o.voltageV*o.currentA,4)+' W','selected');
@@ -109,7 +142,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     text(0,-1.68,'相对低估 '+fmt(h.biasRelativeErr*100,3)+'%','selected');
   }else{
     const v=s.instrument,N=Number(q.vernierDivisions),j=v.vernierCoincidentIndex;
-    const mainY=1.13,vernierY=.69,origin=caliperX(v.vernierReadoutMm),coinc=caliperX(v.vernierMainMm+j);
+    const mainY=1.13,vernierY=.69,origin=caliperX(q.targetVernierMm),coinc=caliperX(v.vernierMainMm+j);
     // Include the entire possible shifted vernier (50 + 49 mm), not only the jaw range.
     rect(CALIPER_ZERO_X-.055,mainY-.18,100*CALIPER_MM_WORLD+.11,.25);
     rect(origin-.045,vernierY-.10,(N-1)*CALIPER_MM_WORLD+.09,.24);
@@ -134,13 +167,13 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       text(x,.14+zoomShift,String(i),'muted','middle','detail');
     }
     for(let i=Math.max(0,j-2);i<=Math.min(N,j+2);i++){
-      const x=zc+(v.vernierReadoutMm+i*(N-1)/N-k)*zoom;
+      const x=zc+(q.targetVernierMm+i*(N-1)/N-k)*zoom;
       line(x,-.32+lowerZoomShift,x,-.16+lowerZoomShift,i===j?'selected':'ink');text(x,-.40+lowerZoomShift,String(i),'muted','middle','detail');
     }
     line(zc,-.08+zoomShift,zc,-.15+zoomShift,'selected',true);
     text(.65,-.09+zoomShift,'局部放大','muted','start','detail');text(.65,compact?-.40:-.26,'第 '+j+' 格对齐','selected','start','detail');
     // Sleeve: only exposed half-mm graduations are visible, with alternating sides.
-    const xEnd=microX(v.microReadoutMm),y=MICRO_RULER_Y,half=v.microFixedHalfMmCount,div=v.microThimbleDiv;
+    const xEnd=microX(q.targetMicrometerMm),y=MICRO_RULER_Y,half=v.microFixedHalfMmCount,div=v.microThimbleDiv;
     rect(MICRO_ZERO_X-.06,y-.19,Math.max(.06,xEnd-MICRO_ZERO_X+.06),.38);
     line(MICRO_ZERO_X,y,xEnd,y);
     for(let i=0;i<=half;i++){

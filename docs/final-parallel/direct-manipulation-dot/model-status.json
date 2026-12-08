@@ -4,8 +4,23 @@
   "modelEvidence": {
     "B3": "R2 scoped browser/file geometry and 5 mixed B3/W01 object-local cases; still not full per parameter",
     "W01": "R2 scoped browser/file geometry and independent fλ/cancellation; still not full per parameter",
-    "B2": "Candidate model audit/panel conditions+geometry tests; R3 not verified",
-    "E09": "Candidate initial-only properly quantized drive frequency plus tests; R3 not verified"
+    "B2": "R5 web physical oracle + file control parity; not full",
+    "E09": "R8 real q and energy web + file; not full",
+    "B1": "R8 representative real web gesture and physical readout; full modes/file/hardware not accepted",
+    "M02": "R8 representative real web gesture and physical readout; full modes/file/hardware not accepted",
+    "M03": "R8 representative real web gesture and physical readout; full modes/file/hardware not accepted",
+    "M05": "R8 representative real web gesture and physical readout; full modes/file/hardware not accepted",
+    "E01": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "E02": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "E03": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "E07": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "T01": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "T02": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "W02": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "O01": "R8 exact scoped source and declaration audit passed; additional mode browser proof pending",
+    "B5": "R9 candidate chart input/scalar metadata, not yet verified",
+    "X01": "R9 isolated model candidate, not yet verified",
+    "X02": "R9 isolated model candidate, not yet verified"
   },
   "models": [
     {

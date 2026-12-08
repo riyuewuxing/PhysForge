@@ -55,6 +55,34 @@ describe('E01 direct manipulation geometry contracts',()=>{
     expect(y.onDrag({x:999,y:-99})).toEqual({startY:-1.6});
   });
 
+  it('declares scalar groups only at exact visible semantic layers and mode-local anchors',()=>{
+    const dipole=preset('dipole-opposite-charges');
+    const dipoleGroups=emElectrostaticFieldPlugin.getDirectScalarGroups!(dipole);
+    expect(dipoleGroups).toEqual([{
+      id:'test-charge-ratio',label:'η',keys:['testChargeRatio'],
+      position:{x:-2.2,y:dipole.startY},requiredLayer:'particle'
+    }]);
+    expect(dipoleGroups.flatMap(group=>group.keys)).not.toContain('q1MicroC');
+    expect(dipoleGroups.flatMap(group=>group.keys)).not.toContain('q2MicroC');
+
+    const uniform=preset('uniform-three-point-trisection');
+    const uniformGroups=emElectrostaticFieldPlugin.getDirectScalarGroups!(uniform);
+    expect(uniformGroups.map(group=>[group.id,group.keys,group.position,group.requiredLayer])).toEqual([
+      ['test-charge-ratio',['testChargeRatio'],{x:-1.2,y:uniform.startY},'particle'],
+      ['uniform-potential-a',['phiA'],{x:-1.4,y:-.9},'fieldLines'],
+      ['uniform-potential-b',['phiB'],{x:.2,y:1.1},'fieldLines'],
+      ['uniform-potential-c',['phiC'],{x:1.5,y:-.7},'fieldLines']
+    ]);
+
+    const tube=preset('deflection-capacitor-tube');
+    expect(emElectrostaticFieldPlugin.getDirectScalarGroups!(tube)).toEqual([
+      {id:'tube-entry-inputs',label:'入射参数',keys:['testChargeRatio','uAccelV'],
+        position:{x:-1.4,y:0},requiredLayer:'particle'},
+      {id:'tube-deflection-voltage',label:'U₂',keys:['uDeflectV'],
+        position:{x:0,y:1},requiredLayer:'fieldLines'}
+    ]);
+  });
+
   it('keeps the tube centerline entry as a fixed boundary instead of exposing a false initial-height control',()=>{
     const tube=preset('deflection-capacitor-tube');
     const state=createInitialState(tube);

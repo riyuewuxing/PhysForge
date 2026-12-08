@@ -80,6 +80,34 @@ describe('E02 direct manipulation geometry contracts',()=>{
     expect(emCapacitorMillikanPlugin.getParamFields!(noDrop).some(field=>field.key==='dropStartFrac')).toBe(false);
   });
 
+  it('exposes only initial scalar values attached to the actual capacitor/drop layers',()=>{
+    const closed=preset('closed-switch-const-u'),g=capacitorGeometry(closed);
+    const closedGroups=emCapacitorMillikanPlugin.getDirectScalarGroups!(closed);
+    expect(closedGroups).toEqual([
+      {id:'capacitor-dielectric',label:'εr',keys:['dielectricEr'],
+        position:{x:(g.left+g.right)/2,y:0},requiredLayer:'plates'},
+      {id:'capacitor-source-u0',label:'U₀',keys:['sourceVoltageU0'],
+        position:{x:0,y:g.halfD+.35},requiredLayer:'plates'}
+    ]);
+    const open=preset('open-switch-distance-invariant');
+    const openGroups=emCapacitorMillikanPlugin.getDirectScalarGroups!(open);
+    expect(openGroups.some(group=>group.keys.includes('sourceVoltageU0'))).toBe(false);
+    expect(openGroups.flatMap(group=>group.keys)).not.toContain('refDistanceMm');
+    expect(openGroups.flatMap(group=>group.keys)).not.toContain('refAreaRatioS');
+    expect(openGroups.flatMap(group=>group.keys)).not.toContain('refDielectricEr');
+
+    const drop=preset('millikan-oil-drop-balance'),dg=capacitorGeometry(drop);
+    expect(emCapacitorMillikanPlugin.getDirectScalarGroups!(drop)).toContainEqual({
+      id:'millikan-drop-properties',label:'油滴参数',
+      keys:['dropChargeSteps','dropMassScale','stokesDrag'],
+      position:{x:dg.dropX,y:-dg.halfD+2*dg.halfD*(drop.dropStartFrac??.5)},requiredLayer:'oilDrop'
+    });
+    expect(emCapacitorMillikanPlugin.getDirectScalarGroups!(closed)
+      .flatMap(group=>group.keys).every(key=>emCapacitorMillikanPlugin.getParamFields!(closed).some(field=>field.key===key))).toBe(true);
+    expect(emCapacitorMillikanPlugin.getDirectScalarGroups!(drop)
+      .flatMap(group=>group.keys).every(key=>emCapacitorMillikanPlugin.getParamFields!(drop).some(field=>field.key===key))).toBe(true);
+  });
+
   it('retains static capacitor sweeps while suppressing plate/drop geometry edits during motion',()=>{
     const staticP=preset('open-switch-distance-invariant'),staticStart=createInitialState(staticP);
     const staticLater=stepCapacitorMillikan(staticStart,staticP,.1).nextState;

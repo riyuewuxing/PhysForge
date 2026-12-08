@@ -1,0 +1,9 @@
+# R8 exact-source fixes and results
+
+Product `ef2ee7efb68f4a52a7232e375f440e875a807423`.
+- [48013466453](https://github.com/riyuewuxing/PhysForge/actions/runs/48013466453): 11 focused files, **44/44** assertions, both exact host typechecks, catalog 42/256/421 declarations. ZIP [16145419788](https://github.com/riyuewuxing/PhysForge/actions/runs/48013466453/artifacts/16145419788) SHA256 d5a82113651dd905e62e1a4ba7a3794e77e883bfb71679421e826bcb9c310649.
+- [48013466210](https://github.com/riyuewuxing/PhysForge/actions/runs/48013466210): B1 true edge drag to 1.9 m preserves camera during the gesture; both width and independent B edit synchronize. M02 support-angle/force balance, M03 analytic rope projection, M05 native browser touch/force and acceleration passed as single real scoped cases. E09 q/energy and the moved local anchor exercised in web and offline without claiming all modes. No formal signatures or release action.
+
+R9 candidate adds separate W02/O01 actual web/offline wedge and ripple cases and B5/E01/E02/X01/X02 source scopes. Worker commits E01/E02 `76ba4176` and X01/X02 `ed943056` add genuine control metadata, not accepted statuses. B5 uses the schema for coefficients and explicitly keeps custom formula text in its dedicated validator; initial phase-point inverse rejects nonfinite samples. No Chat UI styling edited.
+
+R8 web [16146761420](https://github.com/riyuewuxing/PhysForge/actions/runs/48013466210/artifacts/16146761420) and offline [16145539387](https://github.com/riyuewuxing/PhysForge/actions/runs/48013466210/artifacts/16145539387): ZIP SHA/CRC and all report image hashes confirmed. Manually inspected E09 original: capacitor voltage 8 V remains clear of the relocated badge. B1 held scale and offsets exact (0.8905958643/-157.3440678/-100), accepted width 1.9. 26 focused B1/E09 source assertions.
