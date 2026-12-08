@@ -425,9 +425,9 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const mid=viewport.width/2;
       const intercept=heavyLesson?'a=F/(M+F/g) · OLS 斜率≠1/M':lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N';
       ctx.save();ctx.font='11px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-      const ink=ctx.measureText(intercept),parts=intercept.split(' · ');
+      const interceptInk=ctx.measureText(intercept),parts=intercept.split(' · ');
       const wrapIntercept=!state.syntheticTapeOnly&&parts.length>1&&
-        ink.actualBoundingBoxLeft+ink.actualBoundingBoxRight>viewport.width-8;
+        interceptInk.actualBoundingBoxLeft+interceptInk.actualBoundingBoxRight>viewport.width-8;
       ctx.restore();
       const extra=wrapIntercept?14*(parts.length-1):0;
       compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65-extra);
