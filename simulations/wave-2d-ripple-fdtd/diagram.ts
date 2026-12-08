@@ -24,15 +24,33 @@ export function rippleScene(s:WaveFdtdState,p:WaveFdtdParams,layers:ReadonlySet<
   if(!g.valid){
     const mid=(tank.minX+tank.maxX)/2,wallX=gridX(WALL_I);
     line(wallX,tank.minY,wallX,tank.maxY,'wall',true);
-    const halfSep=.5*g.requestedSeparation*DX,halfW=.5*g.requestedWidth*DX;
-    for(const sign of [-1,1]){
-      const yc=sign*halfSep;
-      line(wallX-.18,yc-halfW,wallX+.18,yc-halfW,'source',true);
-      line(wallX-.18,yc+halfW,wallX+.18,yc+halfW,'source',true);
-      line(wallX+sign*.12,yc-halfW,wallX+sign*.12,yc+halfW,'source');
+    if(p.mode==='double-slit'){
+      const finiteRequest=Number.isFinite(g.requestedSeparation)&&Number.isFinite(g.requestedWidth);
+      if(finiteRequest){
+        const halfSep=.5*g.requestedSeparation*DX,halfW=.5*g.requestedWidth*DX;
+        for(const sign of [-1,1]){
+          const yc=sign*halfSep;
+          line(wallX-.18,yc-halfW,wallX+.18,yc-halfW,'source',true);
+          line(wallX-.18,yc+halfW,wallX+.18,yc+halfW,'source',true);
+          line(wallX+sign*.12,yc-halfW,wallX+sign*.12,yc+halfW,'source');
+        }
+      }
     }
-    text(mid,tank.maxY+1.45,'二维波动池 · 无效双缝请求','ink');
-    text(mid,tank.maxY+.60,'缝宽 '+g.requestedWidth+' 格 > 中心距 '+g.requestedSeparation+' 格 · 未启动求解','source');
+    const title=p.mode==='double-slit'?'无效双缝请求':p.mode==='single-slit'?'无效单缝请求':'无效障碍物请求';
+    let reason:string;
+    if(p.mode==='double-slit'){
+      const gridInputs=Number.isSafeInteger(g.requestedWidth)&&g.requestedWidth>=3&&g.requestedWidth<=20
+        &&Number.isSafeInteger(g.requestedSeparation)&&g.requestedSeparation>=14&&g.requestedSeparation<=52;
+      reason=!gridInputs?'缝宽与中心距须为范围内整格数 · 未启动求解'
+        :g.requestedWidth>=g.requestedSeparation?'缝宽 '+g.requestedWidth+' 格 > 中心距 '+g.requestedSeparation+' 格 · 未启动求解'
+          :'双缝超出有效网格范围 · 未启动求解';
+    }else{
+      const label=p.mode==='single-slit'?'实际开口宽度':'障碍物半宽';
+      reason=Number.isSafeInteger(g.requestedWidth)&&g.requestedWidth>=3&&g.requestedWidth<=20
+        ?label+'超出有效网格 · 未启动求解':label+'须为3–20格整值 · 未启动求解';
+    }
+    text(mid,tank.maxY+1.45,'二维波动池 · '+title,'ink');
+    text(mid,tank.maxY+.60,reason,'source');
     return out;
   }
   rect(gridX(SPONGE_CELLS)-DX/2,gridY(GRID_NY-SPONGE_CELLS-1)-DX/2,(GRID_NX-2*SPONGE_CELLS)*DX,(GRID_NY-2*SPONGE_CELLS)*DX,'sponge',true);

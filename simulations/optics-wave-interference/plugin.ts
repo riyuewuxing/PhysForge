@@ -241,18 +241,60 @@ export const opticsWaveInterferencePlugin = Object.assign(defineSimulationPlugin
     { key: 'newtonFirstDarkMm', label: '牛顿环第1暗环 r₁', unit: 'mm', color: '#fbbf24' },
     { key: 'missingOrderRatio', label: '节距宽度比 d/a', unit: '', color: '#f472b6' }
   ],
-  getControlHandles: (_s, params) => [
-    {
-      id: 'wavelength-tune',
-      label: `λ=${params.wavelengthNm}nm`,
-      position: { x: ((params.wavelengthNm - 550) / 150) * 1.6, y: -1.28 },
-      handleKind: 'point',
-      color: '#fbbf24',
-      onDrag: (wp) => ({
-        wavelengthNm: Math.round(Math.max(400, Math.min(700, 550 + (wp.x / 1.6) * 150)) / 5) * 5
-      })
+  getDirectScalarGroups: params => {
+    const position={x:-2.05,y:2.18};
+    if(params.mode==='thin-film-wedge')return [{
+      id:'o01-wedge-inputs',label:'入射 / 薄膜参数',keys:['wavelengthNm','refractiveIndexN2'],
+      position,requiredLayer:'apparatus'
+    }];
+    if(params.mode==='newtons-rings')return [{
+      id:'o01-newton-inputs',label:'入射 / 膜层参数',keys:['wavelengthNm','refractiveIndexN2'],
+      position,requiredLayer:'apparatus'
+    }];
+    return [{
+      id:'o01-grating-inputs',label:'入射 / 光栅参数',
+      keys:['wavelengthNm','slitWidthMicron','slitCountN',...(params.slitCountN>1?['gratingPitchMicron']:[])],
+      position,requiredLayer:'apparatus'
+    }];
+  },
+  getControlHandles: (state, params) => {
+    if(state.t!==0||state.mode!==params.mode)return [];
+    if(params.mode==='thin-film-wedge'){
+      const apparatus=makeOpticsApparatus(params),end=apparatus.gapSamples?.at(-1);
+      if(!apparatus.valid||!end)return [];
+      return [{
+        id:'wedge-angle',label:`α=${params.wedgeAngleDeg.toFixed(3)}°`,
+        position:{x:-.12,y:end.upperY},handleKind:'point' as const,color:'#fbbf24',
+        requiredLayer:'apparatus',showLabelWhenIdle:false,
+        onDrag:(wp:{x:number;y:number})=>{
+          const y=Number.isFinite(wp.y)?wp.y:end.upperY;
+          const degrees=Math.atan((y-.78)/900)*180/Math.PI;
+          const bounded=Math.max(0,Math.min(.03,degrees));
+          return {wedgeAngleDeg:Math.round(bounded/.002)*.002};
+        }
+      }];
     }
-  ],
+    if(params.mode==='newtons-rings'){
+      const apparatus=makeOpticsApparatus(params),profile=makeOpticsProfile(params),rMm=2.5;
+      const sample=apparatus.gapSamples?.find(q=>Math.abs(q.xMm-rMm)<1e-9);
+      if(!apparatus.valid||!sample||profile.max<rMm)return [];
+      return [{
+        id:'newton-curvature',label:`R=${params.lensRadiusR.toFixed(2)} m`,
+        position:{x:-1.15+2.06*rMm/(2*profile.max),y:sample.upperY},handleKind:'point' as const,color:'#fbbf24',
+        requiredLayer:'apparatus',showLabelWhenIdle:false,
+        onDrag:(wp:{x:number;y:number})=>{
+          const sag=(wp.y-.78)/22000;
+          if(!Number.isFinite(sag)||sag<=0)return {lensRadiusR:params.lensRadiusR};
+          const radiusM=.0025,candidate=(radiusM*radiusM+sag*sag)/(2*sag);
+          const bounded=Math.max(.5,Math.min(5,candidate));
+          return {lensRadiusR:Math.round(bounded/.25)*.25};
+        }
+      }];
+    }
+    // A single-slit/grating picture is explicitly proportional, not metric;
+    // its physical aperture width and pitch remain labelled scalar inputs.
+    return [];
+  },
   sceneSerializer: {
     exportScene: (_s, params) => ({
       schemaVersion: '2.0',
