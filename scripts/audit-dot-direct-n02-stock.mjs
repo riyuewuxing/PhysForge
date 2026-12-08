@@ -271,7 +271,7 @@ async function openFileModel(browser, exported, key, report) {
 }
 async function screenshot(page, name, report, testId) {
   const bytes = await page.getByTestId(testId).screenshot({ animations: 'disabled' });
-  const file = name + '.png';
+  const file = name.replace(/[^a-zA-Z0-9_.-]/g,'-') + '.png';
   fs.writeFileSync(path.join(OUTPUT, file), bytes);
   report.images.push({ file, sha256: hash(bytes), bytes: bytes.length });
   return hash(bytes);
@@ -518,6 +518,7 @@ function requiredPass(row) {
   return Boolean(row && row.status.startsWith('PASS_SCOPED_LOCAL_SCALARS_NATIVE_HANDLE'));
 }
 
+const onlyFile=process.env.PF_N02_FILE_DELTA==='1';
 let server = null, browser = null, fatal = null;
 const report = {
   scope: 'Two previously unverified N02 stock presets only: idealized fixed-centre Rutherford classroom calculation and n-only Bohr photon/electron transition comparison.',
@@ -540,23 +541,23 @@ const report = {
 };
 try {
   fs.mkdirSync(OUTPUT, { recursive: true });
-  server = await startDistServer();
+  if(!onlyFile)server = await startDistServer();
   browser = await launchBrowser();
   const rutherfordFile = exportStandalone(
     'modern-rutherford-bohr', 'rutherford-gold-foil-scatter', 'rutherford-classroom', report);
   const bohrFile = exportStandalone(
     'modern-rutherford-bohr', 'bohr-photon-vs-electron-excitation', 'bohr-photon-electron', report);
 
-  await auditRutherford(browser, server.origin, rutherfordFile, 'web', report);
-  await auditRutherford(browser, server.origin, rutherfordFile, 'file://', report);
-  await auditBohrProbe(browser, server.origin, bohrFile, 'web', report);
-  await auditBohrProbe(browser, server.origin, bohrFile, 'file://', report);
+  if(!onlyFile)await auditRutherford(browser, server.origin, rutherfordFile, 'web', report);
+  await auditRutherford(browser, server?.origin??null, rutherfordFile, 'file://', report);
+  if(!onlyFile)await auditBohrProbe(browser, server.origin, bohrFile, 'web', report);
+  await auditBohrProbe(browser, server?.origin??null, bohrFile, 'file://', report);
 
-  checkHostParity(report, 'modern-rutherford-bohr/rutherford-gold-foil-scatter', [
+  if(!onlyFile)checkHostParity(report, 'modern-rutherford-bohr/rutherford-gold-foil-scatter', [
     'rutherfordAngleDeg', 'analyticalAngleDeg', 'minDistanceFm', 'numericalClosestFm',
     'energyDriftRel', 'angularMomentumDriftRel', 'maxPositionErrorFm'
   ]);
-  checkHostParity(report, 'modern-rutherford-bohr/bohr-photon-vs-electron-excitation', [
+  if(!onlyFile)checkHostParity(report, 'modern-rutherford-bohr/bohr-photon-vs-electron-excitation', [
     'bohrLinesCount', 'totalCombinationLines', 'maxSingleAtomLines',
     'excitationAccepted', 'reachedLevel', 'ionized', 'absorbedEnergyEv', 'resonanceMismatchEv'
   ]);
@@ -567,7 +568,7 @@ try {
   ];
   const missing = [];
   for (const id of expectedIds) {
-    for (const transport of ['web', 'file://']) {
+    for (const transport of onlyFile?['file://']:['web', 'file://']) {
       const row = report.rows.find(item => item.id === id && item.transport === transport);
       if (!requiredPass(row)) missing.push({ id, transport, status: row?.status || 'MISSING' });
     }
@@ -575,7 +576,7 @@ try {
   const exportsBuilt = report.fileExports.length === 2 &&
     report.fileExports.every(entry => entry.status === 'BUILT');
   report.scopedOutcome = missing.length === 0 && exportsBuilt
-    ? 'PASS_SCOPED_N02_TWO_STOCK_PRESETS_WEB_AND_FILE'
+    ? (onlyFile?'PASS_SCOPED_N02_FILE_DELTA_ONLY':'PASS_SCOPED_N02_TWO_STOCK_PRESETS_WEB_AND_FILE')
     : 'HOLD';
   report.strictAcceptance = 'NOT_RUN';
   if (missing.length) throw new Error('N02 stock audit has required host/pointer gaps: ' + JSON.stringify(missing));

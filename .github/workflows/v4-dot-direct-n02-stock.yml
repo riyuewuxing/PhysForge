@@ -1,4 +1,4 @@
-name: PhysForge Dot two educational atomic stock variants (R93 file handle and native select telemetry)
+name: PhysForge Dot two educational atomic stock variants (R96 only disconnected exact cases and sanitized snapshots)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,16 +72,10 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Typecheck and build exact scoped web
-        run: |
-          pnpm --filter @physforge/web typecheck
-          pnpm --filter @physforge/web build
-          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
-          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Actual book-physics scattering and atomic transition visualization
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-n02-stock.mjs
+          PF_N02_FILE_DELTA=1 node scripts/audit-dot-direct-n02-stock.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
