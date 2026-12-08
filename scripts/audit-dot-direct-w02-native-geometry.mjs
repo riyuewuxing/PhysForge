@@ -250,7 +250,7 @@ async function hiddenLayerGate(browser,file,origin,exported,host){
     assert.equal(after.r.fieldTime,0,host+' hidden touch did not advance physical clock');
     assert.equal(after.r.stepsRun,0,host+' hidden touch did not run solver');
     const apertures=assertApertures(after.r,30,host+' hidden layer remains original geometry');
-    row.phases.hiddenLayer={result:'PASS',checkboxVisible:false,geometryBefore:before.r.geometry,
+    row.phases.hiddenLayer={result:'PASS',layerActive:false,geometryBefore:before.r.geometry,
       geometryAfter:after.r.geometry,apertures,gesture,initialElementFromPoint:hit,trustedPointerTrace:trace,
       screenshot:await screenshot(p,file,host,'waveField-hidden')};
   }catch(e){row.errors.push(String(e?.stack||e));row.phases.hiddenLayer={result:'RED',error:String(e?.message||e)};}
