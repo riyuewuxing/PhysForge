@@ -22,7 +22,7 @@ em-capacitor-millikan	8	8	8	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-ac-field-oscilloscope	9	2	2	0	OPEN
 em-wireframe-rotation	8	1	1	0	OPEN
 em-eddy-vortex-field	7	2	2	0	OPEN
-em-ac-generator-rms	6	1	1	0	OPEN
+em-ac-generator-rms	6	2	2	0	OPEN
 em-transformer-grid	7	1	1	0	OPEN
 em-lc-rlc-oscillation	9	7	7	0	OPEN
 em-3d-magnetic-fields	9	1	0	0	OPEN
