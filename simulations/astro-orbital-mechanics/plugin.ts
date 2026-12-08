@@ -397,6 +397,16 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       title:'天体轨道动力学配图（惯性系，归一化长度）',primitives};
   },
   renderCanvas: (ctx, state, params, viewport, activeLayers) => {
+    if(ctx.canvas?.dataset){
+      if(params.mode==='kepler-ellipse'){
+        const {xNorm,yNorm,vxNorm,vyNorm,tSim}=state;
+        ctx.canvas.dataset.orbitDirectPhysics=JSON.stringify({
+          mode:params.mode,t:tSim,v0Ratio:params.v0Ratio,r1Ratio:params.r1Ratio,
+          xNorm,yNorm,vxNorm,vyNorm,...computeObservables(state,params)
+        });
+        ctx.canvas.dataset.m10Viewport=JSON.stringify({width:viewport.width,height:viewport.height,scale:viewport.scale,offsetX:viewport.offsetX,offsetY:viewport.offsetY});
+      }else delete ctx.canvas.dataset.orbitDirectPhysics;
+    }
     const baseExtent = params.mode === 'hohmann-transfer' ? params.r2OverR1 + 0.6 : 2.6;
     const m = createWorldMapper(viewport);
     const baseViewScale = (0.42 / 0.24) / baseExtent;

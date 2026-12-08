@@ -3010,7 +3010,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
 
     const { effectiveVp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);
-    const vp=b1Frozen??effectiveVp;
+    const generatorFrozen=p.meta.id==='em-ac-generator-rms'&&b1Drag?.kind==='handle'?b1Drag.frozen:undefined;
+    const vp=b1Frozen??generatorFrozen??effectiveVp;
     if (directScalarRoot.current) {
       const source = p as SimulationPluginV2<ParamRecord, unknown>;
       const cur = latestRef.current;
@@ -4868,7 +4869,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 if(h){
                   canvas.setPointerCapture?.(e.pointerId);
                   dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,
-                    frozen:plugin.meta.id==='builder-composite-em-field'?{...effectiveVp}:undefined };
+                    frozen:plugin.meta.id==='builder-composite-em-field'||(plugin.meta.id==='em-ac-generator-rms'&&h.id==='duty-cycle')?{...effectiveVp}:undefined };
                   hoveredHandleIdRef.current = h.id;
                   canvas.style.cursor = 'grabbing';
                   if(h.requiredLayer)renderFrameToCanvas();

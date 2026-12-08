@@ -1,0 +1,7 @@
+# R33 direct handheld apparatus evidence
+
+Source `9ce2628c5e214ab3b097e1c95bbdb8383b8f1f47`, [run 48021466903](https://github.com/riyuewuxing/PhysForge/actions/runs/48021466903). [Standalone 16149482978](https://github.com/riyuewuxing/PhysForge/actions/runs/48021466903/artifacts/16149482978) SHA `c2d9ba426858b65a93ed824d77dbe49026e6916e038c1689180f49951011b88c` and [Web 16149253814](https://github.com/riyuewuxing/PhysForge/actions/runs/48021466903/artifacts/16149253814) SHA `0dba4661ef0356bf4de33e5e2e9176d0dfb1b51becb361bd79c043ee445ac336` checked with CRC, exact per-image digests and actual report.
+
+Offline actual E07 duty D .25→.30, independently consistent RMS 6.8828846515 V and average load dissipation 4.7374101125 W; displayed reference source at t=0 is distinct from the synthetic load wave. Offline E03 native CRT slider -> actual screen y=3.8333333 cm, no contact; equivalent-gravity actual bob drag -> θ=10°, signed rod force −2.1665770566 N, energy 2.599892468 J. Web stopped before E03 because actual E07 value did not arrive. R37 adds frozen visible camera to the web E07 duty handle, records the actual pointer receipt on failure, and lets independent E03 rows play regardless of E07. No repeated offline E03/E07. No blanket validation.
+
+R37 also exposes real actual Kepler state in the canvas output and enables standalone only for the corresponding M07/M10 direct allowlist; the independent browser audit must still verify physics/time. This is not a release or test acceptance.

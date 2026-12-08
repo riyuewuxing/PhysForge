@@ -190,10 +190,12 @@ async function dragWorld(page, model, key, from, to, expected, frameKind, label)
     const el = document.querySelector('[data-testid="' + id + '"]');
     return el && getComputedStyle(el).cursor === 'pointer';
   }, canvasId);
+  await takeScreenshot(page,label+'-before-mouse-down.png');
   await page.mouse.down();
   try {
     await page.mouse.move(b.x, b.y, { steps: 10 });
-    await expectParam(page, key, expected);
+    report.lastDrag={model,key,expected,observed:await readNumber(page,key),start:a,end:b,cameraBefore:initial.view,cameraAfter:(await readStage(page,model)).view};
+    await expectParam(page,key,expected);
     await waitFrame(page, model, frameKind);
     const held = await readStage(page, model);
     for (const field of ['scale', 'offsetX', 'offsetY']) {
@@ -384,9 +386,11 @@ async function auditE03EquivalentGravity() {
 }
 
 try {
-  await auditE07Duty();
-  await auditE03Crt();
-  await auditE03EquivalentGravity();
+  report.caseFailures=[];
+  for(const [scope,fn] of [['E07-duty',auditE07Duty],['E03-CRT',auditE03Crt],['E03-cone',auditE03EquivalentGravity]]){
+    try{await fn();}catch(e){report.caseFailures.push({scope,error:String(e.stack??e)});}
+  }
+  assert.deepEqual(report.caseFailures,[]);
   assert.equal(report.rows.length, 3);
   assert.deepEqual(report.errors, []);
 } catch (error) {
