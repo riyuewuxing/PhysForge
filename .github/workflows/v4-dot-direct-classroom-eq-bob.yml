@@ -1,4 +1,4 @@
-name: PhysForge Dot exact classroom equivalent-pendulum geometry only (R436)
+name: PhysForge Dot classroom bob geometry and pin camera ownership (R439)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8033019db7d1ec72382979e3f83303f9e10b43b1
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 6a57e30d39c3a3ce112d10bd626aa77cea665e34
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = aa86241dcc7a2c46fa2d3a5ee7c6dfc217e6bb81
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
@@ -98,17 +98,23 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Real paired browser gestures on the exact classroom equivalent-pendulum only
+      - name: Separate precise native handles on one pinned classroom build
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           node --check scripts/audit-dot-direct-e03-eq-bob.mjs
-          node scripts/audit-dot-direct-e03-eq-bob.mjs both
+          node --check scripts/audit-dot-direct-t01-pin-camera-ownership.mjs
+          b=0; t=0
+          node scripts/audit-dot-direct-e03-eq-bob.mjs both || b=$?
+          node scripts/audit-dot-direct-t01-pin-camera-ownership.mjs || t=$?
+          printf 'bob=%s\npin=%s\n' "$b" "$t" > artifacts/premerge/classroom-result-codes.txt
+          test "$b:$t" = 0:0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-classroom-eq-bob
+          name: dot-direct-classroom-bob-and-pin
           path: |
             artifacts/premerge/
             artifacts/dot-direct-e03-eq-bob/
+            artifacts/dot-direct-t01-pin-camera-ownership/
           if-no-files-found: error
           retention-days: 14

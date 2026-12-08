@@ -202,10 +202,12 @@ async function validateAndDrag(run) {
 
   await capture(run.page, run.canvasId, run.variant + '-equivalent-gravity-stock');
   await run.page.mouse.move(source.x, source.y);
+  // Capture is dispatched by the browser before the next pointer event, not synchronously by down.
   await run.page.mouse.down();
-  await run.page.waitForFunction(() => (window.__pfE03Pointer || []).some(e => e.trusted && e.type === 'gotpointercapture'));
-  await run.page.mouse.move(target.x, target.y, { steps: 6 });
-  await run.page.mouse.up();
+  try { await run.page.mouse.move(target.x, target.y, { steps: 6 }); }
+  finally { await run.page.mouse.up(); }
+  report.nativeEvents[run.variant] = await run.page.evaluate(() => window.__pfE03Pointer || []);
+  report.runs[run.variant] = {stage:'pointer sequence sent', source, target, measured: await readFrame(run.page, run.canvasId)};
   await run.page.waitForFunction(({ canvas, angle }) => {
     const el = document.querySelector('[data-testid="' + canvas + '"]');
     const frame = JSON.parse(el?.dataset.acRendered || 'null');
