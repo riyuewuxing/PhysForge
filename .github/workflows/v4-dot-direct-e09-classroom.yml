@@ -1,4 +1,4 @@
-name: PhysForge Dot independent ideal LC teaching stock checks
+name: PhysForge Dot actual mode selection for ideal LC (R64)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
