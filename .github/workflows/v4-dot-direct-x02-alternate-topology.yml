@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 actual alternate wiring and vernier 10 (R297)
+name: PhysForge Dot X02 actual 10-division readout only (R300)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -82,12 +82,12 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Only actual alternate X02 wiring scalar controls and vernier 10 on both hosts
+      - name: Only held X02 10-division readout on both hosts
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model exp-electrical-error-lab --preset bulb-divider-vs-limit --out artifacts/direct-offline-html/x02-bulb-divider-vs-limit.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-alternate-topology.mjs both
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-alternate-topology.mjs both --enum-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -59,7 +59,8 @@ const MODES=[
       {group:'bulb-rheostat-total',key:'rheostatMaxOhm',next:25,min:5,max:100,step:5,start:20}
     ],outputs:['bulbVoltageV','bulbCurrentA'],inputDefaults:{bulbWiring:'current-limit',tap:.5}}
 ];
-const activeModes=MODES;
+const enumOnly=process.argv.includes('--enum-only');
+const activeModes=enumOnly?[]:MODES;
 const report={
   schema:'physforge.dot-direct.x02-alternate-topology.v1',
   mission:'Only E/r E+r native groups in ammeter-in-series, bulb E/Rp native groups in current-limit, and caliper N=10 readout on fresh exact stocks; independent per-host results.',
@@ -85,8 +86,8 @@ let browser=null,site=null,webOrigin=args['web-origin']||process.env.PF_X02_WEB_
 
 function must(ok,label,details){assert.ok(ok,label+(details===undefined?'':': '+JSON.stringify(details)));}
 function close(actual,expected,tolerance,label){must(Number.isFinite(actual)&&Number.isFinite(expected)&&Math.abs(actual-expected)<=tolerance,label,{actual,expected,tolerance});}
-function sig(d){return {mode:d.mode,t:d.t,E:d.E,r:d.r,rA:d.rA,rV:d.rV,halfSupply:d.halfSupply,
-  half:d.half,bulbWiring:d.bulbWiring,R:d.R,bulb:d.bulb,emf:d.emf};}
+function sig(d){return {mode:d.mode,t:d.t,E:d.E,r:d.r,rA:d.rA,rV:d.rV,emfWiring:d.emfWiring,halfSupply:d.halfSupply,
+  half:d.half,bulbWiring:d.bulbWiring,R:d.R,bulb:d.bulb,N:d.N,targetV:d.targetV,targetM:d.targetM,instrument:d.instrument,emf:d.emf};}
 async function canvasData(page,host){
   return page.getByTestId(CANVAS[host]).evaluate(el=>{
     const raw=el.dataset.electricalErrorRendered;
@@ -412,7 +413,7 @@ async function runVernierEnum(host){
     const after=(await canvasData(session.page,host)).data;
     const expectedTicks=Math.round(Number(after.targetV)*10),expectedReadout=Number((expectedTicks/10).toFixed(4));
     close(Number(after.instrument.vernierReadoutMm),expectedReadout,1e-10,host+' compact enum independent vernier reading');
-    close(Number(after.instrument.vernierMainMm),Math.floor(expectedTicks/20),1e-10,host+' compact enum independent main scale');
+    close(Number(after.instrument.vernierMainMm),Math.floor(expectedTicks/10),1e-10,host+' compact enum independent main scale');
     close(Number(after.instrument.vernierCoincidentIndex),expectedTicks%10,1e-10,host+' compact enum independent aligned division');
     close(Number(after.targetM),Number(before.targetM),1e-10,host+' vernier enum leaves independent micrometer true length unchanged');
     must(Number(after.t)===0,'Vernier enum changes no time',after.t);
@@ -449,7 +450,7 @@ async function main(){
   }
   const expectedRows=hosts.length*(activeModes.length+1);
   report.status=report.rows.length===expectedRows&&report.rows.every(x=>x.status==='PASS_SCOPED')
-    ?'PASS_SCOPED_X02_ALTERNATE_TOPOLOGY_AND_N10':'HOLD';
+    ?(enumOnly?'PASS_SCOPED_X02_N10_ONLY':'PASS_SCOPED_X02_ALTERNATE_TOPOLOGY_AND_N10'):'HOLD';
 }
 try{await main();}
 catch(error){report.status='HOLD';report.fatal=String(error?.stack||error);process.exitCode=1;}

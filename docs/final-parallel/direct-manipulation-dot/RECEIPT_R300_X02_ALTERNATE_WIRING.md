@@ -1,0 +1,5 @@
+# R300 — X02 actual alternative wiring controls and N=10 retry
+
+[R297 run 48113045281](https://github.com/riyuewuxing/PhysForge/actions/runs/48113045281), artifact 16190803392, exact checkout `c6f61497514c40b01ce04fbf4fbf6142ace23425`. Archive SHA-256 `e07a5fca2b83f01725eb5e1ab9a959203ac9731e1dcc3a3a82ad252023556e15`; independently verified 12 actual PNGs and the standalone HTML.
+
+Both real hosts pass alternate `ammeter-in-series` E/r edited through actual local inputs with independent fit and unchanged meter resistances, and current-limited bulb E/Rp edited through real local controls with independent nonlinear/KCL readback, frozen tap and scope. Four independent runtime rows PASS. Both actually reached N=10 and the rounded reading check; an incorrect audit computed the principal millimeter index as floor(235/20)=11, rather than floor(235/10)=23. Product rendered 23. R300 corrects the oracle and tests only N=10 reading and index; no replay of four confirmed rows. No product or whole-model signoff.
