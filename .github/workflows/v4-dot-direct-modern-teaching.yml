@@ -1,4 +1,4 @@
-name: PhysForge Dot classroom statistical half-life direct replay R43
+name: PhysForge Dot half-life exact native sample-count lattice R46
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

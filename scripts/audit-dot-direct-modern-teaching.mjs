@@ -12,7 +12,8 @@ const out = path.join(root, 'artifacts/dot-direct-modern-teaching');
 const exportsDir = path.join(out, 'singlefile');
 const preset = 'half-life-mc-ensemble';
 const model = 'modern-nuclear-recoil-decay';
-const targetN0 = 1200;
+// The schema lattice starts at 16; 1216 is a lawful sample count.
+const targetN0 = 1216;
 const fixedSeed = 20261122;
 const halfLifeS = 2;
 const stepS = 1 / 60;
@@ -180,7 +181,7 @@ async function editInitialCount(run) {
   await input.fill('4100');
   assert.equal(await input.evaluate(el => el.validity.valid), false, 'N₀ direct editor rejects out-of-schema sample sizes');
   await input.fill(String(targetN0));
-  assert.equal(await input.evaluate(el => el.validity.valid), true, 'N₀ direct editor accepts 100-count increments');
+  assert.equal(await input.evaluate(el => el.validity.valid), true, 'N₀ direct editor accepts a 16 + 100k count on its declared lattice');
   await input.press('Enter');
   await run.page.waitForFunction(({ canvas, N0, T, seed }) => {
     const r = window.__pfN03HalfLifeRead?.(canvas);
