@@ -9,3 +9,7 @@ B3/W01 已包含于共同源。最终 retry run48007683680 光学29/29、波动1
 当前未完成：四旗舰完整同图视觉核对、组件内字号/图标/色彩/留白、二级页面和全屏比例、主体安全区与空间利用、全预设/适用双主题矩阵和跨线综合验收。真实硬件/GPU/BYOK、全43 L3、正式准入仍 HOLD。首次施工从 U1 查真实差距及 U2 共享 UI 改善开始，不等待 Dot。此前隔离 fixture 只允许42模型；原正式176/258、候选256/258、2隔离不变。
 
 本次只写文档和创建分支，未运行新 CI，未改运行时。实际时长未采样。交接准备完成，旧会话停止后由用户开新会话。
+
+## UI session 20261208-1521 — actual Turn 1 OPEN
+
+User started this independent UI session at 15:21 +08:00. Initial HEAD 5f5794813570600eab652db16c335ef8057e3fe3; both UI and Dot branches observed at this commit, Dot execution UNKNOWN (no inference from HEAD). Repository visibility verified public, push authorized. Read mission, common protocol, AGENTS, integration handoff/regressions and R19/W01 receipts; all four reference originals inspected. Approved CSS blob a50d601152c5f906aef2a2725f907eb4f9eb9ac1. Preserve shell geometry, physics and direct gestures. No local MCP, no release, no excluded module. Cloud GitHub connector available; sandbox direct GitHub DNS unavailable. First scope: secondary tools/settings/catalog UI typography and geometry with real browser comparison; no unverified visual signoff. Active duration not sampled.
