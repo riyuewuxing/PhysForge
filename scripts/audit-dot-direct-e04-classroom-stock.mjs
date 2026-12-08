@@ -229,6 +229,8 @@ async function dragWebRodWidth(page, expectedWidth) {
 
 function inputsFrom(read) {
   return {
+    // Preserve the actual stock load discriminator: capacitor and battery use different analytic states and energy terms.
+    load: read.load,
     magneticB: read.magneticB,
     railWidth: read.railWidth,
     mass1: read.mass1,
@@ -705,6 +707,16 @@ async function runCase(browser, site, offline, config) {
     row.finalCapturedAt=new Date().toISOString();
     recordActualSample(row,final,'paused final rendered state');
     assert.ok(final && final.t >= config.targetTime, 'pause must preserve the sampled physical state');
+    const previousSample=samples[samples.length-1];
+    assert.ok(!previousSample || final.t >= previousSample.t - 1e-9,
+      'paused terminal state must not precede the latest actual transient sample');
+    if (!previousSample || final.t > previousSample.t + 1e-9) {
+      // Energy readouts describe final.t; integrate through that same actual rendered endpoint.
+      samples.push(final);
+    } else {
+      // Same simulation timestamp: use the paused readback as the authoritative rendered terminal state.
+      samples[samples.length-1]=final;
+    }
     row.playback={
       requestedTargetTimeSeconds:config.targetTime,
       reachedTargetTimeSeconds:lastSeen?.t??null,
