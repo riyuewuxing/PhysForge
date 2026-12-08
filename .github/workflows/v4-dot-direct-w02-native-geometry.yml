@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 actual slit geometry touch and guards (R254)
+name: PhysForge Dot W02 actual mode roles and presentation (R261)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -78,7 +78,7 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Actual native dual-host slit geometry, layer and initial clock guard
+      - name: Only current W02 mode roles and presentation
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -94,13 +94,13 @@ jobs:
           fs.writeFileSync(path.join(dist,stamp),JSON.stringify(v));
           fs.writeFileSync('artifacts/premerge/w02-overlap-build.json',JSON.stringify(v));
           JS
-          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-w02-native-geometry.mjs
+          PHYSFORGE_PRODUCT_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-w02-mode-roles-presentation.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-w02-native-geometry
+          name: dot-direct-w02-mode-roles-presentation
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-w02-native-geometry/
+            artifacts/dot-direct-w02-mode-roles-presentation/
           if-no-files-found: error
           retention-days: 14
