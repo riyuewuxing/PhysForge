@@ -139,7 +139,7 @@ async function attachTrace(page,host){
     const trace=e=>{
       const c=document.querySelector('[data-testid="'+id+'"]');
       const t=e.target,tid=t?.closest?.('[data-testid]')?.getAttribute('data-testid')||t?.getAttribute?.('data-testid')||null;
-      const mask=document.querySelector('[data-testid="poe-mask-overlay"],[data-testid="sf-poe-mask-overlay"]')||[...document.querySelectorAll('div')].filter(n=>(n.innerText||'').includes('POE 课堂预测遮罩已启用')).sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return y.width*y.height-x.width*x.height;})[0]||null;
+      const mask=document.querySelector('[data-testid="poe-mask-overlay"],[data-testid="sf-poe-mask-overlay"]')||[...document.querySelectorAll('button')].find(b=>(b.textContent||'').trim()==='POE 预测阶段 · 点击揭晓观察')?.parentElement||[...document.querySelectorAll('div')].filter(n=>(n.innerText||'').includes('POE 课堂预测遮罩已启用')).sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return y.width*y.height-x.width*x.height;})[0]||null;
       window.__x02CancelPoeTrace.push({
         type:e.type,isTrusted:e.isTrusted,pointerType:e.pointerType||null,pointerId:e.pointerId??null,
         x:e.clientX??null,y:e.clientY??null,buttons:e.buttons??null,targetTestId:tid,
@@ -196,7 +196,7 @@ function pagePoint(info,p){
 async function hitAt(page,host,p){
   return page.evaluate(({id,x,y})=>{
     const el=document.elementFromPoint(x,y),canvas=document.querySelector('[data-testid="'+id+'"]');
-    const mask=document.querySelector('[data-testid="poe-mask-overlay"],[data-testid="sf-poe-mask-overlay"]')||[...document.querySelectorAll('div')].filter(n=>(n.innerText||'').includes('POE 课堂预测遮罩已启用')).sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return y.width*y.height-x.width*x.height;})[0]||null;
+    const mask=document.querySelector('[data-testid="poe-mask-overlay"],[data-testid="sf-poe-mask-overlay"]')||[...document.querySelectorAll('button')].find(b=>(b.textContent||'').trim()==='POE 预测阶段 · 点击揭晓观察')?.parentElement||[...document.querySelectorAll('div')].filter(n=>(n.innerText||'').includes('POE 课堂预测遮罩已启用')).sort((a,b)=>{const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return y.width*y.height-x.width*x.height;})[0]||null;
     const r=canvas?.getBoundingClientRect(),mr=mask?.getBoundingClientRect();
     const tid=el?.closest?.('[data-testid]')?.getAttribute('data-testid')||el?.getAttribute?.('data-testid')||null;
     return {x,y,tag:el?.tagName||null,testId:tid,targetCanvas:el===canvas,
@@ -435,8 +435,8 @@ async function enableRealPoe(page,host,required){
   must(activeStyle==='rgb(251, 191, 36)'&&activeStyle!==beforeStyle,
     'Actual standalone POE toolbar toggle must visibly enter its masked state',{beforeStyle,activeStyle,buttons});
   return {available:true,activation:{path:'actual standalone toolbar POE 遮罩 button',button:{testId:buttons[0].testId,text:before,borderBefore:beforeStyle,borderAfter:activeStyle}},
-    surface:{kind:'SingleFileApp canvas/state mask; R305 source has no global sf-poe-mask-overlay DOM node',canvasTestId:'sf-canvas'},
-    semantics:'Standalone canvas direct-control/camera handlers are gated by actual poeMasked state; no Web overlay behavior inferred'};
+    surface:{kind:'Standalone actual reveal-button parent overlay',canvasTestId:'sf-canvas'},
+    semantics:'Standalone visible reveal-button parent intercepts events; separately evaluated from Web overlay'};
 }
 async function trustedTap(page,cdp,host,point,label,barrier='overlay'){
   const hit=await hitAt(page,host,point);
@@ -502,7 +502,7 @@ async function poeSourceGate(host){
     for(const fx of [.16,.3,.5,.7,.84])for(const fy of [.25,.5,.75]){
       candidates.push({x:groupBox.x+groupBox.width*fx,y:groupBox.y+groupBox.height*fy});
     }
-    const barrier=host==='web'?'overlay':'canvas-guard';
+    const barrier='overlay';
     const safe=[];
     for(const p of candidates){
       const hit=await hitAt(session.page,host,p);
@@ -544,7 +544,7 @@ async function poeInstrumentCameraGate(host){
       row.buttons=poe.buttons;report.rows.push(row);return row;
     }
     deep(precisionSignature((await canvasInfo(session.page,host)).data),before,'Activating POE preserves exact precision state and camera landmarks');
-    const barrier=host==='web'?'overlay':'canvas-guard';
+    const barrier='overlay';
     const handles=['caliperHandle','microHandle'];
     const handleCandidates=[];
     for(const name of handles){
@@ -566,7 +566,7 @@ async function poeInstrumentCameraGate(host){
     deep(precisionSignature(afterHandle),before,'Trusted contact at the former precision-handle location is a no-op under POE');
     const blankCandidates=[];
     for(const fx of [.05,.1,.9,.95])for(const fy of [.06,.12,.85,.92]){
-      blankCandidates.push({x:fx,y:fy});
+      blankCandidates.push({x:fx*info.width,y:fy*info.height});
     }
     const blank=await selectPoePoint(session.page,host,info,blankCandidates,barrier,true,[handleChoice.point]);
     must(blank,'Find actual masked background target outside reveal UI and precision handles',{host,barrier,surface:poe.surface,canvas:info.rect});
@@ -626,6 +626,7 @@ async function screenshot(page,host,label){
   report.screenshots.push(record);return record;
 }
 async function main(){
+  if(args['offline-poe-only']==='true' && requested!=='offline') throw new Error('offline-poe-only requires offline host');
   for(const host of hosts){
     if(host==='offline'){
       if(fs.existsSync(caliperHtml)){
@@ -635,7 +636,7 @@ async function main(){
         continue;
       }
     }
-    const cancel=await cancellationGate(host);
+    const cancel=args['offline-poe-only']==='true'?{status:'NOT_RUN_REUSED_R310'}:await cancellationGate(host);
     if(host==='web'){
       await poeSourceGate(host);
       await poeInstrumentCameraGate(host);
