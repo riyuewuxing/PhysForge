@@ -1,4 +1,4 @@
-name: PhysForge Dot exact E04 preset input and E05 browser parity R25
+name: PhysForge Dot E04-E05 exact stock resistance and offline bindings R27
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

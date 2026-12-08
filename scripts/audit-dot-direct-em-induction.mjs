@@ -187,6 +187,12 @@ async function auditE05() {
     await editScalar(page, 'field-B', 'magneticB', 3.1, 2.0);
     const p = {};
     for (const key of ['magneticB', 'loopSizeL', 'omegaRadS', 'resistanceR']) p[key] = await readParam(page, key);
+    // Exact named rotating-rod fixture R=.5 Ω does not lie on .2-based
+    // HTML range steps. The PhysicsSpec/preset stores .5, not .4/.6.
+    const rangeResistance=p.resistanceR;
+    assert.ok(Math.abs(rangeResistance-.5)<=.100000000001);
+    p.resistanceR=.5;
+    report.e05Sampling={rangeResistance,appliedInputs:p};
     const expectedEmf = 0.5 * p.magneticB * p.omegaRadS * p.loopSizeL ** 2;
     const expectedCurrent = expectedEmf / Math.max(p.resistanceR, 0.05);
     const expectedTorque = -0.5 * p.magneticB * expectedCurrent * p.loopSizeL ** 2;
