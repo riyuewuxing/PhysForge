@@ -1,4 +1,4 @@
-name: PhysForge Dot M11 exact fundamental camera gestures and bob (R201)
+name: PhysForge Dot M11 exact fundamental camera gestures and bob (R207)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -82,10 +82,10 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Measure exact native pan zoom pinch and physical bob before camera-only reset
+      - name: Run only the remaining exact Web bob and camera-only reset
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node scripts/audit-dot-direct-m11-camera-final.mjs
+          node scripts/audit-dot-direct-m11-camera-final.mjs --web-only-bob-followup
       - uses: actions/upload-artifact@v4
         if: always()
         with:

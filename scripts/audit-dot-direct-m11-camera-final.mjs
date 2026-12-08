@@ -24,7 +24,8 @@ const WIDTH = 1440;
 const HEIGHT = 900;
 const DPR = 2;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.resolve(ROOT, 'artifacts/dot-direct-m11-camera-final');
+const OUT = path.resolve(ROOT, 'artifacts/dot-direct-m11-camera-final',
+  process.argv.includes('--web-only-bob-followup') ? 'web-bob-followup' : '');
 const FILE_HTML = path.join(OUT, 'singlefile', 'm11-large-angle-camera.html');
 const CAMERA_KEYS = ['width', 'height', 'scale', 'offsetX', 'offsetY'];
 const STOCK = Object.freeze({
@@ -256,9 +257,9 @@ async function measuredBackground(page,file,snapshot,label,minimumClearance=96) 
   }
   throw new Error(label+' has no real unobscured M11 canvas point safely away from pivot-to-bob input; candidates='+JSON.stringify(tested.slice(0,8)));
 }
-async function measuredPanPair(page,file,snapshot) {
-  const tested=[], delta={x:58,y:-42};
-  for(const start of candidatePoints(snapshot,110)) {
+async function measuredPanPair(page,file,snapshot,delta={x:58,y:-42},minimumClearance=110) {
+  const tested=[];
+  for(const start of candidatePoints(snapshot,minimumClearance)) {
     const end={x:start.x+delta.x,y:start.y+delta.y};
     if(!inRect(end,snapshot.rect,28)||distanceToSegment(end,screenSegment(snapshot).pivot,screenSegment(snapshot).bob)<110)continue;
     const startHit=await hitCanvas(page,file,start),endHit=await hitCanvas(page,file,end);
@@ -359,6 +360,192 @@ async function openFile(browser,file,row) {
     throw error;
   }
 }
+function m11EditPose(snapshot) {
+  const from=bobWorld(snapshot.rendered);
+  const start=worldToPage(from,snapshot);
+  const targetParams={...STOCK,...EDIT};
+  const targetWorld={x:EDIT.lengthL*Math.sin(EDIT.initialAngleDeg*Math.PI/180),
+    y:-EDIT.lengthL*Math.cos(EDIT.initialAngleDeg*Math.PI/180)};
+  const target=worldToPage(targetWorld,snapshot);
+  return {from,start,targetParams,targetWorld,target};
+}
+function editPoseFits(snapshot,pose,margin=28) {
+  return inRect(pose.start,snapshot.rect,margin)&&inRect(pose.target,snapshot.rect,margin);
+}
+async function executeWebBobFollowup(page,errors,report,row) {
+  const host='web';
+  row.status='HOLD';markPhase(row,'web-bob-followup','started');
+  try {
+    const panel=await closePanels(page,false);
+    assert.equal(panel.visible,false,'web parameter panel truly closed before focused camera baseline');
+    await waitTwoFrames(page);
+    const baseline=await read(page,false);
+    assert.ok(baseline.rendered&&baseline.view&&baseline.rect.width>300&&baseline.rect.height>240,
+      'web real M11 canvas/frame/view available');
+    for(const [key,value] of Object.entries(STOCK)) {
+      if(typeof value==='string')assert.equal(baseline.rendered[key],value,'exact named stock '+key);
+      else close(baseline.rendered[key],value,'exact named stock '+key);
+    }
+    physicalOracle(baseline.rendered,STOCK,'Web focused stock independent physical oracle');
+    row.stockPhysical=baseline.rendered;row.stockCamera=camera(baseline.view);
+    row.viewport={rect:baseline.rect,backing:baseline.backing,dpr:baseline.dpr,touchAction:baseline.style.touchAction};
+    await capture(page,host,'00-stock-baseline',report,row);
+    await installEventWitness(page,false);
+
+    // This delta is intentionally modest: R201 already proved Web pan/pinch/wheel,
+    // but the chained zoom left the real bob outside the usable canvas.
+    markPhase(row,'controlled-background-pan','started');
+    const initialPan=await measuredPanPair(page,false,baseline,{x:36,y:-24},100);
+    await clearEvents(page);await page.mouse.move(initialPan.start.x,initialPan.start.y);await page.mouse.down();
+    await page.mouse.move(initialPan.end.x,initialPan.end.y,{steps:5});await page.mouse.up();
+    await waitCameraChange(page,false,baseline.view,'Web focused non-identity background pan');
+    let beforePan=baseline,afterPan=await read(page,false);
+    const firstFrom=worldToPage(bobWorld(baseline.rendered),baseline);
+    const firstTo=worldToPage(bobWorld(afterPan.rendered),afterPan);
+    const initialResponse={x:(firstTo.x-firstFrom.x)/initialPan.delta.x,
+      y:(firstTo.y-firstFrom.y)/initialPan.delta.y};
+    assert.ok(Number.isFinite(initialResponse.x)&&Math.abs(initialResponse.x)>0.05&&
+      Number.isFinite(initialResponse.y)&&Math.abs(initialResponse.y)>0.05,
+      'initial real pan establishes a finite measured screen response for restorative drags');
+    samePhysical(beforePan.rendered,afterPan.rendered,'Web focused background pan');
+    close(afterPan.view.scale,beforePan.view.scale,'focused pan preserves camera zoom',1e-7);
+    assert.ok(Math.hypot(afterPan.view.offsetX-beforePan.view.offsetX,
+      afterPan.view.offsetY-beforePan.view.offsetY)>1,'measured background pan changes camera offset');
+    let panTrace=await assertPointerPanTrace(page,false,'Web focused background pan');
+    const panRows=[{pair:initialPan,before:camera(beforePan.view),after:camera(afterPan.view),
+      pointerEvents:panTrace,physicsUnchanged:true}];
+    await capture(page,host,'01-controlled-background-pan',report,row);
+    markPhase(row,'controlled-background-pan','complete',
+      {cameraBefore:camera(beforePan.view),cameraAfter:camera(afterPan.view)});
+
+    // If the modest pan still crowds either real pose, move the camera only by
+    // further trusted, measured background drags. No scene/model value is set.
+    let pose=m11EditPose(afterPan);
+    assert.ok(editPoseFits(baseline,m11EditPose(baseline),28),
+      'the actual stock bob and 45-degree target are visible before any camera gesture');
+    const restorative=[];
+    for(let attempt=0;!editPoseFits(afterPan,pose,28)&&attempt<3;attempt++) {
+      const xs=[pose.start.x,pose.target.x],ys=[pose.start.y,pose.target.y];
+      const spanX=Math.max(...xs)-Math.min(...xs),spanY=Math.max(...ys)-Math.min(...ys);
+      assert.ok(spanX<=afterPan.rect.width-56&&spanY<=afterPan.rect.height-56,
+        'real bob and target pose extent can fit within the measured viewport without scaling or clipping');
+      const desired={x:afterPan.rect.x+afterPan.rect.width/2-(Math.min(...xs)+Math.max(...xs))/2,
+        y:afterPan.rect.y+afterPan.rect.height/2-(Math.min(...ys)+Math.max(...ys))/2};
+      const beforePoint=worldToPage(pose.from,beforePan),afterPoint=worldToPage(pose.from,afterPan);
+      const observed={x:afterPoint.x-beforePoint.x,y:afterPoint.y-beforePoint.y};
+      const lastDelta=panRows[panRows.length-1].pair.delta;
+      const ratio={x:Math.abs(lastDelta.x)>1?observed.x/lastDelta.x:initialResponse.x,
+        y:Math.abs(lastDelta.y)>1?observed.y/lastDelta.y:initialResponse.y};
+      assert.ok(Number.isFinite(ratio.x)&&Math.abs(ratio.x)>0.05&&Number.isFinite(ratio.y)&&Math.abs(ratio.y)>0.05,
+        'actual measured pan gives finite nonzero screen response for both axes');
+      let delta={x:desired.x/ratio.x,y:desired.y/ratio.y};
+      const max=Math.max(Math.abs(delta.x),Math.abs(delta.y));
+      if(max>80){const factor=80/max;delta={x:delta.x*factor,y:delta.y*factor};}
+      assert.ok(Math.hypot(delta.x,delta.y)>=8,
+        'remaining visible-locus correction is large enough for a real pointer pan');
+      const pair=await measuredPanPair(page,false,afterPan,delta,100);
+      beforePan=afterPan;
+      await clearEvents(page);await page.mouse.move(pair.start.x,pair.start.y);await page.mouse.down();
+      await page.mouse.move(pair.end.x,pair.end.y,{steps:5});await page.mouse.up();
+      await waitCameraChange(page,false,beforePan.view,'Web measured restorative background pan '+(attempt+1));
+      afterPan=await read(page,false);
+      samePhysical(beforePan.rendered,afterPan.rendered,'Web restorative background pan '+(attempt+1));
+      close(afterPan.view.scale,beforePan.view.scale,'restorative pan preserves camera zoom',1e-7);
+      panTrace=await assertPointerPanTrace(page,false,'Web restorative background pan '+(attempt+1));
+      restorative.push({pair,before:camera(beforePan.view),after:camera(afterPan.view),desiredScreenShift:desired,
+        measuredScreenShift:observed,pointerEvents:panTrace,physicsUnchanged:true});
+      panRows.push(restorative[restorative.length-1]);
+      await capture(page,host,'01-restorative-pan-'+(attempt+1),report,row);
+      pose=m11EditPose(afterPan);
+    }
+    assert.ok(editPoseFits(afterPan,pose,28),
+      'real stock bob and requested 45-degree target both remain visible after measured camera-only panning; '+JSON.stringify(pose));
+    assert.ok(cameraChanged(baseline.view,afterPan.view),
+      'camera remains genuinely non-identity before physical bob edit');
+    row.pan={initial:panRows[0],restorative,cameraAfter:camera(afterPan.view),pose};
+    markPhase(row,'visible-locus','complete',{pose,camera:camera(afterPan.view),restorativePanCount:restorative.length});
+
+    // Only after a measured camera transform, edit the actual painted bob.
+    const beforeDrag=await read(page,false),dragPose=m11EditPose(beforeDrag);
+    assert.ok(editPoseFits(beforeDrag,dragPose,28),'pre-drag actual bob and target remain inside measured canvas');
+    assert.equal((await hitCanvas(page,false,dragPose.start)).isCanvas,true,
+      'actual rendered pendulum bob start hits Web canvas');
+    const painted=await page.getByTestId(WEB_CANVAS).evaluate((canvas,point)=>{
+      const r=canvas.getBoundingClientRect(),ctx=canvas.getContext('2d',{willReadFrequently:true})||canvas.getContext('2d');
+      const sx=canvas.width/Math.max(1,r.width),sy=canvas.height/Math.max(1,r.height);
+      const bx=(point.x-r.left)*sx,by=(point.y-r.top)*sy,rad=18;
+      const x0=Math.max(0,Math.floor(bx-rad*sx)),x1=Math.min(canvas.width-1,Math.ceil(bx+rad*sx));
+      const y0=Math.max(0,Math.floor(by-rad*sy)),y1=Math.min(canvas.height-1,Math.ceil(by+rad*sy));
+      if(!ctx||x1<x0||y1<y0)return {readable:false};
+      const image=ctx.getImageData(x0,y0,x1-x0+1,y1-y0+1);let count=0,sumX=0,sumY=0;
+      for(let y=0;y<image.height;y++)for(let x=0;x<image.width;x++){
+        const k=(y*image.width+x)*4,r=image.data[k],g=image.data[k+1],b=image.data[k+2],a=image.data[k+3];
+        if(a>80&&b>100&&b-r>24&&g-r>14){count++;sumX+=x0+x;sumY+=y0+y;}
+      }
+      return {readable:true,bluePixels:count,centroidCss:count?{x:r.left+sumX/count/sx,y:r.top+sumY/count/sy}:null,
+        target:point,rect:{x:r.x,y:r.y,width:r.width,height:r.height}};
+    },dragPose.start);
+    assert.ok(painted.readable&&painted.bluePixels>=20&&painted.centroidCss&&
+      Math.hypot(painted.centroidCss.x-dragPose.start.x,painted.centroidCss.y-dragPose.start.y)<=4,
+      'actual visible blue bob pixels agree with the real drag start within 4 CSS px: '+JSON.stringify(painted));
+    await clearEvents(page);await page.mouse.move(dragPose.start.x,dragPose.start.y);await page.mouse.down();
+    await page.mouse.move(dragPose.target.x,dragPose.target.y,{steps:9});
+    await waitFrameParams(page,false,dragPose.targetParams);
+    const duringDrag=await read(page,false);
+    sameCamera(beforeDrag.view,duringDrag.view,'real bob drag under transformed camera');
+    await page.mouse.up();await waitTwoFrames(page);await waitFrameParams(page,false,dragPose.targetParams);
+    const editEvents=await assertPointerPanTrace(page,false,'real Web bob edit after camera pan');
+    const afterDrag=await read(page,false);
+    sameCamera(beforeDrag.view,afterDrag.view,'Web camera remains stable across bob edit/release');
+    const editOracle=physicalOracle(afterDrag.rendered,dragPose.targetParams,'Web post-camera physical edit oracle');
+    assert.notDeepEqual(
+      Object.fromEntries(['lengthL','initialAngleDeg','mechanicalEnergy'].map(key=>[key,beforeDrag.rendered[key]])),
+      Object.fromEntries(['lengthL','initialAngleDeg','mechanicalEnergy'].map(key=>[key,afterDrag.rendered[key]])),
+      'real Web bob drag changes the intended parameter/state, not camera only');
+    row.postCameraBob={pose:dragPose,paintedBob:painted,pointerEvents:editEvents,
+      cameraBefore:camera(beforeDrag.view),cameraDuring:camera(duringDrag.view),cameraAfter:camera(afterDrag.view),
+      parametersAfter:{lengthL:afterDrag.rendered.lengthL,initialAngleDeg:afterDrag.rendered.initialAngleDeg},
+      physicalOracle:editOracle};
+    await capture(page,host,'02-post-pan-actual-bob-edit',report,row);
+    markPhase(row,'post-camera-bob-edit','complete',{parameters:row.postCameraBob.parametersAfter,oracle:editOracle});
+
+    // Separate camera-only double-click reset, with exact edited physics retained.
+    const resetTarget=await measuredBackground(page,false,afterDrag,'Web camera-reset background',100);
+    const cameraBeforeReset=camera(afterDrag.view),physicalBeforeReset=afterDrag.rendered;
+    await clearEvents(page);await page.mouse.dblclick(resetTarget.x,resetTarget.y,{delay:90});
+    await waitCameraChange(page,false,afterDrag.view,'Web camera-only reset');
+    await waitTwoFrames(page);
+    const afterReset=await read(page,false),resetEvents=await getEvents(page);
+    samePhysical(physicalBeforeReset,afterReset.rendered,'Web camera reset keeps edited physical state');
+    close(afterReset.rendered.t,0,'camera reset does not advance physics clock',1e-12);
+    close(afterReset.rendered.lengthL,EDIT.lengthL,'camera reset does not reset edited length');
+    close(afterReset.rendered.initialAngleDeg,EDIT.initialAngleDeg,'camera reset does not reset edited angle');
+    physicalOracle(afterReset.rendered,dragPose.targetParams,'Web camera-reset final physical state');
+    assert.ok(cameraChanged(cameraBeforeReset,afterReset.view),
+      'trusted Web double-click actually changes transformed camera');
+    const resetEventsOnCanvas=resetEvents.find(event=>event.type==='dblclick'&&event.trusted&&
+      event.targetTestId===WEB_CANVAS);
+    assert.ok(resetEventsOnCanvas,'trusted double-click is the actual Web canvas camera-reset input');
+    row.cameraOnlyReset={target:resetTarget,event:resetEventsOnCanvas,before:cameraBeforeReset,
+      after:camera(afterReset.view),modelResetRejected:true,physicsPreserved:true};
+    await capture(page,host,'03-camera-only-reset',report,row);
+    await assertNoErrors(errors,host);
+    row.status='PASS_SCOPED_M11_WEB_CAMERA_BOB_FOLLOWUP';
+    markPhase(row,'web-bob-followup','complete',{cameraBefore:row.stockCamera,
+      cameraAfterPan:camera(afterPan.view),cameraAfterReset:camera(afterReset.view),physicsAfterReset:afterReset.rendered});
+  } catch(error) {
+    row.status='HOLD';row.error=String(error?.stack||error);
+    markPhase(row,'web-bob-followup','failed',{error:String(error?.message||error)});
+    row.failureSnapshot=await read(page,false).catch(()=>null);
+    row.failureEvents=await getEvents(page).catch(()=>[]);
+    try{await capture(page,host,'HOLD',report,row);}catch{}
+  } finally {
+    row.browserErrors=errors;
+    markPhase(row,'web-bob-followup','finished',{status:row.status,browserErrorCount:errors.length});
+    report.hosts.push(row);
+  }
+}
+
 async function executeCameraCase(page,file,host,errors,report,row) {
   row.status='HOLD';markPhase(row,'case','started');
   const panel=await closePanels(page,file);assert.equal(panel.visible,false,host+' parameter panel truly closed before camera baseline');
@@ -577,7 +764,8 @@ async function executeCameraCase(page,file,host,errors,report,row) {
 }
 async function main() {
   fs.mkdirSync(OUT,{recursive:true});
-  const report={task:'M11 one-stock camera parity only; no full-model acceptance claim',
+  const webOnlyFollowup=process.argv.includes('--web-only-bob-followup');
+  const report={task:webOnlyFollowup?'M11 Web-only bob-edit camera follow-up; reuse R201 Web pinch/wheel plus standalone PASS; no full-model acceptance claim':'M11 one-stock camera parity only; no full-model acceptance claim',
     productBase:PRODUCT_BASE,sourceRevision:sourceRevision(),standaloneRoutePrerequisite:CAMERA_ROUTE_FIX,
     model:MODEL,preset:PRESET,mode:MODE,
     reusedEvidence:[
@@ -593,53 +781,88 @@ async function main() {
     ],
     requestedViewport:{width:WIDTH,height:HEIGHT,deviceScaleFactor:DPR,hasTouch:true,isMobile:false},
     webOrigin:null,standalone:null,hosts:[],screenshots:[],startedAt:new Date().toISOString()};
+  if(webOnlyFollowup){
+    report.reusedEvidence=[
+      {run:48069642434,artifact:16171542840,host:'file',scope:'R201 full file camera route PASS; actual 45-degree bob edit and camera-only reset preserve edited state; not rerun.'},
+      {run:48069642434,artifact:16171542840,host:'web',scope:'R201 trusted pan, pinch and wheel plus physical invariance passed; the subsequent bob edit HOLD was only due to actual start/target outside viewport. Reuse only passed camera gestures; no claim of continuity across runs.'}
+    ];
+    report.notRun=[
+      'File host is deliberately not rerun; its complete scoped PASS is reused from R201.',
+      'Web pinch and wheel are deliberately not rerun; R201 evidence is reused. This follow-up independently performs a modest trusted pan, real bob edit, and separate camera-only reset.',
+      'No Web animation/playback, scalar/layer/POE, alternate-stock matrix, or full A-G/model signoff.',
+      'No physical user touchscreen, projector, device, OS fullscreen, or hardware acceptance; only browser/CDP proof.',
+      'No other model or excluded S03/unsafe content is loaded or exercised.'
+    ];
+  }
   let browser,serverInfo,exportPath;
   try {
     browser=await launchBrowser();
     serverInfo=await startDistServer();
     report.webOrigin=serverInfo.origin;
-    const webRow={host:'web',status:'RUNNING',screenshots:[],phases:[]};
-    let web;
-    try {
-      markPhase(webRow,'host-open','started');
-      web=await openWeb(browser,serverInfo.origin,webRow);
-      markPhase(webRow,'host-open','complete',webRow.appOpen);
-      await executeCameraCase(web.page,false,'web',web.errors,report,webRow);
-      if(!report.hosts.includes(webRow))report.hosts.push(webRow);
-    } catch(error) {
-      web=web||error?.auditHost;
-      webRow.status='HOLD';webRow.error=String(error?.stack||error);
-      markPhase(webRow,'host-open','failed',{error:String(error?.message||error)});
-      if(web?.page) {
-        webRow.failureSnapshot=await read(web.page,false).catch(()=>null);
-        webRow.browserErrors=web.errors;
-        try{await capture(web.page,'web','HOST-OPEN-HOLD',report,webRow);}catch{}
-      }
-      if(!report.hosts.includes(webRow))report.hosts.push(webRow);
-    } finally { if(web?.context)await web.context.close(); }
+    if(webOnlyFollowup){
+      const webRow={host:'web',status:'RUNNING',screenshots:[],phases:[]};
+      let web;
+      try {
+        markPhase(webRow,'host-open','started');
+        web=await openWeb(browser,serverInfo.origin,webRow);
+        markPhase(webRow,'host-open','complete',webRow.appOpen);
+        await executeWebBobFollowup(web.page,web.errors,report,webRow);
+        if(!report.hosts.includes(webRow))report.hosts.push(webRow);
+      } catch(error) {
+        web=web||error?.auditHost;
+        webRow.status='HOLD';webRow.error=String(error?.stack||error);
+        markPhase(webRow,'host-open','failed',{error:String(error?.message||error)});
+        if(web?.page){
+          webRow.failureSnapshot=await read(web.page,false).catch(()=>null);
+          webRow.browserErrors=web.errors;
+          try{await capture(web.page,'web','HOST-OPEN-HOLD',report,webRow);}catch{}
+        }
+        if(!report.hosts.includes(webRow))report.hosts.push(webRow);
+      } finally { if(web?.context)await web.context.close(); }
+    } else {
+      const webRow={host:'web',status:'RUNNING',screenshots:[],phases:[]};
+      let web;
+      try {
+        markPhase(webRow,'host-open','started');
+        web=await openWeb(browser,serverInfo.origin,webRow);
+        markPhase(webRow,'host-open','complete',webRow.appOpen);
+        await executeCameraCase(web.page,false,'web',web.errors,report,webRow);
+        if(!report.hosts.includes(webRow))report.hosts.push(webRow);
+      } catch(error) {
+        web=web||error?.auditHost;
+        webRow.status='HOLD';webRow.error=String(error?.stack||error);
+        markPhase(webRow,'host-open','failed',{error:String(error?.message||error)});
+        if(web?.page) {
+          webRow.failureSnapshot=await read(web.page,false).catch(()=>null);
+          webRow.browserErrors=web.errors;
+          try{await capture(web.page,'web','HOST-OPEN-HOLD',report,webRow);}catch{}
+        }
+        if(!report.hosts.includes(webRow))report.hosts.push(webRow);
+      } finally { if(web?.context)await web.context.close(); }
 
-    const fileRow={host:'file',status:'RUNNING',screenshots:[],phases:[]};
-    let offline;
-    try {
-      markPhase(fileRow,'standalone-export','started');
-      exportPath=exportStandalone(report);
-      markPhase(fileRow,'standalone-export','complete',{sha256:report.standalone.sha256,bytes:report.standalone.bytes});
-      markPhase(fileRow,'host-open','started');
-      offline=await openFile(browser,exportPath,fileRow);
-      markPhase(fileRow,'host-open','complete',fileRow.appOpen);
-      await executeCameraCase(offline.page,true,'file',offline.errors,report,fileRow);
-      if(!report.hosts.includes(fileRow))report.hosts.push(fileRow);
-    } catch(error) {
-      offline=offline||error?.auditHost;
-      fileRow.status='HOLD';fileRow.error=String(error?.stack||error);
-      markPhase(fileRow,'host-or-export','failed',{error:String(error?.message||error)});
-      if(offline?.page) {
-        fileRow.failureSnapshot=await read(offline.page,true).catch(()=>null);
-        fileRow.browserErrors=offline.errors;
-        try{await capture(offline.page,'file','HOST-OPEN-HOLD',report,fileRow);}catch{}
-      }
-      if(!report.hosts.includes(fileRow))report.hosts.push(fileRow);
-    } finally { if(offline?.context)await offline.context.close(); }
+      const fileRow={host:'file',status:'RUNNING',screenshots:[],phases:[]};
+      let offline;
+      try {
+        markPhase(fileRow,'standalone-export','started');
+        exportPath=exportStandalone(report);
+        markPhase(fileRow,'standalone-export','complete',{sha256:report.standalone.sha256,bytes:report.standalone.bytes});
+        markPhase(fileRow,'host-open','started');
+        offline=await openFile(browser,exportPath,fileRow);
+        markPhase(fileRow,'host-open','complete',fileRow.appOpen);
+        await executeCameraCase(offline.page,true,'file',offline.errors,report,fileRow);
+        if(!report.hosts.includes(fileRow))report.hosts.push(fileRow);
+      } catch(error) {
+        offline=offline||error?.auditHost;
+        fileRow.status='HOLD';fileRow.error=String(error?.stack||error);
+        markPhase(fileRow,'host-or-export','failed',{error:String(error?.message||error)});
+        if(offline?.page) {
+          fileRow.failureSnapshot=await read(offline.page,true).catch(()=>null);
+          fileRow.browserErrors=offline.errors;
+          try{await capture(offline.page,'file','HOST-OPEN-HOLD',report,fileRow);}catch{}
+        }
+        if(!report.hosts.includes(fileRow))report.hosts.push(fileRow);
+      } finally { if(offline?.context)await offline.context.close(); }
+    }
   } finally {
     if(browser)await browser.close();
     if(serverInfo)await new Promise((resolve,reject)=>serverInfo.server.close(error=>error?reject(error):resolve()));
@@ -647,9 +870,12 @@ async function main() {
     fs.writeFileSync(path.join(OUT,'summary.json'),JSON.stringify(report,null,2));
   }
   console.log(JSON.stringify(report,null,2));
-  const holds=report.hosts.filter(row=>row.status!=='PASS_SCOPED_M11_CAMERA_PARITY');
-  assert.equal(holds.length,0,'M11 camera parity has '+holds.length+' HOLD host(s)');
-  console.log('DOT_DIRECT_M11_CAMERA_PARITY: PASS (2/2 hosts)');
+  const passStatus=webOnlyFollowup?'PASS_SCOPED_M11_WEB_CAMERA_BOB_FOLLOWUP':'PASS_SCOPED_M11_CAMERA_PARITY';
+  const holds=report.hosts.filter(row=>row.status!==passStatus);
+  const expectedHosts=webOnlyFollowup?1:2;
+  assert.equal(report.hosts.length,expectedHosts,'M11 scoped audit host count');
+  assert.equal(holds.length,0,'M11 camera audit has '+holds.length+' HOLD host(s)');
+  console.log(webOnlyFollowup?'DOT_DIRECT_M11_WEB_CAMERA_BOB_FOLLOWUP: PASS (1/1 Web host; R201 file/pinch/wheel reused)':'DOT_DIRECT_M11_CAMERA_PARITY: PASS (2/2 hosts)');
 }
 async function assertNoErrors(errors,host) {
   assert.deepEqual(errors,[],host+' page errors, console errors or forbidden network requests');

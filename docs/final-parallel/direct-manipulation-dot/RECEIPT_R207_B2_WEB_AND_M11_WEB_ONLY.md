@@ -1,0 +1,7 @@
+# R207: two B2 Web component edits verified and M11 Web-only final delta
+
+[R205 public B2 run 48070332526](https://github.com/riyuewuxing/PhysForge/actions/runs/48070332526), actual source `29108f39208e9fb2bd31bf6dd1be97695e2b0b2a`, artifact `16172925120`, ZIP SHA-256 `e4f2823579c896a02fbb996fc23bd8b0a8bce2b96727334c2e94cd380ac0621c`. All 15 PNG original hashes matched, no Web errors or outside requests. Exact actual `更多参数与图层` enabled native parameter readback without inventing a replacement control.
+- RC Web: real object-local R1 9→11 Ω and C 0.05→0.08 F; τ=0.96 s; at t=.133333 s independent voltage 1.29675274 V, current .72527060 A, charge .10374022 C matched the rendered browser curve.
+- Bridge Web: actual C 0.10→0.20 F, signed V −1.61797753 V and charge −.32359551 C, actual branch currents and energy match independent KCL/KVL. Earlier file roles are linked in R198/R176 and not rerun.
+- Web nonlinear caption exists but is hidden when the audit reaches it. Only that remaining scope is HELD. Root B2 count stays 9 representative both, whole model stays OPEN. No formal admission changes.
+- R207 schedules only Web actual M11 nonidentity pan → visible physically meaningful bob edit → separate camera-only reset. Previously proven Web native pinch/wheel and complete file-origin scope remain [R204 receipt](RECEIPT_R204_M11_OFFLINE_AND_T01_ENGINE.md), do not replay. R207 is not a new acceptance claim until the actual receipt is reviewed.
