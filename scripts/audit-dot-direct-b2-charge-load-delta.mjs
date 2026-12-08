@@ -333,8 +333,9 @@ async function discoverSwitch(page, marker = /二极管|diode/i) {
     });
     if (new RegExp(marker.source, marker.flags).test(meta.labels + ' ' + meta.wrappedLabel + ' ' + meta.parentText)) matches.push({ input, meta, index: i });
   }
-  assert.equal(matches.length, 1, 'one visible inspector checkbox is semantically labelled for the diode/lamp model switch');
+  assert.equal(matches.length, 1, 'one visible inspector checkbox is semantically labelled for the requested native switch');
   const found = matches[0];
+  assert.equal(found.meta.type, 'checkbox', 'switch is an actual native checkbox');
   const inputVisible = await found.input.isVisible();
   const byId = found.meta.id ? page.locator('label[for="' + found.meta.id.replace(/"/g, '\\"') + '"]') : page.locator('label').filter({ hasText: marker }).first();
   const semanticLabel = page.locator('label').filter({ hasText: marker }).first();
@@ -343,7 +344,7 @@ async function discoverSwitch(page, marker = /二极管|diode/i) {
   assert.ok(inputVisible || labelVisible, 'actual user-facing switch control or its associated label is visible');
   const bounds = inputVisible ? await found.input.boundingBox() : await label.boundingBox();
   assert.ok(bounds && bounds.width > 0 && bounds.height > 0, 'visible toggle hit target has real screen bounds');
-  return { locator: found.input, label, labelVisible, inputVisible,
+  return { locator: found.input, label, labelVisible, inputVisible, nativeType: found.meta.type,
     current: Boolean(found.meta.checked), description: (found.meta.labels + ' ' + found.meta.wrappedLabel + ' ' + found.meta.parentText).trim(), bounds };
 }
 async function setSwitch(page, desired, record) {
@@ -357,7 +358,7 @@ async function setSwitch(page, desired, record) {
     }
   }
   assert.equal(await record.locator.isChecked(), desired, 'actual inspector checkbox now equals requested diode/lamp mode');
-  return { label: record.description, bounds: record.bounds, checked: desired,
+  return { label: record.description, bounds: record.bounds, nativeType: record.nativeType, checked: desired,
     interaction: record.inputVisible ? 'Playwright check/uncheck of native visible checkbox' : 'click associated rendered label for native checkbox' };
 }
 async function run(spec) {
@@ -414,7 +415,7 @@ async function run(spec) {
       row.phase = 'verify-actual-rc-charge-switch';
       const chargeSwitch = await discoverSwitch(page, /充电初态/i);
       assert.equal(chargeSwitch.current, true, 'RC charging stock actually selects closed/charging initial mode');
-      row.stockChargeSwitch = { label: chargeSwitch.description, bounds: chargeSwitch.bounds, checked: chargeSwitch.current };
+      row.stockChargeSwitch = { label: chargeSwitch.description, bounds: chargeSwitch.bounds, nativeType: chargeSwitch.nativeType, checked: chargeSwitch.current };
     }
     await screenshot(page, row, 'stock');
     for (const item of spec.edits) {
@@ -440,7 +441,7 @@ async function run(spec) {
       row.phase = 'discover-actual-inspector-switch';
       const toggle = await discoverSwitch(page, /二极管|diode/i);
       assert.equal(toggle.current, false, 'nonlinear lamp stock selector begins in lamp state');
-      row.switchBefore = { label: toggle.description, bounds: toggle.bounds, checked: toggle.current };
+      row.switchBefore = { label: toggle.description, bounds: toggle.bounds, nativeType: toggle.nativeType, checked: toggle.current };
       row.switchTransitions = [];
       for (const mode of ['diode', 'lamp']) {
         const desired = mode === 'diode';
