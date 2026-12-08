@@ -362,7 +362,7 @@ export function transformerDirectScalarGroups(
   const switchTop = portrait ? 3.25 : -0.22;
   const switchGap = portrait ? 0.20 : 0.20;
   const secondary3SwitchTip = { x: switchB, y: switchTop + (p.branch3Closed ? 0 : switchGap) };
-  const secondary3Load = portrait ? { x: -1.18, y: 2.755 } : { x: 2.75, y: 2.755 };
+  const secondary3Load = portrait ? { x: -1.18, y: 2.755 } : { x: 2.75, y: -0.63 };
   return [
     group('e08-primary-source', '交流电源', ['sourceU0'], source),
     group('e08-primary-resistor', '原边串联电阻', ['primaryR0'], primaryResistor),
