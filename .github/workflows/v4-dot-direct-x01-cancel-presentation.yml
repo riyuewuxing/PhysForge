@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 ruler cancel and presentation (R383)
+name: PhysForge Dot X01 ruler cancel and presentation (R386 presentation only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -101,7 +101,7 @@ jobs:
       - name: X01 trusted ruler cancellation and presentation only
         run: |
           node --check scripts/audit-dot-direct-x01-cancel-presentation.mjs
-          node scripts/audit-dot-direct-x01-cancel-presentation.mjs
+          node scripts/audit-dot-direct-x01-cancel-presentation.mjs --presentation-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

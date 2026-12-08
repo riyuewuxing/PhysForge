@@ -126,7 +126,7 @@ async function runHost(host,origin){
         const el=e.target;
         if(!(el instanceof HTMLInputElement)||el.type!=='checkbox')return;
         const label=el.closest('label')?.textContent?.trim()??'';
-        if(el.dataset.testid==='sf-layer-main'||label==='真实轨迹 / 能级与光谱')
+        if(el.dataset.pfN02AuditLayer==='true')
           window.__pfN02LayerEvents.push({trusted:e.isTrusted,checked:el.checked,id:el.dataset.testid??null,label});
       },true);
     });
@@ -141,7 +141,7 @@ async function runHost(host,origin){
       await shell.waitFor({state:'visible',timeout:12000});
       assert.equal(await shell.getAttribute('data-model-id'),MODEL,'standalone model identity');
     }
-    const select=page.getByTestId('preset-select');
+    const select=page.getByTestId(host==='web'?'preset-select':'sf-f04-presets');
     await select.waitFor({state:'visible',timeout:12000});
     await select.selectOption(PRESET);
     await page.getByTestId(canvasId(host)).waitFor({state:'visible',timeout:12000});
@@ -171,6 +171,7 @@ async function runHost(host,origin){
     const beforeHit=await isGroupHit(page,buttonCenter);
     chk('actual visible group center resolves to its exact native button',beforeHit.exact,beforeHit);
     const layer=await getLayerCheckbox(page,host);
+    await layer.evaluate(el=>{el.dataset.pfN02AuditLayer='true';});
     await layer.scrollIntoViewIfNeeded();
     const layerRect=await layer.boundingBox();
     chk('real main-layer checkbox is visible, checked, and independently targetable',
@@ -182,13 +183,8 @@ async function runHost(host,origin){
     const beforeImage=await capture(page,host,'before',row);
 
     await layer.uncheck();
-    await page.waitForFunction(({id,groupId})=>{
-      const c=document.querySelector('[data-testid="'+id+'"]');
-      const el=document.querySelector('[data-testid="sf-layer-main"]')||
-        [...document.querySelectorAll('[data-testid="right-control-panel"] label')].find(l=>l.textContent?.trim()==='真实轨迹 / 能级与光谱')?.querySelector('input[type="checkbox"]');
-      const g=document.querySelector('[data-testid="'+groupId+'"]');
-      return !!c&&!!el&&el.checked===false&&!!g&&g.hidden===true;
-    },{id:canvasId(host),groupId:GROUP_TESTID},{timeout:10000});
+    assert.equal(await layer.isChecked(),false,'real native checkbox changed');
+    await group.waitFor({state:'hidden',timeout:10000});
     await page.waitForTimeout(120);
     const hidden=await readState(page,host);row.hidden=hidden;
     const hiddenHit=await isGroupHit(page,buttonCenter);
@@ -205,13 +201,8 @@ async function runHost(host,origin){
       hiddenImage.rawSha!==beforeImage.rawSha,{before:beforeImage.rawSha,hidden:hiddenImage.rawSha});
 
     await layer.check();
-    await page.waitForFunction(({id,groupId})=>{
-      const c=document.querySelector('[data-testid="'+id+'"]');
-      const el=document.querySelector('[data-testid="sf-layer-main"]')||
-        [...document.querySelectorAll('[data-testid="right-control-panel"] label')].find(l=>l.textContent?.trim()==='真实轨迹 / 能级与光谱')?.querySelector('input[type="checkbox"]');
-      const g=document.querySelector('[data-testid="'+groupId+'"]');
-      return !!c&&!!el&&el.checked===true&&!!g&&g.hidden===false&&g.getClientRects().length>0;
-    },{id:canvasId(host),groupId:GROUP_TESTID},{timeout:10000});
+    assert.equal(await layer.isChecked(),true,'real native checkbox restored');
+    await group.waitFor({state:'visible',timeout:10000});
     await page.waitForTimeout(120);
     const restored=await readState(page,host);row.restored=restored;
     const restoredRect=await group.boundingBox();row.groupRectRestored=restoredRect;
