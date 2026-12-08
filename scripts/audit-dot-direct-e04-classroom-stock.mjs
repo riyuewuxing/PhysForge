@@ -112,6 +112,7 @@ function recordFailure(row, error, phase) {
     wallClockTimestamps: (row.actualSamples || []).map(s => ({ capturedAt:s.capturedAt, wallClockUnixMs:s.wallClockUnixMs })),
     actualSampleCount: (row.actualSamples || []).length,
     actualFinalRendered: row.finalRendered || row.lastActualSample || null,
+    nativeFrameSampling: row.nativeFrameSampling || null,
     independentIntegrals: row.physicsDiagnostic?.integrals || null,
     energyClosure: row.physicsDiagnostic?.energyClosure || null
   };
@@ -190,6 +191,27 @@ async function stopNativeFrameSampling(page) {
       samples: trace.samples
     };
   }, FRAME_TRACE_KEY);
+}
+
+function summarizeNativeFrameSampling(frameTrace, offline) {
+  const frameGaps = frameTrace.samples.slice(1).map((sample, i) =>
+    sample.simulationTimeSeconds - frameTrace.samples[i].simulationTimeSeconds);
+  const frameWallGaps = frameTrace.samples.slice(1).map((sample, i) =>
+    sample.wallClockUnixMs - frameTrace.samples[i].wallClockUnixMs);
+  return {
+    method: 'requestAnimationFrame snapshot of existing rendered canvas data; distinct actual simulation timestamps only',
+    canvasTestId: CANVAS(offline),
+    startedAt: frameTrace.startedAt,
+    startedWallClockUnixMs: frameTrace.startedWallClockUnixMs,
+    stoppedAt: frameTrace.stoppedAt,
+    stoppedWallClockUnixMs: frameTrace.stoppedWallClockUnixMs,
+    frameCallbackCount: frameTrace.frameCallbackCount,
+    distinctActualStateCount: frameTrace.samples.length,
+    maxDistinctStateGapSeconds: frameGaps.length ? Math.max(...frameGaps) : null,
+    maxWallClockSampleGapMs: frameWallGaps.length ? Math.max(...frameWallGaps) : null,
+    parseErrors: frameTrace.parseErrors,
+    samples: frameTrace.samples
+  };
 }
 
 function mapNativeFrameSamples(frameTrace, initialTime, finalTime) {
@@ -691,6 +713,7 @@ async function runCase(browser, site, offline, config) {
   };
   report.rows.push(row);
   let ctx = null;
+  let activePage = null;
   const checkpoint=(name, details={})=>{
     const now=new Date();
     row.currentPhase=name;
@@ -711,6 +734,7 @@ async function runCase(browser, site, offline, config) {
     const opened = await openCase(browser, site, offline, config.preset, fixture);
     ctx=opened.ctx;
     const {page,pageErrors,network}=opened;
+    activePage = page;
     phase='stock-state';
     const start = await readState(page, offline);
     row.stockRendered=start;
@@ -797,6 +821,7 @@ async function runCase(browser, site, offline, config) {
     const pollSamples = [afterEdits];
     phase='transient-sampling';
     checkpoint(phase,{targetTimeSeconds:config.targetTime,initialSample:row.lastActualSample});
+    row.nativeFrameSamplerStartAttempted = true;
     row.nativeFrameSamplerArmed = await startNativeFrameSampling(page, offline);
     await page.getByTestId(PLAY(offline)).click();
     const deadline = Date.now() + 24000;
@@ -824,24 +849,7 @@ async function runCase(browser, site, offline, config) {
     recordActualSample(row,final,'paused final rendered state');
     assert.ok(final && final.t >= config.targetTime, 'pause must preserve the sampled physical state');
     const frameTrace = await stopNativeFrameSampling(page);
-    const frameGaps = frameTrace.samples.slice(1).map((sample, i) =>
-      sample.simulationTimeSeconds - frameTrace.samples[i].simulationTimeSeconds);
-    const frameWallGaps = frameTrace.samples.slice(1).map((sample, i) =>
-      sample.wallClockUnixMs - frameTrace.samples[i].wallClockUnixMs);
-    row.nativeFrameSampling = {
-      method: 'requestAnimationFrame snapshot of existing rendered canvas data; distinct actual simulation timestamps only',
-      canvasTestId: CANVAS(offline),
-      startedAt: frameTrace.startedAt,
-      startedWallClockUnixMs: frameTrace.startedWallClockUnixMs,
-      stoppedAt: frameTrace.stoppedAt,
-      stoppedWallClockUnixMs: frameTrace.stoppedWallClockUnixMs,
-      frameCallbackCount: frameTrace.frameCallbackCount,
-      distinctActualStateCount: frameTrace.samples.length,
-      maxDistinctStateGapSeconds: frameGaps.length ? Math.max(...frameGaps) : null,
-      maxWallClockSampleGapMs: frameWallGaps.length ? Math.max(...frameWallGaps) : null,
-      parseErrors: frameTrace.parseErrors,
-      samples: frameTrace.samples
-    };
+    row.nativeFrameSampling = summarizeNativeFrameSampling(frameTrace, offline);
     const samples = [afterEdits, ...mapNativeFrameSamples(frameTrace, afterEdits.t, final.t)];
     const previousSample=samples[samples.length-1];
     assert.ok(!previousSample || final.t >= previousSample.t - 1e-9,
@@ -880,6 +888,14 @@ async function runCase(browser, site, offline, config) {
     row.completedAt=new Date().toISOString();
     checkpoint('case-complete',{status:row.status});
   } catch (error) {
+    if (activePage && row.nativeFrameSamplerStartAttempted && !row.nativeFrameSampling) {
+      try {
+        row.nativeFrameSampling = summarizeNativeFrameSampling(
+          await stopNativeFrameSampling(activePage), offline);
+      } catch (captureError) {
+        row.nativeFrameSamplingCaptureError = String(captureError?.stack || captureError);
+      }
+    }
     recordFailure(row,error,phase);
     throw error;
   } finally {
