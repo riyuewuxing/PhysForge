@@ -1,4 +1,4 @@
-name: PhysForge Dot X01 wide presentation native ruler (R390)
+name: PhysForge Dot X01 wide presentation native ruler (R396 compact only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -98,10 +98,10 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Only native ruler presentation at 1920 and 3840 CSS px
+      - name: Only the previously unverified 1280 and 1024 CSS presentation widths
         run: |
           node --check scripts/audit-dot-direct-x01-wide-presentation.mjs
-          node scripts/audit-dot-direct-x01-wide-presentation.mjs
+          node scripts/audit-dot-direct-x01-wide-presentation.mjs --compact-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

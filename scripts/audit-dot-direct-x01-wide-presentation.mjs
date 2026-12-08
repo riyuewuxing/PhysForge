@@ -4,13 +4,14 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {launchBrowser,startDistServer,selectPreset} from './visual-audit.mjs';
 
+const small=process.argv.includes('--compact-only');
 const MODEL='exp-mechanics-error-lab',PRESET='af-under-compensated-f-intercept',OUT='artifacts/dot-direct-x01-wide-presentation';
 const source=process.env.GITHUB_SHA;assert.match(source||'',/^[a-f0-9]{40}$/);
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const report={schema:'physforge.dot-direct.x01-wide-presentation.v1',source,scope:'Two emulated Web presentation viewports (1920 and 3840 CSS px). Exact authored X01 only. No genuine display hardware, no stock physics/cancel/camera replay.',rows:[],status:'HOLD'};
+const report={schema:'physforge.dot-direct.x01-wide-presentation.v1',source,scope:'Two explicit emulated Web browser dimensions, chosen by the run. Exact authored X01 only. No genuine display hardware, no stock physics/cancel/camera replay.',rows:[],status:'HOLD'};
 await fs.mkdir(OUT,{recursive:true});
 const {origin,server}=await startDistServer(),browser=await launchBrowser();
-for(const viewport of [{width:1920,height:1080},{width:3840,height:2160}]){
+for(const viewport of small?[{width:1280,height:720},{width:1024,height:768}]:[{width:1920,height:1080},{width:3840,height:2160}]){
  let p,ctx;
  const row={viewport,status:'HOLD',shots:[],errors:[]};report.rows.push(row);
  try{

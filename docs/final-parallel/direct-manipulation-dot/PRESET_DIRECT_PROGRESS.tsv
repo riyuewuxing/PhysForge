@@ -54,9 +54,9 @@ builder-custom-ode-lab	kepler-elliptical-orbit	template,stiffness,initialPos,ini
 builder-custom-ode-lab	lagrangian-driven-pendulum	template,stiffness,initialPos,initialVel,mass,damping,driveAmp,driveOmega	b5-model-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-kinematics-chase	brake-safe-margin	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-kinematics-chase	catchup-acceleration	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48018838265,48019482518,48020091359	initial conditions and independent played trajectory; native web/file
-mech-kinematics-chase	both-braking-lock	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-kinematics-chase	both-braking-lock	vA0,aA,reactionTime,xB0,vB0,aB,massA,massB	chase-a-initial-inputs,chase-b-initial-inputs	OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48168021457	Actual native B-car initial gap 35→38 m, pause and independent two-stop/no-meet oracle, exact Web/disconnected authored stock.
 mech-dynamic-equilibrium	dead-knot-triangle	mode,mass,baseAngleDeg,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48013466210,48022645930	Actual angle and force balance; native web/file
-mech-dynamic-equilibrium	active-pulley-symmetry	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
+mech-dynamic-equilibrium	active-pulley-symmetry	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	SCOPED_PASS	SCOPED_PASS	48168021694	Actual native rope pull angle 45→60 degrees at t=0, independent symmetric tension/force balance, exact Web and disconnected file.
 mech-dynamic-equilibrium	similar-triangle-support	mode,mass,sweepAngleDeg,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	hemisphere-suspended-rope	mode,mass,sweepAngleDeg,radiusM,anchorHeightM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
 mech-dynamic-equilibrium	hinged-rod-compression-tension	mode,mass,baseAngleDeg,sweepAngleDeg,rodLengthM,autoSweep		OPEN_PRESERVE_EXISTING_EVIDENCE	NOT_RUN	NOT_RUN		
