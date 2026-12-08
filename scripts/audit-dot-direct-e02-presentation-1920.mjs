@@ -70,7 +70,8 @@ function oracle(p){
 }
 function checkPhysics(s){
  must(s.t===0,'Preset must remain exactly at t=0',{t:s.t});
- for(const k of Object.keys(STOCK))must(s[k]===STOCK[k],'Presentation changed stock '+k,{key:k,actual:s[k],expected:STOCK[k]});
+ // Only published runtime source keys; hidden reference inputs belong to the R289 mode-switch gate.
+ for(const k of ['switchMode','groundMode','sourceVoltageU0','distanceMm','areaRatioS','dielectricEr','oilDropEnabled'])must(s[k]===STOCK[k],'Presentation changed stock '+k,{key:k,actual:s[k],expected:STOCK[k]});
  const m=oracle(STOCK);for(const k of ['capacitancePF','chargeNC','voltageV','fieldEy','phiTopV','phiBottomV','phiPV','storedEnergyUJ'])close('E02 readback '+k,s[k],m[k]);return m;
 }
 const instrument=`(() => {
@@ -162,12 +163,14 @@ async function run(){
   const url=new URL('/PhysForge/',origin);url.searchParams.set('model',MODEL);url.searchParams.set('audit','direct-e02-presentation-1920');
   await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:30000});await page.waitForFunction(()=>!!document.querySelector('[data-testid="simulation-canvas"]'),{timeout:20000});
   await actualPreset(page);const canvas=page.getByTestId('simulation-canvas'),before=parse(await canvas.getAttribute('data-capacitor-rendered'),'fresh stock');
-  report.measurement.physicsBefore=checkPhysics(before);report.measurement.stateBefore=before;
+  report.measurement.stateBefore=before;report.measurement.physicsBefore=checkPhysics(before);
   const entry=page.getByTestId('btn-fullscreen-speech');must(await entry.count()===1&&await entry.isVisible(),'Real app presentation button missing');
   report.presentation.entryButton={testId:'btn-fullscreen-speech',ariaLabel:await entry.getAttribute('aria-label')};await entry.click();
   await page.waitForFunction(()=>{const a=document.querySelector('[data-testid="fullscreen-title"]'),b=document.querySelector('[data-testid="fullscreen-controls"]'),t=document.querySelector('[data-testid="topbar"]');return !!a&&!!b&&getComputedStyle(a).display!=='none'&&getComputedStyle(b).display!=='none'&&getComputedStyle(t).display==='none';},{timeout:12000});
   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.waitForTimeout(250);
-  const after=parse(await canvas.getAttribute('data-capacitor-rendered'),'presentation state');report.measurement.physicsAfter=checkPhysics(after);report.measurement.stateAfter=after;
+  const after=parse(await canvas.getAttribute('data-capacitor-rendered'),'presentation state');
+  report.measurement.stateAfter=after;report.measurement.physicsAfter=checkPhysics(after);
+  const entryShot=path.join(OUT,'e02-presentation-1920x1080-before-assessment.png');await page.screenshot({path:entryShot,fullPage:false});report.measurement.entryScreenshot=info(entryShot);
   report.measurement.physicsInvariant=JSON.stringify(before)===JSON.stringify(after);must(report.measurement.physicsInvariant,'Presentation altered physical state');
   report.presentation.title=await visibleRect(page,'fullscreen-title');report.presentation.formula=await visibleRect(page,'fullscreen-formula');report.presentation.controls=await visibleRect(page,'fullscreen-controls');
   report.presentation.appShell=await visibleRect(page,'app-shell');report.presentation.stageArea=await visibleRect(page,'presentation-stage-area');
