@@ -169,7 +169,7 @@ const lcSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'
 const magneticSlice=targetPlugin.paramSchema.some(f=>f.key==='geometryType'&&f.kind==='select'&&f.options.some(o=>o.value==='uniform-helix'));
 const waveSlice=targetPlugin.paramSchema.some(f=>f.key==='mode'&&f.kind==='select'&&f.options.some(o=>o.value==='doppler'));
 const rippleSlice=targetPlugin.paramSchema.some(f=>f.key==='wavelengthCells');
-const initialApparatusDrag=verticalSlice||springSlice;
+const initialApparatusDrag=verticalSlice||springSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 const mechanicsErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='rulerOffsetCm')&&targetPlugin.paramSchema.some(f=>f.key==='hangerMassKg')&&targetPlugin.paramSchema.some(f=>f.key==='readingNoiseMm');
 const electricalErrorSlice=targetPlugin.paramSchema.some(f=>f.key==='targetVernierMm')&&targetPlugin.paramSchema.some(f=>f.key==='rheostatTapFrac')&&targetPlugin.paramSchema.some(f=>f.key==='halfBiasSupplyV');
@@ -416,7 +416,7 @@ export const SingleFileApp: React.FC = () => {
         ? findClosestSnapshot(snapshotsRef.current, scrub)
         : snapshotsRef.current[snapshotsRef.current.length - 1] ?? null;
     const drawState = frame ? frame.state : simStateRef.current;
-    if(chaseSlice&&drawState!==null){
+    if(chaseSlice&&drawState!==null&&!directDragRef.current){
       const model=targetPlugin as unknown as ChaseSlicePlugin,v=viewportRef.current;
       const s=drawState as KinematicsChaseState,p=pm as KinematicsChaseParams,safe=model.chaseSafeRect(v.width,v.height);
       if(!model.chaseBoundsInViewport(s,p,v,safe)){
