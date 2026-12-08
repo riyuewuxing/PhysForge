@@ -34,7 +34,7 @@ const testIds = file => ({
   param: key => (file ? 'sf-param-' : 'param-slider-') + key,
   scalarGroup: key => 'direct-scalar-' + key
 });
-const caption = file
+const caption = file => file
   ? '充电初态 / 二极管（取消：放电初态 / 灯泡）'
   : '充电初态（取消为放电；重置时间）';
 const report = {

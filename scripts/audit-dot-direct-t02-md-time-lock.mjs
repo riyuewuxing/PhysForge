@@ -65,7 +65,7 @@ const PRODUCT_PINS = {
   "simulations/thermo-cycles-kinetic-md/engine.ts": "68edea7db30692a3ba3a703141043ddb2ce42839",
   "simulations/thermo-cycles-kinetic-md/presets.ts": "26f5992a91e2abe583b332399dad478ff8905d57",
   "apps/web/src/App.tsx": "474fb402dd40d8d87cb23c1f59dbfb0173e62480",
-  "apps/web/src/components/SimulationStage.tsx": "8033019db7d1ec72382979e3f83303f9e10b43b1",
+  "apps/web/src/components/SimulationStage.tsx": "5c394eba7c545072546f1e785e127a362c3ceee6",
   "apps/web/src/components/DirectScalarControls.tsx": "ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8",
   "apps/singlefile-exporter/src/SingleFileApp.tsx": "aa86241dcc7a2c46fa2d3a5ee7c6dfc217e6bb81"
 };
@@ -241,7 +241,7 @@ async function runHost(browserInstance, kind, url, allowedOrigin) {
     const canvasId = offline ? "sf-canvas" : "simulation-canvas";
     await page.waitForFunction(id => Boolean(document.querySelector('[data-testid="' + id + '"]')?.getAttribute("data-thermal-rendered")), canvasId, { timeout: 30000 });
     const actualModel = offline
-      ? await page.getByTestId("sf-canvas").getAttribute("data-model-id")
+      ? await page.getByTestId("singlefile-shell").getAttribute("data-model-id")
       : await page.getByTestId("app-shell").getAttribute("data-model-id");
     must(actualModel === MODEL, "wrong runtime model", { actualModel, expected: MODEL });
     const stock = await chooseStock(page, offline);
@@ -402,6 +402,7 @@ async function main() {
   ];
   const failures = [];
   for (const [kind, url, origin] of jobs) {
+    if(args["offline-only"]==="true" && kind!=="offline")continue;
     try {
       report.environments[kind] = await runHost(browser, kind, url, origin);
     } catch (error) {

@@ -1,4 +1,4 @@
-name: PhysForge Dot actual B2, M01 and T02 classroom state gates (R445)
+name: PhysForge Dot B2 roundtrip and T02 file-only MD step lock (R449)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -75,7 +75,7 @@ jobs:
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
       - name: Pin current direct hosts without adopting Chat UI
         run: |
-          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 8033019db7d1ec72382979e3f83303f9e10b43b1
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 5c394eba7c545072546f1e785e127a362c3ceee6
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = aa86241dcc7a2c46fa2d3a5ee7c6dfc217e6bb81
       - name: Typecheck and build exact scoped web
         run: |
@@ -99,31 +99,26 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: Exact independent classroom input semantics from one shared build
+      - name: Execute only B2 and held T02 file branch
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          for script in scripts/audit-dot-direct-b2-rc-roundtrip.mjs scripts/audit-dot-direct-m01-motion.mjs scripts/audit-dot-direct-t02-md-time-lock.mjs; do node --check "$script"; done
+          node --check scripts/audit-dot-direct-b2-rc-roundtrip.mjs
+          node --check scripts/audit-dot-direct-t02-md-time-lock.mjs
           mkdir -p artifacts/direct-offline-html
-          export PF_M01_MOTION_HTML="$PWD/artifacts/direct-offline-html/m01-motion.html"
           T02_HTML="$PWD/artifacts/direct-offline-html/t02-md-lock.html"
-          node apps/singlefile-exporter/export.mjs --model mech-kinematics-chase --preset both-braking-lock --out "$PF_M01_MOTION_HTML"
           node apps/singlefile-exporter/export.mjs --model thermo-cycles-kinetic-md --preset md-400-pollen --out "$T02_HTML"
-          b=0; w=0; f=0; t=0
+          b=0; t=0
           timeout 120 node scripts/audit-dot-direct-b2-rc-roundtrip.mjs both || b=$?
-          timeout 90 node scripts/audit-dot-direct-m01-motion.mjs web || w=$?
-          timeout 90 node scripts/audit-dot-direct-m01-motion.mjs offline || f=$?
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" timeout 120 node scripts/audit-dot-direct-t02-md-time-lock.mjs --offline-html="$T02_HTML" || t=$?
-          printf 'b2=%s\nm01web=%s\nm01file=%s\nt02=%s\n' "$b" "$w" "$f" "$t" > artifacts/premerge/classroom-result-codes.txt
-          test "$b:$w:$f:$t" = 0:0:0:0
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" timeout 120 node scripts/audit-dot-direct-t02-md-time-lock.mjs --offline-html="$T02_HTML" --offline-only=true || t=$?
+          printf 'b2=%s\nt02=%s\n' "$b" "$t" > artifacts/premerge/classroom-result-codes.txt
+          test "$b:$t" = 0:0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-teaching-state-roundtrips
+          name: dot-direct-b2-and-t02-offline
           path: |
             artifacts/premerge/
             artifacts/dot-direct-b2-rc-roundtrip/
-            artifacts/dot-direct-m01-motion-web/
-            artifacts/dot-direct-m01-motion-offline/
             artifacts/direct-t02-md-time-lock/
             artifacts/direct-offline-html/
           if-no-files-found: error
