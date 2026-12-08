@@ -330,10 +330,14 @@ const openPage = async (host, row) => {
   const layerId = row.model === 'x01' ? 'tape' : 'main';
   const layerTestId = host === 'web' ? `${row.model}-layer-${layerId}` : `sf-layer-${layerId}`;
   const layer = host === 'web' && row.model === 'x02'
-    ? page.getByRole('checkbox', { name: /MNA 误差曲线/ })
+    ? page.locator('details label').filter({ hasText: 'MNA 误差曲线 / 刻度尺视图' }).locator('input[type="checkbox"]')
     : page.getByTestId(layerTestId);
   if (await layer.count()) {
-    if (!(await layer.isChecked())) await layer.check();
+    if (!(await layer.isChecked())) {
+      const details = layer.locator('xpath=ancestor::details');
+      if (await details.count() && !(await details.evaluate(node => node.open))) await details.locator('summary').click();
+      await layer.check();
+    }
   } else if (host === 'offline' && row.model === 'x01') {
     const rendered = await parseCanvas(page, host, datasetKeys.x01);
     assert.ok(Array.isArray(rendered.data.layers) && rendered.data.layers.includes(layerId),
