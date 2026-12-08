@@ -68,7 +68,14 @@ for(const [width,height] of [[1024,571],[1733,864]])for(const theme of ['chalkbo
     const c=document.querySelector('[data-testid=simulation-canvas]'),r=c.getBoundingClientRect();
     const box=e=>{if(!e||!e.checkVisibility({visibilityProperty:true,contentVisibilityAuto:true}))return null;const q=e.getBoundingClientRect();return q.width>0&&q.height>0?{left:q.left,right:q.right,top:q.top,bottom:q.bottom}:null;};
     const obstacles=Object.fromEntries(['left-catalog-rail','right-control-panel','stage-tool-dock','floating-scope-dock','fullscreen-title','fullscreen-formula','fullscreen-controls','story-hud'].map(id=>[id,box(document.querySelector('[data-testid="'+id+'"]'))]).filter(([,v])=>v));
-    return {physics:JSON.parse(c.dataset[read]),view:JSON.parse(c.dataset[view]??'null'),canvas:{left:r.left,right:r.right,top:r.top,bottom:r.bottom},labels:[...window.__pfCameraStoryFrames.get(c)],obstacles,zoom:document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent??null};
+    const physics=JSON.parse(c.dataset[read]);let camera=JSON.parse(c.dataset[view]??'null');
+    // X01 exposes actual projected paper corners, rather than an explicit
+    // viewport readback. Invert the SDK's isotropic mapping, not a guessed fit.
+    if(read==='mechanicsErrorRendered'){
+     const [a,b]=physics.screenBounds,ppm=(b.x-a.x)/3.5;
+     camera={width:r.width,height:r.height,scale:ppm/(.24*Math.min(r.width,r.height)),offsetX:a.x+1.75*ppm-.45*r.width,offsetY:a.y+1.34*ppm-.5*r.height};
+    }
+    return {physics,view:camera,canvas:{left:r.left,right:r.right,top:r.top,bottom:r.bottom},labels:[...window.__pfCameraStoryFrames.get(c)],obstacles,zoom:document.querySelector('[data-testid=viewport-zoom-badge]')?.textContent??null};
    },cfg),defects:[]};list.push(state);
    const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
    const l=state.labels;for(let i=0;i<l.length;i++){const b=l[i].box,cv=state.canvas;if(b.left<cv.left-1||b.right>cv.right+1||b.top<cv.top-1||b.bottom>cv.bottom+1)state.defects.push('edge:'+l[i].text);
