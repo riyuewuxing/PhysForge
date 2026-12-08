@@ -3072,7 +3072,8 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         for(const h of visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet)){
           if((measuredAtomicCaption?!['impact-param-b','probe-energy'].includes(h.id):measuredOrbitCaption?h.id!=='impact-parameter':h.id!=='initial-pos')||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
           const point=worldToScreen(h.position.x,h.position.y,vp);
-          const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles);
+          const compactOrbit=measuredOrbitCaption&&vp.width<600;
+          const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles,compactOrbit?8:1,compactOrbit?300:600);
           if(layout){measuredCaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
         }
       }
