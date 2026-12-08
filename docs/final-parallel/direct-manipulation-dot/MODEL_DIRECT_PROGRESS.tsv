@@ -5,7 +5,7 @@ em-induction-double-rod	6	4	4	0	OPEN
 mech-block-conveyor	4	4	4	0	OPEN
 builder-optics-ray	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 builder-mechanics-lab	6	4	4	0	OPEN
-builder-circuit-mna	9	9	9	0	OPEN
+builder-circuit-mna	9	9	9	0	PASS_DIRECT_SCOPE_CANDIDATE
 builder-custom-ode-lab	4	1	1	0	OPEN
 mech-kinematics-chase	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-dynamic-equilibrium	6	3	3	0	OPEN

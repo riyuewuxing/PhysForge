@@ -5,3 +5,10 @@
 B3 已实现入射光段、玻璃砖厚度、棱镜顶角、纤芯半宽、物距和焦距；run48005366093 18/18 单测、29/29 web、13/13 offline、18/18 shell。W01 已实现初始波峰/波谷的 A/λ、对称双波源 d、探针。run48007162051 离线通过10/10 W01 和13/13 B3；web 初轮在右面板折叠未聚焦时失败，保留红证据。修正测试前置后 run48007683680 19/19 W01、29/29 B3、18/18 R19，类型/构建/四测试文件通过。运行时源码未再改；见 ../integration/session-direct-wave-20261208-receipt.json 和 session-direct-manipulation-20261208-t02-receipt.json。离线制品 B3 2180278、W01 2183212、B4 2484493 bytes（B4仅导出大小，非新交互验收）。
 
 下一步：B3/W01 余下合理标量、共享对象局部数值控件及其余40模型；按全42台账和实际能力自主分工，不重复已通过且无依赖变化的手势。Chat 线独立负责 UI，不修改公共视觉 token 和全局尺度。共同产品的 CSS 是 R19 用户已认可版。只使用公开仓云端，保留隔离/正式准入和发布 HOLD；不访问本地、不派未经核实的代理。尚未启动 Dot 或实际创建任何代理；用户将用启动提示词启动。
+
+
+## Current incremental checkpoint — after R457
+
+- Canonical direct ledgers now 12/42 whole direct specialty; 157/256 paired scoped, 161 Web, 157 file, and 6 design/safety holds. This is not the formal V4 ledger. New whole matrices since the 06:23 report: X02 `X02_COMPLETE_DIRECT_SPECIALTY_R446.md`, M01 `M01_COMPLETE_DIRECT_SPECIALTY_R457.md`, B2 `B2_COMPLETE_DIRECT_SPECIALTY_R458.md`.
+- Latest accepted additional paired originals since that report: M01 safe margin; E06 damping; E09 detuned; E03 equivalent-gravity bob; E04 exact ideal capacitor; E08 dual secondary; C02 double pendulum and classroom rotating-puck. E05 disk Web exact only so far; file-only live check launched from R457. This checkpoint does not change other stock rows or claim signed vectors for C02.
+- Read `R449_C02_FILE_CHASE_MOTION_T02_WEB_SCOPED.md`, `R453_B2_RC_READOUTS_AND_M05_PINS.md`, `R456_B2_RC_ROUNDTRIP_AND_M05_EDGE_VERIFIED.md`, and `R457_C02_CLASSROOM_E05_WEB_SCOPED.md` for archive pins. Reuse earlier original successful work; keep pending outcomes independent. Repo safety scope, no main/release/hardware assertions, unaffected.
