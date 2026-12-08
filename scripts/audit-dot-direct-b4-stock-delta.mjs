@@ -334,6 +334,7 @@ async function runCase(browser, site, host, setup, fixture) {
   report.rows.push(row);
   persist();
   let context, page;
+  let extraAssertions = [];
   try {
     context = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'zh-CN', deviceScaleFactor: 1, serviceWorkers: 'block' });
     page = await context.newPage();
@@ -354,7 +355,7 @@ async function runCase(browser, site, host, setup, fixture) {
     row.actualInitial = await readState(page, host);
     await screenshot(page, host, setup.id, 'loaded-stock', row);
     if (setup.id === 'ideal-spring-oscillator') {
-      row._pendingAssertions = await runSpring(page, host, setup, row);
+      extraAssertions = await runSpring(page, host, setup, row);
     } else {
       row.contactTime = (0.6 - (-1.8) - 0.25 - 0.25) / 2.6;
       await runCollision(page, host, setup, row, 'stockPhysics');
@@ -382,7 +383,7 @@ async function runCase(browser, site, host, setup, fixture) {
 
     const assertions = [];
     if (setup.id === 'ideal-spring-oscillator') {
-      assertions.push(...(row._pendingAssertions || []));
+      assertions.push(...extraAssertions);
     } else {
       const stockParams = row.stockPhysics.params;
       const expectedStock = setup;
@@ -406,7 +407,7 @@ async function runCase(browser, site, host, setup, fixture) {
     assertions.push(() => assert.deepEqual(row.failedRequests, [], host + '/' + setup.id + ' failed resource requests'));
     assertions.push(() => assert.deepEqual(row.externalHttpRequests, [], host + '/' + setup.id + ' no external network dependency'));
     assertions.forEach(fn => fn());
-    delete row._pendingAssertions;
+
     row.status = 'PASS_SCOPED_PHYSICS_AND_INPUT';
   } catch (error) {
     row.status = 'HOLD';
