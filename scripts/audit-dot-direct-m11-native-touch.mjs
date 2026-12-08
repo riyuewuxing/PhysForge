@@ -8,7 +8,7 @@ import { launchBrowser, startDistServer, selectPreset as selectWebPreset } from 
 
 // M11 native-touch candidate gate. All touch input is sent through Chromium CDP
 // Input.dispatchTouchEvent; the DOM instrumentation below only observes events.
-const SOURCE_BASE = 'bd155141fac102cd0bb473a4d1dcae9f98cbf6ba';
+const SOURCE_BASE = '7f0ae819ab4d1c27cc4f1490d347d27d84e8a085';
 const MODEL = 'mech-shm-resonance';
 const WEB_CANVAS = 'simulation-canvas';
 const FILE_CANVAS = 'sf-canvas';
@@ -109,11 +109,15 @@ const CAMERA_TRANSFORM_KEYS = ['width', 'height', 'scale', 'offsetX', 'offsetY']
 function cameraTransform(viewport, label) {
   assert.ok(viewport && CAMERA_TRANSFORM_KEYS.every(key => Number.isFinite(viewport[key])),
     label + ' missing finite viewport transform fields: ' + JSON.stringify(viewport));
+  // 'automatic' is a host-fit policy flag, not part of the geometric camera
+  // transform. A live drag temporarily freezes it; compare it as lifecycle state.
   return {
     width: viewport.width, height: viewport.height, scale: viewport.scale,
-    offsetX: viewport.offsetX, offsetY: viewport.offsetY,
-    ...(Object.prototype.hasOwnProperty.call(viewport, 'automatic') ? { automatic: viewport.automatic } : {})
+    offsetX: viewport.offsetX, offsetY: viewport.offsetY
   };
+}
+function automaticCameraMode(viewport) {
+  return viewport && typeof viewport.automatic === 'boolean' ? viewport.automatic : null;
 }
 function compareCameraTransform(reference, current, label) {
   const before = cameraTransform(reference, label + ' initial');
@@ -122,8 +126,23 @@ function compareCameraTransform(reference, current, label) {
   const unchanged = CAMERA_TRANSFORM_KEYS.every(key => {
     const tolerance = key === 'width' || key === 'height' ? 0 : 1e-8;
     return Math.abs(delta[key]) <= tolerance;
-  }) && before.automatic === after.automatic;
-  return { unchanged, before, after, delta, ignoredPhysicalBounds: true };
+  });
+  const beforeAutomatic = automaticCameraMode(reference);
+  const afterAutomatic = automaticCameraMode(current);
+  return {
+    unchanged, before, after, delta,
+    automaticMode: { before: beforeAutomatic, after: afterAutomatic,
+      changed: beforeAutomatic !== afterAutomatic },
+    ignoredPhysicalBounds: true
+  };
+}
+async function waitForAutomaticMode(page, offline, expected, timeout = 8000) {
+  await page.waitForFunction(({ sel, viewName, expectedMode }) => {
+    const canvas = document.querySelector(sel);
+    let view;
+    try { view = JSON.parse(canvas?.dataset[viewName] || 'null'); } catch {}
+    return view && typeof view.automatic === 'boolean' && view.automatic === expectedMode;
+  }, { sel: canvasSelector(offline), viewName: VIEW_DATASET, expectedMode: expected }, { timeout });
 }
 function pageDistance(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -134,17 +153,27 @@ function expectedStandaloneViewScale(frame) {
 }
 function classifyPostReleaseFit(host, before, during, after, frame) {
   const duringToAfter = compareCameraTransform(during, after, host.name + ' post-release camera');
-  if (duringToAfter.unchanged) return { status: 'NO_ADDITIONAL_POST_RELEASE_TRANSFORM_CHANGE', duringToAfter };
-  if (after?.automatic === true) {
-    return { status: 'POST_RELEASE_AUTOMATIC_HOST_REFIT', basis: 'viewport.automatic=true', duringToAfter };
+  const automaticModeTransition = {
+    before: automaticCameraMode(before),
+    duringCapture: automaticCameraMode(during),
+    afterRelease: automaticCameraMode(after)
+  };
+  if (duringToAfter.unchanged) return {
+    status: 'NO_ADDITIONAL_POST_RELEASE_TRANSFORM_CHANGE',
+    automaticModeTransition, duringToAfter
+  };
+  if (automaticModeTransition.duringCapture === false && automaticModeTransition.afterRelease === true) {
+    return { status: 'POST_RELEASE_AUTOMATIC_HOST_REFIT',
+      basis: 'automatic fit was frozen during native contact and restored after release',
+      automaticModeTransition, duringToAfter };
   }
   const expectedScale = expectedStandaloneViewScale(frame);
   if (host.offline && Math.abs(after.scale - expectedScale) <= 1e-9) {
     return { status: 'POST_RELEASE_PLUGIN_DEFAULT_VIEW_SCALE_REFIT',
       basis: 'standalone viewport scale matches mech-shm-resonance defaultView.scale(lengthL)',
-      expectedScale, actualScale: after.scale, duringToAfter };
+      expectedScale, actualScale: after.scale, automaticModeTransition, duringToAfter };
   }
-  return { status: 'POST_RELEASE_TRANSFORM_CHANGE_UNCLASSIFIED', duringToAfter };
+  return { status: 'POST_RELEASE_TRANSFORM_CHANGE_UNCLASSIFIED', automaticModeTransition, duringToAfter };
 }
 async function waitForFrame(page, offline, expected) {
   await page.waitForFunction(({ sel, frameName, mode, angle, length }) => {
@@ -785,10 +814,35 @@ async function runTouchPose(host, row, report) {
     await waitForTraceType(host.page, host.offline, 'touchend');
     await waitForTraceType(host.page, host.offline, 'pointerup');
     await waitForTraceType(host.page, host.offline, 'lostpointercapture');
+    const pointerUpImmediate = await readCanvas(host.page, host.offline);
+    result.viewportAtPointerUpImmediate = pointerUpImmediate.viewport;
+    result.cameraTransformAtPointerUp = cameraTransform(pointerUpImmediate.viewport, result.id + ' immediate pointer-up camera');
+    result.pointerUpImmediateCanvasRect = pointerUpImmediate.rect;
+    const initialAutomaticMode = automaticCameraMode(before.viewport);
+    const duringAutomaticMode = automaticCameraMode(moved.viewport);
+    result.automaticModeLifecycle = {
+      initial: initialAutomaticMode,
+      duringCapture: duringAutomaticMode,
+      pointerUpImmediate: automaticCameraMode(pointerUpImmediate.viewport),
+      expectedDuringCapture: initialAutomaticMode === true ? false : initialAutomaticMode,
+      restorationWaited: initialAutomaticMode !== null && duringAutomaticMode !== initialAutomaticMode,
+      restorationError: null
+    };
+    if (initialAutomaticMode !== null && duringAutomaticMode !== initialAutomaticMode) {
+      try {
+        await waitForAutomaticMode(host.page, host.offline, initialAutomaticMode, 8000);
+      } catch (error) {
+        result.automaticModeLifecycle.restorationError = String(error?.message || error);
+      }
+    }
     const after = await readCanvas(host.page, host.offline);
     result.afterFrame = after.frame;
-    result.viewportAtPointerUp = after.viewport;
-    result.cameraTransformAtPointerUp = cameraTransform(after.viewport, result.id + ' pointer-up camera');
+    result.viewportAfterAutomaticRestore = after.viewport;
+    result.cameraTransformAfterAutomaticRestore = cameraTransform(after.viewport,
+      result.id + ' after automatic-mode restoration camera');
+    result.automaticModeLifecycle.afterRelease = automaticCameraMode(after.viewport);
+    result.automaticModeLifecycle.restored = initialAutomaticMode === null
+      ? null : result.automaticModeLifecycle.afterRelease === initialAutomaticMode;
     result.afterCanvasRect = after.rect;
     result.afterTrace = await readTrace(host.page, host.offline);
     const pointerAfter = filterPointer(result.afterTrace, started.down.pointerId);
@@ -796,8 +850,12 @@ async function runTouchPose(host, row, report) {
       const event = pointerAfter.find(item => item.type === 'pointerup');
       return event && Number.isFinite(event.clientX) ? { x: event.clientX, y: event.clientY } : null;
     })();
-    result.cameraComparisonDuringToUp = compareCameraTransform(moved.viewport, after.viewport,
-      result.id + ' active-capture versus pointer-up camera');
+    result.cameraComparisonDuringToUp = compareCameraTransform(moved.viewport, pointerUpImmediate.viewport,
+      result.id + ' active-capture versus immediate pointer-up camera');
+    result.cameraComparisonDuringToRestored = compareCameraTransform(moved.viewport, after.viewport,
+      result.id + ' active-capture versus restored camera');
+    result.cameraComparisonPointerUpToRestored = compareCameraTransform(pointerUpImmediate.viewport, after.viewport,
+      result.id + ' immediate pointer-up versus restored camera');
     result.postReleaseFit = classifyPostReleaseFit(host, before.viewport, moved.viewport, after.viewport, after.frame);
     const postReleaseBobPage = worldToPage(after, bobWorld(after.frame), result.id + ' post-release painted bob');
     result.postReleaseBobPage = postReleaseBobPage;
@@ -815,8 +873,16 @@ async function runTouchPose(host, row, report) {
       actualPointerMove.targetIsCanvas,
       result.id + ' did not observe a trusted same-pointer move on the actual canvas while capture was active');
     assert.ok(result.activeCameraComparison.unchanged,
-      result.id + ' camera transform changed while native pointer capture was active; bounds are intentionally excluded: ' +
-      JSON.stringify(result.activeCameraComparison));
+      result.id + ' one of the five camera transform fields changed while native pointer capture was active; ' +
+      'bounds and automatic-fit policy are recorded separately: ' + JSON.stringify(result.activeCameraComparison));
+    if (result.automaticModeLifecycle.initial !== null) {
+      assert.equal(result.automaticModeLifecycle.duringCapture, result.automaticModeLifecycle.expectedDuringCapture,
+        result.id + ' automatic-fit freeze mode was not the expected temporary state during captured geometry edit: ' +
+        JSON.stringify(result.automaticModeLifecycle));
+      assert.equal(result.automaticModeLifecycle.restored, true,
+        result.id + ' automatic-fit policy did not restore its initial mode after native touch release: ' +
+        JSON.stringify(result.automaticModeLifecycle));
+    }
     assert.ok(result.paintedBobDuringCapture.readable && result.paintedBobDuringCapture.bluePixelCount >= 8 &&
       paintedCentroid, result.id + ' actual rasterized blue bob was not measurable during pointer capture: ' +
       JSON.stringify(result.paintedBobDuringCapture));
@@ -1061,8 +1127,8 @@ async function runHostCases(browser, options, report) {
   try {
     host = await openHost(browser, options);
     report.hostEnvironments.push({ host: host.name, touch: host.touchEnvironment });
-    // Forced-resonance geometry passed both hosts in R141; only four unresolved
-    // length-changing presets per host are exercised here (8 rows total).
+    // The correction runner defaults to web only so R160's four passing file
+    // rows are not repeated; four unresolved poses are exercised on this host.
     for (const row of PENDING_TOUCH_CASES) await runTouchPose(host, row, report);
     // R134 cancellation and R119 hidden-layer evidence are reused, not replayed.
   } finally {
@@ -1088,7 +1154,7 @@ function exportStandalone() {
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const report = {
-    mission: 'M11 native touch timing/locus gate: only four unresolved length-changing pose presets on web and file (8 routes); require the five-field viewport transform and raster-measured bob/contact point to remain stable while pointer capture is active, then classify and record any post-release auto-fit separately; forced/cancel/layer proofs reused.',
+    mission: 'R160 M11 web-only native-touch correction: four unresolved length-changing pose presets, requiring five-field transform invariance and raster-measured bob/contact while captured; treat automatic-fit freeze as separate state, assert restoration after release, and classify actual post-release refit. R160 file routes, forced, cancel and hidden-layer proofs are reused.',
     sourceBase: SOURCE_BASE,
     sourceRevision: sourceRevision(),
     inputMethod: 'Playwright Chromium CDP Input.dispatchTouchEvent; no DOM-synthesized events and no model hooks',
@@ -1099,9 +1165,22 @@ async function main() {
       paintedBobContactToleranceCss: MAX_BOB_CONTACT_ERROR_CSS,
       paintScanRadiusCss: BOB_PAINT_SCAN_RADIUS_CSS,
       rasterAllowance: '4 CSS px covers backing-pixel quantization at DPR 1 plus small radial-gradient/antialias centroid bias',
+      automaticModeLifecyclePolicy: 'record initial, active-capture freeze, immediate pointer-up, and restored mode separately from the five transform fields; require the initial policy mode to be restored after release',
       postReleaseCameraChangePolicy: 'record separately; classify as host automatic fit or exact standalone defaultView.scale(lengthL); do not conflate with the active-contact invariant'
     },
     reusedEvidence: {
+      r160: { run: 48058842119, artifact: 16167072330,
+        scope: 'all four disconnected/file geometry routes passed and are reused without replay; web raw logs show the old HOLD was solely automatic:true→false being mistaken for camera drift',
+        webRaw: {
+          numericTransformDeltasForAllFourWhileCaptured: { width: 0, height: 0, scale: 0, offsetX: 0, offsetY: 0 },
+          rasterBobCentroidToTrustedContactCssByPreset: {
+            'small-angle-pendulum-reference': 0.32064580974297735,
+            'large-angle-nonisochronous': 0.4933019120898341,
+            'damped-phase-spiral': 0.49126413618511433,
+            'zero-angle-equilibrium': 0.5179428254623589
+          },
+          automaticMode: 'true before → false during captured geometry edit → true after pointer release and host auto-fit'
+        } },
       r141: { run: 48050715141, artifact: 16162643287,
         scope: 'forced-resonance native-touch pose passed web and file; reused without replay' },
       r134: { run: 48048411519, artifact: 16162402708, scope: 'actual web and file no-move cancel plus capture release; not repeated' },
@@ -1130,7 +1209,8 @@ async function main() {
       'R119 hidden-required-layer PASS is reused for web and file and deliberately not exercised again.',
       'R134 no-move cancellation/capture-release PASS is reused for web and file, not replayed.',
       'R141 forced-resonance native-touch PASS is reused for web and file, not replayed.',
-      'Only the four remaining length-changing presets per host are exercised; the runner is expected to emit exactly eight rows.',
+      'R160 file-origin length-changing geometry PASS is reused for all four rows; this correction runner is web-only by default.',
+      'Only the four remaining length-changing WEB presets are exercised by default; file-origin equivalents passed R160 and are explicitly not replayed. Use --include-file only if a future task authorizes a repeat.',
       'No other model or excluded module is loaded or exercised.'
     ],
     hostEnvironments: [], rows: [], images: [], startedAt: new Date().toISOString()
@@ -1141,9 +1221,11 @@ async function main() {
     serverInfo = await startDistServer();
     report.webOrigin = serverInfo.origin;
     await runHostCases(browser, { offline: false, origin: serverInfo.origin }, report);
-    standalone = exportStandalone();
-    report.standaloneExport = standalone.receipt;
-    await runHostCases(browser, { offline: true, file: standalone.file }, report);
+    if (process.argv.includes('--include-file')) {
+      standalone = exportStandalone();
+      report.standaloneExport = standalone.receipt;
+      await runHostCases(browser, { offline: true, file: standalone.file }, report);
+    }
   } finally {
     if (browser) await browser.close();
     if (serverInfo) await new Promise((resolve, reject) =>
