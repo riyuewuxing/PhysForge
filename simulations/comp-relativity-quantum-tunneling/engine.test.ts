@@ -213,6 +213,29 @@ describe('F12 independently specified scattering and Lorentz evidence (prepared 
     expect(sc.map(c=>c.key)).not.toContain('reflectionProb');
     expect(tc.find(c=>c.key==='reflectionProb')?.label).not.toMatch(/反射率/);
   });
+  it('offers mode-local direct inputs and locks evolving TDSE geometry to its matching initial state',()=>{
+    const plugin=compRelativityQuantumTunnelingPlugin,td=getPreset(0),tdState=createInitialState(td);
+    const tdGroups=plugin.getDirectScalarGroups?.(td)??[];
+    expect(tdGroups.map(g=>g.keys)).toEqual([['waveMomentumK0','packetSigma'],['potentialShape','barrierWidth']]);
+    const activeTd=new Set((plugin.getParamFields?.(td)??plugin.paramSchema).map(f=>f.key));
+    expect(tdGroups.flatMap(g=>g.keys).every(k=>activeTd.has(k))).toBe(true);
+    expect(tdGroups.flatMap(g=>g.keys)).not.toContain('barrierHeightV0');
+    expect(plugin.getControlHandles!(tdState,td).map(h=>h.id)).toContain('potential-height');
+    const moved=stepRelativityQuantum(tdState,td,.05).nextState;
+    expect(moved.t).toBeGreaterThan(0);
+    expect(plugin.getControlHandles!(moved,td)).toEqual([]);
+    expect(plugin.getControlHandles!(tdState,{...td,barrierWidth:td.barrierWidth+.2})).toEqual([]);
+    expect(plugin.getControlHandles!(tdState,{...td,mode:'minkowski-relativity'})).toEqual([]);
+    const sr=getPreset(2),srGroups=plugin.getDirectScalarGroups?.(sr)??[];
+    expect(srGroups.map(g=>g.keys)).toEqual([['lorentzBeta']]);
+    expect(srGroups[0]!.position).toEqual({x:-2.1+2*sr.lorentzBeta,y:2});
+    const activeSr=new Set((plugin.getParamFields?.(sr)??plugin.paramSchema).map(f=>f.key));
+    expect(srGroups.flatMap(g=>g.keys).every(k=>activeSr.has(k))).toBe(true);
+    expect(srGroups.flatMap(g=>g.keys)).not.toContain('eventX');
+    expect(plugin.getControlHandles!(createInitialState(sr),sr).map(h=>h.id)).toContain('spacetime-event');
+    const semantics=plugin.timeSemantics;
+    expect(typeof semantics==='function'?semantics(sr):semantics).toBe('static-analytic');
+  });
   it('exports actual potential as well as full-resolution probability density in the tunneling diagram',()=>{
     const p={...getPreset(0),potentialShape:'double-barrier' as const},s=createInitialState(p);
     const d=compRelativityQuantumTunnelingPlugin.exportDiagramIR!(s,p);
