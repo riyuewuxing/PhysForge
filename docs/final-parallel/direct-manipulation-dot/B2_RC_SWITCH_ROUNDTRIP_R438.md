@@ -20,8 +20,8 @@ The exact R438 authored stock has E=10 V, source internal resistance r=1 Ω, R�
 
 | Native switch state | Expected at t=0 |
 |---|---|
-| Connected charge | Uc=0 V; Ic=+1 A; Q=0 C; UC=0 J; τ=(r+R₁)C=0.50 s; source terminal voltage=9 V; source current=+1 A |
-| Disconnected discharge | Uc=10 V; Ic=−10/9 A; Q=0.50 C; UC=2.50 J; τ=R₁C=0.45 s; source terminal voltage/current=0 |
+| Connected charge | Uc=0 V; Ic=+1 A; Q=0 C; stored energy U=0 J; τ=(r+R₁)C=0.50 s; source terminal voltage=9 V; source current=+1 A |
+| Disconnected discharge | Uc=10 V; Ic=−10/9 A; Q=0.50 C; stored energy U=2.50 J; τ=R₁C=0.45 s; source terminal voltage/current=0 |
 | Reconnected charge | Must return to the same exact connected t=0 state as the first row, not carry the discharged capacitor’s voltage/history forward |
 
 The harness also checks the rendered Uc/Ic/Q readouts against the independent engine values, the actual native checkbox/caption association, trusted touch activation, and the matching mode-local source/discharge groups. It measures input visibility/reachability only to enforce active-role semantics; it does not retest scalar positioning.
