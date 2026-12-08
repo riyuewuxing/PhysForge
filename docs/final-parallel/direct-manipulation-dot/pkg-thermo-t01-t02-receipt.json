@@ -12,18 +12,19 @@
     "T01: replace the arbitrary shared control rail with the real lower-stop geometry handle and tube-axis angle handle; gate evolving cylinder handle to t=0 and require apparatus layer.",
     "T01: stabilize cylinder diagram scale against the editable pin volume so geometric inverse mapping stays fixed during a drag.",
     "T02: prevent the Carnot high-temperature handle from crossing into T_H <= T_C; retain a recovery path from the explicit invalid preset.",
-    "T02: gate MD initial-speed control to t=0 and to the visible mainView layer; no canvas controls for computed rectangular-cycle vertices or discrete pump stages."
+    "T02: gate MD initial-speed control to t=0 and to the visible mainView layer; no canvas controls for computed rectangular-cycle vertices or discrete pump stages.",
+    "T01/T02: add object-local scalar group metadata against SDK contract 350a54051bb09930de707f2675aa8d64e0f61723; geometry handles are not duplicated, Carnot T_C is withheld from the static group because its upper bound depends on T_H."
   ],
   "tests_added": [
     {
       "path": "simulations/thermo-piston-gas-laws/directManipulation.test.ts",
       "status": "NOT_RUN",
-      "reason": "The subagent environment is read-only and has no checkout; parent must run the exact scoped public cloud validation."
+      "reason": "NOT_RUN here: read-only subagent environment; these now also require composing the shared SDK contract commit 350a54051bb09930de707f2675aa8d64e0f61723 before the parent runs the exact scoped public validation."
     },
     {
       "path": "simulations/thermo-cycles-kinetic-md/directManipulation.test.ts",
       "status": "NOT_RUN",
-      "reason": "The subagent environment is read-only and has no checkout; parent must run the exact scoped public cloud validation."
+      "reason": "NOT_RUN here: read-only subagent environment; these now also require composing the shared SDK contract commit 350a54051bb09930de707f2675aa8d64e0f61723 before the parent runs the exact scoped public validation."
     }
   ],
   "browser_mouse_touch": "NOT_RUN",

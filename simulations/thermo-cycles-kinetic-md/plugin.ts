@@ -49,6 +49,23 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     const keys=p.mode==='kinetic-md-box'?['mode','brownianPollen','particleCountN','mdSpeedScale','seed']:p.mode==='cycle-carnot'?['mode','tHotK','tColdK','compressionRatioV2OverV1','molesN']:['mode','tColdK','compressionRatioV2OverV1','rectPressureRatio','molesN'];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
+  getDirectScalarGroups:p=>{
+    if(p.mode==='kinetic-md-box')return [{
+      id:'md-ensemble-inputs',label:'分子盒初始样本',
+      keys:['particleCountN','brownianPollen'],
+      position:{x:-2.18,y:.98},requiredLayer:'mainView'
+    }];
+    if(p.mode==='cycle-carnot')return [{
+      id:'carnot-cycle-scalars',label:'卡诺循环输入',
+      keys:['compressionRatioV2OverV1','molesN'],
+      position:{x:-2.05,y:.92},requiredLayer:'mainView'
+    }];
+    return [{
+      id:'rect-cycle-scalars',label:'矩形循环输入',
+      keys:['tColdK','compressionRatioV2OverV1','rectPressureRatio','molesN'],
+      position:{x:-2.05,y:.92},requiredLayer:'mainView'
+    }];
+  },
   engine:{createInitialState,step:stepThermoCycleMd,computeObservables,checkInvariants},
   layers:[
     {id:'mainView',label:'真实分子盒 / 循环路径',defaultVisible:true},

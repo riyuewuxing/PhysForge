@@ -54,6 +54,26 @@ describe('T01 direct physical input handles', () => {
     expect(handle.onDrag(center).tubeTiltDeg).toBe(-60);
   });
 
+  it('exposes only mode-local scalar inputs and does not duplicate physical handles', () => {
+    const cylinder = resolve({ mode: 'stop-pin-cylinder', pinVolumeL: 5 });
+    const cylinderGroup = thermoPistonGasLawsPlugin.getDirectScalarGroups!(cylinder)[0]!;
+    expect(cylinderGroup.keys).toEqual(['molesN', 'initialTempK', 'targetTempK', 'heatingRateKPerS', 'pistonAreaCm2', 'pistonMassKg']);
+    expect(cylinderGroup.keys).not.toContain('pinVolumeL');
+    expect(cylinderGroup.requiredLayer).toBe('apparatus');
+    expect(Number.isFinite(cylinderGroup.position.x) && Number.isFinite(cylinderGroup.position.y)).toBe(true);
+
+    const tube = resolve({ mode: 'mercury-tube-tilt', tubeTiltDeg: 90 });
+    const tubeGroup = thermoPistonGasLawsPlugin.getDirectScalarGroups!(tube)[0]!;
+    expect(tubeGroup.keys).toEqual(['mercuryCm', 'tubeLengthCm', 'pistonAreaCm2', 'targetTempK']);
+    expect(tubeGroup.keys).not.toContain('tubeTiltDeg');
+    expect(Number.isFinite(tubeGroup.position.x) && Number.isFinite(tubeGroup.position.y)).toBe(true);
+
+    const pump = resolve({ mode: 'multi-stroke-pump', pumpStrokesK: 5 });
+    const pumpGroup = thermoPistonGasLawsPlugin.getDirectScalarGroups!(pump)[0]!;
+    expect(pumpGroup.keys).toEqual(['tankVolumeL', 'pumpDeltaVL', 'targetTempK', 'pumpDirection', 'pumpStrokesK']);
+    expect(thermoPistonGasLawsPlugin.getControlHandles!(createInitialState(pump), pump)).toEqual([]);
+  });
+
   it('keeps the computed pump stroke sequence read-only on canvas', () => {
     const params = resolve({ mode: 'multi-stroke-pump', pumpDirection: 'extract', pumpStrokesK: 5, tankVolumeL: 10, pumpDeltaVL: 2.5, targetTempK: 300 });
     const state = createInitialState(params);

@@ -19,6 +19,28 @@ describe('T02 direct input handles', () => {
     expect(thermoCyclesKineticMdPlugin.getControlHandles!(createInitialState(rect), rect)).toEqual([]);
   });
 
+  it('groups only direct scalars that do not duplicate geometry handles or violate cycle domains', () => {
+    const md = resolve({ mode: 'kinetic-md-box' });
+    const mdGroup = thermoCyclesKineticMdPlugin.getDirectScalarGroups!(md)[0]!;
+    expect(mdGroup.keys).toEqual(['particleCountN', 'brownianPollen']);
+    expect(mdGroup.keys).not.toContain('mdSpeedScale');
+    expect(mdGroup.keys).not.toContain('seed');
+
+    const carnot = resolve({ mode: 'cycle-carnot', tHotK: 600, tColdK: 450 });
+    const carnotGroup = thermoCyclesKineticMdPlugin.getDirectScalarGroups!(carnot)[0]!;
+    expect(carnotGroup.keys).toEqual(['compressionRatioV2OverV1', 'molesN']);
+    expect(carnotGroup.keys).not.toContain('tHotK');
+    // T_C has a dependent upper bound T_H-25 K that this static-schema group
+    // cannot enforce; leave T_C on the precise inspector until the host adds it.
+    expect(carnotGroup.keys).not.toContain('tColdK');
+
+    const rect = resolve({ mode: 'cycle-rect-pv' });
+    const rectGroup = thermoCyclesKineticMdPlugin.getDirectScalarGroups!(rect)[0]!;
+    expect(rectGroup.keys).toEqual(['tColdK', 'compressionRatioV2OverV1', 'rectPressureRatio', 'molesN']);
+    expect(rectGroup.requiredLayer).toBe('mainView');
+    expect(Number.isFinite(rectGroup.position.x) && Number.isFinite(rectGroup.position.y)).toBe(true);
+  });
+
   it('keeps MD initial-speed scaling at reset/edit state, on the visible apparatus layer', () => {
     const params = resolve({ mode: 'kinetic-md-box', mdSpeedScale: 1 });
     const initial = createInitialState(params);

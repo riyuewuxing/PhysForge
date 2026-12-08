@@ -34,18 +34,18 @@ The cylinder diagram scale is now bounded from the schema maximum (V₀=10 L) an
 | cycle-rect-pv | `tColdK`, `compressionRatioV2OverV1`, `rectPressureRatio`, `molesN` | S | These determine the analytic path and ledger; they are not draggable computed path vertices. Use labelled scalar controls near the cycle card if the shared host supports it. `tHotK` is intentionally absent because maximum temperature is derived from P, V and n. |
 | non-applicable | remaining mode-specific fields | — | Hidden by `getParamFields`; no stale controls or handles. |
 
-## Object-local scalar candidates for shared shell integration
+## Object-local scalar groups for shared shell integration
 
-These are design candidates, not shipped or accepted shell controls. Preserve the right-panel inspector as precise fallback; use units/schema steps and the same parameter/undo/reset source. Do not overlay the principal apparatus, text, or chart.
+The branch adds opt-in model metadata using the SDK contract in `350a54051bb09930de707f2675aa8d64e0f61723`: each group lists parameter keys, a visible world-coordinate apparatus anchor and its required layer. The shared host supplies units, bounds, steps and discrete editors from the existing schema, then uses the normal parameter/undo/reset action. The groups do not infer values from geometry. Metadata alone is not a browser acceptance; the shared host still needs to render and operate each group.
 
-| Model/mode | Candidate scalar values | Local anchor/layer | Policy |
+| Model/mode | Group id and keys | Anchor/layer | Constraint |
 |---|---|---|---|
-| T01 cylinder | n, T₀, T*, heating rate, S, mp | Cylinder outside edge near (-1.13, 0); `apparatus` | Separate from the stop-position G handle; reset/edit state only. |
-| T01 mercury tube | h₀, L, S, T | Midpoint of the tube's open-side normal, computed from its current axis; `apparatus` | Never bind h₀ to the post-spill interface. Tube angle remains the sole geometry handle. |
-| T01 pump | V, ΔV, T | Tank–pump assembly near (-1.15, 0.03); `apparatus` | Keep extract/inject and stroke count discrete. The explanatory picture is explicitly not to scale. |
-| T02 MD | Initial speed multiplier sv | Adjacent to the MD box left boundary at `MD_SPEED_RAIL`; `mainView` | Initial-condition value only; hidden after t>0 until explicit reset. Never describe it as temperature. |
-| T02 Carnot | T_H, T_C, rV, n | Cycle-card perimeter; `mainView` | T_H remains on its dedicated rail with strict T_H > T_C guard; other inputs stay labelled scalar values. |
-| T02 rectangle | T_C, rV, rP, n | Cycle-card perimeter; `mainView` | Scalar controls only. Do not manipulate plotted vertices as independent states. |
+| T01 cylinder | `cylinder-gas-load`: n, T₀, T*, heating rate, S, mp | (-0.55, 0.42); `apparatus` | Separate from the pin-volume G handle; initial/edit state only. |
+| T01 mercury tube | `mercury-tube-inputs`: h₀, L, S, T | Tube midpoint + 0.30 world units along its current normal; `apparatus` | Never bind h₀ to the post-spill interface. Tube tilt remains a geometry handle. |
+| T01 pump | `pump-operation-inputs`: tank V, ΔV, T, direction, stroke count k | (-0.26, 0.62); `apparatus` | Closed direction enum and integer k are discrete editors, not a drag through computed stages. |
+| T02 MD | `md-ensemble-inputs`: particle count N, pollen toggle | (-2.18, 0.98); `mainView` | Excludes seed (reproducibility config) and initial-speed scale (already controlled by its rail); t=0 only. |
+| T02 Carnot | `carnot-cycle-scalars`: volume ratio rV, n | (-2.05, 0.92); `mainView` | T_H remains on its strict-domain geometry rail. T_C stays in the inspector because a static schema group cannot enforce the dependent bound T_C ≤ T_H−25 K. |
+| T02 rectangle | `rect-cycle-scalars`: T_C, rV, pressure ratio rP, n | (-2.05, 0.92); `mainView` | Safe schema domains. T_H remains hidden because the hot state is derived from P,V,n; plotted vertices are not draggable. |
 
 ## Validation and limits
 

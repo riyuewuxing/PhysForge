@@ -77,6 +77,26 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
       ['mode','pumpDirection','pumpStrokesK','tankVolumeL','pumpDeltaVL','targetTempK'];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
+  getDirectScalarGroups:p=>{
+    if(p.mode==='stop-pin-cylinder')return [{
+      id:'cylinder-gas-load',label:'气体与活塞条件',
+      keys:['molesN','initialTempK','targetTempK','heatingRateKPerS','pistonAreaCm2','pistonMassKg'],
+      position:{x:-.55,y:.42},requiredLayer:'apparatus'
+    }];
+    if(p.mode==='mercury-tube-tilt'){
+      const theta=p.tubeTiltDeg*Math.PI/180;
+      return [{
+        id:'mercury-tube-inputs',label:'封闭气体与管体条件',
+        keys:['mercuryCm','tubeLengthCm','pistonAreaCm2','targetTempK'],
+        position:{x:-1.15-.30*Math.sin(theta),y:.01+.30*Math.cos(theta)},requiredLayer:'apparatus'
+      }];
+    }
+    return [{
+      id:'pump-operation-inputs',label:'充放气操作条件',
+      keys:['tankVolumeL','pumpDeltaVL','targetTempK','pumpDirection','pumpStrokesK'],
+      position:{x:-.26,y:.62},requiredLayer:'apparatus'
+    }];
+  },
   engine:{createInitialState,step:stepThermoGasLaws,computeObservables,checkInvariants},
   getForceVectors:(s,p):ForceVectorItem[]=>{
     const A=p.pistonAreaCm2*1e-4,apparatus=makeThermoApparatus(s,p),origin=apparatus.forceOrigin;
