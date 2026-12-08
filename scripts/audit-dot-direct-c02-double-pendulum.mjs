@@ -62,14 +62,20 @@ const principal = angle => {
 // Lagrange equations. This deliberately does not import the app engine.
 function acceleration(y, p) {
   const th1 = y[0], th2 = y[1], w1 = y[2], w2 = y[3];
-  const d = th1 - th2, sd = Math.sin(d), cd = Math.cos(d);
-  const den = 2 * p.m1 + p.m2 - p.m2 * Math.cos(2 * d);
-  const a1 = (-9.8 * (2 * p.m1 + p.m2) * Math.sin(th1)
-    - p.m2 * 9.8 * Math.sin(th1 - 2 * th2)
-    - 2 * sd * p.m2 * (w2 * w2 * p.l2 + w1 * w1 * p.l1 * cd)) / (p.l1 * den);
-  const a2 = (2 * sd * (w1 * w1 * p.l1 * (p.m1 + p.m2)
-    + 9.8 * (p.m1 + p.m2) * Math.cos(th1)
-    + w2 * w2 * p.l2 * p.m2 * cd)) / (p.l2 * den);
+  const d = th1 - th2, sd = Math.sin(d), cd = Math.cos(d), g = 9.8;
+  // Euler-Lagrange equations for T=(m1+m2)L1²w1²/2 +
+  // m2 L2²w2²/2 + m2 L1 L2 w1 w2 cos(d), V=-(m1+m2)gL1cos(th1)-m2gL2cos(th2).
+  // Solve the coupled 2x2 mass matrix rather than reusing the app's explicit acceleration expression.
+  const M11 = (p.m1 + p.m2) * p.l1 * p.l1;
+  const M12 = p.m2 * p.l1 * p.l2 * cd;
+  const M22 = p.m2 * p.l2 * p.l2;
+  const rhs1 = -p.m2 * p.l1 * p.l2 * sd * w2 * w2
+    - (p.m1 + p.m2) * g * p.l1 * Math.sin(th1);
+  const rhs2 = p.m2 * p.l1 * p.l2 * sd * w1 * w1
+    - p.m2 * g * p.l2 * Math.sin(th2);
+  const det = M11 * M22 - M12 * M12;
+  const a1 = (rhs1 * M22 - rhs2 * M12) / det;
+  const a2 = (M11 * rhs2 - M12 * rhs1) / det;
   return [w1, w2, a1, a2];
 }
 const plus = (y, k, factor) => y.map((v, i) => v + k[i] * factor);
@@ -210,12 +216,16 @@ async function run() {
       return {
         time: Number(root?.getAttribute('data-sample-time')),
         theta1: val('dpTheta1'),
-        theta2: val('dpTheta2')
+        theta2: val('dpTheta2'),
+        energyJ: val('dpEnergyJ')
       };
     }, { readoutId, offline });
     near('edited initial state t', initialAngles.time, 0, 1e-12);
     near('initial theta1 readout', initialAngles.theta1, 135 * Math.PI / 180, 0.001);
     near('initial theta2 readout', initialAngles.theta2, 135 * Math.PI / 180, 0.001);
+    const expectedInitialEnergy = -(after.m1 + after.m2) * 9.8 * after.l1 * Math.cos(after.theta1Deg * Math.PI / 180)
+      - after.m2 * 9.8 * after.l2 * Math.cos(after.theta2Deg * Math.PI / 180);
+    near('independent initial potential-energy readout (J)', initialAngles.energyJ, expectedInitialEnergy, 0.001);
 
     const initialGeometry = rigidChainOracle(after.l1, after.l2, initialAngles.theta1, initialAngles.theta2);
     near('initial upper rigid-link length', initialGeometry.upperLengthM, after.l1);
@@ -269,6 +279,7 @@ async function run() {
       status: 'PASS_SCOPED',
       nativeLocalMassEdit: { key: 'm1Kg', before: 1, after: after.m1, invalid4Rejected: invalidRejected, schema: nativeContract },
       unchangedInputs: { m2Kg: after.m2, l1M: after.l1, l2M: after.l2, theta1Deg: after.theta1Deg, theta2Deg: after.theta2Deg },
+      initialEnergy: { readoutJ: initialAngles.energyJ, independentJ: expectedInitialEnergy },
       dynamicReadout: {
         timeS: dynamic.time,
         theta1Rad: dynamic.theta1,
