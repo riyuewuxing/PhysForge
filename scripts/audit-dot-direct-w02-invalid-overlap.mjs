@@ -75,14 +75,24 @@ async function installTrace(page,file){
      hasCapture:c?.hasPointerCapture?.(e.pointerId)??false,clientX:e.clientX,clientY:e.clientY});},true);
  },{id,slider});
 }
-async function assertPaused(page,file,row,label){
- const button=play(page,file),state={aria:await button.getAttribute('aria-label'),pressed:await button.getAttribute('aria-pressed'),
-  disabled:await button.isDisabled()};
- row.pauseControls??=[];row.pauseControls.push({phase:label,...state});
- assert.ok(state.aria&&(/播放/.test(state.aria)||state.pressed==='false'),label+' actual play control reports paused');
- assert.ok(!/暂停/.test(state.aria),label+' is not in active-play state');
+// The product labels the transport by its available action, not its current state:
+ // the web aria-label and standalone visible label are "运行" while paused, and
+ // change to "暂停" only while running. W02 remains runnable (not disabled); the
+ // actual paused proof is the idle action label, zero clicks, and frozen t=0 state.
+ async function assertPaused(page,file,row,label){
+ const button=play(page,file),aria=await button.getAttribute('aria-label'),text=(await button.innerText()).trim();
+ const state={aria,text,actionLabel:aria||text,disabled:await button.isDisabled()};
+ row.pauseControls??=[];row.pauseControls.push({phase:label,...state,interpretedState:state.actionLabel==='运行'?'paused':'not-paused'});
+ assert.equal(state.actionLabel,'运行',label+' actual transport action label is 运行 while paused');
+ assert.equal(state.disabled,false,label+' W02 play control is available; pause is not inferred from a disabled button');
  const clicks=await page.evaluate(()=>window.__w02PlayClicks||[]);
  assert.equal(clicks.length,0,label+' play was never clicked');
+ const before=await read(page,file);
+ assert.equal(before.rendered.fieldTime,0,label+' physical field clock is at t=0');
+ assert.equal(before.rendered.stepsRun,0,label+' no FDTD step has run');
+ await page.waitForTimeout(250);
+ const after=await read(page,file);
+ assert.deepEqual(after.rendered,before.rendered,label+' actual rendered physical state remains frozen');
 }
 function noFalseWaves(r,label,invalid){
  near(r.fieldTime,0,1e-12,label+' exact field clock');

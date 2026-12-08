@@ -1,4 +1,4 @@
-name: PhysForge Dot W02 true invalid-overlap and recovery (R170)
+name: PhysForge Dot W02 exact paused control and input recovery (R177)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

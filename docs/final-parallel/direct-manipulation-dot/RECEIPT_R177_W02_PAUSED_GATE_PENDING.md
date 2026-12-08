@@ -1,0 +1,3 @@
+# R177 real paused control and invalid-overlap recovery
+
+R170 exact raw runner failed before meaningful edit: the actual Web and file play control labels actions, idle is 运行 while an active simulation is 暂停, not an aria-pressed toggle. Accept only true enabled-but-idle control, no play action, t=0, zero solver steps and byte-identical rendered samples over a stable interval. No change to product. Exact isolated script `77cf1e1a2f512977e14c078f78a4a6b4fc84302f` still requires independent six-row overlap and authentic valid aperture recovery through actual inspector, followed by trusted canvas interaction with recovered handle. Only this final stock both entry points. No update to count prior actual result.
