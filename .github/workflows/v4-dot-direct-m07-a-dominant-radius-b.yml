@@ -1,4 +1,4 @@
-name: PhysForge Dot M07 classroom radius-B and static friction (R417 Web only)
+name: PhysForge Dot M07 classroom radius-B and static friction (R422 Web only)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

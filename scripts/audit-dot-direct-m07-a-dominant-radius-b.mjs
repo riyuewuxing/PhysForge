@@ -291,12 +291,12 @@ async function oneStaticStep(){
 }
 function expectedObserved(d){return {xA:d.xA,yA:d.yA,xB:d.xB,yB:d.yB,vxA:d.vxA,vyA:d.vyA,vxB:d.vxB,vyB:d.vyB};}
 async function resetAndVerify(){
-  const reset=page.getByRole('button',{name:'复位',exact:true});
+  const reset=offline?page.getByRole('button',{name:'复位',exact:true}):page.getByTestId('btn-reset');
   assert.equal(await reset.count(),1,'authentic reset control absent or ambiguous');
   const controlStart=await page.evaluate(()=>window.__m07ControlEvents.length);
   await reset.click();
   const events=await page.evaluate(i=>window.__m07ControlEvents.slice(i),controlStart);
-  assert.ok(events.some(e=>e.isTrusted&&e.label.includes('复位')),'reset was not an actual trusted UI click');
+  assert.ok(events.some(e=>e.isTrusted&&(offline?e.label.includes('复位'):e.label.includes('重置'))),'reset was not an actual trusted UI click');
   const state=await verifyStatic(RADIUS_B_TARGET,'after-reset-edited-stock');
   const p=viewportPoint(await read(),[RADIUS_B_TARGET,0]);
   await page.mouse.move(p.x,p.y);
@@ -329,7 +329,7 @@ try{
       const b=e.target instanceof Element?e.target.closest('button'):null;
       if(!b)return;
       const label=(b.innerText||b.textContent||'').trim();
-      if(label.includes('单步')||label.includes('前移')||label.includes('复位'))
+      if(label.includes('单步')||label.includes('前移')||label.includes('复位')||label.includes('重置'))
         window.__m07ControlEvents.push({type:'click',label,isTrusted:e.isTrusted,time:e.timeStamp});
     },true);
   });
