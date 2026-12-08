@@ -1,4 +1,4 @@
-name: PhysForge Dot object scalar controls isolated acceptance
+name: PhysForge Dot object scalar controls and geometry precedence R2
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

@@ -3011,10 +3011,11 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     if (directScalarRoot.current) {
       const source = p as SimulationPluginV2<ParamRecord, unknown>;
       const cur = latestRef.current;
-      directScalarSurface.current = {
-        source, params: pm, viewport: vp, layers: readDisplayedLayers(),
-        editable: frame !== null && frame.t === 0 && !cur.isPlaying && scrub === null && !masked && !requestedStoryDeckRef.current,
-      };
+      const layers=readDisplayedLayers();
+      const editable=frame !== null && frame.t === 0 && !cur.isPlaying && scrub === null && !masked && !requestedStoryDeckRef.current;
+      const panel=editable?readMeasuredObstacles().find(o=>o.role==='panel'&&o.rect.left>vp.width*.45&&o.rect.right>vp.width*.7):undefined;
+      directScalarSurface.current = {source, params:pm, viewport:vp, layers, editable, right:panel?.rect.left,
+        handles:editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layers) : []};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
     }
     if (canvas.dataset.m11FollowCardLayout && (drawState === null || p.meta.id !== 'mech-shm-resonance' || pm.mode !== 'pendulum-compare' ||

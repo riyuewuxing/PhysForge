@@ -516,8 +516,11 @@ export const SingleFileApp: React.FC = () => {
     }
     const vp = viewportRef.current;
     if (directScalarRoot.current) {
-      directScalarSurface.current = { source: targetPlugin as SimulationPluginV2, params: pm, viewport: vp, layers: new Set(layers),
-        editable: !!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked };
+      const source=targetPlugin as SimulationPluginV2;
+      const layerSet=new Set(layers);
+      const editable=!!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked;
+      directScalarSurface.current = { source, params:pm, viewport:vp, layers:layerSet, editable,
+        handles:editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : []};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
     }
     ctx.save();

@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
-import { worldToScreen, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
+import { worldToScreen, type ControlHandle, type NumberParamSpec, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 
 export type DirectScalarSurface = {
   source: SimulationPluginV2;
@@ -7,6 +7,8 @@ export type DirectScalarSurface = {
   viewport: Viewport;
   layers: ReadonlySet<string>;
   editable: boolean;
+  handles: readonly ControlHandle[];
+  right?: number;
 };
 
 export function positionDirectScalarControls(root: HTMLDivElement | null, surface: DirectScalarSurface | null) {
@@ -26,12 +28,26 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
       continue;
     }
     // Only the local control moves with the painted frame; React does not re-render at frame rate.
-    const left = Math.max(5, Math.min(viewport.width - 119, x + 12));
-    const editorWidth = Math.min(218, viewport.width - 10);
+    const right=Math.min(viewport.width,surface.right??viewport.width);
+    const bw=114,bh=30,pad=24;
+    if(right<bw+10){child.hidden=true;continue;}
+    const obstacles=surface.handles.map(h=>{
+      const points=[h.position,...(h.hitSegment?[h.hitSegment.from,h.hitSegment.to]:[])]
+        .map(p=>worldToScreen(p.x,p.y,viewport));
+      return {l:Math.min(...points.map(p=>p.x))-pad,r:Math.max(...points.map(p=>p.x))+pad,
+        t:Math.min(...points.map(p=>p.y))-pad,b:Math.max(...points.map(p=>p.y))+pad};
+    });
+    const candidates=[[x+12,y-15],[x-bw-12,y-15],[x+12,y-bh-32],[x-bw-12,y-bh-32],[x+12,y+32],[x-bw-12,y+32]]
+      .map(([l=0,t=0])=>({l:Math.max(5,Math.min(right-bw-5,l)),t:Math.max(5,Math.min(viewport.height-bh-5,t))}));
+    const place=candidates.find(({l,t})=>!obstacles.some(o=>l<o.r&&l+bw>o.l&&t<o.b&&t+bh>o.t));
+    // If no safe lane exists, don't steal a real geometry gesture. The inspector stays available.
+    if(!place){child.hidden=true;continue;}
+    const left=place.l;
+    const editorWidth = Math.min(218, right - 10);
     child.style.left = left + 'px';
     child.style.setProperty('--pf-direct-local-editor-width', editorWidth + 'px');
-    child.style.setProperty('--pf-direct-local-editor-left', (Math.max(5, Math.min(viewport.width - editorWidth - 5, left)) - left) + 'px');
-    child.style.top = Math.max(5, Math.min(viewport.height - 36, y - 15)) + 'px';
+    child.style.setProperty('--pf-direct-local-editor-left', (Math.max(5, Math.min(right - editorWidth - 5, left)) - left) + 'px');
+    child.style.top = place.t + 'px';
     child.style.setProperty('--pf-direct-local-rise', y > viewport.height / 2 ? 'auto' : '100%');
     child.style.setProperty('--pf-direct-local-fall', y > viewport.height / 2 ? '100%' : 'auto');
     child.hidden = false;

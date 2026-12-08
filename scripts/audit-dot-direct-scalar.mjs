@@ -37,14 +37,16 @@ async function check(model, file, cases, touch) {
       const png=file.replace('.html','')+'-'+c.key+(touch?'-touch':'-mouse')+'.png';
       const b=await page.screenshot({path:out+'/'+png});
       report.images.push({file:png,sha256:createHash('sha256').update(b).digest('hex')});
-      if(touch) await editor.locator('xpath=..').getByRole('button',{name:'应用'}).tap();else await editor.press('Enter');
+      if(touch) await editor.locator('xpath=..').getByRole('button',{name:'应用'}).tap();
+      else if(c.key==='n1')await editor.locator('xpath=..').getByRole('button',{name:'应用'}).click();
+      else await editor.press('Enter');
       await page.waitForFunction(({canvasId,c})=>{
         const e=document.querySelector('[data-testid="'+canvasId+'"]');
         const frame=JSON.parse(e?.dataset[c.frame]||'null');
         const side=document.querySelector('[data-testid="'+c.inspector+'"]');
-        return frame?.mode===c.mode&&frame.t===0&&Math.abs(frame[c.output]-c.expected)<1e-5&&Number(side?.value)===Number(c.value);
+        return frame?.mode===c.mode&&frame.t===0&&Math.abs(frame[c.output]-c.expected)<1e-5&&Number(side?.value)===Number(c.value)&&(!c.also||Math.abs(frame[c.also.key]-c.also.value)<1e-5);
       },{canvasId,c:{...c,inspector:(offline?'sf-param-':'param-slider-')+c.key}});
-      report.rows.push({key:c.key,value:Number(c.value),output:c.output,expected:c.expected,initialState:true,input:touch?'browser touch + number entry':'mouse + keyboard'});
+      report.rows.push({key:c.key,value:Number(c.value),output:c.output,expected:c.expected,also:c.also??null,initialState:true,input:touch?'browser touch + number entry':'mouse + keyboard'});
     }
   } finally { await ctx.close(); }
 }
@@ -54,10 +56,11 @@ try {
     {preset:'double-slit-interference',group:'slits',key:'slitSeparationMm',value:'0.75',invalid:'0.1',output:'fringeSpacingMm',expected:.6*1.5/.75,frame:'b3Rendered',mode:'double-slit'},
   ],false);
   await check('wave-vibration-coupling','wave.html',[
-    {preset:'interference-in-phase',group:'wave-sources',key:'phaseDiffDeg',value:'180',invalid:'375',output:'phaseDiffDeg',expected:180,frame:'waveRendered',mode:'interference'},
-    {preset:'transverse-slope-rule',group:'wave-frequency',key:'frequency',value:'1.7',invalid:'0.1',output:'frequency',expected:1.7,frame:'waveRendered',mode:'transverse'},
+    {preset:'interference-in-phase',group:'wave-sources',key:'phaseDiffDeg',value:'180',invalid:'375',output:'phaseDiffDeg',expected:180,also:{key:'analyticalAmplitude',value:0},frame:'waveRendered',mode:'interference'},
+    {preset:'doppler-sonic-boundary',group:'moving-source',key:'sourceSpeedRatio',value:'0.8',invalid:'1.25',output:'sourceSpeedRatio',expected:0.8,frame:'waveRendered',mode:'doppler'},
+    {preset:'transverse-slope-rule',group:'wave-frequency',key:'frequency',value:'1.7',invalid:'0.1',output:'frequency',expected:1.7,also:{key:'waveSpeed',value:1.7*2.4},frame:'waveRendered',mode:'transverse'},
   ],true);
-  assert.equal(report.rows.length,4);
+  assert.equal(report.rows.length,5);
   assert.deepEqual(report.errors,[]);
 } catch(e) {
   report.error=String(e.stack??e);

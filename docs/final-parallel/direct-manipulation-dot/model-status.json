@@ -1,0 +1,343 @@
+{
+  "scope": 42,
+  "definition": "Full per-parameter browser and physics contract; legacy presence and pilot tests do not count as complete",
+  "fullPass": 0,
+  "models": [
+    {
+      "id": "B1",
+      "model": "em-bounded-magnetic-field",
+      "legacySourceInventoryOnly": "launch-velocity, field-scale",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "B2",
+      "model": "circuit-dc-capacitor-mna",
+      "legacySourceInventoryOnly": "slider-resistor",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-circuit",
+      "pilot": null
+    },
+    {
+      "id": "B3",
+      "model": "optics-ray-studio",
+      "legacySourceInventoryOnly": "incident ray segment, slab thickness, prism apex, fiber width, object and focus points (verified run 48005366093)",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "MiCen",
+      "pilot": "553c1d77e26190972e2d4bb49c05bbb28dbcc2b1"
+    },
+    {
+      "id": "B4",
+      "model": "mech-free-sandbox",
+      "legacySourceInventoryOnly": "mass-ratio",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "B5",
+      "model": "builder-custom-ode-lab",
+      "legacySourceInventoryOnly": "initial-pos (includes initialVel in applicable templates)",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M01",
+      "model": "mech-kinematics-chase",
+      "legacySourceInventoryOnly": "initial-gap at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M02",
+      "model": "mech-dynamic-equilibrium",
+      "legacySourceInventoryOnly": "pull-angle",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-mechanics",
+      "pilot": null
+    },
+    {
+      "id": "M03",
+      "model": "mech-constrained-velocity",
+      "legacySourceInventoryOnly": "initial-angle at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-mechanics",
+      "pilot": null
+    },
+    {
+      "id": "M04",
+      "model": "mech-projectile-coupling",
+      "legacySourceInventoryOnly": "launch-vec at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M05",
+      "model": "mech-block-conveyor",
+      "legacySourceInventoryOnly": "carrier-initial-velocity at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-mechanics",
+      "pilot": null
+    },
+    {
+      "id": "M06",
+      "model": "mech-vertical-circular",
+      "legacySourceInventoryOnly": "radius-handle",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M07",
+      "model": "mech-conical-turntable",
+      "legacySourceInventoryOnly": "length, radius-a, radius-b at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M08",
+      "model": "mech-spring-separation",
+      "legacySourceInventoryOnly": "initial-compression at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M09",
+      "model": "mech-collision-recoil",
+      "legacySourceInventoryOnly": "impact-b at t=0 in oblique mode",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M10",
+      "model": "astro-orbital-mechanics",
+      "legacySourceInventoryOnly": "periapsis-speed, target-r2 at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "M11",
+      "model": "mech-shm-resonance",
+      "legacySourceInventoryOnly": "initial-angle at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "E01",
+      "model": "em-electrostatic-field",
+      "legacySourceInventoryOnly": "q1-pos, q2-pos",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-electrostatic",
+      "pilot": null
+    },
+    {
+      "id": "E02",
+      "model": "em-capacitor-millikan",
+      "legacySourceInventoryOnly": "top-plate-dist, top-plate-area, probe-p",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-electrostatic",
+      "pilot": null
+    },
+    {
+      "id": "E03",
+      "model": "em-ac-field-oscilloscope",
+      "legacySourceInventoryOnly": "eq-field",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "E04",
+      "model": "em-induction-double-rod",
+      "legacySourceInventoryOnly": "external-force-rod1 when positive",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "E05",
+      "model": "em-wireframe-rotation",
+      "legacySourceInventoryOnly": "loop-size",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "E06",
+      "model": "em-eddy-vortex-field",
+      "legacySourceInventoryOnly": "cyl-radius, pendulum-angle",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "E07",
+      "model": "em-ac-generator-rms",
+      "legacySourceInventoryOnly": "duty-cycle (square-wave mode)",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "E08",
+      "model": "em-transformer-grid",
+      "legacySourceInventoryOnly": "transformer-adjust",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "E09",
+      "model": "em-lc-rlc-oscillation",
+      "legacySourceInventoryOnly": "drive-omega in RLC mode",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-circuit",
+      "pilot": null
+    },
+    {
+      "id": "E10",
+      "model": "em-3d-magnetic-fields",
+      "legacySourceInventoryOnly": "particle-vperp (planar handle)",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "W01",
+      "model": "wave-vibration-coupling",
+      "legacySourceInventoryOnly": "wave-probe; new source-pair, amplitude and wavelength controls in source 29934694 (verification pending at audit time)",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "MiCen",
+      "pilot": "553c1d77e26190972e2d4bb49c05bbb28dbcc2b1"
+    },
+    {
+      "id": "W02",
+      "model": "wave-2d-ripple-fdtd",
+      "legacySourceInventoryOnly": "slit-sep",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-waveoptics",
+      "pilot": null
+    },
+    {
+      "id": "O01",
+      "model": "optics-wave-interference",
+      "legacySourceInventoryOnly": "wavelength-tune",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-waveoptics",
+      "pilot": null
+    },
+    {
+      "id": "T01",
+      "model": "thermo-piston-gas-laws",
+      "legacySourceInventoryOnly": "thermo-control (mode dependent)",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-thermo",
+      "pilot": null
+    },
+    {
+      "id": "T02",
+      "model": "thermo-cycles-kinetic-md",
+      "legacySourceInventoryOnly": "md-speed-scale, carnot-t-hot",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": "internal-thermo",
+      "pilot": null
+    },
+    {
+      "id": "N01",
+      "model": "modern-photoelectric-compton",
+      "legacySourceInventoryOnly": "compton-scatter-angle, anode-voltage-point, incident-wavelength",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "N02",
+      "model": "modern-rutherford-bohr",
+      "legacySourceInventoryOnly": "impact-param-b, probe-energy",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "N03",
+      "model": "modern-nuclear-recoil-decay",
+      "legacySourceInventoryOnly": "cloud-magnetic-field, half-life-slider, control-rod-absorption",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "legacySourceInventoryOnly": "mirror-coil-span, tokamak-major-radius",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "S02",
+      "model": "stse-em-devices-suite",
+      "legacySourceInventoryOnly": "device-b-field, device-e-field",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "S04",
+      "model": "stse-gravity-assist-rendezvous",
+      "legacySourceInventoryOnly": "impact-parameter (gravity-assist)",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "X01",
+      "model": "exp-mechanics-error-lab",
+      "legacySourceInventoryOnly": "tape-ruler-origin",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "X02",
+      "model": "exp-electrical-error-lab",
+      "legacySourceInventoryOnly": "vernier-jaw, micrometer-thimble",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "C01",
+      "model": "comp-rigid-rolling-slip",
+      "legacySourceInventoryOnly": "initial-velocity, initial-omega at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "C02",
+      "model": "comp-chaos-normal-coriolis",
+      "legacySourceInventoryOnly": "double-pendulum-bob1, double-pendulum-bob2 at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    },
+    {
+      "id": "C03",
+      "model": "comp-relativity-quantum-tunneling",
+      "legacySourceInventoryOnly": "spacetime-event, potential-height at t=0",
+      "acceptance": "OPEN_NOT_FULL",
+      "owner": null,
+      "pilot": null
+    }
+  ]
+}
