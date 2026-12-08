@@ -1,0 +1,72 @@
+{
+  "turn": 4,
+  "product": "583c3ef398dd15ecf5edc70b4cd5e7bc74dff7d6",
+  "buildSource": "fcd19b132732945121ded084155d8957f75da0c7",
+  "entry": "/PhysForge/assets/index-CZps2BkB.js",
+  "surfaces": {
+    "source": "ed2e801d67291334e21ce188657258e65092e33f",
+    "run": 48027781134,
+    "status": "3/3 success",
+    "artifacts": [
+      {
+        "name": "annotation",
+        "id": 16153425439,
+        "sha256": "51f930bab3dc7fc9222250c7bc31388739984e9a28af142f88b70a63fb4b60c0",
+        "report": "1dabc47f83237829f7c1d5973d3164324c02a8fd1b5c13790779dd25aa1dbe49",
+        "rows": 10,
+        "verifiedPng": 80,
+        "exportPairs": 10,
+        "clearByteExact": 10
+      },
+      {
+        "name": "drawers",
+        "id": 16152814289,
+        "sha256": "6633f1e75e98618c827654d8b080a68616e4c1cbc1fbc55750e73382f15b4344",
+        "report": "a9441560b491fc8b7270345eb8e988805c59a40fdc2b69163e84b39134d78600",
+        "rows": 30,
+        "verifiedPng": 72
+      },
+      {
+        "name": "gold",
+        "id": 16153016528,
+        "sha256": "15c466c43b1c9342cf16e2573aa74f0954cf5c613c6f32fc58fdbe334c613bd1",
+        "report": "1aec97a2a8fa2b68123ab28baa6b3d0a28605c61557fb8b93a11bba51d23cd98",
+        "rows": 4,
+        "verifiedPng": 11,
+        "unchangedOriginals": 4,
+        "status": "CAPTURED_NOT_SIGNED"
+      }
+    ]
+  },
+  "nativeExport": {
+    "source": "55aa74b5077db680933dfc29b894b672c5b9c6db",
+    "run": 48028141231,
+    "status": "3/3 success",
+    "models": 42,
+    "rows": 84,
+    "svgDownloads": 84,
+    "printPngDownloads": 6,
+    "verifiedFiles": 174,
+    "artifacts": [
+      {
+        "id": 16152601937,
+        "shard": 0,
+        "sha256": "614128db4053513b33bfec1f14093721425578335dedac92c27c8337b6244600",
+        "report": "beb026698b1bd7d7a7d24c9dd966959b141f5269252882c453a8850e33115533"
+      },
+      {
+        "id": 16153117765,
+        "shard": 1,
+        "sha256": "938e1dec4add3349b233fcc1fdbed6d7f02c2c699abc7c07d1cb9cbdbb5e9428",
+        "report": "c73266882d1cb737451697c7f447c567d5a91c169063b2f0b2f4b0bc2e8180fe"
+      },
+      {
+        "id": 16153930912,
+        "shard": 2,
+        "sha256": "42cd632b336778d98e31f56577a0797a3f7eaba4ae04fb12ef97a64298927eaa",
+        "report": "777dcea4a0595fe3da09adc940cd9698bc36379c8bba93b0e016077ff8f580df"
+      }
+    ]
+  },
+  "limitations": "Native SVG preview/download one named representative per model at 1024 chalkboard and 1733 projector, 6 actual print PNG; no claim all 256 dynamic export states, standalone HTML, or true DPI metadata for non-scoped models. Annotation freehand only, 10 viewport/theme/pointer combos, no physical device or complex multi-tool zoomed scenes. Gold captures unchanged originals compared manually: right panel content heights/typography, E04 rail/curve, B3 physically authored ray and B2 circuit topology and E10 field geometry differ; do not claim 1:1 pixel perfection. U5 Dot integration pending and no promotion."
+}
