@@ -1,0 +1,77 @@
+name: PhysForge UI S02 T1 canvas text scale diagnostic
+on:
+  push:
+    branches: ['cloud/v4-ui-reference-chat']
+    paths: ['.github/workflows/v4-ui-reference-s02-t01-text-scale.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  surfaces:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_UI_PRODUCT: '4ff55f2b949757ed17af6fdac9974801c8713b70'
+      PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-CUU5SDlW.js'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui-t04-stage-ink-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48031139686
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify exact source closure, 648 files and reference fonts
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git diff --name-only d95f13d3ee809a7512220634df7b33ddbea66e3e HEAD | tee /tmp/pf-delta.txt
+          test -z "$(grep -Ev '^(docs/final-parallel/ui-reference-chat/|scripts/audit-ui-(stage-formula|canvas-text-scale)\.mjs$|\.github/workflows/v4-ui-reference-s02-t01-(full-stage|wide-live|text-scale)\.yml$)' /tmp/pf-delta.txt)"
+          test "$(find apps/web/dist -type f | wc -l)" -eq 648
+          mkdir -p artifacts/premerge
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo '5260d1b713ee662e7e2c916db7abdb09e9d75fe5d512a154aac436e489d3f612  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+          grep -F "$PF_SHELL_EXPECTED_ENTRY" apps/web/dist/index.html > /dev/null
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Observe 2D canvas labels at three actual viewports
+        run: |
+          node --check scripts/audit-ui-canvas-text-scale.mjs
+          node scripts/audit-ui-canvas-text-scale.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-s02-t01-canvas-text-scale
+          path: |
+            artifacts/premerge/
+            artifacts/ui-s02-canvas-text-scale/
+          if-no-files-found: error
+          retention-days: 14
