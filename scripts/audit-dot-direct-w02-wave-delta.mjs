@@ -199,7 +199,7 @@ async function runWebCamera(page){
  await page.mouse.down();
  try{await page.mouse.move(to.x,to.y,{steps:10});}finally{await page.mouse.up();}
  await page.waitForFunction(()=>{const e=document.querySelector('[data-testid="simulation-canvas"]');
-  const v=JSON.parse(e?.dataset.rippleView||'null');return v&&Number.isFinite(v.offsetX)&&Number.isFinite(v.offsetY);},{timeout:6000});
+  const v=JSON.parse(e?.dataset.rippleView||'null');return v&&Number.isFinite(v.offsetX)&&Number.isFinite(v.offsetY);},null,{timeout:6000});
  const pan=await read(page,false),p0=pan.view;
  assert.ok(Math.abs(p0.offsetX-v0.offsetX)>2||Math.abs(p0.offsetY-v0.offsetY)>2,'trusted background drag actually pans the renderer camera');
  const pointer=await page.evaluate(()=>window.__w02WaveCameraTrace?.pointer||[]);
@@ -232,7 +232,7 @@ async function runWebCamera(page){
 async function selectWebPreset(page){
  await by(page,'preset-select').selectOption(PRESET);
  await page.waitForFunction(()=>{const c=document.querySelector('[data-testid="simulation-canvas"]');
-  const s=JSON.parse(c?.dataset.rippleRendered||'null');return s?.mode==='refraction-prism'&&s?.fieldTime===0;},{timeout:18000});
+  const s=JSON.parse(c?.dataset.rippleRendered||'null');return s?.mode==='refraction-prism'&&s?.fieldTime===0;},null,{timeout:18000});
 }
 async function playButton(page,file){
  return file?by(page,'sf-play-pause'):page.locator('[data-testid="topbar"] [data-testid="btn-play-pause"]');
