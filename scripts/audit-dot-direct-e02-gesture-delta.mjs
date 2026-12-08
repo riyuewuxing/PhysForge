@@ -196,8 +196,12 @@ async function canvasHitTests(page,host,points){
 }
 async function freePinchPair(page,v,b){
  const rejected=[];
- for(const fy of [.12,.18,.24,.32,.50,.68,.76,.82,.88]){
-  for(const fx of [.12,.18,.24,.32,.50,.68,.76,.82,.88]){
+ // Try canvas-safe pairs around the rendered scene center first. Anchoring a
+ // pinch in the far upper-left unnecessarily translates distant handles and
+ // can place them beneath the floating scope dock.
+ const fractions=[.50,.45,.55,.40,.60,.32,.68,.24,.76,.18,.82,.12,.88];
+ for(const fy of fractions){
+  for(const fx of fractions){
    for(const [dx,dy] of [[42,0],[36,12],[42,-12],[0,42],[0,52]]){
     const a={x:fx*v.width-dx/2,y:fy*v.height-dy/2},z={x:fx*v.width+dx/2,y:fy*v.height+dy/2};
     if(a.x<12||z.x>v.width-12||a.y<12||z.y>v.height-12||inBoxes(a,v.boxes)||inBoxes(z,v.boxes))continue;
@@ -286,12 +290,19 @@ async function nativePinch(page,cdp,host){
  const downsBeforeMove=(await events(page)).filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch');
  must(downsBeforeMove.length>=2&&new Set(downsBeforeMove.map(e=>e.pointerId)).size>=2&&downsBeforeMove.every(e=>e.targetCanvas),
   'Two ordered trusted contacts did not both begin on the actual canvas',{downs:downsBeforeMove,hits:pair.hits});
+ const startVector={x:points[1].x-first.x,y:points[1].y-first.y};
+ const startSpan=Math.hypot(startVector.x,startVector.y);
+ must(startSpan>8,'Pinch contacts are too close for a meaningful gesture',{startSpan,points});
+ const pinchFactor=1.18,mid={x:(first.x+points[1].x)/2,y:(first.y+points[1].y)/2};
+ // Scale the measured initial vector by only 18%. The former fixed 42→65px
+ // half-span inflated a ~42px pair to ~130px (over 3× zoom), pushing the live
+ // probe under the floating scope dock. Keep both contacts centered on their
+ // actual canvas-safe midpoint and preserve the pair orientation.
  for(let i=1;i<=8;i++){
-  const u=i/8,mid={x:(first.x+points[1].x)/2,y:(first.y+points[1].y)/2};
-  const half=42+(23*u),dy=12*u;
+  const u=i/8,factor=1+(pinchFactor-1)*u;
   await touchDispatch(cdp,'touchMove',[
-   {id:first.id,x:mid.x-half,y:mid.y-dy},
-   {id:points[1].id,x:mid.x+half,y:mid.y+dy}
+   {id:first.id,x:mid.x-startVector.x*factor/2,y:mid.y-startVector.y*factor/2},
+   {id:points[1].id,x:mid.x+startVector.x*factor/2,y:mid.y+startVector.y*factor/2}
   ]);
  }
  await touchDispatch(cdp,'touchEnd',[]);await page.waitForTimeout(200);
@@ -306,8 +317,11 @@ async function nativePinch(page,cdp,host){
   'Both native touch pointers were not captured and released distinctly',{caps,ups,ev});
  must(Math.abs(after.v.scale-before.v.scale)>.03||Math.abs(after.v.offsetX-before.v.offsetX)>2||Math.abs(after.v.offsetY-before.v.offsetY)>2,
   'Real two-contact gesture did not change the measured camera',{before:before.v,after:after.v});
+ const measuredScaleRatio=after.v.scale/before.v.scale;
+ must(Number.isFinite(measuredScaleRatio)&&measuredScaleRatio>0.8&&measuredScaleRatio<1.4,
+  'Modest native pinch unexpectedly produced a large camera scale jump',{before:before.v,after:after.v,measuredScaleRatio,pinchFactor});
  eqStaticPhysics('pinch must not mutate simulation',before.s,after.s);
- return{before:before.v,after:after.v,points:points.map(p=>({x:p.x,y:p.y,id:p.id})),domTargets:pair.hits,
+ return{before:before.v,after:after.v,pinchFactor,startSpan,measuredScaleRatio,anchor:mid,points:points.map(p=>({x:p.x,y:p.y,id:p.id})),domTargets:pair.hits,
   rejectedCandidates:pair.rejectedCandidates,touchEnvironment,startup:{touchEnvironment,firstPointerDown:down1.at(-1),firstCapture:cap1,nudge},
   pointerEvents:{down,captured:caps,released:ups}};
 }
