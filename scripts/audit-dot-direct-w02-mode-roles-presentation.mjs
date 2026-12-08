@@ -69,6 +69,7 @@ const read=async(p,file)=>by(p,canvasId(file)).evaluate(el=>({
   r:JSON.parse(el.dataset.rippleRendered||'null'),
   view:JSON.parse(el.dataset.rippleView||'null'),
   rect:el.getBoundingClientRect().toJSON(),
+  browserViewport:{width:window.innerWidth,height:window.innerHeight},
   buffer:[el.width,el.height]
 }));
 const sync=p=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
@@ -104,7 +105,7 @@ function worldToPage(sample,world){
   const local={x:ox+world.x*ppm,y:oy-world.y*ppm};
   const page={x:r.left+local.x,y:r.top+local.y};
   assert.ok(local.x>=0&&local.y>=0&&local.x<r.width&&local.y<r.height,'role handle point lies inside actual canvas rect');
-  assert.ok(page.x>=0&&page.y>=0&&page.x<1440&&page.y<900,'role handle point lies inside browser viewport');
+  assert.ok(page.x>=0&&page.y>=0&&page.x<sample.browserViewport.width&&page.y<sample.browserViewport.height,'role handle point lies inside actual browser viewport');
   return {world,local,page,ppm,viewport:{width:v.width,height:v.height,scale:v.scale,offsetX:v.offsetX,offsetY:v.offsetY},canvasRect:r};
 }
 async function canvasHit(p,file,point,label){
@@ -127,7 +128,7 @@ async function installPointerTrace(p,file){
   });
 }
 async function mouseDrag(p,start,end,label){
-  const traceBefore=await p.evaluate(()=>{window.__w02RoleTrace=[];});
+  await p.evaluate(()=>{window.__w02RoleTrace=[];});
   await p.mouse.move(start.page.x,start.page.y);
   await p.mouse.down();
   await p.mouse.move(end.page.x,end.page.y,{steps:8});
@@ -382,13 +383,11 @@ async function runPresentationSpot(browser,origin){
   try{
     opened=await openWeb(browser,origin,row);const p=opened.page;
     // Keep the same exact double-slit fixture; no solver steps or new presets.
-    await layoutEvidence(p,'w02-compact-1280x720',{width:1280,height:720});
-    row.compact={...await layoutEvidence(p,'w02-compact-1280x720',{width:1280,height:720})};
+    row.compact=await layoutEvidence(p,'w02-compact-1280x720',{width:1280,height:720});
     await p.setViewportSize({width:1920,height:1080});await sync(p);
     const largeBtn=by(p,'btn-big-screen');await largeBtn.waitFor({state:'visible',timeout:10000});
     await largeBtn.click();
-    const shell=by(p,'app-shell');
-    await p.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.classList.contains('big-screen-mode'),{timeout:10000});
+    await p.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.classList.contains('big-screen-mode'),undefined,{timeout:10000});
     const large=await layoutEvidence(p,'w02-large-big-screen-1920x1080',{width:1920,height:1080});
     row.large={...large,bigScreenMode:true};
     const fsBtn=by(p,'btn-fullscreen-speech');await fsBtn.waitFor({state:'visible',timeout:10000});await fsBtn.click();
