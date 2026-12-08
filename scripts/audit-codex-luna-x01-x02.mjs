@@ -187,8 +187,10 @@ const editDirectScalar = async (page, host, groupId, key) => {
   const stepBase = Number.isFinite(min) ? min : 0;
   const stepIndex = (original - stepBase) / step;
   const candidates = [...new Set([
+    stepBase + (Math.floor(stepIndex) - 1) * step,
     stepBase + Math.floor(stepIndex) * step,
-    stepBase + Math.ceil(stepIndex) * step
+    stepBase + Math.ceil(stepIndex) * step,
+    stepBase + (Math.ceil(stepIndex) + 1) * step
   ])].filter(value => Number.isFinite(value) && value >= min - 1e-9 && value <= max + 1e-9 && Math.abs(value - original) > 1e-9)
     .sort((a, b) => Math.abs(a - original) - Math.abs(b - original));
   const target = candidates[0];
