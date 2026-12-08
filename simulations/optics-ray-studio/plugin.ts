@@ -249,7 +249,7 @@ const paramSchema: readonly ParamFieldSpec<OpticsParams>[] = [
   {
     key: 'n1',
     kind: 'number',
-    label: '介质 1 / 玻璃折射率 n₁',
+    label: '介质 / 材料折射率 n₁（棱镜：589 nm基准）',
     unit: '',
     min: 1.0,
     max: 2.2,
