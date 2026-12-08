@@ -220,7 +220,11 @@ describe('F12 independently specified scattering and Lorentz evidence (prepared 
     const activeTd=new Set((plugin.getParamFields?.(td)??plugin.paramSchema).map(f=>f.key));
     expect(tdGroups.flatMap(g=>g.keys).every(k=>activeTd.has(k))).toBe(true);
     expect(tdGroups.flatMap(g=>g.keys)).not.toContain('barrierHeightV0');
-    expect(plugin.getControlHandles!(tdState,td).map(h=>h.id)).toContain('potential-height');
+    const potentialHandle=plugin.getControlHandles!(tdState,td).find(h=>h.id==='potential-height')!;
+    expect(potentialHandle.requiredLayer).toBe('main');
+    expect(potentialHandle.onDrag({x:Number.NaN,y:potentialHandle.position.y})).toEqual({barrierHeightV0:td.barrierHeightV0});
+    expect(potentialHandle.onDrag({x:potentialHandle.position.x,y:Number.POSITIVE_INFINITY})).toEqual({barrierHeightV0:td.barrierHeightV0});
+    expect(potentialHandle.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({barrierHeightV0:5});
     const moved=stepRelativityQuantum(tdState,td,.05).nextState;
     expect(moved.t).toBeGreaterThan(0);
     expect(plugin.getControlHandles!(moved,td)).toEqual([]);
@@ -232,7 +236,11 @@ describe('F12 independently specified scattering and Lorentz evidence (prepared 
     const activeSr=new Set((plugin.getParamFields?.(sr)??plugin.paramSchema).map(f=>f.key));
     expect(srGroups.flatMap(g=>g.keys).every(k=>activeSr.has(k))).toBe(true);
     expect(srGroups.flatMap(g=>g.keys)).not.toContain('eventX');
-    expect(plugin.getControlHandles!(createInitialState(sr),sr).map(h=>h.id)).toContain('spacetime-event');
+    const eventHandle=plugin.getControlHandles!(createInitialState(sr),sr).find(h=>h.id==='spacetime-event')!;
+    expect(eventHandle.requiredLayer).toBe('main');
+    expect(eventHandle.onDrag({x:Number.NaN,y:eventHandle.position.y})).toEqual({eventX:sr.eventX,eventCt:sr.eventCt});
+    expect(eventHandle.onDrag({x:eventHandle.position.x,y:Number.POSITIVE_INFINITY})).toEqual({eventX:sr.eventX,eventCt:sr.eventCt});
+    expect(eventHandle.onDrag({x:Number.MAX_VALUE,y:Number.MAX_VALUE})).toEqual({eventX:6,eventCt:8});
     const semantics=plugin.timeSemantics;
     expect(typeof semantics==='function'?semantics(sr):semantics).toBe('static-analytic');
   });
