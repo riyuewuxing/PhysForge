@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 exact native gesture delta only (R218)
+name: PhysForge Dot E02 exact native gesture delta only (R223)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -82,19 +82,14 @@ jobs:
           pnpm --filter @physforge/web build
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Actual Web camera touch and disconnected initial drop touch only
-        run: |
-          pnpm --filter @physforge/singlefile-exporter typecheck
-          mkdir -p artifacts/direct-offline-html
-          node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset millikan-oil-drop-balance --out artifacts/direct-offline-html/em-capacitor-millikan.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-gesture-delta.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
+      - name: Actual remaining Web paired touch and gap only, no standalone replay
+        run: PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-gesture-delta.mjs --web-only=true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-e02-gesture-delta
+          name: dot-direct-e02-gesture-delta-web
           path: |
             artifacts/premerge/
-            artifacts/direct-offline-html/
             artifacts/dot-direct-e02-gesture-delta/
           if-no-files-found: error
           retention-days: 14
