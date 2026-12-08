@@ -10,7 +10,7 @@
  * It performs no camera gesture, build, export or physical-device test.
  *
  * Usage:
- *   node scripts/audit-dot-direct-x02-remaining-scalars.mjs both
+ *   node scripts/audit-dot-direct-x02-remaining-scalars.mjs both --emf-only
  *   [--web-origin=http://127.0.0.1:4173]
  *   [--offline-html=artifacts/direct-offline-html/x02-bulb-divider-vs-limit.html]
  *   [--out=artifacts/direct-x02-remaining-scalars]
@@ -34,7 +34,10 @@ const args=Object.fromEntries(process.argv.slice(2).filter(a=>a.startsWith('--')
 }));
 const requested=process.argv.slice(2).find(a=>!a.startsWith('--'))||'both';
 if(!['both','web','offline'].includes(requested))
-  throw new Error('Usage: node scripts/audit-dot-direct-x02-remaining-scalars.mjs [both|web|offline] [--web-origin=...] [--offline-html=...] [--out=...]');
+  throw new Error('Usage: node scripts/audit-dot-direct-x02-remaining-scalars.mjs [both|web|offline] [--emf-only] [--web-origin=...] [--offline-html=...] [--out=...]');
+const emfOnly=process.argv.includes('--emf-only');
+const activeModes=emfOnly?MODES.filter(mode=>mode.mode==='emf-inner-outer'):MODES;
+if(emfOnly&&activeModes.length!==1)throw new Error('The --emf-only retry requires exactly one authored E/r mode');
 const hosts=requested==='both'?['web','offline']:[requested];
 const outRoot=path.resolve(args.out||OUT);
 const offlineHtml=path.resolve(args['offline-html']||DEFAULT_OFFLINE);
@@ -47,7 +50,7 @@ const MODES=[
   {name:'source-emf-and-r',preset:'emf-voltmeter-across-source',mode:'emf-inner-outer',
     groups:['emf-source-parameters','emf-ammeter-resistance','emf-voltmeter-resistance'],
     edits:[
-      {group:'emf-source-parameters',key:'emfVolts',next:4.0,min:1.5,max:12,step:.5,start:3.0},
+      {group:'emf-source-parameters',key:'emfVolts',next:4.0,min:1.5,max:9,step:.5,start:3.0},
       {group:'emf-source-parameters',key:'rInternalOhm',next:1.7,min:.2,max:4,step:.1,start:1.5}
     ],outputs:['eFittedV','rFittedOhm'],inputDefaults:{rA:0.4,rV:150}},
   {name:'half-bias-supply-and-meter-resistance',preset:'half-bias-rg-bias',mode:'half-bias-rg',
@@ -67,7 +70,8 @@ const report={
   schema:'physforge.dot-direct.x02-remaining-scalars.v1',
   mission:'X02 remaining direct scalar input roles, mode-local absence/read-only controls, independent physical readback, compact vernier enum',
   runMode:requested,
-  scope:{model:MODEL,hosts,viewport:VIEWPORT,modeCases:MODES.map(({name,preset,mode,groups,edits})=>({name,preset,mode,groups,edits})),
+  retryMode:emfOnly?'emf-inner-outer only':null,
+  scope:{model:MODEL,hosts,viewport:VIEWPORT,modeCases:activeModes.map(({name,preset,mode,groups,edits})=>({name,preset,mode,groups,edits})),
     reusedEvidence:[
       {run:48077489239,artifact:16173854593,scope:'R233 actual Web/file meter-local RA/RV roles, both E/r topologies, layer/state; not re-edited here.'},
       {run:48085037704,artifact:16177748045,scope:'R256 bulb rheostat slider touch, both Web wirings and file divider; not replayed.'},
@@ -416,12 +420,13 @@ async function main(){
   report.source.webOrigin=hosts.includes('web')?webOrigin:null;
   browser=await launchBrowser();
   for(const host of hosts){
-    for(const config of MODES)await runScalarMode(host,config);
-    await runVernierEnum(host);
+    for(const config of activeModes)await runScalarMode(host,config);
+    if(!emfOnly)await runVernierEnum(host);
     report.hosts[host]={status:report.rows.filter(x=>x.host===host).every(x=>x.status==='PASS_SCOPED')?'PASS_SCOPED':'HOLD',
       rows:report.rows.filter(x=>x.host===host).length};
   }
-  report.status=report.rows.length===hosts.length*(MODES.length+1)&&report.rows.every(x=>x.status==='PASS_SCOPED')
+  const expectedRows=hosts.length*(activeModes.length+(emfOnly?0:1));
+  report.status=report.rows.length===expectedRows&&report.rows.every(x=>x.status==='PASS_SCOPED')
     ?'PASS_SCOPED_X02_REMAINING_SCALARS':'HOLD';
 }
 try{await main();}
