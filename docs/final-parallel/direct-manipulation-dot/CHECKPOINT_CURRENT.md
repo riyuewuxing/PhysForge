@@ -34,3 +34,7 @@ Latest checkpoint: [R69–R72 scoped receipts](RECEIPT_R69_R72.md), with durable
 ## R101 authoritative tally
 
 [R99–R101 receipt](RECEIPT_R99_R101.md): 42/42 represented, 89/256 web, 86/256 file and both, 1/42 narrowly complete direct-specialty candidate, 6 explicit scope holds. This supersedes older counts above. B2 compact 9/9 per host, M11 representative view and E04 battery scope verified. Capacitor remains gated on actual-series energy closure; R100 E01 native touch raw review pending. Do not regenerate existing valid evidence or count CI alone.
+
+## R112 authoritative latest checkpoint
+
+[R108 verified E04 capacitor](RECEIPT_R108_R112.md), [R105 E01 touch](RECEIPT_R105_R107.md), [R107 B2 touch and remaining R110 delta](RECEIPT_R107_R110.md). Inventory: 42/42 represented; 90/256 web; 87/256 file and both; 1/42 narrowly strict C01 engineering candidate; six explicit holds. This supersedes earlier snapshot counts. R109/R110/R111 in-flight scopes are not counted before independent raw review.
