@@ -1,0 +1,3 @@
+# R183 T01 remaining exact four educational simulation stocks
+
+New actual dual-host scoped harness `c6ff9b951c31cde9f22d51ae6ffd149fec863e91` covers three independent idealized tube profiles and zero-operation virtual gas pump. It tests true local scalar and graphical angle on the measured simulation screen, correct column conservation as modeled, hydrostatics, volume, idealized gas constraints and unrelated readout protection; pump zero and one true operator count are distinct. These are simulated values, not handling advice, measurements or real procedures. Existing four thermodynamics stock proofs not repeated. Exact build, browser fixture and screenshot SHA, actual results before credit; no product change or official acceptance.
