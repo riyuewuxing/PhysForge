@@ -313,40 +313,55 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
       }
     }
   ],
+  // Scalar groups are mode-specific initial-condition inputs at the real
+  // visible primary body; geometric velocity/target-orbit controls stay handles.
+  getDirectScalarGroups:(params)=>params.mode==='binary-lagrange'?[{
+    id:'binary-system-inputs',label:'双星初始参数',keys:['massRatioQ','scaleRegime','r1Ratio'],
+    position:{x:-binaryMassRatio(params.massRatioQ),y:0},requiredLayer:'orbit'
+  }]:[{
+    id:params.mode==='hohmann-transfer'?'hohmann-orbit-scale':'kepler-orbit-scale',
+    label:'轨道尺度 / 中心天体',keys:['scaleRegime','r1Ratio'],
+    position:{x:0,y:0},requiredLayer:'orbit'
+  }],
   getControlHandles: (state, params) => {
-    if (state.tNorm > 1e-12) return [];
+    if (!Number.isFinite(state.tNorm) || state.tNorm !== 0) return [];
+    const finitePoint=(p:{x:number;y:number})=>Number.isFinite(p.x)&&Number.isFinite(p.y);
     if (params.mode === 'kepler-ellipse') {
+      const origin={x:state.xNorm,y:state.yNorm};
+      const speed=Math.hypot(state.vxNorm,state.vyNorm);
+      if(!finitePoint(origin)||!Number.isFinite(speed)||speed<=1e-12||!Number.isFinite(params.v0Ratio))return [];
+      const tangent={x:state.vxNorm/speed,y:state.vyNorm/speed};
+      const position={x:origin.x+.35*state.vxNorm,y:origin.y+.35*state.vyNorm};
       const vLabel = Math.abs(params.v0Ratio - Math.SQRT2) < 1e-4
         ? 'v₀/v_环=√2≈1.414'
         : `v₀/v_环=${params.v0Ratio.toFixed(2)}`;
-      return [
-        {
-          id: 'periapsis-speed',
-          label: vLabel,
-          position: { x: 1, y: 0.35 * params.v0Ratio },
-          origin: { x: 1, y: 0 },
-          handleKind: 'vector',
-          color: '#4ade80',
-          onDrag: (wp) => ({
-            v0Ratio: Number(Math.max(0.7, Math.min(1.45, wp.y / 0.35)).toFixed(2))
-          })
+      return [{
+        id:'periapsis-speed',label:vLabel,position,origin,hitSegment:{from:origin,to:position},
+        requiredLayer:'orbit',handleKind:'vector',color:'#4ade80',
+        onDrag:(wp)=>{
+          if(!finitePoint(wp))return {};
+          // Project onto the actual initialized tangent. Radial pointer noise
+          // cannot rotate the initial velocity or create a fictitious radial burn.
+          const projected=(wp.x-origin.x)*tangent.x+(wp.y-origin.y)*tangent.y;
+          const raw=projected/.35;
+          return Number.isFinite(raw)?{v0Ratio:Number(Math.max(.7,Math.min(1.45,raw)).toFixed(2))}:{};
         }
-      ];
+      }];
     }
     if (params.mode === 'hohmann-transfer' && state.hohmannPhase === 'transfer') {
       const r2 = Math.max(1.2, Math.min(3.5, params.r2OverR1));
-      return [
-        {
-          id: 'target-r2',
-          label: `r₂/r₁=${r2.toFixed(1)}`,
-          position: { x: -r2, y: 0 },
-          handleKind: 'point',
-          color: '#fbbf24',
-          onDrag: (wp) => ({
-            r2OverR1: Number(Math.max(1.2, Math.min(3.5, -wp.x)).toFixed(1))
-          })
+      if(!Number.isFinite(r2))return [];
+      const origin={x:0,y:0},position={x:-r2,y:0},halfTangent=.06;
+      return [{
+        id:'target-r2',label:`r₂/r₁=${r2.toFixed(1)}`,position,origin,
+        hitSegment:{from:{x:-r2,y:-halfTangent},to:{x:-r2,y:halfTangent}},
+        requiredLayer:'orbit',handleKind:'radius',color:'#fbbf24',
+        onDrag:(wp)=>{
+          if(!finitePoint(wp))return {};
+          const raw=Math.hypot(wp.x-origin.x,wp.y-origin.y);
+          return Number.isFinite(raw)?{r2OverR1:Number((Math.round(Math.max(1.2,Math.min(3.5,raw))*10)/10).toFixed(1))}:{};
         }
-      ];
+      }];
     }
     return [];
   },
