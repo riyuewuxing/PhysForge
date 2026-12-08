@@ -106,7 +106,7 @@ try{for(const c of cases){
       const p=prior.labels.find(x=>x.role===q.role&&x.text===q.text);gate(!!p&&Math.abs(q.fontPx-p.fontPx)<=.1,'model font changed '+q.text);
     }
     for(const d of state.defects)gate(prior.defects.includes(d),'new ink collision '+d);
-    if(scale>1.15)gate(state.defects.length===0,'large caption/model ink defects '+state.defects.join('; '));
+    gate(state.defects.length===0,'absolute caption/model ink defects '+state.defects.join('; '));
    }
    const file=[c.preset,c.width+'x'+c.height,c.theme,mode,interaction].join('--')+'.png',png=await p.screenshot({path:path.join(out,file)});state.screenshot={file,sha256:sha(png)};
    }
