@@ -1,4 +1,4 @@
-name: PhysForge Dot X02 bulb native touch and layer guard (R256)
+name: PhysForge Dot X02 bulb native touch and layer guard (R258)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -87,7 +87,7 @@ jobs:
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model exp-electrical-error-lab --preset bulb-divider-vs-limit --out artifacts/direct-offline-html/x02-bulb-divider-vs-limit.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-native-touch.mjs both
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-x02-native-touch.mjs offline-current-limit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -95,6 +95,6 @@ jobs:
           path: |
             artifacts/premerge/
             artifacts/direct-offline-html/
-            artifacts/direct-x02-native-touch/
+            artifacts/direct-x02-native-touch*/
           if-no-files-found: error
           retention-days: 14

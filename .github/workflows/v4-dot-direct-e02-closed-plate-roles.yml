@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 exact closed plate overlap and local scalar roles (R253)
+name: PhysForge Dot E02 exact closed source and hidden plates only (R258)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -87,7 +87,7 @@ jobs:
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
           node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/direct-offline-html/em-capacitor-millikan.html
-          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-closed-plate-roles.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
+          PHYSFORGE_BUILD_SHA="$GITHUB_SHA" node scripts/audit-dot-direct-e02-closed-plate-roles-retry.mjs --offline-html=artifacts/direct-offline-html/em-capacitor-millikan.html
       - uses: actions/upload-artifact@v4
         if: always()
         with:
