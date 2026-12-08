@@ -1,5 +1,12 @@
 # Dot 接手检查点 — 2026-12-08
 
+## Current checkpoint R480
+
+- Exact direct-specialty ledger: **15/42 whole**, **165/256 paired**, **168 Web**, **165 file**; separate from formal V4, no hold reclassification. No code outside the direct lane was changed.
+- E04 6/6 paired, R479 records 16/16 real Stage/native-file presentation across four sizes and 2/2 actual active touch capture/cancel with owning layer. Remaining general background camera and unsupported point-role contract are open; report serialization defect for earlier reset has been corrected without editing the original archive.
+- B4 6/6 paired, new local restitution validated vs actual four-ball contact on both hosts; raw standalone 2,497,386 bytes and 11/11 discovered tests. Full model presentation/contract not yet closed; do not repeat exact rail exit or existing signed evidence.
+- See [E04 verified scope](E04_PRESENTATION_CAPTURE_AND_RETRY_R479.md) and [B4 cradle witness](R480_B4_CRADLE_PAIRED.md). R479 C02/M06 independent retest not counted; N02 and E07 isolated audits are still running.
+
 分支 cloud/v4-direct-manipulation-dot；共同产品基准 124348e74b2736cd0447469c83bb3003cadbac04。读 [MISSION.md](MISSION.md) 与 [共同协议](../PARALLEL_UI_DIRECT_PROTOCOL.md)，随后读 ../integration/DIRECT_MANIPULATION_PLAN.md 的42模型初步源码盘点。该盘点并非实测全覆盖；所有适用模式/参数逐项实证。
 
 B3 已实现入射光段、玻璃砖厚度、棱镜顶角、纤芯半宽、物距和焦距；run48005366093 18/18 单测、29/29 web、13/13 offline、18/18 shell。W01 已实现初始波峰/波谷的 A/λ、对称双波源 d、探针。run48007162051 离线通过10/10 W01 和13/13 B3；web 初轮在右面板折叠未聚焦时失败，保留红证据。修正测试前置后 run48007683680 19/19 W01、29/29 B3、18/18 R19，类型/构建/四测试文件通过。运行时源码未再改；见 ../integration/session-direct-wave-20261208-receipt.json 和 session-direct-manipulation-20261208-t02-receipt.json。离线制品 B3 2180278、W01 2183212、B4 2484493 bytes（B4仅导出大小，非新交互验收）。
