@@ -1,4 +1,4 @@
-name: PhysForge Dot per-preset rolling controls and live contact R34
+name: PhysForge Dot per-preset rolling real painted world hit and contact R36
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

@@ -230,7 +230,7 @@ async function runT01(){
       // The real right stop is drawn at the cylinder wall; use the fixture's
       // own rendered physical volume and the independent fixed display inverse.
       const balancedP=101325+before.pistonMassKg*9.8/(before.pistonAreaCm2*1e-4);
-      const maxL=1.08*Math.max(before.pinVolumeL,before.volumeL,before.molesN*8.31446261815324*Math.max(before.initialTempK,before.targetTempK)*1000/balancedP);
+      const maxL=1.08*Math.max(10,before.molesN*8.31446261815324*Math.max(before.initialTempK,before.targetTempK)*1000/balancedP);
       const world=litres=>({x:-.65,y:-.96+litres*1.74/maxL});
       const projected=await mapWorldPoint(cv,'thermoDirectViewport',world(5)),end=await mapWorldPoint(cv,'thermoDirectViewport',world(7));
       const targets=await cv.evaluate(el=>JSON.parse(el.dataset.thermoDirectTargets||'null'));

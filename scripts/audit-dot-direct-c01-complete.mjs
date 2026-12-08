@@ -357,10 +357,21 @@ async function rejectOffGridScalar(page, group, key, invalid, unchanged, validVa
   return { key, invalid, valid: validValue, validity };
 }
 async function geometryDrag(context, page, canvas, color, worldTarget, key, expected) {
-  await refreshPaintedControls(page, canvas);
-  const handle = await findPaintedHandle(page, color);
-  const before = await readMechanics(page);
-  const start = await canvasPoint(canvas, before, { x: handle.x, y: handle.y });
+  const before=await readMechanics(page);
+  const rolling=await canvas.evaluate(el=>JSON.parse(el.dataset.rigidRollingRendered||'null'));
+  assert.ok(rolling?.t===0&&rolling.selected,'live painted rolling geometry required');
+  const selected=rolling.selected;
+  const handle=key==='v0Mps'?{x:rolling.v0*.03,y:1.24-.09}
+    : key==='omega0Radps'?{x:-rolling.omega0*rolling.R*.03,y:.91-.09}
+    : key==='radiusM'?{x:selected.center.x,y:selected.center.y+selected.radius}
+    : selected.trackEnd;
+  const start = await canvasPoint(canvas, before, handle);
+  if(key==='v0Mps'||key==='omega0Radps'){
+    const recorded=rolling.handles[key==='v0Mps'?'v':'omega'];
+    const rect=await canvas.boundingBox();
+    close(start.x,rect.x+recorded.x,1,'native start and painted speed arrow x');
+    close(start.y,rect.y+recorded.y,1,'native start and painted speed arrow y');
+  }
   const target = await canvasPoint(canvas, before, worldTarget);
   await pointerDrag(context, page, canvas, start, target);
   await waitParameter(page, key, expected);

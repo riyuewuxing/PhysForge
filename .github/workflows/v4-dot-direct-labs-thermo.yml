@@ -1,4 +1,4 @@
-name: PhysForge Dot offline piston painted-to-hit alignment and diagnostics R35
+name: PhysForge Dot offline piston exact current calibrated stop R36
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
