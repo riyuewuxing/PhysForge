@@ -1667,7 +1667,13 @@ input[type="range"].pf-slider::-moz-range-thumb {
 /* Keep the reference transport at 256px without making secondary actions
    tiny. The native overflow menu has full-size labeled controls. */
 @media (min-width:1000px) and (min-height:500px) and (orientation:landscape) {
-  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-controls"] { min-width:calc(256 * var(--pf-ref-unit)); }
+  #root [data-e10-compact-hero="true"] [data-testid="fullscreen-controls"] {
+    min-width:calc(256 * var(--pf-ref-unit));
+    /* Reference frame is 61u high; preserve the qualified width, action
+       hit sizes and bottom anchor. Center the existing controls in the frame. */
+    min-height:calc(61 * var(--pf-ref-unit));
+    align-items:center;
+  }
   #root [data-e10-compact-hero="true"] .pf-e10-stage-tools > summary { list-style:none; width:var(--pf-stage-hit); height:var(--pf-stage-hit); }
   #root [data-e10-compact-hero="true"] .pf-e10-stage-tools > summary::-webkit-details-marker { display:none; }
   #root [data-e10-compact-hero="true"] .pf-e10-stage-tool-menu { position:absolute; right:0; bottom:calc(100% + 8 * var(--pf-ref-unit)); min-width:calc(144 * var(--pf-ref-unit)); display:grid; gap:calc(3 * var(--pf-ref-unit)); }
