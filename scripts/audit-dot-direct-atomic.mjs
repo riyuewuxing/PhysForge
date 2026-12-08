@@ -198,6 +198,7 @@ async function auditN01Web(browser, origin, report) {
   const row = { id: 'modern-photoelectric-compton/photoelectric-sodium-violet', transport: 'web', status: 'HOLD' };
   try {
     await page.getByTestId('preset-select').selectOption('photoelectric-sodium-violet');
+    await waitParam(page, 'wavelengthNm', 405, 'param-slider-');
     const canvas = page.getByTestId('simulation-canvas');
     await page.waitForFunction(() => {
       const c = document.querySelector('[data-testid="simulation-canvas"]');
@@ -206,9 +207,9 @@ async function auditN01Web(browser, origin, report) {
         document.querySelector('[data-testid="param-slider-intensityRel"]');
     }, null, { timeout: 20000 });
     const before = await readSnapshot(canvas, 'quantumRendered', 'quantumView');
-    const wavelength0 = numberInput(page, 'wavelengthNm', 'param-slider-');
+    const wavelength0 = await numberInput(page, 'wavelengthNm', 'param-slider-');
     close('N01 preset wavelength', wavelength0, 405, 1e-6);
-    close('N01 preset intensity', numberInput(page, 'intensityRel', 'param-slider-'), 1.4, 1e-6);
+    close('N01 preset intensity', await numberInput(page, 'intensityRel', 'param-slider-'), 1.4, 1e-6);
     const initialOracle = assertPhotoPhysics(before.rendered, wavelength0, 'N01 initial');
     row.beforeImage = await screenshot(page, 'n01-web-before', report, 'simulation-canvas');
 
@@ -220,7 +221,7 @@ async function auditN01Web(browser, origin, report) {
     row.directHandle = { id: 'incident-wavelength', beforeWorld: fromWorld, targetWorld: toWorld };
     row.directPointer = await dragWorld(page, 'simulation-canvas', before, fromWorld, toWorld);
     await waitParam(page, 'wavelengthNm', targetWavelength, 'param-slider-');
-    const wavelengthAfter = numberInput(page, 'wavelengthNm', 'param-slider-');
+    const wavelengthAfter = await numberInput(page, 'wavelengthNm', 'param-slider-');
     const afterDrag = await readSnapshot(canvas, 'quantumRendered', 'quantumView');
     const wavelengthOracle = assertPhotoPhysics(afterDrag.rendered, wavelengthAfter, 'N01 after visible wavelength drag');
     close('N01 wavelength drag readback', wavelengthAfter, targetWavelength, 1e-6);
@@ -264,6 +265,7 @@ async function auditN02Web(browser, origin, report) {
   const row = { id: 'modern-rutherford-bohr/bohr-balmer-ensemble-vs-single', transport: 'web', status: 'HOLD' };
   try {
     await page.getByTestId('preset-select').selectOption('bohr-balmer-ensemble-vs-single');
+    await waitParam(page, 'probeEnergyEv', 12.09, 'param-slider-');
     const canvas = page.getByTestId('simulation-canvas');
     await page.waitForFunction(() => {
       const c = document.querySelector('[data-testid="simulation-canvas"]');
@@ -349,35 +351,55 @@ async function auditN01File(browser, exported, report) {
       const c = document.querySelector('[data-testid="sf-canvas"]');
       return c?.dataset.quantumRendered && document.querySelector('[data-testid="sf-param-wavelengthNm"]');
     }, null, { timeout: 20000 });
-    const before = await readSnapshot(canvas, 'quantumRendered', 'quantumView');
+    const before = await readSnapshot(canvas, 'quantumRendered', 'quantumDirectViewport');
     close('N01 file selected wavelength', before.rendered.wavelengthNm, 405, 1e-6);
     const oracle = assertPhotoPhysics(before.rendered, 405, 'N01 disconnected initial');
-    const initialCurrent = before.rendered.currentMa;
-    assert.ok(Number.isFinite(initialCurrent) && initialCurrent > 0, 'N01 file preset photocurrent absent');
     row.beforeImage = await screenshot(page, 'n01-file-before', report, 'sf-canvas');
 
     const canvasHandleSupport = await canvas.evaluate(el => el.classList.contains('touch-none'));
     row.canvasPointerHandle = canvasHandleSupport
-      ? 'UNVERIFIED: host exposes canvas pointer surface; this scalar-only file receipt cannot claim a painted-handle pass'
+      ? 'PENDING: direct Canvas pointer support detected; actual incident-wavelength drag is required below'
       : 'NOT_SUPPORTED: current single-file slice is not opted into canvas handle events';
-    assert.equal(canvasHandleSupport, false,
-      'single-file host now exposes canvas pointer input; add a real painted-handle test before signing this case');
+    let currentSnapshot = before;
+    let wavelengthActual = 405;
+    if (canvasHandleSupport) {
+      assert.ok(before.viewport, 'N01 single-file painted handle lacks its measured quantumDirectViewport payload');
+      const targetWavelength = 430;
+      const fromWorld = quantumWavelengthHandleWorld(wavelengthActual, before.viewport);
+      const toWorld = quantumWavelengthHandleWorld(targetWavelength, before.viewport);
+      row.directHandle = { id: 'incident-wavelength', beforeWorld: fromWorld, targetWorld: toWorld };
+      row.directPointer = await dragWorld(page, 'sf-canvas', before, fromWorld, toWorld);
+      await waitParam(page, 'wavelengthNm', targetWavelength, 'sf-param-');
+      wavelengthActual = await numberInput(page, 'wavelengthNm', 'sf-param-');
+      close('N01 file direct wavelength readback', wavelengthActual, targetWavelength, 1e-6);
+      currentSnapshot = await readSnapshot(canvas, 'quantumRendered', 'quantumDirectViewport');
+      row.wavelengthIndependentOracle = assertPhotoPhysics(currentSnapshot.rendered, wavelengthActual,
+        'N01 disconnected after painted visible-wavelength drag');
+      row.canvasPointerHandle = 'PASS: actual incident-wavelength canvas handle drag';
+      row.afterWavelengthImage = await screenshot(page, 'n01-file-after-wavelength', report, 'sf-canvas');
+      assert.notEqual(row.afterWavelengthImage, row.beforeImage,
+        'N01 disconnected canvas did not change after direct wavelength drag');
+    }
+    const currentBefore = currentSnapshot.rendered.currentMa;
+    assert.ok(Number.isFinite(currentBefore) && currentBefore > 0, 'N01 file visible-light photocurrent absent');
     const targetIntensity = 2.8;
     await clickApplyScalar(page, 'n01-photo-source', 'intensityRel', targetIntensity);
     await waitParam(page, 'intensityRel', targetIntensity, 'sf-param-');
-    const after = await readSnapshot(canvas, 'quantumRendered', 'quantumView');
+    const after = await readSnapshot(canvas, 'quantumRendered', 'quantumDirectViewport');
     close('N01 file local-source intensity readback', after.rendered.intensityRel, targetIntensity, 1e-6);
     const currentAfter = after.rendered.currentMa;
-    close('N01 file relative current proportionality', currentAfter / initialCurrent, 2, 2e-7);
-    assertPhotoPhysics(after.rendered, 405, 'N01 disconnected after intensity input');
+    close('N01 file relative current proportionality', currentAfter / currentBefore, 2, 2e-7);
+    assertPhotoPhysics(after.rendered, wavelengthActual, 'N01 disconnected after intensity input');
     row.actualReadback = after.rendered;
     row.independentOracle = oracle;
     row.localScalarDirectInput = { group: 'n01-photo-source', intensityBefore: 1.4, intensityAfter: targetIntensity,
-      currentBeforeMa: initialCurrent, currentAfterMa: currentAfter, ratio: currentAfter / initialCurrent,
+      currentBeforeMa: currentBefore, currentAfterMa: currentAfter, ratio: currentAfter / currentBefore,
       scope: 'relative intensity law only; absolute current curve is empirical'};
     row.afterImage = await screenshot(page, 'n01-file-after-intensity', report, 'sf-canvas');
     assert.deepEqual(errors, [], 'N01 disconnected file made an external request or raised a page error');
-    row.status = 'PASS_SCOPED_DISCONNECTED_FILE_SCALAR_AND_PHYSICS';
+    row.status = canvasHandleSupport
+      ? 'PASS_SCOPED_DISCONNECTED_FILE_HANDLE_SCALAR_AND_PHYSICS'
+      : 'PASS_SCOPED_DISCONNECTED_FILE_SCALAR_PHYSICS_NO_CANVAS_HANDLE';
   } catch (error) {
     row.error = String(error?.stack || error);
     row.browserErrors = errors;
@@ -397,7 +419,7 @@ async function auditN02File(browser, exported, report) {
       const c = document.querySelector('[data-testid="sf-canvas"]');
       return c?.dataset.atomicRendered && document.querySelector('[data-testid="sf-param-populationMode"]');
     }, null, { timeout: 20000 });
-    const before = await readSnapshot(canvas, 'atomicRendered', 'atomicView');
+    const before = await readSnapshot(canvas, 'atomicRendered', 'atomicDirectViewport');
     const initialOracle = assertBohrSpectrum(before.rendered, 6, 'ensemble', 'N02 disconnected ensemble');
     close('N02 disconnected resonant probe', before.rendered.excitationAccepted, 1, 0);
     close('N02 disconnected resonance level', before.rendered.reachedLevel, 3, 0);
@@ -405,29 +427,57 @@ async function auditN02File(browser, exported, report) {
 
     const canvasHandleSupport = await canvas.evaluate(el => el.classList.contains('touch-none'));
     row.canvasPointerHandle = canvasHandleSupport
-      ? 'UNVERIFIED: host exposes canvas pointer surface; this scalar-only file receipt cannot claim a painted-handle pass'
+      ? 'PENDING: direct Canvas pointer support detected; actual probe-energy drag is required below'
       : 'NOT_SUPPORTED: current single-file slice is not opted into canvas handle events';
-    assert.equal(canvasHandleSupport, false,
-      'single-file host now exposes canvas pointer input; add a real painted-handle test before signing this case');
     await clickApplyScalar(page, 'n02-bohr-emission', 'populationMode', 'single-atom', 'select');
-    const after = await readSnapshot(canvas, 'atomicRendered', 'atomicView');
     await page.waitForFunction(() => {
       const rendered = JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.atomicRendered || 'null');
       return rendered?.populationMode === 'single-atom' && rendered?.bohrLinesCount === 5;
     }, null, { timeout: 12000 });
-    const current = await readSnapshot(canvas, 'atomicRendered', 'atomicView');
+    let current = await readSnapshot(canvas, 'atomicRendered', 'atomicDirectViewport');
     const singleOracle = assertBohrSpectrum(current.rendered, 6, 'single-atom', 'N02 disconnected single atom');
     close('N02 group count remains population independent', current.rendered.totalCombinationLines, 15, 0);
     close('N02 independent ensemble-v-single line count', current.rendered.bohrLinesCount, 5, 0);
     close('N02 H-alpha remains unchanged', current.rendered.hAlphaNm, initialOracle.hAlphaNm, 0.02);
     close('N02 probe remains resonant and independent of emitter population', current.rendered.excitationAccepted, 1, 0);
+    row.afterPopulationImage = await screenshot(page, 'n02-file-after-population', report, 'sf-canvas');
+    assert.notEqual(row.afterPopulationImage, row.beforeImage,
+      'N02 disconnected spectrum did not change with single-atom population');
+
+    if (canvasHandleSupport) {
+      assert.ok(current.viewport, 'N02 single-file painted handle lacks its measured atomicDirectViewport payload');
+      const targetEnergy = 12.5;
+      const currentEnergy = current.rendered.probeEnergyEv;
+      row.directHandle = { id: 'probe-energy', beforeWorld: bohrProbeHandleWorld(currentEnergy),
+        targetWorld: bohrProbeHandleWorld(targetEnergy) };
+      row.directPointer = await dragWorld(page, 'sf-canvas', current,
+        bohrProbeHandleWorld(currentEnergy), bohrProbeHandleWorld(targetEnergy));
+      await waitParam(page, 'probeEnergyEv', targetEnergy, 'sf-param-');
+      current = await readSnapshot(canvas, 'atomicRendered', 'atomicDirectViewport');
+      close('N02 file direct probe-energy readback', current.rendered.probeEnergyEv, targetEnergy, 1e-6);
+      const transitions = Array.from({ length: 5 }, (_, index) => index + 2).map(n => ({
+        upperN: n, deltaEv: bohrTransitionEv(n), mismatchEv: Math.abs(targetEnergy - bohrTransitionEv(n))
+      }));
+      assert.ok(Math.min(...transitions.map(item => item.mismatchEv)) > BOHR_PHOTON_TOLERANCE_EV,
+        'N02 file direct probe input unexpectedly lies within a resonance');
+      close('N02 file off-resonant photon not absorbed', current.rendered.excitationAccepted, 0, 0);
+      close('N02 file off-resonant photon remains non-ionizing', current.rendered.ionized, 0, 0);
+      close('N02 file off-resonant photon transmits unchanged', current.rendered.transmittedPhotonEv, targetEnergy, 1e-8);
+      close('N02 file spectrum remains independent of probe', current.rendered.bohrLinesCount, 5, 0);
+      row.independentTransitionComparison = transitions;
+      row.canvasPointerHandle = 'PASS: actual probe-energy canvas handle drag';
+      row.afterProbeImage = await screenshot(page, 'n02-file-after-probe', report, 'sf-canvas');
+      assert.notEqual(row.afterProbeImage, row.afterPopulationImage,
+        'N02 disconnected canvas did not change after the painted probe-energy drag');
+    }
     row.actualReadback = current.rendered;
     row.independentEnsembleOracle = initialOracle;
     row.independentSingleOracle = singleOracle;
-    row.afterImage = await screenshot(page, 'n02-file-after-population', report, 'sf-canvas');
-    assert.notEqual(row.afterImage, row.beforeImage, 'N02 disconnected spectrum did not change with single-atom population');
+    row.afterImage = await screenshot(page, 'n02-file-after-all-inputs', report, 'sf-canvas');
     assert.deepEqual(errors, [], 'N02 disconnected file made an external request or raised a page error');
-    row.status = 'PASS_SCOPED_DISCONNECTED_FILE_SCALAR_AND_SPECTRUM';
+    row.status = canvasHandleSupport
+      ? 'PASS_SCOPED_DISCONNECTED_FILE_HANDLE_SCALAR_AND_SPECTRUM'
+      : 'PASS_SCOPED_DISCONNECTED_FILE_SCALAR_SPECTRUM_NO_CANVAS_HANDLE';
   } catch (error) {
     row.error = String(error?.stack || error);
     row.browserErrors = errors;
@@ -447,7 +497,7 @@ const report = {
   scientificScope: {
     n01: 'SI hc/lambda and Na work function independently check photon energy, threshold, Kmax and stopping potential; intensity current is tested by proportionality ratio only because the absolute current curve is empirical.',
     n02: 'Independent Bohr E_n=-13.6/n^2 eV transitions, 3→2 H-alpha wavelength, ensemble combinatorics and 0.005 eV photon resonance tolerance.',
-    fileHost: 'The offline host is checked with its authored local scalar controls. A missing canvas pointer class is recorded as unsupported rather than represented as a painted-handle pass.'
+    fileHost: 'The offline host is checked with its authored local scalar controls and, when its canvas advertises touch-none pointer support, the actual painted N01/N02 handles are dragged. Unsupported canvas input is explicitly recorded, never represented as a handle pass.'
   },
   fileExports: [], rows: [], images: [], errors: []
 };
