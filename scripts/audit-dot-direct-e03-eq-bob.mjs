@@ -45,10 +45,12 @@ function near(actual, expected, label, tolerance = 1e-8) {
 function rad(deg) { return deg * Math.PI / 180; }
 function worldToPage(view, rect, world) {
   const ppm = Math.min(view.width, view.height) * 0.24 * view.scale;
-  return {
-    x: rect.left + (0.45 * view.width + view.offsetX + world.x * ppm) * rect.width / view.width,
-    y: rect.top + (0.50 * view.height + view.offsetY - world.y * ppm) * rect.height / view.height
+  const point = {
+    x: rect.x + (0.45 * view.width + view.offsetX + world.x * ppm) * rect.width / view.width,
+    y: rect.y + (0.50 * view.height + view.offsetY - world.y * ppm) * rect.height / view.height
   };
+  assert.ok(Number.isFinite(point.x) && Number.isFinite(point.y), 'painted bob mapping requires finite client coordinates');
+  return point;
 }
 function expectedBob(length, angleDeg) {
   const theta = rad(angleDeg);
