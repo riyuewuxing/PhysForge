@@ -95,9 +95,10 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
   },
   getDirectScalarGroups:p=>{
     const state=createInitialState(p),scene=rollingScene(state,p),b=scene.selected;
-    // Keep the material editor beside the visible rim, out of the radius
-    // grab corridor and the upper angular/linear velocity rails.
-    const position=p.scenario==='incline-race'?{x:b.center.x,y:b.center.y+b.radius+.14}
+    // Keep the small on-object trigger above the race name row. A short
+    // rim offset hid the selected body's name in both web and file exports.
+    // The upper row is capped to the same physical diagram's safe extent.
+    const position=p.scenario==='incline-race'?{x:b.center.x,y:Math.min(2.28,b.center.y+b.radius+.52)}
       :{x:b.center.x+b.radius+.20,y:b.center.y};
     return p.scenario==='incline-race'
       ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main'}]

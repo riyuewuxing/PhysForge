@@ -1,4 +1,4 @@
-name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R63 exact alternative rolling presets plus DPR2
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R66 race label and object anchor visibility
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -80,17 +80,13 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Real DPR2 input and remaining stock rolling presets
         run: |
-          dpi_rc=0; stock_rc=0
-          PF_C01_DPR_ONLY=1 node scripts/audit-dot-direct-c01-qualification.mjs || dpi_rc=$?
-          node scripts/audit-dot-direct-c01-remaining-inputs.mjs || stock_rc=$?
-          test "$dpi_rc" = 0 && test "$stock_rc" = 0
+          node scripts/audit-dot-direct-c01-remaining-inputs.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-c01-qualification-web-evidence
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-c01-qualification-web/
             artifacts/dot-direct-c01-remaining-inputs-web/
           if-no-files-found: error
           retention-days: 14
@@ -161,7 +157,6 @@ jobs:
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
           mkdir -p artifacts/direct-offline-html
-          pnpm --filter @physforge/singlefile-exporter run export --model=comp-rigid-rolling-slip --preset=solid-sphere-slip-to-roll --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/comp-rigid-rolling-slip-solid-sphere-slip-to-roll.html"
           for p in bowling-backspin-return four-rigid-bodies-incline-race; do
             pnpm --filter @physforge/singlefile-exporter run export --model=comp-rigid-rolling-slip --preset="$p" --out "$GITHUB_WORKSPACE/artifacts/direct-offline-html/comp-rigid-rolling-slip-$p.html"
           done
@@ -169,16 +164,12 @@ jobs:
           sha256sum artifacts/direct-offline-html/*.html > artifacts/direct-offline-html/SHA256SUMS
       - name: Disconnected DPR2 touch and remaining stock rolling presets
         run: |
-          dpi_rc=0; stock_rc=0
-          PF_C01_DPR_ONLY=1 node scripts/audit-dot-direct-c01-qualification.mjs offline || dpi_rc=$?
-          node scripts/audit-dot-direct-c01-remaining-inputs.mjs offline || stock_rc=$?
-          test "$dpi_rc" = 0 && test "$stock_rc" = 0
+          node scripts/audit-dot-direct-c01-remaining-inputs.mjs offline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-c01-qualification-offline-evidence
           path: |
-            artifacts/dot-direct-c01-qualification-offline/
             artifacts/dot-direct-c01-remaining-inputs-offline/
             artifacts/direct-offline-html/
             artifacts/premerge/

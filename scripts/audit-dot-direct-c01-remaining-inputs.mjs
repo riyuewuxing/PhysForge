@@ -367,7 +367,14 @@ function assertRaceBounds(frame, label) {
 }
 async function assertLabelsAndHighlight(page, frame, label) {
   const expectedNames = shapes.map(shape => shape.name);
+  const c=page.getByTestId(canvasId);
+  const viewport=page.viewportSize();
+  const width=await c.evaluate(el=>el.width);
+  await page.setViewportSize({width:viewport.width+36,height:viewport.height});
+  await page.waitForFunction(({id,w})=>document.querySelector('[data-testid="'+id+'"]')?.width!==w,{id:canvasId,w:width});
   await page.evaluate(() => { window.__pfAuditText = []; window.__pfAuditCircles = []; });
+  await page.setViewportSize(viewport);
+  await page.waitForFunction(({id,w})=>document.querySelector('[data-testid="'+id+'"]')?.width===w,{id:canvasId,w:width});
   await page.waitForFunction(names => {
     const entries = window.__pfAuditText || [];
     return names.every(name => entries.some(entry => entry.text === name));
@@ -414,7 +421,7 @@ async function assertLabelsAndHighlight(page, frame, label) {
     if (body.shape === r.shape) assert.ok(selectedColors.includes(body.match.stroke),
       label + ': selected body outer arc has selected role color');
   }
-  return { selectedShape: r.shape, selectedName, selectedLabelColor: selectedLabel.fill, visualBodies: visual.map(body => ({
+  return { selectedShape: r.shape, selectedName, selectedLabelColor: selectedLabel.fill, textExtents:[...latest.values()], visualBodies: visual.map(body => ({
     shape: body.shape, screenCenter: { x: body.x, y: body.y }, screenRadius: body.radius,
     fillCalled: body.match.fillCalled, stroke: body.match.stroke
   })) };
@@ -422,35 +429,25 @@ async function assertLabelsAndHighlight(page, frame, label) {
 async function assertLocalAnchor(page, canvas, frame, label) {
   const group = page.getByTestId('direct-scalar-race-properties');
   await group.waitFor({ state: 'visible' });
-  const root = page.locator('[aria-label="模型局部参数"]').first();
-  const rootBox = await root.boundingBox();
   const canvasBox = await canvas.boundingBox();
-  const panelBox = await page.getByTestId('right-control-panel').boundingBox();
-  assert.ok(rootBox && canvasBox && panelBox, label + ': local-control, canvas, and inspector geometry available');
-  const r = frame.rolling, m = frame.mechanics;
-  const anchor = projected({ x: r.selected.center.x, y: r.selected.center.y + r.selected.radius + 0.14 }, m);
-  const right = panelBox.x - rootBox.x;
-  const candidates = [
-    [anchor.x + 12, anchor.y - 15],
-    [anchor.x - 114 - 12, anchor.y - 15],
-    [anchor.x + 12, anchor.y - 30 - 32],
-    [anchor.x - 114 - 12, anchor.y - 30 - 32],
-    [anchor.x + 12, anchor.y + 32],
-    [anchor.x - 114 - 12, anchor.y + 32]
-  ].map(([left, top]) => ({
-    left: Math.max(5, Math.min(right - 114 - 5, left)),
-    top: Math.max(5, Math.min(m.height - 30 - 5, top))
-  }));
-  const box = await group.boundingBox();
-  assert.ok(box, label + ': visible local selector has a real box');
-  const actual = { left: box.x - rootBox.x, top: box.y - rootBox.y };
-  assert.ok(candidates.some(point => Math.abs(actual.left - point.left) <= 3 && Math.abs(actual.top - point.top) <= 3),
-    label + ': local scalar group follows the actual selected object anchor and host collision layout; actual=' +
-      JSON.stringify(actual) + ' anchor=' + JSON.stringify(anchor) + ' candidates=' + JSON.stringify(candidates));
-  assert.ok(box.x >= canvasBox.x - 1 && box.x + box.width <= canvasBox.x + canvasBox.width + 1 &&
-    box.y >= canvasBox.y - 1 && box.y + box.height <= canvasBox.y + canvasBox.height + 1,
-    label + ': object-local inspector remains inside Canvas bounds');
-  return { anchor, actual, rightEdge: right, candidates, width: box.width, height: box.height };
+  const box=await group.boundingBox();
+  assert.ok(box && canvasBox, label + ': visible local trigger and actual Canvas bounds');
+  const r=frame.rolling,m=frame.mechanics;
+  const body=projected(r.selected.center,m);
+  const selectedName=shapes.find(x=>x.id===r.shape).name;
+  const text=await page.evaluate(name=>[...window.__pfAuditText].reverse().find(x=>x.text===name),selectedName);
+  assert.ok(text, label + ': visible selected shape name captured independently');
+  const canvasX=canvasBox.x,canvasY=canvasBox.y;
+  const minX=canvasX+text.x-text.width/2,maxX=canvasX+text.x+text.width/2;
+  const minY=canvasY+text.y-text.ascent,maxY=canvasY+text.y+text.descent;
+  const gap=Math.max(minX-(box.x+box.width),box.x-maxX,minY-(box.y+box.height),box.y-maxY);
+  assert.ok(gap>=2, label+': local trigger cannot occlude selected name; measured CSS gap='+gap);
+  assert.ok(box.x>=canvasX-1&&box.y>=canvasY-1&&box.x+box.width<=canvasX+canvasBox.width+1&&box.y+box.height<=canvasY+canvasBox.height+1,
+    label+': local trigger remains within the visible drawing area');
+  const distance=Math.hypot(box.x+box.width/2-canvasX-body.x,box.y+box.height/2-canvasY-body.y);
+  assert.ok(distance<150, label+': trigger remains attached to selected body; distance='+distance);
+  return {body,selectedName,chip:box,labelBox:{minX,maxX,minY,maxY},gap,distance};
+
 }
 async function canvasTarget(page, point) {
   return await page.evaluate(({ x, y }) => {
