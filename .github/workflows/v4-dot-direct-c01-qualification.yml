@@ -1,4 +1,4 @@
-name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R59 exact compact baseline and geometry undo
+name: PhysForge Dot native rolling reset and pointer-cancel lifecycle R62 close tools overlay after POE
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']

@@ -758,6 +758,9 @@ async function testPredictionMask(setup) {
   else {
     await page.getByTestId('btn-tools-menu').click();
     await page.getByTestId('btn-poe-mask').click();
+    // The tools popover remains open after selecting this toggle; intentionally
+    // dismiss it before measuring background gestures in a later viewport.
+    if(await page.getByTestId('btn-strobe').isVisible())await page.getByTestId('btn-tools-menu').click();
   }
   await reopen.waitFor({state:'hidden'});
   const overlay=offline?page.getByRole('button',{name:/POE 预测阶段/}):page.getByTestId('poe-mask-overlay');
