@@ -187,11 +187,14 @@ const initialApparatusDrag=inductionScope||relativitySlice||orbitCompareSlice||b
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
 const nativeCameraGestures=inductionScope||mechanicsSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
 const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
-// Limit standalone induction gestures to the supported horizontal, passive-guide classroom setups.
-const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery')&&p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0)&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
+// Native rod points are only available in passive, smooth, horizontal classroom setups.
+const passiveInductionGuide=(p:ParamRecord)=>p.externalForce===0&&p.frictionMu===0&&p.inclineDeg===0;
+const passiveInductionSingle=(p:ParamRecord)=>passiveInductionGuide(p)&&p.rodMode==='single'&&(p.circuitLoad==='capacitor'||p.circuitLoad==='battery');
+const passiveInductionDouble=(p:ParamRecord)=>passiveInductionGuide(p)&&p.rodMode==='double'&&p.circuitLoad==='resistor';
+const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||passiveInductionSingle(p)||passiveInductionDouble(p))&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||p.template==='harmonic-custom')&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
 // Keep the additional camera behavior inside the already eligible classroom slices.
 const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&
-  (!(inductionScope||mechanicsSlice)||directPhaseAllowed(p));
+  (!inductionScope||passiveInductionSingle(p))&&(!mechanicsSlice||directPhaseAllowed(p));
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
 const baseMeasuredScope=legacyScope||relativitySlice||advancedSlice||rollingSlice||electricalErrorSlice||mechanicsErrorSlice||circuitSlice||mechanicsSlice||odeSlice||chaseSlice||equilibriumSlice||constrainedSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||thermoSlice||thermalCycleSlice||atomicSlice||nuclearSlice||orbitCompareSlice;
