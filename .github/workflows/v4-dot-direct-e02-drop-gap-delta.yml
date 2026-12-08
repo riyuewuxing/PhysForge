@@ -1,4 +1,4 @@
-name: PhysForge Dot E02 real web disclosure delta only (R185)
+name: PhysForge Dot E02 real web disclosure delta only (R192)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
@@ -72,6 +72,10 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin current direct hosts without adopting Chat UI
+        run: |
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = f1f7df16aabd1a8d5e8d9f0312f275704ad9a815
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = fc3724963d19be3a22fdea9eb156bf6e56940408
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck

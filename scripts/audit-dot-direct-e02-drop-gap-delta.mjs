@@ -51,7 +51,7 @@ async function paint(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 async function payload(run) {
-  return run.page.getByTestId(run.canvas).evaluate(el => {
+  return run.page.getByTestId(run.canvas).evaluate((el, file) => {
     const objects = [];
     for (const [key, raw] of Object.entries(el.dataset)) {
       try {
@@ -62,13 +62,18 @@ async function payload(run) {
     const f = objects.find(x => Number.isFinite(x.value.t) &&
       Number.isFinite(x.value.voltageV) && Number.isFinite(x.value.capacitancePF) &&
       Number.isFinite(x.value.phiPV));
-    const v = objects.find(x => Number.isFinite(x.value.width) && Number.isFinite(x.value.height) &&
+    const hasViewport = x => Number.isFinite(x.value.width) && Number.isFinite(x.value.height) &&
       Number.isFinite(x.value.scale) &&
       (Number.isFinite(x.value.offsetX) || Number.isFinite(x.value.offsetRatioX)) &&
-      (Number.isFinite(x.value.offsetY) || Number.isFinite(x.value.offsetRatioY)));
+      (Number.isFinite(x.value.offsetY) || Number.isFinite(x.value.offsetRatioY));
+    // Web's Stage can retain another model's canvas dataset after route changes.
+    // Its first generic View object is not necessarily the viewport being painted
+    // now; use the E02-owned painted geometry as the source for direct hit mapping.
+    const v = file ? objects.find(hasViewport) : objects.find(x =>
+      x.key === 'capacitorView' && hasViewport(x) && Array.isArray(x.value.boxes));
     return { frameKey: f?.key || null, frame: f?.value || null,
       viewKey: v?.key || null, view: v?.value || null, datasetKeys: Object.keys(el.dataset) };
-  });
+  }, run.file);
 }
 async function frame(run) {
   const p = await payload(run);
@@ -219,13 +224,56 @@ async function open(browser, site, file, preset, html) {
   await paint(page);
   const p = await payload(run);
   assert.ok(p.frame, 'model rendered frame exists');
+  if (!file) assert.equal(p.viewKey, 'capacitorView',
+    'Web direct input must use the current E02-owned capacitorView, never a stale generic model View: ' + JSON.stringify(p.datasetKeys));
   assert.ok(p.view, 'actual model viewport data exists: ' + JSON.stringify(p.datasetKeys));
+  await assertLiveWebE02View(run, p);
   report.rows[key].frameKey = p.frameKey;
   report.rows[key].viewKey = p.viewKey;
   report.rows[key].datasetKeys = p.datasetKeys;
   await record(run, 'selected preset initial frame');
   return run;
 }
+async function assertLiveWebE02View(run, p) {
+  if (run.file) return;
+  const view = p.view;
+  assert.ok(Array.isArray(view?.boxes),
+    'current E02 capacitorView must include its model-owned painted geometry');
+  const boxId = run.preset.mode === 'drop' ? 'drop-dot' : 'gap-line';
+  const painted = view.boxes.find(box => box.id === boxId);
+  assert.ok(painted && [painted.left, painted.right, painted.top, painted.bottom].every(Number.isFinite),
+    'current E02 capacitorView must contain the visible ' + boxId + ' geometry; missing means the required model layer is not painted or the view is stale');
+  const canvasBox = await run.page.getByTestId(run.canvas).boundingBox();
+  assert.ok(canvasBox && canvasBox.width > 0 && canvasBox.height > 0, 'current E02 canvas bounds');
+  assert.ok(Math.abs(view.width - canvasBox.width) <= 1.5 && Math.abs(view.height - canvasBox.height) <= 1.5,
+    'capacitorView dimensions must match the current E02 canvas, not retained route data: ' +
+      JSON.stringify({ view: { width: view.width, height: view.height }, canvas: canvasBox }));
+  if (run.preset.mode === 'drop') {
+    eq(p.frame.t, 0, 'initial-height handle is only expected at current t=0');
+    assert.ok(Number.isFinite(p.frame.dropHeightMm) && Number.isFinite(p.frame.distanceMm) &&
+      p.frame.distanceMm > 0, 'live E02 rendered drop position readback');
+  }
+  const world = run.preset.mode === 'drop'
+    ? dropWorld({ distanceMm: p.frame.distanceMm, areaRatioS: p.frame.areaRatioS },
+        p.frame.dropHeightMm / p.frame.distanceMm)
+    : { x: -1.74, y: 0 };
+  const expected = pagePoint(run, world, view, canvasBox);
+  const paintedCenter = {
+    x: canvasBox.x + ((painted.left + painted.right) / 2) * canvasBox.width / view.width,
+    y: canvasBox.y + ((painted.top + painted.bottom) / 2) * canvasBox.height / view.height
+  };
+  const centerErrorPx = Math.hypot(expected.x - paintedCenter.x, expected.y - paintedCenter.y);
+  assert.ok(centerErrorPx <= 1.5,
+    'world-to-screen mapping must agree with the current painted E02 ' + boxId + ' anchor: ' +
+      JSON.stringify({ world, expected, paintedCenter, centerErrorPx, viewKey: p.viewKey }));
+  report.rows[run.key].viewWitness = {
+    key: p.viewKey, paintedGeometry: boxId, world,
+    expectedPage: expected, paintedCenterPage: paintedCenter, centerErrorPx,
+    canvasBounds: canvasBox, viewport: { width: view.width, height: view.height,
+      scale: view.scale, offsetX: view.offsetX, offsetY: view.offsetY }
+  };
+}
+
 function capGeometry(p) {
   const halfD = p.distanceMm * .001 * DISPLAY_LENGTH_PER_M / 2;
   const shift = 3 * (1 - Math.max(.05, Math.min(1, p.areaRatioS)));

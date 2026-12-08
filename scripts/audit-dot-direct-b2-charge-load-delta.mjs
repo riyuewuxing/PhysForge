@@ -13,7 +13,7 @@ const root = process.cwd();
 const out = path.join(root, 'artifacts/dot-direct-b2-charge-load-' + host);
 const canvasId = offline ? 'sf-canvas' : 'simulation-canvas';
 const paramId = key => (offline ? 'sf-param-' : 'param-slider-') + key;
-const cases = [
+const allCases = [
   {
     preset: 'rc-charging-curve', topology: 'rc-transient', mode: 'rc-charge',
     params: { emf: 10, internalR: 1, r1: 9, capacitance: 0.05, switchClosed: true },
@@ -40,7 +40,9 @@ const cases = [
         constraints: { min: 0, max: 20, step: 0.5 } }
     ]
   }
-];
+ ];
+const cases = offline ? allCases.filter(item => item.preset !== 'bridge-capacitor-polarity') : allCases;
+const reusedFileBridge = offline ? [{ preset: 'bridge-capacitor-polarity', status: 'REUSED_PASS_SCOPED_B2_CHARGE_LOAD', run: 48063680117, artifact: 16169162488 }] : [];
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const report = {
@@ -51,6 +53,8 @@ const report = {
   status: 'HOLD',
   scope: {
     cases: cases.map(item => item.preset),
+    hostMatrix: offline ? { bridgeCapacitance: 'REUSED_PASS_NOT_RUN', otherCases: 'RUN' } : { allThreeCases: 'RUN' },
+    reusedHostRows: reusedFileBridge,
     directRoles: [
       'RC charging R1 and C object-local initial-only controls with independent exact RC transient oracle',
       'DC bridge C object-local initial-only control with independent bridge KCL/KVL/Q/energy oracle',
@@ -96,6 +100,49 @@ async function screenshot(page, row, label) {
     width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
   report.images.push(item);
   row.images.push(item);
+}
+async function ensureInspectorOpen(page) {
+  const panelId = offline ? 'sf-parameter-panel' : 'right-control-panel';
+  const panel = page.getByTestId(panelId);
+  const wasVisible = await panel.isVisible().catch(() => false);
+  if (!wasVisible) {
+    const toggle = page.getByTestId(offline ? 'sf-toggle-parameters' : 'btn-tools-parameter-panel');
+    await toggle.waitFor({ state: 'visible' });
+    const expanded = await toggle.getAttribute('aria-expanded');
+    if (expanded !== 'true') await press(toggle);
+    await panel.waitFor({ state: 'visible' });
+  }
+  return { host, panelId, wasVisible, visibleAfter: await panel.isVisible(), actualDisclosure: !wasVisible };
+}
+async function captureCaseDiagnostics(page, phase) {
+  return page.evaluate(({ canvasId, panelId, toggleId, phase }) => {
+    const visible = el => {
+      const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+      return { visible: s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0,
+        rect: { x: r.x, y: r.y, width: r.width, height: r.height }, display: s.display, visibility: s.visibility };
+    };
+    const parse = value => { try { return value ? JSON.parse(value) : null; } catch { return { parseError: true }; } };
+    const canvas = document.querySelector('[data-testid="' + canvasId + '"]');
+    const panel = document.querySelector('[data-testid="' + panelId + '"]');
+    const toggle = document.querySelector('[data-testid="' + toggleId + '"]');
+    const directButtons = Array.from(document.querySelectorAll('button[data-testid^="direct-scalar-"]')).map(el => ({
+      id: el.getAttribute('data-testid'), text: el.innerText, expanded: el.getAttribute('aria-expanded'), ...visible(el)
+    }));
+    const parameters = Array.from(document.querySelectorAll('input[data-testid^="param-slider-"],input[data-testid^="sf-param-"]')).map(el => ({
+      id: el.getAttribute('data-testid'), type: el.type, value: el.value, checked: el.type === 'checkbox' ? el.checked : undefined,
+      labels: el.labels ? Array.from(el.labels).map(l => l.innerText).join(' | ') : '', ...visible(el)
+    }));
+    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"]')).map(el => ({
+      id: el.id || '', checked: el.checked, labels: el.labels ? Array.from(el.labels).map(l => l.innerText).join(' | ') : '',
+      wrappedLabel: el.closest('label')?.innerText || '', parentText: el.parentElement?.innerText || '', ...visible(el)
+    }));
+    return { phase, href: location.href, viewport: { width: innerWidth, height: innerHeight },
+      canvas: canvas ? { ...visible(canvas), b2Rendered: parse(canvas.dataset.b2Rendered), b2View: parse(canvas.dataset.b2View) } : null,
+      parameterPanel: panel ? visible(panel) : { missing: true },
+      disclosure: toggle ? { ...visible(toggle), expanded: toggle.getAttribute('aria-expanded'), text: toggle.innerText } : { missing: true },
+      directButtons, parameters, checkboxes, bodyText: (document.body.innerText || '').slice(0, 1800) };
+  }, { canvasId, panelId: offline ? 'sf-parameter-panel' : 'right-control-panel',
+    toggleId: offline ? 'sf-toggle-parameters' : 'btn-tools-parameter-panel', phase });
 }
 function inputFor(page, key) {
   return page.getByTestId(paramId(key));
@@ -272,7 +319,7 @@ async function applyDirectEdit(page, specEdit, expectedBefore, offline, row) {
   await screenshot(page, row, 'after-' + specEdit.key);
   return record;
 }
-async function discoverSwitch(page) {
+async function discoverSwitch(page, marker = /二极管|diode/i) {
   const inputs = page.locator('input[type="checkbox"]');
   const count = await inputs.count();
   const matches = [];
@@ -280,23 +327,25 @@ async function discoverSwitch(page) {
     const input = inputs.nth(i);
     const meta = await input.evaluate(el => {
       const labels = el.labels ? Array.from(el.labels).map(x => x.innerText).join(' ') : '';
-      let node = el.closest('label') || el.parentElement;
-      let nearby = '';
-      for (let depth = 0; node && depth < 3; depth++, node = node.parentElement) nearby += ' ' + (node.innerText || '');
-      return { id: el.id || '', labels, nearby, checked: el.checked, type: el.type };
+      const wrappedLabel = el.closest('label')?.innerText || '';
+      const parentText = el.parentElement?.innerText || '';
+      return { id: el.id || '', labels, wrappedLabel, parentText, checked: el.checked, type: el.type };
     });
-    if (/二极管|diode/i.test(meta.labels + ' ' + meta.nearby)) matches.push({ input, meta, index: i });
+    if (new RegExp(marker.source, marker.flags).test(meta.labels + ' ' + meta.wrappedLabel + ' ' + meta.parentText)) matches.push({ input, meta, index: i });
   }
-  assert.equal(matches.length, 1, 'one visible inspector checkbox is semantically labelled for the diode/lamp model switch');
+  assert.equal(matches.length, 1, 'one visible inspector checkbox is semantically labelled for the requested native switch');
   const found = matches[0];
+  assert.equal(found.meta.type, 'checkbox', 'switch is an actual native checkbox');
   const inputVisible = await found.input.isVisible();
-  const label = found.meta.id ? page.locator('label[for="' + found.meta.id.replace(/"/g, '\\"') + '"]') : page.locator('label').filter({ hasText: /二极管|diode/i }).first();
+  const byId = found.meta.id ? page.locator('label[for="' + found.meta.id.replace(/"/g, '\\"') + '"]') : page.locator('label').filter({ hasText: marker }).first();
+  const semanticLabel = page.locator('label').filter({ hasText: marker }).first();
+  const label = await byId.count() && await byId.isVisible().catch(() => false) ? byId : semanticLabel;
   const labelVisible = await label.count() ? await label.isVisible().catch(() => false) : false;
   assert.ok(inputVisible || labelVisible, 'actual user-facing switch control or its associated label is visible');
   const bounds = inputVisible ? await found.input.boundingBox() : await label.boundingBox();
   assert.ok(bounds && bounds.width > 0 && bounds.height > 0, 'visible toggle hit target has real screen bounds');
-  return { locator: found.input, label, labelVisible, inputVisible,
-    current: Boolean(found.meta.checked), description: (found.meta.labels + ' ' + found.meta.nearby).trim(), bounds };
+  return { locator: found.input, label, labelVisible, inputVisible, nativeType: found.meta.type,
+    current: Boolean(found.meta.checked), description: (found.meta.labels + ' ' + found.meta.wrappedLabel + ' ' + found.meta.parentText).trim(), bounds };
 }
 async function setSwitch(page, desired, record) {
   const checked = await record.locator.isChecked();
@@ -309,11 +358,11 @@ async function setSwitch(page, desired, record) {
     }
   }
   assert.equal(await record.locator.isChecked(), desired, 'actual inspector checkbox now equals requested diode/lamp mode');
-  return { label: record.description, bounds: record.bounds, checked: desired,
+  return { label: record.description, bounds: record.bounds, nativeType: record.nativeType, checked: desired,
     interaction: record.inputVisible ? 'Playwright check/uncheck of native visible checkbox' : 'click associated rendered label for native checkbox' };
 }
 async function run(spec) {
-  const row = { preset: spec.preset, topology: spec.topology, host, status: 'HOLD', images: [], edits: [] };
+  const row = { preset: spec.preset, topology: spec.topology, host, status: 'HOLD', phase: 'new-context', images: [], edits: [] };
   const context = await browser.newContext({
     offline, hasTouch: true, locale: 'zh-CN', viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1, serviceWorkers: 'block'
@@ -338,10 +387,14 @@ async function run(spec) {
       const bytes = fs.readFileSync(fixture);
       report.fileFixtures[spec.preset] = { path: path.relative(root, fixture), bytes: bytes.length, sha256: sha(bytes) };
       await page.goto(pathToFileURL(fixture).href, { waitUntil: 'domcontentloaded' });
+      row.phase = 'open-actual-parameter-disclosure';
+      row.inspectorDisclosure = await ensureInspectorOpen(page);
       assert.equal(await page.locator('[data-preset-id="' + spec.preset + '"]').getAttribute('aria-pressed'), 'true',
         'exact offline stock fixture selected');
     } else {
       await page.goto(site.origin + '/PhysForge/?model=' + encodeURIComponent(model), { waitUntil: 'domcontentloaded' });
+      row.phase = 'open-actual-parameter-disclosure';
+      row.inspectorDisclosure = await ensureInspectorOpen(page);
       await page.getByTestId('preset-select').selectOption(spec.preset);
       assert.equal(await page.getByTestId('preset-select').inputValue(), spec.preset, 'exact web stock preset selected');
     }
@@ -349,6 +402,7 @@ async function run(spec) {
       const el = document.querySelector('[data-testid="' + id + '"]');
       return el?.dataset.b2Rendered && JSON.parse(el.dataset.b2Rendered || 'null')?.topology === topology;
     }, { id: canvasId, topology: spec.topology });
+    row.phase = 'verify-stock-parameters';
     for (const [key, expected] of Object.entries(spec.params)) {
       if (key === 'switchClosed') continue;
       close(await readParam(page, key), expected, 'exact stock parameter ' + key);
@@ -358,15 +412,18 @@ async function run(spec) {
     close(stock.t, 0, 'stock state begins at initial epoch');
     row.stockState = stock;
     if (spec.mode === 'rc-charge') {
-      const chargeSwitch = await discoverSwitch(page);
+      row.phase = 'verify-actual-rc-charge-switch';
+      const chargeSwitch = await discoverSwitch(page, /充电初态/i);
       assert.equal(chargeSwitch.current, true, 'RC charging stock actually selects closed/charging initial mode');
-      row.stockChargeSwitch = { label: chargeSwitch.description, bounds: chargeSwitch.bounds, checked: chargeSwitch.current };
+      row.stockChargeSwitch = { label: chargeSwitch.description, bounds: chargeSwitch.bounds, nativeType: chargeSwitch.nativeType, checked: chargeSwitch.current };
     }
     await screenshot(page, row, 'stock');
     for (const item of spec.edits) {
+      row.phase = 'read-stock-before-edit:' + item.key;
       const before = await readParam(page, item.key);
       close(before, item.key === 'r1' ? spec.params.r1 : item.key === 'capacitance' ? spec.params.capacitance : spec.params.sliderR,
         'selected stock value before direct edit');
+      row.phase = 'direct-edit:' + item.key;
       await applyDirectEdit(page, item, before, offline, row);
     }
     const p = { ...spec.params };
@@ -381,9 +438,10 @@ async function run(spec) {
     }
     await screenshot(page, row, 'after-all-direct-edits');
     if (spec.mode === 'nonlinear-lamp') {
-      const toggle = await discoverSwitch(page);
+      row.phase = 'discover-actual-inspector-switch';
+      const toggle = await discoverSwitch(page, /二极管|diode/i);
       assert.equal(toggle.current, false, 'nonlinear lamp stock selector begins in lamp state');
-      row.switchBefore = { label: toggle.description, bounds: toggle.bounds, checked: toggle.current };
+      row.switchBefore = { label: toggle.description, bounds: toggle.bounds, nativeType: toggle.nativeType, checked: toggle.current };
       row.switchTransitions = [];
       for (const mode of ['diode', 'lamp']) {
         const desired = mode === 'diode';
@@ -421,12 +479,13 @@ async function run(spec) {
     const reset = fields((await frame()).state);
     for (const item of spec.edits) close(await readParam(page, item.key), item.value,
       'reset retains exact object-local ' + item.key);
+    row.phase = 'actual-dynamics';
     for (const item of spec.edits) assert.equal(await page.getByTestId('direct-scalar-' + item.group).isVisible(), true,
       item.group + ' initial-only direct editor returns at reset');
     if (spec.mode === 'rc-charge') row.afterReset = assertRc(reset, p, 0, 'RC reset after dynamics preserves edited R1/C');
     else if (spec.mode === 'bridge-charge') row.afterReset = assertBridge(reset, p, 0, 'bridge reset after dynamics preserves edited C');
     else {
-      assert.equal((await discoverSwitch(page)).current, false, 'reset preserves final actual lamp selector choice');
+      assert.equal((await discoverSwitch(page, /二极管|diode/i)).current, false, 'reset preserves final actual lamp selector choice');
       row.afterReset = assertNonlinear(reset, p, 'lamp', 'nonlinear reset preserves Rp and lamp mode');
     }
     await screenshot(page, row, 'reset-with-edits-retained');
@@ -435,10 +494,27 @@ async function run(spec) {
   } catch (error) {
     row.status = 'HOLD';
     row.error = String(error.stack || error);
+    row.diagnostics = await captureCaseDiagnostics(page, row.phase || 'unknown').catch(diagnosticError => ({ captureError: String(diagnosticError) }));
     row.partialFrame = await frame().catch(() => null);
     await screenshot(page, row, 'HOLD').catch(() => {});
     return row;
   } finally {
+    if (row.inspectorDisclosure?.actualDisclosure) {
+      try {
+        const panel = page.getByTestId(row.inspectorDisclosure.panelId);
+        const toggle = page.getByTestId(offline ? 'sf-toggle-parameters' : 'btn-tools-parameter-panel');
+        if (await panel.isVisible().catch(() => false)) {
+          if (await toggle.getAttribute('aria-expanded') === 'true') await press(toggle);
+          await panel.waitFor({ state: 'hidden' });
+        }
+        row.inspectorRestored = { originalVisible: row.inspectorDisclosure.wasVisible, restoredVisible: await panel.isVisible().catch(() => false), actualDisclosureReversed: true };
+      } catch (restoreError) {
+        row.inspectorRestoreError = String(restoreError.stack || restoreError);
+        row.status = 'HOLD';
+      }
+    } else if (row.inspectorDisclosure) {
+      row.inspectorRestored = { originalVisible: true, restoredVisible: await page.getByTestId(row.inspectorDisclosure.panelId).isVisible().catch(() => false), actualDisclosureReversed: false };
+    }
     await context.close();
   }
 }
