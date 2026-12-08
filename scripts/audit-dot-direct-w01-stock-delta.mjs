@@ -160,6 +160,15 @@ async function dragProbe(page,offline,row,targetX,targetY) {
   } finally {
     await page.mouse.up();
   }
+  let renderError=null;
+  try {
+    await page.waitForFunction(({id,targetX,targetY,receiverYEditable,priorReceiverY})=>{
+      const canvas=document.querySelector('[data-testid="'+id+'"]');
+      const state=JSON.parse(canvas?.dataset.waveRendered||'null');
+      return state&&Math.abs(state.probeX-targetX)<1e-6&&
+        (receiverYEditable?Math.abs(state.receiverY-targetY)<1e-6:Math.abs(state.receiverY-priorReceiverY)<1e-6);
+    },{id:canvasId(offline),targetX,targetY,receiverYEditable,priorReceiverY:before.rendered.receiverY});
+  } catch(error) { renderError=error; }
   const after=await read(page,offline);
   const expected={probeX:targetX,receiverY:receiverYEditable?targetY:before.rendered.receiverY,t:0};
   recordTrace(row,'native-probe-drag',after,expected,{
@@ -168,6 +177,7 @@ async function dragProbe(page,offline,row,targetX,targetY) {
     pointerTargetWorld:{x:targetX,y:targetY}
   });
   row.actualInputsAfterDirectEdit=after.rendered;
+  if(renderError)throw renderError;
   await expectParam(page,offline,'probeX',targetX);
   if(receiverYEditable)await expectParam(page,offline,'probeY',targetY);
   assert.ok(close(after.rendered.probeX,targetX,1e-6),'rendered probe x must follow actual pointer');
@@ -206,14 +216,20 @@ async function editPhaseByObjectScalar(page,offline,row) {
   await field.fill('150');
   assert.equal(await field.evaluate(el=>el.validity.valid),true,'valid phase input must satisfy the actual HTML constraints');
   await field.locator('xpath=..').getByRole('button',{name:'应用'}).click();
-  let paramError=null;
-  try { await expectParam(page,offline,'phaseDiffDeg',150); } catch(error) { paramError=error; }
+  const stateChecks=await Promise.allSettled([
+    expectParam(page,offline,'phaseDiffDeg',150),
+    page.waitForFunction(id=>{
+      const canvas=document.querySelector('[data-testid="'+id+'"]');
+      const state=JSON.parse(canvas?.dataset.waveRendered||'null');
+      return state&&state.phaseDiffDeg===150&&state.t===0;
+    },canvasId(offline))
+  ]);
   const state=await read(page,offline);
   recordTrace(row,'initial-only-phase-scalar-readback',state,{phaseDiffDeg:150,t:0},{
     group:'wave-sources',key:'phaseDiffDeg',from:180,to:150,units:'deg',limits,
     invalidOverflowRejected:overflow.overflow,invalidStepRejected:stepMismatch.stepMismatch
   });
-  if(paramError)throw paramError;
+  for(const result of stateChecks)if(result.status==='rejected')throw result.reason;
   assert.equal(state.rendered.phaseDiffDeg,150);
   assert.equal(state.rendered.t,0,'phase source-local edit is initial-state only in this actual interaction');
   row.actualInputsAfterDirectEdit=state.rendered;
