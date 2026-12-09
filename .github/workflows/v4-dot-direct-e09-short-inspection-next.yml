@@ -98,3 +98,5 @@ jobs:
 # Verify owner reachability on both viewport controls.
 
 # Compact-only lane and open/cancel negative control.
+
+# Inspect whole editor region, not its child forms.
