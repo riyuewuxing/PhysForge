@@ -1,0 +1,10 @@
+# Round 12 evidence reuse checkpoint (no acceptance added)
+Pinned current direct product at `008c359d46026a029f459ab8f7311f75f6deab9d`; between this and R714 only plan/checkpoint material and a test helper changed. Sources below were checked again by the coordinator via GitHub blob metadata and public workflow records, not dynamically replayed.
+
+| Case | Verified provenance on current branch | Reuse boundary |
+|---|---|---|
+| E03 approved static classroom equivalent-gravity | The previously reviewed paired [R537](./R537_M07_COMPLETE_E03_SCOPE_E06_ALL_ROWS.md) archive 16232987959 is currently downloadable, public run 48196587321 succeeded. Both exact authored presets `b1fe169f3fc8e9373c69798a60bc2773f11f9f86` and engine `5265987e9a0f1d51e138502e885f01e991d407d0` match the executed source. The plugin changed from `2dcf4439ee7c7f976bdb4154aad414e3d77bf999` to `9ff419a6669e19f75ec71fcb6eb5e47d49fd5a93`. | Prior verified physical result stays attributed to its source; don't promote it to newest native layout based on unchanged engine/presets. Do not run any new scope because a status says NOT_RUN. |
+| M10 approved static classroom file view | Current model `1a43a1385627f0cd04f4bfee53057b0c50c16501` and standalone host `74c22781c93337dca066b22ae2c88192dfdc5e59` match [R677](./R677_M10_STATIC_COMPACT_FILE_EDITOR_CLEAR.md) and [R714](./R714_M10_STATIC_FILE_BROWSER_NATIVE_TOUCH.md); both public artifacts 16245031558 and 16247885444 remain downloadable. | Reuse static layout and measured browser touch only. No new visual inspection, physical test, or other modes. |
+| S04 approved passive static Web view | Current model `2b0aa7e16ed62d22537f90aea33daff434dfb725` matches [R668](./R668_S04_STATIC_OWNER_CAPTION_CLEAR.md); public artifact 16243827304 remains downloadable. | Reuse closed-owner proof only; Chat divergent product still needs authorized combined test. No actuation or other scopes. |
+
+This checkpoint records source/artifact compatibility, not an additional real run. 31/42 whole and 225/256 paired unchanged.
