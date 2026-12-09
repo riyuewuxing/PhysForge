@@ -141,10 +141,11 @@ async function readInputs(page, host) {
 function normalizePhysics(frame, inputs) {
   const p = frame.rendered;
   assert.ok(p, 'actual rendered magnetic field state is published');
-  const position = vec(p.x, p.y, p.z);
-  const velocity = vec(p.vx, p.vy, p.vz);
-  const actualB = vec(p.bxT, p.byT, p.bzT);
-  const actualA = vec(p.ax, p.ay, p.az);
+  const nested=Boolean(p.position&&p.velocity&&p.B&&p.a);
+  const position = nested ? vec(p.position.x,p.position.y,p.position.z) : vec(p.x,p.y,p.z);
+  const velocity = nested ? vec(p.velocity.x,p.velocity.y,p.velocity.z) : vec(p.vx,p.vy,p.vz);
+  const actualB = nested ? vec(p.B.x,p.B.y,p.B.z) : vec(p.bxT,p.byT,p.bzT);
+  const actualA = nested ? vec(p.a.x,p.a.y,p.a.z) : vec(p.ax,p.ay,p.az);
   const qOverM = Number(inputs.qOverM.valueAsNumber);
   const uniformBz = Number(inputs.uniformBz.valueAsNumber);
   const expectedB = { x: 0, y: 0, z: uniformBz };
@@ -164,12 +165,13 @@ function normalizePhysics(frame, inputs) {
     expectedB,
     actualA,
     expectedA,
-    actualVdotA: Number(p.vDotF),
-    ke: Number(p.ke),
+    actualVdotA: nested ? dot(velocity,actualA) : Number(p.vDotF),
+    ke: nested ? energyFromVelocity : Number(p.ke),
     energyFromVelocity,
-    speed: Number(p.speed),
+    speed: nested ? norm(velocity) : Number(p.speed),
+    measurementRepresentation:nested?'Web actual nested vectors; derived scalar work/energy/magnitude':'file actual flat renderer and native scalar metrics',
     speedFromVelocity: norm(velocity),
-    actualBmagT: Number(p.bMagT),
+    actualBmagT: nested ? norm(actualB) : Number(p.bMagT),
     expectedBmagT: magnitude,
     fieldDefined: Number(p.fieldDefined),
     domainHalted: Number(p.domainHalted)
