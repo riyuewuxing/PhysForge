@@ -136,7 +136,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const g=tapeGeometry(state,params);
     const mapper=viewport?createWorldMapper(viewport):null;
     const ppm=mapper?.len(1)??0;
-    const tiny=!!viewport&&viewport.width<600&&exactUnderLesson(params)&&Number.isFinite(ppm)&&ppm>0&&ppm*3.5<120;
+    const tiny=!!viewport&&viewport.width>0&&viewport.height>0&&Number.isFinite(viewport.scale)&&viewport.scale>0&&viewport.width<600&&exactUnderLesson(params)&&Number.isFinite(ppm)&&ppm>0&&ppm*3.5<120;
     // Keep the control at the same ruler x, but above the paper dots. The
     // horizontal inverse mapping remains exactly g.offsetAtX(worldPos.x).
     const handleY=tapeY+(tiny?11/ppm:0);
