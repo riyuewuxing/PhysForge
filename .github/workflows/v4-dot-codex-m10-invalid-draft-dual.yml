@@ -1,0 +1,126 @@
+name: PhysForge M10 invalid draft rejection dual-host witness (Codex Lane B)
+on:
+  push:
+    branches: ['cloud/v4-direct-codex-dual-evidence']
+    paths:
+      - '.github/workflows/v4-dot-codex-m10-invalid-draft-dual.yml'
+      - 'scripts/audit-dot-codex-m10-invalid-draft-dual.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  m10-binary-static:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Pin exact product and isolate protected simulation
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:simulations/astro-orbital-mechanics/engine.ts)" = 1f97772b7ec172775f8606f0318a27069abfd284
+          test "$(git rev-parse HEAD:simulations/astro-orbital-mechanics/presets.ts)" = ce0270ea03c9c58549261fdb96695ab4a23cb7d5
+          test "$(git rev-parse HEAD:simulations/astro-orbital-mechanics/plugin.ts)" = 1a43a1385627f0cd04f4bfee53057b0c50c16501
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/web/src/components/RightControlPanel.tsx)" = c5e93d85ab46b2ac8a8898e209e775639122d23e
+          test "$(git rev-parse HEAD:apps/web/src/components/DirectScalarControls.tsx)" = d945bda06657007561fe8df7c890d5403dbf86a3
+          test "$(git rev-parse HEAD:apps/web/src/App.tsx)" = 474fb402dd40d8d87cb23c1f59dbfb0173e62480
+          test "$(git rev-parse HEAD:apps/web/src/store/useClassroomStore.ts)" = 4fd6cc3af64a23ca680c89a3ae60fd7134877d4b
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/export.mjs)" = 0e8099e5bec793ccf75c72a2d57f983a6eec17bc
+          test "$(git rev-parse HEAD:scripts/visual-audit.mjs)" = d16be8bfe52288d66dd30804c570b8ebee7d2c45
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge artifacts/dot-codex-m10-invalid-draft-dual
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+          git rev-parse HEAD > artifacts/premerge/source-commit.txt
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install pinned reference fonts and browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Build exact static M10 Web host
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/web-dist.SHA256SUMS
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const dist='apps/web/dist';
+          const digest=b=>createHash('sha256').update(b).digest('hex');
+          const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const abs=path.join(dir,e.name),rel=path.relative(dist,abs);return e.isDirectory()?walk(abs):[[rel,digest(fs.readFileSync(abs))]];});
+          const webDistSha256=digest(Buffer.from(JSON.stringify(walk(dist))));
+          const receipt={productBase:'7c15d83a0d898798d590fa0aa914c2d84d22672d',sourceCommit:process.env.GITHUB_SHA,webDistSha256};
+          fs.writeFileSync('artifacts/premerge/web-build-provenance.json',JSON.stringify(receipt,null,2)+'\n');
+          fs.appendFileSync(process.env.GITHUB_ENV,'PF_M10_WEB_DIST_SHA256='+webDistSha256+'\n');
+          const entry=fs.readFileSync(path.join(dist,'index.html'),'utf8').match(/src="([^"]*\/assets\/index-[^\"]+\.js)"/);
+          if(!entry)throw Error('missing Web entry bundle');
+          fs.appendFileSync(process.env.GITHUB_ENV,'PF_SHELL_EXPECTED_ENTRY='+entry[1]+'\n');
+          console.log('M10_WEB_DIST_SHA256 '+webDistSha256);
+          JS
+      - name: Export the single approved disconnected M10 fixture
+        run: |
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          mkdir -p artifacts/dot-codex-m10-invalid-draft-dual
+          pnpm --filter @physforge/singlefile-exporter run export --model=astro-orbital-mechanics --preset=binary-lagrange-roche --out "$GITHUB_WORKSPACE/artifacts/dot-codex-m10-invalid-draft-dual/binary-lagrange-roche.html"
+          printf 'PF_M10_OFFLINE_HTML=%s\n' "$GITHUB_WORKSPACE/artifacts/dot-codex-m10-invalid-draft-dual/binary-lagrange-roche.html" >> "$GITHUB_ENV"
+          sha256sum artifacts/dot-codex-m10-invalid-draft-dual/binary-lagrange-roche.html > artifacts/premerge/m10-offline-fixture.SHA256SUMS
+          sha256sum scripts/audit-dot-codex-m10-invalid-draft-dual.mjs > artifacts/premerge/m10-test-script.SHA256SUMS
+          node --check scripts/audit-dot-codex-m10-invalid-draft-dual.mjs
+      - name: Exercise native invalid draft rejection and recovery only
+        run: timeout 180 node scripts/audit-dot-codex-m10-invalid-draft-dual.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codex-m10-invalid-draft-dual-evidence
+          path: |
+            artifacts/premerge/
+            artifacts/dot-codex-m10-invalid-draft-dual/
+          if-no-files-found: error
+          retention-days: 14
