@@ -26,6 +26,23 @@ describe('M06 direct track geometry controls',()=>{
     }
   });
 
+  it('represents each radius tick, including the endpoint, identically in the native slider and geometry',()=>{
+    const schema=mechVerticalCircularPlugin.paramSchema.find(f=>f.key==='radius');
+    if(!schema||schema.kind!=='number')throw Error('missing radius input');
+    expect([schema.min,schema.max,schema.step]).toEqual([.8,2.5,.1]);
+    for(const trackMode of ['outer-dome','inner-loop','light-rod'] as const){
+      for(let i=8;i<=25;i++){
+        const radius=i/10,p={...base,trackMode,radius},s=createInitialState(p);
+        const h=mechVerticalCircularPlugin.getControlHandles!(s,p).find(x=>x.id==='radius-handle');
+        if(!h)throw Error('missing track handle');
+        expect(h.position).toEqual({x:radius,y:0});
+        expect(h.onDrag({x:radius+.012,y:0})).toEqual({radius});
+        expect((radius-schema.min)/schema.step).toBeCloseTo(i-8,10);
+        expect(Math.hypot(s.x,s.y)).toBeCloseTo(radius,10);
+      }
+    }
+  });
+
   it('maps the physical outer-dome mass point to its bounded initial angle and preserves the radial-force law',()=>{
     const p={...base,trackMode:'outer-dome' as const},s=createInitialState(p);
     const handle=mechVerticalCircularPlugin.getControlHandles!(s,p).find(h=>h.id==='start-angle');
