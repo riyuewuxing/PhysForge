@@ -45,11 +45,11 @@ jobs:
 
           catalog = Path("simulations/catalog.ts")
           text = catalog.read_text()
-          start_marker = """  {
-            meta: {
-              id: 'stse-em-launch-regen-brake',"""
-          start = text.index(start_marker)
-          end = text.index("\n  },\n", start) + len("\n  },\n")
+          id_line = "      id: 'stse-em-launch-regen-brake',"
+          id_at = text.index(id_line)
+          start = text.rfind("  {", 0, id_at)
+          end = text.index("  },", id_at) + len("  },")
+          assert start >= 0 and end > id_at
           text2 = text[:start] + text[end:]
           assert "id: 'stse-em-launch-regen-brake'" not in text2
           catalog.write_text(text2)
