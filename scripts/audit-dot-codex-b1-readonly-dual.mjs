@@ -207,7 +207,10 @@ async function auditHost(host) {
 }
 try {
   for (const host of [{ id: 'web', offline: false }, { id: 'file', offline: true }]) {
-    try { await auditHost(host); } catch { /* Keep the failed host receipt and continue the other host. */ }
+    try { await auditHost(host); } catch (error) {
+      console.error('B1_DUAL_HOST_ERROR ' + host.id + ' ' + String(error.stack || error));
+      /* Keep the failed host receipt and continue the other host. */
+    }
   }
   assert.equal(report.hosts.length, 2);
   assert.deepEqual(report.errors, []);
@@ -216,6 +219,7 @@ try {
   fs.writeFileSync(path.join(output, 'report.json'), reportBytes);
   console.log('B1_DUAL_REPORT_SHA256 ' + createHash('sha256').update(reportBytes).digest('hex'));
   console.log('B1_DUAL_SCREENSHOT_SHA256 ' + JSON.stringify(report.images));
+  console.log('B1_DUAL_REPORT_JSON ' + reportBytes.toString('utf8'));
   await browser.close();
   await new Promise(resolve => site.server.close(resolve));
 }
