@@ -1,4 +1,4 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type DirectScalarGroup, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
 import { rutherfordBohrPresets } from './presets.js';
 import {atomicCanvasText,atomicGeometry,atomicNativeDiagram,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint,rutherfordPortrait,rutherfordPortraitLayout,RUTHERFORD_PORTRAIT_BODY} from './sceneGeometry.js';
 import {
@@ -77,6 +77,32 @@ function computeN02DefaultView(params: RutherfordBohrParams, viewport: { width: 
   };
 }
 
+type CompactScalarOwnerLane = { x:number; y:number; top:number; bottom:number; editorWidth?:number };
+type N02ScalarGroupWithOwnerLane = DirectScalarGroup & { ownerLane?:CompactScalarOwnerLane };
+
+/**
+ * Bohr's compact portrait has a real quiet strip below the final science caption.
+ * Keep each group's physical/world anchor unchanged; ownerLane only places its
+ * presentation button and scrollable local editor in that measured blank strip.
+ * If at least 132 CSS px cannot remain for the editor, retain the normal anchor
+ * placement rather than forcing a clipped or unreadable mobile panel.
+ */
+function compactBohrOwnerLanes(p:RutherfordBohrParams,viewport?:{width:number;height:number}){
+  if(p.mode!=='bohr'||!viewport||viewport.width<360||viewport.width>500||viewport.height<720||viewport.height<viewport.width*1.5)return undefined;
+  const {width,height}=viewport,fit=computeN02DefaultView(p,viewport),base=Math.max(1,.24*Math.min(width,height));
+  const ppm=base*fit.scale;
+  // The last actual Bohr science subtitle is painted at world y=-4.20.
+  // Place the chip row below its measured default-view baseline with a 12px
+  // visual gap; reserve a 45px row for the two 30px triggers and separation.
+  const subtitleY=(.5+fit.offsetRatioY)*height+4.20*ppm;
+  const top=Math.max(height-174,Math.ceil(subtitleY+84));
+  const bottom=height,editorHeight=bottom-top,editorWidth=Math.min(218,width-160);
+  if(editorHeight<132||editorWidth<132)return undefined;
+  const y=top-30;
+  const lane=(x:number):CompactScalarOwnerLane=>({x,y,top,bottom,editorWidth});
+  return {emission:lane(12),probeKind:lane(width-138)};
+}
+
 export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrParams, RutherfordBohrState>({
   meta: {
     id: 'modern-rutherford-bohr',
@@ -94,18 +120,22 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
   paramSchema,
   presets:rutherfordBohrPresets,
   getParamFields:p=>paramSchema.filter(f=>(p.mode==='rutherford'?['mode','alphaEnergyMev','targetZ','impactParamFm']:['mode','excitedLevelN','populationMode','probeKind','probeEnergyEv']).includes(f.key)),
-  getDirectScalarGroups:p=>p.mode==='rutherford'
-    ?[
+  getDirectScalarGroups:(p,viewport)=>{
+    if(p.mode==='rutherford')return [
       {id:'n02-rutherford-alpha',label:'α 粒子初动能',keys:['alphaEnergyMev'],
         position:{x:-2.66,y:1.48},requiredLayer:'main'},
       {id:'n02-rutherford-target',label:'靶核电荷',keys:['targetZ'],
         position:{x:-.64,y:-.30},requiredLayer:'main'}
-    ]:[
+    ];
+    const lanes=compactBohrOwnerLanes(p,viewport);
+    const groups:N02ScalarGroupWithOwnerLane[]=[
       {id:'n02-bohr-emission',label:'发光原子',keys:['excitedLevelN','populationMode'],
-        position:{x:-2.35,y:2.62},requiredLayer:'main'},
+        position:{x:-2.35,y:2.62},requiredLayer:'main',...(lanes?{ownerLane:lanes.emission}:{})},
       {id:'n02-bohr-probe-kind',label:'基态探针类型',keys:['probeKind'],
-        position:{x:2.25,y:-3.55},requiredLayer:'main'}
-    ],
+        position:{x:2.25,y:-3.55},requiredLayer:'main',...(lanes?{ownerLane:lanes.probeKind}:{})}
+    ];
+    return groups;
+  },
   timeSemantics:p=>p.mode==='bohr'?'static-analytic':'evolving',
   engine:{createInitialState,step:stepRutherfordBohr,computeObservables,checkInvariants},
   layers:[{id:'main',label:'真实轨迹 / 能级与光谱',defaultVisible:true}],
