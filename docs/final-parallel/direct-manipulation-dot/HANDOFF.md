@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R635 exact Bohr-only compact file product fix
+
+- The verified narrow disconnected Bohr chip shelf is integrated, with two actual classroom cases exposing unblocked controls and diagram text; unchanged counts 31/42 and 225/256. [Actual verified origins/hashes](./R635_N02_BOHR_COMPACT_DISCONNECTED_OWNER.md). No broader N02 or formal V4 signoff.
+
 ## R633 direct safe-scope continuation
 
 - E10 and B5 unchanged and reused. Actual S01 existing standalone classroom owner passes native trusted hide/restore without changing initial state. [R633 proof](./R633_S01_LAYER_AND_N02_CAPACITY_BOUNDARY.md). Safe compact Bohr trial still remains on its isolated branch until the last native check.
