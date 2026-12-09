@@ -1,0 +1,148 @@
+name: P01 X02 decimal graduation correction, simulated fit, and four dual-host stock experiments
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p01-20261209']
+    paths:
+      - '.github/workflows/v4-astra-p01-x02-qualification.yml'
+      - 'scripts/audit-v4-astra-p01-x02-rational.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  x02-rational-browser:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      P01_X02_PRODUCT: f4bc55358fd764d028080f6fdc18b2786309629a
+      P01_X02_ENGINE: 3faae9e215c6e2196d12b9e49cc8c4ecc5eb53cb
+      DOT_N01_OUTPUT_DIR: artifacts/p01-x02
+      DOT_N01_FILE_PREFLIGHT_PATH: artifacts/p01-x02/file-preflight.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 16
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Assert exact product, isolated branch, and strict S03 exclusion
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REF" = "refs/heads/cloud/v4-final-astra-p01-20261209"
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/engine.ts)" = "$P01_X02_ENGINE"
+          git cat-file -e "${P01_X02_PRODUCT}^{commit}"
+          test "$(git rev-parse ${P01_X02_PRODUCT}:simulations/exp-electrical-error-lab/engine.ts)" = "$P01_X02_ENGINE"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge "$DOT_N01_OUTPUT_DIR"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and approved reference font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Confirm native file URL capability without policy changes
+        run: |
+          node --check scripts/probe-native-file-url.mjs
+          node scripts/probe-native-file-url.mjs
+      - name: Typecheck and build the exact pinned hosts
+        run: |
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/export.mjs)" = 0e8099e5bec793ccf75c72a2d57f983a6eec17bc
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+      - name: Reproduce the former four decimal rounding errors and verify the complete current model suite
+        run: |
+          set -eu
+          new="$RUNNER_TEMP/p01-engine.fixed"
+          cp simulations/exp-electrical-error-lab/engine.ts "$new"
+          git show '40d18b73004a9dbf4df0f4415bf51654ff9603bf:simulations/exp-electrical-error-lab/engine.ts' > simulations/exp-electrical-error-lab/engine.ts
+          set +e
+          pnpm exec vitest run simulations/exp-electrical-error-lab/graduation-rational.test.ts --reporter=json --outputFile=artifacts/p01-x02/before-unit.json
+          oldrc=$?
+          set -e
+          cp "$new" simulations/exp-electrical-error-lab/engine.ts
+          test "$oldrc" -eq 1
+          test "$(git hash-object simulations/exp-electrical-error-lab/engine.ts)" = "$P01_X02_ENGINE"
+          jq -e '.numFailedTests==4 and .numPassedTests==1' artifacts/p01-x02/before-unit.json
+          pnpm exec vitest run simulations/exp-electrical-error-lab/ --reporter=json --outputFile=artifacts/p01-x02/fixed-unit.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';import path from 'node:path';
+          const dir='simulations/exp-electrical-error-lab/',expected=fs.readdirSync(dir).filter(s=>s.endsWith('.test.ts')).sort();
+          const o=JSON.parse(fs.readFileSync('artifacts/p01-x02/fixed-unit.json','utf8'));
+          assert.ok(expected.length>=7);assert.equal(o.numFailedTests,0);
+          assert.deepEqual(o.testResults.map(t=>path.basename(t.name)).sort(),expected);
+          for(const t of o.testResults){assert.ok(t.assertionResults.length>0);assert.ok(t.assertionResults.every(a=>a.status==='passed'));}
+          console.log(JSON.stringify({files:expected,assertions:o.numPassedTests}));
+          JS
+      - name: Exercise four actual classroom experiments, exact half steps and stable held controls
+        run: |
+          test "$(cat "$DOT_N01_FILE_PREFLIGHT_PATH" | jq -r .status)" = NATIVE_FILE_URL_ALLOWED
+          node --check scripts/audit-v4-astra-p01-x02-rational.mjs
+          timeout 900 node scripts/audit-v4-astra-p01-x02-rational.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+          const dir='artifacts/p01-x02',o=JSON.parse(fs.readFileSync(dir+'/report.json','utf8'));
+          assert.equal(o.status,'PASS_MODEL_LOCAL');assert.equal(o.source,process.env.GITHUB_SHA);assert.equal(o.product,process.env.P01_X02_PRODUCT);
+          assert.equal(new Set(o.rows.map(r=>r.preset+'/'+r.host)).size,8);assert.equal(o.exports.length,4);
+          for(const r of o.rows){assert.ok(r.screenshots.length);assert.equal(r.status,'PASS_MODEL_LOCAL');if(r.preset==='caliper-micrometer-drill')assert.equal(r.nativeTransitions.length,6);}
+          for(const a of [...o.exports,...o.rows.flatMap(r=>r.screenshots)]){const b=fs.readFileSync(path.join(dir,a.file));assert.equal(b.length,a.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),a.sha256);}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-x02-rational-and-four-stock-originals
+          path: |
+            artifacts/premerge/fixture-only-registry.diff
+            artifacts/premerge/dist.SHA256SUMS
+            artifacts/p01-x02/
+          if-no-files-found: error
+          retention-days: 14
