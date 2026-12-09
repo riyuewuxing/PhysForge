@@ -1,0 +1,9 @@
+# Terra dual-host first pair — checked browser records
+Both scopes were already paired in the original classroom ledger, so these add new operation/readback proof but no new preset or full-model signoff. Coordinator retrieved real archives, verified CRC and all 12 report-bound screenshot SHA256s, plus independently hashed both disconnected fixtures. No screenshot visual signoff is inferred merely from digest.
+
+| Scope | Actual public run and exact source | Verified evidence |
+|---|---|---|
+| N01 visible classroom source drag and restore | [48272764612](https://github.com/riyuewuxing/PhysForge/actions/runs/48272764612), `78cc026048bc9ed1d853815f6abd1697e34fc291` | Both hosts truly drag 405→650→405 nm, initial t=0, native current positive→zero→positive; no other modes. Artifact 16266229760 outer SHA `ce74cc133264cff448bc96302fc94b0302cb0b2b64264fbe7feeb6d833978e56`; report `5f3a94e44a98cfd495e749fbd18be7590d4ed77b74cf9344806c508714c9a970`; HTML 2,185,666 bytes SHA `3a479fc050cfffeddbeacc7be3aba9c910f0df8062533f935093b59298f66ae6`. |
+| T02 rectangular PV authored valid classroom phase, native scalar | [48272756582](https://github.com/riyuewuxing/PhysForge/actions/runs/48272756582), `dcf5ace3daf5e1139053f0b597b55a19b62a45c4` | Genuine 1→1.5→1 amount Apply on both hosts, net work/heat follow proportion, restore plus initial t=0, no change to cycle efficiency. Artifact 16266399464 outer SHA `dc92eaf3873c464cf7b0da75abe8385cae6b67f259e86ebf86f710d617681efc`; report `2ce53f5fece02210792126d006a1cfbe98f371b85078b258e6a1c91b6c0054f1`; HTML 2,184,298 bytes SHA `6e06ea4e0dd10e9ce864f7e6c9a387fac69dcb95eb804c98b2b4d799fa9bf645`. The shared T02 open-inspector geometry remains unresolved. |
+
+Both Terra slots continued to different authorized actual operations (N02 static level, valid T02 Carnot). Strict S02 and E03 work stay isolated until real check results; no formal ledger or shared UI edits.
