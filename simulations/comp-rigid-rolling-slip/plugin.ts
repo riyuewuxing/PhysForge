@@ -108,7 +108,12 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
     }
     return p.scenario==='incline-race'
       ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main'}]
-      :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main'}];
+      :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main',
+           // These measured margins can fit a genuine field plus its owner. The short
+           // standalone and expanded short Web scope cannot, so preserve their fallback.
+           ...(v&&((v.width>=325&&v.width<=355&&v.height>=700&&v.height<=800)||
+                   (v.width>=940&&v.width<=1050&&v.height>=370&&v.height<=730))?
+             {ownerLane:{x:6,y:108,top:6,bottom:90,editorWidth:195}}:{})}];
   },
   defaultView: {
     scale:(p,v)=>{
