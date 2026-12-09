@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R598 whole-model milestone
+
+- **30/42 whole, 224/256 paired, 225 Web, 224 file.** E08 is genuinely closed on the direct specialty after current compact disconnected gestures and the earlier first-hand text-clearance repair. [Exact evidence](./R598_E08_WHOLE_DIRECT_SPECIALTY.md).
+- M04 two approved static compact file cases passed; the Web-only mobile retry is running R597. Current near-limit B4 file sizes remained within cap. Formal V4, main, release and protected scopes untouched.
+
 ## R594 actual verified milestone
 
 - **29/42 whole; 224/256 paired; 225 Web; 224 file.** E10 reaches whole direct-specialty closure with a genuine actual custom parallel-wire result and all existing owner/camera constraints; no new stock rows, no formal V4 adjustment. See [R594 evidence](./R594_E10_WHOLE_DIRECT_SPECIALTY.md).

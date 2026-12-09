@@ -23,7 +23,7 @@ em-ac-field-oscilloscope	9	6	6	0	OPEN
 em-wireframe-rotation	8	8	8	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-eddy-vortex-field	7	7	7	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-ac-generator-rms	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
-em-transformer-grid	7	7	7	0	OPEN
+em-transformer-grid	7	7	7	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-lc-rlc-oscillation	9	9	9	0	PASS_DIRECT_SCOPE_CANDIDATE
 em-3d-magnetic-fields	9	9	9	0	PASS_DIRECT_SCOPE_CANDIDATE
 wave-2d-ripple-fdtd	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
