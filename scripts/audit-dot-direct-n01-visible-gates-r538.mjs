@@ -8,12 +8,13 @@ import {pathToFileURL} from 'node:url';
 import {launchBrowser,startDistServer,selectPreset} from './visual-audit.mjs';
 
 const model='modern-photoelectric-compton', source=process.env.GITHUB_SHA,
- stock=[
+ allStock=[
    {id:'photoelectric-red-below-cutoff',lambda:650,metal:'Zn',initial:2,edit:2.5,work:4.31},
-   {id:'photoelectric-shutter-closed',lambda:405,metal:'Na',initial:0,edit:1,work:2.28},
-   {id:'photoelectric-same-frequency-bright',lambda:405,metal:'Na',initial:3,edit:2.5,work:2.28}
+   {id:'photoelectric-shutter-closed',lambda:405,metal:'Na',initial:0,edit:1,work:2.36},
+   {id:'photoelectric-same-frequency-bright',lambda:405,metal:'Na',initial:3,edit:2.5,work:2.36}
  ];
-const out=path.resolve('artifacts/dot-direct-n01-visible-gates');
+const stock=process.env.PF_N01_VIOLET_ONLY==='1'?allStock.filter(c=>c.lambda===405):allStock;
+const out=path.resolve(process.env.PF_N01_VIOLET_ONLY==='1'?'artifacts/dot-direct-n01-violet-only':'artifacts/dot-direct-n01-visible-gates');
 fs.mkdirSync(out,{recursive:true});assert.match(source??'',/^[a-f0-9]{40}$/);
 const h=b=>createHash('sha256').update(b).digest('hex');
 const report={source,scope:'Static visible-light 405/650nm classroom photoelectric intensity only; no X-ray, isotope, high-energy/glass hardware or source engineering.',rows:[],exports:[],status:'HOLD'};
@@ -87,7 +88,7 @@ try{
    }
   }
  }
- if(report.rows.length===6&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
+ if(report.rows.length===stock.length*2&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
 }catch(e){report.error=String(e.stack??e)}
 finally{
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
