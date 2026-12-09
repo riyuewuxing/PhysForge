@@ -47,6 +47,8 @@ try{
    const shot=async n=>{let b=await page.screenshot({animations:'disabled'}),file=host+'-'+width+'-'+n+'.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})};
    await shot('presentation');await group.click();let input=page.getByTestId('direct-scalar-value-omega');await input.waitFor({state:'visible'});await input.scrollIntoViewIfNeeded();
    row.editor=await input.evaluate(e=>{let b=e.getBoundingClientRect(),top=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return {rect:b.toJSON(),value:e.value,hit:top===e,inside:b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight}});
+   row.popup=await input.evaluate(e=>e.closest('form').parentElement.getBoundingClientRect().toJSON());
+   row.popupInk=row.present.labels.map(x=>({text:x.text,gap:gap(x.box,row.popup)})).filter(x=>x.gap<0);
    await shot('editor');assert.deepEqual(row.errors,[]);row.status='OBSERVED_NO_VISUAL_PASS';
   }catch(e){row.error=String(e?.stack||e);if(page)try{let b=await page.screenshot();let file=host+'-'+width+'-HOLD.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})}catch{}}
   finally{await ctx?.close()}
