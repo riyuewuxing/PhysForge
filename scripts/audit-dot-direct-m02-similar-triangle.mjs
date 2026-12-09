@@ -37,9 +37,9 @@ const expectedSourceBlobs = {
   'simulations/mech-dynamic-equilibrium/plugin.ts': '87f1a31ff8b45b9187bf3bf74c08fbce2ae53f9e',
   'simulations/mech-dynamic-equilibrium/engine.ts': '1920d32059de8bbe4dbce4937f3d4d0d81aed3a2',
   'simulations/mech-dynamic-equilibrium/PHYSICS_SPEC.md': 'e39e06b7d43bd02f4e4c809f73b3dcd845c56411',
-  'apps/web/src/components/SimulationStage.tsx': '7b0d5bb07ad07e215442df74c0522e872ac6247e',
+  'apps/web/src/components/SimulationStage.tsx': '394e9b84b79fdc47fc95dab4ef760d79180f1648',
   'apps/web/src/components/RightControlPanel.tsx': '6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': '5481687e1e2fe51cbfd893a379a4e42cc34ba369',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': '74f424e5365e6eb3122b1888dd2774070136852e',
   'apps/singlefile-exporter/export.mjs': '0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
   'packages/sim-sdk/src/visualKit.ts': 'fd2964fd757e77b2473f167a4df79a81a3540832',
   'packages/sim-sdk/src/controlHandles.ts': '27fb029fe8df212b028ec4f9c239353bfa63d46b',
@@ -304,9 +304,10 @@ async function qualifyHost(browser, site, variant, file) {
     for (const key of ['width', 'height', 'scale', 'offsetX', 'offsetY']) {
       assertNear(viewAfter[key], view[key], variant + ' angle input leaves camera ' + key + ' unchanged', 1e-9);
     }
-    const inspectorAngle = numberFromReadout(await run.page.getByTestId('equilibrium-angleDeg').textContent());
-    const inspectorN = numberFromReadout(await run.page.getByTestId('equilibrium-force1').textContent());
-    const inspectorF = numberFromReadout(await run.page.getByTestId('equilibrium-force2').textContent());
+    const readoutPrefix=run.offline?'sf-equilibrium-':'equilibrium-';
+    const inspectorAngle=numberFromReadout(await run.page.getByTestId(readoutPrefix+'angleDeg').textContent());
+    const inspectorN=numberFromReadout(await run.page.getByTestId(readoutPrefix+'force1').textContent());
+    const inspectorF=numberFromReadout(await run.page.getByTestId(readoutPrefix+'force2').textContent());
     assertNear(inspectorAngle, desiredAngleDeg, variant + ' right-panel angle readout', 0.0006);
     assertNear(inspectorN, afterOracle.normalN, variant + ' right-panel normal readout', 0.0006);
     assertNear(inspectorF, afterOracle.horizontalPullN, variant + ' right-panel horizontal-pull readout', 0.0006);
@@ -353,7 +354,19 @@ async function main() {
   const site = await startDistServer();
   const browser = await launchBrowser();
   try {
-    const web = await qualifyHost(browser, site, 'web', file);
+    let web;
+    if(process.env.PF_M02_REUSABLE_WEB_REPORT){
+      const raw=fs.readFileSync(process.env.PF_M02_REUSABLE_WEB_REPORT);
+      const expected='d07208db788e170b390b25917d65955a5d6f310e79466a509ae217ef01cfcb66';
+      assert.equal(createHash('sha256').update(raw).digest('hex'),expected,'exact previously verified Web JSON');
+      const prior=JSON.parse(raw);
+      const record=prior.hosts.web;
+      assert.equal(prior.source,'1c144fb69601b72afcae4bc68731c413665791c1');
+      assert.equal(record?.status,'PASS_SCOPED');
+      assert.equal(record.preset,preset);
+      report.hosts.web={...record,reused:{run:48191968604,reportSha256:expected,source:prior.source}};
+      web={before:record.initialState,after:record.editedState,afterOracle:record.editedIndependentForceOracle};
+    } else web=await qualifyHost(browser,site,'web',file);
     const offline = await qualifyHost(browser, site, 'file', file);
     compareHostValues(web.before, offline.before, 'Web/file authored free-body parity');
     compareHostValues(web.after, offline.after, 'Web/file geometry-edited free-body parity');

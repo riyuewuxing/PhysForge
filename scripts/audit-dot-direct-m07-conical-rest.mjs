@@ -24,9 +24,9 @@ const PINS=[
   ['packages/physics-core/src/units/index.ts','09ec52faa39161c005d74ece6d6f991b726c88fe'],
   ['packages/sim-sdk/src/visualKit.ts','fd2964fd757e77b2473f167a4df79a81a3540832'],
   ['packages/sim-sdk/src/controlHandles.ts','27fb029fe8df212b028ec4f9c239353bfa63d46b'],
-  ['apps/web/src/components/SimulationStage.tsx','7b0d5bb07ad07e215442df74c0522e872ac6247e'],
+  ['apps/web/src/components/SimulationStage.tsx','394e9b84b79fdc47fc95dab4ef760d79180f1648'],
   ['apps/web/src/components/RightControlPanel.tsx','6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx','5481687e1e2fe51cbfd893a379a4e42cc34ba369'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx','74f424e5365e6eb3122b1888dd2774070136852e'],
   ['apps/singlefile-exporter/export.mjs','0e8099e5bec793ccf75c72a2d57f983a6eec17bc'],
   ['scripts/visual-audit.mjs','d16be8bfe52288d66dd30804c570b8ebee7d2c45']
 ];

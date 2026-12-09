@@ -20,7 +20,11 @@ describe('E07 direct manipulation contract',()=>{
       expect(fields.includes('dutyCycleD')).toBe(hasDuty);
       expect(fields.includes('dcOffsetV')).toBe(hasOffset);
       const groups=emAcGeneratorRmsPlugin.getDirectScalarGroups!(p);
-      expect(groups.length).toBe(waveform==='sine'||waveform==='half-wave'||waveform==='full-wave'?1:0);
+      if(waveform==='dc-plus-sine'){
+        expect(groups).toHaveLength(1);
+        expect(groups[0]).toMatchObject({id:'generator-synthetic-offset',keys:['dcOffsetV'],requiredLayer:'powerFill'});
+        expect(groups[0]?.keys).not.toContain('magneticB');
+      }else expect(groups.length).toBe(waveform==='sine'||waveform==='half-wave'||waveform==='full-wave'?1:0);
     }
   });
 
