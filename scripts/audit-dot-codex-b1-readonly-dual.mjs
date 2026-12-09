@@ -90,6 +90,8 @@ async function auditHost(host) {
   const paramId = key => (host.offline ? 'sf-param-' : 'param-slider-') + key;
   let parameterPanelInitiallyOpen = true;
   let openedParameterPanelForReadback = false;
+  let parameterDisclosureInitiallyOpen = true;
+  let openedParameterDisclosureForReadback = false;
   try {
     if (host.offline) {
       await page.goto(pathToFileURL(path.resolve(offlineHtml)).href, { waitUntil: 'domcontentloaded' });
@@ -116,6 +118,15 @@ async function auditHost(host) {
         openedParameterPanelForReadback = true;
       }
       await page.getByTestId('right-control-panel').waitFor({ state: 'visible' });
+      const disclosure = page.locator('[data-testid="right-control-panel"] details').first();
+      await disclosure.waitFor({ state: 'visible' });
+      parameterDisclosureInitiallyOpen = await disclosure.evaluate(el => el.open);
+      if (!parameterDisclosureInitiallyOpen) {
+        await disclosure.locator('summary').click();
+        await page.waitForFunction(() =>
+          document.querySelector('[data-testid="right-control-panel"] details')?.open === true);
+        openedParameterDisclosureForReadback = true;
+      }
     }
     assert.deepEqual(await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio })),
       { width: 1440, height: 900, dpr: 1 });
@@ -198,6 +209,12 @@ async function auditHost(host) {
     }
     assert.deepEqual(finalValues, { fieldScale, magneticFieldZ },
       'read-only owner inspection must preserve all in-scope inputs');
+    if (openedParameterDisclosureForReadback) {
+      const disclosure = page.locator('[data-testid="right-control-panel"] details').first();
+      await disclosure.locator('summary').click();
+      await page.waitForFunction(() =>
+        document.querySelector('[data-testid="right-control-panel"] details')?.open === false);
+    }
     if (openedParameterPanelForReadback) {
       await page.getByTestId('rail-btn-parameters').click();
       await page.waitForFunction(() =>
@@ -215,6 +232,7 @@ async function auditHost(host) {
       owner: { label: '场区参数', box: ownerBox, elementAtCenter: ownerHit.id, field: readback, submitSent: false },
       inputsBeforeAndAfter: { before: { fieldScale, magneticFieldZ }, after: finalValues },
       parameterPanelRestoration: { initiallyOpen: parameterPanelInitiallyOpen, openedForReadback: openedParameterPanelForReadback, restored: !openedParameterPanelForReadback || (await page.getByTestId('rail-btn-parameters').getAttribute('aria-expanded')) === 'false' },
+      parameterDisclosureRestoration: { initiallyOpen: parameterDisclosureInitiallyOpen, openedForReadback: openedParameterDisclosureForReadback, restored: !openedParameterDisclosureForReadback || (await page.locator('[data-testid="right-control-panel"] details').first().evaluate(el => !el.open)) },
       timeBeforeAndAfter: { before: initial.time, after: finalCanvas.time },
       cameraUnchanged: true,
       runtimeErrors: errors
