@@ -1,5 +1,11 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R575 — E10 signed classroom Web evidence closes the two remaining preset pairs
+
+- Exact reference: [public run 48203825202](https://github.com/riyuewuxing/PhysForge/actions/runs/48203825202), source `733bf61c32e98c5117eda65a7162e3214e7381e3`, [original artifact 16236368622](https://github.com/riyuewuxing/PhysForge/actions/runs/48203825202/artifacts/16236368622). ZIP CRC and ten original PNG hashes verified. ZIP SHA-256 `7110346174d54d3cae398d65e586a400f4889a5aaa96e6a16808ae99f2b5c2e1`; report SHA-256 `0bbfdc33d1ed1c618dff83e342a2115dce6ae0e71c01a7f42a8b9f926e2053cc`.
+- Actual native signed edits/restores and two real paused steps per stock, with signed field/acceleration and no-work/energy invariance. Reuses exact established disconnected file run 48201712158. E10 has 9/9 paired presets; whole-model remains OPEN pending review of separate relevant 3D controls.
+- Specialty ledger: **28/42 whole**, **224/256 paired**, **225 Web**, **224 file**. All six inherited holds and formal V4 ledger unchanged.
+
 ## Current checkpoint R568
 
 - [R568](R568_E08_TRUE_NATIVE_CAMERA_COMPLETE_SCOPE.md) closes only E08 two-origin native camera scope; independent presentation/owner cases still in progress.
