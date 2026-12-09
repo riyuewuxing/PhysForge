@@ -29,4 +29,4 @@ The pixel metric uses the dominant border color as a conservative background est
 
 ## Execution status
 
-**Prepared only; NOT RUN.** No browser, exporter/build, syntax check, Actions workflow, private/local resource, parameter edit, step, or playback was executed in this subtask. No screenshot, report artifact, or acceptance claim has been generated. Root owns integration and any actual public-runner verification.
+**Prepared only; browser/runtime NOT RUN.** The exact candidate script passed Node syntax checking via `node --check --input-type=module` on 2026-12-09; no exporter/build, browser, Actions workflow, parameter edit, step, or playback was executed. No screenshot, report artifact, or acceptance claim has been generated. Root owns integration and any actual public-runner verification.
