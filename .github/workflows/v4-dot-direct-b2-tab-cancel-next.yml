@@ -90,3 +90,5 @@ jobs:
             artifacts/dot-direct-b2-tab-cancel-next/
           if-no-files-found: error
           retention-days: 14
+
+# Retry compact Web inspector readback; prior red retained.
