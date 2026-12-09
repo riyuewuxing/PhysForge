@@ -19,7 +19,8 @@ const sizes = [
   { key: 'hd-1920x1080', width: 1920, height: 1080 },
   { key: 'uhd-3840x2160', width: 3840, height: 2160 }
 ];
-const presets = [
+const specialOnly=process.env.PF_E08_GRID_SPECIAL_ONLY==='1';
+const allPresets = [
   {
     id: 'high-voltage-10x-vs-20x',
     params: { mode: 'long-distance-grid', sourceU0: 250, genPowerKw: 100, stepUpRatioK1: 20, lineResistanceR: 20 },
@@ -41,6 +42,7 @@ const presets = [
     kind: 'zero'
   }
 ];
+const presets=specialOnly?allPresets.filter(x=>x.kind==='invalid'||x.kind==='zero'):allPresets;
 const groups = [
   {
     id: 'e08-grid-generator',
@@ -471,10 +473,15 @@ async function auditFalseDrawing(page, host, preset, surface, size) {
   } else {
     return result;
   }
-  await page.evaluate(async () => {
-    window.__pfE08CanvasText.length = 0;
-    for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
-  });
+  const trueViewport=page.viewportSize();
+  await page.evaluate(()=>{window.__pfE08CanvasText.length=0;});
+  // The ideal steady-state model may not repaint merely because we wait on rAF.
+  // A real resize/return forces the same target viewport to paint without changing any physics/input.
+  await page.setViewportSize({width:trueViewport.width,height:trueViewport.height+1});
+  await page.evaluate(async()=>{for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);});
+  await page.evaluate(()=>{window.__pfE08CanvasText.length=0;});
+  await page.setViewportSize(trueViewport);
+  await page.evaluate(async()=>{for(let i=0;i<6;i++)await new Promise(requestAnimationFrame);});
   const canvasText = await page.evaluate(() => window.__pfE08CanvasText.slice());
   result.canvasText = canvasText;
   const joined = canvasText.join(' | ');

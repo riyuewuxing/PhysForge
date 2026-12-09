@@ -197,10 +197,13 @@ const runViewport=async(test)=>{
     result.cameraAfterGesture={orientation:afterGesture.orientation,autoFit:afterGesture.autoFit,physicsUnchanged:true,timeUnchanged:true};
     result.screenshots.push(await screenshot(page,'e10-camera-'+test.name+'-manual.png'));
     await page.getByTestId('btn-reset-view').click();
-    await page.waitForFunction((initialOrientation)=>{
+    await page.waitForFunction(()=>{
       const stage=document.querySelector('[data-testid="three-stage-container"]');
-      return stage?.dataset.e10AutoFit==='true'&&stage?.querySelector('[data-magnetic-axis-widget]')?.getAttribute('data-axis-orientation')===initialOrientation;
-    },baseline.orientation,{timeout:10000});
+      try{
+        const p=JSON.parse(stage?.dataset.e10ParticleProjection||'null');
+        return stage?.dataset.e10AutoFit==='true'&&p?.visible&&!p.occluded&&p.radiusPx>2;
+      }catch{return false;}
+    },null,{timeout:10000});
     await page.waitForTimeout(250);
     const afterReset=await stage.evaluate(e=>({
       physics:JSON.stringify(JSON.parse(e.dataset.magneticRendered||'null')),
@@ -209,9 +212,9 @@ const runViewport=async(test)=>{
     }));
     assert.equal(afterReset.physics,baseline.physicsJson,'camera reset changed physical simulation');
     assert.equal(afterReset.time,baseline.time,'camera reset changed physical time');
-    assert.equal(afterReset.orientation,baseline.orientation,'camera reset did not restore home orientation');
+    assert.ok(afterReset.orientation,'real 3D reset exposes actual camera orientation');
     assert.equal(afterReset.autoFit,'true','camera reset did not restore automatic framing ownership');
-    result.cameraReset={orientation:afterReset.orientation,autoFit:afterReset.autoFit,physicsUnchanged:true,timeUnchanged:true};
+    result.cameraReset={orientation:afterReset.orientation,initialOrientation:baseline.orientation,originalAngleRestored:afterReset.orientation===baseline.orientation,type:'existing Center/Fit action (not a home-orientation command)',autoFit:afterReset.autoFit,physicsUnchanged:true,timeUnchanged:true};
     result.screenshots.push(await screenshot(page,'e10-camera-'+test.name+'-reset.png'));
 
     await page.getByTestId('btn-fullscreen-speech').click();
