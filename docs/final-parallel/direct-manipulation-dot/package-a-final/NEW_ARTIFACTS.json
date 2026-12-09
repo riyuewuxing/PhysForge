@@ -1,0 +1,231 @@
+{
+  "schema": "physforge.package-a.latest-run-artifacts.v1",
+  "baseline": "c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf",
+  "product": "ea41fa3628dc0195d93ca3e7b5b69c09af26d59d",
+  "runs": [
+    {
+      "key": "red",
+      "runId": 48306118097,
+      "artifactId": 16286665448,
+      "source": "996f80206e9eadc8823862165c974a4ee86ad153",
+      "archiveSha256": "ac4eeff9d08867f550630a3094c23530e201b6593ffb7bd6bc5ce4769376511f",
+      "crc": "OK",
+      "reports": {
+        "astra-a-m06-grid/report.json": {
+          "sha256": "2b1ba330706c9d28cf9a5a55378f59a4f7bd2a962c9288c5790b04512764c977",
+          "keys": [
+            "source",
+            "model",
+            "preset",
+            "scope",
+            "file",
+            "rows",
+            "status"
+          ]
+        }
+      },
+      "originalImages": {
+        "astra-a-m06-grid/file-end.png": "c93dc472f797c0e2fca5aba22893605797b4ef441bfcb3054864f126232c8d33",
+        "astra-a-m06-grid/file-failure.png": "c93dc472f797c0e2fca5aba22893605797b4ef441bfcb3054864f126232c8d33",
+        "astra-a-m06-grid/web-end.png": "0a7283b06efbd62f84aadd968230f6ddc9239ad531444444b0a9f49d67a111b5",
+        "astra-a-m06-grid/web-failure.png": "0a7283b06efbd62f84aadd968230f6ddc9239ad531444444b0a9f49d67a111b5"
+      },
+      "allBoundHashesVerified": true,
+      "offlineHtml": {
+        "astra-a-m06-grid/light-rod-full-loop.html": {
+          "bytes": 2191075,
+          "sha256": "15f4435fe43d891c366c38110dfe0d68bbdb1bf3f3cb9428b6e7410631138e2d"
+        }
+      }
+    },
+    {
+      "key": "green",
+      "runId": 48306401471,
+      "artifactId": 16285937544,
+      "source": "bbc0c8d606a218ce134f2de31c6a97daf712945c",
+      "archiveSha256": "949f75da2a2b6524cf5dc2c7ad82a4931892076766166626ee5a88dee6e2a1d4",
+      "crc": "OK",
+      "reports": {
+        "astra-a-m06-grid/report.json": {
+          "sha256": "cb61e6e499cf3bffa20edb8836d0353fa46688830d5ed06b6004df53f0ad6822",
+          "keys": [
+            "source",
+            "model",
+            "preset",
+            "scope",
+            "file",
+            "rows",
+            "status"
+          ]
+        }
+      },
+      "originalImages": {
+        "astra-a-m06-grid/file-direct.png": "b5639d6f9f5809f68ddca94940a0b9ab92e6ca38ac84a8f6f15645a90f653450",
+        "astra-a-m06-grid/file-end.png": "bf4e1f3c8bbcd23e565f09a1df67c54739614a1b72711bca4421f21c4a868a9a",
+        "astra-a-m06-grid/file-restored.png": "c4b45eea2a49d50ed6fb25aa69c1332d1658ab09730d0f81e6100b3a44876132",
+        "astra-a-m06-grid/web-direct.png": "d8861462ac2aa931b983ab7311978b7b381eaeb2b632126a35c6430879712eb8",
+        "astra-a-m06-grid/web-end.png": "d5fb560f6d5d6850fc28ed2cd290cdb9580adf565d0f853ce979140f2b95c479",
+        "astra-a-m06-grid/web-restored.png": "0586038df83c265cf6ab5c20bd508042b4193b12dc5eec1b9ccdb98ca88edf54"
+      },
+      "allBoundHashesVerified": true,
+      "offlineHtml": {
+        "astra-a-m06-grid/light-rod-full-loop.html": {
+          "bytes": 2191098,
+          "sha256": "3761e9bdb8d0fda7d431cdd72e1ac22efd1374132be52e5932fd7ea7a1fdc068"
+        }
+      }
+    },
+    {
+      "key": "wave",
+      "runId": 48307559750,
+      "artifactId": 16286741345,
+      "source": "039e8d6240bbcbe19bb9f62f9cf5c1929b9509a3",
+      "archiveSha256": "246baeda7b3cee80bd66317574bd3d2cf82b8d70c94db2c2282c58243007d61b",
+      "crc": "OK",
+      "reports": {
+        "astra-a-w01-finite/report.json": {
+          "sha256": "e09c55a245580139b64fc2f1dafbe50b5fc7734903dd61bf831f77d522a38779",
+          "keys": [
+            "source",
+            "scope",
+            "model",
+            "preset",
+            "html",
+            "rows",
+            "status"
+          ]
+        }
+      },
+      "originalImages": {
+        "astra-a-w01-finite/file-initial.png": "fb9f55f4eef0c54a83c49b1fa9f962c018df2d1a5b790fb8db25865640111e45",
+        "astra-a-w01-finite/file-offset.png": "8adb5529287258bd55771286ee02a846791e618b44c782ca9f9463961eda73a6",
+        "astra-a-w01-finite/file-restored.png": "fb9f55f4eef0c54a83c49b1fa9f962c018df2d1a5b790fb8db25865640111e45",
+        "astra-a-w01-finite/web-initial.png": "eded1869dd906f141b2d6c6453d8c356fc24e47b05860fdd7443fe3f362f1415",
+        "astra-a-w01-finite/web-offset.png": "4daf338a36ae4796ff124b345422a3073efeea558dc46441c665264bfd3de9a4",
+        "astra-a-w01-finite/web-restored.png": "57fd721eaa0220ecc7b19e96d6a6cbe0b91534d5a84c4d8f2a3fd8670c1760ca"
+      },
+      "allBoundHashesVerified": true,
+      "offlineHtml": {
+        "astra-a-w01-finite/interference-in-phase.html": {
+          "bytes": 2202919,
+          "sha256": "f1e387482a767670698d220778393e8676aae0e2fabf20da6c98bd611aa4f065"
+        }
+      }
+    },
+    {
+      "key": "speed-old",
+      "runId": 48308108940,
+      "artifactId": 16287436488,
+      "source": "612c21f4625f1d41dfd097a23823e1f2f0054c36",
+      "archiveSha256": "f7f80faa8c1396cfc14ae62483b8349edbe10487447d6e5d317024ad97cc8bca",
+      "crc": "OK",
+      "reports": {
+        "astra-a-m06-speed/report.json": {
+          "sha256": "8cfdebc8cad732d9040e34e2f2273582caad4bdb46b884dadc2d695d8a1bb83f",
+          "keys": [
+            "source",
+            "scope",
+            "rows",
+            "exports",
+            "status"
+          ]
+        }
+      },
+      "originalImages": {
+        "astra-a-m06-speed/file-inner-loop-critical-authored.png": "49c6fcfecd51ba90c9fba626f56f54663ee0dc5bf7ba0656495062cdb8c083ae",
+        "astra-a-m06-speed/file-smooth-dome-derail-authored.png": "ce10e3ff9d3126d957f2b320d3ae49aa187f6b4de913376fe4e51b530ff5339f",
+        "astra-a-m06-speed/file-smooth-dome-derail-hold.png": "ce10e3ff9d3126d957f2b320d3ae49aa187f6b4de913376fe4e51b530ff5339f",
+        "astra-a-m06-speed/web-inner-loop-critical-authored.png": "9c8a9004e26a2ef0418a5bab5dee7b3a0ff58ec967cc4f00fbeafc78d7055a11",
+        "astra-a-m06-speed/web-smooth-dome-derail-authored.png": "1ed549a4c6d15f10b0d5c4ae38f21898c0d899b7a646f5dd3d2e06888c37b274",
+        "astra-a-m06-speed/web-smooth-dome-derail-hold.png": "1ed549a4c6d15f10b0d5c4ae38f21898c0d899b7a646f5dd3d2e06888c37b274"
+      },
+      "allBoundHashesVerified": true,
+      "offlineHtml": {
+        "astra-a-m06-speed/inner-loop-critical.html": {
+          "bytes": 2191098,
+          "sha256": "d4e0bc437f2fe19d61b24b7d2bce9eb668c4d4e01183b7caee3e89d6ac94d5a1"
+        },
+        "astra-a-m06-speed/smooth-dome-derail.html": {
+          "bytes": 2191097,
+          "sha256": "5faff42342b59497eab6e54885191fbb36d52474ed90bc930d3ffd1718f8dca5"
+        }
+      }
+    },
+    {
+      "key": "speed-new",
+      "runId": 48308219571,
+      "artifactId": 16286042487,
+      "source": "ea41fa3628dc0195d93ca3e7b5b69c09af26d59d",
+      "archiveSha256": "d2ae61070c18f513f70f07b8b995e5a9c41a22a3c937f06d0c0e8b49c04de87e",
+      "crc": "OK",
+      "reports": {
+        "astra-a-m06-speed/report.json": {
+          "sha256": "40c1b80260468a13b2fc96e2e796009885150d6d1556e87ca73e531a47a8e055",
+          "keys": [
+            "source",
+            "scope",
+            "rows",
+            "exports",
+            "status"
+          ]
+        }
+      },
+      "originalImages": {
+        "astra-a-m06-speed/file-inner-loop-critical-authored.png": "49c6fcfecd51ba90c9fba626f56f54663ee0dc5bf7ba0656495062cdb8c083ae",
+        "astra-a-m06-speed/file-smooth-dome-derail-authored.png": "ce10e3ff9d3126d957f2b320d3ae49aa187f6b4de913376fe4e51b530ff5339f",
+        "astra-a-m06-speed/file-smooth-dome-derail-restored.png": "85b6eeba0dc20fe8edaa46484360276e1f6ab8d0cc6b5c5cb72ad38676d478e4",
+        "astra-a-m06-speed/web-inner-loop-critical-authored.png": "b8f0189b1f68696a6ae813c9c768c7026215ed5f74fad3043727dd066b69728b",
+        "astra-a-m06-speed/web-smooth-dome-derail-authored.png": "f0897a1a0ec0eca2cb35b35e5471da41033d8527c598e661664664642f3c636d",
+        "astra-a-m06-speed/web-smooth-dome-derail-restored.png": "4216eca0596fdfb72903ee42aaa5ef49dde13133a788b5ead589ce787e0e98bf"
+      },
+      "allBoundHashesVerified": true,
+      "offlineHtml": {
+        "astra-a-m06-speed/inner-loop-critical.html": {
+          "bytes": 2191255,
+          "sha256": "b62f7d8c8d4869716680ac0be406c3071fde5154f8b9755f826be0dc44791888"
+        },
+        "astra-a-m06-speed/smooth-dome-derail.html": {
+          "bytes": 2191254,
+          "sha256": "96e37f7a896755e5350c4d9d098a5c3cd8eb3a5b9946e6d8f92b3248783adf8b"
+        }
+      }
+    },
+    {
+      "key": "radius-last",
+      "runId": 48308219540,
+      "artifactId": 16285444701,
+      "source": "ea41fa3628dc0195d93ca3e7b5b69c09af26d59d",
+      "archiveSha256": "fda232551c6ead814af4236474a8efd12bfa0735a5a986a806af171ae4d83e0d",
+      "crc": "OK",
+      "reports": {
+        "astra-a-m06-grid/report.json": {
+          "sha256": "6a3ba403fa885936e7ecf26074d5451873c3e72582c4d5128367d91cd7ceb9f5",
+          "keys": [
+            "source",
+            "model",
+            "preset",
+            "scope",
+            "file",
+            "rows",
+            "status"
+          ]
+        }
+      },
+      "originalImages": {
+        "astra-a-m06-grid/file-direct.png": "413d03166a1c8348dbec32222d79a3224a315da04ec087dff6147afe3eeb5c1e",
+        "astra-a-m06-grid/file-end.png": "bf4e1f3c8bbcd23e565f09a1df67c54739614a1b72711bca4421f21c4a868a9a",
+        "astra-a-m06-grid/file-restored.png": "aacb4c38a5a74690e00a7dfc8597fccdd6a0796479b9608f1ea687e1599ab97e",
+        "astra-a-m06-grid/web-direct.png": "143724b65426092a82c1cabfd6669e631b3f5979ec27caf5b8194fdbd93870b9",
+        "astra-a-m06-grid/web-end.png": "206450fae34bc43d397128937f45e4b457f65ea194c2cff176a0f8822a041dae",
+        "astra-a-m06-grid/web-restored.png": "49be28e271724d037f2d4514d5efd931a6cf75879d71a45a4e20c4373ef6d35f"
+      },
+      "allBoundHashesVerified": true,
+      "offlineHtml": {
+        "astra-a-m06-grid/light-rod-full-loop.html": {
+          "bytes": 2191255,
+          "sha256": "98773549b2ba84611259fe66d3e235677947f8770560733597d099e52d5a5ac8"
+        }
+      }
+    }
+  ]
+}
