@@ -118,11 +118,9 @@ async function main() {
           ? pathToFileURL(html).href
           : `${site.origin}/PhysForge/?model=${model}&preset=${preset}`);
         if (offline) {
-          const tile = page.locator(`[data-preset-id="${preset}"]`);
-          await tile.waitFor({state: 'attached'});
-          await tile.click();
           await page.waitForFunction(id =>
-            document.querySelector(`[data-preset-id="${id}"]`)?.getAttribute('aria-pressed') === 'true', preset);
+            document.querySelector('[data-testid="singlefile-shell"]')?.dataset.modelId === id, model);
+          row.presetSelection = 'Single-file exporter embedded the exact --preset selection; runtime state is checked against every approved 405 nm preset parameter.';
         } else {
           await page.waitForFunction(id =>
             document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === id, model);
@@ -311,14 +309,27 @@ async function main() {
       report.status = 'HOLD_FILE_RUNTIME';
     else if (!webPass)
       report.status = 'HOLD_WEB_RUNTIME';
+    if (fileAllowed) report.fileHostBoundary.status = filePass
+      ? 'NATIVE_FILE_RUNTIME_SCOPED_PASS' : 'NATIVE_FILE_RUNTIME_HOLD';
     fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   } finally {
     await browser?.close();
     await new Promise(resolve => site.server.close(resolve));
   }
+  const reportBytes = fs.readFileSync(path.join(out, 'report.json'));
   console.log(JSON.stringify({status: report.status, productCommit, productBlob, testCommit,
     filePreflight: report.fileHostBoundary.preflight, browser: report.browser, export: report.export,
-    rows: report.rows.map(({host, status, canvasBox, error}) => ({host, status, canvasBox, error}))}));
+    reportSha256: sha256(reportBytes),
+    rows: report.rows.map(row => ({
+      host: row.host, status: row.status, presetSelection: row.presetSelection, canvasBox: row.canvasBox,
+      groups: Object.fromEntries(Object.entries(row.groups).map(([id, group]) => [id, {
+        box: group.box, value: group.value, fieldBox: group.fieldBox, popupBox: group.popupBox,
+        rawClosed: group.rawClosed && {bright: group.rawClosed.bright, colored: group.rawClosed.colored},
+        rawEditor: group.rawEditor && {bright: group.rawEditor.bright, colored: group.rawEditor.colored},
+        nativeLabels: group.nativeLabels?.map(({key, label, visible, controlBox, labelBox}) => ({key, label, visible, controlBox, labelBox}))
+      }])),
+      screenshots: row.screenshots, error: row.error
+    }))}));
   const webPass = report.rows.find(row => row.host === 'web')?.status === 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640';
   const fileFailed = fileAllowed && report.rows.find(row => row.host === 'file')?.status !== 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640';
   if (!webPass || fileFailed || report.errors.length > 0) process.exitCode = 1;
