@@ -3767,7 +3767,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='em-transformer-grid'&&frame&&drawState!==null){
       const model=p as unknown as TransformerStagePlugin,b=model.transformerDiagramBounds(vp,pm as TransformerGridParams);
-      canvas.dataset.transformerRendered=JSON.stringify({t:frame.t,mode:pm.mode,sourceU0:pm.sourceU0,primaryR0:pm.primaryR0,n1Ratio:pm.n1Ratio,n2Ratio:pm.n2Ratio,n3Ratio:pm.n3Ratio,loadR2:pm.loadR2,loadR3:pm.loadR3,parallelUsersCount:pm.parallelUsersCount,branch3Closed:pm.branch3Closed,genPowerKw:pm.genPowerKw,stepUpRatioK1:pm.stepUpRatioK1,lineResistanceR:pm.lineResistanceR,...p.engine.computeObservables(drawState,pm)});
+      canvas.dataset.transformerRendered=JSON.stringify({t:frame.t,mode:pm.mode,sourceU0:pm.sourceU0,primaryR0:pm.primaryR0,n1Ratio:pm.n1Ratio,n2Ratio:pm.n2Ratio,n3Ratio:pm.n3Ratio,loadR2:pm.loadR2,loadR3:pm.loadR3,baselineParallelUsers:pm.baselineParallelUsers,parallelUsersCount:pm.parallelUsersCount,branch3Closed:pm.branch3Closed,genPowerKw:pm.genPowerKw,stepUpRatioK1:pm.stepUpRatioK1,lineResistanceR:pm.lineResistanceR,...p.engine.computeObservables(drawState,pm)});
       canvas.dataset.transformerView=JSON.stringify({bounds:b,width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,safe:transformerSafeRef.current?.safe});
     }
     if(p.meta.id==='em-ac-field-oscilloscope'&&frame&&drawState!==null){

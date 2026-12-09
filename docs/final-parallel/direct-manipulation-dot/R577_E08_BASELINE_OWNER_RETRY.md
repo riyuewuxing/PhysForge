@@ -1,0 +1,3 @@
+# R577 — E08 pending responsive baseline-owner evidence
+
+R572 (public run 48203589862, artifact 16236408626) already completed four sizes on both hosts for multi-tap-open-load. Reuse those eight cases. For primary-resistor-parallel-users its startup gate requested baselineParallelUsers, which the draw-frame dataset omitted in both hosts. The current change exposes the real active frame parameter on that existing E08 dataset only; there are no changes to visuals, equations, controls, and no additional accepted rows. The retry selects only the missing preset. An accepted row requires the actual initial baseline value plus the actual visible eight local owners and readonly editor, not mere browser startup.
