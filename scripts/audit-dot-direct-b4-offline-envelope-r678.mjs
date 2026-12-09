@@ -65,6 +65,7 @@ for (const preset of PRESETS) {
     preset,
     exportExitCode: child.status,
     exportSignal: child.signal,
+    exportError: child.error?.message ?? null,
     exists,
     bytes,
     byteLimit: BYTE_LIMIT,
@@ -73,24 +74,24 @@ for (const preset of PRESETS) {
   });
 }
 
-const actualHtml = fs.readdirSync(OUTPUT_DIR)
-  .filter(name => name.endsWith('.html'))
-  .sort();
-assert.deepEqual(actualHtml, PRESETS.map(preset => `${preset}.html`).sort(),
-  'output must contain exactly the two authorized B4 fixtures');
+const actualFiles = fs.readdirSync(OUTPUT_DIR).sort();
+const expectedFiles = PRESETS.map(preset => `${preset}.html`).sort();
 
 const receipt = {
   scope: 'size-only single-file export; no browser or physics execution',
   sourceCommit,
   model: MODEL,
   presets: PRESETS,
-  byteLimit,
+  byteLimit: BYTE_LIMIT,
   adapter: { path: ADAPTER_PATH, expectedBlob: EXPECTED_ADAPTER_BLOB },
   exporter: { path: EXPORTER_PATH, expectedBlob: EXPECTED_EXPORTER_BLOB },
+  observedOutputFiles: actualFiles,
   results: rows
 };
 fs.writeFileSync(RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`);
 
+assert.deepEqual(actualFiles, expectedFiles,
+  'output directory must contain exactly the two authorized B4 fixture HTML files');
 for (const row of rows) {
   assert.equal(row.exportExitCode, 0, `${row.preset}: exporter must exit successfully`);
   assert.equal(row.exists, true, `${row.preset}: expected exported HTML`);
