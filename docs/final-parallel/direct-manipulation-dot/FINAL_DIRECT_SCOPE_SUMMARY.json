@@ -1,0 +1,167 @@
+{
+  "schema": "physforge.direct-specialty.ten-round-partial-delivery.v1",
+  "artifact": "FINAL_DIRECT_DELIVERY.md",
+  "freeze": "9baedd6954a143b58035e4e3961906bacce9b606",
+  "historyBaseline": {
+    "base": "ae312fc8e17153945236585e25f1b09138125a8e",
+    "modelHeader": [
+      "model",
+      "stock_rows",
+      "scoped_web_rows",
+      "scoped_file_rows",
+      "safety_hold_rows",
+      "full_direct_acceptance"
+    ],
+    "presetHeader": [
+      "model",
+      "preset",
+      "scanned_active_input_keys",
+      "scanned_scalar_groups",
+      "full_direct_qualification",
+      "web_representative",
+      "file_representative",
+      "run_ids",
+      "verified_scope"
+    ],
+    "modelCount": 42,
+    "rows": 256,
+    "whole": 3,
+    "paired": 139
+  },
+  "metrics": {
+    "whole": 31,
+    "models": 42,
+    "stockRows": 256,
+    "paired": 225,
+    "web": 225,
+    "disconnected": 225,
+    "notRunBoth": 25,
+    "exclusiveHostPairs": 0,
+    "inheritedHolds": 6,
+    "modelWholeGain": 28,
+    "pairsGain": 86
+  },
+  "canonicalLedgers": {
+    "model": "734257faa338a3ad857286182efa7541288b1627",
+    "preset": "8cf6106b3b33edc3c2ff6920d4d3d972854dcb33",
+    "formal": "9014c1e2d66138ae44312aade8f78586e7dabfc7",
+    "formalUnchanged": true
+  },
+  "uiOwnership": "R698_CURRENT_UI_HANDOFF_OWNERSHIP.md",
+  "knownBlocked": [
+    {
+      "model": "builder-composite-em-field",
+      "paired": 1,
+      "stocks": 5,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 4,
+      "actualOpenReason": "One expressly scoped classroom static field exhibit paired. Other regimes not exercised."
+    },
+    {
+      "model": "astro-orbital-mechanics",
+      "paired": 3,
+      "stocks": 4,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 1,
+      "actualOpenReason": "Compact exact passive binary Web/file verified with current File popup; additional non-scoped regimes not exercised."
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "paired": 6,
+      "stocks": 9,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 3,
+      "actualOpenReason": "Stationary classroom evidence preserved; additional unpaired regimes not run."
+    },
+    {
+      "model": "thermo-cycles-kinetic-md",
+      "paired": 7,
+      "stocks": 7,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 0,
+      "actualOpenReason": "All seven scoped pairs; current local compact gates six valid opened plus one invalid truthful closed; current shared geometric overlay gate still needs authorized integrated UI."
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "paired": 4,
+      "stocks": 9,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 5,
+      "actualOpenReason": "Four approved visible classroom scopes now actual compact graphic/native proof; additional regimes remain unqualified."
+    },
+    {
+      "model": "modern-rutherford-bohr",
+      "paired": 3,
+      "stocks": 3,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 0,
+      "actualOpenReason": "Existing scoped paired static Bohr data and file shelf pass; expanded ordinary Web editor at 390x640 still covers chart; require verified UI-owned presentation geometry."
+    },
+    {
+      "model": "modern-nuclear-recoil-decay",
+      "paired": 1,
+      "stocks": 4,
+      "inheritedHold": 1,
+      "notPairedAfterHolds": 2,
+      "actualOpenReason": "Only approved synthetic half-life proof; one inherited HOLD and other regimes not run."
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "paired": 1,
+      "stocks": 3,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 2,
+      "actualOpenReason": "One initial static owner/visibility witness scoped; other regimes not run."
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "paired": 2,
+      "stocks": 6,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 4,
+      "actualOpenReason": "Two existing classroom analogues paired with readable local Flow/Hall controls; other scopes not run."
+    },
+    {
+      "model": "stse-gravity-assist-rendezvous",
+      "paired": 1,
+      "stocks": 3,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 2,
+      "actualOpenReason": "One static normalized passive classroom phase proof including closed owner separation; other modes not run."
+    },
+    {
+      "model": "comp-relativity-quantum-tunneling",
+      "paired": 1,
+      "stocks": 3,
+      "inheritedHold": 0,
+      "notPairedAfterHolds": 2,
+      "actualOpenReason": "Actual compact static Minkowski editor and trusted browser touch both origins; alternate modes not run."
+    }
+  ],
+  "excluded": "inherited scope preserved, not tested or promoted",
+  "hardware": {
+    "physicalDevice": "NOT_RUN",
+    "physicalTouch": "NOT_RUN",
+    "projection": "NOT_RUN",
+    "BYOK": "NOT_RUN",
+    "formalL3": "NOT_RUN"
+  },
+  "integration": {
+    "chatUiCombinedTest": "NOT_RUN",
+    "mainMerge": false,
+    "deployment": false
+  },
+  "witnesses": [
+    "R657_CLOSURE_ARTIFACT_REACHABILITY.md",
+    "R677_M10_STATIC_COMPACT_FILE_EDITOR_CLEAR.md",
+    "R684_T02_COMPACT_POPUP_VISUAL_CLEARANCE.md",
+    "R684_B4_CURRENT_HARD_CAP_ENVELOPE.md",
+    "R692_T02_RESIDUAL_COMPACT_STOCK_PROOF.md",
+    "R694_N01_VISIBLE_ONLY_COMPACT_CLEARANCE.md",
+    "R697_N01_TWO_NEW_COMPACT_WIDTH_BOUNDARIES.md",
+    "R702_CURRENT_COMPACT_OWNER_CONTRACT_TESTS.md",
+    "R703_N01_COMPACT_NATIVE_BROWSER_TOUCH_BOTH_ORIGINS.md",
+    "R708_C03_CURRENT_NATIVE_BROWSER_TOUCH_BOTH_ORIGINS.md",
+    "R709_T02_COMPACT_NATIVE_BROWSER_TOUCH.md"
+  ]
+}
