@@ -1,0 +1,37 @@
+{
+  "who": "P02, P03 inspect exact reviewed upstream changes",
+  "source": "ae8c5c97b4f93f54e50690f49efaf639d61fe3a2",
+  "scope": "5 test-only fixtures, no test removal and no model runtime edits",
+  "files": [
+    {
+      "path": "simulations/mech-kinematics-chase/directManipulation.test.ts",
+      "sha": "76c452c7e35a458c1035f339d4f1b14d8a23c1d6",
+      "b": 3,
+      "d": 2
+    },
+    {
+      "path": "simulations/mech-shm-resonance/directManipulation.test.ts",
+      "sha": "68b755ae52a5d40ab3d72c3260ac8fc1c5794658",
+      "b": 3,
+      "d": 1
+    },
+    {
+      "path": "simulations/modern-rutherford-bohr/bohr-owner-context.test.ts",
+      "sha": "a4d4e138ce15383838bbee3a4b32979bce9897f9",
+      "b": 4,
+      "d": 3
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/native-grid.test.ts",
+      "sha": "5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484",
+      "b": 3,
+      "d": 1
+    },
+    {
+      "path": "simulations/thermo-piston-gas-laws/native-length.test.ts",
+      "sha": "21d01f079a450853cb015c783e3ae134306fd5f2",
+      "b": 1,
+      "d": 0
+    }
+  ]
+}

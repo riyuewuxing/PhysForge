@@ -19,6 +19,7 @@ describe('T01 uses the same 62 cm classroom length in the native controls and in
     expect(boundary).toBeGreaterThan(62);expect(boundary).toBeLessThan(63);
     for(const L of [61,62,63]) {
       const s=createInitialState({...p,tubeLengthCm:L}),o=computeObservables(s);
+      if (typeof o.pressureKPa!=='number'||typeof o.airColumnCm!=='number'||typeof o.mercuryColumnCm!=='number') throw Error('missing physical classroom gas readout');
       expect(o.overflowed).toBe(Number(L<boundary));expect(s.t).toBe(0);
       expect(o.pvOverNrt).toBeCloseTo(1,12);
       expect(o.pressureKPa*o.airColumnCm).toBeCloseTo(101.325*L0,9);

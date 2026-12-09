@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { modernRutherfordBohrPlugin } from './plugin.js';
-import { resolveInitialCameraTransform, type DirectScalarLayoutContext, type Viewport } from '@physforge/sim-sdk';
+import { resolvePluginParams, resolveInitialCameraTransform, type DirectScalarLayoutContext, type Viewport } from '@physforge/sim-sdk';
 
 type OwnerGroup = {
   id: string;
@@ -11,7 +11,8 @@ type OwnerGroup = {
   ownerLane?: { x: number; y: number; top: number; bottom: number; editorWidth?: number };
 };
 
-const bohrParams = { mode: 'bohr' } as never;
+const bohrStock = modernRutherfordBohrPlugin.presets.find(p => p.id === 'bohr-balmer-ensemble-vs-single')!;
+const bohrParams = resolvePluginParams(modernRutherfordBohrPlugin.paramSchema, bohrStock.params);
 const anchors = [
   { id: 'n02-bohr-emission', x: -2.35, y: 2.62 },
   { id: 'n02-bohr-probe-kind', x: 2.25, y: -3.55 }
@@ -31,7 +32,7 @@ function expectCanonicalAnchors(groups: readonly OwnerGroup[]) {
 
 describe('N02 Bohr owner host context', () => {
   it('keeps the pre-existing world anchors on every regular-Web viewport, including both short sizes', () => {
-    for (const [width, height] of [[390, 640], [390, 720], [1280, 720], [3840, 2160]]) {
+    for (const [width, height] of [[390, 640], [390, 720], [1280, 720], [3840, 2160]] as const) {
       const groups = groupsAt(width, height);
       expectCanonicalAnchors(groups);
       expect(groups.every(group => group.ownerLane === undefined)).toBe(true);
