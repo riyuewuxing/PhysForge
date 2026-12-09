@@ -1,0 +1,108 @@
+name: PhysForge E03 compact classroom true view gestures
+on:
+  push:
+    branches: ['cloud/v4-dot-e03-compact-terra']
+    paths: ['.github/workflows/v4-dot-e03-compact-terra.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  e03-camera-only:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated public fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          test "$(git rev-parse HEAD:simulations/em-ac-field-oscilloscope/plugin.ts)" = 9ff419a6669e19f75ec71fcb6eb5e47d49fd5a93
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin current direct-operation hosts and scope-owned audit
+        run: |
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e03-camera-compact-terra.mjs)" = 1ec5b5397fee20cbac36c379dd973be4bbe79b55
+      - name: Typecheck and build exact scoped public Web host
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+          mkdir -p artifacts/premerge
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - name: Export static E03 fixture for offline file-host capability probe
+        run: |
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          mkdir -p artifacts/direct-offline-html
+          node apps/singlefile-exporter/export.mjs --model em-ac-field-oscilloscope --preset crt-plate-contact --out artifacts/direct-offline-html/e03-crt.html
+          sha256sum artifacts/direct-offline-html/e03-crt.html > artifacts/premerge/file.SHA256SUMS
+      - name: Test view navigation only; no time advance or parameter edits
+        run: |
+          node --check scripts/audit-dot-direct-e03-camera-compact-terra.mjs
+          timeout 240 node scripts/audit-dot-direct-e03-camera-compact-terra.mjs both
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-e03-compact-terra
+          path: |
+            artifacts/premerge/
+            artifacts/runner-fonts/
+            artifacts/direct-offline-html/
+            artifacts/direct-e03-camera-compact-terra*/
+          if-no-files-found: error
+          retention-days: 14
