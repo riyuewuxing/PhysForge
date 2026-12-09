@@ -33,3 +33,5 @@ try{
  await browser?.close();if(server)await new Promise(r=>server.close(r));
  let raw=JSON.stringify(report,null,2)+'\n';fs.writeFileSync(path.join(out,'report.json'),raw);fs.writeFileSync(path.join(out,'report.sha256'),sha(Buffer.from(raw))+'  report.json\n');console.log(raw);if(report.status==='HOLD')process.exitCode=1;
 }
+
+// Recheck corrected label lanes against the four same host/size controls.
