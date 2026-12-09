@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R653 exact Bohr host-boundary product package
+
+- 4/4 actual short Web owner windows keep the correct default; 2/2 disconnected scoped scenes keep new native shelf; B3/W01 regression 4/4, focused contract tests 2/2. [Evidence and separate visual HOLD](./R653_N02_EXACT_FILE_ORIGIN_AND_WEB_DEFAULT.md). Totals unchanged.
+
 ## R652 compact C03 popup fixed with verified canvas originals
 
 - Actual dual-origin native β editor now clears the chart; field and entire Apply are reachable at 390×844, Escape preserves the same classroom frame. [Exact proof](./R652_C03_SCOPED_PAIRED_COMPACT_EDITOR_CLEAR.md). 31/42 whole, 225/256 paired unchanged.

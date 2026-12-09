@@ -400,11 +400,17 @@ export interface DirectScalarGroup {
   readonly requiredLayer: string;
 }
 
+/** Host identity for narrowly scoped, presentation-only object-local owner placement. */
+export interface DirectScalarLayoutContext {
+  /** The self-contained HTML host; omitted for the regular Web stage and all legacy callers. */
+  readonly host: 'file-origin';
+}
+
 export interface SimulationPluginV2<TParams extends ParamRecord = ParamRecord, TState = unknown>
   extends SimulationPlugin<TParams, TState> {
   defaultView?: PluginDefaultViewSpec<TParams>;
   renderMode?: 'canvas2d' | 'three3d' | 'hybrid';
-  getDirectScalarGroups?: (params: TParams, viewport?: Viewport) => readonly DirectScalarGroup[];
+  getDirectScalarGroups?: (params: TParams, viewport?: Viewport, layoutContext?: DirectScalarLayoutContext) => readonly DirectScalarGroup[];
   getControlHandles?: (state: TState, params: TParams, viewport?: Viewport) => ControlHandle[];
   getForceVectors?: (state: TState, params: TParams, activeLayers?: ReadonlySet<string>) => ForceVectorItem[];
   referenceFrames?: readonly ReferenceFrameSpec<TParams, TState>[];

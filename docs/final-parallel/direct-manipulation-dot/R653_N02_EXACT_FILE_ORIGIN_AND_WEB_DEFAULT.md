@@ -1,0 +1,11 @@
+# R653 — N02 short Web uses canonical anchors; exact safe disconnected shelf retained
+
+The verified Bohr context package is integrated (only five exact blobs, no branch merge): optional typed direct-scalar layout host identity, shared call-through with identical default, two explicitly `file:` N02 Bohr call bindings, the scoped plugin predicate/test. Web Stage/CSS/physics/parameters/other modes are unchanged. The same two disconnected classroom examples preserve their new shelf and physics; short regular and presentation Web no longer inherit that file shelf.
+
+Exact public [R651 run 48216144941](https://github.com/riyuewuxing/PhysForge/actions/runs/48216144941), candidate `2e01fbb3d6ed7b21facb504786fe16e818b168f7`, artifact 16243860613. CRC ZIP `07b5c06bfdbc81706957b7adcaaca568938d9e406da1914e1fe18eb06033308e`. Browser scopes:
+- At actual 390×720 regular and 390×640 presentation, 4/4 short Web cases use the canonical 185px editor; two emissions fields and one probe field reachable per scope. Trusted field Escape returned without applying. Web report `ef5f3fa603e987e5f71ec671384ac07cbca53b05fce14fe8f6942da878e5306a`, 12 exact originals.
+- At actual 390×844 disconnected presentation, 2/2 safe classroom stocks retain two owner groups and 75.939px shelf capacity. All native fields accessible without invalid edit; exact canvas/initial state unchanged. File report `cea6e6bd34fef44d111ecb171ecedf1bd5e358d75f43f55393a6f2b1171556d7`, six actual originals and two exact HTML fixtures.
+- B3/W01 unchanged default controls 4/4 (real mouse/touch on Web/file) after new optional context, report `d7db2d6f76abbc83c53103b69ae97f2a0e298eb9b82b8f59cf20505c92abff94`, four exact originals and verified file bytes. Web + standalone typechecks and **2/2** focused Bohr contract tests passed. All 22 PNG hashes verified.
+- Visual inspection separately confirms that the restored *ordinary* Web editor in narrow presentation may still overlay part of the graphic when opened (existing placement, not a native-hit failure or a new file-layout spill). Do not call that a passed visual gate. The exact fixed defect is the misplaced wrong-host control blocked by the toolbar; the disconnect-specific visual clearance is retained.
+
+No additional stock pair or model status. No alternative regime selected, no geometry/physics, formal admission or publication.
