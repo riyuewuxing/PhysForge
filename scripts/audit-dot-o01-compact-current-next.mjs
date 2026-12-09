@@ -75,6 +75,13 @@ try{
    const keys=['mode','wedgeAngleDeg','defectMode','wavelengthNm','refractiveIndexN2','halfWaveLoss','centerIntensity','t','outerTime'];
    row.physicsBefore=Object.fromEntries(keys.map(k=>[k,s[k]]));row.physicsAfter=Object.fromEntries(keys.map(k=>[k,row.afterZoom.state[k]]));
    assert.deepEqual(row.physicsAfter,row.physicsBefore);assert.deepEqual(row.errors,[]);
+   if(row.title){
+    const z=row.afterZoom,title=z.chrome.find(x=>x.id==='fullscreen-title');
+    const findZ=t=>z.labels.filter(x=>x.text.includes(t)).at(-1);
+    const labelsZ={contact:findZ('平行接触'),pattern:findZ('等厚干涉俯视图')};
+    row.zoomTitleGaps=Object.fromEntries(Object.entries(labelsZ).map(([k,v])=>[k,v?gap(v.box,title):null]));
+    assert.ok(Object.values(row.zoomTitleGaps).every(x=>x!==null&&x>=0),'zoomed science title overlaps host title: '+JSON.stringify(row.zoomTitleGaps));
+   }
    assert.ok(row.actualLabels.pattern&&row.actualLabels.angle,'actual rendered science labels missing');
    if(row.title)assert.ok(Object.values(row.titleGaps).every(x=>x!==null&&x>=0),'actual title overlap or missing contact label');
    row.status='SCOPED_PASS';
