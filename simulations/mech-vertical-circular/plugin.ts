@@ -341,7 +341,8 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     const normalizedEnergy=p.vLaunch*p.vLaunch/(CLASSROOM_GRAVITY*p.radius);
     // Only the two authored classroom contact limits; mass changes reaction,
     // not the starting velocity or the active contact branch.
-    if(Math.abs(normalizedEnergy-5)>1e-8&&Math.abs(normalizedEnergy-2)>1e-8)return [];
+    const authoredInbound=p.radius===1.4&&p.vLaunch===6.8;
+    if(!authoredInbound&&Math.abs(normalizedEnergy-5)>1e-8&&Math.abs(normalizedEnergy-2)>1e-8)return [];
     return [{id:'m06-contact-mass',label:'轨道质点质量',keys:['mass'],
       position:{x:.32*p.radius,y:-.78*p.radius},requiredLayer:'track'}];
   },
