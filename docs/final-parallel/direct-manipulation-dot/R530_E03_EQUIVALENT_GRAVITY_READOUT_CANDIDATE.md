@@ -1,0 +1,3 @@
+# R530: model-scoped equivalent-gravity explanatory readout
+
+The visible ideal equivalent-gravity note previously claimed zero effective acceleration in both hosts even after an initial field edit made the effective field nonzero. Web and standalone now follow the actual engine observable `eqLowestAngleDeg`: only a finite measurement (including exactly 0°) declares a unique lowest direction. No model equations, visual layout, product release, other simulation mode, or ledger entry was changed. The zero-field and native edit to nonzero cases require the independent scoped runner before acceptance.
