@@ -40,7 +40,7 @@ const sourcePins = {
   'simulations/em-3d-magnetic-fields/engine.ts': '63abd781e78423ba7d718c91cabe807105805ed5',
   'simulations/em-3d-magnetic-fields/presets.ts': '9a96f1632662e0e3310340f3448e90c4dbc53493',
   'apps/web/src/components/SimulationStage.tsx': 'b01ecda1b2867e36848d2717266c0add165ea6d2',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': '8579995a8c62e0c83dc79f1bcb8169b7d84141d3',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': 'c70e31658821766ade463269eca4c23b2eec9ac4',
   'apps/singlefile-exporter/export.mjs': '0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
   'apps/singlefile-exporter/package.json': 'fbd199d834391e0b58b32aa9d12ba30bb269bad9',
   'scripts/visual-audit.mjs': 'd16be8bfe52288d66dd30804c570b8ebee7d2c45',
