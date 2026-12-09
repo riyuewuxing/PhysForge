@@ -115,13 +115,25 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
   // Keep each teaching situation selectable through PresetSpec, not as a no-op physics input.
   getParamFields:()=>paramSchema.filter(field=>field.key!=='scenario'),
   presets:kinematicsChasePresets,
-  getDirectScalarGroups:p=>{
+  getDirectScalarGroups:(p,vp)=>{
     const {lane}=chaseSceneLayout(createInitialState(p),p);
+    let a={x:0,y:lane},b={x:p.xB0,y:-lane};
+    // A and B remain attached to their input groups, not the distance output.
+    // In the narrow catch-up lesson reserve two distinct initial-control slots
+    // only if the actual distance/velocity teaching band stays below the shelf.
+    if(vp&&vp.width>=300&&vp.width<=500&&usesStockCatchupPrintNotation(p)){
+      const m=createWorldMapper(vp);
+      const topOfReadout=Math.min(m.toY(lane*2),m.toY(lane)-50);
+      if(Number.isFinite(m.ppm)&&m.ppm>0&&topOfReadout>=40){
+        const pos=(x:number)=>({x:(x-m.toX(0))/m.ppm,y:(m.toY(0)-20)/m.ppm});
+        a=pos(6);b=pos(vp.width-132);
+      }
+    }
     return [
       {id:'chase-a-initial-inputs',label:'A 车初始运动与合力假设',
-        keys:['vA0','aA','reactionTime','massA'],position:{x:0,y:lane},requiredLayer:'cars'},
+        keys:['vA0','aA','reactionTime','massA'],position:a,requiredLayer:'cars'},
       {id:'chase-b-initial-inputs',label:'B 车初始运动与合力假设',
-        keys:['vB0','aB','massB'],position:{x:p.xB0,y:-lane},requiredLayer:'cars'}
+        keys:['vB0','aB','massB'],position:b,requiredLayer:'cars'}
     ];
   },
   engine:{createInitialState,step:stepKinematicsChase,checkInvariants,
@@ -216,7 +228,15 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     const minTickPx=Math.max(28*mark,ctx.measureText(String(Number(span.toPrecision(5)))).width+10*mark);
     const tick=tickStep(span,minTickPx/Math.max(1e-9,m.ppm));
     for(let x=0;x<=span;x+=tick){line(x,-lane*.10,x,lane*.10,axis,1);text(x,-lane*.27,String(Number(x.toPrecision(5))),ink);}
-    text(span,0,'x / m',ink,'left');
+    if(vp.width<=500&&usesStockCatchupPrintNotation(p)&&m.ppm>0){
+      // This is an axis title, not another tick. Keep the endpoint fixed and
+      // separate the first glyph from the stroke by real screen pixels.
+      const lastTick=Math.floor(span/tick+1e-9)*tick;
+      const lastRight=m.toX(lastTick)+ctx.measureText(String(Number(lastTick.toPrecision(5)))).width/2;
+      const labelX=Math.max(m.toX(span)+8,lastRight+9),labelWidth=ctx.measureText('x / m').width;
+      if(vp.width-labelX>=labelWidth+4)text((labelX-m.toX(0))/m.ppm,0,'x / m',ink,'left');
+      else text(span-5/m.ppm,14/m.ppm,'x / m',ink,'right');
+    }else text(span,0,'x / m',ink,'left');
     // When the cars are visible their own letters identify the lanes. A second
     // fixed letter can collide with a car's position/speed readout near x=0.
     if(!layers.has('cars')){
@@ -243,7 +263,10 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
       }
       // The vertical distance marker is schematic, not a second physical coordinate.
       // Keep a fixed pixel gap above A's speed readout even at very small zoom.
-      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-32*mark);
+      // At initial fit the short disconnected stage has a second native toolbar row.
+      // Only the annotation moves; body coordinates, distance and signed event do not.
+      const compactInitial=vp.width>=300&&vp.width<=500&&vp.height<=250&&s.t===0&&usesStockCatchupPrintNotation(p);
+      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-32*mark)+(compactInitial?8*mark:0);
       const gapLeft=m.toX(Math.min(s.xA,s.xB)),gapRight=m.toX(Math.max(s.xA,s.xB));
       if(gapRight>gapLeft){
         ctx.strokeStyle=amber;ctx.lineWidth=2*mark;ctx.beginPath();ctx.moveTo(gapLeft,gapY);ctx.lineTo(gapRight,gapY);ctx.stroke();

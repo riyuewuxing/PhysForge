@@ -132,12 +132,18 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       return origin/v.height-.5;
     }
   },
-  getControlHandles: (state, params) => {
+  getControlHandles: (state, params, viewport) => {
     const g=tapeGeometry(state,params);
+    const mapper=viewport?createWorldMapper(viewport):null;
+    const ppm=mapper?.len(1)??0;
+    const tiny=!!viewport&&viewport.width>0&&viewport.height>0&&Number.isFinite(viewport.scale)&&viewport.scale>0&&viewport.width<600&&exactUnderLesson(params)&&Number.isFinite(ppm)&&ppm>0&&ppm*3.5<120;
+    // Keep the control at the same ruler x, but above the paper dots. The
+    // horizontal inverse mapping remains exactly g.offsetAtX(worldPos.x).
+    const handleY=tapeY+(tiny?11/ppm:0);
     return [{
       id: 'tape-ruler-origin',
       label: `零点 ${g.offset.toFixed(1)}cm`,
-      position: {x:g.zeroX,y:tapeY},
+      position: {x:g.zeroX,y:handleY},
       handleKind: 'point',
       color: '#fbbf24',
       requiredLayer: 'tape',
@@ -191,6 +197,10 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
     const compactTape=activeLayers.has('tape'),compactGraph=!state.syntheticTapeOnly&&activeLayers.has('afCurve');
     const nativeEdge=toScreen(-1.75,0).x,nativePlotWidth=m.len(3.5);
+    // On the exact tiny lesson the visible zero handle overlaps the numeric
+    // zero. Keep every ruler mark and every real sample; omit that redundant
+    // number only and identify the yellow control as a non-sample.
+    const tinyUnderTape=compact&&exactUnderLesson(params)&&nativePlotWidth<120;
     const lane=viewport.referenceChartLane;
     // N and m/s² are distinct physical axes; their screen scales are independent.
     // Do not apply this transform to the actual paper ruler, handles or exported geometry.
@@ -314,7 +324,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         line(t.x,tapeY+.12,t.x,tapeY+(t.major?-.015:.045));
         if(t.major){
           const reading=Number(t.reading.toPrecision(5)).toString();
-          if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,reading,q.x,q.y-4,ink,10);}
+          if(compact){if(!(tinyUnderTape&&Math.abs(t.reading)<1e-12)){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,reading,q.x,q.y-4,ink,10);}}
           else if(numericInkLesson&&shortSide){
             // One explicit x/cm in the header covers every ruler number. Repeating cm
             // at 29 px tick pitch makes the original numeric labels collide.
@@ -325,7 +335,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       }
       for(const d of g.dots){
         const q=toScreen(d.x,tapeY-.19);
-        ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(q.x,q.y,3,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(q.x,q.y,tinyUnderTape?1.2:3,0,Math.PI*2);ctx.fill();
         // Seven reading cells remain complete even when physical dots cluster.
         const cell=(3.5/g.dots.length),cx=-1.75+cell*(d.index+.5);
         const cellPx=Math.abs(toScreen(cx+cell,tapeY).x-toScreen(cx,tapeY).x);
@@ -334,7 +344,10 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           anchored(cx,tapeY-.40,labelText(d.index,d.reading),'center',cellSize);
         }
       }
-      ctx.strokeStyle='#d97706';ctx.lineWidth=2;line(g.zeroX,tapeY+.14,g.zeroX,tapeY-.32);
+      // On the tiny ruler the zero cursor is a scale mark, not tape data. End
+      // at the true major-tick depth so it cannot overpaint a coincident dot.
+      ctx.strokeStyle='#d97706';ctx.lineWidth=2;
+      line(g.zeroX,tapeY+.14,g.zeroX,tapeY+(tinyUnderTape?-.015:-.32));
       if(replay){
         const q=toScreen(g.x(replay.displayPositionCm),tapeY-.19);
         replayPainted=q;
@@ -342,7 +355,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         ctx.beginPath();ctx.arc(q.x,q.y,7,0,Math.PI*2);ctx.stroke();
         ctx.restore();
       }
-      if(compact)compactText('tape-note','50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
+      if(compact)compactText('tape-note',tinyUnderTape?'50 Hz · 每5点 · T=0.10 s · x/cm · 黄柄=尺零（非测点）':'50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
       else if(!shortSide&&!pinnedHead)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
     }
     if(state.syntheticTapeOnly){

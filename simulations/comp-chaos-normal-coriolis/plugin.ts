@@ -113,7 +113,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
   telemetryChannels:channels,
   getParamFields:p=>paramSchema.filter(f=>modeKeys[p.mode].includes(f.key)).map(f=>p.mode==='normal-modes'&&f.key==='m1Kg'?{...f,label:'每个振子的质量 m'}:f),
   getTelemetryChannels:p=>channels.filter(c=>channelKeys[p.mode].includes(c.key)),
-  getDirectScalarGroups:(p)=>{
+  getDirectScalarGroups:(p,vp)=>{
     const state=createInitialState(p);
     if(p.mode==='double-pendulum'){
       const [b1]=pendulumBobs(state.dpState,p);
@@ -125,8 +125,28 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
     }
     if(p.mode==='normal-modes'){
       const [a,b]=normalCenters(state,p);
+      let position={x:(a.x+b.x)/2,y:(a.y+b.y)/2+.24};
+      // On a compact canvas the midpoint chip covers the second mass. Move
+      // only the closed trigger below the actual frequency baseline if the
+      // complete 30px control fits; otherwise keep the established anchor.
+      if(vp&&vp.width<=500){
+        const map=createWorldMapper(vp),baseline=map.toY(-2.89);
+        const anchorX=vp.width-131,anchorY=baseline+19;
+        if(Number.isFinite(map.ppm)&&map.ppm>0&&anchorX>=5&&anchorY>=5&&
+           anchorY+15<=vp.height-1){
+          position={x:(anchorX-map.toX(0))/map.ppm,y:(map.toY(0)-anchorY)/map.ppm};
+        }
+      }
       return [{id:'normal-mode-inputs',label:'简正模初值与弹簧',keys:['normalExcite','m1Kg','springKw','springKc'],
-        position:{x:(a.x+b.x)/2,y:(a.y+b.y)/2+.24},requiredLayer:'main'}];
+        position,requiredLayer:'main',
+        // Only the tall portrait classroom oscillator offers a measured
+        // single-form shelf. Do not extrapolate this to the short file host.
+        ...(vp&&vp.width>=325&&vp.width<=355&&vp.height>=700&&vp.height<=800&&
+          createWorldMapper(vp).toY(1.55)>=90?
+          {ownerLane:{x:6,y:100,top:6,bottom:82,editorWidth:195}}:
+          vp&&vp.width>=940&&vp.width<=1310&&vp.height>=330&&vp.height<=735&&
+          createWorldMapper(vp).toX(-1.8)>190?
+          {ownerLane:{x:6,y:92,top:6,bottom:74,editorWidth:190}}:{})}];
     }
     const frames=coriolisFrames(state,p);
     return [{id:'coriolis-inputs',label:'旋转系初始条件',keys:['diskOmegaRadps','puckSpeedMps'],
