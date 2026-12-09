@@ -464,7 +464,7 @@ async function main() {
     console.log('T02_CARNOT_THRESHOLD_PAIR ' + JSON.stringify({
       status: report.status,
       sourceCommit: SOURCE,
-      reportSha256: fs.readFileSync(path.join(OUT, 'report.sha256'), 'utf8').trim().split(/\\s+/)[0],
+      reportSha256: fs.readFileSync(path.join(OUT, 'report.sha256'), 'utf8').trim().split(/\s+/)[0],
       results: report.viewportResults.map(row => ({
         id: row.id, outcome: row.outcome,
         error: row.error ?? null,
@@ -488,7 +488,8 @@ async function main() {
         screenshots: row.screenshots
       })),
       externalRequestAttempts: report.externalRequests
-    }));    if (failed) process.exitCode = 1;
+    }));
+    if (failed) process.exitCode = 1;
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
