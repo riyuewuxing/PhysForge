@@ -9,12 +9,13 @@ import {launchBrowser,startDistServer,selectPreset} from './visual-audit.mjs';
 
 const model='em-3d-magnetic-fields',source=process.env.GITHUB_SHA;
 assert.match(source??'',/^[a-f0-9]{40}$/);
+const fileOnly=process.env.PF_E10_STATIC_FILE_ONLY==='1';
 const fixtures=[
  {preset:'helmholtz-uniform-core-3d',type:'helmholtz-coil',start:2,end:2.5},
  {preset:'finite-solenoid-3d',type:'finite-solenoid',start:2,end:2.5},
  {preset:'finite-wire-reverse',type:'straight-wire',start:-2.5,end:2.5}
 ];
-const out=path.resolve('artifacts/dot-direct-e10-static-field-family');
+const out=path.resolve(fileOnly?'artifacts/dot-direct-e10-static-file-only':'artifacts/dot-direct-e10-static-field-family');
 fs.mkdirSync(out,{recursive:true});const H=b=>createHash('sha256').update(b).digest('hex');
 const report={source,scope:'Only E10 three existing static ideal classroom figures, actual 2D Web readback and native file origin; native inspector current, field sign/linear response and magnetic perpendicularity at t=0. No trajectory, device/coil design, hardware or 3D picker acceptance.',exports:[],rows:[],status:'HOLD'};
 const norm=v=>Math.hypot(v.x,v.y,v.z);
@@ -38,13 +39,17 @@ try{
   const e=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',c.preset,'--out',html],{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
   assert.ok(!e.error&&e.status===0,String(e.error||e.stderr).slice(-1800));
   const raw=fs.readFileSync(html);assert.ok(raw.length<=2500000);report.exports.push({file,bytes:raw.length,sha256:H(raw)});
-  for(const offline of [false,true]){
+  for(const offline of (fileOnly?[true]:[false,true])){
    const host=offline?'file':'web',id=offline?'sf-canvas':'simulation-canvas';
    const ctx=await browser.newContext({viewport:{width:1440,height:900},locale:'zh-CN',deviceScaleFactor:1,offline,serviceWorkers:'block'});
    const p=await ctx.newPage();p.setDefaultTimeout(10000);
    const row={preset:c.preset,host,status:'HOLD',errors:[],images:[]};report.rows.push(row);
    p.on('pageerror',e=>row.errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&(offline||!r.url().startsWith(site.origin+'/')))row.errors.push(r.url())});
-   const cv=p.getByTestId(id),read=()=>cv.evaluate(e=>JSON.parse(e.dataset.magneticRendered||'null'));
+   const cv=p.getByTestId(id),read=async()=>{
+    const d=await cv.evaluate(e=>JSON.parse(e.dataset.magneticRendered||'null'));
+    if(!offline||!d)return d;
+    return {...d,position:{x:d.x,y:d.y,z:d.z},velocity:{x:d.vx,y:d.vy,z:d.vz},B:{x:d.bxT,y:d.byT,z:d.bzT},a:{x:d.ax,y:d.ay,z:d.az}};
+   };
    async function snap(tag){const file=c.preset+'-'+host+'-'+tag+'.png',bytes=await p.screenshot({path:path.join(out,file)});row.images.push({file,bytes:bytes.length,sha256:H(bytes)});}
    try{
     await p.goto(offline?pathToFileURL(html).href:site.origin+'/PhysForge/?model='+model);
@@ -88,11 +93,11 @@ try{
    finally{await ctx.close();}
   }
   const [a,b]=report.rows.slice(-2);
-  if(a.status==='PASS_SCOPED'&&b.status==='PASS_SCOPED'){
+  if(!fileOnly&&a.status==='PASS_SCOPED'&&b.status==='PASS_SCOPED'){
    for(const k of ['position','velocity','B','a','t','currentI']){assert.deepEqual(a.before[k],b.before[k]);assert.deepEqual(a.after[k],b.after[k]);}
   }
  }
- if(report.rows.length===6&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
+ if(report.rows.length===fixtures.length*(fileOnly?1:2)&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
 }catch(e){report.error=String(e.stack??e)}
 finally{fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');if(browser)await browser.close();if(site)await new Promise(r=>site.server.close(r))}
 console.log(JSON.stringify({status:report.status,rows:report.rows.map(z=>[z.preset,z.host,z.status,z.error]),error:report.error}));
