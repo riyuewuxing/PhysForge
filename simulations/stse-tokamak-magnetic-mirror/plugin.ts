@@ -305,6 +305,16 @@ export const stseTokamakMagneticMirrorPlugin = Object.assign(defineSimulationPlu
     params.mode === 'tokamak'
       ? key !== 'mirrorLengthM' && key !== 'coilHalfSpanM'
       : key !== 'majorRadiusM' && key !== 'safetyFactorQ'),
+  // The disconnected 2D classroom view offers only the local initial
+  // particle direction. Field, geometry and instrument parameters are not
+  // touched here; the host locks this owner outside the initial view.
+  getDirectScalarGroups:params=>{
+    if(params.mode!=='magnetic-mirror'||!Number.isFinite(params.pitchAngleDeg)||!Number.isFinite(params.speed0))return [];
+    const initial=createInitialState(params),point=fusionDisplayPoint(initial.position,params.mode);
+    if(!Number.isFinite(point.x)||!Number.isFinite(point.y))return [];
+    return [{id:'mirror-classroom-angle',label:'初始粒子 · 方向',keys:['pitchAngleDeg'],
+      position:{x:point.x,y:point.y},requiredLayer:'velocityComponents'}];
+  },
   presets: tokamakMirrorPresets,
   defaultView:{scale:(p,size)=>{
     const w=p.mode==='tokamak'?2*(p.majorRadiusM+TOKAMAK_MINOR_RADIUS_M):2.2*p.coilHalfSpanM;
