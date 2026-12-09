@@ -1,0 +1,33 @@
+{
+  "schema": "physforge.dot-codex.m10.invalid-draft-evidence-receipt.v1",
+  "capturedAtUtc": "2026-12-09",
+  "sourceCommit": "fc60c63a777da14527507a77cabafe148d606c20",
+  "productBaseline": "7c15d83a0d898798d590fa0aa914c2d84d22672d",
+  "workflowRun": {
+    "id": 48286420290,
+    "number": 2,
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48286420290",
+    "conclusion": "success"
+  },
+  "artifact": {
+    "id": 16274063397,
+    "name": "codex-m10-invalid-draft-dual-evidence",
+    "sizeBytes": 3136274,
+    "sha256": "d70d6e3845191d50f939e66bb393cdce0022bfbf182424f3a60e4a4dbd720d0f",
+    "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48286420290/artifacts/16274063397"
+  },
+  "report": {
+    "path": "docs/final-parallel/direct-manipulation-dot/receipts/codex-m10-invalid-draft-dual-48286420290.json",
+    "sha256": "7c37b9fce0040e2629eddf188697f80385e74d1a2507d8abd13e2381df330a8c"
+  },
+  "source": {
+    "path": "scripts/audit-dot-m10-invalid-terra.mjs",
+    "sha256": "bb33968d7c5ef14a07336094e9ab2f6cdfae377a2618ae231814f0171960c5a7"
+  },
+  "offlineFixture": {
+    "sha256": "fda6cf43e759870dc96d82074dff5b3b0d5a4c11ef919e471a07309d089c6144"
+  },
+  "webBuild": {
+    "sha256": "d4a6ed0f6440684820f4b103f2b868673846ccfc2280e3eb057317819c386d11"
+  }
+}
