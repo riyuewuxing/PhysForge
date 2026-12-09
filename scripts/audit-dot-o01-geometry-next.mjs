@@ -41,7 +41,10 @@ function instrument(){
   const q=c.getBoundingClientRect(),sx=q.width/c.width,sy=q.height/c.height;
   const labels=(data.get(c)||[]).map(x=>({...x,box:{left:q.left+x.box.left*sx,right:q.left+x.box.right*sx,top:q.top+x.box.top*sy,bottom:q.top+x.box.bottom*sy}}));
   const chrome=['fullscreen-title','fullscreen-controls','fullscreen-formula'].map(id=>{const e=document.querySelector('[data-testid="'+id+'"]');if(!e||!e.getClientRects().length)return null;return {id,...e.getBoundingClientRect().toJSON()}}).filter(Boolean);
-  const primitives=(graphics.get(c)||[]).map(g=>({...g,points:g.points.map(p=>({x:q.left+p.x*sx,y:q.top+p.y*sy}))}));
+  const primitives=(graphics.get(c)||[]).filter(g=>g.kind==='image'||g.color==='#67e8f9').map(g=>{
+    const v=g.points.map(p=>({x:q.left+p.x*sx,y:q.top+p.y*sy}));
+    return {kind:g.kind,color:g.color,width:g.width,source:g.source,n:v.length,box:{left:Math.min(...v.map(p=>p.x)),right:Math.max(...v.map(p=>p.x)),top:Math.min(...v.map(p=>p.y)),bottom:Math.max(...v.map(p=>p.y))}};
+  });
   return {canvas:q.toJSON(),labels,chrome,primitives,state:JSON.parse(c.dataset.waveOpticsRendered||'null')};
  };
 }
