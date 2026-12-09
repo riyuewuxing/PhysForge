@@ -256,7 +256,9 @@ async function preparePage(browser, site, spec, host, html) {
         key: event.key || null,
         value: target instanceof HTMLInputElement ? target.value : null,
         testId: target?.getAttribute('data-testid') || null,
-        buttonText: button?.innerText?.trim() || null
+        buttonText: button?.innerText?.trim() || null,
+        buttonId:button?.getAttribute('data-testid')??null,
+        buttonAria:button?.getAttribute('aria-label')??null
       });
     };
     for (const type of ['input', 'change', 'keydown', 'click']) document.addEventListener(type, event => record(type, event), true);
@@ -368,9 +370,9 @@ async function auditOneStep(page, host, spec, baseline, inputs, row, index) {
   assert.equal(afterInputs.qOverM.value, String(spec.qOverM), 'q/m native control is restored to exact stock');
   assert.equal(afterInputs.uniformBz.value, String(spec.uniformBz), 'Bz native control is restored to exact stock');
   const events = await page.evaluate(n => (window.__e10UniformEvents || []).slice(n), startClicks);
-  assert.ok(events.some(e => e.type === 'click' && e.trusted && (e.buttonText || '').includes('单步')),
+  assert.ok(events.some(e => e.type === 'click' && e.trusted && (e.buttonId==='btn-step'||e.buttonAria==='单步'||(e.buttonText||'').includes('单步'))),
     host + '/' + spec.preset + ' one-step advancement came from a trusted actual user-button click');
-  row.samples.push({ index, dt, actual, nativeClick: events.find(e => e.type === 'click' && e.trusted && (e.buttonText || '').includes('单步')) });
+  row.samples.push({ index, dt, actual, nativeClick: events.find(e => e.type === 'click' && e.trusted && (e.buttonId==='btn-step'||e.buttonAria==='单步'||(e.buttonText||'').includes('单步'))) });
   await capture(page, row, spec, 'after-step-' + index);
   return actual;
 }

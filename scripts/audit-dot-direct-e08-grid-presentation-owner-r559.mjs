@@ -601,7 +601,7 @@ async function main() {
   if (report.externalRequests.length) report.failures.push({ scope: 'external-requests', items: report.externalRequests });
   if (report.failedResponses.length) report.failures.push({ scope: 'failed-responses', items: report.failedResponses });
   const totalRows = Object.values(report.hosts).reduce((sum, host) => sum + Object.keys(host.presets || {}).length, 0);
-  const complete = Object.keys(report.hosts).length === 2 && totalRows === 8 &&
+  const complete = Object.keys(report.hosts).length === 2 && totalRows === presets.length * 2 &&
     Object.values(report.hosts).every(host => host.status === 'PASS_SCOPED_E08_GRID_PRESENTATION_OWNER') &&
     Object.values(report.hosts).every(host =>
       Object.values(host.presets).every(preset =>
