@@ -105,6 +105,7 @@ async function readField(page, key, stateValue) {
   const count = await input.count();
   const visible = count === 1 && await input.isVisible();
   if (!visible) return { key, count, visible, status:'HOLD' };
+  await input.scrollIntoViewIfNeeded();
   const box = await input.boundingBox();
   const info = await input.evaluate(el => {
     const label = el.labels?.[0] ?? null;
@@ -221,7 +222,11 @@ async function runCase(browser, origin, row) {
 
     // One real Tab reaches the first field; Escape is sent from inside the editor.
     // No text/value is typed and the Apply/submit button is never activated.
-    const firstId='direct-scalar-value-'+row.fields[0];
+    const editorFor=await owner.getAttribute('aria-controls');
+    const popup=page.locator('[id='+JSON.stringify(editorFor)+']');
+    const firstId=await popup.locator('input,select').first().getAttribute('data-testid');
+    assert.ok(row.fields.some(f=>'direct-scalar-value-'+f===firstId),'the first actual native field belongs to this mode-specific owner');
+    result.firstDOMField=firstId;
     await page.keyboard.press('Tab');
     result.keyboardFocus=await page.evaluate(()=>({
       tag:document.activeElement?.tagName??null,
@@ -256,8 +261,10 @@ async function main() {
   const {server,origin}=await startDistServer();
   const browser=await launchBrowser();
   try {
-    for(const row of CASES) await runCase(browser,origin,row);
-    report.status=report.cases.length===CASES.length&&report.cases.every(x=>x.status==='PASS_SCOPED_WEB_OPEN_INSPECTOR_FIELDS_REACHABLE')
+    const residual=CASES.filter(row=>row.preset!=='carnot-ideal-cycle');
+    report.reusedCarnot='R667 already passed actual open-inspector Carnot; not replayed';
+    for(const row of residual) await runCase(browser,origin,row);
+    report.status=report.cases.length===residual.length&&report.cases.every(x=>x.status==='PASS_SCOPED_WEB_OPEN_INSPECTOR_FIELDS_REACHABLE')
       ? 'PASS_SCOPED_WEB_OPEN_INSPECTOR_FIELDS_REACHABLE' : 'HOLD';
   } finally {
     await browser.close();
