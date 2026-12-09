@@ -140,6 +140,8 @@ async function panelAndOwnerState(page, host) {
     };
     const canvas = byTest(ids.canvas), panel = byTest(ids.panel), readouts = byTest(ids.readouts);
     const owner = byTest(ownerId), status = byTest(ids.status);
+    const popupId = owner?.getAttribute('aria-controls');
+    const popup = popupId ? document.getElementById(popupId) : null;
     const rect = el => bounds(el);
     const canvasRect = rect(canvas), panelRect = rect(panel), readoutRect = rect(readouts), ownerRect = rect(owner);
     let ink = { available: false, reason: 'canvas or inspector missing', sampleCount: 0, brightSamples: 0, thresholdMaxRgb: 27 };
@@ -190,6 +192,7 @@ async function panelAndOwnerState(page, host) {
         inViewport: !!ownerRect && ownerRect.x < innerWidth && ownerRect.y < innerHeight && ownerRect.right > 0 && ownerRect.bottom > 0,
         ariaExpanded: owner?.getAttribute('aria-expanded') ?? null,
         topCenterHit: centerHit(owner),
+        popup: popup ? { visible: visible(popup), bounds: bounds(popup), text: popup.innerText.trim() } : null,
         panelOwnerIntersection: panelRect && ownerRect ? {
           width: Math.max(0, Math.min(panelRect.right, ownerRect.right) - Math.max(panelRect.x, ownerRect.x)),
           height: Math.max(0, Math.min(panelRect.bottom, ownerRect.bottom) - Math.max(panelRect.y, ownerRect.y)),
@@ -369,6 +372,7 @@ async function runHost(browser, origin, host) {
       });
       row.keyboard.firstFieldTestId = firstFieldTestId;
       if (firstFieldTestId) {
+        row.keyboard.firstFieldValueBeforeEscape = await page.getByTestId(firstFieldTestId).inputValue();
         const firstFieldNav = await tabTo(page, firstFieldTestId, 30);
         row.keyboard.firstFieldTab = firstFieldNav;
         row.keyboard.actions.push({ action: 'Tab to first native field', steps: firstFieldNav.steps, found: firstFieldNav.found, trail: firstFieldNav.trail });
@@ -380,10 +384,16 @@ async function runHost(browser, origin, host) {
       row.keyboard.escapeDismissed = (await owner.getAttribute('aria-expanded')) === 'false';
       row.keyboard.focusAfterEscape = await activeFocus(page);
       row.keyboard.focusReturnedToOwner = row.keyboard.focusAfterEscape.testId === OWNER_ID;
+      if (firstFieldTestId) row.keyboard.firstFieldValueAfterEscape = await page.getByTestId(firstFieldTestId).inputValue();
     }
     row.stages.afterEscape = await capture(page, host, row, 'after-escape');
     row.final = row.stages.afterEscape.state;
     row.stateUnchangedThroughKeyboard = isDeepStrictEqual(row.initial, row.final);
+    row.stateDifferences = Object.fromEntries(
+      [...new Set([...Object.keys(row.initial ?? {}), ...Object.keys(row.final ?? {})])]
+        .filter(key => !isDeepStrictEqual(row.initial?.[key], row.final?.[key]))
+        .map(key => [key, { before: row.initial?.[key] ?? null, after: row.final?.[key] ?? null }])
+    );
     row.panelStillOpenAfterEscape = row.stages.afterEscape.geometry.panel.visible === row.panel.visibleAfter;
     row.keyboardOnly = true;
     row.outcome = row.initialStockValid && row.panel.visibleAfter && row.ownerPresent && row.keyboard.ownerFocused &&
@@ -437,7 +447,11 @@ async function main() {
     console.log('T02_CARNOT_COMPACT_KEYBOARD_REPORT ' + JSON.stringify({
       status: report.status, source: SOURCE, hosts: report.hosts.map(row => ({host:row.host,outcome:row.outcome,
         keyboard:row.keyboard,stateUnchangedThroughKeyboard:row.stateUnchangedThroughKeyboard,
+        stateDifferences:row.stateDifferences ?? null,error:row.error ?? null,
         panelCanvasIntersection:row.stages.panelOpenOwnerClosed?.geometry.panelCanvasIntersection,
+        ownerBeforeOpening:row.stages.ownerBeforeOpening?.owner ?? null,
+        ownerDuringOpening:row.stages.ownerDuringOpening?.geometry?.owner ?? null,
+        ownerAfterEscape:row.stages.afterEscape?.geometry?.owner ?? null,
         rawCanvasInkUnderPanel:row.stages.panelOpenOwnerClosed?.geometry.rawCanvasInkUnderPanel,
         screenshots:row.screenshots.map(x=>({file:x.file,sha256:x.sha256}))}))
     }));
