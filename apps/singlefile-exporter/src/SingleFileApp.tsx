@@ -547,7 +547,7 @@ export const SingleFileApp: React.FC = () => {
         const q=viewportRef.current;capacitorFitKey.current=JSON.stringify([p,q.width,q.height,q.scale,q.offsetX,q.offsetY]);
       }
     }
-    if(acSlice&&drawState!==null&&!directDragRef.current){
+    if(acSlice&&drawState!==null&&!directDragRef.current&&!(pm.mode==='oscilloscope-lissajous'&&rollingManualView.current)){
       const model=targetPlugin as unknown as AcSlicePlugin,v=viewportRef.current,pp=pm as AcScopeParams,ss=drawState as AcScopeState;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.acScopeBoundsFit(ss,pp,v,safe)){const next=model.fitAcScopeViewport(ss,pp,v,safe);if(next)viewportRef.current=next;}
