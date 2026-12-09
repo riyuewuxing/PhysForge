@@ -1,0 +1,1463 @@
+{
+  "schema": "physforge.p02.native-grid.receipt.v1",
+  "scope": "two thermal-cycle input defects with independent first-law and efficiency checks, not a full-model, archive-wide visual, hardware or formal verdict",
+  "publicRun": 48325393991,
+  "url": "https://github.com/riyuewuxing/PhysForge/actions/runs/48325393991",
+  "initialPreflightStops": [
+    48324861295,
+    48325104588
+  ],
+  "reasonForStops": "The runner rejected cosmetic/default sparse state before dependency install or product build; final run re-applies the same exact non-cone patterns and checks effective patterns plus missing directory, temporary catalog+registry edits before executing.",
+  "artifacts": [
+    {
+      "name": "p02-thermal-native-joint",
+      "id": 16295822082,
+      "bytes": 3161715,
+      "digest": "sha256:b7020a506d995f135528c80d6d3021c329cb1c91f44f3cd05096d56e092d8631"
+    },
+    {
+      "name": "p02-thermal-native-before",
+      "id": 16295472270,
+      "bytes": 2510499,
+      "digest": "sha256:96874bc0873401d374b27fb3f88c1a57a4b7c8aaeadbe373b5344f31a6d2f850"
+    },
+    {
+      "name": "p02-thermal-native-after",
+      "id": 16295201945,
+      "bytes": 3140237,
+      "digest": "sha256:e326fc6be1c34cc8d57c2ab401304e965da67253d90893a22957791f1b6989d1"
+    }
+  ],
+  "phases": {
+    "before": {
+      "schema": "physforge.p02.native-thermal-grid.v1",
+      "product": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+      "proofSource": "f3b02ff946eedacbbfa76701e95250064900f50e",
+      "run": "48325393991",
+      "phase": "before",
+      "model": "thermo-cycles-kinetic-md",
+      "physicalDevice": "NOT_RUN",
+      "geometrySignoff": "NOT_THIS_PROBE",
+      "browser": "158.0.8127.88",
+      "fixtureExclusion": [
+        {
+          "path": "simulations/registry.ts",
+          "sha256": "2d6d86ab42c3dcd84bd07d268a7945458eb75fab0b60c8d7362d5e96538a5c4a"
+        },
+        {
+          "path": "simulations/catalog.ts",
+          "sha256": "397b75e7c5821b78eacd09fd5d0714ebfba5b638b80b28a7706e44c3b07f170d"
+        }
+      ],
+      "web": {
+        "entry": "/PhysForge/assets/index-BCVYNfGc.js",
+        "indexSha256": "51661caa270307c7d9a14bcc3d8e97f65c92e6e0ea1f5bd4148885e0e58ef41e"
+      },
+      "html": {
+        "file": "carnot-ideal-cycle.html",
+        "bytes": 2184392,
+        "sha256": "ec8eeeadce3978c77146520b7501dbf36b84c1e8fd50a3c9bb3f8d7cce9bfdbd"
+      },
+      "hosts": {
+        "web": {
+          "host": "web",
+          "status": "REPRODUCED_ON_UNCHANGED_PRODUCT",
+          "initial": {
+            "carnot": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnotField": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.2,
+              "valid": false,
+              "stepMismatch": true,
+              "rangeOverflow": false
+            },
+            "inspectorRange": {
+              "value": 2.6,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.2,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "rectangle": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rectMaxField": {
+              "value": 3.5,
+              "min": 1.4,
+              "max": 3.5,
+              "step": 0.2,
+              "valid": false,
+              "stepMismatch": true,
+              "rangeOverflow": false
+            }
+          },
+          "examples": {
+            "rectangleLimit": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            }
+          },
+          "images": [
+            {
+              "file": "web-carnot-stock.png",
+              "bytes": 462202,
+              "sha256": "1e4ee3845cc916966d3fcec09aa58c795f7fa905ccc52f8d5ea0b6123e45c178"
+            },
+            {
+              "file": "web-rectangle-limit-field.png",
+              "bytes": 460883,
+              "sha256": "904b3e6dcb8ae269150e6694b24ef08048bc89dc331576a177b52ba712c5301f"
+            }
+          ],
+          "external": [],
+          "errors": [],
+          "events": [
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            }
+          ],
+          "servedEntry": "/PhysForge/assets/index-BCVYNfGc.js"
+        },
+        "file": {
+          "host": "file",
+          "status": "REPRODUCED_ON_UNCHANGED_PRODUCT",
+          "initial": {
+            "carnot": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnotField": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.2,
+              "valid": false,
+              "stepMismatch": true,
+              "rangeOverflow": false
+            },
+            "inspectorRange": {
+              "value": 2.6,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.2,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "rectangle": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rectMaxField": {
+              "value": 3.5,
+              "min": 1.4,
+              "max": 3.5,
+              "step": 0.2,
+              "valid": false,
+              "stepMismatch": true,
+              "rangeOverflow": false
+            }
+          },
+          "examples": {
+            "rectangleLimit": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            }
+          },
+          "images": [
+            {
+              "file": "file-carnot-stock.png",
+              "bytes": 192100,
+              "sha256": "01ec92b65d32cf3740f0f06c16d6c98330e9fd295d98e1595d741479358dc4be"
+            },
+            {
+              "file": "file-rectangle-limit-field.png",
+              "bytes": 193621,
+              "sha256": "0b2bb4dc8133127bbd51de7086261d4b81abf99bd5ef12bdc0950c031f9cf647"
+            }
+          ],
+          "external": [],
+          "errors": [],
+          "events": [
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "status": "REPRODUCED_ON_UNCHANGED_PRODUCT"
+    },
+    "after": {
+      "schema": "physforge.p02.native-thermal-grid.v1",
+      "product": "f3b02ff946eedacbbfa76701e95250064900f50e",
+      "proofSource": "f3b02ff946eedacbbfa76701e95250064900f50e",
+      "run": "48325393991",
+      "phase": "after",
+      "model": "thermo-cycles-kinetic-md",
+      "physicalDevice": "NOT_RUN",
+      "geometrySignoff": "NOT_THIS_PROBE",
+      "browser": "158.0.8127.88",
+      "fixtureExclusion": [
+        {
+          "path": "simulations/registry.ts",
+          "sha256": "2d6d86ab42c3dcd84bd07d268a7945458eb75fab0b60c8d7362d5e96538a5c4a"
+        },
+        {
+          "path": "simulations/catalog.ts",
+          "sha256": "397b75e7c5821b78eacd09fd5d0714ebfba5b638b80b28a7706e44c3b07f170d"
+        }
+      ],
+      "web": {
+        "entry": "/PhysForge/assets/index-Ciuw9YgU.js",
+        "indexSha256": "e54b0ead141f5be76f20aa681f365b56f301cb53c5a8d779309b6dc851f63905"
+      },
+      "html": {
+        "file": "carnot-ideal-cycle.html",
+        "bytes": 2184392,
+        "sha256": "6b26380c38bd2251173ed9767c3e6057011f6ebc728c1fe979514e6b5affe2da"
+      },
+      "hosts": {
+        "web": {
+          "host": "web",
+          "status": "PASS_SCOPED_NATIVE_AND_SCIENCE",
+          "initial": {
+            "carnot": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnotField": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "inspectorRange": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "rectangle": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rectMaxField": {
+              "value": 3.5,
+              "min": 1.4,
+              "max": 3.5,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            }
+          },
+          "examples": {
+            "carnot2.6": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.6,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 49.999999999999986,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2383.369257269461,
+              "qInJ": 4766.738514538923,
+              "sumQJ": 2383.3692572694613,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnot2.5": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "rectangleLimit": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.55": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.45": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            }
+          },
+          "images": [
+            {
+              "file": "web-carnot-stock.png",
+              "bytes": 462163,
+              "sha256": "1802574f7175ebf601116ebe41b6769907613b617708d743fa425971ce7dbdcd"
+            },
+            {
+              "file": "web-rectangle-limit-field.png",
+              "bytes": 460880,
+              "sha256": "9062c257ac540e414bd8307481f49c55f7697069f2db7b83e51896687abe9f1e"
+            },
+            {
+              "file": "web-rectangle-applied-unchanged-after-invalid.png",
+              "bytes": 458080,
+              "sha256": "1f20a3df7c0558c7720048f24f8d6fb2a6a739067908a6615cd6e43284d3fc37"
+            }
+          ],
+          "external": [],
+          "errors": [],
+          "events": [
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            }
+          ],
+          "servedEntry": "/PhysForge/assets/index-Ciuw9YgU.js"
+        },
+        "file": {
+          "host": "file",
+          "status": "PASS_SCOPED_NATIVE_AND_SCIENCE",
+          "initial": {
+            "carnot": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnotField": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "inspectorRange": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "rectangle": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rectMaxField": {
+              "value": 3.5,
+              "min": 1.4,
+              "max": 3.5,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            }
+          },
+          "examples": {
+            "carnot2.6": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.6,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 49.999999999999986,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2383.369257269461,
+              "qInJ": 4766.738514538923,
+              "sumQJ": 2383.3692572694613,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnot2.5": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "rectangleLimit": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.55": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.45": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            }
+          },
+          "images": [
+            {
+              "file": "file-carnot-stock.png",
+              "bytes": 192100,
+              "sha256": "01ec92b65d32cf3740f0f06c16d6c98330e9fd295d98e1595d741479358dc4be"
+            },
+            {
+              "file": "file-rectangle-limit-field.png",
+              "bytes": 193626,
+              "sha256": "2f47c750853ce2065a1274570d3ca53e5fc8160ab70c5a103e46df932941770f"
+            },
+            {
+              "file": "file-rectangle-applied-unchanged-after-invalid.png",
+              "bytes": 178731,
+              "sha256": "bbc8c08efa0cb6ef4a9fb0ca50543dc173587d84760760aa0e95ce69c7343d95"
+            }
+          ],
+          "external": [],
+          "errors": [],
+          "events": [
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "status": "PASS_SCOPED_NATIVE_AND_SCIENCE"
+    },
+    "joint": {
+      "schema": "physforge.p02.native-thermal-grid.v1",
+      "product": "78617c025a095867e43d5e3ec05f995f8f43015d",
+      "proofSource": "f3b02ff946eedacbbfa76701e95250064900f50e",
+      "run": "48325393991",
+      "phase": "after",
+      "model": "thermo-cycles-kinetic-md",
+      "physicalDevice": "NOT_RUN",
+      "geometrySignoff": "NOT_THIS_PROBE",
+      "browser": "158.0.8127.88",
+      "fixtureExclusion": [
+        {
+          "path": "simulations/registry.ts",
+          "sha256": "2d6d86ab42c3dcd84bd07d268a7945458eb75fab0b60c8d7362d5e96538a5c4a"
+        },
+        {
+          "path": "simulations/catalog.ts",
+          "sha256": "397b75e7c5821b78eacd09fd5d0714ebfba5b638b80b28a7706e44c3b07f170d"
+        }
+      ],
+      "web": {
+        "entry": "/PhysForge/assets/index-CzKmvdtc.js",
+        "indexSha256": "e5c97ae4f0afddeeb48ce3490ffeee0d9d4d56dc4b5889688fb4409b5341b70f"
+      },
+      "html": {
+        "file": "carnot-ideal-cycle.html",
+        "bytes": 2184561,
+        "sha256": "aed5d5f4c37f0dbae4fc6b2f8f5435742d5159c37d6c789e43a82f07ddcd82bb"
+      },
+      "hosts": {
+        "web": {
+          "host": "web",
+          "status": "PASS_SCOPED_NATIVE_AND_SCIENCE",
+          "initial": {
+            "carnot": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnotField": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "inspectorRange": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "rectangle": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rectMaxField": {
+              "value": 3.5,
+              "min": 1.4,
+              "max": 3.5,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            }
+          },
+          "examples": {
+            "carnot2.6": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.6,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 49.999999999999986,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2383.369257269461,
+              "qInJ": 4766.738514538923,
+              "sumQJ": 2383.3692572694613,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnot2.5": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "rectangleLimit": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.55": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.45": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            }
+          },
+          "images": [
+            {
+              "file": "web-carnot-stock.png",
+              "bytes": 467000,
+              "sha256": "5f9bea0c7fe5f536a0b9b59c4efc5597284cad240d988ff11acd17419bccb083"
+            },
+            {
+              "file": "web-rectangle-limit-field.png",
+              "bytes": 470195,
+              "sha256": "1b917d3b412077b331e550764c33328cb278988db6bc0f50febffa9e69aa3a0a"
+            },
+            {
+              "file": "web-rectangle-applied-unchanged-after-invalid.png",
+              "bytes": 466274,
+              "sha256": "bf85bf602fd1f6769c0be214b625452a1337bed05b6e48e6c715992e2ca5e7cc"
+            }
+          ],
+          "external": [],
+          "errors": [],
+          "events": [
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            }
+          ],
+          "servedEntry": "/PhysForge/assets/index-CzKmvdtc.js"
+        },
+        "file": {
+          "host": "file",
+          "status": "PASS_SCOPED_NATIVE_AND_SCIENCE",
+          "initial": {
+            "carnot": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnotField": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "inspectorRange": {
+              "value": 2.5,
+              "min": 1.4,
+              "max": 4,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            },
+            "rectangle": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 1320.0000000000002,
+              "efficiencyPct": 15.999999999999998,
+              "carnotEfficiencyPct": 77.27272727272728,
+              "sumWJ": 2993.2065425351666,
+              "qInJ": 18707.540890844793,
+              "sumQJ": 2993.2065425351684,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rectMaxField": {
+              "value": 3.5,
+              "min": 1.4,
+              "max": 3.5,
+              "step": 0.1,
+              "valid": true,
+              "stepMismatch": false,
+              "rangeOverflow": false
+            }
+          },
+          "examples": {
+            "carnot2.6": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.6,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 49.999999999999986,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2383.369257269461,
+              "qInJ": 4766.738514538923,
+              "sumQJ": 2383.3692572694613,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "carnot2.5": {
+              "mode": "cycle-carnot",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.5,
+              "rectPressureRatio": 2,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 600,
+              "efficiencyPct": 50.00000000000002,
+              "carnotEfficiencyPct": 50.000000000000014,
+              "sumWJ": 2285.539511258382,
+              "qInJ": 4571.079022516762,
+              "sumQJ": 2285.539511258381,
+              "sumDuJ": 0,
+              "outerTime": 0
+            },
+            "rectangleLimit": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.55": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            },
+            "rejected3.45": {
+              "mode": "cycle-rect-pv",
+              "molesN": 1,
+              "tHotK": 600,
+              "tColdK": 300,
+              "compressionRatioV2OverV1": 2.2,
+              "rectPressureRatio": 3.5,
+              "cycleValid": 1,
+              "minTemperatureK": 299.99999999999994,
+              "maxTemperatureK": 2310.0000000000005,
+              "efficiencyPct": 21.05263157894737,
+              "carnotEfficiencyPct": 87.01298701298703,
+              "sumWJ": 7483.016356337917,
+              "qInJ": 35544.327692605104,
+              "sumQJ": 7483.016356337914,
+              "sumDuJ": 1.8189894035458565e-12,
+              "outerTime": 0
+            }
+          },
+          "images": [
+            {
+              "file": "file-carnot-stock.png",
+              "bytes": 192100,
+              "sha256": "01ec92b65d32cf3740f0f06c16d6c98330e9fd295d98e1595d741479358dc4be"
+            },
+            {
+              "file": "file-rectangle-limit-field.png",
+              "bytes": 193621,
+              "sha256": "0b2bb4dc8133127bbd51de7086261d4b81abf99bd5ef12bdc0950c031f9cf647"
+            },
+            {
+              "file": "file-rectangle-applied-unchanged-after-invalid.png",
+              "bytes": 178736,
+              "sha256": "d594cc016f6edf817b31b470ff302b832fad89e387a36d0beb286273edff9d27"
+            }
+          ],
+          "external": [],
+          "errors": [],
+          "events": [
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-carnot-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-compressionRatioV2OverV1",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "submit",
+              "id": "",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "click",
+              "id": "direct-scalar-rect-cycle-scalars",
+              "trusted": true
+            },
+            {
+              "kind": "input",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            },
+            {
+              "kind": "invalid",
+              "id": "direct-scalar-value-rectPressureRatio",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "status": "PASS_SCOPED_NATIVE_AND_SCIENCE"
+    }
+  }
+}

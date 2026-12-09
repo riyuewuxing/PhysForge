@@ -7,7 +7,7 @@ const preset=plugin.presets.find(s=>s.id==='spring-zero-tangent')!;
 const p=resolvePluginParams(plugin.paramSchema,preset.params);
 const move=(q:typeof p,requested:number)=>{
  const s=createInitialState(q),h=plugin.getControlHandles!(s,q).find(x=>x.id==='initial-compression')!;
- return h.onDrag(springCoordinates(q).point(-requested-BLOCK_WIDTH/2,BLOCK_HEIGHT/2),q).initialComp;
+ return h.onDrag(springCoordinates(q).point(-requested-BLOCK_WIDTH/2,BLOCK_HEIGHT/2)).initialComp;
 };
 describe('M08 draggable face and native classroom controller agree around the true zero-force return',()=>{
  it('round-trips the original and precision-imported anchors and resolves neighbouring centimetres',()=>{
