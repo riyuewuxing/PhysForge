@@ -1,0 +1,10 @@
+# B package | adoption of the original two-file E01 fix
+
+The coordinating owner authorized one ordinary conditional fast-forward. The target read back as `c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf`; `force=false` with this expected head advanced the target to `e7a1eac7fdf16d193843922c3cc1b49e1558b22f`, which was independently read back. Its sole changed paths and Git blob IDs are:
+
+- `simulations/em-electrostatic-field/plugin.ts`: `a3ab10c0293cc52b047a9adf7f7b4243e7e5bb55`.
+- `simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts`: `3c2a84582e48f203e2b04b61940f1424554b64cf`.
+
+[Original public validation 48304890634](https://github.com/riyuewuxing/PhysForge/actions/runs/48304890634) orchestrator `be1744ebeadb9af3ee39f5a2b621befb3a15922c` pinned this exact product. Job 148306554994 succeeded: six named files/44 Vitest cases, Web and single-file typechecks, Web build. Actual 390×844 Web electrostatics three-point stock: closed: E = 4.45 V/m, 275 detected, 0 covered at t=0; open: E = 4.45 V/m, 275 detected, 0 covered at t=0; escape: E = 4.45 V/m, 275 detected, 0 covered at t=0; reset: E = 4.45 V/m, 275 detected, 0 covered at t=0. The native opened q/m screenshot was independently inspected: E magnitude or E = 4.45 V/m remains visible above the field. Browser layout JSON SHA-256 `50ecc6c8ef15b8908a758f351af9db37f947f321186e9a7b6d21265151810d31`. Open original `808bae80e5a929c40ad467b508319909e448e852dd49ee9ef6ac9722b90417d3` (132,146 B). Full artifact 16283829068, 3,627,529 B, GitHub SHA-256 `a9d131325fd7a6f755510bb69cdbdd085d03e9c49e470a196b0f79a20fe92744`. Two authorized B4 **byte-only** bounds, 2,499,728 and 2,499,729 / 2,500,000 B. No B4 runtime proof.
+
+This adopts the compact paint fix, static equal-stock initial-vector correction and corresponding restored test, not a new physics/whole-stock result. Shared off-dot picker remains HOLD. This original job was inspected, not duplicated. No deployment or official ledger write. Global direct scope remains 31/42 and 225/256.
