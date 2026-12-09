@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R633 direct safe-scope continuation
+
+- E10 and B5 unchanged and reused. Actual S01 existing standalone classroom owner passes native trusted hide/restore without changing initial state. [R633 proof](./R633_S01_LAYER_AND_N02_CAPACITY_BOUNDARY.md). Safe compact Bohr trial still remains on its isolated branch until the last native check.
+- 31/42 whole, 225/256 scoped paired; no new approved scope or publication.
+
 ## R629 review index
 
 - Current direct scope **31/42 whole, 225/256 paired**. See [exact eligibility and existing proof statuses](./R629_REVIEW_INDEX.md). Real R628 safe Hall/Flow contract tests passed 2/2. No formal V4 promotion or UI merge.
