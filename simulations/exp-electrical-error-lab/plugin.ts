@@ -241,7 +241,21 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
     const strokeScale=Math.max(1,mark*0.85);
     const colors:Record<Role,string>=paper?{ink:'#172033',muted:'#475569',reference:'#64748b',fit:'#0369a1',measured:'#166534',selected:'#b45309'}:{ink:'#e2e8f0',muted:'#94a3b8',reference:'#94a3b8',fit:'#38bdf8',measured:'#4ade80',selected:'#fbbf24'};
     const label=(x:number,y:number,value:string,align:CanvasTextAlign='center',size=Math.round(11*mark),color=colors.ink)=>{
-      const p=screen(x,y);ctx.save();ctx.fillStyle=color;ctx.font='500 '+size+'px ui-sans-serif,system-ui';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(value,p.x,p.y);ctx.restore();
+      const p=screen(x,y);ctx.save();ctx.fillStyle=color;ctx.font='500 '+size+'px ui-sans-serif,system-ui';ctx.textAlign=align;ctx.textBaseline='middle';
+      if(params.mode==='emf-inner-outer'&&params.emfWiring==='voltmeter-across-source'&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=230){
+        const gap=4,ppm=m.len(1);
+        if(/^E=.+ V$/.test(value)){
+          const measured=ctx.measureText(value),meterLeft=m.toX(ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterAcrossSource.x)-.15*ppm;
+          const leftOfSource=m.toX(ELECTRICAL_DIRECT_ANCHORS.source.x)-.08*1.7*ppm-gap;
+          // The source and the parallel voltmeter are only ~40 screen pixels apart in
+          // the shallow file. Put the full variable-width source value outside its plate.
+          if(p.x+measured.width+gap>meterLeft&&leftOfSource-measured.width>=5){p.x=leftOfSource;ctx.textAlign='right';}
+        }else if(value.startsWith('R_A=')||value.startsWith('r=')){
+          const edge=m.toY(RHEOSTAT_DIVIDER_TOP)-ppm*(value.startsWith('R_A=')?.15:.08);
+          p.y=Math.min(p.y,edge-gap-ctx.measureText(value).actualBoundingBoxDescent);
+        }
+      }
+      ctx.fillText(value,p.x,p.y);ctx.restore();
     };
     const trace=(points:readonly {x:number;y:number}[],closed=false)=>{
       if(points.length<2)return;
