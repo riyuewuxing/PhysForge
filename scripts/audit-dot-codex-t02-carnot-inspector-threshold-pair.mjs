@@ -22,7 +22,7 @@ const PINS = {
   'simulations/thermo-cycles-kinetic-md/sceneGeometry.ts': '8a1467deab1570ea9da1d42c1ddea3d2cac53d2c',
   'apps/web/src/App.tsx': '474fb402dd40d8d87cb23c1f59dbfb0173e62480',
   'apps/web/src/store/useClassroomStore.ts': '4fd6cc3af64a23ca680c89a3ae60fd7134877d4b',
-  'apps/web/src/components/SimulationStage.tsx': '93f8643189ac67289b023a465a6768d25eb6dd9b',
+  'apps/web/src/components/SimulationStage.tsx': '93f8643189ac67289b023a465b6768d25eb6dd9b',
   'apps/web/src/components/DirectScalarControls.tsx': 'd945bda06657007561fe8df7c890d5403dbf86a3',
   'apps/web/src/components/RightControlPanel.tsx': 'c5e93d85ab46b2ac8a8898e209e775639122d23e',
   'apps/web/src/index.css': 'a50d601152c5f906aef2a2725f907eb4f9eb9ac1',
