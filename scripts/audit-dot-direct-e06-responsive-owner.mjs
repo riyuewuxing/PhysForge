@@ -264,6 +264,21 @@ async function auditHost(browser, site, host) {
       try {
         await run.page.setViewportSize({ width: size.width, height: size.height });
         await waitForSurface(run.page, host);
+        if(size.key==='portrait-390x844'){
+          if(host==='offline'){
+            const toggle=run.page.getByTestId('sf-toggle-parameters');
+            if((await toggle.getAttribute('aria-expanded'))==='true')await toggle.click();
+            assert.equal(await toggle.getAttribute('aria-expanded'),'false','actual offline preset/parameter drawer is closed before canvas interaction');
+            entry.drawers={fileParamPanel:'closed via actual button'};
+          }else{
+            const close=run.page.getByTestId('btn-close-parameter-panel');
+            if(await close.isVisible().catch(()=>false))await close.click();
+            await close.waitFor({state:'hidden'});
+            entry.drawers={webRightInspector:'hidden before model-owned touch controls'};
+          }
+          await waitForSurface(run.page, host);
+          await run.page.evaluate(async()=>{for(let i=0;i<5;i++)await new Promise(requestAnimationFrame);});
+        }
         const snapshot = await readSurface(run.page, host);
         assert.ok(snapshot.view && Number.isFinite(snapshot.view.scale) && snapshot.view.scale > 0,
           host + ' finite actual fitted camera at ' + size.key);

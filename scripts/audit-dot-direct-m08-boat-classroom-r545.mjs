@@ -65,7 +65,9 @@ try{
    assert.ok(row.events.some(e=>e.type==='input'&&e.trusted&&e.id===f)&&row.events.some(e=>e.type==='keydown'&&e.trusted&&e.key==='Enter'&&e.id===f));
    const mass=1.4,boat=3,M=mass+boat,L=3,S=.9*L;
    for(const k of ['vx1','vx2','t','px','ek'])near(a[k],s[k],'true both at rest after local edit '+k);
-   near(a.xCm,s.xCm,'same initial overall centre of mass');
+   near(a.x1,s.x1,'person and boat stay in the same arranged initial locations through mass edit');
+   near(a.x2,s.x2,'boat initial hull location preserved through mass edit');
+   near(a.xCm,(mass*s.x1+boat*s.x2)/M,'initial centre of mass must recompute after actual mass change');
    near(a.relativePosition,-S/2,'same marked initial deck position');
    near((mass*a.x1+boat*a.x2)/M,a.xCm,'weighted x of actual displayed bodies');
    await snap('native-person-mass');
@@ -82,7 +84,7 @@ try{
     near(v.vx1,boat/M*relSpeed,'actual person speed contribution');
     near(v.vx2,-mass/M*relSpeed,'actual boat recoil contribution');
     near(v.px,0,'system horizontally force-free');
-    near(v.xCm,s.xCm,'true centre of mass independent of internal walk');
+    near(v.xCm,a.xCm,'new physical centre of mass remains constant during internal walk');
     if(peak===0){assert.equal(v.walkDuration,undefined,'stationary zero case no fictitious period');near(v.ek,0,'zero-speed actual kinetic energy');}
     else{near(v.walkDuration,T,'visible actual finite duration');near(v.ek,.5*mass*boat/M*relSpeed**2,'actual internal-work kinetic energy, not claimed conserved');}
     row.actualSteps.push(v);prev=v;
