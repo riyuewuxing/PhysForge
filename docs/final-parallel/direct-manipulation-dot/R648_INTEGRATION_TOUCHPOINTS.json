@@ -1,0 +1,89 @@
+{
+  "schema": "physforge.direct-cross-lane-source-spans.v1",
+  "base": "124348e74b2736cd0447469c83bb3003cadbac04",
+  "dot": "f21f64e823960b6e29ec61a64194516b69b1008a",
+  "chat": "2f9830cf0fa6963386cfe1b9930fcfc652461d93",
+  "independentTreeEvidence": true,
+  "counts": {
+    "directCore": 128,
+    "uiCore": 14,
+    "commonPaths": 6
+  },
+  "shared": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "base": "9b27771b53d75d34dfc713aadb77b7204d1f727a",
+      "dot": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+      "chat": "81d04dd50986d2232ccc046a8d580f902300f497"
+    },
+    {
+      "path": "simulations/builder-custom-ode-lab/plugin.ts",
+      "base": "40623f7591da7749f7f9d8b28df6fa4195efd5ec",
+      "dot": "650bdc94c2e74996ab0815c881c9457418c92cf4",
+      "chat": "d37a46ed79fb2eb50d9018de46604e6e484f4cd3"
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "base": "b7f96502bf09559e2ef74935df628ab9f43cf1b5",
+      "dot": "ffc36e727c655f017c916d3821cecc8e6923ca29",
+      "chat": "7bfebcf80acd5ab80b08f3d422574e8183398b20"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "base": "b707cbdb0cf7667bc283f2a6b78f19fc01f3e673",
+      "dot": "af2ef44a96263e6e746fc59bb132671e13c475fc",
+      "chat": "d80a0e4a2fb59dcfaacb447fa5e80f4f124408bb"
+    },
+    {
+      "path": "simulations/modern-rutherford-bohr/plugin.ts",
+      "base": "cf2a0463520ca42dc8a37172ee1b4d0cb68f97be",
+      "dot": "7e7752326879d8857244326748234d3f6888c6df",
+      "chat": "46fa2c49a37896f2d84209676eaba767e48ef88d"
+    },
+    {
+      "path": "simulations/stse-gravity-assist-rendezvous/plugin.ts",
+      "base": "a7b9a6834b550593d53a1b7574dadcf698ae5dbf",
+      "dot": "2314854ab3b1a86753aadf5d06eb3375547dee7d",
+      "chat": "ee22a0f4535f7e9fedc2293e93eff380e8340c81"
+    }
+  ],
+  "metadataOnlyExcluded": [
+    "unapproved model source content not assessed"
+  ],
+  "safeZeroContextSpanProbe": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "dotHunks": 31,
+      "chatHunks": 14,
+      "sameBaseInsertionLine": 3710,
+      "ownSymbols": [
+        "thermalDirectViewport",
+        "thermalDirectTargets"
+      ],
+      "uiSymbols": [
+        "thermalView"
+      ],
+      "decision": "retain both independent metadata channels and re-evaluate on combined presentation build; no edit here"
+    },
+    {
+      "path": "simulations/builder-custom-ode-lab/plugin.ts",
+      "dotHunks": 2,
+      "chatHunks": 8,
+      "baseSpanIntersections": 0
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "dotHunks": 8,
+      "chatHunks": 5,
+      "baseSpanIntersections": 0
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "dotHunks": 6,
+      "chatHunks": 14,
+      "baseSpanIntersections": 0
+    }
+  ],
+  "otherSharedFileState": "N02 and S04 paths both diverged. No alternate-mode source analysis or visual takeover; specialist scoped merge by Chat later. C03 isolated candidate does not alter Chat paths in this snapshot.",
+  "actualMergedOrBuilt": false
+}

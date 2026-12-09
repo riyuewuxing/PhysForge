@@ -1,0 +1,7 @@
+# R648 — actual current cross-lane source ownership snapshot
+
+The independent Dot branch and read-only Chat UI branch were compared against shared source `124348e74b2736cd0447469c83bb3003cadbac04`; no branch was merged or built together. Dot `f21f64e823960b6e29ec61a64194516b69b1008a`; Chat `2f9830cf0fa6963386cfe1b9930fcfc652461d93`. [Pinned blob and same-base span map](./R648_INTEGRATION_TOUCHPOINTS.json) reports six shared changed paths (128 vs 14 changed in tracked product areas), not six confirmed conflicts.
+
+Concrete current intersection: at ancestor line 3710 both branches insert distinct thermal metadata into the same rendering branch. Dot's `thermalDirectViewport` / `thermalDirectTargets` are for real host hit points and owner constraints. Chat's `thermalView` carries layout bounds and adaptive fit. They are distinct: preserve both when parallel changes are integrated. Exact R636 narrower T02 proven targets and the geometric presentation gate both remain relevant. Do not select a whole shared file from one branch in place of the other. B5/C02/X01 share paths but there were no same-base zero-context edit-range intersections; still test the combined behavior. N02/S04 share plugin paths and are left for scoped review, not pre-cleared. The historical E10 warning R622 remains useful for later snapshots, not a current observed same-base hunk in this pair.
+
+This is a source-depth review, not CI or visual acceptance. No CSS, rendering, formal V4, ledger or Chat branch changes.
