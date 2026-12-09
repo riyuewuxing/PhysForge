@@ -31,6 +31,16 @@ describe('X02 chart-only native pixel geometry',()=>{
       for(const p of state.emfSummary.uiCurve)expect(p.voltageV).toBeCloseTo(fittedE-fittedR*p.currentA,12);
     });
   }
+  it('keeps the full ordinate title inside an actual short Web canvas with insufficient outer margin',()=>{
+    const ink={...metrics(68,10),screenX:(worldX:number)=>worldX*68+154};
+    const rows=electricalItems(state,q,342,ink);
+    const units=rows.flatMap(x=>x.primitive.kind==='text'&&x.primitive.text==='U / V'?[x.primitive]:[]);
+    expect(units).toHaveLength(1);
+    expect(units[0]?.align).toBe('start');
+    expect(ink.screenX(units[0]!.x)).toBeGreaterThan(15);
+    expect(units[0]!.y).toBeGreaterThan(-.2);
+    expect(units[0]!.y).toBeLessThan(.14);
+  });
   it('does not affect a different model mode, the paper default or invalid display metrics',()=>{
     const bulb={...q,mode:'bulb-iv-curve' as const},st=createInitialState(bulb);
     expect(electricalItems(st,bulb,342,metrics(44,10))).toEqual(electricalItems(st,bulb,342));

@@ -259,7 +259,7 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
     let plotInk;
     if(params.mode==='emf-inner-outer'){
       ctx.font='500 '+textSizes.regular+'px ui-sans-serif,system-ui';
-      plotInk={pixelsPerWorld:m.len(1),fontPx:textSizes.regular,strokeScale,textWidth:(label:string)=>ctx.measureText(label).width};
+      plotInk={pixelsPerWorld:m.len(1),fontPx:textSizes.regular,strokeScale,textWidth:(label:string)=>ctx.measureText(label).width,screenX:(worldX:number)=>m.toX(worldX)};
     }
     const items=electricalItems(state,params,viewport.width,plotInk);
     for(const item of items){

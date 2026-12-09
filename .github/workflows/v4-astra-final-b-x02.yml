@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 25
     env:
       VITE_BASE_PATH: /PhysForge/
-      PF_PRODUCT_X02: 2544469d37fa9d44f9b5b01ea01dd57554f331c7
+      PF_PRODUCT_X02: f555567df81ca426379bdef46cc2fcfc5bb75c7d
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,12 +79,12 @@ jobs:
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
       - name: Verify exact X02 blobs, retained controls and an analytically independent MNA fit
         run: |
-          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/geometry.ts)" = e6a965b7bfcda968a1372cd3504aae19eeb3c38f
-          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/plugin.ts)" = 8907e16824e58e43466a55d76ddad6f4f2c320a5
-          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/emf-axis-ink.test.ts)" = 737a413b72fc45e34175c61bb41de2bcc8f20020
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/geometry.ts)" = 956eaec67c17e203812f6d3d420792da1190ef04
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/plugin.ts)" = a4f13c190a0e96052928406076d5b322234dbdea
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/emf-axis-ink.test.ts)" = d4c9e7c98b46e3de2484d7ac455bd463ef5b243d
           test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/instrument-presentation.test.ts)" = 1ed614eed42b724804ecd7820cba54c7aee5fee3
           pnpm exec vitest run simulations/exp-electrical-error-lab/emf-axis-ink.test.ts simulations/exp-electrical-error-lab/instrument-presentation.test.ts simulations/exp-electrical-error-lab/direct-manipulation.test.ts simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts simulations/exp-electrical-error-lab/native-worksheet.test.ts simulations/exp-electrical-error-lab/engine.test.ts --reporter=default --reporter=json --outputFile.json=artifacts/premerge/x02-vitest.json
-          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const x=JSON.parse(fs.readFileSync('artifacts/premerge/x02-vitest.json','utf8'));assert.equal(x.testResults.length,6);assert.ok(x.numPassedTests===48);assert.equal(x.numPendingTests+x.numFailedTests,0);console.log('Discovered named files/cases',x.testResults.length,x.numPassedTests)"
+          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const x=JSON.parse(fs.readFileSync('artifacts/premerge/x02-vitest.json','utf8'));assert.equal(x.testResults.length,6);assert.ok(x.numPassedTests===49);assert.equal(x.numPendingTests+x.numFailedTests,0);console.log('Discovered named files/cases',x.testResults.length,x.numPassedTests)"
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck

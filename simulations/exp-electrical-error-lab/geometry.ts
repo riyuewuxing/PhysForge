@@ -47,6 +47,7 @@ export interface ElectricalPlotInk {
   fontPx:number;
   strokeScale:number;
   textWidth:(label:string)=>number;
+  screenX?:(worldX:number)=>number;
 }
 export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,viewportWidth?:number,plotInk?:ElectricalPlotInk):Item[]{
   const items:Item[]=[];
@@ -84,7 +85,12 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       yStride=Math.max(1,Math.ceil((f+3)/((t-b)*ppm/ny)));
       // The ordinate's unit lives to the left of its longest tick, not in the E/r readout band.
       text(r+.11,xTitleY,xLabel,'ink','end');
-      text(l-(longest(ny,dy)+14)/ppm,t-.45*f/ppm,yLabel,'ink','end');
+      const outsideX=l-(longest(ny,dy)+14)/ppm;
+      if(ink.screenX&&ink.screenX(outsideX)-w(yLabel)<5){
+        // The portrait Web canvas begins after the rail. Keep a complete ordinate
+        // unit in the blank band between the actual plot and its numerical summary.
+        text(l+11/ppm,t+.95*f/ppm,yLabel,'ink','start');
+      }else text(outsideX,t-.45*f/ppm,yLabel,'ink','end');
     }else{
       text(r+.08,xTitleY,xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
     }

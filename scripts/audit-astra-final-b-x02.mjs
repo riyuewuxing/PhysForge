@@ -19,6 +19,7 @@ try{
     const ok=c=>c.canvas instanceof HTMLCanvasElement&&/^(simulation-canvas|sf-canvas)$/.test(c.canvas.getAttribute('data-testid')||'');
     const memo=c=>{let v=traces.get(c.canvas);if(!v){v={labels:new Map(),lines:new Map(),dots:new Map()};traces.set(c.canvas,v)}return v};
     const screen=(c,x,y)=>{const a=c.getTransform(),e=c.canvas,r=e.getBoundingClientRect();return {x:r.x+(a.a*x+a.c*y+a.e)*r.width/e.width,y:r.y+(a.b*x+a.d*y+a.f)*r.height/e.height}};
+    const clear=original.clearRect;original.clearRect=function(){if(ok(this))traces.delete(this.canvas);return clear.apply(this,arguments)};
     const begin=original.beginPath,move=original.moveTo,line=original.lineTo,arc=original.arc,stroke=original.stroke,fill=original.fill,txt=original.fillText;
     original.beginPath=function(){if(ok(this))paths.set(this,[]);return begin.apply(this,arguments)};
     original.moveTo=function(x,y){if(ok(this))paths.get(this)?.push(screen(this,x,y));return move.apply(this,arguments)};
@@ -41,7 +42,7 @@ try{
    const shot=async n=>{let b=await page.screenshot({animations:'disabled'}),file=host+'-'+width+'x'+height+'-'+n+'.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})};
    await shot('initial');
    const screenshot=fs.readFileSync(path.join(out,row.shots[0].file));
-   const plot=await page.evaluate(async ({id,encoded})=>{
+   const plot=await page.evaluate(async ({id,encoded,points})=>{
      const c=document.querySelector('[data-testid="'+id+'"]'),p=window.__readXPlot(c);
      if(!p)throw Error('missing real canvas paint');
      const pool=p.labels;
@@ -63,17 +64,19 @@ try{
      const ink=(box,test)=>all(box.l-1,box.r+1,box.t-1,box.b+1,test);
      const axis=h[0].y,blank=[];let longest=0,run=0;
      for(let y=Math.ceil(axis+1);y<Math.floor(end.t);y++){const n=all(end.l-1,end.r+1,y,y+1,neut);blank.push([y,n]);if(n===0)run++;else run=0;longest=Math.max(longest,run)}
-     const clipped=z=>z.l<0||z.r>im.width||z.t<0||z.b>im.height;
+     const cr=c.getBoundingClientRect();const clipped=z=>z.l<Math.max(cr.left,0)+1||z.r>Math.min(cr.right,im.width)-1||z.t<Math.max(cr.top,0)+1||z.b>Math.min(cr.bottom,im.height)-1||document.elementFromPoint((z.l+z.r)/2,(z.t+z.b)/2)!==c;
      const overlaps=(a,b)=>a.r>b.l&&b.r>a.l&&a.b>b.t&&b.b>a.t;
      const dots=p.dots.filter(z=>z.x>=h[0].x-1&&z.x<h[1].x&&z.y<h[0].y+1&&z.y>ly.y-30);
      const marks=dots.map(z=>({...z,pixels:all(z.x-z.r-1,z.x+z.r+1,z.y-z.r-1,z.y+z.r+1,green)}));
-     return {axis:h,end,lx,ly,ref,fit,mna,sum,blank,longestBlank:longest,ink:{end:ink(end,neut),lx:ink(lx,neut),ly:ink(ly,neut),summary:ink(sum,selected)},marks,legendGap1:fit.l-ref.r,legendGap2:mna.l-fit.r,clipped:[end,lx,ly,ref,fit,mna,sum].filter(clipped).map(z=>z.s),summaryUnitOverlap:overlaps(sum,ly),tickUnitOverlap:overlaps(end,lx),unitLegendOverlap:[ref,fit,mna].some(z=>overlaps(lx,z)),allUnits:[lx.s,ly.s]};
-   },{id:selector,encoded:screenshot.toString('base64')});
+     const ymax=pool.filter(z=>z.s==='3'&&z.x<h[0].x&&z.y<axis).sort((a,b)=>Math.abs(a.y-ly.y)-Math.abs(b.y-ly.y))[0];if(!ymax)throw Error('missing vertical endpoint tick');
+     const mapped=points.map(q=>{const x=h[0].x+(end.x-h[0].x)*q.currentA,y=axis+(ymax.y-axis)*q.voltageV/3;const match=marks.filter(z=>Math.hypot(z.x-x,z.y-y)<.55&&z.pixels>=2);return {x,y,matches:match.length}});
+     return {axis:h,mapped,end,lx,ly,ref,fit,mna,sum,blank,longestBlank:longest,ink:{end:ink(end,neut),lx:ink(lx,neut),ly:ink(ly,neut),summary:ink(sum,selected)},marks,legendGap1:fit.l-ref.r,legendGap2:mna.l-fit.r,clipped:[end,lx,ly,ref,fit,mna,sum].filter(clipped).map(z=>z.s),summaryUnitOverlap:overlaps(sum,ly),tickUnitOverlap:overlaps(end,lx),unitLegendOverlap:[ref,fit,mna].some(z=>overlaps(lx,z)),allUnits:[lx.s,ly.s]};
+   },{id:selector,encoded:screenshot.toString('base64'),points:d.emf.uiCurve});
    row.plot=plot;
    assert.equal(d.emf.uiCurve.length,5);row.worstVoltageResidual=Math.max(...d.emf.uiCurve.map(p=>Math.abs(p.voltageV-(expected.eFittedV-expected.rFittedOhm*p.currentA))));
    assert.ok(row.worstVoltageResidual<1e-11);
    assert.ok(plot.longestBlank>=3,'native tip/tick and actual numeral need >=3 empty neutral-ink rows');
-   assert.ok(plot.marks.length===5&&plot.marks.every(z=>z.pixels>=2),'five actual measured dots, each with green native ink');
+   assert.ok(plot.marks.filter(z=>z.pixels>=2).length===5&&plot.mapped.length===5&&plot.mapped.every(z=>z.matches===1),'five actual measured dots, each with green native ink');
    assert.ok(plot.legendGap1>=10&&plot.legendGap2>=10,'distinct legend groups');
    assert.ok(!plot.summaryUnitOverlap&&!plot.tickUnitOverlap&&!plot.unitLegendOverlap,'labels do not intersect');
    assert.ok(Object.values(plot.ink).every(n=>n>3),'required labels have physical pixels');
