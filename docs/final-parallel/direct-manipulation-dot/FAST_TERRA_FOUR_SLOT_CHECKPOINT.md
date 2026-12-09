@@ -1,0 +1,16 @@
+# Four Terra slots — coordinated handoff (December 9)
+User assigned exactly four internal GPT-6.1 Terra slots: two for strict closure and two for genuine Web/file targeted behavior; root coordinates/reviews, no independent implementation. The two earlier Luna tasks stopped after preserving checkpoints. Existing on each track may be replaced on delivery, not duplicated while live. No Work/Codex, no local user tools, no private Actions, no excluded S03, no main/UI merger.
+
+## Verified before handoff
+- N01 visible-only response [receipt](./FAST_N01_VISIBLE_READBACK_PHYSICS_RECEIPT.md), actual browser two hosts. Previous three Apply/restore scopes [receipt](./FAST_NATIVE_APPLY_RECEIPT.md).
+- C03 static event true pointer drag and restore on both real hosts: [48271905789](https://github.com/riyuewuxing/PhysForge/actions/runs/48271905789), runtime `63265baef9a660c72a6482cd877ac6ad5bbf3860`, artifact 16267008049 ZIP `04ecca467ff67659327a9a4f93a595259758a7407db2da9181996b1d6c6623c1`. Coordinator checked actual download CRC, report `105819ce1be36f538aae5c285c819f6c55120b27dce06842e979034a5b287d2b`, all six reported PNG hashes and a matched disconnected HTML. The authored event moves and restores while β and model time stay fixed; only its existing classroom row benefits.
+- E03 camera-only [48271869912](https://github.com/riyuewuxing/PhysForge/actions/runs/48271869912), runtime `ea280f68a798c057977bd4ad0d6c86e0b2076f34`, artifact 16268660464; coordinator checked downloaded ZIP CRC/SHA `9278567ea44fdef5ba3d3ab8225ea934414726b2297bc25812dafd85167bab60` and aggregate report `888a898ae708b0d4f8e8bb39ef17ba4d8d9d7dd26b0a8f4f8b6c521d2964b989`. Three approved classroom states pass real Web view pan/wheel/reset; the disconnected native camera is not enabled and does not pass. No parameter/dynamic action or T/4 testing.
+- Strict and dual-host new-qualification counts remain **31/42** and **225/256**; additional capabilities on old approved rows do not increment them.
+
+## Current slot ownership
+1. Strict S02 Hall compact model Web owner/editor clearance. Original Luna checkpoint `cloud/v4-direct-dot-s02-hall-web-r17@bd80d5d5b4eb26850b2d7dffdfbc7e7793548b06`, then Terra added the real repro and isolated runner corrections; no shared UI edits.
+2. Strict E03 disconnected static classroom view camera. Prior Web/file gap above. Only two model-specific guards in isolated adapter candidate may be considered; coordinator verified UI lane adapter blob `a8ef28045f526edab460e044f14c25d16d9df428` equals common baseline exactly. No integration without exact actual scope and B4 hard-size regression results.
+3. Dual-host T02 legitimate classroom scalar native Apply/readback/restore independently from the already-known combined Stage/inspector block.
+4. Dual-host N01 a different authorized visible threshold case, not the recently proven 405 nm intensity-only scenario. No other regimes.
+
+Any candidate report must preserve exact SHA, raw artifacts/hash and actual reached gate. Prefer independent fixing and real tests over evidence duplication. Maintain two per track while executable safe tasks remain; on a blocked path log the exact precondition and pick another independent eligible task, not an excluded one.
