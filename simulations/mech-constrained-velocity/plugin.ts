@@ -216,10 +216,12 @@ export const mechConstrainedVelocityPlugin=Object.assign(defineSimulationPlugin<
     ...(p.mode==='dual-rope-pull'?[{key:'projection2',label:'右绳投影 v∥₂',unit:'m/s',color:'#a78bfa'}]:[]),
     ...(p.mode==='rope-pull-boat'?[{key:'accelBoatMag',label:'船瞬时加速度 |a船|',unit:'m/s²',color:'#fb7185'}]:[])
   ],
-  getDirectScalarGroups:p=>{
+  getDirectScalarGroups:(p,vp)=>{
     if(p.mode!=='dual-rope-pull'||!Number.isFinite(p.heightOrLength))return [];
     return [{id:'m03-right-rope',label:'右绳收绳倍率',keys:['secondarySpeedRatio'],
-      requiredLayer:'geometry',position:{x:p.heightOrLength,y:.18}}];
+      requiredLayer:'geometry',position:{x:p.heightOrLength,y:.18},
+      ...(vp&&vp.width>=325&&vp.width<=355&&vp.height>=520&&vp.height<=800?
+        {ownerLane:{x:6,y:22,top:41,bottom:111,editorWidth:195}}:{})}];
   },
   getControlHandles:s=>{
     if(s.t>0)return []; // This is an initial-configuration control, not a moving constraint.
