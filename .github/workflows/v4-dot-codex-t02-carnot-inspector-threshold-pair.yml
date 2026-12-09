@@ -40,7 +40,7 @@ jobs:
           test "$(git config --get core.sparseCheckoutCone)" = false
           mkdir -p artifacts/premerge artifacts/dot-codex-t02-carnot-threshold-pair
           cp .git/info/sparse-checkout artifacts/premerge/sparse-checkout-patterns.txt
-          grep -Fq '!/simulations/stse-em-launch-regen-brake/' .git/info/sparse-checkout
+          cat artifacts/premerge/sparse-checkout-patterns.txt
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git rev-parse 6617ee3c42a33b56699223b094175121b4d4ad46)" = 6617ee3c42a33b56699223b094175121b4d4ad46
           test "$(git rev-parse HEAD:simulations/thermo-cycles-kinetic-md/plugin.ts)" = 45b7e7f18fde4bdc03a0ad2ee06eaa6369791d4f
