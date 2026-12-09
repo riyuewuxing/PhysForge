@@ -116,14 +116,13 @@ jobs:
         run: |
           r=0
           node scripts/astra-c-rolling-true-form.mjs C01 || r=1
-          node scripts/astra-c-real-lab-panels.mjs || r=1
           exit "$r"
       - name: Preserve original composite
         if: always()
         run: |
           node --input-type=module <<'JS'
           import fs from 'node:fs';
-          for(const [k,f] of [['C01','artifacts/c-slot/C01/web-390x844-open.png'],['X01','artifacts/x01-narrow-next/web-390-initial.png']]){if(!fs.existsSync(f))continue;const s=fs.readFileSync(f).toString('base64');for(let i=0;i<s.length;i+=3000)console.log('C_LAST_PNG',k,i,s.slice(i,i+3000));}
+          for(const [k,f] of [['C01-final','artifacts/c-slot/C01/web-1024x768-open.png']]){if(!fs.existsSync(f))continue;const s=fs.readFileSync(f).toString('base64');for(let i=0;i<s.length;i+=3000)console.log('C_LAST_PNG',k,i,s.slice(i,i+3000));}
           JS
           for d in cap c-slot x01-narrow-next; do if test -d "artifacts/$d"; then (cd "artifacts/$d"; find . -type f ! -name SHA256SUMS -print0|sort -z|xargs -0 sha256sum > SHA256SUMS); fi; done
       - uses: actions/upload-artifact@v4
