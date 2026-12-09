@@ -1,0 +1,1096 @@
+{
+  "schema": 1,
+  "model": "exp-electrical-error-lab",
+  "modelProduction": "f4bc55358fd764d028080f6fdc18b2786309629a",
+  "sourceBranch": "cloud/v4-final-astra-p01-20261209",
+  "newScientificIssue": "The declared classroom specimen-length input step is exactly 0.001 mm. At an exact midpoint on that grid, floating-point division occasionally rounded to the lower graduation despite the positive nearest-half-up convention for other equivalent midpoints. Real old engine tests failed in all three vernier configurations and for the micrometer; the off-grid guard passed.",
+  "change": "Integer-micrometre rational rounding on the exact authored grid; off-grid inputs retain nearest-rounding without pre-quantization. Preserve accuracy error against original true length. Mark the deterministic MNA line as simulated fitting instead of an actual physical experiment. Classroom equation, MNA parameters and stock specimen values were not changed.",
+  "independentBranch": {
+    "run": 48326108414,
+    "job": 148381529133,
+    "artifact": 16296442601,
+    "readback": {
+      "zip": "f3a9168b717c8b6b8658fefc537d100c72b4b338ddee844de6df39756a151278",
+      "nbytes": 8051753,
+      "crc": "ok",
+      "json": "3ffde2462115019b2250479ec0a28613a4cf2b93b4493055f8db5bc209e5a022",
+      "status": "PASS_MODEL_LOCAL",
+      "source": "2082a0eebbae99779396b221d87ff66a6431f09d",
+      "product": "f4bc55358fd764d028080f6fdc18b2786309629a",
+      "browser": "158.0.8127.88",
+      "png": 12,
+      "html": [
+        {
+          "file": "emf-voltmeter-across-source.html",
+          "bytes": 2192431,
+          "sha256": "f1f40a4a9b26c5dc0c30267c3aa5e18557372af11b7c6448e2c68c46090fc389"
+        },
+        {
+          "file": "half-bias-rg-bias.html",
+          "bytes": 2192421,
+          "sha256": "3288b1aa8ce221efcc031ea98fe160ca9f2dd06616506c930a23ed3d56e81694"
+        },
+        {
+          "file": "bulb-divider-vs-limit.html",
+          "bytes": 2192425,
+          "sha256": "df2689fea4df16b31d5e5c80c0f4c219ad029cccbb3db267b8ab4ce074f6f3df"
+        },
+        {
+          "file": "caliper-micrometer-drill.html",
+          "bytes": 2192428,
+          "sha256": "bfe8cd65d77aded1d5ff362af6639b5faa1c7533b85c7c1e2fcfb77dbc92c0ce"
+        }
+      ],
+      "rows": [
+        {
+          "preset": "emf-voltmeter-across-source",
+          "host": "web",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.11249999999999999,
+            0.12916666666666665,
+            0.15000000000000005,
+            0.1625000000000001,
+            0.1833333333333335,
+            0.2000000000000002,
+            0.22916666666666696,
+            0.25000000000000033
+          ],
+          "paused": 0.3125000000000001,
+          "nativeTransitions": [],
+          "legend": [
+            "理想参照",
+            "模拟拟合",
+            "MNA 测点"
+          ],
+          "observations": [
+            {
+              "wiring": "voltmeter-across-source",
+              "true": [
+                3,
+                1.5
+              ],
+              "measured": [
+                2.9702970297029694,
+                1.4851485148514822
+              ],
+              "curvePoints": 5
+            }
+          ]
+        },
+        {
+          "preset": "emf-voltmeter-across-source",
+          "host": "file",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.08333333333333333,
+            0.09999999999999999,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.16666666666666677,
+            0.2000000000000002
+          ],
+          "paused": 0.25000000000000033,
+          "nativeTransitions": [],
+          "legend": [
+            "理想参照",
+            "模拟拟合",
+            "MNA 测点"
+          ],
+          "observations": [
+            {
+              "wiring": "voltmeter-across-source",
+              "true": [
+                3,
+                1.5
+              ],
+              "measured": [
+                2.9702970297029694,
+                1.4851485148514822
+              ],
+              "curvePoints": 5
+            }
+          ]
+        },
+        {
+          "preset": "half-bias-rg-bias",
+          "host": "web",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.07916666666666666,
+            0.09583333333333333,
+            0.11249999999999999,
+            0.12916666666666665,
+            0.15000000000000005,
+            0.1625000000000001,
+            0.1791666666666668,
+            0.21250000000000024
+          ],
+          "paused": 0.26666666666666694,
+          "nativeTransitions": [],
+          "legend": null,
+          "observations": [
+            {
+              "r1Ohm": 2880,
+              "rgTrueOhm": 120,
+              "rgMeasuredOhm": 115.19999999999996,
+              "biasRelativeError": 0.040000000000000334
+            }
+          ]
+        },
+        {
+          "preset": "half-bias-rg-bias",
+          "host": "file",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.09999999999999999,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.16666666666666677,
+            0.1833333333333335,
+            0.2000000000000002
+          ],
+          "paused": 0.2791666666666669,
+          "nativeTransitions": [],
+          "legend": null,
+          "observations": [
+            {
+              "r1Ohm": 2880,
+              "rgTrueOhm": 120,
+              "rgMeasuredOhm": 115.19999999999996,
+              "biasRelativeError": 0.040000000000000334
+            }
+          ]
+        },
+        {
+          "preset": "bulb-divider-vs-limit",
+          "host": "web",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.11666666666666665,
+            0.13333333333333333,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.1833333333333335,
+            0.2000000000000002,
+            0.21666666666666692,
+            0.23333333333333364
+          ],
+          "paused": 0.28333333333333355,
+          "nativeTransitions": [],
+          "legend": null,
+          "observations": [
+            {
+              "wiring": "voltage-divider",
+              "voltageV": 1.3910463721455397,
+              "currentA": 0.17179072557089212,
+              "powerW": 0.23896886557363947,
+              "curveSamples": 11
+            }
+          ]
+        },
+        {
+          "preset": "bulb-divider-vs-limit",
+          "host": "file",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.08333333333333333,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.13333333333333333,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.1833333333333335,
+            0.2000000000000002
+          ],
+          "paused": 0.25000000000000033,
+          "nativeTransitions": [],
+          "legend": null,
+          "observations": [
+            {
+              "wiring": "voltage-divider",
+              "voltageV": 1.3910463721455397,
+              "currentA": 0.17179072557089212,
+              "powerW": 0.23896886557363947,
+              "curveSamples": 11
+            }
+          ]
+        },
+        {
+          "preset": "caliper-micrometer-drill",
+          "host": "web",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.08333333333333333,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.13333333333333333,
+            0.16666666666666677,
+            0.1833333333333335,
+            0.2000000000000002,
+            0.21666666666666692
+          ],
+          "paused": 0.25000000000000033,
+          "nativeTransitions": [
+            {
+              "targetMm": [
+                0.149,
+                0.144
+              ],
+              "tick": [
+                1,
+                14
+              ],
+              "N": 10,
+              "readout": [
+                0.1,
+                0.14
+              ],
+              "indices": [
+                1,
+                14
+              ]
+            },
+            {
+              "targetMm": [
+                0.15,
+                0.145
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.151,
+                0.146
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.075,
+                0.235
+              ],
+              "tick": [
+                2,
+                24
+              ],
+              "N": 20,
+              "readout": [
+                0.1,
+                0.24
+              ],
+              "indices": [
+                2,
+                24
+              ]
+            },
+            {
+              "targetMm": [
+                0.29,
+                0.495
+              ],
+              "tick": [
+                15,
+                50
+              ],
+              "N": 50,
+              "readout": [
+                0.3,
+                0.5
+              ],
+              "indices": [
+                15,
+                0
+              ]
+            },
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ],
+          "legend": null,
+          "observations": [
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ]
+        },
+        {
+          "preset": "caliper-micrometer-drill",
+          "host": "file",
+          "status": "PASS_MODEL_LOCAL",
+          "clock": [
+            0.09999999999999999,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.13333333333333333,
+            0.16666666666666677,
+            0.16666666666666677,
+            0.2000000000000002,
+            0.2000000000000002
+          ],
+          "paused": 0.24583333333333368,
+          "nativeTransitions": [
+            {
+              "targetMm": [
+                0.149,
+                0.144
+              ],
+              "tick": [
+                1,
+                14
+              ],
+              "N": 10,
+              "readout": [
+                0.1,
+                0.14
+              ],
+              "indices": [
+                1,
+                14
+              ]
+            },
+            {
+              "targetMm": [
+                0.15,
+                0.145
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.151,
+                0.146
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.075,
+                0.235
+              ],
+              "tick": [
+                2,
+                24
+              ],
+              "N": 20,
+              "readout": [
+                0.1,
+                0.24
+              ],
+              "indices": [
+                2,
+                24
+              ]
+            },
+            {
+              "targetMm": [
+                0.29,
+                0.495
+              ],
+              "tick": [
+                15,
+                50
+              ],
+              "N": 50,
+              "readout": [
+                0.3,
+                0.5
+              ],
+              "indices": [
+                15,
+                0
+              ]
+            },
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ],
+          "legend": null,
+          "observations": [
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ]
+        }
+      ],
+      "legacyFailed": 4,
+      "legacyPassed": 1,
+      "priorFailures": [
+        [
+          "agrees at every authored micrometre with rational nearest-half-up for 10 divisions, including exact midpoints and rollovers",
+          "AssertionError: 0.15 mm → 0.1 instead of 0.2: expected 174 to be +0 // Object.is equality"
+        ],
+        [
+          "agrees at every authored micrometre with rational nearest-half-up for 20 divisions, including exact midpoints and rollovers",
+          "AssertionError: 0.075 mm → 0.05 instead of 0.1: expected 349 to be +0 // Object.is equality"
+        ],
+        [
+          "agrees at every authored micrometre with rational nearest-half-up for 50 divisions, including exact midpoints and rollovers",
+          "AssertionError: 0.29 mm → 0.28 instead of 0.3: expected 270 to be +0 // Object.is equality"
+        ],
+        [
+          "agrees on all 20,001 micrometer targets, including the 0.5 mm sleeve rollover",
+          "AssertionError: 0.145 mm → 0.14 instead of 0.15: expected 256 to be +0 // Object.is equality"
+        ]
+      ],
+      "finalTests": [
+        [
+          "direct-manipulation.test.ts",
+          13
+        ],
+        [
+          "emf-axis-ink.test.ts",
+          8
+        ],
+        [
+          "engine.test.ts",
+          19
+        ],
+        [
+          "graduation-rational.test.ts",
+          5
+        ],
+        [
+          "instrument-presentation.test.ts",
+          4
+        ],
+        [
+          "native-worksheet.test.ts",
+          5
+        ],
+        [
+          "parallel-luna-reference.test.ts",
+          2
+        ]
+      ],
+      "finalAssertions": 56
+    }
+  },
+  "joinedProduct": {
+    "run": 48327112579,
+    "job": 148385140095,
+    "artifact": 16296053424,
+    "readback": {
+      "zip": "dc4ad421742684bd83034203c23a50ccc63b323d59d9d657cb9d4059a96a2540",
+      "bytes": 8053992,
+      "report": "d9fa2babc1ec3507c68484c03d9039330d057528ff82f82cbb18be4468016959",
+      "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "harness": "cdff447edc746222f32b3abe2bc8aa6c19979a2e",
+      "status": "PASS_MODEL_LOCAL",
+      "png": 12,
+      "html": [
+        {
+          "file": "emf-voltmeter-across-source.html",
+          "bytes": 2192589,
+          "sha256": "f105fa04757bbc4d7bbee762e1d057e707fa9d8edcbe2501a1b54c431cf95afb"
+        },
+        {
+          "file": "half-bias-rg-bias.html",
+          "bytes": 2192579,
+          "sha256": "f5d546bb7c531485ff31bdfd6d27f10e77aa53cc756b9a5cb032ecdf966b0013"
+        },
+        {
+          "file": "bulb-divider-vs-limit.html",
+          "bytes": 2192583,
+          "sha256": "a34d43edcd8673c83ba04188c543a9822fa1562df36b0707efaae1c4ddb4604d"
+        },
+        {
+          "file": "caliper-micrometer-drill.html",
+          "bytes": 2192586,
+          "sha256": "ca0a387fb1c1b69767e73f7e677fbdb3c417c480d49a8fdc880e7ac0670aae35"
+        }
+      ],
+      "tests": 56,
+      "rows": [
+        {
+          "host": "web",
+          "preset": "emf-voltmeter-across-source",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 1,
+          "observations": [
+            {
+              "wiring": "voltmeter-across-source",
+              "true": [
+                3,
+                1.5
+              ],
+              "measured": [
+                2.9702970297029694,
+                1.4851485148514822
+              ],
+              "curvePoints": 5
+            }
+          ],
+          "transitions": [],
+          "clock": [
+            0.07916666666666666,
+            0.09583333333333333,
+            0.11249999999999999,
+            0.12916666666666665,
+            0.14583333333333337,
+            0.16666666666666677,
+            0.1791666666666668,
+            0.2000000000000002
+          ]
+        },
+        {
+          "host": "file",
+          "preset": "emf-voltmeter-across-source",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 1,
+          "observations": [
+            {
+              "wiring": "voltmeter-across-source",
+              "true": [
+                3,
+                1.5
+              ],
+              "measured": [
+                2.9702970297029694,
+                1.4851485148514822
+              ],
+              "curvePoints": 5
+            }
+          ],
+          "transitions": [],
+          "clock": [
+            0.06666666666666667,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.11666666666666665,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.1833333333333335,
+            0.2000000000000002
+          ]
+        },
+        {
+          "host": "web",
+          "preset": "half-bias-rg-bias",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 1,
+          "observations": [
+            {
+              "r1Ohm": 2880,
+              "rgTrueOhm": 120,
+              "rgMeasuredOhm": 115.19999999999996,
+              "biasRelativeError": 0.040000000000000334
+            }
+          ],
+          "transitions": [],
+          "clock": [
+            0.08333333333333333,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.13333333333333333,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.1833333333333335,
+            0.2000000000000002
+          ]
+        },
+        {
+          "host": "file",
+          "preset": "half-bias-rg-bias",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 1,
+          "observations": [
+            {
+              "r1Ohm": 2880,
+              "rgTrueOhm": 120,
+              "rgMeasuredOhm": 115.19999999999996,
+              "biasRelativeError": 0.040000000000000334
+            }
+          ],
+          "transitions": [],
+          "clock": [
+            0.08333333333333333,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.15000000000000005,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.2000000000000002,
+            0.2000000000000002
+          ]
+        },
+        {
+          "host": "web",
+          "preset": "bulb-divider-vs-limit",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 1,
+          "observations": [
+            {
+              "wiring": "voltage-divider",
+              "voltageV": 1.3910463721455397,
+              "currentA": 0.17179072557089212,
+              "powerW": 0.23896886557363947,
+              "curveSamples": 11
+            }
+          ],
+          "transitions": [],
+          "clock": [
+            0.07916666666666666,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.12916666666666665,
+            0.14583333333333337,
+            0.1625000000000001,
+            0.1791666666666668,
+            0.19583333333333353
+          ]
+        },
+        {
+          "host": "file",
+          "preset": "bulb-divider-vs-limit",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 1,
+          "observations": [
+            {
+              "wiring": "voltage-divider",
+              "voltageV": 1.3910463721455397,
+              "currentA": 0.17179072557089212,
+              "powerW": 0.23896886557363947,
+              "curveSamples": 11
+            }
+          ],
+          "transitions": [],
+          "clock": [
+            0.08333333333333333,
+            0.09999999999999999,
+            0.11666666666666665,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.16666666666666677,
+            0.1833333333333335,
+            0.21666666666666692
+          ]
+        },
+        {
+          "host": "web",
+          "preset": "caliper-micrometer-drill",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 3,
+          "observations": [
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ],
+          "transitions": [
+            {
+              "targetMm": [
+                0.149,
+                0.144
+              ],
+              "tick": [
+                1,
+                14
+              ],
+              "N": 10,
+              "readout": [
+                0.1,
+                0.14
+              ],
+              "indices": [
+                1,
+                14
+              ]
+            },
+            {
+              "targetMm": [
+                0.15,
+                0.145
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.151,
+                0.146
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.075,
+                0.235
+              ],
+              "tick": [
+                2,
+                24
+              ],
+              "N": 20,
+              "readout": [
+                0.1,
+                0.24
+              ],
+              "indices": [
+                2,
+                24
+              ]
+            },
+            {
+              "targetMm": [
+                0.29,
+                0.495
+              ],
+              "tick": [
+                15,
+                50
+              ],
+              "N": 50,
+              "readout": [
+                0.3,
+                0.5
+              ],
+              "indices": [
+                15,
+                0
+              ]
+            },
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ],
+          "clock": [
+            0.07916666666666666,
+            0.09583333333333333,
+            0.11249999999999999,
+            0.12916666666666665,
+            0.14583333333333337,
+            0.1625000000000001,
+            0.1791666666666668,
+            0.19583333333333353
+          ]
+        },
+        {
+          "host": "file",
+          "preset": "caliper-micrometer-drill",
+          "status": "PASS_MODEL_LOCAL",
+          "png": 3,
+          "observations": [
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ],
+          "transitions": [
+            {
+              "targetMm": [
+                0.149,
+                0.144
+              ],
+              "tick": [
+                1,
+                14
+              ],
+              "N": 10,
+              "readout": [
+                0.1,
+                0.14
+              ],
+              "indices": [
+                1,
+                14
+              ]
+            },
+            {
+              "targetMm": [
+                0.15,
+                0.145
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.151,
+                0.146
+              ],
+              "tick": [
+                2,
+                15
+              ],
+              "N": 10,
+              "readout": [
+                0.2,
+                0.15
+              ],
+              "indices": [
+                2,
+                15
+              ]
+            },
+            {
+              "targetMm": [
+                0.075,
+                0.235
+              ],
+              "tick": [
+                2,
+                24
+              ],
+              "N": 20,
+              "readout": [
+                0.1,
+                0.24
+              ],
+              "indices": [
+                2,
+                24
+              ]
+            },
+            {
+              "targetMm": [
+                0.29,
+                0.495
+              ],
+              "tick": [
+                15,
+                50
+              ],
+              "N": 50,
+              "readout": [
+                0.3,
+                0.5
+              ],
+              "indices": [
+                15,
+                0
+              ]
+            },
+            {
+              "targetMm": [
+                23.46,
+                5.73
+              ],
+              "tick": [
+                1173,
+                573
+              ],
+              "N": 50,
+              "readout": [
+                23.46,
+                5.73
+              ],
+              "indices": [
+                23,
+                23
+              ]
+            }
+          ],
+          "clock": [
+            0.09999999999999999,
+            0.11666666666666665,
+            0.13333333333333333,
+            0.15000000000000005,
+            0.15000000000000005,
+            0.16666666666666677,
+            0.2000000000000002,
+            0.2000000000000002
+          ]
+        }
+      ]
+    }
+  },
+  "visual": "Both archives independently CRC/SHA verified with all 12 depicted frames and four disconnected exports per version. Viewed authored stock panel and actual midpoint screen on independent base and eight joined initial views as contact sheets. This is model-local scoped acceptance, not final formal user review."
+}
