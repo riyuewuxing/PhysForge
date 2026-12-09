@@ -723,14 +723,29 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       // compact file canvas, keep the instrument identity as the short heading
       // and move every remaining title fact into the full, unchanged-value
       // subtitle before wrapping. This removes only duplicate "开路", not data.
-      const compactTitle=params.device==='em-flowmeter'?'电磁流量计':summaryMap[params.device];
+      const shallowFileSensor=!area&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235;
+      const shortPanelSensor=shortStudioSensor||shallowFileSensor;
+      const compactTitle=shortPanelSensor
+        ? (params.device==='em-flowmeter'?'电磁流量计 · 开路测量':'霍尔电压 U_H（下−上）')
+        : params.device==='em-flowmeter'?'电磁流量计':summaryMap[params.device];
       const compactSubtitle=params.device==='em-flowmeter'
         ? `开路测量 · 均匀流速理想模型 · ${subtitle.replace(/^开路\s+/,'')}`
         : subtitle;
       const titleFont=ctx.font,ink=ctx.fillStyle,titles=wrap(compactTitle);
       const titleFits=!shortStudioSensor||titles.every(line=>ctx.measureText(line).width<=w);
       ctx.font=subFont;
-      const secondary=wrap(compactSubtitle);
+      // Preserve the very same formatted quantities and polarity. Breaking at their semantic
+      // boundaries avoids a duplicated Hall number or repeated open-circuit label in a 170px column.
+      // No number is recomputed from display geometry and the original long layout stays intact.
+      const facts=subtitle.split(' · ');
+      let brief:string[]|undefined;
+      if(shortPanelSensor&&facts.at(-1)==='示意慢放'){
+        if(params.device==='hall-sensor'&&facts.length===5)
+          brief=[facts[0]+' · '+facts[1],facts[2]!,facts[3]+' · '+facts[4]];
+        else if(params.device==='em-flowmeter'&&facts.length===4)
+          brief=['均匀流速理想模型 · '+facts[2],facts[0]!.replace(/^开路\s+/,''),facts[1]+' · '+facts[3]];
+      }
+      const secondary=brief?brief.flatMap(wrap):wrap(compactSubtitle);
       const finalY=top+titles.length*(summaryPx+1)+secondary.length*(subPx+1)+2;
       if(w>=110&&titleFits&&titles.length>0&&secondary.length>0&&finalY<=bound&&
         secondary.every(line=>ctx.measureText(line).width<=w)){
