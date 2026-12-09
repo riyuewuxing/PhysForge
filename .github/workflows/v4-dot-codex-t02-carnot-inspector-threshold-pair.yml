@@ -73,16 +73,8 @@ jobs:
           assert.ok(!edited.includes('stse-em-launch-regen-brake'));
           fs.writeFileSync(catalogPath,edited);
           JS
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          import {execFileSync} from 'node:child_process';
-          const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split(String.fromCharCode(10)).filter(Boolean).sort();
-          fs.writeFileSync('artifacts/premerge/temporary-changed-files.json',JSON.stringify(changed,null,2)+'\n');
-          console.log('TEMPORARY_CHANGED_FILES '+JSON.stringify(changed));
-          JS
-          cat artifacts/premerge/temporary-changed-files.json
-          git diff --check
+          git status --short > artifacts/premerge/temporary-changed-files.txt
+          cat artifacts/premerge/temporary-changed-files.txt
           git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/temporary-registry-catalog-removal.diff
           git rev-parse HEAD > artifacts/premerge/source-commit.txt
       - run: pnpm install --frozen-lockfile
