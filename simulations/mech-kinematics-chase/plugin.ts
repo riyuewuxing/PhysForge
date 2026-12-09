@@ -117,7 +117,7 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
   presets:kinematicsChasePresets,
   getDirectScalarGroups:(p,vp)=>{
     const {lane}=chaseSceneLayout(createInitialState(p),p);
-    let a={x:0,y:lane},b={x:p.xB0,y:-lane},shelf=false;
+    let a={x:0,y:lane},b={x:p.xB0,y:-lane};
     // A and B remain attached to their input groups, not the distance output.
     // In the narrow catch-up lesson reserve two distinct initial-control slots
     // only if the actual distance/velocity teaching band stays below the shelf.
@@ -126,13 +126,13 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
       const topOfReadout=Math.min(m.toY(lane*2),m.toY(lane)-50);
       if(Number.isFinite(m.ppm)&&m.ppm>0&&topOfReadout>=40){
         const pos=(x:number)=>({x:(x-m.toX(0))/m.ppm,y:(m.toY(0)-20)/m.ppm});
-        a=pos(6);b=pos(vp.width-132);shelf=true;
+        a=pos(6);b=pos(vp.width-132);
       }
     }
     return [
-      {id:'chase-a-initial-inputs',label:shelf?'A 初值·合力假设':'A 车初始运动与合力假设',
+      {id:'chase-a-initial-inputs',label:'A 车初始运动与合力假设',
         keys:['vA0','aA','reactionTime','massA'],position:a,requiredLayer:'cars'},
-      {id:'chase-b-initial-inputs',label:shelf?'B 初值·合力假设':'B 车初始运动与合力假设',
+      {id:'chase-b-initial-inputs',label:'B 车初始运动与合力假设',
         keys:['vB0','aB','massB'],position:b,requiredLayer:'cars'}
     ];
   },
@@ -261,7 +261,10 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
       }
       // The vertical distance marker is schematic, not a second physical coordinate.
       // Keep a fixed pixel gap above A's speed readout even at very small zoom.
-      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-32*mark);
+      // At initial fit the short disconnected stage has a second native toolbar row.
+      // Only the annotation moves; body coordinates, distance and signed event do not.
+      const compactInitial=vp.width>=300&&vp.width<=500&&vp.height<=250&&s.t===0&&usesStockCatchupPrintNotation(p);
+      const gapY=Math.min(m.toY(lane*2),m.toY(lane)-height*.5-32*mark)+(compactInitial?8*mark:0);
       const gapLeft=m.toX(Math.min(s.xA,s.xB)),gapRight=m.toX(Math.max(s.xA,s.xB));
       if(gapRight>gapLeft){
         ctx.strokeStyle=amber;ctx.lineWidth=2*mark;ctx.beginPath();ctx.moveTo(gapLeft,gapY);ctx.lineTo(gapRight,gapY);ctx.stroke();
