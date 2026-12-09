@@ -252,6 +252,29 @@ async function saveScreenshot(page, row, phase) {
   return record;
 }
 
+async function toggleInspectorFromTools(page, targetVisible) {
+  const toolsMenu = await tabTo(page, 'btn-tools-menu', 180);
+  if (!toolsMenu.found) return { completed: false, reason: 'Tools menu not reachable by native Tab', toolsMenu };
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(id => !!document.querySelector('[data-testid="' + id + '"]'), IDS.panelToggle);
+  const toggleNav = await tabTo(page, IDS.panelToggle, 180);
+  if (!toggleNav.found) return { completed: false, reason: 'Inspector toggle not reachable after opening Tools menu', toolsMenu, toggleNav };
+  const toggle = page.getByTestId(IDS.panelToggle);
+  const ariaExpandedBefore = await toggle.getAttribute('aria-expanded');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(({ id, visible }) => {
+    const el = document.querySelector('[data-testid="' + id + '"]');
+    const currentlyVisible = !!el && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0;
+    return currentlyVisible === visible;
+  }, { id: IDS.panel, visible: targetVisible });
+  await settle(page);
+  return {
+    completed: true, targetVisible, toolsMenu, toggleNav, ariaExpandedBefore,
+    focusAfterToggle: await activeFocus(page),
+    panelVisibleAfterToggle: await page.getByTestId(IDS.panel).isVisible().catch(() => false)
+  };
+}
+
 async function runViewport(browser, origin, viewport) {
   const row = {
     id: viewport.id,
@@ -305,14 +328,8 @@ async function runViewport(browser, origin, viewport) {
     const initialPanelVisible = await page.getByTestId(IDS.panel).isVisible().catch(() => false);
     row.initialPanelVisible = initialPanelVisible;
     if (initialPanelVisible) {
-      const initialToggleNav = await tabTo(page, IDS.panelToggle);
-      assert.ok(initialToggleNav.found, viewport.id + ': keyboard could not dismiss initially open inspector');
-      await page.keyboard.press('Enter');
-      await page.waitForFunction(id => {
-        const el = document.querySelector('[data-testid="' + id + '"]');
-        return !el || getComputedStyle(el).display === 'none' || el.getBoundingClientRect().width === 0;
-      }, IDS.panel);
-      row.keyboard.initialPanelDismiss = { nav: initialToggleNav, focusAfterDismiss: await activeFocus(page) };
+      row.keyboard.initialPanelDismiss = await toggleInspectorFromTools(page, false);
+      assert.ok(row.keyboard.initialPanelDismiss.completed, viewport.id + ': keyboard could not dismiss initially open inspector via Tools menu');
     }
     row.initial = await staticState(page);
     assertStock(row.initial, viewport.id + ' initial dismissed');
@@ -335,14 +352,10 @@ async function runViewport(browser, origin, viewport) {
     assertStock(row.closedStateAfterTab, viewport.id + ' closed Tab');
     await saveScreenshot(page, row, 'inspector-dismissed');
 
-    const toggle = page.getByTestId(IDS.panelToggle);
-    const openNav = await tabTo(page, IDS.panelToggle);
-    assert.ok(openNav.found, viewport.id + ': keyboard could not focus inspector toggle for open');
-    await page.keyboard.press('Enter');
-    await page.getByTestId(IDS.panel).waitFor({ state: 'visible' });
+    row.keyboard.panelToggleOpen = await toggleInspectorFromTools(page, true);
+    assert.ok(row.keyboard.panelToggleOpen.completed, viewport.id + ': keyboard could not open inspector via Tools menu');
     await page.waitForTimeout(100);
     await settle(page);
-    row.keyboard.panelToggleOpen = { nav: openNav, focusAfterOpen: await activeFocus(page), ariaExpanded: await toggle.getAttribute('aria-expanded') };
     row.openLayout = await layoutState(page);
     row.openState = await staticState(page);
     assertUnchanged(row.initial, row.openState, viewport.id + ' inspector open');
@@ -375,16 +388,10 @@ async function runViewport(browser, origin, viewport) {
       assertUnchanged(row.initial, row.afterOwnerEscapeState, viewport.id + ' owner Escape');
     }
 
-    const closeNav = await tabTo(page, IDS.panelToggle);
-    assert.ok(closeNav.found, viewport.id + ': keyboard could not return to inspector toggle');
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(id => {
-      const el = document.querySelector('[data-testid="' + id + '"]');
-      return !el || getComputedStyle(el).display === 'none' || el.getBoundingClientRect().width === 0;
-    }, IDS.panel);
+    row.keyboard.panelToggleDismiss = await toggleInspectorFromTools(page, false);
+    assert.ok(row.keyboard.panelToggleDismiss.completed, viewport.id + ': keyboard could not dismiss inspector via Tools menu');
     await page.waitForTimeout(100);
     await settle(page);
-    row.keyboard.panelToggleDismiss = { nav: closeNav, focusAfterDismiss: await activeFocus(page), ariaExpanded: await toggle.getAttribute('aria-expanded') };
     row.dismissedLayout = await layoutState(page);
     row.dismissedState = await staticState(page);
     assertUnchanged(row.initial, row.dismissedState, viewport.id + ' inspector dismissed');
@@ -413,7 +420,18 @@ async function runViewport(browser, origin, viewport) {
   } catch (error) {
     row.outcome = 'HOLD_CAPTURE_EXCEPTION_NO_ACCEPTANCE_COUNT';
     row.error = String(error.stack || error);
-    console.error('T02_CARNOT_VIEWPORT_CAPTURE_ERROR ' + JSON.stringify({ id: viewport.id, error: row.error }));
+    row.pageDiagnostics = await page.evaluate(() => {
+      const ids = ['app-shell', 'simulation-canvas', 'preset-select', 'btn-tools-menu', 'btn-tools-parameter-panel', 'right-control-panel'];
+      const landmark = id => {
+        const el = document.querySelector('[data-testid="' + id + '"]');
+        if (!el) return { present: false };
+        const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+        return { present: true, tag: el.tagName, visible: s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.height > 0, bounds: { x: r.x, y: r.y, width: r.width, height: r.height }, ariaExpanded: el.getAttribute('aria-expanded'), value: el.value ?? null };
+      };
+      return { url: location.href, readyState: document.readyState, title: document.title, bodyText: document.body?.innerText?.slice(0, 600) ?? null, landmarks: Object.fromEntries(ids.map(id => [id, landmark(id)])), focused: document.activeElement?.outerHTML?.slice(0, 300) ?? null };
+    }).catch(diagnosticError => ({ error: String(diagnosticError) }));
+    if (!row.screenshots.length) await saveScreenshot(page, row, 'capture-error').catch(() => {});
+    console.error('T02_CARNOT_VIEWPORT_CAPTURE_ERROR ' + JSON.stringify({ id: viewport.id, error: row.error, pageDiagnostics: row.pageDiagnostics }));
   } finally {
     await context.close().catch(() => {});
     report.viewportResults.push(row);
