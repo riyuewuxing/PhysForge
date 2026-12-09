@@ -50,7 +50,7 @@ try{
    }
    if(host==='web'&&width===390)assert.ok(row.tickLabels.length>4,'wide enough Web plot must retain all existing labels');
    row.semantic={tapeReadings:f.rawDots.length,forceMeasurements:f.curve.length,plottedMeasurements:f.measured.length,theoryF:f.analyticF,olsExtrapolatedF:f.fitF};
-   const shot=async n=>{let b=await page.screenshot({animations:'disabled'}),file=host+'-'+n+'.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})};
+   const shot=async n=>{let b=await page.screenshot({animations:'disabled'}),file=host+'-'+width+'-'+n+'.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})};
    await shot('initial');let texts=row.initial.labels.filter(x=>/理论|OLS|拟合|逐差|加速度/.test(x.text));
    row.scientificInk=texts.map(x=>({...x,insideCanvas:x.box.left>=row.initial.canvas.left&&x.box.right<=row.initial.canvas.right&&x.box.top>=row.initial.canvas.top&&x.box.bottom<=row.initial.canvas.bottom}));
    assert.ok(texts.length>0,'no science text captured');assert.deepEqual(row.errors,[]);
