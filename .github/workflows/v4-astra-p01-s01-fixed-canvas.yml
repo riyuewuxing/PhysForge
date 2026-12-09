@@ -1,0 +1,124 @@
+name: P01 approved S01 fixed default 3D presentation surface and actual displayed clock
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p01-20261209']
+    paths:
+      - '.github/workflows/v4-astra-p01-s01-fixed-canvas.yml'
+      - 'scripts/audit-v4-astra-p01-s01-fixed-canvas.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  approved-single-initial-classroom:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      P01_PRODUCT: 6207afcd80128fd931c0e632028f26c111a1056b
+      P01_VERIFIED_BUILD_SHA: 6207afcd80128fd931c0e632028f26c111a1056b
+      DOT_N01_PRODUCT_COMMIT: 6207afcd80128fd931c0e632028f26c111a1056b
+      DOT_N01_PRODUCT_BLOB: 23f99c443d3832838340a7b35ea38e2ccd8de566
+      DOT_N01_OUTPUT_DIR: artifacts/p01-s01-static
+      P01_DIST_MANIFEST: 2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6207afcd80128fd931c0e632028f26c111a1056b
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Assert exact product, isolated branch, and strict S03 exclusion
+        run: |
+          test "$(git rev-parse HEAD)" = "$P01_VERIFIED_BUILD_SHA"
+          test "$GITHUB_REF" = "refs/heads/cloud/v4-final-astra-p01-20261209"
+          test "$(git rev-parse HEAD:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          git cat-file -e "${DOT_N01_PRODUCT_COMMIT}^{commit}"
+          test "$(git rev-parse ${DOT_N01_PRODUCT_COMMIT}:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge "$DOT_N01_OUTPUT_DIR"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - name: Add only the out-of-tree fixed-scope validation from this workflow revision
+        run: |
+          git -c credential.helper= fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git show "$GITHUB_SHA:scripts/audit-v4-astra-p01-s01-fixed-canvas.mjs" > "scripts/audit-v4-astra-p01-s01-fixed-canvas.mjs"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = "a8d7c998dd660ea7ec80eb4078d01db77f74b510"
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and approved reference font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Use the exact public candidate dist without repeating its Web build
+        uses: actions/download-artifact@v4
+        with:
+          name: p03-rc-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48330611389
+          github-token: ${{ github.token }}
+          path: apps/web/dist
+      - name: Verify every shipped byte, then verify allow-listed static classroom presentations and non-driven motion separately
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$P01_PRODUCT"
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          test "$(sha256sum artifacts/premerge/dist.SHA256SUMS | cut -d' ' -f1)" = "$P01_DIST_MANIFEST"
+          grep -q '/PhysForge/assets/index-BaValxWI.js' apps/web/dist/index.html
+          node --check scripts/audit-v4-astra-p01-s01-fixed-canvas.mjs
+          timeout 1200 node scripts/audit-v4-astra-p01-s01-fixed-canvas.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-s01-fixed-web
+          path: |
+            artifacts/premerge/dist.SHA256SUMS
+            artifacts/premerge/fixture-only-registry.diff
+            artifacts/p01-s01-static/
+          if-no-files-found: error
+          retention-days: 14
