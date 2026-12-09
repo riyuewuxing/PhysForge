@@ -26,7 +26,7 @@ try{
    const shot=async n=>{let b=await page.screenshot({animations:'disabled'}),file=host+'-'+n+'.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})};
    await shot('initial');let trigger=page.getByTestId('direct-scalar-emf-source-parameters');await trigger.waitFor({state:'visible'});await trigger.click();
    let input=page.getByTestId('direct-scalar-value-rInternalOhm');await input.waitFor({state:'visible'});await input.scrollIntoViewIfNeeded();
-   let label=page.locator('label').filter({hasText:'电源内阻'}).first();row.field={value:await input.inputValue(),label:await label.innerText(),min:await input.getAttribute('min'),max:await input.getAttribute('max'),step:await input.getAttribute('step'),rect:await input.boundingBox()};
+   let label=page.locator('label').filter({hasText:'电源真内阻'}).first();row.field={value:await input.inputValue(),label:await label.innerText(),min:await input.getAttribute('min'),max:await input.getAttribute('max'),step:await input.getAttribute('step'),rect:await input.boundingBox()};
    assert.ok(row.field.label.includes('Ω'),'visible native unit Ω missing');assert.equal(row.field.value,'1.5');
    const hit=await input.evaluate(e=>{let b=e.getBoundingClientRect(),top=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return {inside:b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight,hit:top===e,rect:b.toJSON()}});
    row.hit=hit;assert.ok(hit.inside&&hit.hit,'inner resistance editor not fully reachable on screen');
