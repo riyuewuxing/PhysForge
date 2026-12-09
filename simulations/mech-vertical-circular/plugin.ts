@@ -16,6 +16,8 @@ import {
   type VerticalCircularState
 } from './engine.js';
 
+// The native range must be able to represent both endpoints and every handle result.
+const TRACK_RADIUS_INPUT = { min: 0.8, max: 2.5, step: 0.1 } as const;
 const paramSchema: readonly ParamFieldSpec<VerticalCircularParams>[] = [
   {
     key: 'trackMode',
@@ -29,8 +31,8 @@ const paramSchema: readonly ParamFieldSpec<VerticalCircularParams>[] = [
     defaultValue: 'outer-dome'
   },
   { key: 'mass', kind: 'number', label: '质点质量 m', unit: 'kg', min: 0.5, max: 5, step: 0.5, defaultValue: 1 },
-  { key: 'radius', kind: 'number', label: '圆弧半径 R', unit: 'm', min: 0.8, max: 2.5, step: 0.2, defaultValue: 1.6 },
-  { key: 'vLaunch', kind: 'number', label: '初始切向速率 v₀', unit: 'm/s', min: 0, max: 12, step: 0.2, defaultValue: 0.01 },
+  { key: 'radius', kind: 'number', label: '圆弧半径 R', unit: 'm', ...TRACK_RADIUS_INPUT, defaultValue: 1.6 },
+  { key: 'vLaunch', kind: 'number', label: '初始切向速率 v₀', unit: 'm/s', min: 0, max: 12, step: 0.01, defaultValue: 0.01 },
   { key: 'startAngleDeg', kind: 'number', label: '半球微扰起始角 θ₀', unit: '°', min: 0, max: 30, step: 0.5, defaultValue: 0.5 }
 ];
 
@@ -314,7 +316,10 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     version: '2.0.0'
   },
   defaultView: {minScale:.001,scale:(p,v)=>verticalInitialView(createInitialState(p),p,v).scale,offsetRatioX:(p,v)=>verticalInitialView(createInitialState(p),p,v).offsetRatioX,offsetRatioY:(p,v)=>verticalInitialView(createInitialState(p),p,v).offsetRatioY},
-  getParamFields:p=>paramSchema.filter(f=>f.key!=='startAngleDeg'||p.trackMode==='outer-dome'),
+  getParamFields:p=>paramSchema.filter(f=>f.key!=='startAngleDeg'||p.trackMode==='outer-dome')
+    .map(f=>f.key==='vLaunch'&&p.trackMode==='inner-loop'&&p.radius>0&&
+      Math.abs(p.vLaunch**2/(CLASSROOM_GRAVITY*p.radius)-5)<1e-12
+      ?{...f,label:'初始速率 v₀=√(5gR)'}:f),
   paramSchema,
   presets: verticalCircularPresets,
   engine: {
@@ -357,7 +362,7 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
       onDrag:(wp):Record<string,ParamValue>=>{
         if(!valid(wp))return {};
         const requested=Math.hypot(wp.x,wp.y);
-        return Number.isFinite(requested)?{radius:snap(requested,.8,2.5,.2)}:{};
+        return Number.isFinite(requested)?{radius:snap(requested,TRACK_RADIUS_INPUT.min,TRACK_RADIUS_INPUT.max,TRACK_RADIUS_INPUT.step)}:{};
       }
     }];
     if(params.trackMode==='outer-dome'){

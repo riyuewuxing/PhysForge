@@ -26,6 +26,37 @@ describe('M06 direct track geometry controls',()=>{
     }
   });
 
+  it('does not display the authored finite perturbation as rest, or quantize the exact critical preset',()=>{
+    const v=mechVerticalCircularPlugin.paramSchema.find(f=>f.key==='vLaunch');
+    if(!v||v.kind!=='number')throw Error('missing speed range');
+    expect(v.step).toBe(.01);
+    expect((v.defaultValue-v.min)/v.step).toBe(1);
+    const R=1.6,vcrit=Math.sqrt(5*CLASSROOM_GRAVITY*R);
+    const p={...base,trackMode:'inner-loop' as const,radius:R,startAngleDeg:0,vLaunch:vcrit};
+    const field=(v0:number)=>mechVerticalCircularPlugin.getParamFields!({...p,vLaunch:v0}).find(f=>f.key==='vLaunch')!;
+    expect(field(vcrit).label).toContain('√(5gR)');
+    expect(field(Math.round(vcrit*100)/100).label).not.toContain('√(5gR)');
+    expect(createInitialState(p).vx).toBe(vcrit);
+    expect(createInitialState(p).normalForceN).toBeCloseTo(6*p.mass*CLASSROOM_GRAVITY,11);
+  });
+
+  it('represents each radius tick, including the endpoint, identically in the native slider and geometry',()=>{
+    const schema=mechVerticalCircularPlugin.paramSchema.find(f=>f.key==='radius');
+    if(!schema||schema.kind!=='number')throw Error('missing radius input');
+    expect([schema.min,schema.max,schema.step]).toEqual([.8,2.5,.1]);
+    for(const trackMode of ['outer-dome','inner-loop','light-rod'] as const){
+      for(let i=8;i<=25;i++){
+        const radius=i/10,p={...base,trackMode,radius},s=createInitialState(p);
+        const h=mechVerticalCircularPlugin.getControlHandles!(s,p).find(x=>x.id==='radius-handle');
+        if(!h)throw Error('missing track handle');
+        expect(h.position).toEqual({x:radius,y:0});
+        expect(h.onDrag({x:radius+.012,y:0})).toEqual({radius});
+        expect((radius-schema.min)/schema.step).toBeCloseTo(i-8,10);
+        expect(Math.hypot(s.x,s.y)).toBeCloseTo(radius,10);
+      }
+    }
+  });
+
   it('maps the physical outer-dome mass point to its bounded initial angle and preserves the radial-force law',()=>{
     const p={...base,trackMode:'outer-dome' as const},s=createInitialState(p);
     const handle=mechVerticalCircularPlugin.getControlHandles!(s,p).find(h=>h.id==='start-angle');
