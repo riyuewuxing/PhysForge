@@ -322,6 +322,7 @@ type TransformerDirectScalarGroup = {
   readonly keys: readonly string[];
   readonly position: { readonly x: number; readonly y: number };
   readonly requiredLayer: 'topology';
+  readonly ownerLane?: { readonly x: number; readonly y: number; readonly top: number; readonly bottom: number };
 };
 
 /** Exact authored apparatus anchors for the V3 host's optional direct scalar chips.
@@ -375,23 +376,20 @@ export function transformerDirectScalarGroups(
     group('e08-secondary3-switch', '副路 3 开关', ['branch3Closed'], secondary3SwitchTip),
     group('e08-secondary3-load', '副路 3 负载', ['loadR3'], secondary3Load)
   ];
-  // Narrow circuit owners are packed in local circuit rows. The authored object
-  // anchors above remain the source of each row; normal/4K view and grid modes are unchanged.
+  // Keep each source anchor on its painted circuit primitive. In compact views
+  // only the chip/editor placement moves into free space outside the diagram.
   if(!portrait||!viewport||viewport.width>500||viewport.height<270||
     !Number.isFinite(viewport.scale)||!Number.isFinite(viewport.offsetX)||!Number.isFinite(viewport.offsetY)||
     !(viewport.scale!>0))return authored;
   const {width,height}=viewport,ppm=.24*Math.min(width,height)*viewport.scale!,
-    x0=.45*width+viewport.offsetX!,y0=.50*height+viewport.offsetY!;
-  const minY=26,maxY=height-26,gap=47;
-  const rowY=[0,2,4,6].map(i=>y0-ppm*(authored[i]!.position.y+authored[i+1]!.position.y)/2);
-  let y=Math.max(minY,Math.min(maxY-3*gap,rowY[0]!));
-  const fitted:number[]=[];
-  for(let i=0;i<4;i++){
-    y=Math.max(i===0?minY:y+gap,Math.min(maxY-(3-i)*gap,rowY[i]!));
-    fitted.push(y);
-  }
+    y0=.50*height+viewport.offsetY!;
+  const diagramTop=y0-portraitBounds.maxY*ppm,diagramBottom=y0-portraitBounds.minY*ppm;
+  const upper=Math.min(height-8,diagramTop-10),lower=Math.max(32,diagramBottom+10);
+  const lane=upper-32>=146?{top:upper-146,bottom:upper}:
+    height-82-lower>=146?{top:lower,bottom:lower+146}:null;
+  if(!lane)return authored.map(g=>({...g,ownerLane:{x:-1,y:-1,top:0,bottom:0}}));
   const columns=[12,Math.max(141,Math.round(width*.48)-12)];
-  return authored.map((g,i)=>({...g,position:{x:(columns[i%2]!-x0)/ppm,y:(y0-fitted[Math.floor(i/2)]!)/ppm}}));
+  return authored.map((g,i)=>({...g,ownerLane:{...lane,x:columns[i%2]!,y:lane.top+16+36*Math.floor(i/2)}}));
 }
 
 function transformerCoilMidpoint(

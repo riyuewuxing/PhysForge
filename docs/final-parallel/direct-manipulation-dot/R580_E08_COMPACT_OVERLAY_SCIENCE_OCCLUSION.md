@@ -1,0 +1,3 @@
+# R580 — E08 compact owner overlay must not cover the science diagram
+
+R577 passed all eight primary-owner layout checklist cases, but inspection of the byte-matched real Web/file originals found that compact owner buttons still sat on the actual circuit text (similarly in the R572 open-load originals). Do not mark E08 whole. R580 preserves every authored physical owner anchor, placing only compact chips and their read-only editor in previously blank space outside the projected diagram. When the camera leaves no clear 146-CSS-pixel lane, the model chips intentionally cede the view: the standard inspector remains available. No grid, noncompact, physics, viewport subsystem or concurrent Chat UI layout changes. Selected evidence reruns are required before signing.

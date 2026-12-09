@@ -58,6 +58,23 @@ describe('E08 direct scalar apparatus anchors', () => {
     });
   }
 
+  it('uses only a blank compact lane while preserving every true world anchor', () => {
+    const p=params({mode:'multi-tap-transformer'});
+    const width=342,height=756,scale=.2538174139051332,offsetX=19.1,offsetY=64.54166666666666;
+    const groups=transformerDirectScalarGroups(p,{width,height,scale,offsetX,offsetY});
+    const anchors=transformerDirectScalarGroups(p,{width,height});
+    const diagramTop=height/2+offsetY-11.2*.24*Math.min(width,height)*scale;
+    expect(groups.map(g=>g.position)).toEqual(anchors.map(g=>g.position));
+    expect(groups.map(g=>g.ownerLane?.y)).toEqual([0,0,36,36,72,72,108,108].map(d=>groups[0]!.ownerLane!.y+d));
+    for(const g of groups){
+      const lane=g.ownerLane!;
+      expect(lane.y+15).toBeLessThanOrEqual(lane.bottom);
+      expect(lane.bottom).toBeLessThanOrEqual(diagramTop-10);
+    }
+    const squeezed=transformerDirectScalarGroups(p,{width,height:300,scale:1.7,offsetX:0,offsetY:33});
+    expect(squeezed.every(g=>g.ownerLane?.x===-1)).toBe(true);
+  });
+
   it('moves the branch-3 switch target to the exact open/closed blade tip', () => {
     const open = params({ mode: 'multi-tap-transformer', branch3Closed: false });
     const closed = { ...open, branch3Closed: true };

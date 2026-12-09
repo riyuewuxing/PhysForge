@@ -22,7 +22,8 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
       continue;
     }
     const { viewport } = surface;
-    const { x, y } = worldToScreen(group.position.x, group.position.y, viewport);
+    const compactLane = (group as typeof group & {ownerLane?:{x:number;y:number;top:number;bottom:number}}).ownerLane;
+    const { x, y } = compactLane ?? worldToScreen(group.position.x, group.position.y, viewport);
     if (!(x >= 5 && x <= viewport.width - 5 && y >= 5 && y <= viewport.height - 5)) {
       child.hidden = true;
       continue;
@@ -48,8 +49,9 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
     child.style.setProperty('--pf-direct-local-editor-width', editorWidth + 'px');
     child.style.setProperty('--pf-direct-local-editor-left', (Math.max(5, Math.min(right - editorWidth - 5, left)) - left) + 'px');
     child.style.top = place.t + 'px';
-    child.style.setProperty('--pf-direct-local-rise', y > viewport.height / 2 ? 'auto' : '100%');
-    child.style.setProperty('--pf-direct-local-fall', y > viewport.height / 2 ? '100%' : 'auto');
+    child.style.setProperty('--pf-direct-local-rise', compactLane ? (compactLane.top - place.t) + 'px' : y > viewport.height / 2 ? 'auto' : '100%');
+    child.style.setProperty('--pf-direct-local-fall', !compactLane && y > viewport.height / 2 ? '100%' : 'auto');
+    child.style.setProperty('--pf-direct-local-editor-height', compactLane ? Math.min(185, compactLane.bottom - compactLane.top) + 'px' : '185px');
     child.hidden = false;
   }
 }
@@ -83,7 +85,7 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
           setExpanded(expanded===group.id?null:group.id);
         }}>{group.label}</button>
       {expanded===group.id&&<div id={prefix+group.id} style={{position:'absolute',left:'var(--pf-direct-local-editor-left)',top:'var(--pf-direct-local-rise)',bottom:'var(--pf-direct-local-fall)',
-        width:'var(--pf-direct-local-editor-width)',maxHeight:185,overflow:'auto',pointerEvents:'auto',
+        width:'var(--pf-direct-local-editor-width)',maxHeight:'var(--pf-direct-local-editor-height, 185px)',overflow:'auto',pointerEvents:'auto',
         border:'1px solid var(--pf-border)',borderRadius:8,padding:8,background:'var(--pf-surface-elevated)',color:'var(--pf-text)',fontSize:12}}
         onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();setExpanded(null);trigger.current?.focus();}e.stopPropagation();}}>
         {fields.filter(f=>group.keys.includes(f.key)).map(field=><form key={field.key+'='+params[field.key]} style={{display:'grid',gridTemplateColumns:'minmax(0,1fr) auto',gap:4,marginBottom:4}}
