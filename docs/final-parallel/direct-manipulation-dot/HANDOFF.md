@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R639 T02 open-inspector reachability witness
+
+- Actual T02 native compact Web inspector-open click surface: 7/7 scalar owners and 5/5 applicable canvas handle surfaces; no new gesture/parameter/whole signoff. [Verified build and raw report](./R639_T02_COMPACT_INSPECTOR_OWNER_SURFACES.md); shared geometry still open and other UI line unchanged.
+
 ## R635 exact Bohr-only compact file product fix
 
 - The verified narrow disconnected Bohr chip shelf is integrated, with two actual classroom cases exposing unblocked controls and diagram text; unchanged counts 31/42 and 225/256. [Actual verified origins/hashes](./R635_N02_BOHR_COMPACT_DISCONNECTED_OWNER.md). No broader N02 or formal V4 signoff.
