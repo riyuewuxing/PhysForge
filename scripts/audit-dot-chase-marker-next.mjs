@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';import {pathToFileURL} from 'node:url';import {launchBrowser,startDistServer,selectPreset} from './visual-audit.mjs';
-const host=process.argv[2];assert.ok(['web','offline'].includes(host));const offline=host==='offline',id=offline?'sf-canvas':'simulation-canvas',out='artifacts/chase-marker/'+host;fs.mkdirSync(out,{recursive:true});
+const host=process.argv[2];assert.ok(['web','offline'].includes(host));const offline=host==='offline',id=offline?'sf-canvas':'simulation-canvas',out='artifacts/chase-marker/'+(process.env.PF_WIDTH||'390')+'-'+host;fs.mkdirSync(out,{recursive:true});
 const W=Number(process.env.PF_WIDTH||390),H=Number(process.env.PF_HEIGHT||640);const report={source:process.env.GITHUB_SHA,host,viewport:W+'x'+H,scope:'classroom constant-speed/constant-acceleration catch-up, true rendered before and after first meet',images:[],errors:[]};
 const site=offline?null:await startDistServer(),browser=await launchBrowser(),ctx=await browser.newContext({viewport:{width:1440,height:900},locale:'zh-CN',offline,serviceWorkers:'block'}),p=await ctx.newPage();p.setDefaultTimeout(12000);
 p.on('pageerror',e=>report.errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url())&&(!site||!r.url().startsWith(site.origin+'/')))report.errors.push(r.url())});
