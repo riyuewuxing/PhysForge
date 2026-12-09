@@ -144,16 +144,29 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
   },
   // Only independent scalar inputs are editable here; computed measurement
   // outputs remain read-only in the visual scene.
-  getDirectScalarGroups: params => {
+  getDirectScalarGroups: (params,viewport) => {
+    // Only the compact, paused classroom voltmeter-across-source sketch has a measured
+    // empty shelf here. Keep model anchor/key identities unchanged. A changed camera must
+    // fit the real projected bounds again; unknown framing retains the host controls.
+    const lane=(i:0|1|2)=>{
+      if(!viewport||params.mode!=='emf-inner-outer'||params.emfWiring!=='voltmeter-across-source')return {};
+      const {width:w,height:h}=viewport,m=createWorldMapper(viewport);
+      const right=m.toScreen(1.73,.81).x,top=m.toScreen(0,1.3).y,summary=m.toScreen(0,.14).y;
+      if(w>=330&&w<=350&&h>=530&&h<=570&&top>=159&&top<=179&&summary>=239&&summary<=260)
+        return {ownerLane:{x:[7,w*.36,w-123][i]!,y:25,top:48,bottom:135,editorWidth:136}};
+      if(w>=360&&w<=380&&h>=215&&h<=230&&right>=237&&right<=246&&summary>=94&&summary<=100)
+        return {ownerLane:{x:w-122,y:[119,152,185][i]!,top:5,bottom:82,editorWidth:114}};
+      return {};
+    };
     if(params.mode==='emf-inner-outer')return [
       {id:'emf-source-parameters',label:'电源 E / r',keys:['emfVolts','rInternalOhm'],
-        position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
+        position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main',...lane(0)},
       {id:'emf-ammeter-resistance',label:'电流表 R_A',keys:['rAmmeterOhm'],
-        position:ELECTRICAL_DIRECT_ANCHORS.emfAmmeter,requiredLayer:'main'},
+        position:ELECTRICAL_DIRECT_ANCHORS.emfAmmeter,requiredLayer:'main',...lane(1)},
       {id:'emf-voltmeter-resistance',label:'电压表 R_V',keys:['rVoltmeterOhm'],
         position:params.emfWiring==='voltmeter-across-source'
           ?ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterAcrossSource
-          :ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterSeries,requiredLayer:'main'}
+          :ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterSeries,requiredLayer:'main',...lane(2)}
     ];
     if(params.mode==='half-bias-rg')return [
       {id:'half-bias-source',label:'电源 E',keys:['halfBiasSupplyV'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
@@ -228,7 +241,21 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
     const strokeScale=Math.max(1,mark*0.85);
     const colors:Record<Role,string>=paper?{ink:'#172033',muted:'#475569',reference:'#64748b',fit:'#0369a1',measured:'#166534',selected:'#b45309'}:{ink:'#e2e8f0',muted:'#94a3b8',reference:'#94a3b8',fit:'#38bdf8',measured:'#4ade80',selected:'#fbbf24'};
     const label=(x:number,y:number,value:string,align:CanvasTextAlign='center',size=Math.round(11*mark),color=colors.ink)=>{
-      const p=screen(x,y);ctx.save();ctx.fillStyle=color;ctx.font='500 '+size+'px ui-sans-serif,system-ui';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(value,p.x,p.y);ctx.restore();
+      const p=screen(x,y);ctx.save();ctx.fillStyle=color;ctx.font='500 '+size+'px ui-sans-serif,system-ui';ctx.textAlign=align;ctx.textBaseline='middle';
+      if(params.mode==='emf-inner-outer'&&params.emfWiring==='voltmeter-across-source'&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=230){
+        const gap=4,ppm=m.len(1);
+        if(/^E=.+ V$/.test(value)){
+          const measured=ctx.measureText(value),meterLeft=m.toX(ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterAcrossSource.x)-.15*ppm;
+          const leftOfSource=m.toX(ELECTRICAL_DIRECT_ANCHORS.source.x)-.08*1.7*ppm-gap;
+          // The source and the parallel voltmeter are only ~40 screen pixels apart in
+          // the shallow file. Put the full variable-width source value outside its plate.
+          if(p.x+measured.width+gap>meterLeft&&leftOfSource-measured.width>=5){p.x=leftOfSource;ctx.textAlign='right';}
+        }else if(value.startsWith('R_A=')||value.startsWith('r=')){
+          const edge=m.toY(RHEOSTAT_DIVIDER_TOP)-ppm*(value.startsWith('R_A=')?.15:.08);
+          p.y=Math.min(p.y,edge-gap-ctx.measureText(value).actualBoundingBoxDescent);
+        }
+      }
+      ctx.fillText(value,p.x,p.y);ctx.restore();
     };
     const trace=(points:readonly {x:number;y:number}[],closed=false)=>{
       if(points.length<2)return;

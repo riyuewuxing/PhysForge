@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolvePluginParams } from '@physforge/sim-sdk';
+import { resolvePluginParams, resolveInitialCameraTransform, type Viewport } from '@physforge/sim-sdk';
 import { electricalItems, type ElectricalPlotInk } from './geometry.js';
 import { expElectricalErrorLabPlugin } from './plugin.js';
 import { createInitialState, type ElectricalErrorParams } from './engine.js';
@@ -46,5 +46,28 @@ describe('X02 chart-only native pixel geometry',()=>{
     expect(electricalItems(st,bulb,342,metrics(44,10))).toEqual(electricalItems(st,bulb,342));
     expect(electricalItems(state,q,342,metrics(0,10))).toEqual(electricalItems(state,q,342));
     expect(electricalItems(state,q,undefined)).toEqual(electricalItems(state,q));
+  });
+});
+
+describe('compact classroom voltmeter source ownership',()=>{
+  const get=(p:ElectricalErrorParams,v?:Viewport)=>expElectricalErrorLabPlugin.getDirectScalarGroups!(p,v);
+  const view=(w:number,h:number):Viewport=>({width:w,height:h,dpr:1,...resolveInitialCameraTransform(expElectricalErrorLabPlugin,q,w,h)});
+  const lane=(g:ReturnType<typeof get>[number])=>(g as typeof g & {ownerLane?:{x:number;y:number;top:number;bottom:number;editorWidth:number}}).ownerLane;
+  it('keeps all three live keys and circuit anchors on the measured short Web and file frames',()=>{
+    const original=get(q);
+    for(const [w,h,expectedWidth] of [[342,552,136],[370,220,114]] as const){
+      const scoped=get(q,view(w,h));expect(scoped.map(s=>s.position)).toEqual(original.map(s=>s.position));
+      expect(scoped.map(s=>s.keys)).toEqual(original.map(s=>s.keys));
+      expect(scoped.map(s=>lane(s)?.editorWidth)).toEqual([expectedWidth,expectedWidth,expectedWidth]);
+      if(w===370){const box=lane(scoped[0]!)!;for(const g of scoped)expect(lane(g)!.y-15).toBeGreaterThan(box.bottom+2);}
+    }
+  });
+  it('refuses an ordinary screen, an uncertified pan, or different wiring',()=>{
+    const file=view(370,220),web=view(342,552);
+    for(const v of [view(848,600),{...file,offsetX:file.offsetX+70},{...web,offsetY:web.offsetY-60}]){
+      expect(get(q,v).every(s=>lane(s)===undefined)).toBe(true);
+    }
+    const other={...q,emfWiring:'ammeter-in-series' as ElectricalErrorParams['emfWiring']};
+    expect(get(other,file).every(s=>lane(s)===undefined)).toBe(true);
   });
 });
