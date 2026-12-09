@@ -93,13 +93,19 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
       return f;
     });
   },
-  getDirectScalarGroups:p=>{
+  getDirectScalarGroups:(p,v)=>{
     const state=createInitialState(p),scene=rollingScene(state,p),b=scene.selected;
     // Keep the small on-object trigger above the race name row. A short
     // rim offset hid the selected body's name in both web and file exports.
     // The upper row is capped to the same physical diagram's safe extent.
-    const position=p.scenario==='incline-race'?{x:b.center.x,y:Math.min(2.28,b.center.y+b.radius+.52)}
+    let position=p.scenario==='incline-race'?{x:b.center.x,y:Math.min(2.28,b.center.y+b.radius+.52)}
       :{x:b.center.x+b.radius+.20,y:b.center.y};
+    // Compact static owner moves into the upper-right canvas corner; the
+    // circuit/energy diagram retains its authored world-space geometry.
+    if(p.scenario!=='incline-race'&&v&&v.width<=500){
+      const ppm=.24*Math.min(v.width,v.height)*v.scale;
+      if(Number.isFinite(ppm)&&ppm>0)position={x:(v.width-90-.45*v.width-v.offsetX)/ppm,y:(.5*v.height+v.offsetY-18)/ppm};
+    }
     return p.scenario==='incline-race'
       ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main'}]
       :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main'}];
