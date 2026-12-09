@@ -446,7 +446,9 @@ async function auditRow(browser, site, spec, host, html) {
     const play = page.getByRole('button', { name: '运行', exact: true });
     await play.waitFor({ state: 'visible' });
     assert.equal(await play.isDisabled(), false, host + '/' + spec.preset + ' real single-step path is enabled');
-    assert.ok((await play.innerText()).includes('运行'), host + '/' + spec.preset + ' playback remains paused before bounded one-step checks');
+    const playLabel=(await play.getAttribute('aria-label'))??(await play.getAttribute('title'))??(await play.innerText());
+    assert.ok(playLabel.trim()==='运行'||playLabel.trim().startsWith('运行 '),host+'/'+spec.preset+' native accessible Play action confirms paused mode');
+    assert.equal((await readFrame(page, host)).rendered.t,0,host+' actual restored frame paused at t=0');
     const step1 = await auditOneStep(page, host, spec, restored, await readInputs(page, host), row, 1);
     const step2 = await auditOneStep(page, host, spec, step1, await readInputs(page, host), row, 2);
     assert.ok(step2.t <= 0.05, host + '/' + spec.preset + ' all actual dynamics are contained in the classroom window');
