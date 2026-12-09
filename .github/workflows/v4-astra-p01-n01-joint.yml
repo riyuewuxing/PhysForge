@@ -1,0 +1,139 @@
+name: P01 N01 joined UI and model source for four visible classroom fixtures
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p01-20261209']
+    paths:
+      - '.github/workflows/v4-astra-p01-n01-joint.yml'
+      - 'scripts/audit-v4-astra-p01-n01-joint-visible.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  n01-three-visible-short:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      P01_VERIFIED_BUILD_SHA: 78617c025a095867e43d5e3ec05f995f8f43015d
+      DOT_N01_PRODUCT_COMMIT: 78617c025a095867e43d5e3ec05f995f8f43015d
+      DOT_N01_PRODUCT_BLOB: 23f99c443d3832838340a7b35ea38e2ccd8de566
+      DOT_N01_OUTPUT_DIR: artifacts/p01-n01-joint-visible
+      DOT_N01_FILE_PREFLIGHT_PATH: artifacts/p01-n01-joint-visible/file-preflight.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 78617c025a095867e43d5e3ec05f995f8f43015d
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Assert exact product, isolated branch, and strict S03 exclusion
+        run: |
+          test "$(git rev-parse HEAD)" = "$P01_VERIFIED_BUILD_SHA"
+          test "$GITHUB_REF" = "refs/heads/cloud/v4-final-astra-p01-20261209"
+          test "$(git rev-parse HEAD:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          git cat-file -e "${DOT_N01_PRODUCT_COMMIT}^{commit}"
+          test "$(git rev-parse ${DOT_N01_PRODUCT_COMMIT}:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge "$DOT_N01_OUTPUT_DIR"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - name: Add only two out-of-tree validation scripts from this workflow revision
+        run: |
+          git -c credential.helper= fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git show "$GITHUB_SHA:scripts/audit-v4-astra-p01-n01-joint-visible.mjs" > "scripts/audit-v4-astra-p01-n01-joint-visible.mjs"
+          git show "$GITHUB_SHA:scripts/probe-native-file-url.mjs" > scripts/probe-native-file-url.mjs
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = "a8d7c998dd660ea7ec80eb4078d01db77f74b510"
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and approved reference font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Confirm native file URL capability without policy changes
+        run: |
+          node --check scripts/probe-native-file-url.mjs
+          node scripts/probe-native-file-url.mjs
+      - name: Typecheck and build the exact pinned hosts
+        run: |
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 4d8594b2e2ceea0d3203defe145bb18cd5fbd3fa
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/export.mjs)" = 0e8099e5bec793ccf75c72a2d57f983a6eec17bc
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+      - name: Test all four permitted visible classroom stocks at compact short size
+        run: |
+          node --check scripts/audit-v4-astra-p01-n01-joint-visible.mjs
+          timeout 900 node scripts/audit-v4-astra-p01-n01-joint-visible.mjs
+      - name: Fail closed if archive would omit bound original bytes, exact HTML, or a host row
+        run: |
+          test "$(cat "$DOT_N01_FILE_PREFLIGHT_PATH" | jq -r .status)" = NATIVE_FILE_URL_ALLOWED
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import assert from 'node:assert/strict';
+          import {createHash} from 'node:crypto';
+          const dir=process.env.DOT_N01_OUTPUT_DIR, read=n=>fs.readFileSync(path.join(dir,n));
+          const r=JSON.parse(read('report.json')); assert.equal(r.source,process.env.P01_VERIFIED_BUILD_SHA); assert.equal(r.validationSource,process.env.GITHUB_SHA); assert.equal(r.rows.length,8); assert.equal(r.exports.length,4);
+          const keys=new Set(r.rows.map(x=>x.preset+'/'+x.host));
+          assert.equal(keys.size,8);
+          const all = [...r.exports,...r.rows.flatMap(x=>{assert.ok(x.screenshots.length>=3); assert.ok(x.fixedClassroomPhysics); assert.match(x.status,/^PASS_/); return x.screenshots;})];
+          for(const x of all){assert.equal(path.basename(x.file),x.file); const b=read(x.file); assert.equal(b.length,x.bytes); assert.equal(createHash('sha256').update(b).digest('hex'),x.sha256); }
+          console.log(JSON.stringify({source:r.source,nativeScreenshots:all.length-r.exports.length,boundHtml:r.exports.length,rows:keys.size,allDigestMatches:true}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-n01-joint-four-visible-originals
+          path: |
+            artifacts/premerge/fixture-only-registry.diff
+            artifacts/premerge/dist.SHA256SUMS
+            artifacts/p01-n01-joint-visible/
+          if-no-files-found: error
+          retention-days: 14
