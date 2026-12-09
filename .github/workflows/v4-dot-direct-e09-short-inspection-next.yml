@@ -100,3 +100,5 @@ jobs:
 # Compact-only lane and open/cancel negative control.
 
 # Inspect whole editor region, not its child forms.
+
+# Inspect all editor fields and apply centers after scrolling.
