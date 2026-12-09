@@ -1,4 +1,4 @@
-name: PhysForge B1 classroom POE mask direct handle guard
+name: PhysForge B1 classroom POE mask direct handle guard retry
 on:
   push:
     branches: ['cloud/v4-dot-b1-mask-dual-terra']
