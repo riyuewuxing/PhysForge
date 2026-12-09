@@ -60,9 +60,17 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e simulations/stse-em-launch-regen-brake
+          # actions/checkout non-cone may retain an empty leading line; Git reads
+          # effective patterns, not cosmetic file whitespace. Explicitly reapply the
+          # exact same exclusion before any dependency install or product command.
+          mkdir -p artifacts/p02-t02-native
+          printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
+          git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git sparse-checkout list > artifacts/p02-t02-native/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-t02-native/sparse-list.txt
           test "$(git config --bool --get core.sparseCheckout)" = true
-          test "$(git config --bool --default=false --get core.sparseCheckoutCone)" = false
-          test "$(cat .git/info/sparse-checkout)" = "$(printf '/*\n!/simulations/stse-em-launch-regen-brake/\n')"
+          test "$(git config --bool --get core.sparseCheckoutCone)" = false
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
