@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "repo": "riyuewuxing/PhysForge",
+  "branch": "cloud/v4-direct-astra-final-c",
+  "parent": "c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf",
+  "lastObservedTarget": "b967c00748ff5d50ee9fe7f7327e4a253940eadf",
+  "scope": "isolated C; 13 directories, no global UI/SDK/formal ledger/other work",
+  "items": [
+    {
+      "model": "mech-block-conveyor",
+      "officialStock": 4,
+      "officialScopedPair": 4,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48050148103",
+        "48013466210",
+        "48022645930"
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "officialStock": 6,
+      "officialScopedPair": 6,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48050369563",
+        "48051675116",
+        "48183700825",
+        "48184957042",
+        "48186402242",
+        "48016223612",
+        "48048607896"
+      ]
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "officialStock": 3,
+      "officialScopedPair": 3,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48175640090",
+        "48018838265",
+        "48019482518",
+        "48020091359",
+        "48168021457"
+      ]
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "officialStock": 6,
+      "officialScopedPair": 6,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48013466210",
+        "48022645930",
+        "48168021694",
+        "48191968604",
+        "48192690654",
+        "48190180584",
+        "48143591183",
+        "48144473505"
+      ]
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "officialStock": 4,
+      "officialScopedPair": 4,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48013466210",
+        "48022645930",
+        "48165587363",
+        "48189771075",
+        "48190356251"
+      ]
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "officialStock": 4,
+      "officialScopedPair": 2,
+      "officialExclusions": 2,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": []
+    },
+    {
+      "model": "mech-conical-turntable",
+      "officialStock": 6,
+      "officialScopedPair": 6,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48193610238",
+        "48195863956",
+        "48022858306",
+        "48174822741",
+        "48173310313",
+        "48194797106",
+        "48192690654"
+      ]
+    },
+    {
+      "model": "mech-spring-separation",
+      "officialStock": 6,
+      "officialScopedPair": 6,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48171564836",
+        "48018541624",
+        "48193610238",
+        "48192690654"
+      ]
+    },
+    {
+      "model": "mech-collision-recoil",
+      "officialStock": 9,
+      "officialScopedPair": 6,
+      "officialExclusions": 3,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48019719015",
+        "48198947365",
+        "48200439712"
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "officialStock": 8,
+      "officialScopedPair": 8,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48018838265",
+        "48019482518",
+        "48022186760",
+        "48145632592",
+        "48071683052",
+        "48038619862",
+        "48037274564",
+        "48066058924"
+      ]
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "officialStock": 3,
+      "officialScopedPair": 3,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48017662809",
+        "48023486878",
+        "48029053532",
+        "48029470897",
+        "48022186689",
+        "48031804633",
+        "48034433502",
+        "48034794064"
+      ]
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "officialStock": 3,
+      "officialScopedPair": 3,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48174276759",
+        "48179313082",
+        "48017138270",
+        "48181042267"
+      ]
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "officialStock": 4,
+      "officialScopedPair": 4,
+      "officialExclusions": 0,
+      "baselineWhole": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "historicRuns": [
+        "48018838265",
+        "48019482518",
+        "48153372402",
+        "48154305085",
+        "48165683329",
+        "48166181648",
+        "48168699937",
+        "48166790501",
+        "48168021471",
+        "48168860781",
+        "48169378513",
+        "48061736628"
+      ]
+    }
+  ],
+  "totals": {
+    "stock": 66,
+    "historicalPairs": 61,
+    "existingHolds": 5,
+    "historicalWholeCandidates": 13,
+    "newOfficialRows": 0
+  },
+  "product1": "5b9a7ce004c233e3addc9ec966b8ca89d1794c7a",
+  "actualCandidateValidation": "43a444b15552fb2eea5f934d84d61b2808acd9dc",
+  "x01Run": 48305940250,
+  "x01Artifact": 16284539592,
+  "x01ArtifactSHA256": "15da80e44a2735a181702a5d4b76501845aa71d9204229cd5e51726448d44dc9",
+  "X01": {
+    "html": {
+      "bytes": 2188101,
+      "sha256": "9b6eb8e5dd7541ba8a40952bbb255cef52a96e96eee8fd124ef33020a3d4547f"
+    },
+    "shots": [
+      [
+        "web",
+        390,
+        [
+          {
+            "file": "web-390-initial.png",
+            "bytes": 117031,
+            "sha256": "ac5bfdbdb86486c286d1c491575e860cbd4361118c9dfd0e3e106f982be5abd0"
+          },
+          {
+            "file": "web-390-stage.png",
+            "bytes": 124424,
+            "sha256": "6b9f1b7d3099592d62ac3bf290b6bd12235b1c1372c90be2eeb6ed64965c0317"
+          }
+        ],
+        []
+      ],
+      [
+        "file",
+        390,
+        [
+          {
+            "file": "file-390-initial.png",
+            "bytes": 67152,
+            "sha256": "8140530cb0c54efb4e791b0dde63c1f41ab14154dc2d5ad35ea3d3e8c7fd3182"
+          },
+          {
+            "file": "file-390-handle-drag.png",
+            "bytes": 67175,
+            "sha256": "0fe29b117af670539ecff33193e8df2a89e4ab87b30b94e04708c61c76d1c041"
+          }
+        ],
+        null
+      ],
+      [
+        "web",
+        1024,
+        [
+          {
+            "file": "web-1024-initial.png",
+            "bytes": 294163,
+            "sha256": "52db8ecf394b25c0959326622855bd299bda56d9e9e7a7e29aa6b5487859e572"
+          },
+          {
+            "file": "web-1024-stage.png",
+            "bytes": 237216,
+            "sha256": "bd9f13b867e9a7ecf3c72f0325e512748e91fdc767fe3273ffe3b88410fbea5c"
+          }
+        ],
+        []
+      ],
+      [
+        "file",
+        1024,
+        [
+          {
+            "file": "file-1024-initial.png",
+            "bytes": 141752,
+            "sha256": "10b383e38c900ddf1871034518c397b24f447e85b06f72bda323790eef77e161"
+          }
+        ],
+        null
+      ]
+    ],
+    "marks": [
+      [
+        {
+          "x": 179.89445382949867,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            180,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 183.33374574698422,
+          "y": 344.4918032786885,
+          "min": 34.07345007480164,
+          "xy": [
+            183,
+            344
+          ],
+          "rgb": [
+            35,
+            43,
+            61
+          ],
+          "unique": true
+        },
+        {
+          "x": 188.15541649813224,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            188,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 194.35946608294273,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            194,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 201.9458945014157,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            201,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 210.9147017535511,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            210,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 221.26588783934903,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            221,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        }
+      ],
+      [
+        {
+          "x": 179.89445382949867,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            180,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 183.33374574698422,
+          "y": 344.4918032786885,
+          "min": 34.07345007480164,
+          "xy": [
+            183,
+            344
+          ],
+          "rgb": [
+            35,
+            43,
+            61
+          ],
+          "unique": true
+        },
+        {
+          "x": 188.15541649813224,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            188,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 194.35946608294273,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            194,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 201.9458945014157,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            201,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 210.9147017535511,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            210,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        },
+        {
+          "x": 221.26588783934903,
+          "y": 344.4918032786885,
+          "min": 0,
+          "xy": [
+            221,
+            344
+          ],
+          "rgb": [
+            15,
+            23,
+            42
+          ],
+          "unique": true
+        }
+      ]
+    ],
+    "semantic": {
+      "tapeReadings": 7,
+      "forceMeasurements": 6,
+      "plottedMeasurements": 6,
+      "theoryF": 0.06,
+      "olsExtrapolatedF": 0.04725729928036964
+    },
+    "independent": {
+      "paperSecondDifferences": [
+        0.7545454545454539,
+        0.754545454545457,
+        0.7545454545454512,
+        0.7545454545454529,
+        0.7545454545454698
+      ],
+      "distinctFinalMarks": [
+        7,
+        7
+      ]
+    },
+    "offset": 5.5
+  },
+  "B4": [
+    {
+      "preset": "elastic-equal-mass",
+      "bytes": 2499728,
+      "sha256": "76f6ffad54a0775b0fa4fcb8095eec6ca9387f76162b1efe36d8789ffbf2468c"
+    },
+    {
+      "preset": "inelastic-collision",
+      "bytes": 2499729,
+      "sha256": "1909941aa959f6143cabdd12459a59a0f701090302b5ef15f537c25dfc249257"
+    }
+  ],
+  "notes": [
+    "Pair counts are historical frozen intersection, not gains or clearance of new visual HOLDs.",
+    "This run actually proved the 7 before + 7 after dark pixels in the composed disconnected image and two actual B4 file sizes. Older C02 1280 normal-modes A/B run 48305067639 is different evidence. Scope/bundle/hardware/combined Chat UI remain distinct.",
+    "All baseline and later run status is recorded separately. Never use cached acceptance to promote design-excluded rows. No launcher, weapon, oblique/firing, real-trajectory or other C02 modality tested and the isolated protected component was not checked out."
+  ]
+}
