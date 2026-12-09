@@ -220,13 +220,16 @@ async function readStaticState(page, host) {
       selected, readoutText, readoutsSha256: sha(Buffer.from(readoutText)), canvasPngSha256: sha(canvasPng)
     };
   }
+  data = await canvas.evaluate(el => JSON.parse(el.getAttribute('data-thermal-rendered') || 'null'));
+  assert.ok(data, 'offline scene data-thermal-rendered readback is absent');
+  const selected = Object.fromEntries(Object.keys(EXPECTED).filter(k => Object.hasOwn(data, k)).map(k => [k, data[k]]));
   const clock = page.getByTestId(ids.clock);
   const summaryTime = Number(await clock.getAttribute('data-sample-time'));
   const readoutText = (await readouts.innerText()).trim();
   const status = (await page.getByTestId(ids.status).innerText()).trim();
   const canvasPng = Buffer.from((await canvas.evaluate(el => el.toDataURL('image/png'))).split(',')[1], 'base64');
   return {
-    preset: await preset.inputValue(), model: MODEL,
+    preset: await preset.inputValue(), model: MODEL, selected,
     summaryTime, status, summaryClockText: (await clock.innerText()).trim(),
     readoutText, readoutsSha256: sha(Buffer.from(readoutText)), canvasPngSha256: sha(canvasPng)
   };
@@ -318,9 +321,15 @@ async function runHost(browser, origin, host) {
   });
   try {
     const target = host === 'web'
-      ? `${origin}/PhysForge/?model=${MODEL}&preset=${PRESET}`
+      ? `${origin}/PhysForge/?model=${MODEL}`
       : pathToFileURL(FILE_HTML).href;
     await page.goto(target, { waitUntil: host === 'web' ? 'domcontentloaded' : 'load' });
+    if (host === 'web') {
+      await page.waitForFunction(model => document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model, MODEL);
+      const presetSelector = page.getByTestId(ids.preset);
+      await presetSelector.waitFor({ state: 'visible' });
+      await presetSelector.selectOption(PRESET);
+    }
     await page.waitForFunction(({ canvasId, readoutId, host, presetId, preset }) => {
       const canvas = document.querySelector(`[data-testid="${canvasId}"]`);
       const readout = document.querySelector(`[data-testid="${readoutId}"]`);
@@ -340,7 +349,8 @@ async function runHost(browser, origin, host) {
     if (host === 'web') {
       row.initialStockValid = Object.entries(EXPECTED).every(([key, value]) => row.initial.selected[key] === value);
     } else {
-      row.initialStockValid = row.initial.preset === PRESET && row.initial.summaryTime === 0 && row.initial.status.includes('静态解析路径');
+      row.initialStockValid = Object.entries(EXPECTED).every(([key, value]) => row.initial.selected[key] === value) &&
+        row.initial.preset === PRESET && row.initial.summaryTime === 0 && row.initial.status.includes('静态解析路径');
     }
     row.stages.beforePanel = await capture(page, host, row, 'before-panel');
     row.panel = await tabToAnyPanelToggle(page, host);
@@ -373,6 +383,7 @@ async function runHost(browser, origin, host) {
       row.keyboard.firstFieldTestId = firstFieldTestId;
       if (firstFieldTestId) {
         row.keyboard.firstFieldValueBeforeEscape = await page.getByTestId(firstFieldTestId).inputValue();
+        row.keyboard.firstFieldValueMatchesStock = row.keyboard.firstFieldValueBeforeEscape === String(EXPECTED.compressionRatioV2OverV1);
         const firstFieldNav = await tabTo(page, firstFieldTestId, 30);
         row.keyboard.firstFieldTab = firstFieldNav;
         row.keyboard.actions.push({ action: 'Tab to first native field', steps: firstFieldNav.steps, found: firstFieldNav.found, trail: firstFieldNav.trail });
@@ -384,7 +395,12 @@ async function runHost(browser, origin, host) {
       row.keyboard.escapeDismissed = (await owner.getAttribute('aria-expanded')) === 'false';
       row.keyboard.focusAfterEscape = await activeFocus(page);
       row.keyboard.focusReturnedToOwner = row.keyboard.focusAfterEscape.testId === OWNER_ID;
-      if (firstFieldTestId) row.keyboard.firstFieldValueAfterEscape = await page.getByTestId(firstFieldTestId).inputValue();
+      if (firstFieldTestId) {
+        row.keyboard.firstFieldPresentAfterEscape = (await page.getByTestId(firstFieldTestId).count()) > 0;
+      row.keyboard.firstFieldValueAfterEscape = row.keyboard.firstFieldPresentAfterEscape
+          ? await page.getByTestId(firstFieldTestId).inputValue()
+          : null;
+      }
     }
     row.stages.afterEscape = await capture(page, host, row, 'after-escape');
     row.final = row.stages.afterEscape.state;
@@ -398,7 +414,7 @@ async function runHost(browser, origin, host) {
     row.keyboardOnly = true;
     row.outcome = row.initialStockValid && row.panel.visibleAfter && row.ownerPresent && row.keyboard.ownerFocused &&
       row.keyboard.openedBySpace && row.keyboard.firstFieldFocusedByTab && row.keyboard.escapeDismissed &&
-      row.keyboard.focusReturnedToOwner && row.stateUnchangedThroughKeyboard && row.panelStillOpenAfterEscape
+      row.keyboard.firstFieldValueMatchesStock && row.keyboard.focusReturnedToOwner && row.stateUnchangedThroughKeyboard && row.panelStillOpenAfterEscape
       ? 'PASS_SCOPED_KEYBOARD_STATIC_READBACK' : 'HOLD_SCOPED_KEYBOARD_OR_VISUAL_FINDING';
   } catch (error) {
     row.outcome = 'HOLD_CAPTURE_EXCEPTION';
@@ -439,9 +455,11 @@ async function main() {
       webOwnerCenterTopmost: web.stages.panelOpenOwnerClosed?.geometry.owner.topCenterHit ?? null,
       fileOwnerCenterTopmost: file.stages.panelOpenOwnerClosed?.geometry.owner.topCenterHit ?? null
     };
-    report.status = report.hosts.every(row => row.screenshots.some(image => image.kind === 'original-viewport'))
-      ? 'SCOPED_WEB_FILE_CAPTURE_COMPLETE_NO_ACCEPTANCE_COUNT'
-      : 'HOLD_CAPTURE_INCOMPLETE';
+    const allHostsCaptured = report.hosts.every(row => row.screenshots.some(image => image.kind === 'original-viewport'));
+    const anyHostException = report.hosts.some(row => row.outcome === 'HOLD_CAPTURE_EXCEPTION');
+    report.status = !allHostsCaptured ? 'HOLD_CAPTURE_INCOMPLETE_NO_ACCEPTANCE_COUNT'
+      : anyHostException ? 'HOLD_HOST_CAPTURE_EXCEPTION_NO_ACCEPTANCE_COUNT'
+      : 'SCOPED_WEB_FILE_EVIDENCE_CAPTURED_NO_ACCEPTANCE_COUNT';
     fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2) + '\n');
     fs.writeFileSync(path.join(OUT, 'report.sha256'), sha(Buffer.from(JSON.stringify(report, null, 2) + '\n')) + '  report.json\n');
     console.log('T02_CARNOT_COMPACT_KEYBOARD_REPORT ' + JSON.stringify({
