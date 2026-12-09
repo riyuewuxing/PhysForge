@@ -144,16 +144,29 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
   },
   // Only independent scalar inputs are editable here; computed measurement
   // outputs remain read-only in the visual scene.
-  getDirectScalarGroups: params => {
+  getDirectScalarGroups: (params,viewport) => {
+    // Only the compact, paused classroom voltmeter-across-source sketch has a measured
+    // empty shelf here. Keep model anchor/key identities unchanged. A changed camera must
+    // fit the real projected bounds again; unknown framing retains the host controls.
+    const lane=(i:0|1|2)=>{
+      if(!viewport||params.mode!=='emf-inner-outer'||params.emfWiring!=='voltmeter-across-source')return {};
+      const {width:w,height:h}=viewport,m=createWorldMapper(viewport);
+      const right=m.toScreen(1.73,.81).x,top=m.toScreen(0,1.3).y,summary=m.toScreen(0,.14).y;
+      if(w>=330&&w<=350&&h>=530&&h<=570&&top>=159&&top<=179&&summary>=239&&summary<=260)
+        return {ownerLane:{x:[7,w*.36,w-123][i]!,y:25,top:48,bottom:135,editorWidth:136}};
+      if(w>=360&&w<=380&&h>=215&&h<=230&&right>=237&&right<=246&&summary>=94&&summary<=100)
+        return {ownerLane:{x:w-122,y:[22,123,161][i]!,top:5,bottom:82,editorWidth:114}};
+      return {};
+    };
     if(params.mode==='emf-inner-outer')return [
       {id:'emf-source-parameters',label:'电源 E / r',keys:['emfVolts','rInternalOhm'],
-        position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
+        position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main',...lane(0)},
       {id:'emf-ammeter-resistance',label:'电流表 R_A',keys:['rAmmeterOhm'],
-        position:ELECTRICAL_DIRECT_ANCHORS.emfAmmeter,requiredLayer:'main'},
+        position:ELECTRICAL_DIRECT_ANCHORS.emfAmmeter,requiredLayer:'main',...lane(1)},
       {id:'emf-voltmeter-resistance',label:'电压表 R_V',keys:['rVoltmeterOhm'],
         position:params.emfWiring==='voltmeter-across-source'
           ?ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterAcrossSource
-          :ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterSeries,requiredLayer:'main'}
+          :ELECTRICAL_DIRECT_ANCHORS.emfVoltmeterSeries,requiredLayer:'main',...lane(2)}
     ];
     if(params.mode==='half-bias-rg')return [
       {id:'half-bias-source',label:'电源 E',keys:['halfBiasSupplyV'],position:ELECTRICAL_DIRECT_ANCHORS.source,requiredLayer:'main'},
