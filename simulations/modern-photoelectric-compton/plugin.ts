@@ -71,10 +71,13 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
   // scrollable editors in the blank bottom band; the model drawing fills the
   // middle, so world-anchored fallback labels cover real plotted science.
   if(v.width>=389&&v.width<=391&&v.height>=349&&v.height<=351){
+    // The raw-pixel audit found science ink only on canvas row 275 beneath this
+    // stock's Web editor edge at adjacent widths. Move only this stock one CSS px.
+    const compactEditorTop=sameFrequencyBright?276:275;
     const layout={
-      'n01-photo-source':{x:88,y:20,top:275,bottom:350,editorWidth:92},
-      'n01-photo-cathode':{x:5,y:20,top:275,bottom:350,editorWidth:92},
-      'n01-photo-reference':{x:5,y:310,top:275,bottom:350,editorWidth:108}
+      'n01-photo-source':{x:88,y:20,top:compactEditorTop,bottom:350,editorWidth:92},
+      'n01-photo-cathode':{x:5,y:20,top:compactEditorTop,bottom:350,editorWidth:92},
+      'n01-photo-reference':{x:5,y:310,top:compactEditorTop,bottom:350,editorWidth:108}
     } as const;
     // The reference chip shares the clear lower-left shelf with its editor.
     // Keep it first so either top-row editor is painted above that chip while open.
