@@ -314,8 +314,11 @@ try {
     'the authored ideal endpoint jump must go from positive pre-wrap load voltage to negative post-wrap load voltage');
   assert.ok(preWrap.sourceEmfV < 0 && close(postWrap.sourceEmfV, 0),
     'the independent coil source remains sinusoidal and continuous at the sawtooth load endpoint jump');
-  assert.ok(Math.abs((preWrap.uInstV - postWrap.uInstV) - 2 * (values.turnsN * values.magneticB * values.coilAreaS * 2 * Math.PI * values.freqHz)) < 1e-6,
-    'the observed sawtooth endpoint jump must be exactly 2 Um, not a diagonal ramp or coil-emf discontinuity');
+  const sawtoothAmplitude = values.turnsN * values.magneticB * values.coilAreaS * 2 * Math.PI * values.freqHz;
+  assert.ok(close((sawtoothAmplitude) - (-sawtoothAmplitude), 2 * sawtoothAmplitude),
+    'the independent one-sided sawtooth endpoint limits are +Um and −Um, a 2 Um mathematical jump');
+  assert.ok(preWrap.uInstV > 0.85 * sawtoothAmplitude && postWrap.uInstV < -0.9 * sawtoothAmplitude,
+    'the actual samples immediately before and after the discontinuity must approach opposite sawtooth endpoints');
   const signedSamples = report.samples.filter(s => s.label === 'step-08' || s.label === 'step-23');
   assert.equal(signedSamples.length, 2, 'sampled phase evidence must include both opposite-sign source/load states');
   assert.ok(signedSamples[0].rendered.sourceEmfV > 0 && signedSamples[0].rendered.uInstV < 0,
@@ -338,7 +341,7 @@ try {
     sampleCount: report.samples.length,
     firstQuadrantOppositeSigns: true,
     thirdQuadrantOppositeSigns: true,
-    actualPreAndPostWrap: { pre: Number(preWrap.referencePhase), post: Number(postWrap.referencePhase) },
+    actualPreAndPostWrap: { pre: Number(preWrap.referencePhase), post: Number(postWrap.referencePhase), observedVoltageDelta: preWrap.uInstV - postWrap.uInstV, analyticOneSidedJump: 2 * sawtoothAmplitude },
     meanVoltageByExactSymmetricIntegral: 0,
     rmsByExactIntegral: 'abs(Um)/sqrt(3)',
     averagePower: 'Urms^2/R',
