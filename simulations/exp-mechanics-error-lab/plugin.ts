@@ -356,7 +356,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       // When the actual plot has insufficient room for regular numeric labels,
       // retain all physical tick marks and all data, but label only both axis
       // endpoints. Never apply this screen-only rule to exported DiagramIR.
-      const tinyPlot=compact&&(plotWidth<120||m.len(1.62)<80);
+      const tinyPlot=compact&&exactUnderLesson(params)&&(plotWidth<120||m.len(1.62)<80);
       const endpointTicks=tinyPlot?compactEndpointTickIndices(items):null;
       items.forEach(({role,primitive:p},idx)=>{
         if(role==='worksheet-note')return; // true paper export text, separate from the Canvas header
