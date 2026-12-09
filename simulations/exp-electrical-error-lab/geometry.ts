@@ -124,7 +124,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     for(const p of e.uiCurve){const d=a.map(p.currentA,p.voltageV);dot(d.x,d.y,'measured',.027);}
     if(ink){
       // Group each symbol with its own measured label; the ideal and fitted laws may be visually almost coincident.
-      const legends=[['reference','理想参照'],['fit','实测拟合'],['measured','MNA 测点']] as const;
+      const legends=[['reference','理想参照'],['fit','模拟拟合'],['measured','MNA 测点']] as const;
       const ppm=ink.pixelsPerWorld,sample=Math.max(12,ink.fontPx),pad=4,gap=9;
       const entries=legends.map(([role,label])=>({role,label,width:sample+pad+ink.textWidth(label)}));
       let x=-(entries.reduce((s,e)=>s+e.width,0)+gap*(entries.length-1))/2;
@@ -136,7 +136,7 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       }
     }else{
       line(-1.65,-1.75,-1.42,-1.75,'reference',true);text(-1.35,-1.75,'理想参照','reference','start');
-      line(-.48,-1.75,-.25,-1.75,'fit');text(-.18,-1.75,'实测拟合','fit','start');
+      line(-.48,-1.75,-.25,-1.75,'fit');text(-.18,-1.75,'模拟拟合','fit','start');
       dot(.83,-1.75,'measured');text(.9,-1.75,'MNA 测点','measured','start');
     }
   }else if(q.mode==='bulb-iv-curve'){

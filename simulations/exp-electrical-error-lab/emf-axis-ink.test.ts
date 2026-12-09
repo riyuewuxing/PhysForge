@@ -17,7 +17,7 @@ describe('X02 chart-only native pixel geometry',()=>{
       const signal=(items:typeof rows)=>items.filter(x=>x.primitive.kind==='polyline'||x.primitive.kind==='arrow'||(x.role==='measured'&&x.primitive.kind==='circle'&&x.primitive.cy> -1.4));
       expect(signal(rows)).toEqual(signal(old));
       const end=read('1').sort((x,y)=>y.x-x.x)[0],u=read('U / V')[0],i=read('I / A')[0],last=read('MNA 测点')[0];
-      const [ref,fit]=[read('理想参照')[0],read('实测拟合')[0]];
+      const [ref,fit]=[read('理想参照')[0],read('模拟拟合')[0]];
       expect(((-1.4-end.y)*ppm)-(.60*font)-Math.max(.02*ppm,7*stroke*Math.sin(.45))-.625*stroke).toBeCloseTo(5,8);
       expect((end.y-i.y)*ppm).toBeGreaterThanOrEqual(font+4.99);
       expect((i.y-last.y)*ppm).toBeGreaterThanOrEqual(font+7.99);
