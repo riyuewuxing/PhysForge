@@ -1,3 +1,4 @@
+import { classroomCompressionStep } from './classroomCompression.js';
 import { springAnchor } from './engine.js';
 import { degToRad } from '@physforge/physics-core';
 import { createWorldMapper,defineSimulationPlugin,resolveLabelBoxes,type CanvasLabel,type LabelObstacle,type ParamFieldSpec,type DiagramPrimitive,type ControlHandle,type ParamValue } from '@physforge/sim-sdk';
@@ -219,7 +220,14 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
         if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};
         const requested=-(wp.x*t.x+wp.y*t.y)-BLOCK_WIDTH/2;
         if(!Number.isFinite(requested))return {};
-        return {initialComp:Number(Math.max(0,Math.min(1.8,Math.round(requested*10)/10)).toFixed(1))};
+        const x=Math.max(0,Math.min(1.8,requested));
+        // A round-trip to the painted anchor must not turn an exact zero-contact
+        // turning point into a separation. Keep the ordinary coarse grid elsewhere.
+        if(Math.abs(x-p.initialComp)<=1e-10)return {initialComp:p.initialComp};
+        const cm=Math.round(x*100)/100;
+        const nearTangent=cm>=.9&&cm<=1.1;
+        const step=nearTangent?classroomCompressionStep(true,'initialComp',p,cm,.1):.1;
+        return {initialComp:step===.01?cm:Math.round(x*10)/10};
       }
     });
     const surface=springDiagram(s,p).items.find(item=>item.role==='surface'&&item.primitive.kind==='line')?.primitive;
