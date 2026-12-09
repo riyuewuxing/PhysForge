@@ -973,7 +973,7 @@ export const SingleFileApp: React.FC = () => {
       const rect = box.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const width = Math.max(300, Math.floor(rect.width));
-      const height = Math.max(220, Math.floor(rect.height));
+      const height = Math.max(thermalCycleSlice ? 1 : 220, Math.floor(rect.height));
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;

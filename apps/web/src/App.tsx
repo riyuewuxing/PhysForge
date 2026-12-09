@@ -427,6 +427,7 @@ const ClassroomApp: React.FC = () => {
       }
 
       if (e.key === ' ') {
+        if(target?.closest('button, [role="button"]'))return;
         e.preventDefault();
         if (!projectileLocked()) store.togglePlaying();
       } else if (e.key === 'r' || e.key === 'R') {

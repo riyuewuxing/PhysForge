@@ -43,7 +43,7 @@ const paramSchema: readonly ParamFieldSpec<ThermoGasParams>[] = [
   { key: 'pinVolumeL', kind: 'number', label: '卡口限位容积 V₀', unit: 'L', min: 3, max: 10, step: 0.5, defaultValue: 5 },
   { key: 'tubeTiltDeg', kind: 'number', label: '玻璃管倾角 θ', unit: '°', min: -90, max: 90, step: 5, defaultValue: 0 },
   { key: 'mercuryCm', kind: 'number', label: '水平参考水银柱 h₀', unit: 'cm', min: 10, max: 30, step: 2, defaultValue: 20 },
-  { key: 'tubeLengthCm', kind: 'number', label: '玻璃管总长 L', unit: 'cm', min: 45, max: 90, step: 5, defaultValue: 75 },
+  { key: 'tubeLengthCm', kind: 'number', label: '玻璃管总长 L', unit: 'cm', min: 45, max: 90, step: 1, defaultValue: 75 },
   { key: 'tankVolumeL', kind: 'number', label: '容器定容 V', unit: 'L', min: 2, max: 20, step: 1, defaultValue: 10 },
   { key: 'pumpDeltaVL', kind: 'number', label: '气筒单次容积 ΔV', unit: 'L', min: 0.5, max: 5, step: 0.5, defaultValue: 2.5 },
   { key: 'pumpStrokesK', kind: 'number', label: '操作次数 k', unit: '次', min: 0, max: 10, step: 1, defaultValue: 5 },

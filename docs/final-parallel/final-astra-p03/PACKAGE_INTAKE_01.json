@@ -1,0 +1,96 @@
+{
+  "previousCandidate": "78617c025a095867e43d5e3ec05f995f8f43015d",
+  "changes": [
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/PHYSICS_SPEC.md",
+      "source": "47bdc6aa56fb0ed37219ef015fa56d26a15be871",
+      "adopted": "e6de90dec4df11e3e3a1af3902587e04b6fc769e",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/native-grid.test.ts",
+      "source": "47bdc6aa56fb0ed37219ef015fa56d26a15be871",
+      "adopted": "923f361fc0e438fba3b85248be60cbc5704abf30",
+      "action": "added"
+    },
+    {
+      "path": "simulations/thermo-cycles-kinetic-md/plugin.ts",
+      "source": "47bdc6aa56fb0ed37219ef015fa56d26a15be871",
+      "adopted": "70d58d45b3b3d927daddadb0bd9ce319e9fdf28f",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/mech-spring-separation/PHYSICS_SPEC.md",
+      "source": "e990d953200d7a7a35865055f765b3718a72e397",
+      "adopted": "643d116eb42322e65ce7c0e5a733af3b17792c5c",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/mech-spring-separation/native-return.test.ts",
+      "source": "e990d953200d7a7a35865055f765b3718a72e397",
+      "adopted": "05cf9cd7f46f608ac6c6700723d246b812df358e",
+      "action": "added"
+    },
+    {
+      "path": "simulations/mech-spring-separation/plugin.ts",
+      "source": "e990d953200d7a7a35865055f765b3718a72e397",
+      "adopted": "676d70d8c80c2c97c411e3e5c4ccb2fb9fbf1fd0",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/thermo-piston-gas-laws/PHYSICS_SPEC.md",
+      "source": "e990d953200d7a7a35865055f765b3718a72e397",
+      "adopted": "d248ac1e817bff34943ab52c8edb2ab76080c677",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/thermo-piston-gas-laws/native-length.test.ts",
+      "source": "e990d953200d7a7a35865055f765b3718a72e397",
+      "adopted": "db6188f32ff2eb5f368db391491c7c1b86f250ef",
+      "action": "added"
+    },
+    {
+      "path": "simulations/thermo-piston-gas-laws/plugin.ts",
+      "source": "e990d953200d7a7a35865055f765b3718a72e397",
+      "adopted": "9c032847f33f42116f34c2514f4f7dc0c1b57239",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/PHYSICS_SPEC.md",
+      "source": "f4bc55358fd764d028080f6fdc18b2786309629a",
+      "adopted": "fd207602b1a4af8042e42114922f926202716ea3",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/emf-axis-ink.test.ts",
+      "source": "f4bc55358fd764d028080f6fdc18b2786309629a",
+      "adopted": "891640edee50b0700948114c0427bac6dbc135f8",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/engine.ts",
+      "source": "f4bc55358fd764d028080f6fdc18b2786309629a",
+      "adopted": "3faae9e215c6e2196d12b9e49cc8c4ecc5eb53cb",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/geometry.ts",
+      "source": "f4bc55358fd764d028080f6fdc18b2786309629a",
+      "adopted": "2d3cace90cded8ac2ae33631aca036d431faa622",
+      "action": "modified"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/graduation-rational.test.ts",
+      "source": "f4bc55358fd764d028080f6fdc18b2786309629a",
+      "adopted": "1258e29e91516f0d91dc4be6b055bcfe1187237f",
+      "action": "added"
+    },
+    {
+      "path": "simulations/exp-electrical-error-lab/presets.ts",
+      "source": "f4bc55358fd764d028080f6fdc18b2786309629a",
+      "adopted": "0118ab28865107a2ef51d02911cef892a77381d9",
+      "action": "modified"
+    }
+  ],
+  "evidence": "model package intake only; requalify affected runtime / dependent browser lanes before formal decisions"
+}

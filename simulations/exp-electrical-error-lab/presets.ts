@@ -5,7 +5,7 @@ export const electricalErrorPresets: readonly PresetSpec<ElectricalErrorParams>[
   {
     id: 'emf-voltmeter-across-source',
     name: '测电源 E,r 电压表直接并接电源（E_测 < E, r_测 < r）',
-    description: '基于非理想 MNA 计入电压表分流 U/R_V，实测拟合截距与斜率均系统偏小，严密匹配 E·R_V/(R_V+r)',
+    description: '基于非理想 MNA 计入电压表分流 U/R_V，模拟拟合截距与斜率均系统偏小，严密匹配 E·R_V/(R_V+r)',
     curriculumNotes: '必修第三册 第十二章 · 测量电源电动势和内阻的系统误差分析',
     params: {
       mode: 'emf-inner-outer',
@@ -70,8 +70,8 @@ export const electricalErrorPresets: readonly PresetSpec<ElectricalErrorParams>[
   },
   {
     id: 'caliper-micrometer-drill',
-    name: '游标卡尺（50 分度）与螺旋测微器交互零误差读数台',
-    description: '支持 10/20/50 分度游标对齐演示与螺旋测微器半毫米露线判定，训练 0 失误精确读数',
+    name: '游标卡尺（50 分度）与螺旋测微器：分度和读数',
+    description: '比较真值与按最小分度取整的示数；支持 10/20/50 分度游标及螺旋测微器半毫米进位，不模拟零点误差。',
     curriculumNotes: '必修第三册 第十一章第 2 节 · 长度精密测量仪器读数',
     params: {
       mode: 'caliper-micrometer',

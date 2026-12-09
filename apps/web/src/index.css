@@ -1891,7 +1891,7 @@ input[type="range"].pf-slider::-moz-range-thumb {
 @media (min-width: 601px) and (max-width: 1100px) {
   #root [data-model-id="thermo-cycles-kinetic-md"] > main > [data-testid="right-control-panel"] {
     position: relative; inset: auto; flex-shrink: 0; align-self: flex-start;
-    margin: 8px 10px 8px 0; max-height: calc(100% - 16px);
+    margin: 8px 10px 8px 6px; max-height: calc(100% - 16px);
   }
 }
 @media (max-width: 600px) {
@@ -1905,3 +1905,10 @@ input[type="range"].pf-slider::-moz-range-thumb {
 .pf-direct-editor-dock:not(:empty) { flex: none; position: relative; z-index: 22; min-width: 0; max-height: min(128px, 24dvh); overflow: auto; }
 #pf-bohr-direct-editor-dock:not(:empty) { margin: 2px 6px; }
 .pf-direct-editor-dock > div { position: relative !important; inset: auto !important; width: 100% !important; max-height: none !important; }
+
+@media (max-width:500px) and (max-height:720px) and (orientation:portrait) {
+  #root [data-model-id="modern-rutherford-bohr"]:has(#pf-bohr-direct-editor-dock:not(:empty)) [data-testid="fullscreen-controls"] {
+    position: relative; inset: auto; translate: none; transform: none; margin: 2px auto; flex: none;
+    max-width: 100%; flex-wrap: wrap; justify-content: center;
+  }
+}

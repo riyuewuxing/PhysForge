@@ -189,6 +189,18 @@ export function solveBulbCurveViaMna(params: ElectricalErrorParams): BulbOperati
   return Array.from({length:11},(_,k)=>solveBulbOperatingPoint(params,k/10));
 }
 
+// Classroom controls express true lengths in 0.001 mm. On that authored grid,
+// round to nearest display tick using integer micrometres: an exact positive
+// half-division goes to the next graduation, not whichever side a binary
+// floating-point quotient accidentally lands on. Never pre-round off-grid inputs.
+function nearestGraduation(valueMm: number, divisionsPerMm: number): number {
+  const micrometres = Math.round(valueMm * 1000);
+  if (Number.isSafeInteger(micrometres * divisionsPerMm + 500) && valueMm === micrometres / 1000) {
+    return Math.max(0, Math.floor((micrometres * divisionsPerMm + 500) / 1000));
+  }
+  return Math.max(0, Math.round(valueMm * divisionsPerMm));
+}
+
 export function decodeInstruments(
   targetVernierMm: number,
   divsRaw: VernierDivisions,
@@ -196,12 +208,12 @@ export function decodeInstruments(
 ): InstrumentReadingSummary {
   const divs = Number(divsRaw) || 50;
   const vStep = 1 / divs;
-  const vTicks = Math.max(0, Math.round(targetVernierMm / vStep));
+  const vTicks = nearestGraduation(targetVernierMm, divs);
   const vReadout = vTicks * vStep;
   const vMain = Math.floor(vTicks / divs);
   const vIndex = vTicks % divs;
 
-  const mTicks = Math.max(0, Math.round(targetMicroMm / 0.01));
+  const mTicks = nearestGraduation(targetMicroMm, 100);
   const mReadout = mTicks * 0.01;
   const mHalfCount = Math.floor(mTicks / 50);
   const mThimble = mTicks % 50;
