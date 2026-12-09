@@ -1,0 +1,6 @@
+# T02 MD400 native count Apply and deterministic restoration
+Actual [public run 48273954955](https://github.com/riyuewuxing/PhysForge/actions/runs/48273954955), exact source `627d7629dc0ee833cd662828d5ea874ea98be24a`, job 148198725099 succeeded; artifact 16268259057, service ZIP SHA `8c18e6191b2768bf15886841adb13e82b03c09dde767f571fe25c925e937bf49`, 3,483,919 bytes. Successful runner performed real native object-local count Apply 400→350→400 on both Web and disconnected HTML in existing approved `md-400-pollen` classroom preset, all t=0.
+
+Assertions use actual rendered gas speed list rather than assume ideal statistical sample: gas count and one pollen agree, energy = ½Σv² (tracer starts at rest), RMS = sqrt(Σv²/N), temperature proxy = Σv²/(2N), wall pressure remains not yet measured. Restoring N at fixed authored seed reproduces original gas speeds and energy exactly; no assumption of pointwise identity between samples with different N. Prior R111 tested pollen switch on this stock, not this count. No application to other modes, no sampling beyond t=0, no real device, no shared UI, no new paired or whole-model status. T02 shared geometry remains HOLD.
+
+The worker has read-only cloud access: coordinator must independently download CRC-check and hash report-bound PNG/HTML before claiming final reviewed evidence. 
