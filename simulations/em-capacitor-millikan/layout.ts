@@ -15,6 +15,29 @@ export const isClosedVoltageStudy=(p:CapacitorMillikanParams)=>comparisonKeys.ev
 export const estimateCapLabel:Measure=(text,font)=>Array.from(text).reduce((w,c)=>w+(c.codePointAt(0)!>255?13:8),0)
   *((Number(font.match(/([0-9]+)px/)?.[1])||13)/13);
 const allLayers=new Set(['plates','oilDrop','electrometer']);
+/** Model-local compact owner reservation. Hosts already fit these bounds around
+ * their live chrome, so no pose guesses or host-specific pixel offsets apply. */
+export interface CapOwnerLane {x:number;y:number;top:number;bottom:number;editorWidth:number}
+type CapOwnerShelf = {bounds:CapSafeRect;lanes:readonly [CapOwnerLane,CapOwnerLane]};
+type FittedCapViewport=Viewport&{capacitorOwnerFit?:{key:string;lanes:CapOwnerShelf['lanes']}};
+const ownerFitKey=(p:CapacitorMillikanParams,v:Viewport)=>JSON.stringify([
+  v.width,v.height,v.dpr,v.scale,v.offsetX,v.offsetY,p.switchMode,p.groundMode,p.sourceVoltageU0,
+  p.distanceMm,p.refDistanceMm,p.areaRatioS,p.refAreaRatioS,p.dielectricEr,p.refDielectricEr,p.probeFracP,p.oilDropEnabled,
+]);
+export function fittedCapacitorOwnerLanes(p:CapacitorMillikanParams,v?:Viewport){
+  const fitted=(v as FittedCapViewport|undefined)?.capacitorOwnerFit;
+  return v&&fitted?.key===ownerFitKey(p,v)?fitted.lanes:undefined;
+}
+function compactOwnerShelf(p:CapacitorMillikanParams,v:Viewport,boxes:readonly CapBox[]):CapOwnerShelf|undefined{
+  if(p.oilDropEnabled||v.width<320||v.width>420||v.height<410||v.height<.90*v.width||!boxes.length)return undefined;
+  const left=Math.min(...boxes.map(b=>b.left))-8;
+  const scienceTop=Math.min(...boxes.map(b=>b.top));
+  const top=scienceTop-78, bottom=scienceTop-8, editorWidth=148;
+  const chipTop=scienceTop-4, step=42;
+  const lane=(i:number):CapOwnerLane=>({x:left+i*step-12,y:chipTop+15,top,bottom,editorWidth});
+  return {bounds:{left:left-6,right:left+step+editorWidth+6,top:top-3,bottom:chipTop+34},lanes:[lane(0),lane(1)]};
+}
+
 export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanParams,v:Viewport,layers:ReadonlySet<string>,measure:Measure=estimateCapLabel){
   const m=computeCapacitorMetrics(p),g=capacitorGeometry(p),d=g.halfD,mapper=createWorldMapper(v);
   const px=mapper.toX,py=mapper.toY,top=py(d),bottom=py(-d),plateHeight=Math.max(7,mapper.len(.065));
@@ -85,11 +108,12 @@ export function capacitorLayout(s:CapacitorMillikanState,p:CapacitorMillikanPara
       label('mode',meter.x,meter.y+r+firstRow+rowSpacing,p.switchMode==='open-const-q'?'参考 Q 恒定':'电源 U 恒定','gold',BOLD);
     }
   }
-  return {labels,boxes,meter,probe,drop,plateHeight,glyphFont,meterValueFont,glyphOffset:portrait?plateHeight+7:8+Math.ceil(boost/2),plateGlyphDirection};
+  return {labels,boxes,ownerShelf:compactOwnerShelf(p,v,boxes),meter,probe,drop,plateHeight,glyphFont,meterValueFont,glyphOffset:portrait?plateHeight+7:8+Math.ceil(boost/2),plateGlyphDirection};
 }
 export function capacitorContentBounds(layout:ReturnType<typeof capacitorLayout>):CapSafeRect{
-  return {left:Math.min(...layout.boxes.map(b=>b.left))-10,right:Math.max(...layout.boxes.map(b=>b.right))+10,
-    top:Math.min(...layout.boxes.map(b=>b.top))-10,bottom:Math.max(...layout.boxes.map(b=>b.bottom))+10};
+  const bounds=layout.ownerShelf?[...layout.boxes,layout.ownerShelf.bounds]:layout.boxes;
+  return {left:Math.min(...bounds.map(b=>b.left))-10,right:Math.max(...bounds.map(b=>b.right))+10,
+    top:Math.min(...bounds.map(b=>b.top))-10,bottom:Math.max(...bounds.map(b=>b.bottom))+10};
 }
 export function capacitorBoundsFit(s:CapacitorMillikanState,p:CapacitorMillikanParams,v:Viewport,safe:CapSafeRect,measure:Measure=estimateCapLabel){
   const b=capacitorContentBounds(capacitorLayout(s,p,v,allLayers,measure));
@@ -109,7 +133,20 @@ export function fitCapacitorViewport(p:CapacitorMillikanParams,v:Viewport,safe:C
     if(b.right-b.left<=w-4&&b.bottom-b.top<=h-4)lo=mid;else hi=mid;
   }
   const b=bounds(lo);
-  return {...v,scale:lo,offsetX:(safe.left+safe.right-b.left-b.right)/2,offsetY:(safe.top+safe.bottom-b.top-b.bottom)/2};
+  const fitted:FittedCapViewport={...v,scale:lo,offsetX:(safe.left+safe.right-b.left-b.right)/2,
+    offsetY:(safe.top+safe.bottom-b.top-b.bottom)/2};
+  delete fitted.capacitorOwnerFit;
+  const layout=capacitorLayout(s,p,fitted,allLayers,measure),shelf=layout.ownerShelf;
+  if(shelf&&shelf.bounds.left>=safe.left&&shelf.bounds.right<=safe.right&&shelf.bounds.top>=safe.top&&shelf.bounds.bottom<=safe.bottom){
+    const chipsClear=shelf.lanes.every(lane=>{
+      const left=lane.x+12,right=left+38,top=lane.y-15,bottom=top+30;
+      return layout.boxes.every(b=>right+4<=b.left||left>=b.right+4||bottom+4<=b.top||top>=b.bottom+4);
+    });
+    // Exact measured canvas, physical input and transform must still match
+    // when the already-shared scalar positioning asks for the certified slot.
+    if(chipsClear)fitted.capacitorOwnerFit={key:ownerFitKey(p,fitted),lanes:shelf.lanes};
+  }
+  return fitted;
 }
 export function capacitorInitialView(p:CapacitorMillikanParams,v:{width:number;height:number}){
   const full={...v,dpr:1,scale:1,offsetX:0,offsetY:0};

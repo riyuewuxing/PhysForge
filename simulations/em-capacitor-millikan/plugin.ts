@@ -1,6 +1,6 @@
 import type { LiveFormulaSpec } from '@physforge/sim-sdk';
-import { createWorldMapper, defineSimulationPlugin, type ControlHandle, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
-import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, isClosedVoltageStudy, isOpenDistanceStudy } from './layout.js';
+import { type Viewport, createWorldMapper, defineSimulationPlugin, type ControlHandle, type DiagramPrimitive, type ParamFieldSpec, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { capacitorBoundsFit, capacitorContentBounds, capacitorInitialView, capacitorLayout, fitCapacitorViewport, fittedCapacitorOwnerLanes, isClosedVoltageStudy, isOpenDistanceStudy, type CapOwnerLane } from './layout.js';
 import { capacitorMillikanPresets } from './presets.js';
 import {
   checkInvariants,
@@ -362,9 +362,10 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
   }
 }), {
   liveFormulas,capacitorLayout,capacitorContentBounds,fitCapacitorViewport,capacitorBoundsFit,displayLengthPerM:DISPLAY_LENGTH_PER_M,
-  getDirectScalarGroups:(p:CapacitorMillikanParams):readonly {
+  getDirectScalarGroups:(p:CapacitorMillikanParams,viewport?:Viewport):readonly {
     readonly id:string;readonly label:string;readonly keys:readonly string[];
     readonly position:{readonly x:number;readonly y:number};readonly requiredLayer:string;
+    readonly ownerLane?:CapOwnerLane;
   }[]=>{
     const g=capacitorGeometry(p);
     const groups:{
@@ -386,7 +387,8 @@ export const emCapacitorMillikanPlugin = Object.assign(defineSimulationPlugin<Ca
         keys:['dropChargeSteps','dropMassScale','stokesDrag'],
         position:{x:g.dropX,y:-g.halfD+2*g.halfD*fraction},requiredLayer:'oilDrop'});
     }
-    return groups;
+    const lanes=fittedCapacitorOwnerLanes(p,viewport);
+    return lanes?groups.map((group,i)=>({...group,ownerLane:lanes[i]})):groups;
   }
 });
 
