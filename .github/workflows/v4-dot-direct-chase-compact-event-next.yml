@@ -101,7 +101,7 @@ jobs:
       - name: Run chase compact classroom event on both hosts
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          test "$(git rev-parse HEAD:simulations/mech-kinematics-chase/plugin.ts)" = d6611ffb556f5761ff9a0f8133ee8147685aa7e8
+          test "$(git rev-parse HEAD:simulations/mech-kinematics-chase/plugin.ts)" = 6215bf47ccb1d6d208c722374bca1a6fa605af5e
           test "$(git rev-parse HEAD:simulations/mech-kinematics-chase/engine.ts)" = 66f647b848691f4f4f8053e0b85b45161812e5c3
           node --check scripts/audit-dot-chase-compact-event-next.mjs
           mkdir -p artifacts/direct-offline-html
