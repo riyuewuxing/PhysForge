@@ -1,0 +1,1039 @@
+{
+  "source": "9b207878b93b53ce165059599da7708ca7e961dd",
+  "baseline": "7c15d83a0d898798d590fa0aa914c2d84d22672d",
+  "run": "48295556903",
+  "preset": "uniform-three-point-trisection",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "file": {
+    "bytes": 2204225,
+    "sha256": "89ef1241205ef46671a5e74b5b900d0fdd26d37ce507ccac77707eccf36649ac"
+  },
+  "rows": [
+    {
+      "host": "web",
+      "mode": "zero",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "velocity": {
+        "x": 0,
+        "y": 0
+      },
+      "probes": [],
+      "images": [],
+      "error": "AssertionError [ERR_ASSERTION]: v0x actual keyboard control mismatch\n    at set (file:///home/runner/work/PhysForge/PhysForge/scripts/audit-dot-direct-e01-touch-boundary.mjs:66:10)\n    at async setFallback (file:///home/runner/work/PhysForge/PhysForge/scripts/audit-dot-direct-e01-touch-boundary.mjs:110:23)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/audit-dot-direct-e01-touch-boundary.mjs:161:19",
+      "status": "HOLD"
+    },
+    {
+      "host": "web",
+      "mode": "short",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "velocity": {
+        "x": 0.8,
+        "y": 0.4
+      },
+      "probes": [],
+      "images": [],
+      "error": "AssertionError [ERR_ASSERTION]: v0x actual keyboard control mismatch\n    at set (file:///home/runner/work/PhysForge/PhysForge/scripts/audit-dot-direct-e01-touch-boundary.mjs:66:10)\n    at async setFallback (file:///home/runner/work/PhysForge/PhysForge/scripts/audit-dot-direct-e01-touch-boundary.mjs:110:23)\n    at async file:///home/runner/work/PhysForge/PhysForge/scripts/audit-dot-direct-e01-touch-boundary.mjs:161:19",
+      "status": "HOLD"
+    },
+    {
+      "host": "file",
+      "mode": "zero",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "velocity": {
+        "x": 0,
+        "y": 0
+      },
+      "probes": [
+        {
+          "name": "outside-22",
+          "requestedCss": {
+            "x": 100.12400000000001,
+            "y": 390.26
+          },
+          "originCss": {
+            "x": 72.12400000000001,
+            "y": 390.26
+          },
+          "distanceCss": 28,
+          "physicalDotRadius": 3.0191999999999997,
+          "pixel": {
+            "green": 0,
+            "topCanvas": true,
+            "topTestId": "sf-canvas",
+            "palette": 1
+          },
+          "before": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0,
+            "vy": 0,
+            "t": 0
+          },
+          "after": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0,
+            "vy": 0,
+            "t": 0
+          },
+          "changedKeys": [],
+          "viewDelta": {
+            "x": 0,
+            "y": -18.115203857421875
+          },
+          "events": [
+            {
+              "event": "pointerdown",
+              "x": 100.1240005493164,
+              "y": 390.260009765625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 387.99560546875,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 385.731201171875,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 383.466796875,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 381.202392578125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 378.93798828125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 376.6736145019531,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 374.4092102050781,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 372.1448059082031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            },
+            {
+              "event": "pointerup",
+              "x": 100.1240005493164,
+              "y": 372.1448059082031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 2
+            }
+          ],
+          "y0Changed": false
+        },
+        {
+          "name": "inside-dot",
+          "requestedCss": {
+            "x": 72.12400000000001,
+            "y": 372.1447961425781
+          },
+          "originCss": {
+            "x": 72.12400000000001,
+            "y": 372.1447961425781
+          },
+          "distanceCss": 0,
+          "physicalDotRadius": 3.0191999999999997,
+          "pixel": {
+            "green": 25,
+            "topCanvas": true,
+            "topTestId": "sf-canvas",
+            "palette": 7
+          },
+          "before": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0,
+            "vy": 0,
+            "t": 0
+          },
+          "after": {
+            "x": -1.2,
+            "y": 0.7,
+            "vx": 0,
+            "vy": 0,
+            "t": 0
+          },
+          "changedKeys": [
+            "py",
+            "phi",
+            "totalEnergy"
+          ],
+          "viewDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "events": [
+            {
+              "event": "pointerdown",
+              "x": 72.1240005493164,
+              "y": 372.1448059082031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 369.8804016113281,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 367.6159973144531,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 365.3515930175781,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 363.0871887207031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 360.8227844238281,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 358.55841064453125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 356.29400634765625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            },
+            {
+              "event": "pointerup",
+              "x": 72.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 3
+            }
+          ],
+          "y0Changed": true
+        },
+        {
+          "name": "empty-touch-annulus",
+          "requestedCss": {
+            "x": 90.12400000000001,
+            "y": 372.1447961425781
+          },
+          "originCss": {
+            "x": 72.12400000000001,
+            "y": 372.1447961425781
+          },
+          "distanceCss": 18,
+          "physicalDotRadius": 3.0191999999999997,
+          "pixel": {
+            "green": 0,
+            "topCanvas": true,
+            "topTestId": "sf-canvas",
+            "palette": 12
+          },
+          "before": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0,
+            "vy": 0,
+            "t": 0
+          },
+          "after": {
+            "x": -1.2,
+            "y": 0.7,
+            "vx": 0,
+            "vy": 0,
+            "t": 0
+          },
+          "changedKeys": [
+            "py",
+            "phi",
+            "totalEnergy"
+          ],
+          "viewDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "events": [
+            {
+              "event": "pointerdown",
+              "x": 90.1240005493164,
+              "y": 372.1448059082031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 369.8804016113281,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 367.6159973144531,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 365.3515930175781,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 363.0871887207031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 360.8227844238281,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 358.55841064453125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 356.29400634765625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            },
+            {
+              "event": "pointerup",
+              "x": 90.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 4
+            }
+          ],
+          "y0Changed": true
+        }
+      ],
+      "images": [
+        "file-zero-before.png",
+        "file-zero-annulus-after.png"
+      ],
+      "status": "MEASURED"
+    },
+    {
+      "host": "file",
+      "mode": "short",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "velocity": {
+        "x": 0.8,
+        "y": 0.4
+      },
+      "probes": [
+        {
+          "name": "outside-22",
+          "requestedCss": {
+            "x": 100.12400000000001,
+            "y": 372.1447961425781
+          },
+          "originCss": {
+            "x": 72.12400000000001,
+            "y": 372.1447961425781
+          },
+          "distanceCss": 28,
+          "physicalDotRadius": 3.0191999999999997,
+          "pixel": {
+            "green": 0,
+            "topCanvas": true,
+            "topTestId": "sf-canvas",
+            "palette": 1
+          },
+          "before": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "after": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "changedKeys": [],
+          "viewDelta": {
+            "x": 0,
+            "y": -18.115203857421875
+          },
+          "events": [
+            {
+              "event": "pointerdown",
+              "x": 100.1240005493164,
+              "y": 372.1448059082031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 369.8804016113281,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 367.6159973144531,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 365.3515930175781,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 363.0871887207031,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 360.8227844238281,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 358.55841064453125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 356.29400634765625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointermove",
+              "x": 100.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            },
+            {
+              "event": "pointerup",
+              "x": 100.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 5
+            }
+          ],
+          "y0Changed": false
+        },
+        {
+          "name": "inside-dot",
+          "requestedCss": {
+            "x": 72.12400000000001,
+            "y": 354.02959228515624
+          },
+          "originCss": {
+            "x": 72.12400000000001,
+            "y": 354.02959228515624
+          },
+          "distanceCss": 0,
+          "physicalDotRadius": 3.0191999999999997,
+          "pixel": {
+            "green": 24,
+            "topCanvas": true,
+            "topTestId": "sf-canvas",
+            "palette": 7
+          },
+          "before": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "after": {
+            "x": -1.2,
+            "y": 0.7,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "changedKeys": [
+            "py",
+            "phi",
+            "totalEnergy"
+          ],
+          "viewDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "events": [
+            {
+              "event": "pointerdown",
+              "x": 72.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 351.76519775390625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 349.50079345703125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 347.23638916015625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 344.97198486328125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 342.70758056640625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 340.4432067871094,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 338.1788024902344,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointermove",
+              "x": 72.1240005493164,
+              "y": 335.9143981933594,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            },
+            {
+              "event": "pointerup",
+              "x": 72.1240005493164,
+              "y": 335.9143981933594,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 6
+            }
+          ],
+          "y0Changed": true
+        },
+        {
+          "name": "empty-touch-annulus",
+          "requestedCss": {
+            "x": 90.12400000000001,
+            "y": 354.02959228515624
+          },
+          "originCss": {
+            "x": 72.12400000000001,
+            "y": 354.02959228515624
+          },
+          "distanceCss": 18,
+          "physicalDotRadius": 3.0191999999999997,
+          "pixel": {
+            "green": 0,
+            "topCanvas": true,
+            "topTestId": "sf-canvas",
+            "palette": 12
+          },
+          "before": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "after": {
+            "x": -1.2,
+            "y": 0.7,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "changedKeys": [
+            "py",
+            "phi",
+            "totalEnergy"
+          ],
+          "viewDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "events": [
+            {
+              "event": "pointerdown",
+              "x": 90.1240005493164,
+              "y": 354.02960205078125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 351.76519775390625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 349.50079345703125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 347.23638916015625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 344.97198486328125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 342.70758056640625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 340.4432067871094,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 338.1788024902344,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointermove",
+              "x": 90.1240005493164,
+              "y": 335.9143981933594,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            },
+            {
+              "event": "pointerup",
+              "x": 90.1240005493164,
+              "y": 335.9143981933594,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 7
+            }
+          ],
+          "y0Changed": true
+        },
+        {
+          "name": "hidden-short-tip",
+          "requestedCss": {
+            "x": 82.99312,
+            "y": 348.59503228515626
+          },
+          "originCss": {
+            "x": 72.12400000000001,
+            "y": 354.02959228515624
+          },
+          "distanceCss": 12.152045587801243,
+          "physicalDotRadius": 3.0191999999999997,
+          "pixel": {
+            "green": 0,
+            "topCanvas": true,
+            "topTestId": "sf-canvas",
+            "palette": 1
+          },
+          "before": {
+            "x": -1.2,
+            "y": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "after": {
+            "x": -1.2,
+            "y": 0.8,
+            "vx": 0.8,
+            "vy": 0.4,
+            "t": 0
+          },
+          "changedKeys": [
+            "py",
+            "phi",
+            "totalEnergy"
+          ],
+          "viewDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "events": [
+            {
+              "event": "pointerdown",
+              "x": 82.99311828613281,
+              "y": 348.59503173828125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 346.33062744140625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 344.06622314453125,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 341.80181884765625,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 339.5374450683594,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 337.2730407714844,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 335.0086364746094,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 332.7442321777344,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointermove",
+              "x": 82.99311828613281,
+              "y": 330.4798278808594,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            },
+            {
+              "event": "pointerup",
+              "x": 82.99311828613281,
+              "y": 330.4798278808594,
+              "tracked": true,
+              "type": "touch",
+              "trusted": true,
+              "id": 8
+            }
+          ],
+          "y0Changed": true
+        }
+      ],
+      "images": [
+        "file-short-before.png",
+        "file-short-annulus-after.png",
+        "file-short-tip-after.png"
+      ],
+      "nominalTipGapCss": 12.152045587801243,
+      "status": "MEASURED"
+    }
+  ],
+  "images": {
+    "file-zero-before.png": {
+      "bytes": 70444,
+      "sha256": "f611b086c7ca92ec7874e05f2e55eeafbb5f96e63dc3b6b84043b0a10f5c7a71"
+    },
+    "file-zero-annulus-after.png": {
+      "bytes": 70238,
+      "sha256": "74a76ac732d547041989fbe1c1d70757c40ab35647a253355317d4f4781a6cb4"
+    },
+    "file-short-before.png": {
+      "bytes": 69849,
+      "sha256": "b87e0d69d6ac1d51ebbf1245ab58e17c5660585ba5a99fe7ef25a72471fb62f8"
+    },
+    "file-short-annulus-after.png": {
+      "bytes": 69028,
+      "sha256": "996f7d03ac5667d65448bacc96063d9b02c3116fd80fdd2e812f70b9a3e06a61"
+    },
+    "file-short-tip-after.png": {
+      "bytes": 68720,
+      "sha256": "b8127ecfc8036275c118fe25076dd46e1101e70838c7620463fb0df7a0386b0a"
+    }
+  },
+  "errors": [],
+  "scope": "same stock on both hosts, Chromium trusted touch; physical dot vs short/zero fallback vs outside capture; no live time, sign or model change",
+  "chromium": "158.0.8127.88",
+  "status": "HOLD"
+}
