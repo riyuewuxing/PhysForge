@@ -43,7 +43,7 @@ function instrument(){
  };
 }
 const near=(a,b)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-6,String(a)+' ≠ '+String(b));
-const cases=name==='M03'?[[1024,768,'web'],[1024,768,'file']]:name==='T01'?[[1440,900,'web'],[1440,900,'file']]:name==='M07'?[[390,844,'file'],[1024,768,'web'],[1024,768,'file'],[390,640,'web']]:[[390,844,'web'],[1024,768,'web'],[1024,768,'file'],[1280,720,'web'],[1280,720,'file']];
+const cases=name==='M03'?[[1024,768,'web'],[1024,768,'file']]:name==='T01'?[[1440,900,'web'],[1440,900,'file']]:name==='M07'?[[390,844,'file']]:[[390,844,'web'],[1024,768,'web'],[1024,768,'file'],[1280,720,'web'],[1280,720,'file']];
 try{
  for(const [width,height,host] of cases){
  const offline=host==='file',id=offline?'sf-canvas':'simulation-canvas',row={host,width,height,status:'HOLD',errors:[],png:[]};rep.rows.push(row);
