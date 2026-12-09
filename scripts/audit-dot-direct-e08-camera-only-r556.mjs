@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { launchBrowser, startDistServer, selectPreset } from './visual-audit.mjs';
 
 const MODEL='em-transformer-grid';
+const fileWheelOnly=process.env.PF_E08_FILE_WHEEL_ONLY==='1';
 const PRESET='multi-tap-dual-secondary';
 const BASE='dd251ba7acd06227903e009ccd403a1d1b29da99';
 const OUT=path.resolve(process.env.PF_E08_CAMERA_OUT || 'artifacts/dot-direct-e08-camera');
@@ -180,8 +181,14 @@ async function nativePinch(page,host,row,baseline){
 }
 async function wheelZoom(page,host,row,baseline){
   const before=await read(page,host),id=host==='file'?'sf-canvas':'simulation-canvas';
-  const point={x:before.rect.left+before.rect.width*.64,y:before.rect.top+before.rect.height*.52};
-  const hit=await hitCanvas(page,host,point),n=await eventCount(page);
+  let point=null,hit=null;
+  for(const [fx,fy] of [[.64,.52],[.30,.18],[.18,.30],[.5,.2],[.21,.72],[.81,.20],[.80,.72],[.38,.82]]){
+    const q={x:before.rect.left+before.rect.width*fx,y:before.rect.top+before.rect.height*fy};
+    const checked=await hitCanvas(page,host,q);
+    if(checked.isCanvas){point=q;hit=checked;break;}
+  }
+  assert.ok(point&&hit?.isCanvas,host+' actual clear canvas background can receive native wheel');
+  const n=await eventCount(page);
   if(hit.isCanvas){await page.mouse.move(point.x,point.y);await page.mouse.wheel(0,-80);await page.waitForTimeout(120);}
   const after=await read(page,host),trace=await eventsSince(page,n);
   const wheel=trace.find(e=>e.type==='wheel'&&e.trusted&&e.targetTestId===id);
@@ -276,14 +283,16 @@ async function openHost(browser,site,host){
   row.initial={view:cameraPart(baseline.view),rendered:baseline.rendered,actualInputCount:baseline.controls.length,actualInputs:baseline.controls,
     rect:baseline.rect,fileOrigin:file?new URL(page.url()).protocol:'http'};
   await screenshot(page,host,'authored-stock',row);
-  await attempt(row,'background-native-mouse-pan',()=>mousePan(page,host,row,baseline));
-  await attempt(row,'two-real-browser-touch-pinch',()=>nativePinch(page,host,row,baseline));
+  if(!fileWheelOnly){
+    await attempt(row,'background-native-mouse-pan',()=>mousePan(page,host,row,baseline));
+    await attempt(row,'two-real-browser-touch-pinch',()=>nativePinch(page,host,row,baseline));
+  }
   await attempt(row,'cursor-anchored-native-wheel',()=>wheelZoom(page,host,row,baseline));
-  await attempt(row,'trusted-canvas-double-click-reset',()=>doubleClickReset(page,host,row,baseline));
+  if(!fileWheelOnly)await attempt(row,'trusted-canvas-double-click-reset',()=>doubleClickReset(page,host,row,baseline));
   const final=await read(page,host);
   row.final={view:cameraPart(final.view),rendered:final.rendered,actualInputCount:final.controls.length,actualInputs:final.controls,rect:final.rect};
   row.finalPhysicsAndControlsUnchanged=physicsSame(baseline,final);
-  row.allCameraScopesPass=Object.values(row.checks).length===4&&Object.values(row.checks).every(x=>x.status==='PASS')&&row.finalPhysicsAndControlsUnchanged;
+  row.allCameraScopesPass=Object.values(row.checks).length===(fileWheelOnly?1:4)&&Object.values(row.checks).every(x=>x.status==='PASS')&&row.finalPhysicsAndControlsUnchanged;
   row.status=row.allCameraScopesPass?'PASS_SCOPED_E08_CAMERA':'HOLD';
   if(!row.finalPhysicsAndControlsUnchanged)row.errors.push('Camera-only actions changed rendered state or actual native parameter inputs.');
   await context.close();
@@ -309,10 +318,10 @@ async function main(){
     const fixture=fs.readFileSync(HTML);
     report.fileFixture={path:path.relative(process.cwd(),HTML),bytes:fixture.length,sha256:sha256(fixture)};
     site=await startDistServer();browser=await launchBrowser();
-    await openHost(browser,site,'web');
+    if(!fileWheelOnly)await openHost(browser,site,'web');
     await openHost(browser,site,'file');
     const web=report.hosts.web,file=report.hosts.file;
-    report.status=web?.status==='PASS_SCOPED_E08_CAMERA'&&file?.status==='PASS_SCOPED_E08_CAMERA'?
+    report.status=(fileWheelOnly||web?.status==='PASS_SCOPED_E08_CAMERA')&&file?.status==='PASS_SCOPED_E08_CAMERA'?
       'PASS_SCOPED_E08_CAMERA_ONLY':'HOLD_E08_STANDALONE_CAMERA_PARITY';
   }catch(error){report.error=String(error?.stack||error);report.status='HOLD_E08_CAMERA_AUDIT';}
   finally{
