@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R656 current exact Dot-only regression and tally
+
+- C03 compact two-host clearance retested since Bohr's optional owner context was integrated, with unchanged native positions, exact raw originals and full buttons. [R656 proof](./R656_C03_CURRENT_CONTEXT_REGRESSION.md). [R655 live checkpoint](./R655_ROUND9_CHECKPOINT.md) remains at 31/42 whole and 225/256 paired. No integrated Chat build or formal advancement.
+
 ## R653 exact Bohr host-boundary product package
 
 - 4/4 actual short Web owner windows keep the correct default; 2/2 disconnected scoped scenes keep new native shelf; B3/W01 regression 4/4, focused contract tests 2/2. [Evidence and separate visual HOLD](./R653_N02_EXACT_FILE_ORIGIN_AND_WEB_DEFAULT.md). Totals unchanged.
