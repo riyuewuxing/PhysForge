@@ -1,0 +1,16 @@
+# S02 Hall/Flow 390×640: owner boundary and open visual gate
+
+Product baseline: `7c15d83a0d898798d590fa0aa914c2d84d22672d`. This is an investigation checkpoint, not an acceptance or fix.
+
+## Existing actual evidence
+
+The two Web originals from [public run 48275212239, artifact 16269566386](https://github.com/riyuewuxing/PhysForge/actions/runs/48275212239/artifacts/16269566386) were produced at source `4f5f8a5a716efa9f19dfbea4ae26b6e9d1258e8e`, product `782bf2ead0d7735ffcd1dcdf57289a803ffa7097`. The previous receipt at `6f2dda21fb89401ca1ace20ce1c3c6ccb57d5984:docs/final-parallel/direct-manipulation-dot/S02_COMPACT_640_READOUT_HOLD_R19.md` records visually inspected original open-editor screenshots and the artifact ZIP SHA-256 `5ac76545462ae0598881183433457dd908d190f4163417246f8447669c1f5aa7`. Flow editor y=94–155.58, main diagram top=164.59; Hall editor y=94–165, diagram top=182.69; graph top=405 in both. The editor obscures right-hand scientific heading/subtitle. Geometric pass only covered diagram/chart, not canvas text. Original images have not been independently re-inspected during this checkpoint; this restates the pinned earlier inspection.
+
+## Concrete integration boundary
+
+- Product text is canvas-rendered in `simulations/stse-em-devices-suite/plugin.ts`, in the Hall/Flow summary and `sensorReadout` drawing block. The existing narrow-sensor path tries a wrapped left column and uses `finalY <= bound` before falling back to centered readout. Existing owner-lane calculation also resides in this model file. This investigation did not determine which condition caused fallback in the exact 390×640 Web screenshot; do not assume it.
+- Shared Web stage and editor layout belong to the Chat UI owner. Do not make shared-layout changes here. A model-local change must retain complete actual values, signs, units, instrument identity and model qualifiers and must not hide or shrink text into illegibility. The already adopted 390×844 Hall/Flow behavior and disconnected proof must remain unchanged.
+- A combined UI remedy, if no model-local arrangement fits, must make the actual expanded owner and **all painted scientific text**, diagram and chart simultaneously readable/reachable at 390×640. It must preserve keyboard, scroll access and current default geometry at 390×844, and neither change simulation state nor alter calibration.
+- For an exact regression use the two original scripts at the pinned R19 evidence commit, but add independently measured canvas text/ink bounds (including dynamic full-value strings) against the actual open-editor rectangle; retain untouched original screenshots for human visual check. Do not treat `PASS_LOCAL_DIAGRAM_CLEAR` as text coverage. Test Web **and** disconnected file and preserve full editor field access (Flow 2, Hall 4); include at least 390×640 and 390×844. Source, original images, reports, artifacts and SHA-256 must be pinned. Screen-device hardware remains untested.
+
+No candidate was committed: the source-only geometry does not establish a safe arrangement, and the existing evidence does not expose exact text-ink boxes. No new runner, user computer, local MCP, shared UI change, count promotion, or product acceptance was performed.
