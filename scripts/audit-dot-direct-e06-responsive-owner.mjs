@@ -13,11 +13,12 @@ const baseCommit = 'da5aebd6285fb578c65372c0c8f48601c9626daa';
 const out = path.join(root, 'artifacts/dot-direct-e06-responsive-owner');
 const exportDir = path.join(out, 'singlefile');
 const htmlFile = path.join(exportDir, 'e06-eddy-solid-vs-slotted.html');
-const sizes = [
+const allSizes = [
   { key: 'compact-1280x720', width: 1280, height: 720 },
   { key: 'portrait-390x844', width: 390, height: 844 },
   { key: 'uhd-3840x2160', width: 3840, height: 2160 }
 ];
+const sizes=process.env.PF_E06_PORTRAIT_ONLY==='1'?allSizes.filter(s=>s.key==='portrait-390x844'):allSizes;
 const groupIds = ['solid-board-damping', 'slotted-board-damping'];
 const labels = {
   'solid-board-damping': '整块铜板 · 等效阻尼率 γ',
@@ -270,6 +271,10 @@ async function auditHost(browser, site, host) {
         assert.equal(snapshot.rendered.mode, 'eddy-damping-compare');
         assert.equal(snapshot.rendered.t, 0, host + ' no playback at ' + size.key);
         const measured = {};
+        entry.preAssertionGroups=measured;
+        const portraitShot=path.join(out,host+'-'+size.key+'-painted-before-assertions.png');
+        const portraitBytes=await run.page.screenshot({path:portraitShot});
+        entry.beforeHitScreenshot={file:path.basename(portraitShot),bytes:portraitBytes.length,sha256:sha256(portraitBytes)};
         for (const group of groupIds) {
           const button = run.page.getByTestId('direct-scalar-' + group);
           assert.ok(await button.isVisible(), host + ' visible direct owner at ' + size.key + ': ' + group);
@@ -286,12 +291,14 @@ async function auditHost(browser, site, host) {
               ownerHidden: element.closest('[data-scalar-group]')?.hidden,
               buttonMinHeight: getComputedStyle(element).minHeight,
               centerHit: hit === element || element.contains(hit),
+              realHit:{testId:hit?.getAttribute('data-testid')??null,tag:hit?.tagName??null,group:hit?.closest('[data-scalar-group]')?.getAttribute('data-scalar-group')??null,text:hit?.textContent?.trim().slice(0,50)??null},
               scrollWidth: element.scrollWidth,
               clientWidth: element.clientWidth,
               scrollHeight: element.scrollHeight,
               clientHeight: element.clientHeight
             };
           });
+          measured[group] = m;
           assert.equal(m.owner, group, host + ' local DOM group identity ' + group);
           assert.equal(m.ownerHidden, false, host + ' visible group is not hidden ' + group);
           assert.ok(m.rect.left >= m.canvas.left - 1 && m.rect.top >= m.canvas.top - 1 &&
