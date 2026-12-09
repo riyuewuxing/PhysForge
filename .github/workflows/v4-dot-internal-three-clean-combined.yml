@@ -1,0 +1,231 @@
+name: PhysForge exact combined X01 E09 M01 staging guard
+on:
+  push:
+    branches: ['cloud/v4-direct-dot-internal-integrate-next-ci']
+    paths: ['.github/workflows/v4-dot-internal-three-clean-combined.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combined:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_SOURCE: c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf
+      PF_BASE: 9a1889381a4c7ec50bb0865dc3697f1e576d0e4b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PF_SOURCE }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Verify product/worktree and prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$PF_SOURCE"
+          test "$(git rev-parse HEAD~1)" = 0d70e2fa462f5a2d30a2bd80ebeb1fd6400139ed
+          test "$(git rev-parse HEAD~2)" = 5fd2b76d8ca8bc80c1221ee8050fe48dab03dbe5
+          test "$(git rev-parse HEAD~3)" = "$PF_BASE"
+          test "$(git diff --name-only "$PF_BASE" HEAD | paste -sd , -)" = "simulations/em-lc-rlc-oscillation/plugin.ts,simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts,simulations/exp-mechanics-error-lab/compactGraphTicks.ts,simulations/exp-mechanics-error-lab/plugin.ts,simulations/mech-kinematics-chase/plugin.ts"
+          test ! -e simulations/stse-em-launch-regen-brake
+          mkdir -p artifacts/premerge
+          printf 'combined=%s\nbase=%s\nrunner=%s\n' "$PF_SOURCE" "$PF_BASE" "$GITHUB_SHA" > artifacts/premerge/combined-source.txt
+          cat > artifacts/premerge/pinned-blobs.txt <<'BLOBS'
+          c74a066f9d2e1d5410e653f3f1791fc03673dd19  apps/singlefile-exporter/b4-compression.mjs
+          f179ca274a7827d69f73565e547e4f44a05a3da2  apps/singlefile-exporter/b4-standalone-han.mjs
+          0e8099e5bec793ccf75c72a2d57f983a6eec17bc  apps/singlefile-exporter/export.mjs
+          3aad5d21327169aa22163fa3553b8f52c4a504d3  apps/singlefile-exporter/src/SingleFileApp.tsx
+          d945bda06657007561fe8df7c890d5403dbf86a3  apps/web/src/components/DirectScalarControls.tsx
+          93f8643189ac67289b023a465b6768d25eb6dd9b  apps/web/src/components/SimulationStage.tsx
+          a50d601152c5f906aef2a2725f907eb4f9eb9ac1  apps/web/src/index.css
+          27fb029fe8df212b028ec4f9c239353bfa63d46b  packages/sim-sdk/src/controlHandles.ts
+          51a42df0ed7ba80f72205f35d013ee2d4d6b100d  packages/sim-sdk/src/index.ts
+          6dddf59a57557fb66e040ae4a11099a5794f7b9b  pnpm-lock.yaml
+          58e6085946fc267ab07559ff6f7de0a23daf90e4  simulations/catalog.ts
+          397bf53d60951261eb6621f2cd09e3cafd8e1abe  simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts
+          6b4f95473f5149826c856f9479e79f29061ed167  simulations/em-capacitor-millikan/layout.ts
+          c5b064d52a29255c72790c09e00353f19382552f  simulations/em-capacitor-millikan/plugin.ts
+          5dc54d4f8ae4e05366de7195b0a572e74a143c35  simulations/em-lc-rlc-oscillation/plugin.ts
+          e33ddb61611c8bb49a19e1f8989ac1f83f926fbd  simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts
+          525c04aed324425a2b5f1a026eda2a9588815219  simulations/exp-mechanics-error-lab/compactGraphTicks.ts
+          7e58c4f1187c0cad5e28ac2cf57f5b99da37393e  simulations/exp-mechanics-error-lab/plugin.ts
+          6215bf47ccb1d6d208c722374bca1a6fa605af5e  simulations/mech-kinematics-chase/plugin.ts
+          c8ad892c387c344cfce75f1ab6d541c7d2941da8  simulations/modern-photoelectric-compton/plugin.ts
+          00f64f7a0fd62fdb4bcd63bc49049765ae568b23  simulations/registry.ts
+          BLOBS
+          while read -r expected file; do
+            actual=$(git rev-parse "HEAD:$file")
+            if [ "$actual" != "$expected" ]; then printf 'Expected %s %s; actual %s\n' "$expected" "$file" "$actual"; exit 1; fi
+          done < artifacts/premerge/pinned-blobs.txt
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Pin the already-verified packaging font fixture
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+      - name: Verify exact combined Web and File types and build of the Web dependency closure
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+      - name: B4 only two raw HTML exports, unchanged 2500000-byte ceiling
+        run: |
+          cat > scripts/audit-dot-combined-b4-cap.mjs <<'JS'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { execFileSync, spawnSync } from 'node:child_process';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { fileURLToPath } from 'node:url';
+          
+          // Evidence-only size envelope: exactly two previously approved B4 classroom fixtures.
+          // No browser, time advancement, parameter edits, or other model exports.
+          const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+          const MODEL = 'builder-mechanics-lab';
+          const PRESETS = Object.freeze(['elastic-equal-mass', 'inelastic-collision']);
+          const BYTE_LIMIT = 2_500_000;
+          const ADAPTER_PATH = 'apps/singlefile-exporter/src/SingleFileApp.tsx';
+          const EXPORTER_PATH = 'apps/singlefile-exporter/export.mjs';
+          const EXPECTED_ADAPTER_BLOB = '3aad5d21327169aa22163fa3553b8f52c4a504d3';
+          const EXPECTED_EXPORTER_BLOB = '0e8099e5bec793ccf75c72a2d57f983a6eec17bc';
+          const EXPORTER = path.join(ROOT, EXPORTER_PATH);
+          const OUTPUT_DIR = path.join(ROOT, 'artifacts', 'b4-combined-cap-files');
+          const RECEIPT = path.join(ROOT, 'artifacts', 'premerge', 'b4-combined-cap-receipt.json');
+          
+          function gitBlob(pathInRepo) {
+            return execFileSync('git', ['rev-parse', `HEAD:${pathInRepo}`], {
+              cwd: ROOT,
+              encoding: 'utf8',
+              stdio: ['ignore', 'pipe', 'inherit']
+            }).trim();
+          }
+          
+          assert.deepEqual(PRESETS, ['elastic-equal-mass', 'inelastic-collision']);
+          assert.equal(new Set(PRESETS).size, 2);
+          assert.equal(gitBlob(ADAPTER_PATH), EXPECTED_ADAPTER_BLOB, 'SingleFileApp adapter pin changed; stop and re-review');
+          assert.equal(gitBlob(EXPORTER_PATH), EXPECTED_EXPORTER_BLOB, 'single-file exporter pin changed; stop and re-review');
+          assert.ok(fs.existsSync(EXPORTER), 'pinned exporter must exist');
+          
+          fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
+          fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+          fs.mkdirSync(path.dirname(RECEIPT), { recursive: true });
+          
+          const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
+            cwd: ROOT,
+            encoding: 'utf8'
+          }).trim();
+          const rows = [];
+          
+          for (const preset of PRESETS) {
+            const outputPath = path.join(OUTPUT_DIR, `${preset}.html`);
+            const child = spawnSync(process.execPath, [
+              EXPORTER,
+              '--model', MODEL,
+              '--preset', preset,
+              '--out', outputPath
+            ], { cwd: ROOT, encoding: 'utf8' });
+          
+            if (child.stdout) process.stdout.write(child.stdout);
+            if (child.stderr) process.stderr.write(child.stderr);
+          
+            const exists = fs.existsSync(outputPath) && fs.statSync(outputPath).isFile();
+            const bytes = exists ? fs.statSync(outputPath).size : null;
+            const sha256 = exists
+              ? createHash('sha256').update(fs.readFileSync(outputPath)).digest('hex')
+              : null;
+            rows.push({
+              model: MODEL,
+              preset,
+              exportExitCode: child.status,
+              exportSignal: child.signal,
+              exportError: child.error?.message ?? null,
+              exists,
+              bytes,
+              byteLimit: BYTE_LIMIT,
+              withinLimit: exists && bytes <= BYTE_LIMIT,
+              sha256
+            });
+          }
+          
+          const actualFiles = fs.readdirSync(OUTPUT_DIR).sort();
+          const expectedFiles = PRESETS.map(preset => `${preset}.html`).sort();
+          
+          const receipt = {
+            scope: 'size-only single-file export; no browser or physics execution',
+            sourceCommit,
+            model: MODEL,
+            presets: PRESETS,
+            byteLimit: BYTE_LIMIT,
+            adapter: { path: ADAPTER_PATH, expectedBlob: EXPECTED_ADAPTER_BLOB },
+            exporter: { path: EXPORTER_PATH, expectedBlob: EXPECTED_EXPORTER_BLOB },
+            observedOutputFiles: actualFiles,
+            results: rows
+          };
+          fs.writeFileSync(RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`);
+          
+          assert.deepEqual(actualFiles, expectedFiles,
+            'output directory must contain exactly the two authorized B4 fixture HTML files');
+          for (const row of rows) {
+            assert.equal(row.exportExitCode, 0, `${row.preset}: exporter must exit successfully`);
+            assert.equal(row.exists, true, `${row.preset}: expected exported HTML`);
+            assert.ok(row.bytes > 0, `${row.preset}: empty output is invalid`);
+            assert.ok(row.bytes <= BYTE_LIMIT,
+              `${row.preset}: ${row.bytes} bytes exceeds the hard ${BYTE_LIMIT}-byte cap`);
+            assert.match(row.sha256, /^[a-f0-9]{64}$/);
+          }
+          
+          console.log(JSON.stringify({ receipt: path.relative(ROOT, RECEIPT), ...receipt }, null, 2));
+          JS
+          node --check scripts/audit-dot-combined-b4-cap.mjs
+          timeout 180 node scripts/audit-dot-combined-b4-cap.mjs
+          rm scripts/audit-dot-combined-b4-cap.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: three-clean-stage-guard
+          path: |
+            artifacts/premerge/
+            artifacts/b4-combined-cap-files/
+          if-no-files-found: error
+          retention-days: 14
