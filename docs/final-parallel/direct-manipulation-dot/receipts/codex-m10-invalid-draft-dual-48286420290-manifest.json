@@ -21,7 +21,7 @@
     "sha256": "7c37b9fce0040e2629eddf188697f80385e74d1a2507d8abd13e2381df330a8c"
   },
   "source": {
-    "path": "scripts/audit-dot-m10-invalid-terra.mjs",
+    "path": "scripts/audit-dot-codex-m10-invalid-draft-dual.mjs",
     "sha256": "bb33968d7c5ef14a07336094e9ab2f6cdfae377a2618ae231814f0171960c5a7"
   },
   "offlineFixture": {
