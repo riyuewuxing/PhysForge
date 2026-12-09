@@ -57,15 +57,49 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
       {id:'n01-photo-reference',label:'同材料参考',keys:['freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])],
         position:{x:2.25,y:.35},requiredLayer:'characteristic'}
     ];
-  if(!v||!Number.isFinite(p.wavelengthNm)||p.wavelengthNm<380||p.wavelengthNm>780||
-    v.width<355||v.width>400||v.height<470||v.height>645||v.height<1.24*v.width)return groups;
+  const sameFrequencyBright=p.mode==='photoelectric'&&p.cathodeMetal==='Na'&&p.wavelengthNm===405&&
+    p.intensityRel===3&&p.anodeVoltageV===2&&p.freezeRefEnabled===true&&
+    p.refWavelengthNm===405&&p.refIntensityRel===1;
+  // This stock's lower-left reference chip shares a measured editor shelf with
+  // the other two controls in the 390x640 stage, so later editors must paint
+  // above it while open. No other N01 preset changes owner stacking order.
+  const visibleGroups=sameFrequencyBright?[groups[2]!,groups[0]!,groups[1]!]:groups;
+  if(!Number.isFinite(p.wavelengthNm)||p.wavelengthNm<380||p.wavelengthNm>780)return groups;
+  if(!v)return visibleGroups;
+  // In the 390x640 Web presentation, the actual canvas is 390x350 after its
+  // header and formula dock. Keep owner chips in the blank top band and their
+  // scrollable editors in the blank bottom band; the model drawing fills the
+  // middle, so world-anchored fallback labels cover real plotted science.
+  if(v.width>=389&&v.width<=391&&v.height>=349&&v.height<=351){
+    const layout={
+      'n01-photo-source':{x:88,y:20,top:275,bottom:350,editorWidth:92},
+      'n01-photo-cathode':{x:5,y:20,top:275,bottom:350,editorWidth:92},
+      'n01-photo-reference':{x:5,y:310,top:275,bottom:350,editorWidth:108}
+    } as const;
+    // The reference chip shares the clear lower-left shelf with its editor.
+    // Keep it first so either top-row editor is painted above that chip while open.
+    return visibleGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
+  }
+  // This exact visible stock uses the 370x395 canvas measured inside the
+  // 390x640 standalone export. Keep its controls in the top and bottom blank
+  // lanes. The same-page Web canvas is 390x350 and uses the branch above.
+  if(sameFrequencyBright&&
+    v.width>=369&&v.width<=371&&v.height>=394&&v.height<=396){
+    const layout={
+      'n01-photo-source':{x:88,y:20,top:320,bottom:395,editorWidth:92},
+      'n01-photo-cathode':{x:5,y:20,top:320,bottom:395,editorWidth:92},
+      'n01-photo-reference':{x:5,y:365,top:320,bottom:395,editorWidth:108}
+    } as const;
+    return visibleGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
+  }
+  if(v.width<355||v.width>400||v.height<470||v.height>645||v.height<1.24*v.width)return visibleGroups;
   const shortDiscCanvas=v.width>=369&&v.width<=371&&v.height>=598&&v.height<=602;
   const lanes=[
     {x:6,top:Math.round(v.height*.41),bottom:Math.round(v.height*.58),editorWidth:v.width<=378&&v.height<=506?88:92},
     {x:shortDiscCanvas?5:6,top:Math.round(v.height*(shortDiscCanvas ? .055 : .19)),bottom:Math.round(v.height*(shortDiscCanvas ? .20 : .37)),editorWidth:shortDiscCanvas ? 88 : 92},
     {x:v.width-86,top:Math.round(v.height*.15),bottom:Math.round(v.height*.36),editorWidth:108}
   ];
-  return groups.map((g,index)=>{const l=lanes[index]!;return {...g,ownerLane:{...l,y:l.top+20}}});
+  return visibleGroups.map(g=>{const l=lanes[groups.findIndex(x=>x.id===g.id)]!;return {...g,ownerLane:{...l,y:l.top+20}}});
 }
 
 export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPlugin<
