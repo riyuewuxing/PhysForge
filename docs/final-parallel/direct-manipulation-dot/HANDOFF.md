@@ -1,5 +1,13 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R592 — Round 8 durable intermediate checkpoint
+
+- Last delivered user checkpoint at Beijing 09:23 was 28/42 whole and 224/256 paired; ledger still **28/42 whole**, **224/256 paired**, **225 Web**, **224 file** at this checkpoint. Native E10 WebGL geometry ray, layer negatives and true touch now witnessed; only the unpreset classroom parallel-wire geometry check remains for E10, running R591. Do not re-run any of its nine paired stocks.
+- E08 prior scripts proved owners individually reachable but I inspected the paired originals and found the compact overlapping science text. Narrow controls moved outside the actual diagram; tests 24/24 at R585, compact current-snapshot visual witness in R590 pending. R589 fixes an isolation regression caused by the previous E03-only shared-host literal. Keep the standalone conservative guard.
+- E03 26/27 safe stationary presentation rows (11 R576 +15 R584); only compact tilted Web owner remained. Its offline counterpart tooltip now passed after relocation. N02 two fullscreen widths passed; one compact label relocation is awaiting R590. C03 static Web read-only owner passed (R587); its file-only check was blocked by the bundle guard, not physics, and only file is rerun. B1 one approved read-only native owner reached on both hosts, no additional physics or stock promotion.
+- T02 shared UI boundary and 1024/DPR2 raw evidence documented in the adjacent R582 reconciliation. No global UI changes. R592 checks only the two last-known near-cap B4 files after shared bundle changes, no browser or physics replays.
+- Luna Max branches continue independently through hour boundaries. Do not add unverified scopes; preserve main, formal V4, inherited holds, and restricted-scope boundaries.
+
 ## R575 — E10 signed classroom Web evidence closes the two remaining preset pairs
 
 - Exact reference: [public run 48203825202](https://github.com/riyuewuxing/PhysForge/actions/runs/48203825202), source `733bf61c32e98c5117eda65a7162e3214e7381e3`, [original artifact 16236368622](https://github.com/riyuewuxing/PhysForge/actions/runs/48203825202/artifacts/16236368622). ZIP CRC and ten original PNG hashes verified. ZIP SHA-256 `7110346174d54d3cae398d65e586a400f4889a5aaa96e6a16808ae99f2b5c2e1`; report SHA-256 `0bbfdc33d1ed1c618dff83e342a2115dce6ae0e71c01a7f42a8b9f926e2053cc`.
