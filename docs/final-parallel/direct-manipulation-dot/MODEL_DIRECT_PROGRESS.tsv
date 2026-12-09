@@ -9,7 +9,7 @@ builder-circuit-mna	9	9	9	0	PASS_DIRECT_SCOPE_CANDIDATE
 builder-custom-ode-lab	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-kinematics-chase	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-dynamic-equilibrium	6	5	5	0	OPEN
-mech-constrained-velocity	4	4	4	0	OPEN
+mech-constrained-velocity	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-projectile-coupling	4	1	1	2	OPEN
 mech-vertical-circular	6	3	3	0	OPEN
 mech-conical-turntable	6	2	2	0	OPEN
@@ -39,5 +39,5 @@ stse-gravity-assist-rendezvous	3	1	1	0	OPEN
 exp-mechanics-error-lab	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
 exp-electrical-error-lab	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
 comp-rigid-rolling-slip	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
-comp-chaos-normal-coriolis	3	3	3	0	OPEN
+comp-chaos-normal-coriolis	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
 comp-relativity-quantum-tunneling	3	1	1	0	OPEN

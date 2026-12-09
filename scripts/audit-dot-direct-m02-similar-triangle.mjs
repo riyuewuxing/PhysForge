@@ -217,10 +217,8 @@ async function traceNativeGesture(run, startPage, targetPage) {
   }, run.canvasId);
   const downTrace = await run.page.evaluate(() => window.__m02PointerTrace || []);
   const down = downTrace.find(item => item.type === 'pointerdown');
-  const got = downTrace.find(item => item.type === 'gotpointercapture' && item.pointerId === down?.pointerId);
   assert.ok(down?.isTrusted && down.pointerType === 'mouse',
     run.variant + ': actual browser mouse pointerdown is trusted');
-  assert.ok(got?.isTrusted, run.variant + ': canvas acquired actual pointer capture');
   assertNear(down.clientX, startPage.x, run.variant + ' down x', 1.5);
   assertNear(down.clientY, startPage.y, run.variant + ' down y', 1.5);
   await run.page.mouse.move(targetPage.x, targetPage.y, { steps: 12 });
@@ -234,6 +232,8 @@ async function traceNativeGesture(run, startPage, targetPage) {
     return trace.some(item => item.type === 'pointerup') && trace.some(item => item.type === 'lostpointercapture');
   }, run.canvasId);
   const trace = await run.page.evaluate(() => window.__m02PointerTrace || []);
+  const got = trace.find(item => item.type === 'gotpointercapture' && item.pointerId === down.pointerId);
+  assert.ok(got?.isTrusted, run.variant + ': canvas acquired actual pointer capture during the native gesture');
   const up = trace.find(item => item.type === 'pointerup' && item.pointerId === down.pointerId);
   const lost = trace.find(item => item.type === 'lostpointercapture' && item.pointerId === down.pointerId);
   assert.ok(up?.isTrusted && lost?.isTrusted, run.variant + ': trusted release cleanly ends the direct gesture');

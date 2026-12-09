@@ -45,7 +45,7 @@ async function main(){
       await selectPreset(page,f.preset,true);
      }
      const cv=page.getByTestId(id),read=()=>cv.evaluate(e=>JSON.parse(e.dataset.equilibriumRendered||'null'));
-     await page.waitForFunction(({id,mode})=>{const x=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.equilibriumRendered||'null');return x?.solutionDefined===1&&x.angleDeg===deg&&x.t===0;},{id,deg:f.deg});
+     await page.waitForFunction(({id,deg})=>{const x=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.equilibriumRendered||'null');return x?.solutionDefined===1&&x.angleDeg===deg&&x.t===0;},{id,deg:f.deg});
      const before=await read();
      const big=offline?page.getByRole('button',{name:'大屏模式',exact:true}):null;
      if(offline){
