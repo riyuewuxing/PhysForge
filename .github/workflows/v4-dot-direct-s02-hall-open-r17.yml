@@ -32,7 +32,6 @@ jobs:
           test ! -e simulations/stse-em-launch-regen-brake
           python3 - <<'PY'
           from pathlib import Path
-          import re
 
           registry = Path("simulations/registry.ts")
           text = registry.read_text()
@@ -46,9 +45,10 @@ jobs:
 
           catalog = Path("simulations/catalog.ts")
           text = catalog.read_text()
-          pattern = r"(?m)^  \\{\\n    meta: \\{\\n      id: 'stse-em-launch-regen-brake',[\\s\\S]*?^  \\},\\n(?=  \\{)"
-          text2, count = re.subn(pattern, "", text, count=1)
-          assert count == 1, "exact S03 catalog row not found uniquely"
+          start_marker = "  {\\n    meta: {\\n      id: 'stse-em-launch-regen-brake',"
+          start = text.index(start_marker)
+          end = text.index("\\n  },\\n", start) + len("\\n  },\\n")
+          text2 = text[:start] + text[end:]
           assert "id: 'stse-em-launch-regen-brake'" not in text2
           catalog.write_text(text2)
 
