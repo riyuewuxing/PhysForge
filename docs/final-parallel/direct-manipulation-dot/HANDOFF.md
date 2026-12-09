@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R643 verified keyboard and short presentation boundaries
+
+- C03 native compact keyboard cancellation verified on Web and file; opened popup visually covered scientific geometry. N02 exact short Web presentation trigger new HOLD; prior disconnected fix and unchanged Web taller views preserved. See [C03](./R643_C03_KEYBOARD_AND_COMPACT_OPEN_EDITOR.md) and [N02](./R643_N02_SHORT_WEB_OWNER_HOLD.md). Counts unchanged.
+
 ## R639 T02 open-inspector reachability witness
 
 - Actual T02 native compact Web inspector-open click surface: 7/7 scalar owners and 5/5 applicable canvas handle surfaces; no new gesture/parameter/whole signoff. [Verified build and raw report](./R639_T02_COMPACT_INSPECTOR_OWNER_SURFACES.md); shared geometry still open and other UI line unchanged.
