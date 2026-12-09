@@ -1,0 +1,5 @@
+# R562: camera and genuine native cancellation for permitted M08 modes only
+
+The existing disconnected camera adapter now opts in only the safe classroom sphere and human/boat mode values; no other M08 mode or app model is newly enabled. During a manual camera action it retains the view until normal existing preset/reset. Web wheel now respects an actual prediction mask for those same modes. No changes to layout, shared styles, physics, warnings, launch features or other mode catalog. Web exact new blob `b01ecda1b2867e36848d2717266c0add165ea6d2`, standalone exact new blob `c70e31658821766ade463269eca4c23b2eec9ac4`.
+
+The targeted public proof exercises human/boat true native background camera with immobile physical inputs and a safe sphere's physically owned restitution rail, trusted native active capture/cancel and exact no-op; nothing else. Active stage and physics receipts are kept separate. Two closest B4 raw HTML sizes are rechecked due common host changes. No other review status changed before actual artifacts.

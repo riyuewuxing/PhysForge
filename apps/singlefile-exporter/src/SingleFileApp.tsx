@@ -185,7 +185,7 @@ const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&target
 const initialApparatusDrag=eddySlice||advancedSlice||inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||wireSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
-const nativeCameraGestures=transformerSlice||eddySlice||turntableSlice||wireSlice||springSlice||generatorSlice||verticalSlice||equilibriumSlice||advancedSlice||inductionScope||mechanicsSlice||atomicSlice||odeSlice||constrainedSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
+const nativeCameraGestures=collisionSlice||transformerSlice||eddySlice||turntableSlice||wireSlice||springSlice||generatorSlice||verticalSlice||equilibriumSlice||advancedSlice||inductionScope||mechanicsSlice||atomicSlice||odeSlice||constrainedSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
 const directCanvasSlice=transformerSlice||opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Only reviewed smooth, horizontal classroom rod layouts get native geometry.
 const horizontalInductionGuide=(p:ParamRecord)=>p.frictionMu===0&&p.inclineDeg===0;
@@ -199,7 +199,7 @@ const authoredOdeDirect=(p:ParamRecord)=>p.template==='harmonic-custom'||p.templ
   (p.template==='custom-expr'&&p.exprText==='-(k * x + 2 * x^3) / m - gamma * v + A * cos(w * t)');
 const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||passiveInductionSingle(p)||classroomInductionDouble(p)||classroomInductionDrivenCap(p))&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||authoredOdeDirect(p))&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
 // E06 only opts in its physical damped-pendulum classroom apparatus.
-const classroomCanvasModeAllowed=(p:ParamRecord)=>(!eddySlice||p.mode==='eddy-damping-compare')&&(!transformerSlice||p.mode==='multi-tap-transformer');
+const classroomCanvasModeAllowed=(p:ParamRecord)=>(!eddySlice||p.mode==='eddy-damping-compare')&&(!transformerSlice||p.mode==='multi-tap-transformer')&&(!collisionSlice||p.mode==='collision-1d'||p.mode==='collision-2d-oblique'||p.mode==='boat-recoil');
 // Keep the additional camera behavior inside the already eligible classroom slices.
 const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&classroomCanvasModeAllowed(p)&&
   (!inductionScope||passiveInductionSingle(p))&&(!mechanicsSlice||directPhaseAllowed(p))&&(!atomicSlice||p.mode==='bohr')&&(!odeSlice||authoredOdeDirect(p))&&(!wireSlice||p.mode==='faraday-disk');
@@ -511,7 +511,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.springBoundsFit(s,p,v,safe)){const next=model.fitSpringViewport(s,p,v,safe);if(next)viewportRef.current=next;}
     }
-    if(collisionSlice&&drawState!==null&&!directDragRef.current){
+    if(collisionSlice&&drawState!==null&&!directDragRef.current&&!rollingManualView.current){
       const model=targetPlugin as unknown as CollisionSlicePlugin,v=viewportRef.current,s=drawState as CollisionRecoilState,p=pm as CollisionRecoilParams;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.collisionBoundsFit(s,p,v,safe)){const next=model.fitCollisionViewport(s,p,v,safe);if(next)viewportRef.current=next;}
@@ -1431,7 +1431,7 @@ export const SingleFileApp: React.FC = () => {
           <div className="text-xs font-bold" style={{color:"var(--pf-accent)"}}>课堂预设速切</div>
           {(waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake'))?<select data-testid={orbitCompareSlice?'sf-f07-presets':regenSlice?'sf-f06-presets':nuclearSlice?'sf-f05-presets':atomicSlice?'sf-f04-presets':quantumSlice?'sf-f03-presets':thermalCycleSlice?'sf-f02-presets':thermoSlice?'sf-f01-presets':'sf-o01-presets'} aria-label="课堂预设" value={activePresetId??''} onChange={e=>{
               const preset=targetPlugin.presets.find(p=>p.id===e.target.value);if(!preset)return;
-              if(waveOpticsSlice||inductionScope||mechanicsSlice||odeSlice||constrainedSlice||advancedSlice||equilibriumSlice||verticalSlice||generatorSlice||springSlice||wireSlice||turntableSlice||eddySlice||transformerSlice)rollingManualView.current=false;
+              if(waveOpticsSlice||inductionScope||mechanicsSlice||odeSlice||constrainedSlice||advancedSlice||equilibriumSlice||verticalSlice||generatorSlice||springSlice||wireSlice||turntableSlice||eddySlice||transformerSlice||collisionSlice)rollingManualView.current=false;
               setActivePresetId(preset.id);setParams(resolvePluginParams(targetPlugin.paramSchema,preset.params));
               if(preset.visibleLayers?.length)setActiveLayers([...preset.visibleLayers]);
               setIsPlaying(false);setScrubTime(null);setResetNonce(n=>n+1);
