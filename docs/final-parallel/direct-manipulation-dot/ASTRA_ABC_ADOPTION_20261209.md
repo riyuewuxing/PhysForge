@@ -1,0 +1,11 @@
+# PhysForge Astra A/B/C product adoption — 2026-12-09
+
+- Starting direct branch: `b967c00748ff5d50ee9fe7f7327e4a253940eadf`.
+- Validated and adopted direct branch: `d4ca51a28684962c7bda8cee703a237776c35faf`, non-forced compare-and-swap, +4/0, exactly 22 model files across 11 models. No shared app path, runner, formal ledger, release, deploy or main change.
+- [Public validation run 48313434066](https://github.com/riyuewuxing/PhysForge/actions/runs/48313434066), job 148336371599, workflow-source `274aa61c2796357aca6e22ab017f051f23be02e9`. All 8 explicitly affected regression files ran, 50/50 passed; Web and standalone TypeScript checks and the Web production build passed. Prior scoped browser witnesses stay bounded to their exact product blobs and physical cases; this is not a new whole-model browser run.
+- [Validation artifact 16290766910](https://github.com/riyuewuxing/PhysForge/actions/runs/48313434066/artifacts/16290766910) — ZIP SHA-256 `4baeeacfd8db7d21ad774d342fa5576a472ea7ce1f2027f8f7d0bdfc6b4743d3`. The two exact B4 size outputs were 2,499,728 and 2,499,729 bytes under the existing 2,500,000-byte ceiling. This is a size-only guard.
+- [Package A scoped scientific and browser evidence](https://github.com/riyuewuxing/PhysForge/blob/d54b2a0dfcc56190ee54717a41beca7d70208147/docs/final-parallel/direct-manipulation-dot/package-a-final/HANDOFF.md)
+- [Package B scoped evidence](https://github.com/riyuewuxing/PhysForge/blob/fbcdde902114d56366d955434cb3543619773ee4/docs/final-parallel/direct-manipulation-dot/astra-final-b/DELIVERY.md). The later X02 open source-editor correction is **not** in this adoption, only the verified closed-chart and S02 work.
+- [Package C exact file allowlist and evidence](https://github.com/riyuewuxing/PhysForge/blob/e3287c428222e18d34d1e114f8a61e91940c1132/docs/final-parallel/direct-manipulation-dot/astra-final-c/FINAL_C_STATUS.json)
+
+No formal count was promoted. The machine-ledger baseline stays 31/42 model-scope candidates and 225/256 paired stock rows. Package-specific HOLD, NOT_RUN, hardware and out-of-scope exclusions remain as documented. The authorized public runner did not check out, read or build the excluded module; registry and catalog removals were temporary fixture operations only.
