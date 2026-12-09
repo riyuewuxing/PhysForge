@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R601 verified milestone
+
+- **30/42 whole, 225/256 paired, 225 Web, 225 file.** S01 gained the disconnected native initial-particle-angle exercise in one approved classroom stock only. [R601 actual evidence](./R601_S01_SAFE_FILE_NATIVE_ANGLE.md).
+- Await current R600 compact results for remaining safe M04 owner and Hall/flow presentation. Do not rerun the passing stationary offline scenes. No broader claim for S01, C03, E03, N02 or S02.
+
 ## R598 whole-model milestone
 
 - **30/42 whole, 224/256 paired, 225 Web, 224 file.** E08 is genuinely closed on the direct specialty after current compact disconnected gestures and the earlier first-hand text-clearance repair. [Exact evidence](./R598_E08_WHOLE_DIRECT_SPECIALTY.md).
