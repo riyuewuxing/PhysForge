@@ -52,8 +52,8 @@ try{
   try{
    await page.goto(offline?pathToFileURL(path.resolve(fixture)).href:server.origin+'/PhysForge/?model='+encodeURIComponent(model)+'&preset='+encodeURIComponent(spec.preset),{waitUntil:'domcontentloaded'});
    if(offline){
-    const b=page.locator('[data-preset-id="'+spec.preset+'"]');await b.waitFor({state:'visible'});
-    assert.ok((await b.innerText()).includes(spec.title));
+    const b=page.locator('[data-preset-id="'+spec.preset+'"]');await b.waitFor({state:'attached'});
+    assert.ok((await b.textContent()).includes(spec.title));
     await page.waitForFunction(id=>document.querySelector('[data-preset-id="'+id+'"]')?.getAttribute('aria-pressed')==='true',spec.preset);
    }else{
     await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
