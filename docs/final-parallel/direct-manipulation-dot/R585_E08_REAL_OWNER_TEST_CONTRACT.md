@@ -1,0 +1,3 @@
+# R585 – Keep E08 tests aligned to the real model-owned controls
+
+R581 failed before Playwright: scoped DirectScalarGroups suite passed 5/5, while four inherited engine-test layout cases still demanded the intentionally removed generic rail and its instructional text. Public run 48205220839, pre-browser artifact 16238556204, ZIP CRC clean `35021fdb64cdc7cac6a8abfcd64e458f4b9a1215776781ffeb7eb2ee6ad82e37`. Replace only these obsolete product assertions with the actual physical owner, fixed source geometry, mode-appropriate controls and explicit inspector-only k₁ domain. Existing output, unit, signs, portrait/readout-order, conservation and invalid-state assertions remain in place. New runtime gate remains required; nothing was promoted on the prior run.

@@ -1,6 +1,6 @@
 import { resolvePluginParams } from '@physforge/sim-sdk';
 import { describe, expect, it } from 'vitest';
-import { emTransformerGridPlugin, fitTransformerViewport, transformerBoundsFit, transformerScene } from './plugin.js';
+import { emTransformerGridPlugin, fitTransformerViewport, transformerBoundsFit, transformerDirectScalarGroups, transformerScene } from './plugin.js';
 import { transformerGridPresets } from './presets.js';
 import {
   createInitialState,
@@ -154,7 +154,7 @@ it('does not publish invalid numeric sentinels or undefined efficiency as observ
   expect(idle.efficiencyDefined).toBe(0);expect(idle.efficiencyPct).toBeUndefined();expect(idle.efficiency).toBeUndefined();
 });
 
-it('E08 multi-winding power ledger and adjustment rail occupy distinct authored rows',()=>{
+it('E08 multi-winding power ledger stays distinct from its real primary resistor owner',()=>{
   const p=getPreset(0),s=createInitialState(p),layers=new Set(['topology','powerWaterfall']);
   const marks=transformerScene(s,p,layers).map(m=>m.primitive);
   const text=marks.filter(q=>q.kind==='text');
@@ -162,13 +162,15 @@ it('E08 multi-winding power ledger and adjustment rail occupy distinct authored 
   const total=text.find(q=>q.text.startsWith('电源 '));
   const efficiency=text.find(q=>q.text.startsWith('效率 '));
   const secondary3=text.find(q=>q.text.startsWith('I₃='));
-  const rail=emTransformerGridPlugin.getControlHandles!(s,p)[0]!;
+  const resistor=transformerDirectScalarGroups(p).find(g=>g.id==='e08-primary-resistor')!;
   expect(bar?.kind).toBe('rect');
   if(!bar||bar.kind!=='rect'||!total||!efficiency||!secondary3)throw Error('missing teaching marks');
   expect(total.y).toBeGreaterThan(bar.y+bar.height+.1);
   expect(secondary3.y).toBeGreaterThan(total.y+.4);
   expect(efficiency.y).toBeLessThan(bar.y-.1);
-  expect(rail.position.y).toBeLessThan(efficiency.y-.2);
+  expect(resistor.keys).toEqual(['primaryR0']);
+  expect(resistor.requiredLayer).toBe('topology');
+  expect(resistor.position.y).toBeGreaterThan(total.y+.4);
   expect(total.text).toContain(s.current.pInW.toFixed(1));
 });
 
@@ -177,13 +179,17 @@ describe('E08 portrait workbench composition',()=>{
   const phone={width:390,height:844,dpr:2,scale:1,offsetX:0,offsetY:0};
   const safe={left:30,right:360,top:24,bottom:820};
 
-  it('fits the complete portrait bounds while keeping the adjustment rail in its hit-test world row',()=>{
+  it('fits complete portrait bounds while preserving real component anchors',()=>{
     for(const preset of transformerGridPresets){
       const p=getPreset(transformerGridPresets.indexOf(preset));
       const fitted=fitTransformerViewport(phone,safe,p);
       expect(fitted).not.toBeNull();
       expect(transformerBoundsFit(fitted!,safe,p)).toBe(true);
-      expect(emTransformerGridPlugin.getControlHandles!(createInitialState(p),p)[0]?.position.y).toBe(-2.22);
+      const actual=transformerDirectScalarGroups(p,fitted!);
+      const authored=transformerDirectScalarGroups(p,{width:phone.width,height:phone.height});
+      expect(actual.map(g=>[g.id,g.position,g.keys])).toEqual(authored.map(g=>[g.id,g.position,g.keys]));
+      expect(actual).toHaveLength(p.mode==='multi-tap-transformer'?8:2);
+      expect(actual.every(g=>g.requiredLayer==='topology')).toBe(true);
     }
   });
 
@@ -201,15 +207,17 @@ describe('E08 portrait workbench composition',()=>{
       expect(text.some(row=>row.includes('I₃='))).toBe(true);
       expect(text.some(row=>row.startsWith('副边 3')&&row.includes('R₃='))).toBe(true);
       expect(text.some(row=>row.startsWith('P₀='))).toBe(true);
-      expect(text).toContain('拖动滑轨调节 R₀（0–30 Ω）');
+      expect(text.some(label=>label.includes('拖动滑轨'))).toBe(false);
       const readoutY=marks.filter((mark)=>mark.kind==='text'&&/^(U₀=|I₁=|U₂=|I₂=|U₃=|I₃=|P₀=|P₂=)/.test(mark.text)).map(mark=>mark.kind==='text'?mark.y:0);
       expect(new Set(readoutY).size).toBe(readoutY.length);
       const find=(prefix:string)=>marks.find(mark=>mark.kind==='text'&&mark.text.startsWith(prefix))!;
       const ordered=['原边','U₀=','I₁=','副边 2','U₂=','I₂=','N=','副边 3','U₃=','I₃=','功率账本','P₀=','P₂=','I₁²R₀=','基准：'];
       for(let i=1;i<ordered.length;i++)expect(find(ordered[i-1]!).y-find(ordered[i]!).y).toBeGreaterThanOrEqual(.70);
       expect(find('U₁=').x-find('U₀=').x).toBeGreaterThan(3.8);
-      expect(find('拖动滑轨').x-find('基准：').x).toBeGreaterThan(6);
-      expect(find('拖动滑轨').y-emTransformerGridPlugin.getControlHandles!(s,p)[0]!.position.y).toBeGreaterThan(.6);
+      const local=transformerDirectScalarGroups(p,{width:phone.width,height:phone.height}).find(g=>g.id==='e08-primary-resistor')!;
+      expect(local.keys).toEqual(['primaryR0']);
+      expect(local.position.y-find('基准：').y).toBeGreaterThan(8);
+      expect(emTransformerGridPlugin.getParamFields!(p).find(f=>f.key==='primaryR0')).toMatchObject({min:0,max:30,step:2});
     }
   });
 
@@ -218,10 +226,12 @@ describe('E08 portrait workbench composition',()=>{
     const values=transformerScene(validState,valid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text').map(mark=>mark.kind==='text'?mark.text:'');
     for(const fragment of ['U₀=','P发=','U送=','I线=','压降=','线损=','U受=','U用户=','P用户='])
       expect(values.some(row=>row.includes(fragment))).toBe(true);
-    expect(values).toContain('拖动滑轨调节升压比 k₁（5–40）');
+    expect(values.some(label=>label.includes('拖动滑轨'))).toBe(false);
+    expect(transformerDirectScalarGroups(valid,{width:phone.width,height:phone.height}).flatMap(g=>g.keys)).toEqual(['sourceU0','genPowerKw','lineResistanceR']);
+    expect(emTransformerGridPlugin.getParamFields!(valid).find(f=>f.key==='stepUpRatioK1')).toMatchObject({min:5,max:40,step:5});
     const marks=transformerScene(validState,valid,layers,true).map(mark=>mark.primitive).filter(mark=>mark.kind==='text');
     const find=(prefix:string)=>marks.find(mark=>mark.kind==='text'&&mark.text.startsWith(prefix))!;
-    const order=['恒送端功率','发电机','U₀=','升压变压器','U送=','输电线','压降=','受端','U受=','P用户=','功率分配','P发=','线损=','k=10 基准线损','拖动滑轨'];
+    const order=['恒送端功率','发电机','U₀=','升压变压器','U送=','输电线','压降=','受端','U受=','P用户=','功率分配','P发=','线损=','k=10 基准线损'];
     for(let i=1;i<order.length;i++)expect(find(order[i-1]!).y-find(order[i]!).y).toBeGreaterThanOrEqual(.70);
     expect(find('发电机').x).toBeGreaterThan(0);
     expect(find('功率分配').x).toBeLessThan(0);
