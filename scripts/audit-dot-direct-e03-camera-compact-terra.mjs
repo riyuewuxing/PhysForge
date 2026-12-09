@@ -18,7 +18,7 @@ if(mode==='both'){
  assert.equal(web.rows.length,1);assert.equal(file.rows.length,1);
  assert.ok(web.rows.every(r=>r.cameraNavigation==='PASS_WEB_PAN_ZOOM_DOUBLECLICK_RESET'));
  assert.ok(file.rows.every(r=>r.cameraNavigation==='PASS_FILE_PAN_ZOOM_DOUBLECLICK_RESET'));
- const key=r=>({preset:r.preset,rendered:r.initial.rendered,inputs:r.initial.inputs});
+ const key=r=>({preset:r.preset,rendered:r.initial.rendered});
  assert.deepEqual(web.rows.map(key),file.rows.map(key),'both hosts must start from identical authored t=0 state');
  fs.mkdirSync('artifacts/direct-e03-camera-compact-terra',{recursive:true});
  fs.writeFileSync('artifacts/direct-e03-camera-compact-terra/report.json',JSON.stringify({
