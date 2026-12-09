@@ -1,15 +1,16 @@
-name: P02 three merged classroom visuals and native science (public sparse)
+name: P02 five strict classroom fixtures (public sparse)
 on:
   push:
     branches: ['cloud/v4-final-astra-p02-20261209']
     paths:
       - '.github/workflows/v4-final-astra-p02-native.yml'
-      - 'docs/final-parallel/final-astra-p02/three-composite.mjs'
+      - 'simulations/thermo-cycles-kinetic-md/native-grid.test.ts'
+      - 'simulations/thermo-piston-gas-laws/native-length.test.ts'
 permissions:
   contents: read
   actions: read
 jobs:
-  triple-source:
+  five-strict:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -20,7 +21,7 @@ jobs:
     env:
       VITE_BASE_PATH: /PhysForge/
       PF_GRID_PHASE: ${{ matrix.phase }}
-      PF_JOINT: 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
+      PF_JOINT: 6207afcd80128fd931c0e632028f26c111a1056b
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,13 +37,8 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          p=docs/final-parallel/final-astra-p02/three-composite.mjs
-          cp "$p" "$RUNNER_TEMP/p02-three.mjs"
           git -c advice.detachedHead=false switch --detach "$PF_JOINT"
-          mkdir -p "$(dirname "$p")"
-          cp "$RUNNER_TEMP/p02-three.mjs" "$p"
           test ! -e simulations/stse-em-launch-regen-brake
-          test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
           test "$(git rev-parse HEAD)" = "$PF_JOINT"
           echo "PF_PRODUCT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Fail closed before installation, tests or any build
@@ -52,12 +48,12 @@ jobs:
           # actions/checkout non-cone may retain an empty leading line; Git reads
           # effective patterns, not cosmetic file whitespace. Explicitly reapply the
           # exact same exclusion before any dependency install or product command.
-          mkdir -p artifacts/p02-composite
+          mkdir -p artifacts/p02-five-strict
           printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
           test ! -e simulations/stse-em-launch-regen-brake
-          git sparse-checkout list > artifacts/p02-composite/sparse-list.txt
-          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-composite/sparse-list.txt
+          git sparse-checkout list > artifacts/p02-five-strict/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-five-strict/sparse-list.txt
           test "$(git config --bool --get core.sparseCheckout)" = true
           test "$(git config --bool --get core.sparseCheckoutCone)" = false
           node --input-type=module <<'JS'
@@ -79,9 +75,9 @@ jobs:
           JS
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
-          mkdir -p artifacts/p02-composite
-          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-composite/fixture-only.diff
-          git rev-parse HEAD > artifacts/p02-composite/product.txt
+          mkdir -p artifacts/p02-five-strict
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-five-strict/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-five-strict/product.txt
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -90,71 +86,33 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - uses: actions/download-artifact@v4
-        with:
-          name: requalification-runner-fonts
-          repository: riyuewuxing/PhysForge
-          run-id: 47505311002
-          github-token: ${{ github.token }}
-          path: artifacts/runner-fonts
-      - name: Install verified CJK font and Chromium
-        run: |
-          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
-          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
-          fc-cache -f
-          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - uses: actions/download-artifact@v4
-        with:
-          name: p03-current-dist
-          repository: riyuewuxing/PhysForge
-          run-id: 48327195429
-          github-token: ${{ github.token }}
-          path: apps/web/dist/
-      - name: Verify every P03 artifact asset against the independent full manifest
+      - name: Apply exactly five reviewed test-only blobs; use unchanged strict TS configuration
         run: |
           set -euo pipefail
-          test "$PF_PRODUCT_SHA" = 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
-          (cd apps/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-composite/dist.SHA256SUMS
-          echo '39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab  artifacts/p02-composite/dist.SHA256SUMS' | sha256sum -c
-      - name: Export three exact content-addressed classroom single files
-        run: |
-          set -euo pipefail
-          while IFS=' ' read -r model stock; do
-            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-composite/$stock.html"
-          done <<'ROWS'
-          builder-custom-ode-lab harmonic-undamped
-          comp-chaos-normal-coriolis chaos-double-pendulum
-          exp-mechanics-error-lab af-over-compensated-a-intercept
-          ROWS
-      - name: Exercise real painted labels, local objects, and independent scientific oracles
-        run: |
-          node --check docs/final-parallel/final-astra-p02/three-composite.mjs
-          node docs/final-parallel/final-astra-p02/three-composite.mjs
-      - name: Verify screenshot digests and preserve visual contact views
-        if: always()
-        run: |
-          set -euo pipefail
-          if ! /usr/bin/python3 -c 'from PIL import Image,ImageDraw' 2>/dev/null; then sudo apt-get -q install -y python3-pil; fi
-          /usr/bin/python3 - <<'PY'
-          from pathlib import Path
-          from PIL import Image,ImageDraw
-          from hashlib import sha256
-          import json,base64
-          d=Path('artifacts/p02-composite');data=json.loads((d/'report.json').read_text())
-          for row in data['rows']:
-            imgs=row['images']
-            if not imgs: continue
-            cv=Image.new('RGB',(1080,440*((len(imgs)+1)//2)),'white');dr=ImageDraw.Draw(cv)
-            for n,it in enumerate(imgs):
-              p=d/it['file'];assert sha256(p.read_bytes()).hexdigest()==it['sha256'];im=Image.open(p).convert('RGB');im.thumbnail((538,405));x=n%2*540;y=n//2*440
-              cv.paste(im,(x,y));dr.text((x+4,y+405),p.stem,fill='black')
-            stock=row['id']+'-'+row['host'];p=d/('contact-'+stock+'.jpg');cv.save(p,quality=70);s=base64.b64encode(p.read_bytes()).decode('ascii')
-            for j in range(0,len(s),3600): print('P02_COMPOSITEIMAGE '+stock+' '+str(j)+' '+s[j:j+3600])
-          PY
+          cd "$GITHUB_WORKSPACE"
+          cat > "$RUNNER_TEMP/p02-pinned-fixtures" <<'FILES'
+          76c452c7e35a458c1035f339d4f1b14d8a23c1d6 simulations/mech-kinematics-chase/directManipulation.test.ts
+          68b755ae52a5d40ab3d72c3260ac8fc1c5794658 simulations/mech-shm-resonance/directManipulation.test.ts
+          a4d4e138ce15383838bbee3a4b32979bce9897f9 simulations/modern-rutherford-bohr/bohr-owner-context.test.ts
+          5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484 simulations/thermo-cycles-kinetic-md/native-grid.test.ts
+          21d01f079a450853cb015c783e3ae134306fd5f2 simulations/thermo-piston-gas-laws/native-length.test.ts
+          FILES
+          while read -r expected path; do
+            git show "ae8c5c97b4f93f54e50690f49efaf639d61fe3a2:$path" > "$path"
+            test "$(git hash-object "$path")" = "$expected"
+            echo "$expected $path"
+          done < "$RUNNER_TEMP/p02-pinned-fixtures" | tee artifacts/p02-five-strict/source-blobs.txt
+          echo '{"extends":"./tsconfig.json","include":["./mech-kinematics-chase/directManipulation.test.ts","./mech-shm-resonance/directManipulation.test.ts","./modern-rutherford-bohr/bohr-owner-context.test.ts","./thermo-cycles-kinetic-md/native-grid.test.ts","./thermo-piston-gas-laws/native-length.test.ts"]}' > simulations/.p02-strict.json
+          pnpm exec tsc -p simulations/.p02-strict.json --noEmit --pretty false 2>&1 | tee artifacts/p02-five-strict/tsc.log
+          printf 'STRICT_TS_EXIT_0_FIVE_FIXTURES\n' | tee -a artifacts/p02-five-strict/tsc.log
+          files=()
+          while read -r expected p; do files+=("$p"); done < "$RUNNER_TEMP/p02-pinned-fixtures"
+          pnpm exec vitest run "${files[@]}" --reporter=json --outputFile=artifacts/p02-five-strict/vitest.json
+          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("artifacts/p02-five-strict/vitest.json"));if(a.numFailedTests||a.numPendingTests||a.numPassedTests!==13)throw Error("expected 13 real checks, got "+a.numPassedTests);console.log("P02_FIVE_STRICT",a.numPassedTests,a.numFailedTests,a.numPendingTests)'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-composite-triple
-          path: artifacts/p02-composite/
+          name: p02-five-strict-type-and-unit
+          path: artifacts/p02-five-strict/
           if-no-files-found: error
           retention-days: 30
