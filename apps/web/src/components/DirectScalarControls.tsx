@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
-import { worldToScreen, type ControlHandle, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
+import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 
 export type DirectScalarSurface = {
   source: SimulationPluginV2;
@@ -9,11 +9,12 @@ export type DirectScalarSurface = {
   editable: boolean;
   handles: readonly ControlHandle[];
   right?: number;
+  layoutContext?: DirectScalarLayoutContext;
 };
 
 export function positionDirectScalarControls(root: HTMLDivElement | null, surface: DirectScalarSurface | null) {
   if (!root) return;
-  const groups = surface?.editable ? surface.source.getDirectScalarGroups?.(surface.params,surface.viewport) ?? [] : [];
+  const groups = surface?.editable ? surface.source.getDirectScalarGroups?.(surface.params,surface.viewport,surface.layoutContext) ?? [] : [];
   for (const child of root.children) {
     if (!(child instanceof HTMLElement)) continue;
     const group = groups.find(item => item.id === child.dataset.scalarGroup);
@@ -62,10 +63,11 @@ type Props = {
   rootRef: MutableRefObject<HTMLDivElement | null>;
   surfaceRef: MutableRefObject<DirectScalarSurface | null>;
   onCommit: (key: string, value: number | boolean | string, label: string) => void;
+  layoutContext?: DirectScalarLayoutContext;
 };
 
-export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCommit }: Props) {
-  const groups = source.getDirectScalarGroups?.(params) ?? [];
+export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCommit, layoutContext }: Props) {
+  const groups = source.getDirectScalarGroups?.(params,undefined,layoutContext) ?? [];
   const [expanded, setExpanded] = useState<string | null>(null);
   const prefix = useId();
   const trigger = useRef<HTMLButtonElement | null>(null);
@@ -92,7 +94,7 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
           onSubmit={e=>{
             e.preventDefault();
             const surface=surfaceRef.current;
-            const active=surface?.source===source&&surface.source.getDirectScalarGroups?.(surface.params,surface.viewport).some(g=>g.id===group.id&&g.keys.includes(field.key));
+            const active=surface?.source===source&&surface.source.getDirectScalarGroups?.(surface.params,surface.viewport,surface.layoutContext).some(g=>g.id===group.id&&g.keys.includes(field.key));
             if(!surface?.editable||!active||!surface.layers.has(group.requiredLayer)){setExpanded(null);return;}
             const input=e.currentTarget.elements.namedItem(field.key);
             let value:number | boolean | string;
