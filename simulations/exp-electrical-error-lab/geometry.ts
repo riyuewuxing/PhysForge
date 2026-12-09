@@ -120,13 +120,13 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
       // Group each symbol with its own measured label; the ideal and fitted laws may be visually almost coincident.
       const legends=[['reference','理想参照'],['fit','实测拟合'],['measured','MNA 测点']] as const;
       const ppm=ink.pixelsPerWorld,sample=Math.max(12,ink.fontPx),pad=4,gap=9;
-      const widths=legends.map(([,label])=>sample+pad+ink.textWidth(label));
-      let x=-(widths.reduce((s,w)=>s+w,0)+gap*(legends.length-1))/2;
-      for(const [index,[role,label]] of legends.entries()){
+      const entries=legends.map(([role,label])=>({role,label,width:sample+pad+ink.textWidth(label)}));
+      let x=-(entries.reduce((s,e)=>s+e.width,0)+gap*(entries.length-1))/2;
+      for(const {role,label,width} of entries){
         if(role==='measured')dot((x+sample/2)/ppm,a.legendY,role);
         else line(x/ppm,a.legendY,(x+sample)/ppm,a.legendY,role,role==='reference');
         text((x+sample+pad)/ppm,a.legendY,label,role,'start');
-        x+=widths[index]+gap;
+        x+=width+gap;
       }
     }else{
       line(-1.65,-1.75,-1.42,-1.75,'reference',true);text(-1.35,-1.75,'理想参照','reference','start');

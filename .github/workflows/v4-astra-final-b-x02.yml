@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 25
     env:
       VITE_BASE_PATH: /PhysForge/
-      PF_PRODUCT_X02: 0460a30d9d63c4cd60c429fceec925f2380b4ff3
+      PF_PRODUCT_X02: 2544469d37fa9d44f9b5b01ea01dd57554f331c7
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,7 +79,7 @@ jobs:
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
       - name: Verify exact X02 blobs, retained controls and an analytically independent MNA fit
         run: |
-          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/geometry.ts)" = 3ade66d6048ab2bfa7c8cd59c85855857933d9b1
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/geometry.ts)" = e6a965b7bfcda968a1372cd3504aae19eeb3c38f
           test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/plugin.ts)" = 8907e16824e58e43466a55d76ddad6f4f2c320a5
           test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/emf-axis-ink.test.ts)" = 737a413b72fc45e34175c61bb41de2bcc8f20020
           test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/instrument-presentation.test.ts)" = 1ed614eed42b724804ecd7820cba54c7aee5fee3
