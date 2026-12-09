@@ -1,0 +1,24 @@
+name: Rolling compact failure report inspection
+on:
+  push:
+    branches: ['cloud/v4-direct-dot-internal-rolling-next']
+    paths: ['.github/workflows/v4-dot-direct-rolling-read-report-next.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-direct-rolling-compact-next
+          repository: riyuewuxing/PhysForge
+          run-id: 48297261135
+          github-token: ${{ github.token }}
+          path: witness
+      - name: Show failure reports and hash all original images
+        run: |
+          find witness -type f -name report.json -print -exec cat {} \;
+          find witness -type f -name '*.png' -print0 | sort -z | xargs -0 -r sha256sum
