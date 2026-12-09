@@ -14,6 +14,10 @@ describe('tiny X01 paper ruler handle',()=>{
   expect((h.position.y-tapeY)*createWorldMapper(v).len(1)).toBeCloseTo(11,8);
   expect(h.onDrag!({x:h.position.x+.1,y:h.position.y})).toEqual(old.onDrag!({x:h.position.x+.1,y:old.position.y}));
  });
+ it('keeps finite position under a zero-scale viewport',()=>{
+  const h=plugin.getControlHandles!(state,params,viewport(370,220,0))[0]!;
+  expect(h.position.y).toBe(tapeY);
+ });
  it('leaves ordinary-size handle position unchanged',()=>{
   const h=plugin.getControlHandles!(state,params,viewport(900,600,.78))[0]!;
   expect(h.position.y).toBe(tapeY);
