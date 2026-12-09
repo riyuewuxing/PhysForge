@@ -8,8 +8,8 @@ const source=process.env.GITHUB_SHA;
 assert.match(source??'',/^[a-f0-9]{40}$/);
 const model='thermo-cycles-kinetic-md';
 const cases=[
-  {preset:'carnot-ideal-cycle',mode:'cycle'},
-  {preset:'rect-pv-wide',mode:'cycle'}
+  {preset:'carnot-ideal-cycle',mode:'cycle-carnot'},
+  {preset:'rect-pv-wide',mode:'cycle-rect-pv'}
 ];
 const width=1024,height=768,dpr=2;
 const out=path.resolve('artifacts/dot-direct-t02-cycle-overlay-r607');
@@ -105,7 +105,9 @@ async function main(){
 
     const panelStyle=dom.panel.style;
     const chainAmbiguous=dom.panel.ancestorPaintChain.some(e=>Number(e.opacity)<1||e.backdropFilter!=='none'||e.filter!=='none'||e.mixBlendMode!=='normal');
-    const opaque=/^rgba?\(/.test(panelStyle.backgroundColor)&&panelStyle.backgroundColor.endsWith('1)')&&Number(panelStyle.opacity)===1&&!chainAmbiguous;
+    const bgParts=panelStyle.backgroundColor.match(/^rgba?\(([^)]+)\)$/)?.[1].split(',').map(x=>Number.parseFloat(x.trim()));
+    const bgAlpha=bgParts?.length===4?bgParts[3]:1;
+    const opaque=Boolean(bgParts?.length>=3&&bgAlpha>=0.999&&Number(panelStyle.opacity)===1&&!chainAmbiguous);
     const surfaceSamples=dom.samples.filter(s=>s.stack.topTestId==='right-control-panel');
     if(opaque&&surfaceSamples.length){
       const toRgb=s=>{const m=s.match(/^rgba?\(([^)]+)\)$/);return m?m[1].split(',').slice(0,3).map(x=>Number.parseFloat(x.trim())):null;};
