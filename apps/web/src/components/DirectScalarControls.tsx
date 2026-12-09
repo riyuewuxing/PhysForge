@@ -22,7 +22,7 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
       continue;
     }
     const { viewport } = surface;
-    const compactLane = (group as typeof group & {ownerLane?:{x:number;y:number;top:number;bottom:number}}).ownerLane;
+    const compactLane = (group as typeof group & {ownerLane?:{x:number;y:number;top:number;bottom:number;editorWidth?:number}}).ownerLane;
     const { x, y } = compactLane ?? worldToScreen(group.position.x, group.position.y, viewport);
     if (!(x >= 5 && x <= viewport.width - 5 && y >= 5 && y <= viewport.height - 5)) {
       child.hidden = true;
@@ -44,7 +44,7 @@ export function positionDirectScalarControls(root: HTMLDivElement | null, surfac
     // If no safe lane exists, don't steal a real geometry gesture. The inspector stays available.
     if(!place){child.hidden=true;continue;}
     const left=place.l;
-    const editorWidth = Math.min(218, right - 10);
+    const editorWidth = Math.min(compactLane?.editorWidth ?? 218, right - 10);
     child.style.left = left + 'px';
     child.style.setProperty('--pf-direct-local-editor-width', editorWidth + 'px');
     child.style.setProperty('--pf-direct-local-editor-left', (Math.max(5, Math.min(right - editorWidth - 5, left)) - left) + 'px');

@@ -699,13 +699,48 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       if (area) ctx.fillText(text, x, baseline, Math.max(1, area.right - area.left));
       else ctx.fillText(text, x, baseline);
     };
-    paintReadout(summaryMap[params.device], y);
-    ctx.font=`${subPx}px system-ui, sans-serif`;ctx.fillStyle=viewport.theme==='projector'?'#475569':'#94a3b8';
-    paintReadout(state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放', y + summaryPx + 5);
+    const subtitle=state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放';
+    const subFont=`${subPx}px system-ui, sans-serif`,subColor=viewport.theme==='projector'?'#475569':'#94a3b8';
+    const narrowFileSensor=!area&&viewport.width<=500&&viewport.height<=520&&
+      (params.device==='hall-sensor'||params.device==='em-flowmeter');
+    let paintedInLeftColumn=false;
+    if(narrowFileSensor){
+      // Match the right-hand compact local editor lane. Word wrapping keeps
+      // the complete measured summary above and to the left of actual ink.
+      const w=viewport.width-169,left=10,top=5;
+      const bound=m.toY(deviceClassroomGeometry(params).bounds.maxY)-5;
+      const wrap=(source:string)=>{
+        const tokens=source.match(/\s+|[\u3400-\u9fff]|[^\s\u3400-\u9fff]+/gu)??[source];
+        const rows:string[]=[];let line='';
+        for(const part of tokens){
+          if(line&&ctx.measureText(line+part).width>w){rows.push(line.trimEnd());line=part.trimStart();}
+          else line+=part;
+        }
+        if(line.trim())rows.push(line.trimEnd());
+        return rows;
+      };
+      const titleFont=ctx.font,ink=ctx.fillStyle,titles=wrap(summaryMap[params.device]);
+      ctx.font=subFont;
+      const secondary=wrap(subtitle);
+      const finalY=top+titles.length*(summaryPx+1)+secondary.length*(subPx+1)+2;
+      if(w>=110&&titles.length>0&&secondary.length>0&&finalY<=bound&&
+        secondary.every(line=>ctx.measureText(line).width<=w)){
+        ctx.textAlign='left';ctx.font=titleFont;ctx.fillStyle=ink;
+        titles.forEach((line,i)=>ctx.fillText(line,left,top+(i+1)*summaryPx+i));
+        ctx.font=subFont;ctx.fillStyle=subColor;
+        secondary.forEach((line,i)=>ctx.fillText(line,left,top+titles.length*(summaryPx+1)+2+(i+1)*subPx+i));
+        paintedInLeftColumn=true;
+      }else{ctx.font=titleFont;ctx.fillStyle=ink;}
+    }
+    if(!paintedInLeftColumn){
+      paintReadout(summaryMap[params.device], y);
+      ctx.font=subFont;ctx.fillStyle=subColor;
+      paintReadout(subtitle, y + summaryPx + 5);
+    }
     ctx.restore();
   },
   getDirectScalarGroups:(params,viewport)=>{
-    type OwnerLane = {x:number;y:number;top:number;bottom:number};
+    type OwnerLane = {x:number;y:number;top:number;bottom:number;editorWidth?:number};
     const groups:(DirectScalarGroup & {ownerLane?:OwnerLane})[]=[];
     // Hall/flow controls retain their real model anchors. At a narrow screen
     // the idle chip and its scrollable editor take only a blank local lane.
@@ -720,7 +755,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       }
       if(upper>=66){
         const top=5,bottom=Math.min(upper,76);
-        return {x,y:bottom-28,top,bottom};
+        return {x,y:bottom-28,top,bottom,editorWidth:132};
       }
       return undefined;
     };
