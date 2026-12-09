@@ -12,7 +12,7 @@ const PRESET = 'rendezvous-prograde-paradox';
 const WIDTH = 390, HEIGHT = 844;
 const OUT = path.resolve('artifacts/dot-direct-s04-static-owner-caption-r661');
 const PINS = {
-  'simulations/stse-gravity-assist-rendezvous/plugin.ts': 'c8a90ac2b743bbc7e0e84c3074bb350ced2de0c7',
+  'simulations/stse-gravity-assist-rendezvous/plugin.ts': '2b0aa7e16ed62d22537f90aea33daff434dfb725',
   'apps/web/src/components/SimulationStage.tsx': '93f8643189ac67289b023a465b6768d25eb6dd9b',
   'apps/web/src/components/DirectScalarControls.tsx': 'd945bda06657007561fe8df7c890d5403dbf86a3',
   'apps/web/src/index.css': 'a50d601152c5f906aef2a2725f907eb4f9eb9ac1'
@@ -150,10 +150,11 @@ async function main() {
       const y1 = Math.min(element.height, Math.ceil((bottom - c.top) * sy));
       if (!(x1 > x0 && y1 > y0)) return { unavailable: 'owner and canvas have no actual overlap' };
       const image = ctx.getImageData(x0, y0, x1 - x0, y1 - y0);
-      let saturatedBlueCount = 0, minX = Infinity, minY = Infinity, maxX = -1, maxY = -1;
+      let strongPaintCount = 0, saturatedBlueCount = 0, minX = Infinity, minY = Infinity, maxX = -1, maxY = -1;
       for (let y = 0; y < image.height; y++) for (let x = 0; x < image.width; x++) {
         const i = (y * image.width + x) * 4;
         const r = image.data[i], g = image.data[i + 1], b = image.data[i + 2], a = image.data[i + 3];
+        if(a>=32&&Math.max(r,g,b)>=70) strongPaintCount++;
         // Conservative blue-ink signature from underlying Canvas RGBA, excluding DOM pixels.
         if (a >= 200 && r <= 150 && g >= 85 && b >= 160 && b - r >= 50 && b - g >= 10) {
           saturatedBlueCount++;
@@ -169,7 +170,7 @@ async function main() {
         sampledBackingRect: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 },
         rgba: Array.from(image.data),
         saturatedBlueThreshold: 'a>=200 && r<=150 && g>=85 && b>=160 && b-r>=50 && b-g>=10',
-        saturatedBlueCount,
+        saturatedBlueCount, strongPaintCount,
         saturatedBlueBoundsBacking: saturatedBlueCount
           ? { left: minX, top: minY, right: maxX, bottom: maxY }
           : null,
@@ -206,8 +207,8 @@ async function main() {
     };
     const shiftY=ownerRect.y-R602.webClosedOwnerRectCss.y;
     report.shiftY=shiftY;
-    const stillLocal=Math.abs(ownerRect.x-R602.webClosedOwnerRectCss.x)<=2&&shiftY>=8&&shiftY<=36;
-    report.status = stillLocal&&sample.saturatedBlueCount===0
+    const stillLocal=Math.abs(ownerRect.x-R602.webClosedOwnerRectCss.x)<=2&&shiftY>=56&&shiftY<=100;
+    report.status = stillLocal&&sample.saturatedBlueCount===0&&sample.strongPaintCount===0
       ? 'PASS_SCOPED_WEB_CLOSED_OWNER_CLEAR_OF_PRIOR_INK'
       : 'HOLD_SCOPED_WEB_CLOSED_OWNER_CLEARANCE';
     report.limit = 'This records whether threshold-matching raw canvas ink exists inside the closed owner rectangle. It does not identify glyph semantics or imply full S04 acceptance.';

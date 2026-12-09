@@ -134,7 +134,7 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     let captionClearance=0;
     if(viewport&&viewport.width>=335&&viewport.width<=360&&viewport.height>=670&&viewport.height<=790){
       const m=createWorldMapper(viewport),cssPerWorld=Math.abs(m.toY(1)-m.toY(0));
-      if(Number.isFinite(cssPerWorld)&&cssPerWorld>1)captionClearance=17/cssPerWorld;
+      if(Number.isFinite(cssPerWorld)&&cssPerWorld>1)captionClearance=116/cssPerWorld;
     }
     return [{id:'rendezvous-burn-choice',label:'追踪舱初始切向速度方案',keys:['rendezvousBurn'],
       position:{x:Math.cos(.08),y:Math.sin(.08)-captionClearance},requiredLayer:'orbit'}];
