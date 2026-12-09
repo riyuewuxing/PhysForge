@@ -1,15 +1,15 @@
-name: P02 remaining original T02 compact gates (public sparse)
+name: P02 three merged classroom visuals and native science (public sparse)
 on:
   push:
     branches: ['cloud/v4-final-astra-p02-20261209']
     paths:
       - '.github/workflows/v4-final-astra-p02-native.yml'
-      - 'docs/final-parallel/final-astra-p02/t02-residual-joint.mjs'
+      - 'docs/final-parallel/final-astra-p02/three-composite.mjs'
 permissions:
   contents: read
   actions: read
 jobs:
-  thermal-compact:
+  triple-source:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -36,11 +36,11 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          p=docs/final-parallel/final-astra-p02/t02-residual-joint.mjs
-          cp "$p" "$RUNNER_TEMP/p02-compact-six.mjs"
+          p=docs/final-parallel/final-astra-p02/three-composite.mjs
+          cp "$p" "$RUNNER_TEMP/p02-three.mjs"
           git -c advice.detachedHead=false switch --detach "$PF_JOINT"
           mkdir -p "$(dirname "$p")"
-          cp "$RUNNER_TEMP/p02-compact-six.mjs" "$p"
+          cp "$RUNNER_TEMP/p02-three.mjs" "$p"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
           test "$(git rev-parse HEAD)" = "$PF_JOINT"
@@ -52,12 +52,12 @@ jobs:
           # actions/checkout non-cone may retain an empty leading line; Git reads
           # effective patterns, not cosmetic file whitespace. Explicitly reapply the
           # exact same exclusion before any dependency install or product command.
-          mkdir -p artifacts/p02-t02-residual
+          mkdir -p artifacts/p02-composite
           printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
           test ! -e simulations/stse-em-launch-regen-brake
-          git sparse-checkout list > artifacts/p02-t02-residual/sparse-list.txt
-          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-t02-residual/sparse-list.txt
+          git sparse-checkout list > artifacts/p02-composite/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-composite/sparse-list.txt
           test "$(git config --bool --get core.sparseCheckout)" = true
           test "$(git config --bool --get core.sparseCheckoutCone)" = false
           node --input-type=module <<'JS'
@@ -79,9 +79,9 @@ jobs:
           JS
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
-          mkdir -p artifacts/p02-t02-residual
-          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-t02-residual/fixture-only.diff
-          git rev-parse HEAD > artifacts/p02-t02-residual/product.txt
+          mkdir -p artifacts/p02-composite
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-composite/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-composite/product.txt
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -114,12 +114,22 @@ jobs:
         run: |
           set -euo pipefail
           test "$PF_PRODUCT_SHA" = 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
-          (cd apps/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-t02-residual/dist.SHA256SUMS
-          echo '39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab  artifacts/p02-t02-residual/dist.SHA256SUMS' | sha256sum -c
-      - name: Run the six residual joint scenarios covered by neither the existing R11 nor the new ideal Carnot witness
+          (cd apps/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-composite/dist.SHA256SUMS
+          echo '39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab  artifacts/p02-composite/dist.SHA256SUMS' | sha256sum -c
+      - name: Export three exact content-addressed classroom single files
         run: |
-          node --check docs/final-parallel/final-astra-p02/t02-residual-joint.mjs
-          node docs/final-parallel/final-astra-p02/t02-residual-joint.mjs
+          set -euo pipefail
+          while IFS=' ' read -r model stock; do
+            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-composite/$stock.html"
+          done <<'ROWS'
+          builder-custom-ode-lab harmonic-undamped
+          comp-chaos-normal-coriolis chaos-double-pendulum
+          exp-mechanics-error-lab af-over-compensated-a-intercept
+          ROWS
+      - name: Exercise real painted labels, local objects, and independent scientific oracles
+        run: |
+          node --check docs/final-parallel/final-astra-p02/three-composite.mjs
+          node docs/final-parallel/final-astra-p02/three-composite.mjs
       - name: Verify screenshot digests and preserve visual contact views
         if: always()
         run: |
@@ -130,7 +140,7 @@ jobs:
           from PIL import Image,ImageDraw
           from hashlib import sha256
           import json,base64
-          d=Path('artifacts/p02-t02-residual');data=json.loads((d/'report.json').read_text())
+          d=Path('artifacts/p02-composite');data=json.loads((d/'report.json').read_text())
           for row in data['rows']:
             imgs=row['images']
             if not imgs: continue
@@ -138,13 +148,13 @@ jobs:
             for n,it in enumerate(imgs):
               p=d/it['file'];assert sha256(p.read_bytes()).hexdigest()==it['sha256'];im=Image.open(p).convert('RGB');im.thumbnail((538,405));x=n%2*540;y=n//2*440
               cv.paste(im,(x,y));dr.text((x+4,y+405),p.stem,fill='black')
-            stock=row['stock'];p=d/('contact-'+stock+'.jpg');cv.save(p,quality=70);s=base64.b64encode(p.read_bytes()).decode('ascii')
-            for j in range(0,len(s),3600): print('P02_THERMALIMAGE '+stock+' '+str(j)+' '+s[j:j+3600])
+            stock=row['id']+'-'+row['host'];p=d/('contact-'+stock+'.jpg');cv.save(p,quality=70);s=base64.b64encode(p.read_bytes()).decode('ascii')
+            for j in range(0,len(s),3600): print('P02_COMPOSITEIMAGE '+stock+' '+str(j)+' '+s[j:j+3600])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-t02-residual-six
-          path: artifacts/p02-t02-residual/
+          name: p02-composite-triple
+          path: artifacts/p02-composite/
           if-no-files-found: error
           retention-days: 30
