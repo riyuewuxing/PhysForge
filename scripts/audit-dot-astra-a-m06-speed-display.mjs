@@ -25,7 +25,7 @@ try{for(const f of fixtures){
     near(current.native,f.v,'native control must show authored nonzero perturbation');await slider.focus();await p.keyboard.press('ArrowRight');const next=await read('next-native-tick',.02);near(next.native,.02,'native next');await p.keyboard.press('ArrowLeft');const restored=await read('restored',.01);near(restored.native,.01,'native return');await shot('restored');row.status='PASS_SCOPED_AUTHORED_DECIMAL_SPEED';
    }else{
     // Observe, do not manufacture an exact native value if its decimal grid cannot hold the irrational preset.
-    assert.equal(f.id,'inner-loop-critical');near(current.model**2/(9.8*1.6),5,'exact authored critical ratio');row.nativeResidual=current.native-current.model;row.status=Math.abs(row.nativeResidual)<1e-12?'OBSERVED_NATIVE_EXACT':'HOLD_NATIVE_DECIMAL_RANGE_NOT_EXACT_CRITICAL';}
+    assert.equal(f.id,'inner-loop-critical');const labelled=await slider.evaluate(e=>({id:e.id,label:Array.from(e.labels||[]).map(x=>x.textContent.trim()).join(' '),surrounding:e.parentElement?.innerText||''}));row.exactStockLabel=labelled;assert.ok((labelled.label+' '+labelled.surrounding).includes('√(5gR)'),'exact educational relation is labelled in the authentic native parameter UI');near(current.model**2/(9.8*1.6),5,'exact authored critical ratio');row.nativeResidual=current.native-current.model;row.status=Math.abs(row.nativeResidual)<1e-12?'OBSERVED_NATIVE_EXACT':'HOLD_NATIVE_DECIMAL_RANGE_NOT_EXACT_CRITICAL';}
    assert.deepEqual(row.errors,[]);
   }catch(e){row.error=String(e.stack||e);try{await shot('hold')}catch{}}
   finally{await ctx.close();}

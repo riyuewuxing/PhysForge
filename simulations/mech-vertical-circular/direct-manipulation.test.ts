@@ -26,6 +26,20 @@ describe('M06 direct track geometry controls',()=>{
     }
   });
 
+  it('does not display the authored finite perturbation as rest, or quantize the exact critical preset',()=>{
+    const v=mechVerticalCircularPlugin.paramSchema.find(f=>f.key==='vLaunch');
+    if(!v||v.kind!=='number')throw Error('missing speed range');
+    expect(v.step).toBe(.01);
+    expect((v.defaultValue-v.min)/v.step).toBe(1);
+    const R=1.6,vcrit=Math.sqrt(5*CLASSROOM_GRAVITY*R);
+    const p={...base,trackMode:'inner-loop' as const,radius:R,startAngleDeg:0,vLaunch:vcrit};
+    const field=(v0:number)=>mechVerticalCircularPlugin.getParamFields!({...p,vLaunch:v0}).find(f=>f.key==='vLaunch')!;
+    expect(field(vcrit).label).toContain('√(5gR)');
+    expect(field(Math.round(vcrit*100)/100).label).not.toContain('√(5gR)');
+    expect(createInitialState(p).vx).toBe(vcrit);
+    expect(createInitialState(p).normalForceN).toBeCloseTo(6*p.mass*CLASSROOM_GRAVITY,11);
+  });
+
   it('represents each radius tick, including the endpoint, identically in the native slider and geometry',()=>{
     const schema=mechVerticalCircularPlugin.paramSchema.find(f=>f.key==='radius');
     if(!schema||schema.kind!=='number')throw Error('missing radius input');
