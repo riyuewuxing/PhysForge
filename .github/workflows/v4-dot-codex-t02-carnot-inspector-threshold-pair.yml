@@ -73,7 +73,15 @@ jobs:
           assert.ok(!edited.includes('stse-em-launch-regen-brake'));
           fs.writeFileSync(catalogPath,edited);
           JS
-          test "$(git diff --name-only | LC_ALL=C sort | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean).sort();
+          fs.writeFileSync('artifacts/premerge/temporary-changed-files.json',JSON.stringify(changed,null,2)+'\n');
+          console.log('TEMPORARY_CHANGED_FILES '+JSON.stringify(changed));
+          assert.deepEqual(changed,['simulations/catalog.ts','simulations/registry.ts']);
+          JS
           git diff --check
           git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/temporary-registry-catalog-removal.diff
           git rev-parse HEAD > artifacts/premerge/source-commit.txt
