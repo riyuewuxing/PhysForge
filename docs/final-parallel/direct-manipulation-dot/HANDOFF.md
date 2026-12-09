@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R622 current round-8 boundary
+
+- **31/42 whole, 225/256 paired, 225 Web, 225 file**, unchanged six inherited holds. R618/R621 retain exact verified safe C03/S01/N03/N02/C03 and T02 evidence; narrow file S02 title and this final B4 envelope check remain separate.
+- Shared E10 symbol boundaries for the authorized UI integrator in [R622 note](./R622_E10_SHARED_SYMBOL_BOUNDARY.md). Actual combined tests are required; no layout takeover or branch merge.
+
 ## R607 verified scoped views
 
 - N03 half-life-only 6/6 read-only viewports and M10 normalized binary-only 2/2 compact owner views passed and were archived. [Source and byte hashes](./R607_SAFE_HALF_LIFE_AND_BINARY_VIEWS.md). Prior physics reused; no other modes promoted.
