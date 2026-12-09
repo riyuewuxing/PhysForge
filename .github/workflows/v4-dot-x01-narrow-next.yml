@@ -101,6 +101,7 @@ jobs:
       - name: Real 390x640 dual-host X01 intercept text witness
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm exec vitest run simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts simulations/exp-mechanics-error-lab/engine.test.ts
           node --check scripts/audit-dot-x01-narrow-next.mjs
           node scripts/audit-dot-x01-narrow-next.mjs
       - uses: actions/upload-artifact@v4
