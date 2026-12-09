@@ -1,3 +1,4 @@
+import { springAnchor } from './engine.js';
 import { degToRad } from '@physforge/physics-core';
 import { createWorldMapper,defineSimulationPlugin,resolveLabelBoxes,type CanvasLabel,type LabelObstacle,type ParamFieldSpec,type DiagramPrimitive,type ControlHandle,type ParamValue } from '@physforge/sim-sdk';
 import { springSepPresets } from './presets.js';
@@ -199,6 +200,12 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
     {key:'externalWork',label:'外力功 W',unit:'J',color:'#a78bfa'},
     {key:'s1',label:'m₁ 位移 s₁',unit:'m',color:'#4ade80'}
   ],
+  getDirectScalarGroups:p=>{
+    if(!Number.isFinite(p.initialComp)||!Number.isFinite(p.inclineDeg))return [];
+    const {point}=springCoordinates(p),face=-p.initialComp-BLOCK_WIDTH/2;
+    return [{id:'m09-spring-stiffness',label:'弹簧劲度',keys:['springK'],requiredLayer:'spring',
+      position:point((springAnchor(p)+face)/2,BLOCK_HEIGHT+.22)}];
+  },
   getControlHandles:(s,p):ControlHandle[]=>{
     if(s.t>0)return [];
     const {point,t}=springCoordinates(p);
