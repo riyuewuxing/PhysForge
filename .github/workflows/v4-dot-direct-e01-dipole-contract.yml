@@ -96,6 +96,25 @@ jobs:
         run: |
           node --check scripts/audit-dot-direct-e01-dipole-contract.mjs
           timeout 240 node scripts/audit-dot-direct-e01-dipole-contract.mjs
+      - name: Verify all six discovered E01 test files, including exact old and strengthened contracts
+        run: |
+          pnpm exec vitest run simulations/em-electrostatic-field --reporter=verbose --reporter=json --outputFile=artifacts/premerge/e01-combined-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const data=JSON.parse(fs.readFileSync('artifacts/premerge/e01-combined-tests.json','utf8'));
+          const all=['direct-manipulation.test.ts','engine.test.ts','live-equipotential.test.ts','native-worksheet.test.ts','oppositeDipolePresentation.test.ts','potentialProfile.test.ts'];
+          assert.equal(data.testResults.length,all.length);
+          for(const name of all){
+            const file=data.testResults.find(x=>x.name.endsWith('/em-electrostatic-field/'+name));
+            assert.ok(file&&file.status==='passed'&&file.assertionResults.length>0&&file.assertionResults.every(x=>x.status==='passed'),name);
+            if(name==='oppositeDipolePresentation.test.ts')assert.equal(file.assertionResults.length,9);
+            if(name==='direct-manipulation.test.ts')assert.equal(file.assertionResults.length,5);
+            console.log('E01_COMBINED_TEST '+name+' '+file.assertionResults.length+' passed');
+          }
+          console.log('E01_COMBINED_TOTAL '+data.numPassedTests);
+          assert.equal(data.numPassedTests,data.numTotalTests);
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:

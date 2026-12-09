@@ -1,0 +1,2016 @@
+{
+  "source": "7adb52db36227aa9e98630b78bebd78e802358b8",
+  "run": "48301880347",
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "rows": [
+    {
+      "host": "web",
+      "case": "opposite",
+      "preset": "dipole-opposite-charges",
+      "images": [
+        "web-opposite-idle.png",
+        "web-opposite-particle-hidden.png"
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "shown": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": -3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": 0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 0.9,
+          "vx": 2.2,
+          "vy": 0.2,
+          "Ex": -0.9974324913761088,
+          "Ey": 1.0466305593795253,
+          "eMag": 1.4457894392614192,
+          "phi": 1.376849089013731,
+          "ek": 2.4400000000000004,
+          "totalEnergy": 2.9907396356054927,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 972,
+          "height": 706,
+          "scale": 0.6752750510573801,
+          "offsetX": 44.599999999999966,
+          "offsetY": -83
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 344.69767441860506,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 341.0901686202652,
+                "r": 348.0901686202652,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 10.86976744186046,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 344.69767441860506,
+              "y": 270,
+              "rad": 10.86976744186046,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 397.69767441860506,
+              "y": 333
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "−",
+            "g": {
+              "text": "−",
+              "x": 619.3023255813949,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 615.6948197830551,
+                "r": 622.6948197830551,
+                "t": 268.9375,
+                "b": 271.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 10.869767441860404,
+                "kind": "fill",
+                "style": "#38bdf8"
+              }
+            ],
+            "intrinsic": {
+              "x": 619.3023255813949,
+              "y": 270,
+              "rad": 10.869767441860404,
+              "kind": "fill",
+              "style": "#38bdf8"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 672.3023255813949,
+              "y": 333
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=-3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 26,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 120.58883720930282,
+          "y": 319.9041860465119,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 78.29528099592392,
+            "r": 161.82636314924423,
+            "t": 314.4666860465119,
+            "b": 327.4666860465119
+          }
+        },
+        "velocityOnTop": true
+      },
+      "oracle": {
+        "phi": 1.376849089013731,
+        "Ex": -0.997432491376109,
+        "Ey": 1.0466305593795253,
+        "eMag": 1.4457894392614195,
+        "ek": 2.4400000000000004
+      },
+      "particleHidden": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": -3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": 0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 0.9,
+          "vx": 2.2,
+          "vy": 0.2,
+          "Ex": -0.9974324913761088,
+          "Ey": 1.0466305593795253,
+          "eMag": 1.4457894392614192,
+          "phi": 1.376849089013731,
+          "ek": 2.4400000000000004,
+          "totalEnergy": 2.9907396356054927,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 972,
+          "height": 706,
+          "scale": 0.6752750510573801,
+          "offsetX": 44.599999999999966,
+          "offsetY": -83
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 344.69767441860506,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 341.0901686202652,
+                "r": 348.0901686202652,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 10.86976744186046,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 344.69767441860506,
+              "y": 270,
+              "rad": 10.86976744186046,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 397.69767441860506,
+              "y": 333
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "−",
+            "g": {
+              "text": "−",
+              "x": 619.3023255813949,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 615.6948197830551,
+                "r": 622.6948197830551,
+                "t": 268.9375,
+                "b": 271.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 10.869767441860404,
+                "kind": "fill",
+                "style": "#38bdf8"
+              }
+            ],
+            "intrinsic": {
+              "x": 619.3023255813949,
+              "y": 270,
+              "rad": 10.869767441860404,
+              "kind": "fill",
+              "style": "#38bdf8"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 672.3023255813949,
+              "y": 333
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=-3 μC"
+        ],
+        "velocity": false,
+        "particle": false,
+        "clearedFrame": 32,
+        "velocityOnTop": false
+      },
+      "particleRestored": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": -3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": 0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 0.9,
+          "vx": 2.2,
+          "vy": 0.2,
+          "Ex": -0.9974324913761088,
+          "Ey": 1.0466305593795253,
+          "eMag": 1.4457894392614192,
+          "phi": 1.376849089013731,
+          "ek": 2.4400000000000004,
+          "totalEnergy": 2.9907396356054927,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 972,
+          "height": 706,
+          "scale": 0.6752750510573801,
+          "offsetX": 44.599999999999966,
+          "offsetY": -83
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 344.69767441860506,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 341.0901686202652,
+                "r": 348.0901686202652,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 10.86976744186046,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 344.69767441860506,
+              "y": 270,
+              "rad": 10.86976744186046,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 397.69767441860506,
+              "y": 333
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "−",
+            "g": {
+              "text": "−",
+              "x": 619.3023255813949,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 615.6948197830551,
+                "r": 622.6948197830551,
+                "t": 268.9375,
+                "b": 271.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 10.869767441860404,
+                "kind": "fill",
+                "style": "#38bdf8"
+              }
+            ],
+            "intrinsic": {
+              "x": 619.3023255813949,
+              "y": 270,
+              "rad": 10.869767441860404,
+              "kind": "fill",
+              "style": "#38bdf8"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 672.3023255813949,
+              "y": 333
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=-3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 38,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 120.58883720930282,
+          "y": 319.9041860465119,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 78.29528099592392,
+            "r": 161.82636314924423,
+            "t": 314.4666860465119,
+            "b": 327.4666860465119
+          }
+        },
+        "velocityOnTop": true
+      },
+      "status": "PASS_VISUAL_AND_FIELD"
+    },
+    {
+      "host": "web",
+      "case": "equal",
+      "preset": "equal-same-sign-charges",
+      "images": [
+        "web-equal-idle.png",
+        "web-equal-particle-hidden.png"
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "shown": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": 3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -1.2897257015127161,
+          "Ey": 1.127976237319146,
+          "eMag": 1.7133951024498482,
+          "phi": 2.9677629147137328,
+          "ek": 2.045,
+          "totalEnergy": 0.8578948341145067,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 972,
+          "height": 706,
+          "scale": 0.6752750510573801,
+          "offsetX": 44.599999999999966,
+          "offsetY": -83
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 344.69767441860506,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 341.0901686202652,
+                "r": 348.0901686202652,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 10.86976744186046,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 344.69767441860506,
+              "y": 270,
+              "rad": 10.86976744186046,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 397.69767441860506,
+              "y": 333
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 619.3023255813949,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 615.6948197830551,
+                "r": 622.6948197830551,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 10.869767441860404,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 619.3023255813949,
+              "y": 270,
+              "rad": 10.869767441860404,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 672.3023255813949,
+              "y": 333
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=+3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 26,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 116.469767441861,
+          "y": 156.7600000000003,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 74.17621122848209,
+            "r": 157.7072933818024,
+            "t": 151.3225000000003,
+            "b": 164.3225000000003
+          }
+        },
+        "velocityOnTop": true
+      },
+      "oracle": {
+        "phi": 2.9677629147137328,
+        "Ex": -1.2897257015127161,
+        "Ey": 1.127976237319146,
+        "eMag": 1.7133951024498482,
+        "ek": 2.045
+      },
+      "particleHidden": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": 3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -1.2897257015127161,
+          "Ey": 1.127976237319146,
+          "eMag": 1.7133951024498482,
+          "phi": 2.9677629147137328,
+          "ek": 2.045,
+          "totalEnergy": 0.8578948341145067,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 972,
+          "height": 706,
+          "scale": 0.6752750510573801,
+          "offsetX": 44.599999999999966,
+          "offsetY": -83
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 344.69767441860506,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 341.0901686202652,
+                "r": 348.0901686202652,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 10.86976744186046,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 344.69767441860506,
+              "y": 270,
+              "rad": 10.86976744186046,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 397.69767441860506,
+              "y": 333
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 619.3023255813949,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 615.6948197830551,
+                "r": 622.6948197830551,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 10.869767441860404,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 619.3023255813949,
+              "y": 270,
+              "rad": 10.869767441860404,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 672.3023255813949,
+              "y": 333
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=+3 μC"
+        ],
+        "velocity": false,
+        "particle": false,
+        "clearedFrame": 32,
+        "velocityOnTop": false
+      },
+      "particleRestored": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": 3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -1.2897257015127161,
+          "Ey": 1.127976237319146,
+          "eMag": 1.7133951024498482,
+          "phi": 2.9677629147137328,
+          "ek": 2.045,
+          "totalEnergy": 0.8578948341145067,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 972,
+          "height": 706,
+          "scale": 0.6752750510573801,
+          "offsetX": 44.599999999999966,
+          "offsetY": -83
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 344.69767441860506,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 341.0901686202652,
+                "r": 348.0901686202652,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 10.86976744186046,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 344.69767441860506,
+              "y": 270,
+              "rad": 10.86976744186046,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 397.69767441860506,
+              "y": 333
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 619.3023255813949,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 615.6948197830551,
+                "r": 622.6948197830551,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 10.869767441860404,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 619.3023255813949,
+              "y": 270,
+              "rad": 10.869767441860404,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 672.3023255813949,
+              "y": 333
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=+3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 38,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 116.469767441861,
+          "y": 156.7600000000003,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 74.17621122848209,
+            "r": 157.7072933818024,
+            "t": 151.3225000000003,
+            "b": 164.3225000000003
+          }
+        },
+        "velocityOnTop": true
+      },
+      "status": "PASS_VISUAL_AND_FIELD"
+    },
+    {
+      "host": "web",
+      "case": "equal-nonstock",
+      "preset": "equal-same-sign-charges",
+      "images": [
+        "web-equal-nonstock-idle.png"
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "shown": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 2,
+          "q2MicroC": 2,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -0.8598171343418108,
+          "Ey": 0.7519841582127641,
+          "eMag": 1.1422634016332325,
+          "phi": 1.9785086098091549,
+          "ek": 2.045,
+          "totalEnergy": 1.2535965560763378,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 972,
+          "height": 706,
+          "scale": 0.6752750510573801,
+          "offsetX": 44.599999999999966,
+          "offsetY": -83
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 344.69767441860506,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 341.0901686202652,
+                "r": 348.0901686202652,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 10.86976744186046,
+                "kind": "fill",
+                "style": "#fb7185"
+              },
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 7,
+                "kind": "fill",
+                "style": "#f43f5e"
+              },
+              {
+                "x": 344.69767441860506,
+                "y": 270,
+                "rad": 7,
+                "kind": "stroke",
+                "style": "#ffffff"
+              }
+            ],
+            "intrinsic": {
+              "x": 344.69767441860506,
+              "y": 270,
+              "rad": 10.86976744186046,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": true,
+            "screen": {
+              "x": 397.69767441860506,
+              "y": 333
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 619.3023255813949,
+              "y": 270,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 615.6948197830551,
+                "r": 622.6948197830551,
+                "t": 265.9375,
+                "b": 273.9375
+              }
+            },
+            "shapes": [
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 10.869767441860404,
+                "kind": "fill",
+                "style": "#fb7185"
+              },
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 7,
+                "kind": "fill",
+                "style": "#f43f5e"
+              },
+              {
+                "x": 619.3023255813949,
+                "y": 270,
+                "rad": 7,
+                "kind": "stroke",
+                "style": "#ffffff"
+              }
+            ],
+            "intrinsic": {
+              "x": 619.3023255813949,
+              "y": 270,
+              "rad": 10.869767441860404,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": true,
+            "screen": {
+              "x": 672.3023255813949,
+              "y": 333
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+2 μC",
+          "q₂=+2 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 38,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 278.469767441861,
+          "y": 156.7600000000003,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 236.1762112284821,
+            "r": 319.7072933818024,
+            "t": 151.3225000000003,
+            "b": 164.3225000000003
+          }
+        },
+        "velocityOnTop": true
+      },
+      "oracle": {
+        "phi": 1.9785086098091549,
+        "Ex": -0.8598171343418108,
+        "Ey": 0.7519841582127641,
+        "eMag": 1.1422634016332325,
+        "ek": 2.045
+      },
+      "status": "PASS_VISUAL_AND_FIELD"
+    },
+    {
+      "host": "file",
+      "case": "opposite",
+      "preset": "dipole-opposite-charges",
+      "images": [
+        "file-opposite-idle.png",
+        "file-opposite-particle-hidden.png"
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "shown": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": -3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": 0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 0.9,
+          "vx": 2.2,
+          "vy": 0.2,
+          "Ex": -0.9974324913761088,
+          "Ey": 1.0466305593795253,
+          "eMag": 1.4457894392614192,
+          "phi": 1.376849089013731,
+          "ek": 2.4400000000000004,
+          "totalEnergy": 2.9907396356054927,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 1004,
+          "height": 399,
+          "scale": 0.85,
+          "offsetX": -40.160000000000004,
+          "offsetY": -39.900000000000006
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 313.9648,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 310.3572942016602,
+                "r": 317.3572942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7.732619999999997,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 313.9648,
+              "y": 159.6,
+              "rad": 7.732619999999997,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 324.9648,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "−",
+            "g": {
+              "text": "−",
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 505.7076942016601,
+                "r": 512.7076942016602,
+                "t": 158.5375,
+                "b": 161.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.732620000000054,
+                "kind": "fill",
+                "style": "#38bdf8"
+              }
+            ],
+            "intrinsic": {
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "rad": 7.732620000000054,
+              "kind": "fill",
+              "style": "#38bdf8"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 520.3152,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=-3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 6,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 136.80161599999997,
+          "y": 213.413344,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 94.50805978662106,
+            "r": 178.03914193994137,
+            "t": 207.975844,
+            "b": 220.975844
+          }
+        },
+        "velocityOnTop": true
+      },
+      "oracle": {
+        "phi": 1.376849089013731,
+        "Ex": -0.997432491376109,
+        "Ey": 1.0466305593795253,
+        "eMag": 1.4457894392614195,
+        "ek": 2.4400000000000004
+      },
+      "particleHidden": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": -3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": 0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 0.9,
+          "vx": 2.2,
+          "vy": 0.2,
+          "Ex": -0.9974324913761088,
+          "Ey": 1.0466305593795253,
+          "eMag": 1.4457894392614192,
+          "phi": 1.376849089013731,
+          "ek": 2.4400000000000004,
+          "totalEnergy": 2.9907396356054927,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 1004,
+          "height": 399,
+          "scale": 0.85,
+          "offsetX": -40.160000000000004,
+          "offsetY": -39.900000000000006
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 313.9648,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 310.3572942016602,
+                "r": 317.3572942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7.732619999999997,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 313.9648,
+              "y": 159.6,
+              "rad": 7.732619999999997,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 324.9648,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "−",
+            "g": {
+              "text": "−",
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 505.7076942016601,
+                "r": 512.7076942016602,
+                "t": 158.5375,
+                "b": 161.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.732620000000054,
+                "kind": "fill",
+                "style": "#38bdf8"
+              }
+            ],
+            "intrinsic": {
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "rad": 7.732620000000054,
+              "kind": "fill",
+              "style": "#38bdf8"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 520.3152,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=-3 μC"
+        ],
+        "velocity": false,
+        "particle": false,
+        "clearedFrame": 9,
+        "velocityOnTop": false
+      },
+      "particleRestored": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": -3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": 0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 0.9,
+          "vx": 2.2,
+          "vy": 0.2,
+          "Ex": -0.9974324913761088,
+          "Ey": 1.0466305593795253,
+          "eMag": 1.4457894392614192,
+          "phi": 1.376849089013731,
+          "ek": 2.4400000000000004,
+          "totalEnergy": 2.9907396356054927,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 1004,
+          "height": 399,
+          "scale": 0.85,
+          "offsetX": -40.160000000000004,
+          "offsetY": -39.900000000000006
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 313.9648,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 310.3572942016602,
+                "r": 317.3572942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7.732619999999997,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 313.9648,
+              "y": 159.6,
+              "rad": 7.732619999999997,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 324.9648,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "−",
+            "g": {
+              "text": "−",
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 505.7076942016601,
+                "r": 512.7076942016602,
+                "t": 158.5375,
+                "b": 161.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.732620000000054,
+                "kind": "fill",
+                "style": "#38bdf8"
+              }
+            ],
+            "intrinsic": {
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "rad": 7.732620000000054,
+              "kind": "fill",
+              "style": "#38bdf8"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 520.3152,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=-3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 12,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 136.80161599999997,
+          "y": 213.413344,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 94.50805978662106,
+            "r": 178.03914193994137,
+            "t": 207.975844,
+            "b": 220.975844
+          }
+        },
+        "velocityOnTop": true
+      },
+      "status": "PASS_VISUAL_AND_FIELD"
+    },
+    {
+      "host": "file",
+      "case": "equal",
+      "preset": "equal-same-sign-charges",
+      "images": [
+        "file-equal-idle.png",
+        "file-equal-particle-hidden.png"
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "shown": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": 3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -1.2897257015127161,
+          "Ey": 1.127976237319146,
+          "eMag": 1.7133951024498482,
+          "phi": 2.9677629147137328,
+          "ek": 2.045,
+          "totalEnergy": 0.8578948341145067,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 1004,
+          "height": 399,
+          "scale": 0.85,
+          "offsetX": -40.160000000000004,
+          "offsetY": -39.900000000000006
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 313.9648,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 310.3572942016602,
+                "r": 317.3572942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7.732619999999997,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 313.9648,
+              "y": 159.6,
+              "rad": 7.732619999999997,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 324.9648,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 505.7076942016601,
+                "r": 512.7076942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.732620000000054,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "rad": 7.732620000000054,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 520.3152,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=+3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 6,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 133.87135999999998,
+          "y": 77.59938400000001,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 91.57780378662108,
+            "r": 175.1088859399414,
+            "t": 72.16188400000001,
+            "b": 85.16188400000001
+          }
+        },
+        "velocityOnTop": true
+      },
+      "oracle": {
+        "phi": 2.9677629147137328,
+        "Ex": -1.2897257015127161,
+        "Ey": 1.127976237319146,
+        "eMag": 1.7133951024498482,
+        "ek": 2.045
+      },
+      "particleHidden": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": 3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -1.2897257015127161,
+          "Ey": 1.127976237319146,
+          "eMag": 1.7133951024498482,
+          "phi": 2.9677629147137328,
+          "ek": 2.045,
+          "totalEnergy": 0.8578948341145067,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 1004,
+          "height": 399,
+          "scale": 0.85,
+          "offsetX": -40.160000000000004,
+          "offsetY": -39.900000000000006
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 313.9648,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 310.3572942016602,
+                "r": 317.3572942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7.732619999999997,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 313.9648,
+              "y": 159.6,
+              "rad": 7.732619999999997,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 324.9648,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 505.7076942016601,
+                "r": 512.7076942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.732620000000054,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "rad": 7.732620000000054,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 520.3152,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=+3 μC"
+        ],
+        "velocity": false,
+        "particle": false,
+        "clearedFrame": 9,
+        "velocityOnTop": false
+      },
+      "particleRestored": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 3,
+          "q2MicroC": 3,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -1.2897257015127161,
+          "Ey": 1.127976237319146,
+          "eMag": 1.7133951024498482,
+          "phi": 2.9677629147137328,
+          "ek": 2.045,
+          "totalEnergy": 0.8578948341145067,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 1004,
+          "height": 399,
+          "scale": 0.85,
+          "offsetX": -40.160000000000004,
+          "offsetY": -39.900000000000006
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 313.9648,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 310.3572942016602,
+                "r": 317.3572942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7.732619999999997,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 313.9648,
+              "y": 159.6,
+              "rad": 7.732619999999997,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 324.9648,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 505.7076942016601,
+                "r": 512.7076942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.732620000000054,
+                "kind": "fill",
+                "style": "#fb7185"
+              }
+            ],
+            "intrinsic": {
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "rad": 7.732620000000054,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": false,
+            "screen": {
+              "x": 520.3152,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+3 μC",
+          "q₂=+3 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 12,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 133.87135999999998,
+          "y": 77.59938400000001,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 91.57780378662108,
+            "r": 175.1088859399414,
+            "t": 72.16188400000001,
+            "b": 85.16188400000001
+          }
+        },
+        "velocityOnTop": true
+      },
+      "status": "PASS_VISUAL_AND_FIELD"
+    },
+    {
+      "host": "file",
+      "case": "equal-nonstock",
+      "preset": "equal-same-sign-charges",
+      "images": [
+        "file-equal-nonstock-idle.png"
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "shown": {
+        "frame": {
+          "t": 0,
+          "mode": "dipole-point-charges",
+          "q1MicroC": 2,
+          "q2MicroC": 2,
+          "phiA": 0,
+          "phiB": 4,
+          "phiC": 12,
+          "testChargeRatio": -0.4,
+          "uAccelV": 10,
+          "uDeflectV": 6,
+          "px": -2.2,
+          "py": 1,
+          "vx": 2,
+          "vy": -0.3,
+          "Ex": -0.8598171343418108,
+          "Ey": 0.7519841582127641,
+          "eMag": 1.1422634016332325,
+          "phi": 1.9785086098091549,
+          "ek": 2.045,
+          "totalEnergy": 1.2535965560763378,
+          "energyResidual": 0
+        },
+        "view": {
+          "width": 1004,
+          "height": 399,
+          "scale": 0.85,
+          "offsetX": -40.160000000000004,
+          "offsetY": -39.900000000000006
+        },
+        "glyph": [
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 313.9648,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 310.3572942016602,
+                "r": 317.3572942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7.732619999999997,
+                "kind": "fill",
+                "style": "#fb7185"
+              },
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7,
+                "kind": "fill",
+                "style": "#f43f5e"
+              },
+              {
+                "x": 313.9648,
+                "y": 159.6,
+                "rad": 7,
+                "kind": "stroke",
+                "style": "#ffffff"
+              }
+            ],
+            "intrinsic": {
+              "x": 313.9648,
+              "y": 159.6,
+              "rad": 7.732619999999997,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": true,
+            "screen": {
+              "x": 324.9648,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          },
+          {
+            "sign": "+",
+            "g": {
+              "text": "+",
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "font": "bold 13px sans-serif",
+              "fill": "#0f172a",
+              "bounds": {
+                "l": 505.7076942016601,
+                "r": 512.7076942016602,
+                "t": 155.5375,
+                "b": 163.5375
+              }
+            },
+            "shapes": [
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.732620000000054,
+                "kind": "fill",
+                "style": "#fb7185"
+              },
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.000000000000057,
+                "kind": "fill",
+                "style": "#f43f5e"
+              },
+              {
+                "x": 509.31519999999995,
+                "y": 159.6,
+                "rad": 7.000000000000057,
+                "kind": "stroke",
+                "style": "#ffffff"
+              }
+            ],
+            "intrinsic": {
+              "x": 509.31519999999995,
+              "y": 159.6,
+              "rad": 7.732620000000054,
+              "kind": "fill",
+              "style": "#fb7185"
+            },
+            "overlay": true,
+            "screen": {
+              "x": 520.3152,
+              "y": 283.6
+            },
+            "topIsCanvas": true
+          }
+        ],
+        "captions": [
+          "q₁=+2 μC",
+          "q₂=+2 μC"
+        ],
+        "velocity": true,
+        "particle": true,
+        "clearedFrame": 12,
+        "v0": {
+          "text": "v₀ (0.18 s scale)",
+          "x": 268.87136,
+          "y": 77.59938400000001,
+          "font": "12px sans-serif",
+          "fill": "#4ade80",
+          "bounds": {
+            "l": 226.57780378662108,
+            "r": 310.1088859399414,
+            "t": 72.16188400000001,
+            "b": 85.16188400000001
+          }
+        },
+        "velocityOnTop": true
+      },
+      "oracle": {
+        "phi": 1.9785086098091549,
+        "Ex": -0.8598171343418108,
+        "Ey": 0.7519841582127641,
+        "eMag": 1.1422634016332325,
+        "ek": 2.045
+      },
+      "status": "PASS_VISUAL_AND_FIELD"
+    }
+  ],
+  "images": {
+    "web-opposite-idle.png": {
+      "sha256": "33a0f332a9e6f7fab7e50d39f654b36ab5324d10698873edb6b80955047e36bf",
+      "bytes": 330624
+    },
+    "web-opposite-particle-hidden.png": {
+      "sha256": "72ed2425e95a0ae76dfccc829421ecaa562a368f186167f90b3fc72bf411692a",
+      "bytes": 328879
+    },
+    "web-equal-idle.png": {
+      "sha256": "1758f03c4d4a5b451f657cf8a8b429a053c86868225d21da7176b34b013d1f0b",
+      "bytes": 316234
+    },
+    "web-equal-particle-hidden.png": {
+      "sha256": "38fb585903dffa9596491b0f123a600ca9cc10ce16ce39088be1a3cc1ac14105",
+      "bytes": 314042
+    },
+    "web-equal-nonstock-idle.png": {
+      "sha256": "9b4c421b5a5657914fb7ba579dade519a5b786ead3a48e672a66d552e6cf1e50",
+      "bytes": 297443
+    },
+    "file-opposite-idle.png": {
+      "sha256": "4a625e52c9f539593958440cabfdc15a85b7e171ea5df6d6b4b9d7d68b89fe0c",
+      "bytes": 125074
+    },
+    "file-opposite-particle-hidden.png": {
+      "sha256": "a1c05588b2b68d79a94c0de8b3d835d9e3323799f53376ddb24ff2020a28bfeb",
+      "bytes": 122733
+    },
+    "file-equal-idle.png": {
+      "sha256": "d3c30d70bae61270d78ac28440783abf973b2c6172c3678cc9294043c180a7bf",
+      "bytes": 112595
+    },
+    "file-equal-particle-hidden.png": {
+      "sha256": "df1a98d43a6665de50eacbfbfaa8bd21bc34de10a3bd41c8a2e5932e62160e3d",
+      "bytes": 110183
+    },
+    "file-equal-nonstock-idle.png": {
+      "sha256": "0f2e1c3ac2b759c1488852ff1e46dd40b112e706a260b721713058b2d1b145b8",
+      "bytes": 98798
+    }
+  },
+  "errors": [],
+  "fixtures": {
+    "opposite": {
+      "bytes": 2206041,
+      "sha256": "ca25c1b5b17059b3a358e3f8c2bd194ab2d3a3ae8ac5ff5120934c32352fa172"
+    },
+    "equal": {
+      "bytes": 2206041,
+      "sha256": "1deee9229a3d7322e6a635bfcff105a41575bbabb32b0968b7192c397280b438"
+    }
+  },
+  "scope": "two authored classroom stocks and same-positive magnitudes only; native Canvas source glyphs, cursor/layer gates, normalized analytic field; no time advancement",
+  "browser": "158.0.8127.88",
+  "status": "PASS_VISUAL_AND_FIELD"
+}
