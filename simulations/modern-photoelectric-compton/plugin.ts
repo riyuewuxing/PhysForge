@@ -60,11 +60,12 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
   const sameFrequencyBright=p.mode==='photoelectric'&&p.cathodeMetal==='Na'&&p.wavelengthNm===405&&
     p.intensityRel===3&&p.anodeVoltageV===2&&p.freezeRefEnabled===true&&
     p.refWavelengthNm===405&&p.refIntensityRel===1;
-  // This stock's lower-left reference chip shares a measured editor shelf with
-  // the other two controls in the 390x640 stage, so later editors must paint
-  // above it while open. No other N01 preset changes owner stacking order.
+  // The exact same-frequency stock keeps reference-first order in every view.
+  // The measured compact visible-photoelectric stage uses that order so either
+  // top-row editor paints above the lower-left reference chip while open.
   const visibleGroups=sameFrequencyBright?[groups[2]!,groups[0]!,groups[1]!]:groups;
   if(!Number.isFinite(p.wavelengthNm)||p.wavelengthNm<380||p.wavelengthNm>780)return groups;
+  const compactVisiblePhotoGroups=p.mode==='photoelectric'?[groups[2]!,groups[0]!,groups[1]!]:visibleGroups;
   if(!v)return visibleGroups;
   // In the 390x640 Web presentation, the actual canvas is 390x350 after its
   // header and formula dock. Keep owner chips in the blank top band and their
@@ -79,21 +80,20 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
       'n01-photo-cathode':{x:5,y:20,top:compactEditorTop,bottom:350,editorWidth:92},
       'n01-photo-reference':{x:5,y:310,top:compactEditorTop,bottom:350,editorWidth:108}
     } as const;
-    // The reference chip shares the clear lower-left shelf with its editor.
-    // Keep it first so either top-row editor is painted above that chip while open.
-    return visibleGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
+    // Keep the reference chip below either top-row editor while that editor is open.
+    return compactVisiblePhotoGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
   }
-  // This exact visible stock uses the 370x395 canvas measured inside the
-  // 390x640 standalone export. Keep its controls in the top and bottom blank
-  // lanes. The same-page Web canvas is 390x350 and uses the branch above.
-  if(sameFrequencyBright&&
+  // Visible-light photoelectric stocks use the measured 370x395 canvas inside
+  // the 390x640 standalone export. Keep controls in the measured blank lanes.
+  // The same-page Web canvas is 390x350 and uses the branch above.
+  if(p.mode==='photoelectric'&&
     v.width>=369&&v.width<=371&&v.height>=394&&v.height<=396){
     const layout={
       'n01-photo-source':{x:88,y:20,top:320,bottom:395,editorWidth:92},
       'n01-photo-cathode':{x:5,y:20,top:320,bottom:395,editorWidth:92},
       'n01-photo-reference':{x:5,y:365,top:320,bottom:395,editorWidth:108}
     } as const;
-    return visibleGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
+    return compactVisiblePhotoGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
   }
   if(v.width<355||v.width>400||v.height<470||v.height>645||v.height<1.24*v.width)return visibleGroups;
   const shortDiscCanvas=v.width>=369&&v.width<=371&&v.height>=598&&v.height<=602;
