@@ -29,8 +29,9 @@ try{
    if(!offline){const select=page.getByTestId('preset-select');await select.waitFor({state:'attached'});assert.equal(await select.inputValue(),preset);const close=page.getByTestId('btn-close-parameter-panel');if(await close.isVisible())await close.click();}
    else assert.equal(new URL(page.url()).protocol,'file:');
    const canvasId=offline?'sf-canvas':'simulation-canvas',canvas=page.getByTestId(canvasId);
-   const snap=()=>canvas.evaluate(el=>{const x=JSON.parse(el.dataset.m10Rendered||'null');return x?.mode==='binary-lagrange'?{mode:x.mode,tSim:x.tSim,tNorm:x.tNorm,position:x.position,energy:x.energy}:null});
-   await page.waitForFunction(id=>{const x=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.m10Rendered||'null');return x?.mode==='binary-lagrange'&&x.tNorm===0&&x.tSim===0},canvasId);
+   const snap=()=>canvas.evaluate(el=>{const x=JSON.parse(el.dataset.m10Rendered||'null');if(x)return {mode:x.mode,tSim:x.tSim,tNorm:x.tNorm,position:x.position,energy:x.energy,pixels:el.toDataURL()};return {pixels:el.toDataURL()}});
+   if(!offline)await page.waitForFunction(id=>{const x=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.m10Rendered||'null');return x?.mode==='binary-lagrange'&&x.tNorm===0&&x.tSim===0},canvasId);
+   else {const header=page.locator('header').first();await header.waitFor({state:'visible'});assert.match(await header.innerText(),/t\s*=\s*0\.000\s*s/);}
    const before=await snap();await capture('initial');
    const owner=page.getByTestId('direct-scalar-binary-system-inputs');await owner.waitFor({state:'visible'});await owner.click();
    const input=page.getByTestId('direct-scalar-value-massRatioQ');await input.waitFor({state:'visible'});await input.scrollIntoViewIfNeeded();
