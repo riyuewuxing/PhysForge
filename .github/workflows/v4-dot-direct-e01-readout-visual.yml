@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 30
     env:
       VITE_BASE_PATH: /PhysForge/
-      PF_E01_VISUAL_PHASE: baseline
+      PF_E01_VISUAL_PHASE: candidate
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +37,7 @@ jobs:
           test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
           test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
           test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
-          test "$(git rev-parse HEAD:simulations/em-electrostatic-field/plugin.ts)" = 04a003d2592b31e220217e6707d5ccb459d0302c
+          test "$(git rev-parse HEAD:simulations/em-electrostatic-field/plugin.ts)" = 7260e4220855b7e937791301abf4429ff1280f2a
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
@@ -78,7 +78,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
-          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e01-readout-visual.mjs)" = 33b849b5940e776510a3ca8c8cf57e70ba5e8c8a
+          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e01-readout-visual.mjs)" = 9fe875ff92368139ebba7900a4951fadb77d991f
       - name: Typecheck and build exact scoped public Web host
         run: |
           pnpm --filter @physforge/web typecheck
@@ -86,6 +86,21 @@ jobs:
           mkdir -p artifacts/premerge
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - name: Run and verify the two exact E01 no-regression unit files
+        run: |
+          mkdir -p artifacts/premerge
+          pnpm exec vitest run simulations/em-electrostatic-field/direct-manipulation.test.ts simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts --reporter=json --outputFile=artifacts/premerge/e01-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const j=JSON.parse(fs.readFileSync('artifacts/premerge/e01-tests.json','utf8'));
+          assert.equal(j.testResults.length,2);
+          for(const f of ['direct-manipulation.test.ts','oppositeDipolePresentation.test.ts']){
+            const r=j.testResults.find(x=>x.name.endsWith('/em-electrostatic-field/'+f));
+            assert.ok(r&&r.status==='passed'&&r.assertionResults.length>0&&r.assertionResults.every(x=>x.status==='passed'),f);
+            console.log(f+': '+r.assertionResults.length+' discovered assertions, all passed');
+          }
+          JS
       - name: Export unchanged authored E01 uniform classroom fixture
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck

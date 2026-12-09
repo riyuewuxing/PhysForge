@@ -1,0 +1,5774 @@
+{
+  "source": "0dda32bcff75f06d7749693c90bf0855ea400035",
+  "phase": "baseline",
+  "run": "48299455141",
+  "preset": "uniform-three-point-trisection",
+  "fixture": {
+    "bytes": 2204225,
+    "sha256": "89ef1241205ef46671a5e74b5b900d0fdd26d37ce507ccac77707eccf36649ac"
+  },
+  "rows": [
+    {
+      "host": "web",
+      "id": "compact-short",
+      "width": 390,
+      "height": 844,
+      "short": true,
+      "steps": [
+        {
+          "name": "closed",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 138,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-short-closed.png"
+        },
+        {
+          "name": "open",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 161,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "box": {
+                "left": 117.484375,
+                "right": 335.484375,
+                "top": 324.515625,
+                "bottom": 392.515625
+              },
+              "scrollHeight": 66,
+              "clientHeight": 66
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "overlapPx2": 168.4606084071944
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-short-open.png"
+        },
+        {
+          "name": "resize-open",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 327,
+            "height": 724,
+            "scale": 0.85,
+            "offsetX": -13.08,
+            "offsetY": -72.4
+          },
+          "rect": {
+            "left": 49,
+            "right": 376,
+            "top": 89,
+            "bottom": 813
+          },
+          "clip": {
+            "left": 49,
+            "right": 375,
+            "top": 89,
+            "bottom": 812
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 28.93741660847013,
+              "right": 99.69950156940763,
+              "top": 215.69408300523463,
+              "bottom": 228.69408300523463
+            },
+            "screen": {
+              "left": 77.93741660847013,
+              "right": 148.69950156940763,
+              "top": 304.69408300523463,
+              "bottom": 317.69408300523463
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 88.4961849243164,
+                "right": 122.43621788330077,
+                "top": 359.12750000000005,
+                "bottom": 373.12750000000005
+              },
+              "screen": {
+                "left": 137.4961849243164,
+                "right": 171.43621788330077,
+                "top": 448.12750000000005,
+                "bottom": 462.12750000000005
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 24.98779047851562,
+                "right": 55.97581232910156,
+                "top": 324.5747,
+                "bottom": 338.5747
+              },
+              "screen": {
+                "left": 73.98779047851562,
+                "right": 104.97581232910156,
+                "top": 413.5747,
+                "bottom": 427.5747
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 132.40209377441406,
+                "right": 163.02710903320312,
+                "top": 191.1587,
+                "bottom": 205.1587
+              },
+              "screen": {
+                "left": 181.40209377441406,
+                "right": 212.02710903320312,
+                "top": 280.1587,
+                "bottom": 294.1587
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 214.63848498535157,
+                "right": 253.23151782226563,
+                "top": 311.23310000000004,
+                "bottom": 325.23310000000004
+              },
+              "screen": {
+                "left": 263.63848498535157,
+                "right": 302.23151782226563,
+                "top": 400.23310000000004,
+                "bottom": 414.23310000000004
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 282,
+          "coverInk": 160,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 115.015625,
+                "right": 154.375,
+                "top": 283.234375,
+                "bottom": 313.234375
+              }
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "box": {
+                "left": 115.015625,
+                "right": 333.015625,
+                "top": 313.234375,
+                "bottom": 381.234375
+              },
+              "scrollHeight": 66,
+              "clientHeight": 66
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 101.671875,
+                "right": 133.796875,
+                "top": 423.625,
+                "bottom": 453.625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 208.40625,
+                "right": 240.5625,
+                "top": 290.21875,
+                "bottom": 320.21875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 257,
+                "right": 289.296875,
+                "top": 410.28125,
+                "bottom": 440.28125
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 18.5,
+                "right": 211.5,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 207,
+                "right": 367,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 741,
+                "bottom": 799
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 363,
+                "top": 590,
+                "bottom": 736
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 287.6701414183768
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "overlapPx2": 150.22025398392245
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 177.11895751953125,
+              "right": 247.88104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-short-resize-open.png"
+        },
+        {
+          "name": "resize-closed",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 327,
+            "height": 724,
+            "scale": 0.85,
+            "offsetX": -13.08,
+            "offsetY": -72.4
+          },
+          "rect": {
+            "left": 49,
+            "right": 376,
+            "top": 89,
+            "bottom": 813
+          },
+          "clip": {
+            "left": 49,
+            "right": 375,
+            "top": 89,
+            "bottom": 812
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 28.93741660847013,
+              "right": 99.69950156940763,
+              "top": 215.69408300523463,
+              "bottom": 228.69408300523463
+            },
+            "screen": {
+              "left": 77.93741660847013,
+              "right": 148.69950156940763,
+              "top": 304.69408300523463,
+              "bottom": 317.69408300523463
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 88.4961849243164,
+                "right": 122.43621788330077,
+                "top": 359.12750000000005,
+                "bottom": 373.12750000000005
+              },
+              "screen": {
+                "left": 137.4961849243164,
+                "right": 171.43621788330077,
+                "top": 448.12750000000005,
+                "bottom": 462.12750000000005
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 24.98779047851562,
+                "right": 55.97581232910156,
+                "top": 324.5747,
+                "bottom": 338.5747
+              },
+              "screen": {
+                "left": 73.98779047851562,
+                "right": 104.97581232910156,
+                "top": 413.5747,
+                "bottom": 427.5747
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 132.40209377441406,
+                "right": 163.02710903320312,
+                "top": 191.1587,
+                "bottom": 205.1587
+              },
+              "screen": {
+                "left": 181.40209377441406,
+                "right": 212.02710903320312,
+                "top": 280.1587,
+                "bottom": 294.1587
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 214.63848498535157,
+                "right": 253.23151782226563,
+                "top": 311.23310000000004,
+                "bottom": 325.23310000000004
+              },
+              "screen": {
+                "left": 263.63848498535157,
+                "right": 302.23151782226563,
+                "top": 400.23310000000004,
+                "bottom": 414.23310000000004
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 282,
+          "coverInk": 119,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 115.015625,
+                "right": 154.375,
+                "top": 283.234375,
+                "bottom": 313.234375
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 101.671875,
+                "right": 133.796875,
+                "top": 423.625,
+                "bottom": 453.625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 208.40625,
+                "right": 240.5625,
+                "top": 290.21875,
+                "bottom": 320.21875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 257,
+                "right": 289.296875,
+                "top": 410.28125,
+                "bottom": 440.28125
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 18.5,
+                "right": 211.5,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 207,
+                "right": 367,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 741,
+                "bottom": 799
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 363,
+                "top": 590,
+                "bottom": 736
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 287.6701414183768
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 177.11895751953125,
+              "right": 247.88104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-short-resize-closed.png"
+        },
+        {
+          "name": "restored",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 138,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-short-restored.png"
+        },
+        {
+          "name": "reset",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 138,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-short-reset.png"
+        }
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "status": "MEASURED"
+    },
+    {
+      "host": "web",
+      "id": "compact-stock",
+      "width": 390,
+      "height": 844,
+      "short": false,
+      "steps": [
+        {
+          "name": "closed",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 33.763083786621095,
+                "right": 117.29416593994141,
+                "top": 203.07849999999996,
+                "bottom": 216.07849999999996
+              },
+              "screen": {
+                "left": 82.7630837866211,
+                "right": 166.29416593994142,
+                "top": 292.07849999999996,
+                "bottom": 305.07849999999996
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 138,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-stock-closed.png"
+        },
+        {
+          "name": "open",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 33.763083786621095,
+                "right": 117.29416593994141,
+                "top": 203.07849999999996,
+                "bottom": 216.07849999999996
+              },
+              "screen": {
+                "left": 82.7630837866211,
+                "right": 166.29416593994142,
+                "top": 292.07849999999996,
+                "bottom": 305.07849999999996
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 161,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "box": {
+                "left": 117.484375,
+                "right": 335.484375,
+                "top": 324.515625,
+                "bottom": 392.515625
+              },
+              "scrollHeight": 66,
+              "clientHeight": 66
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "overlapPx2": 168.4606084071944
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-stock-open.png"
+        },
+        {
+          "name": "restored",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 33.763083786621095,
+                "right": 117.29416593994141,
+                "top": 203.07849999999996,
+                "bottom": 216.07849999999996
+              },
+              "screen": {
+                "left": 82.7630837866211,
+                "right": 166.29416593994142,
+                "top": 292.07849999999996,
+                "bottom": 305.07849999999996
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 138,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-stock-restored.png"
+        },
+        {
+          "name": "reset",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 342,
+            "height": 756,
+            "scale": 0.85,
+            "offsetX": -13.68,
+            "offsetY": -75.60000000000001
+          },
+          "rect": {
+            "left": 49,
+            "right": 391,
+            "top": 89,
+            "bottom": 845
+          },
+          "clip": {
+            "left": 49,
+            "right": 390,
+            "top": 89,
+            "bottom": 844
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 31.888676420888316,
+              "right": 102.65076138182582,
+              "top": 227.4462198403371,
+              "bottom": 240.4462198403371
+            },
+            "screen": {
+              "left": 80.88867642088832,
+              "right": 151.65076138182582,
+              "top": 316.4462198403371,
+              "bottom": 329.4462198403371
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 93.32018492431641,
+                "right": 127.26021788330078,
+                "top": 374.47749999999996,
+                "bottom": 388.47749999999996
+              },
+              "screen": {
+                "left": 142.3201849243164,
+                "right": 176.26021788330078,
+                "top": 463.47749999999996,
+                "bottom": 477.47749999999996
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 26.853790478515634,
+                "right": 57.84181232910157,
+                "top": 340.1287,
+                "bottom": 354.1287
+              },
+              "screen": {
+                "left": 75.85379047851563,
+                "right": 106.84181232910157,
+                "top": 429.1287,
+                "bottom": 443.1287
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 139.16409377441406,
+                "right": 169.78910903320312,
+                "top": 200.59269999999998,
+                "bottom": 214.59269999999998
+              },
+              "screen": {
+                "left": 188.16409377441406,
+                "right": 218.78910903320312,
+                "top": 289.5927,
+                "bottom": 303.5927
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 225.37848498535158,
+                "right": 263.97151782226564,
+                "top": 326.1751,
+                "bottom": 340.1751
+              },
+              "screen": {
+                "left": 274.3784849853516,
+                "right": 312.97151782226564,
+                "top": 415.1751,
+                "bottom": 429.1751
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 33.763083786621095,
+                "right": 117.29416593994141,
+                "top": 203.07849999999996,
+                "bottom": 216.07849999999996
+              },
+              "screen": {
+                "left": 82.7630837866211,
+                "right": 166.29416593994142,
+                "top": 292.07849999999996,
+                "bottom": 305.07849999999996
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 281,
+          "coverInk": 138,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 117.484375,
+                "right": 156.84375,
+                "top": 294.515625,
+                "bottom": 324.515625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 103.53125,
+                "right": 135.65625,
+                "top": 439.1875,
+                "bottom": 469.1875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 215.171875,
+                "right": 247.328125,
+                "top": 299.640625,
+                "bottom": 329.640625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 272,
+                "right": 304.296875,
+                "top": 425.234375,
+                "bottom": 455.234375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 26,
+                "right": 219,
+                "top": 47,
+                "bottom": 83
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 222,
+                "right": 382,
+                "top": 8.5,
+                "bottom": 40.5
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 61,
+                "right": 249.421875,
+                "top": 773,
+                "bottom": 831
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 60,
+                "right": 378,
+                "top": 622,
+                "bottom": 768
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 275.7024145565412
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 184.61895751953125,
+              "right": 255.38104248046875,
+              "top": 162.5,
+              "bottom": 175.5
+            },
+            "inside": true,
+            "strongPixels": 0,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-compact-stock-reset.png"
+        }
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "status": "MEASURED"
+    },
+    {
+      "host": "web",
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "short": false,
+      "steps": [
+        {
+          "name": "closed",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 1366,
+            "height": 812,
+            "scale": 0.85,
+            "offsetX": -54.64,
+            "offsetY": -81.2
+          },
+          "rect": {
+            "left": 74.125,
+            "right": 1440.125,
+            "top": 88.1875,
+            "bottom": 900.1875
+          },
+          "clip": {
+            "left": 74.125,
+            "right": 1440,
+            "top": 88.1875,
+            "bottom": 900
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 351.50148387665786,
+              "right": 422.26356883759536,
+              "top": 193.0131740068823,
+              "bottom": 206.0131740068823
+            },
+            "screen": {
+              "left": 425.62648387665786,
+              "right": 496.38856883759536,
+              "top": 281.2006740068823,
+              "bottom": 294.2006740068823
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 471.61218492431647,
+                "right": 505.55221788330084,
+                "top": 476.77750000000003,
+                "bottom": 490.77750000000003
+              },
+              "screen": {
+                "left": 545.7371849243165,
+                "right": 579.6772178833008,
+                "top": 564.965,
+                "bottom": 578.965
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 312.4617904785157,
+                "right": 343.44981232910163,
+                "top": 448.8207,
+                "bottom": 462.8207
+              },
+              "screen": {
+                "left": 386.5867904785157,
+                "right": 417.57481232910163,
+                "top": 537.0082,
+                "bottom": 551.0082
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 578.1800937744141,
+                "right": 608.8051090332032,
+                "top": 117.5247,
+                "bottom": 131.5247
+              },
+              "screen": {
+                "left": 652.3050937744141,
+                "right": 682.9301090332032,
+                "top": 205.7122,
+                "bottom": 219.7122
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 789.0384849853516,
+                "right": 827.6315178222657,
+                "top": 415.6911,
+                "bottom": 429.6911
+              },
+              "screen": {
+                "left": 863.1634849853516,
+                "right": 901.7565178222657,
+                "top": 503.8786,
+                "bottom": 517.8786
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 382.80548378662115,
+                "right": 466.33656593994147,
+                "top": 231.5385,
+                "bottom": 244.5385
+              },
+              "screen": {
+                "left": 456.93048378662115,
+                "right": 540.4615659399415,
+                "top": 319.726,
+                "bottom": 332.726
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 277,
+          "coverInk": 182,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 447.40625,
+                "right": 486.765625,
+                "top": 268.15625,
+                "bottom": 298.15625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 414.265625,
+                "right": 446.390625,
+                "top": 547.0625,
+                "bottom": 577.0625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 679.3125,
+                "right": 711.46875,
+                "top": 215.765625,
+                "bottom": 245.765625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 894.65625,
+                "right": 926.953125,
+                "top": 513.9375,
+                "bottom": 543.9375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 573.75,
+                "right": 866.25,
+                "top": 18.28125,
+                "bottom": 80.15625
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 1079.703125,
+                "right": 1417.5,
+                "top": 20.59375,
+                "bottom": 74.03125
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 95.21875,
+                "right": 342.71875,
+                "top": 786.5,
+                "bottom": 882.125
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 392.34375,
+                "right": 911.25,
+                "top": 696.90625,
+                "bottom": 881.71875
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 511.671875
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 721.7439575195312,
+              "right": 792.5060424804688,
+              "top": 161.6875,
+              "bottom": 174.6875
+            },
+            "inside": true,
+            "strongPixels": 13,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-desktop-closed.png"
+        },
+        {
+          "name": "open",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 1366,
+            "height": 812,
+            "scale": 0.85,
+            "offsetX": -54.64,
+            "offsetY": -81.2
+          },
+          "rect": {
+            "left": 74.125,
+            "right": 1440.125,
+            "top": 88.1875,
+            "bottom": 900.1875
+          },
+          "clip": {
+            "left": 74.125,
+            "right": 1440,
+            "top": 88.1875,
+            "bottom": 900
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 351.50148387665786,
+              "right": 422.26356883759536,
+              "top": 193.0131740068823,
+              "bottom": 206.0131740068823
+            },
+            "screen": {
+              "left": 425.62648387665786,
+              "right": 496.38856883759536,
+              "top": 281.2006740068823,
+              "bottom": 294.2006740068823
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 471.61218492431647,
+                "right": 505.55221788330084,
+                "top": 476.77750000000003,
+                "bottom": 490.77750000000003
+              },
+              "screen": {
+                "left": 545.7371849243165,
+                "right": 579.6772178833008,
+                "top": 564.965,
+                "bottom": 578.965
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 312.4617904785157,
+                "right": 343.44981232910163,
+                "top": 448.8207,
+                "bottom": 462.8207
+              },
+              "screen": {
+                "left": 386.5867904785157,
+                "right": 417.57481232910163,
+                "top": 537.0082,
+                "bottom": 551.0082
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 578.1800937744141,
+                "right": 608.8051090332032,
+                "top": 117.5247,
+                "bottom": 131.5247
+              },
+              "screen": {
+                "left": 652.3050937744141,
+                "right": 682.9301090332032,
+                "top": 205.7122,
+                "bottom": 219.7122
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 789.0384849853516,
+                "right": 827.6315178222657,
+                "top": 415.6911,
+                "bottom": 429.6911
+              },
+              "screen": {
+                "left": 863.1634849853516,
+                "right": 901.7565178222657,
+                "top": 503.8786,
+                "bottom": 517.8786
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 382.80548378662115,
+                "right": 466.33656593994147,
+                "top": 231.5385,
+                "bottom": 244.5385
+              },
+              "screen": {
+                "left": 456.93048378662115,
+                "right": 540.4615659399415,
+                "top": 319.726,
+                "bottom": 332.726
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 277,
+          "coverInk": 182,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 447.40625,
+                "right": 486.765625,
+                "top": 268.15625,
+                "bottom": 298.15625
+              }
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "box": {
+                "left": 447.40625,
+                "right": 665.40625,
+                "top": 298.15625,
+                "bottom": 366.15625
+              },
+              "scrollHeight": 66,
+              "clientHeight": 66
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 414.265625,
+                "right": 446.390625,
+                "top": 547.0625,
+                "bottom": 577.0625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 679.3125,
+                "right": 711.46875,
+                "top": 215.765625,
+                "bottom": 245.765625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 894.65625,
+                "right": 926.953125,
+                "top": 513.9375,
+                "bottom": 543.9375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 573.75,
+                "right": 866.25,
+                "top": 18.28125,
+                "bottom": 80.15625
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 1079.703125,
+                "right": 1417.5,
+                "top": 20.59375,
+                "bottom": 74.03125
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 95.21875,
+                "right": 342.71875,
+                "top": 786.5,
+                "bottom": 882.125
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 392.34375,
+                "right": 911.25,
+                "top": 696.90625,
+                "bottom": 881.71875
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 511.671875
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 721.7439575195312,
+              "right": 792.5060424804688,
+              "top": 161.6875,
+              "bottom": 174.6875
+            },
+            "inside": true,
+            "strongPixels": 13,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-desktop-open.png"
+        },
+        {
+          "name": "restored",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 1366,
+            "height": 812,
+            "scale": 0.85,
+            "offsetX": -54.64,
+            "offsetY": -81.2
+          },
+          "rect": {
+            "left": 74.125,
+            "right": 1440.125,
+            "top": 88.1875,
+            "bottom": 900.1875
+          },
+          "clip": {
+            "left": 74.125,
+            "right": 1440,
+            "top": 88.1875,
+            "bottom": 900
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 351.50148387665786,
+              "right": 422.26356883759536,
+              "top": 193.0131740068823,
+              "bottom": 206.0131740068823
+            },
+            "screen": {
+              "left": 425.62648387665786,
+              "right": 496.38856883759536,
+              "top": 281.2006740068823,
+              "bottom": 294.2006740068823
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 471.61218492431647,
+                "right": 505.55221788330084,
+                "top": 476.77750000000003,
+                "bottom": 490.77750000000003
+              },
+              "screen": {
+                "left": 545.7371849243165,
+                "right": 579.6772178833008,
+                "top": 564.965,
+                "bottom": 578.965
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 312.4617904785157,
+                "right": 343.44981232910163,
+                "top": 448.8207,
+                "bottom": 462.8207
+              },
+              "screen": {
+                "left": 386.5867904785157,
+                "right": 417.57481232910163,
+                "top": 537.0082,
+                "bottom": 551.0082
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 578.1800937744141,
+                "right": 608.8051090332032,
+                "top": 117.5247,
+                "bottom": 131.5247
+              },
+              "screen": {
+                "left": 652.3050937744141,
+                "right": 682.9301090332032,
+                "top": 205.7122,
+                "bottom": 219.7122
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 789.0384849853516,
+                "right": 827.6315178222657,
+                "top": 415.6911,
+                "bottom": 429.6911
+              },
+              "screen": {
+                "left": 863.1634849853516,
+                "right": 901.7565178222657,
+                "top": 503.8786,
+                "bottom": 517.8786
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 382.80548378662115,
+                "right": 466.33656593994147,
+                "top": 231.5385,
+                "bottom": 244.5385
+              },
+              "screen": {
+                "left": 456.93048378662115,
+                "right": 540.4615659399415,
+                "top": 319.726,
+                "bottom": 332.726
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 277,
+          "coverInk": 182,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 447.40625,
+                "right": 486.765625,
+                "top": 268.15625,
+                "bottom": 298.15625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 414.265625,
+                "right": 446.390625,
+                "top": 547.0625,
+                "bottom": 577.0625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 679.3125,
+                "right": 711.46875,
+                "top": 215.765625,
+                "bottom": 245.765625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 894.65625,
+                "right": 926.953125,
+                "top": 513.9375,
+                "bottom": 543.9375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 573.75,
+                "right": 866.25,
+                "top": 18.28125,
+                "bottom": 80.15625
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 1079.703125,
+                "right": 1417.5,
+                "top": 20.59375,
+                "bottom": 74.03125
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 95.21875,
+                "right": 342.71875,
+                "top": 786.5,
+                "bottom": 882.125
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 392.34375,
+                "right": 911.25,
+                "top": 696.90625,
+                "bottom": 881.71875
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 511.671875
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 721.7439575195312,
+              "right": 792.5060424804688,
+              "top": 161.6875,
+              "bottom": 174.6875
+            },
+            "inside": true,
+            "strongPixels": 13,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-desktop-restored.png"
+        },
+        {
+          "name": "reset",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 1366,
+            "height": 812,
+            "scale": 0.85,
+            "offsetX": -54.64,
+            "offsetY": -81.2
+          },
+          "rect": {
+            "left": 74.125,
+            "right": 1440.125,
+            "top": 88.1875,
+            "bottom": 900.1875
+          },
+          "clip": {
+            "left": 74.125,
+            "right": 1440,
+            "top": 88.1875,
+            "bottom": 900
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 351.50148387665786,
+              "right": 422.26356883759536,
+              "top": 193.0131740068823,
+              "bottom": 206.0131740068823
+            },
+            "screen": {
+              "left": 425.62648387665786,
+              "right": 496.38856883759536,
+              "top": 281.2006740068823,
+              "bottom": 294.2006740068823
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 471.61218492431647,
+                "right": 505.55221788330084,
+                "top": 476.77750000000003,
+                "bottom": 490.77750000000003
+              },
+              "screen": {
+                "left": 545.7371849243165,
+                "right": 579.6772178833008,
+                "top": 564.965,
+                "bottom": 578.965
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 312.4617904785157,
+                "right": 343.44981232910163,
+                "top": 448.8207,
+                "bottom": 462.8207
+              },
+              "screen": {
+                "left": 386.5867904785157,
+                "right": 417.57481232910163,
+                "top": 537.0082,
+                "bottom": 551.0082
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 578.1800937744141,
+                "right": 608.8051090332032,
+                "top": 117.5247,
+                "bottom": 131.5247
+              },
+              "screen": {
+                "left": 652.3050937744141,
+                "right": 682.9301090332032,
+                "top": 205.7122,
+                "bottom": 219.7122
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 789.0384849853516,
+                "right": 827.6315178222657,
+                "top": 415.6911,
+                "bottom": 429.6911
+              },
+              "screen": {
+                "left": 863.1634849853516,
+                "right": 901.7565178222657,
+                "top": 503.8786,
+                "bottom": 517.8786
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 382.80548378662115,
+                "right": 466.33656593994147,
+                "top": 231.5385,
+                "bottom": 244.5385
+              },
+              "screen": {
+                "left": 456.93048378662115,
+                "right": 540.4615659399415,
+                "top": 319.726,
+                "bottom": 332.726
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 277,
+          "coverInk": 182,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 447.40625,
+                "right": 486.765625,
+                "top": 268.15625,
+                "bottom": 298.15625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 414.265625,
+                "right": 446.390625,
+                "top": 547.0625,
+                "bottom": 577.0625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 679.3125,
+                "right": 711.46875,
+                "top": 215.765625,
+                "bottom": 245.765625
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 894.65625,
+                "right": 926.953125,
+                "top": 513.9375,
+                "bottom": 543.9375
+              }
+            },
+            {
+              "kind": "topbar-transport",
+              "box": {
+                "left": 573.75,
+                "right": 866.25,
+                "top": 18.28125,
+                "bottom": 80.15625
+              }
+            },
+            {
+              "kind": "topbar-actions",
+              "box": {
+                "left": 1079.703125,
+                "right": 1417.5,
+                "top": 20.59375,
+                "bottom": 74.03125
+              }
+            },
+            {
+              "kind": "stage-tool-dock",
+              "box": {
+                "left": 95.21875,
+                "right": 342.71875,
+                "top": 786.5,
+                "bottom": 882.125
+              }
+            },
+            {
+              "kind": "floating-scope-dock",
+              "box": {
+                "left": 392.34375,
+                "right": 911.25,
+                "top": 696.90625,
+                "bottom": 881.71875
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 511.671875
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 721.7439575195312,
+              "right": 792.5060424804688,
+              "top": 161.6875,
+              "bottom": 174.6875
+            },
+            "inside": true,
+            "strongPixels": 13,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "web-desktop-reset.png"
+        }
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "status": "MEASURED"
+    },
+    {
+      "host": "file",
+      "id": "compact-short",
+      "width": 390,
+      "height": 844,
+      "short": true,
+      "steps": [
+        {
+          "name": "closed",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 106,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-short-closed.png"
+        },
+        {
+          "name": "open",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 162,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "box": {
+                "left": 84.109375,
+                "right": 302.109375,
+                "top": 358.25,
+                "bottom": 426.25
+              },
+              "scrollHeight": 66,
+              "clientHeight": 66
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "overlapPx2": 204.7016749245134
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-short-open.png"
+        },
+        {
+          "name": "resize-open",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 355,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.200000000000001,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 366,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 366,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 34.446434924984075,
+              "right": 105.20851988592158,
+              "top": 92.13807176409264,
+              "bottom": 105.13807176409264
+            },
+            "screen": {
+              "left": 45.446434924984075,
+              "right": 116.20851988592158,
+              "top": 352.1380717640926,
+              "bottom": 365.1380717640926
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 97.50098492431641,
+                "right": 131.4410178833008,
+                "top": 242.2875,
+                "bottom": 256.2875
+              },
+              "screen": {
+                "left": 108.50098492431641,
+                "right": 142.4410178833008,
+                "top": 502.2875,
+                "bottom": 516.2875
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 28.470990478515645,
+                "right": 59.45901232910158,
+                "top": 208.1155,
+                "bottom": 222.1155
+              },
+              "screen": {
+                "left": 39.470990478515645,
+                "right": 70.45901232910158,
+                "top": 468.1155,
+                "bottom": 482.1155
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 145.02449377441408,
+                "right": 175.64950903320315,
+                "top": 63.275499999999994,
+                "bottom": 77.2755
+              },
+              "screen": {
+                "left": 156.02449377441408,
+                "right": 186.64950903320315,
+                "top": 323.27549999999997,
+                "bottom": 337.27549999999997
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 234.68648498535157,
+                "right": 273.27951782226563,
+                "top": 193.6315,
+                "bottom": 207.6315
+              },
+              "screen": {
+                "left": 245.68648498535157,
+                "right": 284.27951782226563,
+                "top": 453.63149999999996,
+                "bottom": 467.63149999999996
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 274,
+          "coverInk": 152,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 81.640625,
+                "right": 121,
+                "top": 329.78125,
+                "bottom": 359.78125
+              }
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "box": {
+                "left": 81.640625,
+                "right": 299.640625,
+                "top": 359.78125,
+                "bottom": 427.78125
+              },
+              "scrollHeight": 66,
+              "clientHeight": 66
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 67.15625,
+                "right": 99.28125,
+                "top": 478.171875,
+                "bottom": 508.171875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 183.03125,
+                "right": 215.1875,
+                "top": 333.328125,
+                "bottom": 363.328125
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 247,
+                "right": 279.296875,
+                "top": 463.6875,
+                "bottom": 493.6875
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 264.20858185321
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "overlapPx2": 185.17405166377048
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 153.11895751953125,
+              "right": 223.88104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 41,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "file-compact-short-resize-open.png"
+        },
+        {
+          "name": "resize-closed",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 355,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.200000000000001,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 366,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 366,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 34.446434924984075,
+              "right": 105.20851988592158,
+              "top": 92.13807176409264,
+              "bottom": 105.13807176409264
+            },
+            "screen": {
+              "left": 45.446434924984075,
+              "right": 116.20851988592158,
+              "top": 352.1380717640926,
+              "bottom": 365.1380717640926
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 97.50098492431641,
+                "right": 131.4410178833008,
+                "top": 242.2875,
+                "bottom": 256.2875
+              },
+              "screen": {
+                "left": 108.50098492431641,
+                "right": 142.4410178833008,
+                "top": 502.2875,
+                "bottom": 516.2875
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 28.470990478515645,
+                "right": 59.45901232910158,
+                "top": 208.1155,
+                "bottom": 222.1155
+              },
+              "screen": {
+                "left": 39.470990478515645,
+                "right": 70.45901232910158,
+                "top": 468.1155,
+                "bottom": 482.1155
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 145.02449377441408,
+                "right": 175.64950903320315,
+                "top": 63.275499999999994,
+                "bottom": 77.2755
+              },
+              "screen": {
+                "left": 156.02449377441408,
+                "right": 186.64950903320315,
+                "top": 323.27549999999997,
+                "bottom": 337.27549999999997
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 234.68648498535157,
+                "right": 273.27951782226563,
+                "top": 193.6315,
+                "bottom": 207.6315
+              },
+              "screen": {
+                "left": 245.68648498535157,
+                "right": 284.27951782226563,
+                "top": 453.63149999999996,
+                "bottom": 467.63149999999996
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 274,
+          "coverInk": 113,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 81.640625,
+                "right": 121,
+                "top": 329.78125,
+                "bottom": 359.78125
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 67.15625,
+                "right": 99.28125,
+                "top": 478.171875,
+                "bottom": 508.171875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 183.03125,
+                "right": 215.1875,
+                "top": 333.328125,
+                "bottom": 363.328125
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 247,
+                "right": 279.296875,
+                "top": 463.6875,
+                "bottom": 493.6875
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 264.20858185321
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 153.11895751953125,
+              "right": 223.88104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 41,
+            "hostBoxes": [],
+            "otherLabels": []
+          },
+          "image": "file-compact-short-resize-closed.png"
+        },
+        {
+          "name": "restored",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 106,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-short-restored.png"
+        },
+        {
+          "name": "reset",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 0.8,
+            "vy": 0.4,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.4000000000000001,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.0715328467153285,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 106,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-short-reset.png"
+        }
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "status": "MEASURED"
+    },
+    {
+      "host": "file",
+      "id": "compact-stock",
+      "width": 390,
+      "height": 844,
+      "short": false,
+      "steps": [
+        {
+          "name": "closed",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 39.41684378662109,
+                "right": 122.9479259399414,
+                "top": 65.82249999999999,
+                "bottom": 78.82249999999999
+              },
+              "screen": {
+                "left": 50.41684378662109,
+                "right": 133.9479259399414,
+                "top": 325.8225,
+                "bottom": 338.8225
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 106,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-stock-closed.png"
+        },
+        {
+          "name": "open",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 39.41684378662109,
+                "right": 122.9479259399414,
+                "top": 65.82249999999999,
+                "bottom": 78.82249999999999
+              },
+              "screen": {
+                "left": 50.41684378662109,
+                "right": 133.9479259399414,
+                "top": 325.8225,
+                "bottom": 338.8225
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 162,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "box": {
+                "left": 84.109375,
+                "right": 302.109375,
+                "top": 358.25,
+                "bottom": 426.25
+              },
+              "scrollHeight": 66,
+              "clientHeight": 66
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            },
+            {
+              "kind": "direct-scalar-test-charge-ratio-editor",
+              "overlapPx2": 204.7016749245134
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-stock-open.png"
+        },
+        {
+          "name": "restored",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 39.41684378662109,
+                "right": 122.9479259399414,
+                "top": 65.82249999999999,
+                "bottom": 78.82249999999999
+              },
+              "screen": {
+                "left": 50.41684378662109,
+                "right": 133.9479259399414,
+                "top": 325.8225,
+                "bottom": 338.8225
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 106,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-stock-restored.png"
+        },
+        {
+          "name": "reset",
+          "frame": {
+            "t": 0,
+            "mode": "uniform-three-point",
+            "q1MicroC": 2,
+            "q2MicroC": -2,
+            "phiA": 0,
+            "phiB": 4,
+            "phiC": 12,
+            "testChargeRatio": 0.3,
+            "uAccelV": 10,
+            "uDeflectV": 6,
+            "px": -1.2,
+            "py": 0.5,
+            "vx": 1,
+            "vy": 0,
+            "Ex": -4.233576642335767,
+            "Ey": 1.3868613138686132,
+            "eMag": 4.454947305012301,
+            "phi": -1.0948905109489053,
+            "ek": 0.5,
+            "constructionDefined": 1,
+            "constructionStartX": 0.2,
+            "constructionStartY": 1.1,
+            "constructionEndX": -0.43333333333333335,
+            "constructionEndY": -0.8333333333333334,
+            "constructionFraction": 0.3333333333333333,
+            "constructionPhi": 4,
+            "totalEnergy": 0.17153284671532842,
+            "energyResidual": 0
+          },
+          "camera": {
+            "width": 370,
+            "height": 420,
+            "scale": 0.85,
+            "offsetX": -14.8,
+            "offsetY": -42
+          },
+          "rect": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "clip": {
+            "left": 11,
+            "right": 381,
+            "top": 260,
+            "bottom": 680
+          },
+          "label": {
+            "text": "E = 4.45 V/m",
+            "font": "13px sans-serif",
+            "fill": "#38bdf8",
+            "box": {
+              "left": 37.39769473740225,
+              "right": 108.15977969833975,
+              "top": 91.09020859919514,
+              "bottom": 104.09020859919514
+            },
+            "screen": {
+              "left": 48.39769473740225,
+              "right": 119.15977969833975,
+              "top": 351.09020859919514,
+              "bottom": 364.09020859919514
+            }
+          },
+          "glyphs": [
+            {
+              "text": "D (4V)",
+              "font": "13px sans-serif",
+              "fill": "#fbbf24",
+              "box": {
+                "left": 102.3249849243164,
+                "right": 136.26501788330077,
+                "top": 244.83749999999998,
+                "bottom": 258.8375
+              },
+              "screen": {
+                "left": 113.3249849243164,
+                "right": 147.26501788330077,
+                "top": 504.8375,
+                "bottom": 518.8375
+              }
+            },
+            {
+              "text": "A(0V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 30.33699047851563,
+                "right": 61.32501232910157,
+                "top": 210.8695,
+                "bottom": 224.8695
+              },
+              "screen": {
+                "left": 41.33699047851563,
+                "right": 72.32501232910157,
+                "top": 470.8695,
+                "bottom": 484.8695
+              }
+            },
+            {
+              "text": "B(4V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 151.78649377441405,
+                "right": 182.41150903320312,
+                "top": 59.90950000000001,
+                "bottom": 73.90950000000001
+              },
+              "screen": {
+                "left": 162.78649377441405,
+                "right": 193.41150903320312,
+                "top": 319.9095,
+                "bottom": 333.9095
+              }
+            },
+            {
+              "text": "C(12V)",
+              "font": "13px sans-serif",
+              "fill": "#e2e8f0",
+              "box": {
+                "left": 245.42648498535152,
+                "right": 284.0195178222656,
+                "top": 195.77349999999998,
+                "bottom": 209.77349999999998
+              },
+              "screen": {
+                "left": 256.4264849853515,
+                "right": 295.0195178222656,
+                "top": 455.7735,
+                "bottom": 469.7735
+              }
+            },
+            {
+              "text": "v₀ (0.18 s scale)",
+              "font": "12px sans-serif",
+              "fill": "#4ade80",
+              "box": {
+                "left": 39.41684378662109,
+                "right": 122.9479259399414,
+                "top": 65.82249999999999,
+                "bottom": 78.82249999999999
+              },
+              "screen": {
+                "left": 50.41684378662109,
+                "right": 133.9479259399414,
+                "top": 325.8225,
+                "bottom": 338.8225
+              }
+            }
+          ],
+          "safe": true,
+          "ink": 275,
+          "coverInk": 106,
+          "obstacles": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "box": {
+                "left": 84.109375,
+                "right": 123.46875,
+                "top": 328.25,
+                "bottom": 358.25
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-a",
+              "box": {
+                "left": 69.015625,
+                "right": 101.140625,
+                "top": 480.921875,
+                "bottom": 510.921875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-b",
+              "box": {
+                "left": 189.78125,
+                "right": 221.9375,
+                "top": 329.96875,
+                "bottom": 359.96875
+              }
+            },
+            {
+              "kind": "direct-scalar-uniform-potential-c",
+              "box": {
+                "left": 262,
+                "right": 294.296875,
+                "top": 465.828125,
+                "bottom": 495.828125
+              }
+            }
+          ],
+          "overlap": [
+            {
+              "kind": "direct-scalar-test-charge-ratio",
+              "overlapPx2": 250.9535861539033
+            }
+          ],
+          "rail": {
+            "box": {
+              "left": 160.61895751953125,
+              "right": 231.38104248046875,
+              "top": 303.9,
+              "bottom": 316.9
+            },
+            "inside": true,
+            "strongPixels": 57,
+            "hostBoxes": [],
+            "otherLabels": [
+              "B(4V)"
+            ]
+          },
+          "image": "file-compact-stock-reset.png"
+        }
+      ],
+      "errors": [],
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "status": "MEASURED"
+    }
+  ],
+  "images": {
+    "web-compact-short-closed.png": {
+      "sha256": "4680d3a93a59bd536aa8fb2c6ea637ba553a132bc4c9f1a73a26cb172495294a",
+      "bytes": 135984
+    },
+    "web-compact-short-open.png": {
+      "sha256": "be9cb0c5f9cbc41672fe321d8bd4feae01a8dc94089a1ff9f2c9b5dc1c47e4d3",
+      "bytes": 130678
+    },
+    "web-compact-short-resize-open.png": {
+      "sha256": "62ea6b603d1769b908f027ad3e1ed2355cad8cb9c559aee6f0fdb6e585677d69",
+      "bytes": 118938
+    },
+    "web-compact-short-resize-closed.png": {
+      "sha256": "79f14c7ea217684e5f03517c21fe16befa5fd387f679975701ec977ea8f0f221",
+      "bytes": 124929
+    },
+    "web-compact-short-restored.png": {
+      "sha256": "6df546ef02def160e622050ac4fe9915804fad40e6b6fd1f037d3fdd4332f5c2",
+      "bytes": 136629
+    },
+    "web-compact-short-reset.png": {
+      "sha256": "148af1d2fa3db13f2bba62e86825dc064c48d2c310a94a3a7ed862ec3fa4e232",
+      "bytes": 136348
+    },
+    "web-compact-stock-closed.png": {
+      "sha256": "31c77bc29de06850518e75c866505aa9ac1ee959019dbafce17ff68327f2e2de",
+      "bytes": 137261
+    },
+    "web-compact-stock-open.png": {
+      "sha256": "602968acdb5fbbfb1a7d062ed4571836e79b7edd06d495d24dd3a2321ecce324",
+      "bytes": 131857
+    },
+    "web-compact-stock-restored.png": {
+      "sha256": "2f4badfc686e38b00ea3ae33d303a7c48b6a16871d6c0f8f634212537b2350ee",
+      "bytes": 137744
+    },
+    "web-compact-stock-reset.png": {
+      "sha256": "9833fd1ec4b872c5f76794536ddb686ca5919424f3eb26bf8937e7a5cc916571",
+      "bytes": 137621
+    },
+    "web-desktop-closed.png": {
+      "sha256": "fe67901ebfb8123878b4c988380143eb617539b6baa60309203feb284a36a4e4",
+      "bytes": 394295
+    },
+    "web-desktop-open.png": {
+      "sha256": "24eaae8080ff823f8b2c6aaf2e57f91ab4fff4a8af56c12ff87bbb0c781532c3",
+      "bytes": 392305
+    },
+    "web-desktop-restored.png": {
+      "sha256": "0fa4d8ad3e22eca69618bacf74dc8797e1029ce99b0ec99c2da5e9cf0c89b6df",
+      "bytes": 394409
+    },
+    "web-desktop-reset.png": {
+      "sha256": "14bb0591d68ec05fb71553cf028663ce7fc5abeaf81c9f9cf5fc404e00a3dc3b",
+      "bytes": 395027
+    },
+    "file-compact-short-closed.png": {
+      "sha256": "f611b086c7ca92ec7874e05f2e55eeafbb5f96e63dc3b6b84043b0a10f5c7a71",
+      "bytes": 70444
+    },
+    "file-compact-short-open.png": {
+      "sha256": "c4326a9c30c6dd233910c6cb9c8f8f067935874a2b36288b6c581c35f2e61b50",
+      "bytes": 67856
+    },
+    "file-compact-short-resize-open.png": {
+      "sha256": "da669017acc40ebf80992d859fbeeef0cfd8e3c2072f9b306c3b7eb215625e26",
+      "bytes": 63071
+    },
+    "file-compact-short-resize-closed.png": {
+      "sha256": "5c2b01dbafdf6b32c865434a7b9f396b325ac7699fd979290886d040ba6075ca",
+      "bytes": 66313
+    },
+    "file-compact-short-restored.png": {
+      "sha256": "9af26e110be1e7da232d47fd517f563c75215c48f35d7f838ed9a79ec2e20214",
+      "bytes": 70959
+    },
+    "file-compact-short-reset.png": {
+      "sha256": "f611b086c7ca92ec7874e05f2e55eeafbb5f96e63dc3b6b84043b0a10f5c7a71",
+      "bytes": 70444
+    },
+    "file-compact-stock-closed.png": {
+      "sha256": "df9329b363cee043567060fc433ad4d0409c148d73e9a54d4d8f97bc23bb0561",
+      "bytes": 71535
+    },
+    "file-compact-stock-open.png": {
+      "sha256": "7daf099baf0cda27471d89119cb5278bbb8841c3ad55cb4648fa2179070b13ab",
+      "bytes": 68928
+    },
+    "file-compact-stock-restored.png": {
+      "sha256": "62c2ec87d8ddcb0e7c2f0676ae6cb2c7dd5c07c079159432480d1edca7c5c10f",
+      "bytes": 71997
+    },
+    "file-compact-stock-reset.png": {
+      "sha256": "df9329b363cee043567060fc433ad4d0409c148d73e9a54d4d8f97bc23bb0561",
+      "bytes": 71535
+    }
+  },
+  "failures": [],
+  "browser": "158.0.8127.88",
+  "status": "MEASURED"
+}

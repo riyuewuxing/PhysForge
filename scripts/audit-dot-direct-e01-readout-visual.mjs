@@ -213,7 +213,44 @@ try{
 } finally {await browser.close();await new Promise(r=>srv.server.close(r));}
 const compact=report.rows.filter(r=>r.host==='web'&&r.id.startsWith('compact'));
 if(phase==='candidate'){
- for(const row of compact)for(const step of row.steps)if(step.coverInk!==0||step.overlap.length||!step.safe||step.label.font!=='13px sans-serif')report.failures.push(row.id+'/'+step.name+': field label remains occluded, clipped or resized');
+ const pin='docs/final-parallel/direct-manipulation-dot/e01-readout-visual/0dda32bcff75f06d7749693c90bf0855ea400035/report.json';
+ const bytes=fs.readFileSync(pin);
+ assert.equal(sha(bytes),'ac2457e86f97408d461f0ed12d3cf0163b359f046b0870bdfbc68405fb6e2b0f');
+ const baseline=JSON.parse(bytes);
+ assert.equal(baseline.source,'0dda32bcff75f06d7749693c90bf0855ea400035');
+ report.legacyComparison=[];
+ for(const row of report.rows){
+   const old=baseline.rows.find(q=>q.host===row.host&&q.id===row.id);
+   if(!old||old.steps.length!==row.steps.length||row.ua!==old.ua){report.failures.push(row.host+'/'+row.id+' missing actions or user-agent changed');continue;}
+   for(const step of row.steps){
+     const prior=old.steps.find(q=>q.name===step.name),name=row.host+'/'+row.id+'/'+step.name;
+     try{
+       assert.ok(prior);
+       assert.deepEqual(step.frame,prior.frame);
+       assert.deepEqual(step.camera,prior.camera);
+       assert.deepEqual(step.obstacles,prior.obstacles);
+       assert.equal(step.label.text,prior.label.text);
+       assert.equal(step.label.font,prior.label.font);
+       assert.equal(step.label.fill,prior.label.fill);
+       const sameScientificLabels=a=>a.glyphs.filter(x=>/^[ABC]\(|^D \(|^v₀/.test(x.text));
+       assert.deepEqual(sameScientificLabels(step),sameScientificLabels(prior));
+       if(row.host==='file'||row.id==='desktop'){
+         assert.deepEqual(step.label,prior.label);
+         assert.equal(step.ink,prior.ink);
+         assert.equal(step.coverInk,prior.coverInk);
+         report.legacyComparison.push({name,canvasReadbackIdentical:true,originalPngByteIdentical:report.images[step.image].sha256===baseline.images[prior.image].sha256});
+       }else{
+         assert.equal(step.coverInk,0);
+         assert.deepEqual(step.overlap,[]);
+         assert.ok(step.safe);
+         assert.ok(prior.rail?.inside&&prior.rail?.strongPixels===0&&prior.rail?.hostBoxes.length===0);
+         const dist=Math.hypot((step.label.screen.left+step.label.screen.right-prior.rail.box.left-prior.rail.box.right)/2,
+           (step.label.screen.top+step.label.screen.bottom-prior.rail.box.top-prior.rail.box.bottom)/2);
+         assert.ok(dist<2.5,'measured free slot was not used');
+       }
+     }catch(e){report.failures.push(name+': '+String(e.message??e));}
+   }
+ }
 }
 report.status=report.failures.length?'HOLD':'MEASURED';
 const text=JSON.stringify(report,null,2)+'\n';
