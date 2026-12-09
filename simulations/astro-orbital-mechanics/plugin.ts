@@ -123,6 +123,19 @@ function binaryCompactOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):Bi
   return {x:viewport.width*.60,y:top+16,top,bottom};
 }
 
+/** A scrollable local editor on the exact passive compact classroom file fit. */
+function binaryCompactFileOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):BinaryCompactOwnerLane|undefined {
+  if(!viewport||viewport.width<355||viewport.width>385||viewport.height<300||viewport.height>325||
+    params.mode!=='binary-lagrange'||params.massRatioQ!==.03||params.r1Ratio!==1||params.scaleRegime!=='solar-au')return undefined;
+  const initial=createInitialState(params);
+  const modelRadius=binaryRocheFrameRadius(initial,params,new Set(['rocheIsolines']));
+  if(!Number.isFinite(modelRadius)||modelRadius<=0)return undefined;
+  const projectedBottom=createWorldMapper(viewport).toY(-modelRadius);
+  const top=Math.ceil(Math.max(viewport.height*.80+4,projectedBottom+6)),bottom=viewport.height-5;
+  if(!Number.isFinite(top)||bottom-top<47)return undefined;
+  return {x:viewport.width*.58,y:top+17,top,bottom,editorWidth:168};
+}
+
 export function fitBinaryRocheViewport(viewport: Viewport, radius: number, safe: BinaryRocheSafeRect): Viewport | null {
   const w = safe.right - safe.left - 2 * ROCHE_MARGIN_PX, h = safe.bottom - safe.top - 2 * ROCHE_MARGIN_PX;
   if (!(radius > 0) || !Number.isFinite(radius) || w < 72 || h < 72) return null;
@@ -347,11 +360,11 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
   ],
   // Scalar groups are mode-specific initial-condition inputs at the real
   // visible primary body; geometric velocity/target-orbit controls stay handles.
-  getDirectScalarGroups:(params,viewport)=>{
+  getDirectScalarGroups:(params,viewport,layoutContext)=>{
     if(params.mode==='binary-lagrange'){
       const group={id:'binary-system-inputs',label:'双星初始参数',keys:['massRatioQ','scaleRegime','r1Ratio'],
         position:{x:-binaryMassRatio(params.massRatioQ),y:0},requiredLayer:'orbit' as const};
-      const ownerLane=binaryCompactOwnerLane(params,viewport);
+      const ownerLane=layoutContext?.host==='file-origin'?binaryCompactFileOwnerLane(params,viewport):binaryCompactOwnerLane(params,viewport);
       return ownerLane?[{...group,ownerLane}]:[group];
     }
     return [{
