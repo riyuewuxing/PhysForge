@@ -1,0 +1,115 @@
+name: PhysForge N01 other visible stocks at compact short viewport (Lane A)
+on:
+  push:
+    branches: ['cloud/v4-direct-codex-strict-closure']
+    paths:
+      - '.github/workflows/v4-dot-direct-n01-three-visible-short-r25.yml'
+      - 'scripts/audit-dot-direct-n01-three-visible-short-r25.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  n01-three-visible-short:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      DOT_N01_PRODUCT_COMMIT: b2092ab3ffca7b121e717a61390cc1e642cb99fd
+      DOT_N01_PRODUCT_BLOB: d1a05278b26f4d1b16961db457568936e1659f2b
+      DOT_N01_OUTPUT_DIR: artifacts/dot-direct-n01-three-visible-short-r25
+      DOT_N01_FILE_PREFLIGHT_PATH: artifacts/dot-direct-n01-three-visible-short-r25/file-preflight.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 16
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Assert exact product, isolated branch, and strict S03 exclusion
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$GITHUB_REF" = "refs/heads/cloud/v4-direct-codex-strict-closure"
+          test "$(git rev-parse HEAD:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          git cat-file -e "${DOT_N01_PRODUCT_COMMIT}^{commit}"
+          test "$(git rev-parse ${DOT_N01_PRODUCT_COMMIT}:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge "$DOT_N01_OUTPUT_DIR"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and approved reference font
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Confirm native file URL capability without policy changes
+        run: |
+          node --check scripts/probe-native-file-url.mjs
+          node scripts/probe-native-file-url.mjs
+      - name: Typecheck and build the exact pinned hosts
+        run: |
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/export.mjs)" = 0e8099e5bec793ccf75c72a2d57f983a6eec17bc
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+      - name: Test the three remaining visible stocks at compact short size
+        run: |
+          node --check scripts/audit-dot-direct-n01-three-visible-short-r25.mjs
+          timeout 900 node scripts/audit-dot-direct-n01-three-visible-short-r25.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-direct-n01-three-visible-short-r25
+          path: |
+            artifacts/premerge/fixture-only-registry.diff
+            artifacts/premerge/dist.SHA256SUMS
+            artifacts/dot-direct-n01-three-visible-short-r25/
+          if-no-files-found: error
+          retention-days: 14
