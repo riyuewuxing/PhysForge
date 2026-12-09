@@ -1,0 +1,158 @@
+{
+  "source": "2d861fe4bac527b2b08fc9a5faab41bcbfda224e",
+  "baseline": [
+    {
+      "file": "direct-manipulation.test.ts",
+      "status": "passed",
+      "declared": 5,
+      "names": [
+        [
+          "E01 direct manipulation geometry contracts maps visible source-charge positions back to the exact signed schema grid and hides them after motion",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts maps the displayed 0.18 s initial velocity vector to independently snapped vx0/vy0",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts directly edits the uniform-field particle start height at its rendered t=0 point",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts declares scalar groups only at exact visible semantic layers and mode-local anchors",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts keeps the tube centerline entry as a fixed boundary instead of exposing a false initial-height control",
+          "passed"
+        ]
+      ],
+      "failed": [],
+      "suiteError": null
+    },
+    {
+      "file": "oppositeDipolePresentation.test.ts",
+      "status": "failed",
+      "declared": 6,
+      "names": [
+        [
+          "E01 opposite-charge source presentation does not paint idle controls over the signed stocks, keeping the real hit anchors and drag result",
+          "failed"
+        ],
+        [
+          "E01 opposite-charge source presentation retains the default idle control style on a non-stock equal positive pair",
+          "failed"
+        ],
+        [
+          "E01 opposite-charge source presentation keeps both equal-stock signs visible and preserves actual independent drag anchors",
+          "failed"
+        ],
+        [
+          "E01 opposite-charge source presentation puts two explicitly positive equal-stock print marks above the true sources",
+          "passed"
+        ],
+        [
+          "E01 opposite-charge source presentation puts the signed stock print values above the field without moving their source columns",
+          "passed"
+        ],
+        [
+          "E01 opposite-charge source presentation does not reposition another dipole family’s worksheet captions",
+          "passed"
+        ]
+      ],
+      "failed": [
+        [
+          "E01 opposite-charge source presentation does not paint idle controls over the signed stocks, keeping the real hit anchors and drag result",
+          "AssertionError: expected [ [ 'q1-pos', …(2) ], …(3) ] to deeply equal [ [ 'q1-pos', …(2) ], …(1) ]"
+        ],
+        [
+          "E01 opposite-charge source presentation retains the default idle control style on a non-stock equal positive pair",
+          "AssertionError: expected [ { id: 'q1-pos', …(5) }, …(3) ] to have a length of 2 but got 4"
+        ],
+        [
+          "E01 opposite-charge source presentation keeps both equal-stock signs visible and preserves actual independent drag anchors",
+          "AssertionError: expected [ [ 'q1-pos', …(2) ], …(3) ] to deeply equal [ [ 'q1-pos', …(2) ], …(1) ]"
+        ]
+      ],
+      "suiteError": null
+    }
+  ],
+  "run": 48300301706,
+  "candidate": [
+    {
+      "file": "direct-manipulation.test.ts",
+      "status": "passed",
+      "declared": 5,
+      "names": [
+        [
+          "E01 direct manipulation geometry contracts maps visible source-charge positions back to the exact signed schema grid and hides them after motion",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts maps the displayed 0.18 s initial velocity vector to independently snapped vx0/vy0",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts directly edits the uniform-field particle start height at its rendered t=0 point",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts declares scalar groups only at exact visible semantic layers and mode-local anchors",
+          "passed"
+        ],
+        [
+          "E01 direct manipulation geometry contracts keeps the tube centerline entry as a fixed boundary instead of exposing a false initial-height control",
+          "passed"
+        ]
+      ],
+      "failed": [],
+      "suiteError": null
+    },
+    {
+      "file": "oppositeDipolePresentation.test.ts",
+      "status": "failed",
+      "declared": 6,
+      "names": [
+        [
+          "E01 opposite-charge source presentation does not paint idle controls over the signed stocks, keeping the real hit anchors and drag result",
+          "failed"
+        ],
+        [
+          "E01 opposite-charge source presentation retains the default idle control style on a non-stock equal positive pair",
+          "failed"
+        ],
+        [
+          "E01 opposite-charge source presentation keeps both equal-stock signs visible and preserves actual independent drag anchors",
+          "failed"
+        ],
+        [
+          "E01 opposite-charge source presentation puts two explicitly positive equal-stock print marks above the true sources",
+          "passed"
+        ],
+        [
+          "E01 opposite-charge source presentation puts the signed stock print values above the field without moving their source columns",
+          "passed"
+        ],
+        [
+          "E01 opposite-charge source presentation does not reposition another dipole family’s worksheet captions",
+          "passed"
+        ]
+      ],
+      "failed": [
+        [
+          "E01 opposite-charge source presentation does not paint idle controls over the signed stocks, keeping the real hit anchors and drag result",
+          "AssertionError: expected [ [ 'q1-pos', …(2) ], …(3) ] to deeply equal [ [ 'q1-pos', …(2) ], …(1) ]"
+        ],
+        [
+          "E01 opposite-charge source presentation retains the default idle control style on a non-stock equal positive pair",
+          "AssertionError: expected [ { id: 'q1-pos', …(5) }, …(3) ] to have a length of 2 but got 4"
+        ],
+        [
+          "E01 opposite-charge source presentation keeps both equal-stock signs visible and preserves actual independent drag anchors",
+          "AssertionError: expected [ [ 'q1-pos', …(2) ], …(3) ] to deeply equal [ [ 'q1-pos', …(2) ], …(1) ]"
+        ]
+      ],
+      "suiteError": null
+    }
+  ]
+}
