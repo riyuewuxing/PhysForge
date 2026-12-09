@@ -701,12 +701,13 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     };
     const subtitle=state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放';
     const subFont=`${subPx}px system-ui, sans-serif`,subColor=viewport.theme==='projector'?'#475569':'#94a3b8';
-    const narrowFileSensor=!area&&viewport.width<=500&&viewport.height<=520&&(params.device==='hall-sensor'||params.device==='em-flowmeter');
+    const shortStudioSensor=Boolean(area&&area.left<=24&&area.top<=24&&viewport.width>=330&&viewport.width<=350&&viewport.height>520&&viewport.height<=590);
+    const narrowFileSensor=((!area&&viewport.width<=500&&viewport.height<=520)||shortStudioSensor)&&(params.device==='hall-sensor'||params.device==='em-flowmeter');
     let paintedInLeftColumn=false;
     if(narrowFileSensor){
       // Match the right-hand compact local editor lane. Word wrapping keeps
       // the complete measured summary above and to the left of actual ink.
-      const w=viewport.width-169,left=10,top=5;
+      const left=shortStudioSensor&&area?Math.max(10,area.left):10,top=5,w=viewport.width-159-left;
       const bound=m.toY(deviceClassroomGeometry(params).bounds.maxY)-5;
       const wrap=(source:string)=>{
         const tokens=source.match(/\s+|[\u3400-\u9fff]|[^\s\u3400-\u9fff]+/gu)??[source];
@@ -722,15 +723,31 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       // compact file canvas, keep the instrument identity as the short heading
       // and move every remaining title fact into the full, unchanged-value
       // subtitle before wrapping. This removes only duplicate "开路", not data.
-      const compactTitle=params.device==='em-flowmeter'?'电磁流量计':summaryMap[params.device];
+      const shallowFileSensor=!area&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235;
+      const shortPanelSensor=shortStudioSensor||shallowFileSensor;
+      const compactTitle=shortPanelSensor
+        ? (params.device==='em-flowmeter'?'电磁流量计 · 开路测量':'霍尔电压 U_H（下−上）')
+        : params.device==='em-flowmeter'?'电磁流量计':summaryMap[params.device];
       const compactSubtitle=params.device==='em-flowmeter'
         ? `开路测量 · 均匀流速理想模型 · ${subtitle.replace(/^开路\s+/,'')}`
         : subtitle;
       const titleFont=ctx.font,ink=ctx.fillStyle,titles=wrap(compactTitle);
+      const titleFits=!shortStudioSensor||titles.every(line=>ctx.measureText(line).width<=w);
       ctx.font=subFont;
-      const secondary=wrap(compactSubtitle);
+      // Preserve the very same formatted quantities and polarity. Breaking at their semantic
+      // boundaries avoids a duplicated Hall number or repeated open-circuit label in a 170px column.
+      // No number is recomputed from display geometry and the original long layout stays intact.
+      const facts=subtitle.split(' · ');
+      let brief:string[]|undefined;
+      if(shortPanelSensor&&facts.at(-1)==='示意慢放'){
+        if(params.device==='hall-sensor'&&facts.length===5)
+          brief=[facts[0]+' · '+facts[1],facts[2]!,facts[3]+' · '+facts[4]];
+        else if(params.device==='em-flowmeter'&&facts.length===4)
+          brief=['均匀流速理想模型 · '+facts[2],facts[0]!.replace(/^开路\s+/,''),facts[1]+' · '+facts[3]];
+      }
+      const secondary=brief?brief.flatMap(wrap):wrap(compactSubtitle);
       const finalY=top+titles.length*(summaryPx+1)+secondary.length*(subPx+1)+2;
-      if(w>=110&&titles.length>0&&secondary.length>0&&finalY<=bound&&
+      if(w>=110&&titleFits&&titles.length>0&&secondary.length>0&&finalY<=bound&&
         secondary.every(line=>ctx.measureText(line).width<=w)){
         ctx.textAlign='left';ctx.font=titleFont;ctx.fillStyle=ink;
         titles.forEach((line,i)=>ctx.fillText(line,left,top+(i+1)*summaryPx+i));
@@ -752,7 +769,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     // Hall/flow controls retain their real model anchors. At a narrow screen
     // the idle chip and its scrollable editor take only a blank local lane.
     const sensorLane=():OwnerLane|undefined=>{
-      if(!viewport||viewport.width>500||viewport.height<250)return undefined;
+      // The real short file canvas is 370×220, not the page's 390×640.
+      // Its top/right shelf has the same visible height as the taller file's shelf.
+      const shallowFile=viewport&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235&&
+        (params.device==='hall-sensor'||params.device==='em-flowmeter');
+      if(!viewport||viewport.width>500||(viewport.height<250&&!shallowFile))return undefined;
       const m=createWorldMapper(viewport),b=deviceClassroomGeometry(params).bounds;
       const upper=m.toY(b.maxY)-9,lower=m.toY(b.minY)+12;
       const x=Math.max(8,viewport.width-160);

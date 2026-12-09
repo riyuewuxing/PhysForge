@@ -18,6 +18,17 @@ describe('safe classroom Hall/flow compact local owner contract',()=>{
     expect(slot(normal)).toBeUndefined();
     expect(slot(compact)?.editorWidth).toBe(132);
   });
+  it('uses a reachable shallow-file shelf on the same two permitted static stocks',()=>{
+    for(const [p,ppm] of [[hall,64],[flow,50.224215246636774]] as const){
+      const view:Viewport={width:370,height:220,dpr:1,scale:ppm/(.24*220),offsetX:0,offsetY:24};
+      const got=model.getDirectScalarGroups!(p,view)[0]!;
+      expect(slot(got)?.editorWidth).toBe(132);
+      expect(slot(got)?.top).toBe(5);
+      expect(slot(got)!.bottom-slot(got)!.top).toBeGreaterThan(50);
+      const narrow=model.getDirectScalarGroups!(p,{...view,width:320})[0]!;
+      expect(slot(narrow)).toBeUndefined();
+    }
+  });
   it('uses the verified compact width only for the supported short Flow top lane',()=>{
     const normal=model.getDirectScalarGroups!(flow).find(x=>x.id==='flowmeter-inputs')!;
     const compact=model.getDirectScalarGroups!(flow,makeView(95)).find(x=>x.id===normal.id)!;
