@@ -1,0 +1,1005 @@
+{
+  "schema": "physforge.direct.specialty.handoff.v2",
+  "snapshot": "6d5f8de279ac62cdd0f5b036ec45ab0c7abc7cf5",
+  "counter": {
+    "models": 42,
+    "whole": 31,
+    "presets": 256,
+    "pairs": 225,
+    "web": 225,
+    "file": 225,
+    "inheritedHolds": 6
+  },
+  "formalAdmissionChanged": false,
+  "mergeOrRelease": false,
+  "hardwareNotRun": true,
+  "marksLegend": {
+    "scopePaired": "Both hosts scoped pass, not alone a whole-model verdict.",
+    "whole": "Whole allowed direct specialty scope, not separately excluded rows or formal V4."
+  },
+  "activeApprovedWork": {
+    "s01": "static compact existing native owner layer gate",
+    "n02": "verify actual safe compact lane candidate geometry, alternate scopes excluded"
+  },
+  "openReasons": {
+    "builder-composite-em-field": "Only approved static field scope paired and compact owner proved; other active model routes not signed here.",
+    "astro-orbital-mechanics": "Three paired cases; no route-specific operational validation. New narrow static Web owner placement proved, existing file viewport unchanged.",
+    "em-ac-field-oscilloscope": "Six pairs and 27/27 static allowed pendulum presentation views; do not infer coverage for other modes.",
+    "thermo-cycles-kinetic-md": "7/7 paired and seven measured 1024×768 DPR2 static intersections show background-only under the tested threshold; geometric inspector/Stage gate still belongs to actual integrated shared UI.",
+    "modern-photoelectric-compton": "Four allowed visible-light cases paired and actual compact local owner proof; additional modes not tested in this scope.",
+    "modern-rutherford-bohr": "3 historical scoped pairs; two exact approved Bohr static compact controls/readout/hover have scoped witnesses. Adjacent subtitle may overlap local chips on file; no current broader-mode requalification.",
+    "modern-nuclear-recoil-decay": "One allowed synthetic half-life pair and current compact read-only count/legend evidence. Unapproved other modes not replayed.",
+    "stse-tokamak-magnetic-mirror": "One initial classroom snapshot pair, compact file hit/read-only proof. Other modes not considered tested; independent initial owner-layer gate may continue.",
+    "stse-em-devices-suite": "Two already-paired classroom analogs now have current compact Web/file actual editorial and subtitle clearance. Others not in this scope.",
+    "stse-gravity-assist-rendezvous": "One allowed normalized static phase pair with compact native owner, no new dynamic trajectory claims.",
+    "comp-relativity-quantum-tunneling": "One allowed analytic static Minkowski pair with actual compact owner on both origins. No alternate modes or dynamics."
+  },
+  "models": [
+    {
+      "id": "builder-composite-em-field",
+      "authored": 5,
+      "web": 1,
+      "file": 1,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 1,
+      "scopeRemaining": [
+        {
+          "preset": "circle-magnetic-focusing",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "halfspace-rotating-circles",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "circle-scaling-circles",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "crossed-eb-cycloid",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48013466210",
+        "48024551338"
+      ]
+    },
+    {
+      "id": "wave-vibration-coupling",
+      "authored": 13,
+      "web": 13,
+      "file": 13,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 13,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48012092616",
+        "48134026379",
+        "48135634803",
+        "48135519275",
+        "48137565164",
+        "48139650161",
+        "48139950219",
+        "48019719015",
+        "48043759820",
+        "48070990232",
+        "48044697015",
+        "48011160653"
+      ]
+    },
+    {
+      "id": "em-induction-double-rod",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48019482433",
+        "48184840637",
+        "48188241019",
+        "48041780796",
+        "48041942384",
+        "48039472395",
+        "48185085541",
+        "48187198564",
+        "48188902690",
+        "48176855962",
+        "48176055996"
+      ]
+    },
+    {
+      "id": "mech-block-conveyor",
+      "authored": 4,
+      "web": 4,
+      "file": 4,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 4,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48050148103",
+        "48013466210",
+        "48022645930"
+      ]
+    },
+    {
+      "id": "builder-optics-ray",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48012092616",
+        "48019719015",
+        "48041942384",
+        "48133170177",
+        "48133861433",
+        "48135634803",
+        "48136452559",
+        "48137130773",
+        "48138000461",
+        "48030808619",
+        "48011160653"
+      ]
+    },
+    {
+      "id": "builder-mechanics-lab",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48050369563",
+        "48051675116",
+        "48183700825",
+        "48184957042",
+        "48186402242",
+        "48016223612",
+        "48048607896"
+      ]
+    },
+    {
+      "id": "builder-circuit-mna",
+      "authored": 9,
+      "web": 9,
+      "file": 9,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 9,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48034188717",
+        "48035505347",
+        "48030652216",
+        "48012310701",
+        "48029845340",
+        "48033527814",
+        "48034793712"
+      ]
+    },
+    {
+      "id": "builder-custom-ode-lab",
+      "authored": 4,
+      "web": 4,
+      "file": 4,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 4,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48024212457",
+        "48025399435",
+        "48187346197",
+        "48188623514"
+      ]
+    },
+    {
+      "id": "mech-kinematics-chase",
+      "authored": 3,
+      "web": 3,
+      "file": 3,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 3,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48175640090",
+        "48018838265",
+        "48019482518",
+        "48020091359",
+        "48168021457"
+      ]
+    },
+    {
+      "id": "mech-dynamic-equilibrium",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48013466210",
+        "48022645930",
+        "48168021694",
+        "48191968604",
+        "48192690654",
+        "48190180584",
+        "48143591183",
+        "48144473505"
+      ]
+    },
+    {
+      "id": "mech-constrained-velocity",
+      "authored": 4,
+      "web": 4,
+      "file": 4,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 4,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48013466210",
+        "48022645930",
+        "48165587363",
+        "48189771075",
+        "48190356251"
+      ]
+    },
+    {
+      "id": "mech-projectile-coupling",
+      "authored": 4,
+      "web": 2,
+      "file": 2,
+      "inheritedHolds": 2,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 2,
+      "scopeRemaining": [
+        {
+          "preset": "oblique-safety-envelope",
+          "disposition": "HOLD_EXCLUDED_SCOPE",
+          "web": "HOLD",
+          "file": "HOLD"
+        },
+        {
+          "preset": "oblique-escape-rim",
+          "disposition": "HOLD_EXCLUDED_SCOPE",
+          "web": "HOLD",
+          "file": "HOLD"
+        }
+      ],
+      "proofRunIds": [
+        "48197852161",
+        "48206833386",
+        "48207524827",
+        "48023691291",
+        "48207192400"
+      ]
+    },
+    {
+      "id": "mech-vertical-circular",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48018541624",
+        "48194563189",
+        "48192690654",
+        "48187082552",
+        "48191670557",
+        "48169898206"
+      ]
+    },
+    {
+      "id": "mech-conical-turntable",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48193610238",
+        "48195863956",
+        "48022858306",
+        "48174822741",
+        "48173310313",
+        "48194797106",
+        "48192690654"
+      ]
+    },
+    {
+      "id": "mech-spring-separation",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48171564836",
+        "48018541624",
+        "48193610238",
+        "48192690654"
+      ]
+    },
+    {
+      "id": "mech-collision-recoil",
+      "authored": 9,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 3,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [
+        {
+          "preset": "bullet-hits-block",
+          "disposition": "HOLD_EXCLUDED_SCOPE",
+          "web": "HOLD",
+          "file": "HOLD"
+        },
+        {
+          "preset": "bullet-exit",
+          "disposition": "HOLD_EXCLUDED_SCOPE",
+          "web": "HOLD",
+          "file": "HOLD"
+        },
+        {
+          "preset": "block-force-pair",
+          "disposition": "HOLD_EXCLUDED_SCOPE",
+          "web": "HOLD",
+          "file": "HOLD"
+        }
+      ],
+      "proofRunIds": [
+        "48019719015",
+        "48201111110",
+        "48198947365",
+        "48200439712"
+      ]
+    },
+    {
+      "id": "astro-orbital-mechanics",
+      "authored": 4,
+      "web": 3,
+      "file": 3,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 3,
+      "scopeRemaining": [
+        {
+          "preset": "hohmann-geo-transfer",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48022372778",
+        "48028163001",
+        "48195757387",
+        "48196805328"
+      ]
+    },
+    {
+      "id": "mech-shm-resonance",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48019482518",
+        "48020091359",
+        "48071882621",
+        "48075918983",
+        "48030866641",
+        "48035950820",
+        "48050715141"
+      ]
+    },
+    {
+      "id": "em-electrostatic-field",
+      "authored": 9,
+      "web": 9,
+      "file": 9,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 9,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48020091231",
+        "48051758833",
+        "48047912903",
+        "48061681332",
+        "48032521524",
+        "48033903207",
+        "48056053442"
+      ]
+    },
+    {
+      "id": "em-capacitor-millikan",
+      "authored": 8,
+      "web": 8,
+      "file": 8,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 8,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48044660937",
+        "48046831425",
+        "48125243351",
+        "48125942493",
+        "48130735357",
+        "48131686088",
+        "48132300808",
+        "48015167069",
+        "48064990816",
+        "48069543284",
+        "48068349856"
+      ]
+    },
+    {
+      "id": "em-ac-field-oscilloscope",
+      "authored": 9,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 6,
+      "scopeRemaining": [
+        {
+          "preset": "crt-plate-contact",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "crt-screen-miss",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "crt-no-acceleration",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48198698628",
+        "48021466903",
+        "48022372778",
+        "48178089031",
+        "48196587321"
+      ]
+    },
+    {
+      "id": "em-wireframe-rotation",
+      "authored": 8,
+      "web": 8,
+      "file": 8,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 8,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48193979657",
+        "48019482433",
+        "48180920492",
+        "48181599625",
+        "48189771075"
+      ]
+    },
+    {
+      "id": "em-eddy-vortex-field",
+      "authored": 7,
+      "web": 7,
+      "file": 7,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 7,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48019719015",
+        "48175950594",
+        "48196587099",
+        "48190592125",
+        "48183895484"
+      ]
+    },
+    {
+      "id": "em-ac-generator-rms",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48187896175",
+        "48183700825",
+        "48021466903",
+        "48022858306",
+        "48192690654",
+        "48173310293",
+        "48194563189",
+        "48195627233"
+      ]
+    },
+    {
+      "id": "em-transformer-grid",
+      "authored": 7,
+      "web": 7,
+      "file": 7,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 7,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48020091231",
+        "48206185779",
+        "48206704679",
+        "48198484765",
+        "48178846900",
+        "48207070075",
+        "48196977249"
+      ]
+    },
+    {
+      "id": "em-lc-rlc-oscillation",
+      "authored": 9,
+      "web": 9,
+      "file": 9,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 9,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48012310701",
+        "48013466210",
+        "48182171607",
+        "48071882354",
+        "48073093939",
+        "48175950701",
+        "48030998120",
+        "48032819381",
+        "48031805851"
+      ]
+    },
+    {
+      "id": "em-3d-magnetic-fields",
+      "authored": 9,
+      "web": 9,
+      "file": 9,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 9,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48199048867",
+        "48199656631",
+        "48190931846",
+        "48204929119",
+        "48205403476",
+        "48017767466",
+        "48018255943",
+        "48019595367",
+        "48199931634",
+        "48203324982",
+        "48201712158",
+        "48203825202",
+        "48205950855",
+        "48199235456",
+        "48206352729"
+      ]
+    },
+    {
+      "id": "wave-2d-ripple-fdtd",
+      "authored": 6,
+      "web": 6,
+      "file": 6,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 6,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48015167069",
+        "48124496197",
+        "48055225510",
+        "48136302913",
+        "48132215481",
+        "48132638320",
+        "48137278854",
+        "48064922437"
+      ]
+    },
+    {
+      "id": "optics-wave-interference",
+      "authored": 11,
+      "web": 11,
+      "file": 11,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 11,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48015167069",
+        "48173310265",
+        "48050499847",
+        "48055225771",
+        "48058733877",
+        "48063524366",
+        "48071227692",
+        "48142206848",
+        "48171710769",
+        "48069002933",
+        "48145389572",
+        "48145887211",
+        "48170100080",
+        "48171034207",
+        "48173510855",
+        "48174073902"
+      ]
+    },
+    {
+      "id": "thermo-piston-gas-laws",
+      "authored": 8,
+      "web": 8,
+      "file": 8,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 8,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48018838265",
+        "48019482518",
+        "48022186760",
+        "48145632592",
+        "48071683052",
+        "48038619862",
+        "48037274564",
+        "48066058924"
+      ]
+    },
+    {
+      "id": "thermo-cycles-kinetic-md",
+      "authored": 7,
+      "web": 7,
+      "file": 7,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 7,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48042204011",
+        "48019482518",
+        "48020091359",
+        "48146617542",
+        "48147169312",
+        "48037274320"
+      ]
+    },
+    {
+      "id": "modern-photoelectric-compton",
+      "authored": 9,
+      "web": 4,
+      "file": 4,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 4,
+      "scopeRemaining": [
+        {
+          "preset": "compton-molybdenum-90deg",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "photoelectric-high-energy-stopped",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "compton-forward-zero",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "compton-backscatter",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "compton-short-xray",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48024032166",
+        "48197211319",
+        "48197653615"
+      ]
+    },
+    {
+      "id": "modern-rutherford-bohr",
+      "authored": 3,
+      "web": 3,
+      "file": 3,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 3,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48037274307",
+        "48038041342",
+        "48024551338",
+        "48196805334"
+      ]
+    },
+    {
+      "id": "modern-nuclear-recoil-decay",
+      "authored": 4,
+      "web": 1,
+      "file": 1,
+      "inheritedHolds": 1,
+      "verdict": "OPEN",
+      "scopedPaired": 1,
+      "scopeRemaining": [
+        {
+          "preset": "cloud-chamber-alpha-external",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "cloud-chamber-beta-internal",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "chain-fission-control-rod",
+          "disposition": "HOLD_EXCLUDED_SCOPE",
+          "web": "HOLD",
+          "file": "HOLD"
+        }
+      ],
+      "proofRunIds": [
+        "48025399524"
+      ]
+    },
+    {
+      "id": "stse-tokamak-magnetic-mirror",
+      "authored": 3,
+      "web": 1,
+      "file": 1,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 1,
+      "scopeRemaining": [
+        {
+          "preset": "mirror-loss-cone-escape",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "tokamak-helical-confinement",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48017767466",
+        "48018255943",
+        "48019595367",
+        "48207390213"
+      ]
+    },
+    {
+      "id": "stse-em-devices-suite",
+      "authored": 6,
+      "web": 2,
+      "file": 2,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 2,
+      "scopeRemaining": [
+        {
+          "preset": "cyclotron-classic-vs-rel",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "mhd-peak-power",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "velocity-selector-spectrometer",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "cyclotron-gap-classroom",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48019482518",
+        "48020091359"
+      ]
+    },
+    {
+      "id": "stse-gravity-assist-rendezvous",
+      "authored": 3,
+      "web": 1,
+      "file": 1,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 1,
+      "scopeRemaining": [
+        {
+          "preset": "slingshot-trailing-speedup",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "slingshot-leading-braking",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48024875442"
+      ]
+    },
+    {
+      "id": "exp-mechanics-error-lab",
+      "authored": 4,
+      "web": 4,
+      "file": 4,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 4,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48018838265",
+        "48019482518",
+        "48153372402",
+        "48154305085",
+        "48165683329",
+        "48166181648",
+        "48168699937",
+        "48166790501",
+        "48168021471",
+        "48168860781",
+        "48169378513",
+        "48061736628"
+      ]
+    },
+    {
+      "id": "exp-electrical-error-lab",
+      "authored": 4,
+      "web": 4,
+      "file": 4,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 4,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48061736628",
+        "48018838265",
+        "48019482518"
+      ]
+    },
+    {
+      "id": "comp-rigid-rolling-slip",
+      "authored": 3,
+      "web": 3,
+      "file": 3,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 3,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48017662809",
+        "48023486878",
+        "48029053532",
+        "48029470897",
+        "48022186689",
+        "48031804633",
+        "48034433502",
+        "48034794064"
+      ]
+    },
+    {
+      "id": "comp-chaos-normal-coriolis",
+      "authored": 3,
+      "web": 3,
+      "file": 3,
+      "inheritedHolds": 0,
+      "verdict": "PASS_DIRECT_SCOPE_CANDIDATE",
+      "scopedPaired": 3,
+      "scopeRemaining": [],
+      "proofRunIds": [
+        "48174276759",
+        "48179313082",
+        "48017138270",
+        "48181042267"
+      ]
+    },
+    {
+      "id": "comp-relativity-quantum-tunneling",
+      "authored": 3,
+      "web": 1,
+      "file": 1,
+      "inheritedHolds": 0,
+      "verdict": "OPEN",
+      "scopedPaired": 1,
+      "scopeRemaining": [
+        {
+          "preset": "tdse-sub-barrier-tunneling",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        },
+        {
+          "preset": "tdse-double-barrier-resonance",
+          "disposition": "OPEN_PRESERVE_EXISTING_EVIDENCE",
+          "web": "NOT_RUN",
+          "file": "NOT_RUN"
+        }
+      ],
+      "proofRunIds": [
+        "48024875442"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R629 review index
+
+- Current direct scope **31/42 whole, 225/256 paired**. See [exact eligibility and existing proof statuses](./R629_REVIEW_INDEX.md). Real R628 safe Hall/Flow contract tests passed 2/2. No formal V4 promotion or UI merge.
+
 ## R628 continuation after 10:23
 
 - Actual compact standalone Flow visual/owner proof passed in isolation and the exact product hunk was integrated. [Proof](./R628_FLOW_FILE_READOUT_CLEARANCE.md). Hall previous proof preserved; other S02 scopes remain OPEN. E10 and B5 are already verified and are not replayed. S01 existing classroom owner layer-gate and narrow safe Bohr check are independent live work packages.
