@@ -582,6 +582,9 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       ctx.beginPath();ctx.arc(point.x,point.y,radius,0,Math.PI*2);ctx.stroke();
       ctx.beginPath();ctx.arc(point.x,point.y,1.5*mark,0,Math.PI*2);ctx.fill();
     }
+    // In the 370×220 classroom file canvas, screen-sized labels no longer fit
+    // inside the scale-mapped sketch. Keep the arrows/data at their physical coordinates.
+    const shallowSchoolFrame=!viewport.presentationReadoutArea&&viewport.width>=360&&viewport.width<=380&&viewport.height>=215&&viewport.height<=235;
     for (const cue of diagram.cues) {
       const a=m.toScreen(cue.x,cue.y),b=m.toScreen(cue.x+cue.dx,cue.y+cue.dy);
       const angle=Math.atan2(b.y-a.y,b.x-a.x),size=8*strokeScale;
@@ -594,6 +597,18 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       // Label its right end instead of painting into the readout's second line.
       if(cue.id==='mhd-load-current'){
         ctx.fillText(cue.label,Math.max(a.x,b.x)+8*mark,(a.y+b.y)/2+4*mark);
+      }else if(shallowSchoolFrame&&params.device==='hall-sensor'&&['hall-equilibrium-electric','hall-magnetic-force','hall-carrier-drift'].includes(cue.id)){
+        // Use the two visible margins for the force/field names. The central
+        // carrier-direction label stays over its own arrow, without covering either name.
+        ctx.save();
+        if(cue.id==='hall-carrier-drift'){
+          ctx.textAlign='center';ctx.fillText(cue.label,(a.x+b.x)/2,(a.y+b.y)/2-8*mark);
+        }else{
+          const left=cue.id==='hall-equilibrium-electric',end=diagram.parts.find(q=>q.id===(left?'hall-current-left':'hall-current-right'))!;
+          const edge=m.toScreen(end.x+(left?-1:1)*end.width/2,end.y).x,gap=5*mark;
+          ctx.textAlign=left?'right':'left';ctx.fillText(cue.label,edge+(left?-gap:gap),(a.y+b.y)/2-4*mark);
+        }
+        ctx.restore();
       }else{
         ctx.fillText(cue.label,(a.x+b.x)/2+6*mark,(a.y+b.y)/2-8*mark);
       }
@@ -618,6 +633,21 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         if(electrode){
           const edge=m.toScreen(label.x,electrode.y-electrode.height/2).y;
           baseline=edge+ctx.measureText(label.text).actualBoundingBoxAscent+4*mark;
+        }
+      }
+      if(shallowSchoolFrame&&params.device==='em-flowmeter'&&(label.text.startsWith('圆管截面')||label.text.startsWith('U=V'))){
+        // The lower electrode is followed by a polarity glyph and two actual captions.
+        // Stack by measured font ink; world-space y spacing alone is only 11–12 CSS px here.
+        const electrode=diagram.parts.find(q=>q.id==='flowmeter-lower-electrode');
+        const terminal=diagram.labels.find(q=>q.text.startsWith('下 ')),first=diagram.labels.find(q=>q.text.startsWith('圆管截面'));
+        if(electrode&&terminal&&first){
+          const edge=m.toScreen(electrode.x,electrode.y-electrode.height/2).y;
+          ctx.save();ctx.font=`bold ${terminalPx}px system-ui, sans-serif`;
+          const t=measureInk(terminal.text);ctx.restore();
+          const f=measureInk(first.text),current=measureInk(label.text),gap=3*mark;
+          const terminalBottom=edge+t.ascent+4*mark+t.descent;
+          const firstBase=Math.max(m.toScreen(first.x,first.y).y,terminalBottom+gap+f.ascent);
+          baseline=label===first?firstBase:Math.max(baseline,firstBase+f.descent+gap+current.ascent);
         }
       }
       let x=p.x;
