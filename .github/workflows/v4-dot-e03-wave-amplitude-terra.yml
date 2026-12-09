@@ -75,7 +75,7 @@ jobs:
       - name: Pin current direct hosts without adopting Chat UI
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
-          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 74c22781c93337dca066b22ae2c88192dfdc5e59
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
           test "$(git rev-parse HEAD:simulations/em-ac-field-oscilloscope/plugin.ts)" = 9ff419a6669e19f75ec71fcb6eb5e47d49fd5a93
       - name: Typecheck and build exact scoped web
         run: |
