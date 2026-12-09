@@ -1,0 +1,4 @@
+# R702 — reusable compact-owner regression declarations
+
+Added [exact test source](../../../simulations/direct-compact-owner-scope.test.ts) only, so future integrations can check unchanged default desktop owner declarations and invalid Carnot fallback without repeating physics. Class fixtures only approved static classroom rows, no hardware. [R700 public run 48223226394](https://github.com/riyuewuxing/PhysForge/actions/runs/48223226394), exact checkout `ad93701815ab9635bcebbb42c3e15d65d0f85b5b`, artifact 16245599153, CRC ZIP `f6157bfe9d8d0602ad0576fffeeebd6f50d8b16b73bc274566e4bc9350b27286`.
+CRC archive verified; runner log SHA-256 `053d85092744bbf37b53dbff6ca9c9a74cd992745dfc68c176c225d9ca832c6a`, two actual test files and **8/8** discovered and passed (6 new guard tests plus 2 existing Bohr). No browser/physics/state replay or ledger change from this step.

@@ -1,0 +1,5 @@
+# R702 — genuine standalone N01 touch pass partial only
+
+[Public R699 run 48223108645](https://github.com/riyuewuxing/PhysForge/actions/runs/48223108645), source `028fb706cc1e11eb607ee51c0432e91d9e8cee5d`, artifact 16245638968 CRC ZIP `461ef61880347e5e97f091242a904ba76d51cfb1ef1c2222556537eb22f23d72`, report `2b01a6a87f3d40bfd0a2375865fad3cae7f132d5bf8c0dca2af8c240100dc9eb`; root independently matched three actual File closed/open/restored PNGs and 2,185,643-byte disconnected HTML SHA `42fd791dbc984ee35b909386ae981c232503226cd8aed48817c0a9f22c578d3d`. Actual browser trusted `pointerType:"touch"`, exact reference owner center, visible native checkbox, Escape closes unchanged, zero input/change/submits. Only the one approved visible-light classroom case. Browser device emulation is not real iPad.
+
+The aggregate job is red because Web booted at mobile width before mounting the desktop preset selector, before any Web owner action. R701 retries only Web and does not replay the valid disconnected witness. No other modes, inputs or actual operating state exercised.
