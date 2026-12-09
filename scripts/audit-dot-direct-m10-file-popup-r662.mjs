@@ -132,8 +132,8 @@ async function openFile(browser, file, row) {
 async function staticState(page, canvas) {
   const clock = await page.getByTestId('sf-summary-clock').getAttribute('data-sample-time');
   const canvasState = await canvas.evaluate(el => ({
-    viewport: el.dataset.orbitCompareViewport ?? null,
-    rendered: el.dataset.orbitCompareRendered ?? null
+    viewport: el.dataset.m10BinaryView ?? null,
+    rendered: el.dataset.m10Rendered ?? null
   }));
   return { clock, canvasState };
 }
@@ -160,9 +160,9 @@ async function auditFile(browser, file, row) {
   await page.waitForFunction(() => {
     const el = document.querySelector('[data-testid="sf-canvas"]');
     const clock = document.querySelector('[data-testid="sf-summary-clock"]');
-    const preset = document.querySelector('[data-testid="sf-f07-presets"]');
-    return !!el && !!clock && !!preset && Number(clock.getAttribute('data-sample-time')) === 0 &&
-      preset.value === 'binary-lagrange-roche';
+    const shell = document.querySelector('[data-testid="singlefile-shell"]');
+    return !!el&&!!clock&&!!shell&&shell.dataset.modelId==='astro-orbital-mechanics'&&
+      Number(clock.getAttribute('data-sample-time'))===0;
   }, undefined, { timeout: 20000 });
 
   await page.evaluate(async () => { await document.fonts.ready; for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame); });
