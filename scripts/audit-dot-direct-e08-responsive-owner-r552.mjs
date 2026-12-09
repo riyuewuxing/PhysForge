@@ -13,11 +13,13 @@ const presetId = 'multi-tap-dual-secondary';
 const baseCommit = '052e14c44397289dba96f104629982a251c5a77d'; // canonical R552; R546/R548 were superseded by verified paired receipts
 const out = path.join(root, 'artifacts/dot-direct-e08-responsive-owner-r552');
 const htmlFile = path.join(out, 'singlefile', 'e08-multi-tap-dual-secondary.html');
-const sizes = [
+const compactOnly=process.env.PF_E08_COMPACT_ONLY==='1';
+const allSizes = [
   { key: 'normal-1440x900', width: 1440, height: 900 },
   { key: 'compact-390x844', width: 390, height: 844 },
   { key: 'uhd-3840x2160', width: 3840, height: 2160 }
 ];
+const sizes=compactOnly?allSizes.filter(x=>x.key==='compact-390x844'):allSizes;
 const groupLabels = {
   'e08-primary-source': '交流电源',
   'e08-primary-resistor': '原边串联电阻',
@@ -29,7 +31,7 @@ const groupLabels = {
   'e08-secondary3-load': '副路 3 负载'
 };
 const sourcePins = {
-  'simulations/em-transformer-grid/plugin.ts': '470fe4b2e9050ad4ed29146d41372658c88b1bed',
+  'simulations/em-transformer-grid/plugin.ts': 'e41c568f86a8cbc322ca953cca3a1ca9bd955297',
   'simulations/em-transformer-grid/engine.ts': 'bbc7a082c64e241e9f6af63e47b51323abbf34ff',
   'simulations/em-transformer-grid/presets.ts': '757c491ad6af99a9d036cd39951ed88ebc363ba8',
   'simulations/em-transformer-grid/directScalarGroups.test.ts': '2c3eb9942df183b7ec0ade953b0432450b5acabd',
@@ -157,7 +159,7 @@ async function capture(page, host, sizeKey, suffix) {
 async function openHost(browser, site, host) {
   const offline = host === 'offline';
   const context = await browser.newContext({
-    viewport: { width: sizes[0].width, height: sizes[0].height },
+    viewport: { width: allSizes[0].width, height: allSizes[0].height },
     locale: 'zh-CN',
     offline,
     serviceWorkers: 'block',
@@ -480,7 +482,7 @@ async function auditHost(browser, site, host) {
         hostResult.errors.push(size.key + ': ' + String(error?.message || error));
         report.failures.push({ host, scope:size.key, error:String(error?.message || error) });
       }
-      if (size.key === sizes[0].key) {
+      if (!compactOnly && size.key === allSizes[0].key) {
         try {
           hostResult.ownerGate = { status:'RUNNING', ...await ownerLayerGate(run, await readSurface(run.page, host)) };
           hostResult.ownerGate.status = 'PASS_SCOPED_TOPOLOGY_OWNER';
@@ -521,7 +523,7 @@ async function main() {
   if (report.failedResponses.length) report.failures.push({ scope:'failed-responses', items:report.failedResponses });
   const complete = Object.values(report.hosts).length === 2 &&
     Object.values(report.hosts).every(h => h.status === 'PASS_SCOPED_PRESENTATION_OWNER' &&
-      h.ownerGate?.status === 'PASS_SCOPED_TOPOLOGY_OWNER');
+      (compactOnly || h.ownerGate?.status === 'PASS_SCOPED_TOPOLOGY_OWNER'));
   report.status = complete && report.failures.length === 0 ? 'PASS_SCOPED_PRESENTATION_OWNER' : 'HOLD';
   report.completedAt = new Date().toISOString();
   fs.writeFileSync(path.join(out, 'summary-e08-responsive-owner.json'), JSON.stringify(report, null, 2));

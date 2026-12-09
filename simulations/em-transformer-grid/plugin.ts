@@ -329,7 +329,8 @@ type TransformerDirectScalarGroup = {
  * Scalar editing changes explicit parameters only; it never infers winding turns from drawn coil geometry. */
 export function transformerDirectScalarGroups(
   p: TransformerGridParams,
-  viewport?: { readonly width: number; readonly height: number }
+  viewport?: { readonly width: number; readonly height: number; readonly scale?: number;
+    readonly offsetX?: number; readonly offsetY?: number }
 ): readonly TransformerDirectScalarGroup[] {
   const portrait = viewport !== undefined &&
     viewport.width < 900 &&
@@ -364,7 +365,7 @@ export function transformerDirectScalarGroups(
   const switchGap = portrait ? 0.20 : 0.20;
   const secondary3SwitchTip = { x: switchB, y: switchTop + (p.branch3Closed ? 0 : switchGap) };
   const secondary3Load = portrait ? { x: -1.18, y: 2.755 } : { x: 2.75, y: -0.63 };
-  return [
+  const authored = [
     group('e08-primary-source', '交流电源', ['sourceU0'], source),
     group('e08-primary-resistor', '原边串联电阻', ['primaryR0'], primaryResistor),
     group('e08-primary-coil', '原线圈匝比', ['n1Ratio'], primaryCoil),
@@ -374,6 +375,23 @@ export function transformerDirectScalarGroups(
     group('e08-secondary3-switch', '副路 3 开关', ['branch3Closed'], secondary3SwitchTip),
     group('e08-secondary3-load', '副路 3 负载', ['loadR3'], secondary3Load)
   ];
+  // Narrow circuit owners are packed in local circuit rows. The authored object
+  // anchors above remain the source of each row; normal/4K view and grid modes are unchanged.
+  if(!portrait||!viewport||viewport.width>500||viewport.height<270||
+    !Number.isFinite(viewport.scale)||!Number.isFinite(viewport.offsetX)||!Number.isFinite(viewport.offsetY)||
+    !(viewport.scale!>0))return authored;
+  const {width,height}=viewport,ppm=.24*Math.min(width,height)*viewport.scale!,
+    x0=.45*width+viewport.offsetX!,y0=.50*height+viewport.offsetY!;
+  const minY=26,maxY=height-26,gap=47;
+  const rowY=[0,2,4,6].map(i=>y0-ppm*(authored[i]!.position.y+authored[i+1]!.position.y)/2);
+  let y=Math.max(minY,Math.min(maxY-3*gap,rowY[0]!));
+  const fitted:number[]=[];
+  for(let i=0;i<4;i++){
+    y=Math.max(i===0?minY:y+gap,Math.min(maxY-(3-i)*gap,rowY[i]!));
+    fitted.push(y);
+  }
+  const columns=[12,Math.max(141,Math.round(width*.48)-12)];
+  return authored.map((g,i)=>({...g,position:{x:(columns[i%2]!-x0)/ppm,y:(y0-fitted[Math.floor(i/2)]!)/ppm}}));
 }
 
 function transformerCoilMidpoint(
