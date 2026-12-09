@@ -1,0 +1,110 @@
+{
+  "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "harness": "f1049bb8a21e1607a04052918c0bd5b8c6db3d6e",
+  "run": 48334015183,
+  "job": 148409920788,
+  "artifact": 16298634168,
+  "archiveSHA256": "8bcc1504a09967ccf2fe2e1334f95223cd762e1c213928dee61e3ee1fd5e3204",
+  "reportSHA256": "2db55eca8c0adc6f92eaa61f47bdaaad95f90b9982ad76c7244d4813a7aff83f",
+  "status": "PASS_FIXED_WATER_TRANSIENTS",
+  "pairs": [
+    {
+      "host": "web",
+      "slowBracket": [
+        7.7625,
+        7.779166666666667
+      ],
+      "fastBracket": [
+        3.8791666666666664,
+        3.8958333333333335
+      ],
+      "midpointArrivalRatio": 1.9989281886387997
+    },
+    {
+      "host": "file",
+      "slowBracket": [
+        7.75,
+        7.8
+      ],
+      "fastBracket": [
+        3.85,
+        3.9
+      ],
+      "midpointArrivalRatio": 2.0064516129032257
+    }
+  ],
+  "raw": {
+    "fdtd-double-slit-interference.html": "0ad5a6622a7bc05ea204cd54b0475a1bbb0b87df71d168f7e4c425875f2daf7c",
+    "fdtd-double-slit-fast.html": "4bb44e399708bcbcb59274808048d45b985c18dd2ecdf12465f3defd128da870",
+    "fdtd-double-slit-interference-web-initial.png": "d081faa7f1ede34b29140d85e63776f2e15d29d8626f69284c6fa53299a214e8",
+    "fdtd-double-slit-interference-web-finite-observation.png": "3fa89d56ca70fe1611ec86e9614b786824d6dffe04ce9a389771b66c0a980f74",
+    "fdtd-double-slit-interference-file-initial.png": "8119c3e4c4a420d7f3a8f10e2cbfee3a11aa406c4d794b57be46f3106932ce5f",
+    "fdtd-double-slit-interference-file-finite-observation.png": "53f03622b049ab555994ac9bc33db4db505ff3149f977b337253071346e1defa",
+    "fdtd-double-slit-fast-web-initial.png": "d21fc5a3a95a063376f29a0ba3c63bd8d9f5aff6b1360b8e5614cabb15984a12",
+    "fdtd-double-slit-fast-web-finite-observation.png": "03f2da159d422eb6a20a11df4076e4dde614ca1870159f335aaee76ea4d684b1",
+    "fdtd-double-slit-fast-file-initial.png": "5a2b220642fd30b04ddff10f1afbc1fb34ceac6ed046a0c224cfb5c09ca836a8",
+    "fdtd-double-slit-fast-file-finite-observation.png": "93789b0d6ab9655b72ffb9ebf2e39fd0cb036dc17227ee312d98e05a5c53e3a3"
+  },
+  "rows": [
+    {
+      "preset": "fdtd-double-slit-interference",
+      "host": "web",
+      "sampleCount": 587,
+      "firstThresholdBracket": [
+        7.7625,
+        7.779166666666667
+      ],
+      "lastFieldTime": 9.945833333333333,
+      "lastMeanSampleCount": 146,
+      "lastPeak": 0.07423489540815353
+    },
+    {
+      "preset": "fdtd-double-slit-interference",
+      "host": "file",
+      "sampleCount": 200,
+      "firstThresholdBracket": [
+        7.75,
+        7.8
+      ],
+      "lastFieldTime": 9.95,
+      "lastMeanSampleCount": 147,
+      "lastPeak": 0.07463524490594864
+    },
+    {
+      "preset": "fdtd-double-slit-fast",
+      "host": "web",
+      "sampleCount": 298,
+      "firstThresholdBracket": [
+        3.8791666666666664,
+        3.8958333333333335
+      ],
+      "lastFieldTime": 4.979166666666667,
+      "lastMeanSampleCount": 75,
+      "lastPeak": 0.07608015090227127
+    },
+    {
+      "preset": "fdtd-double-slit-fast",
+      "host": "file",
+      "sampleCount": 101,
+      "firstThresholdBracket": [
+        3.85,
+        3.9
+      ],
+      "lastFieldTime": 5,
+      "lastMeanSampleCount": 80,
+      "lastPeak": 0.08034037053585052
+    }
+  ],
+  "html": [
+    {
+      "file": "fdtd-double-slit-interference.html",
+      "bytes": 2194777,
+      "sha256": "0ad5a6622a7bc05ea204cd54b0475a1bbb0b87df71d168f7e4c425875f2daf7c"
+    },
+    {
+      "file": "fdtd-double-slit-fast.html",
+      "bytes": 2194769,
+      "sha256": "4bb44e399708bcbcb59274808048d45b985c18dd2ecdf12465f3defd128da870"
+    }
+  ]
+}

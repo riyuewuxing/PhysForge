@@ -1,0 +1,157 @@
+{
+  "testedProduct": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "terminalProduct": "2839844348a6b5e745e83c137b0e33b10409314d",
+  "terminalRun": 48333077791,
+  "workflowOnlyHead": "f193fbd9cd981c268ed2d53ec336250edbd98ee2",
+  "testedPagesArtifact": 16299246036,
+  "terminalPagesArtifact": 16299352927,
+  "verification": {
+    "earlier6207": {
+      "archiveBytes": 20851625,
+      "archiveDigest": "e54e54efc0ae49c838785ab72cc8fef820f3be0f0cda34abc4bd93bfa312d147",
+      "manifest": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+      "files": 648
+    },
+    "terminal2839": {
+      "archiveBytes": 20851625,
+      "archiveDigest": "65d4b0cbce215e9f88aad96c05489d27623dc5de6a938416668a6fe5d4b64a82",
+      "manifest": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+      "files": 648
+    },
+    "additionalBuildProvenance": {
+      "archiveBytes": 91894,
+      "archiveDigest": "4b20fcdebf7cd02ad79ad7dd911ab6225764a230197527d61cc9023c1381b9a1",
+      "paths": {
+        "p03-build/pages.SHA256SUMS": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+        "p03-build/root.SHA256SUMS": "8a4ea1a7c8b8e428e039b15e237b77dcb619ff689e56aa5a26864f190c803a90"
+      },
+      "names": [
+        "premerge/fixture-only-registry.diff",
+        "p03-build/allowed-packages.log",
+        "p03-build/pages.SHA256SUMS",
+        "p03-build/root.SHA256SUMS",
+        "p03-build/root.log"
+      ]
+    },
+    "perFileEquals": true
+  },
+  "sourcePins": {
+    "refs": [
+      "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "6207afcd80128fd931c0e632028f26c111a1056b",
+      "2839844348a6b5e745e83c137b0e33b10409314d"
+    ],
+    "pins": {
+      "apps/web/src/components/SimulationStage.tsx": [
+        "a8d7c998dd660ea7ec80eb4078d01db77f74b510",
+        "a8d7c998dd660ea7ec80eb4078d01db77f74b510",
+        "a8d7c998dd660ea7ec80eb4078d01db77f74b510"
+      ],
+      "apps/web/src/App.tsx": [
+        "77d9bbc4d89d18de06db8920945da5526d07a2a3",
+        "77d9bbc4d89d18de06db8920945da5526d07a2a3",
+        "77d9bbc4d89d18de06db8920945da5526d07a2a3"
+      ],
+      "apps/singlefile-exporter/src/SingleFileApp.tsx": [
+        "79dcc646f33df96ac69061be0ba1d14ba3bcc1f4",
+        "79dcc646f33df96ac69061be0ba1d14ba3bcc1f4",
+        "79dcc646f33df96ac69061be0ba1d14ba3bcc1f4"
+      ],
+      "apps/singlefile-exporter/export.mjs": [
+        "0e8099e5bec793ccf75c72a2d57f983a6eec17bc",
+        "0e8099e5bec793ccf75c72a2d57f983a6eec17bc",
+        "0e8099e5bec793ccf75c72a2d57f983a6eec17bc"
+      ],
+      "pnpm-lock.yaml": [
+        "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+        "6dddf59a57557fb66e040ae4a11099a5794f7b9b"
+      ],
+      "simulations/catalog.ts": [
+        "58e6085946fc267ab07559ff6f7de0a23daf90e4",
+        "58e6085946fc267ab07559ff6f7de0a23daf90e4",
+        "58e6085946fc267ab07559ff6f7de0a23daf90e4"
+      ],
+      "simulations/registry.ts": [
+        "00f64f7a0fd62fdb4bcd63bc49049765ae568b23",
+        "00f64f7a0fd62fdb4bcd63bc49049765ae568b23",
+        "00f64f7a0fd62fdb4bcd63bc49049765ae568b23"
+      ]
+    }
+  },
+  "sourceDiffs": [
+    {
+      "from": "6207afcd80128fd931c0e632028f26c111a1056b",
+      "to": "2839844348a6b5e745e83c137b0e33b10409314d",
+      "nonHarnessFiles": [
+        [
+          "packages/export-studio/package.json",
+          "f8e23c6e0de78a3899ed722fdc29ccfc626ba2ff"
+        ],
+        [
+          "packages/export-studio/tsconfig.tests.json",
+          "5220a1ac853ec974deb1a5f09f85f54f95a1701f"
+        ],
+        [
+          "packages/sim-sdk/src/index.ts",
+          "8cf3210f47844c60d419e97af6f4c33ef5fab8a2"
+        ],
+        [
+          "simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts",
+          "24719746fdcc6b86fac761796955519dd6f6e33b"
+        ],
+        [
+          "simulations/exp-electrical-error-lab/emf-axis-ink.test.ts",
+          "c1cf4e6e65911f1e7d7b5923b75a16455fbf9bc8"
+        ],
+        [
+          "simulations/mech-kinematics-chase/directManipulation.test.ts",
+          "76c452c7e35a458c1035f339d4f1b14d8a23c1d6"
+        ],
+        [
+          "simulations/mech-shm-resonance/directManipulation.test.ts",
+          "68b755ae52a5d40ab3d72c3260ac8fc1c5794658"
+        ],
+        [
+          "simulations/modern-rutherford-bohr/bohr-owner-context.test.ts",
+          "a4d4e138ce15383838bbee3a4b32979bce9897f9"
+        ],
+        [
+          "simulations/optics-ray-studio/directScalarGroups.test.ts",
+          "059dcf0e4229fb95ef183393f7fee14783a9d34a"
+        ],
+        [
+          "simulations/thermo-cycles-kinetic-md/native-grid.test.ts",
+          "5ef817509d95a2f7c9c2bb0e0f06a7fe8089c484"
+        ],
+        [
+          "simulations/thermo-piston-gas-laws/native-length.test.ts",
+          "21d01f079a450853cb015c783e3ae134306fd5f2"
+        ]
+      ]
+    },
+    {
+      "from": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "to": "6207afcd80128fd931c0e632028f26c111a1056b",
+      "nonHarnessFiles": [
+        [
+          "packages/sim-sdk/src/controlHandles-nearest-anchor.test.ts",
+          "a7cd3f376a9dbf235405075ac5aff0a356a437cf"
+        ],
+        [
+          "simulations/em-induction-double-rod/direct-manipulation.test.ts",
+          "9cc3aa31a66579402334d94e7229f4280327ed92"
+        ],
+        [
+          "simulations/em-induction-double-rod/plugin.ts",
+          "71f2dc0df2ccce542ae964acc43a58d354900c7c"
+        ],
+        [
+          "simulations/mech-spring-separation/native-return.test.ts",
+          "360de6409be2993ad573caa44a00b77fa76ca3b3"
+        ]
+      ]
+    }
+  ],
+  "interpretation": "Independently downloaded both Pages ZIPs; CRC + all 648 decompressed files equal. Different outer ZIPs are not different payloads. 2b4b→6207 only E04 model runtime changed. 6207→2839 SDK adds an optional erased interface property; export-studio only changes the typecheck script, not the build. Offline HTML individually generated and opened, pinning each actual source per row. Do not assert all standalone files have been rebuilt at a later test-only revision."
+}

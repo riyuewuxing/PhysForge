@@ -1,0 +1,242 @@
+{
+  "schema": 2,
+  "owner": "P01",
+  "status": "COMPLETE_SCOPED_PACKAGE_WITH_EXPLICIT_SAFETY_AND_PLATFORM_DEFERRALS",
+  "release": "NO_FORMAL_ADMISSION_OR_RELEASE",
+  "branch": "cloud/v4-final-astra-p01-20261209",
+  "timestampUTC": "2026-12-09T15:20:06.950Z",
+  "terminalProduct": "2839844348a6b5e745e83c137b0e33b10409314d",
+  "terminalBuildRun": 48333077791,
+  "models": [
+    {
+      "code": "B1",
+      "model": "builder-composite-em-field",
+      "presets": 5,
+      "observedBoth": 1,
+      "priorScopedPair": 1,
+      "priorFrozen": 0
+    },
+    {
+      "code": "B2",
+      "model": "builder-circuit-mna",
+      "presets": 9,
+      "observedBoth": 9,
+      "priorScopedPair": 9,
+      "priorFrozen": 9
+    },
+    {
+      "code": "B3",
+      "model": "builder-optics-ray",
+      "presets": 6,
+      "observedBoth": 6,
+      "priorScopedPair": 6,
+      "priorFrozen": 6
+    },
+    {
+      "code": "W01",
+      "model": "wave-vibration-coupling",
+      "presets": 13,
+      "observedBoth": 13,
+      "priorScopedPair": 13,
+      "priorFrozen": 13
+    },
+    {
+      "code": "W02",
+      "model": "wave-2d-ripple-fdtd",
+      "presets": 6,
+      "observedBoth": 6,
+      "priorScopedPair": 6,
+      "priorFrozen": 6
+    },
+    {
+      "code": "O01",
+      "model": "optics-wave-interference",
+      "presets": 11,
+      "observedBoth": 11,
+      "priorScopedPair": 11,
+      "priorFrozen": 11
+    },
+    {
+      "code": "N01",
+      "model": "modern-photoelectric-compton",
+      "presets": 9,
+      "observedBoth": 4,
+      "priorScopedPair": 4,
+      "priorFrozen": 0
+    },
+    {
+      "code": "S01",
+      "model": "stse-tokamak-magnetic-mirror",
+      "presets": 3,
+      "observedBoth": 1,
+      "priorScopedPair": 1,
+      "priorFrozen": 0
+    },
+    {
+      "code": "S02",
+      "model": "stse-em-devices-suite",
+      "presets": 6,
+      "observedBoth": 2,
+      "priorScopedPair": 2,
+      "priorFrozen": 0
+    },
+    {
+      "code": "X02",
+      "model": "exp-electrical-error-lab",
+      "presets": 4,
+      "observedBoth": 4,
+      "priorScopedPair": 4,
+      "priorFrozen": 0
+    },
+    {
+      "code": "E01",
+      "model": "em-electrostatic-field",
+      "presets": 9,
+      "observedBoth": 9,
+      "priorScopedPair": 9,
+      "priorFrozen": 1
+    },
+    {
+      "code": "E02",
+      "model": "em-capacitor-millikan",
+      "presets": 8,
+      "observedBoth": 8,
+      "priorScopedPair": 8,
+      "priorFrozen": 8
+    },
+    {
+      "code": "E03",
+      "model": "em-ac-field-oscilloscope",
+      "presets": 9,
+      "observedBoth": 9,
+      "priorScopedPair": 6,
+      "priorFrozen": 9
+    },
+    {
+      "code": "E04",
+      "model": "em-induction-double-rod",
+      "presets": 6,
+      "observedBoth": 6,
+      "priorScopedPair": 6,
+      "priorFrozen": 6
+    },
+    {
+      "code": "E05",
+      "model": "em-wireframe-rotation",
+      "presets": 8,
+      "observedBoth": 8,
+      "priorScopedPair": 8,
+      "priorFrozen": 8
+    },
+    {
+      "code": "E06",
+      "model": "em-eddy-vortex-field",
+      "presets": 7,
+      "observedBoth": 7,
+      "priorScopedPair": 7,
+      "priorFrozen": 7
+    },
+    {
+      "code": "E07",
+      "model": "em-ac-generator-rms",
+      "presets": 6,
+      "observedBoth": 6,
+      "priorScopedPair": 6,
+      "priorFrozen": 6
+    },
+    {
+      "code": "E08",
+      "model": "em-transformer-grid",
+      "presets": 7,
+      "observedBoth": 7,
+      "priorScopedPair": 7,
+      "priorFrozen": 7
+    },
+    {
+      "code": "E09",
+      "model": "em-lc-rlc-oscillation",
+      "presets": 9,
+      "observedBoth": 9,
+      "priorScopedPair": 9,
+      "priorFrozen": 9
+    },
+    {
+      "code": "E10",
+      "model": "em-3d-magnetic-fields",
+      "presets": 9,
+      "observedBoth": 9,
+      "priorScopedPair": 9,
+      "priorFrozen": 0
+    }
+  ],
+  "totals": {
+    "models": 20,
+    "catalogueKeys": 150,
+    "everyKeyClassified": 150,
+    "permittedKeysRunOnRealWebAndOfflineFile": 135,
+    "safetyNotRun": 15,
+    "priorScopedDirectPairs": 132,
+    "priorScopedWhole": 15,
+    "priorFrozenFormal": 106,
+    "independentCandidatesNotFormallyPromoted": 44,
+    "newFormalAdmissions": 0
+  },
+  "scopeBoundaries": {
+    "notRunByModel": {
+      "B1": 4,
+      "N01": 5,
+      "S01": 2,
+      "S02": 4
+    },
+    "crt3": "Camera and t=0 dark/lit/dark; no physical input/quarter-period event.",
+    "rawS02MixedTypecheck": "Three cross-mode fixture errors can remain in canonical full check; did not change or execute excluded modes. No false whole-green claim.",
+    "S03": "Outside denominator, never accessed or tested. Always excluded from checkout and temporary registration before build.",
+    "realDevices": "Physical iPad, projector, physical GPU, real connected BYOK NOT_RUN."
+  },
+  "fourDisjointGroups": [
+    {
+      "models": 13,
+      "stockKeys": 108,
+      "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "run": 48328436505,
+      "webAndFileRows": 216,
+      "realLocalOwnerClickEscape": 192,
+      "selectionOnly": 24
+    },
+    {
+      "models": 5,
+      "stockKeys": 19,
+      "source": "6207afcd80128fd931c0e632028f26c111a1056b",
+      "run": 48331258904,
+      "onlyPreviouslyMislocatedDefaultS01WebSurfaceFix": 48332297667
+    },
+    {
+      "model": "X02",
+      "stockKeys": 4,
+      "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "run": 48327112579
+    },
+    {
+      "model": "N01",
+      "stockKeys": 4,
+      "source": "6207afcd80128fd931c0e632028f26c111a1056b",
+      "run": 48333039512
+    }
+  ],
+  "currentRowLedger": "CURRENT_STOCKS.tsv",
+  "files": {
+    "ownership": "OWNERSHIP.tsv",
+    "historical": "HISTORICAL-CANDIDATES.json",
+    "N01Old": "n01-verified.json",
+    "N01Final": "n01-final-key-verified.json",
+    "X02": "x02-verified.json",
+    "E04": "e04-verified.json",
+    "ordinary": "ordinary-108-verified.json",
+    "fixed": "fixed-classroom-hosts-verified.json",
+    "nonChip": "non-chip-alternatives-verified.json",
+    "water": "w02-transit-verified.json",
+    "strictTests": "strict-three-fixtures.json",
+    "equivalence": "terminal-equivalence.json",
+    "visualTriage": "ordinary-visual-triage.json"
+  }
+}

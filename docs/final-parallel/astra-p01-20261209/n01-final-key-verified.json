@@ -1,0 +1,234 @@
+{
+  "product": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "harness": "f6e1e461b26b1f7b6645f527dca51c71267d769a",
+  "run": 48333039512,
+  "job": 148406440393,
+  "artifact": 16298832800,
+  "archiveBytes": 12467783,
+  "archiveSHA256": "8eb9b49b4032f7f915b602218f2448c0a1e43cd77976e1bdadeb76d5b53f7d89",
+  "reportSHA256": "5036763542b81843cb1664ca30968bd78ddacff1e1b41f6aff0fb0196d8446ac",
+  "rows": [
+    {
+      "preset": "photoelectric-same-frequency-bright",
+      "host": "web",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 405,
+        "cathodeMetal": "Na",
+        "intensityRel": 3,
+        "photonEv": 3.0613382329185246,
+        "workFunction": 2.36,
+        "excessEv": 0.7013382329185247,
+        "emitting": true,
+        "stoppingDefined": 1,
+        "currentMa": 6.660215988561036,
+        "stoppingVoltageV": 0.7013382329185247,
+        "maxKineticEv": 0.7013382329185247
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-reference",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    },
+    {
+      "preset": "photoelectric-same-frequency-bright",
+      "host": "file",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 405,
+        "cathodeMetal": "Na",
+        "intensityRel": 3,
+        "photonEv": 3.0613382329185246,
+        "workFunction": 2.36,
+        "excessEv": 0.7013382329185247,
+        "emitting": true,
+        "stoppingDefined": 1,
+        "currentMa": 6.660215988561036,
+        "stoppingVoltageV": 0.7013382329185247,
+        "maxKineticEv": 0.7013382329185247
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-reference",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    },
+    {
+      "preset": "photoelectric-sodium-violet",
+      "host": "web",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 405,
+        "cathodeMetal": "Na",
+        "intensityRel": 1.4,
+        "photonEv": 3.0613382329185246,
+        "workFunction": 2.36,
+        "excessEv": 0.7013382329185247,
+        "emitting": true,
+        "stoppingDefined": 1,
+        "currentMa": 2.651345214054432,
+        "stoppingVoltageV": 0.7013382329185247,
+        "maxKineticEv": 0.7013382329185247
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-reference",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    },
+    {
+      "preset": "photoelectric-sodium-violet",
+      "host": "file",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 405,
+        "cathodeMetal": "Na",
+        "intensityRel": 1.4,
+        "photonEv": 3.0613382329185246,
+        "workFunction": 2.36,
+        "excessEv": 0.7013382329185247,
+        "emitting": true,
+        "stoppingDefined": 1,
+        "currentMa": 2.651345214054432,
+        "stoppingVoltageV": 0.7013382329185247,
+        "maxKineticEv": 0.7013382329185247
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-reference",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    },
+    {
+      "preset": "photoelectric-red-below-cutoff",
+      "host": "web",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 650,
+        "cathodeMetal": "Zn",
+        "intensityRel": 2,
+        "photonEv": 1.9074492066646194,
+        "workFunction": 4.31,
+        "excessEv": -2.4025507933353802,
+        "emitting": false,
+        "stoppingDefined": 0,
+        "currentMa": 0
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    },
+    {
+      "preset": "photoelectric-red-below-cutoff",
+      "host": "file",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 650,
+        "cathodeMetal": "Zn",
+        "intensityRel": 2,
+        "photonEv": 1.9074492066646194,
+        "workFunction": 4.31,
+        "excessEv": -2.4025507933353802,
+        "emitting": false,
+        "stoppingDefined": 0,
+        "currentMa": 0
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    },
+    {
+      "preset": "photoelectric-shutter-closed",
+      "host": "web",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 405,
+        "cathodeMetal": "Na",
+        "intensityRel": 0,
+        "photonEv": 3.0613382329185246,
+        "workFunction": 2.36,
+        "excessEv": 0.7013382329185247,
+        "emitting": false,
+        "stoppingDefined": 0,
+        "currentMa": 0,
+        "maxKineticEv": 0.7013382329185247
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-reference",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    },
+    {
+      "preset": "photoelectric-shutter-closed",
+      "host": "file",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "visibleScience": {
+        "wavelengthNm": 405,
+        "cathodeMetal": "Na",
+        "intensityRel": 0,
+        "photonEv": 3.0613382329185246,
+        "workFunction": 2.36,
+        "excessEv": 0.7013382329185247,
+        "emitting": false,
+        "stoppingDefined": 0,
+        "currentMa": 0,
+        "maxKineticEv": 0.7013382329185247
+      },
+      "trustedSpaceOwners": [
+        "n01-photo-cathode",
+        "n01-photo-reference",
+        "n01-photo-source"
+      ],
+      "allRawInkBoxesClear": true
+    }
+  ],
+  "sha256ByOriginal": {
+    "photoelectric-same-frequency-bright-web-n01-photo-source-opened.png": "f517ec644d1674d0dbebc417d9c8dca9009d0119d54e1b84196697e2d1a60708",
+    "photoelectric-same-frequency-bright-web-n01-photo-cathode-opened.png": "29aaa18a1c2ca213e7d8aeb52a707103824319793d42767c1a0744d6e2421504",
+    "photoelectric-same-frequency-bright-web-n01-photo-reference-opened.png": "6641fc5261c63b7caedabcadde6212e7dfa940861929659492d17b86d6a66063",
+    "photoelectric-same-frequency-bright-web-stage-owner.png": "647a2a1bbd26d6b0c3560d72f02359da6ac2a581d683e553f237d5800e52f8a1",
+    "photoelectric-same-frequency-bright-file-n01-photo-source-opened.png": "52dcd2a6341115f9ec649a3db2664e54321bbeef64c724db1bd71ae2f720af8f",
+    "photoelectric-same-frequency-bright-file-n01-photo-cathode-opened.png": "ea8517e829fa66dafedbbe2919d66bdf386afde7fe2d2043615835bc6096238b",
+    "photoelectric-same-frequency-bright-file-n01-photo-reference-opened.png": "4684732646771c48da17925ccb28e04c7c7de34c299d8eff57070df9620a7d11",
+    "photoelectric-same-frequency-bright-file-stage-owner.png": "f70e815f75b2e42b7095284ad0f2953178ecdfac552b2bcb9fab1fa7ba56a520",
+    "photoelectric-sodium-violet-web-n01-photo-source-opened.png": "3fdaae936b4ddc3e79c7d7b40119f554be1e21b36a5a0acc4c2c43096676c6f4",
+    "photoelectric-sodium-violet-web-n01-photo-cathode-opened.png": "75407826131217b0ed0687fecefaefd9a110b61ac2dbcc4a3b969a0b939f2c67",
+    "photoelectric-sodium-violet-web-n01-photo-reference-opened.png": "20cc9b3e2f2e04d17c15c8d5e62c0d00804dd2c77f14da3421e83bbb983bd0a4",
+    "photoelectric-sodium-violet-web-stage-owner.png": "9478e5a8e5076f21fd33601957367e76a6704c9574226645f10753adf2fc6312",
+    "photoelectric-sodium-violet-file-n01-photo-source-opened.png": "866f0568348ed6b63e5d7b5dfbcaf6a446a1187adb48dceec76b5898c5dcea06",
+    "photoelectric-sodium-violet-file-n01-photo-cathode-opened.png": "8538aba7155a8cf45bd6b10cdf7a7afd15517ee8612f545e3ed2988963987df6",
+    "photoelectric-sodium-violet-file-n01-photo-reference-opened.png": "672facfdcb08972ad5aff7adf205a1b2d8539c92b3cadd23a3c292f712b3079a",
+    "photoelectric-sodium-violet-file-stage-owner.png": "c0f3338f626a75a109340aaee98186991cec0346d7c4f6e096939e4eab4e9613",
+    "photoelectric-red-below-cutoff-web-n01-photo-source-opened.png": "89203706fd0a5fa65237cf0033a5c92668bfea693bae0c77e9651bd61d28f375",
+    "photoelectric-red-below-cutoff-web-n01-photo-cathode-opened.png": "c6863ccafe8b6bd85c03b2ef8b4450082d99b3734e441bb70cd1c9256dc1e762",
+    "photoelectric-red-below-cutoff-web-stage-owner.png": "43df7cb635ae2fb07c7d3cc9befc8859db2088125e2d22eac86d2a80b7a11600",
+    "photoelectric-red-below-cutoff-file-n01-photo-source-opened.png": "f2c7d325932cc27d2068ec25b28d6cfda074467c771e7c137ce32b0226556b60",
+    "photoelectric-red-below-cutoff-file-n01-photo-cathode-opened.png": "7af8426d38f88553805d21f7bb266985c76a7b6e4a1d2444daae9b2fe3f8bae0",
+    "photoelectric-red-below-cutoff-file-stage-owner.png": "c664ac8f2d54cf2fb24a67f6b59ff78b70271ebc240d4219869a09052de6c3d2",
+    "photoelectric-shutter-closed-web-n01-photo-source-opened.png": "ef925e82c5e3072652ee597bd894ec07b4ef0379220a932528d0ee129f1ee801",
+    "photoelectric-shutter-closed-web-n01-photo-cathode-opened.png": "88c0802548055f077833fbcb68984c48c30719355e465cd223daaafedef04a3c",
+    "photoelectric-shutter-closed-web-n01-photo-reference-opened.png": "3a232d21f8f49ed3fb1ca1e746cc88642ff191f155c88f590fbd1ac7bbbd8788",
+    "photoelectric-shutter-closed-web-stage-owner.png": "513c9f5acc60bc4cbdb639696a0202bbfdd23cdc7442783a6cb7c706a2b3a66a",
+    "photoelectric-shutter-closed-file-n01-photo-source-opened.png": "f429a251cde61f0f9123b0b17ac7bc765bb7435551b0efe0c906aabf7612f283",
+    "photoelectric-shutter-closed-file-n01-photo-cathode-opened.png": "9add2db0fd7d6a0077cc22d56dc33e29ff5c33c8471e856e6aa02a5868d340fc",
+    "photoelectric-shutter-closed-file-n01-photo-reference-opened.png": "e3a8cad4a3236da8628ee61c3f4414a5c09cdcb9122dd6f0fe21aeac00d37cc2",
+    "photoelectric-shutter-closed-file-stage-owner.png": "f8f1fde269e810732ff5cce2ccd0747423e007aa7d944503dd40995d8d818311",
+    "photoelectric-same-frequency-bright.html": "5dced3660d77343220de28226a352b143aa4d9654053c7b0d1c4e5b3b94467c1",
+    "photoelectric-sodium-violet.html": "d840f7ab267231722786d6099d03f9cf12fd75638842daa5e76fc91f08251e86",
+    "photoelectric-red-below-cutoff.html": "d5cf9211d54edd1f5af1e5ce7b70a91b722dcf9ba07b9791ccfef218ce8710cb",
+    "photoelectric-shutter-closed.html": "093d5e2b489fcc653ba4284e5b024770de9bc028cbd6a3b5f60a3b0c9c994e10"
+  },
+  "htmlCount": 4,
+  "pngCount": 30
+}

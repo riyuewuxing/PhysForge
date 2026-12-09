@@ -1,0 +1,43 @@
+{
+  "artifact": 16300576073,
+  "run": 48332443057,
+  "job": 148404305556,
+  "archiveSHA256": "0ce28353396902edff3d1ba61009004ae25d0de101a7ef1b93aa109efd55968d",
+  "archiveBytes": 4099,
+  "beforeDiagnosticCount": 32,
+  "afterDiagnosticCount": 0,
+  "passedAssertions": 18,
+  "failedAssertions": 0,
+  "files": [
+    [
+      "em-lc-rlc-oscillation/direct-manipulation.test.ts",
+      "passed",
+      7
+    ],
+    [
+      "exp-electrical-error-lab/emf-axis-ink.test.ts",
+      "passed",
+      8
+    ],
+    [
+      "optics-ray-studio/directScalarGroups.test.ts",
+      "passed",
+      3
+    ]
+  ],
+  "raw": {
+    "p01-types-three/after.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "p01-types-three/before.log": "f1adf69fc262e5ee66919f755b1e59bea06f43f22859b4e674a746ec3624de37",
+    "p01-types-three/receipt.txt": "35fd6a1ed959e738d4677da39bdb31a349e2b9dac3e3aa30da573410f1750498",
+    "p01-types-three/tests.json": "d28b7337b129e386e07d9f87e4fcde524daa3b33ea3e3b6516a84b63813cf240",
+    "premerge/fixture-only-registry.diff": "9a087dfa5904360f568b59eda66e0591e55b1d6a04f2210e27e7340cf0c1778f"
+  },
+  "base": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "fixtureSource": "fe4ffc11f0138c84e3204a2c738f46c261df7f7c",
+  "blobs": {
+    "simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts": "24719746fdcc6b86fac761796955519dd6f6e33b",
+    "simulations/exp-electrical-error-lab/emf-axis-ink.test.ts": "c1cf4e6e65911f1e7d7b5923b75a16455fbf9bc8",
+    "simulations/optics-ray-studio/directScalarGroups.test.ts": "059dcf0e4229fb95ef183393f7fee14783a9d34a"
+  },
+  "originalS02MixedFixture": "NOT_RUN; do not change unapproved paths"
+}
