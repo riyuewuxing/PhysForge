@@ -78,9 +78,14 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
     const layout={
       'n01-photo-source':{x:88,y:20,top:compactEditorTop,bottom:350,editorWidth:92},
       'n01-photo-cathode':{x:5,y:20,top:compactEditorTop,bottom:350,editorWidth:92},
-      'n01-photo-reference':{x:5,y:310,top:compactEditorTop,bottom:350,editorWidth:108}
+      'n01-photo-reference':{
+        x:sameFrequencyBright?5:180,
+        ...(sameFrequencyBright?{}:{y:20}),
+        top:compactEditorTop,bottom:350,editorWidth:108
+      }
     } as const;
-    // Keep the reference chip below either top-row editor while that editor is open.
+    // Preserve the bright stock's accepted lower-left chip; move the other
+    // visible stocks' chip to the clear top-right so it cannot cover an editor.
     return compactVisiblePhotoGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
   }
   // Visible-light photoelectric stocks use the measured 370x395 canvas inside
@@ -91,7 +96,11 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
     const layout={
       'n01-photo-source':{x:88,y:20,top:320,bottom:395,editorWidth:92},
       'n01-photo-cathode':{x:5,y:20,top:320,bottom:395,editorWidth:92},
-      'n01-photo-reference':{x:5,y:365,top:320,bottom:395,editorWidth:108}
+      'n01-photo-reference':{
+        x:sameFrequencyBright?5:180,
+        ...(sameFrequencyBright?{}:{y:20}),
+        top:320,bottom:395,editorWidth:108
+      }
     } as const;
     return compactVisiblePhotoGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
   }
