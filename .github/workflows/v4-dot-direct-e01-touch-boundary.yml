@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 30
     env:
       VITE_BASE_PATH: /PhysForge/
+      PF_E01_HOST: web
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,7 +78,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
-          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e01-touch-boundary.mjs)" = 395712f95980a26309f3112a4f0e4a681e064a7c
+          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e01-touch-boundary.mjs)" = e73ad37b2fd579bd451f6389b5a79e96eafd5828
       - name: Typecheck and build exact scoped public Web host
         run: |
           pnpm --filter @physforge/web typecheck
@@ -91,7 +92,7 @@ jobs:
           mkdir -p artifacts/e01-boundary-fixture
           node apps/singlefile-exporter/export.mjs --model em-electrostatic-field --preset uniform-three-point-trisection --out artifacts/e01-boundary-fixture/e01-uniform.html
           sha256sum artifacts/e01-boundary-fixture/e01-uniform.html > artifacts/premerge/file.SHA256SUMS
-      - name: Record real browser touch on and outside the unlit short/zero arrow and visible particle
+      - name: Record only previously unmeasured Web right-panel and real touch boundary
         run: |
           node --check scripts/audit-dot-direct-e01-touch-boundary.mjs
           timeout 240 node scripts/audit-dot-direct-e01-touch-boundary.mjs

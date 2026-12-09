@@ -8,6 +8,9 @@ import { pathToFileURL } from 'node:url';
 import { launchBrowser,startDistServer } from './visual-audit.mjs';
 
 const source=process.env.GITHUB_SHA;
+const only=process.env.PF_E01_HOST;
+assert.ok(only===undefined||['web','file'].includes(only));
+const hosts=only?[only]:['web','file'];
 assert.match(source??'',/^[a-f0-9]{40}$/,'exact public source SHA required');
 const model='em-electrostatic-field',preset='uniform-three-point-trisection',fixture='artifacts/e01-boundary-fixture/e01-uniform.html';
 const out='artifacts/e01-touch-boundary',vp={width:390,height:844},touchRadius=22;
@@ -51,6 +54,8 @@ async function panel(r,open){
       await r.page.getByTestId('btn-tools-parameter-panel').click();
     }
     await mounted.waitFor({state:'visible'});
+    const disclosure=mounted.locator('details').filter({hasText:'更多参数与图层'}).first();
+    if(await disclosure.count()&&!(await disclosure.evaluate(node=>node.open)))await disclosure.locator('summary').click();
   } else if(await mounted.isVisible()) {
     await r.page.getByTestId('btn-close-parameter-panel').click();
     await mounted.waitFor({state:'hidden'});
@@ -63,7 +68,8 @@ async function set(r,k,value){
   const n=Math.round((value-before)/step);
   assert.ok(step>0&&close(before+n*step,value));
   for(let i=0;i<Math.abs(n);i++)await ctl.press(n>0?'ArrowRight':'ArrowLeft');
-  assert.ok(close(Number(await ctl.inputValue()),value),k+' actual keyboard control mismatch');
+  const read=Number(await ctl.inputValue());
+  assert.ok(close(read,value),k+' actual keyboard control mismatch: '+read+' != '+value);
   const label=r.file?await ctl.locator('xpath=..').locator('span.font-mono').innerText():
     await r.page.getByTestId('param-value-'+k).innerText();
   const shown=Number(label.match(/[-+]?\d+(?:\.\d+)?/)?.[0]);
@@ -135,7 +141,7 @@ async function probe(r,name,pick,positive=null){
     changedKeys:diff,viewDelta,events,y0Changed};
 }
 try{
-  for(const host of ['web','file']){
+  for(const host of hosts){
     const file=host==='file',id=file?'sf-canvas':'simulation-canvas';
     const ctx=await browser.newContext({viewport:vp,deviceScaleFactor:1,locale:'zh-CN',hasTouch:true,offline:file,serviceWorkers:'block'});
     const page=await ctx.newPage();page.setDefaultTimeout(12500);
@@ -185,17 +191,19 @@ try{
     finally{report.errors.push(...hostErrors.map(e=>host+': '+e));await ctx.close();}
   }
 } finally {await browser.close();await new Promise(r=>srv.server.close(r));}
-report.status=report.rows.length===4&&report.rows.every(x=>x.status==='MEASURED')&&report.errors.length===0?'MEASURED':'HOLD';
+report.status=report.rows.length===hosts.length*2&&report.rows.every(x=>x.status==='MEASURED')&&report.errors.length===0?'MEASURED':'HOLD';
 const serial=JSON.stringify(report,null,2)+'\n';
 fs.writeFileSync(path.join(out,'report.json'),serial);
 console.log('E01_BOUNDARY_REPORT_SHA256 '+sha(serial));
 console.log('E01_BOUNDARY_REPORT_JSON '+JSON.stringify(report));
-for(const host of ['web','file']){
-  const name=host+'-short-annulus-after.png';
+for(const host of hosts){
+  for(const phase of ['before','annulus-after','tip-after']){
+  const name=host+'-short-'+phase+'.png';
   // Exact original evidence in the existing public-run log additionally allows normal
   // connector retrieval without involving a branch writer or needing user/device login.
   if(!report.images[name])continue;
   const chunks=fs.readFileSync(path.join(out,name)).toString('base64').match(/.{1,3000}/g);
   chunks.forEach((s,i)=>console.log('E01_REVIEW_PNG '+name+' '+i+' '+chunks.length+' '+s));
+  }
 }
 if(report.status!=='MEASURED')process.exitCode=1;
