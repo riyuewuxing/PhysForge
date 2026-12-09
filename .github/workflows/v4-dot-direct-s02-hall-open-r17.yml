@@ -1,0 +1,86 @@
+name: DOT direct S02 Hall Web open-editor repro R17
+
+on:
+  push:
+    branches:
+      - cloud/v4-direct-dot-s02-hall-web-r17
+    paths:
+      - 'scripts/audit-dot-direct-s02-hall-open-r17.mjs'
+      - 'simulations/stse-em-devices-suite/plugin.ts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  hall-web-open-editor:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+          sparse-checkout-cone-mode: false
+      - name: Assert S03 source is absent and remove its registry hooks for this scoped fixture
+        shell: bash
+        run: |
+          test ! -e simulations/stse-em-launch-regen-brake
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          registry = Path("simulations/registry.ts")
+          text = registry.read_text()
+          import_line = "import { stseEmLaunchRegenBrakePlugin } from './stse-em-launch-regen-brake/plugin.js';\n"
+          entry_line = "  erasePluginType(stseEmLaunchRegenBrakePlugin),\n"
+          assert text.count(import_line) == 1, "exact S03 registry import not found uniquely"
+          assert text.count(entry_line) == 1, "exact S03 registry entry not found uniquely"
+          text = text.replace(import_line, "").replace(entry_line, "")
+          assert "stseEmLaunchRegenBrakePlugin" not in text
+          registry.write_text(text)
+
+          catalog = Path("simulations/catalog.ts")
+          text = catalog.read_text()
+          pattern = r"(?m)^  \\{\\n    meta: \\{\\n      id: 'stse-em-launch-regen-brake',[\\s\\S]*?^  \\},\\n(?=  \\{)"
+          text2, count = re.subn(pattern, "", text, count=1)
+          assert count == 1, "exact S03 catalog row not found uniquely"
+          assert "id: 'stse-em-launch-regen-brake'" not in text2
+          catalog.write_text(text2)
+
+          assert not Path("simulations/stse-em-launch-regen-brake").exists()
+          print("S03 directory excluded; only its exact registry and catalog hooks removed from the temporary public test checkout.")
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Enable pinned package manager
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.30.1 --activate
+          pnpm --version
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Record exact source and build the scoped Web bundle
+        run: |
+          printf 'source=%s\n' "$(git rev-parse HEAD)"
+          sha256sum simulations/stse-em-devices-suite/plugin.ts scripts/audit-dot-direct-s02-hall-open-r17.mjs
+          pnpm --filter @physforge/web build
+      - name: Observe exact 390x844 Hall Web open-editor placement before product change
+        env:
+          PHYSFORGE_EXPECT_HALL_EDITOR_OVERLAP: observe
+        run: node scripts/audit-dot-direct-s02-hall-open-r17.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-direct-s02-hall-open-r17-${{ github.run_id }}
+          path: artifacts/dot-direct-s02-hall-open-r17/
+          if-no-files-found: warn
+          retention-days: 14
