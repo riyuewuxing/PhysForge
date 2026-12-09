@@ -2,7 +2,7 @@ name: PhysForge strictly selected C model scientific contracts
 on:
   push:
     branches: ['cloud/v4-direct-astra-final-c']
-    paths: ['.github/workflows/v4-astra-c-only-model-unit.yml', 'simulations/comp-rigid-rolling-slip/engine.test.ts']
+    paths: ['.github/workflows/v4-astra-c-only-model-unit.yml', 'simulations/comp-rigid-rolling-slip/engine.test.ts', 'simulations/comp-rigid-rolling-slip/plugin.ts']
 permissions:
   contents: read
   actions: read
