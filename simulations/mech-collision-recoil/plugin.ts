@@ -93,6 +93,13 @@ export const mechCollisionRecoilPlugin=Object.assign(defineSimulationPlugin<Coll
   getTelemetryChannels:p=>p.mode==='boat-recoil'?[relPos,relSpeed,cm,px,vx1,vx2,ek]:p.mode==='bullet-block'?[depth,heat,relSpeed,px,ek,vx1,vx2]:[px,py,ek,heat,vx1,vx2,cm],
   getForceVectors:collisionForceVectors,
   referenceFrames:[{id:'cm',label:'质心平移参考系',description:'真实二维质心平移；动量矢量图仍标明地面惯性系。',getOrigin:(s,p)=>({x:(p.mass1*s.x1+p.mass2*s.x2)/(p.mass1+p.mass2),y:(p.mass1*s.y1+p.mass2*s.y2)/(p.mass1+p.mass2)}),getVelocity:(s,p)=>({x:s.pInitX/(p.mass1+p.mass2),y:s.pInitY/(p.mass1+p.mass2)})}],
+  getDirectScalarGroups:p=>{
+    if(p.mode!=='boat-recoil'||![p.mass1,p.mass2,p.v10,p.blockLength].every(Number.isFinite))return [];
+    const initial=createInitialState(p);
+    if(!Number.isFinite(initial.x2)||!Number.isFinite(initial.y2))return [];
+    return [{id:'m08-boat-initial',label:'人船初始条件',keys:['mass1','mass2','v10','blockLength'],
+      position:{x:initial.x2,y:initial.y2-.16},requiredLayer:'bodies'}];
+  },
   getControlHandles:(s,p):ControlHandle[]=>{
     if(s.t!==0)return [];
     const geometry=collisionDirectControlGeometry(s,p);
