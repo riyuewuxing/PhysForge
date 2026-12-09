@@ -27,7 +27,7 @@ if(mode==='both'){
   tQuarterEvent:'NOT_RUN',directModelInputManipulation:'NOT_TESTED',
   web:'artifacts/direct-e03-camera-terra-web/report.json',file:'artifacts/direct-e03-camera-terra-offline/report.json',errors:[]
  },null,2));
- console.log('E03 WEB CAMERA NAVIGATION PASS; FILE CAMERA NOT ENABLED; MODEL STATE UNCHANGED');process.exit(0);
+ console.log('E03 WEB AND FILE CAMERA NAVIGATION PASS; MODEL STATE UNCHANGED');process.exit(0);
 }
 const offline=mode==='offline',out='artifacts/direct-e03-camera-terra-'+mode;
 const fixture=process.env.PF_E03_CRT_OFFLINE_HTML||'artifacts/direct-offline-html/e03-crt.html';
