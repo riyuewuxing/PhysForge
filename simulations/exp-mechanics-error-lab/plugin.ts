@@ -4,6 +4,7 @@ import { exactHeavyHangerLesson, heavyHangerSummary } from './heavyHangerLesson.
 import { exactIdealCompensatedLesson, idealCompensatedIntercepts } from './idealCompensatedLesson.js';
 import { exactOverCompensatedLesson, overCompensatedIntercepts } from './overCompensatedLesson.js';
 import { afGeometry, graphItems, tapeGeometry, tapeY, type GraphRole } from './geometry.js';
+import { compactEndpointTickIndices } from './compactGraphTicks.js';
 import {
   checkInvariants,
   computeObservables,
@@ -351,7 +352,13 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       put('tape-no-force',0,-.90,'不给定小车质量或受力 · 不生成 a-F 拟合');
     }else if(activeLayers.has('afCurve')){
       const colors:Record<Exclude<GraphRole,'worksheet-note'>,string>={axis:ink,tick:ink,theory:projector?'#075985':'#38bdf8',fit:projector?'#6d28d9':'#c4b5fd',measured:projector?'#92400e':'#fbbf24',overlay:projector?'#be123c':'#f43f5e',legend:projector?'#92400e':'#fbbf24'};
-      graphItems(state,params,!compact&&!stockLegend).forEach(({role,primitive:p},idx)=>{
+      const items=graphItems(state,params,!compact&&!stockLegend);
+      // When the actual plot has insufficient room for regular numeric labels,
+      // retain all physical tick marks and all data, but label only both axis
+      // endpoints. Never apply this screen-only rule to exported DiagramIR.
+      const tinyPlot=compact&&exactUnderLesson(params)&&(plotWidth<120||m.len(1.62)<80);
+      const endpointTicks=tinyPlot?compactEndpointTickIndices(items):null;
+      items.forEach(({role,primitive:p},idx)=>{
         if(role==='worksheet-note')return; // true paper export text, separate from the Canvas header
         const color=colors[role];ctx.strokeStyle=color;ctx.fillStyle=color;
         ctx.lineWidth=role==='theory'?2.3:1.25;ctx.setLineDash('dashed' in p&&p.dashed?[5,4]:[]);
@@ -377,7 +384,16 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         }else if(p.kind==='rect'){
           const a=graphToScreen(p.x,p.y+p.height);ctx.strokeRect(a.x,a.y,m.len(p.width)*graphWidth/nativePlotWidth,m.len(p.height));
          }else if(p.kind==='text'){
-          if(compact){const q=graphToScreen(p.x,p.y);compactText('graph-tick-'+idx,p.text,q.x,q.y,color,10,p.align==='end'?'right':p.align==='start'?'left':'center');}
+          if(compact){
+            if(tinyPlot&&role==='tick'&&!endpointTicks?.has(idx))return;
+            const q=graphToScreen(p.x,p.y);
+            const yAxis=p.align==='end';
+            // Give the two origin-corner labels a real gap; tick positions
+            // and data points stay exactly where the physical axes put them.
+            const dx=tinyPlot&&yAxis?-5:0;
+            const align=tinyPlot&&!yAxis?(p.x<0?'left':'right'):yAxis?'right':p.align==='start'?'left':'center';
+            compactText('graph-tick-'+idx,p.text,q.x+dx,q.y,color,tinyPlot?12:10,align);
+          }
           else if(shortSide&&role==='tick'&&p.align==='middle'){
             const q=graphToScreen(p.x,p.y);compactText('under-short-force-tick-'+idx,p.text,q.x,q.y+8,color,legible);
           }else anchored(p.x,p.y,p.text,p.align==='end'?'right':p.align==='start'?'left':'center',legible,color,graphToScreen);
