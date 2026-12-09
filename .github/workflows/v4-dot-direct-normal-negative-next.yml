@@ -1,0 +1,148 @@
+name: PhysForge normal modes 1280 desktop negative, fixed baseline versus candidate
+on:
+  push:
+    branches: ['cloud/v4-direct-dot-internal-normal-next']
+    paths: ['.github/workflows/v4-dot-direct-normal-negative-next.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  web:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin current direct hosts without adopting Chat UI
+        run: |
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+      - name: Pin scoped inputs and typecheck the candidate
+        run: |
+          set -euo pipefail
+          P=simulations/comp-chaos-normal-coriolis/plugin.ts
+          test "$(git hash-object "$P")" = e5ef720521712b81cc49d0b0366920ac88c45c23
+          test "$(git hash-object simulations/comp-chaos-normal-coriolis/engine.ts)" = 38ad992b73c310b19296a37abc0a0967a520d9ee
+          test "$(git hash-object apps/web/src/App.tsx)" = 474fb402dd40d8d87cb23c1f59dbfb0173e62480
+          test "$(git hash-object scripts/audit-dot-normal-negative-next.mjs)" = 29fb95ea19259c7e6115dfbe330134631b0b6be3
+          node --check scripts/audit-dot-normal-negative-next.mjs
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          cp "$P" "$RUNNER_TEMP/normal-candidate-product.ts"
+      - name: Reconstruct exactly the target normal plugin for an otherwise identical A/B fixture
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const p='simulations/comp-chaos-normal-coriolis/plugin.ts',spec=[["  getDirectScalarGroups:(p,vp)=>{","  getDirectScalarGroups:(p)=>{"],["      let position={x:(a.x+b.x)/2,y:(a.y+b.y)/2+.24};\n      // On a compact canvas the midpoint chip covers the second mass. Move\n      // only the closed trigger below the actual frequency baseline if the\n      // complete 30px control fits; otherwise keep the established anchor.\n      if(vp&&vp.width<=500){\n        const map=createWorldMapper(vp),baseline=map.toY(-2.89);\n        const anchorX=vp.width-131,anchorY=baseline+19;\n        if(Number.isFinite(map.ppm)&&map.ppm>0&&anchorX>=5&&anchorY>=5&&\n           anchorY+15<=vp.height-1){\n          position={x:(anchorX-map.toX(0))/map.ppm,y:(map.toY(0)-anchorY)/map.ppm};\n        }\n      }",""],["        position,requiredLayer:'main'}];","        position:{x:(a.x+b.x)/2,y:(a.y+b.y)/2+.24},requiredLayer:'main'}];"]];
+          let s=fs.readFileSync(p,'utf8');
+          for(const [a,b] of spec){const old=a+'\n';assert.equal(s.split(old).length,2,'exact inverse seam');s=s.replace(old,b?b+'\n':'')}
+          fs.writeFileSync(p,s);
+          JS
+          test "$(git hash-object simulations/comp-chaos-normal-coriolis/plugin.ts)" = ffc36e727c655f017c916d3821cecc8e6923ca29
+      - name: Build both variants and exercise the two safe t=0 modes in actual browsers
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/normal-negative
+          P=simulations/comp-chaos-normal-coriolis/plugin.ts
+          failed=0
+          for v in baseline candidate; do
+            if test "$v" = candidate; then cp "$RUNNER_TEMP/normal-candidate-product.ts" "$P"; fi
+            export PF_VERSION="$v" PF_NORMAL_PLUGIN_BLOB="$(git hash-object "$P")"
+            if test "$v" = baseline; then test "$PF_NORMAL_PLUGIN_BLOB" = ffc36e727c655f017c916d3821cecc8e6923ca29; else test "$PF_NORMAL_PLUGIN_BLOB" = e5ef720521712b81cc49d0b0366920ac88c45c23; fi
+            test ! -e simulations/stse-em-launch-regen-brake
+            pnpm --filter @physforge/web build
+            (cd apps/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > "artifacts/premerge/$v-dist.SHA256SUMS"
+            export PF_NORMAL_FILE_HTML="$PWD/artifacts/normal-negative/$v-normal.html"
+            node apps/singlefile-exporter/export.mjs --model comp-chaos-normal-coriolis --preset coupled-normal-modes-beat --out "$PF_NORMAL_FILE_HTML"
+            for host in web offline; do node scripts/audit-dot-normal-negative-next.mjs "$host" || failed=1; done
+          done
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          test "$failed" = 0
+      - name: Compare native anchor, expanded control, exact science bitmap and energies pre/post
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+          const root='artifacts/normal-negative',summary={source:process.env.GITHUB_SHA,hosts:{}},sha=b=>createHash('sha256').update(b).digest('hex');
+          for(const host of ['web','offline']){
+            const read=v=>{const d=root+'/'+v+'-'+host,r=JSON.parse(fs.readFileSync(d+'/report.json','utf8'));
+              assert.equal(r.status,'PASS_SCOPED');assert.equal(r.checkout,process.env.GITHUB_SHA);assert.equal(r.host,host);assert.equal(r.version,v);assert.deepEqual(r.errors,[]);
+              assert.deepEqual(Object.keys(r.frames),['initial','editor-open','symmetric','antisymmetric']);
+              for(const [k,f] of Object.entries(r.frames))assert.equal(sha(fs.readFileSync(d+'/'+k+'.png')),f.png);
+              return r};
+            const a=read('baseline'),b=read('candidate');assert.equal(a.plugin,'ffc36e727c655f017c916d3821cecc8e6923ca29');assert.equal(b.plugin,'e5ef720521712b81cc49d0b0366920ac88c45c23');assert.deepEqual(a.rows,b.rows);
+            const rows={};for(const k of Object.keys(a.frames)){const x=a.frames[k],y=b.frames[k];
+              assert.deepEqual(x.owner,y.owner,k+' owner');assert.deepEqual(x.canvas,y.canvas,k+' canvas');assert.deepEqual(x.field,y.field,k+' editor');assert.equal(x.bitmap,y.bitmap,k+' science bitmap');
+              rows[k]={bitmap:x.bitmap,owner:x.owner,canvas:x.canvas,field:x.field,fullPagePngIdentical:x.png===y.png};}
+            summary.hosts[host]=rows;
+          }
+          fs.writeFileSync(root+'/comparison.json',JSON.stringify(summary,null,2)+'\n');
+          console.log('PASS: two builds × two hosts × four frames; exact science bitmaps, native geometry and all initial oscillator quantities unchanged.');
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dot-direct-normal-negative-next
+          path: |
+            artifacts/premerge/
+            artifacts/normal-negative/
+          if-no-files-found: error
+          retention-days: 14
