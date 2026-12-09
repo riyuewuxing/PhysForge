@@ -144,7 +144,7 @@ function assertUnchanged(before, after, label) {
   assertStock(after, label);
   assert.deepEqual(after.selected, before.selected, label + ': selected stock values changed');
   assert.equal(after.readoutsText, before.readoutsText, label + ': physical readouts changed');
-  assert.equal(after.readoutsSha256, before.readoutsSha256, label + ': physical readout digest changed');
+  assert.equal(after.renderedReadoutsSha256, before.renderedReadoutsSha256, label + ': physical readout digest changed');
 }
 
 async function layoutState(page) {
@@ -355,8 +355,7 @@ async function runViewport(browser, origin, viewport) {
       await page.waitForTimeout(100);
       const owner = page.getByTestId(OWNER_ID);
       const expanded = await owner.getAttribute('aria-expanded');
-      const popupId = await owner.getAttribute('aria-controls');
-      const field = popupId ? page.locator('#' + popupId + ' [data-testid="direct-scalar-value-compressionRatioV2OverV1"]') : page.locator('[data-testid="direct-scalar-value-compressionRatioV2OverV1"]');
+      const field = page.getByTestId('direct-scalar-value-compressionRatioV2OverV1');
       const fieldCount = await field.count();
       const editor = { expanded, fieldPresent: fieldCount > 0, fieldValueBefore: fieldCount ? await field.first().inputValue() : null, fieldTab: null, escapeDismissed: false, focusRestoredToOwner: false };
       if (expanded === 'true' && fieldCount > 0) {
