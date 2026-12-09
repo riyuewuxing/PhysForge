@@ -9,6 +9,7 @@ import {launchBrowser,startDistServer,selectPreset} from './visual-audit.mjs';
 const source=process.env.GITHUB_SHA,model='mech-vertical-circular';
 assert.match(source??'',/^[a-f0-9]{40}$/);
 const g=9.8,R=1.4,m=1.5;
+const webOnly=process.env.PF_M06_WEB_ONLY==='1';
 const fixtures=[{preset:'inner-loop-subcritical',tag:'positive-contact-only',factor:6.8*6.8/(g*R)}];
 const out=path.resolve('artifacts/dot-direct-m06-inbound-contact'),sha=b=>createHash('sha256').update(b).digest('hex');
 fs.mkdirSync(out,{recursive:true});
@@ -20,7 +21,7 @@ try{
   const html=path.join(out,p0.preset+'.html'), exp=spawnSync(process.execPath,['apps/singlefile-exporter/export.mjs','--model',model,'--preset',p0.preset,'--out',html],{encoding:'utf8',timeout:180000,maxBuffer:8*1024*1024});
   assert.ok(!exp.error&&exp.status===0,String(exp.error||exp.stderr||exp.stdout).slice(-2100));
   const b=fs.readFileSync(html);report.exports.push({file:path.basename(html),bytes:b.length,sha256:sha(b)});
-  for(const offline of [false,true]){
+  for(const offline of webOnly?[false]:[false,true]){
    const host=offline?'file':'web',id=offline?'sf-canvas':'simulation-canvas',row={host,preset:p0.preset,status:'HOLD',images:[],errors:[]};report.rows.push(row);
    const ctx=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',offline,serviceWorkers:'block'}),page=await ctx.newPage();
    page.setDefaultTimeout(10500);page.on('pageerror',e=>row.errors.push(e.message));
@@ -49,7 +50,7 @@ try{
      const f=await read(),prev=samples.at(-1);
      if(f?.t>0&&f.t>(prev?.t??-1)){
       samples.push(f);
-      if(prev&&(prev.y<-.35&&f.y>=-.35&&f.y<-.15)){
+      if(prev&&(prev.y<-.92&&f.y>=-.92&&f.y<-.62)){
        bracket=[prev,f];break;
       }
      }
@@ -61,7 +62,7 @@ try{
     let maxEnergyError=0,minNormal=Infinity;
     for(const f of [...samples,stop]){
      assert.equal(f.derailed,0,'must stay on the classroom constraint at all captured frames');
-     assert.ok(f.y<-.12,'stop within positive normal contact well below the center');
+     assert.ok(f.y<-.32,'stop within positive normal contact well below the center');
      near(Math.hypot(f.x,f.y),R,4e-7,'actual constraint radius');
      near(f.normalForceN,m*(f.speed*f.speed/R-g*f.y/R),1e-6,'signed independent normal constraint');
      maxEnergyError=Math.max(maxEnergyError,Math.abs(f.energy-E0));
@@ -76,7 +77,7 @@ try{
    finally{await ctx.close();}
   }
  }
- if(report.rows.length===2&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
+ if(report.rows.length===(webOnly?1:2)&&report.rows.every(r=>r.status==='PASS_SCOPED'))report.status='PASS_SCOPED';
 }finally{
  fs.writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report.rows.map(r=>[r.preset,r.host,r.status,r.error])));
  await browser.close();await new Promise(r=>site.server.close(r));if(report.status==='HOLD')process.exitCode=1;

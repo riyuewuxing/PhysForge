@@ -363,7 +363,7 @@ export const mechVerticalCircularPlugin = Object.assign(defineSimulationPlugin<
     if(params.trackMode==='outer-dome'){
       handles.push({
         id:'start-angle',label:`θ₀=${params.startAngleDeg.toFixed(1)}°`,
-        origin:center,position:{x:s.x,y:s.y},handleKind:'angle',color:'#fbbf24',
+        origin:center,position:{x:s.x,y:s.y},handleKind:'angle',color:'#fbbf24',requiredLayer:'track',
         onDrag:(wp):Record<string,ParamValue>=>{
           if(!valid(wp))return {};
           const radiusFromCenter=Math.hypot(wp.x,wp.y);
