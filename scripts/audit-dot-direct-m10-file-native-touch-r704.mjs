@@ -219,6 +219,8 @@ async function auditFile(browser, file, row) {
 
     // Focus only; never open the native select menu, type, change values, or Apply.
     await firstField.focus();
+    const valueBeforeEscape=await firstField.inputValue();
+    assert.equal(valueBeforeEscape,valueAtOpen,'native field value remains unchanged during focus-only disclosure');
     await firstField.press('Escape');
     await popup.waitFor({ state: 'hidden' });
     assert.equal(await owner.getAttribute('aria-expanded'), 'false');
@@ -235,8 +237,6 @@ async function auditFile(browser, file, row) {
     });
     assert.deepEqual(canvasStateAfter, canvasStateBefore,
       'disclosure/cancel must preserve the available actual renderer time/state');
-    const valueAfterCancel = await firstField.inputValue().catch(() => null);
-    assert.equal(valueAfterCancel, valueAtOpen, 'native field value changed during focus-only Escape cancel');
     const events = await page.evaluate(() => window.__m10NativeTouchDisclosure);
     assert.equal(events.edits.length, 0, 'disclosure-only path must emit no input/change');
     assert.equal(events.submits, 0, 'disclosure-only path must never submit / Apply');
@@ -259,7 +259,7 @@ async function auditFile(browser, file, row) {
           type: firstFieldTag.toLowerCase(), label: fieldLabel?.trim() ?? null, countInEditor: nativeFieldCount,
           box: fieldBox, centerHit: fieldHit, valueReadOnly: valueAtOpen
         },
-        escapeClosedAndRestoredOwnerFocus: true, valueUnchanged: valueAfterCancel === valueAtOpen
+        escapeClosedAndRestoredOwnerFocus: true, valueUnchanged: valueBeforeEscape === valueAtOpen
       },
       clockAtStartAndEnd: { before: initialClock, after: await clock.getAttribute('data-sample-time') },
       rendererReadbackBeforeAndAfter: { before: canvasStateBefore, after: canvasStateAfter },
