@@ -31,12 +31,12 @@ const PINS = [
   ['simulations/astro-orbital-mechanics/engine.ts', '1f97772b7ec172775f8606f0318a27069abfd284'],
   ['simulations/astro-orbital-mechanics/presets.ts', 'ce0270ea03c9c58549261fdb96695ab4a23cb7d5'],
   ['simulations/astro-orbital-mechanics/plugin.ts', '085dfd0503ec117b709da2fcc2dc1ce3c378f882'],
-  ['apps/web/src/components/SimulationStage.tsx', 'a4458f5507ebefcc59c9431e13f552b9f2972bbb'],
+  ['apps/web/src/components/SimulationStage.tsx', '766e56cb753a0fdf846c63200949da3a54e50db4'],
   ['apps/web/src/components/RightControlPanel.tsx', '6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730'],
   ['apps/web/src/components/DirectScalarControls.tsx', 'ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8'],
   ['apps/web/src/App.tsx', '474fb402dd40d8d87cb23c1f59dbfb0173e62480'],
   ['apps/web/src/store/useClassroomStore.ts', '4fd6cc3af64a23ca680c89a3ae60fd7134877d4b'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'a8d6c2cbb24f8426cd4c04c4c7a4058a746b5cd2'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'e2254d8edb173dbe87133f09f42e02b4557ef6d9'],
   ['apps/singlefile-exporter/export.mjs', '0e8099e5bec793ccf75c72a2d57f983a6eec17bc'],
   ['scripts/visual-audit.mjs', 'd16be8bfe52288d66dd30804c570b8ebee7d2c45']
 ];
