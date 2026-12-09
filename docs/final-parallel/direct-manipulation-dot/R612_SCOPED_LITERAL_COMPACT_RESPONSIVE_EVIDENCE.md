@@ -1,0 +1,11 @@
+# R612 — unchanged counter; exact compact residue and T02 raw evidence
+
+R610 [public run 48208770295](https://github.com/riyuewuxing/PhysForge/actions/runs/48208770295), artifact 16239667565, CRC-clean archive SHA-256 `5ed44c5b77be710aa9006bfa469d831898aa37d9dde2032155cff719fccd452c`. B1 approved classroom Web compact owner passed; report `9eba1a96dcf630ec32236b351b23fd8071205747710702cf1d2ecec902a005d5`, matched original; R606 disconnected compact owner was already proven. C03 static Minkowski compact file owner passed; report `9bb003d55dc2346717e68e65b3d45862ef32be664c89bae3e1fa5dce69962295`, matched original. Its Web check only lacked a mounted desktop preset select at 390px. Next exact safe route reads the native chosen stock at desktop width before going to 390px and does no physics input; do not rerun the passing file.
+
+R609 [run 48208554506](https://github.com/riyuewuxing/PhysForge/actions/runs/48208554506), artifact 16238348267, CRC ZIP `001d2ee1c7fc890e40cd8a4d8a36d092fba8ba684ee6ceea5a69e35d4278caa0`, report `84e196fdf6a3db0e750d896f4bdcc4eb3966854d6365fc8f6bca1d1ddf710f94`. Four previously paired N01 visible classroom stocks × two actual hosts all passed 390×844 native owner/editor, no-change and escape checks. Eight exact original hashes and four real disconnected originals matched. No non-visible or high-energy claims.
+
+R608 [run 48208437513](https://github.com/riyuewuxing/PhysForge/actions/runs/48208437513) second safe Bohr preset passes the exact affected compact fullscreen after the localized label change, artifact 16237649905, CRC ZIP `25827e21c6cd33f3a9b76723bfcf22b4b104eb5008efa5fbd5df92e8f5cf73ab`, report `f28beebf75063e9001c3ac8ba8865ba20f78508cc6dbe15ff2eca42c28784651`, original matched.
+
+T02 remains dependent on the separate UI line for its actual inspector/Stage relation. The new suite collects original raw canvas/composited images and counts all pixels behind the real intersection for only two distinct already-paired cycle modes, no prior MD replay; do not equate a translucent-panel RGB sample with formal signoff. N03 already proved the six wide half-life views; this suite adds only compact halves, no time advances or other modes.
+
+Counters remain **31/42** whole and **225/256** paired. Formal V4 unchanged.
