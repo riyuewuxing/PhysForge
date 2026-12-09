@@ -1,0 +1,114 @@
+{
+  "schema": "physforge.s04-static-classroom-phase-evidence.v1",
+  "base": {
+    "repository": "riyuewuxing/PhysForge",
+    "branch": "cloud/v4-direct-manipulation-dot",
+    "commit": "474871d755f2488dcddbe8c624ec90e8ae6d4094"
+  },
+  "scope": "Passive static normalized classroom phase screenshot, visible labels/owner and read-only viewport/state only. This receipt does not cover other modes or dynamic behavior.",
+  "source": {
+    "commit": "cc123095f44d5ebb490bf8e7ac71f2771ff40315",
+    "workflow": ".github/workflows/v4-dot-direct-s04-classroom-phase-owner-r602.yml",
+    "runner": "scripts/audit-dot-direct-s04-classroom-phase-owner-r602.mjs",
+    "pinnedRelevantProduct": "d357d4c7760967558832ad11709ac0c88f157086",
+    "hostPins": {
+      "webSimulationStage": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+      "disconnectedSingleFileApp": "1491b3c5ae0c6b81035507f8af222eb009866602"
+    }
+  },
+  "run": {
+    "workflowName": "PhysForge S04 static normalized phase presentation (R602)",
+    "workflowId": 446321878,
+    "runId": 48207792430,
+    "jobId": 147975942689,
+    "branch": "cloud/v4-direct-manipulation-dot",
+    "headSha": "cc123095f44d5ebb490bf8e7ac71f2771ff40315",
+    "runConclusion": "success",
+    "jobConclusion": "success",
+    "artifactId": 16238829150,
+    "artifactName": "dot-direct-s04-classroom-phase-owner-r602",
+    "artifactBytes": 1401776,
+    "artifactZipSha256": "5f605cdb936c9576b72b1eea4c57be418a4d4399cf8a52dcf54c0124e6ad499c",
+    "artifactContains": "runner report, static disconnected HTML, and original screenshots; two per-host screenshots are emitted on a passing run"
+  },
+  "rows": [
+    {
+      "class": "G",
+      "status": "PASS_SCOPED_READ_ONLY",
+      "host": "Web + disconnected file",
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox",
+      "state": {
+        "mode": "rendezvous",
+        "outerTime": 0
+      },
+      "viewport": {
+        "web": "loaded 1440×900 then resized to 390×844 before measurement",
+        "file": "390×844"
+      },
+      "owner": {
+        "testId": "direct-scalar-rendezvous-burn-choice",
+        "visible": true,
+        "expanded": false,
+        "minimumCssBox": [
+          40,
+          28
+        ],
+        "centerInsideCanvas": true,
+        "elementFromPointTopmost": true
+      },
+      "edit": "none; owner was not opened or actuated",
+      "proof": "run success implies both host rows passed the runner's hit/visibility/state invariants"
+    },
+    {
+      "class": "S",
+      "status": "NOT_CHANGED_BY_DESIGN",
+      "host": "Web + disconnected file",
+      "state": "outerTime=0",
+      "control": "same closed owner; no numeric editor opened",
+      "edit": "no scalar value changed"
+    },
+    {
+      "class": "D",
+      "status": "FIXED_INITIAL_FIXTURE",
+      "host": "Web + disconnected file",
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox",
+      "mode": "rendezvous",
+      "edit": "no alternate-mode selection or discrete control change"
+    },
+    {
+      "class": "O",
+      "status": "PASS_SCOPED_READ_ONLY",
+      "host": "Web + disconnected file",
+      "state": "outerTime=0",
+      "readouts": [
+        "orbitCompareRendered frame",
+        "orbitCompareViewport",
+        "canvas rectangle",
+        "owner label text"
+      ],
+      "changeCheck": "frame/view/canvas snapshot exactly equal before and after passive 130 ms wait",
+      "capture": "one original screenshot per host; report stores owner label, rect, center, hit target, canvas rect"
+    }
+  ],
+  "holds": [
+    {
+      "item": "Full S04/model acceptance",
+      "status": "NOT_CLAIMED",
+      "reason": "R602 is a single passive static view and owner check only."
+    },
+    {
+      "item": "Exact expected wording of the phase/non-docking label",
+      "status": "NOT_ASSERTED_BY_RUNNER",
+      "reason": "R602 captures owner.innerText and screenshots but has no expected-label string assertion. The artifact is retained; this audit did not expand the ZIP to visually inspect those PNGs. Reuse/inspect the existing artifact before any decision; no rerun is warranted for this gap."
+    }
+  ],
+  "conflictCheck": {
+    "workingScopeOnly": "static normalized phase and passive owner",
+    "changedFiles": [],
+    "productSharedUiLedgerActionsMainTouched": false,
+    "noProductOrWorkflowOrLedgerEdit": true
+  },
+  "status": "R602_static_read_only_gate_passed_both_hosts; semantic_label_assertion_remains_open; no full acceptance claim"
+}
