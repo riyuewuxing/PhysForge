@@ -1,0 +1,1592 @@
+{
+  "source": "e990d953200d7a7a35865055f765b3718a72e397",
+  "cleanTestOnly": "7cca28cab6f07dccbd58d65d2c62c9ac8b27a9ac",
+  "scope": "T01 authored 62-cm wet-column equilibrium, mm-scale spill threshold; M08 classroom inclined spring return, analytic attached turning point and rendered pointer/animation. No other product changes implied.",
+  "stockGridTriage": [
+    [
+      "mech-block-conveyor",
+      26,
+      0,
+      []
+    ],
+    [
+      "builder-mechanics-lab",
+      36,
+      0,
+      []
+    ],
+    [
+      "mech-kinematics-chase",
+      24,
+      0,
+      []
+    ],
+    [
+      "mech-dynamic-equilibrium",
+      20,
+      0,
+      []
+    ],
+    [
+      "mech-constrained-velocity",
+      15,
+      0,
+      []
+    ],
+    [
+      "mech-vertical-circular",
+      12,
+      0,
+      []
+    ],
+    [
+      "mech-conical-turntable",
+      30,
+      0,
+      []
+    ],
+    [
+      "mech-spring-separation",
+      36,
+      0,
+      [
+        {
+          "preset": "spring-zero-tangent",
+          "k": "initialComp",
+          "mi": 0,
+          "ma": 1.8,
+          "st": 0.1,
+          "val": 0.98,
+          "off": 0.20000000000000107
+        }
+      ]
+    ],
+    [
+      "mech-shm-resonance",
+      31,
+      0,
+      []
+    ],
+    [
+      "thermo-piston-gas-laws",
+      41,
+      0,
+      [
+        {
+          "preset": "mercury-tube-inverted-spill",
+          "k": "tubeLengthCm",
+          "mi": 45,
+          "ma": 90,
+          "st": 5,
+          "val": 62,
+          "off": 0.3999999999999999
+        }
+      ]
+    ],
+    [
+      "thermo-cycles-kinetic-md",
+      25,
+      0,
+      [
+        {
+          "preset": "carnot-ideal-cycle",
+          "k": "compressionRatioV2OverV1",
+          "mi": 1.4,
+          "ma": 4,
+          "st": 0.2,
+          "val": 2.5,
+          "off": 0.5
+        },
+        {
+          "preset": "carnot-crossed-reservoirs",
+          "k": "compressionRatioV2OverV1",
+          "mi": 1.4,
+          "ma": 4,
+          "st": 0.2,
+          "val": 2.5,
+          "off": 0.5
+        }
+      ]
+    ],
+    [
+      "exp-mechanics-error-lab",
+      28,
+      0,
+      []
+    ],
+    [
+      "comp-rigid-rolling-slip",
+      13,
+      0,
+      []
+    ],
+    [
+      "comp-chaos-normal-coriolis",
+      11,
+      0,
+      []
+    ]
+  ],
+  "before": {
+    "source": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+    "probeSource": "f4e0023fd7b2fe16a97b1b0c168197094e5f0760",
+    "run": "48326506356",
+    "mode": "before",
+    "status": "REPRODUCED_BOTH",
+    "shots": [
+      {
+        "f": "gas-web-stock.png",
+        "bytes": 448395,
+        "sha256": "fb9cfabfc01a7e8a5c32a98540ef2452c1c4fcf9e708b1244988ff837b00071a"
+      },
+      {
+        "f": "gas-file-stock.png",
+        "bytes": 173971,
+        "sha256": "c68dbacace563dd89a46c4bad0fc21f7e0d6e24426a4f5afd8163b4552388bbc"
+      },
+      {
+        "f": "spring-web-returned.png",
+        "bytes": 449405,
+        "sha256": "a1e13b0d48ed101e0d383429cfd6ef8ca1790e9e057d01a7732c4b872180a98c"
+      },
+      {
+        "f": "spring-web-post-turn.png",
+        "bytes": 455786,
+        "sha256": "5773fb88768043fac7feaddac8e9106ee91a292706a229623b9bbbd310f18a91"
+      },
+      {
+        "f": "spring-file-returned.png",
+        "bytes": 168556,
+        "sha256": "75ff141070d5c261d08b3861271114a4fea5a1786ee95a447fbccb0b30ce3003"
+      },
+      {
+        "f": "spring-file-post-turn.png",
+        "bytes": 183711,
+        "sha256": "84389da036decf1dbfb32f8668917bf874b7ebc5ac2d876efe7fdea6d92b05df"
+      }
+    ],
+    "cases": [
+      {
+        "host": "web",
+        "kind": "gas",
+        "status": "REPRODUCED",
+        "net": [],
+        "errors": [],
+        "initial": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "field": {
+          "value": 62,
+          "step": "5",
+          "valid": false,
+          "stepMismatch": true,
+          "out": false
+        },
+        "range": {
+          "value": 60,
+          "step": "5",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "trusted": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "submit": 0
+        }
+      },
+      {
+        "host": "file",
+        "kind": "gas",
+        "status": "REPRODUCED",
+        "net": [],
+        "errors": [],
+        "initial": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "field": {
+          "value": 62,
+          "step": "5",
+          "valid": false,
+          "stepMismatch": true,
+          "out": false
+        },
+        "range": {
+          "value": 60,
+          "step": "5",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "trusted": {
+          "pointerdown": 2,
+          "pointerup": 2,
+          "submit": 0
+        }
+      },
+      {
+        "host": "web",
+        "kind": "spring",
+        "status": "REPRODUCED",
+        "net": [],
+        "errors": [],
+        "start": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "gestures": [
+          {
+            "input": 0.98,
+            "requested": 1.2,
+            "start": {
+              "x": 541.0328590284898,
+              "y": 470.6706295284935
+            },
+            "end": {
+              "x": 511.87386160162123,
+              "y": 487.5055845421957
+            },
+            "viewport": {
+              "width": 1366,
+              "height": 812,
+              "scale": 0.7853296673804961,
+              "offsetX": 13.812593767322596,
+              "offsetY": -95.61286399211241,
+              "stockStory": false,
+              "inclineStockStory": false,
+              "recontactStockStory": false,
+              "earlyStockStory": false,
+              "tangentStockStory": false,
+              "immediateStockStory": false,
+              "safe": {
+                "left": 30,
+                "right": 1046.125,
+                "top": 28,
+                "bottom": 594.71875
+              }
+            }
+          },
+          {
+            "input": 1.2,
+            "requested": 0.98,
+            "start": {
+              "x": 529.1350528603363,
+              "y": 476.60012348788644
+            },
+            "end": {
+              "x": 557.3819811124882,
+              "y": 460.29175185772647
+            },
+            "viewport": {
+              "width": 1366,
+              "height": 812,
+              "scale": 0.7607652089005813,
+              "offsetX": 25.106854228824318,
+              "offsetY": -103.73663898057237,
+              "stockStory": false,
+              "inclineStockStory": false,
+              "recontactStockStory": false,
+              "earlyStockStory": false,
+              "tangentStockStory": false,
+              "immediateStockStory": false,
+              "safe": {
+                "left": 30,
+                "right": 1046.125,
+                "top": 28,
+                "bottom": 594.71875
+              }
+            }
+          }
+        ],
+        "returned": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 1,
+          "externalForce": 0,
+          "s1": -1,
+          "s2": -1,
+          "v1": 0,
+          "v2": 0,
+          "a1": 5.1000000000000005,
+          "a2": 5.1000000000000005,
+          "normalForceN": 20,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 15,
+          "gravityEnergy": -14.7,
+          "energy": 0.3000000000000007,
+          "externalWork": 0,
+          "mechanicalEnergy": 0.3000000000000007,
+          "energyResidual": 0,
+          "centerOfMass": -1,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "frames": {
+          "length": 71,
+          "first": {
+            "t": 0,
+            "s1": -1,
+            "s2": -1,
+            "v1": 0,
+            "v2": 0,
+            "gap": 0,
+            "normal": 20,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": 0
+          },
+          "last": {
+            "t": 1.1624999999999972,
+            "s1": -0.05696430626039872,
+            "s2": -0.047614660231134434,
+            "v1": -0.8129589385202998,
+            "v2": -0.8164702506920369,
+            "gap": 0.009349646029264302,
+            "normal": 0,
+            "separated": 1,
+            "terminal": 0,
+            "energyResidual": -4.440892098500626e-16
+          }
+        },
+        "trusted": {
+          "pointerdown": 3,
+          "pointerup": 3,
+          "submit": 0
+        }
+      },
+      {
+        "host": "file",
+        "kind": "spring",
+        "status": "REPRODUCED",
+        "net": [],
+        "errors": [],
+        "start": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "gestures": [
+          {
+            "input": 0.98,
+            "requested": 1.2,
+            "start": {
+              "x": 495.08337643664913,
+              "y": 428.38801081216934
+            },
+            "end": {
+              "x": 468.07090570208095,
+              "y": 443.9836680622491
+            },
+            "viewport": {
+              "width": 1100,
+              "height": 583,
+              "scale": 1.013284035687913,
+              "offsetX": 138.79165014011696,
+              "offsetY": -1.9006680489379166
+            }
+          },
+          {
+            "input": 1.2,
+            "requested": 0.98,
+            "start": {
+              "x": 484.0614220046126,
+              "y": 433.88100769762843
+            },
+            "end": {
+              "x": 510.228965133157,
+              "y": 418.7731696283322
+            },
+            "viewport": {
+              "width": 1100,
+              "height": 583,
+              "scale": 0.9815893542606334,
+              "offsetX": 149.25448861561892,
+              "offsetY": -9.426414936510355
+            }
+          }
+        ],
+        "returned": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 1,
+          "externalForce": 0,
+          "s1": -1,
+          "s2": -1,
+          "v1": 0,
+          "v2": 0,
+          "a1": 5.1000000000000005,
+          "a2": 5.1000000000000005,
+          "normalForceN": 20,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 15,
+          "gravityEnergy": -14.7,
+          "energy": 0.3000000000000007,
+          "externalWork": 0,
+          "mechanicalEnergy": 0.3000000000000007,
+          "energyResidual": 0,
+          "centerOfMass": -1,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "frames": {
+          "length": 53,
+          "first": {
+            "t": 0,
+            "s1": -1,
+            "s2": -1,
+            "v1": 0,
+            "v2": 0,
+            "gap": 0,
+            "normal": 20,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": 0
+          },
+          "last": {
+            "t": 1.1666666666666639,
+            "s1": -0.060379040204808415,
+            "s2": -0.05105915433124013,
+            "v1": -0.8260422138883138,
+            "v2": -0.8368869173587035,
+            "gap": 0.00931988587356828,
+            "normal": 0,
+            "separated": 1,
+            "terminal": 0,
+            "energyResidual": -4.440892098500626e-16
+          }
+        },
+        "trusted": {
+          "pointerdown": 4,
+          "pointerup": 4,
+          "submit": 0
+        }
+      }
+    ],
+    "readOnlyGeometry": true,
+    "realHardware": "NOT_RUN",
+    "sources": {
+      "gas": "e7ed46c667375f96ccb06f213eea6e8622d52697",
+      "spring": "42a681d3dd850134b6c6b1de37cdae4460469c63"
+    },
+    "assets": {
+      "gas": {
+        "bytes": 2185785,
+        "sha256": "9990d07debef70996847e1062ff64a5fcc17ddd16e6d5f1701509453d282249e",
+        "file": "gas.html"
+      },
+      "spring": {
+        "bytes": 2189989,
+        "sha256": "1bbb6819c99cd471bb9e310addbb1b3ed5bfe3a7d12b47eeb0b1d49d86589781",
+        "file": "spring.html"
+      }
+    },
+    "entry": "/PhysForge/assets/index-BCVYNfGc.js",
+    "browser": "158.0.8127.88"
+  },
+  "isolatedFixed": {
+    "source": "f4e0023fd7b2fe16a97b1b0c168197094e5f0760",
+    "probeSource": "f4e0023fd7b2fe16a97b1b0c168197094e5f0760",
+    "run": "48326506356",
+    "mode": "after",
+    "status": "PASS_BOTH_DOMAINS_AND_ORIGINS",
+    "shots": [
+      {
+        "f": "gas-web-stock.png",
+        "bytes": 448409,
+        "sha256": "cfb03f1e05e7a66611d984b54248ea97350a4437cb41b781f407081fe7fc0435"
+      },
+      {
+        "f": "gas-web-committed-63.png",
+        "bytes": 441278,
+        "sha256": "8cb4b4b8a172aed700826e3bfaadb6b0ff56fc8ca9c2dcddc9506668819a1016"
+      },
+      {
+        "f": "gas-web-committed-62.png",
+        "bytes": 442502,
+        "sha256": "b00477499b21b9119fff6aae3a33487dcea3d5110f1da4aa533e098fba4eb929"
+      },
+      {
+        "f": "gas-file-stock.png",
+        "bytes": 173979,
+        "sha256": "3d285c9afe753284bc601bf02169876135193b5f72e0bbb1522c44baa098e6dd"
+      },
+      {
+        "f": "gas-file-committed-63.png",
+        "bytes": 156188,
+        "sha256": "60b271cbe400c9b080316e118fb9fbae44d792fad83db250b622a8d0fb1ca3f8"
+      },
+      {
+        "f": "gas-file-committed-62.png",
+        "bytes": 156873,
+        "sha256": "3f7e8a1e33913a22bf7597dab44bc5d94a633fa4874809669765865e7ebb17bb"
+      },
+      {
+        "f": "spring-web-returned.png",
+        "bytes": 448769,
+        "sha256": "64612cba71dc177de0b9a1a082f099e4b8de2c3d99f6f72aee2d2763fc837432"
+      },
+      {
+        "f": "spring-web-post-turn.png",
+        "bytes": 456711,
+        "sha256": "58cbd2bdd733a6491a2d08f43407f54d50018acfb63446d2b2b4b4e6b98acc9a"
+      },
+      {
+        "f": "spring-file-returned.png",
+        "bytes": 167102,
+        "sha256": "0aed0716a7bfffa46c0c1f45326900bd3b6ff5f8aef9376caa879001c2e328ec"
+      },
+      {
+        "f": "spring-file-post-turn.png",
+        "bytes": 176978,
+        "sha256": "23a021a23cf20c3a64204195fc16a670a4ee678aaa70b73952a05877f0c40d02"
+      }
+    ],
+    "cases": [
+      {
+        "host": "web",
+        "kind": "gas",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "initial": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "field": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "range": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "moves": [
+          {
+            "L": 63,
+            "pressureKPa": 75.92367725202524,
+            "airCm": 40.03691746791566,
+            "mercuryCm": 22,
+            "spilledCm": 0,
+            "overflow": 0,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          },
+          {
+            "L": 62,
+            "pressureKPa": 75.95017474565672,
+            "airCm": 40.02294938990684,
+            "mercuryCm": 21.97705061009316,
+            "spilledCm": 0.02294938990684159,
+            "overflow": 1,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          }
+        ],
+        "afterInvalid": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "trusted": {
+          "pointerdown": 8,
+          "pointerup": 8,
+          "submit": 3
+        }
+      },
+      {
+        "host": "file",
+        "kind": "gas",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "initial": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "field": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "range": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "moves": [
+          {
+            "L": 63,
+            "pressureKPa": 75.92367725202524,
+            "airCm": 40.03691746791566,
+            "mercuryCm": 22,
+            "spilledCm": 0,
+            "overflow": 0,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          },
+          {
+            "L": 62,
+            "pressureKPa": 75.95017474565672,
+            "airCm": 40.02294938990684,
+            "mercuryCm": 21.97705061009316,
+            "spilledCm": 0.02294938990684159,
+            "overflow": 1,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          }
+        ],
+        "afterInvalid": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "trusted": {
+          "pointerdown": 8,
+          "pointerup": 8,
+          "submit": 3
+        }
+      },
+      {
+        "host": "web",
+        "kind": "spring",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "start": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "gestures": [
+          {
+            "input": 0.98,
+            "requested": 1.2,
+            "start": {
+              "x": 541.0328590284898,
+              "y": 470.6706295284935
+            },
+            "end": {
+              "x": 511.87386160162123,
+              "y": 487.5055845421957
+            },
+            "viewport": {
+              "width": 1366,
+              "height": 812,
+              "scale": 0.7853296673804961,
+              "offsetX": 13.812593767322596,
+              "offsetY": -95.61286399211241,
+              "stockStory": false,
+              "inclineStockStory": false,
+              "recontactStockStory": false,
+              "earlyStockStory": false,
+              "tangentStockStory": false,
+              "immediateStockStory": false,
+              "safe": {
+                "left": 30,
+                "right": 1046.125,
+                "top": 28,
+                "bottom": 594.71875
+              }
+            }
+          },
+          {
+            "input": 1.2,
+            "requested": 0.98,
+            "start": {
+              "x": 529.1350528603363,
+              "y": 476.60012348788644
+            },
+            "end": {
+              "x": 557.3819811124882,
+              "y": 460.29175185772647
+            },
+            "viewport": {
+              "width": 1366,
+              "height": 812,
+              "scale": 0.7607652089005813,
+              "offsetX": 25.106854228824318,
+              "offsetY": -103.73663898057237,
+              "stockStory": false,
+              "inclineStockStory": false,
+              "recontactStockStory": false,
+              "earlyStockStory": false,
+              "tangentStockStory": false,
+              "immediateStockStory": false,
+              "safe": {
+                "left": 30,
+                "right": 1046.125,
+                "top": 28,
+                "bottom": 594.71875
+              }
+            }
+          }
+        ],
+        "returned": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "frames": {
+          "length": 71,
+          "first": {
+            "t": 0,
+            "s1": -0.98,
+            "s2": -0.98,
+            "v1": 0,
+            "v2": 0,
+            "gap": 0,
+            "normal": 19.599999999999998,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": 0
+          },
+          "last": {
+            "t": 1.1624999999999972,
+            "s1": -0.06835727410009651,
+            "s2": -0.06835727410009651,
+            "v1": -0.7894137805720065,
+            "v2": -0.7894137805720065,
+            "gap": 0,
+            "normal": 1.36714548200193,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": -8.881784197001252e-16
+          }
+        },
+        "maxCoupledTrajectoryError": 1.6653345369377348e-16,
+        "trusted": {
+          "pointerdown": 3,
+          "pointerup": 3,
+          "submit": 0
+        }
+      },
+      {
+        "host": "file",
+        "kind": "spring",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "start": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "gestures": [
+          {
+            "input": 0.98,
+            "requested": 1.2,
+            "start": {
+              "x": 495.08337643664913,
+              "y": 428.38801081216934
+            },
+            "end": {
+              "x": 468.07090570208095,
+              "y": 443.9836680622491
+            },
+            "viewport": {
+              "width": 1100,
+              "height": 583,
+              "scale": 1.013284035687913,
+              "offsetX": 138.79165014011696,
+              "offsetY": -1.9006680489379166
+            }
+          },
+          {
+            "input": 1.2,
+            "requested": 0.98,
+            "start": {
+              "x": 484.0614220046126,
+              "y": 433.88100769762843
+            },
+            "end": {
+              "x": 510.228965133157,
+              "y": 418.7731696283322
+            },
+            "viewport": {
+              "width": 1100,
+              "height": 583,
+              "scale": 0.9815893542606334,
+              "offsetX": 149.25448861561892,
+              "offsetY": -9.426414936510355
+            }
+          }
+        ],
+        "returned": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "frames": {
+          "length": 62,
+          "first": {
+            "t": 0,
+            "s1": -0.98,
+            "s2": -0.98,
+            "v1": 0,
+            "v2": 0,
+            "gap": 0,
+            "normal": 19.599999999999998,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": 0
+          },
+          "last": {
+            "t": 1.1666666666666639,
+            "s1": -0.07168300341387468,
+            "s2": -0.07168300341387468,
+            "v1": -0.8069131946322577,
+            "v2": -0.8069131946322577,
+            "gap": 0,
+            "normal": 1.4336600682774936,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": -2.220446049250313e-16
+          }
+        },
+        "maxCoupledTrajectoryError": 1.6653345369377348e-16,
+        "trusted": {
+          "pointerdown": 4,
+          "pointerup": 4,
+          "submit": 0
+        }
+      }
+    ],
+    "readOnlyGeometry": true,
+    "realHardware": "NOT_RUN",
+    "sources": {
+      "gas": "9c032847f33f42116f34c2514f4f7dc0c1b57239",
+      "spring": "676d70d8c80c2c97c411e3e5c4ccb2fb9fbf1fd0"
+    },
+    "assets": {
+      "gas": {
+        "bytes": 2185785,
+        "sha256": "e322aedc45b83023cc8f26c00cc9995e6d88d893a7c76860692b91b543a8dcd0",
+        "file": "gas.html"
+      },
+      "spring": {
+        "bytes": 2190144,
+        "sha256": "1fedd6373ea0f2e1f2bdedd76b4a214fd132d3a34684cde2843a76797730e417",
+        "file": "spring.html"
+      }
+    },
+    "entry": "/PhysForge/assets/index-Dbm2g-R0.js",
+    "browser": "158.0.8127.88"
+  },
+  "jointFixed": {
+    "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "probeSource": "bad549911fb9157a7b91059289705f4b0e032d86",
+    "run": "48327195660",
+    "mode": "joint",
+    "status": "PASS_BOTH_DOMAINS_AND_ORIGINS",
+    "shots": [
+      {
+        "f": "gas-web-stock.png",
+        "bytes": 449464,
+        "sha256": "a0a251d222df0d2e489cf399e805f654d1953abc611d031544b8bd0f1adc641f"
+      },
+      {
+        "f": "gas-web-committed-63.png",
+        "bytes": 442266,
+        "sha256": "e3a98fec26fff534c8a827e90da040c475ff14914c543b49b7c6d8719814174e"
+      },
+      {
+        "f": "gas-web-committed-62.png",
+        "bytes": 443159,
+        "sha256": "6f028cc78ea27109832a6725f3f908cb49bf22ec7b9a78549079a373ab0457ec"
+      },
+      {
+        "f": "gas-file-stock.png",
+        "bytes": 173979,
+        "sha256": "3d285c9afe753284bc601bf02169876135193b5f72e0bbb1522c44baa098e6dd"
+      },
+      {
+        "f": "gas-file-committed-63.png",
+        "bytes": 156188,
+        "sha256": "60b271cbe400c9b080316e118fb9fbae44d792fad83db250b622a8d0fb1ca3f8"
+      },
+      {
+        "f": "gas-file-committed-62.png",
+        "bytes": 156873,
+        "sha256": "3f7e8a1e33913a22bf7597dab44bc5d94a633fa4874809669765865e7ebb17bb"
+      },
+      {
+        "f": "spring-web-returned.png",
+        "bytes": 447167,
+        "sha256": "ae98ac02acc4a0f3b9e6cad549b126076f267ff27694f07cbd5f131fd9371a6c"
+      },
+      {
+        "f": "spring-web-post-turn.png",
+        "bytes": 455152,
+        "sha256": "ff04f9017f16e1005e86e50fd8a4d886e2979611e0a791d6d0c600cb7eec1b42"
+      },
+      {
+        "f": "spring-file-returned.png",
+        "bytes": 167102,
+        "sha256": "0aed0716a7bfffa46c0c1f45326900bd3b6ff5f8aef9376caa879001c2e328ec"
+      },
+      {
+        "f": "spring-file-post-turn.png",
+        "bytes": 177550,
+        "sha256": "8bd4e50c610d590762460e7e0fed4ba8d5d253cee45e185b074b1436a0aadf42"
+      }
+    ],
+    "cases": [
+      {
+        "host": "web",
+        "kind": "gas",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "initial": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "field": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "range": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "moves": [
+          {
+            "L": 63,
+            "pressureKPa": 75.92367725202524,
+            "airCm": 40.03691746791566,
+            "mercuryCm": 22,
+            "spilledCm": 0,
+            "overflow": 0,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          },
+          {
+            "L": 62,
+            "pressureKPa": 75.95017474565672,
+            "airCm": 40.02294938990684,
+            "mercuryCm": 21.97705061009316,
+            "spilledCm": 0.02294938990684159,
+            "overflow": 1,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          }
+        ],
+        "afterInvalid": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "trusted": {
+          "pointerdown": 8,
+          "pointerup": 8,
+          "submit": 3
+        }
+      },
+      {
+        "host": "file",
+        "kind": "gas",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "initial": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "field": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "range": {
+          "value": 62,
+          "step": "1",
+          "valid": true,
+          "stepMismatch": false,
+          "out": false
+        },
+        "moves": [
+          {
+            "L": 63,
+            "pressureKPa": 75.92367725202524,
+            "airCm": 40.03691746791566,
+            "mercuryCm": 22,
+            "spilledCm": 0,
+            "overflow": 0,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          },
+          {
+            "L": 62,
+            "pressureKPa": 75.95017474565672,
+            "airCm": 40.02294938990684,
+            "mercuryCm": 21.97705061009316,
+            "spilledCm": 0.02294938990684159,
+            "overflow": 1,
+            "pvOverNRT": 1,
+            "independentThresholdCm": 62.03691746791566
+          }
+        ],
+        "afterInvalid": {
+          "L": 62,
+          "pressureKPa": 75.95017474565672,
+          "airCm": 40.02294938990684,
+          "mercuryCm": 21.97705061009316,
+          "spilledCm": 0.02294938990684159,
+          "overflow": 1,
+          "pvOverNRT": 1,
+          "independentThresholdCm": 62.03691746791566
+        },
+        "trusted": {
+          "pointerdown": 8,
+          "pointerup": 8,
+          "submit": 3
+        }
+      },
+      {
+        "host": "web",
+        "kind": "spring",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "start": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "gestures": [
+          {
+            "input": 0.98,
+            "requested": 1.2,
+            "start": {
+              "x": 541.0328590284898,
+              "y": 470.6706295284935
+            },
+            "end": {
+              "x": 511.87386160162123,
+              "y": 487.5055845421957
+            },
+            "viewport": {
+              "width": 1366,
+              "height": 812,
+              "scale": 0.7853296673804961,
+              "offsetX": 13.812593767322596,
+              "offsetY": -95.61286399211241,
+              "stockStory": false,
+              "inclineStockStory": false,
+              "recontactStockStory": false,
+              "earlyStockStory": false,
+              "tangentStockStory": false,
+              "immediateStockStory": false,
+              "safe": {
+                "left": 30,
+                "right": 1046.125,
+                "top": 28,
+                "bottom": 594.71875
+              }
+            }
+          },
+          {
+            "input": 1.2,
+            "requested": 0.98,
+            "start": {
+              "x": 529.1350528603363,
+              "y": 476.60012348788644
+            },
+            "end": {
+              "x": 557.3819811124882,
+              "y": 460.29175185772647
+            },
+            "viewport": {
+              "width": 1366,
+              "height": 812,
+              "scale": 0.7607652089005813,
+              "offsetX": 25.106854228824318,
+              "offsetY": -103.73663898057237,
+              "stockStory": false,
+              "inclineStockStory": false,
+              "recontactStockStory": false,
+              "earlyStockStory": false,
+              "tangentStockStory": false,
+              "immediateStockStory": false,
+              "safe": {
+                "left": 30,
+                "right": 1046.125,
+                "top": 28,
+                "bottom": 594.71875
+              }
+            }
+          }
+        ],
+        "returned": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "frames": {
+          "length": 71,
+          "first": {
+            "t": 0,
+            "s1": -0.98,
+            "s2": -0.98,
+            "v1": 0,
+            "v2": 0,
+            "gap": 0,
+            "normal": 19.599999999999998,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": 0
+          },
+          "last": {
+            "t": 1.1666666666666639,
+            "s1": -0.07168300341387468,
+            "s2": -0.07168300341387468,
+            "v1": -0.8069131946322577,
+            "v2": -0.8069131946322577,
+            "gap": 0,
+            "normal": 1.4336600682774936,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": -2.220446049250313e-16
+          }
+        },
+        "maxCoupledTrajectoryError": 1.6653345369377348e-16,
+        "trusted": {
+          "pointerdown": 3,
+          "pointerup": 3,
+          "submit": 0
+        }
+      },
+      {
+        "host": "file",
+        "kind": "spring",
+        "status": "PASS",
+        "net": [],
+        "errors": [],
+        "start": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "gestures": [
+          {
+            "input": 0.98,
+            "requested": 1.2,
+            "start": {
+              "x": 495.08337643664913,
+              "y": 428.38801081216934
+            },
+            "end": {
+              "x": 468.07090570208095,
+              "y": 443.9836680622491
+            },
+            "viewport": {
+              "width": 1100,
+              "height": 583,
+              "scale": 1.013284035687913,
+              "offsetX": 138.79165014011696,
+              "offsetY": -1.9006680489379166
+            }
+          },
+          {
+            "input": 1.2,
+            "requested": 0.98,
+            "start": {
+              "x": 484.0614220046126,
+              "y": 433.88100769762843
+            },
+            "end": {
+              "x": 510.228965133157,
+              "y": 418.7731696283322
+            },
+            "viewport": {
+              "width": 1100,
+              "height": 583,
+              "scale": 0.9815893542606334,
+              "offsetX": 149.25448861561892,
+              "offsetY": -9.426414936510355
+            }
+          }
+        ],
+        "returned": {
+          "t": 0,
+          "inclineDeg": 30,
+          "initialComp": 0.98,
+          "externalForce": 0,
+          "s1": -0.98,
+          "s2": -0.98,
+          "v1": 0,
+          "v2": 0,
+          "a1": 4.900000000000001,
+          "a2": 4.8999999999999995,
+          "normalForceN": 19.599999999999998,
+          "gap": 0,
+          "relativeVelocity": 0,
+          "kineticEnergy": 0,
+          "springEnergy": 14.405999999999999,
+          "gravityEnergy": -14.405999999999999,
+          "energy": 0,
+          "externalWork": 0,
+          "mechanicalEnergy": 0,
+          "energyResidual": 0,
+          "centerOfMass": -0.98,
+          "centerOfMassVelocity": 0,
+          "separated": 0,
+          "terminal": 0
+        },
+        "frames": {
+          "length": 60,
+          "first": {
+            "t": 0,
+            "s1": -0.98,
+            "s2": -0.98,
+            "v1": 0,
+            "v2": 0,
+            "gap": 0,
+            "normal": 19.599999999999998,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": 0
+          },
+          "last": {
+            "t": 1.1666666666666639,
+            "s1": -0.07168300341387468,
+            "s2": -0.07168300341387468,
+            "v1": -0.8069131946322577,
+            "v2": -0.8069131946322577,
+            "gap": 0,
+            "normal": 1.4336600682774936,
+            "separated": 0,
+            "terminal": 0,
+            "energyResidual": -2.220446049250313e-16
+          }
+        },
+        "maxCoupledTrajectoryError": 1.6653345369377348e-16,
+        "trusted": {
+          "pointerdown": 4,
+          "pointerup": 4,
+          "submit": 0
+        }
+      }
+    ],
+    "readOnlyGeometry": true,
+    "realHardware": "NOT_RUN",
+    "sources": {
+      "gas": "9c032847f33f42116f34c2514f4f7dc0c1b57239",
+      "spring": "676d70d8c80c2c97c411e3e5c4ccb2fb9fbf1fd0"
+    },
+    "assets": {
+      "gas": {
+        "bytes": 2185953,
+        "sha256": "562a32d80f412becc4585d7545091eb44467f35779bc22b34be7453e3f07374d",
+        "file": "gas.html"
+      },
+      "spring": {
+        "bytes": 2190317,
+        "sha256": "fa2e631308f4fc742fab5c0b56dc18f66a7da60c0253159c789b3dfc7f7ef6bf",
+        "file": "spring.html"
+      }
+    },
+    "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+    "browser": "158.0.8127.88"
+  },
+  "jointVitest": {
+    "passed": 40,
+    "failed": 0,
+    "pending": 0
+  },
+  "isolatedRunnerCaveat": "Browser, native regressions and both numerical suites passed; top-level ancillary contact step could not import PIL despite intact PNGs/reports. Explicit system interpreter fix and original SHA re-verification on successful joint run.",
+  "artifacts": [
+    {
+      "id": 16297450669,
+      "name": "p02-gas-spring-before",
+      "bytes": 4249982,
+      "digest": "sha256:e110d03ca712dc51ddc7d73f8ba839728503a699e75b7a925992cfbb0c7d3da2",
+      "expiredAtReceipt": false,
+      "run": 48326506356
+    },
+    {
+      "id": 16295043477,
+      "name": "p02-gas-spring-after",
+      "bytes": 5424310,
+      "digest": "sha256:926f16abfa44b7cf2172d5db6f74d88c8c6759f0826b2e4ee09e1b0bb5f0d2b1",
+      "expiredAtReceipt": false,
+      "run": 48326506356
+    },
+    {
+      "id": 16295573894,
+      "name": "p02-gas-spring-joint",
+      "bytes": 10609009,
+      "digest": "sha256:1d489f2f6248d183f0ec719711248d2e313b8341b20cd61dc2fcb3212d85743a",
+      "expiredAtReceipt": false,
+      "run": 48327195660
+    }
+  ],
+  "inspectedExamples": "Geometry was inspected on browser-original contact views. Gas snapshots show the same tube and p-V graph with the right rail changing 62 to 63 and back. M08 two actual blocks remain in contact at the later turning point; the later trace is drawn. The model's exact conclusions use native/painted numeric evidence; color or CI alone is not a substitute."
+}

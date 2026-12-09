@@ -1,0 +1,301 @@
+{
+  "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "proofSource": "bad549911fb9157a7b91059289705f4b0e032d86",
+  "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+  "sourceScope": "two named static Bohr comparisons only",
+  "shotRows": [],
+  "rows": [
+    {
+      "host": "web",
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "bohr-balmer-ensemble-vs-single-web-stock.png",
+          "bytes": 405777,
+          "sha256": "6545fec084fb6841f5860a76418bc8c7236b4cff14ac2a119bbbd54ab8eafb14"
+        },
+        {
+          "file": "bohr-balmer-ensemble-vs-single-web-changed.png",
+          "bytes": 396728,
+          "sha256": "1985fad21f62172e72711c5fae28a9cbd35492fb7910c6c9cfa898dc06e0bf56"
+        }
+      ],
+      "rejectedRequests": [],
+      "errors": [],
+      "html": null,
+      "initial": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 6,
+        "populationMode": "ensemble",
+        "probeKind": "photon",
+        "probeEnergyEv": 12.09,
+        "bohrLinesCount": 15,
+        "totalCombinationLines": 15,
+        "maxSingleAtomLines": 5,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native0": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 6,
+        "populationMode": "single-atom",
+        "probeKind": "photon",
+        "probeEnergyEv": 12.09,
+        "bohrLinesCount": 5,
+        "totalCombinationLines": 15,
+        "maxSingleAtomLines": 5,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native1": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 6,
+        "populationMode": "ensemble",
+        "probeKind": "photon",
+        "probeEnergyEv": 12.09,
+        "bohrLinesCount": 15,
+        "totalCombinationLines": 15,
+        "maxSingleAtomLines": 5,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      }
+    },
+    {
+      "host": "file",
+      "preset": "bohr-balmer-ensemble-vs-single",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "bohr-balmer-ensemble-vs-single-file-stock.png",
+          "bytes": 143520,
+          "sha256": "0a5461f282f7e24e6d39b36d07e3762fcafc5a5ae7488248484e9084542b3183"
+        },
+        {
+          "file": "bohr-balmer-ensemble-vs-single-file-changed.png",
+          "bytes": 136630,
+          "sha256": "15c5b3fc0addc39e22c425c72ff76c7dff8bfd111f567e6425cf7cb005395335"
+        }
+      ],
+      "rejectedRequests": [],
+      "errors": [],
+      "html": {
+        "bytes": 2190862,
+        "sha256": "31e2194016d4d05ba0dcf059f79796c76a19c23eb16a923a80c365d39ffe31d0"
+      },
+      "initial": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 6,
+        "populationMode": "ensemble",
+        "probeKind": "photon",
+        "probeEnergyEv": 12.09,
+        "bohrLinesCount": 15,
+        "totalCombinationLines": 15,
+        "maxSingleAtomLines": 5,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native0": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 6,
+        "populationMode": "single-atom",
+        "probeKind": "photon",
+        "probeEnergyEv": 12.09,
+        "bohrLinesCount": 5,
+        "totalCombinationLines": 15,
+        "maxSingleAtomLines": 5,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native1": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 6,
+        "populationMode": "ensemble",
+        "probeKind": "photon",
+        "probeEnergyEv": 12.09,
+        "bohrLinesCount": 15,
+        "totalCombinationLines": 15,
+        "maxSingleAtomLines": 5,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      }
+    },
+    {
+      "host": "web",
+      "preset": "bohr-photon-vs-electron-excitation",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "bohr-photon-vs-electron-excitation-web-stock.png",
+          "bytes": 392750,
+          "sha256": "68005393ac3b93bb54294f091a7a40d7eda99a37e6d4666f16bc2c7a2df898b0"
+        },
+        {
+          "file": "bohr-photon-vs-electron-excitation-web-changed.png",
+          "bytes": 398755,
+          "sha256": "9edd91e42ef55c11c4b11daa8cfa03097fa306e17902949c67a19350b671f5c2"
+        }
+      ],
+      "rejectedRequests": [],
+      "errors": [],
+      "html": null,
+      "initial": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 4,
+        "populationMode": "single-atom",
+        "probeKind": "electron",
+        "probeEnergyEv": 12.5,
+        "bohrLinesCount": 3,
+        "totalCombinationLines": 6,
+        "maxSingleAtomLines": 3,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native0": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 4,
+        "populationMode": "ensemble",
+        "probeKind": "electron",
+        "probeEnergyEv": 12.5,
+        "bohrLinesCount": 6,
+        "totalCombinationLines": 6,
+        "maxSingleAtomLines": 3,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native1": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 4,
+        "populationMode": "single-atom",
+        "probeKind": "electron",
+        "probeEnergyEv": 12.5,
+        "bohrLinesCount": 3,
+        "totalCombinationLines": 6,
+        "maxSingleAtomLines": 3,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      }
+    },
+    {
+      "host": "file",
+      "preset": "bohr-photon-vs-electron-excitation",
+      "status": "PASS",
+      "images": [
+        {
+          "file": "bohr-photon-vs-electron-excitation-file-stock.png",
+          "bytes": 140692,
+          "sha256": "d4d6af38b83f0c32c0754fb25ff9734491e6aab79aa1707fecb321143136b181"
+        },
+        {
+          "file": "bohr-photon-vs-electron-excitation-file-changed.png",
+          "bytes": 137929,
+          "sha256": "347dc99cbbe0540add4420c35e0fa7f6ff29224cf38d2a08d2176423faecbcb2"
+        }
+      ],
+      "rejectedRequests": [],
+      "errors": [],
+      "html": {
+        "bytes": 2190866,
+        "sha256": "7e9b1e18787f37f4f983ac1b078f4c5a7adbee9aad4d00f8c35e41e100330c25"
+      },
+      "initial": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 4,
+        "populationMode": "single-atom",
+        "probeKind": "electron",
+        "probeEnergyEv": 12.5,
+        "bohrLinesCount": 3,
+        "totalCombinationLines": 6,
+        "maxSingleAtomLines": 3,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native0": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 4,
+        "populationMode": "ensemble",
+        "probeKind": "electron",
+        "probeEnergyEv": 12.5,
+        "bohrLinesCount": 6,
+        "totalCombinationLines": 6,
+        "maxSingleAtomLines": 3,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      },
+      "native1": {
+        "mode": "bohr",
+        "outerTime": 0,
+        "excitedLevelN": 4,
+        "populationMode": "single-atom",
+        "probeKind": "electron",
+        "probeEnergyEv": 12.5,
+        "bohrLinesCount": 3,
+        "totalCombinationLines": 6,
+        "maxSingleAtomLines": 3,
+        "hAlphaNm": 656.3869328816485,
+        "excitationAccepted": 1,
+        "reachedLevel": 3,
+        "absorbedEnergyEv": 12.088888888888889
+      }
+    }
+  ],
+  "status": "PASS_SCOPED_TWO_STATIC_BOHR_COMPARISONS",
+  "run": "48327195660",
+  "browser": "158.0.8127.88",
+  "artifact": {
+    "id": 16295573894,
+    "name": "p02-gas-spring-joint",
+    "bytes": 10609009,
+    "digest": "sha256:1d489f2f6248d183f0ec719711248d2e313b8341b20cd61dc2fcb3212d85743a",
+    "expiredAtReceipt": false,
+    "run": 48327195660
+  },
+  "why": "Only two explicitly named static Bohr comparisons. No Rutherford run or general acceptance. Original reduced contact shows denser n=6 comb versus the five-line single view in both hosts.",
+  "partnerCompact": {
+    "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "run": 48327195429,
+    "job": 148386266755,
+    "artifact": {
+      "id": 16296123550,
+      "name": "p03-current-compact",
+      "bytes": 14013343,
+      "digest": "sha256:f449dbcfb6fca2ee3feb9a5863c47ccd67c0c49fcf0c7ed44d022a220a90308d",
+      "expiredAtReceipt": false,
+      "run": 48327195429
+    },
+    "note": "P03 independently tests exact 390x640 Web narrow fullscreen, plus file 390x844, both named charts. Distinct from our native numerical round trips above."
+  }
+}

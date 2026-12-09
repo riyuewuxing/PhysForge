@@ -1,0 +1,348 @@
+{
+  "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "driver": "5f285457078f7b69509e2e0e3e5c5004dd63dfce",
+  "run": "48328528785",
+  "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+  "scope": "Four classroom initial states, two real origins. No inputs or playback. Not a new stock, full V4, temporal or device acceptance.",
+  "rows": [
+    {
+      "id": "M10",
+      "host": "web",
+      "model": "astro-orbital-mechanics",
+      "stock": "binary-lagrange-roche",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "M10-web-page.png",
+          "bytes": 471293,
+          "sha256": "c0ebaa3f0327dea4bff8d2634f8376bf6a575779b32afb33b4de78c0913b94f8"
+        },
+        {
+          "file": "M10-web-canvas.png",
+          "bytes": 417651,
+          "sha256": "250fd91104c5c5fdee126c6fba72f6a2db841ce8656f8caeb8f19b2b368ef477"
+        }
+      ],
+      "actual": {
+        "mode": "binary-lagrange",
+        "tNormalized": 0,
+        "tSimulation": 0,
+        "historyCount": 1
+      },
+      "paint": {
+        "w": 1366,
+        "h": 812,
+        "colors": 139,
+        "coloredSamples": 1193,
+        "buffer": [
+          1366,
+          812
+        ]
+      }
+    },
+    {
+      "id": "M10",
+      "host": "file",
+      "model": "astro-orbital-mechanics",
+      "stock": "binary-lagrange-roche",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "M10-file-page.png",
+          "bytes": 170633,
+          "sha256": "4011e4f31481a5d5b9c8085cba877a5e7f51a795aeb4403f7349d06ccd216334"
+        },
+        {
+          "file": "M10-file-canvas.png",
+          "bytes": 61155,
+          "sha256": "215872ce9ac6558d86f65bc78ec8346bb6673ff476a463d5c3fd1584b4606bba"
+        }
+      ],
+      "html": {
+        "bytes": 2201114,
+        "sha256": "30c8d74b5e6fb33e601ea75d5f415a2476ddddedfeb962c50f12bba33845465c"
+      },
+      "actual": {
+        "classroomOwner": "双星初始参数",
+        "sampleTime": 0
+      },
+      "paint": {
+        "w": 1100,
+        "h": 583,
+        "colors": 128,
+        "coloredSamples": 1293,
+        "buffer": [
+          1100,
+          583
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "host": "web",
+      "model": "stse-gravity-assist-rendezvous",
+      "stock": "rendezvous-prograde-paradox",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "S04-web-page.png",
+          "bytes": 449576,
+          "sha256": "7eeee429f75fbe97e4c6d078b3c820f273aba4a706bce7f567ce4e4077ed2798"
+        },
+        {
+          "file": "S04-web-canvas.png",
+          "bytes": 399476,
+          "sha256": "689afd6cdf5c21edbf8fd3ea68ef60a35720d5a5316719f304bc845559271e10"
+        }
+      ],
+      "actual": {
+        "mode": "rendezvous",
+        "outerTime": 0
+      },
+      "paint": {
+        "w": 1366,
+        "h": 812,
+        "colors": 153,
+        "coloredSamples": 656,
+        "buffer": [
+          1366,
+          812
+        ]
+      }
+    },
+    {
+      "id": "S04",
+      "host": "file",
+      "model": "stse-gravity-assist-rendezvous",
+      "stock": "rendezvous-prograde-paradox",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "S04-file-page.png",
+          "bytes": 120337,
+          "sha256": "439e75fa2112cffaf15b03be0eece264d77f8fa99d0be6012821b3e593c00f95"
+        },
+        {
+          "file": "S04-file-canvas.png",
+          "bytes": 28455,
+          "sha256": "255bcf54496be29bc9aee0f4d9d52d26cd81ed2296c1dd2071a2b7a6144243a3"
+        }
+      ],
+      "html": {
+        "bytes": 2180360,
+        "sha256": "cf52bfb9deb9388d5d526782744ad6c6f0022edeaa3fed38cb15ce7c29bbc88f"
+      },
+      "actual": {
+        "mode": "rendezvous",
+        "outerTime": 0
+      },
+      "paint": {
+        "w": 1100,
+        "h": 583,
+        "colors": 118,
+        "coloredSamples": 279,
+        "buffer": [
+          1100,
+          583
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "host": "web",
+      "model": "comp-relativity-quantum-tunneling",
+      "stock": "minkowski-lorentz-twins",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "C03-web-page.png",
+          "bytes": 443857,
+          "sha256": "af321a3606f7b434d95b6bbdcbca5e8c2e3ab7c278d149604b52d8c8cbf04e15"
+        },
+        {
+          "file": "C03-web-canvas.png",
+          "bytes": 391932,
+          "sha256": "03bf43d5481fcf6bc17fa906e175dd604ef2e443ef9f1b22c9ac06be6eb7ead2"
+        }
+      ],
+      "actual": {
+        "mode": "minkowski-relativity",
+        "t": 0,
+        "beta": 0.6,
+        "x": 3,
+        "ct": 5
+      },
+      "auditNote": "Input witness x=3, ct=5 gives timelike interval 16 in classroom units; not an assertion on an unobserved transformed label.",
+      "paint": {
+        "w": 1366,
+        "h": 812,
+        "colors": 141,
+        "coloredSamples": 1652,
+        "buffer": [
+          1366,
+          812
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "host": "file",
+      "model": "comp-relativity-quantum-tunneling",
+      "stock": "minkowski-lorentz-twins",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "C03-file-page.png",
+          "bytes": 185240,
+          "sha256": "1d1a73edfb442ef96d2d9ba8c25941fb1da8cbf5b24f0dc1c63e50adaf62e90d"
+        },
+        {
+          "file": "C03-file-canvas.png",
+          "bytes": 77490,
+          "sha256": "14473fe6921be4c3304cc3e4825cef1368cea1e7398ba1bfdb6edc650e3fb0e7"
+        }
+      ],
+      "html": {
+        "bytes": 2182783,
+        "sha256": "e33cab6e606af9d54285411bbcc89007e057710bb0f635ea1f20397fc28621f3"
+      },
+      "actual": {
+        "mode": "minkowski-relativity",
+        "t": 0,
+        "beta": 0.6,
+        "x": 3,
+        "ct": 5
+      },
+      "auditNote": "Input witness x=3, ct=5 gives timelike interval 16 in classroom units; not an assertion on an unobserved transformed label.",
+      "paint": {
+        "w": 1100,
+        "h": 819,
+        "colors": 129,
+        "coloredSamples": 1680,
+        "buffer": [
+          1100,
+          819
+        ]
+      }
+    },
+    {
+      "id": "N03",
+      "host": "web",
+      "model": "modern-nuclear-recoil-decay",
+      "stock": "half-life-mc-ensemble",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "N03-web-page.png",
+          "bytes": 489254,
+          "sha256": "d899f087a2b05e11ce92134b76f56dd9be3de10b5899e4a8f82b0fdac1d5dca2"
+        },
+        {
+          "file": "N03-web-canvas.png",
+          "bytes": 438127,
+          "sha256": "5dba20dad4adcd7b588d3e60f311353e5a00a85bcae1b2d60be7b9e1f3244b78"
+        }
+      ],
+      "actual": {
+        "mode": "half-life-mc",
+        "outerTime": 0,
+        "t": 0,
+        "N0": 1600,
+        "halfLife": 2,
+        "seed": 20261122,
+        "remaining": 1600,
+        "expected": 1600,
+        "fraction": 1
+      },
+      "visibleCounts": {
+        "remainingCount": "1600.000 个",
+        "expectedRemainingCount": "1600.000 个"
+      },
+      "paint": {
+        "w": 1366,
+        "h": 812,
+        "colors": 138,
+        "coloredSamples": 9825,
+        "buffer": [
+          1366,
+          812
+        ]
+      }
+    },
+    {
+      "id": "N03",
+      "host": "file",
+      "model": "modern-nuclear-recoil-decay",
+      "stock": "half-life-mc-ensemble",
+      "status": "PASS",
+      "networkRejected": [],
+      "errors": [],
+      "images": [
+        {
+          "file": "N03-file-page.png",
+          "bytes": 153451,
+          "sha256": "83cf64fefc70f73486214e58ba1a05a726cb1bc4a14c1e7b806ce927bb143669"
+        },
+        {
+          "file": "N03-file-canvas.png",
+          "bytes": 59554,
+          "sha256": "41d537a177f498d943c267bc8b74063a6b63306dbdf939994f6a7076253aa044"
+        }
+      ],
+      "html": {
+        "bytes": 2186075,
+        "sha256": "1b8265f08e9e742c9ed7975d2a62b8324c9c90d28467a573464152ff88c1b1d8"
+      },
+      "actual": {
+        "mode": "half-life-mc",
+        "outerTime": 0,
+        "t": 0,
+        "N0": 1600,
+        "halfLife": 2,
+        "seed": 20261122,
+        "remaining": 1600,
+        "expected": 1600,
+        "fraction": 1
+      },
+      "visibleCounts": {
+        "remainingCount": "1600.000 个",
+        "expectedRemainingCount": "1600.000 个"
+      },
+      "paint": {
+        "w": 1100,
+        "h": 583,
+        "colors": 100,
+        "coloredSamples": 10392,
+        "buffer": [
+          1100,
+          583
+        ]
+      }
+    }
+  ],
+  "status": "PASS_FOUR_INITIAL_WITNESSES_ON_BOTH_ORIGINS",
+  "browser": "158.0.8127.88",
+  "artifact": {
+    "id": 16297334648,
+    "name": "p02-static-joint-four",
+    "bytes": 9274161,
+    "digest": "sha256:7d910709cac9d9ddc7681323d10dde101adcde593fd066ffa59bc7a6a901028e",
+    "expiredAtReceipt": false,
+    "run": 48328528785
+  },
+  "visualReview": "All four paired original-derived contact views were inspected: the normalized diagrams stay at their annotated initial state; the Minkowski event/axes and synthetic 1600-dot panel/theory curve are both present. Desktop 1440x900 only. Screenshot/canvas element crop is a composited browser capture; paint statistics were read from the separate raw canvas. M10 file has no identical engine-frame hook, so its active baked choice + model owner + file sample clock is a weaker, explicitly labelled witness."
+}
