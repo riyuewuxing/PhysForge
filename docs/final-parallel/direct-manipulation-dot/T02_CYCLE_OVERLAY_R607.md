@@ -20,7 +20,7 @@ The report identifies panel-over-canvas foreground from actual DOM hit-stack ord
 ## Exact candidate state
 
 - Harness blob: `c6586d0698f1c9bd8414a20edde0eb3c3cdf324a`.
-- Branch head commit: `35783fd631c92edc4c51a3e928de01dce6e3abab`.
+- Corrected audit-script commit: `0b1a4205c29fcc5e20a652c77f1cc2d7d5c41534`; the note is committed separately.
 - Runtime/browser/PNG/pixel evidence: **NOT RUN**; parent public runner required.
 - Syntax check: **NOT RUN** in this subtask.
 - Candidate only; no PASS, no formal model signoff, no whole-project count change.
