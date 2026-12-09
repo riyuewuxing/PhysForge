@@ -592,7 +592,7 @@ export const SingleFileApp: React.FC = () => {
       const layerSet=new Set(layers);
       const editable=!!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked;
       directScalarSurface.current = { source, params:pm, viewport:vp, layers:layerSet, editable,
-        layoutContext:atomicSlice&&pm.mode==='bohr'?N02_BOHR_FILE_LAYOUT_CONTEXT:undefined,
+        layoutContext:atomicSlice&&pm.mode==='bohr'&&globalThis.location?.protocol==='file:'?N02_BOHR_FILE_LAYOUT_CONTEXT:undefined,
         handles:editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : []};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
     }
@@ -1360,7 +1360,7 @@ export const SingleFileApp: React.FC = () => {
             {!isPlaying && scrubTime === null && !poeMasked && (targetPlugin as SimulationPluginV2).getDirectScalarGroups && (
               <DirectScalarControls key={String(params.mode??params.sceneMode??'')} source={targetPlugin as SimulationPluginV2}
                 params={params} rootRef={directScalarRoot} surfaceRef={directScalarSurface}
-                layoutContext={atomicSlice&&params.mode==='bohr'?N02_BOHR_FILE_LAYOUT_CONTEXT:undefined}
+                layoutContext={atomicSlice&&params.mode==='bohr'&&globalThis.location?.protocol==='file:'?N02_BOHR_FILE_LAYOUT_CONTEXT:undefined}
                 onCommit={(key,value)=>{
                   const cur=latestRef.current,last=snapshotsRef.current.at(-1);
                   if(cur.isPlaying||cur.scrubTime!==null||last?.t!==0)return;
