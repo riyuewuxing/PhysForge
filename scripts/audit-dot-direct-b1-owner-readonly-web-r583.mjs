@@ -1,0 +1,207 @@
+// B1 read-only owner/hit presentation witness.
+// Only the approved educational negative-control stock is opened. No input is
+// submitted, no play/step/reset occurs, and no trajectory/beam group is used.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { launchBrowser, startDistServer } from './visual-audit.mjs';
+
+const BASE_R572 = '89bacb3add56228700be3a0d226749bd4766f4f4';
+const offlineHtml = process.env.PF_B1_OFFLINE_HTML || 'artifacts/direct-offline-html/b1-lorentz-work.html';
+const output = 'artifacts/dot-direct-b1-owner-web-r583';
+fs.mkdirSync(output, { recursive: true });
+// File-origin read-only presentation was already verified in R578; do not rerun it.
+const site = await startDistServer();
+const browser = await launchBrowser();
+const report = {
+  candidateSource: process.env.GITHUB_SHA || null,
+  productBaseline: BASE_R572,
+  scope: 'B1 misconception-lorentz-work; read-only native scene owner/hit reachability; one standard 1440x900 CSS viewport',
+  hosts: [],
+  images: [],
+  errors: [],
+  limits: [
+    'No parameter was submitted or changed; no play, step, reset, physics replay, trajectory or beam group was used.',
+    'This is not a Lorentz-work physics result and does not assert any beam functionality.',
+    'One standard viewport only; responsive, touch, fullscreen, export and hardware acceptance remain NOT_RUN.'
+  ]
+};
+const close = (a, b, eps = 1e-7) =>
+  Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= eps;
+async function capture(page, name) {
+  const bytes = await page.screenshot({ path: path.join(output, name) });
+  report.images.push({ file: name, sha256: createHash('sha256').update(bytes).digest('hex') });
+}
+async function readCanvas(page, id) {
+  return page.getByTestId(id).evaluate(el => ({
+    viewport: JSON.parse(el.dataset.b1Viewport || 'null'),
+    time: Number(el.dataset.b1Time),
+    rect: el.getBoundingClientRect().toJSON()
+  }));
+}
+async function readInput(page, testId) {
+  const input = page.getByTestId(testId);
+  await input.waitFor({ state: 'attached' }); // Only read the unchanged baseline; the model-local owner below must actually be visible/hit-testable.
+  return Number(await input.inputValue());
+}
+function project(stage, x, y) {
+  assert.ok(stage.viewport && Number.isFinite(stage.viewport.scale) &&
+    Number.isFinite(stage.viewport.offsetX) && Number.isFinite(stage.viewport.offsetY),
+  'B1 must expose its measured viewport before scene hit projection');
+  const k = Math.min(stage.viewport.width, stage.viewport.height) * 0.24 * stage.viewport.scale;
+  return {
+    x: stage.rect.x + 0.45 * stage.viewport.width + stage.viewport.offsetX + x * k,
+    y: stage.rect.y + 0.5 * stage.viewport.height + stage.viewport.offsetY - y * k
+  };
+}
+async function auditHost(host) {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
+    locale: 'zh-CN',
+    offline: host.offline,
+    serviceWorkers: 'block'
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(12000);
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('request', request => {
+    if (host.offline && /^https?:/.test(request.url())) errors.push('unexpected network request from file fixture: ' + request.url());
+    if (!host.offline && /^https?:/.test(request.url()) && !request.url().startsWith(site.origin + '/')) {
+      errors.push('unexpected external request: ' + request.url());
+    }
+  });
+  const canvasId = host.offline ? 'sf-canvas' : 'simulation-canvas';
+  const paramId = key => (host.offline ? 'sf-param-' : 'param-slider-') + key;
+  try {
+    if (host.offline) {
+      await page.goto(pathToFileURL(path.resolve(offlineHtml)).href, { waitUntil: 'domcontentloaded' });
+      assert.equal(new URL(page.url()).protocol, 'file:', 'standalone witness must remain true file://');
+      await page.locator('[data-preset-id="misconception-lorentz-work"]').click();
+    } else {
+      await page.goto(site.origin + '/PhysForge/?model=builder-composite-em-field');
+      await page.waitForFunction(() =>
+        document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === 'builder-composite-em-field');
+      await page.getByTestId('preset-select').selectOption('misconception-lorentz-work');
+    }
+    await page.waitForFunction(id => {
+      const canvas = document.querySelector('[data-testid="' + id + '"]');
+      return !!canvas?.dataset.b1Viewport && Number(canvas.dataset.b1Time) === 0;
+    }, canvasId);
+    assert.deepEqual(await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio })),
+      { width: 1440, height: 900, dpr: 1 });
+    const canvas = page.getByTestId(canvasId);
+    const initial = await readCanvas(page, canvasId);
+    assert.ok(close(initial.time, 0), 'audit starts at the authored initial epoch');
+    const fieldScale = await readInput(page, paramId('fieldScale'));
+    const magneticFieldZ = await readInput(page, paramId('magneticFieldZ'));
+    assert.ok(close(fieldScale, 1.5), 'selected stock must retain its existing fieldScale=1.5');
+    await capture(page, host.id + '-initial.png');
+
+    // Hover the existing rectangular field edge only. No pointerdown is sent.
+    const edge = project(initial, 1.5, 0.65);
+    const edgeHit = await page.evaluate(({ x, y }) => {
+      const el = document.elementFromPoint(x, y);
+      return { id: el?.getAttribute('data-testid') || null, tag: el?.tagName || null };
+    }, edge);
+    assert.equal(edgeHit.id, canvasId, 'the projected painted field edge must be visible and unobstructed');
+    await page.mouse.move(edge.x, edge.y);
+    await page.waitForFunction(id =>
+      getComputedStyle(document.querySelector('[data-testid="' + id + '"]')).cursor === 'pointer', canvasId);
+    const hoverState = await readCanvas(page, canvasId);
+    assert.ok(close(hoverState.time, 0));
+    for (const key of ['scale', 'offsetX', 'offsetY']) {
+      assert.ok(close(hoverState.viewport[key], initial.viewport[key]),
+        'read-only hover must preserve camera ' + key);
+    }
+    assert.ok(close(await readInput(page, paramId('fieldScale')), fieldScale) &&
+      close(await readInput(page, paramId('magneticFieldZ')), magneticFieldZ),
+    'hover must not alter field inputs');
+
+    // Open only the actual model-local field-region owner, never beam-settings.
+    const owner = page.getByTestId('direct-scalar-field-settings');
+    await owner.waitFor({ state: 'visible' });
+    assert.equal((await owner.textContent() || '').trim(), '场区参数');
+    const ownerBox = await owner.boundingBox();
+    const canvasBox = await canvas.boundingBox();
+    assert.ok(ownerBox && canvasBox && ownerBox.width >= 24 && ownerBox.height >= 28,
+      'field-region owner must have a real visible hit area');
+    assert.ok(ownerBox.x >= canvasBox.x && ownerBox.y >= canvasBox.y &&
+      ownerBox.x + ownerBox.width <= canvasBox.x + canvasBox.width &&
+      ownerBox.y + ownerBox.height <= canvasBox.y + canvasBox.height,
+    'field-region owner must be inside the scene canvas at the standard viewport');
+    const ownerPoint = { x: ownerBox.x + ownerBox.width / 2, y: ownerBox.y + ownerBox.height / 2 };
+    const ownerHit = await page.evaluate(({ x, y }) => {
+      const el = document.elementFromPoint(x, y);
+      return { id: el?.getAttribute('data-testid') || null, tag: el?.tagName || null };
+    }, ownerPoint);
+    assert.equal(ownerHit.id, 'direct-scalar-field-settings',
+      'owner button must be the actual topmost, hittable native target');
+    await page.mouse.click(ownerPoint.x, ownerPoint.y);
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="direct-scalar-field-settings"]')?.getAttribute('aria-expanded') === 'true');
+    const bz = page.getByTestId('direct-scalar-value-magneticFieldZ');
+    await bz.waitFor({ state: 'visible' });
+    const readback = await bz.evaluate(el => ({
+      value: el.value, min: el.min, max: el.max, step: el.step, type: el.type,
+      label: document.querySelector('label[for="' + el.id + '"]')?.textContent?.replace(/\s+/g, ' ').trim() || ''
+    }));
+    assert.equal(readback.type, 'number');
+    assert.deepEqual([readback.min, readback.max, readback.step], ['-4', '4', '0.2']);
+    assert.ok(/Bz/.test(readback.label) && /T/.test(readback.label),
+      'read-only field owner must retain the Bz name and tesla unit');
+    assert.ok(close(Number(readback.value), magneticFieldZ), 'opening the field owner must not change its value');
+    await capture(page, host.id + '-field-owner-open.png');
+
+    // Close the owner without touching its editor or applying any value.
+    await page.mouse.click(ownerPoint.x, ownerPoint.y);
+    await page.waitForFunction(() =>
+      document.querySelector('[data-testid="direct-scalar-field-settings"]')?.getAttribute('aria-expanded') === 'false');
+    const finalCanvas = await readCanvas(page, canvasId);
+    const finalValues = {
+      fieldScale: await readInput(page, paramId('fieldScale')),
+      magneticFieldZ: await readInput(page, paramId('magneticFieldZ'))
+    };
+    assert.ok(close(finalCanvas.time, initial.time), 'owner inspection must preserve t=0');
+    for (const key of ['scale', 'offsetX', 'offsetY']) {
+      assert.ok(close(finalCanvas.viewport[key], initial.viewport[key], 1e-6),
+        'owner inspection must preserve camera ' + key);
+    }
+    assert.deepEqual(finalValues, { fieldScale, magneticFieldZ },
+      'read-only owner inspection must preserve all in-scope inputs');
+    assert.deepEqual(errors, []);
+    report.hosts.push({
+      host: host.id,
+      origin: host.offline ? 'file://' : 'web',
+      viewport: { cssWidth: 1440, cssHeight: 900, deviceScaleFactor: 1 },
+      preset: 'misconception-lorentz-work',
+      sceneEdge: { world: { x: 1.5, y: 0.65 }, client: edge, elementAtPoint: edgeHit.id, hoverCursor: 'pointer', downSent: false },
+      owner: { label: '场区参数', box: ownerBox, elementAtCenter: ownerHit.id, field: readback, submitSent: false },
+      inputsBeforeAndAfter: { before: { fieldScale, magneticFieldZ }, after: finalValues },
+      timeBeforeAndAfter: { before: initial.time, after: finalCanvas.time },
+      cameraUnchanged: true,
+      runtimeErrors: errors
+    });
+  } catch (error) {
+    report.errors.push(host.id + ': ' + String(error.stack || error));
+    try { await capture(page, host.id + '-HOLD.png'); } catch {}
+    throw error;
+  } finally {
+    await context.close();
+  }
+}
+try {
+  for (const host of [{ id: 'web', offline: false }]) {
+    try { await auditHost(host); } catch { /* Keep the failed host receipt and continue the other host. */ }
+  }
+  assert.equal(report.hosts.length, 1);
+  assert.deepEqual(report.errors, []);
+} finally {
+  fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify(report, null, 2));
+  await browser.close();
+  await new Promise(resolve => site.server.close(resolve));
+}
