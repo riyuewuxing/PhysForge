@@ -2,7 +2,7 @@ name: PhysForge E03 scoped classroom dual host view navigation
 on:
   push:
     branches: ['cloud/v4-dot-e03-camera-terra']
-    paths: ['apps/singlefile-exporter/src/SingleFileApp.tsx']
+    paths: ['.github/workflows/v4-dot-direct-e03-camera-terra.yml']
 permissions:
   contents: read
   actions: read
@@ -76,7 +76,7 @@ jobs:
       - name: Pin current direct-operation hosts and scope-owned audit
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
-          git diff --name-only 74c22781c93337dca066b22ae2c88192dfdc5e59 -- apps/singlefile-exporter/src/SingleFileApp.tsx >/dev/null
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 6ff48f5a055565d9bcc5d1ce4d051f41a4105a68
           test "$(git rev-parse HEAD:scripts/audit-dot-direct-e03-camera-terra.mjs)" = 683e854093d177ab6cea6d67db8ee9ef18a59ef2
       - name: Typecheck and build exact scoped public Web host
         run: |
@@ -95,12 +95,17 @@ jobs:
         run: |
           node --check scripts/audit-dot-direct-e03-camera-terra.mjs
           timeout 240 node scripts/audit-dot-direct-e03-camera-terra.mjs both
+      - name: B4 two original near-cap standalone export guard
+        if: always()
+        run: |
+          node --check scripts/audit-dot-direct-b4-offline-envelope-r678.mjs
+          timeout 145 node scripts/audit-dot-direct-b4-offline-envelope-r678.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dot-direct-e03-camera-terra
           path: |
-            artifacts/premerge/
+            artifacts/dot-direct-b4-offline-envelope-r678/\n            artifacts/premerge/
             artifacts/runner-fonts/
             artifacts/direct-offline-html/
             artifacts/direct-e03-camera-r15*/
