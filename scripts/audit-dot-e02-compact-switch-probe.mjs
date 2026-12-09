@@ -74,7 +74,9 @@ async function showPanel(page,host,show){
   }else{
     const p=page.getByTestId('right-control-panel');
     if((await p.isVisible())!==show){
-      await page.getByTestId(show?'btn-tools-parameter-panel':'btn-close-parameter-panel').click();
+      const control=page.getByTestId(show?'btn-tools-parameter-panel':'btn-close-parameter-panel');
+      if(show&&!await control.isVisible())await page.getByTestId('btn-tools-menu').click();
+      await control.click();
     }
     await p.waitFor({state:show?'visible':'hidden'});
   }
@@ -143,7 +145,10 @@ async function compactOwners(page,c,row,mode){
     await editor.waitFor({state:'visible'});
     const rect=await editor.boundingBox(), field=editor.locator('input');
     await field.waitFor({state:'visible'});
-    check.editor={rect,...await overlap(c,rect),value:await field.inputValue()};
+    const hittable=loc=>loc.evaluate(e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e===t||e.contains(t);});
+    const apply=editor.getByRole('button',{name:'应用',exact:true});
+    const label=editor.locator('label');
+    check.editor={rect,...await overlap(c,rect),value:await field.inputValue(),fieldHit:await hittable(field),applyHit:await hittable(apply),labelHit:await hittable(label)};
     await capture(page,row,mode+'-'+id+'-open');
     await field.press('Escape');
     await editor.waitFor({state:'hidden'});
@@ -215,6 +220,18 @@ try{
       oracle(row.end.state,row.probe.status==='VERIFIED_NATIVE_OBSERVATION'?.8:.5,'closed-const-u');
       await capture(page,row,'closed-again');
       row.visualHolds=[...row.closedOwners,...row.openOwners].filter(q=>q.status||q.trigger?.touches?.length||q.editor?.touches?.length);
+      if(process.env.E02_EXPECT_CLEAR==='true'){
+        assert.equal(row.probe.status,'VERIFIED_NATIVE_OBSERVATION');
+        for(const box of [...row.closedOwners,...row.openOwners]){
+          assert.ok(box.trigger?.top&&box.editor,'all fitted native owners must be independently reachable '+JSON.stringify(box));
+          assert.equal(box.trigger.touches.length,0,'no idle owner over science label');
+          assert.equal(box.editor.touches.length,0,'no opened editor over science label');
+          assert.equal(box.trigger.strong,0,'no idle owner over strong scene ink');
+          assert.equal(box.editor.strong,0,'no opened editor over strong scene ink');
+          assert.ok(box.editor.fieldHit&&box.editor.applyHit&&box.editor.labelHit,'native label/input/Apply remain fully exposed');
+        }
+        row.visualResult='COMPACT_SCOPED_CLEAR';
+      }
       row.result='SCOPED_DIAGNOSTIC';
     }catch(e){row.error=String(e.stack??e);}finally{await ctx.close();}
   }

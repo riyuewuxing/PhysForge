@@ -14,6 +14,7 @@ jobs:
     env:
       VITE_BASE_PATH: /PhysForge/
       E02_BASE: 7c15d83a0d898798d590fa0aa914c2d84d22672d
+      E02_EXPECT_CLEAR: 'true'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,12 +36,12 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git merge-base --is-ancestor "$E02_BASE" HEAD
-          test "$(git diff --name-only "$E02_BASE" HEAD | paste -sd , -)" = ".github/workflows/v4-dot-e02-compact-switch-probe.yml,scripts/audit-dot-e02-compact-switch-probe.mjs"
+          test "$(git diff --name-only "$E02_BASE" HEAD | paste -sd , -)" = ".github/workflows/v4-dot-e02-compact-switch-probe.yml,scripts/audit-dot-e02-compact-switch-probe.mjs,simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts,simulations/em-capacitor-millikan/layout.ts,simulations/em-capacitor-millikan/plugin.ts"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
           test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
-          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/plugin.ts)" = 7629f64ef56b6c82073514a016fdafd58e8e5b7a
-          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/layout.ts)" = e363aebcf51ec0a59659438f36b7a40171c44c59
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/engine.ts)" = 92991b2a04611bb118386790b1765b791fcd8434
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/presets.ts)" = c81b4acb19f6079abab95e881b2b390191ae1575
           test "$(git rev-parse HEAD:apps/web/src/components/DirectScalarControls.tsx)" = d945bda06657007561fe8df7c890d5403dbf86a3
           node --input-type=module <<'JS'
           import fs from 'node:fs';
@@ -82,6 +83,19 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+      - name: Exact E02 tests and discovery
+        run: |
+          pnpm exec vitest run simulations/em-capacitor-millikan/{compact-local-owner-shelf,portrait-layout,closed-voltage-presentation,distance-study-presentation,direct-manipulation}.test.ts --reporter=json --outputFile=artifacts/premerge/e02-vitest.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const j=JSON.parse(fs.readFileSync('artifacts/premerge/e02-vitest.json','utf8'));
+          for(const n of ['compact-local-owner-shelf','portrait-layout','closed-voltage-presentation','distance-study-presentation','direct-manipulation']){
+            const hits=j.testResults.filter(r=>r.name.endsWith('/em-capacitor-millikan/'+n+'.test.ts'));
+            assert.equal(hits.length,1,n+' exact discovery');
+            assert.ok(hits[0].assertionResults.length>0&&hits[0].assertionResults.every(r=>r.status==='passed'),n+' exact assertions');
+          }
+          JS
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
