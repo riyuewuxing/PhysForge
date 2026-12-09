@@ -101,9 +101,10 @@ jobs:
       - name: Observe actual T01 compact and standard screens
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          test "$(git rev-parse HEAD:simulations/thermo-piston-gas-laws/plugin.ts)" = 8b75a31dd24879522246d2e242daeac6f31da7f5
+          test "$(git rev-parse HEAD:simulations/thermo-piston-gas-laws/plugin.ts)" = b0d9a5a036f4e51fab8444d48ae3f6af23f9b4e7
           test "$(git rev-parse HEAD:simulations/thermo-piston-gas-laws/presets.ts)" = 5ddd84c456f80da4a90e70c70d600f4d4a813756
           test "$(git rev-parse HEAD:simulations/thermo-piston-gas-laws/engine.ts)" = d58f6c4fa4d2bad579d7a0ceec5f25a1b0ed6a2d
+          pnpm exec vitest run simulations/thermo-piston-gas-laws/engine.test.ts simulations/thermo-piston-gas-laws/directManipulation.test.ts
           node --check scripts/audit-dot-t01-compact-visual.mjs
           node scripts/audit-dot-t01-compact-visual.mjs
       - uses: actions/upload-artifact@v4
