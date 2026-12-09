@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R607 verified scoped views
+
+- N03 half-life-only 6/6 read-only viewports and M10 normalized binary-only 2/2 compact owner views passed and were archived. [Source and byte hashes](./R607_SAFE_HALF_LIFE_AND_BINARY_VIEWS.md). Prior physics reused; no other modes promoted.
+- Latest whole/pair snapshot unchanged: 31/42 and 225/256. The compact B1 safe field owner is in R606. The independent UI checkout remains read-only, no merge or deployment.
+
 ## R603 verified milestone
 
 - **31/42 whole; 225/256 paired; 225 Web; 225 file**. M04 closure is only the two allowed classroom scopes; its two inherited holds remain. S02 Hall/flow compact owner reached on both hosts. See [R603 evidence](./R603_M04_WHOLE_ALLOWED_SCOPE_AND_S02_PROOF.md).
