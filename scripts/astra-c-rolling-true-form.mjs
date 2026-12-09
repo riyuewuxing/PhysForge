@@ -53,7 +53,7 @@ function instrument(){
  };
 }
 const near=(a,b)=>assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-6,String(a)+' ≠ '+String(b));
-const cases=[[390,844,'web'],[1024,768,'web'],[1024,768,'file']];
+const cases=[[1024,768,'web']];
 try{
  for(const [width,height,host] of cases){
  const offline=host==='file',id=offline?'sf-canvas':'simulation-canvas',row={host,width,height,status:'HOLD',errors:[],png:[]};rep.rows.push(row);

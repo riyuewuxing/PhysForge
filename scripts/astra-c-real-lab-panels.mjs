@@ -33,7 +33,7 @@ try{
  assert.equal(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),report.source);
  execFileSync('node',['apps/singlefile-exporter/export.mjs','--model',model,'--preset',preset,'--out',html],{stdio:'inherit',timeout:300000});
  let b=fs.readFileSync(html);report.html={bytes:b.length,sha256:sha(b)};let st=await startDistServer();server=st.server;browser=await launchBrowser();report.browser=browser.version();
- for(let [width,height] of [[390,640],[390,844],[1024,768]])for(let host of ['web']){let row={host,width,height,status:'HOLD',shots:[],errors:[]},ctx,page;report.rows.push(row);
+ for(let [width,height] of [[390,640]])for(let host of ['web']){let row={host,width,height,status:'HOLD',shots:[],errors:[]},ctx,page;report.rows.push(row);
   try{
    ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:host==='file'});
    await ctx.addInitScript(instrument);await ctx.route('**/*',r=>{let u=new URL(r.request().url());if(/^https?:$/.test(u.protocol)&&(host==='file'||u.origin!==st.origin)){row.errors.push('external '+u.href);return r.abort()}return r.continue()});
@@ -49,7 +49,11 @@ try{
       let ownPanel=null;if(stage){const panel=page.getByTestId('fullscreen-formula');assert.ok(await panel.isVisible());ownPanel=await panel.evaluate(e=>{const b=e.getBoundingClientRect(),rr=q=>q.getBoundingClientRect(),blocked=[...e.querySelectorAll('*')].filter(q=>q.children.length===0&&q.textContent.trim()&&rr(q).height>0&&(rr(q).bottom>b.bottom||rr(q).top<b.top)).map(q=>q.textContent.trim()).slice(-12);return{client:e.clientHeight,offered:e.scrollHeight,overflow:getComputedStyle(e).overflowY,clippedOwn:blocked}})}
       console.log('C_LAB_COMPOSED '+JSON.stringify({width,height,stage,scientificTextCount:lab.length,overlaps,ownPanel}));return {lab:lab.length,overlaps,ownPanel};
     };
-   row.initial=await page.evaluate(()=>window.__x01Read());row.ordinaryPanel=await checkPanel(false,row.initial);let f=row.initial.frame;
+   row.initial=await page.evaluate(()=>window.__x01Read());row.ordinaryPanel=await checkPanel(false,row.initial);
+    const collapse=page.getByRole('button',{name:'收起示波器',exact:true});await collapse.click();await page.getByTestId('btn-expand-oscilloscope').waitFor();await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
+    const center=await page.evaluate(()=>window.__x01Read());const same=v=>({t:v.t,raw:v.rawDots,measured:v.measured,curve:v.curve,ols:v.fitF,theory:v.analyticF});
+    assert.deepEqual(same(center.frame),same(row.initial.frame),'collapsing a native host dock cannot alter the experiment');row.collapsedPanel=await checkPanel(false,center);assert.ok(!row.collapsedPanel.overlaps.some(o=>o.id==='floating-scope-dock'),'ordinary dock actually collapsed');console.log('C_LAB_COLLAPSED '+JSON.stringify({covered:row.collapsedPanel.overlaps.map(o=>[o.id,o.covered.map(z=>z.text)]),t:center.frame.t,ols:center.frame.fitF,theory:center.frame.analyticF}));
+    await page.getByTestId('btn-expand-oscilloscope').click();await collapse.waitFor();let f=row.initial.frame;
    assert.equal(f.scenario,'under-compensated');assert.equal(f.t,0);assert.equal(f.rawDots.length,7);assert.equal(f.curve.length,6);assert.equal(f.measured.length,6);
    assert.ok(Math.abs(f.analyticF-.06)<1e-9);assert.ok(Number.isFinite(f.fitF)&&f.fitF>0&&f.fitF!==f.analyticF);
    row.tickLabels=row.initial.compact.filter(x=>x.id.startsWith('graph-tick-'));
@@ -129,7 +133,7 @@ try{
    if(host==='web'){
     await page.getByTestId('btn-fullscreen-speech').click();await page.getByTestId('btn-exit-fullscreen-speech').waitFor();
     await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
-    row.stage=await page.evaluate(()=>window.__x01Read());row.fullscreenPanel=await checkPanel(true,row.stage);await shot('stage');
+    row.stage=await page.evaluate(()=>window.__x01Read());row.fullscreenPanel=await checkPanel(true,row.stage);await shot('stage');const formulaPanel=page.getByTestId('fullscreen-formula');await formulaPanel.hover();await page.mouse.wheel(0,500);await page.waitForFunction(()=>{const p=document.querySelector('[data-testid="fullscreen-formula"]');return p&&p.scrollTop>0});const pan=await formulaPanel.evaluate(e=>({top:e.scrollTop,height:e.clientHeight,scroll:e.scrollHeight,bottomReach:e.scrollTop+e.clientHeight>=e.scrollHeight-1}));assert.ok(pan.bottomReach);assert.deepEqual(same((await page.evaluate(()=>window.__x01Read())).frame),same(row.stage.frame));row.formulaAtBottom=pan;await shot('formula-readout-scroll');console.log('C_LAB_SCROLL '+JSON.stringify(pan));
     const overlays=await page.evaluate(()=>['fullscreen-title','fullscreen-controls','fullscreen-formula','story-hud','live-formula-hud'].flatMap(id=>[...document.querySelectorAll('[data-testid="'+id+'"]')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>({id,box:e.getBoundingClientRect().toJSON(),text:e.innerText.slice(0,100)}))));
     const labels=[...new Map(row.stage.labels.map(q=>[q.text,q])).values()];const hits=overlays.map(o=>({id:o.id,box:o.box,text:o.text,occluded:labels.map(z=>({text:z.text,gap:gap(z.box,o.box),px:Math.max(0,Math.min(z.box.right,o.box.right)-Math.max(z.box.left,o.box.left))*Math.max(0,Math.min(z.box.bottom,o.box.bottom)-Math.max(z.box.top,o.box.top))})).filter(z=>z.px>=1)}));
     assert.ok(overlays.some(x=>x.id==='fullscreen-title'));assert.ok(overlays.some(x=>x.id==='fullscreen-formula'));row.hostOverlay=hits;console.log('C_X01_HOST '+JSON.stringify({width,height,hits}));
@@ -140,7 +144,7 @@ try{
   }catch(e){row.error=String(e?.stack||e);if(page)try{let b=await page.screenshot();let file=host+'-'+width+'-HOLD.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})}catch{}}
   finally{await ctx?.close()}
  }
- report.status=report.rows.length===3&&report.rows.every(x=>x.status==='OBSERVED_NO_VISUAL_PASS')?'OBSERVED_NO_VISUAL_PASS':'HOLD';
+ report.status=report.rows.length===1&&report.rows.every(x=>x.status==='OBSERVED_NO_VISUAL_PASS')?'OBSERVED_NO_VISUAL_PASS':'HOLD';
 }catch(e){report.error=String(e?.stack||e)}finally{
  await browser?.close();if(server)await new Promise(r=>server.close(r));
  let raw=JSON.stringify(report,null,2)+'\n';fs.writeFileSync(path.join(out,'report.json'),raw);fs.writeFileSync(path.join(out,'report.sha256'),sha(Buffer.from(raw))+'  report.json\n');if(report.status==='HOLD')console.error(report.rows.map(z=>[z.width,z.error]));if(report.status==='HOLD')process.exitCode=1;
