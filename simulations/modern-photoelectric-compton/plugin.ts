@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type DirectScalarLayoutContext, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { photoelectricComptonPresets } from './presets.js';
 import {quantumGeometry,quantumNativeDiagram,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx,quantumIVLabelY} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
@@ -48,7 +48,7 @@ const paramSchema: readonly ParamFieldSpec<PhotoelectricComptonParams>[] = [
 ];
 
 /** Use measured compact side space only for these visible classroom optics. */
-function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
+function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport,layoutContext?:DirectScalarLayoutContext) {
   const groups=[
       {id:'n01-photo-source',label:'光源强度',keys:['intensityRel'],
         position:{x:-2.15,y:.15},requiredLayer:'apparatus'},
@@ -80,6 +80,18 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
     // Keep it first so either top-row editor is painted above that chip while open.
     return visibleGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
   }
+  // This exact visible stock uses the standalone canvas measured at 370x395
+  // inside the 390x640 file export. Keep its controls in the top and bottom
+  // blank lanes instead of projecting them over the plotted photoelectric data.
+  if(layoutContext?.host==='file-origin'&&sameFrequencyBright&&
+    v.width>=369&&v.width<=371&&v.height>=394&&v.height<=396){
+    const layout={
+      'n01-photo-source':{x:88,y:20,top:320,bottom:395,editorWidth:92},
+      'n01-photo-cathode':{x:5,y:20,top:320,bottom:395,editorWidth:92},
+      'n01-photo-reference':{x:5,y:365,top:320,bottom:395,editorWidth:108}
+    } as const;
+    return visibleGroups.map(g=>({...g,ownerLane:{...layout[g.id as keyof typeof layout]}}));
+  }
   if(v.width<355||v.width>400||v.height<470||v.height>645||v.height<1.24*v.width)return visibleGroups;
   const shortDiscCanvas=v.width>=369&&v.width<=371&&v.height>=598&&v.height<=602;
   const lanes=[
@@ -109,10 +121,10 @@ export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPl
     const keys=p.mode==='compton'?['mode','xrayWavelengthNm','scatterAngleDeg']:['mode','cathodeMetal','wavelengthNm','intensityRel','anodeVoltageV',...(p.cathodeMetal==='custom'?['customWorkFunctionEv']:[]),'freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
-  getDirectScalarGroups:(p,viewport)=>p.mode==='compton'
+  getDirectScalarGroups:(p,viewport,layoutContext)=>p.mode==='compton'
     ?[{id:'n01-compton-input',label:'入射 X 光子',keys:['xrayWavelengthNm'],
        position:{x:COMPTON_ORIGIN.x-.82,y:.38},requiredLayer:'apparatus'}]
-    :visiblePhotoOwnerLanes(p,viewport),
+    :visiblePhotoOwnerLanes(p,viewport,layoutContext),
   timeSemantics:'static-analytic',
   engine:{createInitialState,step:stepPhotoelectricCompton,computeObservables,checkInvariants},
   layers:[
