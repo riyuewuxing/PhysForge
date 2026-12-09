@@ -701,7 +701,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     };
     const subtitle=state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放';
     const subFont=`${subPx}px system-ui, sans-serif`,subColor=viewport.theme==='projector'?'#475569':'#94a3b8';
-    const narrowFileSensor=!area&&viewport.width<=500&&viewport.height<=520&&params.device==='hall-sensor';
+    const narrowFileSensor=!area&&viewport.width<=500&&viewport.height<=520&&(params.device==='hall-sensor'||params.device==='em-flowmeter');
     let paintedInLeftColumn=false;
     if(narrowFileSensor){
       // Match the right-hand compact local editor lane. Word wrapping keeps
@@ -718,9 +718,17 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
         if(line.trim())rows.push(line.trimEnd());
         return rows;
       };
-      const titleFont=ctx.font,ink=ctx.fillStyle,titles=wrap(summaryMap[params.device]);
+      // Flow's complete open-circuit readout is longer than the Hall line. On the
+      // compact file canvas, keep the instrument identity as the short heading
+      // and move every remaining title fact into the full, unchanged-value
+      // subtitle before wrapping. This removes only duplicate "开路", not data.
+      const compactTitle=params.device==='em-flowmeter'?'电磁流量计':summaryMap[params.device];
+      const compactSubtitle=params.device==='em-flowmeter'
+        ? `开路测量 · 均匀流速理想模型 · ${subtitle.replace(/^开路\\s+/,'')}`
+        : subtitle;
+      const titleFont=ctx.font,ink=ctx.fillStyle,titles=wrap(compactTitle);
       ctx.font=subFont;
-      const secondary=wrap(subtitle);
+      const secondary=wrap(compactSubtitle);
       const finalY=top+titles.length*(summaryPx+1)+secondary.length*(subPx+1)+2;
       if(w>=110&&titles.length>0&&secondary.length>0&&finalY<=bound&&
         secondary.every(line=>ctx.measureText(line).width<=w)){
@@ -754,7 +762,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       }
       if(upper>=66){
         const top=5,bottom=Math.min(upper,76);
-        return {x,y:bottom-28,top,bottom,...(params.device==='hall-sensor'?{editorWidth:132}:{})};
+        return {x,y:bottom-28,top,bottom,...(params.device==='hall-sensor'||params.device==='em-flowmeter'?{editorWidth:132}:{})};
       }
       return undefined;
     };
