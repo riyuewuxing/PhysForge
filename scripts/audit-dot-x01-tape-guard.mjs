@@ -78,6 +78,11 @@ try{
     await page.mouse.move(h.x,h.y);await page.mouse.down();await page.mouse.move(h.x+10,h.y,{steps:5});await page.mouse.up();
     await page.waitForFunction(()=>{let d=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.mechanicsErrorRendered||'null');return d&&Math.abs(d.offset)>0.01},{timeout:5000});
     row.afterDrag=await page.evaluate(()=>window.__x01Read());
+    const movedDots=row.afterDrag.circles.filter(x=>x.color==='#0f172a'&&Math.abs(x.r-1.2)<1e-6);
+    assert.equal(movedDots.length,7);assert.deepEqual(movedDots,row.tapeSamples,'ruler move must not move physical sample dots');
+    const movedHandle=row.afterDrag.circles.filter(x=>x.color==='#fbbf24'&&x.r===7);
+    assert.equal(movedHandle.length,1);assert.ok(movedHandle[0].x>row.handle.x+8,'real handle tracks drag');
+    for(const a of movedDots)assert.ok(Math.hypot(a.x-movedHandle[0].x,a.y-movedHandle[0].y)>=a.r+movedHandle[0].r+2,'dragged zero handle must not obscure dots');
     assert.deepEqual(row.afterDrag.frame.curve,row.initial.frame.curve);assert.deepEqual(row.afterDrag.frame.rawDots,row.initial.frame.rawDots);
     assert.equal(row.afterDrag.frame.fitF,row.initial.frame.fitF);assert.equal(row.afterDrag.frame.t,0);await shot('handle-drag');
    }
