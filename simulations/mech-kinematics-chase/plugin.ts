@@ -231,8 +231,10 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
     if(vp.width<=500&&usesStockCatchupPrintNotation(p)&&m.ppm>0){
       // This is an axis title, not another tick. Keep the endpoint fixed and
       // separate the first glyph from the stroke by real screen pixels.
-      const room=vp.width-m.toX(span),labelWidth=ctx.measureText('x / m').width;
-      if(room>=labelWidth+12)text(span+8/m.ppm,0,'x / m',ink,'left');
+      const lastTick=Math.floor(span/tick+1e-9)*tick;
+      const lastRight=m.toX(lastTick)+ctx.measureText(String(Number(lastTick.toPrecision(5)))).width/2;
+      const labelX=Math.max(m.toX(span)+8,lastRight+9),labelWidth=ctx.measureText('x / m').width;
+      if(vp.width-labelX>=labelWidth+4)text((labelX-m.toX(0))/m.ppm,0,'x / m',ink,'left');
       else text(span-5/m.ppm,14/m.ppm,'x / m',ink,'right');
     }else text(span,0,'x / m',ink,'left');
     // When the cars are visible their own letters identify the lanes. A second
