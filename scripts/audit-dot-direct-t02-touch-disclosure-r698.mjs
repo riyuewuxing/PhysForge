@@ -98,7 +98,7 @@ async function main(){
     const origin=args['web-origin']||serverInfo.origin;
     const url=new URL(origin);
     assert.ok(url.protocol==='http:'||url.protocol==='https:','Web origin must be HTTP(S)');
-    if(!url.pathname.endsWith('/PhysForge/'))url.pathname=url.pathname.replace(/\\/+$/,'')+'/PhysForge/';
+    if(!url.pathname.endsWith('/PhysForge/'))url.pathname=url.pathname.replace(/\/+$/,'')+'/PhysForge/';
     url.searchParams.set('model',MODEL);
     url.searchParams.set('preset',PRESET);
     url.searchParams.set('audit','direct-t02-touch-disclosure-r698');
@@ -115,7 +115,7 @@ async function main(){
     realPage.on('pageerror',e=>report.errors.push('pageerror: '+e.message));
     realPage.on('console',m=>{if(m.type()==='error')report.errors.push('console: '+m.text());});
     realPage.on('request',req=>{
-      if(!/^https?:\\/\\//.test(req.url()))return;
+      if(!/^https?:\/\//.test(req.url()))return;
       try{if(new URL(req.url()).origin!==new URL(origin).origin)report.externalRequests.push(req.url());}catch{}
     });
     await realPage.goto(url.href,{waitUntil:'domcontentloaded',timeout:30000});
@@ -234,3 +234,4 @@ async function main(){
   }
 }
 await main();
+if(report.status!=='PASS_SCOPED_T02_WEB_TOUCH_DISCLOSURE')process.exitCode=1;
