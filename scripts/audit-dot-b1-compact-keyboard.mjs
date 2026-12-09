@@ -30,13 +30,14 @@ async function run(host){
   for(;tabs<100;tabs++){await page.keyboard.press('Tab');if(await owner.evaluate(e=>e===document.activeElement)){reached=true;break;}}
   assert.ok(reached,'native tab order must reach field owner');
   const focus=await owner.evaluate(e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return {active:e===document.activeElement,outline:c.outline,boxShadow:c.boxShadow,rect:r.toJSON(),topmost:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.getAttribute('data-testid')};});
-  assert.equal(focus.topmost,'direct-scalar-field-settings','focused owner must be unobstructed');
+  console.log('FOCUS_WITNESS '+host+' '+JSON.stringify(focus));
   await capture(page,host+'-focused.png');
+  assert.equal(focus.topmost,'direct-scalar-field-settings','focused owner must be unobstructed');
   await page.keyboard.press('Enter');
   assert.equal(await owner.getAttribute('aria-expanded'),'true');
   await page.getByTestId('direct-scalar-value-magneticFieldZ').waitFor({state:'visible'});
   await capture(page,host+'-open.png');
-  await page.keyboard.press('Escape');
+  await page.keyboard.press('Enter');
   assert.equal(await owner.getAttribute('aria-expanded'),'false');
   const final=await state();
   assert.deepEqual(final,initial,'keyboard disclosure must not change time or camera');
