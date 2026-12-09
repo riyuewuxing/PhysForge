@@ -109,7 +109,7 @@ jobs:
             if [ "$version" = base ]; then ref=7c15d83a0d898798d590fa0aa914c2d84d22672d; else ref="$GITHUB_SHA"; fi
             git show "$ref:simulations/mech-kinematics-chase/plugin.ts" > simulations/mech-kinematics-chase/plugin.ts
             pnpm --filter @physforge/web build
-            PF_SHELL_EXPECTED_ENTRY="$(node --input-type=module -e 'import fs from "node:fs";console.log(fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\\/assets\\/index-[^"]+\\.js)"/)[1])')"
+            PF_SHELL_EXPECTED_ENTRY="$(node --input-type=module -e 'import fs from "node:fs";console.log(fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/)[1])')"
             export PF_SHELL_EXPECTED_ENTRY PF_VERSION="$version"
             export PF_M01_FILE_HTML="$PWD/artifacts/direct-offline-html/chase-$version.html"
             node apps/singlefile-exporter/export.mjs --model mech-kinematics-chase --preset brake-safe-margin --out "$PF_M01_FILE_HTML"
