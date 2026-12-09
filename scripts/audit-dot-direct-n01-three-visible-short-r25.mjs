@@ -50,7 +50,7 @@ async function fullTitleVisibility(page, offline) {
 
 const report = {
   source, productCommit, productBlob, status:'HOLD',
-  scope:'R27 candidate check: compact 390x640 raw science-pixel and opened/closed owner visibility for the three other approved visible-light classroom presets; no physics replay or parameter edits.',
+  scope:'R28 compact reference-lane raw survey: compact 390x640 raw science-pixel and opened/closed owner visibility for the three other approved visible-light classroom presets; no physics replay or parameter edits.',
   viewport:{width,height,deviceScaleFactor:2},
   exports:[], rows:[], errors:[], external:[]
 };
@@ -78,7 +78,7 @@ async function main() {
       for (const offline of [false,true]) {
         const host = offline ? 'file' : 'web';
         const canvasId = offline ? 'sf-canvas' : 'simulation-canvas';
-        const row = {preset:fixture.preset,host,width,height,status:'HOLD',pinnedSameFrequencyPredicate:null,title:null,groups:{},errors:[],screenshots:[]};
+        const row = {preset:fixture.preset,host,width,height,status:'HOLD',pinnedSameFrequencyPredicate:null,title:null,groups:{},laneScan:[],errors:[],screenshots:[]};
         report.rows.push(row);
         const context = await browser.newContext({
           viewport:offline?{width,height}:{width:1440,height:900},deviceScaleFactor:2,locale:'zh-CN',
@@ -165,6 +165,13 @@ async function main() {
             return {sampleCount:width*height,bright,colored,max,bounds:{l,t,u,v},brightSamples,coloredSamples};
           },box);
 
+          if (fixture.groups['n01-photo-reference']) {
+            const xCandidates=[5,100,180,250],yCandidates=offline?[250,280,300,320]:[275,285,295,310,320];
+            for (const ownerX of xCandidates) for (const editorTop of yCandidates) {
+              const lane=await rawInk({x:canvasBox.x+ownerX+12,y:canvasBox.y+editorTop,width:108,height:75});
+              row.laneScan.push({ownerX,editorTop,bright:lane?.bright??null,colored:lane?.colored??null,max:lane?.max??null});
+            }
+          }
           const residualGroups=Object.entries(fixture.groups);
           assert.ok(residualGroups.length,'empty residual group');
           for (const [groupId, inputKey] of residualGroups) {
@@ -251,7 +258,7 @@ async function main() {
     await browser.close();
     await new Promise(resolve => site.server.close(resolve));
   }
-  console.log(JSON.stringify(report.rows.map(row=>({preset:row.preset,host:row.host,status:row.status,error:row.error,pinnedSameFrequencyPredicate:row.pinnedSameFrequencyPredicate,titleVisible:row.title?.fullTextVisible,canvasBox:row.canvasBox,errors:row.errors,groups:Object.fromEntries(Object.entries(row.groups).map(([id,g])=>[id,{box:g.box,fieldBox:g.fieldBox,popupBox:g.popupBox,rawClosed:g.rawClosed&&{bright:g.rawClosed.bright,colored:g.rawClosed.colored,max:g.rawClosed.max,brightSamples:g.rawClosed.brightSamples?.slice(0,4),coloredSamples:g.rawClosed.coloredSamples?.slice(0,4)},rawEditor:g.rawEditor&&{bright:g.rawEditor.bright,colored:g.rawEditor.colored,max:g.rawEditor.max,brightSamples:g.rawEditor.brightSamples?.slice(0,4),coloredSamples:g.rawEditor.coloredSamples?.slice(0,4)},nativeFieldHit:g.nativeFieldHit,labels:g.fullNativeLabels?.map(m=>({key:m?.key,label:m?.label,visible:m?.visible}))}]))}))));
+  console.log(JSON.stringify(report.rows.map(row=>({preset:row.preset,host:row.host,status:row.status,error:row.error,pinnedSameFrequencyPredicate:row.pinnedSameFrequencyPredicate,titleVisible:row.title?.fullTextVisible,canvasBox:row.canvasBox,errors:row.errors,laneScan:row.laneScan,groups:Object.fromEntries(Object.entries(row.groups).map(([id,g])=>[id,{box:g.box,fieldBox:g.fieldBox,popupBox:g.popupBox,rawClosed:g.rawClosed&&{bright:g.rawClosed.bright,colored:g.rawClosed.colored,max:g.rawClosed.max,brightSamples:g.rawClosed.brightSamples?.slice(0,4),coloredSamples:g.rawClosed.coloredSamples?.slice(0,4)},rawEditor:g.rawEditor&&{bright:g.rawEditor.bright,colored:g.rawEditor.colored,max:g.rawEditor.max,brightSamples:g.rawEditor.brightSamples?.slice(0,4),coloredSamples:g.rawEditor.coloredSamples?.slice(0,4)},nativeFieldHit:g.nativeFieldHit,labels:g.fullNativeLabels?.map(m=>({key:m?.key,label:m?.label,visible:m?.visible}))}]))}))));
   if (report.status !== 'PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR') process.exitCode = 1;
 }
 main().catch(error => {console.error(error);process.exitCode = 1;});
