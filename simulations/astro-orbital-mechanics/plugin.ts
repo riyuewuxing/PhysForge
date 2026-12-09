@@ -92,6 +92,36 @@ export function binaryRocheViewportFits(viewport: Viewport, radius: number, safe
 }
 /** A view-only fit centered in the safe rectangle; never enlarge the original
  * authored binary view and never remove a contour to make it fit. */
+/** Reserve a genuinely blank compact owner/editor lane around the already-rendered
+ * static normalized Roche sketch. This is presentation metadata only: the
+ * physical owner position remains attached to the primary body, and no state
+ * or orbit is advanced. If the figure leaves no complete editor lane, keep
+ * the existing reachable on-body control rather than hiding it. */
+type BinaryCompactOwnerLane = { readonly x:number; readonly y:number; readonly top:number; readonly bottom:number };
+function binaryCompactOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):BinaryCompactOwnerLane|undefined {
+  if(params.mode!=='binary-lagrange'||!viewport||viewport.width>430||viewport.height<560)return undefined;
+  const initial=createInitialState(params);
+  const radius=binaryRocheFrameRadius(initial,params,new Set(['rocheIsolines']))+.35;
+  if(!(Number.isFinite(radius)&&radius>0))return undefined;
+  const mapper=createWorldMapper(viewport),a=mapper.toScreen(-radius,radius),b=mapper.toScreen(radius,-radius);
+  const scienceTop=Math.min(a.y,b.y),scienceBottom=Math.max(a.y,b.y);
+  if(![scienceTop,scienceBottom].every(Number.isFinite))return undefined;
+  const fontPx=Math.round(14*classroomMarkScale(viewport.width,viewport.height));
+  const legendY=Math.max(94,(viewport.presentationReadoutArea?.top??0)+fontPx);
+  const legendBottom=legendY+fontPx+6+12;
+  const laneHeight=185,margin=20,safeEdge=16;
+  const upperTop=legendBottom+16,upperBottom=scienceTop-margin;
+  const lowerTop=scienceBottom+margin,lowerBottom=viewport.height-safeEdge;
+  const upperRoom=upperBottom-upperTop,lowerRoom=lowerBottom-lowerTop;
+  if(upperRoom<laneHeight&&lowerRoom<laneHeight)return undefined;
+  const top=upperRoom>=lowerRoom&&upperRoom>=laneHeight
+    ? upperBottom-laneHeight
+    : lowerBottom-laneHeight;
+  const bottom=top+laneHeight;
+  if(top<safeEdge||bottom>viewport.height-safeEdge)return undefined;
+  return {x:viewport.width/2,y:top+laneHeight/2,top,bottom};
+}
+
 export function fitBinaryRocheViewport(viewport: Viewport, radius: number, safe: BinaryRocheSafeRect): Viewport | null {
   const w = safe.right - safe.left - 2 * ROCHE_MARGIN_PX, h = safe.bottom - safe.top - 2 * ROCHE_MARGIN_PX;
   if (!(radius > 0) || !Number.isFinite(radius) || w < 72 || h < 72) return null;
@@ -316,14 +346,19 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
   ],
   // Scalar groups are mode-specific initial-condition inputs at the real
   // visible primary body; geometric velocity/target-orbit controls stay handles.
-  getDirectScalarGroups:(params)=>params.mode==='binary-lagrange'?[{
-    id:'binary-system-inputs',label:'双星初始参数',keys:['massRatioQ','scaleRegime','r1Ratio'],
-    position:{x:-binaryMassRatio(params.massRatioQ),y:0},requiredLayer:'orbit'
-  }]:[{
-    id:params.mode==='hohmann-transfer'?'hohmann-orbit-scale':'kepler-orbit-scale',
-    label:'轨道尺度 / 中心天体',keys:['scaleRegime','r1Ratio'],
-    position:{x:0,y:0},requiredLayer:'orbit'
-  }],
+  getDirectScalarGroups:(params,viewport)=>{
+    if(params.mode==='binary-lagrange'){
+      const group={id:'binary-system-inputs',label:'双星初始参数',keys:['massRatioQ','scaleRegime','r1Ratio'],
+        position:{x:-binaryMassRatio(params.massRatioQ),y:0},requiredLayer:'orbit' as const};
+      const ownerLane=binaryCompactOwnerLane(params,viewport);
+      return ownerLane?[{...group,ownerLane}]:[group];
+    }
+    return [{
+      id:params.mode==='hohmann-transfer'?'hohmann-orbit-scale':'kepler-orbit-scale',
+      label:'轨道尺度 / 中心天体',keys:['scaleRegime','r1Ratio'],
+      position:{x:0,y:0},requiredLayer:'orbit'
+    }];
+  },
   getControlHandles: (state, params) => {
     if (!Number.isFinite(state.tNorm) || state.tNorm !== 0) return [];
     const finitePoint=(p:{x:number;y:number})=>Number.isFinite(p.x)&&Number.isFinite(p.y);
