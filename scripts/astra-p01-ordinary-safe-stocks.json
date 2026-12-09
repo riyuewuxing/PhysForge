@@ -1,0 +1,181 @@
+[
+  [
+    {
+      "model": "builder-circuit-mna",
+      "presets": [
+        "divider-lamp-measurement",
+        "rc-charging-curve",
+        "rc-discharging-curve",
+        "closed-circuit-max-power",
+        "bridge-capacitor-polarity",
+        "nonlinear-diode-iv",
+        "closed-power-short-circuit",
+        "series-parallel-branches",
+        "nonlinear-lamp-iv"
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "presets": [
+        "dipole-opposite-charges",
+        "equal-same-sign-charges",
+        "uniform-three-point-trisection",
+        "deflection-capacitor-tube",
+        "uniform-reordered-potential",
+        "uniform-equal-potential",
+        "deflection-plate-contact",
+        "deflection-negative-charge",
+        "deflection-neutral"
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "presets": [
+        "open-switch-distance-invariant",
+        "closed-switch-const-u",
+        "millikan-oil-drop-balance",
+        "top-plate-grounded-potential",
+        "millikan-free-fall",
+        "millikan-rise-contact",
+        "capacitor-reversed-polarity",
+        "capacitor-reference-double-gap"
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "presets": [
+        "primary-resistor-parallel-users",
+        "high-voltage-10x-vs-20x",
+        "multi-tap-dual-secondary",
+        "grid-10x-reference",
+        "grid-infeasible-request",
+        "grid-zero-power",
+        "multi-tap-open-load"
+      ]
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "presets": [
+        "fdtd-double-slit-interference",
+        "fdtd-single-slit-diffraction",
+        "fdtd-obstacle-shadow-bend",
+        "fdtd-refraction-snell",
+        "fdtd-double-slit-fast",
+        "fdtd-overlap-invalid"
+      ]
+    }
+  ],
+  [
+    {
+      "model": "optics-wave-interference",
+      "presets": [
+        "air-wedge-flat-fringes",
+        "air-wedge-concave-defect",
+        "newtons-rings-standard",
+        "grating-missing-order-3",
+        "wedge-zero-angle",
+        "wedge-convex-defect",
+        "newton-bright-center",
+        "grating-rational-missing",
+        "grating-single-slit",
+        "grating-overlap-invalid",
+        "newton-dense-outer-rings"
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "presets": [
+        "lc-free-energy-exchange",
+        "rlc-series-resonance-peak",
+        "rlc-damped-decay",
+        "rlc-critical-decay",
+        "rlc-overdamped-decay",
+        "rlc-detuned-driven",
+        "lc-lossless-resonance",
+        "lc-lossless-detuned",
+        "lc-zero-excitation"
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "presets": [
+        "dual-opposite-field-2x-emf",
+        "triangle-loop-linear-emf",
+        "rotating-rod-cutting",
+        "faraday-copper-disk",
+        "wireframe-offgrid-flux",
+        "disk-driven-power",
+        "disk-reverse-drive",
+        "circle-gradient-flux"
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "presets": [
+        "tir-water-air",
+        "parallel-glass-slab",
+        "prism-dispersion",
+        "optical-fiber",
+        "double-slit-interference",
+        "thin-lens-real-image"
+      ]
+    }
+  ],
+  [
+    {
+      "model": "wave-vibration-coupling",
+      "presets": [
+        "transverse-slope-rule",
+        "causal-wavefront-startup",
+        "interference-in-phase",
+        "interference-anti-phase-misconception",
+        "doppler-moving-source",
+        "standing-wave-nodes",
+        "supersonic-mach-cone",
+        "causal-wavefront-left",
+        "standing-wave-node",
+        "interference-causal-two-arrivals",
+        "doppler-sonic-boundary",
+        "doppler-offaxis",
+        "doppler-two-branches"
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "presets": [
+        "helmholtz-uniform-core-3d",
+        "single-loop-biot-savart",
+        "finite-solenoid-3d",
+        "uniform-3d-helical-pitch",
+        "uniform-negative-charge",
+        "uniform-negative-field",
+        "uniform-zero-field",
+        "uniform-parallel-only",
+        "finite-wire-reverse"
+      ]
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "presets": [
+        "betatron-vortex-acceleration",
+        "eddy-solid-vs-slotted-pendulum",
+        "outer-region-1overr-decay",
+        "vortex-negative-charge",
+        "vortex-neutral-crossing",
+        "vortex-zero-ramp",
+        "eddy-zero-damping"
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "presets": [
+        "sine-ac-neutral-plane",
+        "half-wave-rectifier-rms",
+        "duty-square-wave-rms",
+        "dc-ac-superposition",
+        "full-wave-rectifier-rms",
+        "sawtooth-wave-rms"
+      ]
+    }
+  ]
+]
