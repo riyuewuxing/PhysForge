@@ -6,9 +6,13 @@ const sha=b=>createHash('sha256').update(b).digest('hex');
 const report={source:process.env.GITHUB_SHA,preset,viewport:'390x640 plus 1024x768 negative control',status:'HOLD',rows:[]};
 fs.mkdirSync(out,{recursive:true});let browser,server;
 function instrument(){
- const p=CanvasRenderingContext2D.prototype,fill=p.fillText,clear=p.clearRect,rect=p.fillRect,rows=new WeakMap();
- p.clearRect=function(x,y,w,h){if(this.canvas&&w>=this.canvas.width*.9&&h>=this.canvas.height*.9)rows.set(this.canvas,[]);return clear.apply(this,arguments)};
- p.fillRect=function(x,y,w,h){const t=this.getTransform();if(this.canvas&&x===0&&y===0&&Math.abs(w*t.a)>=this.canvas.width*.9&&Math.abs(h*t.d)>=this.canvas.height*.9)rows.set(this.canvas,[]);return rect.apply(this,arguments)};
+ const p=CanvasRenderingContext2D.prototype,fill=p.fillText,clear=p.clearRect,rect=p.fillRect,arc=p.arc,paint=p.fill,rows=new WeakMap(),arcs=new WeakMap(),pending=new WeakMap();
+ p.clearRect=function(x,y,w,h){if(this.canvas&&w>=this.canvas.width*.9&&h>=this.canvas.height*.9){rows.set(this.canvas,[]);arcs.set(this.canvas,[])}return clear.apply(this,arguments)};
+ p.fillRect=function(x,y,w,h){const t=this.getTransform();if(this.canvas&&x===0&&y===0&&Math.abs(w*t.a)>=this.canvas.width*.9&&Math.abs(h*t.d)>=this.canvas.height*.9){rows.set(this.canvas,[]);arcs.set(this.canvas,[])}return rect.apply(this,arguments)};
+ p.arc=function(x,y,r,...rest){if(['simulation-canvas','sf-canvas'].includes(this.canvas?.dataset?.testid)){let t=this.getTransform();pending.set(this,{x:t.a*x+t.c*y+t.e,y:t.b*x+t.d*y+t.f,r})}return arc.call(this,x,y,r,...rest)};
+ p.fill=function(...args){if(['simulation-canvas','sf-canvas'].includes(this.canvas?.dataset?.testid)&&pending.has(this)){
+  let a=arcs.get(this.canvas);if(!a)arcs.set(this.canvas,a=[]);a.push({...pending.get(this),color:String(this.fillStyle)});pending.delete(this);
+ }return paint.apply(this,args)};
  p.fillText=function(text,x,y){if(['simulation-canvas','sf-canvas'].includes(this.canvas?.dataset?.testid)){
    let a=rows.get(this.canvas);if(!a)rows.set(this.canvas,a=[]);let m=this.measureText(String(text)),t=this.getTransform();
    let b={left:x-m.actualBoundingBoxLeft,right:x+m.actualBoundingBoxRight,top:y-m.actualBoundingBoxAscent,bottom:y+m.actualBoundingBoxDescent};
@@ -18,7 +22,8 @@ function instrument(){
  window.__x01Read=()=>{let c=document.querySelector('[data-testid="simulation-canvas"],[data-testid="sf-canvas"]');if(!c)return null;
   let q=c.getBoundingClientRect(),sx=q.width/c.width,sy=q.height/c.height;
   const compact=JSON.parse(c.dataset.x01CompactLabels||'[]').map(x=>({...x,left:q.left+x.left*sx,right:q.left+x.right*sx,top:q.top+x.top*sy,bottom:q.top+x.bottom*sy}));
-  return {canvas:q.toJSON(),compact,frame:JSON.parse(c.dataset.mechanicsErrorRendered||'null'),labels:(rows.get(c)||[]).map(x=>({...x,box:{left:q.left+x.box.left*sx,right:q.left+x.box.right*sx,top:q.top+x.box.top*sy,bottom:q.top+x.box.bottom*sy}})),
+  const circles=(arcs.get(c)||[]).map(x=>({...x,x:q.left+x.x*sx,y:q.top+x.y*sy}));
+  return {canvas:q.toJSON(),compact,circles,frame:JSON.parse(c.dataset.mechanicsErrorRendered||'null'),labels:(rows.get(c)||[]).map(x=>({...x,box:{left:q.left+x.box.left*sx,right:q.left+x.box.right*sx,top:q.top+x.box.top*sy,bottom:q.top+x.box.bottom*sy}})),
    title:(()=>{let e=document.querySelector('[data-testid="fullscreen-title"]');return e?.getClientRects().length?e.getBoundingClientRect().toJSON():null})()};
  };
 }
@@ -42,11 +47,12 @@ try{
    row.tickLabels=row.initial.compact.filter(x=>x.id.startsWith('graph-tick-'));
    if(host==='file'&&width===390){
     assert.equal(row.tickLabels.length,4,'tiny file must show both true axis endpoints');
+    row.measuredCircles=row.initial.circles.filter(x=>x.color==='#fbbf24'&&x.r===2);assert.equal(row.measuredCircles.length,6,'six actual measured dots must be drawn');
     for(let i=0;i<row.tickLabels.length;i++)for(let j=i+1;j<row.tickLabels.length;j++){
-      let a=row.tickLabels[i],b=row.tickLabels[j];assert.ok(gap(a,b)>=2,'tiny numeric labels need >=2px gap: '+JSON.stringify([a,b]));
+      let a=row.tickLabels[i],b=row.tickLabels[j];assert.ok(gap(a,b)>=4,'tiny numeric labels need >=4px gap: '+JSON.stringify([a,b]));
     }
     for(const a of row.tickLabels)assert.ok(a.left>=row.initial.canvas.left&&a.right<=row.initial.canvas.right&&a.top>=row.initial.canvas.top&&a.bottom<=row.initial.canvas.bottom,'numeric label clipped');
-    for(const a of row.tickLabels)for(const b of row.initial.compact.filter(x=>x.id==='axis-x'||x.id==='axis-y'))assert.ok(gap(a,b)>=2,'axis unit and number collide');
+    for(const a of row.tickLabels)for(const b of row.initial.compact.filter(x=>x.id==='axis-x'||x.id==='axis-y'))assert.ok(gap(a,b)>=4,'axis unit and number collide');
    }
    if(host==='web'&&width===390)assert.ok(row.tickLabels.length>4,'wide enough Web plot must retain all existing labels');
    row.semantic={tapeReadings:f.rawDots.length,forceMeasurements:f.curve.length,plottedMeasurements:f.measured.length,theoryF:f.analyticF,olsExtrapolatedF:f.fitF};
