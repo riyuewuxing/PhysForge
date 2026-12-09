@@ -133,7 +133,7 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         const map=createWorldMapper(vp),baseline=map.toY(-2.89);
         const anchorX=vp.width-131,anchorY=baseline+19;
         if(Number.isFinite(map.ppm)&&map.ppm>0&&anchorX>=5&&anchorY>=5&&
-           anchorY+15<=vp.height-5){
+           anchorY+15<=vp.height-1){
           position={x:(anchorX-map.toX(0))/map.ppm,y:(map.toY(0)-anchorY)/map.ppm};
         }
       }
