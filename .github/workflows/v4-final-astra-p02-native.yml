@@ -1,15 +1,15 @@
-name: P02 four allowlisted passive classroom initial states (public sparse)
+name: P02 remaining original T02 compact gates (public sparse)
 on:
   push:
     branches: ['cloud/v4-final-astra-p02-20261209']
     paths:
       - '.github/workflows/v4-final-astra-p02-native.yml'
-      - 'docs/final-parallel/final-astra-p02/static-four.mjs'
+      - 'docs/final-parallel/final-astra-p02/t02-residual-joint.mjs'
 permissions:
   contents: read
   actions: read
 jobs:
-  passive-four:
+  thermal-compact:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -36,11 +36,11 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          p=docs/final-parallel/final-astra-p02/static-four.mjs
-          cp "$p" "$RUNNER_TEMP/p02-passive.mjs"
+          p=docs/final-parallel/final-astra-p02/t02-residual-joint.mjs
+          cp "$p" "$RUNNER_TEMP/p02-compact-six.mjs"
           git -c advice.detachedHead=false switch --detach "$PF_JOINT"
           mkdir -p "$(dirname "$p")"
-          cp "$RUNNER_TEMP/p02-passive.mjs" "$p"
+          cp "$RUNNER_TEMP/p02-compact-six.mjs" "$p"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
           test "$(git rev-parse HEAD)" = "$PF_JOINT"
@@ -52,12 +52,12 @@ jobs:
           # actions/checkout non-cone may retain an empty leading line; Git reads
           # effective patterns, not cosmetic file whitespace. Explicitly reapply the
           # exact same exclusion before any dependency install or product command.
-          mkdir -p artifacts/p02-static-joint
+          mkdir -p artifacts/p02-t02-residual
           printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
           test ! -e simulations/stse-em-launch-regen-brake
-          git sparse-checkout list > artifacts/p02-static-joint/sparse-list.txt
-          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-static-joint/sparse-list.txt
+          git sparse-checkout list > artifacts/p02-t02-residual/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-t02-residual/sparse-list.txt
           test "$(git config --bool --get core.sparseCheckout)" = true
           test "$(git config --bool --get core.sparseCheckoutCone)" = false
           node --input-type=module <<'JS'
@@ -79,9 +79,9 @@ jobs:
           JS
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
-          mkdir -p artifacts/p02-static-joint
-          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-static-joint/fixture-only.diff
-          git rev-parse HEAD > artifacts/p02-static-joint/product.txt
+          mkdir -p artifacts/p02-t02-residual
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-t02-residual/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-t02-residual/product.txt
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -103,24 +103,24 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Build the guarded public web and the four individually fixed classroom initial states
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-current-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48327195429
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify every P03 artifact asset against the independent full manifest
         run: |
           set -euo pipefail
-          pnpm --filter @physforge/web build
-          while IFS=' ' read -r model stock; do
-            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-static-joint/$stock.html"
-          done <<'ROWS'
-          astro-orbital-mechanics binary-lagrange-roche
-          stse-gravity-assist-rendezvous rendezvous-prograde-paradox
-          comp-relativity-quantum-tunneling minkowski-lorentz-twins
-          modern-nuclear-recoil-decay half-life-mc-ensemble
-          ROWS
-          (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-static-joint/dist.SHA256SUMS
-      - name: Check initial classroom invariants on real localhost and genuinely disconnected file origins
+          test "$PF_PRODUCT_SHA" = 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
+          (cd apps/web/dist; find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-t02-residual/dist.SHA256SUMS
+          echo '39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab  artifacts/p02-t02-residual/dist.SHA256SUMS' | sha256sum -c
+      - name: Run the six residual joint scenarios covered by neither the existing R11 nor the new ideal Carnot witness
         run: |
-          node --check docs/final-parallel/final-astra-p02/static-four.mjs
-          node docs/final-parallel/final-astra-p02/static-four.mjs
-      - name: Preserve original digests and paired page/canvas contact views
+          node --check docs/final-parallel/final-astra-p02/t02-residual-joint.mjs
+          node docs/final-parallel/final-astra-p02/t02-residual-joint.mjs
+      - name: Verify screenshot digests and preserve visual contact views
         if: always()
         run: |
           set -euo pipefail
@@ -130,21 +130,21 @@ jobs:
           from PIL import Image,ImageDraw
           from hashlib import sha256
           import json,base64
-          d=Path('artifacts/p02-static-joint');data=json.loads((d/'report.json').read_text())
-          for id in ('M10','S04','C03','N03'):
-            inputs=[(r['host'],i) for r in data['rows'] if r['id']==id for i in r['images']]
-            if not inputs: continue
-            cv=Image.new('RGB',(1152,(len(inputs)+1)//2*384),'white');dr=ImageDraw.Draw(cv)
-            for n,(host,i) in enumerate(inputs):
-              p=d/i['file'];assert sha256(p.read_bytes()).hexdigest()==i['sha256'];im=Image.open(p).convert('RGB');im.thumbnail((570,355))
-              x=n%2*576;y=n//2*384;cv.paste(im,(x,y));dr.text((x+4,y+357),p.stem,fill='black')
-            p=d/('contact-'+id+'.jpg');cv.save(p,quality=68);s=base64.b64encode(p.read_bytes()).decode('ascii')
-            for j in range(0,len(s),3600): print('P02_STATICIMAGE '+id+' '+str(j)+' '+s[j:j+3600])
+          d=Path('artifacts/p02-t02-residual');data=json.loads((d/'report.json').read_text())
+          for row in data['rows']:
+            imgs=row['images']
+            if not imgs: continue
+            cv=Image.new('RGB',(1080,440*((len(imgs)+1)//2)),'white');dr=ImageDraw.Draw(cv)
+            for n,it in enumerate(imgs):
+              p=d/it['file'];assert sha256(p.read_bytes()).hexdigest()==it['sha256'];im=Image.open(p).convert('RGB');im.thumbnail((538,405));x=n%2*540;y=n//2*440
+              cv.paste(im,(x,y));dr.text((x+4,y+405),p.stem,fill='black')
+            stock=row['stock'];p=d/('contact-'+stock+'.jpg');cv.save(p,quality=70);s=base64.b64encode(p.read_bytes()).decode('ascii')
+            for j in range(0,len(s),3600): print('P02_THERMALIMAGE '+stock+' '+str(j)+' '+s[j:j+3600])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-static-joint-four
-          path: artifacts/p02-static-joint/
+          name: p02-t02-residual-six
+          path: artifacts/p02-t02-residual/
           if-no-files-found: error
           retention-days: 30
