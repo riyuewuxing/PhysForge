@@ -62,12 +62,12 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     const map=(x:number,y:number)=>pt(l+x/xm*(r-l),b+y/ym*(t-b));
     add({kind:'arrow',x1:l,y1:b,x2:r+.11,y2:b});
     add({kind:'arrow',x1:l,y1:b,x2:l,y2:t+.10});
-    text(r+.08,b-(emfCompact?.38:.17),xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
+    text(r+.08,b-(emfCompact?.45:.17),xLabel,'ink','end');text(l+(emfCompact?.15:0),t+(compact?.08:.16),yLabel,'ink','start');
     for(let i=0;i<=Math.round(xm/dx);i++){
-      const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);if(!emfCompact||i===0||i===Math.round(xm/dx))text(p.x,b-.085,fmt(i*dx),'muted');
+      const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);if(!emfCompact||i===0||i===Math.round(xm/dx))text(p.x,b-(emfCompact?.20:.085),fmt(i*dx),'muted');
     }
     for(let i=0;i<=Math.round(ym/dy);i++){
-      const p=map(0,i*dy);line(l-.02,p.y,l+.02,p.y);if(!emfCompact||i===Math.round(ym/dy))text(l-.06,p.y,fmt(i*dy),'muted','end');
+      const p=map(0,i*dy);line(l-.02,p.y,l+.02,p.y);if(!emfCompact||i===Math.round(ym/dy))text(l-(emfCompact?.16:.06),p.y,fmt(i*dy),'muted','end');
     }
     return {map,xm,ym};
   }
@@ -89,9 +89,9 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     add({kind:'polyline',points:[a.map(0,q.emfVolts),a.map(refEnd,Math.max(0,q.emfVolts-q.rInternalOhm*refEnd))],dashed:true},'reference');
     add({kind:'polyline',points:[a.map(0,e.eFittedV),a.map(end,Math.max(0,e.eFittedV-e.rFittedOhm*end))]},'fit');
     for(const p of e.uiCurve){const d=a.map(p.currentA,p.voltageV);dot(d.x,d.y,'measured',.027);}
-    line(-1.65,(compact?-2.03:-1.75),-1.42,(compact?-2.03:-1.75),'reference',true);text(-1.35,(compact?-2.03:-1.75),'理想参照','reference','start');
-    line(-.48,(compact?-2.03:-1.75),-.25,(compact?-2.03:-1.75),'fit');text(-.18,(compact?-2.03:-1.75),'实测拟合','fit','start');
-    dot(.83,(compact?-2.03:-1.75),'measured');text(.9,(compact?-2.03:-1.75),'MNA 测点','measured','start');
+    line(-1.65,(compact?-2.10:-1.75),-1.42,(compact?-2.10:-1.75),'reference',true);text(-1.35,(compact?-2.10:-1.75),'理想参照','reference','start');
+    line(compact?-.22:-.48,(compact?-2.10:-1.75),compact?.01:-.25,(compact?-2.10:-1.75),'fit');text(compact?.08:-.18,(compact?-2.10:-1.75),'实测拟合','fit','start');
+    dot(compact?1.25:.83,(compact?-2.10:-1.75),'measured');text(compact?1.32:.9,(compact?-2.10:-1.75),'MNA 测点','measured','start');
   }else if(q.mode==='bulb-iv-curve'){
     const f=s.bulbOperatingPoint.tap;
     supply(q.emfVolts);
