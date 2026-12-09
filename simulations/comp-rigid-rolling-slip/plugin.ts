@@ -100,11 +100,11 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
     // The upper row is capped to the same physical diagram's safe extent.
     let position=p.scenario==='incline-race'?{x:b.center.x,y:Math.min(2.28,b.center.y+b.radius+.52)}
       :{x:b.center.x+b.radius+.20,y:b.center.y};
-    // Compact static owner moves into the upper-right canvas corner; the
+    // Compact static owner moves into the upper-left canvas corner; the
     // circuit/energy diagram retains its authored world-space geometry.
     if(p.scenario!=='incline-race'&&v&&v.width<=500){
       const ppm=.24*Math.min(v.width,v.height)*v.scale;
-      if(Number.isFinite(ppm)&&ppm>0)position={x:(v.width-90-.45*v.width-v.offsetX)/ppm,y:(.5*v.height+v.offsetY-18)/ppm};
+      if(Number.isFinite(ppm)&&ppm>0)position={x:(10-.45*v.width-v.offsetX)/ppm,y:(.5*v.height+v.offsetY-18)/ppm};
     }
     return p.scenario==='incline-race'
       ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main'}]
