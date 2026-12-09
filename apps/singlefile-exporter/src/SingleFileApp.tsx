@@ -332,6 +332,7 @@ export const SingleFileApp: React.FC = () => {
   const [theme, setTheme] = useState<'chalkboard' | 'projector'>('chalkboard');
   const [bigScreen, setBigScreen] = useState(false);
   const [compactLayout,setCompactLayout]=useState(()=>window.matchMedia('(max-width: 600px)').matches);
+  const thermalPanelStack=thermalCycleSlice&&compactLayout;
   const [parameterPanelOpen,setParameterPanelOpen]=useState(()=>!window.matchMedia('(max-width: 600px)').matches);
   useEffect(()=>{const q=window.matchMedia('(max-width: 600px)');const sync=()=>setCompactLayout(q.matches);sync();q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync);},[]);
   // A fixed 320px side inspector wastes nearly half of an iPad-width
@@ -1266,11 +1267,11 @@ export const SingleFileApp: React.FC = () => {
         </div>
       </header>
 
-      <main data-layout={tabletPortrait?'tablet-portrait':compactLayout?'compact':'side'} className={`relative flex-1 flex min-h-0 overflow-hidden ${tabletPortrait?'flex-col':''}`}>
-        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice?'overflow-y-auto':''}`}>
+      <main data-layout={tabletPortrait?'tablet-portrait':compactLayout?'compact':'side'} className={`relative flex-1 flex min-h-0 overflow-hidden ${tabletPortrait||thermalPanelStack?'flex-col':''}`}>
+        <section className={`flex-1 flex flex-col min-w-0 p-2.5 gap-2 ${tabletPortrait||thermalPanelStack||capacitorSlice||electroSlice?'min-h-0':''} ${capacitorSlice||electroSlice?'overflow-y-auto':''}`}>
           <div
             ref={stageBoxRef}
-            className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
+            className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):thermalPanelStack&&parameterPanelOpen?'min-h-[140px]':'min-h-[220px]'}`}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
             <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&classroomCanvasModeAllowed(params)&&(!(inductionScope||mechanicsSlice)||directPhaseAllowed(params))?'touch-none':''}`}
@@ -1440,7 +1441,7 @@ export const SingleFileApp: React.FC = () => {
 
         <aside
           id="sf-parameter-panel" data-testid="sf-parameter-panel" aria-label="离线实验参数及公式" hidden={!parameterPanelOpen}
-          className={`shrink-0 p-3 overflow-y-auto space-y-3 ${tabletPortrait?'w-full max-h-[30vh] border-t':compactLayout?'border-l absolute inset-y-0 right-0 z-20 w-[min(320px,100%)] shadow-xl':'border-l w-80'}`}
+          className={`shrink-0 p-3 overflow-y-auto space-y-3 ${tabletPortrait||thermalPanelStack?'w-full max-h-[30vh] border-t':compactLayout?'border-l absolute inset-y-0 right-0 z-20 w-[min(320px,100%)] shadow-xl':'border-l w-80'}`}
           style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-surface)' }}
         >
           {((inductionScope&&directPhaseAllowed(params))||mechanicsSlice||odeSlice||constrainedSlice||advancedSlice||circuitSlice||opticalSlice||electricalErrorSlice||mechanicsErrorSlice||mirrorScope||chaseSlice||equilibriumSlice||projectileSlice||contactSlice||verticalSlice||turntableSlice||springSlice||collisionSlice||shmSlice||electroSlice||capacitorSlice||acSlice||wireSlice||eddySlice||generatorSlice||lcSlice||magneticSlice||waveSlice||rippleSlice||transformerSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice)&&<section className="space-y-1 text-xs" data-testid={advancedSlice?'sf-c02-layers':constrainedSlice?'sf-m03-layers':odeSlice?'sf-b5-layers':mechanicsSlice?'sf-b4-layers':circuitSlice?'sf-b2-layers':opticalSlice?'sf-b3-layers':electricalErrorSlice?'sf-x02-layers':mirrorScope?'sf-s01-layers':chaseSlice?'sf-chase-layers':inductionScope?'sf-e04-layers':nuclearSlice?'sf-f05-layers':atomicSlice?'sf-f04-layers':quantumSlice?'sf-f03-layers':thermalCycleSlice?'sf-f02-layers':thermoSlice?'sf-f01-layers':waveOpticsSlice?'sf-o01-layers':rippleSlice?'sf-ripple-layers':waveSlice?'sf-wave-layers':magneticSlice?'sf-magnetic-layers':lcSlice?'sf-lc-layers':transformerSlice?'sf-transformer-layers':generatorSlice?'sf-generator-layers':eddySlice?'sf-eddy-layers':wireSlice?'sf-wire-layers':acSlice?'sf-ac-layers':capacitorSlice?'sf-capacitor-layers':electroSlice?'sf-electro-layers':shmSlice?'sf-shm-layers':collisionSlice?'sf-collision-layers':springSlice?'sf-spring-layers':turntableSlice?'sf-turntable-layers':verticalSlice?'sf-vertical-layers':contactSlice?'sf-contact-layers':equilibriumSlice?'sf-equilibrium-layers':'sf-projectile-layers'}><div className="font-semibold">图解视图（不复位）</div>{targetPlugin.layers.map(layer=><label key={layer.id} className="flex gap-2 items-center"><input type="checkbox" data-testid={'sf-layer-'+layer.id} checked={activeLayers.includes(layer.id)} onChange={()=>setActiveLayers(ls=>ls.includes(layer.id)?ls.filter(id=>id!==layer.id):[...ls,layer.id])}/>{layer.label}</label>)}</section>}

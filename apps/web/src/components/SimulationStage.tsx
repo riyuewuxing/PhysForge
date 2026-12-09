@@ -4,7 +4,7 @@ import type {Magnetic3dParams,Magnetic3dState} from '../../../../simulations/em-
 type E10StagePlugin=typeof import('../../../../simulations/em-3d-magnetic-fields/plugin.js').em3dMagneticFieldsPlugin;
 import { m07TensionEnergyScopeStyle } from '../../../../simulations/mech-conical-turntable/scopeStyle.js';
 import React, { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import uPlot from 'uplot';
 import { ChevronDown, Crosshair, MoveDiagonal2, RotateCcw, Ruler } from 'lucide-react';
 import type { AnySimulationPlugin } from '@physforge/simulations/registry';
@@ -1183,7 +1183,10 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const box=canvas.getBoundingClientRect();
         const panel=cur.rightSidebarOpen?document.querySelector('[data-testid="right-control-panel"]')?.getBoundingClientRect():undefined;
         const dock=!cur.oscilloscopeCollapsed?document.querySelector('[data-testid="floating-scope-dock"]')?.getBoundingClientRect():undefined;
-        const panelLeft=cur.rightSidebarOpen?Math.min(v.width-284,panel&&panel.width>0?panel.left-box.left:v.width-284):v.width;
+        // The compact T02 inspector has a real layout track rather than overlaying the canvas.
+        const thermalPanelOutside=p.meta.id==='thermo-cycles-kinetic-md'&&panel&&
+          (panel.left>=box.right-1||panel.top>=box.bottom-1);
+        const panelLeft=thermalPanelOutside?v.width:cur.rightSidebarOpen?Math.min(v.width-284,panel&&panel.width>0?panel.left-box.left:v.width-284):v.width;
         let dockTop=cur.oscilloscopeCollapsed?v.height:Math.min(v.height-166,dock&&dock.height>0?dock.top-box.top:v.height);
         // The vertically stacked quantum graph uses the bottom of the stage;
         // reserve the actual visible measurement/zoom dock, not an imagined gutter.
@@ -5150,6 +5153,12 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         {!showThree && !isPlaying && scrubTime === null && !poeMasked && !storyDeck && (plugin as SimulationPluginV2).getDirectScalarGroups && (
           <DirectScalarControls key={plugin.meta.id+':'+String(params.mode??params.sceneMode??'')} source={plugin as SimulationPluginV2}
             params={params} rootRef={directScalarRoot} surfaceRef={directScalarSurface}
+            renderEditor={element=>{
+              const id=atomicStaticStage&&presentationMode&&window.matchMedia('(max-width:500px) and (max-height:720px) and (orientation:portrait)').matches?'pf-bohr-direct-editor-dock':
+                plugin.meta.id==='thermo-cycles-kinetic-md'&&!presentationMode&&rightSidebarOpen&&window.matchMedia('(max-width:1100px)').matches?'pf-thermal-direct-editor-dock':null;
+              const dock=id?document.getElementById(id):null;
+              return dock?createPortal(element,dock):element;
+            }}
             onCommit={(key,value,label)=>{if (!latestRef.current.isPlaying && latestRef.current.scrubTime===null && readDisplayedFrame(plugin.meta.id)?.t===0)
               onUpdateParamsBatch({[key]:value}, label);}} />
         )}

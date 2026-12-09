@@ -151,6 +151,7 @@ const ClassroomApp: React.FC = () => {
   const workbenchInstrumentConflict=()=>!store.fullscreenPresentation&&(
     (plugin.meta.id==='em-induction-double-rod'&&window.matchMedia('(max-height: 440px)').matches)||
     (tabletThermalMd&&window.matchMedia('(min-width: 768px) and (max-width: 1023px)').matches));
+  const toolsHomeRef=useRef<HTMLButtonElement>(null);
   const toggleWorkbenchInspector=()=>{
     const open=!store.rightSidebarOpen;
     if(open&&workbenchInstrumentConflict())store.setOscilloscopeCollapsed(true);
@@ -515,7 +516,7 @@ const ClassroomApp: React.FC = () => {
         </div>
 
         <div data-testid="topbar-actions" className="relative flex shrink-0 items-center gap-2">
-          <button type="button" data-testid="btn-tools-menu" aria-label="工具" aria-expanded={toolsOpen} onClick={() => setToolsOpen((open) => !open)} className="pf-top-pill">
+          <button type="button" ref={toolsHomeRef} data-testid="btn-tools-menu" aria-label="工具" aria-expanded={toolsOpen} onClick={() => setToolsOpen((open) => !open)} className="pf-top-pill">
             <Wrench className="h-4 w-4" /> <span>工具</span> <ChevronDown className="h-3 w-3 text-slate-500" />
           </button>
           <button type="button" data-testid="btn-export-studio" aria-label="导出" onClick={() => setExportStudioOpen(true)} className="pf-top-pill">
@@ -846,7 +847,7 @@ const ClassroomApp: React.FC = () => {
             data-testid="btn-tools-parameter-panel"
             aria-expanded={store.rightSidebarOpen}
             aria-controls="workbench-parameter-panel"
-            onClick={() => {toggleWorkbenchInspector();setToolsOpen(false);}}
+            onClick={() => {toggleWorkbenchInspector();setToolsOpen(false);toolsHomeRef.current?.focus({preventScroll:true});}}
             className="pf-touch-target px-3 py-1.5 rounded-xl border text-sm cursor-pointer"
             style={{ borderColor: 'var(--pf-border)' }}
           >
@@ -930,6 +931,8 @@ const ClassroomApp: React.FC = () => {
             onMorphProgress={(progress) => { morphProgressRef.current = progress; }}
             onWebGLFallback={() => useClassroomStore.getState().setView3d(false)}
           />
+
+          {store.fullscreenPresentation && atomicStatic && <div id="pf-bohr-direct-editor-dock" className="pf-direct-editor-dock" aria-label="能级课堂局部参数" />}
 
           {store.fullscreenPresentation && (
             <>
@@ -1053,7 +1056,7 @@ const ClassroomApp: React.FC = () => {
             onApplyPreset={store.applyPreset}
             onUpdateParam={handleParamUpdate}
             onToggleLayer={store.toggleLayer}
-            onClose={() => store.setRightSidebarOpen(false)}
+            onClose={() => {store.setRightSidebarOpen(false);toolsHomeRef.current?.focus({preventScroll:true});}}
           />
         )}
       </main>

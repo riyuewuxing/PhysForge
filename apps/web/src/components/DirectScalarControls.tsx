@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
+import { useId, useLayoutEffect, useRef, useState, type MutableRefObject, type ReactElement, type ReactNode } from 'react';
 import { worldToScreen, type ControlHandle, type DirectScalarLayoutContext, type ParamRecord, type SimulationPluginV2, type Viewport } from '@physforge/sim-sdk';
 
 export type DirectScalarSurface = {
@@ -62,11 +62,12 @@ type Props = {
   params: ParamRecord;
   rootRef: MutableRefObject<HTMLDivElement | null>;
   surfaceRef: MutableRefObject<DirectScalarSurface | null>;
+  renderEditor?: (element: ReactElement) => ReactNode;
   onCommit: (key: string, value: number | boolean | string, label: string) => void;
   layoutContext?: DirectScalarLayoutContext;
 };
 
-export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCommit, layoutContext }: Props) {
+export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCommit, layoutContext, renderEditor }: Props) {
   const groups = source.getDirectScalarGroups?.(params,undefined,layoutContext) ?? [];
   const [expanded, setExpanded] = useState<string | null>(null);
   const prefix = useId();
@@ -86,7 +87,7 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
           trigger.current=e.currentTarget;
           setExpanded(expanded===group.id?null:group.id);
         }}>{group.label}</button>
-      {expanded===group.id&&<div id={prefix+group.id} style={{position:'absolute',left:'var(--pf-direct-local-editor-left)',top:'var(--pf-direct-local-rise)',bottom:'var(--pf-direct-local-fall)',
+      {expanded===group.id&&(renderEditor??(element=>element))(<div id={prefix+group.id} style={{position:'absolute',left:'var(--pf-direct-local-editor-left)',top:'var(--pf-direct-local-rise)',bottom:'var(--pf-direct-local-fall)',
         width:'var(--pf-direct-local-editor-width)',maxHeight:'var(--pf-direct-local-editor-height, 185px)',overflow:'auto',pointerEvents:'auto',
         border:'1px solid var(--pf-border)',borderRadius:8,padding:8,background:'var(--pf-surface-elevated)',color:'var(--pf-text)',fontSize:12}}
         onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();setExpanded(null);trigger.current?.focus();}e.stopPropagation();}}>
@@ -119,7 +120,7 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
             defaultValue={Number(params[field.key])} style={{width:'100%',minWidth:0,border:'1px solid var(--pf-border)',padding:'2px 4px',background:'var(--pf-canvas-bg)',color:'var(--pf-text)'}}/>}
           <button type="submit" style={{border:'1px solid var(--pf-border)',borderRadius:4,padding:'1px 6px'}}>应用</button>
         </form>)}
-      </div>}
+      </div>)}
     </div>)}
   </div>;
 }
