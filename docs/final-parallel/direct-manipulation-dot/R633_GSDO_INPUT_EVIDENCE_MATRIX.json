@@ -1,0 +1,295 @@
+{
+  "schema": "physforge.direct-input-evidence-matrix.v1",
+  "base": {
+    "repo": "riyuewuxing/PhysForge",
+    "branch": "cloud/v4-direct-manipulation-dot",
+    "commit": "d3a4b28d8db0a52372003cf8d2d9547dc6337df3"
+  },
+  "scope": "Receipt consolidation only; no reruns, new test inputs, formal A–G signoff, or whole-model completion claim.",
+  "legend": {
+    "G": "direct geometry/owner hit; selection-only is not an edit",
+    "S": "numeric input; inspector-vs-object-local noted",
+    "D": "discrete selection",
+    "O": "read-only feedback"
+  },
+  "columns": [
+    "id",
+    "class",
+    "model",
+    "case",
+    "initial",
+    "layer",
+    "host",
+    "verified_control_or_readout",
+    "receipt_ref"
+  ],
+  "rows": [
+    [
+      "M04-G",
+      "G",
+      "mech-projectile-coupling",
+      "semicircle-trough-hit",
+      "t=0",
+      "surface",
+      "Web mouse; file native touch",
+      "troughRadius 2.5→2 m geometry handle",
+      "R42"
+    ],
+    [
+      "M04-S",
+      "S",
+      "mech-projectile-coupling",
+      "flat-throw-onto-37deg",
+      "t=0; incline=37°",
+      "surface",
+      "Web/file",
+      "object-local mass 1→1.5 kg; m04-incline-particle-inputs",
+      "R543"
+    ],
+    [
+      "M04-O1",
+      "O",
+      "mech-projectile-coupling",
+      "semicircle-trough-hit",
+      "t=0",
+      "surface",
+      "Web/file",
+      "rims x=0/4 m, low y=-2 m; initial particle state unchanged",
+      "R42"
+    ],
+    [
+      "M04-O2",
+      "O",
+      "mech-projectile-coupling",
+      "flat-throw-onto-37deg",
+      "t=0",
+      "surface",
+      "Web/file",
+      "kinetic energy 18→27 J; initial geometry, velocity, time unchanged",
+      "R543"
+    ],
+    [
+      "E08-S1",
+      "S",
+      "em-transformer-grid",
+      "multi-tap-dual-secondary",
+      "t=0; source=220 V; n1/n2/n3=4/2/1; R2/R3=55/27.5 Ω",
+      "topology",
+      "Web/file; 1440×900",
+      "object-local sourceU0 220→100 V; n2Ratio 2→3; invalid 11 rejected",
+      "R447"
+    ],
+    [
+      "E08-O1",
+      "O",
+      "em-transformer-grid",
+      "multi-tap-dual-secondary",
+      "t=0; final source=100 V",
+      "topology",
+      "Web/file",
+      "U2/U1=.75; U3/U1=.25; input/user power=125 W; line loss=0",
+      "R447"
+    ],
+    [
+      "E08-S2",
+      "S",
+      "em-transformer-grid",
+      "high-voltage-10x-vs-20x; grid-10x-reference",
+      "t=0; step=2 Ω; 1440×900",
+      "topology",
+      "Web/file",
+      "object-local lineResistanceR: 20→22 Ω; 20→18 Ω",
+      "R548"
+    ],
+    [
+      "E08-O2",
+      "O",
+      "em-transformer-grid",
+      "same two grid cases",
+      "t=0",
+      "topology",
+      "Web/file",
+      "line loss: 8→8.8 kW; 32→28.8 kW",
+      "R548"
+    ],
+    [
+      "E08-S3",
+      "S",
+      "em-transformer-grid",
+      "multi-tap-open-load",
+      "t=0; source=220 V; n1=2; no load; branch3 open",
+      "topology",
+      "Web/file",
+      "object-local n2Ratio 1→2; e08-secondary2-coil",
+      "R541"
+    ],
+    [
+      "E08-O3",
+      "O",
+      "em-transformer-grid",
+      "multi-tap-open-load",
+      "t=0",
+      "topology",
+      "Web/file",
+      "U2 110→220 V; current/power=0; efficiency undefined",
+      "R541"
+    ],
+    [
+      "E10-G",
+      "G",
+      "em-3d-magnetic-fields",
+      "single-loop-biot-savart; uniform-negative-field",
+      "t=0",
+      "conductors; fieldLines3d",
+      "Web",
+      "trusted actual owner hits on visible conductor mesh / central field line; no geometry edit",
+      "R579;R582"
+    ],
+    [
+      "E10-D",
+      "D",
+      "em-3d-magnetic-fields",
+      "finite-wire-reverse classroom comparison",
+      "t=0",
+      "layer not toggled",
+      "Web/file",
+      "native geometry selector geometryType=parallel-wires; Web has two rendered WebGL conductors; file is planar worksheet",
+      "R591"
+    ],
+    [
+      "E10-S",
+      "S",
+      "em-3d-magnetic-fields",
+      "same parallel-wires case",
+      "t=0",
+      "visible wire geometry",
+      "Web/file",
+      "currentI -2.5→-2 A by trusted ArrowRight, step=.5 A; inspector input, not object-local chip",
+      "R591"
+    ],
+    [
+      "E10-O",
+      "O",
+      "em-3d-magnetic-fields",
+      "same parallel-wires case",
+      "t=0",
+      "visible wire geometry",
+      "Web/file",
+      "B and acceleration scale ×.8; position/velocity unchanged; a·v≈0; Lorentz relation checked",
+      "R591"
+    ]
+  ],
+  "receiptColumns": [
+    "ref",
+    "receipt_path",
+    "run",
+    "source_sha",
+    "artifact_ids",
+    "report_sha256",
+    "archive_sha256"
+  ],
+  "receipts": [
+    [
+      "R42",
+      "RECEIPT_R42_R43.md",
+      48023691291,
+      "40b0d3e948cc8fbd4689fc389f00298e1f88bdee",
+      "16150819203;16151156519",
+      null,
+      null
+    ],
+    [
+      "R543",
+      "R545_M04_SCOPE_AND_N01_TWO_VIOLET_ROWS.md",
+      48197852161,
+      "01fb111632563c75f972cffb024012237bc36314",
+      "16234881521",
+      "b6d534ab45905ae5a2dab8b2b00ad4e9f0d8125e429f95c903175b4a44a0edfb",
+      null
+    ],
+    [
+      "R447",
+      "R447_E08_EXACT_DUAL_SECONDARY_SCOPED.md",
+      48178846900,
+      "db13f317534835908c8ebb8fcb0ccb41a8a0fa5c",
+      "16225382341",
+      "d14e89da481ca0797ef07b15ca41f646df9459970e0952633025b93cc27c8021;3e177feaf10df155a974a7e1c669b4001156fbe0d14198190fd0d4deae655cc7",
+      "46fb005127ad5925888acae4e3590d5571f13c98cef22527065b00bd33b4594d"
+    ],
+    [
+      "R541",
+      "R541_E08_THREE_PAIRED_AND_NATIVE_GRID_RETRY.md",
+      48196977249,
+      "ab9ca1770f9271e654c06e1e4b6fa25459391217",
+      "16233802805",
+      "2cef98633fb7b9168d6ca62abb455a2138339e150325ec1e62a8a7c4edbd76c4",
+      "43e6dbde87e075651e925d9d3b81108c4bba528a7ce748360b45e6455ee8998b"
+    ],
+    [
+      "R548",
+      "R548_E08_ALL_PAIR_AND_E06_M08_NARROW_RETRIES.md",
+      48198484765,
+      "ec2021e547d4755d1d3614949f7be5b6ed3eabf9",
+      "16234163891",
+      "cf4f70eaad86919ac525f9407df03c8e2c40739a94a80bb45cb5f357ec7ae1f5",
+      "921da4a958e89ac22cdb26b37bf6817d3415fdd356f78357d7cc51e98b64aaef"
+    ],
+    [
+      "R579",
+      "R582_E10_REUSE_REAL_GEOMETRY_RAYS.md",
+      48204929119,
+      "f5706b7b217b6ea921a1fd962897af42fe8c7ece",
+      "16238060785",
+      "b8a8a4b3260c3fe3a9e4c8ca7a6e3b16cf6480b584077ead0ca48fc2b4fafc6e",
+      "49acec9d7c37717e76d62d420f74322879bcdbe866cf0611ec4b1e0ca0ac8d19"
+    ],
+    [
+      "R582",
+      "R582_E10_REUSE_REAL_GEOMETRY_RAYS.md",
+      48205403476,
+      "ad3a9c00bbf7de4c2702cea04866ef2bb25c9da5",
+      "16237781718",
+      "581bd189e6732291cb41dc5a30822ae3808faee5f3792956440a457dbfb9428d",
+      null
+    ],
+    [
+      "R591",
+      "R594_E10_WHOLE_DIRECT_SPECIALTY.md",
+      48206352729,
+      "e91cf4258f09f3a101c55859b68b88e9488cf3b6",
+      "16239681423",
+      "96507c3f94e52d3c633f3ad6109d73c259cd294adb06575abfe531fbd75729f6",
+      "2c6b3b40b670897e5a6f93f02ccafdfa30a79d7df426d2dd556351d371bdc3ca"
+    ]
+  ],
+  "notShown": {
+    "E08": [
+      "G geometric edit",
+      "D discrete input edit"
+    ],
+    "E10": [
+      "G geometry-value drag (only geometry-owner hits are evidenced)"
+    ],
+    "M04": [
+      "D discrete input edit"
+    ]
+  },
+  "status": "receipt_consolidation_only_no_execution_no_signoff",
+  "review": {
+    "sourceCandidate": "202cb21c13ce7da7e9b294da33e9ef8d088a1585",
+    "publicMetadataVerified": true,
+    "partialResults": [
+      {
+        "ref": "R541",
+        "runConclusion": "failure",
+        "kept": "The open-load branch passed on both hosts; only two different native line-resistance cases stayed held before separate R548 success."
+      },
+      {
+        "ref": "R579",
+        "runConclusion": "failure",
+        "kept": "Only the two actual positive WebGL owner hit rows; native layer negative moved to R582. Correct archive was redownloaded and verified."
+      }
+    ],
+    "noMetricChanges": true
+  }
+}
