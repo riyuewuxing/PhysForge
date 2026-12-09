@@ -106,9 +106,19 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
       const ppm=.24*Math.min(v.width,v.height)*v.scale;
       if(Number.isFinite(ppm)&&ppm>0)position={x:(10-.45*v.width-v.offsetX)/ppm,y:(.5*v.height+v.offsetY-18)/ppm};
     }
+    // A tall, narrow scene can keep the entire open form below its last
+    // scientific row. Derive the shelf from the actual camera, not the page.
+    // The 220px disconnected canvas does not have that space; its known
+    // standalone constraint must not be relabelled as a successful placement.
+    let ownerLane:{x:number;y:number;top:number;bottom:number}|undefined;
+    if(p.scenario==='flat-bowling-slip'&&v&&v.width>=300&&v.width<=500&&v.height>=420){
+      const m=createWorldMapper(v),t=Math.ceil(m.toY(-1.58)+19);
+      if(Number.isFinite(t)&&t>=5&&t+34+164<=v.height-5)
+        ownerLane={x:8,y:t+15,top:t+34,bottom:Math.min(v.height-5,t+34+175)};
+    }
     return p.scenario==='incline-race'
       ?[{id:'race-properties',label:'刚体参数',keys:['shape','massKg','radiusM'],position,requiredLayer:'main'}]
-      :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main'}];
+      :[{id:'slip-properties',label:'滑滚参数',keys:['shape','massKg','muK'],position,requiredLayer:'main',...(ownerLane?{ownerLane}:{})}];
   },
   defaultView: {
     scale:(p,v)=>{
