@@ -101,7 +101,7 @@ jobs:
       - name: Run rolling compact friction draft on both hosts
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          test "$(git rev-parse HEAD:simulations/comp-rigid-rolling-slip/plugin.ts)" = aad32d2e58564f2554e0ae5a99003fd854f6e2ea
+          test "$(git rev-parse HEAD:simulations/comp-rigid-rolling-slip/plugin.ts)" = 2b2cc786b15b0f154168505cf8a059f6960a07b8
           test "$(git rev-parse HEAD:simulations/comp-rigid-rolling-slip/engine.ts)" = 16dd55a58bae19a5634fa42ad0827fe69f60b7e7
           node --check scripts/audit-dot-rolling-compact-draft-next.mjs
           mkdir -p artifacts/direct-offline-html
@@ -127,3 +127,5 @@ jobs:
 # Rerun finite source-field assertions.
 
 # Rerun with compact drawers explicitly closed.
+
+# Verify short left safe corner and desktop unchanged.
