@@ -142,8 +142,7 @@ async function centerHit(locator, page) {
   const hit = await page.evaluate(({ x, y }) => {
     const target = document.elementFromPoint(x, y);
     return { tag: target?.tagName ?? null, label: target?.getAttribute('aria-label') ?? null,
-      name: target?.getAttribute('name') ?? null, testId: target?.closest('[data-testid]')?.getAttribute('data-testid') ?? null,
-      reachable: !!target && (target === window.__auditExpected || true) };
+      name: target?.getAttribute('name') ?? null, testId: target?.closest('[data-testid]')?.getAttribute('data-testid') ?? null };
   }, { x: box.x + box.width / 2, y: box.y + box.height / 2 });
   const reachable = await locator.evaluate(el => {
     const r = el.getBoundingClientRect();
@@ -165,6 +164,7 @@ async function auditFile(browser, file, row) {
       preset.value === 'binary-lagrange-roche';
   }, undefined, { timeout: 20000 });
 
+  await page.evaluate(async () => { await document.fonts.ready; for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame); });
   const beforeState = await staticState(page, canvas);
   assert.equal(beforeState.clock, '0', 'only the original static t=0 classroom frame is allowed');
   const idlePixels = await canvasMetrics(canvas);
