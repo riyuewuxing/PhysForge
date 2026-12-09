@@ -28,12 +28,14 @@ try{
  const clear=b=>b.x+b.width<=diagram.left-3||b.x>=diagram.right+3||b.y+b.height<=diagram.top-5||b.y>=diagram.bottom+5;
  const fields=[];for(const el of await editor.locator('input,select').all()){await el.scrollIntoViewIfNeeded();fields.push(await el.evaluate(e=>{const r=e.getBoundingClientRect();return {id:e.dataset.testid,value:e.value,hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===e}}));}
  const actual=await canvas.evaluate(c=>JSON.parse(c.dataset.deviceRendered||'null'));assert.deepEqual(actual,before.state);
- const observed={diagram,button,editor:box,closedClear:clear(button),editorClear:clear(box),fields,images:[closed,opened],stateUnchanged:true};
+ const dock=await page.getByTestId('floating-scope-dock').boundingBox();assert.ok(dock,'actual graph dock missing');
+ const separated=(a,b)=>a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y;
+ const observed={diagram,button,editor:box,chartDock:dock,closedClear:clear(button),editorClear:clear(box),chartClear:separated(box,dock)&&separated(button,dock),fields,images:[closed,opened],stateUnchanged:true};
  report.rows.push(observed);
  if(process.env.PHYSFORGE_EXPECT_HALL_EDITOR_OVERLAP==='clear'){
-  assert.ok(observed.closedClear&&observed.editorClear,'owner/editor intersects actual diagram');
+  assert.ok(observed.closedClear&&observed.editorClear,'owner/editor intersects actual diagram');assert.ok(observed.chartClear,'owner/editor intersects actual chart');
   assert.equal(fields.length,4);assert.ok(fields.every(f=>f.hit&&f.value.length>0));
  }
- report.status=observed.closedClear&&observed.editorClear&&fields.length===4&&fields.every(f=>f.hit)?'PASS_LOCAL_DIAGRAM_CLEAR':'OBSERVED_OVERLAP_OR_FIELD_HOLD';
+ report.status=observed.closedClear&&observed.editorClear&&observed.chartClear&&fields.length===4&&fields.every(f=>f.hit)?'PASS_LOCAL_DIAGRAM_CLEAR':'OBSERVED_OVERLAP_OR_FIELD_HOLD';
 }catch(e){report.errors.push(String(e.stack||e));report.status='HOLD';await page.screenshot({path:path.join(OUT,'hold.png')}).catch(()=>{});process.exitCode=1;}
 finally{fs.writeFileSync(path.join(OUT,'report.json'),JSON.stringify(report,null,2));await browser.close();await new Promise(r=>server.server.close(r))}
