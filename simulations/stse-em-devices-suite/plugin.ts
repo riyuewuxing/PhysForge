@@ -714,13 +714,13 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       const m=createWorldMapper(viewport),b=deviceClassroomGeometry(params).bounds;
       const upper=m.toY(b.maxY)-9,lower=m.toY(b.minY)+12;
       const x=Math.max(8,viewport.width-160);
-      if(viewport.height-150-lower>=148){
+      if(viewport.height-195-lower>=148){
         const top=Math.max(10,lower);
-        return {x,y:top+18,top,bottom:Math.min(top+185,viewport.height-150)};
+        return {x,y:top+18,top,bottom:Math.min(top+185,viewport.height-195)};
       }
       if(upper>=66){
         const top=5,bottom=Math.min(upper,76);
-        return {x,y:bottom-18,top,bottom};
+        return {x,y:bottom-28,top,bottom};
       }
       return undefined;
     };
@@ -749,7 +749,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       if(position&&finiteKeys(keys)&&(params.carrierType==='electron'||params.carrierType==='hole'))
         {
           const ownerLane=sensorLane();
-          groups.push({id:'hall-material-inputs',label:ownerLane?'霍尔元件参数':'霍尔元件 · I / n / d / 载流子',
+          groups.push({id:'hall-material-inputs',label:'霍尔元件 · I / n / d / 载流子',
             keys:[...keys,'carrierType'],position,requiredLayer:'main',ownerLane});
         }
     }else if(params.device==='mhd-generator'){
@@ -765,7 +765,7 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       if(position&&finiteKeys(keys))
         {
           const ownerLane=sensorLane();
-          groups.push({id:'flowmeter-inputs',label:ownerLane?'测量管参数':'测量管 · 流速 / 管径',
+          groups.push({id:'flowmeter-inputs',label:'测量管 · 流速 / 管径',
             keys,position,requiredLayer:'main',ownerLane});
         }
     }
