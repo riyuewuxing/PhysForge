@@ -88,6 +88,8 @@ async function auditHost(host) {
   });
   const canvasId = host.offline ? 'sf-canvas' : 'simulation-canvas';
   const paramId = key => (host.offline ? 'sf-param-' : 'param-slider-') + key;
+  let parameterPanelInitiallyOpen = true;
+  let openedParameterPanelForReadback = false;
   try {
     if (host.offline) {
       await page.goto(pathToFileURL(path.resolve(offlineHtml)).href, { waitUntil: 'domcontentloaded' });
@@ -103,6 +105,18 @@ async function auditHost(host) {
       const canvas = document.querySelector('[data-testid="' + id + '"]');
       return !!canvas?.dataset.b1Viewport && Number(canvas.dataset.b1Time) === 0;
     }, canvasId);
+    if (!host.offline) {
+      const panelToggle = page.getByTestId('rail-btn-parameters');
+      await panelToggle.waitFor({ state: 'visible' });
+      parameterPanelInitiallyOpen = (await panelToggle.getAttribute('aria-expanded')) === 'true';
+      if (!parameterPanelInitiallyOpen) {
+        await panelToggle.click();
+        await page.waitForFunction(() =>
+          document.querySelector('[data-testid="rail-btn-parameters"]')?.getAttribute('aria-expanded') === 'true');
+        openedParameterPanelForReadback = true;
+      }
+      await page.getByTestId('right-control-panel').waitFor({ state: 'visible' });
+    }
     assert.deepEqual(await page.evaluate(() => ({ width: innerWidth, height: innerHeight, dpr: devicePixelRatio })),
       { width: 1440, height: 900, dpr: 1 });
     const canvas = page.getByTestId(canvasId);
@@ -184,6 +198,13 @@ async function auditHost(host) {
     }
     assert.deepEqual(finalValues, { fieldScale, magneticFieldZ },
       'read-only owner inspection must preserve all in-scope inputs');
+    if (openedParameterPanelForReadback) {
+      await page.getByTestId('rail-btn-parameters').click();
+      await page.waitForFunction(() =>
+        document.querySelector('[data-testid="rail-btn-parameters"]')?.getAttribute('aria-expanded') === 'false');
+      assert.equal((await page.getByTestId('rail-btn-parameters').getAttribute('aria-expanded')), 'false',
+        'readback cleanup must restore the parameter rail to its initial closed state');
+    }
     assert.deepEqual(errors, []);
     report.hosts.push({
       host: host.id,
@@ -193,6 +214,7 @@ async function auditHost(host) {
       sceneEdge: { world: { x: 1.5, y: 0.65 }, client: edge, elementAtPoint: edgeHit.id, hoverCursor: 'pointer', downSent: false },
       owner: { label: '场区参数', box: ownerBox, elementAtCenter: ownerHit.id, field: readback, submitSent: false },
       inputsBeforeAndAfter: { before: { fieldScale, magneticFieldZ }, after: finalValues },
+      parameterPanelRestoration: { initiallyOpen: parameterPanelInitiallyOpen, openedForReadback: openedParameterPanelForReadback, restored: !openedParameterPanelForReadback || (await page.getByTestId('rail-btn-parameters').getAttribute('aria-expanded')) === 'false' },
       timeBeforeAndAfter: { before: initial.time, after: finalCanvas.time },
       cameraUnchanged: true,
       runtimeErrors: errors
