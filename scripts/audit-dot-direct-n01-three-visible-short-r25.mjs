@@ -21,7 +21,7 @@ assert.match(productCommit ?? '', /^[a-f0-9]{40}$/);
 const productSha = spawnSync('git',['rev-parse',productCommit+':simulations/modern-photoelectric-compton/plugin.ts'],{encoding:'utf8'});
 assert.equal(productSha.stdout.trim(),productBlob,'exact approved N01 plugin blob');
 const width = 390, height = 640;
-const out = path.resolve('artifacts/dot-direct-n01-three-visible-short-r26');
+const out = path.resolve('artifacts/dot-direct-n01-three-visible-short-r27');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 async function fullTitleVisibility(page, offline) {
   const titleElement = offline
@@ -50,7 +50,7 @@ async function fullTitleVisibility(page, offline) {
 
 const report = {
   source, productCommit, productBlob, status:'HOLD',
-  scope:'R26 candidate check: compact 390x640 raw science-pixel and opened/closed owner visibility for the three other approved visible-light classroom presets; no physics replay or parameter edits.',
+  scope:'R27 candidate check: compact 390x640 raw science-pixel and opened/closed owner visibility for the three other approved visible-light classroom presets; no physics replay or parameter edits.',
   viewport:{width,height,deviceScaleFactor:2},
   exports:[], rows:[], errors:[], external:[]
 };
