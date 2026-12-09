@@ -1,0 +1,124 @@
+{
+  "kind": "physforge.direct.specialty.integration-boundary.v1",
+  "commonBaseline": "124348e74b2736cd0447469c83bb3003cadbac04",
+  "dotObserved": "fcaaeb2e993e422ffadaa627f68c375990e79400",
+  "readOnlyUiObserved": "2f9830cf0fa6963386cfe1b9930fcfc652461d93",
+  "formalAcceptanceChanged": false,
+  "merged": false,
+  "published": false,
+  "counts": {
+    "wholeModels": 31,
+    "models": 42,
+    "pairedPresets": 225,
+    "presets": 256,
+    "webPresets": 225,
+    "filePresets": 225,
+    "inheritedHolds": 6
+  },
+  "shared": [
+    {
+      "path": "apps/web/src/index.css",
+      "common": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+      "dot": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+      "ui": "ed0918ba43bf08cd9e50144509c4211e04fb7e20",
+      "changedOnBoth": false
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "common": "474fb402dd40d8d87cb23c1f59dbfb0173e62480",
+      "dot": "474fb402dd40d8d87cb23c1f59dbfb0173e62480",
+      "ui": "474fb402dd40d8d87cb23c1f59dbfb0173e62480",
+      "changedOnBoth": false
+    },
+    {
+      "path": "apps/web/src/components/RightControlPanel.tsx",
+      "common": "efac3d0d7d139e90e03513148dd24e8ec9439a62",
+      "dot": "c5e93d85ab46b2ac8a8898e209e775639122d23e",
+      "ui": "efac3d0d7d139e90e03513148dd24e8ec9439a62",
+      "changedOnBoth": false
+    },
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "common": "9b27771b53d75d34dfc713aadb77b7204d1f727a",
+      "dot": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+      "ui": "81d04dd50986d2232ccc046a8d580f902300f497",
+      "changedOnBoth": true
+    },
+    {
+      "path": "apps/web/src/components/DirectScalarControls.tsx",
+      "common": null,
+      "dot": "b40263d01934b2bb817f322bb8284c83c569ff0f",
+      "ui": null,
+      "changedOnBoth": false
+    },
+    {
+      "path": "apps/web/src/stage/ThreeStage.tsx",
+      "common": "8e8ff074b6d8dba96ada5cd633099478d3292269",
+      "dot": "cdfa1489a99598aef0944d9c22c0537cb26382f7",
+      "ui": "8e8ff074b6d8dba96ada5cd633099478d3292269",
+      "changedOnBoth": false
+    },
+    {
+      "path": "apps/web/src/stage/DirectSpatialInputs.tsx",
+      "common": null,
+      "dot": "75fd8ef7cfef8b1ce07933057b77d306129c657d",
+      "ui": null,
+      "changedOnBoth": false
+    },
+    {
+      "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+      "common": "a8ef28045f526edab460e044f14c25d16d9df428",
+      "dot": "1491b3c5ae0c6b81035507f8af222eb009866602",
+      "ui": "a8ef28045f526edab460e044f14c25d16d9df428",
+      "changedOnBoth": false
+    },
+    {
+      "path": "apps/singlefile-exporter/export.mjs",
+      "common": "95ebdc93b3b0e132f4d81fb29feed30c2842331a",
+      "dot": "0e8099e5bec793ccf75c72a2d57f983a6eec17bc",
+      "ui": "95ebdc93b3b0e132f4d81fb29feed30c2842331a",
+      "changedOnBoth": false
+    },
+    {
+      "path": "packages/sim-sdk/src/controlHandles.ts",
+      "common": "5f8bda0399b43c3c2723d42ba9858b43031ebb45",
+      "dot": "27fb029fe8df212b028ec4f9c239353bfa63d46b",
+      "ui": "5f8bda0399b43c3c2723d42ba9858b43031ebb45",
+      "changedOnBoth": false
+    }
+  ],
+  "remaining": {
+    "builder-composite-em-field": "One permitted static field-scene owner paired; other scopes not validated by current direct tests.",
+    "astro-orbital-mechanics": "Three authored paired cases; no newly exercised operational transfer; normalized static binary compact check running separately.",
+    "em-ac-field-oscilloscope": "Six paired scopes; all 27 strictly scoped equivalent-gravity stationary view checks passed. Other modes not credited by stationary evidence.",
+    "thermo-cycles-kinetic-md": "All seven pairs. Shared UI/Stage-inspector geometric gate remains unclosed; one exact 1024/DPR2 sample reports only dark background in the overlapped rectangle.",
+    "modern-photoelectric-compton": "Four visible-light pairs; current specialist evidence does not qualify other scopes.",
+    "modern-rutherford-bohr": "Three inherited pairs. Both Bohr teaching comparisons reuse physics, one exact fullscreen compact fix closed; the older other-mode receipt remains scope-limited.",
+    "modern-nuclear-recoil-decay": "Half-life only paired; current static read-only range is additional sampled view evidence; no other activity enabled.",
+    "stse-tokamak-magnetic-mirror": "One paired initial classroom snapshot after R599; no work on other configurations.",
+    "stse-em-devices-suite": "Two paired classroom sensor views and four resumed compact presentation rows; other modes unverified.",
+    "stse-gravity-assist-rendezvous": "One paired normalized classroom phase preset and compact read-only views; no additional dynamic scope.",
+    "comp-relativity-quantum-tunneling": "One paired static Minkowski event geometry/owner; no quantum or temporal dynamics."
+  },
+  "verifiedScopedEvidence": [
+    {
+      "run": 48207792430,
+      "artifact": 16238829150,
+      "source": "cc123095f44d5ebb490bf8e7ac71f2771ff40315",
+      "zipSha256": "5f605cdb936c9576b72b1eea4c57be418a4d4399cf8a52dcf54c0124e6ad499c",
+      "reportSha256": "22a1536a0e25e0d13e9c8a79e4044c840069d528b94d7f28f736cd351aceb761",
+      "fileSha256": "f8dc29d504cbd977763ca0c1a0a2878e94c77c9d4c17b6968cc223ed97751874",
+      "coverage": "one approved normalized non-docking phase compact static owner, actual Web and disconnected file"
+    },
+    {
+      "run": 48207945616,
+      "source": "a198cae9c4f19ea860b9f9f9b9d91d232e7ec602",
+      "coverage": "N03 half-life static-only profile, pending at manifest capture"
+    },
+    {
+      "run": 48207990252,
+      "source": "fcaaeb2e993e422ffadaa627f68c375990e79400",
+      "coverage": "M10 static normalized binary compact owner, pending at manifest capture"
+    }
+  ]
+}
