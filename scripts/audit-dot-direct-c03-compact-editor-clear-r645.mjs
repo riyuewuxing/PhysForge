@@ -17,7 +17,7 @@ const VIEWPORT = { width: 390, height: 844 };
 const CONTROL_ID = 'direct-scalar-minkowski-boost-speed';
 const CANVAS_IDS = { web: 'simulation-canvas', file: 'sf-canvas' };
 const PINS = {
-  'simulations/comp-relativity-quantum-tunneling/plugin.ts': '673735b8a4fe2133596317a95694150fdb8da224',
+  'simulations/comp-relativity-quantum-tunneling/plugin.ts': '6a887e77eca998b85b8995132fee0d93f31021e8',
   'simulations/comp-relativity-quantum-tunneling/presets.ts': '4a79915b641ebfda776f15d72b053c598978e247',
   'simulations/comp-relativity-quantum-tunneling/geometry.ts': 'f03629853373fce11ee15f174727d898da864c24',
   'apps/web/src/App.tsx': '474fb402dd40d8d87cb23c1f59dbfb0173e62480',

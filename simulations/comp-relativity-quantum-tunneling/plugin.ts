@@ -77,10 +77,10 @@ const sci=(v:number)=>{if(v===0)return '0';const [m,e]=v.toExponential(3).split(
 // A narrow positive-β classroom view can park the editor left of the lower
 // comparison graph, which keeps the main spacetime square fully visible.
 // The true canonical anchor stays on the upper ct′ axis for other fits.
-function minkowskiDirectGroups(p:Params,v?:Viewport){
-  const group={id:'minkowski-boost-speed',label:'参考系速度 β',keys:['lorentzBeta'],position:{x:-2.1+2*p.lorentzBeta,y:2},requiredLayer:'main'};
+function minkowskiDirectGroups(lorentzBeta:number,v?:Viewport){
+  const group={id:'minkowski-boost-speed',label:'参考系速度 β',keys:['lorentzBeta'],position:{x:-2.1+2*lorentzBeta,y:2},requiredLayer:'main'};
   if(!v||v.width<335||v.width>440||v.height<510||v.height>790||
-    v.height<1.30*v.width||p.lorentzBeta<0||!Number.isFinite(p.lorentzBeta))return [group];
+    v.height<1.30*v.width||lorentzBeta<0||!Number.isFinite(lorentzBeta))return [group];
   const mapper=createWorldMapper(v);
   const top=Math.max(12,mapper.toY(-6.95)),bottom=Math.min(v.height-16,mapper.toY(-9.40));
   // The lower comparison's vertical reference line is x=-2.1;
@@ -166,7 +166,7 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
   getDirectScalarGroups:(p,viewport)=>p.mode==='tdse-tunneling'?[ 
     {id:'tdse-initial-packet',label:'初始波包',keys:['waveMomentumK0','packetSigma'],position:{x:-1.296,y:.10},requiredLayer:'main'},
     {id:'tdse-potential-topology',label:'势场结构',keys:['potentialShape','barrierWidth'],position:{x:0,y:-1.10+.10*p.barrierHeightV0},requiredLayer:'main'}
-  ]:minkowskiDirectGroups(p,viewport),
+  ]:minkowskiDirectGroups(p.lorentzBeta,viewport),
   getControlHandles:(s,p)=>{
     if(s.mode!==p.mode)return [];
     if(p.mode==='minkowski-relativity')return [{id:'spacetime-event',label:'拖动事件 E',position:relativityEventPoint(p),handleKind:'point',requiredLayer:'main',showWhenIdle:false,color:'#4ade80',onDrag:world=>{
