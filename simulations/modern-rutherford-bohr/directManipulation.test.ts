@@ -68,9 +68,10 @@ describe('N02 mode-local inputs and initial-condition safety',()=>{
       {width:390,height:844,dpr:1,scale:1,offsetX:0,offsetY:0});
     type OwnerLane={x:number;y:number;top:number;bottom:number;editorWidth?:number};
     const lanes=compact.map(group=>(group as typeof group & {ownerLane?:OwnerLane}).ownerLane);
-    expect(lanes.every(Boolean)).toBe(true);
+    expect(lanes).toHaveLength(2);
     expect(compact.map(group=>group.position)).toEqual(ordinary.map(group=>group.position));
-    const [emission,probeKind]=lanes as OwnerLane[];
+    const emission=lanes[0],probeKind=lanes[1];
+    if(!emission||!probeKind)throw new Error('compact owner-lane fit was not returned');
     expect(emission).toMatchObject({x:12,top:expect.any(Number),bottom:844});
     expect(probeKind).toMatchObject({x:252,top:emission.top,bottom:844});
     for(const lane of [emission,probeKind]){
