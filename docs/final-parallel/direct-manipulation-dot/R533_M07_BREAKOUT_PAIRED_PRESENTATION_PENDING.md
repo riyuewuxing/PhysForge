@@ -1,0 +1,5 @@
+# R533: M07 all six paired, full native owner/presentation pending
+
+[R529](https://github.com/riyuewuxing/PhysForge/actions/runs/48195863956) exact source `fd0b686d8930543aa484c7bc9043f9194020ba90`, artifact 16234117769, CRC-clean raw ZIP `7fd683f45207e6be1a253667c2fdac548d2a75a334abd9889b23c496fbba7df7`, report `9aef2b57f273d148d1f7fa183101b2c73ce479c99ca47120a226790c5279eeaa`, all six original PNGs and exact disconnected export (2,195,517 bytes, SHA `e99c46184d22af600af883888baeeb22d03c155ce8f0d19cfd2f012455555e41`) independently matched. Actual native input ω 3.2→2.7, expected disjoint tension interval, real geometry and signed friction in both origins. At three native time advances from initial same geometry through .05 s, relative speed .04820→.09641→.14465 m/s, true cord length 2.1m, max absolute energy residual <3e−14 J. In contact; no terminal motion handled here.
+
+Existing both-host native camera remains R522. The exact remaining M07 responsive/active-owner gates now run separately. No whole credit until originals verify. Totals: 24/42 whole, 196/256 paired, 199 Web, 197 file.
