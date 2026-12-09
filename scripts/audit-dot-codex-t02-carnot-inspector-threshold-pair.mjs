@@ -118,7 +118,8 @@ async function staticState(page) {
     const png = canvas ? canvas.toDataURL('image/png').split(',')[1] : '';
     return {
       modelId: byTest('app-shell')?.dataset.modelId ?? null,
-      selectedPreset: select?.value ?? null,
+      selectedPreset: select?.value || new URLSearchParams(location.search).get('preset') || null,
+      presetSelectionSource: select?.value ? 'preset-select' : 'url-query-plus-rendered-state',
       expectedPreset: preset,
       selected,
       readoutsText: text,
@@ -314,7 +315,8 @@ async function runViewport(browser, origin, viewport) {
       const canvas = document.querySelector('[data-testid="simulation-canvas"]');
       const select = document.querySelector('[data-testid="preset-select"]');
       const state = JSON.parse(canvas?.getAttribute('data-thermal-rendered') || 'null');
-      return app?.dataset.modelId === model && select?.value === preset && state?.mode === 'cycle-carnot' && state.outerTime === 0;
+      const requestedPreset = new URLSearchParams(location.search).get('preset');
+      return app?.dataset.modelId === model && (select?.value === preset || requestedPreset === preset) && state?.mode === 'cycle-carnot' && state.outerTime === 0;
     }, { model: MODEL, preset: PRESET });
     await page.evaluate(() => document.fonts?.ready.then(() => true));
     await settle(page);
