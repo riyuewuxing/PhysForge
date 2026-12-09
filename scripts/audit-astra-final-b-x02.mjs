@@ -27,7 +27,7 @@ try{
     original.arc=function(x,y,r){if(ok(this)){const p=screen(this,x,y);paths.get(this)?.push({...p,r:Math.abs(screen(this,x+r,y).x-p.x)})}return arc.apply(this,arguments)};
     original.stroke=function(){if(ok(this)){const p=paths.get(this)||[];if(p.length===2&&this.strokeStyle==='#e2e8f0'){const key=p.map(a=>[a.x.toFixed(1),a.y.toFixed(1)]).join(';');memo(this).lines.set(key,p)}}return stroke.apply(this,arguments)};
     original.fill=function(){if(ok(this)&&this.fillStyle==='#4ade80'){const p=(paths.get(this)||[]).find(z=>z.r>0);if(p)memo(this).dots.set(p.x.toFixed(1)+','+p.y.toFixed(1),p)}return fill.apply(this,arguments)};
-    original.fillText=function(label,x,y){if(ok(this)){const p=screen(this,x,y),e=this.canvas,r=e.getBoundingClientRect(),k=this.getTransform().a*r.width/e.width,m=this.measureText(label);const t={s:String(label),x:p.x,y:p.y,l:p.x-k*m.actualBoundingBoxLeft,r:p.x+k*m.actualBoundingBoxRight,t:p.y-k*m.actualBoundingBoxAscent,b:p.y+k*m.actualBoundingBoxDescent,c:this.fillStyle};memo(this).labels.set(t.s+'@'+t.x.toFixed(1)+','+t.y.toFixed(1),t)}return txt.apply(this,arguments)};
+    original.fillText=function(label,x,y){if(ok(this)){if(String(label).startsWith('r='))traces.delete(this.canvas);const p=screen(this,x,y),e=this.canvas,r=e.getBoundingClientRect(),k=this.getTransform().a*r.width/e.width,m=this.measureText(label);const t={s:String(label),x:p.x,y:p.y,l:p.x-k*m.actualBoundingBoxLeft,r:p.x+k*m.actualBoundingBoxRight,t:p.y-k*m.actualBoundingBoxAscent,b:p.y+k*m.actualBoundingBoxDescent,c:this.fillStyle};memo(this).labels.set(t.s+'@'+t.x.toFixed(1)+','+t.y.toFixed(1),t)}return txt.apply(this,arguments)};
     window.__readXPlot=c=>{const m=traces.get(c);return m?{labels:[...m.labels.values()],lines:[...m.lines.values()],dots:[...m.dots.values()]}:null};
    });
    if(host==='web'){let u=new URL(st.origin);u.searchParams.set('model',model);u.searchParams.set('preset',preset);await page.goto(u.href,{waitUntil:'networkidle'});await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model)}
@@ -49,10 +49,10 @@ try{
      const last=s=>pool.filter(z=>z.s===s).at(-1);
      const ly=last('U / V'),lx=last('I / A'),ref=last('理想参照'),fit=last('实测拟合'),mna=last('MNA 测点'),sum=pool.filter(z=>z.s.startsWith('真值 E=')).at(-1);
      if(![ly,lx,ref,fit,mna,sum].every(Boolean))throw Error('missing actual label');
-     const end=pool.filter(z=>z.s==='1'&&z.y<lx.y&&z.y>ly.y&&z.x<lx.r+2).sort((a,b)=>b.x-a.x)[0];
-     if(!end)throw Error('could not find real abscissa endpoint');
-     const h=p.lines.filter(a=>Math.abs(a[0].y-a[1].y)<.3&&a[1].x-a[0].x>75&&a[0].y<end.t&&a[0].y>ly.y&&Math.abs(a[1].x-end.x)<25).sort((a,b)=>b[0].y-a[0].y)[0];
-     if(!h)throw Error('cannot find actual horizontal chart axis');
+     const h=p.lines.filter(a=>Math.abs(a[0].y-a[1].y)<.3&&a[1].x-a[0].x>75&&Math.abs(a[1].x-lx.x)<2&&a[0].y<lx.y-3&&a[0].y>lx.y-90).sort((a,b)=>b[0].y-a[0].y)[0];
+     if(!h)throw Error('no axis with its own painted unit at '+JSON.stringify({lx,ly,lines:p.lines.filter(a=>Math.abs(a[0].y-a[1].y)<.3&&a[1].x-a[0].x>75)}));
+     const end=pool.filter(z=>z.s==='1'&&z.y<lx.y&&z.y>h[0].y&&Math.abs(z.x-h[1].x)<25).sort((a,b)=>b.x-a.x)[0];
+     if(!end)throw Error('no actual abscissa endpoint '+JSON.stringify({h,lx,ones:pool.filter(z=>z.s==='1')}));
      const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:image/png;base64,'+encoded;});
      const cn=document.createElement('canvas');cn.width=im.width;cn.height=im.height;const ctx=cn.getContext('2d');ctx.drawImage(im,0,0);
      const d=ctx.getImageData(0,0,cn.width,cn.height).data;
