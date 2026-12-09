@@ -1,17 +1,15 @@
-name: P02 native classroom gas and spring critical return (public sparse)
+name: P02 four allowlisted passive classroom initial states (public sparse)
 on:
   push:
     branches: ['cloud/v4-final-astra-p02-20261209']
     paths:
       - '.github/workflows/v4-final-astra-p02-native.yml'
-      - 'docs/final-parallel/final-astra-p02/native-gas-spring.mjs'
-      - 'simulations/thermo-piston-gas-laws/native-length.test.ts'
-      - 'simulations/mech-spring-separation/native-return.test.ts'
+      - 'docs/final-parallel/final-astra-p02/static-four.mjs'
 permissions:
   contents: read
   actions: read
 jobs:
-  gas-spring:
+  passive-four:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -22,7 +20,6 @@ jobs:
     env:
       VITE_BASE_PATH: /PhysForge/
       PF_GRID_PHASE: ${{ matrix.phase }}
-      PF_BASELINE: 40d18b73004a9dbf4df0f4415bf51654ff9603bf
       PF_JOINT: 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
     steps:
       - uses: actions/checkout@v4
@@ -34,32 +31,19 @@ jobs:
           sparse-checkout: |
             /*
             !/simulations/stse-em-launch-regen-brake/
-      - name: Fix the exact source and retain the original matching probe
+      - name: Fix the exact joint product and retain only the allowlisted driver
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test ! -e simulations/stse-em-launch-regen-brake
-          p=docs/final-parallel/final-astra-p02/native-gas-spring.mjs
-          t=simulations/thermo-piston-gas-laws/native-length.test.ts
-          t2=simulations/mech-spring-separation/native-return.test.ts
-          b=docs/final-parallel/final-astra-p02/static-bohr-matrix.mjs
-          cp "$b" "$RUNNER_TEMP/p02-bohr.mjs"
-          cp "$p" "$RUNNER_TEMP/p02-probe.mjs"
-          cp "$t" "$RUNNER_TEMP/p02-unit.ts"
-          cp "$t2" "$RUNNER_TEMP/p02-unit2.ts"
-          case "$PF_GRID_PHASE" in
-            before) git -c advice.detachedHead=false switch --detach "$PF_BASELINE";;
-            joint) git -c advice.detachedHead=false switch --detach "$PF_JOINT";;
-            after) :;;
-            *) exit 1;;
-          esac
+          p=docs/final-parallel/final-astra-p02/static-four.mjs
+          cp "$p" "$RUNNER_TEMP/p02-passive.mjs"
+          git -c advice.detachedHead=false switch --detach "$PF_JOINT"
           mkdir -p "$(dirname "$p")"
-          cp "$RUNNER_TEMP/p02-probe.mjs" "$p"
-          cp "$RUNNER_TEMP/p02-bohr.mjs" "$b"
-          test "$(git hash-object "$b")" = "$(git rev-parse "$GITHUB_SHA:$b")"
-          test -f "$t" && test -f "$t2"
+          cp "$RUNNER_TEMP/p02-passive.mjs" "$p"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
+          test "$(git rev-parse HEAD)" = "$PF_JOINT"
           echo "PF_PRODUCT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Fail closed before installation, tests or any build
         run: |
@@ -68,12 +52,12 @@ jobs:
           # actions/checkout non-cone may retain an empty leading line; Git reads
           # effective patterns, not cosmetic file whitespace. Explicitly reapply the
           # exact same exclusion before any dependency install or product command.
-          mkdir -p artifacts/p02-gas-spring
+          mkdir -p artifacts/p02-static-joint
           printf '/*\n!/simulations/stse-em-launch-regen-brake/\n' > "$RUNNER_TEMP/p02-sparse.txt"
           git sparse-checkout set --no-cone --stdin < "$RUNNER_TEMP/p02-sparse.txt"
           test ! -e simulations/stse-em-launch-regen-brake
-          git sparse-checkout list > artifacts/p02-gas-spring/sparse-list.txt
-          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-gas-spring/sparse-list.txt
+          git sparse-checkout list > artifacts/p02-static-joint/sparse-list.txt
+          diff -u "$RUNNER_TEMP/p02-sparse.txt" artifacts/p02-static-joint/sparse-list.txt
           test "$(git config --bool --get core.sparseCheckout)" = true
           test "$(git config --bool --get core.sparseCheckoutCone)" = false
           node --input-type=module <<'JS'
@@ -95,9 +79,9 @@ jobs:
           JS
           test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
           git diff --check
-          mkdir -p artifacts/p02-gas-spring
-          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-gas-spring/fixture-only.diff
-          git rev-parse HEAD > artifacts/p02-gas-spring/product.txt
+          mkdir -p artifacts/p02-static-joint
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-static-joint/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-static-joint/product.txt
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -106,13 +90,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Run the real two physics suites and the identified native-input regressions
-        run: |
-          set -euo pipefail
-          inputs=(simulations/thermo-piston-gas-laws/engine.test.ts simulations/mech-spring-separation/engine.test.ts)
-          if [ "$PF_GRID_PHASE" != before ]; then inputs+=(simulations/thermo-piston-gas-laws/native-length.test.ts simulations/mech-spring-separation/native-return.test.ts); fi
-          pnpm exec vitest run "${inputs[@]}" --reporter=json --outputFile=artifacts/p02-gas-spring/vitest.json
-          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("artifacts/p02-gas-spring/vitest.json"));console.log("P02_TESTS",a.numPassedTests,a.numFailedTests,a.numPendingTests); if(a.numFailedTests||a.numPendingTests||a.numPassedTests<22)process.exit(1)'
       - uses: actions/download-artifact@v4
         with:
           name: requalification-runner-fonts
@@ -126,50 +103,24 @@ jobs:
           install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
           fc-cache -f
           if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
-      - name: Build the exact public Web and the two independent isolated single-model slices
+      - name: Build the guarded public web and the four individually fixed classroom initial states
         run: |
           set -euo pipefail
-          pnpm --filter @physforge/web typecheck
-          pnpm --filter @physforge/singlefile-exporter typecheck
           pnpm --filter @physforge/web build
-          pnpm --filter @physforge/singlefile-exporter run export --model=thermo-piston-gas-laws --preset=mercury-tube-inverted-spill --out "$GITHUB_WORKSPACE/artifacts/p02-gas-spring/gas.html"
-          pnpm --filter @physforge/singlefile-exporter run export --model=mech-spring-separation --preset=spring-zero-tangent --out "$GITHUB_WORKSPACE/artifacts/p02-gas-spring/spring.html"
-          mkdir -p artifacts/p02-gas-spring/bohr
-          for stock in bohr-balmer-ensemble-vs-single bohr-photon-vs-electron-excitation; do
-            pnpm --filter @physforge/singlefile-exporter run export --model=modern-rutherford-bohr --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-gas-spring/bohr/$stock.html"
-          done
-          (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-gas-spring/dist.SHA256SUMS
-      - name: Reproduce and repair the real native input and measured mechanical reversal
+          while IFS=' ' read -r model stock; do
+            pnpm --filter @physforge/singlefile-exporter run export --model="$model" --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-static-joint/$stock.html"
+          done <<'ROWS'
+          astro-orbital-mechanics binary-lagrange-roche
+          stse-gravity-assist-rendezvous rendezvous-prograde-paradox
+          comp-relativity-quantum-tunneling minkowski-lorentz-twins
+          modern-nuclear-recoil-decay half-life-mc-ensemble
+          ROWS
+          (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-static-joint/dist.SHA256SUMS
+      - name: Check initial classroom invariants on real localhost and genuinely disconnected file origins
         run: |
-          node --check docs/final-parallel/final-astra-p02/native-gas-spring.mjs
-          node docs/final-parallel/final-astra-p02/native-gas-spring.mjs
-      - name: Independent static Bohr line counts, native population round trips, and energy check
-        if: success() || failure()
-        run: |
-          test -f artifacts/p02-gas-spring/bohr/bohr-balmer-ensemble-vs-single.html
-          node docs/final-parallel/final-astra-p02/static-bohr-matrix.mjs
-      - uses: actions/download-artifact@v4
-        with:
-          name: p02-thermal-native-joint
-          repository: riyuewuxing/PhysForge
-          run-id: 48325393991
-          github-token: ${{ github.token }}
-          path: artifacts/p02-review-prior/thermal
-      - uses: actions/download-artifact@v4
-        with:
-          name: p02-gas-spring-after
-          repository: riyuewuxing/PhysForge
-          run-id: 48326506356
-          github-token: ${{ github.token }}
-          path: artifacts/p02-review-prior/after
-      - uses: actions/download-artifact@v4
-        with:
-          name: p02-gas-spring-before
-          repository: riyuewuxing/PhysForge
-          run-id: 48326506356
-          github-token: ${{ github.token }}
-          path: artifacts/p02-review-prior/before
-      - name: Check all PNGs against the browser reports, then read original-image contact views
+          node --check docs/final-parallel/final-astra-p02/static-four.mjs
+          node docs/final-parallel/final-astra-p02/static-four.mjs
+      - name: Preserve original digests and paired page/canvas contact views
         if: always()
         run: |
           set -euo pipefail
@@ -178,36 +129,22 @@ jobs:
           from pathlib import Path
           from PIL import Image,ImageDraw
           from hashlib import sha256
-          import base64, json
-          prior=Path('artifacts/p02-review-prior');cur=Path('artifacts/p02-gas-spring')
-          receipts={}
-          for label,folder in [('before',prior/'before'),('after',prior/'after'),('thermal',prior/'thermal'),('joint',cur),('bohr',cur/'bohr')]:
-            data=json.loads((folder/'report.json').read_text())
-            if label=='thermal': items=[im for row in data['hosts'].values() for im in row['images']]
-            elif label=='bohr': items=[im for row in data['rows'] for im in row['images']]
-            else: items=data['shots']
-            assert len(items)>0
-            verified=[]
-            for row in items:
-              jpg=folder/(row.get('file') or row['f'])
-              assert jpg.is_file() and sha256(jpg.read_bytes()).hexdigest()==row['sha256']
-              verified.append(jpg)
-            receipts[label]=[{'file':f.name,'sha256':sha256(f.read_bytes()).hexdigest()} for f in verified]
-            # Bound image width for review in chat; raw PNGs remain in original ZIPs.
-            for off in range(0,len(verified),4):
-              batch=verified[off:off+4];sheet=Image.new('RGB',(1152,384*((len(batch)+1)//2)), 'white');dr=ImageDraw.Draw(sheet)
-              for k,p in enumerate(batch):
-                im=Image.open(p).convert('RGB');im.thumbnail((572,357));x=(k%2)*576;y=(k//2)*384;sheet.paste(im,(x,y));dr.text((x+4,y+358),p.stem,fill='black')
-              name=label+'-'+str(off//4);pp=cur/('review-'+name+'.jpg');sheet.save(pp,quality=70)
-              s=base64.b64encode(pp.read_bytes()).decode('ascii')
-              for j in range(0,len(s),3600): print('P02_IMG '+name+' '+str(j)+' '+s[j:j+3600])
-          (cur/'verified-originals.json').write_text(json.dumps(receipts,indent=2))
-          print('P02_ORIGINALS '+json.dumps({k:len(v) for k,v in receipts.items()}))
+          import json,base64
+          d=Path('artifacts/p02-static-joint');data=json.loads((d/'report.json').read_text())
+          for id in ('M10','S04','C03','N03'):
+            inputs=[(r['host'],i) for r in data['rows'] if r['id']==id for i in r['images']]
+            if not inputs: continue
+            cv=Image.new('RGB',(1152,(len(inputs)+1)//2*384),'white');dr=ImageDraw.Draw(cv)
+            for n,(host,i) in enumerate(inputs):
+              p=d/i['file'];assert sha256(p.read_bytes()).hexdigest()==i['sha256'];im=Image.open(p).convert('RGB');im.thumbnail((570,355))
+              x=n%2*576;y=n//2*384;cv.paste(im,(x,y));dr.text((x+4,y+357),p.stem,fill='black')
+            p=d/('contact-'+id+'.jpg');cv.save(p,quality=68);s=base64.b64encode(p.read_bytes()).decode('ascii')
+            for j in range(0,len(s),3600): print('P02_STATICIMAGE '+id+' '+str(j)+' '+s[j:j+3600])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p02-gas-spring-${{ matrix.phase }}
-          path: artifacts/p02-gas-spring/
+          name: p02-static-joint-four
+          path: artifacts/p02-static-joint/
           if-no-files-found: error
           retention-days: 30
