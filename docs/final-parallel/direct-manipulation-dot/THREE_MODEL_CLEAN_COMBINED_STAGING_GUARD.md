@@ -1,0 +1,30 @@
+# X01 / E09 / M01 clean staging guard
+
+**Isolated staging only, not target adoption.** Product `c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf` on `cloud/v4-direct-dot-internal-integrate-next`, base `9a1889381a4c7ec50bb0865dc3697f1e576d0e4b`. Target `cloud/v4-direct-manipulation-dot` was still that exact base at the staging readback. Three individually reversible commits lift exact model-owned blobs without carrying any author's audit, receipt, or workflow:
+
+| Scope | Independent source | Staged commit | Exact files |
+|---|---|---|---|
+| X01 | `92e70f81ff0111352f3c9de5ea9fc220f0782226` | `5fd2b76d8ca8bc80c1221ee8050fe48dab03dbe5` | `exp-mechanics-error-lab/{compactGraphTicks.ts,compactGraphTicks.test.ts,plugin.ts}` |
+| E09 | `fd6321795c396cecf9230ca056c1c4dca7128658` | `0d70e2fa462f5a2d30a2bd80ebeb1fd6400139ed` | `em-lc-rlc-oscillation/plugin.ts` |
+| M01 | `da3fd3258016173e2565208a10304323dcea6015` | `c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf` | `mech-kinematics-chase/plugin.ts` |
+
+All original independent parents are the base above. The staging delta is exactly five paths, disjoint by model. The chain starts with X01 at the base, then E09, then M01. No touched common runtime, UI, SDK, cell renderer, adapter/exporter, N01/E02 product, or formal ledgers. For independent rollback after any future authorized adoption, revert only that model's staged commit; do not move or force a diverged target. No adoption is implied by this receipt.
+
+## Proven scope and remaining HOLDs
+
+- **X01:** `af-under-compensated-f-intercept` only; compact-axis endpoint-label overlap repaired where the actual plot is tiny. Real marks/units/data and six a–F measurements are retained, F₀=.060 N remains an unsampled theory point distinct from OLS .0472572993 N; paper-export geometry unchanged. The exact clean [guard 48301449077](https://github.com/riyuewuxing/PhysForge/actions/runs/48301449077) compares base and candidate; [candidate 16284231051](https://github.com/riyuewuxing/PhysForge/actions/runs/48301449077/artifacts/16284231051) and [baseline 16283841287](https://github.com/riyuewuxing/PhysForge/actions/runs/48301449077/artifacts/16283841287). Compact original at 390×640 File and unchanged Web/normal-size controls (1024×768) establish only this scoped gain; tiny ruler/handle crowding, broader presentation fit and the Web explanation overlay remain outside the fix. The report's no-general-visual-pass status is retained.
+- **E09:** close-state `电振荡参数` owner is lifted only in compact canvas (≤500 px in source); confirmed on zero excitation and detuned reference at 390×640, with 1024×768 ordinary negative control. Exact product plugin digest `5dc54d4f8ae4e05366de7195b0a572e74a143c35` under the clean parent check [48301469510](https://github.com/riyuewuxing/PhysForge/actions/runs/48301469510), [artifact 16285280508](https://github.com/riyuewuxing/PhysForge/actions/runs/48301469510/artifacts/16285280508). Expanded 218×185 editor still occludes short-scene scientific ink and dense plot labels; no full short-view, arbitrary E09 mode or real-device closure. Zero-source reference has no period claim; detuned analytic reference is not actual current.
+- **M01:** compact encounter/co-speed caption versus B readout overlap is repaired in the observed catch-up fixture; event arc matches the independent actual world→screen projection on both 390×640 and 1280×720 hosts. The model-local source is only a ≤500 px caption y-offset, not a physics or marker world-x change. [Marker run 48299908539](https://github.com/riyuewuxing/PhysForge/actions/runs/48299908539) / [artifact 16283345725](https://github.com/riyuewuxing/PhysForge/actions/runs/48299908539/artifacts/16283345725); second stock 1280×720 before/after outputs are unchanged in [normal control 48300873340](https://github.com/riyuewuxing/PhysForge/actions/runs/48300873340) / [artifact 16283806035](https://github.com/riyuewuxing/PhysForge/actions/runs/48300873340/artifacts/16283806035). The already-observed initial owner/readout overlap and compact x/m axis/glyph contact remain HOLD.
+
+## One exact combined guard
+
+[Public run 48302047997](https://github.com/riyuewuxing/PhysForge/actions/runs/48302047997), job 148296635254 on standard Ubuntu, starts from **the exact product SHA** above from a separate workflow branch at `e9117a52ab4be651d395f4f069582af066396acd`. Checks: three first-parent commits, exact five paths, 21 actual blob pins (including N01 `c8ad892c…`, E02 `6b4f9547…`/`c5b064d5…`/`397bf53d…`, shared Stage / scalar controls / CSS, SDK, B4 export adapter / compressor / font and lockfile). Repo visibility was public and the quarantined module was sparse-excluded prior to reads/build, with only temporary registry/catalog entry removals. Web and disconnected exporter typechecking passed; combined Web build completed, with 648 actual output-file digests. Existing model/browser matrices were not re-run.
+
+[Archived artifact 16284376212](https://github.com/riyuewuxing/PhysForge/actions/runs/48302047997/artifacts/16284376212) downloaded and CRC verified, ZIP SHA-256 `276f61605ba1edc908fcd846b02b3cf8792911e5fe2fa13044fba75ea2a9a38b`; actual source stamp and 21-pin manifest `e2c6b62982fdedec49faeb4a3b5cbe838b53482cf6e980b32c43f25370194978`, Web output manifest `1497121b3c2479db0548c8c1d480b437f5c1332a682c8633473bce85edfb95af`, B4 byte receipt `52be53b66a86a11a878276c3dc257068e5cc2d380df0b634f4f4eb54c7951eff`. Both raw classroom exports independently sized and hashed from the ZIP, not merely read from CI. Hard cap remains 2,500,000 bytes.
+
+| B4 approved raw HTML | Bytes | Buffer | SHA-256 |
+|---|---:|---:|---|
+| `elastic-equal-mass` | 2,499,728 | 272 | `76f6ffad54a0775b0fa4fcb8095eec6ca9387f76162b1efe36d8789ffbf2468c` |
+| `inelastic-collision` | 2,499,729 | 271 | `1909941aa959f6143cabdd12459a59a0f701090302b5ef15f537c25dfc249257` |
+
+No B4 physics replay, no joint Chat UI build, no full model/formal V4 promotion, no changes to main, deployment, release, or official/provisional progress counts. This receipt is on the verification branch, excluded from staged product.
