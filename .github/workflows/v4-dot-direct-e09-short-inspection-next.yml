@@ -96,3 +96,5 @@ jobs:
 # Verify model-local owner relocation.
 
 # Verify owner reachability on both viewport controls.
+
+# Compact-only lane and open/cancel negative control.
