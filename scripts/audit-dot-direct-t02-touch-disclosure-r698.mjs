@@ -59,6 +59,9 @@ const report={
   inspectorOpenBefore:false,
   inspectorOpenAfterOpen:false,
   inspectorOpenAfterClose:false,
+  inspectorBoundsBefore:null,
+  inspectorBoundsAfterOpen:null,
+  inspectorBoundsAfterClose:null,
   ownerHit:null,
   disclosure:null,
   firstField:null,
@@ -138,6 +141,8 @@ async function main(){
     const inspector=realPage.getByTestId('right-control-panel');
     await inspector.waitFor({state:'visible'});
     assert.ok(await inspector.isVisible(),'right inspector must be open before the touch');
+    report.inspectorBoundsBefore=await inspector.boundingBox();
+    assert.ok(report.inspectorBoundsBefore&&report.inspectorBoundsBefore.width>0&&report.inspectorBoundsBefore.height>0,'right inspector has a real open viewport box');
     report.inspectorOpenBefore=true;
     const owner=realPage.getByTestId(OWNER_ID);
     await owner.waitFor({state:'visible'});
@@ -179,7 +184,8 @@ async function main(){
     const touchClick=report.eventTrace.find(e=>e.type==='click'&&e.trusted&&e.buttonTestId===OWNER_ID);
     assert.ok(touchClick,'trusted touch-generated click must disclose the local editor');
     report.inspectorOpenAfterOpen=await inspector.isVisible();
-    assert.ok(report.inspectorOpenAfterOpen,'right inspector remains open after touch disclosure');
+    report.inspectorBoundsAfterOpen=await inspector.boundingBox();
+    assert.ok(report.inspectorOpenAfterOpen&&report.inspectorBoundsAfterOpen?.width>0&&report.inspectorBoundsAfterOpen?.height>0,'right inspector remains open after touch disclosure');
     report.disclosure={ariaExpanded:await owner.getAttribute('aria-expanded'),editorId:await owner.getAttribute('aria-controls')};
     assert.equal(report.disclosure.ariaExpanded,'true');
     assert.ok(report.disclosure.editorId,'the owner points to a native editor');
@@ -208,7 +214,8 @@ async function main(){
     await realPage.keyboard.press('Escape');
     await realPage.waitForFunction(id=>document.querySelector('[data-testid="'+id+'"]')?.getAttribute('aria-expanded')==='false',OWNER_ID);
     report.inspectorOpenAfterClose=await inspector.isVisible();
-    assert.ok(report.inspectorOpenAfterClose,'right inspector remains open after Escape close');
+    report.inspectorBoundsAfterClose=await inspector.boundingBox();
+    assert.ok(report.inspectorOpenAfterClose&&report.inspectorBoundsAfterClose?.width>0&&report.inspectorBoundsAfterClose?.height>0,'right inspector remains open after Escape close');
     report.opaqueState.afterCloseSha256=sha(JSON.stringify(await opaqueCanvasSnapshot(canvas)));
     assert.equal(report.opaqueState.afterCloseSha256,report.opaqueState.beforeSha256,'disclosure and Escape do not alter opaque T02 host state');
     assert.equal(await owner.getAttribute('aria-expanded'),'false','Escape closes the local editor without Apply');
