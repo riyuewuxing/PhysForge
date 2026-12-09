@@ -1,0 +1,113 @@
+name: P01 strict type and runtime guards on the three approved model-local fixtures
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p01-20261209']
+    paths:
+      - '.github/workflows/v4-astra-p01-types-three.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  approved-fixed-classrooms:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      P01_PRODUCT: 6207afcd80128fd931c0e632028f26c111a1056b
+      P01_VERIFIED_BUILD_SHA: 6207afcd80128fd931c0e632028f26c111a1056b
+      DOT_N01_PRODUCT_COMMIT: 6207afcd80128fd931c0e632028f26c111a1056b
+      DOT_N01_PRODUCT_BLOB: 23f99c443d3832838340a7b35ea38e2ccd8de566
+      DOT_N01_OUTPUT_DIR: artifacts/p01-types-three
+      P01_DIST_MANIFEST: 2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6207afcd80128fd931c0e632028f26c111a1056b
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Assert exact product, isolated branch, and strict S03 exclusion
+        run: |
+          test "$(git rev-parse HEAD)" = "$P01_VERIFIED_BUILD_SHA"
+          test "$GITHUB_REF" = "refs/heads/cloud/v4-final-astra-p01-20261209"
+          test "$(git rev-parse HEAD:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          git cat-file -e "${DOT_N01_PRODUCT_COMMIT}^{commit}"
+          test "$(git rev-parse ${DOT_N01_PRODUCT_COMMIT}:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge "$DOT_N01_OUTPUT_DIR"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+
+      - run: pnpm install --frozen-lockfile
+      - name: Red then green on exactly the three scoped files under original strict compiler settings
+        run: |
+          set -eu
+          test ! -e simulations/stse-em-launch-regen-brake
+          mkdir -p artifacts/p01-types-three
+          cat > simulations/tsconfig.p01-three-fixtures.json <<'JSON'
+          {"extends":"./tsconfig.json","files":["em-lc-rlc-oscillation/direct-manipulation.test.ts","exp-electrical-error-lab/emf-axis-ink.test.ts","optics-ray-studio/directScalarGroups.test.ts"],"include":[]}
+          JSON
+          set +e
+          pnpm exec tsc --pretty false -p simulations/tsconfig.p01-three-fixtures.json > artifacts/p01-types-three/before.log 2>&1
+          before=$?
+          set -e; test "$before" -ne 0
+          grep -q 'direct-manipulation.test.ts(' artifacts/p01-types-three/before.log
+          grep -q 'emf-axis-ink.test.ts(' artifacts/p01-types-three/before.log
+          grep -q 'directScalarGroups.test.ts(' artifacts/p01-types-three/before.log
+          git -c credential.helper= fetch --no-tags --depth=1 --filter=blob:none origin fe4ffc11f0138c84e3204a2c738f46c261df7f7c
+          git show 'fe4ffc11f0138c84e3204a2c738f46c261df7f7c:simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts' > 'simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts'
+          test "$(git hash-object 'simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts')" = '24719746fdcc6b86fac761796955519dd6f6e33b'
+          git show 'fe4ffc11f0138c84e3204a2c738f46c261df7f7c:simulations/exp-electrical-error-lab/emf-axis-ink.test.ts' > 'simulations/exp-electrical-error-lab/emf-axis-ink.test.ts'
+          test "$(git hash-object 'simulations/exp-electrical-error-lab/emf-axis-ink.test.ts')" = 'c1cf4e6e65911f1e7d7b5923b75a16455fbf9bc8'
+          git show 'fe4ffc11f0138c84e3204a2c738f46c261df7f7c:simulations/optics-ray-studio/directScalarGroups.test.ts' > 'simulations/optics-ray-studio/directScalarGroups.test.ts'
+          test "$(git hash-object 'simulations/optics-ray-studio/directScalarGroups.test.ts')" = '059dcf0e4229fb95ef183393f7fee14783a9d34a'
+          pnpm exec tsc --pretty false -p simulations/tsconfig.p01-three-fixtures.json > artifacts/p01-types-three/after.log 2>&1
+          pnpm exec vitest run simulations/em-lc-rlc-oscillation/direct-manipulation.test.ts simulations/exp-electrical-error-lab/emf-axis-ink.test.ts simulations/optics-ray-studio/directScalarGroups.test.ts --reporter=json --outputFile=artifacts/p01-types-three/tests.json
+          printf '%s\n' 'product=6207afcd80128fd931c0e632028f26c111a1056b' 'threeTestSource=fe4ffc11f0138c84e3204a2c738f46c261df7f7c' 'strict #after exit 0 and all three retained suites executed' > artifacts/p01-types-three/receipt.txt
+          git diff --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p01-three-strict-typed-test-fixtures
+          path: |
+            artifacts/p01-types-three/
+            artifacts/premerge/fixture-only-registry.diff
+          if-no-files-found: error
+          retention-days: 14
