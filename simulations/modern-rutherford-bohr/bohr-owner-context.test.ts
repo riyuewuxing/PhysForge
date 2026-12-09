@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { modernRutherfordBohrPlugin } from './plugin.js';
-import type { DirectScalarLayoutContext, Viewport } from '@physforge/sim-sdk';
+import { resolveInitialCameraTransform, type DirectScalarLayoutContext, type Viewport } from '@physforge/sim-sdk';
 
 type OwnerGroup = {
   id: string;
@@ -18,7 +18,8 @@ const anchors = [
 ] as const;
 
 function groupsAt(width: number, height: number, layoutContext?: DirectScalarLayoutContext): readonly OwnerGroup[] {
-  const viewport: Viewport = { width, height, dpr: 1, scale: 1, offsetX: 0, offsetY: 0 };
+  const camera = resolveInitialCameraTransform(modernRutherfordBohrPlugin, bohrParams, width, height);
+  const viewport: Viewport = { width, height, dpr: 1, ...camera };
   return (modernRutherfordBohrPlugin.getDirectScalarGroups?.(bohrParams, viewport, layoutContext) ?? []) as readonly OwnerGroup[];
 }
 
