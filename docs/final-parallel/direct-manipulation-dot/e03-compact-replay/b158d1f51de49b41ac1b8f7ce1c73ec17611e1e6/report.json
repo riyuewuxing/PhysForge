@@ -1,0 +1,1064 @@
+{
+  "source": "b158d1f51de49b41ac1b8f7ce1c73ec17611e1e6",
+  "productBase": "7c15d83a0d898798d590fa0aa914c2d84d22672d",
+  "runId": "48294402692",
+  "scope": "fixed classroom initial states only; no altered model input, no time advance or T/4, no release gate",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 1,
+  "rows": [
+    {
+      "host": "web",
+      "preset": "crt-plate-contact",
+      "expectedLabel": "Y 板触板 · 断光",
+      "gestures": [
+        {
+          "action": "pan",
+          "cameraDelta": [
+            0,
+            58,
+            34
+          ],
+          "t": 0
+        },
+        {
+          "action": "wheel-zoom",
+          "cameraDelta": [
+            0.09340480831708908,
+            16.32000000000002,
+            25.51333333333335
+          ],
+          "t": 0
+        },
+        {
+          "action": "double-click-reset",
+          "cameraDelta": [
+            0,
+            0,
+            0
+          ],
+          "t": 0
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [],
+      "images": [
+        "web-crt-plate-contact-initial.png",
+        "web-crt-plate-contact-panned.png",
+        "web-crt-plate-contact-zoomed.png",
+        "web-crt-plate-contact-reset.png"
+      ],
+      "initialPaint": {
+        "screenGreenPixels": 1394,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 123.601806640625,
+              "right": 315.5081024169922,
+              "top": 246.89756944444443,
+              "bottom": 263.89756944444446
+            },
+            "sameInk": 840,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "Y 板触板 · 断光",
+            "present": true,
+            "box": {
+              "left": 168.57921600341797,
+              "right": 270.4208450317383,
+              "top": 458.3402777777777,
+              "bottom": 474.3402777777777
+            },
+            "sameInk": 408,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 342,
+          "h": 756
+        }
+      },
+      "initial": {
+        "t": 0,
+        "beamStatus": 3,
+        "beamOn": 0,
+        "stateSha256": "6aeb718a5bf5eaf662fae795fc68d8582bc85389cc5dde2dad214b5ba049d6ce",
+        "inputsSha256": "9baab06a10ceab5e570961c9b5923660d912adb71115c0f4b69e40e9396aaf80",
+        "view": {
+          "bounds": {
+            "minX": -1.8,
+            "maxX": 1.8,
+            "minY": -1.72,
+            "maxY": 1.88
+          },
+          "width": 342,
+          "height": 756,
+          "scale": 0.7783734026424085,
+          "offsetX": 17.099999999999994,
+          "offsetY": -106.38888888888891,
+          "safe": {
+            "left": 12,
+            "right": 330,
+            "top": 12,
+            "bottom": 521
+          }
+        },
+        "rect": {
+          "x": 49,
+          "y": 89,
+          "width": 342,
+          "height": 756
+        }
+      },
+      "resetPaint": {
+        "screenGreenPixels": 1394,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 123.601806640625,
+              "right": 315.5081024169922,
+              "top": 246.89756944444443,
+              "bottom": 263.89756944444446
+            },
+            "sameInk": 840,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "Y 板触板 · 断光",
+            "present": true,
+            "box": {
+              "left": 168.57921600341797,
+              "right": 270.4208450317383,
+              "top": 458.3402777777777,
+              "bottom": 474.3402777777777
+            },
+            "sameInk": 408,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 342,
+          "h": 756
+        }
+      },
+      "camera": "PASS_VIEW_ONLY"
+    },
+    {
+      "host": "web",
+      "preset": "crt-screen-miss",
+      "expectedLabel": "真实命中",
+      "gestures": [
+        {
+          "action": "pan",
+          "cameraDelta": [
+            0,
+            58,
+            34
+          ],
+          "t": 0
+        },
+        {
+          "action": "wheel-zoom",
+          "cameraDelta": [
+            0.09340480831708908,
+            16.32000000000002,
+            25.51333333333335
+          ],
+          "t": 0
+        },
+        {
+          "action": "double-click-reset",
+          "cameraDelta": [
+            0,
+            0,
+            0
+          ],
+          "t": 0
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [],
+      "images": [
+        "web-crt-screen-miss-initial.png",
+        "web-crt-screen-miss-panned.png",
+        "web-crt-screen-miss-zoomed.png",
+        "web-crt-screen-miss-reset.png"
+      ],
+      "initialPaint": {
+        "screenGreenPixels": 1690,
+        "illuminatedCenterInk": 67,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 123.601806640625,
+              "right": 315.5081024169922,
+              "top": 246.89756944444443,
+              "bottom": 263.89756944444446
+            },
+            "sameInk": 840,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "真实命中",
+            "present": true,
+            "box": {
+              "left": 192.0001220703125,
+              "right": 246.99993896484375,
+              "top": 458.3402777777777,
+              "bottom": 474.3402777777777
+            },
+            "sameInk": 272,
+            "font": "bold 14px sans-serif",
+            "fill": "#4ade80",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 342,
+          "h": 756
+        }
+      },
+      "initial": {
+        "t": 0,
+        "beamStatus": 0,
+        "beamOn": 1,
+        "stateSha256": "268bb0518169b0474413794ea964e1eb1e534470dd979c9714ce3517d66e0f80",
+        "inputsSha256": "7731e2d6c9f14da452892dd55a7d090220052a1c70176852742b7fc47915fbfb",
+        "view": {
+          "bounds": {
+            "minX": -1.8,
+            "maxX": 1.8,
+            "minY": -1.72,
+            "maxY": 1.88
+          },
+          "width": 342,
+          "height": 756,
+          "scale": 0.7783734026424085,
+          "offsetX": 17.099999999999994,
+          "offsetY": -106.38888888888891,
+          "safe": {
+            "left": 12,
+            "right": 330,
+            "top": 12,
+            "bottom": 521
+          }
+        },
+        "rect": {
+          "x": 49,
+          "y": 89,
+          "width": 342,
+          "height": 756
+        }
+      },
+      "resetPaint": {
+        "screenGreenPixels": 1690,
+        "illuminatedCenterInk": 67,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 123.601806640625,
+              "right": 315.5081024169922,
+              "top": 246.89756944444443,
+              "bottom": 263.89756944444446
+            },
+            "sameInk": 840,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "真实命中",
+            "present": true,
+            "box": {
+              "left": 192.0001220703125,
+              "right": 246.99993896484375,
+              "top": 458.3402777777777,
+              "bottom": 474.3402777777777
+            },
+            "sameInk": 272,
+            "font": "bold 14px sans-serif",
+            "fill": "#4ade80",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 342,
+          "h": 756
+        }
+      },
+      "camera": "PASS_VIEW_ONLY"
+    },
+    {
+      "host": "web",
+      "preset": "crt-no-acceleration",
+      "expectedLabel": "未加速 · 无电子束",
+      "gestures": [
+        {
+          "action": "pan",
+          "cameraDelta": [
+            0,
+            58,
+            34
+          ],
+          "t": 0
+        },
+        {
+          "action": "wheel-zoom",
+          "cameraDelta": [
+            0.09340480831708908,
+            16.32000000000002,
+            25.51333333333335
+          ],
+          "t": 0
+        },
+        {
+          "action": "double-click-reset",
+          "cameraDelta": [
+            0,
+            0,
+            0
+          ],
+          "t": 0
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [],
+      "images": [
+        "web-crt-no-acceleration-initial.png",
+        "web-crt-no-acceleration-panned.png",
+        "web-crt-no-acceleration-zoomed.png",
+        "web-crt-no-acceleration-reset.png"
+      ],
+      "initialPaint": {
+        "screenGreenPixels": 1394,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 123.601806640625,
+              "right": 315.5081024169922,
+              "top": 246.89756944444443,
+              "bottom": 263.89756944444446
+            },
+            "sameInk": 840,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "未加速 · 无电子束",
+            "present": true,
+            "box": {
+              "left": 160.8642578125,
+              "right": 280.13580322265625,
+              "top": 458.3402777777777,
+              "bottom": 474.3402777777777
+            },
+            "sameInk": 445,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 342,
+          "h": 756
+        }
+      },
+      "initial": {
+        "t": 0,
+        "beamStatus": 1,
+        "beamOn": 0,
+        "stateSha256": "4afa86cb54303fd1c4eabb2b9cbfefc686d9649b93a2c30ca655a559067e96e4",
+        "inputsSha256": "fa383effbfb923d6b6cda4eaaf034db845e0fb68985247b885065f8bfa11b536",
+        "view": {
+          "bounds": {
+            "minX": -1.8,
+            "maxX": 1.8,
+            "minY": -1.72,
+            "maxY": 1.88
+          },
+          "width": 342,
+          "height": 756,
+          "scale": 0.7783734026424085,
+          "offsetX": 17.099999999999994,
+          "offsetY": -106.38888888888891,
+          "safe": {
+            "left": 12,
+            "right": 330,
+            "top": 12,
+            "bottom": 521
+          }
+        },
+        "rect": {
+          "x": 49,
+          "y": 89,
+          "width": 342,
+          "height": 756
+        }
+      },
+      "resetPaint": {
+        "screenGreenPixels": 1394,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 123.601806640625,
+              "right": 315.5081024169922,
+              "top": 246.89756944444443,
+              "bottom": 263.89756944444446
+            },
+            "sameInk": 840,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "未加速 · 无电子束",
+            "present": true,
+            "box": {
+              "left": 160.8642578125,
+              "right": 280.13580322265625,
+              "top": 458.3402777777777,
+              "bottom": 474.3402777777777
+            },
+            "sameInk": 445,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 342,
+          "h": 756
+        }
+      },
+      "camera": "PASS_VIEW_ONLY"
+    },
+    {
+      "host": "file",
+      "preset": "crt-plate-contact",
+      "expectedLabel": "Y 板触板 · 断光",
+      "gestures": [
+        {
+          "action": "pan",
+          "cameraDelta": [
+            0,
+            58,
+            34
+          ],
+          "t": 0
+        },
+        {
+          "action": "wheel-zoom",
+          "cameraDelta": [
+            0.12001180951933832,
+            24.43697065197074,
+            18.409544189468477
+          ],
+          "t": 0
+        },
+        {
+          "action": "double-click-reset",
+          "cameraDelta": [
+            0,
+            0,
+            0
+          ],
+          "t": 0
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [],
+      "images": [
+        "file-crt-plate-contact-initial.png",
+        "file-crt-plate-contact-panned.png",
+        "file-crt-plate-contact-zoomed.png",
+        "file-crt-plate-contact-reset.png"
+      ],
+      "initialPaint": {
+        "screenGreenPixels": 1300,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 99.601806640625,
+              "right": 291.5081024169922,
+              "top": 301.3753472222222,
+              "bottom": 318.3753472222222
+            },
+            "sameInk": 860,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "Y 板触板 · 断光",
+            "present": true,
+            "box": {
+              "left": 144.57921600341797,
+              "right": 246.42084503173828,
+              "top": 498.1513888888889,
+              "bottom": 514.151388888889
+            },
+            "sameInk": 404,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 370,
+          "h": 334
+        }
+      },
+      "initial": {
+        "t": 0,
+        "beamStatus": 3,
+        "beamOn": 0,
+        "stateSha256": "6aeb718a5bf5eaf662fae795fc68d8582bc85389cc5dde2dad214b5ba049d6ce",
+        "inputsSha256": "1fb4013dab5a29e36636b9fdb33ceb6c270b74b336245ac4325df431832751e1",
+        "view": {
+          "bounds": {
+            "minX": -1.8,
+            "maxX": 1.8,
+            "minY": -1.72,
+            "maxY": 1.88
+          },
+          "width": 370,
+          "height": 334,
+          "scale": 0.7415724107340875,
+          "offsetX": 18.5,
+          "offsetY": 4.75555555555556
+        },
+        "rect": {
+          "x": 11,
+          "y": 236,
+          "width": 370,
+          "height": 334
+        }
+      },
+      "resetPaint": {
+        "screenGreenPixels": 1300,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 99.601806640625,
+              "right": 291.5081024169922,
+              "top": 301.3753472222222,
+              "bottom": 318.3753472222222
+            },
+            "sameInk": 860,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "Y 板触板 · 断光",
+            "present": true,
+            "box": {
+              "left": 144.57921600341797,
+              "right": 246.42084503173828,
+              "top": 498.1513888888889,
+              "bottom": 514.151388888889
+            },
+            "sameInk": 404,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 370,
+          "h": 334
+        }
+      },
+      "camera": "PASS_VIEW_ONLY"
+    },
+    {
+      "host": "file",
+      "preset": "crt-screen-miss",
+      "expectedLabel": "真实命中",
+      "gestures": [
+        {
+          "action": "pan",
+          "cameraDelta": [
+            0,
+            58,
+            34
+          ],
+          "t": 0
+        },
+        {
+          "action": "wheel-zoom",
+          "cameraDelta": [
+            0.12001180951933832,
+            24.43697065197074,
+            18.409544189468477
+          ],
+          "t": 0
+        },
+        {
+          "action": "double-click-reset",
+          "cameraDelta": [
+            0,
+            0,
+            0
+          ],
+          "t": 0
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [],
+      "images": [
+        "file-crt-screen-miss-initial.png",
+        "file-crt-screen-miss-panned.png",
+        "file-crt-screen-miss-zoomed.png",
+        "file-crt-screen-miss-reset.png"
+      ],
+      "initialPaint": {
+        "screenGreenPixels": 1596,
+        "illuminatedCenterInk": 64,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 99.601806640625,
+              "right": 291.5081024169922,
+              "top": 301.3753472222222,
+              "bottom": 318.3753472222222
+            },
+            "sameInk": 860,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "真实命中",
+            "present": true,
+            "box": {
+              "left": 168.0001220703125,
+              "right": 222.99993896484375,
+              "top": 498.1513888888889,
+              "bottom": 514.151388888889
+            },
+            "sameInk": 272,
+            "font": "bold 14px sans-serif",
+            "fill": "#4ade80",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 370,
+          "h": 334
+        }
+      },
+      "initial": {
+        "t": 0,
+        "beamStatus": 0,
+        "beamOn": 1,
+        "stateSha256": "268bb0518169b0474413794ea964e1eb1e534470dd979c9714ce3517d66e0f80",
+        "inputsSha256": "07bd1cc51e89d05d0a7d5fdec9e9212c8e00a1cf6c6b0c8c39a28489598dc5f9",
+        "view": {
+          "bounds": {
+            "minX": -1.8,
+            "maxX": 1.8,
+            "minY": -1.72,
+            "maxY": 1.88
+          },
+          "width": 370,
+          "height": 334,
+          "scale": 0.7415724107340875,
+          "offsetX": 18.5,
+          "offsetY": 4.75555555555556
+        },
+        "rect": {
+          "x": 11,
+          "y": 236,
+          "width": 370,
+          "height": 334
+        }
+      },
+      "resetPaint": {
+        "screenGreenPixels": 1596,
+        "illuminatedCenterInk": 64,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 99.601806640625,
+              "right": 291.5081024169922,
+              "top": 301.3753472222222,
+              "bottom": 318.3753472222222
+            },
+            "sameInk": 860,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "真实命中",
+            "present": true,
+            "box": {
+              "left": 168.0001220703125,
+              "right": 222.99993896484375,
+              "top": 498.1513888888889,
+              "bottom": 514.151388888889
+            },
+            "sameInk": 272,
+            "font": "bold 14px sans-serif",
+            "fill": "#4ade80",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 370,
+          "h": 334
+        }
+      },
+      "camera": "PASS_VIEW_ONLY"
+    },
+    {
+      "host": "file",
+      "preset": "crt-no-acceleration",
+      "expectedLabel": "未加速 · 无电子束",
+      "gestures": [
+        {
+          "action": "pan",
+          "cameraDelta": [
+            0,
+            58,
+            34
+          ],
+          "t": 0
+        },
+        {
+          "action": "wheel-zoom",
+          "cameraDelta": [
+            0.12001180951933832,
+            24.43697065197074,
+            18.409544189468477
+          ],
+          "t": 0
+        },
+        {
+          "action": "double-click-reset",
+          "cameraDelta": [
+            0,
+            0,
+            0
+          ],
+          "t": 0
+        }
+      ],
+      "consoleErrors": [],
+      "requests": [],
+      "images": [
+        "file-crt-no-acceleration-initial.png",
+        "file-crt-no-acceleration-panned.png",
+        "file-crt-no-acceleration-zoomed.png",
+        "file-crt-no-acceleration-reset.png"
+      ],
+      "initialPaint": {
+        "screenGreenPixels": 1300,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 99.601806640625,
+              "right": 291.5081024169922,
+              "top": 301.3753472222222,
+              "bottom": 318.3753472222222
+            },
+            "sameInk": 860,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "未加速 · 无电子束",
+            "present": true,
+            "box": {
+              "left": 136.8642578125,
+              "right": 256.13580322265625,
+              "top": 498.1513888888889,
+              "bottom": 514.151388888889
+            },
+            "sameInk": 442,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 370,
+          "h": 334
+        }
+      },
+      "initial": {
+        "t": 0,
+        "beamStatus": 1,
+        "beamOn": 0,
+        "stateSha256": "4afa86cb54303fd1c4eabb2b9cbfefc686d9649b93a2c30ca655a559067e96e4",
+        "inputsSha256": "ac144183612cd1ab8812c5455bdffc3f407b3b4cec2cbb47b2535cd52e309983",
+        "view": {
+          "bounds": {
+            "minX": -1.8,
+            "maxX": 1.8,
+            "minY": -1.72,
+            "maxY": 1.88
+          },
+          "width": 370,
+          "height": 334,
+          "scale": 0.7415724107340875,
+          "offsetX": 18.5,
+          "offsetY": 4.75555555555556
+        },
+        "rect": {
+          "x": 11,
+          "y": 236,
+          "width": 370,
+          "height": 334
+        }
+      },
+      "resetPaint": {
+        "screenGreenPixels": 1300,
+        "illuminatedCenterInk": 0,
+        "labels": [
+          {
+            "text": "准静态双轴示波屏 · R=6 cm",
+            "present": true,
+            "box": {
+              "left": 99.601806640625,
+              "right": 291.5081024169922,
+              "top": 301.3753472222222,
+              "bottom": 318.3753472222222
+            },
+            "sameInk": 860,
+            "font": "bold 15px sans-serif",
+            "fill": "#e2e8f0",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          },
+          {
+            "text": "未加速 · 无电子束",
+            "present": true,
+            "box": {
+              "left": 136.8642578125,
+              "right": 256.13580322265625,
+              "top": 498.1513888888889,
+              "bottom": 514.151388888889
+            },
+            "sameInk": 442,
+            "font": "bold 14px sans-serif",
+            "fill": "#fbbf24",
+            "alpha": 1,
+            "withinViewport": true,
+            "withinCanvas": true
+          }
+        ],
+        "canvasPixels": {
+          "w": 370,
+          "h": 334
+        }
+      },
+      "camera": "PASS_VIEW_ONLY"
+    }
+  ],
+  "images": {
+    "web-crt-plate-contact-initial.png": {
+      "sha256": "ff93366b67e9d5769a9b5bc2f068d860030c247186a68b075e938fbb342e96dd",
+      "bytes": 132124
+    },
+    "web-crt-plate-contact-panned.png": {
+      "sha256": "226bb4107217ea6437d9d39f62d17fc82aaeab7d8982fcc66cb86f808925156b",
+      "bytes": 131510
+    },
+    "web-crt-plate-contact-zoomed.png": {
+      "sha256": "45a57ce61ef208423f1932144e4d519552a40cf4922e88f3af5ba14b8388f41b",
+      "bytes": 133143
+    },
+    "web-crt-plate-contact-reset.png": {
+      "sha256": "ff93366b67e9d5769a9b5bc2f068d860030c247186a68b075e938fbb342e96dd",
+      "bytes": 132124
+    },
+    "web-crt-screen-miss-initial.png": {
+      "sha256": "e0f5b46db95802667eb5d70f7fe9ff368f64dd97764c288b19ea0bfc185a36d3",
+      "bytes": 132134
+    },
+    "web-crt-screen-miss-panned.png": {
+      "sha256": "05092b0f4918ce8aba61812587fd6dfd6bf8df3ee78fe65e179d1f4d63d30cad",
+      "bytes": 131316
+    },
+    "web-crt-screen-miss-zoomed.png": {
+      "sha256": "dc3b357023f9fcccc8278a8cc16cc0dc41c9800d26b9d0e384d88625b23bc378",
+      "bytes": 133153
+    },
+    "web-crt-screen-miss-reset.png": {
+      "sha256": "e0f5b46db95802667eb5d70f7fe9ff368f64dd97764c288b19ea0bfc185a36d3",
+      "bytes": 132134
+    },
+    "web-crt-no-acceleration-initial.png": {
+      "sha256": "7ac9b2d6308e9933377b0c48c6e726dbb8a78ae3f1d9d18945b5bc94a1fc67a4",
+      "bytes": 132308
+    },
+    "web-crt-no-acceleration-panned.png": {
+      "sha256": "4fa54f7320947b7fa28686a2bcecd1ef8dc6d419dd79687afd9a7a3b440dbd2a",
+      "bytes": 131640
+    },
+    "web-crt-no-acceleration-zoomed.png": {
+      "sha256": "ad4605371c4a716385e2d0943ad3b691983557322c5949937142def87566ad19",
+      "bytes": 133299
+    },
+    "web-crt-no-acceleration-reset.png": {
+      "sha256": "7ac9b2d6308e9933377b0c48c6e726dbb8a78ae3f1d9d18945b5bc94a1fc67a4",
+      "bytes": 132308
+    },
+    "file-crt-plate-contact-initial.png": {
+      "sha256": "546c2e0d6bd0e2380978670cd75ac793b26520a79153a53269baf11e0eaddfab",
+      "bytes": 69459
+    },
+    "file-crt-plate-contact-panned.png": {
+      "sha256": "da570f9bcddbf996ed8b604c359d8f52796e4e68927a63203ddc3f5922167ff3",
+      "bytes": 69462
+    },
+    "file-crt-plate-contact-zoomed.png": {
+      "sha256": "e66696fd11953d4c7d158bc19a6073a980277e4cd58c8e81c91c83f6328f1c9e",
+      "bytes": 75002
+    },
+    "file-crt-plate-contact-reset.png": {
+      "sha256": "546c2e0d6bd0e2380978670cd75ac793b26520a79153a53269baf11e0eaddfab",
+      "bytes": 69459
+    },
+    "file-crt-screen-miss-initial.png": {
+      "sha256": "06212d145e56ceebe293c497588f1e1c53b7547515f4ed1e78e279eb35e81a6b",
+      "bytes": 69588
+    },
+    "file-crt-screen-miss-panned.png": {
+      "sha256": "b0df76c6436916239c3f03adbc6b1b53fb524ac94ae09ba5ea589510329adaf8",
+      "bytes": 69623
+    },
+    "file-crt-screen-miss-zoomed.png": {
+      "sha256": "b977151ed6dafd5bce4de0dcdd75192b76f1e771ce9105b438e3828932cc9ace",
+      "bytes": 75252
+    },
+    "file-crt-screen-miss-reset.png": {
+      "sha256": "06212d145e56ceebe293c497588f1e1c53b7547515f4ed1e78e279eb35e81a6b",
+      "bytes": 69588
+    },
+    "file-crt-no-acceleration-initial.png": {
+      "sha256": "b7f5f1e44bf3beea65d64abe2ee946800cadddc07e8f736a947cbab725a5eb02",
+      "bytes": 69694
+    },
+    "file-crt-no-acceleration-panned.png": {
+      "sha256": "34c0b9fdbaedb573aef4cf1c0c7f02315ce33c0b360eb0dcad7f0340012a3cd0",
+      "bytes": 69709
+    },
+    "file-crt-no-acceleration-zoomed.png": {
+      "sha256": "7792aec81f9dd07d57bb9b1ab9d270cdf2b05a8db1cbd4a30bb3ff4d88c13ae1",
+      "bytes": 75032
+    },
+    "file-crt-no-acceleration-reset.png": {
+      "sha256": "b7f5f1e44bf3beea65d64abe2ee946800cadddc07e8f736a947cbab725a5eb02",
+      "bytes": 69694
+    }
+  },
+  "html": {
+    "crt-plate-contact": {
+      "sha256": "d50ac2cd529bfff83e3216d5be287d5832d8e9a532e28233d8fe3a7313444751",
+      "bytes": 2188604
+    },
+    "crt-screen-miss": {
+      "sha256": "43ef6175af572b0d62ec076131e437abf72ee7f4fde28072f0dce042816830ad",
+      "bytes": 2188602
+    },
+    "crt-no-acceleration": {
+      "sha256": "e4217238ce11a11554ae607b3a932a94777e86c7f2ab4b91199ff3b02cee0d34",
+      "bytes": 2188606
+    }
+  },
+  "paintGateFailures": [],
+  "browserVersion": "158.0.8127.88",
+  "result": "PASS_CAMERA_AND_CANVAS_PAINT_CHECKS_PENDING_ORIGINAL_INSPECTION"
+}
