@@ -1,0 +1,59 @@
+{
+  "asOf": "2026-12-09T14:41Z",
+  "candidate1": "78617c025a095867e43d5e3ec05f995f8f43015d",
+  "baseline": "87f46b0d45785f27b7f597c43b6d315367d27fcd",
+  "candidate2": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "directSource": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+  "uiSource": "2f9830cf0fa6963386cfe1b9930fcfc652461d93",
+  "status": "ACTIVE_ENGINEERING_CANDIDATE_NOT_RELEASE",
+  "build": {
+    "run": 48325062422,
+    "source": "3036c075d3d324a7d28936a68cfff2417164454a",
+    "dist": 16294814389,
+    "distManifestSHA256": "c48d82032ad64ce311109b54054fbc6dd6b2f0195b8f5267850c373449284a01"
+  },
+  "priorProof": {
+    "run": 48326085243,
+    "source": "75b64864ec21e911cddbacaaf4a68827173882bb",
+    "scopedTypechecks": "2/2",
+    "safeRoutes": "2/2 bases, 3 classroom journeys per base; main entry 349189/349210 gzip bytes; not full E2E",
+    "scopedUnitContracts": "11/11 unique files, 62/62 actual nonzero assertions",
+    "b4": [
+      2499895,
+      2499896
+    ],
+    "vault": {
+      "offlineEncryption": true,
+      "importUnlockSwitch": true,
+      "reloadForget": true,
+      "mockedCiphertext": true,
+      "realKey": "NOT_RUN",
+      "mockProvider": "first bound test reached apply, failed expected custom label because test accidentally matched canonical 405nm stock; next test retains 405nm with independently validated 2.5 visible-light relative intensity."
+    },
+    "compact": {
+      "pass": 4,
+      "expected": 10,
+      "webAt390": "T02 Enter and native-field Escape cleared, Space stolen by studio shortcut. N02 popup moved off diagram but native presentation transport covered it.",
+      "webAt1023": "506.03 square CSS pixels of actual panel intersection from bounding border/rounding; DPR2 690.",
+      "fileAt390": "11,840 square CSS pixels overlap due legacy 220px inline canvas floor.",
+      "status": "six failures retained, new fixes in candidate2; not counted as passes pending second public run."
+    },
+    "gold": {
+      "capture": "4/4 real flagship original sets (11 total captured frames incl. E10 secondary)",
+      "archive": 16295461950,
+      "sha256": "49b4cc0e4779dff48e70f95f663ffb063ef5fd92afe9a7b45147854bbdb752ec",
+      "review": "Zip independently CRC-checked, all originals hashed, 4 reference/current images compared side-by-side. E04 native B chip covers upper edge of Ampere-force label (P01 owns local repair); B3 has educational ray marker, actual refracted geometry and denser/right taller controls; B2 materially different detailed resistor/meter topology and initial graph; E10 brighter and more tightly framed live coils plus live legend; original concept grid/lighting/curves not interchangeable with actual physics. No literal signoff."
+    }
+  },
+  "historicalOnly": {
+    "formal": "176/258",
+    "direct": "31/42 whole / 225/256 paired"
+  },
+  "currentFullProjectPercent": null,
+  "currentFullProjectPercentReason": "No authorized fixed weighting or final independent signature across unlike dimensions. Do not blend scoped counts.",
+  "blocked": [
+    "Real GPU, projection equipment, physical iPad, real keys: NOT_RUN.",
+    "S03 source/checkout/execute excluded; broader unsafe or unapproved modes not added.",
+    "No main, deployment or release; 43-module full stock E2E/whole-archive gates not asserted."
+  ]
+}

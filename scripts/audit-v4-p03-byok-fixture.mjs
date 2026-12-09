@@ -13,7 +13,7 @@ const browser = await launchBrowser();
 const pageOptions = { viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' };
 const mockKey = 'fixture-not-a-real-api-key';
 const target = 'modern-photoelectric-compton';
-const candidate = { schemaVersion: '2.0', modelId: target, title: '405 nm 光电效应', params: { mode: 'photoelectric', cathodeMetal: 'Na', wavelengthNm: 405 } };
+const candidate = { schemaVersion: '2.0', modelId: target, title: '405 nm 光电效应', params: { mode: 'photoelectric', cathodeMetal: 'Na', wavelengthNm: 405, intensityRel: 2.5 } };
 const prompt = '405 nm 紫光照射钠阴极，观察光电效应';
 async function openDrawer(page) {
   const menu = page.getByTestId('btn-ai-copilot-menu');
@@ -112,6 +112,7 @@ try {
   await page.getByTestId('simulation-canvas').waitFor();
   assert.equal(await page.getByTestId('tools-menu').isVisible(), false, 'Tool menu must not obscure applied simulation');
   assert.equal(Number(await page.getByTestId('param-slider-wavelengthNm').inputValue()), 405);
+  assert.equal(Number(await page.getByTestId('param-slider-intensityRel').inputValue()),2.5,'actual reviewed visible-light intensity applied');
   assert.equal(await page.getByTestId('preset-select').inputValue(), '', 'Custom scene must not retain 405 nm preset label');
   assert.equal(await page.getByTestId('preset-select').locator('option:checked').textContent(), '自定义参数');
   await shot(page, '05-applied-physics');
