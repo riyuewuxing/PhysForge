@@ -88,14 +88,14 @@ async function capture(page, host, name) {
 
 async function readActiveState(page, host) {
   const canvasId = host === 'web' ? 'simulation-canvas' : 'sf-canvas';
-  const qId = host === 'web' ? 'param-slider-massRatioQ' : 'sf-param-massRatioQ';
-  const r1Id = host === 'web' ? 'param-slider-r1Ratio' : 'sf-param-r1Ratio';
-  const regimeId = host === 'web' ? 'param-scaleRegime' : 'sf-param-scaleRegime';
+  const qSelector = '[data-testid="' + (host === 'web' ? 'param-slider-massRatioQ' : 'sf-param-massRatioQ') + '"]';
+  const r1Selector = '[data-testid="' + (host === 'web' ? 'param-slider-r1Ratio' : 'sf-param-r1Ratio') + '"]';
+  const regimeSelector = host === 'web' ? '#param-scaleRegime' : '[data-testid="sf-param-scaleRegime"]';
   const result = await page.evaluate(({ canvasId, qId, r1Id, regimeId, host }) => {
     const canvas = document.querySelector('[data-testid="' + canvasId + '"]');
-    const q = document.querySelector('[data-testid="' + qId + '"]');
-    const r1 = document.querySelector('[data-testid="' + r1Id + '"]');
-    const regime = document.getElementById(regimeId);
+    const q = document.querySelector(qId);
+    const r1 = document.querySelector(r1Id);
+    const regime = document.querySelector(regimeId);
     if (!canvas || !q || !r1 || !regime) return null;
     const rendered = host === 'web' ? JSON.parse(canvas.dataset.m10Rendered || 'null') : null;
     const fileMode = host === 'file' ? document.querySelector('[data-testid="sf-param-mode"]')?.value : null;
@@ -111,7 +111,7 @@ async function readActiveState(page, host) {
       scaleRegime: regime.value,
       canvasDataUrl: canvas.toDataURL()
     };
-  }, { canvasId, qId, r1Id, regimeId, host });
+  }, { canvasId, qId: qSelector, r1Id: r1Selector, regimeId: regimeSelector, host });
   assert.ok(result, host + ' is missing the expected native readbacks');
   assert.equal(result.mode, 'binary-lagrange', host + ' must stay on the approved static binary mode');
   assert.equal(result.time, 0, host + ' must remain at t=0');
