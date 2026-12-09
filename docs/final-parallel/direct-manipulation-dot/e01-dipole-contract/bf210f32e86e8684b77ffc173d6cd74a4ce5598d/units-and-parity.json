@@ -1,0 +1,76 @@
+{
+  "source": "bf210f32e86e8684b77ffc173d6cd74a4ce5598d",
+  "runId": 48303138198,
+  "job": 148300446147,
+  "tests": [
+    {
+      "file": "direct-manipulation.test.ts",
+      "passed": 5
+    },
+    {
+      "file": "engine.test.ts",
+      "passed": 13
+    },
+    {
+      "file": "live-equipotential.test.ts",
+      "passed": 5
+    },
+    {
+      "file": "native-worksheet.test.ts",
+      "passed": 9
+    },
+    {
+      "file": "oppositeDipolePresentation.test.ts",
+      "passed": 9
+    },
+    {
+      "file": "potentialProfile.test.ts",
+      "passed": 3
+    }
+  ],
+  "total": 44,
+  "oldNewStateOracleAndCenters": [
+    {
+      "host": "web",
+      "case": "opposite",
+      "state": true,
+      "oracle": true,
+      "centers": true
+    },
+    {
+      "host": "web",
+      "case": "equal",
+      "state": true,
+      "oracle": true,
+      "centers": true
+    },
+    {
+      "host": "web",
+      "case": "equal-nonstock",
+      "state": true,
+      "oracle": true,
+      "centers": true
+    },
+    {
+      "host": "file",
+      "case": "opposite",
+      "state": true,
+      "oracle": true,
+      "centers": true
+    },
+    {
+      "host": "file",
+      "case": "equal",
+      "state": true,
+      "oracle": true,
+      "centers": true
+    },
+    {
+      "host": "file",
+      "case": "equal-nonstock",
+      "state": true,
+      "oracle": true,
+      "centers": true
+    }
+  ]
+}
