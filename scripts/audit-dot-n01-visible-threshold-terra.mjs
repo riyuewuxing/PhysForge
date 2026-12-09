@@ -30,7 +30,7 @@ try{
    else assert.equal(new URL(page.url()).protocol,'file:');
    const canvas=page.getByTestId(offline?'sf-canvas':'simulation-canvas');
    const snap=()=>canvas.evaluate(el=>JSON.parse(el.dataset.quantumRendered||'null'));
-   await page.waitForFunction(id=>{const x=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.quantumRendered||'null');return x?.mode==='photoelectric'&&x.wavelengthNm===405&&x.intensityRel===3&&x.outerTime===0},offline?'sf-canvas':'simulation-canvas');
+   await page.waitForFunction(id=>{const x=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.quantumRendered||'null');return x?.mode==='photoelectric'&&x.wavelengthNm===405&&x.intensityRel===1.4&&x.outerTime===0},offline?'sf-canvas':'simulation-canvas');
    const before=await snap();row.before=before;await capture('initial');
    assert.equal(before.cathodeMetal,'Na'); assert.equal(before.outerTime,0);
    assert.ok(before.currentMa>0&&before.maxKineticEv>0&&before.thresholdPassed===1);
