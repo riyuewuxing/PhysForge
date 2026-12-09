@@ -1,88 +1,100 @@
-name: DOT direct S02 Hall Web open-editor repro R17
-
+name: PhysForge S02 compact Hall Web actual editor
 on:
   push:
-    branches:
-      - cloud/v4-direct-dot-s02-hall-web-r17
-    paths:
-      - 'scripts/audit-dot-direct-s02-hall-open-r17.mjs'
-      - 'simulations/stse-em-devices-suite/plugin.ts'
-  workflow_dispatch:
-
+    branches: ['cloud/v4-direct-dot-s02-hall-web-r17']
+    paths: ['.github/workflows/v4-dot-direct-s02-hall-open-r17.yml']
 permissions:
   contents: read
   actions: read
-
 jobs:
-  hall-web-open-editor:
+  web:
     if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      VITE_BASE_PATH: /PhysForge/
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
             !/simulations/stse-em-launch-regen-brake/
-          sparse-checkout-cone-mode: false
-      - name: Assert S03 source is absent and remove its registry hooks for this scoped fixture
-        shell: bash
-        run: |
-          test ! -e simulations/stse-em-launch-regen-brake
-          python3 - <<'PY'
-          from pathlib import Path
-
-          registry = Path("simulations/registry.ts")
-          text = registry.read_text()
-          import_line = "import { stseEmLaunchRegenBrakePlugin } from './stse-em-launch-regen-brake/plugin.js';\n"
-          entry_line = "  erasePluginType(stseEmLaunchRegenBrakePlugin),\n"
-          assert text.count(import_line) == 1, "exact S03 registry import not found uniquely"
-          assert text.count(entry_line) == 1, "exact S03 registry entry not found uniquely"
-          text = text.replace(import_line, "").replace(entry_line, "")
-          assert "stseEmLaunchRegenBrakePlugin" not in text
-          registry.write_text(text)
-
-          catalog = Path("simulations/catalog.ts")
-          text = catalog.read_text()
-          id_line = "      id: 'stse-em-launch-regen-brake',"
-          id_at = text.index(id_line)
-          start = text.rfind("  {", 0, id_at)
-          end = text.index("  },", id_at) + len("  },")
-          assert start >= 0 and end > id_at
-          text2 = text[:start] + text[end:]
-          assert "id: 'stse-em-launch-regen-brake'" not in text2
-          catalog.write_text(text2)
-
-          assert not Path("simulations/stse-em-launch-regen-brake").exists()
-          print("S03 directory excluded; only its exact registry and catalog hooks removed from the temporary public test checkout.")
-          PY
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
-      - name: Enable pinned package manager
+      - name: Prepare approved isolated fixture
         run: |
-          corepack enable
-          corepack prepare pnpm@10.30.1 --activate
-          pnpm --version
-      - name: Install workspace dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
-      - name: Record exact source and build the scoped Web bundle
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
         run: |
-          printf 'source=%s\n' "$(git rev-parse HEAD)"
-          sha256sum simulations/stse-em-devices-suite/plugin.ts scripts/audit-dot-direct-s02-hall-open-r17.mjs
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin current direct hosts without adopting Chat UI
+        run: |
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 74c22781c93337dca066b22ae2c88192dfdc5e59
+      - name: Typecheck and build exact scoped web
+        run: |
+          pnpm --filter @physforge/web typecheck
           pnpm --filter @physforge/web build
-      - name: Observe exact 390x844 Hall Web open-editor placement before product change
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - name: Actual compact Hall Web diagram and native editor
         env:
           PHYSFORGE_EXPECT_HALL_EDITOR_OVERLAP: observe
-        run: node scripts/audit-dot-direct-s02-hall-open-r17.mjs
+        run: |
+          node --check scripts/audit-dot-direct-s02-hall-open-r17.mjs
+          timeout 150 node scripts/audit-dot-direct-s02-hall-open-r17.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-s02-hall-open-r17-${{ github.run_id }}
-          path: artifacts/dot-direct-s02-hall-open-r17/
-          if-no-files-found: warn
+          name: dot-direct-s02-hall-open-r17
+          path: |
+            artifacts/premerge/
+            artifacts/dot-direct-s02-hall-open-r17/
+          if-no-files-found: error
           retention-days: 14
