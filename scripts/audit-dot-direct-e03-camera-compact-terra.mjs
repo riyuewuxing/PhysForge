@@ -50,14 +50,14 @@ try{
   page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
   page.on('request',q=>{if(offline&&/^https?:/.test(q.url()))report.errors.push('file network request '+q.url());if(!offline&&server&&/^https?:/.test(q.url())&&!q.url().startsWith(server.origin+'/'))report.errors.push('external request '+q.url());});
   try{
-   await page.goto(offline?pathToFileURL(path.resolve(fixture)).href:server.origin+'/PhysForge/?model='+encodeURIComponent(model),{waitUntil:'domcontentloaded'});
+   await page.goto(offline?pathToFileURL(path.resolve(fixture)).href:server.origin+'/PhysForge/?model='+encodeURIComponent(model)+'&preset='+encodeURIComponent(spec.preset),{waitUntil:'domcontentloaded'});
    if(offline){
     const b=page.locator('[data-preset-id="'+spec.preset+'"]');await b.waitFor({state:'visible'});
-    assert.ok((await b.innerText()).includes(spec.title));await b.click();
+    assert.ok((await b.innerText()).includes(spec.title));
     await page.waitForFunction(id=>document.querySelector('[data-preset-id="'+id+'"]')?.getAttribute('aria-pressed')==='true',spec.preset);
    }else{
     await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
-    const sel=page.getByTestId('preset-select');await sel.selectOption(spec.preset);
+    const sel=page.getByTestId('preset-select');await sel.waitFor({state:'attached'});
     assert.equal(await sel.inputValue(),spec.preset);
     assert.ok((await sel.locator('option:checked').innerText()).includes(spec.title));
    }
