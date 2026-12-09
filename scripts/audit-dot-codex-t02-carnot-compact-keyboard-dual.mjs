@@ -408,11 +408,13 @@ async function runHost(browser, origin, host) {
     const imageHash = step => row.screenshots.find(item => item.file === `${host}-${step}.png`)?.sha256 ?? null;
     row.keyboard.ownerOpenScreenshotSha256 = imageHash('owner-open');
     row.keyboard.afterEscapeScreenshotSha256 = imageHash('after-escape');
-    row.keyboard.escapeChangedViewportPixels = row.keyboard.ownerOpenScreenshotSha256 !== row.keyboard.afterEscapeScreenshotSha256;
+    row.keyboard.escapeChangedViewportPixels = row.keyboard.escapeDismissed
+      ? row.keyboard.ownerOpenScreenshotSha256 !== row.keyboard.afterEscapeScreenshotSha256
+      : null;
     row.visualFindings = [];
     if (row.stages.ownerDuringOpening.geometry.owner.topCenterHit?.isOwnerTopmost === false) row.visualFindings.push('scene-native owner center is visually obscured by another topmost control while the inspector is open');
     if (row.stages.ownerDuringOpening.geometry.owner.popup?.visible && row.stages.ownerDuringOpening.geometry.owner.popup.topCenterHit?.isOwnerTopmost === false) row.visualFindings.push('expanded editor popup center is not topmost during keyboard opening');
-    if (!row.keyboard.escapeChangedViewportPixels) row.visualFindings.push('Escape changed expanded state and returned focus, but the original viewport screenshot hash was unchanged');
+    if (row.keyboard.escapeDismissed && !row.keyboard.escapeChangedViewportPixels) row.visualFindings.push('Escape changed expanded state and returned focus, but the original viewport screenshot hash was unchanged');
     if ((row.stages.panelOpenOwnerClosed.geometry.panelCanvasIntersection?.areaCssPx2 ?? 0) > 0) row.visualFindings.push('open inspector intersects the scene canvas at the compact viewport');
     const comparisonKeys = ['selected', 'summaryTime', 'status'];
     if (row.initial.readoutText !== null && row.final.readoutText !== null) comparisonKeys.push('readoutText');
@@ -425,7 +427,7 @@ async function runHost(browser, origin, host) {
     row.keyboardOnly = true;
     row.outcome = row.initialStockValid && row.selectedPresetVerified && row.panel.visibleAfter && row.ownerPresent && row.keyboard.ownerFocused &&
       row.keyboard.openedBySpace && row.keyboard.firstFieldFocusedByTab && row.keyboard.escapeDismissed &&
-      row.keyboard.firstFieldValueMatchesStock && row.keyboard.focusReturnedToOwner && row.stateUnchangedThroughKeyboard && row.panelStillOpenAfterEscape
+      row.keyboard.firstFieldValueMatchesStock && row.keyboard.focusReturnedToOwner && row.stateUnchangedThroughKeyboard && row.panelStillOpenAfterEscape && row.network.length === 0
       ? (row.visualFindings.length ? 'PASS_SCOPED_KEYBOARD_STATIC_READBACK_WITH_VISUAL_FINDINGS' : 'PASS_SCOPED_KEYBOARD_STATIC_READBACK')
       : 'HOLD_SCOPED_KEYBOARD_OR_VISUAL_FINDING';
   } catch (error) {
@@ -462,6 +464,10 @@ async function main() {
       fileOutcome: file.outcome,
       webPanelCanvasIntersection: web.stages.panelOpenOwnerClosed?.geometry.panelCanvasIntersection ?? null,
       filePanelCanvasIntersection: file.stages.panelOpenOwnerClosed?.geometry.panelCanvasIntersection ?? null,
+      webOwnerBeforePanel: web.stages.beforePanel?.geometry.owner ?? null,
+      fileOwnerBeforePanel: file.stages.beforePanel?.geometry.owner ?? null,
+      webEscapeChangedViewportPixels: web.keyboard.escapeChangedViewportPixels ?? null,
+      fileEscapeChangedViewportPixels: file.keyboard.escapeChangedViewportPixels ?? null,
       webCanvasInkUnderPanel: web.stages.panelOpenOwnerClosed?.geometry.rawCanvasInkUnderPanel ?? null,
       fileCanvasInkUnderPanel: file.stages.panelOpenOwnerClosed?.geometry.rawCanvasInkUnderPanel ?? null,
       webOwnerCenterTopmost: web.stages.panelOpenOwnerClosed?.geometry.owner.topCenterHit ?? null,
@@ -478,8 +484,10 @@ async function main() {
       status: report.status, source: SOURCE, hosts: report.hosts.map(row => ({host:row.host,outcome:row.outcome,
         keyboard:row.keyboard,stateUnchangedThroughKeyboard:row.stateUnchangedThroughKeyboard,
         selectedPresetFromOpenPanel:row.selectedPresetFromOpenPanel ?? null,
+        externalRequestAttempts:row.network,
         visualFindings:row.visualFindings ?? [],stateDifferences:row.stateDifferences ?? null,error:row.error ?? null,
         panelCanvasIntersection:row.stages.panelOpenOwnerClosed?.geometry.panelCanvasIntersection,
+        ownerBeforePanel:row.stages.beforePanel?.geometry?.owner ?? null,
         ownerBeforeOpening:row.stages.ownerBeforeOpening?.owner ?? null,
         ownerDuringOpening:row.stages.ownerDuringOpening?.geometry?.owner ?? null,
         ownerAfterEscape:row.stages.afterEscape?.geometry?.owner ?? null,
