@@ -408,7 +408,14 @@ export const emInductionDoubleRodPlugin = Object.assign(defineSimulationPlugin<
       id:'rod2-inputs',label:'杆 2 · 质量与内阻',keys:['mass2','rodResistance2'],
       position:{x:g.x2,y:0},requiredLayer:'rods'
     });
-    const field=inductionFieldPoints(p).find(q=>q.x===0&&q.y===0);
+    // Attach B to an actual field mark, not to the red force label. On the
+    // battery drawing the centre mark shares the rod/current/force region.
+    // A lower-right field mark gives the chip its own lane without moving
+    // the rod, arrows, labels, field grid, or (for any other stock) controls.
+    const marks=inductionFieldPoints(p);
+    const field=p.rodMode==='single'&&p.circuitLoad==='battery'
+      ? marks.find(q=>Math.abs(q.x-1.2)<1e-9&&q.y<0)
+      : marks.find(q=>q.x===0&&q.y===0);
     if(Number.isFinite(p.magneticB)&&field)groups.push({
       id:'field-B',label:'匀强磁场 B',keys:['magneticB'],position:{x:field.x,y:field.y},requiredLayer:'railsAndField'
     });
