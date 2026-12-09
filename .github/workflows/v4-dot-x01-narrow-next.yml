@@ -104,6 +104,14 @@ jobs:
           pnpm exec vitest run simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts simulations/exp-mechanics-error-lab/engine.test.ts
           node --check scripts/audit-dot-x01-narrow-next.mjs
           node scripts/audit-dot-x01-narrow-next.mjs
+      - name: Preserve original for visual inspection
+        if: always()
+        run: |
+          if test -f artifacts/x01-narrow-next/file-390-initial.png; then
+            echo 'X01_IMAGE_BEGIN'
+            base64 -w0 artifacts/x01-narrow-next/file-390-initial.png; echo
+            echo 'X01_IMAGE_END'
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
