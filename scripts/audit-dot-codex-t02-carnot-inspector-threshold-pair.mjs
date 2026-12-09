@@ -140,6 +140,13 @@ function assertStock(state, label) {
   for (const [key, value] of Object.entries(EXPECTED)) assert.equal(state.selected[key], value, label + ': ' + key + ' changed');
 }
 
+function assertUnchanged(before, after, label) {
+  assertStock(after, label);
+  assert.deepEqual(after.selected, before.selected, label + ': selected stock values changed');
+  assert.equal(after.readoutsText, before.readoutsText, label + ': physical readouts changed');
+  assert.equal(after.readoutsSha256, before.readoutsSha256, label + ': physical readout digest changed');
+}
+
 async function layoutState(page) {
   return page.evaluate(({ ids, ownerId }) => {
     const byTest = id => id ? document.querySelector('[data-testid="' + id + '"]') : null;
@@ -310,6 +317,17 @@ async function runViewport(browser, origin, viewport) {
     row.initial = await staticState(page);
     assertStock(row.initial, viewport.id + ' initial dismissed');
     row.initialLayout = await layoutState(page);
+    if (viewport.expectedStage) {
+      const measured = JSON.parse(row.initialLayout.canvas.thermalDirectViewport || 'null');
+      row.measuredStageViewport = measured ? { width: measured.width, height: measured.height } : null;
+      assert.equal(row.measuredStageViewport?.width, viewport.expectedStage.width, viewport.id + ': reference stage width mismatch');
+      assert.equal(row.measuredStageViewport?.height, viewport.expectedStage.height, viewport.id + ': reference stage height mismatch');
+    } else {
+      try {
+        const measured = JSON.parse(row.initialLayout.canvas.thermalDirectViewport || 'null');
+        row.measuredStageViewport = measured ? { width: measured.width, height: measured.height } : null;
+      } catch { row.measuredStageViewport = null; }
+    }
     await saveScreenshot(page, row, 'initial');
     row.keyboard.closedOwnerTab = await tabTo(page, OWNER_ID);
     row.closedFocusedState = await layoutState(page);
@@ -327,7 +345,7 @@ async function runViewport(browser, origin, viewport) {
     row.keyboard.panelToggleOpen = { nav: openNav, focusAfterOpen: await activeFocus(page), ariaExpanded: await toggle.getAttribute('aria-expanded') };
     row.openLayout = await layoutState(page);
     row.openState = await staticState(page);
-    assertStock(row.openState, viewport.id + ' inspector open');
+    assertUnchanged(row.initial, row.openState, viewport.id + ' inspector open');
     await saveScreenshot(page, row, 'inspector-open');
 
     row.keyboard.openOwnerTab = await tabTo(page, OWNER_ID);
@@ -343,17 +361,19 @@ async function runViewport(browser, origin, viewport) {
       const editor = { expanded, fieldPresent: fieldCount > 0, fieldValueBefore: fieldCount ? await field.first().inputValue() : null, fieldTab: null, escapeDismissed: false, focusRestoredToOwner: false };
       if (expanded === 'true' && fieldCount > 0) {
         editor.fieldTab = await tabTo(page, 'direct-scalar-value-compressionRatioV2OverV1', 30);
-        await page.keyboard.press('Escape');
-        await page.waitForTimeout(100);
-        editor.escapeDismissed = (await owner.getAttribute('aria-expanded')) === 'false';
-        editor.focusAfterEscape = await activeFocus(page);
-        editor.focusRestoredToOwner = editor.focusAfterEscape.testId === OWNER_ID;
-        editor.fieldValueAfter = await field.first().inputValue().catch(() => null);
+        if (editor.fieldTab.found) {
+          await page.keyboard.press('Escape');
+          await page.waitForTimeout(100);
+          editor.escapeDismissed = (await owner.getAttribute('aria-expanded')) === 'false';
+          editor.focusAfterEscape = await activeFocus(page);
+          editor.focusRestoredToOwner = editor.focusAfterEscape.testId === OWNER_ID;
+          editor.fieldValueAfter = await field.first().inputValue().catch(() => null);
+        }
       }
       row.keyboard.editor = editor;
       row.afterOwnerEscapeLayout = await layoutState(page);
       row.afterOwnerEscapeState = await staticState(page);
-      assertStock(row.afterOwnerEscapeState, viewport.id + ' owner Escape');
+      assertUnchanged(row.initial, row.afterOwnerEscapeState, viewport.id + ' owner Escape');
     }
 
     const closeNav = await tabTo(page, IDS.panelToggle);
@@ -368,7 +388,7 @@ async function runViewport(browser, origin, viewport) {
     row.keyboard.panelToggleDismiss = { nav: closeNav, focusAfterDismiss: await activeFocus(page), ariaExpanded: await toggle.getAttribute('aria-expanded') };
     row.dismissedLayout = await layoutState(page);
     row.dismissedState = await staticState(page);
-    assertStock(row.dismissedState, viewport.id + ' inspector dismissed');
+    assertUnchanged(row.initial, row.dismissedState, viewport.id + ' inspector dismissed');
     await saveScreenshot(page, row, 'inspector-dismissed-final');
 
     row.nodeContinuity = {
