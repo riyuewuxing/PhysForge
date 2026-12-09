@@ -232,7 +232,7 @@
       "run": 48204929119,
       "source": "f5706b7b217b6ea921a1fd962897af42fe8c7ece",
       "artifact": 16237781718,
-      "archiveSha256": "49ace9c9d37717e76d62d420f74322879bcdbe866cf0611ec4b1e0ca0ac8d19"
+      "archiveSha256": "49acec9d7c37717e76d62d420f74322879bcdbe866cf0611ec4b1e0ca0ac8d19"
     },
     "R582": {
       "receipt": "docs/final-parallel/direct-manipulation-dot/R582_E10_REUSE_REAL_GEOMETRY_RAYS.md",
