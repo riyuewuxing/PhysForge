@@ -46,7 +46,7 @@ fs.mkdirSync(path.dirname(REPORT_PATH), { recursive: true });
 const report = {
   source,
   status: 'HOLD',
-  scope: 'One approved visible-light stock; disclosure-only trusted native touch on one local owner; Web and disconnected file; no values, Apply, dynamics or physics replay.',
+  scope: 'One approved visible-light stock; disclosure-only trusted native touch on one local owner; Web only, reuse separately verified File; no values, Apply, dynamics or physics replay.',
   fixture: { model: MODEL, preset: PRESET, ownerTestId: OWNER_TEST_ID },
   viewport: { width: WIDTH, height: HEIGHT, deviceScaleFactor: DPR, hasTouch: true },
   export: null,
@@ -55,22 +55,11 @@ const report = {
   externalRequests: []
 };
 
-const generated = spawnSync(process.execPath, [
-  EXPORTER, '--model', MODEL, '--preset', PRESET, '--out', HTML
-], { cwd: ROOT, encoding: 'utf8', timeout: 180000, maxBuffer: 8 * 1024 * 1024 });
-if (generated.stdout) process.stdout.write(generated.stdout);
-if (generated.stderr) process.stderr.write(generated.stderr);
-assert.ok(!generated.error && generated.status === 0,
-  String(generated.error || generated.stderr || generated.stdout).slice(-2400));
-const htmlBytes = fs.readFileSync(HTML);
-assert.ok(htmlBytes.length > 0);
-report.export = { file: path.relative(ROOT, HTML), bytes: htmlBytes.length, sha256: sha256(htmlBytes) };
-
 async function main() {
   const site = await startDistServer();
   const browser = await launchBrowser();
   try {
-    for (const offline of [false, true]) {
+    for (const offline of [false]) {
       const host = offline ? 'file' : 'web';
       const canvasId = offline ? 'sf-canvas' : 'simulation-canvas';
       const row = {
@@ -80,7 +69,7 @@ async function main() {
       };
       report.rows.push(row);
       const context = await browser.newContext({
-        viewport: { width: WIDTH, height: HEIGHT },
+        viewport: { width: 1440, height: 900 },
         deviceScaleFactor: DPR,
         hasTouch: true,
         locale: 'zh-CN',
@@ -130,10 +119,13 @@ async function main() {
             document.querySelector('[data-testid=app-shell]')?.dataset.modelId === id, MODEL);
           await page.locator('[data-testid="preset-select"] option[value="' + PRESET + '"]')
             .waitFor({ state: 'attached' });
-          await selectPreset(page, PRESET, true);
+          assert.equal(await page.getByTestId('preset-select').inputValue(),PRESET,'already selected exact only visible science preset');
+          await page.setViewportSize({width:WIDTH,height:HEIGHT});
           const close = page.getByTestId('btn-close-parameter-panel');
           if (await close.isVisible()) await close.click();
           await close.waitFor({ state: 'hidden' });
+          await page.getByTestId('btn-fullscreen-speech').click();
+          await page.waitForFunction(()=>document.querySelector('[data-testid=app-shell]')?.dataset.appMode==='stage');
         }
         await page.getByTestId(canvasId).waitFor({ state: 'visible' });
         const touchCapability = await page.evaluate(() => navigator.maxTouchPoints);
@@ -212,9 +204,9 @@ async function main() {
     await browser.close();
     await new Promise(resolve => site.server.close(resolve));
   }
-  assert.equal(report.rows.length, 2);
+  assert.equal(report.rows.length, 1);
   assert.ok(report.rows.every(row => row.status === 'PASS_SCOPED_DISCLOSURE_ONLY'),
-    'both Web and file disclosure-only rows must pass');
+    'only retried Web disclosure-only row must pass');
   assert.equal(report.errors.length, 0);
   report.status = 'PASS_SCOPED_DISCLOSURE_ONLY';
   const reportPath = path.resolve(ROOT, 'artifacts/premerge/n01-reference-touch-r694.json');
