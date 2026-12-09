@@ -185,8 +185,8 @@ const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&target
 const initialApparatusDrag=eddySlice||advancedSlice||inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||wireSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
-const nativeCameraGestures=eddySlice||turntableSlice||wireSlice||springSlice||generatorSlice||verticalSlice||equilibriumSlice||advancedSlice||inductionScope||mechanicsSlice||atomicSlice||odeSlice||constrainedSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
-const directCanvasSlice=opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
+const nativeCameraGestures=transformerSlice||eddySlice||turntableSlice||wireSlice||springSlice||generatorSlice||verticalSlice||equilibriumSlice||advancedSlice||inductionScope||mechanicsSlice||atomicSlice||odeSlice||constrainedSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
+const directCanvasSlice=transformerSlice||opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Only reviewed smooth, horizontal classroom rod layouts get native geometry.
 const horizontalInductionGuide=(p:ParamRecord)=>p.frictionMu===0&&p.inclineDeg===0;
 const passiveInductionGuide=(p:ParamRecord)=>p.externalForce===0&&horizontalInductionGuide(p);
@@ -199,9 +199,9 @@ const authoredOdeDirect=(p:ParamRecord)=>p.template==='harmonic-custom'||p.templ
   (p.template==='custom-expr'&&p.exprText==='-(k * x + 2 * x^3) / m - gamma * v + A * cos(w * t)');
 const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||passiveInductionSingle(p)||classroomInductionDouble(p)||classroomInductionDrivenCap(p))&&(!relativitySlice||p.mode==='minkowski-relativity')&&(!orbitCompareSlice||p.mode==='rendezvous')&&(!odeSlice||authoredOdeDirect(p))&&(!wireSlice||p.mode==='faraday-disk')&&(!lcSlice||p.mode==='rlc-ac-resonance')&&(!electroSlice||p.mode==='dipole-point-charges'||p.mode==='uniform-three-point')&&(!mechanicsSlice||p.scenario==='elastic-collision')&&(!circuitSlice||p.topology==='rc-bridge-charge'||p.topology==='series-parallel-dynamic'||p.topology==='divider-lamp'||p.topology==='closed-power');
 // E06 only opts in its physical damped-pendulum classroom apparatus.
-const eddyPendulumCanvasAllowed=(p:ParamRecord)=>!eddySlice||p.mode==='eddy-damping-compare';
+const classroomCanvasModeAllowed=(p:ParamRecord)=>(!eddySlice||p.mode==='eddy-damping-compare')&&(!transformerSlice||p.mode==='multi-tap-transformer');
 // Keep the additional camera behavior inside the already eligible classroom slices.
-const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&eddyPendulumCanvasAllowed(p)&&
+const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&classroomCanvasModeAllowed(p)&&
   (!inductionScope||passiveInductionSingle(p))&&(!mechanicsSlice||directPhaseAllowed(p))&&(!atomicSlice||p.mode==='bohr')&&(!odeSlice||authoredOdeDirect(p))&&(!wireSlice||p.mode==='faraday-disk');
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
@@ -575,7 +575,7 @@ export const SingleFileApp: React.FC = () => {
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.lcBoundsFit(v,safe)){const next=model.fitLcViewport(v,safe);if(next)viewportRef.current=next;}
     }
-    if(transformerSlice&&drawState!==null){
+    if(transformerSlice&&drawState!==null&&!(pm.mode==='multi-tap-transformer'&&rollingManualView.current)){
       const model=targetPlugin as unknown as TransformerSlicePlugin,v=viewportRef.current;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.transformerBoundsFit(v,safe)){const next=model.fitTransformerViewport(v,safe);if(next)viewportRef.current=next;}
@@ -1258,7 +1258,7 @@ export const SingleFileApp: React.FC = () => {
             className={`relative flex-1 rounded-xl overflow-hidden border ${capacitorSlice||electroSlice?'shrink-0 '+(compactLayout?'min-h-[420px]':'min-h-[340px]'):'min-h-[220px]'}`}
             style={{ borderColor: 'var(--pf-border)', backgroundColor: 'var(--pf-canvas-bg)' }}
           >
-            <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&eddyPendulumCanvasAllowed(params)&&(!(inductionScope||mechanicsSlice)||directPhaseAllowed(params))?'touch-none':''}`}
+            <canvas ref={canvasRef} data-testid="sf-canvas" className={`block w-full h-full ${directCanvasSlice&&classroomCanvasModeAllowed(params)&&(!(inductionScope||mechanicsSlice)||directPhaseAllowed(params))?'touch-none':''}`}
               onDoubleClick={e=>{
                 if(!nativeCameraAllowed(latestRef.current.params)||latestRef.current.poeMasked||directDragRef.current||rollingViewGesture.current||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const v=viewportRef.current;rollingManualView.current=false;
@@ -1266,7 +1266,7 @@ export const SingleFileApp: React.FC = () => {
                 drawCanvas();e.preventDefault();
               }}
               onPointerDown={e=>{
-                if(!directCanvasSlice||!eddyPendulumCanvasAllowed(latestRef.current.params)||e.button!==0||latestRef.current.poeMasked||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
+                if(!directCanvasSlice||!classroomCanvasModeAllowed(latestRef.current.params)||e.button!==0||latestRef.current.poeMasked||(capacitorSlice&&latestRef.current.scrubTime!==null))return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current;
                 const cur=latestRef.current,frame=cur.scrubTime!==null?findClosestSnapshot(snapshotsRef.current,cur.scrubTime):snapshotsRef.current[snapshotsRef.current.length-1];
                 const state=frame?.state??simStateRef.current;
@@ -1300,7 +1300,7 @@ export const SingleFileApp: React.FC = () => {
                 canvas.style.cursor='grabbing';drawCanvas();
               }}
               onPointerMove={e=>{
-                if(!directCanvasSlice||!eddyPendulumCanvasAllowed(latestRef.current.params)||latestRef.current.poeMasked)return;
+                if(!directCanvasSlice||!classroomCanvasModeAllowed(latestRef.current.params)||latestRef.current.poeMasked)return;
                 const canvas=e.currentTarget,rect=canvas.getBoundingClientRect(),vp=viewportRef.current,cur=latestRef.current;
                 const pos={x:e.clientX-rect.left,y:e.clientY-rect.top};
                 const points=rollingPointers.current,gesture=rollingViewGesture.current;
@@ -1431,7 +1431,7 @@ export const SingleFileApp: React.FC = () => {
           <div className="text-xs font-bold" style={{color:"var(--pf-accent)"}}>课堂预设速切</div>
           {(waveOpticsSlice||thermoSlice||thermalCycleSlice||quantumSlice||atomicSlice||nuclearSlice||orbitCompareSlice||(regenSlice&&params.mode==='regen-brake'))?<select data-testid={orbitCompareSlice?'sf-f07-presets':regenSlice?'sf-f06-presets':nuclearSlice?'sf-f05-presets':atomicSlice?'sf-f04-presets':quantumSlice?'sf-f03-presets':thermalCycleSlice?'sf-f02-presets':thermoSlice?'sf-f01-presets':'sf-o01-presets'} aria-label="课堂预设" value={activePresetId??''} onChange={e=>{
               const preset=targetPlugin.presets.find(p=>p.id===e.target.value);if(!preset)return;
-              if(waveOpticsSlice||inductionScope||mechanicsSlice||odeSlice||constrainedSlice||advancedSlice||equilibriumSlice||verticalSlice||generatorSlice||springSlice||wireSlice||turntableSlice||eddySlice)rollingManualView.current=false;
+              if(waveOpticsSlice||inductionScope||mechanicsSlice||odeSlice||constrainedSlice||advancedSlice||equilibriumSlice||verticalSlice||generatorSlice||springSlice||wireSlice||turntableSlice||eddySlice||transformerSlice)rollingManualView.current=false;
               setActivePresetId(preset.id);setParams(resolvePluginParams(targetPlugin.paramSchema,preset.params));
               if(preset.visibleLayers?.length)setActiveLayers([...preset.visibleLayers]);
               setIsPlaying(false);setScrubTime(null);setResetNonce(n=>n+1);
