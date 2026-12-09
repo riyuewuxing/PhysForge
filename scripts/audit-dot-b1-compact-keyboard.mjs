@@ -11,14 +11,15 @@ const site=await startDistServer(), browser=await launchBrowser();
 const report={productBaseline:'7c15d83a0d898798d590fa0aa914c2d84d22672d',source:process.env.GITHUB_SHA,scope:'B1 existing stationary classroom stock; 390x640; keyboard focus and non-input no-op; no physics acceptance',hosts:[],errors:[],images:[]};
 const capture=async(page,name)=>{const b=await page.screenshot({path:path.join(out,name)});report.images.push({name,sha256:createHash('sha256').update(b).digest('hex')});};
 async function run(host){
- const context=await browser.newContext({viewport:{width:390,height:640},deviceScaleFactor:1,locale:'zh-CN',offline:host==='file',serviceWorkers:'block'});
+ const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1,locale:'zh-CN',offline:host==='file',serviceWorkers:'block'});
  const page=await context.newPage();page.setDefaultTimeout(12000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  page.on('request',r=>{if(host==='file'&&/^https?:/.test(r.url())) errors.push('offline network '+r.url());});
  const canvasId=host==='file'?'sf-canvas':'simulation-canvas';
  try{
-  if(host==='file'){await page.goto(pathToFileURL(path.resolve(fixture)).href);await page.locator('[data-preset-id="misconception-lorentz-work"]').click();}
+  if(host==='file'){await page.goto(pathToFileURL(path.resolve(fixture)).href);assert.equal(await page.locator('[data-preset-id="misconception-lorentz-work"]').getAttribute('aria-pressed'),'true');}
   else{await page.goto(site.origin+'/PhysForge/?model=builder-composite-em-field');await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId==='builder-composite-em-field');await page.getByTestId('preset-select').selectOption('misconception-lorentz-work');}
+  await page.setViewportSize({width:390,height:640});
   await page.waitForFunction(id=>{const c=document.querySelector('[data-testid="'+id+'"]');return !!c?.dataset.b1Viewport&&Number(c.dataset.b1Time)===0;},canvasId);
   const state=()=>page.getByTestId(canvasId).evaluate(e=>({time:Number(e.dataset.b1Time),viewport:JSON.parse(e.dataset.b1Viewport)}));
   const initial=await state();
