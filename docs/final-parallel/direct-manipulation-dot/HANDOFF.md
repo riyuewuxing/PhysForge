@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R594 actual verified milestone
+
+- **29/42 whole; 224/256 paired; 225 Web; 224 file.** E10 reaches whole direct-specialty closure with a genuine actual custom parallel-wire result and all existing owner/camera constraints; no new stock rows, no formal V4 adjustment. See [R594 evidence](./R594_E10_WHOLE_DIRECT_SPECIALTY.md).
+- E03 safe stationary presentation 27/27, safe N02 fullscreen 3/3 widths and C03 static owner paired. They remain bounded scoped results. E08 actual three missing disconnected compact rows are being checked separately at R593.
+
 ## R592 — Round 8 durable intermediate checkpoint
 
 - Last delivered user checkpoint at Beijing 09:23 was 28/42 whole and 224/256 paired; ledger still **28/42 whole**, **224/256 paired**, **225 Web**, **224 file** at this checkpoint. Native E10 WebGL geometry ray, layer negatives and true touch now witnessed; only the unpreset classroom parallel-wire geometry check remains for E10, running R591. Do not re-run any of its nine paired stocks.
