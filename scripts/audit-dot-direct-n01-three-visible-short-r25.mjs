@@ -21,7 +21,7 @@ assert.match(productCommit ?? '', /^[a-f0-9]{40}$/);
 const productSha = spawnSync('git',['rev-parse',productCommit+':simulations/modern-photoelectric-compton/plugin.ts'],{encoding:'utf8'});
 assert.equal(productSha.stdout.trim(),productBlob,'exact approved N01 plugin blob');
 const width = 390, height = 640;
-const out = path.resolve('artifacts/dot-direct-n01-three-visible-short-r30');
+const out = path.resolve('artifacts/dot-direct-n01-three-visible-short-r31');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 async function fullTitleVisibility(page, offline) {
   const titleElement = offline
@@ -50,7 +50,7 @@ async function fullTitleVisibility(page, offline) {
 
 const report = {
   source, productCommit, productBlob, status:'HOLD',
-  scope:'R30 bounded reference placement final replay: compact 390x640 raw science-pixel and opened/closed owner visibility for the three other approved visible-light classroom presets; no physics replay or parameter edits.',
+  scope:'R31 bounded reference shelf final replay: compact 390x640 raw science-pixel and opened/closed owner visibility for the three other approved visible-light classroom presets; no physics replay or parameter edits.',
   viewport:{width,height,deviceScaleFactor:2},
   exports:[], rows:[], errors:[], external:[]
 };
@@ -196,6 +196,9 @@ async function main() {
             const id=await group.getAttribute('aria-controls');
             const popup=page.locator('[id='+JSON.stringify(id)+']');
             const popupBox=await popup.boundingBox();
+            assert.ok(popupBox && popupBox.x >= 0 && popupBox.y >= 0 &&
+              popupBox.x + popupBox.width <= width + 1 && popupBox.y + popupBox.height <= height + 1,
+              inputKey + ' native editor popover must fit compact viewport: ' + JSON.stringify(popupBox));
             const rawEditor=await rawInk(popupBox);
             const nativeFieldHit=await field.evaluate(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el});
             if(!nativeFieldHit)row.errors.push(inputKey+' actual field hidden after scrolling');

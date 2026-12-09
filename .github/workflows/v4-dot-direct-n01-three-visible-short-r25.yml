@@ -1,4 +1,4 @@
-name: PhysForge N01 visible stocks at compact short viewport R30 bounded reference placement (Lane A)
+name: PhysForge N01 visible stocks at compact short viewport R31 bounded reference shelf (Lane A)
 on:
   push:
     branches: ['cloud/v4-direct-codex-strict-closure']
@@ -15,10 +15,10 @@ jobs:
     timeout-minutes: 45
     env:
       VITE_BASE_PATH: /PhysForge/
-      DOT_N01_PRODUCT_COMMIT: 4b4221d3e6426d0dbd674ec406fceb885f7a6753
-      DOT_N01_PRODUCT_BLOB: 5b960cb857174cf03e196aa0b3509caada31f655
-      DOT_N01_OUTPUT_DIR: artifacts/dot-direct-n01-three-visible-short-r30
-      DOT_N01_FILE_PREFLIGHT_PATH: artifacts/dot-direct-n01-three-visible-short-r30/file-preflight.json
+      DOT_N01_PRODUCT_COMMIT: fff4873f37665120faa50a2a025c2fc7b7db38aa
+      DOT_N01_PRODUCT_BLOB: 23f99c443d3832838340a7b35ea38e2ccd8de566
+      DOT_N01_OUTPUT_DIR: artifacts/dot-direct-n01-three-visible-short-r31
+      DOT_N01_FILE_PREFLIGHT_PATH: artifacts/dot-direct-n01-three-visible-short-r31/file-preflight.json
     steps:
       - uses: actions/checkout@v4
         with:
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-n01-three-visible-short-r30
+          name: dot-direct-n01-three-visible-short-r31
           path: |
             artifacts/premerge/fixture-only-registry.diff
             artifacts/premerge/dist.SHA256SUMS
