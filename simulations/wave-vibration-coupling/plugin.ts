@@ -14,6 +14,8 @@ import {
   type WaveCouplingState
 } from './engine.js';
 
+// A partially invalid projected point is not a gesture: do not commit even its finite coordinate.
+const isFiniteWavePoint = (p:{x:number;y:number}) => Number.isFinite(p.x) && Number.isFinite(p.y);
 const paramSchema: readonly ParamFieldSpec<WaveCouplingParams>[] = [
   {
     key: 'mode',
@@ -360,7 +362,7 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
       position: { x: params.probeX, y: probeY },
       handleKind: 'point',
       color: '#4ade80',
-      onDrag: (wp) => ({
+      onDrag: (wp):Record<string, number> => !isFiniteWavePoint(wp)?{}:({
         probeX: Number(Math.max(-3.5, Math.min(3.5, wp.x)).toFixed(1)),
         ...(params.mode==='interference'||params.mode==='doppler'?{probeY:Number(Math.max(-2.5,Math.min(2.5,wp.y)).toFixed(1))}:{})
       })
@@ -379,12 +381,12 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
         id:'wave-amplitude',label:'纵向拖动波峰 · A='+params.amplitude.toFixed(2)+' m',
         position:{x:crestCoeff*params.wavelength,y:m*params.amplitude},
         handleKind:'point',requiredLayer:'waveform',showLabelWhenIdle:false,color:'#fbbf24',
-        onDrag:wp=>({amplitude:quant(wp.y/m,0,1.2,.05)})
+        onDrag:(wp):Record<string, number>=>!isFiniteWavePoint(wp)?{}:({amplitude:quant(wp.y/m,0,1.2,.05)})
       },{
         id:'wave-wavelength',label:'横向拖动波谷 · λ='+params.wavelength.toFixed(1)+' m',
         position:{x:troughCoeff*params.wavelength,y:-m*params.amplitude},
         handleKind:'point',requiredLayer:'waveform',showLabelWhenIdle:false,color:'#67e8f9',
-        onDrag:wp=>({wavelength:quant(wp.x/troughCoeff,.5,4,.1)})
+        onDrag:(wp):Record<string, number>=>!isFiniteWavePoint(wp)?{}:({wavelength:quant(wp.x/troughCoeff,.5,4,.1)})
       });
     }
     // The model fixes the pair midpoint; dragging either source changes the
@@ -394,7 +396,7 @@ export const waveVibrationCouplingPlugin = Object.assign(defineSimulationPlugin<
         label:'拖动波源 · 对称间距 d='+params.sourceSeparation.toFixed(1)+' m',
         position:{x:sign*params.sourceSeparation/2,y:0},handleKind:'point',
         showLabelWhenIdle:false,color:'#fbbf24',
-        onDrag:wp=>({sourceSeparation:quant(2*sign*wp.x,1,6,.2)})});
+        onDrag:(wp):Record<string, number>=>!isFiniteWavePoint(wp)?{}:({sourceSeparation:quant(2*sign*wp.x,1,6,.2)})});
     }
     return handles;
   },
