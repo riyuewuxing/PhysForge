@@ -193,7 +193,7 @@ async function panelAndOwnerState(page, host) {
         inViewport: !!ownerRect && ownerRect.x < innerWidth && ownerRect.y < innerHeight && ownerRect.right > 0 && ownerRect.bottom > 0,
         ariaExpanded: owner?.getAttribute('aria-expanded') ?? null,
         topCenterHit: centerHit(owner),
-        popup: popup ? { visible: visible(popup), bounds: bounds(popup), text: popup.innerText.trim() } : null,
+        popup: popup ? { visible: visible(popup), bounds: bounds(popup), topCenterHit: centerHit(popup), text: popup.innerText.trim() } : null,
         panelOwnerIntersection: panelRect && ownerRect ? {
           width: Math.max(0, Math.min(panelRect.right, ownerRect.right) - Math.max(panelRect.x, ownerRect.x)),
           height: Math.max(0, Math.min(panelRect.bottom, ownerRect.bottom) - Math.max(panelRect.y, ownerRect.y)),
@@ -215,7 +215,7 @@ async function readStaticState(page, host) {
     assert.ok(data, 'Web source readback is absent');
     const selected = Object.fromEntries(Object.keys(EXPECTED).filter(k => Object.hasOwn(data, k)).map(k => [k, data[k]]));
     const presetValue = await preset.count() ? await preset.inputValue() : null;
-    const readoutText = await readouts.count() ? canonicalText(await readouts.innerText()) : null;
+    const readoutText = await readouts.count() ? canonicalText(await readouts.textContent()) : null;
     const canvasPng = Buffer.from((await canvas.evaluate(el => el.toDataURL('image/png'))).split(',')[1], 'base64');
     return {
       preset: presetValue, model: data.mode === 'cycle-carnot' ? MODEL : 'unexpected',
@@ -227,12 +227,12 @@ async function readStaticState(page, host) {
   const selected = Object.fromEntries(Object.keys(EXPECTED).filter(k => Object.hasOwn(data, k)).map(k => [k, data[k]]));
   const clock = page.getByTestId(ids.clock);
   const summaryTime = Number(await clock.getAttribute('data-sample-time'));
-  const readoutText = canonicalText(await readouts.innerText());
-  const status = canonicalText(await page.getByTestId(ids.status).innerText());
+  const readoutText = canonicalText(await readouts.textContent());
+  const status = canonicalText(await page.getByTestId(ids.status).textContent());
   const canvasPng = Buffer.from((await canvas.evaluate(el => el.toDataURL('image/png'))).split(',')[1], 'base64');
   return {
     preset: await preset.inputValue(), model: MODEL, selected,
-    summaryTime, status, summaryClockText: (await clock.innerText()).trim(),
+    summaryTime, status, summaryClockText: canonicalText(await clock.textContent()),
     readoutText, readoutsSha256: sha(Buffer.from(readoutText)), canvasPngSha256: sha(canvasPng)
   };
 }
@@ -326,12 +326,7 @@ async function runHost(browser, origin, host) {
       ? `${origin}/PhysForge/?model=${MODEL}`
       : pathToFileURL(FILE_HTML).href;
     await page.goto(target, { waitUntil: host === 'web' ? 'domcontentloaded' : 'load' });
-    if (host === 'web') {
-      await page.waitForFunction(model => document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model, MODEL);
-      const presetSelector = page.getByTestId(ids.preset);
-      await presetSelector.waitFor({ state: 'visible' });
-      await presetSelector.selectOption(PRESET);
-    }
+    if (host === 'web') await page.waitForFunction(model => document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model, MODEL);
     await page.waitForFunction(({ canvasId, readoutId, host, presetId, preset }) => {
       const canvas = document.querySelector(`[data-testid="${canvasId}"]`);
       const readout = document.querySelector(`[data-testid="${readoutId}"]`);
@@ -410,6 +405,15 @@ async function runHost(browser, origin, host) {
     }
     row.stages.afterEscape = await capture(page, host, row, 'after-escape');
     row.final = row.stages.afterEscape.state;
+    const imageHash = step => row.screenshots.find(item => item.file === `${host}-${step}.png`)?.sha256 ?? null;
+    row.keyboard.ownerOpenScreenshotSha256 = imageHash('owner-open');
+    row.keyboard.afterEscapeScreenshotSha256 = imageHash('after-escape');
+    row.keyboard.escapeChangedViewportPixels = row.keyboard.ownerOpenScreenshotSha256 !== row.keyboard.afterEscapeScreenshotSha256;
+    row.visualFindings = [];
+    if (row.stages.ownerDuringOpening.geometry.owner.topCenterHit?.isOwnerTopmost === false) row.visualFindings.push('scene-native owner center is visually obscured by another topmost control while the inspector is open');
+    if (row.stages.ownerDuringOpening.geometry.owner.popup?.visible && row.stages.ownerDuringOpening.geometry.owner.popup.topCenterHit?.isOwnerTopmost === false) row.visualFindings.push('expanded editor popup center is not topmost during keyboard opening');
+    if (!row.keyboard.escapeChangedViewportPixels) row.visualFindings.push('Escape changed expanded state and returned focus, but the original viewport screenshot hash was unchanged');
+    if ((row.stages.panelOpenOwnerClosed.geometry.panelCanvasIntersection?.areaCssPx2 ?? 0) > 0) row.visualFindings.push('open inspector intersects the scene canvas at the compact viewport');
     const comparisonKeys = ['selected', 'summaryTime', 'status'];
     if (row.initial.readoutText !== null && row.final.readoutText !== null) comparisonKeys.push('readoutText');
     row.stateDifferences = Object.fromEntries(
@@ -422,7 +426,8 @@ async function runHost(browser, origin, host) {
     row.outcome = row.initialStockValid && row.selectedPresetVerified && row.panel.visibleAfter && row.ownerPresent && row.keyboard.ownerFocused &&
       row.keyboard.openedBySpace && row.keyboard.firstFieldFocusedByTab && row.keyboard.escapeDismissed &&
       row.keyboard.firstFieldValueMatchesStock && row.keyboard.focusReturnedToOwner && row.stateUnchangedThroughKeyboard && row.panelStillOpenAfterEscape
-      ? 'PASS_SCOPED_KEYBOARD_STATIC_READBACK' : 'HOLD_SCOPED_KEYBOARD_OR_VISUAL_FINDING';
+      ? (row.visualFindings.length ? 'PASS_SCOPED_KEYBOARD_STATIC_READBACK_WITH_VISUAL_FINDINGS' : 'PASS_SCOPED_KEYBOARD_STATIC_READBACK')
+      : 'HOLD_SCOPED_KEYBOARD_OR_VISUAL_FINDING';
   } catch (error) {
     row.outcome = 'HOLD_CAPTURE_EXCEPTION';
     row.error = String(error.stack || error);
@@ -472,7 +477,8 @@ async function main() {
     console.log('T02_CARNOT_COMPACT_KEYBOARD_REPORT ' + JSON.stringify({
       status: report.status, source: SOURCE, hosts: report.hosts.map(row => ({host:row.host,outcome:row.outcome,
         keyboard:row.keyboard,stateUnchangedThroughKeyboard:row.stateUnchangedThroughKeyboard,
-        stateDifferences:row.stateDifferences ?? null,error:row.error ?? null,
+        selectedPresetFromOpenPanel:row.selectedPresetFromOpenPanel ?? null,
+        visualFindings:row.visualFindings ?? [],stateDifferences:row.stateDifferences ?? null,error:row.error ?? null,
         panelCanvasIntersection:row.stages.panelOpenOwnerClosed?.geometry.panelCanvasIntersection,
         ownerBeforeOpening:row.stages.ownerBeforeOpening?.owner ?? null,
         ownerDuringOpening:row.stages.ownerDuringOpening?.geometry?.owner ?? null,
