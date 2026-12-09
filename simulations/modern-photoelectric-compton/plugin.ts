@@ -79,9 +79,10 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
       'n01-photo-source':{x:88,y:20,top:compactEditorTop,bottom:350,editorWidth:92},
       'n01-photo-cathode':{x:5,y:20,top:compactEditorTop,bottom:350,editorWidth:92},
       'n01-photo-reference':{
-        x:5,
-        y:sameFrequencyBright?310:60,
-        top:sameFrequencyBright?compactEditorTop:275,bottom:350,editorWidth:108
+        x:sameFrequencyBright?5:180,
+        y:sameFrequencyBright?310:20,
+        top:sameFrequencyBright?compactEditorTop:320,
+        bottom:sameFrequencyBright?350:395,editorWidth:108
       }
     } as const;
     // Preserve the bright stock's accepted lower-left chip. The other visible
