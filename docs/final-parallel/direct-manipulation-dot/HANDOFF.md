@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R652 compact C03 popup fixed with verified canvas originals
+
+- Actual dual-origin native β editor now clears the chart; field and entire Apply are reachable at 390×844, Escape preserves the same classroom frame. [Exact proof](./R652_C03_SCOPED_PAIRED_COMPACT_EDITOR_CLEAR.md). 31/42 whole, 225/256 paired unchanged.
+
 ## R643 verified keyboard and short presentation boundaries
 
 - C03 native compact keyboard cancellation verified on Web and file; opened popup visually covered scientific geometry. N02 exact short Web presentation trigger new HOLD; prior disconnected fix and unchanged Web taller views preserved. See [C03](./R643_C03_KEYBOARD_AND_COMPACT_OPEN_EDITOR.md) and [N02](./R643_N02_SHORT_WEB_OWNER_HOLD.md). Counts unchanged.

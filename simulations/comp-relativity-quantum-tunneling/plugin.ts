@@ -1,4 +1,4 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, type ParamFieldSpec,type TelemetryChannelSpec,type Viewport } from '@physforge/sim-sdk';
 import {relativityItems,relativityDiagram,relativityBounds,relativityViewBounds,fitRelativityViewport,relativityEventPoint,potentialHandle} from './geometry.js';
 import { relativityQuantumPresets } from './presets.js';
 import {
@@ -74,6 +74,23 @@ const keys:Record<RelativityQuantumParams['mode'],readonly string[]>={
   'minkowski-relativity':['gammaFactor','eventXPrime','eventCtPrime','intervalS2','intervalPrimeS2','intervalError','twinStayProperTime','twinTravelerProperTime']
 };
 const sci=(v:number)=>{if(v===0)return '0';const [m,e]=v.toExponential(3).split('e');return m+'\\times 10^{'+Number(e)+'}';};
+// A narrow positive-β classroom view can park the editor left of the lower
+// comparison graph, which keeps the main spacetime square fully visible.
+// The true canonical anchor stays on the upper ct′ axis for other fits.
+function minkowskiDirectGroups(lorentzBeta:number,v?:Viewport){
+  const group={id:'minkowski-boost-speed',label:'参考系速度 β',keys:['lorentzBeta'],position:{x:-2.1+2*lorentzBeta,y:2},requiredLayer:'main'};
+  if(!v||v.width<335||v.width>440||v.height<510||v.height>790||
+    v.height<1.30*v.width||lorentzBeta<0||!Number.isFinite(lorentzBeta))return [group];
+  const mapper=createWorldMapper(v);
+  const top=Math.max(12,mapper.toY(-6.70)),bottom=Math.min(v.height-16,mapper.toY(-9.74));
+  // The lower comparison's vertical reference line is x=-2.1;
+  // within the chosen y range its annotations on the left are local to that line.
+  const diagramDuct=mapper.toX(-2.1)-22;
+  const editorWidth=Math.min(116,Math.floor(diagramDuct-20));
+  if(!Number.isFinite(top+bottom+editorWidth)||bottom-top<66||editorWidth<105)return [group];
+  return [{...group,ownerLane:{x:8,y:top+22,top,bottom,editorWidth}}];
+}
+
 export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulationPlugin<
   RelativityQuantumParams,
   RelativityQuantumState
@@ -146,12 +163,10 @@ export const compRelativityQuantumTunnelingPlugin = Object.assign(defineSimulati
       ...(p.mode==='tdse-tunneling'?{support:potentialSupport(s.potential),N:TDSE_GRID_N,dx:TDSE_DX,energy:s.energyExpectation,initialEnergy:s.initialEnergy,peakDensity:Math.max(...Array.from(s.psiRe,(v,j)=>v*v+s.psiIm[j]!**2))}:
       {event:relativityEventPoint(p),lorentz:solveLorentzInterval(p.lorentzBeta,p.eventX,p.eventCt),turn:{x:5*p.lorentzBeta,ct:5},reunion:{x:0,ct:10}})});
   },
-  getDirectScalarGroups:(p)=>p.mode==='tdse-tunneling'?[ 
+  getDirectScalarGroups:(p,viewport)=>p.mode==='tdse-tunneling'?[ 
     {id:'tdse-initial-packet',label:'初始波包',keys:['waveMomentumK0','packetSigma'],position:{x:-1.296,y:.10},requiredLayer:'main'},
     {id:'tdse-potential-topology',label:'势场结构',keys:['potentialShape','barrierWidth'],position:{x:0,y:-1.10+.10*p.barrierHeightV0},requiredLayer:'main'}
-  ]:[
-    {id:'minkowski-boost-speed',label:'参考系速度 β',keys:['lorentzBeta'],position:{x:-2.1+2*p.lorentzBeta,y:2},requiredLayer:'main'}
-  ],
+  ]:minkowskiDirectGroups(p.lorentzBeta,viewport),
   getControlHandles:(s,p)=>{
     if(s.mode!==p.mode)return [];
     if(p.mode==='minkowski-relativity')return [{id:'spacetime-event',label:'拖动事件 E',position:relativityEventPoint(p),handleKind:'point',requiredLayer:'main',showWhenIdle:false,color:'#4ade80',onDrag:world=>{
