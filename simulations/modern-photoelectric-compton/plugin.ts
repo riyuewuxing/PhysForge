@@ -59,9 +59,10 @@ function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
     ];
   if(!v||!Number.isFinite(p.wavelengthNm)||p.wavelengthNm<380||p.wavelengthNm>780||
     v.width<355||v.width>400||v.height<470||v.height>645||v.height<1.24*v.width)return groups;
+  const shortDiscCanvas=v.width>=369&&v.width<=371&&v.height>=598&&v.height<=602;
   const lanes=[
     {x:6,top:Math.round(v.height*.41),bottom:Math.round(v.height*.58),editorWidth:92},
-    {x:6,top:Math.round(v.height*.19),bottom:Math.round(v.height*.37),editorWidth:92},
+    {x:5,top:Math.round(v.height*(shortDiscCanvas?.055:.19)),bottom:Math.round(v.height*(shortDiscCanvas?.20:.37)),editorWidth:shortDiscCanvas?88:92},
     {x:v.width-86,top:Math.round(v.height*.15),bottom:Math.round(v.height*.36),editorWidth:108}
   ];
   return groups.map((g,index)=>{const l=lanes[index]!;return {...g,ownerLane:{...l,y:l.top+20}}});
