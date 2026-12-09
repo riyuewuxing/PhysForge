@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R628 continuation after 10:23
+
+- Actual compact standalone Flow visual/owner proof passed in isolation and the exact product hunk was integrated. [Proof](./R628_FLOW_FILE_READOUT_CLEARANCE.md). Hall previous proof preserved; other S02 scopes remain OPEN. E10 and B5 are already verified and are not replayed. S01 existing classroom owner layer-gate and narrow safe Bohr check are independent live work packages.
+- Counts remain 31/42 whole, 225/256 paired, six inherited holds, no formal V4 or other-branch change.
+
 ## R625 10:23 recovery checkpoint
 
 - **31/42 whole (73.8%); 225/256 paired (87.9%); 225 Web and 225 disconnected.** Last hour +3 whole/+1 pair, all six earlier excluded rows unchanged. [Auditable checkpoint](./R625_ROUND_8_ACTUAL_EVIDENCE.md).

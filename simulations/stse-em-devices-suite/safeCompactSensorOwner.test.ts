@@ -18,12 +18,13 @@ describe('safe classroom Hall/flow compact local owner contract',()=>{
     expect(slot(normal)).toBeUndefined();
     expect(slot(compact)?.editorWidth).toBe(132);
   });
-  it('does not narrow the other classroom owner whose subtitle layout is still open',()=>{
+  it('uses the verified compact width only for the supported short Flow top lane',()=>{
     const normal=model.getDirectScalarGroups!(flow).find(x=>x.id==='flowmeter-inputs')!;
     const compact=model.getDirectScalarGroups!(flow,makeView(95)).find(x=>x.id===normal.id)!;
     expect(compact.position).toEqual(normal.position);
     expect(compact.keys).toEqual(normal.keys);
     expect(compact.requiredLayer).toBe('main');
-    expect(slot(compact)?.editorWidth).toBeUndefined();
+    expect(slot(normal)).toBeUndefined();
+    expect(slot(compact)?.editorWidth).toBe(132);
   });
 });
