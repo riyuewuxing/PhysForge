@@ -315,8 +315,10 @@ try {
   assert.ok(preWrap.sourceEmfV < 0 && close(postWrap.sourceEmfV, 0),
     'the independent coil source remains sinusoidal and continuous at the sawtooth load endpoint jump');
   const sawtoothAmplitude = values.turnsN * values.magneticB * values.coilAreaS * 2 * Math.PI * values.freqHz;
-  assert.ok(close((sawtoothAmplitude) - (-sawtoothAmplitude), 2 * sawtoothAmplitude),
-    'the independent one-sided sawtooth endpoint limits are +Um and −Um, a 2 Um mathematical jump');
+  const expectedPreWrap = sawtoothAmplitude * (2 * Number(preWrap.referencePhase) - 1);
+  const expectedPostWrap = sawtoothAmplitude * (2 * Number(postWrap.referencePhase) - 1);
+  assert.ok(close(preWrap.uInstV, expectedPreWrap) && close(postWrap.uInstV, expectedPostWrap),
+    'actual samples immediately before and after the discontinuity must match independent one-sided phase values');
   assert.ok(preWrap.uInstV > 0.85 * sawtoothAmplitude && postWrap.uInstV < -0.9 * sawtoothAmplitude,
     'the actual samples immediately before and after the discontinuity must approach opposite sawtooth endpoints');
   const signedSamples = report.samples.filter(s => s.label === 'step-08' || s.label === 'step-23');
