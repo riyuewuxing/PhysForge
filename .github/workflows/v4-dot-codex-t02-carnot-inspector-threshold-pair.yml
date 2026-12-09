@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git config --get core.sparseCheckout)" = true
-          test "$(git config --get core.sparseCheckoutCone)" = false
+          test "$(git config --bool core.sparseCheckoutCone || printf 'false')" = false
           mkdir -p artifacts/premerge artifacts/dot-codex-t02-carnot-threshold-pair
           cp .git/info/sparse-checkout artifacts/premerge/sparse-checkout-patterns.txt
           cat artifacts/premerge/sparse-checkout-patterns.txt
