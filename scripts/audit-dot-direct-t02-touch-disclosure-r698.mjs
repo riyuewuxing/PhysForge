@@ -23,7 +23,7 @@ const BASE_SHA='e21c275cb25ecd826623ee29061ef1609def37aa';
 const MODEL='thermo-cycles-kinetic-md';
 const PRESET='md-400-pollen';
 const OWNER_ID='direct-scalar-md-ensemble-inputs';
-const FIRST_FIELD_ID='direct-scalar-value-particleCountN';
+const FIRST_FIELD_ID='direct-scalar-value-brownianPollen';
 const WIDTH=1024, HEIGHT=768, DPR=2;
 const PINS={
   'simulations/thermo-cycles-kinetic-md/plugin.ts':'45b7e7f18fde4bdc03a0ad2ee06eaa6369791d4f',
@@ -194,7 +194,7 @@ async function main(){
     const first=editor.locator('input,select').first();
     await first.waitFor({state:'visible'});
     const firstFieldId=await first.getAttribute('data-testid');
-    assert.equal(firstFieldId,FIRST_FIELD_ID,'the native first field is the authored particle-count control');
+    assert.equal(firstFieldId,FIRST_FIELD_ID,'the first real native field in this authored MD owner is the pollen checkbox');
     const firstBox=await first.boundingBox();
     assert.ok(firstBox&&firstBox.width>0&&firstBox.height>0,'native first field is visible');
     const firstPoint={x:firstBox.x+firstBox.width/2,y:firstBox.y+firstBox.height/2};
@@ -211,7 +211,7 @@ async function main(){
     const afterOpen=await opaqueCanvasSnapshot(canvas);
     report.opaqueState.afterOpenSha256=sha(JSON.stringify(afterOpen));
     assert.deepEqual(afterOpen,before,'touch disclosure leaves the exact existing rendered/direct-target snapshot unchanged');
-    await realPage.keyboard.press('Escape');
+    await first.press('Escape');
     await realPage.waitForFunction(id=>document.querySelector('[data-testid="'+id+'"]')?.getAttribute('aria-expanded')==='false',OWNER_ID);
     report.inspectorOpenAfterClose=await inspector.isVisible();
     report.inspectorBoundsAfterClose=await inspector.boundingBox();
