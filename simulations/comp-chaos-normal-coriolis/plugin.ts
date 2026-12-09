@@ -138,7 +138,12 @@ export const compChaosNormalCoriolisPlugin = Object.assign(defineSimulationPlugi
         }
       }
       return [{id:'normal-mode-inputs',label:'简正模初值与弹簧',keys:['normalExcite','m1Kg','springKw','springKc'],
-        position,requiredLayer:'main'}];
+        position,requiredLayer:'main',
+        // Only the tall portrait classroom oscillator offers a measured
+        // single-form shelf. Do not extrapolate this to the short file host.
+        ...(vp&&vp.width>=325&&vp.width<=355&&vp.height>=700&&vp.height<=800&&
+          createWorldMapper(vp).toY(1.55)>=90?
+          {ownerLane:{x:6,y:createWorldMapper(vp).toY(-2.89)+19,top:6,bottom:82,editorWidth:195}}:{})}];
     }
     const frames=coriolisFrames(state,p);
     return [{id:'coriolis-inputs',label:'旋转系初始条件',keys:['diskOmegaRadps','puckSpeedMps'],
