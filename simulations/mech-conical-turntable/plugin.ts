@@ -305,11 +305,11 @@ function renderTurntableCanvas(ctx:CanvasRenderingContext2D,s:ConicalTurntableSt
 function conicalConditionsShelf(v:Viewport){
   const {width:w,height:h}=v,y=createWorldMapper(v).toY(1.1);
   if(w>=380&&w<=410&&h>=605&&y>=235)return {x:8,y:125,top:143,bottom:211,editorWidth:190};
-  if(w>=358&&w<=382&&h>=323&&h<=345&&Math.abs(y-h*.33)<12)
+  if(w>=358&&w<=382&&h>=323&&h<=345&&y>h*.43&&y<h*.51)
     return {x:6,y:134,top:30,bottom:98,editorWidth:190};
-  if(w>=650&&w<=710&&h>=380&&h<=418&&Math.abs(y-h*.33)<14)
+  if(w>=650&&w<=710&&h>=380&&h<=418&&y>h*.40&&y<h*.50)
     return {x:6,y:72,top:90,bottom:166,editorWidth:195};
-  if(w>=970&&w<=1080&&h>=720&&h<=800&&Math.abs(y-h*.40)<25)
+  if(w>=970&&w<=1080&&h>=720&&h<=800&&y>h*.43&&y<h*.51)
     return {x:6,y:202,top:66,bottom:184,editorWidth:218};
   return undefined;
 }
