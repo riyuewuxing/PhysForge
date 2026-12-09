@@ -259,6 +259,13 @@ export const emAcFieldOscilloscopePlugin = Object.assign(defineSimulationPlugin<
       getVelocity: (s,p)=>p.mode==='equivalent-gravity'?{x:equivalentMetrics(s,p).L*Math.cos(s.theta)*s.omega,y:equivalentMetrics(s,p).L*Math.sin(s.theta)*s.omega}:{x:0,y:0}
     }
   ],
+  getDirectScalarGroups:params=>{
+    if((params.mode!=='ac-square-wave'&&params.mode!=='ac-sine-wave')||
+      ![params.periodT,params.accelA0].every(Number.isFinite))return [];
+    const scene=acLaneGeometry(createInitialState(params)),center=(scene.left+scene.right)/2;
+    return [{id:'ac-classroom-wave',label:'交变波形初始量',keys:['periodT','accelA0'],
+      position:{x:center+.23*scene.span,y:2.58*scene.dy},requiredLayer:'mainStage'}];
+  },
   getControlHandles: (state, params) => {
     // Field/bob edits change the fixed Hamiltonian or initial conditions. Do
     // not expose either control after the experiment has begun.
