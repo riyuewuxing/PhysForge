@@ -1,8 +1,8 @@
-name: PhysForge E06 classroom damping native presentation (R541)
+name: PhysForge M04 static classroom mass only (R543)
 on:
   push:
     branches: ['cloud/v4-direct-manipulation-dot']
-    paths: ['.github/workflows/v4-dot-direct-e06-responsive-owner-r541.yml']
+    paths: ['.github/workflows/v4-dot-direct-m04-classroom-mass-r543.yml']
 permissions:
   contents: read
   actions: read
@@ -18,7 +18,6 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          fetch-depth: 20
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -99,17 +98,17 @@ jobs:
           fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
           fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
           JS
-      - name: One E06 scoped existing benign stock: visible groups and layer ownership
+      - name: Only the explicitly allowed horizontal classroom stock before motion
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          node --check scripts/audit-dot-direct-e06-responsive-owner.mjs
-          timeout 780 node scripts/audit-dot-direct-e06-responsive-owner.mjs
+          node --check scripts/audit-dot-direct-m04-classroom-mass-r543.mjs
+          timeout 170 node scripts/audit-dot-direct-m04-classroom-mass-r543.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dot-direct-e06-responsive-owner
+          name: dot-direct-m04-classroom-mass
           path: |
             artifacts/premerge/
-            artifacts/dot-direct-e06-responsive-owner/
+            artifacts/dot-direct-m04-classroom-mass/
           if-no-files-found: error
           retention-days: 14

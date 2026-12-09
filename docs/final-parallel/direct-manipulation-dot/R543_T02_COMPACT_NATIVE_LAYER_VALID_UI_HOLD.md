@@ -1,0 +1,7 @@
+# R543: T02 compact Web layer restoration verified; actual overlap HOLD
+
+[R540 public run](https://github.com/riyuewuxing/PhysForge/actions/runs/48197364798), source `64044a16fecc7342af0888acbe0713ba05d83d83`, artifact 16234935687, CRC-clean ZIP `978dff5f6ffe7230a8c771fb81fff09fc01bf90a2500c16b1c2dbace91a89bd4`, report `f37d945ed205895bfdf497b23def9851feac75a8042e50eb6243e334d588be3d`. All seven screenshot files were matched. Real native layer toggle: same stable camera/physical state, exact raw canvas bytes SHA `a007c7da078b2a78f67bcb3e75d1b2c9871ea7c59db33397b5753d6da05ce83b` before/after and independently changed while hidden, `e486735c65c7c163eda8ff94c431aae6d62bfde24f5fa8b42032be60e1b402b8`. This is a true scoped compact layer pass, not a pass for UI overlap.
+
+At actual 1024×768/DPR2, panel covered 136,800 CSS px² of the full viewport canvas; actual readout region overlapped 63,308.8125 CSS px². The retained `web-compact-inspector-open.png` measures this; independent physical model inputs did not change. Shared panel/placement is another lane's ownership; no alteration or reclassification: T02 whole remains OPEN (seven paired native/physics rows). See R449 run 48179975410 for genuine disconnected time lock, reused without duplicate.
+
+The R541 malformed unexecuted YAML file was removed from the working branch after its corrected R542 replacement; historical receipts remain available in pinned refs. M04 uses only an independent scoped static classroom mass fixture; formal ledgers unchanged.
