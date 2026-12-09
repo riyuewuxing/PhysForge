@@ -3,7 +3,7 @@
 **Review source:** R638 `bd260d9cbb1fa5d2bdc80965bc604a063bba95dd`.  
 **Scope:** only the four already-approved visible-light N01 classroom stocks and one safe synthetic N03 stock `half-life-mc-ensemble`. This is a read-only evidence reconciliation. No browser, build, workflow, product, UI, ledger, main-ref, or local-user-device work was performed.
 
-For this index only: **G** = geometry/presentation; **S** = scientific/physical evidence; **D** = direct/native interaction; **O** = observable/readout evidence.
+For this index only: **G** = geometry/presentation; **S** = scientific/physical evidence; **D** = direct/native interaction; **O** = observable/readout evidence. These are index labels, not a new project gate definition.
 
 ## N01 — four visible classroom stocks
 
@@ -12,12 +12,14 @@ Exact allowed stock set, from `N01_COMPACT_OWNER_AUDIT_R601.md`:
 
 | Stock | G / D / O evidence | S evidence and limits |
 |---|---|---|
-| `photoelectric-sodium-violet` | Included in R558's four-stock 32-case Stage/Web + disconnected-file presentation matrix and R609's four-stock 390×844 Web/File owner/editor matrix. | The scoped R542/R545 records cover corrected visible 405 nm classroom rows and their native readbacks. They do not provide a separate per-stock numerical assertion in the summary text, so this index does not assign a unique equation result to this stock. |
-| `photoelectric-red-below-cutoff` | Same shared R558/R609 presentation and owner evidence for this stock. | R538's scoped red row, cited in R542, is 650 nm; independent photon energy is 1.907449 eV versus the 4.31 eV zinc teaching work function. Intensity 2→2.5 leaves current at zero and does not invent a stopping value. Important: R538's overall workflow conclusion is **failure**; only the specific red-row result later recorded in R542 is reused, not an overall run PASS. |
-| `photoelectric-shutter-closed` | Same shared R558/R609 presentation and owner evidence. | R545 records the visible 405 nm shutter opening with actual current 0→2.220072 mA; this is a scoped readout result, not new physics replay. |
-| `photoelectric-same-frequency-bright` | Same shared R558/R609 presentation and owner evidence. | R545 records the same-frequency 405 nm intensity change 3→2.5, current 6.660216→5.550180 mA, and unchanged 0.701338 V stopping magnitude. |
+| `photoelectric-sodium-violet` | Included in R558's four-stock 32-case Stage/Web + disconnected-file presentation matrix and R609's four-stock 390×844 Web/File owner/editor matrix. | R542/R545 summarize two 405 nm visible-light comparison rows, but their summaries do not identify each physical row by this stock ID. No unique numerical claim is attributed to this stock here. |
+| `photoelectric-red-below-cutoff` | Same shared R558/R609 presentation and owner evidence for this stock. | R542 cites the specific 650 nm red row: independent photon energy is 1.907449 eV versus the 4.31 eV zinc teaching work function; intensity 2→2.5 leaves current at zero and does not invent a stopping value. Important: R538's overall workflow conclusion is **failure**; only the specific red-row result later recorded in R542 is reused, not an overall run PASS. |
+| `photoelectric-shutter-closed` | Same shared R558/R609 presentation and owner evidence. | R545 reports an open-shutter 405 nm result, but its summary does not name the associated preset ID. Kept as aggregate 405 nm evidence below rather than uniquely assigned to this stock. |
+| `photoelectric-same-frequency-bright` | Same shared R558/R609 presentation and owner evidence. | R545 reports a same-frequency 405 nm intensity result, but its summary does not name the associated preset ID. Kept as aggregate 405 nm evidence below rather than uniquely assigned to this stock. |
 
-**Shared N01 presentation/direct evidence:** R558 is eight model/host combinations at four widths (32 display cases), with 48 original images and four exact disconnected HTML exports; native source/cathode readback was unchanged on entry/back. R609 separately covers all four stocks on both Web and disconnected File at 390×844: eight originals, four disconnected exports, native owner/editor hit, no-change and Escape. These prove only their stated visible-light classroom scope. R563 explicitly leaves whole N01 **OPEN**; no count or formal acceptance is changed here.
+**Shared N01 presentation/direct evidence:** R558 is eight model/host combinations at four widths (32 display cases), with 48 original images and four exact disconnected HTML exports; native source/cathode readback was unchanged on entry/back. R609 separately covers all four stocks on both Web and disconnected File at 390×844: eight originals, four disconnected exports, native owner/editor hit, no-change and Escape. These prove only their stated visible-light classroom scope.
+
+**Aggregate N01 science evidence:** R542/R545 together report two corrected visible 405 nm classroom rows: an open-shutter current change 0→2.220072 mA, and a same-frequency intensity change 3→2.5 with current 6.660216→5.550180 mA and unchanged stopping magnitude 0.701338 V. The receipt summaries do not map those two readouts to exact stock IDs, so they are not used here as per-stock proof. R563 explicitly leaves whole N01 **OPEN**; no count or formal acceptance is changed here.
 
 ## N03 — one synthetic half-life classroom stock
 
