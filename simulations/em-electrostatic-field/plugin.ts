@@ -244,6 +244,56 @@ const allChannels:readonly TelemetryChannelSpec[]=[
   {key:'vy',label:'横向速度 vy',unit:'m/s',color:'#f472b6'},
   {key:'tubeWork',label:'板内电场功 W',unit:'J',color:'#fbbf24'}
 ];
+// Compact Web only: the passive field magnitude needs a stable lane above the
+// particle-local charge editor. Keep the authored field arrow, other label
+// positions and the independent desktop / standalone label resolver intact.
+function drawCompactUniformFieldReadout(
+  ctx: CanvasRenderingContext2D, labels: CanvasLabel[], v: Viewport, obstacles: LabelObstacle[],
+): boolean {
+  const canvas=ctx.canvas;
+  if(canvas?.dataset?.testid!=='simulation-canvas'||v.width<280||v.width>500||v.height<650)return false;
+  const app=canvas.closest('[data-testid="app-shell"][data-app-mode="studio"]');
+  if(!app)return false;
+  if(labels.some(label=>label.bgColor)||!labels.some(label=>label.id==='uniform-field-vector'))return false;
+
+  ctx.save();
+  const legacy=resolveLabelBoxes(labels,(text,font)=>{
+    ctx.font=font??'600 13px system-ui, sans-serif';
+    return ctx.measureText(text).width;
+  },v.width,v.height,obstacles);
+  const field=legacy.find(label=>label.id==='uniform-field-vector');
+  if(!field){ctx.restore();return false;}
+  const rail={...field,x:v.width/2,y:Math.max(31,Math.min(80,v.height*.12))};
+  const overlapsRail=(box:LabelObstacle):boolean=>
+    Math.abs(rail.x-box.x)*2<rail.width+box.width+10 &&
+    Math.abs(rail.y-box.y)*2<rail.height+box.height+10;
+  const canvasRect=canvas.getBoundingClientRect();
+  const chargeOwner=app.querySelector<HTMLButtonElement>('[data-testid="direct-scalar-test-charge-ratio"]');
+  const editorId=chargeOwner?.getAttribute('aria-expanded')==='true'?chargeOwner.getAttribute('aria-controls'):null;
+  const editor=editorId?canvas.ownerDocument.getElementById(editorId):null;
+  const ownerOccludes=[chargeOwner,editor].some(el=>{
+    if(!el||!canvasRect.width||!canvasRect.height)return false;
+    const r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0&&overlapsRail({
+      x:(r.left+r.width/2-canvasRect.left)*v.width/canvasRect.width,
+      y:(r.top+r.height/2-canvasRect.top)*v.height/canvasRect.height,
+      width:r.width*v.width/canvasRect.width,height:r.height*v.height/canvasRect.height,
+    });
+  });
+  if(ownerOccludes||obstacles.some(overlapsRail)||legacy.some(box=>box!==field&&overlapsRail(box))){
+    ctx.restore();return false;
+  }
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const label of legacy){
+    const placed=label===field?rail:label;
+    ctx.font=placed.font??'600 13px system-ui, sans-serif';
+    ctx.fillStyle=placed.color;
+    ctx.fillText(placed.text,placed.x,placed.y);
+  }
+  ctx.restore();
+  return true;
+}
+
 export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<ElectrostaticParams, ElectrostaticState>({
   meta: {
     id: 'em-electrostatic-field',
@@ -800,8 +850,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           fixed.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(a.x-b.x)+2*pad,height:Math.abs(a.y-b.y)+2*pad});
         }
       }
+      const sourceCaptions=labels.filter(label=>label.id.startsWith('charge-'));
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
-      for(const [i,label] of labels.entries()){
+      for(const [i,label] of sourceCaptions.entries()){
         ctx.font=label.font??'bold 12px sans-serif';
         const source=points[i],other=points[1-i];
         if(!source||!other)continue;
@@ -843,7 +894,19 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         }
       }
       ctx.restore();
-    } else {
+      // Source slots only index the two physical charges. The independent v₀
+      // scale must still be painted when its initial vector is shown.
+      const otherCaptions=labels.filter(label=>!label.id.startsWith('charge-'));
+      if(otherCaptions.some(label=>label.id==='initial-v0')){
+        const start=m.toScreen(state.px,state.py);
+        const tip=m.toScreen(state.px+params.v0x*INITIAL_VELOCITY_ARROW_SECONDS,
+          state.py+params.v0y*INITIAL_VELOCITY_ARROW_SECONDS);
+        fixed.push({x:(start.x+tip.x)/2,y:(start.y+tip.y)/2,
+          width:Math.abs(tip.x-start.x)+16,height:Math.abs(tip.y-start.y)+16});
+      }
+      resolveAndDrawLabels(ctx,otherCaptions,viewport.width,viewport.height,fixed);
+    } else if (!(uniformCaptions && state.t<=1e-12 && activeLayers.has('particle') &&
+      drawCompactUniformFieldReadout(ctx,labels,viewport,uniformObstacles))) {
       resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);
     }
     ctx.restore();
