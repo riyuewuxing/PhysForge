@@ -93,8 +93,8 @@ try{
             try{const file=[preset,width,height,hostMode,'HOLD.png'].join('-');row.images.push(save(file,await page.screenshot({path:path.join(OUT,file)})))}catch{}
           }finally{
             if(await page.getByTestId('app-shell').getAttribute('data-app-mode')==='stage'){
-              const exit=page.getByTestId('btn-exit-fullscreen');
-              if(await exit.isVisible())await exit.click();else await page.keyboard.press('Escape');
+              const exit=page.getByTestId('btn-exit-fullscreen-speech');
+              await exit.waitFor({state:'visible'});await exit.click();
               await page.waitForFunction(()=>document.querySelector('[data-testid="app-shell"]')?.dataset.appMode!=='stage');
             }
           }
