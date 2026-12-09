@@ -63,7 +63,7 @@ function bohrOwnerGroups(viewport?:Viewport) {
   if(!viewport||viewport.width<320||viewport.width>500||
     viewport.height<420||viewport.height>650||viewport.height<1.24*viewport.width)return groups;
   const edge=createWorldMapper(viewport).toY(ATOMIC_BOUNDS.maxY);
-  const top=8,bottom=Math.min(110,edge-12);
+  const top=3,bottom=Math.min(110,edge-12);
   if(!Number.isFinite(bottom)||bottom-top<75)return groups;
   const editorWidth=Math.min(170,Math.floor(viewport.width/2)-20);
   return groups.map((group,i)=>({...group,ownerLane:{
