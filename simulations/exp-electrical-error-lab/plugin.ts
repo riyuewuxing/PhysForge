@@ -155,7 +155,7 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
       if(w>=330&&w<=350&&h>=530&&h<=570&&top>=159&&top<=179&&summary>=239&&summary<=260)
         return {ownerLane:{x:[7,w*.36,w-123][i]!,y:25,top:48,bottom:135,editorWidth:136}};
       if(w>=360&&w<=380&&h>=215&&h<=230&&right>=237&&right<=246&&summary>=94&&summary<=100)
-        return {ownerLane:{x:w-122,y:[22,123,161][i]!,top:5,bottom:82,editorWidth:114}};
+        return {ownerLane:{x:w-122,y:[119,152,185][i]!,top:5,bottom:82,editorWidth:114}};
       return {};
     };
     if(params.mode==='emf-inner-outer')return [
