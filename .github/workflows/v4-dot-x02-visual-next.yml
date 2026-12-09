@@ -1,7 +1,7 @@
 name: X02 compact dual-host chart review
 on:
   push:
-    branches: ['cloud/v4-direct-dot-internal-x02-next']
+    branches: ['cloud/v4-direct-dot-internal-x02-visual-next']
     paths: ['.github/workflows/v4-dot-x02-visual-next.yml', 'scripts/audit-dot-x02-visual-next.mjs']
 permissions:
   contents: read
