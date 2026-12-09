@@ -99,7 +99,15 @@ describe('X02 responsive instrument presentation (P04-X02)', () => {
     if (!jaw || !thimble) throw new Error('both instrument drag handles must exist');
     const movedJaw = jaw.onDrag({ x: jaw.position.x + 2.4 * CALIPER_MM_WORLD, y: jaw.position.y });
     const movedThimble = thimble.onDrag({ x: thimble.position.x + 2.4 * MICRO_MM_WORLD, y: thimble.position.y });
-    expect(movedJaw.targetVernierMm).toBeCloseTo(15.4, 8);
-    expect(movedThimble.targetMicrometerMm).toBeCloseTo(8.4, 8);
+    // The draggable quantity is the true length on the input's 0.001 mm grid.
+    // It is NOT the rounded reading of a 50-division caliper or 0.01 mm micrometer.
+    const trueJaw=Number(movedJaw.targetVernierMm),trueThimble=Number(movedThimble.targetMicrometerMm);
+    expect(trueJaw).toBe(15.391);
+    expect(trueThimble).toBe(8.396);
+    const measured=createInitialState({...params,targetVernierMm:trueJaw,targetMicrometerMm:trueThimble}).instrument;
+    expect(measured.vernierReadoutMm).toBeCloseTo(15.4, 12);
+    expect(measured.microReadoutMm).toBeCloseTo(8.4, 12);
+    expect(measured.vernierQuantErrorMm).toBeCloseTo(.009, 12);
+    expect(measured.microQuantErrorMm).toBeCloseTo(.004, 12);
   });
 });
