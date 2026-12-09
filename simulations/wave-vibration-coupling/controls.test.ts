@@ -6,6 +6,23 @@ const base:WaveCouplingParams={mode:'transverse',amplitude:.6,frequency:.8,wavel
 const handles=(p:WaveCouplingParams,t=0)=>plugin.getControlHandles!({...createInitialState(p),t},p);
 const get=(p:WaveCouplingParams,id:string)=>handles(p).find(h=>h.id===id)!;
 describe('W01 direct physical controls',()=>{
+ it('rejects both coordinates as one transaction on every W01 point/shape/source handle',()=>{
+   const ids=new Set<string>();
+   for(const mode of ['transverse','standing','interference','doppler'] as const){
+     const p={...base,mode};
+     for(const h of handles(p)){
+       ids.add(h.id);
+       for(const n of [Number.NaN,Number.POSITIVE_INFINITY,Number.NEGATIVE_INFINITY]){
+         expect(h.onDrag({x:.7,y:n}),mode+':'+h.id+' invalid y').toEqual({});
+         expect(h.onDrag({x:n,y:.3}),mode+':'+h.id+' invalid x').toEqual({});
+       }
+       const values=Object.values(h.onDrag(h.position));
+       expect(values.length).toBeGreaterThan(0);
+       expect(values.every(v=>typeof v==='number'&&Number.isFinite(v))).toBe(true);
+     }
+   }
+   expect([...ids].sort()).toEqual(['wave-amplitude','wave-probe','wave-source-left','wave-source-right','wave-wavelength']);
+ });
  it('anchors both controls to real initial extrema for right, left and standing waves',()=>{
    for(const p of [base,{...base,direction:'left' as const},{...base,mode:'standing' as const}]){
      const a=get(p,'wave-amplitude'),w=get(p,'wave-wavelength');
