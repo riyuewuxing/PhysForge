@@ -1,0 +1,5 @@
+# R708 — actual native browser touch reaches the new compact static C03 owner on both origins
+
+[R706 public run 48224128281](https://github.com/riyuewuxing/PhysForge/actions/runs/48224128281), exact tested source `6dfc8b43c9ed031f99c17ae335ba8fb508e060a7`, artifact 16245834266, CRC ZIP `e9d41b3a161d53cc9abf1df5338a83dc0ccef40952fb86081a9fae5984808186`, report `c548f2a3a9651f86ec7b72fbebfa1fb0b9dc04c4bd1fb50957443344462c6fb6`. Six actual screenshot SHA-256s and the single disconnected HTML (2,182,524 bytes; `435a45a89950bbfe92aaa6a0d0574bcaa0f933f19bc422fe4cb81be02eba82b1`) were verified.
+ 
+At 390×844 each actual origin independently receives one trusted touch pointer on the new local β owner, reveals exact current native input, and cancels through Escape with no input/change/submit. Actual allowed static mode, event and β/t values remain exactly unchanged. Browser `maxTouchPoints=1` is a real browser touch-event witness, not physical device testing. Graph-clear results remain from R652/R656; no repetitive physics, no alternate mode, capacity/whole-model or formal status changed.
