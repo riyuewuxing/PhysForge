@@ -2,7 +2,7 @@ name: PhysForge S02 narrow-short Hall and Flow Web evidence
 on:
   push:
     branches: ['cloud/v4-direct-dot-s02-640-web-r19']
-    paths: ['.github/workflows/v4-dot-direct-s02-flow-open-640-r19.yml']
+    paths: ['.github/workflows/v4-dot-direct-s02-640-web-r19.yml']
 permissions:
   contents: read
   actions: read
