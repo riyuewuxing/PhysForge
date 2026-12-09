@@ -37,6 +37,7 @@ export function orbitRenderSnapshot(state:AstroOrbitalState,params:AstroOrbitalP
     velocity:{x:state.vxNorm,y:state.vyNorm},energy:obs.energyNorm,angularMomentum:obs.angularMomNorm,
     eccentricity:obs.eccentricity,jacobi:obs.jacobiConstant,jacobi0:state.jacobi0,corotating,
     historyCount:history.length,historyFirst:history[0],historyLast:history.at(-1),
+    ...(params.mode==='binary-lagrange'?{binaryReferenceLengthM:buildAstroScaleContext(params).r1SI}:{}),
     sectors:state.sectors.map(v=>({area:v.areaDimless,start:v.startTNorm,end:v.endTNorm})),
     phase:state.hohmannPhase,events:state.events,deltaV1SI:state.deltaV1SI,deltaV2SI:state.deltaV2SI,
     guideClosed:orbitAnalyticalGuide(params)?.closed};

@@ -53,7 +53,7 @@ function probePoint(snap) {
   const ppm=Math.min(v.width,v.height)*0.24*v.scale;
   const worldX=0.43+(s.probeEnergyEv-5)/10*1.72;
   const point={x:r.left+(0.45*v.width+(v.offsetX||0)+worldX*ppm)*r.width/v.width,
-    y:r.top+(0.5*v.height+(v.offsetY||0)-3.55*ppm)*r.height/v.height};
+    y:r.top+(0.5*v.height+(v.offsetY||0)+3.55*ppm)*r.height/v.height};
   assert.ok(point.x>=r.left&&point.x<=r.right&&point.y>=r.top&&point.y<=r.bottom,
     'actual authored Bohr probe handle lies outside the canvas: '+JSON.stringify(point));
   return point;

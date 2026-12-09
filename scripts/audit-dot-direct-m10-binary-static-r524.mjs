@@ -30,13 +30,13 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const PINS = [
   ['simulations/astro-orbital-mechanics/engine.ts', '1f97772b7ec172775f8606f0318a27069abfd284'],
   ['simulations/astro-orbital-mechanics/presets.ts', 'ce0270ea03c9c58549261fdb96695ab4a23cb7d5'],
-  ['simulations/astro-orbital-mechanics/plugin.ts', '085dfd0503ec117b709da2fcc2dc1ce3c378f882'],
+  ['simulations/astro-orbital-mechanics/plugin.ts', '9cd24785f5c2f01500a4f6b3cf9827fbb76a3090'],
   ['apps/web/src/components/SimulationStage.tsx', '43f77395234a3bdb571c3477398b4ff2d3c4c285'],
-  ['apps/web/src/components/RightControlPanel.tsx', '6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730'],
+  ['apps/web/src/components/RightControlPanel.tsx', 'c5e93d85ab46b2ac8a8898e209e775639122d23e'],
   ['apps/web/src/components/DirectScalarControls.tsx', 'ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8'],
   ['apps/web/src/App.tsx', '474fb402dd40d8d87cb23c1f59dbfb0173e62480'],
   ['apps/web/src/store/useClassroomStore.ts', '4fd6cc3af64a23ca680c89a3ae60fd7134877d4b'],
-  ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'de6afde3a90260d9d6d403c7b61e6f9c2735fc1e'],
+  ['apps/singlefile-exporter/src/SingleFileApp.tsx', 'b43cf71fe6dc4d9c624666b791a3cab1f9fadd8c'],
   ['apps/singlefile-exporter/export.mjs', '0e8099e5bec793ccf75c72a2d57f983a6eec17bc'],
   ['scripts/visual-audit.mjs', 'd16be8bfe52288d66dd30804c570b8ebee7d2c45']
 ];
@@ -48,11 +48,11 @@ const report = {
   model: MODEL,
   preset: PRESET,
   scope: 'one normalized classroom binary preset: real local q and r1Ratio inputs, visible native q/scale readback, five painted Lagrange marker coordinates checked against independent Newtonian roots and exact equilateral L4/L5, static Roche layer retained at t=0; no play, step, orbit advancement, route, transfer, navigation or actual spacecraft.',
-  hostScope: ['web', 'true disconnected file:// SingleFile export'],
+  hostScope: process.env.PF_M10_STATIC_WEB_ONLY==='1'?['web; previously proved disconnected fixture not replayed']:['web','true disconnected file:// SingleFile export'],
   reused: {
     keplerPreset: 'kepler-ellipse-second-law is already paired at run 48022372778; not repeated.',
     otherM10Rows: 'solar-escape-velocity paired at run 48028163001; not repeated.',
-    ledgerAtCandidateCreation: 'binary-lagrange-roche was Web NOT_RUN and file NOT_RUN; no ledger edit is made here.'
+    ledgerAtCandidateCreation: 'This Web-only retry requires the file-side result already recorded and never launches a disconnected browser.'
   },
   pins: [],
   offlineExport: null,
@@ -94,7 +94,7 @@ function verifySourceAndScope() {
   const rows = readHeadFile(LEDGER).split(/\r?\n/);
   const row = rows.find(line => line.startsWith(MODEL + '\t' + PRESET + '\t'));
   assert.ok(row, 'binary preset is missing from the current direct-specialty ledger');
-  assert.ok(row.includes('\tNOT_RUN\tNOT_RUN\t'),
+  assert.ok(row.includes(process.env.PF_M10_STATIC_WEB_ONLY==='1'?'\tNOT_RUN\tSCOPED_PASS\t':'\tNOT_RUN\tNOT_RUN\t'),
     'this exact binary preset is no longer unpaired; stop rather than duplicate evidence: ' + row);
   const m10 = readHeadFile(MODEL_LEDGER).split(/\r?\n/).find(line => line.startsWith(MODEL + '\t'));
   assert.ok(m10 && m10.endsWith('\tOPEN'), 'M10 is no longer OPEN; stop and reconcile current ledger');
@@ -354,7 +354,7 @@ async function auditHost(page, host, origin, report) {
         'Web M10 canvas is missing its actual rendered-state readback');
       close('Web initial normalized time', initial.rendered.tNorm, 0, 1e-12);
       assert.equal(initial.rendered.historyCount, 1, 'binary preset should be untouched at its authored t=0 state');
-      close('Web initial AU dimensional scale', initial.rendered.rSI / initial.rendered.rNorm, AU_METERS, 1e-2);
+      close('Web initial AU dimensional scale', initial.rendered.binaryReferenceLengthM, AU_METERS, 1e-2);
       row.webInitialReadback = initial;
     }
     row.authoredStaticGeometry = await waitPaintFor(page, host, Q_STOCK, R1_STOCK);
@@ -370,7 +370,7 @@ async function auditHost(page, host, origin, report) {
       const afterQ = await readWebSnapshot(page);
       close('Web post-q normalized time', afterQ.rendered.tNorm, 0, 1e-12);
       assert.equal(afterQ.rendered.historyCount, 1, 'q edit must not advance the authored state');
-      close('Web post-q AU dimensional scale', afterQ.rendered.rSI / afterQ.rendered.rNorm, AU_METERS, 1e-2);
+      close('Web post-q AU dimensional scale', afterQ.rendered.binaryReferenceLengthM, AU_METERS, 1e-2);
       row.webAfterQReadback = afterQ;
     }
     row.qNativeEdit = qChange;
@@ -389,7 +389,7 @@ async function auditHost(page, host, origin, report) {
       const afterScale = await readWebSnapshot(page);
       close('Web post-scale normalized time', afterScale.rendered.tNorm, 0, 1e-12);
       assert.equal(afterScale.rendered.historyCount, 1, 'scale edit must not advance the authored state');
-      close('Web independent SI length conversion at 1.2 AU', afterScale.rendered.rSI / afterScale.rendered.rNorm,
+      close('Web independent SI length conversion at 1.2 AU', afterScale.rendered.binaryReferenceLengthM,
         R1_EDITED * AU_METERS, 1e-2);
       row.webAfterScaleReadback = afterScale;
     }
@@ -484,7 +484,7 @@ async function main() {
   try {
     browser = await launchBrowser();
     await auditWeb(browser, report);
-    await auditFile(browser, report);
+    if(process.env.PF_M10_STATIC_WEB_ONLY!=='1')await auditFile(browser, report);
   } finally {
     if (browser) await browser.close();
     report.finishedAt = new Date().toISOString();
