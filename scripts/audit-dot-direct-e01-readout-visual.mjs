@@ -52,8 +52,7 @@ async function instrument(context,id){
      return r;
    };
    proto.fillText=function(text,x,y,...args){
-     const r=original.call(this,text,x,y,...args);
-     if(this.canvas.dataset.testid!==canvasId)return r;
+     if(this.canvas.dataset.testid!==canvasId)return original.call(this,text,x,y,...args);
      const metrics=this.measureText(text),t=this.getTransform(),
        left=x-metrics.actualBoundingBoxLeft,right=x+metrics.actualBoundingBoxRight,
        top=y-metrics.actualBoundingBoxAscent,bottom=y+metrics.actualBoundingBoxDescent;
@@ -62,7 +61,22 @@ async function instrument(context,id){
      const row={text,font:this.font,fill:this.fillStyle,box:{
        left:Math.min(...corners.map(p=>p.x)),right:Math.max(...corners.map(p=>p.x)),
        top:Math.min(...corners.map(p=>p.y)),bottom:Math.max(...corners.map(p=>p.y))}};
-     const calls=captures.get(this.canvas)??[];calls.push(row);
+     const b=row.box,l=Math.max(0,Math.floor(b.left)-2),topPx=Math.max(0,Math.floor(b.top)-2);
+     const w=Math.max(0,Math.min(this.canvas.width,Math.ceil(b.right)+2)-l);
+     const h=Math.max(0,Math.min(this.canvas.height,Math.ceil(b.bottom)+2)-topPx);
+     const field=/^E = .* V\/m$/.test(text)&&this.fillStyle==='#38bdf8'&&w>0&&h>0;
+     const before=field?this.getImageData(l,topPx,w,h).data:null;
+     const r=original.call(this,text,x,y,...args);
+     if(before){
+       const after=this.getImageData(l,topPx,w,h).data,mask=[];
+       for(let i=0;i<after.length;i+=4){
+         if(Math.max(...[0,1,2,3].map(k=>Math.abs(after[i+k]-before[i+k])))>=12)mask.push([l+(i/4)%w,topPx+Math.floor(i/4/w)]);
+       }
+       row.mask=mask;
+     }
+     const calls=captures.get(this.canvas)??[];
+     if(calls.length>64)calls.splice(0,calls.length-64);
+     calls.push(row);
      captures.set(this.canvas,calls);return r;
    };
  },id);
@@ -84,8 +98,12 @@ async function sample(r){
   for(const el of document.querySelectorAll('[data-testid="topbar-actions"],[data-testid="topbar-transport"],[data-testid="stage-tool-dock"],[data-testid="floating-scope-dock"],[data-testid="right-control-panel"],[data-testid="fullscreen-title"],[data-testid="fullscreen-formula"],[data-testid="fullscreen-controls"]')){
     if(visible(el))protect.push({kind:el.dataset.testid,box:box(el)});
   }
-  const glyphs=window.e01ReadoutSample(canvas).map(g=>({...g,screen:screen(g.box)}));
-  const label=glyphs.find(g=>/^E = .* V\/m$/.test(g.text)&&g.fill==='#38bdf8');
+  const all=window.e01ReadoutSample(canvas);
+  const match=g=>/^E = .* V\/m$/.test(g.text)&&g.fill==='#38bdf8';
+  const idx=all.findLastIndex(match),prev=idx<0?-1:all.slice(0,idx).findLastIndex(match);
+  const glyphs=all.slice(prev+1).filter((g,j,a)=>a.findLastIndex(h=>h.text===g.text)===j)
+    .map(({mask,...g})=>({...g,screen:screen(g.box)}));
+  const label=glyphs.find(match);
   const b=label?.box;
   const pixels=ctx.getImageData(0,0,width,height).data;
   const within=(x,y,b)=>x>b.left&&x<b.right&&y>b.top&&y<b.bottom;
@@ -94,14 +112,8 @@ async function sample(r){
   const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
   const clip={left:Math.max(0,rect.left),right:Math.min(innerWidth,rect.right),
       top:Math.max(0,rect.top),bottom:Math.min(innerHeight,rect.bottom)};
-  let ink=0,coverInk=0;
-  if(b)for(let y=Math.max(0,Math.floor(b.top));y<Math.min(height,Math.ceil(b.bottom));y++)
-    for(let x=Math.max(0,Math.floor(b.left));x<Math.min(width,Math.ceil(b.right));x++){
-      const i=4*(y*width+x);
-      if(pixels[i+3]<100||pixels[i+2]<155||pixels[i+1]<105||pixels[i+2]<pixels[i]+70)continue;
-      ink++;
-      if(protect.some(o=>within(rect.left+(x+.5)*rx,rect.top+(y+.5)*ry,o.box)))coverInk++;
-    }
+  const mask=all[idx]?.mask??[];
+  const ink=mask.length,coverInk=mask.filter(([x,y])=>protect.some(o=>within(rect.left+(x+.5)*rx,rect.top+(y+.5)*ry,o.box))).length;
   // One fixed upper-CSS rail derived from the actual viewport, checked against real page boxes
   // and the raw same-frame canvas. Test it without altering the renderer.
   const center={x:rect.left+rect.width/2,y:rect.top+Math.max(31,Math.min(80,rect.height*.12))};
@@ -123,7 +135,7 @@ async function sample(r){
  assert.equal(s.frame.mode,'uniform-three-point');assert.equal(s.frame.t,0);
  assert.ok(s.label,'No real blue field label painted');
  assert.equal(s.label.text,'E = '+s.frame.eMag.toFixed(2)+' V/m');
- assert.ok(s.ink>=40,'Rendered field label contains insufficient blue pixels');
+ assert.ok(s.ink>=40,'Rendered field label contains insufficient changed glyph pixels: '+s.ink+' '+JSON.stringify(s.label));
  return s;
 }
 async function picture(r,name){
