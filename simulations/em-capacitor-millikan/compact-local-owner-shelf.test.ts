@@ -18,8 +18,8 @@ describe('E02 exact compact local owner shelf',()=>{
       const p={...stock,switchMode},fitted=fitCapacitorViewport(p,seed,safe);
       expect(fitted).not.toBeNull();
       const lanes=fittedCapacitorOwnerLanes(p,fitted!);
-      expect(lanes).toHaveLength(2);
-      const {boxes}=capacitorLayout(createInitialState(p),p,fitted!,layers);
+      const {boxes,ownerShelf}=capacitorLayout(createInitialState(p),p,fitted!,layers);
+      expect(lanes,JSON.stringify({switchMode,safe,ownerShelf,boxes,fitted})).toHaveLength(2);
       const plate=boxes.find(b=>b.id==='top-plate')!;
       expect(plate.right-plate.left).toBeGreaterThan(95);
       const firstInk=Math.min(...boxes.map(b=>b.top));
@@ -29,7 +29,7 @@ describe('E02 exact compact local owner shelf',()=>{
         expect(lane.top).toBeGreaterThan(safe.top);
         expect(lane.y-15-lane.bottom).toBeGreaterThanOrEqual(3.99);
       }
-      expect(lanes![1].x-lanes![0].x).toBe(45);
+      expect(lanes![1].x-lanes![0].x).toBe(42);
       const groups=emCapacitorMillikanPlugin.getDirectScalarGroups(p,fitted!);
       expect(groups.map(x=>x.id)).toEqual(switchMode==='closed-const-u'?['capacitor-dielectric','capacitor-source-u0']:['capacitor-dielectric']);
       expect(groups.every(x=>x.ownerLane!==undefined)).toBe(true);

@@ -30,10 +30,10 @@ export function fittedCapacitorOwnerLanes(p:CapacitorMillikanParams,v?:Viewport)
 }
 function compactOwnerShelf(p:CapacitorMillikanParams,v:Viewport,boxes:readonly CapBox[]):CapOwnerShelf|undefined{
   if(p.oilDropEnabled||v.width<320||v.width>420||v.height<410||v.height<.90*v.width||!boxes.length)return undefined;
-  const left=Math.min(...boxes.map(b=>b.left))+2;
+  const left=Math.min(...boxes.map(b=>b.left))-8;
   const scienceTop=Math.min(...boxes.map(b=>b.top));
   const top=scienceTop-78, bottom=scienceTop-8, editorWidth=148;
-  const chipTop=scienceTop-4, step=45;
+  const chipTop=scienceTop-4, step=42;
   const lane=(i:number):CapOwnerLane=>({x:left+i*step-12,y:chipTop+15,top,bottom,editorWidth});
   return {bounds:{left:left-6,right:left+step+editorWidth+6,top:top-3,bottom:chipTop+34},lanes:[lane(0),lane(1)]};
 }
@@ -134,7 +134,8 @@ export function fitCapacitorViewport(p:CapacitorMillikanParams,v:Viewport,safe:C
   }
   const b=bounds(lo);
   const fitted:FittedCapViewport={...v,scale:lo,offsetX:(safe.left+safe.right-b.left-b.right)/2,
-    offsetY:(safe.top+safe.bottom-b.top-b.bottom)/2,capacitorOwnerFit:undefined};
+    offsetY:(safe.top+safe.bottom-b.top-b.bottom)/2};
+  delete fitted.capacitorOwnerFit;
   const layout=capacitorLayout(s,p,fitted,allLayers,measure),shelf=layout.ownerShelf;
   if(shelf&&shelf.bounds.left>=safe.left&&shelf.bounds.right<=safe.right&&shelf.bounds.top>=safe.top&&shelf.bounds.bottom<=safe.bottom){
     const chipsClear=shelf.lanes.every(lane=>{
