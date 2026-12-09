@@ -25,7 +25,6 @@ async function run(host){
   const initial=await state();
   const owner=page.getByTestId('direct-scalar-field-settings');
   await owner.waitFor({state:'visible'});
-  await page.locator('body').click({position:{x:2,y:2}});
   let reached=false, tabs=0;
   for(;tabs<100;tabs++){await page.keyboard.press('Tab');if(await owner.evaluate(e=>e===document.activeElement)){reached=true;break;}}
   assert.ok(reached,'native tab order must reach field owner');
