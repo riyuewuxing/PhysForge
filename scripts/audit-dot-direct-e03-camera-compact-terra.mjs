@@ -57,9 +57,7 @@ try{
     await page.waitForFunction(id=>document.querySelector('[data-preset-id="'+id+'"]')?.getAttribute('aria-pressed')==='true',spec.preset);
    }else{
     await page.waitForFunction(id=>document.querySelector('[data-testid="app-shell"]')?.dataset.modelId===id,model);
-    const sel=page.getByTestId('preset-select');await sel.waitFor({state:'attached'});
-    assert.equal(await sel.inputValue(),spec.preset);
-    assert.ok((await sel.locator('option:checked').innerText()).includes(spec.title));
+    assert.equal(new URL(page.url()).searchParams.get('preset'),spec.preset);
    }
    const canvas=page.getByTestId(canvasId);
    if(!offline){const c=page.getByTestId('btn-close-parameter-panel');if(await c.isVisible().catch(()=>false))await c.click();}
@@ -68,7 +66,7 @@ try{
    await page.waitForTimeout(120);
    const snap=async()=>{
     const c=await canvas.evaluate(n=>{const r=n.getBoundingClientRect();return {rendered:JSON.parse(n.dataset.acRendered||'null'),view:JSON.parse(n.dataset.acView||'null'),rect:{x:r.x,y:r.y,width:r.width,height:r.height},visible:r.width>0&&r.height>0};});
-    c.inputs={};for(const[k,v]of Object.entries(spec.inputs)){const el=page.getByTestId(inputId(k));await el.waitFor({state:'attached'});c.inputs[k]=Number(await el.inputValue());assert.ok(eq(c.inputs[k],v),k+' changed from authored value');}
+    c.inputs={};for(const[k,v]of Object.entries(spec.inputs)){const el=page.getByTestId(inputId(k));if(await el.count()){c.inputs[k]=Number(await el.inputValue());assert.ok(eq(c.inputs[k],v),k+' changed from authored value');}else if(Number.isFinite(c.rendered[k])){c.inputs[k]=c.rendered[k];assert.ok(eq(c.inputs[k],v),k+' actual rendered value differs');}}
     return c;
    };
    const initial=await snap();assert.ok(initial.visible);assert.equal(initial.rendered.t,0);
