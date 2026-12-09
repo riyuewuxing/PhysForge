@@ -704,8 +704,26 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     paintReadout(state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放', y + summaryPx + 5);
     ctx.restore();
   },
-  getDirectScalarGroups:(params)=>{
-    const groups:DirectScalarGroup[]=[];
+  getDirectScalarGroups:(params,viewport)=>{
+    type OwnerLane = {x:number;y:number;top:number;bottom:number};
+    const groups:(DirectScalarGroup & {ownerLane?:OwnerLane})[]=[];
+    // Hall/flow controls retain their real model anchors. At a narrow screen
+    // the idle chip and its scrollable editor take only a blank local lane.
+    const sensorLane=():OwnerLane|undefined=>{
+      if(!viewport||viewport.width>500||viewport.height<250)return undefined;
+      const m=createWorldMapper(viewport),b=deviceClassroomGeometry(params).bounds;
+      const upper=m.toY(b.maxY)-9,lower=m.toY(b.minY)+12;
+      const x=Math.max(8,viewport.width-160);
+      if(viewport.height-150-lower>=148){
+        const top=Math.max(10,lower);
+        return {x,y:top+18,top,bottom:Math.min(top+185,viewport.height-150)};
+      }
+      if(upper>=66){
+        const top=5,bottom=Math.min(upper,76);
+        return {x,y:bottom-18,top,bottom};
+      }
+      return undefined;
+    };
     const finiteKeys=(keys:readonly (keyof EmDevicesParams)[])=>keys.every(key=>{
       const value=params[key];return typeof value==='number'&&Number.isFinite(value);
     });
@@ -729,7 +747,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     }else if(params.device==='hall-sensor'){
       const keys=['hallCurrentA','hallDensityPerM3','hallThicknessM'] as const,position=anchor('hall-semiconductor');
       if(position&&finiteKeys(keys)&&(params.carrierType==='electron'||params.carrierType==='hole'))
-        groups.push({id:'hall-material-inputs',label:'霍尔元件 · I / n / d / 载流子',keys:[...keys,'carrierType'],position,requiredLayer:'main'});
+        {
+          const ownerLane=sensorLane();
+          groups.push({id:'hall-material-inputs',label:ownerLane?'霍尔元件参数':'霍尔元件 · I / n / d / 载流子',
+            keys:[...keys,'carrierType'],position,requiredLayer:'main',ownerLane});
+        }
     }else if(params.device==='mhd-generator'){
       const ductKeys=['particleSpeedMps','mhdDuctWidthM','mhdDuctAreaM2','mhdPlasmaResOhmM'] as const;
       const duct=anchor('mhd-duct');
@@ -741,7 +763,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     }else if(params.device==='em-flowmeter'){
       const keys=['particleSpeedMps','flowDiameterM'] as const,position=anchor('flowmeter-pipe');
       if(position&&finiteKeys(keys))
-        groups.push({id:'flowmeter-inputs',label:'测量管 · 流速 / 管径',keys,position,requiredLayer:'main'});
+        {
+          const ownerLane=sensorLane();
+          groups.push({id:'flowmeter-inputs',label:ownerLane?'测量管参数':'测量管 · 流速 / 管径',
+            keys,position,requiredLayer:'main',ownerLane});
+        }
     }
     return groups;
   },
