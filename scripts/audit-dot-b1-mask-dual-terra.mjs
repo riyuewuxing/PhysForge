@@ -34,11 +34,12 @@ try { for(const host of ['web','file']) {
   const screen=(x,y)=>{const v=before.view,r=before.rect,k=Math.min(v.width,v.height)*.24*v.scale;return {x:r.x+.45*v.width+v.offsetX+x*k,y:r.y+.5*v.height+v.offsetY-y*k}};
   const from=screen(1.5,.65),to=screen(1.9,.85);await capture('before');
   const mask=offline?page.getByRole('button',{name:'POE 遮罩'}):page.getByTestId('btn-poe-mask');
-  await mask.click();
+  const toggleMask=async()=>{if(!offline)await page.getByTestId('btn-tools-menu').click();await mask.click();if(!offline&&await page.getByTestId('tools-menu').isVisible())await page.getByTestId('btn-tools-menu').click();};
+  await toggleMask();
   const scalar=page.getByTestId('direct-scalar-field-settings');await scalar.waitFor({state:'hidden'});
   await page.mouse.move(from.x,from.y);await page.mouse.down();try{await page.mouse.move(to.x,to.y,{steps:8});}finally{await page.mouse.up();}
   assert.equal(await width(),1.5);assert.equal((await snap()).t,0);await capture('masked-ignored-drag');
-  await mask.click();await scalar.waitFor({state:'visible'});assert.equal(await width(),1.5);
+  await toggleMask();await scalar.waitFor({state:'visible'});assert.equal(await width(),1.5);
   assert.equal(await page.evaluate(({x,y,id})=>document.elementFromPoint(x,y)?.getAttribute('data-testid'),{...from,id:frameId}),frameId);
   await page.mouse.move(from.x,from.y);await page.waitForFunction(id=>getComputedStyle(document.querySelector('[data-testid="'+id+'"]')).cursor==='pointer',frameId);
   await page.mouse.down();try{await page.mouse.move(to.x,to.y,{steps:8});}finally{await page.mouse.up();}
