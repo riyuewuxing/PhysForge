@@ -7,9 +7,9 @@ Audit candidate only. Runtime is **NOT_RUN**; no browser, Web build, offline bui
 - Canonical source branch at task start: `cloud/v4-direct-manipulation-dot`
 - Canonical HEAD at task start: R508 `1c144fb69601b72afcae4bc68731c413665791c1`
 - Isolated candidate branch: `cloud/v4-direct-dot-e07-sawtooth-r508`
-- Script-bearing commit (after the scoped audit correction): `5cbd202c91318ca080fdb153ec811d9fda00f2eb`
+- Script-bearing commit (after the scoped audit correction): `6d807e753967dc831dab627f91c28a13d000d735`
 - Script: [`scripts/audit-dot-direct-e07-sawtooth.mjs`](https://github.com/riyuewuxing/PhysForge/blob/cloud/v4-direct-dot-e07-sawtooth-r508/scripts/audit-dot-direct-e07-sawtooth.mjs)
-- Script blob SHA: `7c8973a6ba32f3ae6abf8bc4ed2b765aee50c73f`
+- Script blob SHA: `c509de92e113c97fe011f88b8388e96391aab214`
 - Script was fetched back from GitHub byte-for-byte and passed `node --input-type=module --check` via stdin.
 
 ## Why this row
