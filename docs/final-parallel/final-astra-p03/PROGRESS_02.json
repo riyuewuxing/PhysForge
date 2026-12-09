@@ -1,0 +1,111 @@
+{
+  "asOf": "2026-12-09",
+  "status": "ACTIVE_NOT_RELEASE",
+  "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "run": 48327195429,
+  "harness": "666d5bbef85d92f3c316616fa2a8540cf31da7fd",
+  "dist": {
+    "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+    "manifestSHA256": "39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab"
+  },
+  "artifacts": [
+    {
+      "id": 16297740648,
+      "name": "p03-current-r19",
+      "digest": "sha256:896fc59b4cf2a4f31ce17f82ae928ebe0c568bb8e4a2d83b7e99be8647e6ab38",
+      "bytes": 46986064
+    },
+    {
+      "id": 16297229732,
+      "name": "p03-current-dist",
+      "digest": "sha256:9001e094f620bd509aa5e722e30fe581a3aa457f610c6ce37bcc9a8508f0ffec",
+      "bytes": 20851469
+    },
+    {
+      "id": 16297169962,
+      "name": "p03-current-vault-byok-mock",
+      "digest": "sha256:83d43f7fc79bd0d7707b7513d09f9eec4bd47c372d88f1af222e68532412387a",
+      "bytes": 2462911
+    },
+    {
+      "id": 16296123550,
+      "name": "p03-current-compact",
+      "digest": "sha256:f449dbcfb6fca2ee3feb9a5863c47ccd67c0c49fcf0c7ed44d022a220a90308d",
+      "bytes": 14013343
+    },
+    {
+      "id": 16295983226,
+      "name": "p03-current-b4-cap",
+      "digest": "sha256:e7088f376d741a89b5d6cd74d2c1942b41dc59685b3606348740a767f91b2497",
+      "bytes": 3077640
+    }
+  ],
+  "compact": {
+    "zip": "f449dbcfb6fca2ee3feb9a5863c47ccd67c0c49fcf0c7ed44d022a220a90308d",
+    "report": "23e36f795b5b70c48968d1b4446242256788ba2a6becaeebefca1a217c24ce6a",
+    "rows": 10,
+    "images": 46,
+    "bind": true,
+    "thermalOverlaps": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "webBohrEditor": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "fromPass": 4,
+    "toPass": 10,
+    "expected": 10,
+    "results": "6 T02 cases (3 widths in 2 hosts): actual visible panel and canvas overlap exactly zero. 4 Bohr cases: two explicit classroom presets × Web/file, both real native owner controls; escape restores owner. File 390x844, Web 390x640. Exact tested product only."
+  },
+  "b4": {
+    "byteCap": 2500000,
+    "one": 2499900,
+    "package": 2499901,
+    "headroom": [
+      100,
+      99
+    ]
+  },
+  "mock": {
+    "credential": "synthetic strictly",
+    "vault": "4 real browser operations; remote ciphertext mocked",
+    "fixture": "classroom 405nm/relative intensity 2.5 custom apply passed",
+    "realProvider": "NOT_RUN"
+  },
+  "R19": {
+    "job": 148386266735,
+    "result": "PASS relative responsive reference geometry on original six-size capture set, NOT literal pixel acceptance"
+  },
+  "modelEvidence": {
+    "X02": {
+      "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "run": 48327112579,
+      "artifact": 16296053424,
+      "sha256": "dc4ad421742684bd83034203c23a50ccc63b323d59d9d657cb9d4059a96a2540",
+      "reportSha256": "d9fa2babc1ec3507c68484c03d9039330d057528ff82f82cbb18be4468016959",
+      "quantities": "8 classroom host-preset pairs, 56 tests, 12 png, 4 HTML; reviewed by P01"
+    },
+    "T01_M08_N02": {
+      "source": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+      "run": 48327195660,
+      "artifact": 16295573894,
+      "sha256": "1d489f2f6248d183f0ec719711248d2e313b8341b20cd61dc2fcb3212d85743a",
+      "quantities": "T01 + M08 both actual hosts and 40 tests; two N02 Bohr presets n6 15↔5 and n4 3↔6 native, 1280x800. Reviewed by P02."
+    }
+  },
+  "overarching": {
+    "formalCountPromotion": 0,
+    "fullProjectPercent": null,
+    "realHardware": "NOT_RUN",
+    "newExternalLiveKey": "NOT_RUN",
+    "noRelease": true
+  }
+}
