@@ -50,16 +50,27 @@ async function attachErrors(page, row, allowedOrigin) {
 async function instrument(page){
  await page.addInitScript(()=>{
   const m=new WeakMap(),p=CanvasRenderingContext2D.prototype;
-  const orig=p.fillText,clear=p.clearRect;
-  const wanted=c=>['sf-canvas','simulation-canvas'].includes(c.canvas?.getAttribute?.('data-testid'));
-  p.clearRect=function(...a){if(wanted(this))m.set(this.canvas,[]);return clear.apply(this,a)};
+  const orig=p.fillText;
   p.fillText=function(text,x,y,...rest){
-    if(wanted(this)&&y<220){const metric=this.measureText(text),r=this.canvas.getBoundingClientRect(),tr=this.getTransform(),sx=r.width/this.canvas.width,sy=r.height/this.canvas.height;
-      const px=u=>r.left+(tr.a*u+tr.e)*sx,py=v=>r.top+(tr.d*v+tr.f)*sy;
-      let v=m.get(this.canvas);if(!v){v=[];m.set(this.canvas,v)}v.push({s:String(text),font:this.font,color:this.fillStyle,align:this.textAlign,x:px(x),y:py(y),l:px(x-metric.actualBoundingBoxLeft),r:px(x+metric.actualBoundingBoxRight),t:py(y-metric.actualBoundingBoxAscent),b:py(y+metric.actualBoundingBoxDescent)});if(v.length>350)v.splice(0,v.length-350)}
+    const c=this.canvas;
+    if(['sf-canvas','simulation-canvas'].includes(c?.getAttribute?.('data-testid'))){
+      let z=m.get(c);if(!z){z={rows:[],complete:[],active:false};m.set(c,z)}
+      const label=String(text);
+      // One paint cycle runs title then subtitle at the end of this plugin's draw.
+      // Re-arm only at the next actual science heading, not other dimension labels.
+      if(label.startsWith('霍尔电压')||label.startsWith('电磁流量计')){z.rows=[];z.active=true}
+      if(z.active){
+        const metric=this.measureText(label),r=c.getBoundingClientRect(),tr=this.getTransform(),sx=r.width/c.width,sy=r.height/c.height;
+        const k=rest.length&&Number.isFinite(rest[0])&&metric.width>0?Math.min(1,rest[0]/metric.width):1;
+        const px=u=>r.left+(tr.a*u+tr.e)*sx,py=v=>r.top+(tr.d*v+tr.f)*sy;
+        z.rows.push({s:label,font:this.font,color:this.fillStyle,align:this.textAlign,x:px(x),y:py(y),l:px(x-k*metric.actualBoundingBoxLeft),r:px(x+k*metric.actualBoundingBoxRight),t:py(y-metric.actualBoundingBoxAscent),b:py(y+metric.actualBoundingBoxDescent)});
+        if(z.rows.map(v=>v.s).join('').replace(/\s+/gu,'').endsWith('示意慢放')){z.complete=z.rows.slice();z.active=false}
+        if(z.rows.length>18)z.active=false;
+      }
+    }
     return orig.call(this,text,x,y,...rest);
   };
-  window.__s02Current=c=>{const ls=m.get(c)||[];return [...new Map(ls.map(z=>[z.s+'@'+z.x.toFixed(1)+','+z.y.toFixed(1),z])).values()]};
+  window.__s02Current=c=>m.get(c)?.complete||[];
  });
 }
 function exportHtml(cfg) {
@@ -146,10 +157,7 @@ async function runRow(page,cfg,host,row){
   const c=document.querySelector('[data-testid="'+id+'"]'),arr=window.__s02Current(c),cr=c.getBoundingClientRect(),f=JSON.parse(c.dataset.deviceFraming);
   let dy=cr.y+f.bounds.top;
   // Model readout uses the true authored title colours and the neutral subtitle; exclude other diagram captions.
-  const top=arr.filter(p=>p.t<dy&&p.t>=cr.y&&p.b<=cr.y+125)
-   .filter(z=>/^(#4ade80|#f43f5e|#94a3b8|#166534|#be123c|#475569)$/i.test(z.color))
-   .filter(z=>z.x<=cr.x+12||z.align==='center')
-   .sort((a,b)=>a.y-b.y);
+  const top=arr;
   const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src='data:image/png;base64,'+shot});
   const cn=document.createElement('canvas');cn.width=img.width;cn.height=img.height;const cc=cn.getContext('2d');cc.drawImage(img,0,0);const d=cc.getImageData(0,0,cn.width,cn.height).data;
   const doc=top.map(z=>{let n=0;const hex=z.color.slice(1),col=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));for(let y=Math.max(0,Math.floor(z.t));y<Math.min(img.height,Math.ceil(z.b));y++)for(let x=Math.max(0,Math.floor(z.l));x<Math.min(img.width,Math.ceil(z.r));x++){const at=(y*img.width+x)*4;if(col.every((w,k)=>Math.abs(d[at+k]-w)<34))n++} const x=(z.l+z.r)/2,y=(z.t+z.b)/2;return {...z,foregroundPixels:n,canvasOnTop:document.elementFromPoint(x,y)===c}});
@@ -157,11 +165,11 @@ async function runRow(page,cfg,host,row){
  },{id,device:cfg.device,shot:buf.toString('base64')});
  row.paint=cfgData;
  const norm=s=>s.replace(/\s+/gu,'');const joined=norm(cfgData.foot.map(p=>p.s).join(''));
- const tokens=cfg.device==='hall-sensor'?['霍尔电压','U_H','mV','下−上','漂移','U=V下−V上','示意慢放']:['电磁流量计','开路','均匀流速理想模型','U=V下−V上','Q=','m³/s','示意慢放'];
+ const tokens=cfg.device==='hall-sensor'?['霍尔电压','U_H','−上','电子漂移','U=V下−V上',Number(before.s.hallVoltageMv).toFixed(4)+'mV','下−/上+','示意慢放']:['电磁流量计','开路','均匀流速理想模型','U=V下−V上',Number(before.s.flowVoltageMv/1000).toFixed(3)+'V','Q='+Number(before.s.flowRateM3ps).toExponential(3)+'m³/s','下+/上−','示意慢放'];
  const bounds=before.f.bounds,rect={x:before.box.x+bounds.left,y:before.box.y+bounds.top,width:bounds.right-bounds.left,height:bounds.bottom-bounds.top};row.diagram=rect;
  const separate=(a,b,g=0)=>a.x+a.width+g<=b.x||b.x+b.width+g<=a.x||a.y+a.height+g<=b.y||b.y+b.height+g<=a.y;
  row.wordAudit={tokens,joined,complete:tokens.every(t=>joined.includes(norm(t)))};
- row.occ=cfgData.foot.filter(z=>!separate({x:z.l,y:z.t,width:z.r-z.l,height:z.b-z.t},er,2)||!z.canvasOnTop||z.foregroundPixels<2).map(z=>z.s);
+ row.occ=cfgData.foot.filter(z=>z.l<before.box.left+1||z.r>Math.min(before.box.right,VIEWPORT.width)-1||z.t<before.box.top||z.b>before.box.bottom||!separate({x:z.l,y:z.t,width:z.r-z.l,height:z.b-z.t},er,2)||!z.canvasOnTop||z.foregroundPixels<2).map(z=>z.s);
  const dock=host==='web'?await page.getByTestId('floating-scope-dock').boundingBox():null;
  row.chart=dock;row.dataSeparation=separate(er,rect,3)&&separate(row.owner,rect,3)&&(!dock||(separate(er,dock,2)&&separate(row.owner,dock,2)));
  const fields=e.locator('input,select');row.fields=[];

@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 30
     env:
       VITE_BASE_PATH: /PhysForge/
-      PF_S02_PRODUCT: 15dfdb3c865af00e0dd196308599b178d0d07a30
+      PF_S02_PRODUCT: ef206418cb66b0e263fd2bff5328e1fb21e32e6d
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,7 +86,7 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
       - name: Pin model-local code and run only the two benign Hall/flow presentation contracts
         run: |
-          test "$(git rev-parse HEAD:simulations/stse-em-devices-suite/plugin.ts)" = fd19dcc758737abbaea366022650e37bee115f90
+          test "$(git rev-parse HEAD:simulations/stse-em-devices-suite/plugin.ts)" = acb1570e4b725988c286e06a0d319987662c24c2
           pnpm exec vitest run simulations/stse-em-devices-suite/safeCompactSensorOwner.test.ts --reporter=default
           pnpm --filter @physforge/singlefile-exporter typecheck
       - name: Native opened/closed owner, original readout pixels and unchanged initial state on eight actual hosts
