@@ -33,7 +33,8 @@ if (runMode === 'both') {
   for (let i = 0; i < web.samples.length; i++) {
     const a = web.samples[i], b = file.samples[i];
     assert.equal(a.label, b.label);
-    for (const key of ['t', 'phase', 'uInstV', 'uRmsV', 'sourceEmfV', 'fluxWb', 'currentA', 'pInstW', 'pAvgW', 'jouleHeatJ']) {
+    assert.ok(close(a.phase, b.phase, 2e-7), 'native measured phase parity');
+    for (const key of ['t', 'uInstV', 'uRmsV', 'sourceEmfV', 'fluxWb', 'currentA', 'pInstW', 'pAvgW', 'jouleHeatJ']) {
       assert.ok(close(a.rendered[key], b.rendered[key], 2e-7),
         'Web/file E07 sawtooth parity for ' + key + ' at ' + a.label);
     }
@@ -70,8 +71,8 @@ const sourcePins = {
   'simulations/em-ac-generator-rms/presets.ts': 'c16231567d1f286e0eee37d9dfa9f8d10853b942',
   'apps/web/src/App.tsx': '474fb402dd40d8d87cb23c1f59dbfb0173e62480',
   'apps/web/src/components/SimulationStage.tsx': '43f77395234a3bdb571c3477398b4ff2d3c4c285',
-  'apps/web/src/components/RightControlPanel.tsx': '6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': 'de6afde3a90260d9d6d403c7b61e6f9c2735fc1e'
+  'apps/web/src/components/RightControlPanel.tsx': 'c5e93d85ab46b2ac8a8898e209e775639122d23e',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': 'b43cf71fe6dc4d9c624666b791a3cab1f9fadd8c'
 };
 for (const [file, expected] of Object.entries(sourcePins)) {
   const actual = execFileSync('git', ['rev-parse', 'HEAD:' + file], { encoding: 'utf8' }).trim();
