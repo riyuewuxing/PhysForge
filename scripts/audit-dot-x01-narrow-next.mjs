@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
 import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';import {createHash} from 'node:crypto';
 import {launchBrowser,startDistServer} from './visual-audit.mjs';
-// Verify the under-compensated tiny-plot-only product candidate.
+// Verify true aligned endpoint labels for the under-compensated tiny plot.
 const out='artifacts/x01-narrow-next',html=path.resolve(out,'x01.html'),model='exp-mechanics-error-lab',preset='af-under-compensated-f-intercept';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const report={source:process.env.GITHUB_SHA,preset,viewport:'390x640 plus 1024x768 negative control',status:'HOLD',rows:[]};
