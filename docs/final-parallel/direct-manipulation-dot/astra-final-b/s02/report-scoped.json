@@ -1,0 +1,1686 @@
+{
+  "scope": "Two stationary synthetic classroom stocks, real native owner open/scroll/Escape only; no parameter edits or stepping. No other modes.",
+  "product": "64f67f5d125af07f13a5385d590c1d24f66ce270",
+  "validator": "7753ad54269656e1bf1f8c8f949fd37cdcda9227",
+  "run": 48310236502,
+  "artifact": {
+    "id": 16287148633,
+    "bytes": 5715677,
+    "sha256": "sha256:936997e4ee11be50f35bb1aa5ee2168a33edf4c643a05ece100299ac3fe11831"
+  },
+  "rawReportSha256": "8f22451c48b8f6d93dd227d00a192e23b8b188d5f58a798347a1b3499a62172a",
+  "browser": "158.0.8127.107",
+  "physicsInputProvenance": "Native owner field values. Fixed authored B, verified in offline rendered state and shown on Web at the same named stock; fixed preset blob c1d1257e92b8590fa19e6cc8a0a521a80cbffb77.",
+  "results": [
+    {
+      "host": "web",
+      "viewport": [
+        390,
+        640
+      ],
+      "preset": "hall-electron-vs-hole",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "downMinusUpInMv": -14.97962177870583,
+        "observedMv": -14.979621778705832,
+        "absoluteResidualMv": 1.7763568394002505e-15
+      },
+      "canvas": {
+        "x": 49,
+        "y": 89,
+        "width": 342,
+        "height": 552,
+        "top": 89,
+        "right": 391,
+        "bottom": 641,
+        "left": 49
+      },
+      "framing": {
+        "automatic": true,
+        "width": 342,
+        "height": 552,
+        "scale": 1.2017251743000443,
+        "offsetX": -9.232424897693463,
+        "offsetY": -109.80926432291668,
+        "bounds": {
+          "left": 12,
+          "right": 274.3760221354167,
+          "top": 93.69209798177081,
+          "bottom": 266.30790201822913
+        },
+        "lane": {
+          "left": 12,
+          "right": 330,
+          "top": 56,
+          "bottom": 304
+        },
+        "readout": {
+          "left": 12,
+          "right": 330,
+          "top": 12
+        }
+      },
+      "owner": {
+        "x": 243,
+        "y": 122,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 243,
+        "y": 94,
+        "width": 132,
+        "height": 71
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-hallCurrentA",
+          "value": "3",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallDensityPerM3",
+          "value": "2e+24",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallThicknessM",
+          "value": "0.0005",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-carrierType",
+          "value": "electron",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "霍尔电压",
+          "U_H",
+          "−上",
+          "电子漂移",
+          "U=V下−V上",
+          "-14.9796mV",
+          "下−/上+",
+          "示意慢放"
+        ],
+        "joined": "霍尔电压U_H（下−上）I→·电子漂移←U=V下−V上=-14.9796mV下−/上+·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "霍尔电压 U_H（下−上）",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "left",
+          "x": 61,
+          "y": 108,
+          "l": 61,
+          "r": 210.68902587890625,
+          "t": 95,
+          "b": 112,
+          "foregroundPixels": 369,
+          "canvasOnTop": true
+        },
+        {
+          "s": "I → · 电子漂移 ←",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 61,
+          "y": 123,
+          "l": 62,
+          "r": 151.6663818359375,
+          "t": 112,
+          "b": 125,
+          "foregroundPixels": 113,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上=-14.9796 mV",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 61,
+          "y": 136,
+          "l": 62,
+          "r": 218.82244873046875,
+          "t": 125,
+          "b": 137,
+          "foregroundPixels": 205,
+          "canvasOnTop": true
+        },
+        {
+          "s": "下− / 上+ · 示意慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 61,
+          "y": 149,
+          "l": 61,
+          "r": 176.22506713867188,
+          "t": 137,
+          "b": 151,
+          "foregroundPixels": 122,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyLabels": [
+        {
+          "s": "电子漂移",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#a7f3d0",
+          "align": "start",
+          "x": 175.00817452566963,
+          "y": 247.19073567708332,
+          "l": 176.00817452566963,
+          "r": 223.00844918387276,
+          "t": 236.19073567708332,
+          "b": 249.19073567708332,
+          "foregroundPixels": 63,
+          "canvasOnTop": true
+        },
+        {
+          "s": "E_H",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fbbf24",
+          "align": "start",
+          "x": 128.64850144159226,
+          "y": 247.19073567708332,
+          "l": 129.64850144159226,
+          "r": 151.84576706659226,
+          "t": 238.19073567708332,
+          "b": 251.19073567708332,
+          "foregroundPixels": 66,
+          "canvasOnTop": true
+        },
+        {
+          "s": "F洛",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fb7185",
+          "align": "start",
+          "x": 237.14986397879466,
+          "y": 247.19073567708332,
+          "l": 238.14986397879466,
+          "r": 257.34712960379466,
+          "t": 235.19073567708332,
+          "b": 249.19073567708332,
+          "foregroundPixels": 34,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "web-640-hall-sensor-closed.png",
+          "bytes": 116262,
+          "sha256": "b1a7ac128da183dbfc4065682cb392816edc7411c9a94fe8df4ca8d1f731fd2a"
+        },
+        {
+          "file": "web-640-hall-sensor-open.png",
+          "bytes": 118169,
+          "sha256": "4e0dac620e8f0a923c574675254e87b0261d89248b9cd5cfc3835c94b55ef685"
+        }
+      ],
+      "html": null
+    },
+    {
+      "host": "file",
+      "viewport": [
+        390,
+        640
+      ],
+      "preset": "hall-electron-vs-hole",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "downMinusUpInMv": -14.97962177870583,
+        "observedMv": -14.979621778705832,
+        "absoluteResidualMv": 1.7763568394002505e-15
+      },
+      "canvas": {
+        "x": 11,
+        "y": 252,
+        "width": 370,
+        "height": 220,
+        "top": 252,
+        "right": 381,
+        "bottom": 472,
+        "left": 11
+      },
+      "framing": {
+        "width": 370,
+        "height": 220,
+        "ppm": 64,
+        "bounds": {
+          "left": 99.88000000000001,
+          "right": 270.12,
+          "top": 78,
+          "bottom": 190
+        }
+      },
+      "owner": {
+        "x": 233,
+        "y": 278,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 233,
+        "y": 257,
+        "width": 132,
+        "height": 64
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-hallCurrentA",
+          "value": "3",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallDensityPerM3",
+          "value": "2e+24",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallThicknessM",
+          "value": "0.0005",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-carrierType",
+          "value": "electron",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "霍尔电压",
+          "U_H",
+          "−上",
+          "电子漂移",
+          "U=V下−V上",
+          "-14.9796mV",
+          "下−/上+",
+          "示意慢放"
+        ],
+        "joined": "霍尔电压U_H（下−上）I→·电子漂移←U=V下−V上=-14.9796mV下−/上+·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "霍尔电压 U_H（下−上）",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "left",
+          "x": 21,
+          "y": 271,
+          "l": 21,
+          "r": 170.68902587890625,
+          "t": 258,
+          "b": 275,
+          "foregroundPixels": 443,
+          "canvasOnTop": true
+        },
+        {
+          "s": "I → · 电子漂移 ←",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 286,
+          "l": 22,
+          "r": 111.6663818359375,
+          "t": 275,
+          "b": 288,
+          "foregroundPixels": 124,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上=-14.9796 mV",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 299,
+          "l": 22,
+          "r": 178.82244873046875,
+          "t": 288,
+          "b": 300,
+          "foregroundPixels": 214,
+          "canvasOnTop": true
+        },
+        {
+          "s": "下− / 上+ · 示意慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 312,
+          "l": 21,
+          "r": 136.22506713867188,
+          "t": 300,
+          "b": 314,
+          "foregroundPixels": 127,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyInk": {
+        "names": [
+          "E_H",
+          "电子漂移",
+          "F洛"
+        ],
+        "gaps": [
+          50.88278564453125,
+          49.83990844726563
+        ],
+        "foreground": [
+          76,
+          64,
+          38
+        ]
+      },
+      "bodyLabels": [
+        {
+          "s": "E_H",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fbbf24",
+          "align": "right",
+          "x": 108.12,
+          "y": 373.04,
+          "l": 84.879765625,
+          "r": 107.07703125,
+          "t": 364.04,
+          "b": 377.04,
+          "foregroundPixels": 76,
+          "canvasOnTop": true
+        },
+        {
+          "s": "电子漂移",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#a7f3d0",
+          "align": "center",
+          "x": 180.96,
+          "y": 369.04,
+          "l": 157.95981689453126,
+          "r": 204.96009155273438,
+          "t": 358.04,
+          "b": 371.04,
+          "foregroundPixels": 64,
+          "canvasOnTop": true
+        },
+        {
+          "s": "F洛",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fb7185",
+          "align": "left",
+          "x": 253.8,
+          "y": 373.04,
+          "l": 254.8,
+          "r": 273.997265625,
+          "t": 361.04,
+          "b": 375.04,
+          "foregroundPixels": 38,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "file-640-hall-sensor-closed.png",
+          "bytes": 62530,
+          "sha256": "2b2d62ff4ca42d0c15a9f093967fad50a8b0ce8fb8bb02b60da67d37a78389b3"
+        },
+        {
+          "file": "file-640-hall-sensor-open.png",
+          "bytes": 63583,
+          "sha256": "88dfdaa9510fbfd57c5efa2ab1b906dab60d3002809945c0fa81e0f8cfb79b12"
+        }
+      ],
+      "html": {
+        "bytes": 2217435,
+        "sha256": "645a856affe5bedcb2e63ae97b4c03d66ac7f3bd8e48d79f6d77beb523599391"
+      }
+    },
+    {
+      "host": "web",
+      "viewport": [
+        390,
+        844
+      ],
+      "preset": "hall-electron-vs-hole",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "downMinusUpInMv": -14.97962177870583,
+        "observedMv": -14.979621778705832,
+        "absoluteResidualMv": 1.7763568394002505e-15
+      },
+      "canvas": {
+        "x": 49,
+        "y": 89,
+        "width": 342,
+        "height": 756,
+        "top": 89,
+        "right": 391,
+        "bottom": 845,
+        "left": 49
+      },
+      "framing": {
+        "automatic": true,
+        "width": 342,
+        "height": 756,
+        "scale": 1.2017251743000443,
+        "offsetX": -9.232424897693463,
+        "offsetY": -130.80926432291668,
+        "bounds": {
+          "left": 12,
+          "right": 274.3760221354167,
+          "top": 174.69209798177081,
+          "bottom": 347.30790201822913
+        },
+        "lane": {
+          "left": 12,
+          "right": 330,
+          "top": 56,
+          "bottom": 466
+        },
+        "readout": {
+          "left": 12,
+          "right": 330,
+          "top": 12
+        }
+      },
+      "owner": {
+        "x": 243,
+        "y": 164,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 243,
+        "y": 159,
+        "width": 132,
+        "height": 95.6875
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-hallCurrentA",
+          "value": "3",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallDensityPerM3",
+          "value": "2e+24",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallThicknessM",
+          "value": "0.0005",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-carrierType",
+          "value": "electron",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "霍尔电压",
+          "U_H",
+          "−上",
+          "电子漂移",
+          "U=V下−V上",
+          "-14.9796mV",
+          "下−/上+",
+          "示意慢放"
+        ],
+        "joined": "霍尔电压U_H=-14.9796mV（下−上）I→·电子漂移←·U=V下−V上=-14.9796mV·下−/上+·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "霍尔电压 U_H = -14.9796 mV （下−上）",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "center",
+          "x": 220,
+          "y": 115,
+          "l": 77.542724609375,
+          "r": 353.45733642578125,
+          "t": 102,
+          "b": 119,
+          "foregroundPixels": 752,
+          "canvasOnTop": true
+        },
+        {
+          "s": "I → · 电子漂移 ← · U=V下−V上=-14.9796 mV · 下− / 上+ · 示意慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 220,
+          "y": 134,
+          "l": 61.82412375067264,
+          "r": 378.99992454921716,
+          "t": 122,
+          "b": 136,
+          "foregroundPixels": 308,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyLabels": [
+        {
+          "s": "电子漂移",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#a7f3d0",
+          "align": "start",
+          "x": 175.00817452566963,
+          "y": 328.19073567708335,
+          "l": 176.00817452566963,
+          "r": 223.00844918387276,
+          "t": 317.19073567708335,
+          "b": 330.19073567708335,
+          "foregroundPixels": 63,
+          "canvasOnTop": true
+        },
+        {
+          "s": "E_H",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fbbf24",
+          "align": "start",
+          "x": 128.64850144159226,
+          "y": 328.19073567708335,
+          "l": 129.64850144159226,
+          "r": 151.84576706659226,
+          "t": 319.19073567708335,
+          "b": 332.19073567708335,
+          "foregroundPixels": 66,
+          "canvasOnTop": true
+        },
+        {
+          "s": "F洛",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fb7185",
+          "align": "start",
+          "x": 237.14986397879466,
+          "y": 328.19073567708335,
+          "l": 238.14986397879466,
+          "r": 257.34712960379466,
+          "t": 316.19073567708335,
+          "b": 330.19073567708335,
+          "foregroundPixels": 34,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "web-844-hall-sensor-closed.png",
+          "bytes": 129905,
+          "sha256": "b344e857e777e24daf8daa8c7bd43388578164d6f491e93b6dd5c15d93526f55"
+        },
+        {
+          "file": "web-844-hall-sensor-open.png",
+          "bytes": 132570,
+          "sha256": "978e01c37fabd7fae39df7d2768ece1ddaa75b93ae4228c4ca37e4b8f38154d7"
+        }
+      ],
+      "html": null
+    },
+    {
+      "host": "file",
+      "viewport": [
+        390,
+        844
+      ],
+      "preset": "hall-electron-vs-hole",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "downMinusUpInMv": -14.97962177870583,
+        "observedMv": -14.979621778705832,
+        "absoluteResidualMv": 1.7763568394002505e-15
+      },
+      "canvas": {
+        "x": 11,
+        "y": 252,
+        "width": 370,
+        "height": 318,
+        "top": 252,
+        "right": 381,
+        "bottom": 570,
+        "left": 11
+      },
+      "framing": {
+        "width": 370,
+        "height": 318,
+        "ppm": 115.03759398496241,
+        "bounds": {
+          "left": 32,
+          "right": 338,
+          "top": 82.34210526315789,
+          "bottom": 283.6578947368421
+        }
+      },
+      "owner": {
+        "x": 233,
+        "y": 282.328125,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 233,
+        "y": 257,
+        "width": 132,
+        "height": 68.328125
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-hallCurrentA",
+          "value": "3",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallDensityPerM3",
+          "value": "2e+24",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-hallThicknessM",
+          "value": "0.0005",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-carrierType",
+          "value": "electron",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "霍尔电压",
+          "U_H",
+          "−上",
+          "电子漂移",
+          "U=V下−V上",
+          "-14.9796mV",
+          "下−/上+",
+          "示意慢放"
+        ],
+        "joined": "霍尔电压U_H=-14.9796mV（下−上）I→·电子漂移←·U=V下−V上=-14.9796mV·下−/上+·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "霍尔电压 U_H = -14.9796",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "left",
+          "x": 21,
+          "y": 271,
+          "l": 21,
+          "r": 202.272216796875,
+          "t": 258,
+          "b": 275,
+          "foregroundPixels": 573,
+          "canvasOnTop": true
+        },
+        {
+          "s": "mV （下−上）",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "left",
+          "x": 21,
+          "y": 286,
+          "l": 22,
+          "r": 110.02716064453125,
+          "t": 274,
+          "b": 289,
+          "foregroundPixels": 190,
+          "canvasOnTop": true
+        },
+        {
+          "s": "I → · 电子漂移 ← · U=V下−V上",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 301,
+          "l": 22,
+          "r": 192.47506713867188,
+          "t": 290,
+          "b": 303,
+          "foregroundPixels": 213,
+          "canvasOnTop": true
+        },
+        {
+          "s": "=-14.9796 mV · 下− / 上+ · 示意",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 314,
+          "l": 22,
+          "r": 211.38894653320312,
+          "t": 302,
+          "b": 316,
+          "foregroundPixels": 217,
+          "canvasOnTop": true
+        },
+        {
+          "s": "慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 327,
+          "l": 21,
+          "r": 45.000091552734375,
+          "t": 315,
+          "b": 329,
+          "foregroundPixels": 41,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyLabels": [
+        {
+          "s": "电子漂移",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#a7f3d0",
+          "align": "start",
+          "x": 174.96616541353384,
+          "y": 410.89473684210526,
+          "l": 175.96616541353384,
+          "r": 222.96644007173697,
+          "t": 399.89473684210526,
+          "b": 412.89473684210526,
+          "foregroundPixels": 63,
+          "canvasOnTop": true
+        },
+        {
+          "s": "E_H",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fbbf24",
+          "align": "start",
+          "x": 120.89849624060152,
+          "y": 410.89473684210526,
+          "l": 121.89849624060152,
+          "r": 144.0957618656015,
+          "t": 401.89473684210526,
+          "b": 414.89473684210526,
+          "foregroundPixels": 80,
+          "canvasOnTop": true
+        },
+        {
+          "s": "F洛",
+          "font": "600 12px system-ui, sans-serif",
+          "color": "#fb7185",
+          "align": "start",
+          "x": 247.43984962406017,
+          "y": 410.89473684210526,
+          "l": 248.43984962406017,
+          "r": 267.6371152490602,
+          "t": 398.89473684210526,
+          "b": 412.89473684210526,
+          "foregroundPixels": 39,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "file-844-hall-sensor-closed.png",
+          "bytes": 67054,
+          "sha256": "7ba17481e014a554501df89b41b92f146080ed4f53eb8c62edc473968c39cf78"
+        },
+        {
+          "file": "file-844-hall-sensor-open.png",
+          "bytes": 69076,
+          "sha256": "4544ab8c4c9d8ef8f24f6e6492b57579bb4ecb271cff66c2de204c1c8c9eae56"
+        }
+      ],
+      "html": {
+        "bytes": 2217435,
+        "sha256": "645a856affe5bedcb2e63ae97b4c03d66ac7f3bd8e48d79f6d77beb523599391"
+      }
+    },
+    {
+      "host": "web",
+      "viewport": [
+        390,
+        640
+      ],
+      "preset": "flowmeter-open-circuit",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "openVoltageV": 20,
+        "observedV": 20,
+        "volumeRateM3ps": 3.1415926535897936,
+        "observedRateM3ps": 3.1415926535897936,
+        "absoluteResiduals": [
+          0,
+          0
+        ]
+      },
+      "canvas": {
+        "x": 49,
+        "y": 89,
+        "width": 342,
+        "height": 552,
+        "top": 89,
+        "right": 391,
+        "bottom": 641,
+        "left": 49
+      },
+      "framing": {
+        "automatic": true,
+        "width": 342,
+        "height": 552,
+        "scale": 1.1408783300316867,
+        "offsetX": -2.83970940643367,
+        "offsetY": -107.23719519948011,
+        "bounds": {
+          "left": 12.000000000000085,
+          "right": 274.2012213212024,
+          "top": 75.58772793816405,
+          "bottom": 284.4122720618359
+        },
+        "lane": {
+          "left": 12,
+          "right": 330,
+          "top": 56,
+          "bottom": 304
+        },
+        "readout": {
+          "left": 12,
+          "right": 330,
+          "top": 12
+        }
+      },
+      "owner": {
+        "x": 243,
+        "y": 112.578125,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 243,
+        "y": 94,
+        "width": 132,
+        "height": 61.578125
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-particleSpeedMps",
+          "value": "100",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-flowDiameterM",
+          "value": "0.2",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "电磁流量计",
+          "开路",
+          "均匀流速理想模型",
+          "U=V下−V上",
+          "20.000V",
+          "Q=3.142e+0m³/s",
+          "下+/上−",
+          "示意慢放"
+        ],
+        "joined": "电磁流量计·开路测量均匀流速理想模型·下+/上−U=V下−V上=20.000VQ=3.142e+0m³/s·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "电磁流量计 · 开路测量",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "left",
+          "x": 61,
+          "y": 108,
+          "l": 62,
+          "r": 202.06591796875,
+          "t": 95,
+          "b": 111,
+          "foregroundPixels": 540,
+          "canvasOnTop": true
+        },
+        {
+          "s": "均匀流速理想模型 · 下+ / 上−",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 61,
+          "y": 123,
+          "l": 61,
+          "r": 223.17083740234375,
+          "t": 111,
+          "b": 125,
+          "foregroundPixels": 197,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上=20.000 V",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 61,
+          "y": 136,
+          "l": 62,
+          "r": 195.16815185546875,
+          "t": 125,
+          "b": 137,
+          "foregroundPixels": 170,
+          "canvasOnTop": true
+        },
+        {
+          "s": "Q=3.142e+0 m³/s · 示意慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 61,
+          "y": 149,
+          "l": 61,
+          "r": 229.97879028320312,
+          "t": 137,
+          "b": 151,
+          "foregroundPixels": 203,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyLabels": [
+        {
+          "s": "圆管截面 · 体积流量 Q",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 176.64946726131612,
+          "y": 348.5967993296507,
+          "l": 116.29753855037862,
+          "r": 236.55608347225362,
+          "t": 336.5967993296507,
+          "b": 350.5967993296507,
+          "foregroundPixels": 157,
+          "canvasOnTop": true
+        },
+        {
+          "s": "下 ＋",
+          "font": "bold 14px system-ui, sans-serif",
+          "color": "#f8fafc",
+          "align": "center",
+          "x": 220.6618151259465,
+          "y": 322.92553379824534,
+          "l": 204.22486444235275,
+          "r": 236.0988268446965,
+          "t": 310.92553379824534,
+          "b": 325.92553379824534,
+          "foregroundPixels": 43,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上 · 开路测量",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 176.64946726131612,
+          "y": 370.13475679532087,
+          "l": 113.272239478113,
+          "r": 241.02660349178487,
+          "t": 358.13475679532087,
+          "b": 372.13475679532087,
+          "foregroundPixels": 144,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "web-640-em-flowmeter-closed.png",
+          "bytes": 118543,
+          "sha256": "e924b58a6df3c380d0a62792e03c9f372af1b5570090a5ec1815ea51476f4814"
+        },
+        {
+          "file": "web-640-em-flowmeter-open.png",
+          "bytes": 120115,
+          "sha256": "41ed89ab7af5358a0a9291e4e67d59120c3ec21c25ea3c2bdd0b569814be99ba"
+        }
+      ],
+      "html": null
+    },
+    {
+      "host": "file",
+      "viewport": [
+        390,
+        640
+      ],
+      "preset": "flowmeter-open-circuit",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "openVoltageV": 20,
+        "observedV": 20,
+        "volumeRateM3ps": 3.1415926535897936,
+        "observedRateM3ps": 3.1415926535897936,
+        "absoluteResiduals": [
+          0,
+          0
+        ]
+      },
+      "canvas": {
+        "x": 11,
+        "y": 252,
+        "width": 370,
+        "height": 220,
+        "top": 252,
+        "right": 381,
+        "bottom": 472,
+        "left": 11
+      },
+      "framing": {
+        "width": 370,
+        "height": 220,
+        "ppm": 50.224215246636774,
+        "bounds": {
+          "left": 114.68609865470853,
+          "right": 255.31390134529147,
+          "top": 78,
+          "bottom": 190
+        }
+      },
+      "owner": {
+        "x": 233,
+        "y": 278,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 233,
+        "y": 257,
+        "width": 132,
+        "height": 64
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-particleSpeedMps",
+          "value": "100",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-flowDiameterM",
+          "value": "0.2",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "电磁流量计",
+          "开路",
+          "均匀流速理想模型",
+          "U=V下−V上",
+          "20.000V",
+          "Q=3.142e+0m³/s",
+          "下+/上−",
+          "示意慢放"
+        ],
+        "joined": "电磁流量计·开路测量均匀流速理想模型·下+/上−U=V下−V上=20.000VQ=3.142e+0m³/s·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "电磁流量计 · 开路测量",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "left",
+          "x": 21,
+          "y": 271,
+          "l": 22,
+          "r": 162.06591796875,
+          "t": 258,
+          "b": 274,
+          "foregroundPixels": 612,
+          "canvasOnTop": true
+        },
+        {
+          "s": "均匀流速理想模型 · 下+ / 上−",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 286,
+          "l": 21,
+          "r": 183.17083740234375,
+          "t": 274,
+          "b": 288,
+          "foregroundPixels": 209,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上=20.000 V",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 299,
+          "l": 22,
+          "r": 155.16815185546875,
+          "t": 288,
+          "b": 300,
+          "foregroundPixels": 176,
+          "canvasOnTop": true
+        },
+        {
+          "s": "Q=3.142e+0 m³/s · 示意慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 312,
+          "l": 21,
+          "r": 189.97879028320312,
+          "t": 300,
+          "b": 314,
+          "foregroundPixels": 227,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyInk": {
+        "names": [
+          "下 ＋",
+          "圆管截面 · 体积流量 Q",
+          "U=V下−V上 · 开路测量"
+        ],
+        "gaps": [
+          3,
+          3
+        ],
+        "foreground": [
+          52,
+          163,
+          167
+        ]
+      },
+      "bodyLabels": [
+        {
+          "s": "下 ＋",
+          "font": "bold 14px system-ui, sans-serif",
+          "color": "#f8fafc",
+          "align": "center",
+          "x": 211.31838565022423,
+          "y": 422.3408071748879,
+          "l": 194.88143496663048,
+          "r": 226.75539736897423,
+          "t": 410.3408071748879,
+          "b": 425.3408071748879,
+          "foregroundPixels": 52,
+          "canvasOnTop": true
+        },
+        {
+          "s": "圆管截面 · 体积流量 Q",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 187.71300448430495,
+          "y": 440.3408071748879,
+          "l": 127.36107577336745,
+          "r": 247.61962069524245,
+          "t": 428.3408071748879,
+          "b": 442.3408071748879,
+          "foregroundPixels": 163,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上 · 开路测量",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 187.71300448430495,
+          "y": 457.3408071748879,
+          "l": 124.33577670110182,
+          "r": 252.0901407147737,
+          "t": 445.3408071748879,
+          "b": 459.3408071748879,
+          "foregroundPixels": 167,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "file-640-em-flowmeter-closed.png",
+          "bytes": 65097,
+          "sha256": "eeabb09c29a8e8fe40ce000b43d764c4b5c63b11fd1fbbda0f3201bbcc05cbcc"
+        },
+        {
+          "file": "file-640-em-flowmeter-open.png",
+          "bytes": 67274,
+          "sha256": "6f98c852a916d4a4959edfe566a2ba1158cc45cd02ed015c4c32db031718120c"
+        }
+      ],
+      "html": {
+        "bytes": 2217436,
+        "sha256": "f5d289fb639cc82b4ceaa3c9d450babd4413aa5427d7972e45d2a5bfa48c2529"
+      }
+    },
+    {
+      "host": "web",
+      "viewport": [
+        390,
+        844
+      ],
+      "preset": "flowmeter-open-circuit",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "openVoltageV": 20,
+        "observedV": 20,
+        "volumeRateM3ps": 3.1415926535897936,
+        "observedRateM3ps": 3.1415926535897936,
+        "absoluteResiduals": [
+          0,
+          0
+        ]
+      },
+      "canvas": {
+        "x": 49,
+        "y": 89,
+        "width": 342,
+        "height": 756,
+        "top": 89,
+        "right": 391,
+        "bottom": 845,
+        "left": 49
+      },
+      "framing": {
+        "automatic": true,
+        "width": 342,
+        "height": 756,
+        "scale": 1.1408783300316867,
+        "offsetX": -2.83970940643367,
+        "offsetY": -128.2371951994801,
+        "bounds": {
+          "left": 12.000000000000085,
+          "right": 274.2012213212024,
+          "top": 156.58772793816405,
+          "bottom": 365.4122720618359
+        },
+        "lane": {
+          "left": 12,
+          "right": 330,
+          "top": 56,
+          "bottom": 466
+        },
+        "readout": {
+          "left": 12,
+          "right": 330,
+          "top": 12
+        }
+      },
+      "owner": {
+        "x": 243,
+        "y": 164,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 243,
+        "y": 159,
+        "width": 132,
+        "height": 77.578125
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-particleSpeedMps",
+          "value": "100",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-flowDiameterM",
+          "value": "0.2",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "电磁流量计",
+          "开路",
+          "均匀流速理想模型",
+          "U=V下−V上",
+          "20.000V",
+          "Q=3.142e+0m³/s",
+          "下+/上−",
+          "示意慢放"
+        ],
+        "joined": "电磁流量计·开路测量·均匀流速理想模型开路U=V下−V上=20.000V·Q=3.142e+0m³/s·下+/上−·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "电磁流量计 · 开路测量 · 均匀流速理想模型",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "center",
+          "x": 220,
+          "y": 115,
+          "l": 86.93411254882812,
+          "r": 354.0659484863281,
+          "t": 102,
+          "b": 118,
+          "foregroundPixels": 1095,
+          "canvasOnTop": true
+        },
+        {
+          "s": "开路 U=V下−V上=20.000 V · Q=3.142e+0 m³/s · 下+ / 上− · 示意慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 220,
+          "y": 134,
+          "l": 61,
+          "r": 378.999928789124,
+          "t": 122,
+          "b": 136,
+          "foregroundPixels": 293,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyLabels": [
+        {
+          "s": "圆管截面 · 体积流量 Q",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 176.64946726131612,
+          "y": 429.5967993296507,
+          "l": 116.29753855037862,
+          "r": 236.55608347225362,
+          "t": 417.5967993296507,
+          "b": 431.5967993296507,
+          "foregroundPixels": 157,
+          "canvasOnTop": true
+        },
+        {
+          "s": "下 ＋",
+          "font": "bold 14px system-ui, sans-serif",
+          "color": "#f8fafc",
+          "align": "center",
+          "x": 220.6618151259465,
+          "y": 403.92553379824534,
+          "l": 204.22486444235275,
+          "r": 236.0988268446965,
+          "t": 391.92553379824534,
+          "b": 406.92553379824534,
+          "foregroundPixels": 43,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上 · 开路测量",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 176.64946726131612,
+          "y": 451.13475679532087,
+          "l": 113.272239478113,
+          "r": 241.02660349178487,
+          "t": 439.13475679532087,
+          "b": 453.13475679532087,
+          "foregroundPixels": 144,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "web-844-em-flowmeter-closed.png",
+          "bytes": 131309,
+          "sha256": "082b415d3b15678ba68b62073f9cb734c5f3f775cb8a54aa015679d608847d88"
+        },
+        {
+          "file": "web-844-em-flowmeter-open.png",
+          "bytes": 133880,
+          "sha256": "b6d439a018e37233316c3cb0b5cfedc907fc1634c808bcf6d276b7ae51266538"
+        }
+      ],
+      "html": null
+    },
+    {
+      "host": "file",
+      "viewport": [
+        390,
+        844
+      ],
+      "preset": "flowmeter-open-circuit",
+      "status": "PASS_NATIVE_INITIAL_OPEN_CLOSE",
+      "time": 0,
+      "independent": {
+        "openVoltageV": 20,
+        "observedV": 20,
+        "volumeRateM3ps": 3.1415926535897936,
+        "observedRateM3ps": 3.1415926535897936,
+        "absoluteResiduals": [
+          0,
+          0
+        ]
+      },
+      "canvas": {
+        "x": 11,
+        "y": 252,
+        "width": 370,
+        "height": 318,
+        "top": 252,
+        "right": 381,
+        "bottom": 570,
+        "left": 11
+      },
+      "framing": {
+        "width": 370,
+        "height": 318,
+        "ppm": 94.17040358744394,
+        "bounds": {
+          "left": 53.161434977578494,
+          "right": 316.8385650224215,
+          "top": 78,
+          "bottom": 288
+        }
+      },
+      "owner": {
+        "x": 233,
+        "y": 278,
+        "width": 114,
+        "height": 42
+      },
+      "ownerHit": true,
+      "editor": {
+        "x": 233,
+        "y": 257,
+        "width": 132,
+        "height": 64
+      },
+      "dataSeparation": true,
+      "fields": [
+        {
+          "id": "direct-scalar-value-particleSpeedMps",
+          "value": "100",
+          "hit": true
+        },
+        {
+          "id": "direct-scalar-value-flowDiameterM",
+          "value": "0.2",
+          "hit": true
+        }
+      ],
+      "noStateOrFrameChange": true,
+      "wordAudit": {
+        "tokens": [
+          "电磁流量计",
+          "开路",
+          "均匀流速理想模型",
+          "U=V下−V上",
+          "20.000V",
+          "Q=3.142e+0m³/s",
+          "下+/上−",
+          "示意慢放"
+        ],
+        "joined": "电磁流量计开路测量·均匀流速理想模型·U=V下−V上=20.000V·Q=3.142e+0m³/s·下+/上−·示意慢放",
+        "complete": true
+      },
+      "paintedReadout": [
+        {
+          "s": "电磁流量计",
+          "font": "bold 14px ui-sans-serif, system-ui",
+          "color": "#e2e8f0",
+          "align": "left",
+          "x": 21,
+          "y": 271,
+          "l": 22,
+          "r": 90.999755859375,
+          "t": 258,
+          "b": 274,
+          "foregroundPixels": 315,
+          "canvasOnTop": true
+        },
+        {
+          "s": "开路测量 · 均匀流速理想模型 · U=V",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 286,
+          "l": 21,
+          "r": 215.7257080078125,
+          "t": 274,
+          "b": 288,
+          "foregroundPixels": 221,
+          "canvasOnTop": true
+        },
+        {
+          "s": "下−V上=20.000 V · Q=3.142e+0",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 299,
+          "l": 21,
+          "r": 217.06463623046875,
+          "t": 288,
+          "b": 301,
+          "foregroundPixels": 258,
+          "canvasOnTop": true
+        },
+        {
+          "s": "m³/s · 下+ / 上− · 示意慢放",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "left",
+          "x": 21,
+          "y": 312,
+          "l": 22,
+          "r": 174.46334838867188,
+          "t": 300,
+          "b": 314,
+          "foregroundPixels": 152,
+          "canvasOnTop": true
+        }
+      ],
+      "bodyLabels": [
+        {
+          "s": "圆管截面 · 体积流量 Q",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 180.46188340807174,
+          "y": 515.0448430493274,
+          "l": 120.10995469713424,
+          "r": 240.36849961900924,
+          "t": 503.04484304932737,
+          "b": 517.0448430493274,
+          "foregroundPixels": 172,
+          "canvasOnTop": true
+        },
+        {
+          "s": "下 ＋",
+          "font": "bold 14px system-ui, sans-serif",
+          "color": "#f8fafc",
+          "align": "center",
+          "x": 224.7219730941704,
+          "y": 489.1390134529148,
+          "l": 208.28502241057666,
+          "r": 240.1589848129204,
+          "t": 477.1390134529148,
+          "b": 492.1390134529148,
+          "foregroundPixels": 53,
+          "canvasOnTop": true
+        },
+        {
+          "s": "U=V下−V上 · 开路测量",
+          "font": "12px system-ui, sans-serif",
+          "color": "#94a3b8",
+          "align": "center",
+          "x": 180.46188340807174,
+          "y": 536.7040358744395,
+          "l": 117.08465562486862,
+          "r": 244.8390196385405,
+          "t": 524.7040358744395,
+          "b": 538.7040358744395,
+          "foregroundPixels": 144,
+          "canvasOnTop": true
+        }
+      ],
+      "overlaps": [],
+      "errors": [],
+      "originals": [
+        {
+          "file": "file-844-em-flowmeter-closed.png",
+          "bytes": 67121,
+          "sha256": "8ff633bd470ec59ef951770150e1ffdbe0c6eeeacb9022152cee369aabcf69b3"
+        },
+        {
+          "file": "file-844-em-flowmeter-open.png",
+          "bytes": 69240,
+          "sha256": "460840ea4915231617c3690d65c5b847baaa04efea61792a8b243e9cce42fa74"
+        }
+      ],
+      "html": {
+        "bytes": 2217436,
+        "sha256": "f5d289fb639cc82b4ceaa3c9d450babd4413aa5427d7972e45d2a5bfa48c2529"
+      }
+    }
+  ]
+}

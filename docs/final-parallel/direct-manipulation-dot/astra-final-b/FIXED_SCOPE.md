@@ -16,7 +16,7 @@ Common starting product `c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf`. Same authori
 | `em-lc-rlc-oscillation` | 9/9 | Scoped candidate | Closed native owner adjustment already adopted. Expanded 218×185 editor still hides real circuit data; reachability after scroll is not a layout pass. Needs measured safe joint host region; no replay of earlier readout. |
 | `builder-circuit-mna` | 9/9 | Scoped candidate | Existing ideal annotated circuit and camera evidence; no new row solely from E01 work. |
 | `em-3d-magnetic-fields` | 9/9 | Scoped candidate | Existing classroom 3D direct/physics result; not real GPU or equipment acceptance. |
-| `stse-em-devices-suite` | 2/6 | OPEN | Only the Hall and Flow ideal classroom stocks. Real short viewport readout/foreground closure is being tested separately; four other modes are out of this packet. |
+| `stse-em-devices-suite` | 2/6 | OPEN | Only the Hall and Flow ideal classroom stocks. The two short/tall, Web/file readouts and native owners are [verified separately](s02/RECEIPT.md); four other modes are out of this packet. |
 | `exp-electrical-error-lab` | 4/4 | Scoped candidate | One genuine classroom (U)-(I) chart repair under actual native image review. Expanded shared source form is a separate visual gate; no model/row promotion. |
 
 ## Pinned actionable shared handoffs
