@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "domain": "P01-only classification of inherited evidence; no copy is a new PASS",
+  "base": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+  "models": [
+    "builder-composite-em-field",
+    "wave-vibration-coupling",
+    "em-induction-double-rod",
+    "builder-optics-ray",
+    "builder-circuit-mna",
+    "em-electrostatic-field",
+    "em-capacitor-millikan",
+    "em-ac-field-oscilloscope",
+    "em-wireframe-rotation",
+    "em-eddy-vortex-field",
+    "em-ac-generator-rms",
+    "em-transformer-grid",
+    "em-lc-rlc-oscillation",
+    "em-3d-magnetic-fields",
+    "wave-2d-ripple-fdtd",
+    "optics-wave-interference",
+    "modern-photoelectric-compton",
+    "stse-tokamak-magnetic-mirror",
+    "stse-em-devices-suite",
+    "exp-electrical-error-lab"
+  ],
+  "rows": 150,
+  "baselineStrict": 106,
+  "baselineScopedPaired": 132,
+  "baselineScopedWhole": 15,
+  "scopeHistogram": {
+    "DEFERRED_OUTSIDE_STATIONARY_CLASSROOM": 4,
+    "PASSIVE_OR_PREVIOUSLY_APPROVED_STATIONARY_CLASSROOM_ONLY": 1,
+    "MODEL_LOCAL_CLASSROOM": 128,
+    "STATIC_FIXED_SCREEN_ONLY__NO_INPUT_OR_LATER_EVENT": 3,
+    "DEFERRED_NONVISIBLE_OR_OTHER_UNAPPROVED": 5,
+    "PASSIVE_APPROVED_STATIC_INITIAL_ONLY": 1,
+    "DEFERRED_OTHER_MODE": 6,
+    "APPROVED_CLASSROOM_HALL_FLOW_ONLY": 2
+  },
+  "canonicalInputs": {
+    "modelTsv": "734257faa338a3ad857286182efa7541288b1627",
+    "presetTsv": "8cf6106b3b33edc3c2ff6920d4d3d972854dcb33",
+    "formalTsv": "9014c1e2d66138ae44312aade8f78586e7dabfc7"
+  },
+  "freshModelLocalReceipts": [
+    "n01-verified.json"
+  ],
+  "notClaimed": [
+    "formal release, admission, all A–G on a joint commit, physical iPad/GPU/projectors or BYOK",
+    "18 restricted/open direct-stock entries promoted by historical screenshots"
+  ]
+}

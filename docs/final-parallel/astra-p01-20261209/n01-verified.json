@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "base": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+  "currentP01Product": "cfacfecaa4f2e56ed46045d87315f25416135cf9",
+  "plugin": "23f99c443d3832838340a7b35ea38e2ccd8de566",
+  "prior": {
+    "receipt": "b037f4a55f0c0004f0a86eda76affc50cc7e834e",
+    "candidate": "fff4873f37665120faa50a2a025c2fc7b7db38aa",
+    "run": 48320468424,
+    "job": 148361284761,
+    "artifact": 16294641537,
+    "archiveDigest": "1726783eaf63cafb51629304dd131bbb40d3bce70a65e56efc21a64532e23071",
+    "actualMembers": [
+      "premerge/fixture-only-registry.diff",
+      "premerge/dist.SHA256SUMS"
+    ],
+    "browserRecordsInJobLog": 6,
+    "oldArtifactMissingPNGandJSON": true
+  },
+  "reusedDependencyTrees": [
+    {
+      "packages": "dc920192083c8f7c1216e2d19f935b378b011b0c",
+      "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+      "simulations/registry.ts": "00f64f7a0fd62fdb4bcd63bc49049765ae568b23",
+      "apps/web": "57e727bddb1c9e371a762c92f8ad8f068f8caae6",
+      "apps/singlefile-exporter": "741d12c376ebc6f7ada932e8dc3fac14acec46e0",
+      "scripts/visual-audit.mjs": "d16be8bfe52288d66dd30804c570b8ebee7d2c45",
+      "simulations/modern-photoelectric-compton/engine.ts": "c2924d592167ef34a0301fdd9315ac32c9169b5f",
+      "simulations/modern-photoelectric-compton/plugin.ts": "d1a05278b26f4d1b16961db457568936e1659f2b"
+    },
+    {
+      "packages": "dc920192083c8f7c1216e2d19f935b378b011b0c",
+      "pnpm-lock.yaml": "6dddf59a57557fb66e040ae4a11099a5794f7b9b",
+      "apps/web": "57e727bddb1c9e371a762c92f8ad8f068f8caae6",
+      "apps/singlefile-exporter": "741d12c376ebc6f7ada932e8dc3fac14acec46e0",
+      "simulations/registry.ts": "00f64f7a0fd62fdb4bcd63bc49049765ae568b23",
+      "scripts/visual-audit.mjs": "d16be8bfe52288d66dd30804c570b8ebee7d2c45",
+      "simulations/modern-photoelectric-compton/engine.ts": "c2924d592167ef34a0301fdd9315ac32c9169b5f",
+      "simulations/modern-photoelectric-compton/plugin.ts": "23f99c443d3832838340a7b35ea38e2ccd8de566"
+    }
+  ],
+  "newDirectBase": {
+    "run": 48324464593,
+    "job": 148375670778,
+    "artifact": 16297282346,
+    "source": "c96a19211f53d3ac595568903203438df5e8e7e0",
+    "verification": {
+      "sha256": "36feb38c8da4fc6719704dde23cef34cfaea7982363d92eeb6ce6bd5a4edaf8f",
+      "crc": "ok",
+      "reportSha256": "782091ff204a988edb494a77a70a00e6c62d3c79564a8a7ccee906ff416ddc3f",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "source": "c96a19211f53d3ac595568903203438df5e8e7e0",
+      "validationSource": null,
+      "pngs": 30,
+      "html": [
+        {
+          "file": "photoelectric-same-frequency-bright.html",
+          "bytes": 2186777,
+          "sha256": "7671fc88ee1ff1e55ec02bda9295fc971d5d7f6ecd2ab6b3c6c669b71f16df3e"
+        },
+        {
+          "file": "photoelectric-sodium-violet.html",
+          "bytes": 2186769,
+          "sha256": "4a1a4dd3ed155aec4935c35d55d99c5d0f8ff617b11107fa718d106ffd1ab0cd"
+        },
+        {
+          "file": "photoelectric-red-below-cutoff.html",
+          "bytes": 2186772,
+          "sha256": "32f6524cfd8be467e467cf90fffa593b8a268658828a7edf98c747dc20216cf4"
+        },
+        {
+          "file": "photoelectric-shutter-closed.html",
+          "bytes": 2186770,
+          "sha256": "a639029e8293b46ceea1dba063d7ef2fb6a26a39b57f83e86bd7ce2ab211af97"
+        }
+      ],
+      "rows": [
+        [
+          "photoelectric-same-frequency-bright",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 3,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 6.660215988561036,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-same-frequency-bright",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 3,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 6.660215988561036,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-sodium-violet",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 1.4,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 2.651345214054432,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-sodium-violet",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 1.4,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 2.651345214054432,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-red-below-cutoff",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 650,
+            "cathodeMetal": "Zn",
+            "intensityRel": 2,
+            "photonEv": 1.9074492066646194,
+            "workFunction": 4.31,
+            "excessEv": -2.4025507933353802,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0
+          }
+        ],
+        [
+          "photoelectric-red-below-cutoff",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 650,
+            "cathodeMetal": "Zn",
+            "intensityRel": 2,
+            "photonEv": 1.9074492066646194,
+            "workFunction": 4.31,
+            "excessEv": -2.4025507933353802,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0
+          }
+        ],
+        [
+          "photoelectric-shutter-closed",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 0,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-shutter-closed",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 0,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ]
+      ],
+      "members": 39
+    }
+  },
+  "joinedUI": {
+    "run": 48325172982,
+    "job": 148378171685,
+    "artifact": 16295007160,
+    "product": "78617c025a095867e43d5e3ec05f995f8f43015d",
+    "harness": "e5a633ae52fd82a17ea65d3bbb6dc879876d50c8",
+    "verification": {
+      "sha256": "ffa9fb0d81a3f67d8f2177961c8bf5fcabf9ccb5e74cda53620b26ac7a76481b",
+      "crc": "ok",
+      "reportSha256": "27be6b872ba81cebfd0e304277abcf63bc3d9fe216ac3ae6803f0f86d5eb4b79",
+      "status": "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+      "source": "78617c025a095867e43d5e3ec05f995f8f43015d",
+      "validationSource": "e5a633ae52fd82a17ea65d3bbb6dc879876d50c8",
+      "pngs": 30,
+      "html": [
+        {
+          "file": "photoelectric-same-frequency-bright.html",
+          "bytes": 2186946,
+          "sha256": "8faf8065c21c33fbdbb3323dec4d7c527bf074f362929da6610e73a55dd1ef1a"
+        },
+        {
+          "file": "photoelectric-sodium-violet.html",
+          "bytes": 2186938,
+          "sha256": "68b53f44ca38691021a5567915b1ce25ff0f9d3c5eab3d28454b61b8086a2598"
+        },
+        {
+          "file": "photoelectric-red-below-cutoff.html",
+          "bytes": 2186941,
+          "sha256": "7bd121c83b4a07af3de32c71dd9d1c7f88d47f54cb345a6b20ea03bbf93a47f0"
+        },
+        {
+          "file": "photoelectric-shutter-closed.html",
+          "bytes": 2186939,
+          "sha256": "a89828682b21982ee7773a9b99f0418accb03b3da1f4c1ce77c7385f97212f6e"
+        }
+      ],
+      "rows": [
+        [
+          "photoelectric-same-frequency-bright",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 3,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 6.660215988561036,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-same-frequency-bright",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 3,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 6.660215988561036,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-sodium-violet",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 1.4,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 2.651345214054432,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-sodium-violet",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 1.4,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": true,
+            "stoppingDefined": 1,
+            "currentMa": 2.651345214054432,
+            "stoppingVoltageV": 0.7013382329185247,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-red-below-cutoff",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 650,
+            "cathodeMetal": "Zn",
+            "intensityRel": 2,
+            "photonEv": 1.9074492066646194,
+            "workFunction": 4.31,
+            "excessEv": -2.4025507933353802,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0
+          }
+        ],
+        [
+          "photoelectric-red-below-cutoff",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 650,
+            "cathodeMetal": "Zn",
+            "intensityRel": 2,
+            "photonEv": 1.9074492066646194,
+            "workFunction": 4.31,
+            "excessEv": -2.4025507933353802,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0
+          }
+        ],
+        [
+          "photoelectric-shutter-closed",
+          "web",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 0,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ],
+        [
+          "photoelectric-shutter-closed",
+          "file",
+          "PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR",
+          null,
+          {
+            "wavelengthNm": 405,
+            "cathodeMetal": "Na",
+            "intensityRel": 0,
+            "photonEv": 3.0613382329185246,
+            "workFunction": 2.36,
+            "excessEv": 0.7013382329185247,
+            "emitting": false,
+            "stoppingDefined": 0,
+            "currentMa": 0,
+            "maxKineticEv": 0.7013382329185247
+          }
+        ]
+      ],
+      "members": 39
+    }
+  },
+  "review": "All 30 original PNGs and 4 native HTML checked against each report and outer CRC/SHA in each new archive. Viewed eight actual authored Stage images as a contact sheet per run; contents/contrast, visible spectral input, zero/rising I-V scenarios and unobscured chart inspected. Programmatic raw ink and independently recomputed photon threshold are separate from that observation. The 22 additional open-control PNGs per run were hash-checked, not all individually glanced at full resolution. The new runs do not authorise the other five N01 rows or genuine hardware."
+}
