@@ -19,7 +19,7 @@ jobs:
             revision: '92e70f81ff0111352f3c9de5ea9fc220f0782226'
             baseflag: '1'
           - kind: candidate
-            revision: '9d157ba48ed3d81ce49d6af495b9d63920bb7f24'
+            revision: '50aeb75c2cec653685ef3f2e66bc1323777e6715'
             baseflag: '0'
     defaults:
       run:
