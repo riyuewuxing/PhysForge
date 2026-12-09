@@ -132,12 +132,17 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       return origin/v.height-.5;
     }
   },
-  getControlHandles: (state, params) => {
+  getControlHandles: (state, params, viewport) => {
     const g=tapeGeometry(state,params);
+    const mapper=viewport?createWorldMapper(viewport):null;
+    const tiny=!!viewport&&viewport.width<600&&exactUnderLesson(params)&&!!mapper&&mapper.len(3.5)<120;
+    // Keep the control at the same ruler x, but above the paper dots. The
+    // horizontal inverse mapping remains exactly g.offsetAtX(worldPos.x).
+    const handleY=tapeY+(tiny&&mapper?11/mapper.len(1):0);
     return [{
       id: 'tape-ruler-origin',
       label: `零点 ${g.offset.toFixed(1)}cm`,
-      position: {x:g.zeroX,y:tapeY},
+      position: {x:g.zeroX,y:handleY},
       handleKind: 'point',
       color: '#fbbf24',
       requiredLayer: 'tape',
@@ -329,7 +334,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       }
       for(const d of g.dots){
         const q=toScreen(d.x,tapeY-.19);
-        ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(q.x,q.y,3,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(q.x,q.y,tinyUnderTape?1.2:3,0,Math.PI*2);ctx.fill();
         // Seven reading cells remain complete even when physical dots cluster.
         const cell=(3.5/g.dots.length),cx=-1.75+cell*(d.index+.5);
         const cellPx=Math.abs(toScreen(cx+cell,tapeY).x-toScreen(cx,tapeY).x);
