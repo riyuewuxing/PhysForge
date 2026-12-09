@@ -17,9 +17,9 @@ No time advancement or parameter retuning is intended. A failed invariant is a H
 
 - Isolated branch: `cloud/v4-direct-dot-e06-camera-cancel-r543`
 - Base: R543 `01fb111632563c75f972cffb024012237bc36314`
-- Candidate commit: `cedeca0ef4991899e1137c02fe471d2bae8eb4fe`
+- Final candidate branch head: `b14adb724b65156fdf372860320bfa80e85eaa3b`
 - Script: [`scripts/audit-dot-direct-e06-camera-active-cancel.mjs`](https://github.com/riyuewuxing/PhysForge/blob/cloud/v4-direct-dot-e06-camera-cancel-r543/scripts/audit-dot-direct-e06-camera-active-cancel.mjs)
-- Exact fetched GitHub blob SHA: `fea0a82623554ac61340089c9687b4c66971bf68`
+- Exact fetched GitHub blob SHA: `971e0e17f7335f781594d6b58ce2231725196bd5`
 - The script pins its reviewed model and input/camera host source. If unrelated changes advance a shared host, review and refresh the pins against the integrated checkout rather than weakening them.
 - Offline fixture is passed via `PF_E06_EDDY_CAMERA_HTML`; the file-origin page and Web page are tested independently.
 
