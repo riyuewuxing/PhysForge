@@ -232,7 +232,21 @@ export const thermoPistonGasLawsPlugin = defineSimulationPlugin<ThermoGasParams,
       }
       draw(apparatus.primitives,'app-',ink);
     }
-    if(layers.has('pvCurve'))draw(makeThermoPlot(s,p).primitives,'plot-',accent);
+    if(layers.has('pvCurve')) {
+      const plot=makeThermoPlot(s,p);
+      // In narrow classroom piston views, retain both axis endpoints, units,
+      // grid lines and the complete actual curve; omit only the three
+      // intermediate numeric tick labels on each axis to avoid text collisions.
+      const compactCylinder=p.mode==='stop-pin-cylinder'&&viewport.width<=500;
+      const keep=(v:DiagramPrimitive)=>{
+        if(!compactCylinder||v.kind!=='text')return true;
+        const close=(a:number,b:number)=>Math.abs(a-b)<1e-8;
+        const interiorX=close(v.y,-.93)&&[.81,1.25,1.69].some(x=>close(v.x,x));
+        const interiorY=close(v.x,.30)&&[-.38,.04,.46].some(y=>close(v.y,y));
+        return !(interiorX||interiorY);
+      };
+      draw(plot.primitives.filter(keep),'plot-',accent);
+    }
     resolveAndDrawLabels(ctx,[...teachingLabels,...labels],viewport.width,viewport.height,viewport.hostLabelObstacles??[]);ctx.restore();
   },
   formatFormulas:(s,p)=>{
