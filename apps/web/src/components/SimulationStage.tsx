@@ -3516,7 +3516,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           const pendulumSecondLabel = p.meta.id==='comp-chaos-normal-coriolis' && h.id==='double-pendulum-bob2' &&
             (vp.width<=500 || sPos.x + ctx.measureText(h.label).width + (hovered?28:10)*hm + 10 >=
               worldToScreen(Number(pm.l1M)+Number(pm.l2M)+.28,0,vp).x);
-          const labelOutsideLeft = pendulumSecondLabel || compactFusionHandle || (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
+          // Fullscreen Bohr at 720p reserves the lower-right area for the
+          // native presentation controls. The probe anchor stays unchanged.
+          const bohrCompactHover=p.meta.id==='modern-rutherford-bohr'&&pm.mode==='bohr'&&h.id==='probe-energy'&&
+            vp.width<=1300&&vp.height<=760&&latestRef.current.presentationMode;
+          const e03CompactTiltedHover=p.meta.id==='em-ac-field-oscilloscope'&&pm.mode==='equivalent-gravity'&&
+            h.id==='eq-bob'&&vp.width<=1240&&!latestRef.current.presentationMode&&Math.abs(Number(pm.eqFieldAccelX))>1e-9;
+          const labelOutsideLeft = bohrCompactHover || pendulumSecondLabel || compactFusionHandle || (p.meta.id === 'stse-em-devices-suite' && h.id === 'device-e-field') || (halfLifeControl && h.position.x>(halfLifeRail(vp).left+halfLifeRail(vp).right)/2);
           const springCompressionLabel = p.meta.id === 'mech-spring-separation' && h.id === 'initial-compression';
           // These diagrams already show the same values in dedicated anchored readouts.
           // Preserve the marker and full hover tooltip, not the duplicate label.
@@ -3548,6 +3554,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
                 ? Math.max(6 + labelHeight / 2, Math.min(vp.height - 6 - labelHeight / 2, sPos.y - 18))
                 : sonicStockProbe
                   ? Math.max(labelHeight/2+6, Math.min(vp.height-labelHeight/2-6,sPos.y+18*hm+labelHeight/2))
+                  : e03CompactTiltedHover ? Math.max(labelHeight/2+6,Math.min(vp.height-labelHeight/2-6,sPos.y+27*hm))
                   : Math.max(18*hm, Math.min(vp.height - 8*hm, sPos.y - 16*hm)) - 2*hm;
             ctx.fillStyle = 'rgba(11, 15, 23, 0.9)';
             ctx.beginPath();

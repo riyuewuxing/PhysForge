@@ -658,7 +658,7 @@ export const SingleFileApp: React.FC = () => {
             const w=ctx.measureText(h.label).width+14*mark,hgt=24*mark,x=Math.max(5,Math.min(vp.width-w-5,a.x+14*mark));
             // The compact equivalent-force pendulum places its low-point text
             // immediately above/right of a tilted bob. Keep the hover plate below it.
-            const e03TiltedBob=targetPlugin.meta.id==='em-ac-field-oscilloscope'&&pm.mode==='equivalent-gravity'&&h.id==='eq-bob'&&vp.width<=1000&&Math.abs(Number(pm.eqFieldAccelX))>1e-9;
+            const e03TiltedBob=acSlice&&pm.mode==='equivalent-gravity'&&h.id==='eq-bob'&&vp.width<=1000&&Math.abs(Number(pm.eqFieldAccelX))>1e-9;
             const y=Math.max(hgt/2+5,Math.min(vp.height-hgt/2-5,a.y+(e03TiltedBob?27:-16)*mark));
             ctx.fillStyle='rgba(11,15,23,.92)';ctx.beginPath();ctx.roundRect(x,y-hgt/2,w,hgt,6*mark);ctx.fill();
             ctx.fillStyle=h.color??'#7dd3fc';ctx.fillText(h.label,x+7*mark,y);
