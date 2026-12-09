@@ -1,0 +1,88 @@
+name: PhysForge strictly selected C model scientific contracts
+on:
+  push:
+    branches: ['cloud/v4-direct-astra-final-c']
+    paths: ['.github/workflows/v4-astra-c-only-model-unit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  web:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !**/stse-em-launch-regen-brake/**
+            !**/*stse-em-launch-regen-brake*
+            !**/[sS]03*/**
+            !**/*[sS]03*
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          sha256sum simulations/catalog.ts simulations/registry.ts > artifacts/premerge/isolated-entry-sha256.txt
+      - run: pnpm install --frozen-lockfile
+      - name: Discover and pin admissible scientific suites; never use a broad run
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=artifacts/premerge/test-files.txt
+          for dir in comp-rigid-rolling-slip exp-mechanics-error-lab mech-conical-turntable mech-constrained-velocity mech-kinematics-chase thermo-piston-gas-laws; do find "simulations/$dir" -maxdepth 1 -name '*.test.ts' -print; done | sort > "$file"
+          echo simulations/comp-chaos-normal-coriolis/normalModesClassroomShelf.test.ts >> "$file"
+          mapfile -t allow < "$file"
+          test "${#allow[@]}" -ge 25
+          pnpm exec vitest run "${allow[@]}" --pool=forks --maxWorkers=2 --reporter=default --reporter=json --outputFile=artifacts/premerge/model-contracts.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import assert from 'node:assert/strict';
+          const a=JSON.parse(fs.readFileSync('artifacts/premerge/model-contracts.json','utf8'));const names=fs.readFileSync('artifacts/premerge/test-files.txt','utf8').trim().split(/\n/);
+          assert.equal(a.numFailedTests,0);assert.equal(a.numPendingTests,0);assert.ok(a.numPassedTests>25);
+          assert.equal(a.testResults.length,names.length);for(const n of names)assert.ok(a.testResults.some(q=>q.name.endsWith('/'+n)),n);
+          console.log('C_UNIT_RESULT '+JSON.stringify({files:names.length,total:a.numTotalTests,passed:a.numPassedTests,each:a.testResults.map(z=>[z.name.split('/simulations/').at(-1),z.assertionResults.length])}));
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c-strictly-selected-model-suites
+          path: artifacts/premerge/
+          retention-days: 14
