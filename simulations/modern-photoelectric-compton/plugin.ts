@@ -1,4 +1,4 @@
-import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { createWorldMapper, defineSimulationPlugin, drawAnchoredDiagramText, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { photoelectricComptonPresets } from './presets.js';
 import {quantumGeometry,quantumNativeDiagram,IV_PLOT,graphX,graphY,graphV,COMPTON_ORIGIN,comptonMomentumVectors,n01TeachingMarkScale,n01TeachingLabelFontPx,quantumIVLabelY} from './sceneGeometry.js';
 export {comptonMomentumVectors} from './sceneGeometry.js';
@@ -47,6 +47,26 @@ const paramSchema: readonly ParamFieldSpec<PhotoelectricComptonParams>[] = [
   { key: 'scatterAngleDeg', kind: 'number', label: '光子散射角 θ', unit: '°', defaultValue: 90, min: 0, max: 180, step: 5 }
 ];
 
+/** Use measured compact side space only for these visible classroom optics. */
+function visiblePhotoOwnerLanes(p:PhotoelectricComptonParams,v?:Viewport) {
+  const groups=[
+      {id:'n01-photo-source',label:'光源强度',keys:['intensityRel'],
+        position:{x:-2.15,y:.15},requiredLayer:'apparatus'},
+      {id:'n01-photo-cathode',label:'阴极材料',keys:['cathodeMetal',...(p.cathodeMetal==='custom'?['customWorkFunctionEv']:[])],
+        position:{x:-1.55,y:1.12},requiredLayer:'apparatus'},
+      {id:'n01-photo-reference',label:'同材料参考',keys:['freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])],
+        position:{x:2.25,y:.35},requiredLayer:'characteristic'}
+    ];
+  if(!v||!Number.isFinite(p.wavelengthNm)||p.wavelengthNm<380||p.wavelengthNm>780||
+    v.width<355||v.width>400||v.height<470||v.height>645||v.height<1.24*v.width)return groups;
+  const lanes=[
+    {x:6,top:Math.round(v.height*.41),bottom:Math.round(v.height*.58),editorWidth:92},
+    {x:6,top:Math.round(v.height*.19),bottom:Math.round(v.height*.37),editorWidth:92},
+    {x:v.width-86,top:Math.round(v.height*.15),bottom:Math.round(v.height*.36),editorWidth:108}
+  ];
+  return groups.map((g,index)=>{const l=lanes[index]!;return {...g,ownerLane:{...l,y:l.top+20}}});
+}
+
 export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPlugin<
   PhotoelectricComptonParams,
   PhotoelectricComptonState
@@ -66,17 +86,10 @@ export const modernPhotoelectricComptonPlugin = Object.assign(defineSimulationPl
     const keys=p.mode==='compton'?['mode','xrayWavelengthNm','scatterAngleDeg']:['mode','cathodeMetal','wavelengthNm','intensityRel','anodeVoltageV',...(p.cathodeMetal==='custom'?['customWorkFunctionEv']:[]),'freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
-  getDirectScalarGroups:p=>p.mode==='compton'
+  getDirectScalarGroups:(p,viewport)=>p.mode==='compton'
     ?[{id:'n01-compton-input',label:'入射 X 光子',keys:['xrayWavelengthNm'],
        position:{x:COMPTON_ORIGIN.x-.82,y:.38},requiredLayer:'apparatus'}]
-    :[
-      {id:'n01-photo-source',label:'光源强度',keys:['intensityRel'],
-        position:{x:-2.15,y:.15},requiredLayer:'apparatus'},
-      {id:'n01-photo-cathode',label:'阴极材料',keys:['cathodeMetal',...(p.cathodeMetal==='custom'?['customWorkFunctionEv']:[])],
-        position:{x:-1.55,y:1.12},requiredLayer:'apparatus'},
-      {id:'n01-photo-reference',label:'同材料参考',keys:['freezeRefEnabled',...(p.freezeRefEnabled?['refWavelengthNm','refIntensityRel']:[])],
-        position:{x:2.25,y:.35},requiredLayer:'characteristic'}
-    ],
+    :visiblePhotoOwnerLanes(p,viewport),
   timeSemantics:'static-analytic',
   engine:{createInitialState,step:stepPhotoelectricCompton,computeObservables,checkInvariants},
   layers:[
