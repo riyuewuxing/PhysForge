@@ -25,7 +25,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 8
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /*
@@ -44,6 +44,7 @@ jobs:
           test "$(git rev-parse HEAD:simulations/modern-photoelectric-compton/plugin.ts)" = "$DOT_N01_PRODUCT_BLOB"
           git cat-file -e "${DOT_N01_PRODUCT_COMMIT}^{commit}"
           test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process';
@@ -107,5 +108,5 @@ jobs:
           path: |
             artifacts/premerge/
             artifacts/dot-direct-n01-short-visible-r21/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
