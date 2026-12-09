@@ -9,7 +9,7 @@ const state=createInitialState(q);
 const metrics=(ppm:number,f:number,stroke=1):ElectricalPlotInk=>({pixelsPerWorld:ppm,fontPx:f,strokeScale:stroke,textWidth:s=>Array.from(s).reduce((n,c)=>n+(/[\u3000-\uFFFF]/u.test(c)?f:.65*f),0)});
 
 describe('X02 chart-only native pixel geometry',()=>{
-  for(const [width,ppm,font,stroke] of [[342,44,10,1],[390,67,10,1],[848,104,13,1.1],[1900,262,21,1.8]]){
+  for(const [width,ppm,font,stroke] of [[342,44,10,1],[390,67,10,1],[848,104,13,1.1],[1900,262,21,1.8]] as const){
     it('separates tick, units and legend at '+width+' px without moving a measurement',()=>{
       const ink=metrics(ppm,font,stroke);
       const rows=electricalItems(state,q,width,ink),old=electricalItems(state,q,width);
@@ -17,7 +17,8 @@ describe('X02 chart-only native pixel geometry',()=>{
       const signal=(items:typeof rows)=>items.filter(x=>x.primitive.kind==='polyline'||x.primitive.kind==='arrow'||(x.role==='measured'&&x.primitive.kind==='circle'&&x.primitive.cy> -1.4));
       expect(signal(rows)).toEqual(signal(old));
       const end=read('1').sort((x,y)=>y.x-x.x)[0],u=read('U / V')[0],i=read('I / A')[0],last=read('MNA 测点')[0];
-      const [ref,fit]=[read('理想参照')[0],read('模拟拟合')[0]];
+      const [ref,fit]=[read('理想参照')[0],read('模拟拟合')[0]] as const;
+      if(!end||!u||!i||!last||!ref||!fit)throw new Error('Missing chart tick, axis title or legend text at '+width+' px');
       expect(((-1.4-end.y)*ppm)-(.60*font)-Math.max(.02*ppm,7*stroke*Math.sin(.45))-.625*stroke).toBeCloseTo(5,8);
       expect((end.y-i.y)*ppm).toBeGreaterThanOrEqual(font+4.99);
       expect((i.y-last.y)*ppm).toBeGreaterThanOrEqual(font+7.99);

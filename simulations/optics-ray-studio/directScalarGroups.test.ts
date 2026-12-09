@@ -18,7 +18,8 @@ const baseParams: OpticsParams = {
 
 describe('optics-ray-studio direct-input classification', () => {
   it('exposes each active non-geometric material/apparatus input on its own visible object group', () => {
-    const expected: Record<OpticsParams['sceneMode'], string[]> = {
+    type SchemaKey = (typeof opticsRayStudioPlugin.paramSchema)[number]['key'];
+    const expected: Record<OpticsParams['sceneMode'], SchemaKey[]> = {
       'tir-interface': ['n1', 'n2', 'animateSweep'],
       'parallel-slab': ['n1', 'animateSweep'],
       'prism-dispersion': ['n1', 'animateSweep'],
@@ -30,7 +31,7 @@ describe('optics-ray-studio direct-input classification', () => {
     const mediumLayer = opticsRayStudioPlugin.layers.find(layer => layer.id === 'medium');
     expect(mediumLayer?.defaultVisible).toBe(true);
 
-    for (const [sceneMode, keys] of Object.entries(expected) as Array<[OpticsParams['sceneMode'], string[]]>) {
+    for (const [sceneMode, keys] of Object.entries(expected) as Array<[OpticsParams['sceneMode'], SchemaKey[]]>) {
       const groups = opticsRayStudioPlugin.getDirectScalarGroups?.({
         ...baseParams,
         sceneMode,
