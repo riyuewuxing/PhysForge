@@ -109,17 +109,18 @@ function binaryCompactOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):Bi
   const fontPx=Math.round(14*classroomMarkScale(viewport.width,viewport.height));
   const legendY=Math.max(94,(viewport.presentationReadoutArea?.top??0)+fontPx);
   const legendBottom=legendY+fontPx+6+12;
-  const laneHeight=185,margin=20,safeEdge=16;
-  const upperTop=legendBottom+16,upperBottom=scienceTop-margin;
-  const lowerTop=scienceBottom+margin,lowerBottom=viewport.height-safeEdge;
+  // Reserve the real lower chart/presentation fallback at phone scales.
+  // A scoped scrollable owner should not cover either the diagram or the chart.
+  const minimumEditor=103,margin=18,safeEdge=16;
+  const upperTop=legendBottom+12,upperBottom=scienceTop-margin;
+  const lowerTop=scienceBottom+margin,lowerBottom=Math.min(viewport.height-safeEdge,Math.floor(viewport.height*.715));
   const upperRoom=upperBottom-upperTop,lowerRoom=lowerBottom-lowerTop;
-  if(upperRoom<laneHeight&&lowerRoom<laneHeight)return undefined;
-  const top=upperRoom>=lowerRoom&&upperRoom>=laneHeight
-    ? upperBottom-laneHeight
-    : lowerBottom-laneHeight;
-  const bottom=top+laneHeight;
+  if(upperRoom<minimumEditor&&lowerRoom<minimumEditor)return undefined;
+  const useUpper=upperRoom>=lowerRoom&&upperRoom>=minimumEditor;
+  const top=useUpper?upperTop:lowerTop;
+  const bottom=Math.min(top+185,useUpper?upperBottom:lowerBottom);
   if(top<safeEdge||bottom>viewport.height-safeEdge)return undefined;
-  return {x:viewport.width/2,y:top+laneHeight/2,top,bottom};
+  return {x:viewport.width*.60,y:top+16,top,bottom};
 }
 
 export function fitBinaryRocheViewport(viewport: Viewport, radius: number, safe: BinaryRocheSafeRect): Viewport | null {
