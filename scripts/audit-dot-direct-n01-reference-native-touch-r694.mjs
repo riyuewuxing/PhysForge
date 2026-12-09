@@ -3,12 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { pathToFileURL } from 'node:url';
-import { launchBrowser, startDistServer } from './visual-audit.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { launchBrowser, selectPreset, startDistServer } from './visual-audit.mjs';
 
 // One disclosure-only native-touch candidate: one approved visible-light stock,
 // one local reference owner, Web + disconnected file, 390x844. Never edit/apply/step.
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MODEL = 'modern-photoelectric-compton';
 const PRESET = 'photoelectric-same-frequency-bright';
 const OWNER_ID = 'n01-photo-reference';
@@ -128,10 +128,21 @@ async function main() {
         if (!offline) {
           await page.waitForFunction(id =>
             document.querySelector('[data-testid=app-shell]')?.dataset.modelId === id, MODEL);
+          await page.locator('[data-testid="preset-select"] option[value="' + PRESET + '"]')
+            .waitFor({ state: 'attached' });
+          await selectPreset(page, PRESET, true);
+          const close = page.getByTestId('btn-close-parameter-panel');
+          if (await close.isVisible()) await close.click();
+          await close.waitFor({ state: 'hidden' });
         }
         await page.getByTestId(canvasId).waitFor({ state: 'visible' });
         const touchCapability = await page.evaluate(() => navigator.maxTouchPoints);
         assert.ok(touchCapability > 0, host + ': browser context must expose touch capability');
+        await page.evaluate(() => {
+          window.__n01TouchAudit.pointers.length = 0;
+          window.__n01TouchAudit.edits.length = 0;
+          window.__n01TouchAudit.submits = 0;
+        });
         const owner = page.getByTestId(OWNER_TEST_ID);
         await owner.waitFor({ state: 'visible' });
         const box = await owner.boundingBox();
@@ -149,6 +160,9 @@ async function main() {
         const tap = await page.evaluate(ownerId => window.__n01TouchAudit.pointers.find(e =>
           e.pointerType === 'touch' && e.isTrusted && e.targetTestId === ownerId), OWNER_TEST_ID);
         assert.ok(tap, host + ': trusted pointerType=touch must hit the revised owner');
+        assert.ok(Math.abs(tap.clientX - center.x) <= 1 &&
+          Math.abs(tap.clientY - center.y) <= 1,
+          host + ': trusted touch coordinates must match measured owner center');
         row.actualTap = { ...tap, maxTouchPoints: touchCapability };
 
         const popupId = await owner.getAttribute('aria-controls');
