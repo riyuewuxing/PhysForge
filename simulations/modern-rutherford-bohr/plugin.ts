@@ -1,4 +1,4 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type LabelObstacle, type ParamFieldSpec, type Viewport } from '@physforge/sim-sdk';
 import { rutherfordBohrPresets } from './presets.js';
 import {atomicCanvasText,atomicGeometry,atomicNativeDiagram,ATOMIC_BOUNDS,RUTHERFORD_BOUNDS,IMPACT_RAIL_X,PROBE_RAIL,atomicPoint,rutherfordPortrait,rutherfordPortraitLayout,RUTHERFORD_PORTRAIT_BODY} from './sceneGeometry.js';
 import {
@@ -50,6 +50,26 @@ const paramSchema: readonly ParamFieldSpec<RutherfordBohrParams>[] = [
   { key: 'probeEnergyEv', kind: 'number', label: '探针入射能量 E_probe', unit: 'eV', defaultValue: 12.09, min: 5.0, max: 15.0, step: 0.01 }
 ];
 
+// The canonical anchors remain on the actual objects. Only a short
+// portrait canvas with measured space above its existing science may
+// lay out the two local controls in a compact scrolling top shelf.
+function bohrOwnerGroups(viewport?:Viewport) {
+  const groups=[
+    {id:'n02-bohr-emission',label:'发光原子',keys:['excitedLevelN','populationMode'],
+      position:{x:-2.35,y:2.62},requiredLayer:'main'},
+    {id:'n02-bohr-probe-kind',label:'基态探针类型',keys:['probeKind'],
+      position:{x:2.25,y:-3.55},requiredLayer:'main'}
+  ];
+  if(!viewport||viewport.width<320||viewport.width>500||
+    viewport.height<420||viewport.height>650||viewport.height<1.24*viewport.width)return groups;
+  const edge=createWorldMapper(viewport).toY(ATOMIC_BOUNDS.maxY);
+  const top=8,bottom=Math.min(110,edge-12);
+  if(!Number.isFinite(bottom)||bottom-top<75)return groups;
+  const editorWidth=Math.min(170,Math.floor(viewport.width/2)-20);
+  return groups.map((group,i)=>({...group,ownerLane:{
+    x:i===0?8:Math.floor(viewport.width/2)+8, y:top+18,top,bottom,editorWidth
+  }}));
+}
 function computeN02DefaultView(params: RutherfordBohrParams, viewport: { width: number; height: number }) {
   const w = Math.max(1, viewport.width);
   const h = Math.max(1, viewport.height);
@@ -94,18 +114,13 @@ export const modernRutherfordBohrPlugin = defineSimulationPlugin<RutherfordBohrP
   paramSchema,
   presets:rutherfordBohrPresets,
   getParamFields:p=>paramSchema.filter(f=>(p.mode==='rutherford'?['mode','alphaEnergyMev','targetZ','impactParamFm']:['mode','excitedLevelN','populationMode','probeKind','probeEnergyEv']).includes(f.key)),
-  getDirectScalarGroups:p=>p.mode==='rutherford'
+  getDirectScalarGroups:(p,viewport)=>p.mode==='rutherford'
     ?[
       {id:'n02-rutherford-alpha',label:'α 粒子初动能',keys:['alphaEnergyMev'],
         position:{x:-2.66,y:1.48},requiredLayer:'main'},
       {id:'n02-rutherford-target',label:'靶核电荷',keys:['targetZ'],
         position:{x:-.64,y:-.30},requiredLayer:'main'}
-    ]:[
-      {id:'n02-bohr-emission',label:'发光原子',keys:['excitedLevelN','populationMode'],
-        position:{x:-2.35,y:2.62},requiredLayer:'main'},
-      {id:'n02-bohr-probe-kind',label:'基态探针类型',keys:['probeKind'],
-        position:{x:2.25,y:-3.55},requiredLayer:'main'}
-    ],
+    ]:bohrOwnerGroups(viewport),
   timeSemantics:p=>p.mode==='bohr'?'static-analytic':'evolving',
   engine:{createInitialState,step:stepRutherfordBohr,computeObservables,checkInvariants},
   layers:[{id:'main',label:'真实轨迹 / 能级与光谱',defaultVisible:true}],
