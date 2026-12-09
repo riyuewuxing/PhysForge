@@ -72,7 +72,7 @@ export function DirectScalarControls({ source, params, rootRef, surfaceRef, onCo
   const declarations = source.getParamFields?.(params) ?? source.paramSchema;
   const fields = declarations.filter(field => field.kind !== 'select' || field.customTextMaxLength === undefined);
   return <div ref={rootRef} aria-label="模型局部参数" style={{position:'absolute',inset:0,zIndex:11,pointerEvents:'none'}}>
-    {groups.map(group => <div key={group.id} data-scalar-group={group.id} hidden style={{position:'absolute',width:114,pointerEvents:'none'}}>
+    {groups.map(group => <div key={group.id} data-scalar-group={group.id} hidden style={{position:'absolute',width:114,pointerEvents:'none',zIndex:expanded===group.id&&group.id.startsWith('e08-')?2:undefined}}>
       <button type="button" data-testid={'direct-scalar-'+group.id} aria-expanded={expanded===group.id} aria-controls={prefix+group.id}
         style={{minHeight:30,maxWidth:114,pointerEvents:'auto',border:'1px solid var(--pf-border)',borderRadius:8,padding:'2px 7px',
           background:'var(--pf-surface-elevated)',color:'var(--pf-text)',fontSize:12}}

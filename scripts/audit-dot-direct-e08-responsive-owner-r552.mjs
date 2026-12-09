@@ -36,7 +36,7 @@ const sourcePins = {
   'simulations/em-transformer-grid/presets.ts': '757c491ad6af99a9d036cd39951ed88ebc363ba8',
   'simulations/em-transformer-grid/directScalarGroups.test.ts': '2c3eb9942df183b7ec0ade953b0432450b5acabd',
   'apps/web/src/components/SimulationStage.tsx': '43f77395234a3bdb571c3477398b4ff2d3c4c285',
-  'apps/web/src/components/DirectScalarControls.tsx': 'ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8',
+  'apps/web/src/components/DirectScalarControls.tsx': '22abb8effd60bb1a3c5402c2be4dbeeed70a57d9',
   'apps/web/src/components/RightControlPanel.tsx': 'c5e93d85ab46b2ac8a8898e209e775639122d23e',
   'apps/web/src/index.css': 'a50d601152c5f906aef2a2725f907eb4f9eb9ac1',
   'apps/singlefile-exporter/src/SingleFileApp.tsx': '17ba8478d8d4fa1bd1b91c08e1475a0bc3332cbf',

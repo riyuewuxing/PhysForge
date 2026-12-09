@@ -1,6 +1,8 @@
 # Dot 接手检查点 — 2026-12-08
 
-## Current checkpoint R558
+## Current checkpoint R559
+
+- [R559](R559_E08_COMPACT_EXPANDED_EDITOR_AND_LEDGER_AUDIT.md): compact triggers have measured separated hits, expanded E08 form retest pending. Machine-check ledger via `node scripts/verify-dot-direct-progress.mjs`.
 
 - [R558](R558_M08_SAFE_SPHERE_PAIRED_AND_AUTHORED_RADIUS.md) verifies two additional safe M08 paired scopes; exact 1D file inspector retest only.
 

@@ -1,0 +1,7 @@
+# R559: E08 expanded model-local form cannot be covered by a sibling control
+
+[R556](https://github.com/riyuewuxing/PhysForge/actions/runs/48200801314), exact checkout `dd251ba7acd06227903e009ccd403a1d1b29da99`, artifact 16236456295, CRC-clean ZIP `9920ee1aad39d13669e5587946b7d515de51037aa05f4df1cf904b86a22697d8`, report `c942fa7cfa88e1404029847b09cc10559d824938e3d75c9ccbf57f3e95adac92`. Both browsers made it through all eight actual compact trigger hit/non-overlap assertions, but an opened numeric form was under a later model-local chip: its measured input rect was in view and readably sized yet the actual center did not hit the field. This is a separate actual native failure, not a whole-model pass.
+
+R559 raises only the *expanded E08* DirectScalarControls group inside the existing model-controls overlay, never the parameter sidebar, never an unexpanded control or any other model. Exact shared component blob `22abb8effd60bb1a3c5402c2be4dbeeed70a57d9`; no paint dimensions, interface tokens, app layout, physics or cross-lane functions changed. Narrow 390×844 retest still requires actual field center hit, native editability, identity, and unchanged physical state. Preserve previous normal/4K and owner evidence; no repeated signed physics.
+
+Added a reproducible read-only direct-spreadsheet audit: `node scripts/verify-dot-direct-progress.mjs`. Verified current exact ledgers locally: 27/42 whole (64.3%), 221/256 dual-host evidence (86.3%), 223 Web/221 file and six safety-held stock rows. Formal V4 and hardware separate.
