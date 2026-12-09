@@ -1,0 +1,696 @@
+{
+  "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "probe": "fc622f4a3e15b92e5e564dd5a28c2e5098bf743b",
+  "run": "48330306622",
+  "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+  "manifest": "39784e6c27d38a479dab227919f659053ca983e44826bd6781d24e6c59590cab",
+  "scope": "Residual six real Web T02 stocks 1024x768 DPR2 open right inspector; native/physics/paint. Not a new file or hardware witness.",
+  "rows": [
+    {
+      "stock": "kinetic-md-300-maxwell",
+      "type": "md",
+      "images": [
+        {
+          "file": "kinetic-md-300-maxwell-initial.png",
+          "bytes": 1035043,
+          "sha256": "100bf81f0dfcb62e77df1190b1d6203a4213384ae3087e589d00a9cc311e01ba"
+        },
+        {
+          "file": "kinetic-md-300-maxwell-open.png",
+          "bytes": 1002188,
+          "sha256": "06b59157a74645a127b363ab20c340dd7106977b0a7b2640363652a89d186d47"
+        }
+      ],
+      "status": "PASS",
+      "errors": [],
+      "external": [],
+      "science": {
+        "N": 300,
+        "pollen": 1,
+        "speed": 1,
+        "temperatureProxy": 7.5734421769036055,
+        "independentSquaredSpeedOver2": 7.573442176903607,
+        "pressureMeasured": 0
+      },
+      "frameSha": "62840ed360bade4ce714b613aae488991a38f5c04ff0f749f451380c1c76471b",
+      "geometry": {
+        "stage": {
+          "x": 53,
+          "y": 63,
+          "width": 756,
+          "height": 706
+        },
+        "inspector": {
+          "x": 814,
+          "y": 70,
+          "width": 200,
+          "height": 690
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2
+        },
+        "ui": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.8812588263871288,
+          "offsetX": 37.80000000000001,
+          "offsetY": -83.45243468801245,
+          "bounds": {
+            "minX": -2.42,
+            "minY": -1.66,
+            "maxX": 2.42,
+            "maxY": 1.52
+          },
+          "automatic": true
+        },
+        "directViewport": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.8812588263871288,
+          "offsetX": 37.80000000000001,
+          "offsetY": -83.45243468801245
+        },
+        "directTargetKeys": [
+          "time",
+          "playing",
+          "scrub",
+          "masked",
+          "layers",
+          "handles"
+        ],
+        "intersection": {
+          "width": 0,
+          "height": 690,
+          "status": "PASS_GEOMETRY_ONLY"
+        }
+      },
+      "editor": {
+        "dockId": "pf-thermal-direct-editor-dock",
+        "rect": [
+          815,
+          71,
+          198,
+          114.1875
+        ],
+        "overCanvas": 0
+      },
+      "fields": {
+        "brownianPollen": {
+          "value": true,
+          "valid": true,
+          "hit": true,
+          "label": "放入大质量布朗花粉微粒"
+        },
+        "particleCountN": {
+          "value": 300,
+          "valid": true,
+          "hit": true,
+          "label": "气体圆盘数 N (个)"
+        }
+      },
+      "focusBeforeTab": "direct-scalar-md-ensemble-inputs",
+      "tabsToActualFirstField": 8
+    },
+    {
+      "stock": "md-400-pollen",
+      "type": "md",
+      "images": [
+        {
+          "file": "md-400-pollen-initial.png",
+          "bytes": 1058409,
+          "sha256": "4be03e43d86e7e2c4a4cc508a9dc3d022e88b45498485f1d33abd4e6fe8bc26a"
+        },
+        {
+          "file": "md-400-pollen-open.png",
+          "bytes": 1030660,
+          "sha256": "db0645f07f0746fa14acbfeeacbaa0f5a6f69451215209cab75846ebea43509a"
+        }
+      ],
+      "status": "PASS",
+      "errors": [],
+      "external": [],
+      "science": {
+        "N": 400,
+        "pollen": 1,
+        "speed": 1,
+        "temperatureProxy": 7.106176705346666,
+        "independentSquaredSpeedOver2": 7.1061767053466784,
+        "pressureMeasured": 0
+      },
+      "frameSha": "dcc457af6d0b9c3e3fafe2674f72da59109b7a97988ef208496672d5e483f4c5",
+      "geometry": {
+        "stage": {
+          "x": 53,
+          "y": 63,
+          "width": 756,
+          "height": 706
+        },
+        "inspector": {
+          "x": 814,
+          "y": 70,
+          "width": 200,
+          "height": 690
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2
+        },
+        "ui": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.8812588263871288,
+          "offsetX": 37.80000000000001,
+          "offsetY": -83.45243468801245,
+          "bounds": {
+            "minX": -2.42,
+            "minY": -1.66,
+            "maxX": 2.42,
+            "maxY": 1.52
+          },
+          "automatic": true
+        },
+        "directViewport": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.8812588263871288,
+          "offsetX": 37.80000000000001,
+          "offsetY": -83.45243468801245
+        },
+        "directTargetKeys": [
+          "time",
+          "playing",
+          "scrub",
+          "masked",
+          "layers",
+          "handles"
+        ],
+        "intersection": {
+          "width": 0,
+          "height": 690,
+          "status": "PASS_GEOMETRY_ONLY"
+        }
+      },
+      "editor": {
+        "dockId": "pf-thermal-direct-editor-dock",
+        "rect": [
+          815,
+          71,
+          198,
+          114.1875
+        ],
+        "overCanvas": 0
+      },
+      "fields": {
+        "brownianPollen": {
+          "value": true,
+          "valid": true,
+          "hit": true,
+          "label": "放入大质量布朗花粉微粒"
+        },
+        "particleCountN": {
+          "value": 400,
+          "valid": true,
+          "hit": true,
+          "label": "气体圆盘数 N (个)"
+        }
+      },
+      "focusBeforeTab": "direct-scalar-md-ensemble-inputs",
+      "tabsToActualFirstField": 8
+    },
+    {
+      "stock": "md-fast-sample",
+      "type": "md",
+      "images": [
+        {
+          "file": "md-fast-sample-initial.png",
+          "bytes": 998961,
+          "sha256": "66ac8ea11b0864479e3c66dbce4c1453dd6c516d24bb5de8dd0dc3478934fde0"
+        },
+        {
+          "file": "md-fast-sample-open.png",
+          "bytes": 966235,
+          "sha256": "ae0645ee833615f433e7ecb5d62fbf23ae02b4a5554621c104667cc7b2970248"
+        },
+        {
+          "file": "md-fast-sample-layer-off.png",
+          "bytes": 920423,
+          "sha256": "91571fa23202666028ff6580148080266b8b096cb1b193b315481647d4f2ba59"
+        },
+        {
+          "file": "md-fast-sample-layer-restored.png",
+          "bytes": 977915,
+          "sha256": "2b6fb70dab181fa57431edcb62376479c448ae92598760042deebb10dbc910df"
+        }
+      ],
+      "status": "PASS",
+      "errors": [],
+      "external": [],
+      "science": {
+        "N": 200,
+        "pollen": 0,
+        "speed": 2,
+        "temperatureProxy": 28.534399439399166,
+        "independentSquaredSpeedOver2": 28.534399439399177,
+        "pressureMeasured": 0
+      },
+      "frameSha": "a44dca49a83f616b9a88392194b3710045d75d97b1695f91b2b5f311490588a8",
+      "geometry": {
+        "stage": {
+          "x": 53,
+          "y": 63,
+          "width": 756,
+          "height": 706
+        },
+        "inspector": {
+          "x": 814,
+          "y": 70,
+          "width": 200,
+          "height": 690
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2
+        },
+        "ui": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.8812588263871288,
+          "offsetX": 37.80000000000001,
+          "offsetY": -83.45243468801245,
+          "bounds": {
+            "minX": -2.42,
+            "minY": -1.66,
+            "maxX": 2.42,
+            "maxY": 1.52
+          },
+          "automatic": true
+        },
+        "directViewport": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.8812588263871288,
+          "offsetX": 37.80000000000001,
+          "offsetY": -83.45243468801245
+        },
+        "directTargetKeys": [
+          "time",
+          "playing",
+          "scrub",
+          "masked",
+          "layers",
+          "handles"
+        ],
+        "intersection": {
+          "width": 0,
+          "height": 690,
+          "status": "PASS_GEOMETRY_ONLY"
+        }
+      },
+      "editor": {
+        "dockId": "pf-thermal-direct-editor-dock",
+        "rect": [
+          815,
+          71,
+          198,
+          114.1875
+        ],
+        "overCanvas": 0
+      },
+      "fields": {
+        "brownianPollen": {
+          "value": false,
+          "valid": true,
+          "hit": true,
+          "label": "放入大质量布朗花粉微粒"
+        },
+        "particleCountN": {
+          "value": 200,
+          "valid": true,
+          "hit": true,
+          "label": "气体圆盘数 N (个)"
+        }
+      },
+      "focusBeforeTab": "direct-scalar-md-ensemble-inputs",
+      "tabsToActualFirstField": 8,
+      "layer": {
+        "before": "8140954d088d3f7d58dc1a9366603134e9870789648062a840378b731ac1d66d",
+        "hidden": "f2ef5da49e2f2fef861d220bbae64d065f32792b339eedce8c4e26796a973867",
+        "restored": "8140954d088d3f7d58dc1a9366603134e9870789648062a840378b731ac1d66d",
+        "nativeChanges": 2
+      }
+    },
+    {
+      "stock": "rect-pv-thermo-cycle",
+      "type": "pv",
+      "images": [
+        {
+          "file": "rect-pv-thermo-cycle-initial.png",
+          "bytes": 917382,
+          "sha256": "a1225098882a93efd2f7ce5b64183774679382834ceb1e4e323bbb35277cad15"
+        },
+        {
+          "file": "rect-pv-thermo-cycle-open.png",
+          "bytes": 874355,
+          "sha256": "15d14f334bd212418a809d5253dd1b40f10911c60071d11a542dfe055cbd38dc"
+        }
+      ],
+      "status": "PASS",
+      "errors": [],
+      "external": [],
+      "science": {
+        "W": 2993.2065425351666,
+        "independentPVArea": 2993.206542535167,
+        "Q": 2993.2065425351684,
+        "dU": 1.8189894035458565e-12,
+        "Tmax": 1320.0000000000002,
+        "eta": 15.999999999999998,
+        "upper": 77.27272727272728
+      },
+      "frameSha": "f1c3a11a7b299e68314706e0a90d20a3814a130e252456027a5bad635e65bbd6",
+      "geometry": {
+        "stage": {
+          "x": 53,
+          "y": 63,
+          "width": 756,
+          "height": 706
+        },
+        "inspector": {
+          "x": 814,
+          "y": 70,
+          "width": 200,
+          "height": 690
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2
+        },
+        "ui": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.9049372971097145,
+          "offsetX": 37.80000000000001,
+          "offsetY": -37.933348487554596,
+          "bounds": {
+            "minX": -2.42,
+            "minY": -1.48,
+            "maxX": 2.42,
+            "maxY": 1.52
+          },
+          "automatic": true
+        },
+        "directViewport": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.9049372971097145,
+          "offsetX": 37.80000000000001,
+          "offsetY": -37.933348487554596
+        },
+        "directTargetKeys": [
+          "time",
+          "playing",
+          "scrub",
+          "masked",
+          "layers",
+          "handles"
+        ],
+        "intersection": {
+          "width": 0,
+          "height": 690,
+          "status": "PASS_GEOMETRY_ONLY"
+        }
+      },
+      "editor": {
+        "dockId": "pf-thermal-direct-editor-dock",
+        "rect": [
+          815,
+          71,
+          198,
+          214.375
+        ],
+        "overCanvas": 0
+      },
+      "fields": {
+        "tColdK": {
+          "value": 300,
+          "valid": true,
+          "hit": true,
+          "label": "低温 / 最低温 T_C (K)"
+        },
+        "compressionRatioV2OverV1": {
+          "value": 2.2,
+          "valid": true,
+          "hit": true,
+          "label": "膨胀体积比 V₂/V₁"
+        },
+        "rectPressureRatio": {
+          "value": 2,
+          "valid": true,
+          "hit": true,
+          "label": "矩形循环压强比 P高/P低"
+        },
+        "molesN": {
+          "value": 1,
+          "valid": true,
+          "hit": true,
+          "label": "理想气体摩尔数 n (mol)"
+        }
+      },
+      "focusBeforeTab": "direct-scalar-rect-cycle-scalars",
+      "tabsToActualFirstField": 5
+    },
+    {
+      "stock": "rect-pv-wide",
+      "type": "pv",
+      "images": [
+        {
+          "file": "rect-pv-wide-initial.png",
+          "bytes": 920766,
+          "sha256": "d81c900ad49a76d6788d3be424c2a0dbd4cfbda78a5aaecce26fbd4e28371650"
+        },
+        {
+          "file": "rect-pv-wide-open.png",
+          "bytes": 875356,
+          "sha256": "f99c29ba65c4e818ed0aee877d453f72981c159e650179e69e05c2845ef16a67"
+        }
+      ],
+      "status": "PASS",
+      "errors": [],
+      "external": [],
+      "science": {
+        "W": 14966.03271267583,
+        "independentPVArea": 14966.032712675831,
+        "Q": 14966.032712675835,
+        "dU": 3.637978807091713e-12,
+        "Tmax": 3600,
+        "eta": 23.52941176470588,
+        "upper": 91.66666666666667
+      },
+      "frameSha": "6ce20acf92e914342fb505ff6768eb6ed2b8603704cb428945fb1ad9466395fb",
+      "geometry": {
+        "stage": {
+          "x": 53,
+          "y": 63,
+          "width": 756,
+          "height": 706
+        },
+        "inspector": {
+          "x": 814,
+          "y": 70,
+          "width": 200,
+          "height": 690
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2
+        },
+        "ui": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.9049372971097145,
+          "offsetX": 37.80000000000001,
+          "offsetY": -37.933348487554596,
+          "bounds": {
+            "minX": -2.42,
+            "minY": -1.48,
+            "maxX": 2.42,
+            "maxY": 1.52
+          },
+          "automatic": true
+        },
+        "directViewport": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.9049372971097145,
+          "offsetX": 37.80000000000001,
+          "offsetY": -37.933348487554596
+        },
+        "directTargetKeys": [
+          "time",
+          "playing",
+          "scrub",
+          "masked",
+          "layers",
+          "handles"
+        ],
+        "intersection": {
+          "width": 0,
+          "height": 690,
+          "status": "PASS_GEOMETRY_ONLY"
+        }
+      },
+      "editor": {
+        "dockId": "pf-thermal-direct-editor-dock",
+        "rect": [
+          815,
+          71,
+          198,
+          214.375
+        ],
+        "overCanvas": 0
+      },
+      "fields": {
+        "tColdK": {
+          "value": 300,
+          "valid": true,
+          "hit": true,
+          "label": "低温 / 最低温 T_C (K)"
+        },
+        "compressionRatioV2OverV1": {
+          "value": 4,
+          "valid": true,
+          "hit": true,
+          "label": "膨胀体积比 V₂/V₁"
+        },
+        "rectPressureRatio": {
+          "value": 3,
+          "valid": true,
+          "hit": true,
+          "label": "矩形循环压强比 P高/P低"
+        },
+        "molesN": {
+          "value": 1,
+          "valid": true,
+          "hit": true,
+          "label": "理想气体摩尔数 n (mol)"
+        }
+      },
+      "focusBeforeTab": "direct-scalar-rect-cycle-scalars",
+      "tabsToActualFirstField": 5
+    },
+    {
+      "stock": "carnot-crossed-reservoirs",
+      "type": "bad",
+      "images": [
+        {
+          "file": "carnot-crossed-reservoirs-initial.png",
+          "bytes": 777674,
+          "sha256": "434dbd17f3c68602afc1429e0a00a6a208c5e573ca5b28b3d6d7b18fb8ae7b5e"
+        }
+      ],
+      "status": "PASS",
+      "errors": [],
+      "external": [],
+      "science": {
+        "hot": 400,
+        "cold": 450,
+        "valid": 0,
+        "efficiencyOutput": false,
+        "pathSegments": 0
+      },
+      "frameSha": "588d43bec8e930e38330da9e793ef3bb7edb1da61588fe8981737e6e75c0540e",
+      "geometry": {
+        "stage": {
+          "x": 53,
+          "y": 63,
+          "width": 756,
+          "height": 706
+        },
+        "inspector": {
+          "x": 814,
+          "y": 70,
+          "width": 200,
+          "height": 558.46875
+        },
+        "viewport": {
+          "width": 1024,
+          "height": 768,
+          "dpr": 2
+        },
+        "ui": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.9049372971097145,
+          "offsetX": 37.80000000000001,
+          "offsetY": -63.99988634334049,
+          "bounds": {
+            "minX": -2.42,
+            "minY": -1.82,
+            "maxX": 2.42,
+            "maxY": 1.52
+          },
+          "automatic": true
+        },
+        "directViewport": {
+          "width": 756,
+          "height": 706,
+          "scale": 0.9049372971097145,
+          "offsetX": 37.80000000000001,
+          "offsetY": -63.99988634334049
+        },
+        "directTargetKeys": [
+          "time",
+          "playing",
+          "scrub",
+          "masked",
+          "layers",
+          "handles"
+        ],
+        "intersection": {
+          "width": 0,
+          "height": 558.46875,
+          "status": "PASS_GEOMETRY_ONLY"
+        }
+      },
+      "actualWarningInk": [
+        "当前参数无有效热机循环",
+        "保留请求参数 · 不生成 P–V 路径或效率"
+      ]
+    }
+  ],
+  "status": "PASS_SIX_RESIDUAL_COMPACT_T02_STOCKS",
+  "browser": "158.0.8127.88",
+  "job": 148396651468,
+  "artifact": {
+    "id": 16299625249,
+    "digest": "sha256:a9962622151dd2711143d12b58afcd6c82fa47c7d32946dd36f99c416b478186",
+    "bytes": 12662801
+  },
+  "redHistory": {
+    "run": 48329903215,
+    "job": 148395171117,
+    "status": "1/6 PASS; field validity/zero measured geometry already correct, but Escape was sent without first moving focus into any native field. Retained as red; original R674/R11 contract calls for Escape FROM a focused native field.",
+    "repair": "fc622f4a3e15b92e5e564dd5a28c2e5098bf743b",
+    "productChange": false
+  },
+  "scopedCandidate": {
+    "baseline": "16/22 P02 original whole-direct-scope candidates; global original 31/42",
+    "delta": [
+      "thermo-cycles-kinetic-md"
+    ],
+    "now": "17/22 P02 whole-direct-scope candidates, NOT formal A-G or L3",
+    "pairedStockCountUnchanged": 93,
+    "chain": [
+      "Inherited 7/7 paired per-stock native/physics ledger and exact RAW and valid/invalid background records.",
+      "T02 old closed proof at 9757da2f3a89a4a844d1b25d67b240ea71445500; two improved native steps and new first-law combined check in T02_NATIVE_THERMAL_GRID_RECEIPT.json.",
+      "P03 joint ideal Carnot 390×640/1023×767/1024×768 DPR2, Web & disconnected file, 48327195429 job148386266755; this joint supplemental 6/6 completes original exact R11 Web geometry across MD/Carnot/PV including invalid fallback.",
+      "Independent review of browser originals: MD histogram absent in native hide and restored; invalid reservoirs show distinct warning/no plotted PV path; wide PV plot and ledger remain visible with editor outside canvas."
+    ],
+    "exclusions": "Not V4 formal, true iPad, hardware, or all modes at each size; users may Tab to a real native field then Escape; no assertion that previously unfocused trigger cancels from any context."
+  }
+}
