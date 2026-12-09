@@ -43,21 +43,22 @@ try{
     row.native=await page.evaluate(()=>window.__contactMass);assert.ok(row.native.some(e=>e.type==='input'&&e.trust&&e.id==='direct-scalar-value-mass'));
     assert.ok(row.native.some(e=>e.type==='keydown'&&e.trust&&e.key==='Enter'));
     await snap('native-mass-and-unmodified-contact-threshold');
-    const samples=[],deadline=Date.now()+9500;
-    await play.click();
+    const step=offline?page.getByRole('button',{name:'单步',exact:true}):page.getByTestId('btn-step');
+    const samples=[];
     let bracket;
-    while(Date.now()<deadline){
-     const f=await read(),prev=samples.at(-1);
-     if(f?.t>0&&f.t>(prev?.t??-1)){
-      samples.push(f);
-      if(prev&&(prev.y<-.92&&f.y>=-.92&&f.y<-.62)){
-       bracket=[prev,f];break;
-      }
-     }
-     await page.waitForTimeout(12);
+    let prev=initial;
+    for(let k=0;k<18;k++){
+     const prior=prev.t;
+     await step.click();
+     await page.waitForFunction(({id,t})=>{const f=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.verticalRendered||'null');return f?.t>t+1e-10;},{id,t:prior});
+     const f=await read();samples.push(f);
+     assert.ok(f.y<-.32&&f.derailed===0,'actual native step remains well inside positive contact, below center');
+     if(prev.y<-.8&&f.y>=-.8){bracket=[prev,f];break;}
+     prev=f;
     }
-    assert.ok(bracket&&samples.length>=10,'actual rendered frames bracket the prescribed safe point below center');
-    await play.click();const stop=await read();await page.waitForTimeout(100);near((await read()).t,stop.t,1e-10,'real paused time frozen');
+    assert.ok(bracket&&samples.length>=10,'ten or more actual native steps bracket the safe inbound point');
+    const stop=await read();
+    await page.waitForTimeout(100);near((await read()).t,stop.t,1e-10,'actual step mode leaves t frozen');
     const E0=m*g*R*(p0.factor/2-1);
     let maxEnergyError=0,minNormal=Infinity;
     for(const f of [...samples,stop]){

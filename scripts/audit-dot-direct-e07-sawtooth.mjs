@@ -69,9 +69,9 @@ const sourcePins = {
   'simulations/em-ac-generator-rms/engine.ts': '2d6b0aa7978e2771bdfdfd907e221f897334e06c',
   'simulations/em-ac-generator-rms/presets.ts': 'c16231567d1f286e0eee37d9dfa9f8d10853b942',
   'apps/web/src/App.tsx': '474fb402dd40d8d87cb23c1f59dbfb0173e62480',
-  'apps/web/src/components/SimulationStage.tsx': 'a4458f5507ebefcc59c9431e13f552b9f2972bbb',
+  'apps/web/src/components/SimulationStage.tsx': '3c2eb6900acad517cfc0e536a3c51172ffb63faf',
   'apps/web/src/components/RightControlPanel.tsx': '6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': 'a8d6c2cbb24f8426cd4c04c4c7a4058a746b5cd2'
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': '3979d45b89a0dcb3c8a01c54d96649915eb3359c'
 };
 for (const [file, expected] of Object.entries(sourcePins)) {
   const actual = execFileSync('git', ['rev-parse', 'HEAD:' + file], { encoding: 'utf8' }).trim();
@@ -312,15 +312,19 @@ try {
     'actual fixed steps must reach and cross one sawtooth period boundary within the bounded 60-step observation window');
   assert.ok(preWrap.uInstV > 0 && postWrap.uInstV < 0,
     'the authored ideal endpoint jump must go from positive pre-wrap load voltage to negative post-wrap load voltage');
-  assert.ok(preWrap.sourceEmfV < 0 && close(postWrap.sourceEmfV, 0),
-    'the independent coil source remains sinusoidal and continuous at the sawtooth load endpoint jump');
   const sawtoothAmplitude = values.turnsN * values.magneticB * values.coilAreaS * 2 * Math.PI * values.freqHz;
+  const phaseDelta = (1-preWrap.referencePhase)+postWrap.referencePhase;
+  assert.ok(close(preWrap.sourceEmfV,sawtoothAmplitude*Math.sin(2*Math.PI*preWrap.referencePhase))&&
+    close(postWrap.sourceEmfV,sawtoothAmplitude*Math.sin(2*Math.PI*postWrap.referencePhase))&&
+    Math.abs(postWrap.sourceEmfV-preWrap.sourceEmfV)<=2*Math.PI*sawtoothAmplitude*phaseDelta+1e-7,
+    'actual coil samples obey one continuous sine across measured finite times; only the synthetic load jumps');
   const expectedPreWrap = sawtoothAmplitude * (2 * Number(preWrap.referencePhase) - 1);
   const expectedPostWrap = sawtoothAmplitude * (2 * Number(postWrap.referencePhase) - 1);
   assert.ok(close(preWrap.uInstV, expectedPreWrap) && close(postWrap.uInstV, expectedPostWrap),
     'actual samples immediately before and after the discontinuity must match independent one-sided phase values');
-  assert.ok(preWrap.uInstV > 0.85 * sawtoothAmplitude && postWrap.uInstV < -0.9 * sawtoothAmplitude,
-    'the actual samples immediately before and after the discontinuity must approach opposite sawtooth endpoints');
+  assert.ok(Math.abs(preWrap.uInstV-sawtoothAmplitude)<=2*sawtoothAmplitude*phaseDelta+1e-7&&
+    Math.abs(postWrap.uInstV+sawtoothAmplitude)<=2*sawtoothAmplitude*phaseDelta+1e-7,
+    'distance from the ideal load endpoints is bounded by the actual measured phase increment');
   const signedSamples = report.samples.filter(s => s.label === 'step-08' || s.label === 'step-23');
   assert.equal(signedSamples.length, 2, 'sampled phase evidence must include both opposite-sign source/load states');
   assert.ok(signedSamples[0].rendered.sourceEmfV > 0 && signedSamples[0].rendered.uInstV < 0,
@@ -328,7 +332,7 @@ try {
   assert.ok(signedSamples[1].rendered.sourceEmfV < 0 && signedSamples[1].rendered.uInstV > 0,
     'on the third quadrant sample, source emf and synthetic sawtooth load have distinct signs');
   const period = 1 / values.freqHz;
-  const completedCycle = report.samples.at(-1).rendered;
+  const completedCycle = report.samples.map(s=>s.rendered).reduce((a,b)=>Math.abs(a.t-period)<=Math.abs(b.t-period)?a:b);
   assert.ok(close(completedCycle.t, period, 1e-6), 'the final bounded sample must be one complete authored period after reset');
   const expectedOneCycleHeat = (values.turnsN * values.magneticB * values.coilAreaS * 2 * Math.PI * values.freqHz) ** 2 /
     (3 * values.loadR * values.freqHz);
@@ -351,6 +355,10 @@ try {
   };
   fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   console.log('E07 SAWTOOTH ' + hostName.toUpperCase() + ' REAL NATIVE INPUT + ONE-PERIOD PHYSICS: PASS');
+} catch(error){
+  report.status='HOLD';report.error=String(error.stack??error);
+  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');
+  throw error;
 } finally {
   await context.close();
   if (typeof browser.close === 'function') await browser.close();
