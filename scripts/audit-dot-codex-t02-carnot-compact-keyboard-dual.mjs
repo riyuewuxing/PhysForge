@@ -323,7 +323,7 @@ async function runHost(browser, origin, host) {
   });
   try {
     const target = host === 'web'
-      ? `${origin}/PhysForge/?model=${MODEL}`
+      ? `${origin}/PhysForge/?model=${MODEL}&preset=${PRESET}`
       : pathToFileURL(FILE_HTML).href;
     await page.goto(target, { waitUntil: host === 'web' ? 'domcontentloaded' : 'load' });
     if (host === 'web') await page.waitForFunction(model => document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model, MODEL);
