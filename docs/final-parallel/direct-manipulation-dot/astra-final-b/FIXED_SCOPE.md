@@ -1,0 +1,31 @@
+# Package B | exact fixed work map and integration boundaries
+
+Common starting product `c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf`. Same authoritative [model ledger](../MODEL_DIRECT_PROGRESS.tsv) and [preset ledger](../PRESET_DIRECT_PROGRESS.tsv); this file is an independent scoped handoff, not a new ledger. Fourteen assigned models, 11 already whole candidates, three open. Exact same-host intersection 91/102, consisting of 91 Web and 91 file rows, with no one-host-only rows. Remaining 11 stock gaps = B1 four outside approved stationary case, E03 three initial-display-only cases, S02 four outside approved classroom stocks. No promotion is possible by relabeling these restricted/static proofs. Whole project stays 31/42 and 225/256, not a release.
+
+| Model | Inherited paired | Whole in authoritative ledger | Ownership and next decision |
+|---|---:|---|---|
+| `builder-composite-em-field` | 1/5 | OPEN | Only the approved static Lorentz-work case. Closed initial narrow file drawer is hit; actual opened drawer occludes a still-focusable owner. Restore shared overlay focus correctly; do not add four other modes. |
+| `em-electrostatic-field` | 9/9 | Scoped candidate | E01 two-file adoption and off-dot shared picker hold: [exact receipt](E01_ADOPTED.md). |
+| `em-capacitor-millikan` | 8/8 | Scoped candidate | Already adopted automatic owner shelf; a true camera wheel invalidates its certificate. Shared Web/File must hand fresh clipping and occupied rectangles to the model; do not hard-code a rectangle. |
+| `em-ac-field-oscilloscope` | 6/9 | OPEN | The three remaining fixed classroom frames can be painted and their camera restored; that is explicitly not input/paired or dynamic evidence. State remained t=0; no dynamic CRT work. |
+| `em-induction-double-rod` | 6/6 | Scoped candidate | Reuse only as inherited. Any actual work is restricted to the ordinary single-rod classroom case; no energized or other apparatus. |
+| `em-wireframe-rotation` | 8/8 | Scoped candidate | Existing educational rotation/field readback; no new gap evidenced under this packet. |
+| `em-eddy-vortex-field` | 7/7 | Scoped candidate | Existing idealized classroom drag and visual results, no new admitted rows. |
+| `em-ac-generator-rms` | 6/6 | Scoped candidate | Existing exact idealized AC classroom results; do not infer physical equipment acceptance. |
+| `em-transformer-grid` | 7/7 | Scoped candidate | Existing idealized transformer classroom evidence only; no real grid or infrastructure work. |
+| `em-lc-rlc-oscillation` | 9/9 | Scoped candidate | Closed native owner adjustment already adopted. Expanded 218×185 editor still hides real circuit data; reachability after scroll is not a layout pass. Needs measured safe joint host region; no replay of earlier readout. |
+| `builder-circuit-mna` | 9/9 | Scoped candidate | Existing ideal annotated circuit and camera evidence; no new row solely from E01 work. |
+| `em-3d-magnetic-fields` | 9/9 | Scoped candidate | Existing classroom 3D direct/physics result; not real GPU or equipment acceptance. |
+| `stse-em-devices-suite` | 2/6 | OPEN | Only the Hall and Flow ideal classroom stocks. Real short viewport readout/foreground closure is being tested separately; four other modes are out of this packet. |
+| `exp-electrical-error-lab` | 4/4 | Scoped candidate | One genuine classroom (U)-(I) chart repair under actual native image review. Expanded shared source form is a separate visual gate; no model/row promotion. |
+
+## Pinned actionable shared handoffs
+
+- [B1 fresh file drawer and focus](https://github.com/riyuewuxing/PhysForge/blob/d2672b35c6702f7c03573e8a4a14c80d34c0d056/docs/final-parallel/direct-manipulation-dot/B1_FRESH_COMPACT_DRAWER_CAUSAL_BOUNDARY.md): fresh closed 390×640 is reachable; only opened drawer occludes the owner while leaving it in Tab order. Shared drawer should keep focus in the foreground and restore it when closed.
+- [E02 live wheel and actual ink](https://github.com/riyuewuxing/PhysForge/blob/b71744ff2d373fc3da64277e500436e589ec749f/docs/final-parallel/direct-manipulation-dot/E02_MANUAL_CAMERA_OWNER_INK_HOLD.md): current transform/visible clip/occluders are necessary, not the older auto fit; exact existing Web/file idle intersections and unchanged model physics are in the linked note.
+- [E09 expanded form](https://github.com/riyuewuxing/PhysForge/blob/4589c2e463109bd239e1984242bd8e9055315c44/docs/final-parallel/direct-manipulation-dot/E09_EXPANDED_EDITOR_OCCLUSION_HOLD_NEXT.md): four inputs/Apply centers reached after scroll; entire open form still covers real graph/readouts. Test with the outer form, not a child, after an authorized host layout is available.
+- [X02 preceding original-image rejection](https://github.com/riyuewuxing/PhysForge/blob/0db51b8d07f063dcd0ea2edeeeb80b639cfbebba/docs/final-parallel/direct-manipulation-dot/X02_COMPACT_VISUAL_REVIEW.md): no rejected chart product adopted. Short opened common source editor still covered the fitted result. The new local chart package intentionally does not place a new shared popup. Exposed measured points are model data and are not editable experimental readings.
+- [E03 verified sparse original cameras](https://github.com/riyuewuxing/PhysForge/blob/99d5022978ca8f416091504adaf1a7fe0ffd6f81/docs/final-parallel/direct-manipulation-dot/e03-compact-replay/RECEIPT.md): six representative fixed initial classroom scenes, identical per-row original/reset PNG and no changed scientific input or state. Preserve all three remaining direct rows as NOT_RUN even though the passive proof is real.
+- [Earlier S02 390×640 scope](https://github.com/riyuewuxing/PhysForge/blob/862127ed687e49e2c64390259dc743aef5c55e5e/docs/final-parallel/direct-manipulation-dot/S02_640_LAYOUT_BOUNDARY_INTERNAL.md): the old geometric pass never established that each signed value and unit survived the popup. Keep ordinary 390×844 and both origins as controls for any new local fix.
+
+No other model checkout/operation, shared owner edit, formal ledger write, private Actions, hardware claim, main merge, deployment or release. Public test jobs use the established sparse exclusion and temporary registry/catalog fixture, never the excluded directory. Current N01 and T02 cloud sessions do not belong to this package.
