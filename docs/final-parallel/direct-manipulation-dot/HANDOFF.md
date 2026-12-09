@@ -1,6 +1,8 @@
 # Dot 接手检查点 — 2026-12-08
 
-## Current checkpoint R566
+## Current checkpoint R568
+
+- [R568](R568_E08_TRUE_NATIVE_CAMERA_COMPLETE_SCOPE.md) closes only E08 two-origin native camera scope; independent presentation/owner cases still in progress.
 
 - [R566](R566_M08_APPLICABLE_DIRECT_SPECIALTY_COMPLETE.md) closes all six applicable M08 direct scopes; inherited three HOLD untouched.
 
