@@ -756,6 +756,14 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
       const m=createWorldMapper(viewport),b=deviceClassroomGeometry(params).bounds;
       const upper=m.toY(b.maxY)-9,lower=m.toY(b.minY)+12;
       const x=Math.max(8,viewport.width-160);
+      // At narrow tall Web stages the lower lane overlaps the floating chart.
+      // Prefer the measured blank band above the Hall schematic; the editor
+      // scrolls within that band. Short standalone layouts keep their proven lane.
+      if(params.device==='hall-sensor' && viewport.width>=330 && viewport.width<=350 &&
+         viewport.height>=700 && viewport.height<=800 && upper>=140){
+        const top=70,bottom=Math.min(upper,175);
+        return {x,y:top+20,top,bottom,editorWidth:132};
+      }
       if(viewport.height-195-lower>=148){
         const top=Math.max(10,lower);
         return {x,y:top+18,top,bottom:Math.min(top+185,viewport.height-195)};
