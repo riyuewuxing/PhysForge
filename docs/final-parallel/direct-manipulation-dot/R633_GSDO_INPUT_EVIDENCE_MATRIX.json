@@ -1,544 +1,267 @@
 {
   "schema": "physforge.direct-input-evidence-matrix.v1",
   "base": {
-    "repository": "riyuewuxing/PhysForge",
+    "repo": "riyuewuxing/PhysForge",
     "branch": "cloud/v4-direct-manipulation-dot",
     "commit": "d3a4b28d8db0a52372003cf8d2d9547dc6337df3"
   },
-  "purpose": "Receipt-only consolidation of actually confirmed G/S/D inputs and O readbacks in the specified classroom subscopes. This is not a new test, a formal A–G signoff, or a claim that all model scopes are complete.",
-  "classes": {
-    "G": "Direct geometry handle/geometry-owner hit. Selection-only rows explicitly do not claim a geometry parameter changed.",
-    "S": "Numeric scalar input. objectLocal distinguishes an apparatus/object-local control from a standard native parameter-panel control.",
-    "D": "Discrete native mode/geometry selection.",
-    "O": "Read-only measured/rendered feedback linked to a verified input or owner."
+  "purpose": "Receipt-only consolidation of verified controls/readbacks in these approved classroom subscopes; not a new test, formal A–G signoff, or whole-model completion claim.",
+  "classLegend": {
+    "G": "direct geometry / actual geometry-owner hit (selection-only is explicitly not an edit)",
+    "S": "numeric input",
+    "D": "discrete native selection",
+    "O": "read-only feedback"
   },
-  "rows": [
-    {
-      "id": "M04-G-trough-radius",
-      "class": "G",
-      "model": "mech-projectile-coupling",
-      "scenario": "semicircle-trough-hit, horizontal classroom trough",
-      "initial": {
-        "t_s": 0,
-        "layer": "surface",
-        "hosts": [
-          "web",
-          "disconnected-file"
-        ]
-      },
-      "control": {
-        "id": "trough-radius",
-        "kind": "radius geometry handle",
-        "key": "troughRadius",
-        "from": 2.5,
-        "to": 2,
-        "unit": "m"
-      },
-      "interaction": {
-        "web": "trusted mouse drag",
-        "disconnectedFile": "browser-native touch drag"
-      },
-      "verifiedO": {
-        "leftRimX_m": 0,
-        "rightRimX_m": 4,
-        "lowestY_m": -2,
-        "particleInitialStateUnchanged": true
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/RECEIPT_R42_R43.md",
-          "run": 48023691291,
-          "source": "40b0d3e948cc8fbd4689fc389f00298e1f88bdee",
-          "artifacts": [
-            16150819203,
-            16151156519
-          ],
-          "script": "scripts/audit-dot-direct-classroom-trough.mjs"
-        },
-        {
-          "contract": "simulations/mech-projectile-coupling/plugin.ts",
-          "requiredLayer": "surface",
-          "t0Only": true
-        }
-      ]
-    },
-    {
-      "id": "M04-S-incline-mass",
-      "class": "S",
-      "model": "mech-projectile-coupling",
-      "scenario": "flat-throw-onto-37deg, horizontal classroom incline",
-      "initial": {
-        "t_s": 0,
-        "inclineDeg": 37,
-        "layer": "surface",
-        "hosts": [
-          "web",
-          "disconnected-file"
-        ]
-      },
-      "control": {
-        "id": "m04-incline-particle-inputs",
-        "kind": "object-local numeric control",
-        "key": "mass",
-        "from": 1,
-        "to": 1.5,
-        "unit": "kg",
-        "requiredLayer": "surface"
-      },
-      "verifiedO": {
-        "kineticEnergy_J": {
-          "from": 18,
-          "to": 27
-        },
-        "totalMechanicalEnergyEqualsKineticEnergy": true,
-        "initialCoordinatesVelocityAndTimeUnchanged": true
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R545_M04_SCOPE_AND_N01_TWO_VIOLET_ROWS.md",
-          "run": 48197852161,
-          "source": "01fb111632563c75f972cffb024012237bc36314",
-          "artifact": 16234881521,
-          "reportSha256": "b6d534ab45905ae5a2dab8b2b00ad4e9f0d8125e429f95c903175b4a44a0edfb",
-          "script": "scripts/audit-dot-direct-m04-classroom-mass-r543.mjs"
-        },
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R603_M04_WHOLE_ALLOWED_SCOPE_AND_S02_PROOF.md",
-          "note": "reuses the paired approved classroom scopes and confirms compact Web/file presentation; no motion retest"
-        }
-      ]
-    },
-    {
-      "id": "E08-S-dual-secondary",
-      "class": "S",
-      "model": "em-transformer-grid",
-      "scenario": "multi-tap-dual-secondary, ideal RMS classroom transformer",
-      "initial": {
-        "t_s": 0,
-        "sourceU0_V": 220,
-        "n1Ratio": 4,
-        "n2Ratio": 2,
-        "n3Ratio": 1,
-        "loadR2_ohm": 55,
-        "loadR3_ohm": 27.5,
-        "branch3Closed": true,
-        "layer": "topology",
-        "viewportCss": [
-          1440,
-          900
-        ],
-        "hosts": [
-          "web",
-          "disconnected-file"
-        ]
-      },
-      "controls": [
-        {
-          "id": "e08-primary-source",
-          "kind": "object-local numeric control",
-          "key": "sourceU0",
-          "from": 220,
-          "to": 100,
-          "unit": "V",
-          "purpose": "low-voltage setup before ratio edit"
-        },
-        {
-          "id": "e08-secondary2-coil",
-          "kind": "object-local numeric control",
-          "key": "n2Ratio",
-          "from": 2,
-          "to": 3,
-          "unit": "turns ratio",
-          "rejectedInvalidValue": 11
-        }
-      ],
-      "verifiedO": {
-        "t_s": 0,
-        "U2_over_U1": 0.75,
-        "U3_over_U1": 0.25,
-        "transformerInputPower_W": 125,
-        "userPower_W": 125,
-        "seriesLoss_W": 0,
-        "independentRmsRelations": true
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R447_E08_EXACT_DUAL_SECONDARY_SCOPED.md",
-          "run": 48178846900,
-          "source": "db13f317534835908c8ebb8fcb0ccb41a8a0fa5c",
-          "artifact": 16225382341,
-          "archiveSha256": "46fb005127ad5925888acae4e3590d5571f13c98cef22527065b00bd33b4594d",
-          "webReportSha256": "d14e89da481ca0797ef07b15ca41f646df9459970e0952633025b93cc27c8021",
-          "fileReportSha256": "3e177feaf10df155a974a7e1c669b4001156fbe0d14198190fd0d4deae655cc7",
-          "script": "scripts/audit-dot-direct-e08-dual-secondary.mjs"
-        }
-      ]
-    },
-    {
-      "id": "E08-S-grid-resistance",
-      "class": "S",
-      "model": "em-transformer-grid",
-      "scenarioResults": [
-        {
-          "preset": "high-voltage-10x-vs-20x",
-          "key": "lineResistanceR",
-          "from": 20,
-          "to": 22,
-          "unit": "ohm",
-          "lineLoss_kW": {
-            "from": 8,
-            "to": 8.8
-          }
-        },
-        {
-          "preset": "grid-10x-reference",
-          "key": "lineResistanceR",
-          "from": 20,
-          "to": 18,
-          "unit": "ohm",
-          "lineLoss_kW": {
-            "from": 32,
-            "to": 28.8
-          }
-        }
-      ],
-      "initial": {
-        "t_s": 0,
-        "layer": "topology",
-        "nativeInputStep_ohm": 2,
-        "viewportCss": [
-          1440,
-          900
-        ],
-        "hosts": [
-          "web",
-          "disconnected-file"
-        ]
-      },
-      "control": {
-        "id": "e08-grid-line-resistor",
-        "kind": "object-local numeric control",
-        "key": "lineResistanceR"
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R548_E08_ALL_PAIR_AND_E06_M08_NARROW_RETRIES.md",
-          "run": 48198484765,
-          "source": "ec2021e547d4755d1d3614949f7be5b6ed3eabf9",
-          "artifact": 16234163891,
-          "archiveSha256": "921da4a958e89ac22cdb26b37bf6817d3415fdd356f78357d7cc51e98b64aaef",
-          "reportSha256": "cf4f70eaad86919ac525f9407df03c8e2c40739a94a80bb45cb5f357ec7ae1f5",
-          "script": "scripts/audit-dot-direct-e08-remaining-ideal-stock-r536.mjs"
-        }
-      ]
-    },
-    {
-      "id": "E08-S-open-secondary",
-      "class": "S",
-      "model": "em-transformer-grid",
-      "scenario": "multi-tap-open-load, no connected secondary load",
-      "initial": {
-        "t_s": 0,
-        "sourceU0_V": 220,
-        "n1Ratio": 2,
-        "n2Ratio": 1,
-        "parallelUsersCount": 0,
-        "branch3Closed": false,
-        "layer": "topology",
-        "hosts": [
-          "web",
-          "disconnected-file"
-        ]
-      },
-      "control": {
-        "id": "e08-secondary2-coil",
-        "kind": "object-local numeric control",
-        "key": "n2Ratio",
-        "from": 1,
-        "to": 2,
-        "unit": "turns ratio"
-      },
-      "verifiedO": {
-        "U2_V": {
-          "from": 110,
-          "to": 220
-        },
-        "secondaryCurrent_A": 0,
-        "inputPower_W": 0,
-        "userPower_W": 0,
-        "lineLoss_W": 0,
-        "efficiencyDefined": false
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R541_E08_THREE_PAIRED_AND_NATIVE_GRID_RETRY.md",
-          "run": 48196977249,
-          "source": "ab9ca1770f9271e654c06e1e4b6fa25459391217",
-          "artifact": 16233802805,
-          "reportSha256": "2cef98633fb7b9168d6ca62abb455a2138339e150325ec1e62a8a7c4edbd76c4",
-          "script": "scripts/audit-dot-direct-e08-remaining-ideal-stock-r536.mjs"
-        }
-      ]
-    },
-    {
-      "id": "E10-G-geometry-owner-picks",
-      "class": "G",
-      "model": "em-3d-magnetic-fields",
-      "scenarioResults": [
-        {
-          "preset": "single-loop-biot-savart",
-          "actualOwner": "visible conductor mesh",
-          "layer": "conductors"
-        },
-        {
-          "preset": "uniform-negative-field",
-          "actualOwner": "central uniform-field line",
-          "layer": "fieldLines3d"
-        }
-      ],
-      "initial": {
-        "physicalTime_s": 0,
-        "hosts": [
-          "web"
-        ]
-      },
-      "operation": "trusted hit-test/selection only; no geometric parameter change claimed",
-      "verifiedO": {
-        "actualTargetOwnsRay": true,
-        "hiddenLayerTargetDoesNotRespond": true
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R582_E10_REUSE_REAL_GEOMETRY_RAYS.md",
-          "positiveRun": 48204929119,
-          "positiveSource": "f5706b7b217b6ea921a1fd962897af42fe8c7ece",
-          "positiveArtifact": 16237781718,
-          "positiveReportSha256": "b8a8a4b3260c3fe9a3e4c8ca7a6e3b16cf6480b584077ead0ca48fc2b4fafc6e",
-          "hiddenLayerRun": 48205403476,
-          "hiddenLayerSource": "ad3a9c00bbf7de4c2702cea04866ef2bb25c9da5",
-          "hiddenLayerArtifact": 16237781718,
-          "hiddenLayerReportSha256": "581bd189e6732291cb41dc5a30822ae3808faee5f3792956440a457dbfb9428d",
-          "positiveScript": "scripts/audit-dot-direct-e10-3d-owner-rays-r579.mjs"
-        }
-      ]
-    },
-    {
-      "id": "E10-D-parallel-wire-mode",
-      "class": "D",
-      "model": "em-3d-magnetic-fields",
-      "scenario": "non-stock ideal classroom two-parallel-wire comparison",
-      "initial": {
-        "t_s": 0,
-        "preset": "finite-wire-reverse",
-        "defaultMode": "authored-wire",
-        "hosts": [
-          "web",
-          "disconnected-file"
-        ]
-      },
-      "control": {
-        "id": "native geometry selector",
-        "key": "geometryType",
-        "value": "parallel-wires",
-        "objectLocal": false
-      },
-      "verifiedO": {
-        "web": "two actual conductor meshes rendered in WebGL",
-        "disconnectedFile": "native planar worksheet rendered; no WebGL claim"
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R594_E10_WHOLE_DIRECT_SPECIALTY.md",
-          "run": 48206352729,
-          "source": "e91cf4258f09f3a101c55859b68b88e9488cf3b6",
-          "artifact": 16239681423,
-          "archiveSha256": "2c6b3b40b670897e5a6f93f02ccafdfa30a79d7df426d2dd556351d371bdc3ca",
-          "reportSha256": "96507c3f94e52d3c633f3ad6109d73c259cd294adb06575abfe531fbd75729f6",
-          "script": "scripts/audit-dot-direct-e10-custom-parallel-wire-r591.mjs"
-        }
-      ]
-    },
-    {
-      "id": "E10-S-parallel-wire-current",
-      "class": "S",
-      "model": "em-3d-magnetic-fields",
-      "scenario": "finite-wire-reverse in the selected parallel-wires classroom geometry",
-      "initial": {
-        "t_s": 0,
-        "layer": "visible actual wire geometry",
-        "hosts": [
-          "web",
-          "disconnected-file"
-        ]
-      },
-      "control": {
-        "id": "currentI",
-        "kind": "native numeric parameter slider (inspector, not object-local chip)",
-        "objectLocal": false,
-        "from": -2.5,
-        "to": -2,
-        "unit": "A",
-        "step": 0.5,
-        "edit": "trusted ArrowRight step"
-      },
-      "verifiedO": {
-        "B_scalesByCurrentRatio": 0.8,
-        "acceleration_scalesByCurrentRatio": 0.8,
-        "positionAndVelocityUnchanged": true,
-        "accelerationDotVelocityApproximatelyZero": true,
-        "lorentzRelationChecked": true
-      },
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R594_E10_WHOLE_DIRECT_SPECIALTY.md",
-          "run": 48206352729,
-          "source": "e91cf4258f09f3a101c55859b68b88e9488cf3b6",
-          "artifact": 16239681423,
-          "reportSha256": "96507c3f94e52d3c633f3ad6109d73c259cd294adb06575abfe531fbd75729f6",
-          "script": "scripts/audit-dot-direct-e10-custom-parallel-wire-r591.mjs"
-        }
-      ]
-    },
-    {
-      "id": "E08-O-dual-secondary-feedback",
-      "class": "O",
-      "model": "em-transformer-grid",
-      "observedReadOnly": {
-        "inputVoltageRatios": [
-          0.75,
-          0.25
-        ],
-        "transformerInputPower_W": 125,
-        "userPower_W": 125,
-        "lineLoss_W": 0
-      },
-      "linkedInput": "E08-S-dual-secondary",
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R447_E08_EXACT_DUAL_SECONDARY_SCOPED.md",
-          "run": 48178846900,
-          "reportSha256": "d14e89da481ca0797ef07b15ca41f646df9459970e0952633025b93cc27c8021"
-        }
-      ]
-    },
-    {
-      "id": "E08-O-open-secondary-feedback",
-      "class": "O",
-      "model": "em-transformer-grid",
-      "observedReadOnly": {
-        "U2_V": "110→220",
-        "current_A": 0,
-        "power_W": 0,
-        "efficiencyDefined": false
-      },
-      "linkedInput": "E08-S-open-secondary",
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R541_E08_THREE_PAIRED_AND_NATIVE_GRID_RETRY.md",
-          "run": 48196977249,
-          "reportSha256": "2cef98633fb7b9168d6ca62abb455a2138339e150325ec1e62a8a7c4edbd76c4"
-        }
-      ]
-    },
-    {
-      "id": "E08-O-line-loss-feedback",
-      "class": "O",
-      "model": "em-transformer-grid",
-      "observedReadOnly": {
-        "lineLoss_kW": [
-          {
-            "from": 8,
-            "to": 8.8
-          },
-          {
-            "from": 32,
-            "to": 28.8
-          }
-        ]
-      },
-      "linkedInput": "E08-S-grid-resistance",
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R548_E08_ALL_PAIR_AND_E06_M08_NARROW_RETRIES.md",
-          "run": 48198484765,
-          "reportSha256": "cf4f70eaad86919ac525f9407df03c8e2c40739a94a80bb45cb5f357ec7ae1f5"
-        }
-      ]
-    },
-    {
-      "id": "E10-O-parallel-wire-feedback",
-      "class": "O",
-      "model": "em-3d-magnetic-fields",
-      "observedReadOnly": {
-        "B_vector": "measured rendered vector",
-        "acceleration_vector": "measured rendered vector",
-        "law": "a=(q/m)(v×B), checked in scope",
-        "a_dot_v": "approximately 0; no magnetic work",
-        "currentSignAndScaling": true,
-        "positionAndVelocityUnchanged": true
-      },
-      "linkedInput": "E10-S-parallel-wire-current",
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R594_E10_WHOLE_DIRECT_SPECIALTY.md",
-          "run": 48206352729,
-          "reportSha256": "96507c3f94e52d3c633f3ad6109d73c259cd294adb06575abfe531fbd75729f6"
-        }
-      ]
-    },
-    {
-      "id": "M04-O-incline-energy",
-      "class": "O",
-      "model": "mech-projectile-coupling",
-      "observedReadOnly": {
-        "kineticEnergy_J": "18→27",
-        "totalMechanicalEnergy": "equals kinetic energy at the same initial height reference",
-        "coordinatesVelocityAndTime": "unchanged"
-      },
-      "linkedInput": "M04-S-incline-mass",
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/R545_M04_SCOPE_AND_N01_TWO_VIOLET_ROWS.md",
-          "run": 48197852161,
-          "reportSha256": "b6d534ab45905ae5a2dab8b2b00ad4e9f0d8125e429f95c903175b4a44a0edfb"
-        }
-      ]
-    },
-    {
-      "id": "M04-O-trough-geometry",
-      "class": "O",
-      "model": "mech-projectile-coupling",
-      "observedReadOnly": {
-        "leftRimX_m": 0,
-        "rightRimX_m": 4,
-        "lowestY_m": -2,
-        "massInitialState": "unchanged"
-      },
-      "linkedInput": "M04-G-trough-radius",
-      "evidence": [
-        {
-          "receipt": "docs/final-parallel/direct-manipulation-dot/RECEIPT_R42_R43.md",
-          "run": 48023691291,
-          "source": "40b0d3e948cc8fbd4689fc389f00298e1f88bdee",
-          "artifacts": [
-            16150819203,
-            16151156519
-          ]
-        }
-      ]
-    }
+  "columns": [
+    "id",
+    "class",
+    "model",
+    "case",
+    "initial_state",
+    "layer",
+    "host",
+    "verified_control_or_observation",
+    "evidence"
   ],
-  "notIndependentlyShown": {
-    "E08": [
-      "G geometry-parameter edit",
-      "D discrete native input edit"
+  "rows": [
+    [
+      "M04-G-trough",
+      "G",
+      "mech-projectile-coupling",
+      "semicircle-trough-hit",
+      "t=0",
+      "surface",
+      "Web mouse; disconnected file native touch",
+      "troughRadius 2.5→2 m; actual radius handle",
+      "R42"
     ],
-    "E10": [
-      "G geometry-value drag (only actual owner picking is evidenced here)"
+    [
+      "M04-S-mass",
+      "S",
+      "mech-projectile-coupling",
+      "flat-throw-onto-37deg",
+      "t=0; incline=37°",
+      "surface",
+      "Web + disconnected file",
+      "object-local mass 1→1.5 kg; group m04-incline-particle-inputs",
+      "R543"
     ],
-    "M04": [
-      "D discrete native input edit"
+    [
+      "M04-O-trough",
+      "O",
+      "mech-projectile-coupling",
+      "semicircle-trough-hit",
+      "t=0",
+      "surface",
+      "Web + disconnected file",
+      "rims x=0/4 m; low point y=-2 m; particle initial state unchanged",
+      "R42"
+    ],
+    [
+      "M04-O-mass",
+      "O",
+      "mech-projectile-coupling",
+      "flat-throw-onto-37deg",
+      "t=0",
+      "surface",
+      "Web + disconnected file",
+      "kinetic energy 18→27 J; initial geometry, velocity, and time unchanged",
+      "R543"
+    ],
+    [
+      "E08-S-dual-secondary",
+      "S",
+      "em-transformer-grid",
+      "multi-tap-dual-secondary",
+      "t=0; source 220 V; n1/n2/n3=4/2/1; R2/R3=55/27.5 Ω; branch3 closed",
+      "topology",
+      "Web + disconnected file; 1440×900",
+      "object-local sourceU0 220→100 V; then n2Ratio 2→3; invalid 11 rejected",
+      "R447"
+    ],
+    [
+      "E08-O-dual-secondary",
+      "O",
+      "em-transformer-grid",
+      "multi-tap-dual-secondary",
+      "t=0; final source=100 V",
+      "topology",
+      "Web + disconnected file",
+      "U2/U1=0.75; U3/U1=0.25; transformer input/user power=125 W; line loss=0",
+      "R447"
+    ],
+    [
+      "E08-S-grid-resistance",
+      "S",
+      "em-transformer-grid",
+      "high-voltage-10x-vs-20x; grid-10x-reference",
+      "t=0; native step=2 Ω; 1440×900",
+      "topology",
+      "Web + disconnected file",
+      "object-local lineResistanceR: 20→22 Ω and 20→18 Ω; group e08-grid-line-resistor",
+      "R548"
+    ],
+    [
+      "E08-O-grid-loss",
+      "O",
+      "em-transformer-grid",
+      "high-voltage-10x-vs-20x; grid-10x-reference",
+      "t=0",
+      "topology",
+      "Web + disconnected file",
+      "line loss 8→8.8 kW and 32→28.8 kW",
+      "R548"
+    ],
+    [
+      "E08-S-open-secondary",
+      "S",
+      "em-transformer-grid",
+      "multi-tap-open-load",
+      "t=0; source=220 V; n1=2; n2=1; no load; branch3 open",
+      "topology",
+      "Web + disconnected file",
+      "object-local n2Ratio 1→2; group e08-secondary2-coil",
+      "R541"
+    ],
+    [
+      "E08-O-open-secondary",
+      "O",
+      "em-transformer-grid",
+      "multi-tap-open-load",
+      "t=0",
+      "topology",
+      "Web + disconnected file",
+      "U2=110→220 V; current and power remain zero; efficiency undefined",
+      "R541"
+    ],
+    [
+      "E10-G-owner-hit",
+      "G",
+      "em-3d-magnetic-fields",
+      "single-loop-biot-savart; uniform-negative-field",
+      "t=0",
+      "conductors; fieldLines3d",
+      "Web only",
+      "trusted geometry-owner hits select visible conductor mesh / central field line; this is read-only selection, not a geometry edit",
+      "R579;R582"
+    ],
+    [
+      "E10-D-parallel-wires",
+      "D",
+      "em-3d-magnetic-fields",
+      "finite-wire-reverse; non-stock classroom comparison",
+      "t=0",
+      "default visible geometry; no layer toggle in this run",
+      "Web + disconnected file",
+      "native geometry selector geometryType=parallel-wires; Web renders two WebGL conductors, file renders its native planar worksheet",
+      "R591"
+    ],
+    [
+      "E10-S-current",
+      "S",
+      "em-3d-magnetic-fields",
+      "finite-wire-reverse with parallel-wires selected",
+      "t=0",
+      "visible wire geometry",
+      "Web + disconnected file",
+      "native parameter-panel currentI -2.5→-2 A, step 0.5 A, trusted ArrowRight; not an object-local chip",
+      "R591"
+    ],
+    [
+      "E10-O-current",
+      "O",
+      "em-3d-magnetic-fields",
+      "finite-wire-reverse with parallel-wires selected",
+      "t=0",
+      "visible wire geometry",
+      "Web + disconnected file",
+      "B and acceleration scale by 0.8; position/velocity unchanged; a·v≈0 and Lorentz relation checked",
+      "R591"
     ]
+  ],
+  "evidence": {
+    "R42": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/RECEIPT_R42_R43.md",
+      "run": 48023691291,
+      "source": "40b0d3e948cc8fbd4689fc389f00298e1f88bdee",
+      "artifacts": [
+        16150819203,
+        16151156519
+      ],
+      "runner": "scripts/audit-dot-direct-classroom-trough.mjs",
+      "codeContract": "trough radius handle requires surface and is available only at t=0"
+    },
+    "R543": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/R545_M04_SCOPE_AND_N01_TWO_VIOLET_ROWS.md",
+      "run": 48197852161,
+      "source": "01fb111632563c75f972cffb024012237bc36314",
+      "artifact": 16234881521,
+      "reportSha256": "b6d534ab45905ae5a2dab8b2b00ad4e9f0d8125e429f95c903175b4a44a0edfb",
+      "runner": "scripts/audit-dot-direct-m04-classroom-mass-r543.mjs",
+      "codeContract": "local mass group requires surface and t=0"
+    },
+    "R447": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/R447_E08_EXACT_DUAL_SECONDARY_SCOPED.md",
+      "run": 48178846900,
+      "source": "db13f317534835908c8ebb8fcb0ccb41a8a0fa5c",
+      "artifact": 16225382341,
+      "archiveSha256": "46fb005127ad5925888acae4e3590d5571f13c98cef22527065b00bd33b4594d",
+      "webReportSha256": "d14e89da481ca0797ef07b15ca41f646df9459970e0952633025b93cc27c8021",
+      "fileReportSha256": "3e177feaf10df155a974a7e1c669b4001156fbe0d14198190fd0d4deae655cc7",
+      "runner": "scripts/audit-dot-direct-e08-dual-secondary.mjs"
+    },
+    "R541": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/R541_E08_THREE_PAIRED_AND_NATIVE_GRID_RETRY.md",
+      "run": 48196977249,
+      "source": "ab9ca1770f9271e654c06e1e4b6fa25459391217",
+      "artifact": 16233802805,
+      "reportSha256": "2cef98633fb7b9168d6ca62abb455a2138339e150325ec1e62a8a7c4edbd76c4",
+      "runner": "scripts/audit-dot-direct-e08-remaining-ideal-stock-r536.mjs"
+    },
+    "R548": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/R548_E08_ALL_PAIR_AND_E06_M08_NARROW_RETRIES.md",
+      "run": 48198484765,
+      "source": "ec2021e547d4755d1d3614949f7be5b6ed3eabf9",
+      "artifact": 16234163891,
+      "archiveSha256": "921da4a958e89ac22cdb26b37bf6817d3415fdd356f78357d7cc51e98b64aaef",
+      "reportSha256": "cf4f70eaad86919ac525f9407df03c8e2c40739a94a80bb45cb5f357ec7ae1f5",
+      "runner": "scripts/audit-dot-direct-e08-remaining-ideal-stock-r536.mjs"
+    },
+    "R579": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/R582_E10_REUSE_REAL_GEOMETRY_RAYS.md",
+      "run": 48204929119,
+      "source": "f5706b7b217b6ea921a1fd962897af42fe8c7ece",
+      "artifact": 16237781718,
+      "archiveSha256": "49ace9c9d37717e76d62d420f74322879bcdbe866cf0611ec4b1e0ca0ac8d19"
+    },
+    "R582": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/R582_E10_REUSE_REAL_GEOMETRY_RAYS.md",
+      "run": 48205403476,
+      "source": "ad3a9c00bbf7de4c2702cea04866ef2bb25c9da5",
+      "artifact": 16237781718,
+      "reportSha256": "581bd189e6732291cb41dc5a30822ae3808faee5f3792956440a457dbfb9428d"
+    },
+    "R591": {
+      "receipt": "docs/final-parallel/direct-manipulation-dot/R594_E10_WHOLE_DIRECT_SPECIALTY.md",
+      "run": 48206352729,
+      "source": "e91cf4258f09f3a101c55859b68b88e9488cf3b6",
+      "artifact": 16239681423,
+      "archiveSha256": "2c6b3b40b670897e5a6f93f02ccafdfa30a79d7df426d2dd556351d371bdc3ca",
+      "reportSha256": "96507c3f94e52d3c633f3ad6109d73c259cd294adb06575abfe531fbd75729f6",
+      "runner": "scripts/audit-dot-direct-e10-custom-parallel-wire-r591.mjs"
+    }
+  },
+  "coverage": {
+    "E08": {
+      "G": "no direct geometric edit is evidenced in these rows",
+      "D": "no discrete native input change is evidenced in these rows"
+    },
+    "E10": {
+      "G": "owner-hit evidence only; no geometry-value drag is claimed"
+    },
+    "M04": {
+      "D": "no discrete native input change is evidenced in these rows"
+    }
   },
   "status": "receipt_consolidation_only_no_new_execution_no_formal_signoff"
 }
