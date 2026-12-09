@@ -72,7 +72,7 @@ try{
         assert.ok(await field.evaluate(el=>el.checkValidity()));
         // Filling a draft isn't a physical change. Without Apply the diagram must not move.
         read(await snap(),from);
-        await field.locator('..').getByRole('button',{name:'应用',exact:true}).click();
+        await field.locator('xpath=ancestor::form[1]').getByRole('button',{name:'应用',exact:true}).click();
         await field.waitFor({state:'hidden'});
         await page.waitForFunction(({id,beta})=>{
           const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.relativityQuantumRendered||'null');
