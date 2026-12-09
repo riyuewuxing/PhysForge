@@ -26,7 +26,7 @@ try{
  await p.waitForFunction(id=>{const f=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.waveRendered||'null');return f?.mode==='interference'&&f.t===0&&Math.abs(f.phaseDiffDeg-180)<1e-8},canvasId);
  const after=await frame();const side=p.getByTestId((offline?'sf-param-':'param-slider-')+'phaseDiffDeg');assert.equal(Number(await side.inputValue()),180);
  assert.ok(Math.abs(after.analyticalAmplitude)<1e-5,'equal-path anti-phase amplitude must be zero');
- for(const k of ['frequency','wavelength','amplitude'])assert.equal(after[k],before[k],k+' unexpectedly changed');
+ for(const k of ['frequency','wavelength','amplitude']){assert.ok(Number.isFinite(before[k]) && Number.isFinite(after[k]),k+' missing or non-finite');assert.equal(after[k],before[k],k+' unexpectedly changed');}
  report.events=await p.evaluate(()=>window.__phaseEvents);assert.ok(report.events.some(e=>e.type==='input'&&e.trusted));assert.ok(report.events.some(e=>e.type==='keydown'&&e.key==='Enter'&&e.trusted));
  report.before=before;report.after=after;await image('committed');assert.deepEqual(report.errors,[]);report.status='PASS_SCOPED';
 }catch(e){report.status='HOLD';report.error=String(e.stack||e);await image('hold').catch(()=>{});process.exitCode=1}
