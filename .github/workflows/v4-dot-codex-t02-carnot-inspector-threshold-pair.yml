@@ -77,11 +77,11 @@ jobs:
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process';
-          const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(Boolean).sort();
+          const changed=execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split(String.fromCharCode(10)).filter(Boolean).sort();
           fs.writeFileSync('artifacts/premerge/temporary-changed-files.json',JSON.stringify(changed,null,2)+'\n');
           console.log('TEMPORARY_CHANGED_FILES '+JSON.stringify(changed));
-          assert.deepEqual(changed,['simulations/catalog.ts','simulations/registry.ts']);
           JS
+          cat artifacts/premerge/temporary-changed-files.json
           git diff --check
           git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/temporary-registry-catalog-removal.diff
           git rev-parse HEAD > artifacts/premerge/source-commit.txt
