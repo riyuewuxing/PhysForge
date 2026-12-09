@@ -19,7 +19,7 @@ jobs:
             revision: '92e70f81ff0111352f3c9de5ea9fc220f0782226'
             baseflag: '1'
           - kind: candidate
-            revision: '53e4290ca30e9c8f77a324c3748c1394a05282c8'
+            revision: '9d157ba48ed3d81ce49d6af495b9d63920bb7f24'
             baseflag: '0'
     defaults:
       run:
@@ -96,7 +96,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$PRODUCT_SHA"
           cp ../guard/scripts/audit-dot-x01-tape-guard.mjs scripts/
           pnpm --filter @physforge/web typecheck
-          if [ "$GUARD_BASE" = 0 ]; then pnpm exec vitest run simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts simulations/exp-mechanics-error-lab/engine.test.ts; fi
+          if [ "$GUARD_BASE" = 0 ]; then pnpm exec vitest run simulations/exp-mechanics-error-lab/compactGraphTicks.test.ts simulations/exp-mechanics-error-lab/tinyTapeHandle.test.ts simulations/exp-mechanics-error-lab/engine.test.ts; fi
           pnpm --filter @physforge/web build
           GITHUB_SHA="$PRODUCT_SHA" node scripts/audit-dot-x01-tape-guard.mjs
       - name: Show candidate original for visual review
