@@ -39,7 +39,7 @@ const sourcePins = {
   'simulations/em-3d-magnetic-fields/engine.ts': '63abd781e78423ba7d718c91cabe807105805ed5',
   'simulations/em-3d-magnetic-fields/presets.ts': '9a96f1632662e0e3310340f3448e90c4dbc53493',
   'apps/web/src/components/SimulationStage.tsx': '43f77395234a3bdb571c3477398b4ff2d3c4c285',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': '17ba8478d8d4fa1bd1b91c08e1475a0bc3332cbf',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': '8579995a8c62e0c83dc79f1bcb8169b7d84141d3',
   'apps/singlefile-exporter/export.mjs': '0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
   'apps/singlefile-exporter/package.json': 'fbd199d834391e0b58b32aa9d12ba30bb269bad9',
   'scripts/visual-audit.mjs': 'd16be8bfe52288d66dd30804c570b8ebee7d2c45',
@@ -287,7 +287,7 @@ async function preparePage(browser, site, spec, host, html) {
     if (!canvas) return false;
     let p;
     try { p = JSON.parse(canvas.dataset.magneticRendered || 'null'); } catch { return false; }
-    return p?.geometryType === 'uniform-helix' && p?.t === 0 && p?.fieldDefined === 1;
+    return p?.geometryType === 'uniform-helix' && p?.t === 0 && (p?.fieldDefined === 1 || p?.fieldDefined === true);
   }, canvasId(host), { timeout: 15000 });
   await openParameterPanel(page, host);
   for (const key of ['qOverM', 'uniformBz', 'vPerp', 'vParallel']) {
@@ -325,16 +325,16 @@ async function preparePage(browser, site, spec, host, html) {
 function rowHostMap(row) { report.rows.push(row); }
 async function waitForParamState(page, host, key, expected) {
   const id = canvasId(host), slider = inputId(host, key);
-  await page.waitForFunction(({ id, slider, expected }) => {
+  await page.waitForFunction(({ id, slider, expected, key }) => {
     const el = document.querySelector('[data-testid="' + slider + '"]');
     const canvas = document.querySelector('[data-testid="' + id + '"]');
     let p;
     try { p = JSON.parse(canvas?.dataset.magneticRendered || 'null'); } catch { return false; }
     return Number(el?.value) === expected && Number(p?.[key]) === expected && Number(p?.t) === 0;
-  }, { id, slider, expected }, { timeout: 12000 });
+  }, { id, slider, expected, key }, { timeout: 12000 });
 }
 async function auditOneStep(page, host, spec, baseline, inputs, row, index) {
-  const button = page.getByRole('button', { name: '单步', exact: true });
+  const button = host==='web' ? page.getByTestId('btn-step') : page.getByRole('button',{name:'单步',exact:true});
   await button.waitFor({ state: 'visible' });
   const before = await readFrame(page, host);
   near(Number(before.rendered.t), baseline.t, 1e-12, host + ' no time advancement before single-step ' + index);
