@@ -4,7 +4,7 @@ import { pickControlHandle } from './controlHandles.js';
 import { worldToScreen } from './visualKit.js';
 
 // Captured R151 disconnected canvas: 1 m/s drawn over 0.18s, inside the 22px touch radius of y0.
-const viewport:Viewport={width:1100,height:583,scale:.85,offsetX:0,offsetY:0};
+const viewport:Viewport={width:1100,height:583,dpr:1,scale:.85,offsetX:0,offsetY:0};
 const from={x:-1.2,y:.5},to={x:-1.02,y:.5},g='initial-particle';
 const point:ControlHandle={id:'position',label:'position',handleKind:'point',position:from,requiredLayer:'particle',
   nearestAnchorGroup:g,onDrag:()=>({startY:.7})};

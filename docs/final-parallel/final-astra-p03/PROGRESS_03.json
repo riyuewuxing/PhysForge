@@ -1,0 +1,211 @@
+{
+  "state": "PRE-E04_INTEGRATED_RUNTIME_AUDIT_NOT_RELEASE",
+  "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "layout": {
+    "run": 48328697284,
+    "harness": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+    "dimensions": {
+      "models": 32,
+      "stocks": 191,
+      "themes": 2,
+      "modes": 2,
+      "screenPx": [
+        1024,
+        571
+      ],
+      "rawImages": 764,
+      "pngShaAndZipCrcIndependentlyChecked": 764
+    },
+    "scope": "Native workbench and presentation frames, actual entry, original unmodified geometry/error/hit thresholds. Not 191 scientific signoffs/pixel gold or a 42×8; 65 other historical stock keys not broadened by this public UI sweep. Rerun E04 after chip fix.",
+    "shards": [
+      {
+        "name": "p03-layout-0",
+        "id": 16297612416,
+        "bytes": 16833857,
+        "digest": "sha256:d96cde84cebbc7c566f3d343da55769325b8bc5f763000e460f5a6b5d9b86eed",
+        "zip": "d96cde84cebbc7c566f3d343da55769325b8bc5f763000e460f5a6b5d9b86eed",
+        "report": "866dcc04adccc4a7f810b66ca73c16cafe7e9a59b1c828eaee7047d25b417fb7",
+        "frames": 96,
+        "rows": 48,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      },
+      {
+        "name": "p03-layout-1",
+        "id": 16295194360,
+        "bytes": 15600339,
+        "digest": "sha256:09a951a4132ffe38c46add2ceb44d826759aba784e7d284007e628cb31e67d61",
+        "zip": "09a951a4132ffe38c46add2ceb44d826759aba784e7d284007e628cb31e67d61",
+        "report": "e7664cd8d5f99a1877850b567ea141085fadd00f2f6270d40794c5a3f0d36c79",
+        "frames": 96,
+        "rows": 48,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      },
+      {
+        "name": "p03-layout-2",
+        "id": 16296768608,
+        "bytes": 15413373,
+        "digest": "sha256:0959ae1e46d1042da6fbc9816081c4f663161a7314f55ec91072b5afab5f3788",
+        "zip": "0959ae1e46d1042da6fbc9816081c4f663161a7314f55ec91072b5afab5f3788",
+        "report": "f588e38df00cedf3d0531f07c6ccc6b6a15a4a6691fd2d65255589a4e71a4098",
+        "frames": 96,
+        "rows": 48,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      },
+      {
+        "name": "p03-layout-3",
+        "id": 16297856964,
+        "bytes": 15337419,
+        "digest": "sha256:614f581485cf76fd632ee145dcae4c9e8c3dd2111fca13a4f8509f12c7e08648",
+        "zip": "614f581485cf76fd632ee145dcae4c9e8c3dd2111fca13a4f8509f12c7e08648",
+        "report": "32272951e2fac0ae68cc4df03d6a0fe4682c3c7ed72323d742f9831fb17c526c",
+        "frames": 96,
+        "rows": 48,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      },
+      {
+        "name": "p03-layout-4",
+        "id": 16297368252,
+        "bytes": 15694171,
+        "digest": "sha256:c3194188f3f80ba506f299572db95b5cddf0c78d394b52b2769be7fa639ff506",
+        "zip": "c3194188f3f80ba506f299572db95b5cddf0c78d394b52b2769be7fa639ff506",
+        "report": "3797e5cae1a76e7a481b11787d988001bc829f20c8ad00ed187289ecbf86e52e",
+        "frames": 96,
+        "rows": 48,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      },
+      {
+        "name": "p03-layout-5",
+        "id": 16295684269,
+        "bytes": 15802159,
+        "digest": "sha256:fa5f4606655fa311a47181d41548495a9d5e12ccd1a5624f7041226f3ece693f",
+        "zip": "fa5f4606655fa311a47181d41548495a9d5e12ccd1a5624f7041226f3ece693f",
+        "report": "5e1e091a625247a5673ef16490f13fe02a7a37d66adf357f24a8942fc049e89a",
+        "frames": 96,
+        "rows": 48,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      },
+      {
+        "name": "p03-layout-6",
+        "id": 16298210650,
+        "bytes": 15153664,
+        "digest": "sha256:a3ae6000dc59f4d5b96960bc6569e691be87c31ce61e7457b967694cc4c7d1e2",
+        "zip": "a3ae6000dc59f4d5b96960bc6569e691be87c31ce61e7457b967694cc4c7d1e2",
+        "report": "4a58a78461e9764bc96e4113be1c4ed612caf4d56870464ff9e4336d2b10f7ca",
+        "frames": 96,
+        "rows": 48,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      },
+      {
+        "name": "p03-layout-7",
+        "id": 16295799330,
+        "bytes": 14813923,
+        "digest": "sha256:3b577fffa3d3c8ecb9861da1ace109d3ecf920a31f1068579f95166263099633",
+        "zip": "3b577fffa3d3c8ecb9861da1ace109d3ecf920a31f1068579f95166263099633",
+        "report": "291f64c933a514c3ba4c9e916d7f872e91fd41f7b04c34fcac9ee9827b5f0ea6",
+        "frames": 92,
+        "rows": 46,
+        "entry": "/PhysForge/assets/index-eBpDU4YF.js",
+        "source": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+        "product": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997"
+      }
+    ]
+  },
+  "platform": {
+    "run": 48328697856,
+    "harness": "5ef54e4adb4c0948f85908d2c2a12c8144cf0367",
+    "archives": [
+      {
+        "name": "p03-platform-subpath-export",
+        "id": 16298006800,
+        "bytes": 3050966,
+        "sha256": "ee7c63be0ec6f63da04732e830ed4f9e43206a85ec045c3cc5b63b08ef238f6c"
+      },
+      {
+        "name": "p03-platform-subpath-pwa",
+        "id": 16297866941,
+        "bytes": 1087001,
+        "sha256": "716a1379e55e5ce159b395676266609497801549bcf38c933966ba69ae67ca89"
+      },
+      {
+        "name": "p03-platform-root-export",
+        "id": 16297822176,
+        "bytes": 3048909,
+        "sha256": "4ffe76fd58ef013831bcd7c88d9a7350c7f0569e74bb0e97bae1ea7edbbbf84e"
+      },
+      {
+        "name": "p03-platform-typecheck",
+        "id": 16297412226,
+        "bytes": 1793,
+        "sha256": "699761b7c04b09dd3845d8f50a976933ee27a8a3ebe85b27bb1dc8c491a5c37c"
+      },
+      {
+        "name": "p03-platform-root-pwa",
+        "id": 16296858817,
+        "bytes": 1087265,
+        "sha256": "83abb20f3f4c0461328856d78c5aef6f84486474da72eb2b1cab5921c482c3a9"
+      },
+      {
+        "name": "p03-platform-classroom-contracts",
+        "id": 16296818611,
+        "bytes": 5599,
+        "sha256": "15b4277d66c6bcab439f203b905cd492d22a937048563358ff95f549fe24aab9"
+      }
+    ],
+    "sourceStatus": "TRUE TYPECHECK FAILURE in SDK before further packages; GitHub green was false because of a tee pipeline. Withdrew the green claim. Fix source test fixture DPR; new acceptance must use pipefail plus check individual packages and scripts",
+    "sce": "6/10 physically audited 60×0.02 s; 5/6 teaching packs, 16/16 classroom variants; separate isolated 42/42 catalog and 6-asset ZIP; 43 original intentionally failed, not a pass",
+    "offlinePwa": "9/9 actual independent PWA and ZIP/IDB on each root and Pages base; real offline new-model load, exact record restoration and reopened context. No real profile or secrets.",
+    "export": "10 total real file outputs on both bases, including native PNG/video EBML/diagram SVG/TikZ/whiteboard PNG; 4 combined intermediate→flat→spatial transitions on E04 and E10. Source report+objects hash independently verified.",
+    "RAF": {
+      "samplesPerPath": 120,
+      "subpath": {
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "maxMs": 33.3
+      },
+      "root": {
+        "medianMs": 16.7,
+        "p95Ms": 16.8,
+        "maxMs": 16.8
+      },
+      "hardware": "NOT_RUN; measurements for single E04 classroom only, public C.I. CPU renderer"
+    }
+  },
+  "intake": {
+    "source": "7532f8711a64762ef3456824825c967c2653328f",
+    "actualRuntimeChanges": [
+      "simulations/em-induction-double-rod/plugin.ts",
+      "71f2dc0df2ccce542ae964acc43a58d354900c7c"
+    ],
+    "realScope": "E04 sole changed runtime; move real magnetic field owner off red force glyph, no change to physics or formula. Unit+same-host five observer sizes each; preserving other model controls",
+    "before": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "publicRun": 48329146141,
+    "artifact": 16296569310,
+    "sha256": "b6b12a29f41a2a14fba2ac861433569d22bbaa847079250ec2cc21af73ceaa77",
+    "test": [
+      "simulations/em-induction-double-rod/direct-manipulation.test.ts",
+      "9cc3aa31a66579402334d94e7229f4280327ed92"
+    ],
+    "sdkTestOnly": {
+      "path": "packages/sim-sdk/src/controlHandles-nearest-anchor.test.ts",
+      "previousBlob": "5799bc74c173dcce0a68eacc2c51e8224d0321ad",
+      "newValue": "dpr:1 at the measured device-independent viewport; no assertion altered"
+    }
+  },
+  "noNewFormalPercentage": true,
+  "hardware": "NOT_RUN",
+  "S03": "EXCLUDED"
+}
