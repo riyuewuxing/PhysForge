@@ -77,7 +77,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
-          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e03-camera-compact-terra.mjs)" = 9ac7da72f14ccc30742b5a206d98ac6e2b6080ad
+          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e03-camera-compact-terra.mjs)" = d8849f7373d47ac1d73c285a2567d79c648f6be2
       - name: Typecheck and build exact scoped public Web host
         run: |
           pnpm --filter @physforge/web typecheck
