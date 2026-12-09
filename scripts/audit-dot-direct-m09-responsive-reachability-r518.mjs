@@ -25,13 +25,13 @@ const SIZES=[
 ];
 const PINS={
  'apps/web/src/components/SimulationStage.tsx':'43f77395234a3bdb571c3477398b4ff2d3c4c285',
- 'apps/singlefile-exporter/src/SingleFileApp.tsx':'de6afde3a90260d9d6d403c7b61e6f9c2735fc1e',
+ 'apps/singlefile-exporter/src/SingleFileApp.tsx':'b43cf71fe6dc4d9c624666b791a3cab1f9fadd8c',
  'apps/singlefile-exporter/export.mjs':'0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
  'apps/web/src/components/DirectScalarControls.tsx':'ecaa74fd710cc2bfd2ca9d33a8425302ed532eb8',
- 'apps/web/src/components/RightControlPanel.tsx':'6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730',
+ 'apps/web/src/components/RightControlPanel.tsx':'c5e93d85ab46b2ac8a8898e209e775639122d23e',
  'apps/web/src/index.css':'a50d601152c5f906aef2a2725f907eb4f9eb9ac1',
  'packages/sim-sdk/src/visualKit.ts':'fd2964fd757e77b2473f167a4df79a81a3540832',
- 'simulations/mech-spring-separation/plugin.ts':'aa87f4605e8cbaaeb8c67974fd4bc9a741eccf28',
+ 'simulations/mech-spring-separation/plugin.ts':'42a681d3dd850134b6c6b1de37cdae4460469c63',
  'simulations/mech-spring-separation/diagram.ts':'ce32a3fcd70cf1c3603e84e13fe31d4156969889',
  'simulations/mech-spring-separation/engine.ts':'fde1fa39b9b0813e693f34c1a458f575975b87ae',
  'simulations/mech-spring-separation/presets.ts':'f2f14ccf9fcbf4974bf932be92dbef5db16cfdfd',
@@ -45,7 +45,7 @@ function pinSources(){
  execFileSync('git',['merge-base','--is-ancestor',BASE,'HEAD'],{cwd:ROOT,stdio:'ignore'});
  for(const [f,want] of Object.entries(PINS)) assert.equal(execFileSync('git',['rev-parse','HEAD:'+f],{cwd:ROOT,encoding:'utf8'}).trim(),want,'pinned dependency changed: '+f);
  const p=fs.readFileSync(path.join(ROOT,'simulations/mech-spring-separation/plugin.ts'),'utf8');
- assert.match(p,/id:'m09-spring-stiffness',label:'弹簧劲度',keys:\['springK'\],requiredLayer:'spring'/,'only model-local scalar role is the spring stiffness on the spring layer');
+ assert.match(p,/id:'m09-spring-stiffness',label:'弹簧劲度 k（N\/m）',keys:\['springK'\],requiredLayer:'spring'/,'only model-local scalar role is the spring stiffness on the spring layer');
 }
 function coord(s,h,deg){const a=deg*Math.PI/180;return{x:s*Math.cos(a)-h*Math.sin(a),y:s*Math.sin(a)+h*Math.cos(a)};}
 function targets(state,p,vp,rect){
@@ -85,7 +85,7 @@ async function hover(page,h,target,row){
 }
 async function checkGroup(page,h,stock,rect){
  const triggers=await page.locator('button[data-testid^="direct-scalar-"][aria-expanded]').evaluateAll(ns=>ns.map(n=>({id:n.dataset.testid??n.getAttribute('data-testid'),group:n.parentElement?.dataset.scalarGroup,label:n.textContent?.trim()})));
- assert.deepEqual(triggers,[{id:'direct-scalar-'+GROUP,group:GROUP,label:'弹簧劲度'}],h+' should expose only the applicable springK local scalar role');
+ assert.deepEqual(triggers,[{id:'direct-scalar-'+GROUP,group:GROUP,label:'弹簧劲度 k（N/m）'}],h+' should expose only the applicable springK local scalar role');
  const button=page.getByTestId('direct-scalar-'+GROUP);await button.waitFor({state:'visible',timeout:10000});
  const bb=await button.boundingBox();assert.ok(bb&&bb.width>=100&&bb.height>=24,h+' springK trigger is too small');
  assert.ok(bb.x>=rect.left-1&&bb.y>=rect.top-1&&bb.x+bb.width<=rect.right+1&&bb.y+bb.height<=rect.bottom+1,h+' springK trigger is outside/clipped by Stage');

@@ -203,7 +203,7 @@ export const mechSpringSeparationPlugin=Object.assign(defineSimulationPlugin<Spr
   getDirectScalarGroups:p=>{
     if(!Number.isFinite(p.initialComp)||!Number.isFinite(p.inclineDeg))return [];
     const {point}=springCoordinates(p),face=-p.initialComp-BLOCK_WIDTH/2;
-    return [{id:'m09-spring-stiffness',label:'弹簧劲度',keys:['springK'],requiredLayer:'spring',
+    return [{id:'m09-spring-stiffness',label:'弹簧劲度 k（N/m）',keys:['springK'],requiredLayer:'spring',
       position:point((springAnchor(p)+face)/2,BLOCK_HEIGHT+.22)}];
   },
   getControlHandles:(s,p):ControlHandle[]=>{
