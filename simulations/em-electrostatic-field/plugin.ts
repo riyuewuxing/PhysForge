@@ -850,8 +850,9 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
           fixed.push({x:(a.x+b.x)/2,y:(a.y+b.y)/2,width:Math.abs(a.x-b.x)+2*pad,height:Math.abs(a.y-b.y)+2*pad});
         }
       }
+      const sourceCaptions=labels.filter(label=>label.id.startsWith('charge-'));
       ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
-      for(const [i,label] of labels.entries()){
+      for(const [i,label] of sourceCaptions.entries()){
         ctx.font=label.font??'bold 12px sans-serif';
         const source=points[i],other=points[1-i];
         if(!source||!other)continue;
@@ -893,6 +894,17 @@ export const emElectrostaticFieldPlugin = Object.assign(defineSimulationPlugin<E
         }
       }
       ctx.restore();
+      // Source slots only index the two physical charges. The independent v₀
+      // scale must still be painted when its initial vector is shown.
+      const otherCaptions=labels.filter(label=>!label.id.startsWith('charge-'));
+      if(otherCaptions.some(label=>label.id==='initial-v0')){
+        const start=m.toScreen(state.px,state.py);
+        const tip=m.toScreen(state.px+params.v0x*INITIAL_VELOCITY_ARROW_SECONDS,
+          state.py+params.v0y*INITIAL_VELOCITY_ARROW_SECONDS);
+        fixed.push({x:(start.x+tip.x)/2,y:(start.y+tip.y)/2,
+          width:Math.abs(tip.x-start.x)+16,height:Math.abs(tip.y-start.y)+16});
+      }
+      resolveAndDrawLabels(ctx,otherCaptions,viewport.width,viewport.height,fixed);
     } else if (!(uniformCaptions && state.t<=1e-12 && activeLayers.has('particle') &&
       drawCompactUniformFieldReadout(ctx,labels,viewport,uniformObstacles))) {
       resolveAndDrawLabels(ctx, labels, viewport.width, viewport.height, uniformCaptions?uniformObstacles:captionObstacles);

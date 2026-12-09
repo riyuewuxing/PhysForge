@@ -29,14 +29,25 @@ async function install(ctx,id){
    return frames.get(c);
   };
   const yes=c=>c.canvas.dataset.testid===id;
-  const methods=Object.fromEntries(['clearRect','beginPath','arc','fill','stroke','fillText'].map(k=>[k,p[k]]));
+  const methods=Object.fromEntries(['clearRect','fillRect','beginPath','arc','fill','stroke','fillText'].map(k=>[k,p[k]]));
   window.e01DipoleContracts=c=>{
    const f=frames.get(c);
-   return f?{glyphs:f.glyphs,arcs:f.arcs}:null;
+   return f?{glyphs:f.glyphs,arcs:f.arcs,clearedFrame:f.clearedFrame}:null;
   };
   p.clearRect=function(...xs){
    const val=methods.clearRect.apply(this,xs);
    if(yes(this))state(this.canvas).glyphs=[],state(this.canvas).arcs=[],state(this.canvas).last=[];
+   return val;
+  };
+  p.fillRect=function(x,y,w,h,...rest){
+   const val=methods.fillRect.call(this,x,y,w,h,...rest);
+   if(yes(this)&&Math.abs(x)<1e-6&&Math.abs(y)<1e-6){
+    const t=this.getTransform();
+    if(w*Math.abs(t.a)>=this.canvas.width*.96&&h*Math.abs(t.d)>=this.canvas.height*.96){
+     const f=state(this.canvas);
+     f.glyphs=[];f.arcs=[];f.last=[];f.clearedFrame=(f.clearedFrame??0)+1;
+    }
+   }
    return val;
   };
   p.beginPath=function(...xs){if(yes(this))state(this.canvas).last=[];return methods.beginPath.apply(this,xs);};
@@ -61,7 +72,12 @@ async function install(ctx,id){
    const val=methods.fillText.call(this,text,x,y,...args);
    if(yes(this)){
     const t=this.getTransform(),at=t.transformPoint(new DOMPoint(x,y));
-    const f=state(this.canvas);f.glyphs.push({text,x:at.x,y:at.y,font:this.font});
+    const m=this.measureText(text);
+    const extent=[new DOMPoint(x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent),
+      new DOMPoint(x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent)].map(q=>t.transformPoint(q));
+    const f=state(this.canvas);f.glyphs.push({text,x:at.x,y:at.y,font:this.font,fill:this.fillStyle,
+      bounds:{l:Math.min(extent[0].x,extent[1].x),r:Math.max(extent[0].x,extent[1].x),
+        t:Math.min(extent[0].y,extent[1].y),b:Math.max(extent[0].y,extent[1].y)}});
     if(f.glyphs.length>300)f.glyphs.splice(0,f.glyphs.length-150);
    }
    return val;
@@ -119,10 +135,16 @@ async function evidence(r){
    return {sign:g?.text,g,shapes,intrinsic,overlay,screen,topIsCanvas:document.elementFromPoint(screen.x,screen.y)===canvas};
   });
   const captions=draw.glyphs.filter(g=>/^q[₁₂]=/.test(g.text)).map(g=>g.text);
-  const velocity=draw.glyphs.some(g=>g.text==='v₀ (0.18 s scale)');
+  const v0=draw.glyphs.find(g=>g.text==='v₀ (0.18 s scale)');
+  const velocity=!!v0;
+  const {bounds:b}=v0??{};
+  const left=b?rect.left+b.l*rect.width/canvas.width:null,right=b?rect.left+b.r*rect.width/canvas.width:null;
+  const top=b?rect.top+b.t*rect.height/canvas.height:null,bottom=b?rect.top+b.b*rect.height/canvas.height:null;
+  const velocityOnTop=velocity&&[[left,top],[left,bottom],[right,top],[right,bottom],[(left+right)/2,(top+bottom)/2]]
+    .every(([x,y])=>document.elementFromPoint(x,y)===canvas);
   const origin=pt(frame.px,frame.py);
   const particle=draw.arcs.some(q=>q.kind==='fill'&&q.style==='#4ade80'&&Math.hypot(q.x-origin.x,q.y-origin.y)<1.7);
-  return {frame,view,glyph,captions:[...new Set(captions)],velocity,particle};
+  return {frame,view,glyph,captions:[...new Set(captions)],velocity,particle,clearedFrame:draw.clearedFrame,v0,velocityOnTop};
  });
  return out;
 }
@@ -148,7 +170,9 @@ function check(s,c,particle){
   const caption='q'+['₁','₂'][i]+'='+(c.q[i]>0?'+':'')+c.q[i]+' μC';
   assert.ok(s.captions.includes(caption),'actual signed source caption absent: '+caption);
  }
+ assert.ok(s.clearedFrame>0,'must compare a fresh background frame, not earlier draw calls');
  assert.equal(s.velocity,particle,'actual independent initial velocity annotation/layer');
+ if(particle)assert.ok(s.velocityOnTop&&s.v0.fill==='#4ade80','actual green velocity scale is fully inside exposed Canvas');
  assert.equal(s.particle,particle,'actual green initial particle/layer');
 }
 async function shot(r,stem){
@@ -201,7 +225,7 @@ fs.writeFileSync(path.join(out,'report.json'),bytes);
 console.log('E01_DIPOLE_REPORT_SHA256 '+sha(bytes));
 const chunks=Buffer.from(bytes).toString('base64').match(/.{1,3000}/g);
 chunks.forEach((b,i)=>console.log('E01_DIPOLE_REPORT '+i+' '+chunks.length+' '+b));
-for(const name of ['web-opposite-idle.png','file-equal-idle.png','web-equal-nonstock-idle.png']){
+for(const name of ['web-equal-idle.png','file-equal-idle.png']){
  if(!report.images[name])continue;
  const pieces=fs.readFileSync(path.join(out,name)).toString('base64').match(/.{1,3000}/g);
  pieces.forEach((b,i)=>console.log('E01_DIPOLE_ORIGINAL '+name+' '+i+' '+pieces.length+' '+b));
