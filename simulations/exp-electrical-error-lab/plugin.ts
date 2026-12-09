@@ -256,7 +256,12 @@ export const expElectricalErrorLabPlugin = defineSimulationPlugin<ElectricalErro
       }
     }
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-    const items=electricalItems(state,params,viewport.width);
+    let plotInk;
+    if(params.mode==='emf-inner-outer'){
+      ctx.font='500 '+textSizes.regular+'px ui-sans-serif,system-ui';
+      plotInk={pixelsPerWorld:m.len(1),fontPx:textSizes.regular,strokeScale,textWidth:(label:string)=>ctx.measureText(label).width};
+    }
+    const items=electricalItems(state,params,viewport.width,plotInk);
     for(const item of items){
       const {role,primitive:p}=item;
       const color=colors[role];ctx.strokeStyle=color;ctx.fillStyle=color;

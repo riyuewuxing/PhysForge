@@ -41,7 +41,14 @@ const fmt=(n:number,d=3)=>Number(n.toFixed(d)).toString();
 const nice=(max:number)=>{const raw=Math.max(1e-9,max/5),p=10**Math.floor(Math.log10(raw)),v=raw/p;return (v<=1?1:v<=2?2:v<=5?5:10)*p;};
 type Element=Extract<DiagramPrimitive,{kind:'circuitElement'}>['element'];
 
-export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,viewportWidth?:number):Item[]{
+/** CSS-pixel dimensions of the actual Canvas print, never a change of physical coordinates. */
+export interface ElectricalPlotInk {
+  pixelsPerWorld:number;
+  fontPx:number;
+  strokeScale:number;
+  textWidth:(label:string)=>number;
+}
+export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,viewportWidth?:number,plotInk?:ElectricalPlotInk):Item[]{
   const items:Item[]=[];
   const compact=viewportWidth!==undefined&&viewportWidth<=600;
   const add=(primitive:DiagramPrimitive,role:Role='ink')=>items.push({role,primitive});
@@ -56,20 +63,40 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     element('battery',pt(L,T),pt(L,B));text(L+.27,.83,'E='+fmt(E,2)+' V','ink','start');
     line(L,B,R,B);
   }
+  const ink=q.mode==='emf-inner-outer'&&plotInk&&Number.isFinite(plotInk.pixelsPerWorld)&&plotInk.pixelsPerWorld>0&&Number.isFinite(plotInk.fontPx)&&plotInk.fontPx>0?plotInk:undefined;
   function axes(xMax:number,yMax:number,xLabel:string,yLabel:string){
     const l=-1.72,r=1.62,b=-1.40,t=-.20;
     const dx=nice(xMax),dy=nice(yMax),xm=Math.ceil(xMax/dx)*dx,ym=Math.ceil(yMax/dy)*dy;
     const map=(x:number,y:number)=>pt(l+x/xm*(r-l),b+y/ym*(t-b));
     add({kind:'arrow',x1:l,y1:b,x2:r+.11,y2:b});
     add({kind:'arrow',x1:l,y1:b,x2:l,y2:t+.10});
-    text(r+.08,b-.17,xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
-    for(let i=0;i<=Math.round(xm/dx);i++){
-      const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);text(p.x,b-.085,fmt(i*dx),'muted');
+    const nx=Math.round(xm/dx),ny=Math.round(ym/dy);
+    let tickY=b-.085,xTitleY=b-.17,legendY=-1.75,xStride=1,yStride=1;
+    if(ink){
+      const {pixelsPerWorld:ppm,fontPx:f,strokeScale:stroke,textWidth:w}=ink;
+      const longest=(n:number,step:number)=>Math.max(...Array.from({length:n+1},(_,i)=>w(fmt(i*step))));
+      // The arrow tip is fixed in CSS pixels, not a constant fraction of the world axis.
+      const down=Math.max(.02*ppm,7*stroke*Math.sin(.45))+.625*stroke;
+      tickY=b-(down+5+.60*f)/ppm;
+      xTitleY=tickY-(f+5)/ppm;
+      legendY=xTitleY-(f+8)/ppm;
+      xStride=Math.max(1,Math.ceil((longest(nx,dx)+5)/((r-l)*ppm/nx)));
+      yStride=Math.max(1,Math.ceil((f+3)/((t-b)*ppm/ny)));
+      // The ordinate's unit lives to the left of its longest tick, not in the E/r readout band.
+      text(r+.11,xTitleY,xLabel,'ink','end');
+      text(l-(longest(ny,dy)+14)/ppm,t-.45*f/ppm,yLabel,'ink','end');
+    }else{
+      text(r+.08,xTitleY,xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
     }
-    for(let i=0;i<=Math.round(ym/dy);i++){
-      const p=map(0,i*dy);line(l-.02,p.y,l+.02,p.y);text(l-.06,p.y,fmt(i*dy),'muted','end');
+    for(let i=0;i<=nx;i++){
+      const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);
+      if(i===nx||i%xStride===0)text(p.x,tickY,fmt(i*dx),'muted');
     }
-    return {map,xm,ym};
+    for(let i=0;i<=ny;i++){
+      const p=map(0,i*dy);line(l-.02,p.y,l+.02,p.y);
+      if(i===ny||i%yStride===0)text(ink?l-6/ink.pixelsPerWorld:l-.06,p.y,fmt(i*dy),'muted','end');
+    }
+    return {map,xm,ym,legendY};
   }
   if(q.mode==='emf-inner-outer'){
     supply(q.emfVolts);
@@ -89,9 +116,23 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     add({kind:'polyline',points:[a.map(0,q.emfVolts),a.map(refEnd,Math.max(0,q.emfVolts-q.rInternalOhm*refEnd))],dashed:true},'reference');
     add({kind:'polyline',points:[a.map(0,e.eFittedV),a.map(end,Math.max(0,e.eFittedV-e.rFittedOhm*end))]},'fit');
     for(const p of e.uiCurve){const d=a.map(p.currentA,p.voltageV);dot(d.x,d.y,'measured',.027);}
-    line(-1.65,-1.75,-1.42,-1.75,'reference',true);text(-1.35,-1.75,'理想参照','reference','start');
-    line(-.48,-1.75,-.25,-1.75,'fit');text(-.18,-1.75,'实测拟合','fit','start');
-    dot(.83,-1.75,'measured');text(.9,-1.75,'MNA 测点','measured','start');
+    if(ink){
+      // Group each symbol with its own measured label; the ideal and fitted laws may be visually almost coincident.
+      const legends=[['reference','理想参照'],['fit','实测拟合'],['measured','MNA 测点']] as const;
+      const ppm=ink.pixelsPerWorld,sample=Math.max(12,ink.fontPx),pad=4,gap=9;
+      const widths=legends.map(([,label])=>sample+pad+ink.textWidth(label));
+      let x=-(widths.reduce((s,w)=>s+w,0)+gap*(legends.length-1))/2;
+      for(const [index,[role,label]] of legends.entries()){
+        if(role==='measured')dot((x+sample/2)/ppm,a.legendY,role);
+        else line(x/ppm,a.legendY,(x+sample)/ppm,a.legendY,role,role==='reference');
+        text((x+sample+pad)/ppm,a.legendY,label,role,'start');
+        x+=widths[index]+gap;
+      }
+    }else{
+      line(-1.65,-1.75,-1.42,-1.75,'reference',true);text(-1.35,-1.75,'理想参照','reference','start');
+      line(-.48,-1.75,-.25,-1.75,'fit');text(-.18,-1.75,'实测拟合','fit','start');
+      dot(.83,-1.75,'measured');text(.9,-1.75,'MNA 测点','measured','start');
+    }
   }else if(q.mode==='bulb-iv-curve'){
     const f=s.bulbOperatingPoint.tap;
     supply(q.emfVolts);
