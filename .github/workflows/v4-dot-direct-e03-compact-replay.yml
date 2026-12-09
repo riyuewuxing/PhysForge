@@ -1,0 +1,173 @@
+name: PhysForge E03 three authored classroom initial displays at 390x844
+on:
+  push:
+    branches: ['cloud/v4-direct-dot-internal-e03-next']
+    paths: ['.github/workflows/v4-dot-direct-e03-compact-replay.yml', 'scripts/audit-dot-direct-e03-compact-replay.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  e03-camera-only:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/cloud/v4-direct-dot-internal-e03-next'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    outputs:
+      artifact_id: ${{ steps.archive.outputs.artifact-id }}
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated public fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          test "$(git rev-parse HEAD:simulations/em-ac-field-oscilloscope/plugin.ts)" = 9ff419a6669e19f75ec71fcb6eb5e47d49fd5a93
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin current direct-operation hosts and scope-owned audit
+        run: |
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+          test "$(git rev-parse HEAD:scripts/audit-dot-direct-e03-compact-replay.mjs)" = dcfac988fc58deede09b38763a1d30d6223d903f
+      - name: Typecheck and build exact scoped public Web host
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+          mkdir -p artifacts/premerge
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - name: Export only the three fixed E03 t=0 classroom displays for the disconnected browser
+        run: |
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          mkdir -p artifacts/e03-compact-fixtures
+          for preset in crt-plate-contact crt-screen-miss crt-no-acceleration; do
+            node apps/singlefile-exporter/export.mjs --model em-ac-field-oscilloscope --preset "$preset" --out "artifacts/e03-compact-fixtures/$preset.html"
+          done
+          sha256sum artifacts/e03-compact-fixtures/*.html > artifacts/premerge/file.SHA256SUMS
+      - name: Compare actual rendered canvas, selected labels, native camera changes and t=0
+        run: |
+          node --check scripts/audit-dot-direct-e03-compact-replay.mjs
+          timeout 240 node scripts/audit-dot-direct-e03-compact-replay.mjs
+      - name: Preserve unedited original browser outputs and fixture fingerprints
+        id: archive
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dot-e03-compact-replay-${{ github.run_id }}
+          path: |
+            artifacts/premerge/
+            artifacts/e03-compact-replay/
+            artifacts/e03-compact-fixtures/
+          if-no-files-found: error
+          retention-days: 14
+  retain-review-originals:
+    needs: [e03-camera-only]
+    if: always() && !cancelled() && needs.e03-camera-only.outputs.artifact_id != '' && github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/cloud/v4-direct-dot-internal-e03-next'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    # This job never checks out or executes product source. Its only write is a normal
+    # non-force Git commit under the evidence directory of this exact isolated branch.
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dot-e03-compact-replay-${{ github.run_id }}
+          path: exact-replay
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const assert = require('node:assert/strict');
+            const { createHash } = require('node:crypto');
+            const dir = 'exact-replay/e03-compact-replay/';
+            const branch = 'cloud/v4-direct-dot-internal-e03-next';
+            assert.equal(context.ref, 'refs/heads/' + branch);
+            assert.equal(context.repo.owner + '/' + context.repo.repo, 'riyuewuxing/PhysForge');
+            if (!fs.existsSync(dir + 'report.json')) {
+              core.warning('No replay report was generated. No evidence commit will be made.');
+              return;
+            }
+            const raw = fs.readFileSync(dir + 'report.json');
+            const report = JSON.parse(raw);
+            assert.equal(report.source, context.sha);
+            assert.equal(report.runId, process.env.GITHUB_RUN_ID);
+            const observed = await github.rest.git.getRef({...context.repo, ref:'heads/'+branch});
+            assert.equal(observed.data.object.sha, context.sha, 'Ref advanced; never overwrite a newer evidence run.');
+            const source = await github.rest.git.getCommit({...context.repo, commit_sha:context.sha});
+            const allowed = /^(web|file)-crt-(plate-contact|screen-miss|no-acceleration)-(initial|reset)\.png$/;
+            const prefix = 'docs/final-parallel/direct-manipulation-dot/e03-compact-replay/' + context.sha + '/';
+            const names = Object.keys(report.images).filter(name=>allowed.test(name)).sort();
+            for (const row of report.rows) {
+              if(row.camera==='PASS_VIEW_ONLY')for (const phase of ['initial','reset']) {
+                assert.ok(names.includes(row.host+'-'+row.preset+'-'+phase+'.png'));
+              }
+            }
+            const files = [['report.json',raw]];
+            for(const name of names){
+              const png=fs.readFileSync(dir+name);
+              assert.ok(png.length<768_000 && png.readUInt32BE(16)===390 && png.readUInt32BE(20)===844);
+              assert.equal(createHash('sha256').update(png).digest('hex'),report.images[name].sha256);
+              files.push([name,png]);
+            }
+            const tree = await Promise.all(files.map(async ([name,bytes])=>{
+              const blob = await github.rest.git.createBlob({...context.repo,content:bytes.toString('base64'),encoding:'base64'});
+              return {path:prefix+name,mode:'100644',type:'blob',sha:blob.data.sha};
+            }));
+            const created = await github.rest.git.createTree({...context.repo,base_tree:source.data.tree.sha,tree});
+            const result = await github.rest.git.createCommit({...context.repo,tree:created.data.sha,parents:[context.sha],
+              message:'evidence(E03): retain scoped 390x844 original browser captures [skip ci]'});
+            await github.rest.git.updateRef({...context.repo,ref:'heads/'+branch,sha:result.data.sha,force:false});
+            core.notice('Published ' + names.length + ' exact PNG originals and report to evidence-only commit ' + result.data.sha);
