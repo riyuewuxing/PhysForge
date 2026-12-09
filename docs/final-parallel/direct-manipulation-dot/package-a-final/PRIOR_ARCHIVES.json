@@ -1,0 +1,257 @@
+{
+  "schema": "physforge.package-a.prior-evidence-reconciliation.v1",
+  "purpose": "Offline archive/CRC, report and original-image reconciliation only. These are earlier runs, not fresh acceptance or new stock rows.",
+  "items": [
+    {
+      "label": "w01",
+      "runId": 48295134972,
+      "artifactId": 16280410492,
+      "archiveSha256": "d9a3b19d37ebe8cfc1e49c9d7743ff62c4a15703fd0173843d8576dca0c7a96f",
+      "archiveCrcStatus": "PASS",
+      "reports": [
+        {
+          "path": "w01-phase-keyboard/offline/report.json",
+          "sha256": "7beaee83110e80e56ded0ede5d1949d5bfa15b5f962cd0ec377958e3d7c17d21"
+        },
+        {
+          "path": "w01-phase-keyboard/web/report.json",
+          "sha256": "485248d3479c1773eba986ac5cd4a202aca2bec74d1d8be1f4dd9afc7b68081d"
+        }
+      ],
+      "png": [
+        {
+          "path": "w01-phase-keyboard/offline/before.png",
+          "sha256": "c2e7bb3f9c87555cc921831f85b97d0e23e022d3094d709ab255c34d087e4b42"
+        },
+        {
+          "path": "w01-phase-keyboard/offline/committed.png",
+          "sha256": "9233472e81c5e144b9d804d24ccba67626c462cd52b9df10f3d01dbf9edea118"
+        },
+        {
+          "path": "w01-phase-keyboard/offline/draft.png",
+          "sha256": "82287c8230a0a8d46db8a533284762a5181ae67e58efdf03f37a13cab534f83b"
+        },
+        {
+          "path": "w01-phase-keyboard/web/before.png",
+          "sha256": "4921aa3a4840d80ddba87ef9393edcac20f3add2ff657b4c1862c73a5e6816a6"
+        },
+        {
+          "path": "w01-phase-keyboard/web/committed.png",
+          "sha256": "9911b4cbebbffba06d3a428cb072e863f5150a1936aa1fe06a4e60871e5a0856"
+        },
+        {
+          "path": "w01-phase-keyboard/web/draft.png",
+          "sha256": "742d23c012152f2f1219b7249310a3d69db83c8801801a3e9102ee88054cfc5f"
+        }
+      ],
+      "html": {
+        "direct-offline-html/w01-in-phase.html": {
+          "bytes": 2202842,
+          "sha256": "3cd5bb8a714bcb0d2ff1d8baadf35fce1850807d82b6e10bf59cf7481ba4b2f3"
+        }
+      },
+      "allOriginalPngHashesMatched": true,
+      "reviewScope": "Rendered stock/group as pictured only; not shared layout, every configuration, or a real device."
+    },
+    {
+      "label": "w02",
+      "runId": 48295631742,
+      "artifactId": 16279986709,
+      "archiveSha256": "8b0f61f3e33ab4b07a6b613dac3edbb62cd7dc672937ccd5024c714429741251",
+      "archiveCrcStatus": "PASS",
+      "reports": [
+        {
+          "path": "w02-fast-keyboard/offline/report.json",
+          "sha256": "fb3383db8f2667e69249252dacb0ea04af43e060387eb8ce9e48f0438fcfea87"
+        },
+        {
+          "path": "w02-fast-keyboard/web/report.json",
+          "sha256": "e77e4487a05d8f88f1680342d161fe651e5339926a747801ed76aedef0390005"
+        }
+      ],
+      "png": [
+        {
+          "path": "w02-fast-keyboard/offline/before.png",
+          "sha256": "fd351a8cb89e94c9c6be23152dfc0e3024ec707f32b98886d812111c77b081ec"
+        },
+        {
+          "path": "w02-fast-keyboard/offline/committed.png",
+          "sha256": "85ebb884b2a7f7c53c9c7c052bb261e93d936e5da451ac8420f4fc8b349b8bf6"
+        },
+        {
+          "path": "w02-fast-keyboard/offline/draft.png",
+          "sha256": "1b24853cc7e19275c754604c84358434ec0244e85cf288d12cb386482aafe589"
+        },
+        {
+          "path": "w02-fast-keyboard/web/before.png",
+          "sha256": "5f5d00d6ae6a2ed9855bb4c649d5ebf270544dbc84467e1a8a5131c87b98c2e8"
+        },
+        {
+          "path": "w02-fast-keyboard/web/committed.png",
+          "sha256": "87d3c6f6a9a0fcd1bc4c8bf3c525bae6adfa448309ea895e8f0ef1955b68db44"
+        },
+        {
+          "path": "w02-fast-keyboard/web/draft.png",
+          "sha256": "827fa044b360fd33198c8fa409386fcdbd1b946afbd45de351dfc9500d1a2f93"
+        }
+      ],
+      "html": {
+        "direct-offline-html/w02-fast.html": {
+          "bytes": 2194608,
+          "sha256": "a072cc62197afaf7afa127aa819066ca8ae8887e284d5ce49fe9c32f65cdde2e"
+        }
+      },
+      "allOriginalPngHashesMatched": true,
+      "reviewScope": "Rendered stock/group as pictured only; not shared layout, every configuration, or a real device."
+    },
+    {
+      "label": "b3",
+      "runId": 48294520201,
+      "artifactId": 16279558094,
+      "archiveSha256": "5f20163ae047b64aca076622df44e10495da29f39d3ec73d410f5744045d4877",
+      "archiveCrcStatus": "PASS",
+      "reports": [
+        {
+          "path": "dot-direct-b3-keyboard-reset-next/report.json",
+          "sha256": "9d8cb6d2a3d0513eeec00ebe317af3ead7874ec06252bde4fd6451a52fe30274"
+        }
+      ],
+      "png": [
+        {
+          "path": "dot-direct-b3-keyboard-reset-next/file-after-reset.png",
+          "sha256": "5480a4b1a5a3a74fcd3bbe7f92984ad56b553586868cd9629ce85da347111f97"
+        },
+        {
+          "path": "dot-direct-b3-keyboard-reset-next/file-edited.png",
+          "sha256": "418c4062257e9a121ef761fd5a034aa068e83bdbe25f1cd5d27f259fa11b3b82"
+        },
+        {
+          "path": "dot-direct-b3-keyboard-reset-next/file-keyboard-draft.png",
+          "sha256": "2f5d8d6b1efb0dbf85e123a1ee0300b91628c6ffdf83c652ac41253e4d324eec"
+        },
+        {
+          "path": "dot-direct-b3-keyboard-reset-next/web-after-reset.png",
+          "sha256": "85b93fd3515ea5d93154c1f1fa8294395b0eaeedd6ce97a7a61da48473917275"
+        },
+        {
+          "path": "dot-direct-b3-keyboard-reset-next/web-edited.png",
+          "sha256": "9809f4a3fef70b3e1363fadb0a81ccf1b63e79af8002c2d0017b7b4d3cfa0c8b"
+        },
+        {
+          "path": "dot-direct-b3-keyboard-reset-next/web-keyboard-draft.png",
+          "sha256": "e0ecb60e7cf13fca4f3fc85c13c7eaa5115fa4e5848270e79191453e5509dac0"
+        }
+      ],
+      "html": {
+        "dot-direct-b3-keyboard-reset-next/optics-tir.html": {
+          "bytes": 2200028,
+          "sha256": "4e18b642f0192260c133d6e700ffe67326aac3f1b09f0ae545ea6660f79a0529"
+        }
+      },
+      "allOriginalPngHashesMatched": true,
+      "reviewScope": "Rendered stock/group as pictured only; not shared layout, every configuration, or a real device."
+    },
+    {
+      "label": "c03",
+      "runId": 48293994225,
+      "artifactId": 16279219208,
+      "archiveSha256": "8e2b2f9dfcd7e7608c9bb8c68b16a756240f51aa7e91353543e3c916c8dd8567",
+      "archiveCrcStatus": "PASS",
+      "reports": [
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/report.json",
+          "sha256": "abeb8d2dd4f8ba042cfcf996a7c77b0984e0e2c37b440f9c584a31202aec414e"
+        }
+      ],
+      "png": [
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/file-cancelled.png",
+          "sha256": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7"
+        },
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/file-closed.png",
+          "sha256": "65105d28f9ec0ee7215aa0ad833f95aa762b741ae6aff0a9418f92e419ac29c7"
+        },
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/file-opened.png",
+          "sha256": "7ae70b752173c37b82c4e3ec0ba95fafed19393caa9012a7a22779c3791e74ea"
+        },
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/file-restored.png",
+          "sha256": "8b66dbe0b9557665f258b8d62851a77ee6e0914d5f3c1b28ddb17987b04d78bd"
+        },
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/web-cancelled.png",
+          "sha256": "6d8cd991bcee6911b31ac2f03922ea68755c02575973f19e0d3e0bef351d186e"
+        },
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/web-closed.png",
+          "sha256": "6d8cd991bcee6911b31ac2f03922ea68755c02575973f19e0d3e0bef351d186e"
+        },
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/web-opened.png",
+          "sha256": "101c781314cfe864276cfa97fa34ad2c19aad194473e856f7e9f851310d4c2a1"
+        },
+        {
+          "path": "dot-direct-c03-static-touch-cancel-next/web-restored.png",
+          "sha256": "f209eef30b7a436fa740c54de41e701b4959558606116c7ad8d095f853d91561"
+        }
+      ],
+      "html": {
+        "dot-direct-c03-static-touch-cancel-next/minkowski-lorentz-twins.html": {
+          "bytes": 2182620,
+          "sha256": "df2a68a2b6db9daa5a842e83159accbe25e929e6b1700eb9b05ad5bc73d20884"
+        }
+      },
+      "allOriginalPngHashesMatched": true,
+      "reviewScope": "Rendered stock/group as pictured only; not shared layout, every configuration, or a real device."
+    },
+    {
+      "label": "m10",
+      "runId": 48286420290,
+      "artifactId": 16274063397,
+      "archiveSha256": "d70d6e3845191d50f939e66bb393cdce0022bfbf182424f3a60e4a4dbd720d0f",
+      "archiveCrcStatus": "PASS",
+      "reports": [
+        {
+          "path": "dot-codex-m10-invalid-draft-dual/report.json",
+          "sha256": "7c37b9fce0040e2629eddf188697f80385e74d1a2507d8abd13e2381df330a8c"
+        }
+      ],
+      "png": [
+        {
+          "path": "dot-codex-m10-invalid-draft-dual/file-initial.png",
+          "sha256": "4011e4f31481a5d5b9c8085cba877a5e7f51a795aeb4403f7349d06ccd216334"
+        },
+        {
+          "path": "dot-codex-m10-invalid-draft-dual/file-invalid-draft-rejected.png",
+          "sha256": "bc12d990d3cb22f2b72d678d6381d3eea8980c68f15afe974027eb11e2906638"
+        },
+        {
+          "path": "dot-codex-m10-invalid-draft-dual/file-recovered.png",
+          "sha256": "d95e73ed89f9fcb2a97de342e0f74eec685d2759fbfcc164c54a13cc8e58ecdc"
+        },
+        {
+          "path": "dot-codex-m10-invalid-draft-dual/web-initial.png",
+          "sha256": "564c894a54776b06512adac90db707f4d0bc461dfc3b970a7d153edba058c9b7"
+        },
+        {
+          "path": "dot-codex-m10-invalid-draft-dual/web-invalid-draft-rejected.png",
+          "sha256": "c3f82227ebf08d1c88f9fb09b6dd299fc69be303415f25f9933fab1a4b4f9be1"
+        },
+        {
+          "path": "dot-codex-m10-invalid-draft-dual/web-recovered.png",
+          "sha256": "89b71013cc6bbc621ed665f121a915ab82c53acb438bb3d62cce79c3f314c53f"
+        }
+      ],
+      "html": {
+        "dot-codex-m10-invalid-draft-dual/binary-lagrange-roche.html": {
+          "bytes": 2200942,
+          "sha256": "fda6cf43e759870dc96d82074dff5b3b0d5a4c11ef919e471a07309d089c6144"
+        }
+      },
+      "allOriginalPngHashesMatched": true,
+      "reviewScope": "Rendered stock/group as pictured only; not shared layout, every configuration, or a real device."
+    }
+  ]
+}
