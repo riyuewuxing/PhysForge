@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 25
     env:
       VITE_BASE_PATH: /PhysForge/
-      PF_PRODUCT_X02: 1c079d5950cb2c205d4f5376ccf990e4240ee753
+      PF_PRODUCT_X02: 0460a30d9d63c4cd60c429fceec925f2380b4ff3
     steps:
       - uses: actions/checkout@v4
         with:
@@ -82,8 +82,9 @@ jobs:
           test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/geometry.ts)" = 3ade66d6048ab2bfa7c8cd59c85855857933d9b1
           test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/plugin.ts)" = 8907e16824e58e43466a55d76ddad6f4f2c320a5
           test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/emf-axis-ink.test.ts)" = 737a413b72fc45e34175c61bb41de2bcc8f20020
+          test "$(git rev-parse HEAD:simulations/exp-electrical-error-lab/instrument-presentation.test.ts)" = 1ed614eed42b724804ecd7820cba54c7aee5fee3
           pnpm exec vitest run simulations/exp-electrical-error-lab/emf-axis-ink.test.ts simulations/exp-electrical-error-lab/instrument-presentation.test.ts simulations/exp-electrical-error-lab/direct-manipulation.test.ts simulations/exp-electrical-error-lab/parallel-luna-reference.test.ts simulations/exp-electrical-error-lab/native-worksheet.test.ts simulations/exp-electrical-error-lab/engine.test.ts --reporter=default --reporter=json --outputFile.json=artifacts/premerge/x02-vitest.json
-          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const x=JSON.parse(fs.readFileSync('artifacts/premerge/x02-vitest.json','utf8'));assert.equal(x.testResults.length,6);assert.ok(x.numPassedTests>=28);assert.equal(x.numPendingTests+x.numFailedTests,0);console.log('Discovered named files/cases',x.testResults.length,x.numPassedTests)"
+          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const x=JSON.parse(fs.readFileSync('artifacts/premerge/x02-vitest.json','utf8'));assert.equal(x.testResults.length,6);assert.ok(x.numPassedTests===48);assert.equal(x.numPendingTests+x.numFailedTests,0);console.log('Discovered named files/cases',x.testResults.length,x.numPassedTests)"
       - name: Typecheck and build exact scoped web
         run: |
           pnpm --filter @physforge/web typecheck
