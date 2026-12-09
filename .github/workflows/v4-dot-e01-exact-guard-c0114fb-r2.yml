@@ -1,0 +1,254 @@
+name: PhysForge exact E01 integration gate and B4 size-only canaries
+on:
+  push:
+    branches: ['cloud/v4-e01-exact-guard-c0114fb-r2']
+    paths: ['.github/workflows/v4-dot-e01-exact-guard-c0114fb-r2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-e01-integration:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false && github.ref == 'refs/heads/cloud/v4-e01-exact-guard-c0114fb-r2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_E01_PRODUCT_SHA: e7a1eac7fdf16d193843922c3cc1b49e1558b22f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e7a1eac7fdf16d193843922c3cc1b49e1558b22f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated public fixture
+        id: prep
+        run: |
+          test "$(git rev-parse HEAD)" = "$PF_E01_PRODUCT_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          test "$(git rev-parse HEAD:simulations/em-electrostatic-field/plugin.ts)" = a3ab10c0293cc52b047a9adf7f7b4243e7e5bb55
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin exact E01 model test, tested source and unchanged related hosts
+        id: pins
+        run: |
+          test "$(git rev-parse HEAD)" = "$PF_E01_PRODUCT_SHA"
+          test "$(git rev-parse HEAD^)" = c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD | paste -sd , -)" = "simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts,simulations/em-electrostatic-field/plugin.ts"
+          test "$(git rev-parse HEAD:simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts)" = 3c2a84582e48f203e2b04b61940f1424554b64cf
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/web/src/components/DirectScalarControls.tsx)" = d945bda06657007561fe8df7c890d5403dbf86a3
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/export.mjs)" = 0e8099e5bec793ccf75c72a2d57f983a6eec17bc
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/visualKit.ts)" = fd2964fd757e77b2473f167a4df79a81a3540832
+          printf 'product=%s\nrunner=%s\n' "$PF_E01_PRODUCT_SHA" "$GITHUB_SHA" > artifacts/premerge/source.txt
+      - name: Actual combined E01 scope, six required discovered files and 44 passing cases
+        run: |
+          pnpm exec vitest run simulations/em-electrostatic-field --reporter=verbose --reporter=json --outputFile=artifacts/premerge/e01-combined-tests.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const names={'direct-manipulation.test.ts':5,'engine.test.ts':13,'live-equipotential.test.ts':5,'native-worksheet.test.ts':9,'oppositeDipolePresentation.test.ts':9,'potentialProfile.test.ts':3};
+          const j=JSON.parse(fs.readFileSync('artifacts/premerge/e01-combined-tests.json','utf8'));
+          assert.equal(j.testResults.length,Object.keys(names).length);
+          for(const [name,count] of Object.entries(names)){
+            const a=j.testResults.find(x=>x.name.endsWith('/em-electrostatic-field/'+name));
+            assert.ok(a&&a.status==='passed'&&a.assertionResults.length===count&&a.assertionResults.every(x=>x.status==='passed'),name);
+            console.log('E01_COMBINED_TEST '+name+' '+count+' passed');
+          }
+          assert.equal(j.numPassedTests,44);
+          assert.equal(j.numTotalTests,44);
+          console.log('E01_COMBINED_TOTAL 44');
+          JS
+      - name: Exact Web and exporter typechecks, build only the isolated served Web fixture
+        id: public-build
+        if: "!cancelled() && steps.pins.outcome == 'success'"
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - name: Exact product compact E01 Web smoke: real E ink, q/m open, Escape and reset
+        if: "!cancelled() && steps.public-build.outcome == 'success'"
+        run: |
+          timeout 100 node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {launchBrowser,startDistServer} from './scripts/visual-audit.mjs';
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          const preset='uniform-three-point-trisection',id='simulation-canvas',ownerId='direct-scalar-test-charge-ratio';
+          const report={source:process.env.PF_E01_PRODUCT_SHA,run:process.env.GITHUB_RUN_ID,preset,
+            viewport:{width:390,height:844},steps:[],errors:[],images:{}};
+          const out='artifacts/e01-exact-integration';fs.mkdirSync(out,{recursive:true});
+          const server=await startDistServer(),browser=await launchBrowser();
+          try{
+           const ctx=await browser.newContext({viewport:report.viewport,deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block'});
+           report.browser=browser.version();
+           await ctx.addInitScript(canvasId=>{
+             const p=CanvasRenderingContext2D.prototype,ft=p.fillText;
+             window.e01IntegrationPaint=null;
+             p.fillText=function(text,x,y,...args){
+               if(this.canvas.dataset.testid!==canvasId||!/^E = .* V\/m$/.test(text)||this.fillStyle!=='#38bdf8')return ft.call(this,text,x,y,...args);
+               const m=this.measureText(text),t=this.getTransform();
+               const a=t.transformPoint(new DOMPoint(x-m.actualBoundingBoxLeft,y-m.actualBoundingBoxAscent));
+               const b=t.transformPoint(new DOMPoint(x+m.actualBoundingBoxRight,y+m.actualBoundingBoxDescent));
+               const l=Math.max(0,Math.floor(a.x)-2),top=Math.max(0,Math.floor(a.y)-2),
+                 w=Math.min(this.canvas.width,Math.ceil(b.x)+2)-l,h=Math.min(this.canvas.height,Math.ceil(b.y)+2)-top;
+               if(w<=0||h<=0)return ft.call(this,text,x,y,...args);
+               const old=this.getImageData(l,top,w,h).data;
+               const result=ft.call(this,text,x,y,...args),after=this.getImageData(l,top,w,h).data,mask=[];
+               for(let i=0;i<after.length;i+=4){if(Math.max(...[0,1,2,3].map(k=>Math.abs(after[i+k]-old[i+k])))>=12)
+                 mask.push([l+(i/4)%w,top+Math.floor(i/4/w)]);}
+               window.e01IntegrationPaint={text,font:this.font,box:{left:a.x,top:a.y,right:b.x,bottom:b.y},mask};
+               return result;
+             };
+           },id);
+           const page=await ctx.newPage();page.setDefaultTimeout(12000);
+           page.on('pageerror',e=>report.errors.push(e.message));
+           page.on('request',req=>{if(/^https?:/.test(req.url())&&!req.url().startsWith(server.origin+'/'))report.errors.push('external: '+req.url());});
+           await page.goto(server.origin+'/PhysForge/?model=em-electrostatic-field&preset='+preset,{waitUntil:'domcontentloaded'});
+           assert.equal(new URL(page.url()).searchParams.get('preset'),preset);
+           await page.waitForFunction(id=>{
+             const c=document.querySelector('[data-testid="'+id+'"]');
+             const f=JSON.parse(c?.dataset.electroRendered??'null');
+             return f?.mode==='uniform-three-point'&&f?.t===0&&f?.vx===1&&f?.vy===0&&window.e01IntegrationPaint;
+           },id);
+           const close=page.getByTestId('btn-close-parameter-panel');if(await close.isVisible())await close.click();
+           const canvas=page.getByTestId(id),owner=page.getByTestId(ownerId),input=page.getByTestId('direct-scalar-value-testChargeRatio');
+           const capture=async phase=>{
+            await page.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+            await page.waitForTimeout(90);
+            const snap=await canvas.evaluate((c,ownerId)=>{
+              const state=JSON.parse(c.dataset.electroRendered), view=JSON.parse(c.dataset.electroView);
+              const cb=c.getBoundingClientRect(),p=window.e01IntegrationPaint;
+              const owner=document.querySelector('[data-testid="'+ownerId+'"]');
+              const editor=owner?.getAttribute('aria-expanded')==='true'?document.getElementById(owner.getAttribute('aria-controls')):null;
+              const blockers=[owner,editor,...document.querySelectorAll('[data-testid="right-control-panel"],[data-testid="floating-scope-dock"],[data-testid="topbar-transport"],[data-testid="stage-tool-dock"]')]
+                .filter(e=>e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden').map(e=>{const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};});
+              const sx=cb.width/c.width,sy=cb.height/c.height;
+              const box={left:cb.left+p.box.left*sx,right:cb.left+p.box.right*sx,top:cb.top+p.box.top*sy,bottom:cb.top+p.box.bottom*sy};
+              const inside=box.left>=Math.max(cb.left,0)&&box.right<=Math.min(cb.right,innerWidth)&&box.top>=Math.max(cb.top,0)&&box.bottom<=Math.min(cb.bottom,innerHeight);
+              const covers=(x,y,b)=>x>b.left&&x<b.right&&y>b.top&&y<b.bottom;
+              const overlap=blockers.some(b=>box.left<b.right&&box.right>b.left&&box.top<b.bottom&&box.bottom>b.top);
+              const covered=p.mask.filter(([x,y])=>blockers.some(b=>covers(cb.left+(x+.5)*sx,cb.top+(y+.5)*sy,b))).length;
+              return {state,view,label:{text:p.text,font:p.font,box,ink:p.mask.length,covered,overlap,inside},expanded:owner?.getAttribute('aria-expanded'),blockers};
+            },ownerId);
+            const file='e01-390x844-'+phase+'.png',bytes=await page.screenshot({path:out+'/'+file,animations:'disabled'});
+            assert.equal(bytes.readUInt32BE(16),390);assert.equal(bytes.readUInt32BE(20),844);
+            report.images[file]={sha256:sha(bytes),bytes:bytes.length};report.steps.push({phase,...snap,image:file});
+            assert.equal(snap.label.text,'E = '+snap.state.eMag.toFixed(2)+' V/m');
+            assert.equal(snap.state.t,0);
+            assert.ok(snap.label.inside&&!snap.label.overlap&&!snap.label.covered&&snap.label.ink>=40,'real blue E label occluded');
+            assert.equal(snap.label.font,'13px sans-serif');
+            return snap;
+           };
+           assert.equal(await owner.getAttribute('aria-expanded'),'false');
+           const closed=await capture('closed');
+           await owner.click();await input.waitFor({state:'visible'});
+           assert.equal(Number(await input.inputValue()),closed.state.testChargeRatio);
+           const open=await capture('open');assert.equal(open.expanded,'true');
+           await input.press('Escape');await input.waitFor({state:'detached'});
+           const escaped=await capture('escape');assert.equal(escaped.expanded,'false');
+           await page.getByTestId('btn-reset').click();
+           const reset=await capture('reset');assert.equal(reset.expanded,'false');
+           for(const s of [open,escaped,reset]){assert.deepEqual(s.state,closed.state);assert.deepEqual(s.view,closed.view);assert.deepEqual(s.label,closed.label);}
+           assert.deepEqual(report.errors,[]);
+           report.status='PASS';
+          }catch(e){report.status='HOLD';report.errors.push(String(e.stack??e));process.exitCode=1;}
+          finally{await browser.close();await new Promise(r=>server.server.close(r));}
+          const raw=JSON.stringify(report,null,2)+'\n';
+          fs.writeFileSync(out+'/report.json',raw);
+          console.log('E01_COMBINED_LAYOUT_REPORT_SHA256 '+sha(raw));
+          console.log('E01_COMBINED_LAYOUT_REPORT '+JSON.stringify(report));
+          if(report.images['e01-390x844-open.png']){
+           const b=fs.readFileSync(out+'/e01-390x844-open.png');
+           const parts=b.toString('base64').match(/.{1,3000}/g);
+           parts.forEach((x,i)=>console.log('E01_COMBINED_ORIGINAL '+i+' '+parts.length+' '+x));
+          }
+          JS
+      - name: Two exact authorized B4 output envelopes, byte counts only
+        if: "!cancelled() && steps.public-build.outcome == 'success'"
+        run: |
+          mkdir -p artifacts/b4-exact-size
+          for preset in elastic-equal-mass inelastic-collision; do
+            node apps/singlefile-exporter/export.mjs --model builder-mechanics-lab --preset "$preset" --out "artifacts/b4-exact-size/$preset.html"
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const dir='artifacts/b4-exact-size';
+          const presets=['elastic-equal-mass','inelastic-collision'];
+          const expected=presets.map(x=>x+'.html').sort();
+          assert.deepEqual(fs.readdirSync(dir).sort(),expected);
+          const results=presets.map(preset=>{
+            const b=fs.readFileSync(dir+'/'+preset+'.html');
+            return {preset,bytes:b.length,limit:2_500_000,sha256:createHash('sha256').update(b).digest('hex')};
+          });
+          const report={source:process.env.PF_E01_PRODUCT_SHA,run:process.env.GITHUB_RUN_ID,scope:'raw output only; no browser/model execution for B4',results};
+          const raw=JSON.stringify(report,null,2)+'\n';
+          fs.writeFileSync('artifacts/premerge/b4-exact-size.json',raw);
+          console.log('B4_EXACT_SIZE '+JSON.stringify(report));
+          console.log('B4_EXACT_REPORT_SHA256 '+createHash('sha256').update(raw).digest('hex'));
+          assert.ok(results.every(r=>r.bytes>0&&r.bytes<=r.limit),'standalone hard cap exceeded');
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          test ! -e simulations/stse-em-launch-regen-brake
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e01-exact-guard-${{ github.run_id }}
+          path: |
+            artifacts/premerge/
+            artifacts/e01-exact-integration/
+            artifacts/b4-exact-size/
+          if-no-files-found: error
+          retention-days: 14
