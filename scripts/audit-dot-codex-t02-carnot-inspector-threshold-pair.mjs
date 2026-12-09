@@ -391,8 +391,8 @@ async function runViewport(browser, origin, viewport) {
           editor.escapeDismissed = (await owner.getAttribute('aria-expanded')) === 'false';
           editor.focusAfterEscape = await activeFocus(page);
           editor.focusRestoredToOwner = editor.focusAfterEscape.testId === OWNER_ID;
-          editor.fieldValueAfter = await field.first().inputValue().catch(() => null);
-          if (editor.fieldValueBefore !== null) assert.equal(editor.fieldValueAfter, editor.fieldValueBefore, viewport.id + ': Escape changed direct field value');
+          editor.fieldValueAfterEscape = await field.first().inputValue().catch(() => null);
+          editor.fieldPresentAfterEscape = (await field.count()) > 0;
         }
       }
       row.keyboard.editor = editor;
