@@ -18,12 +18,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        phase: [before, after]
+        phase: [joint]
     env:
       VITE_BASE_PATH: /PhysForge/
       PF_GRID_PHASE: ${{ matrix.phase }}
       PF_BASELINE: 40d18b73004a9dbf4df0f4415bf51654ff9603bf
-      PF_JOINT: 78617c025a095867e43d5e3ec05f995f8f43015d
+      PF_JOINT: 2b4b4e84a3acd0f634a346044ad21d8d49c5c997
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,6 +42,8 @@ jobs:
           p=docs/final-parallel/final-astra-p02/native-gas-spring.mjs
           t=simulations/thermo-piston-gas-laws/native-length.test.ts
           t2=simulations/mech-spring-separation/native-return.test.ts
+          b=docs/final-parallel/final-astra-p02/static-bohr-matrix.mjs
+          cp "$b" "$RUNNER_TEMP/p02-bohr.mjs"
           cp "$p" "$RUNNER_TEMP/p02-probe.mjs"
           cp "$t" "$RUNNER_TEMP/p02-unit.ts"
           cp "$t2" "$RUNNER_TEMP/p02-unit2.ts"
@@ -53,7 +55,9 @@ jobs:
           esac
           mkdir -p "$(dirname "$p")"
           cp "$RUNNER_TEMP/p02-probe.mjs" "$p"
-          if [ "$PF_GRID_PHASE" = joint ]; then cp "$RUNNER_TEMP/p02-unit.ts" "$t"; cp "$RUNNER_TEMP/p02-unit2.ts" "$t2"; fi
+          cp "$RUNNER_TEMP/p02-bohr.mjs" "$b"
+          test "$(git hash-object "$b")" = "$(git rev-parse "$GITHUB_SHA:$b")"
+          test -f "$t" && test -f "$t2"
           test ! -e simulations/stse-em-launch-regen-brake
           test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
           echo "PF_PRODUCT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
@@ -130,27 +134,75 @@ jobs:
           pnpm --filter @physforge/web build
           pnpm --filter @physforge/singlefile-exporter run export --model=thermo-piston-gas-laws --preset=mercury-tube-inverted-spill --out "$GITHUB_WORKSPACE/artifacts/p02-gas-spring/gas.html"
           pnpm --filter @physforge/singlefile-exporter run export --model=mech-spring-separation --preset=spring-zero-tangent --out "$GITHUB_WORKSPACE/artifacts/p02-gas-spring/spring.html"
+          mkdir -p artifacts/p02-gas-spring/bohr
+          for stock in bohr-balmer-ensemble-vs-single bohr-photon-vs-electron-excitation; do
+            pnpm --filter @physforge/singlefile-exporter run export --model=modern-rutherford-bohr --preset="$stock" --out "$GITHUB_WORKSPACE/artifacts/p02-gas-spring/bohr/$stock.html"
+          done
           (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-gas-spring/dist.SHA256SUMS
       - name: Reproduce and repair the real native input and measured mechanical reversal
         run: |
           node --check docs/final-parallel/final-astra-p02/native-gas-spring.mjs
           node docs/final-parallel/final-astra-p02/native-gas-spring.mjs
-      - name: Make a public evidence-only visual contact sheet from original browser screenshots
+      - name: Independent static Bohr line counts, native population round trips, and energy check
+        if: success() || failure()
+        run: |
+          test -f artifacts/p02-gas-spring/bohr/bohr-balmer-ensemble-vs-single.html
+          node docs/final-parallel/final-astra-p02/static-bohr-matrix.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: p02-thermal-native-joint
+          repository: riyuewuxing/PhysForge
+          run-id: 48325393991
+          github-token: ${{ github.token }}
+          path: artifacts/p02-review-prior/thermal
+      - uses: actions/download-artifact@v4
+        with:
+          name: p02-gas-spring-after
+          repository: riyuewuxing/PhysForge
+          run-id: 48326506356
+          github-token: ${{ github.token }}
+          path: artifacts/p02-review-prior/after
+      - uses: actions/download-artifact@v4
+        with:
+          name: p02-gas-spring-before
+          repository: riyuewuxing/PhysForge
+          run-id: 48326506356
+          github-token: ${{ github.token }}
+          path: artifacts/p02-review-prior/before
+      - name: Check all PNGs against the browser reports, then read original-image contact views
         if: always()
         run: |
-          python3 - <<'PY'
-          from PIL import Image, ImageOps, ImageDraw
+          set -euo pipefail
+          if ! /usr/bin/python3 -c 'from PIL import Image,ImageDraw' 2>/dev/null; then sudo apt-get -q install -y python3-pil; fi
+          /usr/bin/python3 - <<'PY'
           from pathlib import Path
-          import base64
-          out=Path('artifacts/p02-gas-spring'); paths=sorted(out.glob('*.png'))
-          if paths:
-            sheet=Image.new('RGB',(704,216*((len(paths)+1)//2)),'white')
-            draw=ImageDraw.Draw(sheet)
-            for n,p in enumerate(paths):
-              im=Image.open(p).convert('RGB'); im.thumbnail((350,194)); x=n%2*352; y=n//2*216
-              sheet.paste(im,(x,y)); draw.text((x,y+194),p.stem,fill='black')
-            pp=out/'contact.jpg'; sheet.save(pp,quality=67)
-            print('P02_VISUAL_JPG '+base64.b64encode(pp.read_bytes()).decode())
+          from PIL import Image,ImageDraw
+          from hashlib import sha256
+          import base64, json
+          prior=Path('artifacts/p02-review-prior');cur=Path('artifacts/p02-gas-spring')
+          receipts={}
+          for label,folder in [('before',prior/'before'),('after',prior/'after'),('thermal',prior/'thermal'),('joint',cur),('bohr',cur/'bohr')]:
+            data=json.loads((folder/'report.json').read_text())
+            if label=='thermal': items=[im for row in data['hosts'].values() for im in row['images']]
+            elif label=='bohr': items=[im for row in data['rows'] for im in row['images']]
+            else: items=data['shots']
+            assert len(items)>0
+            verified=[]
+            for row in items:
+              jpg=folder/(row.get('file') or row['f'])
+              assert jpg.is_file() and sha256(jpg.read_bytes()).hexdigest()==row['sha256']
+              verified.append(jpg)
+            receipts[label]=[{'file':f.name,'sha256':sha256(f.read_bytes()).hexdigest()} for f in verified]
+            # Bound image width for review in chat; raw PNGs remain in original ZIPs.
+            for off in range(0,len(verified),4):
+              batch=verified[off:off+4];sheet=Image.new('RGB',(1152,384*((len(batch)+1)//2)), 'white');dr=ImageDraw.Draw(sheet)
+              for k,p in enumerate(batch):
+                im=Image.open(p).convert('RGB');im.thumbnail((572,357));x=(k%2)*576;y=(k//2)*384;sheet.paste(im,(x,y));dr.text((x+4,y+358),p.stem,fill='black')
+              name=label+'-'+str(off//4);pp=cur/('review-'+name+'.jpg');sheet.save(pp,quality=70)
+              s=base64.b64encode(pp.read_bytes()).decode('ascii')
+              for j in range(0,len(s),3600): print('P02_IMG '+name+' '+str(j)+' '+s[j:j+3600])
+          (cur/'verified-originals.json').write_text(json.dumps(receipts,indent=2))
+          print('P02_ORIGINALS '+json.dumps({k:len(v) for k,v in receipts.items()}))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
