@@ -1,0 +1,2486 @@
+{
+  "scope": "Fixed C, public model-level direct operation and physically meaningful classroom observations; not a formal V4, hardware or shared-UI acceptance",
+  "branch": "cloud/v4-direct-astra-final-c",
+  "baseline": "c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf",
+  "observedTarget": "b967c00748ff5d50ee9fe7f7327e4a253940eadf",
+  "observedABStage": "7533669f52f4d2811d2e2a620264ee0c50355d2f",
+  "cleanMeaning": "These SHAs select source blobs. Do not merge or cherry-pick the entire branch: it also intentionally contains isolated runner files, receipts and failed experiment history.",
+  "six": {
+    "sha": "7dcb44cdfb870c04350a7316e40aa1bcdb1ccdf3",
+    "allow": [
+      "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "simulations/exp-mechanics-error-lab/plugin.ts",
+      "simulations/mech-conical-turntable/plugin.ts",
+      "simulations/mech-constrained-velocity/plugin.ts",
+      "simulations/mech-kinematics-chase/plugin.ts",
+      "simulations/thermo-piston-gas-laws/plugin.ts"
+    ],
+    "excludeC01": true
+  },
+  "seven": {
+    "sha": "1ce8b9e3bdb6dfd8800d85d30afe34582ba196f2",
+    "allow": [
+      "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "simulations/comp-rigid-rolling-slip/plugin.ts",
+      "simulations/exp-mechanics-error-lab/plugin.ts",
+      "simulations/mech-conical-turntable/plugin.ts",
+      "simulations/mech-constrained-velocity/plugin.ts",
+      "simulations/mech-kinematics-chase/plugin.ts",
+      "simulations/thermo-piston-gas-laws/plugin.ts"
+    ],
+    "proofSameSevenAt": "b6871639b4309b72d5fc1227fca8715792aae7b2",
+    "testsSameSevenAt": "6248016ab58894f7265571306a190e00b40a25bc"
+  },
+  "tests": {
+    "sha": "6248016ab58894f7265571306a190e00b40a25bc",
+    "allow": [
+      "simulations/comp-chaos-normal-coriolis/normalModesClassroomShelf.test.ts",
+      "simulations/comp-rigid-rolling-slip/engine.test.ts",
+      "simulations/exp-mechanics-error-lab/tinyTapeHandle.test.ts"
+    ],
+    "sourceIsNotTheSharedUI": true
+  },
+  "whitelist": [
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/normalModesClassroomShelf.test.ts",
+      "blob": "5052a9b0b370fc7de30496759634bdbcddda72b6",
+      "baseBlob": null,
+      "observedTargetBlob": null,
+      "observedABStageBlob": null,
+      "kind": "test"
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "blob": "8e1ba4fb48601bdfe3211f6daff86a584236672d",
+      "baseBlob": "ffc36e727c655f017c916d3821cecc8e6923ca29",
+      "observedTargetBlob": "ffc36e727c655f017c916d3821cecc8e6923ca29",
+      "observedABStageBlob": "ffc36e727c655f017c916d3821cecc8e6923ca29",
+      "kind": "runtime"
+    },
+    {
+      "path": "simulations/comp-rigid-rolling-slip/engine.test.ts",
+      "blob": "f45ec69be77110832e4d288a8ef55aa50a0d25f2",
+      "baseBlob": "cdc98220ed32edf5dcc423b09d9b467cf4150d56",
+      "observedTargetBlob": "cdc98220ed32edf5dcc423b09d9b467cf4150d56",
+      "observedABStageBlob": "cdc98220ed32edf5dcc423b09d9b467cf4150d56",
+      "kind": "test"
+    },
+    {
+      "path": "simulations/comp-rigid-rolling-slip/plugin.ts",
+      "blob": "92abdd99e7c8c62eb538d04d302d1b489350f490",
+      "baseBlob": "958400d17e4c065f0ccd88bcf3f29930edff94a7",
+      "observedTargetBlob": "958400d17e4c065f0ccd88bcf3f29930edff94a7",
+      "observedABStageBlob": "958400d17e4c065f0ccd88bcf3f29930edff94a7",
+      "kind": "runtime"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "blob": "7f9c46bf7454e8403c6308d12c74efb912e4ad62",
+      "baseBlob": "7e58c4f1187c0cad5e28ac2cf57f5b99da37393e",
+      "observedTargetBlob": "7e58c4f1187c0cad5e28ac2cf57f5b99da37393e",
+      "observedABStageBlob": "7e58c4f1187c0cad5e28ac2cf57f5b99da37393e",
+      "kind": "runtime"
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/tinyTapeHandle.test.ts",
+      "blob": "1f4f7066d79c0f234155112b4054045e40042e7a",
+      "baseBlob": null,
+      "observedTargetBlob": null,
+      "observedABStageBlob": null,
+      "kind": "test"
+    },
+    {
+      "path": "simulations/mech-conical-turntable/plugin.ts",
+      "blob": "8c7eebec4f109470b0977f050831f1657a9ed6e0",
+      "baseBlob": "d7fcabfc4be4132660e06b0ee970d175da068ea2",
+      "observedTargetBlob": "d7fcabfc4be4132660e06b0ee970d175da068ea2",
+      "observedABStageBlob": "d7fcabfc4be4132660e06b0ee970d175da068ea2",
+      "kind": "runtime"
+    },
+    {
+      "path": "simulations/mech-constrained-velocity/plugin.ts",
+      "blob": "4ab9ab43442be81e56abbcad7517db7e61565283",
+      "baseBlob": "24046cd4a440567f90801c75bb900408eace0688",
+      "observedTargetBlob": "24046cd4a440567f90801c75bb900408eace0688",
+      "observedABStageBlob": "24046cd4a440567f90801c75bb900408eace0688",
+      "kind": "runtime"
+    },
+    {
+      "path": "simulations/mech-kinematics-chase/plugin.ts",
+      "blob": "5bb20820e900b386bd106073c977c98573de5b20",
+      "baseBlob": "6215bf47ccb1d6d208c722374bca1a6fa605af5e",
+      "observedTargetBlob": "6215bf47ccb1d6d208c722374bca1a6fa605af5e",
+      "observedABStageBlob": "6215bf47ccb1d6d208c722374bca1a6fa605af5e",
+      "kind": "runtime"
+    },
+    {
+      "path": "simulations/thermo-piston-gas-laws/plugin.ts",
+      "blob": "e7ed46c667375f96ccb06f213eea6e8622d52697",
+      "baseBlob": "8b75a31dd24879522246d2e242daeac6f31da7f5",
+      "observedTargetBlob": "8b75a31dd24879522246d2e242daeac6f31da7f5",
+      "observedABStageBlob": "8b75a31dd24879522246d2e242daeac6f31da7f5",
+      "kind": "runtime"
+    }
+  ],
+  "parentReuseCheck": {
+    "identicalCommonSurface": [
+      {
+        "path": "apps/singlefile-exporter/src/SingleFileApp.tsx",
+        "base": "3aad5d21327169aa22163fa3553b8f52c4a504d3",
+        "C": "3aad5d21327169aa22163fa3553b8f52c4a504d3",
+        "target": "3aad5d21327169aa22163fa3553b8f52c4a504d3",
+        "ABStage": "3aad5d21327169aa22163fa3553b8f52c4a504d3"
+      },
+      {
+        "path": "apps/web/src/components/DirectScalarControls.tsx",
+        "base": "d945bda06657007561fe8df7c890d5403dbf86a3",
+        "C": "d945bda06657007561fe8df7c890d5403dbf86a3",
+        "target": "d945bda06657007561fe8df7c890d5403dbf86a3",
+        "ABStage": "d945bda06657007561fe8df7c890d5403dbf86a3"
+      },
+      {
+        "path": "apps/web/src/components/SimulationStage.tsx",
+        "base": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+        "C": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+        "target": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+        "ABStage": "93f8643189ac67289b023a465b6768d25eb6dd9b"
+      },
+      {
+        "path": "apps/web/src/index.css",
+        "base": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+        "C": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+        "target": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+        "ABStage": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1"
+      },
+      {
+        "path": "packages/sim-sdk/src/controlHandles.ts",
+        "base": "27fb029fe8df212b028ec4f9c239353bfa63d46b",
+        "C": "27fb029fe8df212b028ec4f9c239353bfa63d46b",
+        "target": "27fb029fe8df212b028ec4f9c239353bfa63d46b",
+        "ABStage": "27fb029fe8df212b028ec4f9c239353bfa63d46b"
+      }
+    ],
+    "noExistingCPathChangedOnABvsCBase": true,
+    "notACombinedRun": true
+  },
+  "counts": {
+    "historicalModelCount": [
+      31,
+      42
+    ],
+    "historicalPaired": [
+      225,
+      256
+    ],
+    "Crows": [
+      61,
+      66
+    ],
+    "historicalCModels": 13,
+    "newModels": 0,
+    "newPaired": 0,
+    "affectedRuntimeModels": 7,
+    "unmodifiedModels": 6,
+    "modelTestsIncluded": 3
+  },
+  "models": [
+    {
+      "id": "M05",
+      "model": "mech-block-conveyor",
+      "stocks": 4,
+      "frozenPairs": 4,
+      "baseReceipt": "../M05_COMPLETE_DIRECT_SPECIALTY_R473.md",
+      "productChanged": false,
+      "description": "Unmodified classroom conveyor/plank. Four retained pairs; no new stock or this-run visual requalification.",
+      "currentRuns": []
+    },
+    {
+      "id": "B4",
+      "model": "builder-mechanics-lab",
+      "stocks": 6,
+      "frozenPairs": 6,
+      "baseReceipt": "../B4_COMPLETE_DIRECT_SPECIALTY_R494.md",
+      "productChanged": false,
+      "description": "Unchanged six paired classroom stocks. Two independently rebuilt maximum-tail HTMLs at exact C QA source. Physics signoffs remain historical.",
+      "currentRuns": [
+        48312842172
+      ]
+    },
+    {
+      "id": "M01",
+      "model": "mech-kinematics-chase",
+      "stocks": 3,
+      "frozenPairs": 3,
+      "baseReceipt": "../R454_CAPTURE_OWNERSHIP_AND_M01_FORMULA.md",
+      "productChanged": true,
+      "description": "Native initial owners, real final numeric tick and unit, independent physical encounter; 390/1280 both genuine origins. No universal fit claim.",
+      "currentRuns": [
+        48309776074
+      ]
+    },
+    {
+      "id": "M02",
+      "model": "mech-dynamic-equilibrium",
+      "stocks": 6,
+      "frozenPairs": 6,
+      "baseReceipt": "../M02_COMPLETE_DIRECT_SPECIALTY_R514.md",
+      "productChanged": false,
+      "description": "Unchanged classroom statics; six retained pairs. Independent sphere/rod/incline position and force closure remain at cited sources.",
+      "currentRuns": []
+    },
+    {
+      "id": "M03",
+      "model": "mech-constrained-velocity",
+      "stocks": 4,
+      "frozenPairs": 4,
+      "baseReceipt": "../M03_COMPLETE_DIRECT_SPECIALTY_R508.md",
+      "productChanged": true,
+      "description": "Web 390x640/844 and 1024x768 Web/file local dual-rope form clear. 390 short/tall file and fully expanded right drawer separate.",
+      "currentRuns": [
+        48307852544,
+        48310291726
+      ]
+    },
+    {
+      "id": "M04",
+      "model": "mech-projectile-coupling",
+      "stocks": 4,
+      "frozenPairs": 2,
+      "baseReceipt": "../R603_M04_WHOLE_ALLOWED_SCOPE_AND_S02_PROOF.md",
+      "productChanged": false,
+      "description": "Only two earlier classroom bench/horizontal entries retained. No source edits or motion tests. Two excluded rows remain HOLD; no extension to other modes.",
+      "currentRuns": []
+    },
+    {
+      "id": "M07",
+      "model": "mech-conical-turntable",
+      "stocks": 6,
+      "frozenPairs": 6,
+      "baseReceipt": "../R537_M07_COMPLETE_E03_SCOPE_E06_ALL_ROWS.md",
+      "productChanged": true,
+      "description": "390x640/844 Web and 390x844 file; 1024x768 Web/file. Short 390x640 file remains HOLD.",
+      "currentRuns": [
+        48307852544,
+        48311131484,
+        48311620186
+      ]
+    },
+    {
+      "id": "M09",
+      "model": "mech-spring-separation",
+      "stocks": 6,
+      "frozenPairs": 6,
+      "baseReceipt": "../R536_M09_COMPLETE_DIRECT_SPECIALTY.md",
+      "productChanged": false,
+      "description": "Unmodified elementary spring mechanics. Six historical stock pairs retained. No new spring setup, driving or hardware claim.",
+      "currentRuns": []
+    },
+    {
+      "id": "M08",
+      "model": "mech-collision-recoil",
+      "stocks": 9,
+      "frozenPairs": 6,
+      "baseReceipt": "../R566_M08_APPLICABLE_DIRECT_SPECIALTY_COMPLETE.md",
+      "productChanged": false,
+      "description": "Unmodified. Six historical scoped classroom rows retained; no new dynamics or expanded authorization. Three original out-of-scope HOLD remain untouched.",
+      "currentRuns": []
+    },
+    {
+      "id": "T01",
+      "model": "thermo-piston-gas-laws",
+      "stocks": 8,
+      "frozenPairs": 8,
+      "baseReceipt": "../T01_COMPLETE_DIRECT_SPECIALTY_R468.md",
+      "productChanged": true,
+      "description": "390x640/844 Web, 1440x900 both origins; original P–V axes preserved. 390 file and compact plot presentation remain separate HOLD.",
+      "currentRuns": [
+        48307852544,
+        48310291726
+      ]
+    },
+    {
+      "id": "C01",
+      "model": "comp-rigid-rolling-slip",
+      "stocks": 3,
+      "frozenPairs": 3,
+      "baseReceipt": "../RECEIPT_R87_C01_DIRECT_CANDIDATE.md",
+      "productChanged": true,
+      "description": "Closed flat trigger and seven short-file numeric readouts; genuinely usable clear form on tall 390x844 Web and 1024x768 Web/file. Short file wheel diameter still 10.9944 CSS px.",
+      "currentRuns": [
+        48307852544,
+        48311499244,
+        48312842172
+      ]
+    },
+    {
+      "id": "C02",
+      "model": "comp-chaos-normal-coriolis",
+      "stocks": 3,
+      "frozenPairs": 3,
+      "baseReceipt": "../R506_E10_LOOP_PAIRED_AND_C02_CAMERA.md",
+      "productChanged": true,
+      "description": "Only the named ideal two-coupled-oscillator stock was exercised: 390x844 Web, 1024/1280 on both origins. Other modes NOT_RUN by C notwithstanding historic count.",
+      "currentRuns": [
+        48310291726,
+        48308335057,
+        48305067639
+      ]
+    },
+    {
+      "id": "X01",
+      "model": "exp-mechanics-error-lab",
+      "stocks": 4,
+      "frozenPairs": 4,
+      "baseReceipt": "../X01_WHOLE_MODEL_DIRECT_EVIDENCE_MATRIX.md",
+      "productChanged": true,
+      "description": "Native tiny tape ruler no longer overwrites x0 before drag, zero-shift and physical tape are distinct. Default short ordinary Web dock still covers 11 text boxes; actual native collapse removes that overlap. Not default host acceptance.",
+      "currentRuns": [
+        48305940250,
+        48312408866
+      ]
+    }
+  ],
+  "selectedNativeEvidence": [
+    {
+      "model": "M07",
+      "host": "web",
+      "viewport": [
+        390,
+        640
+      ],
+      "run": 48307852544,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903,
+        "T": 19.44
+      },
+      "nativeInput": null,
+      "fields": [
+        {
+          "name": "direct-scalar-value-omega",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massA",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 50
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x640-closed.png",
+          "83d51db4e41a6e92fd2d125896cdaa0ca35e1b8f2466add90f1ff2755d9bb48d"
+        ],
+        [
+          "web-390x640-open.png",
+          "a97baae8119d69c0e5beb465477979924b6bcf5b8802637ec1fa29ddaecfe593"
+        ]
+      ]
+    },
+    {
+      "model": "M07",
+      "host": "web",
+      "viewport": [
+        390,
+        844
+      ],
+      "run": 48307852544,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903,
+        "T": 19.44
+      },
+      "nativeInput": null,
+      "fields": [
+        {
+          "name": "direct-scalar-value-omega",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massA",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 50
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x844-closed.png",
+          "0b4d8eb7aefa73f55b4215b9040a3a2a4c5efae97ff3285026b5a7aaea009562"
+        ],
+        [
+          "web-390x844-open.png",
+          "aa8f97e4548fd9503ffeffaa9cd422e47c53b07e152ddf78c6502a6ee962d4d6"
+        ]
+      ]
+    },
+    {
+      "model": "M03",
+      "host": "web",
+      "viewport": [
+        390,
+        640
+      ],
+      "run": 48307852544,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "left": 1.5,
+        "right": 0.8999999999999999
+      },
+      "nativeInput": null,
+      "fields": [
+        {
+          "name": "direct-scalar-value-secondarySpeedRatio",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x640-panel-open.png",
+          "2e667f2f57847d8e4c4921eb167f0b4e325381b5f8c8e794ba103e79457c24c7"
+        ],
+        [
+          "web-390x640-closed.png",
+          "4b15ee28f3cedbfd3099111fe5e04463c1bfd214fccb63f2fdf6f8ddb86e255b"
+        ],
+        [
+          "web-390x640-open.png",
+          "9d3956e4cee189731cbbfe9122f21d084b25d93ce906e782ee86e4dae004328f"
+        ]
+      ]
+    },
+    {
+      "model": "M03",
+      "host": "web",
+      "viewport": [
+        390,
+        844
+      ],
+      "run": 48307852544,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "left": 1.5,
+        "right": 0.8999999999999999
+      },
+      "nativeInput": null,
+      "fields": [
+        {
+          "name": "direct-scalar-value-secondarySpeedRatio",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x844-panel-open.png",
+          "7de6d0a0a0eb2f8041e1656cd0fcbfe6dd17fbbbdee8b62130cde7bcabb89954"
+        ],
+        [
+          "web-390x844-closed.png",
+          "ea658aa27163b15395f878d1f484ab022fe0734648b5deadc184e9572a07f869"
+        ],
+        [
+          "web-390x844-open.png",
+          "89bdc3b79750c450df4ac21456067f9339746f1daad86331e98cd77ac17f9f2d"
+        ]
+      ]
+    },
+    {
+      "model": "T01",
+      "host": "web",
+      "viewport": [
+        390,
+        640
+      ],
+      "run": 48307852544,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "T": 260,
+        "V": 5,
+        "P": 108.0880140359921
+      },
+      "nativeInput": null,
+      "fields": [
+        {
+          "name": "direct-scalar-value-initialTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-targetTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 54
+        },
+        {
+          "name": "direct-scalar-value-heatingRateKPerS",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 77
+        },
+        {
+          "name": "direct-scalar-value-molesN",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 154
+        },
+        {
+          "name": "direct-scalar-value-pistonAreaCm2",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 177
+        },
+        {
+          "name": "direct-scalar-value-pistonMassKg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 239
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x640-closed.png",
+          "2aa5cbac1ed572532f119863e15a1198e56874dd0453bbd8ee7e61033275fff6"
+        ],
+        [
+          "web-390x640-open.png",
+          "f434b580a7964332fb7047b435b52584f813e928a4031d37addc0c46455488fb"
+        ]
+      ]
+    },
+    {
+      "model": "T01",
+      "host": "web",
+      "viewport": [
+        390,
+        844
+      ],
+      "run": 48307852544,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "T": 260,
+        "V": 5,
+        "P": 108.0880140359921
+      },
+      "nativeInput": null,
+      "fields": [
+        {
+          "name": "direct-scalar-value-initialTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-targetTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 54
+        },
+        {
+          "name": "direct-scalar-value-heatingRateKPerS",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 77
+        },
+        {
+          "name": "direct-scalar-value-molesN",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 154
+        },
+        {
+          "name": "direct-scalar-value-pistonAreaCm2",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 177
+        },
+        {
+          "name": "direct-scalar-value-pistonMassKg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 239
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x844-closed.png",
+          "dcabda36c7ef2ede4bc1ee3654178cb7ffd59b825905f65282b8d3384064870f"
+        ],
+        [
+          "web-390x844-open.png",
+          "fd6d5a67ed390f4a40a398621b4547148b0990abf80644f36dfb1d407a7b6f8d"
+        ]
+      ]
+    },
+    {
+      "model": "M03",
+      "host": "web",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "left": 1.5,
+        "right": 0.8999999999999999
+      },
+      "nativeInput": {
+        "key": "secondarySpeedRatio",
+        "value": ".8",
+        "left": 1.5,
+        "right": 1.2000000000000002
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-secondarySpeedRatio",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-1024x768-panel-open.png",
+          "137d244b12c9f193c0b24e49411fb1e48e8a7e136bede1869c5920b47d56abd4"
+        ],
+        [
+          "web-1024x768-closed.png",
+          "605987bd8e1b13b71d5a2f9da2fd1d888e64bcab54feb8683bdb50e43e88171c"
+        ],
+        [
+          "web-1024x768-open.png",
+          "df8f27c4ab2f5bd9c5a14055730f47a1bf489615fb5cbabd156d9e297d8ab0de"
+        ],
+        [
+          "web-1024x768-native-edit.png",
+          "4ee99be8a481c80689dc09cd53a77cd14474fa2172e1c25150a02b1be3ca33d1"
+        ]
+      ]
+    },
+    {
+      "model": "M03",
+      "host": "file",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "left": 1.5,
+        "right": 0.8999999999999999
+      },
+      "nativeInput": {
+        "key": "secondarySpeedRatio",
+        "value": ".8",
+        "left": 1.5,
+        "right": 1.2000000000000002
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-secondarySpeedRatio",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        }
+      ],
+      "originalPNGs": [
+        [
+          "file-1024x768-panel-open.png",
+          "4299caeed9f92d69e90efd8382be85e7888245d1d8d3f8752ce12a197a8425f5"
+        ],
+        [
+          "file-1024x768-closed.png",
+          "74986045483a398af40c933bce339c03a12a8e5dfd5898749f25fed2e28b5b70"
+        ],
+        [
+          "file-1024x768-open.png",
+          "d4d6522ad8009829199bdc04c2bb762791bd67bdbbf8db25cfe1033ef6d50c79"
+        ],
+        [
+          "file-1024x768-native-edit.png",
+          "aa3d79a68eb5f9af16267df9166eef178fc00a4a3b4781ea78a09459256babf8"
+        ]
+      ]
+    },
+    {
+      "model": "T01",
+      "host": "web",
+      "viewport": [
+        1440,
+        900
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "T": 260,
+        "V": 5,
+        "P": 108.0880140359921
+      },
+      "nativeInput": {
+        "key": "initialTempK",
+        "value": "280",
+        "P": 116.40247665414536,
+        "V": 5,
+        "T": 280
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-initialTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-targetTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 55
+        },
+        {
+          "name": "direct-scalar-value-heatingRateKPerS",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 105
+        },
+        {
+          "name": "direct-scalar-value-molesN",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 155
+        },
+        {
+          "name": "direct-scalar-value-pistonAreaCm2",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 205
+        },
+        {
+          "name": "direct-scalar-value-pistonMassKg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 242
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-1440x900-closed.png",
+          "75e073d8ab2ccf40fb807e9160d4520d64b298eaf16d8960a074551cefcfa9fd"
+        ],
+        [
+          "web-1440x900-open.png",
+          "4f5a472be4c0ebfeae4c22e128fe8bf85c43974a144288c3c977d53b221dbb75"
+        ],
+        [
+          "web-1440x900-native-edit.png",
+          "ff4afd42ef7dea3e00aff1eb266a4d7aceadbce8707c9c0e6159aa455830907b"
+        ]
+      ]
+    },
+    {
+      "model": "T01",
+      "host": "file",
+      "viewport": [
+        1440,
+        900
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "T": 260,
+        "V": 5,
+        "P": 108.0880140359921
+      },
+      "nativeInput": {
+        "key": "initialTempK",
+        "value": "280",
+        "P": 116.40247665414536,
+        "V": 5,
+        "T": 280
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-initialTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-targetTempK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 55
+        },
+        {
+          "name": "direct-scalar-value-heatingRateKPerS",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 105
+        },
+        {
+          "name": "direct-scalar-value-molesN",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 155
+        },
+        {
+          "name": "direct-scalar-value-pistonAreaCm2",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 205
+        },
+        {
+          "name": "direct-scalar-value-pistonMassKg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 242
+        }
+      ],
+      "originalPNGs": [
+        [
+          "file-1440x900-closed.png",
+          "6b210476c02bd56f9aaf47aaad966b9fdbf18f93fec5b1da8189b37732413788"
+        ],
+        [
+          "file-1440x900-open.png",
+          "3ac9b2101a80d3919fe6e48411f5c0074765d049fd750454e8a02fa70d33f353"
+        ],
+        [
+          "file-1440x900-native-edit.png",
+          "d92feb061a305bc8b8116e3ccc9cb7a6a58811dadce91f7bf2c25a9b445367f8"
+        ]
+      ]
+    },
+    {
+      "model": "C02",
+      "host": "web",
+      "viewport": [
+        390,
+        844
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "w1": 5,
+        "w2": 6.708203932499369,
+        "E": 11.200000000000003
+      },
+      "nativeInput": [
+        {
+          "mode": "symmetric",
+          "x1": 0.6,
+          "x2": 0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 9,
+          "Ea": 0
+        },
+        {
+          "mode": "antisymmetric",
+          "x1": 0.6,
+          "x2": -0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 0,
+          "Ea": 16.2
+        }
+      ],
+      "fields": [
+        {
+          "name": "direct-scalar-value-m1Kg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-springKw",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 55
+        },
+        {
+          "name": "direct-scalar-value-springKc",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 105
+        },
+        {
+          "name": "direct-scalar-value-normalExcite",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 140
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x844-closed.png",
+          "82d9b92e9c451926b0c0ad9b899e5589dc3d471e5ae75b4e2196eb0fb86315a3"
+        ],
+        [
+          "web-390x844-open.png",
+          "48567f11804f1c627645184d1ec7d417690b32784ec9a6ac78798e043ff9609a"
+        ],
+        [
+          "web-390x844-symmetric.png",
+          "440c367c5183a1584687cff2980e52efe6c414b1cc16d176277a9de50d82041c"
+        ],
+        [
+          "web-390x844-antisymmetric.png",
+          "77ade4c2c753e2b513480d532e36b1af2b60ffc35eef666c0e9f143ee28de44a"
+        ]
+      ]
+    },
+    {
+      "model": "C02",
+      "host": "web",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "w1": 5,
+        "w2": 6.708203932499369,
+        "E": 11.200000000000003
+      },
+      "nativeInput": [
+        {
+          "mode": "symmetric",
+          "x1": 0.6,
+          "x2": 0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 9,
+          "Ea": 0
+        },
+        {
+          "mode": "antisymmetric",
+          "x1": 0.6,
+          "x2": -0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 0,
+          "Ea": 16.2
+        }
+      ],
+      "fields": [
+        {
+          "name": "direct-scalar-value-m1Kg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-springKw",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 59
+        },
+        {
+          "name": "direct-scalar-value-springKc",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 109
+        },
+        {
+          "name": "direct-scalar-value-normalExcite",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 148
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-1024x768-closed.png",
+          "a5a8b6979e4a681fc5734b53e120f3c38881b0667d7936c9e8663d7d452fa59d"
+        ],
+        [
+          "web-1024x768-open.png",
+          "d70cb94e3cdfbe7fd9f5c88ab13fc810d38a302ef1fc098748bf40c0b521acf4"
+        ],
+        [
+          "web-1024x768-symmetric.png",
+          "ab238651f18a966f57cc608fc98787d83f112da6bffbbf1f4ddb320967558723"
+        ],
+        [
+          "web-1024x768-antisymmetric.png",
+          "e4f5d3049bfffa2367fa51ff0cda706ec8dde01787e91b028cab60cdcacfb97b"
+        ]
+      ]
+    },
+    {
+      "model": "C02",
+      "host": "file",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "w1": 5,
+        "w2": 6.708203932499369,
+        "E": 11.200000000000003
+      },
+      "nativeInput": [
+        {
+          "mode": "symmetric",
+          "x1": 0.6,
+          "x2": 0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 9,
+          "Ea": 0
+        },
+        {
+          "mode": "antisymmetric",
+          "x1": 0.6,
+          "x2": -0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 0,
+          "Ea": 16.2
+        }
+      ],
+      "fields": [
+        {
+          "name": "direct-scalar-value-m1Kg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-springKw",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 59
+        },
+        {
+          "name": "direct-scalar-value-springKc",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 109
+        },
+        {
+          "name": "direct-scalar-value-normalExcite",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 148
+        }
+      ],
+      "originalPNGs": [
+        [
+          "file-1024x768-closed.png",
+          "16cf8d5d301d28bb85b716746cb54b8134f85974fc7e2655bc85c39d9494ef39"
+        ],
+        [
+          "file-1024x768-open.png",
+          "a2adb431ac660c8062a41938b7523a41ee91df52887b03c550281562a09570d9"
+        ],
+        [
+          "file-1024x768-symmetric.png",
+          "79c329491488dc99db7d2bad39738c79e0aec3f692dee99fa62df36bff393839"
+        ],
+        [
+          "file-1024x768-antisymmetric.png",
+          "9e523e149b6d0188c107267a6c171fcf5161f11955832bc26252ca77037c4020"
+        ]
+      ]
+    },
+    {
+      "model": "C02",
+      "host": "web",
+      "viewport": [
+        1280,
+        720
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "w1": 5,
+        "w2": 6.708203932499369,
+        "E": 11.200000000000003
+      },
+      "nativeInput": [
+        {
+          "mode": "symmetric",
+          "x1": 0.6,
+          "x2": 0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 9,
+          "Ea": 0
+        },
+        {
+          "mode": "antisymmetric",
+          "x1": 0.6,
+          "x2": -0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 0,
+          "Ea": 16.2
+        }
+      ],
+      "fields": [
+        {
+          "name": "direct-scalar-value-m1Kg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-springKw",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 59
+        },
+        {
+          "name": "direct-scalar-value-springKc",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 109
+        },
+        {
+          "name": "direct-scalar-value-normalExcite",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 148
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-1280x720-closed.png",
+          "7f298731018ca18b50897370b95c15a10a1a230e4c3dc43778fee20fd8d80f88"
+        ],
+        [
+          "web-1280x720-open.png",
+          "b1748c1b5d551020981dff83880d30452416b9f4cb8ea28dbb698b021bdfbb2c"
+        ],
+        [
+          "web-1280x720-symmetric.png",
+          "30f42898a005235c2b8e63f9106d871b6955e2b74dade818047ab81247da1a06"
+        ],
+        [
+          "web-1280x720-antisymmetric.png",
+          "2e0eec39b3bd788321400ec44006b7c968f445e6368ceebb7ff9f5698f34f63f"
+        ]
+      ]
+    },
+    {
+      "model": "C02",
+      "host": "file",
+      "viewport": [
+        1280,
+        720
+      ],
+      "run": 48310291726,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "w1": 5,
+        "w2": 6.708203932499369,
+        "E": 11.200000000000003
+      },
+      "nativeInput": [
+        {
+          "mode": "symmetric",
+          "x1": 0.6,
+          "x2": 0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 9,
+          "Ea": 0
+        },
+        {
+          "mode": "antisymmetric",
+          "x1": 0.6,
+          "x2": -0.6,
+          "w1": 5,
+          "w2": 6.708203932499369,
+          "Es": 0,
+          "Ea": 16.2
+        }
+      ],
+      "fields": [
+        {
+          "name": "direct-scalar-value-m1Kg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-springKw",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 59
+        },
+        {
+          "name": "direct-scalar-value-springKc",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 109
+        },
+        {
+          "name": "direct-scalar-value-normalExcite",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 148
+        }
+      ],
+      "originalPNGs": [
+        [
+          "file-1280x720-closed.png",
+          "35460342a8fc521527019bd6ada8f278931ca4176c43644c4a6fd4fcfca3c0ea"
+        ],
+        [
+          "file-1280x720-open.png",
+          "a204c3bae40f20e21f17cc06fa244486c9c7a8d764605caa97131ee6d9778cb1"
+        ],
+        [
+          "file-1280x720-symmetric.png",
+          "a89a49f54b6bb9d66ba2b3cdbb46f04c552071a38facf5638d9a3d38e69e3453"
+        ],
+        [
+          "file-1280x720-antisymmetric.png",
+          "f41e237e2aef5b2d2516e5683e25f2f80b5eb90f5ac72703d6607ae03e49783a"
+        ]
+      ]
+    },
+    {
+      "model": "M07",
+      "host": "web",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48311131484,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903,
+        "T": 19.44
+      },
+      "nativeInput": {
+        "key": "massA",
+        "value": "1.5",
+        "T": 29.160000000000004,
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-omega",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massA",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-1024x768-closed.png",
+          "e7007d784c047701c611a6601a2c391a2c5e1763476950fe61526cfd11357866"
+        ],
+        [
+          "web-1024x768-open.png",
+          "acf9af213e267493a89f0e62fbb684429d2d303a40b29ce350b3a3fe3c6e45b1"
+        ],
+        [
+          "web-1024x768-native-edit.png",
+          "fea2f2533c1d19aecdea15a1eea8acc0b66ebe18ab4709cf5f50974bebefc4a6"
+        ]
+      ]
+    },
+    {
+      "model": "M07",
+      "host": "file",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48311131484,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903,
+        "T": 19.44
+      },
+      "nativeInput": {
+        "key": "massA",
+        "value": "1.5",
+        "T": 29.160000000000004,
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-omega",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massA",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 42
+        }
+      ],
+      "originalPNGs": [
+        [
+          "file-1024x768-closed.png",
+          "852dda9b748134d950ed28ff3c617f305865f6fb1fa479cc932f32559293f393"
+        ],
+        [
+          "file-1024x768-open.png",
+          "ebc82f08f3a615a1500f793d675c1bacc099d2ae94d719dc6d6aa4df4b317398"
+        ],
+        [
+          "file-1024x768-native-edit.png",
+          "fb42324720c9826ea39e9af8250c375b525e3bfb4bbca78a5a40a6cb28f05594"
+        ]
+      ]
+    },
+    {
+      "model": "M07",
+      "host": "web",
+      "viewport": [
+        390,
+        640
+      ],
+      "run": 48311131484,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903,
+        "T": 19.44
+      },
+      "nativeInput": {
+        "key": "massA",
+        "value": "1.5",
+        "T": 29.160000000000004,
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-omega",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massA",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 50
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x640-closed.png",
+          "83d51db4e41a6e92fd2d125896cdaa0ca35e1b8f2466add90f1ff2755d9bb48d"
+        ],
+        [
+          "web-390x640-open.png",
+          "a97baae8119d69c0e5beb465477979924b6bcf5b8802637ec1fa29ddaecfe593"
+        ],
+        [
+          "web-390x640-native-edit.png",
+          "7eb3c928146dd5e75fe4a0e0643ccbf9b0f82a5e209c80c6d06e09138155c3c9"
+        ]
+      ]
+    },
+    {
+      "model": "M07",
+      "host": "file",
+      "viewport": [
+        390,
+        844
+      ],
+      "run": 48311620186,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903,
+        "T": 19.44
+      },
+      "nativeInput": {
+        "key": "massA",
+        "value": "1.5",
+        "T": 29.160000000000004,
+        "angle": 59.72736328581813,
+        "R": 1.2954546062263903
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-omega",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massA",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 52
+        }
+      ],
+      "originalPNGs": [
+        [
+          "file-390x844-closed.png",
+          "ecc33818862af2f9ce082bdbb510fe02cc753c3411b73f6b5cb63d36d9acb82a"
+        ],
+        [
+          "file-390x844-open.png",
+          "d522c0a9c080953d5a5000edda06c7076e4140998c3e0d5c353f87607b17b2d3"
+        ],
+        [
+          "file-390x844-native-edit.png",
+          "ecc33818862af2f9ce082bdbb510fe02cc753c3411b73f6b5cb63d36d9acb82a"
+        ]
+      ]
+    },
+    {
+      "model": "C01",
+      "host": "web",
+      "viewport": [
+        390,
+        844
+      ],
+      "run": 48311499244,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "m": 2,
+        "R": 0.12,
+        "u": 18.4,
+        "mu": 0.3
+      },
+      "nativeInput": {
+        "mu": 0.4,
+        "u": 18.4,
+        "f": -7.840000000000001,
+        "tC": 1.3411078717201164,
+        "cancel": true
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-shape",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massKg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 20
+        },
+        {
+          "name": "direct-scalar-value-muK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 100
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-390x844-closed.png",
+          "96037cddc130ca339b9baa63fcde2eee4a69df6fe66931a5a7b29680e20fd308"
+        ],
+        [
+          "web-390x844-open.png",
+          "3ae02e57b38ed89991ef6358f224d009085a7ad1a98c92ebba803b473853ffd7"
+        ],
+        [
+          "web-390x844-committed.png",
+          "e2e7888478e731f44db28c858caa596d4849201dd9b292bef981fbfdbba098be"
+        ]
+      ]
+    },
+    {
+      "model": "C01",
+      "host": "file",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48311499244,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "m": 2,
+        "R": 0.12,
+        "u": 18.4,
+        "mu": 0.3
+      },
+      "nativeInput": {
+        "mu": 0.4,
+        "u": 18.4,
+        "f": -7.840000000000001,
+        "tC": 1.3411078717201164,
+        "cancel": true
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-shape",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massKg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 20
+        },
+        {
+          "name": "direct-scalar-value-muK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 100
+        }
+      ],
+      "originalPNGs": [
+        [
+          "file-1024x768-closed.png",
+          "487b30e0de16f6154cfca968a97d705f39cb3edf200c20117c657658f62779bb"
+        ],
+        [
+          "file-1024x768-open.png",
+          "8353bb7f567a8b87adff0a32f9401f0e7caed4e40a580ef887cf47ae62771c98"
+        ],
+        [
+          "file-1024x768-committed.png",
+          "d24aa4e157ffffe93d6f655e782553b4f60f81b097ee6afed04188c7b08608ec"
+        ]
+      ]
+    },
+    {
+      "model": "C01",
+      "host": "web",
+      "viewport": [
+        1024,
+        768
+      ],
+      "run": 48312842172,
+      "result": "PASS_SCOPED_CLEAR",
+      "openingInkPixels": 0,
+      "openingModelLabels": [],
+      "openingHostHits": [],
+      "closedInk": 0,
+      "initialOracle": {
+        "m": 2,
+        "R": 0.12,
+        "u": 18.4,
+        "mu": 0.3
+      },
+      "nativeInput": {
+        "mu": 0.4,
+        "u": 18.4,
+        "f": -7.840000000000001,
+        "tC": 1.3411078717201164,
+        "cancel": true
+      },
+      "fields": [
+        {
+          "name": "direct-scalar-value-shape",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-massKg",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        },
+        {
+          "name": "direct-scalar-value-muK",
+          "label": true,
+          "field": true,
+          "apply": true,
+          "scroll": 0
+        }
+      ],
+      "originalPNGs": [
+        [
+          "web-1024x768-closed.png",
+          "5ddeb8f3fbb1b89fb9c62b8fa161d8a9fa869be4406d320e84fe99da46ef7627"
+        ],
+        [
+          "web-1024x768-open.png",
+          "303b13df1f536b2752db57920bc3277d159ae542dc7b9abbef69e6e83b8d1911"
+        ],
+        [
+          "web-1024x768-committed.png",
+          "b5f33d8ef12673dc69f23b816f9fc121b97fb7cae9b47dce4e85ff30a8b4bf15"
+        ]
+      ]
+    }
+  ],
+  "m01": [
+    {
+      "host": "web",
+      "width": 390,
+      "run": 48309776074,
+      "status": "PASS_SCOPED",
+      "triggerGaps": [
+        56.338846153846134,
+        56.338846153846134
+      ],
+      "axisEndpoint": 16.909452720506692,
+      "lastTick": 9.27099609375,
+      "actualMarker": 20,
+      "images": [
+        {
+          "file": "initial.png",
+          "sha256": "2ca45f589967507c9b7c9d9aae35351253b53f1f5f89b7bbbd10b4c98e70fad5"
+        },
+        {
+          "file": "before-meet.png",
+          "sha256": "cb647739498be4adc3a6dd40389180741d0e241a9a6da33ef20c69fc015d952c"
+        },
+        {
+          "file": "after-meet.png",
+          "sha256": "2b493b9d2af6a6c30752d1d434bddf072b03bad704ebd3533dcd2c1adbe42d3f"
+        }
+      ]
+    },
+    {
+      "host": "offline",
+      "width": 390,
+      "run": 48309776074,
+      "status": "PASS_SCOPED",
+      "triggerGaps": [
+        3.836442307692323,
+        35.569805438701934
+      ],
+      "axisEndpoint": 15.335488223465234,
+      "lastTick": 9.27099609375,
+      "actualMarker": 20,
+      "images": [
+        {
+          "file": "initial.png",
+          "sha256": "19e0cb472058214fbc64f347288888716e263190883c5fda9ea1a459932efe3c"
+        },
+        {
+          "file": "before-meet.png",
+          "sha256": "f42592d4acdd3ff12e6010f45d4a1033aa5c35329a421457e88aadfeffb85771"
+        },
+        {
+          "file": "after-meet.png",
+          "sha256": "932dc08da0f16462ae71d11b106db44df7a689010706b6c3dfd2d07f4977d7de"
+        }
+      ]
+    },
+    {
+      "host": "web",
+      "width": 1280,
+      "run": 48309776074,
+      "status": "PASS_SCOPED",
+      "triggerGaps": [
+        6.629131610576906,
+        18.93660096153843
+      ],
+      "axisEndpoint": null,
+      "lastTick": null,
+      "actualMarker": 20,
+      "images": [
+        {
+          "file": "initial.png",
+          "sha256": "206f447c84a14f3e8169e4045b910835eabec500309b852a01e340ba0ba224d0"
+        },
+        {
+          "file": "before-meet.png",
+          "sha256": "138a932c6864b485639a2282498c7edd22e1ea94178a7a927fbf4d9e3e7f28f3"
+        },
+        {
+          "file": "after-meet.png",
+          "sha256": "973c0dac18b44c6d7b9933cfd3456cc7981b01aa208055211ff681f70a726215"
+        }
+      ]
+    },
+    {
+      "host": "offline",
+      "width": 1280,
+      "run": 48309776074,
+      "status": "PASS_SCOPED",
+      "triggerGaps": [
+        6.6435546875,
+        16.456000000000017
+      ],
+      "axisEndpoint": null,
+      "lastTick": null,
+      "actualMarker": 20,
+      "images": [
+        {
+          "file": "initial.png",
+          "sha256": "3962b11989627d5c28303254318451f0d5d6af4191c21dd27e994d790ffd818a"
+        },
+        {
+          "file": "before-meet.png",
+          "sha256": "dc69b2e5d94b36ee45d2514178e80e9d3f19290ce9b827ecb2d04d493ffbd6be"
+        },
+        {
+          "file": "after-meet.png",
+          "sha256": "6e50bf40c1dd95389529f3dc51c9deb4277bea4684fb273c15caace18f21cfac"
+        }
+      ]
+    }
+  ],
+  "x01": {
+    "file": {
+      "sha": "43a444b15552fb2eea5f934d84d61b2808acd9dc",
+      "conclusion": "success",
+      "job": 148310246704,
+      "artifacts": [
+        {
+          "id": 16284539592,
+          "digest": "sha256:15da80e44a2735a181702a5d4b76501845aa71d9204229cd5e51726448d44dc9",
+          "bytes": 5322576
+        }
+      ]
+    },
+    "workbench": {
+      "run": 48312408866,
+      "default390x640": {
+        "width": 390,
+        "height": 640,
+        "stage": false,
+        "scientificTextCount": 31,
+        "overlaps": [
+          {
+            "id": "floating-scope-dock",
+            "box": {
+              "x": 60,
+              "y": 418,
+              "width": 318,
+              "height": 146,
+              "top": 418,
+              "right": 378,
+              "bottom": 564,
+              "left": 60
+            },
+            "scroll": [
+              144,
+              144
+            ],
+            "kind": "hidden",
+            "covered": [
+              {
+                "text": "实线：理论",
+                "area": 348.6344428413792
+              },
+              {
+                "text": "虚线：OLS 拟合",
+                "area": 508.78858552230025
+              },
+              {
+                "text": "圆点：纸带测点",
+                "area": 488.0881774199636
+              },
+              {
+                "text": "方点：CSV 教学示例（非已核实实测）",
+                "area": 2008.1927490234375
+              },
+              {
+                "text": "x0=0.00",
+                "area": 457.875
+              },
+              {
+                "text": "x1=1.88",
+                "area": 457.875
+              },
+              {
+                "text": "x2=4.51",
+                "area": 457.875
+              },
+              {
+                "text": "x3=7.90",
+                "area": 457.875
+              },
+              {
+                "text": "x4=12.04",
+                "area": 526.587890625
+              },
+              {
+                "text": "x5=16.93",
+                "area": 526.587890625
+              },
+              {
+                "text": "x6=22.58",
+                "area": 526.587890625
+              }
+            ]
+          }
+        ],
+        "ownPanel": null
+      },
+      "afterCollapse": [
+        {
+          "covered": [
+            [
+              "btn-expand-oscilloscope",
+              []
+            ]
+          ],
+          "t": 0,
+          "ols": 0.04725729928036964,
+          "theory": 0.06
+        }
+      ],
+      "presentation": {
+        "width": 390,
+        "height": 640,
+        "stage": true,
+        "scientificTextCount": 31,
+        "overlaps": [
+          {
+            "id": "fullscreen-title",
+            "box": {
+              "x": 68,
+              "y": 16,
+              "width": 298,
+              "height": 84,
+              "top": 16,
+              "right": 366,
+              "bottom": 100,
+              "left": 68
+            },
+            "scroll": [
+              84,
+              84
+            ],
+            "kind": "visible",
+            "covered": []
+          },
+          {
+            "id": "fullscreen-controls",
+            "box": {
+              "x": 36.96875,
+              "y": 586,
+              "width": 316.0625,
+              "height": 50,
+              "top": 586,
+              "right": 353.03125,
+              "bottom": 636,
+              "left": 36.96875
+            },
+            "scroll": [
+              48,
+              48
+            ],
+            "kind": "visible",
+            "covered": []
+          },
+          {
+            "id": "fullscreen-formula",
+            "box": {
+              "x": 8,
+              "y": 414,
+              "width": 374,
+              "height": 160,
+              "top": 414,
+              "right": 382,
+              "bottom": 574,
+              "left": 8
+            },
+            "scroll": [
+              158,
+              195
+            ],
+            "kind": "auto",
+            "covered": []
+          }
+        ],
+        "ownPanel": {
+          "client": 158,
+          "offered": 195,
+          "overflow": "auto",
+          "clippedOwn": [
+            "a",
+            "逐",
+            "​",
+            "=",
+            "0.7545",
+            "m/s",
+            "2",
+            ",",
+            "R",
+            "2",
+            "=",
+            "0.99887"
+          ]
+        }
+      },
+      "actualScroll": [
+        {
+          "top": 37,
+          "height": 158,
+          "scroll": 195,
+          "bottomReach": true
+        }
+      ]
+    },
+    "tapeTrueDark": [
+      0,
+      34.07345007480164,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "realPhysicalTread": "0→5.5cm ruler zero offset; seven real measured tape dots, six forces, OLS extrapolated 0.04725729928036964N distinct from unsampled theoretical 0.06N. Five measured second differences agree with 0.75454545 m/s²."
+  },
+  "b4": {
+    "run": 48312842172,
+    "cap": 2500000,
+    "renderedHTML": [
+      {
+        "preset": "elastic-equal-mass",
+        "bytes": 2499728,
+        "sha256": "76f6ffad54a0775b0fa4fcb8095eec6ca9387f76162b1efe36d8789ffbf2468c",
+        "headroom": 272
+      },
+      {
+        "preset": "inelastic-collision",
+        "bytes": 2499729,
+        "sha256": "1909941aa959f6143cabdd12459a59a0f701090302b5ef15f537c25dfc249257",
+        "headroom": 271
+      }
+    ],
+    "combinedMustRebuild": true
+  },
+  "unit": {
+    "run": 48312918041,
+    "files": 28,
+    "total": 194,
+    "passed": 194,
+    "each": [
+      [
+        "comp-rigid-rolling-slip/direct-manipulation.test.ts",
+        5
+      ],
+      [
+        "comp-rigid-rolling-slip/engine.test.ts",
+        22
+      ],
+      [
+        "comp-rigid-rolling-slip/geometry.test.ts",
+        5
+      ],
+      [
+        "exp-mechanics-error-lab/compactGraphTicks.test.ts",
+        2
+      ],
+      [
+        "exp-mechanics-error-lab/direct-manipulation.test.ts",
+        4
+      ],
+      [
+        "exp-mechanics-error-lab/engine.test.ts",
+        18
+      ],
+      [
+        "exp-mechanics-error-lab/heavyHangerLesson.test.ts",
+        4
+      ],
+      [
+        "exp-mechanics-error-lab/idealCompensatedLesson.test.ts",
+        4
+      ],
+      [
+        "exp-mechanics-error-lab/overCompensatedLesson.test.ts",
+        4
+      ],
+      [
+        "exp-mechanics-error-lab/parallel-luna-csv-reference.test.ts",
+        4
+      ],
+      [
+        "exp-mechanics-error-lab/parallel-luna-reference.test.ts",
+        3
+      ],
+      [
+        "exp-mechanics-error-lab/tinyTapeHandle.test.ts",
+        4
+      ],
+      [
+        "exp-mechanics-error-lab/underCompensatedLesson.test.ts",
+        2
+      ],
+      [
+        "mech-conical-turntable/direct-manipulation.test.ts",
+        3
+      ],
+      [
+        "mech-conical-turntable/engine.test.ts",
+        25
+      ],
+      [
+        "mech-conical-turntable/scopeStyle.test.ts",
+        2
+      ],
+      [
+        "mech-constrained-velocity/direct-manipulation.test.ts",
+        1
+      ],
+      [
+        "mech-constrained-velocity/engine.test.ts",
+        15
+      ],
+      [
+        "mech-constrained-velocity/wedge-diagram-export.test.ts",
+        1
+      ],
+      [
+        "mech-constrained-velocity/wedge-print-label.test.ts",
+        9
+      ],
+      [
+        "mech-kinematics-chase/directManipulation.test.ts",
+        3
+      ],
+      [
+        "mech-kinematics-chase/engine.test.ts",
+        19
+      ],
+      [
+        "mech-kinematics-chase/stockBothBrakingWorksheet.test.ts",
+        3
+      ],
+      [
+        "mech-kinematics-chase/stockBrakeWorksheet.test.ts",
+        3
+      ],
+      [
+        "mech-kinematics-chase/stockCatchupWorksheet.test.ts",
+        2
+      ],
+      [
+        "thermo-piston-gas-laws/directManipulation.test.ts",
+        5
+      ],
+      [
+        "thermo-piston-gas-laws/engine.test.ts",
+        19
+      ],
+      [
+        "comp-chaos-normal-coriolis/normalModesClassroomShelf.test.ts",
+        3
+      ]
+    ],
+    "repairedInheritedStaleTest": "48311936056 was 193/194. The current canonical radius handle was already present; the updated C01 test now requires third handle, true rim-to-center radius, valid dimension edits and invalid input no-op instead of silently deleting an existing handle."
+  },
+  "remaining": {
+    "C01": "390x640 with normal Web scope open and both short file views have no tested clean full field+trigger; in the 390x640 file the depicted wheel is only 10.9944 CSS px diameter. Do not enlarge the physical input silently.",
+    "C02": "390x640 Web, 390x640 / 390x844 file editor still covers science. Diagnostics found no clear natural tested (180–218px) form and adjacent owner. Other physical modules NOT_RUN.",
+    "M03": "390 file: native compact drawer can own the location; real workspace also leaves no clear full field when closed. 390 Web drawer-open test certified only the owner, not an entire form on top of an expanded drawer.",
+    "M07": "390x640 file: native field and owner remain over science in the short 370x220 stage, no clear tested natural field+owner. The 390x844 file lower shelf is a true separate passing scope.",
+    "T01": "390 file forms still overlap visual science; short P–V/oscilloscope layout is not qualified by the successful gas edits. Do not replace or shift the physical chart axes.",
+    "X01": "390x640 default ordinary Web dock covers 11 labels; collapse workaround only. Presentation model text clears host panels but native formula card starts with 37px of scrollable content below its viewport.",
+    "restricted": "Five original C rows remain HOLD; absent modalities NOT_RUN; zero new counts.",
+    "general": "Other stock/size combinations not rerun are not newly qualified. No real iPad/projector/GPU/BYOK, physical equipment, shared UI merge, target/main write, deploy/release or private Actions. Confirm the combined A+B+C exact B4 exports."
+  },
+  "allRuns": {
+    "48305940250": {
+      "sha": "43a444b15552fb2eea5f934d84d61b2808acd9dc",
+      "conclusion": "success",
+      "job": 148310246704,
+      "artifacts": [
+        {
+          "id": 16284539592,
+          "digest": "sha256:15da80e44a2735a181702a5d4b76501845aa71d9204229cd5e51726448d44dc9",
+          "bytes": 5322576
+        }
+      ]
+    },
+    "48305067639": {
+      "sha": "c89e93751a23a96d100d561a09568e539467d383",
+      "conclusion": "success",
+      "job": 148307175255,
+      "artifacts": [
+        {
+          "id": 16285651257,
+          "digest": "sha256:79fa624175aa84cce680a292a141871a2b2846f2a92b3e6206a14809f206ced7",
+          "bytes": 5123597
+        }
+      ]
+    },
+    "48306642787": {
+      "sha": "da0521b4df443d7a5b49cb382dc458fa4c1ba214",
+      "conclusion": "failure",
+      "job": 148312644092,
+      "artifacts": [
+        {
+          "id": 16285818242,
+          "digest": "sha256:b60c905938df08ca0529fcb739322b5a5d4ea240f3a992448714cde3fcf181b9",
+          "bytes": 5985212
+        }
+      ]
+    },
+    "48306886535": {
+      "sha": "922099867c42238de08f2ac2dbe08475b9a8ac8b",
+      "conclusion": "failure",
+      "job": 148313491426,
+      "artifacts": [
+        {
+          "id": 16286286316,
+          "digest": "sha256:1d63e09fb873e533a3f0191abc7106f8730a6c833bf3d1fc8799e8efa539c995",
+          "bytes": 11988241
+        }
+      ]
+    },
+    "48307852544": {
+      "sha": "7ef2cfb3bb05bfe8d8228f6e26a244bebe9ae87e",
+      "conclusion": "failure",
+      "job": 148316849975,
+      "artifacts": [
+        {
+          "id": 16286806618,
+          "digest": "sha256:9b278ad73f7d7c9e99da7e286fc7e4df16837287e3334973e1a260fe9d92f63a",
+          "bytes": 17668285
+        }
+      ]
+    },
+    "48308335057": {
+      "sha": "0bd487d5735703ea26779a0190a66bac4abe6880",
+      "conclusion": "success",
+      "job": 148318526820,
+      "artifacts": [
+        {
+          "id": 16287631561,
+          "digest": "sha256:e1df2206ec5d4d0aec68493316dbed3933608ed03fe0dac4bf9083f1fafa34f4",
+          "bytes": 2881097
+        }
+      ]
+    },
+    "48309009536": {
+      "sha": "07733d13c324b75f291003426e70cd2ce10ae7c9",
+      "conclusion": "success",
+      "job": 148320868346,
+      "artifacts": [
+        {
+          "id": 16286972417,
+          "digest": "sha256:4d81584624141af056bf9866d40f4a66833bbc288eb33b714def863ec9f576e1",
+          "bytes": 5665521
+        }
+      ]
+    },
+    "48309544373": {
+      "sha": "26c18a44f62a489232746d57f83005e37db78d44",
+      "conclusion": "success",
+      "job": 148322738145,
+      "artifacts": [
+        {
+          "id": 16288076992,
+          "digest": "sha256:804f1487b8d8677282808164c1588257c628bcf88b8938b103fb127d780f6e2b",
+          "bytes": 11736546
+        }
+      ]
+    },
+    "48309776074": {
+      "sha": "8c3c284888d8a3a2305f4e0abae3fecf24fcf4fb",
+      "conclusion": "success",
+      "job": 148323543567,
+      "artifacts": [
+        {
+          "id": 16288855116,
+          "digest": "sha256:77c7eccf7dde2345371721c8e9f67a87f6512cb9f5ea3403dabad8554c9ff342",
+          "bytes": 5666490
+        }
+      ]
+    },
+    "48310291726": {
+      "sha": "c8c3cf445a310c2ee6ade25df3d998fb4d97415c",
+      "conclusion": "failure",
+      "job": 148325334806,
+      "artifacts": [
+        {
+          "id": 16287498317,
+          "digest": "sha256:f1663fd62adbb98d1c0dc80e3d1a06d090304a85c90f0d4300d10a61787ea98e",
+          "bytes": 15665912
+        }
+      ]
+    },
+    "48310686165": {
+      "sha": "092471baac8e490c23aec1a1f35a9e9271702cc4",
+      "conclusion": "failure",
+      "job": 148326709475,
+      "artifacts": [
+        {
+          "id": 16288676165,
+          "digest": "sha256:a380c22919cd00d03ddfb50aaee706875b28282a8b66b7a7f980962e6416dbdc",
+          "bytes": 5001324
+        }
+      ]
+    },
+    "48311131484": {
+      "sha": "6490b27041ac591114634fbf250f4613cbd52a57",
+      "conclusion": "failure",
+      "job": 148328281080,
+      "artifacts": [
+        {
+          "id": 16290505149,
+          "digest": "sha256:cbafd69cfd4a1f8add16ab65272679dd73390724967d5210a23d53d20ca68588",
+          "bytes": 5927283
+        }
+      ]
+    },
+    "48311499244": {
+      "sha": "4c34b14edbbd5daba623c601eb535faa5e80ddc4",
+      "conclusion": "failure",
+      "job": 148329559383,
+      "artifacts": [
+        {
+          "id": 16291030456,
+          "digest": "sha256:31a80e9a3421256bc8b4ea53b3be8d65695cae232e8da1aa8effc135c567b61e",
+          "bytes": 7651892
+        }
+      ]
+    },
+    "48311620186": {
+      "sha": "c00f7ea7673b38cd1ca1d26c666684b840cdfa91",
+      "conclusion": "success",
+      "job": 148329984173,
+      "artifacts": [
+        {
+          "id": 16290150588,
+          "digest": "sha256:b868429a51ca2b6eaec3c265d5004551e3f2bb9c2b57be99908cce2431ced172",
+          "bytes": 4433605
+        }
+      ]
+    },
+    "48311936056": {
+      "sha": "0f4889b4c0aa3179d151fa92094928e31593caca",
+      "conclusion": "failure",
+      "job": 148331097171,
+      "artifacts": [
+        {
+          "id": 16291245690,
+          "digest": "sha256:9bca1412ed4748eae7a1a6e2a203975789ef6964462b4b2861ac856d66edddc0",
+          "bytes": 13666
+        }
+      ]
+    },
+    "48312199064": {
+      "sha": "8c83fa0e8b827358bc568fdd7c63542be633459f",
+      "conclusion": "success",
+      "job": 148332010386,
+      "artifacts": [
+        {
+          "id": 16290561284,
+          "digest": "sha256:aa7aea125fa3c898c8c29629072c1ef9086e4d536a9cb2fe9ca8af31c2cc2848",
+          "bytes": 13333
+        }
+      ]
+    },
+    "48312408866": {
+      "sha": "c8f947875c9b156d9546d7fda691d2eef8782659",
+      "conclusion": "failure",
+      "job": 148332755560,
+      "artifacts": [
+        {
+          "id": 16291481052,
+          "digest": "sha256:62099d27df514a55a884395195eded9d054e00641e7d9b5fd5640bcf46fb4741",
+          "bytes": 6555895
+        }
+      ]
+    },
+    "48312842172": {
+      "sha": "b6871639b4309b72d5fc1227fca8715792aae7b2",
+      "conclusion": "success",
+      "job": 148334301861,
+      "artifacts": [
+        {
+          "id": 16291327057,
+          "digest": "sha256:09c1316752845dad7461ac3fd2da7578cbb6347206773207183cbba5180fbfbf",
+          "bytes": 5004114
+        }
+      ]
+    },
+    "48312918041": {
+      "sha": "6248016ab58894f7265571306a190e00b40a25bc",
+      "conclusion": "success",
+      "job": 148334577812,
+      "artifacts": [
+        {
+          "id": 16288932591,
+          "digest": "sha256:4e87c7b7d8951835d8ffa4bdaef6cce87931efd48e9bfc6629572742201772c6",
+          "bytes": 13300
+        }
+      ]
+    }
+  },
+  "method": "Every CI here used the public repository's standard ubuntu runner, non-cone whole protected-directory exclusion and temporary catalog/registry exclusion before build/test. Actual Chromium with disconnected file contexts for offline claims; no search or checkout of protected source. Automated paint/DOM assertions are supplemented by visual original review. Mixed job failures are preserved below, not recast as green."
+}
