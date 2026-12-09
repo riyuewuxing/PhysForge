@@ -191,8 +191,8 @@ async function runHost(kind,browser,origin){
     hostCheck(host,'actual painted length segment resolves to a native direct handle before press',
       hovered==='pointer',{cursor:hovered,startWorld,startCss:start});
     await page.mouse.down({button:'left'});
-    await page.waitForFunction(()=>window.__dotM07PointerTrace?.some(e=>e.type==='gotpointercapture'),null,{timeout:5000});
     await page.mouse.move(initial.rect.left+target.x,initial.rect.top+target.y,{steps:5});
+    await page.waitForFunction(()=>window.__dotM07PointerTrace?.some(e=>e.type==='gotpointercapture'),null,{timeout:5000});
     await page.waitForFunction(({selector,length,targetLength})=>{
       const c=document.querySelector(selector);let s;
       try{s=JSON.parse(c?.dataset.turntableRendered||'null');}catch{}

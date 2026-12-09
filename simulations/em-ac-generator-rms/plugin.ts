@@ -168,13 +168,17 @@ export const emAcGeneratorRmsPlugin=Object.assign(defineSimulationPlugin<AcGener
     {key:'sourceEmfV',label:'参考线圈源电动势 e',unit:'V',color:'#60a5fa'},
     {key:'fluxWb',label:'参考单匝磁通 Φ',unit:'Wb',color:'#4ade80'}
   ],
-  getDirectScalarGroups:p=>isGeneratorLoad(p)?[{
-    id:'generator-source',
-    label:'发电机输入',
-    keys:['turnsN','magneticB','coilAreaS','freqHz'],
-    position:{x:centerX,y:0},
-    requiredLayer:'coil3d'
-  }]:[],
+  getDirectScalarGroups:(p,viewport)=>{
+    if(isGeneratorLoad(p))return [{
+      id:'generator-source',label:'发电机输入',keys:['turnsN','magneticB','coilAreaS','freqHz'],
+      position:{x:centerX,y:0},requiredLayer:'coil3d'
+    }];
+    if(p.waveform!=='dc-plus-sine')return [];
+    const l=generatorLayout(p,viewport?.width??1200,viewport?.height??800);
+    // The DC term is a synthetic chart offset. It is not a physical coil input.
+    return [{id:'generator-synthetic-offset',label:'合成直流偏置',keys:['dcOffsetV'],
+      position:{x:l.graph.right*.50,y:l.voltageCenter+l.voltageHalf+.15},requiredLayer:'powerFill'}];
+  },
   getControlHandles:(s,p,viewport)=>{
     // Duty changes alter the source law and accumulated Q. Only expose the
     // rail before time advances; the host applies this input from the x phase axis.
