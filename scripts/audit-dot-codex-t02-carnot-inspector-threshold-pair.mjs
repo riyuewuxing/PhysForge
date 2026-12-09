@@ -368,13 +368,21 @@ async function runViewport(browser, origin, viewport) {
     row.keyboard.openOwnerTab = await tabTo(page, OWNER_ID);
     row.openOwnerFocusedLayout = await layoutState(page);
     if (row.keyboard.openOwnerTab.found && row.openOwnerFocusedLayout.owner.visible) {
+      const focusBeforeActivation = await activeFocus(page);
       await page.keyboard.press('Space');
       await page.waitForTimeout(100);
       const owner = page.getByTestId(OWNER_ID);
-      const expanded = await owner.getAttribute('aria-expanded');
+      let expanded = await owner.getAttribute('aria-expanded');
+      let activationKey = 'Space';
+      if (expanded !== 'true') {
+        await page.keyboard.press('Enter');
+        await page.waitForTimeout(100);
+        expanded = await owner.getAttribute('aria-expanded');
+        activationKey = 'Enter';
+      }
       const field = page.getByTestId('direct-scalar-value-compressionRatioV2OverV1');
       const fieldCount = await field.count();
-      const editor = { expanded, fieldPresent: fieldCount > 0, fieldValueBefore: fieldCount ? await field.first().inputValue() : null, fieldTab: null, escapeDismissed: false, focusRestoredToOwner: false };
+      const editor = { focusBeforeActivation, activationKey, expanded, fieldPresent: fieldCount > 0, fieldValueBefore: fieldCount ? await field.first().inputValue() : null, fieldTab: null, escapeDismissed: false, focusRestoredToOwner: false };
       if (expanded === 'true' && fieldCount > 0) {
         editor.fieldTab = await tabTo(page, 'direct-scalar-value-compressionRatioV2OverV1', 30);
         if (editor.fieldTab.found) {
@@ -384,12 +392,14 @@ async function runViewport(browser, origin, viewport) {
           editor.focusAfterEscape = await activeFocus(page);
           editor.focusRestoredToOwner = editor.focusAfterEscape.testId === OWNER_ID;
           editor.fieldValueAfter = await field.first().inputValue().catch(() => null);
+          if (editor.fieldValueBefore !== null) assert.equal(editor.fieldValueAfter, editor.fieldValueBefore, viewport.id + ': Escape changed direct field value');
         }
       }
       row.keyboard.editor = editor;
       row.afterOwnerEscapeLayout = await layoutState(page);
       row.afterOwnerEscapeState = await staticState(page);
       assertUnchanged(row.initial, row.afterOwnerEscapeState, viewport.id + ' owner Escape');
+      assertUnchanged(row.openState, row.afterOwnerEscapeState, viewport.id + ' owner Escape readouts');
     }
 
     row.keyboard.panelToggleDismiss = await toggleInspectorFromTools(page, false);
