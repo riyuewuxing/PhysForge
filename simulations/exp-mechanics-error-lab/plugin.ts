@@ -390,8 +390,9 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
             const yAxis=p.align==='end';
             // Give the two origin-corner labels a real gap; tick positions
             // and data points stay exactly where the physical axes put them.
-            const dx=tinyPlot?(yAxis?-5:(p.x<0?8:-8)):0;
-            compactText('graph-tick-'+idx,p.text,q.x+dx,q.y,color,tinyPlot?12:10,yAxis?'right':p.align==='start'?'left':'center');
+            const dx=tinyPlot&&yAxis?-5:0;
+            const align=tinyPlot&&!yAxis?(p.x<0?'left':'right'):yAxis?'right':p.align==='start'?'left':'center';
+            compactText('graph-tick-'+idx,p.text,q.x+dx,q.y,color,tinyPlot?12:10,align);
           }
           else if(shortSide&&role==='tick'&&p.align==='middle'){
             const q=graphToScreen(p.x,p.y);compactText('under-short-force-tick-'+idx,p.text,q.x,q.y+8,color,legible);
