@@ -101,7 +101,7 @@ jobs:
       - name: Run normal modes compact on both hosts
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
-          test "$(git rev-parse HEAD:simulations/comp-chaos-normal-coriolis/plugin.ts)" = ffc36e727c655f017c916d3821cecc8e6923ca29
+          test "$(git rev-parse HEAD:simulations/comp-chaos-normal-coriolis/plugin.ts)" = 45f4403ccfcb33fe4221e7f5619648a9f607942b
           test "$(git rev-parse HEAD:simulations/comp-chaos-normal-coriolis/engine.ts)" = 38ad992b73c310b19296a37abc0a0967a520d9ee
           node --check scripts/audit-dot-normal-compact-next.mjs
           mkdir -p artifacts/direct-offline-html
