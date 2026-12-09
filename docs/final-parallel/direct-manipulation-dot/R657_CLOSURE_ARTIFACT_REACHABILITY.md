@@ -1,0 +1,5 @@
+# R657 — audited proof recoverability across the 31 current signed scoped models
+
+Rescanned the latest stock-provenance run pointer for every scoped signed model: **31/31 had an actual unexpired public artifact** on the checked snapshot. Four sampled workflow statuses were red; exact receipts and their independent succeeding or complementary **specific** rows explain which rows are retained. None was relabeled as an overall pass. [Machine index with source, artifact SHA/expiry and exceptions](./R657_CLOSURE_ARTIFACT_REACHABILITY.json).
+
+Newly confirmed linked alternatives are E05’s R523 64 actual cases, M03’s R504 32 native presentation cases, E04’s R490 additional successful native coverage, and M06’s distinct positive Web/File rows across separate combined runs. This is artifact reachability and provenance review only; does not expand physical or visual scope, run an old workload, or change scores. The checked artifacts are time-limited; keep source snapshots and reproduction scripts.

@@ -1,0 +1,643 @@
+{
+  "schema": "physforge.direct-closure-artifact-reachability.v1",
+  "sourceReview": "R629_CURRENT_ACCEPTANCE_REVIEW.json",
+  "rootSource": "7f29feb63c84ce2d3f4d7455cbc63694f1be2378",
+  "checkedUtc": "2026-12-09T02:56:41.606Z",
+  "selection": "For each of 31 signed scoped models, check the highest run ID already listed by the R629 stock evidence index. This is a reachability sample, not a complete rerun or new closure.",
+  "entries": [
+    {
+      "model": "wave-vibration-coupling",
+      "id": 48139950219,
+      "source": "c319306bdfb7c4dc44eaf96856ae07f6ac64a982",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T19:15:40Z",
+      "artifacts": [
+        {
+          "id": 16204350945,
+          "digest": "sha256:d8050272317513274f1f6861494ae9dea763ca2930ea0a8cf14ba4a8cd252fb7",
+          "expired": false,
+          "expires": "2026-12-22T19:16:22Z",
+          "bytes": 1419907
+        }
+      ]
+    },
+    {
+      "model": "em-induction-double-rod",
+      "id": 48188902690,
+      "source": "3ea4858532c958c142153c856331b23d847601d2",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-08T23:40:19Z",
+      "artifacts": [
+        {
+          "id": 16231686288,
+          "digest": "sha256:8002db25691a5307f86624d62b04f534c1c02923ecbe3868bb72c51476a2b265",
+          "expired": false,
+          "expires": "2026-12-22T23:41:33Z",
+          "bytes": 6093316
+        }
+      ],
+      "partialConclusionReview": {
+        "receipt": "E04_COMPLETE_DIRECT_SPECIALTY_R496.md",
+        "why": "Combined run failed on other E05 harness. The E04 row reports were locally motion/readout checked from actual Web/File. R490 48188241019 is separately successful three-scope native complement.",
+        "complement": 48188241019
+      }
+    },
+    {
+      "model": "mech-block-conveyor",
+      "id": 48050148103,
+      "source": "cde73de43481eab1bae4d18a28b8fdb1cbf6b186",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T11:28:51Z",
+      "artifacts": [
+        {
+          "id": 16163625405,
+          "digest": "sha256:6ab4c19bb5be3ffa18d428afeadf7e271560664994772aa4508c1b1247f4492d",
+          "expired": false,
+          "expires": "2026-12-22T11:31:56Z",
+          "bytes": 14927104
+        }
+      ]
+    },
+    {
+      "model": "builder-optics-ray",
+      "id": 48138000461,
+      "source": "0809286326bfb17ac0278a4ed5f549b1d3068317",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T19:05:52Z",
+      "artifacts": [
+        {
+          "id": 16203340670,
+          "digest": "sha256:07ee8c5a4c9c6b331ffa06dc698dc134e401fd91cd2d6c333042f4caa6422d17",
+          "expired": false,
+          "expires": "2026-12-22T19:06:44Z",
+          "bytes": 465857
+        }
+      ]
+    },
+    {
+      "model": "builder-mechanics-lab",
+      "id": 48186402242,
+      "source": "9ee8a30c2935d9b89403a8a9c4a58664a49c4837",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T23:24:37Z",
+      "artifacts": [
+        {
+          "id": 16228823350,
+          "digest": "sha256:e9924a89653260a6360b5ef999f8fa48da0712063e8a95cc4c394eec737230fd",
+          "expired": false,
+          "expires": "2026-12-22T23:25:49Z",
+          "bytes": 3165369
+        }
+      ]
+    },
+    {
+      "model": "builder-circuit-mna",
+      "id": 48035505347,
+      "source": "09fee271b5b6768085b687cbb2e9cd638559aebc",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T10:02:14Z",
+      "artifacts": [
+        {
+          "id": 16157300020,
+          "digest": "sha256:29acb416761d94a44ee0886fcb0533a10e00fa6f8f8839cf242414bb1494d56b",
+          "expired": false,
+          "expires": "2026-12-22T10:03:46Z",
+          "bytes": 4336141
+        },
+        {
+          "id": 16156805445,
+          "digest": "sha256:941b56177e76d15a843e04810301fc22c1194f01cfae2e69af4ed9add9126b0d",
+          "expired": false,
+          "expires": "2026-12-22T10:02:51Z",
+          "bytes": 5337253
+        }
+      ]
+    },
+    {
+      "model": "builder-custom-ode-lab",
+      "id": 48188623514,
+      "source": "7726a15fe3e90b69bc98dd17a4dc0dd907124f3a",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T23:38:30Z",
+      "artifacts": [
+        {
+          "id": 16231361315,
+          "digest": "sha256:a649bac88be929d62fc64bcdd40a2dedf24795ed30e689a8abe498c0ffdbb65b",
+          "expired": false,
+          "expires": "2026-12-22T23:40:23Z",
+          "bytes": 16576768
+        }
+      ]
+    },
+    {
+      "model": "mech-kinematics-chase",
+      "id": 48175640090,
+      "source": "1627f0a0d68c3138156cf4f0c6d98027bddcb044",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T22:22:22Z",
+      "artifacts": [
+        {
+          "id": 16225010243,
+          "digest": "sha256:c6a8744abc6e8cc81a33e699fc91de46043f1b96acb03599877b8560dd7edd91",
+          "expired": false,
+          "expires": "2026-12-22T22:23:47Z",
+          "bytes": 2846566
+        }
+      ]
+    },
+    {
+      "model": "mech-dynamic-equilibrium",
+      "id": 48192690654,
+      "source": "d0743586e01b1a17c1bda506987ccf3dc70ee898",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T00:04:50Z",
+      "artifacts": [
+        {
+          "id": 16230969586,
+          "digest": "sha256:94df9b417b0ebabae96f96e4a4a8d730fb7de2cdd5e57d7b09c8871537817211",
+          "expired": false,
+          "expires": "2026-12-23T00:06:40Z",
+          "bytes": 9436909
+        }
+      ]
+    },
+    {
+      "model": "mech-constrained-velocity",
+      "id": 48190356251,
+      "source": "c1bb861b335696ffa6b833135cf32076511c2fff",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-08T23:49:35Z",
+      "artifacts": [
+        {
+          "id": 16231738378,
+          "digest": "sha256:4e48311775d063d3fbe1e29c9f84e1693ecc4153e5f63e6fb722e323a9c1e936",
+          "expired": false,
+          "expires": "2026-12-22T23:51:07Z",
+          "bytes": 5323019
+        }
+      ],
+      "partialConclusionReview": {
+        "receipt": "M03_COMPLETE_DIRECT_SPECIALTY_R508.md",
+        "why": "Combined run failed on independent E10 wrapper. M03 local ratio/native camera had matched originals; R504 48191097790 separately passed full 32-row presentation and cancel/layer.",
+        "complement": 48191097790
+      }
+    },
+    {
+      "model": "mech-projectile-coupling",
+      "id": 48207524827,
+      "source": "dbdf0e73585cbe7bdd9245905dd634714acdc92e",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T01:45:34Z",
+      "artifacts": [
+        {
+          "id": 16237993130,
+          "digest": "sha256:c9c8b5a0c1ba3d4dcf3c092f7400a2b87c9e21261a2fd2aebe57d5c138c8733e",
+          "expired": false,
+          "expires": "2026-12-23T01:47:05Z",
+          "bytes": 2912300
+        }
+      ]
+    },
+    {
+      "model": "mech-vertical-circular",
+      "id": 48194563189,
+      "source": "c5c13418a6c1fa620df753c59c23ecd481e0cb01",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-09T00:16:46Z",
+      "artifacts": [
+        {
+          "id": 16234790305,
+          "digest": "sha256:45a7da9c40835ba12fc45cfb1210949bc52ab5fe97981c8ab67afbcf0eddb469",
+          "expired": false,
+          "expires": "2026-12-23T00:21:41Z",
+          "bytes": 4141173
+        }
+      ],
+      "partialConclusionReview": {
+        "receipt": "R525_M06_COMPLETE_E07_WEB_ONLY.md",
+        "why": "R520 has valid M06 Web inbound witness; the separate file counterpart is valid at row level in total-red R510 48192494669 whose independent Web sampling held. Neither entire combined run is labeled green. R515 supplies additional 48-row presentation.",
+        "complement": 48192494669
+      }
+    },
+    {
+      "model": "mech-conical-turntable",
+      "id": 48195863956,
+      "source": "fd0b686d8930543aa484c7bc9043f9194020ba90",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T00:25:21Z",
+      "artifacts": [
+        {
+          "id": 16234117769,
+          "digest": "sha256:7fd683f45207e6be1a253667c2fdac548d2a75a334abd9889b23c496fbba7df7",
+          "expired": false,
+          "expires": "2026-12-23T00:26:25Z",
+          "bytes": 3146966
+        }
+      ]
+    },
+    {
+      "model": "mech-spring-separation",
+      "id": 48193610238,
+      "source": "6d87808f01745bd931c906cb6ebe39badfb5df7a",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T00:10:35Z",
+      "artifacts": [
+        {
+          "id": 16233690698,
+          "digest": "sha256:480d69d3991c6d0c20eeaa3f1f19bdb82eb80017fab698341f02310931eb1a30",
+          "expired": false,
+          "expires": "2026-12-23T00:12:01Z",
+          "bytes": 8023962
+        }
+      ]
+    },
+    {
+      "model": "mech-collision-recoil",
+      "id": 48201111110,
+      "source": "19a7a99637f3a1ce75edf9b2b23c2924ebae710b",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T01:00:49Z",
+      "artifacts": [
+        {
+          "id": 16236431337,
+          "digest": "sha256:9068f85597b319672411b50e6d65a2630adfa46d516738f14139acb554bc0dc6",
+          "expired": false,
+          "expires": "2026-12-23T01:02:01Z",
+          "bytes": 1516691
+        }
+      ]
+    },
+    {
+      "model": "mech-shm-resonance",
+      "id": 48075918983,
+      "source": "14d256cd1c0a1082b58647d3cba490b37b013162",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T13:58:03Z",
+      "artifacts": [
+        {
+          "id": 16174811728,
+          "digest": "sha256:af88607b530b3a010d78fb478bfab0f77c8516770b6aa00d6bfb8dce8bba50fd",
+          "expired": false,
+          "expires": "2026-12-22T13:59:20Z",
+          "bytes": 2884824
+        }
+      ]
+    },
+    {
+      "model": "em-electrostatic-field",
+      "id": 48061681332,
+      "source": "703ef3f0e328ef19fa3f3eb3a521316078bfe58a",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T12:38:16Z",
+      "artifacts": [
+        {
+          "id": 16166488873,
+          "digest": "sha256:c01b4d3d38a8fc4a602cdff3b0c95a6e36596b6736c38303af528d53f5031bb6",
+          "expired": false,
+          "expires": "2026-12-22T12:39:54Z",
+          "bytes": 7104601
+        }
+      ]
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "id": 48132300808,
+      "source": "13048e50c2a3fc6648971102ed22c2abfa15ddcc",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T18:36:51Z",
+      "artifacts": [
+        {
+          "id": 16200073682,
+          "digest": "sha256:65296a4cbf0f92eeff68388efb7cf048911821341e9fa43d208977f89d941c71",
+          "expired": false,
+          "expires": "2026-12-22T18:38:11Z",
+          "bytes": 3947161
+        }
+      ]
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "id": 48193979657,
+      "source": "ababaf47ebdb6a3fef55178b4135f8d0951976dd",
+      "status": "completed",
+      "conclusion": "failure",
+      "created": "2026-12-09T00:12:59Z",
+      "artifacts": [
+        {
+          "id": 16232329265,
+          "digest": "sha256:1670786e9c110ff68a0057d75d08b349b6c11069b013b0213b254176e7181fc9",
+          "expired": false,
+          "expires": "2026-12-23T00:14:58Z",
+          "bytes": 12544352
+        }
+      ],
+      "partialConclusionReview": {
+        "receipt": "R531_E05_E07_COMPLETE_AND_M10_FILE_ONLY.md",
+        "why": "The R517 artifact contains independently valid E05 physics/gesture rows; the combined run failed in another M10 binary audit. Separate successful R523 48195194923 has all 64 presentation/native hits and retained original artifacts.",
+        "complement": 48195194923
+      }
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "id": 48196587099,
+      "source": "da5aebd6285fb578c65372c0c8f48601c9626daa",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T00:30:15Z",
+      "artifacts": [
+        {
+          "id": 16234118892,
+          "digest": "sha256:d62d475dce9d355374c186bb79e697abb26149449d0c26a3fc895b0bc03f274f",
+          "expired": false,
+          "expires": "2026-12-23T00:31:43Z",
+          "bytes": 7449687
+        }
+      ]
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "id": 48195627233,
+      "source": "66fe5ed191b253abb281b64ab9cbded8f6df4dcf",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T00:23:47Z",
+      "artifacts": [
+        {
+          "id": 16233537374,
+          "digest": "sha256:6a092811046a0d39088708576fc05ffad62105d44e03dc575351d4a8ac0390fc",
+          "expired": false,
+          "expires": "2026-12-23T00:25:04Z",
+          "bytes": 1456089
+        }
+      ]
+    },
+    {
+      "model": "em-transformer-grid",
+      "id": 48207070075,
+      "source": "7be850c962b209fa0e3761948eb999aac2fa359c",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T01:42:14Z",
+      "artifacts": [
+        {
+          "id": 16238691756,
+          "digest": "sha256:18adcc774ed10f68457fcf4d226f582f124f8a73ace355ace2f3526881af709c",
+          "expired": false,
+          "expires": "2026-12-23T01:42:53Z",
+          "bytes": 1534383
+        }
+      ]
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "id": 48182171607,
+      "source": "2f3f0f316c7a6090f8b38adb68a2f6528ecd3174",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T22:59:43Z",
+      "artifacts": [
+        {
+          "id": 16228001888,
+          "digest": "sha256:f5e471bb87d7ec8ba651068c22194d35045c618fe5c09db2a011006a0f270280",
+          "expired": false,
+          "expires": "2026-12-22T23:00:59Z",
+          "bytes": 3210030
+        }
+      ]
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "id": 48206352729,
+      "source": "e91cf4258f09f3a101c55859b68b88e9488cf3b6",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-09T01:37:09Z",
+      "artifacts": [
+        {
+          "id": 16239681423,
+          "digest": "sha256:2c6b3b40b670897e5a6f93f02ccafdfa30a79d7df426d2dd556351d371bdc3ca",
+          "expired": false,
+          "expires": "2026-12-23T01:38:37Z",
+          "bytes": 2861314
+        }
+      ]
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "id": 48137278854,
+      "source": "8e3ad2b32f66db4d58abd2026b67fe3615b35b83",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T19:02:15Z",
+      "artifacts": [
+        {
+          "id": 16201368897,
+          "digest": "sha256:8c84d944d4bcf1cc2992fe1e5df30a277a084800e35100e77998b3cc4eb825f3",
+          "expired": false,
+          "expires": "2026-12-22T19:03:51Z",
+          "bytes": 2997414
+        }
+      ]
+    },
+    {
+      "model": "optics-wave-interference",
+      "id": 48174073902,
+      "source": "8790b3a006c11cd4cac9b654da74c291bffd87de",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T22:13:48Z",
+      "artifacts": [
+        {
+          "id": 16224515473,
+          "digest": "sha256:6d6acc709113c33e84378c23e380c4ce53ca062041b088d2d84a8ca0629c23dc",
+          "expired": false,
+          "expires": "2026-12-22T22:15:06Z",
+          "bytes": 2727276
+        }
+      ]
+    },
+    {
+      "model": "thermo-piston-gas-laws",
+      "id": 48145632592,
+      "source": "af6c505091726069322ec61c88be7e262688faa8",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T19:44:35Z",
+      "artifacts": [
+        {
+          "id": 16205849630,
+          "digest": "sha256:c6cd806284146d66c71bd49b1db6a1f262134add488fdc92411407e32825744d",
+          "expired": false,
+          "expires": "2026-12-22T19:45:57Z",
+          "bytes": 4684392
+        }
+      ]
+    },
+    {
+      "model": "exp-mechanics-error-lab",
+      "id": 48169378513,
+      "source": "2dc782cd394d184e07929f9117f5d553da2930b1",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T21:48:43Z",
+      "artifacts": [
+        {
+          "id": 16220612569,
+          "digest": "sha256:4c34c549e47f90c2ea46780c288a0b7c1145e39de5382e13bdd91bcaae92ee34",
+          "expired": false,
+          "expires": "2026-12-22T21:49:54Z",
+          "bytes": 1210687
+        }
+      ]
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "id": 48061736628,
+      "source": "a656c24520f4c676c8f3c197d6edb56c35cedb0d",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T12:38:35Z",
+      "artifacts": [
+        {
+          "id": 16166928567,
+          "digest": "sha256:0e8a9512693ebc9a9fa1a7c1b1d5288fc075b493b99dd69063a50998d729e012",
+          "expired": false,
+          "expires": "2026-12-22T12:40:04Z",
+          "bytes": 10524299
+        }
+      ]
+    },
+    {
+      "model": "comp-rigid-rolling-slip",
+      "id": 48034794064,
+      "source": "11575c365c90f20490dc202154358734cd6c4960",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T09:58:06Z",
+      "artifacts": [
+        {
+          "id": 16156755035,
+          "digest": "sha256:81e2b2867695f603387334b33a85750456b32b1f0f11bd49d067aa7ebb798fc0",
+          "expired": false,
+          "expires": "2026-12-22T09:59:22Z",
+          "bytes": 11271947
+        }
+      ]
+    },
+    {
+      "model": "comp-chaos-normal-coriolis",
+      "id": 48181042267,
+      "source": "d73891a42382fd7c5d567cb22d3342c7d0e8a217",
+      "status": "completed",
+      "conclusion": "success",
+      "created": "2026-12-08T22:52:54Z",
+      "artifacts": [
+        {
+          "id": 16227570444,
+          "digest": "sha256:22f409cf8fec2ea01c4983b7ad2e3e924186532a5cd2aedfdec8e06b5b7f4ecc",
+          "expired": false,
+          "expires": "2026-12-22T22:53:53Z",
+          "bytes": 2435765
+        }
+      ]
+    }
+  ],
+  "additionalPublicMetadata": [
+    [
+      48191097790,
+      "success",
+      "8efa5f32d84998fcc20568dae929d954a849a5ff",
+      [
+        [
+          16231973161,
+          false,
+          "sha256:7802a812f720027c977fef95f810f4b3d1bdda7b24fb1ecd80ec770229feddda"
+        ]
+      ]
+    ],
+    [
+      48195194923,
+      "success",
+      "86d2fc25c047666087adec7ea5ed458c4d0545cc",
+      [
+        [
+          16234500769,
+          false,
+          "sha256:e8ae610341b5a84d37b4d18ec2d821b4a77eaf091c68a47abfe77172df0c05d7"
+        ]
+      ]
+    ],
+    [
+      48192494669,
+      "failure",
+      "dc1cb61578cc98f887570c9833671136030bd0fd",
+      [
+        [
+          16231343497,
+          false,
+          "sha256:ec027c836e15e4aa51ea322af1651a148323d95825ef00f0b080ad47359cae1f"
+        ]
+      ]
+    ],
+    [
+      48188241019,
+      "success",
+      "cb7acdb19dc6ec5efb7fd2ddeba745e7feb5ab0c",
+      [
+        [
+          16229519597,
+          false,
+          "sha256:6e87c8401a110161cf8019067e006690bfe14430c519a4e6b1d39e66c88d1bfd"
+        ]
+      ]
+    ],
+    [
+      48184840637,
+      "success",
+      "50aadf4805543cfa36e87633c26cbf3360feca10",
+      [
+        [
+          16227193664,
+          false,
+          "sha256:45bb4a333cfdf6a992e6605988aa8a3da716342ad05b0ea14166f22d5725a7b2"
+        ]
+      ]
+    ],
+    [
+      48185085541,
+      "success",
+      "bffafcf45582251e10c8ffe9d455bd6a365a0ecd",
+      [
+        [
+          16227388654,
+          false,
+          "sha256:df119757502a1b7494361133d03efc49ed7862337d1f9c85046caf63480c7e1e"
+        ]
+      ]
+    ]
+  ],
+  "counts": {
+    "sampledModels": 31,
+    "modelsWithUnexpiredArtifact": 31,
+    "aggregateWorkflowFailures": 4
+  },
+  "warning": "An aggregate red result is not reclassified. Only receipt-verified row scopes may be reused, and some complete Model receipts reference different/disjoint runs. GitHub artifact expiration is not long-term storage. Use the documented exact code and reproduction if artifacts expire."
+}
