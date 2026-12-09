@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R694 N01 compact visible-only scope
+
+- Four actual visible-light classroom stocks keep diagrams clear when compact shared owner popups open; complete labels/inputs via native scrolling. [Verified originals and exact source](./R694_N01_VISIBLE_ONLY_COMPACT_CLEARANCE.md). Non-visible/alternate scopes untouched and no status promotions.
+
 ## R684 start of Round 10: T02 popup fixed, compact B4 bundle cap rechecked
 
 - Three actual T02 family scenes now have open local editors clear of the plotted science while their right inspector stays open. [T02 proof](./R684_T02_COMPACT_POPUP_VISUAL_CLEARANCE.md); shared geometric UI/full-model scope not promoted.
