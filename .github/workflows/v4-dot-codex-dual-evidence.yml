@@ -2,7 +2,9 @@ name: PhysForge B1 read-only dual-host evidence (Codex Lane B)
 on:
   push:
     branches: ['cloud/v4-direct-codex-dual-evidence']
-    paths: ['.github/workflows/v4-dot-codex-dual-evidence.yml']
+    paths:
+      - '.github/workflows/v4-dot-codex-dual-evidence.yml'
+      - 'scripts/audit-dot-codex-b1-readonly-dual.mjs'
 permissions:
   contents: read
   actions: read
