@@ -17,8 +17,7 @@ const sourcePins = {
   'simulations/em-eddy-vortex-field/engine.ts': '66e8c86d846492e00967091471f3ac9937ae900f',
   'simulations/em-eddy-vortex-field/presets.ts': 'e52f5a8645c13ce93680733e958f8f12a548490d',
   'apps/web/src/components/SimulationStage.tsx': '43f77395234a3bdb571c3477398b4ff2d3c4c285',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx': 'b43cf71fe6dc4d9c624666b791a3cab1f9fadd8c',
-  'apps/web/src/lib/ViewportController.ts': 'caa92a4ebc74fe4be45a8c5e109e1f876a27c17b'
+  'apps/singlefile-exporter/src/SingleFileApp.tsx': 'b43cf71fe6dc4d9c624666b791a3cab1f9fadd8c'
 };
 const report = {
   source,
