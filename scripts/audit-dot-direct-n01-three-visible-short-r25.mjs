@@ -137,6 +137,7 @@ async function main() {
           row.title = await fullTitleVisibility(page,offline);
           assert.ok(row.title.fullTextVisible,'full N01 title must remain visible at 390x640: '+JSON.stringify(row.title));
           const canvasBox = await canvas.boundingBox();
+          row.canvasBox=canvasBox;
           assert.ok(canvasBox && canvasBox.width > 200 && canvasBox.height > 250,
             'compact presentation contains a genuinely visible physics canvas: ' + JSON.stringify(canvasBox));
           assert.ok(canvasBox.x >= 0 && canvasBox.y >= 0 &&
@@ -149,14 +150,22 @@ async function main() {
             const l=Math.max(0,Math.ceil((b.x-r.x)*sx)),t=Math.max(0,Math.ceil((b.y-r.y)*sy));
             const u=Math.min(c.width,Math.floor((b.x+b.width-r.x)*sx)),v=Math.min(c.height,Math.floor((b.y+b.height-r.y)*sy));
             if(!g||u<=l||v<=t)return null;
-            const d=g.getImageData(l,t,u-l,v-t).data;let bright=0,colored=0,max=0;
-            for(let i=0;i<d.length;i+=4){if(d[i+3]<32)continue;const hi=Math.max(d[i],d[i+1],d[i+2]),lo=Math.min(d[i],d[i+1],d[i+2]);max=Math.max(max,hi);if(hi>=70)bright++;if(hi>=46&&hi-lo>=26)colored++;}
-            return {sampleCount:(u-l)*(v-t), bright,colored,max, bounds:{l,t,u,v}};
+            const width=u-l,height=v-t,d=g.getImageData(l,t,width,height).data;
+            let bright=0,colored=0,max=0;const brightSamples=[],coloredSamples=[];
+            for(let py=t;py<v;py++)for(let px=l;px<u;px++){
+              const i=((py-t)*width+(px-l))*4;
+              if(d[i+3]<32)continue;
+              const hi=Math.max(d[i],d[i+1],d[i+2]),lo=Math.min(d[i],d[i+1],d[i+2]);
+              max=Math.max(max,hi);
+              const point={x:px,y:py,canvasX:(px+.5)/sx,canvasY:(py+.5)/sy,
+                pageX:r.x+(px+.5)/sx,pageY:r.y+(py+.5)/sy,rgb:[d[i],d[i+1],d[i+2]]};
+              if(hi>=70){bright++;if(brightSamples.length<8)brightSamples.push(point);}
+              if(hi>=46&&hi-lo>=26){colored++;if(coloredSamples.length<8)coloredSamples.push(point);}
+            }
+            return {sampleCount:width*height,bright,colored,max,bounds:{l,t,u,v},brightSamples,coloredSamples};
           },box);
 
-          const residualGroups=Object.entries(fixture.groups).filter(([g])=>
-            (!offline||g!=='n01-photo-cathode')&&
-            (fixture.preset!=='photoelectric-same-frequency-bright'||g==='n01-photo-reference'));
+          const residualGroups=Object.entries(fixture.groups);
           assert.ok(residualGroups.length,'empty residual group');
           for (const [groupId, inputKey] of residualGroups) {
             const testId = 'direct-scalar-' + groupId;
@@ -189,7 +198,7 @@ async function main() {
             const popupBox=await popup.boundingBox();
             const rawEditor=await rawInk(popupBox);
             const nativeFieldHit=await field.evaluate(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===el});
-            assert.ok(nativeFieldHit,inputKey+' actual field hidden after scrolling');
+            if(!nativeFieldHit)row.errors.push(inputKey+' actual field hidden after scrolling');
             const actualFields=popup.locator('input,select');
             const fieldCount=await actualFields.count(),fullNativeLabels=[];
             for(let i=0;i<fieldCount;i++){
@@ -224,7 +233,7 @@ async function main() {
           }
           assert.deepEqual(invariants(await read()),invariants(before),'presentation exit preserves authored physical state');
           assert.deepEqual(row.errors,[]);
-          row.status=row.title?.fullTextVisible&&Object.values(row.groups).every(g=>[g.rawClosed,g.rawEditor].every(r=>r&&r.bright===0&&r.colored===0))?'PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR':'HOLD_SCOPED_VISIBLE_OWNER_OVERLAP';
+          row.status=row.errors.length===0&&row.title?.fullTextVisible&&Object.values(row.groups).every(g=>[g.rawClosed,g.rawEditor].every(r=>r&&r.bright===0&&r.colored===0))?'PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR':'HOLD_SCOPED_VISIBLE_OWNER_OVERLAP';
         } catch (error) {
           row.error = String(error.stack ?? error);
           await capture('HOLD').catch(() => {});
@@ -242,7 +251,7 @@ async function main() {
     await browser.close();
     await new Promise(resolve => site.server.close(resolve));
   }
-  console.log(JSON.stringify(report.rows.map(({preset,host,status,error,pinnedSameFrequencyPredicate,title})=>({preset,host,status,error,pinnedSameFrequencyPredicate,title}))));
+  console.log(JSON.stringify(report.rows.map(row=>({preset:row.preset,host:row.host,status:row.status,error:row.error,pinnedSameFrequencyPredicate:row.pinnedSameFrequencyPredicate,titleVisible:row.title?.fullTextVisible,canvasBox:row.canvasBox,errors:row.errors,groups:Object.fromEntries(Object.entries(row.groups).map(([id,g])=>[id,{box:g.box,fieldBox:g.fieldBox,popupBox:g.popupBox,rawClosed:g.rawClosed&&{bright:g.rawClosed.bright,colored:g.rawClosed.colored,max:g.rawClosed.max,brightSamples:g.rawClosed.brightSamples?.slice(0,4),coloredSamples:g.rawClosed.coloredSamples?.slice(0,4)},rawEditor:g.rawEditor&&{bright:g.rawEditor.bright,colored:g.rawEditor.colored,max:g.rawEditor.max,brightSamples:g.rawEditor.brightSamples?.slice(0,4),coloredSamples:g.rawEditor.coloredSamples?.slice(0,4)},nativeFieldHit:g.nativeFieldHit,labels:g.fullNativeLabels?.map(m=>({key:m?.key,label:m?.label,visible:m?.visible}))}]))}))));
   if (report.status !== 'PASS_SCOPED_VISIBLE_OWNER_AND_EDITOR_CLEAR') process.exitCode = 1;
 }
 main().catch(error => {console.error(error);process.exitCode = 1;});
