@@ -1,0 +1,334 @@
+{
+  "source": "1661574cf0236d6d955e243ebcbedb060e22b218",
+  "model": "modern-photoelectric-compton",
+  "preset": "photoelectric-same-frequency-bright",
+  "viewport": {
+    "width": 390,
+    "height": 640,
+    "deviceScaleFactor": 2
+  },
+  "scope": "One approved visible-light classroom preset at the new exact 390x640 compact presentation boundary on Web. Read-only owner open/close; no input apply, physics mode change, play, step, time advance, Compton, non-visible preset, hardware claim, or count promotion. The disconnected file-host attempt was blocked by the cloud Chromium administrator before page load and is retained as a separate HOLD.",
+  "fileHostBoundary": {
+    "status": "BLOCKED_BY_BROWSER_ADMINISTRATOR_POLICY",
+    "evidence": "The only file:// attempt was on the baseline export and returned net::ERR_BLOCKED_BY_ADMINISTRATOR before page load. This candidate export was not retried after that policy block.",
+    "observedBlockedBaseline": {
+      "bytes": 2185770,
+      "sha256": "7d43e4856f51b49bba36cc38aba01464c335fde01bfa147557a4244d38f67ee9"
+    },
+    "currentCandidateExport": {
+      "file": "photoelectric-same-frequency-bright.html",
+      "bytes": 2186336,
+      "sha256": "bf2b64d2c4fe59a0d92af6eac15e6e3154fd23ed83871996e188a0bfd8b8eef9"
+    }
+  },
+  "status": "HOLD_FILE_HOST_BROWSER_POLICY",
+  "browser": {
+    "engine": "Chromium",
+    "version": "156.0.8078.79"
+  },
+  "export": {
+    "file": "photoelectric-same-frequency-bright.html",
+    "bytes": 2186336,
+    "sha256": "bf2b64d2c4fe59a0d92af6eac15e6e3154fd23ed83871996e188a0bfd8b8eef9"
+  },
+  "rows": [
+    {
+      "host": "web",
+      "preset": "photoelectric-same-frequency-bright",
+      "viewport": {
+        "width": 390,
+        "height": 640
+      },
+      "status": "PASS_SCOPED_N01_VISIBLE_OWNER_390x640",
+      "groups": {
+        "n01-photo-source": {
+          "box": {
+            "x": 101,
+            "y": 114,
+            "width": 64.015625,
+            "height": 30
+          },
+          "value": "3",
+          "inputKey": "intensityRel",
+          "fieldBox": {
+            "x": 110,
+            "y": 415,
+            "width": 31.984375,
+            "height": 24
+          },
+          "popupBox": {
+            "x": 101,
+            "y": 384,
+            "width": 92,
+            "height": 68
+          },
+          "rawClosed": {
+            "bright": 0,
+            "colored": 0,
+            "bounds": {
+              "left": 200,
+              "top": 10,
+              "right": 328,
+              "bottom": 70
+            }
+          },
+          "rawEditor": {
+            "bright": 0,
+            "colored": 0,
+            "bounds": {
+              "left": 200,
+              "top": 550,
+              "right": 384,
+              "bottom": 686
+            }
+          },
+          "nativeLabels": [
+            {
+              "key": "direct-scalar-value-intensityRel",
+              "label": "相对光强 P",
+              "scrollTop": 0,
+              "scrollHeight": 66,
+              "scrollBox": {
+                "top": 384,
+                "bottom": 452,
+                "height": 68
+              },
+              "labelBox": {
+                "top": 393,
+                "bottom": 411,
+                "height": 18
+              },
+              "controlBox": {
+                "left": 110,
+                "right": 141.984375,
+                "top": 415,
+                "bottom": 439,
+                "height": 24
+              },
+              "hitTarget": "<input id=\"_r_1_intensityRel\" data-testid=\"direct-scalar-value-intensityRel\" required=\"\" min=\"0\" max=\"3\" step=\"0.1\" type=\"number\" value=\"3\" name=\"intensityRel\" style=\"width: 100%; ",
+              "visible": true
+            }
+          ]
+        },
+        "n01-photo-cathode": {
+          "box": {
+            "x": 18,
+            "y": 114,
+            "width": 64.015625,
+            "height": 30
+          },
+          "value": "Na",
+          "inputKey": "cathodeMetal",
+          "fieldBox": {
+            "x": 27,
+            "y": 415,
+            "width": 31.984375,
+            "height": 22
+          },
+          "popupBox": {
+            "x": 18,
+            "y": 384,
+            "width": 92,
+            "height": 66
+          },
+          "rawClosed": {
+            "bright": 0,
+            "colored": 0,
+            "bounds": {
+              "left": 34,
+              "top": 10,
+              "right": 162,
+              "bottom": 70
+            }
+          },
+          "rawEditor": {
+            "bright": 0,
+            "colored": 0,
+            "bounds": {
+              "left": 34,
+              "top": 550,
+              "right": 218,
+              "bottom": 682
+            }
+          },
+          "nativeLabels": [
+            {
+              "key": "direct-scalar-value-cathodeMetal",
+              "label": "阴极金属材料",
+              "scrollTop": 0,
+              "scrollHeight": 64,
+              "scrollBox": {
+                "top": 384,
+                "bottom": 450,
+                "height": 66
+              },
+              "labelBox": {
+                "top": 393,
+                "bottom": 411,
+                "height": 18
+              },
+              "controlBox": {
+                "left": 27,
+                "right": 58.984375,
+                "top": 415,
+                "bottom": 437,
+                "height": 22
+              },
+              "hitTarget": "<select id=\"_r_1_cathodeMetal\" data-testid=\"direct-scalar-value-cathodeMetal\" name=\"cathodeMetal\" style=\"width: 100%; min-width: 0px; background: var(--pf-canvas-bg); color: var(--",
+              "visible": true
+            }
+          ]
+        },
+        "n01-photo-reference": {
+          "box": {
+            "x": 18,
+            "y": 404,
+            "width": 76.015625,
+            "height": 30
+          },
+          "value": "1",
+          "inputKey": "refIntensityRel",
+          "fieldBox": {
+            "x": 27,
+            "y": 422,
+            "width": 47.984375,
+            "height": 24
+          },
+          "popupBox": {
+            "x": 18,
+            "y": 384,
+            "width": 108,
+            "height": 75
+          },
+          "rawClosed": {
+            "bright": 0,
+            "colored": 0,
+            "bounds": {
+              "left": 34,
+              "top": 590,
+              "right": 186,
+              "bottom": 650
+            }
+          },
+          "rawEditor": {
+            "bright": 0,
+            "colored": 0,
+            "bounds": {
+              "left": 34,
+              "top": 550,
+              "right": 250,
+              "bottom": 700
+            }
+          },
+          "nativeLabels": [
+            {
+              "key": "direct-scalar-value-freezeRefEnabled",
+              "label": "同材料参考曲线",
+              "scrollTop": 5,
+              "scrollHeight": 200,
+              "scrollBox": {
+                "top": 384,
+                "bottom": 459,
+                "height": 75
+              },
+              "labelBox": {
+                "top": 388,
+                "bottom": 406,
+                "height": 18
+              },
+              "controlBox": {
+                "left": 27,
+                "right": 46,
+                "top": 410,
+                "bottom": 429,
+                "height": 19
+              },
+              "hitTarget": "<input id=\"_r_1_freezeRefEnabled\" data-testid=\"direct-scalar-value-freezeRefEnabled\" type=\"checkbox\" checked=\"\" name=\"freezeRefEnabled\" style=\"justify-self: start; width: 19px; hei",
+              "visible": true
+            },
+            {
+              "key": "direct-scalar-value-refWavelengthNm",
+              "label": "参考波长 λ_ref (nm)",
+              "scrollTop": 53,
+              "scrollHeight": 200,
+              "scrollBox": {
+                "top": 384,
+                "bottom": 459,
+                "height": 75
+              },
+              "labelBox": {
+                "top": 388,
+                "bottom": 424,
+                "height": 36
+              },
+              "controlBox": {
+                "left": 27,
+                "right": 74.984375,
+                "top": 428,
+                "bottom": 452,
+                "height": 24
+              },
+              "hitTarget": "<input id=\"_r_1_refWavelengthNm\" data-testid=\"direct-scalar-value-refWavelengthNm\" required=\"\" min=\"200\" max=\"750\" step=\"5\" type=\"number\" value=\"405\" name=\"refWavelengthNm\" style=\"",
+              "visible": true
+            },
+            {
+              "key": "direct-scalar-value-refIntensityRel",
+              "label": "同材料参考光强 P_ref",
+              "scrollTop": 121,
+              "scrollHeight": 200,
+              "scrollBox": {
+                "top": 384,
+                "bottom": 459,
+                "height": 75
+              },
+              "labelBox": {
+                "top": 388,
+                "bottom": 424,
+                "height": 36
+              },
+              "controlBox": {
+                "left": 27,
+                "right": 74.984375,
+                "top": 428,
+                "bottom": 452,
+                "height": 24
+              },
+              "hitTarget": "<input id=\"_r_1_refIntensityRel\" data-testid=\"direct-scalar-value-refIntensityRel\" required=\"\" min=\"0\" max=\"3\" step=\"0.1\" type=\"number\" value=\"1\" name=\"refIntensityRel\" style=\"widt",
+              "visible": true
+            }
+          ]
+        }
+      },
+      "errors": [],
+      "screenshots": [
+        {
+          "file": "photoelectric-same-frequency-bright-web-n01-photo-source-opened.png",
+          "bytes": 359005,
+          "sha256": "7879d3964c4cfdcd65a88455b6b1550fe3598f87c5c786ead2706438b423cfee"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-web-n01-photo-cathode-opened.png",
+          "bytes": 357299,
+          "sha256": "02b3d2ce9926b5fa87b8c95d739a3fe3627918fe909b2029f6b40e29ae88611a"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-web-n01-photo-reference-opened.png",
+          "bytes": 357417,
+          "sha256": "0281dbbc7efd80e351b79031b0eb0810d175da895c05bb4f59363b77df8e70c2"
+        },
+        {
+          "file": "photoelectric-same-frequency-bright-web-stage-owner.png",
+          "bytes": 355972,
+          "sha256": "47da5be41aa7a62f44fd5ccabf6d678dfedabf3cd0ff0c1308ab178df58744a6"
+        }
+      ],
+      "canvasBox": {
+        "x": 1,
+        "y": 109,
+        "width": 390,
+        "height": 350
+      }
+    }
+  ],
+  "errors": []
+}
