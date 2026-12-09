@@ -78,10 +78,9 @@ interface SnapshotFrame {
 
 const FIXED_DT = 1 / 240;
 const FILE_DIRECT_OWNER_LAYOUT_CONTEXT: DirectScalarLayoutContext = { host: 'file-origin' };
-function explicitFileOwnerLayout(modelId:string,mode:unknown):DirectScalarLayoutContext|undefined {
+function explicitFileOwnerLayout(mode:unknown,atomic:boolean,binary:boolean):DirectScalarLayoutContext|undefined {
   if(globalThis.location?.protocol!=='file:')return undefined;
-  return (modelId==='modern-rutherford-bohr'&&mode==='bohr')||
-    (modelId==='astro-orbital-mechanics'&&mode==='binary-lagrange')?FILE_DIRECT_OWNER_LAYOUT_CONTEXT:undefined;
+  return (atomic&&mode==='bohr')||(binary&&mode==='binary-lagrange')?FILE_DIRECT_OWNER_LAYOUT_CONTEXT:undefined;
 }
 const B4_STANDALONE_HAN_FAMILY = 'PhysForge B4 Standalone Han';
 const SNAPSHOT_INTERVAL = 1 / 60;
@@ -597,7 +596,7 @@ export const SingleFileApp: React.FC = () => {
       const layerSet=new Set(layers);
       const editable=!!frame && frame.t === 0 && !latestRef.current.isPlaying && scrub === null && !masked;
       directScalarSurface.current = { source, params:pm, viewport:vp, layers:layerSet, editable,
-        layoutContext:explicitFileOwnerLayout(source.meta.id,pm.mode),
+        layoutContext:explicitFileOwnerLayout(pm.mode,atomicSlice,astroScope),
         handles:editable&&drawState!==null ? visibleControlHandles(source.getControlHandles?.(drawState,pm,vp)??[],layerSet) : []};
       positionDirectScalarControls(directScalarRoot.current, directScalarSurface.current);
     }
@@ -1365,7 +1364,7 @@ export const SingleFileApp: React.FC = () => {
             {!isPlaying && scrubTime === null && !poeMasked && (targetPlugin as SimulationPluginV2).getDirectScalarGroups && (
               <DirectScalarControls key={String(params.mode??params.sceneMode??'')} source={targetPlugin as SimulationPluginV2}
                 params={params} rootRef={directScalarRoot} surfaceRef={directScalarSurface}
-                layoutContext={explicitFileOwnerLayout(targetPlugin.meta.id,params.mode)}
+                layoutContext={explicitFileOwnerLayout(params.mode,atomicSlice,astroScope)}
                 onCommit={(key,value)=>{
                   const cur=latestRef.current,last=snapshotsRef.current.at(-1);
                   if(cur.isPlaying||cur.scrubTime!==null||last?.t!==0)return;
