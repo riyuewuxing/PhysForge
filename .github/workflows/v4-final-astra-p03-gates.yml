@@ -1,0 +1,164 @@
+name: P03 joint classroom, platform and packaging gates
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p03-20261209']
+    paths: ['.github/workflows/v4-final-astra-p03-gates.yml']
+permissions: {contents: read, actions: read}
+env:
+  PF_UI_PRODUCT: '78617c025a095867e43d5e3ec05f995f8f43015d'
+  VITE_BASE_PATH: /PhysForge/
+  PF_SHELL_EXPECTED_ENTRY: '/PhysForge/assets/index-CzKmvdtc.js'
+jobs:
+  gated:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [compact, b4-cap, vault-byok-mock, route-subpath, route-root, platform-units, gold-review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Verify public scope and remove isolated registry/catalog references before installing anything
+        run: |
+          test "$GITHUB_REPOSITORY" = riyuewuxing/PhysForge
+          test "$GITHUB_REF" = refs/heads/cloud/v4-final-astra-p03-20261209
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          git config --local core.sparseCheckoutCone false
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {execFileSync} from 'node:child_process';
+          assert.deepEqual(execFileSync('git',['sparse-checkout','list'],{encoding:'utf8'}).trim().split(/\r?\n/),
+            ['/*','!/simulations/stse-em-launch-regen-brake/']);
+          assert.equal(execFileSync('git',['config','--get','core.sparseCheckoutCone'],{encoding:'utf8'}).trim(),'false');
+          JS
+          mkdir -p artifacts/premerge
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: p03-integrated-dist
+          repository: riyuewuxing/PhysForge
+          run-id: 48325062422
+          github-token: ${{ github.token }}
+          path: apps/web/dist/
+      - name: Verify byte-exact integrated dist and product dependency trees
+        run: |
+          test "$(git rev-parse HEAD:apps)" = "$(git rev-parse ${PF_UI_PRODUCT}:apps)"
+          test "$(git rev-parse HEAD:packages)" = "$(git rev-parse ${PF_UI_PRODUCT}:packages)"
+          test "$(git rev-parse HEAD:simulations)" = "$(git rev-parse ${PF_UI_PRODUCT}:simulations)"
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          echo 'c48d82032ad64ce311109b54054fbc6dd6b2f0195b8f5267850c373449284a01  artifacts/premerge/dist.SHA256SUMS' | sha256sum -c
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Verify reference fonts and native browser
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache "$HOME/.local/share/fonts/physforge"
+          if command -v google-chrome >/dev/null; then google-chrome --version; else pnpm exec playwright install --with-deps chromium; fi
+      - name: Run compact thermal and safe Bohr on genuine Web and disconnected HTML
+        if: matrix.lane == 'compact'
+        run: |
+          mkdir -p artifacts/p03-compact
+          for spec in thermo-cycles-kinetic-md:carnot-ideal-cycle modern-rutherford-bohr:bohr-balmer-ensemble-vs-single modern-rutherford-bohr:bohr-photon-vs-electron-excitation; do
+            model="${spec%%:*}"; preset="${spec#*:}"
+            node apps/singlefile-exporter/export.mjs --model "$model" --preset "$preset" --out "$PWD/artifacts/p03-compact/$preset.html"
+          done
+          sha256sum artifacts/p03-compact/*.html > artifacts/p03-compact/export-digests.txt
+          node --check scripts/audit-v4-p03-compact.mjs
+          timeout 640 node scripts/audit-v4-p03-compact.mjs
+      - name: Reproduce both near-limit single-file originals without relaxing cap
+        if: matrix.lane == 'b4-cap'
+        run: |
+          mkdir -p artifacts/b4-size-fixtures-r678
+          node scripts/audit-v4-p03-b4-cap.mjs
+      - name: Workspace Vault archive, ciphertext and mocked-only BYOK in actual browser
+        if: matrix.lane == 'vault-byok-mock'
+        run: |
+          pnpm --filter @physforge/web exec vite preview --base /PhysForge/ --host 127.0.0.1 --port 4173 --strictPort > /tmp/p03-preview.log 2>&1 &
+          pid=$!; trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do if curl -sf http://127.0.0.1:4173/PhysForge/ >/dev/null; then break; fi; sleep 1; done
+          node --check scripts/audit-v4-p03-byok-fixture.mjs
+          node scripts/audit-v4-p03-byok-fixture.mjs & a=$!
+          node scripts/audit-v4-p03-vault-fixture.mjs & b=$!
+          e1=0; e2=0; wait "$a" || e1=$?; wait "$b" || e2=$?
+          test "$e1" -eq 0 && test "$e2" -eq 0
+      - name: Distinct root and Pages route preflights, body entry size, live benign classrooms
+        if: startsWith(matrix.lane, 'route-')
+        env:
+          PF_E2E_BASE_PATH: ${{ matrix.lane == 'route-root' && '/' || '/PhysForge/' }}
+          PF_ROUTE_PREFLIGHT_OUT: artifacts/p03-route
+        run: |
+          if test "$PF_E2E_BASE_PATH" = /; then VITE_BASE_PATH=/ pnpm --filter @physforge/web build; fi
+          node scripts/e2e-base-route-smoke.mjs
+      - name: Exact case-discovered Vault, mock provider, export and hybrid camera unit contracts
+        if: matrix.lane == 'platform-units'
+        run: |
+          mkdir -p artifacts/p03-units
+          node scripts/audit-v4-p03-platform-tests.mjs
+      - uses: actions/download-artifact@v4
+        if: matrix.lane == 'gold-review'
+        with:
+          name: p03-build-gold-originals
+          repository: riyuewuxing/PhysForge
+          run-id: 48325062422
+          github-token: ${{ github.token }}
+          path: artifacts/p03-gold-input/
+      - name: Verify original byte hashes and render actual side-by-side review copies
+        if: matrix.lane == 'gold-review'
+        run: python3 scripts/v4-p03-gold-review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p03-${{ matrix.lane }}
+          path: |
+            artifacts/premerge/
+            artifacts/p03-compact/
+            artifacts/b4-size-fixtures-r678/
+            artifacts/byok-audit/
+            artifacts/p03-route/
+            artifacts/p03-units/
+            artifacts/p03-gold-review/
+          if-no-files-found: error
+          retention-days: 14
