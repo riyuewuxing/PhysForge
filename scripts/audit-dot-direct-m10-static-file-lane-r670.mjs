@@ -16,7 +16,7 @@ const PRESET = 'binary-lagrange-roche';
 const MODE = 'binary-lagrange';
 const OWNER_ID = 'direct-scalar-binary-system-inputs';
 const EXPECTED_BLOBS = {
-  'simulations/astro-orbital-mechanics/plugin.ts': '565ea31bfbbb0209894b4cd738dcf44adf227897',
+  'simulations/astro-orbital-mechanics/plugin.ts': 'bc06ffb4aaf5155e4b57e1114dbf2b6a702ce257',
   'apps/singlefile-exporter/src/SingleFileApp.tsx': '74c22781c93337dca066b22ae2c88192dfdc5e59',
   'apps/web/src/components/DirectScalarControls.tsx': 'd945bda06657007561fe8df7c890d5403dbf86a3',
   'apps/singlefile-exporter/export.mjs': '0e8099e5bec793ccf75c72a2d57f983a6eec17bc',

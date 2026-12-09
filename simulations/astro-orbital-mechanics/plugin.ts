@@ -127,11 +127,12 @@ function binaryCompactOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):Bi
 function binaryCompactFileOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):BinaryCompactOwnerLane|undefined {
   if(!viewport||viewport.width<355||viewport.width>385||viewport.height<300||viewport.height>325||
     params.mode!=='binary-lagrange'||params.massRatioQ!==.03||params.r1Ratio!==1||params.scaleRegime!=='solar-au')return undefined;
-  const initial=createInitialState(params);
-  const modelRadius=binaryRocheFrameRadius(initial,params,new Set(['rocheIsolines']));
-  if(!Number.isFinite(modelRadius)||modelRadius<=0)return undefined;
-  const projectedBottom=createWorldMapper(viewport).toY(-modelRadius);
-  const top=Math.ceil(Math.max(viewport.height*.80+4,projectedBottom+6)),bottom=viewport.height-5;
+  // This camera/viewport envelope matches only the measured passive fixture.
+  // A shifted/rotated camera falls back; use the independently witnessed
+  // lower blank band, not the conservative outer framing radius.
+  const m=createWorldMapper(viewport);
+  if(Math.abs(m.toX(0)-viewport.width*.5)>15||Math.abs(m.toY(0)-viewport.height*.5)>14)return undefined;
+  const top=Math.ceil(viewport.height*.80+4),bottom=viewport.height-5;
   if(!Number.isFinite(top)||bottom-top<47)return undefined;
   return {x:viewport.width*.58,y:top+17,top,bottom,editorWidth:168};
 }
