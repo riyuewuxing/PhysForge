@@ -56,18 +56,18 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     element('battery',pt(L,T),pt(L,B));text(L+.27,.83,'E='+fmt(E,2)+' V','ink','start');
     line(L,B,R,B);
   }
-  function axes(xMax:number,yMax:number,xLabel:string,yLabel:string){
+  function axes(xMax:number,yMax:number,xLabel:string,yLabel:string,emfCompact=false){
     const l=-1.72,r=1.62,b=-1.40,t=-.20;
     const dx=nice(xMax),dy=nice(yMax),xm=Math.ceil(xMax/dx)*dx,ym=Math.ceil(yMax/dy)*dy;
     const map=(x:number,y:number)=>pt(l+x/xm*(r-l),b+y/ym*(t-b));
     add({kind:'arrow',x1:l,y1:b,x2:r+.11,y2:b});
     add({kind:'arrow',x1:l,y1:b,x2:l,y2:t+.10});
-    text(r+.08,b-.17,xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
+    text(r+.08,b-(emfCompact?.38:.17),xLabel,'ink','end');text(l,t+(compact?.08:.16),yLabel,'ink','start');
     for(let i=0;i<=Math.round(xm/dx);i++){
-      const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);text(p.x,b-.085,fmt(i*dx),'muted');
+      const p=map(i*dx,0);line(p.x,b-.02,p.x,b+.02);if(!emfCompact||i===0||i===Math.round(xm/dx))text(p.x,b-.085,fmt(i*dx),'muted');
     }
     for(let i=0;i<=Math.round(ym/dy);i++){
-      const p=map(0,i*dy);line(l-.02,p.y,l+.02,p.y);text(l-.06,p.y,fmt(i*dy),'muted','end');
+      const p=map(0,i*dy);line(l-.02,p.y,l+.02,p.y);if(!emfCompact||i===Math.round(ym/dy))text(l-.06,p.y,fmt(i*dy),'muted','end');
     }
     return {map,xm,ym};
   }
@@ -83,15 +83,15 @@ export function electricalItems(s:ElectricalErrorState,q:ElectricalErrorParams,v
     const e=s.emfSummary;
     text(0,compact?.14:.04,'真值 E='+fmt(q.emfVolts)+' V  r='+fmt(q.rInternalOhm)+' Ω    拟合 E='+fmt(e.eFittedV,4)+' V  r='+fmt(e.rFittedOhm,4)+' Ω','selected');
     const xmax=Math.max(.1,...e.uiCurve.map(p=>p.currentA))*1.1;
-    const a=axes(xmax,Math.max(q.emfVolts,e.eFittedV),'I / A','U / V');
+    const a=axes(xmax,Math.max(q.emfVolts,e.eFittedV),'I / A','U / V',compact);
     const end=Math.min(a.xm,e.eFittedV/e.rFittedOhm);
     const refEnd=Math.min(a.xm,q.emfVolts/q.rInternalOhm);
     add({kind:'polyline',points:[a.map(0,q.emfVolts),a.map(refEnd,Math.max(0,q.emfVolts-q.rInternalOhm*refEnd))],dashed:true},'reference');
     add({kind:'polyline',points:[a.map(0,e.eFittedV),a.map(end,Math.max(0,e.eFittedV-e.rFittedOhm*end))]},'fit');
     for(const p of e.uiCurve){const d=a.map(p.currentA,p.voltageV);dot(d.x,d.y,'measured',.027);}
-    line(-1.65,-1.75,-1.42,-1.75,'reference',true);text(-1.35,-1.75,'理想参照','reference','start');
-    line(-.48,-1.75,-.25,-1.75,'fit');text(-.18,-1.75,'实测拟合','fit','start');
-    dot(.83,-1.75,'measured');text(.9,-1.75,'MNA 测点','measured','start');
+    line(-1.65,(compact?-2.03:-1.75),-1.42,(compact?-2.03:-1.75),'reference',true);text(-1.35,(compact?-2.03:-1.75),'理想参照','reference','start');
+    line(-.48,(compact?-2.03:-1.75),-.25,(compact?-2.03:-1.75),'fit');text(-.18,(compact?-2.03:-1.75),'实测拟合','fit','start');
+    dot(.83,(compact?-2.03:-1.75),'measured');text(.9,(compact?-2.03:-1.75),'MNA 测点','measured','start');
   }else if(q.mode==='bulb-iv-curve'){
     const f=s.bulbOperatingPoint.tap;
     supply(q.emfVolts);
