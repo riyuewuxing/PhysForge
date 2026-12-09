@@ -34,38 +34,15 @@
   "rows": [
     {
       "class": "G",
-      "status": "PASS_SCOPED_READ_ONLY",
-      "host": "Web + disconnected file",
-      "model": "stse-gravity-assist-rendezvous",
-      "preset": "rendezvous-prograde-paradox",
-      "state": {
-        "mode": "rendezvous",
-        "outerTime": 0
-      },
-      "viewport": {
-        "web": "loaded 1440×900 then resized to 390×844 before measurement",
-        "file": "390×844"
-      },
-      "owner": {
-        "testId": "direct-scalar-rendezvous-burn-choice",
-        "visible": true,
-        "expanded": false,
-        "minimumCssBox": [
-          40,
-          28
-        ],
-        "centerInsideCanvas": true,
-        "elementFromPointTopmost": true
-      },
-      "edit": "none; owner was not opened or actuated",
-      "proof": "run success implies both host rows passed the runner's hit/visibility/state invariants"
+      "status": "NOT_TESTED",
+      "reason": "R602 did not drag or otherwise edit a geometry handle; the passive owner hit below is not counted as a geometry edit."
     },
     {
       "class": "S",
       "status": "NOT_CHANGED_BY_DESIGN",
       "host": "Web + disconnected file",
       "state": "outerTime=0",
-      "control": "same closed owner; no numeric editor opened",
+      "control": "same closed local owner; no numeric editor opened",
       "edit": "no scalar value changed"
     },
     {
@@ -81,7 +58,28 @@
       "class": "O",
       "status": "PASS_SCOPED_READ_ONLY",
       "host": "Web + disconnected file",
-      "state": "outerTime=0",
+      "model": "stse-gravity-assist-rendezvous",
+      "preset": "rendezvous-prograde-paradox",
+      "state": {
+        "mode": "rendezvous",
+        "outerTime": 0
+      },
+      "viewport": {
+        "web": "loaded 1440×900 then resized to 390×844 before measurement",
+        "file": "390×844"
+      },
+      "ownerProof": {
+        "testId": "direct-scalar-rendezvous-burn-choice",
+        "visible": true,
+        "expanded": false,
+        "minimumCssBox": [
+          40,
+          28
+        ],
+        "centerInsideCanvas": true,
+        "elementFromPointTopmost": true,
+        "edit": "none; not opened or actuated"
+      },
       "readouts": [
         "orbitCompareRendered frame",
         "orbitCompareViewport",
@@ -101,7 +99,7 @@
     {
       "item": "Exact expected wording of the phase/non-docking label",
       "status": "NOT_ASSERTED_BY_RUNNER",
-      "reason": "R602 captures owner.innerText and screenshots but has no expected-label string assertion. The artifact is retained; this audit did not expand the ZIP to visually inspect those PNGs. Reuse/inspect the existing artifact before any decision; no rerun is warranted for this gap."
+      "reason": "R602 captures owner.innerText and screenshots but does not assert an expected label string. The artifact is retained; this audit did not expand the ZIP for visual PNG review. Reuse/inspect the existing artifact before deciding; no rerun is warranted."
     }
   ],
   "conflictCheck": {
