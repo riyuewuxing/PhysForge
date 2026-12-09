@@ -7,14 +7,14 @@ Audit candidate only. Runtime is **NOT_RUN**; no browser, Web build, offline bui
 - Canonical source branch at task start: `cloud/v4-direct-manipulation-dot`
 - Canonical HEAD at task start: R508 `1c144fb69601b72afcae4bc68731c413665791c1`
 - Isolated candidate branch: `cloud/v4-direct-dot-e07-sawtooth-r508`
-- Candidate HEAD after the audit script: `5cbd202c91318ca080fdb153ec811d9fda00f2eb`
+- Script-bearing commit (after the scoped audit correction): `5cbd202c91318ca080fdb153ec811d9fda00f2eb`
 - Script: [`scripts/audit-dot-direct-e07-sawtooth.mjs`](https://github.com/riyuewuxing/PhysForge/blob/cloud/v4-direct-dot-e07-sawtooth-r508/scripts/audit-dot-direct-e07-sawtooth.mjs)
 - Script blob SHA: `7c8973a6ba32f3ae6abf8bc4ed2b765aee50c73f`
 - Script was fetched back from GitHub byte-for-byte and passed `node --input-type=module --check` via stdin.
 
 ## Why this row
 
-The R508 preset ledger leaves only `sawtooth-wave-rms` without Web/file scoped evidence among the intended synthetic teaching waveform rows. Sine, half-wave, full-wave and duty-square already have paired evidence; this audit does not replay them. The separate `dc-ac-superposition` row also remains NOT_RUN and is outside this assignment.
+The R508 preset ledger shows `sawtooth-wave-rms` remains Web/file NOT_RUN. Sine, half-wave, full-wave and duty-square already have paired evidence; this audit does not replay them. The separate `dc-ac-superposition` row also remains NOT_RUN and is outside this assignment.
 
 The current authored preset is `turnsN=10, magneticB=0.5 T, coilAreaS=0.2 m², freqHz=2 Hz, loadR=10 Ω`. The engine defines sawtooth load `u=Um(2φ−1)`, exact RMS `|Um|/√3`, and a sinusoidal coil reference `e=Um sin(2πφ)`, `Φ=BS cos(2πφ)`. The UI text identifies this as an independent synthetic teaching waveform, not output from the rotating coil.
 
