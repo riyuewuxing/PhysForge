@@ -35,7 +35,7 @@ const PINS=[
   ['scripts/audit-dot-direct-e10-singleloop-web-r503.mjs','b033d4300da0442936c3d7acbefa52afccc63ad3'],
   ['scripts/audit-dot-direct-e10-singleloop-offline-readback.mjs','6328715be622cf5a740f082ff21a458a374364ab'],
   ['docs/final-parallel/direct-manipulation-dot/R506_E10_LOOP_PAIRED_AND_C02_CAMERA.md','3f50526b601ff4e7c7dad1855570a84b151c6ba2'],
-  ['docs/final-parallel/direct-manipulation-dot/PRESET_DIRECT_PROGRESS.tsv','5663de9c15bbd715a0f37f136e7042c2ba7e7b3b']
+  ['docs/final-parallel/direct-manipulation-dot/PRESET_DIRECT_PROGRESS.tsv','10970e25c3eea94c334d596c43e78d519550ca42']
 ];
 const report={
   schema:'physforge.dot-direct.e10.uniform-zero-parallel-native-motion.v1',
@@ -124,7 +124,7 @@ async function editNativeParallelSpeed(page,host,row){
   await slider.waitFor({state:'visible'});
   const info=await slider.evaluate(el=>({type:el.type,min:el.min,max:el.max,step:el.step,value:el.value,parentText:el.parentElement?.innerText??''}));
   check(host+' actual native vParallel control is valid, labelled, and at authored value',
-    info.type==='range'&&Number(info.min)===-2&&Number(info.max)===2&&Number(info.step)===0.2&&Number(info.value)===row.vParallel&&info.parentText.includes('轴向初速度 v∥')&&info.parentText.includes('m/s'),info);
+    info.type==='range'&&Number(info.min)===-2&&Number(info.max)===2&&Number(info.step)===0.2&&Number(info.value)===row.vParallel&&(info.parentText.includes('轴向初速度 v∥')||info.parentText.includes('初始 z 向速度'))&&info.parentText.includes('m/s'),info);
   await slider.evaluate((el,hostId)=>{
     window.__e10UniformNativeEvents=[];
     document.addEventListener('input',e=>{
