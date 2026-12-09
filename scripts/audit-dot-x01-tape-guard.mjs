@@ -49,14 +49,18 @@ try{
    if(host==='file'&&width===390&&process.env.GUARD_BASE!=='1'){
     assert.equal(row.tickLabels.length,4,'tiny file must show both true axis endpoints');
     row.measuredCircles=row.initial.circles.filter(x=>x.color==='#fbbf24'&&x.r===2);assert.equal(row.measuredCircles.length,6,'six actual measured dots must be drawn');
-    row.tapeSamples=row.initial.circles.filter(x=>x.color==='#0f172a'&&x.r===3);assert.equal(row.tapeSamples.length,7,'seven actual paper-tape dots must remain');
+    row.tapeSamples=row.initial.circles.filter(x=>x.color==='#0f172a'&&Math.abs(x.r-1.2)<1e-6);assert.equal(row.tapeSamples.length,7,'seven actual paper-tape dots must remain');
     const handle=row.initial.circles.filter(x=>x.color==='#fbbf24'&&x.r===7);assert.equal(handle.length,1,'actual visible zero control');
     row.handle=handle[0];const h=row.handle, hb={left:h.x-h.r,right:h.x+h.r,top:h.y-h.r,bottom:h.y+h.r};
+    for(let i=0;i<row.tapeSamples.length;i++){
+      const a=row.tapeSamples[i];assert.ok(Math.hypot(a.x-h.x,a.y-h.y)>=a.r+h.r+2,'zero handle must not obscure sample '+i);
+      for(let j=i+1;j<row.tapeSamples.length;j++){const b=row.tapeSamples[j];assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=a.r+b.r+1,'tape dots must be distinct');}
+    }
     row.rulerLabels=row.initial.compact.filter(x=>x.id.startsWith('ruler-tick-'));
     assert.ok(!row.rulerLabels.some(x=>x.id==='ruler-tick-0'),'remove only overlapping redundant ruler zero label');
     for(const a of row.rulerLabels)assert.ok(gap(a,hb)>=3,'ruler label must clear orange handle');
     const note=row.initial.compact.find(x=>x.id==='tape-note');assert.ok(note&&note.text.includes('黄柄=尺零（非测点）'));
-    assert.ok(note.left>=row.initial.canvas.left&&note.right<=row.initial.canvas.right,'tape note must fit');
+    assert.ok(note.left>=row.initial.canvas.left&&note.right<=row.initial.canvas.right,'tape note must fit');assert.ok(gap(note,hb)>=2,'note and control must not overlap');
     for(const a of row.rulerLabels)assert.ok(gap(a,note)>=4,'ruler labels and note must remain separated');
     for(let i=0;i<row.tickLabels.length;i++)for(let j=i+1;j<row.tickLabels.length;j++){
       let a=row.tickLabels[i],b=row.tickLabels[j];assert.ok(gap(a,b)>=4,'tiny numeric labels need >=4px gap: '+JSON.stringify([a,b]));
@@ -67,7 +71,17 @@ try{
    if(host==='web'&&width===390)assert.ok(row.tickLabels.length>4,'wide enough Web plot must retain all existing labels');
    row.semantic={tapeReadings:f.rawDots.length,forceMeasurements:f.curve.length,plottedMeasurements:f.measured.length,theoryF:f.analyticF,olsExtrapolatedF:f.fitF};
    const shot=async n=>{let b=await page.screenshot({animations:'disabled'}),file=host+'-'+width+'-'+n+'.png';fs.writeFileSync(path.join(out,file),b);row.shots.push({file,bytes:b.length,sha256:sha(b)})};
-   await shot('initial');let texts=row.initial.labels.filter(x=>/理论|OLS|拟合|逐差|加速度/.test(x.text));
+   await shot('initial');
+   if(host==='file'&&width===390&&process.env.GUARD_BASE!=='1'){
+    let h=row.handle;
+    assert.equal(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.getAttribute('data-testid'),h),'sf-canvas','actual shifted handle lies on input canvas');
+    await page.mouse.move(h.x,h.y);await page.mouse.down();await page.mouse.move(h.x+10,h.y,{steps:5});await page.mouse.up();
+    await page.waitForFunction(()=>{let d=JSON.parse(document.querySelector('[data-testid="sf-canvas"]')?.dataset.mechanicsErrorRendered||'null');return d&&Math.abs(d.offset)>0.01},{timeout:5000});
+    row.afterDrag=await page.evaluate(()=>window.__x01Read());
+    assert.deepEqual(row.afterDrag.frame.curve,row.initial.frame.curve);assert.deepEqual(row.afterDrag.frame.rawDots,row.initial.frame.rawDots);
+    assert.equal(row.afterDrag.frame.fitF,row.initial.frame.fitF);assert.equal(row.afterDrag.frame.t,0);await shot('handle-drag');
+   }
+   let texts=row.initial.labels.filter(x=>/理论|OLS|拟合|逐差|加速度/.test(x.text));
    row.scientificInk=texts.map(x=>({...x,insideCanvas:x.box.left>=row.initial.canvas.left&&x.box.right<=row.initial.canvas.right&&x.box.top>=row.initial.canvas.top&&x.box.bottom<=row.initial.canvas.bottom}));
    assert.ok(texts.length>0,'no science text captured');assert.deepEqual(row.errors,[]);
    if(host==='web'){
