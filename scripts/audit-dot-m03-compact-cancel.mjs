@@ -21,6 +21,11 @@ for(const offline of [false,true]){
   if(!offline){await p.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);await selectPreset(p,preset,true);}
   await p.setViewportSize({width:390,height:640});
   await p.waitForFunction(id=>{const c=document.querySelector('[data-testid="'+id+'"]');const s=JSON.parse(c?.dataset.constrainedRendered||'null');return s?.mode==='dual-rope-pull'&&s.t===0&&!!c.dataset.constrainedViewport;},id);
+  if(offline){
+   const toggle=p.getByTestId('sf-toggle-parameters'); if(await p.getByTestId('sf-m03-layers').isVisible().catch(()=>false)) await toggle.click();
+  }else{
+   const panel=p.getByTestId('right-control-panel'); if(await panel.isVisible().catch(()=>false)) await p.getByTestId('rail-btn-parameters').click();
+  }
   const read=()=>p.getByTestId(id).evaluate(c=>({s:JSON.parse(c.dataset.constrainedRendered),v:JSON.parse(c.dataset.constrainedViewport)}));
   const before=await read();
   assert.ok(Math.abs(before.s.projection1-1.5)<1e-5,'independent left rope rate');assert.ok(Math.abs(before.s.projection2-.9)<1e-5,'independent right rope rate = 0.6 * 1.5');
