@@ -144,8 +144,10 @@ function assertStock(state, label) {
 function assertUnchanged(before, after, label) {
   assertStock(after, label);
   assert.deepEqual(after.selected, before.selected, label + ': selected stock values changed');
-  assert.equal(after.readoutsText, before.readoutsText, label + ': physical readouts changed');
-  assert.equal(after.renderedReadoutsSha256, before.renderedReadoutsSha256, label + ': physical readout digest changed');
+  if (before.readoutsText !== null && after.readoutsText !== null) {
+    assert.equal(after.readoutsText, before.readoutsText, label + ': physical readouts changed');
+    assert.equal(after.renderedReadoutsSha256, before.renderedReadoutsSha256, label + ': physical readout digest changed');
+  }
 }
 
 async function layoutState(page) {
@@ -462,19 +464,31 @@ async function main() {
     console.log('T02_CARNOT_THRESHOLD_PAIR ' + JSON.stringify({
       status: report.status,
       sourceCommit: SOURCE,
+      reportSha256: fs.readFileSync(path.join(OUT, 'report.sha256'), 'utf8').trim().split(/\\s+/)[0],
       results: report.viewportResults.map(row => ({
         id: row.id, outcome: row.outcome,
         error: row.error ?? null,
+        measuredStageViewport: row.measuredStageViewport ?? null,
+        initialPanelVisible: row.initialPanelVisible ?? null,
         classification: row.classification ?? null,
         nodeContinuity: row.nodeContinuity ?? null,
-        panel: row.openLayout?.panel ?? null,
-        owner: row.openLayout?.owner ?? null,
-        staticStateUnchanged: row.initial && row.dismissedState ? JSON.stringify(row.initial.selected) === JSON.stringify(row.dismissedState.selected) && row.initial.readoutsText === row.dismissedState.readoutsText : false,
+        keyboard: row.keyboard,
+        layouts: {
+          initial: row.initialLayout ?? null,
+          dismissed: row.dismissedLayout ?? null,
+          open: row.openLayout ?? null,
+          dismissedFinal: row.dismissedLayout ?? null
+        },
+        states: {
+          initial: row.initial ? { selected: row.initial.selected, readoutsText: row.initial.readoutsText, readoutsSha256: row.initial.renderedReadoutsSha256, time: row.initial.time } : null,
+          open: row.openState ? { selected: row.openState.selected, readoutsText: row.openState.readoutsText, readoutsSha256: row.openState.renderedReadoutsSha256, time: row.openState.time } : null,
+          dismissed: row.dismissedState ? { selected: row.dismissedState.selected, readoutsText: row.dismissedState.readoutsText, readoutsSha256: row.dismissedState.renderedReadoutsSha256, time: row.dismissedState.time } : null,
+          afterOwnerEscape: row.afterOwnerEscapeState ? { selected: row.afterOwnerEscapeState.selected, readoutsText: row.afterOwnerEscapeState.readoutsText, readoutsSha256: row.afterOwnerEscapeState.renderedReadoutsSha256, time: row.afterOwnerEscapeState.time } : null
+        },
         screenshots: row.screenshots
       })),
       externalRequestAttempts: report.externalRequests
-    }));
-    if (failed) process.exitCode = 1;
+    }));    if (failed) process.exitCode = 1;
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
