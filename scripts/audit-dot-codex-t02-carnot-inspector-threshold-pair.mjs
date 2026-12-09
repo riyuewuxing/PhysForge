@@ -413,6 +413,7 @@ async function runViewport(browser, origin, viewport) {
   } catch (error) {
     row.outcome = 'HOLD_CAPTURE_EXCEPTION_NO_ACCEPTANCE_COUNT';
     row.error = String(error.stack || error);
+    console.error('T02_CARNOT_VIEWPORT_CAPTURE_ERROR ' + JSON.stringify({ id: viewport.id, error: row.error }));
   } finally {
     await context.close().catch(() => {});
     report.viewportResults.push(row);
@@ -443,6 +444,7 @@ async function main() {
       sourceCommit: SOURCE,
       results: report.viewportResults.map(row => ({
         id: row.id, outcome: row.outcome,
+        error: row.error ?? null,
         classification: row.classification ?? null,
         nodeContinuity: row.nodeContinuity ?? null,
         panel: row.openLayout?.panel ?? null,
