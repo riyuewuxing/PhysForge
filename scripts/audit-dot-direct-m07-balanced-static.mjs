@@ -21,6 +21,7 @@ const PINS = {
   'apps/web/src/components/SimulationStage.tsx': 'a4458f5507ebefcc59c9431e13f552b9f2972bbb',
   'apps/web/src/components/RightControlPanel.tsx': '6a77cc6b45bfec5e07f01f0f8d90fcad9baa3730',
   'apps/singlefile-exporter/src/SingleFileApp.tsx': 'a8d6c2cbb24f8426cd4c04c4c7a4058a746b5cd2',
+  'apps/singlefile-exporter/export.mjs': '0e8099e5bec793ccf75c72a2d57f983a6eec17bc',
   'scripts/visual-audit.mjs': 'd16be8bfe52288d66dd30804c570b8ebee7d2c45'
 };
 for (const [file, expected] of Object.entries(PINS)) {
