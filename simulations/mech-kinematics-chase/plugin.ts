@@ -266,7 +266,10 @@ export const mechKinematicsChasePlugin=Object.assign(defineSimulationPlugin<Kine
         let row=0;while(labelRows[row]?.some(b=>q.x-half<b.right&&q.x+half>b.left))row++;
         (labelRows[row]??=[]).push({left:q.x-half,right:q.x+half});
         const compact=(vp as typeof vp & {chaseCompactStockCaptionLane?:boolean}).chaseCompactStockCaptionLane;
-        ctx.fillText(label,q.x,q.y+row*17*mark+(compact?17*mark:0));
+        // Short screens need a separate caption lane below the B readout.
+        // This is a model-local label displacement; event world x stays unchanged.
+        const shortCaptionOffset=vp.width<=500?36*mark:0;
+        ctx.fillText(label,q.x,q.y+row*17*mark+(compact?17*mark:0)+shortCaptionOffset);
       }
     }
     ctx.restore();
