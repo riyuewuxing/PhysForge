@@ -18,6 +18,12 @@ describe('tiny X01 paper ruler handle',()=>{
   const h=plugin.getControlHandles!(state,params,viewport(370,220,0))[0]!;
   expect(h.position.y).toBe(tapeY);
  });
+ it('does not change a different force-law lesson on a tiny viewport',()=>{
+  const other={...params,frictionForceN:.1};
+  const otherState=plugin.engine.createInitialState(other);
+  const h=plugin.getControlHandles!(otherState,other,viewport(370,220,.37))[0]!;
+  expect(h.position.y).toBe(tapeY);
+ });
  it('leaves ordinary-size handle position unchanged',()=>{
   const h=plugin.getControlHandles!(state,params,viewport(900,600,.78))[0]!;
   expect(h.position.y).toBe(tapeY);
