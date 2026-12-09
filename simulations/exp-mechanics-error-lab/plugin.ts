@@ -1,4 +1,4 @@
-import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
+import { classroomMarkScale, createWorldMapper, defineSimulationPlugin, resolveAndDrawLabels, resolveLabelBoxes, type LabelObstacle, type CanvasLabel, type ParamFieldSpec, type DiagramPrimitive, type TelemetryChannelSpec } from '@physforge/sim-sdk';
 import { mechanicsErrorPresets } from './presets.js';
 import { exactHeavyHangerLesson, heavyHangerSummary } from './heavyHangerLesson.js';
 import { exactIdealCompensatedLesson, idealCompensatedIntercepts } from './idealCompensatedLesson.js';
@@ -172,6 +172,17 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const projector=viewport.theme==='projector';
     const ink=projector?'#172033':'#e2e8f0';
     const labels:CanvasLabel[]=[];
+    // Report only the ink already painted, never relocate calibrated ticks.
+    const reportInk=(viewport as typeof viewport & {reportHostCaptionObstacle?:(box:LabelObstacle)=>void}).reportHostCaptionObstacle;
+    const reportBounds=(left:number,top:number,right:number,bottom:number)=>{
+      if(reportInk&&[left,top,right,bottom].every(Number.isFinite))
+        reportInk({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
+    };
+    const reportText=(text:string,x:number,y:number)=>{
+      if(!reportInk)return;
+      const b=ctx.measureText(text);
+      reportBounds(x-b.actualBoundingBoxLeft,y-b.actualBoundingBoxAscent,x+b.actualBoundingBoxRight,y+b.actualBoundingBoxDescent);
+    };
     const compact=viewport.width<600;
     const overLesson=exactOverCompensatedLesson(params);
     const heavyLesson=exactHeavyHangerLesson(params);
@@ -179,7 +190,11 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const numericInkLesson=overLesson||heavyLesson||idealLesson;
     const lesson=exactUnderLesson(params)||numericInkLesson;
     const referenceInk=viewport.referenceChartLane?Math.max(12,Math.round(12*Math.min(viewport.width/972,viewport.height/514))):0;
-    const standardLegible=Math.max(referenceInk,lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10,Math.round(11*classroomMarkScale(viewport.width,viewport.height))));
+    const baselineLegible=Math.max(referenceInk,lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10,Math.round(11*classroomMarkScale(viewport.width,viewport.height))));
+    // The dense quantitative graph has fixed physical tick/cell anchors.
+    // Grow text progressively without rescaling any world geometry.
+    const textScale=Math.max(1,Math.min(viewport.width/1024,viewport.height/571));
+    const standardLegible=baselineLegible>=25?baselineLegible:Math.round(baselineLegible*(1+.35*Math.min(1,Math.max(0,(textScale-1)/2)))*100)/100;
     const legible=idealLesson?Math.max(standardLegible,Math.min(34,Math.round(viewport.height/60))):standardLegible;
     const compactBoxes:{id:string;text:string;left:number;right:number;top:number;bottom:number}[]=[];
     // Measure the text actually painted, not a proxy based on string length.
@@ -192,6 +207,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       const top=Number.isFinite(metrics.actualBoundingBoxAscent)?y-metrics.actualBoundingBoxAscent:y-size/2;
       const bottom=Number.isFinite(metrics.actualBoundingBoxDescent)?y+metrics.actualBoundingBoxDescent:y+size/2;
       compactBoxes.push({id,text,left,right,top,bottom});
+      reportBounds(left,top,right,bottom);
       ctx.fillText(text,x,y);ctx.restore();
     };
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
@@ -280,6 +296,30 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       }
       return null;
     })();
+    // The wide workbench's two descriptive rows need not share the ruler's
+    // vertical strip. Use measured ink above and below the physical paper;
+    // retain every ruler mark and the actual zero-handle anchor.
+    const referenceHeader=(()=>{
+      if(!lane||!lessonTape||!lesson||compact||pinnedHead||viewport.height<300)return null;
+      const left=Math.max(8,lane.left),right=Math.min(viewport.width-8,lane.right),x=(left+right)/2;
+      const note=heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm';
+      ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='bold '+summaryCss+'px ui-sans-serif, system-ui';const h=ctx.measureText(fineSummary);
+      ctx.font=legible+'px ui-sans-serif, system-ui';const n=ctx.measureText(note);
+      const rulerAsc=Math.max(0,...lessonTape.ticks.filter(t=>t.major).map(t=>ctx.measureText(Number(t.reading.toPrecision(5)).toString()+' cm').actualBoundingBoxAscent));
+      ctx.restore();
+      const summaryY=6+h.actualBoundingBoxAscent;
+      const paperBottom=toScreen(0,tapeY-.32).y;
+      const noteY=paperBottom+5+n.actualBoundingBoxAscent;
+      const rulerTop=tapeTop-m.len(.05)-rulerAsc;
+      const fits=(m:TextMetrics,y:number)=>x-m.actualBoundingBoxLeft>=left&&x+m.actualBoundingBoxRight<=right&&
+        y-m.actualBoundingBoxAscent>=4&&y+m.actualBoundingBoxDescent<=viewport.height-4&&
+        !(viewport.hostLabelObstacles??[]).some(o=>x+m.actualBoundingBoxRight+2>o.x-o.width/2&&x-m.actualBoundingBoxLeft-2<o.x+o.width/2&&y+m.actualBoundingBoxDescent+2>o.y-o.height/2&&y-m.actualBoundingBoxAscent-2<o.y+o.height/2);
+      if(summaryY+h.actualBoundingBoxDescent+3>rulerTop||!fits(h,summaryY)||!fits(n,noteY))return null;
+      // Note sits below the paper, not across its tick numbers. Keep it
+      // above the highest plotted data curve; its center is not a data anchor.
+      return {x,summaryY,noteY,note};
+    })();
     // A real short standalone canvas can have less than 80px below a
     // 145px-wide chart despite ample unused width at its right edge.
     // Only use this side slot when the readings stay within the viewport.
@@ -294,11 +334,27 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const legendTop=shortSide?rightTop:standardLegendY,csvTop=shortSide?rightCsvY:standardCsvY;
     const readTop=shortSide?rightReadTop:(state.csvOverlayPoints.length?csvTop:legendTop)+legible+6;
     const bandX=shortSide?rightX:footerX,bandW=shortSide?rightWidth:footerWidth;
-    const bandMid=bandX+bandW/2,legendCols=shortSide?2:3,readingCols=shortSide?rightReadCols:4;
+    const bandMid=bandX+bandW/2,legendCols=shortSide?2:3;
+    const normalReadingCols=shortSide?rightReadCols:4;
+    const readoutObstacles=viewport.hostLabelObstacles??[];
+    const readingCellsFit=(cols:number,y:number)=>{
+      if(!lessonTape||readWidth+6>bandW/cols)return false;
+      ctx.save();ctx.font=legible+'px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      const fits=lessonTape.dots.every(d=>{
+        const x=bandX+bandW*((d.index%cols)+.5)/cols,cy=y+Math.floor(d.index/cols)*readStep,b=ctx.measureText(labelText(d.index,d.reading));
+        return !readoutObstacles.some(o=>x+b.actualBoundingBoxRight+2>o.x-o.width/2&&x-b.actualBoundingBoxLeft-2<o.x+o.width/2&&cy+b.actualBoundingBoxDescent+2>o.y-o.height/2&&cy-b.actualBoundingBoxAscent-2<o.y+o.height/2);
+      });ctx.restore();return fits;
+    };
+    // A seven-cell readout band is not a physical ruler. Reflow the complete
+    // sequence into one row if the actual scope covers the second row.
+    const oneRowReadings=!!lane&&!!lessonTape&&stockLegend&&!shortSide&&
+      !readingCellsFit(normalReadingCols,readTop)&&readingCellsFit(lessonTape.dots.length,readTop-4);
+    const readingCols=oneRowReadings?lessonTape!.dots.length:normalReadingCols;
+    const readingTop=oneRowReadings?readTop-4:readTop;
     // When seven physical cells cannot fit 12px labels, use a verified
     // readout band. The paper itself and its hit targets stay put.
     const readAsBand=!!lessonTape&&stockLegend&&readWidth+6>nativePlotWidth/7&&
-      readWidth+6<=bandW/readingCols&&readTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;
+      readWidth+6<=bandW/readingCols&&readingTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;
     const put=(id:string,x:number,y:number,text:string,color=ink,font='11px ui-sans-serif, system-ui')=>{
       const q=(id.startsWith('axis-')?graphToScreen:toScreen)(x,y),r=lesson&&font==='11px ui-sans-serif, system-ui'?legible+'px ui-sans-serif, system-ui':font;
       labels.push({id,x:q.x,y:q.y,text,color,font:r});
@@ -307,7 +363,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const anchored=(x:number,y:number,text:string,align:CanvasTextAlign='center',size=10,color=ink,project=toScreen)=>{
       const q=project(x,y);
       ctx.save();ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';
-      ctx.font=size+'px ui-sans-serif, system-ui';ctx.fillText(text,q.x,q.y);ctx.restore();
+      ctx.font=size+'px ui-sans-serif, system-ui';ctx.fillText(text,q.x,q.y);reportText(text,q.x,q.y);ctx.restore();
     };
     const line=(x1:number,y1:number,x2:number,y2:number,project=toScreen)=>{
       const a=project(x1,y1),b=project(x2,y2);
@@ -319,6 +375,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     if(activeLayers.has('tape')){
       const g=tapeGeometry(state,params), a=toScreen(g.x(g.min),tapeY+.14),b=toScreen(g.x(g.max),tapeY-.32);
       ctx.fillStyle='#e2e8f0';ctx.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
+      reportBounds(a.x,a.y,b.x,b.y);
       ctx.strokeStyle='#334155';ctx.lineWidth=1;
       for(const t of g.ticks){
         line(t.x,tapeY+.12,t.x,tapeY+(t.major?-.015:.045));
@@ -356,7 +413,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         ctx.restore();
       }
       if(compact)compactText('tape-note',tinyUnderTape?'50 Hz · 每5点 · T=0.10 s · x/cm · 黄柄=尺零（非测点）':'50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
-      else if(!shortSide&&!pinnedHead)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
+      else if(!shortSide&&!pinnedHead&&!referenceHeader)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
     }
     if(state.syntheticTapeOnly){
       put('tape-law',0,.23,'x(t) = 0.15t + ½at² · SI',ink,'bold 16px ui-sans-serif, system-ui');
@@ -424,14 +481,24 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     if(readAsBand&&lessonTape){
       for(const d of lessonTape.dots){
         const row=Math.floor(d.index/readingCols),col=d.index%readingCols;
-        compactText('under-reading-'+d.index,labelText(d.index,d.reading),bandX+bandW*(col+.5)/readingCols,readTop+row*readStep,ink,legible);
+        compactText('under-reading-'+d.index,labelText(d.index,d.reading),bandX+bandW*(col+.5)/readingCols,readingTop+row*readStep,ink,legible);
       }
     }
     if(compact){
       const mid=viewport.width/2;
-      compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65);
-      compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51);
-      if(!state.syntheticTapeOnly)compactText('summary-intercept',heavyLesson?'a=F/(M+F/g) · OLS 斜率≠1/M':lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',mid,tapeTop-37);
+      const intercept=heavyLesson?'a=F/(M+F/g) · OLS 斜率≠1/M':lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N';
+      ctx.save();ctx.font='11px ui-sans-serif, system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+      const interceptInk=ctx.measureText(intercept),parts=intercept.split(' · ');
+      const wrapIntercept=!state.syntheticTapeOnly&&parts.length>1&&
+        interceptInk.actualBoundingBoxLeft+interceptInk.actualBoundingBoxRight>viewport.width-8;
+      ctx.restore();
+      const extra=wrapIntercept?14*(parts.length-1):0;
+      compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65-extra);
+      compactText('summary-acceleration',(state.syntheticTapeOnly?'a 指定=':'a 真=')+state.aTrueMps2.toFixed(4)+' · a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s²',mid,tapeTop-51-extra);
+      if(!state.syntheticTapeOnly){
+        if(wrapIntercept)parts.forEach((part,i)=>compactText(i?'summary-intercept-continued-'+i:'summary-intercept',part,mid,tapeTop-37-extra+14*i));
+        else compactText('summary-intercept',intercept,mid,tapeTop-37);
+      }
       if(compactGraph){
         const yAxis=toScreen(-1.75,.52);
         compactText('axis-y','a / (m/s²)',yAxis.x,yAxis.y-10,ink,10,'left');
@@ -447,6 +514,11 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           compactText('reading-'+d.index,labelText(d.index,d.reading),viewport.width*(col+.5)/4,rowTop+row*14,ink,lesson?legible:11);
         }
       }
+    }else if(referenceHeader){
+      ctx.save();ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.font='bold '+summaryCss+'px ui-sans-serif, system-ui';ctx.fillText(fineSummary,referenceHeader.x,referenceHeader.summaryY);reportText(fineSummary,referenceHeader.x,referenceHeader.summaryY);
+      ctx.restore();
+      compactText('reference-note',referenceHeader.note,referenceHeader.x,referenceHeader.noteY,ink,legible);
     }else if(shortSide||pinnedHead){
       const headerX=pinnedHead?.centerX??viewport.width/2;
       compactText('under-pinned-summary',fineSummary,headerX,pinnedHead?.summaryY??shortSummaryY,ink,summaryCss);
@@ -457,7 +529,22 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
       'a 真='+state.aTrueMps2.toFixed(4)+' | a 逐差='+state.aDiffMeasuredMps2.toFixed(4)+' m/s² | 拟合 F 截距='+state.interceptFitF.toFixed(4)+' N',
       color:ink,font:lesson?'bold '+Math.max(13,legible)+'px ui-sans-serif, system-ui':'bold 13px ui-sans-serif, system-ui'});
     }
-    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();
+    const measuredLabels=standardLegible>baselineLegible?labels.map(label=>{
+      ctx.font=label.font??'11px ui-sans-serif, system-ui';ctx.textBaseline='middle';
+      const ink=ctx.measureText(label.text);
+      return {...label,height:Math.max(22,2*Math.max(ink.actualBoundingBoxAscent,ink.actualBoundingBoxDescent)+6*textScale)};
+    }):labels;
+    resolveAndDrawLabels(ctx,measuredLabels,viewport.width,viewport.height);
+    if(reportInk){
+      ctx.save();
+      const boxes=resolveLabelBoxes(measuredLabels,(text,font)=>{
+        ctx.font=font??'600 13px system-ui, sans-serif';return ctx.measureText(text).width;
+      },viewport.width,viewport.height);
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      for(const box of boxes){ctx.font=box.font??'600 13px system-ui, sans-serif';reportText(box.text,box.x,box.y);}
+      ctx.restore();
+    }
+    ctx.restore();
     if(ctx.canvas?.dataset){if(compact)ctx.canvas.dataset.x01CompactLabels=JSON.stringify(compactBoxes);else delete ctx.canvas.dataset.x01CompactLabels;}
     const tape=tapeGeometry(state,params);
     if(state.syntheticTapeOnly){if(ctx.canvas?.dataset)ctx.canvas.dataset.mechanicsErrorRendered=JSON.stringify({t:state.t,scenario:params.scenario,syntheticTapeOnly:true,aTrue:state.aTrueMps2,aDiff:state.aDiffMeasuredMps2,dots:tape.dots,rawDots:state.tapeDots,layers:[...activeLayers]});return;}

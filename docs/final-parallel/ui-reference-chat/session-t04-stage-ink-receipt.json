@@ -1,0 +1,51 @@
+{
+  "turn": 4,
+  "product": "4ff55f2b949757ed17af6fdac9974801c8713b70",
+  "buildSource": "d95f13d3ee809a7512220634df7b33ddbea66e3e",
+  "entry": "/PhysForge/assets/index-CUU5SDlW.js",
+  "run": 48031139686,
+  "status": "4/4 SUCCESS",
+  "dist": {
+    "id": 16153129676,
+    "sha256": "c1db221c81fab5f962c7b355b82081741c4d6c53c07710fd5beec4d3ff601b60",
+    "manifest": "5260d1b713ee662e7e2c916db7abdb09e9d75fe5d512a154aac436e489d3f612",
+    "files": 648,
+    "proof": 16154562377,
+    "proofSha256": "65542ef7014bb9ae1d1370d0d616688a65aae317bf530cb8008e43a83d95e343"
+  },
+  "stage": {
+    "id": 16155285036,
+    "sha256": "3aa66cb5fba7ce8e32d4113f69bfc2e42d420e3a25e30d2d3f0996af0f33abf6",
+    "report": "60d760b718ffb8fd6467c7ef5f5c33ad0805d19eaa1aca6fac2b58537c5b96b3",
+    "rows": 32,
+    "inkRows": 140,
+    "narrow": 8,
+    "png": 64,
+    "issues": 0
+  },
+  "composition": {
+    "id": 16154617559,
+    "sha256": "76609ad40c332ca7b00942a7153dcf1fdc4df39b10bd3cf7ebf4c372d81da147",
+    "report": "f5eb0b08503f9ef2309c571b543395ea1e8dc2e48f4e733696c77c03e7d00089",
+    "rows": 40,
+    "states": 80,
+    "png": 80,
+    "issues": 0
+  },
+  "regressions": {
+    "id": 16154860863,
+    "sha256": "fbb560b472799c2d975ca092c15bdf6a671a1e2129961d49516bd8051418e4ba",
+    "optics": 29,
+    "wave": 19,
+    "shell": 18,
+    "png": 98,
+    "reports": [
+      "5b6b37e752b2e89ae29e363851cefaece881585ba28f994eb0b32f09c870b033",
+      "65b8a8dd96a61c10408b5c39b781fadcd104825f64070ff2740c2d03a49c5e0b",
+      "f1b0654e7d4fa43fa3eec9ffc52720bb9bd20a1f7788d494e19167c7f6b3f7bc"
+    ]
+  },
+  "verifiedArchives": 5,
+  "verifiedReportPng": 242,
+  "limits": "Stage reachability pilot only, 8 models ×4 viewport cases including 8 narrow. Latest runtime has not yet rerun full 1024/168 matrix, 256 studio formulas, or expanded 512 stage formula cases. Earlier full and export receipts belong to 583c3ef3. No full visual or physical signoff; final integration pending. Explicit user stop Turn4."
+}

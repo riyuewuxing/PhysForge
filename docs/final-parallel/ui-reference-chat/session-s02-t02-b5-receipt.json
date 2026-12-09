@@ -1,0 +1,121 @@
+{
+  "session": "20261208-1751",
+  "turn": 2,
+  "scope": "B5_MODEL_TEXT_ADAPTATION_SCOPED_PASS_NOT_FINAL_UI_OR_DIRECT_SIGNOFF",
+  "product": "ce69b87ff250ef5fcd32378bcf20838c40895c80",
+  "source": "4aeb5a964c84aff010c73c64adbf3c723e6c2874",
+  "entry": "/PhysForge/assets/index-BwXlDT9D.js",
+  "run": 48041516880,
+  "terminal": "4/4 success",
+  "runtimePaths": [
+    "simulations/builder-custom-ode-lab/plugin.ts"
+  ],
+  "oldProduct": "4ff55f2b949757ed17af6fdac9974801c8713b70",
+  "oldEntry": "/PhysForge/assets/index-CUU5SDlW.js",
+  "dist": {
+    "id": 16159362075,
+    "sha256": "e2668c3de298c60dc2467ec9797d6ffa45d776e2b988702459133d48c6ff81af",
+    "members": 648,
+    "manifest": "cd7339da3e6461bc1e9934ebf205601e3e73dc6671c90ee35c5a6fb807f786d7"
+  },
+  "artifacts": [
+    {
+      "id": 16159407055,
+      "name": "build-proof",
+      "sha256": "dba41cb7f983c42efd997c15fb4cb931dbf909b54441af7bcfa5483cf0a49729"
+    },
+    {
+      "id": 16158307654,
+      "name": "typography-0",
+      "sha256": "2ea0964e35e2f2c671251e3edfc14f22d9c5f1ad2e4b5724c0a4c9963cd732e3"
+    },
+    {
+      "id": 16159387112,
+      "name": "typography-1",
+      "sha256": "e8a8d56f624da0efb38b10acdb3fc28d849445e712fbdddad82cf41d4dd5f59a"
+    },
+    {
+      "id": 16159126397,
+      "name": "regressions-0",
+      "sha256": "77c6efdce3e983ca00c6ea467c505bf6a1692a7ef5d583471c91d1839e60a1f6"
+    }
+  ],
+  "matrix": {
+    "pairedStates": 48,
+    "labelsPerPhase": 384,
+    "identityAndWorldMappingEqual": 48,
+    "baselineInkDefects": 0,
+    "candidateInkDefects": 0,
+    "baselinePng": 48,
+    "candidatePng": 48,
+    "fonts": [
+      {
+        "width": 1024,
+        "mode": "studio and stage",
+        "baseline": [
+          12,
+          11
+        ],
+        "candidate": [
+          12,
+          11
+        ]
+      },
+      {
+        "width": 1733,
+        "mode": "studio",
+        "baseline": [
+          12,
+          11
+        ],
+        "candidate": [
+          16,
+          14
+        ]
+      },
+      {
+        "width": 1733,
+        "mode": "stage",
+        "baseline": [
+          12,
+          11
+        ],
+        "candidate": [
+          18,
+          16
+        ]
+      },
+      {
+        "width": 3840,
+        "mode": "studio",
+        "baseline": [
+          18,
+          16
+        ],
+        "candidate": [
+          40,
+          35
+        ]
+      },
+      {
+        "width": 3840,
+        "mode": "stage",
+        "baseline": [
+          19,
+          16
+        ],
+        "candidate": [
+          45,
+          39
+        ]
+      }
+    ]
+  },
+  "regression": {
+    "shell": 18,
+    "optics": 29,
+    "wave": 19,
+    "png": 98
+  },
+  "verification": "5 ZIP digests and CRC, 648 dist members, 194 report-bound screenshots and exact 48 paired state keys independently verified; 4 preset before/after 4K studio and stage pairs visually reviewed. No new host/edge/pair overlap among B5 model labels. Shared handle captions excluded from measured scope, remain open; no hardware/offline/new dynamic all-case gate."
+}

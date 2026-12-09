@@ -1,0 +1,103 @@
+{
+  "session": 4,
+  "turn": 2,
+  "status": "PASS_E10_AFFECTED_SCOPE_CLOSURE",
+  "product": "f848830a1fe40f34b109c0a963bbe91e5d26894b",
+  "buildSource": "5793d473b24a85a49619bce54040ff93af607208",
+  "auditSource": "22b6712ec4c109fb2024f7d86df53b3ded576caa",
+  "entry": "/PhysForge/assets/index-_y4d0pwx.js",
+  "dist": {
+    "artifact": 16172586400,
+    "members": 648,
+    "manifest": "6bfd240085bc6e82fe948dcd2950d5b33a6477da9a945b3f43d16e1d05c3907f"
+  },
+  "run": 48074259001,
+  "jobs": {
+    "passed": 4,
+    "total": 4
+  },
+  "scope": {
+    "models": 1,
+    "uniquePresets": 9,
+    "screen": {
+      "viewports": [
+        [
+          1024,
+          571
+        ],
+        [
+          1733,
+          864
+        ]
+      ],
+      "themes": 2,
+      "modes": 2,
+      "actualStates": 72,
+      "issues": 0
+    },
+    "stageFormula": {
+      "viewports": [
+        [
+          1024,
+          571
+        ],
+        [
+          3840,
+          2160
+        ]
+      ],
+      "themes": 2,
+      "actualCases": 36,
+      "inkRanges": 160,
+      "issues": 0
+    }
+  },
+  "artifacts": [
+    {
+      "id": 16173584462,
+      "name": "screen-0",
+      "zipSha256": "05a3a56948b748e1837e260e30983463e926daa67e4dbfa788292798334b7d03",
+      "reportSha256": "20d77d0f76652ac5938edf13d84a7b719952b433b55f2c09095ac5ed2cee12ae",
+      "states": 36,
+      "png": 36
+    },
+    {
+      "id": 16172364436,
+      "name": "screen-1",
+      "zipSha256": "58948026d1454b26b883003a50894ba79e81134110bb283453e34b1da0b3de7b",
+      "reportSha256": "f15889df9329ab84dc95690937f028aac1f2e87333ad4d3c331d78e22d80f43b",
+      "states": 36,
+      "png": 36
+    },
+    {
+      "id": 16173897519,
+      "name": "stage-0",
+      "zipSha256": "d5ae244cc2353bab4012dc61d6f6efd996127707997fda459ae2606bc53e757d",
+      "reportSha256": "bc0c124835f4468d8b222de530185f9ac4c24568a0f6bd7868326e272c3430f1",
+      "cases": 18,
+      "inkRanges": 80,
+      "png": 0
+    },
+    {
+      "id": 16172798270,
+      "name": "stage-1",
+      "zipSha256": "e5d5ce47378be190009adc4a899edfa9aa6a2286d2324ed4c32a63072a1dd9c9",
+      "reportSha256": "7e16ac5419b594cb77df1b95dbf3bd1e4c69421100ac0d1ad82b820f38151892",
+      "cases": 18,
+      "inkRanges": 80,
+      "png": 0
+    }
+  ],
+  "verification": "All 4 ZIP CRC and SHA256, source/build/entry/manifest, each 18 distinct preset/theme rows, 72 screenshot SHA256 and 160 reported stage ink ranges. Visual contact sheet of all 18 wide fullscreen states inspected. Stage full-mode success reports have no PNG; screen captures are actual evidence. Existing audit logic unchanged, generated runner-local copy changes only inventory and viewport selection; no runtime edit or repeat build.",
+  "dependencyClosure": {
+    "priorBuild": "2829c0211f5260bc60eb0e63bd36b32740f6cb7d",
+    "priorProduct": "23a3dccf289baa0de298c4cbdefc0d8a52b24f28",
+    "onlyRuntimePath": "apps/web/src/index.css",
+    "onlyRuntimeHunk": "f848830a: min-height:calc(61 * var(--pf-ref-unit)); align-items:center; in preexisting E10 compact hero fullscreen-controls selector, preserved 256u width",
+    "currentCssBlob": "ed0918ba43bf08cd9e50144509c4211e04fb7e20",
+    "activation": "referenceLandscape && stage && fullscreenPresentation && view3dEnabled && model em-3d-magnetic-fields && geometryType finite-solenoid",
+    "standaloneHostSelectorAbsent": true,
+    "priorEvidenceReuse": "247 other eligible keys and nonhero modes, studio formula, secondary and affected prior native/Story/manual evidence retain prior source attribution; no claim full re-execution on latest source. 9 E10 keys rechecked in both host modes, stage formula at reference and 4K, hero 12 six-viewport cases."
+  },
+  "limits": "Scoped independent UI engineering closure; literal gold CAPTURED_NOT_SIGNED, joint review pending Dot final delivery; not final L3, release, 43-model acceptance or physical GPU/BYOK."
+}

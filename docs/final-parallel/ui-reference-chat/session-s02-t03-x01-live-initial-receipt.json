@@ -1,0 +1,46 @@
+{
+  "session": 2,
+  "turn": 3,
+  "scope": "X01 actual live/paused/reset web and native file audit initial",
+  "source": "f864e700a171b29916cb13a82724e7546e92b16d",
+  "webProduct": "5ea7402878f02e3d4071e346f060c2eaa97b7f4f",
+  "run": 48051011912,
+  "web": [
+    {
+      "shard": 0,
+      "id": 16163262999,
+      "sha256": "9724115361bc73c78b7e6e5a69c277ad06161b2cdf06e567a3e79eef6f6b72a8",
+      "cases": 16,
+      "states": 128,
+      "defects": 0,
+      "status": "PASS"
+    },
+    {
+      "shard": 1,
+      "id": 16163303190,
+      "sha256": "f6731f5c99d29d7359338f99dc1058da3698dfacae1d9a2d9978f2fd643914c4",
+      "cases": 16,
+      "states": 128,
+      "defects": 8,
+      "status": "FAIL",
+      "issues": "390px over-compensated studio intercept heading extends 6.82px beyond left/right canvas; both themes x initial/running/paused/reset; all other states clear"
+    }
+  ],
+  "offline": {
+    "id": 16162778227,
+    "sha256": "3bf64ffeeb1a5883e819b70cd148d526fce76c1cf21fa18cefd93aaf04f8d485",
+    "cases": 24,
+    "states": 96,
+    "defects": 0,
+    "htmlBytes": 2169785,
+    "htmlSha256": "5307c39ce9ffde0fa38e2ddbe5ef173100d4b31ae0858c1e652b373cf02bebc5",
+    "status": "PASS"
+  },
+  "verification": "all three ZIP CRC and hashes,352 screenshots and both identical native HTML hashes; actual clock, pause/reset, physical raw tape and fit readback exact excluding time, independent three-point acceleration, no network or page errors",
+  "status": "PARTIAL_REJECT",
+  "fix": {
+    "product": "f9cd0dd93e2d3c4421d116591a77f18fcfe7e951",
+    "blob": "0a4d9eff4b853781392c3e990136ec40494bbfa4",
+    "description": "measure actual 11px compact summary intercept ink; split at semantic separator only if width exceeds available canvas; shift earlier descriptive rows up by required 14px increments; no change to graph/ruler/physics"
+  }
+}

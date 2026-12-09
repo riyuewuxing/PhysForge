@@ -1,0 +1,706 @@
+{
+  "schema": "physforge-ui-overlap-preflight-v1",
+  "refs": [
+    "5f5794813570600eab652db16c335ef8057e3fe3",
+    "a001fbfde8c99ac69f0940434e42f86d128aa9eb",
+    "c8027e9d1f81423feb9cde749d111e3e44d4a313"
+  ],
+  "scope": "six independently blob-confirmed overlapping runtime files; exact snapshot only; not a complete merge or conflict guarantee",
+  "paths": [
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "blobs": [
+        "9b27771b53d75d34dfc713aadb77b7204d1f727a",
+        "8ef005be8106c0999015dc56c68493892bc2fd41",
+        "d923db097398eb6ce73749d4c35ff0f07ae9742f"
+      ],
+      "uiHunks": [
+        {
+          "baseLineStart": 28,
+          "baseEndExclusive": 28,
+          "removed": 0,
+          "added": 1,
+          "firstNew": "import { layoutB5HandleCaption, type B5HandleCaption } from '../stage/b5HandleCaption.js';"
+        },
+        {
+          "baseLineStart": 154,
+          "baseEndExclusive": 155,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWor",
+          "firstNew": "import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitThermalReferenceObstacles, thermalReferenceBounds, fit"
+        },
+        {
+          "baseLineStart": 978,
+          "baseEndExclusive": 979,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nucl",
+          "firstNew": "    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nucl"
+        },
+        {
+          "baseLineStart": 1167,
+          "baseEndExclusive": 1168,
+          "removed": 1,
+          "added": 8,
+          "firstOld": "    if(denseWorkbenchAutomatic&&drawState!==null){",
+          "firstNew": "    // UI U3: use the actual uncovered wide thermal lane. Static cycles have"
+        },
+        {
+          "baseLineStart": 1169,
+          "baseEndExclusive": 1170,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      const key=JSON.stringify([p.meta.id,pm.mode,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);",
+          "firstNew": "      const key=JSON.stringify([p.meta.id,pm.mode,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce,cur.present"
+        },
+        {
+          "baseLineStart": 1184,
+          "baseEndExclusive": 1185,
+          "removed": 1,
+          "added": 9,
+          "firstOld": "        const fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);",
+          "firstNew": "        let fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);"
+        },
+        {
+          "baseLineStart": 2429,
+          "baseEndExclusive": 2430,
+          "removed": 1,
+          "added": 7,
+          "firstOld": "        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;",
+          "firstNew": "        // W02 direct wide stage: measure the actual title instead of always"
+        },
+        {
+          "baseLineStart": 3038,
+          "baseEndExclusive": 3038,
+          "removed": 0,
+          "added": 12,
+          "firstNew": "      // B5 captions have their own screen-space reserve. The model resolver"
+        },
+        {
+          "baseLineStart": 3485,
+          "baseEndExclusive": 3485,
+          "removed": 0,
+          "added": 13,
+          "firstNew": "          const b5Caption=b5CaptionLayouts.get(h.id);"
+        },
+        {
+          "baseLineStart": 3711,
+          "baseEndExclusive": 3711,
+          "removed": 0,
+          "added": 1,
+          "firstNew": "      canvas.dataset.thermalView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds"
+        }
+      ],
+      "dotHunks": [
+        {
+          "baseLineStart": 1,
+          "baseEndExclusive": 1,
+          "removed": 0,
+          "added": 1,
+          "firstNew": "import { DirectScalarControls, positionDirectScalarControls, type DirectScalarSurface } from './DirectScalarControls.js';"
+        },
+        {
+          "baseLineStart": 475,
+          "baseEndExclusive": 475,
+          "removed": 0,
+          "added": 2,
+          "firstNew": "  const directScalarRoot = useRef<HTMLDivElement | null>(null);"
+        },
+        {
+          "baseLineStart": 770,
+          "baseEndExclusive": 771,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "    | { kind: 'handle'; handle: ControlHandle }",
+          "firstNew": "    | { kind: 'handle'; handle: ControlHandle; pointerId: number; frozen?: Viewport }"
+        },
+        {
+          "baseLineStart": 1250,
+          "baseEndExclusive": 1251,
+          "removed": 1,
+          "added": 3,
+          "firstOld": "    const b1Automatic=p.meta.id==='builder-composite-em-field'&&!userTransformedViewRef.current&&",
+          "firstNew": "    const b1Drag=dragModeRef.current;"
+        },
+        {
+          "baseLineStart": 3007,
+          "baseEndExclusive": 3008,
+          "removed": 1,
+          "added": 19,
+          "firstOld": "    const { effectiveVp: vp, frameOrigin } = computeEffectiveViewport(baseVp, drawState);",
+          "firstNew": "    const { effectiveVp, frameOrigin, projectionOrigin } = computeEffectiveViewport(baseVp, drawState);"
+        },
+        {
+          "baseLineStart": 3700,
+          "baseEndExclusive": 3701,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.string",
+          "firstNew": "      readoutLane:orbitReadoutLaneRef.current,...p.engine.computeObservables(drawState,pm)});canvas.dataset.orbitCompareViewport=JSON.string"
+        },
+        {
+          "baseLineStart": 3711,
+          "baseEndExclusive": 3711,
+          "removed": 0,
+          "added": 6,
+          "firstNew": "      const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;"
+        },
+        {
+          "baseLineStart": 3715,
+          "baseEndExclusive": 3715,
+          "removed": 0,
+          "added": 6,
+          "firstNew": "      const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;"
+        },
+        {
+          "baseLineStart": 3778,
+          "baseEndExclusive": 3779,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      const v=viewportRef.current;",
+          "firstNew": "      const v=vp;"
+        },
+        {
+          "baseLineStart": 3852,
+          "baseEndExclusive": 3853,
+          "removed": 1,
+          "added": 2,
+          "firstOld": "      observables: activeSnap.observables ?? p.engine.computeObservables(activeSnap.state, pm),",
+          "firstNew": "      observables: p.meta.id==='em-capacitor-millikan'&&latestRef.current.scrubTime===null"
+        },
+        {
+          "baseLineStart": 3892,
+          "baseEndExclusive": 3892,
+          "removed": 0,
+          "added": 6,
+          "firstNew": "  useLayoutEffect(()=>{"
+        },
+        {
+          "baseLineStart": 4793,
+          "baseEndExclusive": 4793,
+          "removed": 0,
+          "added": 9,
+          "firstNew": "              allowDirectInitialEdit={!isPlaying&&scrubTime===null&&!poeMasked&&!storyDeck&&"
+        },
+        {
+          "baseLineStart": 4833,
+          "baseEndExclusive": 4834,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "              if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0) {",
+          "firstNew": "              if (state !== null && !latestRef.current.poeMasked && v2.getControlHandles && e.button === 0 && (!capacitorStage||latestRef.cu"
+        },
+        {
+          "baseLineStart": 4838,
+          "baseEndExclusive": 4839,
+          "removed": 1,
+          "added": 2,
+          "firstOld": "                  dragModeRef.current = { kind: 'handle', handle: h };",
+          "firstNew": "                  dragModeRef.current = { kind: 'handle', handle: h, pointerId:e.pointerId,"
+        },
+        {
+          "baseLineStart": 4913,
+          "baseEndExclusive": 4914,
+          "removed": 1,
+          "added": 3,
+          "firstOld": "                if (!frame || latestRef.current.poeMasked || (mode.handle.requiredLayer&&!readDisplayedLayers().has(mode.handle.requiredLaye",
+          "firstNew": "                if (mode.pointerId!==e.pointerId || !frame || latestRef.current.poeMasked || (mode.handle.requiredLayer&&!readDisplayedLayer"
+        },
+        {
+          "baseLineStart": 4915,
+          "baseEndExclusive": 4916,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "                const world = screenToWorld(sx, sy, effectiveVp);",
+          "firstNew": "                const world = screenToWorld(sx, sy, mode.frozen??effectiveVp);"
+        },
+        {
+          "baseLineStart": 4935,
+          "baseEndExclusive": 4935,
+          "removed": 0,
+          "added": 4,
+          "firstNew": "              const held=dragModeRef.current;"
+        },
+        {
+          "baseLineStart": 4941,
+          "baseEndExclusive": 4942,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "              if(plugin.meta.id==='builder-optics-ray')renderFrameToCanvas();",
+          "firstNew": "              if(plugin.meta.id==='builder-optics-ray'||(held?.kind==='handle'&&held.frozen))renderFrameToCanvas();"
+        },
+        {
+          "baseLineStart": 4945,
+          "baseEndExclusive": 4945,
+          "removed": 0,
+          "added": 4,
+          "firstNew": "              const held=dragModeRef.current;"
+        },
+        {
+          "baseLineStart": 4951,
+          "baseEndExclusive": 4952,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "              if(plugin.meta.id==='builder-optics-ray')renderFrameToCanvas();",
+          "firstNew": "              if(plugin.meta.id==='builder-optics-ray'||(held?.kind==='handle'&&held.frozen))renderFrameToCanvas();"
+        },
+        {
+          "baseLineStart": 4954,
+          "baseEndExclusive": 4954,
+          "removed": 0,
+          "added": 9,
+          "firstNew": "            onLostPointerCapture={(e) => {"
+        },
+        {
+          "baseLineStart": 4964,
+          "baseEndExclusive": 4964,
+          "removed": 0,
+          "added": 7,
+          "firstNew": "        )}"
+        }
+      ],
+      "intersections": [
+        {
+          "ui": {
+            "baseLineStart": 3711,
+            "baseEndExclusive": 3711,
+            "removed": 0,
+            "added": 1,
+            "firstNew": "      canvas.dataset.thermalView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds"
+          },
+          "dot": {
+            "baseLineStart": 3711,
+            "baseEndExclusive": 3711,
+            "removed": 0,
+            "added": 6,
+            "firstNew": "      const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;"
+          },
+          "uiAdded": [
+            "      canvas.dataset.thermalView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:thermalReferenceAutomatic?thermalReferenceBounds(pm.mode):presentationDiagramBounds(p.meta.id,pm,vp),automatic:thermalReferenceAutomatic||denseWorkbenchAutomatic});"
+          ],
+          "dotAdded": [
+            "      const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;",
+            "      const thermal=p as SimulationPluginV2<ParamRecord,unknown>;",
+            "      const liveHandles=active?visibleControlHandles(thermal.getControlHandles?.(drawState,pm,vp)??[],layers):[];",
+            "      canvas.dataset.thermalDirectViewport=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY});",
+            "      canvas.dataset.thermalDirectTargets=JSON.stringify({time:frame.t,playing:latestRef.current.isPlaying,scrub,masked,layers:[...layers],",
+            "        handles:liveHandles.map(h=>({id:h.id,world:h.position,screen:worldToScreen(h.position.x,h.position.y,vp)}))});"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "simulations/builder-custom-ode-lab/plugin.ts",
+      "blobs": [
+        "40623f7591da7749f7f9d8b28df6fa4195efd5ec",
+        "d37a46ed79fb2eb50d9018de46604e6e484f4cd3",
+        "b8fae90adc2ea69d394b369f70e7db4b5e87ff3c"
+      ],
+      "uiHunks": [
+        {
+          "baseLineStart": 306,
+          "baseEndExclusive": 308,
+          "removed": 2,
+          "added": 5,
+          "firstOld": "    const axisFontPx = Math.round(12 * mark);",
+          "firstNew": "    // Typography follows available classroom CSS pixels, not the capped"
+        },
+        {
+          "baseLineStart": 386,
+          "baseEndExclusive": 387,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "          y: pt.sy + 12 * mark,",
+          "firstNew": "          y: pt.sy + 12 * textScale,"
+        },
+        {
+          "baseLineStart": 402,
+          "baseEndExclusive": 403,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "          x: pt.sx - 16 * mark,",
+          "firstNew": "          x: pt.sx - 16 * textScale,"
+        },
+        {
+          "baseLineStart": 414,
+          "baseEndExclusive": 416,
+          "removed": 2,
+          "added": 2,
+          "firstOld": "          x: right.sx - 18 * mark,",
+          "firstNew": "          x: right.sx - 18 * textScale,"
+        },
+        {
+          "baseLineStart": 423,
+          "baseEndExclusive": 425,
+          "removed": 2,
+          "added": 2,
+          "firstOld": "          x: top.sx + 28 * mark,",
+          "firstNew": "          x: top.sx + 28 * textScale,"
+        },
+        {
+          "baseLineStart": 478,
+          "baseEndExclusive": 479,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "          y: origin.y + coreR + 13 * mark,",
+          "firstNew": "          y: origin.y + coreR + 13 * textScale,"
+        },
+        {
+          "baseLineStart": 510,
+          "baseEndExclusive": 512,
+          "removed": 2,
+          "added": 2,
+          "firstOld": "      x: cur.sx + pointR + 48 * mark,",
+          "firstNew": "      x: cur.sx + pointR + 48 * textScale,"
+        },
+        {
+          "baseLineStart": 519,
+          "baseEndExclusive": 519,
+          "removed": 0,
+          "added": 12,
+          "firstNew": "    // The shared resolver defaults to a fixed 22px box. At large sizes"
+        }
+      ],
+      "dotHunks": [
+        {
+          "baseLineStart": 240,
+          "baseEndExclusive": 240,
+          "removed": 0,
+          "added": 5,
+          "firstNew": "  getDirectScalarGroups:p=>[{"
+        },
+        {
+          "baseLineStart": 245,
+          "baseEndExclusive": 246,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "    onDrag:(wp):Record<string,number>=>{if(params.template==='kepler-2d')return {initialPos:Math.round(Math.max(.4,Math.min(2.5,wp.x))*10)/1",
+          "firstNew": "    onDrag:(wp):Record<string,number>=>{if(!Number.isFinite(wp.x)||!Number.isFinite(wp.y))return {};if(params.template==='kepler-2d')return "
+        }
+      ],
+      "intersections": []
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "blobs": [
+        "b7f96502bf09559e2ef74935df628ab9f43cf1b5",
+        "ae9f8fc1c486e60f3e3139c6f4d2487eca385247",
+        "ec333a2c76aa0a66150eb8d7e271824e98058dbe"
+      ],
+      "uiHunks": [
+        {
+          "baseLineStart": 193,
+          "baseEndExclusive": 193,
+          "removed": 0,
+          "added": 1,
+          "firstNew": "    const textScale=Math.max(mark,Math.min(vp.width/1024,vp.height/571));"
+        },
+        {
+          "baseLineStart": 196,
+          "baseEndExclusive": 197,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "    const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=Math.round(11*mark))=>{",
+          "firstNew": "    const text=(x:number,y:number,t:string,align:CanvasTextAlign='center',size=Math.round(11*textScale))=>{"
+        },
+        {
+          "baseLineStart": 240,
+          "baseEndExclusive": 241,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round",
+          "firstNew": "      }else if(d.kind==='text')text(d.x,d.y,d.text,d.align==='start'?'left':d.align==='end'?'right':'center',Math.max(10,Math.min(Math.round"
+        }
+      ],
+      "dotHunks": [
+        {
+          "baseLineStart": 56,
+          "baseEndExclusive": 56,
+          "removed": 0,
+          "added": 7,
+          "firstNew": "/** Keep direct manipulation on the same declared numeric grid as the right panel. */"
+        },
+        {
+          "baseLineStart": 109,
+          "baseEndExclusive": 109,
+          "removed": 0,
+          "added": 16,
+          "firstNew": "  getDirectScalarGroups:(p)=>{"
+        },
+        {
+          "baseLineStart": 141,
+          "baseEndExclusive": 144,
+          "removed": 3,
+          "added": 8,
+          "firstOld": "    const angleFrom = (x: number, y: number) => {",
+          "firstNew": "    const polarFrom=(x:number,y:number)=>{"
+        },
+        {
+          "baseLineStart": 150,
+          "baseEndExclusive": 150,
+          "removed": 0,
+          "added": 1,
+          "firstNew": "        hitSegment:{from:{x:0,y:0},to:bob1},"
+        },
+        {
+          "baseLineStart": 152,
+          "baseEndExclusive": 153,
+          "removed": 1,
+          "added": 5,
+          "firstOld": "        onDrag: (worldPos) => ({ theta1Deg: angleFrom(worldPos.x, worldPos.y) })",
+          "firstNew": "        requiredLayer:'main',"
+        },
+        {
+          "baseLineStart": 158,
+          "baseEndExclusive": 158,
+          "removed": 0,
+          "added": 1,
+          "firstNew": "        hitSegment:{from:bob1,to:bob2},"
+        },
+        {
+          "baseLineStart": 160,
+          "baseEndExclusive": 161,
+          "removed": 1,
+          "added": 5,
+          "firstOld": "        onDrag: (worldPos) => ({ theta2Deg: angleFrom(worldPos.x - bob1.x, worldPos.y - bob1.y) })",
+          "firstNew": "        requiredLayer:'main',"
+        }
+      ],
+      "intersections": []
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "blobs": [
+        "b707cbdb0cf7667bc283f2a6b78f19fc01f3e673",
+        "633c15aff8919bdfea4d87e42d3cd626352e3701",
+        "23322076f858357f83a03bc857ad41fbd00c88f5"
+      ],
+      "uiHunks": [
+        {
+          "baseLineStart": 163,
+          "baseEndExclusive": 164,
+          "removed": 1,
+          "added": 5,
+          "firstOld": "    const standardLegible=Math.max(referenceInk,lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10",
+          "firstNew": "    const baselineLegible=Math.max(referenceInk,lesson?Math.round(12*classroomMarkScale(viewport.width,viewport.height)*100)/100:Math.max(10"
+        },
+        {
+          "baseLineStart": 260,
+          "baseEndExclusive": 260,
+          "removed": 0,
+          "added": 24,
+          "firstNew": "    // The wide workbench's two descriptive rows need not share the ruler's"
+        },
+        {
+          "baseLineStart": 274,
+          "baseEndExclusive": 275,
+          "removed": 1,
+          "added": 17,
+          "firstOld": "    const bandMid=bandX+bandW/2,legendCols=shortSide?2:3,readingCols=shortSide?rightReadCols:4;",
+          "firstNew": "    const bandMid=bandX+bandW/2,legendCols=shortSide?2:3;"
+        },
+        {
+          "baseLineStart": 278,
+          "baseEndExclusive": 279,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      readWidth+6<=bandW/readingCols&&readTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;",
+          "firstNew": "      readWidth+6<=bandW/readingCols&&readingTop+(Math.ceil(lessonTape.dots.length/readingCols)-1)*readStep+legible/2<=viewport.height-9;"
+        },
+        {
+          "baseLineStart": 324,
+          "baseEndExclusive": 325,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      else if(!shortSide&&!pinnedHead)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLes",
+          "firstNew": "      else if(!shortSide&&!pinnedHead&&!referenceHeader)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 "
+        },
+        {
+          "baseLineStart": 377,
+          "baseEndExclusive": 378,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "        compactText('under-reading-'+d.index,labelText(d.index,d.reading),bandX+bandW*(col+.5)/readingCols,readTop+row*readStep,ink,legible)",
+          "firstNew": "        compactText('under-reading-'+d.index,labelText(d.index,d.reading),bandX+bandW*(col+.5)/readingCols,readingTop+row*readStep,ink,legib"
+        },
+        {
+          "baseLineStart": 382,
+          "baseEndExclusive": 385,
+          "removed": 3,
+          "added": 13,
+          "firstOld": "      compactText('summary-mode',state.syntheticTapeOnly?'合成纸带（非实测）':'预先正向运动 · 恒阻力',mid,tapeTop-65);",
+          "firstNew": "      const intercept=heavyLesson?'a=F/(M+F/g) · OLS 斜率≠1/M':lesson?lessonIntercepts:'拟合 F 截距='+state.interceptFitF.toFixed(4)+' N';"
+        },
+        {
+          "baseLineStart": 400,
+          "baseEndExclusive": 400,
+          "removed": 0,
+          "added": 5,
+          "firstNew": "    }else if(referenceHeader){"
+        },
+        {
+          "baseLineStart": 410,
+          "baseEndExclusive": 411,
+          "removed": 1,
+          "added": 6,
+          "firstOld": "    resolveAndDrawLabels(ctx,labels,viewport.width,viewport.height);ctx.restore();",
+          "firstNew": "    const measuredLabels=standardLegible>baselineLegible?labels.map(label=>{"
+        }
+      ],
+      "dotHunks": [
+        {
+          "baseLineStart": 102,
+          "baseEndExclusive": 102,
+          "removed": 0,
+          "added": 10,
+          "firstNew": "  // The synthetic tape has a visible apparatus and a genuine scalar initial"
+        },
+        {
+          "baseLineStart": 131,
+          "baseEndExclusive": 131,
+          "removed": 0,
+          "added": 1,
+          "firstNew": "      requiredLayer: 'tape',"
+        }
+      ],
+      "intersections": []
+    },
+    {
+      "path": "simulations/modern-rutherford-bohr/plugin.ts",
+      "blobs": [
+        "cf2a0463520ca42dc8a37172ee1b4d0cb68f97be",
+        "76fdda87b182398670d04c5971bf781a6f56aa40",
+        "9c063b4cd70a85c05cd2304b9302d892252445cf"
+      ],
+      "uiHunks": [
+        {
+          "baseLineStart": 123,
+          "baseEndExclusive": 124,
+          "removed": 1,
+          "added": 2,
+          "firstOld": "    const labelPx=Math.round(12*mark);",
+          "firstNew": "    const textScale=Math.max(mark,Math.min(viewport.width/1024,viewport.height/571));"
+        },
+        {
+          "baseLineStart": 147,
+          "baseEndExclusive": 149,
+          "removed": 2,
+          "added": 3,
+          "firstOld": "        const q=m.toScreen(v.x,v.y);ctx.font=labelFont;const w=ctx.measureText(text).width;",
+          "firstNew": "        const q=m.toScreen(v.x,v.y);ctx.font=labelFont;ctx.textBaseline='middle';const ink=ctx.measureText(text),w=ink.width;"
+        }
+      ],
+      "dotHunks": [
+        {
+          "baseLineStart": 97,
+          "baseEndExclusive": 97,
+          "removed": 0,
+          "added": 12,
+          "firstNew": "  getDirectScalarGroups:p=>p.mode==='rutherford'"
+        },
+        {
+          "baseLineStart": 188,
+          "baseEndExclusive": 192,
+          "removed": 4,
+          "added": 12,
+          "firstOld": "  getControlHandles:(_s,p)=>p.mode==='rutherford'?[{id:'impact-param-b',label:'b='+p.impactParamFm.toFixed(0)+' fm',position:{x:IMPACT_RAIL_",
+          "firstNew": "  getControlHandles:(s,p)=>{"
+        }
+      ],
+      "intersections": []
+    },
+    {
+      "path": "simulations/stse-gravity-assist-rendezvous/plugin.ts",
+      "blobs": [
+        "a7b9a6834b550593d53a1b7574dadcf698ae5dbf",
+        "f5415788991637ef101358857e615a5dafa6f416",
+        "2314854ab3b1a86753aadf5d06eb3375547dee7d"
+      ],
+      "uiHunks": [
+        {
+          "baseLineStart": 203,
+          "baseEndExclusive": 204,
+          "removed": 1,
+          "added": 4,
+          "firstOld": "    const font=size+'px system-ui, \"Noto Sans CJK SC\", sans-serif';",
+          "firstNew": "    // Text follows the available CSS viewport; apparatus and velocity glyphs retain size."
+        },
+        {
+          "baseLineStart": 207,
+          "baseEndExclusive": 209,
+          "removed": 2,
+          "added": 2,
+          "firstOld": "    const entitySize=Math.round(size*entityMark);",
+          "firstNew": "    const entitySize=Math.max(Math.round(size*entityMark),Math.round(12*textScale+4*(textScale-1)));"
+        },
+        {
+          "baseLineStart": 232,
+          "baseEndExclusive": 233,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      labels.push({id:'central',x:c.x,y:c.y+17*entityMark,text:'中心体（符号）',color:muted,font:`${Math.round(12*entityMark)}px ui-sans-serif, sys",
+          "firstNew": "      labels.push({id:'central',x:c.x,y:c.y+17*entityMark,text:'中心体（符号）',color:muted,font:`${Math.round(12*Math.max(entityMark,textScale))}p"
+        },
+        {
+          "baseLineStart": 278,
+          "baseEndExclusive": 279,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      labels.push({id:'velocity',x:tip.x,y:tip.y-clearance,text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity.x,velocity.y).toFixed(3),",
+          "firstNew": "      labels.push({id:'velocity',x:tip.x,y:tip.y-Math.max(clearance,entitySize*1.4),text:(relative?'行星系':'惯性系')+' |v|='+Math.hypot(velocity."
+        },
+        {
+          "baseLineStart": 285,
+          "baseEndExclusive": 286,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "    const entityClearance=entityMark>1?Math.max(clearance,entitySize*1.4):clearance;",
+          "firstNew": "    const entityClearance=entityMark>1||textScale>1?Math.max(clearance,entitySize*1.4):clearance;"
+        },
+        {
+          "baseLineStart": 302,
+          "baseEndExclusive": 305,
+          "removed": 3,
+          "added": 8,
+          "firstOld": "    ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+size,width);",
+          "firstNew": "    ctx.fillStyle=ink;ctx.font='600 '+font;ctx.textAlign='center';ctx.fillText(title,mid,top+readoutSize,width);"
+        }
+      ],
+      "dotHunks": [
+        {
+          "baseLineStart": 95,
+          "baseEndExclusive": 96,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "    title: '深空引力弹弓与空间站交会对接 (S04)',",
+          "firstNew": "    title: '深空引力弹弓与圆轨相位比较 (S04)',"
+        },
+        {
+          "baseLineStart": 124,
+          "baseEndExclusive": 124,
+          "removed": 0,
+          "added": 10,
+          "firstNew": "  getDirectScalarGroups:(params)=>{"
+        },
+        {
+          "baseLineStart": 125,
+          "baseEndExclusive": 144,
+          "removed": 19,
+          "added": 46,
+          "firstOld": "    if (params.mode !== 'gravity-assist') return [];",
+          "firstNew": "    // Both handles encode initial conditions. Once the physical trajectory has moved,"
+        },
+        {
+          "baseLineStart": 169,
+          "baseEndExclusive": 170,
+          "removed": 1,
+          "added": 1,
+          "firstOld": "      title: '引力弹弓与空间站交会对接',",
+          "firstNew": "      title: '引力弹弓与圆轨相位比较（非对接）',"
+        }
+      ],
+      "intersections": []
+    }
+  ]
+}

@@ -26,6 +26,7 @@ type OrbitStagePlugin=typeof import('../../../../simulations/astro-orbital-mecha
 import type { SandboxState } from '../../../../simulations/mech-free-sandbox/engine.js';
 import { B4_ATWOOD_MASS_PAPER_INK, b4AtwoodTypography } from '../../../../simulations/mech-free-sandbox/classroomView.js';
 import { turntableHandleScale, turntableLengthCaption } from '../stage/turntableHandleLayout.js';
+import { layoutB5HandleCaption, type B5HandleCaption } from '../stage/b5HandleCaption.js';
 import { b4AtwoodStudioHudLanes, isB4AtwoodNarrowStudio } from '../stage/b4AtwoodStudioHud.js';
 import { B4_CLASSROOM_HAN_FAMILY, B4_CLASSROOM_HAN_MODEL, onB4ClassroomHanReady } from '../stage/b4ClassroomHan.js';
 import { cradleBodiesFit,fitCradleCamera,type CradleSafeRect } from '../stage/cradleCamera.js';
@@ -152,7 +153,7 @@ import { pendulumTeachingBounds } from '../../../../simulations/mech-shm-resonan
 import { fitPendulumBobStudio, type BobStudioHost, type BobStudioLayout } from '../../../../simulations/mech-shm-resonance/bobStudioFit.js';
 import { fitAtomicCamera, type AtomicCameraContent, type AtomicCameraSafeRect } from '../stage/atomicCamera.js';
 import { halfLifeRail, halfLifePortrait } from '../../../../simulations/modern-nuclear-recoil-decay/portraitLayout.js';
-import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
+import { fitE01DeflectionDiagram, fitE01EqualStockPhone, fitDenseWorkbenchDiagram, fitThermalReferenceObstacles, thermalReferenceBounds, fitPresentationDiagram, presentationDiagramBounds, fitWorkbenchDiagram, workbenchDiagramBounds, resolveCanvasReadoutLane, nuclearClassroomBounds, fitNuclearClassroom } from '../stage/presentationCamera.js';
 import { fitB4AtwoodFallbackStoryCamera } from '../stage/b4AtwoodStoryCamera.js';
 import { AutoFbdBadge, renderAutoFbdToCanvas } from '../stage/AutoFbdOverlay.js';
 import { createDisplayLayerSelector, selectDisplayFrame } from '../stage/displayFrame.js';
@@ -978,7 +979,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
 
     const frame=readDisplayedFrame(p.meta.id);
     const drawState=frame?.state??null;
-    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nuclear-recoil-decay','modern-rutherford-bohr','stse-tokamak-magnetic-mirror','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip'];
+    const measuredLaneModels=[...(!requestedStoryDeckRef.current?['stse-gravity-assist-rendezvous']:[]),'stse-em-devices-suite','modern-nuclear-recoil-decay','modern-rutherford-bohr','stse-tokamak-magnetic-mirror','builder-custom-ode-lab','thermo-piston-gas-laws','em-ac-field-oscilloscope','em-wireframe-rotation','em-eddy-vortex-field','mech-projectile-coupling','mech-vertical-circular','mech-collision-recoil','comp-rigid-rolling-slip','exp-mechanics-error-lab'];
     const readMeasuredObstacles=():LaneObstacle[]=>{
       const cur=latestRef.current,box=canvas.getBoundingClientRect();
       const ids:ReadonlyArray<[LaneObstacle['role'],string]>=cur.presentationMode
@@ -1167,9 +1168,16 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     const denseWorkbenchAutomatic=(p.meta.id==='thermo-cycles-kinetic-md'||p.meta.id==='modern-photoelectric-compton')&&
       !latestRef.current.presentationMode&&!showThreeRef.current&&!userTransformedViewRef.current&&
       !requestedStoryDeckRef.current&&latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
-    if(denseWorkbenchAutomatic&&drawState!==null){
+    // UI U3: use the actual uncovered wide thermal lane. Static cycles have
+    // no scope at all; a legacy 166px reservation wastes real teaching space.
+    // Keep existing camera ownership guards and all narrow/Story layouts.
+    const thermalReferenceAutomatic=p.meta.id==='thermo-cycles-kinetic-md'&&
+      window.matchMedia('(min-width:1000px) and (min-height:500px) and (orientation:landscape)').matches&&
+      !showThreeRef.current&&!userTransformedViewRef.current&&!requestedStoryDeckRef.current&&
+      latestRef.current.activeFrameId==='ground'&&scrub===null&&!dragModeRef.current;
+    if((denseWorkbenchAutomatic||thermalReferenceAutomatic)&&drawState!==null){
       const cur=latestRef.current,v=viewportRef.current;
-      const key=JSON.stringify([p.meta.id,pm.mode,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce]);
+      const key=JSON.stringify([p.meta.id,pm.mode,v.width,v.height,cur.rightSidebarOpen,cur.oscilloscopeCollapsed,cur.resetNonce,cur.presentationMode]);
       if(key!==workbenchFitKeyRef.current){
         workbenchFitKeyRef.current=key;
         const box=canvas.getBoundingClientRect();
@@ -1184,7 +1192,15 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
           if(tools&&tools.height>0&&tools.top<box.bottom&&tools.bottom>box.top)dockTop=Math.min(dockTop,tools.top-box.top);
         }
         const natural={...v,...resolveInitialCameraTransform(p as SimulationPluginV2<ParamRecord,unknown>,pm,v.width,v.height)};
-        const fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);
+        let fit=fitDenseWorkbenchDiagram(p.meta.id,pm,natural,panelLeft,dockTop);
+        if(thermalReferenceAutomatic){
+          const obstacles=readMeasuredObstacles();
+          if(!cur.presentationMode){
+            const tools=document.querySelector('[data-testid="stage-tool-dock"]')?.getBoundingClientRect();
+            if(tools&&tools.width>0&&tools.height>0)obstacles.push({role:'dock',rect:{left:tools.left-box.left,right:tools.right-box.left,top:tools.top-box.top,bottom:tools.bottom-box.top}});
+          }
+          fit=fitThermalReferenceObstacles(natural,pm.mode,obstacles.map(o=>o.rect))??(cur.presentationMode?fitPresentationDiagram(p.meta.id,pm,natural):fit);
+        }
         const next=fit?.camera??natural;
         cameraRef.current=next;viewportRef.current=next;baseScaleRef.current=next.scale;
         setOverlayViewport(next);setZoomPercent(100);
@@ -2431,7 +2447,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
         const baselineBottom=cur.presentationMode||!cur.oscilloscopeCollapsed?(dock&&dock.height>0?dock.top-box.top-14:v.height-180):v.height-76;
         const bottom=rippleStockStory?Math.min(baselineBottom,v.height-16,hud&&hud.height>0?hud.top-box.top-16:v.height-16):baselineBottom;
         const title=rippleStockStory&&(rippleInvalidStockStory||rippleRefractionStockStory||rippleDoubleStockStory||rippleFastStockStory||rippleObstacleStockStory)?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
-        const top=cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
+        // W02 direct wide stage: measure the actual title instead of always
+        // reserving 90px. Preserve the exact previously qualified Story lane.
+        const directTitle=cur.presentationMode&&!requestedStoryDeckRef.current&&v.width>=1000&&v.height>=500&&v.width>v.height
+          ?document.querySelector('[data-testid="fullscreen-title"]')?.getBoundingClientRect():null;
+        const top=directTitle&&directTitle.height>0
+          ?Math.max(24,directTitle.bottom-box.top+Math.max(2,2*v.height/571))
+          :cur.presentationMode?Math.max(90,title?.height?title.bottom-box.top+1:90):28;
         rippleSafeRef.current={key,safe:{left:30,right,top,bottom}};
       }
       const safe=rippleSafeRef.current!.safe;
@@ -3054,9 +3076,29 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // the host. Keep both idle and hover slots free for visible handles so
       // a hover does not cause the surrounding labels to jump.
       const hostLabelObstacles: LabelObstacle[] = [];
-      if(measuredLaneModels.includes(p.meta.id))for(const {rect:r} of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
+      const measuredCaptionViewport=vp.width>=600&&vp.height>=300;
+      const measuredAtomicCaption=p.meta.id==='modern-rutherford-bohr'&&measuredCaptionViewport;
+      // S04 moving probe labels must also reserve the fixed impact handle on portrait canvases.
+      const measuredOrbitCaption=p.meta.id==='stse-gravity-assist-rendezvous'&&pm.mode==='gravity-assist'&&vp.width>=300&&vp.height>=300;
+      const measuredAdvancedCaption=p.meta.id==='comp-chaos-normal-coriolis'&&pm.mode==='double-pendulum'&&measuredCaptionViewport&&!masked;
+      const measuredPaperCaption=p.meta.id==='exp-mechanics-error-lab'&&pm.scenario!=='synthetic-tape'&&measuredCaptionViewport&&!masked;
+      const measuredPaintedInk:LabelObstacle[]=[];
+      if(measuredLaneModels.includes(p.meta.id)||measuredAdvancedCaption||measuredOrbitCaption)for(const {rect:r} of intersectingLaneObstacles(vp.width,vp.height,readMeasuredObstacles())){
         const left=Math.max(0,r.left),right=Math.min(vp.width,r.right),top=Math.max(0,r.top),bottom=Math.min(vp.height,r.bottom);
         hostLabelObstacles.push({x:(left+right)/2,y:(top+bottom)/2,width:right-left,height:bottom-top});
+      }
+      // B5, N02 and S04 captions have their own screen-space reserve. The model resolver
+      // sees the exact same idle/hover rectangle; picking still uses hm only.
+      const measuredCaptionLayouts=new Map<string,B5HandleCaption>();
+      if((p.meta.id==='builder-custom-ode-lab'||measuredAtomicCaption||measuredOrbitCaption)&&!masked){
+        const plugin=p as SimulationPluginV2<ParamRecord,unknown>;
+        for(const h of visibleControlHandles(plugin.getControlHandles?.(drawState,pm,vp)??[],layerSet)){
+          if((measuredAtomicCaption?!['impact-param-b','probe-energy'].includes(h.id):measuredOrbitCaption?h.id!=='impact-parameter':h.id!=='initial-pos')||(h.showWhenIdle===false&&h.id!==hoveredHandleIdRef.current))continue;
+          const point=worldToScreen(h.position.x,h.position.y,vp);
+          const compactOrbit=measuredOrbitCaption&&vp.width<600;
+          const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),hostLabelObstacles,compactOrbit?8:1,compactOrbit?300:600);
+          if(layout){measuredCaptionLayouts.set(h.id,layout);hostLabelObstacles.push(layout.obstacle);}
+        }
       }
       if((p.meta.id==='mech-dynamic-equilibrium'||p.meta.id==='mech-spring-separation')&&!masked){
         const hm=classroomHandleMark(p.meta.id,vp),springHandle=p.meta.id==='mech-spring-separation';
@@ -3156,7 +3198,13 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
       // The S02 readout is screen-space, not world-space. Keep it below the
       // fullscreen title and left of the formula card using the shell's layout
       // (left 68px, top 24px, formula width min(320px,38vw), right 24px).
-      const directOrbitReadout=p.meta.id==='stse-gravity-assist-rendezvous'&&!requestedStoryDeckRef.current?finiteLane():undefined;
+      // S04's title uses the real overlapping header/panel lane. A portrait
+      // docked formula sibling can briefly intersect the canvas by a border pixel;
+      // it must not collapse the readout's horizontal allocation to the left edge.
+      const directOrbitCandidate=p.meta.id==='stse-gravity-assist-rendezvous'&&!requestedStoryDeckRef.current?finiteLane():undefined;
+      const directOrbitReadout=directOrbitCandidate&&directOrbitCandidate.right-directOrbitCandidate.left>=Math.min(220,vp.width*.6)
+        ? directOrbitCandidate
+        : directOrbitCandidate?orbitReadoutLaneRef.current??{left:16,right:Math.max(16,vp.width-16),top:12}:undefined;
       const presentationReadoutArea = (directOrbitReadout?{left:directOrbitReadout.left,right:directOrbitReadout.right,top:directOrbitReadout.top}:undefined) ?? deviceReadoutArea ?? (p.meta.id === 'stse-em-devices-suite' && latestRef.current.presentationMode
         ? {left: 68, right: Math.max(69, vp.width - Math.min(320, vp.width * 0.38) - 40), top: 88}
         : (p.meta.id === 'stse-gravity-assist-rendezvous' || p.meta.id === 'astro-orbital-mechanics') ? orbitReadoutLaneRef.current : collisionReadoutLane);
@@ -3286,6 +3334,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
              }
              return native;})():undefined;
         p.renderCanvas(ctx, drawState, pm, { ...vp, theme: currentTheme, canvasControlHandles: !masked, referenceChartLane, presentationReadoutArea: m11Follow ? m11FollowHost?.area : presentationReadoutArea,
+          ...((measuredAdvancedCaption||measuredPaperCaption) ? { reportHostCaptionObstacle:(box:LabelObstacle)=>measuredPaintedInk.push(box) } : {}),
           ...(m11ForcedGroundTheoryCard ? { m11ForcedGroundTheoryCard:true } : {}),
           ...(m11StockView&&m11ForcedStory&&m11StockStoryCameraRef.current?.theoryCard
             ? { m11ForcedStoryTheoryCard:m11StockStoryCameraRef.current.theoryCard } : {}),
@@ -3404,6 +3453,26 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
             rows:handles.filter(h=>h.showWhenIdle!==false||h.id===hoveredHandleIdRef.current)
               .map(h=>({id:h.id,label:h.label,screen:worldToScreen(h.position.x,h.position.y,vp)}))});
         }
+        // C02 paints anchored model labels rather than using the shared
+        // resolver. Use their actual ink report, then place the two captions.
+        // Do not feed the caption dimensions into pointer hit detection.
+        if(measuredAdvancedCaption||measuredPaperCaption){
+          const markers=new Map(handles.map(h=>{
+            const point=worldToScreen(h.position.x,h.position.y,vp);
+            return [h.id,{x:point.x,y:point.y,width:32,height:32}] as const;
+          }));
+          const reserved:LabelObstacle[]=[...hostLabelObstacles,...measuredPaintedInk];
+          for(const h of handles){
+            if(measuredPaperCaption?h.id!=='tape-ruler-origin':!['double-pendulum-bob1','double-pendulum-bob2'].includes(h.id))continue;
+            const point=worldToScreen(h.position.x,h.position.y,vp);
+            // Own marker already has the helper's explicit radial gap.
+            // Its redundant 32px square incorrectly rejected every 1.35x
+            // position at 1733px; other markers remain reserved.
+            const otherMarkers=[...markers].filter(([id])=>id!==h.id).map(([,box])=>box);
+            const layout=layoutB5HandleCaption(ctx,vp,point,h.label,classroomHandleMark(p.meta.id,vp,h.id),[...reserved,...otherMarkers],measuredPaperCaption?8:1);
+            if(layout){measuredCaptionLayouts.set(h.id,layout);reserved.push(layout.obstacle);}
+          }
+        }
         ctx.save();
         for (const h of handles) {
           const hm=classroomHandleMark(p.meta.id,vp,h.id);
@@ -3504,6 +3573,19 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
               ctx.font = 'bold '+Math.round((hovered?12:11)*hm)+'px sans-serif';
               if(inboardCaption){ctx.textAlign='left';ctx.textBaseline='alphabetic';}
             }
+          }
+          const measuredCaption=measuredCaptionLayouts.get(h.id);
+          if(showHandle&&measuredCaption&&(hovered||h.showLabelWhenIdle!==false)){
+            const c=measuredCaption;
+            ctx.save();ctx.textAlign='left';ctx.textBaseline='middle';
+            ctx.font=hovered?c.hoverFont:c.idleFont;
+            if(hovered){
+              ctx.fillStyle='rgba(11,15,23,.92)';ctx.beginPath();
+              ctx.roundRect(c.x,c.y,c.width,c.height,c.radius);ctx.fill();
+            }
+            ctx.fillStyle=hovered?(h.color??'#7dd3fc'):currentTheme==='projector'?(measuredOrbitCaption?'#166534':(measuredAtomicCaption&&h.id==='probe-energy')||(measuredAdvancedCaption&&h.id==='double-pendulum-bob2')?'#92400e':'#075985'):handleColor;
+            ctx.fillText(h.label,c.x+c.padding,c.y+c.height/2);ctx.restore();
+            continue;
           }
           // S02's electric handle lies to the left of the chamber. Put its
           // label outside the field region, without changing the drag anchor.
@@ -3743,6 +3825,7 @@ export const SimulationStage: React.FC<SimulationStageProps> = ({
     }
     if(p.meta.id==='thermo-cycles-kinetic-md'&&frame&&drawState!==null){
       const s=drawState as ThermoCycleMdState;
+      canvas.dataset.thermalView=JSON.stringify({width:vp.width,height:vp.height,scale:vp.scale,offsetX:vp.offsetX,offsetY:vp.offsetY,bounds:thermalReferenceAutomatic?thermalReferenceBounds(pm.mode):presentationDiagramBounds(p.meta.id,pm,vp),automatic:thermalReferenceAutomatic||denseWorkbenchAutomatic});
       const layers=readDisplayedLayers(),active=!masked&&!latestRef.current.isPlaying&&scrub===null&&frame.t===0;
       const thermal=p as SimulationPluginV2<ParamRecord,unknown>;
       const liveHandles=active?visibleControlHandles(thermal.getControlHandles?.(drawState,pm,vp)??[],layers):[];

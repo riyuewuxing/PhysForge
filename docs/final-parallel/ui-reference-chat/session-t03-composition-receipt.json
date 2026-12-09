@@ -1,0 +1,97 @@
+{
+  "session": "20261208-1521",
+  "turn": 3,
+  "status": "PASS_SCOPED_GATES_VISUAL_REWORK_REQUIRED",
+  "product": "cad1acf2b9db27db72ef4d47fe840ddc48cf3bac",
+  "source": "975fbfe7da1479faec14772090935b9badd52efe",
+  "entry": "/PhysForge/assets/index-BOmYiz_S.js",
+  "run": 48022708243,
+  "jobs": {
+    "build": 147327522570,
+    "baseline": 147327522927,
+    "regressions": 147328136787,
+    "composition": 147328136932
+  },
+  "jobsPassed": 4,
+  "scope": "16 keys (F02 7, W02 6, C03 3), dual themes, studio/stage, 1024 and four selected keys at 1733; 40 rows/80 states per source",
+  "artifacts": [
+    {
+      "name": "baseline",
+      "id": 16150666240,
+      "sha256": "6d3e5a6db636142c895ad9e9a6feeba36540fa7c017de923f2a902745ed6f4bd",
+      "report": "da906d9815412a636620fd8e3769f4e5d54ab669ff4e06421cd9b28c52809680",
+      "png": 80
+    },
+    {
+      "name": "candidate",
+      "id": 16151710171,
+      "sha256": "73ca633e6d62d89f4b00bd8ad36154d3902ba86a447b9e2cb612697ad76d35b8",
+      "report": "cd758a14bbf736831ddc8cafc8f9bfe7d46ffab5d868c6ca17ea2d6ee4d8bc54",
+      "png": 80
+    },
+    {
+      "name": "dist",
+      "id": 16151130778,
+      "sha256": "bd61a1f773c0349a48f9ae8e9a4434f37a0c493dab7c796626e121164e299864",
+      "manifest": "fa96a6d036ccafce0e772046d18f184e8d34ede5876183b1798438577eebb5a4",
+      "files": 648
+    },
+    {
+      "name": "proof",
+      "id": 16151480638,
+      "sha256": "4aea0365cf4026d69cabf63ff91d539bf2975c22d625adac11437c4b549a6b66"
+    },
+    {
+      "name": "regressions",
+      "id": 16151115630,
+      "sha256": "fe019966b5b93eeb27c7acb5f1f096d68552b9a40a0822dce7ea4f44985a8d8c",
+      "png": 94,
+      "reports": {
+        "shell": "f8aa1cfbbe08c962185f25b0d7238cb777627b467773a8a5b5fa57498e320a8b",
+        "optics": "3e703ce307147dcce329ae66f5423defd3a11f234262387c43e3eea3025470a6",
+        "wave": "0cf148548c0a0b034e52c9f3802973246d8efefd4ff815174440cc419ebd003b"
+      }
+    }
+  ],
+  "gates": {
+    "thermalUnit": 5,
+    "baseline": 80,
+    "candidate": 80,
+    "manualWheel": 8,
+    "studioReset": 4,
+    "scope": "no observed step-after-wheel test executed in manual rows; do not claim ownership under running/step verified",
+    "shell": 18,
+    "optics": 29,
+    "wave": 19
+  },
+  "scaleDeltaPct": {
+    "F02MDStudio1024": 11.9,
+    "F02MDStudio1733": 0.4,
+    "F02StaticStudio1024": -7.4,
+    "F02StaticStudio1733": -5.8,
+    "F02Stage1024": 9.2,
+    "F02Stage1733": 13.7,
+    "W02Studio": 0,
+    "W02Stage1024": 4.5,
+    "W02Stage1733": -2.9,
+    "C03": 0
+  },
+  "rework": [
+    "Static F02 studio loses 5.8–7.4% linear scale; use actual mode-specific content envelope and nonintersecting obstacle lane; no blind enlargement or masking content.",
+    "W02 wide stage at 1733 shrinks 2.9%; actual title taller than previous reserve; check true ink and host overlaps, not unconditionally restore 90px.",
+    "C03 existing fit unchanged; preserve Lorentz similarity and actual plot labels. Do not claim a visual improvement.",
+    "Full 256 latest-source matrix, dynamic/Story/standalone and visual gold remain pending."
+  ],
+  "parallel": {
+    "dotHead": "b62b58318949b86f0008198e811bb24d2f958ae5",
+    "commits": 48,
+    "paths": 221,
+    "shared": [
+      "apps/web/src/components/SimulationStage.tsx"
+    ],
+    "execution": "UNKNOWN"
+  },
+  "verification": "All five ZIP CRC; 648 dist SHA; 160 comparison PNG SHA + 94 matched regression PNG SHA; observed actual before/after PPM. No final visual approval.",
+  "stop": "User explicitly requested Turn 3 close",
+  "duration": "not sampled"
+}

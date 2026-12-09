@@ -1,0 +1,44 @@
+{
+  "scope": "descriptive baseline; not candidate acceptance",
+  "product": "df597ed605c91c520305d1571e4e487cbbe69d91",
+  "source": "30732202e33aca684b64023113554356a1a4ee6b",
+  "run": 48015783949,
+  "job": 147304366496,
+  "status": "success",
+  "artifact": {
+    "id": 16148360355,
+    "sha256": "3c975d97d00af3fc6d4f948a0bc896b97ce2244e151b358a535e3eb234313480",
+    "reportSha256": "6a3356d68404ffdabab405abd80ec439a131e57a22b557faf50700d4036f85a0",
+    "verifiedPng": 100
+  },
+  "rows": 26,
+  "passed": 26,
+  "annotationRows": 10,
+  "actualExports": 2,
+  "errors": 0,
+  "externalRequests": 0,
+  "formulaToggleDesktopHeight": [
+    17.5,
+    24.41,
+    54.62
+  ],
+  "annotationClearDesktopHeight": [
+    30,
+    45.39,
+    112.5
+  ],
+  "widths": [
+    1024,
+    1733,
+    3840
+  ],
+  "findings": [
+    "Inspector clean-patch RGB channels typically 10–16 brighter than original reference; adjust scoped gradient only.",
+    "Formula switch undersized and unnecessary vertical gaps; preserve native equation size and controls.",
+    "Application annotation bar buttons too small. Library toolbar still small at 4K; separate real interaction gate required."
+  ],
+  "limitations": [
+    "Browser emulated touch not actual hardware",
+    "Blank annotation export only; nonempty drawing/export remains separate"
+  ]
+}

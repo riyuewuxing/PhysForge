@@ -1,0 +1,269 @@
+{
+  "session": 3,
+  "turn": 3,
+  "status": "PASS_EXACT_UI_MATRIX_AND_AFFECTED_MANUAL_STORY_SCOPE",
+  "product": "23a3dccf289baa0de298c4cbdefc0d8a52b24f28",
+  "buildSource": "2829c0211f5260bc60eb0e63bd36b32740f6cb7d",
+  "auditSource": "7701c9e9c0c98132361f758e0f2f201d6629fd15",
+  "entry": "/PhysForge/assets/index-DlXw2wdo.js",
+  "dist": {
+    "artifact": 16169678691,
+    "members": 648,
+    "manifestSHA256": "85c17d042be7b977ace43a11cf16e996cea2da3c96a4913b48adf1bffc32ea56"
+  },
+  "run": 48067495976,
+  "jobs": {
+    "commonMatrix": {
+      "passed": 25,
+      "total": 25
+    },
+    "initialCameraStory": {
+      "passed": 0,
+      "total": 5,
+      "reason": "Async lazy Story HUD visible before beat buttons mount. All manual cases already complete and clear; 12 generated Story states complete."
+    }
+  },
+  "matrix": {
+    "models": 42,
+    "uniqueKeys": 256,
+    "referenceStates": 1024,
+    "wideRepresentativeStates": 168,
+    "studioFormulaCases": 256,
+    "studioFormulaRows": 2552,
+    "stageFormulaCases": 512,
+    "stageInkRows": 2250,
+    "stageFormulaIssues": 0,
+    "studioFormulaIssues": 0,
+    "secondary": {
+      "cases": 12,
+      "inspector": 26,
+      "annotation": 10,
+      "exportFiles": 6
+    }
+  },
+  "manual": {
+    "models": 5,
+    "presets": 17,
+    "layoutsPerPreset": 4,
+    "cases": 68,
+    "states": 272,
+    "initialResetInkDefects": 0,
+    "actualPhysicalStateEquality": true,
+    "zoomPanResetGeometryVerified": true
+  },
+  "storyRetry": {
+    "source": "f9c17eec6da63e966a4f38bd4393f09b35f81ab1",
+    "run": 48068484464,
+    "jobs": {
+      "passed": 5,
+      "total": 5
+    },
+    "reusedManualCases": 68,
+    "reusedStoryStates": 12,
+    "newStoryStates": 56,
+    "totalStoryStates": 68,
+    "issues": 0
+  },
+  "gold": {
+    "status": "CAPTURED_NOT_SIGNED",
+    "artifact": 16171920196,
+    "originals": 4,
+    "actualScreenshots": 11,
+    "manualReview": true,
+    "notes": [
+      "E04/B3/B2 left rail52px/right panel200px and E04 scope369px pass approved outer widths. Right panel heights ~478/487/487 vs original397/397/375; explicit real formulas/values differ. Do not hide or shrink physics to fake concept.",
+      "B3 actual 35deg/59.4deg rays and B2 native MNA circuit differ from concept geometry, retain physics.",
+      "E10 actual overlay172.03x195.98; playback255.98x51.95 vs original ~239x61, approved width gate passes. Coil and outer field composition and real legend differ; no pixel-identical signoff."
+    ]
+  },
+  "verification": {
+    "zipCRCAndSHA256": 35,
+    "commonMatrixReportBoundPNG": 1397,
+    "manualPNG": 272,
+    "storyPNG": 68,
+    "totalReportBoundPNG": 1737,
+    "secondaryDownloadFiles": 6,
+    "originalReferenceSHA256": 4,
+    "matchingKeysAcrossReferenceStudioStage": true
+  },
+  "artifacts": [
+    {
+      "id": 16171920196,
+      "name": "ui-s03-t03-final-matrix-gold-0",
+      "digest": "sha256:92fbfadfc3871ea96b33fb0aa1b2bf1b4d0c64cae5a3248d39a0a0346ec9de5a"
+    },
+    {
+      "id": 16171655040,
+      "name": "ui-s03-t03-final-matrix-stage-0",
+      "digest": "sha256:1985da39478a2a2883ed6e44bef968787d8f2f7adc87cba6d226cffa93073423"
+    },
+    {
+      "id": 16171615032,
+      "name": "ui-s03-t03-final-matrix-screen-7",
+      "digest": "sha256:229eb977feb4e8ba53dd8a76c0fb03b204f7073e4dc19f502da066915ab5e2b8"
+    },
+    {
+      "id": 16171460088,
+      "name": "ui-s03-t03-final-matrix-formula-0",
+      "digest": "sha256:a1abf36445559c42289c93c1062c3acb9f632bd3d8d5bf62bfc10243f50cdc4e"
+    },
+    {
+      "id": 16171455635,
+      "name": "ui-s03-t03-final-matrix-camera-3",
+      "digest": "sha256:f3bc416784d0db3b2a03da6e2feaf5fd314f8d47255921a9590947502e5f8585"
+    },
+    {
+      "id": 16171430394,
+      "name": "ui-s03-t03-final-matrix-screen-0",
+      "digest": "sha256:cdd05925ef7e79804d1bc5bd00ad24f83eb604cefbf4c9b7f2b7af6e475c2a70"
+    },
+    {
+      "id": 16171365249,
+      "name": "ui-s03-t03-final-matrix-formula-3",
+      "digest": "sha256:53e1cc3e7b23c1baa2243e6025e6f6989b6b34b837c5e52f0d449120ebc817c3"
+    },
+    {
+      "id": 16171336481,
+      "name": "ui-s03-t03-final-matrix-screen-4",
+      "digest": "sha256:00ee344e2dd1f62f90bcdbd1fc06d3648b2af50b39feec2971bfd311e5cf38f7"
+    },
+    {
+      "id": 16171331368,
+      "name": "ui-s03-t03-final-matrix-formula-1",
+      "digest": "sha256:53e8f6ee5328acc3870d1c992c8ab3bb950a9eae0c4ae88254742169f810c6e5"
+    },
+    {
+      "id": 16171290514,
+      "name": "ui-s03-t03-final-matrix-stage-4",
+      "digest": "sha256:180283ba9009fc5bf1a444b66405f4cf06f4c8a2e3bfa2ec0cd0ef3a59144c11"
+    },
+    {
+      "id": 16171241589,
+      "name": "ui-s03-t03-final-matrix-formula-2",
+      "digest": "sha256:fecf01e6c048d75d88ef95d2f32e9e311e7563f75be230398c7352994e1f430e"
+    },
+    {
+      "id": 16171241333,
+      "name": "ui-s03-t03-final-matrix-stage-5",
+      "digest": "sha256:06b845f79f70a47d0de7ad92d076a55b0607de8a157f9c53c321a5e5e1c27465"
+    },
+    {
+      "id": 16171170977,
+      "name": "ui-s03-t03-final-matrix-wide-1",
+      "digest": "sha256:d576840f99a9028553c1bf4df947d06fc30df587e298520d240865b1e5af0ca5"
+    },
+    {
+      "id": 16170971447,
+      "name": "ui-s03-t03-final-matrix-screen-2",
+      "digest": "sha256:2c897f502eae1a38610d45f85d9d7f195f76a66910f2ed434af3777ba811696e"
+    },
+    {
+      "id": 16170967644,
+      "name": "ui-s03-t03-final-matrix-camera-0",
+      "digest": "sha256:55d150953a9e0babfa88f01bca98d3eec72e438e5a9ece2c22b8c4e5ba953b9b"
+    },
+    {
+      "id": 16170951252,
+      "name": "ui-s03-t03-final-matrix-stage-2",
+      "digest": "sha256:a4019d3c764dbbbc91cdbc6c703bd4a0dd720ab1570d9142ddccc645a9314e78"
+    },
+    {
+      "id": 16170892666,
+      "name": "ui-s03-t03-final-matrix-camera-2",
+      "digest": "sha256:200fe4e43e7017bb0d083a5aefb2c86537e7aa4faf9795b75db48838d1701c1f"
+    },
+    {
+      "id": 16170624098,
+      "name": "ui-s03-t03-final-matrix-stage-7",
+      "digest": "sha256:40e57ffdf0b9749f56b5ebc41368a775495465f93f838b704ddfd0f8019ce47e"
+    },
+    {
+      "id": 16170547417,
+      "name": "ui-s03-t03-final-matrix-screen-6",
+      "digest": "sha256:c31f0d20ba197ca029bb47e329a166ecd902c2d1b4784f5a0b0507219bb906ff"
+    },
+    {
+      "id": 16170402589,
+      "name": "ui-s03-t03-final-matrix-secondary-0",
+      "digest": "sha256:9d4b282f76b350f3b72eb4f03b2ac8b844753d75684dad7ced6ac17804012229"
+    },
+    {
+      "id": 16170314813,
+      "name": "ui-s03-t03-final-matrix-stage-6",
+      "digest": "sha256:292e72563249b86675ad6b3469a39d290347393dc0069fa4f466a8c3131cb1f4"
+    },
+    {
+      "id": 16170208050,
+      "name": "ui-s03-t03-final-matrix-screen-3",
+      "digest": "sha256:e877da30cdc0996bc61a9f64ad0188eec067c9d6a620c84eda796ee589be6be9"
+    },
+    {
+      "id": 16169957933,
+      "name": "ui-s03-t03-final-matrix-stage-3",
+      "digest": "sha256:6463d466cb48cb8a8bc63bf1767280da2de1100da67815cfc2a142f0e2325ed2"
+    },
+    {
+      "id": 16169933633,
+      "name": "ui-s03-t03-final-matrix-wide-2",
+      "digest": "sha256:29bba33f7e2a2d328ebe323129ac1af8a648e73cae565644db2cadd4b4a77d83"
+    },
+    {
+      "id": 16169913109,
+      "name": "ui-s03-t03-final-matrix-camera-1",
+      "digest": "sha256:32829cb62fe397c9895f413caeb2fc662b91c511102a9e5b19cf8b116f535121"
+    },
+    {
+      "id": 16169743122,
+      "name": "ui-s03-t03-final-matrix-wide-0",
+      "digest": "sha256:2fed79cc683b07e46717754615dcf19b94f63206cf7bdbba26d02e8b0a8730ba"
+    },
+    {
+      "id": 16169528643,
+      "name": "ui-s03-t03-final-matrix-screen-5",
+      "digest": "sha256:8c6cb4b9e367e5287f1314ef3f72aacdc2cc6b862cf40640c4cd616e078e86b0"
+    },
+    {
+      "id": 16169324027,
+      "name": "ui-s03-t03-final-matrix-camera-4",
+      "digest": "sha256:2e7432dfa7cc5dc6360c40edff7ab7accaa32464ac4313cbae658775d707f216"
+    },
+    {
+      "id": 16169239356,
+      "name": "ui-s03-t03-final-matrix-stage-1",
+      "digest": "sha256:4dd821ca45b4cffc0948ab213951d007a7d50ca8a5adeb7fddbf478b370e9781"
+    },
+    {
+      "id": 16168989292,
+      "name": "ui-s03-t03-final-matrix-screen-1",
+      "digest": "sha256:2291cd7ab9d67bb9c091552558a7dd657a20a7fe3e4d2f02ab44a5e833d2ae40"
+    }
+  ],
+  "storyRetryArtifacts": [
+    {
+      "id": 16171098394,
+      "name": "ui-s03-t03-story-retry-2",
+      "digest": "sha256:a321f0b7e6913eba205f77449d5b2a3b3d35d77c92f98e5f3e32c1a594256e78"
+    },
+    {
+      "id": 16170649641,
+      "name": "ui-s03-t03-story-retry-4",
+      "digest": "sha256:26d15f48d18f80fbb64aefa20ee81b3e2467e190c35a34cccbb111624566370e"
+    },
+    {
+      "id": 16170552694,
+      "name": "ui-s03-t03-story-retry-1",
+      "digest": "sha256:25b7bc3ed74a7e66e1f963c1d7d6c6be9b558e3fb3373013a2b8ba0ca2ce8f6c"
+    },
+    {
+      "id": 16170418029,
+      "name": "ui-s03-t03-story-retry-0",
+      "digest": "sha256:a22b3975343b105fe8778cfd3482a3e40907195d9223cb434f33110b65a6fe18"
+    },
+    {
+      "id": 16170368120,
+      "name": "ui-s03-t03-story-retry-3",
+      "digest": "sha256:73cacb815041d6b4bbf3e35ca003313364701989271ffcf388d095ef7dcc5b55"
+    }
+  ],
+  "limits": "Full current isolated UI matrix, not final L3 or 43-model product. Real hardware, BYOK, pixel-perfect gold and merged Dot direct acceptance not inferred. All existing admission/HOLD unchanged."
+}

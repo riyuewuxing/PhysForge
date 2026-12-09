@@ -1,0 +1,142 @@
+{
+  "status": "INTEGRATED_SOURCE_ONLY",
+  "common": "124348e74b2736cd0447469c83bb3003cadbac04",
+  "ui": "2f9830cf0fa6963386cfe1b9930fcfc652461d93",
+  "direct": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+  "sourceFiles": [
+    {
+      "path": "apps/web/src/components/ExcalidrawOverlay.tsx",
+      "base": "d33798b142bea30e704ad995c819e5da83b798eb",
+      "ui": "72401f058299d82e7416615238df401aea83e5a9",
+      "direct": "d33798b142bea30e704ad995c819e5da83b798eb",
+      "mode": "100644",
+      "adopted": "72401f058299d82e7416615238df401aea83e5a9"
+    },
+    {
+      "path": "apps/web/src/components/SimulationStage.tsx",
+      "base": "9b27771b53d75d34dfc713aadb77b7204d1f727a",
+      "ui": "81d04dd50986d2232ccc046a8d580f902300f497",
+      "direct": "93f8643189ac67289b023a465b6768d25eb6dd9b",
+      "mode": "100644",
+      "adopted": "09c7c71664500867c8081900d0751436e6498b95",
+      "uiHunks": 14,
+      "directHunks": 31,
+      "sharedInsertions": 1
+    },
+    {
+      "path": "apps/web/src/components/useReferenceFormulaFit.ts",
+      "base": "ac5b4cb95c3f752f7b0952cf420877cb073ffc5d",
+      "ui": "3c7486614d4746d8cdd069d9984a249912546c61",
+      "direct": "ac5b4cb95c3f752f7b0952cf420877cb073ffc5d",
+      "mode": "100644",
+      "adopted": "3c7486614d4746d8cdd069d9984a249912546c61"
+    },
+    {
+      "path": "apps/web/src/index.css",
+      "base": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+      "ui": "ed0918ba43bf08cd9e50144509c4211e04fb7e20",
+      "direct": "a50d601152c5f906aef2a2725f907eb4f9eb9ac1",
+      "mode": "100644",
+      "adopted": "ed0918ba43bf08cd9e50144509c4211e04fb7e20"
+    },
+    {
+      "path": "apps/web/src/secondary-reference.css",
+      "base": "ebe73158612a3585867ba4cdc9eaaf87552b9310",
+      "ui": "84370155017d758304fd1f17287f1b80ba087157",
+      "direct": "ebe73158612a3585867ba4cdc9eaaf87552b9310",
+      "mode": "100644",
+      "adopted": "84370155017d758304fd1f17287f1b80ba087157"
+    },
+    {
+      "path": "apps/web/src/stage/presentationCamera.ts",
+      "base": "fbed991ee8ebfd1f9d9ab50f832abe8bafb93e44",
+      "ui": "5d54a77bb11cc2d9a15f4d016e3d9233e946aa2d",
+      "direct": "fbed991ee8ebfd1f9d9ab50f832abe8bafb93e44",
+      "mode": "100644",
+      "adopted": "5d54a77bb11cc2d9a15f4d016e3d9233e946aa2d"
+    },
+    {
+      "path": "apps/web/src/stage/b5HandleCaption.test.ts",
+      "base": null,
+      "ui": "0989fa4e7a742d8cc66c8d2381acab1699bb6b75",
+      "direct": null,
+      "mode": "100644",
+      "adopted": "0989fa4e7a742d8cc66c8d2381acab1699bb6b75"
+    },
+    {
+      "path": "apps/web/src/stage/b5HandleCaption.ts",
+      "base": null,
+      "ui": "2f184d555ad4719fb4768ac26b57c607c564f0de",
+      "direct": null,
+      "mode": "100644",
+      "adopted": "2f184d555ad4719fb4768ac26b57c607c564f0de"
+    },
+    {
+      "path": "apps/web/src/stage/thermalReferenceFit.test.ts",
+      "base": null,
+      "ui": "ffc51aa6b11c6f792a188ec6b4425140c1107931",
+      "direct": null,
+      "mode": "100644",
+      "adopted": "ffc51aa6b11c6f792a188ec6b4425140c1107931"
+    },
+    {
+      "path": "simulations/builder-custom-ode-lab/plugin.ts",
+      "base": "40623f7591da7749f7f9d8b28df6fa4195efd5ec",
+      "ui": "d37a46ed79fb2eb50d9018de46604e6e484f4cd3",
+      "direct": "650bdc94c2e74996ab0815c881c9457418c92cf4",
+      "mode": "100644",
+      "adopted": "51de841e09bdf57bc37f531abf34797fd4b961bb",
+      "uiHunks": 8,
+      "directHunks": 2,
+      "sharedInsertions": 0
+    },
+    {
+      "path": "simulations/comp-chaos-normal-coriolis/plugin.ts",
+      "base": "b7f96502bf09559e2ef74935df628ab9f43cf1b5",
+      "ui": "7bfebcf80acd5ab80b08f3d422574e8183398b20",
+      "direct": "8e1ba4fb48601bdfe3211f6daff86a584236672d",
+      "mode": "100644",
+      "adopted": "28f52949fa7ad2e4f1fdbf4607319353a358e662",
+      "uiHunks": 5,
+      "directHunks": 8,
+      "sharedInsertions": 0
+    },
+    {
+      "path": "simulations/exp-mechanics-error-lab/plugin.ts",
+      "base": "b707cbdb0cf7667bc283f2a6b78f19fc01f3e673",
+      "ui": "d80a0e4a2fb59dcfaacb447fa5e80f4f124408bb",
+      "direct": "7f9c46bf7454e8403c6308d12c74efb912e4ad62",
+      "mode": "100644",
+      "adopted": "6b70734d25b5681345a2073f7dc23893a1ec9aad",
+      "uiHunks": 14,
+      "directHunks": 15,
+      "sharedInsertions": 0
+    },
+    {
+      "path": "simulations/modern-rutherford-bohr/plugin.ts",
+      "base": "cf2a0463520ca42dc8a37172ee1b4d0cb68f97be",
+      "ui": "46fa2c49a37896f2d84209676eaba767e48ef88d",
+      "direct": "40261c2a9b0577eb9a7bb1ebde6c0dbe11506270",
+      "mode": "100644",
+      "adopted": "4c871a90186cc5cae6facdd17a817022a43e8723",
+      "uiHunks": 3,
+      "directHunks": 4,
+      "sharedInsertions": 0
+    },
+    {
+      "path": "simulations/stse-gravity-assist-rendezvous/plugin.ts",
+      "base": "a7b9a6834b550593d53a1b7574dadcf698ae5dbf",
+      "ui": "ee22a0f4535f7e9fedc2293e93eff380e8340c81",
+      "direct": "2b0aa7e16ed62d22537f90aea33daff434dfb725",
+      "mode": "100644",
+      "adopted": "79933bf0e85f7e97188a721c45f1354038075bd0",
+      "uiHunks": 6,
+      "directHunks": 4,
+      "sharedInsertions": 0
+    }
+  ],
+  "protected": "directory never enumerated or fetched; unchanged by identity of Git root. Public runner must exclude it before checkout, isolation must precede dependency install / tests / build.",
+  "excludedHistoricalWorkflows": 43,
+  "integratedHostEvidence": "NOT_RUN",
+  "formalLedger": "unchanged, 176/258 historical formal; not a P03 pass."
+}

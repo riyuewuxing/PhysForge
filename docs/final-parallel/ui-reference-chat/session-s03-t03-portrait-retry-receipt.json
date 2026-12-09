@@ -1,0 +1,102 @@
+{
+  "session": 3,
+  "turn": 3,
+  "status": "PARTIAL_PASS_N02_CLOSED_S04_COMPACT_GUARD_RED",
+  "source": "132fb75c7d440a8bd4d207f6b9f2014445dfd1e2",
+  "product": "9746a808e491e8cf67bd13c8865495d39f0c2c29",
+  "run": 48064738418,
+  "jobs": {
+    "passed": 6,
+    "total": 7
+  },
+  "dist": {
+    "artifact": 16170040816,
+    "members": 648,
+    "manifest": "7ae053bb922c4c44cf6a25bf407398354b6285e3c561aa45ff68b38fe0a43a11",
+    "entry": "/PhysForge/assets/index-DfLFyURZ.js"
+  },
+  "N02": {
+    "web": {
+      "states": 96,
+      "defects": 0
+    },
+    "offline": {
+      "states": 48,
+      "defects": 0,
+      "priorDefects": 8,
+      "html": "99731fcdeb466c641f8f22642c0beb3e6d90d5e84d6a13b7b0f99a21a389b804"
+    },
+    "status": "PASS"
+  },
+  "S04": {
+    "desktopCaptionPairs": 60,
+    "offlineStates": 126,
+    "offlineDefects": 0,
+    "offlineHTML": "02e06054edfc4edee7778eaa578a1fc1f4457b98e1c3b049968b0eb4964bd149",
+    "webStates": 252,
+    "webDefects": 4,
+    "status": "FAIL",
+    "root": "Host opt-in still returned null because helper layoutB5HandleCaption had hardcoded vp.width<600 guard. No portrait reservation or measured paint executed."
+  },
+  "protected": {
+    "shell": 18,
+    "optics": 29,
+    "wave": 19
+  },
+  "verification": {
+    "zipCRCAndSHA256": 8,
+    "distSHA256": 648,
+    "reportBoundPNG": 642,
+    "nativeHTMLHashes": 2
+  },
+  "artifacts": [
+    {
+      "id": 16170465306,
+      "name": "ui-s03-t03-portrait-retry-modern-rutherford-bohr-web",
+      "digest": "sha256:686b20dd38877ec217437ed1f159bac49004af99ea699066f1e637eb13949f20"
+    },
+    {
+      "id": 16170270519,
+      "name": "ui-s03-t03-portrait-retry-build-proof",
+      "digest": "sha256:e5c58414925d49c683d16aef9ff6fd85c0fd65f7e3a94bdc3ad14227a6d1c334"
+    },
+    {
+      "id": 16170040816,
+      "name": "ui-s03-t03-portrait-retry-dist",
+      "digest": "sha256:123697a56bf59d31bc127993d06285816ac17725f951165a6876b0fc98f03ab6"
+    },
+    {
+      "id": 16169622847,
+      "name": "ui-s03-t03-portrait-retry-modern-rutherford-bohr-offline",
+      "digest": "sha256:5d4dd8f2da2c72bf2d980e279aa33a52c0134caae7f778dedfeeb45383c4df0b"
+    },
+    {
+      "id": 16169578204,
+      "name": "ui-s03-t03-portrait-retry-stse-gravity-assist-rendezvous-offline",
+      "digest": "sha256:4f91dd8f6b78506f9a90c766db75e63559e47e374880fdee39e9acdc75283e7b"
+    },
+    {
+      "id": 16169278889,
+      "name": "ui-s03-t03-portrait-retry-protected-regression",
+      "digest": "sha256:5a472039056b628660dc16ce8f357bb82ff1120347c5e91e1917d671449c11d3"
+    },
+    {
+      "id": 16169248831,
+      "name": "ui-s03-t03-portrait-retry-stse-gravity-assist-rendezvous-caption",
+      "digest": "sha256:09ed288418e5ebdf0e6943a146821233ad6c8294058a9c31f80c678f628e6d5f"
+    },
+    {
+      "id": 16168349871,
+      "name": "ui-s03-t03-portrait-retry-stse-gravity-assist-rendezvous-web",
+      "digest": "sha256:6c33edbb11a87aadfd3a3dfbfff5e1ad203a4ddc89b9a66ed5fb9c7d7762eda5"
+    }
+  ],
+  "repair": {
+    "product": "23a3dccf289baa0de298c4cbdefc0d8a52b24f28",
+    "helper": "724d99551dba2057465c62118df15789891e705e",
+    "test": "6c0f435c8cf7b470f2a2eb38dd017200748270dc",
+    "source": "2829c0211f5260bc60eb0e63bd36b32740f6cb7d",
+    "status": "PENDING"
+  },
+  "release": "HOLD"
+}

@@ -1,0 +1,154 @@
+{
+  "session": 3,
+  "turn": 2,
+  "status": "PARTIAL_SCOPED_PASS_RED_DIAGNOSTICS",
+  "source": "ec54295054d0b59e9b88bb2a4c9d79133bbff569",
+  "product": "5b77d6b31ef1d5357bce4768583579444beb6b2f",
+  "buildSource": "3ba7a81d58d85dcfba5a681ff39fc1c16fbd9559",
+  "run": 48061166234,
+  "jobs": {
+    "passed": 6,
+    "total": 10
+  },
+  "entry": "/PhysForge/assets/index-4OWA6ZXW.js",
+  "scopes": {
+    "C02": {
+      "web": {
+        "status": "PASS",
+        "states": 144,
+        "artifact": 16167442490
+      },
+      "offline": {
+        "status": "PASS",
+        "states": 72,
+        "artifact": 16167638989,
+        "htmlSHA256": "d79b3325c7f86230905071c532516905bca42b13d0d2ede0041b2e536c4bb7b3"
+      }
+    },
+    "X01": {
+      "web": {
+        "status": "PASS",
+        "states": 256,
+        "artifacts": [
+          16168635883,
+          16166393709
+        ]
+      },
+      "offline": {
+        "status": "PASS",
+        "states": 96,
+        "artifacts": [
+          16166414476,
+          16166099391
+        ],
+        "htmlSHA256": "16440f6da09b75da795e019e9a03c65103cd69f725fe63adea8cbf971180728c"
+      }
+    },
+    "N02": {
+      "web": {
+        "status": "FAIL_TEST_CONTRACT",
+        "states": 60,
+        "missing": 84,
+        "defects": 0,
+        "staticAnalyticRows": 12,
+        "artifact": 16166079362,
+        "root": "Bohr plugin timeSemantics returns static-analytic; disabled play is correct. Rutherford 48 actual states clear."
+      },
+      "offline": {
+        "status": "FAIL_TEST_SELECTOR",
+        "states": 0,
+        "artifact": 16168281974,
+        "root": "Native F04 preset control is sf-f04-presets select not data-preset-id buttons."
+      }
+    },
+    "S04": {
+      "web": {
+        "status": "FAIL_REAL_VISUAL",
+        "states": 144,
+        "defects": 54,
+        "edge": 48,
+        "pair": 6,
+        "artifact": 16167172752,
+        "root": "390px docked formula canvas-border overlap collapses finite lane horizontal width; 4K moving entities not reserving fixed readout ink.",
+        "repro": [
+          "slingshot-trailing-speedup--390x844--chalkboard--stage--initial.png",
+          "rendezvous-prograde-paradox--3840x2160--chalkboard--studio--paused.png"
+        ]
+      },
+      "offline": {
+        "status": "FAIL_TEST_SELECTOR",
+        "states": 0,
+        "artifact": 16169100363,
+        "root": "Native F07 preset control is sf-f07-presets select not data-preset-id buttons."
+      }
+    }
+  },
+  "verification": {
+    "zipCRCAndSHA256": 10,
+    "reportBoundScreenshotSHA256": 772,
+    "nativeHTMLSHA256": 5,
+    "passStates": 568,
+    "allWebManifestSHA256Match": true
+  },
+  "artifacts": [
+    {
+      "id": 16169100363,
+      "name": "ui-s03-t02-dynamic-stse-gravity-assist-rendezvous-offline-0",
+      "digest": "sha256:49d95d859c48c9c1dce6a8582862705354b00e10265a1b9ae54a76ece9626c95"
+    },
+    {
+      "id": 16168635883,
+      "name": "ui-s03-t02-dynamic-exp-mechanics-error-lab-web-0",
+      "digest": "sha256:74b20cab45785d4c0b0f2b20675cc6a1dc6675a26e9089ed6e6d0b1594eac3e9"
+    },
+    {
+      "id": 16168281974,
+      "name": "ui-s03-t02-dynamic-modern-rutherford-bohr-offline-0",
+      "digest": "sha256:3ebae1164258bc636268c8f614e05d36f7232f6b0e5eb494a7b4b0dcb793d63a"
+    },
+    {
+      "id": 16167638989,
+      "name": "ui-s03-t02-dynamic-comp-chaos-normal-coriolis-offline-0",
+      "digest": "sha256:e9594173829c94d3574ae3cf201a71a4a810c07bd678f724fabfe686630d5377"
+    },
+    {
+      "id": 16167442490,
+      "name": "ui-s03-t02-dynamic-comp-chaos-normal-coriolis-web-0",
+      "digest": "sha256:8cb6427277f826fb39c382725bec341a1d51449b6c4a3ea759a7f38c916d6884"
+    },
+    {
+      "id": 16167172752,
+      "name": "ui-s03-t02-dynamic-stse-gravity-assist-rendezvous-web-0",
+      "digest": "sha256:d24595060ab0e70aa888183c657df2c10bcb89f34d2d2adaf4dae6a955a6d33a"
+    },
+    {
+      "id": 16166414476,
+      "name": "ui-s03-t02-dynamic-exp-mechanics-error-lab-offline-0",
+      "digest": "sha256:7ad252cb3e1c1fa84e329274637f88acac4270b381a055fbdaaa53d552f66caf"
+    },
+    {
+      "id": 16166393709,
+      "name": "ui-s03-t02-dynamic-exp-mechanics-error-lab-web-1",
+      "digest": "sha256:2782dec7897bf7d54cb3a6611ddd79e0f87b2f65b0d58f8cfc402a437749794b"
+    },
+    {
+      "id": 16166099391,
+      "name": "ui-s03-t02-dynamic-exp-mechanics-error-lab-offline-1",
+      "digest": "sha256:1238aad50ee75892c1344e8915648768d0ae6b1798bdebf52bbea9fa8550f010"
+    },
+    {
+      "id": 16166079362,
+      "name": "ui-s03-t02-dynamic-modern-rutherford-bohr-web-0",
+      "digest": "sha256:e6465d62a2d0e82d5a3eb9e21c9bce21e204f29bd2cb4b34d713c2e5cf45699d"
+    }
+  ],
+  "repair": {
+    "product": "134654e3fabf00ebf9fd3c6682719fd9714efe5b",
+    "host": "d70a1d5574ede4cb019f3b9bb29684aa2d63e694",
+    "plugin": "134654e3fabf00ebf9fd3c6682719fd9714efe5b",
+    "test": "968b4d9a3ed7bef6cf73f40f7b41a248a674a149",
+    "source": "7e0af21bc5f4681712c2d6ff79bab00ad4be4116",
+    "status": "RETRY_PENDING"
+  },
+  "limits": "Native direct gestures excluded; original UI/physics admission unchanged."
+}

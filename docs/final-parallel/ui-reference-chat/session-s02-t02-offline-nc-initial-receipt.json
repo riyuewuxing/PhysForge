@@ -1,0 +1,56 @@
+{
+  "session": 2,
+  "turn": 2,
+  "scope": "B5 native offline and initial N02/C02 paired qualification",
+  "offline": {
+    "run": 48043269761,
+    "source": "d80eb5e1783716fab0c3784f410c856dcb73fe24",
+    "product": "ce69b87ff250ef5fcd32378bcf20838c40895c80",
+    "artifact": 16159309132,
+    "zipSha256": "2052202f34efb95f67769b1d4b7813e61916b5cba75ea15af2db436aec8ee8e1",
+    "htmlBytes": 2166410,
+    "htmlSha256": "b1128e79070877fb8a95b41fb7c22e6beaba923554b44aca9bbbfcd97e4b634d",
+    "cases": 16,
+    "states": 48,
+    "verifiedScreenshots": 48,
+    "external": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "initial": {
+    "run": 48042785250,
+    "source": "95078b6f350e4f4dd5a6235b4519c76086526517",
+    "product": "c14cb6edee76b6b3a9bbd430007a1d9b50bfa201",
+    "entry": "/PhysForge/assets/index-BcxG6t-I.js",
+    "baseline": "ce69b87ff250ef5fcd32378bcf20838c40895c80",
+    "n02": {
+      "artifact": 16159202100,
+      "zipSha256": "07c322766f89387b5e71be885b2f670d1ff5429c5cafb90d15602b2629c426dd",
+      "paired": 36,
+      "labelsEach": 1008,
+      "defects": 0,
+      "verifiedScreenshots": 72,
+      "status": "PASS"
+    },
+    "c02": {
+      "artifact": 16159219675,
+      "zipSha256": "be3bb5a8539a67b300187380ae45035ca68523217eaf868157d01a7ba7c41457",
+      "paired": 36,
+      "passing": 30,
+      "labelsEach": 408,
+      "defects": 0,
+      "verifiedScreenshots": 72,
+      "status": "FAIL",
+      "issues": "6 4K states fail >=1.2x material enlargement due to .105 world-length font cap: four double pendulum, two coupled normal-modes studio"
+    },
+    "status": "PARTIAL_REJECT"
+  },
+  "retry": {
+    "product": "289e51416acf2f10b69fc555762d065935e57e60",
+    "source": "a8dd1737bac9f7e90881db4c9f149ea587ee7c55",
+    "run": 48043809883,
+    "cap": "0.105*(1+0.34*clamp((textScale-1)/2,0,1))",
+    "gate": "unchanged",
+    "status": "RUNNING_AT_OBSERVATION"
+  }
+}

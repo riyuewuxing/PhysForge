@@ -1,0 +1,55 @@
+{
+  "session": 2,
+  "turn": 2,
+  "scope": "X01/S04 scoped model text enlargement, not baseline collision closure",
+  "product": "fe6d1997c8e13d814632ae2e2ad43543fe0168bc",
+  "source": "e350a0c5584ec12fce4f7a3be02e225f6a990e02",
+  "run": 48045806845,
+  "entry": "/PhysForge/assets/index-DWbOyzaj.js",
+  "jobs": "3/3 terminal success",
+  "baseline": "289e51416acf2f10b69fc555762d065935e57e60",
+  "dist": {
+    "id": 16161136158,
+    "sha256": "ae1c7a947b6c977f9a9109e2c7c3762b76cb503a199744e042b45e90d4ab0ad8",
+    "members": 648,
+    "manifestSha256": "51eadfbf57520344141ad4a8c61b8d6d5302555103bbfa702212b9f636164323"
+  },
+  "proof": {
+    "id": 16160522769,
+    "sha256": "32ef0d0bb9eb2e2bc09836cd8f5c7d1e71042fdf6ca3ba9ba914bcf4121efa01"
+  },
+  "x01": {
+    "artifact": 16161277639,
+    "sha256": "1f653c378adcc599731d1e44c9bd8e5d54dc9061e161def00a64bacb23cdc0c0",
+    "pairedStates": 48,
+    "labelsPerPhase": 1524,
+    "baselineDefects": 52,
+    "candidateDefects": 52,
+    "newDefects": 0,
+    "verifiedScreenshots": 96,
+    "font4k": {
+      "studio": "45→45",
+      "stageUnderOverHeavy": "15.92→21.04",
+      "stageIdeal": "30→30"
+    },
+    "status": "SCOPED_PASS_BASELINE_DEFECTS_OPEN"
+  },
+  "s04": {
+    "artifact": 16160811749,
+    "sha256": "e0cd831186d60f0b5d7ad9900e54315967b6bdc096eb68899bb3d2f3d03f296c",
+    "pairedStates": 36,
+    "labelsPerPhase": 216,
+    "baselineDefects": 0,
+    "candidateDefects": 0,
+    "verifiedScreenshots": 72,
+    "font4k": {
+      "studio": "25/38→40/50",
+      "stage": "25/33→34/41",
+      "central": "18/16→40/34"
+    },
+    "status": "PASS"
+  },
+  "verification": "All 4 ZIP digests/CRC, 648 dist members, 168 paired PNG hashes verified; actual initial state and world mapping comparisons pass; no new defects; X01 preexisting 52 measured pair/host collisions remain.",
+  "redReceipt": "session-s02-t02-xs-initial-receipt.json",
+  "next": "X01 clearance for ruler/summary, host zero and scope reading band, shared host label adaptation coordinated with Dot, final-source full matrix and offline/dynamic beyond B5; hardware unverified"
+}

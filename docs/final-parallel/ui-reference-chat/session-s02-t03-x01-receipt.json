@@ -1,0 +1,46 @@
+{
+  "session": 2,
+  "turn": 3,
+  "scope": "X01 absolute initial desktop model-and-host text clearance",
+  "product": "5ea7402878f02e3d4071e346f060c2eaa97b7f4f",
+  "source": "061b08f7680aa34d6a9853779148bcc54f047f43",
+  "entry": "/PhysForge/assets/index-OlDSu7Ou.js",
+  "run": 48048788252,
+  "jobs": "3/3 terminal success",
+  "baseline": {
+    "product": "fe6d1997c8e13d814632ae2e2ad43543fe0168bc",
+    "artifact": 16161277639,
+    "sha256": "1f653c378adcc599731d1e44c9bd8e5d54dc9061e161def00a64bacb23cdc0c0"
+  },
+  "dist": {
+    "id": 16162526165,
+    "sha256": "a7e972c6fbf1f1c0cb16c1e5ea79b5d8faf73f70d72d90fb73b3c2944398f7d5",
+    "members": 648,
+    "manifestSha256": "2827a588db141bc406c8a97db3b942ead55065a9cf55eaf1e496248b53df98fb"
+  },
+  "proof": {
+    "id": 16162346513,
+    "sha256": "012fcabe6568f993b047419ddd6b8368bd03cf06f194a92286ba037fe1b9fa1a"
+  },
+  "matrix": {
+    "artifact": 16161144272,
+    "sha256": "b23dc45a03763b9b1bb113f17316ede0f562392018f543b62ba475a1f0c3d25c",
+    "paired": 48,
+    "labelsPerPhase": 1524,
+    "priorDefects": 52,
+    "newDefects": 0,
+    "allLabelTextFontIdentitiesEqual": true,
+    "physicsAndProjectionEqual": true,
+    "verifiedPng": 96,
+    "manualComparison": "three chalkboard studio before/after screenshots at 1024/1733/3840; summary off paper, note below, all seven readouts unobstructed"
+  },
+  "regressions": {
+    "artifact": 16161243472,
+    "sha256": "959d99a003bc4757e2274c22d31f8909d94f06bc89fa0245638531ed2f904da2",
+    "shell": 18,
+    "optics": 29,
+    "wave": 19
+  },
+  "verified": "baseline and four new ZIP CRC/digests, 648 exact dist member hashes, all 96 paired screenshots, all 48 label identity/font multisets and physics/view equality; regression reports terminal PASS",
+  "remaining": "X01 actual dynamic/parameter/Story/manual/compact/offline; shared handle typography; final merged-source verification. No formal admission changes."
+}

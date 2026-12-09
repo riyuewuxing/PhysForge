@@ -1,0 +1,145 @@
+{
+  "session": 3,
+  "turn": 3,
+  "status": "PASS_SCOPED_N02_S04_LIVE_PORTRAIT_AND_AFFECTED_EXPORT",
+  "source": "2829c0211f5260bc60eb0e63bd36b32740f6cb7d",
+  "product": "23a3dccf289baa0de298c4cbdefc0d8a52b24f28",
+  "run": 48066042864,
+  "jobs": {
+    "passed": 11,
+    "total": 11
+  },
+  "dist": {
+    "artifact": 16169678691,
+    "members": 648,
+    "manifest": "85c17d042be7b977ace43a11cf16e996cea2da3c96a4913b48adf1bffc32ea56",
+    "entry": "/PhysForge/assets/index-DlXw2wdo.js"
+  },
+  "proof": 16170925176,
+  "scopes": {
+    "N02": {
+      "webStates": 96,
+      "offlineStates": 48,
+      "defects": 0,
+      "offlineHTML": "99731fcdeb466c641f8f22642c0beb3e6d90d5e84d6a13b7b0f99a21a389b804"
+    },
+    "S04": {
+      "webStates": 252,
+      "offlineStates": 126,
+      "desktopCaptionPairs": 60,
+      "defects": 0,
+      "offlineHTML": "02e06054edfc4edee7778eaa578a1fc1f4457b98e1c3b049968b0eb4964bd149",
+      "story": {
+        "scenes": 2,
+        "firstPeriod": true,
+        "artifact": 16170815392
+      }
+    },
+    "affectedExports": {
+      "models": 5,
+      "presets": 17,
+      "previewAndSvgCases": 68,
+      "printPngCases": 5,
+      "viewports": [
+        [
+          1024,
+          571
+        ],
+        [
+          1733,
+          864
+        ],
+        [
+          3840,
+          2160
+        ],
+        [
+          390,
+          844
+        ]
+      ],
+      "artifacts": [
+        16170412977,
+        16169307840,
+        16171155154
+      ]
+    },
+    "protected": {
+      "shell": 18,
+      "optics": 29,
+      "wave": 19
+    }
+  },
+  "verification": {
+    "zipCRCAndSHA256": 12,
+    "distMemberSHA256": 648,
+    "reportBoundPNG": 713,
+    "downloadFilesSHA256": 73,
+    "nativeHTMLSHA256": 2
+  },
+  "artifacts": [
+    {
+      "id": 16171155154,
+      "name": "ui-s03-t03-compact-final-export-2-export",
+      "digest": "sha256:600e535e62a0d01b22659e0b5f92f5e4f93715533c9416f757c6752a04663080"
+    },
+    {
+      "id": 16170925176,
+      "name": "ui-s03-t03-compact-final-build-proof",
+      "digest": "sha256:ee209d0079e96cfebbe6d62b75c4af501aba45446b62e2b4167df8171458dc20"
+    },
+    {
+      "id": 16170815392,
+      "name": "ui-s03-t03-compact-final-stse-gravity-assist-rendezvous-story",
+      "digest": "sha256:ca0a1a87ba5606fcdf4791add03b0c4766209b150a353a3b4d3af169b0880c02"
+    },
+    {
+      "id": 16170412977,
+      "name": "ui-s03-t03-compact-final-export-0-export",
+      "digest": "sha256:5239820d60e468342908198b341fcfe6dd9fcd091ec46d756e746c901e572ecf"
+    },
+    {
+      "id": 16170111725,
+      "name": "ui-s03-t03-compact-final-stse-gravity-assist-rendezvous-offline",
+      "digest": "sha256:8885624677423cfbb50056df9c063da138db35fe8dd9edf482f2c6c356b2bafc"
+    },
+    {
+      "id": 16170064032,
+      "name": "ui-s03-t03-compact-final-stse-gravity-assist-rendezvous-web",
+      "digest": "sha256:99c9beeeeaf2126f13e8288eaf1729e538e7b2e89e6699d73e6fcf43b532cf9d"
+    },
+    {
+      "id": 16169678691,
+      "name": "ui-s03-t03-compact-final-dist",
+      "digest": "sha256:12bcb70a8a2fe727a1f5ef7ba5e7f0b01a8187b35e6cf9b34d8deec27e107f6d"
+    },
+    {
+      "id": 16169457514,
+      "name": "ui-s03-t03-compact-final-modern-rutherford-bohr-web",
+      "digest": "sha256:9370d0762cfeeb2fa695d416e5ee37fc90db476d477ad8d3015999058fffdf1b"
+    },
+    {
+      "id": 16169353437,
+      "name": "ui-s03-t03-compact-final-modern-rutherford-bohr-offline",
+      "digest": "sha256:3781e265f712c056cb1a6bc120a6c18fc8d2a875a95b45e8b1d2c6b643087e48"
+    },
+    {
+      "id": 16169307840,
+      "name": "ui-s03-t03-compact-final-export-1-export",
+      "digest": "sha256:a6c2cc341bea162c4069e1c449dce96ce14479660627ab817497cedb7046300a"
+    },
+    {
+      "id": 16168729772,
+      "name": "ui-s03-t03-compact-final-protected-regression",
+      "digest": "sha256:4a12e688ec50a088791ff70c3a16102d6a3975132ee823f628cddd473309381a"
+    },
+    {
+      "id": 16168199923,
+      "name": "ui-s03-t03-compact-final-stse-gravity-assist-rendezvous-caption",
+      "digest": "sha256:b95f9317b0130c52064ca4e670af3edd294c8b810accf7759bb25470117132e5"
+    }
+  ],
+  "limits": "Exact scoped UI source only. Story protection checks S04 two scenes and first period, not all decks. Export PNG sampled one preset per model. Manual camera and full final matrix pending. No native gesture acceptance or final Dot integration.",
+  "formalAdmissionUnchanged": true,
+  "release": "HOLD"
+}

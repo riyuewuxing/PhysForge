@@ -1,0 +1,85 @@
+{
+  "session": 2,
+  "turn": 2,
+  "scope": "N02/C02 corrected model typography, not host handle or all runtime signoff",
+  "product": "289e51416acf2f10b69fc555762d065935e57e60",
+  "source": "a8dd1737bac9f7e90881db4c9f149ea587ee7c55",
+  "entry": "/PhysForge/assets/index-B1FxfIFf.js",
+  "run": 48043809883,
+  "status": "PASS",
+  "jobs": "3/3 terminal success",
+  "baseline": "ce69b87ff250ef5fcd32378bcf20838c40895c80",
+  "dist": {
+    "id": 16159766814,
+    "sha256": "d235329ef9ab5229cd484b16d1c47f2e0ff228f172f803bd9f90a1d50c5b4716",
+    "members": 648,
+    "manifestSha256": "f02598f9cc385b0e0fa197ad9c4e88c04dd2539519f9ad6bc4aec685eee6dcd8"
+  },
+  "proof": {
+    "id": 16159272616,
+    "sha256": "2cce80aff5e7f7cc45cc202d94db2a61dd54f11f5f48c8be82f64ce1e8e3eef7"
+  },
+  "matrix": [
+    {
+      "model": "N02",
+      "artifact": 16159747654,
+      "sha256": "c1a890c95d90d0ffe41b30d18881ebffe1c8547a43cbb2af5b1c06057e1c409c",
+      "paired": 36,
+      "labelsEach": 1008,
+      "defects": 0,
+      "verifiedScreenshots": 72,
+      "stage4k": [
+        {
+          "preset": "rutherford",
+          "baseline": 16,
+          "candidate": 34
+        },
+        {
+          "preset": "balmer",
+          "baseline": 19,
+          "candidate": 45
+        },
+        {
+          "preset": "excitation",
+          "baseline": 19,
+          "candidate": 45
+        }
+      ]
+    },
+    {
+      "model": "C02",
+      "artifact": 16160042130,
+      "sha256": "1d35867be116fe9dba46f8640c9476259c9c76aacc6fa1e7087123cd9119ce00",
+      "paired": 36,
+      "labelsEach": 408,
+      "defects": 0,
+      "verifiedScreenshots": 72,
+      "stage4k": [
+        {
+          "preset": "double-pendulum",
+          "baseline": 23,
+          "candidate": 33.94
+        },
+        {
+          "preset": "normal-modes",
+          "baseline": [
+            17,
+            23
+          ],
+          "candidate": [
+            41,
+            44.21
+          ]
+        },
+        {
+          "preset": "coriolis",
+          "baseline": 23,
+          "candidate": 56
+        }
+      ]
+    }
+  ],
+  "independentVerification": "four ZIP CRC and hashes, all 648 dist members, 144 report screenshot hashes, 72 exact paired view/physics states; unchanged original >=1.2x 4K and ink gate",
+  "redReceipt": "session-s02-t02-offline-nc-initial-receipt.json",
+  "remaining": "host captions, X01/S04, dynamic/offline for N02/C02, final merged-product gates and actual hardware"
+}

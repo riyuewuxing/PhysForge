@@ -1,0 +1,29 @@
+{
+  "session": 3,
+  "turn": 2,
+  "status": "PASS_WEB_ACTUAL_DRAG_CAPTION_SCOPE",
+  "source": "d406df0911cf18f8d0812fb2a4af9ad9793c7dc3",
+  "product": "5b77d6b31ef1d5357bce4768583579444beb6b2f",
+  "buildSource": "3ba7a81d58d85dcfba5a681ff39fc1c16fbd9559",
+  "run": 48061540362,
+  "entry": "/PhysForge/assets/index-4OWA6ZXW.js",
+  "priorQualifiedProduct": "02c52b3bbd9e6b4758d4dae01e6620880e52532e",
+  "priorSource": "c378e3381e5d7cc355694cf72ebc1079c81c5af3",
+  "dragCases": 48,
+  "pairedIdleHoverStates": 96,
+  "heldStates": 48,
+  "releasedStates": 48,
+  "verifiedScreenshotSHA256": 192,
+  "verifiedZipCRCAndSHA256": 2,
+  "artifacts": [
+    {
+      "id": 16167627947,
+      "sha256": "2265bcbba1906b2eb2cb6ca9c4914d0cb4cabdb558cf849f15d631f971a92d82"
+    },
+    {
+      "id": 16167602999,
+      "sha256": "f812661c31625e006b6f12ce04cc1a15578e5e30c20d78dfd48a77a189fd24ed"
+    }
+  ],
+  "limits": "Native direct hover/drag not present on this UI branch; defer to Dot integrated product; no new formal acceptance."
+}

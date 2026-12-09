@@ -1,0 +1,111 @@
+{
+  "status": "PARTIAL_SCOPE_PASS_C02_OPEN",
+  "product": "70c86c026074fcf24abc425c74d3f233b4c46556",
+  "source": "67fa2639b86c1b722e42d4bfcbf2187cdf01a88f",
+  "run": 48056465825,
+  "jobs": {
+    "passed": 5,
+    "total": 6
+  },
+  "entry": "/PhysForge/assets/index-BJwFasfq.js",
+  "dist": {
+    "members": 648,
+    "artifact": 16165579207,
+    "sha256": "6c1d110da02dc64779c042a347a8e78f6ea56425ee061aa18a312ead55d6f81e",
+    "manifest": "d29de0506ba0caa04d335b1ad2d303069a3da0b801a73e2e3bd7314d05ee978b"
+  },
+  "proof": {
+    "artifact": 16164399486,
+    "sha256": "237c20b3d790c7814ffb1a530bc5e523025f39d5e496e48f6d52fc2fd034c5b4"
+  },
+  "scopes": {
+    "N02": {
+      "passed": 72,
+      "baseline": 72,
+      "candidate": 72,
+      "defects": [
+        4,
+        0
+      ],
+      "labelsPerPhase": 2016,
+      "arcsPerPhase": 204,
+      "artifacts": [
+        16166570663,
+        16165756592
+      ]
+    },
+    "S04": {
+      "passed": 60,
+      "baseline": 60,
+      "candidate": 60,
+      "defects": [
+        0,
+        0
+      ],
+      "labelsPerPhase": 360,
+      "arcsPerPhase": 226,
+      "artifacts": [
+        16166251354
+      ]
+    },
+    "C02": {
+      "status": "FAIL",
+      "baseline": 60,
+      "candidate": 50,
+      "defects": [
+        0,
+        0
+      ],
+      "actualMissingStates": 10,
+      "failedFontAssertions": 4,
+      "timeoutRows": 2,
+      "artifact": 16165579901,
+      "rootCause": "1733px studio: own marker 32px square exceeded helper gap plus 2px clearance, rejected measured placements and triggered 11px fallback instead of 15px."
+    },
+    "regressions": {
+      "artifact": 16166036374,
+      "shell": 18,
+      "optics": 29,
+      "wave": 19,
+      "status": "PASS"
+    }
+  },
+  "verification": {
+    "zipCRCAndDigest": 7,
+    "distMemberSHA256": 648,
+    "pairedCaptionPNGHashes": 374,
+    "notes": "192 baseline,182 candidate captures; C02 missing states not accepted. N02 and S04 exact model font/text/arc/physical/view equality."
+  },
+  "X01Baseline": {
+    "run": 48056820975,
+    "source": "ee25103b1a5ff856d2883440067003c1534255c5",
+    "product": "ffc84abeeafbd1623c1c70884267b081a4207fb5",
+    "status": "BASELINE_DIAGNOSTIC_PASS_NOT_CLEARANCE",
+    "states": 96,
+    "defects": 18,
+    "labels": 3048,
+    "arcs": 1392,
+    "artifacts": [
+      16166620539,
+      16166435102
+    ],
+    "verifiedPNGHashes": 96
+  },
+  "artifactDigests": {
+    "16166570663": "b17af41d92b60f411916b7c34e924da304ca3b0d9c65d34a3462774293c11628",
+    "16165756592": "63095ef3360771700e708641638481853d43b330bf9efa1a83dedd77aff249a7",
+    "16166251354": "aa7de150660727475e79be045ca5f817474483d71441706be1996b44bb6def04",
+    "16165579901": "0ed7cc62029112c9069c3d6b97bf7070dc8f2e343f68d187178f693f79eea5f4",
+    "16166036374": "5403d4fd971515526c75939b784fe6d34ce09b13f46e970a23587d3ef0cc640b",
+    "16166620539": "83e2d4ab4e58d95af9f33b37673dd71cb5d24d70193b21895890f87303f1ad33",
+    "16166435102": "82de5427ed5668d4dd13cb8e3966342897ac01dc3e04926c3f163ecb90a4e67e"
+  },
+  "retry": {
+    "product": "5b77d6b31ef1d5357bce4768583579444beb6b2f",
+    "source": "bf1b892651a9230538794fd4232f93d24ed6ce6c",
+    "expectedPairedStates": 288,
+    "status": "PENDING"
+  },
+  "formalAdmissionUnchanged": true,
+  "release": "HOLD"
+}
