@@ -191,7 +191,7 @@ const astroScope=targetPlugin.paramSchema.some(f=>f.key==='scaleRegime')&&target
 const initialApparatusDrag=eddySlice||advancedSlice||inductionScope||relativitySlice||orbitCompareSlice||boundedFieldScope||odeSlice||quantumSlice||atomicSlice||projectileSlice||equilibriumSlice||constrainedSlice||contactSlice||astroScope||turntableSlice||rollingSlice||verticalSlice||springSlice||collisionSlice||mechanicsSlice||mechanicsErrorSlice||electricalErrorSlice||thermoSlice||thermalCycleSlice||chaseSlice||shmSlice||generatorSlice||acSlice||wireSlice||lcSlice||electroSlice||circuitSlice||opticalSlice;
 // E01, E02, B2, M11 and W02 use the existing standalone camera-only gesture path.
 // X02 already opts into measured direct canvas handles; blank-background camera uses the same guarded native route.
-const nativeCameraGestures=collisionSlice||transformerSlice||eddySlice||turntableSlice||wireSlice||springSlice||generatorSlice||verticalSlice||equilibriumSlice||advancedSlice||inductionScope||mechanicsSlice||atomicSlice||odeSlice||constrainedSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
+const nativeCameraGestures=acSlice||collisionSlice||transformerSlice||eddySlice||turntableSlice||wireSlice||springSlice||generatorSlice||verticalSlice||equilibriumSlice||advancedSlice||inductionScope||mechanicsSlice||atomicSlice||odeSlice||constrainedSlice||contactSlice||lcSlice||chaseSlice||rollingSlice||electroSlice||circuitSlice||shmSlice||rippleSlice||capacitorSlice||electricalErrorSlice||mechanicsErrorSlice||opticalSlice||waveSlice||waveOpticsSlice||thermoSlice||thermalCycleSlice;
 const directCanvasSlice=transformerSlice||opticalSlice||waveSlice||rippleSlice||waveOpticsSlice||capacitorSlice||initialApparatusDrag;
 // Only reviewed smooth, horizontal classroom rod layouts get native geometry.
 const horizontalInductionGuide=(p:ParamRecord)=>p.frictionMu===0&&p.inclineDeg===0;
@@ -207,7 +207,7 @@ const directPhaseAllowed=(p:ParamRecord)=>(!inductionScope||passiveInductionSing
 // E06 only opts in its physical damped-pendulum classroom apparatus.
 const classroomCanvasModeAllowed=(p:ParamRecord)=>(!eddySlice||p.mode==='eddy-damping-compare')&&(!transformerSlice||p.mode==='multi-tap-transformer')&&(!collisionSlice||p.mode==='collision-1d'||p.mode==='collision-2d-oblique'||p.mode==='boat-recoil');
 // Keep the additional camera behavior inside the already eligible classroom slices.
-const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&classroomCanvasModeAllowed(p)&&
+const nativeCameraAllowed=(p:ParamRecord)=>nativeCameraGestures&&classroomCanvasModeAllowed(p)&&(!acSlice||p.mode==='oscilloscope-lissajous')&&
   (!inductionScope||passiveInductionSingle(p))&&(!mechanicsSlice||directPhaseAllowed(p))&&(!atomicSlice||p.mode==='bohr')&&(!odeSlice||authoredOdeDirect(p))&&(!wireSlice||p.mode==='faraday-disk');
 const legacyScope=boundedFieldScope||inductionScope||deviceScope||mirrorScope||astroScope;
 const legacyDemoClock=deviceScope||astroScope;
@@ -547,7 +547,7 @@ export const SingleFileApp: React.FC = () => {
         const q=viewportRef.current;capacitorFitKey.current=JSON.stringify([p,q.width,q.height,q.scale,q.offsetX,q.offsetY]);
       }
     }
-    if(acSlice&&drawState!==null&&!directDragRef.current){
+    if(acSlice&&drawState!==null&&!directDragRef.current&&!(pm.mode==='oscilloscope-lissajous'&&rollingManualView.current)){
       const model=targetPlugin as unknown as AcSlicePlugin,v=viewportRef.current,pp=pm as AcScopeParams,ss=drawState as AcScopeState;
       const safe={left:26,right:v.width-26,top:28,bottom:v.height-28};
       if(!model.acScopeBoundsFit(ss,pp,v,safe)){const next=model.fitAcScopeViewport(ss,pp,v,safe);if(next)viewportRef.current=next;}
