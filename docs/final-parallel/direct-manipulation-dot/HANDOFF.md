@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R714 delivered independent scoped product and next ownership boundary
+
+- [最终实际交付与恢复入口](./FINAL_DIRECT_DELIVERY.md) · [机器可读台账核对](./FINAL_DIRECT_SCOPE_SUMMARY.json) · [UI source boundary](./R698_CURRENT_UI_HANDOFF_OWNERSHIP.md).
+- Newly recorded [M10 trusted compact File browser touch](./R714_M10_STATIC_FILE_BROWSER_NATIVE_TOUCH.md) is read-only disclosure on the exact allowed passive initial classroom fixture. Existing quantitative/dynamic claims do not expand. Still 31/42 direct-scope whole, 225/256 exact paired, six inherited holds. No combined Chat UI, no main, no hardware/formal production closure.
+
 ## R710 truth-preserving near-final product handoff
 
 - [十轮交付与恢复入口](./FINAL_DIRECT_DELIVERY.md) records 31/42 whole, 225/256 paired, six retained HOLD and exact remaining UI/whole/hardware scope. Current formal ledger unchanged; no combined UI build or merge.
