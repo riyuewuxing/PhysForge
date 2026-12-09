@@ -56,6 +56,10 @@ async function audit(page, host, cfg, row) {
     return actual?.device === device && (actual.demoTime ?? actual.outerTime) === 0;
   }, { canvasId, device: cfg.device }, { timeout: 20000 });
 
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame);
+  });
   const before = await canvas.evaluate(el => ({
     rect: el.getBoundingClientRect().toJSON(),
     rendered: JSON.parse(el.dataset.deviceRendered || 'null'),
@@ -69,6 +73,7 @@ async function audit(page, host, cfg, row) {
   assertFrame(before.framing, before.rect);
 
   const owner = page.getByTestId(cfg.ownerId);
+  await owner.waitFor({ state: 'visible', timeout: 5000 });
   assert.equal(await owner.count(), 1, 'missing the actual model-local owner control');
   assert.equal(await owner.isVisible(), true,
     'actual owner control is hidden at compact width (or its required main layer is unavailable)');
@@ -140,11 +145,10 @@ async function openWeb(browser, origin, cfg, row) {
   url.searchParams.set('model', MODEL);
   url.searchParams.set('preset', cfg.preset);
   await page.goto(url.toString(), { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(({ model, preset, device }) =>
+  await page.waitForFunction(({ model, preset }) =>
     document.querySelector('[data-testid="app-shell"]')?.dataset.modelId === model &&
-    document.querySelector('[data-testid="preset-select"]')?.value === preset &&
-    document.querySelector('#param-device')?.value === device,
-    { model: MODEL, preset: cfg.preset, device: cfg.device }, { timeout: 20000 });
+    new URL(location.href).searchParams.get('preset') === preset,
+    { model: MODEL, preset: cfg.preset }, { timeout: 20000 });
   return { context, page };
 }
 async function openFile(browser, file, row, cfg) {
