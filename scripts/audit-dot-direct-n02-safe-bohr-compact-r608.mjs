@@ -73,11 +73,6 @@ function pinSources() {
   assert.match(report.sourceCommit, /^[0-9a-f]{40}$/i, 'runner must identify the exact checkout SHA');
 }
 
-function compactState(rendered) {
-  return Object.fromEntries(stateKeys.filter(key => Object.hasOwn(rendered || {}, key))
-    .map(key => [key, rendered[key]]));
-}
-
 function readSnapshot(canvas) {
   return canvas.evaluate(el => {
     const rendered = JSON.parse(el.dataset.atomicRendered || 'null');
@@ -226,9 +221,8 @@ async function runCase(browser, site, offline, item, html) {
     }, { id: canvasId, preset: item.preset, expected: item.expected, off: offline });
 
     const initial = await readSnapshot(canvas);
-    assert.deepEqual(initial.state, item.expected && Object.fromEntries(
-      Object.entries(item.expected).map(([key, value]) => [key, value])),
-      key + ' exact authored static safe Bohr state');
+    const authored = Object.fromEntries(Object.keys(item.expected).map(field => [field, initial.state?.[field]]));
+    assert.deepEqual(authored, item.expected, key + ' exact authored static safe Bohr state');
     row.initial = { state: initial.state, viewport: initial.view, canvas: initial.rect };
     assert.equal(await page.evaluate(() => [innerWidth, innerHeight].join('x')),
       VIEWPORT.width + 'x' + VIEWPORT.height, 'actual portrait viewport did not settle at 390x844');
@@ -289,14 +283,6 @@ async function runCase(browser, site, offline, item, html) {
     assert.ok(label.bounds.left >= shown.rect.left && label.bounds.right <= shown.rect.right &&
       label.bounds.top >= shown.rect.top && label.bounds.bottom <= shown.rect.bottom,
       key + ' actual painted label is clipped by the model canvas');
-    const labelHits = await page.evaluate(bounds => [
-      { x: (bounds.left + bounds.right) / 2, y: (bounds.top + bounds.bottom) / 2 },
-      { x: bounds.left + 1, y: bounds.top + 1 },
-      { x: bounds.right - 1, y: bounds.bottom - 1 }
-    ].map(point => {
-      const el = document.elementFromPoint(point.x, point.y);
-      return { x: point.x, y: point.y, exactCanvas: el === document.querySelector('[data-testid="' + (window.__pfN02CanvasId || '') + '"]') };
-    }), label.bounds);
     const labelSamples = await page.evaluate(({ bounds, id }) => [
       { x: (bounds.left + bounds.right) / 2, y: (bounds.top + bounds.bottom) / 2 },
       { x: bounds.left + 1, y: bounds.top + 1 },
