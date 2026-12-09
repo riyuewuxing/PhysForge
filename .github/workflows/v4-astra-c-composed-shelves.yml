@@ -1,0 +1,117 @@
+name: PhysForge admissible natural field placements under actual native chrome
+on:
+  push:
+    branches: ['cloud/v4-direct-astra-final-c']
+    paths: ['.github/workflows/v4-astra-c-composed-shelves.yml', 'scripts/astra-c-composed-shelves.mjs']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  web:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      VITE_BASE_PATH: /PhysForge/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+            !**/stse-em-launch-regen-brake/**
+            !**/*stse-em-launch-regen-brake*
+            !**/[sS]03*/**
+            !**/*[sS]03*
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/optics-ray-studio/controls.ts)" = 3d14fd75fb772cf17e37da2318a9f40b91039535
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          sha256sum simulations/catalog.ts simulations/registry.ts > artifacts/premerge/isolated-entry-sha256.txt
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin current direct hosts without adopting Chat UI
+        run: |
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+      - name: Typecheck and build exact scoped web
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - name: Stamp exact integrated Web artifact
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          const dist='apps/web/dist';
+          const manifest=path.join(dist,'t02-build-provenance.json');
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          const walk=(dir)=>fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0).flatMap(e=>{const abs=path.join(dir,e.name),rel=path.relative(dist,abs);return e.isDirectory()?walk(abs):rel==='t02-build-provenance.json'?[]:[[rel,sha(fs.readFileSync(abs))]];});
+          const source=process.env.GITHUB_SHA;
+          if(!/^[a-f0-9]{40}$/.test(source))throw Error('missing exact full checkout SHA');
+          const receipt={source,pinnedDirectBase:'c0114fb4bf07b06d05a5c2ea554562c2d7d53ddf',pinnedOwnerBaseline:'0872cf3093fabbba4acf2d08d1e001a078bb35a3',indexSha256:sha(fs.readFileSync(path.join(dist,'index.html'))),distSha256:sha(Buffer.from(JSON.stringify(walk(dist))))};
+          fs.writeFileSync(manifest,JSON.stringify(receipt,null,2)+'\n');
+          fs.copyFileSync(manifest,'artifacts/premerge/t02-build-provenance.json');
+          JS
+      - name: Measure complete usable field+owner arrangements on authorized scenes
+        run: |
+          r=0
+          for scene in M03 M07 T01 C02; do node scripts/astra-c-composed-shelves.mjs "$scene" || r=1; done
+          exit "$r"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c-composed-instrument-diagnostics
+          path: |
+            artifacts/c-slot/
+            artifacts/premerge/
+          retention-days: 14
