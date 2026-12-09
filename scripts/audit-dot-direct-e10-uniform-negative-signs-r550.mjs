@@ -444,7 +444,7 @@ async function auditRow(browser, site, spec, host, html) {
     assert.ok(step2.t <= 0.05, host + '/' + spec.preset + ' all actual dynamics are contained in the classroom window');
     row.physics = {
       status: 'PASS_SCOPED_SIGNED_UNIFORM_FIELD_NO_WORK',
-      exactPreset: { qOverM: spec.qOverM, uniformBz: spec.uniformBz, vPerp: 2.4, vParallelFromRenderedVz: -0.7 },
+      exactPreset: { qOverM: spec.qOverM, uniformBz: spec.uniformBz, vPerp: 2.4, vParallelFromRenderedVz: physical0.velocity.z },
       initial: physical0,
       afterNativeScalarEdit: row.nativeSignedEdit.changedPhysics,
       restoredT0: restored,
