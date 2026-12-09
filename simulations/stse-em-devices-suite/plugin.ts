@@ -701,10 +701,11 @@ export const stseEmDevicesSuitePlugin = Object.assign(defineSimulationPlugin<EmD
     };
     const subtitle=state.flight?flightReadout(state.flight):state.cyclotron?cyclotronReadout(params,state.cyclotron):sensorReadout(state,params)+' · 示意慢放';
     const subFont=`${subPx}px system-ui, sans-serif`,subColor=viewport.theme==='projector'?'#475569':'#94a3b8';
-    const narrowFileSensor=!area&&viewport.width<=500&&viewport.height<=520&&(params.device==='hall-sensor'||params.device==='em-flowmeter');
+    const shortWebSensor=viewport.width>=330&&viewport.width<=350&&viewport.height>520&&viewport.height<=590;
+    const narrowFileSensor=!area&&viewport.width<=500&&(viewport.height<=520||shortWebSensor)&&(params.device==='hall-sensor'||params.device==='em-flowmeter');
     let paintedInLeftColumn=false;
     if(narrowFileSensor){
-      // Match the right-hand compact local editor lane. Word wrapping keeps
+      // Match the right-hand compact local editor lane on File and the narrow, short studio. Word wrapping keeps
       // the complete measured summary above and to the left of actual ink.
       const w=viewport.width-169,left=10,top=5;
       const bound=m.toY(deviceClassroomGeometry(params).bounds.maxY)-5;
