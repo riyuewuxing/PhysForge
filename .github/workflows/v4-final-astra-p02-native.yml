@@ -1,0 +1,127 @@
+name: P02 native classroom parameter lattice (public sparse evidence only)
+on:
+  push:
+    branches: ['cloud/v4-final-astra-p02-20261209']
+    paths:
+      - '.github/workflows/v4-final-astra-p02-native.yml'
+      - 'docs/final-parallel/final-astra-p02/native-thermal-grid.mjs'
+      - 'simulations/thermo-cycles-kinetic-md/plugin.ts'
+      - 'simulations/thermo-cycles-kinetic-md/native-grid.test.ts'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  thermal-grid:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [before, after]
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      PF_GRID_PHASE: ${{ matrix.phase }}
+      PF_BASELINE: 40d18b73004a9dbf4df0f4415bf51654ff9603bf
+      PF_OFFLINE_HTML: artifacts/p02-t02-native/carnot-ideal-cycle.html
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - name: Fix the exact source and retain the original matching probe
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test ! -e simulations/stse-em-launch-regen-brake
+          p=docs/final-parallel/final-astra-p02/native-thermal-grid.mjs
+          cp "$p" "$RUNNER_TEMP/p02-probe.mjs"
+          if [ "$PF_GRID_PHASE" = before ]; then
+            git -c advice.detachedHead=false switch --detach "$PF_BASELINE"
+            mkdir -p "$(dirname "$p")"
+            cp "$RUNNER_TEMP/p02-probe.mjs" "$p"
+          fi
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git hash-object "$p")" = "$(git rev-parse "$GITHUB_SHA:$p")"
+          echo "PF_PRODUCT_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Fail closed before installation, tests or any build
+        run: |
+          set -euo pipefail
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git config --bool core.sparseCheckoutCone)" = false
+          test "$(cat .git/info/sparse-checkout)" = "$(printf '/*\n!/simulations/stse-em-launch-regen-brake/\n')"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/p02-t02-native
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/p02-t02-native/fixture-only.diff
+          git rev-parse HEAD > artifacts/p02-t02-native/product.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Model-specific real tests
+        run: |
+          set -euo pipefail
+          inputs=(simulations/thermo-cycles-kinetic-md/engine.test.ts simulations/thermo-cycles-kinetic-md/directManipulation.test.ts)
+          if [ "$PF_GRID_PHASE" = after ]; then inputs+=(simulations/thermo-cycles-kinetic-md/native-grid.test.ts); fi
+          pnpm exec vitest run "${inputs[@]}" --reporter=json --outputFile=artifacts/p02-t02-native/vitest.json
+          node --input-type=module -e 'import fs from "node:fs";const a=JSON.parse(fs.readFileSync("artifacts/p02-t02-native/vitest.json"));console.log("P02_TESTS",a.numPassedTests,a.numFailedTests,a.numPendingTests); if(a.numFailedTests||a.numPendingTests||a.numPassedTests<19)process.exit(1)'
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Install verified CJK font and Chromium
+        run: |
+          (cd artifacts/runner-fonts && sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Build real Web and disconnected T02 classroom export from the same sanitized source
+        run: |
+          set -euo pipefail
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          pnpm --filter @physforge/web build
+          pnpm --filter @physforge/singlefile-exporter run export --model=thermo-cycles-kinetic-md --preset=carnot-ideal-cycle --out "$GITHUB_WORKSPACE/$PF_OFFLINE_HTML"
+          (cd apps/web/dist && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum) > artifacts/p02-t02-native/dist.SHA256SUMS
+          sha256sum "$PF_OFFLINE_HTML" > artifacts/p02-t02-native/html.sha256
+      - name: Authored stock, same-value commit, neighboring grid values, exact upper bound and negative controls
+        run: |
+          node --check docs/final-parallel/final-astra-p02/native-thermal-grid.mjs
+          node docs/final-parallel/final-astra-p02/native-thermal-grid.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p02-thermal-native-${{ matrix.phase }}
+          path: artifacts/p02-t02-native/
+          if-no-files-found: error
+          retention-days: 30
