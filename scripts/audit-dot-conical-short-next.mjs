@@ -31,9 +31,9 @@ try{
    page=await ctx.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>row.errors.push(e.message));
    if(host==='web'){let u=new URL(st.origin);u.searchParams.set('model',model);u.searchParams.set('preset',preset);await page.goto(u.href,{waitUntil:'networkidle'});await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model)}
    else {await page.goto(pathToFileURL(html).href,{waitUntil:'domcontentloaded'});await page.getByTestId('singlefile-shell').waitFor()}
-   await page.waitForFunction(()=>{let c=document.querySelector('[data-testid="simulation-canvas"],[data-testid="sf-canvas"]');let f=JSON.parse(c?.dataset.turntableRendered||'null');return f?.mode==='conical-pendulum'&&f?.t===0&&f?.rotatingCone===true},{timeout:20000});
+   await page.waitForFunction(()=>{let c=document.querySelector('[data-testid="simulation-canvas"],[data-testid="sf-canvas"]');let f=JSON.parse(c?.dataset.turntableRendered||'null');return f?.mode==='conical-pendulum'&&f?.t===0&&f?.rotatingCone===1},{timeout:20000});
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
-   row.before=await page.evaluate(()=>window.__coneRead());let f=row.before.frame;assert.equal(f.mode,'conical-pendulum');assert.equal(f.t,0);assert.equal(f.rotatingCone,true);
+   row.before=await page.evaluate(()=>window.__coneRead());let f=row.before.frame;assert.equal(f.mode,'conical-pendulum');assert.equal(f.t,0);assert.equal(f.rotatingCone,1);
    const g=9.8,L=1.5,omega=3.6,m=1,angle=Math.acos(g/(omega*omega*L)),r=L*Math.sin(angle),t=m*omega*omega*L;
    row.oracle={angleDeg:angle*180/Math.PI,radius:r,tensionN:t};
    assert.ok(Math.abs(f.coneAngleDeg-row.oracle.angleDeg)<1e-7);assert.ok(Math.abs(f.rA-r)<1e-8);assert.ok(Math.abs(f.tensionN-t)<1e-8);
