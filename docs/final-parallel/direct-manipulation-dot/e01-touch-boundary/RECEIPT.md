@@ -1,0 +1,31 @@
+# E01 · Native touch at the hidden velocity-arrow and visible particle boundary
+
+**Reproduced on both hosts; shared input boundary remains HOLD.** Exact stock `uniform-three-point-trisection` (the earlier `uniform-v0` workflow name was not a stock ID). Trusted Chromium CDP touch with in-browser pointer logs, same Linux HeadlessChrome 158 UA, 390×844 CSS at DPR1. True Web and disconnected file origin, t=0 only. No product code changed; no revised acceptance count.
+
+| Touch starting position | Web: zero / short | File: zero / short |
+|---|---|---|
+| Painted particle center (radius 3.000/3.019 CSS px, real green ink) | y₀ .5→.8 m for both; expected positive control | y₀ .5→.7 m for both; expected positive control |
+| +18 CSS px, outside painted dot, zero particle-green ink in 5×5 start patch | y₀ .5→.8 m for both; no camera change | y₀ .5→.7 m for both; no camera change |
+| Projected tip of *unpainted* short arrow, zero particle-green ink | 11.232 CSS px away; y₀ .5→.8 m | 12.152 CSS px away; y₀ .5→.8 m |
+| +28 CSS px, also beyond the 22 CSS px touch pick radius | Full initial state unchanged; camera panned −18 CSS px Y for both | Full initial state unchanged; camera panned −18.115 CSS px Y for both |
+
+Both hosts used actual keyboard-operable precision inputs for zero and (0.8,0.4) m/s, with visible value readback and t=0 kinetic check. Every act left v₀ unchanged. There is no fabricated v₀ arrow pickup: the *different* initial-particle height target captured an off-dot touch instead of background pan. The 18 px sample is inside the generic 22 px touch affordance and outside the painted dot and desktop 14 px mouse affordance; don't describe the source as matching only the particle pixels. The stock control was restored after each measured row. No time advancement, signed-charge edits, other presets/model modes, other cameras/viewport or physical tablet claim.
+
+## Provenance and original evidence
+
+- Disconnected file exact `9b207878b93b53ce165059599da7708ca7e961dd`, [run 48295556903](https://github.com/riyuewuxing/PhysForge/actions/runs/48295556903), job 148273888408, [artifact 16277954540](https://github.com/riyuewuxing/PhysForge/actions/runs/48295556903/artifacts/16277954540), GitHub reported ZIP SHA-256 `684e5cf59fe78ca2e4317cb64f8068415b2bab11d91c70949388abcf05b088c7`. Browser audit job headline **red** because the first Web harness did not expand the required inspector disclosure; two File rows finished and retain intact evidence. The exact file HTML is 2,204,225 bytes, SHA-256 `89ef1241205ef46671a5e74b5b900d0fdd26d37ce507ccac77707eccf36649ac`. [File report](./9b207878b93b53ce165059599da7708ca7e961dd/report.json), SHA-256 `3485e85b5aafe495ba0ce4d18481be9a98ce4501bee0d439161269a7875e65bf`.
+- Web exact `fdf4aa6ccd77db12db12317798fd8e6a0d277368`, [run 48297439051](https://github.com/riyuewuxing/PhysForge/actions/runs/48297439051), job 148280464865, [artifact 16280528856](https://github.com/riyuewuxing/PhysForge/actions/runs/48297439051/artifacts/16280528856), GitHub reported ZIP SHA-256 `4dd874cc631d3fb29b4779941c410c5b9e00a04440fb47e5dd2974105ddd57c0`. Public runner typechecks, Web build, scoped exporter and measurement passed; **green means two Web rows were measured, not the behavior above passed**. This run executed Web only after the harness correction. [Web report](./fdf4aa6ccd77db12db12317798fd8e6a0d277368/report.json), SHA-256 `1e5a01eb3ef959661ad3c77dba0e558b0db8328e653dac49955f8ea213fae4ae`.
+- Four selected full original PNGs were independently reconstructed from GitHub's retained public job output, SHA-256 compared to the artifact report, IHDR verified at 390×844, visually read and retained with the normal GitHub connector. Entire ZIP CRC not independently checked. The remaining originals are in the public artifacts.
+  - [File short annulus after](./9b207878b93b53ce165059599da7708ca7e961dd/file-short-annulus-after.png): `996f7d03ac5667d65448bacc96063d9b02c3116fd80fdd2e812f70b9a3e06a61`.
+  - [web-short-annulus-after.png](./fdf4aa6ccd77db12db12317798fd8e6a0d277368/web-short-annulus-after.png): `d075f17c8bfc2a85f375ddceff90465ebb907099f0e59ee9a259356c9a6e3a29`.
+  - [web-short-before.png](./fdf4aa6ccd77db12db12317798fd8e6a0d277368/web-short-before.png): `5902c1e87bf6a21042b069074c0611af8a493b1cbc57715c37c3cbb65fe3bfe8`.
+  - [web-short-tip-after.png](./fdf4aa6ccd77db12db12317798fd8e6a0d277368/web-short-tip-after.png): `9e3f6099fdc736db6d7b82ffc2abd58b4c17cbf575a825f1a4a5f8508e1a32c9`.
+- The blue E label is partly covered by the Web shared q/m chip at this width, visible in original Web frames. This is a distinct visual note, not part of the touch fix or a claim that all canvas labels are clear.
+
+## Ownership and no-regression boundary
+
+E01 plugin blob `04a003d2592b31e220217e6707d5ccb459d0302c` and normal pick logic `27fb029fe8df212b028ec4f9c239353bfa63d46b` are unchanged from R169. That earlier [1440px fallback](https://github.com/riyuewuxing/PhysForge/actions/runs/48061681332) checked short-tip mouse hover outside 14 px and an exact-origin positive touch at zero; it did not exercise actual non-mouse placement in the off-dot annulus. R154 ordinary vector/position sibling touch and signed charge results have not been repeated or invalidated.
+
+Both current hosts supply the generic 22 CSS px minimum for touch, and E01's `ControlHandle.onDrag` sees only later world positions, not the pointer-down location or an origin-specific radius. Clamping a drag delta, hiding the valid y₀ control, shrinking all touch targets or changing a shared adapter on this isolated branch would violate ownership or regress known coverage. Leave a scoped HOLD for the owner of the shared picking contract. A joint correction must retain visible-origin pickup and native background pan and distinguish the short/zero target from ordinary visible vector and its existing R154 nearest-neighbor resolution; no model dynamics change is needed.
+
+Only the verified public standard-runner fixture; excluded module absent before code execution, temporary registry/catalog removal only in the runner. Branch contains only E01 audit, evidence and this receipt; no central ledger, common UI, engine, main, deployment, release, private runner or user device.
