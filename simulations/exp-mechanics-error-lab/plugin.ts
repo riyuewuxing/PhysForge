@@ -191,6 +191,10 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
     const tapeTop=toScreen(0,tapeY+.14).y,graphBottom=toScreen(0,-1.10).y;
     const compactTape=activeLayers.has('tape'),compactGraph=!state.syntheticTapeOnly&&activeLayers.has('afCurve');
     const nativeEdge=toScreen(-1.75,0).x,nativePlotWidth=m.len(3.5);
+    // On the exact tiny lesson the visible zero handle overlaps the numeric
+    // zero. Keep every ruler mark and every real sample; omit that redundant
+    // number only and identify the yellow control as a non-sample.
+    const tinyUnderTape=compact&&exactUnderLesson(params)&&nativePlotWidth<120;
     const lane=viewport.referenceChartLane;
     // N and m/s² are distinct physical axes; their screen scales are independent.
     // Do not apply this transform to the actual paper ruler, handles or exported geometry.
@@ -314,7 +318,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         line(t.x,tapeY+.12,t.x,tapeY+(t.major?-.015:.045));
         if(t.major){
           const reading=Number(t.reading.toPrecision(5)).toString();
-          if(compact){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,reading,q.x,q.y-4,ink,10);}
+          if(compact){if(!(tinyUnderTape&&Math.abs(t.reading)<1e-12)){const q=toScreen(t.x,tapeY+.19);compactText('ruler-tick-'+t.reading,reading,q.x,q.y-4,ink,10);}}
           else if(numericInkLesson&&shortSide){
             // One explicit x/cm in the header covers every ruler number. Repeating cm
             // at 29 px tick pitch makes the original numeric labels collide.
@@ -342,7 +346,7 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
         ctx.beginPath();ctx.arc(q.x,q.y,7,0,Math.PI*2);ctx.stroke();
         ctx.restore();
       }
-      if(compact)compactText('tape-note','50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
+      if(compact)compactText('tape-note',tinyUnderTape?'50 Hz · 每5点 · T=0.10 s · x/cm · 黄柄=尺零（非测点）':'50 Hz · 每5点取样 · T=0.10 s · x/cm',viewport.width/2,tapeTop-23);
       else if(!shortSide&&!pinnedHead)put('tape-note',0,1.57,state.syntheticTapeOnly?'合成运动学纸带 · 非实测 · 50 Hz每5点取样 · T=0.10 s · x/cm':heavyLesson?shortTapeNote:'预先正向运动 · 恒阻力 · 50 Hz每5点取样 · T=0.10 s · x/cm');
     }
     if(state.syntheticTapeOnly){
