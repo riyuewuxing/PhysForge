@@ -322,6 +322,11 @@ async function auditCamera(page, host, row, physicalBaseline, cameraBaseline) {
   const afterPinch = view;
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await waitCaptureEvents(page, pinchDowns.map(e => e.pointerId), ['lostpointercapture']);
+  const pinchReleased = await page.evaluate(n => (window.__e06NativeTrace || []).slice(n), eventsBeforePinch);
+  for (const down of pinchDowns) {
+    assert.ok(pinchReleased.some(e => e.trusted && e.type === 'pointerup' && e.pointerId === down.pointerId),
+      host + ' each real pinch contact ends through its own trusted pointerup');
+  }
   physical = await snapshot(page, host);
   assert.deepEqual(physicalPart(physical), physicalBaseline, host + ' native pinch changes only camera');
   await screenshot(page, row, 'native-camera-after-pinch');
@@ -341,8 +346,13 @@ async function auditCamera(page, host, row, physicalBaseline, cameraBaseline) {
   near(view.offsetY, initial.offsetY, 1.5, host + ' actual native double-click reset y');
   const trace = await page.evaluate(n => (window.__e06NativeTrace || []).slice(n), dblTraceStart);
   assert.ok(trace.some(e => e.trusted && e.type === 'dblclick' && e.testId === id), host + ' trusted double-click reached real canvas');
-  assert.ok((await page.evaluate(n => (window.__e06NativeTrace || []).slice(n), panTraceStart))
-    .some(e => e.trusted && e.type === 'pointerdown' && e.testId === id), host + ' pan used actual trusted pointer input');
+  const panTrace = await page.evaluate(n => (window.__e06NativeTrace || []).slice(n), panTraceStart);
+  const panDown = panTrace.find(e => e.trusted && e.type === 'pointerdown' && e.testId === id && e.pointerType === 'mouse');
+  assert.ok(panDown, host + ' pan starts with a trusted real mouse pointerdown on canvas');
+  for (const type of ['pointermove', 'pointerup']) {
+    assert.ok(panTrace.some(e => e.trusted && e.type === type && e.pointerId === panDown.pointerId && e.testId === id),
+      host + ' real background pan pointer trail includes ' + type);
+  }
   assert.ok((await page.evaluate(n => (window.__e06NativeTrace || []).slice(n), wheelTraceStart))
     .some(e => e.trusted && e.type === 'wheel' && e.testId === id), host + ' wheel was a real trusted canvas event');
   physical = await snapshot(page, host);
