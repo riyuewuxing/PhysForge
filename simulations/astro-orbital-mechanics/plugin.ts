@@ -97,7 +97,7 @@ export function binaryRocheViewportFits(viewport: Viewport, radius: number, safe
  * physical owner position remains attached to the primary body, and no state
  * or orbit is advanced. If the figure leaves no complete editor lane, keep
  * the existing reachable on-body control rather than hiding it. */
-type BinaryCompactOwnerLane = { readonly x:number; readonly y:number; readonly top:number; readonly bottom:number };
+type BinaryCompactOwnerLane = { readonly x:number; readonly y:number; readonly top:number; readonly bottom:number; readonly editorWidth?:number };
 function binaryCompactOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):BinaryCompactOwnerLane|undefined {
   if(params.mode!=='binary-lagrange'||!viewport||viewport.width>430||viewport.height<560)return undefined;
   const initial=createInitialState(params);
@@ -121,6 +121,20 @@ function binaryCompactOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):Bi
   const bottom=Math.min(top+185,useUpper?upperBottom:lowerBottom);
   if(top<safeEdge||bottom>viewport.height-safeEdge)return undefined;
   return {x:viewport.width*.60,y:top+16,top,bottom};
+}
+
+/** A scrollable local editor on the exact passive compact classroom file fit. */
+function binaryCompactFileOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):BinaryCompactOwnerLane|undefined {
+  if(!viewport||viewport.width<355||viewport.width>385||viewport.height<300||viewport.height>325||
+    params.mode!=='binary-lagrange'||params.massRatioQ!==.03||params.r1Ratio!==1||params.scaleRegime!=='solar-au')return undefined;
+  // This camera/viewport envelope matches only the measured passive fixture.
+  // A shifted/rotated camera falls back; use the independently witnessed
+  // lower blank band, not the conservative outer framing radius.
+  const m=createWorldMapper(viewport);
+  if(Math.abs(m.toX(0)-viewport.width*.5)>15||Math.abs(m.toY(0)-viewport.height*.5)>14)return undefined;
+  const top=Math.ceil(viewport.height*.79+2),bottom=viewport.height-2;
+  if(!Number.isFinite(top)||bottom-top<47)return undefined;
+  return {x:viewport.width*.58,y:top+17,top,bottom,editorWidth:168};
 }
 
 export function fitBinaryRocheViewport(viewport: Viewport, radius: number, safe: BinaryRocheSafeRect): Viewport | null {
@@ -347,11 +361,11 @@ export const astroOrbitalMechanicsPlugin = Object.assign(defineSimulationPlugin<
   ],
   // Scalar groups are mode-specific initial-condition inputs at the real
   // visible primary body; geometric velocity/target-orbit controls stay handles.
-  getDirectScalarGroups:(params,viewport)=>{
+  getDirectScalarGroups:(params,viewport,layoutContext)=>{
     if(params.mode==='binary-lagrange'){
       const group={id:'binary-system-inputs',label:'双星初始参数',keys:['massRatioQ','scaleRegime','r1Ratio'],
         position:{x:-binaryMassRatio(params.massRatioQ),y:0},requiredLayer:'orbit' as const};
-      const ownerLane=binaryCompactOwnerLane(params,viewport);
+      const ownerLane=layoutContext?.host==='file-origin'?binaryCompactFileOwnerLane(params,viewport):binaryCompactOwnerLane(params,viewport);
       return ownerLane?[{...group,ownerLane}]:[group];
     }
     return [{

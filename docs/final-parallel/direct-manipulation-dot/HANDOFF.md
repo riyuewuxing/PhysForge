@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R677 M10 static compact File popup corrected
+
+- Real safe classroom diagram no longer covered, three native fields readable with their labels while scrolling, Escape restores unchanged scene. [R677 exact proof](./R677_M10_STATIC_COMPACT_FILE_EDITOR_CLEAR.md). M10 and broader gates remain OPEN, totals unchanged.
+
 ## R668 one passive static S04 overlay now clear
 
 - Actual 390×844 Web static classroom caption and figure clear, zero strong graphic pixels under unchanged native owner; [R668](./R668_S04_STATIC_OWNER_CAPTION_CLEAR.md). No editor, physics or other mode exercised; unchanged totals.
