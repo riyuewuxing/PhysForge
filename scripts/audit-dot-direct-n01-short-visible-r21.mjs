@@ -18,8 +18,19 @@ const expectedPresetParams = {
   anodeVoltageV: 2, freezeRefEnabled: true, refWavelengthNm: 405, refIntensityRel: 1
 };
 const viewport = {width: 390, height: 640};
-const source = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
-assert.match(source, /^[a-f0-9]{40}$/);
+const testCommit = process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
+const productCommit = process.env.DOT_N01_PRODUCT_COMMIT || testCommit;
+const productBlob = process.env.DOT_N01_PRODUCT_BLOB || '89cd4c9f366f62f2377a0630dbef9ed6699ef929';
+assert.match(testCommit, /^[a-f0-9]{40}$/);
+assert.match(productCommit, /^[a-f0-9]{40}$/);
+assert.equal(execFileSync('git', ['rev-parse', `${productCommit}:simulations/modern-photoelectric-compton/plugin.ts`],
+  {encoding: 'utf8'}).trim(), productBlob, 'the approved N01 product plugin blob must stay exact');
+const filePreflightPath = process.env.DOT_N01_FILE_PREFLIGHT_PATH;
+const filePreflight = filePreflightPath && fs.existsSync(filePreflightPath)
+  ? JSON.parse(fs.readFileSync(filePreflightPath, 'utf8')) : null;
+const fileAllowed = process.env.DOT_N01_TEST_FILE === '1';
+if (fileAllowed) assert.equal(filePreflight?.status, 'NATIVE_FILE_URL_ALLOWED',
+  'the exact singlefile candidate may only be opened after native file:// preflight succeeds');
 const out = path.resolve(process.env.DOT_N01_OUTPUT_DIR || 'artifacts/dot-direct-n01-short-visible-r21');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const sparsePatterns = execFileSync('git', ['sparse-checkout', 'list'], {encoding: 'utf8'}).trim().split(/\r?\n/);
@@ -35,14 +46,18 @@ assert.doesNotMatch(fs.readFileSync('simulations/catalog.ts', 'utf8'), /stse-em-
   'temporary strict-build catalog removal is required');
 execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'simulations/modern-photoelectric-compton/plugin.ts']);
 const report = {
-  source,
+  source: productCommit,
+  productCommit,
+  productBlob,
+  testCommit,
   model,
   preset,
   viewport: {...viewport, deviceScaleFactor: 2},
-  scope: 'One approved visible-light classroom preset at the new exact 390x640 compact presentation boundary on Web. Read-only owner open/close; no input apply, physics mode change, play, step, time advance, Compton, non-visible preset, hardware claim, or count promotion. The disconnected file-host attempt was blocked by the cloud Chromium administrator before page load and is retained as a separate HOLD.',
+  scope: 'One approved 405 nm visible-light classroom preset at the exact 390x640 compact presentation boundary. The established Web owner open/close test always runs; the disconnected export is opened only if the same public-runner Chromium first loads a harmless local file:// marker without policy or launch changes. No input apply, physics mode change, play, step, time advance, Compton, non-visible preset, hardware claim, or count promotion.',
   fileHostBoundary: {
-    status: 'BLOCKED_BY_BROWSER_ADMINISTRATOR_POLICY',
-    evidence: 'The only file:// attempt was on the baseline export and returned net::ERR_BLOCKED_BY_ADMINISTRATOR before page load. This candidate export was not retried after that policy block.',
+    status: filePreflight?.status ?? 'NATIVE_PREFLIGHT_NOT_RUN',
+    evidence: filePreflight?.evidence ?? 'No native file:// preflight record was supplied; no candidate file host was attempted.',
+    preflight: filePreflight,
     observedBlockedBaseline: {
       bytes: 2185770,
       sha256: '7d43e4856f51b49bba36cc38aba01464c335fde01bfa147557a4244d38f67ee9'
@@ -78,7 +93,7 @@ async function main() {
   try {
     browser = await launchBrowser();
     report.browser = {engine: 'Chromium', version: browser.version()};
-    for (const offline of [false]) {
+    for (const offline of (fileAllowed ? [false, true] : [false])) {
       const host = offline ? 'file' : 'web';
       const canvasId = offline ? 'sf-canvas' : 'simulation-canvas';
       const row = {host, preset, viewport, status: 'HOLD', groups: {}, errors: [], screenshots: []};
@@ -286,16 +301,27 @@ async function main() {
         fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
       }
     }
-    if (report.rows.length === 1 && report.rows[0]?.status === 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640' &&
-      report.errors.length === 0) report.status = 'HOLD_FILE_HOST_BROWSER_POLICY';
+    const webPass = report.rows.find(row => row.host === 'web')?.status === 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640';
+    const filePass = report.rows.find(row => row.host === 'file')?.status === 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640';
+    if (webPass && fileAllowed && filePass && report.errors.length === 0)
+      report.status = 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640_BOTH_HOSTS';
+    else if (webPass && !fileAllowed && filePreflight?.status !== 'NATIVE_FILE_URL_ALLOWED' && report.errors.length === 0)
+      report.status = 'HOLD_FILE_HOST_NATIVE_POLICY';
+    else if (webPass && fileAllowed && !filePass)
+      report.status = 'HOLD_FILE_RUNTIME';
+    else if (!webPass)
+      report.status = 'HOLD_WEB_RUNTIME';
     fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   } finally {
     await browser?.close();
     await new Promise(resolve => site.server.close(resolve));
   }
-  console.log(JSON.stringify({status: report.status, browser: report.browser, export: report.export,
+  console.log(JSON.stringify({status: report.status, productCommit, productBlob, testCommit,
+    filePreflight: report.fileHostBoundary.preflight, browser: report.browser, export: report.export,
     rows: report.rows.map(({host, status, canvasBox, error}) => ({host, status, canvasBox, error}))}));
-  if (report.status !== 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640') process.exitCode = 1;
+  const webPass = report.rows.find(row => row.host === 'web')?.status === 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640';
+  const fileFailed = fileAllowed && report.rows.find(row => row.host === 'file')?.status !== 'PASS_SCOPED_N01_VISIBLE_OWNER_390x640';
+  if (!webPass || fileFailed || report.errors.length > 0) process.exitCode = 1;
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
