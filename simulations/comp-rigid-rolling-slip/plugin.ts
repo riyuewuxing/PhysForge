@@ -112,9 +112,10 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
            // These measured margins can fit a genuine field plus its owner. The short
            // standalone and expanded short Web scope cannot, so preserve their fallback.
            ...(v&&((v.width>=325&&v.width<=355&&v.height>=700&&v.height<=800)||
-                   (v.width>=940&&v.width<=1050&&v.height>=370&&v.height<=730))?
-             {ownerLane:v.width>=940&&v.height>=650?
-               {x:6,y:100,top:6,bottom:82,editorWidth:195}:
+                   (v.width>=955&&v.width<=990&&v.height>=690&&v.height<=720)||
+                   (v.width>=980&&v.width<=1030&&v.height>=375&&v.height<=422))?
+             {ownerLane:v.width>=955&&v.width<=990&&v.height>=690?
+               {x:v.width-378,y:v.height-66,top:v.height-250,bottom:v.height-84,editorWidth:218}:
                {x:6,y:108,top:6,bottom:90,editorWidth:195}}:{})}];
   },
   defaultView: {
