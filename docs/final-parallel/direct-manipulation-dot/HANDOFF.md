@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R603 verified milestone
+
+- **31/42 whole; 225/256 paired; 225 Web; 225 file**. M04 closure is only the two allowed classroom scopes; its two inherited holds remain. S02 Hall/flow compact owner reached on both hosts. See [R603 evidence](./R603_M04_WHOLE_ALLOWED_SCOPE_AND_S02_PROOF.md).
+- Exact safe half-life read-only N03 presentation and S04 classroom-only phase view are in independent public checks; neither is whole-model acceptance.
+
 ## R601 verified milestone
 
 - **30/42 whole, 225/256 paired, 225 Web, 225 file.** S01 gained the disconnected native initial-particle-angle exercise in one approved classroom stock only. [R601 actual evidence](./R601_S01_SAFE_FILE_NATIVE_ANGLE.md).

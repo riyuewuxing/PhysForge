@@ -10,7 +10,7 @@ builder-custom-ode-lab	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-kinematics-chase	3	3	3	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-dynamic-equilibrium	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-constrained-velocity	4	4	4	0	PASS_DIRECT_SCOPE_CANDIDATE
-mech-projectile-coupling	4	2	2	2	OPEN
+mech-projectile-coupling	4	2	2	2	PASS_DIRECT_SCOPE_CANDIDATE
 mech-vertical-circular	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-conical-turntable	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
 mech-spring-separation	6	6	6	0	PASS_DIRECT_SCOPE_CANDIDATE
