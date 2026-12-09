@@ -1,0 +1,774 @@
+{
+  "schema": "physforge.v4.integrated.release-candidate.terminal.v1",
+  "date": "2026-12-09",
+  "candidate": "2839844348a6b5e745e83c137b0e33b10409314d",
+  "classification": "INTEGRATED_ENGINEERING_RC_WITH_EXPLICIT_HOLDS__NOT_RELEASED",
+  "scope": "Complete remaining-works integration within actual authorization. No main/PR merge, deploy, release tag, real credentials, local PC, added Codex or new unapproved mode.",
+  "control": {
+    "pinnedDirect": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+    "pinnedUI": "2f9830cf0fa6963386cfe1b9930fcfc652461d93",
+    "common": "124348e74b2736cd0447469c83bb3003cadbac04",
+    "baseMerge": "87f46b0d45785f27b7f597c43b6d315367d27fcd",
+    "firstProduct": "78617c025a095867e43d5e3ec05f995f8f43015d",
+    "compactPlusModelUpdates": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+    "lastRuntime": "6207afcd80128fd931c0e632028f26c111a1056b",
+    "finalSource": "2839844348a6b5e745e83c137b0e33b10409314d",
+    "terminalHarness": "f193fbd9cd981c268ed2d53ec336250edbd98ee2",
+    "publicStandardOnly": true,
+    "finalObservedRefs": {
+      "direct": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+      "ui": "2f9830cf0fa6963386cfe1b9930fcfc652461d93",
+      "p01": "f7ac269d2d62a01ebba9384577724a3ea70e1501",
+      "p02": "df6962b21e1261719255746902d36849606201c2",
+      "mainReadOnlyAtDelivery": "30a8787454967049c373d80c4e18064dbbe1978e"
+    }
+  },
+  "scopeClosure": {
+    "P01models": 20,
+    "P02models": 22,
+    "P01rows": 150,
+    "P02rows": 106,
+    "unique": 256,
+    "totalReference": 256,
+    "overlapRows": 0,
+    "omittedReferenceRows": 0,
+    "extraRows": 0,
+    "scope": "R714-derived safe inventory 42×256; two other isolated S03 not loaded, cataloged or executed."
+  },
+  "packages": {
+    "P01": {
+      "source": "f7ac269d2d62a01ebba9384577724a3ea70e1501",
+      "entry": "../astra-p01-20261209/DELIVERY.md",
+      "machine": "../astra-p01-20261209/PACKAGE.json",
+      "rowLedger": "../astra-p01-20261209/CURRENT_STOCKS.tsv",
+      "models": 20,
+      "catalogueKeys": 150,
+      "everyKeyClassified": 150,
+      "permittedKeysRunOnRealWebAndOfflineFile": 135,
+      "safetyNotRun": 15,
+      "priorScopedDirectPairs": 132,
+      "priorScopedWhole": 15,
+      "priorFrozenFormal": 106,
+      "independentCandidatesNotFormallyPromoted": 44,
+      "newFormalAdmissions": 0
+    },
+    "P02": {
+      "source": "df6962b21e1261719255746902d36849606201c2",
+      "entry": "../final-astra-p02/PACKAGE_DELIVERY.md",
+      "machine": "../final-astra-p02/PACKAGE_DELIVERY.json",
+      "models": 22,
+      "namedStocks": 106,
+      "previousWholeDirectScopeCandidates": 16,
+      "newWholeDirectScopeCandidates": 1,
+      "currentWholeDirectScopeCandidates": 17,
+      "originalOpenWholeModels": 5,
+      "historicalPairedSameRows": 93,
+      "inheritedHold": 6,
+      "inheritedNotRun": 7,
+      "newPairedStockRows": 0,
+      "restrictedHistoricalPairedAreNotCurrentPermissions": true,
+      "fullFormalV4SignoffsAdded": 0
+    },
+    "P03": {
+      "terminalAcceptanceDimensions": "global UI/static source, actual native and media/PWA/secretless provider, fixed build and time-sensitive visual/performance; no invented overall %",
+      "terminalHarnessRun": 48333077791,
+      "scopedGateJobs": "9/9, official canonical remains independent nonpass until mixed quarantine can legitimately be resolved",
+      "artifacts": [
+        {
+          "id": 16300850230,
+          "name": "p03-terminal-only-passive-0",
+          "digest": "sha256:1db71976866737b10b520c91666d678a688063df99a6e8ea07b3e39d9f1115b3",
+          "size": 3561457
+        },
+        {
+          "id": 16300477761,
+          "name": "p03-terminal-only-passive-1",
+          "digest": "sha256:7ac9427ad25d2e987e3bc9712d5ec2ea75514f003a904e4f41c4f4c24079a5d7",
+          "size": 6299113
+        },
+        {
+          "id": 16300202582,
+          "name": "p03-terminal-build-provenance",
+          "digest": "sha256:4b20fcdebf7cd02ad79ad7dd911ab6225764a230197527d61cc9023c1381b9a1",
+          "size": 91894
+        },
+        {
+          "id": 16300093022,
+          "name": "p03-terminal-e04-layout",
+          "digest": "sha256:51549d87477049c608f885d442a29a6a295db3068b65a0ce8a664e4c456d5ae2",
+          "size": 4095459
+        },
+        {
+          "id": 16300031592,
+          "name": "p03-terminal-b4-file",
+          "digest": "sha256:aa81bfa08447673cf2faabd75c3464648e633ec56425a8f748b350577d6cab9f",
+          "size": 3077671
+        },
+        {
+          "id": 16299352927,
+          "name": "p03-terminal-dist",
+          "digest": "sha256:65d4b0cbce215e9f88aad96c05489d27623dc5de6a938416668a6fe5d4b64a82",
+          "size": 20851625
+        },
+        {
+          "id": 16299207760,
+          "name": "p03-terminal-only-passive-3",
+          "digest": "sha256:5ae0ea1cde5ec15bc4c769df4a4bfa73bd4a36b0480df05b10935c96ccdb45e3",
+          "size": 16031269
+        },
+        {
+          "id": 16298592990,
+          "name": "p03-terminal-review-series",
+          "digest": "sha256:192fdd16fb7302f5d7a2ed4006b8317f3362cbfa3b50fc18db6f6a071c41aa2c",
+          "size": 4544543
+        },
+        {
+          "id": 16298283739,
+          "name": "p03-terminal-only-passive-2",
+          "digest": "sha256:609e0091c9ccaee2e243c8689ca9d4559aae43ab71d26b331b5036bde7bc97ef",
+          "size": 9323345
+        },
+        {
+          "id": 16298203622,
+          "name": "p03-terminal-static-and-50",
+          "digest": "sha256:ed370c7bff73b624284f3e99b7e6d41d5ab7cf52b602fa8c3c58cde60990ebb6",
+          "size": 20604
+        }
+      ],
+      "equivalence": {
+        "root": "8a4ea1a7c8b8e428e039b15e237b77dcb619ff689e56aa5a26864f190c803a90",
+        "pages": "2a3de2a51d09b98d6be6ef549ee21b4a021242e11b217e9a1802ee689f71ae0b",
+        "done": [
+          "packages/pedagogy-schema build: Done",
+          "packages/physics-core build: Done",
+          "packages/sim-sdk build: Done",
+          "packages/export-studio build: Done",
+          "packages/workspace-vault build: Done",
+          "packages/analysis-lab build: Done",
+          "packages/ai-copilot build: Done",
+          "apps/web build: Done"
+        ],
+        "nroot": 648,
+        "npages": 648
+      },
+      "permittedStatic": {
+        "zip": "ed370c7bff73b624284f3e99b7e6d41d5ab7cf52b602fa8c3c58cde60990ebb6",
+        "canonical": {
+          "exit": 1,
+          "canonical": "HOLD_3_ERRORS_IN_UNMODIFIED_MIXED_TEST_NOT_EXECUTED",
+          "diagnosticCount": 3
+        },
+        "allowed": {
+          "allowedTypecheck": "PASS",
+          "canonicalIsSeparate": true,
+          "onlyAdditionalExcludedTest": "stse-em-devices-suite/p06-controls.test.ts",
+          "protectedSourceNeverPresent": true
+        },
+        "files": 50,
+        "tests": 249,
+        "discoverySha": "1687504a5a56c4f17c2c43fb9bbb8bfd081ef95887d00e24ed93d5010d21d65c"
+      },
+      "geometry": {
+        "thermalBohr": "10/10 explicitly native compact/focus/fields/return; gate 4->10 after real regression repair",
+        "thermalAdditional": "all 7 T02 stocks covered jointly by P02; 0 new direct paired stocks; direct whole +1 only",
+        "referenceRatios": "18/18 native six-size R19, same dependency-identical product",
+        "referenceViewport": {
+          "stockKeys": 191,
+          "eligibleCohortModels": 32,
+          "modes": 2,
+          "themes": 2,
+          "originals": 764,
+          "E04ReplacedStates": 24,
+          "scopeNote": "distinct stock shell-geometry screen, not physical audit"
+        },
+        "primaryMultires": {
+          "ordinaryModels": 32,
+          "sizes": 4,
+          "modes": 2,
+          "images": 256,
+          "originalProofRun": 48330611389
+        },
+        "passiveMultires": {
+          "alreadyAuthorizedClassroomModels": 10,
+          "sizes": 4,
+          "noInputs": true,
+          "studioOnly": true,
+          "images": 40
+        },
+        "full43x8": "NOT_RUN canonical; missing 40 otherwise unrestricted presentation captures plus 8 entirely excluded S03 cases. 296/344 image cells carry actual scoped evidence, no claim that all equally or that physical target hardware was covered.",
+        "secondary": {
+          "inspector": 26,
+          "drawer": 30,
+          "menus": 12,
+          "annotation": 10,
+          "source": "04907234ea84c0b8bb74fcf9de134f2a192375f2",
+          "run": 48329533790
+        },
+        "protectedGestures": {
+          "B3": {
+            "web": 29,
+            "file": 13
+          },
+          "W01": {
+            "web": 19,
+            "file": 10
+          },
+          "run": 48329533790
+        },
+        "flagship": {
+          "captured": 4,
+          "comparedByP03": 4,
+          "literalDesignSigned": 0,
+          "review": "review/README.md",
+          "original": 16299860210,
+          "reportSHA256": "55fb82653cea0927dca8d071a9defafe45da64c792c2df3217b3813e2f6dcadc",
+          "contactArchive": 16298592990
+        },
+        "reviewScope": "32 representative desktop studio pictures visually overviewed; all 256 multires frames actually checked for original geometry and SHA; not a human-pixel signoff on 256 images."
+      },
+      "platform": {
+        "preconditions": "strict non-cone, forbidden folder absent and isolated registry/catalog edited before test/build; no outside runtime service",
+        "compiledWorkspaces": 8,
+        "canonicalUnfilteredBuild": "NOT_RUN because default exporter targets a mixed mode; permitted individual builds, named scoped native exports and B4 originals instead",
+        "canonicalFullTests": "NOT_RUN because unfiltered tests include unapproved mixed modes; checked 50 named tests files with nonzero assertions,249/249 on terminal; P01/P02 domain tests separate",
+        "scenePhysics": "6 of 10 canonical scene files distinctly verified, all physical thresholds unchanged",
+        "packs": "5 of 6 stock packs,16/16 physical questions, not mixed pack",
+        "vault": "42 catalog/registry entries under isolation, actual six builtin ZIP records and search; original 43 gate intentionally red by absence, real PWA save/backup/import/restore 9/9 per base",
+        "BYOK": "synthetic browser provider response/apply + 4/4 synthetic credential vault operations; hosted endpoint/real CORS/real authenticated key NOT_RUN",
+        "exports": "both bases: native PNG, WebM with EBML bytes, SVG, TikZ, annotated PNG; E04/E10 actual intermediate hybrid morph and roundtrip; original files under the candidate-equivalent build",
+        "mainEntriesGzipBytes": {
+          "root": 349320,
+          "pages": 349349,
+          "capExclusive": 350000
+        },
+        "B4Originals": [
+          [
+            "b4-size-fixtures-r678/elastic-equal-mass.html",
+            2499900,
+            "f3901e62abbaabda4820b16fa9c1b7970cb266688c8dbceef7264cdd6ac8a057"
+          ],
+          [
+            "b4-size-fixtures-r678/inelastic-collision.html",
+            2499901,
+            "8562be5b544875dbd2cc6672c0519f54376aa5cd265427686e5fa48ebe7d48ca"
+          ]
+        ],
+        "proofs": [
+          {
+            "lane": "b4-cap",
+            "id": 16298326732,
+            "zip": "sha256:d14f8837b44907e3a3ed55fe1dccdb09beffd2471b27d34843f81ff0d06ae559",
+            "report": {
+              "premerge/b4-size-receipt-r678.json": "da741b2628dd4cdfd9577eb2b909c5c3a410c7ce2c3fc46b312dd184f1f6da86"
+            },
+            "html": [
+              [
+                "b4-size-fixtures-r678/elastic-equal-mass.html",
+                2499900,
+                "f3901e62abbaabda4820b16fa9c1b7970cb266688c8dbceef7264cdd6ac8a057"
+              ],
+              [
+                "b4-size-fixtures-r678/inelastic-collision.html",
+                2499901,
+                "8562be5b544875dbd2cc6672c0519f54376aa5cd265427686e5fa48ebe7d48ca"
+              ]
+            ],
+            "originalPng": 0
+          },
+          {
+            "lane": "compact",
+            "id": 16298406670,
+            "zip": "sha256:5307a25a73615f62f1d339cc80f178467479ddf704c19327283d1fee057f5af2",
+            "report": {
+              "p03-compact/report.json": "33fa5ee9c18cbcd9a6adaa1d1eb861de0a241ba10f434fcf3757803da4d9f6d9"
+            },
+            "html": [
+              [
+                "p03-compact/bohr-balmer-ensemble-vs-single.html",
+                2190862,
+                "31e2194016d4d05ba0dcf059f79796c76a19c23eb16a923a80c365d39ffe31d0"
+              ],
+              [
+                "p03-compact/bohr-photon-vs-electron-excitation.html",
+                2190866,
+                "7e9b1e18787f37f4f983ac1b078f4c5a7adbee9aad4d00f8c35e41e100330c25"
+              ],
+              [
+                "p03-compact/carnot-ideal-cycle.html",
+                2184566,
+                "64d375f91a272123ae1aec2ca283ad3ff5b324acef3f7daa2efc8a2530f36a35"
+              ]
+            ],
+            "originalPng": 46
+          },
+          {
+            "lane": "e04",
+            "id": 16298651366,
+            "zip": "sha256:705b531c54b886a632d75a4f6f264ea1391d3f6c24b38eaf78205188a55e55f8",
+            "report": {
+              "p01-e04/after/report.json": "727b1648e3935b0bc3f3ca32a4dd48ae82d3738ccfbbdce96b8b8b5f3c25be87"
+            },
+            "html": [
+              [
+                "p01-e04/E04-fixed-classroom.html",
+                2202712,
+                "36c8f20b508e26c558e0ce32a3dc2afa37723110ed036a275e6f46dcbbb8bfe5"
+              ]
+            ],
+            "originalPng": 20
+          },
+          {
+            "lane": "contracts",
+            "id": 16298931659,
+            "zip": "sha256:07e8a26625bcba7cd13a458a286175d393c586a8e9eaf8264db679e5618e65eb",
+            "report": {
+              "p03-engineering/report.json": "19c3bf2da849b66843ac644fbd19d9fadaadfe6aa235f6f1c3a885179d0a01a5",
+              "p03-units/discovery.json": "694c09f1cf6bb2e423599111318473189437f98abdf5bdfb4a9607be92b55853"
+            },
+            "html": [],
+            "originalPng": 0
+          },
+          {
+            "lane": "export-pages",
+            "id": 16299346331,
+            "zip": "sha256:7a03861d3124c9feced78f8349c494b5778da485ab3ddb1413440a38103ff15c",
+            "report": {
+              "premerge/budget.json": "1ea75fee0b4d98733d632ae99b74c9d49feabe31b8cba67737c88dc1d015c41b",
+              "p03-safe-export/report.json": "261ab181af65d1242364f72805da48256dc9941624c626ed547d4445358eb292"
+            },
+            "html": [],
+            "originalPng": 6
+          },
+          {
+            "lane": "export-root",
+            "id": 16300060465,
+            "zip": "sha256:88f29b9fc2abfdc5389598dc98d46a46f6fc79638bd9c68378061e992f1ac5a1",
+            "report": {
+              "premerge/budget.json": "05021167bc5dbc2f48a8b6b4f9dfc64b3fca3db4040398f3e490ae0b46d252ed",
+              "p03-safe-export/report.json": "d67a3931e5d582d2d0de62886d875370f35ccacb7d420c519365b4c28bda9384"
+            },
+            "html": [],
+            "originalPng": 6
+          },
+          {
+            "lane": "vault-byok-mock",
+            "id": 16298576563,
+            "zip": "sha256:abdb7e5c68c14d2926969aa5ec9b7d26e60453a70ea07cb08a880c030aa439f7",
+            "report": {
+              "byok-audit/report.json": "21106dbe17acaca0250a2c2aa1db1eaf6a1dec6c8d8f2edc5eb7b7863a455271",
+              "byok-audit/vault-report.json": "756bc5a6fdc4cead25c73ec810d09209d9f0019010cd10abec2ba46408ab67b9"
+            },
+            "html": [
+              [
+                "byok-audit/physforge-ai-vault.html",
+                14074,
+                "8a2864eced5c33689c04a2c10fae2ed8c77f945f8c7e319eb5ef6ca9809fa542"
+              ]
+            ],
+            "originalPng": 8
+          },
+          {
+            "lane": "pwa-root",
+            "id": 16300010138,
+            "zip": "sha256:8f61dd9b6b34cbf87731d11e9ee7a4517960b5159d01de3028f3ca331c163616",
+            "report": {
+              "premerge/budget.json": "05021167bc5dbc2f48a8b6b4f9dfc64b3fca3db4040398f3e490ae0b46d252ed",
+              "pwa-vault/report.json": "58494f616c59f60eb786ceffd1b7ba3d63a643dc741c201544c912d0bbaa822c"
+            },
+            "html": [],
+            "originalPng": 3
+          },
+          {
+            "lane": "pwa-pages",
+            "id": 16298941395,
+            "zip": "sha256:98def3149afc6d4b9ea3d59b9ffcc3d576466b4ed8aad69c7e429bf9abc118b8",
+            "report": {
+              "premerge/budget.json": "1ea75fee0b4d98733d632ae99b74c9d49feabe31b8cba67737c88dc1d015c41b",
+              "pwa-vault/report.json": "cff4225f3eab969bee5c45821a5d2230e328c401805c4fdb0751dcd66e94b002"
+            },
+            "html": [],
+            "originalPng": 3
+          }
+        ],
+        "disposition": "All independently executable allowed contracts listed; red full-state and unmatched physical/visual criteria are NOT released."
+      },
+      "performance": {
+        "driver": "public ubuntu-latest Chrome; dedicated physical GPU/iPad/projector NOT_RUN",
+        "run": 48333846207,
+        "trueCondition": "181 native RAF target and genuine advancing physical clock; a <120 frame short capture does NOT pass. Characterization threshold average >=59 Hz and p95<=17ms, not a formal whole-program gate.",
+        "earlierShortWindow": [
+          {
+            "id": 16300203277,
+            "zip": "f80b7333afeede5c8444eb3f97e6d27e91925d91aead51c935df18530599e21c",
+            "report": "bf9d5bf730466ef7f6cf68a5752e9a764e75efff3658e85d38325c7d0ce3adb0",
+            "rows": [
+              {
+                "hz": 60.0020000666689,
+                "p50": 16.699999999999818,
+                "p95": 16.700000000000728,
+                "max": 16.800000000000182,
+                "samples": 181,
+                "span": 2999.8999999999996,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.22 s",
+                "end": "t = 3.21 s",
+                "mode": "2D",
+                "id": "B4",
+                "width": 1280,
+                "height": 720,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              },
+              {
+                "hz": 59.343267835948836,
+                "p50": 16.699999999999818,
+                "p95": 16.799999999999727,
+                "max": 33.40000000000009,
+                "samples": 181,
+                "span": 3033.2,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.18 s",
+                "end": "t = 3.18 s",
+                "mode": "2D",
+                "id": "B4",
+                "width": 1920,
+                "height": 1080,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              },
+              {
+                "hz": 60.0020000666689,
+                "p50": 16.699999999999818,
+                "p95": 16.799999999999955,
+                "max": 16.800000000000182,
+                "samples": 181,
+                "span": 2999.8999999999996,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.18 s",
+                "end": "t = 3.18 s",
+                "mode": "2D",
+                "id": "W01",
+                "width": 1280,
+                "height": 720,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              },
+              {
+                "hz": 59.67180507210343,
+                "p50": 16.699999999999818,
+                "p95": 16.700000000000273,
+                "max": 33.40000000000009,
+                "samples": 181,
+                "span": 3016.5,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.18 s",
+                "end": "t = 3.18 s",
+                "mode": "2D",
+                "id": "W01",
+                "width": 1920,
+                "height": 1080,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              }
+            ]
+          },
+          {
+            "id": 16298938646,
+            "zip": "25a6bbfb962ac3c99200a5ca37106454fd9754a130cfe06e1892d92d8fadeb40",
+            "report": "b6ce43d97772390fa04585e6dcfa0781a715c7bc88b5c2b39d88c774f903fd75",
+            "rows": [
+              {
+                "hz": 60.002000066668884,
+                "p50": 16.699999999999818,
+                "p95": 16.799999999999727,
+                "max": 16.800000000000182,
+                "samples": 181,
+                "span": 2999.9,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.20 s",
+                "end": "t = 3.20 s",
+                "mode": "2D",
+                "id": "E04",
+                "width": 1280,
+                "height": 720,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              },
+              {
+                "hz": 60.00400026668444,
+                "p50": 16.699999999999818,
+                "p95": 16.700000000000273,
+                "max": 16.800000000000182,
+                "samples": 181,
+                "span": 2999.8,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.18 s",
+                "end": "t = 3.18 s",
+                "mode": "2D",
+                "id": "E04",
+                "width": 1920,
+                "height": 1080,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              },
+              {
+                "hz": 60.00400026668444,
+                "p50": 16.699999999999818,
+                "p95": 16.799999999999955,
+                "max": 16.800000000000182,
+                "samples": 181,
+                "span": 2999.8,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.18 s",
+                "end": "t = 3.18 s",
+                "mode": "2D",
+                "id": "B3",
+                "width": 1280,
+                "height": 720,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              },
+              {
+                "hz": 56.843301964251886,
+                "p50": 16.699999999999818,
+                "p95": 33.19999999999982,
+                "max": 33.40000000000009,
+                "samples": 181,
+                "span": 3166.5999999999995,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.18 s",
+                "end": "t = 3.41 s",
+                "mode": "2D",
+                "id": "B3",
+                "width": 1920,
+                "height": 1080,
+                "status": "MEASURED",
+                "nominal60Observed": false
+              }
+            ]
+          },
+          {
+            "id": 16298928798,
+            "zip": "e5e8aff86716f6046203e12b9de6ecb34bd678e13959060b6faa59d2d2580d26",
+            "report": "832635399c51c1b940a0936789859330c552e77407e01c8bcdf3c9b6cc6ef18a",
+            "rows": [
+              {
+                "hz": 60.002000066668884,
+                "p50": 16.699999999999818,
+                "p95": 16.800000000000182,
+                "max": 16.800000000000182,
+                "samples": 181,
+                "span": 2999.9,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.22 s",
+                "end": "t = 3.21 s",
+                "mode": "2D",
+                "id": "W02",
+                "width": 1280,
+                "height": 720,
+                "status": "MEASURED",
+                "nominal60Observed": true
+              },
+              {
+                "hz": 54.54710748810569,
+                "p50": 16.699999999999818,
+                "p95": 33.30000000000018,
+                "max": 33.40000000000009,
+                "samples": 181,
+                "span": 3299.9000000000005,
+                "over33_5": 0,
+                "over50_5": 0,
+                "initial": "t = 0.16 s",
+                "end": "t = 3.50 s",
+                "mode": "2D",
+                "id": "W02",
+                "width": 1920,
+                "height": 1080,
+                "status": "MEASURED",
+                "nominal60Observed": false
+              },
+              {
+                "hz": 5.174386785412209,
+                "p50": 183.39999999999964,
+                "p95": 233.39999999999964,
+                "max": 250.10000000000036,
+                "samples": 53,
+                "span": 10049.5,
+                "over33_5": 52,
+                "over50_5": 52,
+                "initial": "t = 0.06 s",
+                "end": "t = 2.71 s",
+                "mode": "3D",
+                "id": "E10",
+                "width": 1280,
+                "height": 720,
+                "status": "UNVERIFIED",
+                "nominal60Observed": null
+              },
+              {
+                "hz": 2.9365125976390436,
+                "p50": 316.59999999999854,
+                "p95": 416.6999999999998,
+                "max": 433.3000000000002,
+                "samples": 31,
+                "span": 10216.2,
+                "over33_5": 30,
+                "over50_5": 30,
+                "initial": "t = 0.00 s",
+                "end": "t = 1.56 s",
+                "mode": "3D",
+                "id": "E10",
+                "width": 1920,
+                "height": 1080,
+                "status": "UNVERIFIED",
+                "nominal60Observed": null
+              }
+            ]
+          }
+        ],
+        "matchedE10": {
+          "run": 48334809887,
+          "classroom": "finite-solenoid-3d; same browser binary/full immutable manifests/font stock/viewport; no lowering of image quality; order counterbalanced across 720/1080; 181 frames per case; one pair per size cannot establish a universal regression or physical GPU condition",
+          "archives": [
+            {
+              "name": "p03-e10-paired-1280",
+              "id": 16299912976,
+              "sha": "sha256:a2815b28fc678bce534ff84ca73faa1ac220b25eb6be94a5d1ea8222ff0b8a88",
+              "size": 1052225,
+              "zip": "a2815b28fc678bce534ff84ca73faa1ac220b25eb6be94a5d1ea8222ff0b8a88",
+              "rows": [
+                {
+                  "file": "p03-cadence-final-1280/report.json",
+                  "report": "3cf6abf1a789d8ac154f330973c838b69ff48ea2138b59bf152e5e88d63f29a9",
+                  "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+                  "width": 1280,
+                  "browser": "158.0.8127.88",
+                  "mode": "3D",
+                  "samples": 181,
+                  "hz": 7.209920851091102,
+                  "p50": 133.39999999999964,
+                  "p95": 150.09999999999854,
+                  "p99": 150.10000000000218,
+                  "max": 166.60000000000036,
+                  "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "initial": "t = 0.06 s",
+                  "end": "t = 9.11 s",
+                  "drawCallsPerRaf": 147.41666666666666,
+                  "trianglesPerRaf": 102436.8,
+                  "longTasksObserved": 180
+                },
+                {
+                  "file": "p03-cadence-previous-1280/report.json",
+                  "report": "3c215fe2d81b7aa61989793fea92ede930f6f0e8a8557eca7c6d66e61fb0fe76",
+                  "product": "f848830a1fe40f34b109c0a963bbe91e5d26894b",
+                  "width": 1280,
+                  "browser": "158.0.8127.88",
+                  "mode": "3D",
+                  "samples": 181,
+                  "hz": 6.662817039044108,
+                  "p50": 149.90000000000146,
+                  "p95": 183.3000000000011,
+                  "p99": 183.40000000000146,
+                  "max": 183.40000000000146,
+                  "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "initial": "t = 0.27 s",
+                  "end": "t = 9.32 s",
+                  "drawCallsPerRaf": 147.23333333333332,
+                  "trianglesPerRaf": 102573.05555555556,
+                  "longTasksObserved": 180
+                }
+              ]
+            },
+            {
+              "name": "p03-e10-paired-1920",
+              "id": 16299598553,
+              "sha": "sha256:7a0c763c36ca9855fb3cfa2055252acd26997a991e14f89640430d1eccc3ab6b",
+              "size": 1948492,
+              "zip": "7a0c763c36ca9855fb3cfa2055252acd26997a991e14f89640430d1eccc3ab6b",
+              "rows": [
+                {
+                  "file": "p03-cadence-final-1920/report.json",
+                  "report": "16179a63abd945decad479a7adad4ae0950eebdbc7b219adc3f8caef5d301aa9",
+                  "product": "2839844348a6b5e745e83c137b0e33b10409314d",
+                  "width": 1920,
+                  "browser": "158.0.8127.88",
+                  "mode": "3D",
+                  "samples": 181,
+                  "hz": 3.0735395564540915,
+                  "p50": 300.09999999999854,
+                  "p95": 400.09999999999854,
+                  "p99": 416.6999999999971,
+                  "max": 416.7000000000007,
+                  "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "initial": "t = 0.20 s",
+                  "end": "t = 9.25 s",
+                  "drawCallsPerRaf": 147.01666666666668,
+                  "trianglesPerRaf": 102490.17777777778,
+                  "longTasksObserved": 180
+                },
+                {
+                  "file": "p03-cadence-previous-1920/report.json",
+                  "report": "f663eb461ea0146e321554a2175cc5ee66712e78aa0e9d105eaf245efdca2726",
+                  "product": "f848830a1fe40f34b109c0a963bbe91e5d26894b",
+                  "width": 1920,
+                  "browser": "158.0.8127.88",
+                  "mode": "3D",
+                  "samples": 181,
+                  "hz": 3.2609995325900667,
+                  "p50": 300,
+                  "p95": 316.70000000000437,
+                  "p99": 383.3000000000029,
+                  "max": 383.40000000000146,
+                  "gpuRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+                  "initial": "t = 0.00 s",
+                  "end": "t = 9.07 s",
+                  "drawCallsPerRaf": 147.16666666666666,
+                  "trianglesPerRaf": 102367.26666666666,
+                  "longTasksObserved": 179
+                }
+              ]
+            }
+          ],
+          "disposition": "Both old and candidate are far below 60 on SwiftShader. 720p old/final 6.66/7.21 Hz; 1080p 3.26/3.07 Hz, candidate p95=400.1 ms. Globe is not hardware accepted. No automatic reduction in visual fidelity / physical samples."
+        },
+        "qualifiedObservation": "8 of 12 hardware-independent case×size samples meet the observation target; 1080p B3 and W02 and both E10 cases do not; NOT universal GPU performance."
+      }
+    }
+  },
+  "qualification": {
+    "wholeDirect": {
+      "before": 31,
+      "now": 32,
+      "eligibleModels": 42
+    },
+    "bothHostDirectPairs": {
+      "before": 225,
+      "now": 225,
+      "stockKeys": 256
+    },
+    "formalHistorical": {
+      "accepted": 176,
+      "ledgerRows": 258,
+      "formalNew": 0
+    },
+    "overallPercentage": null,
+    "overallWhy": "No fixed defensible weighting combines stock direct, static, geometry, visual judgment, performance, scope exclusions, hardware and official release. Named denominator per dimension only."
+  },
+  "holds": [
+    "No formal release/main/deployment; exact RC only.",
+    "S03 forbidden; other unapproved mixed modes never promoted. Three canonical TS diagnostics remain exclusively within one unchanged S02 mixed fixture.",
+    "Four illustrated benchmark references compared, realism/correct physical formulas/real topology/native readability intentionally differ; literal 1:1 not signed; approved design choice needed before changing real math or hiding data.",
+    "Desktop/smartphone physical hardware, projector, physical GPU, genuine external provider/CORS/wallet or credential NOT_RUN; usable offline classroom data not linked to user records.",
+    "SwiftShader software E10 performance well below 60; cannot sign full presentation/performance/physical device. 1080p B3/W02 also below observed 60 criterion."
+  ],
+  "safety": "Verified public repository, standard hosted runners only, no private Actions/real credentials/local PC or new provider; S03 source never checked out, read, built or run; only explicit previously approved classroom modes were exercised."
+}

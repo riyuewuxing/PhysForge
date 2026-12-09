@@ -1,0 +1,121 @@
+{
+  "product": "7532f8711a64762ef3456824825c967c2653328f",
+  "harness": "eae2f4bde35e390dc66248b1f8bfa667ae36692d",
+  "run": "48329146141",
+  "job": "148392445993",
+  "artifact": "16296569310",
+  "archiveBytes": 7550575,
+  "archiveSha256": "b6b12a29f41a2a14fba2ac861433569d22bbaa847079250ec2cc21af73ceaa77",
+  "reportBeforeSha256": "8b610e2721edca1b534854bf350cd217bf63f24a17ac1cd7eb9698759f6cedb0",
+  "reportAfterSha256": "9caa8aa5225de984fb2b37ca14ddfdca45106c34e4107851c265f36fc989cb61",
+  "standalone": {
+    "file": "E04-fixed-classroom.html",
+    "bytes": 2202712,
+    "sha256": "36c8f20b508e26c558e0ce32a3dc2afa37723110ed036a275e6f46dcbbb8bfe5"
+  },
+  "allImagesCRCAndSHA": {
+    "p01-e04/before/web-1024x571@1-closed.png": "c939e2407124111b34d76cee5dc1ba23dee227f0796c8f6103413847722a9fa7",
+    "p01-e04/after/web-1024x571@1-closed.png": "3871f89602e0bde8cb782f1b109fbe571287ad5b7122729ec5e22748f5b72807",
+    "p01-e04/after/web-1024x571@1-opened.png": "4e8da895c89cd66bedfebefd53ef7860c8527d22e81042fb7c75cbdf2a190335",
+    "p01-e04/after/file-1024x571@1-closed.png": "24229fb5b18a3b5cd4e03b0864aa5ee789c523bdb3823844ad63b439bdc6f1b9",
+    "p01-e04/after/file-1024x571@1-opened.png": "9543f80e11cc6cd74bea8f6de48a5f4597ae7c2df1f1568088b9d6f864992124",
+    "p01-e04/after/web-1025x572@1-closed.png": "adb0b13afc1bd1f25440ba960235843379c9d465834965677d21a1bcc46ac091",
+    "p01-e04/after/web-1025x572@1-opened.png": "02042cbd37de02f30ab81e3c73e0e3505b4e6523803b5a5a03ca5e85788e4258",
+    "p01-e04/after/file-1025x572@1-closed.png": "a62be75e9a8893adf8fd4839efcb5b84963dd3a9dceaa3124137dea32cb3ef29",
+    "p01-e04/after/file-1025x572@1-opened.png": "76a3ccdcdcde91a9e9d5890cc7555026c7f4879675b4eda79785bc43445ce538",
+    "p01-e04/after/web-1280x720@1-closed.png": "645e622b7f2151129ec2d9138c44a6a4246f5b4beb42a5db5096a68f19bdba74",
+    "p01-e04/after/web-1280x720@1-opened.png": "56da3644632a5c11959bae7a21e1b07fd1d8450d834f41ce76cc087e1e85ab08",
+    "p01-e04/after/file-1280x720@1-closed.png": "97e4c4162564c9b09da2a9c8b75d1cabe006c4c6afb06e1bc7296fdb839dff20",
+    "p01-e04/after/file-1280x720@1-opened.png": "9c48747d9fda60273fd8ecf110562269f1369454c82d07fff0f89fb4ca663c53",
+    "p01-e04/after/web-1729x863@1-closed.png": "c3fce16a8b1583a9f5e12c96427bf972818373fbbab8ad3d4cd152320729a2d8",
+    "p01-e04/after/web-1729x863@1-opened.png": "83130c36895e9311ef89f20122f2332c27bafa5e5714ff840dbdab977f4a069d",
+    "p01-e04/after/file-1729x863@1-closed.png": "ed8c8898c2a288588fb857f20bc157099e25ff47b89745dfd1ebc7bb8e167be8",
+    "p01-e04/after/file-1729x863@1-opened.png": "7836c9d34c4737c33a61ea8713f555391bea38ebcafaa6ef3626ec90d1707486",
+    "p01-e04/after/web-1024x768@2-closed.png": "2ad2d4123d4845c3d1a009f9946ae638785ac8a1cfa2d4e1e9e8a0211c2e6cc3",
+    "p01-e04/after/web-1024x768@2-opened.png": "f8a4adf95149b8c344e137647184e8572a8e2f97059da0144a616ba15fe75a83",
+    "p01-e04/after/file-1024x768@2-closed.png": "3d355e9814d414a9600be95b7a91449cf267676e47bd301ad1c07aa5140872e3",
+    "p01-e04/after/file-1024x768@2-opened.png": "d8ad343e68ced3809a86f577ff5568c9d17c51506c254db4a8edf65f478dbd04"
+  },
+  "tests": "9/9",
+  "before": {
+    "overlap": 385.9934179687508,
+    "coveredRed": 70
+  },
+  "after": [
+    {
+      "key": "1024x571@1/web",
+      "closedGap": 92.241,
+      "openGap": 55.593,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1024x571@1/file",
+      "closedGap": 34.703,
+      "openGap": 67.844,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1025x572@1/web",
+      "closedGap": 92.489,
+      "openGap": 55.931,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1025x572@1/file",
+      "closedGap": 34.703,
+      "openGap": 67.844,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1280x720@1/web",
+      "closedGap": 174.625,
+      "openGap": 183.556,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1280x720@1/file",
+      "closedGap": 149.662,
+      "openGap": 105.039,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1729x863@1/web",
+      "closedGap": 283.203,
+      "openGap": 296.007,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1729x863@1/file",
+      "closedGap": 173.076,
+      "openGap": 152.405,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1024x768@2/web",
+      "closedGap": 92.234,
+      "openGap": 55.594,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    },
+    {
+      "key": "1024x768@2/file",
+      "closedGap": 136.073,
+      "openGap": 47.593,
+      "openCoveredRed": 0,
+      "closedCoveredRed": 0
+    }
+  ],
+  "status": "PASS_LOCAL_SCOPED_10_HOST_VIEWPORT_PAIRS",
+  "rootProduct": "2b4b4e84a3acd0f634a346044ad21d8d49c5c997",
+  "joined": "6207afcd80128fd931c0e632028f26c111a1056b",
+  "visualReview": "Viewed raw before/after 1024x571 (both closed and open representative) after hash/CRC verification of 21 screenshots. Both first and second repair trials still covered red pixels on two native-file short viewports; neither is accepted.",
+  "notClaimed": "Scoped label/owner/popover clearance only. Genuine Chromium, not a physical device, engineering verification or formal admission."
+}

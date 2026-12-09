@@ -1,0 +1,464 @@
+{
+  "run": 48331670444,
+  "archives": [
+    {
+      "artifact": 16300415868,
+      "archiveSHA256": "08fffa1f67fcd3d4a74974548e62c5fb43e3b4368f90b4f0285ff80eb6e9eb7d",
+      "archiveBytes": 5629992,
+      "memberCount": 11,
+      "rawReportSHA256": {
+        "dot-direct-e10-3d-camera/e10-3d-camera-report.json": "3898e693a76409ab57e60701848a7c298bc2ec3afcf5da6e54984e59296739e2"
+      },
+      "png": {
+        "dot-direct-e10-3d-camera/e10-camera-compact-1280x720-initial.png": "6b3173f6f9f11ed1e3971aa25620c50ddfcda97851a7a05035314473b9ec1aad",
+        "dot-direct-e10-3d-camera/e10-camera-compact-1280x720-manual.png": "ea1f04be189f62db74712272841f74446e67870b08fc9696fb32880ee1c01a80",
+        "dot-direct-e10-3d-camera/e10-camera-compact-1280x720-presentation.png": "bacd0a4e586e3616ebb630f1f6ec3c7fa66badbcdc481c7bfdff4917516129c5",
+        "dot-direct-e10-3d-camera/e10-camera-compact-1280x720-reset.png": "c2823bcbb1bb49c7bbb516566c1cdf4dc01b257095a56dd2f8843305529b51d6",
+        "dot-direct-e10-3d-camera/e10-camera-uhd-3840x2160-initial.png": "09dba8576e4fdec0c4f57d87a7e558ee49730a0c34ec25b1899cdd67c44067d5",
+        "dot-direct-e10-3d-camera/e10-camera-uhd-3840x2160-manual.png": "318338ff9965b04bc3d576682de06fcbe456f2ada0195fd9606cea6d5971db4f",
+        "dot-direct-e10-3d-camera/e10-camera-uhd-3840x2160-presentation.png": "d90ee6246fbc06df5c91a299e0249f7936e8b36f0730a88c797a58297d3592d6",
+        "dot-direct-e10-3d-camera/e10-camera-uhd-3840x2160-reset.png": "1dd64777d698d3acaf9d8d98571c008239c93e9a7b4a7399534c7a34b76651ad"
+      },
+      "html": {},
+      "rows": [
+        {
+          "preset": "uniform-3d-helical-pitch (existing safe ideal classroom stock; no parameter edit or physical replay)",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "status": "PASS_SCOPED",
+          "noPhysicsChange": true,
+          "events": [
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 429.8999938964844,
+              "y": 296.44000244140625,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointerdown",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": 0,
+              "pointerId": 1,
+              "x": 429.8999938964844,
+              "y": 296.44000244140625,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 440.48333740234375,
+              "y": 301.2733459472656,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 451.0666809082031,
+              "y": 306.1066589355469,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 461.6499938964844,
+              "y": 310.94000244140625,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 472.23333740234375,
+              "y": 315.7733459472656,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 482.8166809082031,
+              "y": 320.6066589355469,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 493.3999938964844,
+              "y": 325.44000244140625,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 503.98333740234375,
+              "y": 330.2733459472656,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 514.566650390625,
+              "y": 335.1066589355469,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 525.1500244140625,
+              "y": 339.94000244140625,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 535.7333374023438,
+              "y": 344.7733459472656,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 546.316650390625,
+              "y": 349.6066589355469,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 556.9000244140625,
+              "y": 354.44000244140625,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointerup",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": 0,
+              "pointerId": 1,
+              "x": 556.9000244140625,
+              "y": 354.44000244140625,
+              "target": "three-stage-canvas"
+            }
+          ]
+        },
+        {
+          "preset": "uniform-3d-helical-pitch (existing safe ideal classroom stock; no parameter edit or physical replay)",
+          "viewport": {
+            "width": 3840,
+            "height": 2160
+          },
+          "status": "PASS_SCOPED",
+          "noPhysicsChange": true,
+          "events": [
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1288.9000244140625,
+              "y": 888.3400268554688,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointerdown",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": 0,
+              "pointerId": 1,
+              "x": 1288.9000244140625,
+              "y": 888.3400268554688,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1310.566650390625,
+              "y": 902.7566528320312,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1332.2332763671875,
+              "y": 917.17333984375,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1353.9000244140625,
+              "y": 931.5900268554688,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1375.566650390625,
+              "y": 946.0066528320312,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1397.2332763671875,
+              "y": 960.42333984375,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1418.9000244140625,
+              "y": 974.8400268554688,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1440.566650390625,
+              "y": 989.2566528320312,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1462.2332763671875,
+              "y": 1003.67333984375,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1483.9000244140625,
+              "y": 1018.0900268554688,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1505.566650390625,
+              "y": 1032.5067138671875,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1527.2332763671875,
+              "y": 1046.92333984375,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointermove",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": -1,
+              "pointerId": 1,
+              "x": 1548.9000244140625,
+              "y": 1061.3399658203125,
+              "target": "three-stage-canvas"
+            },
+            {
+              "type": "pointerup",
+              "isTrusted": true,
+              "pointerType": "mouse",
+              "button": 0,
+              "pointerId": 1,
+              "x": 1548.9000244140625,
+              "y": 1061.3399658203125,
+              "target": "three-stage-canvas"
+            }
+          ]
+        }
+      ],
+      "notListedInEmbeddedReference": []
+    },
+    {
+      "artifact": 16298722131,
+      "archiveSHA256": "41bc40a48342c829aa21b8de839921bc7bf77ea4b62d451c86fbe937c3873eb0",
+      "archiveBytes": 4600987,
+      "memberCount": 18,
+      "rawReportSHA256": {
+        "dot-direct-e07-sawtooth/summary.json": "52eb1a588c21b6f7dbf06f18fe8046e6a803616eed3e7c7f129a38b15216c231",
+        "dot-direct-e07-sawtooth-offline/report.json": "b8edf2bc249ef3d19c64be5f29b04bff5fd85c7aee4bb7ea0b9e3908a0dfecc2",
+        "dot-direct-e07-sawtooth-web/report.json": "3cb9a1abb96568dfbd5b61dd295fdcb65c31186ba1a94fcadd9499ec0ddd371a",
+        "dot-direct-generator-offline/report.json": "d27e1ff64778036225598d5be3b3fcef3b22d361d94319e06d1b67a16726c491",
+        "dot-direct-generator-web/report.json": "c74338e3145c9b04d1ed36705694523f7919eb92d1263a59096a7b27dd0f40b2"
+      },
+      "png": {
+        "dot-direct-e07-sawtooth-offline/offline-native-input-initial.png": "f594930c6d13c908682da78048fdc3ec06ff41edf1188e423ed51cfe3d3d64ba",
+        "dot-direct-e07-sawtooth-offline/offline-one-period-endpoint-jump.png": "d490941fec093730762c2ae6895fa52d3bddeb5b3fbd7fecc436f11d454acb41",
+        "dot-direct-e07-sawtooth-web/web-native-input-initial.png": "cfbd1ec8d1aad0dd3e31198c18d9979f30888d8d620ebac3f4e836950ad32133",
+        "dot-direct-e07-sawtooth-web/web-one-period-endpoint-jump.png": "ab33f49aa1ff45583086de79997b48c9835341d60b2e2863345a9c3a862a43aa",
+        "dot-direct-generator-offline/e07-duty-grip-D030-before-mouse-down.png": "c734ff543f75a9800ae4d250dc4b0c35aa0945d7b35266da074c746f51e9bce8",
+        "dot-direct-generator-offline/e07-duty-grip-D030.png": "11088c6be48c944c2d9f235d46f14c15b221706b88ff14a4f10d73066b60ec94",
+        "dot-direct-generator-web/e07-duty-grip-D030-before-mouse-down.png": "cc353edabf0b76ddf16c7ef6b96c21e07c4029d58fde062fd663170862142a10",
+        "dot-direct-generator-web/e07-duty-grip-D030.png": "a780161225feeeef4d625f718f15e77a25720367148e84857cef18352f8b092a"
+      },
+      "html": {
+        "direct-offline-html/e07-duty.html": "662ebf892830692c4aa4c4913ca19e4b3af6e31ebcce091cc22479ca6e3734d4",
+        "direct-offline-html/e07-sawtooth.html": "1bb820f505d6f7ba552736bd04b288474c3aaef357b353ddddbd73cbcfb7a2bd"
+      },
+      "rows": [
+        {
+          "host": "disconnected file:// standalone export",
+          "preset": "sawtooth-wave-rms",
+          "status": "PASS_SCOPED_E07_SAWTOOTH_NATIVE_PARAMETER_INPUT",
+          "samples": 32,
+          "phaseCoverage": {
+            "sampleCount": 32,
+            "firstQuadrantOppositeSigns": true,
+            "thirdQuadrantOppositeSigns": true,
+            "actualPreAndPostWrap": {
+              "pre": 0.9999999999999989,
+              "post": 0.033333333333332105,
+              "observedVoltageDelta": 29.153979825313286,
+              "analyticOneSidedJump": 30.159289474462017
+            },
+            "meanVoltageByExactSymmetricIntegral": 0,
+            "rmsByExactIntegral": "abs(Um)/sqrt(3)",
+            "averagePower": "Urms^2/R",
+            "onePeriodHeat": 3.7899280900183143
+          },
+          "lastPhysicalTime": 0.516666666666666,
+          "jouleHeatJ": 4.1442161825814985
+        },
+        {
+          "host": "served Web dist",
+          "preset": "sawtooth-wave-rms",
+          "status": "PASS_SCOPED_E07_SAWTOOTH_NATIVE_PARAMETER_INPUT",
+          "samples": 32,
+          "phaseCoverage": {
+            "sampleCount": 32,
+            "firstQuadrantOppositeSigns": true,
+            "thirdQuadrantOppositeSigns": true,
+            "actualPreAndPostWrap": {
+              "pre": 0.9999999999999989,
+              "post": 0.033333333333332105,
+              "observedVoltageDelta": 29.153979825313286,
+              "analyticOneSidedJump": 30.159289474462017
+            },
+            "meanVoltageByExactSymmetricIntegral": 0,
+            "rmsByExactIntegral": "abs(Um)/sqrt(3)",
+            "averagePower": "Urms^2/R",
+            "onePeriodHeat": 3.7899280900183143
+          },
+          "lastPhysicalTime": 0.516666666666666,
+          "jouleHeatJ": 4.1442161825814985
+        },
+        {
+          "host": "file:// offline fixture",
+          "preset": "duty-square-wave-rms",
+          "type": "real canvas pointer drag",
+          "from": 0.25,
+          "to": 0.3,
+          "measured": {
+            "t": 0,
+            "uPeakV": 12.566370614359172,
+            "uRmsV": 6.882884651454571,
+            "uInstV": 12.566370614359172,
+            "sourceEmfV": 0,
+            "currentA": 1.2566370614359172,
+            "pInstW": 15.791367041742973,
+            "pAvgW": 4.737410112522891
+          },
+          "expires": "t0 only"
+        },
+        {
+          "host": "served web dist",
+          "preset": "duty-square-wave-rms",
+          "type": "real canvas pointer drag",
+          "from": 0.25,
+          "to": 0.3,
+          "measured": {
+            "t": 0,
+            "uPeakV": 12.566370614359172,
+            "uRmsV": 6.882884651454571,
+            "uInstV": 12.566370614359172,
+            "sourceEmfV": 0,
+            "currentA": 1.2566370614359172,
+            "pInstW": 15.791367041742973,
+            "pAvgW": 4.737410112522891
+          },
+          "expires": "t0 only"
+        }
+      ],
+      "pairedSamples": 32,
+      "notListedInEmbeddedReference": []
+    }
+  ],
+  "review": "Verified per-file receipt and CRC of eight raw images per archive plus two HTML. Four representative original images per artifact visually inspected. E10 offline native worksheet is planar, not WebGL."
+}

@@ -1,0 +1,1364 @@
+{
+  "schema": 1,
+  "directBase": "40d18b73004a9dbf4df0f4415bf51654ff9603bf",
+  "candidateLedgerBlob": "cba7f9a2d983331ca7a70aa5721857ccc5dffb79",
+  "frozenAdjudicationBlob": "77a739ed997a693aa0a5a770d41ce012f97c1816",
+  "baselineCounts": {
+    "priorFormal": 106,
+    "additionalPriorIndependentCandidates": 44,
+    "candidateRecords": 150
+  },
+  "statement": "All 150 P01 keys have historical strict or independent candidate records. The 44 independent entries were not promoted to formal. Prior historical data about restricted modes does not authorize any new execution or reuse beyond present safe boundaries. A source equivalence test on a current product is not a formal V4 release.",
+  "rows": [
+    {
+      "model": "builder-circuit-mna",
+      "preset": "divider-lamp-measurement",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-charging-curve",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "rc-discharging-curve",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-circuit-max-power",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "bridge-capacitor-polarity",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-diode-iv",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "closed-power-short-circuit",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "series-parallel-branches",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-circuit-mna",
+      "preset": "nonlinear-lamp-iv",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456; https://github.com/riyuewuxing/PhysForge/actions/runs/47093753388/artifacts/15712427291; B2 exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47129078751/artifacts/15733318076",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "circle-magnetic-focusing",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47751076572;47750556314;47755795642;47756455291;47757347294;47758292283;47763709295;47763428418;47765437390;47765775873_FAIL;47767095360;47768499657;47769900279_FAIL;47770808879;47776981759;47777175530;47777757804;TURN02-C01-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "halfspace-rotating-circles",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47751076572;47750556314;47755795642;47756455291;47757347294;47758292283;47763709295;47763428418;47765437390;47765775873_FAIL;47767095360;47768499657;47769900279_FAIL;47770808879;47776981759;47777175530;47777757804;TURN02-C01-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "circle-scaling-circles",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47751076572;47750556314;47755795642;47756455291;47757347294;47758292283;47763709295;47763428418;47765437390;47765775873_FAIL;47767095360;47768499657;47769900279_FAIL;47770808879;47776981759;47777175530;47777757804;TURN02-C01-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "crossed-eb-cycloid",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47751076572;47750556314;47755795642;47756455291;47757347294;47758292283;47763709295;47763428418;47765437390;47765775873_FAIL;47767095360;47768499657;47769900279_FAIL;47770808879;47776981759;47777175530;47777757804;TURN02-C01-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-composite-em-field",
+      "preset": "misconception-lorentz-work",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47751076572;47750556314;47755795642;47756455291;47757347294;47758292283;47763709295;47763428418;47765437390;47765775873_FAIL;47767095360;47768499657;47769900279_FAIL;47770808879;47776981759;47777175530;47777757804;TURN02-C01-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "tir-water-air",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640115737; exact B3 visual closure https://github.com/riyuewuxing/PhysForge/actions/runs/47140649702/artifacts/15745541103",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "parallel-glass-slab",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528;https://github.com/riyuewuxing/PhysForge/actions/runs/47119412797/artifacts/15729415264; exact B3 visual closure https://github.com/riyuewuxing/PhysForge/actions/runs/47140649702/artifacts/15745541103",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "prism-dispersion",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47038670243/artifacts/15686689116; exact B3 visual closure https://github.com/riyuewuxing/PhysForge/actions/runs/47140649702/artifacts/15745541103",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "optical-fiber",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744; https://github.com/riyuewuxing/PhysForge/actions/runs/47038670243/artifacts/15686689116; exact B3 visual closure https://github.com/riyuewuxing/PhysForge/actions/runs/47140649702/artifacts/15745541103",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "double-slit-interference",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/47038670243/artifacts/15686689116; exact B3 visual closure https://github.com/riyuewuxing/PhysForge/actions/runs/47140649702/artifacts/15745541103",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "builder-optics-ray",
+      "preset": "thin-lens-real-image",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528; https://github.com/riyuewuxing/PhysForge/actions/runs/47038670243/artifacts/15686689116; exact B3 visual closure https://github.com/riyuewuxing/PhysForge/actions/runs/47140649702/artifacts/15745541103",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "helmholtz-uniform-core-3d",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "single-loop-biot-savart",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-solenoid-3d",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-3d-helical-pitch",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-charge",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-negative-field",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-zero-field",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "uniform-parallel-only",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-3d-magnetic-fields",
+      "preset": "finite-wire-reverse",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "55419e3a097503383f784789f11e9b1ca19cbd02",
+      "priorReceipt": "docs/final-parallel/chat01/t02-e10-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "square-wave-four-phases",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "oscilloscope-lissajous-2to1",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-tilted",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "sine-wave-acceleration",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-plate-contact",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-screen-miss",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "crt-no-acceleration",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-gravity-zero",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-field-oscilloscope",
+      "preset": "equivalent-rod-compression",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144;https://github.com/riyuewuxing/PhysForge/actions/runs/47111153206/artifacts/15722331192; E03 classroom force and motion closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47132809853/artifacts/15739240624",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sine-ac-neutral-plane",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47427093474/artifacts/15890473316; https://github.com/riyuewuxing/PhysForge/actions/runs/47428462029/artifacts/15890969419; https://github.com/riyuewuxing/PhysForge/actions/runs/47429512890/artifacts/15892311946; https://github.com/riyuewuxing/PhysForge/actions/runs/47429897171/artifacts/15893566026; https://github.com/riyuewuxing/PhysForge/actions/runs/47430333834/artifacts/15892902396; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "half-wave-rectifier-rms",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47457041504/artifacts/15904404741; https://github.com/riyuewuxing/PhysForge/actions/runs/47457390657/artifacts/15905555814; https://github.com/riyuewuxing/PhysForge/actions/runs/47457657084/artifacts/15905681129; https://github.com/riyuewuxing/PhysForge/actions/runs/47456075952/artifacts/15904647696; https://github.com/riyuewuxing/PhysForge/actions/runs/47455623019/artifacts/15905085496; https://github.com/riyuewuxing/PhysForge/actions/runs/47456117101/artifacts/15904573386; https://github.com/riyuewuxing/PhysForge/actions/runs/47455220872/artifacts/15902834530; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "duty-square-wave-rms",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47475033715/artifacts/15913820786; https://github.com/riyuewuxing/PhysForge/actions/runs/47475471892/artifacts/15913777404; https://github.com/riyuewuxing/PhysForge/actions/runs/47475625293/artifacts/15913721811; https://github.com/riyuewuxing/PhysForge/actions/runs/47475719581/artifacts/15913737375; https://github.com/riyuewuxing/PhysForge/actions/runs/47475900317/artifacts/15913248824; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "dc-ac-superposition",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47475033715/artifacts/15913820786; https://github.com/riyuewuxing/PhysForge/actions/runs/47475471892/artifacts/15913777404; https://github.com/riyuewuxing/PhysForge/actions/runs/47475625293/artifacts/15913721811; https://github.com/riyuewuxing/PhysForge/actions/runs/47475719581/artifacts/15913737375; https://github.com/riyuewuxing/PhysForge/actions/runs/47475900317/artifacts/15913248824; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "full-wave-rectifier-rms",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47440348699/artifacts/15896956330; https://github.com/riyuewuxing/PhysForge/actions/runs/47441268828/artifacts/15896852636; https://github.com/riyuewuxing/PhysForge/actions/runs/47441268828/artifacts/15897011847; https://github.com/riyuewuxing/PhysForge/actions/runs/47442385023/artifacts/15897633679; v4-e07-full-wave-dot-strict-cloud-closure.json; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-ac-generator-rms",
+      "preset": "sawtooth-wave-rms",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47067855050/artifacts/15700760540; https://github.com/riyuewuxing/PhysForge/actions/runs/47475033715/artifacts/15913820786; https://github.com/riyuewuxing/PhysForge/actions/runs/47475471892/artifacts/15913777404; https://github.com/riyuewuxing/PhysForge/actions/runs/47475625293/artifacts/15913721811; https://github.com/riyuewuxing/PhysForge/actions/runs/47475719581/artifacts/15913737375; https://github.com/riyuewuxing/PhysForge/actions/runs/47475900317/artifacts/15913248824; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "open-switch-distance-invariant",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47431306004/artifacts/15893413281; https://github.com/riyuewuxing/PhysForge/actions/runs/47431306004/artifacts/15893073734; https://github.com/riyuewuxing/PhysForge/actions/runs/47433185004/artifacts/15893626864; https://github.com/riyuewuxing/PhysForge/actions/runs/47433875053/artifacts/15895440689; v4-e02-open-capacitor-dot-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "closed-switch-const-u",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47435322552/artifacts/15895601502; https://github.com/riyuewuxing/PhysForge/actions/runs/47434723069/artifacts/15894428142; https://github.com/riyuewuxing/PhysForge/actions/runs/47438677569/artifacts/15896805286; https://github.com/riyuewuxing/PhysForge/actions/runs/47439552073/artifacts/15897610276; v4-e02-closed-capacitor-dot-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-oil-drop-balance",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47659064060/artifacts/15992041393; https://github.com/riyuewuxing/PhysForge/actions/runs/47661289633/artifacts/15991939450; https://github.com/riyuewuxing/PhysForge/actions/runs/47661551762/artifacts/15991924839; v4-c016-t01-e02-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "top-plate-grounded-potential",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47659064060/artifacts/15992041393; https://github.com/riyuewuxing/PhysForge/actions/runs/47661289633/artifacts/15991939450; https://github.com/riyuewuxing/PhysForge/actions/runs/47661551762/artifacts/15991924839; v4-c016-t01-e02-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-free-fall",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47659064060/artifacts/15992041393; https://github.com/riyuewuxing/PhysForge/actions/runs/47661289633/artifacts/15991939450; https://github.com/riyuewuxing/PhysForge/actions/runs/47661551762/artifacts/15991924839; v4-c016-t01-e02-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "millikan-rise-contact",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47659064060/artifacts/15992041393; https://github.com/riyuewuxing/PhysForge/actions/runs/47661289633/artifacts/15991939450; https://github.com/riyuewuxing/PhysForge/actions/runs/47661551762/artifacts/15991924839; v4-c016-t01-e02-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reversed-polarity",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47659064060/artifacts/15992041393; https://github.com/riyuewuxing/PhysForge/actions/runs/47661289633/artifacts/15991939450; https://github.com/riyuewuxing/PhysForge/actions/runs/47661551762/artifacts/15991924839; v4-c016-t01-e02-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-capacitor-millikan",
+      "preset": "capacitor-reference-double-gap",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47111637501/artifacts/15722795746; https://github.com/riyuewuxing/PhysForge/actions/runs/47659064060/artifacts/15992041393; https://github.com/riyuewuxing/PhysForge/actions/runs/47661289633/artifacts/15991939450; https://github.com/riyuewuxing/PhysForge/actions/runs/47661551762/artifacts/15991924839; v4-c016-t01-e02-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "betatron-vortex-acceleration",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47117824707/artifacts/15724818478; docs/v4-c015-t01-e06-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-solid-vs-slotted-pendulum",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47117824707/artifacts/15724818478; docs/v4-c015-t01-e06-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "outer-region-1overr-decay",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693; https://github.com/riyuewuxing/PhysForge/actions/runs/47050986787/artifacts/15692592048; docs/v4-c015-t01-e06-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-negative-charge",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144;https://github.com/riyuewuxing/PhysForge/actions/runs/47117824707/artifacts/15724818478; docs/v4-c015-t01-e06-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-neutral-crossing",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456; https://github.com/riyuewuxing/PhysForge/actions/runs/47050986787/artifacts/15692592048; docs/v4-c015-t01-e06-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "vortex-zero-ramp",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47117824707/artifacts/15724818478; docs/v4-c015-t01-e06-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-eddy-vortex-field",
+      "preset": "eddy-zero-damping",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47117824707/artifacts/15724818478; docs/v4-c015-t01-e06-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "dipole-opposite-charges",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47110087901/artifacts/15719404652; https://github.com/riyuewuxing/PhysForge/actions/runs/47453798230/artifacts/15904296038; https://github.com/riyuewuxing/PhysForge/actions/runs/47452611483/artifacts/15903595285; https://github.com/riyuewuxing/PhysForge/actions/runs/47455630604/artifacts/15904905805; https://github.com/riyuewuxing/PhysForge/actions/runs/47457218999/artifacts/15904863975; https://github.com/riyuewuxing/PhysForge/actions/runs/47457964884/artifacts/15905446455",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "equal-same-sign-charges",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-three-point-trisection",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-capacitor-tube",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-reordered-potential",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "uniform-equal-potential",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-plate-contact",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-negative-charge",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-electrostatic-field",
+      "preset": "deflection-neutral",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "c2154c33b340c8a82c5fe71399317066931ee84e",
+      "priorReceipt": "docs/final-parallel/chat01/t01-e01-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-momentum-conservation",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456; https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640225547; exact visual matrix not strict: https://github.com/riyuewuxing/PhysForge/actions/runs/47169056196/artifacts/15757109291; secondary font matrix https://github.com/riyuewuxing/PhysForge/actions/runs/47178107220/artifacts/15761352648; https://github.com/riyuewuxing/PhysForge/actions/runs/47420674157/artifacts/15884739777; https://github.com/riyuewuxing/PhysForge/actions/runs/47419525624/artifacts/15886301324; https://github.com/riyuewuxing/PhysForge/actions/runs/47419241925/artifacts/15884244721; https://github.com/riyuewuxing/PhysForge/actions/runs/47416702882/artifacts/15885033423; v4-e04-dot-double-momentum-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "double-rod-constant-force",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669; https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640225547; exact visual matrix not strict: https://github.com/riyuewuxing/PhysForge/actions/runs/47169056196/artifacts/15756867653; secondary font matrix https://github.com/riyuewuxing/PhysForge/actions/runs/47178107220/artifacts/15762630518; numeric font/drag targeted only https://github.com/riyuewuxing/PhysForge/actions/runs/47191515390/artifacts/15767333429; docs/v4-e04-dot-constant-force-strict-cloud-closure.json; docs/v4-e04-double-automatic-camera-recheck.json; docs/v4-e04-dot-double-rod-edge-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-capacitor",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580; https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640225547; scoped 16 scenes (not strict): https://github.com/riyuewuxing/PhysForge/actions/runs/47160108983/artifacts/15753665906; exact visual matrix not strict: https://github.com/riyuewuxing/PhysForge/actions/runs/47169056196/artifacts/15755614970; secondary font matrix https://github.com/riyuewuxing/PhysForge/actions/runs/47178107220/artifacts/15762017245; docs/v4-e04-dot-capacitor-native-video-47387986960-readback.json; docs/v4-e04-dot-capacitor-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-battery-drive",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996; https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640225547; exact visual matrix not strict: https://github.com/riyuewuxing/PhysForge/actions/runs/47169056196/artifacts/15757283995; secondary font matrix https://github.com/riyuewuxing/PhysForge/actions/runs/47178107220/artifacts/15761321999; docs/v4-e04-dot-battery-native-47387986960-readback.json; strict exact-stock A–G: docs/v4-e04-dot-battery-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "unequal-double-rod-momentum",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693; https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640225547; exact visual matrix not strict: https://github.com/riyuewuxing/PhysForge/actions/runs/47169056196/artifacts/15757369023; secondary font matrix https://github.com/riyuewuxing/PhysForge/actions/runs/47178107220/artifacts/15762850035; docs/v4-e04-dot-double-rod-edge-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-induction-double-rod",
+      "preset": "single-rod-ideal-cap-constant-force",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144; https://github.com/riyuewuxing/PhysForge/actions/runs/46939619081/artifacts/15640225547; exact visual matrix not strict: https://github.com/riyuewuxing/PhysForge/actions/runs/47169056196/artifacts/15757746034; secondary font matrix https://github.com/riyuewuxing/PhysForge/actions/runs/47178107220/artifacts/15759914127; numeric font/drag targeted only https://github.com/riyuewuxing/PhysForge/actions/runs/47191515390/artifacts/15767333429; exact followup closes 4K ×/unit overlap only https://github.com/riyuewuxing/PhysForge/actions/runs/47194501437/artifacts/15770165718; strict stock A–G: docs/v4-e04-dot-ideal-cap-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-free-energy-exchange",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100; https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889199204; https://github.com/riyuewuxing/PhysForge/actions/runs/47424414754/artifacts/15889574409; https://github.com/riyuewuxing/PhysForge/actions/runs/47425236947/artifacts/15889749867; https://github.com/riyuewuxing/PhysForge/actions/runs/47425437399/artifacts/15891865242; https://github.com/riyuewuxing/PhysForge/actions/runs/47426705708/artifacts/15890865795",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-series-resonance-peak",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100;https://github.com/riyuewuxing/PhysForge/actions/runs/47464004436/artifacts/15908508371;https://github.com/riyuewuxing/PhysForge/actions/runs/47464004436/artifacts/15907953814;https://github.com/riyuewuxing/PhysForge/actions/runs/47464686128/artifacts/15908183646;https://github.com/riyuewuxing/PhysForge/actions/runs/47466996690/artifacts/15909833945",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-damped-decay",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100; https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100; https://github.com/riyuewuxing/PhysForge/actions/runs/47457595283/artifacts/15906370081; https://github.com/riyuewuxing/PhysForge/actions/runs/47458133571/artifacts/15906031220; https://github.com/riyuewuxing/PhysForge/actions/runs/47458075397/artifacts/15905346778; https://github.com/riyuewuxing/PhysForge/actions/runs/47459221314/artifacts/15906593001",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-critical-decay",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100;https://github.com/riyuewuxing/PhysForge/actions/runs/47461943302/artifacts/15907756156;https://github.com/riyuewuxing/PhysForge/actions/runs/47462306001/artifacts/15908166464;https://github.com/riyuewuxing/PhysForge/actions/runs/47462604671/artifacts/15908271677",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-overdamped-decay",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100;https://github.com/riyuewuxing/PhysForge/actions/runs/47459560201/artifacts/15905348468;https://github.com/riyuewuxing/PhysForge/actions/runs/47460379339/artifacts/15905004799;https://github.com/riyuewuxing/PhysForge/actions/runs/47459962989/artifacts/15906529800;https://github.com/riyuewuxing/PhysForge/actions/runs/47459962989/artifacts/15906273455;https://github.com/riyuewuxing/PhysForge/actions/runs/47460247465/artifacts/15906704326",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "rlc-detuned-driven",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100; https://github.com/riyuewuxing/PhysForge/actions/runs/47469114447/artifacts/15910468824; https://github.com/riyuewuxing/PhysForge/actions/runs/47469114447/artifacts/15911280113; https://github.com/riyuewuxing/PhysForge/actions/runs/47469390812/artifacts/15910942009; https://github.com/riyuewuxing/PhysForge/actions/runs/47469758559/artifacts/15910952546; https://github.com/riyuewuxing/PhysForge/actions/runs/47469758559/artifacts/15911083830",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-resonance",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100; https://github.com/riyuewuxing/PhysForge/actions/runs/47472268455/artifacts/15911244744; https://github.com/riyuewuxing/PhysForge/actions/runs/47472874617/artifacts/15912662345; https://github.com/riyuewuxing/PhysForge/actions/runs/47473255113/artifacts/15911609764; https://github.com/riyuewuxing/PhysForge/actions/runs/47473002934/artifacts/15912801670; https://github.com/riyuewuxing/PhysForge/actions/runs/47473002934/artifacts/15912203108; https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-lossless-detuned",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100; https://github.com/riyuewuxing/PhysForge/actions/runs/47474146741/artifacts/15912704514; https://github.com/riyuewuxing/PhysForge/actions/runs/47474581006/artifacts/15912947757; https://github.com/riyuewuxing/PhysForge/actions/runs/47474775652/artifacts/15914140128; https://github.com/riyuewuxing/PhysForge/actions/runs/47474785365/artifacts/15913456428; https://github.com/riyuewuxing/PhysForge/actions/runs/47474487177/artifacts/15913216980; https://github.com/riyuewuxing/PhysForge/actions/runs/47475348185/artifacts/15913906897; https://github.com/riyuewuxing/PhysForge/actions/runs/47475348185/artifacts/15913551501",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-lc-rlc-oscillation",
+      "preset": "lc-zero-excitation",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47109686651/artifacts/15721521100; https://github.com/riyuewuxing/PhysForge/actions/runs/47470549452/artifacts/15910798986; https://github.com/riyuewuxing/PhysForge/actions/runs/47471103061/artifacts/15911302887; https://github.com/riyuewuxing/PhysForge/actions/runs/47471496232/artifacts/15911753735; https://github.com/riyuewuxing/PhysForge/actions/runs/47470999460/artifacts/15910634905; https://github.com/riyuewuxing/PhysForge/actions/runs/47470999460/artifacts/15910804531; https://github.com/riyuewuxing/PhysForge/actions/runs/47471666315/artifacts/15912315702",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "primary-resistor-parallel-users",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012; E08 strict exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "high-voltage-10x-vs-20x",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693;https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012; E08 strict exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-dual-secondary",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144;https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012; E08 strict exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-10x-reference",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456;https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012; E08 strict exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-infeasible-request",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012; E08 strict exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "grid-zero-power",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012; E08 strict exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-transformer-grid",
+      "preset": "multi-tap-open-load",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47113283565/artifacts/15724101012; E08 strict exact classroom closure: https://github.com/riyuewuxing/PhysForge/actions/runs/47125694225/artifacts/15732840342; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "dual-opposite-field-2x-emf",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693; https://github.com/riyuewuxing/PhysForge/actions/runs/47054226381/artifacts/15694173710; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "triangle-loop-linear-emf",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144;https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "rotating-rod-cutting",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633798456;https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "faraday-copper-disk",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633588669;https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "wireframe-offgrid-flux",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634408580;https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-driven-power",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634697996;https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "disk-reverse-drive",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633618693;https://github.com/riyuewuxing/PhysForge/actions/runs/47114666674/artifacts/15724178005; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "em-wireframe-rotation",
+      "preset": "circle-gradient-flux",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634558144; https://github.com/riyuewuxing/PhysForge/actions/runs/47054226381/artifacts/15694173710; https://github.com/riyuewuxing/PhysForge/actions/runs/47640720398; https://github.com/riyuewuxing/PhysForge/actions/runs/47647478733; https://github.com/riyuewuxing/PhysForge/actions/runs/47651058162/artifacts/15988691381; docs/v4-c014-t03-e05-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "emf-voltmeter-across-source",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+      "priorReceipt": "docs/final-parallel/chat01/t02-x02-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "half-bias-rg-bias",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+      "priorReceipt": "docs/final-parallel/chat01/t02-x02-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "bulb-divider-vs-limit",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+      "priorReceipt": "docs/final-parallel/chat01/t02-x02-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "exp-electrical-error-lab",
+      "preset": "caliper-micrometer-drill",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "c4f97189ffcd08edc25f326e0fcc026763482cd3",
+      "priorReceiptProduct": "068b303cf6234faf2c3371e20f676f1bebdbddbb",
+      "priorReceipt": "docs/final-parallel/chat01/t02-x02-strict-cloud-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-sodium-violet",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-red-below-cutoff",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-molybdenum-90deg",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-shutter-closed",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-same-frequency-bright",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "photoelectric-high-energy-stopped",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-forward-zero",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-backscatter",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "modern-photoelectric-compton",
+      "preset": "compton-short-xray",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "56037d63b0362f2b55cbd8b2a153ba0c0892d1c4",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-n01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-flat-fringes",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; docs/v4-o01-dot-wedge-flat-pit-bump-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "air-wedge-concave-defect",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; docs/v4-o01-dot-wedge-flat-pit-bump-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newtons-rings-standard",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; https://github.com/riyuewuxing/PhysForge/actions/runs/47433803973/artifacts/15895230519; https://github.com/riyuewuxing/PhysForge/actions/runs/47439889852/artifacts/15896544979; https://github.com/riyuewuxing/PhysForge/actions/runs/47434874277/artifacts/15895311689; https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269; https://github.com/riyuewuxing/PhysForge/actions/runs/47435956042/artifacts/15895686754; v4-o01-newton-both-phases-dot-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-missing-order-3",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; https://github.com/riyuewuxing/PhysForge/actions/runs/47413537053/artifacts/15881129475; https://github.com/riyuewuxing/PhysForge/actions/runs/47408841618/artifacts/15879654769; https://github.com/riyuewuxing/PhysForge/actions/runs/47410004405/artifacts/15880443136; https://github.com/riyuewuxing/PhysForge/actions/runs/47411906561/artifacts/15880708907; v4-o01-dot-grating-stock-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-zero-angle",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; https://github.com/riyuewuxing/PhysForge/actions/runs/47415737501/artifacts/15884615913; https://github.com/riyuewuxing/PhysForge/actions/runs/47414257723/artifacts/15883481560; https://github.com/riyuewuxing/PhysForge/actions/runs/47416976137/artifacts/15884541906; v4-o01-dot-zero-angle-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "wedge-convex-defect",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; docs/v4-o01-dot-wedge-flat-pit-bump-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-bright-center",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; https://github.com/riyuewuxing/PhysForge/actions/runs/47433803973/artifacts/15895230519; https://github.com/riyuewuxing/PhysForge/actions/runs/47439889852/artifacts/15896544979; https://github.com/riyuewuxing/PhysForge/actions/runs/47434874277/artifacts/15895311689; https://github.com/riyuewuxing/PhysForge/actions/runs/47433199502/artifacts/15894271269; https://github.com/riyuewuxing/PhysForge/actions/runs/47435956042/artifacts/15895686754; v4-o01-newton-both-phases-dot-strict-cloud-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-rational-missing",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; docs/v4-o01-dot-grating-rational-single-invalid-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-single-slit",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; docs/v4-o01-dot-grating-rational-single-invalid-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "grating-overlap-invalid",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; docs/v4-o01-dot-grating-rational-single-invalid-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "optics-wave-interference",
+      "preset": "newton-dense-outer-rings",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/47084119564/artifacts/15705854936; docs/v4-o01-dot-dense-newton-strict-closure.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "cyclotron-classic-vs-rel",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47750556314;47712107664;47755795642;47756224847;47757074538;47762914656;47764411790_FAIL;47766001387;47763428418;47765437390;47768662886;47774982841;47777175530;TURN02-S02-PARTICLE-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "hall-electron-vs-hole",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47750556314;47712107664;47755795642;47756224847;47757074538;47762914656;47764411790_FAIL;47766001387;47763428418;47765437390;47774982841;TURN02-SENSOR-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "mhd-peak-power",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47750556314;47712107664;47755795642;47756224847;47757074538;47762914656;47764411790_FAIL;47766001387;47763428418;47765437390;47774982841;TURN02-SENSOR-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "velocity-selector-spectrometer",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47750556314;47712107664;47755795642;47756224847;47757074538;47762914656;47764411790_FAIL;47766001387;47763428418;47765437390;47774982841;47777175530;TURN02-S02-PARTICLE-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "cyclotron-gap-classroom",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47750556314;47712107664;47755795642;47756224847;47757074538;47762914656;47764411790_FAIL;47766001387;47763428418;47765437390;47768662886;47774982841;47777175530;TURN02-S02-PARTICLE-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-em-devices-suite",
+      "preset": "flowmeter-open-circuit",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "e213c119de4f55982bd04bc402f056fb1b250751",
+      "priorReceiptProduct": "c6e358fe1d767347481d9be05d95577a27f0428d",
+      "priorReceipt": "47750556314;47712107664;47755795642;47756224847;47757074538;47762914656;47764411790_FAIL;47766001387;47763428418;47765437390;47769315660;47774982841;TURN02-SENSOR-SIGNOFF.md; source ledger https://github.com/riyuewuxing/PhysForge/blob/e213c119de4f55982bd04bc402f056fb1b250751/docs/final-parallel/recovery-chat02/qualification.tsv",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-trapped-bounce",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-s01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "mirror-loss-cone-escape",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-s01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "stse-tokamak-magnetic-mirror",
+      "preset": "tokamak-helical-confinement",
+      "priorEvidence": "INDEPENDENT_STRICT",
+      "priorSnapshot": "45094922fad6835d3fa49b5b915e5a121c963d5c",
+      "priorReceiptProduct": "ed410cf937d3ce582b56a87c31a207734e9f4756",
+      "priorReceipt": "docs/final-parallel/chat02/session02-turn01-s01-closure.json",
+      "historicalFinalGate": "ORIGINAL_A_G_BOUND_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-interference",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530/artifacts/15636437736; https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15688600959; https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466;https://github.com/riyuewuxing/PhysForge/actions/runs/47462678856/artifacts/15908286899;https://github.com/riyuewuxing/PhysForge/actions/runs/47463316776/artifacts/15907928024;https://github.com/riyuewuxing/PhysForge/actions/runs/47463538794/artifacts/15908212366;https://github.com/riyuewuxing/PhysForge/actions/runs/47463896439/artifacts/15908123624;https://github.com/riyuewuxing/PhysForge/actions/runs/47464138905/artifacts/15908533426; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-single-slit-diffraction",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530/artifacts/15636626261; https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15688600959; https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15686799405; https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466; https://github.com/riyuewuxing/PhysForge/actions/runs/47424735559/artifacts/15888454055; https://github.com/riyuewuxing/PhysForge/actions/runs/47422320995/artifacts/15890060683; https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15884904213; https://github.com/riyuewuxing/PhysForge/actions/runs/47419837619/artifacts/15886401434; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-obstacle-shadow-bend",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530/artifacts/15635816210; https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15688600959; https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466;https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466;https://github.com/riyuewuxing/PhysForge/actions/runs/47465009074/artifacts/15908719279;https://github.com/riyuewuxing/PhysForge/actions/runs/47465061942/artifacts/15907784377;https://github.com/riyuewuxing/PhysForge/actions/runs/47466004244/artifacts/15909446517;https://github.com/riyuewuxing/PhysForge/actions/runs/47466209454/artifacts/15909940686; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-refraction-snell",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530/artifacts/15636437736; https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15688600959; https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466; https://github.com/riyuewuxing/PhysForge/actions/runs/47453048982/artifacts/15903592186; https://github.com/riyuewuxing/PhysForge/actions/runs/47453669900/artifacts/15904585518; https://github.com/riyuewuxing/PhysForge/actions/runs/47453882162/artifacts/15903996268; https://github.com/riyuewuxing/PhysForge/actions/runs/47454040396/artifacts/15903756826; https://github.com/riyuewuxing/PhysForge/actions/runs/47454377247/artifacts/15904492827; https://github.com/riyuewuxing/PhysForge/actions/runs/47455557074/artifacts/15905130265; https://github.com/riyuewuxing/PhysForge/actions/runs/47455938540/artifacts/15905026156; https://github.com/riyuewuxing/PhysForge/actions/runs/47456792298/artifacts/15904991109; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-double-slit-fast",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530/artifacts/15636626261; https://github.com/riyuewuxing/PhysForge/actions/runs/47041312760/artifacts/15688600959; https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466;https://github.com/riyuewuxing/PhysForge/actions/runs/47044327988/artifacts/15689869466;https://github.com/riyuewuxing/PhysForge/actions/runs/47465009074/artifacts/15908719279;https://github.com/riyuewuxing/PhysForge/actions/runs/47465061942/artifacts/15907784377;https://github.com/riyuewuxing/PhysForge/actions/runs/47466004244/artifacts/15909446517;https://github.com/riyuewuxing/PhysForge/actions/runs/47466209454/artifacts/15909940686; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-2d-ripple-fdtd",
+      "preset": "fdtd-overlap-invalid",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46933851530/artifacts/15635816210; https://github.com/riyuewuxing/PhysForge/actions/runs/47425714477/artifacts/15890373450; https://github.com/riyuewuxing/PhysForge/actions/runs/47426578567/artifacts/15891221725; https://github.com/riyuewuxing/PhysForge/actions/runs/47427056076/artifacts/15890786055; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "transverse-slope-rule",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47274316232/artifacts/15812252774; https://github.com/riyuewuxing/PhysForge/actions/runs/47416855504/artifacts/15884097147; https://github.com/riyuewuxing/PhysForge/actions/runs/47418160734/artifacts/15884418679; https://github.com/riyuewuxing/PhysForge/actions/runs/47417325623/artifacts/15885258227; https://github.com/riyuewuxing/PhysForge/actions/runs/47417325580/artifacts/15883763112; v4-w01-dot-slope-strict-cloud-closure.json; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-startup",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47450305223/artifacts/15900928676; https://github.com/riyuewuxing/PhysForge/actions/runs/47453620211/artifacts/15903702786; https://github.com/riyuewuxing/PhysForge/actions/runs/47454270904/artifacts/15902833616; https://github.com/riyuewuxing/PhysForge/actions/runs/47454892744/artifacts/15903268458; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-in-phase",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47469413093/artifacts/15910918548; https://github.com/riyuewuxing/PhysForge/actions/runs/47469648811/artifacts/15911475308; https://github.com/riyuewuxing/PhysForge/actions/runs/47469581499/artifacts/15911255940; https://github.com/riyuewuxing/PhysForge/actions/runs/47469939847/artifacts/15911316292; https://github.com/riyuewuxing/PhysForge/actions/runs/47470222087/artifacts/15910324807; https://github.com/riyuewuxing/PhysForge/actions/runs/47470581428/artifacts/15911252195; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-anti-phase-misconception",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47470222087/artifacts/15910324807; https://github.com/riyuewuxing/PhysForge/actions/runs/47470581428/artifacts/15911252195; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-moving-source",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47472409697/artifacts/15911968097; https://github.com/riyuewuxing/PhysForge/actions/runs/47472810320/artifacts/15912766351; https://github.com/riyuewuxing/PhysForge/actions/runs/47472912040/artifacts/15912865604; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-nodes",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47470616623/artifacts/15911108642; https://github.com/riyuewuxing/PhysForge/actions/runs/47471048986/artifacts/15911981035; https://github.com/riyuewuxing/PhysForge/actions/runs/47471556656/artifacts/15911417954; https://github.com/riyuewuxing/PhysForge/actions/runs/47471808771/artifacts/15912300769; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "supersonic-mach-cone",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47473499819/artifacts/15912498459; https://github.com/riyuewuxing/PhysForge/actions/runs/47473736215/artifacts/15911899877; https://github.com/riyuewuxing/PhysForge/actions/runs/47474028526/artifacts/15912174603; https://github.com/riyuewuxing/PhysForge/actions/runs/47474524799/artifacts/15912744937; https://github.com/riyuewuxing/PhysForge/actions/runs/47474546734/artifacts/15913705243; https://github.com/riyuewuxing/PhysForge/actions/runs/47474805409/artifacts/15913885810; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "causal-wavefront-left",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47466953891/artifacts/15909123311; https://github.com/riyuewuxing/PhysForge/actions/runs/47467210694/artifacts/15910158641; https://github.com/riyuewuxing/PhysForge/actions/runs/47467606589/artifacts/15909607791; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "standing-wave-node",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47470616623/artifacts/15911108642; https://github.com/riyuewuxing/PhysForge/actions/runs/47471048986/artifacts/15911981035; https://github.com/riyuewuxing/PhysForge/actions/runs/47471556656/artifacts/15911417954; https://github.com/riyuewuxing/PhysForge/actions/runs/47471808771/artifacts/15912300769; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "interference-causal-two-arrivals",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633733744; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47469413093/artifacts/15910918548; https://github.com/riyuewuxing/PhysForge/actions/runs/47469648811/artifacts/15911475308; https://github.com/riyuewuxing/PhysForge/actions/runs/47469581499/artifacts/15911255940; https://github.com/riyuewuxing/PhysForge/actions/runs/47469939847/artifacts/15911316292; https://github.com/riyuewuxing/PhysForge/actions/runs/47470222087/artifacts/15910324807; https://github.com/riyuewuxing/PhysForge/actions/runs/47470581428/artifacts/15911252195; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-sonic-boundary",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634238663; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47473499819/artifacts/15912498459; https://github.com/riyuewuxing/PhysForge/actions/runs/47473736215/artifacts/15911899877; https://github.com/riyuewuxing/PhysForge/actions/runs/47474028526/artifacts/15912174603; https://github.com/riyuewuxing/PhysForge/actions/runs/47474524799/artifacts/15912744937; https://github.com/riyuewuxing/PhysForge/actions/runs/47474546734/artifacts/15913705243; https://github.com/riyuewuxing/PhysForge/actions/runs/47474805409/artifacts/15913885810; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-offaxis",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15633763528; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47472409697/artifacts/15911968097; https://github.com/riyuewuxing/PhysForge/actions/runs/47472810320/artifacts/15912766351; https://github.com/riyuewuxing/PhysForge/actions/runs/47472912040/artifacts/15912865604; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    },
+    {
+      "model": "wave-vibration-coupling",
+      "preset": "doppler-two-branches",
+      "priorEvidence": "HISTORICAL_STRICT",
+      "priorSnapshot": "acba4b8fd3f1a577b977931c44519d78164930d4",
+      "priorReceiptProduct": "PER_FROZEN_RECEIPT",
+      "priorReceipt": "https://github.com/riyuewuxing/PhysForge/actions/runs/46931703389/artifacts/15634478330; https://github.com/riyuewuxing/PhysForge/actions/runs/47084489600/artifacts/15707998390; https://github.com/riyuewuxing/PhysForge/actions/runs/47473499819/artifacts/15912498459; https://github.com/riyuewuxing/PhysForge/actions/runs/47473736215/artifacts/15911899877; https://github.com/riyuewuxing/PhysForge/actions/runs/47474028526/artifacts/15912174603; https://github.com/riyuewuxing/PhysForge/actions/runs/47474524799/artifacts/15912744937; https://github.com/riyuewuxing/PhysForge/actions/runs/47474546734/artifacts/15913705243; https://github.com/riyuewuxing/PhysForge/actions/runs/47474805409/artifacts/15913885810; docs/v4-c010-t05-integration-receipt.json",
+      "historicalFinalGate": "HISTORICAL_STRICT_AND_SHARED_SCOPED_REGRESSION_PASS_FINAL_GATES_OPEN"
+    }
+  ]
+}
