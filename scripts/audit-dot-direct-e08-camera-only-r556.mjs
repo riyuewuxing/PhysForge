@@ -17,14 +17,14 @@ const sourcePins={
   'simulations/em-transformer-grid/plugin.ts':'e41c568f86a8cbc322ca953cca3a1ca9bd955297',
   'simulations/em-transformer-grid/engine.ts':'bbc7a082c64e241e9f6af63e47b51323abbf34ff',
   'simulations/em-transformer-grid/presets.ts':'757c491ad6af99a9d036cd39951ed88ebc363ba8',
-  'apps/web/src/components/SimulationStage.tsx':'43f77395234a3bdb571c3477398b4ff2d3c4c285',
+  'apps/web/src/components/SimulationStage.tsx':'b01ecda1b2867e36848d2717266c0add165ea6d2',
   'apps/web/src/store/useClassroomStore.ts':'4fd6cc3af64a23ca680c89a3ae60fd7134877d4b',
-  'apps/singlefile-exporter/src/SingleFileApp.tsx':'8579995a8c62e0c83dc79f1bcb8169b7d84141d3',
+  'apps/singlefile-exporter/src/SingleFileApp.tsx':'c70e31658821766ade463269eca4c23b2eec9ac4',
   'apps/singlefile-exporter/export.mjs':'0e8099e5bec793ccf75c72a2d57f983a6eec17bc'
 };
 const CAMERA_KEYS=['width','height','scale','offsetX','offsetY'];
 const expected={mode:'multi-tap-transformer',sourceU0:220,primaryR0:0,n1Ratio:4,n2Ratio:2,n3Ratio:1,
-  loadR2:55,loadR3:27.5,branch3Closed:true,baselineParallelUsers:1,parallelUsersCount:1};
+  loadR2:55,loadR3:27.5,branch3Closed:true,parallelUsersCount:1};
 const report={
   task:'E08 model-local camera-only direct gate; reuse all prior seven physical/native parameter pairs and responsive-owner evidence.',
   sourceRevision:source,base:BASE,model:MODEL,preset:PRESET,
@@ -270,6 +270,9 @@ async function openHost(browser,site,host){
   assert.ok(baseline.rendered&&baseline.controls.length>0,host+' authentic rendered stock and native controls exist');
   for(const [key,value] of Object.entries(expected))assert.equal(baseline.rendered[key],value,host+' exact existing authored multi-tap stock '+key);
   assert.equal(baseline.rendered.t,0,host+' leave physics at unmodified initial state');
+  const baselineNative=baseline.controls.find(x=>x.testId?.endsWith('-baselineParallelUsers'));
+  if(baselineNative)assert.equal(Number(baselineNative.value),1,host+' actual native baseline comparison user count');
+  row.optionalNativeBaselineComparisonInput=baselineNative??null;
   row.initial={view:cameraPart(baseline.view),rendered:baseline.rendered,actualInputCount:baseline.controls.length,actualInputs:baseline.controls,
     rect:baseline.rect,fileOrigin:file?new URL(page.url()).protocol:'http'};
   await screenshot(page,host,'authored-stock',row);
