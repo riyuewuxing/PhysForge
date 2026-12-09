@@ -29,4 +29,5 @@ The valid rows use the already-tested stage-local lanes from R684: MD x=22..202,
 - Base R684: b32da55dd3aacc3e2dd36660a75db8f6ec1dd8ce.
 - New script: scripts/audit-dot-direct-t02-residual-compact-clearance-r684.mjs
 - Script commit: ad903fb5ca82da1fc56fa28ded9358e21dcbc019.
+- Witness implementation is based on corrected R681 script blob 2f320ab000c108374297db7c3244a5c8563674ce, retaining its labelTextCentersTopmost alias fix, actual first native DOM-field focus, and per-field active editor scroll checks.
 - Browser/build/artifact: NOT RUN. No workflow or Actions dispatch. No product, shared UI, engine, ledger, or primary branch changes.
