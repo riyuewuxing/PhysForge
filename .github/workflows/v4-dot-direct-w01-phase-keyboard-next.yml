@@ -121,3 +121,5 @@ jobs:
             artifacts/direct-offline-html/
           if-no-files-found: error
           retention-days: 14
+
+# Rerun finite source-field assertions.
