@@ -31,7 +31,7 @@ try{
    ctx=await browser.newContext({viewport:{width:390,height:640},deviceScaleFactor:1,locale:'zh-CN',serviceWorkers:'block',offline:host==='file'});
    await ctx.addInitScript(instrument);await ctx.route('**/*',r=>{let u=new URL(r.request().url());if(/^https?:$/.test(u.protocol)&&(host==='file'||u.origin!==st.origin)){row.errors.push('external '+u.href);return r.abort()}return r.continue()});
    page=await ctx.newPage();page.setDefaultTimeout(12000);page.on('pageerror',e=>row.errors.push(e.message));
-   if(host==='web'){let u=new URL(st.origin);u.searchParams.set('model',model);await page.goto(u.href,{waitUntil:'networkidle'});await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);await selectPreset(page,preset,true)}
+   if(host==='web'){let u=new URL(st.origin);u.searchParams.set('model',model);await page.goto(u.href,{waitUntil:'networkidle'});await page.waitForFunction(m=>document.querySelector('[data-testid=app-shell]')?.dataset.modelId===m,model);await page.waitForFunction(p=>!!document.querySelector('[data-testid="preset-select"] option[value="'+p+'"]'),preset,{timeout:20000});await selectPreset(page,preset,true)}
    else {await page.goto(pathToFileURL(html).href,{waitUntil:'domcontentloaded'});await page.getByTestId('singlefile-shell').waitFor();}
    await page.waitForFunction(()=>{let c=document.querySelector('[data-testid="simulation-canvas"],[data-testid="sf-canvas"]');let f=JSON.parse(c?.dataset.shmRendered||'null');return f?.mode==='forced-resonance'&&f?.t===0},{timeout:20000});
    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)});
@@ -46,7 +46,7 @@ try{
    row.triggerInk=row.before.labels.map(x=>({text:x.text,gap:gap(x.box,row.trigger.box)})).filter(x=>x.gap<0);
    await group.click();
    let input=page.getByTestId('direct-scalar-value-gravityG');await input.waitFor({state:'visible'});
-   let popup=page.locator('[aria-label="模型局部参数"]').filter({has:input});row.popup=await popup.evaluate(e=>e.getBoundingClientRect().toJSON());
+   let popup=page.locator('[aria-label="模型局部参数"] form').filter({has:input});row.popup=await popup.evaluate(e=>e.getBoundingClientRect().toJSON());
    row.popupInk=row.before.labels.map(x=>({text:x.text,gap:gap(x.box,row.popup)})).filter(x=>x.gap<0);
    row.afterOpen=await page.evaluate(()=>window.__m11Read());await shot('editor-open');
    assert.deepEqual(row.afterOpen.frame,row.before.frame,'opening editor must not mutate physics');
