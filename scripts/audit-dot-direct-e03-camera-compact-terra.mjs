@@ -61,7 +61,9 @@ try{
     assert.equal(await sel.inputValue(),spec.preset);
     assert.ok((await sel.locator('option:checked').innerText()).includes(spec.title));
    }
-   const canvas=page.getByTestId(canvasId);\n   if(!offline){const c=page.getByTestId('btn-close-parameter-panel');if(await c.isVisible().catch(()=>false))await c.click();}\n   await canvas.scrollIntoViewIfNeeded();
+   const canvas=page.getByTestId(canvasId);
+   if(!offline){const c=page.getByTestId('btn-close-parameter-panel');if(await c.isVisible().catch(()=>false))await c.click();}
+   await canvas.scrollIntoViewIfNeeded();
    await page.waitForFunction(id=>{try{const c=document.querySelector('[data-testid="'+id+'"]'),s=JSON.parse(c?.dataset.acRendered||'null');return s&&s.t===0&&s.mode==='oscilloscope-lissajous';}catch{return false;}},canvasId);
    await page.waitForTimeout(120);
    const snap=async()=>{
@@ -74,7 +76,9 @@ try{
    const row={preset:spec.preset,initial,gestures:[],images:[],cameraNavigation:null};
    const picture=async suffix=>{const file=spec.preset+'-'+suffix+'.png',bytes=await page.screenshot({path:path.join(out,file)});const item={file,sha256:sha(bytes)};report.images.push(item);row.images.push(item);};
    await picture('initial');
-   const x=initial.rect.x+22,y=initial.rect.y+32; // empty corner, check actual topmost hit first\n   assert.ok(x>=0&&y>=0&&x+58<390&&y+34<844,'gesture outside actual visible viewport');\n   assert.ok(await page.evaluate(([x,y,id])=>document.elementFromPoint(x,y)?.getAttribute('data-testid')===id,[x,y,canvasId]),'canvas corner is covered');
+   const x=initial.rect.x+22,y=initial.rect.y+32; // empty corner, check actual topmost hit first
+   assert.ok(x>=0&&y>=0&&x+58<390&&y+34<844,'gesture outside actual visible viewport');
+   assert.ok(await page.evaluate(([x,y,id])=>document.elementFromPoint(x,y)?.getAttribute('data-testid')===id,[x,y,canvasId]),'canvas corner is covered');
    await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+58,y+34,{steps:4});await page.mouse.up();await page.waitForTimeout(100);
    const panned=await snap(),pan=moved(initial.view,panned.view);
    assert.deepEqual(panned.rendered,initial.rendered,'pan changed physical/readout state');
