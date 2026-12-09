@@ -17,7 +17,7 @@ const VIEWPORT = { width: 390, height: 844 };
 const CONTROL_ID = 'direct-scalar-minkowski-boost-speed';
 const CANVAS_IDS = { web: 'simulation-canvas', file: 'sf-canvas' };
 const PINS = {
-  'simulations/comp-relativity-quantum-tunneling/plugin.ts': '6a887e77eca998b85b8995132fee0d93f31021e8',
+  'simulations/comp-relativity-quantum-tunneling/plugin.ts': 'c3da6c32e419719a966bd72b4c6e340f23b6c781',
   'simulations/comp-relativity-quantum-tunneling/presets.ts': '4a79915b641ebfda776f15d72b053c598978e247',
   'simulations/comp-relativity-quantum-tunneling/geometry.ts': 'f03629853373fce11ee15f174727d898da864c24',
   'apps/web/src/App.tsx': '474fb402dd40d8d87cb23c1f59dbfb0173e62480',
@@ -257,6 +257,11 @@ async function runCompactCase(browser, site, html, host) {
     const popupBox=await popup.boundingBox();
     assert.ok(popupBox&&popupBox.x>=canvasBox.x&&popupBox.x+popupBox.width<=canvasBox.x+canvasBox.width&&popupBox.y>=canvasBox.y&&popupBox.y+popupBox.height<=canvasBox.y+canvasBox.height,'popup fits its model canvas');
     assert.ok(fieldBox&&await field.evaluate(el=>{const b=el.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===el}),key+': input center is native and reachable');
+    const apply=popup.getByRole('button',{name:'应用',exact:true});
+    const applyBox=await apply.boundingBox();
+    assert.ok(applyBox&&applyBox.y>=popupBox.y&&applyBox.y+applyBox.height<=popupBox.y+popupBox.height+.5,
+      key+': the native Apply button should fit without clipping');
+    assert.ok(await apply.evaluate(el=>{const b=el.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)===el}),key+': native Apply center truly reachable; not actuated');
     const pixels=await canvas.evaluate((c,rs)=>{
       const g=c.getContext('2d'),cr=c.getBoundingClientRect();
       return rs.map(([kind,r])=>{
@@ -284,7 +289,7 @@ async function runCompactCase(browser, site, html, host) {
     report.cases[key] = {
       status: 'PASS_SCOPED_C03_MINKOWSKI_COMPACT_EDITOR_CLEAR',
       host, preset: PRESET, viewport: VIEWPORT, camera, canvasBox, frame,
-      nativeControl: { ...buttonInfo, bounds: buttonBox }, keyboard: {tabs,fieldTabs,unsubmittedDraft,nativeKeys,focusReturned:true,unchanged:true}, popupBox, pixels, css, screenshot: key + '.png'
+      nativeControl: { ...buttonInfo, bounds: buttonBox }, keyboard: {tabs,fieldTabs,unsubmittedDraft,nativeKeys,focusReturned:true,unchanged:true}, popupBox, applyBox, pixels, css, screenshot: key + '.png'
     };
   } catch (error) {
     try{await capture(page,key+'-HOLD')}catch{}

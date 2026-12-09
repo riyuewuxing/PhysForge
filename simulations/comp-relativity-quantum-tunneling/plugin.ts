@@ -82,7 +82,7 @@ function minkowskiDirectGroups(lorentzBeta:number,v?:Viewport){
   if(!v||v.width<335||v.width>440||v.height<510||v.height>790||
     v.height<1.30*v.width||lorentzBeta<0||!Number.isFinite(lorentzBeta))return [group];
   const mapper=createWorldMapper(v);
-  const top=Math.max(12,mapper.toY(-6.95)),bottom=Math.min(v.height-16,mapper.toY(-9.40));
+  const top=Math.max(12,mapper.toY(-6.70)),bottom=Math.min(v.height-16,mapper.toY(-9.74));
   // The lower comparison's vertical reference line is x=-2.1;
   // within the chosen y range its annotations on the left are local to that line.
   const diagramDuct=mapper.toX(-2.1)-22;
