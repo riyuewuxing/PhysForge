@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 3
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -80,27 +81,13 @@ jobs:
           test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
           test "$(git rev-parse HEAD:scripts/audit-dot-direct-e01-readout-visual.mjs)" = 9fe875ff92368139ebba7900a4951fadb77d991f
       - name: Typecheck and build exact scoped public Web host
+        id: public-build
         run: |
           pnpm --filter @physforge/web typecheck
           pnpm --filter @physforge/web build
           mkdir -p artifacts/premerge
           (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
           node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
-      - name: Run and verify the two exact E01 no-regression unit files
-        run: |
-          mkdir -p artifacts/premerge
-          pnpm exec vitest run simulations/em-electrostatic-field/direct-manipulation.test.ts simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts --reporter=json --outputFile=artifacts/premerge/e01-tests.json
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          const j=JSON.parse(fs.readFileSync('artifacts/premerge/e01-tests.json','utf8'));
-          assert.equal(j.testResults.length,2);
-          for(const f of ['direct-manipulation.test.ts','oppositeDipolePresentation.test.ts']){
-            const r=j.testResults.find(x=>x.name.endsWith('/em-electrostatic-field/'+f));
-            assert.ok(r&&r.status==='passed'&&r.assertionResults.length>0&&r.assertionResults.every(x=>x.status==='passed'),f);
-            console.log(f+': '+r.assertionResults.length+' discovered assertions, all passed');
-          }
-          JS
       - name: Export unchanged authored E01 uniform classroom fixture
         run: |
           pnpm --filter @physforge/singlefile-exporter typecheck
@@ -111,6 +98,53 @@ jobs:
         run: |
           node --check scripts/audit-dot-direct-e01-readout-visual.mjs
           timeout 240 node scripts/audit-dot-direct-e01-readout-visual.mjs
+      - name: Retain independently compared baseline and candidate for both exact E01 unit files
+        if: "!cancelled() && steps.public-build.outcome == 'success'"
+        run: |
+          mkdir -p artifacts/premerge
+          f=simulations/em-electrostatic-field/plugin.ts
+          backup="$(mktemp)"
+          cp "$f" "$backup"
+          trap 'cp "$backup" "$f"; rm -f "$backup"' EXIT
+          baseline=0dda32bcff75f06d7749693c90bf0855ea400035
+          test "$(git rev-parse "$baseline:$f")" = 04a003d2592b31e220217e6707d5ccb459d0302c
+          test "$(git hash-object "$f")" = 7260e4220855b7e937791301abf4429ff1280f2a
+          test ! -e simulations/stse-em-launch-regen-brake
+          run_tests() {
+            pnpm exec vitest run simulations/em-electrostatic-field/direct-manipulation.test.ts simulations/em-electrostatic-field/oppositeDipolePresentation.test.ts --reporter=json --outputFile="artifacts/premerge/e01-$1-tests.json"
+          }
+          candidate_rc=0
+          if run_tests candidate; then :; else candidate_rc=$?; fi
+          git show "$baseline:$f" > "$f"
+          baseline_rc=0
+          if run_tests baseline; then :; else baseline_rc=$?; fi
+          cp "$backup" "$f"
+          test "$(git hash-object "$f")" = 7260e4220855b7e937791301abf4429ff1280f2a
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          function compile(stage){
+            const data=JSON.parse(fs.readFileSync('artifacts/premerge/e01-'+stage+'-tests.json','utf8'));
+            assert.equal(data.testResults.length,2);
+            const summary=data.testResults.map(f=>({
+              file:f.name.split('/').at(-1),status:f.status,declared:f.assertionResults.length,
+              names:f.assertionResults.map(x=>[x.fullName??x.title,x.status]),
+              failed:f.assertionResults.filter(x=>x.status!=='passed').map(x=>[x.fullName??x.title,
+                (x.failureMessages?.[0]??'').split('\n')[0]]),
+              suiteError:f.assertionResults.length?null:(f.message??'').split('\n').slice(0,2).join(' | '),
+            })).sort((a,b)=>a.file.localeCompare(b.file));
+            console.log('E01_TEST_COMPARISON '+stage+' '+JSON.stringify(summary));
+            for(const expected of ['direct-manipulation.test.ts','oppositeDipolePresentation.test.ts']){
+              assert.ok(summary.find(f=>f.file===expected&&f.declared>0),'required discovered suite '+expected);
+            }
+            return summary;
+          }
+          const after=compile('candidate'),base=compile('baseline');
+          assert.deepEqual(after,base,'new candidate unit failure or accidental test change');
+          JS
+          test "$candidate_rc" = 0
+          test "$baseline_rc" = 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
