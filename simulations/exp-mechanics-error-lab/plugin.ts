@@ -344,7 +344,10 @@ export const expMechanicsErrorLabPlugin = defineSimulationPlugin<MechanicsErrorP
           anchored(cx,tapeY-.40,labelText(d.index,d.reading),'center',cellSize);
         }
       }
-      ctx.strokeStyle='#d97706';ctx.lineWidth=2;line(g.zeroX,tapeY+.14,g.zeroX,tapeY-.32);
+      // On the tiny ruler the zero cursor is a scale mark, not tape data. End
+      // at the true major-tick depth so it cannot overpaint a coincident dot.
+      ctx.strokeStyle='#d97706';ctx.lineWidth=2;
+      line(g.zeroX,tapeY+.14,g.zeroX,tapeY+(tinyUnderTape?-.015:-.32));
       if(replay){
         const q=toScreen(g.x(replay.displayPositionCm),tapeY-.19);
         replayPainted=q;
