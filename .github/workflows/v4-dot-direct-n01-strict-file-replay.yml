@@ -16,8 +16,8 @@ jobs:
     timeout-minutes: 30
     env:
       VITE_BASE_PATH: /PhysForge/
-      DOT_N01_PRODUCT_COMMIT: 5fe69a69d2ff5cc7f5749bb5bb065c67572e0d0e
-      DOT_N01_PRODUCT_BLOB: ee1611352c4cd2d96988393e00f4d8b801081c3f
+      DOT_N01_PRODUCT_COMMIT: fcb6a192de9495a49eca3531aedb49e31b9667c4
+      DOT_N01_PRODUCT_BLOB: c8ad892c387c344cfce75f1ab6d541c7d2941da8
       DOT_N01_OUTPUT_DIR: artifacts/dot-direct-n01-short-visible-r21
       DOT_N01_FILE_PREFLIGHT_PATH: artifacts/dot-direct-n01-short-visible-r21/file-preflight.json
     steps:
