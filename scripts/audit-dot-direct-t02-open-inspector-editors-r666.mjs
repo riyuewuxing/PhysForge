@@ -142,7 +142,7 @@ async function readField(page, key, stateValue) {
       inputHit,
       inputHitIsExact:inputHit.testId===el.getAttribute('data-testid'),
       labelTextHits,
-      labelTextCentersTopmost
+      labelTextCentersTopmost:labelCentersTopmost
     };
   });
   const valueMatchesStock = info.type==='checkbox'
