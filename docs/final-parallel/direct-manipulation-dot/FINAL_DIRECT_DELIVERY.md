@@ -14,10 +14,10 @@
 
 ## 收尾中实际整改和复验
 
-- **C03 静态时空图**：390×844 下网页及离线的真实编辑框移开图示，原生输入和完整按钮均可达；键盘取消保持原画面与读数。相同产品上的可选宿主接口更新后已独立复验。[双端原件](./R656_C03_CURRENT_CONTEXT_REGRESSION.md)
+- **C03 静态时空图**：390×844 下网页及离线的真实编辑框移开图示，原生输入和完整按钮均可达；键盘取消保持原画面与读数。相同产品上的可选宿主接口更新后已独立复验。[双端原件](./R656_C03_CURRENT_CONTEXT_REGRESSION.md) · [新版网页/离线可信浏览器触摸](./R708_C03_CURRENT_NATIVE_BROWSER_TOUCH_BOTH_ORIGINS.md)
 - **N01 可见光课堂**：四个已获准可见光预设在 390×844 两端的原生控件、可逐行滚动完整的标签/字段和图示遮挡处理已验证；新增 Web 375×812、400×900 代表宽度，限制在实际获准可见光课堂范围。真实浏览器触摸在同一课堂情形的 Web/离线分别测得可信原生触点；不是实机 iPad。[布局](./R694_N01_VISIBLE_ONLY_COMPACT_CLEARANCE.md) · [两种额外宽度](./R697_N01_TWO_NEW_COMPACT_WIDTH_BOUNDARIES.md) · [触摸](./R703_N01_COMPACT_NATIVE_BROWSER_TOUCH_BOTH_ORIGINS.md)
 - **N02 玻尔课堂**：离线局部控件移出图，短屏 Web 的原生按钮不再受错用的离线顶栏布局遮挡；保留真实双端读数。Web 真实 390×640 的**展开**编辑框仍有一处独立图示遮挡，交给有该 Stage/UI 所有权的一线。[通过范围](./R653_N02_EXACT_FILE_ORIGIN_AND_WEB_DEFAULT.md) · [未过的单项](./R679_N02_SHORT_WEB_REMAINING_UI_BOUNDARY.md)
-- **T02 热循环/分子图**：实际 Web 1024×768/DPR2 打开右侧面板，六个有效课堂快照的模型内展开编辑框已避开图示，且标签/字段与真实取消动作正常；另一个无效卡诺条件在关闭控件时明确提示无循环、不伪造效率。公共右侧面板与 Stage 仍有**矩形交叠**；不因为交叠区无科学墨迹、控件能点就放宽原几何门禁。[模型内实测](./R684_T02_COMPACT_POPUP_VISUAL_CLEARANCE.md) · [剩余四个既有快照](./R692_T02_RESIDUAL_COMPACT_STOCK_PROOF.md)
+- **T02 热循环/分子图**：实际 Web 1024×768/DPR2 打开右侧面板，六个有效课堂快照的模型内展开编辑框已避开图示，且标签/字段与真实取消动作正常；另一个无效卡诺条件在关闭控件时明确提示无循环、不伪造效率。公共右侧面板与 Stage 仍有**矩形交叠**；不因为交叠区无科学墨迹、控件能点就放宽原几何门禁。[模型内实测](./R684_T02_COMPACT_POPUP_VISUAL_CLEARANCE.md) · [剩余四个既有快照](./R692_T02_RESIDUAL_COMPACT_STOCK_PROOF.md) · [保持右面板开启的真实浏览器触摸](./R709_T02_COMPACT_NATIVE_BROWSER_TOUCH.md)
 - **M10、S04 安全课堂快照**：M10 断网小屏只在既有静态双星课堂图中移开编辑框、真实滚动可读三行、取消画面不变；S04 只修既有静态课堂图的关闭控件遮挡标签，不开启或改变条件。[M10](./R677_M10_STATIC_COMPACT_FILE_EDITOR_CLEAR.md) · [S04](./R668_S04_STATIC_OWNER_CAPTION_CLEAR.md)
 - **N03 合成半衰期课堂**：没有重跑原有效的读数时序；独立核看 390×844 网页/离线原件，初始样本、理论线及读数可读。范围不扩大。[原证据核验](./R686_ROUND10_SOURCE_SCOPE_CROSSCHECK.md)
 - **防回归**：2 个测试文件实收 8/8 通过，覆盖紧凑布局后旧宽屏默认定位和无效条件回退；适配器更新后两项 B4 受限离线原件实测 2,499,632/2,499,633 字节，原 2,500,000 字节硬上限不放宽；余 368/367 字节。[测试](./R702_CURRENT_COMPACT_OWNER_CONTRACT_TESTS.md) · [B4](./R684_B4_CURRENT_HARD_CAP_ENVELOPE.md)

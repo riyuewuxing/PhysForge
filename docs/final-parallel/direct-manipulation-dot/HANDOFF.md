@@ -1,5 +1,10 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R710 truth-preserving near-final product handoff
+
+- [十轮交付与恢复入口](./FINAL_DIRECT_DELIVERY.md) records 31/42 whole, 225/256 paired, six retained HOLD and exact remaining UI/whole/hardware scope. Current formal ledger unchanged; no combined UI build or merge.
+- [N01 visible compact](./R694_N01_VISIBLE_ONLY_COMPACT_CLEARANCE.md), [additional Web widths](./R697_N01_TWO_NEW_COMPACT_WIDTH_BOUNDARIES.md) and [native browser touch](./R703_N01_COMPACT_NATIVE_BROWSER_TOUCH_BOTH_ORIGINS.md). [C03 touch](./R708_C03_CURRENT_NATIVE_BROWSER_TOUCH_BOTH_ORIGINS.md) and [T02 touch](./R709_T02_COMPACT_NATIVE_BROWSER_TOUCH.md) are browser proof, not real-device acceptance.
+
 ## R694 N01 compact visible-only scope
 
 - Four actual visible-light classroom stocks keep diagrams clear when compact shared owner popups open; complete labels/inputs via native scrolling. [Verified originals and exact source](./R694_N01_VISIBLE_ONLY_COMPACT_CLEARANCE.md). Non-visible/alternate scopes untouched and no status promotions.
