@@ -1,0 +1,373 @@
+name: PhysForge E02 isolated integration guard and B4 export cap
+on:
+  push:
+    branches: ['cloud/v4-direct-dot-internal-e02-integration-ci']
+    paths: ['.github/workflows/v4-dot-e02-compact-integration-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  web:
+    if: github.repository == 'riyuewuxing/PhysForge' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE_PATH: /PhysForge/
+      E02_BASE: f13fd5fc85ba3b05814017ebd4ea2b5b211477ef
+      PF_SOURCE: 9a1889381a4c7ec50bb0865dc3697f1e576d0e4b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PF_SOURCE }}
+          persist-credentials: false
+          fetch-depth: 32
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/simulations/stse-em-launch-regen-brake/
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Prepare approved isolated fixture
+        id: isolated
+        run: |
+          test "$(git rev-parse HEAD)" = "$PF_SOURCE"
+          git merge-base --is-ancestor "$E02_BASE" HEAD
+          test "$(git diff --name-only "$E02_BASE" HEAD | paste -sd , -)" = "simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts,simulations/em-capacitor-millikan/layout.ts,simulations/em-capacitor-millikan/plugin.ts"
+          test ! -e simulations/stse-em-launch-regen-brake
+          test "$(git rev-parse HEAD:apps/web/src/index.css)" = a50d601152c5f906aef2a2725f907eb4f9eb9ac1
+          test "$(git rev-parse HEAD:packages/sim-sdk/src/controlHandles.ts)" = 27fb029fe8df212b028ec4f9c239353bfa63d46b
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/engine.ts)" = 92991b2a04611bb118386790b1765b791fcd8434
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/presets.ts)" = c81b4acb19f6079abab95e881b2b390191ae1575
+          test "$(git rev-parse HEAD:apps/web/src/components/DirectScalarControls.tsx)" = d945bda06657007561fe8df7c890d5403dbf86a3
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p='simulations/registry.ts',s=fs.readFileSync(p,'utf8');
+          const rows=[/^import \{ stseEmLaunchRegenBrakePlugin \} from .*;\n/m,/^  erasePluginType\(stseEmLaunchRegenBrakePlugin\),\n/m];
+          let next=s;
+          for(const row of rows){assert.ok(row.test(next),'expected isolated registry entry');next=next.replace(row,'');}
+          assert.ok(!next.includes('stseEmLaunchRegenBrakePlugin'));
+          fs.writeFileSync(p,next);
+          const catalogPath='simulations/catalog.ts',catalog=fs.readFileSync(catalogPath,'utf8');
+          const catalogEntry=/^  \{\n    meta: \{\n      id: 'stse-em-launch-regen-brake',[\s\S]*?^  \},\n/m;
+          const loaderEntry=/^  'stse-em-launch-regen-brake': async \(\) =>\n    erasePluginType\(\(await import\('\.\/stse-em-launch-regen-brake\/plugin\.js'\)\)\.stseEmLaunchRegenBrakePlugin\),\n/m;
+          assert.ok(catalogEntry.test(catalog)&&loaderEntry.test(catalog),'expected one isolated catalog loader');
+          const edited=catalog.replace(catalogEntry,'').replace(loaderEntry,'');
+          assert.ok(!edited.includes('stse-em-launch-regen-brake'));
+          fs.writeFileSync(catalogPath,edited);
+          JS
+          test -n "$(git diff --name-only)"
+          test "$(git diff --name-only | paste -sd , -)" = "simulations/catalog.ts,simulations/registry.ts"
+          git diff --check
+          mkdir -p artifacts/premerge
+          git diff -- simulations/catalog.ts simulations/registry.ts > artifacts/premerge/fixture-only-registry.diff
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: requalification-runner-fonts
+          repository: riyuewuxing/PhysForge
+          run-id: 47505311002
+          github-token: ${{ github.token }}
+          path: artifacts/runner-fonts
+      - name: Prepare browser and reference fonts
+        run: |
+          (cd artifacts/runner-fonts; sha256sum -c SHA256SUMS)
+          install -D -m 0644 artifacts/runner-fonts/NotoSansCJK-Regular.ttc "$HOME/.local/share/fonts/physforge/NotoSansCJK-Regular.ttc"
+          fc-cache -f
+          if ! command -v google-chrome >/dev/null; then pnpm exec playwright install --with-deps chromium; fi
+      - name: Pin current direct hosts without adopting Chat UI
+        id: exacthost
+        run: |
+          test "$(git rev-parse HEAD:apps/web/src/components/SimulationStage.tsx)" = 93f8643189ac67289b023a465b6768d25eb6dd9b
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/src/SingleFileApp.tsx)" = 3aad5d21327169aa22163fa3553b8f52c4a504d3
+          test "$(git rev-parse HEAD:apps/singlefile-exporter/export.mjs)" = 0e8099e5bec793ccf75c72a2d57f983a6eec17bc
+          test "$(git rev-parse HEAD:pnpm-lock.yaml)" = 6dddf59a57557fb66e040ae4a11099a5794f7b9b
+          test "$(git rev-parse HEAD:simulations/modern-photoelectric-compton/plugin.ts)" = c8ad892c387c344cfce75f1ab6d541c7d2941da8
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/layout.ts)" = 6b4f95473f5149826c856f9479e79f29061ed167
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/plugin.ts)" = c5b064d52a29255c72790c09e00353f19382552f
+          test "$(git rev-parse HEAD:simulations/em-capacitor-millikan/compact-local-owner-shelf.test.ts)" = 397bf53d60951261eb6621f2cd09e3cafd8e1abe
+          printf 'product=%s\nrunner=%s\nbase=%s\n' "$PF_SOURCE" "$GITHUB_SHA" "$E02_BASE" > artifacts/premerge/exact-source.txt
+      - name: Typecheck and build exact scoped web
+        run: |
+          pnpm --filter @physforge/web typecheck
+          pnpm --filter @physforge/web build
+          (cd apps/web/dist; find . -type f -print0 | sort -z | xargs -0 sha256sum) > artifacts/premerge/dist.SHA256SUMS
+          node --input-type=module -e 'import fs from "node:fs";const m=fs.readFileSync("apps/web/dist/index.html","utf8").match(/src="([^"]*\/assets\/index-[^"]+\.js)"/);if(!m)throw Error("missing entry");fs.appendFileSync(process.env.GITHUB_ENV,"PF_SHELL_EXPECTED_ENTRY="+m[1]+"\n")'
+      - name: Rebuild and hash both exact previously near-cap B4 classroom exports
+        run: |
+          cat > scripts/audit-dot-e02-integrated-b4-cap.mjs <<'JS'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { execFileSync, spawnSync } from 'node:child_process';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { fileURLToPath } from 'node:url';
+          
+          // Evidence-only size envelope: exactly two previously approved B4 classroom fixtures.
+          // No browser, time advancement, parameter edits, or other model exports.
+          const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+          const MODEL = 'builder-mechanics-lab';
+          const PRESETS = Object.freeze(['elastic-equal-mass', 'inelastic-collision']);
+          const BYTE_LIMIT = 2_500_000;
+          const ADAPTER_PATH = 'apps/singlefile-exporter/src/SingleFileApp.tsx';
+          const EXPORTER_PATH = 'apps/singlefile-exporter/export.mjs';
+          const EXPECTED_ADAPTER_BLOB = '3aad5d21327169aa22163fa3553b8f52c4a504d3';
+          const EXPECTED_EXPORTER_BLOB = '0e8099e5bec793ccf75c72a2d57f983a6eec17bc';
+          const EXPORTER = path.join(ROOT, EXPORTER_PATH);
+          const OUTPUT_DIR = path.join(ROOT, 'artifacts', 'b4-integrated-cap-files');
+          const RECEIPT = path.join(ROOT, 'artifacts', 'premerge', 'b4-integrated-cap-receipt.json');
+          
+          function gitBlob(pathInRepo) {
+            return execFileSync('git', ['rev-parse', `HEAD:${pathInRepo}`], {
+              cwd: ROOT,
+              encoding: 'utf8',
+              stdio: ['ignore', 'pipe', 'inherit']
+            }).trim();
+          }
+          
+          assert.deepEqual(PRESETS, ['elastic-equal-mass', 'inelastic-collision']);
+          assert.equal(new Set(PRESETS).size, 2);
+          assert.equal(gitBlob(ADAPTER_PATH), EXPECTED_ADAPTER_BLOB, 'SingleFileApp adapter pin changed; stop and re-review');
+          assert.equal(gitBlob(EXPORTER_PATH), EXPECTED_EXPORTER_BLOB, 'single-file exporter pin changed; stop and re-review');
+          assert.ok(fs.existsSync(EXPORTER), 'pinned exporter must exist');
+          
+          fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
+          fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+          fs.mkdirSync(path.dirname(RECEIPT), { recursive: true });
+          
+          const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
+            cwd: ROOT,
+            encoding: 'utf8'
+          }).trim();
+          const rows = [];
+          
+          for (const preset of PRESETS) {
+            const outputPath = path.join(OUTPUT_DIR, `${preset}.html`);
+            const child = spawnSync(process.execPath, [
+              EXPORTER,
+              '--model', MODEL,
+              '--preset', preset,
+              '--out', outputPath
+            ], { cwd: ROOT, encoding: 'utf8' });
+          
+            if (child.stdout) process.stdout.write(child.stdout);
+            if (child.stderr) process.stderr.write(child.stderr);
+          
+            const exists = fs.existsSync(outputPath) && fs.statSync(outputPath).isFile();
+            const bytes = exists ? fs.statSync(outputPath).size : null;
+            const sha256 = exists
+              ? createHash('sha256').update(fs.readFileSync(outputPath)).digest('hex')
+              : null;
+            rows.push({
+              model: MODEL,
+              preset,
+              exportExitCode: child.status,
+              exportSignal: child.signal,
+              exportError: child.error?.message ?? null,
+              exists,
+              bytes,
+              byteLimit: BYTE_LIMIT,
+              withinLimit: exists && bytes <= BYTE_LIMIT,
+              sha256
+            });
+          }
+          
+          const actualFiles = fs.readdirSync(OUTPUT_DIR).sort();
+          const expectedFiles = PRESETS.map(preset => `${preset}.html`).sort();
+          
+          const receipt = {
+            scope: 'size-only single-file export; no browser or physics execution',
+            sourceCommit,
+            model: MODEL,
+            presets: PRESETS,
+            byteLimit: BYTE_LIMIT,
+            adapter: { path: ADAPTER_PATH, expectedBlob: EXPECTED_ADAPTER_BLOB },
+            exporter: { path: EXPORTER_PATH, expectedBlob: EXPECTED_EXPORTER_BLOB },
+            observedOutputFiles: actualFiles,
+            results: rows
+          };
+          fs.writeFileSync(RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`);
+          
+          assert.deepEqual(actualFiles, expectedFiles,
+            'output directory must contain exactly the two authorized B4 fixture HTML files');
+          for (const row of rows) {
+            assert.equal(row.exportExitCode, 0, `${row.preset}: exporter must exit successfully`);
+            assert.equal(row.exists, true, `${row.preset}: expected exported HTML`);
+            assert.ok(row.bytes > 0, `${row.preset}: empty output is invalid`);
+            assert.ok(row.bytes <= BYTE_LIMIT,
+              `${row.preset}: ${row.bytes} bytes exceeds the hard ${BYTE_LIMIT}-byte cap`);
+            assert.match(row.sha256, /^[a-f0-9]{64}$/);
+          }
+          
+          console.log(JSON.stringify({ receipt: path.relative(ROOT, RECEIPT), ...receipt }, null, 2));
+          JS
+          node --check scripts/audit-dot-e02-integrated-b4-cap.mjs
+          timeout 180 node scripts/audit-dot-e02-integrated-b4-cap.mjs
+      - name: Exact ordinary Web and disconnected File, trusted manual fallback
+        run: |
+          pnpm --filter @physforge/singlefile-exporter typecheck
+          mkdir -p artifacts/e02-integration-files
+          node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset closed-switch-const-u --out artifacts/e02-integration-files/closed.html
+          node apps/singlefile-exporter/export.mjs --model em-capacitor-millikan --preset open-switch-distance-invariant --out artifacts/e02-integration-files/open.html
+          cat > scripts/audit-dot-e02-integration-scope.mjs <<'JS'
+          /** E02 integration follow-up only: ordinary stock and real manual camera refusal. */
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          import {pathToFileURL} from 'node:url';
+          import {launchBrowser,startDistServer} from './visual-audit.mjs';
+          
+          const source=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          assert.equal(source,process.env.PF_SOURCE,'exact product checkout');
+          const model='em-capacitor-millikan', dir='artifacts/e02-integration-native', epsilon0=8.8541878128e-12;
+          const cases=[
+            {name:'closed',preset:'closed-switch-const-u',mode:'closed-const-u',d:16,S:.85,er:2.5,f:.5},
+            {name:'open',preset:'open-switch-distance-invariant',mode:'open-const-q',d:28,S:1,er:1,f:.4},
+          ];
+          const report={source,runnerSource:process.env.GITHUB_SHA,scope:'Exact Web and file regular stock, plus actual 390×844 closed manual camera guard. No new scope count.',rows:[],files:[],errors:[]};
+          const S=b=>createHash('sha256').update(b).digest('hex');
+          fs.mkdirSync(dir,{recursive:true});
+          const paths={};
+          for(const stock of cases){
+            const f=path.resolve('artifacts/e02-integration-files',stock.name+'.html');
+            const b=fs.readFileSync(f); assert.ok(b.length>0&&b.length<=2500000);
+            report.files.push({file:path.basename(f),bytes:b.length,sha256:S(b)});
+            paths[stock.name]=f;
+          }
+          const settle=p=>p.evaluate(async()=>{await document.fonts.ready;for(let i=0;i<4;i++)await new Promise(requestAnimationFrame);});
+          const snap=c=>c.evaluate(el=>({state:JSON.parse(el.dataset.capacitorRendered??'null'),view:JSON.parse(el.dataset.capacitorView??'null'),rect:el.getBoundingClientRect().toJSON()}));
+          const near=(a,b,msg)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=1e-8*Math.max(1,Math.abs(b)),msg+': '+a+' != '+b);
+          function physics(s,c){
+            assert.deepEqual([s.t,s.switchMode,s.distanceMm,s.areaRatioS,s.dielectricEr,s.groundMode,s.oilDropEnabled,s.sourceVoltageU0],
+              [0,c.mode,c.d,c.S,c.er,'bottom',false,200]);
+            const d=c.d/1000,C=epsilon0*c.er*.04*c.S/d,Qref=epsilon0*.04*200/.020;
+            const U=c.mode==='closed-const-u'?200:Qref/C,Q=c.mode==='closed-const-u'?C*U:Qref;
+            for(const [k,v] of Object.entries({capacitancePF:C*1e12,chargeNC:Q*1e9,voltageV:U,
+              fieldEy:-U/d,phiPV:U*c.f,storedEnergyUJ:C*U*U/2*1e6}))near(s[k],v,k);
+            if(c.mode==='open-const-q')near(s.referenceChargeNC,Qref*1e9,'reference charge');
+          }
+          async function screenshot(page,row,name){
+            const file=row.host+'-'+row.fixture+'-'+name+'.png';
+            const b=await page.screenshot({path:path.join(dir,file),animations:'disabled'});
+            row.images.push({file,bytes:b.length,sha256:S(b)});
+          }
+          async function controls(page,stock,expectShelf,exercise) {
+            const owners=['capacitor-dielectric','capacitor-source-u0'], results=[];
+            for(const id of owners){
+              const owner=page.getByTestId('direct-scalar-'+id);
+              if(id.endsWith('u0')&&stock.mode==='open-const-q'){
+                assert.equal(await owner.count(),0,'no simulated live U0 chip in authored open stock');
+                continue;
+              }
+              await owner.waitFor({state:'visible'});
+              const placement=await owner.evaluate(e=>{
+                const s=e.parentElement.style, r=e.getBoundingClientRect();
+                const point=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+                return {width:s.getPropertyValue('--pf-direct-local-editor-width'),capacity:s.getPropertyValue('--pf-direct-local-editor-height'),
+                  hit:e===point||e.contains(point),rect:r.toJSON()};
+              });
+              assert.deepEqual([placement.width,placement.capacity],expectShelf?['148px','70px']:['218px','185px'],
+                'genuinely rendered local policy '+id+': '+JSON.stringify(placement));
+              if(exercise){
+                assert.ok(placement.hit,id+' native trigger center');
+                await owner.click();
+                const editor=page.locator('[id='+JSON.stringify(await owner.getAttribute('aria-controls'))+']');
+                await editor.waitFor({state:'visible'});
+                const field=editor.locator('input');
+                const v=await field.inputValue();assert.equal(v,id.endsWith('u0')?'200':String(stock.er));
+                await field.press('Escape');await editor.waitFor({state:'hidden'});
+                assert.equal(await owner.evaluate(el=>document.activeElement===el),true);
+              }
+              results.push({id,...placement});
+            }
+            return results;
+          }
+          const site=await startDistServer(),browser=await launchBrowser();
+          try{
+            for(const host of ['web','file']){
+              for(const kind of ['ordinary-closed','ordinary-open','compact-manual']){
+                const stock=cases[kind==='ordinary-open'?1:0], manual=kind==='compact-manual';
+                const row={host,fixture:kind,images:[]};report.rows.push(row);
+                const ctx=await browser.newContext({viewport:manual?{width:390,height:844}:{width:1280,height:720},
+                  deviceScaleFactor:1,locale:'zh-CN',offline:host==='file',serviceWorkers:'block'});
+                try{
+                  const page=await ctx.newPage();page.setDefaultTimeout(10000);
+                  page.on('pageerror',e=>report.errors.push(host+' '+e.message));
+                  await page.addInitScript(()=>{window.__e02Wheel=[];document.addEventListener('wheel',e=>{
+                    const id=e.target?.getAttribute?.('data-testid');
+                    if(id==='simulation-canvas'||id==='sf-canvas')window.__e02Wheel.push({id,trusted:e.isTrusted,deltaY:e.deltaY,clientX:e.clientX,clientY:e.clientY});
+                  },true);});
+                  await page.route('**/*',route=>{
+                    const u=route.request().url();
+                    if(/^https?:/.test(u)&&(host==='file'||!u.startsWith(site.origin+'/'))){report.errors.push(host+' external '+u);return route.abort();}
+                    return route.continue();
+                  });
+                  await page.goto(host==='file'?pathToFileURL(paths[stock.name]).href:site.origin+'/PhysForge/?model='+model+'&preset='+stock.preset,{waitUntil:'domcontentloaded'});
+                  assert.equal(new URL(page.url()).protocol,host==='file'?'file:':'http:');
+                  const id=host==='file'?'sf-canvas':'simulation-canvas',c=page.getByTestId(id);
+                  await page.waitForFunction(({id,mode,d})=>{
+                    const s=JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.capacitorRendered??'null');
+                    return s?.t===0&&s.switchMode===mode&&s.distanceMm===d;
+                  },{id,mode:stock.mode,d:stock.d});
+                  if(host==='file'){
+                    const p=page.getByTestId('sf-parameter-panel');if(await p.getAttribute('hidden')===null)await page.getByTestId('sf-toggle-parameters').click();
+                    await p.waitFor({state:'hidden'});
+                  }else{
+                    const close=page.getByTestId('btn-close-parameter-panel');if(await close.isVisible())await close.click();
+                  }
+                  await c.scrollIntoViewIfNeeded();await settle(page);
+                  const before=await snap(c);physics(before.state,stock);row.before=before;
+                  row.initialOwners=await controls(page,stock,manual,!manual);
+                  await screenshot(page,row,'initial');
+                  if(manual){
+                    const {rect:r}=before, pt={x:r.x+.19*r.width,y:r.y+.16*r.height};
+                    assert.ok(await c.evaluate((el,pt)=>document.elementFromPoint(pt.x,pt.y)===el,pt),'actual canvas wheel target');
+                    await page.mouse.move(pt.x,pt.y);
+                    await page.mouse.wheel(0,65);
+                    await page.waitForFunction(({id,scale})=>Math.abs(JSON.parse(document.querySelector('[data-testid="'+id+'"]')?.dataset.capacitorView??'null')?.scale-scale)>1e-4,
+                      {id,scale:before.view.scale});
+                    await settle(page);
+                    const after=await snap(c);row.after=after;
+                    assert.notEqual(after.view.scale,before.view.scale);
+                    assert.deepEqual(after.state,before.state,'manual camera does not change classroom electrical metrics');
+                    row.wheel=await page.evaluate(()=>window.__e02Wheel);
+                    assert.ok(row.wheel.some(w=>w.id===id&&w.trusted&&w.deltaY===65));
+                    row.manualOwners=await controls(page,stock,false,false);
+                    await screenshot(page,row,'after-native-wheel');
+                    row.status='PASS_MANUAL_INVALIDATES_FITTED_SHELF';
+                  }else{
+                    assert.deepEqual((await snap(c)).state,before.state,'ordinary disclosure/dismiss keeps exact readback');
+                    row.status='PASS_UNCHANGED_REGULAR_OWNER_AND_STOCK';
+                  }
+                }catch(e){row.error=String(e.stack??e);await screenshot(page,row,'HOLD').catch(()=>{});}
+                finally{await ctx.close();}
+              }
+            }
+          }finally{
+            report.status=report.rows.length===6&&report.rows.every(r=>r.status?.startsWith('PASS_'))&&!report.errors.length?'PASS_SCOPED_INTEGRATION':'HOLD';
+            fs.writeFileSync(path.join(dir,'report.json'),JSON.stringify(report,null,2)+'\n');
+            await browser.close();await new Promise(resolve=>site.server.close(resolve));
+          }
+          console.log(JSON.stringify({status:report.status,rows:report.rows.map(r=>[r.host,r.fixture,r.status,r.error]),errors:report.errors},null,2));
+          if(report.status!=='PASS_SCOPED_INTEGRATION')process.exitCode=1;
+          JS
+          node --check scripts/audit-dot-e02-integration-scope.mjs
+          timeout 180 node scripts/audit-dot-e02-integration-scope.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e02-integrated-scope-and-b4-cap
+          path: |
+            artifacts/premerge/
+            artifacts/b4-integrated-cap-files/
+            artifacts/e02-integration-files/
+            artifacts/e02-integration-native/
+          if-no-files-found: error
+          retention-days: 14
