@@ -206,8 +206,25 @@ export const compRigidRollingSlipPlugin = Object.assign(defineSimulationPlugin<R
       if(points.length<2)return;ctx.beginPath();points.forEach((p,i)=>{const z=screen(p.x,p.y);if(i)ctx.lineTo(z.x,z.y);else ctx.moveTo(z.x,z.y);});ctx.stroke();
     }
     const line=(x1:number,y1:number,x2:number,y2:number)=>trace([{x:x1,y:y1},{x:x2,y:y2}]);
+    // Compact numeric rows are captions, not world coordinates. Keep every
+    // physics value and map the track, tick positions, bodies and input arrows
+    // normally. Only use the full-width value lanes when they fit in CSS px.
+    const tickY=m.toY(-.24),barBottom=m.toY(-.98),barTop=m.toY(-.78);
+    const compactRows=p.scenario==='flat-bowling-slip'&&vp.width>=330&&vp.width<=500&&vp.height>=205&&vp.height<=250&&
+      Number.isFinite(tickY)&&Number.isFinite(barBottom)&&tickY+14<=barTop-6&&barBottom+45<=vp.height-6;
     function label(x:number,y:number,t:string,align:CanvasTextAlign='center',size=font){
-      const a=screen(x,y);ctx.save();ctx.font='500 '+size+'px system-ui,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,a.x,a.y);ctx.restore();
+      const a=screen(x,y);let px=a.x,py=a.y,alignCss=align,pxSize=size;
+      if(compactRows){
+        if(y===1.63){px=vp.width-7;py=12;alignCss='right';pxSize=11;}
+        else if(y===-.43||y===-.59){
+          px=y===-.43?7:vp.width-7;py=tickY+14;alignCss=y===-.43?'left':'right';pxSize=11;
+        }else if(y===-1.16){
+          const idx=Math.round((x+1.96)/1.36);px=vp.width*(idx+.5)/3;py=barBottom+11;alignCss='center';pxSize=11;
+        }else if(y===-1.38||y===-1.58){
+          px=vp.width/2;py=barBottom+(y===-1.38?28:45);alignCss='center';pxSize=11;
+        }
+      }
+      ctx.save();ctx.font='500 '+pxSize+'px system-ui,sans-serif';ctx.textAlign=alignCss;ctx.textBaseline='middle';ctx.fillText(t,px,py);ctx.restore();
     }
     ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
     for(const {role,primitive:d} of rollingItems(s,p)){
