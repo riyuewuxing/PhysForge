@@ -97,7 +97,7 @@ export function binaryRocheViewportFits(viewport: Viewport, radius: number, safe
  * physical owner position remains attached to the primary body, and no state
  * or orbit is advanced. If the figure leaves no complete editor lane, keep
  * the existing reachable on-body control rather than hiding it. */
-type BinaryCompactOwnerLane = { readonly x:number; readonly y:number; readonly top:number; readonly bottom:number };
+type BinaryCompactOwnerLane = { readonly x:number; readonly y:number; readonly top:number; readonly bottom:number; readonly editorWidth?:number };
 function binaryCompactOwnerLane(params:AstroOrbitalParams,viewport?:Viewport):BinaryCompactOwnerLane|undefined {
   if(params.mode!=='binary-lagrange'||!viewport||viewport.width>430||viewport.height<560)return undefined;
   const initial=createInitialState(params);
