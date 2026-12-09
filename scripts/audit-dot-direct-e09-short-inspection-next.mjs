@@ -22,7 +22,7 @@ for(const preset of stocks)for(const host of ['web','file'])for(const size of [{
  for(const k of ['t','currentI','chargeQ','driveVoltAmpUm','driveOmega'])assert.ok(Number.isFinite(f[k]),k+' finite');
  if(preset==='lc-zero-excitation'){assert.equal(f.driveVoltAmpUm,0);assert.equal(f.currentI,0);assert.equal(f.chargeQ,0)}
  else {assert.equal(f.driveVoltAmpUm,10);assert.equal(f.driveOmega,4);assert.equal(f.currentI,0)}
- await page.evaluate(async()=>{await document.fonts.ready;for(let n=0;n<4;n++)await new Promise(requestAnimationFrame)});await capture('original');
+ const owner=page.getByTestId('direct-scalar-lc-circuit');await owner.waitFor({state:'visible'});const b=await owner.boundingBox();assert.ok(b&&b.x>=0&&b.y>=0&&b.x+b.width<=size.width&&b.y+b.height<=size.height,'owner fits viewport');const hit=await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest('[data-testid]')?.dataset.testid,{x:b.x+b.width/2,y:b.y+b.height/2});assert.equal(hit,'direct-scalar-lc-circuit');row.owner=b;await page.evaluate(async()=>{await document.fonts.ready;for(let n=0;n<4;n++)await new Promise(requestAnimationFrame)});await capture('original');
  assert.deepEqual(row.errors,[]);row.status='CAPTURED_PENDING_VISUAL_INSPECTION';
  }catch(e){row.error=String(e.stack||e);await capture('HOLD').catch(()=>{})}finally{await ctx.close()}
 }
