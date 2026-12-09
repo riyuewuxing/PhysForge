@@ -49,21 +49,34 @@ export const thermoCyclesKineticMdPlugin = defineSimulationPlugin<ThermoCycleMdP
     const keys=p.mode==='kinetic-md-box'?['mode','brownianPollen','particleCountN','mdSpeedScale','seed']:p.mode==='cycle-carnot'?['mode','tHotK','tColdK','compressionRatioV2OverV1','molesN']:['mode','tColdK','compressionRatioV2OverV1','rectPressureRatio','molesN'];
     return keys.flatMap(key=>paramSchema.filter(f=>f.key===key));
   },
-  getDirectScalarGroups:p=>{
+  getDirectScalarGroups:(p,viewport)=>{
+    // Only use measured compact Web canvas geometry from the R667/R671 1024×768
+    // browser run (stage viewport 971×705 CSS px). All other sizes retain the
+    // world-anchored defaults. These local lanes are blank in the pinned frame:
+    // cycle axes start below y=115; MD plotted/caption ink ends above y=458.
+    const compactEditorViewport=viewport!==undefined&&
+      Math.abs(viewport.width-971)<=1&&Math.abs(viewport.height-705)<=1;
+    const mdOwnerLane=compactEditorViewport
+      ?{ownerLane:{x:22,y:505,top:458,bottom:547,editorWidth:168}}
+      :{};
+    const cycleOwnerLane=compactEditorViewport
+      ?{ownerLane:{x:62,y:67,top:19,bottom:115,editorWidth:218}}
+      :{};
     if(p.mode==='kinetic-md-box')return [{
       id:'md-ensemble-inputs',label:'分子盒初始样本',
       keys:['particleCountN','brownianPollen'],
-      position:{x:-2.18,y:.98},requiredLayer:'mainView'
+      position:{x:-2.18,y:.98},requiredLayer:'mainView',...mdOwnerLane
     }];
     if(p.mode==='cycle-carnot')return [{
       id:'carnot-cycle-scalars',label:'卡诺循环输入',
       keys:['compressionRatioV2OverV1','molesN'],
-      position:{x:-2.05,y:.92},requiredLayer:'mainView'
+      position:{x:-2.05,y:.92},requiredLayer:'mainView',
+      ...(p.tHotK>p.tColdK&&p.tColdK>0?cycleOwnerLane:{})
     }];
     return [{
       id:'rect-cycle-scalars',label:'矩形循环输入',
       keys:['tColdK','compressionRatioV2OverV1','rectPressureRatio','molesN'],
-      position:{x:-2.05,y:.92},requiredLayer:'mainView'
+      position:{x:-2.05,y:.92},requiredLayer:'mainView',...cycleOwnerLane
     }];
   },
   engine:{createInitialState,step:stepThermoCycleMd,computeObservables,checkInvariants},
