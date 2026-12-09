@@ -15,7 +15,8 @@ const chosen=process.argv[2],specs={
  m06:{model:'mech-vertical-circular',preset:'light-rod-full-loop',view:'verticalViewport',physics:'verticalRendered',group:null,initial:s=>s.mode==='light-rod'&&s.y===-1.4},
  e07:{model:'em-ac-generator-rms',preset:'sine-ac-neutral-plane',view:'generatorView',physics:'generatorRendered',group:'generator-source',initial:s=>s.waveform==='sine'&&s.sourceEmfV===0},
  m09:{model:'mech-spring-separation',preset:'horizontal-natural-length-sep',view:'springViewport',physics:'springRendered',group:'m09-spring-stiffness',initial:s=>s.t===0&&s.s1===-1&&s.initialComp===1},
- e05:{model:'em-wireframe-rotation',preset:'faraday-copper-disk',view:'wireView',physics:'wireRendered',group:'rotation-rate',initial:s=>s.mode==='faraday-disk'&&s.omegaRadS===5}
+ e05:{model:'em-wireframe-rotation',preset:'faraday-copper-disk',view:'wireView',physics:'wireRendered',group:'rotation-rate',initial:s=>s.mode==='faraday-disk'&&s.omegaRadS===5},
+ m07:{model:'mech-conical-turntable',preset:'conical-pendulum-rest',view:'turntableViewport',physics:'turntableRendered',group:'conical-pendulum-operating-conditions',initial:s=>s.mode==='conical-pendulum'&&s.rotatingCone===0}
 },spec=specs[chosen],html=process.argv[3],source=process.env.GITHUB_SHA;
 const webOnly=html==='--web-only';
 assert.ok(spec&&html);assert.match(source??'',/^[a-f0-9]{40}$/);
