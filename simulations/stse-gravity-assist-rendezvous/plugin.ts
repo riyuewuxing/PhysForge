@@ -121,15 +121,23 @@ export const stseGravityAssistRendezvousPlugin = defineSimulationPlugin<
     { key: 'deltaHelioEnergy', label: '局部比动能变化 ΔE', unit: '', color: '#4ade80' },
     { key: 'planetFrameSpeedRelErr', label: '行星系速率守恒误差', unit: '', color: '#fbbf24' }
   ],
-  getDirectScalarGroups:(params)=>{
+  getDirectScalarGroups:(params,viewport)=>{
     if(params.mode==='gravity-assist'){
       // Anchors stay in the physical world; SimulationStage's effective viewport
       // projects the same world point into the selected observation frame.
       return [{id:'gravity-assist-planet-inputs',label:'行星参数',keys:['muPlanet','planetOrbitRadius'],
         position:{x:params.planetOrbitRadius,y:0},requiredLayer:'orbit'}];
     }
+    // Clear the existing static classroom caption on the measured narrow
+    // regular-Web canvas. This changes only the decorative local owner's
+    // placement, not object geometry, dynamics or control semantics.
+    let captionClearance=0;
+    if(viewport&&viewport.width>=335&&viewport.width<=360&&viewport.height>=670&&viewport.height<=790){
+      const m=createWorldMapper(viewport),cssPerWorld=Math.abs(m.toY(1)-m.toY(0));
+      if(Number.isFinite(cssPerWorld)&&cssPerWorld>1)captionClearance=116/cssPerWorld;
+    }
     return [{id:'rendezvous-burn-choice',label:'追踪舱初始切向速度方案',keys:['rendezvousBurn'],
-      position:{x:Math.cos(.08),y:Math.sin(.08)},requiredLayer:'orbit'}];
+      position:{x:Math.cos(.08),y:Math.sin(.08)-captionClearance},requiredLayer:'orbit'}];
   },
   getControlHandles: (state, params) => {
     // Both handles encode initial conditions. Once the physical trajectory has moved,

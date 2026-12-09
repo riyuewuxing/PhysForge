@@ -1,5 +1,9 @@
 # Dot 接手检查点 — 2026-12-08
 
+## R668 one passive static S04 overlay now clear
+
+- Actual 390×844 Web static classroom caption and figure clear, zero strong graphic pixels under unchanged native owner; [R668](./R668_S04_STATIC_OWNER_CAPTION_CLEAR.md). No editor, physics or other mode exercised; unchanged totals.
+
 ## R656 current exact Dot-only regression and tally
 
 - C03 compact two-host clearance retested since Bohr's optional owner context was integrated, with unchanged native positions, exact raw originals and full buttons. [R656 proof](./R656_C03_CURRENT_CONTEXT_REGRESSION.md). [R655 live checkpoint](./R655_ROUND9_CHECKPOINT.md) remains at 31/42 whole and 225/256 paired. No integrated Chat build or formal advancement.
